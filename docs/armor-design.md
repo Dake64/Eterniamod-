@@ -17,13 +17,53 @@ Una armadura de Terraria son **dos** conjuntos de sprites, no uno:
 Por set completo: 3 iconos + hojas de `_Head`, `_Body`, **`_Arms`** y `_Legs` → unos **80 fotogramas
 de animación**. Por los 25 sets, ~2.000 fotogramas.
 
-**Lo que hay en este documento son los ICONOS y el diseño**, que es lo que sirve de referencia
-para dibujar después las hojas equipadas. Las hojas equipadas siguen pendientes; ver §5.
+Estado actual del mod:
 
-Estado actual del mod: los 25 sets existen en código, **ninguno tiene arte propio**. Cada pieza
-apunta a un slot de armadura vanilla (`headSlot = ArmorIDs.Head.TurtleHelmet`, etc.), lo que hace
-que el jugador se vea con esa armadura vanilla. Está documentado así en `EterniaArmor.cs`, y ese
-es exactamente el punto que hay que sustituir.
+| | Icono propio | Hoja equipada propia | Slot |
+|---|---|---|---|
+| **Cascos** (25) | Sí, en `Content/Items/Armor/` | Sí, `_Head.png` 40×1120 | `EquipLoader.GetEquipSlot` |
+| **Petos** (25) | Referencia en `docs/armor-reference/` | No | Sigue prestado de vanilla |
+| **Piernas** (25) | Referencia en `docs/armor-reference/` | No | Sigue prestado de vanilla |
+
+Los 75 sprites de `docs/armor-reference/` son la referencia de diseño; los cascos ya están
+además dentro del juego. Lo que falta para petos y piernas está en §5.
+
+---
+
+## 0.5. El estudio: qué mide un sprite de armadura de verdad
+
+La primera versión se veía «hecha por un niño» y no bastaba con retocarla a ojo. Se midieron
+**189 iconos de armadura de Calamity** píxel a píxel y se compararon con los de aquí:
+
+| | Calamity | Eternia v1 (5 colores planos) | Eternia v2 |
+|---|---|---|---|
+| Tonos por sprite | **10** (máx 28) | 6 (máx 7) | **13** |
+| Familias de matiz | **5** | 2 | **4** |
+| Saturación media | 44 % (p90 58, máx 81) | 53 % | 45 % |
+| Cambios de color por 100 px | 29 | 26 | 28 |
+
+La densidad de detalle ya era correcta. Lo que faltaba era **información tonal**: con cinco
+colores planos cada placa es un bloque macizo, y eso es exactamente lo que se lee como dibujo
+infantil. Tres conclusiones accionables:
+
+1. **Rampas, no colores.** Tres semillas por set generan 15 tonos: principal (6 pasos),
+   secundario (4), acento (3), contorno + hueco (2).
+2. **Desplazamiento de matiz.** Las sombras tiran hacia el frío (265°) y los brillos hacia el
+   cálido (48°). Es la técnica estándar de pixel art y además es lo que produce las 5 familias
+   de matiz que se miden en Calamity partiendo de un diseño de dos colores.
+3. **El secundario tiene que ser otro MATERIAL.** En v1 el «secundario» era el principal
+   oscurecido — mismo matiz — así que no contaba como familia. Ahora cada set lleva cuero,
+   hueso, latón o lino de verdad junto al metal.
+
+Y una corrección importante sobre la referencia: **la copia del repositorio de Calamity que hay
+en este equipo está guardada en bloques de 2×2** (188 de 189 iconos, 96 de 97 hojas equipadas,
+y también los tiles, que en Terraria no pueden serlo). Es decir, el empaquetado perdió la mitad
+de la resolución. Sirve para siluetas, proporciones y paletas; **no** para juzgar densidad de
+detalle fina. Esto también explica de dónde salía la idea previa de que Murasama estaba dibujada
+a 2×: era el empaquetado, no el arte.
+
+> Calamity se usó **sólo para medir**. No se copió ni un sprite, silueta, patrón, casco,
+> hombrera, cristal ni color característico suyo.
 
 ---
 
@@ -32,22 +72,44 @@ es exactamente el punto que hay que sustituir.
 Lo que comparten TODAS las armaduras de Eternia:
 
 - **32×32**, pixel art 1×, bordes duros, **sin** anti-aliasing ni degradados suaves.
-- **Cinco tonos por set** y nada más: principal, secundario, sombra, brillo, acento.
-  (Los sets con energía añaden un blanco de brillo puntual, nunca como relleno.)
+- **Quince tonos por set**, derivados de tres semillas (principal · secundario · acento) más
+  contorno y hueco. Nunca pintados a mano uno a uno: se generan por rampa, así la progresión
+  tonal es coherente en las 75 piezas.
+- **Anatomía antes que adorno.** Cada pieza se construye sobre un esqueleto y sólo después se
+  decora:
+  - casco → corona · cráneo · **ceja que sobresale** · banda de ojos en su sombra · mejillas
+    que se estrechan · mentón · gorjal
+  - peto → cuello · hombreras de lamas · costillar · bandas abdominales · cinturón · caderas
+  - piernas → cadera · muslo · **rodillera** · espinilla · bota
+- **La forma manda sobre la región.** Cada placa se ilumina por su borde superior y se oscurece
+  por debajo; lo que tenga algo encima recibe su sombra. Es la diferencia entre «una región
+  rellena de un color» y «una placa con volumen».
 - **La silueta identifica, la paleta ambienta.** A 32 px el color se pierde antes que la forma,
-  así que dos sets nunca comparten el mismo tipo de casco *y* de peto.
+  así que ningún set repite la silueta completa, y dentro de una clase no se repite tampoco la
+  pareja casco + peto.
 - **Contorno oscuro de 1 px** propio del set (no negro puro: una versión muy oscura del principal).
+- Más alto que ancho. Un peto más ancho que alto se lee como un banco, no como una coraza.
 - El brillo va **solo donde la ficción lo justifica**, y como acento, no como baño.
+
+Todo esto lo vigila `tests/ArmorSpriteQualitySourceSmokeTest.ps1`, que mide los 75 sprites y
+falla si alguno baja de 10 tonos o 3 familias de matiz, o si su saturación se dispara.
 
 ## 2. Lenguaje por clase
 
+Los nombres son los tipos reales que dibuja el generador, no etiquetas sueltas.
+
 | Clase | Casco | Torso | Piernas | Lectura |
 |---|---|---|---|---|
-| **Guerrero** | Cerrado: `fullhelm`, `horned` | `plate`, `carapace` | `greaves`, `plated` | Macizo, hombreras, ranura de visión estrecha |
-| **Mago** | `hood`, `crown` | `robe`, `cloak` | `skirt` | Tela que cae, silueta ensanchada abajo |
-| **Ranger** | `visor`, `hood` | `coat`, `harness` | `trousers`, `wrapped` | Ligero, correas, bandolera, botas altas |
-| **Invocador** | `skull`, `mask` | `cloak`, `carapace` | `wrapped`, `skirt` | Orgánico, ritual, hueso y marcas |
+| **Guerrero** | `greathelm`, `demonhorn`, `wingedhelm` | `bracedplate`, `pauldronplate`, `chainmail`, `chitin`, `corearmor`, `aegis` | `tassets`, `spurred` | Macizo, hombreras de lamas, ranura de visión estrecha |
+| **Mago** | `deephood`, `diadem` | `robeflow`, `mantle`, `tatters`, `cape` | `robehem` | Tela que cae, silueta ensanchada abajo |
+| **Ranger** | `optic`, `deephood` | `rig`, `duster`, `corearmor` | `wraps`, `spurred`, `techgreaves` | Ligero, correas, bandolera, botas altas |
+| **Invocador** | `beastskull`, `ritualmask` | `cape`, `chitin` | `wraps`, `robehem`, `techgreaves` | Orgánico, ritual, hueso y marcas |
 | **Soul-metal** | Varía por tier | Varía por tier | Varía por tier | Sin clase: el metal responde al Alma que lleves |
+
+Los seis petos nuevos (`bracedplate`, `chainmail`, `mantle`, `duster`, `aegis`, `tatters`)
+existen porque dos sets llegaron a compartir la silueta completa. La respuesta fue darle a uno
+un peto que dijera su concepto — correas remachadas, malla, esclavina, gabán, broquel, harapos —
+en vez de reasignarle uno ajeno.
 
 ## 3. Progresión
 
@@ -61,72 +123,82 @@ El nivel se lee por **cantidad de piezas en la silueta**, no por saturación:
 
 ## 4. Los 25 sets
 
-Paletas en HEX: **principal · secundario · sombra · brillo · acento**.
+Cada set parte de **tres semillas** y de ahí se generan sus 15 tonos: principal (6 pasos),
+material secundario (4), acento (3), más contorno y hueco (2). El **material 2** es lo que
+cambió en esta versión: antes era el principal oscurecido — mismo matiz, así que no aportaba
+nada — y ahora es cuero, hueso, latón o lino de verdad.
+
+Ningún set repite la silueta completa (casco + peto + piernas), y dentro de una misma clase
+no se repite tampoco la pareja casco + peto. Cuando dos sets chocaban, la solución fue darle
+a uno un peto propio de su concepto en vez de barajar los existentes: de ahí salieron
+`bracedplate`, `chainmail`, `mantle`, `duster`, `aegis` y `tatters`.
 
 ### Soul-metal (sin clase — progresión mineral)
 
-| Set | Piezas | Paleta | Idea |
-|---|---|---|---|
-| **Soulstone** | fullhelm · plate · greaves | `9AA0AA 6E7480 3A3E48 C8D0DA B8A24A` | Piedra y hierro basto. El punto de partida: nada brilla todavía |
-| **Animite** | crested · plate · plated | `C0902E 8A6418 4A3408 F0C86A E8E0C0` | Latón con cresta. Primer adorno del mod |
-| **Revenite** | fullhelm · carapace · plated | `2E6A44 1A4028 0C1C12 6ABE84 C43838` | Mineral que se cierra sobre el cuerpo como caparazón; vetas rojas |
-| **Wraithite** | hood · cloak · wrapped | `7A2030 4A0E1A 240408 C4505E F0A0AC` | Capucha y capa: el metal ya no protege, envuelve |
-| **Nullsteel** | crested · plate · plated | `3A2A58 241A3A 0E0818 7A5EB0 B060FF` | Acero del vacío, grieta violeta |
-| **Aetherium** | crown · carapace · plated | `4A8AC8 2A5A94 12283F 9AD0F8 F0F4FF` | Corona y caparazón celeste. Cima del mineral |
+| Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
+|---|---|---|---|---|---|
+| **Soulstone** | greathelm · pauldronplate · tassets | `9AA0AA` | `4A3A2A` | `B8A24A` | Piedra y hierro basto sobre correas de cuero. El punto de partida: nada brilla todavía |
+| **Animite** | wingedhelm · pauldronplate · spurred | `C0902E` | `4A3524` | `E8E0C0` | Latón con cresta y cuero curtido. Primer adorno del mod |
+| **Revenite** | greathelm · chitin · tassets | `2E6A44` | `A89878` | `C43838` | Mineral que se cierra sobre el cuerpo como caparazón, con fijaciones de hueso |
+| **Wraithite** | deephood · cape · wraps | `7A2030` | `B8AC90` | `F0A0AC` | Capucha y capa: el metal ya no protege, envuelve. Herrajes de hueso pálido |
+| **Nullsteel** | wingedhelm · corearmor · techgreaves | `3A2A58` | `9A7A3A` | `B060FF` | Acero del vacío con latón envejecido; la grieta violeta es lo único vivo |
+| **Aetherium** | diadem · corearmor · techgreaves | `4A8AC8` | `C8B268` | `F0F4FF` | Corona y caparazón celeste sobre oro blanco. Cima del mineral |
 
 ### Guerrero
 
-| Set | Piezas | Paleta | Idea |
-|---|---|---|---|
-| **Steelbound** | fullhelm · plate · greaves | `8A5030 5A3018 2A1408 C08050 D8A030` | Hierro remachado, correas de cuero |
-| **Ironknuckle** | horned · plate · greaves | `6E7480 474C58 24272E A8B0BC C43838` | Cuernos cortos, puños reforzados |
-| **Wardplate** | fullhelm · plate · plated | `4A6E9A 2E4668 141F30 8AB0D8 E8D070` | Guardia: escudo hecho armadura |
-| **Ironchain** | horned · plate · plated | `5A5E68 3A3E48 1A1C22 9098A4 B84040` | Cadena y placa, carcelario |
-| **Hemocarnage** | horned · carapace · greaves | `8A1420 5A0810 260406 D0303E FF6070` | Armadura que sangra: placas como costillar |
-| **Aegis Bulwark** | fullhelm · plate · plated | `C8A24A 8A6A20 40300A F8E0A0 6ED0F0` | Oro ceremonial con núcleo azul. Cima de guerrero |
+| Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
+|---|---|---|---|---|---|
+| **Steelbound** | greathelm · bracedplate · tassets | `8A5030` | `4A3524` | `D8A030` | Hierro remachado, correas de cuero |
+| **Ironknuckle** | demonhorn · pauldronplate · tassets | `6E7480` | `3E2E22` | `C43838` | Cuernos cortos, puños reforzados, cuero muy oscuro |
+| **Wardplate** | greathelm · corearmor · spurred | `4A6E9A` | `8A6A2E` | `E8D070` | Guardia: escudo hecho armadura, con roble y latón |
+| **Ironchain** | demonhorn · chainmail · spurred | `5A5E68` | `6A3A20` | `B84040` | Cadena y placa carcelaria, óxido en las juntas |
+| **Hemocarnage** | demonhorn · chitin · spurred | `8A1420` | `B0A488` | `FF6070` | Armadura que sangra: placas como costillar sobre hueso |
+| **Aegis Bulwark** | wingedhelm · aegis · tassets | `C8A24A` | `24406A` | `6ED0F0` | Oro ceremonial sobre acero azul profundo. Cima de guerrero |
 
 ### Mago
 
-| Set | Piezas | Paleta | Idea |
-|---|---|---|---|
-| **Emberweave** | hood · robe · skirt | `A03412 6A1E08 280A04 E87A20 FFD060` | Túnica que arde por dentro |
-| **Everflow** | hood · robe · skirt | `2E7A8A 185060 0A2028 6EC0D0 A8F0FF` | Corriente perpetua; tela que fluye |
-| **Prismatic** | crown · robe · skirt | `C8C0E8 8A80B0 3E3860 FFFFFF E060C0` | Corona y luz refractada |
-| **Blightweave** | hood · cloak · skirt | `4A6A28 2E4416 121C08 8AB050 C8FF60` | Tela enferma, esporas |
-| **Lich Regalia** | crown · robe · skirt | `2A2440 181428 0A0814 5A5080 60E8D0` | Corona de hueso y fuego frío. Cima de mago |
+| Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
+|---|---|---|---|---|---|
+| **Emberweave** | deephood · robeflow · robehem | `A03412` | `3A3038` | `FFD060` | Túnica que arde por dentro, tela carbonizada |
+| **Everflow** | deephood · mantle · robehem | `2E7A8A` | `B8C0B0` | `A8F0FF` | Corriente perpetua; tela que fluye sobre lino pálido |
+| **Prismatic** | diadem · robeflow · robehem | `C8C0E8` | `6A4A9A` | `E060C0` | Corona y luz refractada sobre seda violeta |
+| **Blightweave** | deephood · tatters · robehem | `4A6A28` | `8A8460` | `C8FF60` | Tela enferma y lino podrido, esporas |
+| **Lich Regalia** | diadem · cape · robehem | `2A2440` | `BCB49C` | `60E8D0` | Corona de hueso y fuego frío. Cima de mago |
 
 ### Ranger
 
-| Set | Piezas | Paleta | Idea |
-|---|---|---|---|
-| **Hunter's Garb** | hood · coat · trousers | `6A5432 46351C 20180C A0885C 8A9A48` | Abrigo de caza, sin metal |
-| **Hawkeye Garb** | visor · harness · trousers | `3A6A4A 24462E 0E1E14 72B088 E8C040` | Visor y bandolera; ojo dorado |
-| **Gunslinger Rig** | visor · harness · wrapped | `4A4038 302820 161210 847264 FF9030` | Arnés de pólvora, correas y cartuchos |
-| **Reactor Suit** | visor · harness · plated | `2A4A5A 183038 0A1618 5A98B0 50FFC8` | Traje presurizado, energía verde. Cima de ranger |
+| Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
+|---|---|---|---|---|---|
+| **Hunter's Garb** | deephood · rig · wraps | `6A5432` | `6A6A3A` | `8A9A48` | Abrigo de caza y lona verde oliva, sin metal |
+| **Hawkeye Garb** | optic · rig · wraps | `3A6A4A` | `8A6A44` | `E8C040` | Visor y bandolera de cuero curtido; ojo dorado |
+| **Gunslinger Rig** | optic · duster · spurred | `4A4038` | `A07A30` | `FF9030` | Arnés de pólvora con herrajes de latón, correas y cartuchos |
+| **Reactor Suit** | optic · corearmor · techgreaves | `2A4A5A` | `7A8A94` | `50FFC8` | Traje presurizado con acero gris, energía verde. Cima de ranger |
 
 ### Invocador
 
-| Set | Piezas | Paleta | Idea |
-|---|---|---|---|
-| **Packmaster** | skull · cloak · wrapped | `7A6A4A 50442E 262014 B0A078 C05030` | Cráneo de bestia y pieles |
-| **Alphahide** | skull · carapace · wrapped | `6A4030 44281C 1E120C A0704E E8B040` | Piel del alfa, costillar |
-| **Legion Regalia** | mask · cloak · skirt | `4A2A6A 2E1844 140A1E 8A5EB0 F0C040` | Máscara ritual y capa de mando |
-| **Exoframe** | mask · carapace · plated | `2A5A54 183A36 0A1A18 60A89E A0FF60` | Armazón vivo. Cima de invocador |
+| Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
+|---|---|---|---|---|---|
+| **Packmaster** | beastskull · cape · wraps | `7A6A4A` | `C0B492` | `C05030` | Cráneo de bestia, pieles y hueso |
+| **Alphahide** | beastskull · chitin · wraps | `6A4030` | `BCAC88` | `E8B040` | Piel del alfa sobre costillar de hueso |
+| **Legion Regalia** | ritualmask · cape · robehem | `4A2A6A` | `A88C40` | `F0C040` | Máscara ritual y capa de mando con oro viejo |
+| **Exoframe** | ritualmask · chitin · techgreaves | `2A5A54` | `A8B49C` | `A0FF60` | Armazón vivo, quitina y hueso. Cima de invocador |
 
 ---
 
 ## 5. Qué falta (honesto)
 
-Lo entregado son **iconos y diseño**, es decir la referencia. Lo que NO está hecho:
+1. **Las hojas equipadas de peto y piernas**: `_Body` (360×224) y `_Legs` + `_Arms`
+   (40×1120, 20 fotogramas). Son el grueso del trabajo y tienen que encajar fotograma a
+   fotograma con la animación del jugador; los iconos de `docs/armor-reference/` son la
+   referencia desde la que dibujarlas.
+2. Mientras no existan, peto y piernas **siguen apuntando a su slot vanilla**, que es lo que
+   evita que el mod se rompa al cargar. Cuando existan, se cambian sus dos líneas de
+   `bodySlot`/`legSlot` y nada más.
+3. **Cómo se ven los cascos sobre el jugador en movimiento.** Compilar prueba la API y los
+   tests prueban los archivos y su calidad tonal, pero ninguno de los dos ve el juego. Eso
+   sólo se verifica jugando.
 
-1. **Las hojas equipadas** (`_Head`, `_Body`, `_Arms`, `_Legs`, 20 fotogramas cada una). Son el
-   grueso del trabajo y tienen que encajar fotograma a fotograma con la animación del jugador.
-2. Mientras no existan, cada set debe **seguir apuntando a su slot vanilla**, que es lo que hoy
-   evita que el mod se rompa al cargar.
-
-Cuando existan las hojas de un set, se cambian sus tres líneas de `headSlot`/`bodySlot`/`legSlot`
-y nada más — la clase base ya está preparada para eso.
-
-**Sobre Calamity:** se estudió su filosofía de tiers y diferenciación de clase. No se copió ni un
-sprite, silueta, patrón ni color característico suyo; las formas de aquí se construyen desde
-primitivas propias según la tabla de §2 y §3.
+**Sobre Calamity:** se midieron 189 de sus iconos para extraer *números* — tonos, familias de
+matiz, saturación, densidad — y su filosofía de tiers y diferenciación de clase. No se copió ni
+un sprite, silueta, patrón, casco, hombrera, cristal ni color característico suyo; las formas de
+aquí se construyen desde la anatomía de §1 y las tablas de §2 y §3.

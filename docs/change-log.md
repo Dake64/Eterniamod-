@@ -15,6 +15,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-09 - Armaduras v3: rampas con desplazamiento de matiz y anatomia real
+
+- Objetivo: el dueno rechazo los sprites de armadura ("se ven muy simples, como si los hizo un
+  nino") y pidio estudiar Terraria/Calamity para rehacerlos. Se midio en vez de retocar a ojo.
+- Archivos principales:
+  - docs/armor-design.md (nueva §0.5 con el estudio; §1 §2 §4 reescritas)
+  - docs/armor-reference/*.png (75 piezas regeneradas)
+  - Content/Items/Armor/*Helm.png y *_Head.png (25 iconos + 25 hojas equipadas regenerados)
+  - tests/ArmorSpriteQualitySourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - ESTUDIO. Se midieron 189 iconos de armadura de Calamity pixel a pixel. La densidad de
+    detalle de Eternia ya era correcta (26 cambios de color por 100px vs 29). Lo que faltaba era
+    informacion tonal: 6 tonos y 2 familias de matiz frente a 10 y 5.
+  - HALLAZGO SOBRE LA REFERENCIA. La copia local del repo de Calamity esta guardada en bloques
+    de 2x2 (188/189 iconos, 96/97 hojas equipadas, y tambien los tiles, que en Terraria no
+    pueden serlo). El empaquetado perdio la mitad de la resolucion: sirve para siluetas,
+    proporciones y paletas, no para juzgar densidad fina. Esto corrige la conclusion previa de
+    que Murasama estaba dibujada a 2x -- era el empaquetado.
+  - RAMPAS. Tres semillas por set generan 15 tonos (principal 6, secundario 4, acento 3,
+    contorno+hueco 2) con desplazamiento de matiz: sombras hacia 265 grados, brillos hacia 48.
+  - MATERIAL 2 DE VERDAD. El "secundario" era el principal oscurecido, mismo matiz, y por eso
+    no contaba como familia. Ahora cada set lleva cuero, hueso, laton o lino.
+  - SCULPT. Cada pixel toma su nivel de su posicion dentro de SU placa: borde superior ilumina,
+    inferior oscurece, y lo que tenga otro material encima recibe su sombra (sin acumularse con
+    la luz de borde, que ponia una linea casi negra en cada junta interna).
+  - ANATOMIA. Casco = corona/craneo/ceja que sobresale/banda de ojos en su sombra/mejillas/
+    menton/gorjal. Peto = cuello/hombreras de lamas/costillar/abdomen/cinturon/caderas.
+    Piernas = cadera/muslo/rodillera/espinilla/bota. Antes eran primitivas apiladas.
+  - SEIS PETOS NUEVOS (bracedplate, chainmail, mantle, duster, aegis, tatters) porque el test de
+    siluetas encontro sets que compartian casco Y peto.
+- Verificacion:
+  - Suite 126/126. Compila 0 errores 0 advertencias.
+  - Medido tras el cambio: 13 tonos (Calamity 10), 4 familias (5), saturacion 45% (44%).
+  - Los dos asertos nuevos se comprobaron load-bearing: aplanar un sprite a 5 tonos lo hace
+    fallar nombrandolo, y copiar la silueta de un set en otro tambien.
+  - Aserto de recorte: ninguna pieza toca el borde del lienzo.
+- Pendientes/riesgos:
+  - Solo los CASCOS tienen hoja equipada. _Body (360x224), _Arms y _Legs (40x1120) siguen sin
+    hacerse; peto y piernas siguen tomando prestado su slot vanilla.
+  - Como se ven sobre el jugador en movimiento no lo ve ni el compilador ni los tests.
+
+
 ## 2026-07-16 - Rediseno de armas del Espadachin (tanda 4: SPRITES reales, por nombre)
 
 - El pedido que faltaba de verdad: el diseno del doc estaba, pero las ARMAS seguian con textura

@@ -22,6 +22,30 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-09 - Los sprites de armadura se miden, no se opinan
+
+- Estado: Aceptada
+- Contexto: Tres pasadas seguidas de retoque a ojo sobre las armaduras no convencieron al
+  dueno ("se ven muy simples, como si los hizo un nino"). El mismo patron que ya se dio con las
+  katanas: la intuicion no localizaba el defecto.
+- Decision: Antes de tocar un generador de sprites, MEDIR una muestra grande de arte real y
+  comparar con el propio con la misma herramienta. Para armaduras las metricas utiles son:
+  tonos por sprite, familias de matiz, saturacion media y cambios de color por 100px pintados.
+  Lo que la medicion diga es lo que se cambia; lo demas se deja.
+- Consecuencias:
+  - El defecto salio en dos numeros (6 tonos vs 10, 2 familias vs 5) en vez de en adjetivos, y
+    la correccion fue estructural (rampas con desplazamiento de matiz + un material secundario
+    real) en lugar de cosmetica.
+  - Las metricas quedan fijadas en tests/ArmorSpriteQualitySourceSmokeTest.ps1, con umbrales
+    justificados por la medicion (la saturacion maxima es el p90..max de Calamity, no un numero
+    inventado; el primer umbral que puse a ojo marcaba como error un set dorado legitimo).
+  - Los generadores llevan asertos: recorte de lienzo, y ahora calidad tonal. Un fallo de
+    encuadre o un aplanado de paleta se detectan solos, no en una captura del juego.
+  - Corolario: una referencia externa hay que verificarla antes de creerla. La copia local del
+    repo de Calamity esta a media resolucion (bloques 2x2), lo que invalidaba conclusiones
+    previas sobre densidad de pixel.
+
+
 ## 2026-07-16 - Armadura de subclase: pre-HM por CLASE BASE, HM por SUBCLASE
 
 - Estado: Aceptada (decision del usuario: "quiero que el crecimiento del jugador sea unico").
