@@ -15,6 +15,47 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - La subida de nivel se nota
+
+- Objetivo: el dueno pregunto si subir de nivel tenia animacion y luego pidio "algo vistoso".
+- Que habia: un rectangulo plano con borde de 1px que aparecia con un fundido de 12 ticks y
+  subia 12 px. Sonido Item4, curacion completa y un CombatText dorado. Animacion tecnicamente
+  si, pero pasaba mas desapercibida que abrir un cofre.
+- Archivos principales:
+  - Content/UI/LevelUpBannerUI.cs (reescrito)
+  - Content/Players/EterniaLevelPlayer.cs (efecto en el jugador)
+  - Content/UI/EterniaUI.cs (SoulColor compartido)
+  - tests/UIPixelArtChromeSourceSmokeTest.ps1
+- Cambios:
+  - LINEA DE TIEMPO de 150 ticks en vez de un fundido:
+      0-14    ENTRADA. El panel sobrepasa hasta el 111% y asienta, asi llega con peso en vez
+              de materializarse. Un estallido de 12 rayos sale por detras.
+      14-110  SOSTENIDO. Un barrido especular cruza la placa una vez, como la luz sobre metal
+              golpeado, y el titulo respira.
+      110-150 SALIDA. Se desvanece y sube, que se lee como terminado y no como cortado.
+  - EL BANNER ERA EL ULTIMO RECTANGULO PLANO del mod. Ahora pasa por DrawPanel, asi que tiene
+    las mismas esquinas cortadas, gemas y filigrana que el resto.
+  - SU ACENTO ES EL COLOR DEL ALMA del jugador, no un dorado fijo. Se subio GetSoulColor a
+    EterniaUI; SoulUI, PassiveUI y ClassProgressionUI siguen con su copia privada y deberian
+    pasar a la compartida cuando se toquen.
+  - EN EL JUGADOR, que es donde de verdad estas mirando: un anillo de 44 particulas lanzado
+    hacia fuera y achatado (se lee como onda bajo los pies, no como esfera), una columna de 34
+    que sube mas rapido por el centro, 10 chispas brillantes que SI caen para que no todo flote
+    igual, un segundo sonido con el tono subido y una sacudida corta de camara.
+- Un fallo mio que el render caz  antes de que llegara al juego:
+  - Mi primera curva de entrada devolvia 0.82 justo antes de t=1 y luego un 1.0 duro: el
+    aterrizaje acababa en un tiron, lo contrario del peso que el sobrepaso busca. Se cambio a
+    back-easing, que asienta de verdad en 1.0.
+  - Y en el propio render (no en el C#) escribi $fade para los rayos teniendo $FADE para los
+    ticks de salida: misma variable en PowerShell, asi que el fundido final no aparecia y el
+    render mentia. Cuarta vez que este escollo aparece en el proyecto.
+- Verificacion:
+  - Suite 130/130. Compila 0 errores 0 advertencias.
+  - Se renderizaron 8 fotogramas de la linea de tiempo real con los mismos numeros del C#.
+  - Aserto comprobado disparando (quitar los rayos).
+- Pendientes/riesgos:
+  - Como se siente en juego con el sonido y la sacudida no lo ve ningun test.
+
 ## 2026-09-10 - Los Prototipos dan miedo: valor oscuro, encorvados y con puas
 
 - Objetivo: el dueno dijo que los jefes no intimidaban.
