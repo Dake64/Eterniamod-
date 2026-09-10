@@ -852,3 +852,36 @@ M-DD - Decision
   - `tests/ResponsiveUILayoutSourceSmokeTest.ps1`
   - `tests/UILifecycleSourceSmokeTest.ps1`
 
+
+## 2026-09-10 - Un test de asset debe probar que el juego lo puede USAR, no que el archivo existe
+
+- Estado: Aceptada.
+- Contexto:
+  - El dueno probo el mod y encontro dos cosas rotas: ningun casco se podia equipar,
+    y el Eternal se partia en dos al caminar.
+  - La suite pasaba 131/131 con los dos fallos dentro. Los tests de sprites
+    comprobaban que el PNG existiera y midiera lo correcto. Eso era cierto en ambos
+    casos: los archivos estaban, y median bien.
+  - Lo que faltaba era de codigo, no de arte. Sin `[AutoloadEquip]` nadie registra la
+    hoja `_Head.png`, asi que `GetEquipSlot` devuelve -1 y el casco no entra en la
+    ranura. Y `Main.npcFrameCount` heredado del Guia corta la tira a una altura que
+    no es 56, asi que cada fotograma sale cortado. Ninguno de los dos lanza excepcion.
+- Decision:
+  - Un test de asset tiene que atar el archivo al codigo que lo consume. No basta
+    "existe y mide X"; hay que comprobar la declaracion que hace que el juego lo use:
+    el atributo que lo registra, el numero de fotogramas, la ruta que lo resuelve.
+  - Los numeros que parten un sheet (frame count, ancho de celda) deben ser literales
+    en el archivo del contenido, nunca heredados de un ID vanilla. Heredarlos es
+    invisible hasta que se ve en pantalla.
+  - Todo aserto nuevo se verifica rompiendo el codigo a proposito y viendo que salte.
+    Los dos de esta entrada se verificaron asi.
+- Consecuencias:
+  - El resto de los sprites nuevos (armaduras `_Body`/`_Legs`, bosses, minerales,
+    iconos de UI) merece la misma pasada con la pregunta correcta.
+  - Los tests de sprites dejan de ser solo de imagen: ahora leen el `.cs` tambien, lo
+    que los acopla al codigo a proposito.
+- Archivos relacionados:
+  - `Content/Items/Armor/*Set.cs`
+  - `Content/NPCs/EternalNPC.cs`
+  - `tests/ArmorEquipTextureSourceSmokeTest.ps1`
+  - `tests/EternalNPCSpriteSourceSmokeTest.ps1`
