@@ -19,10 +19,19 @@ $src = Get-Content -Raw $path
 
 # --- The primitives exist ----------------------------------------------------
 
-foreach ($primitive in @("FillChamfered", "DrawChamferedBorder", "Bevel", "Stud", "CornerStuds", "Scanlines")) {
+foreach ($primitive in @("FillChamfered", "DrawChamferedBorder", "Bevel", "Stud", "CornerStuds", "Scanlines",
+                         "Diamond", "Filigree", "DrawInsetPlate")) {
     if ($src -notmatch "static\s+\w+\s+$primitive\s*\(") {
         throw "EterniaUI is missing the '$primitive' pixel-art primitive."
     }
+}
+
+# The RPG furniture specifically. A rivet says a machine was bolted together; a set stone
+# says someone built a window. Corner fittings must be diamonds, and a panel's header must
+# be a tapered rule carrying a stone rather than a plain bar.
+$cornerBody = Get-Content -Raw $path
+if ($cornerBody -notmatch 'CornerStuds[\s\S]{0,600}?Diamond\(') {
+    throw "CornerStuds no longer sets diamonds at the corners; the frame is back to plain rivets."
 }
 
 # --- Each helper actually uses them ------------------------------------------
@@ -49,10 +58,16 @@ function Get-MethodBody($source, $signature) {
 }
 
 $required = @{
-    "public static void DrawPanel("       = @("FillChamfered", "DrawChamferedBorder", "Bevel", "CornerStuds", "Scanlines")
+    "public static void DrawPanel("       = @("FillChamfered", "DrawChamferedBorder", "Bevel", "CornerStuds", "Scanlines", "Filigree")
+    "public static void DrawInsetPlate("  = @("FillChamfered", "DrawChamferedBorder", "Bevel", "Diamond")
     "public static bool DrawButton("      = @("FillChamfered", "DrawChamferedBorder", "Bevel")
     "public static void DrawPill("        = @("FillChamfered", "DrawChamferedBorder", "Bevel")
     "public static void DrawProgressBar(" = @("FillChamfered", "DrawChamferedBorder", "Bevel")
+}
+
+# The segmented bar. A smooth fill is a loading bar; pips are an RPG bar.
+if ((Get-MethodBody $src "public static void DrawProgressBar(") -notmatch "segment") {
+    throw "DrawProgressBar has lost its notches; it is a smooth loading bar again."
 }
 
 foreach ($signature in $required.Keys) {
@@ -89,4 +104,4 @@ if ($src -notmatch 'const\s+int\s+Px\s*=\s*2') {
     throw "The chrome thickness constant (Px = 2) is gone; borders would go back to hairlines."
 }
 
-Write-Host "UI pixel-art chrome smoke test passed (6 primitives, 4 helpers using them, 2px thickness)."
+Write-Host "UI pixel-art chrome smoke test passed (9 primitives, 5 helpers using them, diamonds set, bars notched)."

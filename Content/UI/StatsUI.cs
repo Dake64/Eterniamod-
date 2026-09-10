@@ -105,15 +105,14 @@ namespace Eternia.Content.UI
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
 
-            spriteBatch.Draw(
-                pixel,
-                pointBar,
-                EterniaUI.PanelSurface * 0.78f);
-
-            EterniaUI.DrawBorder(
+            // No bullet: this one holds the summary pills, and a stone next to them would
+            // just be another thing competing for the left edge.
+            EterniaUI.DrawInsetPlate(
                 spriteBatch,
                 pointBar,
-                EterniaUI.Border * 0.45f);
+                EterniaUI.Brand,
+                EterniaUI.PanelSurface * 0.78f,
+                false);
 
             DrawSummaryPills(
                 spriteBatch,
@@ -313,17 +312,13 @@ namespace Eternia.Content.UI
                 Main.LocalPlayer.mouseInterface = true;
             }
 
-            spriteBatch.Draw(
-                pixel,
+            EterniaUI.DrawInsetPlate(
+                spriteBatch,
                 rect,
+                accent,
                 hover
                     ? EterniaUI.PanelSurfaceAlt * 0.94f
                     : EterniaUI.PanelSurface * 0.82f);
-
-            EterniaUI.DrawBorder(
-                spriteBatch,
-                rect,
-                accent * 0.4f);
 
             int actionWidth =
                 System.Math.Clamp(rect.Width / 3, 88, 126);

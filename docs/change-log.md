@@ -15,6 +15,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - La interfaz pasa de "juego" a "RPG"
+
+- Objetivo: el dueno pidio que todas las interfaces tuvieran mas aspecto de RPG.
+- Archivos principales: Content/UI/EterniaUI.cs, Content/UI/StatsUI.cs,
+  tests/UIPixelArtChromeSourceSmokeTest.ps1
+- Cambios:
+  - GEMAS EN VEZ DE REMACHES. Un roblon dice "esto se atornillo"; un rombo engastado dice
+    "alguien construyo esta ventana". Las cuatro esquinas de cada panel llevan ahora una
+    piedra con su cara iluminada arriba-izquierda, misma luz que el resto del cromo.
+  - DOBLE MARCO. Una linea es un borde; dos lineas con hueco entre ellas es una ventana. Se
+    lee a cualquier tamano, asi que las tiras del HUD tambien lo llevan.
+  - FILIGRANA bajo el titulo: una regla que se estrecha en los extremos y lleva una piedra en
+    el centro, en vez de una barra lisa de 2px.
+  - BARRAS SEGMENTADAS. Un relleno liso es una barra de carga; los pips son una barra de RPG,
+    y ademas dejan leer cuanto llevas sin hacer cuentas con la etiqueta.
+  - DrawInsetPlate: las filas de lista como placas HUNDIDAS (bisel invertido), con el acento
+    en el canto izquierdo y una gema de vineta. Se hizo helper NUEVO en vez de cambiar
+    DrawBorder, porque DrawBorder tiene 31 llamadas y casi todas rodean un relleno cuadrado
+    que dibujo otro: darle esquinas cortadas dejaria esos rellenos asomando fuera del borde.
+- Colisiones que hubo que resolver, las dos leyendo el codigo y no suponiendo:
+  - La banda de titulo subio de 52 a 56px: DrawHeader pone el subtitulo en Y+36 y el texto
+    pequeno llega hasta ~Y+52, asi que la regla en Y+54 caia sobre los trazos descendentes.
+  - El boton de cerrar estaba en Y+44 alto 22, o sea a caballo del borde de la banda: la
+    regla le pasaba por debajo y salia por el otro lado. Se movio a la esquina superior
+    derecha de la banda, que es donde va, y la pildora ETERNIA se corrio 32px a la izquierda
+    para dejarle sitio.
+- Verificacion:
+  - Suite 129/129. Compila 0 errores 0 advertencias.
+  - El render de prueba delato un error mio: yo habia dibujado una gema de vineta en cada fila
+    de stats que el codigo NO tenia. En vez de quitarla del render se implemento de verdad
+    (DrawInsetPlate) -- pero la leccion es que el render tiene que reflejar el codigo, no lo
+    que a uno le gustaria que hiciera.
+  - Los asertos nuevos comprobados disparando (quitar las muescas de la barra).
+- Pendientes/riesgos:
+  - Solo StatsUI usa DrawInsetPlate. PassiveUI, BossLogUI y las demas siguen dibujando sus
+    filas con rectangulos planos + DrawBorder; pasarlas al helper es trabajo pendiente.
+  - Como se ve en el juego de verdad sigue sin verificarse.
+
 ## 2026-09-10 - Arreglo: la banda de titulo tachaba el contenido del HUD
 
 - Objetivo: el dueno vio dos fallos en la captura -- el texto "3 Stat points to spend"

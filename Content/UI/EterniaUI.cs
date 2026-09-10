@@ -450,6 +450,35 @@ namespace Eternia.Content.UI
             Fill(spriteBatch, x + 1, y + 1, 1, 1, Color.Lerp(face, Color.White, 0.6f));
         }
 
+        // A set stone. This is the difference between a HUD and an RPG window: a rivet says
+        // a machine was bolted together, a diamond says someone set a stone into the frame.
+        private static void Diamond(
+            SpriteBatch spriteBatch,
+            int cx,
+            int cy,
+            int radius,
+            Color face,
+            Color shade)
+        {
+            for (int dy = -radius; dy <= radius; dy++)
+            {
+                int half = radius - Math.Abs(dy);
+                Fill(spriteBatch, cx - half, cy + dy, half * 2 + 1, 1, shade);
+            }
+
+            // Lit on the upper-left, the same light the rest of the chrome uses.
+            for (int dy = -radius; dy <= 0; dy++)
+            {
+                int half = radius - Math.Abs(dy);
+                Fill(spriteBatch, cx - half, cy + dy, half + 1, 1, face);
+            }
+
+            if (radius >= 2)
+            {
+                Fill(spriteBatch, cx - 1, cy - 1, 1, 1, Color.Lerp(face, Color.White, 0.7f));
+            }
+        }
+
         private static void CornerStuds(
             SpriteBatch spriteBatch,
             Rectangle rect,
@@ -457,10 +486,38 @@ namespace Eternia.Content.UI
             Color shade,
             int inset = 3)
         {
-            Stud(spriteBatch, rect.X + inset, rect.Y + inset, face, shade);
-            Stud(spriteBatch, rect.Right - inset - 4, rect.Y + inset, face, shade);
-            Stud(spriteBatch, rect.X + inset, rect.Bottom - inset - 4, face, shade);
-            Stud(spriteBatch, rect.Right - inset - 4, rect.Bottom - inset - 4, face, shade);
+            int r = 3;
+            int c = inset + r;
+
+            Diamond(spriteBatch, rect.X + c, rect.Y + c, r, face, shade);
+            Diamond(spriteBatch, rect.Right - c - 1, rect.Y + c, r, face, shade);
+            Diamond(spriteBatch, rect.X + c, rect.Bottom - c - 1, r, face, shade);
+            Diamond(spriteBatch, rect.Right - c - 1, rect.Bottom - c - 1, r, face, shade);
+        }
+
+        // A rule that tapers at both ends and carries a stone in the middle. A plain 2px bar
+        // under a title is chrome; this is a piece of furniture, which is what the difference
+        // between "a game UI" and "an RPG UI" mostly comes down to.
+        private static void Filigree(
+            SpriteBatch spriteBatch,
+            int x,
+            int y,
+            int width,
+            Color accent,
+            Color shade)
+        {
+            if (width < 48)
+            {
+                Fill(spriteBatch, x, y, width, Px, accent * 0.85f);
+                return;
+            }
+
+            Fill(spriteBatch, x + 10, y, width - 20, 1, accent * 0.85f);
+            Fill(spriteBatch, x + 22, y + 1, width - 44, 1, accent * 0.40f);
+
+            Diamond(spriteBatch, x + width / 2, y, 3, accent, shade);
+            Diamond(spriteBatch, x + 14, y, 2, accent * 0.75f, shade);
+            Diamond(spriteBatch, x + width - 15, y, 2, accent * 0.75f, shade);
         }
 
         // Two-pixel banding. Not decoration: it gives a large flat fill a visible pixel
@@ -509,9 +566,12 @@ namespace Eternia.Content.UI
             // across the chips. Anything shorter than a window gets frame and fill only.
             bool hasHeader = rect.Height >= 140;
 
+            // 56, not 52. DrawHeader puts its subtitle at panel.Y+36 and small text runs to
+            // about +52, so a rule at +54 sat right on the descenders. Four more pixels is
+            // the whole fix and it costs nothing.
             int bandHeight =
                 hasHeader
-                    ? 52
+                    ? 56
                     : Math.Max(0, rect.Height / 3);
 
             if (bandHeight > Chamfer)
@@ -539,11 +599,29 @@ namespace Eternia.Content.UI
 
             if (hasHeader)
             {
-                Fill(spriteBatch, inner.X, inner.Y + bandHeight, inner.Width, Px, accent * 0.85f);
+                Filigree(
+                    spriteBatch,
+                    inner.X,
+                    inner.Y + bandHeight,
+                    inner.Width,
+                    accent * opacity,
+                    PanelShadow * opacity);
+
                 Fill(spriteBatch, inner.X, inner.Y + bandHeight + Px, inner.Width, 1, PanelShadow * opacity);
             }
 
             Bevel(spriteBatch, inner, PanelHighlight * (opacity * 0.85f), PanelShadow * opacity, Px);
+
+            // The second frame. One line is a border; two lines with a gap between them is a
+            // window someone built -- it is the cheapest RPG tell there is, and it reads at
+            // any panel size, so the HUD strips get it too.
+            Rectangle keyline =
+                new Rectangle(rect.X + 5, rect.Y + 5, rect.Width - 10, rect.Height - 10);
+
+            if (keyline.Width > 24 && keyline.Height > 20)
+            {
+                DrawChamferedBorder(spriteBatch, keyline, accent * (opacity * 0.32f), Chamfer - 2, 1);
+            }
 
             // A keyline around the content well, so the body is a recessed area inside the
             // frame rather than the frame's own surface. Only where there is a header to
@@ -570,6 +648,40 @@ namespace Eternia.Content.UI
             DrawChamferedBorder(spriteBatch, rect, PanelOutline * opacity, Chamfer, Px);
 
             CornerStuds(spriteBatch, rect, accent * 0.9f, PanelShadow * opacity, 3);
+        }
+
+        // A row in a list, drawn as a plate set INTO the panel rather than painted on it:
+        // cut corners, an inverted bevel so it reads as a recess, the accent along its left
+        // edge and a set stone as the bullet.
+        //
+        // This is a new helper rather than a change to DrawBorder. DrawBorder has 31 callers
+        // and most of them outline a square fill that something else drew -- giving it cut
+        // corners would leave those fills poking out past their own outline.
+        public static void DrawInsetPlate(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color accent,
+            Color fill,
+            bool bullet = true)
+        {
+            const int Chamfer = 3;
+
+            FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
+
+            Rectangle face =
+                new Rectangle(rect.X + 1, rect.Y + 1, rect.Width - 2, rect.Height - 2);
+
+            FillChamfered(spriteBatch, face, fill, Chamfer - 1);
+            Bevel(spriteBatch, face, PanelHighlight * 0.55f, PanelShadow, Px, false);
+
+            Fill(spriteBatch, face.X, face.Y + Chamfer, 3, face.Height - Chamfer * 2, accent);
+
+            DrawChamferedBorder(spriteBatch, rect, accent * 0.42f, Chamfer, 1);
+
+            if (bullet && rect.Height >= 20)
+            {
+                Diamond(spriteBatch, rect.X + 11, rect.Y + rect.Height / 2, 3, accent, PanelShadow);
+            }
         }
 
         public static void DrawBorder(
@@ -645,9 +757,11 @@ namespace Eternia.Content.UI
 
             if (showBrandPill)
             {
+                // Set in far enough to leave the close button its corner. Every panel that
+                // shows this pill is a window, and every window has a close button.
                 DrawPill(
                     spriteBatch,
-                    new Rectangle(panel.Right - brandWidth - 26, panel.Y + 14, brandWidth, 24),
+                    new Rectangle(panel.Right - brandWidth - 58, panel.Y + 14, brandWidth, 24),
                     "ETERNIA",
                     accent,
                     0.56f);
@@ -734,10 +848,13 @@ namespace Eternia.Content.UI
             Rectangle panel,
             Color accent)
         {
+            // In the title band's top-right corner, which is where a close button belongs
+            // anyway. At panel.Y+44 it straddled the band's bottom edge, so the header rule
+            // ran underneath it and came out the other side.
             Rectangle closeRect =
                 new Rectangle(
-                    panel.Right - 44,
-                    panel.Y + 44,
+                    panel.Right - 46,
+                    panel.Y + 15,
                     26,
                     22);
 
@@ -1085,6 +1202,16 @@ namespace Eternia.Content.UI
                         fill.Height,
                         Color.Lerp(accent, Color.White, 0.75f));
                 }
+            }
+
+            // Notches. A smooth fill is a loading bar; pips are an RPG bar, and they also let
+            // a player read roughly how far along they are without doing arithmetic on the
+            // label. Spaced so a short bar gets a few and a wide one does not turn into a comb.
+            int segment = Math.Max(16, well.Width / 14);
+
+            for (int x = well.X + segment; x < well.Right - 2; x += segment)
+            {
+                Fill(spriteBatch, x, well.Y + 2, 1, well.Height - 4, PanelShadow * 0.85f);
             }
 
             DrawChamferedBorder(spriteBatch, rect, PanelOutline, 2, 1);
