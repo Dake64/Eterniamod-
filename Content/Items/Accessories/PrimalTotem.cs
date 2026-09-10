@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // grants a further +25% summon damage. The burst build.
     public class PrimalTotem : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/PrimalTotem";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 280);
 

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,9 +6,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     public class TrainingBow : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 32;

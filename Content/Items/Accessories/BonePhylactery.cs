@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // cost is Reserved Life, so this is straight breathing room.
     public class BonePhylactery : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/BonePhylactery";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 70);
 

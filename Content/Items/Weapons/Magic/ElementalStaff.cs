@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -19,9 +19,6 @@ namespace Eternia.Content.Items.Weapons.Magic
     public abstract class ElementalStaff : ModItem
     {
         public abstract int Element { get; }
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Magic/ElementalApprenticeStaff";
 
         public override void SetStaticDefaults()
         {

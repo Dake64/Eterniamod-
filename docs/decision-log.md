@@ -20,6 +20,28 @@ M-DD - Decision
 - Archivos relacionados:
 ```
 
+
+## 2026-09-10 - El arte de item se deriva del item, no de una tabla
+
+- Estado: Aceptada
+- Contexto: 303 items sin arte. Mantener a mano una tabla de forma y color para cada uno es
+  inviable y se desincroniza en cuanto alguien anade un arma.
+- Decision: la FORMA de un item la decide su clase base y su nombre; la PALETA la decide el
+  material que su nombre nombra. Nada de tablas por item salvo donde la identidad no esta en
+  un material (accesorios: forma+montura+marca; pociones: el liquido).
+- Consecuencias:
+  - Anadir un arma nueva le da sprite automaticamente y coherente con su tier, sin tocar el
+    generador. Un arma llamada "MythrilRipper" sale de mithril porque lo dice su nombre.
+  - La unicidad NO puede reclamarse sobre una firma calculada: hay que reclamarla sobre los
+    pixeles renderizados, porque dos firmas distintas pueden producir la misma imagen.
+  - Corolario general que ya se repite en este proyecto: "saltar si el archivo existe" es una
+    proteccion falsa. Protegio los restos de ejecuciones fallidas y dejo 76 armas con arte
+    viejo. Si un generador es la fuente de verdad, regenera siempre y protege lo hecho a mano
+    con una lista explicita.
+  - Corolario sobre el esculpido: una regla pensada para un detalle pequeno (el nucleo caliente
+    de una gema de 2px) rompe todo lo grande que use el mismo material. Las reglas de sombreado
+    tienen que depender del TAMANO de la region, no solo de su material.
+
 ## 2026-09-10 - Un fallo visual se nombra, no se retoca
 
 - Estado: Aceptada

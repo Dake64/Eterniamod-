@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. Concentration charges 25% faster -- you draw a good shot sooner.
     public class HuntersLens : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/HuntersLens";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

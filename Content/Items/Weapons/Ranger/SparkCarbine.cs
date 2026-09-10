@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,9 +9,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Early pre-Hardmode prototype. A light, fast carbine. Plain gun -- no Temperature.
     public class SparkCarbine : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 40;

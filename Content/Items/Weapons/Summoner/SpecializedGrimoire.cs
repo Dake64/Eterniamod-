@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -29,9 +29,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
 
         // A one-line summary of what this Grimoire does to the army (for the tooltip).
         protected virtual string StyleLine => null;
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Summoner/BeginnerNecromancyBook";
 
         protected void SetGrimoireDefaults(int damage, int rare)
         {

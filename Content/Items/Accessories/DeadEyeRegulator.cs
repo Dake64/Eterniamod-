@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // rampage" build, instead of the "reach it faster" one.
     public class DeadEyeRegulator : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/DeadEyeRegulator";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 280);
 

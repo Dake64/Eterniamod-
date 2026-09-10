@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,6 +11,8 @@ namespace Eternia.Content.Items.Accessories
     // the uptime build.
     public class FusionCapacitor : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/FusionCapacitor";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

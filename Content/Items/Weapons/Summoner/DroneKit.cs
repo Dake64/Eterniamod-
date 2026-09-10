@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -14,10 +14,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
     public abstract class DroneKit : ModItem
     {
         protected abstract int DroneType { get; }
-
-        // Reuse the class-Soul art until real sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
 
         protected void SetKitDefaults(int damage, int useTime, int rare, int mana = 10)
         {

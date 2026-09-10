@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,9 +11,6 @@ namespace Eternia.Content.Items.Weapons.Boss
     // energy crescent, echoing the sword module the machine fought you with.
     public class SoulforgedSabre : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/WarriorSoul";
-
         public override void SetDefaults()
         {
             Item.damage = 46;

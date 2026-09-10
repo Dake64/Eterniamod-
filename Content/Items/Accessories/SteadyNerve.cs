@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // This cuts that loss by 65%, so you can hold a charge through a brawl. The survivalist pick.
     public class SteadyNerve : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/SteadyNerve";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 260);
 

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -49,6 +49,8 @@ namespace Eternia.Content.Items.Armor
 
     public class NullsteelChest : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/NullsteelChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 22, rare: ItemRarityID.Lime, valueSilver: 520);
@@ -64,6 +66,8 @@ namespace Eternia.Content.Items.Armor
 
     public class NullsteelGreaves : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/NullsteelGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Lime, valueSilver: 400);

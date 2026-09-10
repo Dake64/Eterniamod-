@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -45,6 +45,8 @@ namespace Eternia.Content.Items.Armor
 
     public class SteelboundChest : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/SteelboundChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 9, rare: ItemRarityID.Orange, valueSilver: 80);
@@ -64,6 +66,8 @@ namespace Eternia.Content.Items.Armor
 
     public class SteelboundGreaves : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/SteelboundGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Orange, valueSilver: 60);

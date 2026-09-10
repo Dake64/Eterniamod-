@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -13,9 +13,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // texture until real art exists.
     public class WoodenShield : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         // --- Aura identity ---
         public int AuraPulseInterval => 20;      // ~0.33s between pulses
         public float AuraRadius => 72f;          // ~4.5 tiles

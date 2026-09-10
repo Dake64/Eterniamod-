@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // lasts 4 seconds longer -- so you commit to an element and ride the wave.
     public class PrimalConvergence : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/PrimalConvergence";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 300);
 

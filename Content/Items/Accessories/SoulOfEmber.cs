@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -7,6 +7,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode, for ANY Mage -- something to wear before you know which subclass you are.
     public class SoulOfEmber : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/SoulOfEmber";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Blue, 40);
 

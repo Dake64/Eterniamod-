@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. Momentum bleeds away 30% slower, so a missed beat does not cost you the run.
     public class RecoilDamper : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/RecoilDamper";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

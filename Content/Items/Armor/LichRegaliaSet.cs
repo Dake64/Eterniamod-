@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,6 +48,8 @@ namespace Eternia.Content.Items.Armor
 
     public class LichRegaliaRobe : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/LichRegaliaRobe";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Yellow, valueSilver: 340);
@@ -70,6 +72,8 @@ namespace Eternia.Content.Items.Armor
 
     public class LichRegaliaLeggings : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/LichRegaliaLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 11, rare: ItemRarityID.Yellow, valueSilver: 280);

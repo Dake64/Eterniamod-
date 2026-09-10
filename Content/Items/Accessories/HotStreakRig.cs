@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Hardmode. Momentum builds 45% faster -- you reach Dead Eye in a fraction of the time.
     public class HotStreakRig : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/HotStreakRig";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

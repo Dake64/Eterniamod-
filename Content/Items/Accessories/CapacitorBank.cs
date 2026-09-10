@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. The Power Core charges 30% faster.
     public class CapacitorBank : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/CapacitorBank";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

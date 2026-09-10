@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -29,10 +29,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected virtual int EnergyProjectile =>
             ModContent.ProjectileType<EnergyBolt>();
-
-        // Reuse the Ranger class-Soul art until real sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
 
         protected void SetEnergyDefaults(
             int damage,

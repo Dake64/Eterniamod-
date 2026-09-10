@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. Command charges 30% faster -- Overclock comes around sooner.
     public class CommandersSigil : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/CommandersSigil";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

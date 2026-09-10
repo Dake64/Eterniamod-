@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,9 +11,6 @@ namespace Eternia.Content.Items.Weapons.Magic
     // scepter has to work before the Wall of Flesh decides who you become.
     public class ReveniteScepter : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/MageSoul";
-
         public override void SetDefaults()
         {
             Item.width = 38;

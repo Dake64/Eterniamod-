@@ -1,4 +1,4 @@
-using Eternia.Content.Projectiles;
+﻿using Eternia.Content.Projectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,9 +7,6 @@ namespace Eternia.Content.Items.Weapons.Magic
 {
     public class ApprenticeWand : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Magic/ElementalApprenticeStaff";
-
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;

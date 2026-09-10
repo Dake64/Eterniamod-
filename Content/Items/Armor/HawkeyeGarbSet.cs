@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -46,6 +46,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HawkeyeGarbChest : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HawkeyeGarbChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 15, rare: ItemRarityID.Lime, valueSilver: 300);
@@ -65,6 +67,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HawkeyeGarbLeggings : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HawkeyeGarbLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,9 +8,6 @@ namespace Eternia.Content.Items.Weapons.Fighter
     // weapon traits that never touch the Combo. NOTE: placeholder texture reused.
     public class LuminiteKnuckles : ModItem, IFistWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet";
-
         public override void SetDefaults()
         {
             Item.width = 42;

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,9 +10,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // A cheap first tech weapon that teaches the Energy Gunner's firing rhythm.
     public class CoilPistol : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 32;

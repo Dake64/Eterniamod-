@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,6 +11,8 @@ namespace Eternia.Content.Items.Accessories
     // always, and the Overdrive shield hardens by a further 20.
     public class ReactivePlating : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/ReactivePlating";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 280);
 

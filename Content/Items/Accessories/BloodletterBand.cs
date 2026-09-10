@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. You bank Crimson Trail 30% faster off every bleeding wound.
     public class BloodletterBand : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/BloodletterBand";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

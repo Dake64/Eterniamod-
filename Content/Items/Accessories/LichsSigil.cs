@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // reserve in full -- this is the glass-cannon Necromancer.
     public class LichsSigil : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/LichsSigil";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 300);
 

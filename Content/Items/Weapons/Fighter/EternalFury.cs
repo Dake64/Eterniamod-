@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,9 +10,6 @@ namespace Eternia.Content.Items.Weapons.Fighter
     // subclass alone powers. NOTE: placeholder texture reused until real art exists.
     public class EternalFury : ModItem, IFistWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet";
-
         public override void SetDefaults()
         {
             Item.width = 44;

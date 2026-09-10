@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // The "raise a bigger army" build.
     public class SoulConduit : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/SoulConduit";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 220);
 

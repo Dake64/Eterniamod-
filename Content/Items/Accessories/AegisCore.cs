@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // the aura already scales with Defense, the defense it grants feeds back into itself.
     public class AegisCore : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/AegisCore";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 220);
 

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -7,6 +7,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode, for ANY Warrior -- something to wear before you know which subclass you are.
     public class SoulOfSteel : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/SoulOfSteel";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Blue, 40);
 

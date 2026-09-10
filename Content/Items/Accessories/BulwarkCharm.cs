@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. Your defensive aura projects 12% wider.
     public class BulwarkCharm : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/BulwarkCharm";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

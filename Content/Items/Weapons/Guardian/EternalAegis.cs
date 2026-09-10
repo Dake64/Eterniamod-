@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -14,9 +14,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // until real art exists.
     public class EternalAegis : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         public int AuraPulseInterval => 14;
         public float AuraRadius => 108f;
         public Color AuraColor => new Color(235, 180, 120);

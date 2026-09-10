@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -51,6 +51,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ExoframeChest : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ExoframeChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 340);
@@ -74,6 +76,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ExoframeGreaves : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ExoframeGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 280);

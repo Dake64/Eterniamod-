@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -12,9 +12,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // subclass-locked. Reuses the TrainingShield texture until real art exists.
     public class EmberShield : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         public int AuraPulseInterval => 16;
         public float AuraRadius => 94f;
         public Color AuraColor => new Color(240, 130, 50);

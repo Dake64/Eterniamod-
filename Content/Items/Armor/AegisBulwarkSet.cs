@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,6 +48,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AegisBulwarkChest : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AegisBulwarkChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 24, rare: ItemRarityID.Lime, valueSilver: 300);
@@ -70,6 +72,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AegisBulwarkGreaves : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AegisBulwarkGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Lime, valueSilver: 240);

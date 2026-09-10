@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -15,10 +15,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // OnBulletHit (dispatched by GunnerGunGlobalProjectile).
     public abstract class GunnerGun : ModItem
     {
-        // Reuse the Ranger class-Soul art until real gun sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         protected virtual int BulletsPerShot => 1;
         protected virtual float SpreadDegrees => 0f;
 

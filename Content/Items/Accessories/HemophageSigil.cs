@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Hardmode. Crimson Trail floods in 60% faster -- your technique comes back around constantly.
     public class HemophageSigil : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/HemophageSigil";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

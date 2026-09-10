@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. The pack whips itself into a fury 30% faster.
     public class AlphasFang : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/AlphasFang";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

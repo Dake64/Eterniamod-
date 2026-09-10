@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // calms down, so Primal Roar is always close.
     public class BeastlordsCollar : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/BeastlordsCollar";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

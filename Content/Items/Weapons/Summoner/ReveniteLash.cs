@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,9 +12,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // projectile rather than a subclass-locked one.
     public class ReveniteLash : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 40;

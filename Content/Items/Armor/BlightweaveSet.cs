@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -46,6 +46,8 @@ namespace Eternia.Content.Items.Armor
 
     public class BlightweaveRobe : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/BlightweaveRobe";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 320);
@@ -68,6 +70,8 @@ namespace Eternia.Content.Items.Armor
 
     public class BlightweaveLeggings : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/BlightweaveLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 9, rare: ItemRarityID.Yellow, valueSilver: 260);

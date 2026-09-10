@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // subclass you took.
     public class EternalBulwark : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/EternalBulwark";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Red, 600);
 

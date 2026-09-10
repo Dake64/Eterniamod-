@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Accessories
@@ -20,24 +20,22 @@ namespace Eternia.Content.Items.Accessories
         }
     }
 
-    // Class-flavoured bases -- they only exist to point at the right placeholder art.
+    // Class-flavoured bases. They used to exist only to point every accessory at its class
+    // Soul as placeholder art; each accessory now has its own icon, so what they carry is the
+    // class relationship the set bonuses and progression checks read.
     public abstract class WarriorAccessory : EterniaAccessory
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/WarriorSoul";
     }
 
     public abstract class MageAccessory : EterniaAccessory
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/MageSoul";
     }
 
     public abstract class RangerAccessory : EterniaAccessory
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/RangerSoul";
     }
 
     public abstract class SummonerAccessory : EterniaAccessory
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/SummonerSoul";
     }
 }

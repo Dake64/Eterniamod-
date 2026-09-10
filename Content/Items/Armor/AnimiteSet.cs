@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -49,6 +49,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AnimiteChest : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AnimiteChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 6, rare: ItemRarityID.Blue, valueSilver: 55);
@@ -67,6 +69,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AnimiteGreaves : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AnimiteGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 5, rare: ItemRarityID.Blue, valueSilver: 40);

@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -13,9 +13,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // texture until real art exists.
     public class PlaguebringerWall : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         public int AuraPulseInterval => 15;
         public float AuraRadius => 96f;
         public Color AuraColor => new Color(150, 210, 90);

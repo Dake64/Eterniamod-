@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -13,9 +13,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Plain gun -- no Temperature.
     public class PulseLauncher : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 48;

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -43,6 +43,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HuntersGarbChest : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HuntersGarbChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Orange, valueSilver: 80);
@@ -62,6 +64,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HuntersGarbLeggings : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HuntersGarbLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 5, rare: ItemRarityID.Orange, valueSilver: 60);

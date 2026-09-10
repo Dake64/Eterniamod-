@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // longer. The "flood the field" build.
     public class OverclockGovernor : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/OverclockGovernor";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 300);
 

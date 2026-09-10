@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,6 +8,8 @@ namespace Eternia.Content.Items.Accessories
     // (Ferocity, the Power Core, Command/Legion).
     public class EternalCrown : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/EternalCrown";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Red, 600);
 

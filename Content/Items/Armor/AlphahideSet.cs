@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -49,6 +49,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AlphahideChest : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AlphahideChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.Yellow, valueSilver: 320);
@@ -71,6 +73,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AlphahideGreaves : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AlphahideGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 260);

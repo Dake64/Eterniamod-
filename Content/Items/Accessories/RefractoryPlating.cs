@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,6 +12,8 @@ namespace Eternia.Content.Items.Accessories
     // play the Energy Gunner wants. Costs you cooling, so the lockouts hurt in tempo instead.
     public class RefractoryPlating : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/RefractoryPlating";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 320);
 

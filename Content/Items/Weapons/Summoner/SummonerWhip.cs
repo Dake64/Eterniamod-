@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,10 +11,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
     public abstract class SummonerWhip : ModItem
     {
         protected abstract int WhipProjectile { get; }
-
-        // Reuse the class-Soul art until real whip sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
 
         protected void SetWhipDefaults(
             int damage, int useTime, int rare, float knockBack = 3f, float shootSpeed = 4.5f)

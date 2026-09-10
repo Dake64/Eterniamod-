@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -42,6 +42,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HemocarnageChest : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HemocarnageChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 17, rare: ItemRarityID.LightPurple, valueSilver: 260);
@@ -64,6 +66,8 @@ namespace Eternia.Content.Items.Armor
 
     public class HemocarnageGreaves : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/HemocarnageGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 200);

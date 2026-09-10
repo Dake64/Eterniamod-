@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Pre-Hardmode. You flow between elements faster (switch cooldown -10 ticks).
     public class AttunementCharm : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/AttunementCharm";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 60);
 

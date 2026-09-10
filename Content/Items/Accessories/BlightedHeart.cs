@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // Cursed Mage is a risk/reward class -- this is the accessory that says so out loud.
     public class BlightedHeart : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/BlightedHeart";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 320);
 

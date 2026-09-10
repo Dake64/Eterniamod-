@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,6 +8,8 @@ namespace Eternia.Content.Items.Accessories
     // (Temperature, Concentration, Momentum).
     public class EternalSight : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/EternalSight";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Red, 600);
 

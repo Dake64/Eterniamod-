@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,6 +48,8 @@ namespace Eternia.Content.Items.Armor
 
     public class PrismaticRobe : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/PrismaticRobe";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 280);
@@ -70,6 +72,8 @@ namespace Eternia.Content.Items.Armor
 
     public class PrismaticLeggings : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/PrismaticLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.LightPurple, valueSilver: 220);

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // back without losing your chain. The "never drop it" build.
     public class EndlessRhythm : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/EndlessRhythm";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 260);
 

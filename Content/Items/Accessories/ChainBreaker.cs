@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,6 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Hardmode. Raises the Combo ceiling by 8 -- a bigger cap means a bigger payoff at the top.
     public class ChainBreaker : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/ChainBreaker";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

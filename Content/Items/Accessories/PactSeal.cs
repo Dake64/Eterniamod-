@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // with Corruption come online immediately.
     public class PactSeal : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/PactSeal";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 220);
 

@@ -15,6 +15,53 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - 303 items dejan de compartir cuatro iconos placeholder
+
+- Objetivo: el dueno pidio sprites para "los demas items, como los accesorios y las demas
+  armas". Practicamente nada del mod tenia arte propio fuera de las katanas, los cascos y los
+  minerales.
+- Archivos principales:
+  - docs/item-sprites.md (nuevo)
+  - Content/Items/{Accessories,Weapons,Armor,Consumables,Materials,Souls,Bosses}/*.png
+  - los .cs correspondientes: se quitaron los Texture placeholder
+  - tests/ItemSpriteSourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - LO QUE HABIA. Los 44 accesorios eran uno de cuatro iconos de Alma de clase: todos los
+    accesorios de guerrero ERAN el Alma del Guerrero. Los 50 petos y grebas, igual. Las 21
+    armas de energia eran el Alma del Ranger, los 12 guanteletes el Guantelete de
+    Entrenamiento, los 12 escudos el Escudo de Entrenamiento. Y los 5 iconos de Alma de clase
+    resultaron ser LA IMAGEN "MOD" QUE TRAE TMODLOADER POR DEFECTO -- nunca fueron arte.
+  - 50 iconos de peto y grebas: el arte ya existia en docs/armor-reference, solo habia que
+    conectarlo.
+  - 44 accesorios: forma + montura + marca (16 x 5 x 8), asi que ninguno repite combinacion.
+  - 169 armas: la FORMA sale de la clase base y del nombre, la PALETA del material que el
+    nombre nombra. Sin tabla de 169 filas que mantener.
+  - 40 consumibles, materiales, almas y maldiciones.
+  - Se quitaron 28 overrides de Texture placeholder y las 9 lineas de las bases de clase.
+    Ahora cada item autocarga el PNG que tiene al lado, como ya hacian las katanas.
+  - EL "YA TENIA ARTE" ERA BASURA. La primera version del generador se saltaba los PNG
+    existentes para proteger trabajo manual; lo que protegia eran los restos de mis propias
+    ejecuciones fallidas, y 76 armas se quedaron con arte viejo. Ahora se regenera todo.
+  - RECLAMAR LA FIRMA NO BASTA. Un giro de 7 grados de matiz sobre un acento desaturado
+    redondea al mismo RGB: dos armas con firmas distintas salian identicas byte a byte. Lo que
+    se reclama son los PIXELES RENDERIZADOS.
+  - UN AREA GRANDE DE ACENTO SALIA COMO BORRON. La regla de esculpido ponia todo pixel interior
+    de material C en la punta de la rampa, lo cual vale para una gema de 2px y arruina un orbe,
+    un umbo de escudo o un emblema de tomo. Ahora cuenta los OCHO vecinos, asi el nucleo
+    caliente es pequeno y el borde tiene gradiente.
+- Verificacion:
+  - Suite 128/128. Compila 0 errores 0 advertencias.
+  - 371 clases de item: todas resuelven textura, ningun par envia la misma imagen.
+  - Los tres asertos del test nuevo comprobados disparando: borrar un PNG, copiar el icono de
+    un accesorio en otro, y dejar un placeholder de Alma.
+  - La asercion de recorte del generador cazo cuatro casos en el primer intento (el latigo, el
+    estandarte, la mena y el nucleo saliendose del lienzo).
+- Pendientes/riesgos:
+  - Como se ve todo en el JUEGO: en la mano, girando al atacar, a escala real. Ni el compilador
+    ni los tests ven el juego. Con 303 sprites generados es seguro que varios pediran una
+    segunda pasada a ojo.
+  - Promotion sigue apuntando al arte de otras armas, que es lo correcto para esos items.
+
 ## 2026-09-10 - Los seis minerales dejan de ser prestamos de vanilla
 
 - Objetivo: el dueno pidio cambiar tambien los sprites de los minerales. No tenian arte propio

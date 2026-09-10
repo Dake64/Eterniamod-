@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -52,6 +52,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ReveniteChest : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ReveniteChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 8, rare: ItemRarityID.Green, valueSilver: 110);
@@ -70,6 +72,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ReveniteGreaves : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ReveniteGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Green, valueSilver: 80);

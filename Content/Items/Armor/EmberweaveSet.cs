@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -44,6 +44,8 @@ namespace Eternia.Content.Items.Armor
 
     public class EmberweaveRobe : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/EmberweaveRobe";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 6, rare: ItemRarityID.Orange, valueSilver: 80);
@@ -66,6 +68,8 @@ namespace Eternia.Content.Items.Armor
 
     public class EmberweaveLeggings : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/EmberweaveLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 4, rare: ItemRarityID.Orange, valueSilver: 60);

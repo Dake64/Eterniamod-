@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,9 +10,6 @@ namespace Eternia.Content.Items.Weapons.Magic
     // The Nullsteel rung of the Mage ladder: dense soul-metal that conducts a heavy bolt.
     public class NullsteelScepter : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/MageSoul";
-
         public override void SetDefaults()
         {
             Item.width = 40;

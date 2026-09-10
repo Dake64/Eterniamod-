@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -48,6 +48,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ReactorSuitChest : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ReactorSuitChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 320);
@@ -68,6 +70,8 @@ namespace Eternia.Content.Items.Armor
 
     public class ReactorSuitGreaves : RangerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/ReactorSuitGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);

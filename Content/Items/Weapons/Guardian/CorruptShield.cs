@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -15,9 +15,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // Reuses the TrainingShield texture until real art exists.
     public class CorruptShield : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         public int AuraPulseInterval => 18;
         public float AuraRadius => 84f;
         public Color AuraColor => new Color(150, 90, 170);

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,6 +11,8 @@ namespace Eternia.Content.Items.Accessories
     // wants to LIVE in the critical zone.
     public class HeatSinkArray : RangerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/HeatSinkArray";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 200);
 

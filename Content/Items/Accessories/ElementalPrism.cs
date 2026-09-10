@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // weave all five elements in a single fight.
     public class ElementalPrism : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/ElementalPrism";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 220);
 

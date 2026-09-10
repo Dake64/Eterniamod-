@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -14,9 +14,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class ExperimentalPlasmaShotgun : ModItem
     {
         private const int Pellets = 5;
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
 
         public override void SetDefaults()
         {

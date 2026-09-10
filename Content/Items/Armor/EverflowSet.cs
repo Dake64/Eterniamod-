@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -58,6 +58,8 @@ namespace Eternia.Content.Items.Armor
 
     public class EverflowRobe : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/EverflowRobe";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 260);
@@ -80,6 +82,8 @@ namespace Eternia.Content.Items.Armor
 
     public class EverflowLeggings : MageArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/EverflowLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.LightPurple, valueSilver: 200);

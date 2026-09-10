@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -11,6 +11,8 @@ namespace Eternia.Content.Items.Accessories
     // step onto that ladder.
     public class CursedTalisman : MageAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/CursedTalisman";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Green, 70);
 

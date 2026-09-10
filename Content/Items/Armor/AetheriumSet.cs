@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -47,6 +47,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AetheriumChest : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AetheriumChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Pink, valueSilver: 340);
@@ -62,6 +64,8 @@ namespace Eternia.Content.Items.Armor
 
     public class AetheriumGreaves : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/AetheriumGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Pink, valueSilver: 260);

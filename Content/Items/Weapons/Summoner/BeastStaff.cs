@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -16,10 +16,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
     {
         // The beast this staff summons.
         protected abstract int MinionType { get; }
-
-        // Reuse the class-Soul art until real staff sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
 
         protected void SetStaffDefaults(int damage, int useTime, int rare, int mana = 10)
         {

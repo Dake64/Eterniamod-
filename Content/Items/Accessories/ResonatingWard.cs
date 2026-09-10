@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // many, constant ones. The crowd-control build.
     public class ResonatingWard : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/ResonatingWard";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 280);
 

@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -46,6 +46,8 @@ namespace Eternia.Content.Items.Armor
 
     public class WardplateChest : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/WardplateChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 20, rare: ItemRarityID.LightPurple, valueSilver: 260);
@@ -68,6 +70,8 @@ namespace Eternia.Content.Items.Armor
 
     public class WardplateGreaves : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/WardplateGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 15, rare: ItemRarityID.LightPurple, valueSilver: 200);

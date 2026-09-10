@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // back as life. Lets the Swordsman brawl in the middle of a fight instead of trading hits.
     public class CrimsonChalice : WarriorAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/CrimsonChalice";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Yellow, 280);
 

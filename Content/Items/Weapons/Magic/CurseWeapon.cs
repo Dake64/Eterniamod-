@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -22,9 +22,6 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected virtual int Pierce => 1;
         protected virtual bool AoEOnHit => false;
         public virtual float BurstMultiplier => 1f;
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Magic/CursedApprenticeTome";
 
         public override void SetStaticDefaults()
         {

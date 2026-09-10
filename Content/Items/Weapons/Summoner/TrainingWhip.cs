@@ -1,4 +1,4 @@
-using Eternia.Content.Projectiles.Summoner;
+﻿using Eternia.Content.Projectiles.Summoner;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,9 +7,6 @@ namespace Eternia.Content.Items.Weapons.Summoner
 {
     public class TrainingWhip : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 40;

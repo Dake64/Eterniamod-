@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,9 +10,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // strongest prototype, right before the Wall of Flesh. Plain gun -- no Temperature.
     public class RailgunPrototype : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 54;

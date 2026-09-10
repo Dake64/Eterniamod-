@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -20,10 +20,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // "perfect" is true when the shot was a Perfect or Legendary Shot.
     public abstract class ArcherBow : ModItem
     {
-        // Reuse the Ranger class-Soul art until real bow sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         protected void SetBowDefaults(
             int damage, int useTime, int rare, float shootSpeed = 11f, float knockBack = 2f)
         {

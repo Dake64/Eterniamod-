@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Armor
@@ -27,25 +27,22 @@ namespace Eternia.Content.Items.Armor
         }
     }
 
-    // Class-flavoured bases -- they only exist to point at the right placeholder icon.
+    // Class-flavoured bases. They used to exist only to point every piece at its class Soul as
+    // placeholder art; every piece now has its own icon.
     public abstract class WarriorArmor : EterniaArmor
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/WarriorSoul";
     }
 
     public abstract class MageArmor : EterniaArmor
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/MageSoul";
     }
 
     public abstract class RangerArmor : EterniaArmor
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/RangerSoul";
     }
 
     public abstract class SummonerArmor : EterniaArmor
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/SummonerSoul";
     }
 
     // Soul-metal armour is CLASS-AGNOSTIC. The metal answers to whatever Soul you carry, so one
@@ -53,6 +50,5 @@ namespace Eternia.Content.Items.Armor
     // what lets three early sets cover the whole pre-Hardmode gap instead of needing twelve.
     public abstract class SoulMetalArmor : EterniaArmor
     {
-        public override string Texture => "ETERNIA/Content/Items/Souls/EmptySoul";
     }
 }

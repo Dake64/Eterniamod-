@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -51,6 +51,8 @@ namespace Eternia.Content.Items.Armor
 
     public class LegionRegaliaChest : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/LegionRegaliaChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Yellow, valueSilver: 330);
@@ -73,6 +75,8 @@ namespace Eternia.Content.Items.Armor
 
     public class LegionRegaliaLeggings : SummonerArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/LegionRegaliaLeggings";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 270);

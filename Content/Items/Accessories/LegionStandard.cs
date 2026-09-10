@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,6 +10,8 @@ namespace Eternia.Content.Items.Accessories
     // and Command charges 40% faster. Pairs with the half-slot legion, which fills fast.
     public class LegionStandard : SummonerAccessory
     {
+        public override string Texture => "ETERNIA/Content/Items/Accessories/LegionStandard";
+
         public override void SetDefaults() =>
             SetAccessoryDefaults(ItemRarityID.Pink, 220);
 

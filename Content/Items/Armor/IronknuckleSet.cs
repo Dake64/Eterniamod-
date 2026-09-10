@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -46,6 +46,8 @@ namespace Eternia.Content.Items.Armor
 
     public class IronknuckleChest : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/IronknuckleChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.LightPurple, valueSilver: 260);
@@ -68,6 +70,8 @@ namespace Eternia.Content.Items.Armor
 
     public class IronknuckleGreaves : WarriorArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/IronknuckleGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.LightPurple, valueSilver: 200);

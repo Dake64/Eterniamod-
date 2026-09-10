@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,9 +10,6 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // early-game bow, so it must be usable before the Wall of Flesh decides who you become.
     public class ReveniteLongbow : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 20;

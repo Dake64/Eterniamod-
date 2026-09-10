@@ -1,4 +1,4 @@
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -46,6 +46,8 @@ namespace Eternia.Content.Items.Armor
 
     public class WraithiteChest : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/WraithiteChest";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.LightRed, valueSilver: 200);
@@ -61,6 +63,8 @@ namespace Eternia.Content.Items.Armor
 
     public class WraithiteGreaves : SoulMetalArmor
     {
+        public override string Texture => "ETERNIA/Content/Items/Armor/WraithiteGreaves";
+
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 11, rare: ItemRarityID.LightRed, valueSilver: 150);

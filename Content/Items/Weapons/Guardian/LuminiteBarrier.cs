@@ -1,4 +1,4 @@
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -13,9 +13,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // texture until real art exists.
     public class LuminiteBarrier : ModItem, IShieldWeapon
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
-
         public int AuraPulseInterval => 14;
         public float AuraRadius => 100f;
         public Color AuraColor => new Color(180, 235, 230);
