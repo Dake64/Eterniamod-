@@ -15,6 +15,51 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Los dos jefes dejan de ser el Golem tintado
+
+- Objetivo: el dueno pidio mejorar los sprites de los jefes y hacerlos unicos.
+- Archivos principales:
+  - Content/NPCs/Bosses/Prototype01.png, Prototype02.png (cuerpos 160x160)
+  - Content/NPCs/Bosses/*_Head_Boss.png (iconos de barra/mapa 36x36)
+  - Content/NPCs/Bosses/PrototypeCore.png (el nucleo, 32x32)
+  - Content/NPCs/Bosses/PrototypeBoss.cs
+  - tests/BossSpriteSourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - LO QUE HABIA. PreDraw cargaba NPCID.Golem y dibujaba SU sprite escalado y tintado, con la
+    gema del Alma pegada sobre el pecho. Texture y BossHeadTexture apuntaban los dos al icono
+    de EmptySoul, asi que el marcador del mapa y la barra de jefe tambien eran una gema.
+  - LOS DISENOS SALEN DE SU PROPIO CODIGO, no de invenciones al lado:
+      01 -- nucleo cian, ExtraDrones 0, VentsInPhase2 false. Es el primer intento: tosco,
+            remachado, ASIMETRICO, con un brazo sobredimensionado y el otro cortado dejando
+            las varillas al aire, y una cabeza roma con una sola ranura de ojo.
+      02 -- nucleo violeta, suelta drones y VENTILA en fase 2. Es el refinado: simetrico,
+            de carapacho segmentado, con torres de ventilacion reales en los hombros, vainas
+            de dron, cabeza con cresta y dos ojos, y hojas en los antebrazos.
+  - Los dos FLOTAN (noGravity, noTileCollide), asi que ninguno tiene piernas: terminan en
+    quilla con propulsor.
+  - EL HUECO DEL NUCLEO NO ES ADORNO. DrawCore pinta el Alma en el centro del sprite +(0,-6),
+    asi que los dos cuerpos abren un socket exactamente en (80,74). Si ahi hubiera placa, el
+    nucleo brillaria SOBRE metal macizo en vez de dentro del pecho.
+  - Se quitaron los overrides de Texture y BossHeadTexture: cada Prototype autocarga su cuerpo
+    y tModLoader deriva el icono como "<Texture>_Head_Boss", que es justo lo que escribe el
+    generador.
+  - DrawCore carga ahora PrototypeCore. Antes usaba TextureAssets.Npc[Type], que valia cuando
+    eso era una gema y ahora habria estampado un segundo jefe encima del primero.
+- Verificacion:
+  - Suite 130/130. Compila 0 errores 0 advertencias.
+  - El render delato que los brazos flotaban: el torso tiene 30 de medio ancho y las
+    extremidades arrancaban en 40, o sea 2 a 5 px de hueco por todo el costado. Se metieron
+    hacia dentro para que solapen.
+  - Tambien delato que la cabeza del 01 parecia un sombrero sobre una caja: se agrando.
+  - Los asertos del test comprobados disparando (dos jefes con la misma silueta, y borrar el
+    PNG del nucleo).
+- Pendientes/riesgos:
+  - Un solo fotograma por jefe (Main.npcFrameCount = 1). No hay animacion de idle; el
+    movimiento visual sale del brillo del nucleo, del temblor de fase 3 y de la rotacion.
+  - El centro del arte del 01 queda 6px a la izquierda del centro del hitbox por su asimetria.
+    Es intencionado, pero conviene mirarlo en juego.
+  - Como se ven en combate no lo ve ni el compilador ni los tests.
+
 ## 2026-09-10 - La interfaz pasa de "juego" a "RPG"
 
 - Objetivo: el dueno pidio que todas las interfaces tuvieran mas aspecto de RPG.

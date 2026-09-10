@@ -1,0 +1,118 @@
+$ErrorActionPreference = "Stop"
+
+# Both Prototypes drew the vanilla GOLEM'S sprite, tinted, with the class Soul gem over the
+# chest -- and BossHeadTexture pointed at that same gem, so the map marker and the boss bar
+# showed a gem too. They now have their own body, their own icon and their own core glow.
+#
+# Three things can break here and none of them throws on its own:
+#
+#   1. A missing PNG. With the Texture override gone there is no fallback, so a boss whose
+#      body or _Head_Boss icon is absent is a LOAD FAILURE.
+#   2. The core reusing the body texture. DrawCore used to draw TextureAssets.Npc[Type],
+#      which was fine when that was a gem and would stamp a second boss over the first now.
+#   3. The two bosses ending up as the same image. They are a pre-Hardmode and a Hardmode
+#      fight; if a player cannot tell them apart the progression stops reading.
+
+Add-Type -AssemblyName System.Drawing
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$bossDir = Join-Path $repoRoot "Content\NPCs\Bosses"
+
+function Read-Bitmap($path) {
+    $src = [System.Drawing.Image]::FromFile($path)
+    try { return New-Object System.Drawing.Bitmap $src } finally { $src.Dispose() }
+}
+
+# --- 1. Every file a Prototype needs exists ----------------------------------
+
+$bosses = @("Prototype01", "Prototype02")
+$required = @("PrototypeCore.png")
+
+foreach ($boss in $bosses) {
+    $required += "$boss.png"
+    $required += "${boss}_Head_Boss.png"
+}
+
+foreach ($file in $required) {
+    if (-not (Test-Path (Join-Path $bossDir $file))) {
+        throw "Missing $file -- the boss would fail to load or draw."
+    }
+}
+
+# --- 2. No boss still borrows vanilla or the Soul gem ------------------------
+
+$baseSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeBoss.cs")
+
+if ($baseSrc -match 'Texture\s*=>\s*"ETERNIA/Content/Items/Souls/') {
+    throw "PrototypeBoss still points its Texture or BossHeadTexture at a class Soul icon."
+}
+
+if ($baseSrc -match 'TextureAssets\.Npc\[NPCID\.') {
+    throw "PrototypeBoss still draws a vanilla NPC's sprite as its body."
+}
+
+# The core must load its own asset, not reuse the boss's own texture.
+if ($baseSrc -notmatch 'PrototypeCore') {
+    throw "DrawCore no longer loads PrototypeCore; if it reuses the body texture it stamps a second boss over the first."
+}
+
+# --- 3. The sprites are usable and tell the two bosses apart -----------------
+
+$masks = @{}
+
+foreach ($boss in $bosses) {
+    $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
+    try {
+        # Bigger than the 92x112 hitbox but inside its canvas: art that touches the edge has
+        # been cropped, and on a boss that shows as a limb sliced off mid-swing.
+        $minX = [int]::MaxValue; $maxX = -1; $minY = [int]::MaxValue; $maxY = -1
+        $sb = New-Object System.Text.StringBuilder
+
+        for ($y = 0; $y -lt $bmp.Height; $y++) {
+            for ($x = 0; $x -lt $bmp.Width; $x++) {
+                $solid = $bmp.GetPixel($x, $y).A -ge 8
+                [void]$sb.Append($(if ($solid) { '#' } else { '.' }))
+                if (-not $solid) { continue }
+                if ($x -lt $minX) { $minX = $x }
+                if ($x -gt $maxX) { $maxX = $x }
+                if ($y -lt $minY) { $minY = $y }
+                if ($y -gt $maxY) { $maxY = $y }
+            }
+        }
+
+        if ($minX -eq 0 -or $minY -eq 0 -or $maxX -eq $bmp.Width - 1 -or $maxY -eq $bmp.Height - 1) {
+            throw "$boss.png touches its canvas edge; part of the boss has been cropped."
+        }
+
+        $w = $maxX - $minX + 1
+        $h = $maxY - $minY + 1
+
+        if ($w -lt 80 -or $h -lt 100) {
+            throw "$boss.png is only ${w}x${h}; that is smaller than the 92x112 hitbox it has to fill."
+        }
+
+        $masks[$boss] = $sb.ToString()
+    } finally {
+        $bmp.Dispose()
+    }
+}
+
+if ($masks[$bosses[0]] -eq $masks[$bosses[1]]) {
+    throw "Prototype01 and Prototype02 have the same silhouette; a pre-Hardmode and a Hardmode boss must not be one sprite."
+}
+
+foreach ($boss in $bosses) {
+    $a = (Get-FileHash (Join-Path $bossDir "${boss}_Head_Boss.png") -Algorithm MD5).Hash
+    $b = (Get-FileHash (Join-Path $bossDir "$boss.png") -Algorithm MD5).Hash
+    if ($a -eq $b) {
+        throw "$boss ships its full body as its boss-bar icon; that icon is drawn at about 30px."
+    }
+}
+
+$icon01 = (Get-FileHash (Join-Path $bossDir "Prototype01_Head_Boss.png") -Algorithm MD5).Hash
+$icon02 = (Get-FileHash (Join-Path $bossDir "Prototype02_Head_Boss.png") -Algorithm MD5).Hash
+if ($icon01 -eq $icon02) {
+    throw "Both Prototypes ship the same boss-bar icon."
+}
+
+Write-Host "Boss sprite source smoke test passed (2 bodies, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes)."

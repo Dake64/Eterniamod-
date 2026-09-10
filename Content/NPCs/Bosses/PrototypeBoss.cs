@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using ReLogic.Content;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
@@ -20,8 +21,15 @@ namespace Eternia.Content.NPCs.Bosses
     // only tunes numbers and loot through the virtual hooks below; the whole fight lives here so it
     // never has to be copy-pasted.
     //
-    // Placeholder art: the body borrows the vanilla Golem sprite, tinted, with a glowing Soul core
-    // drawn over the chest.
+    // Art: each version has its own body, drawn 1:1, with the Soul core burning in a socket cut
+    // into its chest. The designs come from the numbers below rather than being invented next to
+    // them -- 01 has no drones and does not vent, so it is the crude asymmetric first attempt with
+    // one arm snapped off; 02 spawns drones and vents in phase 2, so it has real vent stacks and
+    // drone pods. The socket sits at the sprite centre plus (0,-6), which is where DrawCore puts
+    // the glow.
+    //
+    // This used to borrow the vanilla GOLEM sprite, tinted, with the class Soul gem stuck over the
+    // chest -- and BossHeadTexture pointed at that gem too, so the map marker was a gem as well.
     public abstract class PrototypeBoss : ModNPC
     {
         // --- Per-version tuning -------------------------------------------------------------
@@ -72,11 +80,10 @@ namespace Eternia.Content.NPCs.Bosses
             NPCID.Sets.MPAllowedEnemies[Type] = true;
         }
 
-        public override string BossHeadTexture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
+        // No Texture override any more. Each Prototype autoloads its own body from beside
+        // its source file, and tModLoader derives BossHeadTexture from that as
+        // "<Texture>_Head_Boss" -- which is exactly what the generator writes. Both used to
+        // point at the class Soul icon, so the map marker and the boss bar showed a gem.
 
         public override void SetDefaults()
         {
@@ -554,15 +561,15 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Main.instance.LoadNPC(NPCID.Golem);
+            // Its own body, drawn 1:1. This used to borrow the GOLEM'S sprite and scale it up,
+            // so both Prototypes were a tinted Golem with a gem on the chest.
+            Texture2D body = TextureAssets.Npc[Type].Value;
 
-            Texture2D body = TextureAssets.Npc[NPCID.Golem].Value;
-
-            int frames = System.Math.Max(1, Main.npcFrameCount[NPCID.Golem]);
+            int frames = System.Math.Max(1, Main.npcFrameCount[Type]);
             int frameHeight = body.Height / frames;
             Rectangle src = new Rectangle(0, 0, body.Width, frameHeight);
 
-            float scale = NPC.width / (float)body.Width * 1.6f;
+            const float scale = 1f;
             Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f);
             Vector2 pos = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
 
@@ -583,9 +590,18 @@ namespace Eternia.Content.NPCs.Bosses
             return false;
         }
 
+        // The Soul burning in the chest cavity. Its own sprite now: this used to reuse
+        // TextureAssets.Npc[Type], which was the Soul gem back when that was also the body.
+        // With a real body there, reusing it would have stamped a second boss over the first.
+        private static Asset<Texture2D> coreGlowAsset;
+
         private void DrawCore(SpriteBatch spriteBatch, Vector2 pos)
         {
-            Texture2D glow = TextureAssets.Npc[Type].Value;
+            coreGlowAsset ??= ModContent.Request<Texture2D>(
+                "ETERNIA/Content/NPCs/Bosses/PrototypeCore",
+                AssetRequestMode.ImmediateLoad);
+
+            Texture2D glow = coreGlowAsset.Value;
 
             float pulse = 0.7f + 0.3f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
             float intensity = coreGlow * pulse;
