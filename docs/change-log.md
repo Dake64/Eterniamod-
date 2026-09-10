@@ -15,6 +15,43 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - El Eternal tiene cara
+
+- Objetivo: el dueno pidio sprite para el NPC Eternal.
+- Que habia: su hoja Y su icono de mapa eran cuadrados de 80x80 de color solido, o sea el
+  placeholder "MOD" de tModLoader. El unico personaje del mod, el guardian que reparte Almas,
+  no tenia cara.
+- Archivos principales:
+  - Content/NPCs/EternalNPC.png (hoja 40x1400), EternalNPC_Head.png (icono 28x28)
+  - tests/EternalNPCSpriteSourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - EL FORMATO NO ES UNA ELECCION. EternalNPC.cs pone npcFrameCount = el del Guia y
+    AnimationType = NPCID.Guide, asi que la hoja tiene que ser la del Guia: 25 fotogramas de
+    40x56 = 40x1400. Medido, no supuesto: el Archmage de Calamity declara npcFrameCount = 25
+    con AnimationType = Guide y su PNG mide exactamente 40x1400.
+  - EL DISENO DICE LO QUE HACE. Va encapuchado porque su cara no es el asunto; lleva una
+    LINTERNA DE ALMAS enjaulada porque repartir Almas y leer hacia donde se inclina la tuya es
+    lo unico en el juego que te dice hacia donde vas. La tunica le tapa las piernas, que es lo
+    propio de un guardian y ademas es lo que permite que una figura de 40px de ancho tenga un
+    caminado que se lea.
+  - ANIMACION REAL. El fotograma 0 esta quieto; del 1 al 24 camina: el cuerpo sube y baja un
+    pixel, el dobladillo se balancea, asoma un pie en pasos alternos, y la linterna se balancea
+    UN QUINTO DE ZANCADA POR DETRAS del cuerpo. Ese retraso es lo que hace que parezca
+    llevada y no soldada.
+  - La linterna es lo unico brillante que lleva encima: misma regla de valor que los jefes.
+- Verificacion:
+  - Suite 131/131. Compila 0 errores 0 advertencias.
+  - El render mostro que la primera version era demasiado ancha (dobladillo de 34px con un
+    hitbox de 18); se estrecho a 19.
+  - Los dos asertos comprobados disparando: una hoja de 40x1344 y 25 copias del mismo
+    fotograma. El primero es el importante -- con el formato mal NADA falla, el juego corta la
+    tira a la altura equivocada y dibuja cada fotograma partido por la mitad.
+- Pendientes/riesgos:
+  - Los fotogramas 14-24 los usa el Guia para su ataque; aqui todos llevan el ciclo de
+    caminado, asi que cualquier fotograma que el juego elija se ve vivo, pero no hay pose de
+    ataque propia.
+  - Como se ve andando por la casa no lo ve ningun test.
+
 ## 2026-09-10 - La subida de nivel se nota
 
 - Objetivo: el dueno pregunto si subir de nivel tenia animacion y luego pidio "algo vistoso".
