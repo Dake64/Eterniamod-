@@ -15,6 +15,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Arreglo: la banda de titulo tachaba el contenido del HUD
+
+- Objetivo: el dueno vio dos fallos en la captura -- el texto "3 Stat points to spend"
+  aparecia TACHADO por una linea cian, y los chips de la caja derecha se veian mal.
+- Archivos principales: Content/UI/EterniaUI.cs
+- Cambios:
+  - LOS DOS FALLOS ERAN LA MISMA LINEA. DrawPanel dibujaba el subrayado de la banda de
+    titulo en una posicion FIJA (y+54). Ese mismo helper dibuja tambien las tiras del HUD,
+    que miden 56, 72 y 82 px y ponen su contenido justo ahi: ExpBarUI escribe su texto en
+    y+48 y ClassProgressionUI coloca sus chips en y+38. La linea cruzaba ambos.
+  - Una banda de titulo solo pertenece a un panel lo bastante alto para tener titulo. Ahora
+    el subrayado, la linea de sombra y el recuadro del pozo de contenido solo se dibujan si
+    el panel mide 140px o mas. Por debajo de eso: marco y relleno, nada mas.
+  - LA FRANJA DE ACENTO DE LOS CHIPS sobresalia. Estaba posicionada contra el rectangulo
+    EXTERIOR, asi que corria un pixel por encima y por debajo del relleno y se leia como una
+    barra pegada AL LADO del chip en vez de como un borde suyo. Ahora vive dentro de la cara,
+    respetando su mismo chaflan.
+- Verificacion:
+  - Suite 129/129. Compila 0 errores 0 advertencias.
+  - El render de prueba anterior NO reprodujo el fallo porque yo habia inventado cajas de
+    92px. Se rehizo con las medidas REALES (368x82 y 368x72) y las posiciones reales de
+    ExpBarUI y ClassProgressionUI; con eso el fallo aparecio y luego se vio desaparecer.
+- Pendientes/riesgos:
+  - Leccion: un render de prueba con medidas inventadas no verifica nada. Si se replica una
+    pantalla, hay que replicar sus numeros reales.
+
 ## 2026-09-10 - La interfaz deja de ser rectangulos planos
 
 - Objetivo: el dueno pidio que las interfaces se vieran "mas terraria, mas pixel art", porque

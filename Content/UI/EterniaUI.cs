@@ -500,30 +500,68 @@ namespace Eternia.Content.UI
 
             FillChamfered(spriteBatch, inner, PanelBackground * opacity, Chamfer - 1);
 
+            // A TITLE BAND ONLY BELONGS ON A PANEL BIG ENOUGH TO HAVE A TITLE.
+            //
+            // This same helper draws the mod's HUD strips, which are 56 to 82 pixels tall and
+            // put their content exactly where a header underline lands: the EXP panel writes
+            // its text at y+48 and the class panel puts its chips at y+38. A fixed underline
+            // at y+54 drew straight through both -- it struck the text out and ruled a line
+            // across the chips. Anything shorter than a window gets frame and fill only.
+            bool hasHeader = rect.Height >= 140;
+
+            int bandHeight =
+                hasHeader
+                    ? 52
+                    : Math.Max(0, rect.Height / 3);
+
+            if (bandHeight > Chamfer)
+            {
+                Fill(
+                    spriteBatch,
+                    inner.X,
+                    inner.Y + Chamfer - 1,
+                    inner.Width,
+                    bandHeight - (Chamfer - 1),
+                    PanelSurface * opacity);
+            }
+
             // A large flat dark rectangle is the single most "not a game" thing a panel can
             // do. Banding every third row gives the fill a visible pixel grid.
             Scanlines(
                 spriteBatch,
-                new Rectangle(inner.X + 2, inner.Y + 56, inner.Width - 4, inner.Height - 58),
+                new Rectangle(
+                    inner.X + 2,
+                    inner.Y + bandHeight + 4,
+                    inner.Width - 4,
+                    inner.Height - bandHeight - 6),
                 PanelSurface * (opacity * 0.55f),
                 3);
 
-            // Title band.
-            Fill(spriteBatch, inner.X, inner.Y + Chamfer - 1, inner.Width, 52 - (Chamfer - 1), PanelSurface * opacity);
-            Fill(spriteBatch, inner.X, inner.Y + 52, inner.Width, Px, accent * 0.85f);
-            Fill(spriteBatch, inner.X, inner.Y + 52 + Px, inner.Width, 1, PanelShadow * opacity);
+            if (hasHeader)
+            {
+                Fill(spriteBatch, inner.X, inner.Y + bandHeight, inner.Width, Px, accent * 0.85f);
+                Fill(spriteBatch, inner.X, inner.Y + bandHeight + Px, inner.Width, 1, PanelShadow * opacity);
+            }
 
             Bevel(spriteBatch, inner, PanelHighlight * (opacity * 0.85f), PanelShadow * opacity, Px);
 
             // A keyline around the content well, so the body is a recessed area inside the
-            // frame rather than the frame's own surface.
-            Rectangle well =
-                new Rectangle(inner.X + 4, inner.Y + 56, inner.Width - 8, inner.Height - 60);
-
-            if (well.Width > 16 && well.Height > 16)
+            // frame rather than the frame's own surface. Only where there is a header to
+            // separate it from -- on a HUD strip it would just box in the strip's own text.
+            if (hasHeader)
             {
-                DrawChamferedBorder(spriteBatch, well, PanelShadow * opacity, 3, 1);
-                Fill(spriteBatch, well.X + 3, well.Y + 1, well.Width - 6, 1, PanelHighlight * (opacity * 0.35f));
+                Rectangle well =
+                    new Rectangle(
+                        inner.X + 4,
+                        inner.Y + bandHeight + 4,
+                        inner.Width - 8,
+                        inner.Height - bandHeight - 8);
+
+                if (well.Width > 16 && well.Height > 16)
+                {
+                    DrawChamferedBorder(spriteBatch, well, PanelShadow * opacity, 3, 1);
+                    Fill(spriteBatch, well.X + 3, well.Y + 1, well.Width - 6, 1, PanelHighlight * (opacity * 0.35f));
+                }
             }
 
             // The identity stripe down the left edge, kept from the old chrome.
@@ -734,12 +772,15 @@ namespace Eternia.Content.UI
 
             Bevel(spriteBatch, face, PanelHighlight * 0.8f, PanelShadow, 1);
 
+            // The stripe has to live INSIDE the face, respecting the same cut corners. Set
+            // against the outer rect it ran a pixel past the fill at each end and read as a
+            // bar stuck on beside the chip rather than an edge of it.
             Fill(
                 spriteBatch,
-                rect.X + 1,
-                rect.Y + Chamfer,
+                face.X,
+                face.Y + Chamfer,
                 3,
-                rect.Height - Chamfer * 2,
+                face.Height - Chamfer * 2,
                 accent);
 
             DrawChamferedBorder(spriteBatch, rect, accent * 0.5f, Chamfer, 1);
