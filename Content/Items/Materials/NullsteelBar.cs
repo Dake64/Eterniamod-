@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Materials
     // Hardmode tier 3 soul-metal bar -- the top of the Eternia ore ladder. Adamantite/Titanium Forge.
     public class NullsteelBar : ModItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.TitaniumBar;
+        public override string Texture => "ETERNIA/Content/Items/Materials/NullsteelBar";
 
         public override void SetDefaults()
         {

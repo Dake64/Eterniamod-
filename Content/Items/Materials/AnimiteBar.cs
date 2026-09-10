@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Materials
     // Tier 2 soul-metal bar. Smelted from Animite at any Furnace.
     public class AnimiteBar : ModItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.MythrilBar;
+        public override string Texture => "ETERNIA/Content/Items/Materials/AnimiteBar";
 
         public override void SetDefaults()
         {

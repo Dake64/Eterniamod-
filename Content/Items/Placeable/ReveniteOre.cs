@@ -7,7 +7,7 @@ namespace Eternia.Content.Items.Placeable
 {
     public class ReveniteOre : EterniaOreItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.AdamantiteOre;
+        public override string Texture => "ETERNIA/Content/Items/Placeable/ReveniteOre";
 
         protected override int OreTile => ModContent.TileType<ReveniteOreTile>();
 

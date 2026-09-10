@@ -7,7 +7,7 @@ namespace Eternia.Content.Items.Placeable
 {
     public class NullsteelOre : EterniaOreItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.TitaniumOre;
+        public override string Texture => "ETERNIA/Content/Items/Placeable/NullsteelOre";
 
         protected override int OreTile => ModContent.TileType<NullsteelOreTile>();
 

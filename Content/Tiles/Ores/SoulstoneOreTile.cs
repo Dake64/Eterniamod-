@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // Iron pickaxe or better.
     public class SoulstoneOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Cobalt;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/SoulstoneOreTile";
 
         protected override int MinPickPower => 40;
 

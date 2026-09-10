@@ -7,7 +7,7 @@ namespace Eternia.Content.Items.Placeable
 {
     public class SoulstoneOre : EterniaOreItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.CobaltOre;
+        public override string Texture => "ETERNIA/Content/Items/Placeable/SoulstoneOre";
 
         protected override int OreTile => ModContent.TileType<SoulstoneOreTile>();
 

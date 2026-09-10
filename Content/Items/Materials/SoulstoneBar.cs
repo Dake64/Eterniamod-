@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Materials
     // Tier 1 soul-metal bar. Smelted from Soulstone at any Furnace.
     public class SoulstoneBar : ModItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.CobaltBar;
+        public override string Texture => "ETERNIA/Content/Items/Materials/SoulstoneBar";
 
         public override void SetDefaults()
         {

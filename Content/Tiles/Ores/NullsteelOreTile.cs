@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // above the underworld. Needs a Pickaxe Axe / Drax, so it is post-Plantera in practice.
     public class NullsteelOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Titanium;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/NullsteelOreTile";
 
         protected override int MinPickPower => 200;
 

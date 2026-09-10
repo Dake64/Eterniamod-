@@ -15,6 +15,47 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Los seis minerales dejan de ser prestamos de vanilla
+
+- Objetivo: el dueno pidio cambiar tambien los sprites de los minerales. No tenian arte propio
+  en NINGUN nivel: bloque, mena y lingote apuntaban los tres a texturas vanilla, asi que
+  Soulstone se veia exactamente igual que el Cobalto.
+- Archivos principales:
+  - docs/ore-design.md (nuevo)
+  - Content/Tiles/Ores/*.png (6 hojas de bloque 288x270)
+  - Content/Items/Placeable/*Ore.png (6 menas), Content/Items/Materials/*Bar.png (6 lingotes)
+  - los 18 .cs correspondientes: Texture apunta ahora a arte propio
+  - tests/OreSpriteSourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - PALETA COMPARTIDA CON LA ARMADURA. Cada mineral usa la paleta del set soul-metal de su mismo
+    nombre, con el mismo motor de rampas. La roca que picas se parece al metal de su armadura.
+  - LA ROCA ES LA MISMA PARA LOS SEIS y esta desaturada a proposito: lo unico que distingue dos
+    minerales es el metal, nunca la piedra.
+  - HOJA DE BLOQUE 288x270 (16x15 celdas de 18px), la rejilla estandar completa, para que exista
+    todo fotograma que el motor pueda pedir. Cada fotograma es un bloque entero de 16x16: el
+    patron de esquinas mordidas de las menas reales NO es derivable (dos menas de Calamity solo
+    coinciden en 46 de 60 fotogramas), y adivinar el mapeo abre agujeros en medio de una veta.
+    El coste real es esquinas mas cuadradas en el borde. Documentado en docs/ore-design.md.
+  - REJILLA EN LA VETA. Dos filas de sombreado de borde a contraste completo dibujaban una
+    cuadricula sobre la veta entera: se podian contar los bloques. Ahora una fila, un paso.
+  - EL METAL SIEMPRE EN LA MITAD CLARA de su rampa y la piedra en la oscura. La separacion no
+    puede depender del matiz porque dos de los seis son casi neutros.
+  - RAMPA PROPIA PARA MINERAL. La de armadura desatura mucho al aclarar -- correcto para un
+    brillo sobre una placa, incorrecto cuando el metal ES el tema: en la punta de la rampa los
+    seis se lavaban hacia el mismo casi-blanco y Revenite y Soulstone quedaban a 31.
+  - LA MENA SE RECONOCE POR SU COLOR. La primera version era roca gris con un destello de dos
+    pixeles y las seis parecian el mismo guijarro en la barra rapida. Ahora cada trozo es metal
+    con una media luna de roca y una veta del color de acento.
+- Verificacion:
+  - Suite 127/127. Compila 0 errores 0 advertencias.
+  - Los tres asertos del test nuevo comprobados disparando: borrar un PNG declarado, copiar el
+    color de una mena en otra, y poner una hoja de bloque con tamano incorrecto.
+  - Aserto de recorte en el generador; cazo el lingote saliendose del lienzo por la derecha y la
+    mena por la izquierda, las dos en el primer intento.
+- Pendientes/riesgos:
+  - Como se ve una veta real generada en el mundo, con la mezcla con tierra y piedra alrededor.
+    Ni el compilador ni los tests ven el juego.
+
 ## 2026-09-10 - Armaduras: dejar de parecer robots
 
 - Objetivo: con los tonos ya corregidos, el veredicto del dueno paso a "parecen mas como si

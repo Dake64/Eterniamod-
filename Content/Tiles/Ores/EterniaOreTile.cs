@@ -13,8 +13,13 @@ namespace Eternia.Content.Tiles.Ores
     // Eternia gave the player no materials of its own -- so its early gear had nothing to be made
     // of. Each ore is gated by pickaxe power, so they form a real early ladder.
     //
-    // Placeholder art: each borrows a vanilla Hardmode ore's tile sheet. Deliberate -- a player
-    // cannot confuse them with any ore they'd actually see in pre-Hardmode.
+    // Each ore now has its own art at all three levels -- the block in the world, the mineral
+    // that drops and the bar it smelts into -- and shares its palette with the armour set of the
+    // same name, so the rock a player mines looks like the metal the armour is made of.
+    //
+    // The tile sheets are 288x270: 16 columns by 15 rows of 18px cells, the full standard
+    // solid-tile grid, so every frame the engine can ask for exists. See docs/ore-design.md for
+    // why every frame is a full 16x16 block rather than chipping corners the way vanilla does.
     public abstract class EterniaOreTile : ModTile
     {
         protected abstract int MinPickPower { get; }

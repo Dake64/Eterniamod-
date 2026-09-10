@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // before Hellstone. Deep cavern only. Demonite/Crimtane pickaxe or better.
     public class ReveniteOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Adamantite;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/ReveniteOreTile";
 
         protected override int MinPickPower => 65;
 

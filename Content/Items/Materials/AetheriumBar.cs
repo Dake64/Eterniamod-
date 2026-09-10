@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Materials
     // Hardmode tier 2 soul-metal bar. Smelted at an Adamantite/Titanium Forge.
     public class AetheriumBar : ModItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.OrichalcumBar;
+        public override string Texture => "ETERNIA/Content/Items/Materials/AetheriumBar";
 
         public override void SetDefaults()
         {

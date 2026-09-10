@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // Mythril/Orichalcum pickaxe or better -- post-mechanical-boss territory.
     public class AetheriumOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Orichalcum;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/AetheriumOreTile";
 
         protected override int MinPickPower => 150;
 

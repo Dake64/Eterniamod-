@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Materials
     // Tier 3 soul-metal bar -- the last thing Eternia gives you before Hellstone.
     public class ReveniteBar : ModItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.AdamantiteBar;
+        public override string Texture => "ETERNIA/Content/Items/Materials/ReveniteBar";
 
         public override void SetDefaults()
         {

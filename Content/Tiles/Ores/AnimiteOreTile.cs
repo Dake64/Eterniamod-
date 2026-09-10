@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // Gold/Platinum pickaxe or better.
     public class AnimiteOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Mythril;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/AnimiteOreTile";
 
         protected override int MinPickPower => 55;
 

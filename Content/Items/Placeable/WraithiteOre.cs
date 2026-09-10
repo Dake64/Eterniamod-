@@ -7,7 +7,7 @@ namespace Eternia.Content.Items.Placeable
 {
     public class WraithiteOre : EterniaOreItem
     {
-        public override string Texture => "Terraria/Images/Item_" + ItemID.PalladiumOre;
+        public override string Texture => "ETERNIA/Content/Items/Placeable/WraithiteOre";
 
         protected override int OreTile => ModContent.TileType<WraithiteOreTile>();
 

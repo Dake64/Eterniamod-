@@ -11,7 +11,7 @@ namespace Eternia.Content.Tiles.Ores
     // Molten pickaxe or better -- which is what gates it to Hardmode in practice.
     public class WraithiteOreTile : EterniaOreTile
     {
-        public override string Texture => "Terraria/Images/Tiles_" + TileID.Palladium;
+        public override string Texture => "ETERNIA/Content/Tiles/Ores/WraithiteOreTile";
 
         protected override int MinPickPower => 100;
 
