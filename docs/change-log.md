@@ -15,6 +15,40 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Los Prototipos dan miedo: valor oscuro, encorvados y con puas
+
+- Objetivo: el dueno dijo que los jefes no intimidaban.
+- Archivos principales: Content/NPCs/Bosses/*.png, tests/BossSpriteSourceSmokeTest.ps1
+- Cambios: "que de miedo" no es un ambiente, son cinco cosas concretas y cada una tiene su
+  opuesto medible:
+  1. EL VALOR ESTABA INVERTIDO. El cuerpo era gris medio -- MAS CLARO que el cielo contra el
+     que flota -- y lo unico oscuro en pantalla era el hueco del nucleo. Eso es la estructura
+     de valor de algo inofensivo. Ahora el metal baja y el Alma se queda donde estaba:
+     luminancia media del cuerpo de 112 a 61 (01) y de 98 a 54 (02), con pico en 234 y 218.
+  2. ESTABAN ERGUIDOS con la cabeza arriba. Un depredador se encorva: los hombros suben POR
+     ENCIMA de la cabeza y la cabeza se hunde entre ellos.
+  3. LOS OJOS ERAN RECTOS. Una ranura horizontal es neutra; ranuras que caen hacia el centro
+     son un ceno fruncido. Son dos pixeles y cambian la cara entera.
+  4. LA SILUETA ERA REDONDEADA. Nada apuntaba hacia fuera. Ahora: puas en los hombros, garras
+     en gancho en vez de punos romos, espinas colgando bajo la quilla, aletas con barbas.
+  5. ERAN PEQUENOS en su propio lienzo. De 99x121 a 121x127 y 109x137.
+- Un fallo mio que costo encontrar:
+  - Oscurecer los hex NO OSCURECE NADA. Ramp toma solo el matiz y la saturacion de la semilla;
+    la luminosidad va en una escalera fija 0.13..0.80. El primer intento cambio los hex y el
+    render volvio identico. Hay que bajar la escalera, no el color.
+  - Y al arreglarlo escribi "$B=Ramp ..." dentro de "foreach($b in $bosses)". En PowerShell las
+    variables son insensibles a mayusculas, asi que $B DESTRUYO la variable del bucle: la
+    segunda mitad del cuerpo se dibujo con un jefe nulo y la ejecucion escribio en silencio dos
+    archivos basura, "_Head_Boss.png" y ".png". Tercera vez que este escollo muerde en el
+    proyecto; ya esta anotado en el generador.
+- Verificacion:
+  - Suite 130/130. Compila 0 errores 0 advertencias.
+  - El test fija ahora la estructura de valor: media <= 90 (el cielo diurno ronda 120-150) y
+    pico >= 180. Comprobado disparando -- aclarar el cuerpo 90 puntos lo hace fallar.
+- Pendientes/riesgos:
+  - Sigue habiendo un solo fotograma por jefe.
+  - Como se ven en combate no lo ve ni el compilador ni los tests.
+
 ## 2026-09-10 - Los dos jefes dejan de ser el Golem tintado
 
 - Objetivo: el dueno pidio mejorar los sprites de los jefes y hacerlos unicos.

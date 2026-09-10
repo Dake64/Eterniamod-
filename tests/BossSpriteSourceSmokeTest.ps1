@@ -91,6 +91,41 @@ foreach ($boss in $bosses) {
             throw "$boss.png is only ${w}x${h}; that is smaller than the 92x112 hitbox it has to fill."
         }
 
+        # --- the value structure, which is what makes them frightening -------
+        #
+        # A thing you are afraid of is a DARK mass with one hot light in it. The first
+        # version of these sprites was mid-grey -- LIGHTER than the sky it floated
+        # against -- and the only dark thing on screen was the core cavity, which is the
+        # value structure of something harmless.
+        #
+        # This is asserted because it has already regressed silently once: darkening the
+        # seed hexes did nothing (the ramp takes only hue and saturation from a seed), and
+        # the render came back byte-identical while looking like the fix had landed.
+        $sum = 0.0; $count = 0; $peak = 0.0
+
+        for ($y = 0; $y -lt $bmp.Height; $y++) {
+            for ($x = 0; $x -lt $bmp.Width; $x++) {
+                $c = $bmp.GetPixel($x, $y)
+                if ($c.A -lt 8) { continue }
+                $lum = 0.299 * $c.R + 0.587 * $c.G + 0.114 * $c.B
+                $sum += $lum; $count++
+                if ($lum -gt $peak) { $peak = $lum }
+            }
+        }
+
+        $mean = $sum / $count
+
+        # Terraria's daytime sky sits around 120-150. Above 90 the boss stops reading as a
+        # silhouette against it.
+        if ($mean -gt 90) {
+            throw "$boss.png averages luminance $([int]$mean); over 90 it is lighter than the sky and reads as harmless."
+        }
+
+        # And the Soul has to be the brightest thing in the sprite by a long way.
+        if ($peak -lt 180) {
+            throw "$boss.png peaks at $([int]$peak); the core is not glowing brighter than its own plating."
+        }
+
         $masks[$boss] = $sb.ToString()
     } finally {
         $bmp.Dispose()
