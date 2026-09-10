@@ -8,6 +8,7 @@ namespace Eternia.Content.Items.Armor
 {
     // HARDMODE -- SWORDSMAN (Crimson Trail). Borrows the Adamantite look.
     // Set bonus: you bank Crimson Trail 60% faster, so your technique is always loaded.
+    [AutoloadEquip(EquipType.Head)]
     public class HemocarnageHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HemocarnageHelm";

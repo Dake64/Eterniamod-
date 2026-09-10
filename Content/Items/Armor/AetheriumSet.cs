@@ -8,6 +8,7 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Armor
 {
     // HARDMODE TIER 2 SOUL-METAL SET. Borrows the Orichalcum look. Class-agnostic.
+    [AutoloadEquip(EquipType.Head)]
     public class AetheriumHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AetheriumHelm";

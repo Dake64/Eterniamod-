@@ -31,6 +31,20 @@ if ($src -notmatch 'AnimationType\s*=\s*NPCID\.Guide') {
     throw "EternalNPC no longer animates as the Guide; the 40x1400 sheet below may be the wrong shape for it now."
 }
 
+# THE FRAME COUNT MUST BE A NUMBER IN THIS FILE, and it must match the sheet.
+#
+# It used to read Main.npcFrameCount[NPCID.Guide], and that is what tore him apart while
+# walking: the game slices the strip by whatever that holds, so if it is not 25 every frame is
+# cut at the wrong height and you see the bottom of one drawing above the top of the next.
+#
+# Nothing throws when the two disagree. This test passed while he was visibly broken in game,
+# because it only checked that the PNG was 40x1400 -- never that the CODE sliced it that way.
+if ($src -notmatch 'Main\.npcFrameCount\[NPC\.type\]\s*=\s*(\d+)\s*;') {
+    throw "EternalNPC does not declare a literal npcFrameCount. Inheriting one (from the Guide, say) silently slices the sheet at the wrong height."
+}
+
+$declaredFrames = [int]$Matches[1]
+
 # --- The sheet ---------------------------------------------------------------
 
 $sheetPath = Join-Path $npcDir "EternalNPC.png"
@@ -41,6 +55,11 @@ $sheet = Read-Bitmap $sheetPath
 try {
     if ($sheet.Width -ne 40 -or $sheet.Height -ne 1400) {
         throw "EternalNPC.png is $($sheet.Width)x$($sheet.Height); the Guide's layout is 40x1400 (25 frames of 40x56)."
+    }
+
+    # The code and the sheet have to agree, which is the failure that actually happened.
+    if ($declaredFrames * 56 -ne $sheet.Height) {
+        throw "EternalNPC.cs declares $declaredFrames frames but the sheet is $($sheet.Height)px tall; the game would slice it at $([int]($sheet.Height / $declaredFrames))px and cut every frame in half."
     }
 
     $signatures = @{}

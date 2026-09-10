@@ -6,6 +6,7 @@ namespace Eternia.Content.Items.Armor
 {
     // PRE-HARDMODE SUMMONER SET. Borrows the Bee look.
     // Set bonus: +2 minions. The pre-Hardmode Summoner's whole problem is roster size.
+    [AutoloadEquip(EquipType.Head)]
     public class PackmasterHood : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PackmasterHood";

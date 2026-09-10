@@ -11,6 +11,7 @@ namespace Eternia.Content.Items.Armor
     // The first armour Eternia ever gives you -- it exists because playtest found the mod had
     // nothing of its own between the start of the game and Hellstone.
     // Set bonus: the metal answers to your Soul, whichever class that is.
+    [AutoloadEquip(EquipType.Head)]
     public class SoulstoneHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SoulstoneHelm";

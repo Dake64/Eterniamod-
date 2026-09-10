@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- FIGHTER (Combo). Borrows the Titanium look.
     // Set bonus: a far deeper Combo ceiling and a window that will not drop. The Fighter's whole
     // game is keeping the chain alive; this set is that, made into armour.
+    [AutoloadEquip(EquipType.Head)]
     public class IronchainHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronchainHelm";

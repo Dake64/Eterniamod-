@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- CURSED MAGE (Corruption). Borrows the Spectre look.
     // Set bonus: +55 base Corruption. Corruption is both this class's power AND its poison, so
     // the armour is not "safer" -- it shoves you further onto the ladder you already climb.
+    [AutoloadEquip(EquipType.Head)]
     public class BlightweaveHood : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/BlightweaveHood";

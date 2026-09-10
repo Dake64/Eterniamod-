@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- ARCHER (Concentration). Borrows the Chlorophyte look.
     // Set bonus: Concentration charges 55% faster AND Perfect Shots hit 20% harder -- more
     // Perfect Shots, each one deadlier. The sniper's set.
+    [AutoloadEquip(EquipType.Head)]
     public class HawkeyeGarbHood : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HawkeyeGarbHood";

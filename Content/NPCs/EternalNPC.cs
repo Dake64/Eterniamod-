@@ -36,7 +36,17 @@ namespace Eternia.Content.NPCs
 
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[NPC.type] = Main.npcFrameCount[NPCID.Guide];
+            // EXPLICIT, not copied from the Guide.
+            //
+            // This used to be Main.npcFrameCount[NPCID.Guide], and that is what made him come
+            // apart while walking: the sheet is 25 frames of 40x56, but the game slices it by
+            // whatever number this holds. If the Guide is not 25, every frame is cut at the
+            // wrong height and you see the bottom of one drawing above the top of the next.
+            //
+            // Nothing throws when that happens, which is why it reached the game. Every town
+            // NPC in Calamity declares its own count for the same reason (9, 23, 25, 27...);
+            // none of them inherits one. AnimationType below still drives the walk cycle.
+            Main.npcFrameCount[NPC.type] = 25;
 
             NPCID.Sets.ExtraFramesCount[NPC.type] =
                 NPCID.Sets.ExtraFramesCount[NPCID.Guide];

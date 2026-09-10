@@ -6,6 +6,7 @@ namespace Eternia.Content.Items.Armor
 {
     // PRE-HARDMODE MAGE SET. Borrows the Jungle look.
     // Set bonus: your spells cost far less -- the pre-Hardmode Mage's real problem is mana.
+    [AutoloadEquip(EquipType.Head)]
     public class EmberweaveHood : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EmberweaveHood";

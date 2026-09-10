@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // Set bonus: a longer, taller chain -- the Combo cap and window both grow, so the Peleador
     // can push the counter higher and lose it less. Reaches the mechanic through the same Acc*
     // hooks the accessories use, and does nothing for any other class.
+    [AutoloadEquip(EquipType.Head)]
     public class IronknuckleHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronknuckleHelm";

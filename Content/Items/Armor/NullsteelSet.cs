@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE TIER 3 SOUL-METAL SET -- the top of Eternia's ore ladder. Borrows the Titanium look.
     // Class-agnostic, and the loudest answer the metal gives: your class hits hard, crits hard,
     // and the plating is thick.
+    [AutoloadEquip(EquipType.Head)]
     public class NullsteelHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/NullsteelHelm";

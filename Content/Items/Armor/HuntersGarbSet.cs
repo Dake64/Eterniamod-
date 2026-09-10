@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // PRE-HARDMODE RANGER SET. Borrows the Necro look.
     // Set bonus: Concentration charges 30% faster. Every Ranger learns Concentration before the
     // Wall of Flesh, so this pays off long before you become an Archer.
+    [AutoloadEquip(EquipType.Head)]
     public class HuntersGarbHood : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HuntersGarbHood";

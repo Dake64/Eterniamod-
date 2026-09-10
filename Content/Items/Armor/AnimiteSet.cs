@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
 {
     // TIER 2 SOUL-METAL SET (mid pre-Hardmode). Borrows the Gold look.
     // Set bonus: a stronger answer from the metal, plus a little extra plating.
+    [AutoloadEquip(EquipType.Head)]
     public class AnimiteHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AnimiteHelm";

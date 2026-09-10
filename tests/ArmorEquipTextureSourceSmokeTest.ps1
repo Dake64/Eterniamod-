@@ -17,6 +17,51 @@ $armorDir = Join-Path $repoRoot "Content\Items\Armor"
 $declared = 0
 $checked = @()
 
+# --- The helm must be EQUIPPABLE, not just have art --------------------------
+#
+# Shipping the sheet is not enough. Without [AutoloadEquip(EquipType.Head)] nothing ever
+# registers that sheet as an equip texture, so EquipLoader.GetEquipSlot returns -1, headSlot
+# is -1, and the game refuses to put the helmet on your head.
+#
+# This test used to pass while every helmet in the mod was unequippable, because it only
+# checked that the files existed and were the right size. Existing is not the same as
+# working, and that gap is exactly what reached the player.
+
+$missingAttribute = @()
+
+Get-ChildItem -Path $armorDir -Filter "*Set.cs" | ForEach-Object {
+    $lines = Get-Content $_.FullName
+    $lastClass = -1
+    $lastClassName = ""
+
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match 'public class ([A-Za-z0-9_]+)\s*:') {
+            $lastClass = $i
+            $lastClassName = $Matches[1]
+        }
+
+        if ($lines[$i] -notmatch 'Item\.headSlot\s*=') { continue }
+
+        # Walk back over attributes and comments above the class declaration.
+        $hasAttribute = $false
+        for ($j = $lastClass - 1; $j -ge 0 -and $j -ge $lastClass - 6; $j--) {
+            if ($lines[$j] -match 'AutoloadEquip\s*\(\s*EquipType\.Head\s*\)') { $hasAttribute = $true; break }
+            if ($lines[$j] -match 'public class ') { break }
+        }
+
+        if (-not $hasAttribute) {
+            $missingAttribute += "$lastClassName ($($_.Name))"
+        }
+
+        break
+    }
+}
+
+if ($missingAttribute.Count -gt 0) {
+    $shown = ($missingAttribute | Select-Object -First 5) -join ', '
+    throw "$($missingAttribute.Count) helm(s) lack [AutoloadEquip(EquipType.Head)], so their headSlot is -1 and they CANNOT BE EQUIPPED: $shown"
+}
+
 Get-ChildItem -Path $armorDir -Filter "*Set.cs" | ForEach-Object {
     $src = Get-Content -Raw $_.FullName
 

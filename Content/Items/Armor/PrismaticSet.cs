@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- ELEMENTALIST (elemental affinity). Borrows the Hallowed look.
     // Set bonus: you flow between elements almost instantly AND every Surge lasts longer -- it
     // gives you BOTH halves of the mechanic, which the accessories force you to choose between.
+    [AutoloadEquip(EquipType.Head)]
     public class PrismaticHood : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PrismaticHood";

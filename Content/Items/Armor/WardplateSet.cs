@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // Set bonus: the Defensive Aura -- the Guardian's actual weapon -- hits harder and reaches
     // further, through the same Acc* hooks the shield accessories use. Does nothing without a
     // shield equipped, and nothing for any other class.
+    [AutoloadEquip(EquipType.Head)]
     public class WardplateHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WardplateHelm";

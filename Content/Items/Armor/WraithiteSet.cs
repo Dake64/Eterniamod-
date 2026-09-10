@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
 {
     // HARDMODE TIER 1 SOUL-METAL SET. Borrows the Palladium look. Class-agnostic: the bonus
     // empowers whatever class your Soul is. First Eternia armour of Hardmode.
+    [AutoloadEquip(EquipType.Head)]
     public class WraithiteHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WraithiteHelm";

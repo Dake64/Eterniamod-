@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- TECH SUMMONER (Power Core). Borrows the Stardust look.
     // Set bonus: the core charges 60% faster and the Overdrive shield hardens by 20. This is the
     // engineer's set: it leans into the subclass's defensive, always-uptime feel.
+    [AutoloadEquip(EquipType.Head)]
     public class ExoframeHelm : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ExoframeHelm";

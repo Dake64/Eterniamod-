@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- ENERGY GUNNER (Temperature). Borrows the Vortex look.
     // Set bonus: energy weapons run 25% cooler and vent 60% faster -- the whole set exists to let
     // you PARK in the 70-99% critical zone instead of just visiting it.
+    [AutoloadEquip(EquipType.Head)]
     public class ReactorSuitHelm : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReactorSuitHelm";

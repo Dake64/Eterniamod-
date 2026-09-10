@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // No Acc* hook, so the set reads the live Overflow: while the well brims, casting is nearly
     // free and every spell hits harder -- the "you never run dry" fantasy turned on the moment
     // you have filled it. Inert for any other class, and inert until the well is full.
+    [AutoloadEquip(EquipType.Head)]
     public class EverflowCrown : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EverflowCrown";

@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // PRE-HARDMODE WARRIOR SET. Borrows the Molten look.
     // Set bonus: the Combo counter -- which every Warrior has, promoted or not -- runs deeper
     // and hangs on longer.
+    [AutoloadEquip(EquipType.Head)]
     public class SteelboundHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SteelboundHelm";

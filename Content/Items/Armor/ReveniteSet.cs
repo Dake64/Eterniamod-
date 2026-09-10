@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
 {
     // TIER 3 SOUL-METAL SET -- the last armour before Hellstone. Borrows the Shadow look.
     // Set bonus: the metal is dense enough to answer loudly; your class hits harder and crits more.
+    [AutoloadEquip(EquipType.Head)]
     public class ReveniteHelm : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReveniteHelm";

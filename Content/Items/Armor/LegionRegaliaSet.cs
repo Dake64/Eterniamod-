@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- ADVANCED SUMMONER (Legion / Command). Borrows the Tiki look.
     // Set bonus: +2 minions (and the legion costs HALF a slot each, so that is really +4 bodies),
     // a full roster is worth more, and Command charges faster. Everything this class wants.
+    [AutoloadEquip(EquipType.Head)]
     public class LegionRegaliaHood : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LegionRegaliaHood";

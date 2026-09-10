@@ -15,6 +15,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Dos fallos de juego: cascos no equipables y el Eternal partido
+
+- Objetivo: el dueno probo el mod y encontro dos cosas rotas. Las dos pasaban mis tests.
+- Archivos principales:
+  - Content/Items/Armor/*Set.cs (los 25 cascos)
+  - Content/NPCs/EternalNPC.cs
+  - tests/ArmorEquipTextureSourceSmokeTest.ps1, tests/EternalNPCSpriteSourceSmokeTest.ps1
+- FALLO 1 -- LOS CASCOS NO SE PODIAN EQUIPAR.
+  - Causa: no habia NI UN [AutoloadEquip] en todo el mod. Sin ese atributo nadie registra la
+    hoja _Head.png como textura de equipo, asi que EquipLoader.GetEquipSlot devuelve -1,
+    Item.headSlot queda en -1 y el juego no acepta la pieza como casco.
+  - Arreglo: [AutoloadEquip(EquipType.Head)] en las 25 clases de casco.
+- FALLO 2 -- EL ETERNAL SE PARTIA AL ANDAR.
+  - Causa: ponia Main.npcFrameCount = el del Guia. El juego corta la tira por ese numero, y la
+    hoja son 25 fotogramas de 56px. Si el Guia no es 25, cada fotograma se corta a otra altura
+    y se ve la mitad de abajo de un dibujo encima de la mitad de arriba del siguiente -- que es
+    exactamente lo que se ve en la captura.
+  - Se comprobo que NINGUN NPC de pueblo de Calamity hereda ese numero: los siete lo declaran
+    explicito (9, 10, 13, 23, 25, 27...). Yo habia dado por hecho que el Guia era 25 porque el
+    Archmage lo es, y eso no lo demostraba.
+  - Arreglo: Main.npcFrameCount[NPC.type] = 25 literal.
+- LO IMPORTANTE, Y ES SOBRE MIS TESTS:
+  - La suite pasaba 131/131 con los dos fallos dentro. Mis tests comprobaban que los archivos
+    EXISTIERAN y MIDIERAN bien; ninguno comprobaba que el juego pudiera USARLOS. Existir no es
+    funcionar, y ese hueco es justo lo que llego al jugador.
+  - Ahora el test de armadura exige el atributo en cada casco, y el del Eternal exige que el
+    numero de fotogramas sea un literal EN EL CODIGO y que cuadre con la altura del PNG.
+  - Los dos asertos comprobados revirtiendo cada fallo: los cazan.
+- Verificacion: suite 131/131, compila 0 errores 0 advertencias.
+- Pendientes/riesgos:
+  - Merece una repasada al resto de sprites nuevos con la misma pregunta: no "existe el
+    archivo" sino "lo puede usar el juego".
+
 ## 2026-09-10 - El Eternal tiene cara
 
 - Objetivo: el dueno pidio sprite para el NPC Eternal.

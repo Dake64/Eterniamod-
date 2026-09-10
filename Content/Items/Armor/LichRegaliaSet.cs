@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- NECROMANCER (Reserved Life + mana drain). Borrows the Nebula look.
     // Set bonus: cuts BOTH tolls of the undead by a third. The Necromancer pays for its army in
     // reserved life and drained mana; this set simply lets you raise a bigger one.
+    [AutoloadEquip(EquipType.Head)]
     public class LichRegaliaHood : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LichRegaliaHood";

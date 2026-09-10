@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- BEAST TAMER (Ferocity). Borrows the Spooky look.
     // Set bonus: Ferocity builds 60% faster AND Primal Roar hits 20% harder -- the pack reaches
     // its fury sooner and that fury means more.
+    [AutoloadEquip(EquipType.Head)]
     public class AlphahideHood : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AlphahideHood";

@@ -10,6 +10,7 @@ namespace Eternia.Content.Items.Armor
     // Set bonus: the aura -- which IS the Escudero's weapon -- hits 35% harder and reaches 20%
     // wider. And because the aura already scales with Defense, this set's huge defense feeds
     // straight back into its own damage.
+    [AutoloadEquip(EquipType.Head)]
     public class AegisBulwarkHelm : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AegisBulwarkHelm";

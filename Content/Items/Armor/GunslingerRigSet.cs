@@ -9,6 +9,7 @@ namespace Eternia.Content.Items.Armor
     // HARDMODE -- GUNNER (Momentum). Borrows the Shroomite look.
     // Set bonus: Momentum builds 50% faster and barely decays -- it gives you BOTH halves of the
     // mechanic that the accessories make you choose between. Dead Eye becomes your default state.
+    [AutoloadEquip(EquipType.Head)]
     public class GunslingerRigHelm : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/GunslingerRigHelm";
