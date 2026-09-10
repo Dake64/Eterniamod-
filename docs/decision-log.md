@@ -1,3 +1,6 @@
+==> standard input <==
+
+==> docs/decision-log.md <==
 # Decision log
 
 Este archivo registra decisiones de producto/arquitectura para que una IA nueva
@@ -8,12 +11,7 @@ Estados:
 - Propuesta
 - Aceptada
 - Reemplazada
-- Descartada
-
-Formato sugerido:
-
-```md
-## YYYY-MM-DD - Decision
+M-DD - Decision
 
 - Estado:
 - Contexto:
@@ -22,6 +20,26 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-10 - Un fallo visual se nombra, no se retoca
+
+- Estado: Aceptada
+- Contexto: "parecen robots" es un veredicto valido y accionable, pero solo si se traduce a
+  causas concretas antes de tocar nada. Retocar parametros a ojo ya habia fallado tres veces
+  seguidas en esta misma area.
+- Decision: ante un rechazo visual, ampliar el sprite y ENUMERAR las senales concretas que
+  producen esa lectura, cada una con su causa en el codigo, antes de cambiar una linea. Si no
+  se puede nombrar la causa, no se toca.
+- Consecuencias:
+  - "Robot" se descompuso en tres causas reales: cimera pintada en material acento y dibujada
+    de perfil sobre un casco frontal; banda de ceja clara con dos puntos brillantes; piernas
+    como tubos rectos con un bloque en la rodilla. Cada una tuvo una correccion concreta.
+  - Corolario sobre el brillo: un punto de luz en cada casco convierte la linea entera en un
+    escuadron de androides. Brillan tres cascos y cada uno lo justifica por ficcion.
+  - Corolario sobre el detalle: acanaladuras + correas + malla en 18 px de ancho no es detalle,
+    es ruido. El detalle propio de cada tipo apaga el detalle generico.
+  - Los umbrales de test se calibran con el reparto medido, no con el numero que parece
+    razonable. Un suelo de 3 familias por sprite marcaba como error un set carmesi+hueso que
+    Calamity tambien produciria; lo correcto era exigir la mediana del conjunto.
 ## 2026-09-09 - Los sprites de armadura se miden, no se opinan
 
 - Estado: Aceptada

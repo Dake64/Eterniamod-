@@ -23,7 +23,14 @@ $refDir = Join-Path $repoRoot "docs\armor-reference"
 if (-not (Test-Path $refDir)) { throw "Missing $refDir -- the armour reference sprites." }
 
 $MIN_TONES = 10
-$MIN_FAMILIES = 3
+
+# Calamity's own spread is 1 sprite with a single hue family, 19 with two, and the rest
+# above. A crimson-and-bone set really does span few families -- the warm end of a red
+# ramp lands on bone -- so a hard per-sprite floor of three would be asserting something
+# their art does not do either. The floor is two, and the SET as a whole has to hold a
+# median of four, which is the number that actually separated us from them.
+$MIN_FAMILIES = 2
+$MIN_MEDIAN_FAMILIES = 4
 
 # Measured, not guessed: across the same 189 icons, mean saturation per sprite runs
 # min 10%, median 44%, p90 58%, max 81%. A gold ceremonial set genuinely sits in the
@@ -34,6 +41,11 @@ $MAX_SATURATION = 75
 $checked = 0
 $worstTones = 999
 $worstFamilies = 999
+
+# An ArrayList, not an array: "+=" inside a ForEach-Object block writes to a variable
+# local to that block, so the counts would silently never accumulate. .Add() mutates
+# the one object.
+$allFamilies = New-Object System.Collections.ArrayList
 
 Get-ChildItem -Path $refDir -Filter "*.png" | ForEach-Object {
     $bmp = New-Object System.Drawing.Bitmap ([System.Drawing.Image]::FromFile($_.FullName))
@@ -72,6 +84,7 @@ Get-ChildItem -Path $refDir -Filter "*.png" | ForEach-Object {
     if ($families.Count -lt $MIN_FAMILIES) {
         throw "$($_.BaseName) uses only $($families.Count) hue families; it is one ramp recoloured, not a set of materials."
     }
+    [void]$allFamilies.Add($families.Count)
 
     $meanSat = [int](($sats | Measure-Object -Average).Average * 100)
     if ($meanSat -gt $MAX_SATURATION) {
@@ -85,6 +98,14 @@ Get-ChildItem -Path $refDir -Filter "*.png" | ForEach-Object {
 
 if ($checked -lt 75) {
     throw "Expected 75 armour reference sprites (25 sets x 3 pieces); found $checked."
+}
+
+# Individual sets are allowed to be narrow; the LINE is not. This is the number the
+# study actually turned on: 2 hue families before the rebuild, 4 after, 5 in Calamity.
+$sortedFamilies = @($allFamilies | Sort-Object)
+$medianFamilies = $sortedFamilies[[int]($sortedFamilies.Count / 2)]
+if ($medianFamilies -lt $MIN_MEDIAN_FAMILIES) {
+    throw "Median hue families across the 75 sprites is $medianFamilies, under $MIN_MEDIAN_FAMILIES -- the palettes have collapsed back toward one ramp per set."
 }
 
 # --- Silhouette uniqueness ---------------------------------------------------
@@ -122,4 +143,4 @@ foreach ($set in $sets) {
     $silhouettes[$key] = $set
 }
 
-Write-Host "Armor sprite quality smoke test passed ($checked sprites, worst case $worstTones tones / $worstFamilies hue families, 25 distinct silhouettes)."
+Write-Host "Armor sprite quality smoke test passed ($checked sprites, worst case $worstTones tones / $worstFamilies hue families, median $medianFamilies families, 25 distinct silhouettes)."

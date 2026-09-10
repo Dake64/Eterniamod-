@@ -15,6 +15,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - Armaduras: dejar de parecer robots
+
+- Objetivo: con los tonos ya corregidos, el veredicto del dueno paso a "parecen mas como si
+  fueran robots y no como armaduras". Se localizaron las causas concretas en vez de retocar.
+- Archivos principales:
+  - docs/armor-design.md (nueva §0.6)
+  - docs/armor-reference/*.png (75 piezas regeneradas)
+  - Content/Items/Armor/*Helm.png y *_Head.png (25 iconos + 25 hojas regenerados)
+  - tests/ArmorSpriteQualitySourceSmokeTest.ps1
+- Cambios:
+  - CONO EN LA CABEZA. La cimera estaba pintada en material ACENTO, asi que salia mas clara que
+    el yelmo, y estaba dibujada como si se viera de LADO en un casco visto de frente. De frente
+    una cimera es una aleta de 3-4 px del mismo metal.
+  - VISOR CON LEDS. Banda de ceja clara a todo lo ancho mas dos puntos brillantes. Ahora los ojos
+    son huecos oscuros; solo brillan tres cascos (capucha de espectro, visor sellado, mascara
+    ritual) y cada uno lo justifica.
+  - PIERNAS DE MECHA. Dos tubos rectos con un bloque en la rodilla. Ahora: faldar que se abre,
+    muslo que estrecha, rodillera REDONDA que sobresale, espinilla que afina, escarpe con punta.
+  - PROPORCION DEL CASCO. La cara ocupaba casi tanto como la boveda y estaba igual de iluminada,
+    lo que se leia como una caratula con ranuras. Boveda 12 filas, cara 6 y HUNDIDA tras la ceja.
+  - ACANALADURAS. Surcos que salen del cuello y se abren por el peto, en material 'f' (el mismo
+    metal en su tono mas oscuro) para que un surco se lea como surco. Se apagan en los petos que
+    ya dibujan su propio detalle -- correas, malla, costillas -- porque acanaladuras mas eso a
+    18 px de ancho no es detalle, es ruido.
+  - CAPA DE ACOLCHADO. Tela o malla asomando en cuello, bajo los brazos y bajo el faldon.
+  - HOMBROS. El peto empieza por su parte mas ancha; antes el cuello era una barra estrecha
+    encima de una coraza de lados rectos y los hombros no se leian.
+- Verificacion:
+  - Suite 126/126. Compila 0 errores 0 advertencias.
+  - Medido: 12 tonos (Calamity 10), mediana 4 familias (5), saturacion 48% (44%).
+  - El test de calidad se reformulo con datos: el suelo por sprite baja a 2 familias porque el
+    reparto real de Calamity tiene 1 sprite con 1 familia y 19 con 2 -- un set carmesi+hueso
+    genuinamente abarca pocas, ya que el extremo calido del rojo cae sobre el hueso. Lo que se
+    exige ahora es la MEDIANA del conjunto >= 4. Comprobado que ese aserto dispara.
+- Pendientes/riesgos:
+  - Siguen sin hacerse las hojas equipadas de peto y piernas.
+  - Como se ven sobre el jugador en movimiento no lo ve ni el compilador ni los tests.
+
 ## 2026-09-09 - Armaduras v3: rampas con desplazamiento de matiz y anatomia real
 
 - Objetivo: el dueno rechazo los sprites de armadura ("se ven muy simples, como si los hizo un

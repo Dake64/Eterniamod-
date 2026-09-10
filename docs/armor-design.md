@@ -35,11 +35,11 @@ además dentro del juego. Lo que falta para petos y piernas está en §5.
 La primera versión se veía «hecha por un niño» y no bastaba con retocarla a ojo. Se midieron
 **189 iconos de armadura de Calamity** píxel a píxel y se compararon con los de aquí:
 
-| | Calamity | Eternia v1 (5 colores planos) | Eternia v2 |
+| | Calamity | Eternia v1 (5 colores planos) | Eternia actual |
 |---|---|---|---|
-| Tonos por sprite | **10** (máx 28) | 6 (máx 7) | **13** |
+| Tonos por sprite | **10** (máx 28) | 6 (máx 7) | **12** (mín 10, máx 14) |
 | Familias de matiz | **5** | 2 | **4** |
-| Saturación media | 44 % (p90 58, máx 81) | 53 % | 45 % |
+| Saturación media | 44 % (p90 58, máx 81) | 53 % | 48 % |
 | Cambios de color por 100 px | 29 | 26 | 28 |
 
 La densidad de detalle ya era correcta. Lo que faltaba era **información tonal**: con cinco
@@ -65,6 +65,30 @@ a 2×: era el empaquetado, no el arte.
 > Calamity se usó **sólo para medir**. No se copió ni un sprite, silueta, patrón, casco,
 > hombrera, cristal ni color característico suyo.
 
+### 0.6. Segunda ronda: por qué parecían robots
+
+Con los tonos ya corregidos, el veredicto siguiente fue *«parecen robots, no armaduras»*. Tenía
+razón, y las causas eran tres cosas concretas, no una sensación:
+
+| Señal de robot | Por qué pasaba | Corrección |
+|---|---|---|
+| Un **cono pálido** encima de cada casco | La cimera estaba pintada en el material *acento*, así que salía más clara que el yelmo. Y estaba dibujada **como si se viera de lado** en un casco de frente | De frente una cimera es una **aleta estrecha** de 3–4 px, del mismo metal que el yelmo |
+| **Visor con LEDs** | Banda de ceja clara a todo lo ancho + dos puntos que brillan | Los ojos son **huecos oscuros**. Sólo brillan tres cascos y cada uno tiene motivo: la capucha del espectro, el visor sellado y la máscara ritual |
+| **Piernas de mecha** | Dos tubos rectos con un bloque rectangular en la rodilla | Faldar que se abre, muslo que estrecha, **rodillera redonda** que sobresale, espinilla que afina y **escarpe con punta** |
+
+Y dos señales de armadura que faltaban por completo:
+
+- **Acanaladuras**: surcos que salen del cuello y se abren por el peto. Es la señal más clara de
+  «esto es una coraza y no un panel». Van en el material `f` — el mismo metal en su tono más
+  oscuro — para que un surco se lea como surco y no como una franja de otra sustancia.
+- **La capa de acolchado**: una armadura nunca es placa desnuda. Asoma tela o malla en el cuello,
+  bajo los brazos y bajo el faldón.
+
+También se corrigió la proporción del casco: el yelmo es **casi todo cráneo** con una abertura
+pequeña. Cuando la cara ocupaba casi tanto como la bóveda y estaba igual de iluminada, el
+conjunto se leía como una carátula con ranuras. Ahora la bóveda ocupa doce filas y la cara seis,
+y la cara va **hundida** detrás de la ceja.
+
 ---
 
 ## 1. Reglas de la familia
@@ -77,10 +101,13 @@ Lo que comparten TODAS las armaduras de Eternia:
   tonal es coherente en las 75 piezas.
 - **Anatomía antes que adorno.** Cada pieza se construye sobre un esqueleto y sólo después se
   decora:
-  - casco → corona · cráneo · **ceja que sobresale** · banda de ojos en su sombra · mejillas
-    que se estrechan · mentón · gorjal
-  - peto → cuello · hombreras de lamas · costillar · bandas abdominales · cinturón · caderas
-  - piernas → cadera · muslo · **rodillera** · espinilla · bota
+  - casco → bóveda (12 filas) · **ceja que sobresale** · huecos de ojos oscuros · cara
+    **hundida** (6 filas) · mentón · gola de malla
+  - peto → hombros (lo más ancho) · abertura de cuello en tela · hombreras de lamas ·
+    coraza que estrecha hasta la cintura · lamas abdominales · cinturón · faldón de acolchado
+  - piernas → faldar · muslo · **rodillera redonda** · espinilla · escarpe con punta
+- **Nada brilla salvo con motivo.** Un punto de luz en cada casco convierte la línea entera en
+  un escuadrón de androides. Brillan tres, y cada uno lo justifica.
 - **La forma manda sobre la región.** Cada placa se ilumina por su borde superior y se oscurece
   por debajo; lo que tenga algo encima recibe su sombra. Es la diferencia entre «una región
   rellena de un color» y «una placa con volumen».
@@ -89,10 +116,11 @@ Lo que comparten TODAS las armaduras de Eternia:
   pareja casco + peto.
 - **Contorno oscuro de 1 px** propio del set (no negro puro: una versión muy oscura del principal).
 - Más alto que ancho. Un peto más ancho que alto se lee como un banco, no como una coraza.
-- El brillo va **solo donde la ficción lo justifica**, y como acento, no como baño.
 
 Todo esto lo vigila `tests/ArmorSpriteQualitySourceSmokeTest.ps1`, que mide los 75 sprites y
-falla si alguno baja de 10 tonos o 3 familias de matiz, o si su saturación se dispara.
+falla si alguno baja de 10 tonos, si la mediana de familias de matiz cae por debajo de 4, o si
+la saturación de alguno se dispara. También comprueba que ningún set repita silueta de casco
+**y** de peto.
 
 ## 2. Lenguaje por clase
 
