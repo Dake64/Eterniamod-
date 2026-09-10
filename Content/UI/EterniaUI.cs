@@ -315,40 +315,223 @@ namespace Eternia.Content.UI
             }
         }
 
+        // ---- pixel-art chrome ------------------------------------------------------
+        //
+        // Every panel in the mod used to be flat rectangles with hairline borders, which is
+        // what made the UI read as a web page dropped into Terraria rather than as part of
+        // it. Terraria's own chrome has four tells, and all of them are cheap:
+        //
+        //   1. THICKNESS. Its borders are 2px, not 1. A hairline reads as vector art.
+        //   2. CUT CORNERS. Chamfered corners are the single clearest pixel-art signal.
+        //   3. A BEVEL. Light along the top and left, dark along the bottom and right, so
+        //      the panel sits above the page instead of being painted on it.
+        //   4. STUDS. A rivet in each corner, which says the thing was built rather than
+        //      drawn.
+        //
+        // These are shared helpers used from ~70 call sites, so upgrading them here changes
+        // every panel, tab, chip and bar in the mod without touching a single caller.
+
+        private const int Px = 2;
+
+        public static readonly Color PanelHighlight =
+            new Color(70, 56, 104);
+
+        public static readonly Color PanelShadow =
+            new Color(6, 4, 12);
+
+        public static readonly Color PanelOutline =
+            new Color(3, 2, 7);
+
+        private static void Fill(
+            SpriteBatch spriteBatch,
+            int x,
+            int y,
+            int w,
+            int h,
+            Color color)
+        {
+            if (w <= 0 || h <= 0)
+            {
+                return;
+            }
+
+            spriteBatch.Draw(
+                TextureAssets.MagicPixel.Value,
+                new Rectangle(x, y, w, h),
+                color);
+        }
+
+        // A filled rectangle with its corners cut away on the diagonal.
+        public static void FillChamfered(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color color,
+            int chamfer = 3)
+        {
+            if (rect.Width <= chamfer * 2 || rect.Height <= chamfer * 2)
+            {
+                Fill(spriteBatch, rect.X, rect.Y, rect.Width, rect.Height, color);
+                return;
+            }
+
+            Fill(
+                spriteBatch,
+                rect.X,
+                rect.Y + chamfer,
+                rect.Width,
+                rect.Height - chamfer * 2,
+                color);
+
+            for (int i = 0; i < chamfer; i++)
+            {
+                int inset = chamfer - i;
+
+                Fill(spriteBatch, rect.X + inset, rect.Y + i, rect.Width - inset * 2, 1, color);
+                Fill(spriteBatch, rect.X + inset, rect.Bottom - 1 - i, rect.Width - inset * 2, 1, color);
+            }
+        }
+
+        // The outline that follows that same cut-corner shape.
+        public static void DrawChamferedBorder(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color color,
+            int chamfer = 3,
+            int thickness = Px)
+        {
+            Fill(spriteBatch, rect.X + chamfer, rect.Y, rect.Width - chamfer * 2, thickness, color);
+            Fill(spriteBatch, rect.X + chamfer, rect.Bottom - thickness, rect.Width - chamfer * 2, thickness, color);
+            Fill(spriteBatch, rect.X, rect.Y + chamfer, thickness, rect.Height - chamfer * 2, color);
+            Fill(spriteBatch, rect.Right - thickness, rect.Y + chamfer, thickness, rect.Height - chamfer * 2, color);
+
+            for (int i = 0; i < chamfer; i++)
+            {
+                int inset = chamfer - i;
+
+                Fill(spriteBatch, rect.X + inset, rect.Y + i, thickness, 1, color);
+                Fill(spriteBatch, rect.Right - inset - thickness, rect.Y + i, thickness, 1, color);
+                Fill(spriteBatch, rect.X + inset, rect.Bottom - 1 - i, thickness, 1, color);
+                Fill(spriteBatch, rect.Right - inset - thickness, rect.Bottom - 1 - i, thickness, 1, color);
+            }
+        }
+
+        // Light along the top and left, dark along the bottom and right. Inverted for a
+        // sunken well -- an inset field has to look like a hole, not like a raised plate.
+        private static void Bevel(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color light,
+            Color dark,
+            int thickness = Px,
+            bool raised = true)
+        {
+            Color top = raised ? light : dark;
+            Color bottom = raised ? dark : light;
+
+            Fill(spriteBatch, rect.X, rect.Y, rect.Width - thickness, thickness, top);
+            Fill(spriteBatch, rect.X, rect.Y, thickness, rect.Height - thickness, top);
+            Fill(spriteBatch, rect.X + thickness, rect.Bottom - thickness, rect.Width - thickness, thickness, bottom);
+            Fill(spriteBatch, rect.Right - thickness, rect.Y + thickness, thickness, rect.Height - thickness, bottom);
+        }
+
+        // A rivet: a lit face with a shaded underside.
+        //
+        // It has to sit ON the frame. Set further in it stops reading as a fixing and
+        // becomes a stray dot floating in the panel's content.
+        private static void Stud(
+            SpriteBatch spriteBatch,
+            int x,
+            int y,
+            Color face,
+            Color shade)
+        {
+            Fill(spriteBatch, x, y, 4, 4, shade);
+            Fill(spriteBatch, x, y, 3, 3, face);
+            Fill(spriteBatch, x + 1, y + 1, 1, 1, Color.Lerp(face, Color.White, 0.6f));
+        }
+
+        private static void CornerStuds(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color face,
+            Color shade,
+            int inset = 3)
+        {
+            Stud(spriteBatch, rect.X + inset, rect.Y + inset, face, shade);
+            Stud(spriteBatch, rect.Right - inset - 4, rect.Y + inset, face, shade);
+            Stud(spriteBatch, rect.X + inset, rect.Bottom - inset - 4, face, shade);
+            Stud(spriteBatch, rect.Right - inset - 4, rect.Bottom - inset - 4, face, shade);
+        }
+
+        // Two-pixel banding. Not decoration: it gives a large flat fill a visible pixel
+        // grid, which is what stops it reading as a smooth gradient.
+        private static void Scanlines(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color color,
+            int step = 4)
+        {
+            for (int y = rect.Y; y < rect.Bottom; y += step)
+            {
+                Fill(spriteBatch, rect.X, y, rect.Width, 1, color);
+            }
+        }
+
         public static void DrawPanel(
             SpriteBatch spriteBatch,
             Rectangle rect,
             Color accent,
             float opacity = 0.92f)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            // A 6px cut, not a 2px one. At panel scale a small chamfer is invisible and the
+            // corner just reads as square.
+            const int Chamfer = 6;
 
-            spriteBatch.Draw(
-                pixel,
+            FillChamfered(
+                spriteBatch,
                 new Rectangle(rect.X + 6, rect.Y + 7, rect.Width, rect.Height),
-                Color.Black * 0.42f);
+                Color.Black * 0.42f,
+                Chamfer);
 
-            spriteBatch.Draw(
-                pixel,
-                rect,
-                PanelBackground * opacity);
+            FillChamfered(spriteBatch, rect, PanelOutline * opacity, Chamfer);
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(rect.X + 1, rect.Y + 1, rect.Width - 2, 52),
-                PanelSurface * 0.98f);
+            Rectangle inner =
+                new Rectangle(rect.X + Px, rect.Y + Px, rect.Width - Px * 2, rect.Height - Px * 2);
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(rect.X, rect.Y, 4, rect.Height),
-                accent * 0.92f);
+            FillChamfered(spriteBatch, inner, PanelBackground * opacity, Chamfer - 1);
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(rect.X, rect.Y, rect.Width, 2),
-                accent * 0.74f);
+            // A large flat dark rectangle is the single most "not a game" thing a panel can
+            // do. Banding every third row gives the fill a visible pixel grid.
+            Scanlines(
+                spriteBatch,
+                new Rectangle(inner.X + 2, inner.Y + 56, inner.Width - 4, inner.Height - 58),
+                PanelSurface * (opacity * 0.55f),
+                3);
 
-            DrawBorder(spriteBatch, rect, Border * 0.82f);
+            // Title band.
+            Fill(spriteBatch, inner.X, inner.Y + Chamfer - 1, inner.Width, 52 - (Chamfer - 1), PanelSurface * opacity);
+            Fill(spriteBatch, inner.X, inner.Y + 52, inner.Width, Px, accent * 0.85f);
+            Fill(spriteBatch, inner.X, inner.Y + 52 + Px, inner.Width, 1, PanelShadow * opacity);
+
+            Bevel(spriteBatch, inner, PanelHighlight * (opacity * 0.85f), PanelShadow * opacity, Px);
+
+            // A keyline around the content well, so the body is a recessed area inside the
+            // frame rather than the frame's own surface.
+            Rectangle well =
+                new Rectangle(inner.X + 4, inner.Y + 56, inner.Width - 8, inner.Height - 60);
+
+            if (well.Width > 16 && well.Height > 16)
+            {
+                DrawChamferedBorder(spriteBatch, well, PanelShadow * opacity, 3, 1);
+                Fill(spriteBatch, well.X + 3, well.Y + 1, well.Width - 6, 1, PanelHighlight * (opacity * 0.35f));
+            }
+
+            // The identity stripe down the left edge, kept from the old chrome.
+            Fill(spriteBatch, rect.X + Px, rect.Y + Chamfer, 3, rect.Height - Chamfer * 2, accent * 0.92f);
+
+            DrawChamferedBorder(spriteBatch, rect, PanelOutline * opacity, Chamfer, Px);
+
+            CornerStuds(spriteBatch, rect, accent * 0.9f, PanelShadow * opacity, 3);
         }
 
         public static void DrawBorder(
@@ -453,15 +636,44 @@ namespace Eternia.Content.UI
                     ? (hover ? accent : accent * 0.78f)
                     : new Color(58, 63, 72);
 
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            // A key, not a coloured rectangle: cut corners, a lit top-left and a shaded
+            // bottom-right, and it presses IN on hover -- the bevel flips and the label
+            // shifts a pixel down, which is what makes a button feel like one.
+            const int Chamfer = 3;
+            bool pressed = enabled && hover && Main.mouseLeft;
 
-            spriteBatch.Draw(pixel, rect, fill);
-            DrawBorder(spriteBatch, rect, enabled ? Color.White * 0.22f : Border * 0.45f);
+            FillChamfered(
+                spriteBatch,
+                new Rectangle(rect.X + 2, rect.Y + 3, rect.Width, rect.Height),
+                Color.Black * 0.35f,
+                Chamfer);
+
+            FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
+
+            Rectangle face =
+                new Rectangle(rect.X + Px, rect.Y + Px, rect.Width - Px * 2, rect.Height - Px * 2);
+
+            FillChamfered(spriteBatch, face, fill, Chamfer - 1);
+
+            Bevel(
+                spriteBatch,
+                face,
+                Color.White * (enabled ? 0.34f : 0.10f),
+                Color.Black * 0.42f,
+                Px,
+                !pressed);
+
+            DrawChamferedBorder(spriteBatch, rect, PanelOutline, Chamfer, Px);
+
+            Rectangle labelRect =
+                pressed
+                    ? new Rectangle(rect.X, rect.Y + 1, rect.Width, rect.Height)
+                    : rect;
 
             DrawCenteredText(
                 spriteBatch,
                 label,
-                rect,
+                labelRect,
                 enabled ? Color.White : MutedText,
                 0.56f);
 
@@ -508,25 +720,35 @@ namespace Eternia.Content.UI
             Color accent,
             float textScale = 0.56f)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            // A chip is a small plate riveted on, so it gets the same cut corners and bevel
+            // as everything else -- at this size a flat rectangle with a 1px border was the
+            // most web-looking thing on screen.
+            const int Chamfer = 2;
 
-            spriteBatch.Draw(
-                pixel,
-                rect,
-                PanelSurfaceAlt * 0.9f);
+            FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(rect.X, rect.Y, 3, rect.Height),
+            Rectangle face =
+                new Rectangle(rect.X + 1, rect.Y + 1, rect.Width - 2, rect.Height - 2);
+
+            FillChamfered(spriteBatch, face, PanelSurfaceAlt * 0.95f, Chamfer);
+
+            Bevel(spriteBatch, face, PanelHighlight * 0.8f, PanelShadow, 1);
+
+            Fill(
+                spriteBatch,
+                rect.X + 1,
+                rect.Y + Chamfer,
+                3,
+                rect.Height - Chamfer * 2,
                 accent);
 
-            DrawBorder(spriteBatch, rect, accent * 0.38f);
+            DrawChamferedBorder(spriteBatch, rect, accent * 0.5f, Chamfer, 1);
 
             DrawTrimmedText(
                 spriteBatch,
                 label,
-                new Vector2(rect.X + 8, rect.Y + 5),
-                rect.Width - 14,
+                new Vector2(rect.X + 9, rect.Y + 5),
+                rect.Width - 15,
                 Color.White,
                 textScale);
         }
@@ -786,24 +1008,45 @@ namespace Eternia.Content.UI
             Color accent,
             string label)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
             float clamped = Math.Clamp(progress, 0f, 1f);
 
-            spriteBatch.Draw(pixel, rect, PanelSurfaceAlt * 0.95f);
+            // A bar is a trough with something in it. The frame is sunken (dark on top,
+            // light underneath) so it reads as a hole, and the fill is lit along its own
+            // top edge with a bright leading face, so it reads as substance rather than as
+            // a coloured div.
+            FillChamfered(spriteBatch, rect, PanelOutline, 2);
+
+            Rectangle well =
+                new Rectangle(rect.X + 1, rect.Y + 1, rect.Width - 2, rect.Height - 2);
+
+            FillChamfered(spriteBatch, well, PanelBackground, 2);
+            Bevel(spriteBatch, well, PanelHighlight * 0.55f, PanelShadow, 1, false);
 
             if (clamped > 0f)
             {
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(
-                        rect.X,
-                        rect.Y,
-                        Math.Max(2, (int)(rect.Width * clamped)),
-                        rect.Height),
-                    accent * 0.88f);
+                int fillWidth = Math.Max(3, (int)((well.Width - 4) * clamped));
+
+                Rectangle fill =
+                    new Rectangle(well.X + 2, well.Y + 2, fillWidth, well.Height - 4);
+
+                Fill(spriteBatch, fill.X, fill.Y, fill.Width, fill.Height, accent * 0.9f);
+                Fill(spriteBatch, fill.X, fill.Y, fill.Width, 1, Color.Lerp(accent, Color.White, 0.55f));
+                Fill(spriteBatch, fill.X, fill.Bottom - 1, fill.Width, 1, Color.Lerp(accent, Color.Black, 0.45f));
+
+                // The leading edge, so a partly-full bar has a face rather than a cut.
+                if (clamped < 1f)
+                {
+                    Fill(
+                        spriteBatch,
+                        fill.Right - 1,
+                        fill.Y,
+                        1,
+                        fill.Height,
+                        Color.Lerp(accent, Color.White, 0.75f));
+                }
             }
 
-            DrawBorder(spriteBatch, rect, Border * 0.7f);
+            DrawChamferedBorder(spriteBatch, rect, PanelOutline, 2, 1);
             DrawCenteredText(spriteBatch, label, rect, Color.White, 0.56f);
         }
 

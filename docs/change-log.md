@@ -15,6 +15,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-10 - La interfaz deja de ser rectangulos planos
+
+- Objetivo: el dueno pidio que las interfaces se vieran "mas terraria, mas pixel art", porque
+  se veian muy simples. Senalo los dos cuadros de arriba, la fila de pestanas y la ventana de
+  estadisticas.
+- Archivos principales:
+  - Content/UI/EterniaUI.cs (los cinco helpers compartidos)
+  - tests/UIPixelArtChromeSourceSmokeTest.ps1 (nuevo)
+- Cambios:
+  - LA CAUSA. Todo el mod dibujaba con TextureAssets.MagicPixel: un pixel blanco estirado a
+    rectangulos. Rellenos solidos y bordes de 1px, sin pixel art en ninguna parte. Eso es lo
+    que hacia que la interfaz pareciera una pagina web metida en Terraria.
+  - EL PUNTO DE APOYO. Los ~70 sitios que dibujan panel, boton, chip o barra pasan por cinco
+    helpers de EterniaUI. Reescribirlos cambia la interfaz entera sin tocar ni una llamada.
+  - CUATRO SENALES, que son las que tiene la propia interfaz de Terraria:
+      1. GROSOR. Bordes de 2px, no de 1. Una linea de 1px se lee como arte vectorial.
+      2. ESQUINAS CORTADAS. El chaflan es la senal de pixel art mas clara que hay. A 6px en
+         los paneles: a 2px es invisible y la esquina se lee como cuadrada.
+      3. BISEL. Luz arriba e izquierda, sombra abajo y derecha, para que el panel este SOBRE
+         la pantalla y no pintado en ella. Invertido en las barras y en las filas de stats,
+         que tienen que leerse como huecos.
+      4. REMACHES. Un roblon en cada esquina, asentado SOBRE el marco. Metido mas adentro
+         deja de leerse como fijacion y parece un punto suelto.
+  - BANDEADO. Un rectangulo oscuro grande y plano es lo menos "juego" que puede hacer un
+    panel; una banda cada tres filas le da rejilla de pixel visible.
+  - LOS BOTONES SE HUNDEN al pulsarlos: el bisel se invierte y la etiqueta baja un pixel.
+  - LAS BARRAS son un canal con algo dentro: marco hundido, relleno con su propio borde
+    iluminado arriba y oscuro abajo, y una cara clara en el frente de avance.
+- Verificacion:
+  - Suite 129/129. Compila 0 errores 0 advertencias.
+  - Se hizo un render de prueba en PowerShell que replica los mismos primitivos con los mismos
+    numeros, para poder MIRAR la interfaz sin arrancar el juego.
+  - El aserto del test se comprobo disparando. La primera version NO disparaba: solo buscaba un
+    Draw cuyo rectangulo se llamara literalmente "rect", y un relleno plano de cualquier otra
+    variable pasaba de largo. Ahora exige que estos helpers no dibujen NADA en crudo.
+- Pendientes/riesgos:
+  - Como se ve en el juego de verdad. El render de prueba replica los primitivos, no el
+    SpriteBatch de Terraria ni la disposicion real de cada pantalla.
+  - Los paneles dibujan mas rectangulos que antes (el bandeado). Todos usan la misma textura,
+    asi que es un solo batch, pero conviene mirarlo si alguna vez hay caida de FPS con varias
+    ventanas abiertas.
+
 ## 2026-09-10 - 303 items dejan de compartir cuatro iconos placeholder
 
 - Objetivo: el dueno pidio sprites para "los demas items, como los accesorios y las demas
