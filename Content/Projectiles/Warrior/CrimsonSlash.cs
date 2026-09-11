@@ -252,17 +252,30 @@ namespace Eternia.Content.Projectiles.Warrior
             }
         }
 
+        // How far the cut reaches, in pixels. This is the box that HITS, not the box the game
+        // collides with tiles.
+        //
+        // It used to call Projectile.Resize, which grows both. The Sanguine Cleaver's Wide
+        // slash came out as a 117px box and the Titan's Quake as 168px, centred on the player:
+        // half of that sits inside the floor, and with tileCollide on the slash died on its
+        // first tile check. The owner saw exactly that -- "no sale, se choca con el piso".
+        // So the collision box stays 30x30 and only ModifyDamageHitbox grows.
+        private int reach;
+
+        public override void ModifyDamageHitbox(ref Rectangle hitbox)
+        {
+            if (reach > hitbox.Width)
+            {
+                int grow = (reach - hitbox.Width) / 2;
+                hitbox.Inflate(grow, grow);
+            }
+        }
+
         private void ResizeCrescent(float mult, int baseSize)
         {
             baseScale *= mult;
             Projectile.scale *= mult;
-            int s = (int)(baseSize * Projectile.scale);
-            if (s < 8)
-            {
-                s = 8;
-            }
-
-            Projectile.Resize(s, s);
+            reach = Math.Max(8, (int)(baseSize * Projectile.scale));
         }
 
         // Per-frame motion. This is where the blades stop feeling alike.
@@ -283,8 +296,7 @@ namespace Eternia.Content.Projectiles.Warrior
                 {
                     float g = 1f + age * 0.030f;
                     Projectile.scale = baseScale * g;
-                    int s = (int)(46 * Projectile.scale);
-                    Projectile.Resize(Math.Max(8, s), Math.Max(8, s));
+                    reach = Math.Max(8, (int)(46 * Projectile.scale));
                     break;
                 }
 
@@ -292,8 +304,7 @@ namespace Eternia.Content.Projectiles.Warrior
                 {
                     float g = 1f + age * 0.018f;
                     Projectile.scale = baseScale * g;
-                    int s = (int)(52 * Projectile.scale);
-                    Projectile.Resize(Math.Max(8, s), Math.Max(8, s));
+                    reach = Math.Max(8, (int)(52 * Projectile.scale));
                     break;
                 }
 

@@ -15,6 +15,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Los tajos pesados morian contra el suelo (Sanguine Cleaver, Titan's Gutcleaver)
+
+- Objetivo: el dueno vio que el proyectil de esas dos espadas "no sale porque se choca con
+  el piso".
+- Causa: los estilos Wide y Quake (y Growing al crecer) agrandaban el proyectil con
+  Projectile.Resize, que agranda TAMBIEN la caja con la que el juego choca contra bloques:
+  117 px la del Sanguine, 168 px la del Titan, centradas en el jugador. La mitad de abajo
+  quedaba dentro del suelo y, con tileCollide activo, el tajo moria en su primera
+  comprobacion de bloques. El sprite nuevo de ayer no tuvo nada que ver: el calculo ya era
+  ese.
+- Arreglo: Content/Projectiles/Warrior/CrimsonSlash.cs guarda el alcance en `reach` y lo
+  aplica solo en ModifyDamageHitbox (la caja que golpea enemigos); la caja de colision con
+  bloques se queda en 30x30. Growing y Quake crecen igual que antes, pero en el golpe.
+- Verificacion: suite 134/134, compila 0 errores. tests/SwordSlashStyleSourceSmokeTest.ps1
+  prohibe Projectile.Resize en CrimsonSlash, exige ModifyDamageHitbox y que Wide/Quake/Growing
+  fijen su alcance; los dos asertos verificados rompiendolos.
+- Pendientes/riesgos: no visto en el juego; si el Titan sigue sin salir, lo siguiente a
+  mirar es la posicion de spawn (ModifyShootStats en EterniaGlobalItem).
+
 ## 2026-09-11 - El Eternal a 2x2 mirando a la izquierda, y el arma en la espalda
 
 - Objetivo: el dueno pidio seguir con el Eternal a la escala real y que el mod traiga de serie

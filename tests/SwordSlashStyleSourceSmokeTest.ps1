@@ -126,4 +126,26 @@ if ($global -notmatch "ItemRarityID\.White" -or $global -notmatch "return 0f") {
     throw "Plain-steel rarities must return zero glow so not every blade lights up."
 }
 
+# --- The heavy cleaves must not die on the floor ---------------------------------------
+#
+# Wide (Sanguine Cleaver) and Quake (Titan's Gutcleaver) used to grow the projectile with
+# Projectile.Resize -- 117px and 168px boxes centred on the player, half of them inside the
+# ground, with tileCollide on. They died on the first tile check and the owner saw the
+# slash never leave the blade. The reach has to live in the DAMAGE hitbox only.
+if ($slash -match 'Projectile\.Resize\(') {
+    throw "CrimsonSlash calls Projectile.Resize; a grown collision box sits in the floor and the heavy cleaves die on spawn."
+}
+if ($slash -notmatch 'override void ModifyDamageHitbox\(ref Rectangle hitbox\)' -or $slash -notmatch 'hitbox\.Inflate\(grow, grow\)') {
+    throw "CrimsonSlash must grow its reach through ModifyDamageHitbox, leaving the 30x30 tile-collision box alone."
+}
+foreach ($style in @('Wide', 'Quake', 'Growing')) {
+    # a style has a block in ConfigureForStyle and may have another in DriveStyle; one of
+    # them has to set the reach (directly, or through ResizeCrescent).
+    $blocks = [regex]::Matches($slash, "case SlashStyle\.$style\s*:.*?break;", 'Singleline')
+    $sets = @($blocks | Where-Object { $_.Value -match 'reach = ' -or $_.Value -match 'ResizeCrescent\(' })
+    if ($sets.Count -eq 0) {
+        throw "SlashStyle.$style no longer sets its reach; the cleave would hit as a 30px slash."
+    }
+}
+
 Write-Host "Sword slash style source smoke test passed ($($styleOf.Count) blades, all distinct)."
