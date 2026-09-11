@@ -45,10 +45,16 @@ if ($yoyoProjectile -notmatch 'override string Texture =>' -or
     throw "PracticeYoyoProjectile should reuse an existing texture through an explicit ETERNIA/ Texture override."
 }
 
-$whipBase = Get-Content -Raw (Join-Path $contentRoot "Projectiles\Summoner\BaseEterniaWhipProjectile.cs")
-if ($whipBase -notmatch 'override string Texture =>' -or
-    $whipBase -notmatch '"ETERNIA/Content/Items/Souls/SummonerSoul"') {
-    throw "Summoner whip projectiles should inherit a texture override from BaseEterniaWhipProjectile."
+# The whips, the minions and the drone bolt each have their own sheet beside the class now
+# (tools/gen_whips.ps1, tools/gen_summons.ps1); no summon may fall back to the class Soul icon
+# or to another projectile's texture. SummonSpriteSourceSmokeTest checks the sheets themselves.
+foreach ($folder in @("Projectiles\Summoner", "Projectiles\Necromancer")) {
+    Get-ChildItem -Path (Join-Path $contentRoot $folder) -File -Filter *.cs | ForEach-Object {
+        $content = Get-Content -Raw $_.FullName
+        if ($content -match 'override\s+string\s+Texture\s*=>') {
+            throw "$($_.Name) overrides Texture; every summon draws its own sheet beside the class."
+        }
+    }
 }
 
 [regex]::Matches($joinedSource, '"ETERNIA/Content/[^"]+"') |

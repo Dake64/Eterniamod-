@@ -1,3 +1,5 @@
+using System;
+
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -23,12 +25,15 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected virtual int ShotType => ModContent.ProjectileType<DroneLaser>();
 
-        // Reuse the class-Soul art until real drone sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+        // Every drone has its own sheet beside its class (tools/gen_summons.ps1): four frames
+        // with the rotor blur and the running lights cycling, guns to the right. The sprite
+        // stays upright and turns to face whatever it is shooting; it used to spin in place,
+        // which was fine for a placeholder blob and wrong for anything with a barrel.
+        public const int Frames = 4;
 
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = Frames;
             Main.projPet[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;
@@ -77,9 +82,22 @@ namespace Eternia.Content.Projectiles.Summoner
             if (target != null)
             {
                 Fire(player, target);
+                Projectile.spriteDirection = target.Center.X >= Projectile.Center.X ? 1 : -1;
+            }
+            else if (Math.Abs(Projectile.velocity.X) > 0.5f)
+            {
+                Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
             }
 
-            Projectile.rotation += 0.08f;
+            // A hovering airframe banks a little into its motion, no more.
+            Projectile.rotation = Projectile.velocity.X * 0.03f;
+
+            // Rotor blur and running lights: a frame every 5 ticks.
+            if (++Projectile.frameCounter >= 5)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Frames;
+            }
         }
 
         // Hold a slot in the formation ring around the engineer.

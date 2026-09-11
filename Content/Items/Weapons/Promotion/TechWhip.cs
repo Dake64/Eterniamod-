@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Tech Summoner";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/TechWhip";
 
         public override void SetDefaults()
         {

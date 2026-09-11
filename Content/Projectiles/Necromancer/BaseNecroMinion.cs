@@ -30,6 +30,16 @@ namespace Eternia.Content.Projectiles.Necromancer
             Main.player[Projectile.owner]
                 .GetModPlayer<NecromancerPlayer>().ActiveGrimoire;
 
+        // Every undead has its own sheet beside its class (tools/gen_summons.ps1): four frames
+        // of a shamble (or a drift, for the eyes and the slime), facing right. They used to
+        // share one skeleton placeholder, so a zombie and a demon eye were the same bones.
+        public const int Frames = 4;
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = Frames;
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 32;
@@ -71,6 +81,18 @@ namespace Eternia.Content.Projectiles.Necromancer
             Projectile.scale = Grimoire?.SizeMult ?? 1f;
 
             Move(player);
+
+            if (Projectile.velocity.X != 0f)
+            {
+                Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
+            }
+
+            // The shamble: a frame every 8 ticks; the slower the undead, the slower the gait.
+            if (++Projectile.frameCounter >= 8)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Frames;
+            }
         }
 
         private void Move(Player player)

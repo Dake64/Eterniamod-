@@ -917,10 +917,53 @@ M-DD - Decision
   - `tests/SwordSlashSpriteSourceSmokeTest.ps1`
   - `docs/swordsman-weapons.md`
 
+## 2026-09-11 - Cada invocacion tiene su hoja: 4 frames, mirando a la derecha; los latigos, la disposicion vanilla
+
+- Estado: Aceptada.
+- Contexto: las 23 invocaciones no tenian arte. Las 18 del Summoner (manada, legion, flota)
+  dibujaban el icono del Summoner Soul; las 5 del Necromancer compartian un esqueleto; el
+  laser del dron tomaba prestado el rayo; los 13 latigos eran una linea de MagicPixel; los
+  3 latigos de promocion llevaban el icono del Soul en el inventario. Un lobo, un golem y un
+  dron eran la misma bolita. El dueno pidio sprites para todo ("dale con todo").
+- Decision:
+  - Cada minion concreto tiene `<Clase>.png` junto a su .cs (ruta por defecto de tML; las
+    bases ya no sobreescriben Texture). Hoja vertical de 4 frames del mismo tamano; la base
+    de cada familia declara `Main.projFrames[Type] = Frames` (const 4) y avanza
+    `Projectile.frame` en su AI. Los sprites miran a la DERECHA y `spriteDirection` los
+    voltea; el dibujo por defecto de tML hace el resto (frame, flip, rotacion, escala).
+  - Lenguaje por familia: la manada corre (ciclo de 4, mas rapido cuanto mas rapido vuela;
+    el wyvern aletea); la legion flota (cola/brillo parpadean); la flota mantiene el rotor
+    borroso y las luces encendiendose, y los drones YA NO GIRAN sobre si mismos (un canon
+    que da vueltas esta mal): se inclinan con la velocidad y miran a su objetivo; los
+    no-muertos arrastran los pies (los ojos y el slime derivan).
+  - Latigos: hoja 22x140 = 5 frames de 22x28 (mango, tres tramos de latigo de grueso a fino,
+    punta), el latigo corre HACIA ABAJO en la hoja, origen (11, 8): medido en los latigos
+    vanilla decodificados (Projectile_847/848/912-914). PreDraw recorre los puntos de control
+    y coloca un frame en cada uno rotado hacia el siguiente. Debajo queda un cordon fino del
+    color del latigo (lo que antes era todo el dibujo) para tapar los huecos al estirar.
+  - Tamanos medidos en minions vanilla decodificados (Hornet 44x38x3, UFO 38x32x4, Raven
+    28x32x8, pinzon 30x20x6): 28-56 px de lado, 3-8 frames. Los nuestros: 22-56 de lado,
+    4 frames, 100 % bloques 2x2.
+  - Generadores en tools/: `sprite-kit.ps1` (rejilla de claves de paleta, elipse/poligono/
+    segmento, rim de 1 px, tono iluminado arriba-izquierda / sombreado abajo-derecha, 2x2,
+    apilado de frames, montaje), `gen_summons.ps1` (23 minions + el bolt), `gen_whips.ps1`
+    (13 hojas + 3 iconos).
+- Consecuencias:
+  - Los iconos de BeastWhip/FusionWhip/TechWhip estan a 2x2 (40x40) mientras el resto de
+    iconos de latigo siguen a 1x (48x48): es la regla de arte nuevo; el resto se re-renderiza
+    cuando el dueno lo decida.
+  - Hacer minions nuevos = una entrada en `$creatures` (canvas, paleta, scriptblock) y una
+    clase que herede de su base; el test exige la hoja y que anime.
+- Archivos relacionados:
+  - `tools/sprite-kit.ps1`, `tools/gen_summons.ps1`, `tools/gen_whips.ps1`
+  - `Content/Projectiles/Summoner/BeastMinion.cs`, `LegionMinion.cs`, `DroneMinion.cs`,
+    `BaseEterniaWhipProjectile.cs`, `DroneLaser.cs`; `Content/Projectiles/Necromancer/BaseNecroMinion.cs`
+  - `tests/SummonSpriteSourceSmokeTest.ps1`
+
 ## 2026-09-11 - La escala de pixel de Terraria es 2x2; el arte nuevo se dibuja asi
 
-- Estado: Aceptada (arte nuevo y armaduras, re-renderizadas el 2026-09-11). Propuesta (el
-  resto del arte anterior: minerales, items, jefes, Eternal, tajos).
+- Estado: Aceptada (arte nuevo, armaduras, Eternal, espadas e invocaciones/latigos, todos
+  el 2026-09-11). Propuesta (el resto del arte anterior: minerales, items, jefes, tajos).
 - Contexto:
   - Sesiones anteriores concluyeron que la copia local de Calamity estaba "codificada a
     bloques 2x2" y dibujaron todo el arte del mod a 1x (un pixel de arte = un pixel de

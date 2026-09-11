@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Beast Tamer";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/BeastWhip";
 
         public override void SetDefaults()
         {

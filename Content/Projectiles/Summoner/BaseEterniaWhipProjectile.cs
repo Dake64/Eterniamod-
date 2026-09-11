@@ -11,10 +11,17 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
+    // Every whip has its own sheet beside its class (tools/gen_whips.ps1), laid out the way
+    // the vanilla whips are: five frames of 22x28 stacked -- the handle, three lengths of
+    // lash from thick to thin, and the tip -- with the lash running DOWN the sheet. PreDraw
+    // walks the control points and lays one frame along each, rotated to the next point.
     public abstract class BaseEterniaWhipProjectile : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+        private const int SheetFrames = 5;
+
+        // Where the hand sits on the handle frame, and the point every other frame hangs
+        // from: horizontally centred, 8 texture pixels down from the top of the frame.
+        private static readonly Vector2 FrameOrigin = new Vector2(11f, 8f);
 
         protected abstract int SegmentCount { get; }
 
@@ -81,6 +88,92 @@ namespace Eternia.Content.Projectiles.Summoner
                 Projectile,
                 controlPoints);
 
+            int pointCount =
+                controlPoints.Count;
+
+            if (pointCount < 2)
+            {
+                return false;
+            }
+
+            // A thin cord in the whip's own colour under the sprites. It bridges the gaps
+            // the control points open when the lash is at full stretch, and it is what kept
+            // each whip recognisable while they were all drawn as bare lines.
+            DrawCord(controlPoints);
+
+            Main.instance.LoadProjectile(Type);
+
+            Texture2D texture =
+                TextureAssets.Projectile[Type].Value;
+
+            Rectangle frame =
+                texture.Frame(1, SheetFrames, 0, 0);
+
+            int frameHeight =
+                frame.Height;
+
+            // The sheet is drawn for a whip swung to the right; mirror it for the other way.
+            SpriteEffects effects =
+                Projectile.spriteDirection < 0
+                    ? SpriteEffects.FlipHorizontally
+                    : SpriteEffects.None;
+
+            int segments =
+                System.Math.Max(1, pointCount - 2);
+
+            for (int i = 0; i < pointCount - 1; i++)
+            {
+                Rectangle source = frame;
+
+                if (i == pointCount - 2)
+                {
+                    source.Y = frameHeight * 4;                     // the tip
+                }
+                else if (i > segments * 2 / 3)
+                {
+                    source.Y = frameHeight * 3;                     // thin lash
+                }
+                else if (i > segments / 3)
+                {
+                    source.Y = frameHeight * 2;                     // mid lash
+                }
+                else if (i > 0)
+                {
+                    source.Y = frameHeight;                         // thick lash
+                }
+                                                                    // i == 0: the handle
+
+                Vector2 point =
+                    controlPoints[i];
+
+                Vector2 diff =
+                    controlPoints[i + 1] - point;
+
+                // The frames hang downward on the sheet, so "down" is turned to face the
+                // next point along the whip.
+                float rotation =
+                    diff.ToRotation() - MathHelper.PiOver2;
+
+                Color color =
+                    Lighting.GetColor(point.ToTileCoordinates());
+
+                Main.EntitySpriteDraw(
+                    texture,
+                    point - Main.screenPosition,
+                    source,
+                    color,
+                    rotation,
+                    FrameOrigin,
+                    Projectile.scale,
+                    effects,
+                    0);
+            }
+
+            return false;
+        }
+
+        private void DrawCord(List<Vector2> controlPoints)
+        {
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
 
@@ -92,11 +185,8 @@ namespace Eternia.Content.Projectiles.Summoner
                 Vector2 start =
                     controlPoints[i] - Main.screenPosition;
 
-                Vector2 end =
-                    controlPoints[i + 1] - Main.screenPosition;
-
                 Vector2 diff =
-                    end - start;
+                    controlPoints[i + 1] - controlPoints[i];
 
                 float progress =
                     i / (float)System.Math.Max(1, pointCount - 1);
@@ -105,12 +195,12 @@ namespace Eternia.Content.Projectiles.Summoner
                     Color.Lerp(
                         WhipColor,
                         Color.White,
-                        progress * 0.35f);
+                        progress * 0.35f) * 0.8f;
 
                 float thickness =
                     MathHelper.Lerp(
-                        5f,
-                        2f,
+                        3f,
+                        1.5f,
                         progress);
 
                 Main.EntitySpriteDraw(
@@ -124,8 +214,6 @@ namespace Eternia.Content.Projectiles.Summoner
                     SpriteEffects.None,
                     0);
             }
-
-            return false;
         }
 
         public override void ModifyHitNPC(

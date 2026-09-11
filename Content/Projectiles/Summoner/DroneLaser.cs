@@ -7,15 +7,13 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Projectiles.Summoner
 {
     // The bolt a drone fires. Summon damage, so it rides the Tech Summoner's Power Core bonuses
-    // and the whip tag. Reuses the LightningBolt texture.
+    // and the whip tag. Its own slim dart sprite sits beside this file (tools/gen_summons.ps1),
+    // drawn pointing up and near-white: the rotation below and GetAlpha do the rest.
     public class DroneLaser : ModProjectile
     {
         // Set by the firing drone (see DroneMinion.ConfigureShot): the debuff this bolt inflicts.
         public int DebuffType = -1;
         public int DebuffTime = 120;
-
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
 
         public override void SetDefaults()
         {

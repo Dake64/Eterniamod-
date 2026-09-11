@@ -9,12 +9,15 @@ $assetBearingBases = @(
     "ModBuff",
     "ModNPC",
     "ClassSoulItem",
-    "BaseNecroMinion"
+    "BaseNecroMinion",
+    "BeastMinion",
+    "LegionMinion",
+    "DroneMinion",
+    "BaseEterniaWhipProjectile"
 )
 
 $textureOverrideBases = @(
-    "SubclassLockedItem",
-    "BaseEterniaWhipProjectile"
+    "SubclassLockedItem"
 )
 
 Get-ChildItem -Path $contentRoot -Recurse -File -Filter *.cs |

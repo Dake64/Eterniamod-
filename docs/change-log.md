@@ -15,6 +15,68 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Sprites para todas las invocaciones: 23 minions, 13 latigos, 3 iconos, el bolt del dron
+
+- Objetivo: el dueno pregunto si las invocaciones ya tenian sprites. No: los 18 minions del
+  Summoner dibujaban el icono del Summoner Soul, los 5 no-muertos compartian un esqueleto,
+  los latigos eran una linea de MagicPixel, BeastWhip/FusionWhip/TechWhip llevaban el icono
+  del Soul y DroneLaser el rayo. "Dale con todo".
+- Arte (tools/, todo a 2x2, ver docs/decision-log.md del mismo dia):
+  - tools/sprite-kit.ps1 (nuevo): kit compartido. Rejilla de claves de paleta a resolucion de
+    arte; Ellipse/Poly/Seg/Box; Finish = rim de 1 px donde una forma toca el vacio, tono
+    iluminado si el vecino de arriba/izquierda es rim, sombreado si el de abajo/derecha,
+    claves sin rim para brillos; 2x2; Stack de frames; Montage de vista previa.
+  - tools/gen_summons.ps1 (nuevo): 23 hojas de 4 frames, mirando a la derecha. Manada
+    (Wolf 44x32, Boar 48x34, Bear 52x46, Sabertooth 50x34, Raptor 48x38, Wyvern 56x44):
+    cuadrupedo generico con ciclo de carrera (patas lejanas oscuras detras, cuerpo, patas
+    cercanas, cabeza, orejas, cola con vaiven), raptor bipedo con rodilla, wyvern con alas
+    de 4 posiciones. Legion (Wisp 22x24, SpiritSoldier 30x38, ArcaneConstruct 34x34,
+    FusionGolem 40x40, ArcSentinel 30x30, SingularityWraith 38x38): flotan; cola espectral,
+    runa, nucleo y arcos pulsan por frame. Flota (Scout 30x24, Repeater 32x28, Tesla 30x30,
+    Rail 38x24, Plasma 34x30, Omega 40x36): rotor borroso de anchura cambiante, luces que
+    parpadean, fogonazo en los canones un frame si y otro no. No-muertos (Skeleton 32x46,
+    Zombie 34x48, DemonEye 36x28, EyeSpirit 40x40, GuardianSlime 44x36): piernas que
+    arrastran, brazos que oscilan, nervio optico que se mueve, pupila que late, slime que se
+    aplasta. Mas DroneLaser 10x24 (dardo apuntando arriba, casi blanco: GetAlpha lo tine).
+  - tools/gen_whips.ps1 (nuevo): 13 hojas 22x140 (5 frames de 22x28: mango, latigo grueso/
+    medio/fino, punta; el latigo corre hacia abajo, disposicion medida en Projectile_847/848/
+    912-914 decodificados) con mango (madera/cuero/hueso/metal/runa/tech/calavera), latigo
+    (cuerda/trenza/liana/tendon/cadena/piel/placas/energia/cable) y punta (nudo/chasqueador/
+    espina/colmillo/pincho/garra/diente/mandibula/cristal/hoja/nodo/emisor) por latigo. Tres
+    iconos 40x40 (latigo enrollado, mango abajo-izquierda) para los latigos de promocion.
+- Codigo:
+  - BeastMinion / LegionMinion / DroneMinion / BaseNecroMinion: fuera el override de Texture;
+    `public const int Frames = 4`, `Main.projFrames[Type] = Frames` en SetStaticDefaults y
+    avance de Projectile.frame en AI (manada 4 u 8 ticks segun velocidad, legion 7, flota 5,
+    no-muertos 8). BaseNecroMinion ademas fija spriteDirection por velocidad.
+  - DroneMinion: adios `rotation += 0.08f` (el dron giraba entero); ahora `rotation =
+    velocity.X * 0.03f` y spriteDirection hacia el objetivo mientras dispara.
+  - Los 5 no-muertos: fuera el Texture al esqueleto y el `projFrames = 1`.
+  - BaseEterniaWhipProjectile: PreDraw dibuja la hoja frame a frame a lo largo de los puntos
+    de control (mango en el punto 0, punta en el ultimo, tramos por tercios), origen (11,8),
+    rotacion `diff.ToRotation() - PiOver2`, luz por tile; debajo, DrawCord: el cordon fino de
+    color del latigo (3 -> 1,5 px) para tapar huecos al estirar.
+  - BeastWhip/FusionWhip/TechWhip: TexturePath a su propio icono. DroneLaser: fuera el
+    override al rayo. Borrado BaseNecroMinion.png (placeholder de una clase abstracta).
+- Tests:
+  - tests/SummonSpriteSourceSmokeTest.ps1 (nuevo): cada minion con hoja propia, sin override
+    de Texture ni projFrames = 1, 4 frames de 20-64 px de lado, 100 % 2x2, ningun frame
+    vacio y al menos dos frames distintos (anima); las 4 bases declaran Frames = 4, avanzan
+    frame y fijan spriteDirection; DroneMinion no gira y mira al objetivo; 13 hojas de latigo
+    22x140 con 5 frames no vacios; PreDraw usa Frame(1, SheetFrames), origen (11,8), tip en
+    frameHeight*4; iconos 40x40 y TexturePath propio; DroneLaser sin el rayo. Roto a
+    proposito de 7 formas (hoja borrada, hoja estatica, pixel 1x, dron girando, PreDraw sin
+    hoja, TexturePath al Soul, projFrames = 1): las 7 fallan con su mensaje.
+  - ResourceTexturePathsSourceSmokeTest: ya no exige que el latigo base apunte al Soul; ahora
+    prohibe cualquier override de Texture en Projectiles/Summoner y Necromancer.
+  - DefaultAssetCoverageSourceSmokeTest: BeastMinion, LegionMinion, DroneMinion y
+    BaseEterniaWhipProjectile son bases con asset; el latigo base deja de ser excepcion.
+- Verificacion: compila 0 errores; suite 135/135. Vistas previas en %TEMP%\eternia_summons_preview.png
+  y %TEMP%\eternia_whips_preview.png.
+- Pendientes/riesgos: no visto en juego todavia (el dueno debe rebuild + reload). Posibles
+  ajustes: DrawOffsetY si alguna hoja queda alta/baja respecto a la hitbox, ritmo de frames,
+  y el tamano relativo de los iconos de latigo (2x2) frente a los iconos viejos a 1x.
+
 ## 2026-09-11 - Playtest: los tajos de las tres katanas iniciales, mucho mas lentos
 
 - Objetivo: peticion del dueno: "a la Training Blade, la Serrated Iron Blade y la Silverlight

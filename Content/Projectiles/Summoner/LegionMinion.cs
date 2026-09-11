@@ -22,12 +22,13 @@ namespace Eternia.Content.Projectiles.Summoner
         public virtual float MoveSpeed => 10f;
         public virtual float Inertia => 11f;
 
-        // Reuse the class-Soul art until real sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+        // Every legionnaire has its own sheet beside its class (tools/gen_summons.ps1): four
+        // frames of a hover -- the body floats, tails and glows flicker -- facing right.
+        public const int Frames = 4;
 
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = Frames;
             Main.projPet[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;
@@ -88,6 +89,13 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             Projectile.rotation = Projectile.velocity.X * 0.05f;
+
+            // The hover: a frame every 7 ticks, whatever the legion is doing.
+            if (++Projectile.frameCounter >= 7)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Frames;
+            }
         }
 
         // SWARM SYNERGY: the bigger the legion, the harder every member hits.

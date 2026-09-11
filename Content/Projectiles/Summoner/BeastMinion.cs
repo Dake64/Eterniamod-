@@ -18,12 +18,14 @@ namespace Eternia.Content.Projectiles.Summoner
         public virtual float MoveSpeed => 9f;
         public virtual float Inertia => 12f;
 
-        // Reuse the class-Soul art until real beast sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+        // Every beast has its own sheet beside its class (tools/gen_summons.ps1): four frames
+        // of a run cycle, facing right. The pack bounds through the air, so the cycle runs
+        // faster the harder the beast is moving and idles to a slow trot beside the Tamer.
+        public const int Frames = 4;
 
         public override void SetStaticDefaults()
         {
+            Main.projFrames[Type] = Frames;
             Main.projPet[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;
@@ -73,6 +75,20 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             Projectile.rotation = Projectile.velocity.X * 0.04f;
+
+            Animate();
+        }
+
+        // The run cycle: a frame every 4 ticks at a sprint, every 8 when drifting at heel.
+        private void Animate()
+        {
+            int ticksPerFrame = Projectile.velocity.Length() > 4f ? 4 : 8;
+
+            if (++Projectile.frameCounter >= ticksPerFrame)
+            {
+                Projectile.frameCounter = 0;
+                Projectile.frame = (Projectile.frame + 1) % Frames;
+            }
         }
 
         // Keep the minion alive while its buff is up; report in so the buff persists.

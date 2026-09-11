@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Advanced Summoner";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/FusionWhip";
 
         public override void SetDefaults()
         {
