@@ -22,9 +22,9 @@ if (-not (Test-Path $path)) { throw "Missing Content\Players\HeldItemOnBackLayer
 $src = Get-Content -Raw $path
 
 if ($src -notmatch 'class HeldItemOnBackLayer\s*:\s*PlayerDrawLayer') { throw "HeldItemOnBackLayer must be a PlayerDrawLayer." }
-# Between(), never AfterParent/BeforeParent: a child layer inherits its parent's visibility,
-# and BackAcc is hidden whenever no back accessory is worn. The first version was a child of
-# BackAcc and never showed for the owner. This test pinned that bug; now it pins the fix.
+# Between(), never AfterParent/BeforeParent: a child layer inherits its parent's visibility
+# and moves with it, and the sheath should depend on neither. (Vanilla layers are always
+# Visible, so this was NOT why the first version failed to show; that is still open.)
 if ($src -notmatch 'new Between\(PlayerDrawLayers\.BackAcc, PlayerDrawLayers\.HeadBack\)') { throw "The sheath must sit Between BackAcc and HeadBack: over a cape, behind the body, with its own visibility." }
 if ($src -match 'new (AfterParent|BeforeParent)\(') { throw "The sheath must not be a child layer; it would vanish whenever the parent (e.g. BackAcc with no back accessory) is hidden." }
 

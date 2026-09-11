@@ -19,10 +19,12 @@ namespace Eternia.Content.Players
     // game draws it in your hand. No config: it is part of what the mod looks like.
     //
     // The layer sits between the back accessories and the head-back layer (over a cape, behind
-    // the body), so the sheath reads as worn rather than pasted on. NOT as a child of BackAcc:
-    // AfterParent binds a layer's visibility to its parent, and BackAcc is hidden whenever no
-    // back accessory is worn -- which is why the first version never showed for the owner.
-    // Between() keeps its own visibility. It draws only what the game would draw in the hand:
+    // the body), so the sheath reads as worn rather than pasted on. Between() rather than a
+    // child position, so its visibility is its own. (I first blamed AfterParent(BackAcc) for
+    // the sheath not showing -- a child inherits its parent's visibility -- but vanilla layers
+    // are always Visible and return early inside their draw, so that was not it. The real
+    // cause is still being diagnosed; see the logging below.) It draws only what the game
+    // would draw in the hand:
     // items with a use animation and either damage or tool power. Nothing held out
     // permanently (torches, holdStyle != 0), nothing consumable, nothing that places, and
     // nothing that hides its own use graphic (yoyos) ever goes on the back.
