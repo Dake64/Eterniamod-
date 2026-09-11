@@ -12,10 +12,12 @@ namespace Eternia.Content.Projectiles.Warrior
     // scale to match. Slow, penetrates the whole line, lingers -- one heavy execution stroke.
     //
     // Melee + player-owned, so it inherits the Swordsman's bleed / Crimson Trail pipeline like any
-    // slash. Drawn with the shared slash sprite (default draw), tinted deep crimson.
+    // slash. Drawn with its own cleaver-head sprite (default draw). The colour is in the file,
+    // generated from the Sanguine Cleaver's SlashColor, so GetAlpha only fades -- tinting a
+    // coloured sprite by (150, 20, 28) would multiply its greens and blues down to nothing.
     public class SanguineGuillotine : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash_Heavy";
+        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Guillotine";
 
         public override void SetDefaults()
         {
@@ -81,7 +83,7 @@ namespace Eternia.Content.Projectiles.Warrior
         public override Color? GetAlpha(Color lightColor)
         {
             float fade = MathHelper.Clamp(Projectile.timeLeft / 12f, 0f, 1f);
-            return new Color(150, 20, 28) * fade;
+            return Color.White * fade;
         }
     }
 }

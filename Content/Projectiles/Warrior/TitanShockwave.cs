@@ -18,7 +18,7 @@ namespace Eternia.Content.Projectiles.Warrior
     {
         // Placeholder path: a valid, already-shipped texture so the loader is happy. PreDraw
         // returns false, so the sprite is never actually drawn -- the wave is all dust.
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         public override void SetDefaults()
         {

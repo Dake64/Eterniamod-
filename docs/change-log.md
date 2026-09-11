@@ -15,6 +15,59 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Un sprite por estilo de tajo: las espadas dejan de lanzar la misma medialuna
+
+- Objetivo: el dueno vio que "los proyectiles de las espadas tienen el mismo sprite". Era
+  literal: 19 estilos repartidos entre CUATRO medialunas blancas (base/_Heavy/_Pierce/_Return),
+  cada una de UN solo valor plano y sin borde, tenidas por el color del arma al dibujar. Trece
+  espadas lanzaban la forma identica en un rojo un poco distinto.
+- Archivos principales:
+  - Content/Projectiles/Warrior/Slashes/*.png (22 nuevos: 19 estilos + Guillotine + SoulSlash
+    + PrototypeEnergySlash); los cuatro PNG viejos borrados
+  - Content/Projectiles/Warrior/CrimsonSlash.cs (carga por estilo, dibuja sin tinte, a
+    Projectile.scale)
+  - Content/Projectiles/Warrior/SanguineGuillotine.cs, Content/Projectiles/Bosses/SoulSlash.cs,
+    Content/Projectiles/Bosses/PrototypeEnergySlash.cs (sprite propio, GetAlpha ya no tine)
+  - siete proyectiles solo-polvo: su ruta placeholder ahora apunta a Slashes/Clean
+  - tools/gen_slashes.ps1 (generador, en el repo por primera vez)
+  - tests/SwordSlashSpriteSourceSmokeTest.ps1 (nuevo), tests/SwordSpriteSourceSmokeTest.ps1 y
+    tests/ResourceTexturePathsSourceSmokeTest.ps1 (ajustados)
+  - docs/swordsman-weapons.md (tabla estilo -> silueta), docs/decision-log.md
+- Medido antes de dibujar (36 beams de espada de Calamity, pixeles reales = archivo/2):
+  alpha duro en 35 de 36; 4-8 colores por sprite cubriendo todo el rango de valor (borde
+  oscuro, cuerpo, nucleo, punta casi blanca); color HORNEADO en el archivo en 30 de 36 -- los
+  pocos que son mascaras blancas tenidas en codigo son justo los que se ven planos, que era
+  nuestro caso. Un fotograma, 16-45px.
+- Cambios:
+  - Cada SlashStyle tiene silueta propia (garra, aguja, S, cuna, X, bumeran, hoja, losa,
+    sigilo...) y una rampa de 7 tonos generada del SlashColor de SU arma, leido del .cs.
+    Borde oscuro de 1px que el frente atraviesa (la punta arde), nucleo que se concentra
+    hacia delante, vetas, y escombro por estilo (astillas, ascuas, esquirlas, jirones).
+  - CrimsonSlash carga las 19 texturas una vez en SetStaticDefaults recorriendo el enum: un
+    estilo sin archivo revienta al cargar el mod, no al blandir esa espada. PreDraw dibuja con
+    Color.White: el color esta en el pixel y un tinte lo aplastaria de vuelta a un rojo plano.
+  - ARREGLO DE PASO: PreDraw dibujaba con baseScale, pero Growing/Quake/Return escriben su
+    crecimiento en Projectile.scale. "Se hincha al avanzar" agrandaba la hitbox y el dibujo
+    seguia igual. Ahora se dibuja a Projectile.scale y todo sitio que encoge baseScale lo
+    sincroniza.
+  - Los arcos Soul se dibujan apuntando ARRIBA porque su codigo suma PiOver2; el test lo ata.
+- Verificacion:
+  - Suite 132/132 (nuevo test incluido), compila 0 errores 0 advertencias.
+  - El test nuevo ata archivo y codigo: un PNG por valor del enum, carga por estilo, sin
+    tinte, alpha duro, 5+ tonos, NINGUN PAR IDENTICO (la queja literal), tono del sprite =
+    tono del SlashColor del arma (media circular: 357 y 5 promedian 1, no 181 -- el primer
+    intento fallaba por eso), orientacion coherente con la rotacion del codigo.
+  - Seis asertos verificados rompiendolos: PNG borrado, PNG duplicado, tinte en PreDraw,
+    sprite volteado, PiOver2 quitado, color cambiado. Los seis saltan.
+  - tools/gen_slashes.ps1 regenera los 22 byte a byte (0 cambios al re-ejecutarlo).
+- Trampas de PowerShell que volvieron a picar (van cinco): $S/$s (rompio un Save de GDI+),
+  [int]($i/6) redondea a par (desordeno el montaje), [$x-1,$y] es $x - (1,$y).
+- Pendientes/riesgos:
+  - Los seis proyectiles solo-polvo (ThornSeed, EmberPatch, BoneSpike, TitanShockwave,
+    RequiemDetonation, SanguineCharge) siguen sin sprite: se dibujan con particulas. No era
+    lo que el dueno vio, pero es la siguiente pregunta obvia.
+  - Los tajos siguen siendo de un fotograma; Calamity anima unos pocos (4-14 frames).
+
 ## 2026-09-10 - Dos fallos de juego: cascos no equipables y el Eternal partido
 
 - Objetivo: el dueno probo el mod y encontro dos cosas rotas. Las dos pasaban mis tests.

@@ -8,10 +8,14 @@ namespace Eternia.Content.Projectiles.Bosses
 {
     // The energy crescent thrown by the Soulforged Sabre (Prototype-01's signature drop). A
     // friendly mirror of the boss's own sword arc.
+    //
+    // Its own ice arc, authored pointing UP because the rotation below adds PiOver2. The colour
+    // is in the sprite; GetAlpha keeps the low alpha (the additive glow) and the fade, but no
+    // longer tints -- it used to borrow the Swordsman crescent and paint it blue.
     public class SoulSlash : ModProjectile
     {
         public override string Texture =>
-            "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+            "ETERNIA/Content/Projectiles/Warrior/Slashes/SoulSlash";
 
         public override void SetDefaults()
         {
@@ -58,7 +62,7 @@ namespace Eternia.Content.Projectiles.Bosses
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(150, 230, 255, 80) * (1f - Projectile.alpha / 255f);
+            return new Color(255, 255, 255, 80) * (1f - Projectile.alpha / 255f);
         }
     }
 }

@@ -3,6 +3,8 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+using ReLogic.Content;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -27,6 +29,21 @@ namespace Eternia.Content.Projectiles.Warrior
     //   ai[1] -- variant: 0 normal, 1 shard (never shatters again), 2 echo (ghost, never echoes)
     public class CrimsonSlash : ModProjectile
     {
+        // One sprite per style, in Content/Projectiles/Warrior/Slashes/<Style>.png.
+        //
+        // There used to be four white crescents shared by nineteen styles, tinted by the
+        // weapon's colour at draw time -- so thirteen blades threw the identical shape in a
+        // slightly different red, and it showed. Now the shape is the style's own (a fang, a
+        // needle, an S, a slab, a chevron...) and the COLOUR IS BAKED INTO THE FILE, generated
+        // from that weapon's SlashColor. The draw tints nothing: what you see is the sprite.
+        //
+        // Loaded once here, not looked up by path every frame in PreDraw. A style with no file
+        // fails right here at load, loudly, instead of the first time that sword is swung.
+        private const string SlashTextureFolder = "ETERNIA/Content/Projectiles/Warrior/Slashes/";
+        private static Asset<Texture2D>[] styleTextures;
+
+        public override string Texture => SlashTextureFolder + nameof(SlashStyle.Clean);
+
         private Color slashColor = new Color(200, 45, 50);
         private SlashStyle style = SlashStyle.Clean;
         private bool configured;
@@ -36,6 +53,26 @@ namespace Eternia.Content.Projectiles.Warrior
 
         private bool IsShard => Projectile.ai[1] == 1f;
         private bool IsEcho => Projectile.ai[1] == 2f;
+
+        public override void SetStaticDefaults()
+        {
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            SlashStyle[] styles = Enum.GetValues<SlashStyle>();
+            styleTextures = new Asset<Texture2D>[styles.Length];
+            foreach (SlashStyle s in styles)
+            {
+                styleTextures[(int)s] = ModContent.Request<Texture2D>(SlashTextureFolder + s);
+            }
+        }
+
+        public override void Unload()
+        {
+            styleTextures = null;
+        }
 
         public override void SetDefaults()
         {
@@ -73,12 +110,14 @@ namespace Eternia.Content.Projectiles.Warrior
                 if (IsShard)
                 {
                     baseScale *= 0.6f;
+                    Projectile.scale = baseScale;
                     Projectile.penetrate = 1;
                     Projectile.timeLeft = Math.Min(Projectile.timeLeft, 22);
                 }
                 else if (IsEcho)
                 {
                     baseScale *= 0.8f;
+                    Projectile.scale = baseScale;
                 }
                 else
                 {
@@ -112,6 +151,7 @@ namespace Eternia.Content.Projectiles.Warrior
                     Projectile.penetrate = 1;
                     Projectile.timeLeft = 24;
                     baseScale *= 0.75f;
+                    Projectile.scale = baseScale;
                     break;
 
                 case SlashStyle.Lance:                       // precise: fast, thin, runs the line
@@ -146,6 +186,7 @@ namespace Eternia.Content.Projectiles.Warrior
                     Projectile.timeLeft = 26;
                     Projectile.velocity *= 1.3f;
                     baseScale *= 0.85f;
+                    Projectile.scale = baseScale;
                     break;
 
                 case SlashStyle.Braking:                     // weighty: punches through, then bogs
@@ -647,44 +688,39 @@ namespace Eternia.Content.Projectiles.Warrior
             }
         }
 
-        // Shape follows behaviour: heavy cleaves use the fat crescent, the lance uses the thrust
-        // lens, the boomerang spins. Colour follows the blade.
+        // The sprite is the style's own file, drawn as-is: no tint, because the colour is in the
+        // pixels. Only the fade, the spawn pop, and the two styles that spin are applied here.
+        //
+        // Drawn at Projectile.scale, not baseScale. Growing, Quake and Return write their swell
+        // into Projectile.scale, and the old draw ignored it -- so "swells as it advances" resized
+        // the hitbox while the picture stayed the same size. Every place that shrinks baseScale
+        // now writes Projectile.scale too, so the two never disagree.
         public override bool PreDraw(ref Color lightColor)
         {
-            string path = "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
-            float styleBase = 0.8f;
-            float extraRot = 0f;
-
-            switch (style)
+            if (styleTextures == null)
             {
-                case SlashStyle.Wide:
-                case SlashStyle.Growing:
-                    path += "_Heavy"; styleBase = 1.1f; break;
-                case SlashStyle.Quake:
-                    path += "_Heavy"; styleBase = 1.25f; break;
-                case SlashStyle.Lance:
-                    path += "_Pierce"; styleBase = 1.0f; break;
-                case SlashStyle.Return:
-                    path += "_Return"; styleBase = 0.9f;
-                    extraRot = Projectile.timeLeft * -0.22f; // the boomerang spins
-                    break;
-                case SlashStyle.Cross:
-                    extraRot = Projectile.timeLeft * -0.10f; // the fangs tumble
-                    break;
+                return false;
             }
 
-            Texture2D tex = ModContent.Request<Texture2D>(path).Value;
+            float extraRot = style switch
+            {
+                SlashStyle.Return => Projectile.timeLeft * -0.22f, // the boomerang spins
+                SlashStyle.Cross => Projectile.timeLeft * -0.10f,  // the fangs tumble
+                _ => 0f,
+            };
+
+            Texture2D tex = styleTextures[(int)style].Value;
             Vector2 origin = new Vector2(tex.Width, tex.Height) / 2f;
 
             float fade = MathHelper.Clamp(Projectile.timeLeft / 10f, 0f, 1f);
             float pop = MathHelper.Clamp(age / 5f, 0.4f, 1f);
-            float drawScale = styleBase * baseScale * pop;
+            float drawScale = Projectile.scale * pop;
 
             // The echo is a ghost of the real cut: dimmer and translucent.
-            Color draw = slashColor * fade;
+            Color draw = Color.White * fade;
             if (IsEcho)
             {
-                draw = slashColor * (fade * 0.45f);
+                draw = Color.White * (fade * 0.45f);
             }
 
             Main.EntitySpriteDraw(

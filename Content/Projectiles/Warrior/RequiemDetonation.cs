@@ -13,7 +13,7 @@ namespace Eternia.Content.Projectiles.Warrior
     // pulse, not a lingering field. Drawn with an expanding ring of crimson dust.
     public class RequiemDetonation : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         public override void SetDefaults()
         {

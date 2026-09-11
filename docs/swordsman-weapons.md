@@ -11,6 +11,51 @@ Documento de diseño (§13 del brief). Cada arma tiene su **fantasía**, su **me
 El proyectil compartido es `CrimsonSlash`, que ahora se comporta distinto según el `SlashStyle`
 del arma. Las mecánicas on-hit viven en `SwordIdentityGlobalItem`.
 
+### Sprite del tajo: uno por estilo (2026-09-11)
+
+Cada `SlashStyle` tiene su propio PNG en `Content/Projectiles/Warrior/Slashes/<Estilo>.png`.
+Antes eran cuatro medialunas blancas compartidas y teñidas al dibujar; trece armas lanzaban
+la misma forma en un rojo ligeramente distinto.
+
+Reglas:
+
+- **El color va en el sprite, no en el tinte.** `CrimsonSlash.PreDraw` dibuja con
+  `Color.White`. El color de cada sprite se GENERA a partir del `SlashColor` del arma
+  (leído del `.cs`), y `SlashColor` sigue mandando en el polvo y la luz.
+- **Si cambias un `SlashColor` o añades un estilo, regenera:**
+  `powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_slashes.ps1`.
+  El test `SwordSlashSpriteSourceSmokeTest` comprueba que el tono del sprite coincide con el
+  del arma, así que un cambio sin regenerar falla la suite a propósito.
+- Formato medido sobre 36 beams de espada de Calamity: alpha duro (sin difuminado), 6-7 tonos
+  con borde oscuro, cuerpo saturado, núcleo claro y punta casi blanca; el frente del tajo es
+  lo más brillante. Un fotograma. Todos apuntan a +x salvo los dos arcos Soul (apuntan a -y
+  porque su código suma `PiOver2`).
+
+| Estilo | Arma | Silueta |
+| --- | --- | --- |
+| `Clean` | Training Blade | media luna llana, la referencia |
+| `Ripping` | Serrated Iron | esquirla corta con dientes de sierra y dos astillas detrás |
+| `Lance` | Silverlight Rapier | aguja larga y fina con espina central |
+| `Lunge` | Hunter's Warblade | garra: gruesa en la base, gancho hacia delante |
+| `Serpent` | Corruptor's Ripper | S que engorda hacia una cabeza en punta |
+| `Growing` | Dread Reaver | media luna gorda, más pesada abajo |
+| `Seeding` | Thornrender | media luna con espinas en el filo |
+| `Quick` | Bonewarden Sabre | astilla de hueso fina con dos muescas y un fragmento |
+| `Braking` | Revenite Cleaver | cuña: cabeza roma pesada, cola que se afina |
+| `Ember` | Molten Gutripper | media luna con los cuernos deshechos en ascuas |
+| `Echo` | Bloodletter | arco fino y elegante con un segundo filo interior |
+| `Cross` | Quicksilver Fang | dos colmillos cruzados en X |
+| `Wide` | Sanguine Cleaver | cabeza de cuchilla: una D gruesa con el filo cortado plano |
+| `Shatter` | Hallowed Bloodletter | media luna facetada con esquirlas ya saltando |
+| `Return` | Nullsteel Reaver | bumerán: dos brazos pesados en un codo |
+| `Homing` | Chlorophyte Hemoblade | hoja con nervios en chevrón y un tallo |
+| `Quake` | Titan's Gutcleaver | losa ancha con grietas y escombros detrás |
+| `Mark` | Crimson Requiem | media luna con un anillo-sigilo en el hueco |
+| `Phantom` | Exsanguinator | arco espectral sin borde, deshilachado en los cuernos |
+
+Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotina), `SoulSlash`
+(arco de hielo de los Soulforged) y `PrototypeEnergySlash` (el mismo arco, el del jefe).
+
 ---
 
 ## PRE-HARDMODE

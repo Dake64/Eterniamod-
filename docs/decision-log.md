@@ -885,3 +885,34 @@ M-DD - Decision
   - `Content/NPCs/EternalNPC.cs`
   - `tests/ArmorEquipTextureSourceSmokeTest.ps1`
   - `tests/EternalNPCSpriteSourceSmokeTest.ps1`
+
+## 2026-09-11 - El color del tajo vive en el sprite; un sprite por SlashStyle
+
+- Estado: Aceptada.
+- Contexto:
+  - Las 19 espadas lanzaban cuatro medialunas blancas compartidas, tenidas por SlashColor al
+    dibujar. Un tinte multiplicativo solo puede OSCURECER una mascara blanca: con un
+    SlashColor de (135, 25, 30) el tajo entero es un bloque rojo oscuro y plano. No hay
+    manera de tener borde oscuro, cuerpo saturado y punta casi blanca con ese esquema.
+  - Medido en Calamity: 30 de 36 beams de espada llevan el color horneado en el archivo y se
+    dibujan sin tinte; los pocos que son mascaras tenidas son los que se ven planos.
+- Decision:
+  - Un PNG por valor de SlashStyle en Content/Projectiles/Warrior/Slashes/, generado por
+    tools/gen_slashes.ps1 a partir del SlashColor de su arma (leido del .cs). Los proyectiles
+    lo dibujan con Color.White; SlashColor sigue mandando en polvo y luz.
+  - La fuente de verdad del color sigue siendo el .cs del arma, y la coherencia la vigila un
+    test (tono del sprite = tono del SlashColor). Cambiar un color sin regenerar falla la
+    suite; por eso el generador entra en el repo (antes vivian todos fuera de el).
+  - Los numeros que atan arte y codigo se comprueban en el test: orientacion (+x, o -y donde
+    el codigo suma PiOver2), un archivo por valor del enum, y ningun par de sprites identico.
+- Consecuencias:
+  - Anadir un estilo = anadir un valor al enum + una silueta al generador + regenerar. Si
+    falta el PNG, el mod no carga (CrimsonSlash pide las 19 texturas al arrancar).
+  - GetAlpha / tintes fijos en los proyectiles que comparten esta carpeta deben ser blancos;
+    un Color(150, 20, 28) sobre un sprite coloreado mata sus verdes y azules.
+- Archivos relacionados:
+  - `Content/Projectiles/Warrior/CrimsonSlash.cs`
+  - `Content/Projectiles/Warrior/Slashes/`
+  - `tools/gen_slashes.ps1`
+  - `tests/SwordSlashSpriteSourceSmokeTest.ps1`
+  - `docs/swordsman-weapons.md`

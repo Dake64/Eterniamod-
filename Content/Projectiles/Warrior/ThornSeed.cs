@@ -17,7 +17,7 @@ namespace Eternia.Content.Projectiles.Warrior
     // Melee + player-owned, so it inherits the Swordsman bleed / Crimson Trail pipeline.
     public class ThornSeed : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         public override void SetDefaults()
         {

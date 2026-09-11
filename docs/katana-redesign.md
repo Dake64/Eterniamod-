@@ -158,6 +158,10 @@ Además: **todas** lanzan el mismo `CrimsonSlash` (solo 4 formas de textura), **
 `DustID.Blood` como partícula principal, y **todas** tienen el mismo ritmo de animación
 (aparecer → volar recto → desvanecer).
 
+> Las 4 formas de textura duraron hasta 2026-09-11: la parte mecánica se arregló en esta
+> tanda pero el arte no, y el dueño lo notó jugando. Ahora hay un sprite por estilo; ver
+> `docs/swordsman-weapons.md`.
+
 Ése es el motivo real de que "se sientan la misma arma".
 
 ### 3.2 Tabla comparativa — nueva identidad

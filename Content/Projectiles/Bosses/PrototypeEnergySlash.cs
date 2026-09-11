@@ -8,10 +8,14 @@ namespace Eternia.Content.Projectiles.Bosses
 {
     // A thrown energy crescent from the sword module. Short-lived and fast -- it punctuates
     // Prototype-01's dash-slashes. Fades as it flies.
+    //
+    // Its own arc: the same ice crescent the Soulforged blades mirror, bigger and colder. Authored
+    // pointing UP because the rotation below adds PiOver2. Colour is in the sprite; GetAlpha keeps
+    // the additive glow and the fade but no longer tints the Swordsman crescent blue.
     public class PrototypeEnergySlash : ModProjectile
     {
         public override string Texture =>
-            "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+            "ETERNIA/Content/Projectiles/Warrior/Slashes/PrototypeEnergySlash";
 
         public override void SetDefaults()
         {
@@ -56,7 +60,7 @@ namespace Eternia.Content.Projectiles.Bosses
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(150, 230, 255, 90) * (1f - Projectile.alpha / 255f);
+            return new Color(255, 255, 255, 90) * (1f - Projectile.alpha / 255f);
         }
     }
 }

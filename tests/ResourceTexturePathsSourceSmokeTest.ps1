@@ -56,6 +56,20 @@ if ($whipBase -notmatch 'override string Texture =>' -or
         $resourcePath =
             $_.Value.Trim('"').Substring("ETERNIA/".Length)
 
+        # A literal ending in "/" is a FOLDER the code completes at runtime (CrimsonSlash builds
+        # "Slashes/" + style). The folder must exist and hold sprites; which sprites is the job
+        # of the test that knows what gets appended (SwordSlashSpriteSourceSmokeTest).
+        if ($resourcePath.EndsWith("/")) {
+            $dirPath = Join-Path $repoRoot $resourcePath.TrimEnd('/')
+            if (-not (Test-Path $dirPath -PathType Container)) {
+                throw "Texture folder prefix points at a missing folder: $($_.Value)."
+            }
+            if (-not (Get-ChildItem $dirPath -Filter *.png)) {
+                throw "Texture folder prefix points at a folder with no sprites: $($_.Value)."
+            }
+            return
+        }
+
         $pngPath =
             Join-Path $repoRoot ($resourcePath + ".png")
 

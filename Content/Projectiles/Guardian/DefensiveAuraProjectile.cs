@@ -23,7 +23,7 @@ namespace Eternia.Content.Projectiles.Guardian
         // Never actually drawn (the ring is dust); reuse an existing texture so the
         // content loader is happy.
         public override string Texture =>
-            "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+            "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         private const int WarmupTicks = 30; // ~0.5s before the aura deals damage
 

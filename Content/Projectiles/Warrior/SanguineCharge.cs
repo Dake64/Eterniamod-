@@ -17,7 +17,7 @@ namespace Eternia.Content.Projectiles.Warrior
     // safety, so a missed kill packet can't leave a charge stuck on a remote screen.
     public class SanguineCharge : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/CrimsonSlash";
+        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         // Frames to a full charge (~1.5s), and the smallest charge a release will bother firing.
         private const float MaxCharge = 90f;

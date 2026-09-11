@@ -42,22 +42,22 @@ if ($blSrc -match 'TrainingGauntlet') {
     throw "BloodletterBlade still points at the placeholder."
 }
 
-# --- The four slash shapes exist -----------------------------------------------
-foreach ($slash in @('CrimsonSlash','CrimsonSlash_Heavy','CrimsonSlash_Pierce','CrimsonSlash_Return')) {
-    if (-not (Test-Path (Join-Path $proj ($slash + ".png")))) {
-        throw "Missing slash texture $slash.png -- the projectile can't vary its shape."
-    }
-}
-
 # --- The slash projectile draws a shape chosen by style ------------------------
+#
+# This used to pin FOUR shared shapes (base/_Heavy/_Pierce/_Return). That was the design the
+# owner called out: nineteen styles, four crescents, "the same sprite". The slash art is now
+# one sprite per SlashStyle, and SwordSlashSpriteSourceSmokeTest owns every assertion about it
+# (one file per enum value, untinted draw, distinctness, hue = the weapon's SlashColor). Here
+# we only keep the wiring: the projectile draws itself and picks by style.
 $slashSrc = Get-Content -Raw (Join-Path $proj "CrimsonSlash.cs")
 if ($slashSrc -notmatch 'PreDraw') {
     throw "CrimsonSlash should draw itself (PreDraw) to pick a per-style shape."
 }
-foreach ($tex in @('_Heavy','_Pierce','_Return')) {
-    if ($slashSrc -notmatch [regex]::Escape($tex)) {
-        throw "CrimsonSlash draw does not select the $tex shape."
-    }
+if ($slashSrc -notmatch 'styleTextures\[\(int\)style\]') {
+    throw "CrimsonSlash draw does not select its texture by style."
+}
+if (-not (Test-Path (Join-Path $proj "Slashes"))) {
+    throw "Content\Projectiles\Warrior\Slashes is missing -- the per-style slash sprites live there."
 }
 
 Write-Host "Sword sprite source smoke test passed."
