@@ -5,9 +5,6 @@ namespace Eternia.Content.Buffs
 {
     public class SoulViolationDebuff : ModBuff
     {
-        public override string Texture =>
-            "ETERNIA/Content/Buffs/SoulLessDebuff";
-
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = true;

@@ -10,9 +10,6 @@ namespace Eternia.Content.Buffs
     // order. A tonic is harmless if you are not that subclass (the hook simply goes unused).
     public abstract class MechanicTonicBuff : ModBuff
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetStaticDefaults()
         {
             Main.debuff[Type] = false;

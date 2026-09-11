@@ -8,8 +8,5 @@ namespace Eternia.Content.Items.Materials
         protected override int Rarity => ItemRarityID.Lime;
 
         protected override int SellCopper => 6000;
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
     }
 }

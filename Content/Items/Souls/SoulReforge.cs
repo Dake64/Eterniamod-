@@ -23,9 +23,6 @@ namespace Eternia.Content.Items.Souls
     // change of heart costs you the grind again.
     public class SoulReforge : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Item.width = 22;

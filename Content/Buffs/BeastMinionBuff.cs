@@ -10,10 +10,6 @@ namespace Eternia.Content.Buffs
     // beast minion reports in via BeastMinionPlayer.
     public class BeastMinionBuff : ModBuff
     {
-        // Reuse the class-Soul art until a real buff icon exists.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
-
         public override void SetStaticDefaults()
         {
             Main.buffNoSave[Type] = true;

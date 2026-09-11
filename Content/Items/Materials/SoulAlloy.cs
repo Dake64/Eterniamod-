@@ -9,8 +9,5 @@ namespace Eternia.Content.Items.Materials
         protected override int Rarity => ItemRarityID.Pink;
 
         protected override int SellCopper => 5000;
-
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
     }
 }

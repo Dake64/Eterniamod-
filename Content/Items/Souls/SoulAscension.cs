@@ -17,9 +17,6 @@ namespace Eternia.Content.Items.Souls
     // a long, permanent power path that survives a Soul Reforge.
     public class SoulAscension : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Item.width = 24;

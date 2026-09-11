@@ -11,9 +11,6 @@ namespace Eternia.Content.Buffs
     // minion buffs already follow.
     public abstract class EterniaPotionBuff : ModBuff
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetStaticDefaults()
         {
             // A combat/utility buff, not a debuff.

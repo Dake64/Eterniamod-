@@ -12,9 +12,6 @@ namespace Eternia.Content.Items.Bosses
     // Prototype-02. A Hardmode craft, so the fight sits alongside the mechanical bosses.
     public class AwakenedSoulCore : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Item.width = 24;

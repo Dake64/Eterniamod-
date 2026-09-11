@@ -15,6 +15,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Iconos de buff (20) y 11 items cuyo arte real estaba tapado por un placeholder
+
+- Objetivo: "que mas le falta sprite?" -> "dale con todo". Primer bloque: lo que se ve en
+  pantalla todo el rato (la barra de buffs) y los bugs baratos.
+- Bug: 11 items TENIAN su PNG al lado pero un `Texture =>` a un Soul de clase lo tapaba:
+  las 4 almas de enemigo (la base abstracta EnemySoul forzaba EmptySoul), Awakened/Corrupted
+  Soul Core, Prototype Core, Refined Prototype Core, Soul Alloy, Soul Ascension, Soul Reforge.
+  Fuera los overrides; el arte que ya existia por fin se ve.
+- Buffs: 18 de 22 no tenian icono (14 pociones -> EmptySoul, 3 de minion -> SummonerSoul,
+  SoulViolation -> SoulLess) y el test nuevo descubrio que los 2 "propios" (Bleed y SoulLess)
+  eran la MISMA imagen. tools/gen_buffs.ps1 (nuevo, sobre sprite-kit): 32x32 a 2x2 (formato
+  vanilla, Buff_1..25 decodificados). Pocion = frasco con su liquido y un glifo blanco de lo
+  que hace (espada, chispa, flecha, garra, chevron, doble chevron, escudo, copo, rayo, ojo,
+  puno, colmillo, engranaje); Eternal Feast = asado con humo; Beast = garra; Legion = tres
+  fuegos fatuos; Drone = cuadricoptero; SoulViolation = gema partida con brasas; Bleed = gota
+  sobre un corte; SoulLess = gema apagada con una X. Fuera los 6 overrides de Texture en Buffs.
+- Tests: BuffIconSourceSmokeTest (nuevo): todo buff concreto con PNG propio, sin override, los
+  20 generados 32x32 y 2x2 puros, y ninguna pareja de buffs con la misma imagen (roto con un
+  duplicado: lo caza). ResourceTexturePathsSourceSmokeTest: prohibe overrides en Buffs y en los
+  11 items destapados (roto: caza). DefaultAssetCoverage: EterniaPotionBuff y MechanicTonicBuff
+  son bases con asset (roto quitando un PNG: caza).
+- Verificacion: compila 0 errores; suite 136/136.
+
 ## 2026-09-11 - Sprites para todas las invocaciones: 23 minions, 13 latigos, 3 iconos, el bolt del dron
 
 - Objetivo: el dueno pregunto si las invocaciones ya tenian sprites. No: los 18 minions del

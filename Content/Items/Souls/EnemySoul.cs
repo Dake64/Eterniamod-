@@ -16,10 +16,6 @@ namespace Eternia.Content.Items.Souls
     {
         public abstract string CreatureId { get; }
 
-        // Reuse the class-Soul texture until real art exists.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Item.width = 20;

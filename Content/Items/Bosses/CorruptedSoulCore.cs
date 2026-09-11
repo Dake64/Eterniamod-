@@ -13,9 +13,6 @@ namespace Eternia.Content.Items.Bosses
     // the end of pre-Hardmode.
     public class CorruptedSoulCore : ModItem
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Item.width = 24;

@@ -10,13 +10,22 @@ if ($joinedSource -cmatch '"Eternia/') {
     throw "Texture paths should use the canonical mod name prefix ETERNIA/, not Eternia/."
 }
 
-$violation = Get-Content -Raw (Join-Path $contentRoot "Buffs\SoulViolationDebuff.cs")
+# Every buff draws its own icon (tools/gen_buffs.ps1): the potion buffs used to inherit the
+# Empty Soul, the minion buffs the Summoner Soul, and Soul Violation reused Soul Less.
+Get-ChildItem -Path (Join-Path $contentRoot "Buffs") -File -Filter *.cs | ForEach-Object {
+    if ((Get-Content -Raw $_.FullName) -match 'override\s+string\s+Texture\s*=>') {
+        throw "$($_.Name) overrides Texture; every buff has its own icon beside the class."
+    }
+}
 
-foreach ($pair in @(
-    @{Name="SoulViolationDebuff"; Content=$violation})) {
-    if ($pair.Content -notmatch 'override string Texture =>' -or
-        $pair.Content -notmatch '"ETERNIA/Content/Buffs/SoulLessDebuff"') {
-        throw "$($pair.Name) should reuse the existing SoulLessDebuff texture through an uppercase ETERNIA/ resource path."
+# The same for the items that carried real art nobody saw: the enemy souls, the Soul cores,
+# the Prototype cores, Soul Alloy, Soul Ascension and Soul Reforge all had a PNG beside the
+# class AND a Texture override pointing at a class Soul, so the placeholder won.
+foreach ($shadowed in @("Items\Souls\EnemySoul.cs", "Items\Bosses\AwakenedSoulCore.cs", "Items\Bosses\CorruptedSoulCore.cs",
+                        "Items\Materials\PrototypeCore.cs", "Items\Materials\RefinedPrototypeCore.cs", "Items\Materials\SoulAlloy.cs",
+                        "Items\Souls\SoulAscension.cs", "Items\Souls\SoulReforge.cs")) {
+    if ((Get-Content -Raw (Join-Path $contentRoot $shadowed)) -match 'override\s+string\s+Texture\s*=>') {
+        throw "$shadowed overrides Texture again; its own PNG beside the class would be shadowed by a placeholder."
     }
 }
 

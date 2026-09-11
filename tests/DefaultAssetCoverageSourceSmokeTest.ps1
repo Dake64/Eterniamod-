@@ -10,6 +10,8 @@ $assetBearingBases = @(
     "ModNPC",
     "ClassSoulItem",
     "BaseNecroMinion",
+    "EterniaPotionBuff",
+    "MechanicTonicBuff",
     "BeastMinion",
     "LegionMinion",
     "DroneMinion",
