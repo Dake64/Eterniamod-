@@ -34,6 +34,13 @@ namespace Eternia.Content.Players
 
         public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.BackAcc, PlayerDrawLayers.HeadBack);
 
+        // DIAGNOSTIC (2026-09-11): the owner reports the sheath never shows, and I cannot see
+        // the game. Once every five seconds, while the local player holds a sheathable item,
+        // this writes what the layer decided and where it drew to client.log, so the next
+        // play session answers the question. Remove once the cause is known.
+        private static int diagTimer;
+        private static bool DiagTick => Main.LocalPlayer != null && ++diagTimer % 300 == 0;
+
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
         {
             Player player = drawInfo.drawPlayer;
@@ -42,8 +49,16 @@ namespace Eternia.Content.Players
                 return false;
             }
 
+            bool sheathable = ShowsOnBack(player.HeldItem);
+            bool visible = player.itemAnimation <= 0 && sheathable;
+
+            if (player.whoAmI == Main.myPlayer && DiagTick)
+            {
+                Mod.Logger.Info($"[sheath] item={player.HeldItem?.Name ?? "none"} sheathable={sheathable} itemAnimation={player.itemAnimation} visible={visible} shadow={drawInfo.shadow} headOnly={drawInfo.headOnlyRender}");
+            }
+
             // In use, the game draws it in the hand; the sheath would be a second copy.
-            return player.itemAnimation <= 0 && ShowsOnBack(player.HeldItem);
+            return visible;
         }
 
         public static bool ShowsOnBack(Item item)
@@ -107,6 +122,11 @@ namespace Eternia.Content.Players
             }
 
             Color color = item.GetAlpha(drawInfo.itemColor);
+
+            if (player.whoAmI == Main.myPlayer && diagTimer % 300 == 0)
+            {
+                Mod.Logger.Info($"[sheath] draw item={item.Name} texture={texture.Width}x{texture.Height} frame={frame} pos={position} playerScreen={drawInfo.Position - Main.screenPosition} scale={scale} rotation={rotation} color={color} effects={effects} cacheCount={drawInfo.DrawDataCache.Count}");
+            }
 
             drawInfo.DrawDataCache.Add(new DrawData(
                 texture,

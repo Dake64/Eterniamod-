@@ -10,7 +10,7 @@ Add-Type -AssemblyName System.Drawing
 # vanilla swords decoded from Item_*.xnb: 16-40 art px per side (32-80 texture), blades 3-5
 # art px thick with a one-pixel bright edge, 9-27 tones, and every one of them 2x2 blocks.
 #
-# So: a 22/27/32 art-pixel canvas by size class, a 3-6 art-pixel blade by profile, an edge
+# So: a 28/34/40 art-pixel canvas by size class (the first pass at 22/27/32 read as daggers), a 3-6 art-pixel blade by profile, an edge
 # line, a spine shadow, hamon on the curved profiles, a wrapped grip, a tsuba, and each
 # blade's own signal from docs/swordsman-weapons.md (teeth, thorns, a fuller, a crack, a
 # broken tip, rivets, an energy tip, a hook). Written at 2x.
@@ -49,7 +49,7 @@ $swords = @(
 function C($hex){ [System.Drawing.Color]::FromArgb(255,[Convert]::ToInt32($hex.Substring(0,2),16),[Convert]::ToInt32($hex.Substring(2,2),16),[Convert]::ToInt32($hex.Substring(4,2),16)) }
 function Mix($a,$b,$k){ [System.Drawing.Color]::FromArgb(255,[int]($a.R+($b.R-$a.R)*$k),[int]($a.G+($b.G-$a.G)*$k),[int]($a.B+($b.B-$a.B)*$k)) }
 $outlineColor = [System.Drawing.Color]::FromArgb(255,16,14,20)
-$sizes = @{ S=22; M=27; L=32 }
+$sizes = @{ S=28; M=34; L=40 }   # 56/68/80 texture px: the vanilla Katana is 50, Muramasa 64, Breaker Blade 80. A katana is LONG; the first pass at 22/27/32 read as daggers in the hand.
 
 # profile: blade half-width (art px), bow (sori, art px at mid-blade), reach along the axis,
 # where the grip ends
