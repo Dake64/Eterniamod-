@@ -24,7 +24,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 13;
+            Item.damage = 11;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 17;
             Item.useAnimation = 17;

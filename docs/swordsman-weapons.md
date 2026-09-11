@@ -64,7 +64,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 
 ## PRE-HARDMODE
 
-### Training Blade  ·  daño 11  ·  `Straight` ✅
+### Training Blade  ·  daño 9  ·  `Straight` ✅
 - **Concepto:** espada de práctica. La referencia de la que todo diverge.
 - **Nombre:** "training" → deliberadamente sin truco; enseña el tajo base.
 - **Mecánica:** tajo recto simple. Sin secundaria (a propósito, §12: temprana = simple).
@@ -74,7 +74,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
   - Paleta: `#9AA0A8` hoja · `#C7CCD2` filo/highlight · `#4A4E55` sombra · `#6B4A2E` mango.
 - **Balance:** el más débil, sin ventaja/desventaja. Es el suelo.
 
-### Serrated Iron Blade  ·  daño 13  ·  `Straight` + on-hit ✅
+### Serrated Iron Blade  ·  daño 11  ·  `Straight` + on-hit ✅
 - **Concepto:** sierra de carnicero. La herida no cierra.
 - **Nombre:** "serrated" (dentada) → **refresca el sangrado a 480t en cada mordida**.
 - **Mecánica principal:** sangrado sostenido larguísimo. **Secundaria:** presión constante.

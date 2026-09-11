@@ -144,7 +144,7 @@ set de armadura y barra propios.
 
 | Jefe | Espada de sangrado (cómo se consigue) | Armadura | Accesorios (vanilla) |
 |---|---|---|---|
-| **King Slime** | Serrated Iron Blade (13) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
+| **King Slime** | Serrated Iron Blade (11) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
 | **Eye of Cthulhu** | Silverlight Rapier (16, plata/tungsteno) → EoC dropea **Dread Reaver (22)** al 50 % | Soulstone / Animite | + Band of Regeneration |
 | **Eater / Brain** | **Corruptor's Ripper (22)** — 10 barras demonita/crimtane + 5 escamas/tejido; o Hunter's Warblade (20, oro/platino) | Animite (10/16 barras) | + Feral Claws (velocidad melee) |
 | **Queen Bee** | **Thornrender (24)** — lo dropea al 33 %, o 12 cera + 8 aguijón + 6 esporas | Animite / Revenite | + Shark Tooth Necklace |
