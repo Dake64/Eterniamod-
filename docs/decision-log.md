@@ -919,7 +919,8 @@ M-DD - Decision
 
 ## 2026-09-11 - La escala de pixel de Terraria es 2x2; el arte nuevo se dibuja asi
 
-- Estado: Aceptada (para el arte nuevo). Propuesta (re-renderizar el anterior).
+- Estado: Aceptada (arte nuevo y armaduras, re-renderizadas el 2026-09-11). Propuesta (el
+  resto del arte anterior: minerales, items, jefes, Eternal, tajos).
 - Contexto:
   - Sesiones anteriores concluyeron que la copia local de Calamity estaba "codificada a
     bloques 2x2" y dibujaron todo el arte del mod a 1x (un pixel de arte = un pixel de

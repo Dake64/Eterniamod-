@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- BEAST TAMER (Ferocity). Borrows the Spooky look.
+    // HARDMODE -- BEAST TAMER (Ferocity).
     // Set bonus: Ferocity builds 60% faster AND Primal Roar hits 20% harder -- the pack reaches
     // its fury sooner and that fury means more.
     [AutoloadEquip(EquipType.Head)]
@@ -48,6 +48,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class AlphahideChest : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AlphahideChest";
@@ -55,7 +56,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.Yellow, valueSilver: 320);
-            Item.bodySlot = ArmorIDs.Body.SpookyBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -72,6 +73,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class AlphahideGreaves : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AlphahideGreaves";
@@ -79,7 +81,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 260);
-            Item.legSlot = ArmorIDs.Legs.SpookyLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

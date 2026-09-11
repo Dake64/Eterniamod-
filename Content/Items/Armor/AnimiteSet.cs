@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // TIER 2 SOUL-METAL SET (mid pre-Hardmode). Borrows the Gold look.
+    // TIER 2 SOUL-METAL SET (mid pre-Hardmode).
     // Set bonus: a stronger answer from the metal, plus a little extra plating.
     [AutoloadEquip(EquipType.Head)]
     public class AnimiteHelm : SoulMetalArmor
@@ -48,6 +48,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class AnimiteChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AnimiteChest";
@@ -55,7 +56,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 6, rare: ItemRarityID.Blue, valueSilver: 55);
-            Item.bodySlot = ArmorIDs.Body.GoldChainmail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -68,6 +69,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class AnimiteGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AnimiteGreaves";
@@ -75,7 +77,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 5, rare: ItemRarityID.Blue, valueSilver: 40);
-            Item.legSlot = ArmorIDs.Legs.GoldGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player) =>

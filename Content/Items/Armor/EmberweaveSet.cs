@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Armor
 {
-    // PRE-HARDMODE MAGE SET. Borrows the Jungle look.
+    // PRE-HARDMODE MAGE SET.
     // Set bonus: your spells cost far less -- the pre-Hardmode Mage's real problem is mana.
     [AutoloadEquip(EquipType.Head)]
     public class EmberweaveHood : MageArmor
@@ -43,6 +43,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class EmberweaveRobe : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EmberweaveRobe";
@@ -50,7 +51,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 6, rare: ItemRarityID.Orange, valueSilver: 80);
-            Item.bodySlot = ArmorIDs.Body.JungleShirt;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -67,6 +68,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class EmberweaveLeggings : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EmberweaveLeggings";
@@ -74,7 +76,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 4, rare: ItemRarityID.Orange, valueSilver: 60);
-            Item.legSlot = ArmorIDs.Legs.JunglePants;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

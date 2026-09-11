@@ -1,146 +1,104 @@
 $ErrorActionPreference = "Stop"
 
-# The armour sprites were rebuilt after measuring what real armour icons actually carry.
-# 189 Calamity armour icons were measured pixel by pixel; the numbers that mattered were:
+# The armour icons are the pieces AS WORN, cropped from the equip sheets at Terraria's 2x2
+# pixel scale. This test keeps them honest against numbers measured off the GAME ITSELF, not
+# off another mod: 60 vanilla armour icons (copper through chlorophyte, turtle, spectre,
+# beetle...) decoded from Content/Images/Item_*.xnb on 2026-09-11.
 #
-#                                Calamity      Eternia (flat 5-colour version)
-#   tones per sprite               10 (max 28)      6 (max 7)
-#   hue families per sprite         5               2
-#   mean saturation                44%             53%
+#                                vanilla (n=60)          this floor
+#   tones per icon               min 4  median 9  max 20   >= 4 each, median >= 6
+#   hue families (40-deg sectors) min 1  median 2  max 5   median >= 2
+#   mean saturation              min 0  median 60  max 98  <= 90 each
+#   pixel scale                  100% uniform 2x2 blocks   100%, every icon
+#   size                         helms ~24x20, chests ~30x20, greaves 22x18 (texture px)
 #
-# Five flat colours per set is what made every plate a solid block. The fix was ramps with
-# hue shifting plus a sculpt pass, and this test is what stops that quietly regressing --
-# a generator tweak that collapses the ramps looks fine in a diff and terrible in game.
-#
-# The thresholds are deliberately below Calamity's medians: this asserts the sprites carry
-# real tonal information, not that they match someone else's art.
+# The earlier version of this test measured docs/armor-reference against Calamity and asked
+# for 10+ tones and a median of 4 hue families. Those were 1x icons drawn at twice the
+# game's density; vanilla's own icons carry a median of 9 tones and 2 families, so asking
+# for more than the game does would be asserting a style the game does not have.
 
 Add-Type -AssemblyName System.Drawing
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$refDir = Join-Path $repoRoot "docs\armor-reference"
+$armorDir = Join-Path $repoRoot "Content\Items\Armor"
 
-if (-not (Test-Path $refDir)) { throw "Missing $refDir -- the armour reference sprites." }
+$MIN_TONES = 4
+$MIN_MEDIAN_TONES = 6
+$MIN_MEDIAN_FAMILIES = 2
+$MAX_SATURATION = 90
 
-$MIN_TONES = 10
+$icons = Get-ChildItem -Path $armorDir -Filter "*.png" | Where-Object { $_.Name -notmatch '_(Head|Body|Legs|Back)\.png$' }
+if ($icons.Count -ne 75) { throw "Expected 75 armour icons (25 sets x 3 pieces); found $($icons.Count)." }
 
-# Calamity's own spread is 1 sprite with a single hue family, 19 with two, and the rest
-# above. A crimson-and-bone set really does span few families -- the warm end of a red
-# ramp lands on bone -- so a hard per-sprite floor of three would be asserting something
-# their art does not do either. The floor is two, and the SET as a whole has to hold a
-# median of four, which is the number that actually separated us from them.
-$MIN_FAMILIES = 2
-$MIN_MEDIAN_FAMILIES = 4
-
-# Measured, not guessed: across the same 189 icons, mean saturation per sprite runs
-# min 10%, median 44%, p90 58%, max 81%. A gold ceremonial set genuinely sits in the
-# sixties, so the bound is set above their p90 and below their max -- high enough to
-# allow a deliberately vivid set, low enough to catch a palette that has blown out.
-$MAX_SATURATION = 75
-
-$checked = 0
-$worstTones = 999
-$worstFamilies = 999
-
-# An ArrayList, not an array: "+=" inside a ForEach-Object block writes to a variable
-# local to that block, so the counts would silently never accumulate. .Add() mutates
-# the one object.
+$allTones = New-Object System.Collections.ArrayList
 $allFamilies = New-Object System.Collections.ArrayList
+$masks = @{}
 
-Get-ChildItem -Path $refDir -Filter "*.png" | ForEach-Object {
-    $bmp = New-Object System.Drawing.Bitmap ([System.Drawing.Image]::FromFile($_.FullName))
-
+foreach ($icon in $icons) {
+    $bmp = New-Object System.Drawing.Bitmap ([System.Drawing.Image]::FromFile($icon.FullName))
     $tones = @{}
     $sats = @()
+    $filled = 0
+    $sb = New-Object System.Text.StringBuilder
     try {
+        if ($bmp.Width -gt 44 -or $bmp.Height -gt 40) { throw "$($icon.BaseName) is $($bmp.Width)x$($bmp.Height); vanilla armour icons top out around 34x32 -- this is a sheet, not an icon." }
         for ($y = 0; $y -lt $bmp.Height; $y++) {
             for ($x = 0; $x -lt $bmp.Width; $x++) {
                 $c = $bmp.GetPixel($x, $y)
-                if ($c.A -lt 8) { continue }
+                if ($c.A -lt 8) { [void]$sb.Append('.'); continue }
+                [void]$sb.Append('#'); $filled++
                 $tones[("{0:X2}{1:X2}{2:X2}" -f $c.R, $c.G, $c.B)] = $c
             }
         }
-    } finally {
-        $bmp.Dispose()
-    }
+        # 2x2 purity: the icon is cut from a sheet at the game's scale
+        for ($y = 0; $y -lt $bmp.Height - 1; $y += 2) { for ($x = 0; $x -lt $bmp.Width - 1; $x += 2) {
+            $p = $bmp.GetPixel($x, $y); $q = $bmp.GetPixel($x + 1, $y); $r = $bmp.GetPixel($x, $y + 1); $s2 = $bmp.GetPixel($x + 1, $y + 1)
+            if ($p.A -lt 8 -and $q.A -lt 8 -and $r.A -lt 8 -and $s2.A -lt 8) { continue }
+            if ($q -ne $p -or $r -ne $p -or $s2 -ne $p) { throw "$($icon.BaseName) breaks the 2x2 pixel scale at ($x,$y)." }
+        } }
+    } finally { $bmp.Dispose() }
 
-    if ($tones.Count -lt $MIN_TONES) {
-        throw "$($_.BaseName) has only $($tones.Count) tones; armour needs at least $MIN_TONES or every plate reads flat."
-    }
+    if ($filled -lt 40) { throw "$($icon.BaseName) is nearly empty ($filled px)." }
+    if ($tones.Count -lt $MIN_TONES) { throw "$($icon.BaseName) has only $($tones.Count) tones; the flattest vanilla armour icon has $MIN_TONES." }
 
-    # Hue families: 40-degree sectors, with anything near-grey pooled as one neutral family.
-    # Ramps that shift hue toward cool in shadow and warm in light land in several sectors,
-    # which is exactly the property being asserted.
     $families = @{}
     foreach ($c in $tones.Values) {
-        $mx = [Math]::Max($c.R, [Math]::Max($c.G, $c.B))
-        $mn = [Math]::Min($c.R, [Math]::Min($c.G, $c.B))
+        $mx = [Math]::Max($c.R, [Math]::Max($c.G, $c.B)); $mn = [Math]::Min($c.R, [Math]::Min($c.G, $c.B))
         $s = if ($mx -eq 0) { 0.0 } else { ($mx - $mn) / [double]$mx }
         $sats += $s
         if ($s -lt 0.18) { $families["neutral"] = 1; continue }
         $families[[int][Math]::Floor($c.GetHue() / 40)] = 1
     }
-
-    if ($families.Count -lt $MIN_FAMILIES) {
-        throw "$($_.BaseName) uses only $($families.Count) hue families; it is one ramp recoloured, not a set of materials."
-    }
-    [void]$allFamilies.Add($families.Count)
-
     $meanSat = [int](($sats | Measure-Object -Average).Average * 100)
-    if ($meanSat -gt $MAX_SATURATION) {
-        throw "$($_.BaseName) averages ${meanSat}% saturation; over $MAX_SATURATION% reads as poster paint."
-    }
+    if ($meanSat -gt $MAX_SATURATION) { throw "$($icon.BaseName) averages ${meanSat}% saturation; vanilla's most vivid armour icon sits under $MAX_SATURATION%." }
 
-    if ($tones.Count -lt $worstTones) { $worstTones = $tones.Count }
-    if ($families.Count -lt $worstFamilies) { $worstFamilies = $families.Count }
-    $checked++
+    [void]$allTones.Add($tones.Count); [void]$allFamilies.Add($families.Count)
+    $masks[$icon.BaseName] = $sb.ToString()
 }
 
-if ($checked -lt 75) {
-    throw "Expected 75 armour reference sprites (25 sets x 3 pieces); found $checked."
-}
+$sortedTones = @($allTones | Sort-Object); $medianTones = $sortedTones[[int]($sortedTones.Count / 2)]
+if ($medianTones -lt $MIN_MEDIAN_TONES) { throw "Median tones across the 75 icons is $medianTones, under $MIN_MEDIAN_TONES -- the plates have gone flat." }
+$sortedFamilies = @($allFamilies | Sort-Object); $medianFamilies = $sortedFamilies[[int]($sortedFamilies.Count / 2)]
+if ($medianFamilies -lt $MIN_MEDIAN_FAMILIES) { throw "Median hue families across the 75 icons is $medianFamilies, under $MIN_MEDIAN_FAMILIES -- one ramp per set again." }
 
-# Individual sets are allowed to be narrow; the LINE is not. This is the number the
-# study actually turned on: 2 hue families before the rebuild, 4 after, 5 in Calamity.
-$sortedFamilies = @($allFamilies | Sort-Object)
-$medianFamilies = $sortedFamilies[[int]($sortedFamilies.Count / 2)]
-if ($medianFamilies -lt $MIN_MEDIAN_FAMILIES) {
-    throw "Median hue families across the 75 sprites is $medianFamilies, under $MIN_MEDIAN_FAMILIES -- the palettes have collapsed back toward one ramp per set."
-}
+# --- No two sets are one set in two palettes -------------------------------------------
+# Compared on alpha masks (helm + chest), which ignore colour entirely.
 
-# --- Silhouette uniqueness ---------------------------------------------------
-#
-# At 32px a set is told apart by its SHAPE long before its colour, so two sets that
-# share a helmet outline AND a breastplate outline are the same armour in two paints.
-# This compares alpha masks, which ignores palette entirely -- recolouring a set does
-# not get it past this.
-
-function Get-Mask($path) {
-    $bmp = New-Object System.Drawing.Bitmap ([System.Drawing.Image]::FromFile($path))
-    $sb = New-Object System.Text.StringBuilder
-    try {
-        for ($y = 0; $y -lt $bmp.Height; $y++) {
-            for ($x = 0; $x -lt $bmp.Width; $x++) {
-                [void]$sb.Append($(if ($bmp.GetPixel($x, $y).A -lt 8) { '.' } else { '#' }))
-            }
-        }
-    } finally {
-        $bmp.Dispose()
-    }
-    return $sb.ToString()
-}
-
-$sets = Get-ChildItem -Path $refDir -Filter "*_Head.png" | ForEach-Object { $_.BaseName -replace '_Head$', '' }
-
-if ($sets.Count -ne 25) { throw "Expected 25 armour sets; found $($sets.Count)." }
+$setNames = Get-ChildItem -Path $armorDir -Filter "*Set.cs" | ForEach-Object { $_.BaseName -replace 'Set$', '' }
+if ($setNames.Count -ne 25) { throw "Expected 25 armour sets; found $($setNames.Count)." }
 
 $silhouettes = @{}
-foreach ($set in $sets) {
-    $key = (Get-Mask (Join-Path $refDir "${set}_Head.png")) + "|" + (Get-Mask (Join-Path $refDir "${set}_Body.png"))
-    if ($silhouettes.ContainsKey($key)) {
-        throw "$set and $($silhouettes[$key]) have the same helmet AND breastplate silhouette -- they are one set in two palettes."
-    }
+foreach ($set in $setNames) {
+    $src = Get-Content -Raw (Join-Path $armorDir "${set}Set.cs")
+    $classes = [regex]::Matches($src, 'public class (\w+)') | ForEach-Object { $_.Groups[1].Value }
+    $key = $masks[$classes[0]] + "|" + $masks[$classes[1]]
+    if ($silhouettes.ContainsKey($key)) { throw "$set and $($silhouettes[$key]) have the same helmet AND chest silhouette -- they are one set in two palettes." }
     $silhouettes[$key] = $set
 }
 
-Write-Host "Armor sprite quality smoke test passed ($checked sprites, worst case $worstTones tones / $worstFamilies hue families, median $medianFamilies families, 25 distinct silhouettes)."
+# docs/armor-reference is a mirror of the shipped icons, so the design doc never shows stale art.
+$refDir = Join-Path $repoRoot "docs\armor-reference"
+$refCount = (Get-ChildItem -Path $refDir -Filter "*.png" -ErrorAction SilentlyContinue).Count
+if ($refCount -ne 75) { throw "docs\armor-reference holds $refCount icons, not 75; run tools\gen_armor.ps1 so the docs match what ships." }
+
+Write-Host "Armor sprite quality smoke test passed (75 icons at 2x2; median $medianTones tones, $medianFamilies hue families; 25 distinct silhouettes)."

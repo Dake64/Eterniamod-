@@ -6,13 +6,23 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- GUNNER (Momentum). Borrows the Shroomite look.
+    // HARDMODE -- GUNNER (Momentum).
     // Set bonus: Momentum builds 50% faster and barely decays -- it gives you BOTH halves of the
     // mechanic that the accessories make you choose between. Dead Eye becomes your default state.
     [AutoloadEquip(EquipType.Head)]
     public class GunslingerRigHelm : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/GunslingerRigHelm";
+
+        // A wide-brim hat: hat hair, the way vanilla hats do it.
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            if (!Main.dedServ)
+            {
+                ArmorIDs.Head.Sets.DrawHatHair[Item.headSlot] = true;
+            }
+        }
 
         public override void SetDefaults()
         {
@@ -45,6 +55,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class GunslingerRigChest : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/GunslingerRigChest";
@@ -52,7 +63,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 320);
-            Item.bodySlot = ArmorIDs.Body.ShroomiteBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -66,6 +77,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class GunslingerRigGreaves : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/GunslingerRigGreaves";
@@ -73,7 +85,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
-            Item.legSlot = ArmorIDs.Legs.ShroomiteLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- INFINITY MAGE (Overflow). Borrows the Chlorophyte (magic) look.
+    // HARDMODE -- INFINITY MAGE (Overflow).
     // No Acc* hook, so the set reads the live Overflow: while the well brims, casting is nearly
     // free and every spell hits harder -- the "you never run dry" fantasy turned on the moment
     // you have filled it. Inert for any other class, and inert until the well is full.
@@ -14,6 +14,16 @@ namespace Eternia.Content.Items.Armor
     public class EverflowCrown : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EverflowCrown";
+
+        // A circlet, not a helm: the hair shows under it.
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+            if (!Main.dedServ)
+            {
+                ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
+            }
+        }
 
         public override void SetDefaults()
         {
@@ -57,6 +67,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class EverflowRobe : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EverflowRobe";
@@ -64,7 +75,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 260);
-            Item.bodySlot = ArmorIDs.Body.ChlorophytePlateMail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -81,6 +92,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class EverflowLeggings : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/EverflowLeggings";
@@ -88,7 +100,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.LightPurple, valueSilver: 200);
-            Item.legSlot = ArmorIDs.Legs.ChlorophyteGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

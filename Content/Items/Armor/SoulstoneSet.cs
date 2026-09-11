@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // TIER 1 SOUL-METAL SET (early pre-Hardmode). Borrows the Silver look.
+    // TIER 1 SOUL-METAL SET (early pre-Hardmode).
     // The first armour Eternia ever gives you -- it exists because playtest found the mod had
     // nothing of its own between the start of the game and Hellstone.
     // Set bonus: the metal answers to your Soul, whichever class that is.
@@ -48,6 +48,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class SoulstoneChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SoulstoneChest";
@@ -55,7 +56,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 4, rare: ItemRarityID.White, valueSilver: 24);
-            Item.bodySlot = ArmorIDs.Body.SilverChainmail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -68,6 +69,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class SoulstoneGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SoulstoneGreaves";
@@ -75,7 +77,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 3, rare: ItemRarityID.White, valueSilver: 18);
-            Item.legSlot = ArmorIDs.Legs.SilverGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player) =>

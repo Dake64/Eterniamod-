@@ -95,7 +95,7 @@ foreach ($area in @("Weapons", "Accessories", "Armor")) {
     $hashes = @{}
     $dupes = @()
     Get-ChildItem (Join-Path $itemsDir $area) -Recurse -Filter *.png | ForEach-Object {
-        if ($_.Name -like "*_Head.png") { return }            # equip sheets, not icons
+        if ($_.Name -match "_(Head|Body|Legs|Back|Head_Glow).png$") { return }   # equip sheets, not icons
         $h = (Get-FileHash $_.FullName -Algorithm MD5).Hash
         if ($hashes.ContainsKey($h)) { $dupes += "$($_.BaseName) == $($hashes[$h])" }
         else { $hashes[$h] = $_.BaseName }

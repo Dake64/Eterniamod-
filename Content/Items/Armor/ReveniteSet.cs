@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // TIER 3 SOUL-METAL SET -- the last armour before Hellstone. Borrows the Shadow look.
+    // TIER 3 SOUL-METAL SET -- the last armour before Hellstone.
     // Set bonus: the metal is dense enough to answer loudly; your class hits harder and crits more.
     [AutoloadEquip(EquipType.Head)]
     public class ReveniteHelm : SoulMetalArmor
@@ -51,6 +51,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class ReveniteChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReveniteChest";
@@ -58,7 +59,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 8, rare: ItemRarityID.Green, valueSilver: 110);
-            Item.bodySlot = ArmorIDs.Body.ShadowScalemail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -71,6 +72,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class ReveniteGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReveniteGreaves";
@@ -78,7 +80,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Green, valueSilver: 80);
-            Item.legSlot = ArmorIDs.Legs.ShadowGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player) =>

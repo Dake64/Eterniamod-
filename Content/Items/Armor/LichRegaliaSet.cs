@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- NECROMANCER (Reserved Life + mana drain). Borrows the Nebula look.
+    // HARDMODE -- NECROMANCER (Reserved Life + mana drain).
     // Set bonus: cuts BOTH tolls of the undead by a third. The Necromancer pays for its army in
     // reserved life and drained mana; this set simply lets you raise a bigger one.
     [AutoloadEquip(EquipType.Head)]
@@ -47,6 +47,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class LichRegaliaRobe : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LichRegaliaRobe";
@@ -54,7 +55,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Yellow, valueSilver: 340);
-            Item.bodySlot = ArmorIDs.Body.NebulaBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -71,6 +72,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class LichRegaliaLeggings : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LichRegaliaLeggings";
@@ -78,7 +80,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 11, rare: ItemRarityID.Yellow, valueSilver: 280);
-            Item.legSlot = ArmorIDs.Legs.NebulaLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

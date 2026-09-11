@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ADVANCED SUMMONER (Legion / Command). Borrows the Tiki look.
+    // HARDMODE -- ADVANCED SUMMONER (Legion / Command).
     // Set bonus: +2 minions (and the legion costs HALF a slot each, so that is really +4 bodies),
     // a full roster is worth more, and Command charges faster. Everything this class wants.
     [AutoloadEquip(EquipType.Head)]
@@ -50,6 +50,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class LegionRegaliaChest : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LegionRegaliaChest";
@@ -57,7 +58,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Yellow, valueSilver: 330);
-            Item.bodySlot = ArmorIDs.Body.TikiShirt;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -74,6 +75,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class LegionRegaliaLeggings : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/LegionRegaliaLeggings";
@@ -81,7 +83,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 270);
-            Item.legSlot = ArmorIDs.Legs.TikiPants;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

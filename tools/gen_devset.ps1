@@ -29,45 +29,9 @@ Add-Type -AssemblyName System.Drawing
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
 $outDir = Join-Path $repoRoot "Content\Items\Armor\Developer"
 New-Item -ItemType Directory -Force $outDir | Out-Null
-
-# ---- 1. decode the vanilla sheets we need (into %TEMP%, never the repo) -------------------
-$images = if ($env:TERRARIA_IMAGES) { $env:TERRARIA_IMAGES } else { "D:\Steam\steamapps\common\Terraria\Content\Images" }
-if (-not (Test-Path $images)) { throw "Terraria images not found at $images; set TERRARIA_IMAGES." }
-$work = Join-Path $env:TEMP "eternia_vanilla"
-New-Item -ItemType Directory -Force $work | Out-Null
-
-$needed = @{ head="Player_0_0"; torso="Player_0_3"; arms="Player_0_7"; hands="Player_0_9"; legs="Player_0_10"; helm="Armor_Head_1"; greaves="Armor_Legs_1"; body="Armor\Armor_1" }
-$toDecode = @()
-foreach ($k in $needed.Keys) {
-  $base = Split-Path -Leaf $needed[$k]
-  if (-not (Test-Path (Join-Path $work "$base.rgba"))) { Copy-Item (Join-Path $images ($needed[$k] + ".xnb")) (Join-Path $work "$base.xnb") -Force; $toDecode += (Join-Path $work "$base.xnb") }
-}
-if ($toDecode.Count -gt 0) {
-  $tool = Join-Path $repoRoot "tools\xnbdump"
-  & dotnet run --project $tool -- @toDecode | Out-Null
-  if ($LASTEXITCODE -ne 0) { throw "xnbdump failed" }
-}
-
-function Load-Rgba($base) {
-  $dim = (Get-Content (Join-Path $work "$base.dim")) -split ' '; $w=[int]$dim[0]; $h=[int]$dim[1]
-  $data = [System.IO.File]::ReadAllBytes((Join-Path $work "$base.rgba"))
-  return @{ W=$w; H=$h; D=$data }
-}
-# alpha at TEXTURE pixel (x,y)
-function AlphaAt($img,$x,$y){ if ($x -lt 0 -or $y -lt 0 -or $x -ge $img.W -or $y -ge $img.H) { return 0 }; return $img.D[(($y*$img.W)+$x)*4+3] }
-# mask of one 40x56 cell as a 20x28 bool grid (art pixels), cell origin at texture (ox,oy)
-function CellMask($img,$ox,$oy){
-  $m = New-Object 'bool[,]' 20,28
-  for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ $m[$x,$y] = ((AlphaAt $img ($ox+$x*2) ($oy+$y*2)) -gt 8) } }
-  return ,$m
-}
-function MaskUnion($a,$b){ $m = New-Object 'bool[,]' 20,28; for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ $m[$x,$y] = $a[$x,$y] -or $b[$x,$y] } }; return ,$m }
-function MaskCount($m){ $n=0; for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y]) { $n++ } } }; return $n }
-function MaskBox($m){ $minx=99;$maxx=-1;$miny=99;$maxy=-1; for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y]) { if($x -lt $minx){$minx=$x}; if($x -gt $maxx){$maxx=$x}; if($y -lt $miny){$miny=$y}; if($y -gt $maxy){$maxy=$y} } } }; return @($minx,$maxx,$miny,$maxy) }
-
-$headSkin = Load-Rgba "Player_0_0"; $torsoSkin = Load-Rgba "Player_0_3"; $armSkin = Load-Rgba "Player_0_7"
-$handSkin = Load-Rgba "Player_0_9"; $legSkin = Load-Rgba "Player_0_10"
-$copperHelm = Load-Rgba "Armor_Head_1"; $copperLegs = Load-Rgba "Armor_Legs_1"; $copperBody = Load-Rgba "Armor_1"
+# ---- 1. the game's poses and pixel scale: shared with the other armour generators ---------
+. (Join-Path $repoRoot "tools\vanilla-masks.ps1")
+Initialize-VanillaMasks $repoRoot
 
 # ---- 2. palette (mine) ------------------------------------------------------------------
 function Col($r,$g,$b){ [System.Drawing.Color]::FromArgb(255,$r,$g,$b) }
@@ -79,35 +43,9 @@ $P = @{
   G0 = Col 255 80 20;   G1 = Col 255 160 60;  G2 = Col 255 230 150                                        # ember
 }
 
-# ---- 3. an art-pixel canvas (20x28) that writes 2x2 blocks -------------------------------
-function NewCanvas(){ $g = New-Object 'string[,]' 20,28; for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ $g[$x,$y]='' } }; return ,$g }
-function Put($g,$x,$y,$c){ if ($x -ge 0 -and $y -ge 0 -and $x -lt 20 -and $y -lt 28) { $g[$x,$y]=$c } }
-function Get($g,$x,$y){ if ($x -ge 0 -and $y -ge 0 -and $x -lt 20 -and $y -lt 28) { return $g[$x,$y] }; return '' }
-function Blit($bmp,$g,$ox,$oy){
-  for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ $k=$g[$x,$y]; if ($k -eq '') { continue }
-    $c=$P[$k]; $bmp.SetPixel($ox+$x*2,$oy+$y*2,$c); $bmp.SetPixel($ox+$x*2+1,$oy+$y*2,$c); $bmp.SetPixel($ox+$x*2,$oy+$y*2+1,$c); $bmp.SetPixel($ox+$x*2+1,$oy+$y*2+1,$c) } }
-}
-
-# Plate shading over a mask: outline where the mask meets outside, lit on the top/left inner
-# edge, shadowed on the bottom/right inner edge, body colour elsewhere. This is the whole
-# "Terraria plate" look and it is what makes a flat mask read as metal.
-function PaintPlate($g,$m,$body,$lit,$shade,$outline){
-  for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){
-    if (-not $m[$x,$y]) { continue }
-    $up    = ($y -eq 0)  -or (-not $m[$x,($y-1)])
-    $down  = ($y -eq 27) -or (-not $m[$x,($y+1)])
-    $left  = ($x -eq 0)  -or (-not $m[($x-1),$y])
-    $right = ($x -eq 19) -or (-not $m[($x+1),$y])
-    if ($up -or $down -or $left -or $right) { Put $g $x $y $outline; continue }
-    $up2    = (-not $m[$x,($y-2)]) ; $left2 = (-not $m[($x-2),$y])
-    $down2  = (-not $m[$x,($y+2)]) ; $right2 = (-not $m[($x+2),$y])
-    if ($up2 -or $left2) { Put $g $x $y $lit } elseif ($down2 -or $right2) { Put $g $x $y $shade } else { Put $g $x $y $body }
-  } }
-}
 
 # ---- 4. THE CROWN: 20 head frames + glow ---------------------------------------------------
 # Frame bob follows the player's own head: frames 7-9 and 14-16 sit one art pixel higher.
-function HeadBob($f){ if (($f -ge 7 -and $f -le 9) -or ($f -ge 14 -and $f -le 16)) { return -1 }; return 0 }
 
 function DrawCrown($g,$glow,$dy){
   # helm shell: a full helm over the whole head, x5-15, y5-14 (+dy)
@@ -147,7 +85,7 @@ $glowSheet = New-Object System.Drawing.Bitmap 40,1120
 for ($f=0;$f -lt 20;$f++){
   $g = NewCanvas; $gl = NewCanvas
   DrawCrown $g $gl (HeadBob $f)
-  Blit $headSheet $g 0 ($f*56); Blit $glowSheet $gl 0 ($f*56)
+  Blit $headSheet $g 0 ($f*56) $P; Blit $glowSheet $gl 0 ($f*56) $P
 }
 $headSheet.Save((Join-Path $outDir "DakesSovereignCrown_Head.png"),[System.Drawing.Imaging.ImageFormat]::Png)
 $glowSheet.Save((Join-Path $outDir "DakesSovereignCrown_Head_Glow.png"),[System.Drawing.Imaging.ImageFormat]::Png)
@@ -186,9 +124,9 @@ function DrawPauldron($g){
 # torso cells: the copper body's coverage at the same cell
 foreach ($cell in @(@(0,0),@(1,0),@(0,2),@(1,2))) {
   $m = CellMask $copperBody ($cell[0]*40) ($cell[1]*56)
-  $g = NewCanvas; DrawTorso $g $m; Blit $bodySheet $g ($cell[0]*40) ($cell[1]*56)
+  $g = NewCanvas; DrawTorso $g $m; Blit $bodySheet $g ($cell[0]*40) ($cell[1]*56) $P
 }
-foreach ($cell in @(@(0,1),@(0,3))) { $g = NewCanvas; DrawPauldron $g; Blit $bodySheet $g ($cell[0]*40) ($cell[1]*56) }
+foreach ($cell in @(@(0,1),@(0,3))) { $g = NewCanvas; DrawPauldron $g; Blit $bodySheet $g ($cell[0]*40) ($cell[1]*56) $P }
 
 # arm cells: vambrace over the arm, a gauntlet over the hand, claws off the hand's far end
 function DrawArm($g,$arm,$hand){
@@ -213,7 +151,7 @@ function DrawArm($g,$arm,$hand){
 }
 for ($col=2;$col -le 8;$col++){ for ($row=0;$row -lt 4;$row++){
   $arm = CellMask $armSkin ($col*40) ($row*56); $hand = CellMask $handSkin ($col*40) ($row*56)
-  $g = NewCanvas; DrawArm $g $arm $hand; Blit $bodySheet $g ($col*40) ($row*56)
+  $g = NewCanvas; DrawArm $g $arm $hand; Blit $bodySheet $g ($col*40) ($row*56) $P
 } }
 $bodySheet.Save((Join-Path $outDir "DakesSovereignMantle_Body.png"),[System.Drawing.Imaging.ImageFormat]::Png)
 
@@ -246,7 +184,7 @@ function DrawCape($g,$f){
   for ($x=4;$x -le 9;$x++){ if ($m[$x,(13+$dy)]) { Put $g $x (13+$dy) 'A1' } }
 }
 $backSheet = New-Object System.Drawing.Bitmap 40,1120
-for ($f=0;$f -lt 20;$f++){ $g = NewCanvas; DrawCape $g $f; Blit $backSheet $g 0 ($f*56) }
+for ($f=0;$f -lt 20;$f++){ $g = NewCanvas; DrawCape $g $f; Blit $backSheet $g 0 ($f*56) $P }
 $backSheet.Save((Join-Path $outDir "DakesSovereignMantle_Back.png"),[System.Drawing.Imaging.ImageFormat]::Png)
 
 # ---- 7. THE GREAVES: 20 leg frames ---------------------------------------------------------
@@ -268,7 +206,7 @@ function DrawGreaves($g,$m){
 $legSheet = New-Object System.Drawing.Bitmap 40,1120
 for ($f=0;$f -lt 20;$f++){
   $m = MaskUnion (CellMask $legSkin 0 ($f*56)) (CellMask $copperLegs 0 ($f*56))
-  $g = NewCanvas; DrawGreaves $g $m; Blit $legSheet $g 0 ($f*56)
+  $g = NewCanvas; DrawGreaves $g $m; Blit $legSheet $g 0 ($f*56) $P
 }
 $legSheet.Save((Join-Path $outDir "DakesSovereignGreaves_Legs.png"),[System.Drawing.Imaging.ImageFormat]::Png)
 

@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- TECH SUMMONER (Power Core). Borrows the Stardust look.
+    // HARDMODE -- TECH SUMMONER (Power Core).
     // Set bonus: the core charges 60% faster and the Overdrive shield hardens by 20. This is the
     // engineer's set: it leans into the subclass's defensive, always-uptime feel.
     [AutoloadEquip(EquipType.Head)]
@@ -50,6 +50,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class ExoframeChest : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ExoframeChest";
@@ -57,7 +58,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 340);
-            Item.bodySlot = ArmorIDs.Body.StardustPlate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -75,6 +76,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class ExoframeGreaves : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ExoframeGreaves";
@@ -82,7 +84,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 280);
-            Item.legSlot = ArmorIDs.Legs.StardustLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

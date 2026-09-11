@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- GUARDIAN (the Aura). Borrows the Adamantite look.
+    // HARDMODE -- GUARDIAN (the Aura).
     // Set bonus: the Defensive Aura -- the Guardian's actual weapon -- hits harder and reaches
     // further, through the same Acc* hooks the shield accessories use. Does nothing without a
     // shield equipped, and nothing for any other class.
@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class WardplateChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WardplateChest";
@@ -52,7 +53,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 20, rare: ItemRarityID.LightPurple, valueSilver: 260);
-            Item.bodySlot = ArmorIDs.Body.AdamantiteBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -69,6 +70,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class WardplateGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WardplateGreaves";
@@ -76,7 +78,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 15, rare: ItemRarityID.LightPurple, valueSilver: 200);
-            Item.legSlot = ArmorIDs.Legs.AdamantiteLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player) =>

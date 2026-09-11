@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ELEMENTALIST (elemental affinity). Borrows the Hallowed look.
+    // HARDMODE -- ELEMENTALIST (elemental affinity).
     // Set bonus: you flow between elements almost instantly AND every Surge lasts longer -- it
     // gives you BOTH halves of the mechanic, which the accessories force you to choose between.
     [AutoloadEquip(EquipType.Head)]
@@ -47,6 +47,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class PrismaticRobe : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PrismaticRobe";
@@ -54,7 +55,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 280);
-            Item.bodySlot = ArmorIDs.Body.HallowedPlateMail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -71,6 +72,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class PrismaticLeggings : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PrismaticLeggings";
@@ -78,7 +80,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 10, rare: ItemRarityID.LightPurple, valueSilver: 220);
-            Item.legSlot = ArmorIDs.Legs.HallowedGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

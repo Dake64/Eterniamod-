@@ -1,0 +1,367 @@
+$ErrorActionPreference="Stop"
+Add-Type -AssemblyName System.Drawing
+
+# tools/gen_armor.ps1 -- the 25 armour sets ON THE PLAYER, at Terraria's pixel scale.
+#
+# What this replaces (2026-09-11):
+#   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
+#     twice the game's pixel density and roughly twice the head's size. That is the "dome"
+#     in the comparison that started this.
+#   - chests and legs: no sheets at all; they borrowed vanilla equip slots (Turtle,
+#     Orichalcum...), so a Steelbound helm walked around on a Molten body.
+#
+# What this does: for each set, a _Head (40x1120), a _Body (360x224 composite) and a _Legs
+# (40x1120), all authored on a 20x28 art grid per frame and written as 2x2 blocks, on the
+# game's own pose masks (tools/vanilla-masks.ps1). Four sets also get a _Back cape. The
+# inventory icons are the pieces AS WORN, cropped from frame 0, the way vanilla's are.
+#
+# The sets keep their identities from docs/armor-design.md: the same seven palette seeds
+# per set and the same family per piece (greathelm, deephood, chitin, robeflow, tassets...),
+# now drawn as families of small shapes that fit the body instead of one big icon.
+#
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_armor.ps1
+#   (needs the game on disk; see vanilla-masks.ps1)
+
+$repoRoot = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
+$armorDir = Join-Path $repoRoot "Content\Items\Armor"
+. (Join-Path $repoRoot "tools\vanilla-masks.ps1")
+Initialize-VanillaMasks $repoRoot
+
+# ---- the sets -----------------------------------------------------------------------------
+# NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
+# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem optic brimhat
+#                beastskull ritualmask
+# chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
+#                 tatters cape rig duster
+# legs families:  tassets spurred wraps techgreaves robehem
+$sets = @(
+ @{n='Soulstone';    hc='SoulstoneHelm';    cc='SoulstoneChest';    lc='SoulstoneGreaves';    helm='greathelm';  hopt='crest';   chest='pauldronplate'; legs='tassets';     m='9AA0AA';k='6E7480';b='4A3A2A';s='3A3E48';h='C8D0DA';a='B8A24A';o='191C22'},
+ @{n='Animite';      hc='AnimiteHelm';      cc='AnimiteChest';      lc='AnimiteGreaves';      helm='wingedhelm'; hopt='';        chest='pauldronplate'; legs='spurred';     m='C0902E';k='8A6418';b='4A3524';s='4A3408';h='F0C86A';a='E8E0C0';o='241A06'},
+ @{n='Revenite';     hc='ReveniteHelm';     cc='ReveniteChest';     lc='ReveniteGreaves';     helm='greathelm';  hopt='fin';     chest='chitin';        legs='tassets';     m='2E6A44';k='1A4028';b='A89878';s='0C1C12';h='6ABE84';a='C43838';o='061008'},
+ @{n='Wraithite';    hc='WraithiteHelm';    cc='WraithiteChest';    lc='WraithiteGreaves';    helm='deephood';   hopt='tail';    chest='cape';   ctorso='plate';  legs='wraps';       m='7A2030';k='4A0E1A';b='B8AC90';s='240408';h='C4505E';a='F0A0AC';o='16040A'},
+ @{n='Nullsteel';    hc='NullsteelHelm';    cc='NullsteelChest';    lc='NullsteelGreaves';    helm='wingedhelm'; hopt='';        chest='corearmor';     legs='techgreaves'; m='3A2A58';k='241A3A';b='9A7A3A';s='0E0818';h='7A5EB0';a='B060FF';o='0A0614'},
+ @{n='Aetherium';    hc='AetheriumHelm';    cc='AetheriumChest';    lc='AetheriumGreaves';    helm='crownhelm';  hopt='';        chest='corearmor';     legs='techgreaves'; m='4A8AC8';k='2A5A94';b='C8B268';s='12283F';h='9AD0F8';a='F0F4FF';o='081420'},
+
+ @{n='Steelbound';   hc='SteelboundHelm';   cc='SteelboundChest';   lc='SteelboundGreaves';   helm='greathelm';  hopt='rivets';  chest='bracedplate';   legs='tassets';     m='8A5030';k='5A3018';b='4A3524';s='2A1408';h='C08050';a='D8A030';o='180A04'},
+ @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='demonhorn';  hopt='';        chest='pauldronplate'; legs='tassets';     m='6E7480';k='474C58';b='3E2E22';s='24272E';h='A8B0BC';a='C43838';o='121418'},
+ @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
+ @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A5E68';k='3A3E48';b='6A3A20';s='1A1C22';h='9098A4';a='B84040';o='0E1014'},
+ @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
+ @{n='AegisBulwark'; hc='AegisBulwarkHelm'; cc='AegisBulwarkChest'; lc='AegisBulwarkGreaves'; helm='wingedhelm'; hopt='';        chest='aegis';         legs='tassets';     m='C8A24A';k='8A6A20';b='24406A';s='40300A';h='F8E0A0';a='6ED0F0';o='241A04'},
+
+ @{n='Emberweave';   hc='EmberweaveHood';   cc='EmberweaveRobe';    lc='EmberweaveLeggings';  helm='deephood';   hopt='peak';        chest='robeflow';      legs='robehem';     m='A03412';k='6A1E08';b='3A3038';s='280A04';h='E87A20';a='FFD060';o='180602'},
+ @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
+ @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
+ @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
+ @{n='LichRegalia';  hc='LichRegaliaHood';  cc='LichRegaliaRobe';   lc='LichRegaliaLeggings'; helm='deephood';   hopt='crownpeak';        chest='cape';   ctorso='robe';   legs='robehem';     m='2A2440';k='181428';b='BCB49C';s='0A0814';h='5A5080';a='60E8D0';o='060410'},
+
+ @{n='HuntersGarb';  hc='HuntersGarbHood';  cc='HuntersGarbChest';  lc='HuntersGarbLeggings'; helm='deephood';   hopt='feather'; chest='rig';           legs='wraps';       m='6A5432';k='46351C';b='6A6A3A';s='20180C';h='A0885C';a='8A9A48';o='120C06'},
+ @{n='HawkeyeGarb';  hc='HawkeyeGarbHood';  cc='HawkeyeGarbChest';  lc='HawkeyeGarbLeggings'; helm='deephood';   hopt='lens';    chest='rig';           legs='wraps';       m='3A6A4A';k='24462E';b='8A6A44';s='0E1E14';h='72B088';a='E8C040';o='061008'},
+ @{n='GunslingerRig';hc='GunslingerRigHelm';cc='GunslingerRigChest';lc='GunslingerRigGreaves';helm='brimhat';    hopt='';        chest='duster';        legs='spurred';     m='4A4038';k='302820';b='A07A30';s='161210';h='847264';a='FF9030';o='0C0A08'},
+ @{n='ReactorSuit';  hc='ReactorSuitHelm';  cc='ReactorSuitChest';  lc='ReactorSuitGreaves';  helm='optic';      hopt='antenna'; chest='corearmor';     legs='techgreaves'; m='2A4A5A';k='183038';b='7A8A94';s='0A1618';h='5A98B0';a='50FFC8';o='040C10'},
+
+ @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
+ @{n='Alphahide';    hc='AlphahideHood';    cc='AlphahideChest';    lc='AlphahideGreaves';    helm='beastskull'; hopt='tusks';   chest='chitin';        legs='wraps';       m='6A4030';k='44281C';b='BCAC88';s='1E120C';h='A0704E';a='E8B040';o='100A06'},
+ @{n='LegionRegalia';hc='LegionRegaliaHood';cc='LegionRegaliaChest';lc='LegionRegaliaLeggings';helm='ritualmask';hopt='';        chest='cape';   ctorso='robe';   legs='robehem';     m='4A2A6A';k='2E1844';b='A88C40';s='140A1E';h='8A5EB0';a='F0C040';o='0A0612'},
+ @{n='Exoframe';     hc='ExoframeHelm';     cc='ExoframeChest';     lc='ExoframeGreaves';     helm='optic';      hopt='visor';   chest='chitin';        legs='techgreaves'; m='2A5A54';k='183A36';b='A8B49C';s='0A1A18';h='60A89E';a='A0FF60';o='041210'}
+)
+
+# ---- palette: the set's seven seeds become the tones the families paint with ----------------
+function C($hex){ [System.Drawing.Color]::FromArgb(255,[Convert]::ToInt32($hex.Substring(0,2),16),[Convert]::ToInt32($hex.Substring(2,2),16),[Convert]::ToInt32($hex.Substring(4,2),16)) }
+function Scale($c,$f){ [System.Drawing.Color]::FromArgb(255,[Math]::Min(255,[int]($c.R*$f)),[Math]::Min(255,[int]($c.G*$f)),[Math]::Min(255,[int]($c.B*$f))) }
+function Toward($c,$t,$k){ [System.Drawing.Color]::FromArgb(255,[int]($c.R+($t.R-$c.R)*$k),[int]($c.G+($t.G-$c.G)*$k),[int]($c.B+($t.B-$c.B)*$k)) }
+$white = [System.Drawing.Color]::FromArgb(255,255,255,255)
+function BuildPalette($sd){
+  $m=C $sd.m; $k=C $sd.k; $s=C $sd.s; $h=C $sd.h; $bb=C $sd.b; $a=C $sd.a; $o=C $sd.o
+  return @{
+    O=$o; S=$s; K=$k; M=$m; H=$h; W=(Toward $h $white 0.55)
+    B0=(Scale $bb 0.68); B=$bb; B1=(Toward $bb $white 0.28)
+    A0=(Scale $a 0.66); A=$a; A1=(Toward $a $white 0.45)
+    F=(Scale $s 0.6)                                   # the shadow inside a hood
+  }
+}
+
+# ---- small helpers ---------------------------------------------------------------------
+function Rows($m,$rows,$dy){ foreach ($r in $rows) { for ($x=$r[1];$x -le $r[2];$x++){ if ($x -ge 0 -and $x -lt 20 -and ($r[0]+$dy) -ge 0 -and ($r[0]+$dy) -lt 28) { $m[$x,($r[0]+$dy)] = $true } } } }
+# (not "Clear": that is an alias of Clear-Host, and aliases outrank functions -- the face never opened)
+function ClearBox($m,$x0,$y0,$x1,$y1){ for ($y=$y0;$y -le $y1;$y++){ for ($x=$x0;$x -le $x1;$x++){ if ($x -ge 0 -and $x -lt 20 -and $y -ge 0 -and $y -lt 28) { $m[$x,$y]=$false } } } }
+function Line($g,$pts,$c,$dy=0){ foreach ($p in $pts) { Put $g $p[0] ($p[1]+$dy) $c } }
+function Fill($g,$x0,$y0,$x1,$y1,$c){ for ($y=$y0;$y -le $y1;$y++){ for ($x=$x0;$x -le $x1;$x++){ Put $g $x $y $c } } }
+function InMask($m,$x,$y){ if ($x -lt 0 -or $y -lt 0 -or $x -ge 20 -or $y -ge 28) { return $false }; return $m[$x,$y] }
+
+# the closed helm shell every plate helm starts from: x5-15, y5-14 (+dy)
+$shellRows = @(@(5,7,13),@(6,6,14),@(7,5,15),@(8,5,15),@(9,5,15),@(10,5,15),@(11,5,15),@(12,5,15),@(13,6,15),@(14,7,14))
+
+# =========================== HELMS ===================================================
+function DrawHelm($g,$fam,$opt,$dy){
+  switch ($fam) {
+    'greathelm' {
+      $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (10+$dy) 14 (10+$dy) 'S'; Fill $g 11 (9+$dy) 14 (9+$dy) 'H'      # visor slit under a brow ridge
+      Fill $g 13 (11+$dy) 13 (12+$dy) 'K'                                          # nasal bar
+      Fill $g 11 (13+$dy) 15 (13+$dy) 'K'                                          # cheek guard
+      switch ($opt) {
+        'crest'  { Fill $g 8 (4+$dy) 12 (4+$dy) 'A'; Put $g 10 (3+$dy) 'A1'; Put $g 9 (3+$dy) 'A0' }
+        'tall'   { Fill $g 9 (2+$dy) 11 (4+$dy) 'A'; Put $g 10 (1+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0' }
+        'fin'    { Line $g @(@(7,4),@(8,3),@(9,3),@(10,2),@(11,3),@(12,3),@(13,4)) 'A' $dy; Put $g 10 (1+$dy) 'A1' }
+        'rivets' { Put $g 7 (7+$dy) 'H'; Put $g 9 (7+$dy) 'H'; Put $g 11 (7+$dy) 'H'; Put $g 13 (7+$dy) 'H' }
+      }
+    }
+    'crownhelm' {
+      $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (10+$dy) 14 (10+$dy) 'S'; Fill $g 13 (11+$dy) 13 (12+$dy) 'K'
+      Fill $g 7 (4+$dy) 13 (4+$dy) 'A'; Line $g @(@(7,3),@(10,3),@(13,3),@(10,2)) 'A' $dy; Put $g 10 (1+$dy) 'A1'; Put $g 10 (6+$dy) 'W'
+    }
+    'wingedhelm' {
+      $m=NewMask; Rows $m $shellRows $dy; ClearBox $m 11 (8+$dy) 15 (13+$dy)         # the face stays open
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (8+$dy) 11 (11+$dy) 'K'; Put $g 11 (7+$dy) 'H'                    # nasal bar hanging off the brow
+      Line $g @(@(4,7),@(3,7),@(3,6),@(2,6),@(2,5),@(4,9),@(3,9),@(2,9)) 'A' $dy; Put $g 2 (4+$dy) 'A1'; Put $g 1 (9+$dy) 'A1'     # wing plates sweeping back
+    }
+    'demonhorn' {
+      $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (10+$dy) 14 (10+$dy) 'S'; Fill $g 11 (13+$dy) 15 (13+$dy) 'K'
+      Line $g @(@(6,4),@(7,4),@(5,3),@(6,3),@(4,2),@(5,2),@(4,1)) 'B' $dy; Put $g 5 (0+$dy) 'B1'; Put $g 4 (1+$dy) 'B1'; Put $g 7 (5+$dy) 'B0'     # back horn, two pixels thick at the root
+      Line $g @(@(13,4),@(14,4),@(14,3),@(15,3),@(15,2),@(16,2)) 'B' $dy; Put $g 16 (1+$dy) 'B1'; Put $g 13 (5+$dy) 'B0'      # front horn
+    }
+    'coif' {
+      $m=NewMask; Rows $m $shellRows $dy; ClearBox $m 11 (8+$dy) 15 (13+$dy)
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      for ($y=6;$y -le 13;$y++){ for ($x=6;$x -le 10;$x++){ if ((InMask $m $x ($y+$dy)) -and (Get $g $x ($y+$dy)) -ne 'O' -and (($x+$y) % 2 -eq 0)) { Put $g $x ($y+$dy) 'K' } } }   # mail
+      Fill $g 6 (7+$dy) 14 (7+$dy) 'B'                                             # leather brow band
+    }
+    'deephood' {
+      $m=NewMask; Rows $m @(@(4,6,12),@(5,5,14),@(6,5,15),@(7,5,15),@(8,5,15),@(9,5,15),@(10,5,15),@(11,5,15),@(12,5,15),@(13,5,15),@(14,6,14)) $dy
+      Rows $m @(@(9,4,4),@(10,4,4),@(11,4,4),@(12,3,4),@(13,3,4),@(14,3,3),@(15,3,3)) $dy   # cloth trailing down the back
+      # Seven hoods in the mod; the cut of the cloth is what tells them apart at a glance,
+      # before the colour does. Each option changes the SILHOUETTE, not just the paint.
+      switch ($opt) {
+        'peak'  { Rows $m @(@(3,7,10),@(2,8,9),@(1,8,8)) $dy }                                    # a tall pointed cowl
+        'wide'  { Rows $m @(@(7,4,16),@(8,4,16),@(9,3,16),@(10,3,16),@(11,4,16)) $dy }           # sides that droop wide
+        'tail'  { Rows $m @(@(15,2,3),@(16,2,2),@(17,1,2),@(18,1,1)) $dy }                       # cloth trailing far down
+        'tatty' { Rows $m @(@(15,2,2),@(16,3,3)) $dy; ClearBox $m 3 (13+$dy) 3 (13+$dy); ClearBox $m 4 (11+$dy) 4 (11+$dy) }   # torn, holes in it
+        'crownpeak' { Rows $m @(@(3,8,12),@(2,9,11),@(1,10,10)) $dy }
+      }
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (9+$dy) 14 (13+$dy) 'F'; Fill $g 15 (10+$dy) 15 (12+$dy) 'F'      # the face is shadow
+      Put $g 12 (10+$dy) 'A'; Put $g 13 (10+$dy) 'A'                               # lit eyes
+      switch ($opt) {
+        'feather'   { Line $g @(@(5,4),@(4,3),@(3,2)) 'A' $dy; Put $g 2 (1+$dy) 'A1' }
+        'lens'      { Put $g 13 (10+$dy) 'A'; Put $g 14 (10+$dy) 'A'; Put $g 14 (9+$dy) 'A0'; Put $g 13 (10+$dy) 'W'; Put $g 16 (10+$dy) 'A0'; Put $g 16 (9+$dy) 'A' }   # the monocle's rim stands off the face
+        'crownpeak' { Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 10 (6+$dy) 'B1' }                # a bone circlet round the cowl
+        'tatty'     { Put $g 4 (11+$dy) 'F' }
+      }
+    }
+    'diadem' {
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'A'; Fill $g 8 (6+$dy) 10 (6+$dy) 'A1'; Put $g 6 (6+$dy) 'A0'; Put $g 14 (6+$dy) 'A0'
+      Line $g @(@(8,5),@(10,5),@(10,4),@(12,5)) 'A' $dy; Put $g 10 (3+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0'
+      Put $g 13 (6+$dy) 'W'
+    }
+    'optic' {
+      $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (8+$dy) 14 (11+$dy) 'A'; Put $g 12 (9+$dy) 'W'; Put $g 11 (8+$dy) 'A0'; Put $g 14 (11+$dy) 'A0'   # the lens
+      Fill $g 6 (7+$dy) 10 (7+$dy) 'H'
+      if ($opt -eq 'antenna') { Fill $g 6 (2+$dy) 6 (4+$dy) 'K'; Put $g 6 (1+$dy) 'A' }
+      if ($opt -eq 'visor')   { Fill $g 10 (8+$dy) 15 (8+$dy) 'A'; Fill $g 11 (12+$dy) 14 (12+$dy) 'K' }
+    }
+    'brimhat' {
+      $m=NewMask; Rows $m @(@(2,7,13),@(3,7,13),@(4,7,13),@(5,7,13),@(6,6,14)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 7 (6+$dy) 13 (6+$dy) 'B'; Put $g 12 (6+$dy) 'A'                        # band and clasp
+      Fill $g 4 (7+$dy) 16 (7+$dy) 'K'; Fill $g 5 (7+$dy) 15 (7+$dy) 'M'; Put $g 4 (7+$dy) 'O'; Put $g 16 (7+$dy) 'O'   # brim
+      Fill $g 5 (8+$dy) 15 (8+$dy) 'O'
+    }
+    'beastskull' {
+      $m=NewMask; Rows $m @(@(4,7,13),@(5,6,14),@(6,5,15),@(7,5,15),@(8,5,15),@(9,5,14)) $dy
+      PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'                                             # the skull
+      Put $g 12 (7+$dy) 'S'; Put $g 13 (7+$dy) 'S'; Put $g 12 (8+$dy) 'S'          # its socket, over the wearer's eyes
+      $hide=NewMask; Rows $hide @(@(10,5,10),@(11,5,10),@(12,5,10),@(13,5,10),@(14,6,10)) $dy
+      PaintPlate $g $hide 'M' 'H' 'K' 'O' 'S'                                           # hide down the back of the head
+      Fill $g 13 (12+$dy) 15 (13+$dy) 'B'; Put $g 15 (12+$dy) 'B1'                 # the jaw
+      if ($opt -eq 'horn')  { Line $g @(@(6,3),@(5,2),@(4,1)) 'B' $dy; Put $g 4 (0+$dy) 'B1' }
+      if ($opt -eq 'tusks') { Put $g 16 (11+$dy) 'B1'; Put $g 16 (10+$dy) 'B'; Put $g 16 (13+$dy) 'B1' }
+    }
+    'ritualmask' {
+      $m=NewMask; Rows $m @(@(5,6,10),@(6,5,10),@(7,5,10),@(8,5,10),@(9,5,10),@(10,5,10),@(11,5,10),@(12,5,10),@(13,6,10)) $dy
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'                                              # cloth over the back of the head
+      Fill $g 10 (7+$dy) 15 (13+$dy) 'A'; Fill $g 10 (7+$dy) 10 (13+$dy) 'A0'; Put $g 15 (7+$dy) 'A1'   # the mask
+      Fill $g 12 (9+$dy) 13 (9+$dy) 'S'; Fill $g 12 (12+$dy) 14 (12+$dy) 'S'
+      Line $g @(@(5,4),@(7,3),@(9,2),@(11,3),@(13,4),@(4,7),@(15,5)) 'A0' $dy           # the halo of spikes
+    }
+  }
+}
+
+# =========================== CHESTS ==================================================
+$plateChests = @('pauldronplate','bracedplate','chitin','corearmor','chainmail','aegis')
+
+function DrawTorsoFamily($g,$m,$fam,$sd){
+  $box = MaskBox $m; $top=$box[2]; $bottom=$box[3]
+  if ($fam -eq 'cape') { $fam = switch ($sd.ctorso) { 'plate' {'pauldronplate'} 'rig' {'rig'} default {'robeflow'} } }
+  switch ($fam) {
+    'pauldronplate' { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; for ($x=0;$x -lt 20;$x++){ if ($m[$x,($bottom-1)]) { Put $g $x ($bottom-1) 'B' } }; Put $g 12 ($bottom-1) 'A' }
+    'bracedplate'   { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Line $g @(@(7,($top+2)),@(8,($top+3)),@(9,($top+4)),@(10,($top+5)),@(13,($top+2)),@(12,($top+3)),@(11,($top+4))) 'B'; Put $g 7 ($top+1) 'H'; Put $g 13 ($top+1) 'H'; for ($x=0;$x -lt 20;$x++){ if ($m[$x,($bottom-1)]) { Put $g $x ($bottom-1) 'B' } } }
+    'chitin'        { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; foreach ($yy in @(($top+2),($top+4),($top+6))) { for ($x=0;$x -lt 20;$x++){ if ($m[$x,$yy] -and (Get $g $x $yy) -ne 'O') { Put $g $x $yy 'K' } } } }
+    'corearmor'     { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Fill $g 10 ($top+2) 11 ($top+3) 'A'; Put $g 10 ($top+2) 'W'; for ($y=$top+1;$y -le $bottom-1;$y++){ if ($m[8,$y]) { Put $g 8 $y 'K' }; if ($m[13,$y]) { Put $g 13 $y 'K' } } }
+    'chainmail'     { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; for ($y=$top;$y -le $bottom;$y++){ for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y] -and (Get $g $x $y) -ne 'O' -and (($x+$y) % 2 -eq 0)) { Put $g $x $y 'K' } } }; for ($x=0;$x -lt 20;$x++){ if ($m[$x,($bottom-1)]) { Put $g $x ($bottom-1) 'B' } } }
+    'aegis'         { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Fill $g 11 ($top+1) 13 ($top+2) 'A'; Put $g 12 ($top+3) 'A'; Put $g 12 ($top+1) 'A1'; Put $g 11 ($top+2) 'A0' }
+    'robeflow'      { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; for ($y=$top+1;$y -le $bottom-1;$y++){ if ($m[12,$y]) { Put $g 12 $y 'H' } }; Line $g @(@(7,($bottom-1)),@(8,($bottom-2)),@(9,($bottom-3)),@(10,($bottom-4)),@(11,($bottom-5))) 'A' }
+    'mantle'        { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; for ($y=$top;$y -le $top+1;$y++){ for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y] -and (Get $g $x $y) -ne 'O') { Put $g $x $y 'B' } } }; for ($x=0;$x -lt 20;$x++){ if ($m[$x,($top+2)] -and (Get $g $x ($top+2)) -ne 'O') { Put $g $x ($top+2) 'B0' } } }
+    'tatters'       { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; foreach ($x in @(6,8,10,12,14)) { if ($m[$x,$bottom]) { Put $g $x ($bottom+1) 'K'; if ($x -eq 10) { Put $g $x ($bottom+2) 'O' } } } }
+    'rig'           { PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'; Line $g @(@(7,($top+1)),@(8,($top+2)),@(9,($top+3)),@(10,($top+4)),@(11,($top+5)),@(12,($top+6))) 'K'; Fill $g 8 ($bottom-1) 9 ($bottom-1) 'K'; Put $g 8 ($bottom-2) 'H'; Put $g 12 ($bottom-1) 'K' }
+    'duster'        { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 12 ($top+1) 'H'; Put $g 13 ($top+2) 'H'; Put $g 12 ($top+2) 'H'; for ($x=6;$x -le 9;$x++){ if ($m[$x,$bottom]) { Put $g $x ($bottom+1) 'M'; Put $g $x ($bottom+2) 'K' } }; Put $g 6 ($bottom+2) 'O'; Put $g 9 ($bottom+2) 'O' }
+  }
+}
+
+function DrawShoulder($g,$fam,$sd){
+  if ($fam -eq 'cape') { $fam = switch ($sd.ctorso) { 'plate' {'pauldronplate'} 'rig' {'rig'} default {'mantle'} } }
+  $m=NewMask
+  switch ($fam) {
+    'pauldronplate' { Rows $m @(@(12,4,8),@(13,3,8),@(14,3,8),@(15,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 5 12 'H'; Put $g 6 12 'H' }
+    'bracedplate'   { Rows $m @(@(12,4,8),@(13,3,8),@(14,3,8),@(15,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 6 13 'H' }
+    'chitin'        { Rows $m @(@(12,4,8),@(13,3,8),@(14,3,8),@(15,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 4 11 'A'; Put $g 4 10 'A1'; Put $g 6 14 'K' }
+    'corearmor'     { Rows $m @(@(12,3,8),@(13,3,8),@(14,3,8),@(15,3,8)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Fill $g 4 13 7 13 'A' }
+    'chainmail'     { Rows $m @(@(12,4,8),@(13,4,8),@(14,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 5 13 'K'; Put $g 7 13 'K' }
+    'aegis'         { Rows $m @(@(11,4,8),@(12,3,8),@(13,3,8),@(14,3,8),@(15,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Fill $g 4 12 7 12 'H'; Put $g 5 13 'A' }
+    'mantle'        { Rows $m @(@(12,4,8),@(13,4,8)) 0; PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W' }
+    'rig'           { Rows $m @(@(12,4,8),@(13,4,8)) 0; PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'; Put $g 6 12 'K' }
+    default         { }                                                             # robes carry nothing on the shoulder
+  }
+}
+
+function DrawArmFamily($g,$arm,$hand,$fam){
+  $u = MaskUnion $arm $hand
+  if ((MaskCount $u) -eq 0) { return }
+  if ($plateChests -contains $fam -or ($fam -eq 'cape' -and $script:ctorso -eq 'plate')) {
+    PaintPlate $g $u 'M' 'H' 'K' 'O' 'S'
+    for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ if ($hand[$x,$y] -and (Get $g $x $y) -ne 'O') { Put $g $x $y 'K' } } }   # gauntlet
+  } else {
+    PaintPlate $g $u 'M' 'H' 'K' 'O' 'S'
+    for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ if ($hand[$x,$y] -and (Get $g $x $y) -ne 'O') { Put $g $x $y 'B' } } }   # glove / cuff
+  }
+}
+
+# =========================== CAPE (five sets) ========================================
+function DrawCape($g,$f){
+  $dy = HeadBob $f
+  $sway = 0
+  if ($f -ge 6) { $sway = @(0,-1,-1,0,0,1,1,0,0,-1,-1,0,0,1)[($f-6) % 14] }
+  if ($f -eq 5) { $sway = -2 }
+  $m = NewMask
+  for ($y=13;$y -le 24;$y++){
+    $t = ($y-13)/11.0
+    $lean = [int][Math]::Round($sway*$t)
+    $x0 = 2 - [int][Math]::Floor($t*2) + $lean; $x1 = 7 + $lean          # hangs off the back (left) edge of the torso
+    for ($x=$x0;$x -le $x1;$x++){ if ($x -ge 0 -and $x -lt 20) { $m[$x,($y+$dy)] = $true } }
+  }
+  PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'
+  for ($y=15;$y -le 23;$y++){ $lean=[int][Math]::Round($sway*(($y-13)/11.0)); if (InMask $m (4+$lean) ($y+$dy)) { Put $g (4+$lean) ($y+$dy) 'B0' } }
+  for ($x=2;$x -le 7;$x++){ if (InMask $m $x (13+$dy)) { Put $g $x (13+$dy) 'K' } }
+}
+
+# =========================== LEGS ====================================================
+function DrawLegsFamily($g,$m,$fam){
+  $box = MaskBox $m; $top=$box[2]; $bottom=$box[3]
+  $knee = $top + [int][Math]::Floor(($bottom-$top)/2)
+  if ($fam -eq 'robehem') {
+    # a skirt: each row filled from the mask's leftmost to its rightmost, so it covers both legs
+    $sk = NewMask
+    for ($y=$top;$y -le $bottom-1;$y++){ $lo=99;$hi=-1; for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y]) { if($x -lt $lo){$lo=$x}; if($x -gt $hi){$hi=$x} } }; if ($hi -ge 0) { for ($x=$lo;$x -le $hi;$x++){ $sk[$x,$y]=$true } } }
+    for ($x=0;$x -lt 20;$x++){ if ($m[$x,$bottom]) { $sk[$x,$bottom]=$true } }
+    PaintPlate $g $sk 'M' 'H' 'K' 'O' 'S'
+    for ($x=0;$x -lt 20;$x++){ if ($sk[$x,($bottom-1)] -and (Get $g $x ($bottom-1)) -ne 'O') { Put $g $x ($bottom-1) 'B' } }
+    for ($y=$top+1;$y -le $bottom-2;$y++){ if ($sk[10,$y] -and (Get $g 10 $y) -ne 'O') { Put $g 10 $y 'K' } }
+    for ($x=0;$x -lt 20;$x++){ if ($m[$x,$bottom] -and (Get $g $x $bottom) -ne 'O') { Put $g $x $bottom 'K' } }
+    return
+  }
+  PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+  switch ($fam) {
+    'tassets'     { for ($x=0;$x -lt 20;$x++){ if ($m[$x,$top] -and (Get $g $x $top) -ne 'O') { Put $g $x $top 'B' }; if ($m[$x,($top+1)] -and (Get $g $x ($top+1)) -ne 'O') { Put $g $x ($top+1) 'B0' }; if ($m[$x,$bottom] -and (Get $g $x $bottom) -ne 'O') { Put $g $x $bottom 'K' } } }
+    'spurred'     { $lx=99; for ($x=0;$x -lt 20;$x++){ if ($m[$x,$bottom] -and $x -lt $lx) { $lx=$x }; if ($m[$x,$bottom] -and (Get $g $x $bottom) -ne 'O') { Put $g $x $bottom 'K' } }; if ($lx -gt 0 -and $lx -lt 99) { Put $g ($lx-1) $bottom 'A' }; $rx=-1; for ($x=19;$x -ge 0;$x--){ if ($m[$x,$knee]) { $rx=$x; break } }; if ($rx -ge 1) { Put $g ($rx-1) $knee 'H' } }
+    'wraps'       { for ($y=$top;$y -le $bottom-2;$y++){ if ((($y-$top) % 2) -eq 1) { for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y] -and (Get $g $x $y) -ne 'O') { Put $g $x $y 'B' } } } }; for ($y=$bottom-1;$y -le $bottom;$y++){ for ($x=0;$x -lt 20;$x++){ if ($m[$x,$y] -and (Get $g $x $y) -ne 'O') { Put $g $x $y 'K' } } } }
+    'techgreaves' { $rx=-1; for ($x=19;$x -ge 0;$x--){ if ($m[$x,$knee]) { $rx=$x; break } }; if ($rx -ge 1) { for ($y=$knee;$y -le $bottom-1;$y++){ if ($m[($rx-1),$y]) { Put $g ($rx-1) $y 'A' } } }; for ($x=0;$x -lt 20;$x++){ if ($m[$x,$bottom] -and (Get $g $x $bottom) -ne 'O') { Put $g $x $bottom 'K' } }; if ($rx -ge 0) { Put $g $rx $bottom 'H' } }
+  }
+}
+
+# =========================== RENDER EVERY SET ========================================
+function CropIcon($src,$sx,$sy,$sw,$sh,$path){
+  $icon = New-Object System.Drawing.Bitmap ($sw*2),($sh*2)
+  for ($y=0;$y -lt $sh*2;$y++){ for ($x=0;$x -lt $sw*2;$x++){ $c=$src.GetPixel($sx*2+$x,$sy*2+$y); if ($c.A -gt 8) { $icon.SetPixel($x,$y,$c) } } }
+  $icon.Save($path,[System.Drawing.Imaging.ImageFormat]::Png); $icon.Dispose()
+}
+
+$previews = @()
+foreach ($sd in $sets) {
+  $pal = BuildPalette $sd
+  $script:ctorso = $sd.ctorso
+
+  # head
+  $head = New-Object System.Drawing.Bitmap 40,1120
+  for ($f=0;$f -lt 20;$f++){ $g=NewCanvas; DrawHelm $g $sd.helm $sd.hopt (HeadBob $f); Blit $head $g 0 ($f*56) $pal }
+  $head.Save((Join-Path $armorDir ($sd.hc + "_Head.png")),[System.Drawing.Imaging.ImageFormat]::Png)
+
+  # body
+  $body = New-Object System.Drawing.Bitmap 360,224
+  foreach ($cell in @(@(0,0),@(1,0),@(0,2),@(1,2))) { $m = CellMask $copperBody ($cell[0]*40) ($cell[1]*56); $g=NewCanvas; DrawTorsoFamily $g $m $sd.chest $sd; Blit $body $g ($cell[0]*40) ($cell[1]*56) $pal }
+  foreach ($cell in @(@(0,1),@(0,3))) { $g=NewCanvas; DrawShoulder $g $sd.chest $sd; Blit $body $g ($cell[0]*40) ($cell[1]*56) $pal }
+  for ($col=2;$col -le 8;$col++){ for ($row=0;$row -lt 4;$row++){ $arm = CellMask $armSkin ($col*40) ($row*56); $hand = CellMask $handSkin ($col*40) ($row*56); $g=NewCanvas; DrawArmFamily $g $arm $hand $sd.chest; Blit $body $g ($col*40) ($row*56) $pal } }
+  $body.Save((Join-Path $armorDir ($sd.cc + "_Body.png")),[System.Drawing.Imaging.ImageFormat]::Png)
+
+  # cape
+  $back = $null
+  if ($sd.chest -eq 'cape') {
+    $back = New-Object System.Drawing.Bitmap 40,1120
+    for ($f=0;$f -lt 20;$f++){ $g=NewCanvas; DrawCape $g $f; Blit $back $g 0 ($f*56) $pal }
+    $back.Save((Join-Path $armorDir ($sd.cc + "_Back.png")),[System.Drawing.Imaging.ImageFormat]::Png)
+  }
+
+  # legs
+  $legs = New-Object System.Drawing.Bitmap 40,1120
+  for ($f=0;$f -lt 20;$f++){ $m = MaskUnion (CellMask $legSkin 0 ($f*56)) (CellMask $copperLegs 0 ($f*56)); $g=NewCanvas; DrawLegsFamily $g $m $sd.legs; Blit $legs $g 0 ($f*56) $pal }
+  $legs.Save((Join-Path $armorDir ($sd.lc + "_Legs.png")),[System.Drawing.Imaging.ImageFormat]::Png)
+
+  # icons: the pieces as worn
+  CropIcon $head 1 0 18 16 (Join-Path $armorDir ($sd.hc + ".png"))
+  $chestIcon = New-Object System.Drawing.Bitmap 40,56
+  foreach ($layer in @(@{X=320;Y=0},@{X=0;Y=0},@{X=80;Y=0},@{X=0;Y=56})) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $c=$body.GetPixel($layer.X+$x,$layer.Y+$y); if ($c.A -gt 8) { $chestIcon.SetPixel($x,$y,$c) } } } }
+  CropIcon $chestIcon 2 10 15 13 (Join-Path $armorDir ($sd.cc + ".png"))
+  CropIcon $legs 3 19 15 9 (Join-Path $armorDir ($sd.lc + ".png"))
+  $chestIcon.Dispose()
+
+  # preview frame 0: cape, back arm, legs, torso, head, front arm, shoulder
+  $frame = New-Object System.Drawing.Bitmap 40,56
+  $layers = @()
+  if ($back) { $layers += @{S=$back;X=0;Y=0} }
+  $layers += @(@{S=$body;X=320;Y=0},@{S=$legs;X=0;Y=0},@{S=$body;X=0;Y=0},@{S=$head;X=0;Y=0},@{S=$body;X=80;Y=0},@{S=$body;X=0;Y=56})
+  foreach ($layer in $layers) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $c=$layer.S.GetPixel($layer.X+$x,$layer.Y+$y); if ($c.A -gt 8) { $frame.SetPixel($x,$y,$c) } } } }
+  $previews += @{N=$sd.n;F=$frame}
+
+  $head.Dispose(); $body.Dispose(); $legs.Dispose(); if ($back) { $back.Dispose() }
+  Write-Host ("  {0}" -f $sd.n)
+}
+
+# ---- preview montage: all 25 worn, over the player's own skin, at 3x ----------------------
+$skinFrame = New-Object System.Drawing.Bitmap 40,56
+foreach ($part in @($script:torsoSkin,$script:legSkin,$script:headSkin)) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $a=(AlphaAt $part $x $y); if ($a -gt 8) { $i=(($y*$part.W)+$x)*4; $skinFrame.SetPixel($x,$y,[System.Drawing.Color]::FromArgb(255,$part.D[$i],$part.D[$i+1],$part.D[$i+2])) } } } }
+$cell=196; $cols=7; $rows=[Math]::Ceiling($previews.Count/$cols)
+$mont=New-Object System.Drawing.Bitmap ($cell*$cols),($cell*$rows)
+$mg=[System.Drawing.Graphics]::FromImage($mont); $mg.InterpolationMode=[System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor; $mg.PixelOffsetMode=[System.Drawing.Drawing2D.PixelOffsetMode]::Half
+$mg.Clear([System.Drawing.Color]::FromArgb(255,96,150,214))
+$font=New-Object System.Drawing.Font "Arial",9; $brush=New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
+for ($i=0;$i -lt $previews.Count;$i++){
+  $composite = New-Object System.Drawing.Bitmap 40,56
+  for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $c=$skinFrame.GetPixel($x,$y); if ($c.A -gt 8) { $composite.SetPixel($x,$y,$c) }; $c=$previews[$i].F.GetPixel($x,$y); if ($c.A -gt 8) { $composite.SetPixel($x,$y,$c) } } }
+  $cx=($i % $cols)*$cell; $cy=[Math]::Floor($i/$cols)*$cell
+  $mg.DrawImage($composite,$cx+38,$cy+18,120,168); $mg.DrawString($previews[$i].N,$font,$brush,[float]($cx+4),[float]($cy+2))
+  $composite.Dispose(); $previews[$i].F.Dispose()
+}
+$mg.Dispose(); $mont.Save((Join-Path $env:TEMP "eternia_armor_preview.png"),[System.Drawing.Imaging.ImageFormat]::Png); $mont.Dispose(); $skinFrame.Dispose()
+
+# docs/armor-reference mirrors the shipped icons, so the design doc never shows stale art.
+$refDir = Join-Path $repoRoot "docs\armor-reference"
+New-Item -ItemType Directory -Force $refDir | Out-Null
+Get-ChildItem $refDir -Filter *.png | Remove-Item -Force
+foreach ($sd in $sets) {
+  foreach ($pair in @(@{K=$sd.hc;S="Head"},@{K=$sd.cc;S="Body"},@{K=$sd.lc;S="Legs"})) {
+    Copy-Item (Join-Path $armorDir ($pair.K + ".png")) (Join-Path $refDir ($sd.n + "_" + $pair.S + ".png")) -Force
+  }
+}
+Write-Host ("{0} sets -> {1}  (preview: {2}\eternia_armor_preview.png)" -f $sets.Count,$armorDir,$env:TEMP)

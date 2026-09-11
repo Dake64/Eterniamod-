@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // PRE-HARDMODE WARRIOR SET. Borrows the Molten look.
+    // PRE-HARDMODE WARRIOR SET.
     // Set bonus: the Combo counter -- which every Warrior has, promoted or not -- runs deeper
     // and hangs on longer.
     [AutoloadEquip(EquipType.Head)]
@@ -44,6 +44,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class SteelboundChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SteelboundChest";
@@ -51,7 +52,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 9, rare: ItemRarityID.Orange, valueSilver: 80);
-            Item.bodySlot = ArmorIDs.Body.MoltenBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -65,6 +66,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class SteelboundGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/SteelboundGreaves";
@@ -72,7 +74,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Orange, valueSilver: 60);
-            Item.legSlot = ArmorIDs.Legs.MoltenGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

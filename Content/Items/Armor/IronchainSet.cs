@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- FIGHTER (Combo). Borrows the Titanium look.
+    // HARDMODE -- FIGHTER (Combo).
     // Set bonus: a far deeper Combo ceiling and a window that will not drop. The Fighter's whole
     // game is keeping the chain alive; this set is that, made into armour.
     [AutoloadEquip(EquipType.Head)]
@@ -44,6 +44,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class IronchainChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronchainChest";
@@ -51,7 +52,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.LightPurple, valueSilver: 260);
-            Item.bodySlot = ArmorIDs.Body.TitaniumBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -65,6 +66,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class IronchainGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronchainGreaves";
@@ -72,7 +74,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.LightPurple, valueSilver: 200);
-            Item.legSlot = ArmorIDs.Legs.TitaniumLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

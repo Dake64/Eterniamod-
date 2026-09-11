@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- SWORDSMAN (Crimson Trail). Borrows the Adamantite look.
+    // HARDMODE -- SWORDSMAN (Crimson Trail).
     // Set bonus: you bank Crimson Trail 60% faster, so your technique is always loaded.
     [AutoloadEquip(EquipType.Head)]
     public class HemocarnageHelm : WarriorArmor
@@ -41,6 +41,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class HemocarnageChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HemocarnageChest";
@@ -48,7 +49,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 17, rare: ItemRarityID.LightPurple, valueSilver: 260);
-            Item.bodySlot = ArmorIDs.Body.AdamantiteBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -65,6 +66,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class HemocarnageGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HemocarnageGreaves";
@@ -72,7 +74,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 13, rare: ItemRarityID.LightPurple, valueSilver: 200);
-            Item.legSlot = ArmorIDs.Legs.AdamantiteLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

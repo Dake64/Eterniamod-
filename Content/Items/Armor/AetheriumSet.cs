@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE TIER 2 SOUL-METAL SET. Borrows the Orichalcum look. Class-agnostic.
+    // HARDMODE TIER 2 SOUL-METAL SET. Class-agnostic.
     [AutoloadEquip(EquipType.Head)]
     public class AetheriumHelm : SoulMetalArmor
     {
@@ -46,6 +46,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<AetheriumBar>(12).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class AetheriumChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AetheriumChest";
@@ -53,7 +54,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Pink, valueSilver: 340);
-            Item.bodySlot = ArmorIDs.Body.OrichalcumBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -63,6 +64,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<AetheriumBar>(20).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class AetheriumGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AetheriumGreaves";
@@ -70,7 +72,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.Pink, valueSilver: 260);
-            Item.legSlot = ArmorIDs.Legs.OrichalcumLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

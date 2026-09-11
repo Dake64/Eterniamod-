@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ENERGY GUNNER (Temperature). Borrows the Vortex look.
+    // HARDMODE -- ENERGY GUNNER (Temperature).
     // Set bonus: energy weapons run 25% cooler and vent 60% faster -- the whole set exists to let
     // you PARK in the 70-99% critical zone instead of just visiting it.
     [AutoloadEquip(EquipType.Head)]
@@ -47,6 +47,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class ReactorSuitChest : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReactorSuitChest";
@@ -54,7 +55,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 320);
-            Item.bodySlot = ArmorIDs.Body.VortexBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -69,6 +70,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class ReactorSuitGreaves : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/ReactorSuitGreaves";
@@ -76,7 +78,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
-            Item.legSlot = ArmorIDs.Legs.VortexLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

@@ -1,7 +1,55 @@
 # Armaduras de Eternia — diseño visual
 
-Referencia para construir los archivos de armadura. Los PNG están en `docs/armor-reference/`
-(75 piezas: `<Set>_Head.png`, `_Body.png`, `_Legs.png`, 32×32, 1×, sin anti-aliasing).
+Referencia para construir los archivos de armadura. Los PNG de `docs/armor-reference/` son un
+**espejo de los iconos que se envían** (75 piezas: `<Set>_Head.png`, `_Body.png`, `_Legs.png`),
+regenerado por `tools/gen_armor.ps1` en cada corrida.
+
+---
+
+## 0.0. (2026-09-11) La escala de píxel, y por qué todo lo anterior estaba al doble
+
+Decodificando las texturas del propio juego (`Content/Images/*.xnb`, con `tools/xnbdump`):
+**todo** sprite vanilla es 100 % bloques uniformes de 2×2 — las hojas del jugador, los cascos,
+los items, los proyectiles, hasta los bloques de tierra. Un píxel de arte de Terraria son
+2×2 píxeles de textura. Los §0.5 y §0.6 de abajo midieron una copia de Calamity y concluyeron
+que "la copia estaba codificada a 2×2"; no lo estaba: así se dibuja el juego. Todo el arte de
+las secciones siguientes se dibujó a 1×, el doble de densidad, y sobre el personaje se veía
+como un sombrero de alta resolución sobre un muñeco de baja.
+
+Además, la hoja `_Head` de cada casco era el **icono de 40×40 pegado en cada fotograma**:
+el doble de tamaño que la cabeza, y sin peto ni piernas propios (pedían ranuras vanilla).
+
+### Lo que hay ahora
+
+- **Un píxel de arte = 2×2 de textura.** Todo se autora en una rejilla de 20×28 por
+  fotograma y se escribe a 2×. Los tests exigen pureza 2×2 en cada hoja e icono.
+- **Las poses son del juego.** Las máscaras de cobertura (siluetas) salen de las hojas del
+  propio jugador (`Player_0_0/3/7/9/10`) y del set de cobre, decodificadas a `%TEMP%` desde
+  la instalación de Terraria por `tools/vanilla-masks.ps1`. Los XNB de Re-Logic no entran al
+  repo. Lo pintado encima y lo que sobresale (crestas, cuernos, alas, capas) es nuestro.
+- **Cada set tiene `_Head` (40×1120), `_Body` (360×224 compuesto: torso, hombrera, 28
+  celdas de brazo) y `_Legs` (40×1120)**; cuatro sets llevan `_Back` (capa). Ya no se pide
+  ninguna ranura vanilla; `EterniaArmor` oculta la piel que las hojas reemplazan y engancha
+  la capa si existe.
+- **Los iconos son la pieza tal como se lleva**, recortados del fotograma 0 (así son los de
+  vanilla). Medidos 60 iconos de armadura vanilla: 4–20 tonos (mediana 9), 1–5 familias de
+  matiz (mediana 2), saturación mediana 60 %. Los nuestros: mediana 7 tonos, 3 familias.
+  El test de calidad se calibra con esos números, no con Calamity.
+
+### Familias (la silueta es la identidad; la paleta sigue siendo la de §4)
+
+| Pieza | Familias |
+| --- | --- |
+| Casco | `greathelm` (crest / tall / fin / rivets), `crownhelm`, `wingedhelm`, `demonhorn`, `coif`, `deephood` (peak / wide / tail / tatty / crownpeak / feather / lens), `diadem`, `optic` (antenna / visor), `brimhat`, `beastskull` (horn / tusks), `ritualmask` |
+| Peto | `pauldronplate`, `bracedplate`, `chitin`, `corearmor`, `chainmail`, `aegis`, `robeflow`, `mantle`, `tatters`, `cape` (+`_Back`), `rig`, `duster` |
+| Piernas | `tassets`, `spurred`, `wraps`, `techgreaves`, `robehem` |
+
+Dos sets no pueden compartir silueta de casco **y** de peto a la vez (test). Los siete
+`deephood` se distinguen por el corte de la tela, no por el color.
+
+**Regenerar:** `powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_armor.ps1`
+(necesita el juego en disco). Cambiar una paleta o una familia es editar la tabla del
+generador y correrlo.
 
 ---
 
@@ -215,18 +263,14 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 
 ## 5. Qué falta (honesto)
 
-1. **Las hojas equipadas de peto y piernas**: `_Body` (360×224) y `_Legs` + `_Arms`
-   (40×1120, 20 fotogramas). Son el grueso del trabajo y tienen que encajar fotograma a
-   fotograma con la animación del jugador; los iconos de `docs/armor-reference/` son la
-   referencia desde la que dibujarlas.
-2. Mientras no existan, peto y piernas **siguen apuntando a su slot vanilla**, que es lo que
-   evita que el mod se rompa al cargar. Cuando existan, se cambian sus dos líneas de
-   `bodySlot`/`legSlot` y nada más.
-3. **Cómo se ven los cascos sobre el jugador en movimiento.** Compilar prueba la API y los
-   tests prueban los archivos y su calidad tonal, pero ninguno de los dos ve el juego. Eso
-   sólo se verifica jugando.
+1. **Verlo en el juego en movimiento.** Brazos compuestos, capas detrás, pelo bajo la diadema
+   y el sombrero (`DrawFullHair` / `DrawHatHair`). Los tests prueban lo que el juego necesita
+   para vestirlo; nadie ha visto aún cómo camina.
+2. **El resto del arte del mod sigue a 1×** (minerales, items, jefes, el Eternal, los tajos).
+   Decisión pendiente del dueño; ver `docs/decision-log.md` (2026-09-11).
+3. Las hojas son un fotograma por pose: la capa se mece, pero nada más se anima.
 
-**Sobre Calamity:** se midieron 189 de sus iconos para extraer *números* — tonos, familias de
-matiz, saturación, densidad — y su filosofía de tiers y diferenciación de clase. No se copió ni
-un sprite, silueta, patrón, casco, hombrera, cristal ni color característico suyo; las formas de
-aquí se construyen desde la anatomía de §1 y las tablas de §2 y §3.
+**Sobre Calamity:** se midieron 189 de sus iconos para extraer *números* y su filosofía de
+tiers y diferenciación de clase; no se copió ni un sprite, silueta, patrón, casco, hombrera,
+cristal ni color característico suyo. Desde 2026-09-11 la referencia de escala y de formato
+es el propio juego, decodificado de la instalación del dueño.

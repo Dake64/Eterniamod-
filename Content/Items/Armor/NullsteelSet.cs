@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE TIER 3 SOUL-METAL SET -- the top of Eternia's ore ladder. Borrows the Titanium look.
+    // HARDMODE TIER 3 SOUL-METAL SET -- the top of Eternia's ore ladder.
     // Class-agnostic, and the loudest answer the metal gives: your class hits hard, crits hard,
     // and the plating is thick.
     [AutoloadEquip(EquipType.Head)]
@@ -48,6 +48,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<NullsteelBar>(14).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class NullsteelChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/NullsteelChest";
@@ -55,7 +56,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 22, rare: ItemRarityID.Lime, valueSilver: 520);
-            Item.bodySlot = ArmorIDs.Body.TitaniumBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -65,6 +66,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<NullsteelBar>(24).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class NullsteelGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/NullsteelGreaves";
@@ -72,7 +74,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Lime, valueSilver: 400);
-            Item.legSlot = ArmorIDs.Legs.TitaniumLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

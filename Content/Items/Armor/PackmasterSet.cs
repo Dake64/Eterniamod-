@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Armor
 {
-    // PRE-HARDMODE SUMMONER SET. Borrows the Bee look.
+    // PRE-HARDMODE SUMMONER SET.
     // Set bonus: +2 minions. The pre-Hardmode Summoner's whole problem is roster size.
     [AutoloadEquip(EquipType.Head)]
     public class PackmasterHood : SummonerArmor
@@ -40,6 +40,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class PackmasterChest : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PackmasterChest";
@@ -47,7 +48,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 6, rare: ItemRarityID.Orange, valueSilver: 80);
-            Item.bodySlot = ArmorIDs.Body.BeeBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -61,6 +62,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class PackmasterLeggings : SummonerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/PackmasterLeggings";
@@ -68,7 +70,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 4, rare: ItemRarityID.Orange, valueSilver: 60);
-            Item.legSlot = ArmorIDs.Legs.BeeGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

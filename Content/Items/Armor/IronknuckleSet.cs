@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- FIGHTER (Combo). Borrows the Adamantite look.
+    // HARDMODE -- FIGHTER (Combo).
     // Set bonus: a longer, taller chain -- the Combo cap and window both grow, so the Peleador
     // can push the counter higher and lose it less. Reaches the mechanic through the same Acc*
     // hooks the accessories use, and does nothing for any other class.
@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class IronknuckleChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronknuckleChest";
@@ -52,7 +53,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 16, rare: ItemRarityID.LightPurple, valueSilver: 260);
-            Item.bodySlot = ArmorIDs.Body.AdamantiteBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -69,6 +70,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class IronknuckleGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/IronknuckleGreaves";
@@ -76,7 +78,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.LightPurple, valueSilver: 200);
-            Item.legSlot = ArmorIDs.Legs.AdamantiteLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

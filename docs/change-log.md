@@ -15,6 +15,50 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Las 25 armaduras sobre el jugador, a la escala real del juego
+
+- Objetivo: el dueno dijo "ve con eso": rehacer las armaduras a 2x2 y darles cuerpo y
+  piernas propios.
+- Lo que habia:
+  - Cada _Head era el ICONO de 40x40 pegado en cada fotograma, a 1x: el doble de densidad
+    y casi el doble de tamano que la cabeza (el "domo" de la comparativa).
+  - Ningun _Body ni _Legs: los 50 petos y grebas pedian ranuras vanilla (Turtle, Orichalcum,
+    Molten...). Casco nuestro sobre cuerpo ajeno.
+- Archivos principales:
+  - Content/Items/Armor/*_Head.png (25, regenerados), *_Body.png (25, nuevos, 360x224),
+    *_Legs.png (25, nuevos), *_Back.png (4: Wraithite, LichRegalia, Packmaster, LegionRegalia),
+    75 iconos regenerados (la pieza tal como se lleva, recortada del fotograma 0)
+  - Content/Items/Armor/EterniaArmor.cs (base: oculta piel bajo peto/grebas, engancha _Back
+    si existe), *Set.cs (50 clases con AutoloadEquip(Body/Legs) y GetEquipSlot; comentarios
+    "Borrows the X look" retirados), Everflow/Gunslinger (DrawFullHair / DrawHatHair)
+  - tools/gen_armor.ps1 (nuevo), tools/vanilla-masks.ps1 (compartido con gen_devset;
+    PaintPlate gana tonos opcionales $deep/$spec sin cambiar el set de desarrollador: 0 bytes
+    de diferencia al regenerarlo)
+  - docs/armor-design.md (seccion 0.0 y "que falta" reescrita), docs/armor-reference/ (ahora
+    un espejo de los iconos enviados)
+  - tests/ArmorEquipTextureSourceSmokeTest.ps1 (reescrito para todo el equipo),
+    tests/ArmorSpriteQualitySourceSmokeTest.ps1 (reescrito: mide los iconos ENVIADOS contra
+    60 iconos de armadura vanilla decodificados), tests/ItemSpriteSourceSmokeTest.ps1
+- Cambios:
+  - Generador por familias sobre las mascaras del juego: 11 familias de casco (con opciones
+    de silueta), 12 de peto, 5 de piernas; paletas identicas a las de antes.
+  - Los siete deephood se diferencian por el corte (peak/wide/tail/tatty/crownpeak/feather/
+    lens) porque el test de siluetas cazo a LichRegalia y HawkeyeGarb como el mismo set en
+    dos pinturas -- el test tenia razon y el arte cambio, no el test.
+  - Calibracion contra vanilla: 60 iconos Item_*.xnb: tonos 4-20 (mediana 9), familias 1-5
+    (mediana 2), saturacion mediana 60 %, 100 % bloques 2x2. Nuestros: mediana 7 tonos, 3
+    familias, 2x2 puro. El umbral viejo (10 tonos, mediana 4 familias, medido en Calamity a
+    1x) pedia mas que el propio juego.
+- Verificacion: suite 133/133, compila 0 errores. Seis asertos del test de equipo verificados
+  rompiendolos (ranura vanilla, sin atributo, base sin HidesArms, celda de torso vacia, pixel
+  a 1x, capa que no se mece). Set de desarrollador byte-identico tras el refactor.
+- Trampas nuevas de PowerShell: `Clear` es alias de Clear-Host y un alias gana a una funcion
+  (la cara de los cascos abiertos nunca se abria); claves de hashtable insensibles a
+  mayusculas (H clase / h highlight).
+- Pendientes/riesgos:
+  - NO VISTO EN EL JUEGO. Brazos compuestos, capas, pelo bajo diadema/sombrero.
+  - El resto del arte (minerales, items, jefes, Eternal, tajos) sigue a 1x.
+
 ## 2026-09-11 - Set de desarrollador (Dake's Sovereign) y el hallazgo de la escala de pixel
 
 - Objetivo: el dueno pidio un cosmetico de armadura propio, "que genere miedo y temor... el

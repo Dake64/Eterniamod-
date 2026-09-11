@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ARCHER (Concentration). Borrows the Chlorophyte look.
+    // HARDMODE -- ARCHER (Concentration).
     // Set bonus: Concentration charges 55% faster AND Perfect Shots hit 20% harder -- more
     // Perfect Shots, each one deadlier. The sniper's set.
     [AutoloadEquip(EquipType.Head)]
@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class HawkeyeGarbChest : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HawkeyeGarbChest";
@@ -52,7 +53,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 15, rare: ItemRarityID.Lime, valueSilver: 300);
-            Item.bodySlot = ArmorIDs.Body.ChlorophytePlateMail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -66,6 +67,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class HawkeyeGarbLeggings : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HawkeyeGarbLeggings";
@@ -73,7 +75,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);
-            Item.legSlot = ArmorIDs.Legs.ChlorophyteGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

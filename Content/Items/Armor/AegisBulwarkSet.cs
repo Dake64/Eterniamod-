@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ESCUDERO (the defensive aura). Borrows the Turtle look.
+    // HARDMODE -- ESCUDERO (the defensive aura).
     // Set bonus: the aura -- which IS the Escudero's weapon -- hits 35% harder and reaches 20%
     // wider. And because the aura already scales with Defense, this set's huge defense feeds
     // straight back into its own damage.
@@ -47,6 +47,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class AegisBulwarkChest : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AegisBulwarkChest";
@@ -54,7 +55,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 24, rare: ItemRarityID.Lime, valueSilver: 300);
-            Item.bodySlot = ArmorIDs.Body.TurtleScaleMail;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -71,6 +72,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class AegisBulwarkGreaves : WarriorArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/AegisBulwarkGreaves";
@@ -78,7 +80,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 18, rare: ItemRarityID.Lime, valueSilver: 240);
-            Item.legSlot = ArmorIDs.Legs.TurtleLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

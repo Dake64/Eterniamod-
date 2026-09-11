@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- CURSED MAGE (Corruption). Borrows the Spectre look.
+    // HARDMODE -- CURSED MAGE (Corruption).
     // Set bonus: +55 base Corruption. Corruption is both this class's power AND its poison, so
     // the armour is not "safer" -- it shoves you further onto the ladder you already climb.
     [AutoloadEquip(EquipType.Head)]
@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class BlightweaveRobe : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/BlightweaveRobe";
@@ -52,7 +53,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 320);
-            Item.bodySlot = ArmorIDs.Body.SpectreRobe;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player)
@@ -69,6 +70,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class BlightweaveLeggings : MageArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/BlightweaveLeggings";
@@ -76,7 +78,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 9, rare: ItemRarityID.Yellow, valueSilver: 260);
-            Item.legSlot = ArmorIDs.Legs.SpectrePants;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

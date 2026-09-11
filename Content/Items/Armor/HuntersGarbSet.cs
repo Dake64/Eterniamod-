@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // PRE-HARDMODE RANGER SET. Borrows the Necro look.
+    // PRE-HARDMODE RANGER SET.
     // Set bonus: Concentration charges 30% faster. Every Ranger learns Concentration before the
     // Wall of Flesh, so this pays off long before you become an Archer.
     [AutoloadEquip(EquipType.Head)]
@@ -42,6 +42,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class HuntersGarbChest : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HuntersGarbChest";
@@ -49,7 +50,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 7, rare: ItemRarityID.Orange, valueSilver: 80);
-            Item.bodySlot = ArmorIDs.Body.NecroBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -63,6 +64,7 @@ namespace Eternia.Content.Items.Armor
                 .Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class HuntersGarbLeggings : RangerArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/HuntersGarbLeggings";
@@ -70,7 +72,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 5, rare: ItemRarityID.Orange, valueSilver: 60);
-            Item.legSlot = ArmorIDs.Legs.NecroGreaves;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)

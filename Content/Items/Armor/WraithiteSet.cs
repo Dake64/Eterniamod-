@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE TIER 1 SOUL-METAL SET. Borrows the Palladium look. Class-agnostic: the bonus
+    // HARDMODE TIER 1 SOUL-METAL SET. Class-agnostic: the bonus
     // empowers whatever class your Soul is. First Eternia armour of Hardmode.
     [AutoloadEquip(EquipType.Head)]
     public class WraithiteHelm : SoulMetalArmor
@@ -45,6 +45,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<WraithiteBar>(12).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Body)]
     public class WraithiteChest : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WraithiteChest";
@@ -52,7 +53,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 14, rare: ItemRarityID.LightRed, valueSilver: 200);
-            Item.bodySlot = ArmorIDs.Body.PalladiumBreastplate;
+            Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
@@ -62,6 +63,7 @@ namespace Eternia.Content.Items.Armor
             CreateRecipe().AddIngredient<WraithiteBar>(20).AddTile(TileID.MythrilAnvil).Register();
     }
 
+    [AutoloadEquip(EquipType.Legs)]
     public class WraithiteGreaves : SoulMetalArmor
     {
         public override string Texture => "ETERNIA/Content/Items/Armor/WraithiteGreaves";
@@ -69,7 +71,7 @@ namespace Eternia.Content.Items.Armor
         public override void SetDefaults()
         {
             SetArmorDefaults(defense: 11, rare: ItemRarityID.LightRed, valueSilver: 150);
-            Item.legSlot = ArmorIDs.Legs.PalladiumLeggings;
+            Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)
