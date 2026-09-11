@@ -73,6 +73,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 - **Sprite (≈30px):** hoja recta gris de hierro, guardia simple, empuñadura de cuero.
   - Paleta: `#9AA0A8` hoja · `#C7CCD2` filo/highlight · `#4A4E55` sombra · `#6B4A2E` mango.
 - **Balance:** el más débil, sin ventaja/desventaja. Es el suelo.
+- **Tajo:** velocidad 7 (el resto de katanas van a 15): un tajo de práctica que flota, no una bala.
 
 ### Serrated Iron Blade  ·  daño 11  ·  `Straight` + on-hit ✅
 - **Concepto:** sierra de carnicero. La herida no cierra.
@@ -83,6 +84,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 - **Sprite (≈32px):** hoja con **dientes de sierra** en un borde, hierro oscuro.
   - Paleta: `#7E5B3A` hoja oxidada · `#B08050` dientes · `#3A2A1A` sombra · `#D24A3A` filo con sangre.
 - **Balance:** DPS de sangrado alto sostenido, corto alcance. **+** uptime de bleed **−** poco por golpe.
+- **Tajo:** velocidad 8, y la ráfaga de tres sale a 8 / 6 / 4: corta y legible, no se va de pantalla.
 
 ### Silverlight Rapier  ·  daño 16  ·  `Pierce` ✅
 - **Concepto:** estoque veloz y luminoso.
@@ -93,6 +95,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 - **Sprite (≈30px, fino):** hoja **larga y estrecha**, guardia en copa plateada, punta afilada.
   - Paleta: `#DDE6F0` hoja plata · `#FFFFFF` brillo · `#8A93A6` sombra · `#B9C7DA` guardia.
 - **Balance:** perfora filas, daño bajo por golpe. **+** anti-línea **−** frágil per-hit.
+- **Tajo:** velocidad 7 × 1,7 del estilo `Lance` ≈ 12 (antes 15 × 1,7 ≈ 25): sigue siendo la más rápida de las tres.
 
 ### Hunter's Warblade  ·  daño 20  ·  `Straight` + on-hit ✅
 - **Concepto:** hoja de cazador que remata presa herida.

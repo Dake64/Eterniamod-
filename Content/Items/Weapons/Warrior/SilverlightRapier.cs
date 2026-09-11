@@ -20,6 +20,10 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public SlashStyle Style => SlashStyle.Lance;
 
+        // Lance multiplies this by 1.7 at spawn (CrimsonSlash.ConfigureForStyle), so the needle
+        // still runs at ~12 px/tick: the quickest of the three starters, no longer the 25 it was.
+        public float SlashSpeed => 7f;
+
         public override void SetDefaults()
         {
             Item.width = 40;

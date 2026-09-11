@@ -74,6 +74,29 @@ if ($iface -notmatch "Color SlashColor" -or $iface -notmatch "float SlashScale")
     throw "IBleedWeapon should expose SlashColor/SlashScale for per-sword slashes."
 }
 
+# --- Slash speed: one default on the interface, applied through it, overridable ---
+# The owner played the three starter blades and asked for their slashes to be MUCH slower.
+# A per-sword SlashSpeed (default 15) feeds item.shootSpeed; the three declare 8 or less
+# (roughly half; the Rapier's Lance style still multiplies its own by 1.7 at spawn).
+if ($iface -notmatch "float SlashSpeed => 15f;") {
+    throw "IBleedWeapon should declare the default slash speed (SlashSpeed => 15f)."
+}
+if ($globalItem -notmatch "item\.shootSpeed = bleed\.SlashSpeed;" -or
+    $globalItem -match "item\.shootSpeed = \d") {
+    throw "EterniaGlobalItem must take the slash speed from the sword (bleed.SlashSpeed), not a literal."
+}
+$warriorDir = Join-Path $repoRoot "Content\Items\Weapons\Warrior"
+foreach ($starter in @("TrainingBlade", "SerratedIronBlade", "SilverlightRapier")) {
+    $src = Get-Content -Raw (Join-Path $warriorDir "$starter.cs")
+    if ($src -notmatch "public float SlashSpeed => (\d+(?:\.\d+)?)f;") {
+        throw "$starter should override SlashSpeed: the owner asked for a much slower slash on the starter blades."
+    }
+    $speed = [double]$Matches[1]
+    if ($speed -gt 8) {
+        throw "$starter SlashSpeed is $speed; the starter blades were tuned to 8 or less (about half the 15 default)."
+    }
+}
+
 # Every signature sword actually overrides the slash colour (unique look).
 $warriorDir = Join-Path $repoRoot "Content\Items\Weapons\Warrior"
 $swords = Get-ChildItem $warriorDir -Filter *.cs

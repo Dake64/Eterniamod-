@@ -131,14 +131,15 @@ namespace Eternia.Content.Globals
 
         public override void SetDefaults(Item item)
         {
-            if (item.ModItem is IBleedWeapon)
+            if (item.ModItem is IBleedWeapon bleed)
             {
                 item.shoot = ModContent.ProjectileType<CrimsonSlash>();
 
                 // Playtest against the Twins: at 11 the slash was too slow to lead a boss that
                 // circles at range, so the Swordsman's only ranged option kept missing exactly
-                // when it was the only thing that could reach.
-                item.shootSpeed = 15f;
+                // when it was the only thing that could reach. That 15 is the interface default;
+                // a sword can declare its own (the starter blades are much slower).
+                item.shootSpeed = bleed.SlashSpeed;
             }
         }
 

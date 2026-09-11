@@ -51,5 +51,11 @@ namespace Eternia.Content.Items
         float SlashScale => 1f;
 
         SlashStyle Style => SlashStyle.Clean;
+
+        // How fast the slash leaves the blade (Item.shootSpeed, pixels per tick, before the
+        // style's own multiplier in CrimsonSlash.ConfigureForStyle). 15 is the sword default,
+        // tuned for leading a boss that circles at range. The three starter blades override it
+        // much lower: the owner played them and their slashes were flying like bullets.
+        float SlashSpeed => 15f;
     }
 }

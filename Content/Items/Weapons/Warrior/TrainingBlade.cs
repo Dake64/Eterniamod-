@@ -18,6 +18,9 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public SlashStyle Style => SlashStyle.Clean;
 
+        // A practice slash drifts; the sword default (15) flew like a bullet in the owner's hands.
+        public float SlashSpeed => 7f;
+
         public override void SetDefaults()
         {
             Item.width = 40;

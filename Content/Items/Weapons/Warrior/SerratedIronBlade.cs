@@ -20,6 +20,10 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public SlashStyle Style => SlashStyle.Ripping;
 
+        // The burst is three slashes strung out along the line (EterniaGlobalItem.Shoot); at 8
+        // the saw's ragged spray stays short and readable instead of racing off screen.
+        public float SlashSpeed => 8f;
+
         public override void SetDefaults()
         {
             Item.width = 40;

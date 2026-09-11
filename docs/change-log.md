@@ -15,6 +15,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Playtest: los tajos de las tres katanas iniciales, mucho mas lentos
+
+- Objetivo: peticion del dueno: "a la Training Blade, la Serrated Iron Blade y la Silverlight
+  Rapier bajales considerablemente la velocidad de los misiles".
+- Antes: EterniaGlobalItem.SetDefaults ponia `item.shootSpeed = 15f` a TODA IBleedWeapon (subido
+  de 11 en un playtest contra los Gemelos). La Rapier ademas lleva `Lance`, que multiplica x1,7 al
+  nacer (CrimsonSlash.ConfigureForStyle): 25,5 px/tick, lo mas rapido del early game.
+- Cambios:
+  - IBleedWeapon: nueva propiedad `float SlashSpeed => 15f` (por defecto lo mismo que habia).
+  - EterniaGlobalItem.SetDefaults: `item.shootSpeed = bleed.SlashSpeed` en vez del literal;
+    ModifyShootStats ya usaba item.shootSpeed, asi que fluye solo.
+  - TrainingBlade 7, SerratedIronBlade 8 (la rafaga de tres sale a 8 / 6,1 / 4,2),
+    SilverlightRapier 7 (x1,7 de Lance = 11,9). Aprox. la mitad de lo que iban.
+  - Las otras 17 espadas no cambian (siguen en el 15 por defecto).
+- Efecto colateral aceptado: timeLeft no cambia, asi que el alcance baja con la velocidad
+  (Training 30 ticks: ~14 tiles; Serrated 24: ~12 / 9 / 6; Rapier 26: ~19). Para espadas
+  pre-jefe es un alcance razonable; si el dueno lo quiere mas largo, sube timeLeft por estilo.
+- Tests: SwordBeamSourceSmokeTest exige el default 15 en la interfaz, que EterniaGlobalItem lea
+  bleed.SlashSpeed (y no un literal) y que las tres iniciales declaren <= 8. Roto a proposito de
+  las tres formas (9f, sin override, literal 15f): las tres fallan con el mensaje esperado.
+- Docs: docs/swordsman-weapons.md, linea "Tajo" en las tres fichas.
+- Verificacion: compila 0 errores; suite 134/134.
+
 ## 2026-09-11 - Playtest: -2 de dano a Training Blade y Serrated Iron Blade
 
 - Objetivo: peticion del dueno tras jugar: las dos primeras katanas pegaban de mas.
