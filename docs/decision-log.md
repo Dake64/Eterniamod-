@@ -916,3 +916,46 @@ M-DD - Decision
   - `tools/gen_slashes.ps1`
   - `tests/SwordSlashSpriteSourceSmokeTest.ps1`
   - `docs/swordsman-weapons.md`
+
+## 2026-09-11 - La escala de pixel de Terraria es 2x2; el arte nuevo se dibuja asi
+
+- Estado: Aceptada (para el arte nuevo). Propuesta (re-renderizar el anterior).
+- Contexto:
+  - Sesiones anteriores concluyeron que la copia local de Calamity estaba "codificada a
+    bloques 2x2" y dibujaron todo el arte del mod a 1x (un pixel de arte = un pixel de
+    textura).
+  - Decodificando los XNB del juego (tools/xnbdump, LZX de FNA): TODAS las texturas vanilla
+    medidas son 100% bloques 2x2 uniformes -- cabeza/torso/brazos/piernas del jugador,
+    Armor_Head_1, Armor_Legs_1, Armor/Armor_1, Item_4, Item_757, Projectile_132, NPC_22,
+    Tiles_0. No era la copia: es el juego. Un pixel de arte son 2x2 de textura.
+  - En el personaje se ve: un casco a 1x sobre un cuerpo a 2x lee como un sombrero en alta
+    resolucion sobre un muneco de baja.
+- Decision:
+  - Todo sprite nuevo se autora a media resolucion y se escribe a 2x (bloques 2x2). Los
+    tests de sprites nuevos exigen pureza 2x2 (DeveloperVanitySetSourceSmokeTest lo hace).
+  - Los formatos de contenedor no cambian (40x1120, 360x224, 288x270...): lo que cambia es
+    la densidad dentro.
+  - Re-renderizar el arte anterior (armaduras, minerales, items, jefes, Eternal, tajos) es
+    una decision del dueno, no automatica: es grande y sus generadores no estan en el repo.
+- Consecuencias:
+  - Los generadores nuevos entran en tools/ con lo que necesitan para reproducir el arte;
+    los que lean assets del juego los decodifican a %TEMP% y nunca los copian al repo.
+  - Las mascaras de pose del jugador (siluetas) son formato, no arte: se usan como cobertura.
+- Archivos relacionados:
+  - `tools/gen_devset.ps1`, `tools/xnbdump/Program.cs`
+  - `tests/DeveloperVanitySetSourceSmokeTest.ps1`
+  - `docs/armor-design.md`
+
+## 2026-09-11 - Set de desarrollador: cae como los de vanilla, no se craftea
+
+- Estado: Aceptada.
+- Contexto: el dueno quiso un cosmetico unico suyo. Vanilla resuelve "unico de una persona"
+  con los developer sets: cualquier bolsa de jefe en Expert, 1/20, el set entero, sin receta.
+- Decision: DeveloperSetDropGlobalItem anade el set a toda Treasure Bag (ItemID.Sets.BossBag)
+  a 1/20 con las tres piezas encadenadas por OnSuccess. Sin receta. Rareza Expert. Vanity:
+  cero defensa, efectos solo visuales (estela, llama oscura, luz).
+- Consecuencias: para probarlo sin farmear, el dueno lo saca con su herramienta de items;
+  otros jugadores lo encuentran como cualquier set de dev.
+- Archivos relacionados:
+  - `Content/Items/Armor/Developer/DakesSovereignSet.cs`
+  - `Content/Globals/DeveloperSetDropGlobalItem.cs`

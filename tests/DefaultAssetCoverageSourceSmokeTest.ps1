@@ -52,8 +52,11 @@ Get-ChildItem -Path $contentRoot -Recurse -File -Filter *.cs |
                 continue
             }
 
+            # tModLoader's default texture is <namespace path>/<ClassName>.png, and in this
+            # repo namespaces mirror folders: the PNG sits beside the .cs, named after the
+            # CLASS, not the file. A file holding three classes needs three PNGs.
             $expectedPng =
-                [System.IO.Path]::ChangeExtension($_.FullName, ".png")
+                Join-Path $_.DirectoryName ($className + ".png")
 
             if (-not (Test-Path $expectedPng)) {
                 $relative =

@@ -1900,6 +1900,33 @@ Mods: {
 				Tooltip: +6% melee speed and movement speed
 			}
 
+			DakesSovereignCrown: {
+				DisplayName: Dake's Sovereign Crown
+				Tooltip:
+					'''
+					Great for impersonating devs!
+					"Every Soul in Eternia answers to its keeper."
+					'''
+			}
+
+			DakesSovereignMantle: {
+				DisplayName: Dake's Sovereign Mantle
+				Tooltip:
+					'''
+					Great for impersonating devs!
+					"The cape is not cloth. It is what is left of those who knelt too late."
+					'''
+			}
+
+			DakesSovereignGreaves: {
+				DisplayName: Dake's Sovereign Greaves
+				Tooltip:
+					'''
+					Great for impersonating devs!
+					"It has never needed to run."
+					'''
+			}
+
 			EmberweaveHood: {
 				DisplayName: Emberweave Hood
 				Tooltip: +6% magic critical strike chance and +40 maximum mana

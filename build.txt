@@ -1,3 +1,4 @@
 displayName = Eternia
 author = DAKE
 version = 0.1
+buildIgnore = tools\*

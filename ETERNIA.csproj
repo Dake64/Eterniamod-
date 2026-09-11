@@ -8,6 +8,12 @@
 		
 	</PropertyGroup>
 
+	<!-- tools/ holds standalone helper projects (the xnb decoder the sprite generators use).
+	     They are not part of the mod: keep their sources out of this compilation. -->
+	<ItemGroup>
+		<Compile Remove="tools/**" />
+	</ItemGroup>
+
 	<!-- References -->
 
 </Project>

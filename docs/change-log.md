@@ -15,6 +15,56 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Set de desarrollador (Dake's Sovereign) y el hallazgo de la escala de pixel
+
+- Objetivo: el dueno pidio un cosmetico de armadura propio, "que genere miedo y temor... el
+  senor de todo... imponente". Un set de desarrollador, como los de vanilla.
+- Archivos principales:
+  - Content/Items/Armor/Developer/DakesSovereignSet.cs (Crown / Mantle / Greaves, vanity)
+  - Content/Items/Armor/Developer/*.png (3 iconos, _Head, _Head_Glow, _Body 360x224, _Back, _Legs)
+  - Content/Globals/DeveloperSetDropGlobalItem.cs (cae de cualquier Treasure Bag, 1/20, set entero)
+  - tools/gen_devset.ps1 (generador) y tools/xnbdump/ (decodificador XNB sobre el LZX de FNA)
+  - ETERNIA.csproj (Compile Remove tools/**), build.txt (buildIgnore tools\*)
+  - en-US.hjson (nombres y tooltips de las tres piezas)
+  - tests/DeveloperVanitySetSourceSmokeTest.ps1 (nuevo), tests/DefaultAssetCoverageSourceSmokeTest.ps1
+- EL HALLAZGO, ANTES DEL SET: la escala de pixel de Terraria es 2x2. Decodifique los XNB del
+  propio juego (Player_0_0/3/7/9/10, Armor_Head_1, Armor_Legs_1, Armor/Armor_1, Item_4,
+  Item_757, Projectile_132, NPC_22 y hasta Tiles_0): el 100% de los bloques 2x2 rellenos son
+  uniformes en TODOS. Un pixel de arte de Terraria son 2x2 pixeles de textura. La "copia de
+  Calamity codificada a 2x2" de sesiones anteriores no estaba codificada: asi es el juego.
+  Consecuencia: todo el arte que genere antes (armaduras, minerales, 303 items, jefes, el
+  Eternal, los tajos) esta a 1x, el doble de densidad que cualquier sprite vanilla. En el
+  personaje se nota: un casco a 1x sobre un cuerpo a 2x (comparativa renderizada). NO lo
+  re-hice: es decision del dueno, y es grande.
+- El set:
+  - Corona-yelmo cerrado (DrawHead=false: no se ve nada del portador), cinco puas con punta
+    de hueso, dos cuernos hacia atras, una rendija de brasa por ojos y una gema en la frente;
+    las brasas van en _Head_Glow y se anaden como DrawData fullbright en ModifyEquipTextureDraw.
+  - Manto: coraza de hierro violeta-negro con gema de alma, hombrera con puas, guanteletes de
+    sangre vieja con garras de hueso (celdas de brazo re-pintadas sobre las mascaras del
+    juego), capa rasgada como equip Back (IncludedCapeBack) que se mece al andar.
+  - Grebas con rodilleras de sangre, botas oscuras y garras en la punta.
+  - Efectos con el set: estela de sombra (armorEffectDrawShadow), llama oscura subiendo
+    (Shadowflame), luz roja tenue.
+  - Drop como vanilla: cualquier bolsa de jefe, 1/20, las tres piezas de golpe (OnSuccess).
+    No se craftea. Rareza Expert.
+- Las poses son del juego: las mascaras de cobertura (siluetas) salen de las hojas del propio
+  jugador y del set de cobre, decodificadas a %TEMP% desde la instalacion de Terraria; los
+  XNB de Re-Logic NO entran al repo. Lo pintado y lo que sobresale (corona, puas, garras,
+  capa) es nuestro.
+- Verificacion:
+  - Suite 133/133, compila 0 errores. Test nuevo: AutoloadEquip por pieza, vanity sin defensa,
+    DrawHead/HidesArms/HidesTopSkin/HidesBottomSkin/IncludedCapeBack, glow subconjunto del
+    casco, 5 hojas del tamano exacto, 20 fotogramas/celdas dibujadas, la marcha varia,
+    PUREZA 2x2 en cada hoja, drop 1/20 encadenado, nombres en el hjson, generador presente.
+    Seis asertos verificados rompiendolos.
+  - DefaultAssetCoverage suponia "un PNG por archivo .cs"; tML usa <carpeta>/<Clase>.png.
+    Corregido: ahora pide un PNG por CLASE, que es lo que el juego pide.
+- Pendientes/riesgos:
+  - Sin probar en el juego en movimiento (brazos compuestos, capa detras, glow).
+  - Decidir si se re-renderiza el arte anterior a 2x2. Los generadores viejos viven fuera del
+    repo (scratchpad de sesion); habria que rehacerlos como tools/.
+
 ## 2026-09-11 - Deshecha la animacion de subir de nivel (vuelve el banner simple)
 
 - Objetivo: el dueno pidio volver a como estaba antes de "haz algo que sea vistoso".
