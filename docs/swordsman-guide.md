@@ -135,50 +135,66 @@ multi-parte (Moon Lord) una pulsación los pone a sangrar todos a la vez.
 
 > ⚠️ **Antes del Muro NO eres Espadachín todavía** — eres un Guerrero base. No tienes Rastro
 > Carmesí ni la Q; tu sangrado es solo un daño-por-tiempo. Por eso los accesorios de Rastro
-> (Bloodletter Band, etc.) **no hacen nada aquí** — usa accesorios melee normales de Terraria.
+> (Bloodletter Band, Hemophage Sigil…) **no hacen nada aquí** — usa accesorios melee normales.
 > Tu único objetivo pre-HM: **subir afinidad de Sangrado** en el árbol para salir Espadachín.
 
-| Jefe | Arma de sangrado | Armadura | Accesorios (vanilla) |
-|---|---|---|---|
-| **King Slime** | Serrated Iron Blade (13) | Soulstone (mineral del mod) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
-| **Eye of Cthulhu** | Serrated Iron Blade → dropea **Dread Reaver (22)** al matarlo | Soulstone / Animite | + Band of Regeneration |
-| **Eater / Brain** | Corruptor's Ripper (22, barras del mal) | Animite | + Feral Claws (velocidad melee) |
-| **Queen Bee** | **Thornrender (24)** (lo dropea, o crafteas con cera+aguijón) | Animite / Revenite | + Shark Tooth Necklace (penetración) |
-| **Skeletron** | Thornrender / **Bonewarden Sabre (24)** (drop raro de esqueletos de mazmorra) | Revenite | + Obsidian Shield |
-| **Deerclops** | Bonewarden Sabre (24) | Revenite | + Fledgling Wings si las tienes |
-| **Prototype-01** (jefe del mod) | Revenite Cleaver (25) o **Molten Gutripper (27)** | **Revenite** (tope pre-HM del mod) | Feral Claws, Cross Necklace, botas + globo |
-| **Wall of Flesh** | Molten Gutripper (27) — lo mejor pre-HM | Revenite o Molten vanilla | Wings, Feral Claws, Lifeforce/Rage potions |
+**Minerales del mod pre-HM** (aparecen desde el inicio, por profundidad): **Soulstone** (T1,
+superficie/subsuelo) → **Animite** (T2) → **Revenite** (T3, cavernas profundas). Cada uno tiene
+set de armadura y barra propios.
 
-> 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes de recompensa la
-> **Bloodletter Blade (42)** — tu arma insignia. Aquí empieza el Rastro Carmesí y la Q.
+| Jefe | Espada de sangrado (cómo se consigue) | Armadura | Accesorios (vanilla) |
+|---|---|---|---|
+| **King Slime** | Serrated Iron Blade (13) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
+| **Eye of Cthulhu** | Silverlight Rapier (16, plata/tungsteno) → EoC dropea **Dread Reaver (22)** al 50 % | Soulstone / Animite | + Band of Regeneration |
+| **Eater / Brain** | **Corruptor's Ripper (22)** — 10 barras demonita/crimtane + 5 escamas/tejido; o Hunter's Warblade (20, oro/platino) | Animite (10/16 barras) | + Feral Claws (velocidad melee) |
+| **Queen Bee** | **Thornrender (24)** — lo dropea al 33 %, o 12 cera + 8 aguijón + 6 esporas | Animite / Revenite | + Shark Tooth Necklace |
+| **Skeletron** | Thornrender / **Bonewarden Sabre (24)** — cofres de la mazmorra, o 1/60 de Angry Bones, Dark Caster y Cursed Skull | Revenite (12/20 barras) | + Obsidian Shield |
+| **Deerclops** | Bonewarden Sabre (24) | Revenite | + Fledgling Wings si las tienes |
+| **Prototype-01** (jefe del mod) | **Revenite Cleaver (25)** (14 barras Revenite) o **Molten Gutripper (27)** (12 hellstone + 5 madera) | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no de sangrado) | Feral Claws, Cross Necklace, botas + globo |
+| **Wall of Flesh** | **Soulforged Sabre (46)** — lo dropea Prototype-01; es melee y **no sangra**, pero es con diferencia la mayor DPS pre-HM (46/18). Alternativa que sangra: Molten Gutripper (27) | Revenite o Molten vanilla | Wings, Feral Claws, pociones de Rage/Lifeforce |
+
+**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal, o lo
+crafteas con 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit en un yunque (piezas que
+sueltan las máquinas antiguas). Es el cierre de pre-hardmode: ve con el kit del Muro.
+
+> 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (42)** — tu
+> arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
+> siempre vale más que una que pega un poco más y no sangra (el Sabre): el Rastro se paga con
+> heridas abiertas.
 
 ---
 
 ## 14. Progresión por jefe — HARDMODE
 
-> Ahora SÍ eres Espadachín: tienes barra, Q, y los accesorios de Rastro por fin funcionan.
-> Recuerda los desbloqueos de tu mecánica: **Hemorragia al matar Plantera**, **Aniquilación al
-> matar Moon Lord**.
+> Ahora SÍ eres Espadachín: tienes barra, Q, y los accesorios de Rastro funcionan. Los
+> desbloqueos de tu mecánica: **Hemorragia al matar Plantera**, **Aniquilación al matar Moon Lord**.
 
-| Jefe | Arma de sangrado | Armadura | Accesorios clave |
+**Minerales del mod HM** (se siembran al entrar en Hardmode): **Wraithite** (cavernas) →
+**Aetherium** (cavernas profundas) → **Nullsteel** (cerca del inframundo). Los tres tienen set y
+barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
+
+| Jefe | Espada de sangrado | Armadura | Accesorios clave |
 |---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (Mithril/Oricalco) | Transición a **Hemocarnage** en cuanto tengas Adamantita/Titanio | **Hemophage Sigil** (×1.60 Rastro), Warrior Emblem, botas, wings |
-| **Prototype-02** (jefe del mod) | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio) | Hemocarnage (+60% Rastro) | Hemophage Sigil, Feral/Power Glove |
-| **Los Gemelos** | Sanguine Cleaver (56) — usa el **tajo a distancia** (vuelan) | Hemocarnage | Hemophage Sigil, Mechanical Glove, wings |
+| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1.60 al Rastro. Wings, botas |
+| **Los Gemelos** | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia**, vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
 | **The Destroyer** | Sanguine Cleaver (56) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
-| **Skeletron Prime** | **Hallowed Bloodletter (62)** (Hallowed + almas mecánicas) | Hemocarnage | + su alma da acceso al **Crimson Chalice** (×1.35) |
-| **Plantera** 🔓 | Hallowed Bloodletter (62) / **Nullsteel Reaver (62)** / Chlorophyte Hemoblade (64) | Hemocarnage | Hemophage Sigil + **Crimson Chalice** (×2.16 combinados) |
-| **Golem** | Chlorophyte Hemoblade (64) → dropea Beetle Husk para la siguiente | Hemocarnage | Fire Gauntlet, Celestial Stone |
-| **Duke Fishron** | **Titan's Gutcleaver (84)** (Beetle Husk + Chlorophyte) | Hemocarnage | Wings imprescindibles, Celestial Shell |
+| **Skeletron Prime** | Sanguine Cleaver (56) → con sus almas, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight) | Hemocarnage | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1.35 |
+| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Hemocarnage | Sigil + Chalice (×2.16 juntos) |
+| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Hemocarnage | Sigil + Chalice |
+| **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Hemocarnage | Fire Gauntlet, Celestial Stone |
+| **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Hemocarnage | Wings imprescindibles, Celestial Shell |
 | **Empress of Light** | Titan's Gutcleaver (84) | Hemocarnage | Ankh Shield, Master Ninja Gear |
-| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + Hallowed + Chlorophyte; también dropea de Mothron) | Hemocarnage | full kit |
-| **Moon Lord** 🔓 | mejor disponible → tras los Pilares, **Exsanguinator (112)** (barras lunares) | Hemocarnage | **Eternal Bulwark** (×1.30 Rastro + 12% melee) |
-| **The Eternal** (jefe final del mod) | Exsanguinator (112) full equipado | Hemocarnage | todo lo anterior + pociones |
+| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron lo dropea al 25 %) | Hemocarnage | kit completo |
+| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Hemocarnage | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1.30 Rastro + 12 % melee |
+
+**Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
+3 Almas de Poder + 3 de Vista + 3 de Miedo. Es decir, después de los tres mecánicos. Dropea el
+**Soulforged Greatsaber (92, melee, no sangra)**: la mayor DPS cruda hasta el Exsanguinator, pero
+sin Rastro. Buena para Golem/Duke si te falta el Titan's; mala idea si dependes de la Q.
 
 > 🩸 **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** desde Plantera, una sola Q
 > hace sangrar TODAS las partes a la vez y cada una te paga ingreso pasivo. Es el mejor
 > escenario de tu mecánica.
 
-> **Nota de armadura:** no hay un set de Guerrero pre-HM orientado a sangrado (el que existe,
-> Steelbound, potencia Combo). Hasta Hemocarnage, usa mineral genérico o armadura vanilla —
-> lo que importa pre-HM es subir afinidad, no el set.
+> **Nota de armadura:** no hay set de Guerrero pre-HM orientado a sangrado (Steelbound potencia
+> Combo). Hasta Hemocarnage, mineral del mod o vanilla — lo que importa pre-HM es la afinidad.
