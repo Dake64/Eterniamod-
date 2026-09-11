@@ -15,6 +15,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - El Eternal a 2x2 mirando a la izquierda, y el arma en la espalda
+
+- Objetivo: el dueno pidio seguir con el Eternal a la escala real y que el mod traiga de serie
+  "lo que tienes en la mano te sale en la espalda".
+- Archivos principales:
+  - tools/gen_eternal.ps1 (nuevo), Content/NPCs/EternalNPC.png (40x1400, 25 fotogramas a 2x),
+    Content/NPCs/EternalNPC_Head.png (28x28)
+  - Content/NPCs/EternalNPC.cs (ExtraFramesCount 9 y AttackFrameCount 4 literales; hooks del
+    lanzamiento: TownNPCAttackProj/Speed/Strength/Cooldown)
+  - Content/Players/HeldItemOnBackLayer.cs (nuevo PlayerDrawLayer)
+  - tests/EternalNPCSpriteSourceSmokeTest.ps1 (ampliado), tests/HeldItemOnBackSourceSmokeTest.ps1 (nuevo)
+- El Eternal:
+  - Estaba a 1x (el doble de densidad que cualquier NPC vanilla), MIRABA A LA DERECHA (las
+    hojas de NPC vanilla miran a la izquierda: el brazo del Guia al lanzar llega a x=0) y los
+    24 fotogramas no-idle eran todos de andar, asi que sentarse o atacar mostraba un paso.
+  - Ahora: 20x28 de arte por fotograma escrito a 2x, mirando a la izquierda con el farol
+    delante; roles del formato 1.4 de 25 fotogramas: 0 de pie, 1 cayendo, 2-15 andando (el
+    farol se mece con retraso, el bajo se balancea, un pie asoma), 16 sentado (el regazo
+    hacia delante; el juego lo coloca en el asiento), 17-20 hablando, 21-24 el lanzamiento.
+  - AttackType 0 estaba puesto sin proyectil: los fotogramas de lanzar no lanzaban nada.
+    Ahora lanza un SapphireBolt (la luz palida que lleva), con dano 18 y enfriamiento 30+30.
+- El arma en la espalda:
+  - PlayerDrawLayer despues de los accesorios de espalda (sobre una capa, detras del cuerpo):
+    el item seleccionado va envainado en diagonal, empunadura sobre el hombro lejano y hoja
+    hacia la cadera cercana; desaparece de la espalda en cuanto se usa (el juego lo dibuja en
+    la mano). Sigue la direccion, la gravedad invertida y el balanceo del torso al andar.
+  - Solo armas y herramientas con animacion de uso; nunca lo que se sostiene siempre
+    (antorchas, holdStyle), consumibles, bloques, ni yoyos (noUseGraphic). Sprites grandes se
+    limitan a 56 px. Sin ModConfig, por la regla de siempre: va de serie.
+- Verificacion: suite 134/134, compila 0 errores. Cinco asertos verificados rompiendolos
+  (sheet volteado, sentado = de pie, ExtraFramesCount heredado, capa dibujada durante el uso,
+  antorchas en la espalda).
+- Trampa nueva de PowerShell: `@(@(a,b,c))` se aplana a `a,b,c`; hace falta `,@(...)` (la
+  tunica del Eternal salio como una columna en x=0 hasta verlo).
+- Pendientes/riesgos:
+  - NO VISTO EN EL JUEGO: la posicion exacta del arma en la espalda (offset -6 px, giro de 90
+    grados) es un calculo, no una captura. Es lo primero a mirar.
+  - El resto del arte a 1x: minerales, items, jefes, tajos.
+
 ## 2026-09-11 - Las 25 armaduras sobre el jugador, a la escala real del juego
 
 - Objetivo: el dueno dijo "ve con eso": rehacer las armaduras a 2x2 y darles cuerpo y

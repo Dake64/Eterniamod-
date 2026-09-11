@@ -36,22 +36,19 @@ namespace Eternia.Content.NPCs
 
         public override void SetStaticDefaults()
         {
-            // EXPLICIT, not copied from the Guide.
+            // EXPLICIT, not copied from the Guide -- all three numbers.
             //
-            // This used to be Main.npcFrameCount[NPCID.Guide], and that is what made him come
-            // apart while walking: the sheet is 25 frames of 40x56, but the game slices it by
-            // whatever number this holds. If the Guide is not 25, every frame is cut at the
-            // wrong height and you see the bottom of one drawing above the top of the next.
+            // The frame count used to be Main.npcFrameCount[NPCID.Guide], and that is what made
+            // him come apart while walking: the sheet is 25 frames of 40x56, but the game slices
+            // it by whatever number this holds. Nothing throws when the two disagree.
             //
-            // Nothing throws when that happens, which is why it reached the game. Every town
-            // NPC in Calamity declares its own count for the same reason (9, 23, 25, 27...);
-            // none of them inherits one. AnimationType below still drives the walk cycle.
+            // The other two say which frames are which, and the sheet (tools/gen_eternal.ps1)
+            // is drawn to match: 0 standing, 1 falling, 2-15 walking, then the 9 extra frames --
+            // 16 sitting, 17-20 talking, 21-24 the throw (the 4 attack frames). Inherit the
+            // Guide's counts (he has 26 frames) and sitting picks a walking frame.
             Main.npcFrameCount[NPC.type] = 25;
-
-            NPCID.Sets.ExtraFramesCount[NPC.type] =
-                NPCID.Sets.ExtraFramesCount[NPCID.Guide];
-            NPCID.Sets.AttackFrameCount[NPC.type] =
-                NPCID.Sets.AttackFrameCount[NPCID.Guide];
+            NPCID.Sets.ExtraFramesCount[NPC.type] = 9;
+            NPCID.Sets.AttackFrameCount[NPC.type] = 4;
             NPCID.Sets.DangerDetectRange[NPC.type] = 500;
             NPCID.Sets.AttackType[NPC.type] = 0;
             NPCID.Sets.AttackTime[NPC.type] = 90;
@@ -78,6 +75,32 @@ namespace Eternia.Content.NPCs
 
         // Allow the Eternal to move into any vacant house so it stays available.
         public override bool CanTownNPCSpawn(int numTownNPCs) => true;
+
+        // AttackType 0 (throwing) was set without saying what he throws, so the throw frames
+        // played and nothing left his hand. He throws the light he carries: a pale bolt.
+        public override void TownNPCAttackStrength(ref int damage, ref float knockback)
+        {
+            damage = 18;
+            knockback = 3f;
+        }
+
+        public override void TownNPCAttackCooldown(ref int cooldown, ref int randExtraCooldown)
+        {
+            cooldown = 30;
+            randExtraCooldown = 30;
+        }
+
+        public override void TownNPCAttackProj(ref int projType, ref int attackDelay)
+        {
+            projType = ProjectileID.SapphireBolt;
+            attackDelay = 12;   // the light leaves on the throw frame, not the wind-up
+        }
+
+        public override void TownNPCAttackProjSpeed(ref float multiplier, ref float gravityCorrection, ref float randomOffset)
+        {
+            multiplier = 11f;
+            randomOffset = 1.5f;
+        }
 
         public override List<string> SetNPCNameList() =>
             new List<string> { "Eternal" };

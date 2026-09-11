@@ -45,6 +45,22 @@ if ($src -notmatch 'Main\.npcFrameCount\[NPC\.type\]\s*=\s*(\d+)\s*;') {
 
 $declaredFrames = [int]$Matches[1]
 
+# The other two frame numbers must be literals too, and add up: 25 = 16 (stand, fall, 14
+# walking) + 9 extra, of which the last 4 are the throw. Inherited from the Guide (26 frames)
+# they put sitting on a walking frame.
+if ($src -notmatch 'NPCID\.Sets\.ExtraFramesCount\[NPC\.type\]\s*=\s*(\d+)\s*;') { throw "EternalNPC does not declare a literal ExtraFramesCount." }
+$extraFrames = [int]$Matches[1]
+if ($src -notmatch 'NPCID\.Sets\.AttackFrameCount\[NPC\.type\]\s*=\s*(\d+)\s*;') { throw "EternalNPC does not declare a literal AttackFrameCount." }
+$attackFrames = [int]$Matches[1]
+if ($declaredFrames - $extraFrames -ne 16 -or $attackFrames -ne 4) {
+    throw "EternalNPC declares $declaredFrames frames with $extraFrames extra and $attackFrames attack; the sheet is drawn for 16 + 9 with a 4-frame throw."
+}
+
+# AttackType 0 (throwing) needs something to throw, or the throw frames play over nothing.
+if ($src -notmatch 'TownNPCAttackProj\(ref int projType' -or $src -notmatch 'projType = ProjectileID\.\w+') {
+    throw "EternalNPC has a throwing AttackType but no TownNPCAttackProj projectile."
+}
+
 # --- The sheet ---------------------------------------------------------------
 
 $sheetPath = Join-Path $npcDir "EternalNPC.png"
@@ -98,6 +114,28 @@ try {
     if ($signatures.Count -lt 6) {
         throw "EternalNPC.png has only $($signatures.Count) distinct frames out of 25; he does not animate."
     }
+
+    # The frame ROLES have to differ: standing, sitting, the wind-up and the release are four
+    # different drawings, or sitting on a chair shows him standing.
+    function FrameSig($f) { $sb = New-Object System.Text.StringBuilder; for ($y = 0; $y -lt 56; $y++) { for ($x = 0; $x -lt 40; $x++) { $c = $sheet.GetPixel($x, $f * 56 + $y); if ($c.A -lt 8) { [void]$sb.Append('.') } else { [void]$sb.Append([char](65 + (($c.R + $c.G * 3 + $c.B * 7) % 20))) } } }; return $sb.ToString() }
+    $roles = @{ standing = (FrameSig 0); falling = (FrameSig 1); sitting = (FrameSig 16); windup = (FrameSig 22); release = (FrameSig 24) }
+    $names = @($roles.Keys)
+    for ($i = 0; $i -lt $names.Count; $i++) { for ($j = $i + 1; $j -lt $names.Count; $j++) {
+        if ($roles[$names[$i]] -eq $roles[$names[$j]]) { throw "EternalNPC.png draws '$($names[$i])' and '$($names[$j])' identically; those frames have different jobs." }
+    } }
+
+    # Terraria's pixel scale (every vanilla NPC sheet is 100% 2x2 blocks), and vanilla NPC sheets
+    # face LEFT: the lantern he carries in front -- the brightest pixels -- must sit in the left
+    # half of the frame, or he walks backwards.
+    $brightX = @()
+    for ($y = 0; $y -lt 1400 - 1; $y += 2) { for ($x = 0; $x -lt 40 - 1; $x += 2) {
+        $p = $sheet.GetPixel($x, $y); $q = $sheet.GetPixel($x + 1, $y); $r = $sheet.GetPixel($x, $y + 1); $s2 = $sheet.GetPixel($x + 1, $y + 1)
+        if ($p.A -lt 8 -and $q.A -lt 8 -and $r.A -lt 8 -and $s2.A -lt 8) { continue }
+        if ($q -ne $p -or $r -ne $p -or $s2 -ne $p) { throw "EternalNPC.png breaks the 2x2 pixel scale at ($x,$y); a 1x NPC beside a 2x player is the helmet problem again." }
+        if ($p.A -gt 8 -and (0.299 * $p.R + 0.587 * $p.G + 0.114 * $p.B) -gt 225) { $brightX += $x }
+    } }
+    if ($brightX.Count -lt 20) { throw "EternalNPC.png has no bright pixels; the soul-light he carries is gone." }
+    if (($brightX | Measure-Object -Average).Average -gt 20) { throw "EternalNPC.png carries its light on the right; vanilla NPC sheets face left, so in game he would walk backwards." }
 } finally {
     $sheet.Dispose()
 }

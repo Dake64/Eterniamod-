@@ -960,3 +960,18 @@ M-DD - Decision
 - Archivos relacionados:
   - `Content/Items/Armor/Developer/DakesSovereignSet.cs`
   - `Content/Globals/DeveloperSetDropGlobalItem.cs`
+
+## 2026-09-11 - El item en la mano se lleva en la espalda, de serie y sin interruptor
+
+- Estado: Aceptada.
+- Contexto: el dueno queria lo que hacen los mods de "arma en la espalda", pero dentro del
+  mod y por defecto. El mod no tiene ModConfig (regla fija), asi que no hay interruptor.
+- Decision: un PlayerDrawLayer (HeldItemOnBackLayer) tras los accesorios de espalda dibuja
+  el item seleccionado envainado mientras no se usa. Solo armas y herramientas con animacion
+  de uso; nada que se sostenga siempre, ni consumibles, ni bloques, ni yoyos.
+- Consecuencias: cualquier arma nueva del mod aparece en la espalda sin hacer nada; un item
+  que no deba verse ahi se excluye por sus propias propiedades (holdStyle, consumable,
+  noUseGraphic), no por una lista.
+- Archivos relacionados:
+  - `Content/Players/HeldItemOnBackLayer.cs`
+  - `tests/HeldItemOnBackSourceSmokeTest.ps1`
