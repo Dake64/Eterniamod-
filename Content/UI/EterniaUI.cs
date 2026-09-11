@@ -50,21 +50,6 @@ namespace Eternia.Content.UI
         public static readonly Color Brand =
             new Color(150, 110, 230);
 
-        // The colour that means "your class". SoulUI, PassiveUI and ClassProgressionUI each
-        // carry a private copy of this switch; anything new should use this one rather than
-        // adding a fourth, and those three should move onto it when they are next touched.
-        public static Color SoulColor(Souls.SoulId soul)
-        {
-            return soul switch
-            {
-                Souls.SoulId.Warrior => Color.OrangeRed,
-                Souls.SoulId.Mage => Color.DeepSkyBlue,
-                Souls.SoulId.Ranger => Color.LimeGreen,
-                Souls.SoulId.Summoner => Color.MediumPurple,
-                _ => Brand
-            };
-        }
-
         public static Rectangle GetCenteredPanel(
             int preferredWidth,
             int preferredHeight,

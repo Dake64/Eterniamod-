@@ -104,37 +104,4 @@ if ($src -notmatch 'const\s+int\s+Px\s*=\s*2') {
     throw "The chrome thickness constant (Px = 2) is gone; borders would go back to hairlines."
 }
 
-# --- The level-up banner --------------------------------------------------------
-#
-# It was the last flat rectangle in the mod and the moment the whole progression system
-# exists for. It now uses the shared chrome and has a real timeline, and both are easy to
-# lose in one edit: dropping back to a raw Draw, or deleting the snap so it just fades in.
-
-$bannerPath = Join-Path $repoRoot "Content\UI\LevelUpBannerUI.cs"
-if (-not (Test-Path $bannerPath)) { throw "Missing Content\UI\LevelUpBannerUI.cs" }
-
-$banner = Get-Content -Raw $bannerPath
-
-if ($banner -notmatch 'EterniaUI\.DrawPanel\(') {
-    throw "LevelUpBannerUI no longer draws through DrawPanel; it is a flat rectangle again."
-}
-
-foreach ($beat in @("SnapScale", "DrawRays", "DrawSweep")) {
-    if ($banner -notmatch $beat) {
-        throw "LevelUpBannerUI has lost '$beat'; the level-up went back to a plain fade."
-    }
-}
-
-# The overshoot has to actually settle. The first version of SnapScale reached 0.82 just
-# before t=1 and then returned a hard 1.0, so the landing ended in a jump -- the opposite
-# of the weight an overshoot is for.
-if ($banner -notmatch 'C3\s*=\s*Overshoot\s*\+\s*1f') {
-    throw "SnapScale is no longer back-eased; check it still lands on 1.0 instead of snapping to it."
-}
-
-# Its accent must follow the player's Soul, not a hard-coded colour.
-if ($banner -match 'Color\.Gold') {
-    throw "LevelUpBannerUI is back to a fixed gold accent instead of the player's Soul colour."
-}
-
-Write-Host "UI pixel-art chrome smoke test passed (9 primitives, 5 helpers, diamonds set, bars notched, level-up animated)."
+Write-Host "UI pixel-art chrome smoke test passed (9 primitives, 5 helpers using them, diamonds set, bars notched)."

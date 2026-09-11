@@ -15,6 +15,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Deshecha la animacion de subir de nivel (vuelve el banner simple)
+
+- Objetivo: el dueno pidio volver a como estaba antes de "haz algo que sea vistoso".
+- Archivos principales: los cuatro que toco e14f11e --
+  - Content/UI/LevelUpBannerUI.cs (de vuelta al fundido de 12 ticks con subida de 12px,
+    rectangulo plano, acento fijo)
+  - Content/Players/EterniaLevelPlayer.cs (sin anillo de particulas, columna, chispas,
+    segundo sonido ni sacudida de camara; queda el banner + SoundID.Item4)
+  - Content/UI/EterniaUI.cs (sale EterniaUI.SoulColor; solo lo usaban esos dos archivos)
+  - tests/UIPixelArtChromeSourceSmokeTest.ps1 (sin los asertos del banner animado)
+- Cambios: `git revert e14f11e` limpio en los cuatro; el change-log NO se revierte, la
+  entrada del 2026-09-10 se queda como historia y esta la anula.
+- Verificacion: los cuatro archivos identicos byte a byte a 070b81e (el commit previo a la
+  animacion); suite 132/132; compila 0 errores.
+- Pendientes/riesgos:
+  - Si se quiere recuperar la animacion, esta entera en e14f11e (`git revert` de este
+    commit la trae de vuelta).
+  - Vuelve a ser el ultimo rectangulo plano de la UI; ya estaba anotado antes de e14f11e.
+
 ## 2026-09-11 - Un sprite por estilo de tajo: las espadas dejan de lanzar la misma medialuna
 
 - Objetivo: el dueno vio que "los proyectiles de las espadas tienen el mismo sprite". Era
