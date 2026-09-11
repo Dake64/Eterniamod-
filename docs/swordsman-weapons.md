@@ -64,7 +64,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 
 ## PRE-HARDMODE
 
-### Training Blade  ·  daño 9  ·  `Straight` ✅
+### Training Blade  ·  daño 8  ·  `Straight` ✅
 - **Concepto:** espada de práctica. La referencia de la que todo diverge.
 - **Nombre:** "training" → deliberadamente sin truco; enseña el tajo base.
 - **Mecánica:** tajo recto simple. Sin secundaria (a propósito, §12: temprana = simple).

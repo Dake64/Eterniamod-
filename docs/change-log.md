@@ -18,11 +18,11 @@ Formato sugerido por entrada:
 ## 2026-09-11 - Playtest: -2 de dano a Training Blade y Serrated Iron Blade
 
 - Objetivo: peticion del dueno tras jugar: las dos primeras katanas pegaban de mas.
-- Cambios: TrainingBlade 11 -> 9, SerratedIronBlade 13 -> 11 (Content/Items/Weapons/Warrior).
+- Cambios: TrainingBlade 11 -> 8 (primero 9, el dueno lo bajo otro punto), SerratedIronBlade 13 -> 11 (Content/Items/Weapons/Warrior).
   Guia y doc de armas actualizadas con los numeros nuevos.
 - Contexto: encaja con el analisis del mismo dia (docs/change-log.md, "esta balanceado?"):
   las katanas tempranas iban a 2-2,5x su equivalente vanilla mas el tajo a dano completo.
-  Con 9/11 quedan en 11/25 (Iron Broadsword vanilla) x velocidad; el tajo sigue al 100 %.
+  Con 8/11 quedan cerca de 10/25 (Iron Broadsword vanilla) x velocidad; el tajo sigue al 100 %.
 - Verificacion: suite 134/134, compila 0 errores.
 
 ## 2026-09-11 - Las espadas a tamano Terraria, y el arma en la espalda que no salia
