@@ -534,11 +534,16 @@ namespace Eternia.Content.UI
             }
         }
 
+        // headerHeight: -1 decides by size (a window gets a 56px title band, a HUD strip gets
+        // none); 0 forces no band; anything else is the band's height in pixels. A caller that
+        // lays out its own text knows where its content starts and must say so -- the size
+        // guess put the tooltip's underline straight through its first line.
         public static void DrawPanel(
             SpriteBatch spriteBatch,
             Rectangle rect,
             Color accent,
-            float opacity = 0.92f)
+            float opacity = 0.92f,
+            int headerHeight = -1)
         {
             // A 6px cut, not a 2px one. At panel scale a small chamfer is invisible and the
             // corner just reads as square.
@@ -564,14 +569,14 @@ namespace Eternia.Content.UI
             // its text at y+48 and the class panel puts its chips at y+38. A fixed underline
             // at y+54 drew straight through both -- it struck the text out and ruled a line
             // across the chips. Anything shorter than a window gets frame and fill only.
-            bool hasHeader = rect.Height >= 140;
+            bool hasHeader = headerHeight > 0 || (headerHeight < 0 && rect.Height >= 140);
 
             // 56, not 52. DrawHeader puts its subtitle at panel.Y+36 and small text runs to
             // about +52, so a rule at +54 sat right on the descenders. Four more pixels is
             // the whole fix and it costs nothing.
             int bandHeight =
                 hasHeader
-                    ? 56
+                    ? (headerHeight > 0 ? headerHeight : 56)
                     : Math.Max(0, rect.Height / 3);
 
             if (bandHeight > Chamfer)
@@ -1328,10 +1333,16 @@ namespace Eternia.Content.UI
                         Math.Max(96, height)),
                     16);
 
-            DrawPanel(spriteBatch, panel, accent, 0.96f);
+            // The band's rule lands at +44 (40 plus the frame); the first line starts at +48.
+            // Left to the size guess, a five-line tooltip got a 56px band and its underline
+            // ran straight through "+15% damage vs bleeding enemies" -- the owner's screenshot.
+            const int TooltipHeaderHeight = 40;
+            const int TooltipContentStart = 48;
+
+            DrawPanel(spriteBatch, panel, accent, 0.96f, headerHeight: TooltipHeaderHeight);
             DrawText(spriteBatch, title, new Vector2(panel.X + 18, panel.Y + 15), Color.White, 0.84f);
 
-            int y = panel.Y + 48;
+            int y = panel.Y + TooltipContentStart;
             foreach (string line in wrapped)
             {
                 if (y + 24 > panel.Bottom - 10)
