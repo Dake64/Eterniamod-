@@ -18,8 +18,11 @@ namespace Eternia.Content.Players
     // near hip -- and comes off the back the moment you swing it, because from then on the
     // game draws it in your hand. No config: it is part of what the mod looks like.
     //
-    // The layer sits after the back accessories (over a cape, behind the body), so the sheath
-    // reads as worn rather than pasted on. It draws only what the game would draw in the hand:
+    // The layer sits between the back accessories and the head-back layer (over a cape, behind
+    // the body), so the sheath reads as worn rather than pasted on. NOT as a child of BackAcc:
+    // AfterParent binds a layer's visibility to its parent, and BackAcc is hidden whenever no
+    // back accessory is worn -- which is why the first version never showed for the owner.
+    // Between() keeps its own visibility. It draws only what the game would draw in the hand:
     // items with a use animation and either damage or tool power. Nothing held out
     // permanently (torches, holdStyle != 0), nothing consumable, nothing that places, and
     // nothing that hides its own use graphic (yoyos) ever goes on the back.
@@ -29,7 +32,7 @@ namespace Eternia.Content.Players
         // sheathed weapon and not a billboard.
         private const float MaxSpritePixels = 56f;
 
-        public override Position GetDefaultPosition() => new AfterParent(PlayerDrawLayers.BackAcc);
+        public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.BackAcc, PlayerDrawLayers.HeadBack);
 
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
         {

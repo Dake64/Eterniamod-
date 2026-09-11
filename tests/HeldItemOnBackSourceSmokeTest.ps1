@@ -4,7 +4,9 @@ $ErrorActionPreference = "Stop"
 # HeldItemOnBackLayer.cs). The owner asked for what the "weapons on back" mods do, built in
 # and on by default. What has to stay true for it to work and not misbehave:
 #
-#   - it is a PlayerDrawLayer placed after the back accessories (over a cape, behind the body);
+#   - it is a PlayerDrawLayer placed Between the back accessories and the head-back layer (over a
+#     cape, behind the body) with its OWN visibility -- not a child of BackAcc, which is hidden
+#     whenever no back accessory is worn;
 #   - it never draws in the shadow/afterimage passes, on the dead, the invisible, or ghosts;
 #   - it never draws while the item is in use -- the game draws it in the hand then, and the
 #     sheath would be a second copy;
@@ -20,7 +22,11 @@ if (-not (Test-Path $path)) { throw "Missing Content\Players\HeldItemOnBackLayer
 $src = Get-Content -Raw $path
 
 if ($src -notmatch 'class HeldItemOnBackLayer\s*:\s*PlayerDrawLayer') { throw "HeldItemOnBackLayer must be a PlayerDrawLayer." }
-if ($src -notmatch 'new AfterParent\(PlayerDrawLayers\.BackAcc\)') { throw "The sheath must sit after the back accessories: over a cape, behind the body." }
+# Between(), never AfterParent/BeforeParent: a child layer inherits its parent's visibility,
+# and BackAcc is hidden whenever no back accessory is worn. The first version was a child of
+# BackAcc and never showed for the owner. This test pinned that bug; now it pins the fix.
+if ($src -notmatch 'new Between\(PlayerDrawLayers\.BackAcc, PlayerDrawLayers\.HeadBack\)') { throw "The sheath must sit Between BackAcc and HeadBack: over a cape, behind the body, with its own visibility." }
+if ($src -match 'new (AfterParent|BeforeParent)\(') { throw "The sheath must not be a child layer; it would vanish whenever the parent (e.g. BackAcc with no back accessory) is hidden." }
 
 foreach ($guard in @('drawInfo\.shadow != 0f', 'player\.dead', 'player\.invis', 'player\.ghost', 'player\.itemAnimation <= 0')) {
     if ($src -notmatch $guard) { throw "GetDefaultVisibility no longer checks '$guard'." }

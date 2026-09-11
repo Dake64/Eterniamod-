@@ -4,6 +4,10 @@ Documento de diseño (§13 del brief). Cada arma tiene su **fantasía**, su **me
 **sprite PNG con paleta hex**, partículas, sonido y balance. Estética **pixel art de Terraria**
 (no realista, no 3D, no anime). Todas comparten identidad de subclase: espadas, sangre, cortes.
 
+> **Sprites (2026-09-11):** las 21 espadas se generan con `tools/gen_swords.ps1` a la escala real de
+> Terraria (2×2) y a su tamaño: 44/54/64 px según talla, hoja de 6–12 px, filo, lomo, hamon,
+> tsuba y la señal de cada una. Los "≈30px" de abajo son la intención de diseño original.
+
 **Leyenda de estado del código:**
 - ✅ = implementado (tandas 1–2)
 - 🔜 = diseñado, código pendiente (tanda 3: proyectil/mecánica a medida)

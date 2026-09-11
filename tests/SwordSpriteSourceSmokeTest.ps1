@@ -60,4 +60,35 @@ if (-not (Test-Path (Join-Path $proj "Slashes"))) {
     throw "Content\Projectiles\Warrior\Slashes is missing -- the per-style slash sprites live there."
 }
 
-Write-Host "Sword sprite source smoke test passed."
+# --- The blades are Terraria-sized, not hairs ---------------------------------------
+#
+# The owner's screenshot (2026-09-11): beside a vanilla broadsword the katana was a hair. The
+# old sprites had big canvases and a 1x blade three texture pixels wide. Measured off twenty
+# vanilla swords decoded from Item_*.xnb: 32-80px per side, blades 6-10 texture px thick,
+# 100% 2x2 blocks. So each sword here is 40-70px square, 2x2-pure, and a horizontal scanline
+# through its middle band crosses at least 8px of blade (the old ones crossed 2-4).
+Add-Type -AssemblyName System.Drawing
+$swordFiles = @(Get-ChildItem $warrior -Filter *.png) + @(Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Boss") -Filter "Soulforged*.png") + @(Get-ChildItem $promo -Filter "BloodletterBlade.png")
+if ($swordFiles.Count -lt 21) { throw "Expected 21 sword sprites; found $($swordFiles.Count)." }
+foreach ($f in $swordFiles) {
+    $img = [System.Drawing.Image]::FromFile($f.FullName); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()
+    try {
+        if ($bmp.Width -lt 40 -or $bmp.Width -gt 70 -or $bmp.Height -lt 40 -or $bmp.Height -gt 70) { throw "$($f.BaseName) is $($bmp.Width)x$($bmp.Height); vanilla swords run 32-80px and ours 44-64." }
+        $runs = @()
+        for ($y = [int]($bmp.Height * 0.3); $y -lt [int]($bmp.Height * 0.7); $y++) {
+            $run = 0; $best = 0
+            for ($x = 0; $x -lt $bmp.Width; $x++) { if ($bmp.GetPixel($x, $y).A -gt 8) { $run++; if ($run -gt $best) { $best = $run } } else { $run = 0 } }
+            if ($best -gt 0) { $runs += $best }
+        }
+        $median = ($runs | Sort-Object)[[int]($runs.Count / 2)]
+        if ($median -lt 8) { throw "$($f.BaseName)'s blade is $median px across a scanline; that is a hair next to a vanilla broadsword (8+ px)." }
+        for ($y = 0; $y -lt $bmp.Height - 1; $y += 2) { for ($x = 0; $x -lt $bmp.Width - 1; $x += 2) {
+            $p0 = $bmp.GetPixel($x, $y); $q = $bmp.GetPixel($x + 1, $y); $r = $bmp.GetPixel($x, $y + 1); $s2 = $bmp.GetPixel($x + 1, $y + 1)
+            if ($p0.A -lt 8 -and $q.A -lt 8 -and $r.A -lt 8 -and $s2.A -lt 8) { continue }
+            if ($q -ne $p0 -or $r -ne $p0 -or $s2 -ne $p0) { throw "$($f.BaseName) breaks the 2x2 pixel scale at ($x,$y)." }
+        } }
+    } finally { $bmp.Dispose() }
+}
+if (-not (Test-Path (Join-Path $repoRoot "tools\gen_swords.ps1"))) { throw "tools\gen_swords.ps1 is missing; the swords could not be regenerated." }
+
+Write-Host "Sword sprite source smoke test passed ($($swordFiles.Count) swords, Terraria-sized, 2x2)."

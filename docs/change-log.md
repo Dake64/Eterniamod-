@@ -15,6 +15,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-11 - Las espadas a tamano Terraria, y el arma en la espalda que no salia
+
+- Objetivo: captura del dueno: la katana del mod era un pelo al lado de una espada vanilla,
+  tambien en la mano; y "lo de la espalda no sale".
+- LAS ESPADAS:
+  - Causa: lienzos de 46-69 px (mas grandes que los de vanilla) con la hoja dibujada a 1x y
+    3,5 px de ancho. El lienzo era grande; la hoja, un tercio de gruesa.
+  - Medido en 20 espadas vanilla decodificadas (Item_*.xnb): 32-80 px de lado, hojas de 6-10
+    px de textura con una linea de filo clara, 9-27 tonos, 100 % bloques 2x2. La Katana
+    vanilla (Item 2330) ocupa el 47 % de su lienzo.
+  - tools/gen_swords.ps1 (nuevo): 22/27/32 px de arte por talla (44/54/64 de textura), hoja de
+    3-6 px de arte segun perfil (katana, chokuto, aguja, wakizashi, ancha, pesada, nodachi,
+    odachi), filo, lomo en sombra, hamon en las curvas, empunadura vendada, tsuba, y la senal
+    de cada hoja (dientes, espinas, acanaladura, grieta, punta rota, remaches, punta de
+    energia, gancho). Las 19 katanas + Bloodletter + los dos Soulforged, a 2x.
+- LA ESPALDA:
+  - Causa: la capa era hija de BackAcc (AfterParent), y una capa hija HEREDA la visibilidad
+    del padre; BackAcc esta oculta cuando no llevas accesorio de espalda. Sin capa ni alas,
+    nunca se dibujaba. Mi test fijaba justo ese bug.
+  - Arreglo: Between(BackAcc, HeadBack): misma posicion de dibujo, visibilidad propia. El test
+    ahora exige Between y prohibe AfterParent/BeforeParent en esa capa.
+- Verificacion: suite 134/134, compila 0 errores. tests/SwordSpriteSourceSmokeTest.ps1 exige
+  40-70 px, pureza 2x2 y >= 8 px de hoja por linea de barrido (las viejas daban 2-4);
+  verificado poniendo la espada vieja en su sitio.
+- Pendientes/riesgos:
+  - El resto de items (accesorios, otras armas, Souls, minerales) sigue a 1x.
+  - La espalda sigue sin verse en el juego por mi; esta vez la causa era de visibilidad, no
+    de posicion, asi que el offset aun puede necesitar ajuste.
+
 ## 2026-09-11 - Los tajos pesados morian contra el suelo (Sanguine Cleaver, Titan's Gutcleaver)
 
 - Objetivo: el dueno vio que el proyectil de esas dos espadas "no sale porque se choca con
