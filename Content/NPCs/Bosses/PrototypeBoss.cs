@@ -99,9 +99,12 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // No Texture override any more. Each Prototype autoloads its own body from beside
-        // its source file, and tModLoader derives BossHeadTexture from that as
-        // "<Texture>_Head_Boss" -- which is exactly what the generator writes. Both used to
-        // point at the class Soul icon, so the map marker and the boss bar showed a gem.
+        // its source file, and its BossHeadTexture defaults to "<Texture>_Head_Boss" -- which is
+        // exactly what the generator writes. But the default is only a NAME: tModLoader loads
+        // and registers that head only for classes marked [AutoloadBossHead], and without the
+        // registration the vanilla boss bar (which needs a head index) never draws. So each
+        // concrete Prototype carries the attribute. Both used to point at the class Soul icon,
+        // so the map marker and the boss bar showed a gem.
 
         public override void SetDefaults()
         {

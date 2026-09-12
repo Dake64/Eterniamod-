@@ -10,6 +10,11 @@ namespace Eternia.Content.NPCs.Bosses
     // at a vessel for an artificial Soul. The whole fight lives in PrototypeBoss; this version
     // keeps the base life and damage, slows the whole machine down, and drops the pre-Hardmode
     // salvage.
+    // [AutoloadBossHead] is what makes tModLoader load "<Texture>_Head_Boss" and hand its index to
+    // the game. Without it the head is never registered, and the vanilla boss bar refuses to draw
+    // for a boss with no head (the owner: "no muestra barra de vida como los demas bosses"); the
+    // map marker was missing for the same reason. The PNG was there all along.
+    [AutoloadBossHead]
     public class Prototype01 : PrototypeBoss
     {
         // A crude first build should MOVE like one. At the shared speed it repositioned at 9-13

@@ -11,6 +11,7 @@ namespace Eternia.Content.NPCs.Bosses
     // PROTOTYPE-02. The second attempt at a Soul vessel, reactivated in Hardmode -- sturdier, faster,
     // and its core already ruptures in phase 2. Same brain as Prototype-01 (in PrototypeBoss); this
     // version only turns the dials up and drops Hardmode-tier salvage.
+    [AutoloadBossHead]
     public class Prototype02 : PrototypeBoss
     {
         protected override int BaseLife => 24000;

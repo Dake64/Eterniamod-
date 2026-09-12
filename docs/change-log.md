@@ -15,6 +15,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Prototype-01 (y 02) sin barra de vida ni marcador de mapa: faltaba [AutoloadBossHead]
+
+- Reporte del dueno: "el Prototype-01 no muestra barra de vida como los demas bosses".
+- Causa: la barra de jefe vanilla (CommonBossBigProgressBar) exige que el NPC tenga un icono de
+  cabeza de jefe REGISTRADO (GetBossHeadTextureIndex != -1). BossHeadTexture de tModLoader
+  defaulta a "<Texture>_Head_Boss" -- el PNG existia desde el 2026-09-11 -- pero tML solo lo
+  carga y registra en las clases marcadas con `[AutoloadBossHead]`. Ni Prototype01 ni
+  Prototype02 la llevaban: sin indice, sin barra y sin icono en el mapa. El comentario de
+  PrototypeBoss daba por hecho que el nombre por defecto bastaba; corregido.
+- Cambio: `[AutoloadBossHead]` en las dos clases concretas (el atributo va en la clase
+  concreta, no en la base abstracta).
+- Tests: BossPrototypeSourceSmokeTest exige el atributo justo encima de cada `public class
+  PrototypeNN : PrototypeBoss` (roto quitandolo del 02: caza). Suite 139/139.
+- No visto en juego: tras Build + Reload, invocar el 01 y comprobar barra + icono en el mapa.
+
 ## 2026-09-12 - El Eternal no vendia NADA pre-hardmode (nombre de tienda), y el Corrupted Soul Core parecia de hardmode
 
 - Reporte del dueno: "no me sale que el Eternal venda el Corrupted Soul Core" y "para el

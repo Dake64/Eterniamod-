@@ -60,6 +60,16 @@ if ($p01 -notmatch "class Prototype01\s*:\s*PrototypeBoss" -or
     throw "Prototype-01 and Prototype-02 should both extend the shared PrototypeBoss."
 }
 
+# The boss bar and the map marker need a REGISTERED boss head, and tModLoader only registers
+# "<Texture>_Head_Boss" for classes marked [AutoloadBossHead]. Both Prototypes had the PNG and
+# not the attribute, so neither showed a health bar (owner, 2026-09-12). The attribute has to
+# sit on each CONCRETE class, right above its declaration.
+foreach ($pair in @(@('Prototype01', $p01), @('Prototype02', $p02))) {
+    if ($pair[1] -notmatch ('\[AutoloadBossHead\]\s*\r?\n\s*public class ' + $pair[0] + '\s*:\s*PrototypeBoss')) {
+        throw "$($pair[0]) must be marked [AutoloadBossHead] or its _Head_Boss texture is never registered and the boss bar never draws."
+    }
+}
+
 # Prototype-02 is the Hardmode escalation: sturdier + hits harder.
 if ($p02 -notmatch "BaseLife" -or $p02 -notmatch "ProjectileDamageScale") {
     throw "Prototype-02 should turn the dials up (life + damage)."
