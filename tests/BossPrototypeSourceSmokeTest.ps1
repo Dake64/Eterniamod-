@@ -65,6 +65,21 @@ if ($p02 -notmatch "BaseLife" -or $p02 -notmatch "ProjectileDamageScale") {
     throw "Prototype-02 should turn the dials up (life + damage)."
 }
 
+# Prototype-01 is pre-Hardmode and must move like it (owner, 2026-09-12: "se mueve demasiado
+# para ser pre-hardmode"): its own SpeedScale below 1, and a phase 1 in the shared fight that
+# winds up longer and dashes/charges slower than phases 2 and 3.
+if ($p01 -notmatch "protected override float SpeedScale => 0\.75f;") {
+    throw "Prototype-01 should override SpeedScale to 0.75 so a pre-Hardmode boss is readable."
+}
+if ($base -notmatch "phase == 3 \? 10 : phase == 2 \? 16 : 22" -or
+    $base -notmatch "phase == 3 \? 26f : phase == 2 \? 21f : 18f" -or
+    $base -notmatch "phase == 3 \? 33f : phase == 2 \? 27f : 22f") {
+    throw "PrototypeBoss phase 1 must be the learning phase: 22-tick dash wind-up, 18 px/tick dash, 22 px/tick lance (before SpeedScale)."
+}
+if ($p02 -match "SpeedScale => 0\.") {
+    throw "Prototype-02 is the Hardmode rebuild and must keep its speed above 1."
+}
+
 foreach ($drop in @("PrototypeCore", "SoulAlloy", "SoulforgedSabre")) {
     if ($p01 -notmatch $drop) {
         throw "Prototype-01 should drop $drop."

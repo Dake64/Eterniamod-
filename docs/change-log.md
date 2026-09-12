@@ -15,6 +15,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: Prototype-01 "se mueve demasiado para ser pre-hardmode"
+
+- Reporte del dueno. Tenia razon: la pelea compartida (PrototypeBoss) estaba afinada a
+  numeros de hardmode y el 01 la heredaba sin tocar (SpeedScale 1): reposicion a 9/11/13
+  px/tick, dash de espada a 21 (26 en fase 3) con 16 ticks de aviso, carga de lanza a 27 (33).
+  Un jugador con Hermes corre a ~6,75 px/tick; el Eye of Cthulhu embiste a ~9-10, Duke
+  Fishron a ~16-20.
+- Cambios:
+  - PrototypeBoss: la fase 1 es la fase de aprender la pelea: aviso del dash 22 ticks (16 en
+    fase 2, 10 en fase 3), dash 18 (21, 26), lanza 22 (27, 33). Fases 2 y 3 iguales que antes.
+  - Prototype01: `SpeedScale => 0.75f`. Con la escala: hover 6,8 / 8,3 / 9,8, dash 13,5 / 15,8 /
+    19,5, lanza 16,5 / 20 / 25 por fase. Vida (6000), defensa (20) y danos sin tocar.
+  - Prototype02 conserva su 1,15 (es la version de hardmode); su fase 1 baja de 24 a 20,7 de
+    dash y de 31 a 25 de lanza por el cambio compartido; fases 2 y 3 igual.
+- Tests: BossPrototypeSourceSmokeTest ancla el 0,75 del 01, los valores de fase 1 en la base y
+  que el 02 no baje de 1 (roto poniendo el 01 a 1: caza). Suite 139/139.
+- No visto en juego: si sigue rapido, 0,65; si ahora es un saco, 0,85.
+
 ## 2026-09-12 - Playtest: el aura de rareza pintaba entero a un jefe (Deerclops Legendario naranja)
 
 - Reporte del dueno (captura): un Deerclops Legendary Lv.12 aparecia entero naranja-rojo con

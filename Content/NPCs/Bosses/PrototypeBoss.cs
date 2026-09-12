@@ -307,10 +307,14 @@ namespace Eternia.Content.NPCs.Bosses
                     MoveToward(player.Center, 6f, 0.25f);
                     NPC.velocity *= 0.85f;
 
-                    if (actionTimer > (phase == 3 ? 10 : 16))
+                    // Phase 1 is the phase you learn the fight in: a longer wind-up and a
+                    // slower dash than the later phases. The owner's 2026-09-12 playtest --
+                    // "se mueve demasiado para ser pre-hardmode" -- had 21 px/tick from the
+                    // first swing, which is Duke Fishron territory.
+                    if (actionTimer > (phase == 3 ? 10 : phase == 2 ? 16 : 22))
                     {
                         Vector2 dir = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX);
-                        NPC.velocity = dir * (phase == 3 ? 26f : 21f) * SpeedScale;
+                        NPC.velocity = dir * (phase == 3 ? 26f : phase == 2 ? 21f : 18f) * SpeedScale;
                         NPC.netUpdate = true; // sharp velocity change -- sync it for MP clients
                         SoundEngine.PlaySound(SoundID.Item71, NPC.Center);
                         StepTo(1);
@@ -410,7 +414,7 @@ namespace Eternia.Content.NPCs.Bosses
                         (System.Math.Abs(NPC.Center.Y - player.Center.Y) < 30f && actionTimer > 14))
                     {
                         float dir = player.Center.X > NPC.Center.X ? 1f : -1f;
-                        NPC.velocity = new Vector2(dir * (phase == 3 ? 33f : 27f) * SpeedScale, 0f);
+                        NPC.velocity = new Vector2(dir * (phase == 3 ? 33f : phase == 2 ? 27f : 22f) * SpeedScale, 0f);
                         NPC.netUpdate = true; // sharp velocity change -- sync it for MP clients
                         SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
                         StepTo(1);
