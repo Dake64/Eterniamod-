@@ -15,6 +15,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: en Hemorragia la Q mataba a enemigos que no sangraban
+
+- Reporte del dueno: "tengo la barra cargada y alguien sin sangrado lo mata, y eso deberia
+  hacerlo en aniquilacion, no en hemorragia".
+- Causa: desde Hemorragia la ejecucion aplicaba SU sangrado a todo lo que tenia en rango y
+  en el mismo pulso golpeaba a todo lo que acababa de abrir. El burst (50 + 5 x afinidad, x2 /
+  x2,5 con Gorewrought / Carnifex) son cientos de puntos: un enemigo sano moria a la Q sin
+  haber sangrado nunca, que es la promesa de Aniquilacion, no la de Hemorragia.
+- Cambio (SwordsmanSkillPlayer.PerformCrimsonExecution): se lee `wasBleeding` ANTES de abrir;
+  Hemorragia abre a todo lo que hay en rango, pero el burst solo lo recibe lo que YA sangraba.
+  Lo recien abierto muestra `OPENED` (texto pequeno, poco polvo) y queda para la siguiente Q.
+  El wipe de Aniquilacion sigue sin depender de si la herida era vieja o nueva: bajo el umbral,
+  muere -- es la UNICA forma en que la ejecucion mata algo que no sangro antes. El peaje de
+  Carnifex sigue contando muertes por burst o por wipe. Tier 1 (Finisher) no cambia.
+- Ritmo resultante: abrir con una Q (o con la espada) y ejecutar con la siguiente. La leccion
+  del banner HEMORRHAGE ahora lo dice: "what already bled takes the cut, the rest is OPENED for
+  your next press".
+- Tests: CrimsonTrailSourceSmokeTest fija el orden (leer antes de abrir), el golpe gateado por
+  `wasBleeding`, el wipe sin ese gate y el texto OPENED; roto 2 veces: caza. Suite 141/141.
+- Docs: guia §6 y §11 (repo) y guia publicada (tabla de niveles, Plantera).
+
 ## 2026-09-12 - Playtest: matar a Plantera no anunciaba la Hemorragia
 
 - Reporte del dueno: "cuando derroto a Plantera no me dice nada de la hemorragia que

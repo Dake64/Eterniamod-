@@ -66,7 +66,7 @@ Siempre te avisa qué pasa:
 | Nivel | Se desbloquea | Qué cambia |
 |---|---|---|
 | **Finisher** | Muro de Carne | Radio 20 bloques. Remata solo lo que TÚ hiciste sangrar |
-| **Hemorragia** | Plantera | Radio 28. La ejecución **hace sangrar la zona ella sola** |
+| **Hemorragia** | Plantera | Radio 28. La ejecución **hace sangrar la zona ella sola**: lo que YA sangraba recibe el golpe; lo que no, queda **abierto** (`OPENED`) para la siguiente Q. Matar a uno sano es cosa de Aniquilación |
 | **Aniquilación** | Moon Lord | Radio 40. Lo que quede bajo 25% de vida **muere al instante** (jefes exentos) |
 
 > 🔔 **Cómo te enteras (desde el 12-09-2026):** al morir Plantera (y luego Moon Lord), unos dos
@@ -141,7 +141,10 @@ mitad, **Q** → revientas a todos los que sangran.
 distancia cuando se aleje → guarda la Q para cuando tengas 70 y él siga sangrando cerca.
 
 **Desde Plantera** todo cambia: una sola Q hace sangrar todo en 28 bloques, así que en jefes
-multi-parte (Moon Lord) una pulsación los pone a sangrar todos a la vez.
+multi-parte (Moon Lord) una pulsación los pone a sangrar todos a la vez. Ojo al orden: la Q
+**corta lo que ya sangraba y abre lo que no** (verás `OPENED`); a un enemigo sano no lo mata —
+eso es Aniquilación, desde Moon Lord. El ritmo es abrir con una Q (o con la espada) y ejecutar
+con la siguiente.
 
 ## 12. Errores comunes
 

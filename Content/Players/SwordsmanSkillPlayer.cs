@@ -22,6 +22,8 @@ namespace Eternia.Content.Players
     //   1 FINISHER     (Wall of Flesh)  finish only what YOU made bleed.
     //   2 HEMORRHAGE   (Plantera)       the execution draws its own blood: it bleeds the whole
     //                                   zone itself, so you stop marking enemies one by one.
+    //                                   Only what ALREADY bled takes the cut; a fresh foe is
+    //                                   opened for the next press, never killed by this one.
     //   3 ANNIHILATION (Moon Lord)      anything left under a share of its max life simply dies.
     //
     // Bosses are permanently exempt from the instant kill -- they take the burst like everyone
@@ -273,11 +275,23 @@ namespace Eternia.Content.Players
                     continue;
                 }
 
+                // Read this BEFORE the tier opens anything: only a wound that was already
+                // running takes the cut.
+                bool wasBleeding = npc.HasBuff(bleedType);
+
                 if (tier >= TierHemorrhage)
                 {
+                    // Hemorrhage's whole gift is that the execution opens the zone ITSELF. It
+                    // used to strike everything it opened in the same press, and the burst
+                    // (hundreds of damage with a deep Bleed branch, x2-x2.5 in the armour
+                    // ladder) killed foes that had never bled -- the owner read that as
+                    // Annihilation leaking down a tier (2026-09-12: "alguien sin sangrado lo
+                    // mata y eso deberia hacerlo en aniquilacion, no en hemorragia"). So the
+                    // press now OPENS the unbled and CUTS the bleeding; the kill of a fresh foe
+                    // belongs to the next press, or to Annihilation's threshold below.
                     bleed.ApplyBleed(npc);
                 }
-                else if (!npc.HasBuff(bleedType))
+                else if (!wasBleeding)
                 {
                     continue;
                 }
@@ -285,13 +299,19 @@ namespace Eternia.Content.Players
                 int hitDirection =
                     npc.Center.X >= Player.Center.X ? 1 : -1;
 
-                npc.SimpleStrikeNPC(
-                    executeDamage,
-                    hitDirection,
-                    false,
-                    3f,
-                    DamageClass.Melee);
+                if (wasBleeding)
+                {
+                    npc.SimpleStrikeNPC(
+                        executeDamage,
+                        hitDirection,
+                        false,
+                        3f,
+                        DamageClass.Melee);
+                }
 
+                // Annihilation does not care whether the wound was old or new: what is left
+                // under the threshold dies. That is the tier's promise, and the ONLY way the
+                // execution kills something it did not first bleed.
                 bool wiped =
                     tier >= TierAnnihilation
                     && npc.active
@@ -320,7 +340,9 @@ namespace Eternia.Content.Players
                     refund += AccExecutionKillRefund;
                 }
 
-                int dustCount = wiped ? 48 : 32;
+                bool opened = !wasBleeding && !wiped;
+
+                int dustCount = wiped ? 48 : opened ? 14 : 32;
 
                 for (int i = 0; i < dustCount; i++)
                 {
@@ -329,16 +351,19 @@ namespace Eternia.Content.Players
                         npc.width,
                         npc.height,
                         DustID.Blood,
-                        Scale: wiped ? 1.9f : 1.4f);
-                    dust.velocity *= wiped ? 3.2f : 2.2f;
+                        Scale: wiped ? 1.9f : opened ? 1.1f : 1.4f);
+                    dust.velocity *= wiped ? 3.2f : opened ? 1.4f : 2.2f;
                     dust.noGravity = i % 3 == 0;
                 }
 
+                // Three verbs for three outcomes, so the tier's rule is readable on the target:
+                // OPENED (it bleeds now, next press cuts it), EXECUTE! (it bled, it took the
+                // cut), ANNIHILATED (it was under the threshold, it is gone).
                 CombatText.NewText(
                     npc.Hitbox,
-                    wiped ? new Color(255, 30, 40) : Color.Red,
-                    wiped ? "ANNIHILATED" : "EXECUTE!",
-                    true);
+                    wiped ? new Color(255, 30, 40) : opened ? new Color(150, 30, 40) : Color.Red,
+                    wiped ? "ANNIHILATED" : opened ? "OPENED" : "EXECUTE!",
+                    !opened);
             }
 
             return annihilated;

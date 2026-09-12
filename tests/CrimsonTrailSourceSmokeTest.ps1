@@ -328,4 +328,31 @@ if ($bleedCase -match "GetAttackSpeed") {
     throw "The Bleed keystone must not cut attack speed; its cost is the +25 execution price."
 }
 
+# --- Hemorrhage OPENS the unbled; only what already bled takes the cut --------------------
+#
+# Owner, 2026-09-12: at Hemorrhage a foe that had never bled died to the press ("eso deberia
+# hacerlo en aniquilacion, no en hemorragia"). The execution applied its own bleed and then
+# struck everything it had just opened, so the burst (hundreds of damage with the Bleed
+# branch, x2-x2.5 in the armour ladder) read as Annihilation leaking down a tier.
+$loop = [regex]::Match($skillCode, "foreach \(NPC npc in Main\.npc\)\s*\{(?:(?!return annihilated).)*", 'Singleline').Value
+$loop = [regex]::Match($skillCode, "int annihilated = 0;.*?return annihilated;", 'Singleline').Value
+if ([string]::IsNullOrEmpty($loop)) { throw "Could not find PerformCrimsonExecution's loop." }
+
+$readAt = $loop.IndexOf("bool wasBleeding = npc.HasBuff(bleedType);")
+$openAt = $loop.IndexOf("bleed.ApplyBleed(npc);")
+if ($readAt -lt 0 -or $openAt -lt 0 -or $readAt -gt $openAt) {
+    throw "The execution must read whether the foe was ALREADY bleeding before Hemorrhage opens it."
+}
+if ($loop -notmatch "if \(wasBleeding\)\s*\{\s*npc\.SimpleStrikeNPC\(\s*executeDamage,") {
+    throw "The burst must only strike a foe that was already bleeding; a fresh foe is opened for the next press, never cut by this one."
+}
+# Annihilation's wipe is deliberately NOT gated on wasBleeding: under the threshold, it dies.
+$wipe = [regex]::Match($loop, "bool wiped =(.*?);", 'Singleline').Groups[1].Value
+if ($wipe -match "wasBleeding" -or $wipe -notmatch "tier >= TierAnnihilation") {
+    throw "Annihilation's threshold kill must not depend on whether the wound was old or new."
+}
+if ($loop -notmatch '"OPENED"') {
+    throw "A foe the press only opened should say OPENED, so the tier's rule is readable on the target."
+}
+
 Write-Host "Crimson Trail source smoke test passed."
