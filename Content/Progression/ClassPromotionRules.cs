@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using Eternia.Content.Souls;
 
 namespace Eternia.Content.Progression
@@ -89,31 +91,67 @@ namespace Eternia.Content.Progression
                 affinities);
         }
 
+        // The promotions each Soul can lock into. One list per Soul, and the ONLY place these
+        // names are enumerated: save sanitising, the reward roster and the rules below all read
+        // from here, so renaming a promotion is one edit plus a LegacyPromotions entry.
+        public static readonly string[] WarriorPromotions =
+            { "Swordsman", "Fighter", "Guardian", "Yoyo Master", "Berserker", "Stunner" };
+
+        public static readonly string[] MagePromotions =
+            { "Elementalist", "Cursed Mage", "Necromancer", "Arcane Bard" };
+
+        public static readonly string[] RangerPromotions =
+            { "Energy Gunner", "Archer", "Gunner", "Virtuoso" };
+
+        public static readonly string[] SummonerPromotions =
+            { "Beast Tamer", "Advanced Summoner", "Tech Summoner" };
+
+        // Names a save may still carry from before a promotion was renamed or folded into
+        // another. The Infinity path became the Necromancer's; a Mage who had locked
+        // "Infinity Mage" continues as a Necromancer instead of silently losing the lock.
+        public static readonly Dictionary<string, string> LegacyPromotions =
+            new Dictionary<string, string>
+            {
+                { "Infinity Mage", "Necromancer" },
+            };
+
+        public static string[] PromotionsFor(SoulId activeSoul)
+        {
+            return activeSoul switch
+            {
+                SoulId.Warrior => WarriorPromotions,
+                SoulId.Mage => MagePromotions,
+                SoulId.Ranger => RangerPromotions,
+                SoulId.Summoner => SummonerPromotions,
+                _ => System.Array.Empty<string>()
+            };
+        }
+
         public static bool IsPromotionForSoul(
             SoulId activeSoul,
             string promotion)
         {
-            return activeSoul switch
+            return System.Array.IndexOf(PromotionsFor(activeSoul), promotion) >= 0;
+        }
+
+        // What a saved locked promotion should become on load: legacy names are carried to
+        // their successor, anything that is not a promotion of that Soul (a typo, a removed
+        // subclass, a hand-edited save) drops to None, so the affinity rule decides again.
+        public static string SanitizeLockedPromotion(
+            SoulId soul,
+            string saved)
+        {
+            if (string.IsNullOrEmpty(saved))
             {
-                SoulId.Warrior => promotion == "Swordsman" ||
-                    promotion == "Fighter" ||
-                    promotion == "Guardian" ||
-                    promotion == "Yoyo Master" ||
-                    promotion == "Berserker" ||
-                    promotion == "Stunner",
-                SoulId.Mage => promotion == "Elementalist" ||
-                    promotion == "Cursed Mage" ||
-                    promotion == "Necromancer" ||
-                    promotion == "Arcane Bard",
-                SoulId.Ranger => promotion == "Energy Gunner" ||
-                    promotion == "Archer" ||
-                    promotion == "Gunner" ||
-                    promotion == "Virtuoso",
-                SoulId.Summoner => promotion == "Beast Tamer" ||
-                    promotion == "Advanced Summoner" ||
-                    promotion == "Tech Summoner",
-                _ => false
-            };
+                return None;
+            }
+
+            if (LegacyPromotions.TryGetValue(saved, out string successor))
+            {
+                saved = successor;
+            }
+
+            return IsPromotionForSoul(soul, saved) ? saved : None;
         }
 
         public static string GetBaseClassName(SoulId activeSoul)

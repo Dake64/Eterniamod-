@@ -150,8 +150,16 @@ namespace Eternia.Content.Players
             return false;
         }
 
+        // Versioned like SubclassPlayer. The awarded list is a set of promotion NAMES; on load
+        // it is sanitised: names with no reward on the roster are dropped, duplicates collapse.
+        // Legacy names are deliberately NOT mapped to their successor here: a Mage who was
+        // handed the Infinity Tome never received the Necromancer's reward, so the migrated
+        // lock must still earn it. The old entry stays, harmless, since nothing awards it.
+        public const int SaveVersion = 1;
+
         public override void SaveData(TagCompound tag)
         {
+            tag["SaveVersion"] = SaveVersion;
             tag["AwardedPromotions"] = awardedPromotions;
         }
 
@@ -164,13 +172,42 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            int savedVersion = tag.ContainsKey("SaveVersion") ? tag.GetInt("SaveVersion") : 0;
+
             var saved =
                 tag.Get<List<string>>("AwardedPromotions");
 
-            if (saved != null)
+            if (saved == null)
             {
-                awardedPromotions.AddRange(saved);
+                return;
             }
+
+            foreach (string name in saved)
+            {
+                string sanitized = SanitizeAwardedPromotion(name);
+
+                if (sanitized != name)
+                {
+                    Mod.Logger.Info(
+                        $"[save] {Player.name}: awarded promotion '{name}' (save v{savedVersion}) -> '{sanitized ?? "dropped"}'");
+                }
+
+                if (sanitized != null && !awardedPromotions.Contains(sanitized))
+                {
+                    awardedPromotions.Add(sanitized);
+                }
+            }
+        }
+
+        // null = not a promotion this roster rewards; drop it.
+        public static string SanitizeAwardedPromotion(string name)
+        {
+            if (string.IsNullOrEmpty(name))
+            {
+                return null;
+            }
+
+            return GetReward(name).ItemType != 0 ? name : null;
         }
 
         private readonly struct PromotionReward

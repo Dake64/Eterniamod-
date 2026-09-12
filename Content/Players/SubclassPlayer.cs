@@ -144,8 +144,17 @@ namespace Eternia.Content.Players
             }
         }
 
+        // Saves carry raw promotion NAMES. If a promotion is renamed or folded into another
+        // (the Infinity path became the Necromancer's), a save written before the change holds
+        // a name no rule recognises, and the character sits in a state the game cannot
+        // reproduce. So the save is versioned, and every locked name is run through
+        // ClassPromotionRules.SanitizeLockedPromotion on load: legacy names move to their
+        // successor, unknown ones drop to None. Version 0 = saves written before this existed.
+        public const int SaveVersion = 1;
+
         public override void SaveData(TagCompound tag)
         {
+            tag["SaveVersion"] = SaveVersion;
             tag["LockedWarriorPromotion"] = lockedWarriorPromotion;
             tag["LockedMagePromotion"] = lockedMagePromotion;
             tag["LockedRangerPromotion"] = lockedRangerPromotion;
@@ -154,26 +163,42 @@ namespace Eternia.Content.Players
 
         public override void LoadData(TagCompound tag)
         {
+            int savedVersion = tag.ContainsKey("SaveVersion") ? tag.GetInt("SaveVersion") : 0;
+
             lockedWarriorPromotion =
-                GetSavedPromotion(tag, "LockedWarriorPromotion");
+                GetSavedPromotion(tag, "LockedWarriorPromotion", SoulId.Warrior, savedVersion);
 
             lockedMagePromotion =
-                GetSavedPromotion(tag, "LockedMagePromotion");
+                GetSavedPromotion(tag, "LockedMagePromotion", SoulId.Mage, savedVersion);
 
             lockedRangerPromotion =
-                GetSavedPromotion(tag, "LockedRangerPromotion");
+                GetSavedPromotion(tag, "LockedRangerPromotion", SoulId.Ranger, savedVersion);
 
             lockedSummonerPromotion =
-                GetSavedPromotion(tag, "LockedSummonerPromotion");
+                GetSavedPromotion(tag, "LockedSummonerPromotion", SoulId.Summoner, savedVersion);
         }
 
-        private static string GetSavedPromotion(
+        private string GetSavedPromotion(
             TagCompound tag,
-            string key)
+            string key,
+            SoulId soul,
+            int savedVersion)
         {
-            return tag.ContainsKey(key)
-                ? tag.GetString(key)
-                : ClassPromotionRules.None;
+            if (!tag.ContainsKey(key))
+            {
+                return ClassPromotionRules.None;
+            }
+
+            string saved = tag.GetString(key);
+            string sanitized = ClassPromotionRules.SanitizeLockedPromotion(soul, saved);
+
+            if (sanitized != saved)
+            {
+                Mod.Logger.Info(
+                    $"[save] {Player.name}: {key} '{saved}' (save v{savedVersion}) -> '{sanitized}'");
+            }
+
+            return sanitized;
         }
     }
 }
