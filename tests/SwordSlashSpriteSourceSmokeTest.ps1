@@ -156,6 +156,14 @@ foreach ($name in $allNames) {
 
         if ($filled -lt 60) { throw "$name.png is nearly empty ($filled px)." }
         if ($filled -ge $bmp.Width * $bmp.Height) { throw "$name.png is a solid filled rectangle -- a placeholder." }
+        # Terraria's pixel scale: every art pixel is a 2x2 block (decision-log, 2026-09-11). The
+        # slashes were the last projectile art still at 1x.
+        if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$name.png is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
+        for ($y = 0; $y -lt $bmp.Height; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+            $a = $bmp.GetPixel($x, $y); $b2 = $bmp.GetPixel($x + 1, $y); $c2 = $bmp.GetPixel($x, $y + 1); $d2 = $bmp.GetPixel($x + 1, $y + 1)
+            if ($a.A -lt 8 -and $b2.A -lt 8 -and $c2.A -lt 8 -and $d2.A -lt 8) { continue }
+            if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "$name.png is not 2x2-pure at ($x,$y); slash art is drawn at Terraria's 2x2 scale." }
+        } }
         if ($semi -gt 0) { throw "$name.png has $semi semi-transparent pixels; slash sprites are hard-edged pixel art (0% feathering in the reference)." }
         if ($colours.Count -lt 5) { throw "$name.png has only $($colours.Count) colours; a slash needs a rim, a body, a core and a hot tip (5+ tones), not a flat mask." }
         # A dark rim, or at least a real value range. The reference has both kinds: outlined

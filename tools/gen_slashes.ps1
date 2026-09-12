@@ -94,7 +94,12 @@ function Ramp($seed,$steps,$lo,$hi,$satLo,$satHi){
 # So each style here is: its own SILHOUETTE (a fang, a lens, an S, a chevron, a slab...),
 # rendered with a 7-tone ramp seeded from the weapon's OWN SlashColor read out of its .cs,
 # hue-shifted (shadows cool, highlights warm), a 1px dark outline, a bright core that
-# follows the leading edge, streaks, and per-style debris. Binary alpha, 1x pixels.
+# follows the leading edge, streaks, and per-style debris. Binary alpha.
+#
+# 2026-09-12: written as 2x2 blocks like every vanilla texture (see docs/decision-log.md, "La
+# escala de pixel de Terraria es 2x2"). The shape specs below stay in SHEET coordinates; the
+# renderer samples them at art resolution (half) and writes each art pixel as a 2x2 block, so
+# the files keep their size and CrimsonSlash's reach/scale arithmetic is untouched.
 #
 # All sprites point +x (the code sets rotation = velocity.ToRotation()), except the two
 # Soul arcs which point -y (their code adds PiOver2).
@@ -171,11 +176,13 @@ function Hn($x,$y,$s){ $v=[Math]::Sin($x*12.9898+$y*78.233+$s*37.719)*43758.5453
 # $spec: @{ W;H; In={param($x,$y)}; Up=$false; Outline=$true; Streak='radial'|'linear'|'none';
 #           Cx;Cy (streak centre); Core=3; Cinders=@(@(x,y,level)...); Seed=Color; Name }
 function Render($spec){
-  $cw=$spec.W; $chh=$spec.H
+  $sheetW=$spec.W; $sheetH=$spec.H
+  # the art grid: half the sheet; every art pixel becomes a 2x2 block on the way out
+  $cw=[int][Math]::Ceiling($sheetW/2.0); $chh=[int][Math]::Ceiling($sheetH/2.0)
   $ramp = Ramp $spec.Seed 7 0.12 0.94 1.15 0.50
   $inside = New-Object 'bool[,]' $cw,$chh
   for($y=0;$y -lt $chh;$y++){ for($x=0;$x -lt $cw;$x++){
-    $inside[$x,$y] = [bool](& $spec.In ($x+0.5) ($y+0.5))
+    $inside[$x,$y] = [bool](& $spec.In (($x+0.5)*2.0) (($y+0.5)*2.0))
   }}
   # chamfer distance to the outside (4-neighbour), boundary pixels = 0
   $dist = New-Object 'int[,]' $cw,$chh
@@ -202,35 +209,37 @@ function Render($spec){
   for($y=0;$y -lt $chh;$y++){ for($x=0;$x -lt $cw;$x++){ if($inside[$x,$y]){ if($x -lt $minX){$minX=$x}; if($x -gt $maxX){$maxX=$x}; if($y -lt $minY){$minY=$y}; if($y -gt $maxY){$maxY=$y} } } }
   if($maxX -lt 0){ throw "$($spec.Name): empty shape" }
 
-  $core = if($spec.Core){$spec.Core}else{3.0}
+  $coreSheet = if($spec.Core){$spec.Core}else{3.0}
+  $core = [Math]::Max(1.0, $coreSheet / 2.0)   # thresholds were tuned in sheet px; the field is in art px now
   $outline = if($spec.ContainsKey('Outline')){$spec.Outline}else{$true}
   $streakMode = if($spec.Streak){$spec.Streak}else{'radial'}
-  $bmp = New-Object System.Drawing.Bitmap $cw,$chh
+  $bmp = New-Object System.Drawing.Bitmap ($cw*2),($chh*2)
+  $put = { param($px,$py,$col) $bmp.SetPixel($px*2,$py*2,$col); $bmp.SetPixel($px*2+1,$py*2,$col); $bmp.SetPixel($px*2,$py*2+1,$col); $bmp.SetPixel($px*2+1,$py*2+1,$col) }
   for($y=0;$y -lt $chh;$y++){ for($x=0;$x -lt $cw;$x++){
     if(-not $inside[$x,$y]){ continue }
     $d=$dist[$x,$y]
     $lead = if($spec.Up){ ($maxY-$y)/[double][Math]::Max(1,($maxY-$minY)) } else { ($x-$minX)/[double][Math]::Max(1,($maxX-$minX)) }
     # The outline stops short of the leading edge: the front burns through it (the reference's
     # white leading rims), and a 1px tip would otherwise be nothing but outline.
-    if($d -eq 0 -and $outline -and $lead -le 0.88){ $bmp.SetPixel($x,$y,$ramp[0]); continue }
+    if($d -eq 0 -and $outline -and $lead -le 0.88){ & $put $x $y $ramp[0]; continue }
     $cv = [Math]::Min(1.0, [Math]::Max(0.0,($d-1))/$core)
     # The core brightens with thickness, but LESS at the trailing end: a claw's thick base must
     # not outglow its tip. Energy gathers at the front.
     $v = 0.22 + 0.30*$lead + 0.42*$cv*(0.35+0.65*$lead)
     # streaks: bright strands raking through the body
     if($streakMode -ne 'none' -and $d -ge 1){
-      if($streakMode -eq 'radial'){ $ang=[Math]::Atan2($y-$spec.Cy,$x-$spec.Cx); $sv=[Math]::Sin($ang*$spec.StreakK + (Dd $x $y $spec.Cx $spec.Cy)*0.35) }
-      else { $sv=[Math]::Sin($y*0.75 + $x*0.28 + 1.3) }
+      if($streakMode -eq 'radial'){ $sx=($x+0.5)*2.0; $sy=($y+0.5)*2.0; $ang=[Math]::Atan2($sy-$spec.Cy,$sx-$spec.Cx); $sv=[Math]::Sin($ang*$spec.StreakK + (Dd $sx $sy $spec.Cx $spec.Cy)*0.35) }
+      else { $sv=[Math]::Sin($y*1.5 + $x*0.56 + 1.3) }
       if($sv -gt 0.62){ $v += 0.16*(0.4+0.6*$lead) } elseif($sv -lt -0.72){ $v -= 0.10 }
     }
     if($lead -gt 0.88){ $v = [Math]::Max($v, 0.92) }   # hot tip on the leading edge, outline included
     if($v -gt 1.0){$v=1.0}; if($v -lt 0.0){$v=0.0}
     $lvl = 1 + [int][Math]::Floor($v*5.999)
     if($lvl -gt 6){$lvl=6}
-    $bmp.SetPixel($x,$y,$ramp[$lvl])
+    & $put $x $y $ramp[$lvl]
   }}
   # cinders / motes: tiny detached bits with no outline
-  if($spec.Cinders){ foreach($c in $spec.Cinders){ $px=[int]$c[0];$py=[int]$c[1]; if($px -ge 0 -and $py -ge 0 -and $px -lt $cw -and $py -lt $chh){ $bmp.SetPixel($px,$py,$ramp[[int]$c[2]]) } } }
+  if($spec.Cinders){ foreach($c in $spec.Cinders){ $px=[int][Math]::Floor($c[0]/2.0);$py=[int][Math]::Floor($c[1]/2.0); if($px -ge 0 -and $py -ge 0 -and $px -lt $cw -and $py -lt $chh){ & $put $px $py $ramp[[int]$c[2]] } } }
   $bmp.Save((Join-Path $outDir ($spec.Name+".png")),[System.Drawing.Imaging.ImageFormat]::Png)
   return $bmp
 }
@@ -283,10 +292,12 @@ $made += Render @{ Name='Seeding'; W=52; H=52; Seed=$seedOf.Seeding; Cx=20; Cy=2
     $false } }
 
 # QUICK -- Bonewarden Sabre. A short dry cut: a thin sliver with two notches, bone-white.
+# (Thickened from 3.6 to 5.2 for the 2x2 pass: at art resolution a 3.6px lens was rim and
+# nothing else -- four tones, no body.)
 $made += Render @{ Name='Quick'; W=48; H=24; Seed=$seedOf.Quick; Streak='none'; Core=2
   In={ param($x,$y)
-    if(LensIn $x $y 25 12 22 3.6){ return -not ((CircIn $x $y 16 8.8 1.8) -or (CircIn $x $y 30 8.8 1.8)) }
-    CircIn $x $y 4 15 1.6 } }   # one chip knocked loose
+    if(LensIn $x $y 25 12 22 5.2){ return -not ((CircIn $x $y 16 7.6 2.2) -or (CircIn $x $y 30 7.6 2.2)) }
+    CircIn $x $y 4 16 2.0 } }   # one chip knocked loose
 
 # BRAKING -- Revenite Cleaver. A wedge: blunt heavy head, tail tapering behind it.
 $made += Render @{ Name='Braking'; W=52; H=40; Seed=$seedOf.Braking; Streak='linear'; Core=4
@@ -327,11 +338,13 @@ $made += Render @{ Name='Return'; W=48; H=48; Seed=$seedOf.Return; Streak='linea
   In={ param($x,$y) (SegIn $x $y 41 24 9 6 5.5 4.2) -or (SegIn $x $y 41 24 9 42 5.5 4.2) -or (CircIn $x $y 41 24 5.5) } }
 
 # HOMING -- Chlorophyte Hemoblade. A leaf: pointed tip, a midrib, a short stem.
-$made += Render @{ Name='Homing'; W=44; H=32; Seed=$seedOf.Homing; Streak='none'; Core=6
+# (Two veins instead of four for the 2x2 pass: four cut the leaf into strips too thin to hold
+# a body tone at art resolution.)
+$made += Render @{ Name='Homing'; W=44; H=32; Seed=$seedOf.Homing; Streak='none'; Core=4
   In={ param($x,$y)
-    if(LensIn $x $y 24 16 19 8){
+    if(LensIn $x $y 24 16 19 8.5){
       # veins: dark lines angled off the midrib toward the tip
-      foreach($v in @(@(18,16,26,9),@(18,16,26,23),@(28,16,35,11),@(28,16,35,21))){ if(SegIn $x $y $v[0] $v[1] $v[2] $v[3] 0.55 0.55){ return $false } }
+      foreach($v in @(@(17,16,27,8),@(17,16,27,24))){ if(SegIn $x $y $v[0] $v[1] $v[2] $v[3] 0.55 0.55){ return $false } }
       return $true
     }
     SegIn $x $y 6 16 1 16 1.4 0.8 } }
@@ -359,7 +372,7 @@ $made += Render @{ Name='Mark'; W=52; H=52; Seed=$seedOf.Mark; Cx=20; Cy=26; Str
 $made += Render @{ Name='Phantom'; W=56; H=48; Seed=$seedOf.Phantom; Cx=20; Cy=24; StreakK=12; Core=2; Outline=$false
   In={ param($x,$y)
     # the arc itself frays at the horns
-    if(ArcIn $x $y 22 24 24 -58 58 3.0 3.0){
+    if(ArcIn $x $y 22 24 24 -58 58 3.8 3.8){   # 3.0 -> 3.8 for the 2x2 pass: a 3px arc held four tones at art resolution
       $ang=[Math]::Abs([Math]::Atan2($y-24,$x-22))*180.0/[Math]::PI
       if($ang -lt 36){ return $true }
       return ((Hn ([int]($x/2)) ([int]($y/2)) 9) -gt 0.30)

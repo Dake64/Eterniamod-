@@ -15,6 +15,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Los 22 tajos de las katanas, a 2x2
+
+- Objetivo: tercer bloque de "dale con todo". Los tajos eran el ultimo arte de proyectil a 1x.
+- Cambio: tools/gen_slashes.ps1 muestrea cada forma a resolucion de arte (la mitad del lienzo)
+  y escribe cada pixel de arte como bloque 2x2. Las especificaciones de forma siguen en
+  coordenadas de hoja, asi que los archivos conservan su tamano y CrimsonSlash no cambia
+  (reach/scale intactos). Umbrales de nucleo divididos entre 2; estrias en coordenadas de hoja.
+- Tres formas eran demasiado finas para tener cuerpo a resolucion de arte (cuatro tonos, solo
+  borde) y se engordaron: Quick (lente 3,6 -> 5,2), Homing (dos venas en vez de cuatro, lente
+  8 -> 8,5, Core 6 -> 4), Phantom (arco 3,0 -> 3,8).
+- Tests: SwordSlashSpriteSourceSmokeTest exige ahora pureza 2x2 en los 22 (roto con un pixel
+  1x: caza); el resto de sus comprobaciones (5+ tonos, punta caliente, orientacion, distintos,
+  matiz = SlashColor del arma) siguen pasando con el arte nuevo.
+- Verificacion: suite 137/137.
+
 ## 2026-09-12 - Sprites para 22 proyectiles: los cinco bolts base eran el logo "MOD" de tModLoader
 
 - Objetivo: segundo bloque de "dale con todo" (sprites que faltan).
