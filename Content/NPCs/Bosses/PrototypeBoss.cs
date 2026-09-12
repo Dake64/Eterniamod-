@@ -73,11 +73,29 @@ namespace Eternia.Content.NPCs.Bosses
         private int invulnTimer;
         private float coreGlow;
 
+        // Each body sheet is four frames of an idle (tools/gen_bosses.ps1): the machine hovers,
+        // the socket lamps chase, 01's visor scans and its torn cables swing, 02's vents and
+        // thrusters pulse and its socket rays turn. FindFrame cycles them; phase 3 runs faster.
+        public const int Frames = 4;
+
         public override void SetStaticDefaults()
         {
-            Main.npcFrameCount[Type] = 1;
+            Main.npcFrameCount[Type] = Frames;
             NPCID.Sets.BossBestiaryPriority.Add(Type);
             NPCID.Sets.MPAllowedEnemies[Type] = true;
+        }
+
+        public override void FindFrame(int frameHeight)
+        {
+            int ticksPerFrame = phase >= 3 ? 5 : 8;
+
+            NPC.frameCounter++;
+
+            if (NPC.frameCounter >= ticksPerFrame)
+            {
+                NPC.frameCounter = 0;
+                NPC.frame.Y = (NPC.frame.Y + frameHeight) % (frameHeight * Frames);
+            }
         }
 
         // No Texture override any more. Each Prototype autoloads its own body from beside
@@ -567,7 +585,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             int frames = System.Math.Max(1, Main.npcFrameCount[Type]);
             int frameHeight = body.Height / frames;
-            Rectangle src = new Rectangle(0, 0, body.Width, frameHeight);
+            Rectangle src = new Rectangle(0, NPC.frame.Y, body.Width, frameHeight);
 
             const float scale = 1f;
             Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f);

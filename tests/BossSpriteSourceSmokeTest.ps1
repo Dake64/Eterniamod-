@@ -144,6 +144,26 @@ foreach ($boss in $bosses) {
     }
 }
 
+# The bodies are four-frame idle sheets (tools/gen_bosses.ps1): 160 wide, 4 x 160 tall, the
+# frames not identical (it animates), and the boss declares, cycles and draws them.
+foreach ($boss in $bosses) {
+    $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
+    try {
+        if ($bmp.Height -ne $bmp.Width * 4) { throw "$boss.png is $($bmp.Width)x$($bmp.Height); the body is a sheet of 4 frames of $($bmp.Width)x$($bmp.Width)." }
+        $fh = $bmp.Height / 4
+        $sigs = @{}
+        for ($f = 0; $f -lt 4; $f++) {
+            $sb = New-Object System.Text.StringBuilder
+            for ($y = $f * $fh; $y -lt ($f + 1) * $fh; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) { [void]$sb.Append($bmp.GetPixel($x, $y).ToArgb()) } }
+            $sigs[$sb.ToString()] = $true
+        }
+        if ($sigs.Count -lt 3) { throw "$boss.png: its frames are (nearly) identical; the idle does not animate." }
+    } finally { $bmp.Dispose() }
+}
+if ($baseSrc -notmatch 'public const int Frames = 4;' -or $baseSrc -notmatch 'Main\.npcFrameCount\[Type\] = Frames;') { throw "PrototypeBoss must declare the 4-frame sheet (Main.npcFrameCount[Type] = Frames)." }
+if ($baseSrc -notmatch 'public override void FindFrame\(int frameHeight\)' -or $baseSrc -notmatch 'NPC\.frame\.Y = \(NPC\.frame\.Y \+ frameHeight\) % \(frameHeight \* Frames\);') { throw "PrototypeBoss.FindFrame must cycle NPC.frame.Y through the sheet." }
+if ($baseSrc -notmatch 'new Rectangle\(0, NPC\.frame\.Y, body\.Width, frameHeight\)') { throw "PrototypeBoss.PreDraw must draw the current frame (NPC.frame.Y), not always frame 0." }
+
 # Terraria's pixel scale is 2x2 (decision-log, 2026-09-11); the bosses were the last big art
 # drawn at 1x, a high-resolution render pasted on a low-resolution game. Bodies, icons and the
 # core glow (whose alpha steps in rings) are all 2x2 blocks now (tools/gen_bosses.ps1).

@@ -34,7 +34,10 @@ $rivet  = '7A8694'
 function Rivets($g,$pts){ foreach ($p in $pts) { Px $g $p[0] $p[1] 'rivet' } }
 
 # ============================== PROTOTYPE-01 ==============================
-function Draw01($g){
+function Draw01($g,$f){
+  $bob = @(0,1,0,-1)[$f]              # the whole frame hovers; the sheet is drawn with y already shifted
+  $lampOn = $f % 6                      # the socket lamps chase around the rim
+  $sway = @(0,1,0,-1)[$f]              # the torn cables swing
   # legs: stubby pistons, the right foot a bigger plate than the left (it was never finished)
   Box $g 24 58 33 70 'steel2'; Box $g 22 70 36 74 'steel'
   Box $g 46 58 55 68 'steel2'; Box $g 43 68 60 74 'steel'
@@ -47,9 +50,9 @@ function Draw01($g){
   Rivets $g @(@(23,28),@(30,28),@(50,28),@(57,28),@(23,52),@(57,52),@(23,40),@(57,40))
   # the core socket: a round cavity with a bright lit rim (DrawCore burns inside it)
   Ellipse $g 40 37 9.5 9.5 'ring'; Ellipse $g 40 37 7.5 7.5 'cavity'; Ellipse $g 40 37 3.2 3.2 'hot'
-  foreach ($a in 0,60,120,180,240,300) { $r=[Math]::PI*$a/180; Px $g (40+8.6*[Math]::Cos($r)) (37+8.6*[Math]::Sin($r)) 'lamp' }
-  # head: boxy, off-centre, one visor
-  Box $g 30 8 52 22 'steel'; Box $g 33 11 49 20 'steel2'; Box $g 33 14 49 16 'visor'; Px $g 42 15 'hot'
+  for ($i=0;$i -lt 6;$i++) { $r=[Math]::PI*$i*60/180; $lampKey = if (($i % 3) -eq ($f % 3)) { 'hot' } else { 'lamp' }; Px $g (40+8.6*[Math]::Cos($r)) (37+8.6*[Math]::Sin($r)) $lampKey }
+  # head: boxy, off-centre, one visor whose light scans across
+  Box $g 30 8 52 22 'steel'; Box $g 33 11 49 20 'steel2'; Box $g 33 14 49 16 'visor'; Px $g (36+$f*3) 15 'hot'
   Box $g 28 20 54 22 'dark'; Rivets $g @(@(31,9),@(51,9),@(31,21),@(51,21))
   Seg $g 46 8 49 3 1.6 'steel2'   # one bent antenna
   # left arm (screen left): whole, heavy, a claw at the end
@@ -59,20 +62,23 @@ function Draw01($g){
   # right arm: snapped off at the elbow, cables hanging
   Box $g 64 24 76 34 'steel'; Box $g 66 34 75 44 'steel2'
   Poly $g @(66,44,75,44,74,47,70,45,68,48,66,46) 'dark'
-  Seg $g 69 46 68 56 1 'cable'; Seg $g 72 46 74 54 1 'cable2'; Px $g 68 57 'spark'; Px $g 74 55 'spark'
+  Seg $g 69 46 (68+$sway) 56 1 'cable'; Seg $g 72 46 (74-$sway) 54 1 'cable2'; if ($f % 2 -eq 0) { Px $g (68+$sway) 57 'spark' } else { Px $g (74-$sway) 55 'spark' }
   Rivets $g @(@(66,26),@(74,26))
 }
 
 # ============================== PROTOTYPE-02 ==============================
-function Draw02($g){
+function Draw02($g,$f){
+  $bob = @(0,1,0,-1)[$f]
+  $vent = $f % 2                        # the vent slots pulse in alternation
+  $rayTurn = $f * 15                    # the socket rays turn
   # legs: jointed, on thruster feet
   Poly $g @(26,56,34,56,32,66,24,66) 'steel2'; Poly $g @(46,56,54,56,56,66,48,66) 'steel2'
   Box $g 22 66 36 71 'steel'; Box $g 44 66 58 71 'steel'
-  Box $g 25 71 33 74 'nozzle'; Box $g 47 71 55 74 'nozzle'; Px $g 29 75 'glow'; Px $g 51 75 'glow'
+  Box $g 25 71 33 74 'nozzle'; Box $g 47 71 55 74 'nozzle'; $flame = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }; Px $g 29 75 $flame; Px $g 51 75 $flame
   # vent stacks on the shoulders, slots lit purple
   Box $g 8 14 20 40 'steel2'; Box $g 60 14 72 40 'steel2'
   Box $g 7 12 21 15 'steel'; Box $g 59 12 73 15 'steel'
-  foreach ($y in @(18,22,26,30,34)) { Box $g 10 $y 18 $y 'glow'; Box $g 62 $y 70 $y 'glow' }
+  $k=0; foreach ($y in @(18,22,26,30,34)) { $key = if (($k % 2) -eq $vent) { 'glow' } else { 'glowdim' }; Box $g 10 $y 18 $y $key; Box $g 62 $y 70 $y $key; $k++ }
   # torso: angular chest, symmetric
   Poly $g @(18,22,62,22,64,40,58,58,22,58,16,40) 'steel'
   Poly $g @(22,26,58,26,60,40,55,55,25,55,20,40) 'steel2'
@@ -81,14 +87,14 @@ function Draw02($g){
   # the socket: hexagonal, with rays
   Poly $g @(40,26.5,49,31.5,49,42.5,40,47.5,31,42.5,31,31.5) 'ring'
   Poly $g @(40,29,46.5,32.5,46.5,41.5,40,45,33.5,41.5,33.5,32.5) 'cavity'
-  foreach ($a in 0,60,120,180,240,300) { $r=[Math]::PI*$a/180; Seg $g 40 37 (40+6.5*[Math]::Cos($r)) (37+6.5*[Math]::Sin($r)) 0.8 'ray' }
+  foreach ($a in 0,60,120,180,240,300) { $r=[Math]::PI*($a+$rayTurn)/180; Seg $g 40 37 (40+6.5*[Math]::Cos($r)) (37+6.5*[Math]::Sin($r)) 0.8 'ray' }
   Ellipse $g 40 37 2.6 2.6 'hot'
   # drone pods on the flanks
   Ellipse $g 12 48 5.5 6.5 'pod'; Ellipse $g 68 48 5.5 6.5 'pod'; Px $g 12 48 'lamp'; Px $g 68 48 'lamp'
   # head: sleek, two antennae, purple visor
   Poly $g @(30,10,50,10,52,22,28,22) 'steel'; Poly $g @(32,12,48,12,50,20,30,20) 'steel2'
   Box $g 32 15 48 16 'visor'; Px $g 36 15 'hot'; Px $g 44 15 'hot'
-  Seg $g 34 10 30 2 1.4 'steel2'; Seg $g 46 10 50 2 1.4 'steel2'; Px $g 30 1 'glow'; Px $g 50 1 'glow'
+  Seg $g 34 10 30 3 1.4 'steel2'; Seg $g 46 10 50 3 1.4 'steel2'; if ($f % 2 -eq 0) { Px $g 30 2 'glow' } else { Px $g 50 2 'glow' }
   # pincer arms
   Box $g 2 26 10 34 'steel'; Box $g 3 34 9 54 'steel2'; Box $g 70 26 78 34 'steel'; Box $g 71 34 77 54 'steel2'
   Poly $g @(2,54,6,54,4,66,1,60) 'claw'; Poly $g @(7,54,11,54,12,62,8,66) 'claw'
@@ -97,15 +103,29 @@ function Draw02($g){
 }
 
 $pal01 = @{ steel=$steel; steel2=$steel2; dark=$dark; rivet=$rivet; piston=(Tone '6A7280' 0.3 0.3); ring=(Tone '4A5260' 0.35 0.4); cavity='0C1016'; hot='E8FBFF'; lamp='40D8FF'; visor='0A2030'; claw=(Tone '2E3440' 0.3 0.4); cable='C06A20'; cable2='40A0C0'; spark='FFFFFF' }
-$pal02 = @{ steel=$steel; steel2=$steel2; dark=$dark; rivet=$rivet; nozzle=(Tone '2A2E38' 0.3 0.4); glow='B040FF'; ring=(Tone '4A4260' 0.35 0.4); cavity='0C0A16'; ray='8030D0'; hot='F4E8FF'; pod=(Tone '303646' 0.3 0.4); lamp='C060FF'; visor='1A0A30'; claw=(Tone '2E3440' 0.3 0.4) }
+$pal02 = @{ steel=$steel; steel2=$steel2; dark=$dark; rivet=$rivet; nozzle=(Tone '2A2E38' 0.3 0.4); glow='B040FF'; glowdim='6A2A9A'; ring=(Tone '4A4260' 0.35 0.4); cavity='0C0A16'; ray='8030D0'; hot='F4E8FF'; pod=(Tone '303646' 0.3 0.4); lamp='C060FF'; visor='1A0A30'; claw=(Tone '2E3440' 0.3 0.4) }
 
+# Four frames of an idle, stacked (Main.npcFrameCount = 4; PrototypeBoss.FindFrame cycles):
+# the whole machine hovers one art pixel up and down (applied as a row offset when the frames
+# are stacked, so the draw code stays in one coordinate system), the socket lamps chase, 01's
+# visor scans and its torn cables swing and spark, 02's vent slots and thruster pulse, its
+# antenna lamps alternate and its socket rays turn.
+$Frames = 4
 $made=@()
-foreach ($b in @(@{n='Prototype01'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','lamp','spark','cable','cable2')}, @{n='Prototype02'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','lamp','glow','ray')})) {
-  $g = NewGrid 80 80
-  & $b.draw $g
-  $bmp = Finish $g $b.pal '0E1014' $b.noRim
-  SavePng $bmp (Join-Path $dir ($b.n + ".png")); $made += @{N=$b.n;B=$bmp;F=1}
-  Write-Host ("  {0,-18} {1}x{2}" -f $b.n,$bmp.Width,$bmp.Height)
+foreach ($b in @(@{n='Prototype01'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','lamp','spark','cable','cable2')}, @{n='Prototype02'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','lamp','glow','glowdim','ray')})) {
+  $sheet = New-Object System.Drawing.Bitmap 160,(160*$Frames)
+  $gr=[System.Drawing.Graphics]::FromImage($sheet); $gr.CompositingMode=[System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+  for ($f=0;$f -lt $Frames;$f++){
+    $g = NewGrid 80 80
+    & $b.draw $g $f
+    $frameBmp = Finish $g $b.pal '0E1014' $b.noRim
+    $bob = @(0,1,0,-1)[$f]
+    $gr.DrawImageUnscaled($frameBmp, 0, $f*160 + $bob*2)
+    $frameBmp.Dispose()
+  }
+  $gr.Dispose()
+  SavePng $sheet (Join-Path $dir ($b.n + ".png")); $made += @{N=$b.n;B=$sheet;F=$Frames}
+  Write-Host ("  {0,-18} {1}x{2}  ({3} frames of 160x160)" -f $b.n,$sheet.Width,$sheet.Height,$Frames)
 }
 
 # ---- boss-bar icons: the heads alone at 18x18 art
@@ -129,5 +149,5 @@ for ($y=0;$y -lt 16;$y++){ for ($x=0;$x -lt 16;$x++){
 } }
 SavePng $core (Join-Path $dir "PrototypeCore.png"); $made += @{N='PrototypeCore';B=$core;F=1}
 
-Montage $made (Join-Path $env:TEMP "eternia_bosses_preview.png") 2 5
+Montage $made (Join-Path $env:TEMP "eternia_bosses_preview.png") 2 3
 Write-Host ("{0} boss sprites (preview: {1}\eternia_bosses_preview.png)" -f $made.Count,$env:TEMP)
