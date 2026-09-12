@@ -144,6 +144,21 @@ foreach ($boss in $bosses) {
     }
 }
 
+# Terraria's pixel scale is 2x2 (decision-log, 2026-09-11); the bosses were the last big art
+# drawn at 1x, a high-resolution render pasted on a low-resolution game. Bodies, icons and the
+# core glow (whose alpha steps in rings) are all 2x2 blocks now (tools/gen_bosses.ps1).
+foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png")) {
+    $bmp = Read-Bitmap (Join-Path $bossDir $file)
+    try {
+        if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$file is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
+        for ($y = 0; $y -lt $bmp.Height; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+            $a = $bmp.GetPixel($x, $y); $b2 = $bmp.GetPixel($x + 1, $y); $c2 = $bmp.GetPixel($x, $y + 1); $d2 = $bmp.GetPixel($x + 1, $y + 1)
+            if ($a.A -eq 0 -and $b2.A -eq 0 -and $c2.A -eq 0 -and $d2.A -eq 0) { continue }
+            if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "$file is not 2x2-pure at ($x,$y); boss art is drawn at Terraria's 2x2 scale." }
+        } }
+    } finally { $bmp.Dispose() }
+}
+
 $icon01 = (Get-FileHash (Join-Path $bossDir "Prototype01_Head_Boss.png") -Algorithm MD5).Hash
 $icon02 = (Get-FileHash (Join-Path $bossDir "Prototype02_Head_Boss.png") -Algorithm MD5).Hash
 if ($icon01 -eq $icon02) {

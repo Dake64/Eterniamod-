@@ -15,6 +15,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Prototype-01 y 02 a 2x2 (cuerpos, iconos de barra, nucleo)
+
+- Objetivo: cuarto bloque de "dale con todo". Los jefes eran el ultimo arte grande a 1x
+  (160x160 con 160 px de arte por lado): un render de alta resolucion pegado sobre un juego de
+  baja. Sus generadores no estaban en el repo.
+- Arte: tools/gen_bosses.ps1 (nuevo, sobre sprite-kit), mismos disenos redibujados a 80x80 de
+  arte -> 160x160. Prototype-01: torso-losa asimetrico remachado, cabeza cuadrada con un visor
+  cian, un brazo entero con garra y el otro ARRANCADO por el codo con cables colgando, patas
+  de piston con pies desparejos, zocalo redondo en el pecho (DrawCore quema el Soul en
+  centro + (0,-6)). Prototype-02: simetrico, cabeza fina con dos antenas y visor morado, dos
+  chimeneas de ventilacion con ranuras encendidas, una vaina de dron por flanco, brazos de
+  pinza, patas articuladas sobre toberas, zocalo hexagonal con rayos. Iconos de barra = solo
+  las cabezas (18x18 de arte -> 36x36). PrototypeCore: bola blanca con alfa en anillos, cada
+  anillo en bloques 2x2 (DrawCore la escala y tine).
+- Conservado del test viejo: masa OSCURA (luminancia media < 90) con luces calientes (pico
+  > 180), siluetas distintas, sin tocar el borde del lienzo, >= 80x100 de caja.
+- Tests: BossSpriteSourceSmokeTest exige pureza 2x2 en los 5 archivos (roto con un pixel 1x:
+  caza); todo lo anterior sigue pasando.
+- Verificacion: suite 137/137.
+
 ## 2026-09-12 - Los 22 tajos de las katanas, a 2x2
 
 - Objetivo: tercer bloque de "dale con todo". Los tajos eran el ultimo arte de proyectil a 1x.
