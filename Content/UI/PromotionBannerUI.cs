@@ -11,22 +11,34 @@ namespace Eternia.Content.UI
     // The banner half of the Awakening. The ceremony (Content.Systems.AwakeningCeremony) plays the
     // build-up and the flash, then raises this banner as the flash clears. It names your subclass
     // AND the signature mechanic you were just handed -- the one thing nothing else explains.
+    //
+    // The same banner announces the DEEPENING of that mechanic at Plantera and the Moon Lord
+    // (MechanicDeepeningPlayer): only the eyebrow changes, from "THE SOUL HAS CHOSEN" to "YOUR
+    // MECHANIC DEEPENS", so the player recognises the moment as the same kind of moment.
     public class PromotionBannerUI : ModSystem
     {
+        private const string AwakeningEyebrow = "THE SOUL HAS CHOSEN";
+
         // Long enough to actually READ the how-it-works line, not just glimpse the name.
         private const int DisplayTicks = 420;
 
         private static int remainingTicks;
+        private static string eyebrowLine = AwakeningEyebrow;
         private static string subclassName = string.Empty;
         private static string mechanicLine = string.Empty;
         private static string creedLine = "A new path awakens";
         private static string howLine = string.Empty;
         private static Color accent = Color.Gold;
 
+        // A second ceremony must wait for this one to leave the screen.
+        public static bool IsShowing => remainingTicks > 0;
+
         // Stash what to say without raising the banner yet -- the ceremony fires it at the burst.
         public static void Prepare(
-            string subclass, string mechanic, string creed, string how, Color accentColor)
+            string subclass, string mechanic, string creed, string how, Color accentColor,
+            string eyebrow = AwakeningEyebrow)
         {
+            eyebrowLine = string.IsNullOrEmpty(eyebrow) ? AwakeningEyebrow : eyebrow;
             subclassName = subclass;
             mechanicLine = mechanic ?? string.Empty;
             creedLine = string.IsNullOrEmpty(creed) ? "A new path awakens" : creed;
@@ -143,7 +155,7 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                "THE SOUL HAS CHOSEN",
+                eyebrowLine,
                 new Rectangle(panel.X, panel.Y + 12, panel.Width, 20),
                 EterniaUI.MutedText * alpha,
                 0.55f);

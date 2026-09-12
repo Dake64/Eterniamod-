@@ -69,6 +69,12 @@ Siempre te avisa qué pasa:
 | **Hemorragia** | Plantera | Radio 28. La ejecución **hace sangrar la zona ella sola** |
 | **Aniquilación** | Moon Lord | Radio 40. Lo que quede bajo 25% de vida **muere al instante** (jefes exentos) |
 
+> 🔔 **Cómo te enteras (desde el 12-09-2026):** al morir Plantera (y luego Moon Lord), unos dos
+> segundos después se repite la ceremonia del Despertar con el rótulo **YOUR MECHANIC DEEPENS**:
+> el banner dice **HEMORRHAGE** (o **ANNIHILATION**) y explica en una línea qué cambió; el chat lo
+> repite por si lo pierdes entre el loot. Sale una sola vez por personaje y por nivel; si tu mundo
+> ya iba por Plantera, lo verás al entrar la próxima vez.
+
 ## 7. El árbol de pasivas (rama de Sangrado)
 
 Súbela en orden. Los más rentables:

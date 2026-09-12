@@ -15,6 +15,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: matar a Plantera no anunciaba la Hemorragia
+
+- Reporte del dueno: "cuando derroto a Plantera no me dice nada de la hemorragia que
+  desbloquie". MechanicTier lee el mundo (downedPlantBoss / downedMoonlord) y todas las
+  mecanicas crecian en silencio; la del Espadachin cambia de COMPORTAMIENTO (la Q sangra la
+  zona sola) y nadie lo decia. Solo el Eternal lo insinuaba si le preguntabas.
+- Cambio: la CEREMONIA del Despertar se reutiliza para el ahondamiento.
+  - PromotionBannerUI: parametro `eyebrow` (por defecto THE SOUL HAS CHOSEN; aqui YOUR MECHANIC
+    DEEPENS) y `IsShowing`.
+  - AwakeningCeremony.BeginDeepening(subclase, tier): misma luz que se recoge, flash, rugido,
+    sacudida y banner; texto por subclase y tier en TryDeepening. Espadachin: HEMORRHAGE
+    ("bleeds everything within 28 tiles BY ITSELF") y ANNIHILATION ("reaches 40 tiles and
+    outright KILLS anything under 25% life"). Las demas subclases citan los numeros de
+    MechanicTierPlayer para SU mecanica (Fighter: +3 combo y +1 s; Guardian: +10 % aura y
+    +12 % radio; Archer: +20 % carga, -15 % perdida, +10 % Perfect Shot...). Cursed Mage e
+    Infinity Mage no reciben banner porque el tier no les hace nada (mejor silencio que una
+    promesa falsa; queda como hueco conocido). Se repite en chat.
+  - MechanicDeepeningPlayer (nuevo): guarda `AnnouncedMechanicTier` por personaje (default
+    Awakened para saves viejos: al entrar a un mundo ya post-Plantera lo ves una vez); dispara
+    2 s despues del cambio de tier, solo jugador local, solo con subclase promovida real (mismo
+    test que PromotionRewardPlayer) y nunca encima del Despertar (IsRunning / IsShowing).
+- Tests: MechanicDeepeningSourceSmokeTest (nuevo): guardado, gates, eyebrow, chat, radios y
+  umbral del Espadachin leidos de SwordsmanSkillPlayer (448/640 px -> 28/40 tiles, 0.25),
+  cada GetModPlayer<X> de MechanicTierPlayer tiene leccion, numeros 20/15/10 espejados, `_ =>
+  null`. Roto 3 veces a proposito: caza. Suite 141/141.
+- Docs: guia §6 (repo) y guia publicada (callout bajo la tabla de niveles y nota en Plantera).
+
 ## 2026-09-12 - Playtest: el tajo del Sanguine Cleaver no alcanzaba a los Gemelos
 
 - Reporte del dueno: "cuando me enfrento a los The Twins no alcanzo a pegarles". El estilo Wide

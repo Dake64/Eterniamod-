@@ -37,11 +37,12 @@ namespace Eternia.Content.Systems
         private static bool Running => elapsed > 0 && elapsed <= TotalTicks;
         private static bool InGather => elapsed <= GatherTicks;
 
+        // A second ceremony (the deepening at Plantera / the Moon Lord) must queue behind this one.
+        public static bool IsRunning => Running;
+
         public static void Begin(string promotedSubclass)
         {
             (string mechanic, string creed, string how, Color color) = Identity(promotedSubclass);
-            accent = color;
-            elapsed = 1;
 
             how = how.Replace("{KEY}", SkillKeyLabel());
 
@@ -54,6 +55,42 @@ namespace Eternia.Content.Systems
             // can be scrolled back to at any time.
             Main.NewText($"You are now a {promotedSubclass}. Your mechanic: {mechanic}.", color);
             Main.NewText(how, Color.Lerp(color, Color.White, 0.55f));
+
+            Start(color);
+        }
+
+        // THE DEEPENING. Plantera and the Moon Lord each move every subclass mechanic up a tier
+        // (MechanicTier), and for the Swordsman that is a whole new behaviour of the execution --
+        // but until 2026-09-12 it happened in silence: the owner killed Plantera and "no me dice
+        // nada de la hemorragia que desbloquie". Same ceremony, same banner, a different eyebrow,
+        // and a lesson written for THIS subclass at THIS tier.
+        // Returns false (and stays silent) for a subclass the tier does nothing for.
+        public static bool BeginDeepening(string subclass, int tier)
+        {
+            if (!TryDeepening(subclass, tier, out var words))
+            {
+                return false;
+            }
+
+            (string title, string mechanic, string creed, string how, Color color) = words;
+
+            how = how.Replace("{KEY}", SkillKeyLabel());
+
+            PromotionBannerUI.Prepare(
+                title, mechanic, creed, how, color, eyebrow: "YOUR MECHANIC DEEPENS");
+
+            // A boss just died: the screen is loot and dust. Chat keeps the lesson.
+            Main.NewText($"Your mechanic deepens: {title}. {mechanic}.", color);
+            Main.NewText(how, Color.Lerp(color, Color.White, 0.55f));
+
+            Start(color);
+            return true;
+        }
+
+        private static void Start(Color color)
+        {
+            accent = color;
+            elapsed = 1;
 
             SoundEngine.PlaySound(SoundID.Item29, Main.LocalPlayer.position);
         }
@@ -168,6 +205,69 @@ namespace Eternia.Content.Systems
                     "Open your class panel to see what your Soul now grants.",
                     Color.Gold)
             };
+        }
+
+        // What the deepening means for THIS subclass at THIS tier. The Swordsman's execution
+        // changes BEHAVIOUR at each rung (SwordsmanSkillPlayer: Finisher -> Hemorrhage ->
+        // Annihilation), so it gets its own words; every other mechanic grows through the
+        // Acc* hooks in MechanicTierPlayer, and each lesson below quotes THAT file's numbers for
+        // that subclass (per step: +20% build, x0.85 decay, +10% payoff, +1 s windows...).
+        //
+        // Returns false for a subclass the tier does nothing for (there is nothing to announce;
+        // a banner that promised growth that never comes would be worse than silence).
+        public static bool TryDeepening(
+            string subclass, int tier,
+            out (string title, string mechanic, string creed, string how, Color accent) words)
+        {
+            (string mechanic, _, _, Color color) = Identity(subclass);
+            int steps = tier - Progression.MechanicTier.Awakened;
+            bool final = tier >= Progression.MechanicTier.Perfected;
+
+            string title = final ? "PERFECTED" : "DEEPENED";
+            string headline = final ? $"{mechanic} - FINAL FORM" : $"{mechanic} - DEEPENED";
+            string creed = final ? "The world's last blood is yours." : "Plantera's blood deepens your own.";
+
+            int gain = 20 * steps;
+            int slower = 15 * steps;
+            int power = 10 * steps;
+            string window = steps == 1 ? "1 second" : $"{steps} seconds";
+
+            string how = subclass switch
+            {
+                // WARRIOR
+                "Swordsman" => final
+                    ? $"Crimson Execution now reaches 40 tiles and outright KILLS anything under 25% life (more with Soul Ascension). Bosses are exempt. Trail builds {gain}% faster."
+                    : $"Crimson Execution now bleeds everything within 28 tiles BY ITSELF: press {{KEY}} and the whole zone opens, then every wound pays you. Trail builds {gain}% faster.",
+                "Fighter" => $"Combo caps {3 * steps} higher and the chain holds {window} longer.",
+                "Guardian" => $"Your aura hits {power}% harder and reaches {12 * steps}% further.",
+
+                // MAGE
+                "Elementalist" => $"Every Surge lasts {window} longer and elements switch {15 * steps / 60f:0.##} s sooner.",
+                "Necromancer" => $"Your undead reserve {slower}% less of your life.",
+
+                // RANGER
+                "Energy Gunner" => $"Your weapons vent {gain}% faster and each shot heats {slower}% less.",
+                "Archer" => $"Concentration charges {gain}% faster, drops {slower}% slower, and Perfect Shots hit {power}% harder.",
+                "Gunner" => $"Momentum builds {gain}% faster, decays {slower}% slower, and Dead Eye lasts {window} longer.",
+
+                // SUMMONER
+                "Beast Tamer" => $"Ferocity builds {gain}% faster, fades {slower}% slower, and the frenzy hits {power}% harder.",
+                "Advanced Summoner" => $"Command charges {gain}% faster, a full roster is worth {5 * steps}% more, and Overclock lasts {window} longer.",
+                "Tech Summoner" => $"The Power Core charges {gain}% faster, Overdrive lasts {window} longer and its shield hardens by {8 * steps}.",
+
+                _ => null,
+            };
+
+            if (subclass == "Swordsman")
+            {
+                title = final ? "ANNIHILATION" : "HEMORRHAGE";
+                creed = final
+                    ? "What is left under a quarter of its life simply dies."
+                    : "The execution draws its own blood.";
+            }
+
+            words = (title, headline, creed, how, color);
+            return how != null;
         }
 
         // ==============================================================================
