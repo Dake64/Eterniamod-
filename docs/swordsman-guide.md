@@ -99,8 +99,9 @@ sangrado (te saltas la tirada que hacen los otros Guerreros), así que **elige p
 | Post-Plantera | Crimson Requiem | 92 |
 | Endgame | Exsanguinator (barras lunares) | 112 |
 
-**Bonus:** tus espadas lanzan un **tajo de sangrado a distancia** (~51 bloques de alcance) que
-también sangra y carga la barra. Úsalo contra jefes voladores.
+**Bonus:** tus espadas lanzan un **tajo de sangrado a distancia** (25–40 bloques según la
+espada; las tres iniciales, más corto) que también sangra y carga la barra. Úsalo contra jefes
+voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hardmode, el 100 %.**
 
 ## 10. Armadura y accesorios
 

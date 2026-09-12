@@ -84,7 +84,7 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 - **Sprite (≈32px):** hoja con **dientes de sierra** en un borde, hierro oscuro.
   - Paleta: `#7E5B3A` hoja oxidada · `#B08050` dientes · `#3A2A1A` sombra · `#D24A3A` filo con sangre.
 - **Balance:** DPS de sangrado alto sostenido, corto alcance. **+** uptime de bleed **−** poco por golpe.
-- **Tajo:** velocidad 8, y la ráfaga de tres sale a 8 / 6 / 4: corta y legible, no se va de pantalla.
+- **Tajo:** velocidad 8, y la ráfaga de tres sale a 8 / 6 / 4: corta y legible, no se va de pantalla. Solo el primer tajo muerde entero; los dos de detrás hacen el 35 % (a daño completo, un jefe se comía el 300 % de un tajo por golpe).
 
 ### Silverlight Rapier  ·  daño 16  ·  `Pierce` ✅
 - **Concepto:** estoque veloz y luminoso.

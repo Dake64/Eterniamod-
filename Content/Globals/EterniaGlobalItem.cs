@@ -123,11 +123,17 @@ namespace Eternia.Content.Globals
         // range like most melee weapons do. Its bleed + Crimson Trail are applied on the
         // beam's hit by WarriorBleedPlayer / SwordsmanPlayer (OnHitNPCWithProj).
         //
-        // The beam hits for the sword's FULL damage. It used to be 45%, but in play that made
-        // the ranged option worthless the moment a target had real defense (Terraria subtracts
-        // defense/2 from EVERY hit, so a halved beam gets floored to 1). Kept as one constant so
-        // the beam stays a single number to tune.
+        // The beam hits for the sword's FULL damage once you are a Swordsman (hardmode). It used
+        // to be 45% everywhere, but in play that made the ranged option worthless the moment a
+        // target had real defense (Terraria subtracts defense/2 from EVERY hit, so a halved
+        // beam gets floored to 1).
+        //
+        // Before the Wall it is a lesser echo, 70%: the owner's 2026-09-12 playtest -- level 6,
+        // Serrated Iron Blade, Soulstone -- put a common King Slime down in ~11 s, because
+        // blade + full beam doubles a sword's DPS against anything both can reach. A base
+        // Warrior has no Crimson Trail to feed, so the beam does not need to carry him yet.
         private const float BeamDamageFactor = 1f;
+        private const float PreHardmodeBeamDamageFactor = 0.7f;
 
         public override void SetDefaults(Item item)
         {
@@ -161,7 +167,7 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            damage = (int)(damage * BeamDamageFactor);
+            damage = (int)(damage * (Main.hardMode ? BeamDamageFactor : PreHardmodeBeamDamageFactor));
 
             // The slash used to spawn from Terraria's default melee position, which sits low on
             // the body -- it read as coming out near the feet. Launch it from the player's
@@ -265,12 +271,17 @@ namespace Eternia.Content.Globals
             {
                 // Serrated Iron Blade: a saw does not cut once. Three short slashes strung out
                 // along the line, each slower than the last, so they read as a ragged burst.
+                // Only the first bites for real; the two behind it are the saw's follow-through
+                // at 35%. All three at full damage meant a target big enough to catch the whole
+                // burst (any boss) ate 300% of a beam per swing -- the King Slime in ~11 s.
                 case SlashStyle.Ripping:
                     for (int i = 0; i < 3; i++)
                     {
+                        int shardDamage = i == 0 ? damage : Math.Max(1, (int)(damage * 0.35f));
+
                         Projectile.NewProjectile(
                             source, position, velocity * (1f - i * 0.24f),
-                            slash, damage, knockback, player.whoAmI);
+                            slash, shardDamage, knockback, player.whoAmI);
                     }
 
                     return false;

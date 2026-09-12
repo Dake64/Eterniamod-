@@ -27,6 +27,20 @@ if ($globalItem -notmatch "ModifyShootStats" -or
     throw "EterniaGlobalItem should set the thrown beam's damage centrally (BeamDamageFactor)."
 }
 
+# --- The beam is a lesser echo before the Wall ---------------------------------------
+# 2026-09-12 playtest: level 6 with the Serrated Iron Blade took a common King Slime down in
+# ~11 s. Blade + full beam doubles DPS on anything both reach, and a base Warrior has no
+# Crimson Trail for the beam to feed yet. 70% pre-hardmode, 100% once you are a Swordsman.
+if ($globalItem -notmatch "private const float PreHardmodeBeamDamageFactor = 0\.7f;" -or
+    $globalItem -notmatch "Main\.hardMode \? BeamDamageFactor : PreHardmodeBeamDamageFactor") {
+    throw "The beam should deal 70% before hardmode and 100% after (PreHardmodeBeamDamageFactor, switched on Main.hardMode)."
+}
+# The Ripping burst: only the leading shard bites for full; the two behind it are 35%. All
+# three at full meant any boss ate 300% of a beam per swing.
+if ($globalItem -notmatch "int shardDamage = i == 0 \? damage : Math\.Max\(1, \(int\)\(damage \* 0\.35f\)\);") {
+    throw "The Ripping burst must deal full damage on the first shard only (trailing shards 35%)."
+}
+
 # --- Bleed applies on the beam (projectile) hit, not just the swing -------------
 if ($warriorBleed -notmatch "public override void OnHitNPCWithProj\(") {
     throw "WarriorBleedPlayer should roll the bleed chance on the beam's projectile hit."
