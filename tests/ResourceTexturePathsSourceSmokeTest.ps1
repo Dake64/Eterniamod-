@@ -23,7 +23,8 @@ Get-ChildItem -Path (Join-Path $contentRoot "Buffs") -File -Filter *.cs | ForEac
 # class AND a Texture override pointing at a class Soul, so the placeholder won.
 foreach ($shadowed in @("Items\Souls\EnemySoul.cs", "Items\Bosses\AwakenedSoulCore.cs", "Items\Bosses\CorruptedSoulCore.cs",
                         "Items\Materials\PrototypeCore.cs", "Items\Materials\RefinedPrototypeCore.cs", "Items\Materials\SoulAlloy.cs",
-                        "Items\Souls\SoulAscension.cs", "Items\Souls\SoulReforge.cs")) {
+                        "Items\Souls\SoulAscension.cs", "Items\Souls\SoulReforge.cs",
+                        "Items\Materials\TechMaterial.cs", "Items\Materials\DroneComponent.cs")) {
     if ((Get-Content -Raw (Join-Path $contentRoot $shadowed)) -match 'override\s+string\s+Texture\s*=>') {
         throw "$shadowed overrides Texture again; its own PNG beside the class would be shadowed by a placeholder."
     }

@@ -12,10 +12,6 @@ namespace Eternia.Content.Items.Materials
         protected abstract int Rarity { get; }
         protected abstract int SellCopper { get; }
 
-        // Reuse the Ranger class-Soul art until real material sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 20;

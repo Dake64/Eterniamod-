@@ -11,10 +11,6 @@ namespace Eternia.Content.Items.Materials
         protected abstract int Rarity { get; }
         protected abstract int SellCopper { get; }
 
-        // Reuse the class-Soul art until real part sprites exist.
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/SummonerSoul";
-
         public override void SetDefaults()
         {
             Item.width = 20;
