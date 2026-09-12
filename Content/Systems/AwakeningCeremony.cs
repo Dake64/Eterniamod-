@@ -236,8 +236,8 @@ namespace Eternia.Content.Systems
             {
                 // WARRIOR
                 "Swordsman" => final
-                    ? $"Crimson Execution now reaches 40 tiles and outright KILLS anything under 25% life (more with Soul Ascension). Bosses are exempt. Trail builds {gain}% faster."
-                    : $"Crimson Execution now bleeds everything within 28 tiles BY ITSELF: what already bled takes the cut, the rest is OPENED for your next press, and every wound pays you. Trail builds {gain}% faster.",
+                    ? $"Crimson Execution now reaches 50 tiles and outright KILLS anything under 25% life (more with Soul Ascension). Bosses are exempt. Trail builds {gain}% faster."
+                    : $"Crimson Execution now bleeds everything within 32 tiles BY ITSELF: what already bled takes the cut, the rest is OPENED for your next press, and every wound pays you. Trail builds {gain}% faster.",
                 "Fighter" => $"Combo caps {3 * steps} higher and the chain holds {window} longer.",
                 "Guardian" => $"Your aura hits {power}% harder and reaches {12 * steps}% further.",
 

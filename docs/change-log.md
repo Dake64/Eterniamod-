@@ -15,6 +15,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: radios de Hemorragia 28 -> 32 y Aniquilacion 40 -> 50 bloques
+
+- Pedido del dueno: "hemorragia subela a 32 y aniquilacion a 50 bloques". Finisher se queda en 20.
+- Cambio: SwordsmanSkillPlayer `RadiusHemorrhage` 448 -> 512 px, `RadiusAnnihilation` 640 ->
+  800 px. Tiene sentido con la regla nueva de Hemorragia (abre, no corta): una zona mas ancha
+  son mas objetivos para la SIGUIENTE Q, no mas dano ahora; y 800 px sobrepasa el alto de una
+  pantalla 1080p, asi que Aniquilacion limpia lo que ves.
+- Leccion del banner (AwakeningCeremony.TryDeepening) y comentario de SwordsmanPlayer
+  actualizados a 32 / 50; MechanicDeepeningSourceSmokeTest los lee del codigo y exige que el
+  texto los cite. CrimsonTrailSourceSmokeTest fija 20 / 32 / 50 tiles (roto con 448: cazan
+  los dos tests). Suite 141/141.
+- Docs: guia §6 y §11 (repo) y guia publicada (tabla de niveles y Plantera).
+
 ## 2026-09-12 - Playtest: en Hemorragia la Q mataba a enemigos que no sangraban
 
 - Reporte del dueno: "tengo la barra cargada y alguien sin sangrado lo mata, y eso deberia

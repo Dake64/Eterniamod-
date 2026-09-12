@@ -21,7 +21,7 @@ namespace Eternia.Content.Players
         private const int TrailPerBleedingEnemy = 1;
 
         // The ceiling has to be LOW, because from the Hemorrhage tier the technique makes its own
-        // fuel: one press bleeds a whole 28-tile zone, and every enemy it just wounded then pays
+        // fuel: one press bleeds a whole 32-tile zone, and every enemy it just wounded then pays
         // you back. Playtest at a cap of 8 gave +8/s, refilling the 50 cost in about six seconds
         // with no input at all -- the technique fired itself. At 3 the same crowd takes roughly
         // seventeen seconds to refill passively, so a press has to be earned by swinging again.

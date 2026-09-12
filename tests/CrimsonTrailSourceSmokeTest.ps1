@@ -116,7 +116,7 @@ if ($income -notmatch "BleedOwner != Player\.whoAmI") {
     throw "Only your own bleeds should pay you; another Warrior's bleed is their income."
 }
 
-# The Hemorrhage tier bleeds a whole 28-tile zone. Uncapped, an event would refill the bar
+# The Hemorrhage tier bleeds a whole 32-tile zone. Uncapped, an event would refill the bar
 # faster than the technique's cooldown and turn it into a held button.
 if ($income -notmatch "BleedingEnemyCap\(\)") {
     throw "Bleed income must be capped, or mass bleeding trivialises the technique's cost."
@@ -259,6 +259,13 @@ if ($radii.Count -ne 3) {
 
 if (-not ($radii[0] -lt $radii[1] -and $radii[1] -lt $radii[2])) {
     throw "Execution radius should grow with each tier (finisher < hemorrhage < annihilation)."
+}
+
+# Owner, 2026-09-12: Hemorrhage 28 -> 32 tiles, Annihilation 40 -> 50 (Finisher stays at 20).
+# Pinned in tiles so a future retune has to say so here too.
+$tiles = $radii | ForEach-Object { $_ / 16 }
+if ($tiles[0] -ne 20 -or $tiles[1] -ne 32 -or $tiles[2] -ne 50) {
+    throw "Execution radii should be 20 / 32 / 50 tiles (320 / 512 / 800 px); found $($tiles -join ' / ')."
 }
 
 # Hemorrhage: the execution must draw its own blood instead of only finishing existing bleeds.

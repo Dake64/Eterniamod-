@@ -85,11 +85,13 @@ namespace Eternia.Content.Players
 
         // Tuned across several playtests, all upward: 8 tiles was cramped, 12 and 14 still short.
         // The base tier now sits ABOVE the original 16 -- the owner plays this as a crowd tool,
-        // not a tight melee finisher. Kept at an even ~1.4x step. 40 tiles is about the practical
-        // ceiling: past that the targets are off-screen anyway.
+        // not a tight melee finisher. The upper rungs were 28 / 40 (an even ~1.4x step) until the
+        // 2026-09-12 playtest asked for 32 / 50: since Hemorrhage only OPENS what it reaches, a
+        // wider zone is more targets for the NEXT press, not more damage now; and 50 tiles (800 px)
+        // reaches past the top and bottom of a 1080p screen, so Annihilation clears what you see.
         private const float RadiusFinisher = 320f;      // 20 tiles
-        private const float RadiusHemorrhage = 448f;    // 28 tiles
-        private const float RadiusAnnihilation = 640f;  // 40 tiles
+        private const float RadiusHemorrhage = 512f;    // 32 tiles
+        private const float RadiusAnnihilation = 800f;  // 50 tiles
 
         // Delegates to the shared ladder so the execution, the central Acc* growth in
         // MechanicTierPlayer and the Eternal's advice can never disagree about your progress.
