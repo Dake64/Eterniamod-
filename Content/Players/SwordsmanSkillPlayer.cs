@@ -28,7 +28,10 @@ namespace Eternia.Content.Players
     // else, but letting one key delete them would erase every boss fight in the mod.
     public class SwordsmanSkillPlayer : ModPlayer
     {
-        public const int TechniqueCost = 50;
+        // 70 of the 100-point gauge. Was 50; the owner's 2026-09-12 playtest: "la barra se carga muy
+        // rapido y para gastarla deberia ser el 70 %, no el 50 %". Merciless still takes 10 off,
+        // the Hemorrhagic Frenzy keystone still adds 25 (95, clamped to the gauge).
+        public const int TechniqueCost = 70;
 
         // What the execution ACTUALLY costs you, once the deep Bleed nodes have their say.
         // Merciless discounts it; the Hemorrhagic Frenzy keystone buys constant melee power by
@@ -55,7 +58,7 @@ namespace Eternia.Content.Players
         }
 
         // 60 ticks = 1 s. Was 90 (1.5 s); the owner asked for 1 s in the 2026-09-12 playtest.
-        // The real limiter is the 50 Trail the execution costs, not the timer.
+        // The real limiter is the 70 Trail the execution costs, not the timer.
         private const int TechniqueCooldown = 60;
 
         public const int TierFinisher = 1;

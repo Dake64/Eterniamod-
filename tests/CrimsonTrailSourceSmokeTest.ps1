@@ -171,8 +171,11 @@ if ($skill -notmatch "SetCooldown\(") {
     throw "The technique should use the shared skill cooldown."
 }
 
-# 1 second (60 ticks), the owner's 2026-09-12 playtest call (it was 1.5 s). The 50-Trail cost
+# 1 second (60 ticks), the owner's 2026-09-12 playtest call (it was 1.5 s). The 70-Trail cost
 # is the real limiter; the timer only stops a double-press from eating two charges.
+if ($skill -notmatch "public const int TechniqueCost = 70;") {
+    throw "The Crimson Execution should cost 70 of the 100-point gauge (owner, 2026-09-12: 50 was reached too fast)."
+}
 if ($skill -notmatch "private const int TechniqueCooldown = 60;") {
     throw "The Crimson Execution cooldown should be 60 ticks (1 s)."
 }

@@ -15,6 +15,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: Ejecucion Carmesi cuesta 70, no 50
+
+- Reporte del dueno: "la barra del crimson se carga muy rapido y para gastarla deberia ser
+  el 70 %, no el 50 %".
+- Cambio: SwordsmanSkillPlayer `TechniqueCost` 50 -> 70. Merciless sigue restando 10 (60); la
+  keystone Hemorrhagic Frenzy sigue sumando 25 (95, dentro del tope de 100). La linea de fuego
+  de la barra la dibuja CrimsonTrailUI desde EffectiveCost(), asi que se mueve sola al 70 %.
+  No se tocaron las ganancias (+3 por golpe a sangrando, +1/s por enemigo, tope 3): subir el
+  coste ya alarga el ciclo un 40 %; si sigue rapido, la siguiente palanca son las ganancias.
+- Tests: CrimsonTrailSourceSmokeTest fija 70 (roto volviendo a 50: caza). Suite 139/139.
+- Docs: guia §5 y §11 (repo) y la guia publicada (barra, "70 · Q", mensajes) actualizadas.
+
 ## 2026-09-12 - Playtest: Prototype-01 "se acerca demasiado al personaje muchas veces"
 
 - Reporte del dueno. Causas en la fase 1: (a) dos de sus tres ataques son cargas A TRAVES del

@@ -48,15 +48,16 @@ Enemigos que matas de un golpe **no dan nada** (nunca llegaron a sangrar). Es un
 
 ## 5. La Q — Ejecución Carmesí
 
-- **Cuesta 50.** La barra tiene una **línea grabada a la mitad**: cuando la sangre la pasa y
-  pulsa, ya puedes.
+- **Cuesta 70.** (Era 50; subido en el playtest del 12-09-2026: la barra se llenaba demasiado
+  rápido.) La barra tiene una **línea grabada al 70 %**: cuando la sangre la pasa y pulsa, ya
+  puedes.
 - **Cooldown: 1 segundo.** (Era 1,5; bajado en el playtest del 12-09-2026.)
 - Golpea a **TODOS los enemigos sangrando** cerca de ti, a la vez.
 - **Daño por enemigo = 50 + (tu Afinidad de Sangrado × 5).** Con 80 de afinidad son **450 por
   enemigo**.
 
 Siempre te avisa qué pasa:
-- `CRIMSON 34/50` → te falta cargar
+- `CRIMSON 34/70` → te falta cargar
 - `NOTHING BLEEDING` → no hay nada sangrando cerca (no gasta nada)
 - `¡CRIMSON EXECUTION!` → ¡dispara!
 
@@ -118,7 +119,7 @@ voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hard
 mitad, **Q** → revientas a todos los que sangran.
 
 **Contra un jefe:** pégale (ya sangra desde el primer golpe, cobras +1/s) → usa el tajo a
-distancia cuando se aleje → guarda la Q para cuando tengas 50 y él siga sangrando cerca.
+distancia cuando se aleje → guarda la Q para cuando tengas 70 y él siga sangrando cerca.
 
 **Desde Plantera** todo cambia: una sola Q hace sangrar todo en 28 bloques, así que en jefes
 multi-parte (Moon Lord) una pulsación los pone a sangrar todos a la vez.
