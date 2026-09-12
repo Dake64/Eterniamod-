@@ -27,6 +27,17 @@ if ($npc -notmatch "public override void ModifyActiveShop\(string shopName, Item
     throw "The Eternal's shop should be rebuilt per visit, so it can depend on your Soul."
 }
 
+# tModLoader passes the FULL shop name ("ETERNIA/EternalNPC/Shop"). Comparing it against the
+# short "Shop" returned early every time, so the Eternal sold nothing before hardmode (owner,
+# 2026-09-12: "no me sale que venda el Corrupted Soul Core"). The guard must use the database's
+# name for this shop.
+if ($npc -notmatch 'shopName != NPCShopDatabase\.GetShopName\(Type, ShopName\)') {
+    throw "ModifyActiveShop must compare shopName with NPCShopDatabase.GetShopName(Type, ShopName), the full name tModLoader passes."
+}
+if ($npc -match 'shopName != ShopName\b') {
+    throw "ModifyActiveShop compares against the short shop name; tModLoader passes the full one and the shop stays empty."
+}
+
 # Each class gets its own stock -- that is the point of a soul-keeper's shop.
 foreach ($pair in @(
     @("SoulId.Warrior", "SoulOfSteel"),

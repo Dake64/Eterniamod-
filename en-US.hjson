@@ -190,7 +190,7 @@ Mods: {
 				Tooltip:
 					'''
 					Feeds a corrupted Soul into a dormant vessel and wakes it.
-					Summons Prototype-01. Built from salvaged tech at an anvil.
+					Summons Prototype-01. Built from salvaged tech at an anvil, or sold by the Eternal (3 gold) once you carry a class Soul.
 					'''
 			}
 
@@ -1068,7 +1068,7 @@ Mods: {
 
 			EnergyCrystal: {
 				DisplayName: Energy Crystal
-				Tooltip: A charged crystal. Rarer tech material.
+				Tooltip: A charged crystal. Meteor Heads carry them (pre-Hardmode); Martians more so.
 			}
 
 			PlasmaCore: {
@@ -1078,7 +1078,7 @@ Mods: {
 
 			AncientBattery: {
 				DisplayName: Ancient Battery
-				Tooltip: Still charged after ages. The rarest tech material.
+				Tooltip: Still charged after ages. A rare find on Dungeon foes (pre-Hardmode); Martians carry more.
 			}
 
 			CoilPistol: {

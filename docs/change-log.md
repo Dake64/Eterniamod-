@@ -15,6 +15,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - El Eternal no vendia NADA pre-hardmode (nombre de tienda), y el Corrupted Soul Core parecia de hardmode
+
+- Reporte del dueno: "no me sale que el Eternal venda el Corrupted Soul Core" y "para el
+  crafteo se necesitan cosas de hardmode".
+- Bug 1 (real, y gordo): EternalNPC.ModifyActiveShop comparaba `shopName != "Shop"`, pero
+  tModLoader pasa el nombre COMPLETO ("ETERNIA/EternalNPC/Shop", NPCShopDatabase.GetShopName).
+  La comparacion fallaba siempre y el metodo volvia sin poner nada: la tienda estaba vacia
+  antes de hardmode (ni equipo inicial por Soul, ni Corrupted Soul Core) y solo tenia el Empty
+  Soul despues (el unico item registrado con NPCShop). Arreglo: comparar contra
+  `NPCShopDatabase.GetShopName(Type, ShopName)`.
+- Bug 2 (de comunicacion): la receta (2 Ancient Battery + 6 Energy Crystal + 10 Damaged
+  Circuit, yunque) es alcanzable pre-HM -- baterias 1/20 y circuitos 1/2 de los enemigos de la
+  Mazmorra, cristales 1/4 de las Cabezas de Meteorito -- pero los tooltips solo decian "rarer /
+  rarest tech material", y Recipe Browser ensena tambien a los marcianos, asi que leia como
+  hardmode. Tooltips reescritos con la fuente pre-HM y el propio Core dice que el Eternal lo
+  vende (3 de oro) en cuanto llevas un Soul de clase. Solo se commitean esas tres lineas de
+  en-US.hjson (las 5 DisplayName que anade tML siguen fuera).
+- Tests: EternalNPCSourceSmokeTest exige la comparacion con GetShopName y prohibe la corta
+  (roto volviendo a "Shop": caza). Suite 139/139.
+
 ## 2026-09-12 - Playtest: Prototype-01 "tiene mucho dano a comparacion de los demas"
 
 - Reporte del dueno. Cierto: los numeros compartidos de PrototypeBoss son de Muro de Carne

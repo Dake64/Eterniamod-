@@ -121,7 +121,12 @@ namespace Eternia.Content.NPCs
 
         public override void ModifyActiveShop(string shopName, Item[] items)
         {
-            if (shopName != ShopName)
+            // tModLoader hands over the FULL shop name ("ETERNIA/EternalNPC/Shop"), never the
+            // short one. This compared against "Shop", so it always returned here and the
+            // Eternal sold NOTHING before hardmode -- no starter gear, no Corrupted Soul Core --
+            // and only the Empty Soul after. The owner: "no me sale que venda el Corrupted Soul
+            // Core". Compare against what the database calls this shop.
+            if (shopName != NPCShopDatabase.GetShopName(Type, ShopName))
             {
                 return;
             }
