@@ -53,9 +53,16 @@ Plan si se conservan varias promociones Summoner temporalmente:
 3. Ajustar UI para comunicar las rutas Summoner reales.
 4. No borrar rewards/items.
 
-## P1 - Migracion de saves
+## P1 (RESUELTO 2026-09-12) - Migracion de saves
 
-Problema:
+Resuelto: SubclassPlayer y PromotionRewardPlayer escriben `SaveVersion` (1; ausente = 0),
+los nombres de promocion viven en `ClassPromotionRules.*Promotions` (una sola fuente),
+`LegacyPromotions` lleva "Infinity Mage" -> "Necromancer", `SanitizeLockedPromotion` limpia
+cada bloqueo al cargar (legado -> sucesor, desconocido -> None, con log) y las recompensas
+otorgadas se filtran contra el roster y se deduplican (sin mapear legado: la recompensa del
+sucesor nunca se entrego). Test: tests/SaveMigrationSourceSmokeTest.ps1.
+
+Problema (historico):
 
 `SubclassPlayer` y `PromotionRewardPlayer` guardan strings crudos. Si se renombran
 o eliminan promociones, el save puede quedar con estados imposibles.
