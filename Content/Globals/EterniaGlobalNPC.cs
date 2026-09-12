@@ -224,10 +224,22 @@ namespace Eternia.Content.Globals
                     : SpriteEffects.None;
 
             // A pulsing ring of tinted echoes behind the sprite = glowing aura.
+            //
+            // The echo alpha was tuned on 30-40 px enemies, where ten copies a few pixels out
+            // make a thin halo. On a boss-sized sprite the same copies pile up into a solid
+            // shell of colour around (and, wherever the sprite has gaps, through) the body.
+            // Thin it by the sprite's bulk so the halo stays a rim on anything big.
+            float bulk =
+                MathHelper.Clamp(
+                    System.Math.Max(frame.Width, frame.Height) * npc.scale / 48f, 1f, 5f);
+
+            float bulkFade = 1f / (float)System.Math.Sqrt(bulk);
+
             Color glow =
                 GetRarityColor(rarity) *
                 (0.14f + intensity * 0.24f) *
-                (0.65f + 0.35f * pulse);
+                (0.65f + 0.35f * pulse) *
+                bulkFade;
 
             int copies = System.Math.Min(18, 4 + (int)(intensity * 6f));
 
@@ -270,7 +282,8 @@ namespace Eternia.Content.Globals
                 Color outerGlow =
                     GetRarityColor(rarity) *
                     (0.09f + intensity * 0.08f) *
-                    (0.5f + 0.5f * pulse);
+                    (0.5f + 0.5f * pulse) *
+                    bulkFade;
 
                 float outerRadius = radius * 1.8f;
 
@@ -315,12 +328,23 @@ namespace Eternia.Content.Globals
                     Main.GlobalTimeWrappedHourly * (2f + intensity * 3f));
 
             float lightScale = (0.4f + intensity * 0.7f) * pulse;
+            Color lightColor = color;
+
+            // A boss is not dyed by its own aura. At Legendary this light hit ~1.2 -- brighter
+            // than a torch and pure orange-red -- so a Deerclops was lit orange from antler to
+            // hoof and read as a fire elemental, not as Deerclops with a glow. Bosses get a
+            // capped, half-whitened light: it still marks the rarity on the ground around them.
+            if (npc.boss)
+            {
+                lightScale = System.Math.Min(lightScale, 0.6f);
+                lightColor = Color.Lerp(color, Color.White, 0.5f);
+            }
 
             Lighting.AddLight(
                 npc.Center,
-                color.R / 255f * lightScale,
-                color.G / 255f * lightScale,
-                color.B / 255f * lightScale);
+                lightColor.R / 255f * lightScale,
+                lightColor.G / 255f * lightScale,
+                lightColor.B / 255f * lightScale);
 
             if (Main.rand.NextFloat() < 0.10f + intensity * 0.32f)
             {

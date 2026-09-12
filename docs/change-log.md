@@ -15,6 +15,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: el aura de rareza pintaba entero a un jefe (Deerclops Legendario naranja)
+
+- Reporte del dueno (captura): un Deerclops Legendary Lv.12 aparecia entero naranja-rojo con
+  una capa de color alrededor, "eso es un error no?". No era un fallo de logica: eran dos
+  efectos de rareza tuneados para enemigos de 30-40 px aplicados a un sprite de jefe.
+  1. La LUZ del aura: `Lighting.AddLight` con el color de la rareza a intensidad
+     (0,4 + 0,7 x 1,15) x pulso ~ 1,2 -- mas brillante que una antorcha y naranja puro -- tenia
+     al jefe (y los arboles) iluminados en naranja de la cornamenta a las pezunas.
+  2. Los ECOS del aura: 10 copias del sprite a 7-9 px con ~35 % de alfa cada una; en un
+     enemigo pequeno hacen un halo fino, en un jefe se apilan en una capa solida.
+- Cambios (EterniaGlobalNPC):
+  - DrawEffects: para `npc.boss`, lightScale tope 0,6 y color mezclado al 50 % con blanco: sigue
+    marcando la rareza en el suelo alrededor, pero no tine al jefe.
+  - PreDraw: `bulk` = lado mayor del frame x escala / 48 (1..5) y los ecos (anillo interior y
+    exterior) se atenuan por 1/sqrt(bulk): en el Deerclops (~3,75) el alfa por copia baja a
+    la mitad y el aura queda como un borde, no como una capa. Los enemigos normales no cambian.
+- Tests: RarityVisualsSourceSmokeTest ancla el tope de luz + mezcla a blanco y el fade por
+  bulk en los dos anillos (roto quitando el fade del anillo exterior: caza). Suite 139/139.
+- No visto en juego: si sigue demasiado fuerte en jefes, siguiente palanca: tope de luz 0,4.
+
 ## 2026-09-12 - Playtest: Power a 0,25 %/punto y visible en el tooltip del arma
 
 - Reporte del dueno (nivel 15, 42 Power, Serrated Iron Blade a 15 en el tooltip): "no veo que
