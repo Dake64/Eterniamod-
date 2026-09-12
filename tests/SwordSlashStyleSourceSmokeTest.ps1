@@ -148,4 +148,17 @@ foreach ($style in @('Wide', 'Quake', 'Growing')) {
     }
 }
 
+# --- The Wide slash must REACH a boss that keeps its distance ----------------------------
+#
+# Owner, 2026-09-12: fought the Twins with the Sanguine Cleaver and could not hit them. The
+# Wide crescent flew at 0.45 x 15 px/tick for 28 ticks = 189 px, 12 tiles; Retinazer hovers
+# 20-25 tiles out. Reach = SlashSpeed default (15) x the style's velocity factor x its life.
+$wideBlock = [regex]::Match($slash, "case SlashStyle\.Wide\s*:.*?break;", 'Singleline').Value
+$wideVel = [double][regex]::Match($wideBlock, "Projectile\.velocity \*= ([\d.]+)f").Groups[1].Value
+$wideLife = [int][regex]::Match($wideBlock, "Projectile\.timeLeft = (\d+)").Groups[1].Value
+$wideReach = 15 * $wideVel * $wideLife
+if ($wideReach -lt 400) {
+    throw "The Wide slash reaches only $wideReach px ($([int]($wideReach / 16)) tiles); it must reach 25+ tiles (400 px) so the Sanguine Cleaver can hit the Twins."
+}
+
 Write-Host "Sword slash style source smoke test passed ($($styleOf.Count) blades, all distinct)."

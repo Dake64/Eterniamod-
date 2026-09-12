@@ -118,10 +118,13 @@ namespace Eternia.Content.Projectiles.Warrior
             int dmg = (int)(baseDmg * (1.3f + 2.1f * frac));
             float kb = 8f + 4f * frac;
 
+            // Launch speed grows with the charge: a tap sails ~16 tiles, a full charge ~23 (see
+            // SanguineGuillotine for the drag that sets the distance). It was 5-7 px/tick under a
+            // heavier drag -- 8 tiles at best -- and could not reach a boss that keeps its distance.
             Projectile.NewProjectile(
                 owner.GetSource_ItemUse(owner.HeldItem),
                 owner.MountedCenter + aim * 30f,
-                aim * (5f + 2f * frac),
+                aim * (8f + 4f * frac),
                 ModContent.ProjectileType<SanguineGuillotine>(),
                 System.Math.Max(1, dmg),
                 kb,

@@ -206,6 +206,9 @@ Fuera del enum: `Guillotine` (la carga del Sanguine Cleaver, cabeza de guillotin
 - **Sonido:** `SoundID.Item71`.
 - **Sprite (≈40px, macizo):** cuchilla-guillotina enorme, rojo profundo, filo pulido.
   - Paleta: `#8A1420` hoja · `#C83040` filo · `#2A0808` sombra · `#5A5A5A` dorso metálico.
+- **Alcance (12-09-2026):** la media luna vuela ~28 tiles (15 × 0,7 px/tick × 42 ticks; antes 12) y la
+  guillotina cargada llega a 16-23 tiles según la carga (antes 8 a full): el dueño no alcanzaba a
+  los Gemelos. Sigue pesada por tamaño y por atravesar todo, no por morir antes de llegar.
 - **Balance:** mucho por golpe, lentísimo (useTime 30). **+** golpe demoledor y pico de carga enorme
   **−** te quedas quieto y vulnerable mientras cargas la guillotina.
 

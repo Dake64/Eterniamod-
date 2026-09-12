@@ -26,7 +26,10 @@ namespace Eternia.Content.Projectiles.Warrior
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 46;
+            // 60 ticks under a 2.5 %/tick drag: at 8-12 px/tick that is 250-375 px, 16-23 tiles.
+            // Was 46 ticks under 5 %/tick (8 tiles at full charge): the owner could not reach the
+            // Twins with it (2026-09-12). It still slows as it bites, just not to a halt.
+            Projectile.timeLeft = 60;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
@@ -49,7 +52,7 @@ namespace Eternia.Content.Projectiles.Warrior
             }
 
             Projectile.rotation = Projectile.velocity.ToRotation();
-            Projectile.velocity *= 0.95f; // the stroke slows as it bites down
+            Projectile.velocity *= 0.975f; // the stroke slows as it bites down
 
             // Heavy blood -- a thick spray, not a sparkle. It's a guillotine.
             for (int i = 0; i < 2; i++)

@@ -15,6 +15,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: el tajo del Sanguine Cleaver no alcanzaba a los Gemelos
+
+- Reporte del dueno: "cuando me enfrento a los The Twins no alcanzo a pegarles". El estilo Wide
+  volaba a 0,45 x 15 = 6,75 px/tick durante 28 ticks: 189 px, 12 tiles. Retinazer flota a
+  20-25 tiles. La guillotina cargada (click derecho) era peor: 5-7 px/tick con un freno del 5 %
+  por tick y 46 ticks, unos 8 tiles a carga completa.
+- Cambios:
+  - CrimsonSlash, Wide: velocidad x0,7 y 42 ticks -> 441 px (~28 tiles), el mismo alcance que
+    el estilo Clean de referencia. El peso se queda en el tamano de la media luna (1,6) y en
+    que atraviesa todo, no en un tajo que muere antes de llegar.
+  - SanguineCharge / SanguineGuillotine: lanzamiento 8 + 4 x carga px/tick (era 5 + 2), freno
+    2,5 %/tick (era 5 %) y 60 ticks (era 46) -> 16 tiles con un toque, 23 a carga completa.
+    Sigue frenando al morder, solo que no hasta pararse.
+- Tests: SwordSlashStyleSourceSmokeTest calcula el alcance del Wide (15 x factor x vida) y exige
+  >= 400 px; SwordChargeRequiemSourceSmokeTest calcula el de la guillotina a carga completa
+  (v0 x (1 - freno^vida) / (1 - freno)) y exige >= 320 px, con freno < 1. Ambos rotos a
+  proposito con los valores viejos: cazan (189 px / 229 px). Suite 140/140.
+- Docs: swordsman-weapons (entrada del Cleaver), guia §14 (fila Gemelos) y guia publicada.
+
 ## 2026-09-12 - Escalera de armadura del Espadachin: Gorewrought y Carnifex
 
 - Pedido del dueno: "en hardmode se ocupa la misma armadura, la Hemocarnage; me gustaria que

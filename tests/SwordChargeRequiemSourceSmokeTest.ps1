@@ -74,4 +74,19 @@ if (($ident | Select-String -Pattern "Main\.myPlayer [!=]= player\.whoAmI" -AllM
     throw "All bespoke on-hit spawns (Titan, Bonewarden, Requiem) must be owner-guarded."
 }
 
+# --- The charged guillotine must reach too --------------------------------------------
+#
+# Same 2026-09-12 playtest: at 5-7 px/tick under a 5 %/tick drag for 46 ticks the guillotine
+# travelled ~8 tiles at FULL charge. Distance = v0 x (1 - drag^life) / (1 - drag).
+$launch = [regex]::Match($charge, "aim \* \(([\d.]+)f \+ ([\d.]+)f \* frac\)")
+if (-not $launch.Success) { throw "SanguineCharge should launch the guillotine at 'aim * (base + gain * frac)'." }
+$v0Full = [double]$launch.Groups[1].Value + [double]$launch.Groups[2].Value
+$drag = [double][regex]::Match($guillo, "Projectile\.velocity \*= ([\d.]+)f").Groups[1].Value
+$life = [int][regex]::Match($guillo, "Projectile\.timeLeft = (\d+);").Groups[1].Value
+$reachFull = $v0Full * (1 - [Math]::Pow($drag, $life)) / (1 - $drag)
+if ($reachFull -lt 320) {
+    throw "A fully charged guillotine reaches only $([int]$reachFull) px ($([int]($reachFull / 16)) tiles); it must reach 20+ tiles (320 px)."
+}
+if ($drag -ge 1.0) { throw "The guillotine must still slow as it bites (drag < 1)." }
+
 Write-Host "Sword charge/requiem source smoke test passed."

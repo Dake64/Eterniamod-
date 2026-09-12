@@ -210,9 +210,14 @@ namespace Eternia.Content.Projectiles.Warrior
                     break;
 
                 case SlashStyle.Wide:                         // brutal guillotine crescent
+                    // Reach ~28 tiles (15 * 0.7 * 42 = 441 px), the same as the Clean reference.
+                    // It was 0.45 * 28 = 189 px (12 tiles): the owner fought the Twins with it
+                    // and could not reach Retinazer, which hovers ~20-25 tiles out (2026-09-12).
+                    // The weight stays in the crescent's size and its pierce-everything cut, not
+                    // in a slash that dies before it arrives.
                     ResizeCrescent(1.6f, 46);
-                    Projectile.velocity *= 0.45f;
-                    Projectile.timeLeft = 28;
+                    Projectile.velocity *= 0.7f;
+                    Projectile.timeLeft = 42;
                     Projectile.penetrate = -1;
                     Projectile.localNPCHitCooldown = 12;
                     break;
