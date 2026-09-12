@@ -14,9 +14,6 @@ namespace Eternia.Content.Projectiles.Bosses
         private const float HomingAccel = 0.35f;
         private const float MaxSpeed = 11f;
 
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/IceBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 22;

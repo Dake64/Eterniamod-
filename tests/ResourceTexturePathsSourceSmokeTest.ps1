@@ -48,20 +48,15 @@ Get-ChildItem -Path (Join-Path $contentRoot "Items\Weapons\Promotion") -File -Fi
         }
     }
 
-$yoyoProjectile = Get-Content -Raw (Join-Path $contentRoot "Projectiles\Promotion\PracticeYoyoProjectile.cs")
-if ($yoyoProjectile -notmatch 'override string Texture =>' -or
-    $yoyoProjectile -notmatch '"ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet"') {
-    throw "PracticeYoyoProjectile should reuse an existing texture through an explicit ETERNIA/ Texture override."
-}
-
-# The whips, the minions and the drone bolt each have their own sheet beside the class now
-# (tools/gen_whips.ps1, tools/gen_summons.ps1); no summon may fall back to the class Soul icon
-# or to another projectile's texture. SummonSpriteSourceSmokeTest checks the sheets themselves.
-foreach ($folder in @("Projectiles\Summoner", "Projectiles\Necromancer")) {
+# The whips, the minions, every bolt and the Ranger's shots each have their own sheet beside
+# the class now (tools/gen_whips.ps1, gen_summons.ps1, gen_bolts.ps1); no projectile in these
+# folders may fall back to a class Soul icon or to another projectile's texture.
+# SummonSpriteSourceSmokeTest and ProjectileSpriteSourceSmokeTest check the sheets themselves.
+foreach ($folder in @("Projectiles\Summoner", "Projectiles\Necromancer", "Projectiles\Ranger", "Projectiles\Bosses", "Projectiles\Promotion")) {
     Get-ChildItem -Path (Join-Path $contentRoot $folder) -File -Filter *.cs | ForEach-Object {
         $content = Get-Content -Raw $_.FullName
-        if ($content -match 'override\s+string\s+Texture\s*=>') {
-            throw "$($_.Name) overrides Texture; every summon draws its own sheet beside the class."
+        if ($content -match 'override\s+string\s+Texture\s*=>\s*"ETERNIA/Content/[^"]*/([A-Za-z0-9_]+)"' -and $Matches[1] -ne $_.BaseName) {
+            throw "$($_.Name) borrows another texture ($($Matches[1])); every projectile here draws its own sprite (the boss slashes keep theirs under Warrior/Slashes, named after the class)."
         }
     }
 }

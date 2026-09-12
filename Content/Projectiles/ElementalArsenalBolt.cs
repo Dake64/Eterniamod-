@@ -19,9 +19,6 @@ namespace Eternia.Content.Projectiles
     // affinity on top, so the same arsenal plays completely differently per affinity.
     public class ElementalArsenalBolt : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/FireBoltProjectile";
-
         private int Element => (int)Projectile.ai[0];
 
         public override void SetDefaults()

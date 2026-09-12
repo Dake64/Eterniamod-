@@ -13,9 +13,6 @@ namespace Eternia.Content.Projectiles
     // texture.
     public class CurseOrb : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/CursedBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 24;

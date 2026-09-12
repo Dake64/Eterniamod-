@@ -12,9 +12,6 @@ namespace Eternia.Content.Projectiles.Ranger
     {
         private const float BlastRadius = 96f;
 
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 14;

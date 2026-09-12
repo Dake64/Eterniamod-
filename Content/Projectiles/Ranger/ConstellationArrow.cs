@@ -11,9 +11,6 @@ namespace Eternia.Content.Projectiles.Ranger
     // bursts on every hit. The Archer's mastery of precision and distance made manifest.
     public class ConstellationArrow : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         private Vector2 startPos;
         private bool started;
 

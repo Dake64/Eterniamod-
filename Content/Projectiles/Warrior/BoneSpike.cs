@@ -14,8 +14,6 @@ namespace Eternia.Content.Projectiles.Warrior
     // Trail pipeline like any slash. Stationary, short-lived, drawn as a burst of bone dust.
     public class BoneSpike : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
-
         public override void SetDefaults()
         {
             Projectile.width = 18;
@@ -71,7 +69,5 @@ namespace Eternia.Content.Projectiles.Warrior
                     0, default, 1.2f);
             }
         }
-
-        public override bool PreDraw(ref Color lightColor) => false;
     }
 }

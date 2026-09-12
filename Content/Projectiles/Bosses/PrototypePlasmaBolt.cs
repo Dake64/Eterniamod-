@@ -10,9 +10,6 @@ namespace Eternia.Content.Projectiles.Bosses
     // Spawned by Prototype-01's cannon and drone modules; damage is set by the boss at spawn.
     public class PrototypePlasmaBolt : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 16;

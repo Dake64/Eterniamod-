@@ -26,9 +26,6 @@ namespace Eternia.Content.Projectiles.Bosses
             }
         }
 
-        public override string Texture =>
-            "ETERNIA/Content/Items/Souls/EmptySoul";
-
         public override void SetDefaults()
         {
             Projectile.width = 8;

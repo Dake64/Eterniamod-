@@ -13,9 +13,6 @@ namespace Eternia.Content.Projectiles
     // the firing weapon. Reuses the CursedBoltProjectile texture.
     public class CurseBolt : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/CursedBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 14;

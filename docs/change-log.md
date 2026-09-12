@@ -15,6 +15,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Sprites para 22 proyectiles: los cinco bolts base eran el logo "MOD" de tModLoader
+
+- Objetivo: segundo bloque de "dale con todo" (sprites que faltan).
+- Hallazgo: LightningBolt/FireBolt/IceBolt/CursedBolt/FighterPunch "tenian" PNG, pero era la
+  imagen placeholder de tModLoader: un logo "MOD" de 80x80 y tres "M" de 16x16. La varita de
+  aprendiz disparaba literalmente el logo, y 14 proyectiles mas lo tomaban prestado con un
+  override de Texture confiando en el tinte de GetAlpha: los 7 del Ranger (EnergyBolt/Chain/
+  Homing/Plasma, ConstellationArrow, StarShard, SpectralDragon), 3 del jefe (PrototypeDrone,
+  PrototypePlasmaBolt, PrototypeShockwave -> el EmptySoul), CurseBolt, CurseOrb,
+  ElementalArsenalBolt y el yoyo de practica. BoneSpike, ThornSeed y EmberPatch tomaban el tajo
+  Clean y no dibujaban nada (PreDraw => false).
+- Arte: tools/gen_bolts.ps1 (nuevo, sobre sprite-kit), 22 sprites a 2x2, 8-44 px. Convencion:
+  un DARDO apunta ARRIBA en la hoja y su AI lo gira con velocity.ToRotation() + PiOver2; los
+  orbes y lo que gira son simetricos; lo que GetAlpha tine se dibuja casi blanco para que el
+  tinte de el color; el resto a todo color. Bola de fuego, esquirla de hielo, rayo en zigzag,
+  llama maldita, puno de ki, dardos de energia (con horquillas / aletas / orbe de plasma),
+  flecha-estrella, estrella de 5 puntas, cabeza de dragon espectral, dron-orbe y dardo del
+  jefe, anillo minimo para la onda (no se dibuja: su PreDraw pinta el anillo con MagicPixel),
+  orbe maldito con puas y vacio central, bola elemental neutra, disco de yoyo de madera, pua
+  de hueso, semilla con espinas, placa de escoria incandescente.
+- Codigo: fuera los 17 overrides de Texture; los 4 bolts de aprendiz ahora giran con el vuelo
+  (nunca rotaban: el logo iba de lado); BoneSpike/ThornSeed/EmberPatch dibujan su sprite (fuera
+  el PreDraw => false; el polvo se queda encima).
+- Tests: ProjectileSpriteSourceSmokeTest (nuevo): los 22 con PNG propio, 2x2, 4-48 px, ninguno
+  de 80x80 (el tamano del logo), sin override, los dardos giran, los plantados dibujan. Roto de
+  dos formas (dardo sin rotacion, logo 80x80): caza. ResourceTexturePaths: en Projectiles/
+  Ranger, Bosses y Promotion tampoco se puede tomar prestada otra textura (los tajos del jefe
+  siguen en Warrior/Slashes con su propio nombre); roto con StarShard: caza.
+  SwordBespokeProjectile: BoneSpike ya no suprime PreDraw; TitanShockwave sigue siendo polvo.
+- Verificacion: compila 0 errores; suite 137/137.
+
 ## 2026-09-11 - Iconos de buff (20) y 11 items cuyo arte real estaba tapado por un placeholder
 
 - Objetivo: "que mas le falta sprite?" -> "dale con todo". Primer bloque: lo que se ve en

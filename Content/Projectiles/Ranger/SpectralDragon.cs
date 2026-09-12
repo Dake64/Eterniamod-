@@ -10,9 +10,6 @@ namespace Eternia.Content.Projectiles.Ranger
     // a line. Ranged so the Archer's damage bonuses apply. Reuses the LightningBolt texture.
     public class SpectralDragon : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 26;

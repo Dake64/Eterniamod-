@@ -30,6 +30,10 @@ namespace Eternia.Content.Projectiles
 
         public override void AI()
         {
+            // The sprite points up on its sheet (tools/gen_bolts.ps1); turn it along the flight.
+            Projectile.rotation =
+                Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+
             Dust.NewDust(
                 Projectile.position,
                 Projectile.width,

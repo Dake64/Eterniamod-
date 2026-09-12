@@ -24,10 +24,15 @@ foreach ($pair in @(
     if ($pair.src -notmatch "DamageClass\.Melee") {
         throw "$($pair.name) must be Melee so it inherits bleed/Trail like a slash."
     }
-    # Drawn with dust only until real sprite art exists.
-    if ($pair.src -notmatch "PreDraw.*=>\s*false") {
-        throw "$($pair.name) is dust-drawn; PreDraw should return false."
-    }
+}
+
+# The shockwave is a rolling wave of dust: it has no sprite and must not draw the placeholder.
+# The spike has its own bone sprite now (tools/gen_bolts.ps1) and must draw it.
+if ($shock -notmatch "PreDraw.*=>\s*false") {
+    throw "TitanShockwave is dust-drawn; PreDraw should return false."
+}
+if ($spike -match "PreDraw.*=>\s*false" -or $spike -match "override string Texture") {
+    throw "BoneSpike has its own sprite beside the class; it must neither suppress PreDraw nor borrow a texture."
 }
 
 # The shockwave must actually roll (grow/travel) and the spike must actually hold still.

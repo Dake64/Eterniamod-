@@ -14,8 +14,6 @@ namespace Eternia.Content.Projectiles.Warrior
     // Melee + player-owned, so it inherits the Swordsman bleed / Crimson Trail pipeline.
     public class EmberPatch : ModProjectile
     {
-        public override string Texture => "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
-
         public override void SetDefaults()
         {
             Projectile.width = 20;
@@ -64,7 +62,5 @@ namespace Eternia.Content.Projectiles.Warrior
                     Main.rand.NextVector2Circular(3f, 3f), 0, default, 1.2f);
             }
         }
-
-        public override bool PreDraw(ref Color lightColor) => false; // drawn as dust
     }
 }

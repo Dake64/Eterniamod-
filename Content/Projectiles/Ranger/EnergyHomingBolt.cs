@@ -12,9 +12,6 @@ namespace Eternia.Content.Projectiles.Ranger
         private const float SightRange = 480f;
         private const float TurnRate = 0.09f;
 
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 12;

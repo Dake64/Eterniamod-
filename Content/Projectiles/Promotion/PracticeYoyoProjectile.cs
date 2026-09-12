@@ -6,9 +6,6 @@ namespace Eternia.Content.Projectiles.Promotion
 {
     public class PracticeYoyoProjectile : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet";
-
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.YoyosLifeTimeMultiplier[Projectile.type] = 5f;

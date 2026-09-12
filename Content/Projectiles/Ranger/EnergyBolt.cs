@@ -12,9 +12,6 @@ namespace Eternia.Content.Projectiles.Ranger
     // fire rate, damage and shoot speed. Reuses the LightningBoltProjectile texture.
     public class EnergyBolt : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 12;

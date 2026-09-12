@@ -10,9 +10,6 @@ namespace Eternia.Content.Projectiles.Ranger
     // and bursts. Ranged so the Archer's damage bonuses apply. Reuses the LightningBolt texture.
     public class StarShard : ModProjectile
     {
-        public override string Texture =>
-            "ETERNIA/Content/Projectiles/LightningBoltProjectile";
-
         public override void SetDefaults()
         {
             Projectile.width = 16;
