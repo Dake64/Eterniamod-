@@ -50,7 +50,7 @@ Enemigos que matas de un golpe **no dan nada** (nunca llegaron a sangrar). Es un
 
 - **Cuesta 50.** La barra tiene una **línea grabada a la mitad**: cuando la sangre la pasa y
   pulsa, ya puedes.
-- **Cooldown: 1,5 segundos.**
+- **Cooldown: 1 segundo.** (Era 1,5; bajado en el playtest del 12-09-2026.)
 - Golpea a **TODOS los enemigos sangrando** cerca de ti, a la vez.
 - **Daño por enemigo = 50 + (tu Afinidad de Sangrado × 5).** Con 80 de afinidad son **450 por
   enemigo**.

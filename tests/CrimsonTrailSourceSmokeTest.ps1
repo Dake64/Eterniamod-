@@ -171,6 +171,12 @@ if ($skill -notmatch "SetCooldown\(") {
     throw "The technique should use the shared skill cooldown."
 }
 
+# 1 second (60 ticks), the owner's 2026-09-12 playtest call (it was 1.5 s). The 50-Trail cost
+# is the real limiter; the timer only stops a double-press from eating two charges.
+if ($skill -notmatch "private const int TechniqueCooldown = 60;") {
+    throw "The Crimson Execution cooldown should be 60 ticks (1 s)."
+}
+
 if ($skill -notmatch "SimpleStrikeNPC" -or
     $skill -notmatch "EXECUTE") {
     throw "The technique should deal the reborn EXECUTE burst to bleeding enemies."

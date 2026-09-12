@@ -54,7 +54,9 @@ namespace Eternia.Content.Players
             return System.Math.Clamp(cost, 10, CrimsonTrailPlayer.MaxCrimsonTrail);
         }
 
-        private const int TechniqueCooldown = 90;
+        // 60 ticks = 1 s. Was 90 (1.5 s); the owner asked for 1 s in the 2026-09-12 playtest.
+        // The real limiter is the 50 Trail the execution costs, not the timer.
+        private const int TechniqueCooldown = 60;
 
         public const int TierFinisher = 1;
         public const int TierHemorrhage = 2;
