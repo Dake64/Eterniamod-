@@ -15,6 +15,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Icono propio del mod y .tmod sin docs ni tests
+
+- Objetivo: "haz lo que puedas mejorar". Dos cosas visibles y cortas.
+- icon.png (80x80) e icon_small.png (30x30) eran el logo "MOD" de tModLoader y su "M": lo
+  primero que ve quien instala el mod. tools/gen_icon.ps1 (nuevo): el Empty Soul, una gema
+  facetada con las cuatro caras en los colores de clase (Warrior rojo, Mage azul, Ranger
+  verde, Summoner ambar) alrededor de un nucleo blanco, sobre fondo oscuro con halo y
+  chispas; 40x40 y 15x15 de arte escritos a 2x2 para que parezca arte del mod.
+- build.txt: `buildIgnore = tools\*, docs\*, tests\*, *.md`. docs\ (650 KB) y tests\ (830 KB) se
+  empaquetaban dentro del .tmod (1,06 MB) sin servir de nada en juego.
+- Tests: ModMetadataSourceSmokeTest exige que buildIgnore excluya tools, docs y tests, y que
+  los dos iconos existan, midan 80/30 y NO sean el placeholder (por MD5). Roto de las dos
+  formas (icono placeholder, buildIgnore sin docs): caza.
+- Pendiente: el .tmod nuevo lo genera el dueno con Build + Reload; el tamano deberia bajar.
+
 ## 2026-09-12 - Los 260 iconos de item restantes a 2x2, y una regla global de escala de pixel
 
 - Objetivo: ultimo bloque de "dale con todo": todo lo que seguia a 1x (263 iconos de item),
