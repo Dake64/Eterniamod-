@@ -90,6 +90,17 @@ if ($p02 -match "SpeedScale => 0\.") {
     throw "Prototype-02 is the Hardmode rebuild and must keep its speed above 1."
 }
 
+# ...and keep its distance in phase 1 (owner, same day: "se acerca demasiado al personaje
+# muchas veces"): half the phase-1 attacks ranged, a wider and longer hover between attacks,
+# and the sword dash winding up from a stand-off spot instead of drifting onto the player.
+if ($base -notmatch 'if \(phase == 1\)\s*\{\s*pool\.Add\(Action\.PlasmaVolley\);' -or
+    $base -notmatch 'side \* \(phase == 1 \? 360f : 300f\)' -or
+    $base -notmatch 'int hover = phase == 3 \? 26 : phase == 2 \? 36 : 64;' -or
+    $base -notmatch 'MoveToward\(player\.Center \+ new Vector2\(windSide \* 200f, -70f\), 6f, 0\.25f\);' -or
+    $base -match 'MoveToward\(player\.Center, 6f, 0\.25f\);') {
+    throw "PrototypeBoss phase 1 must keep its distance: extra volley in the pool, 360 px anchor, 64-tick hover, dash wind-up from a stand-off spot."
+}
+
 # ...and hit like one (owner, same day: "tiene mucho daño a comparación de los demás"). The
 # shared 42/64 contact and full-strength bolts are Wall-of-Flesh numbers; 01 is fought between
 # Skeletron and the Wall. Every bolt, the core vent included, goes through ProjectileDamageScale.

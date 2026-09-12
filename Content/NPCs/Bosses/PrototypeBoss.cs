@@ -250,11 +250,14 @@ namespace Eternia.Content.NPCs.Bosses
         private void DoReposition(Player player)
         {
             float side = NPC.Center.X < player.Center.X ? 1f : -1f;
-            Vector2 anchor = player.Center + new Vector2(side * 300f, -180f);
+
+            // Phase 1 keeps more distance and holds it longer between attacks, so the player gets
+            // a beat to reposition instead of a machine that never leaves their side.
+            Vector2 anchor = player.Center + new Vector2(side * (phase == 1 ? 360f : 300f), -180f);
 
             MoveToward(anchor, (phase == 3 ? 13f : phase == 2 ? 11f : 9f) * SpeedScale, 0.3f);
 
-            int hover = phase == 3 ? 26 : phase == 2 ? 36 : 48;
+            int hover = phase == 3 ? 26 : phase == 2 ? 36 : 64;
 
             if (actionTimer > hover)
             {
@@ -269,6 +272,15 @@ namespace Eternia.Content.NPCs.Bosses
                 {
                     Action.SwordDash, Action.PlasmaVolley, Action.LanceCharge
                 };
+
+            // Two of the three phase-1 attacks are charges THROUGH the player, so two thirds of
+            // the fight was the boss on top of you (the owner: "se acerca demasiado al personaje
+            // muchas veces"). A second volley entry makes phase 1 half ranged; phases 2 and 3
+            // re-tilt toward the charges on purpose.
+            if (phase == 1)
+            {
+                pool.Add(Action.PlasmaVolley);
+            }
 
             if (phase >= 2)
             {
@@ -307,7 +319,11 @@ namespace Eternia.Content.NPCs.Bosses
             switch (step)
             {
                 case 0:
-                    MoveToward(player.Center, 6f, 0.25f);
+                    // Wind up from a stand-off spot beside the player, not by drifting onto
+                    // them: the creep toward player.Center meant the machine was already in
+                    // your face before the dash even started.
+                    float windSide = NPC.Center.X < player.Center.X ? -1f : 1f;
+                    MoveToward(player.Center + new Vector2(windSide * 200f, -70f), 6f, 0.25f);
                     NPC.velocity *= 0.85f;
 
                     // Phase 1 is the phase you learn the fight in: a longer wind-up and a

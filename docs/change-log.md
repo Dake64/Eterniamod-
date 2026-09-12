@@ -15,6 +15,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: Prototype-01 "se acerca demasiado al personaje muchas veces"
+
+- Reporte del dueno. Causas en la fase 1: (a) dos de sus tres ataques son cargas A TRAVES del
+  jugador (dash de espada, lanza), asi que dos tercios de la pelea era el jefe encima; (b) el
+  dash se preparaba con MoveToward(player.Center): la maquina se te echaba encima ANTES de
+  embestir; (c) entre ataques flotaba a 300 px durante 48 ticks (0,8 s).
+- Cambios (PrototypeBoss, solo fase 1; las fases 2 y 3 mantienen su presion):
+  - Pool de ataques con una entrada extra de PlasmaVolley: la mitad de los ataques a distancia
+    (antes 1/3).
+  - Anclaje de reposicion a 360 px (antes 300) y 64 ticks de espera (antes 48).
+  - El dash se prepara desde un punto a 200 px al lado del jugador y 70 por encima, en el
+    lado en que ya esta, en vez de derivar hacia su centro. La embestida sigue atravesando.
+- Tests: BossPrototypeSourceSmokeTest ancla las tres cosas y prohibe el MoveToward al centro
+  del jugador (roto: caza). Suite 139/139.
+- No visto en juego. Si sigue pegado: dashCount de fase 1 de 2 a 1, o anclaje 400.
+
 ## 2026-09-12 - Prototype-01 (y 02) sin barra de vida ni marcador de mapa: faltaba [AutoloadBossHead]
 
 - Reporte del dueno: "el Prototype-01 no muestra barra de vida como los demas bosses".
