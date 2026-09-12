@@ -110,8 +110,8 @@ voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hard
   rama). Usa mineral genérico (Revenite) o armadura vanilla mientras subes afinidad.
 - **Hardmode:** **Hemocarnage** — *"Crimson Trail builds 60% faster"*. Es LA armadura del
   Espadachín.
-- **Accesorios:** **Hemophage Sigil** (×1.60 al Rastro) es el mejor; combínalo con el
-  **Crimson Chalice** (×1.35) → juntos ×2.16.
+- **Accesorios:** **Hemophage Sigil** (×1,35 al Rastro y +5 % melee; era ×1,60, nerfeado el 12-09-2026) es
+  el mejor; combínalo con el **Crimson Chalice** (×1,35) → juntos ×1,82.
 
 ## 11. 🔁 El bucle de combate
 
@@ -178,11 +178,11 @@ barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 
 | Jefe | Espada de sangrado | Armadura | Accesorios clave |
 |---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1.60 al Rastro. Wings, botas |
+| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1,35 al Rastro. Wings, botas |
 | **Los Gemelos** | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia**, vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
 | **The Destroyer** | Sanguine Cleaver (56) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
-| **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1.35 |
-| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Hemocarnage | Sigil + Chalice (×2.16 juntos) |
+| **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
+| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Hemocarnage | Sigil + Chalice (×1,82 juntos) |
 | **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Hemocarnage | Sigil + Chalice |
 | **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Hemocarnage | Fire Gauntlet, Celestial Stone |
 | **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Hemocarnage | Wings imprescindibles, Celestial Shell |

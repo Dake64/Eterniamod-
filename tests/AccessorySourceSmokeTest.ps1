@@ -150,4 +150,12 @@ if ($cursed -notmatch "BaseCorruption\s*=\s*0") {
     throw "CursedMagePlayer must reset BaseCorruption each frame (curse accessories re-add it)."
 }
 
+# Hemophage Sigil nerf (owner, 2026-09-12: "NERFéalo"). Trail multipliers stack by
+# multiplication -- Hemocarnage x1.6, Chalice x1.35, Bulwark x1.3 -- and at x1.6 the Sigil
+# pushed the set past x4.5, refilling the gauge in seconds. x1.35 and +5% melee now.
+$sigil = Get-Content -Raw (Join-Path $accDir "HemophageSigil.cs")
+if ($sigil -notmatch 'AccTrailGainMult \*= 1\.35f;' -or $sigil -notmatch 'GetDamage\(DamageClass\.Melee\) \+= 0\.05f;') {
+    throw "HemophageSigil should multiply Trail gain by 1.35 and add 5% melee (nerfed from 1.60 / 8% on 2026-09-12)."
+}
+
 Write-Host "Accessory source smoke test passed."

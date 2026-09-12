@@ -1662,7 +1662,7 @@ Mods: {
 
 			HemophageSigil: {
 				DisplayName: Hemophage Sigil
-				Tooltip: Crimson Trail floods in 60% faster. Your technique never stops coming.
+				Tooltip: Crimson Trail floods in 35% faster, +5% melee damage. Your technique comes back around.
 			}
 
 			CrimsonChalice: {

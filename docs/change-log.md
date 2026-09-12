@@ -15,6 +15,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: Hemophage Sigil x1,60 -> x1,35 y +8 % -> +5 % melee
+
+- Pedido del dueno: "Hemophage Sigil NERFealo" (tras el reporte de que la barra carmesi se
+  llena demasiado rapido).
+- Por que era el mas fuerte: los multiplicadores de Rastro se MULTIPLICAN entre si (todos
+  hacen `AccTrailGainMult *=`). Hemocarnage x1,6 · Sigil x1,6 · Chalice x1,35 · Bulwark x1,3 ·
+  Band x1,3 = x5,8; con el Sigil a x1,35 la misma pila queda en x4,9. Sigil + Chalice pasan
+  de x2,16 a x1,82; con Hemocarnage, de x3,5 a x2,9. Ademas era el unico accesorio de Rastro
+  que sumaba dano melee (+8 %): ahora +5 %, como referencia el Warrior Emblem da +15 % y
+  cuesta la mitad.
+- Cambio: HemophageSigil.cs `AccTrailGainMult *= 1.35f` (era 1.60f) y `GetDamage(Melee) +=
+  0.05f` (era 0.08f). Receta intacta (Bloodletter Band + Warrior Emblem + 10 Soul of Night
+  en yunque de Mithril). Tooltip en en-US.hjson: "floods in 35% faster, +5% melee damage".
+- Tests: AccessorySourceSmokeTest fija 1.35f y 0.05f (roto volviendo a 1.60f: caza).
+  Suite completa 139/139.
+- Docs: guia §5 y tabla §11 (repo) y la guia publicada: x1,35; Sigil + Chalice x1,82.
+- Siguiente palanca si la barra sigue rapida: las ganancias base (+3 por golpe a sangrando ->
+  +2), no mas nerfs a accesorios.
+
 ## 2026-09-12 - Playtest: Ejecucion Carmesi cuesta 70, no 50
 
 - Reporte del dueno: "la barra del crimson se carga muy rapido y para gastarla deberia ser
