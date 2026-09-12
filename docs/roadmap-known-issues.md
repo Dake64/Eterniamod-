@@ -146,9 +146,17 @@ Todavia falta balance real de:
 
 No balancear solo desde codigo: probar en juego.
 
-## P3 - Assets finales
+## P3 (RESUELTO 2026-09-12) - Assets finales
 
-Muchos contenidos usan iconos temporales o reutilizados. Antes de release:
+Resuelto: todo PNG bajo Content es arte propio a la escala 2x2 de Terraria (572 archivos;
+tests/PixelScaleSourceSmokeTest.ps1), sin ningun override de Texture que tome prestado un
+placeholder; `icon.png`/`icon_small.png` son el Empty Soul en los cuatro colores de clase
+(tools/gen_icon.ps1); description_workshop.txt ya no habla de "placeholder art". La UI no usa
+texturas (paneles dibujados en codigo), asi que no hay sprites de UI que crear. Lo que queda
+es de OJO, no de cobertura: con ~260 iconos generados habra varios que pidan segunda pasada
+en juego (los mas finos: totems, bastones, colgantes).
+
+Historico:
 
 - Crear sprites propios para Souls, armas, proyectiles y UI.
 - Revisar Workshop metadata.

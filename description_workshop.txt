@@ -26,5 +26,5 @@ More than progression:
 Soul rules are strict by design: using the wrong weapon class while bound to a class Soul is heavily
 punished, and owning a class Soul without keeping one active weakens the player.
 
-This is an in-development build. There is placeholder art throughout and balance is still being
-tuned, but the foundation, class progression and vertical slice are playable.
+This is an in-development build. Every sprite is the mod's own, drawn at Terraria's pixel scale,
+and balance is still being tuned; the foundation, class progression and vertical slice are playable.
