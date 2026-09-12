@@ -962,8 +962,9 @@ M-DD - Decision
 
 ## 2026-09-11 - La escala de pixel de Terraria es 2x2; el arte nuevo se dibuja asi
 
-- Estado: Aceptada (arte nuevo, armaduras, Eternal, espadas e invocaciones/latigos, todos
-  el 2026-09-11). Propuesta (el resto del arte anterior: minerales, items, jefes, tajos).
+- Estado: Aceptada y COMPLETA (2026-09-12): todo el arte del mod esta a 2x2 -- armaduras,
+  espadas, Eternal, invocaciones, latigos, bolts, buffs, tajos, jefes, minerales y los ~260
+  iconos de item. tests/PixelScaleSourceSmokeTest.ps1 lo exige para todo PNG bajo Content.
 - Contexto:
   - Sesiones anteriores concluyeron que la copia local de Calamity estaba "codificada a
     bloques 2x2" y dibujaron todo el arte del mod a 1x (un pixel de arte = un pixel de

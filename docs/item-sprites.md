@@ -14,6 +14,16 @@ Eso no es un problema estético: en el inventario no se distinguía un item de o
 
 ---
 
+## 0. 2026-09-12 — regenerados a la escala de Terraria
+
+Todo lo de abajo sigue siendo la regla (forma por clase y nombre, paleta por material, ningún
+par igual), pero el conjunto entero se **regeneró a 2×2** con `tools/gen_items.ps1` (los
+generadores originales a 1× nunca entraron al repo). Tamaños vanilla medidos en `Item_*.xnb`:
+arco de madera 16×32, poción 20×26, lingote 30×24, misil mágico 26×26, pico 32×32. Los iconos
+van ahora de 18×18 a 48×24 en textura (9–24 px de arte), no 48×48 a 1×. Las palabras de
+material se consultan antes que los sustantivos (un `VoidGrimoire` es vacío, no "grimorio").
+`tests/PixelScaleSourceSmokeTest.ps1` exige 2×2 en todo PNG bajo `Content`.
+
 ## 1. De dónde sale cada sprite
 
 Nada se elige a mano ítem por ítem. Dos reglas, y las dos leen el propio item:

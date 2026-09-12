@@ -15,6 +15,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Los 260 iconos de item restantes a 2x2, y una regla global de escala de pixel
+
+- Objetivo: ultimo bloque de "dale con todo": todo lo que seguia a 1x (263 iconos de item),
+  mas los 11 items que aun tomaban prestado un icono (9 armas de promocion, y las bases
+  TechMaterial/DroneComponent que tapaban 11 materiales; ver el commit anterior).
+- Arte: tools/gen_items.ps1 (nuevo, sobre sprite-kit), las dos reglas de docs/item-sprites.md
+  a resolucion de arte y a tamanos vanilla (medidos en Item_*.xnb: arco de madera 16x32,
+  pocion 20x26, lingote 30x24, misil magico 26x26, pico 32x32):
+  - FORMA por clase base y nombre: arco (limbos en D con cuerda, recurvo/mira/hueso por
+    nombre), ballesta, pistola/subfusil/escopeta/rifle/minigun/canon/railgun/arma de energia,
+    latigo enrollado, tomo con emblema (calavera/pentagono/llama/cruz por nombre), totem,
+    estandarte/linterna/nucleo, kit de dron plegado, baston/cetro/varita/vara/orbe,
+    guantelete, escudo (redondo de madera o de calentar), maza, cuchilla, yoyo, 20 formas de
+    accesorio por sustantivo (colgante, anillo, banda, lente, placa, aparato, totem, corona,
+    caliz, corazon, prisma, frasco, colmillo, medalla, collar, estandarte, vendas, nucleo),
+    frasco redondo/botella/vial/asado para las pociones, 10 formas de material, gema de alma
+    facetada (con flecha para Ascension, martillo para Reforge, X para Empty), fuego fatuo por
+    enemigo, nucleo de alma en anillo para los dos objetos de jefe.
+  - PALETA por el material que nombra (tabla de ~120 palabras: Nullsteel, Mythril, Molten,
+    Frost, Nightfall, Cursed, Crimson, Jungle, Plasma, Tesla, Photon, Singularity, Alpha,
+    Wolf...) con una segunda tabla de SUSTANTIVOS consultada solo si ninguna palabra de
+    material coincide (un VoidGrimoire es vacio, no "grimorio"), y un fallback por clase.
+    Liquidos de pocion = los mismos colores que sus iconos de buff; almas = colores de clase.
+  - Dos iconos nunca son la misma imagen: firma de pixeles tras renderizar; si repite, gira
+    el acento y vuelve a dibujar (ItemSpriteSourceSmokeTest sigue vigilando duplicados).
+- Regla global: tests/PixelScaleSourceSmokeTest.ps1 (nuevo): TODO PNG bajo Content es 2x2
+  puro (572 archivos, via LockBits, 7 s). Roto con un pixel 1x: caza. Con esto, el arte del
+  mod esta entero a la escala del juego.
+- Verificacion: compila 0 errores; suite 138/138. Vista previa: %TEMP%\eternia_items_preview.png.
+- Pendientes/riesgos: no visto en juego. Con 260 iconos generados habra varios que a ojo
+  pidan una segunda pasada (los mas finos: totems, bastones, colgantes). Los generadores
+  anteriores a 1x no existian en el repo; ahora todo el arte se regenera desde tools/.
+
 ## 2026-09-12 - Los seis minerales a 2x2: bloques, menas y lingotes
 
 - Objetivo: quinto bloque de "dale con todo". Los tiles de mineral y sus menas/lingotes seguian
