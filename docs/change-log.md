@@ -15,7 +15,7 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
-## 2026-09-12 - Playtest: Prototype-01 "tiene mucho daÃ±o a comparaciÃ³n de los demÃ¡s"
+## 2026-09-12 - Playtest: Prototype-01 "tiene mucho dano a comparacion de los demas"
 
 - Reporte del dueno. Cierto: los numeros compartidos de PrototypeBoss son de Muro de Carne
   o mas: contacto 42 (64 en fase 3), tajo 22, plasma 20, bolts de la lanza 18, drones 24,
@@ -2408,7 +2408,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 - Localizacion: 6 latigos + 6 proyectiles en en-US.hjson.
 - Verificacion: build 0/0; suite PASS=101 (BeastTamerSourceSmokeTest ahora fija la
   progresion de latigos y que los pre-HM NO esten gated a subclase).
-- Pendientes/riesgos: SIN probar en juego (daÃ±os/recetas sin tunear). Sin commit aun.
+- Pendientes/riesgos: SIN probar en juego (danos/recetas sin tunear). Sin commit aun.
 
 ## 2026-07-14 - Beast Tamer: obtencion por DOMA (reemplaza el craft de las staves)
 
@@ -2450,17 +2450,17 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   Advanced=Legion, Tech=Power Core). El usuario eligio empezar por Beast Tamer y que yo
   diseÃ±ara pasivas + arsenal (mantiene la mecanica actual de Ferocidad).
 - Ferocidad (ya existia, ahora moldeada por la rama Beast): los golpes de esbirros suben
-  Ferocidad -> escala daÃ±o de invocacion; a tope, la tecla de habilidad lanza PRIMAL ROAR
+  Ferocidad -> escala dano de invocacion; a tope, la tecla de habilidad lanza PRIMAL ROAR
   (frenesi ~6s). Cableado de la rama Beast en `Content/Players/BeastTamerPlayer.cs`:
-  Wild Bond (sube mas rapido), Feral Roar (decae mas lento), Primal Instinct (mas daÃ±o por
+  Wild Bond (sube mas rapido), Feral Roar (decae mas lento), Primal Instinct (mas dano por
   Ferocidad), Savage Alpha (frenesi mas largo), Alpha Beast (mas knockback en el roar),
-  Bloodhound (+crit de invocacion en frenesi), keystone Apex Alpha (+daÃ±o en frenesi).
+  Bloodhound (+crit de invocacion en frenesi), keystone Apex Alpha (+dano en frenesi).
   Descripciones de los 8 nodos Beast reformadas; efecto base intacto en EterniaStatsPlayer.
 - Arsenal de bestias (nuevo). Infra de minion estandar (slots), distinta del Nigromante
   (que usa Vida Reservada): `Content/Players/BeastMinionPlayer.cs` (flag) +
   `Content/Buffs/BeastMinionBuff.cs` (UN buff compartido para toda la manada mixta) +
   `Content/Projectiles/Summoner/BeastMinion.cs` (base: minion de invocacion, IA
-  persecucion, daÃ±o por contacto, refresco mutuo con el buff).
+  persecucion, dano por contacto, refresco mutuo con el buff).
   - 6 bestias: Wolf, Boar (slow), Raptor (bleed), Bear, Sabertooth (bleed+lifesteal),
     Wyvern (apex). 6 staves (`BeastStaff` base): WolfFangTotem -> BoarhideTotem ->
     RaptorTalon -> UrsineTotem -> SabertoothFang -> Wyrmcaller (pre-HM -> post-ML).
@@ -2481,8 +2481,8 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 - Mecanica (solo armas de balas, AmmoID.Bullet):
   - `Content/Players/GunnerPlayer.cs` (reescrito): barra Momentum 0-100 que SUBE al acertar
     balazos (+4, Quick Trigger +6) y BAJA rapido si dejas de acertar (ticksSinceHit>30 ->
-    -1.5/tick, Rapid Chamber -1.0). Escalones 40-69 (+8% daÃ±o/cadencia) y 70-99 (+15% +5%
-    crit). Al llegar a 100 se enciende DEAD EYE (sobremarcha ~5s: +30% daÃ±o, +20-28% crit,
+    -1.5/tick, Rapid Chamber -1.0). Escalones 40-69 (+8% dano/cadencia) y 70-99 (+15% +5%
+    crit). Al llegar a 100 se enciende DEAD EYE (sobremarcha ~5s: +30% dano, +20-28% crit,
     +25% cadencia; Momentum congelado; al terminar vuelve a 0). Metralletas la llenan por
     volumen; rifles lentos apenas la mueven (por diseÃ±o -> francotirador = clase futura).
   - `Content/Globals/GunnerGlobalProjectile.cs` (nuevo): durante Dead Eye las balas perforan
@@ -2491,7 +2491,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     40/70, y estado DEAD EYE (reemplaza el marcador oscilante del Sweet Spot).
   - `Content/Passives/PassiveRegistry.cs`: los 8 nodos de la rama Gun re-describen su rol de
     Momentum (Quick Trigger=gana mas rapido, Rapid Chamber=decae mas lento, Deadshot=Dead
-    Eye dura mas, Hair Trigger=mas cadencia, Bullet Storm=mas daÃ±o, Full Auto=perfora en
+    Eye dura mas, Hair Trigger=mas cadencia, Bullet Storm=mas dano, Full Auto=perfora en
     Dead Eye, Armor Piercing=ignora armadura en Dead Eye, Executioner=mas crit en Dead Eye).
     Efecto base intacto en EterniaStatsPlayer.
 - Keystone Trigger Discipline: matar durante Dead Eye lo extiende (+60 ticks) -> mantener
@@ -2530,8 +2530,8 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 - Archivos principales:
   - `Content/Players/ArcherPlayer.cs` (reescrito): Focus 0-100; regen por
     ticksSinceFire (quieto x2.5 vs moviendo; Eagle Vision +50%); un enemigo a <12 bloques
-    bloquea la regen de un Archer promovido; recibir daÃ±o resta 30; tiers 31-60 (+5%
-    daÃ±o/vel) y 61-100 (+10% +5% crit). Un Ranger base tambien "aprende" la mecanica
+    bloquea la regen de un Archer promovido; recibir dano resta 30; tiers 31-60 (+5%
+    dano/vel) y 61-100 (+10% +5% crit). Un Ranger base tambien "aprende" la mecanica
     (IsRangerLearning: solo tiers, sin Disparo Perfecto).
   - `Content/Globals/ArcherGlobalProjectile.cs` (nuevo): bono por distancia a la flecha
     (10 bloques 0% -> 50+ bloques +40%), Sniper (Marksman x1.5), Predator (Volley: +25% a
@@ -2542,9 +2542,9 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     de Concentracion (Eagle Vision/Hunter Instinct/Piercing Arrow/Deadeye/Sniper/Weak
     Point/Predator/Strong Draw), leidos en ArcherPlayer/ArcherGlobalProjectile. Efecto base
     de cada nodo intacto en EterniaStatsPlayer (cobertura/tree-depth sin tocar).
-- Disparo Perfecto (Archer promovido, barra llena): +35% daÃ±o (Deadeye -> +55%), +25% crit,
+- Disparo Perfecto (Archer promovido, barra llena): +35% dano (Deadeye -> +55%), +25% crit,
   +40% vel de proyectil, ignora defensa, mas knockback; la barra vuelve a ~10.
-- Hawkeye (keystone): cada 8 Disparos Perfectos, el siguiente es Legendary (+80% daÃ±o,
+- Hawkeye (keystone): cada 8 Disparos Perfectos, el siguiente es Legendary (+80% dano,
   +50% crit, atraviesa todo, gran ignora-defensa, estela/explosion dorada).
 - La mecanica potencia CUALQUIER arco (arrow ammo), asi que el Archer es jugable ya con
   arcos vanilla/mod -- no requiere arsenal propio como el Energy Gunner.
@@ -2563,7 +2563,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   `Content/Globals/ArcherBowGlobalProjectile.cs` (InstancePerEntity) despacha esos hooks al
   arco que disparo -> cada efecto vive en su propio archivo. Convive con
   ArcherGlobalProjectile (distancia/Perfecto) sin conflicto.
-- Arcos pre-HM (8): Hunter's Branch (inicio), Woodland Longbow (Merchant tras EoC, +daÃ±o por
+- Arcos pre-HM (8): Hunter's Branch (inicio), Woodland Longbow (Merchant tras EoC, +dano por
   distancia), Falcon Bow (cada 3er disparo), Wind Whisper (Sky Islands, perfora+acelera),
   Jungle Stinger (veneno), Crimson/Corrupt Hunter (lifesteal / Ichor), Molten Longbow
   (Perfecto explota + On Fire).
@@ -2597,13 +2597,13 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   - `Content/UI/SoulUI.cs`: specialty y linea de estado del Energy Gunner en % + zona.
   - `Content/Passives/PassiveRegistry.cs`: 8 nodos Energy re-describen su rol termico.
 - Mecanica:
-  - Disparar sube calor (`CanUseItem`). Zonas: 0-40 sin bonus; 40-70 +10% daÃ±o/cadencia;
-    70-99 +20% daÃ±o/cadencia +10% crit; 100 = OVERHEAT.
+  - Disparar sube calor (`CanUseItem`). Zonas: 0-40 sin bonus; 40-70 +10% dano/cadencia;
+    70-99 +20% dano/cadencia +10% crit; 100 = OVERHEAT.
   - Overheat: bloquea el arma, true damage al jugador (30, o 15 con Fusion Cannon),
     Burning, y sigue bloqueada hasta enfriar a <=30% de MaxHeat.
   - Passive shaping: Reactor Core (+techo), Energy Core (-calor/disparo), Ion Surge
     (enfria mas rapido), Fusion Cannon (menos true damage), Overload (explosion de
-    emergencia al fundirse), Overcharge (daÃ±o escala con calor), Particle Beam (+crit en
+    emergencia al fundirse), Overcharge (dano escala con calor), Particle Beam (+crit en
     critico), Plasma Reactor (Conductores de Plasma: perfora+quema+crece en critico).
 - Verificacion: build 0/0; suite PASS=95 (nuevo
   `tests/EnergyGunnerTemperatureSourceSmokeTest.ps1`).
@@ -2647,7 +2647,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 - Desbloqueo: NO se usa un item "Energy Soul" (el usuario confirmo que fue error del spec).
   La subclase se activa como todas: tras el Muro de Carne, el Ranger se promueve a la
   subclase con la afinidad de pasivas mas alta. Ya cubierto por ClassPromotionRules.
-- Pendientes/riesgos: SIN probar en juego (balance de daÃ±o/calor/recetas sin tunear en vivo;
+- Pendientes/riesgos: SIN probar en juego (balance de dano/calor/recetas sin tunear en vivo;
   "haz continuo" es EMULADO con bolts rapidos muy perforantes, no un rayo sostenido real).
   Sin commit aun.
 
@@ -2676,17 +2676,17 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   (logica de invocar/ciclar movida aqui desde GrimoireOfDeath + virtuals neutrales).
 - Cableo: `NecromancerPlayer` rastrea el Grimorio activo (el sostenido, o el ultimo) y
   aplica ReserveMult (vida reservada), ManaMult (drenaje) y DefenseDelta. `BaseNecroMinion`
-  lo lee: ModifyHitNPC escala el daÃ±o (con split BossEcho/Common para el Rey Muerto),
+  lo lee: ModifyHitNPC escala el dano (con split BossEcho/Common para el Rey Muerto),
   OnHitNPC aplica lifesteal + debuff, y en AI aplica SizeMult (escala) y MoveSpeedMult.
   Ecos de jefe marcados con IsBossEcho.
 - 10 GRIMORIOS (crafteables, uno equipado a la vez):
-  Pre-HM: Basic (neutral), War (+25% daÃ±o, -8 def), Sacrifice (-40% vida reservada, +50%
-  mana), Arcane (-40% mana, -15% daÃ±o), Commander (+40% velocidad, -10% daÃ±o).
-  HM: Lich (lifesteal, +30% reserva), Plague (Venom on-hit, -10% daÃ±o), Swarm (-50%
-  reserva, mas pequeÃ±os/debiles), Titan (+60% reserva/tamaÃ±o/daÃ±o), Void (+20% daÃ±o +
+  Pre-HM: Basic (neutral), War (+25% dano, -8 def), Sacrifice (-40% vida reservada, +50%
+  mana), Arcane (-40% mana, -15% dano), Commander (+40% velocidad, -10% dano).
+  HM: Lich (lifesteal, +30% reserva), Plague (Venom on-hit, -10% dano), Swarm (-50%
+  reserva, mas pequeÃ±os/debiles), Titan (+60% reserva/tamaÃ±o/dano), Void (+20% dano +
   Shadowflame, +50% mana), Dead King (ecos de jefe +100%, comunes -50%).
 - Tests: `NecromancerGrimoireVariantsSourceSmokeTest` (contrato, base, 10 grimorios con su
-  modificador firma + crafteo, player aplica reserva/mana/def, minion aplica daÃ±o/lifesteal/
+  modificador firma + crafteo, player aplica reserva/mana/def, minion aplica dano/lifesteal/
   debuff/boss). Ajustados NecromancerGrimoire/Rank (logica ahora en la base). Suite PASS=93.
 - Verificacion: build 0/0; suite PASS=93. SIN probar in-game.
 - Con esto el Nigromante esta completo al 100% del spec (nucleo + coleccion + rangos/paginas
@@ -2703,12 +2703,12 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     "Necromancer" (antes Infinity Mage, que queda sin construir/oculto). Se quita
     Necromancer de las promociones de Summoner; la afinidad Shadow del Summoner queda
     sin subclase (cae al fallback).
-  - Clase de daÃ±o MAGIC (para que un Mago no dispare la penalizacion de Soul con el
+  - Clase de dano MAGIC (para que un Mago no dispare la penalizacion de Soul con el
     Grimorio, y para que los no-muertos escalen con la magia): GrimoireOfDeath,
     BeginnerNecromancyBook y BaseNecroMinion pasan de Summon a Magic.
   - `SubclassEffectsPlayer`: Necromancer bajo Mago (+10% magia, +20 mana max para
     sostener el ejercito que drena mana).
-  - Presentacion: SoulUI (especialidad/bono) y MilestonePlayer (milestone -> daÃ±o magico)
+  - Presentacion: SoulUI (especialidad/bono) y MilestonePlayer (milestone -> dano magico)
     actualizados; se quitan los bonos de invocador (minion slots/summon) obsoletos.
   - Visibilidad v1: Mago mantiene Elemental/Curse/Infinity (Infinity = ruta Necromancer);
     Summoner cambia Shadow -> Fusion (Beast/Fusion/Tech).
@@ -2821,7 +2821,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   moldeado en CursedMagePlayer (leido via nuevo helper HasCurse).
 - Mapeo (efecto plano + rol de mecanica, gated a Cursed Mage promovido):
   - Dark Ritual: +3% curse power - +1 regen de Energia Maldita.
-  - Cursed Blood: +15% cursed dmg - la Corrupcion da mas daÃ±o magico (+0.125%/pt).
+  - Cursed Blood: +15% cursed dmg - la Corrupcion da mas dano magico (+0.125%/pt).
   - Doom Bringer: +12% magic dmg - la Corrupcion da mas vel. lanzamiento (+0.05%/pt).
   - Withering Curse: +5 pen - reduce a la MITAD la perdida de defensa por Corrupcion.
   - Soul Rot: +5 pen - menos perdida de vida max por Corrupcion (c/8 en vez de c/5).
@@ -2830,7 +2830,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     tarde (190 en vez de 175).
   - Forbidden Hex: +10% duracion de debuff (rol de maldicion, sin cambios).
 - Consecuencia de diseÃ±o: invertir en Curse te deja empujar mas la Corrupcion (menos
-  castigo) y sacarle mas provecho (mas daÃ±o/regen/burst) -> profundiza el riesgo/
+  castigo) y sacarle mas provecho (mas dano/regen/burst) -> profundiza el riesgo/
   recompensa. Sin tocar el conteo de nodos ni EterniaStatsPlayer.
 - Tests: CursedMageMechanic ampliado (HasCurse + los 7 nodos que moldean). Suite PASS=89.
 - Verificacion: build 0/0; suite PASS=89. SIN probar in-game.
@@ -2839,7 +2839,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 
 ## 2026-07-10 - Mago de Maldiciones: arsenal de 12 armas (Energia + Corrupcion)
 
-- Objetivo (spec): armas que giran en torno a administrar recursos, no solo daÃ±o.
+- Objetivo (spec): armas que giran en torno a administrar recursos, no solo dano.
   Pre-HM enseÃ±an a manejar Energia Maldita; HM aÃ±aden Corrupcion (riesgo/recompensa).
 - Arquitectura: interfaz `Content/Items/ICurseWeapon.cs` (EnergyCost + BurstMultiplier),
   clase base `Content/Items/Weapons/Magic/CurseWeapon.cs` (CanUseItem gatea por energia;
@@ -2861,7 +2861,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   Energia pre-HM cuando sostienes un ICurseWeapon (feedback del recurso en la fase de
   entrenamiento).
 - Tests: `CurseArsenalSourceSmokeTest` (12 armas extienden CurseWeapon, EnergyCost,
-  crafteo, no-lock, daÃ±o exacto, HM genera corrupcion; base consume energia + corrupcion
+  crafteo, no-lock, dano exacto, HM genera corrupcion; base consume energia + corrupcion
   gated a Cursed Mage + escala; escalados de Cursed Staff/Book of Collapse/Necronomicon).
   Suite PASS=89. +hjson.
 - Verificacion: build 0/0; suite PASS=89. SIN probar in-game.
@@ -2883,8 +2883,8 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   - Regen de energia: FIJA pre-HM (PreHardmodeRegen=3); en HM escala con Corrupcion
     (1..12) + milestones.
   - Corrupcion = riesgo/recompensa continuo (antes casi todo era via Burst):
-    RECOMPENSA +0.25%/pt daÃ±o magico y +0.1%/pt vel. lanzamiento; RIESGO -def (/20),
-    -vida max (/5), +daÃ±o recibido (endurance -0.15%/pt); COLAPSO: DoT fuerte >=175.
+    RECOMPENSA +0.25%/pt dano magico y +0.1%/pt vel. lanzamiento; RIESGO -def (/20),
+    -vida max (/5), +dano recibido (endurance -0.15%/pt); COLAPSO: DoT fuerte >=175.
   - Cursed Burst REDISEÃ‘ADO: de buff sostenido (+40% 10s + backlash) a EXPLOSION
     instantanea que gasta TODA la corrupcion: dano = 40 + corrupcion*4 en area
     (radio 220+corrupcion), resetea la corrupcion temporal a 0 y refunde 40 de energia.
@@ -2943,12 +2943,12 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   rapido y ganar bonos temporales al cambiar.
 - Mecanica (ElementalistPlayer): el cambio de elemento ahora tiene un cooldown base de
   45 ticks (0.75s) -- `SwitchTimer`, ticked en PostUpdate, gatea ChangeNote. Al cambiar,
-  si tienes Momentum Shift se enciende un `SurgeTimer` (surge) que da +daÃ±o magico
+  si tienes Momentum Shift se enciende un `SurgeTimer` (surge) que da +dano magico
   temporal en PostUpdateEquips.
 - Sub-rama nueva "Elemental Mastery" (AffinityType "Elemental", 3 nodos, transversal a
   los elementos; rutea a ElementalAffinity como el resto):
   - Elemental Flux: -20 ticks al cooldown de cambio.
-  - Momentum Shift: al cambiar, surge de +15% daÃ±o magico por 3s.
+  - Momentum Shift: al cambiar, surge de +15% dano magico por 3s.
   - Grand Attunement: -15 ticks mas (min 8), y el surge sube a +25% por 5s.
   Leidos via `ElementalistPlayer.HasElementNode(...)` (solo importan promovido = HM).
 - Tests: ElementalBranches ampliado (3 nodos Mastery + SwitchTimer/SurgeTimer). Ajustes:
@@ -3003,7 +3003,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   ultimates (CYCLONE empuja enemigos, EARTHQUAKE golpea en area). Se conserva toda la
   API previa (carga, GainAffinity, ultimates con teclas R/Z).
 - Efectos de stat de la afinidad activa (`ElementalistPlayer.PostUpdateEquips`, gated a
-  Elementalist): Fuego +12% daÃ±o magico; Viento -15% mana + 15% vel. de lanzamiento;
+  Elementalist): Fuego +12% dano magico; Viento -15% mana + 15% vel. de lanzamiento;
   Tierra +12 defensa y sin retroceso mientras empuÃ±a magia. (Hielo/Rayo son on-hit.)
 - NUEVO nucleo (el spec): la afinidad remodela TODAS las armas magicas via globales:
   - `Content/Globals/ElementalAffinityGlobalProjectile.cs` (solo magia de un Elementalist
@@ -3106,22 +3106,22 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
   (~4.5 a ~6.5 tiles); el Escudero suma +15% encima.
 - Knockback: los pulsos ahora aplican knockback (Item.knockBack 0->3 por escudo, el
   pulso usa Projectile.knockBack en vez de 0f). Con el radio grande el empujon no saca
-  al enemigo del aura: queda orbitando en el borde, recibiendo daÃ±o sin tocarte. Los
+  al enemigo del aura: queda orbitando en el borde, recibiendo dano sin tocarte. Los
   jefes son resistentes al knockback (comportamiento vanilla).
-- DPS a un objetivo (daÃ±o de aura = daÃ±o / intervalo de pulso). Se subio daÃ±o y se
-  acelero el pulso, y luego se subio el daÃ±o otra vez (~+60%) a peticion del usuario:
+- DPS a un objetivo (dano de aura = dano / intervalo de pulso). Se subio dano y se
+  acelero el pulso, y luego se subio el dano otra vez (~+60%) a peticion del usuario:
   - Wooden 6->16 (/20t, ~48 DPS); Iron 9->21 (~63); Corrupt 11->27 (/18, ~90,
     +Ichor); Glacial 12->31 (~103, +Slow); Ember 14->36 (/16, ~135, +fuego); Holy
     16->44 (~165, +regen). Con el Escudero (arbol completo ~1.8x) el Holy ronda ~300
     DPS de aura en area. Caps del test subidos a 20/26/32/36/42/50.
-- Payoff del Escudero (GuardianPlayer.AuraDamageMultiplier): ahora +25% PLANO de daÃ±o
+- Payoff del Escudero (GuardianPlayer.AuraDamageMultiplier): ahora +25% PLANO de dano
   de aura (es su arma) + escalado con Defensa +1%/4 def. Un Escudero a 40 def -> +35%;
   el Holy Shield en su mano ~= 90*1.35 ~ 121 DPS de aura.
 - Bonus de GUARDIA (nuevo `Content/Players/ShieldPlayer.cs`, cualquier clase): mientras
   el aura este activa (posee el DefensiveAuraProjectile) -> +10% endurance. Permite
   tanquear el "abrazo" al jefe. Se prefirio sobre knockback (que empujaria enemigos
   fuera del radio pequeÃ±o).
-- Tests: caps de daÃ±o del ShieldArsenal subidos (12/15/18/20/24/28); ShieldAura verifica
+- Tests: caps de dano del ShieldArsenal subidos (12/15/18/20/24/28); ShieldAura verifica
   el +25% plano del Escudero y el guard DR de ShieldPlayer. Suite PASS=82.
 - Verificacion: build 0/0; suite PASS=82. SIN probar in-game (numeros a validar).
 
@@ -3151,18 +3151,18 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 
 - Objetivo (spec del usuario): los Escudos son una categoria de arma distinta. Clic
   izquierdo mantenido levanta el escudo; tras ~0.5s proyecta un Aura Defensiva que hace
-  daÃ±o continuo a enemigos en un radio pequeÃ±o mientras se sostenga; al soltar
+  dano continuo a enemigos en un radio pequeÃ±o mientras se sostenga; al soltar
   desaparece. No hay golpe melee tradicional. Cualquier clase puede usarlos; el
   Escudero (Guardian) saca el maximo.
 - Infra nueva: `Content/Items/IShieldWeapon.cs` (interfaz: AuraPulseInterval,
   AuraRadius, AuraColor, OnAuraHit, OnAuraPulse) y
   `Content/Projectiles/Guardian/DefensiveAuraProjectile.cs` (proyectil canalizado:
-  spin-up 30 ticks, se pega al owner, pulsos de daÃ±o manuales Generic por radio, aplica
-  efecto del escudo, se mata al soltar el canal; solo el owner hace daÃ±o para MP).
+  spin-up 30 ticks, se pega al owner, pulsos de dano manuales Generic por radio, aplica
+  efecto del escudo, se mata al soltar el canal; solo el owner hace dano para MP).
 - Payoff del Escudero: `GuardianPlayer.AuraDamageMultiplier()` (aura escala con Defensa,
   +1%/5 def) y `AuraRadiusMultiplier()` (+15% radio), solo si IsActiveGuardian.
 - LINEA DE ESCUDOS pre-hardmode (6, crafteables, NO subclass-locked, Generic):
-  Wooden Shield (6, aura fisica basica) -> Iron Shield (9, mas daÃ±o) -> Corrupt Shield
+  Wooden Shield (6, aura fisica basica) -> Iron Shield (9, mas dano) -> Corrupt Shield
   (11, Ichor = debilita defensa enemiga) -> Glacial Shield (12, Slow+Frostburn) ->
   Ember Shield (14, En llamas) -> Holy Shield (16, daÃ±a + regen ligera a aliados via
   OnAuraPulse). DaÃ±o de aura monotono creciente.
@@ -3171,10 +3171,10 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
 - Tests: `ShieldAuraSourceSmokeTest` (canal, spin-up 30, Kill al soltar, pulsos Generic,
   lee IShieldWeapon, aplica efectos, payoff Guardian con Defensa) y
   `ShieldArsenalSourceSmokeTest` (6 escudos: IShieldWeapon, channel, aura Generic,
-  no-swing, una sola aura, crafteo, no-lock, efecto de personalidad, daÃ±o monotono).
+  no-swing, una sola aura, crafteo, no-lock, efecto de personalidad, dano monotono).
 - Verificacion: build 0/0; suite PASS=82. SIN probar in-game.
 - Pendientes (proximas pasadas): rediseÃ±ar la rama de pasivas de Defensa para que
-  moldee el aura (daÃ±o/radio/efectos/duracion de guardia); recurso de Resistencia;
+  moldee el aura (dano/radio/efectos/duracion de guardia); recurso de Resistencia;
   linea de escudos de hardmode; 2Âª pasada de obtencion (drops/cofres); convertir el
   TrainingShield (premio de promocion) al aura; UI/HUD del aura; arte real.
 
@@ -3784,7 +3784,7 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     pulso de cura. Sin gasto ni boton (identidad = mantener el ritmo).
   - **Beast Tamer â€” FEROCITY**: los golpes de tus minions suben furia (+15% invoc
     pasivo); `SkillKey` a full = PRIMAL ROAR (~6s, +30% invoc + knockback).
-  - **Advanced Summoner â€” LEGION + OVERCLOCK**: +daÃ±o segun que tan llena esta la
+  - **Advanced Summoner â€” LEGION + OVERCLOCK**: +dano segun que tan llena esta la
     tropa (`slotsMinions/maxMinions`); la tropa carga COMMAND; `SkillKey` a full =
     OVERCLOCK (~5s, +2 al tope de minions + velocidad de invocacion).
   - **Tech Summoner â€” POWER CORE**: bateria que carga sola (mas rapido con drones)
@@ -4403,8 +4403,8 @@ Cuatro cosas en un lote (pedido: "haz todo eso de los 4 puntos").
     Mythic 0.8 / Ancient 0.3 / Nightmare 0.1 (%).
   - Cada tier con color propio (Mythic violeta, Ancient teal, Nightmare rojo
     sangre), particula (PurpleTorch / IceTorch / Shadowflame), intensidad de aura
-    y stats. Tanques con daÃ±o moderado: se respeto el guard de no-8x vida / 4x
-    daÃ±o-defensa en enemigos NORMALES; los bosses escalan un poco mas.
+    y stats. Tanques con dano moderado: se respeto el guard de no-8x vida / 4x
+    dano-defensa en enemigos NORMALES; los bosses escalan un poco mas.
   - XP escala fuerte con la rareza (Mythic x9, Ancient x15, Nightmare x25).
   - Aura limitada a 18 copias por perf.
 - Verificacion: `dotnet build -t:Compile` 0/0; suite 58/58. Falta reload in-game.
