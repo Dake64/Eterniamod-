@@ -225,7 +225,7 @@ namespace Eternia.Content.NPCs.Bosses
                 Projectile.NewProjectile(
                     NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
                     ModContent.ProjectileType<PrototypeShockwave>(),
-                    ScaledDamage(28), 0f, Main.myPlayer);
+                    ScaledDamage((int)(28 * ProjectileDamageScale)), 0f, Main.myPlayer);
             }
         }
 

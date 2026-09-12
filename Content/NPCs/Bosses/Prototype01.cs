@@ -20,6 +20,16 @@ namespace Eternia.Content.NPCs.Bosses
         // Prototype-02 keeps its 1.15: it is the Hardmode rebuild.
         protected override float SpeedScale => 0.75f;
 
+        // And hit like one. The shared numbers (42 contact, 64 in phase 3, bolts 18-28) sit at
+        // or above the Wall of Flesh (50 contact, 22 lasers) while every other pre-Hardmode boss
+        // lands 15-40 -- the owner: "tiene mucho daño a comparación de los demás". 01 is fought
+        // between Skeletron and the Wall, so it hits like them: 34 contact, 48 in its last
+        // phase, and three quarters of the shared bolt damage (slash 16, plasma 15, lance 13,
+        // drone 18, vent 21). Life and defence are untouched: it is a long fight, not a lethal one.
+        protected override int BaseContactDamage => 34;
+        protected override int Phase3ContactDamage => 48;
+        protected override float ProjectileDamageScale => 0.75f;
+
         protected override void ConfigureLoot(NPCLoot npcLoot)
         {
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrototypeCore>(), 1, 8, 15));

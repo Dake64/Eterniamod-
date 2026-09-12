@@ -15,6 +15,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Playtest: Prototype-01 "tiene mucho daÃ±o a comparaciÃ³n de los demÃ¡s"
+
+- Reporte del dueno. Cierto: los numeros compartidos de PrototypeBoss son de Muro de Carne
+  o mas: contacto 42 (64 en fase 3), tajo 22, plasma 20, bolts de la lanza 18, drones 24,
+  onda 28 (ademas x1,2 en Expert, x1,5 en Master). Los jefes vanilla pre-HM pegan 15-40 de
+  contacto (KS 40, EoC 15/23, Skeletron 32, Deerclops 30, WoF 50) y sus proyectiles 12-22.
+  El 01 se pelea entre Skeletron y el Muro.
+- Cambios:
+  - Prototype01: BaseContactDamage 42 -> 34, Phase3ContactDamage 64 -> 48,
+    ProjectileDamageScale 1 -> 0,75 (tajo 16, plasma 15, lanza 13, dron 18, onda 21). Vida y
+    defensa sin tocar: que sea una pelea larga, no letal.
+  - PrototypeBoss: la onda del CoreVent no pasaba por ProjectileDamageScale (28 fijo); ahora si
+    (el 02, con 1,7, sube a 47: coherente con sus otros bolts de 31-41).
+- Tests: BossPrototypeSourceSmokeTest ancla los tres overrides del 01 y que la onda vaya por la
+  escala (roto dejandola fija: caza). Suite 139/139.
+- No visto en juego. Junto con el cambio de velocidad de hoy, el 01 deberia sentirse como un
+  Skeletron mecanico: legible y largo. Si ahora es blando, contacto 38 / 54.
+
 ## 2026-09-12 - Playtest: Prototype-01 "se mueve demasiado para ser pre-hardmode"
 
 - Reporte del dueno. Tenia razon: la pelea compartida (PrototypeBoss) estaba afinada a

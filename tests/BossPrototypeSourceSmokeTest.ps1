@@ -80,6 +80,18 @@ if ($p02 -match "SpeedScale => 0\.") {
     throw "Prototype-02 is the Hardmode rebuild and must keep its speed above 1."
 }
 
+# ...and hit like one (owner, same day: "tiene mucho daño a comparación de los demás"). The
+# shared 42/64 contact and full-strength bolts are Wall-of-Flesh numbers; 01 is fought between
+# Skeletron and the Wall. Every bolt, the core vent included, goes through ProjectileDamageScale.
+if ($p01 -notmatch "protected override int BaseContactDamage => 34;" -or
+    $p01 -notmatch "protected override int Phase3ContactDamage => 48;" -or
+    $p01 -notmatch "protected override float ProjectileDamageScale => 0\.75f;") {
+    throw "Prototype-01 should hit at pre-Hardmode strength: 34 / 48 contact and 0.75x bolt damage."
+}
+if ($base -match "ScaledDamage\(28\)") {
+    throw "The core vent's shockwave must go through ProjectileDamageScale like every other bolt."
+}
+
 foreach ($drop in @("PrototypeCore", "SoulAlloy", "SoulforgedSabre")) {
     if ($p01 -notmatch $drop) {
         throw "Prototype-01 should drop $drop."
