@@ -50,6 +50,18 @@ namespace Eternia.Content.Players
             }
         }
 
+        // A FIXED hand-back (the Carnifex toll after an execution), deliberately outside
+        // AccTrailGainMult: a refund is a number the armour promises, not blood you drew.
+        public void Refund(int amount)
+        {
+            if (!Player.GetModPlayer<SwordsmanPlayer>().IsActiveSwordsman())
+            {
+                return;
+            }
+
+            CrimsonTrail = System.Math.Min(CrimsonTrail + amount, MaxCrimsonTrail);
+        }
+
         public bool TrySpend(int amount)
         {
             if (CrimsonTrail < amount)

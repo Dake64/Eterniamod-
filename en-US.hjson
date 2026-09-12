@@ -2002,6 +2002,36 @@ Mods: {
 				Tooltip: +6% melee critical strike chance and +8% movement speed
 			}
 
+			GorewroughtHelm: {
+				DisplayName: Gorewrought Helm
+				Tooltip: +10% melee critical strike chance
+			}
+
+			GorewroughtChest: {
+				DisplayName: Gorewrought Chestplate
+				Tooltip: +14% melee damage and +6% melee speed
+			}
+
+			GorewroughtGreaves: {
+				DisplayName: Gorewrought Greaves
+				Tooltip: +8% melee critical strike chance and +10% movement speed
+			}
+
+			CarnifexHood: {
+				DisplayName: Carnifex Hood
+				Tooltip: +12% melee critical strike chance and +6% melee damage
+			}
+
+			CarnifexPlate: {
+				DisplayName: Carnifex Plate
+				Tooltip: +18% melee damage and +10% melee speed
+			}
+
+			CarnifexGreaves: {
+				DisplayName: Carnifex Greaves
+				Tooltip: +8% melee critical strike chance and +12% movement speed
+			}
+
 			AegisBulwarkHelm: {
 				DisplayName: Aegis Bulwark Helm
 				Tooltip: +4 defense

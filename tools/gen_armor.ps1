@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 25 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 27 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -47,6 +47,8 @@ $sets = @(
  @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
  @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A5E68';k='3A3E48';b='6A3A20';s='1A1C22';h='9098A4';a='B84040';o='0E1014'},
  @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
+ @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
+ @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
  @{n='AegisBulwark'; hc='AegisBulwarkHelm'; cc='AegisBulwarkChest'; lc='AegisBulwarkGreaves'; helm='wingedhelm'; hopt='';        chest='aegis';         legs='tassets';     m='C8A24A';k='8A6A20';b='24406A';s='40300A';h='F8E0A0';a='6ED0F0';o='241A04'},
 
  @{n='Emberweave';   hc='EmberweaveHood';   cc='EmberweaveRobe';    lc='EmberweaveLeggings';  helm='deephood';   hopt='peak';        chest='robeflow';      legs='robehem';     m='A03412';k='6A1E08';b='3A3038';s='280A04';h='E87A20';a='FFD060';o='180602'},
@@ -105,6 +107,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'tall'   { Fill $g 9 (2+$dy) 11 (4+$dy) 'A'; Put $g 10 (1+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0' }
         'fin'    { Line $g @(@(7,4),@(8,3),@(9,3),@(10,2),@(11,3),@(12,3),@(13,4)) 'A' $dy; Put $g 10 (1+$dy) 'A1' }
         'rivets' { Put $g 7 (7+$dy) 'H'; Put $g 9 (7+$dy) 'H'; Put $g 11 (7+$dy) 'H'; Put $g 13 (7+$dy) 'H' }
+        'plume'  { Fill $g 9 (3+$dy) 11 (4+$dy) 'A'; Put $g 9 (2+$dy) 'A1'; Put $g 10 (2+$dy) 'A1'; Line $g @(@(8,2),@(7,2),@(6,3),@(5,4),@(4,5),@(3,6)) 'A' $dy; Put $g 4 (6+$dy) 'A0'; Put $g 3 (7+$dy) 'A0' }   # a horsetail crest sweeping back off the crown (Gorewrought)
       }
     }
     'crownhelm' {
@@ -150,6 +153,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'lens'      { Put $g 13 (10+$dy) 'A'; Put $g 14 (10+$dy) 'A'; Put $g 14 (9+$dy) 'A0'; Put $g 13 (10+$dy) 'W'; Put $g 16 (10+$dy) 'A0'; Put $g 16 (9+$dy) 'A' }   # the monocle's rim stands off the face
         'crownpeak' { Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 10 (6+$dy) 'B1' }                # a bone circlet round the cowl
         'tatty'     { Put $g 4 (11+$dy) 'F' }
+        'ironmask'  { Fill $g 11 (9+$dy) 15 (13+$dy) 'K'; Fill $g 11 (10+$dy) 14 (10+$dy) 'A'; Put $g 15 (10+$dy) 'A0'; Put $g 12 (12+$dy) 'S'; Put $g 14 (12+$dy) 'S'; Put $g 11 (13+$dy) 'O'; Put $g 15 (9+$dy) 'H' }   # the executioner: an iron mask under the hood, one glowing slit (Carnifex)
       }
     }
     'diadem' {
@@ -338,7 +342,7 @@ foreach ($sd in $sets) {
   Write-Host ("  {0}" -f $sd.n)
 }
 
-# ---- preview montage: all 25 worn, over the player's own skin, at 3x ----------------------
+# ---- preview montage: all 27 worn, over the player's own skin, at 3x ----------------------
 $skinFrame = New-Object System.Drawing.Bitmap 40,56
 foreach ($part in @($script:torsoSkin,$script:legSkin,$script:headSkin)) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $a=(AlphaAt $part $x $y); if ($a -gt 8) { $i=(($y*$part.W)+$x)*4; $skinFrame.SetPixel($x,$y,[System.Drawing.Color]::FromArgb(255,$part.D[$i],$part.D[$i+1],$part.D[$i+2])) } } } }
 $cell=196; $cols=7; $rows=[Math]::Ceiling($previews.Count/$cols)

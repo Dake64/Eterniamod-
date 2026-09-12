@@ -15,6 +15,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Escalera de armadura del Espadachin: Gorewrought y Carnifex
+
+- Pedido del dueno: "en hardmode se ocupa la misma armadura, la Hemocarnage; me gustaria que
+  agregaras mas que igual te beneficie para tu subclase de espadachin y agregar una armadura
+  definitiva pre-Moon Lord". Decision de diseno en decision-log (escalera por subclase).
+- Dos sets nuevos, cada uno un peldano mas tarde y con identidad propia sobre la misma mecanica:
+  - **Gorewrought** (tras los mecanicos): 12/18/14 Hallowed Bar + 8/10/8 Soul of Fright, yunque
+    de Mithril. Def 16/21/16 = 53, rareza Lime. Piezas: +10 % crit / +14 % melee +6 % velocidad
+    / +8 % crit +10 % movimiento. Set: +20 % contra sangrando, +180 ticks (3 s) de sangrado,
+    Ejecucion Carmesi x2. SIN Rastro extra a proposito (es la respuesta "pego mas" al "ejecuto
+    mas" de Hemocarnage).
+  - **Carnifex** (tras Golem, la definitiva pre-Moon Lord): 6/8/6 Beetle Husk + 8/12/10
+    Nullsteel Bar + 6/8/6 Soul of Fright. Def 22/29/21 = 72 (Beetle vanilla 68-73), rareza Cyan.
+    Piezas: +12 % crit +6 % melee / +18 % melee +10 % velocidad / +8 % crit +12 % movimiento.
+    Set: Rastro x1,3 (por DEBAJO del x1,6 de Hemocarnage, para no deshacer el playtest de la
+    barra), +25 % contra sangrando, Ejecucion x2,5 y **15 de Rastro por enemigo que la
+    ejecucion mata** (el peaje: solo muertes, un jefe nunca devuelve nada).
+- Ganchos nuevos (patron Acc*, reset cada frame): WarriorBleedPlayer.AccBleedingTargetDamage
+  (se suma al mismo pote que Execution/Exsanguinate, en golpe directo Y en el tajo) y
+  AccBleedDurationBonus (GetBleedDuration); SwordsmanSkillPlayer.AccExecutionDamageMult (el
+  burst) y AccExecutionKillRefund (PerformCrimsonExecution cuenta `!npc.active || life <= 0`
+  tras el golpe o el wipe). CrimsonTrailPlayer.Refund(int): suma fija, FUERA de
+  AccTrailGainMult, con tope 100. Texto "TOLL +N" sobre el jugador al cobrar.
+- Arte: tools/gen_armor.ps1 gana dos filas y dos opciones de casco: 'plume' (greathelm, penacho
+  dorado que barre hacia atras; Gorewrought, paleta vino + hueso + oro) e 'ironmask' (deephood
+  con mascara de hierro y una ranura roja; Carnifex, paleta hierro negro + capa de sangre +
+  rojo arterial, capa `cape`+`plate` como Wraithite). Los 25 sets anteriores salieron
+  byte-identicos (el generador es determinista). 14 PNG nuevos, todos 2x2.
+- Localizacion: 6 bloques nuevos en en-US.hjson junto a Hemocarnage (tML anadira los suyos si
+  faltan; los 5 DisplayName de proyectiles de tML siguen fuera del commit).
+- Tests: SwordsmanArmorLadderSourceSmokeTest (nuevo: defensa creciente 43 < 53 < 72, Carnifex
+  66-75 y sin Luminita/fragmentos, materiales por peldano, identidades numericas, Rastro de
+  Carnifex < 1,60, cada gancho CONSUMIDO donde importa, Refund y no Add, nombre+tooltip por
+  pieza; verificado que muerde con 4 roturas). ArmorSourceSmokeTest y
+  AccessorySourceSmokeTest registran sets y ganchos; ArmorSpriteQuality pasa a 27 sets / 81
+  iconos. Suite completa 140/140.
+- Docs: armor-design (27 sets, filas nuevas, Aegis ya no es "cima de guerrero"), guia §10 y
+  tabla §14 (repo) y guia publicada (tabla de escalera + columna Armadura por jefe).
+
 ## 2026-09-12 - Playtest: Hemophage Sigil x1,60 -> x1,35 y +8 % -> +5 % melee
 
 - Pedido del dueno: "Hemophage Sigil NERFealo" (tras el reporte de que la barra carmesi se

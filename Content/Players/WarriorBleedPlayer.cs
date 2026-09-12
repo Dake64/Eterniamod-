@@ -27,6 +27,21 @@ namespace Eternia.Content.Players
         private const int BleedSoftCapAffinity = 20;
         private const int BleedHardCapAffinity = 90;
 
+        // --- Equipment hooks (reset every frame; armour and accessories re-apply them) ------
+        // The Swordsman's hardmode armour ladder reaches the wound itself through these, the
+        // same way the Trail accessories reach the gauge through AccTrailGainMult:
+        //   * AccBleedingTargetDamage -- extra damage against a BLEEDING target, added to the
+        //     same pot as the Execution / Exsanguinate passives (so it composes, never multiplies);
+        //   * AccBleedDurationBonus   -- extra ticks on every wound this Warrior opens.
+        public float AccBleedingTargetDamage;
+        public int AccBleedDurationBonus;
+
+        public override void ResetEffects()
+        {
+            AccBleedingTargetDamage = 0f;
+            AccBleedDurationBonus = 0;
+        }
+
         public bool IsActiveWarrior()
         {
             var soul =
@@ -149,6 +164,9 @@ namespace Eternia.Content.Players
             {
                 modifiers.SourceDamage += 0.25f;
             }
+
+            // Armour that deepens the wound (Gorewrought, Carnifex) pays into the same pot.
+            modifiers.SourceDamage += AccBleedingTargetDamage;
         }
 
         // The bleeding slash gets the same vs-bleeding bonuses as a direct hit.
@@ -186,6 +204,8 @@ namespace Eternia.Content.Players
             {
                 modifiers.SourceDamage += 0.25f;
             }
+
+            modifiers.SourceDamage += AccBleedingTargetDamage;
         }
 
         // Shared entry point so the Swordsman's mastery can guarantee bleed
@@ -271,7 +291,7 @@ namespace Eternia.Content.Players
                     0,
                     Math.Min(affinity, BleedHardCapAffinity) - BleedSoftCapAffinity);
 
-            return duration + full * 6 + extra * 2;
+            return duration + full * 6 + extra * 2 + AccBleedDurationBonus;
         }
 
         private bool HasActivePassive(string passiveName)

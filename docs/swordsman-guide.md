@@ -108,8 +108,21 @@ voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hard
 
 - **Pre-HM:** no hay set de Guerrero orientado a sangrado (Steelbound potencia Combo, otra
   rama). Usa mineral genérico (Revenite) o armadura vanilla mientras subes afinidad.
-- **Hardmode:** **Hemocarnage** — *"Crimson Trail builds 60% faster"*. Es LA armadura del
-  Espadachín.
+- **Hardmode — la escalera del Espadachín (tres sets, tres identidades):**
+  1. **Hemocarnage** (Adamantita/Titanio + Almas de Noche; 43 def, rareza rosa-violeta) — *la
+     economía*: Rastro ×1,6. La técnica siempre cargada. Desde que entras a Hardmode.
+  2. **Gorewrought** (Hallowed + Almas de Miedo, 12/18/14 barras + 8/10/8 almas; 53 def, rareza
+     lima) — *la herida*: **+20 % de daño contra enemigos sangrando, tus heridas sangran 3 s
+     más y la Ejecución Carmesí pega ×2**. Piezas: +10 % crit / +14 % daño +6 % velocidad /
+     +8 % crit +10 % movimiento. Renuncia a propósito al Rastro extra de Hemocarnage: es la
+     respuesta "pego más fuerte" a su "ejecuto más veces"; tú eliges. Desde Skeletron Prime.
+  3. **Carnifex** (6/8/6 Beetle Husk + 8/12/10 barras de Nullsteel + 6/8/6 Almas de Miedo;
+     72 def, rareza cian) — *el verdugo*, **la definitiva pre-Moon Lord**: Rastro ×1,3, +25 %
+     contra sangrando, la Ejecución pega ×2,5 **y cada enemigo que mata devuelve 15 de Rastro**
+     (el "peaje": en una horda la Q se encadena sola; contra un jefe no devuelve nada, porque
+     un jefe nunca muere a la ejecución). Piezas: +12 % crit +6 % daño / +18 % daño +10 %
+     velocidad / +8 % crit +12 % movimiento. Desde Golem: te lleva por Fishron, la Emperatriz,
+     el Cultista, los Pilares y es lo que llevas contra Moon Lord.
 - **Accesorios:** **Hemophage Sigil** (×1,35 al Rastro y +5 % melee; era ×1,60, nerfeado el 12-09-2026) es
   el mejor; combínalo con el **Crimson Chalice** (×1,35) → juntos ×1,82.
 
@@ -181,14 +194,14 @@ barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 | **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1,35 al Rastro. Wings, botas |
 | **Los Gemelos** | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia**, vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
 | **The Destroyer** | Sanguine Cleaver (56) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
-| **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
-| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Hemocarnage | Sigil + Chalice (×1,82 juntos) |
-| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Hemocarnage | Sigil + Chalice |
-| **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Hemocarnage | Fire Gauntlet, Celestial Stone |
-| **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Hemocarnage | Wings imprescindibles, Celestial Shell |
-| **Empress of Light** | Titan's Gutcleaver (84) | Hemocarnage | Ankh Shield, Master Ninja Gear |
-| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron lo dropea al 25 %) | Hemocarnage | kit completo |
-| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Hemocarnage | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1.30 Rastro + 12 % melee |
+| **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → al caer Prime, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Almas de Miedo): +20 % vs sangrando, +3 s de herida, Q ×2 | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
+| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | Sigil + Chalice (×1,82 juntos) |
+| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Gorewrought | Sigil + Chalice |
+| **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Gorewrought → con sus Beetle Husk, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo): la definitiva pre-Moon Lord | Fire Gauntlet, Celestial Stone |
+| **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Carnifex | Wings imprescindibles, Celestial Shell |
+| **Empress of Light** | Titan's Gutcleaver (84) | Carnifex | Ankh Shield, Master Ninja Gear |
+| **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron lo dropea al 25 %) | Carnifex | kit completo |
+| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Carnifex (Rastro ×1,3, +25 % vs sangrando, Q ×2,5 y 15 de Rastro por muerte) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1.30 Rastro + 12 % melee |
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo. Es decir, después de los tres mecánicos. Dropea el

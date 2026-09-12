@@ -61,6 +61,22 @@ namespace Eternia.Content.Players
         // The real limiter is the 70 Trail the execution costs, not the timer.
         private const int TechniqueCooldown = 60;
 
+        // --- Equipment hooks (reset every frame; armour re-applies them) --------------------
+        // The Swordsman's hardmode armour ladder reaches the TECHNIQUE through these, the way
+        // the accessories reach the gauge through AccTrailGainMult:
+        //   * AccExecutionDamageMult -- multiplies the burst every struck enemy takes;
+        //   * AccExecutionKillRefund -- Trail handed back for every enemy the execution KILLS
+        //     (Carnifex's toll). Kills only: a boss never refunds, so the loop only spins in a
+        //     crowd, which is the one place the execution is meant to chain.
+        public float AccExecutionDamageMult = 1f;
+        public int AccExecutionKillRefund;
+
+        public override void ResetEffects()
+        {
+            AccExecutionDamageMult = 1f;
+            AccExecutionKillRefund = 0;
+        }
+
         public const int TierFinisher = 1;
         public const int TierHemorrhage = 2;
         public const int TierAnnihilation = 3;
@@ -137,7 +153,7 @@ namespace Eternia.Content.Players
             int tier = CurrentTier();
             float radius = TierRadius(tier);
 
-            // Check BEFORE spending, so a mistimed press never burns 50 Trail for nothing.
+            // Check BEFORE spending, so a mistimed press never burns the Trail for nothing.
             if (CountTargetsInRange(tier, radius) == 0)
             {
                 Announce(
@@ -152,7 +168,7 @@ namespace Eternia.Content.Players
             crimson.TrySpend(cost);
             skillPlayer.SetCooldown(TechniqueCooldown);
 
-            int annihilated = PerformCrimsonExecution(tier, radius);
+            int annihilated = PerformCrimsonExecution(tier, radius, out int refund);
 
             if (annihilated > 0)
             {
@@ -161,6 +177,14 @@ namespace Eternia.Content.Players
             else
             {
                 Announce("CRIMSON EXECUTION!", new Color(255, 60, 70));
+            }
+
+            // The toll goes straight back into the gauge -- not through Add, which would let
+            // the Trail-gain multipliers inflate a fixed refund.
+            if (refund > 0)
+            {
+                crimson.Refund(refund);
+                Announce($"TOLL +{refund}", new Color(170, 30, 40));
             }
 
             // The camera punch grows with the tier, so the endgame version lands like a truck.
@@ -219,8 +243,9 @@ namespace Eternia.Content.Players
             return count;
         }
 
-        // Returns how many enemies were outright annihilated (endgame tier only).
-        private int PerformCrimsonExecution(int tier, float radius)
+        // Returns how many enemies were outright annihilated (endgame tier only), and how much
+        // Trail the kills hand back (AccExecutionKillRefund per enemy that died to the burst).
+        private int PerformCrimsonExecution(int tier, float radius, out int refund)
         {
             int bleedType =
                 ModContent.BuffType<BleedDebuff>();
@@ -228,7 +253,8 @@ namespace Eternia.Content.Players
             int affinity =
                 Player.GetModPlayer<EterniaStatsPlayer>().BleedAffinity;
 
-            int executeDamage = 50 + affinity * 5;
+            int executeDamage =
+                (int)((50 + affinity * 5) * AccExecutionDamageMult);
 
             float threshold = AnnihilationThreshold();
 
@@ -238,6 +264,7 @@ namespace Eternia.Content.Players
             SoundEngine.PlaySound(SoundID.Item71, Player.position);
 
             int annihilated = 0;
+            refund = 0;
 
             foreach (NPC npc in Main.npc)
             {
@@ -284,6 +311,13 @@ namespace Eternia.Content.Players
                         DamageClass.Melee);
 
                     annihilated++;
+                }
+
+                // A kill -- by the burst or by the wipe -- pays the toll. A boss never dies to
+                // either, so the refund only ever comes from a crowd.
+                if (AccExecutionKillRefund > 0 && (!npc.active || npc.life <= 0))
+                {
+                    refund += AccExecutionKillRefund;
                 }
 
                 int dustCount = wiped ? 48 : 32;

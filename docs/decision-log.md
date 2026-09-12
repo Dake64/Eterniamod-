@@ -21,6 +21,45 @@ M-DD - Decision
 ```
 
 
+## 2026-09-12 - Una subclase tiene una ESCALERA de armadura en hardmode, no un set
+
+- Estado: Aceptada (pedido del dueno: "en hardmode se ocupa la misma armadura, la
+  Hemocarnage; me gustaria que agregaras mas que igual te beneficie para tu subclase de
+  espadachin, y una armadura definitiva pre-Moon Lord").
+- Contexto: la decision de 2026-07-16 dio UNA armadura HM por subclase. Hardmode dura del
+  Muro de Carne al Moon Lord: un solo set (Adamantita, 43 def) se lleva puesto contra Golem,
+  Fishron y los Pilares, y la unica alternativa era el mineral generico (Nullsteel, 58 def),
+  que no toca la mecanica. Es la "misma armadura" de la queja.
+- Decision:
+  - Una subclase jugable puede tener una ESCALERA de sets HM (empezando por el Espadachin,
+    que es la que el dueno esta jugando): un peldano por franja de jefes, defensa creciente y
+    materiales que se desbloquean un jefe mas tarde cada vez (Adamantita -> Hallowed + Almas
+    de Miedo -> Beetle Husk + Nullsteel + Almas de Miedo).
+  - Cada peldano tiene una IDENTIDAD distinta sobre la MISMA mecanica, no "lo mismo con mas
+    numero": Hemocarnage = la economia (Rastro x1,6); Gorewrought = la herida (+20 % contra
+    sangrando, +3 s de sangrado, ejecucion x2); Carnifex = el verdugo (todo un poco, y un
+    peaje: 15 de Rastro por enemigo que la ejecucion MATA).
+  - Un peldano intermedio puede RENUNCIAR a lo que daba el anterior (Gorewrought no da Rastro)
+    para que la subida sea una eleccion y no un reemplazo automatico; solo el definitivo lo
+    tiene todo, y aun asi su Rastro (x1,3) queda por DEBAJO del primero, para no deshacer el
+    playtest de "la barra se llena demasiado rapido".
+  - El definitivo es PRE-Moon Lord de verdad: Beetle Husk (Golem), sin Luminita ni fragmentos.
+    Rareza cian, defensa 72 (Beetle vanilla 68-73, nunca Solar Flare 78).
+  - Los ganchos nuevos siguen el patron Acc* (reset cada frame, la armadura los re-aplica):
+    WarriorBleedPlayer.AccBleedingTargetDamage / AccBleedDurationBonus y
+    SwordsmanSkillPlayer.AccExecutionDamageMult / AccExecutionKillRefund. Un reembolso FIJO
+    entra por CrimsonTrailPlayer.Refund, fuera de AccTrailGainMult: un numero prometido por la
+    armadura no es sangre que sacaste, y no debe inflarse con los multiplicadores.
+- Consecuencias:
+  - SubclassArmorSourceSmokeTest sigue exigiendo "al menos un set por subclase"; la escalera
+    se fija en SwordsmanArmorLadderSourceSmokeTest (orden de defensa, materiales por peldano,
+    identidades, y que cada gancho se CONSUMA donde importa).
+  - Las demas subclases siguen con un set HM. Si el dueno las juega y pide lo mismo, este es
+    el molde: 2 peldanos mas, materiales un jefe mas tarde, identidades distintas.
+- Archivos: Content/Items/Armor/{Gorewrought,Carnifex}Set.cs, Content/Players/
+  {WarriorBleedPlayer,SwordsmanSkillPlayer,CrimsonTrailPlayer}.cs, tools/gen_armor.ps1
+  (opciones de casco 'plume' e 'ironmask'), tests/SwordsmanArmorLadderSourceSmokeTest.ps1.
+
 ## 2026-09-10 - El arte de item se deriva del item, no de una tabla
 
 - Estado: Aceptada
