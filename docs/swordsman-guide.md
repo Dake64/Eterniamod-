@@ -154,9 +154,10 @@ set de armadura y barra propios.
 | **Prototype-01** (jefe del mod) | **Revenite Cleaver (25)** (14 barras Revenite) o **Molten Gutripper (27)** (12 hellstone + 5 madera) | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no de sangrado) | Feral Claws, Cross Necklace, botas + globo |
 | **Wall of Flesh** | **Soulforged Sabre (46)** — lo dropea Prototype-01; es melee y **no sangra**, pero es con diferencia la mayor DPS pre-HM (46/18). Alternativa que sangra: Molten Gutripper (27) | Revenite o Molten vanilla | Wings, Feral Claws, pociones de Rage/Lifeforce |
 
-**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal, o lo
-crafteas con 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit en un yunque (piezas que
-sueltan las máquinas antiguas). Es el cierre de pre-hardmode: ve con el kit del Muro.
+**Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
+en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery (1/20 de los
+enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 10 Damaged Circuit
+(1/2 de la Mazmorra). Todo pre-hardmode. Es el cierre de pre-hardmode: ve con el kit del Muro.
 
 > 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (42)** — tu
 > arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
