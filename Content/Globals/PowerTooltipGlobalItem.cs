@@ -42,7 +42,7 @@ namespace Eternia.Content.Globals
             var line = new TooltipLine(
                 Mod,
                 "EterniaPower",
-                $"+{bonus:0.#}% damage from Power ({stats.Power} pts)")
+                $"+{bonus:0.##}% damage from Power ({stats.Power} pts)")
             {
                 OverrideColor = new Color(255, 165, 60)
             };
