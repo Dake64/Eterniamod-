@@ -18,6 +18,12 @@ namespace Eternia.Content.Players
         public int Precision;
         public int Agility;
         public int Focus;
+
+        // Damage per Power point. 0.3% at first; halved to 0.15% on 2026-07-16 when the owner
+        // felt 38 points (+11.4%) was too much too soon; raised to 0.25% on 2026-09-12 when,
+        // at 42 points (+6.3%), it did not move an 11-damage sword's tooltip by a full point
+        // and he could not tell it did anything. PowerTooltipGlobalItem prints it on weapons.
+        public const float PowerDamagePerPoint = 0.0025f;
          
         // =====================================================
         // WARRIOR AFFINITIES
@@ -145,7 +151,7 @@ namespace Eternia.Content.Players
             // POWER
             // =================================================
 
-            Player.GetDamage(DamageClass.Generic) += Power * 0.0015f;
+            Player.GetDamage(DamageClass.Generic) += Power * PowerDamagePerPoint;
 
             // =================================================
             // PRECISION

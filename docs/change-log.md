@@ -15,20 +15,101 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
-## 2026-09-12 - Icono propio del mod y .tmod sin docs ni tests
+## 2026-09-12 - Playtest: Power a 0,25 %/punto y visible en el tooltip del arma
 
-- Objetivo: "haz lo que puedas mejorar". Dos cosas visibles y cortas.
-- icon.png (80x80) e icon_small.png (30x30) eran el logo "MOD" de tModLoader y su "M": lo
-  primero que ve quien instala el mod. tools/gen_icon.ps1 (nuevo): el Empty Soul, una gema
-  facetada con las cuatro caras en los colores de clase (Warrior rojo, Mage azul, Ranger
-  verde, Summoner ambar) alrededor de un nucleo blanco, sobre fondo oscuro con halo y
-  chispas; 40x40 y 15x15 de arte escritos a 2x2 para que parezca arte del mod.
-- build.txt: `buildIgnore = tools\*, docs\*, tests\*, *.md`. docs\ (650 KB) y tests\ (830 KB) se
-  empaquetaban dentro del .tmod (1,06 MB) sin servir de nada en juego.
-- Tests: ModMetadataSourceSmokeTest exige que buildIgnore excluya tools, docs y tests, y que
-  los dos iconos existan, midan 80/30 y NO sean el placeholder (por MD5). Roto de las dos
-  formas (icono placeholder, buildIgnore sin docs): caza.
-- Pendiente: el .tmod nuevo lo genera el dueno con Build + Reload; el tamano deberia bajar.
+- Reporte del dueno (nivel 15, 42 Power, Serrated Iron Blade a 15 en el tooltip): "no veo que
+  mis puntos en Power me den mas dano en el arma; la sensacion es que el extra viene del arbol".
+- Diagnostico: Power SI se aplica (`GetDamage(Generic) += Power * rate`, entra en el tooltip
+  igual que el melee). El 15 se compone de +4 % Guerrero base, +4 % por 1 milestone, +4,5 %
+  afinidad de Sangrado 25, +5 % Sword Mastery, +8 % Hemorrhage y +6,3 % de Power: 11 x 1,318 =
+  14,5 -> 15; sin Power 11 x 1,255 = 13,8 -> 14. Sus 42 puntos valen UN punto de tooltip; el
+  arbol vale tres. El 16-07 el mismo dueno pidio bajarlo de 0,3 % a 0,15 % (38 pts = +11,4 %
+  le parecio mucho); ahora choca con el otro lado.
+- Cambios (opciones 2 + 3 elegidas por el dueno):
+  - EterniaStatsPlayer: `PowerDamagePerPoint = 0.0025f` (0,25 %/pt; 42 pts = +10,5 %, el
+    Serrated marca 16; ~150 pts a nivel 50 = +37 %). Una sola constante; el panel (fila y
+    CurrentEffect) dice 0,25.
+  - PowerTooltipGlobalItem (nuevo): en todo item con dano (no accesorios), justo bajo la
+    linea de dano, "+10.5% damage from Power (42 pts)" en naranja; nada si Power = 0. Asi el
+    stat se ve aunque el redondeo del numero de dano se lo coma.
+- Tests: StatsPanelClaritySourceSmokeTest ancla la constante, las dos cadenas del panel y el
+  GlobalItem (linea EterniaPower desde la constante, sin linea a Power 0). Roto de dos formas
+  (panel a 0,15; linea a Power 0): caza.
+- Verificacion: compila 0 errores; suite 139/139.
+
+## 2026-09-12 - Playtest: el King Slime caia en ~11 s; tajo al 70 % pre-HM y rafaga de la Serrated al 100/35/35
+
+- Objetivo: el dueno, nivel 6, Serrated Iron Blade + Soulstone + Hermes/Cloud/Shackle (la
+  build de la guia), contra un King Slime COMUN: "siento que le baje demasiado rapido".
+- Cuentas (Warrior Soul +17 % melee +3 % todo, Power 12 = +1,8 %, Sword Mastery, Blood Flow
+  +3 pen, Execution +15 % vs sangrando, 112 % velocidad; King Slime 2000 HP, def 10):
+  - golpe de espada: 11 x 1,37 = 15 -> -3,5 de defensa = 11,5; 3,95 golpes/s = 45 DPS.
+  - tajo: la rafaga Ripping eran TRES tajos a dano completo, y un jefe es tan grande que se
+    come los tres: 3 x 11,5 = 34,6 por golpe = 137 DPS. Mas 6/s de sangrado. Total ~188 DPS
+    -> 2000 HP en ~11 s. Un Iron Broadsword vanilla hace ~15 DPS (mas de 2 min).
+- Cambios (EterniaGlobalItem):
+  - PreHardmodeBeamDamageFactor = 0,7 (BeamDamageFactor sigue en 1,0): el tajo hace el 70 %
+    del dano antes del Muro y el 100 % en hardmode (Main.hardMode). Un Guerrero base no tiene
+    Rastro que alimentar; el tajo no tiene que cargar con el todavia.
+  - Rafaga Ripping: el primer tajo entero, los dos de detras al 35 % (Math.Max(1, ...)). Contra
+    un enemigo pequeno (solo le da uno) no cambia; contra un jefe pasa de 300 % a 170 %.
+- Resultado estimado en la misma pelea: 45 (espada) + ~36 (tajo: 7 + 1 + 1 por golpe, la
+  defensa hunde los dos flecos) + 6 = ~87 DPS -> ~23 s. El doble que antes. Siguientes
+  palancas si sigue rapido: 0,5 pre-HM, o Serrated a 10.
+- Tests: SwordBeamSourceSmokeTest fija el 0,7 conmutado por hardMode y el 100/35/35 de la
+  rafaga; roto de las dos formas: caza. Suite 139/139.
+- Docs: guia Â§9 y ficha de la Serrated en swordsman-weapons.md; guia publicada actualizada.
+
+## 2026-09-12 - Playtest: Ejecucion Carmesi, cooldown 1,5 s -> 1 s
+
+- Objetivo: peticion del dueno ("bajale el cooldown de ejecucion carmesi a 1 seg").
+- Cambio: SwordsmanSkillPlayer `TechniqueCooldown` 90 -> 60 ticks. El limitador real es el
+  coste de 50 de Rastro; el temporizador solo evita que una doble pulsacion coma dos cargas.
+- Tests: CrimsonTrailSourceSmokeTest fija 60 (roto volviendo a 90: caza).
+- Docs: docs/swordsman-guide.md Â§5 y la guia publicada (artefacto) actualizadas.
+- Verificacion: compila 0 errores.
+
+## 2026-09-12 - Prototype-01 y 02: idle de 4 frames
+
+- Objetivo: "haz lo que puedas mejorar". Los jefes tenian un solo frame; recien puestos a 2x2
+  era el momento de que respiraran.
+- Arte: tools/gen_bosses.ps1 dibuja ahora 4 frames por cuerpo (hoja 160x640). El conjunto
+  flota +-1 px de arte (desplazamiento de fila al apilar, para no tocar cada coordenada); las
+  lamparas del zocalo van rotando; en 01 la luz del visor barre de lado a lado y los cables
+  arrancados se balancean y chispean alternando; en 02 las ranuras de ventilacion y las toberas
+  pulsan, las lamparas de las antenas alternan y los rayos del zocalo giran 15 grados por frame.
+  Iconos de barra y nucleo sin cambios.
+- Codigo: PrototypeBoss `Frames = 4`, `Main.npcFrameCount[Type] = Frames`, `FindFrame` cicla
+  NPC.frame.Y cada 8 ticks (5 en fase 3), y PreDraw dibuja `NPC.frame.Y` en vez de siempre el
+  frame 0.
+- Tests: BossSpriteSourceSmokeTest exige hoja de 4 frames de 160x160, frames distintos entre si
+  (al menos 3 firmas), la declaracion, el FindFrame y el PreDraw con NPC.frame.Y (roto: caza);
+  las comprobaciones previas (oscuro, nucleo caliente, siluetas distintas, 2x2) siguen.
+- Verificacion: compila 0 errores; suite 139/139. No visto en juego.
+
+## 2026-09-12 - Migracion de saves (roadmap P1): version, una sola lista de promociones, saneado al cargar
+
+- Objetivo: "haz lo que puedas mejorar". El P1 abierto mas antiguo: SubclassPlayer y
+  PromotionRewardPlayer guardan NOMBRES crudos de promocion; renombrar o fusionar una
+  promocion dejaba un save con un estado imposible. Caso real ya presente: "Infinity Mage"
+  (la ruta Infinity ahora lleva al Necromancer) sigue en el roster de recompensas, el UI e
+  InfinityMagePlayer, pero IsPromotionForSoul no la reconoce: un bloqueo guardado con ese
+  nombre caia en silencio al calculo por afinidad.
+- Cambios:
+  - ClassPromotionRules: `WarriorPromotions/MagePromotions/RangerPromotions/SummonerPromotions`
+    (unica enumeracion de nombres), `PromotionsFor`, `IsPromotionForSoul` lee de ahi,
+    `LegacyPromotions` { "Infinity Mage" -> "Necromancer" }, `SanitizeLockedPromotion(soul,
+    saved)`: legado -> sucesor; lo que no es promocion de ese Soul -> None.
+  - SubclassPlayer: `SaveVersion = 1` escrito; al cargar, version ausente = 0; cada bloqueo
+    pasa por SanitizeLockedPromotion y se loguea `[save] <jugador>: <clave> 'x' (save vN) -> 'y'`.
+  - PromotionRewardPlayer: `SaveVersion = 1`; al cargar filtra nombres sin recompensa en el
+    roster, deduplica, y NO mapea nombres legados al sucesor (quien recibio el Infinity Tome
+    nunca recibio la recompensa del Necromancer; debe poder ganarla).
+- Tests: SaveMigrationSourceSmokeTest (nuevo): arrays como fuente unica y sin cadenas de
+  `==` inline, todo nombre bloqueable tiene recompensa, mapa legado presente, saneado y log
+  en SubclassPlayer, filtro/dedupe/no-mapeo en PromotionRewardPlayer. Roto de tres formas
+  (sin sanear, promocion sin recompensa, sin mapa legado): caza.
+- Verificacion: compila 0 errores; suite 139/139. docs/roadmap-known-issues.md: P1 resuelto.
 
 ## 2026-09-12 - Icono propio del mod y .tmod sin docs ni tests
 

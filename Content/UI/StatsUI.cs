@@ -153,7 +153,7 @@ namespace Eternia.Content.UI
             StatRow[] rows =
             {
                 new StatRow("Vitality", stats.Vitality, "+3 max HP, +0.05% damage reduction", Color.IndianRed),
-                new StatRow("Power", stats.Power, "+0.15% all damage", Color.Orange),
+                new StatRow("Power", stats.Power, "+0.25% all damage", Color.Orange),
                 new StatRow("Precision", stats.Precision, "+0.1% critical chance", Color.Yellow),
                 new StatRow("Agility", stats.Agility, "+0.5% move speed, +1% run speed", Color.LimeGreen),
                 new StatRow("Focus", stats.Focus, "+3 max mana, +0.5 mana regen", Color.Cyan)
@@ -447,7 +447,7 @@ namespace Eternia.Content.UI
                 "Vitality" =>
                     $"+{value * 3} max HP, +{value * 0.05f:0.##}% damage reduction",
                 "Power" =>
-                    $"+{value * 0.15f:0.##}% all damage",
+                    $"+{value * 0.25f:0.##}% all damage",
                 "Precision" =>
                     $"+{value * 0.1f:0.##}% critical chance",
                 "Agility" =>
