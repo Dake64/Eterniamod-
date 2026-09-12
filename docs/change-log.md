@@ -15,6 +15,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-12 - Los seis minerales a 2x2: bloques, menas y lingotes
+
+- Objetivo: quinto bloque de "dale con todo". Los tiles de mineral y sus menas/lingotes seguian
+  a 1x y su generador no estaba en el repo.
+- Arte: tools/gen_ores.ps1 (nuevo), las mismas reglas de docs/ore-design.md a resolucion de
+  arte: roca gris compartida por los seis (solo el metal los distingue), paleta = la del set de
+  armadura del mismo nombre. Bloque: hoja completa 288x270 (16x15 celdas de 18, frames 16x16),
+  cada frame un bloque entero de 8x8 de arte: piedra con moteado, UNA fila de borde a bajo
+  contraste, tres manchas de metal (luz arriba-izquierda, sombra abajo-derecha, una con el
+  destello del Espeleologo) colocadas por un hash determinista del indice del frame. Mena:
+  tres trozos con media luna de roca debajo y una veta de acento, 12x12 de arte -> 24x24 (antes
+  20x20; a 10x10 tocaba el borde). Lingote: en tres cuartos, 15x12 -> 30x24, el tamano de los
+  lingotes vanilla (Item_20 medido 30x24).
+- Los metales oscuros (Revenite, Nullsteel) no llegaban a luminancia 100 en su tono medio y el
+  test de "el metal se ve" fallaba: tono iluminado mas fuerte (0,5 hacia blanco), veta de acento
+  aclarada y un pixel de brillo por trozo.
+- Tests: OreSpriteSourceSmokeTest exige pureza 2x2 en menas, lingotes y en cada frame de las
+  hojas (y que ningun frame tenga huecos); roto con un pixel 1x en un frame: caza.
+- Verificacion: suite 137/137.
+
 ## 2026-09-12 - Prototype-01 y 02 a 2x2 (cuerpos, iconos de barra, nucleo)
 
 - Objetivo: cuarto bloque de "dale con todo". Los jefes eran el ultimo arte grande a 1x

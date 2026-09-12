@@ -156,4 +156,32 @@ foreach ($a in $ores) {
     }
 }
 
-Write-Host "Ore sprite source smoke test passed (6 ores: tile sheets 288x270, drops and bars unclipped and distinguishable)."
+# Terraria's pixel scale is 2x2 (decision-log, 2026-09-11): every art pixel is a 2x2 block, in
+# the tile frames too (vanilla Tiles_0 measured 100 % uniform). tools/gen_ores.ps1 writes all
+# three levels that way; the frames sit on an 18 px pitch, so blocks are checked per frame.
+foreach ($ore in $ores) {
+    foreach ($kind in @("Items\Placeable\${ore}Ore", "Items\Materials\${ore}Bar")) {
+        $bmp = Read-Bitmap (Join-Path $repoRoot "Content\$kind.png")
+        try {
+            if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$kind.png is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
+            for ($y = 0; $y -lt $bmp.Height; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+                $a = $bmp.GetPixel($x, $y); $b2 = $bmp.GetPixel($x + 1, $y); $c2 = $bmp.GetPixel($x, $y + 1); $d2 = $bmp.GetPixel($x + 1, $y + 1)
+                if ($a.A -eq 0 -and $b2.A -eq 0 -and $c2.A -eq 0 -and $d2.A -eq 0) { continue }
+                if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "$kind.png is not 2x2-pure at ($x,$y)." }
+            } }
+        } finally { $bmp.Dispose() }
+    }
+    $bmp = Read-Bitmap (Join-Path $repoRoot "Content\Tiles\Ores\${ore}OreTile.png")
+    try {
+        for ($row = 0; $row -lt 15; $row++) { for ($col = 0; $col -lt 16; $col++) {
+            for ($y = 0; $y -lt 16; $y += 2) { for ($x = 0; $x -lt 16; $x += 2) {
+                $px = $col * 18 + $x; $py = $row * 18 + $y
+                $a = $bmp.GetPixel($px, $py); $b2 = $bmp.GetPixel($px + 1, $py); $c2 = $bmp.GetPixel($px, $py + 1); $d2 = $bmp.GetPixel($px + 1, $py + 1)
+                if ($a.A -eq 0) { throw "${ore}OreTile.png frame ($col,$row) has a hole at ($x,$y); every frame is a whole block." }
+                if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "${ore}OreTile.png frame ($col,$row) is not 2x2-pure at ($x,$y)." }
+            } }
+        } }
+    } finally { $bmp.Dispose() }
+}
+
+Write-Host "Ore sprite source smoke test passed (6 ores: tile sheets 288x270, drops and bars unclipped, distinguishable and 2x2)."
