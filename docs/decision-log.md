@@ -21,6 +21,28 @@ M-DD - Decision
 ```
 
 
+## 2026-09-13 - Accesorios combinados: mismos numeros en un hueco, nunca apilables con sus partes
+
+- Estado: Aceptada (pedido del dueno: "que tal si todos los accesorios los juntamos en uno").
+- Contexto: el Espadachin llevaba Sigil + Chalice (2 huecos) y post-Moon Lord el Bulwark (3),
+  con alas, botas y escudo peleando por el resto. Terraria resuelve esto con piezas combinadas
+  (Ankh Shield, Celestial Shell) que dan la suma de sus partes en un hueco.
+- Decision:
+  - Una pieza combinada da LO MISMO que sus partes (Rastro x1,8 por x1,82; x2,3 por x2,34),
+    redondeado hacia abajo; el premio es el hueco liberado, no mas numeros. Un test fija que el
+    multiplicador combinado nunca supere el producto de las partes.
+  - Una pieza combinada NO puede equiparse junto a una parte que absorba, en ambas direcciones
+    (CanAccessoryBeEquippedWith). Motivo: todos los multiplicadores de Rastro se multiplican; la
+    alternativa (que la parte se "apague" si esta la combinada) depende del orden de update de los
+    accesorios y es fragil. Rechazar el equipamiento es lo que el jugador entiende al arrastrar.
+  - La capstone del Guerrero (Eternal Bulwark) se funde en la pieza final para no obligar a elegir
+    entre "la familia" y "la capstone"; la pieza final conserva lo que el Bulwark daba a las otras
+    subclases.
+  - Mismo molde para otras subclases si lo piden: sus accesorios de mecanica (Fighter, Guardian,
+    Ranger, Summoner) pueden fundirse igual, con la misma regla de no-apilamiento.
+- Archivos: Content/Items/CrimsonTrailFamily.cs, Content/Items/Accessories/{CrimsonReliquary,SanguineCovenant}.cs,
+  tests/CrimsonTrailFamilySourceSmokeTest.ps1.
+
 ## 2026-09-13 - Modelo de autoridad en red: el estado de un NPC lo escribe el servidor
 
 - Estado: Aceptada (pedido del dueno: multijugador ya).

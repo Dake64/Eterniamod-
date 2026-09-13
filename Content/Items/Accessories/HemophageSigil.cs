@@ -24,6 +24,10 @@ namespace Eternia.Content.Items.Accessories
             player.GetDamage(DamageClass.Melee) += 0.05f;
         }
 
+        // A combined piece of the family (Reliquary, Covenant) already contains this one.
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            CrimsonTrailFamily.CanEquipTogether(equippedItem, incomingItem);
+
         public override void AddRecipes()
         {
             CreateRecipe()

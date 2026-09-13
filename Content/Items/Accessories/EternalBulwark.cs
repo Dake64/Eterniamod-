@@ -33,6 +33,10 @@ namespace Eternia.Content.Items.Accessories
             player.statDefense += 12;
         }
 
+        // A combined piece of the family (Reliquary, Covenant) already contains this one.
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            CrimsonTrailFamily.CanEquipTogether(equippedItem, incomingItem);
+
         public override void AddRecipes()
         {
             CreateRecipe()

@@ -129,8 +129,18 @@ voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hard
      un jefe nunca muere a la ejecución). Piezas: +12 % crit +6 % daño / +18 % daño +10 %
      velocidad / +8 % crit +12 % movimiento. Desde Golem: te lleva por Fishron, la Emperatriz,
      el Cultista, los Pilares y es lo que llevas contra Moon Lord.
-- **Accesorios:** **Hemophage Sigil** (×1,35 al Rastro y +5 % melee; era ×1,60, nerfeado el 12-09-2026) es
-  el mejor; combínalo con el **Crimson Chalice** (×1,35) → juntos ×1,82.
+- **Accesorios — la familia del Rastro (desde el 13-09-2026 se funde en uno):**
+  - **Bloodletter Band** (Shackle + 8 barras malignas + 6 escamas): ×1,3 y +4 % crit. Pre-HM no hace nada.
+  - **Hemophage Sigil** (Band + Warrior Emblem + 10 Almas de Noche): ×1,35 y +5 % melee.
+  - **Crimson Chalice** (Band + Cross Necklace + 8 Almas de Miedo): ×1,35, +8 % crit, regen y algo de robo de vida.
+  - **Crimson Reliquary** (Sigil + Chalice + 8 Almas de Vista, yunque de Mithril): **los dos en un solo
+    hueco** — ×1,8 al Rastro, +5 % melee, +12 % crit, regen y robo de vida. Da lo mismo que las dos
+    piezas (×1,82); el premio es el hueco que libera.
+  - **Sanguine Covenant** (Reliquary + Eternal Bulwark + 8 barras lunares, Manipulador Antiguo; post-Moon
+    Lord): **toda la familia y la capstone del Guerrero en un dedo** — ×2,3 al Rastro, +17 % melee,
+    +12 % crit, +12 de defensa, regen, y lo que el Bulwark daba a Peleador y Escudero. Tres huecos → uno.
+  - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió** (el juego lo
+    impide al arrastrarla): los multiplicadores se multiplican y contarían dos veces.
 
 ## 11. 🔁 El bucle de combate
 
@@ -209,13 +219,13 @@ barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 | **Los Gemelos** | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia** (llega a ~28 tiles; la guillotina cargada, 16-23), vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
 | **The Destroyer** | Sanguine Cleaver (56) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
 | **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → al caer Prime, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Almas de Miedo): +20 % vs sangrando, +3 s de herida, Q ×2 | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
-| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | Sigil + Chalice (×1,82 juntos) |
-| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Gorewrought | Sigil + Chalice |
+| **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | Con los tres mecánicos muertos, **Crimson Reliquary** (Sigil + Chalice + 8 Almas de Vista): los dos en un hueco, ×1,8 |
+| **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Gorewrought | Crimson Reliquary |
 | **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Gorewrought → con sus Beetle Husk, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo): la definitiva pre-Moon Lord | Fire Gauntlet, Celestial Stone |
 | **Duke Fishron** | **Titan's Gutcleaver (84)** (8 Beetle Husk + 12 Chlorophyte) | Carnifex | Wings imprescindibles, Celestial Shell |
 | **Empress of Light** | Titan's Gutcleaver (84) | Carnifex | Ankh Shield, Master Ninja Gear |
 | **Lunatic Cultist** | **Crimson Requiem (92)** (Broken Hero Sword + 12 Hallowed + 8 Chlorophyte; Mothron lo dropea al 25 %) | Carnifex | kit completo |
-| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Carnifex (Rastro ×1,3, +25 % vs sangrando, Q ×2,5 y 15 de Rastro por muerte) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1.30 Rastro + 12 % melee |
+| **Moon Lord** 🔓 | Crimson Requiem (92) → tras los Pilares, **Exsanguinator (112)** (16 barras lunares + 10 fragmentos solares) | Carnifex (Rastro ×1,3, +25 % vs sangrando, Q ×2,5 y 15 de Rastro por muerte) | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares): ×1,3 Rastro + 12 % melee → con el Reliquary y 8 barras lunares, **Sanguine Covenant**: toda la familia en un hueco (×2,3, +17 % melee, +12 def) |
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo. Es decir, después de los tres mecánicos. Dropea el

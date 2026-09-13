@@ -15,6 +15,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - La familia del Rastro se funde: Crimson Reliquary y Sanguine Covenant
+
+- Pedido del dueno: "que tal si todos los accesorios los juntamos en uno". Decision en
+  decision-log (combinar = mismos numeros en un hueco; nunca apilar con las partes).
+- Dos piezas combinadas (Content/Items/Accessories/):
+  - **Crimson Reliquary** (Sigil + Chalice + 8 Soul of Sight, yunque de Mithril; rareza Yellow):
+    Rastro x1,8 (las dos daban x1,35 x 1,35 = x1,82), +5 % melee, +12 % crit, +2 regen, 0,5 de
+    lifeSteal. Dos huecos -> uno.
+  - **Sanguine Covenant** (Reliquary + Eternal Bulwark + 8 Luminite Bar, Manipulador Antiguo;
+    rareza Purple): Rastro x2,3 (x1,8 x 1,3 = x2,34), +17 % melee, +12 % crit, +12 def, regen y
+    robo de vida, y la parte del Bulwark para Peleador (+5 combo, +90 ticks) y Escudero (+20 %
+    aura, +15 % radio), para que siga siendo la capstone de cualquier Guerrero. Tres huecos -> uno.
+- Regla de familia (Content/Items/CrimsonTrailFamily.cs, fuera de Accessories/ porque el test de
+  accesorios exige que todo .cs de esa carpeta sea un accesorio): una pieza combinada no se equipa junto a ninguna que
+  absorba (Reliquary: Band, Sigil, Chalice; Covenant: esas, el Reliquary y el Bulwark), en ambas
+  direcciones, via `CanAccessoryBeEquippedWith` en las seis piezas. Sin esto un Sigil junto al
+  Reliquary contaria dos veces (los multiplicadores de Rastro se multiplican). El tooltip lo dice.
+- Arte: tools/gen_items.ps1 gana `Reliquary` -> jar y `Covenant` -> pendant, y la paleta
+  `Sanguine` (sangre oscura + oro). Al anadirla salieron a la luz 3 iconos ajenos cambiados: el
+  Sort-Object de Windows PowerShell NO es estable y el orden de empate entre claves de la misma
+  longitud cambiaba al anadir una clave. Ahora MatchKey recorre las tablas [ordered] a mano: la
+  clave mas larga y, en empate, la PRIMERA DECLARADA; se reordenaron Reactor antes que Eternia y
+  Drone antes que Omega/Scout para que los 261 iconos existentes salgan byte-identicos.
+- Tests: CrimsonTrailFamilySourceSmokeTest (nuevo; roto 3 veces: caza): multiplicador combinado
+  <= producto de las partes y ~igual, stats heredados, recetas y bancos, absorcion en ambas
+  direcciones en las seis piezas, hjson y PNG, y que el generador no use Sort-Object para las
+  claves. Suite 146/146.
+- Docs: guia §10 (familia completa y regla) y tabla §14 (Prototype-02, Plantera, Moon Lord), guia
+  publicada.
+
 ## 2026-09-13 - Medidor de dano en jefes (estilo WoW)
 
 - Pedido del dueno: "cuando hay un boss muestre un grafico de dano como en WoW para ver quien

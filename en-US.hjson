@@ -1680,6 +1680,29 @@ Mods: {
 				Tooltip: Crimson Trail builds faster, and your crits drink it back as life.
 			}
 
+			CrimsonReliquary: {
+				DisplayName: Crimson Reliquary
+				Tooltip:
+					'''
+					The Sigil and the Chalice, forged into one.
+					Crimson Trail floods in 80% faster, +5% melee damage, +12% melee critical strike chance
+					Slow life regeneration and a little life steal
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			SanguineCovenant: {
+				DisplayName: Sanguine Covenant
+				Tooltip:
+					'''
+					The whole Crimson family and the Eternal Bulwark, on one finger.
+					Crimson Trail floods in 130% faster, +17% melee damage, +12% melee critical strike chance, +12 defense
+					Slow life regeneration and a little life steal
+					Combo caps 5 higher and lasts 1.5s longer; your aura hits 20% harder and reaches 15% further
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
 			BulwarkCharm: {
 				DisplayName: Bulwark Charm
 				Tooltip: Your defensive aura projects 12% wider. +4 defense.
