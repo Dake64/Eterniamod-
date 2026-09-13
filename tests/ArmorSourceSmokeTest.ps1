@@ -33,6 +33,7 @@ $sets = @{
     "HuntersGarbSet"    = @("HuntersGarbHood", "HuntersGarbChest", "HuntersGarbLeggings")
     "PackmasterSet"     = @("PackmasterHood", "PackmasterChest", "PackmasterLeggings")
     "IronchainSet"      = @("IronchainHelm", "IronchainChest", "IronchainGreaves")
+    "TitanfistSet"      = @("TitanfistHelm", "TitanfistChest", "TitanfistGreaves")
     "HemocarnageSet"    = @("HemocarnageHelm", "HemocarnageChest", "HemocarnageGreaves")
     "GorewroughtSet"    = @("GorewroughtHelm", "GorewroughtChest", "GorewroughtGreaves")
     "CarnifexSet"       = @("CarnifexHood", "CarnifexPlate", "CarnifexGreaves")
@@ -92,7 +93,8 @@ foreach ($setName in $sets.Keys) {
 $setMechanics = @{
     "SteelboundSet"    = "AccBonusMaxCombo"        # Warrior  -- Combo
     "HuntersGarbSet"   = "AccFocusRegenMult"       # Ranger   -- Concentration (works pre-promotion)
-    "IronchainSet"     = "AccBonusComboDuration"   # Fighter  -- Combo
+    "IronchainSet"     = "AccHurtComboKeep"        # Fighter  -- the chain holds
+    "TitanfistSet"     = "AccRemateDamageMult"     # Fighter  -- the finisher
     "HemocarnageSet"   = "AccTrailGainMult"        # Swordsman -- Crimson Trail (economy)
     "GorewroughtSet"   = "AccBleedingTargetDamage" # Swordsman -- the wound
     "CarnifexSet"      = "AccExecutionKillRefund"  # Swordsman -- the execution itself

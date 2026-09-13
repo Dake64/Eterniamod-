@@ -39,6 +39,20 @@ namespace Eternia.Content.Players
         public int AccBonusMaxCombo;
         public int AccBonusComboDuration;
 
+        // How much of the Combo SURVIVES a hit (a promoted Peleador loses half by default).
+        // Equipment raises it with Math.Max, never adds, so two sources of "the chain holds"
+        // do not stack into immunity: the Ironchain set keeps three quarters, the Sure
+        // Footing node two thirds, and wearing both keeps three quarters.
+        public float AccHurtComboKeep = 0.5f;
+
+        // Counterpunch (deep Combo node): a hit taken primes the next punch, for two seconds.
+        private int counterpunchTimer;
+
+        // One-Two (deep Combo node): punches landed in a row on the SAME foe. The third of each
+        // three builds one more; switching targets restarts the count.
+        private int streakTarget = -1;
+        private int streakHits;
+
         public int EffectiveMaxCombo =>
             BaseMaxCombo +
             (IsActiveFighter() && HasActivePassive("Unbroken Chain") ? 10 : 0) +
@@ -47,14 +61,19 @@ namespace Eternia.Content.Players
         private int EffectiveComboDuration =>
             BaseComboDuration +
             (IsActiveFighter() && HasActivePassive("Adrenaline Rush") ? 90 : 0) +
+            (IsActiveFighter() && HasActivePassive("Sure Footing") ? 60 : 0) +
             AccBonusComboDuration;
 
         public bool AtMaxCombo => Combo >= EffectiveMaxCombo;
+
+        // The window as it stands this frame, for whoever restarts the chain (the Remate).
+        public int ComboWindowNow => EffectiveComboDuration;
 
         public override void ResetEffects()
         {
             AccBonusMaxCombo = 0;
             AccBonusComboDuration = 0;
+            AccHurtComboKeep = 0.5f;
         }
 
         public override void PostUpdate()
@@ -68,6 +87,11 @@ namespace Eternia.Content.Players
                 Combo = 0;
                 ComboTimer = 0;
                 return;
+            }
+
+            if (counterpunchTimer > 0)
+            {
+                counterpunchTimer--;
             }
 
             // Decay if you stop swinging. For a plain Warrior the whole Combo is lost, and that
@@ -122,6 +146,12 @@ namespace Eternia.Content.Players
                 Player.moveSpeed += Combo * 0.005f;
             }
 
+            // Rope-a-Dope (deep Combo node): with the chain past half you roll with the punches.
+            if (Combo >= EffectiveMaxCombo / 2 && HasActivePassive("Rope-a-Dope"))
+            {
+                Player.endurance += 0.08f;
+            }
+
             // --- Frenzy: a strong buff WHILE you hold max Combo (keystone) ---
             if (AtMaxCombo && HasActivePassive("Perpetual Motion"))
             {
@@ -149,7 +179,7 @@ namespace Eternia.Content.Players
 
         // How much Combo a hit grants. Pre-hardmode this is always 1; the promoted
         // Peleador's generation passives can add more.
-        public int ComboGainForHit(bool crit, bool pointBlank)
+        public int ComboGainForHit(bool crit, bool pointBlank, NPC target = null)
         {
             int gain = 1;
 
@@ -159,7 +189,48 @@ namespace Eternia.Content.Players
                 gain += 1;
             }
 
+            // Bare-Knuckle (deep Combo node): up close is where the chain is built.
+            if (pointBlank && IsActiveFighter() && HasActivePassive("Bare-Knuckle"))
+            {
+                gain += 1;
+            }
+
+            // One-Two (deep Combo node): the third punch in a row on the same foe.
+            if (target != null && IsActiveFighter() && HasActivePassive("One-Two"))
+            {
+                if (target.whoAmI != streakTarget)
+                {
+                    streakTarget = target.whoAmI;
+                    streakHits = 0;
+                }
+
+                if (++streakHits % 3 == 0)
+                {
+                    gain += 1;
+                }
+            }
+
+            // Counterpunch (deep Combo node): the first punch after being hit builds +3. Primed
+            // in OnHurt, spent here, so it is one answer per hit taken.
+            if (counterpunchTimer > 0 && IsActiveFighter() && HasActivePassive("Counterpunch"))
+            {
+                gain += 3;
+                counterpunchTimer = 0;
+            }
+
             return gain;
+        }
+
+        // Haymaker (deep Combo node): a punch thrown at max Combo lands 15% harder. Read by the
+        // punch projectile alongside the Combo multiplier.
+        public float PunchDamageBonus()
+        {
+            if (IsActiveFighter() && AtMaxCombo && HasActivePassive("Haymaker"))
+            {
+                return 0.15f;
+            }
+
+            return 0f;
         }
 
         public void AddCombo(int amount)
@@ -220,7 +291,18 @@ namespace Eternia.Content.Players
         // Only the promoted Peleador risks Combo on getting hit. Conservation keeps it.
         public override void OnHurt(Player.HurtInfo info)
         {
-            if (!IsActiveFighter() || Combo <= 0)
+            if (!IsActiveFighter())
+            {
+                return;
+            }
+
+            // Counterpunch is primed whether or not there was a Combo to lose.
+            if (HasActivePassive("Counterpunch"))
+            {
+                counterpunchTimer = 120;
+            }
+
+            if (Combo <= 0)
             {
                 return;
             }
@@ -230,10 +312,19 @@ namespace Eternia.Content.Players
                 return; // Conservation: keep the Combo.
             }
 
-            Combo /= 2;
+            // Half by default; the chain holds better with the Ironchain set (three quarters)
+            // or Sure Footing (two thirds) -- the best single source wins, they never stack.
+            float keep = AccHurtComboKeep;
+
+            if (HasActivePassive("Sure Footing"))
+            {
+                keep = System.Math.Max(keep, 2f / 3f);
+            }
+
+            Combo = (int)(Combo * keep);
         }
 
-        private bool HasActivePassive(string passiveName)
+        public bool HasActivePassive(string passiveName)
         {
             var soul = Player.GetModPlayer<EterniaPlayer>();
 

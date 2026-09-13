@@ -141,6 +141,9 @@ namespace Eternia.Content.Projectiles
             multiplier *=
                 fighterPlayer.GetComboMultiplier();
 
+            // Haymaker (deep Combo node): a punch thrown at max Combo lands harder.
+            multiplier *= 1f + fighterPlayer.PunchDamageBonus();
+
             modifiers.SourceDamage *=
                 multiplier;
         }
@@ -174,7 +177,7 @@ namespace Eternia.Content.Projectiles
                 Vector2.Distance(startPosition, Projectile.Center) <= 60f;
 
             fighterPlayer.AddCombo(
-                fighterPlayer.ComboGainForHit(hit.Crit, pointBlank));
+                fighterPlayer.ComboGainForHit(hit.Crit, pointBlank, target));
 
             // =============================================
             // WEAPON SECONDARY EFFECT (poison / fire / defense-down / lifesteal)

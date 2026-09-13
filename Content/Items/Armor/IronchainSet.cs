@@ -6,9 +6,17 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- FIGHTER (Combo).
-    // Set bonus: a far deeper Combo ceiling and a window that will not drop. The Fighter's whole
-    // game is keeping the chain alive; this set is that, made into armour.
+    // HARDMODE, AFTER THE MECHANICAL BOSSES -- FIGHTER, second rung of the ladder.
+    //
+    // Until the Fighter pass (2026-09-13) Ironchain sat at the same rung as Ironknuckle -- both
+    // Adamantite, both "+cap, +window" -- so the Peleador had two first sets and nothing after.
+    // The ladder is now three sets with three identities, like the Swordsman's:
+    //
+    //   Ironknuckle (Adamantite)   the CHAIN     -- +8 cap, +2 s window: more to build.
+    //   Ironchain   (Hallowed)     the chain HOLDS -- a hit taken costs a quarter instead of
+    //                                              half, the Remate gives a quarter back.
+    //   Titanfist   (Beetle Husk)  the FINISHER  -- everything, a little, and a Remate that
+    //                                              lands half again as hard and further.
     [AutoloadEquip(EquipType.Head)]
     public class IronchainHelm : WarriorArmor
     {
@@ -16,7 +24,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 14, rare: ItemRarityID.LightPurple, valueSilver: 200);
+            SetArmorDefaults(defense: 16, rare: ItemRarityID.Lime, valueSilver: 300);
             Item.headSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head);
         }
 
@@ -29,17 +37,21 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "+10 max Combo, and the Combo window lasts 2 seconds longer";
+            player.setBonus =
+                "+6 max Combo; a hit taken costs a quarter of your Combo instead of half, " +
+                "and the Remate gives back a quarter of the Combo it spends";
 
             var fighter = player.GetModPlayer<FighterPlayer>();
-            fighter.AccBonusMaxCombo += 10;
-            fighter.AccBonusComboDuration += 120;
+            fighter.AccBonusMaxCombo += 6;
+            fighter.AccHurtComboKeep = System.Math.Max(fighter.AccHurtComboKeep, 0.75f);
+
+            player.GetModPlayer<FighterSkillPlayer>().AccRemateRefundFraction += 0.25f;
         }
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 12)
-                .AddIngredient(ItemID.SoulofMight, 6)
+                .AddIngredient(ItemID.HallowedBar, 12)
+                .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }
@@ -51,7 +63,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 18, rare: ItemRarityID.LightPurple, valueSilver: 260);
+            SetArmorDefaults(defense: 21, rare: ItemRarityID.Lime, valueSilver: 380);
             Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
@@ -60,8 +72,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 18)
-                .AddIngredient(ItemID.SoulofMight, 8)
+                .AddIngredient(ItemID.HallowedBar, 18)
+                .AddIngredient(ItemID.SoulofMight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }
@@ -73,7 +85,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 14, rare: ItemRarityID.LightPurple, valueSilver: 200);
+            SetArmorDefaults(defense: 16, rare: ItemRarityID.Lime, valueSilver: 300);
             Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
@@ -85,8 +97,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddRecipeGroup("EterniaAdamantite", 14)
-                .AddIngredient(ItemID.SoulofMight, 6)
+                .AddIngredient(ItemID.HallowedBar, 14)
+                .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }

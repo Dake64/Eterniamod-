@@ -24,6 +24,10 @@ namespace Eternia.Content.Items.Accessories
             player.GetAttackSpeed(DamageClass.Melee) += 0.05f;
         }
 
+        // A combined piece of the family (Unbroken Wraps, Iron Covenant) already contains this one.
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            ComboFamily.CanEquipTogether(equippedItem, incomingItem);
+
         public override void AddRecipes()
         {
             CreateRecipe()

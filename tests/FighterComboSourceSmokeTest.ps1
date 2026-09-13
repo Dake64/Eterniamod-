@@ -61,7 +61,8 @@ if ($fighter -notmatch "AtMaxCombo" -or $registry -notmatch "FRENZY") {
 # --- The Remate finisher (Skill key spends Combo) ----------------------------
 if ($skill -notmatch "class FighterSkillPlayer\s*:\s*ModPlayer" -or
     $skill -notmatch "EterniaKeybinds\.SkillKey" -or
-    $skill -notmatch "fighter\.Combo = 0" -or
+    $skill -notmatch "int spent = fighter\.Combo;" -or
+    $skill -notmatch "fighter\.Combo = kept;" -or
     $skill -notmatch "SimpleStrikeNPC") {
     throw "FighterSkillPlayer should spend the Combo on a Remate burst via the Skill key."
 }

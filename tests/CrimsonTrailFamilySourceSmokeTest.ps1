@@ -86,7 +86,8 @@ foreach ($part in @("BloodletterBand", "HemophageSigil", "CrimsonChalice", "Crim
 foreach ($member in @(
     @{ N = "BloodletterBand"; S = $band }, @{ N = "HemophageSigil"; S = $sigil }, @{ N = "CrimsonChalice"; S = $chal },
     @{ N = "EternalBulwark"; S = $bulw }, @{ N = "CrimsonReliquary"; S = $reliq }, @{ N = "SanguineCovenant"; S = $coven })) {
-    if ($member.S -notmatch 'CanAccessoryBeEquippedWith\(Item equippedItem, Item incomingItem, Player player\) =>\s*CrimsonTrailFamily\.CanEquipTogether\(equippedItem, incomingItem\);') {
+    # The Bulwark sits in BOTH families (each covenant contains it), so its hook ANDs the two.
+    if ($member.S -notmatch 'CanAccessoryBeEquippedWith\(Item equippedItem, Item incomingItem, Player player\) =>\s*CrimsonTrailFamily\.CanEquipTogether\(equippedItem, incomingItem\)') {
         throw "$($member.N) must route CanAccessoryBeEquippedWith through CrimsonTrailFamily."
     }
 }

@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 27 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 28 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -46,6 +46,7 @@ $sets = @(
  @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='demonhorn';  hopt='';        chest='pauldronplate'; legs='tassets';     m='6E7480';k='474C58';b='3E2E22';s='24272E';h='A8B0BC';a='C43838';o='121418'},
  @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
  @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A5E68';k='3A3E48';b='6A3A20';s='1A1C22';h='9098A4';a='B84040';o='0E1014'},
+@{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='crownhelm';  hopt='';        chest='bracedplate';   legs='tassets';     m='4A4A52';k='2C2C34';b='C8A040';s='141418';h='8A8A96';a='FFC850';o='0A0A0E'},
  @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
  @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
  @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
@@ -342,7 +343,7 @@ foreach ($sd in $sets) {
   Write-Host ("  {0}" -f $sd.n)
 }
 
-# ---- preview montage: all 27 worn, over the player's own skin, at 3x ----------------------
+# ---- preview montage: all 28 worn, over the player's own skin, at 3x ----------------------
 $skinFrame = New-Object System.Drawing.Bitmap 40,56
 foreach ($part in @($script:torsoSkin,$script:legSkin,$script:headSkin)) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $a=(AlphaAt $part $x $y); if ($a -gt 8) { $i=(($y*$part.W)+$x)*4; $skinFrame.SetPixel($x,$y,[System.Drawing.Color]::FromArgb(255,$part.D[$i],$part.D[$i+1],$part.D[$i+2])) } } } }
 $cell=196; $cols=7; $rows=[Math]::Ceiling($previews.Count/$cols)

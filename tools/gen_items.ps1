@@ -321,6 +321,7 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'Crown') { $k='crown' }
       elseif ($n -match 'Chalice') { $k='chalice' }
       elseif ($n -match 'Reliquary') { $k='jar' }        # the Sigil and the Chalice, sealed in one casket
+      elseif ($n -match 'IronCovenant') { $k='plate' }      # the Fighter's covenant is an iron seal, not a pendant (a pendant read as the Weak Curse)
       elseif ($n -match 'Covenant') { $k='pendant' }     # the whole family sworn on one seal
       elseif ($n -match 'Heart') { $k='heart' }
       elseif ($n -match 'Grimoire') { $k='book' }

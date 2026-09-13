@@ -1665,6 +1665,27 @@ Mods: {
 					'''
 			}
 
+			UnbrokenWraps: {
+				DisplayName: Unbroken Wraps
+				Tooltip:
+					'''
+					The Chain Breaker and the Endless Rhythm, forged into one.
+					+11 max Combo and a 3s longer Combo window, +8% melee speed, +8% melee damage
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			IronCovenant: {
+				DisplayName: Iron Covenant
+				Tooltip:
+					'''
+					The whole Combo family and the Eternal Bulwark, on one hand.
+					+16 max Combo and a 4.5s longer Combo window, +8% melee speed, +20% melee damage, +12 defense
+					Crimson Trail floods in 30% faster; your aura hits 20% harder and reaches 15% further
+					Will not be worn beside the pieces it was forged from, nor the Sanguine Covenant
+					'''
+			}
+
 			BloodletterBand: {
 				DisplayName: Bloodletter's Band
 				Tooltip: You bank Crimson Trail 30% faster off every bleeding wound.
@@ -2018,6 +2039,21 @@ Mods: {
 			IronchainGreaves: {
 				DisplayName: Ironchain Greaves
 				Tooltip: +10% melee speed and +8% movement speed
+			}
+
+			TitanfistHelm: {
+				DisplayName: Titanfist Helm
+				Tooltip: +12% melee critical strike chance and +6% melee damage
+			}
+
+			TitanfistChest: {
+				DisplayName: Titanfist Chestplate
+				Tooltip: +18% melee damage and +10% melee speed
+			}
+
+			TitanfistGreaves: {
+				DisplayName: Titanfist Greaves
+				Tooltip: +8% melee critical strike chance and +12% movement speed
 			}
 
 			HemocarnageHelm: {

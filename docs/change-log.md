@@ -15,6 +15,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - El pase del Peleador (Fighter, Combo): Remate, escalera, familia, arbol, guia
+
+- Pedido del dueno: "sigamos con la siguiente subclase de guerrero que es el de combo". Mismo
+  tratamiento que el Espadachin, en un solo pase (nada jugado todavia).
+- **Remate** (FighterSkillPlayer): una pulsacion fallida ahora lo DICE ("ON COOLDOWN", "COMBO
+  x/8", "NOTHING IN REACH"; exito: "REMATE xN!"); comprueba objetivos antes de gastar. Ganchos
+  Acc* (reset cada frame): AccRemateDamageMult, AccRemateRefundFraction (parte de lo gastado que
+  vuelve), AccRemateRadiusBonus. FighterPlayer gana AccHurtComboKeep (fraccion que sobrevive a un
+  golpe, base 0,5; el equipo la SUBE con Math.Max, nunca suma), Counterpunch/One-Two/Haymaker.
+- **Escalera de armadura**: Ironknuckle e Ironchain eran dos sets de Adamantita casi iguales.
+  Ironchain sube a Hallowed + Almas de Poder (16/21/16 = 53, Lime) con identidad propia ("la
+  cadena aguanta": +6 tope, un golpe cuesta un cuarto en vez de la mitad, el Remate devuelve un
+  cuarto). Nuevo **Titanfist** (Beetle Husk + Nullsteel + Almas de Poder; 22/29/21 = 72, Cyan):
+  +10 tope, +2 s, Remate x1,5 y +64 px. Arte: crownhelm + bracedplate + tassets, acero negro y
+  oro (la primera pareja wingedhelm+bracedplate coincidia en silueta con Animite: el test lo cazo).
+- **Familia del Combo** (Content/Items/ComboFamily.cs): **Unbroken Wraps** (Chain Breaker +
+  Endless Rhythm + 8 Almas de Vista) = +11 tope, +3 s, +8 % velocidad, +8 % dano; **Iron
+  Covenant** (Unbroken Wraps + Eternal Bulwark + 8 Luminita) = +16 tope, +4,5 s, +8 % velocidad,
+  +20 % dano, +12 def y la parte del Bulwark para Espadachin y Escudero. Mismas reglas que la
+  familia del Rastro; ademas los dos Covenant se rechazan entre si (los dos contienen el Bulwark)
+  y el Bulwark consulta a las dos familias. Iconos: wraps y placa de hierro (el pendant se
+  confundia con el Weak Curse: regla `IronCovenant -> plate`).
+- **Arbol**: la rama de Combo tenia 8 nodos a mano (1 1 2 2 3 3 3 4) + 11 de relleno a 1 punto.
+  Ahora 19 a mano: Follow-Through (4, Remate +50 % alcance), Counterpunch (4, +3 Combo en el primer
+  punetazo tras recibir dano), Haymaker (5, +15 % al tope), Second Wind (5, el Remate cura 1 % por
+  10 gastados, max 5 %), Sure Footing (5, +1 s y un golpe cuesta un tercio), Knockout (6, Confused
+  2 s, jefes exentos), Relentless (6, el Remate se queda 10), Rope-a-Dope (6, +8 % reduccion sobre
+  medio Combo), One-Two (6, cada tercer punetazo seguido al mismo enemigo +1), Bare-Knuckle (7,
+  bocajarro +1 mas), Ring General (7, cooldown -0,5 s). Keystone Perpetual Motion pasa a 8. Rama
+  completa: 88 puntos.
+- Docs: docs/fighter-guide.md (nuevo) y guia publicada del Peleador; armor-design (28 sets).
+- Tests: FighterPassSourceSmokeTest (nuevo; roto 3 veces: caza): Remate, ganchos, escalera
+  (defensa creciente, materiales, identidades), familia (sumas exactas, recetas, absorcion en ambas
+  direcciones, Bulwark en las dos), 19 nodos con costes que no bajan y cada uno leido, hjson y PNG.
+  Pins actualizados: Armor (Titanfist, Ironchain -> AccHurtComboKeep), ArmorSpriteQuality (28/84),
+  Accessory (ganchos nuevos), CrimsonTrailFamily (Bulwark con dos familias), FighterCombo, PassiveTreeDepth
+  (70 nodos de Guerrero), SubclassRuntimeGating. Suite 148/148.
+
 ## 2026-09-13 - Arbol del Espadachin: siete nodos reales tras Merciless, costes que no bajan
 
 - Pedido del dueno (con captura de "Bleed Adept"): "antes de ese estaba normal, costaba de menos a

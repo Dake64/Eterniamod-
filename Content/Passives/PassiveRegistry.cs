@@ -491,6 +491,120 @@ new List<PassiveNode>()
         300,
         890
     ),
+    // The Fighter pass (2026-09-13), the same treatment the Bleed branch got: the eleven
+    // generated path nodes after Thousand Cuts become seven real Peleador nodes, each read by
+    // code, and the cost keeps climbing (4, 4, 5, 5, 5, 6, 6) so the keystone stays the summit.
+    // Four of them are about the Remate, the finisher the branch never touched before.
+    new PassiveNode(
+        "Follow-Through",
+        "The Remate's shockwave reaches 50% further",
+        4,
+        "Combo",
+        3,
+        "Thousand Cuts",
+        300,
+        1000
+    ),
+    new PassiveNode(
+        "Counterpunch",
+        "The first punch after you take a hit builds +3 Combo",
+        4,
+        "Combo",
+        3,
+        "Follow-Through",
+        300,
+        1110
+    ),
+    new PassiveNode(
+        "Haymaker",
+        "Punches thrown at max Combo hit 15% harder",
+        5,
+        "Combo",
+        3,
+        "Counterpunch",
+        300,
+        1220
+    ),
+    new PassiveNode(
+        "Second Wind",
+        "The Remate heals 1% of your max life per 10 Combo spent (up to 5%)",
+        5,
+        "Combo",
+        3,
+        "Haymaker",
+        300,
+        1330
+    ),
+    new PassiveNode(
+        "Sure Footing",
+        "+1s to the Combo window, and a hit taken costs a third of your Combo instead of half",
+        5,
+        "Combo",
+        3,
+        "Second Wind",
+        300,
+        1440
+    ),
+    new PassiveNode(
+        "Knockout",
+        "The Remate dazes what it hits for 2 seconds (bosses excepted)",
+        6,
+        "Combo",
+        3,
+        "Sure Footing",
+        300,
+        1550
+    ),
+    new PassiveNode(
+        "Relentless",
+        "The Remate keeps 10 Combo instead of spending it all",
+        6,
+        "Combo",
+        4,
+        "Knockout",
+        300,
+        1660
+    ),
+    new PassiveNode(
+        "Rope-a-Dope",
+        "+8% damage reduction while above half Combo",
+        6,
+        "Combo",
+        3,
+        "Relentless",
+        300,
+        1770
+    ),
+    new PassiveNode(
+        "One-Two",
+        "Every third punch in a row on the same foe builds +1 Combo",
+        6,
+        "Combo",
+        3,
+        "Rope-a-Dope",
+        300,
+        1880
+    ),
+    new PassiveNode(
+        "Bare-Knuckle",
+        "Point-blank punches build +1 more Combo",
+        7,
+        "Combo",
+        4,
+        "One-Two",
+        300,
+        1990
+    ),
+    new PassiveNode(
+        "Ring General",
+        "The Remate's cooldown is half a second shorter",
+        7,
+        "Combo",
+        4,
+        "Bare-Knuckle",
+        300,
+        2100
+    ),
 
     // =================================================
     // GUARDIAN
