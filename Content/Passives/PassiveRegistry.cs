@@ -323,6 +323,82 @@ new List<PassiveNode>()
         80,
         1330
     ),
+    // The back of the branch used to be five generated "path" nodes (Bleed Adept, Focus...)
+    // at 1 point for +2 affinity each. The owner (2026-09-13): the ladder went "de menos a
+    // mas" and then everything after Merciless cost 1 -- and they were affinity with no
+    // behaviour. These seven are real Swordsman nodes, each read by code, and the cost keeps
+    // climbing (5, 5, 5, 6, 6, 6, 7) so the keystone stays the summit. The Bleed branch now
+    // has 19 hand nodes: PadBranchesTo adds no filler to it.
+    new PassiveNode(
+        "Arterial Strike",
+        "Crimson Execution hits 30% harder",
+        5,
+        "Bleed",
+        3,
+        "Merciless",
+        80,
+        1440
+    ),
+    new PassiveNode(
+        "Clean Cut",
+        "Your bleeding slash flies 25% farther",
+        5,
+        "Bleed",
+        3,
+        "Arterial Strike",
+        80,
+        1550
+    ),
+    new PassiveNode(
+        "Executioner's Eye",
+        "Critical hits against bleeding foes deal 20% more",
+        5,
+        "Bleed",
+        3,
+        "Clean Cut",
+        80,
+        1660
+    ),
+    new PassiveNode(
+        "Bloodrush",
+        "+10% movement speed and +5% melee speed while a foe bleeds from your wound",
+        6,
+        "Bleed",
+        3,
+        "Executioner's Eye",
+        80,
+        1770
+    ),
+    new PassiveNode(
+        "Blood Debt",
+        "Crimson Execution refunds 10 Trail when it kills",
+        6,
+        "Bleed",
+        3,
+        "Bloodrush",
+        80,
+        1880
+    ),
+    new PassiveNode(
+        "Wide Cut",
+        "Crimson Execution reaches 4 tiles further",
+        6,
+        "Bleed",
+        3,
+        "Blood Debt",
+        80,
+        1990
+    ),
+    new PassiveNode(
+        "Deathmark",
+        "Foes that survive your Crimson Execution take 15% more damage from you for 5 seconds",
+        7,
+        "Bleed",
+        4,
+        "Wide Cut",
+        80,
+        2100
+    ),
 
     // =================================================
     // FIGHTER
@@ -2035,6 +2111,7 @@ new List<PassiveNode>()
 
                 int have = branch.Count;
                 string previous = branch[have - 1].Name;
+                int previousCost = branch[have - 1].Cost;
 
                 // Minor "path" nodes fill the branch up to one short of the target.
                 // They always cost 1 and grant 2 affinity: they used to cost up to 2
@@ -2059,14 +2136,21 @@ new List<PassiveNode>()
 
                     additions.Add(minor);
                     previous = name;
+                    previousCost = 1;
                 }
 
-                // The branch's build-defining KEYSTONE caps it off.
+                // The branch's build-defining KEYSTONE caps it off. It is always the summit:
+                // one point more than the node before it, never under 5. A branch padded with
+                // 1-point path nodes keeps its 5; a branch authored to the end (Bleed, whose
+                // last node costs 7) gets a keystone worth its place.
+                int keystoneCost =
+                    System.Math.Max(5, previousCost + 1);
+
                 PassiveNode keystone =
                     new PassiveNode(
                         KeystoneName(affinity),
                         KeystoneDescription(affinity),
-                        5,
+                        keystoneCost,
                         affinity,
                         3,
                         previous);

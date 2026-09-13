@@ -122,6 +122,14 @@ namespace Eternia.Content.Projectiles.Warrior
                 else
                 {
                     ConfigureForStyle();
+
+                    // Clean Cut (deep Bleed node): the slash itself flies a quarter farther.
+                    // Only the real slash -- shards and echoes inherit their parent's reach.
+                    if (owner != null && owner.active &&
+                        owner.GetModPlayer<Players.SwordsmanPlayer>().HasActivePassive("Clean Cut"))
+                    {
+                        Projectile.timeLeft = (int)(Projectile.timeLeft * 1.25f);
+                    }
                 }
 
                 configured = true;

@@ -67,6 +67,11 @@ namespace Eternia.Content.NPCs
         public int RequiemMarks;
         public int RequiemMarkTimer;
 
+        // Deathmark (deep Bleed node): a foe that survived a Crimson Execution takes more from the
+        // Swordsman who cut it, for five seconds. Client-local, like the Requiem marks: the hit
+        // modifiers that read it run on the striking client, which is the one that set it.
+        public int DeathmarkTimer;
+
         // The one way a wound is opened, on every side. Sets the timer, the owner and the
         // damage, lifts the buff immunity (nothing is immune to a Warrior's wound -- worm
         // bosses and buff-immune NPCs alike), and applies the vanilla debuff so the icon shows:
@@ -128,6 +133,11 @@ namespace Eternia.Content.NPCs
             {
                 BleedOwner = -1;
                 BleedDamage = 0;
+            }
+
+            if (DeathmarkTimer > 0)
+            {
+                DeathmarkTimer--;
             }
 
             if (RequiemMarkTimer > 0)

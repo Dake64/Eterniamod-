@@ -148,6 +148,8 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            ApplyDeathmark(target, ref modifiers);
+
             if (!target.HasBuff(ModContent.BuffType<BleedDebuff>()))
             {
                 return;
@@ -168,6 +170,12 @@ namespace Eternia.Content.Players
 
             // Armour that deepens the wound (Gorewrought, Carnifex) pays into the same pot.
             modifiers.SourceDamage += AccBleedingTargetDamage;
+
+            // Executioner's Eye (deep Bleed node): a crit on a bleeding foe cuts deeper.
+            if (HasActivePassive("Executioner's Eye"))
+            {
+                modifiers.CritDamage += 0.20f;
+            }
         }
 
         // The bleeding slash gets the same vs-bleeding bonuses as a direct hit.
@@ -191,6 +199,8 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            ApplyDeathmark(target, ref modifiers);
+
             if (!target.HasBuff(ModContent.BuffType<BleedDebuff>()))
             {
                 return;
@@ -207,6 +217,12 @@ namespace Eternia.Content.Players
             }
 
             modifiers.SourceDamage += AccBleedingTargetDamage;
+
+            // Executioner's Eye (deep Bleed node): a crit on a bleeding foe cuts deeper.
+            if (HasActivePassive("Executioner's Eye"))
+            {
+                modifiers.CritDamage += 0.20f;
+            }
         }
 
         // Shared entry point so the Swordsman's mastery can guarantee bleed
@@ -269,6 +285,18 @@ namespace Eternia.Content.Players
             }
 
             return damage;
+        }
+
+        // Deathmark (deep Bleed node): a foe that survived this Warrior's Crimson Execution takes
+        // 15% more from them while the mark lasts (BleedGlobalNPC.DeathmarkTimer, five seconds).
+        // Read before the bleeding check: the mark outlives a short wound.
+        private void ApplyDeathmark(NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (HasActivePassive("Deathmark") &&
+                target.GetGlobalNPC<BleedGlobalNPC>().DeathmarkTimer > 0)
+            {
+                modifiers.SourceDamage += 0.15f;
+            }
         }
 
         public int GetEffectiveBleedChance(int baseChance)

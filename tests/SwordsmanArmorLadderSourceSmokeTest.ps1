@@ -128,7 +128,7 @@ if ($skill -notmatch "\(50 \+ affinity \* 5\) \* AccExecutionDamageMult") {
 
 # The toll: kills only, and refunded through Refund (NOT Add, which would let the Trail-gain
 # multipliers inflate a fixed number).
-if ($skill -notmatch "AccExecutionKillRefund > 0 && \(!npc\.active \|\| npc\.life <= 0\)") {
+if ($skill -notmatch "bool killed = !npc\.active \|\| npc\.life <= 0;[\s\S]{0,160}refund \+= AccExecutionKillRefund;") {
     throw "The kill refund must only trigger on a kill (!npc.active || npc.life <= 0)."
 }
 if ($skill -notmatch "crimson\.Refund\(refund\)") {

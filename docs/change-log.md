@@ -15,6 +15,41 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Arbol del Espadachin: siete nodos reales tras Merciless, costes que no bajan
+
+- Pedido del dueno (con captura de "Bleed Adept"): "antes de ese estaba normal, costaba de menos a
+  mas, y todos los que le siguen cuestan solo 1... balancea bien los costos... y si tienes alguna
+  idea para el arbol del espadachin, con tal que se sienta mas lleno".
+- Causa: la rama de Sangrado tenia 12 nodos a mano (1 1 2 2 3 3 3 4 4 4 4 5) y PadBranchesTo la
+  rellenaba hasta 19 con cinco nodos "de camino" (Bleed Adept, Focus, Discipline, Insight,
+  Resolve) a 1 punto por +2 afinidad y sin comportamiento; luego la keystone a 5.
+- Cambio (PassiveRegistry): siete nodos de Espadachin escritos a mano despues de Merciless, todos
+  leidos por codigo, con costes 5 5 5 6 6 6 7 (la rama ya no recibe relleno: 19 nodos + keystone):
+  - Arterial Strike (5): la Ejecucion pega +30 % (SwordsmanSkillPlayer, executeDamage x1,3).
+  - Clean Cut (5): el tajo de sangrado vuela +25 % (CrimsonSlash, timeLeft x1,25 solo en el tajo
+    real, no en esquirlas ni ecos).
+  - Executioner's Eye (5): criticos contra sangrando +20 % (WarriorBleedPlayer, CritDamage, en el
+    golpe directo y en el tajo).
+  - Bloodrush (6): +10 % movimiento y +5 % velocidad melee mientras alguien sangre por tu herida
+    (SwordsmanPlayer publica BleedingFromMyWounds desde el escaneo de ingreso; PostUpdateEquips).
+  - Blood Debt (6): la Ejecucion devuelve 10 de Rastro si mata (una vez por pulsacion, por Refund).
+  - Wide Cut (6): la Ejecucion alcanza 64 px (4 bloques) mas en los tres niveles.
+  - Deathmark (7): lo que sobrevive a tu Ejecucion recibe +15 % de tu dano 5 s
+    (BleedGlobalNPC.DeathmarkTimer, local al cliente como las marcas del Requiem; se lee antes de
+    la puerta de "sangrando" porque la marca dura mas que una herida corta).
+- Keystone: cuesta max(5, coste del nodo anterior + 1) -> Hemorrhagic Frenzy pasa a 8; las ramas
+  rellenas con nodos de 1 conservan su 5.
+- Presupuesto: la rama completa cuesta 84 puntos (era 46). Con 1 punto por nivel y una partida que
+  llega a Moon Lord por el nivel 45-55, un Espadachin puro toca la keystone farmeando post-ML. Es a
+  proposito: el arbol debe sobrar para que elegir importe. Si el dueno lo quiere alcanzable antes,
+  la palanca es puntos por nivel, no rebajar nodos.
+- Tests: SwordsmanPassiveLadderSourceSmokeTest (nuevo; roto 2 veces: caza): los 19 nodos en orden,
+  costes que nunca bajan, cola 5 5 5 6 6 6 7, regla de la keystone, cada nodo nuevo leido por
+  codigo (ambas rutas para Eye/Deathmark, timer en el NPC, contador de Bloodrush publicado y
+  limpiado). PassiveTreeDepth pasa a 59 nodos de Guerrero; SwordsmanArmorLadder fija el reembolso
+  con la nueva forma (`bool killed`). Suite 147/147.
+- Docs: guia §7 (tabla de los siete y el presupuesto) y guia publicada.
+
 ## 2026-09-13 - La familia del Rastro se funde: Crimson Reliquary y Sanguine Covenant
 
 - Pedido del dueno: "que tal si todos los accesorios los juntamos en uno". Decision en

@@ -75,9 +75,10 @@ function Get-ListBody($text, $marker) {
 }
 
 $expectedCounts = @{
-    # Bleed grew from 9 to 12: the branch gained Blood Tithe / Open Veins / Merciless, the
-    # first nodes in it that pay into Crimson Trail rather than generic melee power.
-    "List<PassiveNode> WarriorPassives"  = 52
+    # Bleed grew from 9 to 12 (Blood Tithe / Open Veins / Merciless, the first nodes that pay
+    # into Crimson Trail), then to 19 on 2026-09-13: seven authored Swordsman nodes replaced the
+    # generated path filler after Merciless, so the branch is hand-written to the keystone.
+    "List<PassiveNode> WarriorPassives"  = 59
     "List<PassiveNode> RangerPassives"   = 32
     # Mage = Curse(8) + Infinity(8) + Arcane(8) + 5 element sub-branches x 3 (15)
     #        + Elemental Mastery spoke (3) = 42.

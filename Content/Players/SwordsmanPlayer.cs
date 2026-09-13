@@ -29,6 +29,10 @@ namespace Eternia.Content.Players
 
         private int bleedIncomeTimer;
 
+        // How many enemies bled from YOUR wounds at the last income tick (once a second). Bloodrush
+        // reads it: the passive rewards keeping something open, and the income scan already knows.
+        public int BleedingFromMyWounds;
+
         // Two problems, one window.
         //
         // OnHitNPCWithItem fires once PER ENEMY STRUCK, so a wide swing through five bleeding
@@ -193,6 +197,7 @@ namespace Eternia.Content.Players
             if (!IsActiveSwordsman())
             {
                 bleedIncomeTimer = 0;
+                BleedingFromMyWounds = 0;
                 return;
             }
 
@@ -238,10 +243,23 @@ namespace Eternia.Content.Players
                 }
             }
 
+            BleedingFromMyWounds = bleeding;
+
             if (bleeding > 0)
             {
                 Player.GetModPlayer<CrimsonTrailPlayer>()
                     .Add(bleeding * TrailPerBleedingEnemy);
+            }
+        }
+
+        // Bloodrush (deep Bleed node): while a foe bleeds from your wound you move and swing faster.
+        // Reads last second's income scan, so the rush lingers at most a second past the last wound.
+        public override void PostUpdateEquips()
+        {
+            if (BleedingFromMyWounds > 0 && IsActiveSwordsman() && HasActivePassive("Bloodrush"))
+            {
+                Player.moveSpeed += 0.10f;
+                Player.GetAttackSpeed(DamageClass.Melee) += 0.05f;
             }
         }
 

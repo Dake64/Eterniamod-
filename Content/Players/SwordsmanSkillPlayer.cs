@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
+using Eternia.Content.NPCs;
 using Eternia.Content.Progression;
 
 namespace Eternia.Content.Players
@@ -157,6 +158,12 @@ namespace Eternia.Content.Players
             int tier = CurrentTier();
             float radius = TierRadius(tier);
 
+            // Wide Cut (deep Bleed node): four tiles further at every tier.
+            if (Player.GetModPlayer<SwordsmanPlayer>().HasActivePassive("Wide Cut"))
+            {
+                radius += 64f;
+            }
+
             // Check BEFORE spending, so a mistimed press never burns the Trail for nothing.
             if (CountTargetsInRange(tier, radius) == 0)
             {
@@ -260,6 +267,19 @@ namespace Eternia.Content.Players
             int executeDamage =
                 (int)((50 + affinity * 5) * AccExecutionDamageMult);
 
+            var swordsman =
+                Player.GetModPlayer<SwordsmanPlayer>();
+
+            // Arterial Strike (deep Bleed node): the burst itself hits harder.
+            if (swordsman.HasActivePassive("Arterial Strike"))
+            {
+                executeDamage = (int)(executeDamage * 1.3f);
+            }
+
+            bool bloodDebt = swordsman.HasActivePassive("Blood Debt");
+            bool deathmark = swordsman.HasActivePassive("Deathmark");
+            bool killedAny = false;
+
             float threshold = AnnihilationThreshold();
 
             var bleed =
@@ -337,9 +357,18 @@ namespace Eternia.Content.Players
 
                 // A kill -- by the burst or by the wipe -- pays the toll. A boss never dies to
                 // either, so the refund only ever comes from a crowd.
-                if (AccExecutionKillRefund > 0 && (!npc.active || npc.life <= 0))
+                bool killed = !npc.active || npc.life <= 0;
+
+                if (killed)
                 {
+                    killedAny = true;
                     refund += AccExecutionKillRefund;
+                }
+
+                // Deathmark (deep Bleed node): what survives the cut is marked for five seconds.
+                if (deathmark && wasBleeding && !killed)
+                {
+                    npc.GetGlobalNPC<BleedGlobalNPC>().DeathmarkTimer = 300;
                 }
 
                 bool opened = !wasBleeding && !wiped;
@@ -366,6 +395,12 @@ namespace Eternia.Content.Players
                     wiped ? new Color(255, 30, 40) : opened ? new Color(150, 30, 40) : Color.Red,
                     wiped ? "ANNIHILATED" : opened ? "OPENED" : "EXECUTE!",
                     !opened);
+            }
+
+            // Blood Debt (deep Bleed node): a press that kills hands 10 Trail back, once.
+            if (bloodDebt && killedAny)
+            {
+                refund += 10;
             }
 
             return annihilated;

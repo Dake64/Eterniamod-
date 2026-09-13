@@ -84,6 +84,23 @@ Súbela en orden. Los más rentables:
   **Merciless** (la ejecución cuesta 10 menos) — alimentan tu recurso.
 - **Rupture** y **Hemoplague** — sangrado más fuerte y más largo.
 
+**Después de Merciless** (desde el 13-09-2026, siete nodos reales en vez de relleno de +2 afinidad a
+1 punto; los costes siguen subiendo 5-5-5-6-6-6-7 y la keystone cuesta 8):
+
+| Nodo | Coste | Qué hace |
+|---|---|---|
+| **Arterial Strike** | 5 | La Ejecución Carmesí pega un 30 % más |
+| **Clean Cut** | 5 | Tu tajo de sangrado vuela un 25 % más lejos |
+| **Executioner's Eye** | 5 | Tus críticos contra enemigos sangrando hacen un 20 % más |
+| **Bloodrush** | 6 | +10 % velocidad de movimiento y +5 % de ataque mientras algo sangre por tu herida |
+| **Blood Debt** | 6 | La Ejecución devuelve 10 de Rastro si mata |
+| **Wide Cut** | 6 | La Ejecución alcanza 4 bloques más (en los tres niveles) |
+| **Deathmark** | 7 | Lo que sobrevive a tu Ejecución recibe un 15 % más de daño tuyo durante 5 s |
+
+La rama completa cuesta 84 puntos (36 hasta Merciless, 40 los siete nuevos, 8 la keystone): un
+Espadachín puro llega a la keystone ya farmeando post-Moon Lord. Es a propósito: el árbol tiene que
+sobrar para que elegir importe.
+
 **Keystone (Hemorrhagic Frenzy):** +20% daño melee, pero la ejecución cuesta **+25**. Cógelo
 solo si quieres pegar fuerte y ejecutar poco. Para "ejecutar mucho", **no lo cojas**.
 
