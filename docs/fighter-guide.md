@@ -84,7 +84,7 @@ reducción de daño. La rama completa cuesta 88 puntos: sobra a propósito.
 | Promoción | Training Gauntlet | 34 (lento) | — | regalo al volverte Peleador |
 | HM temprano | Mythril Brawlers | 42 | Frostburn 4 s | 12 mithril/oricalco + 5 madera |
 | Post-mecánicos | Hallowed Knuckles | 54 | Cursed Inferno 4 s | 12 Hallowed + 8 Almas de Luz |
-| Post-mecánicos | Nightfall Gauntlets | 64 | Ichor 5 s | Broken Hero Sword + 12 Hallowed |
+| Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | Ichor 5 s | Broken Hero Sword (Mothron, Eclipse post-Plantera) + 12 Hallowed |
 | Post-Golem | Plaguebringer Fists | 78 | Venom 5 s + Cursed Inferno 4 s | 12 Chlorophyte + 6 Beetle Husk |
 | Post-Moon Lord | Luminite Knuckles | 98 | Ichor 5 s, roba 3 (1/2) | 12 barras lunares + 5 fragmentos solares |
 | Endgame | Eternal Fury | 116 | Shadowflame 4 s + Ichor 5 s + robo | Luminite Knuckles + 6 de cada fragmento |
@@ -125,24 +125,49 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por efec
 **Afinidad de Combo**: define que seas Peleador y da +0,12 % de velocidad melee por punto (hasta
 100). Después, **Power** (+0,25 % de daño por punto).
 
-## 9. Jefes — el kit por etapa
+## 9. Jefes pre-hardmode — jefe a jefe
 
-| Jefe | Puño | Armadura | Accesorios / notas |
-|---|---|---|---|
-| King Slime, Ojo | Iron Knuckles → Prospector's | mineral del mod (Soulstone/Animite) | Wraps; el Combo aún no da nada: practica no soltar la cadena |
-| Brain / Eater | Thornfist (Queen Bee la dropea también) | Revenite | dropean **Bloodfeast** |
-| Skeletron | Bloodfeast / Molten | Steelbound | Wraps + botas |
-| Muro de Carne | Molten Knuckles (24 vs 20: Bloodfeast si te cayeron) | Steelbound | Wraps; al matarlo, **Training Gauntlet** y el Combo despierta |
-| Queen Slime, mecánicos | Mythril Brawlers (42) → Training Gauntlet si prefieres el daño | **Ironknuckle** | Chain Breaker (Hallowed) y Endless Rhythm (Almas de Poder) |
-| Prototype‑02, Plantera | Hallowed Knuckles (54) / Nightfall (64, Broken Hero Sword) | **Ironchain** | **Unbroken Wraps** (los dos en uno) |
-| Golem, Fishron, Emperatriz, Cultista | Plaguebringer Fists (78) | **Titanfist** | Unbroken Wraps + alas + escudo |
-| Moon Lord | Plaguebringer → Luminite Knuckles (98) después | Titanfist | Eternal Bulwark → **Iron Covenant** |
+> Aquí el Combo es solo un contador: **no da daño ni velocidad**. Los accesorios de Combo (Wraps,
+> Chain Breaker…) suben el tope de un contador que no hace nada. Lo honesto: pre-hardmode usa **lo
+> que más pegue** — los puños te entrenan el estilo (pegado, sin soltar la cadena), pero contra el
+> Muro una espada del mod puede pegar más. Minerales del mod por profundidad: **Soulstone**
+> (superficie/subsuelo, set 8/14/11 barras) → **Animite** (10/16/13) → **Revenite** (cavernas
+> profundas, 12/20/16). Los tres sets sirven a cualquier clase.
 
-> Contra jefes que se mueven (Gemelos, Fishron), el Remate no es tu daño principal: es el castigo
-> cuando se te acercan. Contra Plantera, Golem y el Muro, que te dejan pegar a bocajarro, sube al
-> tope y remata cada 1,5 s.
+| Jefe | Puño | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **King Slime** | Iron Knuckles (11; 8 hierro + 5 madera) | Soulstone o vanilla | Hermes Boots, Cloud in a Bottle, Shackle | Se queda quieto entre saltos: pégale **pegado** y practica no soltar la cadena; los slimes pequeños son buenos para mantenerla |
+| **Eye of Cthulhu** | Prospector's Gauntlets (15; cofres subterráneos) o Iron Knuckles | Soulstone / Animite | + Band of Regeneration | Vuela y embiste: el puñetazo tiene poco alcance, golpéalo en el giro después de cada embestida, no persiguiéndolo |
+| **Eater / Brain** | Thornfist Gauntlets (17; 12 aguijones + 6 esporas + 2 enredadera, o Queen Bee) | Animite | + Feral Claws | Te dropean los **Bloodfeast Gauntlets** (24, roban vida; Brain 1/2, Eater al morir). El Devorador pasa por tu lado: puñetazos al cuerpo |
+| **Queen Bee** | Thornfist (17) o Bloodfeast (24) | Animite / Revenite | + Shark Tooth Necklace | Cuando embiste en horizontal es tu momento; las abejas se limpian a puñetazos sin salir de su lado |
+| **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 madera) | Revenite | + Obsidian Shield | Las manos vienen a ti: pégales; a la cabeza solo cuando gira cerca. El robo de vida del Bloodfeast compensa el castigo de pelear pegado |
+| **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings si las tienes | Lento y de pie: el escenario ideal del puño. Sal de sus picos de hielo y vuelve |
+| **Prototype-01** (jefe del mod) | Bloodfeast (24) o Molten (20) | Revenite (tope pre-HM del mod) o **Steelbound** (23 def; su bono de Combo aún no hace nada) | Feral Claws, Cross Necklace, botas + globo | **Invocar:** Corrupted Soul Core — el Eternal lo vende por 3 de oro, o 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Tres fases: pégale cuando cierra distancia, aléjate del núcleo cuando pulsa. **Botín:** Prototype Core, Soul Alloy, **Soulforged Sabre (46)** y el **Prototype Learning Module** (+5 % EXP para siempre, uno por personaje) |
+| **Wall of Flesh** 🔓 | **Soulforged Sabre (46)**: es una espada y no construye Combo, pero pre-HM el Combo no vale nada y es con diferencia el mayor DPS. Si quieres puños: Bloodfeast (24) | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
 
-## 10. Errores comunes
+## 10. Jefes hardmode — jefe a jefe
+
+> Ahora sí: el Combo da daño (Combo Instinct / Limit Breaker), velocidad, movimiento y el Remate.
+> Los accesorios de Combo funcionan. **Regla de oro contra jefes que vuelan:** el Remate es el
+> castigo cuando se te acercan, no tu daño principal; contra los que se quedan quietos, tope +
+> Remate cada 1,5 s. Minerales del mod HM: **Wraithite** (cavernas) → **Aetherium** → **Nullsteel**
+> (cerca del inframundo), todos con set y barra.
+
+| Jefe | Puño | Armadura | Accesorios | Cómo |
+|---|---|---|---|---|
+| **Queen Slime** | Training Gauntlet (34) → **Mythril Brawlers (42)** (12 mithril/oricalco + 5 madera) | Wraithite → **Ironknuckle** en cuanto tengas Adamantita/Titanio (12/18/14 barras + Almas de Noche; 40 def, +8 tope, +2 s) | **Brawler's Wraps** (10 cuero + 8 hierro), Wings, botas | Sus cristales y esbirros son cadena gratis. Ella cae al suelo entre saltos: ahí el Remate |
+| **Los Gemelos** | Mythril Brawlers (42) | Ironknuckle | Wraps, Mechanical Glove, Cross Necklace (los golpes recibidos parten la cadena: los iframes valen doble) | El peor jefe del Peleador: vuelan. Pega a Spazmatism cuando embiste (se te pone encima solo); Retinazer lo dejas para el final. El Remate solo cuando uno pase pegado |
+| **The Destroyer** | Mythril Brawlers | Ironknuckle | Wraps, Ankh Shield en progreso | El mejor jefe del Peleador: cada segmento que pasa es un puñetazo, la cadena no baja nunca. Súbela al tope y **remata cada 1,5 s** con la cabeza cerca: la onda golpea todos los segmentos a 14 bloques |
+| **Skeletron Prime** | Mythril → con Hallowed, **Hallowed Knuckles (54)** (12 Hallowed + 8 Almas de Luz) | Ironknuckle → al caer Prime, **Ironchain** (12/18/14 Hallowed + 8/10/8 Almas de Poder; 53 def): un golpe te cuesta un cuarto de la cadena y el Remate devuelve un cuarto | **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed) y **Endless Rhythm** (Wraps + Power Glove + 8 Almas de Poder) | Los brazos vienen a ti: son cadena. La cabeza gira pegada en su fase de giro: ahí el Remate |
+| **Prototype-02** (jefe del mod) | Hallowed Knuckles (54) | Ironchain | **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Almas de Vista): los dos en un hueco | **Invocar:** Awakened Soul Core (6 Prototype Core + 3 Almas de Poder, Vista y Miedo). Dropea el **Soulforged Greatsaber (92)**: espada sin Combo, el mayor DPS crudo hasta Plaguebringer — buena contra jefes voladores donde el Combo no rinde |
+| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | Arena grande. En fase 1 te sigue a ritmo de puño: tope y Remate. En fase 2 sus tentáculos son cadena. Al matarla la ventana solo parte la cadena por la mitad (+3 tope, +1 s) y verás el banner **DEEPENED** |
+| **Golem** | Con la Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → con sus Beetle Husk, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 72 def): Remate ×1,5 y +4 bloques | Unbroken Wraps, Fire Gauntlet | De pie y lento: el otro jefe hecho para ti. Puños al cuerpo, Remate en cada tope. Sus puños sueltos son cadena extra |
+| **Duke Fishron** | **Plaguebringer Fists (78)** (12 Chlorophyte + 6 Beetle Husk) | Titanfist | Wings imprescindibles, Master Ninja Gear (el dash te pone pegado), Frozen Turtle Shell | Difícil: embiste y se va. Pega en sus embestidas (te pasa por encima), Remate cuando remonta desde abajo. Rope-a-Dope y Sure Footing valen aquí |
+| **Empress of Light** | Plaguebringer (78) | Titanfist | Ankh Shield, Master Ninja Gear, Star Veil | De día es un suicidio para un cuerpo a cuerpo; de noche, pégale en sus pasadas horizontales y guarda el Remate para cuando se queda quieta lanzando |
+| **Lunatic Cultist** | Plaguebringer (78) | Titanfist | Kit completo | Se queda quieto entre ataques: tope + Remate. Ojo con el clon: no lo golpees |
+| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** y **Eternal Fury (116)** son post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 lunares): toda la familia en una mano | Las manos y la cabeza abren el ojo a intervalos: puñetazos al ojo abierto, Remate cuando se cierra y estás pegado. Al matarlo: la ventana no corre al tope y la cadena se queda en dos tercios (+6 tope, +2 s), banner **PERFECTED** |
+
+## 11. Errores comunes
 
 - ❌ **El Combo no sube de 20** → la promoción no ha ocurrido (pre‑HM) o no llevas puños.
 - ❌ **La Q no hace nada** → mira el texto: `COMBO x/8` o `NOTHING IN REACH`; el Remate es a
