@@ -150,6 +150,16 @@ Mods: {
 				Tooltip: A long, hearty meal: steady regeneration and a little of everything. Stay fed.
 			}
 
+			PrototypeLearningModule: {
+				DisplayName: Prototype Learning Module
+				Tooltip:
+					'''
+					The machine learned by fighting you. Absorb what it learned.
+					Permanently gain 5% more experience
+					One per character
+					'''
+			}
+
 			WardingTonic: {
 				DisplayName: Warding Tonic
 				Tooltip: +8 defense and 5% damage reduction. Brew a few before a boss you keep dying to.

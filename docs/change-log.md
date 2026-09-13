@@ -15,6 +15,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Prototype-01 suelta el Prototype Learning Module (+5 % EXP, una vez por personaje)
+
+- Pedido del dueno: "que el Prototype-01 soltara un item consumible que te haga ganar un 5 % mas
+  de exp y solo se pueda consumir una vez".
+- Item nuevo: Content/Items/Consumables/PrototypeLearningModule.cs. Consumible que se alza
+  sobre la cabeza (HoldUp, sonido de Cristal de Vida), rareza naranja, se vende por 1 oro.
+  `CanUseItem` devuelve false si el personaje ya lo absorbio; `UseItem` (solo el cliente dueno)
+  lo registra con TryTakePermanentUpgrade, muestra "+5% EXP" y chispas; el tooltip de una
+  segunda copia dice "Already absorbed: one per character". Prototype-01 lo suelta en cada
+  muerte (ItemDropRule.Common): las copias extra son para otro jugador o para vender.
+- EterniaLevelPlayer: libro de mejoras permanentes (`permanentUpgrades`, claves guardadas) +
+  `PermanentExpBonusPercent` (guardado). AddExperience multiplica la cantidad ENTRANTE por
+  (1 + bono/100) antes de sumarla: cubre el juego individual y el paquete de EXP que el servidor
+  manda al que mata. Redondeo normal.
+- Arte: tools/gen_items.ps1 gana la regla `Module` -> forma `chip` (14x14) con la paleta
+  Prototype (gris acero + cian); el resto de los 260 iconos salio identico. Localizacion: bloque
+  con DisplayName y tooltip de tres lineas.
+- Tests: PermanentExpUpgradeSourceSmokeTest (nuevo): +5, consumible HoldUp, CanUseItem gateado,
+  TryTake refuse-repeat, guardia de cliente dueno, tooltip, save/load de claves y bono,
+  multiplicar ANTES de sumar, drop en Prototype01, hjson y PNG. Roto 3 veces: caza.
+  Suite 142/142.
+- Docs: guia (parrafo "Lo que suelta Prototype-01") y guia publicada (linea Botin).
+
 ## 2026-09-13 - Los mobs normales suben de nivel con el mundo (suelo por progresion)
 
 - Pedido del dueno: "cuando se pase a hardmode todos los mobs enemigos tambien suban de nivel y

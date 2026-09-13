@@ -317,6 +317,7 @@ function ShapeFor($name,$base,$folder){
       return @{ s='acc'; k=$k; w=14; h=16 }
     }
     'Consumables' {
+      if ($n -match 'Module') { return @{ s='mat'; k='chip'; w=14; h=14 } }   # the Prototype Learning Module: a chip, not a bottle
       if ($n -match 'Feast') { return @{ s='potion'; k='feast'; w=16; h=12 } }
       if ($n -match 'Tonic') { return @{ s='potion'; k='tonic'; w=10; h=14 } }
       if ($n -match 'Draught') { return @{ s='potion'; k='draught'; w=9; h=14 } }

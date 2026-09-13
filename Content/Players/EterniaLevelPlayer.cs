@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+
 using Eternia.Content.UI;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -23,6 +26,28 @@ namespace Eternia.Content.Players
         public int statPoints;
         public int passivePoints;
 
+        // Permanent, ONCE-per-character upgrades, in the Life Crystal / Demon Heart mould: the
+        // Prototype Learning Module (+5% EXP) is the first. The KEYS are saved so a second copy of
+        // the same item can never be consumed; the bonus they add up to is saved beside them.
+        // (Owner, 2026-09-13: "un item consumible que te haga ganar un 5% mas de exp y solo se
+        // pueda consumir una vez".)
+        private readonly HashSet<string> permanentUpgrades = new HashSet<string>();
+
+        public int PermanentExpBonusPercent;
+
+        public bool HasPermanentUpgrade(string key) => permanentUpgrades.Contains(key);
+
+        public bool TryTakePermanentUpgrade(string key, int expBonusPercent)
+        {
+            if (!permanentUpgrades.Add(key))
+            {
+                return false;
+            }
+
+            PermanentExpBonusPercent += expBonusPercent;
+            return true;
+        }
+
         public bool AddExperience(int amount)
         {
             if (amount <= 0)
@@ -36,6 +61,14 @@ namespace Eternia.Content.Players
             if (!soul.HasClassSoulNow)
             {
                 return false;
+            }
+
+            // Applied HERE, on the receiving side, so it covers singleplayer kills and the EXP
+            // packet a server sends the killer alike -- the bonus lives with the character.
+            if (PermanentExpBonusPercent > 0)
+            {
+                amount = (int)System.Math.Round(
+                    amount * (1f + PermanentExpBonusPercent / 100f));
             }
 
             currentExp += amount;
@@ -85,6 +118,8 @@ namespace Eternia.Content.Players
             tag["expToNextLevel"] = expToNextLevel;
             tag["statPoints"] = statPoints;
             tag["passivePoints"] = passivePoints;
+            tag["permanentUpgrades"] = permanentUpgrades.ToList();
+            tag["permanentExpBonus"] = PermanentExpBonusPercent;
         }
 
         public override void LoadData(TagCompound tag)
@@ -122,6 +157,21 @@ namespace Eternia.Content.Players
             passivePoints =
                 tag.ContainsKey("passivePoints")
                 ? tag.GetInt("passivePoints")
+                : 0;
+
+            permanentUpgrades.Clear();
+
+            if (tag.ContainsKey("permanentUpgrades"))
+            {
+                foreach (string key in tag.GetList<string>("permanentUpgrades"))
+                {
+                    permanentUpgrades.Add(key);
+                }
+            }
+
+            PermanentExpBonusPercent =
+                tag.ContainsKey("permanentExpBonus")
+                ? tag.GetInt("permanentExpBonus")
                 : 0;
         }
 

@@ -182,6 +182,11 @@ en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Batt
 enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 10 Damaged Circuit
 (1/2 de la Mazmorra). Todo pre-hardmode. Es el cierre de pre-hardmode: ve con el kit del Muro.
 
+**Lo que suelta Prototype-01:** 8-15 Prototype Core, 2-4 Soul Alloy, el Soulforged Sabre y, desde el
+13-09-2026, el **Prototype Learning Module**: un consumible que se alza sobre la cabeza como un
+Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la segunda
+copia no se puede usar (lo dice su tooltip) y solo sirve para otro jugador o para venderla.
+
 > 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (42)** — tu
 > arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
 > siempre vale más que una que pega un poco más y no sangra (el Sabre): el Rastro se paga con

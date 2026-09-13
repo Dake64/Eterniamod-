@@ -1,6 +1,7 @@
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Consumables;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
 
@@ -40,6 +41,10 @@ namespace Eternia.Content.NPCs.Bosses
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrototypeCore>(), 1, 8, 15));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulAlloy>(), 1, 2, 4));
             npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulforgedSabre>()));
+
+            // Every kill drops the module; only the FIRST one a character absorbs does anything
+            // (once per character, see the item). Extra copies are for other players, or coin.
+            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrototypeLearningModule>()));
         }
     }
 }
