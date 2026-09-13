@@ -15,6 +15,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Multijugador: la EXP se reparte por cuota de dano
+
+- Pedido del dueno: "la exp se reparte en base a quien hizo mas dano". Antes, en linea, toda la
+  EXP iba al ultimo que toco al enemigo (lastInteraction).
+- Cuenta (EterniaGlobalNPC): vanilla solo recuerda QUIEN toco a un NPC, no cuanto. Ahora cada
+  golpe se apunta donde lo aplica la autoridad: `HitEffect` corre dentro de StrikeNPC en el
+  servidor (el manejador de DamageNPC ya marco al remitente como lastInteraction) y en
+  individual; un cliente de multijugador tambien corre HitEffect (prediccion y golpes
+  retransmitidos) y no cuenta nada. Se descuenta el exceso sobre la vida restante (la vida ya
+  esta reducida cuando corre HitEffect). El dano por tiempo del sangrado se apunta a su dueno
+  (una sesentava por tick). La tabla se asigna al primer golpe: los slots que nunca reciben
+  dano no cuestan memoria.
+- Reparto (`SplitExperience`): cuota = EXP x (dano del jugador / dano total de los jugadores
+  activos), redondeada, minimo 1. Un jugador desconectado no cuenta y su parte vuelve al bote.
+  Sin cuenta (muerte por el mundo, o nada apuntado): al ultimo que toco, como antes. El servidor
+  manda a cada participante su paquete AddExperience; en individual se aplica directo (con un
+  jugador la cuota es el 100 %, nada cambia en solitario).
+- Tests: ExperienceShareSourceSmokeTest (nuevo; roto 3 veces: caza). EnemyRaritySourceSmokeTest
+  actualizado (AddExperience(share), lastInteraction como fallback). Suite 144/144.
+
 ## 2026-09-13 - Multijugador: el sangrado es autoritativo en el servidor; Codice y Grimorio viajan
 
 - Pedido del dueno ("asi como esta se puede jugar ya multijugador?" -> "hazlo ahora"). Auditoria:

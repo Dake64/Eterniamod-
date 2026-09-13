@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using ETERNIA;
 using Eternia.Content.Players;
@@ -387,6 +388,91 @@ namespace Eternia.Content.Globals
                 screenPos);
         }
 
+        // --- Who did the damage ---------------------------------------------------------------
+        // Vanilla only remembers WHO touched an NPC (playerInteraction), never how much. The EXP
+        // is split by damage share (owner, 2026-09-13: "la exp se reparte en base a quien hizo
+        // mas dano"), so every strike is tallied where the authority applies it: HitEffect runs
+        // inside StrikeNPC on the server (for a net strike the DamageNPC handler has already
+        // marked the sender as lastInteraction) and in singleplayer. A multiplayer client also
+        // runs HitEffect for its own prediction and for relayed strikes; it tallies nothing.
+        // Allocated on the first hit, so the thousand NPC slots that never get hit cost nothing.
+        private float[] damageByPlayer;
+
+        public void RecordDamage(int player, float amount)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient ||
+                amount <= 0f ||
+                player < 0 ||
+                player >= Main.maxPlayers)
+            {
+                return;
+            }
+
+            damageByPlayer ??= new float[Main.maxPlayers];
+            damageByPlayer[player] += amount;
+        }
+
+        public override void HitEffect(NPC npc, NPC.HitInfo hit)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient || ShouldIgnore(npc))
+            {
+                return;
+            }
+
+            // Life has already been reduced: only the damage that mattered counts, not overkill.
+            int effective = npc.life < 0 ? hit.Damage + npc.life : hit.Damage;
+
+            RecordDamage(npc.lastInteraction, System.Math.Max(1, effective));
+        }
+
+        // Each active player's slice of the total, by damage share. When nothing was tallied (a
+        // kill by the world, or a save from before the tally existed) the last player to touch
+        // the NPC gets it all, which is what happened before.
+        private IEnumerable<(int player, int share)> SplitExperience(NPC npc, int exp)
+        {
+            float total = 0f;
+
+            if (damageByPlayer != null)
+            {
+                for (int i = 0; i < Main.maxPlayers; i++)
+                {
+                    if (Main.player[i].active)
+                    {
+                        total += damageByPlayer[i];
+                    }
+                }
+            }
+
+            if (total <= 0f)
+            {
+                int killer = npc.lastInteraction;
+
+                if (killer >= 0 && killer < Main.maxPlayers && Main.player[killer].active)
+                {
+                    yield return (killer, exp);
+                }
+                else if (Main.netMode != NetmodeID.Server)
+                {
+                    yield return (Main.myPlayer, exp);
+                }
+
+                yield break;
+            }
+
+            for (int i = 0; i < Main.maxPlayers; i++)
+            {
+                if (!Main.player[i].active || damageByPlayer[i] <= 0f)
+                {
+                    continue;
+                }
+
+                int share =
+                    (int)System.Math.Round(exp * (damageByPlayer[i] / total));
+
+                yield return (i, System.Math.Max(1, share));
+            }
+        }
+
         public override void OnKill(NPC npc)
         {
             if (npc.CountsAsACritter ||
@@ -412,44 +498,30 @@ namespace Eternia.Content.Globals
                 exp = 5;
             }
 
-            int killer = npc.lastInteraction;
-
-            bool validKiller =
-                killer >= 0 &&
-                killer < Main.maxPlayers &&
-                Main.player[killer].active;
-
-            if (Main.netMode == NetmodeID.Server)
+            foreach ((int player, int share) in SplitExperience(npc, exp))
             {
-                if (!validKiller)
+                if (Main.netMode == NetmodeID.Server)
                 {
-                    return;
+                    // Send each participant their slice; that client applies it and shows
+                    // the level-up feedback locally.
+                    ModPacket packet = Mod.GetPacket();
+                    packet.Write((byte)EterniaMessageType.AddExperience);
+                    packet.Write(share);
+                    packet.Send(player);
+                    continue;
                 }
 
-                // Send the earned XP to the client that killed the enemy; that
-                // client applies it and shows the level-up feedback locally.
-                ModPacket packet = Mod.GetPacket();
-                packet.Write((byte)EterniaMessageType.AddExperience);
-                packet.Write(exp);
-                packet.Send(killer);
-                return;
+                // Singleplayer: award directly.
+                if (!Main.player[player].GetModPlayer<EterniaLevelPlayer>().AddExperience(share))
+                {
+                    continue;
+                }
+
+                CombatText.NewText(
+                    npc.getRect(),
+                    Color.Gold,
+                    $"+{share} EXP");
             }
-
-            // Singleplayer: award directly to the local player.
-            Player player =
-                validKiller
-                    ? Main.player[killer]
-                    : Main.LocalPlayer;
-
-            if (!player.GetModPlayer<EterniaLevelPlayer>().AddExperience(exp))
-            {
-                return;
-            }
-
-            CombatText.NewText(
-                npc.getRect(),
-                Color.Gold,
-                $"+{exp} EXP");
         }
 
         // How far along the world is, as a multiplier on a boss's rolled level.

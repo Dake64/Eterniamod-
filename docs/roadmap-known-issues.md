@@ -89,8 +89,8 @@ Estado tras el 2026-09-13:
   OTRO cliente ve el icono y el dano por tiempo; el Rastro solo sube al dueno de la herida; la
   Q en Hemorragia abre a todos y corta a los que sangraban; un gusano (Destructor) sangra; el
   Codice se registra en los dos; la EXP llega al que mata.
-- PENDIENTE (decision de diseno): la EXP en linea solo la recibe el que mata (lastInteraction).
-  En cooperativo conviene repartirla a todos los que pegaron (playerInteraction), como el Codice.
+- HECHO (2026-09-13): la EXP se reparte por CUOTA DE DANO entre los que pegaron (el servidor
+  cuenta cada golpe en HitEffect y el sangrado se lo apunta a su dueno); sin cuenta, al que mato.
 - CONOCIDO: lo visual que otros ven de ti (aura del Guardian, funda a la espalda) lee estado local
   no sincronizado; puede no verse en los demas. No afecta al juego.
 

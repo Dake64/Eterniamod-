@@ -157,7 +157,7 @@ namespace Eternia.Content.NPCs
                 return;
             }
 
-            if (!TryGetActiveWarriorOwner(npc, out _))
+            if (!TryGetActiveWarriorOwner(npc, out Player owner))
             {
                 BleedTimer = 0;
                 BleedOwner = -1;
@@ -167,6 +167,11 @@ namespace Eternia.Content.NPCs
 
             int bleedDamage =
                 System.Math.Max(1, BleedDamage);
+
+            // The wound's damage is the owner's damage: it counts toward their share of the
+            // EXP (EterniaGlobalNPC.RecordDamage; a no-op on multiplayer clients). lifeRegen is
+            // per second, so a tick is a sixtieth.
+            npc.GetGlobalNPC<Globals.EterniaGlobalNPC>().RecordDamage(owner.whoAmI, bleedDamage / 60f);
 
             if (npc.lifeRegen > 0)
             {

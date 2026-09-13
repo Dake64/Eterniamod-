@@ -51,9 +51,12 @@ if ($content -notmatch "0\.005f, EnemyRarity\.Nightmare") {
     throw "Nightmare bosses should be a genuine rarity, not a 2% coin flip."
 }
 
+# EXP is split by damage share since 2026-09-13 (ExperienceShareSourceSmokeTest pins the split);
+# the last interacting player is the fallback when nothing was tallied, and AddExperience stays
+# the one gate through which EXP enters a character.
 if ($content -notmatch "npc\.lastInteraction" -or
-    $content -notmatch "AddExperience\(exp\)") {
-    throw "EXP attribution should remain based on the last interacting player and AddExperience gate."
+    $content -notmatch "AddExperience\(share\)") {
+    throw "EXP must still fall back to the last interacting player and enter through AddExperience."
 }
 
 # --- Ordinary enemies climb with the world ---------------------------------------------
