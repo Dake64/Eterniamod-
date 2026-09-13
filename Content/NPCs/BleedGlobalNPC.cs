@@ -171,7 +171,7 @@ namespace Eternia.Content.NPCs
             // The wound's damage is the owner's damage: it counts toward their share of the
             // EXP (EterniaGlobalNPC.RecordDamage; a no-op on multiplayer clients). lifeRegen is
             // per second, so a tick is a sixtieth.
-            npc.GetGlobalNPC<Globals.EterniaGlobalNPC>().RecordDamage(owner.whoAmI, bleedDamage / 60f);
+            npc.GetGlobalNPC<Globals.EterniaGlobalNPC>().RecordDamage(npc, owner.whoAmI, bleedDamage / 60f);
 
             if (npc.lifeRegen > 0)
             {

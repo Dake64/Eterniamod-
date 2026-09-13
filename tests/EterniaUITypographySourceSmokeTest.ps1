@@ -52,7 +52,7 @@ if ($centered -notmatch "FitText\(") {
     throw "DrawCenteredText should fit labels before measuring, so buttons and progress bars cannot draw outside their bounds."
 }
 
-if ($content -notmatch "private static string FitText\(") {
+if ($content -notmatch "(private|public) static string FitText\(") {
     throw "EterniaUI should provide a shared FitText helper for centered labels."
 }
 

@@ -15,6 +15,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Medidor de dano en jefes (estilo WoW)
+
+- Pedido del dueno: "cuando hay un boss muestre un grafico de dano como en WoW para ver quien
+  hace mas dano".
+- Autoridad (Content/Systems/BossDamageMeter.cs, ModSystem): en servidor o individual, cada
+  golpe que EterniaGlobalNPC apunta contra un NPC de pelea (jefe, o pieza de uno segun
+  BossCodex.IsFightMember: segmentos de gusano, mitades de los Gemelos) se suma a los totales
+  de la PELEA actual por jugador. La pelea empieza el tick en que hay un NPC de pelea vivo (o
+  con el primer golpe, para no perderlo) y termina el tick en que no queda ninguno. Los totales
+  salen por paquete `DamageMeter` a todos los clientes cada 20 ticks (3 veces por segundo) y una
+  vez mas, marcados FINAL, al terminar. En individual se escribe el snapshot directo. Incluye el
+  sangrado (a su dueno) y descuenta el exceso, igual que el reparto de EXP: medidor y EXP
+  coinciden.
+- Panel (Content/UI/BossDamageMeterUI.cs): abajo a la derecha (nada del HUD del mod vive ahi),
+  cabecera "DAMAGE / DAMAGE DONE" + nombre del jefe + tiempo de pelea; una fila por jugador con
+  dano, ordenadas de mayor a menor (max. 8): barra en el color del Soul del jugador escalada
+  contra el lider (la del lider llena, convencion WoW), "1. nombre", dano compacto (12.3k),
+  % del total y DPS. Tu fila lleva borde blanco. Tras la muerte se queda 10 s y se desvanece.
+- ETERNIA.cs: paquete `DamageMeter` (cliente lee). BossCodex gana `IsFightMember(type)`.
+  EterniaUI.FitText pasa a public.
+- Tests: BossDamageMeterSourceSmokeTest (nuevo; roto 3 veces: caza). Suite 145/145.
+- Prueba a mano pendiente: dos clientes viendo el mismo medidor (ya en la checklist del roadmap).
+
 ## 2026-09-13 - Multijugador: la EXP se reparte por cuota de dano
 
 - Pedido del dueno: "la exp se reparte en base a quien hizo mas dano". Antes, en linea, toda la

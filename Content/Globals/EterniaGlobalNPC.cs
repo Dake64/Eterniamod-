@@ -398,7 +398,7 @@ namespace Eternia.Content.Globals
         // Allocated on the first hit, so the thousand NPC slots that never get hit cost nothing.
         private float[] damageByPlayer;
 
-        public void RecordDamage(int player, float amount)
+        public void RecordDamage(NPC npc, int player, float amount)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient ||
                 amount <= 0f ||
@@ -410,6 +410,10 @@ namespace Eternia.Content.Globals
 
             damageByPlayer ??= new float[Main.maxPlayers];
             damageByPlayer[player] += amount;
+
+            // A boss fight also feeds the damage meter (Systems.BossDamageMeter), which is what
+            // the players see; it ignores anything that is not a fight NPC.
+            Systems.BossDamageMeter.RecordFightDamage(npc, player, amount);
         }
 
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
@@ -422,7 +426,7 @@ namespace Eternia.Content.Globals
             // Life has already been reduced: only the damage that mattered counts, not overkill.
             int effective = npc.life < 0 ? hit.Damage + npc.life : hit.Damage;
 
-            RecordDamage(npc.lastInteraction, System.Math.Max(1, effective));
+            RecordDamage(npc, npc.lastInteraction, System.Math.Max(1, effective));
         }
 
         // Each active player's slice of the total, by damage share. When nothing was tallied (a

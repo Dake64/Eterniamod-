@@ -1,6 +1,7 @@
 using System.IO;
 using Eternia.Content.NPCs;
 using Eternia.Content.Players;
+using Eternia.Content.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -22,7 +23,10 @@ namespace ETERNIA
         BossLogRecord,
 
         // A Grimoire creature fell: the server credits the kill to the player who landed it.
-        GrimoireKill
+        GrimoireKill,
+
+        // The running damage totals of the current boss fight (server -> every client).
+        DamageMeter
     }
 
     public class ETERNIA : Mod
@@ -129,6 +133,14 @@ namespace ETERNIA
 
                     break;
                 }
+
+                case EterniaMessageType.DamageMeter:
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        BossDamageMeter.Read(reader);
+                    }
+
+                    break;
 
                 case EterniaMessageType.BossLogRecord:
                 {

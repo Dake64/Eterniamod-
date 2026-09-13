@@ -63,6 +63,15 @@ namespace Eternia.Content.Progression
             }
         }
 
+        // Is this NPC type a piece of any tracked fight? Worm segments and the Twins' halves
+        // are not flagged npc.boss, yet they are the fight. The damage meter and the fight
+        // timer both need the same answer.
+        public static bool IsFightMember(int npcType)
+        {
+            EnsureBuilt();
+            return MemberToIndex.ContainsKey(npcType);
+        }
+
         // Built lazily on first use. The Prototype entries need ModContent NPC types, which only
         // exist after the mod has loaded -- so this must NOT run in a static constructor.
         private static void EnsureBuilt()

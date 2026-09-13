@@ -88,7 +88,8 @@ Estado tras el 2026-09-13:
 - PENDIENTE (a mano): dos clientes contra un servidor. Checklist: un Guerrero abre herida y el
   OTRO cliente ve el icono y el dano por tiempo; el Rastro solo sube al dueno de la herida; la
   Q en Hemorragia abre a todos y corta a los que sangraban; un gusano (Destructor) sangra; el
-  Codice se registra en los dos; la EXP llega al que mata.
+  Codice se registra en los dos; la EXP se reparte por dano; el medidor de dano del jefe
+  muestra a los dos jugadores en las dos pantallas.
 - HECHO (2026-09-13): la EXP se reparte por CUOTA DE DANO entre los que pegaron (el servidor
   cuenta cada golpe en HitEffect y el sangrado se lo apunta a su dueno); sin cuenta, al que mato.
 - CONOCIDO: lo visual que otros ven de ti (aura del Guardian, funda a la espalda) lee estado local

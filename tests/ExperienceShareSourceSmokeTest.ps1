@@ -24,17 +24,17 @@ if ($hitEffect -notmatch 'Main\.netMode == NetmodeID\.MultiplayerClient') {
 if ($hitEffect -notmatch 'npc\.life < 0 \? hit\.Damage \+ npc\.life : hit\.Damage') {
     throw "The tally must exclude overkill: life is already reduced when HitEffect runs."
 }
-if ($hitEffect -notmatch 'RecordDamage\(npc\.lastInteraction') {
+if ($hitEffect -notmatch 'RecordDamage\(npc, npc\.lastInteraction') {
     throw "The strike is credited to npc.lastInteraction (the DamageNPC handler marks the sender before StrikeNPC)."
 }
 
-$record = [regex]::Match($global, "public void RecordDamage\(int player, float amount\)(.*?)\n        \}", 'Singleline').Groups[1].Value
+$record = [regex]::Match($global, "public void RecordDamage\(NPC npc, int player, float amount\)(.*?)\n        \}", 'Singleline').Groups[1].Value
 if ($record -notmatch 'Main\.netMode == NetmodeID\.MultiplayerClient' -or $record -notmatch 'damageByPlayer \?\?= new float\[Main\.maxPlayers\];') {
     throw "RecordDamage must be a no-op on multiplayer clients and allocate the tally lazily."
 }
 
 # The wound's damage-over-time is the owner's damage too.
-if ($bleed -notmatch 'RecordDamage\(owner\.whoAmI, bleedDamage / 60f\)') {
+if ($bleed -notmatch 'RecordDamage\(npc, owner\.whoAmI, bleedDamage / 60f\)') {
     throw "The bleed DoT must be credited to the wound's owner, a sixtieth per tick (lifeRegen is per second)."
 }
 

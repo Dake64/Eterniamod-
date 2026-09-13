@@ -1512,7 +1512,7 @@ namespace Eternia.Content.UI
             DrawText(spriteBatch, output, position, color, scale);
         }
 
-        private static string FitText(
+        public static string FitText(
             string text,
             int maxWidth,
             float scale)
