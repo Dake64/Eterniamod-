@@ -1,4 +1,6 @@
+using ETERNIA;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.GameContent.ItemDropRules;
 
@@ -20,7 +22,23 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            // Attribute the kill to the local player (single-player focused).
+            // OnKill runs on the server online, where there is no local player: hand the kill to
+            // the player who landed it, the same way EXP travels (2026-09-13).
+            if (Main.netMode == NetmodeID.Server)
+            {
+                int killer = npc.lastInteraction;
+
+                if (killer >= 0 && killer < Main.maxPlayers && Main.player[killer].active)
+                {
+                    ModPacket packet = Mod.GetPacket();
+                    packet.Write((byte)EterniaMessageType.GrimoireKill);
+                    packet.Write(npc.type);
+                    packet.Send(killer);
+                }
+
+                return;
+            }
+
             if (Main.LocalPlayer != null && Main.LocalPlayer.active)
             {
                 Main.LocalPlayer

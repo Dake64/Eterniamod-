@@ -74,6 +74,26 @@ Correccion recomendada:
 - Sanitizar awarded promotions al cargar.
 - Agregar smoke test de migracion source-level.
 
+## P1 - Multijugador: netcode del sangrado hecho (2026-09-13), falta la prueba con dos clientes
+
+Estado tras el 2026-09-13:
+
+- HECHO: el sangrado es autoritativo en el servidor (paquete ApplyBleed: timer, dueno y dano por
+  tick viajan; el servidor aplica, levanta la inmunidad y lo repite a los demas clientes). Antes
+  el servidor nunca veia la herida y el sangrado no hacia dano en linea.
+- HECHO: el Codice de jefes se reparte a todos los que pelearon (playerInteraction) y las
+  muertes de Grimorio se acreditan al que mato; antes el servidor se saltaba ambos.
+- HECHO: `tools\mp-server-smoke.ps1` levanta un servidor dedicado aislado con solo Eternia y
+  comprueba que el mod carga en servidor (pasa con el .tmod construido en el juego).
+- PENDIENTE (a mano): dos clientes contra un servidor. Checklist: un Guerrero abre herida y el
+  OTRO cliente ve el icono y el dano por tiempo; el Rastro solo sube al dueno de la herida; la
+  Q en Hemorragia abre a todos y corta a los que sangraban; un gusano (Destructor) sangra; el
+  Codice se registra en los dos; la EXP llega al que mata.
+- PENDIENTE (decision de diseno): la EXP en linea solo la recibe el que mata (lastInteraction).
+  En cooperativo conviene repartirla a todos los que pegaron (playerInteraction), como el Codice.
+- CONOCIDO: lo visual que otros ven de ti (aura del Guardian, funda a la espalda) lee estado local
+  no sincronizado; puede no verse en los demas. No afecta al juego.
+
 ## P1 - Prueba in-game de reload y assets
 
 Los smoke tests no sustituyen reload real de tModLoader.

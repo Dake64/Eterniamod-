@@ -112,12 +112,18 @@ if ($applyBleed -notmatch "realLife") {
     throw "ApplyBleed should also wound the realLife owner, or worm bosses never actually bleed."
 }
 
-if ($warriorBleed -notmatch "buffImmune\[bleedType\] = false") {
-    throw "ApplyBleed should clear buff immunity so nothing can shrug off a Warrior's bleed."
+# The immunity bypass moved into BleedGlobalNPC.Apply (2026-09-13), the one place a wound is
+# opened on every side -- so the SERVER lifts it too, and worm bosses bleed online as well.
+$bleedGlobal = Get-Content -Raw (Join-Path $contentRoot "NPCs\BleedGlobalNPC.cs")
+
+if ($bleedGlobal -notmatch "buffImmune\[bleedType\] = false") {
+    throw "BleedGlobalNPC.Apply should clear buff immunity so nothing can shrug off a Warrior's bleed."
+}
+if ($warriorBleed -notmatch "BleedGlobalNPC\.Apply\(target, Player\.whoAmI, duration, damagePerTick\)") {
+    throw "ApplyBleedTo should open the wound through BleedGlobalNPC.Apply."
 }
 
 # Guard against re-introducing a boss/enemy exclusion in the DoT itself.
-$bleedGlobal = Get-Content -Raw (Join-Path $contentRoot "NPCs\BleedGlobalNPC.cs")
 
 if ($bleedGlobal -match "if \(npc\.boss\)" -or
     $bleedGlobal -match "npc\.boss\s*&&\s*return") {

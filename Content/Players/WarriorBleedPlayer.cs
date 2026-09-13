@@ -1,6 +1,7 @@
 using System;
 
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
@@ -237,24 +238,37 @@ namespace Eternia.Content.Players
             }
         }
 
+        // Opens the wound locally -- timer, owner, damage, immunity bypass, debuff icon -- and,
+        // online, asks the server to open the same wound as the authority. Every hit hook that
+        // reaches here runs on the striking client only, so without the packet the server (the
+        // side that actually deals damage-over-time) would never know (2026-09-13).
         private void ApplyBleedTo(NPC target, int duration)
         {
-            int bleedType =
-                ModContent.BuffType<BleedDebuff>();
+            int damagePerTick = BleedDamagePerTick();
 
-            // Nothing is immune to a Warrior's wound.
-            if (bleedType < target.buffImmune.Length)
+            BleedGlobalNPC.Apply(target, Player.whoAmI, duration, damagePerTick);
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
             {
-                target.buffImmune[bleedType] = false;
+                BleedGlobalNPC.SendApply(Mod, target, Player.whoAmI, duration, damagePerTick);
+            }
+        }
+
+        // What one tick of THIS Warrior's wound does: the Bleed branch's affinity curve, plus
+        // Rupture's flat bump. Fixed at the moment the wound opens and carried with it, so the
+        // server can tick a remote player's wound without knowing their passive tree.
+        public int BleedDamagePerTick()
+        {
+            int damage =
+                BleedGlobalNPC.GetBleedDamage(
+                    Player.GetModPlayer<EterniaStatsPlayer>().BleedAffinity);
+
+            if (HasActivePassive("Rupture"))
+            {
+                damage += 5;
             }
 
-            target.AddBuff(bleedType, duration);
-
-            var bleedNPC =
-                target.GetGlobalNPC<BleedGlobalNPC>();
-
-            bleedNPC.BleedTimer = duration;
-            bleedNPC.BleedOwner = Player.whoAmI;
+            return damage;
         }
 
         public int GetEffectiveBleedChance(int baseChance)

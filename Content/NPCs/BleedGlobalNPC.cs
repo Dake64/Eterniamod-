@@ -1,15 +1,28 @@
+using ETERNIA;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Buffs;
 using Eternia.Content.Players;
 using Microsoft.Xna.Framework;
-using Terraria.ID;
 
 namespace Eternia.Content.NPCs
 {
-    // Single-level, fixed-damage bleed DoT. The applying Warrior is tracked so the
-    // damage can scale with their Bleed affinity, and so the DoT stops the instant
-    // they stop being an active Warrior. Kept independent of any subclass so future
-    // Warrior subclasses can reuse bleed without touching this file.
+    // Single-level, fixed-damage bleed DoT. The applying Warrior is tracked so the wound stops
+    // the instant they stop being an active Warrior, and so only THEIR Crimson Trail is fed by
+    // it. Kept independent of any subclass so future Warrior subclasses can reuse bleed without
+    // touching this file.
+    //
+    // MULTIPLAYER (2026-09-13). The wound's timer, owner and damage are instance fields on the
+    // NPC, and every hit hook that opens a wound runs on the CLIENT that struck. The server --
+    // the only side that applies damage-over-time -- never saw a timer, so online a Warrior's
+    // bleed showed its icon and did nothing. The wound is now applied through ONE entry point,
+    // Apply(), which the striking client calls locally (for instant feedback) and also sends to
+    // the server as an EterniaMessageType.ApplyBleed packet; the server applies it as the
+    // authority (buff, immunity bypass, timer, owner, damage) and relays it to every other
+    // client so their copies match. The DAMAGE PER TICK travels in the packet, computed by the
+    // striking client from its own Bleed affinity: the server does not know a remote player's
+    // passive tree, and must not need to.
     public class BleedGlobalNPC : GlobalNPC
     {
         public override bool InstancePerEntity => true;
@@ -43,11 +56,67 @@ namespace Eternia.Content.NPCs
         // whoAmI of the Warrior who applied the bleed (-1 = none / fall back).
         public int BleedOwner = -1;
 
+        // Damage per tick of THIS wound, fixed when it was opened (the applier's affinity and
+        // Rupture, see WarriorBleedPlayer.BleedDamageFor). Stored rather than recomputed so the
+        // server can tick a remote player's wound without knowing their passive tree.
+        public int BleedDamage;
+
         // Crimson Requiem's mark stacks and how long since the last one was laid. When the stacks
         // reach the threshold the blade detonates them (SwordIdentityGlobalItem); if the Swordsman
         // stops pressing, the marks fade so the requiem has to be actively "sung".
         public int RequiemMarks;
         public int RequiemMarkTimer;
+
+        // The one way a wound is opened, on every side. Sets the timer, the owner and the
+        // damage, lifts the buff immunity (nothing is immune to a Warrior's wound -- worm
+        // bosses and buff-immune NPCs alike), and applies the vanilla debuff so the icon shows:
+        //   * singleplayer: AddBuff applies directly;
+        //   * server: AddBuff applies and syncs the buff to every client on its own;
+        //   * multiplayer client: AddBuff is QUIET -- applied locally for instant feedback,
+        //     never sent, because the ApplyBleed packet is what asks the server to apply it
+        //     (a vanilla AddNPCBuff request would be refused by the server's immunity table).
+        public static void Apply(NPC target, int owner, int durationTicks, int damagePerTick)
+        {
+            if (target == null || !target.active)
+            {
+                return;
+            }
+
+            int bleedType =
+                ModContent.BuffType<BleedDebuff>();
+
+            if (bleedType < target.buffImmune.Length)
+            {
+                target.buffImmune[bleedType] = false;
+            }
+
+            target.AddBuff(
+                bleedType,
+                durationTicks,
+                quiet: Main.netMode == NetmodeID.MultiplayerClient);
+
+            var bleed =
+                target.GetGlobalNPC<BleedGlobalNPC>();
+
+            bleed.BleedTimer = durationTicks;
+            bleed.BleedOwner = owner;
+            bleed.BleedDamage = damagePerTick;
+        }
+
+        // The striking client tells the server (or the server tells the other clients) about a
+        // wound. toClient / ignoreClient follow ModPacket.Send's contract.
+        public static void SendApply(
+            Mod mod, NPC target, int owner, int durationTicks, int damagePerTick,
+            int toClient = -1, int ignoreClient = -1)
+        {
+            ModPacket packet = mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.ApplyBleed);
+            packet.Write((short)target.whoAmI);
+            packet.Write((byte)owner);
+            packet.Write(durationTicks);
+            packet.Write(damagePerTick);
+            packet.Send(toClient, ignoreClient);
+        }
 
         public override void ResetEffects(NPC npc)
         {
@@ -58,6 +127,7 @@ namespace Eternia.Content.NPCs
             else
             {
                 BleedOwner = -1;
+                BleedDamage = 0;
             }
 
             if (RequiemMarkTimer > 0)
@@ -87,27 +157,16 @@ namespace Eternia.Content.NPCs
                 return;
             }
 
-            if (!TryGetActiveWarriorOwner(npc, out Player owner))
+            if (!TryGetActiveWarriorOwner(npc, out _))
             {
                 BleedTimer = 0;
                 BleedOwner = -1;
+                BleedDamage = 0;
                 return;
             }
 
-            var stats =
-                owner.GetModPlayer<EterniaStatsPlayer>();
-
-            var soulPlayer =
-                owner.GetModPlayer<EterniaPlayer>();
-
             int bleedDamage =
-                GetBleedDamage(stats.BleedAffinity);
-
-            // Rupture deepens the wound: a flat DoT bump from the Bleed tree.
-            if (stats.HasActivePassive(soulPlayer.ActiveSoul, "Rupture"))
-            {
-                bleedDamage += 5;
-            }
+                System.Math.Max(1, BleedDamage);
 
             if (npc.lifeRegen > 0)
             {
@@ -125,7 +184,7 @@ namespace Eternia.Content.NPCs
             // BLEED DUST
             // =============================================
 
-            if (Main.rand.NextBool(3))
+            if (!Main.dedServ && Main.rand.NextBool(3))
             {
                 Dust.NewDust(
                     npc.position,
@@ -158,6 +217,16 @@ namespace Eternia.Content.NPCs
             if (owner == null || !owner.active)
             {
                 return false;
+            }
+
+            // The server only ever receives a wound from the ApplyBleed packet, which a client
+            // can only send from hit code that is itself gated on being an active Warrior. The
+            // server does not re-check the Soul: that state is driven by the player's equipment
+            // and a wound is finite, so trusting the gate that opened it is enough -- and a
+            // false negative here is exactly the "bleed does nothing online" bug this fixes.
+            if (Main.netMode == NetmodeID.Server)
+            {
+                return true;
             }
 
             return owner.GetModPlayer<WarriorBleedPlayer>().IsActiveWarrior();

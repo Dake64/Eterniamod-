@@ -1,3 +1,4 @@
+using ETERNIA;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -11,9 +12,11 @@ namespace Eternia.Content.Globals
     // frame it spawned; when the fight ends (the last living piece falls) we log the duration, the
     // kill, and the rarity the boss rolled.
     //
-    // Scope: singleplayer / the local player. In multiplayer this is a known gap -- the boss log is
-    // per-character and there is no netcode to award it to every participant yet. It never runs on
-    // a dedicated server (no local player, no UI).
+    // In singleplayer the local player is credited directly. Online, OnKill runs on the SERVER,
+    // which has no codex of its own: it sends a BossLogRecord packet to every player who fought
+    // (vanilla's playerInteraction flags, the same ones that decide loot), and each client
+    // writes its own codex. Until 2026-09-13 this returned early on a dedicated server, so no one
+    // was ever credited in multiplayer.
     public class BossLogGlobalNPC : GlobalNPC
     {
         public override bool InstancePerEntity => true;
@@ -32,7 +35,8 @@ namespace Eternia.Content.Globals
 
         public override void OnKill(NPC npc)
         {
-            if (Main.dedServ)
+            // OnKill is server-side online; a multiplayer client never gets here.
+            if (Main.netMode == NetmodeID.MultiplayerClient)
             {
                 return;
             }
@@ -50,9 +54,51 @@ namespace Eternia.Content.Globals
             byte rarity =
                 (byte)npc.GetGlobalNPC<EterniaGlobalNPC>().rarity;
 
+            if (Main.netMode == NetmodeID.Server)
+            {
+                SendRecordToParticipants(npc, entry.Id, rarity, durationTicks);
+                return;
+            }
+
             Main.LocalPlayer
                 .GetModPlayer<BossLogPlayer>()
                 .Record(entry.Id, rarity, durationTicks);
+        }
+
+        // Everyone who damaged the boss gets the entry; if the flags somehow say no one did
+        // (a fight ended by the world, say), the last player to touch it still gets credit.
+        private void SendRecordToParticipants(NPC npc, int bossId, byte rarity, int durationTicks)
+        {
+            bool anyone = false;
+
+            for (int i = 0; i < Main.maxPlayers; i++)
+            {
+                if (!Main.player[i].active || !npc.playerInteraction[i])
+                {
+                    continue;
+                }
+
+                SendRecord(i, bossId, rarity, durationTicks);
+                anyone = true;
+            }
+
+            if (!anyone &&
+                npc.lastInteraction >= 0 &&
+                npc.lastInteraction < Main.maxPlayers &&
+                Main.player[npc.lastInteraction].active)
+            {
+                SendRecord(npc.lastInteraction, bossId, rarity, durationTicks);
+            }
+        }
+
+        private void SendRecord(int toClient, int bossId, byte rarity, int durationTicks)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.BossLogRecord);
+            packet.Write(bossId);
+            packet.Write(rarity);
+            packet.Write(durationTicks);
+            packet.Send(toClient);
         }
 
         // Is this NPC type part of any tracked fight? Lets worm/segment pieces (which are not

@@ -75,8 +75,13 @@ if ($global -notmatch "TryResolveCompletion") {
     throw "BossLogGlobalNPC should only log a completed fight."
 }
 
-if ($global -notmatch "Main\.dedServ") {
-    throw "BossLogGlobalNPC must never try to record on a dedicated server (no local player)."
+# A dedicated server has no local player and no codex: OnKill runs there online, so the entry
+# travels to every player who fought (2026-09-13; it used to bail out and credit nobody).
+if ($global -match "if \(Main\.dedServ\)\s*\{\s*return;") {
+    throw "BossLogGlobalNPC must not bail on a dedicated server; it has to send the record to the players instead."
+}
+if ($global -notmatch "NetmodeID\.Server" -or $global -notmatch "EterniaMessageType\.BossLogRecord" -or $global -notmatch "npc\.playerInteraction\[i\]") {
+    throw "On a server BossLogGlobalNPC should send a BossLogRecord to every player who fought the boss."
 }
 
 # --- The UI: a scrollable panel, reached from the hub ------------------------

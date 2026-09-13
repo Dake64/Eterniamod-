@@ -21,6 +21,34 @@ M-DD - Decision
 ```
 
 
+## 2026-09-13 - Modelo de autoridad en red: el estado de un NPC lo escribe el servidor
+
+- Estado: Aceptada (pedido del dueno: multijugador ya).
+- Contexto: los hooks de golpe de tModLoader (OnHitNPCWithItem/Proj, ModifyHit*) corren en el
+  CLIENTE que golpea; el dano por tiempo, las muertes (OnKill) y el loot corren en el SERVIDOR.
+  Cualquier dato que un hook de cliente escriba en un GlobalNPC (timer del sangrado, dueno,
+  marcas del Requiem) NO existe en el servidor. En individual todo es el mismo proceso y no se
+  nota; en linea el sangrado no hacia dano y el Codice no se registraba.
+- Decision:
+  - Lo que el servidor necesita para aplicar dano o repartir credito viaja en un ModPacket
+    explicito, el servidor lo valida (remitente como dueno, rangos acotados) y lo repite a los
+    demas clientes. El cliente aplica en local para respuesta inmediata (AddBuff quiet).
+  - Un paquete lleva VALORES ya calculados (dano por tick), no referencias al estado del jugador:
+    el servidor no conoce el arbol de pasivas de un jugador remoto y no debe necesitarlo.
+  - Un OnKill que acredita algo a un jugador lo hace por paquete al que corresponde
+    (playerInteraction para "todos los que pelearon", lastInteraction para "el que mato"); nunca
+    lee Main.LocalPlayer, que en un servidor dedicado no es nadie.
+  - El estado que solo importa al propio jugador (Rastro, nivel, pasivas, mejoras permanentes) se
+    queda en su cliente sin sincronizar; lo que otros VEN de ti (aura, funda) es cosmetico y queda
+    fuera hasta que alguien lo pida.
+- Consecuencias:
+  - Nueva mecanica que escriba en un GlobalNPC desde un hook de golpe = nuevo paquete o no
+    funciona en linea. MultiplayerBleedSourceSmokeTest es el molde.
+  - tools\mp-server-smoke.ps1 es la prueba minima de "carga en servidor"; la de dos clientes sigue
+    siendo a mano.
+- Archivos: ETERNIA.cs (ApplyBleed, BossLogRecord, GrimoireKill), Content/NPCs/BleedGlobalNPC.cs,
+  Content/Players/WarriorBleedPlayer.cs, Content/Globals/{BossLog,NecromancerKill}GlobalNPC.cs.
+
 ## 2026-09-13 - El nivel de un mob normal parte de donde va el mundo
 
 - Estado: Aceptada (pedido del dueno: "cuando se pase a hardmode todos los mobs enemigos

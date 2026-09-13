@@ -1,4 +1,5 @@
 using System.IO;
+using Eternia.Content.NPCs;
 using Eternia.Content.Players;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -11,7 +12,17 @@ namespace ETERNIA
     public enum EterniaMessageType : byte
     {
         AddExperience,
-        TameDespawn
+        TameDespawn,
+
+        // A Warrior opened a wound (client -> server), or the server relays one it accepted
+        // (server -> every other client). See BleedGlobalNPC for why the wound has to travel.
+        ApplyBleed,
+
+        // A boss fell: the server hands the Boss Codex entry to every player who fought it.
+        BossLogRecord,
+
+        // A Grimoire creature fell: the server credits the kill to the player who landed it.
+        GrimoireKill
     }
 
     public class ETERNIA : Mod
@@ -63,6 +74,77 @@ namespace ETERNIA
                     }
 
                     break;
+
+                case EterniaMessageType.ApplyBleed:
+                {
+                    int target = reader.ReadInt16();
+                    int owner = reader.ReadByte();
+                    int duration = reader.ReadInt32();
+                    int damagePerTick = reader.ReadInt32();
+
+                    if (target < 0 || target >= Main.maxNPCs || !Main.npc[target].active)
+                    {
+                        break;
+                    }
+
+                    // The server never trusts the owner a client claims: the sender IS the
+                    // owner (whoAmI is the sending client's player index on the server).
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        owner = whoAmI;
+                    }
+
+                    if (owner < 0 || owner >= Main.maxPlayers || !Main.player[owner].active)
+                    {
+                        break;
+                    }
+
+                    duration = System.Math.Clamp(duration, 1, 60 * 60);
+                    damagePerTick = System.Math.Clamp(damagePerTick, 1, 500);
+
+                    BleedGlobalNPC.Apply(Main.npc[target], owner, duration, damagePerTick);
+
+                    // Relay to everyone else so their copies of the wound (owner, timer) match
+                    // -- "only YOUR wounds pay you" is decided on each client from these.
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        BleedGlobalNPC.SendApply(
+                            this, Main.npc[target], owner, duration, damagePerTick,
+                            ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.GrimoireKill:
+                {
+                    int npcType = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        Main.LocalPlayer
+                            .GetModPlayer<NecromancerCollectionPlayer>()
+                            .AddKill(npcType);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.BossLogRecord:
+                {
+                    int bossId = reader.ReadInt32();
+                    byte rarity = reader.ReadByte();
+                    int durationTicks = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        Main.LocalPlayer
+                            .GetModPlayer<BossLogPlayer>()
+                            .Record(bossId, rarity, durationTicks);
+                    }
+
+                    break;
+                }
             }
         }
     }

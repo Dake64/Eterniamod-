@@ -15,6 +15,46 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Multijugador: el sangrado es autoritativo en el servidor; Codice y Grimorio viajan
+
+- Pedido del dueno ("asi como esta se puede jugar ya multijugador?" -> "hazlo ahora"). Auditoria:
+  rareza/nivel, EXP, IA del Prototype, cargas y efectos al golpear ya estaban guardados para red;
+  el estado del jugador (Rastro, nivel, pasivas, armaduras, mejoras permanentes) vive en su cliente
+  y no necesita sincronia. Lo roto: el sangrado, el Codice de jefes y las muertes de Grimorio.
+- Sangrado (BleedGlobalNPC + WarriorBleedPlayer + ETERNIA.cs):
+  - Antes: timer y dueno de la herida eran campos del NPC escritos SOLO en el cliente que golpeo
+    (los hooks OnHitNPC* corren en el cliente). El servidor, unico que aplica el dano por tiempo,
+    nunca veia el timer: en linea el sangrado mostraba el icono y no hacia dano; sin herida no hay
+    ingreso de Rastro, ni bonos contra sangrando, ni Hemorragia. Ademas `buffImmune = false` solo
+    se aplicaba en el cliente y el AddBuff de vanilla lo rechazaria el servidor para gusanos/jefes.
+  - Ahora: UNA entrada, `BleedGlobalNPC.Apply(npc, dueno, ticks, danoPorTick)`: levanta la
+    inmunidad, AddBuff (quiet en cliente de multijugador; normal en servidor e individual, y el
+    servidor lo sincroniza solo) y fija timer/dueno/dano. El cliente que golpea la llama en local
+    (respuesta inmediata) y en linea manda el paquete `ApplyBleed`; el servidor toma como dueno
+    al REMITENTE (nunca lo que diga el paquete), acota duracion y dano, aplica y lo repite a los
+    demas clientes (ignoreClient: remitente) para que "solo TUS heridas te pagan" coincida.
+  - El dano por tick viaja con la herida (`BleedDamagePerTick`: curva de afinidad + Rupture,
+    calculado en el cliente que golpea) y se guarda en `BleedDamage`: el servidor no conoce el
+    arbol de pasivas de un jugador remoto y no debe necesitarlo. En el servidor el dueno solo tiene
+    que estar activo (no se re-comprueba el Soul: la puerta que abrio la herida ya lo hizo y un
+    falso negativo ahi seria el mismo bug).
+- Codice de jefes (BossLogGlobalNPC): OnKill corre en el servidor en linea; antes salia por
+  `Main.dedServ` y nadie quedaba acreditado. Ahora manda `BossLogRecord` a cada jugador con
+  `npc.playerInteraction[i]` (los mismos flags del boton), o al ultimo que lo toco si no hay
+  ninguno; el cliente escribe su propio Codice.
+- Grimorio (NecromancerKillGlobalNPC): en servidor manda `GrimoireKill` al que mato
+  (lastInteraction); antes leia Main.LocalPlayer, que en servidor no existe.
+- Herramienta: `tools\mp-server-smoke.ps1` levanta un servidor dedicado con SOLO Eternia en un
+  directorio de guardado aislado (no toca enabled.json ni mundos), mundo pequeno autocreado, y
+  comprueba "Finalizing Content: Eternia" + "Mod Load Completed" + "Server started" sin errores
+  (descarta el IOException de Console.Clear con stdout redirigido). Pasa con el .tmod construido
+  en el juego el 12-09; hay que reconstruir en el juego para que pruebe el netcode nuevo.
+- Tests: MultiplayerBleedSourceSmokeTest (nuevo; roto 5 veces: caza). BleedPassiveTree, BossLog
+  y SwordsmanBleed actualizados a la nueva arquitectura (Rupture en BleedDamagePerTick, inmunidad
+  en Apply, Codice por paquete). Suite 143/143.
+- Pendiente a mano: dos clientes contra el servidor (checklist en roadmap). Decision abierta:
+  repartir la EXP a todos los que pegaron, no solo al que mata.
+
 ## 2026-09-13 - Prototype-01 suelta el Prototype Learning Module (+5 % EXP, una vez por personaje)
 
 - Pedido del dueno: "que el Prototype-01 soltara un item consumible que te haga ganar un 5 % mas

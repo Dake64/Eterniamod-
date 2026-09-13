@@ -19,9 +19,15 @@ foreach ($node in $newNodes) {
     }
 }
 
-# Rupture boosts the DoT (in BleedGlobalNPC); the rest are wired in WarriorBleedPlayer.
-if ($bleedNPC -notmatch '"Rupture"') {
-    throw "Rupture should increase the bleed DoT in BleedGlobalNPC."
+# Rupture boosts the DoT. Since the wound went server-authoritative (2026-09-13) its damage is
+# fixed when it is OPENED -- WarriorBleedPlayer.BleedDamagePerTick, on the striking client --
+# and carried on the NPC (BleedGlobalNPC.BleedDamage), so the server never needs the tree.
+$perTick = [regex]::Match($warriorBleed, "public int BleedDamagePerTick\(\)(.*?)\n        \}", 'Singleline').Groups[1].Value
+if ($perTick -notmatch 'HasActivePassive\("Rupture"\)') {
+    throw "Rupture should increase the wound's damage per tick in WarriorBleedPlayer.BleedDamagePerTick."
+}
+if ($bleedNPC -notmatch 'public int BleedDamage;' -or $bleedNPC -notmatch 'System\.Math\.Max\(1, BleedDamage\)') {
+    throw "BleedGlobalNPC should carry and tick the stored BleedDamage."
 }
 
 foreach ($node in @("Hemoplague", "Exsanguinate", "Bloodthirst")) {
