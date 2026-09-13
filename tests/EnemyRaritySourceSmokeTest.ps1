@@ -56,4 +56,39 @@ if ($content -notmatch "npc\.lastInteraction" -or
     throw "EXP attribution should remain based on the last interacting player and AddExperience gate."
 }
 
+# --- Ordinary enemies climb with the world ---------------------------------------------
+# Owner, 2026-09-13: "cuando se pase a hardmode todos los mobs enemigos tambien suban de nivel y
+# ya no salgan de niveles bajos". Rarity alone set a mob's level, so a hardmode zombie was
+# still Lv.1-4. A world-progression floor is now ADDED to the rarity roll for non-boss spawns.
+
+$floor = [regex]::Match($content, "private static int WorldLevelOffset\(\)\s*\{(.*?)\n        \}", 'Singleline').Groups[1].Value
+if ([string]::IsNullOrEmpty($floor)) { throw "EterniaGlobalNPC needs WorldLevelOffset(): the world's progression as a level floor for ordinary enemies." }
+
+# The ladder, top down: Moon Lord 60, Golem 50, Plantera 40, all three mechs 30, hardmode 20,
+# pre-hardmode 0 (that balance was tuned by hand and stays).
+$ladder = [regex]::Matches($floor, "return (\d+);") | ForEach-Object { [int]$_.Groups[1].Value }
+if (($ladder -join ",") -ne "60,50,40,30") {
+    throw "WorldLevelOffset's ladder should be 60 / 50 / 40 / 30 (Moon Lord, Golem, Plantera, three mechs); found $($ladder -join ' / ')."
+}
+if ($floor -notmatch "return Main\.hardMode \? 20 : 0;") {
+    throw "Entering hardmode must lift ordinary enemies by 20 levels; pre-hardmode stays at 0."
+}
+foreach ($gate in @("NPC.downedMoonlord", "NPC.downedGolemBoss", "NPC.downedPlantBoss", "NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3")) {
+    if ($floor -notmatch [regex]::Escape($gate)) { throw "WorldLevelOffset should gate a rung on '$gate'." }
+}
+
+# Applied to NON-boss spawns only (bosses keep BossLevelProgressionScale), and BEFORE the
+# level feeds life/damage/defense -- otherwise the floor would be a badge with no teeth.
+$apply = [regex]::Match($content, "if \(npc\.boss\)\s*\{[^}]*BossLevelProgressionScale\(\)[^}]*\}\s*else\s*\{[^}]*enemyLevel \+= WorldLevelOffset\(\);[^}]*\}", 'Singleline')
+if (-not $apply.Success) {
+    throw "The world floor must be added to enemyLevel in the non-boss branch, right where the boss branch scales its own level."
+}
+$applyBody = [regex]::Match($content, "private void ApplyRarityProfile\(.*?\n        \}", 'Singleline').Value
+if ([string]::IsNullOrEmpty($applyBody)) { throw "Could not find ApplyRarityProfile." }
+$floorAt = $applyBody.IndexOf("enemyLevel += WorldLevelOffset();")
+$lifeAt = $applyBody.IndexOf("npc.lifeMax =")
+if ($floorAt -lt 0 -or $lifeAt -lt 0 -or $floorAt -gt $lifeAt) {
+    throw "The world floor must be added before enemyLevel feeds lifeMax / damage / defense."
+}
+
 Write-Host "Enemy rarity source smoke test passed."

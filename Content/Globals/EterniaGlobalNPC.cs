@@ -464,6 +464,39 @@ namespace Eternia.Content.Globals
             return Main.hardMode ? 0.6f : 0.2f;
         }
 
+        // The world's progression as a LEVEL FLOOR for ordinary enemies. Rarity alone used to
+        // set a mob's level, so a hardmode zombie was still Lv.1-4 and the level tag meant
+        // nothing past the Wall of Flesh. Owner, 2026-09-13: "cuando se pase a hardmode todos los
+        // mobs enemigos tambien suban de nivel y ya no salgan de niveles bajos". Added ON TOP of
+        // the rarity roll, so the rarity spread survives (a hardmode Common is Lv.21-24, a
+        // hardmode Nightmare Lv.60-80) and each later milestone lifts the floor again. Bosses
+        // keep their own curve (BossLevelProgressionScale); this only touches non-boss spawns.
+        // Pre-hardmode stays at 0: that balance was tuned by hand and nobody asked to move it.
+        private static int WorldLevelOffset()
+        {
+            if (NPC.downedMoonlord)
+            {
+                return 60;
+            }
+
+            if (NPC.downedGolemBoss)
+            {
+                return 50;
+            }
+
+            if (NPC.downedPlantBoss)
+            {
+                return 40;
+            }
+
+            if (NPC.downedMechBoss1 && NPC.downedMechBoss2 && NPC.downedMechBoss3)
+            {
+                return 30;
+            }
+
+            return Main.hardMode ? 20 : 0;
+        }
+
         private static bool ShouldIgnore(NPC npc)
         {
             return npc.CountsAsACritter ||
@@ -518,6 +551,11 @@ namespace Eternia.Content.Globals
             {
                 enemyLevel =
                     System.Math.Max(1, (int)(enemyLevel * BossLevelProgressionScale()));
+            }
+            else
+            {
+                // An ordinary mob starts where the world is, then the rarity roll spreads it.
+                enemyLevel += WorldLevelOffset();
             }
 
             npc.lifeMax =

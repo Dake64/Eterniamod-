@@ -15,6 +15,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Los mobs normales suben de nivel con el mundo (suelo por progresion)
+
+- Pedido del dueno: "cuando se pase a hardmode todos los mobs enemigos tambien suban de nivel y
+  ya no salgan de niveles bajos". Hasta ahora el nivel de un mob normal salia SOLO de su rareza
+  (Common 1-4 ... Nightmare 40-60): un zombi de hardmode seguia siendo Lv.1-4 y la etiqueta
+  no decia nada del mundo.
+- Cambio (EterniaGlobalNPC): `WorldLevelOffset()` se SUMA a la tirada de rareza de los
+  enemigos no-jefe: pre-HM +0 (ese balance se ajusto a mano y nadie pidio moverlo), hardmode
+  +20, los tres mecanicos +30, Plantera +40, Golem +50, Moon Lord +60. Un Common de hardmode
+  queda Lv.21-24; un Nightmare post-Moon Lord, Lv.100-120. Los jefes no cambian (siguen con
+  BossLevelProgressionScale x0,2 / x0,6 / x1).
+- Que hace el nivel: +5 vida, +0,5 dano y +0,33 defensa por nivel, y la EXP sube con el
+  (vida/10 + nivel x 2). En hardmode temprano son +100 vida, +10 dano y +6 defensa sobre un
+  mob de 150-400 de vida; post-Moon Lord +300 / +30 / +20.
+- Multijugador: la tirada la hace el servidor y el nivel ya viajaba en SendExtraAI; nada nuevo
+  que sincronizar.
+- Tests: EnemyRaritySourceSmokeTest fija la escalera 60/50/40/30 y `hardMode ? 20 : 0`, las
+  puertas (downedMoonlord, downedGolemBoss, downedPlantBoss, los tres mechs), que se aplique
+  solo en la rama no-jefe y ANTES de alimentar vida/dano/defensa. Roto 3 veces: caza.
+  Suite 141/141.
+
 ## 2026-09-12 - Playtest: radios de Hemorragia 28 -> 32 y Aniquilacion 40 -> 50 bloques
 
 - Pedido del dueno: "hemorragia subela a 32 y aniquilacion a 50 bloques". Finisher se queda en 20.

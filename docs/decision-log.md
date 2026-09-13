@@ -21,6 +21,28 @@ M-DD - Decision
 ```
 
 
+## 2026-09-13 - El nivel de un mob normal parte de donde va el mundo
+
+- Estado: Aceptada (pedido del dueno: "cuando se pase a hardmode todos los mobs enemigos
+  tambien suban de nivel y ya no salgan de niveles bajos").
+- Contexto: el nivel de un enemigo normal salia solo de su rareza (Common 1-4 ... Nightmare
+  40-60). Servia pre-HM, pero en hardmode un zombi Common seguia en Lv.1-4: la etiqueta de nivel
+  dejaba de significar nada y la progresion del mundo no se leia en los mobs.
+- Decision: el nivel de un mob no-jefe = tirada de rareza + suelo por progresion del mundo
+  (0 / 20 / 30 / 40 / 50 / 60 en pre-HM / hardmode / tres mecanicos / Plantera / Golem / Moon
+  Lord). El suelo se SUMA para que la dispersion por rareza siga existiendo (un Nightmare sigue
+  muy por encima de un Common de su misma epoca). Pre-HM se queda en 0 a proposito. Los jefes
+  no usan el suelo: tienen su propia curva (BossLevelProgressionScale), decidida el 2026-09-12
+  para que un King Slime Legendario no fuera inmune al equipo temprano.
+- Consecuencias:
+  - Mas EXP en hardmode sin tocar la formula (la EXP ya lee el nivel).
+  - Si alguna franja se siente demasiado dura, la palanca es un escalon concreto de
+    WorldLevelOffset, no los perfiles de rareza.
+  - Las muestras del bestiario (SetDefaults sobre ContentSamples) se crean al cargar, con el
+    mundo aun sin abrir: no reciben suelo. No importa: no estan en el mundo.
+- Archivos: Content/Globals/EterniaGlobalNPC.cs (WorldLevelOffset, ApplyRarityProfile),
+  tests/EnemyRaritySourceSmokeTest.ps1.
+
 ## 2026-09-12 - Una subclase tiene una ESCALERA de armadura en hardmode, no un set
 
 - Estado: Aceptada (pedido del dueno: "en hardmode se ocupa la misma armadura, la
