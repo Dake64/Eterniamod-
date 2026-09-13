@@ -34,8 +34,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // Weapon secondary effect: Venom + Cursed Inferno (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.Venom, 300);         // 5s
-            target.AddBuff(BuffID.CursedInferno, 240); // 4s
+            FistEffects.Inflict(target, BuffID.Venom, 300);         // 5s
+            FistEffects.Inflict(target, BuffID.CursedInferno, 240); // 4s
         }
 
         public override void AddRecipes()

@@ -33,7 +33,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // Weapon secondary effect: Frostburn (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.Frostburn, 240); // 4s
+            FistEffects.Inflict(target, BuffID.Frostburn, 240); // 4s
         }
 
         public override void AddRecipes()

@@ -15,6 +15,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-13 - Playtest: los Thornfist Gauntlets no envenenaban
+
+- Reporte del dueno: "no veo que envenene el Thornfist Gauntlets".
+- Causa: el punetazo si llamaba a `target.AddBuff(Poisoned)`, pero vanilla marca inmunes al veneno
+  a las criaturas de la jungla (avispones, devorahombres, la Abeja Reina): los punos de la jungla
+  no envenenaban justo donde se fabrican. Lo mismo le pasaria a cualquier puno con efecto contra
+  un enemigo inmune a su debuff.
+- Cambio: FistEffects.Inflict (Content/Items/Weapons/Fighter/FistEffects.cs) levanta la inmunidad
+  antes de aplicar -- la misma regla del sangrado: nada se sacude un puno de Guerrero -- y en linea
+  aplica en silencio y manda el paquete `InflictDebuff` para que el servidor (cuya tabla de
+  inmunidad es la que cuenta) haga lo mismo y sincronice. Los 8 punos con efecto pasan por ahi
+  (Thornfist, Molten, Mythril, Hallowed, Nightfall, Plaguebringer, Luminite, Eternal Fury).
+- Tests: FistEffectsSourceSmokeTest (nuevo; roto 2 veces: caza): ningun puno usa AddBuff a mano,
+  inmunidad levantada ANTES de aplicar, quiet + paquete en cliente, el servidor levanta y acota, el
+  manejador enruta. Suite 149/149.
+
 ## 2026-09-13 - El pase del Peleador (Fighter, Combo): Remate, escalera, familia, arbol, guia
 
 - Pedido del dueno: "sigamos con la siguiente subclase de guerrero que es el de combo". Mismo

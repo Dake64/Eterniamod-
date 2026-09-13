@@ -26,7 +26,11 @@ namespace ETERNIA
         GrimoireKill,
 
         // The running damage totals of the current boss fight (server -> every client).
-        DamageMeter
+        DamageMeter,
+
+        // A Warrior's fist put a debuff on an NPC (client -> server): the server lifts the
+        // immunity and applies it, as the bleed does. See FistEffects.
+        InflictDebuff
     }
 
     public class ETERNIA : Mod
@@ -141,6 +145,20 @@ namespace ETERNIA
                     }
 
                     break;
+
+                case EterniaMessageType.InflictDebuff:
+                {
+                    int target = reader.ReadInt16();
+                    int buff = reader.ReadInt16();
+                    int ticks = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        Eternia.Content.Items.Weapons.Fighter.FistEffects.Receive(target, buff, ticks);
+                    }
+
+                    break;
+                }
 
                 case EterniaMessageType.BossLogRecord:
                 {

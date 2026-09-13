@@ -36,8 +36,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.ShadowFlame, 240); // 4s
-            target.AddBuff(BuffID.Ichor, 300);       // 5s
+            FistEffects.Inflict(target, BuffID.ShadowFlame, 240); // 4s
+            FistEffects.Inflict(target, BuffID.Ichor, 300);       // 5s
 
             if (owner.statLife < owner.statLifeMax2 && Main.rand.NextBool(2))
             {

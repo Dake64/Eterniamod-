@@ -34,7 +34,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // Weapon secondary effect: On Fire! (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.OnFire, 240); // 4s
+            FistEffects.Inflict(target, BuffID.OnFire, 240); // 4s
         }
 
         public override void AddRecipes()

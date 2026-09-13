@@ -89,7 +89,7 @@ function Test-FistLine($line) {
             if ($c -notmatch "void OnPunchHit\(") {
                 throw "$($entry.Name) should apply its effect through OnPunchHit."
             }
-            if ($c -notmatch "AddBuff" -and $c -notmatch "statLife") {
+            if ($c -notmatch "FistEffects.Inflict" -and $c -notmatch "statLife") {
                 throw "$($entry.Name).OnPunchHit should apply a buff or lifesteal."
             }
         }

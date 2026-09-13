@@ -33,7 +33,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // Weapon secondary effect: Poisoned (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.Poisoned, 300); // 5s
+            FistEffects.Inflict(target, BuffID.Poisoned, 300); // 5s
         }
 
         public override void AddRecipes()
