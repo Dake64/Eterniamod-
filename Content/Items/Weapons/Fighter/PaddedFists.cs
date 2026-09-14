@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
     // it throws the short-range punch and builds the Combo counter, teaching the
     // Peleador's stay-point-blank playstyle before the subclass exists in hardmode.
     // NOTE: placeholder texture reused until real art exists.
-    public class PaddedFists : ModItem
+    public class PaddedFists : ModItem, IFistWeapon
     {
         public override void SetDefaults()
         {

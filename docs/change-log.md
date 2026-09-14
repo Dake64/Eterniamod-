@@ -15,6 +15,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-14 - Cada puno lanza SU punetazo (13 sprites, rastro del efecto)
+
+- Pregunta del dueno: "el sprite del misil es el mismo vdd?". Si: los 13 punos lanzaban el mismo
+  FighterPunchProjectile con la misma mano bronceada, mientras cada espada del Espadachin tiene su
+  tajo propio.
+- Arte: tools/gen_punches.ps1 (nuevo, 2x2) dibuja un `<Puno>_Punch.png` junto al icono de cada
+  arma: sigue siendo un puno (la forma es lo que lo hace leer como punetazo), pero pintado en SU
+  material (las mismas semillas del icono, para que mano y punetazo casen), con los nudillos del
+  color de su efecto (veneno verde, fuego naranja, sangre, escarcha, llama maldita, icor, veneno
+  de plaga, llama sombria) y los tiers altos un pixel mas grandes (26 -> 34 px). 13 sprites, los
+  13 distintos.
+- Codigo: IFistWeapon gana `PunchTexture` (por defecto la textura del item + "_Punch") y
+  `PunchDust` (por defecto humo). FighterPunchProjectile lee ambos del puno en mano UNA vez
+  (LookAtFist: en OnSpawn y, para los clientes remotos que nunca ven OnSpawn, en el primer AI),
+  dibuja el sprite del puno en PreDraw girando como antes (si el puno no tiene sprite, cae al
+  compartido) y deja el rastro con el polvo del puno. Los 9 punos con efecto declaran su polvo
+  (Thornfist Poisoned, Molten Torch, Bloodfeast Blood, Mythril IceTorch, Hallowed CursedTorch,
+  Nightfall/Luminite Ichor, Plaguebringer Venom, Eternal Fury Shadowflame); los 4 sin efecto
+  (Padded, Iron, Prospectors, Training) ahora implementan IFistWeapon (antes no, y sin la interfaz
+  el punetazo no encontraba su sprite) y dejan humo. Ningun numero cambia.
+- Tests: FistPunchIdentitySourceSmokeTest (nuevo; roto 5 veces: caza): cada puno es IFistWeapon
+  con su PNG (cuadrado, 24..36 px, >= 40 pixeles de arte), 13 sprites distintos entre si, la tabla
+  puno -> polvo, el proyectil lee PunchDust/PunchTexture, mira en OnSpawn y AI, PreDraw con
+  fallback, rastro sin DustID.Smoke a mano, y el generador conoce los 13. PixelScale ya cubre la
+  pureza 2x2 de los PNG nuevos. Suite completa verde.
+- Pendiente: el dueno debe hacer Build + Reload para ver los punetazos nuevos.
+
 ## 2026-09-13 - Playtest: los Thornfist Gauntlets no envenenaban
 
 - Reporte del dueno: "no veo que envenene el Thornfist Gauntlets".

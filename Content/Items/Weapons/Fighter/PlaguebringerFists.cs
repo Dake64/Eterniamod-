@@ -31,6 +31,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (venom) instead of bare smoke.
+        public int PunchDust => DustID.Venom;
+
         // Weapon secondary effect: Venom + Cursed Inferno (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {

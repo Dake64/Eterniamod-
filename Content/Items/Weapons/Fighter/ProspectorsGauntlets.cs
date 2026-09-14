@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
     // underground chests (FighterChestLoot) with an Undead Miner trickle
     // (FighterDropsGlobalNPC) so it means exploring the caverns.
     // NOTE: placeholder texture reused until real art exists.
-    public class ProspectorsGauntlets : ModItem
+    public class ProspectorsGauntlets : ModItem, IFistWeapon
     {
         public override void SetDefaults()
         {

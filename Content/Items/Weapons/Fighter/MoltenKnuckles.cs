@@ -31,6 +31,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (fire) instead of bare smoke.
+        public int PunchDust => DustID.Torch;
+
         // Weapon secondary effect: On Fire! (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {

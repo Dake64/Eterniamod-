@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
 {
     // Iron-tier fist weapon: a bit more punch, same fast rhythm. Builds the Combo
     // counter like all fists. NOTE: placeholder texture reused until real art exists.
-    public class IronKnuckles : ModItem
+    public class IronKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
         {

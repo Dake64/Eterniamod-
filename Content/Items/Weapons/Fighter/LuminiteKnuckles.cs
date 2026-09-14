@@ -30,6 +30,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (ichor) instead of bare smoke.
+        public int PunchDust => DustID.Ichor;
+
         // Weapon secondary effect: Ichor + light lifesteal (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {

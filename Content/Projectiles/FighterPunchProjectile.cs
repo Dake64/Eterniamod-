@@ -1,4 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,6 +16,12 @@ namespace Eternia.Content.Projectiles
         // =================================================
 
         private Vector2 startPosition;
+
+        // The fist that threw this punch, read once at spawn: its own sprite (or none) and the
+        // dust it trails. Held in the projectile so a weapon swap mid-flight cannot repaint it.
+        private Asset<Texture2D> fistTexture;
+        private int fistDust = DustID.Smoke;
+        private bool lookedAtFist;
 
         // =================================================
         // SET DEFAULTS
@@ -47,6 +55,59 @@ namespace Eternia.Content.Projectiles
         {
             startPosition =
                 Projectile.Center;
+
+            LookAtFist();
+        }
+
+        // OnSpawn only runs where the punch was thrown; a remote client builds the projectile
+        // from a sync and never gets it, so AI looks once too (the owner's held item is synced).
+        private void LookAtFist()
+        {
+            if (lookedAtFist)
+            {
+                return;
+            }
+
+            lookedAtFist = true;
+
+            Player owner = Main.player[Projectile.owner];
+
+            if (owner.HeldItem?.ModItem is IFistWeapon fist)
+            {
+                fistDust = fist.PunchDust;
+
+                string path = fist.PunchTexture;
+
+                if (!string.IsNullOrEmpty(path) && ModContent.HasAsset(path))
+                {
+                    fistTexture = ModContent.Request<Texture2D>(path);
+                }
+            }
+        }
+
+        // Draw the fist that threw the punch, spinning like the shared one did; a fist without
+        // its own sprite (a future weapon, a modded one) keeps the default draw.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            if (fistTexture == null || Main.dedServ)
+            {
+                return true;
+            }
+
+            Texture2D texture = fistTexture.Value;
+
+            Main.EntitySpriteDraw(
+                texture,
+                Projectile.Center - Main.screenPosition,
+                null,
+                lightColor,
+                Projectile.rotation,
+                texture.Size() * 0.5f,
+                Projectile.scale,
+                SpriteEffects.None,
+                0);
+
+            return false;
         }
 
         // =================================================
@@ -55,6 +116,8 @@ namespace Eternia.Content.Projectiles
 
         public override void AI()
         {
+            LookAtFist();
+
             // =============================================
             // ROTATION
             // =============================================
@@ -71,7 +134,7 @@ namespace Eternia.Content.Projectiles
                     Projectile.position,
                     Projectile.width,
                     Projectile.height,
-                    DustID.Smoke
+                    fistDust
                 );
             }
         }

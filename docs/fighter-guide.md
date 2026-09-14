@@ -16,6 +16,9 @@ movimiento, y lo **gasta** en un Remate.
   **Combo**).
 - **Distancia manda:** el puñetazo hace el 100 % a bocajarro (≤ 60 px), 80 % cerca (≤ 120), 65 %
   a media distancia (≤ 220) y 50 % al final del alcance. Pegar **pegado** es el estilo.
+- **Cada puño lanza SU puñetazo:** el proyectil es la mano del arma que llevas (su material, los
+  nudillos del color de su efecto) y deja el rastro de ese efecto: humo si no tiene, veneno,
+  fuego, sangre, escarcha, icor... El rastro te dice qué hará el golpe. No cambia ningún número.
 - **Tecla de habilidad (Q por defecto):** el **Remate**.
 
 ## 2. El Remate

@@ -32,6 +32,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (shadowflame) instead of bare smoke.
+        public int PunchDust => DustID.Shadowflame;
+
         // Weapon secondary effect: Shadowflame + Ichor + lifesteal (does NOT touch the
         // Combo).
         public void OnPunchHit(Player owner, NPC target)

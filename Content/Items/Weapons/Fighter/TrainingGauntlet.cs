@@ -7,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    public class TrainingGauntlet : ModItem
+    public class TrainingGauntlet : ModItem, IFistWeapon
     {
         public override void SetDefaults()
         {

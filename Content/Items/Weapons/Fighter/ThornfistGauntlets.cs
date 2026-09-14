@@ -30,6 +30,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (poison) instead of bare smoke.
+        public int PunchDust => DustID.Poisoned;
+
         // Weapon secondary effect: Poisoned (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {

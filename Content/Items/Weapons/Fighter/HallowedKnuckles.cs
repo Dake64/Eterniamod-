@@ -30,6 +30,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
+        // The punch trails its effect (cursed flame) instead of bare smoke.
+        public int PunchDust => DustID.CursedTorch;
+
         // Weapon secondary effect: Cursed Inferno (does NOT touch the Combo).
         public void OnPunchHit(Player owner, NPC target)
         {
