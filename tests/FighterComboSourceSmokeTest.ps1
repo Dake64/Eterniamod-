@@ -45,8 +45,25 @@ foreach ($node in @("Combo Instinct", "Limit Breaker", "Flow State", "Perfect Rh
         throw "'$node' must work for any Warrior before the promotion; it is gated on IsActiveFighter."
     }
 }
-$stats = [regex]::Match($fighter, 'Everything below is what the Combo DOES[\s\S]+?if \((.*?)\)').Groups[1].Value
-if ($stats -ne "Combo <= 0") { throw "The per-Combo stat block must run for any Warrior with Combo (found gate '$stats')." }
+# The Combo's STATS are set in PostUpdateEquips, for any Warrior with a chain. They used to
+# be set in PostUpdate -- after the frame's item use, and ResetEffects wipes stats before the
+# next -- so Flow State, Rope-a-Dope and Frenzy reached the tooltip and never a punch. And
+# the Combo's damage is a melee STAT now (not a multiplier inside the punch), so the weapon's
+# damage on the tooltip climbs with the chain (owner: "no se ve que cambie el dano del arma").
+$statBlock = [regex]::Match($fighter, 'public override void PostUpdateEquips\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
+if ([string]::IsNullOrEmpty($statBlock)) { throw "FighterPlayer needs PostUpdateEquips for the Combo's stats." }
+if ($statBlock -notmatch '^\s*if \(!IsActiveWarrior\(\) \|\| Combo <= 0\)') { throw "The Combo stat block runs for any Warrior with Combo > 0 (found a different gate)." }
+if ($statBlock -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= GetComboMultiplier\(\) - 1f;') { throw "Combo Instinct / Limit Breaker must be applied as melee damage STAT (visible on the weapon), from GetComboMultiplier." }
+foreach ($pair in @(
+    @{ N = "Flow State";       P = 'HasActivePassive\("Flow State"\)\)\s*\{\s*Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= Combo \* 0\.006f;' },
+    @{ N = "Perfect Rhythm";   P = 'HasActivePassive\("Perfect Rhythm"\)\)\s*\{\s*Player\.moveSpeed \+= Combo \* 0\.005f;' },
+    @{ N = "Rope-a-Dope";      P = 'HasActivePassive\("Rope-a-Dope"\)\)\s*\{\s*Player\.endurance \+= 0\.08f;' },
+    @{ N = "Perpetual Motion"; P = 'HasActivePassive\("Perpetual Motion"\)\)\s*\{\s*Player\.GetDamage\(DamageClass\.Melee\) \+= 0\.15f;' })) {
+    if ($statBlock -notmatch $pair.P) { throw "'$($pair.N)' must set its stat inside PostUpdateEquips, where it reaches the punch." }
+}
+$postUpdate = [regex]::Match($fighter, 'public override void PostUpdate\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
+if ($postUpdate -match 'GetDamage\(|GetAttackSpeed\(|moveSpeed \+=|endurance \+=') { throw "No stat may be set in PostUpdate: it is wiped before the next frame's item use." }
+if ($punch -match 'multiplier \*=\s*fighterPlayer\.GetComboMultiplier\(\);') { throw "The punch must not multiply the Combo damage in again: it is already in the melee stat." }
 if ($fighter -notmatch 'public override void OnHurt\(Player\.HurtInfo info\)\s*\{\s*if \(!IsActiveWarrior\(\)\)') { throw "Any Warrior's Combo is at risk on hurt (Thousand Cuts and Sure Footing matter pre-hardmode)." }
 if ($comboUi -notmatch 'fighterPlayer\.IsActiveWarrior\(\)') { throw "The Combo HUD must show for any Warrior building one, not only the promoted Fighter." }
 # ...and the promotion keeps what is the promotion's.

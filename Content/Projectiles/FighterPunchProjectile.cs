@@ -229,12 +229,9 @@ namespace Eternia.Content.Projectiles
                 multiplier = 0.5f;
             }
 
-            // =============================================
-            // COMBO BONUS
-            // =============================================
-
-            multiplier *=
-                fighterPlayer.GetComboMultiplier();
+            // (The Combo's own damage -- Combo Instinct, Limit Breaker -- is a melee STAT now
+            // (FighterPlayer.PostUpdateEquips), so it is already in this punch's damage and shows
+            // on the weapon. It is not multiplied in again here.)
 
             // Haymaker (deep Combo node): a punch thrown at max Combo lands harder.
             multiplier *= 1f + fighterPlayer.PunchDamageBonus();

@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - El dano del Combo es un stat (se ve en el arma) y los stats del Combo por fin aplican
+
+- Reporte del dueno: "el limit breaker te da un porcentaje por combo pero no se ve que cambie el
+  dano del arma". Cierto: Combo Instinct y Limit Breaker se aplicaban como multiplicador dentro
+  del golpe del punetazo (ModifyHitNPC), no como stat, asi que el tooltip del arma nunca lo
+  reflejaba.
+- Al mirarlo salio algo peor: el bloque de stats del Combo (Flow State, Perfect Rhythm,
+  Rope-a-Dope, Perpetual Motion) se escribia en PostUpdate. PostUpdate corre al FINAL de
+  Player.Update, despues del uso del arma, y ResetEffects borra los stats al inicio del frame
+  siguiente: esos bonos llegaban al tooltip (que se dibuja despues) y nunca a un golpe. Estaban
+  muertos en juego.
+- Cambio (FighterPlayer): nuevo PostUpdateEquips con todos los stats del Combo -- y el dano por
+  punto entra ahi como stat de dano melee (GetDamage(Melee) += GetComboMultiplier() - 1), que es
+  lo que el tooltip del arma muestra subir con la cadena. El punetazo ya no multiplica el Combo
+  por su cuenta (Haymaker sigue ahi: es del punetazo). PostUpdate conserva el contador y las
+  luces. Suma aditiva con otros bonos de dano en vez de multiplicativa: es lo que dice el arbol.
+- Misma falla en CursedMagePlayer (dano y velocidad de lanzamiento de la Corrupcion) y
+  BerserkerPlayer (velocidad): fuera de alcance aqui (subclases en proceso); tarea sugerida al
+  dueno con un test repo-wide.
+- Tests: FighterCombo pinea el bloque en PostUpdateEquips con su gate, el stat de dano desde
+  GetComboMultiplier, los cuatro nodos de stat dentro, ningun stat en PostUpdate y ningun
+  multiplicador de Combo en el punetazo (roto 3 veces: caza). Guia (md y artefacto v6) y
+  changelog de las descripciones al dia.
+
 ## 2026-09-16 - El punetazo hace el 100 % hasta 10 bloques (antes 60 px)
 
 - Pedido del dueno: "cambiar esto de la distancia y dejar el a bocajarro a 10 bloques aproximado

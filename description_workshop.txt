@@ -81,5 +81,9 @@ CHANGELOG
   shows for any Warrior. The Remate and the deepening stay the promoted Fighter's.
 - Fighter: the punch's full-damage range is ten tiles now (it was under four); 80 % to twenty,
   65 % to thirty-five, 50 % beyond. Point-blank Combo generation reads the same ten tiles.
+- Fighter: the Combo's damage (Combo Instinct, Limit Breaker) is a melee damage stat now, so
+  the weapon's damage on the tooltip climbs with the chain. And Flow State, Rope-a-Dope and
+  Perpetual Motion now actually apply to your attacks: they were set a frame too late and only
+  ever reached the tooltip.
 0.1
 - First public build.

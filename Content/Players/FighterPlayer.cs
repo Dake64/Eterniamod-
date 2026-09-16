@@ -129,13 +129,51 @@ namespace Eternia.Content.Players
                 }
             }
 
-            // Everything below is what the Combo DOES, for any Warrior with points in the branch.
+            // The rest of what the Combo does -- its STATS -- lives in PostUpdateEquips below.
+            // Only the visuals of a running chain stay here.
             if (Combo <= 0)
             {
                 return;
             }
 
-            // --- Passive-driven per-Combo effects (nothing without passives) ---
+            if (AtMaxCombo && HasActivePassive("Perpetual Motion"))
+            {
+                if (Main.rand.NextBool(2))
+                {
+                    Dust.NewDust(
+                        Player.position, Player.width, Player.height,
+                        DustID.GoldFlame);
+                }
+
+                Lighting.AddLight(Player.Center, 1f, 0.8f, 0.2f);
+            }
+
+            // Ambient flow dust once the chain is going.
+            if (Combo >= EffectiveMaxCombo / 2 && Main.rand.NextBool(4))
+            {
+                Dust.NewDust(
+                    Player.position, Player.width, Player.height, DustID.Torch);
+            }
+        }
+
+        // What the Combo DOES, for any Warrior with points in the branch: set HERE, not in
+        // PostUpdate. PostUpdate runs after the frame's item use, and ResetEffects wipes every
+        // stat before the next one -- so a bonus written there reached the weapon tooltip and
+        // never a punch (Flow State, Rope-a-Dope and Frenzy were dead in play until 2026-09-16).
+        // PostUpdateEquips runs before the punch is thrown, and the tooltip reads the same stat.
+        public override void PostUpdateEquips()
+        {
+            if (!IsActiveWarrior() || Combo <= 0)
+            {
+                return;
+            }
+
+            // Combo Instinct / Limit Breaker: melee damage per point, as a STAT rather than a
+            // multiplier on the punch's hit -- the tree promises "+1% melee damage", and a stat
+            // is what the weapon's damage on the tooltip shows climbing with the chain (owner:
+            // "no se ve que cambie el dano del arma").
+            Player.GetDamage(DamageClass.Melee) += GetComboMultiplier() - 1f;
+
             if (HasActivePassive("Flow State"))
             {
                 Player.GetAttackSpeed(DamageClass.Melee) += Combo * 0.006f;
@@ -152,28 +190,12 @@ namespace Eternia.Content.Players
                 Player.endurance += 0.08f;
             }
 
-            // --- Frenzy: a strong buff WHILE you hold max Combo (keystone) ---
+            // Frenzy: a strong buff WHILE you hold max Combo (keystone).
             if (AtMaxCombo && HasActivePassive("Perpetual Motion"))
             {
                 Player.GetDamage(DamageClass.Melee) += 0.15f;
                 Player.GetAttackSpeed(DamageClass.Melee) += 0.10f;
                 Player.endurance += 0.08f;
-
-                if (Main.rand.NextBool(2))
-                {
-                    Dust.NewDust(
-                        Player.position, Player.width, Player.height,
-                        DustID.GoldFlame);
-                }
-
-                Lighting.AddLight(Player.Center, 1f, 0.8f, 0.2f);
-            }
-
-            // Ambient flow dust once the chain is going.
-            if (Combo >= EffectiveMaxCombo / 2 && Main.rand.NextBool(4))
-            {
-                Dust.NewDust(
-                    Player.position, Player.width, Player.height, DustID.Torch);
             }
         }
 

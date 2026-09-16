@@ -51,7 +51,8 @@ subclase.
 
 Súbela en orden. Los ocho primeros (1‑1‑2‑2‑3‑3‑3‑4):
 
-- **Combo Instinct** y **Limit Breaker** (+1 % daño melee por punto cada uno): tu daño.
+- **Combo Instinct** y **Limit Breaker** (+1 % daño melee por punto cada uno): tu daño. Es un
+  stat de daño melee: abre el inventario con la cadena arriba y verás subir el daño del puño.
 - **Adrenaline Rush** (+1,5 s de ventana), **Flow State** (+0,6 % velocidad por punto), **Perfect
   Rhythm** (+0,5 % movimiento por punto).
 - **Rapid Blows** (críticos y bocajarro dan +1 Combo), **Unbroken Chain** (+10 de tope),
