@@ -6,31 +6,33 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 
 namespace Eternia.Content.Players
 {
-    // The Peleador's REMATE (finisher): the payoff for building Combo. The Skill key spends
-    // the whole Combo on the GANCHO -- a huge fist thrown toward the cursor, as far as the
-    // reach, that hits the FIRST enemy it meets for 30 + 10 x Combo and launches it into the
-    // air; whatever stands beside the impact takes half. This is the biggest blow in the kit
-    // and the reason to chase max Combo when you are not holding Frenzy.
+    // The Peleador's REMATE: the Skill key spends the whole Combo to OPEN A GATE (FighterGates)
+    // -- a state whose power and length scale with the chain spent, in which every punch
+    // rebuilds the chain faster, so the gate closes on a full chain and the loop goes round
+    // again -- and throws the GANCHO (FighterRemateProjectile) at the cursor as the opening
+    // blow: a huge fist that hits the first foe it meets for 30 + 10 x Combo and launches it.
     //
-    // Until 2026-09-16 it was a shockwave around the player: build a resource, press Q, hit
-    // everything around you -- the Swordsman's Crimson Execution in other clothes (owner: "eso
-    // no seria similar al espadachin"). The Swordsman clears a zone of what bleeds; the
-    // Peleador now picks one foe and lifts it off the ground, and the direction is his.
+    // Why a state and not a blow (owner, 2026-09-16): the chain IS the Peleador's damage
+    // (Combo Instinct, Limit Breaker), so a finisher that empties it took as much as it gave.
+    // A gate gives back more than holding the chain would, and the chain refills inside it.
+    // And it is a different verb from the Swordsman's execution: a transformation, not a
+    // zone wipe.
     //
-    // 2026-09-13, the Fighter pass: a failed press SAYS why (the Swordsman's execution always
-    // did; the Remate used to return in silence, which reads as "the key is broken"), and the
-    // armour ladder / deep Combo nodes reach it through the Acc* hooks below.
+    // 2026-09-13, the Fighter pass: a failed press SAYS why (a silent key reads as "the key
+    // is broken"), and the armour ladder / deep Combo nodes reach it through the Acc* hooks.
     public class FighterSkillPlayer : ModPlayer
     {
         public const int MinCombo = 8;
 
+        // The rest between gates, once one has closed.
         private const int Cooldown = 90;
 
-        // How far the fist flies, in pixels (14 tiles).
+        // How far the opening Gancho flies, in pixels (14 tiles).
         public const float BaseRadius = 220f;
 
         // A launcher: vanilla knockback lifts the target by three quarters of this and pushes
@@ -41,16 +43,30 @@ namespace Eternia.Content.Players
         //   * AccRemateDamageMult    -- multiplies the gancho's damage (Titanfist set);
         //   * AccRemateRefundFraction -- share of the Combo spent that comes straight back
         //                               (Ironchain set), so the chain restarts warm;
-        //   * AccRemateRadiusBonus   -- extra reach in pixels.
+        //   * AccRemateRadiusBonus   -- extra reach in pixels;
+        //   * AccGateDurationMult    -- the gate lasts longer (the tree will pull this);
+        //   * AccGatePowerMult       -- the gate's per-Combo power (the tree will pull this).
         public float AccRemateDamageMult = 1f;
         public float AccRemateRefundFraction;
         public float AccRemateRadiusBonus;
+        public float AccGateDurationMult = 1f;
+        public float AccGatePowerMult = 1f;
+
+        // --- The open gate ------------------------------------------------------------------
+        public int GateTier;
+        public int GateTicksLeft;
+        public int GateDuration;
+        public int GateSpent;
+
+        public bool GateOpen => GateTier > 0 && GateTicksLeft > 0;
 
         public override void ResetEffects()
         {
             AccRemateDamageMult = 1f;
             AccRemateRefundFraction = 0f;
             AccRemateRadiusBonus = 0f;
+            AccGateDurationMult = 1f;
+            AccGatePowerMult = 1f;
         }
 
         public override void ProcessTriggers(TriggersSet triggersSet)
@@ -71,6 +87,13 @@ namespace Eternia.Content.Players
 
             // --- Failed presses: big text + a distinct sound, so you always learn WHY ---
 
+            if (GateOpen)
+            {
+                Announce($"{FighterGates.NameOf(GateTier).ToUpper()} IS OPEN", FighterGates.ColorOf(GateTier));
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
+
             if (!skill.CanUseSkill())
             {
                 Announce("ON COOLDOWN", new Color(170, 170, 175));
@@ -85,22 +108,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            float radius = Radius();
-
-            // Where the fist goes: at the cursor. A press with the cursor on the player throws
-            // the way the player faces.
-            Vector2 direction =
-                (Main.MouseWorld - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
-
-            // Check BEFORE spending, so a mistimed press never burns the chain for nothing.
-            if (!AnyTargetInPath(direction, radius))
-            {
-                Announce("NOTHING IN REACH", new Color(255, 170, 60));
-                SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
-                return;
-            }
-
-            // --- Commit the finisher ---
+            // --- Commit: the chain is spent, a gate opens, the gancho flies ---
 
             int spent = fighter.Combo;
 
@@ -114,13 +122,24 @@ namespace Eternia.Content.Players
             fighter.Combo = kept;
             fighter.RestartWindow();
 
-            // Ring General (deep Combo node): half a second less between finishers.
+            int gate = FighterGates.GateFor(spent, MechanicTier.Current());
+
+            OpenGate(gate, spent);
+
+            // Where the fist goes: at the cursor. A press with the cursor on the player throws
+            // the way the player faces. Nothing in the path? The gate is the prize; the fist
+            // flies its reach and is gone.
+            Vector2 direction =
+                (Main.MouseWorld - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
+
+            Throw(spent, Radius(), direction);
+
+            // The rest between gates: the gate's own length, then a beat and a half. Ring
+            // General (deep Combo node): half a second less of that beat.
             skill.SetCooldown(
-                fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown);
+                GateDuration + (fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown));
 
-            Throw(spent, radius, direction);
-
-            Announce($"REMATE x{spent}!", new Color(255, 190, 70));
+            Announce($"{FighterGates.NameOf(gate).ToUpper()} - x{spent}!", FighterGates.ColorOf(gate));
 
             // Second Wind (deep Combo node): 1% of max life per 10 Combo spent, five at most.
             if (fighter.HasActivePassive("Second Wind"))
@@ -134,6 +153,131 @@ namespace Eternia.Content.Players
                     Player.HealEffect(heal);
                 }
             }
+        }
+
+        private void OpenGate(int gate, int spent)
+        {
+            GateTier = gate;
+            GateSpent = System.Math.Min(spent, FighterGates.SpentCap);
+            GateDuration = FighterGates.DurationTicks(spent, AccGateDurationMult);
+            GateTicksLeft = GateDuration;
+
+            SoundEngine.PlaySound(SoundID.Item74, Player.position);
+
+            Color color = FighterGates.ColorOf(gate);
+
+            for (int i = 0; i < 40; i++)
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.GoldFlame);
+                d.noGravity = true;
+                d.color = color;
+                d.velocity = new Vector2(Main.rand.NextFloat(-4f, 4f), Main.rand.NextFloat(-6f, -1f));
+                d.scale = 1.6f;
+            }
+        }
+
+        // The gate's power: set HERE, before the frame's item use (a stat written in PostUpdate
+        // reaches the tooltip and never a punch -- see FighterPlayer).
+        public override void PostUpdateEquips()
+        {
+            if (!GateOpen)
+            {
+                return;
+            }
+
+            float power = GateSpent * AccGatePowerMult;
+
+            Player.GetDamage(DamageClass.Melee) += FighterGates.DamagePerCombo * power;
+            Player.GetAttackSpeed(DamageClass.Melee) += FighterGates.AttackSpeedPerCombo * power;
+            Player.moveSpeed += FighterGates.MoveSpeedPerCombo * power;
+
+            // Gate of Bone: the body no longer gives.
+            if (GateTier >= 4)
+            {
+                Player.endurance += FighterGates.BoneDamageReduction;
+                Player.noKnockback = true;
+            }
+        }
+
+        public override void PostUpdate()
+        {
+            if (!GateOpen)
+            {
+                GateTier = 0;
+                return;
+            }
+
+            // Only the promoted Peleador holds a gate; lose the Soul and it closes at once.
+            if (!Player.GetModPlayer<FighterPlayer>().IsActiveFighter())
+            {
+                GateTier = 0;
+                GateTicksLeft = 0;
+                return;
+            }
+
+            GateTicksLeft--;
+
+            // The aura: more of it the higher the gate, in the gate's colour.
+            Color color = FighterGates.ColorOf(GateTier);
+
+            if (Main.rand.NextBool(System.Math.Max(1, 4 - GateTier / 2)))
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.GoldFlame);
+                d.noGravity = true;
+                d.color = color;
+                d.velocity = new Vector2(Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-3f, -1f));
+                d.scale = 1f + 0.15f * GateTier;
+            }
+
+            Lighting.AddLight(Player.Center, color.ToVector3() * (0.3f + 0.15f * GateTier));
+
+            if (GateTicksLeft == 0)
+            {
+                CloseGate();
+            }
+        }
+
+        // Gate of Dusk: the last gate closes with a Gancho of its own, worth the chain rebuilt
+        // inside it, at the nearest foe in reach -- and the chain is NOT spent for it.
+        private void CloseGate()
+        {
+            int gate = GateTier;
+            GateTier = 0;
+
+            if (gate < 5)
+            {
+                return;
+            }
+
+            var fighter = Player.GetModPlayer<FighterPlayer>();
+            float radius = Radius();
+            NPC nearest = null;
+            float best = radius;
+
+            foreach (NPC npc in Main.npc)
+            {
+                if (!IsValidTarget(npc))
+                {
+                    continue;
+                }
+
+                float distance = Vector2.Distance(npc.Center, Player.Center);
+
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = npc;
+                }
+            }
+
+            if (nearest == null || fighter.Combo <= 0)
+            {
+                return;
+            }
+
+            Announce("DUSK FALLS", FighterGates.ColorOf(5));
+
+            Throw(fighter.Combo, radius, (nearest.Center - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction));
         }
 
         public float Radius()
@@ -157,37 +301,6 @@ namespace Eternia.Content.Players
                 && !npc.dontTakeDamage;
         }
 
-        // Is there anything the fist would meet: an enemy within the reach along the direction,
-        // and within the fist's width (plus its own) of that line.
-        private bool AnyTargetInPath(Vector2 direction, float reach)
-        {
-            foreach (NPC npc in Main.npc)
-            {
-                if (!IsValidTarget(npc))
-                {
-                    continue;
-                }
-
-                Vector2 toTarget = npc.Center - Player.Center;
-                float along = Vector2.Dot(toTarget, direction);
-                float half = System.Math.Max(npc.width, npc.height) * 0.5f;
-
-                if (along < 0f || along > reach + half)
-                {
-                    continue;
-                }
-
-                float across = (toTarget - direction * along).Length();
-
-                if (across <= FighterRemateProjectile.HalfWidth + half)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
         // Throw the gancho: a fist that flies the reach and dies, hitting the first foe it meets.
         private void Throw(int combo, float reach, Vector2 direction)
         {
@@ -199,11 +312,6 @@ namespace Eternia.Content.Players
             Player.direction = direction.X < 0f ? -1 : 1;
 
             SoundEngine.PlaySound(SoundID.Item1, Player.position);
-
-            for (int i = 0; i < 20; i++)
-            {
-                Dust.NewDust(Player.position, Player.width, Player.height, DustID.GoldFlame);
-            }
 
             if (Player.whoAmI != Main.myPlayer)
             {

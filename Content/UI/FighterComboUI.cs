@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.UI
 {
@@ -81,7 +82,12 @@ namespace Eternia.Content.UI
             float pulse = 0.5f + 0.5f * (float)System.Math.Sin(time * 6f);
 
             // The chain's colour climbs with it: bone -> orange -> red-orange -> gold at the peak.
+            // An open gate paints everything in the gate's colour instead.
+            var gates = player.GetModPlayer<FighterSkillPlayer>();
+            bool gateOpen = gates.GateOpen;
+
             Color chainColor =
+                gateOpen ? Color.Lerp(FighterGates.ColorOf(gates.GateTier), Color.White, 0.3f * pulse) :
                 atMax ? Color.Lerp(Color.Gold, Color.White, 0.25f * pulse) :
                 fraction >= 0.7f ? Color.OrangeRed :
                 fraction >= 0.35f ? Color.Orange :
@@ -156,13 +162,13 @@ namespace Eternia.Content.UI
                     0.42f);
             }
 
-            // The Remate is the promoted Fighter's; the tag says it is ready, never which key.
-            if (fighterPlayer.IsActiveFighter() && combo >= FighterSkillPlayer.MinCombo)
+            // The gate is the promoted Fighter's; the tag says one is ready, never which key.
+            if (fighterPlayer.IsActiveFighter() && !gateOpen && combo >= FighterSkillPlayer.MinCombo)
             {
                 EterniaUI.DrawPill(
                     spriteBatch,
-                    new Rectangle((int)drawPosition.X - 88, tagY - 3, 58, 18),
-                    "REMATE",
+                    new Rectangle((int)drawPosition.X - 100, tagY - 3, 70, 18),
+                    "GATE READY",
                     Color.Lerp(new Color(255, 160, 60), Color.White, 0.5f * pulse),
                     0.42f);
             }
@@ -229,6 +235,57 @@ namespace Eternia.Content.UI
             }
 
             EterniaUI.DrawChamferedBorder(spriteBatch, plate, meterColor * 0.55f, 2, 1);
+
+            if (gateOpen)
+            {
+                DrawGate(spriteBatch, gates, meterX, meterY + MeterHeight + 8, pulse);
+            }
+        }
+
+        // The open gate: its name in its colour, and under it a second meter -- the time it has
+        // left -- that runs down in the gate's colour. The chain rebuilds above it meanwhile.
+        private static void DrawGate(SpriteBatch spriteBatch, FighterSkillPlayer gates, int meterX, int y, float pulse)
+        {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Color color = FighterGates.ColorOf(gates.GateTier);
+            string name = FighterGates.NameOf(gates.GateTier).ToUpper();
+
+            EterniaUI.DrawPill(
+                spriteBatch,
+                new Rectangle(meterX - 4, y, MeterWidth + 8, 18),
+                name,
+                Color.Lerp(color, Color.White, 0.4f * pulse),
+                0.42f);
+
+            int gateY = y + 22;
+            float progress = gates.GateDuration <= 0 ? 0f : MathHelper.Clamp(gates.GateTicksLeft / (float)gates.GateDuration, 0f, 1f);
+            int lit = (int)System.Math.Ceiling(progress * Segments);
+
+            Rectangle plate = new Rectangle(meterX - 4, gateY - 3, MeterWidth + 8, MeterHeight + 6);
+
+            EterniaUI.FillChamfered(spriteBatch, plate, EterniaUI.PanelOutline * 0.9f, 2);
+            EterniaUI.FillChamfered(
+                spriteBatch,
+                new Rectangle(plate.X + 1, plate.Y + 1, plate.Width - 2, plate.Height - 2),
+                EterniaUI.PanelBackground * 0.92f,
+                2);
+
+            for (int i = 0; i < Segments; i++)
+            {
+                Rectangle seg = new Rectangle(meterX + i * (SegmentWidth + SegmentGap), gateY, SegmentWidth, MeterHeight);
+
+                if (i < lit)
+                {
+                    spriteBatch.Draw(pixel, seg, color);
+                    spriteBatch.Draw(pixel, new Rectangle(seg.X, seg.Y, seg.Width, 1), Color.Lerp(color, Color.White, 0.5f));
+                }
+                else
+                {
+                    spriteBatch.Draw(pixel, seg, EterniaUI.PanelShadow * 0.8f);
+                }
+            }
+
+            EterniaUI.DrawChamferedBorder(spriteBatch, plate, color * 0.6f, 2, 1);
         }
     }
 }

@@ -372,6 +372,25 @@ namespace Eternia.Content.NPCs
         // which read as the Eternal repeating himself.
         private static string MechanicGrowthLine(string subclass)
         {
+            // The Peleador's gates: three at the Awakening, the fourth at Plantera, the fifth at
+            // the Moon Lord (FighterGates).
+            if (subclass == "Fighter")
+            {
+                if (!NPC.downedPlantBoss)
+                {
+                    return "Three gates answer you now: Breath, Pulse and Blood. When Plantera falls the " +
+                        "Gate of Bone will open past 32 Combo -- the body that no longer gives.";
+                }
+
+                if (!NPC.downedMoonlord)
+                {
+                    return "The Gate of Bone is yours. When the Moon Lord falls the last gate opens: past 40 " +
+                        "Combo, the Gate of Dusk, which closes with a Gancho of its own.";
+                }
+
+                return "All five gates answer you. Only ascending your Soul carries the chain further.";
+            }
+
             if (subclass != "Swordsman")
             {
                 return MechanicTier.NextMilestoneHint();

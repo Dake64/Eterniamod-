@@ -99,37 +99,77 @@ if ($fighter -notmatch "AtMaxCombo" -or $registry -notmatch "FRENZY") {
     throw "Max Combo should grant Frenzy (Perpetual Motion keystone)."
 }
 
-# --- The Remate finisher is the GANCHO (2026-09-16) --------------------------------------------
-# It was a shockwave around the player -- the Swordsman's Crimson Execution in other clothes
-# (owner: "eso no seria similar al espadachin"). Now the Skill key throws a huge fist at the
-# cursor, as far as the reach, that hits the FIRST foe it meets for 30 + 10 x Combo and launches
-# it; what stands beside the impact takes half. Direction is the player's; a fist that finds
-# nothing gives half the Combo back.
+# --- The Remate OPENS A GATE (2026-09-16) ---------------------------------------------------------
+# Spending the chain on one blow was a wash: the chain IS the Peleador's damage. Owner: "que
+# dependa de cuanto combo gastes te den beneficios momentaneos... algo tipo Rock Lee", each
+# gate with its own name, the ladder growing at Plantera and the Moon Lord. The Skill key
+# spends the chain to open a gate (power and length scale with what was spent; every punch
+# inside rebuilds the chain faster) and throws the Gancho at the cursor as the opening blow.
+$gates = Get-Content -Raw (Join-Path $c "Progression\FighterGates.cs")
 $remate = Get-Content -Raw (Join-Path $c "Projectiles\FighterRemateProjectile.cs")
-if ($skill -notmatch "class FighterSkillPlayer\s*:\s*ModPlayer" -or
-    $skill -notmatch "EterniaKeybinds\.SkillKey" -or
-    $skill -notmatch "int spent = fighter\.Combo;" -or
-    $skill -notmatch "fighter\.Combo = kept;") {
-    throw "FighterSkillPlayer should spend the Combo on the Remate via the Skill key."
+$ceremony = Get-Content -Raw (Join-Path $c "Systems\AwakeningCeremony.cs")
+$eternal = Get-Content -Raw (Join-Path $c "NPCs\EternalNPC.cs")
+
+# The five gates, named, with their thresholds and the world's cap on them.
+if ($gates -notmatch 'Threshold = \{ 0, 8, 16, 24, 32, 40 \};') { throw "The gates open at 8 / 16 / 24 / 32 / 40 Combo." }
+foreach ($name in @("Gate of Breath", "Gate of Pulse", "Gate of Blood", "Gate of Bone", "Gate of Dusk")) {
+    if ($gates -notmatch [regex]::Escape('"' + $name + '"')) { throw "The gates have characteristic names; '$name' is missing." }
 }
-if ($skill -match "SimpleStrikeNPC") { throw "The Remate is no longer a strike around the player; it is thrown (FighterRemateProjectile)." }
+$highest = [regex]::Match($gates, 'public static int HighestFor\(int tier\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($highest -notmatch 'MechanicTier\.Perfected\)[\s\S]{0,40}return 5;' -or $highest -notmatch 'MechanicTier\.Deepened\)[\s\S]{0,40}return 4;' -or $highest -notmatch 'return 3;\s*$') {
+    throw "Three gates at the Awakening, the fourth at Plantera (Deepened), the fifth at the Moon Lord (Perfected)."
+}
+if ($gates -notmatch 'return Math\.Min\(gate, HighestFor\(tier\)\);') { throw "GateFor must cap the gate by the world's tier." }
+if ($gates -notmatch 'BaseDurationTicks = 180;' -or $gates -notmatch 'DurationPerCombo = 6;' -or $gates -notmatch 'SpentCap = 40;') { throw "A gate lasts 3 s + 0.1 s per Combo spent, capped at 40 spent." }
+if ($gates -notmatch 'DamagePerCombo = 0\.015f;' -or $gates -notmatch 'AttackSpeedPerCombo = 0\.01f;' -or $gates -notmatch 'MoveSpeedPerCombo = 0\.01f;') { throw "A gate gives +1.5% damage, +1% attack speed and +1% move speed per Combo spent." }
+
+# The press: the chain is spent, a gate opens, the gancho flies -- no target check any more
+# (the gate is the prize), and the rest between gates is the gate's length plus a beat.
+if ($skill -notmatch "int spent = fighter\.Combo;" -or $skill -notmatch "fighter\.Combo = kept;") { throw "The Remate spends the chain (Relentless keeps ten, the set refunds a share)." }
+if ($skill -notmatch 'int gate = FighterGates\.GateFor\(spent, MechanicTier\.Current\(\)\);' -or $skill -notmatch 'OpenGate\(gate, spent\);') { throw "The press opens the gate the chain spent buys, capped by the world." }
+if ($skill -match "NOTHING IN REACH" -or $skill -match "AnyTargetInPath") { throw "A gate opens whether or not anything is in the gancho's path: the state is the prize." }
+if ($skill -notmatch 'if \(GateOpen\)[\s\S]{0,120}IS OPEN') { throw "Pressing again while a gate is open says so." }
+if ($skill -notmatch 'skill\.SetCooldown\(\s*GateDuration \+ \(fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown\)\);') { throw "The rest between gates is the gate's length plus 1.5 s (1 s with Ring General)." }
+if ($skill -notmatch 'GateDuration = FighterGates\.DurationTicks\(spent, AccGateDurationMult\);' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(spent, FighterGates\.SpentCap\);') { throw "OpenGate sets the gate's length (through the tree's duration hook) and its power from the chain spent." }
+foreach ($hook in @("AccGateDurationMult = 1f;", "AccGatePowerMult = 1f;")) {
+    if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer must reset the tree's gate hook '$hook' every frame." }
+}
+
+# The gate's power lands before item use (PostUpdateEquips), never in PostUpdate.
+$gateStats = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
+if ($gateStats -notmatch 'float power = GateSpent \* AccGatePowerMult;' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= FighterGates\.DamagePerCombo \* power;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= FighterGates\.AttackSpeedPerCombo \* power;' -or $gateStats -notmatch 'Player\.moveSpeed \+= FighterGates\.MoveSpeedPerCombo \* power;') {
+    throw "The open gate's damage, attack speed and move speed scale with the chain spent, in PostUpdateEquips."
+}
+if ($gateStats -notmatch 'if \(GateTier >= 4\)\s*\{\s*Player\.endurance \+= FighterGates\.BoneDamageReduction;\s*Player\.noKnockback = true;') { throw "Gate of Bone (4): damage reduction and no knockback." }
+$skillPost = [regex]::Match($skill, 'public override void PostUpdate\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
+if ($skillPost -match 'GetDamage\(|GetAttackSpeed\(|moveSpeed \+=|endurance \+=') { throw "No gate stat may be set in PostUpdate (wiped before the next frame's item use)." }
+if ($skillPost -notmatch 'GateTicksLeft--;' -or $skillPost -notmatch 'if \(GateTicksLeft == 0\)\s*\{\s*CloseGate\(\);') { throw "The gate runs down in PostUpdate and closes at zero." }
+# The named effects: Breath in the Combo's gain, Pulse in OnHurt, Blood on a landed punch, Dusk at the close.
+if ($fighter -notmatch 'GetModPlayer<FighterSkillPlayer>\(\)\.GateOpen\)\s*\{\s*gain \+= Progression\.FighterGates\.BreathExtraCombo;') { throw "Gate of Breath: every punch inside a gate builds +1 Combo more (ComboGainForHit)." }
+if ($fighter -notmatch 'if \(gates\.GateOpen && gates\.GateTier >= 2\)\s*\{\s*return;' ) { throw "Gate of Pulse (2+): a hit taken does not break the chain (OnHurt)." }
+if ($fighter -notmatch 'public void OnPunchLanded\(int damageDone\)' -or $fighter -notmatch 'gates\.GateTier < 3' -or $fighter -notmatch 'damageDone \* Progression\.FighterGates\.BloodLifesteal') { throw "Gate of Blood (3+): a landed punch heals 3% of its damage (OnPunchLanded)." }
+if ($punch -notmatch 'fighterPlayer\.OnPunchLanded\(damageDone\);') { throw "The punch must report its damage to OnPunchLanded (Gate of Blood)." }
+$close = [regex]::Match($skill, 'private void CloseGate\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($close -notmatch 'if \(gate < 5\)\s*\{\s*return;' -or $close -notmatch '(?m)^\s*Throw\(fighter\.Combo, radius,' -or $close -match 'fighter\.Combo = ') { throw "Gate of Dusk (5): the gate closes with a Gancho of its own at the nearest foe, worth the current chain, without spending it." }
+
+# The opening blow: the gancho at the cursor, first foe, launcher, splash, no refund.
 if ($skill -notmatch '\(Main\.MouseWorld - Player\.Center\)\.SafeNormalize\(Vector2\.UnitX \* Player\.direction\)') { throw "The gancho flies toward the cursor (the facing when the cursor is on the player)." }
-if ($skill -notmatch 'private bool AnyTargetInPath\(Vector2 direction, float reach\)' -or $skill -notmatch 'FighterRemateProjectile\.HalfWidth \+ half') { throw "NOTHING IN REACH means nothing in the fist's PATH: within the reach along the direction and within the fist's width of it." }
 if ($skill -notmatch 'int damage = \(int\)\(\(30 \+ combo \* 10\) \* AccRemateDamageMult\);') { throw "The gancho's damage is 30 + 10 x Combo, times the set." }
-if ($skill -notmatch 'public const float LaunchKnockback = 12f;' -or $skill -notmatch 'LaunchKnockback,\s*Player\.whoAmI,\s*combo,\s*knockout \? 1f : 0f,\s*reach\)') {
-    throw "The gancho is thrown with a launcher's knockback (12) and carries the Combo spent, the Knockout flag and the reach in ai[0..2]."
-}
-if ($skill -notmatch 'ModContent\.ProjectileType<FighterRemateProjectile>\(\)') { throw "The Remate spawns FighterRemateProjectile." }
+if ($skill -notmatch 'public const float LaunchKnockback = 12f;' -or $skill -notmatch 'LaunchKnockback,\s*Player\.whoAmI,\s*combo,\s*knockout \? 1f : 0f,\s*reach\)') { throw "The gancho is thrown with a launcher's knockback (12) and carries the Combo, the Knockout flag and the reach in ai[0..2]." }
 if ($remate -notmatch 'Projectile\.penetrate = 1;' -or $remate -notmatch 'Projectile\.usesLocalNPCImmunity = true;') { throw "The gancho hits the FIRST foe it meets, once." }
 if ($remate -notmatch 'Projectile\.timeLeft = \(int\)System\.Math\.Ceiling\(reach / Speed\);') { throw "The gancho flies exactly the reach (ai[2]) and is gone, on every client alike." }
-if ($remate -notmatch 'ModContent\.ProjectileType<FistBurst>\(\),\s*System\.Math\.Max\(1, Projectile\.damage / 2\),' -or $remate -notmatch 'Main\.projectile\[index\]\.localAI\[1\] = target\.whoAmI \+ 1;') {
-    throw "The impact splashes half the blow through a FistBurst that skips the launched foe (its index in localAI[1])."
-}
+if ($remate -notmatch 'ModContent\.ProjectileType<FistBurst>\(\),\s*System\.Math\.Max\(1, Projectile\.damage / 2\),' -or $remate -notmatch 'Main\.projectile\[index\]\.localAI\[1\] = target\.whoAmI \+ 1;') { throw "The impact splashes half the blow through a FistBurst that skips the launched foe (its index in localAI[1])." }
 $burstSrc = Get-Content -Raw (Join-Path $c "Projectiles\FistBurst.cs")
 if ($burstSrc -notmatch 'public override bool\? CanHitNPC\(NPC target\)[\s\S]{0,200}target\.whoAmI == \(int\)Projectile\.localAI\[1\] - 1') { throw "FistBurst must skip the foe named in localAI[1]." }
-if ($remate -notmatch 'if \(landed \|\| Main\.myPlayer != Projectile\.owner\)[\s\S]{0,320}AddCombo\(spent / 2\)') { throw "A gancho that finds nothing gives half the Combo back (owner side, only when it did not land)." }
+if ($remate -match 'AddCombo\(') { throw "A gancho that finds nothing gives nothing back: the gate it opened was the prize." }
 if ($remate -notmatch 'Projectile\.rotation = Projectile\.velocity\.ToRotation\(\) \+ MathHelper\.PiOver2;') { throw "The fist leads with its knuckles along the flight." }
 if (-not (Test-Path (Join-Path $c "Projectiles\FighterRemateProjectile.png"))) { throw "The gancho needs its sprite (tools/gen_punches.ps1)." }
+
+# The game teaches the ladder: the Awakening, the two deepenings, the Eternal.
+if ($ceremony -notmatch 'OPEN A GATE') { throw "The Awakening's lesson must teach the gate." }
+if ($ceremony -notmatch 'The FOURTH GATE opens: past 32 Combo, the Gate of Bone' -or $ceremony -notmatch 'The FIFTH GATE opens: past 40 Combo, the Gate of Dusk') { throw "The deepening ceremonies must name the gate that Plantera and the Moon Lord open." }
+if ($eternal -notmatch 'Gate of Bone will open past 32 Combo' -or $eternal -notmatch 'the Gate of Dusk, which closes with a Gancho') { throw "The Eternal tells the Peleador which gate comes next." }
+if ($comboUi -notmatch 'FighterGates\.ColorOf\(gates\.GateTier\)' -or $comboUi -notmatch '"GATE READY"' -or $comboUi -notmatch 'DrawGate\(') { throw "The Combo readout shows the open gate (its colour, its name, its time) and when one is ready." }
 
 # --- The drain accelerates when you stop hitting (2026-09-16) -----------------------------------
 # Owner: "que si no pegas la barra se baje mas rapido para que sientan un castigo de no pegar, en
@@ -155,7 +195,7 @@ if ($comboUi -notmatch 'fighterPlayer\.ComboTimer / \(float\)window' -or $comboU
 if ($comboUi -notmatch 'fighterPlayer\.ComboDrainRate') { throw "The meter must show the drain (ComboDrainRate): it reddens and flickers as the chain bleeds out." }
 if ($comboUi -notmatch 'if \(combo > lastCombo\)\s*\{\s*popTicks = PopLength;') { throw "The count pops on every hit." }
 if ($comboUi -notmatch 'fighterPlayer\.HoldingPeak') { throw "A held peak (Perfected) shows as a full gold meter." }
-if ($comboUi -notmatch 'FighterSkillPlayer\.MinCombo' -or $comboUi -notmatch '"REMATE"') { throw "A ready Remate is tagged (promoted Fighter, Combo >= MinCombo)." }
+if ($comboUi -notmatch 'FighterSkillPlayer.MinCombo' -or $comboUi -notmatch '"GATE READY"') { throw "A ready gate is tagged (promoted Fighter, Combo >= MinCombo)." }
 if ($comboUi -match 'SkillKey|GetAssignedKeys') { throw "The readout never prints the skill key (players rebind)." }
 if ($comboUi -notmatch 'Segments = 13') { throw "The window meter is a 13-segment gauge like the mod's other gauges." }
 

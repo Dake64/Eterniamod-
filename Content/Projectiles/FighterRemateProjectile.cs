@@ -1,5 +1,4 @@
 using Eternia.Content.Items.Weapons.Fighter;
-using Eternia.Content.Players;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,16 +9,17 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Projectiles
 {
-    // THE GANCHO: the Peleador's Remate, thrown (FighterSkillPlayer). A huge fist that flies
-    // toward the cursor as far as the reach and hits the FIRST enemy it meets for the Combo's
-    // worth, launching it into the air; what stands next to the impact takes half.
+    // THE GANCHO: the opening blow of the Peleador's Remate (FighterSkillPlayer): when a gate
+    // opens, a huge fist flies toward the cursor as far as the reach and hits the FIRST enemy
+    // it meets for the Combo's worth, launching it into the air; what stands next to the impact
+    // takes half. The Gate of Dusk throws one more as it closes.
     //
     // It used to be a shockwave around the player -- the same verb as the Swordsman's Crimson
     // Execution (owner, 2026-09-16: "eso no seria similar al espadachin"). The Swordsman clears a
     // zone of what bleeds; the Peleador picks one and lifts it off the ground. Direction is the
     // player's choice, so a Remate can be aimed past a crowd at the one that matters.
     //
-    //   ai[0] = the Combo spent (the refund if the fist finds nothing, and the text)
+    //   ai[0] = the Combo it was thrown with (for anyone reading it)
     //   ai[1] = 1 when Knockout dazes what it launches
     //   ai[2] = the reach in pixels: the fist flies exactly that far, then it is gone
     //   damage / knockBack = set by the thrower (30 + 10 x Combo, x the set; a launcher's 12)
@@ -177,20 +177,12 @@ namespace Eternia.Content.Projectiles
             return true;
         }
 
-        // A gancho that finds nothing gives half the Combo back: the chain was spent on air, and
-        // a mistimed press should sting, not erase you.
+        // A gancho that finds nothing just fades: the gate it opened was the prize.
         public override void OnKill(int timeLeft)
         {
-            if (landed || Main.myPlayer != Projectile.owner)
+            if (landed)
             {
                 return;
-            }
-
-            int spent = (int)Projectile.ai[0];
-
-            if (spent > 0)
-            {
-                Main.player[Projectile.owner].GetModPlayer<FighterPlayer>().AddCombo(spent / 2);
             }
 
             for (int i = 0; i < 8; i++)

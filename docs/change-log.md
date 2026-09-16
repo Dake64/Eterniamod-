@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - El Remate abre una PUERTA (Rock Lee): cinco puertas con nombre, crecen en Plantera y Moon Lord
+
+- Dueno: "que tan viable seria gastar tu combo por una habilidad? ... que dependa de cuanto combo
+  gastes te den beneficios momentaneos y que en el arbol se puedan extender esos buffos, algo
+  tipo Rock Lee" -> "me parece muy buena, que cada puerta tenga su nombre caracteristico y
+  checa que evolucion tendria despues de Plantera y Moon Lord".
+- El diagnostico: la cadena ES el dano del Peleador (Combo Instinct + Limit Breaker, +60 % a 30),
+  asi que un finisher que la vacia daba ~330 y quitaba ~300-400 durante la reconstruccion: un
+  empate. Un estado que da mas que sostener la cadena, y dentro del cual la cadena se rellena,
+  cierra el bucle: subir -> abrir -> pegar -> cerrar cargado -> repetir. Y es un verbo distinto
+  del Espadachin (transformacion, no ejecucion).
+- Content\Progression\FighterGates.cs (fuente unica): umbrales 8, 16, 24, 32, 40 de Combo
+  gastado; nombres Gate of Breath, Pulse, Blood, Bone, Dusk; colores; duracion 180 + 6 ticks
+  por punto (tope 40 gastados); +1,5 % dano, +1 % velocidad de ataque, +1 % movimiento por
+  punto; HighestFor(tier): 3 puertas al Despertar, la 4.a en Plantera (Deepened), la 5.a en
+  Moon Lord (Perfected); GateFor(spent, tier) capa por el mundo.
+- FighterSkillPlayer: Q con Combo >= 8 gasta la cadena (Relentless deja 10, Ironchain devuelve
+  un cuarto), abre la puerta que compra lo gastado y lanza el Gancho al cursor como golpe de
+  apertura (sin chequeo de objetivo ni reembolso: el estado es el premio). Stats de la puerta
+  en PostUpdateEquips (nunca en PostUpdate); Bone anade endurance 0,15 y noKnockback. Descanso
+  = duracion de la puerta + 90 ticks (60 con Ring General). Ganchos para el arbol:
+  AccGateDurationMult y AccGatePowerMult (reset cada frame; nadie los tira aun). Second Wind
+  cura al abrir. Dusk: al cerrarse lanza otro Gancho al enemigo mas cercano con la cadena
+  reconstruida, sin gastarla (DUSK FALLS). Aura de polvo del color de la puerta.
+- FighterPlayer: Breath (+1 Combo por golpe con puerta abierta, en ComboGainForHit), Pulse
+  (OnHurt no parte la cadena con puerta >= 2), Blood (OnPunchLanded: cura 3 % del dano con
+  puerta >= 3; el punetazo lo llama). FighterRemateProjectile pierde el reembolso.
+- Lector (FighterComboUI): con puerta abierta todo se pinta del color de la puerta, etiqueta
+  con su nombre y un segundo medidor de 13 segmentos con el tiempo que le queda; la etiqueta
+  REMATE pasa a GATE READY. Textos: la leccion del Despertar ensena la puerta; Plantera y Moon
+  Lord nombran la puerta que abren (AwakeningCeremony); el Eternal dice cual es la siguiente.
+- Tests: FighterCombo pinea umbrales, nombres, HighestFor por tier, GateFor capado, duracion y
+  poder, la pulsacion (sin NOTHING IN REACH, IS OPEN, cooldown = duracion + descanso, hooks),
+  stats en PostUpdateEquips y nunca en PostUpdate, Breath, Pulse, Blood, Dusk (Throw sin
+  gastar), el Gancho, y que ceremonia, Eternal y lector lo cuenten (roto 5 veces: caza).
+  FighterPass: anuncios nuevos. Guia (md y artefacto v9) y changelog de las descripciones.
+- Balance esperado: abrir con 20 = 5 s a +30 % dano, +20 % velocidad, +20 % movimiento y la
+  cadena rellenandose al doble; con 40 = 7 s a +60, +40 y +40 %. Se prueba jugando.
+
 ## 2026-09-16 - El Remate es el Gancho: un puno lanzado al cursor, no una onda alrededor
 
 - Dueno: "eso no seria similar al espadachin" (y despues "hazlo"). Cierto: construir un recurso

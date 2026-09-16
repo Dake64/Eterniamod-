@@ -97,10 +97,15 @@ CHANGELOG
   to slow it later. And a new Combo readout: the count pops on every hit and climbs in colour
   to gold at the peak (MAX), a REMATE tag when the finisher is ready, and a 13-segment window
   meter that reddens and flickers as the drain accelerates.
-- Fighter: the Remate is the GANCHO now. It was a shockwave around you -- the Swordsman's
-  execution in other clothes. Now the skill key throws a huge fist at your cursor, up to 14
-  tiles: the first enemy it meets takes 30 + 10 x Combo and is launched into the air, whatever
-  stands beside the impact takes half, and a fist that finds nothing gives half the Combo
-  back. You choose the target and the direction.
+- Fighter: the Remate OPENS A GATE. It was a shockwave around you -- the Swordsman's execution
+  in other clothes -- and spending the chain on one blow was a wash, since the chain is your
+  damage. Now the skill key spends the whole Combo to open a gate: a state whose power and
+  length scale with what you spent (+1.5% damage, +1% attack speed, +1% move speed per Combo;
+  3 s + 0.1 s per Combo), inside which every punch rebuilds the chain faster -- so it closes
+  on a full chain. Five named gates by Combo spent, each carrying the ones below: Breath (8),
+  Pulse (16, hits taken do not break the chain), Blood (24, punches heal 3%), Bone (32, opens at
+  Plantera: 15% damage reduction, no knockback) and Dusk (40, opens at the Moon Lord: the gate
+  closes with a Gancho of its own). The Gancho -- a huge fist thrown at your cursor that
+  launches the first enemy it meets for 30 + 10 x Combo -- is the opening blow.
 0.1
 - First public build.

@@ -280,6 +280,13 @@ namespace Eternia.Content.Players
                 counterpunchTimer = 0;
             }
 
+            // Gate of Breath (every open gate): the chain rebuilds faster inside the gate, so
+            // it closes on a full one.
+            if (Player.GetModPlayer<FighterSkillPlayer>().GateOpen)
+            {
+                gain += Progression.FighterGates.BreathExtraCombo;
+            }
+
             return gain;
         }
 
@@ -371,6 +378,15 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // Gate of Pulse (the second gate and up): inside the gate, a hit taken does not
+            // break the chain.
+            var gates = Player.GetModPlayer<FighterSkillPlayer>();
+
+            if (gates.GateOpen && gates.GateTier >= 2)
+            {
+                return;
+            }
+
             if (HasActivePassive("Thousand Cuts"))
             {
                 return; // Conservation: keep the Combo.
@@ -386,6 +402,27 @@ namespace Eternia.Content.Players
             }
 
             Combo = (int)(Combo * keep);
+        }
+
+        // Gate of Blood (the third gate and up): a landed punch gives back 3% of its damage.
+        // Called by the punch projectile with the damage done.
+        public void OnPunchLanded(int damageDone)
+        {
+            var gates = Player.GetModPlayer<FighterSkillPlayer>();
+
+            if (!gates.GateOpen || gates.GateTier < 3 || damageDone <= 0)
+            {
+                return;
+            }
+
+            int heal = System.Math.Max(1, (int)(damageDone * Progression.FighterGates.BloodLifesteal));
+            heal = System.Math.Min(heal, Player.statLifeMax2 - Player.statLife);
+
+            if (heal > 0)
+            {
+                Player.statLife += heal;
+                Player.HealEffect(heal);
+            }
         }
 
         public bool HasActivePassive(string passiveName)

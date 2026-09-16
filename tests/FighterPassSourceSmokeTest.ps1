@@ -30,12 +30,15 @@ $hjson    = Read-File (Join-Path $repoRoot "en-US.hjson")
 
 # --- 1. The Remate ---------------------------------------------------------------------
 
-foreach ($say in @('"ON COOLDOWN"', 'COMBO {fighter.Combo}/{MinCombo}', '"NOTHING IN REACH"', 'REMATE x{spent}!')) {
+# (2026-09-16: the Remate OPENS A GATE and throws the Gancho as the opening blow -- see
+# FighterComboSourceSmokeTest. A gate opens whether or not anything is in the fist's path, so
+# there is no NOTHING IN REACH any more; the failures are a gate already open, the cooldown
+# and too little Combo, and the success names the gate opened.)
+foreach ($say in @('"ON COOLDOWN"', 'COMBO {fighter.Combo}/{MinCombo}', 'IS OPEN', '{FighterGates.NameOf(gate).ToUpper()} - x{spent}!')) {
     if ($skill -notmatch [regex]::Escape($say)) { throw "The Remate must announce '$say' (a silent key reads as broken)." }
 }
-$pathCheck = $skill.IndexOf("!AnyTargetInPath(direction, radius)")
-if ($pathCheck -lt 0 -or $pathCheck -gt $skill.IndexOf("int spent = fighter.Combo;")) {
-    throw "The Remate must check for a target in the fist's path BEFORE spending the chain."
+if ($skill.IndexOf("if (fighter.Combo < MinCombo)") -gt $skill.IndexOf("int spent = fighter.Combo;")) {
+    throw "The Remate must check the chain BEFORE spending it."
 }
 foreach ($hook in @("AccRemateDamageMult = 1f;", "AccRemateRefundFraction = 0f;", "AccRemateRadiusBonus = 0f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer.ResetEffects must reset '$hook'." }

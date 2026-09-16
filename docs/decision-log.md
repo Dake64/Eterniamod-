@@ -21,6 +21,23 @@ M-DD - Decision
 ```
 
 
+## 2026-09-16 - Gastar el recurso de una subclase tiene que dar MAS que sostenerlo: las Puertas
+
+- Estado: Aceptada (idea del dueno, "algo tipo Rock Lee").
+- Contexto: el Combo alimenta las pasivas de dano del Peleador mientras se sostiene. Gastarlo
+  en un golpe (onda o Gancho) quitaba tanto como daba: un finisher a empate no se usa.
+- Decision: la habilidad del Peleador gasta el Combo para abrir una Puerta -- un estado cuya
+  fuerza y duracion escalan con lo gastado y que rellena la cadena por dentro. Cinco puertas
+  con nombre y efecto propio, acumulativas, y la escalera crece con el mundo: tres al
+  Despertar, la cuarta en Plantera, la quinta en Moon Lord. El Gancho queda como golpe de
+  apertura. El arbol extendera las puertas por dos ganchos (duracion, potencia), aun sin nodo.
+- Regla general: cuando una subclase gasta el mismo recurso que le da su fuerza, lo que compra
+  debe superar lo que sostenerlo daria, o devolverlo por dentro. Revisar con esto las demas.
+- Consecuencias: el Peleador tiene un bucle con ritmo propio (abrir, pegar, cerrar cargado) y
+  una progresion visible por jefes; los numeros por punto son primera propuesta.
+- Archivos relacionados: Content\Progression\FighterGates.cs, Content\Players\FighterSkillPlayer.cs,
+  Content\Players\FighterPlayer.cs, Content\UI\FighterComboUI.cs, tests\FighterComboSourceSmokeTest.ps1.
+
 ## 2026-09-16 - Cada subclase tiene su propio VERBO de habilidad; el Peleador lanza, no irradia
 
 - Estado: Aceptada (dueno: "eso no seria similar al espadachin" y luego "hazlo").
