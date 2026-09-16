@@ -75,6 +75,10 @@ Formato sugerido por entrada:
   56 px con una regla debajo, y la lista empezaba DENTRO de la banda, con la regla tachando el
   primer paso. Ahora la altura de banda se pasa explicita, el titulo va en la banda y la lista
   empieza bajo la regla (ListTop = 56 + 14); alto = banda + lineas. Pineado en el test.
+- Y despues ("no me deja hablar el first steps con el npc porque tapa el recuadro de
+  conversacion"): el panel esta justo donde se abre el dialogo del NPC. Se oculta mientras el
+  jugador ESTA haciendo un paso: hablando (player.talkNPC >= 0), con el inventario abierto
+  (craftear, equipar), en los ajustes (asignar teclas) o en el mapa. Pineado en el test.
 - Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
 
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)

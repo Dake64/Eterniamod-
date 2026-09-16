@@ -55,6 +55,19 @@ namespace Eternia.Content.UI
                 return true;
             }
 
+            // Out of the way while the player is DOING a step: talking to the Eternal (the
+            // dialog box sits exactly where this panel does -- owner: "no me deja hablar... porque
+            // tapa el recuadro de conversacion"), in the inventory (crafting, equipping) or in the
+            // settings (binding the keys). The checklist is for the "what now?" in between.
+            if (player.talkNPC >= 0 ||
+                Main.playerInventory ||
+                Main.ingameOptionsWindow ||
+                Main.InGameUI.IsVisible ||
+                Main.mapFullscreen)
+            {
+                return true;
+            }
+
             DrawChecklist(Main.spriteBatch, FirstSteps.Current(player));
 
             return true;

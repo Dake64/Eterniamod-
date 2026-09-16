@@ -60,6 +60,12 @@ if ($player -notmatch 'sayIn = SayAfterTicks;' -or $player -notmatch 'public ove
 if ($ui -notmatch '"Eternia: First Steps"') { throw "FirstStepsUI must register its interface layer." }
 if ($ui -notmatch '!EterniaUI\.ShouldDrawWorldOverlay\(player\) \|\| !FirstSteps\.InFirstSteps\(player\)') { throw "The checklist hides while a panel is open and once a class Soul is active." }
 if ($ui -notmatch 'FirstSteps\.Current\(player\)') { throw "The checklist lights the current step." }
+# Owner: "no me deja hablar el first steps con el npc porque tapa el recuadro de conversacion".
+# The panel sits where the NPC dialog box opens, so it steps aside while the player is doing a
+# step: talking, in the inventory (crafting, equipping), in the settings (binding keys), the map.
+if ($ui -notmatch 'player\.talkNPC >= 0 \|\|\s*Main\.playerInventory \|\|\s*Main\.ingameOptionsWindow \|\|\s*Main\.InGameUI\.IsVisible \|\|\s*Main\.mapFullscreen') {
+    throw "The checklist must hide while talking to an NPC, in the inventory, in the settings or on the map -- it covered the Eternal's dialog box."
+}
 if ($ui -notmatch 'EterniaUI\.GetTopCenterPanel\(PanelWidth, height, 104\)') { throw "The checklist sits under the EXP bar row (top-center, below 96 px)." }
 if ($ui -cmatch 'TALK TO ME' -or $ui -match 'FindFirstNPC' -or $ui -match 'ClampWorldAnchored') { throw "The tag over the Eternal was removed on the owner's request; the checklist is the whole UI." }
 # The panel chrome (EterniaUI.DrawPanel) draws a title band with a rule under it. The list used
