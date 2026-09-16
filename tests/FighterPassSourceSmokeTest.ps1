@@ -24,6 +24,7 @@ function Defense-Total($src, $name) {
 $fighter  = Read-File (Join-Path $repoRoot "Content\Players\FighterPlayer.cs")
 $skill    = Read-File (Join-Path $repoRoot "Content\Players\FighterSkillPlayer.cs")
 $punch    = Read-File (Join-Path $repoRoot "Content\Projectiles\FighterPunchProjectile.cs")
+$remate   = Read-File (Join-Path $repoRoot "Content\Projectiles\FighterRemateProjectile.cs")
 $registry = Read-File (Join-Path $repoRoot "Content\Passives\PassiveRegistry.cs")
 $hjson    = Read-File (Join-Path $repoRoot "en-US.hjson")
 
@@ -32,8 +33,9 @@ $hjson    = Read-File (Join-Path $repoRoot "en-US.hjson")
 foreach ($say in @('"ON COOLDOWN"', 'COMBO {fighter.Combo}/{MinCombo}', '"NOTHING IN REACH"', 'REMATE x{spent}!')) {
     if ($skill -notmatch [regex]::Escape($say)) { throw "The Remate must announce '$say' (a silent key reads as broken)." }
 }
-if ($skill.IndexOf("CountTargetsInRange(radius) == 0") -gt $skill.IndexOf("int spent = fighter.Combo;")) {
-    throw "The Remate must check for targets BEFORE spending the chain."
+$pathCheck = $skill.IndexOf("!AnyTargetInPath(direction, radius)")
+if ($pathCheck -lt 0 -or $pathCheck -gt $skill.IndexOf("int spent = fighter.Combo;")) {
+    throw "The Remate must check for a target in the fist's path BEFORE spending the chain."
 }
 foreach ($hook in @("AccRemateDamageMult = 1f;", "AccRemateRefundFraction = 0f;", "AccRemateRadiusBonus = 0f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer.ResetEffects must reset '$hook'." }
@@ -135,7 +137,7 @@ $reads = @{
     "Haymaker"       = @{ Src = $fighter; P = 'HasActivePassive\("Haymaker"\)\)\s*\{\s*return 0\.15f;' }
     "Second Wind"    = @{ Src = $skill;   P = 'HasActivePassive\("Second Wind"\)[\s\S]{0,120}statLifeMax2 \* 0\.01f \* System\.Math\.Min\(5, spent / 10\)' }
     "Sure Footing"   = @{ Src = $fighter; P = 'HasActivePassive\("Sure Footing"\)\)\s*\{\s*keep = System\.Math\.Max\(keep, 2f / 3f\);' }
-    "Knockout"       = @{ Src = $skill;   P = 'knockout && !npc\.boss[\s\S]{0,140}BuffID\.Confused, 120' }
+    "Knockout"       = @{ Src = $remate;  P = 'Projectile\.ai\[1\] > 0f && !target\.boss[\s\S]{0,140}BuffID\.Confused, 120' }
     "Relentless"     = @{ Src = $skill;   P = 'HasActivePassive\("Relentless"\) \? System\.Math\.Min\(10, spent\) : 0' }
     "Rope-a-Dope"    = @{ Src = $fighter; P = 'HasActivePassive\("Rope-a-Dope"\)\)\s*\{\s*Player\.endurance \+= 0\.08f;' }
     "One-Two"        = @{ Src = $fighter; P = 'HasActivePassive\("One-Two"\)[\s\S]{0,260}\+\+streakHits % 3 == 0' }

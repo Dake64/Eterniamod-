@@ -21,6 +21,24 @@ M-DD - Decision
 ```
 
 
+## 2026-09-16 - Cada subclase tiene su propio VERBO de habilidad; el Peleador lanza, no irradia
+
+- Estado: Aceptada (dueno: "eso no seria similar al espadachin" y luego "hazlo").
+- Contexto: el Remate era una onda alrededor del jugador que gastaba el Combo: recurso, Q,
+  area propia. La Ejecucion Carmesi del Espadachin es recurso, Q, area propia. Cambiar numeros
+  no separa dos habilidades con la misma forma.
+- Decision: la habilidad de cada subclase debe diferir en FORMA, no solo en cifras. El
+  Espadachin limpia una zona de lo que sangra (radial, condicional); el Peleador lanza el
+  Gancho: dirigido al cursor, al primer enemigo, lo levanta del suelo, salpica poco alrededor y
+  devuelve la mitad si falla. Los ganchos de equipo y nodos (dano, alcance, aturdir, quedarse
+  Combo, curar, cooldown, reembolso) se conservan: mapean a un golpe dirigido sin perder nada.
+- Consecuencias: contra grupos el Peleador ya no tiene AoE gratis (a cambio elige objetivo y
+  direccion); contra jefes es igual de util. Al pasar las demas subclases, revisar que su
+  habilidad no repita el verbo de otra.
+- Archivos relacionados: Content\Players\FighterSkillPlayer.cs,
+  Content\Projectiles\FighterRemateProjectile.cs, Content\Projectiles\FistBurst.cs,
+  tools\gen_punches.ps1, tests\FighterComboSourceSmokeTest.ps1.
+
 ## 2026-09-16 - Una rama de pasivas paga desde el primer punto, antes de la promocion
 
 - Estado: Aceptada (reporte del dueno: "todas las pasivas ayudan al combo pero no te sirve si

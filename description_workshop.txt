@@ -97,5 +97,10 @@ CHANGELOG
   to slow it later. And a new Combo readout: the count pops on every hit and climbs in colour
   to gold at the peak (MAX), a REMATE tag when the finisher is ready, and a 13-segment window
   meter that reddens and flickers as the drain accelerates.
+- Fighter: the Remate is the GANCHO now. It was a shockwave around you -- the Swordsman's
+  execution in other clothes. Now the skill key throws a huge fist at your cursor, up to 14
+  tiles: the first enemy it meets takes 30 + 10 x Combo and is launched into the air, whatever
+  stands beside the impact takes half, and a fist that finds nothing gives half the Combo
+  back. You choose the target and the direction.
 0.1
 - First public build.

@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - El Remate es el Gancho: un puno lanzado al cursor, no una onda alrededor
+
+- Dueno: "eso no seria similar al espadachin" (y despues "hazlo"). Cierto: construir un recurso
+  pegando, pulsar Q y golpear todo alrededor era el mismo verbo que la Ejecucion Carmesi.
+- FighterSkillPlayer: al pulsar Q (Combo >= 8, sin cooldown) lanza FighterRemateProjectile
+  (nuevo) hacia el cursor (SafeNormalize con el facing de respaldo), hasta el alcance (220 px,
+  + Titanfist, x1,5 con Follow-Through). NOTHING IN REACH ahora significa "nadie en la
+  TRAYECTORIA": AnyTargetInPath mide la distancia al eje del vuelo (medio ancho del puno + medio
+  tamano del enemigo), antes de gastar. Dano 30 + 10 x Combo x AccRemateDamageMult; empuje 12
+  (un lanzador: vanilla eleva tres cuartos del empuje y empuja el resto, escalado por
+  knockBackResist, asi que los jefes no se mueven). ai[0] Combo gastado, ai[1] Knockout, ai[2]
+  alcance.
+- FighterRemateProjectile: 48x48, penetrate 1 con inmunidad local (el PRIMER enemigo, una
+  vez), tileCollide, timeLeft = alcance entre velocidad (24 px por tick) recortado en el primer
+  AI en todos los clientes (ai[2] viaja; timeLeft no), rotacion knuckles-first, estela de 6
+  afterimages y polvo dorado. Al impactar: FINISHER!, Knockout via FistEffects.Inflict (no
+  jefes) y un FistBurst de 4 bloques con la mitad del dano que salta al lanzado (indice en
+  localAI[1]; FistBurst.CanHitNPC lo respeta -- los golpes se deciden en el cliente dueno). Si
+  muere sin tocar a nadie devuelve la mitad del Combo (AddCombo, solo dueno).
+- Sprite: tools\gen_punches.ps1 escribe Content\Projectiles\FighterRemateProjectile.png (48 px,
+  el puno grande naranja con nudillos de oro y chispas).
+- Textos: nodos Follow-Through y Knockout reescritos, la leccion del Despertar del Peleador
+  dice "throw the Gancho at your cursor". Guia (md y artefacto v8) y changelog de las
+  descripciones al dia.
+- Tests: FighterCombo pinea el gancho (sin SimpleStrikeNPC, direccion al cursor, AnyTargetInPath
+  antes de gastar, formula, empuje 12 y ai[0..2], penetrate 1, timeLeft por alcance, salpicadura
+  con exclusion, CanHitNPC de FistBurst, reembolso, rotacion, sprite; roto 4 veces: caza).
+  FighterPass: Knockout se lee en el proyectil, el chequeo de objetivo es AnyTargetInPath.
+  Suite completa verde.
+
 ## 2026-09-16 - Las guias llegan a los jugadores: README raiz, homepage del mod y enlaces
 
 - Pregunta del dueno: "como podriamos mostrar las guias que has hecho a los jugadores porque no

@@ -40,6 +40,19 @@ namespace Eternia.Content.Projectiles
 
         public override bool PreDraw(ref Color lightColor) => false;
 
+        // A burst spawned by the gancho skips the foe the gancho itself launched: the index (+1)
+        // rides in localAI[1], set by the owner right after the spawn -- hits are decided on the
+        // owner's client, so a local field is enough.
+        public override bool? CanHitNPC(NPC target)
+        {
+            if (Projectile.localAI[1] > 0f && target.whoAmI == (int)Projectile.localAI[1] - 1)
+            {
+                return false;
+            }
+
+            return null;
+        }
+
         public override void AI()
         {
             if (Projectile.localAI[0] != 0f)

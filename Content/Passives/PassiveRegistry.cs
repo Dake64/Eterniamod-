@@ -497,7 +497,7 @@ new List<PassiveNode>()
     // Four of them are about the Remate, the finisher the branch never touched before.
     new PassiveNode(
         "Follow-Through",
-        "The Remate's shockwave reaches 50% further",
+        "The Remate's fist flies 50% further",
         4,
         "Combo",
         3,
@@ -547,7 +547,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Knockout",
-        "The Remate dazes what it hits for 2 seconds (bosses excepted)",
+        "The Remate dazes the foe it launches for 2 seconds (bosses excepted)",
         6,
         "Combo",
         3,

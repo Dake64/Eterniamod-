@@ -195,5 +195,22 @@ foreach ($f in $fists) {
   $made += @{N=$f.n;B=$bmp;F=1}
   Write-Host ("  {0,-22} {1}x{2}" -f $f.n,$bmp.Width,$bmp.Height)
 }
+# THE GANCHO (2026-09-16): the Peleador's Remate is a huge fist thrown at the cursor
+# (Content/Projectiles/FighterRemateProjectile). Twice the size of any punch, the Fighter's
+# orange with gold knuckles and a rim of sparks; drawn knuckles-up, the projectile turns it
+# along its flight. Written beside the projectile, not beside a weapon.
+$s = 22; $ox = 1; $oy = 1
+$g = NewGrid 24 24
+$m = C 'D8843A'
+$pal = @{
+  ki=(Tone 'D8843A' 0.3 0.3); line=(Hex (Mix $m ([System.Drawing.Color]::Black) 0.45)); knuckle='FFE070'; spark='FFF0A0'
+}
+Fist $g $true $true
+foreach ($p in @(@(0.06,0.3),@(0.94,0.3),@(0.02,0.55),@(0.98,0.55),@(0.5,0.02),@(0.28,0.06),@(0.72,0.06))) { Px $g (FX $p[0]) (FY $p[1]) 'spark' }
+$bmp = Finish $g $pal (Hex (Mix $m ([System.Drawing.Color]::Black) 0.6)) @('knuckle','spark')
+SavePng $bmp (Join-Path $repoRoot "Content\Projectiles\FighterRemateProjectile.png")
+$made += @{N='Gancho (Remate)';B=$bmp;F=1}
+Write-Host ("  {0,-22} {1}x{2}" -f 'FighterRemateProjectile',$bmp.Width,$bmp.Height)
+
 Montage $made (Join-Path $env:TEMP "eternia_punches_preview.png") 5 7
 Write-Host ("{0} punch sprites (preview: {1}\eternia_punches_preview.png)" -f $made.Count,$env:TEMP)

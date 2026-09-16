@@ -124,7 +124,7 @@ namespace Eternia.Content.Systems
                 // WARRIOR
                 "Fighter" => ("COMBO",
                     "Every blow feeds the chain. Never let it break.",
-                    "Land fist hits without pausing to build Combo, then press {KEY} to cash it in.",
+                    "Land fist hits without pausing to build Combo, then press {KEY} to throw the Gancho at your cursor: the first foe it meets takes it all.",
                     new Color(255, 160, 60)),
                 "Swordsman" => ("CRIMSON TRAIL",
                     "Open the wound, then bank the blood.",

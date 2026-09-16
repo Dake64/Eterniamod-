@@ -6,26 +6,39 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Projectiles;
+
 namespace Eternia.Content.Players
 {
-    // The Peleador's REMATE (finisher): the payoff for building Combo. The Skill key
-    // spends the whole Combo on a devastating point-blank shockwave whose damage
-    // scales with the Combo consumed. This is the biggest burst in the kit and the
-    // reason to chase max Combo when you are not holding Frenzy.
+    // The Peleador's REMATE (finisher): the payoff for building Combo. The Skill key spends
+    // the whole Combo on the GANCHO -- a huge fist thrown toward the cursor, as far as the
+    // reach, that hits the FIRST enemy it meets for 30 + 10 x Combo and launches it into the
+    // air; whatever stands beside the impact takes half. This is the biggest blow in the kit
+    // and the reason to chase max Combo when you are not holding Frenzy.
     //
-    // 2026-09-13, the Fighter pass: a failed press now SAYS why (the Swordsman's execution
-    // always did; the Remate used to return in silence, which reads as "the key is broken"),
-    // and the armour ladder / deep Combo nodes reach it through the Acc* hooks below.
+    // Until 2026-09-16 it was a shockwave around the player: build a resource, press Q, hit
+    // everything around you -- the Swordsman's Crimson Execution in other clothes (owner: "eso
+    // no seria similar al espadachin"). The Swordsman clears a zone of what bleeds; the
+    // Peleador now picks one foe and lifts it off the ground, and the direction is his.
+    //
+    // 2026-09-13, the Fighter pass: a failed press SAYS why (the Swordsman's execution always
+    // did; the Remate used to return in silence, which reads as "the key is broken"), and the
+    // armour ladder / deep Combo nodes reach it through the Acc* hooks below.
     public class FighterSkillPlayer : ModPlayer
     {
         public const int MinCombo = 8;
 
         private const int Cooldown = 90;
 
+        // How far the fist flies, in pixels (14 tiles).
         public const float BaseRadius = 220f;
 
+        // A launcher: vanilla knockback lifts the target by three quarters of this and pushes
+        // it along by all of it, scaled by its knockback resistance -- bosses do not move.
+        public const float LaunchKnockback = 12f;
+
         // --- Equipment hooks (reset every frame; armour re-applies them) --------------------
-        //   * AccRemateDamageMult    -- multiplies the shockwave's damage (Titanfist set);
+        //   * AccRemateDamageMult    -- multiplies the gancho's damage (Titanfist set);
         //   * AccRemateRefundFraction -- share of the Combo spent that comes straight back
         //                               (Ironchain set), so the chain restarts warm;
         //   * AccRemateRadiusBonus   -- extra reach in pixels.
@@ -74,8 +87,13 @@ namespace Eternia.Content.Players
 
             float radius = Radius();
 
+            // Where the fist goes: at the cursor. A press with the cursor on the player throws
+            // the way the player faces.
+            Vector2 direction =
+                (Main.MouseWorld - Player.Center).SafeNormalize(Vector2.UnitX * Player.direction);
+
             // Check BEFORE spending, so a mistimed press never burns the chain for nothing.
-            if (CountTargetsInRange(radius) == 0)
+            if (!AnyTargetInPath(direction, radius))
             {
                 Announce("NOTHING IN REACH", new Color(255, 170, 60));
                 SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
@@ -100,7 +118,7 @@ namespace Eternia.Content.Players
             skill.SetCooldown(
                 fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown);
 
-            PerformRemate(spent, radius);
+            Throw(spent, radius, direction);
 
             Announce($"REMATE x{spent}!", new Color(255, 190, 70));
 
@@ -122,7 +140,7 @@ namespace Eternia.Content.Players
         {
             float radius = BaseRadius + AccRemateRadiusBonus;
 
-            // Follow-Through (deep Combo node): the shockwave rolls half again as far.
+            // Follow-Through (deep Combo node): the fist flies half again as far.
             if (Player.GetModPlayer<FighterPlayer>().HasActivePassive("Follow-Through"))
             {
                 radius *= 1.5f;
@@ -131,72 +149,79 @@ namespace Eternia.Content.Players
             return radius;
         }
 
-        private static bool IsValidTarget(NPC npc, Vector2 from, float radius)
+        private static bool IsValidTarget(NPC npc)
         {
             return npc.active
                 && !npc.friendly
                 && npc.life > 0
-                && !npc.dontTakeDamage
-                && Vector2.Distance(npc.Center, from) <= radius;
+                && !npc.dontTakeDamage;
         }
 
-        private int CountTargetsInRange(float radius)
+        // Is there anything the fist would meet: an enemy within the reach along the direction,
+        // and within the fist's width (plus its own) of that line.
+        private bool AnyTargetInPath(Vector2 direction, float reach)
         {
-            int count = 0;
-
             foreach (NPC npc in Main.npc)
             {
-                if (IsValidTarget(npc, Player.Center, radius))
+                if (!IsValidTarget(npc))
                 {
-                    count++;
+                    continue;
+                }
+
+                Vector2 toTarget = npc.Center - Player.Center;
+                float along = Vector2.Dot(toTarget, direction);
+                float half = System.Math.Max(npc.width, npc.height) * 0.5f;
+
+                if (along < 0f || along > reach + half)
+                {
+                    continue;
+                }
+
+                float across = (toTarget - direction * along).Length();
+
+                if (across <= FighterRemateProjectile.HalfWidth + half)
+                {
+                    return true;
                 }
             }
 
-            return count;
+            return false;
         }
 
-        private void PerformRemate(int combo, float radius)
+        // Throw the gancho: a fist that flies the reach and dies, hitting the first foe it meets.
+        private void Throw(int combo, float reach, Vector2 direction)
         {
             int damage = (int)((30 + combo * 10) * AccRemateDamageMult);
 
             bool knockout =
                 Player.GetModPlayer<FighterPlayer>().HasActivePassive("Knockout");
 
-            SoundEngine.PlaySound(SoundID.Item14, Player.position);
+            Player.direction = direction.X < 0f ? -1 : 1;
 
-            foreach (NPC npc in Main.npc)
+            SoundEngine.PlaySound(SoundID.Item1, Player.position);
+
+            for (int i = 0; i < 20; i++)
             {
-                if (!IsValidTarget(npc, Player.Center, radius))
-                {
-                    continue;
-                }
-
-                int hitDirection =
-                    npc.Center.X >= Player.Center.X ? 1 : -1;
-
-                npc.SimpleStrikeNPC(
-                    damage, hitDirection, false, 6f, DamageClass.Melee);
-
-                // Knockout (deep Combo node): what is not a boss reels for two seconds.
-                if (knockout && !npc.boss && !NPCID.Sets.ShouldBeCountedAsBoss[npc.type])
-                {
-                    npc.AddBuff(BuffID.Confused, 120);
-                }
-
-                for (int i = 0; i < 14; i++)
-                {
-                    Dust.NewDust(
-                        npc.position, npc.width, npc.height, DustID.GoldFlame);
-                }
-
-                CombatText.NewText(npc.Hitbox, Color.Orange, "FINISHER!");
+                Dust.NewDust(Player.position, Player.width, Player.height, DustID.GoldFlame);
             }
 
-            for (int i = 0; i < 30; i++)
+            if (Player.whoAmI != Main.myPlayer)
             {
-                Dust.NewDust(
-                    Player.position, Player.width, Player.height, DustID.GoldFlame);
+                return;
             }
+
+            // The reach rides in ai[2] (synced), so every client's copy flies the same distance.
+            Projectile.NewProjectile(
+                Player.GetSource_FromThis(),
+                Player.Center,
+                direction * FighterRemateProjectile.Speed,
+                ModContent.ProjectileType<FighterRemateProjectile>(),
+                damage,
+                LaunchKnockback,
+                Player.whoAmI,
+                combo,
+                knockout ? 1f : 0f,
+                reach);
         }
 
         // Dramatic = bigger, bolder combat text that flies up over the player -- impossible

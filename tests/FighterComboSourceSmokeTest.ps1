@@ -99,14 +99,37 @@ if ($fighter -notmatch "AtMaxCombo" -or $registry -notmatch "FRENZY") {
     throw "Max Combo should grant Frenzy (Perpetual Motion keystone)."
 }
 
-# --- The Remate finisher (Skill key spends Combo) ----------------------------
+# --- The Remate finisher is the GANCHO (2026-09-16) --------------------------------------------
+# It was a shockwave around the player -- the Swordsman's Crimson Execution in other clothes
+# (owner: "eso no seria similar al espadachin"). Now the Skill key throws a huge fist at the
+# cursor, as far as the reach, that hits the FIRST foe it meets for 30 + 10 x Combo and launches
+# it; what stands beside the impact takes half. Direction is the player's; a fist that finds
+# nothing gives half the Combo back.
+$remate = Get-Content -Raw (Join-Path $c "Projectiles\FighterRemateProjectile.cs")
 if ($skill -notmatch "class FighterSkillPlayer\s*:\s*ModPlayer" -or
     $skill -notmatch "EterniaKeybinds\.SkillKey" -or
     $skill -notmatch "int spent = fighter\.Combo;" -or
-    $skill -notmatch "fighter\.Combo = kept;" -or
-    $skill -notmatch "SimpleStrikeNPC") {
-    throw "FighterSkillPlayer should spend the Combo on a Remate burst via the Skill key."
+    $skill -notmatch "fighter\.Combo = kept;") {
+    throw "FighterSkillPlayer should spend the Combo on the Remate via the Skill key."
 }
+if ($skill -match "SimpleStrikeNPC") { throw "The Remate is no longer a strike around the player; it is thrown (FighterRemateProjectile)." }
+if ($skill -notmatch '\(Main\.MouseWorld - Player\.Center\)\.SafeNormalize\(Vector2\.UnitX \* Player\.direction\)') { throw "The gancho flies toward the cursor (the facing when the cursor is on the player)." }
+if ($skill -notmatch 'private bool AnyTargetInPath\(Vector2 direction, float reach\)' -or $skill -notmatch 'FighterRemateProjectile\.HalfWidth \+ half') { throw "NOTHING IN REACH means nothing in the fist's PATH: within the reach along the direction and within the fist's width of it." }
+if ($skill -notmatch 'int damage = \(int\)\(\(30 \+ combo \* 10\) \* AccRemateDamageMult\);') { throw "The gancho's damage is 30 + 10 x Combo, times the set." }
+if ($skill -notmatch 'public const float LaunchKnockback = 12f;' -or $skill -notmatch 'LaunchKnockback,\s*Player\.whoAmI,\s*combo,\s*knockout \? 1f : 0f,\s*reach\)') {
+    throw "The gancho is thrown with a launcher's knockback (12) and carries the Combo spent, the Knockout flag and the reach in ai[0..2]."
+}
+if ($skill -notmatch 'ModContent\.ProjectileType<FighterRemateProjectile>\(\)') { throw "The Remate spawns FighterRemateProjectile." }
+if ($remate -notmatch 'Projectile\.penetrate = 1;' -or $remate -notmatch 'Projectile\.usesLocalNPCImmunity = true;') { throw "The gancho hits the FIRST foe it meets, once." }
+if ($remate -notmatch 'Projectile\.timeLeft = \(int\)System\.Math\.Ceiling\(reach / Speed\);') { throw "The gancho flies exactly the reach (ai[2]) and is gone, on every client alike." }
+if ($remate -notmatch 'ModContent\.ProjectileType<FistBurst>\(\),\s*System\.Math\.Max\(1, Projectile\.damage / 2\),' -or $remate -notmatch 'Main\.projectile\[index\]\.localAI\[1\] = target\.whoAmI \+ 1;') {
+    throw "The impact splashes half the blow through a FistBurst that skips the launched foe (its index in localAI[1])."
+}
+$burstSrc = Get-Content -Raw (Join-Path $c "Projectiles\FistBurst.cs")
+if ($burstSrc -notmatch 'public override bool\? CanHitNPC\(NPC target\)[\s\S]{0,200}target\.whoAmI == \(int\)Projectile\.localAI\[1\] - 1') { throw "FistBurst must skip the foe named in localAI[1]." }
+if ($remate -notmatch 'if \(landed \|\| Main\.myPlayer != Projectile\.owner\)[\s\S]{0,320}AddCombo\(spent / 2\)') { throw "A gancho that finds nothing gives half the Combo back (owner side, only when it did not land)." }
+if ($remate -notmatch 'Projectile\.rotation = Projectile\.velocity\.ToRotation\(\) \+ MathHelper\.PiOver2;') { throw "The fist leads with its knuckles along the flight." }
+if (-not (Test-Path (Join-Path $c "Projectiles\FighterRemateProjectile.png"))) { throw "The gancho needs its sprite (tools/gen_punches.ps1)." }
 
 # --- The drain accelerates when you stop hitting (2026-09-16) -----------------------------------
 # Owner: "que si no pegas la barra se baje mas rapido para que sientan un castigo de no pegar, en
