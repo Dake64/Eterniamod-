@@ -6,11 +6,14 @@ Core loop:
 - Spend stat points and passive points to shape your build.
 - After the Wall of Flesh, your dominant passive affinity decides your promotion.
 
-Twelve subclasses, each with its own mechanic and full arsenal:
-- Warrior: Fighter (Combo), Swordsman (Crimson Trail), Guardian (the Aura).
-- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Necromancer (Reserved Life).
-- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunner (Momentum).
-- Summoner: Beast Tamer (Ferocity), Advanced Summoner (Legion), Tech Summoner (Power Core).
+Seventeen subclasses, each with its own mechanic and arsenal:
+- Warrior: Swordsman (Crimson Trail), Fighter (Combo), Guardian (the Aura), Berserker (Rage),
+  Stunner (Impact), Yoyo Master (the String).
+- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Necromancer (Reserved Life), Arcane
+  Bard (the Refrain).
+- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunner (Momentum), Virtuoso (the
+  Volley).
+- Summoner: Beast Tamer (Ferocity), Advanced Summoner (Legion), Tech Summoner (the Power Core).
 Each subclass earns its power differently -- taming beasts, fabricating drones, fusing your own
 summons, landing perfect shots, and more.
 
@@ -36,20 +39,22 @@ FIRST STEPS (new characters)
   until your Soul is active.
 
 STATE OF THE MOD (0.2) -- what works, honestly
-- WORKS, PLAYTESTED: the core loop (Souls, EXP, stats, passives, the promotion at the Wall of
-  Flesh), the Eternal and his shop, the Boss Codex, Prototype-01 and Prototype-02, and the
-  Swordsman (Crimson Trail) from a fresh character to the Moon Lord: weapons, armour ladder,
-  accessories, passive tree. Its guide has been checked against the game.
-- WORKS, BEING PLAYTESTED: the Fighter (Combo). The kit is complete -- thirteen fist weapons,
-  each with its own signature and its own punch, an armour ladder, the Combo accessory family,
-  a full tree -- and the numbers may still move.
-- PLAYABLE, NOT BALANCE-TESTED: the other ten subclasses (Guardian, Elementalist, Cursed Mage,
-  Necromancer, Energy Gunner, Archer, Gunner, Beast Tamer, Advanced Summoner, Tech Summoner).
-  Their mechanics and arsenals are in and work; expect rough numbers. Feedback on these is what
-  we want most.
+- READY: ONE subclass -- the SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass). It is
+  finished and playtested from a fresh character to the Moon Lord: weapons, armour ladder,
+  accessories, passive tree, Hemorrhage and Annihilation. If you want the finished experience
+  today, bind a Warrior Soul and feed the Bleed branch of the passive tree.
+- IN PROGRESS: every other subclass -- Fighter, Guardian, Berserker, Stunner, Yoyo Master,
+  Elementalist, Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso,
+  Beast Tamer, Advanced Summoner, Tech Summoner.
+  They load, they have their mechanics and arsenals, and you can play them, but they are
+  unfinished, not balance-tested, and they will change. The Eternal will tell you when your
+  soul is leaning toward one of them. Feedback on them is welcome; do not expect them to
+  hold up yet.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter everyone sees, kill credit for the Codex) but it has not been
   through a full two-client test yet. Play online at your own risk and tell us what breaks.
+- The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
+  and his shop, the Boss Codex and both Prototype bosses are playtested and work.
 - Every sprite is the mod's own, drawn at Terraria's pixel scale. Saves are versioned and
   migrate across updates.
 
@@ -68,5 +73,7 @@ CHANGELOG
   jungle).
 - HUD: the EXP bar and the class panel shrink and slide clear of the inventory's coin and
   ammo columns while the inventory is open (they used to cover them).
+- The Eternal now warns you when your soul leans toward a subclass that is still in
+  progress, before the Wall of Flesh seals it.
 0.1
 - First public build.

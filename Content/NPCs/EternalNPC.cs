@@ -348,11 +348,22 @@ namespace Eternia.Content.NPCs
                 $"Your soul leans toward {affinity} ({value}).",
                 accent.R, accent.G, accent.B);
 
+            string predicted = sub.PredictedSubclass();
+
             Main.NewText(
                 Main.hardMode
-                    ? $"Feed it further and you will awaken as {sub.PredictedSubclass()}."
-                    : $"If the Wall of Flesh fell today, you would awaken as {sub.PredictedSubclass()}.",
+                    ? $"Feed it further and you will awaken as {predicted}."
+                    : $"If the Wall of Flesh fell today, you would awaken as {predicted}.",
                 accent.R, accent.G, accent.B);
+
+            // A path that is still being built (ReleaseState): said here, before the Wall seals
+            // it, because the Workshop page is not something a player rereads mid-run.
+            string note = ReleaseState.InProgressNote(predicted);
+
+            if (note.Length > 0)
+            {
+                Main.NewText(note, 255, 170, 80);
+            }
         }
 
         // ONE line about what the next milestone brings. A subclass whose mechanic changes in

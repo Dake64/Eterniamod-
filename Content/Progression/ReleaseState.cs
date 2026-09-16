@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+
+namespace Eternia.Content.Progression
+{
+    // Which subclasses are FINISHED in the published build. Owner, 2026-09-16, publishing 0.2:
+    // "la unica subclase que sirve es la del espadachin de sangrado y las demas siguen en
+    // proceso". The Workshop page says so; this is the same fact for the game itself, so the
+    // Eternal can warn a player whose soul leans toward a path that is still being built,
+    // BEFORE the Wall of Flesh seals it. Grows as subclasses are finished; the descriptions'
+    // STATE OF THE MOD must say the same (tests/ReleaseStateSourceSmokeTest.ps1).
+    public static class ReleaseState
+    {
+        public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
+        {
+            "Swordsman"
+        };
+
+        public static bool IsFinished(string subclass)
+        {
+            return !string.IsNullOrEmpty(subclass) && FinishedSubclasses.Contains(subclass);
+        }
+
+        // One sentence for a path that is still in progress; empty for a finished one.
+        public static string InProgressNote(string subclass)
+        {
+            if (IsFinished(subclass))
+            {
+                return string.Empty;
+            }
+
+            return $"Know this: {subclass} is still being built in this version -- only the " +
+                "Swordsman is finished today. It plays, but it will change.";
+        }
+    }
+}

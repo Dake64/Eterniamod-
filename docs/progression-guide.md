@@ -57,7 +57,7 @@ Equip the class Soul in an accessory slot to activate the class.
 ## 6. Wall of Flesh - the Awakening
 
 - Defeat the **Wall of Flesh**. Whichever affinity you fed the most seals your **promotion** into one
-  of twelve subclasses, and the **Awakening ceremony** plays -- naming your subclass and the new
+  of seventeen subclasses, and the **Awakening ceremony** plays -- naming your subclass and the new
   mechanic you now carry.
 - Locked in the wrong subclass? The Eternal sells the **Soul Reforge** in Hardmode: it wipes your
   passives and affinities so your subclass is decided again. It is deliberately expensive.

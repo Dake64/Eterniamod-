@@ -17,6 +17,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - Listo para publicar 0.2: solo el Espadachin esta terminado, el resto en proceso
+
+- Pedido del dueno: "acomodar todo para publicarlo, diciendo que la unica subclase que sirve es
+  la del espadachin de sangrado y las demas siguen en proceso".
+- Un solo hecho en tres sitios que deben coincidir: `Content/Progression/ReleaseState.cs`
+  (`FinishedSubclasses = { "Swordsman" }`, `InProgressNote`), las dos descripciones (STATE OF
+  THE MOD: READY = el Espadachin, IN PROGRESS = las otras dieciseis, EXPERIMENTAL = multijugador)
+  y el Eternal: al leer tu alma, si el camino previsto no esta terminado, lo dice ANTES de que
+  el Muro lo selle ("Know this: X is still being built in this version -- only the Swordsman is
+  finished today. It plays, but it will change."). La pagina del Workshop no se relee a mitad
+  de partida; el Eternal si.
+- Descubierto al escribirlo: las descripciones decian "doce subclases" y listaban doce; el roster
+  real (ClassPromotionRules) tiene DIECISIETE (ademas: Berserker, Stunner, Yoyo Master, Arcane
+  Bard, Virtuoso, todos alcanzables por afinidad). Corregido en las dos descripciones y en
+  docs/progression-guide.md; el pitch del Workshop lista las 17 con su mecanica.
+- Tests: ReleaseStateSourceSmokeTest (nuevo; roto 3 veces: caza): lee el roster de
+  ClassPromotionRules y los terminados de ReleaseState, y exige que la linea READY nombre a los
+  terminados y la IN PROGRESS a todos los demas (en las dos descripciones), que el numero
+  "seventeen" sea el del roster, y que el Eternal use InProgressNote. Suite completa verde.
+- Para publicar (el dueno, en juego): Build + Reload, Workshop > Publish, version 0.2 (ya en
+  build.txt), change notes = la entrada 0.2 del CHANGELOG. Al terminar otra subclase: anadirla a
+  FinishedSubclasses, moverla a READY en las dos descripciones, subir version y entrada.
+
 ## 2026-09-16 - La descripcion del mod dice que funciona y lleva changelog; version 0.2
 
 - Pedido del dueno (el mod ya esta en el Workshop como 0.1): "en la descripcion del mod puedes

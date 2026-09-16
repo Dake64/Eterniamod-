@@ -21,6 +21,26 @@ M-DD - Decision
 ```
 
 
+## 2026-09-16 - Lo que esta terminado se declara en UN sitio (ReleaseState) y el juego lo dice
+
+- Estado: Aceptada (pedido del dueno al publicar 0.2: "la unica subclase que sirve es la del
+  espadachin de sangrado y las demas siguen en proceso").
+- Contexto: el mod esta publicado con diecisiete caminos de promocion alcanzables y uno solo
+  terminado. Los jugadores eligen rama sin releer la pagina del Workshop, y el Muro de Carne
+  sella la eleccion.
+- Decision:
+  - ReleaseState.FinishedSubclasses es la unica fuente de que subclases estan terminadas.
+    Las descripciones (READY e IN PROGRESS) y el Eternal se derivan de ese hecho, y el test
+    ReleaseState exige que coincidan con el roster real de ClassPromotionRules.
+  - No se esconde ni se bloquea ninguna subclase: siguen jugables. Se AVISA: en la pagina, en
+    el menu de mods y en boca del Eternal antes de que el Muro selle el camino.
+  - Terminar una subclase = anadirla a FinishedSubclasses + moverla a READY en las dos
+    descripciones + subir version y entrada de changelog. El test no deja hacer solo una parte.
+- Consecuencias: la promesa publica es honesta y verificable; el numero de subclases (17) se
+  corrigio en descripciones y guia (decian doce).
+- Archivos relacionados: Content\Progression\ReleaseState.cs, Content\NPCs\EternalNPC.cs,
+  description.txt, description_workshop.txt, tests\ReleaseStateSourceSmokeTest.ps1.
+
 ## 2026-09-16 - Cada arma de puno tiene UNA firma y UNA mano; el Combo sigue siendo de la subclase
 
 - Estado: Aceptada (pedido del dueno: "haz que cada uno tenga un sprite diferente y que hagan
