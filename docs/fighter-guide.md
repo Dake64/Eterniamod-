@@ -16,8 +16,8 @@ movimiento, y lo **gasta** en un Remate.
   puntos que metes para volverte Peleador pagan desde el día uno, como los de Sangrado. La
   subclase existe desde el Muro de Carne (afinidad dominante: **Combo**) y añade el **Remate** y
   la cadena que aprende a aguantar.
-- **Distancia manda:** el puñetazo hace el 100 % a bocajarro (≤ 60 px), 80 % cerca (≤ 120), 65 %
-  a media distancia (≤ 220) y 50 % al final del alcance. Pegar **pegado** es el estilo.
+- **Distancia manda:** el puñetazo hace el 100 % a bocajarro (**≤ 10 bloques**), 80 % cerca
+  (≤ 20), 65 % a media distancia (≤ 35) y 50 % más lejos. Pegar **cerca** es el estilo.
 - **Cada puño lanza SU puñetazo y tiene SU firma:** el proyectil es la mano del arma que llevas
   (vendas, barra de nudillos, garra, guante de boxeo, cristal...) y deja el rastro de su firma;
   la firma es la única cosa que solo ese puño hace (§5). Ninguna toca el Combo.

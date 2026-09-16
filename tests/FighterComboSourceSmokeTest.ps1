@@ -92,10 +92,22 @@ if ($skill -notmatch "class FighterSkillPlayer\s*:\s*ModPlayer" -or
 }
 
 # --- Punch: full damage point-blank, much less at reach ----------------------
-if ($punch -notmatch "distance <= 60f" -or
-    $punch -notmatch "multiplier = 1f;" -or
-    $punch -notmatch "multiplier = 0.5f;") {
-    throw "FighterPunchProjectile should do full damage point-blank and ~half at the end of reach."
+# Owner, 2026-09-16: point-blank is "10 bloques aproximado", the rest scaled from it. Ten,
+# twenty, thirty-five tiles (16 px each); Combo generation reads the same point-blank band.
+if ($punch -notmatch "public const float PointBlankRange = 160f;" -or
+    $punch -notmatch "public const float CloseRange = 320f;" -or
+    $punch -notmatch "public const float MidRange = 560f;") {
+    throw "FighterPunchProjectile's bands are 160 / 320 / 560 px (10 / 20 / 35 tiles)."
 }
+if ($punch -notmatch "distance <= PointBlankRange\)[\s\S]{0,80}multiplier = 1f;" -or
+    $punch -notmatch "distance <= CloseRange\)[\s\S]{0,80}multiplier = 0\.8f;" -or
+    $punch -notmatch "distance <= MidRange\)[\s\S]{0,80}multiplier = 0\.65f;" -or
+    $punch -notmatch "multiplier = 0\.5f;") {
+    throw "FighterPunchProjectile should do 100 / 80 / 65 / 50 % across its four bands."
+}
+if ($punch -notmatch "Projectile\.Center\) <= PointBlankRange;") {
+    throw "Point-blank Combo generation (Rapid Blows, Bare-Knuckle) must use the same PointBlankRange."
+}
+if ($punch -match "<= 60f") { throw "The old 60 px point-blank is gone; use the named bands." }
 
 Write-Host "Fighter combo source smoke test passed."

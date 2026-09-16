@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - El punetazo hace el 100 % hasta 10 bloques (antes 60 px)
+
+- Pedido del dueno: "cambiar esto de la distancia y dejar el a bocajarro a 10 bloques aproximado
+  y ya cambias los demas en base a eso". A bocajarro eran 60 px (menos de 4 bloques): el 100 %
+  solo caia con el enemigo encima.
+- FighterPunchProjectile: constantes con nombre PointBlankRange 160 px (10 bloques), CloseRange
+  320 (20), MidRange 560 (35); 100, 80, 65 y 50 por ciento. La generacion de Combo a bocajarro
+  (Rapid Blows, Bare-Knuckle) lee el mismo PointBlankRange. La Gravedad del Luminite conserva su
+  "ya pegado" a 48 px: es otra cosa (el enemigo encima de ti).
+- Tests: FighterCombo pinea las tres bandas, los cuatro porcentajes, la generacion sobre
+  PointBlankRange y que no quede ningun 60f (roto 2 veces: caza). Guia (md y artefacto v5) y
+  changelog de las descripciones al dia.
+
 ## 2026-09-16 - La rama de Combo funciona pre-hardmode (como la de Sangrado)
 
 - Reporte del dueno: "todas las pasivas ayudan al combo pero no te sirve si es prehardmode hay

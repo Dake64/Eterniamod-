@@ -26,6 +26,14 @@ namespace Eternia.Content.Projectiles
 
         public float Kind => Projectile.ai[1];
 
+        // The distance bands, in pixels (16 px = one tile). Point-blank used to be 60 px -- under
+        // four tiles, which in play meant the full damage only landed with the enemy on top of
+        // you. Owner, 2026-09-16: "el a bocajarro a 10 bloques aproximado y ya cambias los demas
+        // en base a eso": ten tiles, then twenty, then thirty-five, then the end of reach.
+        public const float PointBlankRange = 160f;
+        public const float CloseRange = 320f;
+        public const float MidRange = 560f;
+
         // The fist that threw this punch, read once at spawn: its own sprite (or none) and the
         // dust it trails. Held in the projectile so a weapon swap mid-flight cannot repaint it.
         private Asset<Texture2D> fistTexture;
@@ -200,20 +208,19 @@ namespace Eternia.Content.Projectiles
             // DAMAGE MULTIPLIER
             // =============================================
 
-            // The Peleador does full damage practically hugging the enemy, and much
-            // less at the end of the punch's reach -- rewarding the risk of staying
-            // point-blank. (Close-range bonuses above 100% come from passives.)
+            // The Peleador does full damage close in, and much less at the end of the punch's
+            // reach -- rewarding staying near. (Close-range bonuses above 100% come from passives.)
             float multiplier;
 
-            if (distance <= 60f)        // point-blank
+            if (distance <= PointBlankRange)   // point-blank: ten tiles
             {
                 multiplier = 1f;
             }
-            else if (distance <= 120f)  // close
+            else if (distance <= CloseRange)   // close: twenty
             {
                 multiplier = 0.8f;
             }
-            else if (distance <= 220f)  // mid
+            else if (distance <= MidRange)     // mid: thirty-five
             {
                 multiplier = 0.65f;
             }
@@ -271,7 +278,7 @@ namespace Eternia.Content.Projectiles
             // =============================================
 
             bool pointBlank =
-                Vector2.Distance(startPosition, Projectile.Center) <= 60f;
+                Vector2.Distance(startPosition, Projectile.Center) <= PointBlankRange;
 
             fighterPlayer.AddCombo(
                 fighterPlayer.ComboGainForHit(hit.Crit, pointBlank, target));
