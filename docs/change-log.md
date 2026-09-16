@@ -66,6 +66,9 @@ Formato sugerido por entrada:
   UNBOUND, lineas de chat, chat diferido, capa y gates del UI, etiqueta con FindFirstNPC +
   ClampWorldAnchored, regalo con EQUIP, barra de EXP con tecla. FirstStepsUI anadido a las listas
   de OverlayClamp y OverlayPlayerState. Suite completa verde.
+- Mismo dia, tras verlo el dueno ("mas grande la fuente de todo first steps"): pasos a escala 0,8
+  (la UI usa 0,55-0,62), titulo y ruta a 0,72, panel de 600 px y lineas de 28; la etiqueta
+  sobre el Eternal a 0,7 en una pildora de 300 px. Pineado en el test.
 - Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
 
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)

@@ -67,6 +67,12 @@ if ($ui -notmatch 'EterniaUI\.ClampWorldAnchored\(anchor') { throw "The tag clam
 if ($ui -notmatch 'TALK TO ME') { throw "The tag says to talk to him." }
 if ($ui -notmatch 'FirstSteps\.KeybindsPath') { throw "With a key unbound, the checklist spells out where keys are bound." }
 
+# Owner, 2026-09-16, after seeing it: "mas grande la fuente de todo first steps". Read once, by
+# someone new, from across the room -- so the steps draw at 0.8, not the UI's usual 0.55-0.62.
+if ($ui -notmatch 'private const float StepScale = 0\.8f;' -or $ui -notmatch 'private const int PanelWidth = 600;' -or $ui -notmatch '"THE ETERNAL - TALK TO ME", Color\.Gold, 0\.7f\)') {
+    throw "First Steps text must stay big: steps at 0.8 in a 600 px panel, the tag at 0.7."
+}
+
 # --- 5. The gift says to equip; the EXP bar names the hub key ----------------------------------
 
 if ($eternal -notmatch 'then EQUIP it in an accessory slot') { throw "The Eternal's gift message must say to EQUIP the Soul: an unequipped Soul does nothing." }
