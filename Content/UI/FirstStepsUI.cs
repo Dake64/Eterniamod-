@@ -50,11 +50,9 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            // Out of the way while the player is DOING a step: talking to the Eternal (the
-            // dialog box sits exactly where this panel does -- owner: "no me deja hablar... porque
-            // tapa el recuadro de conversacion"), in the inventory (crafting, equipping), in the
-            // settings (binding the keys) or with an Eternia panel open. The checklist is for the
-            // "what now?" in between.
+            // Out of the way while talking to the Eternal (the dialog box sits exactly where this
+            // panel does -- owner: "no me deja hablar... porque tapa el recuadro de conversacion"),
+            // in the settings (binding the keys) or with an Eternia panel open.
             if (!EterniaUI.ShouldDrawWorldOverlay(player) ||
                 !EterniaUI.ShouldDrawHudStrip(player) ||
                 player.talkNPC >= 0 ||
@@ -83,8 +81,15 @@ namespace Eternia.Content.UI
 
             int height = ListTop + steps.Length * LineHeight + (keysUnbound ? LineHeight : 0) + BottomPad;
 
-            // Under the EXP bar row (14 + up to 82 tall), never over it.
+            // Under the EXP bar row (14 + up to 82 tall), never over it. With the inventory open it
+            // slides clear of the coin columns (the steps happen IN the inventory: craft, equip)
+            // and, on a screen with no room for that, steps aside.
             Rectangle panel = EterniaUI.GetTopCenterPanel(PanelWidth, height, 104);
+
+            if (!EterniaUI.TryPlaceClearOfInventory(ref panel, EterniaUI.TopRightReserveBelowHud))
+            {
+                return;
+            }
 
             Color accent = EterniaUI.Brand;
 

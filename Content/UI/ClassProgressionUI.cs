@@ -36,7 +36,8 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            // A top strip beside the EXP bar: same rule, it steps aside with the inventory.
+            // A top strip beside the EXP bar: same rules (settings and map hide it; the open
+            // inventory shrinks it and slides it clear of the coin columns).
             if (!EterniaUI.ShouldDrawHudStrip(player))
             {
                 return true;
@@ -103,37 +104,48 @@ namespace Eternia.Content.UI
             SpriteBatch spriteBatch =
                 Main.spriteBatch;
 
-            Rectangle panel =
-                EterniaUI.GetTopRowPanel(
-                    368,
-                    72,
+            bool compact = EterniaUI.TopStripsCompact;
+
+            if (!EterniaUI.TryGetTopRowPanel(
+                    compact ? 272 : 368,
+                    compact ? 56 : 72,
                     14,
-                    750,
-                    382);
+                    compact ? 558 : 750,
+                    compact ? 286 : 382,
+                    out Rectangle panel))
+            {
+                return true;
+            }
 
             EterniaUI.DrawPanel(spriteBatch, panel, accent, 0.82f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 $"{baseClass} -> {subclass}",
-                new Vector2(panel.X + 14, panel.Y + 11),
-                panel.Width - 28,
+                new Vector2(panel.X + (compact ? 10 : 14), panel.Y + (compact ? 8 : 11)),
+                panel.Width - (compact ? 20 : 28),
                 Color.White,
-                0.66f);
+                compact ? 0.56f : 0.66f);
+
+            int pillY = panel.Y + (compact ? 30 : 38);
+            int pillHeight = compact ? 18 : 22;
+            int statusWidth = compact ? 100 : 128;
+            int left = panel.X + (compact ? 10 : 14);
+            float pillScale = compact ? 0.42f : 0.48f;
 
             EterniaUI.DrawPill(
                 spriteBatch,
-                new Rectangle(panel.X + 14, panel.Y + 38, 128, 22),
+                new Rectangle(left, pillY, statusWidth, pillHeight),
                 status,
                 accent,
-                0.48f);
+                pillScale);
 
             EterniaUI.DrawPill(
                 spriteBatch,
-                new Rectangle(panel.X + 152, panel.Y + 38, panel.Width - 166, 22),
+                new Rectangle(left + statusWidth + 10, pillY, panel.Right - (compact ? 10 : 14) - (left + statusWidth + 10), pillHeight),
                 detail,
                 pathLocked ? accent : GetAffinityColor(dominantAffinity),
-                0.48f);
+                pillScale);
 
             return true;
         }

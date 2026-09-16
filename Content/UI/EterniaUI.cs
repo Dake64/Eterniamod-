@@ -284,17 +284,84 @@ namespace Eternia.Content.UI
         }
 
         // Gate for the HUD strips along the TOP of the screen (the EXP bar, the class panel, the
-        // first-steps checklist). They sit exactly where the vanilla inventory opens its coin and
-        // ammo columns (owner screenshot, 2026-09-16: the EXP bar covered them), and where the
-        // settings, the keybindings and the full-screen map open -- so they step aside while any
-        // of those is up. Not a world overlay: an open Eternia panel does not hide them.
+        // first-steps checklist): they step aside while the settings, the keybindings or the
+        // full-screen map are up. Not a world overlay: an open Eternia panel does not hide them.
+        // The open INVENTORY is not a reason to hide -- see TryPlaceClearOfInventory: the strips
+        // get smaller and move out of its way, and only vanish when there is no room at all.
         public static bool ShouldDrawHudStrip(Player player)
         {
             return ShouldDrawPlayerUI(player) &&
-                !Main.playerInventory &&
                 !Main.ingameOptionsWindow &&
                 !Main.InGameUI.IsVisible &&
                 !Main.mapFullscreen;
+        }
+
+        // THE TOP OF THE SCREEN WHILE THE VANILLA INVENTORY IS OPEN.
+        //
+        // The EXP bar and the class panel sit centred along the top, which is exactly where the
+        // inventory opens its coin and ammo columns (owner screenshot, 2026-09-16). Hiding them
+        // was the first answer; the owner preferred them SMALLER ("en vez de quitarlo solo lo
+        // reduces del tamano"). So while the inventory is open the strips draw COMPACT, and a
+        // strip that would still touch the inventory slides right, into the gap between the
+        // coin columns and whatever vanilla keeps at the top right (the hearts and loadout
+        // buttons on the first row; the minimap lower down). Only when even the compact strip
+        // has no room there -- a small screen, a big UI scale -- does it step aside after all.
+        //
+        // In UI-space pixels (InterfaceScaleType.UI), where the inventory's geometry is fixed
+        // whatever the UI scale.
+        public const int InventoryRightEdge = 660;
+
+        // What the top-right keeps busy, by row: hearts and loadout buttons up top, the minimap
+        // from about 95 px down.
+        public const int TopRightReserveHudRow = 500;
+        public const int TopRightReserveBelowHud = 340;
+
+        public static bool TopStripsCompact => Main.playerInventory;
+
+        // Slides rect right of the inventory when the inventory is open. False when the strip
+        // cannot fit between the inventory and the reserved top-right band: do not draw it.
+        public static bool TryPlaceClearOfInventory(ref Rectangle rect, int topRightReserve)
+        {
+            if (!Main.playerInventory)
+            {
+                return true;
+            }
+
+            if (rect.X < InventoryRightEdge)
+            {
+                rect.X = InventoryRightEdge;
+            }
+
+            return rect.Right <= Main.screenWidth - topRightReserve;
+        }
+
+        // The top row (EXP bar + class panel) placed clear of the open inventory as one piece,
+        // so the two panels never slide apart. False when the row has no room.
+        public static bool TryGetTopRowPanel(
+            int panelWidth,
+            int height,
+            int marginTop,
+            int rowWidth,
+            int offsetInRow,
+            out Rectangle panel)
+        {
+            Rectangle row =
+                new Rectangle((Main.screenWidth - rowWidth) / 2, marginTop, rowWidth, height);
+
+            if (!TryPlaceClearOfInventory(ref row, TopRightReserveHudRow))
+            {
+                panel = Rectangle.Empty;
+                return false;
+            }
+
+            panel =
+                new Rectangle(
+                    Math.Clamp(row.X + offsetInRow, 6, Math.Max(6, Main.screenWidth - panelWidth - 6)),
+                    Math.Clamp(marginTop, 8, Math.Max(8, Main.screenHeight - height - 8)),
+                    panelWidth,
+                    Math.Min(height, Math.Max(1, Main.screenHeight - 24)));
+
+            return true;
         }
 
         public static void CloseAllMajorPanels()

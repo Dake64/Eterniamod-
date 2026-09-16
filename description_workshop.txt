@@ -66,5 +66,7 @@ CHANGELOG
 - Fighter: each fist throws its own punch -- thirteen different hands, trailing their effect.
 - Fighter: fist debuffs land on enemies that are normally immune (the jungle fists poison the
   jungle).
+- HUD: the EXP bar and the class panel shrink and slide clear of the inventory's coin and
+  ammo columns while the inventory is open (they used to cover them).
 0.1
 - First public build.

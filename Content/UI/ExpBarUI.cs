@@ -14,8 +14,7 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            // A top strip: steps aside while the inventory (coins and ammo open right here), the
-            // settings or the map are up.
+            // A top strip: steps aside while the settings or the map are up.
             if (!EterniaUI.ShouldDrawHudStrip(player))
             {
                 return;
@@ -34,13 +33,22 @@ namespace Eternia.Content.UI
             Color accent =
                 Color.DeepSkyBlue;
 
-            Rectangle panel =
-                EterniaUI.GetTopRowPanel(
-                    368,
-                    hasPoints ? 82 : 56,
+            // With the inventory open the row draws compact and slides clear of the coin and
+            // ammo columns (EterniaUI.TryGetTopRowPanel); when even that has no room, not at all.
+            bool compact = EterniaUI.TopStripsCompact;
+
+            int height = compact ? (hasPoints ? 64 : 44) : (hasPoints ? 82 : 56);
+
+            if (!EterniaUI.TryGetTopRowPanel(
+                    compact ? 272 : 368,
+                    height,
                     14,
-                    750,
-                    0);
+                    compact ? 558 : 750,
+                    0,
+                    out Rectangle panel))
+            {
+                return;
+            }
 
             EterniaUI.DrawPanel(spriteBatch, panel, accent, 0.82f);
 
@@ -53,7 +61,9 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawProgressBar(
                 spriteBatch,
-                new Rectangle(panel.X + 12, panel.Y + 17, panel.Width - 24, 22),
+                compact
+                    ? new Rectangle(panel.X + 10, panel.Y + 12, panel.Width - 20, 18)
+                    : new Rectangle(panel.X + 12, panel.Y + 17, panel.Width - 24, 22),
                 progress,
                 accent,
                 label);
@@ -91,9 +101,11 @@ namespace Eternia.Content.UI
                 EterniaUI.DrawCenteredText(
                     spriteBatch,
                     hint,
-                    new Rectangle(panel.X, panel.Y + 48, panel.Width, 24),
+                    compact
+                        ? new Rectangle(panel.X, panel.Y + 36, panel.Width, 22)
+                        : new Rectangle(panel.X, panel.Y + 48, panel.Width, 24),
                     hintColor,
-                    0.56f);
+                    compact ? 0.48f : 0.56f);
             }
         }
     }

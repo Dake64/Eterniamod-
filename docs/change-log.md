@@ -86,6 +86,16 @@ Formato sugerido por entrada:
   barra es la puerta a ellos). Nada de offsets por resolucion/escala. FirstSteps lo usa tambien.
   Test ExpBarPlacement pinea el gate y su uso (roto 2 veces: caza); OverlayPlayerState acepta
   ShouldDrawHudStrip como gate valido.
+- Y despues ("que tal si en vez de quitarlo solo lo reduces del tamano"): esconder era la
+  primera respuesta; el dueno prefiere que se ACHIQUE. Con el inventario abierto la fila de
+  arriba se dibuja compacta (paneles de 272 en vez de 368, fila de 558 en vez de 750, EXP 44 o 64
+  de alto, clase 56, textos mas chicos) y, si aun asi tocaria el inventario, se desliza a la
+  derecha como UNA fila (EterniaUI.TryGetTopRowPanel y TryPlaceClearOfInventory: borde derecho
+  del inventario a 660 px de UI, reserva arriba-derecha de 500 px para corazones y loadouts).
+  Solo cuando ni asi cabe (pantallas chicas, UI grande) se esconde. First Steps hace lo mismo
+  con reserva de 340 (el minimapa) y ya no se oculta con el inventario: los pasos ocurren
+  ahi. ShouldDrawHudStrip se queda solo con ajustes, keybinds y mapa. Tests ExpBarPlacement
+  (4 pines, rotos y cazados) y FirstSteps actualizados; changelog de las descripciones al dia.
 - Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
 
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)

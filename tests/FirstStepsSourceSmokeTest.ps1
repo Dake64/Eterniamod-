@@ -61,10 +61,15 @@ if ($ui -notmatch '"Eternia: First Steps"') { throw "FirstStepsUI must register 
 if ($ui -notmatch '!EterniaUI\.ShouldDrawWorldOverlay\(player\) \|\|' -or $ui -notmatch '!FirstSteps\.InFirstSteps\(player\)\)') { throw "The checklist hides while a panel is open and once a class Soul is active." }
 if ($ui -notmatch 'FirstSteps\.Current\(player\)') { throw "The checklist lights the current step." }
 # Owner: "no me deja hablar el first steps con el npc porque tapa el recuadro de conversacion".
-# The panel sits where the NPC dialog box opens, so it steps aside while the player is doing a
-# step: talking, in the inventory (crafting, equipping), in the settings (binding keys), the map.
+# The panel sits where the NPC dialog box opens, so it steps aside while talking, and whenever
+# the top strips do (settings, keybindings, map). With the INVENTORY open it stays -- the steps
+# happen in there (craft, equip) -- sliding clear of the coin columns, or hiding on a screen
+# with no room (EterniaUI.TryPlaceClearOfInventory).
 if ($ui -notmatch '!EterniaUI\.ShouldDrawHudStrip\(player\) \|\|\s*player\.talkNPC >= 0 \|\|') {
-    throw "The checklist must hide while talking to an NPC and whenever the top strips do (inventory, settings, map) -- it covered the Eternal's dialog box."
+    throw "The checklist must hide while talking to an NPC and whenever the top strips do (settings, map) -- it covered the Eternal's dialog box."
+}
+if ($ui -notmatch 'if \(!EterniaUI\.TryPlaceClearOfInventory\(ref panel, EterniaUI\.TopRightReserveBelowHud\)\)\s*\{\s*return;') {
+    throw "With the inventory open the checklist slides clear of the coin columns (or hides when there is no room), through TryPlaceClearOfInventory."
 }
 if ($ui -notmatch 'EterniaUI\.GetTopCenterPanel\(PanelWidth, height, 104\)') { throw "The checklist sits under the EXP bar row (top-center, below 96 px)." }
 if ($ui -cmatch 'TALK TO ME' -or $ui -match 'FindFirstNPC' -or $ui -match 'ClampWorldAnchored') { throw "The tag over the Eternal was removed on the owner's request; the checklist is the whole UI." }
