@@ -45,6 +45,24 @@ foreach ($pair in @(
     if ($text -notmatch "FIRST STEPS") { throw "$($pair.Name) tells a new player the first steps (the Eternal, equip the Soul, the keys)." }
 }
 
+# The guides have no wiki (owner, 2026-09-16: "como podriamos mostrar las guias a los jugadores
+# porque no tengo wiki del mod"): they live in docs/ on the public GitHub repo, the root README
+# is the players' landing page, build.txt's homepage puts a "Visit the Mod's Homepage" button
+# on the in-game mod page, and both descriptions link the same place.
+$guidesUrl = "https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc"
+if ($build -notmatch ("(?m)^homepage = " + [regex]::Escape($guidesUrl) + "\s*$")) { throw "build.txt needs 'homepage = $guidesUrl' so the in-game mod page links the guides." }
+foreach ($pair in @(
+    @{Name="description.txt"; Content=$description},
+    @{Name="description_workshop.txt"; Content=$workshop})) {
+    if ($pair.Content -notmatch "GUIDES" -or $pair.Content -notmatch [regex]::Escape($guidesUrl)) { throw "$($pair.Name) must carry a GUIDES section pointing at $guidesUrl." }
+}
+$readme = Get-Content -Raw (Join-Path $repoRoot "README.md")
+foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "docs/fighter-guide.md")) {
+    if ($readme -notmatch [regex]::Escape($link)) { throw "The root README (the players' landing page) must link $link." }
+    if (-not (Test-Path (Join-Path $repoRoot $link))) { throw "$link is linked from the README but does not exist." }
+}
+if ($build -notmatch 'buildIgnore = .*\*\.md') { throw "The README and the guides are markdown; buildIgnore must keep *.md out of the .tmod." }
+
 # The .tmod ships whatever buildIgnore does not exclude. docs\ (650 KB) and tests\ (830 KB)
 # were being packed into the mod for nothing; tools\ was already excluded.
 foreach ($folder in @('tools', 'docs', 'tests')) {

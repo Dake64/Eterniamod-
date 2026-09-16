@@ -2,6 +2,8 @@ Eternia is an RPG overhaul built around Soul-bound class identity. Begin with an
 
 FIRST STEPS: talk to the Eternal (the robed NPC beside you) for your Empty Soul, craft it into your class Soul and EQUIP it. Keys: "Open Eternia Menu" (M) and "Class Skill" (Q); if one does nothing, bind it in Settings > Controls > Keybindings > Mod Controls.
 
+GUIDES: no wiki yet -- the guides (Swordsman, Fighter, progression; Spanish for now) are on GitHub, linked from this mod's homepage button: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
+
 STATE OF THE MOD (0.2): ONE subclass is ready -- the SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass), finished and playtested from start to Moon Lord. Every other subclass is in progress: playable, but unfinished, not balance-tested, and it will change (the Eternal warns you when your soul leans toward one). The core loop, the Eternal, the Codex and both Prototype bosses are playtested and work. Multiplayer is experimental (netcode in, not yet tested with two clients).
 
 CHANGELOG

@@ -38,6 +38,13 @@ FIRST STEPS (new characters)
   it in Settings > Controls > Keybindings > Mod Controls. The game shows these steps on screen
   until your Soul is active.
 
+GUIDES
+There is no wiki yet; the guides live on GitHub (Spanish for now) and the mod's in-game info page
+links there ("Visit the Mod's Homepage"):
+- All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
+- Swordsman (the finished subclass): https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/docs/swordsman-guide.md
+- Fighter: https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/docs/fighter-guide.md
+
 STATE OF THE MOD (0.2) -- what works, honestly
 - READY: ONE subclass -- the SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass). It is
   finished and playtested from a fresh character to the Moon Lord: weapons, armour ladder,

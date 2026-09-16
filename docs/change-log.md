@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - Las guias llegan a los jugadores: README raiz, homepage del mod y enlaces
+
+- Pregunta del dueno: "como podriamos mostrar las guias que has hecho a los jugadores porque no
+  tengo wiki del mod". Los artefactos de claude.ai son privados de su cuenta; el repo de GitHub
+  (github.com/Dake64/Eterniamod-) es publico y GitHub renderiza Markdown con tablas.
+- README.md en la raiz (nuevo; *.md sigue fuera del .tmod por buildIgnore): la pagina de
+  entrada para jugadores -- que es el mod, estado 0.2, tabla con las tres guias
+  (docs/progression-guide.md, docs/swordsman-guide.md, docs/fighter-guide.md), los primeros
+  pasos, como reportar. Enlaza a docs/README.md para quien continue el desarrollo.
+- build.txt: homepage = la rama en GitHub. tModLoader pone con eso el boton "Visit the Mod's
+  Homepage" en la pagina del mod dentro del juego: el jugador llega a las guias sin salir.
+- description_workshop.txt y description.txt: seccion GUIDES con los enlaces (la pagina del
+  Workshop los vuelve clicables).
+- Los enlaces apuntan a la rama soul-penalty-english-townnpc porque master esta atrasado; si
+  algun dia se fusiona, cambiar la URL en build.txt, las dos descripciones y el test.
+- Test: ModMetadata pinea homepage, la seccion GUIDES en las dos descripciones, que el README
+  enlace las tres guias y que existan, y que *.md siga en buildIgnore (roto 2 veces: caza).
+- Pendiente del dueno: git push de la rama (los enlaces dan 404 hasta entonces) y Build +
+  Reload + republicar para que el boton y la descripcion salgan.
+- Siguiente paso posible: una pestana Guia dentro del hub del mod (en ingles, resumida), para
+  no depender de un navegador. Es trabajo de una sesion; no se hizo aqui.
+
 ## 2026-09-16 - La ventana del Combo se vacia acelerando, y un lector de Combo nuevo
 
 - Pedido del dueno: "mejorar lo visual de cuando sale el combo y la barra, siento que esta muy
