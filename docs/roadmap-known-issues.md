@@ -105,9 +105,9 @@ Checklist:
 - Confirmar que todos los items nuevos tienen textura o fallback valido.
 - Confirmar que no queda referencia a `CartomancerSoul`.
 - Confirmar que UI no explota con screen scale.
-- Personaje nuevo (2026-09-16): la checklist FIRST STEPS bajo la barra de EXP, la etiqueta
-  TALK TO ME sobre el Eternal (y pegada al borde si esta fuera de pantalla), el chat de
-  entrada con las teclas reales; desaparece al equipar el Alma de clase.
+- Personaje nuevo (2026-09-16): la checklist FIRST STEPS bajo la barra de EXP (titulo en la
+  banda, lista debajo de la regla) y el chat de entrada con las teclas reales; desaparece al
+  equipar el Alma de clase.
 
 ## P1 (RESUELTO 2026-07-06) - Overlay clamp/position helper
 

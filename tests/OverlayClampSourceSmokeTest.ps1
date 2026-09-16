@@ -21,8 +21,7 @@ $overlays = @(
     "GunnerUI",
     "StunnerChargeUI",
     "VirtuosoUI",
-    "FighterComboUI",
-    "FirstStepsUI"    # the tag over the Eternal
+    "FighterComboUI"
 )
 
 foreach ($overlay in $overlays) {

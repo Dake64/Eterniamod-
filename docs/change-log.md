@@ -69,6 +69,12 @@ Formato sugerido por entrada:
 - Mismo dia, tras verlo el dueno ("mas grande la fuente de todo first steps"): pasos a escala 0,8
   (la UI usa 0,55-0,62), titulo y ruta a 0,72, panel de 600 px y lineas de 28; la etiqueta
   sobre el Eternal a 0,7 en una pildora de 300 px. Pineado en el test.
+- Y despues, con captura ("borra lo de la etiqueta de the eternal talk to me... no esta bien la
+  interfaz del first steps acomodalo"): la etiqueta sobre el Eternal se quita (y sale de la
+  lista de OverlayClamp). El panel estaba mal armado: DrawPanel dibuja una banda de titulo de
+  56 px con una regla debajo, y la lista empezaba DENTRO de la banda, con la regla tachando el
+  primer paso. Ahora la altura de banda se pasa explicita, el titulo va en la banda y la lista
+  empieza bajo la regla (ListTop = 56 + 14); alto = banda + lineas. Pineado en el test.
 - Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
 
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)

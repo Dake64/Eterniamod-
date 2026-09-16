@@ -55,9 +55,9 @@ STATE OF THE MOD (0.2) -- what works, honestly
 
 CHANGELOG
 0.2 (2026-09-16)
-- New characters are told what to do: an on-screen First Steps checklist, a "talk to me" tag
-  over the Eternal, and a chat line naming your real key bindings -- or which keys are unbound
-  and where to bind them. "Points to spend" now names the menu key too.
+- New characters are told what to do: an on-screen First Steps checklist and a chat line
+  naming your real key bindings -- or which keys are unbound and where to bind them. "Points
+  to spend" now names the menu key too.
 - Fighter: every fist weapon has a unique signature. Padded Fists jab, Iron Knuckles pierce,
   Prospector's Gauntlets pay (Midas), Thornfist bursts spores, Molten Knuckles heat up,
   Bloodfeast feeds, the Training Gauntlet quickens your step, Mythril Brawlers rain icicles,

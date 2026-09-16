@@ -4,9 +4,9 @@ $ErrorActionPreference = "Stop"
 # mundo con el mod no hay algo que les diga que tiene q hablar con el npc y les avise de la tecla
 # que tiene q asignar". FirstSteps knows the order (talk to the Eternal -> craft the Soul -> equip
 # it -> keys bound), FirstStepsPlayer says it in chat on entering the world with the REAL
-# bindings, FirstStepsUI keeps the checklist on screen until a class Soul is active and floats a
-# "talk to me" over the Eternal, the Eternal's gift says to EQUIP the Soul, and the EXP bar's
-# "points to spend" names the hub key.
+# bindings, FirstStepsUI keeps the checklist on screen until a class Soul is active, the
+# Eternal's gift says to EQUIP the Soul, and the EXP bar's "points to spend" names the hub key.
+# (The "talk to me" tag over the Eternal was cut on the owner's request the same day.)
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $steps = Get-Content -Raw (Join-Path $repoRoot "Content\Systems\FirstSteps.cs")
@@ -55,22 +55,25 @@ if ($player -notmatch 'sayIn = SayAfterTicks;' -or $player -notmatch 'public ove
     throw "The chat is deferred to PostUpdate: at OnEnterWorld the Soul accessory has not applied yet and every veteran looks soulless."
 }
 
-# --- 4. The checklist on screen and the tag over the Eternal ------------------------------------
+# --- 4. The checklist on screen: layout inside the chrome, no tag over the Eternal -------------
 
 if ($ui -notmatch '"Eternia: First Steps"') { throw "FirstStepsUI must register its interface layer." }
 if ($ui -notmatch '!EterniaUI\.ShouldDrawWorldOverlay\(player\) \|\| !FirstSteps\.InFirstSteps\(player\)') { throw "The checklist hides while a panel is open and once a class Soul is active." }
 if ($ui -notmatch 'FirstSteps\.Current\(player\)') { throw "The checklist lights the current step." }
 if ($ui -notmatch 'EterniaUI\.GetTopCenterPanel\(PanelWidth, height, 104\)') { throw "The checklist sits under the EXP bar row (top-center, below 96 px)." }
-if ($ui -notmatch 'if \(current == FirstSteps\.Step\.TalkToEternal\)\s*\{\s*DrawEternalTag\(spriteBatch\);') { throw "While the first step is pending, a tag floats over the Eternal." }
-if ($ui -notmatch 'NPC\.FindFirstNPC\(ModContent\.NPCType<EternalNPC>\(\)\)') { throw "The tag finds the Eternal by type." }
-if ($ui -notmatch 'EterniaUI\.ClampWorldAnchored\(anchor') { throw "The tag clamps to the screen edge when the Eternal is off screen, so it points the way." }
-if ($ui -notmatch 'TALK TO ME') { throw "The tag says to talk to him." }
+if ($ui -cmatch 'TALK TO ME' -or $ui -match 'FindFirstNPC' -or $ui -match 'ClampWorldAnchored') { throw "The tag over the Eternal was removed on the owner's request; the checklist is the whole UI." }
+# The panel chrome (EterniaUI.DrawPanel) draws a title band with a rule under it. The list used
+# to start INSIDE the band, so the rule struck through the first step (the owner's screenshot):
+# the band height is passed explicitly, the title sits in it and the list starts below it.
+if ($ui -notmatch 'EterniaUI\.DrawPanel\(spriteBatch, panel, accent, 0\.9f, BandHeight\)') { throw "The checklist must pass its title band height to DrawPanel, or the rule lands on the list." }
+if ($ui -notmatch 'private const int ListTop = BandHeight \+ 14;' -or $ui -notmatch 'int y = panel\.Y \+ ListTop;') { throw "The list starts below the title band, not across its rule." }
+if ($ui -notmatch 'int height = ListTop \+ steps\.Length \* LineHeight') { throw "The panel height is the band plus the lines, so nothing is drawn outside it." }
 if ($ui -notmatch 'FirstSteps\.KeybindsPath') { throw "With a key unbound, the checklist spells out where keys are bound." }
 
 # Owner, 2026-09-16, after seeing it: "mas grande la fuente de todo first steps". Read once, by
 # someone new, from across the room -- so the steps draw at 0.8, not the UI's usual 0.55-0.62.
-if ($ui -notmatch 'private const float StepScale = 0\.8f;' -or $ui -notmatch 'private const int PanelWidth = 600;' -or $ui -notmatch '"THE ETERNAL - TALK TO ME", Color\.Gold, 0\.7f\)') {
-    throw "First Steps text must stay big: steps at 0.8 in a 600 px panel, the tag at 0.7."
+if ($ui -notmatch 'private const float StepScale = 0\.8f;' -or $ui -notmatch 'private const int PanelWidth = 600;') {
+    throw "First Steps text must stay big: steps at 0.8 in a 600 px panel."
 }
 
 # --- 5. The gift says to equip; the EXP bar names the hub key ----------------------------------

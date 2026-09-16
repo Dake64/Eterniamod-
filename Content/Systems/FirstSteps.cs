@@ -19,8 +19,8 @@ namespace Eternia.Content.Systems
     //   3. EQUIP it -- a Soul is an accessory, and an unequipped one does nothing,
     //   4. have the mod's keys bound: the hub key from level 1, the skill key from the promotion.
     //
-    // FirstStepsUI keeps the checklist on screen (and a "talk to me" over the Eternal) while a
-    // class Soul is not yet active; FirstStepsPlayer says it in chat on entering the world, with
+    // FirstStepsUI keeps the checklist on screen while a class Soul is not yet active;
+    // FirstStepsPlayer says it in chat on entering the world, with
     // the REAL bindings. After that the keys are reminded where they matter: the EXP bar's
     // "points to spend" names the hub key, and the Awakening names the skill key.
     public static class FirstSteps
