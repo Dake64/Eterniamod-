@@ -1,4 +1,4 @@
 displayName = Eternia
 author = DAKE
-version = 0.1
+version = 0.2
 buildIgnore = tools\*, docs\*, tests\*, *.md

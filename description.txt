@@ -1,1 +1,9 @@
-Eternia is an RPG overhaul built around Soul-bound class identity. Begin with an Empty Soul and bind it to Warrior, Mage, Ranger or Summoner, then grow through combat EXP, stats and passive affinities. The branch you feed decides your Hardmode promotion into one of twelve subclasses, each with its own mechanic, arsenal and way of earning its power. Face Eternia's own boss Prototype-01, track every kill in the Boss Codex, brew class potions, and ascend your Soul itself.
+Eternia is an RPG overhaul built around Soul-bound class identity. Begin with an Empty Soul and bind it to Warrior, Mage, Ranger or Summoner, then grow through combat EXP, stats and passive affinities. The branch you feed decides your Hardmode promotion into one of twelve subclasses, each with its own mechanic, arsenal and way of earning its power. Face Eternia's own bosses Prototype-01 and Prototype-02, track every kill in the Boss Codex, brew class potions, and ascend your Soul itself.
+
+FIRST STEPS: talk to the Eternal (the robed NPC beside you) for your Empty Soul, craft it into your class Soul and EQUIP it. Keys: "Open Eternia Menu" (M) and "Class Skill" (Q); if one does nothing, bind it in Settings > Controls > Keybindings > Mod Controls.
+
+STATE OF THE MOD (0.2): the core loop, the Eternal, the Codex, both Prototype bosses and the Swordsman are playtested and work; the Fighter is complete and being playtested; the other ten subclasses are playable but not balance-tested; multiplayer is experimental (netcode in, not yet tested with two clients).
+
+CHANGELOG
+0.2 (2026-09-16): First Steps guidance for new characters (on-screen checklist, tag over the Eternal, real key bindings in chat). Fighter: every fist weapon has a unique signature and its own punch; fist debuffs land on normally immune enemies.
+0.1: first public build.

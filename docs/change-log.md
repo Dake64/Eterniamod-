@@ -1,7 +1,9 @@
 ﻿# Change log de desarrollo
 
 Este archivo es para continuidad entre IAs. Registrar aqui cambios no triviales
-que quedan en el worktree.
+que quedan en el worktree. Cada cambio VISIBLE para el jugador va ademas al CHANGELOG de
+description_workshop.txt y description.txt, bajo la version actual de build.txt (el test
+ModMetadata exige que version, STATE OF THE MOD y CHANGELOG vayan a la par).
 
 Formato sugerido por entrada:
 
@@ -14,6 +16,27 @@ Formato sugerido por entrada:
 - Verificacion:
 - Pendientes/riesgos:
 ```
+
+## 2026-09-16 - La descripcion del mod dice que funciona y lleva changelog; version 0.2
+
+- Pedido del dueno (el mod ya esta en el Workshop como 0.1): "en la descripcion del mod puedes
+  agregar los cambios que hacemos y decir que si funciona y asi".
+- description_workshop.txt (pagina del Workshop) y description.txt (menu de mods) ganan tres
+  secciones: FIRST STEPS (el Eternal, craftear y EQUIPAR el Alma, las teclas y donde asignarlas),
+  STATE OF THE MOD (0.2) -- lo que funciona, con honestidad: probado (nucleo, Eternal, Codice,
+  Prototypes, Espadachin), en prueba (Peleador), jugable sin balance (las otras 10 subclases),
+  experimental (multijugador) -- y CHANGELOG (0.2 arriba, 0.1 "first public build" abajo).
+- build.txt: version 0.2 (el Workshop exige subir la version para actualizar).
+- REGLA NUEVA: cada cambio visible para el jugador se anota tambien en el CHANGELOG de las DOS
+  descripciones, bajo la version actual; al publicar, se sube la version y se abre una entrada
+  nueva. Al publicar, tModLoader pide "change notes": pegar la entrada de la version.
+- Test: ModMetadataSourceSmokeTest ya no pinea "0.1": lee la version de build.txt y exige que
+  las dos descripciones tengan STATE OF THE MOD (esa version) con playtested / not
+  balance-tested / multiplayer / experimental, un CHANGELOG que empiece por esa version con
+  fecha y conserve 0.1, y FIRST STEPS. Roto 3 veces: caza. Suite completa verde.
+- Nota: la entrada 0.2 lista lo hecho desde la publicacion segun el historial (primeros pasos,
+  firmas y punetazos de los punos, veneno del Thornfist); si el dueno publico con alguno de esos
+  ya dentro, se quita de la lista.
 
 ## 2026-09-16 - Primeros pasos: el juego dice que hables con el Eternal y que asignes las teclas
 

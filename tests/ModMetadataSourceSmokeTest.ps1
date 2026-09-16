@@ -19,9 +19,30 @@ foreach ($pair in @(
     }
 }
 
-if ($build -notmatch "displayName = Eternia" -or
-    $build -notmatch "version = 0\.1") {
-    throw "build.txt should keep the current Eternia display name and version metadata."
+if ($build -notmatch "displayName = Eternia") {
+    throw "build.txt should keep the Eternia display name."
+}
+
+# The version, the STATE OF THE MOD and the CHANGELOG move together (owner, 2026-09-16: "en la
+# descripcion del mod puedes agregar los cambios que hacemos y decir que si funciona"). Every
+# published build bumps build.txt, and both descriptions carry that version's state line and a
+# changelog entry at the top -- so nobody ships 0.3 with a page that still says 0.2.
+$version = [regex]::Match($build, '(?m)^version = (\d+\.\d+(?:\.\d+)?)\s*$').Groups[1].Value
+if ([string]::IsNullOrEmpty($version)) { throw "build.txt needs a version = X.Y line." }
+$escaped = [regex]::Escape($version)
+foreach ($pair in @(
+    @{Name="description.txt"; Content=$description},
+    @{Name="description_workshop.txt"; Content=$workshop})) {
+    $text = $pair.Content
+    if ($text -notmatch "STATE OF THE MOD \($escaped\)") { throw "$($pair.Name) must carry a 'STATE OF THE MOD ($version)' section: say what works, honestly." }
+    foreach ($word in @('playtested', 'not balance-tested', 'multiplayer', 'experimental')) {
+        if ($text -notmatch $word) { throw "$($pair.Name)'s state section should say what is $word." }
+    }
+    $changelog = [regex]::Match($text, '(?s)CHANGELOG\s*\n(.*)$').Groups[1].Value
+    if ([string]::IsNullOrEmpty($changelog)) { throw "$($pair.Name) needs a CHANGELOG section at the end." }
+    if ($changelog -notmatch ("^" + $escaped + " \(\d{4}-\d{2}-\d{2}\)")) { throw "$($pair.Name)'s CHANGELOG must start with the current version '$version (YYYY-MM-DD)': add this build's entry." }
+    if ($changelog -notmatch '(?m)^0\.1') { throw "$($pair.Name)'s CHANGELOG keeps the first public build (0.1) at the bottom." }
+    if ($text -notmatch "FIRST STEPS") { throw "$($pair.Name) tells a new player the first steps (the Eternal, equip the Soul, the keys)." }
 }
 
 # The .tmod ships whatever buildIgnore does not exclude. docs\ (650 KB) and tests\ (830 KB)
@@ -48,4 +69,4 @@ foreach ($pair in @(
     } finally { $img.Dispose() }
 }
 
-Write-Host "Mod metadata source smoke test passed."
+Write-Host "Mod metadata source smoke test passed (version $version, state and changelog in step)."

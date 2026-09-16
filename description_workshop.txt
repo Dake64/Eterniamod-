@@ -15,7 +15,8 @@ Each subclass earns its power differently -- taming beasts, fabricating drones, 
 summons, landing perfect shots, and more.
 
 More than progression:
-- The Awakening: a real ceremony when the Wall of Flesh grants your subclass.
+- The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
+  deepens again at Plantera and the Moon Lord.
 - Prototype-01 and Prototype-02: Eternia's own bosses, three-phase weapon-module machines with a
   Soul core that ruptures as they break.
 - The Boss Codex: a bestiary that tracks your kills, fastest clears, highest rarity faced, and
@@ -26,5 +27,44 @@ More than progression:
 Soul rules are strict by design: using the wrong weapon class while bound to a class Soul is heavily
 punished, and owning a class Soul without keeping one active weakens the player.
 
-This is an in-development build. Every sprite is the mod's own, drawn at Terraria's pixel scale,
-and balance is still being tuned; the foundation, class progression and vertical slice are playable.
+FIRST STEPS (new characters)
+- Talk to the Eternal, the robed NPC who appears beside you, and take your Empty Soul.
+- Craft it into your class Soul in your inventory, then EQUIP it -- a Soul is an accessory.
+- Keys: "Open Eternia Menu" (M by default) opens stats, passives and the Codex; "Class Skill"
+  (Q by default) is your subclass ability from the Wall of Flesh on. If a key does nothing, bind
+  it in Settings > Controls > Keybindings > Mod Controls. The game shows these steps on screen
+  until your Soul is active.
+
+STATE OF THE MOD (0.2) -- what works, honestly
+- WORKS, PLAYTESTED: the core loop (Souls, EXP, stats, passives, the promotion at the Wall of
+  Flesh), the Eternal and his shop, the Boss Codex, Prototype-01 and Prototype-02, and the
+  Swordsman (Crimson Trail) from a fresh character to the Moon Lord: weapons, armour ladder,
+  accessories, passive tree. Its guide has been checked against the game.
+- WORKS, BEING PLAYTESTED: the Fighter (Combo). The kit is complete -- thirteen fist weapons,
+  each with its own signature and its own punch, an armour ladder, the Combo accessory family,
+  a full tree -- and the numbers may still move.
+- PLAYABLE, NOT BALANCE-TESTED: the other ten subclasses (Guardian, Elementalist, Cursed Mage,
+  Necromancer, Energy Gunner, Archer, Gunner, Beast Tamer, Advanced Summoner, Tech Summoner).
+  Their mechanics and arsenals are in and work; expect rough numbers. Feedback on these is what
+  we want most.
+- EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
+  share, a boss damage meter everyone sees, kill credit for the Codex) but it has not been
+  through a full two-client test yet. Play online at your own risk and tell us what breaks.
+- Every sprite is the mod's own, drawn at Terraria's pixel scale. Saves are versioned and
+  migrate across updates.
+
+CHANGELOG
+0.2 (2026-09-16)
+- New characters are told what to do: an on-screen First Steps checklist, a "talk to me" tag
+  over the Eternal, and a chat line naming your real key bindings -- or which keys are unbound
+  and where to bind them. "Points to spend" now names the menu key too.
+- Fighter: every fist weapon has a unique signature. Padded Fists jab, Iron Knuckles pierce,
+  Prospector's Gauntlets pay (Midas), Thornfist bursts spores, Molten Knuckles heat up,
+  Bloodfeast feeds, the Training Gauntlet quickens your step, Mythril Brawlers rain icicles,
+  Hallowed crits burst into light, Nightfall's punch jumps to a second enemy, Plaguebringer
+  kills spread the plague, Luminite pulls foes to you, Eternal Fury gets faster with every hit.
+- Fighter: each fist throws its own punch -- thirteen different hands, trailing their effect.
+- Fighter: fist debuffs land on enemies that are normally immune (the jungle fists poison the
+  jungle).
+0.1
+- First public build.
