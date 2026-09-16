@@ -4,8 +4,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Jungle-biome tier. Secondary effect: Poisoned -- a weapon trait that never
-    // touches the Combo. NOTE: placeholder texture reused until real art exists.
+    // Jungle-biome tier.
+    //
+    // Signature -- BRAMBLE: Poisoned (6 s), and every fourth punch on a poisoned foe bursts
+    // spores that poison everything near it. The jungle fights back around your target.
     public class ThornfistGauntlets : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -30,13 +32,26 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (poison) instead of bare smoke.
+        // The punch trails its effect (poison).
         public int PunchDust => DustID.Poisoned;
 
-        // Weapon secondary effect: Poisoned (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        // Punches landed on a poisoned foe since the last burst.
+        private int onPoisoned;
+
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
         {
-            FistEffects.Inflict(target, BuffID.Poisoned, 300); // 5s
+            bool wasPoisoned = target.HasBuff(BuffID.Poisoned);
+
+            FistEffects.Inflict(target, BuffID.Poisoned, 360); // 6s
+
+            if (!wasPoisoned || ++onPoisoned < 4)
+            {
+                return;
+            }
+
+            onPoisoned = 0;
+
+            FistEffects.Burst(owner, target.Center, 70, punch.damage / 2, BuffID.Poisoned, DustID.JungleSpore);
         }
 
         public override void AddRecipes()

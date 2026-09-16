@@ -81,17 +81,15 @@ function Test-FistLine($line) {
             throw "$($entry.Name) must not touch the Combo system in code (that is the subclass's job)."
         }
 
-        # --- Secondary effect (optional) via IFistWeapon.OnPunchHit ----------
-        if ($entry.Effect) {
-            if ($c -notmatch "IFistWeapon") {
-                throw "$($entry.Name) has a secondary effect and should implement IFistWeapon."
-            }
-            if ($c -notmatch "void OnPunchHit\(") {
-                throw "$($entry.Name) should apply its effect through OnPunchHit."
-            }
-            if ($c -notmatch "FistEffects.Inflict" -and $c -notmatch "statLife") {
-                throw "$($entry.Name).OnPunchHit should apply a buff or lifesteal."
-            }
+        # --- Signature via the IFistWeapon hooks (2026-09-14: every fist has one) -------
+        if ($c -notmatch "IFistWeapon") {
+            throw "$($entry.Name) should implement IFistWeapon: every fist has a signature and its own punch."
+        }
+        if ($c -notmatch "void OnPunchHit\(" -and $c -notmatch "void ModifyPunchHit\(" -and $c -notmatch "void ConfigurePunch\(") {
+            throw "$($entry.Name) should carry its signature in OnPunchHit, ModifyPunchHit or ConfigurePunch."
+        }
+        if ($entry.Effect -and $c -notmatch "FistEffects\." -and $c -notmatch "statLife" -and $c -notmatch "ProjectileID\." -and $c -notmatch "modifiers\.") {
+            throw "$($entry.Name) is an effect fist; its signature should inflict, burst, echo, feed, rain or bend the hit."
         }
 
         # --- Damage progression ---------------------------------------------

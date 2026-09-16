@@ -4,6 +4,8 @@ $ErrorActionPreference = "Stop"
 # Gauntlets" -- the jungle fists poisoned through AddBuff, and vanilla marks the jungle's own
 # creatures immune to Poisoned. Every fist now inflicts through FistEffects.Inflict, which lifts
 # the immunity first (the Warrior's bleed rule) and, online, asks the server to do the same.
+# (2026-09-14: the signatures pass moved Ichor and lifesteal off Luminite / Eternal Fury and
+# gave the Prospector's Gauntlets Midas, so 7 fists inflict a debuff now, and no two the same.)
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $fistDir = Join-Path $repoRoot "Content\Items\Weapons\Fighter"
@@ -22,7 +24,7 @@ foreach ($file in Get-ChildItem -Path $fistDir -Filter "*.cs") {
     }
     if ($src -match 'FistEffects\.Inflict\(target, BuffID\.\w+, \d+\)') { $inflicting++ }
 }
-if ($inflicting -lt 8) { throw "Expected at least 8 fists with a FistEffects.Inflict secondary effect; found $inflicting." }
+if ($inflicting -lt 7) { throw "Expected at least 7 fists with a FistEffects.Inflict debuff (Thornfist, Molten, Mythril, Nightfall, Plaguebringer, Eternal Fury, Prospectors); found $inflicting." }
 
 # --- 2. Inflict lifts the immunity before applying, quietly online, and tells the server ----
 

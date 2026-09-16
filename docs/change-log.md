@@ -15,6 +15,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)
+
+- Pedido del dueno tras ver los 13 punetazos: "haz que cada uno tenga un sprite diferente y que
+  hagan cosas unicas". Hasta ahora los punetazos eran el mismo puno recoloreado y las armas eran
+  "un debuff N segundos" (Nightfall y Luminite el MISMO, Ichor; Hallowed con Cursed Inferno).
+- **Arte** (tools/gen_punches.ps1, 2x2): 13 MANOS distintas, no recolores: vendas (Padded), barra
+  de nudillos remachada (Iron), guantelete con placa de oro y punos de cuero (Prospector), espinas
+  y enredadera (Thornfist), roca agrietada de lava con llamas (Molten), GARRA abierta con garras de
+  hueso (Bloodfeast), guante de boxeo con cordones (Training), cristales de hielo en los nudillos
+  (Mythril), halo (Hallowed), media luna de eclipse detras (Nightfall), goteos y manchas
+  (Plaguebringer), mano de cristal facetado (Luminite), aura de puas (Eternal Fury). 26-36 px.
+- **Firmas** (IFistWeapon gana `ConfigurePunch`, `ModifyPunchHit` y `OnPunchHit(owner, target,
+  punch, hit)`; ninguna toca el Combo): Padded RAFAGA (cada 3.er acierto lanza un jab gratis a
+  1/2), Iron ATRAVIESA (penetrate 2), Prospector FIEBRE DEL ORO (Midas 5 s), Thornfist ZARZA
+  (Poisoned 6 s; 4.o golpe a envenenado = estallido de esporas 70 px 1/2 dano), Molten CALOR (On
+  Fire; +5 %/carga hasta 5 por golpes a enemigos ardiendo, se enfria a los 2 s), Bloodfeast
+  FESTIN (2 de vida 1/3, siempre bajo media vida, matar cura 10), Training JUEGO DE PIES
+  (Swiftness 1,5 s), Mythril CARAMBANOS (Frostburn; 1/2 de bajar un FrostBoltSword vanilla sobre
+  un enemigo con Frostburn, 60 %), Hallowed RADIANCIA (crit +12; el critico estalla en luz 100 px
+  60 %), Nightfall ECLIPSE (Ichor; la sombra del punetazo salta al enemigo mas cercano a 240 px,
+  60 %), Plaguebringer CONTAGIO (Venom; un envenenado que muere contagia a 120 px, 40 %), Luminite
+  GRAVEDAD (HitDirectionOverride hacia el dueno, x1,5; a <= 48 px el empuje se reduce a 1/4),
+  Eternal Fury FURIA (Shadowflame; +3 % velocidad de ataque por carga hasta 10 via
+  UseSpeedMultiplier, se va a los 1,5 s). Ichor y robo de vida salen de Luminite/Eternal Fury.
+- **Infra**: FistEffects.Burst (proyectil FistBurst invisible: hitbox de radio ai[0] tres frames,
+  golpea a cada uno una vez, anillo de polvo ai[2], debuff ai[1] via Inflict; se dimensiona en el
+  primer AI para los clientes remotos), FistEffects.Echo (un FighterPunchProjectile con su clase
+  en ai[1]: KindHand 0 / KindJab 1 / KindShadow 2; un eco nunca lanza otro eco),
+  FistEffects.NearestOtherEnemy. El punetazo pasa a inmunidad local (usesLocalNPCImmunity,
+  cooldown -1): sin eso el jab o la sombra rebotaban en los 10 frames de inmunidad vanilla del
+  dueno. La sombra se dibuja oscura y violeta (PreDraw por clase). Todo se genera en el cliente
+  dueno (Burst/Echo comprueban Main.myPlayer).
+- Tooltips de los 13 en en-US.hjson nombran la firma (el Training Gauntlet no tenia). Guia del
+  Peleador: tabla §5 rehecha con la columna "Firma" y nota en §1.
+- Tests: FistSignatureSourceSmokeTest (nuevo; roto 5 veces: caza): las 13 firmas pin a pin, ningun
+  debuff es firma de dos punos, todos tienen un gancho, la infraestructura (kinds, inmunidad
+  local, Burst/Echo/NearestOtherEnemy, FistBurst) y los tooltips. FistPunchIdentity: tabla de
+  polvos nueva y SILUETAS distintas por pares (cazo Padded vs Prospector iguales: cola de venda y
+  puno acampanado). FistArsenal: la regla de efecto pasa a "todo puno tiene firma";
+  FistEffects: 7 punos inflingen. Suite completa verde.
+- Pendiente: Build + Reload; sentir los numeros jugando (jab 1/2, calor +25 %, furia +30 %).
+
 ## 2026-09-14 - Cada puno lanza SU punetazo (13 sprites, rastro del efecto)
 
 - Pregunta del dueno: "el sprite del misil es el mismo vdd?". Si: los 13 punos lanzaban el mismo

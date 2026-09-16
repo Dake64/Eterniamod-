@@ -21,6 +21,34 @@ M-DD - Decision
 ```
 
 
+## 2026-09-16 - Cada arma de puno tiene UNA firma y UNA mano; el Combo sigue siendo de la subclase
+
+- Estado: Aceptada (pedido del dueno: "haz que cada uno tenga un sprite diferente y que hagan
+  cosas unicas").
+- Contexto: los 13 punos se diferenciaban en dano y en "un debuff N segundos"; dos compartian
+  debuff (Ichor) y el punetazo era el mismo sprite recoloreado. Los tiers se sentian como
+  numeros, no como armas.
+- Decision:
+  - Cada puno lleva una FIRMA: la unica cosa que solo el hace (una mecanica, no solo un debuff).
+    Ningun debuff es firma de dos punos. Las firmas viven en tres ganchos opcionales de
+    IFistWeapon (ConfigurePunch / ModifyPunchHit / OnPunchHit) y se construyen con piezas
+    compartidas (Inflict, Burst, Echo, NearestOtherEnemy) para que la siguiente arma cueste poco.
+  - La regla vieja sigue: un arma NUNCA toca el Combo ni el Remate (eso es de la subclase). Una
+    firma puede lanzar mas punetazos (jab, sombra) y esos construyen Combo por el camino normal,
+    pero el arma no suma ni lee Combo en codigo (FistArsenal lo prohibe).
+  - Un eco (punetazo lanzado por una firma) va marcado en ai[1] y nunca dispara otra firma que
+    lance ecos: sin cadenas infinitas, sin "dos punos = cuatro".
+  - Cada puno lanza SU MANO: forma distinta por arma (siluetas distintas por pares, no
+    recolores), pintada en su material y con el rastro de su firma.
+- Consecuencias: Luminite pierde Ichor y robo (ahora atrae); Eternal Fury pierde Ichor y robo
+  (ahora acelera); Hallowed cambia Cursed Inferno por critico radiante. Los numeros base
+  (dano, useTime, knockback, tiers) no cambian. Todo se prueba en juego: los porcentajes (jab
+  1/2, calor +25 %, furia +30 %) son la primera propuesta.
+- Archivos relacionados: Content/Items/IFistWeapon.cs, Content/Items/Weapons/Fighter/*.cs,
+  Content/Projectiles/FighterPunchProjectile.cs, Content/Projectiles/FistBurst.cs,
+  tools/gen_punches.ps1, tests/FistSignatureSourceSmokeTest.ps1,
+  tests/FistPunchIdentitySourceSmokeTest.ps1, docs/fighter-guide.md.
+
 ## 2026-09-13 - Accesorios combinados: mismos numeros en un hueco, nunca apilables con sus partes
 
 - Estado: Aceptada (pedido del dueno: "que tal si todos los accesorios los juntamos en uno").

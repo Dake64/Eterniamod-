@@ -8,7 +8,9 @@ namespace Eternia.Content.Items.Weapons.Fighter
     // Obtention (2nd pass): NOT craftable -- a prospector's find. Seeded into
     // underground chests (FighterChestLoot) with an Undead Miner trickle
     // (FighterDropsGlobalNPC) so it means exploring the caverns.
-    // NOTE: placeholder texture reused until real art exists.
+    //
+    // Signature -- GOLD FEVER: a hit leaves the foe Midas-touched (5 s): it drops more
+    // coins when it dies. The only fist that pays.
     public class ProspectorsGauntlets : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -31,6 +33,14 @@ namespace Eternia.Content.Items.Weapons.Fighter
                 ModContent.ProjectileType
                     <Eternia.Content.Projectiles.FighterPunchProjectile>();
             Item.shootSpeed = 14f;
+        }
+
+        // The punch trails coin sparkle.
+        public int PunchDust => DustID.GoldCoin;
+
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
+        {
+            FistEffects.Inflict(target, BuffID.Midas, 300); // 5s: more coins on death
         }
 
         // No recipe: obtained from underground chests / Undead Miner (see obtention).

@@ -4,8 +4,11 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Luminite tier (post-Moon Lord). Secondary effect: Ichor + light lifesteal --
-    // weapon traits that never touch the Combo. NOTE: placeholder texture reused.
+    // Luminite tier (post-Moon Lord).
+    //
+    // Signature -- GRAVITY: the knockback runs TOWARD you, so a hit drags the foe into
+    // point-blank, where the punch does its full damage; once it is there it barely moves.
+    // The only fist that brings the fight to you.
     public class LuminiteKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -30,19 +33,21 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (ichor) instead of bare smoke.
-        public int PunchDust => DustID.Ichor;
+        // The punch trails lunar charge.
+        public int PunchDust => DustID.Electric;
 
-        // Weapon secondary effect: Ichor + light lifesteal (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        public void ModifyPunchHit(Player owner, NPC target, Projectile punch, ref NPC.HitModifiers modifiers)
         {
-            FistEffects.Inflict(target, BuffID.Ichor, 300); // 5s
+            float distance = System.Math.Abs(target.Center.X - owner.Center.X);
 
-            if (owner.statLife < owner.statLifeMax2 && Main.rand.NextBool(2))
+            if (distance <= 48f)
             {
-                owner.statLife += 3;
-                owner.HealEffect(3);
+                modifiers.Knockback *= 0.25f;
+                return;
             }
+
+            modifiers.HitDirectionOverride = target.Center.X < owner.Center.X ? 1 : -1;
+            modifiers.Knockback *= 1.5f;
         }
 
         public override void AddRecipes()

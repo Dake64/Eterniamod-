@@ -4,8 +4,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Hardmode biome tier (Hallow, post-mech). Secondary effect: Cursed Inferno -- a
-    // weapon trait that never touches the Combo. NOTE: placeholder texture reused.
+    // Hardmode biome tier (Hallow, post-mech).
+    //
+    // Signature -- RADIANCE: +12 % crit, and a critical punch bursts into light that hits
+    // everything around the target (60 % damage). The only fist whose crits explode.
     public class HallowedKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -13,6 +15,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.width = 38;
             Item.height = 38;
             Item.damage = 54;
+            Item.crit = 12;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 13;
             Item.useAnimation = 13;
@@ -30,13 +33,15 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (cursed flame) instead of bare smoke.
-        public int PunchDust => DustID.CursedTorch;
+        // The punch trails light.
+        public int PunchDust => DustID.Enchanted_Gold;
 
-        // Weapon secondary effect: Cursed Inferno (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
         {
-            FistEffects.Inflict(target, BuffID.CursedInferno, 240); // 4s
+            if (hit.Crit)
+            {
+                FistEffects.Burst(owner, target.Center, 100, punch.damage * 3 / 5, 0, DustID.Enchanted_Gold);
+            }
         }
 
         public override void AddRecipes()

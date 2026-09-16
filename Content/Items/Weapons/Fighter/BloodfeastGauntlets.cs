@@ -4,11 +4,12 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Final pre-Hardmode fist weapon. Secondary effect: a very light lifesteal on some
-    // hits -- a weapon trait that never touches the Combo.
+    // Final pre-Hardmode fist weapon.
     // Obtention (2nd pass): NOT craftable -- a drop from the evil-biome boss (Brain of
     // Cthulhu / Eater of Worlds), see FighterDropsGlobalNPC.
-    // NOTE: placeholder texture reused until real art exists.
+    //
+    // Signature -- FEAST: one hit in three sips 2 life; on a foe below half health every
+    // hit does; a kill feeds you 10. The only fist that heals.
     public class BloodfeastGauntlets : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -33,17 +34,35 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (blood) instead of bare smoke.
+        // The punch trails its effect (blood).
         public int PunchDust => DustID.Blood;
 
-        // Weapon secondary effect: very light lifesteal (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
         {
-            if (owner.statLife < owner.statLifeMax2 && Main.rand.NextBool(3))
+            if (target.life <= 0)
             {
-                owner.statLife += 2;
-                owner.HealEffect(2);
+                Feed(owner, 10);
+                return;
             }
+
+            bool wounded = target.life < target.lifeMax / 2;
+
+            if (wounded || Main.rand.NextBool(3))
+            {
+                Feed(owner, 2);
+            }
+        }
+
+        private static void Feed(Player owner, int amount)
+        {
+            if (owner.statLife >= owner.statLifeMax2)
+            {
+                return;
+            }
+
+            amount = System.Math.Min(amount, owner.statLifeMax2 - owner.statLife);
+            owner.statLife += amount;
+            owner.HealEffect(amount);
         }
 
         // No recipe: dropped by the evil-biome boss (see FighterDropsGlobalNPC).

@@ -5,7 +5,10 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Items.Weapons.Fighter
 {
     // Iron-tier fist weapon: a bit more punch, same fast rhythm. Builds the Combo
-    // counter like all fists. NOTE: placeholder texture reused until real art exists.
+    // counter like all fists.
+    //
+    // Signature -- THROUGH: the punch goes through the first enemy and hits a second.
+    // Cold iron does not stop for a body.
     public class IronKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -28,6 +31,14 @@ namespace Eternia.Content.Items.Weapons.Fighter
                 ModContent.ProjectileType
                     <Eternia.Content.Projectiles.FighterPunchProjectile>();
             Item.shootSpeed = 14f;
+        }
+
+        // The punch trails iron filings.
+        public int PunchDust => DustID.Iron;
+
+        public void ConfigurePunch(Projectile punch)
+        {
+            punch.penetrate = 2;
         }
 
         public override void AddRecipes()

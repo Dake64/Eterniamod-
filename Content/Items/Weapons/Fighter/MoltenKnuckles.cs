@@ -4,9 +4,11 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Hellstone tier (Underworld). Secondary effect: sets foes On Fire! -- a weapon
-    // trait that never touches the Combo. NOTE: placeholder texture reused until real
-    // art exists.
+    // Hellstone tier (Underworld).
+    //
+    // Signature -- HEAT: On Fire! (4 s); every punch on a burning foe heats the knuckles,
+    // +5 % damage a stack up to +25 %. They cool two seconds after the last hit, so the
+    // heat belongs to whoever never stops.
     public class MoltenKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -31,13 +33,39 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (fire) instead of bare smoke.
+        // The punch trails its effect (fire).
         public int PunchDust => DustID.Torch;
 
-        // Weapon secondary effect: On Fire! (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        private int heat;       // 0..5 stacks
+        private int heatTimer;  // ticks left before the knuckles cool
+
+        public override void UpdateInventory(Player player)
         {
+            if (heat > 0 && --heatTimer <= 0)
+            {
+                heat = 0;
+            }
+        }
+
+        public void ModifyPunchHit(Player owner, NPC target, Projectile punch, ref NPC.HitModifiers modifiers)
+        {
+            if (heat > 0)
+            {
+                modifiers.SourceDamage *= 1f + 0.05f * heat;
+            }
+        }
+
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
+        {
+            bool wasBurning = target.HasBuff(BuffID.OnFire);
+
             FistEffects.Inflict(target, BuffID.OnFire, 240); // 4s
+
+            if (wasBurning)
+            {
+                heat = System.Math.Min(heat + 1, 5);
+                heatTimer = 120;
+            }
         }
 
         public override void AddRecipes()

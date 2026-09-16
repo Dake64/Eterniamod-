@@ -16,9 +16,9 @@ movimiento, y lo **gasta** en un Remate.
   **Combo**).
 - **Distancia manda:** el puñetazo hace el 100 % a bocajarro (≤ 60 px), 80 % cerca (≤ 120), 65 %
   a media distancia (≤ 220) y 50 % al final del alcance. Pegar **pegado** es el estilo.
-- **Cada puño lanza SU puñetazo:** el proyectil es la mano del arma que llevas (su material, los
-  nudillos del color de su efecto) y deja el rastro de ese efecto: humo si no tiene, veneno,
-  fuego, sangre, escarcha, icor... El rastro te dice qué hará el golpe. No cambia ningún número.
+- **Cada puño lanza SU puñetazo y tiene SU firma:** el proyectil es la mano del arma que llevas
+  (vendas, barra de nudillos, garra, guante de boxeo, cristal...) y deja el rastro de su firma;
+  la firma es la única cosa que solo ese puño hace (§5). Ninguna toca el Combo.
 - **Tecla de habilidad (Q por defecto):** el **Remate**.
 
 ## 2. El Remate
@@ -76,23 +76,27 @@ reducción de daño. La rama completa cuesta 88 puntos: sobra a propósito.
 
 ## 5. Puños por etapa
 
-| Etapa | Puño | Daño | Extra al golpear | Cómo |
-|---|---|---|---|---|
-| Inicio | Padded Fists | 8 | — | 12 madera |
-| Inicio | Iron Knuckles | 11 | — | 8 hierro + 5 madera |
-| Subterráneo | Prospector's Gauntlets | 15 | — | solo en cofres subterráneos |
-| Jungla | Thornfist Gauntlets | 17 | Veneno 5 s | 12 aguijones + 6 esporas + 2 enredadera (o Queen Bee) |
-| Hellstone | Molten Knuckles | 20 | En llamas 4 s | 12 hellstone + 5 madera |
-| Cierre pre-HM | Bloodfeast Gauntlets | 24 | roba 2 de vida (1/3) | solo dropean: Brain of Cthulhu (1/2) / Eater of Worlds |
-| Promoción | Training Gauntlet | 34 (lento) | — | regalo al volverte Peleador |
-| HM temprano | Mythril Brawlers | 42 | Frostburn 4 s | 12 mithril/oricalco + 5 madera |
-| Post-mecánicos | Hallowed Knuckles | 54 | Cursed Inferno 4 s | 12 Hallowed + 8 Almas de Luz |
-| Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | Ichor 5 s | Broken Hero Sword (Mothron, Eclipse post-Plantera) + 12 Hallowed |
-| Post-Golem | Plaguebringer Fists | 78 | Venom 5 s + Cursed Inferno 4 s | 12 Chlorophyte + 6 Beetle Husk |
-| Post-Moon Lord | Luminite Knuckles | 98 | Ichor 5 s, roba 3 (1/2) | 12 barras lunares + 5 fragmentos solares |
-| Endgame | Eternal Fury | 116 | Shadowflame 4 s + Ichor 5 s + robo | Luminite Knuckles + 6 de cada fragmento |
+Cada puño tiene **una firma**: la única cosa que solo él hace. Ninguna toca el Combo (eso lo hace la
+subclase) y ninguna repite la de otro puño. El puñetazo que lanzas es **la mano de ese puño**
+(cada una con su forma) y deja el rastro de su firma.
 
-Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por efecto.
+| Etapa | Puño | Daño | Firma | Cómo |
+|---|---|---|---|---|
+| Inicio | Padded Fists | 8 | **Ráfaga:** cada tercer puñetazo que acierta lanza un jab gratis (½ daño) | 12 madera |
+| Inicio | Iron Knuckles | 11 | **Atraviesa:** el puñetazo cruza al primer enemigo y pega a un segundo | 8 hierro + 5 madera |
+| Subterráneo | Prospector's Gauntlets | 15 | **Fiebre del oro:** Midas 5 s (sueltan más monedas al morir) | solo en cofres subterráneos |
+| Jungla | Thornfist Gauntlets | 17 | **Zarza:** Veneno 6 s; cada 4.º puñetazo a un envenenado estalla en esporas (70 px, ½ daño, veneno) | 12 aguijones + 6 esporas + 2 enredadera (o Queen Bee) |
+| Hellstone | Molten Knuckles | 20 | **Calor:** En llamas 4 s; cada puñetazo a un enemigo ardiendo calienta los nudillos, +5 % daño por carga hasta +25 % (se enfrían 2 s después del último golpe) | 12 hellstone + 5 madera |
+| Cierre pre-HM | Bloodfeast Gauntlets | 24 | **Festín:** 1 de cada 3 golpes roba 2 de vida; bajo media vida del enemigo, todos; matar cura 10 | solo dropean: Brain of Cthulhu (1/2) / Eater of Worlds |
+| Promoción | Training Gauntlet | 34 (lento) | **Juego de pies:** cada puñetazo que acierta da Swiftness 1,5 s | regalo al volverte Peleador |
+| HM temprano | Mythril Brawlers | 42 | **Carámbanos:** Frostburn 4 s; un puñetazo a un enemigo con Frostburn baja un carámbano sobre él (1 de 2, 60 % daño) | 12 mithril/oricalco + 5 madera |
+| Post-mecánicos | Hallowed Knuckles | 54 | **Radiancia:** +12 % crítico; un puñetazo crítico estalla en luz (100 px, 60 % daño a todo lo cercano) | 12 Hallowed + 8 Almas de Luz |
+| Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | **Eclipse:** Ichor 5 s; la sombra del puñetazo salta al siguiente enemigo a menos de 240 px (60 % daño) | Broken Hero Sword (Mothron, Eclipse post-Plantera) + 12 Hallowed |
+| Post-Golem | Plaguebringer Fists | 78 | **Contagio:** Venom 5 s; un envenenado que muere a puñetazos contagia a todo a 120 px (40 % daño, Venom) | 12 Chlorophyte + 6 Beetle Husk |
+| Post-Moon Lord | Luminite Knuckles | 98 | **Gravedad:** el empuje va HACIA ti: cada golpe arrastra al enemigo a bocajarro; ya pegado, casi no se mueve | 12 barras lunares + 5 fragmentos solares |
+| Endgame | Eternal Fury | 116 | **Furia:** Shadowflame 4 s; cada puñetazo que acierta apila Furia (máx. 10): +3 % velocidad de ataque por carga; se va 1,5 s después del último golpe | Luminite Knuckles + 6 de cada fragmento |
+
+Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firma.
 
 ## 6. Armadura — la escalera del Peleador (tres sets, tres identidades)
 

@@ -4,9 +4,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
-    // Hardmode boss tier (post-Plantera/Golem: Chlorophyte + Beetle Husks). Secondary
-    // effect: Venom + Cursed Inferno -- weapon traits that never touch the Combo.
-    // NOTE: placeholder texture reused until real art exists.
+    // Hardmode boss tier (post-Plantera/Golem: Chlorophyte + Beetle Husks).
+    //
+    // Signature -- CONTAGION: Venom (5 s), and a venomed foe that dies to the punch spreads
+    // the plague to everything within 120 px (40 % damage, Venom). Kills breed kills.
     public class PlaguebringerFists : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -31,14 +32,19 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.shootSpeed = 14f;
         }
 
-        // The punch trails its effect (venom) instead of bare smoke.
+        // The punch trails its effect (venom).
         public int PunchDust => DustID.Venom;
 
-        // Weapon secondary effect: Venom + Cursed Inferno (does NOT touch the Combo).
-        public void OnPunchHit(Player owner, NPC target)
+        public void OnPunchHit(Player owner, NPC target, Projectile punch, NPC.HitInfo hit)
         {
-            FistEffects.Inflict(target, BuffID.Venom, 300);         // 5s
-            FistEffects.Inflict(target, BuffID.CursedInferno, 240); // 4s
+            bool wasVenomed = target.HasBuff(BuffID.Venom);
+
+            FistEffects.Inflict(target, BuffID.Venom, 300); // 5s
+
+            if (wasVenomed && target.life <= 0)
+            {
+                FistEffects.Burst(owner, target.Center, 120, punch.damage * 2 / 5, BuffID.Venom, DustID.Venom);
+            }
         }
 
         public override void AddRecipes()

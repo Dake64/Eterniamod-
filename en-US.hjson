@@ -485,7 +485,7 @@ Mods: {
 
 			TrainingGauntlet: {
 				DisplayName: Training Gauntlet
-				Tooltip: ""
+				Tooltip: A trainer's glove. Every punch that lands puts a spring in your step (Swiftness).
 			}
 
 			TrainingShield: {
@@ -861,64 +861,64 @@ Mods: {
 
 			PaddedFists: {
 				DisplayName: Padded Fists
-				Tooltip: Wrapped knuckles. Full damage point-blank; builds Combo.
+				Tooltip: Wrapped knuckles. Every third punch that lands throws a free jab.
 			}
 
 			IronKnuckles: {
 				DisplayName: Iron Knuckles
-				Tooltip: Cold iron over the knuckles. Fast, and best up close.
+				Tooltip: Cold iron over the knuckles. The punch pierces through one enemy into the next.
 			}
 
 			ProspectorsGauntlets: {
 				DisplayName: Prospector's Gauntlets
-				Tooltip: Heavy plated fists. Get in their face for full damage.
+				Tooltip: Heavy plated fists. Hits leave foes Midas-touched, so they drop more coins.
 			}
 
 			ThornfistGauntlets: {
 				DisplayName: Thornfist Gauntlets
-				Tooltip: Barbed jungle fists. Point-blank hits leave foes Poisoned.
+				Tooltip: Barbed jungle fists. Poison on hit; every fourth punch on a poisoned foe bursts spores.
 			}
 
 			MoltenKnuckles: {
 				DisplayName: Molten Knuckles
-				Tooltip: Hellforged brawling fists. Sets foes On Fire! up close.
+				Tooltip: Hellforged fists. Set foes On Fire!; punches on a burning foe heat the knuckles, up to +25% damage.
 			}
 
 			BloodfeastGauntlets: {
 				DisplayName: Bloodfeast Gauntlets
-				Tooltip: The last fists before Hardmode. Some hits sip life back.
+				Tooltip: The last fists before Hardmode. Some hits sip life, every hit does below half health, and a kill feeds you.
 			}
 
 			MythrilBrawlers: {
 				DisplayName: Mythril Brawlers
-				Tooltip: Hardmode-forged fists. Point-blank hits inflict Frostburn.
+				Tooltip: Hardmode-forged fists. Frostburn on hit; a punch on a frostburned foe may call an icicle down on it.
 			}
 
 			HallowedKnuckles: {
 				DisplayName: Hallowed Knuckles
-				Tooltip: Blessed brawling fists. Sears foes with Cursed Inferno.
+				Tooltip: Blessed brawling fists. +12% crit; a critical punch bursts into light that hits everything nearby.
 			}
 
 			NightfallGauntlets: {
 				DisplayName: Nightfall Gauntlets
-				Tooltip: Reforged from a Broken Hero Sword. Coats foes in Ichor.
+				Tooltip: Reforged from a Broken Hero Sword. Ichor on hit; the punch's shadow jumps to the next enemy in reach.
 			}
 
 			PlaguebringerFists: {
 				DisplayName: Plaguebringer Fists
-				Tooltip: Chlorophyte-and-husk fists. Inflict Venom and Cursed Inferno.
+				Tooltip: Chlorophyte-and-husk fists. Venom on hit; a venomed foe that dies spreads the plague to everything around it.
 			}
 
 			LuminiteKnuckles: {
 				DisplayName: Luminite Knuckles
-				Tooltip: Radiant fists. Ichor on hit, and some blows steal life.
+				Tooltip: Radiant fists. Punches pull foes toward you; at point-blank they barely move.
 			}
 
 			EternalFury: {
 				DisplayName: Eternal Fury
 				Tooltip:
 					'''
-					The Peleador's ultimate fists. Shadowflame, Ichor and lifesteal.
+					The Peleador's ultimate fists. Shadowflame on hit; every landed punch stacks Fury, +3% attack speed each, up to ten.
 					The Combo's true power still comes only from the subclass.
 					'''
 			}

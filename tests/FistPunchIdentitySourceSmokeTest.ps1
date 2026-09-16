@@ -1,31 +1,34 @@
 $ErrorActionPreference = "Stop"
 
 # Every fist throws ITS OWN punch. Owner, 2026-09-14: "el sprite del misil es el mismo vdd?" --
-# all thirteen fists threw the same tan hand while every Swordsman blade had a slash of its own.
-# Now each fist ships a <Fist>_Punch.png beside its icon (tools/gen_punches.ps1: its material,
-# knuckles in the colour of its effect, later tiers a pixel bigger) and names the dust the punch
-# trails; FighterPunchProjectile reads both off the held IFistWeapon when it spawns (and once in
-# AI, for the remote clients that never see OnSpawn). None of it touches the numbers.
+# all thirteen fists threw the same tan hand while every Swordsman blade had a slash of its own
+# -- and then "haz que cada uno tenga un sprite diferente": not a recolour, a different HAND.
+# Each fist ships a <Fist>_Punch.png beside its icon (tools/gen_punches.ps1: wraps, a knuckle
+# bar, a gold plate, thorns, flames, a claw, a boxing glove, ice, a halo, a crescent, drips, a
+# crystal, an aura) and names the dust the punch trails; FighterPunchProjectile reads both off
+# the held IFistWeapon when it spawns (and once in AI, for the remote clients that never see
+# OnSpawn). None of it touches the numbers.
 
 Add-Type -AssemblyName System.Drawing
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $fistDir = Join-Path $repoRoot "Content\Items\Weapons\Fighter"
 
-# Fist -> the dust its punch trails. Bare knuckles trail smoke (the interface default); a fist
-# with an effect trails THAT effect, so the trail tells you what the hit will do.
+# Fist -> the dust its punch trails. A fist with a debuff trails THAT debuff, so the trail tells
+# you what the hit will do; the rest trail what they are made of (cloth, iron, gold, light...);
+# the bare trainer's glove keeps the interface's smoke.
 $trail = [ordered]@{
-    PaddedFists          = $null
-    IronKnuckles         = $null
-    ProspectorsGauntlets = $null
-    TrainingGauntlet     = $null
+    PaddedFists          = 'Cloud'          # wraps
+    IronKnuckles         = 'Iron'           # filings
+    ProspectorsGauntlets = 'GoldCoin'       # gold fever
+    TrainingGauntlet     = $null            # bare knuckles: smoke
     ThornfistGauntlets   = 'Poisoned'
     MoltenKnuckles       = 'Torch'
     BloodfeastGauntlets  = 'Blood'
     MythrilBrawlers      = 'IceTorch'
-    HallowedKnuckles     = 'CursedTorch'
+    HallowedKnuckles     = 'Enchanted_Gold' # light
     NightfallGauntlets   = 'Ichor'
     PlaguebringerFists   = 'Venom'
-    LuminiteKnuckles     = 'Ichor'
+    LuminiteKnuckles     = 'Electric'       # lunar charge
     EternalFury          = 'Shadowflame'
 }
 
@@ -35,6 +38,7 @@ $fists = Get-ChildItem -Path $fistDir -Filter "*.cs" | Where-Object { $_.Name -n
 if ($fists.Count -ne $trail.Count) { throw "Expected $($trail.Count) fist weapons in $fistDir; found $($fists.Count). Add the new one to the trail table (and tools/gen_punches.ps1)." }
 
 $hashes = @{}
+$masks = @{}
 foreach ($file in $fists) {
     $name = $file.BaseName
     if (-not $trail.Contains($name)) { throw "$name is not in the trail table; every fist names what its punch sheds." }
@@ -47,10 +51,10 @@ foreach ($file in $fists) {
     $expected = $trail[$name]
     $override = [regex]::Match($src, 'public int PunchDust => DustID\.(\w+);')
     if ($null -eq $expected) {
-        if ($override.Success) { throw "$name has no on-hit effect; its punch trails the default smoke, not DustID.$($override.Groups[1].Value)." }
+        if ($override.Success) { throw "$name's punch trails the interface's smoke, not DustID.$($override.Groups[1].Value); update the trail table if that changed on purpose." }
     }
     elseif (-not $override.Success -or $override.Groups[1].Value -ne $expected) {
-        throw "$name's punch should trail DustID.$expected (its effect); found '$($override.Value)'."
+        throw "$name's punch should trail DustID.$expected; found '$($override.Value)'."
     }
 
     $png = Join-Path $fistDir ($name + "_Punch.png")
@@ -60,20 +64,22 @@ foreach ($file in $fists) {
     try {
         $w = $bmp.Width; $h = $bmp.Height
         if ($w -ne $h -or $w -lt 24 -or $w -gt 36 -or ($w % 2) -ne 0) { throw "${name}_Punch.png is ${w}x${h}; a punch is a square 24..36 px at 2x2 (the 30x30 hitbox)." }
-        $opaque = 0; $sb = New-Object System.Text.StringBuilder
+        $opaque = 0; $sb = New-Object System.Text.StringBuilder; $mb = New-Object System.Text.StringBuilder
         for ($y = 0; $y -lt $h; $y += 2) { for ($x = 0; $x -lt $w; $x += 2) {
-            $p = $bmp.GetPixel($x, $y); [void]$sb.Append($p.ToArgb()); if ($p.A -gt 0) { $opaque++ }
+            $p = $bmp.GetPixel($x, $y); [void]$sb.Append($p.ToArgb()); [void]$mb.Append([int]($p.A -gt 0)); if ($p.A -gt 0) { $opaque++ }
         } }
         if ($opaque -lt 40) { throw "${name}_Punch.png has only $opaque opaque art pixels; that is not a fist." }
         $hashes[$name] = $sb.ToString()
+        $masks[$name] = "$w`:" + $mb.ToString()
     } finally { $bmp.Dispose() }
 }
 
-# --- 2. Thirteen fists, thirteen different punches ---------------------------------------------
+# --- 2. Thirteen fists, thirteen different HANDS (a different silhouette, not a recolour) -------
 
 $names = @($hashes.Keys)
 for ($i = 0; $i -lt $names.Count; $i++) { for ($j = $i + 1; $j -lt $names.Count; $j++) {
     if ($hashes[$names[$i]] -eq $hashes[$names[$j]]) { throw "$($names[$i]) and $($names[$j]) throw the same punch sprite." }
+    if ($masks[$names[$i]] -eq $masks[$names[$j]]) { throw "$($names[$i]) and $($names[$j]) throw the same shape in different colours; each fist is a different hand." }
 } }
 
 # --- 3. The interface carries sprite and dust; the projectile uses them -------------------------
@@ -91,6 +97,7 @@ if ([string]::IsNullOrEmpty($look)) { throw "FighterPunchProjectile needs LookAt
 if ($look -notmatch 'fistDust = fist\.PunchDust;' -or $look -notmatch 'fist\.PunchTexture' -or $look -notmatch 'ModContent\.HasAsset\(path\)' -or $look -notmatch 'fistTexture = ModContent\.Request<Texture2D>\(path\);') {
     throw "LookAtFist must take the fist's PunchDust and request its PunchTexture (only if the asset exists)."
 }
+if ($look -notmatch 'fist\.ConfigurePunch\(Projectile\);') { throw "LookAtFist must let the fist shape the punch (ConfigurePunch)." }
 if ($punch -notmatch 'OnSpawn\([^)]*\)\s*\{[^}]*LookAtFist\(\);' -or $punch -notmatch 'public override void AI\(\)\s*\{\s*LookAtFist\(\);') {
     throw "The punch must look at its fist in OnSpawn AND once in AI (a remote client never runs OnSpawn)."
 }

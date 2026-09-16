@@ -17,6 +17,15 @@ namespace Eternia.Content.Projectiles
 
         private Vector2 startPosition;
 
+        // What threw this punch, kept in ai[1] (synced with the spawn): the hand, or an echo a
+        // fist throws by itself -- a jab back at the target (Padded Fists), a shadow punch on
+        // to the next enemy (Nightfall). A fist reads it so an echo never throws another echo.
+        public const float KindHand = 0f;
+        public const float KindJab = 1f;
+        public const float KindShadow = 2f;
+
+        public float Kind => Projectile.ai[1];
+
         // The fist that threw this punch, read once at spawn: its own sprite (or none) and the
         // dust it trails. Held in the projectile so a weapon swap mid-flight cannot repaint it.
         private Asset<Texture2D> fistTexture;
@@ -44,6 +53,11 @@ namespace Eternia.Content.Projectiles
             Projectile.tileCollide = false;
 
             Projectile.ignoreWater = true;
+
+            // Each punch hits an enemy once, on its own clock: a jab or a shadow punch thrown
+            // right after a hit would otherwise bounce off vanilla's 10-frame owner immunity.
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = -1;
         }
 
         // =================================================
@@ -82,6 +96,9 @@ namespace Eternia.Content.Projectiles
                 {
                     fistTexture = ModContent.Request<Texture2D>(path);
                 }
+
+                // The fist's signature may shape the punch itself (the Iron Knuckles pierce).
+                fist.ConfigurePunch(Projectile);
             }
         }
 
@@ -96,11 +113,19 @@ namespace Eternia.Content.Projectiles
 
             Texture2D texture = fistTexture.Value;
 
+            // A shadow punch is the fist's shadow: dark, violet, half there. A jab is the hand.
+            Color color = lightColor;
+
+            if (Kind == KindShadow)
+            {
+                color = new Color(lightColor.R / 3, lightColor.G / 4, lightColor.B / 2, 160);
+            }
+
             Main.EntitySpriteDraw(
                 texture,
                 Projectile.Center - Main.screenPosition,
                 null,
-                lightColor,
+                color,
                 Projectile.rotation,
                 texture.Size() * 0.5f,
                 Projectile.scale,
@@ -209,6 +234,15 @@ namespace Eternia.Content.Projectiles
 
             modifiers.SourceDamage *=
                 multiplier;
+
+            // =============================================
+            // WEAPON SIGNATURE (heat, pull, crit...)
+            // =============================================
+
+            if (player.HeldItem?.ModItem is IFistWeapon fist)
+            {
+                fist.ModifyPunchHit(player, target, Projectile, ref modifiers);
+            }
         }
 
         // =================================================
@@ -243,15 +277,16 @@ namespace Eternia.Content.Projectiles
                 fighterPlayer.ComboGainForHit(hit.Crit, pointBlank, target));
 
             // =============================================
-            // WEAPON SECONDARY EFFECT (poison / fire / defense-down / lifesteal)
+            // WEAPON SIGNATURE (debuffs, jabs, bursts, icicles, the feast...)
             // =============================================
 
-            // The effect belongs to the weapon, not the punch. It never touches the
-            // Combo -- weapons evolve in damage/speed/effects, the subclass powers the
+            // The signature belongs to the weapon, not the punch. It never touches the
+            // Combo -- weapons evolve in damage/speed/signature, the subclass powers the
             // Combo. Works pre-hardmode too (it is a weapon trait, not a subclass one).
+            // The punch goes along so a fist can tell a hand punch from an echo.
             if (player.HeldItem?.ModItem is IFistWeapon fist)
             {
-                fist.OnPunchHit(player, target);
+                fist.OnPunchHit(player, target, Projectile, hit);
             }
 
             // =============================================
