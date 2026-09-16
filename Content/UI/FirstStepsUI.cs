@@ -50,20 +50,15 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            if (!EterniaUI.ShouldDrawWorldOverlay(player) || !FirstSteps.InFirstSteps(player))
-            {
-                return true;
-            }
-
             // Out of the way while the player is DOING a step: talking to the Eternal (the
             // dialog box sits exactly where this panel does -- owner: "no me deja hablar... porque
-            // tapa el recuadro de conversacion"), in the inventory (crafting, equipping) or in the
-            // settings (binding the keys). The checklist is for the "what now?" in between.
-            if (player.talkNPC >= 0 ||
-                Main.playerInventory ||
-                Main.ingameOptionsWindow ||
-                Main.InGameUI.IsVisible ||
-                Main.mapFullscreen)
+            // tapa el recuadro de conversacion"), in the inventory (crafting, equipping), in the
+            // settings (binding the keys) or with an Eternia panel open. The checklist is for the
+            // "what now?" in between.
+            if (!EterniaUI.ShouldDrawWorldOverlay(player) ||
+                !EterniaUI.ShouldDrawHudStrip(player) ||
+                player.talkNPC >= 0 ||
+                !FirstSteps.InFirstSteps(player))
             {
                 return true;
             }

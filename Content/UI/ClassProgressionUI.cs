@@ -36,7 +36,8 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            if (!EterniaUI.ShouldDrawPlayerUI(player))
+            // A top strip beside the EXP bar: same rule, it steps aside with the inventory.
+            if (!EterniaUI.ShouldDrawHudStrip(player))
             {
                 return true;
             }

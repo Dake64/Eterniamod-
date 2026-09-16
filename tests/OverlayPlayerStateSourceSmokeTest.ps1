@@ -73,7 +73,7 @@ foreach ($file in $overlayFiles) {
     # ShouldDrawWorldOverlay is the stricter gate for readouts drawn over the player in the
     # world: it calls ShouldDrawPlayerUI and additionally hides them while a full-size panel
     # (Boss Codex, passive tree...) is covering the screen. Either satisfies this check.
-    if ($content -notmatch "EterniaUI\.ShouldDraw(PlayerUI|WorldOverlay)\(player\)") {
+    if ($content -notmatch "EterniaUI\.ShouldDraw(PlayerUI|WorldOverlay|HudStrip)\(player\)") {
         throw "$file should gate on EterniaUI.ShouldDrawPlayerUI/ShouldDrawWorldOverlay before drawing player-bound overlay state."
     }
 }

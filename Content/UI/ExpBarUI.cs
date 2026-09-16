@@ -14,7 +14,9 @@ namespace Eternia.Content.UI
         {
             Player player = Main.LocalPlayer;
 
-            if (!EterniaUI.ShouldDrawPlayerUI(player))
+            // A top strip: steps aside while the inventory (coins and ammo open right here), the
+            // settings or the map are up.
+            if (!EterniaUI.ShouldDrawHudStrip(player))
             {
                 return;
             }

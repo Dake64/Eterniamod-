@@ -283,6 +283,20 @@ namespace Eternia.Content.UI
             return ShouldDrawPlayerUI(player) && !AnyMajorPanelOpen();
         }
 
+        // Gate for the HUD strips along the TOP of the screen (the EXP bar, the class panel, the
+        // first-steps checklist). They sit exactly where the vanilla inventory opens its coin and
+        // ammo columns (owner screenshot, 2026-09-16: the EXP bar covered them), and where the
+        // settings, the keybindings and the full-screen map open -- so they step aside while any
+        // of those is up. Not a world overlay: an open Eternia panel does not hide them.
+        public static bool ShouldDrawHudStrip(Player player)
+        {
+            return ShouldDrawPlayerUI(player) &&
+                !Main.playerInventory &&
+                !Main.ingameOptionsWindow &&
+                !Main.InGameUI.IsVisible &&
+                !Main.mapFullscreen;
+        }
+
         public static void CloseAllMajorPanels()
         {
             SoulUISystem.Visible = false;

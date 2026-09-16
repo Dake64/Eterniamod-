@@ -79,6 +79,13 @@ Formato sugerido por entrada:
   conversacion"): el panel esta justo donde se abre el dialogo del NPC. Se oculta mientras el
   jugador ESTA haciendo un paso: hablando (player.talkNPC >= 0), con el inventario abierto
   (craftear, equipar), en los ajustes (asignar teclas) o en el mapa. Pineado en el test.
+- Y la barra de EXP (captura: "acomodar la barra de exp sin que tape el cuadro"): la fila de
+  arriba (EXP + panel de clase) tapaba las columnas de monedas y municiones del inventario
+  vanilla. Nuevo gate EterniaUI.ShouldDrawHudStrip: las tiras de arriba se apartan con el
+  inventario, los ajustes, los keybinds o el mapa abiertos (no con los paneles del mod: la
+  barra es la puerta a ellos). Nada de offsets por resolucion/escala. FirstSteps lo usa tambien.
+  Test ExpBarPlacement pinea el gate y su uso (roto 2 veces: caza); OverlayPlayerState acepta
+  ShouldDrawHudStrip como gate valido.
 - Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
 
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)
