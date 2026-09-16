@@ -21,6 +21,24 @@ M-DD - Decision
 ```
 
 
+## 2026-09-16 - Una rama de pasivas paga desde el primer punto, antes de la promocion
+
+- Estado: Aceptada (reporte del dueno: "todas las pasivas ayudan al combo pero no te sirve si
+  es prehardmode hay que cambiar eso").
+- Contexto: para promocionar a una subclase hay que alimentar su rama durante todo pre-hardmode.
+  La rama de Sangrado siempre funciono para cualquier Guerrero; la de Combo solo para el
+  Peleador ya promocionado, asi que ~20 puntos obligatorios no hacian nada hasta el Muro.
+- Decision: la mecanica BASE de una subclase (el contador de Combo, el sangrado) y su rama de
+  pasivas funcionan para cualquier personaje de la clase base desde el primer punto. Lo que la
+  promocion anade es lo que solo la subclase tiene: su habilidad (Remate, Ejecucion Carmesi) y
+  los niveles de la mecanica (Despierta, Profunda, Perfecta). Ninguna rama puede volver a ser
+  "un contador que no da nada" antes del Muro.
+- Consecuencias: el pre-hardmode del Peleador tiene build real (con la cadena al tope los punos
+  compiten con las espadas); las demas subclases en proceso deben revisarse con esta regla
+  cuando les toque su pase.
+- Archivos relacionados: Content\Players\FighterPlayer.cs, Content\UI\FighterComboUI.cs,
+  tests\FighterComboSourceSmokeTest.ps1, tests\SubclassRuntimeGatingSourceSmokeTest.ps1.
+
 ## 2026-09-16 - Lo que esta terminado se declara en UN sitio (ReleaseState) y el juego lo dice
 
 - Estado: Aceptada (pedido del dueno al publicar 0.2: "la unica subclase que sirve es la del

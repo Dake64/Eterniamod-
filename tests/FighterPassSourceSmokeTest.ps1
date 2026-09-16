@@ -139,7 +139,7 @@ $reads = @{
     "Relentless"     = @{ Src = $skill;   P = 'HasActivePassive\("Relentless"\) \? System\.Math\.Min\(10, spent\) : 0' }
     "Rope-a-Dope"    = @{ Src = $fighter; P = 'HasActivePassive\("Rope-a-Dope"\)\)\s*\{\s*Player\.endurance \+= 0\.08f;' }
     "One-Two"        = @{ Src = $fighter; P = 'HasActivePassive\("One-Two"\)[\s\S]{0,260}\+\+streakHits % 3 == 0' }
-    "Bare-Knuckle"   = @{ Src = $fighter; P = 'pointBlank && IsActiveFighter\(\) && HasActivePassive\("Bare-Knuckle"\)\)\s*\{\s*gain \+= 1;' }
+    "Bare-Knuckle"   = @{ Src = $fighter; P = 'pointBlank && HasActivePassive\("Bare-Knuckle"\)\)\s*\{\s*gain \+= 1;' }
     "Ring General"   = @{ Src = $skill;   P = 'HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown' }
 }
 foreach ($name in $reads.Keys) {

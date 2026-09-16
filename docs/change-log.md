@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - La rama de Combo funciona pre-hardmode (como la de Sangrado)
+
+- Reporte del dueno: "todas las pasivas ayudan al combo pero no te sirve si es prehardmode hay
+  que cambiar eso". Cierto: un Guerrero tenia que meter ~20 puntos en la rama de Combo para
+  salir Peleador y hasta el Muro de Carne ninguno hacia nada (el Combo era "solo un contador"),
+  mientras que la rama de Sangrado siempre funciono para cualquier Guerrero.
+- Cambio (FighterPlayer): todos los nodos del Combo leen para cualquier Guerrero activo --
+  Combo Instinct, Limit Breaker (dano por punto), Flow State (velocidad), Perfect Rhythm
+  (movimiento), Adrenaline Rush y Sure Footing (ventana), Unbroken Chain (tope), Rapid Blows,
+  Bare-Knuckle, One-Two, Counterpunch (generacion), Thousand Cuts (conservacion), Haymaker,
+  Rope-a-Dope, Perpetual Motion. GetComboMultiplier y OnHurt pasan de IsActiveFighter a
+  IsActiveWarrior (recibir un golpe parte la cadena de cualquier Guerrero: Thousand Cuts y Sure
+  Footing importan desde ya). El HUD del Combo (FighterComboUI) se ve para cualquier Guerrero.
+- Lo que sigue siendo del Peleador promocionado: el Remate (FighterSkillPlayer y sus cinco
+  nodos, que pre-HM no hacen nada pero estan al fondo de la rama) y los niveles de la mecanica
+  (la cadena que se parte a la mitad en vez de perderse, Plantera y Moon Lord).
+- Balance esperado pre-HM: con los 8 primeros nodos (19 puntos) y la cadena al tope (30),
+  +60 % dano, +18 % velocidad, +15 % movimiento -- con punos de 8-24 de dano; un Bloodfeast al
+  tope pega como el Soulforged Sabre. Se prueba jugando.
+- Tests: FighterCombo (bloque nuevo: ningun nodo de Combo gateado por IsActiveFighter, el bloque
+  de stats corre con Combo > 0, OnHurt para cualquier Guerrero, HUD para cualquier Guerrero; y lo
+  que se queda: niveles y Remate solo del Fighter) -- roto 4 veces: caza. SubclassRuntimeGating
+  y FighterPass (Bare-Knuckle) y OverlayPlayerState (HUD) actualizados. Suite completa verde.
+- Guia del Peleador (md y artefacto v4) y changelog de las dos descripciones al dia.
+
 ## 2026-09-16 - Listo para publicar 0.2: solo el Espadachin esta terminado, el resto en proceso
 
 - Pedido del dueno: "acomodar todo para publicarlo, diciendo que la unica subclase que sirve es

@@ -11,18 +11,21 @@ namespace Eternia.Content.Players
 {
     // The Peleador's Combo.
     //
-    // PRE-HARDMODE: any Warrior using a fist weapon builds Combo, but it is ONLY a
-    // counter -- it modifies no stat. Its whole job is to teach the "keep the chain
-    // going" playstyle before the subclass exists.
+    // ANY WARRIOR using a fist weapon builds Combo, and the Combo passive branch works on it
+    // from the first point: damage, attack speed and move speed per point, a bigger cap, a
+    // longer window, faster generation, retention on hurt, Frenzy at max. Exactly as the
+    // Bleed branch works for any Warrior before the Swordsman exists.
     //
-    // HARDMODE (promoted Peleador): the SAME Combo starts interacting with the Combo
-    // passive branch (damage/attack-speed/move per point, bigger cap, longer window,
-    // faster generation, retention on hurt, Frenzy at max) -- nothing new to learn,
-    // it just "wakes up".
+    // It was not always so. Until 2026-09-16 the branch only acted for a PROMOTED Peleador,
+    // and pre-hardmode the Combo was "only a counter" -- so the twenty-odd points a Warrior
+    // had to sink into the branch to BECOME a Peleador did nothing until the Wall of Flesh
+    // (owner: "todas las pasivas ayudan al combo pero no te sirve si es prehardmode").
     //
-    // Building a hit grants Combo and refreshes the window; if you stop swinging it
-    // decays to 0. (For a promoted Peleador, taking a hit also halves it unless a
-    // passive conserves it.)
+    // What the promotion adds is what a promotion should add: the Remate (FighterSkillPlayer)
+    // and the chain learning to hold (the deepening tiers at Plantera and the Moon Lord).
+    //
+    // Building a hit grants Combo and refreshes the window; if you stop swinging it decays
+    // to 0, and taking a hit halves it unless a passive conserves it.
     public class FighterPlayer : ModPlayer
     {
         public int Combo;
@@ -33,8 +36,6 @@ namespace Eternia.Content.Players
 
         private const int BaseComboDuration = 150; // 2.5s at 60fps
 
-        // Passive modifiers only apply to a promoted Peleador; pre-hardmode the cap
-        // and window are the fixed base values.
         // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
         public int AccBonusMaxCombo;
         public int AccBonusComboDuration;
@@ -55,13 +56,13 @@ namespace Eternia.Content.Players
 
         public int EffectiveMaxCombo =>
             BaseMaxCombo +
-            (IsActiveFighter() && HasActivePassive("Unbroken Chain") ? 10 : 0) +
+            (HasActivePassive("Unbroken Chain") ? 10 : 0) +
             AccBonusMaxCombo;
 
         private int EffectiveComboDuration =>
             BaseComboDuration +
-            (IsActiveFighter() && HasActivePassive("Adrenaline Rush") ? 90 : 0) +
-            (IsActiveFighter() && HasActivePassive("Sure Footing") ? 60 : 0) +
+            (HasActivePassive("Adrenaline Rush") ? 90 : 0) +
+            (HasActivePassive("Sure Footing") ? 60 : 0) +
             AccBonusComboDuration;
 
         public bool AtMaxCombo => Combo >= EffectiveMaxCombo;
@@ -78,8 +79,8 @@ namespace Eternia.Content.Players
 
         public override void PostUpdate()
         {
-            // The Combo counter exists for any Warrior; only a promotion turns it into stats, so it
-            // is cleared only when you are no longer a Warrior. Cleared HERE (late), not in
+            // The Combo exists for any Warrior, so it is cleared only when you are no longer a
+            // Warrior. Cleared HERE (late), not in
             // ResetEffects, which runs before the Soul re-activates each frame and would wipe the
             // combo the instant it was built.
             if (!IsActiveWarrior())
@@ -128,9 +129,8 @@ namespace Eternia.Content.Players
                 }
             }
 
-            // Everything below is the SUBCLASS payoff: only a promoted Peleador gets
-            // any effect from the Combo.
-            if (!IsActiveFighter() || Combo <= 0)
+            // Everything below is what the Combo DOES, for any Warrior with points in the branch.
+            if (Combo <= 0)
             {
                 return;
             }
@@ -177,26 +177,24 @@ namespace Eternia.Content.Players
             }
         }
 
-        // How much Combo a hit grants. Pre-hardmode this is always 1; the promoted
-        // Peleador's generation passives can add more.
+        // How much Combo a hit grants: 1, and more from the generation passives.
         public int ComboGainForHit(bool crit, bool pointBlank, NPC target = null)
         {
             int gain = 1;
 
-            if (IsActiveFighter() &&
-                HasActivePassive("Rapid Blows") && (crit || pointBlank))
+            if (HasActivePassive("Rapid Blows") && (crit || pointBlank))
             {
                 gain += 1;
             }
 
             // Bare-Knuckle (deep Combo node): up close is where the chain is built.
-            if (pointBlank && IsActiveFighter() && HasActivePassive("Bare-Knuckle"))
+            if (pointBlank && HasActivePassive("Bare-Knuckle"))
             {
                 gain += 1;
             }
 
             // One-Two (deep Combo node): the third punch in a row on the same foe.
-            if (target != null && IsActiveFighter() && HasActivePassive("One-Two"))
+            if (target != null && HasActivePassive("One-Two"))
             {
                 if (target.whoAmI != streakTarget)
                 {
@@ -212,7 +210,7 @@ namespace Eternia.Content.Players
 
             // Counterpunch (deep Combo node): the first punch after being hit builds +3. Primed
             // in OnHurt, spent here, so it is one answer per hit taken.
-            if (counterpunchTimer > 0 && IsActiveFighter() && HasActivePassive("Counterpunch"))
+            if (counterpunchTimer > 0 && HasActivePassive("Counterpunch"))
             {
                 gain += 3;
                 counterpunchTimer = 0;
@@ -225,7 +223,7 @@ namespace Eternia.Content.Players
         // punch projectile alongside the Combo multiplier.
         public float PunchDamageBonus()
         {
-            if (IsActiveFighter() && AtMaxCombo && HasActivePassive("Haymaker"))
+            if (AtMaxCombo && HasActivePassive("Haymaker"))
             {
                 return 0.15f;
             }
@@ -252,8 +250,8 @@ namespace Eternia.Content.Players
 
             ComboTimer = EffectiveComboDuration;
 
-            // Celebrate first reaching max Combo (only meaningful once promoted).
-            if (IsActiveFighter() && !wasMax && Combo >= max)
+            // Celebrate first reaching max Combo.
+            if (!wasMax && Combo >= max)
             {
                 for (int i = 0; i < 30; i++)
                 {
@@ -264,11 +262,11 @@ namespace Eternia.Content.Players
             }
         }
 
-        // Damage multiplier from Combo -- ONLY for a promoted Peleador, and only from
-        // unlocked damage passives. Pre-hardmode this is always 1 (Combo does nothing).
+        // Damage multiplier from Combo, for any Warrior -- and only from unlocked damage passives:
+        // the Combo grants nothing on its own.
         public float GetComboMultiplier()
         {
-            if (!IsActiveFighter() || Combo <= 0)
+            if (!IsActiveWarrior() || Combo <= 0)
             {
                 return 1f;
             }
@@ -288,10 +286,10 @@ namespace Eternia.Content.Players
             return 1f + Combo * perCombo;
         }
 
-        // Only the promoted Peleador risks Combo on getting hit. Conservation keeps it.
+        // A hit taken halves the Combo of any Warrior who built one. Conservation keeps it.
         public override void OnHurt(Player.HurtInfo info)
         {
-            if (!IsActiveFighter())
+            if (!IsActiveWarrior())
             {
                 return;
             }
@@ -341,7 +339,7 @@ namespace Eternia.Content.Players
                 soul.EffectiveSoul == SoulId.Warrior;
         }
 
-        // Only the promoted Peleador (Fighter) turns the Combo into stats.
+        // The promoted Peleador (Fighter): the Remate and the deepening tiers are his alone.
         public bool IsActiveFighter()
         {
             return IsActiveWarrior() &&

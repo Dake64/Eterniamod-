@@ -11,9 +11,11 @@ El Combo es un contador (base 20, ventana 2,5 s) que se **desvanece si dejas de 
 **parte por la mitad si te pegan**. La subclase convierte ese contador en daño, velocidad y
 movimiento, y lo **gasta** en un Remate.
 
-- **Pre-hardmode** cualquier Guerrero con puños construye Combo, pero **no hace nada**: solo te
-  enseña a no soltar la cadena. La subclase existe desde el Muro de Carne (afinidad dominante:
-  **Combo**).
+- **Pre-hardmode** cualquier Guerrero con puños construye Combo, **y la rama de Combo ya funciona**
+  desde el primer punto (daño, velocidad y movimiento por punto, tope, ventana, conservación): los
+  puntos que metes para volverte Peleador pagan desde el día uno, como los de Sangrado. La
+  subclase existe desde el Muro de Carne (afinidad dominante: **Combo**) y añade el **Remate** y
+  la cadena que aprende a aguantar.
 - **Distancia manda:** el puñetazo hace el 100 % a bocajarro (≤ 60 px), 80 % cerca (≤ 120), 65 %
   a media distancia (≤ 220) y 50 % al final del alcance. Pegar **pegado** es el estilo.
 - **Cada puño lanza SU puñetazo y tiene SU firma:** el proyectil es la mano del arma que llevas
@@ -134,10 +136,11 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 
 ## 9. Jefes pre-hardmode — jefe a jefe
 
-> Aquí el Combo es solo un contador: **no da daño ni velocidad**. Los accesorios de Combo (Wraps,
-> Chain Breaker…) suben el tope de un contador que no hace nada. Lo honesto: pre-hardmode usa **lo
-> que más pegue** — los puños te entrenan el estilo (pegado, sin soltar la cadena), pero contra el
-> Muro una espada del mod puede pegar más. Minerales del mod por profundidad: **Soulstone**
+> Aquí aún no hay Remate, pero **la rama de Combo sí funciona**: Combo Instinct y Limit Breaker dan
+> daño por punto, Flow State velocidad, Unbroken Chain tope, Thousand Cuts te deja la cadena al
+> recibir un golpe. Con la cadena al tope los puños compiten con las espadas; sin cadena, no.
+> Los accesorios de Combo (Wraps, Chain Breaker…) también cuentan desde ya. Minerales del mod
+> por profundidad: **Soulstone**
 > (superficie/subsuelo, set 8/14/11 barras) → **Animite** (10/16/13) → **Revenite** (cavernas
 > profundas, 12/20/16). Los tres sets sirven a cualquier clase.
 
@@ -149,13 +152,13 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 | **Queen Bee** | Thornfist (17) o Bloodfeast (24) | Animite / Revenite | + Shark Tooth Necklace | Cuando embiste en horizontal es tu momento; las abejas se limpian a puñetazos sin salir de su lado |
 | **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 madera) | Revenite | + Obsidian Shield | Las manos vienen a ti: pégales; a la cabeza solo cuando gira cerca. El robo de vida del Bloodfeast compensa el castigo de pelear pegado |
 | **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings si las tienes | Lento y de pie: el escenario ideal del puño. Sal de sus picos de hielo y vuelve |
-| **Prototype-01** (jefe del mod) | Bloodfeast (24) o Molten (20) | Revenite (tope pre-HM del mod) o **Steelbound** (23 def; su bono de Combo aún no hace nada) | Feral Claws, Cross Necklace, botas + globo | **Invocar:** Corrupted Soul Core — el Eternal lo vende por 3 de oro, o 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Tres fases: pégale cuando cierra distancia, aléjate del núcleo cuando pulsa. **Botín:** Prototype Core, Soul Alloy, **Soulforged Sabre (46)** y el **Prototype Learning Module** (+5 % EXP para siempre, uno por personaje) |
-| **Wall of Flesh** 🔓 | **Soulforged Sabre (46)**: es una espada y no construye Combo, pero pre-HM el Combo no vale nada y es con diferencia el mayor DPS. Si quieres puños: Bloodfeast (24) | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
+| **Prototype-01** (jefe del mod) | Bloodfeast (24) o Molten (20) | Revenite (tope pre-HM del mod) o **Steelbound** (23 def; +3 de tope y +1 s de ventana ya cuentan) | Feral Claws, Cross Necklace, botas + globo | **Invocar:** Corrupted Soul Core — el Eternal lo vende por 3 de oro, o 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Tres fases: pégale cuando cierra distancia, aléjate del núcleo cuando pulsa. **Botín:** Prototype Core, Soul Alloy, **Soulforged Sabre (46)** y el **Prototype Learning Module** (+5 % EXP para siempre, uno por personaje) |
+| **Wall of Flesh** 🔓 | **Bloodfeast (24)** con la cadena al tope (+40 % con Combo Instinct y Limit Breaker) pega como el **Soulforged Sabre (46)**, que es espada y no construye Combo; si te parten la cadena mucho, la espada | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
 
 ## 10. Jefes hardmode — jefe a jefe
 
-> Ahora sí: el Combo da daño (Combo Instinct / Limit Breaker), velocidad, movimiento y el Remate.
-> Los accesorios de Combo funcionan. **Regla de oro contra jefes que vuelan:** el Remate es el
+> Ahora además del daño por Combo tienes **el Remate**, y la cadena aprende a aguantar en
+> Plantera y Moon Lord. **Regla de oro contra jefes que vuelan:** el Remate es el
 > castigo cuando se te acercan, no tu daño principal; contra los que se quedan quietos, tope +
 > Remate cada 1,5 s. Minerales del mod HM: **Wraithite** (cavernas) → **Aetherium** → **Nullsteel**
 > (cerca del inframundo), todos con set y barra.
@@ -176,7 +179,7 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 
 ## 11. Errores comunes
 
-- ❌ **El Combo no sube de 20** → la promoción no ha ocurrido (pre‑HM) o no llevas puños.
+- ❌ **El Combo no sube de 20** → sin Unbroken Chain ni accesorios el tope es 20; y sin puños no hay cadena.
 - ❌ **La Q no hace nada** → mira el texto: `COMBO x/8` o `NOTHING IN REACH`; el Remate es a
   bocajarro, 14 bloques.
 - ❌ **Pierdo la cadena en cada golpe recibido** → Thousand Cuts (la mantiene), Ironchain (pierdes

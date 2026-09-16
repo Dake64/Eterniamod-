@@ -24,11 +24,35 @@ if ($fighter -notmatch "BaseComboDuration = 150") {
     throw "FighterPlayer base Combo window should be 150 ticks (2.5s)."
 }
 
-# --- Pre-hardmode: the Combo is a Warrior-wide COUNTER (builds without the
-#     subclass), and only a promoted Peleador turns it into stats. -------------
+# --- Any Warrior builds the Combo (IsActiveWarrior carries the Soul requirement) --------------
 if ($fighter -notmatch "public bool IsActiveWarrior\(") {
     throw "FighterPlayer should expose IsActiveWarrior so the Combo counter works pre-hardmode."
 }
+
+
+# --- The branch works BEFORE the promotion (2026-09-16) ----------------------------------------
+# Owner: "todas las pasivas ayudan al combo pero no te sirve si es prehardmode". A Warrior has
+# to sink twenty-odd points into the Combo branch to become a Peleador, and until now every
+# one of them did nothing until the Wall of Flesh (the Bleed branch, by contrast, always worked
+# for any Warrior). Now the Combo's passives read for any active Warrior; what stays the
+# promoted Fighter's is the Remate and the deepening tiers.
+$comboUi = Get-Content -Raw (Join-Path $c "UI\FighterComboUI.cs")
+foreach ($node in @("Combo Instinct", "Limit Breaker", "Flow State", "Perfect Rhythm", "Adrenaline Rush",
+                    "Unbroken Chain", "Rapid Blows", "Thousand Cuts", "Counterpunch", "Haymaker",
+                    "Sure Footing", "Rope-a-Dope", "One-Two", "Bare-Knuckle", "Perpetual Motion")) {
+    if ($fighter -match ('IsActiveFighter\(\)\s*&&\s*HasActivePassive\("' + [regex]::Escape($node) + '"\)') -or
+        $fighter -match ('IsActiveFighter\(\)\s*&&\s*AtMaxCombo\s*&&\s*HasActivePassive\("' + [regex]::Escape($node) + '"\)')) {
+        throw "'$node' must work for any Warrior before the promotion; it is gated on IsActiveFighter."
+    }
+}
+$stats = [regex]::Match($fighter, 'Everything below is what the Combo DOES[\s\S]+?if \((.*?)\)').Groups[1].Value
+if ($stats -ne "Combo <= 0") { throw "The per-Combo stat block must run for any Warrior with Combo (found gate '$stats')." }
+if ($fighter -notmatch 'public override void OnHurt\(Player\.HurtInfo info\)\s*\{\s*if \(!IsActiveWarrior\(\)\)') { throw "Any Warrior's Combo is at risk on hurt (Thousand Cuts and Sure Footing matter pre-hardmode)." }
+if ($comboUi -notmatch 'fighterPlayer\.IsActiveWarrior\(\)') { throw "The Combo HUD must show for any Warrior building one, not only the promoted Fighter." }
+# ...and the promotion keeps what is the promotion's.
+if ($fighter -notmatch 'int tier = IsActiveFighter\(\)\s*\?\s*MechanicTier\.Current\(\)\s*:\s*MechanicTier\.Awakened;') { throw "The deepening tiers (the chain learning to hold) stay the promoted Fighter's." }
+if ($skill -notmatch 'if \(!fighter\.IsActiveFighter\(\)\)\s*\{\s*return;') { throw "The Remate stays the promoted Fighter's." }
+
 
 # --- Combo is passive-driven: every Combo-branch node is read in FighterPlayer -
 foreach ($node in @(

@@ -226,10 +226,11 @@ foreach ($check in @(
     }
 }
 
-# FighterPlayer: the Combo COUNTER is Warrior-wide (it builds pre-hardmode so the
-# player learns the playstyle), so its counter methods gate on IsActiveWarrior; only
-# the subclass PAYOFF (damage multiplier) gates on IsActiveFighter. IsActiveWarrior
-# carries the equipped-Warrior-Soul requirement.
+# FighterPlayer: the Combo is Warrior-wide -- it builds pre-hardmode AND its passive branch
+# works on it there (2026-09-16: the points sunk into the branch to become a Peleador used to
+# do nothing until the Wall), so the counter AND the payoff gate on IsActiveWarrior; only the
+# Remate and the deepening are the promoted Fighter's. IsActiveWarrior carries the
+# equipped-Warrior-Soul requirement.
 $fighterWarriorBody = [regex]::Match(
     $fighter,
     "public bool IsActiveWarrior\([\s\S]+?\n\s*}",
@@ -262,8 +263,13 @@ $comboMult = [regex]::Match(
     "public .* GetComboMultiplier\([\s\S]+?\n\s*}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
-if ($comboMult -notmatch "!IsActiveFighter\(\)") {
-    throw "FighterPlayer.GetComboMultiplier (subclass payoff) should gate on IsActiveFighter."
+$comboMultBody = [regex]::Match(
+    $fighter,
+    "public float GetComboMultiplier\(\)[\s\S]+?return 1f \+ Combo \* perCombo;").Value
+
+if ($comboMult -notmatch "!IsActiveWarrior\(\)" -or
+    [string]::IsNullOrEmpty($comboMultBody) -or $comboMultBody -match "IsActiveFighter") {
+    throw "FighterPlayer.GetComboMultiplier works for any Warrior (the branch pays before the promotion): gate on IsActiveWarrior, not IsActiveFighter."
 }
 
 if ($fighterProjectile -notmatch "GetModPlayer<FighterPlayer>\(\)" -or

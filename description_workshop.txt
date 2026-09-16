@@ -75,5 +75,9 @@ CHANGELOG
   ammo columns while the inventory is open (they used to cover them).
 - The Eternal now warns you when your soul leans toward a subclass that is still in
   progress, before the Wall of Flesh seals it.
+- Fighter: the Combo passive branch now works for any Warrior BEFORE the promotion (damage,
+  attack speed and move speed per Combo point, cap, window, conservation), like the Bleed branch
+  always did; the points you spend to become a Peleador pay from day one. The Combo counter
+  shows for any Warrior. The Remate and the deepening stay the promoted Fighter's.
 0.1
 - First public build.

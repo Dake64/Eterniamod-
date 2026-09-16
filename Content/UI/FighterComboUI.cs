@@ -23,10 +23,10 @@ namespace Eternia.Content.UI
                 player.GetModPlayer<FighterPlayer>();
 
             // =================================================
-            // ONLY FIGHTER
+            // ANY WARRIOR (the Combo and its branch work before the promotion; 2026-09-16)
             // =================================================
 
-            if (!fighterPlayer.IsActiveFighter())
+            if (!fighterPlayer.IsActiveWarrior())
             {
                 return;
             }
