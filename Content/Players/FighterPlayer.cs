@@ -46,6 +46,28 @@ namespace Eternia.Content.Players
         // Footing node two thirds, and wearing both keeps three quarters.
         public float AccHurtComboKeep = 0.5f;
 
+        // THE DRAIN. The window does not run down evenly: a missed half-second is forgiven, and
+        // past it the chain bleeds out faster every tick -- owner, 2026-09-16: "que si no pegas la
+        // barra se baje mas rapido para que sientan un castigo de no pegar". A 2.5 s window is
+        // gone in about 1.4 s of not hitting; with Adrenaline Rush in about 1.8 s.
+        //
+        //   rate (ticks of window per tick) = 1 + max(0, sinceHit - Grace) / Ramp * ComboDrainMult
+        //
+        // ComboDrainMult is the hook the passive tree will pull later ("en un futuro la velocidad
+        // de bajada se mejorara con el arbol"): below 1 the ramp climbs slower. Reset every
+        // frame; nothing lowers it yet.
+        public const int ComboDrainGraceTicks = 30;
+        public const int ComboDrainRampTicks = 24;
+        public float ComboDrainMult = 1f;
+
+        // Ticks since the last hit landed, and the fraction of a tick of drain carried over.
+        private int ticksSinceHit;
+        private float drainCarry;
+
+        // How fast the window is running down right now (1 = evenly), for the HUD.
+        public float ComboDrainRate =>
+            1f + System.Math.Max(0, ticksSinceHit - ComboDrainGraceTicks) / (float)ComboDrainRampTicks * ComboDrainMult;
+
         // Counterpunch (deep Combo node): a hit taken primes the next punch, for two seconds.
         private int counterpunchTimer;
 
@@ -67,14 +89,27 @@ namespace Eternia.Content.Players
 
         public bool AtMaxCombo => Combo >= EffectiveMaxCombo;
 
+        // PERFECTED (Moon Lord): holding the peak no longer burns the window at all.
+        public bool HoldingPeak =>
+            IsActiveFighter() && MechanicTier.Current() >= MechanicTier.Perfected && AtMaxCombo;
+
         // The window as it stands this frame, for whoever restarts the chain (the Remate).
         public int ComboWindowNow => EffectiveComboDuration;
+
+        // Restart the window as a fresh hit would: full length, the drain back at its grace.
+        public void RestartWindow()
+        {
+            ComboTimer = Combo > 0 ? EffectiveComboDuration : 0;
+            ticksSinceHit = 0;
+            drainCarry = 0f;
+        }
 
         public override void ResetEffects()
         {
             AccBonusMaxCombo = 0;
             AccBonusComboDuration = 0;
             AccHurtComboKeep = 0.5f;
+            ComboDrainMult = 1f;
         }
 
         public override void PostUpdate()
@@ -108,12 +143,17 @@ namespace Eternia.Content.Players
                     ? MechanicTier.Current()
                     : MechanicTier.Awakened;
 
-                bool holdingPeak =
-                    tier >= MechanicTier.Perfected && Combo >= EffectiveMaxCombo;
-
-                if (!holdingPeak)
+                if (!HoldingPeak)
                 {
-                    ComboTimer--;
+                    ticksSinceHit++;
+
+                    // The drain accelerates past the grace; fractions carry over so a rate of
+                    // 1.5 really is one and a half ticks of window per tick.
+                    drainCarry += ComboDrainRate;
+
+                    int drain = (int)drainCarry;
+                    drainCarry -= drain;
+                    ComboTimer -= drain;
                 }
 
                 if (ComboTimer <= 0)
@@ -126,6 +166,8 @@ namespace Eternia.Content.Players
                     };
 
                     ComboTimer = Combo > 0 ? EffectiveComboDuration : 0;
+                    ticksSinceHit = 0;
+                    drainCarry = 0f;
                 }
             }
 
@@ -271,6 +313,8 @@ namespace Eternia.Content.Players
             }
 
             ComboTimer = EffectiveComboDuration;
+            ticksSinceHit = 0;
+            drainCarry = 0f;
 
             // Celebrate first reaching max Combo.
             if (!wasMax && Combo >= max)

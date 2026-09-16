@@ -94,7 +94,7 @@ namespace Eternia.Content.Players
             kept += (int)((spent - kept) * AccRemateRefundFraction);
 
             fighter.Combo = kept;
-            fighter.ComboTimer = kept > 0 ? fighter.ComboWindowNow : 0;
+            fighter.RestartWindow();
 
             // Ring General (deep Combo node): half a second less between finishers.
             skill.SetCooldown(

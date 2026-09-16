@@ -85,5 +85,10 @@ CHANGELOG
   the weapon's damage on the tooltip climbs with the chain. And Flow State, Rope-a-Dope and
   Perpetual Motion now actually apply to your attacks: they were set a frame too late and only
   ever reached the tooltip.
+- Fighter: stop hitting and the Combo window bleeds out FASTER -- half a second of grace, then
+  the drain accelerates (a 2.5 s window is gone in about 1.4 s). The passive tree will be able
+  to slow it later. And a new Combo readout: the count pops on every hit and climbs in colour
+  to gold at the peak (MAX), a REMATE tag when the finisher is ready, and a 13-segment window
+  meter that reddens and flickers as the drain accelerates.
 0.1
 - First public build.

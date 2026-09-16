@@ -108,6 +108,34 @@ if ($skill -notmatch "class FighterSkillPlayer\s*:\s*ModPlayer" -or
     throw "FighterSkillPlayer should spend the Combo on a Remate burst via the Skill key."
 }
 
+# --- The drain accelerates when you stop hitting (2026-09-16) -----------------------------------
+# Owner: "que si no pegas la barra se baje mas rapido para que sientan un castigo de no pegar, en
+# un futuro la velocidad de bajada se mejorara con el arbol de pasivas". Half a second of grace,
+# then the window bleeds out faster every tick; ComboDrainMult is the hook the tree will pull.
+if ($fighter -notmatch 'public const int ComboDrainGraceTicks = 30;' -or $fighter -notmatch 'public const int ComboDrainRampTicks = 24;') {
+    throw "The drain has a 30-tick grace and ramps every 24 ticks."
+}
+if ($fighter -notmatch 'public float ComboDrainMult = 1f;' -or $fighter -notmatch 'ComboDrainMult = 1f;\s*\}') { throw "ComboDrainMult is the tree's hook: public, and reset to 1 every frame." }
+if ($fighter -notmatch 'public float ComboDrainRate =>\s*1f \+ System\.Math\.Max\(0, ticksSinceHit - ComboDrainGraceTicks\) / \(float\)ComboDrainRampTicks \* ComboDrainMult;') {
+    throw "ComboDrainRate = 1 + max(0, sinceHit - grace) / ramp * ComboDrainMult."
+}
+if ($fighter -notmatch 'drainCarry \+= ComboDrainRate;[\s\S]{0,120}ComboTimer -= drain;') { throw "The window must drain by ComboDrainRate per tick (fractions carried over), not by 1." }
+if ($fighter -match 'ComboTimer--;') { throw "The flat one-per-tick drain is gone." }
+if ($fighter -notmatch 'ComboTimer = EffectiveComboDuration;\s*ticksSinceHit = 0;\s*drainCarry = 0f;') { throw "A hit restarts the window AND the drain (AddCombo)." }
+if ($fighter -notmatch 'public void RestartWindow\(\)[\s\S]{0,200}ticksSinceHit = 0;') { throw "RestartWindow resets the drain too (the Remate uses it)." }
+if ($skill -notmatch 'fighter\.RestartWindow\(\);' -or $skill -match 'fighter\.ComboTimer =') { throw "The Remate restarts the chain through FighterPlayer.RestartWindow, never by writing ComboTimer." }
+
+# --- The readout: the count pops, the meter reads the real window and reddens with the drain --
+$comboUi = Get-Content -Raw (Join-Path $c "UI\FighterComboUI.cs")
+if ($comboUi -match '/ 120f') { throw "The window meter must read ComboWindowNow, not a hard-coded 120." }
+if ($comboUi -notmatch 'fighterPlayer\.ComboTimer / \(float\)window' -or $comboUi -notmatch 'fighterPlayer\.ComboWindowNow') { throw "The window meter is ComboTimer over ComboWindowNow." }
+if ($comboUi -notmatch 'fighterPlayer\.ComboDrainRate') { throw "The meter must show the drain (ComboDrainRate): it reddens and flickers as the chain bleeds out." }
+if ($comboUi -notmatch 'if \(combo > lastCombo\)\s*\{\s*popTicks = PopLength;') { throw "The count pops on every hit." }
+if ($comboUi -notmatch 'fighterPlayer\.HoldingPeak') { throw "A held peak (Perfected) shows as a full gold meter." }
+if ($comboUi -notmatch 'FighterSkillPlayer\.MinCombo' -or $comboUi -notmatch '"REMATE"') { throw "A ready Remate is tagged (promoted Fighter, Combo >= MinCombo)." }
+if ($comboUi -match 'SkillKey|GetAssignedKeys') { throw "The readout never prints the skill key (players rebind)." }
+if ($comboUi -notmatch 'Segments = 13') { throw "The window meter is a 13-segment gauge like the mod's other gauges." }
+
 # --- Punch: full damage point-blank, much less at reach ----------------------
 # Owner, 2026-09-16: point-blank is "10 bloques aproximado", the rest scaled from it. Ten,
 # twenty, thirty-five tiles (16 px each); Combo generation reads the same point-blank band.

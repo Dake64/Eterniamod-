@@ -7,9 +7,11 @@
 ## 1. Qué eres
 
 El Peleador pega **a puñetazos**: cada arma de puño lanza un golpe corto que **construye Combo**.
-El Combo es un contador (base 20, ventana 2,5 s) que se **desvanece si dejas de pegar** y se
-**parte por la mitad si te pegan**. La subclase convierte ese contador en daño, velocidad y
-movimiento, y lo **gasta** en un Remate.
+El Combo es un contador (base 20, ventana 2,5 s) que se **desvanece si dejas de pegar** — y cada
+vez más rápido: medio segundo de gracia y luego la barra se vacía acelerando, así que sin pegar
+una ventana de 2,5 s se va en ~1,4 s (con Adrenaline Rush, ~1,8 s). El árbol podrá frenar esa
+bajada en el futuro. Y se **parte por la mitad si te pegan**. La subclase convierte ese contador
+en daño, velocidad y movimiento, y lo **gasta** en un Remate.
 
 - **Pre-hardmode** cualquier Guerrero con puños construye Combo, **y la rama de Combo ya funciona**
   desde el primer punto (daño, velocidad y movimiento por punto, tope, ventana, conservación): los

@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - La ventana del Combo se vacia acelerando, y un lector de Combo nuevo
+
+- Pedido del dueno: "mejorar lo visual de cuando sale el combo y la barra, siento que esta muy
+  simple, y que si no pegas la barra se baje mas rapido para que sientan un castigo de no
+  pegar; en un futuro la velocidad de bajada se mejorara con el arbol de pasivas".
+- Drenado (FighterPlayer): la ventana ya no baja 1 tick por tick. Medio segundo de gracia
+  (ComboDrainGraceTicks 30) y despues la tasa sube 1x cada 24 ticks (ComboDrainRampTicks):
+  rate = 1 + max(0, sinceHit - 30) entre 24, por ComboDrainMult. Las fracciones se acumulan
+  (drainCarry). Una ventana de 150 ticks se va en ~86 (1,4 s); con Adrenaline Rush (240) en
+  ~109 (1,8 s); con todo (400) en ~141 (2,35 s): las pasivas de ventana siguen valiendo, con
+  rendimiento decreciente. ComboDrainMult (reset cada frame, nadie lo baja aun) es el gancho
+  que el arbol tirara despues. Un golpe, el Remate (RestartWindow) y el desgaste por niveles
+  reinician el drenado. HoldingPeak (Perfecta al tope) sigue congelando la ventana.
+- Lector (FighterComboUI, reescrito): el numero grande con brillo del color de la cadena que
+  SALTA con cada golpe (pop de 12 ticks, escala hasta +45 %, destello blanco) y sube de color
+  (hueso, naranja, rojo-naranja, oro pulsante al tope); etiqueta MAX al tope y etiqueta REMATE
+  (Fighter promocionado, Combo >= MinCombo; nunca la tecla); debajo, la ventana como medidor
+  de 13 segmentos en placa achaflanada que lee ComboTimer entre ComboWindowNow (antes dividia
+  por un 120 fijo) y que se enrojece y parpadea con ComboDrainRate; pico sostenido en oro.
+- Tests: FighterCombo pinea constantes, gancho reseteado, formula, drenado con acarreo, sin
+  ComboTimer--, reinicio en AddCombo y RestartWindow, el Remate sin escribir ComboTimer, y del
+  lector: ventana real, ComboDrainRate, pop, HoldingPeak, REMATE, sin tecla, 13 segmentos (roto
+  4 veces: caza). Guia (md y artefacto v7) y changelog de las descripciones al dia.
+
 ## 2026-09-16 - El dano del Combo es un stat (se ve en el arma) y los stats del Combo por fin aplican
 
 - Reporte del dueno: "el limit breaker te da un porcentaje por combo pero no se ve que cambie el
