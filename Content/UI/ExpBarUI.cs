@@ -1,4 +1,5 @@
 using Eternia.Content.Players;
+using Eternia.Content.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -71,6 +72,12 @@ namespace Eternia.Content.UI
                 {
                     hint = $"{passivePoints} Passive point{(passivePoints == 1 ? "" : "s")} to spend";
                 }
+
+                // ...and HOW: the hub key, as it is really bound. "3 points to spend" with no way
+                // in was the first thing a new player got stuck on (FirstSteps).
+                hint += FirstSteps.MenuKeyBound
+                    ? $" - press {FirstSteps.MenuKeyLabel}"
+                    : $" - bind '{FirstSteps.MenuKeyName}' in {FirstSteps.KeybindsPath}";
 
                 float pulse =
                     0.6f + 0.4f * (float)System.Math.Sin(

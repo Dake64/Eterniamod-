@@ -15,6 +15,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-16 - Primeros pasos: el juego dice que hables con el Eternal y que asignes las teclas
+
+- Reporte del dueno (el mod ya esta publicado): "cuando los jugadores inician su mundo con el
+  mod no hay algo que les diga que tiene q hablar con el npc y les avise de la tecla que tiene q
+  asignar". El Eternal aparecia al lado del jugador sin alma (EternalNPCSystem), pero un
+  desconocido con tunica no es una instruccion; y con "Open Eternia Menu" sin tecla no hay menu
+  y nada en pantalla dice por que.
+- **FirstSteps** (Content/Systems/FirstSteps.cs): los pasos en orden -- hablar con el Eternal y
+  tomar el Alma Vacia -> craftearla en el Alma de clase (en el inventario) -> EQUIPARLA (es un
+  accesorio; sin equipar no hace nada) -> teclas asignadas (menu desde nivel 1, habilidad desde
+  la promocion). Lee las teclas REALES (`GetAssignedKeys`) y dice UNBOUND cuando no hay; la
+  fase dura hasta que un Alma de clase esta activa (`HasClassSoulNow`): un veterano nunca lo ve.
+- **En pantalla** (Content/UI/FirstStepsUI.cs): checklist bajo la barra de EXP (top-center, 104
+  px), paso actual iluminado, hechos tachados, con la ruta `Settings > Controls > Keybindings >
+  Mod Controls` si falta una tecla; se oculta con un panel grande abierto. Mientras el paso 1
+  esta pendiente, una etiqueta "THE ETERNAL - TALK TO ME" flota sobre el Eternal y se pega al
+  borde de la pantalla cuando esta fuera (ClampWorldAnchored): tambien senala hacia donde.
+- **En el chat** (Content/Players/FirstStepsPlayer.cs): al entrar al mundo (un segundo despues,
+  en PostUpdate: en OnEnterWorld el accesorio aun no aplico y TODOS parecen sin alma) dice lo del
+  Eternal si no hay Alma de clase activa, y cada tecla sin asignar, con la ruta -- a cualquiera,
+  siempre, porque "la Q no hace nada" es el reporte que esto evita. Con todo asignado, nombra
+  las teclas.
+- Ademas: el regalo del Eternal ahora dice "then EQUIP it in an accessory slot"; la barra de EXP
+  anade "- press M" (la tecla real) o "- bind 'Open Eternia Menu' in ..." al aviso de puntos.
+- Tests: FirstStepsSourceSmokeTest (nuevo; roto 4 veces: caza): orden de pasos, teclas reales y
+  UNBOUND, lineas de chat, chat diferido, capa y gates del UI, etiqueta con FindFirstNPC +
+  ClampWorldAnchored, regalo con EQUIP, barra de EXP con tecla. FirstStepsUI anadido a las listas
+  de OverlayClamp y OverlayPlayerState. Suite completa verde.
+- Pendiente: verlo en juego con un personaje nuevo (checklist P1 "Prueba in-game").
+
 ## 2026-09-16 - Cada puno con SU mano y SU firma (13 formas, 13 mecanicas unicas)
 
 - Pedido del dueno tras ver los 13 punetazos: "haz que cada uno tenga un sprite diferente y que

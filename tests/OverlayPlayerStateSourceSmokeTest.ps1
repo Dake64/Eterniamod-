@@ -40,7 +40,9 @@ $worldSpaceOverlays = @(
     "VirtuosoUI.cs",
     "EnergyHeatUI.cs",
     "StunnerChargeUI.cs",
-    "FighterComboUI.cs"
+    "FighterComboUI.cs",
+    # The first-steps checklist and the tag over the Eternal (2026-09-16).
+    "FirstStepsUI.cs"
 )
 
 foreach ($file in $worldSpaceOverlays) {

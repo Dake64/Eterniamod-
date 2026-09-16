@@ -395,7 +395,7 @@ namespace Eternia.Content.NPCs
                 ModContent.ItemType<EmptySoul>());
 
             Main.NewText(
-                "You received an Empty Soul. Craft it into Warrior, Mage, Ranger or Summoner from your inventory.",
+                "You received an Empty Soul. Craft it into Warrior, Mage, Ranger or Summoner from your inventory, then EQUIP it in an accessory slot.",
                 150, 100, 255);
         }
     }
