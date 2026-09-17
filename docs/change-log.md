@@ -17,6 +17,15 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - 0.2 publicada; se abre la 0.3
+
+- Dueno: "ya publique la 0.2". build.txt pasa a 0.3; las dos descripciones abren la entrada
+  "0.3 (2026-09-17)" y, siguiendo la regla del tope de Steam, el bloque de 0.2 del Workshop se
+  colapsa a un resumen (de ~5 400 a ~1 000 caracteres; la historia completa sigue aqui). El
+  Workshop queda en 4 878 caracteres: hay sitio para toda la 0.3.
+- Recordatorio para el dueno: la rama va muy por delante de origin; hasta el `git push` los
+  enlaces de GUIDES de la pagina publicada dan 404.
+
 ## 2026-09-17 - El Peleador es la segunda subclase terminada
 
 - Dueno, tras un dia jugandolo y afinandolo en vivo: "yo creo que asi esta bien ya, el peleador
