@@ -79,22 +79,74 @@ function Finish($g,$pal,$outline,$noRim=@()){
     if ($noRim -contains $k) { continue }
     $rim[$x,$y] = ((At $g ($x-1) $y) -eq '') -or ((At $g ($x+1) $y) -eq '') -or ((At $g $x ($y-1)) -eq '') -or ((At $g $x ($y+1)) -eq '')
   } }
+  # THE LIGHT (2026-09-17, owner: "no podemos hacer algo para mejorar los sprites?"). The old
+  # model was three tones decided by touching an edge: lit if a pixel touched the up/left rim,
+  # shaded if it touched the down/right rim, mid everywhere else -- so every interior was one
+  # flat colour and every sprite read as a sticker. Now a pixel's tone is its DISTANCE to the
+  # lit edge and to the shadow edge: a warm highlight one step in from the light, the lit tone
+  # two steps in, the mid, the shade two steps from the dark side, a cool deep shade one step
+  # from it. The second bands only appear where the form is thick enough to hold them (five
+  # pixels), so thin parts keep the three tones that read at that size. Highlights lean warm
+  # and deep shadows lean cool, the way painted pixel art does; and the rim on the lit side is
+  # a shade lighter than the rim in shadow, so the outline belongs to the form instead of
+  # being drawn around it.
+  $warm = C 'FFF2C8'; $cool = C '181028'
+  $toneCache = @{}
+  function ToneOf($entry,$t){
+    $key = "$($entry.m)|$t"
+    if ($toneCache.ContainsKey($key)) { return $toneCache[$key] }
+    $col = switch ($t) {
+      'h' { Mix (C $entry.l) $warm 0.30 }
+      'l' { C $entry.l }
+      's' { C $entry.s }
+      'd' { Mix (C $entry.s) $cool 0.35 }
+      default { C $entry.m }
+    }
+    $toneCache[$key] = $col; return $col
+  }
+  function Reach([int]$x,[int]$y,[int]$dx,[int]$dy){
+    # steps until the rim or the outside in one direction (1 = right next to it), at most 12
+    for ($k=1;$k -le 12;$k++){ $xx=$x+$dx*$k; $yy=$y+$dy*$k
+      if ($xx -lt 0 -or $yy -lt 0 -or $xx -ge $w -or $yy -ge $h) { return $k }
+      if ($g[$xx,$yy] -eq '' -or $rim[$xx,$yy]) { return $k }
+    }
+    return 13
+  }
+  $darker = @{ h='l'; l='m'; m='s'; s='d'; d='d' }
   $bmp = New-Object System.Drawing.Bitmap ($w*2),($h*2)
   $oc = C $outline
   for ($y=0;$y -lt $h;$y++){ for ($x=0;$x -lt $w;$x++){
     $k=$g[$x,$y]; if ($k -eq '') { continue }
     if (-not $pal.ContainsKey($k)) { throw "palette has no key '$k'" }
     $entry=$pal[$k]
-    if ($rim[$x,$y]) { $col=$oc }
+    if ($rim[$x,$y]) {
+      # the rim: darkest where it faces the shadow, a shade lighter where it faces the light
+      $litSide = (((At $g $x ($y-1)) -eq '') -or ((At $g ($x-1) $y) -eq '')) -and -not (((At $g $x ($y+1)) -eq '') -or ((At $g ($x+1) $y) -eq ''))
+      $col = if ($litSide -and -not ($entry -is [string])) { Mix $oc (C $entry.m) 0.28 } else { $oc }
+    }
     elseif ($entry -is [string]) { $col = C $entry }
     else {
-      $up = ($y -eq 0) -or $rim[$x,($y-1)] -or ((At $g $x ($y-1)) -eq '')
-      $lf = ($x -eq 0) -or $rim[($x-1),$y] -or ((At $g ($x-1) $y) -eq '')
-      $dn = ($y -eq $h-1) -or $rim[$x,($y+1)] -or ((At $g $x ($y+1)) -eq '')
-      $rt = ($x -eq $w-1) -or $rim[($x+1),$y] -or ((At $g ($x+1) $y) -eq '')
-      $lit = $up -or $lf; $shd = $dn -or $rt
-      $tone = if ($lit -and -not $shd) { 'l' } elseif ($shd -and -not $lit) { 's' } else { 'm' }
-      $col = C $entry[$tone]
+      $up = Reach $x $y 0 (-1); $lf = Reach $x $y (-1) 0; $dn = Reach $x $y 0 1; $rt = Reach $x $y 1 0
+      $dLit = [Math]::Min($up, $lf)
+      $dShd = [Math]::Min($dn, $rt)
+      # where the pixel sits between the light and the dark edge of its form (0 = at the light),
+      # measured along the diagonal the light comes from, so the bands run at 45 degrees like a
+      # top-left light would paint them, instead of in L-shaped steps
+      $aLit = ($up + $lf) / 2.0; $aShd = ($dn + $rt) / 2.0
+      $t = $aLit / ($aLit + $aShd)
+      $tone =
+        if ($dLit -eq 1 -and $dShd -gt 1) { 'h' }
+        elseif ($dShd -eq 1 -and $dLit -gt 1) { 'd' }
+        elseif ($dLit + $dShd -le 4) { 'm' }                 # too thin for bands
+        elseif ($t -lt 0.38) { 'l' }
+        elseif ($t -gt 0.66) { 's' }
+        else { 'm' }
+      # contact shadow: a part sitting under another part (a different toned key above or to
+      # its left) is a step darker along that seam, the way a plate shades the plate below it
+      $upK = At $g $x ($y-1); $lfK = At $g ($x-1) $y
+      if (($upK -ne '' -and $upK -ne $k -and -not $rim[$x,($y-1)] -and -not ($pal[$upK] -is [string])) -or
+          ($lfK -ne '' -and $lfK -ne $k -and -not $rim[($x-1),$y] -and -not ($pal[$lfK] -is [string]))) { $tone = $darker[$tone] }
+      $col = ToneOf $entry $tone
     }
     $bmp.SetPixel($x*2,$y*2,$col); $bmp.SetPixel($x*2+1,$y*2,$col); $bmp.SetPixel($x*2,$y*2+1,$col); $bmp.SetPixel($x*2+1,$y*2+1,$col)
   } }

@@ -78,22 +78,32 @@ function Blit($bmp,$g,$ox,$oy,$pal){
 # and left rings meet. Both add the tones vanilla armour icons carry (median 9) that a
 # four-tone plate lacks. Omitted, behaviour is exactly the four-tone version.
 function PaintPlate($g,$m,$body,$lit,$shade,$outline,$deep=$null,$spec=$null){
+  # THE LIGHT ON ARMOUR (2026-09-17, owner: "no podemos hacer algo para mejorar los sprites?").
+  # It was: outline at the edge, one lit pixel inside the up/left edge, one shaded pixel
+  # inside the down/right edge, the body flat. Now the body itself carries the light: a pixel's
+  # tone is where it sits between the lit edge and the dark edge of its form, measured along
+  # the diagonal the light comes from (top-left), so a plate goes lit -> mid-lit -> body ->
+  # mid-dark -> shade -> deep across its width instead of being one flat colour with a bright
+  # line on top. The mid tones are the body mixed toward lit and toward shade (BuildPalette
+  # makes 'ML'/'MS', 'BL'/'BS'). Thin parts (under six pixels through) keep the old three tones.
   $specDone = $false
+  $midLit = $body + 'L'; $midShade = $body + 'S'
+  function ReachM($x,$y,$dx,$dy){ for ($k=1;$k -le 12;$k++){ $xx=$x+$dx*$k; $yy=$y+$dy*$k; if ($xx -lt 0 -or $yy -lt 0 -or $xx -ge 20 -or $yy -ge 28) { return $k }; if (-not $m[$xx,$yy]) { return $k } }; return 13 }
   for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){
     if (-not $m[$x,$y]) { continue }
-    $up    = ($y -eq 0)  -or (-not $m[$x,($y-1)])
-    $down  = ($y -eq 27) -or (-not $m[$x,($y+1)])
-    $left  = ($x -eq 0)  -or (-not $m[($x-1),$y])
-    $right = ($x -eq 19) -or (-not $m[($x+1),$y])
-    if ($up -or $down -or $left -or $right) { Put $g $x $y $outline; continue }
-    $up2    = (-not $m[$x,($y-2)]) ; $left2 = (-not $m[($x-2),$y])
-    $down2  = (-not $m[$x,($y+2)]) ; $right2 = (-not $m[($x+2),$y])
-    if ($up2 -or $left2) {
-      if ($spec -and -not $specDone -and $up2 -and $left2) { Put $g $x $y $spec; $specDone = $true } else { Put $g $x $y $lit }
+    $up = ReachM $x $y 0 (-1); $lf = ReachM $x $y (-1) 0; $dn = ReachM $x $y 0 1; $rt = ReachM $x $y 1 0
+    if ($up -eq 1 -or $dn -eq 1 -or $lf -eq 1 -or $rt -eq 1) { Put $g $x $y $outline; continue }
+    $dLit = [Math]::Min($up,$lf); $dShd = [Math]::Min($dn,$rt)
+    if ($dLit -eq 2) {
+      if ($spec -and -not $specDone -and $up -eq 2 -and $lf -eq 2) { Put $g $x $y $spec; $specDone = $true } else { Put $g $x $y $lit }
     }
-    elseif ($down2 -or $right2) { if ($deep) { Put $g $x $y $deep } else { Put $g $x $y $shade } }
-    elseif ($deep -and (($y+3 -ge 28) -or (-not $m[$x,($y+3)]) -or ($x+3 -ge 20) -or (-not $m[($x+3),$y]))) { Put $g $x $y $shade }
-    else { Put $g $x $y $body }
+    elseif ($dShd -eq 2) { if ($deep) { Put $g $x $y $deep } else { Put $g $x $y $shade } }
+    elseif ($deep -and $dShd -eq 3) { Put $g $x $y $shade }
+    elseif ($up + $lf + $dn + $rt -le 12) { Put $g $x $y $body }                      # too thin for a gradient
+    else {
+      $aLit = ($up + $lf) / 2.0; $aShd = ($dn + $rt) / 2.0; $t = $aLit / ($aLit + $aShd)
+      if ($t -lt 0.4) { Put $g $x $y $midLit } elseif ($t -gt 0.62) { Put $g $x $y $midShade } else { Put $g $x $y $body }
+    }
   } }
 }
 

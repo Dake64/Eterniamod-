@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - La luz en todos los sprites: gradiente real en los dos renderizadores; el punetazo vuela de nudillos
+
+- Dueno: "no podemos hacer algo para mejorar los sprites y las animaciones?".
+- Diagnostico: los dos renderizadores (sprite-kit Finish para punos, jefes, objetos, esbirros,
+  latigos, menas, buffs, icono; vanilla-masks PaintPlate para los 28 sets sobre las mascaras del
+  jugador) decidian el tono por TOCAR un borde: lit junto al borde arriba/izquierda, sombra junto
+  al borde abajo/derecha, medio plano en todo lo demas. Cada interior era un color y cada sprite
+  una pegatina.
+- tools\sprite-kit.ps1 Finish: el tono de un pixel es DONDE esta entre el borde iluminado y el
+  borde oscuro de su forma, medido en la diagonal de la luz (arriba-izquierda): Reach (hasta 12
+  pasos) por los cuatro lados, aLit = (arriba + izquierda)/2, aShd = (abajo + derecha)/2, t =
+  aLit/(aLit+aShd): 'h' (highlight, lit mezclado 30 % hacia FFF2C8 calido) a un paso de la luz,
+  'd' (deep, sombra mezclada 35 % hacia 181028 frio) a un paso de la oscuridad, 'l' si t < 0,38,
+  's' si t > 0,66, 'm' en medio; formas de <= 4 de grosor se quedan en 'm' (tres tonos). Sombra de
+  contacto: un pixel con otra clave tonal encima o a la izquierda baja un tono ($darker). El
+  borde del lado iluminado es 28 % mas claro que el del lado en sombra. Parametros tipados en
+  Reach ([int]) porque PowerShell pasaba "-1" como texto.
+- tools\vanilla-masks.ps1 PaintPlate: misma idea sobre la mascara (ReachM): contorno en el borde,
+  lit (y el destello) a 2 del borde iluminado, deep/sombra a 2-3 del oscuro, y en formas de mas
+  de 12 de suma de alcances, ML (medio-claro) si t < 0,4, MS (medio-oscuro) si t > 0,62; gen_armor
+  BuildPalette anade ML/MS (M hacia H 0,45 / hacia K 0,5) y BL/BS para el cuerpo B.
+- Regenerado todo: 621 PNG (610 de Content, 2x2 puros, mas docs\armor-reference). En el jefe la
+  diferencia es clara (volumen, plancha sobre plancha); en objetos y punos es sutil; en armaduras
+  minima (las piezas son finas). Montajes antes/despues en el scratchpad de la sesion.
+- FighterPunchProjectile: el puno volaba girando como un plato (rotation += 0,4); ahora vuela de
+  nudillos (rotation = velocity.ToRotation() + PiOver2, como el Gancho), con empuje (un cuarto
+  mas grande al salir, seis ticks) y cuatro estelas (TrailCacheLength 5, TrailingMode 2,
+  copias al 30 % x fade), el lenguaje del Gancho.
+- Test nuevo tests\SpriteLightSourceSmokeTest.ps1: pinea el modelo entero en Finish y en
+  PaintPlate (tintes, Reach tipado, la diagonal, los umbrales, la sombra de contacto, el borde
+  claro, ML/MS/BL/BS) y la animacion del puno (cache, orientacion, empuje, estelas). Roto y
+  cazado (quitar la sombra de contacto). Descripciones (Workshop comprimido bajo el tope).
+
 ## 2026-09-17 - La pagina del Alma es una hoja de personaje: quien eres, que eres, y de donde sale cada numero
 
 - Dueno, con captura: "ahora mejoremos esta parte que siento que si esta bien pero le falta algo

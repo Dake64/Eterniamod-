@@ -22,6 +22,27 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - La luz vive en el renderizador, no en cada sprite
+
+- Estado: Aceptada (dueno: "no podemos hacer algo para mejorar los sprites y las animaciones?").
+- Contexto: 610 sprites generados por dos renderizadores que sombreaban por adyacencia al borde:
+  correctos a escala 2x2, pero planos. Redibujar sprite a sprite no escala; cambiar el modelo de
+  luz en el renderizador relumbra los 610 en una pasada, y los generadores siguen siendo la
+  unica fuente del arte (nunca se edita un PNG a mano).
+- Decision: los renderizadores implementan una luz de arriba-izquierda con gradiente por
+  posicion relativa dentro de la forma (cinco tonos), tintes calidos en las luces y frios en las
+  sombras, sombra de contacto entre partes y contorno mas claro en el lado iluminado; las formas
+  finas conservan tres tonos. Cualquier mejora futura de acabado (dithering, especulares por
+  material, contornos selectivos) entra por el mismo sitio.
+- Regla general: en un pipeline de arte generado, el ACABADO es del renderizador y la FORMA es
+  del generador; lo primero mejora todo a la vez, lo segundo se hace familia por familia. Antes
+  de redibujar una familia, agotar lo que el renderizador puede dar.
+- Consecuencias: las siguientes mejoras visibles son de forma y de movimiento (los punos como
+  punos, las armas con guardas y gemas; cuadros de animacion en jefes y en el Eternal;
+  glowmasks) y se deciden por familia con el dueno.
+- Archivos relacionados: tools\sprite-kit.ps1, tools\vanilla-masks.ps1, tools\gen_armor.ps1,
+  Content\Projectiles\FighterPunchProjectile.cs, tests\SpriteLightSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Una hoja de personaje es un numero CON sus fuentes; sin ellas es relleno
 
 - Estado: Aceptada (dueno: "esta como mas de relleno... se supone que ahi te dice tus stats como

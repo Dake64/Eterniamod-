@@ -74,14 +74,11 @@ CHANGELOG
   Bleed branch; the Combo counter shows for any Warrior. The Remate stays the Fighter's.
 - Fighter: the punch's full-damage range is ten tiles now (it was under four); 80 % to twenty,
   65 % to thirty-five, 50 % beyond.
-- Fighter: the Combo's damage (Combo Instinct, Limit Breaker) is a melee damage stat now, so
-  the weapon's tooltip damage climbs with the chain. Flow State, Rope-a-Dope and Perpetual
-  Motion now really apply (they were set a frame too late).
-- Fighter: stop hitting and the Combo window bleeds out FASTER -- half a second of grace, then
-  the drain accelerates (a 2.5 s window is gone in about 1.4 s); the passive tree will be able
-  to slow it. New Combo readout: the count pops on every hit and climbs to gold at MAX, a
-  REMATE tag when the finisher is ready, a 13-segment window meter that reddens as the drain
-  accelerates.
+- Fighter: the Combo's damage is a melee damage stat now (the weapon tooltip climbs with the
+  chain); Flow State, Rope-a-Dope and Perpetual Motion now really apply.
+- Fighter: stop hitting and the Combo window bleeds out FASTER (half a second of grace, then
+  the drain accelerates; Sure Footing slows it). New Combo readout: the count pops per hit and
+  climbs to gold at MAX, a GATE tag when a sacrifice is ready, a window meter that reddens.
 - Fighter: the Remate OPENS THE GATES, like Rock Lee (it was a shockwave). At MAX Combo the
   skill key sacrifices the whole chain to open the first gate; inside it punches rebuild the
   chain faster, and at max again the NEXT gate opens on top of it. Five named gates, one
@@ -91,10 +88,12 @@ CHANGELOG
   and move speed per Combo sacrificed (to 40) plus a step per gate (+10 / +8 / +8%); you
   transform, the punch grows, and from the third gate every hit rocks the camera; the readout
   shows the numbers. Each sacrifice sets the timer (3 s + 0.1 s per Combo). The Gancho -- a
-  huge fist thrown at your cursor for 30 + 10 x Combo -- flies with every sacrifice.
-- Fighter: opening a gate is a ceremony that grows with the gate (rings, a wash of colour, a
-  camera punch, the gate's name over you; a pillar from the third, a roar from the fourth, a
-  flare at the fifth).
+  huge fist thrown at your cursor for 30 + 10 x Combo -- flies with every sacrifice. Opening
+  a gate is a ceremony that grows with the gate (rings, a wash of colour, a camera punch, the
+  gate's name over you; a pillar from the third, a roar from the fourth, a flare at the fifth).
+- Every sprite relit: a real top-left light across each form (highlight, lit, mid, shade,
+  deep; warm highlights, cool shadows, contact shadows under parts) instead of a flat colour
+  with a bright edge. And the punch flies knuckles first with a thrust and afterimages.
 - Fighter: the tree and the armour extend the gates: new nodes Open Stance (gates last 25%
   longer) and Inner Gate (gates 25% stronger), Sure Footing slows the window's drain 30%,
   Knockout folds into Follow-Through, Haymaker is retired (points refunded on load).

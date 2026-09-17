@@ -50,6 +50,16 @@ namespace Eternia.Content.Projectiles
         // SET DEFAULTS
         // =================================================
 
+        // The punch leaves afterimages (2026-09-17, owner: "mejorar los sprites y las
+        // animaciones"): it used to spin like a thrown plate; now it flies knuckles first,
+        // thrusts (a quarter bigger for its first six ticks) and trails four fading copies of
+        // itself, like the Gancho -- a punch, not a coin.
+        public override void SetStaticDefaults()
+        {
+            ProjectileID.Sets.TrailCacheLength[Projectile.type] = 5;
+            ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 30;
@@ -144,6 +154,7 @@ namespace Eternia.Content.Projectiles
             }
 
             Texture2D texture = fistTexture.Value;
+            Vector2 origin = texture.Size() * 0.5f;
 
             // A shadow punch is the fist's shadow: dark, violet, half there. A jab is the hand.
             Color color = lightColor;
@@ -153,14 +164,40 @@ namespace Eternia.Content.Projectiles
                 color = new Color(lightColor.R / 3, lightColor.G / 4, lightColor.B / 2, 160);
             }
 
+            // The thrust: a quarter bigger as it leaves the hand, settling over six ticks.
+            int age = 60 - Projectile.timeLeft;
+            float thrust = 1f + 0.25f * MathHelper.Clamp(1f - age / 6f, 0f, 1f);
+
+            // The afterimages: four fading copies along the path, the newest nearly the fist.
+            for (int i = Projectile.oldPos.Length - 1; i > 0; i--)
+            {
+                if (Projectile.oldPos[i] == Vector2.Zero)
+                {
+                    continue;
+                }
+
+                float fade = (Projectile.oldPos.Length - i) / (float)Projectile.oldPos.Length;
+
+                Main.EntitySpriteDraw(
+                    texture,
+                    Projectile.oldPos[i] + Projectile.Size * 0.5f - Main.screenPosition,
+                    null,
+                    color * (0.3f * fade),
+                    Projectile.rotation,
+                    origin,
+                    Projectile.scale * (0.85f + 0.15f * fade),
+                    SpriteEffects.None,
+                    0);
+            }
+
             Main.EntitySpriteDraw(
                 texture,
                 Projectile.Center - Main.screenPosition,
                 null,
                 color,
                 Projectile.rotation,
-                texture.Size() * 0.5f,
-                Projectile.scale,
+                origin,
+                Projectile.scale * thrust,
                 SpriteEffects.None,
                 0);
 
@@ -176,10 +213,10 @@ namespace Eternia.Content.Projectiles
             LookAtFist();
 
             // =============================================
-            // ROTATION
+            // ROTATION: knuckles first, along the flight (it used to spin)
             // =============================================
 
-            Projectile.rotation += 0.4f;
+            Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             // =============================================
             // DUST

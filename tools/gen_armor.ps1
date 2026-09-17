@@ -79,6 +79,8 @@ function BuildPalette($sd){
   return @{
     O=$o; S=$s; K=$k; M=$m; H=$h; W=(Toward $h $white 0.55)
     B0=(Scale $bb 0.68); B=$bb; B1=(Toward $bb $white 0.28)
+    ML=(Toward $m $h 0.45); MS=(Toward $m $k 0.5)                    # the body's mid-lit / mid-dark (PaintPlate)
+    BL=(Toward $bb (Toward $bb $white 0.28) 0.5); BS=(Toward $bb (Scale $bb 0.68) 0.5)
     A0=(Scale $a 0.66); A=$a; A1=(Toward $a $white 0.45)
     F=(Scale $s 0.6)                                   # the shadow inside a hood
   }
