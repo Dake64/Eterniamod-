@@ -40,6 +40,12 @@ namespace Eternia.Content.Projectiles
         private int fistDust = DustID.Smoke;
         private bool lookedAtFist;
 
+        // The gate this punch was thrown from (0 = none), read once with the fist: it grows the
+        // punch, speeds it, colours its trail and, from the third gate, rocks the camera on a
+        // hit. Owner, 2026-09-17: "no siento que sea un verdadero powerup" -- the fist itself
+        // has to show it.
+        private int gate;
+
         // =================================================
         // SET DEFAULTS
         // =================================================
@@ -108,6 +114,24 @@ namespace Eternia.Content.Projectiles
                 // The fist's signature may shape the punch itself (the Iron Knuckles pierce).
                 fist.ConfigurePunch(Projectile);
             }
+
+            // Thrown inside the gates: bigger and faster, one step per gate (FighterGates).
+            var gates = owner.GetModPlayer<FighterSkillPlayer>();
+
+            if (gates.GateOpen)
+            {
+                gate = gates.GateTier;
+
+                float grow = 1f + Progression.FighterGates.PunchScalePerGate * gate;
+
+                Vector2 center = Projectile.Center;
+                Projectile.scale *= grow;
+                Projectile.width = (int)(Projectile.width * grow);
+                Projectile.height = (int)(Projectile.height * grow);
+                Projectile.Center = center;
+
+                Projectile.velocity *= 1f + Progression.FighterGates.PunchSpeedPerGate * gate;
+            }
         }
 
         // Draw the fist that threw the punch, spinning like the shared one did; a fist without
@@ -169,6 +193,25 @@ namespace Eternia.Content.Projectiles
                     Projectile.height,
                     fistDust
                 );
+            }
+
+            // Inside the gates the punch trails the gate's colour, thicker per gate.
+            if (gate > 0)
+            {
+                Color color = Progression.FighterGates.ColorOf(gate);
+
+                for (int i = 0; i < (gate + 1) / 2; i++)
+                {
+                    Dust d = Dust.NewDustPerfect(
+                        Projectile.Center + Main.rand.NextVector2Circular(Projectile.width * 0.4f, Projectile.height * 0.4f),
+                        DustID.GoldFlame,
+                        -Projectile.velocity * 0.15f,
+                        0,
+                        color,
+                        1f + 0.15f * gate);
+
+                    d.noGravity = true;
+                }
             }
         }
 
@@ -297,7 +340,7 @@ namespace Eternia.Content.Projectiles
             // HIT EFFECTS
             // =============================================
 
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < 8 + 4 * gate; i++)
             {
                 Dust.NewDust(
                     target.position,
@@ -305,6 +348,25 @@ namespace Eternia.Content.Projectiles
                     target.height,
                     DustID.Torch
                 );
+            }
+
+            // From the third gate every hit lands heavy: a thud and the camera rocks -- on the
+            // owner's screen, where the hit is decided.
+            if (gate >= Progression.FighterGates.PunchShakeFromGate && Projectile.owner == Main.myPlayer && !Main.dedServ)
+            {
+                Terraria.Audio.SoundEngine.PlaySound(
+                    SoundID.DD2_MonkStaffGroundImpact with { Volume = 0.3f + 0.1f * gate, Pitch = -0.2f },
+                    target.Center);
+
+                Main.instance.CameraModifiers.Add(
+                    new Terraria.Graphics.CameraModifiers.PunchCameraModifier(
+                        target.Center,
+                        Projectile.velocity.SafeNormalize(Vector2.UnitX),
+                        1f + 0.5f * gate,
+                        8f,
+                        6,
+                        800f,
+                        "EterniaPunch"));
             }
         }
     }

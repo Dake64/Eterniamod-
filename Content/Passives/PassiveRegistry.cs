@@ -586,7 +586,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Inner Gate",
-        "Your gates are 25% stronger: every Combo spent counts a quarter more",
+        "Your gates are 25% stronger",
         6,
         "Combo",
         4,

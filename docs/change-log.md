@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - Las Puertas son un power-up DE VERDAD: escalon por Puerta, transformacion, punetazo que crece
+
+- Dueno: "yo siento que las puertas estan bien lo que te dan pero no siento que sea un verdadero
+  powerup". Con tope 20, la primera Puerta daba +30 % dano / +20 % velocidad y se veia como
+  un mote de polvo cada pocos frames: numeros de accesorio y aspecto de vela.
+- Numeros (FighterGates): a lo de por punto sacrificado (1,5 / 1 / 1 %, tope 40) se suma un
+  ESCALON por Puerta abierta: DamagePerGate 0,10, AttackSpeedPerGate 0,08, MoveSpeedPerGate
+  0,08. DamageBonus / AttackSpeedBonus / MoveSpeedBonus(gate, spent, powerMult) = (por punto
+  x sacrificado + por Puerta x Puertas) x gancho de potencia (Inner Gate multiplica todo:
+  "Your gates are 25% stronger"). Con tope 20: 1.a Puerta +40 / +28 / +28 %; 3.a con 40
+  acumulados +90 / +64 / +64; 5.a +110 / +80 / +80. FighterSkillPlayer guarda GateDamageBonus
+  / GateAttackSpeedBonus / GateMoveSpeedBonus (reset cada frame) para el lector.
+- Transformacion (FighterSkillPlayer.PostUpdateEquips, capas de armadura de vanilla, reset
+  cada frame): armorEffectDrawShadowSubtle con cualquier Puerta, + armorEffectDrawShadow
+  (estelas al moverte) desde la 2.a, + armorEffectDrawOutlines (contorno pulsante) desde la
+  3.a, + armorEffectDrawShadowEOCShield (fantasmas del dash) desde la 4.a, +
+  armorEffectDrawOutlinesForbidden en la 5.a. Aura: una lengua de llama por Puerta cada frame
+  (antes un mote cada 2-4 frames), luz 0,5 + 0,25 x Puerta.
+- El punetazo (FighterPunchProjectile, en LookAtFist): lanzado con Puertas abiertas crece un
+  12 % por Puerta (sprite Y caja: width/height con el centro fijo), vuela un 6 % mas rapido por
+  Puerta (mas alcance; las bandas de distancia siguen), deja estela GoldFlame del color de la
+  Puerta ((gate+1)/2 por tick), mas polvo al pegar (8 + 4 x Puerta), y desde la 3.a Puerta
+  (PunchShakeFromGate) cada golpe suena grave (DD2_MonkStaffGroundImpact) y sacude la camara
+  (PunchCameraModifier 1 + 0,5 x Puerta, 6 frames) en la pantalla del dueno.
+- Lector (FighterComboUI.DrawGate): bajo el reloj de la Puerta, "+40% DMG  +28% SPD" con los
+  bonos reales; la caja del clamp del lector pasa de 70 a 110 px de alto para incluirlo.
+- Tests: FighterCombo pinea los tres pasos, la formula de FighterGates.*Bonus, los stats desde
+  los bonos guardados y su reset, las cinco capas por Puerta, la llama y la luz, las constantes
+  del punetazo, el crecimiento (sprite y caja) y la velocidad, la estela, la sacudida desde la
+  3.a en la pantalla del dueno, y los numeros del lector. 12 pines rotos y cazados. Guia (md y
+  artefacto v14) y descripciones (el Workshop comprimido bajo el tope).
+
 ## 2026-09-17 - Ninguna Puerta repite el arbol: el Pulso pulsa en area, el Hueso rechaza los debuffs
 
 - Dueno: "checa que los buffos que dan las puertas no tengan en comun que el arbol de pasivas

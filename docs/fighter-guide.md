@@ -41,10 +41,18 @@ recuperas dentro.
   gasta nada. El tope es el que tengas (20 base, 30 con Unbroken Chain, más con sets y
   accesorios): un tope más alto sacrifica más y da más fuerza, pero **ninguna Puerta exige un
   número**.
-- **Fuerza:** por cada punto sacrificado **en la cadena de Puertas** (se acumulan): +1,5 % daño
-  melee, +1 % velocidad de ataque, +1 % movimiento, hasta 40 acumulados (+60 / +40 / +40 %): con
-  tope 20, la segunda Puerta ya te pone al máximo; a partir de ahí cada sacrificio añade su
-  Puerta y su tiempo.
+- **Fuerza:** dos partes que se suman. Por cada punto sacrificado **en la cadena de Puertas**
+  (se acumulan): +1,5 % daño melee, +1 % velocidad de ataque, +1 % movimiento, hasta 40
+  acumulados. **Y un escalón por cada Puerta abierta: +10 % daño, +8 % velocidad, +8 %
+  movimiento.** Con tope 20: la primera Puerta ya son **+40 % daño, +28 % velocidad, +28 %
+  movimiento**; la tercera con 40 acumulados, **+90 / +64 / +64**; la quinta, **+110 / +80 / +80**.
+  El lector te lo enseña en números debajo del reloj (`+40% DMG  +28% SPD`).
+- **Te transformas:** el cuerpo enseña las Puertas — una sombra tenue con la primera, estelas al
+  moverte con la segunda, el contorno pulsante con la tercera, los fantasmas del dash con la
+  cuarta y el brillo prohibido con la quinta — y una llama del color de la Puerta sale del cuerpo
+  (una lengua más por Puerta). **Y el puñetazo crece:** un 12 % más grande (sprite y caja de
+  golpe) y un 6 % más rápido por Puerta, con estela del color de la Puerta; desde la tercera,
+  cada golpe retumba (sonido grave y sacudida de cámara).
 - **Tiempo:** cada sacrificio fija el reloj a **3 s + 0,1 s por punto** (5 s con 20, 6 s con 30,
   7 s con 40) — nunca menos de lo que quedaba. Para encadenar tienes que volver al tope dentro de
   ese tiempo: con Breath (+1 por golpe) son unos diez puñetazos.
@@ -146,7 +154,7 @@ Los once profundos (13‑09‑2026; reajustados el 17‑09‑2026 tras las Puert
 | **Relentless** | 6 | Abrir una Puerta deja 10 de Combo en vez de gastarlo todo |
 | **Rope-a-Dope** | 6 | +8 % reducción de daño por encima de medio Combo |
 | **One-Two** | 6 | Cada tercer puñetazo seguido al mismo enemigo da +1 Combo |
-| **Inner Gate** | 6 | **Las Puertas son un 25 % más fuertes**: cada punto gastado cuenta un cuarto más (daño, velocidad de ataque y movimiento) |
+| **Inner Gate** | 6 | **Las Puertas son un 25 % más fuertes** (daño, velocidad de ataque y movimiento) |
 | **Bare-Knuckle** | 7 | Los puñetazos a bocajarro dan +1 Combo más |
 | **Ring General** | 7 | El descanso entre Puertas es medio segundo más corto |
 

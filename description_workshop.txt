@@ -64,14 +64,10 @@ STATE OF THE MOD (0.2) -- what works, honestly
 CHANGELOG
 0.2 (2026-09-16)
 - New characters are told what to do: an on-screen First Steps checklist and a chat line
-  naming your real key bindings (or which are unbound and where to bind them). "Points to
-  spend" names the menu key too.
-- Fighter: every fist has a unique signature (Padded Fists jab, Iron Knuckles pierce,
-  Prospector's Gauntlets pay, Thornfist bursts spores, Molten Knuckles heat up, Bloodfeast
-  feeds, the Training Gauntlet quickens your step, Mythril Brawlers rain icicles, Hallowed
-  crits burst into light, Nightfall's punch jumps to a second foe, Plaguebringer kills spread
-  the plague, Luminite pulls foes to you, Eternal Fury gets faster with every hit) and throws
-  its own punch -- thirteen hands. Fist debuffs land on normally immune enemies.
+  naming your real key bindings (or which are unbound and where to bind them).
+- Fighter: every fist has a unique signature (a jab, a pierce, Midas, spores, heat, a feast,
+  footwork, icicles, light, a shadow punch, plague, gravity, fury) and throws its own punch --
+  thirteen hands. Fist debuffs land on normally immune enemies.
 - HUD: the EXP bar and the class panel shrink and slide clear of the inventory's coin and
   ammo columns while the inventory is open.
 - The Eternal warns you when your soul leans toward a subclass that is still in progress,
@@ -96,13 +92,18 @@ CHANGELOG
   carrying the ones below: Breath (every punch builds +1 Combo more), Pulse (every punch
   pulses: half the blow to all within three tiles of the foe), Blood (punches heal 3%), Bone
   (from Plantera: no knockback, no debuff can touch you), Dusk (from the Moon Lord: the gates
-  close with a Gancho of their own). Power grows with all you sacrificed (+1.5% damage, +1% attack speed, +1% move
-  speed per Combo, up to 40); each sacrifice sets the timer (3 s + 0.1 s per Combo) and the
-  gates close together when it runs out. The Gancho -- a huge fist thrown at your cursor that
-  launches the first enemy it meets for 30 + 10 x Combo -- flies with every sacrifice.
-- Fighter: opening a gate is a ceremony that GROWS with the gate: rings of dust, a wash of
-  colour over the screen, a camera punch, the gate's numeral and name rising over you -- all
-  bigger per gate; a pillar of sparks from the third, a roar from the fourth, a flare at the fifth.
+  close with a Gancho of their own). Power: +1.5% damage, +1% attack speed, +1% move speed per
+  Combo sacrificed (to 40) AND a step per open gate (+10% / +8% / +8%): a base chain of 20
+  opens the first at +40% damage, the fifth at 40 is +110%. You transform (shadow, afterimages,
+  outline, dash ghosts, glow: a layer per gate, and a flame in the gate's colour), the punch
+  grows 12% and speeds up 6% per gate with a coloured trail, and from the third gate every hit
+  rocks the camera; the readout shows the power in numbers. Each sacrifice sets the timer (3 s
+  + 0.1 s per Combo); the gates close together when it runs out. The Gancho -- a huge fist
+  thrown at your cursor that launches the first enemy it meets for 30 + 10 x Combo -- flies
+  with every sacrifice.
+- Fighter: opening a gate is a ceremony that grows with the gate (rings, a wash of colour, a
+  camera punch, the gate's name over you; a pillar from the third, a roar from the fourth, a
+  flare at the fifth).
 - Fighter: the tree and the armour extend the gates. New nodes Open Stance (gates last 25%
   longer) and Inner Gate (gates 25% stronger); Sure Footing now slows the window's drain by 30%
   (its hit clause was dead behind Thousand Cuts); Knockout folds into Follow-Through; Haymaker

@@ -99,7 +99,8 @@ namespace Eternia.Content.UI
 
             Vector2 drawPosition = player.MountedCenter - Main.screenPosition;
             drawPosition.Y -= 74f;
-            drawPosition = EterniaUI.ClampWorldAnchored(drawPosition, -110, -30, 220, 70);
+            // (The box is the whole readout, gate block and its numbers included.)
+            drawPosition = EterniaUI.ClampWorldAnchored(drawPosition, -110, -30, 220, 110);
 
             Texture2D pixel = TextureAssets.MagicPixel.Value;
 
@@ -293,6 +294,18 @@ namespace Eternia.Content.UI
             }
 
             EterniaUI.DrawChamferedBorder(spriteBatch, plate, color * 0.6f, 2, 1);
+
+            // The power, in numbers, under the timer: a power-up you can read is one you feel
+            // (owner, 2026-09-17: "no siento que sea un verdadero powerup").
+            int damage = (int)System.Math.Round(gates.GateDamageBonus * 100f);
+            int speed = (int)System.Math.Round(gates.GateAttackSpeedBonus * 100f);
+
+            EterniaUI.DrawCenteredText(
+                spriteBatch,
+                $"+{damage}% DMG  +{speed}% SPD",
+                new Rectangle(meterX - 30, plate.Bottom + 1, MeterWidth + 60, 14),
+                Color.Lerp(color, Color.White, 0.35f + 0.25f * pulse),
+                0.5f);
         }
     }
 }

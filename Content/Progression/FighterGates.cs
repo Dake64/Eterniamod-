@@ -65,10 +65,34 @@ namespace Eternia.Content.Progression
         public const int BaseDurationTicks = 180;
         public const int DurationPerCombo = 6;
 
-        // Power per Combo spent while the gate is open.
+        // Power per Combo sacrificed while the gates are open.
         public const float DamagePerCombo = 0.015f;
         public const float AttackSpeedPerCombo = 0.01f;
         public const float MoveSpeedPerCombo = 0.01f;
+
+        // And a STEP per open gate on top (owner, 2026-09-17: "no siento que sea un verdadero
+        // powerup"): the first gate alone is a felt jump -- a base chain of 20 opens it at +40%
+        // damage, +28% attack speed, +28% move speed -- and every gate after it another step:
+        // the third at a full 40 sacrificed is +90 / +64 / +64, the fifth +110 / +80 / +80.
+        public const float DamagePerGate = 0.10f;
+        public const float AttackSpeedPerGate = 0.08f;
+        public const float MoveSpeedPerGate = 0.08f;
+
+        // The punch itself grows with the gate: bigger, faster, trailing the gate's colour, and
+        // from the third gate every hit rocks the camera. (FighterPunchProjectile.)
+        public const float PunchScalePerGate = 0.12f;
+        public const float PunchSpeedPerGate = 0.06f;
+        public const int PunchShakeFromGate = 3;
+
+        // The whole bonus this frame, for the stats and the readout.
+        public static float DamageBonus(int gate, int spent, float powerMult) =>
+            (DamagePerCombo * spent + DamagePerGate * gate) * powerMult;
+
+        public static float AttackSpeedBonus(int gate, int spent, float powerMult) =>
+            (AttackSpeedPerCombo * spent + AttackSpeedPerGate * gate) * powerMult;
+
+        public static float MoveSpeedBonus(int gate, int spent, float powerMult) =>
+            (MoveSpeedPerCombo * spent + MoveSpeedPerGate * gate) * powerMult;
 
         // The named effects.
         public const int BreathExtraCombo = 1;

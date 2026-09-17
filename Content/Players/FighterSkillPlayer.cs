@@ -74,8 +74,17 @@ namespace Eternia.Content.Players
 
         public bool GateOpen => GateTier > 0 && GateTicksLeft > 0;
 
+        // What the open gates give this frame (set in PostUpdateEquips; the readout shows it).
+        public float GateDamageBonus;
+        public float GateAttackSpeedBonus;
+        public float GateMoveSpeedBonus;
+
         public override void ResetEffects()
         {
+            GateDamageBonus = 0f;
+            GateAttackSpeedBonus = 0f;
+            GateMoveSpeedBonus = 0f;
+
             AccRemateDamageMult = 1f;
             AccRemateRefundFraction = 0f;
             AccRemateRadiusBonus = 0f;
@@ -298,17 +307,46 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Inner Gate (deep Combo node): every Combo spent counts a quarter more, on top of
-            // whatever the armour adds through the hook.
+            // Inner Gate (deep Combo node): the gates are a quarter stronger, on top of whatever
+            // the armour adds through the hook.
             float powerMult =
                 AccGatePowerMult
                 * (Player.GetModPlayer<FighterPlayer>().HasActivePassive("Inner Gate") ? 1.25f : 1f);
 
-            float power = GateSpent * powerMult;
+            // The power: per Combo sacrificed AND a step per open gate (FighterGates).
+            GateDamageBonus = FighterGates.DamageBonus(GateTier, GateSpent, powerMult);
+            GateAttackSpeedBonus = FighterGates.AttackSpeedBonus(GateTier, GateSpent, powerMult);
+            GateMoveSpeedBonus = FighterGates.MoveSpeedBonus(GateTier, GateSpent, powerMult);
 
-            Player.GetDamage(DamageClass.Melee) += FighterGates.DamagePerCombo * power;
-            Player.GetAttackSpeed(DamageClass.Melee) += FighterGates.AttackSpeedPerCombo * power;
-            Player.moveSpeed += FighterGates.MoveSpeedPerCombo * power;
+            Player.GetDamage(DamageClass.Melee) += GateDamageBonus;
+            Player.GetAttackSpeed(DamageClass.Melee) += GateAttackSpeedBonus;
+            Player.moveSpeed += GateMoveSpeedBonus;
+
+            // THE TRANSFORMATION (owner, 2026-09-17: "no siento que sea un verdadero powerup"):
+            // the body shows the gates. Vanilla's armour-effect layers, one more per gate --
+            // a faint shadow, then afterimages when you move, then the pulsing outline, then
+            // the dash ghosts, then the forbidden glow -- all reset each frame like the stats.
+            Player.armorEffectDrawShadowSubtle = true;
+
+            if (GateTier >= 2)
+            {
+                Player.armorEffectDrawShadow = true;
+            }
+
+            if (GateTier >= 3)
+            {
+                Player.armorEffectDrawOutlines = true;
+            }
+
+            if (GateTier >= 4)
+            {
+                Player.armorEffectDrawShadowEOCShield = true;
+            }
+
+            if (GateTier >= 5)
+            {
+                Player.armorEffectDrawOutlinesForbidden = true;
+            }
 
             // Gate of Bone: the body no longer gives -- not to a push, not to a debuff. (It used
             // to add damage reduction, which Rope-a-Dope and the keystone already give.)
@@ -341,19 +379,21 @@ namespace Eternia.Content.Players
 
             GateTicksLeft--;
 
-            // The aura: more of it the higher the gate, in the gate's colour.
+            // The aura: a flame off the body, one tongue more per gate, in the gate's colour,
+            // and the light to match. (It was one mote every few frames -- a candle, not a
+            // transformation.)
             Color color = FighterGates.ColorOf(GateTier);
 
-            if (Main.rand.NextBool(System.Math.Max(1, 4 - GateTier / 2)))
+            for (int i = 0; i < GateTier; i++)
             {
                 Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.GoldFlame);
                 d.noGravity = true;
                 d.color = color;
-                d.velocity = new Vector2(Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-3f, -1f));
-                d.scale = 1f + 0.15f * GateTier;
+                d.velocity = new Vector2(Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-4f, -1.5f) - 0.5f * GateTier);
+                d.scale = 1.2f + 0.2f * GateTier;
             }
 
-            Lighting.AddLight(Player.Center, color.ToVector3() * (0.3f + 0.15f * GateTier));
+            Lighting.AddLight(Player.Center, color.ToVector3() * (0.5f + 0.25f * GateTier));
 
             if (GateTicksLeft == 0)
             {

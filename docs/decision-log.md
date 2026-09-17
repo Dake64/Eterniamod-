@@ -22,6 +22,29 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Un power-up se siente en tres sitios: los numeros, el cuerpo y el golpe
+
+- Estado: Aceptada (dueno: "las puertas estan bien lo que te dan pero no siento que sea un
+  verdadero powerup").
+- Contexto: la fuerza de las Puertas era solo proporcional a lo sacrificado (con tope 20, la
+  primera Puerta +30 % dano), el cuerpo no cambiaba (un mote de polvo) y el punetazo era el
+  mismo con o sin Puerta. Un power-up que solo existe en la hoja de stats no se siente.
+- Decision: cada Puerta abierta es un escalon fijo ademas de lo sacrificado (+10 / +8 / +8 %),
+  para que la primera Puerta ya sea un salto y cada siguiente otro; el cuerpo se transforma con
+  una capa mas por Puerta (las capas de efecto de armadura de vanilla, ya conocidas por el
+  jugador como "estoy potenciado") y una llama del color de la Puerta; el golpe mismo crece,
+  se acelera y deja estela, y desde la tercera Puerta retumba y sacude la camara; y el lector
+  dice el bono en numeros.
+- Regla general: un estado de poder tiene que verse en tres sitios a la vez -- lo que dicen los
+  numeros (y que el jugador pueda leerlos), lo que le pasa al cuerpo del jugador y lo que le
+  pasa a su ataque. Si falta uno, "no se siente", aunque los numeros sean correctos.
+- Consecuencias: la 5.a Puerta con 40 acumulados es +110 % dano / +80 % velocidad (post-Moon
+  Lord, unos segundos, tras cinco sacrificios): se prueba jugando; si sobra, bajar los escalones
+  antes que los porcentajes por punto (el escalon es lo que se siente al abrir).
+- Archivos relacionados: Content\Progression\FighterGates.cs, Content\Players\FighterSkillPlayer.cs,
+  Content\Projectiles\FighterPunchProjectile.cs, Content\UI\FighterComboUI.cs,
+  tests\FighterComboSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Lo que da un estado de subclase no repite lo que da su arbol
 
 - Estado: Aceptada (dueno: "checa que los buffos que dan las puertas no tengan en comun con el
