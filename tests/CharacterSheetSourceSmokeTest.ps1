@@ -67,4 +67,8 @@ foreach ($identity in @('MechanicTier\.Name\(tier\)', 'Next: Plantera deepens yo
 }
 if ($soul -notmatch 'FighterGates\.NameOf\(gates\.GateTier\)\} open, \{gates\.GateTicksLeft / 60f:0\.0\} s') { throw "A Fighter's sheet shows the open gate and its time under the skill." }
 
+# Owner, on the first sheet: "podrias hacer la fuente un poco mas grande" -- rows of 26 px, labels
+# at 0.64, values at 0.68, the class name at 1.0, the section labels at 0.56.
+if ($soul -notmatch 'private const int RowHeight = 26;' -or $soul -notmatch 'accent,\s*1\.0f\);' -or $soul -notmatch 'MeasureString\(row\.Value\)\.X \* 0\.68f;' -or $soul -notmatch 'Color\.Lerp\(EterniaUI\.MutedText, Color\.White, 0\.45f\),\s*0\.64f\);' -or $soul -notmatch 'accent \* 0\.95f, 0\.56f\);') { throw "The sheet keeps its larger text: 26 px rows, labels 0.64, values 0.68, the class name 1.0, section labels 0.56." }
+
 Write-Host "Character sheet source smoke test passed."

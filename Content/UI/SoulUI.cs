@@ -30,7 +30,7 @@ namespace Eternia.Content.UI
     {
         private const int LeftWidth = 268;
         private const int Gap = 12;
-        private const int RowHeight = 22;
+        private const int RowHeight = 26;
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
@@ -91,8 +91,8 @@ namespace Eternia.Content.UI
                     "Empty Soul is equipped. Choose a base class to enable EXP, passives and weapon rules -- the sheet fills in once a class Soul is active.",
                     new Rectangle(content.X, content.Y + 8, content.Width, content.Height - 8),
                     EterniaUI.MutedText,
-                    0.66f,
-                    20);
+                    0.72f,
+                    22);
                 return;
             }
 
@@ -123,7 +123,7 @@ namespace Eternia.Content.UI
             int y = column.Y;
 
             // --- The Soul and the subclass -----------------------------------------------------
-            Rectangle identity = new Rectangle(column.X, y, column.Width, 126);
+            Rectangle identity = new Rectangle(column.X, y, column.Width, 130);
 
             EterniaUI.DrawInsetPlate(spriteBatch, identity, accent, EterniaUI.PanelSurface * 0.8f, false);
 
@@ -132,33 +132,33 @@ namespace Eternia.Content.UI
                 sheet.ClassName.ToUpperInvariant(),
                 new Vector2(identity.X + 12, identity.Y + 8),
                 accent,
-                0.92f);
+                1.0f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 sheet.Promoted ? sheet.Subclass : "Not promoted yet",
-                new Vector2(identity.X + 12, identity.Y + 36),
+                new Vector2(identity.X + 12, identity.Y + 37),
                 identity.Width - 24,
                 sheet.Promoted ? Color.White : EterniaUI.MutedText,
-                0.72f);
+                0.8f);
 
             EterniaUI.DrawPill(
                 spriteBatch,
-                new Rectangle(identity.X + 12, identity.Y + 60, 100, 20),
+                new Rectangle(identity.X + 12, identity.Y + 62, 100, 22),
                 $"Level {sheet.Level}",
                 Color.DeepSkyBlue,
-                0.5f);
+                0.56f);
 
             EterniaUI.DrawPill(
                 spriteBatch,
-                new Rectangle(identity.X + 120, identity.Y + 60, identity.Width - 132, 20),
+                new Rectangle(identity.X + 120, identity.Y + 62, identity.Width - 132, 22),
                 sheet.Promoted ? sheet.TierName.ToUpperInvariant() : "AWAKENS AT THE WALL",
                 sheet.Promoted ? accent : EterniaUI.MutedText,
-                0.46f);
+                0.5f);
 
             EterniaUI.DrawProgressBar(
                 spriteBatch,
-                new Rectangle(identity.X + 12, identity.Y + 86, identity.Width - 24, 14),
+                new Rectangle(identity.X + 12, identity.Y + 90, identity.Width - 24, 14),
                 sheet.ExpFraction,
                 Color.DeepSkyBlue,
                 $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
@@ -166,15 +166,15 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 sheet.NextDeepening,
-                new Vector2(identity.X + 12, identity.Y + 104),
+                new Vector2(identity.X + 12, identity.Y + 108),
                 identity.Width - 24,
                 Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
-                0.5f);
+                0.56f);
 
             y = identity.Bottom + 8;
 
             // --- The mechanic --------------------------------------------------------------------
-            Rectangle mechanic = new Rectangle(column.X, y, column.Width, 118);
+            Rectangle mechanic = new Rectangle(column.X, y, column.Width, 122);
 
             EterniaUI.DrawInsetPlate(spriteBatch, mechanic, accent, EterniaUI.PanelSurface * 0.8f, false);
 
@@ -197,7 +197,7 @@ namespace Eternia.Content.UI
                     new Vector2(mechanic.X + 12, mechanic.Y + 30),
                     mechanic.Width - 24,
                     Color.SkyBlue,
-                    0.6f);
+                    0.66f);
             }
 
             EterniaUI.DrawTrimmedText(
@@ -206,15 +206,15 @@ namespace Eternia.Content.UI
                 new Vector2(mechanic.X + 12, mechanic.Y + 52),
                 mechanic.Width - 24,
                 Color.Lerp(EterniaUI.MutedText, Color.White, 0.35f),
-                0.5f);
+                0.56f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 sheet.SkillText,
-                new Vector2(mechanic.X + 12, mechanic.Y + 72),
+                new Vector2(mechanic.X + 12, mechanic.Y + 70),
                 mechanic.Width - 24,
                 sheet.SkillReady ? Color.LightGreen : EterniaUI.MutedText,
-                0.54f);
+                0.6f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
@@ -222,7 +222,7 @@ namespace Eternia.Content.UI
                 new Vector2(mechanic.X + 12, mechanic.Y + 92),
                 mechanic.Width - 24,
                 Color.Lerp(EterniaUI.MutedText, Color.White, 0.25f),
-                0.48f);
+                0.54f);
 
             y = mechanic.Bottom + 8;
 
@@ -254,7 +254,7 @@ namespace Eternia.Content.UI
                     new Vector2(affinity.X + 12, barY),
                     affinity.Width - 84,
                     dominant ? Color.White : EterniaUI.MutedText,
-                    0.5f);
+                    0.56f);
 
                 Rectangle bar = new Rectangle(affinity.Right - 72, barY + 4, 60, 8);
                 Texture2D pixel = TextureAssets.MagicPixel.Value;
@@ -277,7 +277,7 @@ namespace Eternia.Content.UI
                 new Vector2(points.X + 2, points.Y + 2),
                 points.Width - 4,
                 EterniaUI.MutedText,
-                0.48f);
+                0.54f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
@@ -285,7 +285,7 @@ namespace Eternia.Content.UI
                 new Vector2(points.X + 2, points.Y + 20),
                 points.Width - 4,
                 EterniaUI.MutedText,
-                0.48f);
+                0.54f);
         }
 
         // =====================================================================================
@@ -327,15 +327,15 @@ namespace Eternia.Content.UI
                     EterniaUI.DrawText(
                         spriteBatch,
                         row.Label,
-                        new Vector2(rect.X + 6, rect.Y + 3),
+                        new Vector2(rect.X + 6, rect.Y + 4),
                         hover ? Color.White : Color.Lerp(EterniaUI.MutedText, Color.White, 0.45f),
-                        0.56f);
+                        0.64f);
 
                     // The bar under the number: a percentage row fills toward 100%, so a glance
                     // tells "a little" from "a lot" before the digits do.
                     if (row.BarFraction >= 0f)
                     {
-                        Rectangle bar = new Rectangle(rect.X + 150, rect.Y + 8, rect.Width - 150 - 96, 6);
+                        Rectangle bar = new Rectangle(rect.X + 172, rect.Y + 10, rect.Width - 172 - 104, 6);
                         Texture2D pixel = TextureAssets.MagicPixel.Value;
 
                         spriteBatch.Draw(pixel, bar, EterniaUI.PanelShadow * 0.7f);
@@ -346,14 +346,14 @@ namespace Eternia.Content.UI
                     }
 
                     float valueWidth =
-                        FontAssets.MouseText.Value.MeasureString(row.Value).X * 0.6f;
+                        FontAssets.MouseText.Value.MeasureString(row.Value).X * 0.68f;
 
                     EterniaUI.DrawText(
                         spriteBatch,
                         row.Value,
-                        new Vector2(rect.Right - 8 - valueWidth, rect.Y + 2),
+                        new Vector2(rect.Right - 8 - valueWidth, rect.Y + 3),
                         row.Color,
-                        0.6f);
+                        0.68f);
 
                     if (hover)
                     {
@@ -374,13 +374,13 @@ namespace Eternia.Content.UI
                     new Vector2(column.X + 14, column.Bottom - 20),
                     column.Width - 28,
                     EterniaUI.MutedText * 0.8f,
-                    0.46f);
+                    0.52f);
             }
         }
 
         private static void DrawSectionLabel(SpriteBatch spriteBatch, Rectangle rect, string text, Color accent)
         {
-            EterniaUI.DrawText(spriteBatch, text, new Vector2(rect.X, rect.Y), accent * 0.95f, 0.5f);
+            EterniaUI.DrawText(spriteBatch, text, new Vector2(rect.X, rect.Y), accent * 0.95f, 0.56f);
 
             spriteBatch.Draw(
                 TextureAssets.MagicPixel.Value,

@@ -54,6 +54,10 @@ Formato sugerido por entrada:
   orden de afinidades, lineas de puntos, la Puerta abierta). 9 pines rotos y cazados (incluidos
   los espejos rotos por el lado del jugador y por el de la hoja).
 - Guia de progresion y descripciones (Workshop comprimido bajo el tope).
+- Segunda pasada (dueno: "podrias hacer la fuente un poco mas grande"): filas de 26 px (eran
+  22), etiquetas 0,56 -> 0,64, valores 0,6 -> 0,68, clase 0,92 -> 1,0, subclase 0,72 -> 0,8,
+  pildoras 0,56/0,5, textos de la mecanica y afinidades +0,06, cabeceras de seccion 0,56;
+  las placas de identidad y mecanica crecen 4 px. Pineado en CharacterSheet.
 
 ## 2026-09-17 - El panel de stats: gasto en bloque, relevancia por clase, una sola fuente de numeros
 
