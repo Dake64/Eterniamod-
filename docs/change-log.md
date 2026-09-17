@@ -17,6 +17,14 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - La Puerta de la Sangre cura la mitad: 1,5 % por punetazo
+
+- Dueno: "puedes hacer que la tercera puerta el porcentaje de curarse sea menor".
+- FighterGates.BloodLifesteal 0,03 -> 0,015 (el suelo de 1 de vida por punetazo de OnPunchLanded
+  se queda). A la 3.a Puerta el Peleador pega rapido y fuerte (+90 % con 40 acumulados): el 3 %
+  eran ~30 de vida por segundo, un Vampire Knives; el 1,5 % son ~15, una regeneracion fuerte.
+  EffectOf(3), guia (md y artefacto), descripcion del Workshop; pin nuevo en FighterCombo.
+
 ## 2026-09-17 - La luz en todos los sprites: gradiente real en los dos renderizadores; el punetazo vuela de nudillos
 
 - Dueno: "no podemos hacer algo para mejorar los sprites y las animaciones?".

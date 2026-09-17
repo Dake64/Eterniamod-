@@ -27,7 +27,7 @@ namespace Eternia.Content.Progression
     //   1  Gate of Breath   1st sacrifice  the state itself; every punch builds +1 Combo more
     //   2  Gate of Pulse    2nd            every punch PULSES: all within 3 tiles of the foe take
     //                                      half the blow
-    //   3  Gate of Blood    3rd            punches heal 3% of their damage
+    //   3  Gate of Blood    3rd            punches heal 1.5% of their damage
     //   4  Gate of Bone     4th            DEEPENED (Plantera): no knockback and no debuff can
     //                                      touch you (the ones you had are shaken off)
     //   5  Gate of Dusk     5th            PERFECTED (Moon Lord): the gates close with a Gancho of
@@ -98,7 +98,9 @@ namespace Eternia.Content.Progression
         public const int BreathExtraCombo = 1;
         public const int PulseRadius = 48;          // three tiles around the foe
         public const float PulseFraction = 0.5f;    // half the blow to everything in it
-        public const float BloodLifesteal = 0.03f;
+        // 3% until 2026-09-17; the owner felt the third gate healed too much ("que el porcentaje
+        // de curarse sea menor"): half of it, with the one-life floor of OnPunchLanded kept.
+        public const float BloodLifesteal = 0.015f;
 
         // Gate of Bone: the body no longer gives -- no debuff can touch it. Except the ones that
         // are not the body's to refuse: the Soul penalties (never removed, by rule), the
@@ -197,7 +199,7 @@ namespace Eternia.Content.Progression
             {
                 1 => "every punch builds +1 Combo more",
                 2 => "every punch pulses: all within three tiles of the foe take half the blow",
-                3 => "punches heal 3% of their damage",
+                3 => "punches heal 1.5% of their damage",
                 4 => "no knockback, and no debuff can touch you",
                 5 => "it closes with a Gancho of its own at the nearest foe",
                 _ => string.Empty,

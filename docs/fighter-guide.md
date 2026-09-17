@@ -78,7 +78,7 @@ Las Puertas, en el orden en que se abren; cada una lleva las de abajo:
 |---|---|---|---|
 | **1 · Puerta del Aliento** (Gate of Breath) | 1.º | El estado en sí; cada puñetazo construye +1 Combo más | Muro de Carne |
 | **2 · Puerta del Pulso** (Gate of Pulse) | 2.º | **Cada puñetazo pulsa**: todo lo que esté a 3 bloques del enemigo golpeado recibe la mitad del golpe | Muro de Carne |
-| **3 · Puerta de la Sangre** (Gate of Blood) | 3.º | Cada puñetazo **cura el 3 %** de su daño | Muro de Carne |
+| **3 · Puerta de la Sangre** (Gate of Blood) | 3.º | Cada puñetazo **cura el 1,5 %** de su daño (mínimo 1) | Muro de Carne |
 | **4 · Puerta del Hueso** (Gate of Bone) | 4.º | **Sin retroceso y ningún debuff te toca** (los que tenías se sacuden al abrirla; las penalizaciones del Alma, las enfermedades de poción/maná/Rod y las mecánicas de jefe no cuentan) | **Plantera** (Profunda) |
 | **5 · Puerta del Ocaso** (Gate of Dusk) | 5.º | Al cerrarse **lanza otro Gancho** al enemigo más cercano con la cadena que reconstruiste — sin gastarla | **Moon Lord** (Perfecta) |
 

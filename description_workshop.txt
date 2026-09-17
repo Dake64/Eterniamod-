@@ -83,7 +83,7 @@ CHANGELOG
   skill key sacrifices the whole chain to open the first gate; inside it punches rebuild the
   chain faster, and at max again the NEXT gate opens on top of it. Five named gates, one
   sacrifice each: Breath (+1 Combo per punch), Pulse (punches burst half their damage three
-  tiles around the foe), Blood (punches heal 3%), Bone (from Plantera: no knockback, immune to
+  tiles around the foe), Blood (punches heal 1.5%), Bone (from Plantera: no knockback, immune to
   debuffs), Dusk (from the Moon Lord: closes with a Gancho). Power: +1.5% damage, +1% attack
   and move speed per Combo sacrificed (to 40) plus a step per gate (+10 / +8 / +8%); you
   transform, the punch grows, and from the third gate every hit rocks the camera; the readout
