@@ -115,9 +115,6 @@ que le queda. Al tope, la etiqueta dice qué hará la tecla: `GATE READY` (la pr
 | `ON COOLDOWN` | 1,5 s desde que se cerraron las Puertas |
 | `GATE OF PULSE - x20!` | abriste la segunda Puerta sacrificando 20 |
 | `GATE OF BLOOD BURNS ON - x20!` | avivaste la última Puerta del mundo |
-| `ON COOLDOWN` | 1,5 s desde que se cerró la última |
-| `COMBO 5/8` | te faltan puntos |
-| `GATE OF PULSE - x18!` | abriste la segunda Puerta con 18 de Combo |
 
 ## 3. Los 3 niveles de tu mecánica (crecen con el mundo)
 
