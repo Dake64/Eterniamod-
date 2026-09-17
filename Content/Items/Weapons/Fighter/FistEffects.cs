@@ -77,14 +77,16 @@ namespace Eternia.Content.Items.Weapons.Fighter
         // A burst of the fist's effect around a point: a one-frame hitbox of the given radius
         // (px) that hits everything inside once, sheds a ring of dust and puts the debuff on
         // (0 = none). Spawned by the punch's owner, like the punch itself.
-        public static void Burst(Player owner, Vector2 center, int radius, int damage, int buff, int dust)
+        // `exclude`: a foe the burst must skip (the one the blow already landed on) -- its index
+        // rides in the burst's localAI[1], like the gancho's splash.
+        public static void Burst(Player owner, Vector2 center, int radius, int damage, int buff, int dust, NPC exclude = null)
         {
             if (owner.whoAmI != Main.myPlayer || damage <= 0)
             {
                 return;
             }
 
-            Projectile.NewProjectile(
+            int index = Projectile.NewProjectile(
                 owner.GetSource_FromThis(),
                 center,
                 Vector2.Zero,
@@ -95,6 +97,11 @@ namespace Eternia.Content.Items.Weapons.Fighter
                 radius,
                 buff,
                 dust);
+
+            if (exclude != null && index >= 0 && index < Main.maxProjectiles)
+            {
+                Main.projectile[index].localAI[1] = exclude.whoAmI + 1;
+            }
         }
 
         // An extra punch the fist throws by itself: a jab back at the target from the hand, a

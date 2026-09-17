@@ -22,6 +22,30 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Lo que da un estado de subclase no repite lo que da su arbol
+
+- Estado: Aceptada (dueno: "checa que los buffos que dan las puertas no tengan en comun con el
+  arbol de pasivas").
+- Contexto: la Puerta del Pulso conservaba la cadena al recibir un golpe -- exactamente Thousand
+  Cuts, que todo Peleador profundo tiene, asi que la Puerta no daba nada a quien mas la usa. El
+  Hueso daba reduccion de dano, que ya dan Rope-a-Dope y la keystone: la Puerta solo sumaba
+  numeros a un eje que el arbol ya cubre.
+- Decision: cada efecto con nombre de un estado de subclase debe ser de una CLASE que su rama
+  del arbol no tiene (el arbol da stats y condiciones; el estado da verbos: pulsar en area,
+  robar vida, no ceder, cerrar con un golpe). La excepcion consciente es el espejo buscado
+  (fuerza por Combo sacrificado frente a fuerza por Combo sostenido) y el combustible de la
+  escalera (Aliento), que no es un bono sino lo que hace posible la siguiente Puerta.
+- Regla general: al disenar o revisar un estado, listar sus efectos junto a los nodos de su
+  rama; si dos hacen lo mismo con distinto numero, el del estado cambia de clase, no de numero.
+  Y una inmunidad a debuffs siempre lleva su lista de lo que NO rechaza: penalizaciones del
+  Alma, enfermedades que marcan ritmo (pocion, mana, Rod) y mecanicas de jefe.
+- Consecuencias: el Pulso se convierte en control de grupo (mas dano en horda, ninguno extra
+  contra un jefe solo); el Hueso protege de veneno, fuego, lentitud, etc., pero no de un golpe
+  grande (eso sigue siendo del arbol). Se prueba jugando.
+- Archivos relacionados: Content\Progression\FighterGates.cs, Content\Players\FighterPlayer.cs,
+  Content\Players\FighterSkillPlayer.cs, Content\Items\Weapons\Fighter\FistEffects.cs,
+  tests\FighterComboSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Un estado por escalones se sube ESCALON A ESCALON: las Puertas abren una tras otra
 
 - Estado: Aceptada (dueno: "cuando llegaras a tope de tu combo lo sacrifiques no importa cuanto

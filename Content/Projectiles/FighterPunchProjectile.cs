@@ -277,8 +277,8 @@ namespace Eternia.Content.Projectiles
             fighterPlayer.AddCombo(
                 fighterPlayer.ComboGainForHit(hit.Crit, pointBlank, target));
 
-            // Gate of Blood: inside the third gate and up, a landed punch heals.
-            fighterPlayer.OnPunchLanded(damageDone);
+            // Inside a gate the punch does more: it pulses (Gate of Pulse) and heals (Gate of Blood).
+            fighterPlayer.OnPunchLanded(target, hit, damageDone);
 
             // =============================================
             // WEAPON SIGNATURE (debuffs, jabs, bursts, icicles, the feast...)

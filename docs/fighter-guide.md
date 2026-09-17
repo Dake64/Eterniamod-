@@ -69,9 +69,9 @@ Las Puertas, en el orden en que se abren; cada una lleva las de abajo:
 | Puerta | Sacrificio | Lo que añade | Desde |
 |---|---|---|---|
 | **1 · Puerta del Aliento** (Gate of Breath) | 1.º | El estado en sí; cada puñetazo construye +1 Combo más | Muro de Carne |
-| **2 · Puerta del Pulso** (Gate of Pulse) | 2.º | Recibir un golpe **no parte la cadena** mientras está abierta | Muro de Carne |
+| **2 · Puerta del Pulso** (Gate of Pulse) | 2.º | **Cada puñetazo pulsa**: todo lo que esté a 3 bloques del enemigo golpeado recibe la mitad del golpe | Muro de Carne |
 | **3 · Puerta de la Sangre** (Gate of Blood) | 3.º | Cada puñetazo **cura el 3 %** de su daño | Muro de Carne |
-| **4 · Puerta del Hueso** (Gate of Bone) | 4.º | **15 % de reducción de daño y sin retroceso** | **Plantera** (Profunda) |
+| **4 · Puerta del Hueso** (Gate of Bone) | 4.º | **Sin retroceso y ningún debuff te toca** (los que tenías se sacuden al abrirla; las penalizaciones del Alma, las enfermedades de poción/maná/Rod y las mecánicas de jefe no cuentan) | **Plantera** (Profunda) |
 | **5 · Puerta del Ocaso** (Gate of Dusk) | 5.º | Al cerrarse **lanza otro Gancho** al enemigo más cercano con la cadena que reconstruiste — sin gastarla | **Moon Lord** (Perfecta) |
 
 **Cómo evoluciona:** al despertar tienes tres Puertas (Aliento, Pulso, Sangre). **Plantera** abre
@@ -79,6 +79,13 @@ la cuarta, el Hueso — y además la cadena se parte a la mitad en vez de perder
 de ventana. **Moon Lord** abre la quinta, el Ocaso — y la cadena se queda en dos tercios, el tope
 no consume ventana, +6 de tope y +2 s. El Eternal te dice cuál es la siguiente Puerta al leer tu
 alma.
+
+**Ninguna Puerta repite el árbol** (revisado el 17‑09‑2026): el Pulso era "recibir un golpe no parte
+la cadena" — eso es Thousand Cuts, que todo Peleador profundo tiene — y el Hueso daba reducción de
+daño, que ya dan Rope-a-Dope y la keystone. Lo que da una Puerta es de otra clase: el pulso en
+área, el robo de vida, el cuerpo que no cede, el Gancho de cierre. El Aliento (+1 Combo por
+puñetazo) es el combustible de la escalera, no un bono: los nodos de Combo del árbol son
+condicionales (crítico, bocajarro, tercer golpe, tras un golpe) y se suman a él.
 
 **La apertura crece con la Puerta.** Abrir una Puerta es una ceremonia, y cada número suyo
 depende de cuál abres: anillos de polvo alrededor tuyo (uno por Puerta, cada vez más anchos y
@@ -262,7 +269,7 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 - ❌ **La Q no hace nada** → mira el texto: `COMBO 14/20` (no estás al tope: la Puerta pide toda la
   cadena) u `ON COOLDOWN` (las Puertas se acaban de cerrar).
 - ❌ **Pierdo la cadena en cada golpe recibido** → Thousand Cuts (la mantiene) o Ironchain (pierdes
-  un cuarto); con la Puerta del Pulso abierta no la pierdes.
+  un cuarto).
 - ❌ **Se me acaba la ventana al recolocarme** → Endless Rhythm / Unbroken Wraps (+3 s), Adrenaline
   Rush, Sure Footing (+1 s y el drenaje un 30 % más lento); desde Plantera la ventana solo parte la
   cadena por la mitad.

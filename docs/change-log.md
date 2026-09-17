@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - Ninguna Puerta repite el arbol: el Pulso pulsa en area, el Hueso rechaza los debuffs
+
+- Dueno: "checa que los buffos que dan las puertas no tengan en comun que el arbol de pasivas
+  porque creo que ya hay uno en el arbol que recibir un golpe no parte el combo".
+- Auditoria Puerta por Puerta contra la rama de Combo:
+  * Aliento (+1 Combo por punetazo): misma clase que Rapid Blows / Bare-Knuckle / One-Two /
+    Counterpunch, pero todos esos son condicionales y se SUMAN; el Aliento es el combustible de
+    la escalera (sin el no se vuelve al tope a tiempo). Se queda, y se explica en la guia.
+  * Pulso ("recibir un golpe no parte la cadena"): DUPLICADO de Thousand Cuts (nodo 8, requisito
+    de toda la cadena profunda) y solapado con Ironchain. Ahora: cada punetazo PULSA -- un
+    FistBurst de la mitad del golpe (hit.SourceDamage x 0,5) a 3 bloques (48 px) del enemigo
+    golpeado, que salta al propio enemigo (FistEffects.Burst gana `exclude` -> localAI[1]).
+    OnPunchLanded(target, hit, damageDone) hace Pulso y Sangre; OnHurt ya no lee las Puertas.
+  * Sangre (robo de vida 3 %): el arbol solo tiene Second Wind (cura al abrir). Distinto.
+  * Hueso ("15 % de reduccion de dano y sin retroceso"): la reduccion es lo de Rope-a-Dope y la
+    keystone. Ahora: sin retroceso y NINGUN DEBUFF TE TOCA (buffImmune cada frame en
+    PostUpdateEquips, FighterGates.BoneImmunity) y al abrirla se sacuden los que tenias
+    (BoneShakeOff). BoneCanRefuse excluye lo que no es del cuerpo rechazar: las penalizaciones
+    del Alma (SoulLess, SoulViolation: regla), PotionSickness, ManaSickness, ChaosState,
+    Horrified, TheTongue, MoonLeech, NoBuilding.
+  * Ocaso (Gancho de cierre): Follow-Through modifica el Gancho, no lo regala. Distinto.
+  * La fuerza base (dano/velocidad/movimiento por Combo SACRIFICADO) es el espejo buscado de
+    Combo Instinct / Flow State / Perfect Rhythm (por Combo SOSTENIDO): la idea del dueno.
+- Textos: EffectOf(2) y (4), la ceremonia de Plantera, guia (md y artefacto v13), descripciones.
+- Tests: FighterCombo pinea que OnHurt no lee las Puertas, PulseRadius / PulseFraction, el
+  Burst con exclude desde OnPunchLanded, la firma nueva y la llamada del punetazo, Bone =
+  noKnockback + BoneImmunity sin endurance ni BoneDamageReduction, BoneShakeOff al abrir,
+  BoneCanRefuse solo debuffs y con las nueve exclusiones. 10 pines rotos y cazados.
+
 ## 2026-09-17 - Las Puertas se abren UNA TRAS OTRA: un sacrificio al tope por Puerta (Rock Lee de verdad)
 
 - Dueno: "creo que no entendiste la habilidad: lo que queria hacer es que cuando llegaras a tope

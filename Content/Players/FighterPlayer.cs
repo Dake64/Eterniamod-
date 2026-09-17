@@ -373,15 +373,8 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Gate of Pulse (the second gate and up): inside the gate, a hit taken does not
-            // break the chain.
-            var gates = Player.GetModPlayer<FighterSkillPlayer>();
-
-            if (gates.GateOpen && gates.GateTier >= 2)
-            {
-                return;
-            }
-
+            // (The Gate of Pulse used to keep the chain here, 2026-09-16 to 17: the same thing as
+            // Thousand Cuts, the node every deep Peleador has. A gate never repeats the tree.)
             if (HasActivePassive("Thousand Cuts"))
             {
                 return; // Conservation: keep the Combo.
@@ -395,13 +388,35 @@ namespace Eternia.Content.Players
             Combo = (int)(Combo * keep);
         }
 
-        // Gate of Blood (the third gate and up): a landed punch gives back 3% of its damage.
-        // Called by the punch projectile with the damage done.
-        public void OnPunchLanded(int damageDone)
+        // What a landed punch does INSIDE a gate; called by the punch projectile.
+        //   Gate of Pulse (the second gate and up): the punch PULSES -- everything within three
+        //     tiles of the foe takes half the blow (a FistBurst that skips the foe itself).
+        //   Gate of Blood (the third and up): the punch gives back 3% of its damage.
+        // Neither touches what the tree already gives (owner, 2026-09-17: "checa que los buffos
+        // que dan las puertas no tengan en comun con el arbol"): Pulse used to keep the chain
+        // through a hit taken, which is Thousand Cuts, a node every deep Peleador has.
+        public void OnPunchLanded(NPC target, NPC.HitInfo hit, int damageDone)
         {
             var gates = Player.GetModPlayer<FighterSkillPlayer>();
 
-            if (!gates.GateOpen || gates.GateTier < 3 || damageDone <= 0)
+            if (!gates.GateOpen || damageDone <= 0)
+            {
+                return;
+            }
+
+            if (gates.GateTier >= 2 && target != null)
+            {
+                Items.Weapons.Fighter.FistEffects.Burst(
+                    Player,
+                    target.Center,
+                    Progression.FighterGates.PulseRadius,
+                    System.Math.Max(1, (int)(hit.SourceDamage * Progression.FighterGates.PulseFraction)),
+                    0,
+                    Terraria.ID.DustID.GoldFlame,
+                    target);
+            }
+
+            if (gates.GateTier < 3)
             {
                 return;
             }

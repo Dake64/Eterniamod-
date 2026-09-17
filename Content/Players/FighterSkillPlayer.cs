@@ -206,6 +206,12 @@ namespace Eternia.Content.Players
             GateDuration = GateTicksLeft;
             openingTicks = GateOpeningUI.TicksFor(gate);
 
+            // Gate of Bone opens: the debuffs already on the body are shaken off.
+            if (gate >= 4)
+            {
+                FighterGates.BoneShakeOff(Player);
+            }
+
             SoundEngine.PlaySound(
                 SoundID.Item74 with { Volume = 0.6f + 0.1f * gate, Pitch = 0.2f - 0.12f * gate },
                 Player.position);
@@ -304,11 +310,12 @@ namespace Eternia.Content.Players
             Player.GetAttackSpeed(DamageClass.Melee) += FighterGates.AttackSpeedPerCombo * power;
             Player.moveSpeed += FighterGates.MoveSpeedPerCombo * power;
 
-            // Gate of Bone: the body no longer gives.
+            // Gate of Bone: the body no longer gives -- not to a push, not to a debuff. (It used
+            // to add damage reduction, which Rope-a-Dope and the keystone already give.)
             if (GateTier >= 4)
             {
-                Player.endurance += FighterGates.BoneDamageReduction;
                 Player.noKnockback = true;
+                FighterGates.BoneImmunity(Player);
             }
         }
 

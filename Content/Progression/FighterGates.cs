@@ -1,5 +1,10 @@
 using System;
 using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Buffs;
 
 namespace Eternia.Content.Progression
 {
@@ -20,13 +25,20 @@ namespace Eternia.Content.Progression
     // stokes it instead (timer reset, more power).
     //
     //   1  Gate of Breath   1st sacrifice  the state itself; every punch builds +1 Combo more
-    //   2  Gate of Pulse    2nd            a hit taken no longer breaks the chain
+    //   2  Gate of Pulse    2nd            every punch PULSES: all within 3 tiles of the foe take
+    //                                      half the blow
     //   3  Gate of Blood    3rd            punches heal 3% of their damage
-    //   4  Gate of Bone     4th            DEEPENED (Plantera): 15% damage reduction, no knockback
+    //   4  Gate of Bone     4th            DEEPENED (Plantera): no knockback and no debuff can
+    //                                      touch you (the ones you had are shaken off)
     //   5  Gate of Dusk     5th            PERFECTED (Moon Lord): the gates close with a Gancho of
     //                                      their own at the nearest foe, worth the chain rebuilt
     //
-    // Every gate carries the effects of the gates below it. The tree extends the gates through
+    // Every gate carries the effects of the gates below it. No gate repeats what the passive
+    // tree gives (owner, 2026-09-17: "checa que los buffos que dan las puertas no tengan en
+    // comun con el arbol"): Pulse was "a hit taken does not break the chain" -- Thousand Cuts,
+    // a node every deep Peleador has -- and Bone gave damage reduction, which Rope-a-Dope and
+    // the keystone already do. The Gancho nodes, the window nodes and the Combo-per-hit nodes
+    // stay the tree's; what a gate gives is of another kind. The tree extends the gates through
     // FighterSkillPlayer.AccGateDurationMult / AccGatePowerMult (Titanfist, Open Stance, Inner
     // Gate).
     public static class FighterGates
@@ -60,8 +72,55 @@ namespace Eternia.Content.Progression
 
         // The named effects.
         public const int BreathExtraCombo = 1;
+        public const int PulseRadius = 48;          // three tiles around the foe
+        public const float PulseFraction = 0.5f;    // half the blow to everything in it
         public const float BloodLifesteal = 0.03f;
-        public const float BoneDamageReduction = 0.15f;
+
+        // Gate of Bone: the body no longer gives -- no debuff can touch it. Except the ones that
+        // are not the body's to refuse: the Soul penalties (never removed, by rule), the
+        // sicknesses that pace potions, mana and the Rod of Discord, and the bosses' own
+        // mechanics (the Wall's pull, the Moon Lord's bite, the pillars' building ban).
+        public static bool BoneCanRefuse(int buffType)
+        {
+            if (buffType <= 0 || buffType >= BuffLoader.BuffCount || !Main.debuff[buffType])
+            {
+                return false;
+            }
+
+            return buffType != BuffID.PotionSickness
+                && buffType != BuffID.ManaSickness
+                && buffType != BuffID.ChaosState
+                && buffType != BuffID.Horrified
+                && buffType != BuffID.TheTongue
+                && buffType != BuffID.MoonLeech
+                && buffType != BuffID.NoBuilding
+                && buffType != ModContent.BuffType<SoulLessDebuff>()
+                && buffType != ModContent.BuffType<SoulViolationDebuff>();
+        }
+
+        // Every frame the gate is open (buffImmune is reset each frame, like an accessory's).
+        public static void BoneImmunity(Player player)
+        {
+            for (int type = 1; type < BuffLoader.BuffCount && type < player.buffImmune.Length; type++)
+            {
+                if (BoneCanRefuse(type))
+                {
+                    player.buffImmune[type] = true;
+                }
+            }
+        }
+
+        // At the opening: the debuffs already on the body are shaken off.
+        public static void BoneShakeOff(Player player)
+        {
+            for (int slot = Player.MaxBuffs - 1; slot >= 0; slot--)
+            {
+                if (BoneCanRefuse(player.buffType[slot]))
+                {
+                    player.DelBuff(slot);
+                }
+            }
+        }
 
         // The highest gate the world allows: three at the Awakening, the fourth at Plantera,
         // the fifth at the Moon Lord.
@@ -113,9 +172,9 @@ namespace Eternia.Content.Progression
             return gate switch
             {
                 1 => "every punch builds +1 Combo more",
-                2 => "a hit taken no longer breaks the chain",
+                2 => "every punch pulses: all within three tiles of the foe take half the blow",
                 3 => "punches heal 3% of their damage",
-                4 => "15% damage reduction and no knockback",
+                4 => "no knockback, and no debuff can touch you",
                 5 => "it closes with a Gancho of its own at the nearest foe",
                 _ => string.Empty,
             };

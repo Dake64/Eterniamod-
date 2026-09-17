@@ -120,7 +120,7 @@ if ($punch -notmatch 'fist\.ConfigurePunch\(Projectile\);' -or $punch -notmatch 
 if ($punch -notmatch 'if \(Kind == KindShadow\)') { throw "A shadow punch should draw as a shadow (PreDraw tint by kind)." }
 
 $effects = Get-Content -Raw (Join-Path $fistDir "FistEffects.cs")
-if ($effects -notmatch 'public static void Burst\(Player owner, Vector2 center, int radius, int damage, int buff, int dust\)') { throw "FistEffects.Burst(owner, center, radius, damage, buff, dust) is missing." }
+if ($effects -notmatch 'public static void Burst\(Player owner, Vector2 center, int radius, int damage, int buff, int dust, NPC exclude = null\)') { throw "FistEffects.Burst(owner, center, radius, damage, buff, dust, exclude) is missing (exclude: the foe the burst skips, since the Gate of Pulse, 2026-09-17)." }
 if ($effects -notmatch 'ModContent\.ProjectileType<FistBurst>\(\),\s*damage,\s*0f,\s*owner\.whoAmI,\s*radius,\s*buff,\s*dust\)') { throw "Burst must hand radius / buff / dust to FistBurst through ai[0..2]." }
 if ($effects -notmatch 'public static void Echo\(Player owner, Vector2 from, Vector2 toward, float kind, int damage, float knockback\)') { throw "FistEffects.Echo(owner, from, toward, kind, damage, knockback) is missing." }
 if ($effects -notmatch 'ModContent\.ProjectileType<FighterPunchProjectile>\(\),\s*damage,\s*knockback,\s*owner\.whoAmI,\s*0f,\s*kind\)') { throw "Echo must throw a FighterPunchProjectile with its kind in ai[1]." }

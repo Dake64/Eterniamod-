@@ -153,15 +153,34 @@ $gateStats = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)\s
 if ($gateStats -notmatch 'float power = GateSpent \* powerMult;' -or $gateStats -notmatch 'float powerMult =\s*AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\);' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= FighterGates\.DamagePerCombo \* power;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= FighterGates\.AttackSpeedPerCombo \* power;' -or $gateStats -notmatch 'Player\.moveSpeed \+= FighterGates\.MoveSpeedPerCombo \* power;') {
     throw "The open gate's damage, attack speed and move speed scale with the chain spent, in PostUpdateEquips."
 }
-if ($gateStats -notmatch 'if \(GateTier >= 4\)\s*\{\s*Player\.endurance \+= FighterGates\.BoneDamageReduction;\s*Player\.noKnockback = true;') { throw "Gate of Bone (4): damage reduction and no knockback." }
+# Gate of Bone (4): no knockback and no debuff can touch you. (Owner, 2026-09-17: "checa que los
+# buffos que dan las puertas no tengan en comun con el arbol": it gave damage reduction, which
+# Rope-a-Dope and the keystone already do.) The Soul penalties, the sicknesses that pace potions
+# / mana / the Rod of Discord and the bosses' own mechanics are never refused.
+if ($gateStats -notmatch 'if \(GateTier >= 4\)\s*\{\s*Player\.noKnockback = true;\s*FighterGates\.BoneImmunity\(Player\);') { throw "Gate of Bone (4): no knockback and immunity to debuffs (BoneImmunity), in PostUpdateEquips." }
+if ($gateStats -match 'endurance' -or $skill -match 'BoneDamageReduction') { throw "No gate gives damage reduction: that is Rope-a-Dope's and the keystone's (the tree)." }
+if ($skill -notmatch 'if \(gate >= 4\)\s*\{\s*FighterGates\.BoneShakeOff\(Player\);') { throw "The Gate of Bone shakes off the debuffs already on the body when it opens." }
+$bone = [regex]::Match($gates, 'public static bool BoneCanRefuse\(int buffType\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($bone -notmatch 'Main\.debuff\[buffType\]') { throw "Bone refuses DEBUFFS only." }
+foreach ($kept in @('BuffID\.PotionSickness', 'BuffID\.ManaSickness', 'BuffID\.ChaosState', 'BuffID\.Horrified', 'BuffID\.TheTongue', 'BuffID\.MoonLeech', 'BuffID\.NoBuilding', 'ModContent\.BuffType<SoulLessDebuff>\(\)', 'ModContent\.BuffType<SoulViolationDebuff>\(\)')) {
+    if ($bone -notmatch ('buffType != ' + $kept)) { throw "Bone must never refuse $kept (Soul penalties, sicknesses and boss mechanics stay)." }
+}
+if ($gates -notmatch 'public static void BoneImmunity\(Player player\)[\s\S]{0,300}player\.buffImmune\[type\] = true;' -or $gates -notmatch 'public static void BoneShakeOff\(Player player\)[\s\S]{0,300}player\.DelBuff\(slot\);') { throw "BoneImmunity sets buffImmune for every refusable debuff; BoneShakeOff removes the ones already on." }
 $skillPost = [regex]::Match($skill, 'public override void PostUpdate\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
 if ($skillPost -match 'GetDamage\(|GetAttackSpeed\(|moveSpeed \+=|endurance \+=') { throw "No gate stat may be set in PostUpdate (wiped before the next frame's item use)." }
 if ($skillPost -notmatch 'GateTicksLeft--;' -or $skillPost -notmatch 'if \(GateTicksLeft == 0\)\s*\{\s*CloseGate\(\);') { throw "The gate runs down in PostUpdate and closes at zero." }
 # The named effects: Breath in the Combo's gain, Pulse in OnHurt, Blood on a landed punch, Dusk at the close.
 if ($fighter -notmatch 'GetModPlayer<FighterSkillPlayer>\(\)\.GateOpen\)\s*\{\s*gain \+= Progression\.FighterGates\.BreathExtraCombo;') { throw "Gate of Breath: every punch inside a gate builds +1 Combo more (ComboGainForHit)." }
-if ($fighter -notmatch 'if \(gates\.GateOpen && gates\.GateTier >= 2\)\s*\{\s*return;' ) { throw "Gate of Pulse (2+): a hit taken does not break the chain (OnHurt)." }
-if ($fighter -notmatch 'public void OnPunchLanded\(int damageDone\)' -or $fighter -notmatch 'gates\.GateTier < 3' -or $fighter -notmatch 'damageDone \* Progression\.FighterGates\.BloodLifesteal') { throw "Gate of Blood (3+): a landed punch heals 3% of its damage (OnPunchLanded)." }
-if ($punch -notmatch 'fighterPlayer\.OnPunchLanded\(damageDone\);') { throw "The punch must report its damage to OnPunchLanded (Gate of Blood)." }
+# Gate of Pulse (2+): every punch PULSES -- a FistBurst of half the blow, three tiles around the
+# foe, skipping the foe. (It used to keep the chain through a hit taken: Thousand Cuts, the node
+# every deep Peleador has. A gate never repeats the tree.)
+if ($fighter -match 'gates\.GateOpen && gates\.GateTier >= 2\)\s*\{\s*return;' -or [regex]::Match($fighter, 'public override void OnHurt\(Player\.HurtInfo info\)([\s\S]+?)\n        \}').Groups[1].Value -match 'GetModPlayer<FighterSkillPlayer>|GateOpen|GateTier') { throw "OnHurt no longer reads the gates: keeping the chain through a hit is Thousand Cuts' (the tree)." }
+if ($gates -notmatch 'PulseRadius = 48;' -or $gates -notmatch 'PulseFraction = 0\.5f;') { throw "The pulse reaches three tiles (48 px) around the foe for half the blow." }
+if ($fighter -notmatch 'public void OnPunchLanded\(NPC target, NPC\.HitInfo hit, int damageDone\)' -or $fighter -notmatch 'if \(gates\.GateTier >= 2 && target != null\)\s*\{\s*Items\.Weapons\.Fighter\.FistEffects\.Burst\(\s*Player,\s*target\.Center,\s*Progression\.FighterGates\.PulseRadius,\s*System\.Math\.Max\(1, \(int\)\(hit\.SourceDamage \* Progression\.FighterGates\.PulseFraction\)\),\s*0,\s*Terraria\.ID\.DustID\.GoldFlame,\s*target\);') { throw "Gate of Pulse (2+): a landed punch bursts half its damage three tiles around the foe, skipping the foe (OnPunchLanded)." }
+if ($fighter -notmatch 'if \(gates\.GateTier < 3\)\s*\{\s*return;' -or $fighter -notmatch 'damageDone \* Progression\.FighterGates\.BloodLifesteal') { throw "Gate of Blood (3+): a landed punch heals 3% of its damage (OnPunchLanded)." }
+if ($punch -notmatch 'fighterPlayer\.OnPunchLanded\(target, hit, damageDone\);') { throw "The punch must report its foe, its hit and its damage to OnPunchLanded (Pulse, Blood)." }
+$burstHelper = Get-Content -Raw (Join-Path $c "Items\Weapons\Fighter\FistEffects.cs")
+if ($burstHelper -notmatch 'public static void Burst\(Player owner, Vector2 center, int radius, int damage, int buff, int dust, NPC exclude = null\)' -or $burstHelper -notmatch 'Main\.projectile\[index\]\.localAI\[1\] = exclude\.whoAmI \+ 1;') { throw "FistEffects.Burst must take the foe to skip and put its index in the burst's localAI[1]." }
 $close = [regex]::Match($skill, 'private void CloseGate\(\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($close -notmatch 'if \(gate < 5\)\s*\{\s*return;' -or $close -notmatch '(?m)^\s*Throw\(fighter\.Combo, radius,' -or $close -match 'fighter\.Combo = ') { throw "Gate of Dusk (5): the gate closes with a Gancho of its own at the nearest foe, worth the current chain, without spending it." }
 
