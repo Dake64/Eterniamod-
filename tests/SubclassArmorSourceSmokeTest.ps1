@@ -113,4 +113,16 @@ foreach ($ladder in @(
     }
 }
 
+# And across the whole Warrior wardrobe the HEAD is what you see first: no two Warrior sets
+# share a helm (family + option). Owner, on Titanfist with the demonhorn helm: "la de titanfist
+# se parece a la de hemocarnage" -- same horns, different colour, read as the same set.
+$warriorSets = @("Steelbound", "Ironknuckle", "Wardplate", "Ironchain", "Titanfist", "Hemocarnage", "Gorewrought", "Carnifex", "AegisBulwark")
+$helms = @{}
+foreach ($name in $warriorSets) {
+    $row = SetRow $name
+    if ($helms.ContainsKey($row.Helm)) { throw "Warrior sets $($helms[$row.Helm]) and $name share the helm '$($row.Helm)'; the head is what you see first, so every Warrior set gets its own." }
+    $helms[$row.Helm] = $name
+}
+
 Write-Host "Subclass armor source smoke test passed."
+

@@ -38,6 +38,10 @@ Formato sugerido:
   luego de silueta. Tres grises con formas distintas son un solo set.
 - Consecuencias: el test SubclassArmor lee la tabla del generador y falla si una escalera se
   repite; anadir un set a una escalera obliga a elegirle color y familias que no choquen.
+- Anexo (mismo dia): el primer Titanfist nuevo llevaba cuernos (demonhorn) y el dueno lo leyo
+  como el Hemocarnage pese al color: "la cabeza es lo primero que se lee" es regla aparte --
+  ningun par de sets de Guerrero comparte casco (familia + opcion), tambien pineado. Cuando
+  hagan falta mas cascos que familias, se dibuja una familia nueva (flamecrest), no se repite.
 - Archivos relacionados: tools\gen_armor.ps1, docs\armor-design.md,
   tests\SubclassArmorSourceSmokeTest.ps1.
 

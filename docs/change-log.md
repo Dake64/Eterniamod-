@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - Titanfist sin cuernos: la cresta de llamas, y ningun casco de Guerrero se repite
+
+- Dueno, sobre el Titanfist de fe5da26 (demonhorn): "pero la de titanfist se parece a la de
+  hemocarnage". Mismos cuernos, distinto color: la cabeza es lo primero que se lee.
+- Familia nueva de casco en tools\gen_armor.ps1: `flamecrest` -- casco de acero con los ojos al
+  aire (ClearBox 11..15 x 8..10), guarda de oro sobre la mandibula (11..15 x 11..13, dos
+  ranuras K) y una cresta de tres llamas de oro que suben del craneo (la central mas alta, la
+  de atras y la de delante inclinadas, raices A0 y puntas A1; sin barra de base, que se leia
+  como corona). Titanfist = flamecrest / pauldronplate (cinturon de campeon en oro, B) /
+  techgreaves; paleta igual (4A4060 / D0A848 / FFD060). Regenerados sus 6 PNG (+ referencia);
+  los demas sets, identicos.
+- Test (SubclassArmor): ningun par de sets de Guerrero comparte casco (familia + opcion), leido
+  de la tabla del generador; roto devolviendole demonhorn a Titanfist y cazado ("Titanfist and
+  Hemocarnage share the helm").
+- Docs: armor-design (fila, familia, regla), guia (md y artefacto v16), descripciones.
+
 ## 2026-09-17 - La escalera del Peleador se ve como escalera: tres sets hardmode con tres aspectos
 
 - Dueno: "las armaduras del hardmode del peleador no podrias hacerlas diferente el sprite? por

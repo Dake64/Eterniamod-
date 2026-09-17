@@ -108,6 +108,6 @@ CHANGELOG
   Titanfist: gates last 25% longer.
 - Fighter: the three hardmode sets look like a ladder now, none like the pre-hardmode one:
   Ironknuckle a headband, ridged steel-blue plate and wrapped legs; Ironchain dark iron mail
-  with rust and crimson; Titanfist violet steel with gold horns and a gold core.
+  with rust and crimson; Titanfist violet steel, a crest of gold flames and a gold jaw guard.
 0.1
 - First public build.

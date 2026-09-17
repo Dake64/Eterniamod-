@@ -29,7 +29,7 @@ Initialize-VanillaMasks $repoRoot
 
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
-# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band) optic brimhat
+# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band) flamecrest optic brimhat
 #                beastskull ritualmask
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
@@ -46,7 +46,7 @@ $sets = @(
  @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='diadem';     hopt='band';    chest='chitin';        legs='wraps';       m='4E5A70';k='323A4A';b='9A6A3C';s='1C2030';h='8A98B4';a='FF9A30';o='10141C'},
  @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
  @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A4E48';k='36302C';b='8A3A2A';s='1C1814';h='9A8E86';a='E03848';o='0E0C0A'},
- @{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='demonhorn';  hopt='';        chest='corearmor';     legs='techgreaves'; m='4A4060';k='2C2640';b='D0A848';s='16121E';h='8C82AC';a='FFD060';o='0A0812'},
+ @{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='flamecrest'; hopt='';        chest='pauldronplate'; legs='techgreaves'; m='4A4060';k='2C2640';b='D0A848';s='16121E';h='8C82AC';a='FFD060';o='0A0812'},
  @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
  @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
  @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
@@ -167,6 +167,18 @@ function DrawHelm($g,$fam,$opt,$dy){
         Line $g @(@(8,5),@(10,5),@(10,4),@(12,5)) 'A' $dy; Put $g 10 (3+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0'
       }
       Put $g 13 (6+$dy) 'W'
+    }
+    'flamecrest' {
+      # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over
+      # the jaw, and a crest of three gold flames rising off the crown -- the gates burning on
+      # the Peleador who opened them all. Not horns (Hemocarnage), not a crown (the old one).
+      $m=NewMask; Rows $m $shellRows $dy; ClearBox $m 11 (8+$dy) 15 (10+$dy)          # the eyes stay open
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (11+$dy) 15 (13+$dy) 'A'; Fill $g 12 (11+$dy) 14 (11+$dy) 'A1'; Fill $g 11 (13+$dy) 15 (13+$dy) 'A0'   # the jaw guard
+      Put $g 12 (12+$dy) 'K'; Put $g 14 (12+$dy) 'K'                                                                  # its vents
+      Put $g 10 (4+$dy) 'A0'; Line $g @(@(10,3),@(10,2)) 'A' $dy; Put $g 10 (1+$dy) 'A1'                              # the centre tongue, tallest, darker at its root
+      Put $g 8 (4+$dy) 'A0'; Put $g 7 (3+$dy) 'A'; Put $g 7 (2+$dy) 'A1'                                             # the back tongue leans back
+      Put $g 12 (4+$dy) 'A0'; Put $g 13 (3+$dy) 'A'; Put $g 13 (2+$dy) 'A1'                                          # the front tongue leans forward
     }
     'optic' {
       $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
