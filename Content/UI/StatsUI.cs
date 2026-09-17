@@ -1,7 +1,10 @@
+using System.Collections.Generic;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -11,9 +14,22 @@ using Terraria.UI;
 
 namespace Eternia.Content.UI
 {
+    // THE STAT PANEL. Owner, 2026-09-17, on a screenshot with 66 points in Precision: "crees que
+    // esto se puede mejorar?" -- what it did not do:
+    //   - spend more than one point per click (66 points were 66 clicks): click is +1,
+    //     right-click +10, Shift-click everything, and a hint line says so;
+    //   - say which stat is worth anything to YOUR class (a Warrior saw Focus next to Power as
+    //     equals; a Summoner saw Precision, and minions never crit): an idle stat is dimmed and
+    //     says why, and an advice line names your subclass's order;
+    //   - read its numbers from one place: every rate is StatCatalog's, the same the maths
+    //     applies, so the panel cannot lie by drift;
+    //   - say that stat points are permanent (the Soul Reforge refunds passives, not stats).
     public class StatsUI : ModSystem
     {
         public static bool Visible;
+
+        // Bulk spending (2026-09-17): right-click is ten, Shift-click is everything.
+        private const int RightClickPoints = 10;
 
         // Each panel owns how it opens; the hub tab only decides WHICH one, so the "opening me
         // closes the others" rule lives with the panel rather than in the navigation layer.
@@ -31,7 +47,7 @@ namespace Eternia.Content.UI
         }
 
         public override void ModifyInterfaceLayers(
-            System.Collections.Generic.List<GameInterfaceLayer> layers)
+            List<GameInterfaceLayer> layers)
         {
             int mouseTextIndex =
                 layers.FindIndex(
@@ -71,6 +87,12 @@ namespace Eternia.Content.UI
             var level =
                 player.GetModPlayer<EterniaLevelPlayer>();
 
+            SoulId soul =
+                player.GetModPlayer<EterniaPlayer>().ActiveSoul;
+
+            string subclass =
+                player.GetModPlayer<SubclassPlayer>().CurrentSubclass;
+
             SpriteBatch spriteBatch =
                 Main.spriteBatch;
 
@@ -99,8 +121,9 @@ namespace Eternia.Content.UI
                 return true;
             }
 
+            // The point bar: the pills, the EXP bar, and the advice line for your class.
             Rectangle pointBar =
-                new Rectangle(panel.X + 18, panel.Y + 78, panel.Width - 36, 56);
+                new Rectangle(panel.X + 18, panel.Y + 78, panel.Width - 36, 74);
 
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
@@ -141,8 +164,20 @@ namespace Eternia.Content.UI
                 Color.DeepSkyBlue,
                 $"EXP {level.currentExp} / {level.expToNextLevel}");
 
+            // What to raise, for the class and subclass you are (StatCatalog.Advice).
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                StatCatalog.Advice(soul, subclass),
+                new Vector2(pointBar.X + 10, pointBar.Y + 54),
+                pointBar.Width - 20,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.35f),
+                0.5f);
+
+            // The foot of the panel: how to spend, and that spending is for keeps.
+            const int HintHeight = 30;
+
             int rowsTop =
-                panel.Y + 146;
+                panel.Y + 164;
 
             int rowGap =
                 panel.Height < 460 ? 6 : 10;
@@ -150,19 +185,19 @@ namespace Eternia.Content.UI
             int rowWidth = panel.Width - 36;
             int x = panel.X + 18;
 
-            StatRow[] rows =
+            // The rows come from the catalogue: one per stat, in its order, with its colour.
+            StatRow[] rows = new StatRow[StatCatalog.All.Length];
+
+            for (int i = 0; i < rows.Length; i++)
             {
-                new StatRow("Vitality", stats.Vitality, "+3 max HP, +0.05% damage reduction", Color.IndianRed),
-                new StatRow("Power", stats.Power, "+0.25% all damage", Color.Orange),
-                new StatRow("Precision", stats.Precision, "+0.1% critical chance", Color.Yellow),
-                new StatRow("Agility", stats.Agility, "+0.5% move speed, +1% run speed", Color.LimeGreen),
-                new StatRow("Focus", stats.Focus, "+3 max mana, +0.5 mana regen", Color.Cyan)
-            };
+                StatDefinition stat = StatCatalog.All[i];
+                rows[i] = new StatRow(stat, StatCatalog.PointsIn(stats, stat.Id));
+            }
 
             int availableRowsHeight =
                 System.Math.Max(
                     0,
-                    panel.Bottom - rowsTop - 18);
+                    panel.Bottom - rowsTop - 18 - HintHeight);
 
             int fittedRowHeight =
                 (availableRowsHeight - rowGap * (rows.Length - 1)) /
@@ -170,6 +205,11 @@ namespace Eternia.Content.UI
 
             int rowHeight =
                 System.Math.Clamp(fittedRowHeight, 28, 66);
+
+            int totalInvested =
+                StatCatalog.TotalInvested(stats);
+
+            int lastBottom = rowsTop;
 
             for (int i = 0; i < rows.Length; i++)
             {
@@ -179,29 +219,51 @@ namespace Eternia.Content.UI
                 int fittedHeight =
                     System.Math.Min(
                         rowHeight,
-                        panel.Bottom - 12 - y);
+                        panel.Bottom - 12 - HintHeight - y);
 
                 if (fittedHeight < 24)
                 {
                     break;
                 }
 
-                StatRow row =
-                    rows[i];
-
                 DrawStatCard(
                     spriteBatch,
                     player,
                     new Rectangle(x, y, rowWidth, fittedHeight),
-                    row.Name,
-                    row.Value,
-                    row.Description,
-                    row.Color);
+                    rows[i].Stat,
+                    rows[i].Value,
+                    soul,
+                    totalInvested);
+
+                lastBottom = y + fittedHeight;
             }
+
+            DrawFootHints(
+                spriteBatch,
+                new Rectangle(x, System.Math.Max(lastBottom + 6, panel.Bottom - 12 - HintHeight), rowWidth, HintHeight));
 
             EterniaUI.DrawQueuedTooltip(spriteBatch);
 
             return true;
+        }
+
+        private static void DrawFootHints(SpriteBatch spriteBatch, Rectangle rect)
+        {
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                $"Click +1  ·  Right-click +{RightClickPoints}  ·  Shift-click: all",
+                new Vector2(rect.X + 2, rect.Y),
+                rect.Width - 4,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
+                0.5f);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                "Stat points are permanent: the Soul Reforge refunds passives, not stats.",
+                new Vector2(rect.X + 2, rect.Y + 15),
+                rect.Width - 4,
+                EterniaUI.MutedText * 0.9f,
+                0.46f);
         }
 
         private static void DrawSummaryPills(
@@ -213,7 +275,7 @@ namespace Eternia.Content.UI
             string[] labels =
             {
                 $"Level {level.level}",
-                $"Stats {stats.StatPoints}",
+                stats.StatPoints == 1 ? "1 point to spend" : $"{stats.StatPoints} points to spend",
                 $"Passives {level.passivePoints}"
             };
 
@@ -287,10 +349,10 @@ namespace Eternia.Content.UI
             SpriteBatch spriteBatch,
             Player player,
             Rectangle rect,
-            string name,
+            StatDefinition stat,
             int value,
-            string description,
-            Color accent)
+            SoulId soul,
+            int totalInvested)
         {
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
@@ -312,13 +374,22 @@ namespace Eternia.Content.UI
                 Main.LocalPlayer.mouseInterface = true;
             }
 
+            // A stat that does nothing for your class is dimmed, and says why below.
+            string idle = stat.IdleFor(soul);
+            bool matters = idle == null;
+
+            Color accent =
+                matters
+                    ? stat.Color
+                    : Color.Lerp(stat.Color, new Color(110, 112, 120), 0.6f);
+
             EterniaUI.DrawInsetPlate(
                 spriteBatch,
                 rect,
                 accent,
                 hover
                     ? EterniaUI.PanelSurfaceAlt * 0.94f
-                    : EterniaUI.PanelSurface * 0.82f);
+                    : EterniaUI.PanelSurface * (matters ? 0.82f : 0.7f));
 
             int actionWidth =
                 System.Math.Clamp(rect.Width / 3, 88, 126);
@@ -327,7 +398,7 @@ namespace Eternia.Content.UI
                 compact ? 22 : 24;
 
             int actionY =
-                rect.Y + System.Math.Max(4, (rect.Height - buttonSize) / 2);
+                rect.Y + System.Math.Max(4, (rect.Height - buttonSize) / 2 - (compact ? 0 : 4));
 
             Rectangle button =
                 new Rectangle(
@@ -348,18 +419,18 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
-                name,
+                stat.Name,
                 new Vector2(
                     rect.X + 14,
                     rect.Y + (compact ? 6 : 8)),
                 rect.Width - actionWidth - 24,
-                Color.White,
+                matters ? Color.White : EterniaUI.MutedText,
                 titleScale);
 
             // Primary line: what this stat is ALREADY giving you.
             string effectText =
                 value > 0
-                    ? CurrentEffect(name, value)
+                    ? stat.Describe(value)
                     : "Not invested yet";
 
             EterniaUI.DrawTrimmedText(
@@ -370,18 +441,20 @@ namespace Eternia.Content.UI
                 value > 0
                     ? Color.Lerp(accent, Color.White, 0.55f)
                     : EterniaUI.MutedText,
-                compact ? 0.5f : 0.54f);
+                compact ? 0.5f : 0.58f);
 
-            // Secondary line: the rate you gain per additional point.
+            // Secondary line: the rate per point -- and, for an idle stat, why it is idle.
             if (!compact)
             {
                 EterniaUI.DrawTrimmedText(
                     spriteBatch,
-                    $"{description} per point",
+                    matters
+                        ? $"{stat.PerPoint} per point"
+                        : $"{stat.PerPoint} per point  ·  does nothing for you: {idle}",
                     new Vector2(rect.X + 14, rect.Y + 48),
                     rect.Width - actionWidth - 26,
-                    EterniaUI.MutedText * 0.85f,
-                    0.44f);
+                    matters ? EterniaUI.MutedText * 0.85f : Color.Lerp(stat.Color, Color.White, 0.3f) * 0.9f,
+                    0.48f);
             }
 
             EterniaUI.DrawPill(
@@ -390,6 +463,26 @@ namespace Eternia.Content.UI
                 value.ToString(),
                 accent,
                 compact ? 0.56f : 0.66f);
+
+            // The share of everything you have invested that sits in this stat.
+            if (!compact && totalInvested > 0)
+            {
+                Rectangle share =
+                    new Rectangle(valuePill.X, valuePill.Bottom + 4, valuePill.Width, 4);
+
+                spriteBatch.Draw(pixel, share, EterniaUI.PanelShadow * 0.8f);
+
+                int lit =
+                    (int)System.Math.Round(share.Width * (value / (float)totalInvested));
+
+                if (lit > 0)
+                {
+                    spriteBatch.Draw(
+                        pixel,
+                        new Rectangle(share.X, share.Y, lit, share.Height),
+                        accent * 0.9f);
+                }
+            }
 
             // Nudge the eye toward "+" while points are waiting to be spent.
             if (canSpend)
@@ -407,89 +500,81 @@ namespace Eternia.Content.UI
                     accent * (0.16f + 0.22f * pulse));
             }
 
+            // Click +1, right-click +10, Shift-click everything (2026-09-17).
+            bool shift =
+                Main.keyState.IsKeyDown(Keys.LeftShift) ||
+                Main.keyState.IsKeyDown(Keys.RightShift);
+
+            bool hoverButton =
+                button.Contains(Main.MouseScreen.ToPoint());
+
+            int toSpend = 0;
+
             if (EterniaUI.DrawButton(
                 spriteBatch,
                 button,
                 "+",
                 accent,
-                canSpend) &&
-                ProgressionService.TrySpendStatPoint(
-                    player,
-                    GetStatId(name)))
+                canSpend))
+            {
+                toSpend = shift ? int.MaxValue : 1;
+            }
+            else if (canSpend && hoverButton && Main.mouseRight && Main.mouseRightRelease)
+            {
+                Main.mouseRightRelease = false;
+                toSpend = shift ? int.MaxValue : RightClickPoints;
+            }
+
+            if (toSpend > 0 &&
+                ProgressionService.TrySpendStatPoints(player, stat.Id, toSpend) > 0)
             {
                 SoundEngine.PlaySound(SoundID.MenuTick);
             }
 
             if (hover)
             {
+                var lines = new List<string>
+                {
+                    value > 0
+                        ? $"Now: {stat.Describe(value)}"
+                        : "Not invested yet.",
+                    $"Per point: {stat.PerPoint}",
+                    canSpend
+                        ? $"Next point: {stat.Describe(value + 1)}"
+                        : "No stat points available."
+                };
+
+                if (stats.StatPoints >= 2)
+                {
+                    int bulk = System.Math.Min(RightClickPoints, stats.StatPoints);
+                    lines.Add($"+{bulk} points: {stat.Describe(value + bulk)}");
+                }
+
+                lines.Add(
+                    matters
+                        ? "Counts for your class."
+                        : $"Does nothing for your class: {idle}.");
+
+                lines.Add($"Click +1, right-click +{RightClickPoints}, Shift-click all. Points are permanent.");
+
                 EterniaUI.QueueTooltip(
-                    name,
-                    new[]
-                    {
-                        value > 0
-                            ? $"Now: {CurrentEffect(name, value)}"
-                            : "Not invested yet.",
-                        $"Per point: {description}",
-                        canSpend
-                            ? $"Next point: {CurrentEffect(name, value + 1)}"
-                            : "No stat points available."
-                    },
+                    stat.Name,
+                    lines,
                     accent);
             }
         }
 
-        // What the stat is giving you RIGHT NOW at its current value. Mirrors the
-        // math in EterniaStatsPlayer.PostUpdateEquips, so the panel never lies.
-        private static string CurrentEffect(string name, int value)
-        {
-            return name switch
-            {
-                "Vitality" =>
-                    $"+{value * 3} max HP, +{value * 0.05f:0.##}% damage reduction",
-                "Power" =>
-                    $"+{value * 0.25f:0.##}% all damage",
-                "Precision" =>
-                    $"+{value * 0.1f:0.##}% critical chance",
-                "Agility" =>
-                    $"+{value * 0.5f:0.#}% move speed, +{value * 1f:0.#}% run speed",
-                _ =>
-                    $"+{value * 3} max mana, +{value / 2} mana regen"
-            };
-        }
-
-        private static StatId GetStatId(string name)
-        {
-            return name switch
-            {
-                "Vitality" => StatId.Vitality,
-                "Power" => StatId.Power,
-                "Precision" => StatId.Precision,
-                "Agility" => StatId.Agility,
-                _ => StatId.Focus
-            };
-        }
-
         private readonly struct StatRow
         {
-            public StatRow(
-                string name,
-                int value,
-                string description,
-                Color color)
+            public StatRow(StatDefinition stat, int value)
             {
-                Name = name;
+                Stat = stat;
                 Value = value;
-                Description = description;
-                Color = color;
             }
 
-            public string Name { get; }
+            public StatDefinition Stat { get; }
 
             public int Value { get; }
-
-            public string Description { get; }
-
-            public Color Color { get; }
         }
     }
 }

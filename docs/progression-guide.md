@@ -26,6 +26,11 @@ Equip the class Soul in an accessory slot to activate the class.
 - Killing enemies grants **EXP** while a class Soul is active. Each level gives **stat points** and
   **passive points**.
 - Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**.
+- **Stat points** (3 per level) are permanent -- the Soul Reforge refunds passives, not stats. In
+  the Stats panel: click **+1**, right-click **+10**, Shift-click **all**. The panel dims the
+  stats that do nothing for your class (Focus for a Warrior, Precision for a Summoner: minions
+  never crit) and shows the order your class or subclass wants (Fighter: Power, Agility,
+  Vitality; Swordsman: Power, Vitality, Precision).
 - Spend passive points down a **branch**. Every passive feeds an **affinity**, and your dominant
   affinity is what decides your subclass later. The Eternal's **"Read my soul"** tells you where you
   are heading before it is locked in.

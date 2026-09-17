@@ -42,6 +42,23 @@ namespace Eternia.Content.Progression
             return true;
         }
 
+        // Spend up to `count` points at once (2026-09-17: right-click is ten, Shift-click is
+        // everything; 66 points in one stat used to be 66 clicks). Returns how many went in.
+        public static int TrySpendStatPoints(
+            Player player,
+            StatId stat,
+            int count)
+        {
+            int spent = 0;
+
+            while (spent < count && TrySpendStatPoint(player, stat))
+            {
+                spent++;
+            }
+
+            return spent;
+        }
+
         public static bool TryUnlockPassive(
             Player player,
             PassiveNode passive)

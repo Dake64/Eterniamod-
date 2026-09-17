@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using System.Collections.Generic;
 using Eternia.Content.Passives;
+using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 
 namespace Eternia.Content.Players
@@ -24,7 +25,8 @@ namespace Eternia.Content.Players
         // felt 38 points (+11.4%) was too much too soon; raised to 0.25% on 2026-09-12 when,
         // at 42 points (+6.3%), it did not move an 11-damage sword's tooltip by a full point
         // and he could not tell it did anything. PowerTooltipGlobalItem prints it on weapons.
-        public const float PowerDamagePerPoint = 0.0025f;
+        // The number itself lives in StatCatalog since 2026-09-17; this is its old address.
+        public const float PowerDamagePerPoint = StatCatalog.PowerDamagePerPoint;
          
         // =====================================================
         // WARRIOR AFFINITIES
@@ -141,40 +143,14 @@ namespace Eternia.Content.Players
         public override void PostUpdateEquips()
         {
             // =================================================
-            // VITALITY
+            // THE FIVE STATS -- the maths lives in StatCatalog, once, next to the words the
+            // panel prints (2026-09-17: it was written here AND twice in the panel).
             // =================================================
 
-            Player.statLifeMax2 += Vitality * 3;
-
-            Player.endurance += Vitality * 0.0005f;
-
-            // =================================================
-            // POWER
-            // =================================================
-
-            Player.GetDamage(DamageClass.Generic) += Power * PowerDamagePerPoint;
-
-            // =================================================
-            // PRECISION
-            // =================================================
-
-            Player.GetCritChance(DamageClass.Generic) += Precision * 0.1f;
-
-            // =================================================
-            // AGILITY
-            // =================================================
-
-            Player.moveSpeed += Agility * 0.005f;
-
-            Player.maxRunSpeed += Agility * 0.01f;
-
-            // =================================================
-            // FOCUS
-            // =================================================
-
-            Player.statManaMax2 += Focus * 3;
-
-            Player.manaRegenBonus += Focus / 2;
+            foreach (StatDefinition stat in StatCatalog.All)
+            {
+                stat.Apply(Player, StatCatalog.PointsIn(this, stat.Id));
+            }
 
             var soulPlayer =
                 Player.GetModPlayer<EterniaPlayer>();

@@ -22,6 +22,28 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Un numero que el jugador lee vive en un solo sitio, y el panel dice para quien sirve
+
+- Estado: Aceptada (dueno: "haz lo que sea mas conveniente" a la propuesta de mejora del panel
+  de stats).
+- Contexto: cada tasa por punto estaba escrita tres veces (donde se aplica, en la fila del
+  panel, en el texto del efecto actual) y un test vigilaba que no derivaran. El panel no decia
+  que Focus no sirve a un Guerrero ni que Precision no sirve a un Invocador, ni que los puntos
+  son permanentes; y gastar 66 puntos eran 66 clics.
+- Decision: un catalogo (StatCatalog) con la matematica, las palabras y la relevancia por
+  clase de cada stat; todo lo demas lo lee. Gasto en bloque con la convencion de Terraria
+  (clic, clic derecho, Shift). Lo permanente se dice antes de gastar. Las stats no cambian de
+  numeros: esto es interfaz y estructura, no balance.
+- Regla general: cuando un numero se muestra al jugador Y se aplica en el juego, vive en una
+  sola definicion de la que leen los dos; un test que "vigila la deriva" es la senal de que
+  falta esa definicion. Y todo lo irreversible se anuncia en el sitio donde se decide.
+- Consecuencias: cambiar una tasa es una constante; anadir una stat es una entrada del
+  catalogo (fila, tooltip y matematica salen solas). Queda abierta la decision de balance del
+  rendimiento decreciente por stat.
+- Archivos relacionados: Content\Progression\StatCatalog.cs, Content\UI\StatsUI.cs,
+  Content\Players\EterniaStatsPlayer.cs, Content\Progression\ProgressionService.cs,
+  tests\StatsPanelClaritySourceSmokeTest.ps1.
+
 ## 2026-09-17 - La paleta pesa mas que la silueta: una escalera de sets se pinta aparte
 
 - Estado: Aceptada (dueno: "que no se parecieran... la del espadachin se ven todas diferentes").

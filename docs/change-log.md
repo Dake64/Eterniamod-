@@ -17,6 +17,40 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - El panel de stats: gasto en bloque, relevancia por clase, una sola fuente de numeros
+
+- Dueno, con una captura de 66 puntos en Precision: "crees que esto se puede mejorar o
+  implementar de mejor forma?" -> "haz lo que sea mas conveniente".
+- Content\Progression\StatCatalog.cs (nuevo): las cinco stats escritas UNA vez. StatDefinition
+  = Id, Name, Color, PerPoint (texto por punto), Describe(n) (texto de lo que dan n puntos),
+  Apply(player, n) (la matematica) e IdleFor(soul) (por que no sirve a esa clase, o null).
+  Constantes: Vitality 3 HP + 0,05 % RD; Power 0,25 % dano; Precision 0,1 % crit; Agility 0,5 %
+  movimiento + 1 % carrera; Focus 3 mana + 1 regen cada 2 puntos. Antes cada numero vivia tres
+  veces (EterniaStatsPlayer, la fila del panel y CurrentEffect) con un test que solo vigilaba
+  la deriva. EterniaStatsPlayer.PostUpdateEquips recorre StatCatalog.All y aplica; su
+  PowerDamagePerPoint queda como alias (PowerTooltipGlobalItem lo lee). Advice(soul, subclass)
+  dice que subir (Fighter: Power, Agility, Vitality; Swordsman: Power, Vitality, Precision, con
+  la nota de que el sangrado escala con afinidad, no con stats; Guardian; y las cuatro clases).
+- ProgressionService.TrySpendStatPoints(player, stat, count): gasta hasta count puntos.
+- StatsUI reescrito: filas desde StatCatalog.All; clic +1, clic derecho +10 (Main.mouseRight +
+  mouseRightRelease, consumido), Shift+clic todo (Main.keyState, Keys.LeftShift/RightShift);
+  linea de ayuda al pie y linea de permanencia ("Stat points are permanent: the Soul Reforge
+  refunds passives, not stats" -- el Soul Reforge solo devuelve pasivas); una stat ociosa para
+  tu clase se atenua y dice por que en la tarjeta ("does nothing for you: minions never crit");
+  linea de consejo bajo la barra de EXP (StatCatalog.Advice con SubclassPlayer.CurrentSubclass);
+  pildora "N points to spend"; barrita con la cuota de puntos de cada stat; tooltip con Now /
+  Per point / Next point / +10 points / relevancia / controles; textos del efecto y por punto
+  un punto mas grandes. La barra superior crece a 74 px y las tarjetas ceden 30 px al pie.
+- Tests: StatsPanelClarity reescrito -- constantes en el catalogo, StatDefinition completo,
+  PostUpdateEquips solo via catalogo y sin aritmetica propia, alias de PowerDamagePerPoint,
+  StatsUI sin copias de tasas ni CurrentEffect, TrySpendStatPoints, los tres modos de gasto y
+  el consumo del clic derecho, la linea de ayuda, Precision ociosa para Invocador, Focus para
+  Guerrero y Ranger, la tarjeta que lo dice, Advice y la linea de permanencia. 10 pines rotos
+  y cazados; ResponsiveUILayout y los demas tests de UI siguen en verde.
+- Fuera de alcance, decision del dueno pendiente: rendimiento decreciente o tope por stat
+  (hoy meter todo en una es lo optimo). Guia de progresion y descripciones actualizadas; la
+  vineta de Puertas del Workshop se comprimio para caber bajo el tope.
+
 ## 2026-09-17 - Titanfist sin cuernos: la cresta de llamas, y ningun casco de Guerrero se repite
 
 - Dueno, sobre el Titanfist de fe5da26 (demonhorn): "pero la de titanfist se parece a la de
