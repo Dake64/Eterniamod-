@@ -1,15 +1,37 @@
+using System.Collections.Generic;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
 namespace Eternia.Content.UI
 {
+    // THE CHARACTER SHEET. Owner, 2026-09-17, on the old Soul page (seven cards of two numbers
+    // each): "esta bien pero le falta algo para que sea mas notable... esta como de relleno...
+    // se supone que ahi te dice tus stats como si fuera un personaje de MMORPG". So the page
+    // is a sheet now, in two columns:
+    //
+    //   LEFT, who you are: the Soul and the subclass with the mechanic's tier and what deepens
+    //   it next, the level and its EXP; the mechanic -- its resource as a gauge, its specialty,
+    //   the skill's cooldown (and the Fighter's gates); the affinities of your Soul as bars,
+    //   the dominant one pointing at the promotion it buys; and the points you have spent.
+    //
+    //   RIGHT, what you are: OFFENSE / DEFENSE / MOBILITY (and MANA or COMMAND for the classes
+    //   that have them), every row a real total the game uses -- and, on hover, WHERE IT COMES
+    //   FROM: the stat points, the affinity mastery, the subclass, the milestones, the Combo
+    //   and the gates for a Fighter, and "gear, buffs & other passives" for the rest. A number
+    //   with its sources is what makes a sheet read as a character and not as filler.
     public class SoulUI : UIState
     {
+        private const int LeftWidth = 268;
+        private const int Gap = 12;
+        private const int RowHeight = 22;
+
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             Player player = Main.LocalPlayer;
@@ -27,13 +49,11 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            // Centred like every other page. This used to be a draggable floating widget, from
-            // back when it was the mod's only panel -- but it is read-only (no slots, nothing
-            // behind it you need to uncover), and once the panels became tabs of one menu a
-            // page that reopens somewhere different every time costs more than it gives: the
-            // close button and the tab strip stop being where your hand expects them.
+            // Centred like every other page, and the hub's page height, so the tab strip
+            // stays where your hand expects it. (It used to be a draggable floating widget,
+            // from back when it was the mod's only panel.)
             Rectangle panel =
-                EterniaUI.GetCenteredPanel(384, 500);
+                EterniaUI.GetCenteredPanel(760, EterniaUI.HubPageHeight, 32);
 
             if (panel.Contains(Main.MouseScreen.ToPoint()))
             {
@@ -48,7 +68,7 @@ namespace Eternia.Content.UI
                 spriteBatch,
                 panel,
                 SoulRules.GetDisplayName(soulPlayer.ActiveSoul),
-                "Soul status and combat identity.",
+                "Character sheet: what you are, and where every number comes from.",
                 accent);
 
             if (EterniaUI.DrawCloseButton(spriteBatch, panel, accent))
@@ -64,326 +84,308 @@ namespace Eternia.Content.UI
                     panel.Width - 36,
                     panel.Height - 92);
 
-            string subclass =
-                player.GetModPlayer<SubclassPlayer>().CurrentSubclass;
-
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(content.X, content.Y, content.Width, 28),
-                $"Subclass: {subclass}",
-                accent,
-                0.58f);
-
             if (!soulPlayer.HasClassSoulNow)
             {
                 EterniaUI.DrawWrappedText(
                     spriteBatch,
-                    "Empty Soul is equipped. Choose a base class to enable EXP, passives and weapon rules.",
-                    new Rectangle(
-                        content.X,
-                        content.Y + 48,
-                        content.Width,
-                        content.Height - 48),
+                    "Empty Soul is equipped. Choose a base class to enable EXP, passives and weapon rules -- the sheet fills in once a class Soul is active.",
+                    new Rectangle(content.X, content.Y + 8, content.Width, content.Height - 8),
                     EterniaUI.MutedText,
-                    0.62f);
+                    0.66f,
+                    20);
                 return;
             }
 
-            int y = content.Y + 42;
+            var sheet = new Sheet(player, soulPlayer);
 
-            // CLASS: overall combat identity (this already folds in subclass bonuses).
-            foreach (SoulMetric metric in GetClassMetrics(player, soulPlayer))
-            {
-                DrawMetric(
-                    spriteBatch,
-                    new Rectangle(content.X, y, content.Width, 42),
-                    metric);
+            Rectangle left =
+                new Rectangle(content.X, content.Y, LeftWidth, content.Height);
 
-                y += 46;
-            }
+            Rectangle right =
+                new Rectangle(
+                    content.X + LeftWidth + Gap,
+                    content.Y,
+                    content.Width - LeftWidth - Gap,
+                    content.Height);
 
-            // SUBCLASS: what the promotion specifically gives + its live resource.
-            y += 6;
+            DrawIdentity(spriteBatch, left, sheet, accent);
+            DrawStatSheet(spriteBatch, right, sheet, accent);
 
-            DrawSectionLabel(
-                spriteBatch,
-                new Rectangle(content.X, y, content.Width, 18),
-                $"SUBCLASS - {subclass}".ToUpperInvariant(),
-                accent);
-
-            y += 26;
-
-            foreach (SoulMetric metric in GetSubclassMetrics(player, subclass))
-            {
-                DrawMetric(
-                    spriteBatch,
-                    new Rectangle(content.X, y, content.Width, 42),
-                    metric);
-
-                y += 46;
-            }
+            EterniaUI.DrawQueuedTooltip(spriteBatch);
         }
 
-        private static void DrawSectionLabel(
-            SpriteBatch spriteBatch,
-            Rectangle rect,
-            string text,
-            Color accent)
+        // =====================================================================================
+        // LEFT: WHO YOU ARE
+        // =====================================================================================
+
+        private static void DrawIdentity(SpriteBatch spriteBatch, Rectangle column, Sheet sheet, Color accent)
         {
-            EterniaUI.DrawText(
-                spriteBatch,
-                text,
-                new Vector2(rect.X + 2, rect.Y),
-                accent * 0.95f,
-                0.5f);
+            int y = column.Y;
 
-            Texture2D pixel =
-                Terraria.GameContent.TextureAssets.MagicPixel.Value;
+            // --- The Soul and the subclass -----------------------------------------------------
+            Rectangle identity = new Rectangle(column.X, y, column.Width, 126);
 
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(rect.X, rect.Bottom + 2, rect.Width, 1),
-                accent * 0.30f);
-        }
-
-        private static void DrawMetric(
-            SpriteBatch spriteBatch,
-            Rectangle rect,
-            SoulMetric metric)
-        {
-            Texture2D pixel =
-                Terraria.GameContent.TextureAssets.MagicPixel.Value;
-
-            spriteBatch.Draw(
-                pixel,
-                rect,
-                EterniaUI.PanelSurface * 0.76f);
-
-            EterniaUI.DrawBorder(
-                spriteBatch,
-                rect,
-                metric.Color * 0.35f);
+            EterniaUI.DrawInsetPlate(spriteBatch, identity, accent, EterniaUI.PanelSurface * 0.8f, false);
 
             EterniaUI.DrawText(
                 spriteBatch,
-                metric.Label,
-                new Vector2(rect.X + 10, rect.Y + 7),
-                EterniaUI.MutedText,
-                0.52f);
+                sheet.ClassName.ToUpperInvariant(),
+                new Vector2(identity.X + 12, identity.Y + 8),
+                accent,
+                0.92f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
-                metric.Value,
-                new Vector2(rect.X + 10, rect.Y + 22),
-                rect.Width - 20,
-                Color.White,
-                0.62f);
+                sheet.Promoted ? sheet.Subclass : "Not promoted yet",
+                new Vector2(identity.X + 12, identity.Y + 36),
+                identity.Width - 24,
+                sheet.Promoted ? Color.White : EterniaUI.MutedText,
+                0.72f);
+
+            EterniaUI.DrawPill(
+                spriteBatch,
+                new Rectangle(identity.X + 12, identity.Y + 60, 100, 20),
+                $"Level {sheet.Level}",
+                Color.DeepSkyBlue,
+                0.5f);
+
+            EterniaUI.DrawPill(
+                spriteBatch,
+                new Rectangle(identity.X + 120, identity.Y + 60, identity.Width - 132, 20),
+                sheet.Promoted ? sheet.TierName.ToUpperInvariant() : "AWAKENS AT THE WALL",
+                sheet.Promoted ? accent : EterniaUI.MutedText,
+                0.46f);
+
+            EterniaUI.DrawProgressBar(
+                spriteBatch,
+                new Rectangle(identity.X + 12, identity.Y + 86, identity.Width - 24, 14),
+                sheet.ExpFraction,
+                Color.DeepSkyBlue,
+                $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.NextDeepening,
+                new Vector2(identity.X + 12, identity.Y + 104),
+                identity.Width - 24,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
+                0.5f);
+
+            y = identity.Bottom + 8;
+
+            // --- The mechanic --------------------------------------------------------------------
+            Rectangle mechanic = new Rectangle(column.X, y, column.Width, 118);
+
+            EterniaUI.DrawInsetPlate(spriteBatch, mechanic, accent, EterniaUI.PanelSurface * 0.8f, false);
+
+            DrawSectionLabel(spriteBatch, new Rectangle(mechanic.X + 12, mechanic.Y + 6, mechanic.Width - 24, 16), "MECHANIC", accent);
+
+            if (sheet.ResourceFraction >= 0f)
+            {
+                EterniaUI.DrawProgressBar(
+                    spriteBatch,
+                    new Rectangle(mechanic.X + 12, mechanic.Y + 30, mechanic.Width - 24, 16),
+                    sheet.ResourceFraction,
+                    Color.SkyBlue,
+                    sheet.ResourceText);
+            }
+            else
+            {
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch,
+                    sheet.ResourceText,
+                    new Vector2(mechanic.X + 12, mechanic.Y + 30),
+                    mechanic.Width - 24,
+                    Color.SkyBlue,
+                    0.6f);
+            }
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.Specialty,
+                new Vector2(mechanic.X + 12, mechanic.Y + 52),
+                mechanic.Width - 24,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.35f),
+                0.5f);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.SkillText,
+                new Vector2(mechanic.X + 12, mechanic.Y + 72),
+                mechanic.Width - 24,
+                sheet.SkillReady ? Color.LightGreen : EterniaUI.MutedText,
+                0.54f);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.SkillDetail,
+                new Vector2(mechanic.X + 12, mechanic.Y + 92),
+                mechanic.Width - 24,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.25f),
+                0.48f);
+
+            y = mechanic.Bottom + 8;
+
+            // --- The affinities: the Soul's branches, the dominant one pointing at the promotion ---
+            int pointsHeight = 40;
+            Rectangle affinity = new Rectangle(column.X, y, column.Width, column.Bottom - y - pointsHeight - 8);
+
+            EterniaUI.DrawInsetPlate(spriteBatch, affinity, accent, EterniaUI.PanelSurface * 0.8f, false);
+
+            DrawSectionLabel(spriteBatch, new Rectangle(affinity.X + 12, affinity.Y + 6, affinity.Width - 24, 16), "AFFINITY", accent);
+
+            int barY = affinity.Y + 28;
+            int barStep = System.Math.Max(14, System.Math.Min(20, (affinity.Height - 34) / System.Math.Max(1, sheet.Affinities.Count)));
+
+            foreach ((string name, int value, bool dominant) in sheet.Affinities)
+            {
+                if (barY + barStep > affinity.Bottom - 4)
+                {
+                    break;
+                }
+
+                string label = dominant && sheet.PredictedSubclass != sheet.ClassName
+                    ? $"{name}  ->  {sheet.PredictedSubclass}"
+                    : name;
+
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch,
+                    label,
+                    new Vector2(affinity.X + 12, barY),
+                    affinity.Width - 84,
+                    dominant ? Color.White : EterniaUI.MutedText,
+                    0.5f);
+
+                Rectangle bar = new Rectangle(affinity.Right - 72, barY + 4, 60, 8);
+                Texture2D pixel = TextureAssets.MagicPixel.Value;
+
+                spriteBatch.Draw(pixel, bar, EterniaUI.PanelShadow * 0.8f);
+                spriteBatch.Draw(
+                    pixel,
+                    new Rectangle(bar.X, bar.Y, (int)(bar.Width * MathHelper.Clamp(value / 100f, 0f, 1f)), bar.Height),
+                    (dominant ? accent : accent * 0.55f));
+
+                barY += barStep;
+            }
+
+            // --- The points ------------------------------------------------------------------------
+            Rectangle points = new Rectangle(column.X, column.Bottom - pointsHeight, column.Width, pointsHeight);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.StatPointsLine,
+                new Vector2(points.X + 2, points.Y + 2),
+                points.Width - 4,
+                EterniaUI.MutedText,
+                0.48f);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.PassivePointsLine,
+                new Vector2(points.X + 2, points.Y + 20),
+                points.Width - 4,
+                EterniaUI.MutedText,
+                0.48f);
         }
 
-        private static SoulMetric[] GetClassMetrics(
-            Player player,
-            EterniaPlayer soulPlayer)
+        // =====================================================================================
+        // RIGHT: WHAT YOU ARE
+        // =====================================================================================
+
+        private static void DrawStatSheet(SpriteBatch spriteBatch, Rectangle column, Sheet sheet, Color accent)
         {
-            float genericDamage =
-                player.GetDamage(DamageClass.Generic).ApplyTo(100f) - 100f;
+            EterniaUI.DrawInsetPlate(spriteBatch, column, accent, EterniaUI.PanelSurface * 0.8f, false);
 
-            float critChance =
-                player.GetCritChance(DamageClass.Generic);
+            int y = column.Y + 6;
+            Point mouse = Main.MouseScreen.ToPoint();
 
-            if (soulPlayer.warriorSoul)
+            foreach (SheetGroup group in sheet.Groups)
             {
-                float meleeDamage =
-                    player.GetDamage(DamageClass.Melee).ApplyTo(100f) - 100f;
-
-                return new[]
+                if (y + 24 > column.Bottom)
                 {
-                    new SoulMetric("Survival", $"HP {player.statLifeMax2} | DEF {player.statDefense}", Color.IndianRed),
-                    new SoulMetric("Damage", $"+{(int)meleeDamage}% melee | +{(int)genericDamage}% all", Color.OrangeRed),
-                    new SoulMetric("Combat", $"{critChance}% crit | {player.GetArmorPenetration(DamageClass.Melee)} armor pen", Color.Gold),
-                    new SoulMetric("Speed", $"{(int)(player.GetAttackSpeed(DamageClass.Melee) * 100)}% attack speed", Color.LightGreen)
-                };
+                    break;
+                }
+
+                DrawSectionLabel(spriteBatch, new Rectangle(column.X + 12, y, column.Width - 24, 16), group.Title, accent);
+                y += 24;
+
+                foreach (SheetRow row in group.Rows)
+                {
+                    if (y + RowHeight > column.Bottom - 4)
+                    {
+                        break;
+                    }
+
+                    Rectangle rect = new Rectangle(column.X + 8, y, column.Width - 16, RowHeight);
+                    bool hover = rect.Contains(mouse);
+
+                    if (hover)
+                    {
+                        spriteBatch.Draw(TextureAssets.MagicPixel.Value, rect, accent * 0.12f);
+                    }
+
+                    EterniaUI.DrawText(
+                        spriteBatch,
+                        row.Label,
+                        new Vector2(rect.X + 6, rect.Y + 3),
+                        hover ? Color.White : Color.Lerp(EterniaUI.MutedText, Color.White, 0.45f),
+                        0.56f);
+
+                    // The bar under the number: a percentage row fills toward 100%, so a glance
+                    // tells "a little" from "a lot" before the digits do.
+                    if (row.BarFraction >= 0f)
+                    {
+                        Rectangle bar = new Rectangle(rect.X + 150, rect.Y + 8, rect.Width - 150 - 96, 6);
+                        Texture2D pixel = TextureAssets.MagicPixel.Value;
+
+                        spriteBatch.Draw(pixel, bar, EterniaUI.PanelShadow * 0.7f);
+                        spriteBatch.Draw(
+                            pixel,
+                            new Rectangle(bar.X, bar.Y, (int)(bar.Width * MathHelper.Clamp(row.BarFraction, 0f, 1f)), bar.Height),
+                            row.Color * 0.8f);
+                    }
+
+                    float valueWidth =
+                        FontAssets.MouseText.Value.MeasureString(row.Value).X * 0.6f;
+
+                    EterniaUI.DrawText(
+                        spriteBatch,
+                        row.Value,
+                        new Vector2(rect.Right - 8 - valueWidth, rect.Y + 2),
+                        row.Color,
+                        0.6f);
+
+                    if (hover)
+                    {
+                        EterniaUI.QueueTooltip(row.Label, row.Sources, row.Color);
+                    }
+
+                    y += RowHeight;
+                }
+
+                y += 6;
             }
 
-            if (soulPlayer.mageSoul)
+            if (y + 16 <= column.Bottom)
             {
-                float magicDamage =
-                    player.GetDamage(DamageClass.Magic).ApplyTo(100f) - 100f;
-
-                return new[]
-                {
-                    new SoulMetric("Survival", $"HP {player.statLifeMax2} | DEF {player.statDefense}", Color.DeepSkyBlue),
-                    new SoulMetric("Mana", $"{player.statManaMax2} max | {player.manaRegen} regen", Color.Cyan),
-                    new SoulMetric("Damage", $"+{(int)magicDamage}% magic | +{(int)genericDamage}% all", Color.DeepSkyBlue),
-                    new SoulMetric("Casting", $"{critChance}% crit | {(int)(player.GetAttackSpeed(DamageClass.Magic) * 100)}% cast speed", Color.Plum)
-                };
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch,
+                    "Hover a row to see where the number comes from.",
+                    new Vector2(column.X + 14, column.Bottom - 20),
+                    column.Width - 28,
+                    EterniaUI.MutedText * 0.8f,
+                    0.46f);
             }
-
-            if (soulPlayer.rangerSoul)
-            {
-                float rangedDamage =
-                    player.GetDamage(DamageClass.Ranged).ApplyTo(100f) - 100f;
-
-                return new[]
-                {
-                    new SoulMetric("Survival", $"HP {player.statLifeMax2} | DEF {player.statDefense}", Color.LimeGreen),
-                    new SoulMetric("Damage", $"+{(int)rangedDamage}% ranged | +{(int)genericDamage}% all", Color.LimeGreen),
-                    new SoulMetric("Aim", $"{critChance}% crit | ammo save {(player.ammoCost80 ? 20 : 0)}%", Color.Gold),
-                    new SoulMetric("Cadence", $"{(int)(player.GetAttackSpeed(DamageClass.Ranged) * 100)}% attack speed", Color.LightGreen)
-                };
-            }
-
-            float summonDamage =
-                player.GetDamage(DamageClass.Summon).ApplyTo(100f) - 100f;
-
-            return new[]
-            {
-                new SoulMetric("Survival", $"HP {player.statLifeMax2} | DEF {player.statDefense}", Color.MediumPurple),
-                new SoulMetric("Damage", $"+{(int)summonDamage}% summon | +{(int)genericDamage}% all", Color.Orange),
-                new SoulMetric("Command", $"{player.maxMinions} minions | {critChance}% crit", Color.SandyBrown),
-                new SoulMetric("Whip", $"{(int)(player.GetAttackSpeed(DamageClass.SummonMeleeSpeed) * 100)}% whip speed", Color.LightSteelBlue)
-            };
         }
 
-        private static SoulMetric[] GetSubclassMetrics(
-            Player player,
-            string subclass)
+        private static void DrawSectionLabel(SpriteBatch spriteBatch, Rectangle rect, string text, Color accent)
         {
-            return new[]
-            {
-                new SoulMetric("Specialty", SubclassSpecialty(subclass), Color.Gold),
-                new SoulMetric("Subclass bonus", SubclassBonus(subclass), Color.MediumPurple),
-                new SoulMetric("Resource", SubclassResourceText(player, subclass), Color.SkyBlue)
-            };
-        }
+            EterniaUI.DrawText(spriteBatch, text, new Vector2(rect.X, rect.Y), accent * 0.95f, 0.5f);
 
-        // Themed one-liner: what this subclass's mechanic is about.
-        private static string SubclassSpecialty(string subclass) => subclass switch
-        {
-            "Warrior" => "Not promoted - build affinity to promote",
-            "Mage" => "Not promoted - build affinity to promote",
-            "Ranger" => "Not promoted - build affinity to promote",
-            "Summoner" => "Not promoted - build affinity to promote",
-            "Swordsman" => "Bleed swords + Crimson Execution",
-            "Fighter" => "Aggressive brawler; passives shape the Combo",
-            "Guardian" => "Shield Defensive Auras + heavy defense",
-            "Yoyo Master" => "Precision stacks into True Strike",
-            "Berserker" => "Rage builds into an Overrage frenzy",
-            "Stunner" => "Charge melee to stun on hit",
-            "Archer" => "Focus into an empowered Perfect Shot",
-            "Gunner" => "Hit the sweet spot for Dead Eye",
-            "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
-            "Virtuoso" => "Play note melodies for buffs",
-            "Elementalist" => "Swap 5 elemental affinities that reshape all magic",
-            "Cursed Mage" => "Cursed energy + risky corruption",
-            "Infinity Mage" => "Overflow into free-cast Overload",
-            "Arcane Bard" => "Keep the Crescendo momentum going",
-            "Necromancer" => "Reserve life + mana to raise a soul-collected army",
-            "Beast Tamer" => "Ferocity into a Primal Roar frenzy",
-            "Advanced Summoner" => "Fill the roster, then Overclock the cap",
-            "Tech Summoner" => "Charge a Power Core for Overdrive",
-            _ => "-"
-        };
-
-        // The flat stat bonus the subclass grants (mirrors SubclassEffectsPlayer).
-        private static string SubclassBonus(string subclass) => subclass switch
-        {
-            "Swordsman" => "+10% melee, +5 armor pen",
-            "Fighter" => "+12% melee speed, +10% move",
-            "Guardian" => "+8 defense, +8% damage reduction",
-            "Yoyo Master" => "+10% melee crit, yoyo string",
-            "Berserker" => "Scales as your HP drops",
-            "Stunner" => "+2 knockback, +8% melee",
-            "Archer" => "+15% arrow damage, +8% crit",
-            "Gunner" => "+12% ranged speed, +8% damage",
-            "Energy Gunner" => "+12% ranged, +5% crit",
-            "Virtuoso" => "+20 max mana, +5% move",
-            "Elementalist" => "+15% magic, +20 max mana",
-            "Cursed Mage" => "+20% magic, -20 max HP",
-            "Infinity Mage" => "-15% mana cost, +40 mana",
-            "Arcane Bard" => "+8% move, +25 max mana",
-            "Necromancer" => "+10% magic, +20 max mana",
-            "Beast Tamer" => "+15% summon, +1 minion",
-            "Advanced Summoner" => "+2 minions, +10% summon speed",
-            "Tech Summoner" => "+12% summon, +5 defense",
-            _ => "-"
-        };
-
-        // The subclass's live resource. Un-promoted base classes have no resource at
-        // all (removed on purpose); each promotion shows its own mechanic's value.
-        private static string SubclassResourceText(
-            Player player,
-            string subclass)
-        {
-            switch (subclass)
-            {
-                case "Warrior":
-                case "Mage":
-                case "Ranger":
-                case "Summoner":
-                    return "None - promote to gain one";
-
-                case "Swordsman":
-                    return $"Crimson Trail {player.GetModPlayer<CrimsonTrailPlayer>().CrimsonTrail}/100";
-                case "Fighter":
-                    var fighter = player.GetModPlayer<FighterPlayer>();
-                    return $"Combo {fighter.Combo}/{fighter.EffectiveMaxCombo}";
-                case "Guardian":
-                    bool auraUp = player.ownedProjectileCounts[
-                        ModContent.ProjectileType
-                            <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
-                    return auraUp ? "Shield Aura: ON" : "Shield Aura: raise a shield";
-                case "Yoyo Master":
-                    return $"Precision {player.GetModPlayer<YoyoMasterPlayer>().precisionStacks}/5";
-                case "Berserker":
-                    var berserker = player.GetModPlayer<BerserkerPlayer>();
-                    return berserker.Overrage
-                        ? $"Rage {berserker.Rage} (OVERRAGE)"
-                        : $"Rage {berserker.Rage}";
-                case "Stunner":
-                    var stunner = player.GetModPlayer<StunnerPlayer>();
-                    return $"Charge {stunner.Charge}/{stunner.MaxCharge}";
-
-                case "Archer":
-                    var ar = player.GetModPlayer<ArcherPlayer>();
-                    return ar.PerfectReady
-                        ? "Focus 100/100 (PERFECT READY)"
-                        : $"Focus {(int)ar.Focus}/100";
-                case "Gunner":
-                    var gn = player.GetModPlayer<GunnerPlayer>();
-                    return gn.DeadEye
-                        ? "Momentum: DEAD EYE"
-                        : $"Momentum {(int)gn.MomentumPercent}%";
-                case "Energy Gunner":
-                    var eg = player.GetModPlayer<EnergyShooterPlayer>();
-                    return eg.Overheated
-                        ? "Heat: OVERHEATED"
-                        : $"Heat {(int)eg.HeatPercent}% ({(eg.Zone == 2 ? "critical" : eg.Zone == 1 ? "hot" : "stable")})";
-                case "Virtuoso":
-                    return $"Notes {player.GetModPlayer<VirtuosoPlayer>().Notes.Count}/3";
-
-                case "Elementalist":
-                    var elementalist = player.GetModPlayer<ElementalistPlayer>();
-                    return $"{elementalist.GetCurrentElement()} charge {elementalist.ElementCharge}/100";
-                case "Cursed Mage":
-                    return $"Cursed Energy {player.GetModPlayer<CursedMagePlayer>().CursedEnergy}/100";
-                case "Infinity Mage":
-                    return $"Overflow {(int)player.GetModPlayer<InfinityMagePlayer>().Overflow}/100";
-                case "Arcane Bard":
-                    return $"Crescendo {(int)player.GetModPlayer<ArcaneBardPlayer>().Crescendo}/100";
-
-                case "Necromancer":
-                    var necro = player.GetModPlayer<NecromancerPlayer>();
-                    return $"Reserved life {(int)(necro.ReservedLifeFraction * 100)}% ({necro.ActiveNecroSummons} undead)";
-                case "Beast Tamer":
-                    return $"Ferocity {(int)player.GetModPlayer<BeastTamerPlayer>().Ferocity}/100";
-                case "Advanced Summoner":
-                    return $"Command {(int)player.GetModPlayer<AdvancedSummonerPlayer>().Command}/100";
-                case "Tech Summoner":
-                    return $"Power Core {(int)player.GetModPlayer<TechSummonerPlayer>().PowerCore}/100";
-
-                default:
-                    return "-";
-            }
+            spriteBatch.Draw(
+                TextureAssets.MagicPixel.Value,
+                new Rectangle(rect.X, rect.Bottom + 1, rect.Width, 1),
+                accent * 0.30f);
         }
 
         private static Color GetSoulColor(SoulId soul)
@@ -398,23 +400,683 @@ namespace Eternia.Content.UI
             };
         }
 
-        private readonly struct SoulMetric
+        // =====================================================================================
+        // THE SHEET: every number, read once a frame, with its sources
+        // =====================================================================================
+
+        private readonly struct SheetRow
         {
-            public SoulMetric(
-                string label,
-                string value,
-                Color color)
+            public SheetRow(string label, string value, Color color, float barFraction, IEnumerable<string> sources)
             {
                 Label = label;
                 Value = value;
                 Color = color;
+                BarFraction = barFraction;
+                Sources = sources;
             }
 
             public string Label { get; }
-
             public string Value { get; }
-
             public Color Color { get; }
+            public float BarFraction { get; }          // < 0: no bar
+            public IEnumerable<string> Sources { get; }
+        }
+
+        private readonly struct SheetGroup
+        {
+            public SheetGroup(string title, List<SheetRow> rows)
+            {
+                Title = title;
+                Rows = rows;
+            }
+
+            public string Title { get; }
+            public List<SheetRow> Rows { get; }
+        }
+
+        private sealed class Sheet
+        {
+            public string ClassName;
+            public string Subclass;
+            public bool Promoted;
+            public string PredictedSubclass;
+            public int Level;
+            public int CurrentExp;
+            public int ExpToNext;
+            public float ExpFraction;
+            public string TierName;
+            public string NextDeepening;
+            public string ResourceText;
+            public float ResourceFraction = -1f;
+            public string Specialty;
+            public string SkillText;
+            public string SkillDetail;
+            public bool SkillReady;
+            public List<(string Name, int Value, bool Dominant)> Affinities = new();
+            public string StatPointsLine;
+            public string PassivePointsLine;
+            public List<SheetGroup> Groups = new();
+
+            public Sheet(Player player, EterniaPlayer soulPlayer)
+            {
+                var stats = player.GetModPlayer<EterniaStatsPlayer>();
+                var level = player.GetModPlayer<EterniaLevelPlayer>();
+                var subclassPlayer = player.GetModPlayer<SubclassPlayer>();
+                var skill = player.GetModPlayer<SkillPlayer>();
+                var milestones = player.GetModPlayer<MilestonePlayer>();
+
+                SoulId soul = soulPlayer.ActiveSoul;
+
+                ClassName = ClassPromotionRules.GetBaseClassName(soul);
+                Subclass = subclassPlayer.CurrentSubclass;
+                Promoted = Subclass != ClassName && Subclass != ClassPromotionRules.None;
+                PredictedSubclass = subclassPlayer.PredictedSubclass();
+
+                Level = level.level;
+                CurrentExp = level.currentExp;
+                ExpToNext = level.expToNextLevel;
+                ExpFraction = ExpToNext <= 0 ? 0f : MathHelper.Clamp(CurrentExp / (float)ExpToNext, 0f, 1f);
+
+                int tier = MechanicTier.Current();
+                TierName = MechanicTier.Name(tier);
+                NextDeepening = !Promoted
+                    ? "The Wall of Flesh grants your subclass (the Eternal reads your soul)."
+                    : tier < MechanicTier.Deepened
+                        ? "Next: Plantera deepens your mechanic."
+                        : tier < MechanicTier.Perfected
+                            ? "Next: the Moon Lord perfects your mechanic."
+                            : "Your mechanic is in its final form.";
+
+                ResourceText = SubclassResourceText(player, Subclass);
+                ResourceFraction = SubclassResourceFraction(player, Subclass);
+                Specialty = SubclassSpecialty(Subclass);
+
+                SkillReady = skill.CanUseSkill();
+                SkillText = !Promoted
+                    ? "Skill: yours at the promotion"
+                    : SkillReady
+                        ? "Skill: READY"
+                        : $"Skill: ready in {skill.SkillCooldown / 60f:0.0} s";
+                SkillDetail = SkillDetailFor(player, Subclass);
+
+                foreach ((string name, int value) in AffinitiesOf(soul, stats))
+                {
+                    Affinities.Add((name, value, false));
+                }
+
+                Affinities.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+                if (Affinities.Count > 0 && Affinities[0].Value > 0)
+                {
+                    Affinities[0] = (Affinities[0].Name, Affinities[0].Value, true);
+                }
+
+                StatPointsLine =
+                    $"Stat points: V {stats.Vitality} · P {stats.Power} · Pr {stats.Precision} · A {stats.Agility} · F {stats.Focus}" +
+                    (stats.StatPoints > 0 ? $"  ({stats.StatPoints} unspent)" : "");
+
+                PassivePointsLine =
+                    $"Passives: {stats.UnlockedPassives.Count} nodes, {milestones.Milestones} milestones" +
+                    (level.passivePoints > 0 ? $"  ({level.passivePoints} unspent)" : "");
+
+                BuildGroups(player, soul, stats, milestones);
+            }
+
+            // ---------------------------------------------------------------------------------
+            // The rows and their sources
+            // ---------------------------------------------------------------------------------
+
+            private void BuildGroups(Player player, SoulId soul, EterniaStatsPlayer stats, MilestonePlayer milestones)
+            {
+                DamageClass dc = soul switch
+                {
+                    SoulId.Mage => DamageClass.Magic,
+                    SoulId.Ranger => DamageClass.Ranged,
+                    SoulId.Summoner => DamageClass.Summon,
+                    _ => DamageClass.Melee,
+                };
+
+                string dcName = soul switch
+                {
+                    SoulId.Mage => "Magic",
+                    SoulId.Ranger => "Ranged",
+                    SoulId.Summoner => "Summon",
+                    _ => "Melee",
+                };
+
+                int m = milestones.Milestones;
+                var fighter = player.GetModPlayer<FighterPlayer>();
+                var gates = player.GetModPlayer<FighterSkillPlayer>();
+                bool isFighter = Subclass == "Fighter";
+
+                // --- OFFENSE -------------------------------------------------------------------
+                var offense = new List<SheetRow>();
+
+                {
+                    float total = player.GetTotalDamage(dc).ApplyTo(100f) - 100f;
+                    var parts = new Parts(total, "%");
+
+                    parts.Add("Power stat", stats.Power * StatCatalog.PowerDamagePerPoint * 100f);
+                    parts.Add("Affinity mastery", AffinityDamage(soul, stats) * 100f);
+                    parts.Add("Subclass", SubclassDamage(Subclass) * 100f);
+                    parts.Add("Milestones", MilestoneDamage(Subclass, m) * 100f);
+
+                    if (isFighter || fighter.IsActiveWarrior())
+                    {
+                        parts.Add("Combo (held)", (fighter.GetComboMultiplier() - 1f) * 100f);
+                    }
+
+                    if (isFighter)
+                    {
+                        parts.Add("Gates (open)", gates.GateDamageBonus * 100f);
+                    }
+
+                    offense.Add(new SheetRow($"{dcName} damage", $"+{total:0}%", Color.OrangeRed, total / 100f, parts.Lines("gear, buffs & other passives")));
+                }
+
+                {
+                    float generic = player.GetDamage(DamageClass.Generic).ApplyTo(100f) - 100f;
+                    var parts = new Parts(generic, "%");
+                    parts.Add("Power stat", stats.Power * StatCatalog.PowerDamagePerPoint * 100f);
+                    offense.Add(new SheetRow("All damage", $"+{generic:0}%", Color.Orange, generic / 100f, parts.Lines("gear, buffs & other passives")));
+                }
+
+                {
+                    float crit = player.GetTotalCritChance(dc);
+                    var parts = new Parts(crit, "%");
+                    parts.Add("Precision stat", stats.Precision * StatCatalog.PrecisionCritPerPoint);
+                    parts.Add("Affinity mastery", AffinityCrit(soul, stats));
+                    parts.Add("Subclass", SubclassCrit(Subclass));
+                    parts.Add("Milestones", MilestoneCrit(Subclass, m));
+                    offense.Add(new SheetRow("Critical chance", $"{crit:0.#}%", Color.Gold, crit / 100f, parts.Lines("base 4%, gear, buffs & other passives")));
+                }
+
+                {
+                    float speed = (player.GetTotalAttackSpeed(dc) - 1f) * 100f;
+                    var parts = new Parts(speed, "%");
+                    parts.Add("Affinity mastery", AffinityAttackSpeed(soul, stats) * 100f);
+                    parts.Add("Subclass", SubclassAttackSpeed(Subclass) * 100f);
+                    parts.Add("Milestones", MilestoneAttackSpeed(Subclass, m) * 100f);
+
+                    if (fighter.IsActiveWarrior() && fighter.HasActivePassive("Flow State"))
+                    {
+                        parts.Add("Flow State (Combo)", fighter.Combo * 0.6f);
+                    }
+
+                    if (isFighter)
+                    {
+                        parts.Add("Gates (open)", gates.GateAttackSpeedBonus * 100f);
+                    }
+
+                    offense.Add(new SheetRow(soul == SoulId.Mage ? "Cast speed" : "Attack speed", $"+{speed:0}%", Color.LightGreen, speed / 100f, parts.Lines("gear, buffs & other passives")));
+                }
+
+                {
+                    float pen = player.GetTotalArmorPenetration(dc);
+                    var parts = new Parts(pen, "");
+                    parts.Add("Subclass", SubclassArmorPen(Subclass));
+                    parts.Add("Milestones", MilestoneArmorPen(Subclass, m));
+                    offense.Add(new SheetRow("Armor penetration", $"{pen:0}", Color.SandyBrown, -1f, parts.Lines("gear & buffs")));
+                }
+
+                if (soul == SoulId.Summoner)
+                {
+                    offense.Add(new SheetRow("Minion slots", $"{player.maxMinions}", Color.MediumPurple, -1f, new[] { $"Total: {player.maxMinions}", "Subclass: " + SubclassMinions(Subclass), "The rest: gear, buffs & passives" }));
+                    float whip = (player.GetTotalAttackSpeed(DamageClass.SummonMeleeSpeed) - 1f) * 100f;
+                    offense.Add(new SheetRow("Whip speed", $"+{whip:0}%", Color.LightSteelBlue, whip / 100f, new[] { $"Total: +{whip:0}%", "Gear, buffs & passives" }));
+                }
+
+                if (soul == SoulId.Mage)
+                {
+                    float cost = (player.manaCost - 1f) * 100f;
+                    offense.Add(new SheetRow("Mana cost", $"{(cost >= 0 ? "+" : "")}{cost:0}%", Color.Cyan, -1f, new[] { $"Total: {(cost >= 0 ? "+" : "")}{cost:0}%", "Subclass, milestones, gear & buffs" }));
+                }
+
+                Groups.Add(new SheetGroup("OFFENSE", offense));
+
+                // --- DEFENSE -------------------------------------------------------------------
+                var defense = new List<SheetRow>();
+
+                {
+                    int life = player.statLifeMax2;
+                    var parts = new Parts(life, "");
+                    parts.Add("Base & life crystals", player.statLifeMax);
+                    parts.Add("Vitality stat", stats.Vitality * StatCatalog.VitalityHpPerPoint);
+                    defense.Add(new SheetRow("Life", $"{life}", Color.IndianRed, -1f, parts.Lines("gear, buffs & passives")));
+                }
+
+                {
+                    int def = player.statDefense;
+                    var parts = new Parts(def, "");
+                    parts.Add("Affinity mastery", AffinityDefense(soul, stats));
+                    parts.Add("Subclass", SubclassDefense(Subclass));
+                    parts.Add("Milestones", MilestoneDefense(Subclass, m));
+                    defense.Add(new SheetRow("Defense", $"{def}", Color.SteelBlue, -1f, parts.Lines("armour, accessories & buffs")));
+                }
+
+                {
+                    float reduction = player.endurance * 100f;
+                    var parts = new Parts(reduction, "%");
+                    parts.Add("Vitality stat", stats.Vitality * StatCatalog.VitalityEndurancePerPoint * 100f);
+                    parts.Add("Subclass", SubclassReduction(Subclass) * 100f);
+                    parts.Add("Milestones", MilestoneReduction(Subclass, m) * 100f);
+                    defense.Add(new SheetRow("Damage reduction", $"{reduction:0.#}%", Color.LightSkyBlue, reduction / 100f, parts.Lines("gear, buffs & other passives")));
+                }
+
+                defense.Add(new SheetRow("Life regen", $"{player.lifeRegen / 2f:0.#} / s", Color.PaleGreen, -1f, new[] { $"Total: {player.lifeRegen / 2f:0.#} life per second", "Regeneration, gear, buffs & passives" }));
+
+                if (soul == SoulId.Mage || soul == SoulId.Summoner)
+                {
+                    int mana = player.statManaMax2;
+                    var parts = new Parts(mana, "");
+                    parts.Add("Base & mana crystals", player.statManaMax);
+                    parts.Add("Focus stat", stats.Focus * StatCatalog.FocusManaPerPoint);
+                    parts.Add("Affinity mastery", AffinityMana(soul, stats));
+                    defense.Add(new SheetRow("Mana", $"{mana}", Color.Cyan, -1f, parts.Lines("gear, buffs & passives")));
+                    defense.Add(new SheetRow("Mana regen", $"{player.manaRegen}", Color.Cyan, -1f, new[] { $"Total: {player.manaRegen}", $"Focus stat: +{stats.Focus / StatCatalog.FocusPointsPerManaRegen}", "The rest: regeneration, gear & buffs" }));
+                }
+
+                Groups.Add(new SheetGroup("DEFENSE", defense));
+
+                // --- MOBILITY ------------------------------------------------------------------
+                var mobility = new List<SheetRow>();
+
+                {
+                    float move = (player.moveSpeed - 1f) * 100f;
+                    var parts = new Parts(move, "%");
+                    parts.Add("Agility stat", stats.Agility * StatCatalog.AgilityMoveSpeedPerPoint * 100f);
+                    parts.Add("Affinity mastery", AffinityMove(soul, stats) * 100f);
+                    parts.Add("Subclass", SubclassMove(Subclass) * 100f);
+                    parts.Add("Milestones", MilestoneMove(Subclass, m) * 100f);
+
+                    if (fighter.IsActiveWarrior() && fighter.HasActivePassive("Perfect Rhythm"))
+                    {
+                        parts.Add("Perfect Rhythm (Combo)", fighter.Combo * 0.5f);
+                    }
+
+                    if (isFighter)
+                    {
+                        parts.Add("Gates (open)", gates.GateMoveSpeedBonus * 100f);
+                    }
+
+                    mobility.Add(new SheetRow("Move speed", $"{(move >= 0 ? "+" : "")}{move:0}%", Color.LimeGreen, move / 100f, parts.Lines("boots, wings, buffs & other passives")));
+                }
+
+                {
+                    float run = (player.maxRunSpeed / 3f - 1f) * 100f;   // 3 is a bare player's top speed
+                    var parts = new Parts(run, "%");
+                    parts.Add("Agility stat", stats.Agility * StatCatalog.AgilityRunSpeedPerPoint * 100f);
+                    mobility.Add(new SheetRow("Run speed", $"{(run >= 0 ? "+" : "")}{run:0}%", Color.LimeGreen, run / 100f, parts.Lines("boots, mounts & buffs")));
+                }
+
+                Groups.Add(new SheetGroup("MOBILITY", mobility));
+            }
+
+            // Sums the known sources of a total and words the remainder honestly.
+            private sealed class Parts
+            {
+                private readonly float total;
+                private readonly string unit;
+                private readonly List<(string, float)> known = new();
+
+                public Parts(float total, string unit)
+                {
+                    this.total = total;
+                    this.unit = unit;
+                }
+
+                public void Add(string source, float value)
+                {
+                    if (System.Math.Abs(value) >= 0.05f)
+                    {
+                        known.Add((source, value));
+                    }
+                }
+
+                public IEnumerable<string> Lines(string restLabel)
+                {
+                    var lines = new List<string> { $"Total: {Format(total)}" };
+                    float sum = 0f;
+
+                    foreach ((string source, float value) in known)
+                    {
+                        lines.Add($"{source}: {Format(value)}");
+                        sum += value;
+                    }
+
+                    float rest = total - sum;
+
+                    if (System.Math.Abs(rest) >= 0.05f)
+                    {
+                        lines.Add($"The rest ({restLabel}): {Format(rest)}");
+                    }
+
+                    return lines;
+                }
+
+                private string Format(float value)
+                {
+                    string sign = value > 0f && unit == "%" ? "+" : "";
+                    return $"{sign}{value:0.#}{unit}";
+                }
+            }
+
+            // --- The mod's own sources, by class and subclass (mirrors EterniaStatsPlayer.
+            // ApplyAffinityMastery, SubclassEffectsPlayer and MilestonePlayer) ---------------
+
+            private static int Cap(int affinity) => System.Math.Min(affinity, 100);
+
+            private static float AffinityDamage(SoulId soul, EterniaStatsPlayer s) => soul switch
+            {
+                SoulId.Warrior => (Cap(s.BleedAffinity) + Cap(s.RageAffinity)) * 0.0018f,
+                SoulId.Ranger => Cap(s.EnergyAffinity) * 0.0018f,
+                SoulId.Mage => (Cap(s.ElementalAffinity) + Cap(s.CurseAffinity)) * 0.0018f,
+                SoulId.Summoner => (Cap(s.BeastAffinity) + Cap(s.ShadowAffinity)) * 0.0018f,
+                _ => 0f,
+            };
+
+            private static float AffinityCrit(SoulId soul, EterniaStatsPlayer s) => soul switch
+            {
+                SoulId.Warrior => Cap(s.PrecisionAffinity) * 0.12f,
+                SoulId.Ranger => Cap(s.BowAffinity) * 0.12f,
+                SoulId.Summoner => Cap(s.TechAffinity) * 0.12f,
+                _ => 0f,
+            };
+
+            private static float AffinityAttackSpeed(SoulId soul, EterniaStatsPlayer s) => soul switch
+            {
+                SoulId.Warrior => Cap(s.ComboAffinity) * 0.0012f,
+                SoulId.Ranger => Cap(s.GunAffinity) * 0.0012f,
+                SoulId.Summoner => Cap(s.FusionAffinity) * 0.0012f,
+                _ => 0f,
+            };
+
+            private static int AffinityDefense(SoulId soul, EterniaStatsPlayer s) =>
+                soul == SoulId.Warrior ? Cap(s.DefenseAffinity) / 12 : 0;
+
+            private static float AffinityMove(SoulId soul, EterniaStatsPlayer s) =>
+                soul == SoulId.Ranger ? Cap(s.MusicAffinity) * 0.0015f : 0f;
+
+            private static int AffinityMana(SoulId soul, EterniaStatsPlayer s) =>
+                soul == SoulId.Mage ? Cap(s.InfinityAffinity) / 2 : 0;
+
+            private static float SubclassDamage(string sub) => sub switch
+            {
+                "Swordsman" => 0.10f, "Stunner" => 0.08f, "Gunner" => 0.08f, "Energy Gunner" => 0.12f,
+                "Elementalist" => 0.15f, "Cursed Mage" => 0.20f, "Necromancer" => 0.10f,
+                "Beast Tamer" => 0.15f, "Tech Summoner" => 0.12f, _ => 0f,
+            };
+
+            private static float SubclassCrit(string sub) => sub switch
+            {
+                "Yoyo Master" => 10f, "Archer" => 8f, "Energy Gunner" => 5f, _ => 0f,
+            };
+
+            private static float SubclassAttackSpeed(string sub) => sub switch
+            {
+                "Fighter" => 0.12f, "Gunner" => 0.12f, "Advanced Summoner" => 0.10f, _ => 0f,
+            };
+
+            private static float SubclassArmorPen(string sub) => sub == "Swordsman" ? 5f : 0f;
+
+            private static int SubclassDefense(string sub) => sub switch { "Guardian" => 8, "Tech Summoner" => 5, _ => 0 };
+
+            private static float SubclassReduction(string sub) => sub == "Guardian" ? 0.08f : 0f;
+
+            private static float SubclassMove(string sub) => sub switch
+            {
+                "Fighter" => 0.10f, "Virtuoso" => 0.05f, "Arcane Bard" => 0.08f, _ => 0f,
+            };
+
+            private static string SubclassMinions(string sub) => sub switch
+            {
+                "Beast Tamer" => "+1", "Advanced Summoner" => "+2", _ => "+0",
+            };
+
+            private static float MilestoneDamage(string sub, int m) => m * (sub switch
+            {
+                "Swordsman" => 0.04f, "Fighter" => 0.02f, "Yoyo Master" => 0.02f, "Berserker" => 0.05f,
+                "Stunner" => 0.03f, "Energy Gunner" => 0.03f, "Gunner" => 0.02f,
+                "Elementalist" => 0.05f, "Cursed Mage" => 0.04f, "Arcane Bard" => 0.03f, _ => 0f,
+            });
+
+            private static float MilestoneCrit(string sub, int m) => m * (sub switch
+            {
+                "Yoyo Master" => 3f, "Energy Gunner" => 3f, _ => 0f,
+            });
+
+            private static float MilestoneAttackSpeed(string sub, int m) => m * (sub switch
+            {
+                "Fighter" => 0.03f, "Gunner" => 0.04f, _ => 0f,
+            });
+
+            private static float MilestoneArmorPen(string sub, int m) => m * (sub switch
+            {
+                "Swordsman" => 2f, "Cursed Mage" => 2f, _ => 0f,
+            });
+
+            private static int MilestoneDefense(string sub, int m) => sub == "Guardian" ? m * 3 : 0;
+
+            private static float MilestoneReduction(string sub, int m) => sub == "Guardian" ? m * 0.02f : 0f;
+
+            private static float MilestoneMove(string sub, int m) => m * (sub switch
+            {
+                "Virtuoso" => 0.03f, "Arcane Bard" => 0.03f, _ => 0f,
+            });
+
+            private static IEnumerable<(string, int)> AffinitiesOf(SoulId soul, EterniaStatsPlayer s)
+            {
+                switch (soul)
+                {
+                    case SoulId.Warrior:
+                        yield return ("Bleed", s.BleedAffinity);
+                        yield return ("Combo", s.ComboAffinity);
+                        yield return ("Defense", s.DefenseAffinity);
+                        yield return ("Precision", s.PrecisionAffinity);
+                        yield return ("Rage", s.RageAffinity);
+                        yield return ("Control", s.ControlAffinity);
+                        break;
+                    case SoulId.Mage:
+                        yield return ("Elemental", s.ElementalAffinity);
+                        yield return ("Curse", s.CurseAffinity);
+                        yield return ("Infinity", s.InfinityAffinity);
+                        yield return ("Arcane", s.ArcaneAffinity);
+                        break;
+                    case SoulId.Ranger:
+                        yield return ("Energy", s.EnergyAffinity);
+                        yield return ("Bow", s.BowAffinity);
+                        yield return ("Gun", s.GunAffinity);
+                        yield return ("Music", s.MusicAffinity);
+                        break;
+                    case SoulId.Summoner:
+                        yield return ("Beast", s.BeastAffinity);
+                        yield return ("Fusion", s.FusionAffinity);
+                        yield return ("Tech", s.TechAffinity);
+                        yield return ("Shadow", s.ShadowAffinity);
+                        break;
+                }
+            }
+
+            // ---------------------------------------------------------------------------------
+            // The mechanic's words
+            // ---------------------------------------------------------------------------------
+
+            private static string SkillDetailFor(Player player, string subclass)
+            {
+                switch (subclass)
+                {
+                    case "Fighter":
+                        var fighter = player.GetModPlayer<FighterPlayer>();
+                        var gates = player.GetModPlayer<FighterSkillPlayer>();
+
+                        if (gates.GateOpen)
+                        {
+                            return $"{FighterGates.NameOf(gates.GateTier)} open, {gates.GateTicksLeft / 60f:0.0} s -- +{gates.GateDamageBonus * 100f:0}% damage";
+                        }
+
+                        return fighter.AtMaxCombo
+                            ? "At max Combo: sacrifice it to open the first gate"
+                            : $"Reach max Combo ({fighter.EffectiveMaxCombo}) to open a gate";
+                    case "Swordsman":
+                        return "Crimson Execution: executes everything bleeding nearby";
+                    case "Warrior":
+                    case "Mage":
+                    case "Ranger":
+                    case "Summoner":
+                        return "The passive tree's dominant affinity decides it";
+                    default:
+                        return "";
+                }
+            }
+
+            // Themed one-liner: what this subclass's mechanic is about.
+            private static string SubclassSpecialty(string subclass) => subclass switch
+            {
+                "Warrior" => "Not promoted - build affinity to promote",
+                "Mage" => "Not promoted - build affinity to promote",
+                "Ranger" => "Not promoted - build affinity to promote",
+                "Summoner" => "Not promoted - build affinity to promote",
+                "Swordsman" => "Bleed swords + Crimson Execution",
+                "Fighter" => "The Combo, and the gates it opens",
+                "Guardian" => "Shield Defensive Auras + heavy defense",
+                "Yoyo Master" => "Precision stacks into True Strike",
+                "Berserker" => "Rage builds into an Overrage frenzy",
+                "Stunner" => "Charge melee to stun on hit",
+                "Archer" => "Focus into an empowered Perfect Shot",
+                "Gunner" => "Hit the sweet spot for Dead Eye",
+                "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
+                "Virtuoso" => "Play note melodies for buffs",
+                "Elementalist" => "Swap 5 elemental affinities that reshape all magic",
+                "Cursed Mage" => "Cursed energy + risky corruption",
+                "Infinity Mage" => "Overflow into free-cast Overload",
+                "Arcane Bard" => "Keep the Crescendo momentum going",
+                "Necromancer" => "Reserve life + mana to raise a soul-collected army",
+                "Beast Tamer" => "Ferocity into a Primal Roar frenzy",
+                "Advanced Summoner" => "Fill the roster, then Overclock the cap",
+                "Tech Summoner" => "Charge a Power Core for Overdrive",
+                _ => "-"
+            };
+
+            // The subclass's live resource, as a fraction for the gauge (or -1 when it has no
+            // scale of its own).
+            private static float SubclassResourceFraction(Player player, string subclass)
+            {
+                switch (subclass)
+                {
+                    case "Swordsman":
+                        return player.GetModPlayer<CrimsonTrailPlayer>().CrimsonTrail / 100f;
+                    case "Fighter":
+                        var fighter = player.GetModPlayer<FighterPlayer>();
+                        return fighter.EffectiveMaxCombo <= 0 ? 0f : fighter.Combo / (float)fighter.EffectiveMaxCombo;
+                    case "Yoyo Master":
+                        return player.GetModPlayer<YoyoMasterPlayer>().precisionStacks / 5f;
+                    case "Stunner":
+                        var stunner = player.GetModPlayer<StunnerPlayer>();
+                        return stunner.MaxCharge <= 0 ? 0f : stunner.Charge / (float)stunner.MaxCharge;
+                    case "Archer":
+                        return player.GetModPlayer<ArcherPlayer>().Focus / 100f;
+                    case "Gunner":
+                        return player.GetModPlayer<GunnerPlayer>().MomentumPercent / 100f;
+                    case "Energy Gunner":
+                        return player.GetModPlayer<EnergyShooterPlayer>().HeatPercent / 100f;
+                    case "Virtuoso":
+                        return player.GetModPlayer<VirtuosoPlayer>().Notes.Count / 3f;
+                    case "Elementalist":
+                        return player.GetModPlayer<ElementalistPlayer>().ElementCharge / 100f;
+                    case "Cursed Mage":
+                        return player.GetModPlayer<CursedMagePlayer>().CursedEnergy / 100f;
+                    case "Infinity Mage":
+                        return player.GetModPlayer<InfinityMagePlayer>().Overflow / 100f;
+                    case "Arcane Bard":
+                        return player.GetModPlayer<ArcaneBardPlayer>().Crescendo / 100f;
+                    case "Necromancer":
+                        return player.GetModPlayer<NecromancerPlayer>().ReservedLifeFraction;
+                    case "Beast Tamer":
+                        return player.GetModPlayer<BeastTamerPlayer>().Ferocity / 100f;
+                    case "Advanced Summoner":
+                        return player.GetModPlayer<AdvancedSummonerPlayer>().Command / 100f;
+                    case "Tech Summoner":
+                        return player.GetModPlayer<TechSummonerPlayer>().PowerCore / 100f;
+                    default:
+                        return -1f;
+                }
+            }
+
+            // The subclass's live resource, in words. Un-promoted base classes have no resource
+            // at all (removed on purpose); each promotion shows its own mechanic's value.
+            private static string SubclassResourceText(Player player, string subclass)
+            {
+                switch (subclass)
+                {
+                    case "Warrior":
+                    case "Mage":
+                    case "Ranger":
+                    case "Summoner":
+                        return "No resource yet - promote to gain one";
+
+                    case "Swordsman":
+                        return $"Crimson Trail {player.GetModPlayer<CrimsonTrailPlayer>().CrimsonTrail}/100";
+                    case "Fighter":
+                        var fighter = player.GetModPlayer<FighterPlayer>();
+                        return $"Combo {fighter.Combo}/{fighter.EffectiveMaxCombo}";
+                    case "Guardian":
+                        bool auraUp = player.ownedProjectileCounts[
+                            ModContent.ProjectileType
+                                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
+                        return auraUp ? "Shield Aura: ON" : "Shield Aura: raise a shield";
+                    case "Yoyo Master":
+                        return $"Precision {player.GetModPlayer<YoyoMasterPlayer>().precisionStacks}/5";
+                    case "Berserker":
+                        var berserker = player.GetModPlayer<BerserkerPlayer>();
+                        return berserker.Overrage
+                            ? $"Rage {berserker.Rage} (OVERRAGE)"
+                            : $"Rage {berserker.Rage}";
+                    case "Stunner":
+                        var stunner = player.GetModPlayer<StunnerPlayer>();
+                        return $"Charge {stunner.Charge}/{stunner.MaxCharge}";
+
+                    case "Archer":
+                        var ar = player.GetModPlayer<ArcherPlayer>();
+                        return ar.PerfectReady
+                            ? "Focus 100/100 (PERFECT READY)"
+                            : $"Focus {(int)ar.Focus}/100";
+                    case "Gunner":
+                        var gn = player.GetModPlayer<GunnerPlayer>();
+                        return gn.DeadEye
+                            ? "Momentum: DEAD EYE"
+                            : $"Momentum {(int)gn.MomentumPercent}%";
+                    case "Energy Gunner":
+                        var eg = player.GetModPlayer<EnergyShooterPlayer>();
+                        return eg.Overheated
+                            ? "Heat: OVERHEATED"
+                            : $"Heat {(int)eg.HeatPercent}% ({(eg.Zone == 2 ? "critical" : eg.Zone == 1 ? "hot" : "stable")})";
+                    case "Virtuoso":
+                        return $"Notes {player.GetModPlayer<VirtuosoPlayer>().Notes.Count}/3";
+
+                    case "Elementalist":
+                        var elementalist = player.GetModPlayer<ElementalistPlayer>();
+                        return $"{elementalist.GetCurrentElement()} charge {elementalist.ElementCharge}/100";
+                    case "Cursed Mage":
+                        return $"Cursed Energy {player.GetModPlayer<CursedMagePlayer>().CursedEnergy}/100";
+                    case "Infinity Mage":
+                        return $"Overflow {(int)player.GetModPlayer<InfinityMagePlayer>().Overflow}/100";
+                    case "Arcane Bard":
+                        return $"Crescendo {(int)player.GetModPlayer<ArcaneBardPlayer>().Crescendo}/100";
+
+                    case "Necromancer":
+                        var necro = player.GetModPlayer<NecromancerPlayer>();
+                        return $"Reserved life {(int)(necro.ReservedLifeFraction * 100)}% ({necro.ActiveNecroSummons} undead)";
+                    case "Beast Tamer":
+                        return $"Ferocity {(int)player.GetModPlayer<BeastTamerPlayer>().Ferocity}/100";
+                    case "Advanced Summoner":
+                        return $"Command {(int)player.GetModPlayer<AdvancedSummonerPlayer>().Command}/100";
+                    case "Tech Summoner":
+                        return $"Power Core {(int)player.GetModPlayer<TechSummonerPlayer>().PowerCore}/100";
+
+                    default:
+                        return "-";
+                }
+            }
         }
     }
 }

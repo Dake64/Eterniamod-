@@ -22,6 +22,30 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Una hoja de personaje es un numero CON sus fuentes; sin ellas es relleno
+
+- Estado: Aceptada (dueno: "esta como mas de relleno... se supone que ahi te dice tus stats como
+  si fuera un personaje de MMORPG").
+- Contexto: la pagina del Alma mostraba siete tarjetas de dos numeros (HP | DEF, +67 % melee |
+  +10 % all...). Correctos, pero sin decir de donde salian ni que hacer con ellos: el jugador no
+  podia ver que su Power valia +16 %, su Combo +8 % y el resto era equipo.
+- Decision: la pagina es una hoja en dos columnas -- quien eres (Alma, subclase, tier, nivel,
+  mecanica como medidor, habilidad, afinidades apuntando a la promocion, puntos) y que eres
+  (totales reales de ofensa, defensa y movilidad) -- y cada numero se puede abrir: al pasar el
+  raton lista sus fuentes conocidas del mod y un "el resto" honesto calculado como total menos
+  lo conocido. Las fuentes son espejos de las tres clases que aplican bonos, y el test pinea
+  los dos lados de cada espejo.
+- Regla general: un stat que se ensena al jugador se ensena con su procedencia, o el jugador no
+  puede tomar decisiones con el; y cuando la interfaz ESPEJA una formula (porque la formula vive
+  donde se aplica), el test fija ambos extremos para que no deriven. (Cuando se pueda, mejor una
+  sola definicion, como StatCatalog.)
+- Consecuencias: la hoja lee, no aplica; anadir un bono nuevo de subclase o de hito obliga a
+  anadirlo a la tabla de la hoja o "el resto" lo absorbe en silencio -- por eso los espejos de las
+  subclases con guia estan pineados y los demas no (cambiaran).
+- Archivos relacionados: Content\UI\SoulUI.cs, tests\CharacterSheetSourceSmokeTest.ps1,
+  Content\Players\EterniaStatsPlayer.cs, Content\Players\SubclassEffectsPlayer.cs,
+  Content\Players\MilestonePlayer.cs.
+
 ## 2026-09-17 - Un numero que el jugador lee vive en un solo sitio, y el panel dice para quien sirve
 
 - Estado: Aceptada (dueno: "haz lo que sea mas conveniente" a la propuesta de mejora del panel

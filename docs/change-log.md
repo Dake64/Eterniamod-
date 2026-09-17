@@ -17,6 +17,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - La pagina del Alma es una hoja de personaje: quien eres, que eres, y de donde sale cada numero
+
+- Dueno, con captura: "ahora mejoremos esta parte que siento que si esta bien pero le falta algo
+  para que sea mas notable porque asi como esta esta como mas de relleno, y se supone que ahi te
+  dice tus stats como si fuera un personaje de MMORPG".
+- Content\UI\SoulUI.cs reescrito (760 x HubPageHeight, dos columnas; sigue centrado, sin arrastre,
+  con ShouldDrawPlayerUI, CloseSoulPanel y DrawWrappedText para el Alma vacia):
+  * IZQUIERDA, quien eres: placa de identidad (clase en grande, subclase o "Not promoted yet",
+    pildoras de nivel y de tier AWAKENED/DEEPENED/PERFECTED, barra de EXP, "Next: Plantera
+    deepens your mechanic" / "the Moon Lord perfects" / "final form"); placa MECHANIC (el
+    recurso como barra cuando tiene escala -- SubclassResourceFraction: Combo x/tope, Trail
+    x/100, Focus, Heat, Notes/3, cargas, vida reservada... -- o en texto, la especialidad, "Skill:
+    READY / ready in x.x s" y un detalle: para el Peleador la Puerta abierta con su tiempo y su
+    +dano, o "At max Combo: sacrifice it" / "Reach max Combo (N)"); placa AFFINITY con las ramas
+    del Alma como barras sobre 100, la dominante en blanco y apuntando a la promocion que compra
+    (PredictedSubclass, "Combo -> Fighter"); y dos lineas de puntos (V/P/Pr/A/F gastados y sin
+    gastar; nodos, hitos y pasivas sin gastar).
+  * DERECHA, que eres: OFFENSE (dano de tu clase, dano total, critico, velocidad de ataque o de
+    casteo, penetracion; huecos de esbirro y velocidad de latigo para Invocador; coste de mana
+    para Mago), DEFENSE (vida, defensa, reduccion, regeneracion; mana y regen para Mago e
+    Invocador), MOBILITY (movimiento, carrera). Cada fila es el TOTAL que usa el juego
+    (GetTotalDamage / GetTotalCritChance / GetTotalAttackSpeed / GetTotalArmorPenetration,
+    endurance, statLifeMax2, statDefense, moveSpeed, maxRunSpeed sobre 3), con una barra hacia
+    el 100 % en los porcentajes y el valor alineado a la derecha; al pasar el raton, el tooltip
+    dice DE DONDE SALE: puntos de stat (StatCatalog), maestria de afinidad, subclase, hitos,
+    Combo sostenido y Puertas abiertas para el Peleador, Flow State / Perfect Rhythm, y "The rest
+    (gear, buffs & other passives)" con el remanente exacto (clase Parts: total menos lo conocido).
+  * Las fuentes ESPEJAN EterniaStatsPlayer.ApplyAffinityMastery, SubclassEffectsPlayer y
+    MilestonePlayer (tablas por subclase dentro de Sheet). No tocan el balance: leen.
+- Test nuevo tests\CharacterSheetSourceSmokeTest.ps1: forma (760, dos columnas, grupos, MECHANIC,
+  AFFINITY, la ayuda), totales reales y no modificadores parciales, Parts con "The rest", las
+  fuentes de StatCatalog, las del Peleador (Combo, Puertas, Flow State, Perfect Rhythm), y los
+  espejos por los DOS lados (maestria de afinidad x6, bonos de Espadachin y Peleador, hitos de
+  ambos), mas la columna izquierda (tier, siguientes, prediccion, fraccion del recurso, cooldown,
+  orden de afinidades, lineas de puntos, la Puerta abierta). 9 pines rotos y cazados (incluidos
+  los espejos rotos por el lado del jugador y por el de la hoja).
+- Guia de progresion y descripciones (Workshop comprimido bajo el tope).
+
 ## 2026-09-17 - El panel de stats: gasto en bloque, relevancia por clase, una sola fuente de numeros
 
 - Dueno, con una captura de 66 puntos en Precision: "crees que esto se puede mejorar o

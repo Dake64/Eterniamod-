@@ -25,7 +25,11 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Killing enemies grants **EXP** while a class Soul is active. Each level gives **stat points** and
   **passive points**.
-- Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**.
+- Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**. The Soul page is your character
+  sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
+  affinities and where they point, your points) and what you are (offense, defense and mobility
+  totals). Hover any row to see where the number comes from: stat points, affinity mastery, the
+  subclass, milestones, the Combo and the gates for a Fighter, and the rest (gear and buffs).
 - **Stat points** (3 per level) are permanent -- the Soul Reforge refunds passives, not stats. In
   the Stats panel: click **+1**, right-click **+10**, Shift-click **all**. The panel dims the
   stats that do nothing for your class (Focus for a Warrior, Precision for a Summoner: minions
