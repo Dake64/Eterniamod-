@@ -85,7 +85,7 @@ $strip = [regex]::Match(
     'public static Rectangle TabStrip\(\)[\s\S]+?\n\s{8}\}',
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
-if ($strip -notmatch "GetCenteredPanel\(1120, 628") {
+if ($strip -notmatch "GetCenteredPanel\(1120, EterniaUI\.HubPageHeight") {
     throw "The tab strip should anchor to the tallest page so it stays put across tabs."
 }
 

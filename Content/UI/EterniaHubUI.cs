@@ -61,12 +61,12 @@ namespace Eternia.Content.UI
             }
         }
 
-        // Anchored to the TALLEST page, so the strip does not jump as you change tabs -- a
-        // navigation bar that moves is worse than no navigation bar.
+        // Anchored to the TALLEST page (EterniaUI.HubPageHeight), so the strip does not jump as
+        // you change tabs -- a navigation bar that moves is worse than no navigation bar.
         public static Rectangle TabStrip()
         {
             Rectangle tallest =
-                EterniaUI.GetCenteredPanel(1120, 628, 32);
+                EterniaUI.GetCenteredPanel(1120, EterniaUI.HubPageHeight, 32);
 
             int width =
                 System.Math.Min(680, Main.screenWidth - 40);

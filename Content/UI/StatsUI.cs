@@ -97,10 +97,13 @@ namespace Eternia.Content.UI
                 Main.spriteBatch;
 
             // Roomier since 2026-09-17 (owner: "se ve muy amontonado... toda la letra un poquito
-            // mas grande"): 560 x 660 where the screen allows, five cards of ~75 px, text a
-            // size up everywhere. On a small screen the cards shrink and go compact as before.
+            // mas grande"): 560 wide, five cards of ~69 px, text a size up everywhere. The
+            // height is the hub page height (628, the tallest page): the hub anchors its tab
+            // strip just above that, and a taller page would slide up under the tabs -- it did,
+            // at 660 ("ahora tapa con lo de arriba"). On a small screen the cards shrink and go
+            // compact as before.
             Rectangle panel =
-                EterniaUI.GetCenteredPanel(560, 660, 32);
+                EterniaUI.GetCenteredPanel(560, EterniaUI.HubPageHeight, 32);
 
             if (panel.Contains(Main.MouseScreen.ToPoint()))
             {
@@ -126,7 +129,7 @@ namespace Eternia.Content.UI
 
             // The point bar: the pills, the EXP bar, and the advice line for your class.
             Rectangle pointBar =
-                new Rectangle(panel.X + 18, panel.Y + 80, panel.Width - 36, 86);
+                new Rectangle(panel.X + 18, panel.Y + 80, panel.Width - 36, 84);
 
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
@@ -177,10 +180,10 @@ namespace Eternia.Content.UI
                 0.56f);
 
             // The foot of the panel: how to spend, and that spending is for keeps.
-            const int HintHeight = 44;
+            const int HintHeight = 40;
 
             int rowsTop =
-                panel.Y + 180;
+                panel.Y + 176;
 
             int rowGap =
                 panel.Height < 460 ? 6 : 12;

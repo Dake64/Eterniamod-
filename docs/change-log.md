@@ -48,6 +48,13 @@ Formato sugerido por entrada:
   0,52. La stat ociosa lleva una etiqueta "NO EFFECT FOR YOU" junto al nombre y el motivo en su
   propia linea ("Does nothing for you: ..."), en vez de colgarlo al final de la linea por punto,
   que se cortaba. Pines de layout en StatsPanelClarity (tres rotos y cazados).
+- Tercera pasada (dueno, captura: "ahora tapa con lo de arriba"): a 660 px el panel subia por
+  debajo de la tira de pestanas del hub (SOUL / STATS / PASSIVES / CODEX), que se ancla justo
+  encima de la pagina mas alta (1120x628). El alto del panel es ahora EterniaHubUI.PageHeight
+  (628, constante nueva en EterniaUI -- no en el hub: las paginas no deben conocer al hub -- que
+  la tira de pestanas tambien usa): barra superior 84, filas desde +176, pie 40,
+  tarjetas de ~69 px (antes de todo esto eran 59). Pin: ninguna pagina del hub (Passives,
+  Codex, Stats) mide mas de PageHeight; roto subiendo PassiveUI a 700 y cazado.
 - Tests: StatsPanelClarity reescrito -- constantes en el catalogo, StatDefinition completo,
   PostUpdateEquips solo via catalogo y sin aritmetica propia, alias de PowerDamagePerPoint,
   StatsUI sin copias de tasas ni CurrentEffect, TrySpendStatPoints, los tres modos de gasto y

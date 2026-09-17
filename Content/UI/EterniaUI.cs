@@ -50,6 +50,12 @@ namespace Eternia.Content.UI
         public static readonly Color Brand =
             new Color(150, 110, 230);
 
+        // The height every hub page shares (Passives, Codex, and since 2026-09-17 Stats). The
+        // hub anchors its tab strip just above a page this tall, so a page taller than this
+        // slides up under the tabs (the Stats page did, at 660: "ahora tapa con lo de arriba").
+        // It lives here, not in the hub: the pages must not know the hub exists.
+        public const int HubPageHeight = 628;
+
         public static Rectangle GetCenteredPanel(
             int preferredWidth,
             int preferredHeight,

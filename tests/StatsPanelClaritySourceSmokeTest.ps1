@@ -76,8 +76,17 @@ if ($catalog -notmatch 'IdleFor = soul => soul == SoulId\.Summoner \? "minions n
 if ($catalog -notmatch 'SoulId\.Warrior => "a Warrior spends no mana",' -or $catalog -notmatch 'SoulId\.Ranger => "a Ranger spends no mana",') { throw "Focus is idle for a Warrior and a Ranger." }
 if ($stats -notmatch 'string idle = stat\.IdleFor\(soul\);' -or $stats -notmatch 'Does nothing for you: \{idle\}' -or $stats -notmatch '"NO EFFECT FOR YOU"') { throw "An idle stat is dimmed, wears a NO EFFECT FOR YOU tag by its name and says why, on the card." }
 # 2026-09-17, second pass (owner: "se ve muy amontonado... toda la letra un poquito mas grande"):
-# the panel is 560 x 660, the cards may grow to 84 px, and every text is a size up.
-if ($stats -notmatch 'EterniaUI\.GetCenteredPanel\(560, 660, 32\)' -or $stats -notmatch 'System\.Math\.Clamp\(fittedRowHeight, 28, 84\)' -or $stats -notmatch 'compact \? 0\.58f : 0\.78f' -or $stats -notmatch 'compact \? 0\.5f : 0\.64f' -or $stats -notmatch 'const int HintHeight = 44;') { throw "The panel is the roomy 560 x 660 layout with the larger text (title 0.78, effect 0.64, cards up to 84 px, a 44 px foot)." }
+# the panel is 560 wide, the cards may grow to 84 px, and every text is a size up. Its HEIGHT is
+# the hub's page height: at 660 it slid up under the hub's tab strip ("ahora tapa con lo de
+# arriba"), which is anchored just above the tallest page.
+if ($stats -notmatch 'EterniaUI\.GetCenteredPanel\(560, EterniaUI\.HubPageHeight, 32\)' -or $stats -notmatch 'System\.Math\.Clamp\(fittedRowHeight, 28, 84\)' -or $stats -notmatch 'compact \? 0\.58f : 0\.78f' -or $stats -notmatch 'compact \? 0\.5f : 0\.64f' -or $stats -notmatch 'const int HintHeight = 40;') { throw "The panel is the roomy 560 x PageHeight layout with the larger text (title 0.78, effect 0.64, cards up to 84 px, a 40 px foot)." }
+$hub = Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaHubUI.cs")
+$ui = Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaUI.cs")
+if ($ui -notmatch 'public const int HubPageHeight = 628;' -or $hub -notmatch 'EterniaUI\.GetCenteredPanel\(1120, EterniaUI\.HubPageHeight, 32\)') { throw "EterniaUI.HubPageHeight (628) is the height every hub page shares (it lives in EterniaUI: pages must not know the hub), and the tab strip is anchored above it." }
+foreach ($page in @('PassiveUI.cs', 'BossLogUI.cs')) {
+    $src = Get-Content -Raw (Join-Path (Join-Path $repoRoot "Content\UI") $page)
+    foreach ($m in [regex]::Matches($src, 'GetCenteredPanel\(\d+, (\d+)')) { if ([int]$m.Groups[1].Value -gt 628) { throw "$page is taller than the hub's page height (628): it would slide up under the tab strip." } }
+}
 if ($catalog -notmatch 'public static string Advice\(SoulId soul, string subclass\)' -or $catalog -notmatch 'case "Fighter":' -or $catalog -notmatch 'case "Swordsman":' -or $catalog -notmatch 'SoulId\.Summoner => "Summoner: ') {
     throw "StatCatalog.Advice names the order to raise for the subclasses with a guide and for every class."
 }
