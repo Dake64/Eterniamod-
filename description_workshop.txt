@@ -43,20 +43,18 @@ links there ("Visit the Mod's Homepage"):
   (the Swordsman and Fighter guides are docs/swordsman-guide.md and docs/fighter-guide.md there).
 
 STATE OF THE MOD (0.2) -- what works, honestly
-- READY: ONE subclass -- the SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass). It is
-  finished and playtested from a fresh character to the Moon Lord: weapons, armour ladder,
-  accessories, passive tree, Hemorrhage and Annihilation. If you want the finished experience
-  today, bind a Warrior Soul and feed the Bleed branch of the passive tree.
-- IN PROGRESS: every other subclass -- Fighter, Guardian, Berserker, Stunner, Yoyo Master,
-  Elementalist, Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso,
-  Beast Tamer, Advanced Summoner, Tech Summoner.
-  They load, they have their mechanics and arsenals, and you can play them, but they are
-  unfinished, not balance-tested, and they will change. The Eternal will tell you when your
-  soul is leaning toward one of them. Feedback on them is welcome; do not expect them to
-  hold up yet.
+- READY: TWO subclasses. The SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass): finished
+  and playtested from a fresh character to the Moon Lord -- weapons, armour ladder, accessories,
+  passive tree, Hemorrhage and Annihilation. The FIGHTER (Warrior -> Combo, the gates subclass):
+  thirteen fists with their own punch and signature, the Combo and the five gates it opens, a
+  four-set armour ladder, the accessory family and the tree, played and shaped live. For the
+  finished experience today, bind a Warrior Soul and feed the Bleed or the Combo branch.
+- IN PROGRESS: every other subclass -- Guardian, Berserker, Stunner, Yoyo Master, Elementalist,
+  Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
+  Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
+  not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
-  share, a boss damage meter everyone sees, kill credit for the Codex) but it has not been
-  through a full two-client test yet. Play online at your own risk and tell us what breaks.
+  share, a boss damage meter, Codex kill credit) but not yet through a full two-client test.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
   and his shop, the Boss Codex and both Prototype bosses are playtested and work.
 - Every sprite is the mod's own. Saves are versioned and migrate across updates.
@@ -65,9 +63,8 @@ CHANGELOG
 0.2 (2026-09-16)
 - New characters are told what to do: an on-screen First Steps checklist and a chat line
   naming your real key bindings (or which are unbound and where to bind them).
-- Fighter: every fist has a unique signature (a jab, a pierce, Midas, spores, heat, a feast,
-  footwork, icicles, light, a shadow punch, plague, gravity, fury) and throws its own punch --
-  thirteen hands. Fist debuffs land on normally immune enemies.
+- Fighter: every fist has a unique signature and throws its own punch -- thirteen hands. Fist
+  debuffs land on normally immune enemies.
 - HUD: the EXP bar and the class panel shrink and move clear of the open inventory.
 - The Eternal warns you when your soul leans toward a subclass still in progress.
 - Fighter: the Combo passive branch works for any Warrior BEFORE the promotion, like the
@@ -91,6 +88,7 @@ CHANGELOG
   huge fist thrown at your cursor for 30 + 10 x Combo -- flies with every sacrifice. Opening
   a gate is a ceremony that grows with the gate (rings, a wash of colour, a camera punch, the
   gate's name over you; a pillar from the third, a roar from the fourth, a flare at the fifth).
+- The FIGHTER is the second finished subclass (the Eternal no longer warns about it).
 - Every sprite relit: a real top-left light across each form (highlight, lit, mid, shade,
   deep; warm highlights, cool shadows, contact shadows under parts) instead of a flat colour
   with a bright edge. And the punch flies knuckles first with a thrust and afterimages.

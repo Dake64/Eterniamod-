@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - El Peleador es la segunda subclase terminada
+
+- Dueno, tras un dia jugandolo y afinandolo en vivo: "yo creo que asi esta bien ya, el peleador
+  ya es clase jugable".
+- ReleaseState.FinishedSubclasses = { Swordsman, Fighter }; InProgressNote ya no lleva el nombre
+  escrito a mano: FinishedList() lo construye del conjunto ("only the Swordsman and the Fighter
+  are finished today"), asi la nota del Eternal nunca se queda vieja. Descripciones: READY con
+  las dos (TWO subclasses), IN PROGRESS sin el Peleador, y una vineta en el CHANGELOG; README
+  ("Terminadas: ... y la del Peleador"); la guia del Peleador cambia su nota de estado ("Nada de
+  esto esta jugado" -> "subclase terminada, la segunda del mod").
+- Test ReleaseState generalizado: la palabra de cuenta (ONE/TWO/THREE...) sale del tamano del
+  conjunto y se exige en las dos descripciones; la nota se comprueba por FinishedList. Roto
+  quitando "Fighter" del conjunto (las descripciones lo daban por listo) y cazado.
+- Lo que sigue abierto del Peleador, para el playtest largo: el balance jefe a jefe, el
+  rendimiento decreciente de las stats (decision pendiente) y la sincronizacion de las Puertas
+  en multijugador.
+
 ## 2026-09-17 - La Puerta de la Sangre cura la mitad: 1,5 % por punetazo
 
 - Dueno: "puedes hacer que la tercera puerta el porcentaje de curarse sea menor".

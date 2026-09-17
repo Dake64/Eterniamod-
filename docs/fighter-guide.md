@@ -1,8 +1,9 @@
 # Guía del Peleador (Fighter) — Guerrero de Combo
 
-> Estado al 13-09-2026, tras el "pase del Peleador": escalera de armadura, familia de accesorios
-> fundida, 19 nodos reales en la rama de Combo y un Remate que avisa cuando falla. Nada de esto
-> está jugado todavía: los números son criterio, no playtest.
+> Estado al 17-09-2026: **subclase terminada**, la segunda del mod tras el Espadachín. El dueño la
+> jugó y la afinó en vivo durante el día (las Puertas, el drenaje, los sets, el panel de stats):
+> "yo creo que así está bien ya, el peleador ya es clase jugable". Los números son los de esa
+> sesión; el balance fino contra cada jefe sigue abierto a lo que se vea jugando.
 
 ## 1. Qué eres
 

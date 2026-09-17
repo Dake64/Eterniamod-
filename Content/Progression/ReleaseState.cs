@@ -8,12 +8,37 @@ namespace Eternia.Content.Progression
     // Eternal can warn a player whose soul leans toward a path that is still being built,
     // BEFORE the Wall of Flesh seals it. Grows as subclasses are finished; the descriptions'
     // STATE OF THE MOD must say the same (tests/ReleaseStateSourceSmokeTest.ps1).
+    //
+    // 2026-09-17: the Fighter joins, after a day of the owner playing it and shaping it live
+    // ("yo creo que asi esta bien ya, el peleador ya es clase jugable").
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
         {
-            "Swordsman"
+            "Swordsman",
+            "Fighter"
         };
+
+        // "the Swordsman and the Fighter", built from the set so the note never goes stale.
+        public static string FinishedList()
+        {
+            var names = new List<string>();
+
+            foreach (string name in FinishedSubclasses)
+            {
+                names.Add("the " + name);
+            }
+
+            if (names.Count <= 1)
+            {
+                return names.Count == 0 ? "nothing" : names[0];
+            }
+
+            string last = names[names.Count - 1];
+            names.RemoveAt(names.Count - 1);
+
+            return string.Join(", ", names) + " and " + last;
+        }
 
         public static bool IsFinished(string subclass)
         {
@@ -28,8 +53,8 @@ namespace Eternia.Content.Progression
                 return string.Empty;
             }
 
-            return $"Know this: {subclass} is still being built in this version -- only the " +
-                "Swordsman is finished today. It plays, but it will change.";
+            return $"Know this: {subclass} is still being built in this version -- only " +
+                $"{FinishedList()} are finished today. It plays, but it will change.";
         }
     }
 }

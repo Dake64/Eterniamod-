@@ -9,7 +9,9 @@ mecánica, su arsenal y su forma de ganar poder.
 
 ## Estado (0.2)
 
-- ✅ **Terminada y probada:** la del **Espadachín** (Guerrero → Rastro Carmesí, el de sangrado).
+- ✅ **Terminadas:** la del **Espadachín** (Guerrero → Rastro Carmesí, el de sangrado), probada de
+  principio a fin, y la del **Peleador** (Guerrero → Combo, el de las Puertas), jugada y afinada en
+  vivo el 17-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
@@ -20,7 +22,7 @@ mecánica, su arsenal y su forma de ganar poder.
 |---|---|
 | [Primeros pasos y progresión](docs/progression-guide.md) *(inglés)* | El Eternal, el Alma, EXP, stats, pasivas, la promoción, los jefes del mod |
 | [Espadachín](docs/swordsman-guide.md) | La subclase terminada: sangrado, Rastro Carmesí, Ejecución, espadas, armaduras, accesorios, árbol y jefe a jefe |
-| [Peleador](docs/fighter-guide.md) | La subclase en prueba: Combo, Remate, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 ## Lo primero que debes hacer en un mundo nuevo
 

@@ -32,9 +32,11 @@ if ($finished.Count -eq 0) { throw "ReleaseState must name at least one finished
 foreach ($name in $finished) {
     if ($roster -notcontains $name) { throw "ReleaseState says '$name' is finished, but it is not a promotion in ClassPromotionRules." }
 }
-if ($state -notmatch 'public static string InProgressNote\(string subclass\)' -or $state -notmatch 'only the\s*"\s*\+\s*"Swordsman is finished today') {
-    throw "ReleaseState.InProgressNote must say which subclass is finished today."
+if ($state -notmatch 'public static string InProgressNote\(string subclass\)' -or $state -notmatch 'only " \+\s*\$"\{FinishedList\(\)\} are finished today' -or $state -notmatch 'public static string FinishedList\(\)') {
+    throw "ReleaseState.InProgressNote must name the finished subclasses from the set itself (FinishedList), so the note never goes stale."
 }
+# The count word both descriptions use, from the set: ONE, TWO, THREE...
+$countWord = @('NONE', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX')[[Math]::Min(6, $finished.Count)]
 
 # --- 2. The descriptions say the same: READY names the finished, IN PROGRESS the rest ---------
 
@@ -49,13 +51,13 @@ foreach ($name in $roster) {
     if (-not $isFinished -and -not $inProgress) { throw "description_workshop.txt: '$name' is a promotion that is not finished, so the IN PROGRESS line must name it." }
     if (-not $isFinished -and $inReady) { throw "description_workshop.txt: '$name' is named READY but ReleaseState does not list it as finished." }
 }
-if ($readyLine -notmatch 'ONE subclass') { throw "The Workshop page should say plainly that ONE subclass is ready." }
+if ($readyLine -notmatch ($countWord + ' subclass')) { throw "The Workshop page should say plainly that $countWord subclass(es) are ready (ReleaseState lists $($finished.Count))." }
 if ($workshop -notmatch 'Seventeen subclasses' -or $roster.Count -ne 17) { throw "The Workshop page counts $($roster.Count) subclasses as seventeen; keep the number true to ClassPromotionRules." }
 
 foreach ($name in $finished) {
     if ($ingame -notmatch [regex]::Escape($name)) { throw "description.txt (in-game) must name the finished subclass '$name'." }
 }
-if ($ingame -notmatch 'ONE subclass is ready' -or $ingame -notmatch 'Every other subclass is in progress') { throw "description.txt must say one subclass is ready and every other is in progress." }
+if ($ingame -notmatch ($countWord + ' subclass(es)? (is|are) ready') -or $ingame -notmatch 'Every other subclass is in progress') { throw "description.txt must say $countWord subclass(es) are ready and every other is in progress." }
 if ($ingame -notmatch 'seventeen subclasses') { throw "description.txt should count the subclasses as seventeen." }
 
 # --- 3. The Eternal warns before the Wall seals an unfinished path -----------------------------
