@@ -123,7 +123,7 @@ namespace Eternia.Content.UI
             int y = column.Y;
 
             // --- The Soul and the subclass -----------------------------------------------------
-            Rectangle identity = new Rectangle(column.X, y, column.Width, 130);
+            Rectangle identity = new Rectangle(column.X, y, column.Width, 138);
 
             EterniaUI.DrawInsetPlate(spriteBatch, identity, accent, EterniaUI.PanelSurface * 0.8f, false);
 
@@ -158,7 +158,7 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawProgressBar(
                 spriteBatch,
-                new Rectangle(identity.X + 12, identity.Y + 90, identity.Width - 24, 14),
+                new Rectangle(identity.X + 12, identity.Y + 90, identity.Width - 24, 22),
                 sheet.ExpFraction,
                 Color.DeepSkyBlue,
                 $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
@@ -166,7 +166,7 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 sheet.NextDeepening,
-                new Vector2(identity.X + 12, identity.Y + 108),
+                new Vector2(identity.X + 12, identity.Y + 116),
                 identity.Width - 24,
                 Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
                 0.56f);

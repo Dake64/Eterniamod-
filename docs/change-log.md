@@ -58,6 +58,9 @@ Formato sugerido por entrada:
   22), etiquetas 0,56 -> 0,64, valores 0,6 -> 0,68, clase 0,92 -> 1,0, subclase 0,72 -> 0,8,
   pildoras 0,56/0,5, textos de la mecanica y afinidades +0,06, cabeceras de seccion 0,56;
   las placas de identidad y mecanica crecen 4 px. Pineado en CharacterSheet.
+- Tercera pasada (dueno: "ya se ve mejor, solo falta acomodar lo del EXP porque se ve encimado
+  de la barra"): la barra de EXP de la placa de identidad tenia 14 px y su etiqueta (0,56, ~12
+  px) caia sobre las muescas; ahora 22 px, la placa 138, la linea de "Next:" a +116. Pineado.
 
 ## 2026-09-17 - El panel de stats: gasto en bloque, relevancia por clase, una sola fuente de numeros
 
