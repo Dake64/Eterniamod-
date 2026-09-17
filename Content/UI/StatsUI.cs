@@ -96,8 +96,11 @@ namespace Eternia.Content.UI
             SpriteBatch spriteBatch =
                 Main.spriteBatch;
 
+            // Roomier since 2026-09-17 (owner: "se ve muy amontonado... toda la letra un poquito
+            // mas grande"): 560 x 660 where the screen allows, five cards of ~75 px, text a
+            // size up everywhere. On a small screen the cards shrink and go compact as before.
             Rectangle panel =
-                EterniaUI.GetCenteredPanel(486, 548, 32);
+                EterniaUI.GetCenteredPanel(560, 660, 32);
 
             if (panel.Contains(Main.MouseScreen.ToPoint()))
             {
@@ -123,7 +126,7 @@ namespace Eternia.Content.UI
 
             // The point bar: the pills, the EXP bar, and the advice line for your class.
             Rectangle pointBar =
-                new Rectangle(panel.X + 18, panel.Y + 78, panel.Width - 36, 74);
+                new Rectangle(panel.X + 18, panel.Y + 80, panel.Width - 36, 86);
 
             Texture2D pixel =
                 TextureAssets.MagicPixel.Value;
@@ -147,9 +150,9 @@ namespace Eternia.Content.UI
             Rectangle expBar =
                 new Rectangle(
                     pointBar.X + 10,
-                    pointBar.Y + 34,
+                    pointBar.Y + 38,
                     pointBar.Width - 20,
-                    14);
+                    16);
 
             float expPercent =
                 level.expToNextLevel <= 0
@@ -168,19 +171,19 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 StatCatalog.Advice(soul, subclass),
-                new Vector2(pointBar.X + 10, pointBar.Y + 54),
+                new Vector2(pointBar.X + 10, pointBar.Y + 62),
                 pointBar.Width - 20,
-                Color.Lerp(EterniaUI.MutedText, Color.White, 0.35f),
-                0.5f);
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.4f),
+                0.56f);
 
             // The foot of the panel: how to spend, and that spending is for keeps.
-            const int HintHeight = 30;
+            const int HintHeight = 44;
 
             int rowsTop =
-                panel.Y + 164;
+                panel.Y + 180;
 
             int rowGap =
-                panel.Height < 460 ? 6 : 10;
+                panel.Height < 460 ? 6 : 12;
 
             int rowWidth = panel.Width - 36;
             int x = panel.X + 18;
@@ -204,7 +207,7 @@ namespace Eternia.Content.UI
                 rows.Length;
 
             int rowHeight =
-                System.Math.Clamp(fittedRowHeight, 28, 66);
+                System.Math.Clamp(fittedRowHeight, 28, 84);
 
             int totalInvested =
                 StatCatalog.TotalInvested(stats);
@@ -240,7 +243,7 @@ namespace Eternia.Content.UI
 
             DrawFootHints(
                 spriteBatch,
-                new Rectangle(x, System.Math.Max(lastBottom + 6, panel.Bottom - 12 - HintHeight), rowWidth, HintHeight));
+                new Rectangle(x, System.Math.Max(lastBottom + 8, panel.Bottom - 14 - HintHeight), rowWidth, HintHeight));
 
             EterniaUI.DrawQueuedTooltip(spriteBatch);
 
@@ -254,16 +257,16 @@ namespace Eternia.Content.UI
                 $"Click +1  ·  Right-click +{RightClickPoints}  ·  Shift-click: all",
                 new Vector2(rect.X + 2, rect.Y),
                 rect.Width - 4,
-                Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
-                0.5f);
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.4f),
+                0.58f);
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 "Stat points are permanent: the Soul Reforge refunds passives, not stats.",
-                new Vector2(rect.X + 2, rect.Y + 15),
+                new Vector2(rect.X + 2, rect.Y + 20),
                 rect.Width - 4,
-                EterniaUI.MutedText * 0.9f,
-                0.46f);
+                EterniaUI.MutedText,
+                0.52f);
         }
 
         private static void DrawSummaryPills(
@@ -319,9 +322,9 @@ namespace Eternia.Content.UI
                 Rectangle pill =
                     new Rectangle(
                         x,
-                        pointBar.Y + 6,
+                        pointBar.Y + 8,
                         System.Math.Max(48, pillRight - x),
-                        24);
+                        26);
 
                 if (unspent[i])
                 {
@@ -339,7 +342,7 @@ namespace Eternia.Content.UI
                     pill,
                     labels[i],
                     colors[i],
-                    0.54f);
+                    0.6f);
 
                 x += width + gap;
             }
@@ -395,10 +398,10 @@ namespace Eternia.Content.UI
                 System.Math.Clamp(rect.Width / 3, 88, 126);
 
             int buttonSize =
-                compact ? 22 : 24;
+                compact ? 22 : 28;
 
             int actionY =
-                rect.Y + System.Math.Max(4, (rect.Height - buttonSize) / 2 - (compact ? 0 : 4));
+                rect.Y + System.Math.Max(4, (rect.Height - buttonSize) / 2 - (compact ? 0 : 5));
 
             Rectangle button =
                 new Rectangle(
@@ -415,17 +418,31 @@ namespace Eternia.Content.UI
                     buttonSize);
 
             float titleScale =
-                compact ? 0.58f : 0.68f;
+                compact ? 0.58f : 0.78f;
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 stat.Name,
                 new Vector2(
                     rect.X + 14,
-                    rect.Y + (compact ? 6 : 8)),
+                    rect.Y + (compact ? 6 : 9)),
                 rect.Width - actionWidth - 24,
                 matters ? Color.White : EterniaUI.MutedText,
                 titleScale);
+
+            // An idle stat wears a tag by its name; the reason is the line below and the tooltip.
+            if (!matters && !compact)
+            {
+                int nameWidth =
+                    (int)(FontAssets.MouseText.Value.MeasureString(stat.Name).X * titleScale);
+
+                EterniaUI.DrawPill(
+                    spriteBatch,
+                    new Rectangle(rect.X + 14 + nameWidth + 10, rect.Y + 10, 122, 18),
+                    "NO EFFECT FOR YOU",
+                    EterniaUI.MutedText,
+                    0.42f);
+            }
 
             // Primary line: what this stat is ALREADY giving you.
             string effectText =
@@ -436,25 +453,25 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 effectText,
-                new Vector2(rect.X + 14, rect.Y + (compact ? 26 : 30)),
+                new Vector2(rect.X + 14, rect.Y + (compact ? 26 : 33)),
                 rect.Width - actionWidth - 26,
                 value > 0
                     ? Color.Lerp(accent, Color.White, 0.55f)
                     : EterniaUI.MutedText,
-                compact ? 0.5f : 0.58f);
+                compact ? 0.5f : 0.64f);
 
-            // Secondary line: the rate per point -- and, for an idle stat, why it is idle.
+            // Secondary line: the rate per point -- or, for an idle stat, why it is idle.
             if (!compact)
             {
                 EterniaUI.DrawTrimmedText(
                     spriteBatch,
                     matters
                         ? $"{stat.PerPoint} per point"
-                        : $"{stat.PerPoint} per point  ·  does nothing for you: {idle}",
-                    new Vector2(rect.X + 14, rect.Y + 48),
+                        : $"Does nothing for you: {idle}. ({stat.PerPoint} per point)",
+                    new Vector2(rect.X + 14, rect.Y + 55),
                     rect.Width - actionWidth - 26,
-                    matters ? EterniaUI.MutedText * 0.85f : Color.Lerp(stat.Color, Color.White, 0.3f) * 0.9f,
-                    0.48f);
+                    matters ? EterniaUI.MutedText * 0.9f : Color.Lerp(stat.Color, Color.White, 0.3f) * 0.9f,
+                    0.52f);
             }
 
             EterniaUI.DrawPill(
@@ -462,13 +479,13 @@ namespace Eternia.Content.UI
                 valuePill,
                 value.ToString(),
                 accent,
-                compact ? 0.56f : 0.66f);
+                compact ? 0.56f : 0.72f);
 
             // The share of everything you have invested that sits in this stat.
             if (!compact && totalInvested > 0)
             {
                 Rectangle share =
-                    new Rectangle(valuePill.X, valuePill.Bottom + 4, valuePill.Width, 4);
+                    new Rectangle(valuePill.X, valuePill.Bottom + 6, valuePill.Width, 4);
 
                 spriteBatch.Draw(pixel, share, EterniaUI.PanelShadow * 0.8f);
 

@@ -39,8 +39,15 @@ Formato sugerido por entrada:
   tu clase se atenua y dice por que en la tarjeta ("does nothing for you: minions never crit");
   linea de consejo bajo la barra de EXP (StatCatalog.Advice con SubclassPlayer.CurrentSubclass);
   pildora "N points to spend"; barrita con la cuota de puntos de cada stat; tooltip con Now /
-  Per point / Next point / +10 points / relevancia / controles; textos del efecto y por punto
-  un punto mas grandes. La barra superior crece a 74 px y las tarjetas ceden 30 px al pie.
+  Per point / Next point / +10 points / relevancia / controles.
+- Segunda pasada el mismo dia (dueno, con captura: "se ve muy amontonado, me gustaria que se
+  viera mejor y toda la letra un poquito mas grande"): el panel pasa de 486x548 a 560x660 (se
+  adapta si la pantalla no da), la barra superior a 86 px, las tarjetas hasta 84 px (~74 con
+  cinco), separacion 12; titulo 0,68 -> 0,78, efecto 0,58 -> 0,64, por punto 0,48 -> 0,52,
+  consejo 0,56, pildoras 0,6, valor 0,72, boton 28 px, pie de 44 px con las ayudas a 0,58 y
+  0,52. La stat ociosa lleva una etiqueta "NO EFFECT FOR YOU" junto al nombre y el motivo en su
+  propia linea ("Does nothing for you: ..."), en vez de colgarlo al final de la linea por punto,
+  que se cortaba. Pines de layout en StatsPanelClarity (tres rotos y cazados).
 - Tests: StatsPanelClarity reescrito -- constantes en el catalogo, StatDefinition completo,
   PostUpdateEquips solo via catalogo y sin aritmetica propia, alias de PowerDamagePerPoint,
   StatsUI sin copias de tasas ni CurrentEffect, TrySpendStatPoints, los tres modos de gasto y

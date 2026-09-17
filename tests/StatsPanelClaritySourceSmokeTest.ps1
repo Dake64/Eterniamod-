@@ -74,7 +74,10 @@ if ($stats -notmatch 'Main\.mouseRightRelease = false;') { throw "A right-click 
 # --- Relevance and advice ---------------------------------------------------------------------
 if ($catalog -notmatch 'IdleFor = soul => soul == SoulId\.Summoner \? "minions never crit" : null,') { throw "Precision is idle for a Summoner (minions never crit)." }
 if ($catalog -notmatch 'SoulId\.Warrior => "a Warrior spends no mana",' -or $catalog -notmatch 'SoulId\.Ranger => "a Ranger spends no mana",') { throw "Focus is idle for a Warrior and a Ranger." }
-if ($stats -notmatch 'string idle = stat\.IdleFor\(soul\);' -or $stats -notmatch 'does nothing for you: \{idle\}') { throw "An idle stat is dimmed and says why, on the card." }
+if ($stats -notmatch 'string idle = stat\.IdleFor\(soul\);' -or $stats -notmatch 'Does nothing for you: \{idle\}' -or $stats -notmatch '"NO EFFECT FOR YOU"') { throw "An idle stat is dimmed, wears a NO EFFECT FOR YOU tag by its name and says why, on the card." }
+# 2026-09-17, second pass (owner: "se ve muy amontonado... toda la letra un poquito mas grande"):
+# the panel is 560 x 660, the cards may grow to 84 px, and every text is a size up.
+if ($stats -notmatch 'EterniaUI\.GetCenteredPanel\(560, 660, 32\)' -or $stats -notmatch 'System\.Math\.Clamp\(fittedRowHeight, 28, 84\)' -or $stats -notmatch 'compact \? 0\.58f : 0\.78f' -or $stats -notmatch 'compact \? 0\.5f : 0\.64f' -or $stats -notmatch 'const int HintHeight = 44;') { throw "The panel is the roomy 560 x 660 layout with the larger text (title 0.78, effect 0.64, cards up to 84 px, a 44 px foot)." }
 if ($catalog -notmatch 'public static string Advice\(SoulId soul, string subclass\)' -or $catalog -notmatch 'case "Fighter":' -or $catalog -notmatch 'case "Swordsman":' -or $catalog -notmatch 'SoulId\.Summoner => "Summoner: ') {
     throw "StatCatalog.Advice names the order to raise for the subclasses with a guide and for every class."
 }
