@@ -110,8 +110,12 @@ $remate = Get-Content -Raw (Join-Path $c "Projectiles\FighterRemateProjectile.cs
 $ceremony = Get-Content -Raw (Join-Path $c "Systems\AwakeningCeremony.cs")
 $eternal = Get-Content -Raw (Join-Path $c "NPCs\EternalNPC.cs")
 
-# The five gates, named, with their thresholds and the world's cap on them.
-if ($gates -notmatch 'Threshold = \{ 0, 8, 16, 24, 32, 40 \};') { throw "The gates open at 8 / 16 / 24 / 32 / 40 Combo." }
+# The five gates, named, and the world's cap on how many can open.
+# 2026-09-17, the owner on the first version: "cuando llegaras a tope de tu combo lo sacrifiques
+# no importa cuanto sea y te de un buffo, entonces cuando sea la segunda vez el primer buffo se
+# te conserva y se te agrega otro". The gate is no longer picked by the size of one sacrifice
+# (8/16/24/32/40): a sacrifice at MAX Combo opens the FIRST gate, the next one the NEXT, on top.
+if ($gates -match 'Threshold|GateFor\(') { throw "No thresholds: the gates open one after another, one sacrifice at max Combo each." }
 foreach ($name in @("Gate of Breath", "Gate of Pulse", "Gate of Blood", "Gate of Bone", "Gate of Dusk")) {
     if ($gates -notmatch [regex]::Escape('"' + $name + '"')) { throw "The gates have characteristic names; '$name' is missing." }
 }
@@ -119,18 +123,27 @@ $highest = [regex]::Match($gates, 'public static int HighestFor\(int tier\)([\s\
 if ($highest -notmatch 'MechanicTier\.Perfected\)[\s\S]{0,40}return 5;' -or $highest -notmatch 'MechanicTier\.Deepened\)[\s\S]{0,40}return 4;' -or $highest -notmatch 'return 3;\s*$') {
     throw "Three gates at the Awakening, the fourth at Plantera (Deepened), the fifth at the Moon Lord (Perfected)."
 }
-if ($gates -notmatch 'return Math\.Min\(gate, HighestFor\(tier\)\);') { throw "GateFor must cap the gate by the world's tier." }
 if ($gates -notmatch 'BaseDurationTicks = 180;' -or $gates -notmatch 'DurationPerCombo = 6;' -or $gates -notmatch 'SpentCap = 40;') { throw "A gate lasts 3 s + 0.1 s per Combo spent, capped at 40 spent." }
 if ($gates -notmatch 'DamagePerCombo = 0\.015f;' -or $gates -notmatch 'AttackSpeedPerCombo = 0\.01f;' -or $gates -notmatch 'MoveSpeedPerCombo = 0\.01f;') { throw "A gate gives +1.5% damage, +1% attack speed and +1% move speed per Combo spent." }
 
-# The press: the chain is spent, a gate opens, the gancho flies -- no target check any more
-# (the gate is the prize), and the rest between gates is the gate's length plus a beat.
-if ($skill -notmatch "int spent = fighter\.Combo;" -or $skill -notmatch "fighter\.Combo = kept;") { throw "The Remate spends the chain (Relentless keeps ten, the set refunds a share)." }
-if ($skill -notmatch 'int gate = FighterGates\.GateFor\(spent, MechanicTier\.Current\(\)\);' -or $skill -notmatch 'OpenGate\(gate, spent\);') { throw "The press opens the gate the chain spent buys, capped by the world." }
+# The press: at MAX Combo (whatever the cap) the chain is sacrificed, the first gate opens or
+# the next one on top of the open ones (or the world's last gate burns on), the gancho flies --
+# no target check (the gate is the prize). Below max the key says how far you are; the cooldown
+# only exists between chains, once every gate has closed.
+if ($skill -notmatch "int spent = fighter\.Combo;" -or $skill -notmatch "fighter\.Combo = kept;") { throw "The Remate sacrifices the chain (Relentless keeps ten, the set refunds a share)." }
+if ($skill -notmatch 'if \(!fighter\.AtMaxCombo\)\s*\{\s*Announce\(\$"COMBO \{fighter\.Combo\}/\{fighter\.EffectiveMaxCombo\}"') { throw "The sacrifice is the whole chain AT ITS CAP, whatever the cap is; below it the key says COMBO x/max." }
+if ($skill -notmatch 'if \(!GateOpen && !skill\.CanUseSkill\(\)\)') { throw "The cooldown only bites between chains: with a gate open the next sacrifice is the point." }
+if ($skill -match 'MinCombo') { throw "MinCombo is gone: max Combo is the only threshold." }
 if ($skill -match "NOTHING IN REACH" -or $skill -match "AnyTargetInPath") { throw "A gate opens whether or not anything is in the gancho's path: the state is the prize." }
-if ($skill -notmatch 'if \(GateOpen\)[\s\S]{0,120}IS OPEN') { throw "Pressing again while a gate is open says so." }
-if ($skill -notmatch 'skill\.SetCooldown\(\s*GateDuration \+ \(fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown\)\);') { throw "The rest between gates is the gate's length plus 1.5 s (1 s with Ring General)." }
-if ($skill -notmatch 'GateDuration = FighterGates\.DurationTicks\(spent, durationMult\);' -or $skill -notmatch 'float durationMult =\s*AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\);' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(spent, FighterGates\.SpentCap\);') { throw "OpenGate sets the gate's length (through the tree's duration hook) and its power from the chain spent." }
+if ($skill -notmatch 'int highest = FighterGates\.HighestFor\(MechanicTier\.Current\(\)\);') { throw "The world caps how many gates can open (HighestFor)." }
+if ($skill -notmatch 'if \(!GateOpen\)\s*\{\s*OpenGate\(1, spent\);' -or $skill -notmatch 'else if \(GateTier < highest\)\s*\{[\s\S]{0,160}OpenGate\(GateTier \+ 1, spent\);' -or $skill -notmatch 'OpenGate\(GateTier, spent\);[\s\S]{0,200}BURNS ON - x\{spent\}!') { throw "First sacrifice: gate 1. Next: the next gate on top. At the world's last gate: it burns on (timer reset, more power)." }
+if ($skill -match 'IS OPEN') { throw "A press with a gate open is the next sacrifice, not a failure." }
+if ($skill -match 'SetCooldown\(\s*GateDuration') { throw "The cooldown is no longer set at the opening (it would block the next gate)." }
+$close = [regex]::Match($skill, 'private void CloseGate\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($close -notmatch 'SetCooldown\(\s*fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown\);') { throw "The rest between chains (1.5 s, 1 s with Ring General) starts when the gates close." }
+if ($skill -notmatch 'bool fresh = !GateOpen;' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(\(fresh \? 0 : GateSpent\) \+ spent, FighterGates\.SpentCap\);') { throw "OpenGate: a fresh chain starts its power from zero; every next sacrifice ADDS to it (capped)." }
+if ($skill -notmatch 'int duration = FighterGates\.DurationTicks\(spent, durationMult\);' -or $skill -notmatch 'float durationMult =\s*AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\);' -or $skill -notmatch 'GateTicksLeft = fresh \? duration : System\.Math\.Max\(GateTicksLeft, duration\);') { throw "OpenGate sets the timer from this sacrifice (through the tree's duration hook), never shorter than what the last one left." }
+if ($skill -notmatch 'GateSpent = 0;') { throw "The power resets when the gates close." }
 foreach ($hook in @("AccGateDurationMult = 1f;", "AccGatePowerMult = 1f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer must reset the tree's gate hook '$hook' every frame." }
 }
@@ -167,9 +180,10 @@ if (-not (Test-Path (Join-Path $c "Projectiles\FighterRemateProjectile.png"))) {
 
 # The game teaches the ladder: the Awakening, the two deepenings, the Eternal.
 if ($ceremony -notmatch 'OPEN A GATE') { throw "The Awakening's lesson must teach the gate." }
-if ($ceremony -notmatch 'The FOURTH GATE opens: past 32 Combo, the Gate of Bone' -or $ceremony -notmatch 'The FIFTH GATE opens: past 40 Combo, the Gate of Dusk') { throw "The deepening ceremonies must name the gate that Plantera and the Moon Lord open." }
-if ($eternal -notmatch 'Gate of Bone will open past 32 Combo' -or $eternal -notmatch 'the Gate of Dusk, which closes with a Gancho') { throw "The Eternal tells the Peleador which gate comes next." }
-if ($comboUi -notmatch 'FighterGates\.ColorOf\(gates\.GateTier\)' -or $comboUi -notmatch '"GATE READY"' -or $comboUi -notmatch 'DrawGate\(') { throw "The Combo readout shows the open gate (its colour, its name, its time) and when one is ready." }
+if ($ceremony -notmatch 'The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone' -or $ceremony -notmatch 'The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk') { throw "The deepening ceremonies must name the gate that Plantera and the Moon Lord open, as the next sacrifice." }
+if ($ceremony -notmatch 'At MAX Combo press \{KEY\} to SACRIFICE the whole chain and OPEN A GATE' -or $ceremony -notmatch 'the NEXT gate opens on top of the first, which stays') { throw "The Awakening's lesson must teach the sacrifice at max and the gates opening one on top of the other." }
+if ($eternal -notmatch 'a fourth sacrifice will open' -or $eternal -notmatch 'a fifth " \+\s*"sacrifice, the Gate of Dusk, which closes with a Gancho') { throw "The Eternal tells the Peleador which gate comes next, as the next sacrifice." }
+if ($comboUi -notmatch 'FighterGates\.ColorOf\(gates\.GateTier\)' -or $comboUi -notmatch '"GATE READY"' -or $comboUi -notmatch '"NEXT GATE"' -or $comboUi -notmatch '"BURN ON"' -or $comboUi -notmatch 'DrawGate\(') { throw "The Combo readout shows the open gate (its colour, its name, its time) and, at max Combo, what the key does: GATE READY, NEXT GATE or BURN ON." }
 
 # --- The opening grows with the gate (2026-09-17) -----------------------------------------------
 # Owner: "cada vez que abras una puerta tenga animacion y que exagere la animacion depende que
@@ -218,7 +232,7 @@ if ($comboUi -notmatch 'fighterPlayer\.ComboTimer / \(float\)window' -or $comboU
 if ($comboUi -notmatch 'fighterPlayer\.ComboDrainRate') { throw "The meter must show the drain (ComboDrainRate): it reddens and flickers as the chain bleeds out." }
 if ($comboUi -notmatch 'if \(combo > lastCombo\)\s*\{\s*popTicks = PopLength;') { throw "The count pops on every hit." }
 if ($comboUi -notmatch 'fighterPlayer\.HoldingPeak') { throw "A held peak (Perfected) shows as a full gold meter." }
-if ($comboUi -notmatch 'FighterSkillPlayer.MinCombo' -or $comboUi -notmatch '"GATE READY"') { throw "A ready gate is tagged (promoted Fighter, Combo >= MinCombo)." }
+if ($comboUi -match 'MinCombo' -or $comboUi -notmatch 'fighterPlayer\.IsActiveFighter\(\) && fighterPlayer\.AtMaxCombo' -or $comboUi -notmatch '"GATE READY"') { throw "A ready sacrifice is tagged at MAX Combo (promoted Fighter), never by a fixed threshold." }
 if ($comboUi -match 'SkillKey|GetAssignedKeys') { throw "The readout never prints the skill key (players rebind)." }
 if ($comboUi -notmatch 'Segments = 13') { throw "The window meter is a 13-segment gauge like the mod's other gauges." }
 

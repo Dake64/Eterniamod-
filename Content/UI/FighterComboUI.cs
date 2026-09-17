@@ -162,14 +162,21 @@ namespace Eternia.Content.UI
                     0.42f);
             }
 
-            // The gate is the promoted Fighter's; the tag says one is ready, never which key.
-            if (fighterPlayer.IsActiveFighter() && !gateOpen && combo >= FighterSkillPlayer.MinCombo)
+            // The gate is the promoted Fighter's; the tag says a sacrifice is ready -- the first
+            // gate, the NEXT one on top of the open ones, or a stoke at the world's last gate --
+            // never which key. It reads at MAX Combo, whatever the cap is.
+            if (fighterPlayer.IsActiveFighter() && fighterPlayer.AtMaxCombo)
             {
+                string gateTag =
+                    !gateOpen ? "GATE READY"
+                    : gates.GateTier < FighterGates.HighestFor(MechanicTier.Current()) ? "NEXT GATE"
+                    : "BURN ON";
+
                 EterniaUI.DrawPill(
                     spriteBatch,
                     new Rectangle((int)drawPosition.X - 100, tagY - 3, 70, 18),
-                    "GATE READY",
-                    Color.Lerp(new Color(255, 160, 60), Color.White, 0.5f * pulse),
+                    gateTag,
+                    Color.Lerp(gateOpen ? FighterGates.ColorOf(gates.GateTier) : new Color(255, 160, 60), Color.White, 0.5f * pulse),
                     0.42f);
             }
 

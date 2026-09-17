@@ -7,29 +7,31 @@ namespace Eternia.Content.Progression
     // blow was a wash -- the chain IS the Peleador's damage, so a finisher that empties it
     // takes as much as it gives. His idea: "que dependa de cuanto combo gastes te den
     // beneficios momentaneos... algo tipo Rock Lee", each gate with a name of its own, and the
-    // ladder growing at Plantera and the Moon Lord.
+    // ladder growing at Plantera and the Moon Lord. And on 2026-09-17, the shape of it: "cuando
+    // llegaras a tope de tu combo lo sacrifiques no importa cuanto sea y te de un buffo,
+    // entonces cuando sea la segunda vez el primer buffo se te conserva y se te agrega otro".
     //
-    // Press the skill key with 8+ Combo and the whole chain is spent to OPEN A GATE: a state
-    // whose power and length scale with what was spent, in which every punch rebuilds the
-    // chain faster -- so a gate closes on a full chain and the loop goes round again. The
-    // Gancho (FighterRemateProjectile) is thrown as the opening blow. How much you spent
-    // decides WHICH gate opens; how far the world has turned decides how many exist.
+    // At MAX Combo -- whatever the cap is -- the skill key SACRIFICES the whole chain to OPEN A
+    // GATE: a state whose power grows with everything sacrificed into it, in which every punch
+    // rebuilds the chain faster. Reach max again, sacrifice again, and the NEXT gate opens on
+    // top of the first, which stays: the gates open one after another, like Rock Lee's. The
+    // Gancho (FighterRemateProjectile) is thrown with every sacrifice as the opening blow. How
+    // far the world has turned decides how many gates exist; at the last one a sacrifice
+    // stokes it instead (timer reset, more power).
     //
-    //   1  Gate of Breath   8+   the state itself; every punch builds +1 Combo more
-    //   2  Gate of Pulse    16+  a hit taken no longer breaks the chain
-    //   3  Gate of Blood    24+  punches heal 3% of their damage
-    //   4  Gate of Bone     32+  DEEPENED (Plantera): 15% damage reduction, no knockback
-    //   5  Gate of Dusk     40+  PERFECTED (Moon Lord): the gate closes with a Gancho of its own
-    //                             at the nearest foe, worth the chain rebuilt inside it
+    //   1  Gate of Breath   1st sacrifice  the state itself; every punch builds +1 Combo more
+    //   2  Gate of Pulse    2nd            a hit taken no longer breaks the chain
+    //   3  Gate of Blood    3rd            punches heal 3% of their damage
+    //   4  Gate of Bone     4th            DEEPENED (Plantera): 15% damage reduction, no knockback
+    //   5  Gate of Dusk     5th            PERFECTED (Moon Lord): the gates close with a Gancho of
+    //                                      their own at the nearest foe, worth the chain rebuilt
     //
     // Every gate carries the effects of the gates below it. The tree extends the gates through
-    // FighterSkillPlayer.AccGateDurationMult / AccGatePowerMult (nothing pulls them yet).
+    // FighterSkillPlayer.AccGateDurationMult / AccGatePowerMult (Titanfist, Open Stance, Inner
+    // Gate).
     public static class FighterGates
     {
         public const int Count = 5;
-
-        // Combo spent to open each gate (index = gate; 0 unused).
-        public static readonly int[] Threshold = { 0, 8, 16, 24, 32, 40 };
 
         public static readonly string[] Names =
         {
@@ -41,11 +43,13 @@ namespace Eternia.Content.Progression
             "Gate of Dusk"
         };
 
-        // Beyond this the chain spent stops adding power and time (a 46-cap chain is not 15%
-        // stronger than a 40 one).
+        // Beyond this the Combo sacrificed stops adding power: two full base chains (20 + 20)
+        // reach it, and a third sacrifice adds its gate, its time and nothing more.
         public const int SpentCap = 40;
 
-        // Length: 3 s, plus a tenth of a second per Combo spent (5 s at 20, 6 s at 30, 7 s at 40).
+        // Length set by ONE sacrifice: 3 s, plus a tenth of a second per Combo (5 s at 20, 6 s
+        // at 30, 7 s at 40). The next sacrifice resets the timer to its own length, never
+        // shorter than what was left.
         public const int BaseDurationTicks = 180;
         public const int DurationPerCombo = 6;
 
@@ -74,22 +78,6 @@ namespace Eternia.Content.Progression
             }
 
             return 3;
-        }
-
-        // Which gate a chain opens: the highest threshold reached, capped by the world.
-        public static int GateFor(int spent, int tier)
-        {
-            int gate = 0;
-
-            for (int i = 1; i <= Count; i++)
-            {
-                if (spent >= Threshold[i])
-                {
-                    gate = i;
-                }
-            }
-
-            return Math.Min(gate, HighestFor(tier));
         }
 
         public static int DurationTicks(int spent, float durationMult)

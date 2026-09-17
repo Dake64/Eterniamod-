@@ -59,8 +59,7 @@ STATE OF THE MOD (0.2) -- what works, honestly
   through a full two-client test yet. Play online at your own risk and tell us what breaks.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
   and his shop, the Boss Codex and both Prototype bosses are playtested and work.
-- Every sprite is the mod's own, drawn at Terraria's pixel scale. Saves are versioned and
-  migrate across updates.
+- Every sprite is the mod's own. Saves are versioned and migrate across updates.
 
 CHANGELOG
 0.2 (2026-09-16)
@@ -90,16 +89,17 @@ CHANGELOG
   to slow it. New Combo readout: the count pops on every hit and climbs to gold at MAX, a
   REMATE tag when the finisher is ready, a 13-segment window meter that reddens as the drain
   accelerates.
-- Fighter: the Remate OPENS A GATE. It was a shockwave around you -- the Swordsman's execution
-  in other clothes -- and spending the chain on one blow was a wash, since the chain is your
-  damage. Now the skill key spends the whole Combo to open a gate: a state whose power and
-  length scale with what you spent (+1.5% damage, +1% attack speed, +1% move speed per Combo;
-  3 s + 0.1 s per Combo), inside which every punch rebuilds the chain faster -- so it closes
-  on a full chain. Five named gates by Combo spent, each carrying the ones below: Breath (8),
-  Pulse (16, hits taken do not break the chain), Blood (24, punches heal 3%), Bone (32, opens
-  at Plantera: 15% damage reduction, no knockback) and Dusk (40, opens at the Moon Lord: the
-  gate closes with a Gancho of its own). The Gancho -- a huge fist thrown at your cursor that
-  launches the first enemy it meets for 30 + 10 x Combo -- is the opening blow.
+- Fighter: the Remate OPENS THE GATES, like Rock Lee (it was a shockwave that spent the chain
+  for one blow -- a wash, since the chain is your damage). At MAX Combo, whatever your cap,
+  the skill key SACRIFICES the whole chain to open the first gate; inside it every punch
+  rebuilds the chain faster, and at max again the NEXT gate opens on top of the first, which
+  stays. Five named gates, one sacrifice each, each carrying the ones below: Breath, Pulse
+  (hits taken do not break the chain), Blood (punches heal 3%), Bone (from Plantera: 15%
+  damage reduction, no knockback), Dusk (from the Moon Lord: the gates close with a Gancho of
+  their own). Power grows with all you sacrificed (+1.5% damage, +1% attack speed, +1% move
+  speed per Combo, up to 40); each sacrifice sets the timer (3 s + 0.1 s per Combo) and the
+  gates close together when it runs out. The Gancho -- a huge fist thrown at your cursor that
+  launches the first enemy it meets for 30 + 10 x Combo -- flies with every sacrifice.
 - Fighter: opening a gate is a ceremony that GROWS with the gate: rings of dust, a wash of
   colour over the screen, a camera punch, the gate's numeral and name rising over you -- all
   bigger per gate; a pillar of sparks from the third, a roar from the fourth, a flare at the fifth.

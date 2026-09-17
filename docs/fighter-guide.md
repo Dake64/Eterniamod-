@@ -27,43 +27,58 @@ en daño, velocidad y movimiento, y lo **gasta** en abrir una Puerta.
 
 ## 2. El Remate: las Puertas
 
-Pulsa Q con **8 o más** de Combo y **gastas toda la cadena para abrir una Puerta**: un estado cuya
-fuerza y duración dependen de **cuánto gastaste**, y dentro del cual **cada puñetazo construye +1
-Combo extra** — así que la Puerta se cierra con la cadena otra vez llena y el bucle vuelve a
-empezar: subir → abrir → pegar como loco → cerrar cargado → repetir. Gastar la cadena ya no es un
-empate: mientras la Puerta está abierta eres más fuerte de lo que serías sosteniéndola, y la
+Como Rock Lee: **llega al tope de tu Combo — el que sea — y pulsa Q para sacrificar toda la
+cadena y abrir la primera Puerta.** Dentro de la Puerta **cada puñetazo construye +1 Combo
+extra**, así que vuelves a llenar la cadena rápido; **llega al tope otra vez y sacrifícala otra
+vez: se abre la SIGUIENTE Puerta encima de la primera, que se conserva.** Y otra vez la
+siguiente. Las Puertas se abren una tras otra, cada una suma su efecto a las anteriores, y todas
+se cierran juntas cuando se acaba el tiempo que fijó el último sacrificio. El bucle: subir al
+tope → sacrificar → pegar como loco → subir al tope → la siguiente Puerta → … Sacrificar la cadena
+no es un empate: con las Puertas abiertas eres más fuerte de lo que serías sosteniéndola, y la
 recuperas dentro.
 
-- **Por cada punto gastado:** +1,5 % daño melee, +1 % velocidad de ataque, +1 % movimiento (tope
-  a 40 gastados: +60 / +40 / +40 %).
-- **Duración:** 3 s + 0,1 s por punto (5 s con 20, 6 s con 30, 7 s con 40).
-- **Descanso:** al cerrarse, 1,5 s antes de poder abrir otra (1 s con Ring General). Con una
-  Puerta abierta la tecla dice `... IS OPEN`.
-- **Cómo se extienden (17‑09‑2026):** del árbol, **Open Stance** (duran +25 %) e **Inner Gate**
-  (+25 % de fuerza por punto gastado), más Relentless, Second Wind y Ring General; de la armadura,
-  **Titanfist** (duran +25 %). Se multiplican: con Open Stance y Titanfist, 40 de Combo = 7 s ×
-  1,56 ≈ 11 s de Puerta.
-- **El Gancho es el golpe de apertura:** al abrir la Puerta también lanzas un **puño enorme hacia
-  el cursor** hasta 14 bloques; el primer enemigo que toca recibe **30 + 10 × Combo** y sale
-  lanzado por los aires (los jefes no se mueven, pero cobran); lo que esté a 4 bloques del impacto
-  recibe la mitad. Si no hay nadie delante, la Puerta se abre igual: el estado es el premio, el
-  Gancho la propina.
+- **Cuándo:** solo al **tope** (`MAX` en el lector). Con menos, la tecla dice `COMBO 14/20` y no
+  gasta nada. El tope es el que tengas (20 base, 30 con Unbroken Chain, más con sets y
+  accesorios): un tope más alto sacrifica más y da más fuerza, pero **ninguna Puerta exige un
+  número**.
+- **Fuerza:** por cada punto sacrificado **en la cadena de Puertas** (se acumulan): +1,5 % daño
+  melee, +1 % velocidad de ataque, +1 % movimiento, hasta 40 acumulados (+60 / +40 / +40 %): con
+  tope 20, la segunda Puerta ya te pone al máximo; a partir de ahí cada sacrificio añade su
+  Puerta y su tiempo.
+- **Tiempo:** cada sacrificio fija el reloj a **3 s + 0,1 s por punto** (5 s con 20, 6 s con 30,
+  7 s con 40) — nunca menos de lo que quedaba. Para encadenar tienes que volver al tope dentro de
+  ese tiempo: con Breath (+1 por golpe) son unos diez puñetazos.
+- **En la última Puerta del mundo** (la 3.ª al despertar, la 4.ª tras Plantera, la 5.ª tras Moon
+  Lord) un sacrificio más **la aviva** (`BURNS ON`): reinicia el reloj y suma fuerza, sin Puerta
+  nueva.
+- **Descanso:** cuando se cierran, 1,5 s antes de poder empezar otra cadena (1 s con Ring
+  General). **Con Puertas abiertas la tecla nunca está en descanso**: el siguiente sacrificio es
+  el objetivo.
+- **Cómo se extienden:** del árbol, **Open Stance** (el reloj +25 %) e **Inner Gate** (+25 % de
+  fuerza por punto), más Relentless (cada sacrificio deja 10), Second Wind (cada sacrificio cura)
+  y Ring General; de la armadura, **Titanfist** (el reloj +25 %). Se multiplican: con los dos, un
+  sacrificio de 20 fija ≈ 7,8 s.
+- **El Gancho es el golpe de apertura de cada sacrificio:** lanzas un **puño enorme hacia el
+  cursor** hasta 14 bloques; el primer enemigo que toca recibe **30 + 10 × Combo sacrificado** y
+  sale lanzado por los aires (los jefes no se mueven, pero cobran); lo que esté a 4 bloques del
+  impacto recibe la mitad. Si no hay nadie delante, la Puerta se abre igual: el estado es el
+  premio, el Gancho la propina.
 
-Cuánto gastes decide **qué Puerta** abres; cada una lleva las de abajo:
+Las Puertas, en el orden en que se abren; cada una lleva las de abajo:
 
-| Puerta | Combo gastado | Lo que añade | Desde |
+| Puerta | Sacrificio | Lo que añade | Desde |
 |---|---|---|---|
-| **1 · Puerta del Aliento** (Gate of Breath) | 8+ | El estado en sí; cada puñetazo construye +1 Combo más | Muro de Carne |
-| **2 · Puerta del Pulso** (Gate of Pulse) | 16+ | Recibir un golpe **no parte la cadena** mientras está abierta | Muro de Carne |
-| **3 · Puerta de la Sangre** (Gate of Blood) | 24+ | Cada puñetazo **cura el 3 %** de su daño | Muro de Carne |
-| **4 · Puerta del Hueso** (Gate of Bone) | 32+ | **15 % de reducción de daño y sin retroceso** | **Plantera** (Profunda) |
-| **5 · Puerta del Ocaso** (Gate of Dusk) | 40+ | Al cerrarse **lanza otro Gancho** al enemigo más cercano con la cadena que reconstruiste — sin gastarla | **Moon Lord** (Perfecta) |
+| **1 · Puerta del Aliento** (Gate of Breath) | 1.º | El estado en sí; cada puñetazo construye +1 Combo más | Muro de Carne |
+| **2 · Puerta del Pulso** (Gate of Pulse) | 2.º | Recibir un golpe **no parte la cadena** mientras está abierta | Muro de Carne |
+| **3 · Puerta de la Sangre** (Gate of Blood) | 3.º | Cada puñetazo **cura el 3 %** de su daño | Muro de Carne |
+| **4 · Puerta del Hueso** (Gate of Bone) | 4.º | **15 % de reducción de daño y sin retroceso** | **Plantera** (Profunda) |
+| **5 · Puerta del Ocaso** (Gate of Dusk) | 5.º | Al cerrarse **lanza otro Gancho** al enemigo más cercano con la cadena que reconstruiste — sin gastarla | **Moon Lord** (Perfecta) |
 
 **Cómo evoluciona:** al despertar tienes tres Puertas (Aliento, Pulso, Sangre). **Plantera** abre
 la cuarta, el Hueso — y además la cadena se parte a la mitad en vez de perderse, +3 de tope y +1 s
 de ventana. **Moon Lord** abre la quinta, el Ocaso — y la cadena se queda en dos tercios, el tope
-no consume ventana, +6 de tope y +2 s. Para llegar a 32 o 40 de Combo hacen falta tope (Unbroken
-Chain +10, accesorios) y ritmo; el Eternal te dice cuál es la siguiente Puerta al leer tu alma.
+no consume ventana, +6 de tope y +2 s. El Eternal te dice cuál es la siguiente Puerta al leer tu
+alma.
 
 **La apertura crece con la Puerta.** Abrir una Puerta es una ceremonia, y cada número suyo
 depende de cuál abres: anillos de polvo alrededor tuyo (uno por Puerta, cada vez más anchos y
@@ -72,15 +87,19 @@ de cámara (más fuerte y más largo), y el numeral y el nombre de la Puerta sob
 brillando (más grande y con más brillo por Puerta), con el Combo que costó debajo. Desde la
 tercera sube además un pilar de chispas; el sonido se hace más grave por Puerta y desde la cuarta
 ruge; la quinta abre con un destello blanco. La primera es un parpadeo y un empujón (medio
-segundo); la quinta, un incendio (1,2 s).
+segundo); la quinta, un incendio (1,2 s) — y como se abren una tras otra, la ceremonia sube sola.
 
 En pantalla: el número y el aura cambian al color de la Puerta (naranja, brasa, carmesí, hueso,
 oro), sale su nombre y debajo del medidor de la ventana aparece un segundo medidor con el tiempo
-que le queda. Si la tecla falla, lo dice en grande:
+que le queda. Al tope, la etiqueta dice qué hará la tecla: `GATE READY` (la primera), `NEXT GATE`
+(la siguiente) o `BURN ON` (avivar la última). Si la tecla falla, lo dice en grande:
 
 | Texto | Motivo |
 |---|---|
-| `GATE OF BLOOD IS OPEN` | ya tienes una Puerta abierta |
+| `COMBO 14/20` | no estás al tope |
+| `ON COOLDOWN` | 1,5 s desde que se cerraron las Puertas |
+| `GATE OF PULSE - x20!` | abriste la segunda Puerta sacrificando 20 |
+| `GATE OF BLOOD BURNS ON - x20!` | avivaste la última Puerta del mundo |
 | `ON COOLDOWN` | 1,5 s desde que se cerró la última |
 | `COMBO 5/8` | te faltan puntos |
 | `GATE OF PULSE - x18!` | abriste la segunda Puerta con 18 de Combo |
@@ -90,8 +109,8 @@ que le queda. Si la tecla falla, lo dice en grande:
 | Nivel | Se desbloquea | Qué cambia |
 |---|---|---|
 | **Despierta** | Muro de Carne | Tres Puertas (Aliento, Pulso, Sangre). La cadena se pierde entera cuando se acaba la ventana |
-| **Profunda** | Plantera | **Se abre la Puerta del Hueso** (32+: 15 % reducción de daño, sin retroceso). La ventana solo **parte la cadena por la mitad**; +3 de tope y +1 s de ventana |
-| **Perfecta** | Moon Lord | **Se abre la Puerta del Ocaso** (40+: al cerrarse lanza otro Gancho). Se queda en dos tercios, **y al tope la ventana no corre**; +6 de tope y +2 s |
+| **Profunda** | Plantera | **Se abre la Puerta del Hueso** (4.º sacrificio: 15 % reducción de daño, sin retroceso). La ventana solo **parte la cadena por la mitad**; +3 de tope y +1 s de ventana |
+| **Perfecta** | Moon Lord | **Se abre la Puerta del Ocaso** (5.º sacrificio: al cerrarse lanza otro Gancho). Se queda en dos tercios, **y al tope la ventana no corre**; +6 de tope y +2 s |
 
 Al morir Plantera y Moon Lord verás el banner **YOUR MECHANIC DEEPENS** con la lección de tu
 subclase.
@@ -218,9 +237,9 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 ## 10. Jefes hardmode — jefe a jefe
 
 > Ahora además del daño por Combo tienes **las Puertas**, y la cadena aprende a aguantar en
-> Plantera y Moon Lord. **Regla de oro:** abre la Puerta con la cadena lo más alta posible y
-> con el jefe a tiro del Gancho; dentro de la Puerta pega sin parar para cerrarla cargado, y
-> vuelve a abrir en cuanto pase el descanso. Minerales del mod HM: **Wraithite** (cavernas) → **Aetherium** → **Nullsteel**
+> Plantera y Moon Lord. **Regla de oro:** sacrifica al tope con el jefe a tiro del Gancho; dentro
+> de la Puerta pega sin parar hasta el tope otra vez y sacrifica de nuevo para abrir la siguiente
+> encima; cuando se cierren, vuelve a empezar en cuanto pase el descanso. Minerales del mod HM: **Wraithite** (cavernas) → **Aetherium** → **Nullsteel**
 > (cerca del inframundo), todos con set y barra.
 
 | Jefe | Puño | Armadura | Accesorios | Cómo |
@@ -230,18 +249,18 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 | **The Destroyer** | Mythril Brawlers | Ironknuckle | Wraps, Ankh Shield en progreso | El mejor jefe del Peleador: cada segmento que pasa es un puñetazo, la cadena no baja nunca. Súbela al tope y **abre Puerta tras Puerta con el Gancho a la cabeza**; el impacto salpica a los segmentos pegados |
 | **Skeletron Prime** | Mythril → con Hallowed, **Hallowed Knuckles (54)** (12 Hallowed + 8 Almas de Luz) | Ironknuckle → al caer Prime, **Ironchain** (12/18/14 Hallowed + 8/10/8 Almas de Poder; 53 def): un golpe te cuesta un cuarto de la cadena y abrir una Puerta devuelve un cuarto | **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed) y **Endless Rhythm** (Wraps + Power Glove + 8 Almas de Poder) | Los brazos vienen a ti: son cadena. La cabeza gira pegada en su fase de giro: ahí la Puerta |
 | **Prototype-02** (jefe del mod) | Hallowed Knuckles (54) | Ironchain | **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Almas de Vista): los dos en un hueco | **Invocar:** Awakened Soul Core (6 Prototype Core + 3 Almas de Poder, Vista y Miedo). Dropea el **Soulforged Greatsaber (92)**: espada sin Combo, el mayor DPS crudo hasta Plaguebringer — buena contra jefes voladores donde el Combo no rinde |
-| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | Arena grande. En fase 1 te sigue a ritmo de puño: tope y Puerta. En fase 2 sus tentáculos son cadena. Al matarla se abre la **Puerta del Hueso** (32+), la ventana solo parte la cadena por la mitad (+3 tope, +1 s) y verás el banner **DEEPENED** |
+| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | Arena grande. En fase 1 te sigue a ritmo de puño: tope y Puerta. En fase 2 sus tentáculos son cadena. Al matarla se abre la **Puerta del Hueso** (4.º sacrificio), la ventana solo parte la cadena por la mitad (+3 tope, +1 s) y verás el banner **DEEPENED** |
 | **Golem** | Con la Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → con sus Beetle Husk, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 72 def): Gancho ×1,5 y +4 bloques | Unbroken Wraps, Fire Gauntlet | De pie y lento: el otro jefe hecho para ti. Puños al cuerpo, Puerta en cada tope. Sus puños sueltos son cadena extra |
 | **Duke Fishron** | **Plaguebringer Fists (78)** (12 Chlorophyte + 6 Beetle Husk) | Titanfist | Wings imprescindibles, Master Ninja Gear (el dash te pone pegado), Frozen Turtle Shell | Difícil: embiste y se va. Pega en sus embestidas (te pasa por encima), abre la Puerta cuando remonta desde abajo. Rope-a-Dope y Sure Footing valen aquí |
 | **Empress of Light** | Plaguebringer (78) | Titanfist | Ankh Shield, Master Ninja Gear, Star Veil | De día es un suicidio para un cuerpo a cuerpo; de noche, pégale en sus pasadas horizontales y guarda la Puerta para cuando se queda quieta lanzando |
 | **Lunatic Cultist** | Plaguebringer (78) | Titanfist | Kit completo | Se queda quieto entre ataques: tope + Puerta. Ojo con el clon: no lo golpees |
-| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** y **Eternal Fury (116)** son post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 lunares): toda la familia en una mano | Las manos y la cabeza abren el ojo a intervalos: puñetazos al ojo abierto, Puerta cuando se cierra y estás pegado. Al matarlo se abre la **Puerta del Ocaso** (40+), la ventana no corre al tope y la cadena se queda en dos tercios (+6 tope, +2 s), banner **PERFECTED** |
+| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** y **Eternal Fury (116)** son post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 barras lunares) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 lunares): toda la familia en una mano | Las manos y la cabeza abren el ojo a intervalos: puñetazos al ojo abierto, Puerta cuando se cierra y estás pegado. Al matarlo se abre la **Puerta del Ocaso** (5.º sacrificio), la ventana no corre al tope y la cadena se queda en dos tercios (+6 tope, +2 s), banner **PERFECTED** |
 
 ## 11. Errores comunes
 
 - ❌ **El Combo no sube de 20** → sin Unbroken Chain ni accesorios el tope es 20; y sin puños no hay cadena.
-- ❌ **La Q no hace nada** → mira el texto: `COMBO x/8` (te faltan puntos), `... IS OPEN` (ya
-  tienes una Puerta abierta) u `ON COOLDOWN`.
+- ❌ **La Q no hace nada** → mira el texto: `COMBO 14/20` (no estás al tope: la Puerta pide toda la
+  cadena) u `ON COOLDOWN` (las Puertas se acaban de cerrar).
 - ❌ **Pierdo la cadena en cada golpe recibido** → Thousand Cuts (la mantiene) o Ironchain (pierdes
   un cuarto); con la Puerta del Pulso abierta no la pierdes.
 - ❌ **Se me acaba la ventana al recolocarme** → Endless Rhythm / Unbroken Wraps (+3 s), Adrenaline

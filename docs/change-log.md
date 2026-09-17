@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - Las Puertas se abren UNA TRAS OTRA: un sacrificio al tope por Puerta (Rock Lee de verdad)
+
+- Dueno: "creo que no entendiste la habilidad: lo que queria hacer es que cuando llegaras a tope
+  de tu combo lo sacrifiques no importa cuanto sea y te de un buffo, entonces cuando sea la
+  segunda vez el primer buffo se te conserva y se te agrega otro".
+- Lo que habia: la Puerta se elegia por el tamano de UN gasto (8/16/24/32/40 de Combo), una sola
+  Puerta abierta a la vez, y llegar a la 4.a o 5.a exigia topes de 32-40. Lo que hay ahora:
+  * La tecla solo actua AL TOPE (AtMaxCombo), sea el tope que sea; con menos dice COMBO x/max.
+  * Primer sacrificio: Puerta 1. Con Puertas abiertas, otro sacrificio al tope abre la
+    SIGUIENTE encima (GateTier + 1); las anteriores se conservan (los efectos ya eran
+    acumulativos por tier). En la ultima Puerta del mundo (HighestFor) un sacrificio la AVIVA:
+    reinicia el reloj y suma fuerza, sin Puerta nueva ("... BURNS ON - x20!").
+  * Fuerza: GateSpent ACUMULA lo sacrificado en la cadena de Puertas (tope 40): con tope 20 la
+    segunda Puerta ya da el maximo (+60/+40/+40 %).
+  * Reloj: cada sacrificio fija DurationTicks(spent) (3 s + 0,1 s por punto), nunca menos de lo
+    que quedaba (Math.Max); todas cierran juntas al agotarse.
+  * Descanso: SetCooldown se movio de la pulsacion a CloseGate (90 ticks, 60 con Ring General);
+    con Puertas abiertas la tecla nunca esta en descanso. Sin IS OPEN ni MinCombo.
+  * El Gancho vuela con cada sacrificio; Second Wind cura en cada uno.
+- FighterGates: fuera Threshold y GateFor; cabecera reescrita. Lector (FighterComboUI): al tope
+  la etiqueta dice GATE READY, NEXT GATE o BURN ON (color de la Puerta abierta). Ceremonia del
+  Despertar y del Profundizar, y las lineas del Eternal, hablan de sacrificios (4.o, 5.o), no de
+  umbrales. La ceremonia de apertura sube sola al abrirse una tras otra.
+- Tests: FighterCombo (sin Threshold/GateFor, AtMaxCombo antes de gastar, cooldown solo con todo
+  cerrado, la escalera 1 / +1 / BURNS ON, sin IS OPEN, cooldown en CloseGate y no al abrir,
+  GateSpent acumula, reloj nunca mas corto, GateSpent = 0 al cerrar, sin MinCombo, etiquetas del
+  lector, leccion y Eternal), FighterPass (anuncios nuevos; el pin de orden ahora exige que la
+  comprobacion exista). 14 pines rotos y cazados. Guia (md y artefacto v12) y las descripciones
+  (la vineta de Puertas de 0.2 reescrita: 0.2 no se ha publicado).
+
 ## 2026-09-17 - El arbol y la armadura extienden las Puertas: Open Stance, Inner Gate, Sure Footing, Titanfist
 
 - Dueno: "que mas le agregarias? ya tiene su propia armadura?" -> propuesta de nodos de Puerta

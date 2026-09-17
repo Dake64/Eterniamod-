@@ -378,14 +378,15 @@ namespace Eternia.Content.NPCs
             {
                 if (!NPC.downedPlantBoss)
                 {
-                    return "Three gates answer you now: Breath, Pulse and Blood. When Plantera falls the " +
-                        "Gate of Bone will open past 32 Combo -- the body that no longer gives.";
+                    return "Three gates answer you now: Breath, Pulse and Blood -- one sacrifice each, at " +
+                        "max Combo, one on top of the other. When Plantera falls a fourth sacrifice will open " +
+                        "the Gate of Bone -- the body that no longer gives.";
                 }
 
                 if (!NPC.downedMoonlord)
                 {
-                    return "The Gate of Bone is yours. When the Moon Lord falls the last gate opens: past 40 " +
-                        "Combo, the Gate of Dusk, which closes with a Gancho of its own.";
+                    return "The Gate of Bone is yours. When the Moon Lord falls the last gate opens: a fifth " +
+                        "sacrifice, the Gate of Dusk, which closes with a Gancho of its own.";
                 }
 
                 return "All five gates answer you. Only ascending your Soul carries the chain further.";

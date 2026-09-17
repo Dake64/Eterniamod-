@@ -12,11 +12,20 @@ using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
 {
-    // The Peleador's REMATE: the Skill key spends the whole Combo to OPEN A GATE (FighterGates)
-    // -- a state whose power and length scale with the chain spent, in which every punch
-    // rebuilds the chain faster, so the gate closes on a full chain and the loop goes round
-    // again -- and throws the GANCHO (FighterRemateProjectile) at the cursor as the opening
-    // blow: a huge fist that hits the first foe it meets for 30 + 10 x Combo and launches it.
+    // The Peleador's REMATE: at MAX Combo the Skill key SACRIFICES the whole chain -- however
+    // long the cap is -- to OPEN A GATE (FighterGates), and throws the GANCHO
+    // (FighterRemateProjectile) at the cursor as the opening blow. Inside the gate every punch
+    // rebuilds the chain faster; reach max again and sacrifice again, and the NEXT gate opens
+    // ON TOP of the first, which stays. Breath, then Pulse, then Blood; Bone once Plantera has
+    // fallen, Dusk once the Moon Lord has. The gates hold as long as the timer the last
+    // sacrifice set; when it runs out they all close together, and the rest between chains
+    // begins.
+    //
+    // Owner, 2026-09-17, on the first version (which picked the gate by the size of ONE
+    // sacrifice, 8/16/24/32/40): "lo que queria hacer es que cuando llegaras a tope de tu
+    // combo lo sacrifiques no importa cuanto sea y te de un buffo, entonces cuando sea la
+    // segunda vez el primer buffo se te conserva y se te agrega otro". Rock Lee opens the
+    // gates one after another; so does the Peleador now.
     //
     // Why a state and not a blow (owner, 2026-09-16): the chain IS the Peleador's damage
     // (Combo Instinct, Limit Breaker), so a finisher that empties it took as much as it gave.
@@ -28,9 +37,7 @@ namespace Eternia.Content.Players
     // is broken"), and the armour ladder / deep Combo nodes reach it through the Acc* hooks.
     public class FighterSkillPlayer : ModPlayer
     {
-        public const int MinCombo = 8;
-
-        // The rest between gates, once one has closed.
+        // The rest between chains of gates, once they have closed.
         private const int Cooldown = 90;
 
         // How far the opening Gancho flies, in pixels (14 tiles).
@@ -42,7 +49,7 @@ namespace Eternia.Content.Players
 
         // --- Equipment hooks (reset every frame; armour re-applies them) --------------------
         //   * AccRemateDamageMult    -- multiplies the gancho's damage (Titanfist set);
-        //   * AccRemateRefundFraction -- share of the Combo spent that comes straight back
+        //   * AccRemateRefundFraction -- share of the Combo sacrificed that comes straight back
         //                               (Ironchain set), so the chain restarts warm;
         //   * AccRemateRadiusBonus   -- extra reach in pixels;
         //   * AccGateDurationMult    -- the gate lasts longer (Titanfist set; the Open Stance
@@ -55,7 +62,11 @@ namespace Eternia.Content.Players
         public float AccGateDurationMult = 1f;
         public float AccGatePowerMult = 1f;
 
-        // --- The open gate ------------------------------------------------------------------
+        // --- The open gates -----------------------------------------------------------------
+        //   GateTier      how many gates are open (1..5): the highest one, carrying the rest;
+        //   GateSpent     the Combo sacrificed into them so far (capped), which sets the power;
+        //   GateTicksLeft the timer the LAST sacrifice set (or left, if it was longer);
+        //   GateDuration  what that timer was set to, for the readout's meter.
         public int GateTier;
         public int GateTicksLeft;
         public int GateDuration;
@@ -90,28 +101,25 @@ namespace Eternia.Content.Players
 
             // --- Failed presses: big text + a distinct sound, so you always learn WHY ---
 
-            if (GateOpen)
-            {
-                Announce($"{FighterGates.NameOf(GateTier).ToUpper()} IS OPEN", FighterGates.ColorOf(GateTier));
-                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
-                return;
-            }
-
-            if (!skill.CanUseSkill())
+            // The rest between chains: only once every gate has closed. With a gate open the
+            // key is never on cooldown -- the next sacrifice is the point.
+            if (!GateOpen && !skill.CanUseSkill())
             {
                 Announce("ON COOLDOWN", new Color(170, 170, 175));
                 SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
                 return;
             }
 
-            if (fighter.Combo < MinCombo)
+            // The sacrifice is the whole chain AT ITS CAP, whatever the cap is.
+            if (!fighter.AtMaxCombo)
             {
-                Announce($"COMBO {fighter.Combo}/{MinCombo}", new Color(255, 170, 60));
+                Announce($"COMBO {fighter.Combo}/{fighter.EffectiveMaxCombo}", new Color(255, 170, 60));
                 SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
                 return;
             }
 
-            // --- Commit: the chain is spent, a gate opens, the gancho flies ---
+            // --- Commit: the chain is sacrificed, a gate opens (or the last one burns on), the
+            // gancho flies ---
 
             int spent = fighter.Combo;
 
@@ -125,9 +133,26 @@ namespace Eternia.Content.Players
             fighter.Combo = kept;
             fighter.RestartWindow();
 
-            int gate = FighterGates.GateFor(spent, MechanicTier.Current());
+            int highest = FighterGates.HighestFor(MechanicTier.Current());
 
-            OpenGate(gate, spent);
+            if (!GateOpen)
+            {
+                OpenGate(1, spent);
+                Announce($"{FighterGates.NameOf(1).ToUpper()} - x{spent}!", FighterGates.ColorOf(1));
+            }
+            else if (GateTier < highest)
+            {
+                // The next gate opens on top of the ones already open, which stay.
+                OpenGate(GateTier + 1, spent);
+                Announce($"{FighterGates.NameOf(GateTier).ToUpper()} - x{spent}!", FighterGates.ColorOf(GateTier));
+            }
+            else
+            {
+                // At the world's last gate a sacrifice STOKES it: the timer resets, the power
+                // grows, no new gate. (Plantera and the Moon Lord add the next ones.)
+                OpenGate(GateTier, spent);
+                Announce($"{FighterGates.NameOf(GateTier).ToUpper()} BURNS ON - x{spent}!", FighterGates.ColorOf(GateTier));
+            }
 
             // Where the fist goes: at the cursor. A press with the cursor on the player throws
             // the way the player faces. Nothing in the path? The gate is the prize; the fist
@@ -137,14 +162,7 @@ namespace Eternia.Content.Players
 
             Throw(spent, Radius(), direction);
 
-            // The rest between gates: the gate's own length, then a beat and a half. Ring
-            // General (deep Combo node): half a second less of that beat.
-            skill.SetCooldown(
-                GateDuration + (fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown));
-
-            Announce($"{FighterGates.NameOf(gate).ToUpper()} - x{spent}!", FighterGates.ColorOf(gate));
-
-            // Second Wind (deep Combo node): 1% of max life per 10 Combo spent, five at most.
+            // Second Wind (deep Combo node): 1% of max life per 10 Combo sacrificed, five at most.
             if (fighter.HasActivePassive("Second Wind"))
             {
                 int heal =
@@ -158,25 +176,34 @@ namespace Eternia.Content.Players
             }
         }
 
-        // THE OPENING. Owner, 2026-09-17: "cada vez que abras una puerta tenga animacion y que
-        // exagere la animacion depende que puerta estas abriendo de menor a mayor". Everything
-        // below scales with the gate: rings of dust (one per gate, wider and faster), a pillar
-        // of rising sparks that lasts longer per gate (PostUpdate, openingTicks), a sound that
-        // deepens per gate and a roar from the fourth up; the screen side -- the wash, the
-        // camera punch, the numeral and the name -- is GateOpeningUI.
+        // THE OPENING: `gate` becomes the highest open gate and `spent` joins the power. Owner,
+        // 2026-09-17: "cada vez que abras una puerta tenga animacion y que exagere la animacion
+        // depende que puerta estas abriendo de menor a mayor". Everything below scales with the
+        // gate: rings of dust (one per gate, wider and faster), a pillar of rising sparks that
+        // lasts longer per gate (PostUpdate, openingTicks), a sound that deepens per gate and a
+        // roar from the fourth up; the screen side -- the wash, the camera punch, the numeral
+        // and the name -- is GateOpeningUI. Opening gates one after another, the ceremony
+        // climbs by itself.
         private void OpenGate(int gate, int spent)
         {
             var fighter = Player.GetModPlayer<FighterPlayer>();
 
+            // A fresh chain of gates starts its power from zero; the next gates add to it.
+            bool fresh = !GateOpen;
+
             GateTier = gate;
-            GateSpent = System.Math.Min(spent, FighterGates.SpentCap);
+            GateSpent = System.Math.Min((fresh ? 0 : GateSpent) + spent, FighterGates.SpentCap);
+
             // Open Stance (deep Combo node): the gate stays open a quarter longer, on top of
             // whatever the armour adds through the hook.
             float durationMult =
                 AccGateDurationMult * (fighter.HasActivePassive("Open Stance") ? 1.25f : 1f);
 
-            GateDuration = FighterGates.DurationTicks(spent, durationMult);
-            GateTicksLeft = GateDuration;
+            // The timer this sacrifice sets -- never shorter than what the last one left.
+            int duration = FighterGates.DurationTicks(spent, durationMult);
+
+            GateTicksLeft = fresh ? duration : System.Math.Max(GateTicksLeft, duration);
+            GateDuration = GateTicksLeft;
             openingTicks = GateOpeningUI.TicksFor(gate);
 
             SoundEngine.PlaySound(
@@ -256,7 +283,7 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The gate's power: set HERE, before the frame's item use (a stat written in PostUpdate
+        // The gates' power: set HERE, before the frame's item use (a stat written in PostUpdate
         // reaches the tooltip and never a punch -- see FighterPlayer).
         public override void PostUpdateEquips()
         {
@@ -292,14 +319,16 @@ namespace Eternia.Content.Players
             if (!GateOpen)
             {
                 GateTier = 0;
+                GateSpent = 0;
                 return;
             }
 
-            // Only the promoted Peleador holds a gate; lose the Soul and it closes at once.
+            // Only the promoted Peleador holds a gate; lose the Soul and they all close at once.
             if (!Player.GetModPlayer<FighterPlayer>().IsActiveFighter())
             {
                 GateTier = 0;
                 GateTicksLeft = 0;
+                GateSpent = 0;
                 return;
             }
 
@@ -325,19 +354,26 @@ namespace Eternia.Content.Players
             }
         }
 
-        // Gate of Dusk: the last gate closes with a Gancho of its own, worth the chain rebuilt
-        // inside it, at the nearest foe in reach -- and the chain is NOT spent for it.
+        // The timer ran out: every gate closes together and the rest between chains begins --
+        // a beat and a half, half a second less with Ring General (deep Combo node). Gate of
+        // Dusk: the last gate closes with a Gancho of its own, worth the chain rebuilt inside
+        // it, at the nearest foe in reach -- and the chain is NOT spent for it.
         private void CloseGate()
         {
             int gate = GateTier;
             GateTier = 0;
+            GateSpent = 0;
+
+            var fighter = Player.GetModPlayer<FighterPlayer>();
+
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(
+                fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown);
 
             if (gate < 5)
             {
                 return;
             }
 
-            var fighter = Player.GetModPlayer<FighterPlayer>();
             float radius = Radius();
             NPC nearest = null;
             float best = radius;

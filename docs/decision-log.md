@@ -22,6 +22,32 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Un estado por escalones se sube ESCALON A ESCALON: las Puertas abren una tras otra
+
+- Estado: Aceptada (dueno: "cuando llegaras a tope de tu combo lo sacrifiques no importa cuanto
+  sea y te de un buffo, entonces cuando sea la segunda vez el primer buffo se te conserva y se
+  te agrega otro"). Reemplaza la parte "que Puerta abres lo decide cuanto gastaste" de la
+  decision de las Puertas del 16-09; el resto de aquella (estado, no golpe; cinco nombres; la
+  escalera crece con el mundo) sigue en pie.
+- Contexto: elegir la Puerta por el tamano de un solo gasto ataba las Puertas altas a topes de
+  32-40 (accesorios, sets, nodo) y hacia de cada apertura un evento aislado. La idea del dueno
+  es Rock Lee: el precio de cada Puerta es el mismo gesto -- llegar al tope y sacrificarlo -- y
+  lo que sube es cuantas veces seguidas lo haces.
+- Decision: la tecla solo actua al tope, sea cual sea; cada sacrificio abre la siguiente Puerta
+  encima de las abiertas (que se conservan), la fuerza acumula lo sacrificado, el reloj lo fija
+  el ultimo sacrificio y todas cierran juntas; en la ultima Puerta del mundo un sacrificio la
+  aviva. El descanso empieza al cerrar, no al abrir.
+- Regla general: cuando una mecanica tiene escalones con nombre, el precio de cada escalon es
+  REPETIR el gesto base, no un gesto mas grande; asi el jugador con tope 20 y el de tope 50 suben
+  la misma escalera, y el tope alto se nota en fuerza, no en acceso. Y la tecla de una subclase
+  nunca esta en descanso mientras su estado esta abierto si el estado se construye por pasos.
+- Consecuencias: encadenar exige volver al tope dentro del reloj (unos diez punetazos con
+  Breath); si en juego no da tiempo, subir BaseDurationTicks antes que bajar el tope. Se prueba
+  jugando.
+- Archivos relacionados: Content\Players\FighterSkillPlayer.cs, Content\Progression\FighterGates.cs,
+  Content\UI\FighterComboUI.cs, Content\Systems\AwakeningCeremony.cs, Content\NPCs\EternalNPC.cs,
+  tests\FighterComboSourceSmokeTest.ps1, tests\FighterPassSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Una rama de veinte nodos no crece: los nodos nuevos sustituyen a los flojos
 
 - Estado: Aceptada (dueno: "si hazle commit" a los nodos de Puerta y a que Titanfist toque la Puerta).

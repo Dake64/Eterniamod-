@@ -124,7 +124,7 @@ namespace Eternia.Content.Systems
                 // WARRIOR
                 "Fighter" => ("COMBO",
                     "Every blow feeds the chain. Never let it break.",
-                    "Land fist hits without pausing to build Combo, then press {KEY} to spend it all and OPEN A GATE: the more you spend, the stronger and longer the gate, and every punch inside it rebuilds the chain. The Gancho flies at your cursor as the opening blow.",
+                    "Land fist hits without pausing to build Combo. At MAX Combo press {KEY} to SACRIFICE the whole chain and OPEN A GATE: every punch inside it rebuilds the chain, and when you reach max again the NEXT gate opens on top of the first, which stays. The Gancho flies at your cursor with every sacrifice.",
                     new Color(255, 160, 60)),
                 "Swordsman" => ("CRIMSON TRAIL",
                     "Open the wound, then bank the blood.",
@@ -239,8 +239,8 @@ namespace Eternia.Content.Systems
                     ? $"Crimson Execution now reaches 50 tiles and outright KILLS anything under 25% life (more with Soul Ascension). Bosses are exempt. Trail builds {gain}% faster."
                     : $"Crimson Execution now bleeds everything within 32 tiles BY ITSELF: what already bled takes the cut, the rest is OPENED for your next press, and every wound pays you. Trail builds {gain}% faster.",
                 "Fighter" => final
-                    ? $"The FIFTH GATE opens: past 40 Combo, the Gate of Dusk closes with a Gancho of its own at the nearest foe. Combo caps {3 * steps} higher and the chain holds {window} longer."
-                    : $"The FOURTH GATE opens: past 32 Combo, the Gate of Bone -- 15% damage reduction and no knockback while it is open. Combo caps {3 * steps} higher and the chain holds {window} longer.",
+                    ? $"The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk, which closes with a Gancho of its own at the nearest foe. Combo caps {3 * steps} higher and the chain holds {window} longer."
+                    : $"The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone -- 15% damage reduction and no knockback while it is open. Combo caps {3 * steps} higher and the chain holds {window} longer.",
                 "Guardian" => $"Your aura hits {power}% harder and reaches {12 * steps}% further.",
 
                 // MAGE
