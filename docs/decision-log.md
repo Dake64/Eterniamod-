@@ -22,6 +22,29 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Una version se cierra con el .tmod subido, no con lo commiteado
+
+- Estado: Aceptada (tras "verifica todo de la 0.3").
+- Contexto: el CHANGELOG de la 0.2 se fue escribiendo conforme se commiteaba, dando por hecho
+  que la 0.2 se publicaria al final del dia. El dueno la habia subido a las 12:00 del 16-09
+  (commit eeb8876), y todo lo posterior --el grueso del Peleador-- quedo atribuido a una
+  version que no lo contiene. Un jugador que leyera el CHANGELOG con la 0.2 instalada no
+  encontraria nada de eso.
+- Decision: el CHANGELOG describe lo que hay en el .tmod subido a Steam. Cuando el dueno diga
+  "ya publique", ANTES de cerrar la version se comprueba que build se subio: las notas de
+  cambios de la pagina (fecha y hora de cada subida) y la copia local del Workshop
+  (`steamapps/workshop/content/1281930/3801748753/<tml>/Eternia.tmod`: el description.txt
+  que lleva dentro identifica el commit). Lo que no este en ese build pasa a la version
+  siguiente. Mientras una version esta abierta, su entrada en el CHANGELOG es lo que SALDRA
+  en ella, y se revisa contra el build en el momento de publicar.
+- Ademas: la subida de la 0.2 no cambio la descripcion de la pagina (sigue la de la 0.1). No
+  contar con que tML la refresque: tras publicar, mirar la pagina y, si hace falta, pegar
+  description_workshop.txt a mano en Editar > Descripcion.
+- Consecuencias: description_workshop.txt y description.txt corregidos (0.2 con sus cuatro
+  puntos reales, el resto en 0.3); la memoria de la IA registra fecha y commit de cada subida.
+- Archivos relacionados: description_workshop.txt, description.txt, docs/change-log.md,
+  tests/ModMetadataSourceSmokeTest.ps1.
+
 ## 2026-09-17 - La luz vive en el renderizador, no en cada sprite
 
 - Estado: Aceptada (dueno: "no podemos hacer algo para mejorar los sprites y las animaciones?").

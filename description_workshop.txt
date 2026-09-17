@@ -61,16 +61,41 @@ STATE OF THE MOD (0.3) -- what works, honestly
 
 CHANGELOG
 0.3 (2026-09-17)
-- 0.2 went live today; the next changes land here.
+- Fighter: the Remate OPENS THE GATES, like Rock Lee (it was a shockwave). At MAX Combo the
+  skill key sacrifices the whole chain to open the first gate; at max again the NEXT gate opens
+  on top of it. Five named gates, one sacrifice each: Breath (+1 Combo per punch), Pulse
+  (punches burst half their damage around the foe), Blood (punches heal 1.5%), Bone (from
+  Plantera: no knockback, immune to debuffs), Dusk (from the Moon Lord: closes with a Gancho).
+  Power grows with every Combo sacrificed plus a step per gate (the first gate is about +40%
+  damage with a base chain, the fifth +110%); you transform, the punch grows, from the third
+  gate every hit rocks the camera, and opening a gate is a ceremony that grows with the gate.
+  The Gancho -- a huge fist thrown at your cursor -- flies with every sacrifice.
+- Fighter: the Combo branch works for any Warrior BEFORE the promotion, like the Bleed one;
+  the punch does full damage out to ten tiles; the Combo's damage is a melee stat (the weapon
+  tooltip climbs with the chain); Flow State, Perfect Rhythm, Rope-a-Dope and Perpetual Motion
+  really apply now; the window bleeds out faster the longer you go without hitting; a new
+  Combo readout (the count pops per hit, MAX in gold, a GATE tag, a window meter that reddens).
+- Fighter: the tree and the armour extend the gates -- Open Stance (gates last 25% longer),
+  Inner Gate (gates 25% stronger), Sure Footing slows the window's drain 30%; Knockout folds
+  into Follow-Through, Haymaker is retired (points refunded on load); Titanfist: gates last
+  25% longer. The three hardmode sets look like a ladder now, none like the pre-hardmode one:
+  Ironknuckle a headband and ridged steel-blue plate, Ironchain dark iron mail with rust and
+  crimson, Titanfist violet steel with a crest of gold flames.
+- The FIGHTER is the second finished subclass (the Eternal no longer warns about it).
+- Stats panel: click +1, right-click +10, Shift-click all. A stat that does nothing for your
+  class is dimmed and says why; an advice line names the order your class or subclass wants;
+  the panel says points are permanent.
+- The Soul page is a character sheet: who you are (Soul, subclass and its tier, level, the
+  mechanic as a gauge, the skill, your affinities, your points) and what you are (offense,
+  defense and mobility totals), every number with where it comes from on hover.
+- Every sprite relit with a real top-left light across each form (warm highlights, cool
+  shadows, contact shadows under parts) instead of a flat colour with a bright edge, and the
+  punch flies knuckles first with a thrust and afterimages.
 0.2 (2026-09-16)
-- First Steps guidance for new characters. The FIGHTER finished as the second subclass: thirteen
-  fists with their own punch and signature, the Combo working before the promotion and as a
-  melee stat, a ten-tile point-blank, an accelerating window drain and a new readout, the
-  Remate that OPENS THE GATES (five named gates, one sacrifice at max Combo each, a ceremony
-  that grows with the gate, a real power-up with the tree and the armour extending it), three
-  hardmode sets with their own looks. The stats panel (bulk spending, relevance per class, one
-  source for every number) and the Soul page as a character sheet. Every sprite relit. HUD:
-  the EXP bar and class panel clear of the open inventory; the Eternal warns about unfinished
-  subclasses. Full notes: docs/change-log.md on GitHub.
+- First Steps for new characters: an on-screen checklist and a chat line naming your real key
+  bindings. Fighter: every fist has a unique signature and throws its own punch (thirteen
+  hands); fist debuffs land on normally immune enemies. HUD: the EXP bar and the class panel
+  shrink and move clear of the open inventory. The Eternal warns you when your soul leans
+  toward a subclass still in progress.
 0.1
 - First public build.

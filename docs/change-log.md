@@ -17,6 +17,34 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - Verificacion de la 0.3: lo publicado como 0.2 es eeb8876, y el CHANGELOG lo decia mal
+
+- Dueno: "verifica todo de la 0.3". Compilacion limpia (0 avisos), 155/155 tests, build.txt 0.3,
+  las dos descripciones con STATE (0.3) y la entrada 0.3, docs y memoria al dia. Lo que NO
+  cuadraba estaba fuera del repo:
+  - Las notas de cambios de Steam (id 3801748753) tienen dos subidas: 0.1 el 14-09 y 0.2 el
+    **16-09 a las 12:00**. La copia del Workshop en `steamapps/workshop/content/1281930/` es un
+    .tmod 0.2 cuyo description.txt es byte a byte el de eeb8876 (16-09 11:58). Es decir: la 0.2
+    publicada = First Steps, firmas de los punos, barra de EXP y aviso del Eterno. NADA de lo
+    hecho desde las 12:31 del 16-09 (Combo pre-hardmode, alcance, Gancho, puertas, ceremonia,
+    nodos, armaduras, panel de stats, ficha, Peleador terminado, relumbrado, Sangre 1.5%) esta
+    publicado, aunque el CHANGELOG lo atribuia a la 0.2 (se escribio conforme se hacia, dando
+    por hecho que la 0.2 se subiria al final). "Ya publique la 0.2, me pase" era eso: la habia
+    subido antes de todo el dia de trabajo.
+  - Movido al bloque 0.3 en description_workshop.txt (7 061 caracteres, 839 de margen) y en
+    description.txt; la 0.2 queda con sus cuatro puntos reales.
+  - La pagina del Workshop sigue mostrando la descripcion de la 0.1 (commit 37a603c: "Twelve
+    subclasses", sin FIRST STEPS, sin GUIDES, sin STATE ni CHANGELOG): la subida de la 0.2 no
+    la cambio. Hasta que se pegue a mano en Steam (Editar > Descripcion, el contenido de
+    description_workshop.txt), la pagina no dice nada de lo que se escribio para ella. Al
+    publicar la 0.3, comprobar si tML la refresca; si no, pegarla a mano en cada version.
+  - Mods/ETERNIA.tmod es un build 0.2 de las 16:00 de hoy: sin relumbrado de 538 sprites,
+    sin Sangre 1.5% y sin el Peleador terminado. Hace falta Build + Reload para ver la 0.3.
+- Regla (decision-log): una version se cierra con lo que hay en el .tmod subido, no con lo
+  commiteado; cuando el dueno diga "ya publique", mirar las notas de cambios de Steam y la copia
+  del Workshop antes de mover el CHANGELOG.
+- Verificacion: ModMetadata y ReleaseState en verde; la bateria completa 155/155.
+
 ## 2026-09-17 - 0.2 publicada; se abre la 0.3
 
 - Dueno: "ya publique la 0.2". build.txt pasa a 0.3; las dos descripciones abren la entrada
