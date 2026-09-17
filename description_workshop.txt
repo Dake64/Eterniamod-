@@ -22,8 +22,8 @@ More than progression:
   Soul core that ruptures as they break.
 - The Boss Codex: a bestiary that tracks your kills, fastest clears, highest rarity faced, and
   every boss's real drops and drop rates.
-- Class potions and subclass mechanic tonics, plus Soul Ascension -- a permanent, respec-proof way
-  to strengthen your Soul itself.
+- Class potions, mechanic tonics and Soul Ascension, a permanent, respec-proof way to
+  strengthen your Soul itself.
 
 Soul rules are strict by design: using the wrong weapon class while bound to a class Soul is heavily
 punished, and owning a class Soul without keeping one active weakens the player.
@@ -68,18 +68,16 @@ CHANGELOG
 - Fighter: every fist has a unique signature (a jab, a pierce, Midas, spores, heat, a feast,
   footwork, icicles, light, a shadow punch, plague, gravity, fury) and throws its own punch --
   thirteen hands. Fist debuffs land on normally immune enemies.
-- HUD: the EXP bar and the class panel shrink and slide clear of the inventory's coin and
-  ammo columns while the inventory is open.
-- The Eternal warns you when your soul leans toward a subclass that is still in progress,
-  before the Wall of Flesh seals it.
+- HUD: the EXP bar and the class panel shrink and move clear of the open inventory.
+- The Eternal warns you when your soul leans toward a subclass still in progress.
 - Fighter: the Combo passive branch works for any Warrior BEFORE the promotion (damage, attack
   speed and move speed per Combo point, cap, window, conservation), like the Bleed branch; the
   Combo counter shows for any Warrior. The Remate and the deepening stay the promoted Fighter's.
 - Fighter: the punch's full-damage range is ten tiles now (it was under four); 80 % to twenty,
-  65 % to thirty-five, 50 % beyond. Point-blank Combo generation reads the same ten tiles.
+  65 % to thirty-five, 50 % beyond.
 - Fighter: the Combo's damage (Combo Instinct, Limit Breaker) is a melee damage stat now, so
   the weapon's tooltip damage climbs with the chain. Flow State, Rope-a-Dope and Perpetual
-  Motion now really apply: they were set a frame too late and only ever reached the tooltip.
+  Motion now really apply (they were set a frame too late).
 - Fighter: stop hitting and the Combo window bleeds out FASTER -- half a second of grace, then
   the drain accelerates (a 2.5 s window is gone in about 1.4 s); the passive tree will be able
   to slow it. New Combo readout: the count pops on every hit and climbs to gold at MAX, a
@@ -104,9 +102,12 @@ CHANGELOG
 - Fighter: opening a gate is a ceremony that grows with the gate (rings, a wash of colour, a
   camera punch, the gate's name over you; a pillar from the third, a roar from the fourth, a
   flare at the fifth).
-- Fighter: the tree and the armour extend the gates. New nodes Open Stance (gates last 25%
-  longer) and Inner Gate (gates 25% stronger); Sure Footing now slows the window's drain by 30%
-  (its hit clause was dead behind Thousand Cuts); Knockout folds into Follow-Through; Haymaker
-  is retired (its points come back on load). Titanfist: gates last 25% longer.
+- Fighter: the tree and the armour extend the gates: new nodes Open Stance (gates last 25%
+  longer) and Inner Gate (gates 25% stronger), Sure Footing slows the window's drain 30%,
+  Knockout folds into Follow-Through, Haymaker is retired (points refunded on load).
+  Titanfist: gates last 25% longer.
+- Fighter: the three hardmode sets look like a ladder now, none like the pre-hardmode one:
+  Ironknuckle a headband, ridged steel-blue plate and wrapped legs; Ironchain dark iron mail
+  with rust and crimson; Titanfist violet steel with gold horns and a gold core.
 0.1
 - First public build.

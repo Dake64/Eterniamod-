@@ -61,4 +61,56 @@ foreach ($gate in @("IsActiveInfinityMage")) {
     }
 }
 
+# --- A ladder LOOKS like a ladder (2026-09-17) ----------------------------------------------
+# Owner: "las armaduras del hardmode del peleador no podrias hacerlas diferente el sprite? por
+# ejemplo la del espadachin se ven todas diferentes... que no se parecieran a las de pre-
+# hardmode". The three Fighter hardmode sets were three grey suits, two of them in the
+# pre-hardmode set's silhouette. Rule, read from the generator's set table (tools/gen_armor.ps1,
+# the single source of every set's families and palette): within a subclass's ladder -- the
+# pre-hardmode set it wears included -- any two sets differ in at least two of their three
+# piece families AND are painted apart: a different hue (when both have one), a different
+# saturation or lightness, or accents of a different hue. Three greys with different shapes
+# read as one set; one shape in three colours reads as one set.
+$gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_armor.ps1")
+function SetRow($name) {
+    $m = [regex]::Match($gen, "@\{n='$name';[^\n]*helm='([^']*)';\s*hopt='([^']*)';\s*chest='([^']*)';(?:\s*ctorso='[^']*';)?\s*legs='([^']*)';\s*m='([0-9A-Fa-f]{6})';[^\n]*a='([0-9A-Fa-f]{6})'")
+    if (-not $m.Success) { throw "tools/gen_armor.ps1 has no set row for $name." }
+    @{ Name = $name; Helm = $m.Groups[1].Value + "/" + $m.Groups[2].Value; Chest = $m.Groups[3].Value; Legs = $m.Groups[4].Value; Main = $m.Groups[5].Value; Accent = $m.Groups[6].Value }
+}
+function Hsl($hex) {
+    $r = [Convert]::ToInt32($hex.Substring(0, 2), 16) / 255.0; $g = [Convert]::ToInt32($hex.Substring(2, 2), 16) / 255.0; $b = [Convert]::ToInt32($hex.Substring(4, 2), 16) / 255.0
+    $max = [Math]::Max($r, [Math]::Max($g, $b)); $min = [Math]::Min($r, [Math]::Min($g, $b)); $l = ($max + $min) / 2.0
+    if ($max -eq $min) { return @{ H = 0.0; S = 0.0; L = $l } }
+    $d = $max - $min
+    $s = if ($l -gt 0.5) { $d / (2.0 - $max - $min) } else { $d / ($max + $min) }
+    $h = if ($max -eq $r) { (($g - $b) / $d) % 6 } elseif ($max -eq $g) { (($b - $r) / $d) + 2 } else { (($r - $g) / $d) + 4 }
+    $h = $h * 60.0; if ($h -lt 0) { $h += 360.0 }
+    @{ H = $h; S = $s; L = $l }
+}
+function HueGap($a, $b) { $d = [Math]::Abs($a - $b); [Math]::Min($d, 360.0 - $d) }
+function PaintedApart($a, $b) {
+    $ma = Hsl $a.Main; $mb = Hsl $b.Main; $aa = Hsl $a.Accent; $ab = Hsl $b.Accent
+    if ($ma.S -ge 0.10 -and $mb.S -ge 0.10 -and (HueGap $ma.H $mb.H) -ge 30) { return $true }
+    if ([Math]::Abs($ma.S - $mb.S) -ge 0.18) { return $true }
+    if ([Math]::Abs($ma.L - $mb.L) -ge 0.20) { return $true }
+    if ((HueGap $aa.H $ab.H) -ge 40) { return $true }
+    $false
+}
+foreach ($ladder in @(
+    @{ Sub = "Fighter";   Sets = @("Steelbound", "Ironknuckle", "Ironchain", "Titanfist") },
+    @{ Sub = "Swordsman"; Sets = @("Hemocarnage", "Gorewrought", "Carnifex") })) {
+    $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
+    for ($i = 0; $i -lt $rows.Count; $i++) {
+        for ($j = $i + 1; $j -lt $rows.Count; $j++) {
+            $a = $rows[$i]; $b = $rows[$j]
+            $differ = 0
+            if ($a.Helm -ne $b.Helm) { $differ++ }
+            if ($a.Chest -ne $b.Chest) { $differ++ }
+            if ($a.Legs -ne $b.Legs) { $differ++ }
+            if ($differ -lt 2) { throw "$($ladder.Sub) ladder: $($a.Name) and $($b.Name) share $((3 - $differ)) of 3 piece families ($($a.Helm) / $($a.Chest) / $($a.Legs) vs $($b.Helm) / $($b.Chest) / $($b.Legs)); a ladder's sets must differ in at least two." }
+            if (-not (PaintedApart $a $b)) { throw "$($ladder.Sub) ladder: $($a.Name) ($($a.Main), accent $($a.Accent)) and $($b.Name) ($($b.Main), accent $($b.Accent)) are painted alike (same hue, saturation, lightness and accent hue); a ladder's sets must be painted apart." }
+        }
+    }
+}
+
 Write-Host "Subclass armor source smoke test passed."

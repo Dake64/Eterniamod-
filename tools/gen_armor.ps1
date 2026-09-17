@@ -29,7 +29,7 @@ Initialize-VanillaMasks $repoRoot
 
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
-# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem optic brimhat
+# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band) optic brimhat
 #                beastskull ritualmask
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
@@ -43,10 +43,10 @@ $sets = @(
  @{n='Aetherium';    hc='AetheriumHelm';    cc='AetheriumChest';    lc='AetheriumGreaves';    helm='crownhelm';  hopt='';        chest='corearmor';     legs='techgreaves'; m='4A8AC8';k='2A5A94';b='C8B268';s='12283F';h='9AD0F8';a='F0F4FF';o='081420'},
 
  @{n='Steelbound';   hc='SteelboundHelm';   cc='SteelboundChest';   lc='SteelboundGreaves';   helm='greathelm';  hopt='rivets';  chest='bracedplate';   legs='tassets';     m='8A5030';k='5A3018';b='4A3524';s='2A1408';h='C08050';a='D8A030';o='180A04'},
- @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='demonhorn';  hopt='';        chest='pauldronplate'; legs='tassets';     m='6E7480';k='474C58';b='3E2E22';s='24272E';h='A8B0BC';a='C43838';o='121418'},
+ @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='diadem';     hopt='band';    chest='chitin';        legs='wraps';       m='4E5A70';k='323A4A';b='9A6A3C';s='1C2030';h='8A98B4';a='FF9A30';o='10141C'},
  @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
- @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A5E68';k='3A3E48';b='6A3A20';s='1A1C22';h='9098A4';a='B84040';o='0E1014'},
-@{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='crownhelm';  hopt='';        chest='bracedplate';   legs='tassets';     m='4A4A52';k='2C2C34';b='C8A040';s='141418';h='8A8A96';a='FFC850';o='0A0A0E'},
+ @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A4E48';k='36302C';b='8A3A2A';s='1C1814';h='9A8E86';a='E03848';o='0E0C0A'},
+ @{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='demonhorn';  hopt='';        chest='corearmor';     legs='techgreaves'; m='4A4060';k='2C2640';b='D0A848';s='16121E';h='8C82AC';a='FFD060';o='0A0812'},
  @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
  @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
  @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
@@ -159,7 +159,13 @@ function DrawHelm($g,$fam,$opt,$dy){
     }
     'diadem' {
       Fill $g 6 (6+$dy) 14 (6+$dy) 'A'; Fill $g 8 (6+$dy) 10 (6+$dy) 'A1'; Put $g 6 (6+$dy) 'A0'; Put $g 14 (6+$dy) 'A0'
-      Line $g @(@(8,5),@(10,5),@(10,4),@(12,5)) 'A' $dy; Put $g 10 (3+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0'
+      if ($opt -eq 'band') {
+        # a fighter's headband: the same band, no peak, two tails knotted at the back and trailing (Ironknuckle)
+        Fill $g 6 (7+$dy) 14 (7+$dy) 'A0'; Put $g 9 (7+$dy) 'A'; Put $g 12 (7+$dy) 'A'
+        Line $g @(@(5,7),@(4,8),@(4,9),@(3,10)) 'A' $dy; Put $g 5 (8+$dy) 'A0'; Put $g 3 (11+$dy) 'A0'; Put $g 5 (9+$dy) 'A1'
+      } else {
+        Line $g @(@(8,5),@(10,5),@(10,4),@(12,5)) 'A' $dy; Put $g 10 (3+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0'
+      }
       Put $g 13 (6+$dy) 'W'
     }
     'optic' {

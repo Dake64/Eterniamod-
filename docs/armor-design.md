@@ -40,7 +40,7 @@ el doble de tamaño que la cabeza, y sin peto ni piernas propios (pedían ranura
 
 | Pieza | Familias |
 | --- | --- |
-| Casco | `greathelm` (crest / tall / fin / rivets), `crownhelm`, `wingedhelm`, `demonhorn`, `coif`, `deephood` (peak / wide / tail / tatty / crownpeak / feather / lens), `diadem`, `optic` (antenna / visor), `brimhat`, `beastskull` (horn / tusks), `ritualmask` |
+| Casco | `greathelm` (crest / tall / fin / rivets), `crownhelm`, `wingedhelm`, `demonhorn`, `coif`, `deephood` (peak / wide / tail / tatty / crownpeak / feather / lens), `diadem` (band), `optic` (antenna / visor), `brimhat`, `beastskull` (horn / tusks), `ritualmask` |
 | Peto | `pauldronplate`, `bracedplate`, `chitin`, `corearmor`, `chainmail`, `aegis`, `robeflow`, `mantle`, `tatters`, `cape` (+`_Back`), `rig`, `duster` |
 | Piernas | `tassets`, `spurred`, `wraps`, `techgreaves`, `robehem` |
 
@@ -187,7 +187,23 @@ existen porque dos sets llegaron a compartir la silueta completa. La respuesta f
 un peto que dijera su concepto — correas remachadas, malla, esclavina, gabán, broquel, harapos —
 en vez de reasignarle uno ajeno.
 
+**La escalera de una subclase se ve como escalera (17-09-2026).** Dueño: "las armaduras del
+hardmode del peleador no podrías hacerlas diferente el sprite? la del espadachín se ven todas
+diferentes... que no se parecieran a las de pre-hardmode". Los tres sets hardmode del Peleador
+eran tres trajes grises, dos de ellos con la silueta exacta del Steelbound (yelmo cerrado, placa,
+faldones): familias distintas no bastaron porque **la paleta pesa más que la silueta** en una
+lectura rápida, y tres grises son un solo set. Regla, pineada en
+`tests/SubclassArmorSourceSmokeTest.ps1` leyendo la tabla del generador: dentro de la escalera
+de una subclase (incluido el set pre-hardmode que lleva), dos sets cualesquiera difieren en **al
+menos dos de las tres familias** y están **pintados aparte** (otro matiz cuando los dos lo tienen,
+otra saturación o luminosidad, o acentos de otro matiz). El Peleador quedó: Steelbound bronce
+(yelmo/placa/faldones) → Ironknuckle azul acero con cinta naranja (cabeza descubierta/acanalado/
+vendas) → Ironchain hierro oscuro con óxido y carmesí (cofia/malla/espuelas) → Titanfist acero
+violeta con oro (cuernos/núcleo/grebas). Los acentos siguen a las Puertas: Aliento naranja,
+Sangre carmesí, Ocaso oro.
+
 ## 3. Progresión
+
 
 El nivel se lee por **cantidad de piezas en la silueta**, no por saturación:
 
@@ -225,10 +241,10 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 | Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
 |---|---|---|---|---|---|
 | **Steelbound** | greathelm · bracedplate · tassets | `8A5030` | `4A3524` | `D8A030` | Hierro remachado, correas de cuero |
-| **Ironknuckle** | demonhorn · pauldronplate · tassets | `6E7480` | `3E2E22` | `C43838` | Cuernos cortos, puños reforzados, cuero muy oscuro |
+| **Ironknuckle** | diadem (band) · chitin · wraps | `4E5A70` | `9A6A3C` | `FF9A30` | El púgil: cabeza descubierta con cinta naranja de dos colas, peto acanalado azul acero con guanteletes de hierro, piernas vendadas de cuero. Peleador, primer peldaño (Adamantita). Desde el 17-09-2026 (era un yelmo cornudo gris con placa y faldones, la silueta del Steelbound) |
 | **Wardplate** | greathelm · corearmor · spurred | `4A6E9A` | `8A6A2E` | `E8D070` | Guardia: escudo hecho armadura, con roble y latón |
-| **Ironchain** | coif · chainmail · spurred | `5A5E68` | `6A3A20` | `B84040` | Cadena y placa carcelaria, óxido en las juntas. Peleador, segundo peldaño (Hallowed) desde el 13-09-2026 |
-| **Titanfist** | crownhelm · bracedplate · tassets | `4A4A52` | `C8A040` | `FFC850` | Acero negro con corona y correas de oro: el campeón. Peleador, peldaño definitivo pre-Moon Lord (Beetle Husk + Nullsteel) |
+| **Ironchain** | coif · chainmail · spurred | `5A4E48` | `8A3A2A` | `E03848` | Cota y capucha de malla en hierro oscuro y cálido, banda y juntas de óxido, espuela carmesí. Peleador, segundo peldaño (Hallowed) desde el 13-09-2026; repintado el 17-09-2026 (era gris, como sus vecinos) |
+| **Titanfist** | demonhorn · corearmor · techgreaves | `4A4060` | `D0A848` | `FFD060` | El titán: acero violeta del Nullsteel con cuernos de oro, un núcleo de oro encendido en el pecho (la Puerta que arde dentro) y grebas con franja de oro. Peleador, peldaño definitivo pre-Moon Lord (Beetle Husk + Nullsteel). Desde el 17-09-2026 (era corona, placa y faldones negros: la silueta del Steelbound) |
 | **Hemocarnage** | demonhorn · chitin · spurred | `8A1420` | `B0A488` | `FF6070` | Armadura que sangra: placas como costillar sobre hueso. Espadachín, primer peldaño (Adamantita) |
 | **Gorewrought** | greathelm (plume) · bracedplate · tassets | `6E1A34` | `D8C4A0` | `F0C050` | Placa color vino con correas de hueso y un penacho dorado que barre hacia atrás. Espadachín, segundo peldaño (Hallowed) |
 | **Carnifex** | deephood (ironmask) · cape (plate) · tassets | `2E262E` | `7A0C18` | `FF2038` | El verdugo: capucha negra sobre máscara de hierro con una sola ranura encendida, placa negra, capa de sangre. Espadachín, peldaño definitivo pre-Moon Lord (Beetle Husk + Nullsteel) |

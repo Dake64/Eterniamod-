@@ -192,6 +192,14 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 
 ## 6. Armadura — la escalera del Peleador (tres sets, tres identidades)
 
+Y tres **aspectos** (desde el 17‑09‑2026; antes los tres de hardmode eran trajes grises con la
+silueta del Steelbound): **Ironknuckle** es el púgil — cabeza descubierta con una cinta naranja de
+dos colas, peto acanalado azul acero, guanteletes de hierro y piernas vendadas; **Ironchain** es
+la cota — cofia y malla de hierro oscuro con óxido y una espuela carmesí; **Titanfist** es el titán
+— acero violeta del Nullsteel con cuernos de oro, un núcleo de oro encendido en el pecho y grebas
+con franja de oro. Los acentos siguen a las Puertas: naranja (Aliento), carmesí (Sangre), oro
+(Ocaso).
+
 1. **Steelbound** (pre‑HM: 14/20 hellstone + cuero; 23 def): +3 de tope y +1 s. Sirve a cualquier
    Guerrero.
 2. **Ironknuckle** (Adamantita/Titanio + Almas de Noche; 40 def) — *la cadena*: +8 de tope y +2 s de

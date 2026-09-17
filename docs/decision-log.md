@@ -22,6 +22,25 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - La paleta pesa mas que la silueta: una escalera de sets se pinta aparte
+
+- Estado: Aceptada (dueno: "que no se parecieran... la del espadachin se ven todas diferentes").
+- Contexto: los tres sets hardmode del Peleador tenian familias distintas entre si pero tres
+  grises, y dos de ellos la silueta del set pre-hardmode. El dueno los leyo como "iguales" y
+  "como el de pre-hardmode". Los del Espadachin, con dos familias compartidas entre dos de
+  ellos pero vino / carmesi / negro, los leyo como "todos diferentes".
+- Decision: dentro de la escalera de una subclase (con el set pre-hardmode que lleva), dos
+  sets cualesquiera difieren en al menos dos de tres familias y estan pintados aparte (matiz,
+  saturacion, luminosidad o acento). Los acentos del Peleador siguen a sus Puertas (naranja,
+  carmesi, oro), para que la armadura cuente la misma historia que la mecanica.
+- Regla general: en una lectura rapida a escala de juego la paleta decide antes que la forma;
+  cuando dos sets tienen que distinguirse, primero se separan de color (matiz o saturacion), y
+  luego de silueta. Tres grises con formas distintas son un solo set.
+- Consecuencias: el test SubclassArmor lee la tabla del generador y falla si una escalera se
+  repite; anadir un set a una escalera obliga a elegirle color y familias que no choquen.
+- Archivos relacionados: tools\gen_armor.ps1, docs\armor-design.md,
+  tests\SubclassArmorSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Un power-up se siente en tres sitios: los numeros, el cuerpo y el golpe
 
 - Estado: Aceptada (dueno: "las puertas estan bien lo que te dan pero no siento que sea un

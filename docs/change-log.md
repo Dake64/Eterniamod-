@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - La escalera del Peleador se ve como escalera: tres sets hardmode con tres aspectos
+
+- Dueno: "las armaduras del hardmode del peleador no podrias hacerlas diferente el sprite? por
+  ejemplo la del espadachin se ven todas diferentes y me gustaria que hicieras lo mismo, que no
+  se parecieran a las de prehardmode".
+- Diagnostico (tabla de tools\gen_armor.ps1): Ironknuckle demonhorn/pauldronplate/tassets gris
+  6E7480, Ironchain coif/chainmail/spurred gris 5A5E68, Titanfist crownhelm/bracedplate/tassets
+  gris 4A4A52 -- tres grises, y Titanfist con el peto y las piernas del Steelbound (greathelm/
+  bracedplate/tassets bronce). Las familias distintas no bastaban: la paleta pesa mas.
+- Nuevas filas (solo cambia la tabla; el generador es la unica fuente, 2x2 puro):
+  * Ironknuckle = diadem (band, opcion nueva: cinta sin pico con dos colas atras) / chitin /
+    wraps; m 4E5A70 azul acero, b 9A6A3C cuero, a FF9A30 naranja (Aliento). El pugil: cabeza
+    descubierta, peto acanalado, guanteletes de hierro, piernas vendadas.
+  * Ironchain = coif / chainmail / spurred (familias iguales); m 5A4E48 hierro oscuro calido, b
+    8A3A2A oxido, a E03848 carmesi (Sangre).
+  * Titanfist = demonhorn / corearmor / techgreaves; m 4A4060 acero violeta (Nullsteel), b
+    D0A848 oro (cuernos), a FFD060 oro (Ocaso): el nucleo de corearmor es la Puerta que arde.
+  Regenerados los 18 PNG de los tres sets (+ docs\armor-reference); ninguno de los otros 25
+  sets cambio (el generador es determinista: se verifico regenerando antes de tocar la tabla).
+- Test (SubclassArmor): "una escalera se ve como escalera": leyendo la tabla del generador,
+  en la escalera del Peleador (Steelbound incluido) y en la del Espadachin, dos sets difieren
+  en al menos dos familias Y estan pintados aparte (matiz a >= 30 grados si ambos tienen
+  saturacion >= 0,10; o saturacion >= 0,18 aparte; o luminosidad >= 0,20; o acentos a >= 40
+  grados). Roto de tres formas (Titanfist con la silueta del Steelbound, Ironknuckle pintado
+  como Ironchain, Ironchain gris) y cazado.
+- Docs: armor-design (filas, regla, opcion band), guia (md y artefacto v15), descripciones.
+
 ## 2026-09-17 - Las Puertas son un power-up DE VERDAD: escalon por Puerta, transformacion, punetazo que crece
 
 - Dueno: "yo siento que las puertas estan bien lo que te dan pero no siento que sea un verdadero
