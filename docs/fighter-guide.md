@@ -61,6 +61,15 @@ de ventana. **Moon Lord** abre la quinta, el Ocaso — y la cadena se queda en d
 no consume ventana, +6 de tope y +2 s. Para llegar a 32 o 40 de Combo hacen falta tope (Unbroken
 Chain +10, accesorios) y ritmo; el Eternal te dice cuál es la siguiente Puerta al leer tu alma.
 
+**La apertura crece con la Puerta.** Abrir una Puerta es una ceremonia, y cada número suyo
+depende de cuál abres: anillos de polvo alrededor tuyo (uno por Puerta, cada vez más anchos y
+rápidos), un lavado del color de la Puerta en toda la pantalla (más hondo por Puerta), un golpe
+de cámara (más fuerte y más largo), y el numeral y el nombre de la Puerta sobre ti, subiendo y
+brillando (más grande y con más brillo por Puerta), con el Combo que costó debajo. Desde la
+tercera sube además un pilar de chispas; el sonido se hace más grave por Puerta y desde la cuarta
+ruge; la quinta abre con un destello blanco. La primera es un parpadeo y un empujón (medio
+segundo); la quinta, un incendio (1,2 s).
+
 En pantalla: el número y el aura cambian al color de la Puerta (naranja, brasa, carmesí, hueso,
 oro), sale su nombre y debajo del medidor de la ventana aparece un segundo medidor con el tiempo
 que le queda. Si la tecla falla, lo dice en grande:

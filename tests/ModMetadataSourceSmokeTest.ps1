@@ -45,6 +45,13 @@ foreach ($pair in @(
     if ($text -notmatch "FIRST STEPS") { throw "$($pair.Name) tells a new player the first steps (the Eternal, equip the Soul, the keys)." }
 }
 
+# Steam caps a Workshop description at 8000 characters and tModLoader refuses to publish past
+# it. The CHANGELOG grows with every change (2026-09-17: it crossed 8200), so the rule is: the
+# current version's entry in full, every older version one line, the full history in
+# docs\change-log.md on GitHub -- and this pin, with headroom, so a publish never fails on it.
+$workshopChars = $workshop.Replace("`r", "").Length
+if ($workshopChars -gt 7900) { throw "description_workshop.txt is $workshopChars characters; Steam's limit is 8000. Collapse an older CHANGELOG version to one line or tighten the current entry." }
+
 # The guides have no wiki (owner, 2026-09-16: "como podriamos mostrar las guias a los jugadores
 # porque no tengo wiki del mod"): they live in docs/ on the public GitHub repo, the root README
 # is the players' landing page, build.txt's homepage puts a "Visit the Mod's Homepage" button

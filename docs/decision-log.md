@@ -1,6 +1,3 @@
-==> standard input <==
-
-==> docs/decision-log.md <==
 # Decision log
 
 Este archivo registra decisiones de producto/arquitectura para que una IA nueva
@@ -11,7 +8,12 @@ Estados:
 - Propuesta
 - Aceptada
 - Reemplazada
-M-DD - Decision
+- Descartada
+
+Formato sugerido:
+
+```md
+## YYYY-MM-DD - Decision
 
 - Estado:
 - Contexto:
@@ -20,6 +22,27 @@ M-DD - Decision
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - La ceremonia de un estado escalonado escala con el escalon: la apertura de la Puerta
+
+- Estado: Aceptada (dueno: "que exagere la animacion depende que puerta estas abriendo de menor
+  a mayor").
+- Contexto: las cinco Puertas se abrian igual (40 particulas y un sonido). Un estado cuyo
+  poder crece por escalones sin que se VEA el escalon no se lee: abrir la 5.a con 40 de Combo
+  se sentia como abrir la 1.a con 8.
+- Decision: la apertura es una ceremonia y cada numero suyo es funcion de la puerta, no una
+  constante: duracion, lavado de pantalla, golpe de camara, tamano y brillo del nombre, anillos
+  de polvo, tono y volumen del sonido, y capas que solo aparecen desde cierta puerta (pilar
+  desde la 3.a, rugido desde la 4.a, destello blanco en la 5.a). El lado de pantalla vive en un
+  ModSystem propio (GateOpeningUI, solo el que abre); el lado de mundo junto al estado
+  (FighterSkillPlayer.OpenGate y UpdateOpening). Nada de la ceremonia toca stats.
+- Regla general: cuando una mecanica tiene escalones con nombre, su feedback (visual, sonoro,
+  de camara) debe escalar con el escalon y anadir capas nuevas en los altos, para que el
+  jugador sepa cual alcanzo sin leer un numero. Aplicar a los demas tiers/estados por escalon.
+- Consecuencias: la 1.a Puerta es un parpadeo y un empujon (medio segundo), la 5.a un incendio
+  (1,2 s). Los numeros son primera propuesta; si en juego la 5.a molesta, bajar el lavado y el
+  golpe de camara antes que quitar capas.
+- Archivos relacionados: Content\UI\GateOpeningUI.cs, Content\Players\FighterSkillPlayer.cs,
+  tests\FighterComboSourceSmokeTest.ps1, docs\fighter-guide.md.
 
 ## 2026-09-16 - Gastar el recurso de una subclase tiene que dar MAS que sostenerlo: las Puertas
 

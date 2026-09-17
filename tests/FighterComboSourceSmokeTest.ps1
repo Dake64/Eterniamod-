@@ -171,6 +171,29 @@ if ($ceremony -notmatch 'The FOURTH GATE opens: past 32 Combo, the Gate of Bone'
 if ($eternal -notmatch 'Gate of Bone will open past 32 Combo' -or $eternal -notmatch 'the Gate of Dusk, which closes with a Gancho') { throw "The Eternal tells the Peleador which gate comes next." }
 if ($comboUi -notmatch 'FighterGates\.ColorOf\(gates\.GateTier\)' -or $comboUi -notmatch '"GATE READY"' -or $comboUi -notmatch 'DrawGate\(') { throw "The Combo readout shows the open gate (its colour, its name, its time) and when one is ready." }
 
+# --- The opening grows with the gate (2026-09-17) -----------------------------------------------
+# Owner: "cada vez que abras una puerta tenga animacion y que exagere la animacion depende que
+# puerta estas abriendo de menor a mayor". Every number of the ceremony is a function of the
+# gate: the screen side (GateOpeningUI: wash, camera punch, numeral + name, the fifth's flare)
+# and the world side (OpenGate: rings, sound, the pillar in PostUpdate).
+$opening = Get-Content -Raw (Join-Path $c "UI\GateOpeningUI.cs")
+
+if ($opening -notmatch 'public static int TicksFor\(int gate\) => 22 \+ 10 \* gate;' -or $opening -notmatch 'public static float WashFor\(int gate\) => 0\.05f \+ 0\.06f \* gate;') { throw "The opening lasts longer and washes the screen deeper per gate (TicksFor, WashFor)." }
+if ($opening -notmatch 'new PunchCameraModifier\(\s*at,\s*Main\.rand\.NextVector2Unit\(\),\s*1\.5f \+ 2\.5f \* gate,\s*5f \+ gate,\s*6 \+ 5 \* gate,') { throw "The camera is punched harder and longer per gate." }
+if ($opening -notmatch 'float nameScale = 0\.9f \+ 0\.15f \* gate;' -or $opening -notmatch 'int glowCopies = 4 \+ 2 \* gate;' -or $opening -notmatch 'float glowSpread = 2f \+ gate;') { throw "The gate's name over the player is bigger and glows more per gate." }
+if ($opening -notmatch '"I", "II", "III", "IV", "V"' -or $opening -notmatch 'FighterGates\.NameOf\(gate\)\.ToUpper\(\)' -or $opening -notmatch '\$"x\{spent\}"') { throw "The opening shows the gate's numeral, its name and the Combo it cost." }
+if ($opening -notmatch 'if \(gate >= 5 && elapsed < 0\.2f\)[\s\S]{0,200}Color\.White \*') { throw "The fifth gate flares white for its first frames." }
+if ($opening -notmatch 'if \(!EterniaUI\.ShouldDrawWorldOverlay\(player\)\)' -or $opening -notmatch '"Vanilla: Mouse Text"' -or $opening -notmatch 'anchor = EterniaUI\.ClampWorldAnchored\(anchor, -200, -184, 400, 116\);') { throw "The opening draws under the mouse text, only when the world overlays do, and its name stays on screen (ClampWorldAnchored)." }
+if ($opening -notmatch 'if \(Main\.dedServ\)\s*\{\s*return;') { throw "The server has no camera to punch." }
+
+if ($skill -notmatch 'openingTicks = GateOpeningUI\.TicksFor\(gate\);' -or $skill -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{\s*GateOpeningUI\.Fire\(gate, spent, Player\.Center\);') { throw "OpenGate fires the screen-side opening for the opener only, timed by the gate." }
+if ($skill -notmatch 'for \(int ring = 1; ring <= gate; ring\+\+\)' -or $skill -notmatch 'int count = 12 \+ 6 \* gate;' -or $skill -notmatch 'direction \* \(2f \+ gate \+ ring\)') { throw "OpenGate throws one ring of dust per gate, each denser, wider and faster per gate." }
+if ($skill -notmatch 'SoundID\.Item74 with \{ Volume = 0\.6f \+ 0\.1f \* gate, Pitch = 0\.2f - 0\.12f \* gate \}' -or $skill -notmatch 'if \(gate >= 4\)[\s\S]{0,120}SoundID\.Roar') { throw "The opening's sound deepens per gate and roars from the fourth gate up." }
+$openingBody = [regex]::Match($skill, 'private void UpdateOpening\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
+if ($openingBody -notmatch 'if \(GateTier < 3\)' -or $openingBody -notmatch '-4f - 1\.5f \* GateTier' -or $openingBody -notmatch 'for \(int i = 0; i < GateTier - 1; i\+\+\)') { throw "From the third gate up a pillar of sparks rises off the player, taller and denser per gate (UpdateOpening)." }
+if ($openingBody -match 'GetDamage\(|GetAttackSpeed\(|moveSpeed \+=|endurance \+=') { throw "The opening is a show, not a stat: nothing in UpdateOpening may touch the player's stats." }
+if ($skillPost -notmatch '(?m)^\s*UpdateOpening\(\);') { throw "PostUpdate must run the opening (UpdateOpening) every frame." }
+
 # --- The drain accelerates when you stop hitting (2026-09-16) -----------------------------------
 # Owner: "que si no pegas la barra se baje mas rapido para que sientan un castigo de no pegar, en
 # un futuro la velocidad de bajada se mejorara con el arbol de pasivas". Half a second of grace,

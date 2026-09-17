@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - La apertura de la Puerta es una ceremonia que crece con la Puerta
+
+- Dueno: "cada vez que abras una puerta tenga animacion y que exagere la animacion depende que
+  puerta estas abriendo de menor a mayor".
+- Content\UI\GateOpeningUI.cs (nuevo, ModSystem; capa "Eternia: Gate Opening" antes de Vanilla:
+  Mouse Text, solo la pantalla del que abre): Fire(gate, spent, at) desde OpenGate. Dura
+  TicksFor = 22 + 10 x puerta ticks (medio segundo la 1.a, 1,2 s la 5.a). Lavado del color de
+  la puerta en toda la pantalla, WashFor = 0,05 + 0,06 x puerta de opacidad (se apaga hacia el
+  final); golpe de camara PunchCameraModifier con fuerza 1,5 + 2,5 x puerta, 5 + puerta ciclos
+  por segundo, 6 + 5 x puerta frames (no en dedServ); sobre el jugador el numeral (I-V) y el
+  nombre de la puerta en mayusculas, subiendo 24 px y con 4 + 2 x puerta copias de brillo a
+  2 + puerta px, escala 0,9 + 0,15 x puerta, y "x{gastado}" debajo; la 5.a abre con un destello
+  blanco (45 %) en el primer 20 % de la animacion. Solo con ShouldDrawWorldOverlay (un panel
+  abierto lo oculta) y el nombre pasa por ClampWorldAnchored (OverlayClamp lo pinea).
+- FighterSkillPlayer.OpenGate: un anillo de polvo por puerta (12 + 6 x puerta particulas cada
+  uno, a 10 px x anillo, velocidad 2 + puerta + anillo, escala 1,2 + 0,2 x puerta) en vez de
+  40 particulas iguales; Item74 con volumen 0,6 + 0,1 x puerta y tono 0,2 - 0,12 x puerta (mas
+  grave por puerta), Item29 desde la 2.a, Roar desde la 4.a. openingTicks = TicksFor(puerta);
+  UpdateOpening() (primero en PostUpdate) sube un pilar de chispas desde la 3.a puerta:
+  puerta - 1 particulas por tick a -4 - 1,5 x puerta de velocidad vertical. Nada de esto toca
+  stats (la regla de PostUpdateEquips sigue).
+- Tests: FighterCombo pinea TicksFor/WashFor, el golpe de camara, escala y brillo del nombre,
+  numeral + nombre + x{spent}, el destello de la 5.a, ShouldDrawWorldOverlay + capa + clamp, dedServ, Fire
+  solo para el dueno, anillos por puerta, sonido por puerta + Roar desde la 4.a, el pilar desde
+  la 3.a, sin stats en UpdateOpening, y que PostUpdate lo llame (13 pines, cada uno roto y
+  cazado). Guia (md y artefacto v10) y changelog de las descripciones.
+
 ## 2026-09-16 - El Remate abre una PUERTA (Rock Lee): cinco puertas con nombre, crecen en Plantera y Moon Lord
 
 - Dueno: "que tan viable seria gastar tu combo por una habilidad? ... que dependa de cuanto combo

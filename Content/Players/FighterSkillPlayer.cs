@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
+using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
 {
@@ -155,24 +156,94 @@ namespace Eternia.Content.Players
             }
         }
 
+        // THE OPENING. Owner, 2026-09-17: "cada vez que abras una puerta tenga animacion y que
+        // exagere la animacion depende que puerta estas abriendo de menor a mayor". Everything
+        // below scales with the gate: rings of dust (one per gate, wider and faster), a pillar
+        // of rising sparks that lasts longer per gate (PostUpdate, openingTicks), a sound that
+        // deepens per gate and a roar from the fourth up; the screen side -- the wash, the
+        // camera punch, the numeral and the name -- is GateOpeningUI.
         private void OpenGate(int gate, int spent)
         {
             GateTier = gate;
             GateSpent = System.Math.Min(spent, FighterGates.SpentCap);
             GateDuration = FighterGates.DurationTicks(spent, AccGateDurationMult);
             GateTicksLeft = GateDuration;
+            openingTicks = GateOpeningUI.TicksFor(gate);
 
-            SoundEngine.PlaySound(SoundID.Item74, Player.position);
+            SoundEngine.PlaySound(
+                SoundID.Item74 with { Volume = 0.6f + 0.1f * gate, Pitch = 0.2f - 0.12f * gate },
+                Player.position);
+
+            if (gate >= 2)
+            {
+                SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f + 0.1f * gate }, Player.position);
+            }
+
+            if (gate >= 4)
+            {
+                SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.4f + 0.2f * (gate - 4) }, Player.position);
+            }
 
             Color color = FighterGates.ColorOf(gate);
 
-            for (int i = 0; i < 40; i++)
+            // Rings: one per gate, each wider than the last, thrown outward faster per gate.
+            for (int ring = 1; ring <= gate; ring++)
             {
-                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.GoldFlame);
+                int count = 12 + 6 * gate;
+
+                for (int i = 0; i < count; i++)
+                {
+                    Vector2 direction = (MathHelper.TwoPi * i / count).ToRotationVector2();
+
+                    Dust d = Dust.NewDustPerfect(
+                        Player.Center + direction * (10f * ring),
+                        DustID.GoldFlame,
+                        direction * (2f + gate + ring),
+                        0,
+                        color,
+                        1.2f + 0.2f * gate);
+
+                    d.noGravity = true;
+                }
+            }
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                GateOpeningUI.Fire(gate, spent, Player.Center);
+            }
+        }
+
+        // The pillar: while the opening runs, sparks rise off the player -- more of them, higher
+        // and longer the higher the gate.
+        private int openingTicks;
+
+        private void UpdateOpening()
+        {
+            if (openingTicks <= 0)
+            {
+                return;
+            }
+
+            openingTicks--;
+
+            if (GateTier < 3)
+            {
+                return;
+            }
+
+            Color color = FighterGates.ColorOf(GateTier);
+
+            for (int i = 0; i < GateTier - 1; i++)
+            {
+                Dust d = Dust.NewDustPerfect(
+                    Player.Center + new Vector2(Main.rand.NextFloat(-14f, 14f), Main.rand.NextFloat(-10f, 20f)),
+                    DustID.GoldFlame,
+                    new Vector2(Main.rand.NextFloat(-0.6f, 0.6f), -4f - 1.5f * GateTier),
+                    0,
+                    color,
+                    1.4f + 0.2f * GateTier);
+
                 d.noGravity = true;
-                d.color = color;
-                d.velocity = new Vector2(Main.rand.NextFloat(-4f, 4f), Main.rand.NextFloat(-6f, -1f));
-                d.scale = 1.6f;
             }
         }
 
@@ -201,6 +272,8 @@ namespace Eternia.Content.Players
 
         public override void PostUpdate()
         {
+            UpdateOpening();
+
             if (!GateOpen)
             {
                 GateTier = 0;
