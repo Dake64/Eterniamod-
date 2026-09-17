@@ -34,7 +34,8 @@ Formato sugerido:
   "ya publique", ANTES de cerrar la version se comprueba que build se subio: las notas de
   cambios de la pagina (fecha y hora de cada subida) y la copia local del Workshop
   (`steamapps/workshop/content/1281930/3801748753/<tml>/Eternia.tmod`: el description.txt
-  que lleva dentro identifica el commit). Lo que no este en ese build pasa a la version
+  que lleva dentro identifica el commit; `tools/tmod-inspect.ps1 <tmod> -Extract description.txt`
+  lo saca sin abrir el juego). Lo que no este en ese build pasa a la version
   siguiente. Mientras una version esta abierta, su entrada en el CHANGELOG es lo que SALDRA
   en ella, y se revisa contra el build en el momento de publicar.
 - Ademas: la subida de la 0.2 no cambio la descripcion de la pagina (sigue la de la 0.1). No

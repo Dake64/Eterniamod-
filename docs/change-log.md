@@ -43,7 +43,11 @@ Formato sugerido por entrada:
 - Regla (decision-log): una version se cierra con lo que hay en el .tmod subido, no con lo
   commiteado; cuando el dueno diga "ya publique", mirar las notas de cambios de Steam y la copia
   del Workshop antes de mover el CHANGELOG.
-- Verificacion: ModMetadata y ReleaseState en verde; la bateria completa 155/155.
+- Nuevo `tools/tmod-inspect.ps1` (cabecera, lista de archivos y extraccion de un archivo
+  empaquetado de un .tmod, sin abrir el juego) con `tests/TmodInspectSourceSmokeTest.ps1`, que
+  lo ejecuta contra Mods\ETERNIA.tmod cuando existe (roto dos veces para comprobarlo: sin inflar
+  y sin leer el nombre).
+- Verificacion: ModMetadata y ReleaseState en verde; la bateria completa 156/156.
 
 ## 2026-09-17 - 0.2 publicada; se abre la 0.3
 
