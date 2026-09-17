@@ -12,7 +12,9 @@ namespace Eternia.Content.Items.Armor
     //
     // Titanfist is the finisher's set: the top of the ladder that starts at Ironknuckle (the
     // chain) and Ironchain (the chain holds). It does everything, a little, and adds what
-    // neither of them has -- the Remate itself lands half again as hard and a stride further.
+    // neither of them has -- the gate stays open a quarter longer (since the Gates, 2026-09-17;
+    // the first thing to pull AccGateDurationMult), and the Gancho lands half again as hard
+    // and a stride further.
     // Beetle Husks (Golem) + Nullsteel (the top of Eternia's ore ladder) + Souls of Might:
     // craftable right after Golem, so it carries you through Fishron, the Empress, the Cultist
     // and the Pillars, and it is what you wear into the Moon Lord fight.
@@ -41,7 +43,7 @@ namespace Eternia.Content.Items.Armor
         {
             player.setBonus =
                 "+10 max Combo and a 2s longer window. " +
-                "The Remate hits 50% harder and reaches 4 tiles further";
+                "Your gates stay open 25% longer; the Gancho hits 50% harder and reaches 4 tiles further";
 
             var fighter = player.GetModPlayer<FighterPlayer>();
             fighter.AccBonusMaxCombo += 10;
@@ -50,6 +52,10 @@ namespace Eternia.Content.Items.Armor
             var skill = player.GetModPlayer<FighterSkillPlayer>();
             skill.AccRemateDamageMult *= 1.5f;
             skill.AccRemateRadiusBonus += 64f;
+
+            // 2026-09-17, after the Gates: the definitive set touches the PRIZE, not only the
+            // opening blow -- the gate stays open a quarter longer.
+            skill.AccGateDurationMult *= 1.25f;
         }
 
         public override void AddRecipes() =>

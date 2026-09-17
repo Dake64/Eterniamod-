@@ -233,9 +233,6 @@ namespace Eternia.Content.Projectiles
             // (FighterPlayer.PostUpdateEquips), so it is already in this punch's damage and shows
             // on the weapon. It is not multiplied in again here.)
 
-            // Haymaker (deep Combo node): a punch thrown at max Combo lands harder.
-            multiplier *= 1f + fighterPlayer.PunchDamageBonus();
-
             modifiers.SourceDamage *=
                 multiplier;
 

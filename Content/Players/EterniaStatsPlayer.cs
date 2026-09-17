@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using System.Collections.Generic;
@@ -978,9 +979,40 @@ namespace Eternia.Content.Players
                     new List<string>(
                         tag.Get<List<string>>("UnlockedPassives")
                     );
+
+                // Retired nodes (PassiveRegistry.RetiredPassives) leave the list here, and
+                // their cost is owed back. The points live in EterniaLevelPlayer, which loads
+                // separately, so the refund waits for OnEnterWorld.
+                var dropped = new List<string>();
+                pendingPassiveRefund += PassiveRegistry.DropRetired(UnlockedPassives, dropped);
+
+                foreach (string name in dropped)
+                {
+                    Mod.Logger.Info($"[save] {Player.name}: retired passive '{name}' dropped, its cost refunded");
+                }
             }
 
             StatPoints = tag.GetInt("StatPoints");
         }
+
+        // Points owed back for retired nodes found in the save (see LoadData).
+        private int pendingPassiveRefund;
+
+        public override void OnEnterWorld()
+        {
+            if (pendingPassiveRefund <= 0)
+            {
+                return;
+            }
+
+            Player.GetModPlayer<EterniaLevelPlayer>().passivePoints += pendingPassiveRefund;
+
+            Main.NewText(
+                $"Eternia: {pendingPassiveRefund} passive point(s) returned -- a node you had was retired from the tree.",
+                new Color(255, 215, 80));
+
+            pendingPassiveRefund = 0;
+        }
+
     }
 }

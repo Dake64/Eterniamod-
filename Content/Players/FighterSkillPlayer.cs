@@ -45,8 +45,10 @@ namespace Eternia.Content.Players
         //   * AccRemateRefundFraction -- share of the Combo spent that comes straight back
         //                               (Ironchain set), so the chain restarts warm;
         //   * AccRemateRadiusBonus   -- extra reach in pixels;
-        //   * AccGateDurationMult    -- the gate lasts longer (the tree will pull this);
-        //   * AccGatePowerMult       -- the gate's per-Combo power (the tree will pull this).
+        //   * AccGateDurationMult    -- the gate lasts longer (Titanfist set; the Open Stance
+        //                               node multiplies on top, at OpenGate);
+        //   * AccGatePowerMult       -- the gate's per-Combo power (nothing pulls it yet; the
+        //                               Inner Gate node multiplies on top, in PostUpdateEquips).
         public float AccRemateDamageMult = 1f;
         public float AccRemateRefundFraction;
         public float AccRemateRadiusBonus;
@@ -164,9 +166,16 @@ namespace Eternia.Content.Players
         // camera punch, the numeral and the name -- is GateOpeningUI.
         private void OpenGate(int gate, int spent)
         {
+            var fighter = Player.GetModPlayer<FighterPlayer>();
+
             GateTier = gate;
             GateSpent = System.Math.Min(spent, FighterGates.SpentCap);
-            GateDuration = FighterGates.DurationTicks(spent, AccGateDurationMult);
+            // Open Stance (deep Combo node): the gate stays open a quarter longer, on top of
+            // whatever the armour adds through the hook.
+            float durationMult =
+                AccGateDurationMult * (fighter.HasActivePassive("Open Stance") ? 1.25f : 1f);
+
+            GateDuration = FighterGates.DurationTicks(spent, durationMult);
             GateTicksLeft = GateDuration;
             openingTicks = GateOpeningUI.TicksFor(gate);
 
@@ -256,7 +265,13 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            float power = GateSpent * AccGatePowerMult;
+            // Inner Gate (deep Combo node): every Combo spent counts a quarter more, on top of
+            // whatever the armour adds through the hook.
+            float powerMult =
+                AccGatePowerMult
+                * (Player.GetModPlayer<FighterPlayer>().HasActivePassive("Inner Gate") ? 1.25f : 1f);
+
+            float power = GateSpent * powerMult;
 
             Player.GetDamage(DamageClass.Melee) += FighterGates.DamagePerCombo * power;
             Player.GetAttackSpeed(DamageClass.Melee) += FighterGates.AttackSpeedPerCombo * power;
@@ -379,8 +394,11 @@ namespace Eternia.Content.Players
         {
             int damage = (int)((30 + combo * 10) * AccRemateDamageMult);
 
+            // Follow-Through (deep Combo node): the fist also dazes what it launches. (It was
+            // its own node, Knockout, until the Gates made the Gancho the opening blow rather
+            // than the prize; the two Gancho nodes are one now.)
             bool knockout =
-                Player.GetModPlayer<FighterPlayer>().HasActivePassive("Knockout");
+                Player.GetModPlayer<FighterPlayer>().HasActivePassive("Follow-Through");
 
             Player.direction = direction.X < 0f ? -1 : 1;
 

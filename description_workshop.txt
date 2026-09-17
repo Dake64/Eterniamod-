@@ -14,8 +14,6 @@ Seventeen subclasses, each with its own mechanic and arsenal:
 - Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunner (Momentum), Virtuoso (the
   Volley).
 - Summoner: Beast Tamer (Ferocity), Advanced Summoner (Legion), Tech Summoner (the Power Core).
-Each subclass earns its power differently -- taming beasts, fabricating drones, fusing your own
-summons, landing perfect shots, and more.
 
 More than progression:
 - The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
@@ -102,9 +100,12 @@ CHANGELOG
   at Plantera: 15% damage reduction, no knockback) and Dusk (40, opens at the Moon Lord: the
   gate closes with a Gancho of its own). The Gancho -- a huge fist thrown at your cursor that
   launches the first enemy it meets for 30 + 10 x Combo -- is the opening blow.
-- Fighter: opening a gate is a ceremony that GROWS with the gate: rings of dust, a wash of the
-  gate's colour over the screen, a camera punch, and the gate's numeral and name rising over
-  you -- all bigger the higher the gate; a pillar of sparks from the third gate, a roar from
-  the fourth, a white flare at the fifth. The first is a flicker, the fifth a blaze.
+- Fighter: opening a gate is a ceremony that GROWS with the gate: rings of dust, a wash of
+  colour over the screen, a camera punch, the gate's numeral and name rising over you -- all
+  bigger per gate; a pillar of sparks from the third, a roar from the fourth, a flare at the fifth.
+- Fighter: the tree and the armour extend the gates. New nodes Open Stance (gates last 25%
+  longer) and Inner Gate (gates 25% stronger); Sure Footing now slows the window's drain by 30%
+  (its hit clause was dead behind Thousand Cuts); Knockout folds into Follow-Through; Haymaker
+  is retired (its points come back on load). Titanfist: gates last 25% longer.
 0.1
 - First public build.

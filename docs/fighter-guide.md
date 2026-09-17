@@ -39,6 +39,10 @@ recuperas dentro.
 - **Duración:** 3 s + 0,1 s por punto (5 s con 20, 6 s con 30, 7 s con 40).
 - **Descanso:** al cerrarse, 1,5 s antes de poder abrir otra (1 s con Ring General). Con una
   Puerta abierta la tecla dice `... IS OPEN`.
+- **Cómo se extienden (17‑09‑2026):** del árbol, **Open Stance** (duran +25 %) e **Inner Gate**
+  (+25 % de fuerza por punto gastado), más Relentless, Second Wind y Ring General; de la armadura,
+  **Titanfist** (duran +25 %). Se multiplican: con Open Stance y Titanfist, 40 de Combo = 7 s ×
+  1,56 ≈ 11 s de Puerta.
 - **El Gancho es el golpe de apertura:** al abrir la Puerta también lanzas un **puño enorme hacia
   el cursor** hasta 14 bloques; el primer enemigo que toca recibe **30 + 10 × Combo** y sale
   lanzado por los aires (los jefes no se mueven, pero cobran); lo que esté a 4 bloques del impacto
@@ -103,21 +107,30 @@ Súbela en orden. Los ocho primeros (1‑1‑2‑2‑3‑3‑3‑4):
 - **Rapid Blows** (críticos y bocajarro dan +1 Combo), **Unbroken Chain** (+10 de tope),
   **Thousand Cuts** (no pierdes Combo al recibir daño).
 
-Los once nuevos (13‑09‑2026), costes 4‑4‑5‑5‑5‑6‑6‑6‑6‑7‑7:
+Los once profundos (13‑09‑2026; reajustados el 17‑09‑2026 tras las Puertas), costes
+4‑4‑5‑5‑5‑6‑6‑6‑6‑7‑7:
 
 | Nodo | Coste | Qué hace |
 |---|---|---|
-| **Follow-Through** | 4 | El Gancho vuela un 50 % más lejos |
 | **Counterpunch** | 4 | El primer puñetazo tras recibir un golpe da +3 Combo |
-| **Haymaker** | 5 | Los puñetazos al tope de Combo pegan un 15 % más |
+| **Follow-Through** | 4 | El Gancho vuela un 50 % más lejos y confunde 2 s al que lanza (jefes exentos) |
 | **Second Wind** | 5 | Abrir una Puerta cura 1 % de vida máxima por cada 10 de Combo gastado (máx. 5 %) |
-| **Sure Footing** | 5 | +1 s de ventana, y un golpe recibido cuesta un tercio del Combo en vez de la mitad |
-| **Knockout** | 6 | El Gancho confunde 2 s al que lanza (jefes exentos) |
+| **Sure Footing** | 5 | +1 s de ventana, y la ventana se desangra un 30 % más despacio cuando dejas de pegar |
+| **Open Stance** | 5 | **Las Puertas duran un 25 % más** |
 | **Relentless** | 6 | Abrir una Puerta deja 10 de Combo en vez de gastarlo todo |
 | **Rope-a-Dope** | 6 | +8 % reducción de daño por encima de medio Combo |
 | **One-Two** | 6 | Cada tercer puñetazo seguido al mismo enemigo da +1 Combo |
+| **Inner Gate** | 6 | **Las Puertas son un 25 % más fuertes**: cada punto gastado cuenta un cuarto más (daño, velocidad de ataque y movimiento) |
 | **Bare-Knuckle** | 7 | Los puñetazos a bocajarro dan +1 Combo más |
 | **Ring General** | 7 | El descanso entre Puertas es medio segundo más corto |
+
+Qué cambió el 17‑09‑2026 y por qué: la rama tiene veinte nodos como todas (es la forma del
+árbol), así que los nodos de Puerta ocupan los sitios que las Puertas habían dejado flojos.
+**Knockout** se fundió en Follow-Through (el Gancho ya es el golpe de apertura, no el premio);
+**Haymaker** se retiró (premiaba *sostener* la cadena al tope, con el mismo disparador y número
+de la keystone, cuando una Puerta te pide *gastarla*); y la mitad de Sure Footing sobre el golpe
+recibido era código muerto (requiere Thousand Cuts, que ya conserva toda la cadena), así que
+ahora frena el drenaje, como se prometió al acelerarlo.
 
 **Keystone — Perpetual Motion (8):** al tope de Combo, +15 % daño melee, +10 % velocidad y +8 %
 reducción de daño. La rama completa cuesta 88 puntos: sobra a propósito.
@@ -157,9 +170,10 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
    abrir una Puerta **te devuelve un cuarto** de lo que gasta. Desde Skeletron Prime (hasta el 13‑09‑2026
    era un segundo set de Adamantita casi idéntico al Ironknuckle).
 4. **Titanfist** (6/8/6 Beetle Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Poder; 72 def, rareza
-   cian) — *el remate*, **la definitiva pre‑Moon Lord**: +10 de tope, +2 s, **el Gancho pega un 50 %
-   más y vuela 4 bloques más lejos**. Piezas: +12 % crit +6 % daño / +18 % daño +10 % velocidad /
-   +8 % crit +12 % movimiento. Desde Golem.
+   cian) — *el remate*, **la definitiva pre‑Moon Lord**: +10 de tope, +2 s, **las Puertas duran un
+   25 % más** (desde el 17‑09‑2026: la definitiva toca el premio, no solo el golpe de apertura) **y
+   el Gancho pega un 50 % más y vuela 4 bloques más lejos**. Piezas: +12 % crit +6 % daño / +18 %
+   daño +10 % velocidad / +8 % crit +12 % movimiento. Desde Golem.
 
 ## 7. Accesorios — la familia del Combo (se funde en uno)
 
@@ -228,7 +242,8 @@ Ningún puño toca el Combo: eso lo hace la subclase. Elige por daño y por firm
 - ❌ **El Combo no sube de 20** → sin Unbroken Chain ni accesorios el tope es 20; y sin puños no hay cadena.
 - ❌ **La Q no hace nada** → mira el texto: `COMBO x/8` (te faltan puntos), `... IS OPEN` (ya
   tienes una Puerta abierta) u `ON COOLDOWN`.
-- ❌ **Pierdo la cadena en cada golpe recibido** → Thousand Cuts (la mantiene), Ironchain (pierdes
-  un cuarto) o Sure Footing (un tercio).
+- ❌ **Pierdo la cadena en cada golpe recibido** → Thousand Cuts (la mantiene) o Ironchain (pierdes
+  un cuarto); con la Puerta del Pulso abierta no la pierdes.
 - ❌ **Se me acaba la ventana al recolocarme** → Endless Rhythm / Unbroken Wraps (+3 s), Adrenaline
-  Rush, Sure Footing; desde Plantera la ventana solo parte la cadena por la mitad.
+  Rush, Sure Footing (+1 s y el drenaje un 30 % más lento); desde Plantera la ventana solo parte la
+  cadena por la mitad.

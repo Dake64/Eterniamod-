@@ -226,6 +226,13 @@ namespace Eternia.Content.Players
                 Player.moveSpeed += Combo * 0.005f;
             }
 
+            // Sure Footing (deep Combo node): the window bleeds out 30% slower when you stop
+            // hitting -- the drain hook the readout promised the tree would pull.
+            if (HasActivePassive("Sure Footing"))
+            {
+                ComboDrainMult *= 0.7f;
+            }
+
             // Rope-a-Dope (deep Combo node): with the chain past half you roll with the punches.
             if (Combo >= EffectiveMaxCombo / 2 && HasActivePassive("Rope-a-Dope"))
             {
@@ -288,18 +295,6 @@ namespace Eternia.Content.Players
             }
 
             return gain;
-        }
-
-        // Haymaker (deep Combo node): a punch thrown at max Combo lands 15% harder. Read by the
-        // punch projectile alongside the Combo multiplier.
-        public float PunchDamageBonus()
-        {
-            if (AtMaxCombo && HasActivePassive("Haymaker"))
-            {
-                return 0.15f;
-            }
-
-            return 0f;
         }
 
         public void AddCombo(int amount)
@@ -392,14 +387,10 @@ namespace Eternia.Content.Players
                 return; // Conservation: keep the Combo.
             }
 
-            // Half by default; the chain holds better with the Ironchain set (three quarters)
-            // or Sure Footing (two thirds) -- the best single source wins, they never stack.
+            // Half by default; the chain holds better with the Ironchain set (three quarters).
+            // (Sure Footing used to add "two thirds" here -- dead code: it requires Thousand
+            // Cuts, which keeps the whole chain first. Since 2026-09-17 it slows the drain.)
             float keep = AccHurtComboKeep;
-
-            if (HasActivePassive("Sure Footing"))
-            {
-                keep = System.Math.Max(keep, 2f / 3f);
-            }
 
             Combo = (int)(Combo * keep);
         }

@@ -492,12 +492,21 @@ new List<PassiveNode>()
         890
     ),
     // The Fighter pass (2026-09-13), the same treatment the Bleed branch got: the eleven
-    // generated path nodes after Thousand Cuts become seven real Peleador nodes, each read by
-    // code, and the cost keeps climbing (4, 4, 5, 5, 5, 6, 6) so the keystone stays the summit.
-    // Four of them are about the Remate, the finisher the branch never touched before.
+    // generated path nodes after Thousand Cuts become real Peleador nodes, each read by code,
+    // and the cost keeps climbing (4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7) so the keystone stays the
+    // summit.
+    //
+    // 2026-09-17, after the Gates (owner: "en el arbol de la pasiva se puedan extender esos
+    // buffos"): the branch stays eleven deep -- twenty nodes a branch is the tree's shape --
+    // so the gate nodes take the places that the Gates had made weak. The two Gancho nodes
+    // fold into one (the Gancho is the opening blow now, not the prize). Haymaker goes: it
+    // rewarded HOLDING the chain at its peak, with the keystone's own trigger and number,
+    // while a gate asks you to SPEND it. Sure Footing's hit clause was dead -- Thousand Cuts,
+    // which it requires, keeps the whole chain first -- and becomes the drain node the readout
+    // promised. Open Stance and Inner Gate pull the gate hooks the armour already had.
     new PassiveNode(
-        "Follow-Through",
-        "The Remate's fist flies 50% further",
+        "Counterpunch",
+        "The first punch after you take a hit builds +3 Combo",
         4,
         "Combo",
         3,
@@ -506,64 +515,54 @@ new List<PassiveNode>()
         1000
     ),
     new PassiveNode(
-        "Counterpunch",
-        "The first punch after you take a hit builds +3 Combo",
+        "Follow-Through",
+        "The Gancho flies 50% further and dazes the foe it launches for 2 seconds (bosses excepted)",
         4,
         "Combo",
         3,
-        "Follow-Through",
+        "Counterpunch",
         300,
         1110
     ),
     new PassiveNode(
-        "Haymaker",
-        "Punches thrown at max Combo hit 15% harder",
+        "Second Wind",
+        "Opening a gate heals 1% of your max life per 10 Combo spent (up to 5%)",
         5,
         "Combo",
         3,
-        "Counterpunch",
+        "Follow-Through",
         300,
         1220
     ),
     new PassiveNode(
-        "Second Wind",
-        "The Remate heals 1% of your max life per 10 Combo spent (up to 5%)",
+        "Sure Footing",
+        "+1s to the Combo window, and the window bleeds out 30% slower when you stop hitting",
         5,
         "Combo",
         3,
-        "Haymaker",
+        "Second Wind",
         300,
         1330
     ),
     new PassiveNode(
-        "Sure Footing",
-        "+1s to the Combo window, and a hit taken costs a third of your Combo instead of half",
+        "Open Stance",
+        "Your gates stay open 25% longer",
         5,
         "Combo",
         3,
-        "Second Wind",
+        "Sure Footing",
         300,
         1440
     ),
     new PassiveNode(
-        "Knockout",
-        "The Remate dazes the foe it launches for 2 seconds (bosses excepted)",
-        6,
-        "Combo",
-        3,
-        "Sure Footing",
-        300,
-        1550
-    ),
-    new PassiveNode(
         "Relentless",
-        "The Remate keeps 10 Combo instead of spending it all",
+        "Opening a gate keeps 10 Combo instead of spending it all",
         6,
         "Combo",
         4,
-        "Knockout",
+        "Open Stance",
         300,
-        1660
+        1550
     ),
     new PassiveNode(
         "Rope-a-Dope",
@@ -573,7 +572,7 @@ new List<PassiveNode>()
         3,
         "Relentless",
         300,
-        1770
+        1660
     ),
     new PassiveNode(
         "One-Two",
@@ -583,6 +582,16 @@ new List<PassiveNode>()
         3,
         "Rope-a-Dope",
         300,
+        1770
+    ),
+    new PassiveNode(
+        "Inner Gate",
+        "Your gates are 25% stronger: every Combo spent counts a quarter more",
+        6,
+        "Combo",
+        4,
+        "One-Two",
+        300,
         1880
     ),
     new PassiveNode(
@@ -591,13 +600,13 @@ new List<PassiveNode>()
         7,
         "Combo",
         4,
-        "One-Two",
+        "Inner Gate",
         300,
         1990
     ),
     new PassiveNode(
         "Ring General",
-        "The Remate's cooldown is half a second shorter",
+        "The rest between gates is half a second shorter",
         7,
         "Combo",
         4,
@@ -2093,8 +2102,47 @@ new List<PassiveNode>()
 };
 
         // =====================================================
+        // RETIRED NODES
+        // =====================================================
+        // Saves carry raw passive NAMES (EterniaStatsPlayer.UnlockedPassives). A node that is
+        // retired or folded into another leaves, in every save written before the change, a
+        // name the tree no longer has: dead weight in the list, and points a respec could never
+        // give back (the refund looks nodes up by name). So each retired name is kept HERE with
+        // the cost it had, and EterniaStatsPlayer drops it on load and pays the cost back.
+        //
+        //   Haymaker (2026-09-17): rewarded HOLDING the chain at max with the keystone's own
+        //     trigger and number, against the gate loop that asks you to spend it.
+        //   Knockout (2026-09-17): folded into Follow-Through; the Gancho is the opening blow,
+        //     not the prize, and did not need two nodes.
+        public static readonly Dictionary<string, int> RetiredPassives =
+            new Dictionary<string, int>
+            {
+                ["Haymaker"] = 5,
+                ["Knockout"] = 6,
+            };
+
+        // Removes every retired name from `unlocked` and returns the points owed back for them.
+        public static int DropRetired(List<string> unlocked, List<string> dropped)
+        {
+            int refund = 0;
+
+            for (int i = unlocked.Count - 1; i >= 0; i--)
+            {
+                if (RetiredPassives.TryGetValue(unlocked[i], out int cost))
+                {
+                    refund += cost;
+                    dropped?.Add(unlocked[i]);
+                    unlocked.RemoveAt(i);
+                }
+            }
+
+            return refund;
+        }
+
+        // =====================================================
         // BRANCH PADDING
         // =====================================================
+
         // Each tree is hand-authored with its notable nodes, then padded up to
         // BranchTarget nodes per affinity branch with minor "path" nodes so the
         // tree is extensive for v1. Minor nodes grant affinity (feeding subclass

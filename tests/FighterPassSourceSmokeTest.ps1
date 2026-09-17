@@ -71,8 +71,8 @@ if ($titan -notmatch 'ItemID\.BeetleHusk' -or $titan -notmatch 'AddIngredient<Nu
 if ($chain -notmatch 'AccHurtComboKeep = System\.Math\.Max\(fighter\.AccHurtComboKeep, 0\.75f\)' -or $chain -notmatch 'AccRemateRefundFraction \+= 0\.25f') {
     throw "Ironchain is 'the chain holds': three quarters survive a hit, the Remate refunds a quarter."
 }
-if ($titan -notmatch 'AccRemateDamageMult \*= 1\.5f' -or $titan -notmatch 'AccRemateRadiusBonus \+= 64f' -or $titan -notmatch 'AccBonusMaxCombo \+= 10') {
-    throw "Titanfist is 'the finisher': Remate x1.5 and +64 px, on top of +10 cap."
+if ($titan -notmatch 'AccRemateDamageMult \*= 1\.5f' -or $titan -notmatch 'AccRemateRadiusBonus \+= 64f' -or $titan -notmatch 'AccBonusMaxCombo \+= 10' -or $titan -notmatch 'AccGateDurationMult \*= 1\.25f') {
+    throw "Titanfist is 'the finisher': gates last x1.25 (2026-09-17: the definitive set touches the prize), the Gancho x1.5 and +64 px, on top of +10 cap."
 }
 
 # --- 3. The Combo accessory family -------------------------------------------------------
@@ -125,7 +125,7 @@ foreach ($m in [regex]::Matches($registry, 'new PassiveNode\(\s*"([^"]+)",\s*"[^
     $nodes += @{ Name = $m.Groups[1].Value; Cost = [int]$m.Groups[2].Value }
 }
 $expected = @("Combo Instinct", "Adrenaline Rush", "Limit Breaker", "Flow State", "Perfect Rhythm", "Rapid Blows", "Unbroken Chain", "Thousand Cuts",
-    "Follow-Through", "Counterpunch", "Haymaker", "Second Wind", "Sure Footing", "Knockout", "Relentless", "Rope-a-Dope", "One-Two", "Bare-Knuckle", "Ring General")
+    "Counterpunch", "Follow-Through", "Second Wind", "Sure Footing", "Open Stance", "Relentless", "Rope-a-Dope", "One-Two", "Inner Gate", "Bare-Knuckle", "Ring General")
 if ($nodes.Count -ne $expected.Count) { throw "The Combo branch should have $($expected.Count) hand-authored nodes (no generated filler); found $($nodes.Count)." }
 for ($i = 0; $i -lt $expected.Count; $i++) {
     if ($nodes[$i].Name -ne $expected[$i]) { throw "Combo node $($i + 1) should be '$($expected[$i])', found '$($nodes[$i].Name)'." }
@@ -137,10 +137,12 @@ if ($tail -ne "4 4 5 5 5 6 6 6 6 7 7") { throw "The eleven nodes after Thousand 
 $reads = @{
     "Follow-Through" = @{ Src = $skill;   P = 'HasActivePassive\("Follow-Through"\)[\s\S]{0,60}radius \*= 1\.5f' }
     "Counterpunch"   = @{ Src = $fighter; P = 'HasActivePassive\("Counterpunch"\)\)\s*\{\s*gain \+= 3;' }
-    "Haymaker"       = @{ Src = $fighter; P = 'HasActivePassive\("Haymaker"\)\)\s*\{\s*return 0\.15f;' }
+    "Open Stance"    = @{ Src = $skill;   P = 'AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\)' }
+    "Inner Gate"     = @{ Src = $skill;   P = 'AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\)' }
+    "Follow-Through daze" = @{ Src = $skill; P = 'bool knockout =\s*Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Follow-Through"\);' }
     "Second Wind"    = @{ Src = $skill;   P = 'HasActivePassive\("Second Wind"\)[\s\S]{0,120}statLifeMax2 \* 0\.01f \* System\.Math\.Min\(5, spent / 10\)' }
-    "Sure Footing"   = @{ Src = $fighter; P = 'HasActivePassive\("Sure Footing"\)\)\s*\{\s*keep = System\.Math\.Max\(keep, 2f / 3f\);' }
-    "Knockout"       = @{ Src = $remate;  P = 'Projectile\.ai\[1\] > 0f && !target\.boss[\s\S]{0,140}BuffID\.Confused, 120' }
+    "Sure Footing"   = @{ Src = $fighter; P = 'HasActivePassive\("Sure Footing"\)\)\s*\{\s*ComboDrainMult \*= 0\.7f;' }
+    "Follow-Through projectile" = @{ Src = $remate; P = 'Projectile\.ai\[1\] > 0f && !target\.boss[\s\S]{0,140}BuffID\.Confused, 120' }
     "Relentless"     = @{ Src = $skill;   P = 'HasActivePassive\("Relentless"\) \? System\.Math\.Min\(10, spent\) : 0' }
     "Rope-a-Dope"    = @{ Src = $fighter; P = 'HasActivePassive\("Rope-a-Dope"\)\)\s*\{\s*Player\.endurance \+= 0\.08f;' }
     "One-Two"        = @{ Src = $fighter; P = 'HasActivePassive\("One-Two"\)[\s\S]{0,260}\+\+streakHits % 3 == 0' }
@@ -150,10 +152,28 @@ $reads = @{
 foreach ($name in $reads.Keys) {
     if ($reads[$name].Src -notmatch $reads[$name].P) { throw "The '$name' node must be applied by code: $($reads[$name].P)" }
 }
-if ($punch -notmatch 'fighterPlayer\.PunchDamageBonus\(\)' -or $punch -notmatch 'ComboGainForHit\(hit\.Crit, pointBlank, target\)') {
-    throw "The punch projectile must feed Haymaker (PunchDamageBonus) and One-Two (the target)."
+if ($punch -notmatch 'ComboGainForHit\(hit\.Crit, pointBlank, target\)') {
+    throw "The punch projectile must feed One-Two (the target)."
 }
 if ($fighter -notmatch 'HasActivePassive\("Sure Footing"\) \? 60 : 0') { throw "Sure Footing also lengthens the window by a second." }
+# 2026-09-17, after the Gates: Haymaker is gone (it rewarded holding the chain at its peak with
+# the keystone's own trigger and number, against the gate loop), and Sure Footing's hit clause
+# -- dead behind Thousand Cuts, which it requires -- is gone with it.
+if ($fighter -match 'Haymaker' -or $punch -match 'PunchDamageBonus' -or $registry -match 'new PassiveNode\(\s*"Haymaker"') { throw "Haymaker was retired on 2026-09-17: no node, no read, no PunchDamageBonus." }
+if ($fighter -match 'HasActivePassive\("Sure Footing"\)\)\s*\{\s*keep') { throw "Sure Footing no longer touches the hit clause (dead behind Thousand Cuts); it slows the drain." }
+if ($registry -match 'new PassiveNode\(\s*"Knockout"') { throw "Knockout folded into Follow-Through on 2026-09-17 (the Gancho is the opening blow, not the prize)." }
+
+# A retired node must not strand the saves that hold it: its name is dropped on load and its
+# cost paid back (PassiveRegistry.RetiredPassives -> EterniaStatsPlayer.LoadData/OnEnterWorld).
+$stats = Read-File (Join-Path $repoRoot "Content\Players\EterniaStatsPlayer.cs")
+if ($registry -notmatch '\["Haymaker"\] = 5,' -or $registry -notmatch '\["Knockout"\] = 6,') { throw "RetiredPassives must list Haymaker (5) and Knockout (6) with the cost they had." }
+if ($registry -notmatch 'public static int DropRetired\(List<string> unlocked, List<string> dropped\)') { throw "PassiveRegistry.DropRetired must remove retired names and return the refund." }
+if ($stats -notmatch 'pendingPassiveRefund \+= PassiveRegistry\.DropRetired\(UnlockedPassives, dropped\);' -or $stats -notmatch 'public override void OnEnterWorld\(\)[\s\S]{0,200}passivePoints \+= pendingPassiveRefund;') { throw "EterniaStatsPlayer must drop retired passives on load and refund their cost in OnEnterWorld." }
+foreach ($m in [regex]::Matches($registry, '\["([^"]+)"\] = \d+,')) {
+    $retired = $m.Groups[1].Value
+    if ($registry -match ('new PassiveNode\(\s*"' + [regex]::Escape($retired) + '"')) { throw "'$retired' is listed as retired but still exists as a node." }
+}
+
 
 # --- 5. Named, described, drawn ------------------------------------------------------------
 

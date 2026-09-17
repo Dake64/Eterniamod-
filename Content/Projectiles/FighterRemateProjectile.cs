@@ -20,7 +20,7 @@ namespace Eternia.Content.Projectiles
     // player's choice, so a Remate can be aimed past a crowd at the one that matters.
     //
     //   ai[0] = the Combo it was thrown with (for anyone reading it)
-    //   ai[1] = 1 when Knockout dazes what it launches
+    //   ai[1] = 1 when Follow-Through dazes what it launches
     //   ai[2] = the reach in pixels: the fist flies exactly that far, then it is gone
     //   damage / knockBack = set by the thrower (30 + 10 x Combo, x the set; a launcher's 12)
     //
@@ -143,7 +143,7 @@ namespace Eternia.Content.Projectiles
                 d.velocity = new Vector2(Main.rand.NextFloat(-3f, 3f), Main.rand.NextFloat(-6f, -1f));
             }
 
-            // Knockout (deep Combo node): what is not a boss reels for two seconds.
+            // Follow-Through (deep Combo node): what is not a boss reels for two seconds.
             if (Projectile.ai[1] > 0f && !target.boss && !NPCID.Sets.ShouldBeCountedAsBoss[target.type])
             {
                 FistEffects.Inflict(target, BuffID.Confused, 120);

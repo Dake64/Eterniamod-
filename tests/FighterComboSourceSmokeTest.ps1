@@ -38,7 +38,7 @@ if ($fighter -notmatch "public bool IsActiveWarrior\(") {
 # promoted Fighter's is the Remate and the deepening tiers.
 $comboUi = Get-Content -Raw (Join-Path $c "UI\FighterComboUI.cs")
 foreach ($node in @("Combo Instinct", "Limit Breaker", "Flow State", "Perfect Rhythm", "Adrenaline Rush",
-                    "Unbroken Chain", "Rapid Blows", "Thousand Cuts", "Counterpunch", "Haymaker",
+                    "Unbroken Chain", "Rapid Blows", "Thousand Cuts", "Counterpunch",
                     "Sure Footing", "Rope-a-Dope", "One-Two", "Bare-Knuckle", "Perpetual Motion")) {
     if ($fighter -match ('IsActiveFighter\(\)\s*&&\s*HasActivePassive\("' + [regex]::Escape($node) + '"\)') -or
         $fighter -match ('IsActiveFighter\(\)\s*&&\s*AtMaxCombo\s*&&\s*HasActivePassive\("' + [regex]::Escape($node) + '"\)')) {
@@ -130,14 +130,14 @@ if ($skill -notmatch 'int gate = FighterGates\.GateFor\(spent, MechanicTier\.Cur
 if ($skill -match "NOTHING IN REACH" -or $skill -match "AnyTargetInPath") { throw "A gate opens whether or not anything is in the gancho's path: the state is the prize." }
 if ($skill -notmatch 'if \(GateOpen\)[\s\S]{0,120}IS OPEN') { throw "Pressing again while a gate is open says so." }
 if ($skill -notmatch 'skill\.SetCooldown\(\s*GateDuration \+ \(fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown\)\);') { throw "The rest between gates is the gate's length plus 1.5 s (1 s with Ring General)." }
-if ($skill -notmatch 'GateDuration = FighterGates\.DurationTicks\(spent, AccGateDurationMult\);' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(spent, FighterGates\.SpentCap\);') { throw "OpenGate sets the gate's length (through the tree's duration hook) and its power from the chain spent." }
+if ($skill -notmatch 'GateDuration = FighterGates\.DurationTicks\(spent, durationMult\);' -or $skill -notmatch 'float durationMult =\s*AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\);' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(spent, FighterGates\.SpentCap\);') { throw "OpenGate sets the gate's length (through the tree's duration hook) and its power from the chain spent." }
 foreach ($hook in @("AccGateDurationMult = 1f;", "AccGatePowerMult = 1f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer must reset the tree's gate hook '$hook' every frame." }
 }
 
 # The gate's power lands before item use (PostUpdateEquips), never in PostUpdate.
 $gateStats = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
-if ($gateStats -notmatch 'float power = GateSpent \* AccGatePowerMult;' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= FighterGates\.DamagePerCombo \* power;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= FighterGates\.AttackSpeedPerCombo \* power;' -or $gateStats -notmatch 'Player\.moveSpeed \+= FighterGates\.MoveSpeedPerCombo \* power;') {
+if ($gateStats -notmatch 'float power = GateSpent \* powerMult;' -or $gateStats -notmatch 'float powerMult =\s*AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\);' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= FighterGates\.DamagePerCombo \* power;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= FighterGates\.AttackSpeedPerCombo \* power;' -or $gateStats -notmatch 'Player\.moveSpeed \+= FighterGates\.MoveSpeedPerCombo \* power;') {
     throw "The open gate's damage, attack speed and move speed scale with the chain spent, in PostUpdateEquips."
 }
 if ($gateStats -notmatch 'if \(GateTier >= 4\)\s*\{\s*Player\.endurance \+= FighterGates\.BoneDamageReduction;\s*Player\.noKnockback = true;') { throw "Gate of Bone (4): damage reduction and no knockback." }

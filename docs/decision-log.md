@@ -22,6 +22,30 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-17 - Una rama de veinte nodos no crece: los nodos nuevos sustituyen a los flojos
+
+- Estado: Aceptada (dueno: "si hazle commit" a los nodos de Puerta y a que Titanfist toque la Puerta).
+- Contexto: las Puertas dejaron tres ganchos sin nodo (duracion, potencia, drenaje) y la rama de
+  Combo ya tenia sus 19 nodos + keystone (BranchTarget 20: la forma de la telarana radial).
+  Anadir tres nodos habria hecho una rama de 23 en un arbol de ramas de 20.
+- Decision: la forma del arbol manda. Un nodo nuevo entra en el sitio de uno que el diseno
+  nuevo dejo flojo o muerto: se funden los dos nodos del Gancho (ya no es el premio), se retira
+  el que premiaba sostener la cadena con el disparador de la keystone (contra el bucle de
+  gastarla), y la mitad muerta de Sure Footing (requiere Thousand Cuts, que la anula) se
+  convierte en el nodo del drenaje. La armadura definitiva de una subclase toca su mecanica
+  principal (la Puerta), no un apendice (el Gancho).
+- Regla general: cuando una mecanica cambia, revisar que nodos y sets la tocaban y cuales quedan
+  muertos o contradictorios antes de anadir; el numero de nodos por rama es fijo. Y un nodo
+  cuyo prerequisito lo anula es un bug de diseno, no un nodo debil.
+- Consecuencias: la rama sigue costando 88 puntos; Open Stance y Titanfist se multiplican
+  (x1,56). Los personajes de 0.1 que tenian Haymaker o Knockout (el arbol guarda NOMBRES) no
+  se quedan colgados: PassiveRegistry.RetiredPassives lista cada nodo retirado con su coste,
+  EterniaStatsPlayer lo quita al cargar y devuelve los puntos al entrar al mundo (11: justo
+  Open Stance + Inner Gate). Regla: retirar un nodo es anadirlo a esa tabla, nunca solo borrarlo.
+- Archivos relacionados: Content\Passives\PassiveRegistry.cs, Content\Players\FighterPlayer.cs,
+  Content\Players\FighterSkillPlayer.cs, Content\Items\Armor\TitanfistSet.cs,
+  tests\FighterPassSourceSmokeTest.ps1.
+
 ## 2026-09-17 - La ceremonia de un estado escalonado escala con el escalon: la apertura de la Puerta
 
 - Estado: Aceptada (dueno: "que exagere la animacion depende que puerta estas abriendo de menor

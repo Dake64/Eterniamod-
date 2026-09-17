@@ -17,6 +17,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-17 - El arbol y la armadura extienden las Puertas: Open Stance, Inner Gate, Sure Footing, Titanfist
+
+- Dueno: "que mas le agregarias? ya tiene su propia armadura?" -> propuesta de nodos de Puerta
+  (su propia peticion del 16-09: "que en el arbol de la pasiva se puedan extender esos buffos",
+  con los ganchos AccGateDurationMult / AccGatePowerMult / ComboDrainMult sin que nada los
+  tirara) y que la armadura definitiva toque la Puerta -> "si hazle commit".
+- La rama de Combo se queda en once nodos profundos (veinte por rama es la forma del arbol;
+  BranchTarget 20, y el FighterPass pinea la lista), asi que los nodos de Puerta ocupan los
+  sitios que las Puertas habian dejado flojos:
+  * Knockout se funde en Follow-Through (4): "el Gancho vuela un 50 % mas lejos y confunde
+    2 s al que lanza" (el Gancho es el golpe de apertura, no el premio; dos nodos de Gancho
+    eran uno de mas). Throw lee Follow-Through para ai[1].
+  * Haymaker (5, +15 % al tope) se retira: premiaba SOSTENER la cadena al tope con el mismo
+    disparador y numero de la keystone (Perpetual Motion), contra el bucle de gastarla.
+    PunchDamageBonus y su lectura en el punetazo se van con el.
+  * Sure Footing (5): su mitad "un golpe cuesta un tercio" era codigo muerto (requiere
+    Thousand Cuts, que conserva toda la cadena antes de llegar ahi). Ahora: +1 s de ventana
+    y ComboDrainMult *= 0,7 en PostUpdateEquips (la ventana se desangra un 30 % mas
+    despacio), el nodo que el lector prometio al acelerar el drenaje.
+  * Open Stance (5, nuevo, tras Sure Footing): las Puertas duran +25 % (OpenGate:
+    durationMult = AccGateDurationMult x 1,25 con el nodo).
+  * Inner Gate (6, nuevo, tras One-Two): cada Combo gastado cuenta un cuarto mas
+    (PostUpdateEquips: powerMult = AccGatePowerMult x 1,25 con el nodo).
+  Orden final: Counterpunch, Follow-Through, Second Wind, Sure Footing, Open Stance,
+  Relentless, Rope-a-Dope, One-Two, Inner Gate, Bare-Knuckle, Ring General; costes
+  4-4-5-5-5-6-6-6-6-7-7 sin cambio (88 puntos la rama). Descripciones reescritas en
+  terminos de Puerta (Second Wind, Relentless, Ring General).
+- Migracion de guardados: el arbol guarda nombres (UnlockedPassives), y un jugador de 0.1 con
+  Haymaker o Knockout tendria nombres huerfanos que ni hacen nada ni un respec devolveria (busca
+  el nodo por nombre). PassiveRegistry.RetiredPassives (Haymaker 5, Knockout 6) +
+  DropRetired(); EterniaStatsPlayer.LoadData los quita y OnEnterWorld paga el reembolso a
+  EterniaLevelPlayer.passivePoints (cargan por separado) con un aviso en el chat.
+- Titanfist: skill.AccGateDurationMult *= 1,25 ("Your gates stay open 25% longer; the Gancho
+  hits 50% harder and reaches 4 tiles further"): la definitiva toca el premio, no solo el golpe
+  de apertura. Con Open Stance se multiplica (x1,56: 40 de Combo = ~11 s).
+- Tests: FighterPass (lista y orden nuevos, lecturas de Open Stance / Inner Gate / Sure Footing
+  drenaje / Follow-Through daze, Titanfist x1,25, y pines de retiro: sin Haymaker, sin
+  PunchDamageBonus, sin Knockout, sin clausula muerta), FighterCombo (durationMult / powerMult),
+  PassiveRuntimeCoverage cubre los nodos nuevos; la migracion pineada (tabla, DropRetired,
+  LoadData/OnEnterWorld, y ningun retirado sigue siendo nodo). 14 pines rotos y cazados. Guia (md y artefacto
+  v11) y changelog de las descripciones.
+
 ## 2026-09-17 - La apertura de la Puerta es una ceremonia que crece con la Puerta
 
 - Dueno: "cada vez que abras una puerta tenga animacion y que exagere la animacion depende que
