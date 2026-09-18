@@ -17,6 +17,52 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El Guardian tiene Q: Guardia, Bastion y Represalia
+
+- Dueno, tras la revision del Escudero ("checa la siguiente subclase del escudo"): "si hazlo".
+  El Guardian no tenia habilidad (la ficha decia "Skill: READY" sobre nada) y su reflejo --cada
+  golpe recibido devuelto a todo alrededor-- era invisible y automatico.
+- Archivos: Content/Progression/GuardianBastion.cs (nuevo; numeros y textos, unica fuente),
+  Content/Players/GuardianPlayer.cs (Guardia, ganchos Acc*, aura para cualquier Guerrero),
+  Content/Players/GuardianSkillPlayer.cs (nuevo; el Bastion y la Represalia),
+  Content/UI/GuardianBastionUI.cs (nuevo; readout + pantalla), DefensiveAuraProjectile.cs (el
+  anillo dibujado, campanada al armarse, tic al acertar, cuenta de aciertos), SoulUI.cs,
+  AwakeningCeremony.cs, EternalNPC.cs, SubclassEffectsPlayer.cs.
+- Mecanica: GUARDIA (0-100) sube solo con el escudo en alto: +4 por pulso que acierta (+1 por
+  enemigo extra, tope 8) y +12 por golpe recibido; abajo, 2 s de gracia y luego -1 cada 4 ticks.
+  Con Guardia llena y escudo en alto, Q CLAVA el escudo (BASTION, 240 ticks): velocidad X a
+  cero y controles de movimiento tragados en PreUpdateMovement, noKnockback, +20 % resistencia,
+  aura x2 de radio y x0.5 de intervalo (via los multiplicadores de GuardianPlayer), y cada golpe
+  recibido se cuenta por su SourceDamage (antes de la defensa). Termina por tiempo, por bajar el
+  escudo o por pulsar Q otra vez, y termina con la REPRESALIA: (absorbido x2 + defensa x3) x
+  multiplicador del aura, a todo en 1.5x el radio del reflejo (270 px), knockback 8; Plantera:
+  aturde 90 ticks (jefes 30); Moon Lord: cura el 10 % de lo devuelto (tope 25 % de la vida).
+  Cooldown 180 ticks; la Guardia se gasta al clavar.
+- El aura se dibuja (segmentos de MagicPixel: nitido a cualquier radio, sin textura): tenue al
+  armarse, encendido despues, destello + segundo anillo hacia fuera en cada pulso que acierta,
+  dorado con anillo interior clavado. Sonidos: DD2_DefenseTowerSpawn al armarse, un tic
+  DD2_WitherBeastAuraPulse al acertar, thud al clavar, DD2_ExplosiveTrapExplode en la Represalia.
+- Readout sobre el jugador (GuardianBastionUI): barra de Guardia de 13 segmentos, pill BASTION
+  READY / RAISE A SHIELD, en el Bastion su propia barra y "ABSORBED n -> RETURNS m" con la misma
+  formula, y la linea del reflejo por nivel (HALF / FULL + STAGGER / x1.5, 18 TILES). Pantalla:
+  lavado dorado + golpe de camara al clavar; flash blanco-dorado + golpe segun el dano y el
+  numero en la Represalia.
+- La rama de Defensa y los accesorios de escudo moldean el aura de CUALQUIER Guerrero antes de
+  la promocion (como Combo y Sangrado); el cuarto plano y el escalado con defensa siguen siendo
+  del promovido. El +8 de defensa duplicado (ResetEffects + SubclassEffectsPlayer) queda en uno,
+  con el +5 de regen al lado, y la ficha ya cuadra. El aturdimiento del reflejo a jefes baja a un
+  tercio (un jefe pega cada segundo; un aturdimiento entero por golpe lo dejaba quieto).
+- Textos: Despertar (como sube la Guardia y que hace Q), lecciones de Plantera y Moon Lord
+  (STUNS / HEALS), linea de crecimiento del Eterno para el Guardian, ficha (gauge = Guardia,
+  detalle de la habilidad, fuentes de reduccion "Shield up (guard)" y "Bastion (planted)").
+- Tests: nuevo tests/GuardianBastionSourceSmokeTest.ps1 (numeros, flujo, gating, readout,
+  ficha, ceremonias; roto por la formula, por el owner-only y por el stun de jefes: los tres
+  atrapados); ShieldAura repinado (PreDraw dibuja el anillo y nunca la textura; el cuarto tras la
+  promocion); OverlayClamp con GuardianBastionUI. 157/157. CHANGELOG 0.3 en las dos
+  descripciones (el del Workshop reescrito mas compacto: 7 311 caracteres).
+- Pendiente del pase: firmas y formas por escudo, tercer set y fusion final, 20 nodos reales y
+  keystone sin coste que pelee con la clase, capas de profundizacion, guia, balance en vivo.
+
 ## 2026-09-17 - Verificacion de la 0.3: lo publicado como 0.2 es eeb8876, y el CHANGELOG lo decia mal
 
 - Dueno: "verifica todo de la 0.3". Compilacion limpia (0 avisos), 155/155 tests, build.txt 0.3,

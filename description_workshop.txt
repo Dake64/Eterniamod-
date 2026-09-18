@@ -66,31 +66,34 @@ CHANGELOG
   on top of it. Five named gates, one sacrifice each: Breath (+1 Combo per punch), Pulse
   (punches burst half their damage around the foe), Blood (punches heal 1.5%), Bone (from
   Plantera: no knockback, immune to debuffs), Dusk (from the Moon Lord: closes with a Gancho).
-  Power grows with every Combo sacrificed plus a step per gate (the first gate is about +40%
-  damage with a base chain, the fifth +110%); you transform, the punch grows, from the third
+  Power grows with every Combo sacrificed plus a step per gate (about +40% damage at the first
+  gate with a base chain, +110% at the fifth); you transform, the punch grows, from the third
   gate every hit rocks the camera, and opening a gate is a ceremony that grows with the gate.
   The Gancho -- a huge fist thrown at your cursor -- flies with every sacrifice.
-- Fighter: the Combo branch works for any Warrior BEFORE the promotion, like the Bleed one;
-  the punch does full damage out to ten tiles; the Combo's damage is a melee stat (the weapon
-  tooltip climbs with the chain); Flow State, Perfect Rhythm, Rope-a-Dope and Perpetual Motion
-  really apply now; the window bleeds out faster the longer you go without hitting; a new
-  Combo readout (the count pops per hit, MAX in gold, a GATE tag, a window meter that reddens).
-- Fighter: the tree and the armour extend the gates -- Open Stance (gates last 25% longer),
-  Inner Gate (gates 25% stronger), Sure Footing slows the window's drain 30%; Knockout folds
-  into Follow-Through, Haymaker is retired (points refunded on load); Titanfist: gates last
-  25% longer. The three hardmode sets look like a ladder now, none like the pre-hardmode one:
-  Ironknuckle a headband and ridged steel-blue plate, Ironchain dark iron mail with rust and
-  crimson, Titanfist violet steel with a crest of gold flames.
+- Fighter: the Combo branch works for any Warrior BEFORE the promotion; the punch does full
+  damage out to ten tiles; the Combo's damage is a melee stat (the tooltip climbs with the
+  chain); Flow State, Perfect Rhythm, Rope-a-Dope and Perpetual Motion really apply now; the
+  window bleeds out faster the longer you go without hitting; a new Combo readout.
+- Fighter: the tree and the armour extend the gates (Open Stance, Inner Gate, Sure Footing;
+  Knockout folds into Follow-Through, Haymaker is retired with its points refunded;
+  Titanfist: gates last 25% longer), and the three hardmode sets look like a ladder now
+  (Ironknuckle a headband and ridged steel-blue plate, Ironchain dark iron mail with rust and
+  crimson, Titanfist violet steel with a crest of gold flames).
 - The FIGHTER is the second finished subclass (the Eternal no longer warns about it).
-- Stats panel: click +1, right-click +10, Shift-click all. A stat that does nothing for your
-  class is dimmed and says why; an advice line names the order your class or subclass wants;
-  the panel says points are permanent.
-- The Soul page is a character sheet: who you are (Soul, subclass and its tier, level, the
-  mechanic as a gauge, the skill, your affinities, your points) and what you are (offense,
-  defense and mobility totals), every number with where it comes from on hover.
-- Every sprite relit with a real top-left light across each form (warm highlights, cool
-  shadows, contact shadows under parts) instead of a flat colour with a bright edge, and the
-  punch flies knuckles first with a thrust and afterimages.
+- Guardian: the shield has a skill now. GUARD builds while the shield is up (pulses that
+  land, blows taken); at full Guard the skill key PLANTS the shield -- the BASTION: four
+  seconds without moving or being moved, the aura at twice the reach and pace, a fifth less
+  taken, and every blow counted; when it ends (time, the shield lowered, or the key again) the
+  count returns DOUBLED as a RETALIATION on everything around you, with your defense as the
+  floor (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn now, a
+  ring that flashes with every pulse; a readout shows Guard, the stance and the reflect. The
+  Defense branch and the shield accessories shape any Warrior's aura before the promotion.
+- Stats panel: click +1, right-click +10, Shift-click all; a stat that does nothing for your
+  class is dimmed and says why; an advice line names the order your class wants; it says
+  points are permanent. The Soul page is a character sheet: who you are and what you are,
+  every number with where it comes from on hover.
+- Every sprite relit with a real top-left light across each form, and the punch flies
+  knuckles first with a thrust and afterimages.
 0.2 (2026-09-16)
 - First Steps for new characters: an on-screen checklist and a chat line naming your real key
   bindings. Fighter: every fist has a unique signature and throws its own punch (thirteen

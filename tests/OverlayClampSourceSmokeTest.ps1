@@ -22,7 +22,8 @@ $overlays = @(
     "StunnerChargeUI",
     "VirtuosoUI",
     "FighterComboUI",
-    "GateOpeningUI"
+    "GateOpeningUI",
+    "GuardianBastionUI"
 )
 
 foreach ($overlay in $overlays) {

@@ -47,9 +47,13 @@ namespace Eternia.Content.Players
 
             else if (IsActiveSubclass(SoulId.Warrior, "Guardian"))
             {
+                // (A second +8 defense used to hide in GuardianPlayer.ResetEffects, where the
+                // character sheet never saw it; the regen lived there too. One place now.)
                 Player.statDefense += 8;
 
                 Player.endurance += 0.08f;
+
+                Player.lifeRegen += 5;
             }
 
             // =============================================

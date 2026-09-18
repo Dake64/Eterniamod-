@@ -392,6 +392,27 @@ namespace Eternia.Content.NPCs
                 return "All five gates answer you. Only ascending your Soul carries the chain further.";
             }
 
+            // The Escudero's Bastion: the Retaliation learns to stun at Plantera and to heal at
+            // the Moon Lord (GuardianBastion); the reflect hardens with it.
+            if (subclass == "Guardian")
+            {
+                if (!NPC.downedPlantBoss)
+                {
+                    return "Hold the line with the shield up to build Guard; full, plant it for a Bastion and " +
+                        "everything it absorbs comes back doubled. When Plantera falls the Retaliation will " +
+                        "STUN what it hits, and the reflect will return every blow in full.";
+                }
+
+                if (!NPC.downedMoonlord)
+                {
+                    return "Your Retaliation stuns. When the Moon Lord falls a tenth of what it returns will " +
+                        "come back to you as life, and the reflect will exceed the wound.";
+                }
+
+                return "Your wall is complete: the Retaliation stuns and heals, the reflect exceeds the wound. " +
+                    "Only ascending your Soul carries it further.";
+            }
+
             if (subclass != "Swordsman")
             {
                 return MechanicTier.NextMilestoneHint();

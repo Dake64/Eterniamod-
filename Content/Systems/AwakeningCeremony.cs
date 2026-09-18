@@ -132,7 +132,7 @@ namespace Eternia.Content.Systems
                     new Color(220, 60, 70)),
                 "Guardian" => ("THE AURA",
                     "Your shield is the weapon. Your defense is the damage.",
-                    "Wear a shield: your Defence radiates as an aura that wounds whatever closes in.",
+                    "Raise a shield: your Defence radiates as an aura that wounds whatever closes in, and every blow you take is returned. Hold the line to build GUARD, then press {KEY} to plant a BASTION that returns everything it absorbs.",
                     new Color(150, 200, 255)),
                 "Berserker" => ("RAGE",
                     "Pay in blood. Swing harder.",
@@ -241,7 +241,9 @@ namespace Eternia.Content.Systems
                 "Fighter" => final
                     ? $"The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk, which closes with a Gancho of its own at the nearest foe. Combo caps {3 * steps} higher and the chain holds {window} longer."
                     : $"The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone -- no knockback and no debuff can touch you while it is open. Combo caps {3 * steps} higher and the chain holds {window} longer.",
-                "Guardian" => $"Your aura hits {power}% harder and reaches {12 * steps}% further.",
+                "Guardian" => final
+                    ? $"The RETALIATION HEALS: a tenth of what the Bastion returns comes back as life, and the reflect exceeds the wound (x1.5) and reaches 18 tiles. Your aura hits {power}% harder and reaches {12 * steps}% further."
+                    : $"The RETALIATION STUNS what it hits, and the reflect returns every blow in FULL and staggers whatever it touches. Your aura hits {power}% harder and reaches {12 * steps}% further.",
 
                 // MAGE
                 "Elementalist" => $"Every Surge lasts {window} longer and elements switch {15 * steps / 60f:0.##} s sooner.",

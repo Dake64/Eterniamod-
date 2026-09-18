@@ -1,11 +1,15 @@
 using System;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles.Guardian
 {
@@ -15,19 +19,31 @@ namespace Eternia.Content.Projectiles.Guardian
     // applies the shield's personality effect. It vanishes the instant the shield is
     // lowered.
     //
-    // DamageClass.Generic so ANY class can wield a shield. The Guardian (Escudero) is
-    // simply the one who gets the most out of it: GuardianPlayer scales the aura's
-    // damage with defense and its radius with Guardian passives.
+    // DamageClass.Generic so ANY class can wield a shield. A Warrior's aura is shaped by the
+    // Defense branch and the shield accessories; the Guardian (Escudero) gets the most out of
+    // it: GuardianPlayer scales the aura's damage with defense, every pulse that lands builds
+    // GUARD, and the BASTION doubles the aura's reach and pace.
+    //
+    // THE RING (2026-09-17): the aura used to be a few motes of dust on its edge -- the
+    // Guardian's weapon was invisible. Now it is DRAWN: a ring of the shield's colour at the
+    // aura's edge, dim while it arms and lit once armed, that FLASHES and throws a second
+    // ring outward on every pulse; planted (the Bastion) it is gold, thicker, and carries an
+    // inner ring. It is drawn from MagicPixel segments, so it is crisp at every radius and
+    // needs no texture -- the reused placeholder texture is never painted.
     public class DefensiveAuraProjectile : ModProjectile
     {
-        // Never actually drawn (the ring is dust); reuse an existing texture so the
-        // content loader is happy.
+        // Never actually drawn (the ring is segments and dust); reuse an existing texture so
+        // the content loader is happy.
         public override string Texture =>
             "ETERNIA/Content/Projectiles/Warrior/Slashes/Clean";
 
         private const int WarmupTicks = 30; // ~0.5s before the aura deals damage
 
+        // How long the flash of a pulse lasts, in ticks.
+        private const int FlashTicks = 8;
+
         // ai[0] = lifetime tick counter (spin-up). localAI[0] = pulse timer.
+        // localAI[1] = ticks since the last pulse LANDED (the flash), FlashTicks when it did.
         public override void SetDefaults()
         {
             Projectile.width = 88;
@@ -44,10 +60,6 @@ namespace Eternia.Content.Projectiles.Guardian
 
         // The aura never collides on its own; all damage is manual per pulse.
         public override bool? CanDamage() => false;
-
-        // The aura is drawn as a dust ring (DrawRing); the reused placeholder texture
-        // must NOT be painted, or it shows up as a stray white slash behind the player.
-        public override bool PreDraw(ref Color lightColor) => false;
 
         public override void AI()
         {
@@ -76,7 +88,18 @@ namespace Eternia.Content.Projectiles.Guardian
             Projectile.timeLeft = 6;
             Projectile.ai[0]++;
 
+            if (Projectile.localAI[1] > 0f)
+            {
+                Projectile.localAI[1]--;
+            }
+
             bool warmedUp = Projectile.ai[0] >= WarmupTicks;
+
+            // Armed: a chime, once.
+            if (Projectile.ai[0] == WarmupTicks)
+            {
+                SoundEngine.PlaySound(SoundID.DD2_DefenseTowerSpawn with { Volume = 0.45f, Pitch = 0.1f }, owner.position);
+            }
 
             DrawRing(shield.AuraColor, radius, warmedUp);
 
@@ -118,6 +141,7 @@ namespace Eternia.Content.Projectiles.Guardian
             guardian.ApplyGuardianAuraPulse(owner);
 
             int damage = Math.Max(1, (int)(Projectile.damage * guardian.AuraDamageMultiplier()));
+            int landed = 0;
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {
@@ -153,10 +177,25 @@ namespace Eternia.Content.Projectiles.Guardian
                     false);
 
                 shield.OnAuraHit(owner, npc);
+                landed++;
             }
+
+            if (landed <= 0)
+            {
+                return;
+            }
+
+            // A pulse that landed: the ring flashes, a tick is heard, and Guard builds.
+            Projectile.localAI[1] = FlashTicks;
+
+            SoundEngine.PlaySound(
+                SoundID.DD2_WitherBeastAuraPulse with { Volume = 0.3f, Pitch = guardian.IsActiveGuardian() ? 0.2f : 0f },
+                owner.position);
+
+            guardian.OnAuraPulseLanded(landed);
         }
 
-        // A ring of tinted dust marking the aura's edge; brighter once it is armed.
+        // Motes of tinted dust on the aura's edge, a few per frame; more once it is armed.
         private void DrawRing(Color color, float radius, bool warmedUp)
         {
             int points = warmedUp ? 10 : 6;
@@ -187,6 +226,79 @@ namespace Eternia.Content.Projectiles.Guardian
             }
 
             Lighting.AddLight(Projectile.Center, color.ToVector3() * 0.2f);
+        }
+
+        // THE RING, drawn: the aura's edge as a circle of segments, and the pulse as a flash
+        // and a second ring thrown outward. Planted, it is gold and thicker, with an inner
+        // ring. The placeholder texture is never painted.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Player owner = Main.player[Projectile.owner];
+
+            if (owner == null || !owner.active || owner.HeldItem?.ModItem is not IShieldWeapon shield)
+            {
+                return false;
+            }
+
+            var guardian = owner.GetModPlayer<GuardianPlayer>();
+            float radius = Projectile.width * 0.5f;
+            bool warmedUp = Projectile.ai[0] >= WarmupTicks;
+            bool planted = guardian.IsActiveGuardian() && owner.GetModPlayer<GuardianSkillPlayer>().Planted;
+
+            float arming = MathHelper.Clamp(Projectile.ai[0] / WarmupTicks, 0f, 1f);
+            float flash = Projectile.localAI[1] / FlashTicks;   // 1 right after a pulse landed, 0 otherwise
+            float breath = 0.5f + 0.5f * (float)Math.Sin(Projectile.ai[0] * 0.12f);
+
+            Color color = planted
+                ? Color.Lerp(GuardianBastion.BastionColor, Color.White, 0.25f * flash)
+                : Color.Lerp(shield.AuraColor, Color.White, 0.5f * flash);
+
+            float alpha = warmedUp ? 0.55f + 0.25f * breath + 0.2f * flash : 0.2f + 0.2f * arming;
+            float thickness = (planted ? 3f : 2f) + 1.5f * flash;
+
+            Vector2 center = Projectile.Center - Main.screenPosition;
+
+            DrawCircle(center, radius, thickness, color * alpha);
+
+            // The pulse thrown outward: a second ring that runs from the edge out and fades.
+            if (flash > 0f)
+            {
+                float thrown = radius * (1f + 0.25f * (1f - flash));
+                DrawCircle(center, thrown, 2f, color * (0.5f * flash));
+            }
+
+            if (planted)
+            {
+                DrawCircle(center, radius * 0.5f, 2f, color * (0.35f + 0.2f * breath));
+            }
+
+            return false;
+        }
+
+        // A circle of MagicPixel segments: crisp at any radius, no texture needed.
+        private static void DrawCircle(Vector2 center, float radius, float thickness, Color color)
+        {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            int segments = Math.Max(24, (int)(radius / 4f));
+            float step = MathHelper.TwoPi / segments;
+            float length = radius * step * 1.05f;
+
+            for (int i = 0; i < segments; i++)
+            {
+                float angle = step * i;
+                Vector2 start = center + angle.ToRotationVector2() * radius;
+
+                Main.spriteBatch.Draw(
+                    pixel,
+                    start,
+                    new Rectangle(0, 0, 1, 1),
+                    color,
+                    angle + MathHelper.PiOver2,
+                    new Vector2(0f, 0.5f),
+                    new Vector2(length, thickness),
+                    SpriteEffects.None,
+                    0f);
+            }
         }
     }
 }

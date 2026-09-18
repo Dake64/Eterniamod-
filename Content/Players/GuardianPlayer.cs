@@ -1,71 +1,159 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Eternia.Content.Progression;
-using Eternia.Content.Souls;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+using Eternia.Content.Souls;
+
 namespace Eternia.Content.Players
 {
+    // THE ESCUDERO (Guardian): the shield is the weapon, the defense is the damage.
+    //
+    //   * Any Warrior who raises a shield projects its Defensive Aura (DefensiveAuraProjectile),
+    //     and the Defense branch of the tree and the shield accessories shape that aura for
+    //     any Warrior -- the branch works before the promotion, like the Combo and Bleed ones.
+    //   * The promoted Guardian gets the most out of it: the aura a quarter stronger and scaling
+    //     with Defense (+1% per 4), the REFLECT (every blow taken is returned to everything
+    //     around you, harder as the world hardens), and GUARD -- the resource the shield builds
+    //     while it is up, which the skill key spends on the BASTION (GuardianSkillPlayer,
+    //     numbers in GuardianBastion).
+    //
+    // The +8 defense and +8% damage reduction of the promotion live in SubclassEffectsPlayer
+    // with the other subclasses' flat bonuses (a second +8 used to hide here, in ResetEffects,
+    // and the character sheet never knew about it).
     public class GuardianPlayer : ModPlayer
     {
-        // =================================================
-        // REFLECT RADIUS
-        // =================================================
-
+        // How far the reflect reaches, in pixels (11 tiles).
         public const float ReflectRadius = 180f;
 
-        // =================================================
-        // RESET EFFECTS
-        // =================================================
-
-        // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
+        // --- Equipment hooks (reset every frame; accessories and armour re-apply them) -------
+        //   * AccAuraDamage / AccAuraRadius / AccAuraPulseMult -- the aura itself;
+        //   * AccGuardGainMult       -- Guard builds faster;
+        //   * AccBastionDurationMult -- the stance lasts longer;
+        //   * AccRetaliationMult     -- the burst hits harder;
+        //   * AccRetaliationRadiusMult -- the burst reaches further.
         public float AccAuraDamage;
         public float AccAuraRadius;
         public float AccAuraPulseMult = 1f;
+        public float AccGuardGainMult = 1f;
+        public float AccBastionDurationMult = 1f;
+        public float AccRetaliationMult = 1f;
+        public float AccRetaliationRadiusMult = 1f;
+
+        // --- Guard: the resource ------------------------------------------------------------
+        public int Guard;
+
+        // Ticks since the shield came down (the grace before Guard bleeds).
+        private int guardDownTicks;
+
+        public bool GuardFull => Guard >= GuardianBastion.GuardMax;
+
+        // The shield is up: the aura projectile only exists while its owner channels a shield.
+        public bool AuraUp =>
+            Player.ownedProjectileCounts[
+                ModContent.ProjectileType<Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
 
         public override void ResetEffects()
         {
             AccAuraDamage = 0f;
             AccAuraRadius = 0f;
             AccAuraPulseMult = 1f;
+            AccGuardGainMult = 1f;
+            AccBastionDurationMult = 1f;
+            AccRetaliationMult = 1f;
+            AccRetaliationRadiusMult = 1f;
 
-            // =============================================
-            // ONLY GUARDIAN
-            // =============================================
+            // Guard is the promoted Guardian's: lose the Soul or the subclass and it is gone.
+            if (!IsActiveGuardian())
+            {
+                Guard = 0;
+                guardDownTicks = 0;
+                return;
+            }
+        }
 
+        // =================================================
+        // GUARD
+        // =================================================
+
+        // The aura landed a pulse on `foes` enemies (called by the aura, owner's client only).
+        public void OnAuraPulseLanded(int foes)
+        {
             if (!IsActiveGuardian())
             {
                 return;
             }
 
-            // =============================================
-            // BONUS DEFENSE
-            // =============================================
-
-            Player.statDefense += 8;
-
-            // =============================================
-            // BONUS REGEN
-            // =============================================
-
-            Player.lifeRegen += 5;
+            AddGuard(GuardianBastion.GuardForPulse(foes));
         }
 
-        // =================================================
-        // ON HURT
-        // =================================================
-
-        public override void OnHurt(
-            Player.HurtInfo info)
+        private void AddGuard(int amount)
         {
-            // =============================================
-            // ONLY GUARDIAN
-            // =============================================
+            if (amount <= 0 || GuardFull)
+            {
+                return;
+            }
 
+            int before = Guard;
+            Guard = System.Math.Min(GuardianBastion.GuardMax, Guard + (int)System.Math.Ceiling(amount * AccGuardGainMult));
+
+            // Full: a chime once, so the bar filling is heard as well as seen.
+            if (before < GuardianBastion.GuardMax && GuardFull)
+            {
+                SoundEngine.PlaySound(SoundID.DD2_DefenseTowerSpawn with { Volume = 0.55f, Pitch = 0.3f }, Player.position);
+            }
+        }
+
+        public override void PostUpdate()
+        {
             if (!IsActiveGuardian())
             {
                 return;
+            }
+
+            // The shield up keeps Guard where it is; down, it holds for the grace and then
+            // bleeds a point every few ticks. (The stance itself keeps the shield up.)
+            if (AuraUp)
+            {
+                guardDownTicks = 0;
+                return;
+            }
+
+            guardDownTicks++;
+
+            if (Guard > 0
+                && guardDownTicks > GuardianBastion.GuardGraceTicks
+                && guardDownTicks % GuardianBastion.GuardDecayEvery == 0)
+            {
+                Guard--;
+            }
+        }
+
+        // =================================================
+        // ON HURT: Guard, the Bastion's count, the reflect
+        // =================================================
+
+        public override void OnHurt(Player.HurtInfo info)
+        {
+            if (!IsActiveGuardian())
+            {
+                return;
+            }
+
+            var bastion = Player.GetModPlayer<GuardianSkillPlayer>();
+
+            // A blow the raised shield takes builds Guard; planted, it is counted for the
+            // Retaliation at its full weight -- before your defense took its share.
+            if (AuraUp)
+            {
+                AddGuard(GuardianBastion.GuardPerHit);
+            }
+
+            if (bastion.Planted)
+            {
+                bastion.Absorb(info.SourceDamage);
             }
 
             // =============================================
@@ -92,140 +180,123 @@ namespace Eternia.Content.Players
             float reflectRange =
                 ReflectRadius * (tier >= MechanicTier.Perfected ? 1.6f : 1f);
 
-            // =============================================
-            // SEARCH ENEMIES
-            // =============================================
-
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 NPC npc = Main.npc[i];
 
-                // =========================================
-                // VALID NPC
-                // =========================================
-
-                if (!npc.active
-                    || npc.friendly
-                    || npc.dontTakeDamage)
+                if (!npc.active || npc.friendly || npc.dontTakeDamage)
                 {
                     continue;
                 }
 
-                // =========================================
-                // DISTANCE
-                // =========================================
-
-                float distance =
-                    Vector2.Distance(
-                        Player.Center,
-                        npc.Center
-                    );
-
-                // =========================================
-                // INSIDE AURA
-                // =========================================
-
-                if (distance <= reflectRange)
+                if (Vector2.Distance(Player.Center, npc.Center) > reflectRange)
                 {
-                    npc.SimpleStrikeNPC(
-                        reflectDamage,
-                        0
-                    );
+                    continue;
+                }
 
-                    // Deepened onward the answer also staggers, so a crowd that piles onto
-                    // the Guardian keeps getting knocked out of its own rhythm.
-                    if (tier >= MechanicTier.Deepened)
-                    {
-                        npc.GetGlobalNPC<Eternia.Content.NPCs.StunnedNPC>()
-                            .stunTimer = tier >= MechanicTier.Perfected ? 120 : 60;
-                    }
+                npc.SimpleStrikeNPC(reflectDamage, 0);
 
-                    // =====================================
-                    // VISUAL FX
-                    // =====================================
+                // Deepened onward the answer also staggers, so a crowd that piles onto the
+                // Guardian keeps getting knocked out of its own rhythm. A boss is staggered
+                // for a third of it: it hits you every second, and a full stagger per hit
+                // would hold it still for good.
+                if (tier >= MechanicTier.Deepened)
+                {
+                    int stun = tier >= MechanicTier.Perfected ? 120 : 60;
 
-                    for (int d = 0; d < 15; d++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.Iron
-                        );
-                    }
+                    npc.GetGlobalNPC<Eternia.Content.NPCs.StunnedNPC>()
+                        .stunTimer = npc.boss ? stun / 3 : stun;
+                }
+
+                for (int d = 0; d < 15; d++)
+                {
+                    Dust.NewDust(npc.position, npc.width, npc.height, DustID.Iron);
                 }
             }
 
-            // =============================================
-            // GUARDIAN FX
-            // =============================================
-
             for (int i = 0; i < 20; i++)
             {
-                Dust.NewDust(
-                    Player.position,
-                    Player.width,
-                    Player.height,
-                    DustID.Iron
-                );
+                Dust.NewDust(Player.position, Player.width, Player.height, DustID.Iron);
             }
         }
 
         // =================================================
-        // SHIELD AURA PAYOFF (Escudero)
+        // THE AURA'S PAYOFF
         // =================================================
 
-        // Any class can wield a shield and project its Defensive Aura; the Guardian is
-        // the one who gets the most out of it. Payoff = a flat +25% aura damage (it is
-        // the Escudero's own weapon), the aura scaling with Defense ("Escalado del daño
-        // con la Defensa", +1% per 4 defense), AND the Defense passive tree shaping the
-        // aura (damage/radius/pulse-speed/effects). All aura bonuses are Guardian-only.
+        // Any Warrior's aura is shaped by the Defense branch and the shield accessories (the
+        // branch works before the promotion). The promoted Guardian adds a flat quarter and
+        // the scaling with Defense ("Escalado del dano con la Defensa", +1% per 4 defense).
         public float AuraDamageMultiplier()
         {
-            if (!IsActiveGuardian())
+            if (!IsActiveWarrior())
             {
                 return 1f;
             }
 
-            float mult = 1.25f + (Player.statDefense * 0.01f / 4f);
+            float mult = 1f + AccAuraDamage;
 
             if (HasDefensePassive("Iron Wall")) mult += 0.10f;
             if (HasDefensePassive("Fortress Body")) mult += 0.15f;
             if (HasDefensePassive("Aegis")) mult += 0.20f;
 
-            return mult + AccAuraDamage;
+            if (!IsActiveGuardian())
+            {
+                return mult;
+            }
+
+            return mult + 0.25f + (Player.statDefense * 0.01f / 4f);
         }
 
-        // The Guardian projects a larger aura; the Defense tree widens it further.
+        // The Guardian projects a larger aura; the Defense tree widens it further; the Bastion
+        // doubles it.
         public float AuraRadiusMultiplier()
         {
-            if (!IsActiveGuardian())
+            if (!IsActiveWarrior())
             {
                 return 1f;
             }
 
-            float mult = 1.15f;
+            float mult = 1f + AccAuraRadius;
 
             if (HasDefensePassive("Shield Training")) mult += 0.10f;
             if (HasDefensePassive("Bulwark")) mult += 0.15f;
 
-            return mult + AccAuraRadius;
+            if (!IsActiveGuardian())
+            {
+                return mult;
+            }
+
+            mult += 0.15f;
+
+            if (Player.GetModPlayer<GuardianSkillPlayer>().Planted)
+            {
+                mult *= GuardianBastion.BastionRadiusMult;
+            }
+
+            return mult;
         }
 
-        // The Defense tree makes the Guardian's aura pulse faster (<1 = shorter gap).
+        // The Defense tree makes the aura pulse faster (<1 = shorter gap); the Bastion halves
+        // the gap.
         public float AuraPulseMultiplier()
         {
-            if (!IsActiveGuardian())
+            if (!IsActiveWarrior())
             {
                 return 1f;
             }
 
-            float mult = 1f;
+            float mult = AccAuraPulseMult;
 
             if (HasDefensePassive("Unbreakable")) mult *= 0.85f;
             if (HasDefensePassive("Stonewall")) mult *= 0.85f;
 
-            return mult * AccAuraPulseMult;
+            if (IsActiveGuardian() && Player.GetModPlayer<GuardianSkillPlayer>().Planted)
+            {
+                mult *= GuardianBastion.BastionPulseMult;
+            }
+
+            return mult;
         }
 
         // Per-pulse Guardian passive effects: Last Bastion sustains the wielder while
@@ -246,7 +317,7 @@ namespace Eternia.Content.Players
             }
         }
 
-        private bool HasDefensePassive(string node)
+        public bool HasDefensePassive(string node)
         {
             var stats = Player.GetModPlayer<EterniaStatsPlayer>();
             var soul = Player.GetModPlayer<EterniaPlayer>();
@@ -254,6 +325,16 @@ namespace Eternia.Content.Players
             return stats.HasActivePassive(soul.ActiveSoul, node);
         }
 
+        // Any active Warrior (base class or a Warrior subclass) projects a shaped aura.
+        public bool IsActiveWarrior()
+        {
+            var soul = Player.GetModPlayer<EterniaPlayer>();
+
+            return soul.HasClassSoulNow &&
+                soul.EffectiveSoul == SoulId.Warrior;
+        }
+
+        // The promoted Escudero: the reflect, Guard and the Bastion are his alone.
         public bool IsActiveGuardian()
         {
             var soul =

@@ -22,6 +22,36 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-18 - La Q del Guardian es una postura que devuelve lo absorbido (Bastion)
+
+- Estado: Aceptada (dueno: "si hazlo" a la propuesta de la revision).
+- Contexto: el Guardian era la unica subclase con guia pendiente cuya tecla no hacia nada; su
+  identidad ("tu defensa es tu dano") vivia en pulsos de aura y en un reflejo pasivo invisible.
+  Las otras dos subclases terminadas tienen verbos propios: el Peleador ESCALA puertas, el
+  Espadachin COSECHA heridas.
+- Decision: el verbo del Guardian es AGUANTAR Y DEVOLVER. Recurso GUARDIA que solo sube con
+  el escudo en alto (aciertos del aura y golpes recibidos: tanquear es el camino rapido);
+  con Guardia llena, Q clava el escudo (Bastion: inmovil, inamovible, aura doble, cuenta todo
+  el dano recibido) y al soltar --por tiempo, por bajar el escudo o por Q-- todo vuelve
+  doblado (Represalia) con la defensa como suelo. Plantera y Moon Lord anaden capas
+  (aturdir, curar), no solo numeros.
+- Reglas que fija:
+  - Una subclase terminada tiene un verbo propio en Q que nace de su identidad, no una
+    copia con otro color de la mecanica de otra (el Bastion no es una escalera de puertas ni
+    una zona de ejecucion: es una postura que eliges dejar).
+  - El pago de una postura de riesgo debe ser legible en vivo: el readout imprime "ABSORBED n
+    -> RETURNS m" con la MISMA formula que dispara (GuardianBastion.RetaliationDamage).
+  - Lo que el jugador tiene que sentir se dibuja de verdad: el aura era polvo; ahora es un
+    anillo que late y suena.
+  - Las ramas de pasivas de un Guerrero funcionan antes de la promocion (Combo, Sangrado y
+    ahora Defensa: el arbol y los accesorios moldean el aura de cualquier Guerrero).
+- Consecuencias: GuardianBastion.cs es la unica fuente de numeros; GuardianSkillPlayer es la
+  postura; los ganchos Acc* (AccGuardGainMult, AccBastionDurationMult, AccRetaliationMult,
+  AccRetaliationRadiusMult) esperan a la armadura, la fusion y los nodos nuevos del pase.
+- Archivos relacionados: Content/Progression/GuardianBastion.cs,
+  Content/Players/GuardianPlayer.cs, Content/Players/GuardianSkillPlayer.cs,
+  Content/UI/GuardianBastionUI.cs, tests/GuardianBastionSourceSmokeTest.ps1.
+
 ## 2026-09-17 - Una version se cierra con el .tmod subido, no con lo commiteado
 
 - Estado: Aceptada (tras "verifica todo de la 0.3").

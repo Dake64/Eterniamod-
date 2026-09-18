@@ -660,6 +660,14 @@ namespace Eternia.Content.UI
                     parts.Add("Vitality stat", stats.Vitality * StatCatalog.VitalityEndurancePerPoint * 100f);
                     parts.Add("Subclass", SubclassReduction(Subclass) * 100f);
                     parts.Add("Milestones", MilestoneReduction(Subclass, m) * 100f);
+
+                    if (Subclass == "Guardian")
+                    {
+                        var guardianPlayer = player.GetModPlayer<GuardianPlayer>();
+                        parts.Add("Shield up (guard)", guardianPlayer.AuraUp ? ShieldPlayer.GuardEndurance * 100f : 0f);
+                        parts.Add("Bastion (planted)", player.GetModPlayer<GuardianSkillPlayer>().Planted ? GuardianBastion.BastionEndurance * 100f : 0f);
+                    }
+
                     defense.Add(new SheetRow("Damage reduction", $"{reduction:0.#}%", Color.LightSkyBlue, reduction / 100f, parts.Lines("gear, buffs & other passives")));
                 }
 
@@ -919,6 +927,19 @@ namespace Eternia.Content.UI
                             : $"Reach max Combo ({fighter.EffectiveMaxCombo}) to open a gate";
                     case "Swordsman":
                         return "Crimson Execution: executes everything bleeding nearby";
+                    case "Guardian":
+                        var guardian = player.GetModPlayer<GuardianPlayer>();
+                        var bastion = player.GetModPlayer<GuardianSkillPlayer>();
+
+                        if (bastion.Planted)
+                        {
+                            int returns = GuardianBastion.RetaliationDamage(bastion.Absorbed, player.statDefense, guardian.AuraDamageMultiplier());
+                            return $"Planted: {bastion.BastionTicksLeft / 60f:0.0} s left, {bastion.Absorbed} absorbed -- the Retaliation returns {returns}";
+                        }
+
+                        return guardian.GuardFull
+                            ? (guardian.AuraUp ? "Guard full: plant the shield for a Bastion" : "Guard full: raise a shield, then plant it")
+                            : $"Build Guard to {GuardianBastion.GuardMax} with the shield up (pulses that land, blows taken)";
                     case "Warrior":
                     case "Mage":
                     case "Ranger":
@@ -938,7 +959,7 @@ namespace Eternia.Content.UI
                 "Summoner" => "Not promoted - build affinity to promote",
                 "Swordsman" => "Bleed swords + Crimson Execution",
                 "Fighter" => "The Combo, and the gates it opens",
-                "Guardian" => "Shield Defensive Auras + heavy defense",
+                "Guardian" => "The shield's aura, the reflect, and the Bastion",
                 "Yoyo Master" => "Precision stacks into True Strike",
                 "Berserker" => "Rage builds into an Overrage frenzy",
                 "Stunner" => "Charge melee to stun on hit",
@@ -968,6 +989,8 @@ namespace Eternia.Content.UI
                     case "Fighter":
                         var fighter = player.GetModPlayer<FighterPlayer>();
                         return fighter.EffectiveMaxCombo <= 0 ? 0f : fighter.Combo / (float)fighter.EffectiveMaxCombo;
+                    case "Guardian":
+                        return player.GetModPlayer<GuardianPlayer>().Guard / (float)GuardianBastion.GuardMax;
                     case "Yoyo Master":
                         return player.GetModPlayer<YoyoMasterPlayer>().precisionStacks / 5f;
                     case "Stunner":
@@ -1020,10 +1043,11 @@ namespace Eternia.Content.UI
                         var fighter = player.GetModPlayer<FighterPlayer>();
                         return $"Combo {fighter.Combo}/{fighter.EffectiveMaxCombo}";
                     case "Guardian":
-                        bool auraUp = player.ownedProjectileCounts[
-                            ModContent.ProjectileType
-                                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
-                        return auraUp ? "Shield Aura: ON" : "Shield Aura: raise a shield";
+                        var guardian = player.GetModPlayer<GuardianPlayer>();
+                        var bastion = player.GetModPlayer<GuardianSkillPlayer>();
+                        return bastion.Planted
+                            ? $"Bastion {bastion.BastionTicksLeft / 60f:0.0} s, absorbed {bastion.Absorbed}"
+                            : $"Guard {guardian.Guard}/{GuardianBastion.GuardMax}" + (guardian.AuraUp ? " (shield up)" : "");
                     case "Yoyo Master":
                         return $"Precision {player.GetModPlayer<YoyoMasterPlayer>().precisionStacks}/5";
                     case "Berserker":

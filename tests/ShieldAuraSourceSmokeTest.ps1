@@ -30,10 +30,25 @@ if ($aura -notmatch "owner\.channel" -or $aura -notmatch "Projectile\.Kill\(\)")
     throw "The aura should end the moment the owner stops channelling the shield."
 }
 
-# It is drawn as a dust ring; the reused placeholder texture must NOT be painted
-# (otherwise a stray white slash sprite shows behind the player).
-if ($aura -notmatch "bool PreDraw\(ref Color lightColor\)\s*=>\s*false") {
-    throw "DefensiveAuraProjectile should suppress its placeholder sprite (PreDraw => false)."
+# THE RING (2026-09-17): the aura is DRAWN -- a circle of MagicPixel segments at its edge
+# (crisp at every radius, no texture), that flashes and throws a second ring on a pulse that
+# lands, and turns gold with an inner ring while the Bastion is planted. PreDraw draws the ring
+# and returns false: the reused placeholder texture (a slash) must never be painted.
+$preDraw = [regex]::Match($aura, "public override bool PreDraw\(ref Color lightColor\)\s*\{([\s\S]+?)\n        \}").Groups[1].Value
+if ([string]::IsNullOrEmpty($preDraw)) { throw "DefensiveAuraProjectile must override PreDraw to draw the ring itself." }
+if ($preDraw -match "TextureAssets\.Projectile" -or $preDraw -match "Request<Texture2D>" -or $preDraw -notmatch "return false;") {
+    throw "DefensiveAuraProjectile.PreDraw must draw the ring from segments and return false: the placeholder slash texture is never painted."
+}
+foreach ($pin in @("private static void DrawCircle\(Vector2 center, float radius, float thickness, Color color\)", "TextureAssets\.MagicPixel\.Value", "DrawCircle\(center, radius, thickness, color \* alpha\);", "float thrown = radius \* \(1f \+ 0\.25f \* \(1f - flash\)\);", "DrawCircle\(center, radius \* 0\.5f, 2f,", "GuardianBastion\.BastionColor")) {
+    if ($aura -notmatch $pin) { throw "The aura ring lost part of its drawing: $pin" }
+}
+# A pulse that lands: the ring flashes (localAI[1]), a tick is heard, and the Guardian builds Guard.
+if ($aura -notmatch "Projectile\.localAI\[1\] = FlashTicks;" -or $aura -notmatch "DD2_WitherBeastAuraPulse" -or $aura -notmatch "guardian\.OnAuraPulseLanded\(landed\);") {
+    throw "A pulse that lands must flash the ring, play the pulse tick and report the foes hit to GuardianPlayer.OnAuraPulseLanded."
+}
+# Armed: a chime, once, at the end of the warm-up.
+if ($aura -notmatch "if \(Projectile\.ai\[0\] == WarmupTicks\)[\s\S]{0,200}DD2_DefenseTowerSpawn") {
+    throw "The aura must chime once when it arms."
 }
 
 # Spin-up (~0.5s = 30 ticks) before it deals damage.
@@ -87,9 +102,15 @@ if ($aura -notmatch "AuraDamageMultiplier\(\)" -or
     throw "DefensiveAuraProjectile should apply the Guardian's aura multipliers."
 }
 
-# The Escudero's aura damage must include a flat weapon bonus (not only defense).
-if ($auraDmg -notmatch "1\.25f") {
-    throw "AuraDamageMultiplier should give the Guardian a flat aura-damage bonus (its own weapon)."
+# The Escudero's aura damage must include a flat weapon bonus (not only defense): the quarter
+# and the Defense scaling come AFTER the promotion check, so any Warrior keeps the tree's and
+# the accessories' share (the Defense branch works before the promotion, 2026-09-17, like the
+# Combo and Bleed ones).
+if ($auraDmg -notmatch "return mult \+ 0\.25f \+ \(Player\.statDefense \* 0\.01f / 4f\);") {
+    throw "AuraDamageMultiplier should give the promoted Guardian a flat quarter plus the Defense scaling (its own weapon)."
+}
+if ($auraDmg -notmatch "if \(!IsActiveWarrior\(\)\)[\s\S]{0,80}return 1f;" -or $auraDmg -notmatch "float mult = 1f \+ AccAuraDamage;[\s\S]+?if \(!IsActiveGuardian\(\)\)[\s\S]{0,60}return mult;") {
+    throw "AuraDamageMultiplier: any Warrior gets the tree and accessory share; only the promoted Guardian gets the quarter and the Defense scaling."
 }
 
 # --- Guard bonus: any class takes less damage while the aura is up (survive the hug) -
