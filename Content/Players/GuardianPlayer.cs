@@ -366,8 +366,8 @@ namespace Eternia.Content.Players
 
             float mult = 1f + AccAuraRadius;
 
-            if (HasDefensePassive("Shield Training")) mult += 0.10f;
-            if (HasDefensePassive("Bulwark")) mult += 0.15f;
+            if (HasDefensePassive("Shield Training")) mult += 0.20f;
+            if (HasDefensePassive("Bulwark")) mult += 0.30f;
 
             if (!IsActiveGuardian())
             {

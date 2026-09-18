@@ -621,7 +621,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Shield Training",
-        "+2 defense - Escudero: +10% Shield Aura radius",
+        "+2 defense - Escudero: +20% Shield Aura radius",
         1,
         "Defense",
         3,
@@ -654,7 +654,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Bulwark",
-        "+5 defense - Escudero: +15% Shield Aura radius",
+        "+5 defense - Escudero: +30% Shield Aura radius",
         2,
         "Defense",
         6,

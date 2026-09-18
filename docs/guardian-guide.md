@@ -81,10 +81,10 @@ accesorios (daño/radio/ritmo del aura): cada uno cambia **cómo** funciona el m
 
 | Nodo | Coste | Qué hace |
 |---|---|---|
-| Shield Training | 1 | +2 def · aura +10 % radio |
+| Shield Training | 1 | +2 def · aura +20 % radio |
 | Iron Wall | 1 | +4 def · aura +10 % daño |
 | Fortress Body | 2 | +6 % reducción · aura +15 % daño |
-| Bulwark | 2 | +5 def · aura +15 % radio |
+| Bulwark | 2 | +5 def · aura +30 % radio |
 | Unbreakable | 3 | +5 % reducción · el aura pulsa un 15 % más rápido |
 | Aegis | 3 | +5 def · aura +20 % daño |
 | Stonewall | 3 | +4 % reducción · el aura pulsa un 15 % más rápido |

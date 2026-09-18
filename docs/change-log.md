@@ -17,6 +17,15 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Los nodos de radio del arbol, al doble
+
+- Dueno, tras el x1.2: "ya esta mejor; ahora incrementa el porcentaje que te da del rango de
+  aura en el arbol de pasivas". Shield Training +10 -> +20 % de radio, Bulwark +15 -> +30 %
+  (GuardianPlayer.AuraRadiusMultiplier, textos en PassiveRegistry, tabla de la guia). Con los
+  dos, el aura de cualquier Guerrero llega 1.5x su base (Wooden 8.1 -> 12 bloques); el
+  Guardian suma su +15 % y el Bastion dobla.
+- CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - El radio del aura, otro x1.2 ("como para empezar con el rey slime")
 
 - Dueno, tras el x1.5: "haz el radio un poco mas grande, siento que le falta poquito mas como

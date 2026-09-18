@@ -81,7 +81,7 @@ CHANGELOG
   floor (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn now, a
   ring that flashes with every pulse; a readout shows Guard, the stance and the reflect.
 - Guardian: the Defense branch is written to its keystone (eleven new nodes, from Shield Wall
-  to Anvil; less flat defense and reduction, the aura shaping untouched) and Immovable Object
+  to Anvil; less flat defense and reduction, the radius nodes doubled) and Immovable Object
   is rebuilt -- with the shield up, +15% reduction and no knockback, the Retaliation tripled;
   the move-speed price is gone. RAMPART, a third armour set after Golem (a bucket helm with a
   lit cross-visor: the Bastion holds longer, the Retaliation reaches further, Guard builds
