@@ -43,7 +43,7 @@ links there ("Visit the Mod's Homepage"):
   (the Swordsman, Fighter and Guardian guides are docs/swordsman-guide.md, docs/fighter-guide.md
   and docs/guardian-guide.md there).
 
-STATE OF THE MOD (0.3) -- what works, honestly
+STATE OF THE MOD (0.4) -- what works, honestly
 - READY: TWO subclasses. The SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass): finished
   and playtested from a fresh character to the Moon Lord -- weapons, armour ladder, accessories,
   passive tree, Hemorrhage and Annihilation. The FIGHTER (Warrior -> Combo, the gates subclass):
@@ -61,18 +61,7 @@ STATE OF THE MOD (0.3) -- what works, honestly
 - Every sprite is the mod's own. Saves are versioned and migrate across updates.
 
 CHANGELOG
-0.3 (2026-09-17)
-- Fighter: the Remate OPENS THE GATES, like Rock Lee. At MAX Combo the skill key sacrifices
-  the chain to open the first gate; at max again the NEXT opens on top. Five named gates
-  (Breath, Pulse, Blood, Bone from Plantera, Dusk from the Moon Lord), each with its own
-  effect; power grows with every Combo sacrificed plus a step per gate (about +40% damage at
-  the first, +110% at the fifth), you transform, the punch grows, the camera rocks, and each
-  opening is a ceremony that grows with the gate. The Gancho flies with every sacrifice.
-- Fighter: the Combo branch works for any Warrior BEFORE the promotion; full punch damage out
-  to ten tiles; the Combo's damage is a melee stat and its nodes really apply; the window
-  bleeds out faster the longer you go without hitting; a new readout; the tree and the armour
-  extend the gates; the three hardmode sets look like a ladder. The FIGHTER is the second
-  finished subclass.
+0.4 (2026-09-18)
 - Guardian: the shield has a skill. GUARD builds while the shield is up (pulses that land,
   blows taken); at full Guard the skill key PLANTS the shield -- the BASTION: four seconds
   without moving or being moved, the aura at twice the reach and pace, a fifth less taken,
@@ -92,19 +81,21 @@ CHANGELOG
   Shields deal their own "shield damage": any Warrior's shield gains +1 base damage per 6
   defense (the Guardian a quarter more), the number in your inventory climbs with your armour,
   tree and accessories, and the aura hits with exactly that; bases retuned, and every aura
-  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50).
+  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50). The
+  Defense branch and the shield accessories shape any Warrior's aura before the promotion.
 - Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
   Nightmare, with the odds, the level band and the life, defense and damage it spawns with
   under your world's difficulty and progression; the rarities you have beaten wear a gem.
-- Stats panel: click +1, right-click +10, Shift-click all; idle stats dimmed and explained;
-  an advice line per class; points are permanent and it says so. The Soul page is a character
-  sheet: who you are and what you are, every number with where it comes from on hover.
-- Every sprite relit with a real top-left light, and the punch flies knuckles first.
+0.3 (2026-09-17)
+- The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
+  (five named gates, one sacrifice at max Combo each, a ceremony that grows with the gate, a
+  real power-up with the tree and the armour extending it), the Combo branch working before
+  the promotion and as a melee stat, a ten-tile point-blank, an accelerating window drain and
+  a new readout, three hardmode sets with their own looks. The stats panel (bulk spending,
+  relevance per class, one source for every number) and the Soul page as a character sheet.
+  Every sprite relit. Full notes: docs/change-log.md on GitHub.
 0.2 (2026-09-16)
-- First Steps for new characters: an on-screen checklist and a chat line naming your real key
-  bindings. Fighter: every fist has a unique signature and throws its own punch (thirteen
-  hands); fist debuffs land on normally immune enemies. HUD: the EXP bar and the class panel
-  shrink and move clear of the open inventory. The Eternal warns you when your soul leans
-  toward a subclass still in progress.
+- First Steps for new characters, thirteen fists with their own signature and punch, the EXP
+  bar clear of the open inventory, the Eternal's warning about unfinished subclasses.
 0.1
 - First public build.

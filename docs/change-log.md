@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - 0.3 publicada (17-09 por la tarde); se abre la 0.4
+
+- Verificado como manda la regla: la copia del Workshop es un .tmod 0.3 de 620 archivos cuyo
+  description.txt es el de 1be5e84 (tools/tmod-inspect.ps1), y las notas de cambios de Steam
+  registran la subida el 17-09. La 0.3 publicada = el Peleador terminado y todo lo de la 0.3
+  hasta 1be5e84; NADA del pase del Guardian ni el Codice por rareza (todo del 18-09) esta
+  publicado. El dueno lo confirmo ("digo seria la 0.4").
+- build.txt 0.4; STATE OF THE MOD (0.4) en las dos descripciones; CHANGELOG: entrada 0.4
+  (Guardian: Bastion, arbol, Rampart, familia, firmas, stat de dano, radio; Codice por rareza)
+  y la 0.3 colapsada a lo que salio (Workshop 7 033 caracteres); README "Estado (0.4)".
+- La pagina del Workshop sigue con la descripcion de la 0.1 tras la subida de la 0.3:
+  confirmado que tML no la refresca al actualizar; hay que pegarla a mano.
+- Comentarios nuevos en la pagina (austinblacka1216, 18-09): "the xp bar is covering some of
+  the items on the hotbar" (bug a mirar en 0.4) y "needs passives with other classes besides
+  warrior so you can play with friends" (la hoja de ruta ya va por ahi: primero los Guerreros).
+
 ## 2026-09-18 - El dano de los escudos baja: bases al ~55 % y un punto por cada 6 de defensa
 
 - Dueno, con Soulstone e Iron Shield y la rama hasta Unbreakable: "siento que el dano de los

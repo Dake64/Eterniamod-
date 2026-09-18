@@ -7,7 +7,7 @@ mecánica, su arsenal y su forma de ganar poder.
 
 *The mod's texts are in English; these guides are in Spanish for now.*
 
-## Estado (0.3)
+## Estado (0.4)
 
 - ✅ **Terminadas:** la del **Espadachín** (Guerrero → Rastro Carmesí, el de sangrado), probada de
   principio a fin, y la del **Peleador** (Guerrero → Combo, el de las Puertas), jugada y afinada en
