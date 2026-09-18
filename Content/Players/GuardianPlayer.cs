@@ -366,8 +366,18 @@ namespace Eternia.Content.Players
 
             float mult = 1f + AccAuraRadius;
 
+            // The reach grows along the whole branch, not only at its start (owner, 2026-09-18:
+            // "solo al principio tienes y ya despues no"): +125% with every node below, and the
+            // Eternal Aegis's base is set so that the full endgame build lands on 40 tiles.
             if (HasDefensePassive("Shield Training")) mult += 0.20f;
+            if (HasDefensePassive("Iron Wall")) mult += 0.10f;
+            if (HasDefensePassive("Fortress Body")) mult += 0.10f;
             if (HasDefensePassive("Bulwark")) mult += 0.30f;
+            if (HasDefensePassive("Aegis")) mult += 0.15f;
+            if (HasDefensePassive("Stonewall")) mult += 0.10f;
+            if (HasDefensePassive("Last Bastion")) mult += 0.10f;
+            if (HasDefensePassive("Riposte")) mult += 0.10f;
+            if (HasDefensePassive("Phalanx")) mult += 0.10f;
 
             if (!IsActiveGuardian())
             {

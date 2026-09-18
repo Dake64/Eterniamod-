@@ -93,8 +93,9 @@ CHANGELOG
   Shields deal their own "shield damage", and the aura's bonuses are a stat on the weapon:
   any Warrior's shield gains +1 base damage per 3 defense (the Guardian a quarter more), the
   number in your inventory climbs with your armour, tree and accessories, and the aura hits
-  with exactly that. Every aura reaches much further (8 tiles for the Wooden Shield, 17.5 for
-  the Eternal Aegis: 40 with the endgame gear, the radius nodes and the Moon Lord tier).
+  with exactly that. Every aura reaches much further (8 tiles for the Wooden Shield), the reach
+  grows along the whole Defense branch (+125% with every node), and the full endgame build
+  stands at 40 tiles.
 - Stats panel: click +1, right-click +10, Shift-click all; idle stats dimmed and explained;
   an advice line per class; points are permanent and it says so. The Soul page is a character
   sheet: who you are and what you are, every number with where it comes from on hover.

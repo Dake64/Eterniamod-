@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class EternalAegis : ShieldWeapon
     {
         public override int AuraPulseInterval => 14;
-        public override float AuraRadius => 280f;   // 17.5 tiles: with Rampart, the Adamant Covenant, both radius nodes and the Moon Lord tier, 40 tiles (owner: "al final... 40 bloques de radio")
+        public override float AuraRadius => 210f;   // 13 tiles: with Rampart, the Adamant Covenant, every radius node of the branch (+125%) and the Moon Lord tier, 40 tiles (owner: "al final... 40 bloques de radio")
         public override Color AuraColor => new Color(235, 180, 120);
 
         public override string SignatureName => "AEGIS";

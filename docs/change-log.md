@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El radio crece a lo largo de toda la rama de Defensa
+
+- Dueno: "en los nodos que ya existen del arbol agregales tambien mas rango de aura, porque
+  solo al principio tienes y ya despues no". Antes solo Shield Training (+20 %) y Bulwark
+  (+30 %). Ahora ademas: Iron Wall +10 %, Fortress Body +10 %, Aegis +15 %, Stonewall +10 %,
+  Last Bastion +10 %, Riposte +10 %, Phalanx +10 % -> +125 % con toda la rama
+  (GuardianPlayer.AuraRadiusMultiplier; textos en PassiveRegistry; tabla de la guia).
+- Para que el final siga siendo 40 bloques con el equipo completo, las bases de los escudos
+  post-Moon Lord vuelven a 210 px (Eternal Aegis, 13 bloques; x3.04 = 39.9) y 180 px (Luminite,
+  11.25; 34 con la marea). Curva resultante sin Bastion: Wooden con los cuatro primeros nodos
+  ~14 bloques; Hallowed + Wardplate + nodos hasta Stonewall de Guardian ~23; final 40.
+- CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - El aura del final: 40 bloques tras Moon Lord
 
 - Dueno: "quiero que al final el tamano del radio, ya cuando venzas a Moon Lord, sea de 40

@@ -632,7 +632,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Iron Wall",
-        "+4 defense - Escudero: +10% Shield Aura damage",
+        "+4 defense - Escudero: +10% Shield Aura damage and +10% radius",
         1,
         "Defense",
         4,
@@ -643,7 +643,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Fortress Body",
-        "+6% damage reduction - Escudero: +15% Shield Aura damage",
+        "+6% damage reduction - Escudero: +15% Shield Aura damage and +10% radius",
         2,
         "Defense",
         5,
@@ -676,7 +676,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Aegis",
-        "+5 defense - Escudero: +20% Shield Aura damage",
+        "+5 defense - Escudero: +20% Shield Aura damage and +15% radius",
         3,
         "Defense",
         8,
@@ -687,7 +687,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Stonewall",
-        "+4% damage reduction - Escudero: Shield Aura pulses 15% faster",
+        "+4% damage reduction - Escudero: Shield Aura pulses 15% faster and reaches 10% further",
         3,
         "Defense",
         9,
@@ -698,7 +698,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Last Bastion",
-        "+20 max life - Escudero: Shield Aura also heals you each pulse",
+        "+20 max life - Escudero: Shield Aura also heals you each pulse and reaches 10% further",
         4,
         "Defense",
         10,
@@ -732,7 +732,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Riposte",
-        "Escudero: the reflect reaches half again as far",
+        "Escudero: the reflect reaches half again as far, the aura 10% further",
         5,
         "Defense",
         3,
@@ -792,7 +792,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Phalanx",
-        "Escudero: with the shield up you take a further 10% less",
+        "Escudero: with the shield up you take a further 10% less; the aura reaches 10% further",
         6,
         "Defense",
         4,

@@ -23,10 +23,11 @@ namespace Eternia.Content.Items
         // wielder had to hug the enemy; the owner, on a level-11 Warrior against bosses
         // (2026-09-18): "el rango del aura es muy poco para enfrentarse a un boss", and then
         // "un poquito mas, como para empezar con el rey slime" -- every shield's radius is
-        // x1.5 and then x1.2 what it was (8 tiles for the Wooden Shield, 17.5 for the Eternal
+        // x1.5 and then x1.2 what it was (8 tiles for the Wooden Shield, 13 for the Eternal
         // Aegis, before the tree, the accessories and the Bastion; the owner's mark for the
         // end: "ya cuando venzas a Moon Lord sea de 40 bloques de radio" -- the Eternal Aegis
-        // with Rampart, the Adamant Covenant, both radius nodes and the Moon Lord tier).
+        // with Rampart, the Adamant Covenant, every radius node of the branch and the Moon
+        // Lord tier).
         // Standing close still pays: the guard bonus and the Guard from blows taken are for
         // the hug.
         float AuraRadius => 80f;

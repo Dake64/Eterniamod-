@@ -11,7 +11,7 @@
 
 El Guardián **no ataca: aguanta**. Su arma es el **escudo**: mantén pulsado el clic y el escudo
 se levanta; tras medio segundo proyecta el **Aura Defensiva**, un anillo alrededor tuyo que
-**pulsa daño** a todo lo que esté dentro (8–17,5 bloques según el escudo, más con el árbol y los accesorios: con el equipo final y el nivel de Moon Lord, **40 bloques**) mientras lo mantengas
+**pulsa daño** a todo lo que esté dentro (8–13 bloques según el escudo; el árbol suma hasta +125 % a lo largo de toda la rama, y con el equipo final y el nivel de Moon Lord llega a **40 bloques**) mientras lo mantengas
 en alto. Tu daño es tu defensa: el aura de **cualquier Guerrero** con escudo suma **+1 de daño base por cada
 3 puntos de defensa** (con 25 de defensa un Wooden Shield de 16 pasa a 24; con 93, un Eternal
 Aegis de 156 a 187), la del Escudero promovido un 25 % más encima, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
@@ -82,22 +82,22 @@ accesorios (daño/radio/ritmo del aura): cada uno cambia **cómo** funciona el m
 | Nodo | Coste | Qué hace |
 |---|---|---|
 | Shield Training | 1 | +2 def · aura +20 % radio |
-| Iron Wall | 1 | +4 def · aura +10 % daño |
-| Fortress Body | 2 | +6 % reducción · aura +15 % daño |
+| Iron Wall | 1 | +4 def · aura +10 % daño y +10 % radio |
+| Fortress Body | 2 | +6 % reducción · aura +15 % daño y +10 % radio |
 | Bulwark | 2 | +5 def · aura +30 % radio |
 | Unbreakable | 3 | +5 % reducción · el aura pulsa un 15 % más rápido |
-| Aegis | 3 | +5 def · aura +20 % daño |
-| Stonewall | 3 | +4 % reducción · el aura pulsa un 15 % más rápido |
-| Last Bastion | 4 | +20 vida · el aura te cura con cada pulso |
+| Aegis | 3 | +5 def · aura +20 % daño y +15 % radio |
+| Stonewall | 3 | +4 % reducción · el aura pulsa un 15 % más rápido y llega un 10 % más lejos |
+| Last Bastion | 4 | +20 vida · el aura te cura con cada pulso y llega un 10 % más lejos |
 | **Shield Wall** | 4 | La Guardia sube un 25 % más rápido |
 | **Held Ground** | 4 | El Bastión dura 1 s más |
-| **Riposte** | 5 | El reflejo llega 1,5× más lejos |
+| **Riposte** | 5 | El reflejo llega 1,5× más lejos; el aura un 10 % más |
 | **Steadfast** | 5 | La Guardia **no baja** con el escudo abajo |
 | **Counterweight** | 5 | La Represalia llega un 25 % más lejos y empuja el doble |
 | **Iron Resolve** | 6 | Clavado, recibes otro 10 % menos |
 | **Unyielding** | 6 | La Represalia pega un 20 % más |
 | **Aftershock** | 6 | Una segunda explosión, a la mitad, un segundo después de la Represalia |
-| **Phalanx** | 6 | Con el escudo en alto recibes otro 10 % menos |
+| **Phalanx** | 6 | Con el escudo en alto recibes otro 10 % menos; el aura llega un 10 % más lejos |
 | **Tremor** | 7 | Clavar el escudo ya es un golpe: todo en el radio del reflejo recibe 3× tu defensa y sale despedido |
 | **Anvil** | 7 | Cada golpe contado clavado pesa 1,5× |
 | **Immovable Object** (keystone) | 8 | Con el escudo en alto, +15 % de reducción y sin retroceso (cualquier Guerrero con escudo); la Represalia devuelve lo absorbido **triplicado** |
@@ -121,8 +121,8 @@ cuanto tengas la Q (más Bastiones), **Anvil** y **Unyielding** cuando el jefe p
 | Sagrado | Hallowed Bulwark (14 sagrado + 8 almas de luz; drop 1/4 de los mecánicos) | 74 / 16 t | 10 bl | **RADIANCE:** Cursed Inferno; cada pulso acertado dispara una estrella al enemigo **más lejano** a 2× el radio |
 | Eclipse | Nightfall Barrier (Broken Hero Sword + 12 sagrado; drop 1/4 de Mothron) | 88 / 15 t | 10,4 bl | **ECLIPSE:** Ichor; de noche el aura llega un 25 % más lejos y pega un 20 % más |
 | Plantera / Golem | Plaguebringer Wall (14 clorofita + 6 beetle husk; drop 1/3 de Plantera) | 104 / 15 t | 10,8 bl | **PLAGUE:** Venom + Cursed Inferno; cada pulso apila Plaga (+4 % de daño recibido de quien sea, 5 pilas) |
-| Moon Lord | Luminite Barrier (14 lunar + 6 solar) | 128 / 14 t | 15 bl (respira) | **LUNAR TIDE:** Ichor + cura; el aura respira entre 85 % y 135 % de su radio cada 4 s, y en la cresta pega un 20 % más |
-| Cima | **Eternal Aegis** (Luminite Barrier + 6 de cada fragmento) | 156 / 14 t | 17,5 bl | **AEGIS:** Shadowflame + Ichor + cura; la Represalia devuelve lo absorbido **una vez más** y llega el **doble** |
+| Moon Lord | Luminite Barrier (14 lunar + 6 solar) | 128 / 14 t | 11,25 bl (respira) | **LUNAR TIDE:** Ichor + cura; el aura respira entre 85 % y 135 % de su radio cada 4 s, y en la cresta pega un 20 % más |
+| Cima | **Eternal Aegis** (Luminite Barrier + 6 de cada fragmento) | 156 / 14 t | 13 bl | **AEGIS:** Shadowflame + Ichor + cura; la Represalia devuelve lo absorbido **una vez más** y llega el **doble** |
 
 Los tiempos son ticks entre pulsos (60 = 1 s): un escudo de 16 t pulsa casi 4 veces por segundo.
 Las firmas que lanzan cosas (astillas, ascuas, estrella) usan proyectiles del juego pintados como
