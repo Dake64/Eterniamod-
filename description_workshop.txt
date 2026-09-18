@@ -86,6 +86,9 @@ CHANGELOG
 - Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
   Nightmare, with the odds, the level band and the life, defense and damage it spawns with
   under your world's difficulty and progression; the rarities you have beaten wear a gem.
+- HUD: the EXP bar and the class panel never sit over the hotbar (a player's report): on a
+  narrow screen or a big UI scale the row starts right of it, and the class panel steps aside
+  before the EXP bar does.
 0.3 (2026-09-17)
 - The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
   (five named gates, one sacrifice at max Combo each, a ceremony that grows with the gate, a

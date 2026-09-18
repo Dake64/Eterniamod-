@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - La barra de EXP nunca sobre la barra rapida (reporte de un jugador)
+
+- austinblacka1216 en la pagina del Workshop: "the xp bar is covering some of the items on the
+  hotbar". La fila superior (EXP + panel de clase, 750 px) se centraba en pantalla, y en una
+  pantalla estrecha o con la UI grande el centro ES la barra rapida: a 1366 px de ancho la fila
+  empezaba en x=308, sobre las ranuras 6-10.
+- EterniaUI.TryGetTopRowPanel: con el inventario cerrado la fila nunca empieza a la izquierda
+  del borde derecho de la hotbar (HotbarRightEdge = 560 en espacio de UI: 20 + 10 x 52 y un
+  hueco), y cada panel de la fila pide su propio sitio antes de los corazones
+  (TopRightReserveHearts = 380) en vez de esconderse la fila entera: la barra de EXP, primera,
+  se queda mientras quepa, y el panel de clase es el que se aparta en pantallas justas. Se fue
+  el Clamp de X que podia devolver un panel sobre la hotbar.
+- Tests: ExpBarPlacement ampliado (constantes, la regla del borde, el sitio por panel; roto
+  quitando la regla: atrapado). CHANGELOG 0.4 en las dos descripciones.
+
 ## 2026-09-18 - 0.3 publicada (17-09 por la tarde); se abre la 0.4
 
 - Verificado como manda la regla: la copia del Workshop es un .tmod 0.3 de 620 archivos cuyo

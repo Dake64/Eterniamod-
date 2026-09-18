@@ -342,7 +342,18 @@ namespace Eternia.Content.UI
         }
 
         // The top row (EXP bar + class panel) placed clear of the open inventory as one piece,
-        // so the two panels never slide apart. False when the row has no room.
+        // so the two panels never slide apart. False when the panel has no room.
+        //
+        // AND CLEAR OF THE HOTBAR (player report on the Workshop page, 2026-09-18: "the xp bar
+        // is covering some of the items on the hotbar"). The row is centred, and on a narrow
+        // screen or a big UI scale the centre of the screen IS the hotbar: at 1366 px wide the
+        // row began at x=308, over slots 6-10. The row never starts left of the hotbar's right
+        // edge now, and each panel of the row asks for its own room before the top-right HUD
+        // (the hearts and mana): the EXP bar, first in the row, stays as long as it fits, and
+        // the class panel is the one to step aside when the screen is tight.
+        public const int HotbarRightEdge = 560;         // 20 + 10 slots x 52, and a gap (UI space)
+        public const int TopRightReserveHearts = 380;   // the hearts, the mana and their margin
+
         public static bool TryGetTopRowPanel(
             int panelWidth,
             int height,
@@ -354,22 +365,36 @@ namespace Eternia.Content.UI
             Rectangle row =
                 new Rectangle((Main.screenWidth - rowWidth) / 2, marginTop, rowWidth, height);
 
-            if (!TryPlaceClearOfInventory(ref row, TopRightReserveHudRow))
+            int reserve = TopRightReserveHearts;
+
+            if (Main.playerInventory)
+            {
+                // The open inventory's coin and ammo columns: slide right of them, and the
+                // top-right keeps its loadout buttons too.
+                TryPlaceClearOfInventory(ref row, TopRightReserveHudRow);
+                reserve = TopRightReserveHudRow;
+            }
+            else if (row.X < HotbarRightEdge)
+            {
+                row.X = HotbarRightEdge;
+            }
+
+            panel =
+                new Rectangle(
+                    row.X + offsetInRow,
+                    Math.Clamp(marginTop, 8, Math.Max(8, Main.screenHeight - height - 8)),
+                    panelWidth,
+                    Math.Min(height, Math.Max(1, Main.screenHeight - 24)));
+
+            // This panel's own room, before the top-right HUD.
+            if (panel.Right > Main.screenWidth - reserve)
             {
                 panel = Rectangle.Empty;
                 return false;
             }
 
-            panel =
-                new Rectangle(
-                    Math.Clamp(row.X + offsetInRow, 6, Math.Max(6, Main.screenWidth - panelWidth - 6)),
-                    Math.Clamp(marginTop, 8, Math.Max(8, Main.screenHeight - height - 8)),
-                    panelWidth,
-                    Math.Min(height, Math.Max(1, Main.screenHeight - 24)));
-
             return true;
         }
-
         public static void CloseAllMajorPanels()
         {
             SoulUISystem.Visible = false;

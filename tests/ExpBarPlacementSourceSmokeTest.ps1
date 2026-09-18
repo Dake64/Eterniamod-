@@ -60,6 +60,14 @@ if ($place -notmatch 'if \(!Main\.playerInventory\)\s*\{\s*return true;' -or $pl
 if ($shared -notmatch 'public static bool TryGetTopRowPanel\(' -or $shared -notmatch 'TryPlaceClearOfInventory\(ref row, TopRightReserveHudRow\)') {
     throw "TryGetTopRowPanel must place the EXP bar and the class panel as ONE row, so they never slide apart."
 }
+# AND CLEAR OF THE HOTBAR (a player, on the Workshop page, 2026-09-18: "the xp bar is covering
+# some of the items on the hotbar"): on a narrow screen or a big UI scale the centred row began
+# over the hotbar. The row never starts left of the hotbar's right edge, and each panel asks
+# for its own room before the hearts -- the EXP bar first, the class panel the one to step aside.
+$topRow = [regex]::Match($shared, 'public static bool TryGetTopRowPanel\([\s\S]+?\n\s{8}\}').Value
+if ($shared -notmatch 'public const int HotbarRightEdge = 560;' -or $shared -notmatch 'public const int TopRightReserveHearts = 380;') { throw "EterniaUI must know where the hotbar ends (560, UI space) and what the hearts reserve (380)." }
+if ($topRow -notmatch 'else if \(row\.X < HotbarRightEdge\)\s*\{\s*row\.X = HotbarRightEdge;') { throw "TryGetTopRowPanel must never start the row over the hotbar when the inventory is closed." }
+if ($topRow -notmatch 'if \(panel\.Right > Main\.screenWidth - reserve\)\s*\{\s*panel = Rectangle\.Empty;\s*return false;' -or $topRow -match 'Math\.Clamp\(row\.X \+ offsetInRow') { throw "Each panel of the row must ask for its own room before the top-right HUD, never be clamped back over the hotbar." }
 
 foreach ($ui in @("ExpBarUI", "ClassProgressionUI")) {
     $content = Get-Content -Raw (Join-Path $uiRoot "$ui.cs")
