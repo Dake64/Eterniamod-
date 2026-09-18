@@ -64,9 +64,23 @@ if ($aura -notmatch "OnAuraHit\(" -or $aura -notmatch "OnAuraPulse\(") {
     throw "The aura should apply the shield's OnAuraHit / OnAuraPulse effects."
 }
 
-# Deals damage manually, class-neutral (Generic) so any class can use a shield.
-if ($aura -notmatch "SimpleStrikeNPC" -or $aura -notmatch "DamageClass\.Generic") {
-    throw "The aura should pulse Generic damage to enemies in radius."
+# Deals damage manually, in the shields' own class (ShieldDamage: neutral to every Soul, and the
+# aura's bonuses are its stat), read LIVE from the weapon's own number each pulse -- so what the
+# tooltip says is what the aura does (owner, 2026-09-18: "me pongo armadura pero no veo que el
+# numero del dano cambie").
+if ($aura -notmatch "SimpleStrikeNPC" -or $aura -notmatch "ModContent\.GetInstance<ShieldDamage>\(\)") {
+    throw "The aura should pulse ShieldDamage-class damage to enemies in radius."
+}
+if ($aura -notmatch 'owner\.GetWeaponDamage\(owner\.HeldItem\) \* shield\.PulseDamageMult\(owner\)' -or $aura -match 'Projectile\.damage \* guardian') {
+    throw "The aura's pulse must be the weapon's live damage (GetWeaponDamage), not Projectile.damage times a hidden multiplier."
+}
+$damageClass = Get-Content -Raw (Join-Path $c "DamageClasses\ShieldDamage.cs")
+if ($damageClass -notmatch 'class ShieldDamage\s*:\s*DamageClass' -or $damageClass -notmatch 'damageClass == Generic \? StatInheritanceData\.Full : StatInheritanceData\.None' -or $damageClass -notmatch 'GetEffectInheritance\(DamageClass damageClass\) => false') {
+    throw "ShieldDamage inherits every Generic modifier (Power) and belongs to no class."
+}
+$rules = Get-Content -Raw (Join-Path $c "Souls\SoulRules.cs")
+if ($rules -notmatch 'NeutralClassNames\.Contains\(item\.DamageType\.Name\)' -or $rules -notmatch '\{ "ShieldDamage" \}') {
+    throw "SoulRules must treat the ShieldDamage class as neutral (by name: the file is compiled on its own by the behaviour test)."
 }
 
 # Pulses apply knockback (so the aura visibly pushes enemies, not 0 knockback).
@@ -79,8 +93,8 @@ if ($aura -notmatch "AuraRadius") {
     throw "The aura radius should come from the shield's AuraRadius."
 }
 
-# --- Guardian (Escudero) payoff: aura scales with Defense --------------------
-if ($guardian -notmatch "AuraDamageMultiplier" -or
+# --- Guardian (Escudero) payoff: aura scales with Defense, AS A STAT ON THE WEAPON ---------
+if ($guardian -notmatch "ShieldDamageBonus" -or
     $guardian -notmatch "AuraRadiusMultiplier") {
     throw "GuardianPlayer should expose the aura scaling helpers."
 }
@@ -88,29 +102,35 @@ if ($guardian -notmatch "AuraDamageMultiplier" -or
 # The damage scaling must be gated on being an active Guardian and use Defense.
 $auraDmg = [regex]::Match(
     $guardian,
-    "public float AuraDamageMultiplier\(\)[\s\S]+?\n {8}\}",
+    "public float ShieldDamageBonus\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
 if ($auraDmg -notmatch "IsActiveGuardian\(\)" -or
     $auraDmg -notmatch "statDefense") {
-    throw "AuraDamageMultiplier should scale with Defense only for an active Guardian."
+    throw "ShieldDamageBonus should scale with Defense only for an active Guardian."
 }
 
-# The aura must actually apply the Guardian multipliers.
-if ($aura -notmatch "AuraDamageMultiplier\(\)" -or
-    $aura -notmatch "AuraRadiusMultiplier\(\)") {
-    throw "DefensiveAuraProjectile should apply the Guardian's aura multipliers."
+# The bonus is applied as the ShieldDamage stat every frame (so the weapon's number is live),
+# and the multiplier the Retaliation and the readout use IS that stat, applied.
+if ($guardian -notmatch 'Player\.GetDamage<ShieldDamage>\(\) \+= ShieldDamageBonus\(\);' -or
+    $guardian -notmatch 'public float AuraDamageMultiplier\(\)\s*\{\s*return Player\.GetTotalDamage<ShieldDamage>\(\)\.ApplyTo\(1f\);') {
+    throw "GuardianPlayer must apply ShieldDamageBonus as the ShieldDamage stat in PostUpdateEquips, and AuraDamageMultiplier must read that stat."
+}
+
+# The aura must actually apply the Guardian's radius multiplier.
+if ($aura -notmatch "AuraRadiusMultiplier\(\)") {
+    throw "DefensiveAuraProjectile should apply the Guardian's aura radius multiplier."
 }
 
 # The Escudero's aura damage must include a flat weapon bonus (not only defense): the quarter
 # and the Defense scaling come AFTER the promotion check, so any Warrior keeps the tree's and
 # the accessories' share (the Defense branch works before the promotion, 2026-09-17, like the
 # Combo and Bleed ones).
-if ($auraDmg -notmatch "return mult \+ 0\.25f \+ \(Player\.statDefense \* 0\.01f / 4f\);") {
-    throw "AuraDamageMultiplier should give the promoted Guardian a flat quarter plus the Defense scaling (its own weapon)."
+if ($auraDmg -notmatch "return bonus \+ 0\.25f \+ \(Player\.statDefense \* 0\.01f / 4f\);") {
+    throw "ShieldDamageBonus should give the promoted Guardian a flat quarter plus the Defense scaling (its own weapon)."
 }
-if ($auraDmg -notmatch "if \(!IsActiveWarrior\(\)\)[\s\S]{0,80}return 1f;" -or $auraDmg -notmatch "float mult = 1f \+ AccAuraDamage;[\s\S]+?if \(!IsActiveGuardian\(\)\)[\s\S]{0,60}return mult;") {
-    throw "AuraDamageMultiplier: any Warrior gets the tree and accessory share; only the promoted Guardian gets the quarter and the Defense scaling."
+if ($auraDmg -notmatch "if \(!IsActiveWarrior\(\)\)[\s\S]{0,80}return 0f;" -or $auraDmg -notmatch "float bonus = AccAuraDamage;[\s\S]+?if \(!IsActiveGuardian\(\)\)[\s\S]{0,60}return bonus;") {
+    throw "ShieldDamageBonus: any Warrior gets the tree and accessory share; only the promoted Guardian gets the quarter and the Defense scaling."
 }
 
 # --- Guard bonus: any class takes less damage while the aura is up (survive the hug) -

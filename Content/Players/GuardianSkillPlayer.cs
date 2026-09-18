@@ -446,7 +446,7 @@ namespace Eternia.Content.Players
                     hitDir,
                     false,
                     knockback,
-                    DamageClass.Generic,
+                    ModContent.GetInstance<DamageClasses.ShieldDamage>(),
                     true,
                     0f,
                     false);

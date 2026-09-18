@@ -4,6 +4,8 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.DamageClasses;
+using Eternia.Content.Items;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 
@@ -151,6 +153,10 @@ namespace Eternia.Content.Players
         // Set here, before the frame's movement and item use, like every stat.
         public override void PostUpdateEquips()
         {
+            // The aura's damage, as the shield's own stat (see ShieldDamageBonus): whenever a
+            // shield is held, so the weapon's number is live.
+            Player.GetDamage<ShieldDamage>() += ShieldDamageBonus();
+
             if (!IsActiveWarrior() || !AuraUp)
             {
                 return;
@@ -291,28 +297,39 @@ namespace Eternia.Content.Players
         // THE AURA'S PAYOFF
         // =================================================
 
-        // Any Warrior's aura is shaped by the Defense branch and the shield accessories (the
-        // branch works before the promotion). The promoted Guardian adds a flat quarter and
-        // the scaling with Defense ("Escalado del dano con la Defensa", +1% per 4 defense).
-        public float AuraDamageMultiplier()
+        // THE AURA'S DAMAGE IS A STAT (2026-09-18; owner: "me pongo armadura pero no veo que el
+        // numero del dano cambie"). Any Warrior's aura is shaped by the Defense branch and the
+        // shield accessories (the branch works before the promotion); the promoted Guardian adds
+        // a flat quarter and the scaling with Defense ("Escalado del dano con la Defensa", +1%
+        // per 4 defense). All of it goes into Player.GetDamage<ShieldDamage>() in
+        // PostUpdateEquips, so the number on the weapon climbs the moment armour goes on -- the
+        // way the Combo's damage became a melee stat for the fists.
+        public float ShieldDamageBonus()
         {
             if (!IsActiveWarrior())
             {
-                return 1f;
+                return 0f;
             }
 
-            float mult = 1f + AccAuraDamage;
+            float bonus = AccAuraDamage;
 
-            if (HasDefensePassive("Iron Wall")) mult += 0.10f;
-            if (HasDefensePassive("Fortress Body")) mult += 0.15f;
-            if (HasDefensePassive("Aegis")) mult += 0.20f;
+            if (HasDefensePassive("Iron Wall")) bonus += 0.10f;
+            if (HasDefensePassive("Fortress Body")) bonus += 0.15f;
+            if (HasDefensePassive("Aegis")) bonus += 0.20f;
 
             if (!IsActiveGuardian())
             {
-                return mult;
+                return bonus;
             }
 
-            return mult + 0.25f + (Player.statDefense * 0.01f / 4f);
+            return bonus + 0.25f + (Player.statDefense * 0.01f / 4f);
+        }
+
+        // What the aura hits with, over the shield's base: the stat applied, the Generic bonuses
+        // (Power) included. The Retaliation, the Tremor and the readout scale by this.
+        public float AuraDamageMultiplier()
+        {
+            return Player.GetTotalDamage<ShieldDamage>().ApplyTo(1f);
         }
 
         // The Guardian projects a larger aura; the Defense tree widens it further; the Bastion

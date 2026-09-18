@@ -13,7 +13,7 @@ El Guardián **no ataca: aguanta**. Su arma es el **escudo**: mantén pulsado el
 se levanta; tras medio segundo proyecta el **Aura Defensiva**, un anillo alrededor tuyo que
 **pulsa daño** a todo lo que esté dentro (4,5–6,75 bloques según el escudo) mientras lo mantengas
 en alto. Tu daño es tu defensa: el aura del Escudero pega un 25 % más **y un 1 % más por cada 4
-puntos de defensa**. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
+puntos de defensa**, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
 
 - **Cualquier clase** puede llevar escudo (daño Genérico: no viola las reglas del Alma). Antes de
   la promoción, **la rama de Defensa y los accesorios de escudo ya moldean el aura de cualquier

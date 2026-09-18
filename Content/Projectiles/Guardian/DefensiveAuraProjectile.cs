@@ -7,6 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.DamageClasses;
 using Eternia.Content.Items;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
@@ -142,9 +143,12 @@ namespace Eternia.Content.Projectiles.Guardian
             shield.OnAuraPulse(owner);
             guardian.ApplyGuardianAuraPulse(owner);
 
-            // The Guardian's multipliers, then the shield's own for this pulse (Resonance, the
-            // night, the tide's crest).
-            int damage = Math.Max(1, (int)(Projectile.damage * guardian.AuraDamageMultiplier() * shield.PulseDamageMult(owner)));
+            // The weapon's own number RIGHT NOW (the ShieldDamage stat applied: tree, accessories,
+            // sets, the Guardian's quarter and its Defense scaling, Temper's defense included),
+            // then the shield's own multiplier for this pulse (Resonance, the night, the tide's
+            // crest). Read live rather than from Projectile.damage, which was fixed when the
+            // shield came up.
+            int damage = Math.Max(1, (int)(owner.GetWeaponDamage(owner.HeldItem) * shield.PulseDamageMult(owner)));
             int landed = 0;
 
             for (int i = 0; i < Main.maxNPCs; i++)
@@ -175,7 +179,7 @@ namespace Eternia.Content.Projectiles.Guardian
                     hitDir,
                     false,
                     Projectile.knockBack,
-                    DamageClass.Generic,
+                    ModContent.GetInstance<ShieldDamage>(),
                     true,
                     0f,
                     false);

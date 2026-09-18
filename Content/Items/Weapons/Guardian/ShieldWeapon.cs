@@ -6,6 +6,8 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.DamageClasses;
+
 namespace Eternia.Content.Items.Weapons.Guardian
 {
     // What every shield shares (2026-09-18, the Guardian pass): a channelled weapon that never
@@ -36,7 +38,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
             // and balance tests read it from the file.)
             Item.width = size;
             Item.height = size;
-            Item.DamageType = DamageClass.Generic;   // any class benefits
+            Item.DamageType = ModContent.GetInstance<ShieldDamage>();   // the shields' own class: neutral to every Soul, and the aura's bonuses are its stat
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -127,15 +129,15 @@ namespace Eternia.Content.Items.Weapons.Guardian
 
             if (index >= 0 && index < Main.maxProjectiles)
             {
-                Main.projectile[index].DamageType = DamageClass.Generic;
+                Main.projectile[index].DamageType = ModContent.GetInstance<ShieldDamage>();
             }
         }
 
-        // The damage a pulse of this shield's aura does right now, for a signature that throws
-        // a share of it.
+        // The damage a pulse of this shield's aura does right now -- the weapon's own number, the
+        // ShieldDamage stat applied -- for a signature that throws a share of it.
         protected int PulseDamage(Player owner)
         {
-            return Math.Max(1, (int)(owner.GetWeaponDamage(Item) * owner.GetModPlayer<Players.GuardianPlayer>().AuraDamageMultiplier()));
+            return Math.Max(1, owner.GetWeaponDamage(Item));
         }
     }
 }

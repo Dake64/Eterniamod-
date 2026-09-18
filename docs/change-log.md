@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El dano del escudo es un stat del arma (clase ShieldDamage)
+
+- Dueno: "me pongo armadura pero no veo que el numero del dano cambie". El escalado del aura
+  con la defensa (x1.25 + 1 % por cada 4 de defensa, mas arbol, accesorios y sets) se aplicaba
+  DENTRO del aura al pulsar, asi que el tooltip del escudo no se movia. Misma solucion que con
+  el Combo en los punos (3be25c1): convertirlo en un stat del arma.
+- Content/DamageClasses/ShieldDamage.cs (nuevo): clase de dano propia de los escudos; hereda
+  todos los modificadores Generic (Power, "all damage") y ningun efecto de clase; sin criticos
+  ni linea de velocidad en el tooltip. Localizacion: DamageClasses.ShieldDamage.DisplayName =
+  "shield damage" (hunk propio en en-US.hjson; las lineas de tML siguen sin stagear).
+- GuardianPlayer: AuraDamageMultiplier() se parte en ShieldDamageBonus() (el bono: accesorios +
+  arbol para cualquier Guerrero; el cuarto y la defensa para el promovido) aplicado cada frame
+  como Player.GetDamage<ShieldDamage>() en PostUpdateEquips, y AuraDamageMultiplier() que ahora
+  LEE ese stat (GetTotalDamage<ShieldDamage>().ApplyTo(1f)) para la Represalia, el Tremor y el
+  readout. El aura pega con owner.GetWeaponDamage(HeldItem) en cada pulso (vivo: el Temper del
+  Iron Shield y una pieza que te pongas a mitad de canal cuentan), no con Projectile.damage
+  fijado al levantar el escudo. ShieldWeapon: Item.DamageType = ShieldDamage; los proyectiles
+  de las firmas y los golpes del aura/Represalia van en esa clase; PulseDamage() es el numero
+  del arma.
+- SoulRules: la clase se trata como neutral POR NOMBRE (NeutralClassNames = { "ShieldDamage" })
+  porque tests/SoulRulesBehaviorSmokeTest.ps1 compila SoulRules.cs a solas, sin los tipos del
+  mod; CountsAsClass(Melee) sigue siendo falso (no hereda efectos).
+- ShieldDamage.cs vivio un momento en Content/Items y ItemSprite lo tomo por un item sin
+  textura: Content/DamageClasses/ es su sitio.
+- Tests: ShieldAura repinado (stat aplicado, multiplicador que lee el stat, aura con
+  GetWeaponDamage; roto por el stat y por la lectura viva: los dos atrapados), ShieldArsenal
+  (clase en la base). 158/158. Guia (§1), CHANGELOG 0.3 en las dos descripciones (Workshop
+  7 657 caracteres).
+
 ## 2026-09-18 - Guia del Guardian y enlaces
 
 - docs/guardian-guide.md (nueva, en espanol como las otras dos): que eres, la Q (Guardia,

@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 # The shield line (pre-hardmode + hardmode). Every shield shares the base mechanic
-# (channel a Defensive Aura via DefensiveAuraProjectile, Generic damage, no swing, ANY
+# (channel a Defensive Aura via DefensiveAuraProjectile, ShieldDamage-class damage -- neutral to every Soul, and the aura's bonuses are a stat on the weapon -- no swing, ANY
 # class can use it) -- since 2026-09-18 through ONE base class, ShieldWeapon -- and differs
 # in its aura identity, its damage, and its SIGNATURE: a named mechanic of its own, printed on
 # the tooltip, reached through the IShieldWeapon hooks (the fists got thirteen signatures on
@@ -35,7 +35,7 @@ $hardmode = @(
 # --- The base every shield shares -------------------------------------------------------------
 $base = Get-Content -Raw (Join-Path $g "ShieldWeapon.cs")
 if ($base -notmatch "abstract class ShieldWeapon\s*:\s*ModItem,\s*IShieldWeapon") { throw "ShieldWeapon is the one base of the shield line (ModItem, IShieldWeapon)." }
-foreach ($pin in @('Item\.DamageType = DamageClass\.Generic;', 'Item\.channel = true;', 'Item\.noMelee = true;', 'DefensiveAuraProjectile', 'ownedProjectileCounts\[type\]\s*==\s*0', 'public abstract string SignatureName', 'public abstract string SignatureText', '"EterniaShieldSignature", \$"SIGNATURE - \{SignatureName\}: \{SignatureText\}"')) {
+foreach ($pin in @('Item\.DamageType = ModContent\.GetInstance<ShieldDamage>\(\);', 'Item\.channel = true;', 'Item\.noMelee = true;', 'DefensiveAuraProjectile', 'ownedProjectileCounts\[type\]\s*==\s*0', 'public abstract string SignatureName', 'public abstract string SignatureText', '"EterniaShieldSignature", \$"SIGNATURE - \{SignatureName\}: \{SignatureText\}"')) {
     if ($base -notmatch $pin) { throw "ShieldWeapon lost part of the shared mechanic: $pin" }
 }
 if ($base -match "Item\.damage\s*=") { throw "ShieldWeapon must not set Item.damage: each shield writes its own, in plain sight." }

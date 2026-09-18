@@ -37,6 +37,10 @@ namespace Eternia.Content.Souls
             return true;
         }
 
+        // The mod's own class-neutral damage classes, by name (see IsWeaponAllowed).
+        public static readonly System.Collections.Generic.HashSet<string> NeutralClassNames =
+            new System.Collections.Generic.HashSet<string> { "ShieldDamage" };
+
         public static bool IsWeaponAllowed(SoulId soul, Item item)
         {
             if (!IsClassSoul(soul) ||
@@ -45,12 +49,15 @@ namespace Eternia.Content.Souls
                 return true;
             }
 
-            // A class-neutral (Generic) weapon belongs to NO class, so it can never
-            // betray a Soul. This is how the Shield category (DamageClass.Generic) stays
-            // usable by EVERY class without weakening the wrong-weapon penalty for real
-            // class weapons. Exact equality on purpose: every real class derives from
-            // Generic, so CountsAsClass(Generic) would wrongly match a melee sword too.
-            if (item.DamageType == DamageClass.Generic)
+            // A class-neutral weapon belongs to NO class, so it can never betray a Soul. This
+            // is how the Shield category stays usable by EVERY class without weakening the
+            // wrong-weapon penalty for real class weapons. Exact equality on purpose: every
+            // real class derives from Generic, so CountsAsClass(Generic) would wrongly match a
+            // melee sword too. Since 2026-09-18 the shields have a class of their own
+            // (ShieldDamage, so the aura's bonuses can be a stat on the weapon); it is named
+            // here rather than referenced, because this file is also compiled on its own by
+            // tests/SoulRulesBehaviorSmokeTest.ps1, away from the mod's other types.
+            if (item.DamageType == DamageClass.Generic || NeutralClassNames.Contains(item.DamageType.Name))
             {
                 return true;
             }
