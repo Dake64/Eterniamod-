@@ -11,7 +11,7 @@
 
 El Guardián **no ataca: aguanta**. Su arma es el **escudo**: mantén pulsado el clic y el escudo
 se levanta; tras medio segundo proyecta el **Aura Defensiva**, un anillo alrededor tuyo que
-**pulsa daño** a todo lo que esté dentro (8–13 bloques según el escudo; el árbol suma hasta +125 % a lo largo de toda la rama, y con el equipo final y el nivel de Moon Lord llega a **40 bloques**) mientras lo mantengas
+**pulsa daño** a todo lo que esté dentro (8–13 bloques según el escudo; cada nodo de la rama de Defensa lo ensancha, +230 % con la rama entera, y con el equipo final y el nivel de Moon Lord pasa de **50 bloques**) mientras lo mantengas
 en alto. Tu daño es tu defensa: el aura de **cualquier Guerrero** con escudo suma **+1 de daño base por cada
 3 puntos de defensa** (con 25 de defensa un Wooden Shield de 16 pasa a 24; con 93, un Eternal
 Aegis de 156 a 187), la del Escudero promovido un 25 % más encima, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
@@ -77,29 +77,30 @@ Lord verás el banner **YOUR MECHANIC DEEPENS** con la lección.
 ## 4. El árbol de pasivas (rama de Defensa)
 
 Diecinueve nodos escritos a mano y la keystone; ningún nodo repite lo que dan la armadura o los
-accesorios (daño/radio/ritmo del aura): cada uno cambia **cómo** funciona el muro.
+accesorios: cada uno cambia **cómo** funciona el muro, y **todos ensanchan el aura** (+230 % de
+radio con la rama entera: el árbol es la mayor fuente de alcance del Guardián).
 
 | Nodo | Coste | Qué hace |
 |---|---|---|
 | Shield Training | 1 | +2 def · aura +20 % radio |
-| Iron Wall | 1 | +4 def · aura +10 % daño y +10 % radio |
+| Iron Wall | 1 | +4 def · aura +10 % daño y +30 % radio |
 | Fortress Body | 2 | +6 % reducción · aura +15 % daño y +10 % radio |
-| Bulwark | 2 | +5 def · aura +30 % radio |
-| Unbreakable | 3 | +5 % reducción · el aura pulsa un 15 % más rápido |
+| Bulwark | 2 | +5 def · aura +10 % radio |
+| Unbreakable | 3 | +5 % reducción · el aura pulsa un 15 % más rápido y llega un 10 % más lejos |
 | Aegis | 3 | +5 def · aura +20 % daño y +15 % radio |
 | Stonewall | 3 | +4 % reducción · el aura pulsa un 15 % más rápido y llega un 10 % más lejos |
 | Last Bastion | 4 | +20 vida · el aura te cura con cada pulso y llega un 10 % más lejos |
-| **Shield Wall** | 4 | La Guardia sube un 25 % más rápido |
-| **Held Ground** | 4 | El Bastión dura 1 s más |
+| **Shield Wall** | 4 | La Guardia sube un 25 % más rápido · aura +10 % radio |
+| **Held Ground** | 4 | El Bastión dura 1 s más · aura +10 % radio |
 | **Riposte** | 5 | El reflejo llega 1,5× más lejos; el aura un 10 % más |
-| **Steadfast** | 5 | La Guardia **no baja** con el escudo abajo |
-| **Counterweight** | 5 | La Represalia llega un 25 % más lejos y empuja el doble |
-| **Iron Resolve** | 6 | Clavado, recibes otro 10 % menos |
-| **Unyielding** | 6 | La Represalia pega un 20 % más |
-| **Aftershock** | 6 | Una segunda explosión, a la mitad, un segundo después de la Represalia |
+| **Steadfast** | 5 | La Guardia **no baja** con el escudo abajo · aura +10 % radio |
+| **Counterweight** | 5 | La Represalia llega un 25 % más lejos y empuja el doble · aura +10 % radio |
+| **Iron Resolve** | 6 | Clavado, recibes otro 10 % menos · aura +10 % radio |
+| **Unyielding** | 6 | La Represalia pega un 20 % más · aura +10 % radio |
+| **Aftershock** | 6 | Una segunda explosión, a la mitad, un segundo después de la Represalia · aura +10 % radio |
 | **Phalanx** | 6 | Con el escudo en alto recibes otro 10 % menos; el aura llega un 10 % más lejos |
-| **Tremor** | 7 | Clavar el escudo ya es un golpe: todo en el radio del reflejo recibe 3× tu defensa y sale despedido |
-| **Anvil** | 7 | Cada golpe contado clavado pesa 1,5× |
+| **Tremor** | 7 | Clavar el escudo ya es un golpe: todo en el radio del reflejo recibe 3× tu defensa y sale despedido · aura +10 % radio |
+| **Anvil** | 7 | Cada golpe contado clavado pesa 1,5× · aura +15 % radio |
 | **Immovable Object** (keystone) | 8 | Con el escudo en alto, +15 % de reducción y sin retroceso (cualquier Guerrero con escudo); la Represalia devuelve lo absorbido **triplicado** |
 
 Orden sugerido: los ocho primeros (son la base del aura), **Shield Wall** y **Steadfast** en

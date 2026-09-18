@@ -17,6 +17,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Todos los nodos de Defensa ensanchan el aura; sin tope en el final
+
+- Dueno: "ya no importa que el limite sea 40; solo me gustaria que en el arbol la mayoria de
+  nodos te den aumento de porcentaje de tamano del radio del aura". Los diecinueve nodos llevan
+  radio: Shield Training 20, Iron Wall 30 y Bulwark 10 (el dueno pidio ese cambio de sitio:
+  "en Iron Wall haz que sea de 30 % y que el Bulwark sea de 10 %"), Aegis 15, Anvil 15, y +10 %
+  cada uno de los otros catorce -> +230 % con la rama entera (GuardianPlayer.AuraRadiusMultiplier,
+  una linea por nodo para que los tests de cobertura lo sigan viendo; textos en PassiveRegistry
+  y tabla de la guia). Las bases de los escudos no cambian (Eternal Aegis 210 px): el final con
+  todo pasa de 50 bloques (110 clavado); el arbol es la mayor fuente de alcance del Guardian.
+- CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - El radio crece a lo largo de toda la rama de Defensa
 
 - Dueno: "en los nodos que ya existen del arbol agregales tambien mas rango de aura, porque
