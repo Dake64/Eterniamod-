@@ -81,19 +81,20 @@ CHANGELOG
   floor (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn now, a
   ring that flashes with every pulse; a readout shows Guard, the stance and the reflect.
 - Guardian: the Defense branch is written to its keystone (eleven new nodes, from Shield Wall
-  to Anvil) and Immovable Object is rebuilt -- with the shield up, +15% reduction and no
-  knockback, the Retaliation tripled; the move-speed price is gone. The branch and the shield
-  accessories shape any Warrior's aura before the promotion. RAMPART, a third armour set after
-  Golem (a bucket helm with a lit cross-visor: the Bastion holds longer, the Retaliation
-  reaches further, Guard builds faster). The shield accessories are a family: the WARDSTONE
-  (Aegis Core + Resonating Ward in one slot) and the ADAMANT COVENANT (Wardstone + Eternal
-  Bulwark: the family and the Warrior capstone on one seal; the Retaliation hits harder).
-  Every shield has a SIGNATURE of its own and its own silhouette, like the fists: Splinters,
-  Temper, Frost, Rot, Eruption, Sanctuary, Discipline, Resonance, Radiance, Eclipse, Plague,
-  Lunar Tide and Aegis, each named on the tooltip. The shields have a damage class of
-  their own, and the aura's bonuses are a stat on the weapon: the number in your inventory
-  climbs with your armour (any Warrior's shield: +1 base damage per 3 defense; the Guardian a
-  quarter more), the tree and the accessories, and the aura hits with exactly that.
+  to Anvil; less flat defense and reduction, the aura shaping untouched) and Immovable Object
+  is rebuilt -- with the shield up, +15% reduction and no knockback, the Retaliation tripled;
+  the move-speed price is gone. RAMPART, a third armour set after Golem (a bucket helm with a
+  lit cross-visor: the Bastion holds longer, the Retaliation reaches further, Guard builds
+  faster). The shield accessories are a family: the WARDSTONE (Aegis Core + Resonating Ward
+  in one slot) and the ADAMANT COVENANT (Wardstone + Eternal Bulwark: the family and the
+  Warrior capstone on one seal; the Retaliation hits harder). Every shield has a SIGNATURE and
+  a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot, Eruption, Sanctuary,
+  Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis), named on the tooltip.
+  Shields deal their own "shield damage", and the aura's bonuses are a stat on the weapon:
+  any Warrior's shield gains +1 base damage per 3 defense (the Guardian a quarter more), the
+  number in your inventory climbs with your armour, tree and accessories, and the aura hits
+  with exactly that. Every aura reaches half again as far (6.75 tiles for the Wooden Shield,
+  10 for the Eternal Aegis).
 - Stats panel: click +1, right-click +10, Shift-click all; idle stats dimmed and explained;
   an advice line per class; points are permanent and it says so. The Soul page is a character
   sheet: who you are and what you are, every number with where it comes from on hover.

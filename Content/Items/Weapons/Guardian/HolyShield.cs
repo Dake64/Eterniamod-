@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class HolyShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
-        public override float AuraRadius => 104f;
+        public override float AuraRadius => 156f;
         public override Color AuraColor => new Color(250, 235, 150);
 
         public override string SignatureName => "SANCTUARY";

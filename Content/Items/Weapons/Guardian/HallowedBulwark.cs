@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class HallowedBulwark : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
-        public override float AuraRadius => 90f;
+        public override float AuraRadius => 135f;
         public override Color AuraColor => new Color(255, 200, 240);
 
         public override string SignatureName => "RADIANCE";

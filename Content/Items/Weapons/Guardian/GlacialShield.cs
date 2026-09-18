@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class GlacialShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 18;
-        public override float AuraRadius => 90f;
+        public override float AuraRadius => 135f;
         public override Color AuraColor => new Color(150, 210, 255);
 
         public override string SignatureName => "FROST";

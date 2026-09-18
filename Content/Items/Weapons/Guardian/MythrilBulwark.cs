@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class MythrilBulwark : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
-        public override float AuraRadius => 86f;
+        public override float AuraRadius => 129f;
         public override Color AuraColor => new Color(120, 220, 170);
 
         public override string SignatureName => "RESONANCE";

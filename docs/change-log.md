@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Menos defensa plana en la rama de Defensa; el aura llega 1.5x mas lejos
+
+- Dueno, jugando un Guerrero de nivel 11 con Shield Training, Iron Wall, Fortress Body, Bulwark y
+  Unbreakable: "me gustaria que le bajaras un poco la defensa que te da el arbol de pasivas y
+  siento yo que el rango del aura es muy poco para enfrentarse a un boss".
+- Rama de Defensa (EterniaStatsPlayer + textos en PassiveRegistry): Shield Training +3 -> +2 def,
+  Iron Wall +6 -> +4, Bulwark +8 -> +5, Aegis +8 -> +5 (los ocho nodos daban +25 de defensa
+  plana, ahora +16); Fortress Body 10 -> 6 % de reduccion, Unbreakable 8 -> 5 %, Stonewall
+  6 -> 4 % (24 % -> 15 %). Con la defensa entrando ahora como dano base del escudo, la rama
+  pagaba doble; su parte de aura (dano, radio, ritmo) no se toca.
+- Radio del aura x1.5 en los trece escudos (Wooden 72 -> 108 px = 6.75 bloques ... Eternal Aegis
+  108 -> 162 px = 10 bloques; el default de la interfaz 44 -> 66). Sigue habiendo razon para
+  pegarse: el 10 % de guardia y la Guardia por golpes recibidos son del abrazo. Las firmas que
+  usan "2x el radio" (astillas, estrella) crecen con el.
+- Guia (intro, tabla de escudos, tabla de nodos), CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - La defensa entra como dano BASE del escudo (+1 por cada 3), no como porcentaje
 
 - Dueno, con captura: Guerrero base, 25 de defensa, Wooden Shield "20 shield damage": "mira

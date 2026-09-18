@@ -15,7 +15,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class PlaguebringerWall : ShieldWeapon
     {
         public override int AuraPulseInterval => 15;
-        public override float AuraRadius => 96f;
+        public override float AuraRadius => 144f;
         public override Color AuraColor => new Color(160, 230, 90);
 
         public override string SignatureName => "PLAGUE";

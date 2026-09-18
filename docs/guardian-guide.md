@@ -11,7 +11,7 @@
 
 El Guardián **no ataca: aguanta**. Su arma es el **escudo**: mantén pulsado el clic y el escudo
 se levanta; tras medio segundo proyecta el **Aura Defensiva**, un anillo alrededor tuyo que
-**pulsa daño** a todo lo que esté dentro (4,5–6,75 bloques según el escudo) mientras lo mantengas
+**pulsa daño** a todo lo que esté dentro (6,75–10 bloques según el escudo, más con el árbol y los accesorios) mientras lo mantengas
 en alto. Tu daño es tu defensa: el aura de **cualquier Guerrero** con escudo suma **+1 de daño base por cada
 3 puntos de defensa** (con 25 de defensa un Wooden Shield de 16 pasa a 24; con 93, un Eternal
 Aegis de 156 a 187), la del Escudero promovido un 25 % más encima, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
@@ -81,13 +81,13 @@ accesorios (daño/radio/ritmo del aura): cada uno cambia **cómo** funciona el m
 
 | Nodo | Coste | Qué hace |
 |---|---|---|
-| Shield Training | 1 | +3 def · aura +10 % radio |
-| Iron Wall | 1 | +6 def · aura +10 % daño |
-| Fortress Body | 2 | +10 % reducción · aura +15 % daño |
-| Bulwark | 2 | +8 def · aura +15 % radio |
-| Unbreakable | 3 | +8 % reducción · el aura pulsa un 15 % más rápido |
-| Aegis | 3 | +8 def · aura +20 % daño |
-| Stonewall | 3 | +6 % reducción · el aura pulsa un 15 % más rápido |
+| Shield Training | 1 | +2 def · aura +10 % radio |
+| Iron Wall | 1 | +4 def · aura +10 % daño |
+| Fortress Body | 2 | +6 % reducción · aura +15 % daño |
+| Bulwark | 2 | +5 def · aura +15 % radio |
+| Unbreakable | 3 | +5 % reducción · el aura pulsa un 15 % más rápido |
+| Aegis | 3 | +5 def · aura +20 % daño |
+| Stonewall | 3 | +4 % reducción · el aura pulsa un 15 % más rápido |
 | Last Bastion | 4 | +20 vida · el aura te cura con cada pulso |
 | **Shield Wall** | 4 | La Guardia sube un 25 % más rápido |
 | **Held Ground** | 4 | El Bastión dura 1 s más |
@@ -110,19 +110,19 @@ cuanto tengas la Q (más Bastiones), **Anvil** y **Unyielding** cuando el jefe p
 
 | Etapa | Escudo | Daño / pulso | Radio | Firma |
 |---|---|---|---|---|
-| Inicio | Wooden Shield (25 madera) | 16 / 20 t | 4,5 bl | **SPLINTERS:** cada tercer pulso acertado lanza 3 astillas a los enemigos a 2× el radio |
-| Hierro | Iron Shield (12 hierro) | 21 / 20 t | 4,9 bl | **TEMPER:** +1 def por pulso acertado con el escudo en alto, tope 8 |
-| Mal del mundo | Corrupt Shield (**drop**: Brain 1/2, Eater al morir) | 27 / 18 t | 5,25 bl | **ROT:** cada pulso quita 4 de armadura (5 pilas) para TODOS los golpes que reciba, de quien sea |
-| Hielo | Glacial Shield (50 hielo + 8 plata; también en cofres subterráneos) | 31 / 18 t | 5,6 bl | **FROST:** ralentiza y frostburn; cada tercer pulso seguido sobre un enemigo lo **congela** |
-| Infierno | Ember Shield (12 hellstone) | 36 / 16 t | 5,9 bl | **ERUPTION:** On Fire; cada cuarto pulso acertado lanza 5 ascuas que caen ardiendo a tu alrededor |
-| Pre-Muro | Holy Shield (12 oro + 10 estrellas) | 44 / 16 t | 6,5 bl | **SANCTUARY:** tú y los aliados dentro del aura recibís Ironskin (+8 def) y una cura ligera |
-| Promoción | **Training Shield** (recompensa; lo vende el Eternal) | 55 / 15 t | 5,6 bl | **DISCIPLINE:** la Guardia sube un 25 % más rápido (solo Guardián) |
-| Mitrilo | Mythril Bulwark (14 mitrilo) | 60 / 16 t | 5,4 bl | **RESONANCE:** cada pulso acertado seguido hace el siguiente un 5 % más fuerte (tope +40 %); uno fallido rompe la racha |
-| Sagrado | Hallowed Bulwark (14 sagrado + 8 almas de luz; drop 1/4 de los mecánicos) | 74 / 16 t | 5,6 bl | **RADIANCE:** Cursed Inferno; cada pulso acertado dispara una estrella al enemigo **más lejano** a 2× el radio |
-| Eclipse | Nightfall Barrier (Broken Hero Sword + 12 sagrado; drop 1/4 de Mothron) | 88 / 15 t | 5,75 bl | **ECLIPSE:** Ichor; de noche el aura llega un 25 % más lejos y pega un 20 % más |
-| Plantera / Golem | Plaguebringer Wall (14 clorofita + 6 beetle husk; drop 1/3 de Plantera) | 104 / 15 t | 6 bl | **PLAGUE:** Venom + Cursed Inferno; cada pulso apila Plaga (+4 % de daño recibido de quien sea, 5 pilas) |
-| Moon Lord | Luminite Barrier (14 lunar + 6 solar) | 128 / 14 t | 6,25 bl (respira) | **LUNAR TIDE:** Ichor + cura; el aura respira entre 85 % y 135 % de su radio cada 4 s, y en la cresta pega un 20 % más |
-| Cima | **Eternal Aegis** (Luminite Barrier + 6 de cada fragmento) | 156 / 14 t | 6,75 bl | **AEGIS:** Shadowflame + Ichor + cura; la Represalia devuelve lo absorbido **una vez más** y llega el **doble** |
+| Inicio | Wooden Shield (25 madera) | 16 / 20 t | 6,75 bl | **SPLINTERS:** cada tercer pulso acertado lanza 3 astillas a los enemigos a 2× el radio |
+| Hierro | Iron Shield (12 hierro) | 21 / 20 t | 7,3 bl | **TEMPER:** +1 def por pulso acertado con el escudo en alto, tope 8 |
+| Mal del mundo | Corrupt Shield (**drop**: Brain 1/2, Eater al morir) | 27 / 18 t | 7,9 bl | **ROT:** cada pulso quita 4 de armadura (5 pilas) para TODOS los golpes que reciba, de quien sea |
+| Hielo | Glacial Shield (50 hielo + 8 plata; también en cofres subterráneos) | 31 / 18 t | 8,4 bl | **FROST:** ralentiza y frostburn; cada tercer pulso seguido sobre un enemigo lo **congela** |
+| Infierno | Ember Shield (12 hellstone) | 36 / 16 t | 8,8 bl | **ERUPTION:** On Fire; cada cuarto pulso acertado lanza 5 ascuas que caen ardiendo a tu alrededor |
+| Pre-Muro | Holy Shield (12 oro + 10 estrellas) | 44 / 16 t | 9,75 bl | **SANCTUARY:** tú y los aliados dentro del aura recibís Ironskin (+8 def) y una cura ligera |
+| Promoción | **Training Shield** (recompensa; lo vende el Eternal) | 55 / 15 t | 8,4 bl | **DISCIPLINE:** la Guardia sube un 25 % más rápido (solo Guardián) |
+| Mitrilo | Mythril Bulwark (14 mitrilo) | 60 / 16 t | 8,1 bl | **RESONANCE:** cada pulso acertado seguido hace el siguiente un 5 % más fuerte (tope +40 %); uno fallido rompe la racha |
+| Sagrado | Hallowed Bulwark (14 sagrado + 8 almas de luz; drop 1/4 de los mecánicos) | 74 / 16 t | 8,4 bl | **RADIANCE:** Cursed Inferno; cada pulso acertado dispara una estrella al enemigo **más lejano** a 2× el radio |
+| Eclipse | Nightfall Barrier (Broken Hero Sword + 12 sagrado; drop 1/4 de Mothron) | 88 / 15 t | 8,6 bl | **ECLIPSE:** Ichor; de noche el aura llega un 25 % más lejos y pega un 20 % más |
+| Plantera / Golem | Plaguebringer Wall (14 clorofita + 6 beetle husk; drop 1/3 de Plantera) | 104 / 15 t | 9 bl | **PLAGUE:** Venom + Cursed Inferno; cada pulso apila Plaga (+4 % de daño recibido de quien sea, 5 pilas) |
+| Moon Lord | Luminite Barrier (14 lunar + 6 solar) | 128 / 14 t | 9,4 bl (respira) | **LUNAR TIDE:** Ichor + cura; el aura respira entre 85 % y 135 % de su radio cada 4 s, y en la cresta pega un 20 % más |
+| Cima | **Eternal Aegis** (Luminite Barrier + 6 de cada fragmento) | 156 / 14 t | 10,1 bl | **AEGIS:** Shadowflame + Ichor + cura; la Represalia devuelve lo absorbido **una vez más** y llega el **doble** |
 
 Los tiempos son ticks entre pulsos (60 = 1 s): un escudo de 16 t pulsa casi 4 veces por segundo.
 Las firmas que lanzan cosas (astillas, ascuas, estrella) usan proyectiles del juego pintados como

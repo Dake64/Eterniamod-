@@ -189,17 +189,17 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Shield Training"))
             {
-                Player.statDefense += 3;
+                Player.statDefense += 2;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Iron Wall"))
             {
-                Player.statDefense += 6;
+                Player.statDefense += 4;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Fortress Body"))
             {
-                Player.endurance += 0.10f;
+                Player.endurance += 0.06f;
             }
 
            // Precision Flow
@@ -254,12 +254,12 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Bulwark"))
             {
-                Player.statDefense += 8;
+                Player.statDefense += 5;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Unbreakable"))
             {
-                Player.endurance += 0.08f;
+                Player.endurance += 0.05f;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Keen Edge"))
@@ -294,12 +294,12 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Aegis"))
             {
-                Player.statDefense += 8;
+                Player.statDefense += 5;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Stonewall"))
             {
-                Player.endurance += 0.06f;
+                Player.endurance += 0.04f;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Last Bastion"))

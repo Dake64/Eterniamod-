@@ -621,7 +621,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Shield Training",
-        "+3 defense - Escudero: +10% Shield Aura radius",
+        "+2 defense - Escudero: +10% Shield Aura radius",
         1,
         "Defense",
         3,
@@ -632,7 +632,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Iron Wall",
-        "+6 defense - Escudero: +10% Shield Aura damage",
+        "+4 defense - Escudero: +10% Shield Aura damage",
         1,
         "Defense",
         4,
@@ -643,7 +643,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Fortress Body",
-        "+10% damage reduction - Escudero: +15% Shield Aura damage",
+        "+6% damage reduction - Escudero: +15% Shield Aura damage",
         2,
         "Defense",
         5,
@@ -654,7 +654,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Bulwark",
-        "+8 defense - Escudero: +15% Shield Aura radius",
+        "+5 defense - Escudero: +15% Shield Aura radius",
         2,
         "Defense",
         6,
@@ -665,7 +665,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Unbreakable",
-        "+8% damage reduction - Escudero: Shield Aura pulses 15% faster",
+        "+5% damage reduction - Escudero: Shield Aura pulses 15% faster",
         3,
         "Defense",
         7,
@@ -676,7 +676,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Aegis",
-        "+8 defense - Escudero: +20% Shield Aura damage",
+        "+5 defense - Escudero: +20% Shield Aura damage",
         3,
         "Defense",
         8,
@@ -687,7 +687,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Stonewall",
-        "+6% damage reduction - Escudero: Shield Aura pulses 15% faster",
+        "+4% damage reduction - Escudero: Shield Aura pulses 15% faster",
         3,
         "Defense",
         9,
