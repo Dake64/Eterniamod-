@@ -154,7 +154,9 @@ namespace Eternia.Content.Players
         public override void PostUpdateEquips()
         {
             // The aura's damage, as the shield's own stat (see ShieldDamageBonus): whenever a
-            // shield is held, so the weapon's number is live.
+            // shield is held, so the weapon's number is live. The defense's share is BASE
+            // damage (a point per three), the rest a percentage on top of it.
+            Player.GetDamage<ShieldDamage>().Base += ShieldBaseDamageFromDefense();
             Player.GetDamage<ShieldDamage>() += ShieldDamageBonus();
 
             if (!IsActiveWarrior() || !AuraUp)
@@ -299,15 +301,22 @@ namespace Eternia.Content.Players
 
         // THE AURA'S DAMAGE IS A STAT (2026-09-18; owner: "me pongo armadura pero no veo que el
         // numero del dano cambie"). Any Warrior's aura is shaped by the Defense branch, the
-        // shield accessories AND the Warrior's own defense (+1% per 4: a shield scales with the
-        // armour behind it for any Warrior, the way the branch works before the promotion); the
-        // promoted Guardian adds a flat quarter on top. All of it goes into
-        // Player.GetDamage<ShieldDamage>() in PostUpdateEquips, so the number on the weapon
-        // climbs the moment armour goes on -- the way the Combo's damage became a melee stat for
-        // the fists. (The scaling was the promoted Guardian's alone at first, and a Fighter or
-        // an unpromoted Warrior testing a shield saw the number never move.)
-        public const float DefenseToAuraDamage = 0.01f / 4f;
+        // shield accessories AND the Warrior's own defense; the promoted Guardian adds a flat
+        // quarter on top. All of it goes into Player.GetDamage<ShieldDamage>() in
+        // PostUpdateEquips, so the number on the weapon climbs the moment armour goes on -- the
+        // way the Combo's damage became a melee stat for the fists.
+        //
+        // The defense enters as BASE damage, +1 per 3 points, not as a percentage: at 1% per 4
+        // defense a Wooden Shield (16) with 25 defense gained ONE point and a new plate none --
+        // "sigue estando igual" (owner, with the screenshot). A point of base damage per three
+        // of defense is visible on every plate at every tier (25 defense: +8 on 16; 93: +31 on
+        // 156), and the percentages (tree, accessories, sets, the Guardian's quarter) multiply
+        // it. (The scaling was the promoted Guardian's alone at first, and a Fighter or an
+        // unpromoted Warrior testing a shield saw the number never move.)
+        public const float DefenseToBaseDamage = 1f / 3f;
 
+        // The percentage share: accessories, the Defense branch, and the promoted Guardian's
+        // quarter.
         public float ShieldDamageBonus()
         {
             if (!IsActiveWarrior())
@@ -315,7 +324,7 @@ namespace Eternia.Content.Players
                 return 0f;
             }
 
-            float bonus = AccAuraDamage + Player.statDefense * DefenseToAuraDamage;
+            float bonus = AccAuraDamage;
 
             if (HasDefensePassive("Iron Wall")) bonus += 0.10f;
             if (HasDefensePassive("Fortress Body")) bonus += 0.15f;
@@ -329,11 +338,21 @@ namespace Eternia.Content.Players
             return bonus + 0.25f;
         }
 
-        // What the aura hits with, over the shield's base: the stat applied, the Generic bonuses
-        // (Power) included. The Retaliation, the Tremor and the readout scale by this.
+        // The base share: a point of aura damage per three of defense, for any active Warrior.
+        public float ShieldBaseDamageFromDefense()
+        {
+            return IsActiveWarrior() ? Player.statDefense * DefenseToBaseDamage : 0f;
+        }
+
+        // What the aura's PERCENTAGES come to, over the shield's base plus the defense's share:
+        // the stat's additive and multiplicative parts, the Generic bonuses (Power) included.
+        // The Retaliation, the Tremor and the readout scale by this (their defense term is their
+        // own, so the base share is left out).
         public float AuraDamageMultiplier()
         {
-            return Player.GetTotalDamage<ShieldDamage>().ApplyTo(1f);
+            StatModifier stat = Player.GetTotalDamage<ShieldDamage>();
+
+            return stat.Additive * stat.Multiplicative;
         }
 
         // The Guardian projects a larger aura; the Defense tree widens it further; the Bastion

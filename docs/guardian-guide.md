@@ -12,8 +12,9 @@
 El Guardián **no ataca: aguanta**. Su arma es el **escudo**: mantén pulsado el clic y el escudo
 se levanta; tras medio segundo proyecta el **Aura Defensiva**, un anillo alrededor tuyo que
 **pulsa daño** a todo lo que esté dentro (4,5–6,75 bloques según el escudo) mientras lo mantengas
-en alto. Tu daño es tu defensa: el aura de **cualquier Guerrero** con escudo pega **un 1 % más por cada 4
-puntos de defensa**, la del Escudero promovido un 25 % más encima, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
+en alto. Tu daño es tu defensa: el aura de **cualquier Guerrero** con escudo suma **+1 de daño base por cada
+3 puntos de defensa** (con 25 de defensa un Wooden Shield de 16 pasa a 24; con 93, un Eternal
+Aegis de 156 a 187), la del Escudero promovido un 25 % más encima, y **lo ves en el arma**: los escudos tienen su propia clase de daño ("shield damage") y todo lo que sube el aura (armadura, árbol, accesorios, sets) es un stat del arma, así que el número del inventario cambia en cuanto te pones una pieza, y el aura pega exactamente ese número. Con el escudo en alto recibes un 10 % menos de daño (cualquier clase).
 
 - **Cualquier clase** puede llevar escudo (daño Genérico: no viola las reglas del Alma). Antes de
   la promoción, **la rama de Defensa y los accesorios de escudo ya moldean el aura de cualquier

@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - La defensa entra como dano BASE del escudo (+1 por cada 3), no como porcentaje
+
+- Dueno, con captura: Guerrero base, 25 de defensa, Wooden Shield "20 shield damage": "mira
+  sigue estando igual". A +1 % por cada 4 de defensa, 25 de defensa eran +6 % sobre 16 = un
+  punto, y una pieza nueva (4-5 de defensa) no movia el numero. El escalado existia y era
+  invisible.
+- GuardianPlayer: la defensa entra como Base del stat ShieldDamage (Player.GetDamage<Shield
+  Damage>().Base += defensa / 3; DefenseToBaseDamage = 1f / 3f) para cualquier Guerrero activo;
+  los porcentajes (accesorios, arbol, el cuarto del Guardian) siguen en ShieldDamageBonus.
+  ApplyTo = (base + defensa/3) x porcentajes: 25 de defensa -> 16 pasa a 24 (30 de Guardian);
+  93 -> 156 pasa a 187; cada pieza mueve el numero 1-2 puntos a cualquier nivel.
+- AuraDamageMultiplier() pasa a ser la parte porcentual del stat (Additive x Multiplicative),
+  sin la base: la Represalia y el Tremor ya llevan su propio termino de defensa (x3) y no debian
+  cobrarla dos veces.
+- Tests: ShieldAura repinado (Base, porcentajes, multiplicador; roto por la base: atrapado).
+  Guia (§1), CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - El escudo de cualquier Guerrero escala con su defensa
 
 - Dueno, con el build de las 09:45 (que ya llevaba la clase ShieldDamage; comprobado sacando la

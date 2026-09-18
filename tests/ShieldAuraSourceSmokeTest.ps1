@@ -101,23 +101,26 @@ if ($guardian -notmatch "ShieldDamageBonus" -or
 
 # The damage scaling: any active Warrior's shield scales with its Defense (a Fighter or an
 # unpromoted Warrior testing a shield saw the number never move while it was the Guardian's
-# alone); the promotion adds the flat quarter.
+# alone); the promotion adds the flat quarter. The defense enters as BASE damage, a point per
+# three, not as a percentage: at 1% per 4 a Wooden Shield with 25 defense gained one point and a
+# new plate none ("sigue estando igual", owner, with the screenshot).
 $auraDmg = [regex]::Match(
     $guardian,
     "public float ShieldDamageBonus\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
-if ($auraDmg -notmatch "IsActiveGuardian\(\)" -or
-    $auraDmg -notmatch "float bonus = AccAuraDamage \+ Player\.statDefense \* DefenseToAuraDamage;" -or
-    $guardian -notmatch "public const float DefenseToAuraDamage = 0\.01f / 4f;") {
-    throw "ShieldDamageBonus should scale with Defense (+1% per 4) for any active Warrior, with the quarter reserved for the Guardian."
+if ($auraDmg -notmatch "IsActiveGuardian\(\)" -or $auraDmg -match "statDefense" -or
+    $guardian -notmatch "public const float DefenseToBaseDamage = 1f / 3f;" -or
+    $guardian -notmatch "public float ShieldBaseDamageFromDefense\(\)\s*\{\s*return IsActiveWarrior\(\) \? Player\.statDefense \* DefenseToBaseDamage : 0f;") {
+    throw "The defense's share of the aura is BASE damage, a point per three, for any active Warrior (ShieldBaseDamageFromDefense); ShieldDamageBonus keeps the percentages, with the quarter reserved for the Guardian."
 }
 
-# The bonus is applied as the ShieldDamage stat every frame (so the weapon's number is live),
-# and the multiplier the Retaliation and the readout use IS that stat, applied.
-if ($guardian -notmatch 'Player\.GetDamage<ShieldDamage>\(\) \+= ShieldDamageBonus\(\);' -or
-    $guardian -notmatch 'public float AuraDamageMultiplier\(\)\s*\{\s*return Player\.GetTotalDamage<ShieldDamage>\(\)\.ApplyTo\(1f\);') {
-    throw "GuardianPlayer must apply ShieldDamageBonus as the ShieldDamage stat in PostUpdateEquips, and AuraDamageMultiplier must read that stat."
+# Both shares are applied as the ShieldDamage stat every frame (so the weapon's number is live):
+# the defense as Base, the rest as a percentage. The multiplier the Retaliation and the readout
+# use is the stat's percentage part (their defense term is their own).
+if ($guardian -notmatch 'Player\.GetDamage<ShieldDamage>\(\)\.Base \+= ShieldBaseDamageFromDefense\(\);\s*Player\.GetDamage<ShieldDamage>\(\) \+= ShieldDamageBonus\(\);' -or
+    $guardian -notmatch 'public float AuraDamageMultiplier\(\)\s*\{\s*StatModifier stat = Player\.GetTotalDamage<ShieldDamage>\(\);\s*return stat\.Additive \* stat\.Multiplicative;') {
+    throw "GuardianPlayer must apply the defense's share as Base and the rest as a percentage of the ShieldDamage stat in PostUpdateEquips, and AuraDamageMultiplier must be that stat's percentage part."
 }
 
 # The aura must actually apply the Guardian's radius multiplier.
@@ -133,7 +136,7 @@ if ($auraDmg -notmatch "return bonus \+ 0\.25f;") {
     throw "ShieldDamageBonus should give the promoted Guardian a flat quarter on top (its own weapon)."
 }
 if ($auraDmg -notmatch "if \(!IsActiveWarrior\(\)\)[\s\S]{0,80}return 0f;" -or $auraDmg -notmatch "if \(!IsActiveGuardian\(\)\)[\s\S]{0,60}return bonus;") {
-    throw "ShieldDamageBonus: any Warrior gets the tree, the accessories and the Defense scaling; only the promoted Guardian gets the quarter."
+    throw "ShieldDamageBonus: any Warrior gets the tree and the accessories; only the promoted Guardian gets the quarter."
 }
 
 # --- Guard bonus: any class takes less damage while the aura is up (survive the hug) -
