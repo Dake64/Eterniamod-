@@ -40,7 +40,8 @@ GUIDES
 There is no wiki yet; the guides live on GitHub (Spanish for now) and the mod's in-game info page
 links there ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-  (the Swordsman and Fighter guides are docs/swordsman-guide.md and docs/fighter-guide.md there).
+  (the Swordsman, Fighter and Guardian guides are docs/swordsman-guide.md, docs/fighter-guide.md
+  and docs/guardian-guide.md there).
 
 STATE OF THE MOD (0.3) -- what works, honestly
 - READY: TWO subclasses. The SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass): finished

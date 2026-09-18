@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Guia del Guardian y enlaces
+
+- docs/guardian-guide.md (nueva, en espanol como las otras dos): que eres, la Q (Guardia,
+  Bastion, Represalia con la formula), los tres niveles, los 19 nodos + keystone con costes, los
+  13 escudos con dano/ritmo/radio/firma/obtencion, la escalera de armadura, la familia de
+  accesorios con recetas, stats, jefe a jefe pre-HM y HM, errores comunes. Nota de estado: pase
+  completo, sin jugar en vivo; el Eternal sigue avisando de que esta en construccion.
+- README (Estado 0.3, fila de la guia, nota del Guardian en "En proceso"), description.txt y
+  description_workshop.txt (GUIDES nombra la guia del Guardian; Workshop 7 437 caracteres);
+  ModMetadata exige el enlace a docs/guardian-guide.md en el README.
+
 ## 2026-09-18 - Trece escudos, trece firmas, trece siluetas
 
 - Cuarto tramo del pase del Guardian, el espejo de "cada puno una mano y una firma" (9319321):

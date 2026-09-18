@@ -64,7 +64,7 @@ foreach ($pair in @(
     if ($pair.Content -notmatch "GUIDES" -or $pair.Content -notmatch [regex]::Escape($guidesUrl)) { throw "$($pair.Name) must carry a GUIDES section pointing at $guidesUrl." }
 }
 $readme = Get-Content -Raw (Join-Path $repoRoot "README.md")
-foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "docs/fighter-guide.md")) {
+foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "docs/fighter-guide.md", "docs/guardian-guide.md")) {
     if ($readme -notmatch [regex]::Escape($link)) { throw "The root README (the players' landing page) must link $link." }
     if (-not (Test-Path (Join-Path $repoRoot $link))) { throw "$link is linked from the README but does not exist." }
 }

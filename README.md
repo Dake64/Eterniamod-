@@ -7,13 +7,15 @@ mecánica, su arsenal y su forma de ganar poder.
 
 *The mod's texts are in English; these guides are in Spanish for now.*
 
-## Estado (0.2)
+## Estado (0.3)
 
 - ✅ **Terminadas:** la del **Espadachín** (Guerrero → Rastro Carmesí, el de sangrado), probada de
   principio a fin, y la del **Peleador** (Guerrero → Combo, el de las Puertas), jugada y afinada en
   vivo el 17-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La del
+  **Guardián** (Guerrero → Defensa, el del escudo) tiene ya su pase completo (18-09-2026) y su
+  guía, a falta de jugarse en vivo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 
 ## Las guías
@@ -23,6 +25,7 @@ mecánica, su arsenal y su forma de ganar poder.
 | [Primeros pasos y progresión](docs/progression-guide.md) *(inglés)* | El Eternal, el Alma, EXP, stats, pasivas, la promoción, los jefes del mod |
 | [Espadachín](docs/swordsman-guide.md) | La subclase terminada: sangrado, Rastro Carmesí, Ejecución, espadas, armaduras, accesorios, árbol y jefe a jefe |
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Guardián](docs/guardian-guide.md) | En proceso, lista para jugarse: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 ## Lo primero que debes hacer en un mundo nuevo
 
