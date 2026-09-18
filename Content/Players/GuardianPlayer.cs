@@ -298,12 +298,16 @@ namespace Eternia.Content.Players
         // =================================================
 
         // THE AURA'S DAMAGE IS A STAT (2026-09-18; owner: "me pongo armadura pero no veo que el
-        // numero del dano cambie"). Any Warrior's aura is shaped by the Defense branch and the
-        // shield accessories (the branch works before the promotion); the promoted Guardian adds
-        // a flat quarter and the scaling with Defense ("Escalado del dano con la Defensa", +1%
-        // per 4 defense). All of it goes into Player.GetDamage<ShieldDamage>() in
-        // PostUpdateEquips, so the number on the weapon climbs the moment armour goes on -- the
-        // way the Combo's damage became a melee stat for the fists.
+        // numero del dano cambie"). Any Warrior's aura is shaped by the Defense branch, the
+        // shield accessories AND the Warrior's own defense (+1% per 4: a shield scales with the
+        // armour behind it for any Warrior, the way the branch works before the promotion); the
+        // promoted Guardian adds a flat quarter on top. All of it goes into
+        // Player.GetDamage<ShieldDamage>() in PostUpdateEquips, so the number on the weapon
+        // climbs the moment armour goes on -- the way the Combo's damage became a melee stat for
+        // the fists. (The scaling was the promoted Guardian's alone at first, and a Fighter or
+        // an unpromoted Warrior testing a shield saw the number never move.)
+        public const float DefenseToAuraDamage = 0.01f / 4f;
+
         public float ShieldDamageBonus()
         {
             if (!IsActiveWarrior())
@@ -311,7 +315,7 @@ namespace Eternia.Content.Players
                 return 0f;
             }
 
-            float bonus = AccAuraDamage;
+            float bonus = AccAuraDamage + Player.statDefense * DefenseToAuraDamage;
 
             if (HasDefensePassive("Iron Wall")) bonus += 0.10f;
             if (HasDefensePassive("Fortress Body")) bonus += 0.15f;
@@ -322,7 +326,7 @@ namespace Eternia.Content.Players
                 return bonus;
             }
 
-            return bonus + 0.25f + (Player.statDefense * 0.01f / 4f);
+            return bonus + 0.25f;
         }
 
         // What the aura hits with, over the shield's base: the stat applied, the Generic bonuses

@@ -17,6 +17,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El escudo de cualquier Guerrero escala con su defensa
+
+- Dueno, con el build de las 09:45 (que ya llevaba la clase ShieldDamage; comprobado sacando la
+  DLL del .tmod con tools/tmod-inspect.ps1): "cuando me pongo armadura el dano del escudo no
+  cambia". El escalado con la defensa era SOLO del Guardian promovido con el Alma puesta; un
+  Peleador, un Guerrero sin promocion o sin Alma veia el numero quieto.
+- GuardianPlayer.ShieldDamageBonus: cualquier Guerrero activo con escudo suma +1 % por cada 4 de
+  defensa (DefenseToAuraDamage = 0.01f / 4f, una constante); la promocion suma el cuarto plano.
+  Es coherente con "las ramas funcionan antes de la promocion": un escudo escala con la armadura
+  que lleva detras desde el primer dia.
+- Tests: ShieldAura repinado. Guia (§1), CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - El dano del escudo es un stat del arma (clase ShieldDamage)
 
 - Dueno: "me pongo armadura pero no veo que el numero del dano cambie". El escalado del aura
