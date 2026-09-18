@@ -85,7 +85,9 @@ CHANGELOG
   Defense branch and the shield accessories shape any Warrior's aura before the promotion.
 - Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
   Nightmare, with the odds, the level band and the life, defense and damage it spawns with
-  under your world's difficulty and progression; the rarities you have beaten wear a gem.
+  under your world's difficulty and progression, and a TIME column: how long the weapon in
+  your hand would take to kill it (an estimate from its real damage, pace and crit against the
+  boss's defense); the rarities you have beaten wear a gem.
 - HUD: the EXP bar and the class panel never sit over the hotbar (a player's report): on a
   narrow screen or a big UI scale the row starts right of it, and the class panel steps aside
   before the EXP bar does.

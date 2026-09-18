@@ -165,7 +165,7 @@ $rarityGlobal = Read-File "Content\Globals\EterniaGlobalNPC.cs"
 if ($ui -notmatch 'private enum DetailTab \{ Drops, Rarities \}' -or $ui -notmatch '\(DetailTab\.Drops, "DROPS"\)' -or $ui -notmatch '\(DetailTab\.Rarities, "BY RARITY"\)' -or $ui -notmatch 'detailTab = tabs\[i\]\.tab;') {
     throw "The boss card's lower half must offer DROPS and BY RARITY tabs, swapped by a click."
 }
-if ($ui -notmatch 'private static void DrawRarityTable\(' -or $ui -notmatch 'string\[\] heads = \{ "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG" \};' -or $ui -notmatch 'cachedRarityRows = Globals\.EterniaGlobalNPC\.RarityStatsFor\(entry\.Id\);') {
+if ($ui -notmatch 'private static void DrawRarityTable\(' -or $ui -notmatch 'string\[\] heads = \{ "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG", "TIME" \};' -or $ui -notmatch 'cachedRarityRows = Globals\.EterniaGlobalNPC\.RarityStatsFor\(entry\.Id\);') {
     throw "The BY RARITY table lists rarity, odds, level, life, defense and damage from EterniaGlobalNPC.RarityStatsFor."
 }
 if ($ui -notmatch 'bool beaten = defeated && rarityIndex <= highest;') { throw "The rarities already beaten (up to the record's highest) are marked on the table." }
@@ -184,5 +184,13 @@ if ($stats -notmatch 'SuppressRarityRoll = true;[\s\S]{0,200}dummy\.SetDefaults\
     throw "The Codex's dummy NPC must not roll a rarity (SuppressRarityRoll around SetDefaults, honoured by GlobalNPC.SetDefaults)."
 }
 if ($stats -notmatch 'float odds = profile\.MaxRoll - rarerCeiling;') { throw "Each rarity's odds are its band of the roll (its ceiling minus the rarer ones')." }
+# TIME: the balance lens -- seconds to kill it with the weapon in your hand, from the weapon's
+# tooltip damage minus half the boss's defense, at the weapon's real pace (a shield's pulses at
+# the Guardian's rate, a swing's animation at your attack speed) and your crit.
+$dps = [regex]::Match($ui, 'public static float EstimateDps\(Player player, Item held, int defense\)[\s\S]+?\n        \}').Value
+if ($dps -notmatch 'int damage = player\.GetWeaponDamage\(held\);' -or $dps -notmatch 'float perHit = System\.Math\.Max\(1f, damage - defense \* 0\.5f\);') { throw "EstimateDps must use the weapon's tooltip damage minus half the defense, one at least (how NPCs take a hit)." }
+if ($dps -notmatch 'held\.ModItem is Items\.IShieldWeapon shield' -or $dps -notmatch 'shield\.AuraPulseInterval \* guardian\.AuraPulseMultiplier\(\)' -or $dps -notmatch 'return perHit \* \(60f / interval\);') { throw "A shield's DPS is its pulse at the Guardian's pace." }
+if ($dps -notmatch 'player\.GetTotalAttackSpeed\(held\.DamageType\)' -or $dps -notmatch 'player\.GetWeaponCrit\(held\)' -or $dps -notmatch 'return perHit \* \(60f / animation\) \* \(1f \+ crit\);') { throw "Any other weapon's DPS is its swing at your attack speed, with your crit." }
+if ($ui -notmatch 'TimeToKill\(Main\.LocalPlayer, held, \(row\.LifeMin \+ row\.LifeMax\) / 2, \(row\.DefenseMin \+ row\.DefenseMax\) / 2\)' -or $ui -notmatch 'TIME: to kill it with \{held\.Name\}') { throw "The TIME column is the time to kill the row's middle life against its middle defense, with the held weapon named under the table." }
 
 Write-Host "Boss log source smoke test passed."

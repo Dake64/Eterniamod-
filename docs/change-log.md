@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Codice: columna TIME, la lente de balance
+
+- Dueno, para la 0.4: "solo necesito verificar bien el balanceado del escudero". En la tabla BY
+  RARITY del Codice, una columna TIME: los segundos que el arma que llevas en la mano tardaria
+  en matar al jefe en esa rareza (vida media de la banda contra defensa media), y bajo la tabla
+  "TIME: to kill it with <arma> (an estimate: every hit lands, nothing else hits it)"; sin arma
+  en mano, "--" y la pista de sostener una.
+- BossLogUI.EstimateDps(player, item, defense) es publico para reutilizarlo: dano del tooltip
+  (GetWeaponDamage) menos la mitad de la defensa (como reciben los NPC), minimo 1; un escudo pulsa
+  a 60 / (intervalo x AuraPulseMultiplier del Guardian); cualquier otra arma 60 / (useAnimation /
+  velocidad de ataque total) x (1 + crit). No tiene en cuenta esquivas, inmunidad ni firmas: es
+  para comparar un arma contra una rareza, no una promesa.
+- Tests: BossLog ampliado (columna, formula del DPS con sus tres ramas, la llamada con la
+  banda media; roto por la mitad de defensa: atrapado). CHANGELOG 0.4 en las dos descripciones.
+
 ## 2026-09-18 - La barra de EXP nunca sobre la barra rapida (reporte de un jugador)
 
 - austinblacka1216 en la pagina del Workshop: "the xp bar is covering some of the items on the

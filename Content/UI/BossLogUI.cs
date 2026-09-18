@@ -691,12 +691,17 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            // Columns, left to right: rarity, odds, level, life, defense, damage.
+            // Columns, left to right: rarity, odds, level, life, defense, damage, and TIME -- the
+            // seconds the weapon in your hand would take to kill it (the balance lens: owner,
+            // 2026-09-18, "solo necesito verificar bien el balanceado del escudero").
             int x = pane.X + 16;
             int width = pane.Width - 32;
-            int[] cols = { 118, 56, 66, 0, 70, 70 };
-            cols[3] = System.Math.Max(70, width - (cols[0] + cols[1] + cols[2] + cols[4] + cols[5]));
-            string[] heads = { "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG" };
+            int[] cols = { 96, 48, 54, 0, 54, 54, 62 };
+            cols[3] = System.Math.Max(70, width - (cols[0] + cols[1] + cols[2] + cols[4] + cols[5] + cols[6]));
+            string[] heads = { "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG", "TIME" };
+
+            Item held = Main.LocalPlayer.HeldItem;
+            bool canEstimate = held != null && !held.IsAir && held.damage > 0;
 
             int headY = top;
             int cx = x;
@@ -740,7 +745,10 @@ namespace Eternia.Content.UI
                     Range(row.LevelMin, row.LevelMax),
                     Range(row.LifeMin, row.LifeMax),
                     Range(row.DefenseMin, row.DefenseMax),
-                    Range(row.DamageMin, row.DamageMax)
+                    Range(row.DamageMin, row.DamageMax),
+                    canEstimate
+                        ? TimeToKill(Main.LocalPlayer, held, (row.LifeMin + row.LifeMax) / 2, (row.DefenseMin + row.DefenseMax) / 2)
+                        : "--"
                 };
 
                 for (int c = 1; c < cols.Length; c++)
@@ -760,9 +768,71 @@ namespace Eternia.Content.UI
             EterniaUI.DrawText(
                 spriteBatch, $"{difficulty} - {progression} - stats as the boss spawns",
                 new Vector2(x, rowY + cachedRarityRows.Count * rowH + 6), EterniaUI.MutedText, 0.5f);
+
+            EterniaUI.DrawText(
+                spriteBatch,
+                canEstimate
+                    ? $"TIME: to kill it with {held.Name} (an estimate: every hit lands, nothing else hits it)"
+                    : "TIME: hold a weapon to see how long it would take to kill",
+                new Vector2(x, rowY + cachedRarityRows.Count * rowH + 22), EterniaUI.MutedText, 0.5f);
         }
 
         private static string Range(int min, int max) => min == max ? min.ToString() : $"{min}-{max}";
+
+        // THE BALANCE LENS: how long the weapon in your hand would take to kill this boss at this
+        // rarity, from what the game itself uses -- the weapon's damage as the tooltip shows it,
+        // the boss's defense taken off every hit (half of it, as NPCs take it), the weapon's real
+        // pace (a shield's pulses, a swing's animation at your attack speed) and your crit. An
+        // estimate that assumes every hit lands and nothing else is hitting; it is for comparing
+        // a weapon against a rarity, not a promise.
+        private static string TimeToKill(Player player, Item held, int life, int defense)
+        {
+            float dps = EstimateDps(player, held, defense);
+
+            if (dps <= 0f || life <= 0)
+            {
+                return "--";
+            }
+
+            float seconds = life / dps;
+
+            if (seconds >= 3600f)
+            {
+                return ">1 h";
+            }
+
+            if (seconds >= 60f)
+            {
+                return $"{(int)(seconds / 60f)}:{(int)(seconds % 60f):00}";
+            }
+
+            return $"{seconds:0} s";
+        }
+
+        public static float EstimateDps(Player player, Item held, int defense)
+        {
+            if (held == null || held.IsAir || held.damage <= 0)
+            {
+                return 0f;
+            }
+
+            int damage = player.GetWeaponDamage(held);
+            float perHit = System.Math.Max(1f, damage - defense * 0.5f);
+
+            if (held.ModItem is Items.IShieldWeapon shield)
+            {
+                // The aura: a pulse every interval, at the Guardian's pace.
+                var guardian = player.GetModPlayer<GuardianPlayer>();
+                int interval = System.Math.Max(6, (int)(shield.AuraPulseInterval * guardian.AuraPulseMultiplier()));
+
+                return perHit * (60f / interval);
+            }
+
+            float animation = System.Math.Max(1f, held.useAnimation / System.Math.Max(0.1f, player.GetTotalAttackSpeed(held.DamageType)));
+            float crit = MathHelper.Clamp(player.GetWeaponCrit(held) / 100f, 0f, 1f);
+
+            return perHit * (60f / animation) * (1f + crit);
+        }
 
         private static void EnsureRarityRows(BossCodexEntry entry)
         {
