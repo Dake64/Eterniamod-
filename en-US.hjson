@@ -1686,6 +1686,28 @@ Mods: {
 					'''
 			}
 
+			Wardstone: {
+				DisplayName: Wardstone
+				Tooltip:
+					'''
+					The Aegis Core and the Resonating Ward, set into one stone.
+					Your aura hits 30% harder, pulses 30% faster and reaches 25% wider; +13 defense
+					Guard builds 15% faster
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			AdamantCovenant: {
+				DisplayName: Adamant Covenant
+				Tooltip:
+					'''
+					The whole shield family and the Eternal Bulwark, on one seal.
+					Your aura hits 50% harder, pulses 30% faster and reaches 40% wider; Guard builds 15% faster; +12% melee damage, +25 defense
+					The Retaliation hits 25% harder; +5 max Combo and a 1.5s longer window; Crimson Trail floods in 30% faster
+					Will not be worn beside the pieces it was forged from, nor the other covenants
+					'''
+			}
+
 			BloodletterBand: {
 				DisplayName: Bloodletter's Band
 				Tooltip: You bank Crimson Trail 30% faster off every bleeding wound.
@@ -2114,6 +2136,21 @@ Mods: {
 			AegisBulwarkGreaves: {
 				DisplayName: Aegis Bulwark Greaves
 				Tooltip: +4 defense and faster life regeneration
+			}
+
+			RampartHelm: {
+				DisplayName: Rampart Helm
+				Tooltip: +4 defense and +10% aura damage
+			}
+
+			RampartChest: {
+				DisplayName: Rampart Plate
+				Tooltip: +6 defense and +6% damage reduction
+			}
+
+			RampartGreaves: {
+				DisplayName: Rampart Greaves
+				Tooltip: +4 defense, faster life regeneration and +6% movement speed
 			}
 
 			PrismaticHood: {
