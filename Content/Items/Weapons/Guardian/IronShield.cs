@@ -1,60 +1,39 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Iron tier: a stronger physical aura, still no personality effect. Not
-    // subclass-locked. Reuses the TrainingShield texture until real art exists.
-    public class IronShield : ModItem, IShieldWeapon
+    // Iron tier: a stronger physical aura. Not subclass-locked.
+    //
+    // Signature -- TEMPER: every pulse that lands hardens you: +1 defense while the shield
+    // stays up, eight at most (ShieldPlayer.Temper). Lower the shield and it is gone.
+    public class IronShield : ShieldWeapon
     {
-        public int AuraPulseInterval => 20;
-        public float AuraRadius => 78f;
-        public Color AuraColor => new Color(170, 175, 185);
+        public override int AuraPulseInterval => 20;
+        public override float AuraRadius => 78f;
+        public override Color AuraColor => new Color(170, 175, 185);
+
+        public override string SignatureName => "TEMPER";
+        public override string SignatureText => $"every pulse that lands adds 1 defense while the shield is up, {ShieldPlayer.TemperMax} at most";
 
         public override void SetDefaults()
         {
-            Item.width = 36;
-            Item.height = 36;
             Item.damage = 21;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.buyPrice(silver: 45);
-            Item.rare = ItemRarityID.White;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(silver: 45), rarity: ItemRarityID.White);
         }
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
+        public override void OnAuraPulseResolved(Player owner, int landed)
         {
-            if (player.ownedProjectileCounts[type] == 0)
+            if (landed <= 0)
             {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
+                return;
             }
 
-            return false;
+            var shield = owner.GetModPlayer<ShieldPlayer>();
+            shield.Temper = System.Math.Min(ShieldPlayer.TemperMax, shield.Temper + 1);
         }
 
         public override void AddRecipes()

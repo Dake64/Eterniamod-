@@ -80,7 +80,7 @@ $burst = [regex]::Match($skill, 'private void Burst\(int damage, float radius, f
 if ($burst -notmatch 'SimpleStrikeNPC\(' -or $burst -notmatch 'if \(stuns\)[\s\S]{0,160}npc\.boss \? GuardianBastion\.BossStunTicks : GuardianBastion\.StunTicks;') { throw "Burst strikes everything in reach; stunning, a boss for a third." }
 
 # --- The deep Defense chain and the keystone, one hook each (2026-09-18) --------------------------
-if ($skill -notmatch 'HasDefensePassive\(Passives\.PassiveRegistry\.KeystoneName\("Defense"\)\)\s*\? GuardianBastion\.KeystoneReturnMult' -or $bastion -notmatch 'KeystoneReturnMult = 3f;') { throw "Immovable Object (the keystone): the count returns tripled." }
+if ($guardian -notmatch 'public float ReturnMult\(\)[\s\S]{0,300}HasDefensePassive\(Passives\.PassiveRegistry\.KeystoneName\("Defense"\)\)\s*\? GuardianBastion\.KeystoneReturnMult[\s\S]{0,120}return mult \+ AccReturnMultBonus;' -or $skill -notmatch 'float returnMult = guardian\.ReturnMult\(\);' -or $ui -notmatch 'guardian\.ReturnMult\(\)' -or $bastion -notmatch 'KeystoneReturnMult = 3f;') { throw "Immovable Object (the keystone): the count returns tripled." }
 if ($guardian -notmatch 'if \(HasDefensePassive\(Passives\.PassiveRegistry\.KeystoneName\("Defense"\)\)\)\s*\{\s*Player\.endurance \+= 0\.15f;\s*Player\.noKnockback = true;') { throw "Immovable Object (the keystone): with the shield up, +15% reduction and no knockback -- for any Warrior with a shield." }
 $keystonePlayer = Get-Content -Raw (Join-Path $repoRoot "Content\Players\KeystonePlayer.cs")
 if ($keystonePlayer -match 'case "Defense":\s*Player\.endurance' -or $keystonePlayer -match 'moveSpeed -= 0\.25f') { throw "The Defense keystone is conditional now (GuardianPlayer / GuardianSkillPlayer); KeystonePlayer must not apply it flat, and the move-speed price is gone." }
@@ -112,7 +112,7 @@ if ($ui -notmatch 'public static void FirePlant\(Vector2 at\)' -or $ui -notmatch
 foreach ($word in @('"GUARD"', '"BASTION READY"', '"RAISE A SHIELD"', 'ABSORBED \{bastion\.Absorbed\}  ->  RETURNS \{returns\}', '"REFLECT HALF"', '"REFLECT FULL \+ STAGGER"', '"REFLECT x1\.5, 18 TILES"', 'EterniaUI\.ClampWorldAnchored\(')) {
     if ($ui -notmatch $word) { throw "The Guardian's readout is missing $word." }
 }
-if ($ui -notmatch 'GuardianBastion\.RetaliationDamage\(bastion\.Absorbed, player\.statDefense, guardian\.AuraDamageMultiplier\(\)\)') { throw "The readout shows what the Retaliation would return RIGHT NOW, from the same formula." }
+if ($ui -notmatch 'GuardianBastion\.RetaliationDamage\(bastion\.Absorbed, player\.statDefense, guardian\.AuraDamageMultiplier\(\), guardian\.ReturnMult\(\)\)') { throw "The readout shows what the Retaliation would return RIGHT NOW, from the same formula." }
 if ($ui -notmatch 'if \(!guardian\.IsActiveGuardian\(\)\)\s*\{\s*return;') { throw "The readout is the promoted Guardian's." }
 
 # --- The sheet, the ceremonies, the Eternal -----------------------------------------------------------

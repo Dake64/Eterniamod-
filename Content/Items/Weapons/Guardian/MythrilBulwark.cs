@@ -1,65 +1,48 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // First Hardmode shield (Hardmode ore). Aura inflicts Frostburn. Not
-    // subclass-locked. Reuses the TrainingShield texture until real art exists.
-    public class MythrilBulwark : ModItem, IShieldWeapon
+    // First Hardmode shield (Hardmode ore). Aura inflicts Frostburn. Not subclass-locked.
+    //
+    // Signature -- RESONANCE: every pulse that lands in a row makes the next 5% harder, eight
+    // times over (+40%); a pulse that lands on nothing breaks the streak (ShieldPlayer.
+    // Resonance). The shield that rewards staying on the foe.
+    public class MythrilBulwark : ShieldWeapon
     {
-        public int AuraPulseInterval => 16;
-        public float AuraRadius => 86f;
-        public Color AuraColor => new Color(140, 210, 200);
+        public override int AuraPulseInterval => 16;
+        public override float AuraRadius => 86f;
+        public override Color AuraColor => new Color(120, 220, 170);
+
+        public override string SignatureName => "RESONANCE";
+        public override string SignatureText => $"every pulse that lands in a row makes the next {ResonancePerStack * 100:0}% harder ({ShieldPlayer.ResonanceMax} at most); one that misses breaks the streak";
+
+        public const float ResonancePerStack = 0.05f;
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 40;
             Item.damage = 60;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.sellPrice(gold: 4);
-            Item.rare = ItemRarityID.LightRed;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 40, knockback: 3f, value: Item.sellPrice(gold: 4), rarity: ItemRarityID.LightRed);
         }
 
-        public void OnAuraHit(Player owner, NPC target)
+        public override float PulseDamageMult(Player owner) =>
+            1f + owner.GetModPlayer<ShieldPlayer>().Resonance * ResonancePerStack;
+
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.Frostburn, 240);
         }
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
+        public override void OnAuraPulseResolved(Player owner, int landed)
         {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
+            var shield = owner.GetModPlayer<ShieldPlayer>();
 
-            return false;
+            shield.Resonance = landed > 0
+                ? System.Math.Min(ShieldPlayer.ResonanceMax, shield.Resonance + 1)
+                : 0;
         }
 
         public override void AddRecipes()

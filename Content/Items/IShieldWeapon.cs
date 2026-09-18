@@ -9,9 +9,11 @@ namespace Eternia.Content.Items
     // small radius while the shield stays up.
     //
     // Every shield shares that base mechanic; what differs is its stats (aura damage,
-    // pulse speed, radius) and a personality effect (burn, slow, weaken, ally regen).
-    // Any class can wield a shield; the Guardian (Escudero) just gets the most out of
-    // the aura via its defense-scaling and passives.
+    // pulse speed, radius) and its SIGNATURE -- since 2026-09-18 every shield has one of its
+    // own, the way every fist has (Splinters, Temper, Freeze, Rot, Eruption, Sanctuary,
+    // Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis), reached through
+    // the hooks below. Any class can wield a shield; the Guardian (Escudero) just gets the
+    // most out of the aura via its defense-scaling, Guard and passives.
     public interface IShieldWeapon
     {
         // Ticks between damage pulses (lower = faster). 60 ticks = 1 second.
@@ -24,6 +26,13 @@ namespace Eternia.Content.Items
         // Tint of the aura ring visual.
         Color AuraColor => new Color(180, 180, 190);
 
+        // A signature that changes the aura's reach this frame (the Nightfall Barrier at
+        // night, the Luminite Barrier's tide). Multiplies the radius.
+        float AuraRadiusMult(Player owner) => 1f;
+
+        // A signature that changes this pulse's damage (Resonance, Eclipse, the tide's crest).
+        float PulseDamageMult(Player owner) => 1f;
+
         // Personality effect applied to each enemy struck by a pulse (burn / slow /
         // weaken / ...). Default: nothing.
         void OnAuraHit(Player owner, NPC target) { }
@@ -31,5 +40,10 @@ namespace Eternia.Content.Items
         // Personality effect applied once per pulse, centred on the wielder (e.g. the
         // Holy shield's light ally regen). Default: nothing.
         void OnAuraPulse(Player owner) { }
+
+        // Called once per pulse AFTER the strikes, with how many foes it landed on (owner's
+        // client only): the signatures that count pulses live here (Splinters, Temper,
+        // Eruption, Resonance, Radiance).
+        void OnAuraPulseResolved(Player owner, int landed) { }
     }
 }

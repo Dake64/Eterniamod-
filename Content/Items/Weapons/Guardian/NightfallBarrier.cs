@@ -1,66 +1,38 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
-
-using Eternia.Content.Items;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Hardmode event tier (Solar Eclipse -> Broken Hero Sword). Aura coats foes in
-    // Ichor (lowers their defense). Not subclass-locked. Reuses the TrainingShield
-    // texture until real art exists.
-    public class NightfallBarrier : ModItem, IShieldWeapon
+    // Hardmode event tier (Solar Eclipse -> Broken Hero Sword). Aura coats foes in Ichor
+    // (lowers their defense). Not subclass-locked. Also a bonus drop from Mothron.
+    //
+    // Signature -- ECLIPSE: at night the aura reaches a quarter further and every pulse hits
+    // a fifth harder. The shield that fights best in the dark.
+    public class NightfallBarrier : ShieldWeapon
     {
-        public int AuraPulseInterval => 15;
-        public float AuraRadius => 92f;
-        public Color AuraColor => new Color(150, 120, 210);
+        public override int AuraPulseInterval => 15;
+        public override float AuraRadius => 92f;
+        public override Color AuraColor => new Color(120, 90, 200);
+
+        public override string SignatureName => "ECLIPSE";
+        public override string SignatureText => "Ichor; at night the aura reaches 25% further and hits 20% harder";
+
+        public const float NightRadiusMult = 1.25f;
+        public const float NightDamageMult = 1.2f;
 
         public override void SetDefaults()
         {
-            Item.width = 42;
-            Item.height = 42;
             Item.damage = 88;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3.5f;
-            Item.value = Item.sellPrice(gold: 8);
-            Item.rare = ItemRarityID.Yellow;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 42, knockback: 3.5f, value: Item.sellPrice(gold: 8), rarity: ItemRarityID.Yellow);
         }
 
-        public void OnAuraHit(Player owner, NPC target)
+        public override float AuraRadiusMult(Player owner) => Main.dayTime ? 1f : NightRadiusMult;
+        public override float PulseDamageMult(Player owner) => Main.dayTime ? 1f : NightDamageMult;
+
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.Ichor, 300);
-        }
-
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
-
-            return false;
         }
 
         public override void AddRecipes()

@@ -285,11 +285,9 @@ namespace Eternia.Content.Players
 
             Player.GetModPlayer<SkillPlayer>().SetCooldown(GuardianBastion.Cooldown);
 
-            // Immovable Object (the Defense keystone): the count returns tripled.
-            float returnMult =
-                guardian.HasDefensePassive(Passives.PassiveRegistry.KeystoneName("Defense"))
-                    ? GuardianBastion.KeystoneReturnMult
-                    : GuardianBastion.ReturnMult;
+            // Doubled; tripled with Immovable Object (the Defense keystone); one time more with
+            // the Eternal Aegis (GuardianPlayer.ReturnMult, which the readout reads too).
+            float returnMult = guardian.ReturnMult();
 
             // Unyielding (deep Defense node): the burst hits a fifth harder, on top of the hook.
             float damageMult =

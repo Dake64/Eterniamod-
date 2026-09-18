@@ -75,9 +75,9 @@ Los tres se comprobaron rompiéndolos.
 | `Weapons/Summoner` | 44 | látigo, tomo, tótem, estandarte, dron |
 | `Weapons/Magic` | 32 | bastón, cetro, vara, tomo, orbe |
 | `Weapons/Fighter` | 13 | guantelete |
-| `Weapons/Guardian` | 13 | escudo |
+| `Weapons/Guardian` | 13 | trece siluetas (18-09-2026): broquel, escudo de calor, cometa, placa dentada, placa con cresta de llamas, disco solar, torre, escudo de calor con umbo, placa alada, eclipse, pavés, cristal hexagonal, disco con gema y cuatro puntas |
 | `Weapons/Boss` | 2 | guantelete |
-| `Accessories` | 46 | 16 formas × montura × marca |
+| `Accessories` | 50 | 16 formas × montura × marca |
 | `Armor` | 75 | casco, peto, grebas (§ `armor-design.md`) |
 | `Consumables` | 14 | frasco, bandeja |
 | `Materials` | 11 | núcleo, cristal, chip, batería, chasis, lingote |

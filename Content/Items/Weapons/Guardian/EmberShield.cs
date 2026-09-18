@@ -1,66 +1,55 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Underworld tier: the aura sets the enemies it touches On Fire! Not
-    // subclass-locked. Reuses the TrainingShield texture until real art exists.
-    public class EmberShield : ModItem, IShieldWeapon
+    // Underworld tier: the aura sets the enemies it touches On Fire! Not subclass-locked.
+    //
+    // Signature -- ERUPTION: every fourth pulse that lands hurls five embers up and out of the
+    // shield, which fall burning around you -- the aura reaching past its own edge.
+    public class EmberShield : ShieldWeapon
     {
-        public int AuraPulseInterval => 16;
-        public float AuraRadius => 94f;
-        public Color AuraColor => new Color(240, 130, 50);
+        public override int AuraPulseInterval => 16;
+        public override float AuraRadius => 94f;
+        public override Color AuraColor => new Color(255, 140, 60);
+
+        public override string SignatureName => "ERUPTION";
+        public override string SignatureText => "sets foes On Fire; every fourth pulse that lands hurls five embers that fall burning around you";
+
+        public const int PulsesPerEruption = 4;
+        public const int Embers = 5;
 
         public override void SetDefaults()
         {
-            Item.width = 38;
-            Item.height = 38;
             Item.damage = 36;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.buyPrice(gold: 1, silver: 50);
-            Item.rare = ItemRarityID.Orange;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 38, knockback: 3f, value: Item.buyPrice(gold: 1, silver: 50), rarity: ItemRarityID.Orange);
         }
 
-        // Personality: set foes On Fire! inside the aura.
-        public void OnAuraHit(Player owner, NPC target)
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.OnFire, 180); // 3s
         }
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
+        public override void OnAuraPulseResolved(Player owner, int landed)
         {
-            if (player.ownedProjectileCounts[type] == 0)
+            if (landed <= 0 || owner.GetModPlayer<ShieldPlayer>().PulsesLanded % PulsesPerEruption != 0)
             {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
+                return;
             }
 
-            return false;
+            int damage = PulseDamage(owner) / 2;
+
+            for (int i = 0; i < Embers; i++)
+            {
+                // Up and out, a fan across the shield's front and back.
+                float angle = MathHelper.Lerp(-2.6f, -0.5f, i / (float)(Embers - 1));
+                Vector2 velocity = angle.ToRotationVector2() * Main.rand.NextFloat(6f, 9f);
+
+                Throw(owner, ProjectileID.BallofFire, owner.Center + velocity, velocity.Length(), damage, 3f);
+            }
         }
 
         public override void AddRecipes()

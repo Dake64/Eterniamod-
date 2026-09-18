@@ -1,67 +1,37 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.NPCs;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Hardmode boss tier (post-Plantera/Golem: Chlorophyte + Beetle Husks). Aura
-    // inflicts Venom + Cursed Inferno. Not subclass-locked. Reuses the TrainingShield
-    // texture until real art exists.
-    public class PlaguebringerWall : ModItem, IShieldWeapon
+    // Hardmode boss tier (post-Plantera/Golem: Chlorophyte + Beetle Husks). Aura inflicts
+    // Venom + Cursed Inferno. Not subclass-locked. Also a bonus drop from Plantera.
+    //
+    // Signature -- PLAGUE: every pulse adds a stack of Plague to the foe -- 4% more damage
+    // taken from anyone per stack, five stacks (ShieldMarksNPC.Plague). The shield that
+    // opens a boss for the whole party.
+    public class PlaguebringerWall : ShieldWeapon
     {
-        public int AuraPulseInterval => 15;
-        public float AuraRadius => 96f;
-        public Color AuraColor => new Color(150, 210, 90);
+        public override int AuraPulseInterval => 15;
+        public override float AuraRadius => 96f;
+        public override Color AuraColor => new Color(160, 230, 90);
+
+        public override string SignatureName => "PLAGUE";
+        public override string SignatureText => $"Venom and Cursed Inferno; every pulse stacks Plague, {ShieldMarksNPC.PlaguePerStack * 100:0}% more damage taken from anyone per stack, {ShieldMarksNPC.PlagueMaxStacks} at most";
 
         public override void SetDefaults()
         {
-            Item.width = 42;
-            Item.height = 42;
             Item.damage = 104;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3.5f;
-            Item.value = Item.sellPrice(gold: 12);
-            Item.rare = ItemRarityID.Cyan;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 42, knockback: 3.5f, value: Item.sellPrice(gold: 12), rarity: ItemRarityID.Cyan);
         }
 
-        public void OnAuraHit(Player owner, NPC target)
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.Venom, 300);
             target.AddBuff(BuffID.CursedInferno, 240);
-        }
-
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
-
-            return false;
+            target.GetGlobalNPC<ShieldMarksNPC>().AddPlague();
         }
 
         public override void AddRecipes()

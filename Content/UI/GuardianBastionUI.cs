@@ -217,7 +217,7 @@ namespace Eternia.Content.UI
             DrawMeter(spriteBatch, meterX, tagY + 20, progress, bastionColor);
 
             int returns = (int)(
-                GuardianBastion.RetaliationDamage(bastion.Absorbed, player.statDefense, guardian.AuraDamageMultiplier())
+                GuardianBastion.RetaliationDamage(bastion.Absorbed, player.statDefense, guardian.AuraDamageMultiplier(), guardian.ReturnMult())
                 * guardian.AccRetaliationMult);
 
             EterniaUI.DrawCenteredText(

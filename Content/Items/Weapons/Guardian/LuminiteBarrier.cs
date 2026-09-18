@@ -1,51 +1,56 @@
-﻿using Microsoft.Xna.Framework;
+using System;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
-
-using Eternia.Content.Items;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Luminite tier (post-Moon Lord). Aura inflicts Ichor and lightly regens the
-    // wielder and nearby allies. Not subclass-locked. Reuses the TrainingShield
-    // texture until real art exists.
-    public class LuminiteBarrier : ModItem, IShieldWeapon
+    // Luminite tier (post-Moon Lord). Aura inflicts Ichor and lightly regens the wielder and
+    // nearby allies. Not subclass-locked.
+    //
+    // Signature -- LUNAR TIDE: the aura breathes, from 85% to 135% of its reach and back over
+    // four seconds; at the crest (120% and up) every pulse hits a fifth harder. The ring you
+    // see IS the tide -- time the hug to it.
+    public class LuminiteBarrier : ShieldWeapon
     {
-        public int AuraPulseInterval => 14;
-        public float AuraRadius => 100f;
-        public Color AuraColor => new Color(180, 235, 230);
+        public override int AuraPulseInterval => 14;
+        public override float AuraRadius => 100f;
+        public override Color AuraColor => new Color(180, 235, 230);
+
+        public override string SignatureName => "LUNAR TIDE";
+        public override string SignatureText => "Ichor; the aura breathes between 85% and 135% of its reach every four seconds, and at the crest pulses hit 20% harder";
+
+        public const float TideLow = 0.85f;
+        public const float TideHigh = 1.35f;
+        public const float CrestFrom = 1.2f;
+        public const float CrestDamageMult = 1.2f;
+        public const int TideTicks = 240;
 
         public override void SetDefaults()
         {
-            Item.width = 44;
-            Item.height = 44;
             Item.damage = 128;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 4f;
-            Item.value = Item.sellPrice(gold: 20);
-            Item.rare = ItemRarityID.Red;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 44, knockback: 4f, value: Item.sellPrice(gold: 20), rarity: ItemRarityID.Red);
         }
 
-        public void OnAuraHit(Player owner, NPC target)
+        // Where the tide is right now, from the world clock so every client sees the same ring.
+        public static float Tide()
+        {
+            float phase = (float)(Main.GameUpdateCount % TideTicks) / TideTicks;
+            float wave = 0.5f + 0.5f * (float)Math.Sin(phase * MathHelper.TwoPi);
+
+            return MathHelper.Lerp(TideLow, TideHigh, wave);
+        }
+
+        public override float AuraRadiusMult(Player owner) => Tide();
+        public override float PulseDamageMult(Player owner) => Tide() >= CrestFrom ? CrestDamageMult : 1f;
+
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.Ichor, 300);
         }
 
         // Light ally regen (like the Holy Shield), scaled for endgame.
-        public void OnAuraPulse(Player owner)
+        public override void OnAuraPulse(Player owner)
         {
             if (!Main.rand.NextBool(2))
             {
@@ -58,14 +63,12 @@ namespace Eternia.Content.Items.Weapons.Guardian
             {
                 Player ally = Main.player[i];
 
-                if (!ally.active || ally.dead ||
-                    ally.statLife >= ally.statLifeMax2)
+                if (!ally.active || ally.dead || ally.statLife >= ally.statLifeMax2)
                 {
                     continue;
                 }
 
-                if (i != owner.whoAmI &&
-                    (ally.team == 0 || ally.team != owner.team))
+                if (i != owner.whoAmI && (ally.team == 0 || ally.team != owner.team))
                 {
                     continue;
                 }
@@ -78,25 +81,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 ally.statLife += 3;
                 ally.HealEffect(3);
             }
-        }
-
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
-
-            return false;
         }
 
         public override void AddRecipes()

@@ -1,98 +1,62 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
-
-using Eternia.Content.Items;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Final pre-Hardmode tier: a blessed aura that damages enemies AND lightly regens
-    // the wielder and nearby allies. Not subclass-locked. Reuses the TrainingShield
-    // texture until real art exists.
-    public class HolyShield : ModItem, IShieldWeapon
+    // Final pre-Hardmode tier: a blessed aura. Not subclass-locked.
+    //
+    // Signature -- SANCTUARY: once per pulse the wielder and every ally inside the aura are
+    // lightly healed and IRONSKINNED (+8 defense) -- the shield that makes a wall for the
+    // whole party to stand behind.
+    public class HolyShield : ShieldWeapon
     {
-        public int AuraPulseInterval => 16;
-        public float AuraRadius => 104f;
-        public Color AuraColor => new Color(250, 235, 150);
+        public override int AuraPulseInterval => 16;
+        public override float AuraRadius => 104f;
+        public override Color AuraColor => new Color(250, 235, 150);
+
+        public override string SignatureName => "SANCTUARY";
+        public override string SignatureText => "you and every ally inside the aura are lightly healed and Ironskinned";
 
         public override void SetDefaults()
         {
-            Item.width = 38;
-            Item.height = 38;
             Item.damage = 44;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.buyPrice(gold: 2);
-            Item.rare = ItemRarityID.Orange;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 38, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.Orange);
         }
 
-        // Personality: once per pulse, lightly regen the wielder and nearby allies.
-        public void OnAuraPulse(Player owner)
+        public override void OnAuraPulse(Player owner)
         {
-            if (!Main.rand.NextBool(2))
-            {
-                return;
-            }
-
-            const float healRange = 200f;
+            float reach = AuraRadius * owner.GetModPlayer<Players.GuardianPlayer>().AuraRadiusMultiplier() + 48f;
+            bool heal = Main.rand.NextBool(2);
 
             for (int i = 0; i < Main.maxPlayers; i++)
             {
                 Player ally = Main.player[i];
 
-                if (!ally.active || ally.dead ||
-                    ally.statLife >= ally.statLifeMax2)
+                if (!ally.active || ally.dead)
                 {
                     continue;
                 }
 
                 // Owner always benefits; other players only if on the same team.
-                if (i != owner.whoAmI &&
-                    (ally.team == 0 || ally.team != owner.team))
+                if (i != owner.whoAmI && (ally.team == 0 || ally.team != owner.team))
                 {
                     continue;
                 }
 
-                if (Vector2.Distance(owner.Center, ally.Center) > healRange)
+                if (Vector2.Distance(owner.Center, ally.Center) > reach)
                 {
                     continue;
                 }
 
-                ally.statLife += 1;
-                ally.HealEffect(1);
-            }
-        }
+                ally.AddBuff(BuffID.Ironskin, 120, quiet: true);
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
+                if (heal && ally.statLife < ally.statLifeMax2)
+                {
+                    ally.statLife += 1;
+                    ally.HealEffect(1);
+                }
             }
-
-            return false;
         }
 
         public override void AddRecipes()

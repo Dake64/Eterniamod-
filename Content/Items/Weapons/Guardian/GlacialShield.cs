@@ -1,67 +1,55 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.NPCs;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
-    // Ice tier: the aura chills and slows the enemies it touches. Not subclass-locked.
-    // Reuses the TrainingShield texture until real art exists.
-    public class GlacialShield : ModItem, IShieldWeapon
+    // Ice tier: the aura chills and slows the enemies it touches. Not subclass-locked. Also
+    // seeded into underground chests (ShieldChestLoot) as a find.
+    //
+    // Signature -- FROST: foes hit are slowed and frostburnt, and every third pulse in a row
+    // on the same foe FREEZES it in place (ShieldMarksNPC.Chill; bosses for a fraction).
+    public class GlacialShield : ShieldWeapon
     {
-        public int AuraPulseInterval => 18;
-        public float AuraRadius => 90f;
-        public Color AuraColor => new Color(120, 200, 235);
+        public override int AuraPulseInterval => 18;
+        public override float AuraRadius => 90f;
+        public override Color AuraColor => new Color(150, 210, 255);
+
+        public override string SignatureName => "FROST";
+        public override string SignatureText => $"slows and frostburns; every {ShieldMarksNPC.ChillToFreeze}rd pulse in a row on a foe freezes it";
 
         public override void SetDefaults()
         {
-            Item.width = 36;
-            Item.height = 36;
             Item.damage = 31;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.buyPrice(gold: 1);
-            Item.rare = ItemRarityID.Blue;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(gold: 1), rarity: ItemRarityID.Blue);
         }
 
-        // Personality: slow + chill foes inside the aura.
-        public void OnAuraHit(Player owner, NPC target)
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.Slow, 120);     // 2s slow
             target.AddBuff(BuffID.Frostburn, 120);
-        }
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
+            var marks = target.GetGlobalNPC<ShieldMarksNPC>();
+            marks.AddChill();
+
+            if (marks.Chill < ShieldMarksNPC.ChillToFreeze)
             {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
+                return;
             }
 
-            return false;
+            marks.ResetChill();
+
+            target.GetGlobalNPC<StunnedNPC>().stunTimer =
+                target.boss ? ShieldMarksNPC.BossFreezeTicks : ShieldMarksNPC.FreezeTicks;
+
+            for (int i = 0; i < 12; i++)
+            {
+                Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.Ice);
+                d.noGravity = true;
+                d.velocity *= 0.4f;
+            }
         }
 
         public override void AddRecipes()

@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-using Eternia.Content.Items;
 using Eternia.Content.Items.Weapons.Promotion;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
@@ -14,33 +13,23 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // strong Defensive Aura. Unlike the open shield line, this one is locked to the
     // Guardian subclass (it is the promotion reward), and it benefits fully from the
     // Escudero's Defense-tree aura shaping.
-    public class TrainingShield : ModItem, IShieldWeapon
+    //
+    // Signature -- DISCIPLINE: Guard builds a quarter faster while it is held. The shield
+    // that teaches the Bastion.
+    public class TrainingShield : ShieldWeapon
     {
         // --- Aura identity (hardmode-entry tier) ---
-        public int AuraPulseInterval => 15;
-        public float AuraRadius => 90f;
-        public Color AuraColor => new Color(210, 200, 150);
+        public override int AuraPulseInterval => 15;
+        public override float AuraRadius => 90f;
+        public override Color AuraColor => new Color(210, 200, 150);
+
+        public override string SignatureName => "DISCIPLINE";
+        public override string SignatureText => "Guard builds 25% faster while it is held";
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 40;
             Item.damage = 55;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 3f;
-            Item.value = Item.buyPrice(gold: 2);
-            Item.rare = ItemRarityID.LightRed;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 40, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.LightRed);
         }
 
         public override bool CanUseItem(Player player)
@@ -48,28 +37,15 @@ namespace Eternia.Content.Items.Weapons.Guardian
             return SubclassLockHelper.PlayerHasSubclass(player, "Guardian");
         }
 
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
+        public override void HoldItem(Player player)
         {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
-
-            return false;
+            player.GetModPlayer<GuardianPlayer>().AccGuardGainMult *= 1.25f;
         }
 
-        public override void ModifyTooltips(
-            List<TooltipLine> tooltips)
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
+            base.ModifyTooltips(tooltips);
+
             SubclassLockHelper.AddTooltip(
                 Mod,
                 tooltips,

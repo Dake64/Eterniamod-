@@ -17,6 +17,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Trece escudos, trece firmas, trece siluetas
+
+- Cuarto tramo del pase del Guardian, el espejo de "cada puno una mano y una firma" (9319321):
+  la linea de escudos era una silueta recoloreada trece veces con debuffs vanilla por
+  personalidad. Ahora cada escudo tiene una FIRMA con nombre (en el tooltip, en azul de
+  Guardia) y su propia forma.
+- Base comun nueva: Content/Items/Weapons/Guardian/ShieldWeapon.cs (ModItem + IShieldWeapon:
+  SetShieldDefaults, el Shoot que no apila auras, ModifyTooltips con la linea "SIGNATURE -
+  NOMBRE: texto", y los ayudantes FoesInReach / Throw / PulseDamage para las firmas que lanzan
+  cosas). Item.damage se escribe en cada escudo a la vista (los tests de arsenal y balance lo
+  leen del archivo). IShieldWeapon gana AuraRadiusMult(owner), PulseDamageMult(owner) y
+  OnAuraPulseResolved(owner, landed); el aura los aplica y cuenta el pulso acertado
+  (ShieldPlayer.PulsesLanded) ANTES de avisar a la firma.
+- Estado: ShieldPlayer (PulsesLanded, Temper, Resonance; se borra al bajar el escudo; Temper
+  se aplica como defensa) y Content/NPCs/ShieldMarksNPC.cs (Chill x3 -> congela 40 ticks,
+  jefes 15; Rot 4 de penetracion por pila para TODOS los golpes, 5 pilas; Plague +4 % de dano
+  recibido por pila, 5 pilas; cada marca dura 6 s desde el ultimo pulso).
+- Las firmas: Madera SPLINTERS (cada tercer pulso acertado lanza 3 flechas de madera vanilla a
+  2x el radio, mitad de un pulso) - Hierro TEMPER (+1 def por pulso acertado, tope 8) - Glacial
+  FROST (ralentiza + frostburn; 3 pulsos seguidos congelan) - Corrupto ROT (ya no da Ichor:
+  quita armadura para todos) - Ascua ERUPTION (On Fire; cada cuarto pulso 5 BallofFire en
+  abanico) - Sagrado SANCTUARY (Ironskin 2 s + cura a aliados dentro del aura) - Entrenamiento
+  DISCIPLINE (Guardia +25 % en HoldItem) - Mitrilo RESONANCE (+5 % por pulso acertado seguido,
+  tope 8; uno fallido rompe la racha) - Hallowed RADIANCE (una HallowStar al enemigo MAS lejano
+  a 2x el radio por pulso acertado) - Nightfall ECLIPSE (de noche +25 % radio, +20 % dano) -
+  Plaguebringer PLAGUE (pilas) - Luminite LUNAR TIDE (el radio respira 0.85-1.35 en 4 s con el
+  reloj del mundo; en la cresta >=1.2 +20 % dano) - Eternal Aegis AEGIS (la Represalia devuelve
+  una vez mas: AccReturnMultBonus +1, y llega 2x). Los proyectiles vanilla se marcan Generic al
+  nacer para no tocar las reglas del Alma.
+- GuardianPlayer.ReturnMult() es la unica fuente del multiplicador de retorno (x2, x3 con la
+  keystone, +bonus del Aegis); la Represalia y el readout lo leen.
+- Formas (tools/gen_items.ps1, Shp-Shield con switch -regex por nombre): broquel, escudo de
+  calor, cometa, placa dentada con ojo, cresta de llamas, disco solar con ocho rayos, torre,
+  umbo con riel superior, placa alada, eclipse (disco mordido por su sombra), paves con espina,
+  cristal hexagonal, disco con gema y cuatro puntas (el Eternal se parecia al Sagrado hasta las
+  puntas). Solo cambiaron los 12 PNG de escudos (+ Wooden por los clavos).
+- Tests: ShieldArsenal reescrito (base comun, ganchos de la interfaz, orden en el aura, estado
+  y marcas, firma + gancho por escudo, silueta por nombre en el generador; roto por un gancho y
+  por una forma: los dos atrapados); GuardianBastion apunta a ReturnMult(). 158/158.
+- docs/item-sprites.md (fila de escudos, 50 accesorios); CHANGELOG 0.3 en las dos descripciones
+  (Workshop 7 401 caracteres).
+
 ## 2026-09-18 - Rampart (tercer set del Escudero) y la familia de accesorios del escudo
 
 - Tercer tramo del pase del Guardian: la escalera de armadura y la familia de accesorios, al

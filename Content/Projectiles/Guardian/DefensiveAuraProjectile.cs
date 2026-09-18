@@ -81,7 +81,9 @@ namespace Eternia.Content.Projectiles.Guardian
             owner.itemAnimation = 2;
 
             var guardian = owner.GetModPlayer<GuardianPlayer>();
-            float radius = shield.AuraRadius * guardian.AuraRadiusMultiplier();
+
+            // The shield's own signature can change the reach this frame (the tide, the night).
+            float radius = shield.AuraRadius * guardian.AuraRadiusMultiplier() * shield.AuraRadiusMult(owner);
 
             Projectile.width = Projectile.height = (int)(radius * 2f);
             Projectile.Center = owner.Center;
@@ -140,7 +142,9 @@ namespace Eternia.Content.Projectiles.Guardian
             shield.OnAuraPulse(owner);
             guardian.ApplyGuardianAuraPulse(owner);
 
-            int damage = Math.Max(1, (int)(Projectile.damage * guardian.AuraDamageMultiplier()));
+            // The Guardian's multipliers, then the shield's own for this pulse (Resonance, the
+            // night, the tide's crest).
+            int damage = Math.Max(1, (int)(Projectile.damage * guardian.AuraDamageMultiplier() * shield.PulseDamageMult(owner)));
             int landed = 0;
 
             for (int i = 0; i < Main.maxNPCs; i++)
@@ -179,6 +183,15 @@ namespace Eternia.Content.Projectiles.Guardian
                 shield.OnAuraHit(owner, npc);
                 landed++;
             }
+
+            if (landed > 0)
+            {
+                owner.GetModPlayer<ShieldPlayer>().PulsesLanded++;
+            }
+
+            // The signatures that count pulses (Splinters, Temper, Eruption, Resonance, Radiance)
+            // hear every pulse, landed or not, with the count.
+            shield.OnAuraPulseResolved(owner, landed);
 
             if (landed <= 0)
             {

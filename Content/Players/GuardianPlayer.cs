@@ -33,7 +33,8 @@ namespace Eternia.Content.Players
         //   * AccGuardGainMult       -- Guard builds faster;
         //   * AccBastionDurationMult -- the stance lasts longer;
         //   * AccRetaliationMult     -- the burst hits harder;
-        //   * AccRetaliationRadiusMult -- the burst reaches further.
+        //   * AccRetaliationRadiusMult -- the burst reaches further;
+        //   * AccReturnMultBonus     -- the count returns that many times more (the Eternal Aegis).
         public float AccAuraDamage;
         public float AccAuraRadius;
         public float AccAuraPulseMult = 1f;
@@ -41,6 +42,7 @@ namespace Eternia.Content.Players
         public float AccBastionDurationMult = 1f;
         public float AccRetaliationMult = 1f;
         public float AccRetaliationRadiusMult = 1f;
+        public float AccReturnMultBonus;
 
         // --- Guard: the resource ------------------------------------------------------------
         public int Guard;
@@ -64,6 +66,7 @@ namespace Eternia.Content.Players
             AccBastionDurationMult = 1f;
             AccRetaliationMult = 1f;
             AccRetaliationRadiusMult = 1f;
+            AccReturnMultBonus = 0f;
 
             // Guard is the promoted Guardian's: lose the Soul or the subclass and it is gone.
             if (!IsActiveGuardian())
@@ -269,6 +272,19 @@ namespace Eternia.Content.Players
             {
                 Dust.NewDust(Player.position, Player.width, Player.height, DustID.Iron);
             }
+        }
+
+        // How many times over the Bastion's count returns: doubled; tripled with Immovable
+        // Object (the Defense keystone); and the Eternal Aegis adds one time more through the
+        // hook. The Retaliation and the readout both read this, so they never disagree.
+        public float ReturnMult()
+        {
+            float mult =
+                HasDefensePassive(Passives.PassiveRegistry.KeystoneName("Defense"))
+                    ? GuardianBastion.KeystoneReturnMult
+                    : GuardianBastion.ReturnMult;
+
+            return mult + AccReturnMultBonus;
         }
 
         // =================================================

@@ -1,52 +1,50 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
-using Eternia.Content.Items;
+using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
     // The Escudero's exclusive endgame shield (Eternia capstone). Largest, fastest,
     // strongest aura, with the deepest secondary package: Shadowflame + Ichor + a
-    // meaningful ally regen. Not subclass-locked. Reuses the TrainingShield texture
-    // until real art exists.
-    public class EternalAegis : ModItem, IShieldWeapon
+    // meaningful ally regen. Not subclass-locked.
+    //
+    // Signature -- AEGIS: the Retaliation returns everything absorbed one time MORE (doubled
+    // becomes tripled; with the keystone, four times) and reaches twice as far. The shield
+    // the Bastion was made for.
+    public class EternalAegis : ShieldWeapon
     {
-        public int AuraPulseInterval => 14;
-        public float AuraRadius => 108f;
-        public Color AuraColor => new Color(235, 180, 120);
+        public override int AuraPulseInterval => 14;
+        public override float AuraRadius => 108f;
+        public override Color AuraColor => new Color(235, 180, 120);
+
+        public override string SignatureName => "AEGIS";
+        public override string SignatureText => "Shadowflame and Ichor; the Retaliation returns everything absorbed one time more and reaches twice as far";
+
+        public const float ReturnMultBonus = 1f;
+        public const float RetaliationRadiusMult = 2f;
 
         public override void SetDefaults()
         {
-            Item.width = 46;
-            Item.height = 46;
             Item.damage = 156;
-            Item.DamageType = DamageClass.Generic;
-            Item.useTime = 20;
-            Item.useAnimation = 20;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.channel = true;
-            Item.noMelee = true;
-            Item.noUseGraphic = false;
-            Item.autoReuse = false;
-            Item.knockBack = 4f;
-            Item.value = Item.sellPrice(gold: 30);
-            Item.rare = ItemRarityID.Purple;
-            Item.UseSound = null;
-            Item.shoot = ModContent.ProjectileType
-                <Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>();
-            Item.shootSpeed = 0f;
+            SetShieldDefaults(size: 46, knockback: 4f, value: Item.sellPrice(gold: 30), rarity: ItemRarityID.Purple);
         }
 
-        public void OnAuraHit(Player owner, NPC target)
+        public override void HoldItem(Player player)
+        {
+            var guardian = player.GetModPlayer<GuardianPlayer>();
+            guardian.AccReturnMultBonus += ReturnMultBonus;
+            guardian.AccRetaliationRadiusMult *= RetaliationRadiusMult;
+        }
+
+        public override void OnAuraHit(Player owner, NPC target)
         {
             target.AddBuff(BuffID.ShadowFlame, 240);
             target.AddBuff(BuffID.Ichor, 300);
         }
 
-        public void OnAuraPulse(Player owner)
+        public override void OnAuraPulse(Player owner)
         {
             if (!Main.rand.NextBool(2))
             {
@@ -59,14 +57,12 @@ namespace Eternia.Content.Items.Weapons.Guardian
             {
                 Player ally = Main.player[i];
 
-                if (!ally.active || ally.dead ||
-                    ally.statLife >= ally.statLifeMax2)
+                if (!ally.active || ally.dead || ally.statLife >= ally.statLifeMax2)
                 {
                     continue;
                 }
 
-                if (i != owner.whoAmI &&
-                    (ally.team == 0 || ally.team != owner.team))
+                if (i != owner.whoAmI && (ally.team == 0 || ally.team != owner.team))
                 {
                     continue;
                 }
@@ -79,25 +75,6 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 ally.statLife += 4;
                 ally.HealEffect(4);
             }
-        }
-
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            if (player.ownedProjectileCounts[type] == 0)
-            {
-                Projectile.NewProjectile(
-                    source, player.Center, Vector2.Zero,
-                    type, damage, knockback, player.whoAmI);
-            }
-
-            return false;
         }
 
         public override void AddRecipes()
