@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El aura del final: 40 bloques tras Moon Lord
+
+- Dueno: "quiero que al final el tamano del radio, ya cuando venzas a Moon Lord, sea de 40
+  bloques de radio". Con todo el equipo final (Eternal Aegis 194 px, Rampart, Adamant Covenant
+  +40 %, Shield Training +20 %, Bulwark +30 %, el +15 % del Guardian y el +24 % del nivel
+  Perfecto) llegaba a 28. Suben las bases de los dos escudos post-Moon Lord, que son los que
+  se ganan al vencerlo: Eternal Aegis 194 -> 280 px (17.5 bloques; x2.29 = 40.1) y Luminite
+  Barrier 180 -> 240 px (15; 34 con la marea entre 29 y 46). El resto de la escalera queda
+  igual; el Bastion sigue doblando (80 bloques clavado, la pantalla entera).
+- Guia (intro y tabla), comentario de la interfaz, CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - Los nodos de radio del arbol, al doble
 
 - Dueno, tras el x1.2: "ya esta mejor; ahora incrementa el porcentaje que te da del rango de
