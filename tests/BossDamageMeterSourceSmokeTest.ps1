@@ -17,6 +17,9 @@ $ui     = Read-File (Join-Path $repoRoot "Content\UI\BossDamageMeterUI.cs")
 $global = Read-File (Join-Path $repoRoot "Content\Globals\EterniaGlobalNPC.cs")
 $mod    = Read-File (Join-Path $repoRoot "ETERNIA.cs")
 $codex  = Read-File (Join-Path $repoRoot "Content\Progression\BossCodex.cs")
+$report = Read-File (Join-Path $repoRoot "Content\Players\FightReportPlayer.cs")
+$guardianSkill = Read-File (Join-Path $repoRoot "Content\Players\GuardianSkillPlayer.cs")
+$fighterSkill  = Read-File (Join-Path $repoRoot "Content\Players\FighterSkillPlayer.cs")
 
 # --- 1. What counts as "the fight": a boss, or any piece of one -----------------------------
 
@@ -82,6 +85,69 @@ if ($ui -notmatch 'private const int LingerTicks = 600;') {
 }
 if ($ui -notmatch 'if \(player == local\.whoAmI\)') {
     throw "The local player's own row should be highlighted."
+}
+
+# --- 5. YOUR FIGHT (0.4): the card under the final tally, from the local player's own count --
+# Owner, 2026-09-18 ("solo necesito verificar bien el balanceado del escudero"): once the boss
+# is dead the meter grows a card with the boss's rarity, the hits you took and what they cost,
+# your deaths, the Escudero's Retaliations (absorbed -> returned) and the Peleador's gates and
+# peak Combo. FightReportPlayer counts on the local client with the meter's own fight rule.
+
+if ($report -notmatch 'BossDamageMeter\.IsFightNpc\(Main\.npc\[i\]\)') {
+    throw "FightReportPlayer must use the meter's fight rule (IsFightNpc) so both begin and end on the same NPCs."
+}
+if ($report -notmatch 'if \(Player\.whoAmI != Main\.myPlayer\)\s*\{\s*return;') {
+    throw "The report counts on the local client only."
+}
+if ($report -notmatch 'if \(alive == null\)\s*\{\s*frozenElapsed = \(int\)\(Main\.GameUpdateCount - StartTick\);\s*Tracking = false;') {
+    throw "When no fight NPC is alive the report freezes for the card to read."
+}
+if ($report -notmatch 'public override void OnHurt\(Player\.HurtInfo info\)' -or $report -notmatch 'HitsTaken\+\+;\s*DamageTaken \+= info\.Damage;') {
+    throw "Every blow taken during the fight counts: hits and damage."
+}
+if ($report -notmatch 'public override void Kill\(' -or $report -notmatch 'Deaths\+\+;') {
+    throw "Deaths during the fight count."
+}
+if ($report -notmatch 'if \(fighter\.Combo > PeakCombo\)') {
+    throw "The Peleador's peak Combo is tracked every tick of the fight."
+}
+if ($report -notmatch 'public void RecordRetaliation\(int absorbed, int dealt\)' -or $report -notmatch 'public void RecordGate\(\)') {
+    throw "The subclasses report through RecordRetaliation(absorbed, dealt) and RecordGate()."
+}
+if ($guardianSkill -notmatch 'GetModPlayer<FightReportPlayer>\(\)\.RecordRetaliation\(absorbed, dealt\);') {
+    throw "GuardianSkillPlayer.Retaliate must report what was absorbed and what the burst dealt."
+}
+if ($guardianSkill -notmatch 'GetModPlayer<FightReportPlayer>\(\)\.RecordReturned\(dealt\);') {
+    throw "The aftershock's damage counts as returned too."
+}
+if ($fighterSkill -notmatch 'GetModPlayer<FightReportPlayer>\(\)\.RecordGate\(\);') {
+    throw "FighterSkillPlayer.OpenGate must report the gate."
+}
+if ($ui -notmatch 'private static void CollectReport\(Player local\)' -or $ui -notmatch 'if \(!BossDamageMeter\.SnapshotFinal\)\s*\{\s*return;') {
+    throw "The card is collected only for the FINAL tally (the boss is dead)."
+}
+if ($ui -notmatch 'if \(fight\.Tracking \|\| string\.IsNullOrEmpty\(fight\.BossName\)\)') {
+    throw "No card while the report is still counting or before any fight."
+}
+if ($ui -notmatch '"YOUR FIGHT"') {
+    throw "The card is titled YOUR FIGHT."
+}
+if ($ui -notmatch 'EterniaGlobalNPC\.GetRarityText\(fight\.BossRarity\)' -or $ui -notmatch 'EterniaGlobalNPC\.GetRarityColor\(fight\.BossRarity\)') {
+    throw "The card names the boss's rarity in its colour."
+}
+foreach ($line in @('"HITS TAKEN"', '"DAMAGE TAKEN"', '"DEATHS"', '"RETALIATIONS"', '"ABSORBED > RETURNED"', '"GATES OPENED"', '"PEAK COMBO"')) {
+    if ($ui -notmatch [regex]::Escape($line)) {
+        throw "The card is missing its $line line."
+    }
+}
+if ($ui -notmatch 'fight\.Retaliations > 0 \|\| local\.GetModPlayer<GuardianPlayer>\(\)\.IsActiveGuardian\(\)') {
+    throw "The Escudero's lines show for a Guardian, or for anyone who actually Retaliated."
+}
+if ($ui -notmatch 'fight\.GatesOpened > 0 \|\| local\.GetModPlayer<FighterPlayer>\(\)\.IsActiveFighter\(\)') {
+    throw "The Peleador's lines show for a Fighter, or for anyone who actually opened a gate."
+}
+if ($ui -notmatch 'int height = HeaderHeight \+ 8 \+ rows\.Count \* RowHeight \+ 8 \+ reportHeight;') {
+    throw "The panel grows by the card's height so the card stays inside it."
 }
 
 Write-Host "Boss damage meter source smoke test passed."

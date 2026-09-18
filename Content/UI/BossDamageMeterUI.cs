@@ -8,6 +8,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Globals;
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
@@ -20,6 +21,13 @@ namespace Eternia.Content.UI
     // with the damage, the share of the total and the DPS over the fight so far. It lives
     // bottom-right, where nothing of the mod's HUD sits, and lingers ten seconds after the
     // kill so the final tally can actually be read.
+    //
+    // YOUR FIGHT (0.4): once the boss is dead the panel grows a card under the rows with what
+    // FightReportPlayer counted on this client -- the boss's rarity, the hits you took and what
+    // they cost, your deaths, and what your subclass made of it: the Escudero's Retaliations
+    // (absorbed -> returned), the Peleador's gates and peak Combo. The balance lens the owner
+    // asked for ("solo necesito verificar bien el balanceado del escudero"), read at the end
+    // of every fight instead of guessed.
     public class BossDamageMeterUI : ModSystem
     {
         private const int Width = 262;
@@ -27,6 +35,12 @@ namespace Eternia.Content.UI
         private const int MaxRows = 8;
         private const int HeaderHeight = 26;
         private const int LingerTicks = 600;
+
+        private const int ReportRowHeight = 16;
+        private const int ReportHeaderHeight = 22;
+
+        private static readonly List<(string label, string value, Color color)> report =
+            new List<(string, string, Color)>();
 
         private static readonly List<(int player, float damage)> rows =
             new List<(int, float)>();
@@ -130,6 +144,46 @@ namespace Eternia.Content.UI
             return $"{value:0}";
         }
 
+        // The card's lines, from the local player's FightReportPlayer: only once the fight is
+        // over, only what applies (a Guardian's lines for a Guardian, a Fighter's for a Fighter,
+        // either for anyone who actually used it).
+        private static void CollectReport(Player local)
+        {
+            report.Clear();
+
+            if (!BossDamageMeter.SnapshotFinal)
+            {
+                return;
+            }
+
+            var fight = local.GetModPlayer<FightReportPlayer>();
+
+            if (fight.Tracking || string.IsNullOrEmpty(fight.BossName))
+            {
+                return;
+            }
+
+            report.Add(("HITS TAKEN", fight.HitsTaken == 0 ? "NONE" : fight.HitsTaken.ToString(), fight.HitsTaken == 0 ? Color.Gold : Color.White));
+            report.Add(("DAMAGE TAKEN", Compact(fight.DamageTaken), Color.White));
+
+            if (fight.Deaths > 0)
+            {
+                report.Add(("DEATHS", fight.Deaths.ToString(), Color.OrangeRed));
+            }
+
+            if (fight.Retaliations > 0 || local.GetModPlayer<GuardianPlayer>().IsActiveGuardian())
+            {
+                report.Add(("RETALIATIONS", fight.Retaliations.ToString(), Progression.GuardianBastion.BastionColor));
+                report.Add(("ABSORBED > RETURNED", $"{Compact(fight.Absorbed)} > {Compact(fight.Returned)}", Progression.GuardianBastion.BastionColor));
+            }
+
+            if (fight.GatesOpened > 0 || local.GetModPlayer<FighterPlayer>().IsActiveFighter())
+            {
+                report.Add(("GATES OPENED", fight.GatesOpened.ToString(), Color.OrangeRed));
+                report.Add(("PEAK COMBO", fight.PeakCombo.ToString(), Color.OrangeRed));
+            }
+        }
+
         private bool Draw()
         {
             if (!Visible(out float alpha))
@@ -151,10 +205,15 @@ namespace Eternia.Content.UI
                 return true;
             }
 
+            CollectReport(local);
+
             SpriteBatch spriteBatch = Main.spriteBatch;
             Texture2D pixel = TextureAssets.MagicPixel.Value;
 
-            int height = HeaderHeight + 8 + rows.Count * RowHeight + 8;
+            int reportHeight =
+                report.Count == 0 ? 0 : ReportHeaderHeight + report.Count * ReportRowHeight + 6;
+
+            int height = HeaderHeight + 8 + rows.Count * RowHeight + 8 + reportHeight;
 
             Rectangle panel =
                 new Rectangle(
@@ -257,7 +316,64 @@ namespace Eternia.Content.UI
                 rank++;
             }
 
+            if (report.Count > 0)
+            {
+                DrawReport(spriteBatch, pixel, local, panel, y + 4, alpha);
+            }
+
             return true;
+        }
+
+        // YOUR FIGHT: a rule, the title with the boss's rarity at the right in its colour, then
+        // one line per stat -- the label muted at the left, the value at the right.
+        private static void DrawReport(SpriteBatch spriteBatch, Texture2D pixel, Player local, Rectangle panel, int y, float alpha)
+        {
+            var fight = local.GetModPlayer<FightReportPlayer>();
+
+            spriteBatch.Draw(
+                pixel,
+                new Rectangle(panel.X + 8, y, panel.Width - 16, 1),
+                EterniaUI.Border * (0.9f * alpha));
+
+            EterniaUI.DrawText(
+                spriteBatch,
+                "YOUR FIGHT",
+                new Vector2(panel.X + 10, y + 4),
+                EterniaUI.Brand * alpha,
+                0.56f);
+
+            string rarity = EterniaGlobalNPC.GetRarityText(fight.BossRarity).ToUpperInvariant();
+            Vector2 raritySize = FontAssets.MouseText.Value.MeasureString(rarity) * 0.52f;
+
+            EterniaUI.DrawText(
+                spriteBatch,
+                rarity,
+                new Vector2(panel.Right - 10 - raritySize.X, y + 5),
+                EterniaGlobalNPC.GetRarityColor(fight.BossRarity) * alpha,
+                0.52f);
+
+            int lineY = y + ReportHeaderHeight;
+
+            foreach ((string label, string value, Color color) in report)
+            {
+                Vector2 valueSize = FontAssets.MouseText.Value.MeasureString(value) * 0.52f;
+
+                EterniaUI.DrawText(
+                    spriteBatch,
+                    label,
+                    new Vector2(panel.X + 12, lineY),
+                    EterniaUI.MutedText * alpha,
+                    0.5f);
+
+                EterniaUI.DrawText(
+                    spriteBatch,
+                    value,
+                    new Vector2(panel.Right - 12 - valueSize.X, lineY),
+                    color * alpha,
+                    0.52f);
+
+                lineY += ReportRowHeight;
+            }
         }
     }
 }

@@ -346,6 +346,9 @@ namespace Eternia.Content.Players
                 }
 
                 GuardianBastionUI.FireRetaliation(damage, struck, Player.Center);
+
+                // YOUR FIGHT (the card under the damage meter): what was absorbed, what came back.
+                Player.GetModPlayer<FightReportPlayer>().RecordRetaliation(absorbed, dealt);
             }
 
             Announce($"RETALIATION - {damage}!", GuardianBastion.BastionColor);
@@ -384,7 +387,10 @@ namespace Eternia.Content.Players
             SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { Volume = 0.6f, Pitch = 0.1f }, Player.position);
             Shockwave(aftershockRadius, 24);
 
-            Burst(aftershockDamage, aftershockRadius, aftershockKnockback, MechanicTier.Current() >= MechanicTier.Deepened, out int struck, out _);
+            Burst(aftershockDamage, aftershockRadius, aftershockKnockback, MechanicTier.Current() >= MechanicTier.Deepened, out int struck, out int dealt);
+
+            // The aftershock is the Retaliation's echo: its damage counts as returned too.
+            Player.GetModPlayer<FightReportPlayer>().RecordReturned(dealt);
 
             Announce($"AFTERSHOCK - {aftershockDamage}!", GuardianBastion.BastionColor);
             GuardianBastionUI.FireRetaliation(aftershockDamage, struck, Player.Center);

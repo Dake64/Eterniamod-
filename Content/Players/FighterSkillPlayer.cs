@@ -197,6 +197,9 @@ namespace Eternia.Content.Players
         {
             var fighter = Player.GetModPlayer<FighterPlayer>();
 
+            // YOUR FIGHT (the card under the damage meter): one more gate opened this fight.
+            Player.GetModPlayer<FightReportPlayer>().RecordGate();
+
             // A fresh chain of gates starts its power from zero; the next gates add to it.
             bool fresh = !GateOpen;
 

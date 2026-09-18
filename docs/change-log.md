@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - YOUR FIGHT: la tarjeta de tu combate bajo el medidor de dano
+
+- Dueno, para la 0.4, punto 3 de "haz todo en ese orden": al morir el jefe, una tarjeta con
+  tiempo, dano, golpes recibidos y lo devuelto. El medidor de dano ya dice cuanto hizo cada
+  quien; lo que faltaba era lo que te paso A TI. Content/Players/FightReportPlayer.cs (nuevo)
+  cuenta en el cliente local, con la misma regla de combate que el medidor
+  (BossDamageMeter.IsFightNpc: un jefe o una pieza de uno): empieza el tick en que hay un NPC
+  de combate vivo y se congela el tick en que no queda ninguno. Cuenta golpes recibidos y su
+  dano (OnHurt), muertes (Kill), el Combo maximo del Peleador (cada tick), y lo que reportan
+  las subclases: GuardianSkillPlayer.Retaliate -> RecordRetaliation(absorbido, infligido) y su
+  aftershock -> RecordReturned(infligido); FighterSkillPlayer.OpenGate -> RecordGate(). El
+  nombre y la rareza del jefe se toman del primer NPC vivo y se sobreescriben con el jefe real
+  si aparece despues (el segmento de un gusano no es "el jefe").
+- BossDamageMeterUI: solo con SnapshotFinal (el jefe murio) y el reporte congelado, el panel
+  crece una tarjeta YOUR FIGHT bajo las filas: una regla, el titulo, la rareza del jefe en su
+  color a la derecha, y una linea por dato (etiqueta apagada a la izquierda, valor a la
+  derecha): HITS TAKEN (NONE en dorado si no te tocaron), DAMAGE TAKEN, DEATHS (solo si > 0),
+  RETALIATIONS y ABSORBED > RETURNED (Escudero activo, o quien haya represaliado), GATES OPENED
+  y PEAK COMBO (Peleador activo, o quien haya abierto una). Se desvanece con el medidor (600
+  ticks). Sin sincronizacion: es tu propio combate, en tu cliente.
+- Tests: BossDamageMeter seccion 5 (regla del combate, solo local, congelado, OnHurt/Kill,
+  Combo maximo, los tres hooks de las subclases, tarjeta solo final, titulo, rareza, las siete
+  lineas, las condiciones de subclase, el alto del panel). Rotos el hook de Retaliate, la regla
+  local y el alto: atrapados. CHANGELOG 0.4 en las dos descripciones.
+- Pendientes: la lente de balance del Escudero ahora se lee al final de cada jefe (cuanto
+  absorbio, cuanto devolvio, cuanto le costo) -- el dueno puede juzgar con numeros.
+
 ## 2026-09-18 - Codice: columna TIME, la lente de balance
 
 - Dueno, para la 0.4: "solo necesito verificar bien el balanceado del escudero". En la tabla BY
