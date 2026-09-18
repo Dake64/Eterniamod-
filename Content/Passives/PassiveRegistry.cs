@@ -706,10 +706,125 @@ new List<PassiveNode>()
         520,
         890
     ),
+    // --- The deep Defense chain (2026-09-18): the Escudero's Guard, Bastion, Retaliation and
+    // reflect, one hook each (GuardianPlayer / GuardianSkillPlayer). Nothing here repeats what
+    // the armour sets or the shield accessories give (aura damage / radius / pulse pace, the
+    // stance's length by percent): a node changes HOW the wall works.
+    new PassiveNode(
+        "Shield Wall",
+        "Escudero: Guard builds 25% faster",
+        4,
+        "Defense",
+        3,
+        "Last Bastion",
+        520,
+        1000
+    ),
+    new PassiveNode(
+        "Held Ground",
+        "Escudero: the Bastion holds 1 s longer",
+        4,
+        "Defense",
+        3,
+        "Shield Wall",
+        520,
+        1110
+    ),
+    new PassiveNode(
+        "Riposte",
+        "Escudero: the reflect reaches half again as far",
+        5,
+        "Defense",
+        3,
+        "Held Ground",
+        520,
+        1220
+    ),
+    new PassiveNode(
+        "Steadfast",
+        "Escudero: Guard never bleeds while the shield is down",
+        5,
+        "Defense",
+        3,
+        "Riposte",
+        520,
+        1330
+    ),
+    new PassiveNode(
+        "Counterweight",
+        "Escudero: the Retaliation reaches 25% further and throws twice as hard",
+        5,
+        "Defense",
+        3,
+        "Steadfast",
+        520,
+        1440
+    ),
+    new PassiveNode(
+        "Iron Resolve",
+        "Escudero: planted, you take a further 10% less",
+        6,
+        "Defense",
+        4,
+        "Counterweight",
+        520,
+        1550
+    ),
+    new PassiveNode(
+        "Unyielding",
+        "Escudero: the Retaliation hits 20% harder",
+        6,
+        "Defense",
+        3,
+        "Iron Resolve",
+        520,
+        1660
+    ),
+    new PassiveNode(
+        "Aftershock",
+        "Escudero: a second burst, half as strong, a second after the Retaliation",
+        6,
+        "Defense",
+        3,
+        "Unyielding",
+        520,
+        1770
+    ),
+    new PassiveNode(
+        "Phalanx",
+        "Escudero: with the shield up you take a further 10% less",
+        6,
+        "Defense",
+        4,
+        "Aftershock",
+        520,
+        1880
+    ),
+    new PassiveNode(
+        "Tremor",
+        "Escudero: planting the shield is a blow -- everything in the reflect's reach takes three times your defense and is thrown back",
+        7,
+        "Defense",
+        4,
+        "Phalanx",
+        520,
+        1990
+    ),
+    new PassiveNode(
+        "Anvil",
+        "Escudero: every blow counted while planted weighs half again",
+        7,
+        "Defense",
+        4,
+        "Tremor",
+        520,
+        2100
+    ),
 
     // =================================================
     // YOYO
     // =================================================
+
 
     new PassiveNode(
         "Precision Flow",
@@ -2232,7 +2347,10 @@ new List<PassiveNode>()
                 // the finisher itself -- you hit harder all the time, and execute far less often.
                 "Bleed" => "KEYSTONE: +20% melee damage, but Crimson Execution costs 25 more.",
                 "Combo" => "KEYSTONE - FRENZY: while at max Combo, +15% melee damage, +10% attack speed and +8% damage reduction.",
-                "Defense" => "KEYSTONE: +15% damage reduction, but -25% move speed.",
+                // It used to be +15% damage reduction for -25% move speed -- a price paid by a
+                // class that has to hug its enemy to hit it at all. Conditional now, like FRENZY:
+                // the shield up is the condition, and the Bastion pays it back.
+                "Defense" => "KEYSTONE - IMMOVABLE OBJECT: with the shield up, +15% damage reduction and nothing knocks you back; the Retaliation returns everything absorbed TRIPLED.",
                 "Precision" => "KEYSTONE: +30% melee crit, but -15% melee damage.",
                 "Rage" => "KEYSTONE: +25% melee damage, but -40 max life.",
                 "Control" => "KEYSTONE: +120% knockback and +12% melee, but -12% attack speed.",

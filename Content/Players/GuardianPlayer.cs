@@ -96,8 +96,12 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // Shield Wall (deep Defense node): Guard builds a quarter faster, on top of whatever
+            // the equipment adds through the hook.
+            float gain = AccGuardGainMult * (HasDefensePassive("Shield Wall") ? 1.25f : 1f);
+
             int before = Guard;
-            Guard = System.Math.Min(GuardianBastion.GuardMax, Guard + (int)System.Math.Ceiling(amount * AccGuardGainMult));
+            Guard = System.Math.Min(GuardianBastion.GuardMax, Guard + (int)System.Math.Ceiling(amount * gain));
 
             // Full: a chime once, so the bar filling is heard as well as seen.
             if (before < GuardianBastion.GuardMax && GuardFull)
@@ -123,11 +127,52 @@ namespace Eternia.Content.Players
 
             guardDownTicks++;
 
+            // Steadfast (deep Defense node): Guard never bleeds while the shield is down.
+            if (HasDefensePassive("Steadfast"))
+            {
+                return;
+            }
+
             if (Guard > 0
                 && guardDownTicks > GuardianBastion.GuardGraceTicks
                 && guardDownTicks % GuardianBastion.GuardDecayEvery == 0)
             {
                 Guard--;
+            }
+        }
+
+        // =================================================
+        // THE SHIELD UP: what the tree gives while it is raised
+        // =================================================
+
+        // Set here, before the frame's movement and item use, like every stat.
+        public override void PostUpdateEquips()
+        {
+            if (!IsActiveWarrior() || !AuraUp)
+            {
+                return;
+            }
+
+            // Immovable Object (the Defense keystone): with the shield up, a further 15% less
+            // taken and nothing knocks you back. It used to be flat +15% for -25% move speed
+            // -- a price paid by a class that has to hug its enemy to hit it at all. Any
+            // Warrior with the keystone and a shield gets this half; the tripled Retaliation
+            // is the promoted Guardian's (GuardianSkillPlayer).
+            if (HasDefensePassive(Passives.PassiveRegistry.KeystoneName("Defense")))
+            {
+                Player.endurance += 0.15f;
+                Player.noKnockback = true;
+            }
+
+            if (!IsActiveGuardian())
+            {
+                return;
+            }
+
+            // Phalanx (deep Defense node): with the shield up you take a further 10% less.
+            if (HasDefensePassive("Phalanx"))
+            {
+                Player.endurance += 0.10f;
             }
         }
 
@@ -179,6 +224,12 @@ namespace Eternia.Content.Players
 
             float reflectRange =
                 ReflectRadius * (tier >= MechanicTier.Perfected ? 1.6f : 1f);
+
+            // Riposte (deep Defense node): the reflect reaches half again as far.
+            if (HasDefensePassive("Riposte"))
+            {
+                reflectRange *= 1.5f;
+            }
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {

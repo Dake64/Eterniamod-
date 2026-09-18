@@ -103,10 +103,30 @@ namespace Eternia.Content.Players
             Absorbed = 0;
 
             BastionDuration = (int)(GuardianBastion.BastionTicks * guardian.AccBastionDurationMult);
+
+            // Held Ground (deep Defense node): the stance holds a second longer.
+            if (guardian.HasDefensePassive("Held Ground"))
+            {
+                BastionDuration += 60;
+            }
+
             BastionTicksLeft = BastionDuration;
 
             // Planted feet: whatever you were doing sideways stops here.
             Player.velocity.X = 0f;
+
+            // Tremor (deep Defense node): the planting itself is a blow -- everything in the
+            // reflect's reach takes three times your defense and is thrown back.
+            if (guardian.HasDefensePassive("Tremor") && Player.whoAmI == Main.myPlayer)
+            {
+                Burst(
+                    System.Math.Max(1, (int)(Player.statDefense * GuardianBastion.TremorDefenseToDamage * guardian.AuraDamageMultiplier())),
+                    GuardianPlayer.ReflectRadius,
+                    GuardianBastion.TremorKnockback,
+                    false,
+                    out _,
+                    out _);
+            }
 
             SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact with { Volume = 0.9f, Pitch = -0.3f }, Player.position);
             SoundEngine.PlaySound(SoundID.DD2_DefenseTowerSpawn with { Volume = 0.7f, Pitch = -0.2f }, Player.position);
@@ -152,6 +172,12 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // Anvil (deep Defense node): every blow counted weighs half again.
+            if (Player.GetModPlayer<GuardianPlayer>().HasDefensePassive("Anvil"))
+            {
+                sourceDamage = (int)(sourceDamage * 1.5f);
+            }
+
             Absorbed += sourceDamage;
         }
 
@@ -167,6 +193,12 @@ namespace Eternia.Content.Players
 
             Player.noKnockback = true;
             Player.endurance += GuardianBastion.BastionEndurance;
+
+            // Iron Resolve (deep Defense node): planted, a further tenth less taken.
+            if (Player.GetModPlayer<GuardianPlayer>().HasDefensePassive("Iron Resolve"))
+            {
+                Player.endurance += 0.10f;
+            }
 
             // No run: the feet are in the ground.
             Player.maxRunSpeed = 0f;
@@ -195,6 +227,8 @@ namespace Eternia.Content.Players
 
         public override void PostUpdate()
         {
+            UpdateAftershock();
+
             if (!Planted)
             {
                 return;
@@ -237,8 +271,9 @@ namespace Eternia.Content.Players
         }
 
         // THE RETALIATION: the count returned. Everything within the reflect's reach and a half
-        // takes twice what was absorbed plus three per point of defense, times every aura
-        // multiplier; Deepened it stuns, Perfected a tenth of it heals you. Then the rest.
+        // takes twice what was absorbed (three times with the keystone) plus three per point of
+        // defense, times every aura multiplier; Deepened it stuns, Perfected a tenth of it heals
+        // you. Then the rest.
         private void Retaliate(string reason)
         {
             var guardian = Player.GetModPlayer<GuardianPlayer>();
@@ -250,32 +285,33 @@ namespace Eternia.Content.Players
 
             Player.GetModPlayer<SkillPlayer>().SetCooldown(GuardianBastion.Cooldown);
 
+            // Immovable Object (the Defense keystone): the count returns tripled.
+            float returnMult =
+                guardian.HasDefensePassive(Passives.PassiveRegistry.KeystoneName("Defense"))
+                    ? GuardianBastion.KeystoneReturnMult
+                    : GuardianBastion.ReturnMult;
+
+            // Unyielding (deep Defense node): the burst hits a fifth harder, on top of the hook.
+            float damageMult =
+                guardian.AccRetaliationMult * (guardian.HasDefensePassive("Unyielding") ? 1.2f : 1f);
+
             int damage =
-                (int)(GuardianBastion.RetaliationDamage(absorbed, Player.statDefense, guardian.AuraDamageMultiplier())
-                      * guardian.AccRetaliationMult);
+                (int)(GuardianBastion.RetaliationDamage(absorbed, Player.statDefense, guardian.AuraDamageMultiplier(), returnMult)
+                      * damageMult);
+
+            // Counterweight (deep Defense node): a quarter further, twice the throw.
+            bool counterweight = guardian.HasDefensePassive("Counterweight");
 
             float radius =
-                GuardianPlayer.ReflectRadius * GuardianBastion.RetaliationRadiusMult * guardian.AccRetaliationRadiusMult;
+                GuardianPlayer.ReflectRadius * GuardianBastion.RetaliationRadiusMult * guardian.AccRetaliationRadiusMult
+                * (counterweight ? 1.25f : 1f);
+
+            float knockback = GuardianBastion.RetaliationKnockback * (counterweight ? 2f : 1f);
 
             SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { Volume = 0.9f, Pitch = -0.2f }, Player.position);
             SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.5f, Pitch = -0.4f }, Player.position);
 
-            Color color = GuardianBastion.BastionColor;
-
-            // The shockwave: a ring thrown out to the burst's edge, and sparks off the body.
-            for (int i = 0; i < 48; i++)
-            {
-                Vector2 direction = (MathHelper.TwoPi * i / 48f).ToRotationVector2();
-
-                Dust d = Dust.NewDustPerfect(Player.Center + direction * 16f, DustID.GoldFlame, direction * (radius / 18f), 0, color, 1.8f);
-                d.noGravity = true;
-            }
-
-            for (int i = 0; i < 24; i++)
-            {
-                Dust d = Dust.NewDustPerfect(Player.Center, DustID.Iron, Main.rand.NextVector2Circular(7f, 7f), 0, color, 1.5f);
-                d.noGravity = true;
-            }
+            Shockwave(radius, 48);
 
             int struck = 0;
             int dealt = 0;
@@ -283,54 +319,7 @@ namespace Eternia.Content.Players
             // Only the owner strikes (the strikes are synced; two clients would strike twice).
             if (Player.whoAmI == Main.myPlayer)
             {
-                for (int i = 0; i < Main.maxNPCs; i++)
-                {
-                    NPC npc = Main.npc[i];
-
-                    if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.immortal || npc.life <= 0)
-                    {
-                        continue;
-                    }
-
-                    if (Vector2.Distance(Player.Center, npc.Center) > radius + npc.width * 0.5f)
-                    {
-                        continue;
-                    }
-
-                    int hitDir = System.Math.Sign(npc.Center.X - Player.Center.X);
-
-                    if (hitDir == 0)
-                    {
-                        hitDir = Player.direction;
-                    }
-
-                    int before = npc.life;
-
-                    npc.SimpleStrikeNPC(
-                        damage,
-                        hitDir,
-                        false,
-                        GuardianBastion.RetaliationKnockback,
-                        DamageClass.Generic,
-                        true,
-                        0f,
-                        false);
-
-                    struck++;
-                    dealt += System.Math.Max(0, before - System.Math.Max(0, npc.life));
-
-                    // DEEPENED (Plantera): what the burst hits is stunned -- a boss for a third.
-                    if (tier >= MechanicTier.Deepened)
-                    {
-                        npc.GetGlobalNPC<Eternia.Content.NPCs.StunnedNPC>().stunTimer =
-                            npc.boss ? GuardianBastion.BossStunTicks : GuardianBastion.StunTicks;
-                    }
-
-                    for (int d = 0; d < 12; d++)
-                    {
-                        Dust.NewDust(npc.position, npc.width, npc.height, DustID.GoldFlame);
-                    }
-                }
+                Burst(damage, radius, knockback, tier >= MechanicTier.Deepened, out struck, out dealt);
 
                 // PERFECTED (Moon Lord): a tenth of what it returned heals you, a quarter of
                 // your life at most.
@@ -349,14 +338,135 @@ namespace Eternia.Content.Players
                     }
                 }
 
+                // Aftershock (deep Defense node): a second burst, half as strong, a second later.
+                if (guardian.HasDefensePassive("Aftershock"))
+                {
+                    aftershockTicks = GuardianBastion.AftershockDelay;
+                    aftershockDamage = System.Math.Max(1, (int)(damage * GuardianBastion.AftershockFraction));
+                    aftershockRadius = radius;
+                    aftershockKnockback = knockback;
+                }
+
                 GuardianBastionUI.FireRetaliation(damage, struck, Player.Center);
             }
 
-            Announce($"RETALIATION - {damage}!", color);
+            Announce($"RETALIATION - {damage}!", GuardianBastion.BastionColor);
 
             if (reason != "BASTION FALLS")
             {
                 Announce(reason, EterniaUI.MutedText);
+            }
+        }
+
+        // --- The aftershock: scheduled by Retaliate, fired a second later --------------------
+        private int aftershockTicks;
+        private int aftershockDamage;
+        private float aftershockRadius;
+        private float aftershockKnockback;
+
+        private void UpdateAftershock()
+        {
+            if (aftershockTicks <= 0)
+            {
+                return;
+            }
+
+            aftershockTicks--;
+
+            if (aftershockTicks > 0)
+            {
+                return;
+            }
+
+            if (Player.whoAmI != Main.myPlayer || !Player.GetModPlayer<GuardianPlayer>().IsActiveGuardian())
+            {
+                return;
+            }
+
+            SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { Volume = 0.6f, Pitch = 0.1f }, Player.position);
+            Shockwave(aftershockRadius, 24);
+
+            Burst(aftershockDamage, aftershockRadius, aftershockKnockback, MechanicTier.Current() >= MechanicTier.Deepened, out int struck, out _);
+
+            Announce($"AFTERSHOCK - {aftershockDamage}!", GuardianBastion.BastionColor);
+            GuardianBastionUI.FireRetaliation(aftershockDamage, struck, Player.Center);
+        }
+
+        // The shockwave: a ring thrown out to the burst's edge, and sparks off the body.
+        private void Shockwave(float radius, int count)
+        {
+            Color color = GuardianBastion.BastionColor;
+
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 direction = (MathHelper.TwoPi * i / count).ToRotationVector2();
+
+                Dust d = Dust.NewDustPerfect(Player.Center + direction * 16f, DustID.GoldFlame, direction * (radius / 18f), 0, color, 1.8f);
+                d.noGravity = true;
+            }
+
+            for (int i = 0; i < count / 2; i++)
+            {
+                Dust d = Dust.NewDustPerfect(Player.Center, DustID.Iron, Main.rand.NextVector2Circular(7f, 7f), 0, color, 1.5f);
+                d.noGravity = true;
+            }
+        }
+
+        // One burst on everything within `radius`: the Retaliation, its aftershock, the Tremor.
+        // Owner's client only (the caller checks); `stuns` is the Deepened lesson -- a boss for a
+        // third of it.
+        private void Burst(int damage, float radius, float knockback, bool stuns, out int struck, out int dealt)
+        {
+            struck = 0;
+            dealt = 0;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.immortal || npc.life <= 0)
+                {
+                    continue;
+                }
+
+                if (Vector2.Distance(Player.Center, npc.Center) > radius + npc.width * 0.5f)
+                {
+                    continue;
+                }
+
+                int hitDir = System.Math.Sign(npc.Center.X - Player.Center.X);
+
+                if (hitDir == 0)
+                {
+                    hitDir = Player.direction;
+                }
+
+                int before = npc.life;
+
+                npc.SimpleStrikeNPC(
+                    damage,
+                    hitDir,
+                    false,
+                    knockback,
+                    DamageClass.Generic,
+                    true,
+                    0f,
+                    false);
+
+                struck++;
+                dealt += System.Math.Max(0, before - System.Math.Max(0, npc.life));
+
+                // DEEPENED (Plantera): what the burst hits is stunned -- a boss for a third.
+                if (stuns)
+                {
+                    npc.GetGlobalNPC<Eternia.Content.NPCs.StunnedNPC>().stunTimer =
+                        npc.boss ? GuardianBastion.BossStunTicks : GuardianBastion.StunTicks;
+                }
+
+                for (int d = 0; d < 12; d++)
+                {
+                    Dust.NewDust(npc.position, npc.width, npc.height, DustID.GoldFlame);
+                }
             }
         }
 

@@ -72,12 +72,25 @@ namespace Eternia.Content.Progression
         public static readonly Color GuardColor = new Color(150, 200, 255);
         public static readonly Color BastionColor = new Color(255, 214, 120);
 
-        // The burst's damage: what was absorbed, doubled, plus the defense floor, times every
-        // aura multiplier (tree, accessories, armour, the Escudero's own defense scaling).
-        public static int RetaliationDamage(int absorbed, int defense, float auraMult)
+        // The burst's damage: what was absorbed, doubled (tripled with the keystone), plus the
+        // defense floor, times every aura multiplier (tree, accessories, armour, the Escudero's
+        // own defense scaling).
+        public static int RetaliationDamage(int absorbed, int defense, float auraMult, float returnMult = ReturnMult)
         {
-            return Math.Max(1, (int)((absorbed * ReturnMult + defense * DefenseToDamage) * auraMult));
+            return Math.Max(1, (int)((absorbed * returnMult + defense * DefenseToDamage) * auraMult));
         }
+
+        // Immovable Object (the Defense keystone): the count returns tripled.
+        public const float KeystoneReturnMult = 3f;
+
+        // Aftershock (deep Defense node): a second burst, half as strong, a second later.
+        public const int AftershockDelay = 60;
+        public const float AftershockFraction = 0.5f;
+
+        // Tremor (deep Defense node): planting the shield strikes everything in the reflect's
+        // reach for three times your defense.
+        public const int TremorDefenseToDamage = 3;
+        public const float TremorKnockback = 6f;
 
         // Guard for a pulse that landed on `foes` enemies.
         public static int GuardForPulse(int foes)

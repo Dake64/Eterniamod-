@@ -26,8 +26,11 @@ foreach ($passive in $passiveNames) {
     # A passive counts as "wired" if it is read directly via HasActivePassive OR via a
     # named wrapper that resolves to it (e.g. ElementalistPlayer.HasElementNode for the
     # Elemental Mastery nodes, whose effect is the switching/surge mechanic).
+    # GuardianPlayer.HasDefensePassive is the Defense branch's wrapper (2026-09-18: the eleven
+    # deep Defense nodes are read only there and in GuardianSkillPlayer).
     if ($runtimeSource -notmatch "HasActivePassive\([^)]*`"$escaped`"" -and
-        $runtimeSource -notmatch "HasElementNode\(`"$escaped`"") {
+        $runtimeSource -notmatch "HasElementNode\(`"$escaped`"" -and
+        $runtimeSource -notmatch "HasDefensePassive\(`"$escaped`"") {
         throw "Passive '$passive' is registered but has no runtime effect (HasActivePassive / HasElementNode)."
     }
 }

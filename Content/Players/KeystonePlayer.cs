@@ -70,8 +70,11 @@ namespace Eternia.Content.Players
                     // Peleador holds max Combo), not a flat always-on keystone.
                     break;
                 case "Defense":
-                    Player.endurance += 0.15f;
-                    Player.moveSpeed -= 0.25f;
+                    // IMMOVABLE OBJECT: handled by GuardianPlayer (a conditional buff while the
+                    // shield is up: +15% damage reduction and no knockback) and by
+                    // GuardianSkillPlayer (the Retaliation returns tripled), not a flat
+                    // always-on keystone. It used to cost 25% move speed -- a price paid by a
+                    // class that has to hug its enemy to hit it at all.
                     break;
                 case "Precision":
                     Player.GetCritChance(DamageClass.Melee) += 30f;

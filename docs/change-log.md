@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - La rama de Defensa escrita hasta la keystone: once nodos del Escudero
+
+- Segundo tramo del pase del Guardian. La rama tenia 8 nodos reales y 12 de relleno generado;
+  ahora son 19 escritos + keystone (BranchTarget 20), como Combo y Sangrado. Cada nodo nuevo
+  cambia COMO funciona el muro y no repite lo que dan armadura y accesorios (dano/radio/ritmo
+  del aura, duracion por porcentaje):
+  Shield Wall (4) Guardia +25 % mas rapida - Held Ground (4) Bastion +1 s - Riposte (5) el
+  reflejo llega 1.5x - Steadfast (5) la Guardia no se desangra con el escudo abajo -
+  Counterweight (5) Represalia +25 % de alcance y doble empuje - Iron Resolve (6) clavado, -10 %
+  de dano recibido - Unyielding (6) Represalia +20 % - Aftershock (6) segunda explosion a la
+  mitad un segundo despues - Phalanx (6) con el escudo en alto, -10 % de dano recibido - Tremor
+  (7) clavar el escudo golpea a todo en el radio del reflejo por 3x la defensa - Anvil (7) cada
+  golpe contado clavado pesa 1.5x.
+- Keystone Immovable Object rehecha: era +15 % de reduccion por -25 % de velocidad (un precio
+  que pagaba una clase que tiene que pegarse al enemigo). Ahora es condicional como FRENZY: con
+  el escudo en alto, +15 % de reduccion y sin knockback (cualquier Guerrero con escudo), y la
+  Represalia devuelve TRIPLICADO (el promovido). KeystonePlayer ya no la aplica plana.
+- Archivos: PassiveRegistry.cs (nodos y texto de la keystone), GuardianPlayer.cs (Shield Wall,
+  Steadfast, Riposte, Phalanx, keystone en PostUpdateEquips), GuardianSkillPlayer.cs (Held
+  Ground, Tremor, Anvil, Iron Resolve, Counterweight, Unyielding, Aftershock, keystone; el golpe
+  refactorizado en Burst(), que comparten Represalia, Aftershock y Tremor; Shockwave()),
+  GuardianBastion.cs (KeystoneReturnMult 3, AftershockDelay 60 / Fraction 0.5,
+  TremorDefenseToDamage 3 / Knockback 6; RetaliationDamage acepta el multiplicador de retorno),
+  KeystonePlayer.cs.
+- Tests: GuardianBastion ampliado (los once ganchos, la keystone en sus tres sitios, el texto,
+  19 nodos en la rama; roto por Anvil y por la keystone plana: los dos atrapados);
+  PassiveRuntimeCoverage acepta HasDefensePassive como envoltorio con nombre;
+  PassiveTreeDepth: WarriorPassives 70 -> 81. 157/157. CHANGELOG 0.3 en las dos descripciones
+  (Workshop 7 647 caracteres: el siguiente tramo tendra que compactar).
+
 ## 2026-09-18 - El Guardian tiene Q: Guardia, Bastion y Represalia
 
 - Dueno, tras la revision del Escudero ("checa la siguiente subclase del escudo"): "si hazlo".
