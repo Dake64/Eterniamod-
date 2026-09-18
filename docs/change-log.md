@@ -17,6 +17,16 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - El radio del aura, otro x1.2 ("como para empezar con el rey slime")
+
+- Dueno, tras el x1.5: "haz el radio un poco mas grande, siento que le falta poquito mas como
+  para empezar con el rey slime". Los trece escudos x1.2 mas (Wooden 108 -> 130 px = 8.1
+  bloques; Glacial 162 = 10; Holy 187 = 11.7; Eternal Aegis 194 = 12.1; default de la interfaz
+  80). En total x1.8 sobre el diseno original; el Bastion (x2) con arbol y accesorios llega a
+  los 30-40 bloques en el final, del orden de la Aniquilacion del Espadachin (50).
+- Guia (intro y tabla), CHANGELOG 0.3 en las dos descripciones. Perilla siguiente si aun falta:
+  un nodo de radio en el arbol, no otro global.
+
 ## 2026-09-18 - Menos defensa plana en la rama de Defensa; el aura llega 1.5x mas lejos
 
 - Dueno, jugando un Guerrero de nivel 11 con Shield Training, Iron Wall, Fortress Body, Bulwark y

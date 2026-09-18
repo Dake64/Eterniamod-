@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class EternalAegis : ShieldWeapon
     {
         public override int AuraPulseInterval => 14;
-        public override float AuraRadius => 162f;
+        public override float AuraRadius => 194f;
         public override Color AuraColor => new Color(235, 180, 120);
 
         public override string SignatureName => "AEGIS";

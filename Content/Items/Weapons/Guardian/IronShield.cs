@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class IronShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 20;
-        public override float AuraRadius => 117f;
+        public override float AuraRadius => 140f;
         public override Color AuraColor => new Color(170, 175, 185);
 
         public override string SignatureName => "TEMPER";

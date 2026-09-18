@@ -21,11 +21,12 @@ namespace Eternia.Content.Items
 
         // Aura radius in pixels (16px = 1 tile). It was ~4.5-6.75 tiles by design, so the
         // wielder had to hug the enemy; the owner, on a level-11 Warrior against bosses
-        // (2026-09-18): "el rango del aura es muy poco para enfrentarse a un boss" -- every
-        // shield's radius is half again what it was (6.75 tiles for the Wooden Shield, 10 for
-        // the Eternal Aegis, before the tree, the accessories and the Bastion). Standing close
-        // still pays: the guard bonus and the Guard from blows taken are for the hug.
-        float AuraRadius => 66f;
+        // (2026-09-18): "el rango del aura es muy poco para enfrentarse a un boss", and then
+        // "un poquito mas, como para empezar con el rey slime" -- every shield's radius is
+        // x1.5 and then x1.2 what it was (8 tiles for the Wooden Shield, 12 for the Eternal
+        // Aegis, before the tree, the accessories and the Bastion). Standing close still pays:
+        // the guard bonus and the Guard from blows taken are for the hug.
+        float AuraRadius => 80f;
 
         // Tint of the aura ring visual.
         Color AuraColor => new Color(180, 180, 190);

@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class EmberShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
-        public override float AuraRadius => 141f;
+        public override float AuraRadius => 169f;
         public override Color AuraColor => new Color(255, 140, 60);
 
         public override string SignatureName => "ERUPTION";

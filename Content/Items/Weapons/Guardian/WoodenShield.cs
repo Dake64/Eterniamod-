@@ -15,7 +15,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class WoodenShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 20;      // ~0.33s between pulses
-        public override float AuraRadius => 108f;
+        public override float AuraRadius => 130f;
         public override Color AuraColor => new Color(150, 110, 70);
 
         public override string SignatureName => "SPLINTERS";

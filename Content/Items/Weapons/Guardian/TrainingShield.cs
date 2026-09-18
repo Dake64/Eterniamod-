@@ -20,7 +20,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     {
         // --- Aura identity (hardmode-entry tier) ---
         public override int AuraPulseInterval => 15;
-        public override float AuraRadius => 135f;
+        public override float AuraRadius => 162f;
         public override Color AuraColor => new Color(210, 200, 150);
 
         public override string SignatureName => "DISCIPLINE";

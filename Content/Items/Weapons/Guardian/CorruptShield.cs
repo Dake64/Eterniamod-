@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class CorruptShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 18;
-        public override float AuraRadius => 126f;
+        public override float AuraRadius => 151f;
         public override Color AuraColor => new Color(150, 90, 200);
 
         public override string SignatureName => "ROT";

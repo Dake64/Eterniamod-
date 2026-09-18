@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class LuminiteBarrier : ShieldWeapon
     {
         public override int AuraPulseInterval => 14;
-        public override float AuraRadius => 150f;
+        public override float AuraRadius => 180f;
         public override Color AuraColor => new Color(180, 235, 230);
 
         public override string SignatureName => "LUNAR TIDE";

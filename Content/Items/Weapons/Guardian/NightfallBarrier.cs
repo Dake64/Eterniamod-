@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
     public class NightfallBarrier : ShieldWeapon
     {
         public override int AuraPulseInterval => 15;
-        public override float AuraRadius => 138f;
+        public override float AuraRadius => 166f;
         public override Color AuraColor => new Color(120, 90, 200);
 
         public override string SignatureName => "ECLIPSE";
