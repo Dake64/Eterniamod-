@@ -91,7 +91,7 @@ CHANGELOG
   a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot, Eruption, Sanctuary,
   Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis), named on the tooltip.
   Shields deal their own "shield damage", and the aura's bonuses are a stat on the weapon:
-  any Warrior's shield gains +1 base damage per 3 defense (the Guardian a quarter more), the
+  any Warrior's shield gains +1 base damage per 6 defense (the Guardian a quarter more), the
   number in your inventory climbs with your armour, tree and accessories, and the aura hits
   with exactly that. Every aura reaches much further (8 tiles for the Wooden Shield), and
   EVERY node of the Defense branch widens it (+230% with the whole branch; the endgame build

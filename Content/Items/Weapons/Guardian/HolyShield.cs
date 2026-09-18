@@ -20,7 +20,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
 
         public override void SetDefaults()
         {
-            Item.damage = 44;
+            Item.damage = 24;
             SetShieldDefaults(size: 38, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.Orange);
         }
 

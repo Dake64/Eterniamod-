@@ -102,17 +102,18 @@ if ($guardian -notmatch "ShieldDamageBonus" -or
 # The damage scaling: any active Warrior's shield scales with its Defense (a Fighter or an
 # unpromoted Warrior testing a shield saw the number never move while it was the Guardian's
 # alone); the promotion adds the flat quarter. The defense enters as BASE damage, a point per
-# three, not as a percentage: at 1% per 4 a Wooden Shield with 25 defense gained one point and a
-# new plate none ("sigue estando igual", owner, with the screenshot).
+# six, not as a percentage: at 1% per 4 a Wooden Shield with 25 defense gained one point and a
+# new plate none ("sigue estando igual", owner, with the screenshot); a point per three with the
+# old bases read 46 on an Iron Shield in Soulstone ("muy alto para ser un arma inicial").
 $auraDmg = [regex]::Match(
     $guardian,
     "public float ShieldDamageBonus\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
 if ($auraDmg -notmatch "IsActiveGuardian\(\)" -or $auraDmg -match "statDefense" -or
-    $guardian -notmatch "public const float DefenseToBaseDamage = 1f / 3f;" -or
+    $guardian -notmatch "public const float DefenseToBaseDamage = 1f / 6f;" -or
     $guardian -notmatch "public float ShieldBaseDamageFromDefense\(\)\s*\{\s*return IsActiveWarrior\(\) \? Player\.statDefense \* DefenseToBaseDamage : 0f;") {
-    throw "The defense's share of the aura is BASE damage, a point per three, for any active Warrior (ShieldBaseDamageFromDefense); ShieldDamageBonus keeps the percentages, with the quarter reserved for the Guardian."
+    throw "The defense's share of the aura is BASE damage, a point per six, for any active Warrior (ShieldBaseDamageFromDefense); ShieldDamageBonus keeps the percentages, with the quarter reserved for the Guardian."
 }
 
 # Both shares are applied as the ShieldDamage stat every frame (so the weapon's number is live):

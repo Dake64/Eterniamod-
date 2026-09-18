@@ -306,14 +306,18 @@ namespace Eternia.Content.Players
         // PostUpdateEquips, so the number on the weapon climbs the moment armour goes on -- the
         // way the Combo's damage became a melee stat for the fists.
         //
-        // The defense enters as BASE damage, +1 per 3 points, not as a percentage: at 1% per 4
-        // defense a Wooden Shield (16) with 25 defense gained ONE point and a new plate none --
-        // "sigue estando igual" (owner, with the screenshot). A point of base damage per three
-        // of defense is visible on every plate at every tier (25 defense: +8 on 16; 93: +31 on
-        // 156), and the percentages (tree, accessories, sets, the Guardian's quarter) multiply
-        // it. (The scaling was the promoted Guardian's alone at first, and a Fighter or an
-        // unpromoted Warrior testing a shield saw the number never move.)
-        public const float DefenseToBaseDamage = 1f / 3f;
+        // The defense enters as BASE damage, +1 per 6 points, not as a percentage: at 1% per 4
+        // defense a Wooden Shield with 25 defense gained ONE point and a new plate none --
+        // "sigue estando igual" (owner, with the screenshot). A point of base damage per six of
+        // defense is visible on every plate at every tier (25 defense: +4 on 9; 93: +15 on 86),
+        // and the percentages (tree, accessories, sets, the Guardian's quarter) multiply it. It
+        // was a point per THREE, and with the shields' old bases an Iron Shield in Soulstone
+        // read 46 -- "muy alto para ser un arma inicial" (owner): the bases came down to ~55%
+        // (they were born at twice a sword's damage, when the aura made you hug) and the
+        // conversion to a point per six. (The scaling was the promoted Guardian's alone at
+        // first, and a Fighter or an unpromoted Warrior testing a shield saw the number never
+        // move.)
+        public const float DefenseToBaseDamage = 1f / 6f;
 
         // The percentage share: accessories, the Defense branch, and the promoted Guardian's
         // quarter.
@@ -338,7 +342,7 @@ namespace Eternia.Content.Players
             return bonus + 0.25f;
         }
 
-        // The base share: a point of aura damage per three of defense, for any active Warrior.
+        // The base share: a point of aura damage per six of defense, for any active Warrior.
         public float ShieldBaseDamageFromDefense()
         {
             return IsActiveWarrior() ? Player.statDefense * DefenseToBaseDamage : 0f;
