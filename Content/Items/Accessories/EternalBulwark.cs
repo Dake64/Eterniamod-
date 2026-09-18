@@ -38,7 +38,8 @@ namespace Eternia.Content.Items.Accessories
         // each contain it.
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
             CrimsonTrailFamily.CanEquipTogether(equippedItem, incomingItem)
-            && ComboFamily.CanEquipTogether(equippedItem, incomingItem);
+            && ComboFamily.CanEquipTogether(equippedItem, incomingItem)
+            && ShieldFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

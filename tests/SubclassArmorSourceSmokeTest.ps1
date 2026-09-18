@@ -98,7 +98,10 @@ function PaintedApart($a, $b) {
 }
 foreach ($ladder in @(
     @{ Sub = "Fighter";   Sets = @("Steelbound", "Ironknuckle", "Ironchain", "Titanfist") },
-    @{ Sub = "Swordsman"; Sets = @("Hemocarnage", "Gorewrought", "Carnifex") })) {
+    @{ Sub = "Swordsman"; Sets = @("Hemocarnage", "Gorewrought", "Carnifex") },
+    # The Guardian's (2026-09-18): Wardplate, Aegis Bulwark, and Rampart -- the third rung, a
+    # bucket helm with a lit cross-visor (greathelm/cross), dark iron, over Steelbound's plate.
+    @{ Sub = "Guardian";  Sets = @("Steelbound", "Wardplate", "AegisBulwark", "Rampart") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -116,13 +119,27 @@ foreach ($ladder in @(
 # And across the whole Warrior wardrobe the HEAD is what you see first: no two Warrior sets
 # share a helm (family + option). Owner, on Titanfist with the demonhorn helm: "la de titanfist
 # se parece a la de hemocarnage" -- same horns, different colour, read as the same set.
-$warriorSets = @("Steelbound", "Ironknuckle", "Wardplate", "Ironchain", "Titanfist", "Hemocarnage", "Gorewrought", "Carnifex", "AegisBulwark")
+$warriorSets = @("Steelbound", "Ironknuckle", "Wardplate", "Ironchain", "Titanfist", "Hemocarnage", "Gorewrought", "Carnifex", "AegisBulwark", "Rampart")
 $helms = @{}
 foreach ($name in $warriorSets) {
     $row = SetRow $name
     if ($helms.ContainsKey($row.Helm)) { throw "Warrior sets $($helms[$row.Helm]) and $name share the helm '$($row.Helm)'; the head is what you see first, so every Warrior set gets its own." }
     $helms[$row.Helm] = $name
 }
+
+# Rampart (2026-09-18): the Guardian's definitive set, the same rung as Titanfist and Carnifex
+# (Beetle Husks + Nullsteel + Souls of Might). Its set bonus pulls the Bastion hooks -- the
+# first equipment to -- and every piece adds defense, which the aura and the Retaliation turn
+# into damage.
+$rampart = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\RampartSet.cs")
+foreach ($piece in @("RampartHelm", "RampartChest", "RampartGreaves")) {
+    if ($rampart -notmatch "class $piece\s*:\s*WarriorArmor") { throw "The Rampart set is missing $piece." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run tools\gen_armor.ps1." }
+}
+if ($rampart -notmatch 'guardian\.AccBastionDurationMult \*= 1\.25f;' -or $rampart -notmatch 'guardian\.AccRetaliationRadiusMult \*= 1\.25f;' -or $rampart -notmatch 'guardian\.AccGuardGainMult \*= 1\.2f;') { throw "Rampart's set bonus: the Bastion holds 25% longer, the Retaliation reaches 25% further, Guard builds 20% faster." }
+if ($rampart -notmatch 'AddIngredient\(ItemID\.BeetleHusk, 6\)' -or $rampart -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Rampart is forged after Golem, from Beetle Husks and Nullsteel, like Titanfist and Carnifex." }
+if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { throw "Rampart wears the bucket helm (greathelm/cross) in the generator's table." }
+if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
 
 Write-Host "Subclass armor source smoke test passed."
 

@@ -21,6 +21,9 @@ namespace Eternia.Content.Items.Accessories
             player.statDefense += 4;
         }
 
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            ShieldFamily.CanEquipTogether(equippedItem, incomingItem);
+
         public override void AddRecipes()
         {
             CreateRecipe()

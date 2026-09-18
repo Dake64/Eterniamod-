@@ -35,7 +35,7 @@ foreach ($pin in @(
     if ($finish -notmatch $pin) { throw "sprite-kit Finish lost part of the light model: $pin" }
 }
 
-# --- vanilla-masks PaintPlate: the armour renderer (28 sets on the player's pose masks)
+# --- vanilla-masks PaintPlate: the armour renderer (29 sets on the player's pose masks)
 $plate = [regex]::Match($masks, 'function PaintPlate\(\$g,\$m,\$body,\$lit,\$shade,\$outline,\$deep=\$null,\$spec=\$null\)\{([\s\S]+?)\n\}').Groups[1].Value
 if ([string]::IsNullOrEmpty($plate)) { throw "vanilla-masks.ps1 must still define PaintPlate(g, m, body, lit, shade, outline, deep, spec)." }
 foreach ($pin in @(

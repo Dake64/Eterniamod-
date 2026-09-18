@@ -84,6 +84,8 @@ $mechanicHooks = @{
     "BulwarkCharm"       = "AccAuraRadius"
     "AegisCore"          = "AccAuraDamage"
     "ResonatingWard"     = "AccAuraPulseMult"
+    "Wardstone"          = "AccGuardGainMult"
+    "AdamantCovenant"    = "AccRetaliationMult"
     # Mage
     "AttunementCharm"    = "AccSwitchCooldownCut"
     "ElementalPrism"     = "AccSwitchCooldownCut"
@@ -119,7 +121,7 @@ $playerHooks = @{
     "CrimsonTrailPlayer"     = @("AccTrailGainMult")
     "WarriorBleedPlayer"     = @("AccBleedingTargetDamage", "AccBleedDurationBonus")
     "SwordsmanSkillPlayer"   = @("AccExecutionDamageMult", "AccExecutionKillRefund")
-    "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult")
+    "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
     "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
 }

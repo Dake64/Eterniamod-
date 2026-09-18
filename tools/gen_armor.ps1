@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 28 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 29 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -51,6 +51,7 @@ $sets = @(
  @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
  @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
  @{n='AegisBulwark'; hc='AegisBulwarkHelm'; cc='AegisBulwarkChest'; lc='AegisBulwarkGreaves'; helm='wingedhelm'; hopt='';        chest='aegis';         legs='tassets';     m='C8A24A';k='8A6A20';b='24406A';s='40300A';h='F8E0A0';a='6ED0F0';o='241A04'},
+ @{n='Rampart';      hc='RampartHelm';      cc='RampartChest';      lc='RampartGreaves';      helm='greathelm';  hopt='cross';   chest='pauldronplate'; legs='spurred';     m='3A3F4A';k='22262E';b='8A9AB0';s='101216';h='6C7484';a='96C8FF';o='08090C'},
 
  @{n='Emberweave';   hc='EmberweaveHood';   cc='EmberweaveRobe';    lc='EmberweaveLeggings';  helm='deephood';   hopt='peak';        chest='robeflow';      legs='robehem';     m='A03412';k='6A1E08';b='3A3038';s='280A04';h='E87A20';a='FFD060';o='180602'},
  @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
@@ -111,6 +112,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'fin'    { Line $g @(@(7,4),@(8,3),@(9,3),@(10,2),@(11,3),@(12,3),@(13,4)) 'A' $dy; Put $g 10 (1+$dy) 'A1' }
         'rivets' { Put $g 7 (7+$dy) 'H'; Put $g 9 (7+$dy) 'H'; Put $g 11 (7+$dy) 'H'; Put $g 13 (7+$dy) 'H' }
         'plume'  { Fill $g 9 (3+$dy) 11 (4+$dy) 'A'; Put $g 9 (2+$dy) 'A1'; Put $g 10 (2+$dy) 'A1'; Line $g @(@(8,2),@(7,2),@(6,3),@(5,4),@(4,5),@(3,6)) 'A' $dy; Put $g 4 (6+$dy) 'A0'; Put $g 3 (7+$dy) 'A0' }   # a horsetail crest sweeping back off the crown (Gorewrought)
+        'cross'  { Fill $g 6 (4+$dy) 14 (4+$dy) 'B'; Put $g 6 (4+$dy) 'B1'; Put $g 14 (4+$dy) 'B0'; Fill $g 4 (8+$dy) 4 (11+$dy) 'B'; Fill $g 16 (8+$dy) 16 (11+$dy) 'B'; Put $g 4 (11+$dy) 'B0'; Put $g 16 (11+$dy) 'B0'; Fill $g 12 (6+$dy) 12 (12+$dy) 'A'; Fill $g 10 (9+$dy) 14 (9+$dy) 'A'; Put $g 12 (9+$dy) 'A1'; Put $g 12 (12+$dy) 'A0'; Fill $g 11 (13+$dy) 15 (13+$dy) 'B' }   # the bucket helm: a flat steel rim wider than the crown, cheek plates out past the shell, a lit cross-visor down the face (Rampart)
       }
     }
     'crownhelm' {
@@ -363,7 +365,7 @@ foreach ($sd in $sets) {
   Write-Host ("  {0}" -f $sd.n)
 }
 
-# ---- preview montage: all 28 worn, over the player's own skin, at 3x ----------------------
+# ---- preview montage: all 29 worn, over the player's own skin, at 3x ----------------------
 $skinFrame = New-Object System.Drawing.Bitmap 40,56
 foreach ($part in @($script:torsoSkin,$script:legSkin,$script:headSkin)) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $a=(AlphaAt $part $x $y); if ($a -gt 8) { $i=(($y*$part.W)+$x)*4; $skinFrame.SetPixel($x,$y,[System.Drawing.Color]::FromArgb(255,$part.D[$i],$part.D[$i+1],$part.D[$i+2])) } } } }
 $cell=196; $cols=7; $rows=[Math]::Ceiling($previews.Count/$cols)

@@ -37,8 +37,9 @@ namespace Eternia.Content.Items
                     || part == ModContent.ItemType<EndlessRhythm>()
                     || part == ModContent.ItemType<UnbrokenWraps>()
                     || part == ModContent.ItemType<EternalBulwark>()
-                    // Both covenants contain the Bulwark: one finger, not two.
-                    || part == ModContent.ItemType<SanguineCovenant>();
+                    // All three covenants contain the Bulwark: one finger, not two.
+                    || part == ModContent.ItemType<SanguineCovenant>()
+                    || part == ModContent.ItemType<AdamantCovenant>();
             }
 
             return false;

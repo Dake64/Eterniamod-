@@ -40,7 +40,7 @@ el doble de tamaño que la cabeza, y sin peto ni piernas propios (pedían ranura
 
 | Pieza | Familias |
 | --- | --- |
-| Casco | `greathelm` (crest / tall / fin / rivets), `crownhelm`, `wingedhelm`, `demonhorn`, `coif`, `deephood` (peak / wide / tail / tatty / crownpeak / feather / lens), `diadem` (band), `flamecrest`, `optic` (antenna / visor), `brimhat`, `beastskull` (horn / tusks), `ritualmask` |
+| Casco | `greathelm` (crest / tall / fin / rivets / plume / cross), `crownhelm`, `wingedhelm`, `demonhorn`, `coif`, `deephood` (peak / wide / tail / tatty / crownpeak / feather / lens), `diadem` (band), `flamecrest`, `optic` (antenna / visor), `brimhat`, `beastskull` (horn / tusks), `ritualmask` |
 | Peto | `pauldronplate`, `bracedplate`, `chitin`, `corearmor`, `chainmail`, `aegis`, `robeflow`, `mantle`, `tatters`, `cape` (+`_Back`), `rig`, `duster` |
 | Piernas | `tassets`, `spurred`, `wraps`, `techgreaves`, `robehem` |
 
@@ -63,7 +63,7 @@ Una armadura de Terraria son **dos** conjuntos de sprites, no uno:
 | **Textura equipada** | Lo que se dibuja **sobre el jugador** | Hoja **40×1120 = 20 fotogramas** |
 
 Por set completo: 3 iconos + hojas de `_Head`, `_Body`, **`_Arms`** y `_Legs` → unos **80 fotogramas
-de animación**. Por los 28 sets, ~2.300 fotogramas.
+de animación**. Por los 29 sets, ~2.400 fotogramas.
 
 Estado actual del mod:
 
@@ -216,7 +216,7 @@ El nivel se lee por **cantidad de piezas en la silueta**, no por saturación:
 | Media | Cresta o cuernos cortos | Hombreras, cinturón, emblema | Placas segmentadas | Un acento |
 | Avanzada | Corona / cuernos largos / máscara | Capa, núcleo, runas | Placas + botas marcadas | Brillo puntual visible |
 
-## 4. Los 28 sets
+## 4. Los 29 sets
 
 Cada set parte de **tres semillas** y de ahí se generan sus 15 tonos: principal (6 pasos),
 material secundario (4), acento (3), más contorno y hueco (2). El **material 2** es lo que
@@ -251,7 +251,8 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 | **Hemocarnage** | demonhorn · chitin · spurred | `8A1420` | `B0A488` | `FF6070` | Armadura que sangra: placas como costillar sobre hueso. Espadachín, primer peldaño (Adamantita) |
 | **Gorewrought** | greathelm (plume) · bracedplate · tassets | `6E1A34` | `D8C4A0` | `F0C050` | Placa color vino con correas de hueso y un penacho dorado que barre hacia atrás. Espadachín, segundo peldaño (Hallowed) |
 | **Carnifex** | deephood (ironmask) · cape (plate) · tassets | `2E262E` | `7A0C18` | `FF2038` | El verdugo: capucha negra sobre máscara de hierro con una sola ranura encendida, placa negra, capa de sangre. Espadachín, peldaño definitivo pre-Moon Lord (Beetle Husk + Nullsteel) |
-| **Aegis Bulwark** | wingedhelm · aegis · tassets | `C8A24A` | `24406A` | `6ED0F0` | Oro ceremonial sobre acero azul profundo. Cima del Escudero |
+| **Aegis Bulwark** | wingedhelm · aegis · tassets | `C8A24A` | `24406A` | `6ED0F0` | Oro ceremonial sobre acero azul profundo. Escudero, segundo peldaño (Sagrado) |
+| **Rampart** | greathelm (cross) · pauldronplate · spurred | `3A3F4A` | `8A9AB0` | `96C8FF` | La muralla: yelmo de cubo en hierro oscuro con el visor en cruz encendido de azul, aro plano más ancho que la corona y carrilleras fuera de la calota; la espuela lleva la luz de la Guardia. Escudero, tercer peldaño (Beetle + Nullsteel), a la altura de Titanfist y Carnifex |
 
 ### Mago
 

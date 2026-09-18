@@ -17,6 +17,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Rampart (tercer set del Escudero) y la familia de accesorios del escudo
+
+- Tercer tramo del pase del Guardian: la escalera de armadura y la familia de accesorios, al
+  nivel de las del Peleador y el Espadachin.
+- **Rampart** (Content/Items/Armor/RampartSet.cs; Beetle Husk + Nullsteel + Alma de Poder tras
+  Golem, como Titanfist y Carnifex): 24/32/23 de defensa base + 4/6/4 por pieza, +10 % de dano
+  de aura (casco), +6 % de reduccion (peto), +4 regen y +6 % velocidad (grebas). Bonus de set:
+  el Bastion dura un 25 % mas, la Represalia llega un 25 % mas lejos y la Guardia sube un 20 %
+  mas rapido (los primeros equipos que tiran de AccBastionDurationMult / AccRetaliationRadiusMult
+  / AccGuardGainMult). El aura y la Represalia escalan con la defensa, asi que cada punto es dano.
+- Aspecto: nueva opcion `cross` del `greathelm` en tools/gen_armor.ps1 -- yelmo de cubo: aro
+  plano mas ancho que la corona (y=4, x6-14), carrilleras fuera de la calota (x=4 y x=16) y
+  visor en cruz encendido (acento 96C8FF, la luz de la Guardia); hierro oscuro 3A3F4A. La
+  primera version pintaba solo dentro de la calota y ArmorSpriteQuality la rechazo: misma
+  silueta casco+peto que Steelbound ("one set in two palettes"); el aro y las carrilleras le
+  dan la suya. El generador es determinista: regenerar los 29 sets solo anadio los 6 PNG de
+  Rampart (+3 en docs/armor-reference).
+- **Familia de escudo** (Content/Items/ShieldFamily.cs, espejo de ComboFamily y CrimsonTrailFamily):
+  Bulwark Charm -> Aegis Core / Resonating Ward -> **Wardstone** (Core + Ward + 10 clorofita
+  en yunque de mitrilo: +30 % dano de aura, pulsos x0.7, +25 % radio, +13 def, y lo suyo: la
+  Guardia sube un 15 % mas rapido) -> **Adamant Covenant** (Wardstone + Eternal Bulwark + 8
+  lunar en el Manipulador: +50 % aura, x0.7 pulsos, +40 % radio, Guardia +15 %, +12 % cuerpo a
+  cuerpo, +25 def, los regalos del Bulwark al Peleador y al Espadachin, y lo suyo: la Represalia
+  pega un 25 % mas). Cada pieza rechaza lo que absorbe en las dos direcciones; los tres
+  covenants se rechazan entre si (ComboFamily y CrimsonTrailFamily actualizadas; el Bulwark
+  hace AND de las tres familias).
+- Sprites (tools/gen_items.ps1): paletas `Wardstone` (4A5A7A / 96C8FF) y `Adamant` (3A3F4A /
+  96C8FF); la Wardstone es un `prism` (piedra tallada) y el Adamant Covenant una `medal`,
+  porque la familia entera son placas y una tercera placa azul no se distinguia del Ward.
+- Tests: SubclassArmor (escalera del Guardian Steelbound/Wardplate/AegisBulwark/Rampart con las
+  reglas de familias y pintura; Rampart en la lista de cascos unicos; pins del set y de la
+  opcion `cross`); nuevo tests/ShieldFamilySourceSmokeTest.ps1 (sumas de las partes, recetas,
+  absorcion en las tres familias, sprites y formas); Accessory (Wardstone -> AccGuardGainMult,
+  AdamantCovenant -> AccRetaliationMult; los cuatro ganchos nuevos de GuardianPlayer);
+  ArmorSpriteQuality y SpriteLight a 29 sets / 87 iconos. 158/158.
+- docs/armor-design.md: fila de Rampart, opcion `cross`, 29 sets. CHANGELOG 0.3 en las dos
+  descripciones; el del Workshop reescrito mas compacto (7 164 caracteres).
+
 ## 2026-09-18 - La rama de Defensa escrita hasta la keystone: once nodos del Escudero
 
 - Segundo tramo del pase del Guardian. La rama tenia 8 nodos reales y 12 de relleno generado;

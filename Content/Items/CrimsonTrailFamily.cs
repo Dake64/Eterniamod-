@@ -40,8 +40,9 @@ namespace Eternia.Content.Items
                     || part == ModContent.ItemType<CrimsonChalice>()
                     || part == ModContent.ItemType<CrimsonReliquary>()
                     || part == ModContent.ItemType<EternalBulwark>()
-                    // Both covenants contain the Bulwark: one finger, not two.
-                    || part == ModContent.ItemType<IronCovenant>();
+                    // All three covenants contain the Bulwark: one finger, not two.
+                    || part == ModContent.ItemType<IronCovenant>()
+                    || part == ModContent.ItemType<AdamantCovenant>();
             }
 
             return false;
