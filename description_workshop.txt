@@ -63,39 +63,39 @@ STATE OF THE MOD (0.3) -- what works, honestly
 CHANGELOG
 0.3 (2026-09-17)
 - Fighter: the Remate OPENS THE GATES, like Rock Lee. At MAX Combo the skill key sacrifices
-  the chain to open the first gate; at max again the NEXT opens on top. Five named gates --
-  Breath, Pulse, Blood, Bone (from Plantera), Dusk (from the Moon Lord) -- each with its own
+  the chain to open the first gate; at max again the NEXT opens on top. Five named gates
+  (Breath, Pulse, Blood, Bone from Plantera, Dusk from the Moon Lord), each with its own
   effect; power grows with every Combo sacrificed plus a step per gate (about +40% damage at
   the first, +110% at the fifth), you transform, the punch grows, the camera rocks, and each
   opening is a ceremony that grows with the gate. The Gancho flies with every sacrifice.
-- Fighter: the Combo branch works for any Warrior BEFORE the promotion; the punch does full
-  damage out to ten tiles; the Combo's damage is a melee stat and its nodes really apply; the
-  window bleeds out faster the longer you go without hitting; a new readout. The tree and the
-  armour extend the gates (Open Stance, Inner Gate, Sure Footing, Titanfist), and the three
-  hardmode sets look like a ladder now. The FIGHTER is the second finished subclass.
-- Guardian: the shield has a skill now. GUARD builds while the shield is up (pulses that
-  land, blows taken); at full Guard the skill key PLANTS the shield -- the BASTION: four
-  seconds without moving or being moved, the aura at twice the reach and pace, a fifth less
-  taken, every blow counted; when it ends (time, the shield lowered, or the key again) the
-  count returns DOUBLED as a RETALIATION on everything around you, with your defense as the
-  floor (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn now, a
-  ring that flashes with every pulse; a readout shows Guard, the stance and the reflect.
-- Guardian: the Defense branch is written to its keystone (eleven new nodes, from Shield Wall
-  to Anvil; less flat defense and reduction, the radius nodes doubled) and Immovable Object
-  is rebuilt -- with the shield up, +15% reduction and no knockback, the Retaliation tripled;
-  the move-speed price is gone. RAMPART, a third armour set after Golem (a bucket helm with a
-  lit cross-visor: the Bastion holds longer, the Retaliation reaches further, Guard builds
-  faster). The shield accessories are a family: the WARDSTONE (Aegis Core + Resonating Ward
-  in one slot) and the ADAMANT COVENANT (Wardstone + Eternal Bulwark: the family and the
-  Warrior capstone on one seal; the Retaliation hits harder). Every shield has a SIGNATURE and
-  a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot, Eruption, Sanctuary,
-  Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis), named on the tooltip.
-  Shields deal their own "shield damage", and the aura's bonuses are a stat on the weapon:
-  any Warrior's shield gains +1 base damage per 6 defense (the Guardian a quarter more), the
-  number in your inventory climbs with your armour, tree and accessories, and the aura hits
-  with exactly that. Every aura reaches much further (8 tiles for the Wooden Shield), and
-  EVERY node of the Defense branch widens it (+230% with the whole branch; the endgame build
-  passes 50 tiles).
+- Fighter: the Combo branch works for any Warrior BEFORE the promotion; full punch damage out
+  to ten tiles; the Combo's damage is a melee stat and its nodes really apply; the window
+  bleeds out faster the longer you go without hitting; a new readout; the tree and the armour
+  extend the gates; the three hardmode sets look like a ladder. The FIGHTER is the second
+  finished subclass.
+- Guardian: the shield has a skill. GUARD builds while the shield is up (pulses that land,
+  blows taken); at full Guard the skill key PLANTS the shield -- the BASTION: four seconds
+  without moving or being moved, the aura at twice the reach and pace, a fifth less taken,
+  every blow counted; when it ends (time, the shield lowered, or the key again) the count
+  returns DOUBLED as a RETALIATION on everything around you, with your defense as the floor
+  (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn, a ring that
+  flashes with every pulse; a readout shows Guard, the stance and the reflect.
+- Guardian: the Defense branch is written to its keystone (eleven new nodes, Shield Wall to
+  Anvil; less flat defense, and EVERY node widens the aura, +230% with the whole branch);
+  Immovable Object rebuilt (with the shield up, +15% reduction and no knockback, the
+  Retaliation tripled; no move-speed price). RAMPART, a third set after Golem (a bucket helm
+  with a lit cross-visor; the Bastion holds longer, the Retaliation reaches further, Guard
+  builds faster). The shield accessories are a family: the WARDSTONE (Core + Ward in one slot)
+  and the ADAMANT COVENANT (Wardstone + Eternal Bulwark on one seal). Every shield has a
+  SIGNATURE and a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot,
+  Eruption, Sanctuary, Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis).
+  Shields deal their own "shield damage": any Warrior's shield gains +1 base damage per 6
+  defense (the Guardian a quarter more), the number in your inventory climbs with your armour,
+  tree and accessories, and the aura hits with exactly that; bases retuned, and every aura
+  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50).
+- Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
+  Nightmare, with the odds, the level band and the life, defense and damage it spawns with
+  under your world's difficulty and progression; the rarities you have beaten wear a gem.
 - Stats panel: click +1, right-click +10, Shift-click all; idle stats dimmed and explained;
   an advice line per class; points are permanent and it says so. The Soul page is a character
   sheet: who you are and what you are, every number with where it comes from on hover.

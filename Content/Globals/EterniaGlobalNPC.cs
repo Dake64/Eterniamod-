@@ -80,8 +80,9 @@ namespace Eternia.Content.Globals
             }
 
             // Only the server (or singleplayer) rolls rarity. Multiplayer clients
-            // receive it via ReceiveExtraAI so every client sees the same enemy.
-            if (Main.netMode == NetmodeID.MultiplayerClient)
+            // receive it via ReceiveExtraAI so every client sees the same enemy. The Codex's
+            // bare dummy (RarityStatsFor) rolls nothing either.
+            if (Main.netMode == NetmodeID.MultiplayerClient || SuppressRarityRoll)
             {
                 return;
             }
@@ -763,6 +764,92 @@ namespace Eternia.Content.Globals
                 EnemyRarity.Nightmare => "Nightmare",
                 _ => "Common"
             };
+        }
+
+        // =================================================
+        // THE CODEX'S RARITY TABLE
+        // =================================================
+
+        // What a boss IS at each rarity -- life, defense, damage and level -- for the Boss Codex
+        // (owner, 2026-09-18: "en el codex muestres mas informacion de los bosses, dividido en
+        // rarezas, donde muestre su vida, su defensa, su dano"). One row per boss rarity, from
+        // the same table and the same formulas ApplyRarityProfile uses when the boss spawns
+        // (base x multiplier + level x 5 / 2 / 3, the level range scaled by the world's
+        // progression), on the base stats of a fresh NPC of that type under the world's
+        // difficulty. The odds are the profile table's roll bands.
+        public readonly struct RarityStatRow
+        {
+            public readonly EnemyRarity Rarity;
+            public readonly float Odds;
+            public readonly int LifeMin, LifeMax, DamageMin, DamageMax, DefenseMin, DefenseMax, LevelMin, LevelMax;
+
+            public RarityStatRow(EnemyRarity rarity, float odds, int lifeMin, int lifeMax, int damageMin, int damageMax, int defenseMin, int defenseMax, int levelMin, int levelMax)
+            {
+                Rarity = rarity; Odds = odds;
+                LifeMin = lifeMin; LifeMax = lifeMax; DamageMin = damageMin; DamageMax = damageMax;
+                DefenseMin = defenseMin; DefenseMax = defenseMax; LevelMin = levelMin; LevelMax = levelMax;
+            }
+        }
+
+        // While set, SetDefaults rolls nothing: the Codex builds a bare NPC of the boss's type to
+        // read its base stats under the world's difficulty, and a roll on that dummy would put
+        // a random rarity into the table.
+        public static bool SuppressRarityRoll;
+
+        public static List<RarityStatRow> RarityStatsFor(int npcType)
+        {
+            var rows = new List<RarityStatRow>();
+
+            if (npcType <= 0 || npcType >= NPCLoader.NPCCount)
+            {
+                return rows;
+            }
+
+            int baseLife, baseDamage, baseDefense;
+
+            SuppressRarityRoll = true;
+
+            try
+            {
+                NPC dummy = new NPC();
+                dummy.SetDefaults(npcType);
+                baseLife = dummy.lifeMax;
+                baseDamage = dummy.damage;
+                baseDefense = dummy.defense;
+            }
+            finally
+            {
+                SuppressRarityRoll = false;
+            }
+
+            float levelScale = BossLevelProgressionScale();
+
+            // The table runs from the rarest band to Common; the Codex reads it Common-first.
+            for (int i = BossProfiles.Length - 1; i >= 0; i--)
+            {
+                EnemyRarityProfile profile = BossProfiles[i];
+
+                // The band this rarity owns of the roll: its ceiling minus the rarer ones'.
+                float rarerCeiling = i + 1 < BossProfiles.Length ? BossProfiles[i + 1].MaxRoll : 0f;
+                float odds = profile.MaxRoll - rarerCeiling;
+
+                int levelMin = System.Math.Max(1, (int)(profile.MinLevel * levelScale));
+                int levelMax = System.Math.Max(1, (int)((profile.MaxLevelExclusive - 1) * levelScale));
+
+                rows.Add(new RarityStatRow(
+                    profile.Rarity,
+                    odds,
+                    (int)(baseLife * profile.LifeMultiplier) + levelMin * 5,
+                    (int)(baseLife * profile.LifeMultiplier) + levelMax * 5,
+                    (int)(baseDamage * profile.DamageMultiplier) + levelMin / 2,
+                    (int)(baseDamage * profile.DamageMultiplier) + levelMax / 2,
+                    (int)(baseDefense * profile.DefenseMultiplier) + levelMin / 3,
+                    (int)(baseDefense * profile.DefenseMultiplier) + levelMax / 3,
+                    levelMin,
+                    levelMax));
+            }
+
+            return rows;
         }
 
         public static Color GetRarityColor(EnemyRarity enemyRarity)

@@ -54,6 +54,17 @@ namespace Eternia.Content.UI
         private static int cachedDropEntry = -2;
         private static List<DropRateInfo> cachedDrops = new List<DropRateInfo>();
 
+        // The lower half of a boss's card: its drops, or what it is at each rarity.
+        private enum DetailTab { Drops, Rarities }
+
+        private static DetailTab detailTab = DetailTab.Drops;
+
+        // The rarity table for the selected boss, computed from the live game (difficulty and
+        // world progression) and cached until the selection or the world's state changes.
+        private static int cachedRarityEntry = -2;
+        private static string cachedRarityKey = "";
+        private static List<Globals.EterniaGlobalNPC.RarityStatRow> cachedRarityRows = new List<Globals.EterniaGlobalNPC.RarityStatRow>();
+
         private static Asset<Texture2D> soulIcon;
 
         private static Texture2D SoulIcon =>
@@ -549,11 +560,18 @@ namespace Eternia.Content.UI
                 defeated ? RarityName(record.HighestRarity) : "--",
                 defeated ? RarityColor(record.HighestRarity) : EterniaUI.MutedText);
 
-            // Drops -- real item icons + drop rates, straight from the game's drop database.
+            // The lower half of the card: the DROPS grid or the RARITIES table, on two tabs
+            // (owner, 2026-09-18: "en el codex muestres mas informacion de los bosses, dividido
+            // en rarezas, donde muestre su vida, su defensa, su dano").
             int dropsY = tileY + tileH + 16;
 
-            EterniaUI.DrawText(spriteBatch, "DROPS", new Vector2(pane.X + 16, dropsY), Accent, 0.66f);
-            EterniaUI.DrawDivider(spriteBatch, pane.X + 78, dropsY + 8, pane.Width - 94, accent);
+            DrawDetailTabs(spriteBatch, new Rectangle(pane.X + 16, dropsY - 4, pane.Width - 32, 22), accent, mouse);
+
+            if (detailTab == DetailTab.Rarities)
+            {
+                DrawRarityTable(spriteBatch, pane, dropsY + 26, entry, defeated ? record.HighestRarity : (byte)0, defeated);
+                return;
+            }
 
             EnsureDrops(entry);
 
@@ -600,6 +618,164 @@ namespace Eternia.Content.UI
                     spriteBatch, $"+{cachedDrops.Count - shown} more",
                     new Vector2(gridLeft, gridTop + maxRows * cellH), EterniaUI.MutedText, 0.55f);
             }
+        }
+
+        // The two tabs of the card's lower half. A click swaps them; the choice sticks across
+        // bosses, so a player reading rarities reads them for every boss they select.
+        private static void DrawDetailTabs(SpriteBatch spriteBatch, Rectangle bar, Color accent, Point mouse)
+        {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+
+            (DetailTab tab, string label)[] tabs =
+            {
+                (DetailTab.Drops, "DROPS"),
+                (DetailTab.Rarities, "BY RARITY")
+            };
+
+            int tabW = 108;
+
+            for (int i = 0; i < tabs.Length; i++)
+            {
+                Rectangle rect = new Rectangle(bar.X + i * (tabW + 6), bar.Y, tabW, bar.Height);
+                bool active = detailTab == tabs[i].tab;
+                bool hover = rect.Contains(mouse);
+
+                spriteBatch.Draw(pixel, rect,
+                    active ? Color.Lerp(EterniaUI.PanelSurface, accent, 0.25f) :
+                    hover ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface * 0.85f);
+
+                spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Bottom - 2, rect.Width, 2), active ? accent : accent * 0.3f);
+
+                EterniaUI.DrawCenteredText(spriteBatch, tabs[i].label, rect,
+                    active || hover ? Color.White : EterniaUI.MutedText, 0.56f);
+
+                if (hover)
+                {
+                    Main.LocalPlayer.mouseInterface = true;
+
+                    if (Main.mouseLeft && Main.mouseLeftRelease)
+                    {
+                        Main.mouseLeftRelease = false;
+                        detailTab = tabs[i].tab;
+                    }
+                }
+            }
+
+            EterniaUI.DrawDivider(spriteBatch, bar.X + tabs.Length * (tabW + 6) + 4, bar.Y + bar.Height / 2, bar.Right - (bar.X + tabs.Length * (tabW + 6) + 4), accent);
+        }
+
+        // WHAT THE BOSS IS AT EACH RARITY: one row per rarity, Common to Nightmare, with the odds
+        // of that roll, the level band, and the life, defense and damage it spawns with -- the
+        // same numbers EterniaGlobalNPC applies when the boss appears, under this world's
+        // difficulty and progression (so the table grows with the world). The rarities you
+        // have already beaten wear a gem, the ones above your best are the ones still waiting.
+        private static void DrawRarityTable(SpriteBatch spriteBatch, Rectangle pane, int top, BossCodexEntry entry, byte highest, bool defeated)
+        {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+
+            if (entry.IsMystery)
+            {
+                EterniaUI.DrawWrappedText(
+                    spriteBatch, "Its rarities are unknown until it rises.",
+                    new Rectangle(pane.X + 16, top, pane.Width - 32, 60), EterniaUI.MutedText, 0.62f, 22);
+                return;
+            }
+
+            EnsureRarityRows(entry);
+
+            if (cachedRarityRows.Count == 0)
+            {
+                EterniaUI.DrawWrappedText(
+                    spriteBatch, "No rarity data for this boss.",
+                    new Rectangle(pane.X + 16, top, pane.Width - 32, 60), EterniaUI.MutedText, 0.62f, 22);
+                return;
+            }
+
+            // Columns, left to right: rarity, odds, level, life, defense, damage.
+            int x = pane.X + 16;
+            int width = pane.Width - 32;
+            int[] cols = { 118, 56, 66, 0, 70, 70 };
+            cols[3] = System.Math.Max(70, width - (cols[0] + cols[1] + cols[2] + cols[4] + cols[5]));
+            string[] heads = { "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG" };
+
+            int headY = top;
+            int cx = x;
+
+            for (int c = 0; c < cols.Length; c++)
+            {
+                EterniaUI.DrawCenteredText(spriteBatch, heads[c], new Rectangle(cx, headY, cols[c], 14), EterniaUI.MutedText, 0.5f);
+                cx += cols[c];
+            }
+
+            int rowH = 28;
+            int rowY = headY + 18;
+
+            for (int i = 0; i < cachedRarityRows.Count; i++)
+            {
+                var row = cachedRarityRows[i];
+                byte rarityIndex = (byte)row.Rarity;
+                Color color = RarityColor(rarityIndex);
+                bool beaten = defeated && rarityIndex <= highest;
+
+                Rectangle rect = new Rectangle(x, rowY + i * rowH, width, rowH - 2);
+
+                spriteBatch.Draw(pixel, rect, (i % 2 == 0 ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface) * 0.8f);
+                spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Y, 3, rect.Height), color * (beaten ? 1f : 0.55f));
+
+                cx = x;
+
+                // The rarity, in its colour; a gem after it once you have beaten one.
+                EterniaUI.DrawText(spriteBatch, RarityName(rarityIndex), new Vector2(cx + 10, rect.Y + 7), beaten ? color : color * 0.75f, 0.58f);
+
+                if (beaten)
+                {
+                    spriteBatch.Draw(pixel, new Rectangle(cx + cols[0] - 14, rect.Y + 10, 6, 6), color);
+                }
+
+                cx += cols[0];
+
+                string[] cells =
+                {
+                    row.Odds >= 0.1f ? $"{row.Odds * 100f:0}%" : $"{row.Odds * 100f:0.#}%",
+                    Range(row.LevelMin, row.LevelMax),
+                    Range(row.LifeMin, row.LifeMax),
+                    Range(row.DefenseMin, row.DefenseMax),
+                    Range(row.DamageMin, row.DamageMax)
+                };
+
+                for (int c = 1; c < cols.Length; c++)
+                {
+                    EterniaUI.DrawCenteredText(spriteBatch, cells[c - 1], new Rectangle(cx, rect.Y + 6, cols[c], 16),
+                        beaten ? Color.White : EterniaUI.MutedText * 1.1f, 0.56f);
+                    cx += cols[c];
+                }
+            }
+
+            // Where the numbers come from, so the table never reads as arbitrary.
+            string difficulty = Main.masterMode ? "Master" : Main.expertMode ? "Expert" : "Normal";
+            string progression =
+                NPC.downedMoonlord ? "levels at full strength" :
+                Main.hardMode ? "hardmode levels (x0.6)" : "pre-hardmode levels (x0.2)";
+
+            EterniaUI.DrawText(
+                spriteBatch, $"{difficulty} - {progression} - stats as the boss spawns",
+                new Vector2(x, rowY + cachedRarityRows.Count * rowH + 6), EterniaUI.MutedText, 0.5f);
+        }
+
+        private static string Range(int min, int max) => min == max ? min.ToString() : $"{min}-{max}";
+
+        private static void EnsureRarityRows(BossCodexEntry entry)
+        {
+            string key = $"{Main.GameMode}|{Main.hardMode}|{NPC.downedMoonlord}";
+
+            if (cachedRarityEntry == entry.Id && cachedRarityKey == key)
+            {
+                return;
+            }
+
+            cachedRarityEntry = entry.Id;
+            cachedRarityKey = key;
+            cachedRarityRows = Globals.EterniaGlobalNPC.RarityStatsFor(entry.Id);
         }
 
         private static void EnsureDrops(BossCodexEntry entry)

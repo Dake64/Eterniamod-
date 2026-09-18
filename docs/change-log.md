@@ -35,6 +35,42 @@ Formato sugerido por entrada:
   sigue por encima del mejor cuerpo a cuerpo pre-hardmode, 27), ShieldAura (1f / 6f). Guia
   (§1, tabla, Wall of Flesh), CHANGELOG 0.3 en las dos descripciones.
 
+## 2026-09-18 - El dano de los escudos baja: bases al ~55 % y un punto por cada 6 de defensa
+
+- Dueno, con Soulstone e Iron Shield y la rama hasta Unbreakable: "siento que el dano de los
+  escudos esta muy alto... tiene mas de 30 de dano para ser un arma inicial". La cuenta: 21 de
+  base + 44/3 = 15 por la defensa, x1.3 de nodos y bonos = 46. Dos culpables: las bases (los
+  escudos nacieron al doble del DPS de una espada de su nivel, cuando el aura obligaba a
+  abrazar; ya no obliga) y la conversion de defensa (un punto por cada 3 favorece demasiado el
+  principio).
+- Bases x0.55: Wooden 16 -> 9, Iron 21 -> 12, Corrupt 27 -> 15, Glacial 31 -> 17, Ember 36 -> 20,
+  Holy 44 -> 24, Training 55 -> 30, Mythril 60 -> 33, Hallowed 74 -> 41, Nightfall 88 -> 48,
+  Plaguebringer 104 -> 57, Luminite 128 -> 70, Eternal Aegis 156 -> 86. Conversion: un punto de
+  dano base por cada 6 de defensa (DefenseToBaseDamage = 1f / 6f). El mismo Iron Shield con
+  el mismo kit: (12 + 7) x 1.3 = ~25. Final (Aegis, 93 def, todo): ~100 x 2.6 = 264 por pulso,
+  ~1 100 DPS en area a 50 bloques, por debajo del Peleador con las cinco puertas.
+- Tests: ShieldArsenal (progresion y topes se cumplen), WeaponBalance (el Training Shield 30
+  sigue por encima del mejor cuerpo a cuerpo pre-hardmode, 27), ShieldAura (1f / 6f). Guia
+  (§1, tabla, Wall of Flesh), CHANGELOG 0.3 en las dos descripciones.
+
+## 2026-09-18 - El dano de los escudos baja: bases al ~55 % y un punto por cada 6 de defensa
+
+- Dueno, con Soulstone e Iron Shield y la rama hasta Unbreakable: "siento que el dano de los
+  escudos esta muy alto... tiene mas de 30 de dano para ser un arma inicial". La cuenta: 21 de
+  base + 44/3 = 15 por la defensa, x1.3 de nodos y bonos = 46. Dos culpables: las bases (los
+  escudos nacieron al doble del DPS de una espada de su nivel, cuando el aura obligaba a
+  abrazar; ya no obliga) y la conversion de defensa (un punto por cada 3 favorece demasiado el
+  principio).
+- Bases x0.55: Wooden 16 -> 9, Iron 21 -> 12, Corrupt 27 -> 15, Glacial 31 -> 17, Ember 36 -> 20,
+  Holy 44 -> 24, Training 55 -> 30, Mythril 60 -> 33, Hallowed 74 -> 41, Nightfall 88 -> 48,
+  Plaguebringer 104 -> 57, Luminite 128 -> 70, Eternal Aegis 156 -> 86. Conversion: un punto de
+  dano base por cada 6 de defensa (DefenseToBaseDamage = 1f / 6f). El mismo Iron Shield con
+  el mismo kit: (12 + 7) x 1.3 = ~25. Final (Aegis, 93 def, todo): ~100 x 2.6 = 264 por pulso,
+  ~1 100 DPS en area a 50 bloques, por debajo del Peleador con las cinco puertas.
+- Tests: ShieldArsenal (progresion y topes se cumplen), WeaponBalance (el Training Shield 30
+  sigue por encima del mejor cuerpo a cuerpo pre-hardmode, 27), ShieldAura (1f / 6f). Guia
+  (§1, tabla, Wall of Flesh), CHANGELOG 0.3 en las dos descripciones.
+
 ## 2026-09-18 - Todos los nodos de Defensa ensanchan el aura; sin tope en el final
 
 - Dueno: "ya no importa que el limite sea 40; solo me gustaria que en el arbol la mayoria de

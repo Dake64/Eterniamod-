@@ -155,4 +155,34 @@ if ($loc -notmatch '"Open Eternia Menu\.DisplayName"') {
     throw "en-US.hjson should localize the hub keybind that now opens the Codex."
 }
 
+# --- BY RARITY (2026-09-18): what a boss is at each rarity ------------------------------------
+# Owner: "en el codex muestres mas informacion de los bosses, dividido en rarezas, donde muestre
+# su vida, su defensa, su dano". The card's lower half has two tabs, DROPS and BY RARITY; the
+# table is one row per boss rarity (Common to Nightmare) with the odds, the level band and the
+# life / defense / damage the boss spawns with -- from the SAME table and formulas
+# EterniaGlobalNPC applies at spawn, on a bare NPC of the type under the world's difficulty.
+$rarityGlobal = Read-File "Content\Globals\EterniaGlobalNPC.cs"
+if ($ui -notmatch 'private enum DetailTab \{ Drops, Rarities \}' -or $ui -notmatch '\(DetailTab\.Drops, "DROPS"\)' -or $ui -notmatch '\(DetailTab\.Rarities, "BY RARITY"\)' -or $ui -notmatch 'detailTab = tabs\[i\]\.tab;') {
+    throw "The boss card's lower half must offer DROPS and BY RARITY tabs, swapped by a click."
+}
+if ($ui -notmatch 'private static void DrawRarityTable\(' -or $ui -notmatch 'string\[\] heads = \{ "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG" \};' -or $ui -notmatch 'cachedRarityRows = Globals\.EterniaGlobalNPC\.RarityStatsFor\(entry\.Id\);') {
+    throw "The BY RARITY table lists rarity, odds, level, life, defense and damage from EterniaGlobalNPC.RarityStatsFor."
+}
+if ($ui -notmatch 'bool beaten = defeated && rarityIndex <= highest;') { throw "The rarities already beaten (up to the record's highest) are marked on the table." }
+if ($ui -notmatch 'string key = \$"\{Main\.GameMode\}\|\{Main\.hardMode\}\|\{NPC\.downedMoonlord\}";') { throw "The table is recomputed when the difficulty or the world's progression changes (its numbers depend on both)." }
+# The source: the spawn formulas, mirrored exactly, on a dummy that rolls no rarity.
+$apply = [regex]::Match($rarityGlobal, 'private void ApplyRarityProfile\([\s\S]+?\n        \}').Value
+if ($apply -notmatch 'npc\.lifeMax =\s*\(int\)\(npc\.lifeMax \* lifeMultiplier\) \+\s*enemyLevel \* 5;' -or $apply -notmatch 'npc\.damage =\s*\(int\)\(npc\.damage \* damageMultiplier\) \+\s*enemyLevel / 2;' -or $apply -notmatch 'npc\.defense =\s*\(int\)\(npc\.defense \* defenseMultiplier\) \+\s*enemyLevel / 3;') {
+    throw "ApplyRarityProfile's formulas moved; update RarityStatsFor (the Codex mirrors them) and this test."
+}
+$stats = [regex]::Match($rarityGlobal, 'public static List<RarityStatRow> RarityStatsFor\(int npcType\)[\s\S]+?\n        \}').Value
+if ($stats -notmatch '\(int\)\(baseLife \* profile\.LifeMultiplier\) \+ levelMin \* 5,' -or $stats -notmatch '\(int\)\(baseDamage \* profile\.DamageMultiplier\) \+ levelMin / 2,' -or $stats -notmatch '\(int\)\(baseDefense \* profile\.DefenseMultiplier\) \+ levelMin / 3,') {
+    throw "RarityStatsFor must mirror ApplyRarityProfile: base x multiplier + level x 5 / 2 / 3."
+}
+if ($stats -notmatch 'float levelScale = BossLevelProgressionScale\(\);' -or $stats -notmatch 'profile\.MinLevel \* levelScale' -or $stats -notmatch '\(profile\.MaxLevelExclusive - 1\) \* levelScale') { throw "The table's level band is the profile's, scaled by the world's progression like a real boss's." }
+if ($stats -notmatch 'SuppressRarityRoll = true;[\s\S]{0,200}dummy\.SetDefaults\(npcType\);[\s\S]{0,300}SuppressRarityRoll = false;' -or $rarityGlobal -notmatch 'if \(Main\.netMode == NetmodeID\.MultiplayerClient \|\| SuppressRarityRoll\)') {
+    throw "The Codex's dummy NPC must not roll a rarity (SuppressRarityRoll around SetDefaults, honoured by GlobalNPC.SetDefaults)."
+}
+if ($stats -notmatch 'float odds = profile\.MaxRoll - rarerCeiling;') { throw "Each rarity's odds are its band of the roll (its ceiling minus the rarer ones')." }
+
 Write-Host "Boss log source smoke test passed."
