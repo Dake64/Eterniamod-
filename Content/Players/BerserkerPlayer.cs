@@ -34,7 +34,48 @@ namespace Eternia.Content.Players
         // =================================================
 
         // =================================================
-        // POST UPDATE
+        // POST UPDATE EQUIPS: what the Rage DOES to your stats
+        // =================================================
+
+        // Set HERE, before the frame's swing. These lived in PostUpdate until 2026-09-18, and
+        // PostUpdate runs after the frame's item use, with ResetEffects wiping every stat before
+        // the next one -- so the Rage's damage, speed and the Overrage bonuses reached the
+        // weapon tooltip and never a swing (the same fault the Fighter's Combo had; see
+        // FighterPlayer.PostUpdateEquips). The defense cost, the same: it was taken after the
+        // blows of the frame had already been taken. PostUpdateEquips runs before the swing,
+        // and the tooltip reads the same stat.
+        public override void PostUpdateEquips()
+        {
+            if (!IsActiveBerserker())
+            {
+                return;
+            }
+
+            // DAMAGE BONUS, ATTACK SPEED, DEFENSE REDUCTION: per point of Rage.
+            Player.GetDamage(DamageClass.Melee) += Rage * 0.004f;
+            Player.GetAttackSpeed(DamageClass.Melee) += Rage * 0.003f;
+            Player.statDefense -= Rage / 10;
+
+            // LOW HP BONUS
+            float lifePercent = (float)Player.statLife / Player.statLifeMax2;
+
+            if (lifePercent <= 0.35f)
+            {
+                Player.GetDamage(DamageClass.Melee) += 0.20f;
+            }
+
+            // OVERRAGE: from the Rage itself, not last frame's flag, so the bonus lands on the
+            // very swing that reaches the top.
+            if (Rage >= MaxRage)
+            {
+                Player.GetDamage(DamageClass.Melee) += 0.35f;
+                Player.GetAttackSpeed(DamageClass.Melee) += 0.20f;
+                Player.moveSpeed += 0.25f;
+            }
+        }
+
+        // =================================================
+        // POST UPDATE: the Rage's rhythm (decay, the flag, the drain, the fire)
         // =================================================
 
         public override void PostUpdate()
@@ -67,44 +108,6 @@ namespace Eternia.Content.Players
                         Rage = 0;
                     }
                 }
-            }
-
-            // =============================================
-            // DAMAGE BONUS
-            // =============================================
-
-            Player.GetDamage(
-                DamageClass.Melee)
-                += Rage * 0.004f;
-
-            // =============================================
-            // ATTACK SPEED
-            // =============================================
-
-            Player.GetAttackSpeed(
-                DamageClass.Melee)
-                += Rage * 0.003f;
-
-            // =============================================
-            // DEFENSE REDUCTION
-            // =============================================
-
-            Player.statDefense -=
-                Rage / 10;
-
-            // =============================================
-            // LOW HP BONUS
-            // =============================================
-
-            float lifePercent =
-                (float)Player.statLife
-                / Player.statLifeMax2;
-
-            if (lifePercent <= 0.35f)
-            {
-                Player.GetDamage(
-                    DamageClass.Melee)
-                    += 0.20f;
             }
 
             // =============================================
@@ -151,27 +154,11 @@ namespace Eternia.Content.Players
             }
 
             // =============================================
-            // OVERRAGE EFFECTS
+            // OVERRAGE EFFECTS (the stats are in PostUpdateEquips)
             // =============================================
 
             if (Overrage)
             {
-                // DAMAGE
-
-                Player.GetDamage(
-                    DamageClass.Melee)
-                    += 0.35f;
-
-                // SPEED
-
-                Player.GetAttackSpeed(
-                    DamageClass.Melee)
-                    += 0.20f;
-
-                // MOVE SPEED
-
-                Player.moveSpeed += 0.25f;
-
                 // LIFE DRAIN
                 //
                 // Bleeding yourself is the price of Overrage, and the price falls as the

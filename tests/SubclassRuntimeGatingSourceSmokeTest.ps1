@@ -123,7 +123,7 @@ foreach ($check in @(
         Content=$berserker
         Helper="IsActiveBerserker"
         Soul="Warrior"
-        Methods=@("PostUpdate", "OnHitNPCWithItem", "OnHitNPCWithProj", "OnHurt")
+        Methods=@("PostUpdateEquips", "PostUpdate", "OnHitNPCWithItem", "OnHitNPCWithProj", "OnHurt")
     })) {
     if ($check.Content -notmatch "public bool $($check.Helper)\(") {
         throw "$($check.Name) should expose $($check.Helper) for runtime subclass checks."

@@ -40,8 +40,28 @@ if ($effects -notmatch "statDefense" -or
     $effects -notmatch "endurance") {
     throw "Corruption should cost defense, max life and damage taken (risk)."
 }
-if ($effects -notmatch "Player\.Hurt\(") {
-    throw "Extreme corruption should cause a Cursed Collapse (damage over time)."
+# The stats are set in PostUpdateEquips, before the frame's cast (2026-09-18): a stat written
+# in PostUpdate reached the tooltip and never a bolt (the Fighter's Combo had the same fault).
+$equips = [regex]::Match(
+    $player,
+    "public override void PostUpdateEquips\([\s\S]+?\n {8}\}",
+    [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
+if ($equips -notmatch "if \(!IsActiveCursedMage\(\)\)" -or $equips -notmatch "HandleCorruptionEffects\(\);") {
+    throw "The Corruption's stats must be applied in PostUpdateEquips (gated to the Cursed Mage), not PostUpdate."
+}
+$post = [regex]::Match(
+    $player,
+    "public override void PostUpdate\(\)[\s\S]+?\n {8}\}",
+    [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
+if ($post -match "HandleCorruptionEffects\(\)") {
+    throw "PostUpdate must not apply the Corruption's stats (they would reach the tooltip and never a bolt)."
+}
+$collapse = [regex]::Match(
+    $player,
+    "private void HandleCorruptionCollapse\([\s\S]+?\n {8}\}",
+    [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
+if ($collapse -notmatch "Player\.Hurt\(" -or $post -notmatch "HandleCorruptionCollapse\(\);") {
+    throw "Extreme corruption should cause a Cursed Collapse (damage over time), ticked from PostUpdate."
 }
 
 # --- Cursed Burst: spend ALL corruption for a scaling explosion --------------

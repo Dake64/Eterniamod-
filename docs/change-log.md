@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Berserker y Cursed Mage: sus stats en PostUpdateEquips, no en PostUpdate
+
+- Dueno, punto 5 de "haz todo en ese orden": el mismo fallo que tuvo el Combo del Peleador
+  hasta el 16-09. BerserkerPlayer escribia el dano y la velocidad por punto de Rabia, el coste
+  de defensa, el bono a vida baja y los tres bonos de Overrage en PostUpdate; CursedMagePlayer,
+  el dano y la velocidad de lanzamiento por Corrupcion y sus costes (defensa, vida maxima,
+  endurance) tambien en PostUpdate. PostUpdate corre DESPUES del uso de objeto del frame y
+  ResetEffects limpia cada stat antes del siguiente: los bonos llegaban al tooltip del arma y
+  nunca a un golpe o un rayo, y los costes se cobraban un frame tarde.
+- BerserkerPlayer.PostUpdateEquips (nuevo, cerrado con IsActiveBerserker): dano +0.4%/Rabia,
+  velocidad +0.3%/Rabia, defensa -Rabia/10, +20% de dano a <=35% de vida, y Overrage (+35%
+  dano, +20% velocidad, +25% movimiento) calculado desde la Rabia misma (Rage >= MaxRage), no
+  desde la bandera del frame anterior, para que el bono caiga en el golpe que llega al tope.
+  PostUpdate conserva el ritmo: decaimiento, bandera Overrage, drenaje de vida, fuego.
+- CursedMagePlayer.PostUpdateEquips (nuevo, cerrado con IsActiveCursedMage) llama a
+  HandleCorruptionEffects (solo stats ya); el Colapso Maldito (Player.Hurt cada 30 ticks desde
+  175/190 de Corrupcion) se separa en HandleCorruptionCollapse, que sigue en PostUpdate porque es
+  un tick, no un stat.
+- Tests: BerserkerRage (nuevo: cada stat dentro de PostUpdateEquips, ninguno en PostUpdate, el
+  ritmo en PostUpdate; roto con moveSpeed en PostUpdate: atrapado). CursedMageMechanic (stats
+  en PostUpdateEquips, nunca en PostUpdate, el Colapso desde PostUpdate; roto: atrapado).
+  SubclassRuntimeGating exige el cierre tambien en PostUpdateEquips del Berserker. CHANGELOG 0.4
+  en las dos descripciones (el texto del Workshop, comprimido para caber en 7900: Codice y HUD).
+- Verificado con un barrido de Content/Players: ningun otro ModPlayer escribe un stat
+  (GetDamage, GetAttackSpeed, statDefense, moveSpeed, endurance, statLifeMax2) dentro de
+  PostUpdate. El fallo queda cerrado en todo el mod.
+
 ## 2026-09-18 - Multiplayer: lo que los otros clientes VEN (promocion, puertas, Bastion, aura)
 
 - Dueno, punto 4 de "haz todo en ese orden": sincronizar el estado visual del Guardian y del

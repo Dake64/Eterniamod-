@@ -78,7 +78,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            HandleCorruptionEffects();
+            HandleCorruptionCollapse();
 
             if (EterniaKeybinds.CursedBurst.JustPressed)
             {
@@ -137,8 +137,24 @@ namespace Eternia.Content.Players
         }
 
         // =========================================
-        // CORRUPTION EFFECTS (reward + risk)
+        // CORRUPTION EFFECTS (reward + risk): STATS
         // =========================================
+
+        // Set HERE, before the frame's cast. They were written in PostUpdate until 2026-09-18,
+        // which runs after the frame's item use, with ResetEffects wiping every stat before
+        // the next one -- so the Corruption's damage and cast speed reached the weapon tooltip
+        // and never a bolt, and the defense and life costs were taken a frame late (the same
+        // fault the Fighter's Combo had; see FighterPlayer.PostUpdateEquips). The Collapse is
+        // a tick, not a stat: it stays in PostUpdate (HandleCorruptionCollapse).
+        public override void PostUpdateEquips()
+        {
+            if (!IsActiveCursedMage())
+            {
+                return;
+            }
+
+            HandleCorruptionEffects();
+        }
 
         private void HandleCorruptionEffects()
         {
@@ -167,6 +183,20 @@ namespace Eternia.Content.Players
             Player.statDefense -= defPenalty;      // -5 at 100 (halved with Withering Curse)
             Player.statLifeMax2 -= hpPenalty;      // -20 at 100 (less with Soul Rot)
             Player.endurance -= c * 0.0015f;       // -15% at 100
+        }
+
+        // =========================================
+        // CURSED COLLAPSE (the tick)
+        // =========================================
+
+        private void HandleCorruptionCollapse()
+        {
+            int c = TotalCorruption;
+
+            if (c <= 0)
+            {
+                return;
+            }
 
             // Cursed Collapse: at the extreme, Corruption bleeds you out unless you
             // discharge it with a Cursed Burst in time. Malediction buys more headroom.

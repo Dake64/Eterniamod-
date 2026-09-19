@@ -87,17 +87,16 @@ CHANGELOG
 - Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
   Nightmare, with the odds, the level band and the life, defense and damage it spawns with
   under your world's difficulty and progression, and a TIME column: how long the weapon in
-  your hand would take to kill it (an estimate from its real damage, pace and crit against the
-  boss's defense); the rarities you have beaten wear a gem.
+  your hand would take to kill it; the rarities you have beaten wear a gem.
 - YOUR FIGHT: when the boss dies, the damage meter grows a card with your own fight -- the
   boss's rarity, the hits you took and what they cost, your deaths, and what your subclass
-  made of it (the Guardian's Retaliations, absorbed vs returned; the Fighter's gates and peak
-  Combo).
+  did (the Guardian's Retaliations, absorbed vs returned; the Fighter's gates and peak Combo).
 - Multiplayer: your promotion, the Fighter's gates, the Guardian's Bastion and the aura ring
   now show on every other client (a Guardian was a plain Warrior to everyone else).
 - HUD: the EXP bar and the class panel never sit over the hotbar (a player's report): on a
-  narrow screen or a big UI scale the row starts right of it, and the class panel steps aside
-  before the EXP bar does.
+  narrow screen or a big UI scale the row starts right of it.
+- Berserker and Cursed Mage: the Rage's and the Corruption's bonuses reach your attacks now
+  (they only reached the tooltip).
 0.3 (2026-09-17)
 - The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
   (five named gates, one sacrifice at max Combo each, a ceremony that grows with the gate, a
