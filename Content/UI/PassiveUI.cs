@@ -785,9 +785,10 @@ namespace Eternia.Content.UI
             new HashSet<string>
             {
                 "Bleed", "Combo", "Defense",
-                // Elemental: the sidebar meter ("Elemental") plus its five element spokes.
-                "Elemental", "Fire", "Ice", "Lightning", "Wind", "Earth",
-                "Curse", "Infinity",
+                // Mage: three routes (owner, 2026-09-19: "3 rutas: infinity, elemental y curse;
+                // en el elemental las afinidades de elementos juntos"). The five elements are
+                // nodes INSIDE the Elemental branch now, not spokes of their own.
+                "Elemental", "Curse", "Infinity",
                 "Energy", "Bow", "Gun",
                 "Beast", "Fusion", "Tech"
             };

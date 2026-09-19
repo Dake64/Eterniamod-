@@ -28,9 +28,9 @@ $newNodes = @(
     "Hair Trigger", "Bullet Storm",
     "Battle Hymn", "Grand Finale",
     # Mage
-    # (The Elemental branch was split into 5 element sub-branches -- Fire/Ice/Lightning/
-    #  Wind/Earth -- each a short chain, so it no longer has tier-4/5 nodes here. Its
-    #  runtime effects are covered by PassiveRuntimeEffectsSourceSmokeTest.)
+    # (The Elemental branch holds the five elements' short chains as its own nodes, so it
+    #  has no tier-4/5 nodes here. Its runtime effects are covered by
+    #  PassiveRuntimeEffectsSourceSmokeTest.)
     "Withering Curse", "Doom Bringer",
     "Boundless Mana", "Eternal Flow",
     "Harmonic Field", "Celestial Symphony",
@@ -83,8 +83,8 @@ $expectedCounts = @{
     # Bastion, so that branch too is hand-written to the keystone.
     "List<PassiveNode> WarriorPassives"  = 81
     "List<PassiveNode> RangerPassives"   = 32
-    # Mage = Curse(8) + Infinity(8) + Arcane(8) + 5 element sub-branches x 3 (15)
-    #        + Elemental Mastery spoke (3) = 42.
+    # Mage = Elemental(18: Flux/Momentum Shift/Grand Attunement + the five elements' three
+    #        nodes each, one branch since 2026-09-19) + Curse(8) + Infinity(8) + Arcane(8) = 42.
     "List<PassiveNode> MagePassives"     = 42
     "List<PassiveNode> SummonerPassives" = 32
 }

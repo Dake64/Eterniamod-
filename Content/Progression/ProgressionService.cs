@@ -210,14 +210,9 @@ namespace Eternia.Content.Progression
                 case "Music":
                     stats.MusicAffinity += amount;
                     break;
+                // The five elements' nodes are Elemental nodes themselves (2026-09-19: one
+                // branch per subclass; they used to be spokes of their own that routed here).
                 case "Elemental":
-                // The five element sub-branches all feed the same Elemental affinity, so
-                // investing in ANY element promotes toward Elementalist.
-                case "Fire":
-                case "Ice":
-                case "Lightning":
-                case "Wind":
-                case "Earth":
                     stats.ElementalAffinity += amount;
                     break;
                 case "Curse":

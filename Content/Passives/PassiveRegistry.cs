@@ -1469,115 +1469,132 @@ new List<PassiveNode>()
     new List<PassiveNode>()
 {
     // =================================================
-    // ELEMENTAL - five element sub-branches. Each is its own affinity spoke, but ALL
-    // feed the same Elemental affinity toward the Elementalist promotion (see
-    // ProgressionService.AddAffinity). Pre-Hardmode they give a magic bonus (specialize
-    // your element); once promoted, they also supercharge that element's active
-    // affinity (read in ElementalistPlayer / the affinity globals).
+    // ELEMENTAL -- ONE branch, the Elementalist's, with the five elements inside it.
+    //
+    // Owner, 2026-09-19: "el arbol de pasivas tiene que haber 3 rutas: infinity, elemental y
+    // curse; en el elemental poner las afinidades de elementos juntos". Until then each
+    // element (Fire, Ice, Lightning, Wind, Earth) was an affinity SPOKE of its own -- three
+    // real nodes each, and PadBranchesTo stretched every one of them to twenty with sixteen
+    // filler nodes and a nameless keystone: 160 nodes on the Mage's tree, 85 of them filler,
+    // and the collision that crashed the tree (the generated names wrapped). Now the fifteen
+    // element nodes are hand nodes of the Elemental affinity, ordered so the lattice
+    // (BuildTiers: list order, tiers of 1-1-2-1-3-1...) reads as a climb: Flux opens, the five
+    // elements' first nodes, the second ranks around Momentum Shift, the masteries, Grand
+    // Attunement -- eighteen hand nodes, one path node, the Cataclysm keystone: twenty.
+    // ElementalistPlayer / ElementalAffinityGlobalProjectile read the element nodes BY NAME,
+    // so nothing they do changes; every point here still feeds the Elemental affinity.
     // =================================================
 
-    // --- Fire ---
-    new PassiveNode(
-        "Kindling",
-        "+6% magic damage",
-        1, "Fire", 3, "", 40, 140
-    ),
-    new PassiveNode(
-        "Ember Fury",
-        "+8% magic damage - Fire affinity: burn lasts longer",
-        2, "Fire", 5, "Kindling", 40, 250
-    ),
-    new PassiveNode(
-        "Pyromancer",
-        "+10% magic damage - Fire affinity: bigger bonus vs burning foes",
-        3, "Fire", 7, "Ember Fury", 40, 360
-    ),
-
-    // --- Ice ---
-    new PassiveNode(
-        "Frost Touch",
-        "+6% magic damage",
-        1, "Ice", 3, "", 120, 140
-    ),
-    new PassiveNode(
-        "Deep Freeze",
-        "+10% magic crit - Ice affinity: slows harder",
-        2, "Ice", 5, "Frost Touch", 120, 250
-    ),
-    new PassiveNode(
-        "Absolute Zero",
-        "+8% magic damage - Ice affinity: freezes far more often",
-        3, "Ice", 7, "Deep Freeze", 120, 360
-    ),
-
-    // --- Lightning ---
-    new PassiveNode(
-        "Static Charge",
-        "+6% magic damage",
-        1, "Lightning", 3, "", 200, 140
-    ),
-    new PassiveNode(
-        "Chain Master",
-        "+8% magic damage - Lightning affinity: arcs on every hit",
-        2, "Lightning", 5, "Static Charge", 200, 250
-    ),
-    new PassiveNode(
-        "Tempest",
-        "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc",
-        3, "Lightning", 7, "Chain Master", 200, 360
-    ),
-
-    // --- Wind ---
-    new PassiveNode(
-        "Zephyr",
-        "+5% magic damage, -5% mana cost",
-        1, "Wind", 3, "", 280, 140
-    ),
-    new PassiveNode(
-        "Gale Force",
-        "-10% mana cost - Wind affinity: extra pierce",
-        2, "Wind", 5, "Zephyr", 280, 250
-    ),
-    new PassiveNode(
-        "Tempest Winds",
-        "+12% magic damage - Wind affinity: even faster projectiles",
-        3, "Wind", 7, "Gale Force", 280, 360
-    ),
-
-    // --- Earth ---
-    new PassiveNode(
-        "Stone Skin",
-        "+5 defense",
-        1, "Earth", 3, "", 360, 140
-    ),
-    new PassiveNode(
-        "Tremor",
-        "+8% magic damage - Earth affinity: bigger rock bursts",
-        2, "Earth", 5, "Stone Skin", 360, 250
-    ),
-    new PassiveNode(
-        "Tectonic",
-        "+8 defense, +10% magic damage - Earth affinity: larger explosions",
-        3, "Earth", 7, "Tremor", 360, 360
-    ),
-
-    // --- Elemental Mastery (Hardmode) - a cross-element spoke that improves the
-    //     affinity-switching mechanic itself. These feed the same Elemental affinity
-    //     and only matter once promoted (switching is a Hardmode ability). ---
+    // Tier 0: the opener.
     new PassiveNode(
         "Elemental Flux",
         "Hardmode: swap your element much faster",
         2, "Elemental", 4, "", 440, 140
     ),
+
+    // Tier 1: fire opens the elements.
+    new PassiveNode(
+        "Kindling",
+        "+6% magic damage",
+        1, "Elemental", 3, "Elemental Flux", 40, 140
+    ),
+
+    // Tier 2 (a pair): ice and lightning.
+    new PassiveNode(
+        "Frost Touch",
+        "+6% magic damage",
+        1, "Elemental", 3, "Kindling", 120, 140
+    ),
+    new PassiveNode(
+        "Static Charge",
+        "+6% magic damage",
+        1, "Elemental", 3, "Kindling", 200, 140
+    ),
+
+    // Tier 3: wind.
+    new PassiveNode(
+        "Zephyr",
+        "+5% magic damage, -5% mana cost",
+        1, "Elemental", 3, "Frost Touch", 280, 140
+    ),
+
+    // Tier 4 (the wide gate): earth, and the second ranks of fire and ice.
+    new PassiveNode(
+        "Stone Skin",
+        "+5 defense",
+        1, "Elemental", 3, "Zephyr", 360, 140
+    ),
+    new PassiveNode(
+        "Ember Fury",
+        "+8% magic damage - Fire affinity: burn lasts longer",
+        2, "Elemental", 5, "Zephyr", 40, 250
+    ),
+    new PassiveNode(
+        "Deep Freeze",
+        "+10% magic crit - Ice affinity: slows harder",
+        2, "Elemental", 5, "Zephyr", 120, 250
+    ),
+
+    // Tier 5: the mechanic deepens.
     new PassiveNode(
         "Momentum Shift",
         "Hardmode: swapping element grants a brief magic surge",
-        3, "Elemental", 5, "Elemental Flux", 440, 250
+        3, "Elemental", 5, "Stone Skin", 440, 250
     ),
+
+    // Tiers 6-7: the second ranks of lightning and wind.
+    new PassiveNode(
+        "Chain Master",
+        "+8% magic damage - Lightning affinity: arcs on every hit",
+        2, "Elemental", 5, "Momentum Shift", 200, 250
+    ),
+    new PassiveNode(
+        "Gale Force",
+        "-10% mana cost - Wind affinity: extra pierce",
+        2, "Elemental", 5, "Chain Master", 280, 250
+    ),
+
+    // Tier 8 (a pair): earth's second rank and fire's mastery.
+    new PassiveNode(
+        "Tremor",
+        "+8% magic damage - Earth affinity: bigger rock bursts",
+        2, "Elemental", 5, "Gale Force", 360, 250
+    ),
+    new PassiveNode(
+        "Pyromancer",
+        "+10% magic damage - Fire affinity: bigger bonus vs burning foes",
+        3, "Elemental", 7, "Gale Force", 40, 360
+    ),
+
+    // Tier 9: ice's mastery.
+    new PassiveNode(
+        "Absolute Zero",
+        "+8% magic damage - Ice affinity: freezes far more often",
+        3, "Elemental", 7, "Tremor", 120, 360
+    ),
+
+    // Tier 10 (the wide gate): the last three masteries.
+    new PassiveNode(
+        "Tempest",
+        "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc",
+        3, "Elemental", 7, "Absolute Zero", 200, 360
+    ),
+    new PassiveNode(
+        "Tempest Winds",
+        "+12% magic damage - Wind affinity: even faster projectiles",
+        3, "Elemental", 7, "Absolute Zero", 280, 360
+    ),
+    new PassiveNode(
+        "Tectonic",
+        "+8 defense, +10% magic damage - Earth affinity: larger explosions",
+        3, "Elemental", 7, "Absolute Zero", 360, 360
+    ),
+
+    // Tier 11: the summit before the keystone (then one path node, then Cataclysm).
     new PassiveNode(
         "Grand Attunement",
         "Hardmode: even faster swaps, and the surge is stronger and lasts longer",
-        4, "Elemental", 6, "Momentum Shift", 440, 360
+        4, "Elemental", 6, "Tectonic", 440, 360
     ),
 
     // CURSE

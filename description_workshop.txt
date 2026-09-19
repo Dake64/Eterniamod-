@@ -76,17 +76,16 @@ CHANGELOG
   Immovable Object rebuilt (with the shield up, +15% reduction and no knockback, the
   Retaliation tripled; no move-speed price). RAMPART, a third set after Golem (the Bastion
   holds longer, the Retaliation reaches further, Guard builds faster). The shield accessories
-  are a family: the WARDSTONE (Core + Ward in one slot)
-  and the ADAMANT COVENANT (Wardstone + Eternal Bulwark on one seal). Every shield has a
-  SIGNATURE and a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot,
-  Eruption, Sanctuary, Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis).
-  Shields deal their own "shield damage": any Warrior's shield gains +1 base damage per 6
-  defense (the Guardian a quarter more), the number in your inventory climbs with your armour,
-  tree and accessories, and the aura hits with exactly that; bases retuned, and every aura
-  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50).
-- Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
-  Nightmare, with the odds, level, life, defense and damage it spawns with, and a TIME
-  column: how long the weapon in your hand would take to kill it; beaten rarities wear a gem.
+  are a family: the WARDSTONE (Core + Ward in one slot) and the ADAMANT COVENANT (Wardstone +
+  Eternal Bulwark on one seal). Every shield has a SIGNATURE and a silhouette of its own, like
+  the fists (Splinters, Temper, Frost, Rot, Eruption, Sanctuary, Discipline, Resonance,
+  Radiance, Eclipse, Plague, Lunar Tide, Aegis). Shields deal their own "shield damage": any
+  Warrior's shield gains +1 base damage per 6 defense (the Guardian a quarter more), the
+  number on the weapon climbs with your armour, tree and accessories, and the aura hits with
+  exactly that; bases retuned, and every aura reaches much further.
+- Boss Codex: a BY RARITY tab on every boss -- odds, level, life, defense and damage per
+  rarity, and a TIME column: how long the weapon in your hand would take to kill it; beaten
+  rarities wear a gem.
 - YOUR FIGHT: when the boss dies, the damage meter grows a card with your own fight -- the
   boss's rarity, hits taken and their cost, deaths, and what your subclass did (the Guardian's
   Retaliations, absorbed vs returned; the Fighter's gates and peak Combo).
@@ -102,7 +101,9 @@ CHANGELOG
   your full defense.
 - The Mage's passive tree never drew (two generated nodes shared a name, the panel died and
   took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page
-  that fails to draw now says so in chat instead of hiding the mouse. The menu key is P (it
+  that fails to draw now says so in chat instead of hiding the mouse. The Mage's tree is
+  three routes now (Elemental, Curse, Infinity), the five elements inside Elemental. The
+  menu key is P (it
   was M, the game's full map: one press opened both); Change Note is N (R is Quick Mount).
 0.3 (2026-09-17)
 - The FIGHTER finished: the Remate OPENS THE GATES, like Rock Lee (five gates, a sacrifice at

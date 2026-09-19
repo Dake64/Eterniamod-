@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - El arbol del Mago: tres rutas, y los elementos dentro de la Elemental
+
+- Dueno: "el arbol de pasivas tiene que haber 3 rutas: el infinity, el elemental y el curse; en
+  el elemental ahi poner las afinidades de elementos juntos". Hasta hoy el Mago tenia NUEVE
+  ramas: Elemental, Curse, Infinity, Arcane (oculta en v1) y cinco radios de elemento (Fire,
+  Ice, Lightning, Wind, Earth, desde e890ff9 del 12-07) con tres nodos reales cada uno que
+  PadBranchesTo estiraba a veinte: 16 de relleno y una keystone sin nombre ("Fire Keystone")
+  por elemento -- 160 nodos, 85 de relleno, y la colision de nombres que estrellaba el arbol.
+  Las otras clases tienen una rama por subclase (Guerrero 6/6, Ranger 4/4, Summoner 4/4).
+- Ahora los quince nodos de elemento son nodos A MANO de la afinidad Elemental, en un orden
+  fijo para que la celosia (BuildTiers: orden de lista, tamanos 1-1-2-1-3-1-1-1-2-1-3-1 para
+  esta rama por su estilo) se lea como una subida: Elemental Flux abre; Kindling; Frost Touch +
+  Static Charge; Zephyr; Stone Skin + Ember Fury + Deep Freeze (la puerta ancha); Momentum
+  Shift; Chain Master; Gale Force; Tremor + Pyromancer; Absolute Zero; Tempest + Tempest Winds
+  + Tectonic (la segunda puerta); Grand Attunement; un nodo de camino ("Elemental Adept") y
+  la keystone Cataclysm: veinte. Los tres nodos de cada elemento suben en orden dentro de la
+  rama. El Elementalista y ElementalAffinityGlobalProjectile/Item los leen POR NOMBRE
+  (HasElementNode): ningun efecto cambia; cada punto sigue sumando a la afinidad Elemental (los
+  amounts 3/5/7 de cada nodo son los mismos).
+- ProgressionService.AddAffinity pierde los cinco `case` de elemento (muertos). PassiveUI:
+  V1VisibleAffinities del Mago = Elemental, Curse, Infinity (Arcane sigue oculta hasta el pase
+  del Bardo). Sin migracion de saves: los nombres de los nodos reales no cambian, y los
+  generados de los radios nunca pudieron desbloquearse (el arbol no abria desde el 12-07).
+- Resultado: el arbol del Mago pasa de 160 a 80 nodos (60 visibles), como el del Ranger.
+- Tests: ElementalBranches reescrito (sin radios de elemento; el orden exacto de los 18 nodos
+  de Elemental y la subida de cada elemento; el credito Elemental sin `case` de elemento; el
+  allowlist con las tres rutas; los efectos por nombre); PassiveTreeV1Visibility (los cinco
+  elementos pasan a "ocultos"); PassiveTreeDepth (mismo total 42, comentario); PassiveTreeNames
+  reproduce el relleno y sigue en verde. Roto Frost Touch devuelto a "Fire": atrapado. CHANGELOG
+  0.4 en las dos descripciones (Codice y el parrafo de escudos comprimidos para caber).
+
 ## 2026-09-19 - El arbol del Mago no se dibujaba y se llevaba el cursor (la causa real del reporte)
 
 - El dueno reprodujo el reporte de elitehunter912 con un personaje nuevo: Soul de Mago

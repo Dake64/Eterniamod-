@@ -41,8 +41,7 @@ $set = [regex]::Match(
 
 $visible = @(
     "Bleed", "Combo", "Defense",       # Warrior: Swordsman / Fighter / Guardian
-    "Elemental",                       # Mage: Elementalist affinity meter...
-    "Fire", "Ice", "Lightning", "Wind", "Earth",  # ...and its 5 element sub-branches
+    "Elemental",                       # Mage: Elementalist (the five elements live inside it)
     "Curse", "Infinity",               # Mage: Cursed Mage / Necromancer (Infinity path)
     "Energy", "Bow", "Gun",            # Ranger
     "Beast", "Fusion", "Tech"          # Summoner: Beast Tamer / Advanced / Tech
@@ -50,6 +49,7 @@ $visible = @(
 $hidden = @(
     "Precision", "Rage", "Control",    # Warrior: Yoyo / Berserker / Stunner
     "Arcane",                          # Mage: Arcane Bard
+    "Fire", "Ice", "Lightning", "Wind", "Earth",  # no longer spokes: nodes of Elemental (2026-09-19)
     "Music",                           # Ranger: Virtuoso
     "Shadow"                           # Summoner: Shadow (Necromancer moved to Mage)
 )
