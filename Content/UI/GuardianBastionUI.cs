@@ -14,9 +14,11 @@ namespace Eternia.Content.UI
 {
     // The Escudero's readout over the player, and what the screen does at the Bastion.
     //
-    //   THE READOUT  the Guard meter (thirteen segments, like the mod's other gauges) with a
-    //                tag when the Bastion is ready -- or, planted, the stance's own meter
-    //                running down and the count under it: what was absorbed and what the
+    //   THE READOUT  the Guard gauge -- A SHIELD THAT FILLS (owner, 2026-09-18: "que sea un
+    //                escudo que se llene en vez de una barra"): a heater shield drawn from art
+    //                pixels that fills from the point up as Guard builds, with a tag when the
+    //                Bastion is ready -- or, planted, the same shield in gold draining as the
+    //                stance runs down, and the count under it: what was absorbed and what the
     //                Retaliation would return RIGHT NOW. A power you can read is one you feel
     //                (the gates taught that). Under it, while the shield is up, what the
     //                reflect does at this tier -- it used to be invisible.
@@ -27,11 +29,16 @@ namespace Eternia.Content.UI
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class GuardianBastionUI : ModSystem
     {
-        private const int Segments = 13;
-        private const int SegmentWidth = 6;
-        private const int SegmentGap = 1;
-        private const int MeterHeight = 7;
-        private const int MeterWidth = Segments * SegmentWidth + (Segments - 1) * SegmentGap;
+        // The shield: seventeen art pixels wide (odd, so the point sits on the centre), nineteen
+        // tall, drawn at the mod's 2x2 scale from MagicPixel rows -- straight sides for the top
+        // eight rows, then a parabola down to the point. It was a thirteen-segment bar like the
+        // mod's other gauges; a shield that fills IS the Guardian's gauge.
+        private const int ShieldCols = 17;
+        private const int ShieldRows = 19;
+        private const int ShieldStraightRows = 8;
+        private const int ArtPixel = 2;
+        private const int ShieldWidth = ShieldCols * ArtPixel;
+        private const int ShieldHeight = ShieldRows * ArtPixel;
 
         // The screen effect running: 0 none, 1 the planting, 2 the retaliation.
         private static int kind;
@@ -144,14 +151,15 @@ namespace Eternia.Content.UI
             Color bastionColor = GuardianBastion.BastionColor;
 
             Vector2 drawPosition = player.MountedCenter - Main.screenPosition;
-            drawPosition.Y -= 74f;
+            // High enough that the shield and the line under it clear the head.
+            drawPosition.Y -= 96f;
             // (The box is the whole readout, stance block and its numbers included.)
             drawPosition = EterniaUI.ClampWorldAnchored(drawPosition, -110, -30, 220, 110);
 
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
             int tagY = (int)drawPosition.Y - 10;
-            int meterX = (int)drawPosition.X - MeterWidth / 2;
+            int shieldX = (int)drawPosition.X - ShieldWidth / 2;
+            int shieldY = tagY + 18;
+            int underY = shieldY + ShieldHeight + 4;
 
             if (!bastion.Planted)
             {
@@ -179,7 +187,7 @@ namespace Eternia.Content.UI
                 float fraction = MathHelper.Clamp(guardian.Guard / (float)GuardianBastion.GuardMax, 0f, 1f);
                 Color meterColor = guardian.GuardFull ? Color.Lerp(bastionColor, Color.White, 0.4f * pulse) : guardColor;
 
-                DrawMeter(spriteBatch, meterX, tagY + 20, fraction, meterColor);
+                DrawShield(spriteBatch, shieldX, shieldY, fraction, meterColor);
 
                 // What the reflect does at this tier, while the shield is up.
                 if (auraUp)
@@ -193,7 +201,7 @@ namespace Eternia.Content.UI
                     EterniaUI.DrawCenteredText(
                         spriteBatch,
                         reflect,
-                        new Rectangle(meterX - 30, tagY + 20 + MeterHeight + 6, MeterWidth + 60, 14),
+                        new Rectangle(shieldX - 70, underY, ShieldWidth + 140, 14),
                         EterniaUI.MutedText * 0.9f,
                         0.45f);
                 }
@@ -201,11 +209,11 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            // --- Planted: the stance's meter and the count --------------------------------------
+            // --- Planted: the shield in gold, draining as the stance runs down, and the count --
 
             EterniaUI.DrawPill(
                 spriteBatch,
-                new Rectangle(meterX - 4, tagY - 4, MeterWidth + 8, 18),
+                new Rectangle((int)drawPosition.X - 40, tagY - 4, 80, 18),
                 "BASTION",
                 Color.Lerp(bastionColor, Color.White, 0.4f * pulse),
                 0.42f);
@@ -214,7 +222,7 @@ namespace Eternia.Content.UI
                 bastion.BastionDuration <= 0 ? 0f
                 : MathHelper.Clamp(bastion.BastionTicksLeft / (float)bastion.BastionDuration, 0f, 1f);
 
-            DrawMeter(spriteBatch, meterX, tagY + 20, progress, bastionColor);
+            DrawShield(spriteBatch, shieldX, shieldY, progress, bastionColor);
 
             int returns = (int)(
                 GuardianBastion.RetaliationDamage(bastion.Absorbed, player.statDefense, guardian.AuraDamageMultiplier(), guardian.ReturnMult())
@@ -223,44 +231,94 @@ namespace Eternia.Content.UI
             EterniaUI.DrawCenteredText(
                 spriteBatch,
                 $"ABSORBED {bastion.Absorbed}  ->  RETURNS {returns}",
-                new Rectangle(meterX - 40, tagY + 20 + MeterHeight + 6, MeterWidth + 80, 14),
+                new Rectangle(shieldX - 90, underY, ShieldWidth + 180, 14),
                 Color.Lerp(bastionColor, Color.White, 0.35f + 0.25f * pulse),
                 0.5f);
         }
 
-        private static void DrawMeter(SpriteBatch spriteBatch, int meterX, int meterY, float fraction, Color color)
+        // =================================================
+        // THE SHIELD GAUGE
+        // =================================================
+
+        // The silhouette, row by row: how many art pixels each side of the centre column.
+        private static int HalfWidth(int row)
+        {
+            int half = ShieldCols / 2;
+
+            if (row < ShieldStraightRows)
+            {
+                return half;
+            }
+
+            float u = (row - ShieldStraightRows + 1) / (float)(ShieldRows - ShieldStraightRows);
+
+            return (int)System.Math.Round(half * (1f - u * u));
+        }
+
+        // The face inside the rim: one art pixel in from the silhouette on every side, the
+        // steps of the taper included (the rim stays unbroken down to the point).
+        private static int InnerHalfWidth(int row)
+        {
+            if (row <= 0 || row >= ShieldRows - 1)
+            {
+                return -1;
+            }
+
+            return System.Math.Min(HalfWidth(row - 1), System.Math.Min(HalfWidth(row), HalfWidth(row + 1))) - 1;
+        }
+
+        private static void DrawRow(SpriteBatch spriteBatch, Texture2D pixel, int shieldX, int y, int halfWidth, Color color)
+        {
+            if (halfWidth < 0)
+            {
+                return;
+            }
+
+            spriteBatch.Draw(
+                pixel,
+                new Rectangle(shieldX + (ShieldCols / 2 - halfWidth) * ArtPixel, y, (2 * halfWidth + 1) * ArtPixel, ArtPixel),
+                color);
+        }
+
+        // A heater shield that fills from the point up: fraction 0 is an empty face, 1 a full
+        // one. The stroke (the silhouette shifted an art pixel each way, in the panel outline)
+        // keeps it readable over any background; the rim is the gauge's colour; the face is the
+        // trough, and the filled rows the colour with a lighter edge on top, like the bars.
+        private static void DrawShield(SpriteBatch spriteBatch, int shieldX, int shieldY, float fraction, Color color)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Color stroke = EterniaUI.PanelOutline * 0.9f;
+            Color trough = EterniaUI.PanelShadow * 0.85f;
 
-            Rectangle plate =
-                new Rectangle(meterX - 4, meterY - 3, MeterWidth + 8, MeterHeight + 6);
-
-            EterniaUI.FillChamfered(spriteBatch, plate, EterniaUI.PanelOutline * 0.9f, 2);
-            EterniaUI.FillChamfered(
-                spriteBatch,
-                new Rectangle(plate.X + 1, plate.Y + 1, plate.Width - 2, plate.Height - 2),
-                EterniaUI.PanelBackground * 0.92f,
-                2);
-
-            int lit = (int)System.Math.Ceiling(fraction * Segments);
-
-            for (int i = 0; i < Segments; i++)
+            foreach ((int dx, int dy) in new[] { (-ArtPixel, 0), (ArtPixel, 0), (0, -ArtPixel), (0, ArtPixel) })
             {
-                Rectangle seg =
-                    new Rectangle(meterX + i * (SegmentWidth + SegmentGap), meterY, SegmentWidth, MeterHeight);
-
-                if (i < lit)
+                for (int row = 0; row < ShieldRows; row++)
                 {
-                    spriteBatch.Draw(pixel, seg, color);
-                    spriteBatch.Draw(pixel, new Rectangle(seg.X, seg.Y, seg.Width, 1), Color.Lerp(color, Color.White, 0.5f));
-                }
-                else
-                {
-                    spriteBatch.Draw(pixel, seg, EterniaUI.PanelShadow * 0.8f);
+                    DrawRow(spriteBatch, pixel, shieldX + dx, shieldY + dy + row * ArtPixel, HalfWidth(row), stroke);
                 }
             }
 
-            EterniaUI.DrawChamferedBorder(spriteBatch, plate, color * 0.6f, 2, 1);
+            for (int row = 0; row < ShieldRows; row++)
+            {
+                DrawRow(spriteBatch, pixel, shieldX, shieldY + row * ArtPixel, HalfWidth(row), color * 0.85f);
+            }
+
+            int innerRows = ShieldRows - 2;
+            int filled = (int)System.Math.Clamp(System.Math.Ceiling(fraction * innerRows), 0, innerRows);
+
+            for (int row = 1; row < ShieldRows - 1; row++)
+            {
+                int halfWidth = InnerHalfWidth(row);
+                int fromPoint = ShieldRows - 1 - row;   // 1 at the row just above the point
+                bool lit = fromPoint <= filled;
+
+                DrawRow(spriteBatch, pixel, shieldX, shieldY + row * ArtPixel, halfWidth, lit ? color : trough);
+
+                if (lit && fromPoint == filled)
+                {
+                    DrawRow(spriteBatch, pixel, shieldX, shieldY + row * ArtPixel, halfWidth, Color.Lerp(color, Color.White, 0.5f));
+                }
+            }
         }
 
         // =================================================

@@ -32,8 +32,10 @@ para llenar la Guardia → clavar el Bastión → devolverlo todo de golpe en un
 - **Cada escudo tiene SU firma y SU forma** (§9): astillas, temple, escarcha, podredumbre,
   erupción, santuario, disciplina, resonancia, radiancia, eclipse, plaga, marea lunar, égida.
 - Lo verás todo: el aura se **dibuja** (un anillo que destella con cada pulso que acierta), suena
-  al armarse y al acertar, y sobre tu cabeza hay un **readout** con la Guardia, el estado del
-  Bastión y lo que hace el reflejo a tu nivel. En multijugador los demás ven tu Bastión igual.
+  al armarse y al acertar, y sobre tu cabeza hay un **readout**: la Guardia es **un escudo que se
+  llena desde la punta** (clavado, el mismo escudo en oro que se vacía con el Bastión), con el
+  estado del Bastión y lo que hace el reflejo a tu nivel. En multijugador los demás ven tu
+  Bastión igual.
 
 ## 2. Cómo te conviertes en Guardián
 
@@ -73,7 +75,7 @@ Barra de **0 a 100**. Regla de oro:
 Multiplicadores: Shield Wall ×1,25 (árbol), Training Shield ×1,25 (mientras lo sostienes),
 Wardstone ×1,15, Rampart ×1,2. **Steadfast** hace que no baje nunca con el escudo abajo.
 
-Tanquear es el camino rápido: **ocho golpes recibidos llenan la barra**; abrazando a un solo
+Tanquear es el camino rápido: **ocho golpes recibidos llenan el escudo**; abrazando a un solo
 enemigo tarda unos 7 s. Al llenarse suena una campanada y el readout marca **BASTION READY**. Es
 un recurso que **construyes aguantando**, no algo que esté siempre lleno.
 

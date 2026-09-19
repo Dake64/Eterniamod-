@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - La Guardia es un escudo que se llena (no una barra)
+
+- Dueno: "que tal si en vez de una barra sea un escudo la barra de guardia, que sea un escudo
+  que se llene en vez de una barra". GuardianBastionUI: el medidor de 13 segmentos se va; la
+  Guardia es ahora UN ESCUDO HEATER dibujado por filas de MagicPixel a la escala 2x2 del mod
+  (17 pixeles de arte de ancho, impar para que la punta caiga en el centro; 19 de alto; ocho
+  filas de lados rectos y luego una parabola hasta la punta), que se LLENA DESDE LA PUNTA hacia
+  arriba con la fraccion de Guardia (ceil, como la barra: cualquier Guardia enciende la primera
+  fila; la fila superior del relleno mas clara, como el borde de los segmentos). Trazo oscuro
+  alrededor (la silueta desplazada un pixel de arte en cada direccion, en PanelOutline) para que
+  se lea sobre cualquier fondo; el borde en el color del medidor; la cara interior un pixel de
+  arte por dentro del borde en todos los lados, escalones incluidos (InnerHalfWidth = min de las
+  tres filas vecinas - 1). Lleno, pulsa a oro como antes; clavado, el mismo escudo en oro se
+  VACIA con el temporizador del Bastion, y debajo ABSORBED -> RETURNS.
+- Colocacion: el readout sube de -74 a -96 px sobre el centro del jugador para que el escudo
+  (38 px) y la linea de debajo (reflejo / absorbido) no pisen la cabeza; la caja del clamp
+  (-110, -30, 220, 110) sigue cubriendolo.
+- Guias: docs/guardian-guide.md y la pagina (artefacto "Guardian de Eternia", version 2, con el
+  escudo en SVG que se llena en vez de la barra animada). CHANGELOG 0.4 en las dos descripciones
+  (workshop: "a readout shows Guard (a shield that fills)"; el texto del Workshop comprimido en
+  la linea del HUD para caber).
+- Tests: GuardianBastion (17x19 a 2x2, sin Segments/DrawMeter, DrawShield con "lit = fromPoint
+  <= filled", ceil, las dos llamadas azul/oro, InnerHalfWidth; roto el sentido del relleno:
+  atrapado).
+
 ## 2026-09-18 - La guia del Guardian, con la forma de la del Espadachin
 
 - Dueno: "dame la guia del escudero como la del espadachin". docs/guardian-guide.md se reescribe

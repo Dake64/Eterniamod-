@@ -117,6 +117,17 @@ foreach ($word in @('"GUARD"', '"BASTION READY"', '"RAISE A SHIELD"', 'ABSORBED 
     if ($ui -notmatch $word) { throw "The Guardian's readout is missing $word." }
 }
 if ($ui -notmatch 'GuardianBastion\.RetaliationDamage\(bastion\.Absorbed, player\.statDefense, guardian\.AuraDamageMultiplier\(\), guardian\.ReturnMult\(\)\)') { throw "The readout shows what the Retaliation would return RIGHT NOW, from the same formula." }
+# The gauge is A SHIELD THAT FILLS (owner, 2026-09-18: "que sea un escudo que se llene en vez de
+# una barra"): a heater silhouette from art pixels at the mod's 2x2 scale, filling from the
+# point up; planted, the same shield in gold drains as the stance runs down.
+if ($ui -notmatch 'private const int ShieldCols = 17;' -or $ui -notmatch 'private const int ShieldRows = 19;' -or $ui -notmatch 'private const int ArtPixel = 2;') { throw "The Guard gauge is a 17x19 art-pixel shield at the mod's 2x2 scale." }
+if ($ui -match 'private const int Segments = 13;' -or $ui -match 'DrawMeter\(') { throw "The Guard gauge is a shield now, not the thirteen-segment bar." }
+$shield = [regex]::Match($ui, 'private static void DrawShield\(SpriteBatch spriteBatch, int shieldX, int shieldY, float fraction, Color color\)([\s\S]+?)\n        \}').Groups[1].Value
+if ([string]::IsNullOrEmpty($shield)) { throw "GuardianBastionUI needs DrawShield(spriteBatch, x, y, fraction, color)." }
+if ($shield -notmatch 'int fromPoint = ShieldRows - 1 - row;' -or $shield -notmatch 'bool lit = fromPoint <= filled;') { throw "The shield fills from the point up: a row is lit when its distance from the point is within the filled rows." }
+if ($shield -notmatch 'System\.Math\.Ceiling\(fraction \* innerRows\)') { throw "Any Guard at all lights the first row (ceiling), as the bar did." }
+if ($ui -notmatch 'DrawShield\(spriteBatch, shieldX, shieldY, fraction, meterColor\);' -or $ui -notmatch 'DrawShield\(spriteBatch, shieldX, shieldY, progress, bastionColor\);') { throw "Both the Guard and the planted stance draw the shield (blue filling, gold draining)." }
+if ($ui -notmatch 'private static int InnerHalfWidth\(int row\)' -or $ui -notmatch 'System\.Math\.Min\(HalfWidth\(row - 1\), System\.Math\.Min\(HalfWidth\(row\), HalfWidth\(row \+ 1\)\)\) - 1') { throw "The face sits one art pixel inside the rim on every side, the taper's steps included." }
 if ($ui -notmatch 'if \(!guardian\.IsActiveGuardian\(\)\)\s*\{\s*return;') { throw "The readout is the promoted Guardian's." }
 
 # --- The sheet, the ceremonies, the Eternal -----------------------------------------------------------
