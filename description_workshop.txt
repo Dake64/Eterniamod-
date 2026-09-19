@@ -44,13 +44,13 @@ links there ("Visit the Mod's Homepage"):
   and docs/guardian-guide.md there).
 
 STATE OF THE MOD (0.4) -- what works, honestly
-- READY: TWO subclasses. The SWORDSMAN (Warrior -> Crimson Trail, the bleed subclass): finished
-  and playtested from a fresh character to the Moon Lord -- weapons, armour ladder, accessories,
-  passive tree, Hemorrhage and Annihilation. The FIGHTER (Warrior -> Combo, the gates subclass):
-  thirteen fists with their own punch and signature, the Combo and the five gates it opens, a
-  four-set armour ladder, the accessory family and the tree, played and shaped live. For the
-  finished experience today, bind a Warrior Soul and feed the Bleed or the Combo branch.
-- IN PROGRESS: every other subclass -- Guardian, Berserker, Stunner, Yoyo Master, Elementalist,
+- READY: THREE subclasses, all Warrior. The SWORDSMAN (Crimson Trail, the bleed subclass):
+  playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates): thirteen
+  signature fists, the Combo and the five gates it opens, played and shaped live. The GUARDIAN
+  (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion, played and
+  balanced live. For the finished experience today, bind a Warrior Soul and feed the Bleed, the
+  Combo or the Defense branch.
+- IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Elementalist,
   Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.

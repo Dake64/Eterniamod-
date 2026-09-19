@@ -17,6 +17,42 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - 0.4 lista para publicar: el Guardian es la tercera subclase terminada
+
+- Dueno: "ya el escudero esta balanceado, ahora si prepara todo para publicar la 0.4". El
+  Guardian pasa a TERMINADO en los tres sitios que deben coincidir (test ReleaseState):
+  `ReleaseState.FinishedSubclasses` (Swordsman, Fighter, Guardian: el Eternal ya no avisa de
+  que la rama de Defensa lleva a una subclase en construccion), el STATE OF THE MOD de
+  description_workshop.txt (READY: THREE subclasses, all Warrior; IN PROGRESS sin el Guardian;
+  "feed the Bleed, the Combo or the Defense branch") y el de description.txt. README (Estado y
+  la tabla de guias), la guia del Guardian (nota de estado: terminada, jugada y balanceada en
+  vivo el 18-09) y su pagina web (lede y pie, v5).
+- El texto del Workshop queda en 7 814 caracteres (tope 7 900 del test; Steam corta a 8 000).
+  build.txt ya decia 0.4 desde b7e4f37; el CHANGELOG 0.4 lleva todo lo de 0.3 -> 0.4.
+- Lo que va en la 0.4 (desde la 0.3 publicada el 17-09 = 1be5e84): el pase del Guardian
+  (Guardia/Bastion/Represalia, aura dibujada, 13 firmas y siluetas, Rampart, Wardstone y Adamant
+  Covenant, 19 nodos de Defensa + keystone, shield damage como stat, radios), el Codice BY
+  RARITY + TIME, la barra de EXP fuera de la barra rapida, YOUR FIGHT, la sincronizacion MP
+  (promocion, puertas, Bastion, anillo del aura), Berserker/Cursed Mage en PostUpdateEquips,
+  Boss Checklist, el escudo que se llena, la auditoria (muerte, defensa final, reporte muerto)
+  y la tecla del menu en P.
+- PROCEDIMIENTO DE PUBLICACION (el dueno, en este orden):
+  1. `git status` limpio salvo en-US.hjson (lineas de tML): no stagearlas.
+  2. En el juego: Build + Reload; abrir un personaje, comprobar que el menu abre con P, que el
+     escudo de la Guardia se dibuja sobre el Guardian y que el Eternal ya no avisa "still being
+     built" para la rama de Defensa.
+  3. Workshop > Publish Mod (version 0.4 en build.txt). Change notes: pegar el bloque "0.4
+     (2026-09-18)" de description_workshop.txt.
+  4. Pegar description_workshop.txt entero en la descripcion de la pagina (Editar >
+     Descripcion): tML NO la refresca al actualizar (la pagina sigue con el texto de la 0.1).
+  5. Verificar la subida con `tools/tmod-inspect.ps1 <Workshop>\Eternia.tmod -Extract
+     description.txt` (debe decir "0.4" y "THREE subclasses") y las notas de cambios de Steam.
+     La version se cierra con el .tmod subido, no con los commits.
+  6. `git push` (la rama va ~140 commits por delante de origin) y, si se quiere, `git tag v0.4`.
+  7. Contestar a elitehunter912 en la pagina (texto en la entrada del 19-09 sobre la tecla).
+- Al cerrar la 0.4: build.txt -> 0.5, nueva entrada CHANGELOG en las dos descripciones (el
+  test ModMetadata exige version/STATE/CHANGELOG a la par) y memoria actualizada.
+
 ## 2026-09-19 - La tecla del menu era la M del mapa (reporte: "the mouse disappears")
 
 - elitehunter912 en la pagina del Workshop (18-09): "i cannot spend passive points, the mouse

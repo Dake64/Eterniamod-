@@ -3,12 +3,11 @@
 Guía completa para jugar al Guardián de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 18-09-2026: **subclase en proceso, lista para jugarse en vivo**. El pase completo del
-> Guardián está hecho (Guardia y Bastión, el aura dibujada, firmas y formas de los trece escudos,
-> Rampart, la familia de accesorios, los 19 nodos de Defensa, la keystone rehecha), pero nada de
-> esto lo ha jugado todavía el dueño de principio a fin. Los números son los de diseño; el
-> balance jefe a jefe cambiará con lo que se vea jugando. El Eternal te avisa de que la subclase
-> sigue en construcción hasta que se declare terminada.
+> Estado al 19-09-2026: **subclase terminada** (la tercera, tras el Espadachín y el Peleador). El
+> pase completo está hecho (Guardia y Bastión, el aura dibujada, firmas y formas de los trece
+> escudos, Rampart, la familia de accesorios, los 19 nodos de Defensa, la keystone rehecha) y el
+> dueño la jugó y la balanceó en vivo durante el 18-09 (el daño de los escudos, la defensa del
+> árbol, el alcance del aura). Los números de esta guía son los que salen en la 0.4.
 
 ---
 

@@ -9,13 +9,11 @@ mecánica, su arsenal y su forma de ganar poder.
 
 ## Estado (0.4)
 
-- ✅ **Terminadas:** la del **Espadachín** (Guerrero → Rastro Carmesí, el de sangrado), probada de
-  principio a fin, y la del **Peleador** (Guerrero → Combo, el de las Puertas), jugada y afinada en
-  vivo el 17-09-2026.
+- ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
+  probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
+  17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La del
-  **Guardián** (Guerrero → Defensa, el del escudo) tiene ya su pase completo (18-09-2026) y su
-  guía, a falta de jugarse en vivo.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -27,7 +25,7 @@ mecánica, su arsenal y su forma de ganar poder.
 | [Primeros pasos y progresión](docs/progression-guide.md) *(inglés)* | El Eternal, el Alma, EXP, stats, pasivas, la promoción, los jefes del mod |
 | [Espadachín](docs/swordsman-guide.md) | La subclase terminada: sangrado, Rastro Carmesí, Ejecución, espadas, armaduras, accesorios, árbol y jefe a jefe |
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Guardián](docs/guardian-guide.md) | En proceso, lista para jugarse: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 ## Lo primero que debes hacer en un mundo nuevo
 

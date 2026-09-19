@@ -11,12 +11,15 @@ namespace Eternia.Content.Progression
     //
     // 2026-09-17: the Fighter joins, after a day of the owner playing it and shaping it live
     // ("yo creo que asi esta bien ya, el peleador ya es clase jugable").
+    // 2026-09-19: the Guardian joins, played and balanced live over the 18th (the shields'
+    // damage, the tree's defense, the aura's reach) -- "ya el escudero esta balanceado".
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
         {
             "Swordsman",
-            "Fighter"
+            "Fighter",
+            "Guardian"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.
