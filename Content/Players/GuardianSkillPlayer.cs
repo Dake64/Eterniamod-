@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using ETERNIA;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -184,6 +185,19 @@ namespace Eternia.Content.Players
             }
 
             Announce("BASTION", color);
+        }
+
+        // Death ends the stance where it stands: no timer waiting through the respawn, no
+        // Retaliation firing at the spawn point with the blow that killed you counted, no
+        // aftershock. (PostUpdate does not run while dead, so without this the stance was
+        // simply paused and finished itself on respawn.) Kill runs on every client, so the
+        // remote copies clear too.
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            BastionTicksLeft = 0;
+            Absorbed = 0;
+            aftershockTicks = 0;
+            remoteGrace = 0;
         }
 
         // --- Multiplayer: the Bastion on every screen (0.4) -----------------------------------

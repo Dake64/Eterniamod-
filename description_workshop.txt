@@ -84,12 +84,11 @@ CHANGELOG
   Shields deal their own "shield damage": any Warrior's shield gains +1 base damage per 6
   defense (the Guardian a quarter more), the number in your inventory climbs with your armour,
   tree and accessories, and the aura hits with exactly that; bases retuned, and every aura
-  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50). The
-  Defense branch and the shield accessories shape any Warrior's aura before the promotion.
+  reaches much further (8 tiles for the Wooden Shield; the endgame build passes 50).
 - Boss Codex: a BY RARITY tab on every boss's card -- one row per rarity, Common to
-  Nightmare, with the odds, the level band and the life, defense and damage it spawns with
-  under your world's difficulty and progression, and a TIME column: how long the weapon in
-  your hand would take to kill it; the rarities you have beaten wear a gem.
+  Nightmare, with the odds, level, life, defense and damage it spawns with, and a TIME
+  column: how long the weapon in your hand would take to kill it; the rarities you have
+  beaten wear a gem.
 - YOUR FIGHT: when the boss dies, the damage meter grows a card with your own fight -- the
   boss's rarity, the hits you took and what they cost, your deaths, and what your subclass
   did (the Guardian's Retaliations, absorbed vs returned; the Fighter's gates and peak Combo).
@@ -101,6 +100,8 @@ CHANGELOG
   (they only reached the tooltip).
 - Boss Checklist: with it loaded, Prototype-01 and -02 appear in its log in their place, with
   the summon item and how to use it; the world remembers which of them it has beaten.
+- Death ends a Bastion or open gates quietly and empties Guard; the aura's base damage reads
+  your full defense (Temper and the promotion's +8 included).
 0.3 (2026-09-17)
 - The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
   (five named gates, a sacrifice at max Combo each, the tree and the armour extending them),

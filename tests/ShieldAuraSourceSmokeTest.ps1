@@ -112,13 +112,16 @@ $auraDmg = [regex]::Match(
 
 if ($auraDmg -notmatch "IsActiveGuardian\(\)" -or $auraDmg -match "statDefense" -or
     $guardian -notmatch "public const float DefenseToBaseDamage = 1f / 6f;" -or
-    $guardian -notmatch "public float ShieldBaseDamageFromDefense\(\)\s*\{\s*return IsActiveWarrior\(\) \? Player\.statDefense \* DefenseToBaseDamage : 0f;") {
+    $guardian -notmatch "public float ShieldBaseDamageFromDefense\(\)\s*\{\s*return IsActiveWarrior\(\) \? finalDefense \* DefenseToBaseDamage : 0f;") {
     throw "The defense's share of the aura is BASE damage, a point per six, for any active Warrior (ShieldBaseDamageFromDefense); ShieldDamageBonus keeps the percentages, with the quarter reserved for the Guardian."
 }
 
 # Both shares are applied as the ShieldDamage stat every frame (so the weapon's number is live):
 # the defense as Base, the rest as a percentage. The multiplier the Retaliation and the readout
 # use is the stat's percentage part (their defense term is their own).
+if ($guardian -notmatch 'private int finalDefense;' -or $guardian -notmatch 'public override void PostUpdate\(\)\s*\{\s*finalDefense = Player\.statDefense;') {
+    throw "The aura's base damage must read the frame's FINAL defense, recorded at the top of PostUpdate (statDefense is still being built in PostUpdateEquips)."
+}
 if ($guardian -notmatch 'Player\.GetDamage<ShieldDamage>\(\)\.Base \+= ShieldBaseDamageFromDefense\(\);\s*Player\.GetDamage<ShieldDamage>\(\) \+= ShieldDamageBonus\(\);' -or
     $guardian -notmatch 'public float AuraDamageMultiplier\(\)\s*\{\s*StatModifier stat = Player\.GetTotalDamage<ShieldDamage>\(\);\s*return stat\.Additive \* stat\.Multiplicative;') {
     throw "GuardianPlayer must apply the defense's share as Base and the rest as a percentage of the ShieldDamage stat in PostUpdateEquips, and AuraDamageMultiplier must be that stat's percentage part."

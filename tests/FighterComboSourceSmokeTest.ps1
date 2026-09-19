@@ -148,6 +148,11 @@ foreach ($hook in @("AccGateDurationMult = 1f;", "AccGatePowerMult = 1f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer must reset the tree's gate hook '$hook' every frame." }
 }
 
+# Death (2026-09-18 audit) closes every gate at once, with no ceremony and no closing Gancho.
+$gateKill = [regex]::Match($skill, 'public override void Kill\(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($gateKill -notmatch 'GateTier = 0;' -or $gateKill -notmatch 'GateTicksLeft = 0;' -or $gateKill -notmatch 'openingTicks = 0;') { throw "FighterSkillPlayer.Kill must close the gates (tier, timer, opening)." }
+if ($gateKill -match 'CloseGate\(\)') { throw "Death closes the gates without CloseGate's Gancho or cooldown." }
+
 # The gate's power lands before item use (PostUpdateEquips), never in PostUpdate.
 $gateStats = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
 if ($gateStats -notmatch 'float powerMult =\s*AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\);' -or $gateStats -notmatch 'GateDamageBonus = FighterGates\.DamageBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'GateAttackSpeedBonus = FighterGates\.AttackSpeedBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'GateMoveSpeedBonus = FighterGates\.MoveSpeedBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= GateDamageBonus;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= GateAttackSpeedBonus;' -or $gateStats -notmatch 'Player\.moveSpeed \+= GateMoveSpeedBonus;') {

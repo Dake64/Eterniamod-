@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using ETERNIA;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -238,6 +239,17 @@ namespace Eternia.Content.Players
                     SendGate(Mod, Player.whoAmI, gate, GateSpent, GateTicksLeft, ignoreClient: -1);
                 }
             }
+        }
+
+        // Death closes every gate at once, with no ceremony and no closing Gancho: the timer
+        // would otherwise wait through the respawn (PostUpdate does not run while dead) and the
+        // flame would come back with you. Kill runs on every client, so the remote copies too.
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            GateTier = 0;
+            GateTicksLeft = 0;
+            GateSpent = 0;
+            openingTicks = 0;
         }
 
         // --- Multiplayer: the gate on every screen (0.4) --------------------------------------

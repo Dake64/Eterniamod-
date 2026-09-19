@@ -292,6 +292,8 @@ si el jefe está a punto de irse, mejor guardarla.
 - ❌ **El daño del escudo no cambia con el Warrior Emblem / Fire Gauntlet** → son de melee; el aura
   hereda solo "todo el daño" (§10). Ponte defensa.
 - ❌ **Subes stats que no sean Afinidad de Defensa** → dejas daño, Guardia y Represalia en la mesa.
+- ❌ **Morí clavado / con la Guardia llena** → al morir el Bastión termina sin Represalia, la
+  Guardia se vacía y (para el Peleador) las Puertas se cierran. El muro cayó: se levanta de nuevo.
 
 ---
 

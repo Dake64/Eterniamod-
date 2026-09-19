@@ -78,6 +78,13 @@ $retaliate = [regex]::Match($skill, 'private void Retaliate\(string reason\)([\s
 if ($retaliate -notmatch 'SetCooldown\(GuardianBastion\.Cooldown\);' -or $retaliate -notmatch 'GuardianBastion\.RetaliationDamage\(absorbed, Player\.statDefense, guardian\.AuraDamageMultiplier\(\), returnMult\)\s*\* damageMult\);' -or $retaliate -notmatch 'GuardianPlayer\.ReflectRadius \* GuardianBastion\.RetaliationRadiusMult \* guardian\.AccRetaliationRadiusMult') { throw "The Retaliation: the cooldown, the damage formula with the hooks, the reach from the reflect's." }
 if ($retaliate -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{[\s\S]{0,400}Burst\(damage, radius, knockback, tier >= MechanicTier\.Deepened, out struck, out dealt\);') { throw "Only the owner strikes (Burst), stunning from Deepened." }
 if ($skill -match 'if \(Player\.whoAmI != Main\.myPlayer\)[\s\S]{0,300}Burst\(') { throw "A remote copy must never strike." }
+# Death (2026-09-18 audit): the stance ends where it stands -- no Retaliation at the spawn
+# point, no aftershock -- and Guard is gone with the wall.
+$skillKill = [regex]::Match($skill, 'public override void Kill\(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($skillKill -notmatch 'BastionTicksLeft = 0;' -or $skillKill -notmatch 'Absorbed = 0;' -or $skillKill -notmatch 'aftershockTicks = 0;') { throw "GuardianSkillPlayer.Kill must end the stance quietly (timer, count and aftershock cleared)." }
+if ($skillKill -match 'Retaliate\(') { throw "Death must never fire a Retaliation." }
+$guardianKill = [regex]::Match($guardian, 'public override void Kill\(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($guardianKill -notmatch 'Guard = 0;') { throw "GuardianPlayer.Kill must empty Guard." }
 $burst = [regex]::Match($skill, 'private void Burst\(int damage, float radius, float knockback, bool stuns, out int struck, out int dealt\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($burst -notmatch 'SimpleStrikeNPC\(' -or $burst -notmatch 'if \(stuns\)[\s\S]{0,160}npc\.boss \? GuardianBastion\.BossStunTicks : GuardianBastion\.StunTicks;') { throw "Burst strikes everything in reach; stunning, a boss for a third." }
 

@@ -38,7 +38,13 @@ namespace Eternia.Content.Players
 
         private int frozenElapsed;
 
-        public override void PostUpdate()
+        // PostUpdate does not run while dead: a fight that ends during your respawn must still
+        // freeze the count, or the card would show nothing (or the next fight's zeros).
+        public override void PostUpdate() => Track();
+
+        public override void UpdateDead() => Track();
+
+        private void Track()
         {
             if (Player.whoAmI != Main.myPlayer)
             {

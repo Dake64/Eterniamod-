@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -115,8 +116,16 @@ namespace Eternia.Content.Players
             }
         }
 
+        // The frame's FINAL defense, for the aura's base damage next frame. statDefense is still
+        // being built in PostUpdateEquips (Temper, the promotion's +8 and every other ModPlayer
+        // land after this one), and tML's own advice is "if the final value is needed, PostUpdate
+        // or later": one frame behind is invisible; a plate's worth of defense missing is not.
+        private int finalDefense;
+
         public override void PostUpdate()
         {
+            finalDefense = Player.statDefense;
+
             if (!IsActiveGuardian())
             {
                 return;
@@ -345,7 +354,15 @@ namespace Eternia.Content.Players
         // The base share: a point of aura damage per six of defense, for any active Warrior.
         public float ShieldBaseDamageFromDefense()
         {
-            return IsActiveWarrior() ? Player.statDefense * DefenseToBaseDamage : 0f;
+            return IsActiveWarrior() ? finalDefense * DefenseToBaseDamage : 0f;
+        }
+
+        // The wall fell: Guard is gone with it (a chain of blows taken should not survive the
+        // grave, and neither should a Bastion half-armed).
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            Guard = 0;
+            guardDownTicks = 0;
         }
 
         // What the aura's PERCENTAGES come to, over the shield's base plus the defense's share:

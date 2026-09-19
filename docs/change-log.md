@@ -17,6 +17,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Auditoria de errores futuros (muerte, defensa final, el reporte mientras estas muerto)
+
+- Dueno: "no has detectado mas errores futuros o que podrian pasar para arreglarlos?". Barrido
+  de lo tocado hoy (sync MP, reporte de combate, escudo, Boss Checklist, stats en
+  PostUpdateEquips, aura sincronizada) buscando lo que fallaria en juego. Cuatro reales:
+  1. **Morir clavado disparaba la Represalia al reaparecer.** PostUpdate no corre mientras
+     estas muerto, asi que el Bastion quedaba pausado con lo absorbido (el golpe que te mato
+     incluido) y al reaparecer `!AuraUp` disparaba `Retaliate("SHIELD DOWN")` en el punto de
+     aparicion. GuardianSkillPlayer.Kill: temporizador, cuenta, aftershock y gracia a cero, sin
+     Represalia. GuardianPlayer.Kill: la Guardia a cero (el muro cayo). Kill corre en todos los
+     clientes: las copias remotas se limpian solas.
+  2. **Las Puertas sobrevivian a la muerte** (mismo motivo: el temporizador pausado volvia con
+     la llama al reaparecer). FighterSkillPlayer.Kill cierra tier, temporizador, gasto y
+     apertura sin ceremonia ni Gancho de cierre ni cooldown.
+  3. **El dano base del aura leia una defensa a medio construir.** statDefense es un
+     DefenseStat que se arma a lo largo de Player.Update; en PostUpdateEquips de
+     GuardianPlayer faltaban Temper (ShieldPlayer), el +8 de la promocion
+     (SubclassEffectsPlayer) y cualquier otro ModPlayer que corra despues (orden de carga:
+     Guardian < Shield < SubclassEffects). tML: "if the final value is needed, PostUpdate or
+     later". Ahora PostUpdate guarda `finalDefense` (el valor final del frame) y
+     ShieldBaseDamageFromDefense lo usa al frame siguiente: un frame de retraso invisible,
+     hasta 16 puntos de defensa (casi 3 de dano base) que antes faltaban.
+  4. **El reporte YOUR FIGHT no se congelaba si el jefe moria mientras reaparecias**
+     (PostUpdate no corre muerto): FightReportPlayer.Track() se llama desde PostUpdate y desde
+     UpdateDead. Si no, la tarjeta no salia (o salia con los ceros del siguiente combate).
+- Revisado y descartado (sin cambio): la atribucion del dano del aura (SimpleStrikeNPC marca
+  lastInteraction = Main.myPlayer en local y el handler DamageNPC marca al emisor en el
+  servidor: el medidor y el reparto de EXP ya lo cuentan); OnHurt es solo del cliente golpeado
+  (sin reflejo duplicado al sincronizar la promocion); los paquetes nuevos validan indice y
+  `active`; las copias remotas nunca golpean; el AdvancedSummoner "FAIL" de la suite completa
+  es powershell colgado al salir bajo carga (imprime "passed" y timeout lo mata a los 600 s),
+  no el test.
+- Pendiente (decision del dueno): los mundos de antes de la 0.4 no tienen la bandera de
+  Prototype vencido (Boss Checklist los mostrara como no derrotados aunque el Codice del
+  personaje si lo tenga); el Battle Tonic y el Warrior's Brew suman por clase y no tocan el
+  aura del escudo (se podria hacer que el Battle Tonic incluya ShieldDamage).
+- Tests: GuardianBastion (Kill de la postura sin Retaliate, Guard = 0), ShieldAura
+  (finalDefense en PostUpdate), FighterCombo (Kill cierra las Puertas sin CloseGate),
+  BossDamageMeter (PostUpdate y UpdateDead -> Track). Los cuatro rotos y atrapados. CHANGELOG
+  0.4 en las dos descripciones (Codice y el parrafo del Guardian comprimidos para caber);
+  errores comunes de las dos guias.
+
 ## 2026-09-18 - La Guardia es un escudo que se llena (no una barra)
 
 - Dueno: "que tal si en vez de una barra sea un escudo la barra de guardia, que sea un escudo

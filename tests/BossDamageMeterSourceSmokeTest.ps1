@@ -99,6 +99,9 @@ if ($report -notmatch 'BossDamageMeter\.IsFightNpc\(Main\.npc\[i\]\)') {
 if ($report -notmatch 'if \(Player\.whoAmI != Main\.myPlayer\)\s*\{\s*return;') {
     throw "The report counts on the local client only."
 }
+if ($report -notmatch 'public override void PostUpdate\(\) => Track\(\);' -or $report -notmatch 'public override void UpdateDead\(\) => Track\(\);') {
+    throw "The report must keep tracking while dead (PostUpdate does not run then): PostUpdate and UpdateDead both call Track()."
+}
 if ($report -notmatch 'if \(alive == null\)\s*\{\s*frozenElapsed = \(int\)\(Main\.GameUpdateCount - StartTick\);\s*Tracking = false;') {
     throw "When no fight NPC is alive the report freezes for the card to read."
 }
