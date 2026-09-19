@@ -127,6 +127,10 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void ModifyNPCLoot(NPCLoot npcLoot) => ConfigureLoot(npcLoot);
 
+        // The world remembers the kill (OnKill runs on the authority alone): the flag Boss
+        // Checklist reads, saved with the world and sent to every client.
+        public override void OnKill() => Systems.EterniaDownedBosses.MarkBeaten(Type);
+
         // ==============================================================================
         // AI
         // ==============================================================================

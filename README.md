@@ -17,6 +17,8 @@ mecánica, su arsenal y su forma de ganar poder.
   **Guardián** (Guerrero → Defensa, el del escudo) tiene ya su pase completo (18-09-2026) y su
   guía, a falta de jugarse en vivo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
+- 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
+  dependencia: Eternia carga igual sin él).
 
 ## Las guías
 

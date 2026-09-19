@@ -2433,5 +2433,10 @@ Mods: {
 				DisplayName: shield damage
 			}
 		}
+
+		BossChecklist: {
+			Prototype01.SpawnInfo: Use a [i:Eternia/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.
+			Prototype02.SpawnInfo: Use an [i:Eternia/AwakenedSoulCore] Awakened Soul Core in Hardmode (one at a time), crafted at a Mythril or Orichalcum Anvil from Prototype Cores and the mechanical Souls. The second, sturdier vessel.
+		}
 	}
 }

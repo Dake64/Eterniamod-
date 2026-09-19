@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Boss Checklist, integracion suave (los dos Prototype en su registro)
+
+- Dueno, punto 6 y ultimo de "haz todo en ese orden": registrar Prototype-01 y -02 en Boss
+  Checklist por Mod.Call, sin dependencia dura. Content/Systems/BossChecklistSupport.cs
+  (nuevo): en PostSetupContent, ModLoader.TryGetMod("BossChecklist") -- si no esta, vuelve en
+  silencio; si esta, dos llamadas "LogBoss" (Mod, nombre interno, progresion, Func<bool> downed,
+  tipo de NPC, y un diccionario con spawnItems y spawnInfo). Todo dentro de un try/catch que
+  registra en el log y sigue: un fallo del otro lado nunca rompe la carga. Sin using ni
+  referencia en build.txt: cada argumento es un tipo plano o un delegado.
+- Progresion (los valores de su BossTracker: Deerclops 6, Muro 7, Queen Slime 8, Twins 9):
+  Prototype-01 = 6.5 (entre Skeletron y el Muro, como en el Codice), Prototype-02 = 8.5 (tras
+  Queen Slime). Objetos de invocacion: Corrupted Soul Core y Awakened Soul Core.
+- La bandera "downed" tiene que ser DEL MUNDO (el Codice guarda muertes por personaje):
+  Content/Systems/EterniaDownedBosses.cs (nuevo) con DownedPrototype01/02, reseteo en
+  OnWorldLoad/Unload, SaveWorldData/LoadWorldData, NetSend/NetReceive (viajan con
+  MessageID.WorldData) y MarkBeaten(npcType), que PrototypeBoss.OnKill llama (OnKill corre solo
+  en la autoridad) y que en el servidor manda SendData(WorldData) para que todo cliente lo oiga.
+- El texto de invocacion es un LocalizedText (Boss Checklist ya no acepta strings):
+  Language.GetOrRegister($"Mods.{Mod.Name}.BossChecklist.{name}.SpawnInfo", () => literal), con
+  las dos claves anadidas a en-US.hjson en un bloque BossChecklist al final de Mods.Eternia
+  (staged sobre HEAD con el patron de siempre; el working copy conserva las lineas de tML sin
+  stagear). Nota: Mod.Name en runtime es "Eternia" (el log de tML: "Cargando mod: Eternia"),
+  aunque la carpeta y la clase sean ETERNIA; por eso el prefijo del hjson es Mods.Eternia y los
+  tags de objeto son [i:Eternia/CorruptedSoulCore].
+- Tests: BossChecklistSupport (nuevo: sin referencia ni using, TryGetMod con retorno silencioso,
+  try/catch con Warn, las dos llamadas con progresion/bandera/NPC/objeto, LogBoss posicional,
+  spawnItems y spawnInfo, GetOrRegister; la memoria del mundo entera; OnKill; las dos claves del
+  hjson en forma bloque o plana). Rotos la progresion, OnKill y una clave del hjson: atrapados.
+  CHANGELOG 0.4 y STATE en las dos descripciones; README (Estado).
+- Pendientes: probarlo con Boss Checklist instalado (el dueno). Si su API cambiara, el
+  try/catch lo deja en el log sin tocar la carga.
+
 ## 2026-09-18 - Berserker y Cursed Mage: sus stats en PostUpdateEquips, no en PostUpdate
 
 - Dueno, punto 5 de "haz todo en ese orden": el mismo fallo que tuvo el Combo del Peleador

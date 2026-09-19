@@ -59,7 +59,8 @@ STATE OF THE MOD (0.4) -- what works, honestly
   through a full two-client test.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
   and his shop, the Boss Codex and both Prototype bosses are playtested and work.
-- Every sprite is the mod's own. Saves are versioned and migrate across updates.
+- Every sprite is the mod's own. Saves are versioned and migrate across updates. With Boss
+  Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
 0.4 (2026-09-18)
@@ -97,14 +98,13 @@ CHANGELOG
   narrow screen or a big UI scale the row starts right of it.
 - Berserker and Cursed Mage: the Rage's and the Corruption's bonuses reach your attacks now
   (they only reached the tooltip).
+- Boss Checklist: with it loaded, Prototype-01 and -02 appear in its log in their place, with
+  the summon item and how to use it; the world remembers which of them it has beaten.
 0.3 (2026-09-17)
 - The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
-  (five named gates, one sacrifice at max Combo each, a ceremony that grows with the gate, a
-  real power-up with the tree and the armour extending it), the Combo branch working before
-  the promotion and as a melee stat, a ten-tile point-blank, an accelerating window drain and
-  a new readout, three hardmode sets with their own looks. The stats panel (bulk spending,
-  relevance per class, one source for every number) and the Soul page as a character sheet.
-  Every sprite relit. Full notes: docs/change-log.md on GitHub.
+  (five named gates, a sacrifice at max Combo each, the tree and the armour extending them),
+  the Combo branch as a melee stat before the promotion, three hardmode sets, the stats panel
+  and the Soul page as a character sheet. Full notes: docs/change-log.md on GitHub.
 0.2 (2026-09-16)
 - First Steps for new characters, thirteen fists with their own signature and punch, the EXP
   bar clear of the open inventory, the Eternal's warning about unfinished subclasses.
