@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - La guia del Guardian, con la forma de la del Espadachin
+
+- Dueno: "dame la guia del escudero como la del espadachin". docs/guardian-guide.md se reescribe
+  con las catorce secciones de docs/swordsman-guide.md, en el mismo orden y con el mismo tono
+  ("como si vieras un video"): que eres; como te conviertes (afinidad de Defensa la mayor, el
+  Eternal "Read my soul"; la rama ya moldea el aura antes de la promocion); la configuracion
+  obligatoria (la tecla Class Skill, la M); la barra (como se carga la Guardia, con los
+  multiplicadores); la Q (Bastion y Represalia, con los textos que avisan); los 3 niveles; el
+  arbol (tabla de 19 nodos + keystone, 88 puntos: 19 + 61 + 8); stats; escudos por etapa (con
+  como se consigue cada uno y la pista de la columna TIME del Codice); armadura y accesorios (la
+  escalera con recetas y defensa, la familia con el diagrama, y la lista de que accesorios
+  vanilla cuentan: "todo el dano" si, melee y crit no); el bucle de combate (grupos, jefe, desde
+  Plantera, desde Moon Lord, cuando NO clavar, la tarjeta YOUR FIGHT como hoja de balance);
+  errores comunes; y la progresion jefe a jefe pre-HM y HM con la columna de accesorios vanilla
+  (los de un tanque: Obsidian/Ankh Shield, Frozen Turtle Shell, Paladin's Shield, Charm of Myths,
+  Celestial Stone/Shell, Destroyer Emblem), las invocaciones de los dos Prototype y lo que
+  sueltan, y el aviso del Muro (Training Shield, 2 de oro en el Eternal).
+- Correcciones al pasar todo por el codigo: la rama cuesta 88 (la guia vieja decia "orden
+  sugerido" sin total); se quita la linea "el aura pega +10/+20 % y llega +12/+24 % mas lejos
+  por nivel" (no existe en GuardianPlayer: los niveles solo cambian el reflejo y la Represalia);
+  Last Bastion cura 2 de vida la mitad de los pulsos; el radio de la Represalia no crece con el
+  nivel (usa ReflectRadius fijo x1.5 = 17 bloques; x2 con el Aegis, x1.25 con Rampart); el
+  Training Shield cuesta 2 de oro y solo lo usa un Guardian; los sets suman +4/+6/+4 de defensa
+  por pieza (Wardplate 64, Aegis Bulwark 74, Rampart 93).
+- Sin cambios de codigo ni de descripciones (docs no van en el .tmod). El test ModMetadata sigue
+  exigiendo el enlace del README a la guia.
+
 ## 2026-09-18 - Boss Checklist, integracion suave (los dos Prototype en su registro)
 
 - Dueno, punto 6 y ultimo de "haz todo en ese orden": registrar Prototype-01 y -02 en Boss
