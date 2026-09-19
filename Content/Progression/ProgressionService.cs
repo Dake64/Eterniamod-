@@ -81,13 +81,9 @@ namespace Eternia.Content.Progression
                 return false;
             }
 
-            foreach (string prerequisite in
-                PassiveRegistry.GetPrerequisites(soul.ActiveSoul, passive))
+            if (!PassiveRegistry.PrerequisitesMet(soul.ActiveSoul, passive, stats.UnlockedPassives))
             {
-                if (!stats.UnlockedPassives.Contains(prerequisite))
-                {
-                    return false;
-                }
+                return false;
             }
 
             level.passivePoints -= passive.Cost;

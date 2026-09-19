@@ -59,6 +59,29 @@ namespace Eternia.Content.Passives
         public static List<List<PassiveNode>> BuildTiers(
             List<PassiveNode> branch)
         {
+            // A branch with an explicit shape (the Elementalist's fan: Flux, then one chain
+            // per element side by side, then the merge) is laid out by its own Tier values,
+            // in list order within a tier.
+            if (branch.Count > 0 && branch[0].HasExplicitShape)
+            {
+                var explicitTiers = new SortedDictionary<int, List<PassiveNode>>();
+
+                foreach (PassiveNode node in branch)
+                {
+                    int ring = node.HasExplicitShape ? node.Tier : int.MaxValue;
+
+                    if (!explicitTiers.TryGetValue(ring, out List<PassiveNode> nodes))
+                    {
+                        nodes = new List<PassiveNode>();
+                        explicitTiers[ring] = nodes;
+                    }
+
+                    nodes.Add(node);
+                }
+
+                return new List<List<PassiveNode>>(explicitTiers.Values);
+            }
+
             int style =
                 branch.Count > 0 ? BranchStyle(branch[0].AffinityType) : 0;
 
@@ -160,6 +183,13 @@ namespace Eternia.Content.Passives
             if (node == null)
             {
                 return new List<string>();
+            }
+
+            // An explicit shape names its own prerequisites (a chain's previous node, or
+            // the whole fan for a merge).
+            if (node.Requires != null)
+            {
+                return new List<string>(node.Requires);
             }
 
             List<List<PassiveNode>> tiers =
@@ -1469,133 +1499,129 @@ new List<PassiveNode>()
     new List<PassiveNode>()
 {
     // =================================================
-    // ELEMENTAL -- ONE branch, the Elementalist's, with the five elements inside it.
+    // ELEMENTAL -- ONE branch, the Elementalist's, shaped as a FAN.
     //
     // Owner, 2026-09-19: "el arbol de pasivas tiene que haber 3 rutas: infinity, elemental y
-    // curse; en el elemental poner las afinidades de elementos juntos". Until then each
-    // element (Fire, Ice, Lightning, Wind, Earth) was an affinity SPOKE of its own -- three
-    // real nodes each, and PadBranchesTo stretched every one of them to twenty with sixteen
-    // filler nodes and a nameless keystone: 160 nodes on the Mage's tree, 85 of them filler,
-    // and the collision that crashed the tree (the generated names wrapped). Now the fifteen
-    // element nodes are hand nodes of the Elemental affinity, ordered so the lattice
-    // (BuildTiers: list order, tiers of 1-1-2-1-3-1...) reads as a climb: Flux opens, the five
-    // elements' first nodes, the second ranks around Momentum Shift, the masteries, Grand
-    // Attunement -- eighteen hand nodes, one path node, the Cataclysm keystone: twenty.
-    // ElementalistPlayer / ElementalAffinityGlobalProjectile read the element nodes BY NAME,
-    // so nothing they do changes; every point here still feeds the Elemental affinity.
+    // curse; en el elemental poner las afinidades de elementos juntos", then "despues del
+    // Elemental Flux esa se divida, 1 para cada elemento". So this branch declares its own
+    // shape (Tier / Requires, see PassiveNode) instead of the lattice:
+    //
+    //   ring 0  Elemental Flux                      the opener
+    //   ring 1  Kindling  Frost Touch  Static Charge  Zephyr  Stone Skin      one per element
+    //   ring 2  Ember Fury  Deep Freeze  Chain Master  Gale Force  Tremor    each needs its own
+    //   ring 3  Pyromancer  Absolute Zero  Tempest  Tempest Winds  Tectonic  first rank
+    //   ring 4  Momentum Shift   -- needs ANY ONE mastery: finish one element and go on
+    //   ring 5  Grand Attunement
+    //   ring 6  Elemental Adept (the path node)   ring 7  CATACLYSM (the keystone)
+    //
+    // A chain's node needs only the node below it in ITS element, so a Mage specialises in
+    // one element (6 points to its mastery) or spreads across several. Every node feeds the
+    // Elemental affinity; ElementalistPlayer / ElementalAffinityGlobalProjectile read the
+    // element nodes BY NAME, so nothing they do changes. (Until today the five elements were
+    // spokes of their own, padded to twenty each with filler: 160 nodes, and the collision
+    // that crashed the tree.)
     // =================================================
 
-    // Tier 0: the opener.
     new PassiveNode(
         "Elemental Flux",
         "Hardmode: swap your element much faster",
         2, "Elemental", 4, "", 440, 140
-    ),
+    ) { Tier = 0 },
 
-    // Tier 1: fire opens the elements.
+    // --- Ring 1: the five elements open, side by side, each off Flux ---
     new PassiveNode(
         "Kindling",
         "+6% magic damage",
         1, "Elemental", 3, "Elemental Flux", 40, 140
-    ),
-
-    // Tier 2 (a pair): ice and lightning.
+    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Frost Touch",
         "+6% magic damage",
-        1, "Elemental", 3, "Kindling", 120, 140
-    ),
+        1, "Elemental", 3, "Elemental Flux", 120, 140
+    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Static Charge",
         "+6% magic damage",
-        1, "Elemental", 3, "Kindling", 200, 140
-    ),
-
-    // Tier 3: wind.
+        1, "Elemental", 3, "Elemental Flux", 200, 140
+    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Zephyr",
         "+5% magic damage, -5% mana cost",
-        1, "Elemental", 3, "Frost Touch", 280, 140
-    ),
-
-    // Tier 4 (the wide gate): earth, and the second ranks of fire and ice.
+        1, "Elemental", 3, "Elemental Flux", 280, 140
+    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Stone Skin",
         "+5 defense",
-        1, "Elemental", 3, "Zephyr", 360, 140
-    ),
+        1, "Elemental", 3, "Elemental Flux", 360, 140
+    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
+
+    // --- Ring 2: the second rank of each element, off its own first ---
     new PassiveNode(
         "Ember Fury",
         "+8% magic damage - Fire affinity: burn lasts longer",
-        2, "Elemental", 5, "Zephyr", 40, 250
-    ),
+        2, "Elemental", 5, "Kindling", 40, 250
+    ) { Tier = 2, Requires = new[] { "Kindling" } },
     new PassiveNode(
         "Deep Freeze",
         "+10% magic crit - Ice affinity: slows harder",
-        2, "Elemental", 5, "Zephyr", 120, 250
-    ),
-
-    // Tier 5: the mechanic deepens.
-    new PassiveNode(
-        "Momentum Shift",
-        "Hardmode: swapping element grants a brief magic surge",
-        3, "Elemental", 5, "Stone Skin", 440, 250
-    ),
-
-    // Tiers 6-7: the second ranks of lightning and wind.
+        2, "Elemental", 5, "Frost Touch", 120, 250
+    ) { Tier = 2, Requires = new[] { "Frost Touch" } },
     new PassiveNode(
         "Chain Master",
         "+8% magic damage - Lightning affinity: arcs on every hit",
-        2, "Elemental", 5, "Momentum Shift", 200, 250
-    ),
+        2, "Elemental", 5, "Static Charge", 200, 250
+    ) { Tier = 2, Requires = new[] { "Static Charge" } },
     new PassiveNode(
         "Gale Force",
         "-10% mana cost - Wind affinity: extra pierce",
-        2, "Elemental", 5, "Chain Master", 280, 250
-    ),
-
-    // Tier 8 (a pair): earth's second rank and fire's mastery.
+        2, "Elemental", 5, "Zephyr", 280, 250
+    ) { Tier = 2, Requires = new[] { "Zephyr" } },
     new PassiveNode(
         "Tremor",
         "+8% magic damage - Earth affinity: bigger rock bursts",
-        2, "Elemental", 5, "Gale Force", 360, 250
-    ),
+        2, "Elemental", 5, "Stone Skin", 360, 250
+    ) { Tier = 2, Requires = new[] { "Stone Skin" } },
+
+    // --- Ring 3: the masteries ---
     new PassiveNode(
         "Pyromancer",
         "+10% magic damage - Fire affinity: bigger bonus vs burning foes",
-        3, "Elemental", 7, "Gale Force", 40, 360
-    ),
-
-    // Tier 9: ice's mastery.
+        3, "Elemental", 7, "Ember Fury", 40, 360
+    ) { Tier = 3, Requires = new[] { "Ember Fury" } },
     new PassiveNode(
         "Absolute Zero",
         "+8% magic damage - Ice affinity: freezes far more often",
-        3, "Elemental", 7, "Tremor", 120, 360
-    ),
-
-    // Tier 10 (the wide gate): the last three masteries.
+        3, "Elemental", 7, "Deep Freeze", 120, 360
+    ) { Tier = 3, Requires = new[] { "Deep Freeze" } },
     new PassiveNode(
         "Tempest",
         "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc",
-        3, "Elemental", 7, "Absolute Zero", 200, 360
-    ),
+        3, "Elemental", 7, "Chain Master", 200, 360
+    ) { Tier = 3, Requires = new[] { "Chain Master" } },
     new PassiveNode(
         "Tempest Winds",
         "+12% magic damage - Wind affinity: even faster projectiles",
-        3, "Elemental", 7, "Absolute Zero", 280, 360
-    ),
+        3, "Elemental", 7, "Gale Force", 280, 360
+    ) { Tier = 3, Requires = new[] { "Gale Force" } },
     new PassiveNode(
         "Tectonic",
         "+8 defense, +10% magic damage - Earth affinity: larger explosions",
-        3, "Elemental", 7, "Absolute Zero", 360, 360
-    ),
+        3, "Elemental", 7, "Tremor", 360, 360
+    ) { Tier = 3, Requires = new[] { "Tremor" } },
 
-    // Tier 11: the summit before the keystone (then one path node, then Cataclysm).
+    // --- Ring 4: the merge -- one finished element is enough ---
+    new PassiveNode(
+        "Momentum Shift",
+        "Hardmode: swapping element grants a brief magic surge",
+        3, "Elemental", 5, "Pyromancer", 440, 250
+    ) { Tier = 4, RequiresAny = true, Requires = new[] { "Pyromancer", "Absolute Zero", "Tempest", "Tempest Winds", "Tectonic" } },
+
+    // --- Ring 5: the summit before the path node and Cataclysm ---
     new PassiveNode(
         "Grand Attunement",
         "Hardmode: even faster swaps, and the surge is stronger and lasts longer",
-        4, "Elemental", 6, "Tectonic", 440, 360
-    ),
+        4, "Elemental", 6, "Momentum Shift", 440, 360
+    ) { Tier = 5, Requires = new[] { "Momentum Shift" } },
 
     // CURSE
 
@@ -2271,6 +2297,29 @@ new List<PassiveNode>()
             return refund;
         }
 
+        // THE ONE RULE FOR "CAN I TAKE IT": every prerequisite owned -- or, for a merge that
+        // RequiresAny (the node after the Elementalist's fan), any one of them. The unlock,
+        // the card's state and the connectors' colour all ask here, so they never disagree.
+        public static bool PrerequisitesMet(
+            SoulId soul,
+            PassiveNode node,
+            ICollection<string> unlocked)
+        {
+            List<string> prerequisites = GetPrerequisites(soul, node);
+
+            if (prerequisites.Count == 0)
+            {
+                return true;
+            }
+
+            if (node.RequiresAny)
+            {
+                return prerequisites.Exists(unlocked.Contains);
+            }
+
+            return prerequisites.TrueForAll(unlocked.Contains);
+        }
+
         // =====================================================
         // BRANCH PADDING
         // =====================================================
@@ -2430,6 +2479,11 @@ new List<PassiveNode>()
                 string previous = branch[have - 1].Name;
                 int previousCost = branch[have - 1].Cost;
 
+                // An explicit shape continues ring by ring: the path node and the keystone
+                // each need only the node before them.
+                bool explicitShape = branch[0].HasExplicitShape;
+                int nextTier = explicitShape ? branch[have - 1].Tier + 1 : -1;
+
                 // Minor "path" nodes fill the branch up to one short of the target.
                 // They always cost 1 and grant 2 affinity: they used to cost up to 2
                 // for 1 affinity, which made the back half of every branch a dead
@@ -2449,6 +2503,12 @@ new List<PassiveNode>()
                             2,
                             previous);
                     minor.Kind = PassiveKind.Minor;
+
+                    if (explicitShape)
+                    {
+                        minor.Tier = nextTier++;
+                        minor.Requires = new[] { previous };
+                    }
 
                     additions.Add(minor);
                     previous = name;
@@ -2471,6 +2531,12 @@ new List<PassiveNode>()
                         3,
                         previous);
                 keystone.Kind = PassiveKind.Keystone;
+
+                if (explicitShape)
+                {
+                    keystone.Tier = nextTier;
+                    keystone.Requires = new[] { previous };
+                }
 
                 additions.Add(keystone);
             }

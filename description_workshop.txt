@@ -102,7 +102,7 @@ CHANGELOG
 - The Mage's passive tree never drew (two generated nodes shared a name, the panel died and
   took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page
   that fails to draw now says so in chat instead of hiding the mouse. The Mage's tree is
-  three routes now (Elemental, Curse, Infinity), the five elements inside Elemental. The
+  three routes now (Elemental, Curse, Infinity); Elemental opens into one chain per element. The
   menu key is P (it
   was M, the game's full map: one press opened both); Change Note is N (R is Quick Mount).
 0.3 (2026-09-17)

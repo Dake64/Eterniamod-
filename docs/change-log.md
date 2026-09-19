@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - La rama Elemental es un abanico: Flux, y despues una cadena por elemento
+
+- Dueno: "me gustaria que dentro del elementalista, despues del Elemental Flux, esa se divida
+  en 4, 1 para cada elemento". (Son cinco elementos -- Fuego, Hielo, Rayo, Viento, Tierra -- y
+  el abanico tiene cinco cadenas; si sobra uno, se dice cual.) La celosia normal (BuildTiers:
+  orden de lista, escalones 1-2-1 donde cada nodo exige TODO el escalon anterior) no puede
+  expresar "una cadena por elemento", asi que la rama declara su propia forma.
+- PassiveNode gana `Tier` (anillo, -1 = celosia), `Requires` (prerrequisitos explicitos) y
+  `RequiresAny` (basta uno). PassiveRegistry: BuildTiers agrupa por Tier cuando el primer nodo
+  de la rama lo declara; GetPrerequisites devuelve Requires si existe; **PrerequisitesMet**
+  (soul, node, unlocked) es LA regla unica de "puedo cogerlo" (todos, o cualquiera si
+  RequiresAny) y la usan TryUnlockPassive, el estado de la tarjeta y el color de los
+  conectores; PadBranchesTo continua la forma anillo a anillo (nodo de camino y keystone con
+  Requires = el anterior). El tooltip dice "Requires ANY ONE of:" en el merge.
+- La forma de Elemental (20 nodos):
+    anillo 0  Elemental Flux
+    anillo 1  Kindling  Frost Touch  Static Charge  Zephyr  Stone Skin   (cada uno pide Flux)
+    anillo 2  Ember Fury  Deep Freeze  Chain Master  Gale Force  Tremor  (cada uno pide SU 1.o)
+    anillo 3  Pyromancer  Absolute Zero  Tempest  Tempest Winds  Tectonic (cada uno pide SU 2.o)
+    anillo 4  Momentum Shift -- pide CUALQUIER dominio: terminas un elemento y sigues
+    anillo 5  Grand Attunement;  anillo 6  Elemental Adept;  anillo 7  Cataclysm
+  Un especialista llega a la keystone con 2 + 6 (una cadena) + 3 + 4 + 1 + 5 = 21 puntos;
+  cada cadena extra son 6 mas. Los nombres no cambian (el Elementalista los lee por nombre);
+  cada nodo sigue sumando Elemental.
+- Dibujo: BuildLayouts coloca cada anillo en su carril perpendicular (5 carriles de 216 px:
+  las cadenas quedan como cinco columnas paralelas con sus conectores rectos, y las cinco
+  lineas convergen en Momentum Shift). Los radios vecinos (Curse a 120 grados) quedan a mas de
+  700 px del borde del abanico.
+- Aviso: el Guerrero tiene un "Tremor" (nodo de Defensa, 18-09) y el Mago otro ("Tremor" de
+  Tierra, desde el 12-07); los nombres son unicos POR ALMA, pero UnlockedPassives es una lista
+  plana de nombres, asi que un personaje que cambie de Alma con uno desbloqueado veria el otro
+  como suyo. Sin efecto hoy (HasDefensePassive exige Guerrero activo; el Elementalista lee
+  Tectonic/Tremor por nombre solo promovido); pendiente renombrar uno si molesta.
+- Tests: ElementalBranches ampliado (orden de los 18, la forma nodo a nodo con anillo y
+  prerrequisitos, el merge con RequiresAny y los cinco dominios, la maquinaria: campos,
+  BuildTiers, GetPrerequisites, PrerequisitesMet en los tres consumidores, PadBranchesTo, el
+  tooltip). Rotos Deep Freeze apuntando a Kindling, el merge sin RequiresAny y TryUnlockPassive
+  sin la regla: atrapados. PassiveTreeNames, Depth, V1Visibility y RuntimeEffects en verde.
+
 ## 2026-09-19 - El arbol del Mago: tres rutas, y los elementos dentro de la Elemental
 
 - Dueno: "el arbol de pasivas tiene que haber 3 rutas: el infinity, el elemental y el curse; en

@@ -41,6 +41,24 @@
         public string RequiredPassive;
 
         // =================================================
+        // EXPLICIT SHAPE (2026-09-19: the Elementalist's fan)
+        // =================================================
+        // A branch is normally a lattice built from list order (PassiveRegistry.BuildTiers);
+        // these three let a branch declare its own shape instead. Tier is the ring the node
+        // sits on (0 = first, next to the hub); Requires is the exact set of nodes it needs,
+        // and RequiresAny makes that set "any one of" instead of "all of" -- the merge after
+        // a fan, where finishing ONE element is enough to go on. A branch uses explicit
+        // shape when its first node has a Tier; PadBranchesTo continues it for the path
+        // node and the keystone.
+        public int Tier = -1;
+
+        public string[] Requires;
+
+        public bool RequiresAny;
+
+        public bool HasExplicitShape => Tier >= 0;
+
+        // =================================================
         // POSITION
         // =================================================
 

@@ -660,8 +660,7 @@ namespace Eternia.Content.UI
                     stats.UnlockedPassives.Contains(layout.Node.Name);
 
                 bool ready =
-                    prereqs.TrueForAll(
-                        pr => stats.UnlockedPassives.Contains(pr));
+                    PassiveRegistry.PrerequisitesMet(activeSoul, layout.Node, stats.UnlockedPassives);
 
                 List<Point> parents = new List<Point>();
 
@@ -1416,13 +1415,9 @@ namespace Eternia.Content.UI
             SoulId soul =
                 Main.LocalPlayer.GetModPlayer<EterniaPlayer>().ActiveSoul;
 
-            foreach (string prerequisite in
-                PassiveRegistry.GetPrerequisites(soul, passive))
+            if (!PassiveRegistry.PrerequisitesMet(soul, passive, stats.UnlockedPassives))
             {
-                if (!stats.UnlockedPassives.Contains(prerequisite))
-                {
-                    return PassiveState.Locked;
-                }
+                return PassiveState.Locked;
             }
 
             if (level.passivePoints < passive.Cost)
@@ -1474,7 +1469,7 @@ namespace Eternia.Content.UI
             }
             else if (prereqs.Count > 1)
             {
-                yield return "Requires ALL of:";
+                yield return passive.RequiresAny ? "Requires ANY ONE of:" : "Requires ALL of:";
 
                 foreach (string pr in prereqs)
                 {

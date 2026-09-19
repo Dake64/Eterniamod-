@@ -38,10 +38,16 @@ if ($registry -notmatch "tiers\[t - 1\]\.ConvertAll") {
     throw "GetPrerequisites should return every node of the previous tier."
 }
 
-# Unlocking must require ALL prerequisites, not just a single previous node.
-if ($service -notmatch "PassiveRegistry\.GetPrerequisites\(soul\.ActiveSoul, passive\)" -or
+# Unlocking must require the derived prerequisites (all of them; any one for a merge that
+# declares RequiresAny -- the Elementalist's fan, 2026-09-19), never a single stale
+# RequiredPassive. Since the fan the gate is PassiveRegistry.PrerequisitesMet, which asks
+# GetPrerequisites and applies the rule.
+if ($service -notmatch "PassiveRegistry\.PrerequisitesMet\(soul\.ActiveSoul, passive, stats\.UnlockedPassives\)" -or
     $service -match "passive\.RequiredPassive") {
-    throw "ProgressionService should gate unlocks on all GetPrerequisites, not a single RequiredPassive."
+    throw "ProgressionService should gate unlocks on PrerequisitesMet (all GetPrerequisites, or any one for RequiresAny), not a single RequiredPassive."
+}
+if ($registry -notmatch "prerequisites\.TrueForAll\(unlocked\.Contains\)") {
+    throw "PrerequisitesMet should demand every prerequisite unless the node says RequiresAny."
 }
 
 # The UI state check and the connectors both use the derived prerequisites.
