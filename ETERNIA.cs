@@ -30,7 +30,20 @@ namespace ETERNIA
 
         // A Warrior's fist put a debuff on an NPC (client -> server): the server lifts the
         // immunity and applies it, as the bleed does. See FistEffects.
-        InflictDebuff
+        InflictDebuff,
+
+        // --- 0.4: what the other clients must SEE ----------------------------------------
+        // A player's locked promotions (client -> server -> every other client), on join and
+        // on change: without them a remote copy of a Guardian is a plain Warrior. SubclassPlayer.
+        SubclassSync,
+
+        // The Peleador opened a gate (client -> server -> every other client): tier, the Combo
+        // spent, the timer -- so the flame, the rings and the pillar show on every screen.
+        GateOpened,
+
+        // The Escudero planted the shield or the Bastion returned (client -> server -> every
+        // other client): the stance's gold ring and outline, the shockwave and the word.
+        Bastion
     }
 
     public class ETERNIA : Mod
@@ -155,6 +168,90 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         Eternia.Content.Items.Weapons.Fighter.FistEffects.Receive(target, buff, ticks);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.SubclassSync:
+                {
+                    int who = reader.ReadByte();
+                    string warrior = reader.ReadString();
+                    string mage = reader.ReadString();
+                    string ranger = reader.ReadString();
+                    string summoner = reader.ReadString();
+
+                    // The server never trusts the index a client claims: the sender IS the player.
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers)
+                    {
+                        break;
+                    }
+
+                    var subclass = Main.player[who].GetModPlayer<SubclassPlayer>();
+                    subclass.ReceiveLocks(warrior, mage, ranger, summoner);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        subclass.SyncPlayer(toWho: -1, fromWho: whoAmI, newPlayer: false);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.GateOpened:
+                {
+                    int who = reader.ReadByte();
+                    int gate = reader.ReadByte();
+                    int spent = reader.ReadInt16();
+                    int ticksLeft = reader.ReadInt16();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<FighterSkillPlayer>().ReceiveGate(gate, spent, ticksLeft);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        FighterSkillPlayer.SendGate(this, who, gate, spent, ticksLeft, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.Bastion:
+                {
+                    int who = reader.ReadByte();
+                    byte mode = reader.ReadByte();
+                    int value = reader.ReadInt32();
+                    int radius = reader.ReadInt16();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<GuardianSkillPlayer>().ReceiveBastion(mode, value, radius);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        GuardianSkillPlayer.SendBastion(this, who, mode, value, radius, ignoreClient: whoAmI);
                     }
 
                     break;

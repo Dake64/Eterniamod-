@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 
+using ETERNIA;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameInput;
@@ -224,6 +225,58 @@ namespace Eternia.Content.Players
                 FighterGates.BoneShakeOff(Player);
             }
 
+            Ceremony(gate);
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                GateOpeningUI.Fire(gate, spent, Player.Center);
+
+                // The other clients open the same gate on their copy of you (0.4, MP sync):
+                // the flame, the rings and the pillar were the owner's screen alone.
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    SendGate(Mod, Player.whoAmI, gate, GateSpent, GateTicksLeft, ignoreClient: -1);
+                }
+            }
+        }
+
+        // --- Multiplayer: the gate on every screen (0.4) --------------------------------------
+        // ProcessTriggers runs on the owner's client alone, so a gate opened there stayed there:
+        // every other client's copy of the Peleador kept GateTier 0 and showed nothing. The
+        // owner sends the gate it opened (tier, the Combo spent, the timer as it left it); the
+        // server relays; every other copy sets the same state and runs the same ceremony, and
+        // then counts the same timer down on its own (CloseGate's Gancho stays the owner's).
+        public static void SendGate(Mod mod, int who, int gate, int spent, int ticksLeft, int ignoreClient)
+        {
+            ModPacket packet = mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.GateOpened);
+            packet.Write((byte)who);
+            packet.Write((byte)gate);
+            packet.Write((short)System.Math.Clamp(spent, 0, short.MaxValue));
+            packet.Write((short)System.Math.Clamp(ticksLeft, 0, short.MaxValue));
+            packet.Send(-1, ignoreClient);
+        }
+
+        public void ReceiveGate(int gate, int spent, int ticksLeft)
+        {
+            if (Player.whoAmI == Main.myPlayer || gate < 1 || gate > FighterGates.Count || ticksLeft <= 0)
+            {
+                return;
+            }
+
+            GateTier = gate;
+            GateSpent = System.Math.Min(spent, FighterGates.SpentCap);
+            GateTicksLeft = ticksLeft;
+            GateDuration = ticksLeft;
+            openingTicks = GateOpeningUI.TicksFor(gate);
+
+            Ceremony(gate);
+        }
+
+        // The world side of the opening, on every client: the sounds and the rings thrown
+        // outward. (The screen side -- the wash, the words -- is GateOpeningUI, the owner's.)
+        private void Ceremony(int gate)
+        {
             SoundEngine.PlaySound(
                 SoundID.Item74 with { Volume = 0.6f + 0.1f * gate, Pitch = 0.2f - 0.12f * gate },
                 Player.position);
@@ -259,11 +312,6 @@ namespace Eternia.Content.Players
 
                     d.noGravity = true;
                 }
-            }
-
-            if (Player.whoAmI == Main.myPlayer)
-            {
-                GateOpeningUI.Fire(gate, spent, Player.Center);
             }
         }
 

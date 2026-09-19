@@ -17,6 +17,49 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-18 - Multiplayer: lo que los otros clientes VEN (promocion, puertas, Bastion, aura)
+
+- Dueno, punto 4 de "haz todo en ese orden": sincronizar el estado visual del Guardian y del
+  Peleador para que los otros clientes lo vean. La raiz era mas honda que las posturas:
+  SubclassPlayer.CurrentSubclass se deriva cada frame del Alma (el accesorio, que vanilla
+  sincroniza), del hardmode y de las afinidades (que nadie sincroniza) -- y de la PROMOCION
+  BLOQUEADA, que decide sola una vez promovido y que solo vivia en el save del jugador. La
+  copia remota de un Guardian resolvia a Warrior a secas: IsActiveGuardian() / IsActiveFighter()
+  decian que no, y nada del Bastion ni de las puertas podia mostrarse jamas para otro.
+- Tres mensajes nuevos en EterniaMessageType (ETERNIA.HandlePacket; el servidor nunca se fia del
+  indice que dice el cliente, who = whoAmI, y reenvia a todos menos al emisor):
+  - SubclassSync: los cuatro bloqueos (Warrior/Mage/Ranger/Summoner) por el patron de tML
+    (SyncPlayer al entrar en ambas direcciones, CopyClientState + SendClientChanges cuando
+    cambia uno, ReceiveLocks pasa cada nombre por SanitizeLockedPromotion).
+  - GateOpened: FighterSkillPlayer.OpenGate se parte en estado + Ceremony(gate) (sonidos y
+    anillos, en todos los clientes); el dueno dispara GateOpeningUI y envia (tier, Combo
+    gastado, temporizador como quedo); ReceiveGate pone el mismo estado y corre la ceremonia
+    en la copia remota, que despues cuenta su propio temporizador (el Gancho del Ocaso sigue
+    siendo del dueno: guardado por whoAmI).
+  - Bastion (modos BastionPlanted / BastionReturned): Plant se parte en PlantState(duration) +
+    PlantCeremony(); Retaliate comparte RetaliationCeremony(damage, radius). El dueno envia el
+    plantado (con su duracion) y CADA Represalia (dano y alcance, la termine lo que la termine).
+    Regla: una copia remota NUNCA decide ni golpea -- PostUpdate en copia remota solo corre
+    RemoteTick (luz, chispas, temporizador hasta su ultimo tick y una gracia de 120 ticks; si
+    la palabra del dueno no llega, termina en silencio). Sin esa regla, el temporizador de la
+    copia remota y el paquete del dueno disparaban DOS ceremonias.
+- DefensiveAuraProjectile: la parte del radio que es del dueno (arbol, accesorios, Bastion) va
+  en ai[1] (netUpdate cuando se mueve mas de 8 px; la marea de Luminite y la noche de
+  Nightfall leen el reloj del mundo y cada cliente las multiplica solo); los pulsos que
+  aterrizan cuentan en ai[2] y la copia remota, al ver moverse la cuenta (localAI[2]), hace el
+  flash y el tic igual que el dueno. Antes la copia remota dibujaba el anillo pequeno y sin
+  flash nunca.
+- OnHurt es solo del cliente golpeado (doc de tML), asi que sincronizar la promocion no
+  duplica el reflejo. Kill corre en todos los clientes: FightReportPlayer.Kill cuenta solo con
+  whoAmI == myPlayer.
+- Tests: MultiplayerVisualSync (nuevo, 5 secciones: mensajes, bloqueos, puerta, Bastion y la
+  regla de la copia remota, anillo del aura); rotos el relay del servidor, RemoteTick con una
+  Represalia y el netUpdate del flash: atrapados. GuardianBastion ajustado al refactor
+  (PlantState, RetaliationCeremony, Held Ground sobre `duration`). CHANGELOG 0.4 y STATE en las
+  dos descripciones.
+- Pendientes: sigue sin la prueba real con dos clientes (el dueno). Las afinidades y el arbol
+  no viajan (no hacen falta para lo visible: el radio viaja ya resuelto).
+
 ## 2026-09-18 - YOUR FIGHT: la tarjeta de tu combate bajo el medidor de dano
 
 - Dueno, para la 0.4, punto 3 de "haz todo en ese orden": al morir el jefe, una tarjeta con

@@ -117,9 +117,10 @@ namespace Eternia.Content.Players
             DamageTaken += info.Damage;
         }
 
+        // Kill runs on every client for every player; only your own fight counts here.
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
-            if (Tracking)
+            if (Tracking && Player.whoAmI == Main.myPlayer)
             {
                 Deaths++;
             }

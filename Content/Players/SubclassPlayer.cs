@@ -1,3 +1,4 @@
+using ETERNIA;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Terraria;
@@ -142,6 +143,59 @@ namespace Eternia.Content.Players
                     lockedSummonerPromotion = promotion;
                     break;
             }
+        }
+
+        // --- Multiplayer: the locked promotion travels (0.4) --------------------------------
+        // CurrentSubclass is derived every frame from the Soul (the accessory, which vanilla
+        // syncs), hardmode, and the affinities (which nothing syncs) -- and from the LOCKED
+        // promotion, which decides alone once you are promoted. Every client holds a copy of
+        // every player and derives the same way, and without the lock its copy of a Guardian
+        // resolved to a plain Warrior: IsActiveGuardian() / IsActiveFighter() said no on remote
+        // copies, so nothing of the Bastion or the gates could ever show for anyone else. The
+        // four locks go out on join (SyncPlayer, both ways) and whenever one changes
+        // (SendClientChanges), tML's own pattern; ETERNIA.HandlePacket lands them.
+        public override void SyncPlayer(int toWho, int fromWho, bool newPlayer)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.SubclassSync);
+            packet.Write((byte)Player.whoAmI);
+            packet.Write(lockedWarriorPromotion ?? ClassPromotionRules.None);
+            packet.Write(lockedMagePromotion ?? ClassPromotionRules.None);
+            packet.Write(lockedRangerPromotion ?? ClassPromotionRules.None);
+            packet.Write(lockedSummonerPromotion ?? ClassPromotionRules.None);
+            packet.Send(toWho, fromWho);
+        }
+
+        public override void CopyClientState(ModPlayer targetCopy)
+        {
+            var clone = (SubclassPlayer)targetCopy;
+            clone.lockedWarriorPromotion = lockedWarriorPromotion;
+            clone.lockedMagePromotion = lockedMagePromotion;
+            clone.lockedRangerPromotion = lockedRangerPromotion;
+            clone.lockedSummonerPromotion = lockedSummonerPromotion;
+        }
+
+        public override void SendClientChanges(ModPlayer clientPlayer)
+        {
+            var clone = (SubclassPlayer)clientPlayer;
+
+            if (clone.lockedWarriorPromotion != lockedWarriorPromotion ||
+                clone.lockedMagePromotion != lockedMagePromotion ||
+                clone.lockedRangerPromotion != lockedRangerPromotion ||
+                clone.lockedSummonerPromotion != lockedSummonerPromotion)
+            {
+                SyncPlayer(toWho: -1, fromWho: Main.myPlayer, newPlayer: false);
+            }
+        }
+
+        // The packet's other end: the four locks as the owner holds them, run through the same
+        // sanitiser as a save (a name no rule knows drops to None instead of jamming a copy).
+        public void ReceiveLocks(string warrior, string mage, string ranger, string summoner)
+        {
+            lockedWarriorPromotion = ClassPromotionRules.SanitizeLockedPromotion(SoulId.Warrior, warrior);
+            lockedMagePromotion = ClassPromotionRules.SanitizeLockedPromotion(SoulId.Mage, mage);
+            lockedRangerPromotion = ClassPromotionRules.SanitizeLockedPromotion(SoulId.Ranger, ranger);
+            lockedSummonerPromotion = ClassPromotionRules.SanitizeLockedPromotion(SoulId.Summoner, summoner);
         }
 
         // Saves carry raw promotion NAMES. If a promotion is renamed or folded into another

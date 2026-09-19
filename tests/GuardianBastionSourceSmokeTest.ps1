@@ -65,7 +65,8 @@ if ($triggers -notmatch '!guardian\.IsActiveGuardian\(\)' -or $triggers -notmatc
 if ($triggers -notmatch 'if \(Planted\)\s*\{\s*Retaliate\("RELEASED"\);') { throw "Planted, the key again releases the burst early." }
 if ($triggers -notmatch 'Announce\("ON COOLDOWN"' -or $triggers -notmatch 'Announce\("RAISE A SHIELD"' -or $triggers -notmatch 'Announce\(\$"GUARD \{guardian\.Guard\}/\{GuardianBastion\.GuardMax\}"') { throw "A failed press says why: on cooldown, no shield up, Guard not full." }
 if ($triggers -notmatch '!guardian\.AuraUp \|\| Player\.HeldItem\?\.ModItem is not IShieldWeapon' -or $triggers -notmatch '!guardian\.GuardFull') { throw "The Bastion needs the shield up and Guard full." }
-if ($skill -notmatch 'guardian\.Guard = 0;\s*Absorbed = 0;\s*BastionDuration = \(int\)\(GuardianBastion\.BastionTicks \* guardian\.AccBastionDurationMult\);[\s\S]{0,400}BastionTicksLeft = BastionDuration;') { throw "Planting spends Guard and sets the stance's timer (scaled by AccBastionDurationMult)." }
+if ($skill -notmatch 'guardian\.Guard = 0;\s*int duration = \(int\)\(GuardianBastion\.BastionTicks \* guardian\.AccBastionDurationMult\);[\s\S]{0,300}PlantState\(duration\);') { throw "Planting spends Guard and sets the stance's timer (scaled by AccBastionDurationMult)." }
+if ($skill -notmatch 'private void PlantState\(int duration\)\s*\{\s*Absorbed = 0;\s*BastionDuration = duration;\s*BastionTicksLeft = duration;') { throw "PlantState (shared with the remote copies) clears the count and sets the timer." }
 if ($skill -notmatch 'DD2_MonkStaffGroundImpact' -or $skill -notmatch 'GuardianBastionUI\.FirePlant\(Player\.Center\);' -or $skill -notmatch 'Announce\("BASTION", color\);') { throw "Planting has its thud, its screen and its word." }
 $equips = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($equips -notmatch 'Player\.noKnockback = true;' -or $equips -notmatch 'Player\.endurance \+= GuardianBastion\.BastionEndurance;' -or $equips -notmatch 'Player\.maxRunSpeed = 0f;' -or $equips -notmatch 'armorEffectDrawOutlines = true;') { throw "Planted: nothing moves you, a fifth less taken, no run, and the body shows it." }
@@ -75,7 +76,8 @@ $post = [regex]::Match($skill, 'public override void PostUpdate\(\)([\s\S]+?)\n 
 if ($post -notmatch 'if \(!guardian\.AuraUp\)\s*\{\s*Retaliate\("SHIELD DOWN"\);' -or $post -notmatch 'if \(BastionTicksLeft == 0\)\s*\{\s*Retaliate\("BASTION FALLS"\);') { throw "The stance ends with the burst: the shield lowered, or the time run out." }
 $retaliate = [regex]::Match($skill, 'private void Retaliate\(string reason\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($retaliate -notmatch 'SetCooldown\(GuardianBastion\.Cooldown\);' -or $retaliate -notmatch 'GuardianBastion\.RetaliationDamage\(absorbed, Player\.statDefense, guardian\.AuraDamageMultiplier\(\), returnMult\)\s*\* damageMult\);' -or $retaliate -notmatch 'GuardianPlayer\.ReflectRadius \* GuardianBastion\.RetaliationRadiusMult \* guardian\.AccRetaliationRadiusMult') { throw "The Retaliation: the cooldown, the damage formula with the hooks, the reach from the reflect's." }
-if ($retaliate -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{\s*Burst\(damage, radius, knockback, tier >= MechanicTier\.Deepened, out struck, out dealt\);') { throw "Only the owner strikes (Burst), stunning from Deepened." }
+if ($retaliate -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{[\s\S]{0,400}Burst\(damage, radius, knockback, tier >= MechanicTier\.Deepened, out struck, out dealt\);') { throw "Only the owner strikes (Burst), stunning from Deepened." }
+if ($skill -match 'if \(Player\.whoAmI != Main\.myPlayer\)[\s\S]{0,300}Burst\(') { throw "A remote copy must never strike." }
 $burst = [regex]::Match($skill, 'private void Burst\(int damage, float radius, float knockback, bool stuns, out int struck, out int dealt\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($burst -notmatch 'SimpleStrikeNPC\(' -or $burst -notmatch 'if \(stuns\)[\s\S]{0,160}npc\.boss \? GuardianBastion\.BossStunTicks : GuardianBastion\.StunTicks;') { throw "Burst strikes everything in reach; stunning, a boss for a third." }
 
@@ -88,7 +90,7 @@ $registry = Get-Content -Raw (Join-Path $repoRoot "Content\Passives\PassiveRegis
 if ($registry -notmatch '"Defense" => "KEYSTONE - IMMOVABLE OBJECT: with the shield up, \+15% damage reduction and nothing knocks you back; the Retaliation returns everything absorbed TRIPLED\.",') { throw "The keystone's words must say what it does now." }
 foreach ($node in @(
     @{ Name = "Shield Wall"; Where = $guardian; Pin = 'HasDefensePassive\("Shield Wall"\) \? 1\.25f' },
-    @{ Name = "Held Ground"; Where = $skill; Pin = 'HasDefensePassive\("Held Ground"\)\)\s*\{\s*BastionDuration \+= 60;' },
+    @{ Name = "Held Ground"; Where = $skill; Pin = 'HasDefensePassive\("Held Ground"\)\)\s*\{\s*duration \+= 60;' },
     @{ Name = "Riposte"; Where = $guardian; Pin = 'HasDefensePassive\("Riposte"\)\)\s*\{\s*reflectRange \*= 1\.5f;' },
     @{ Name = "Steadfast"; Where = $guardian; Pin = 'HasDefensePassive\("Steadfast"\)\)\s*\{\s*return;' },
     @{ Name = "Counterweight"; Where = $skill; Pin = '\* \(counterweight \? 1\.25f : 1f\);[\s\S]{0,120}\* \(counterweight \? 2f : 1f\);' },
@@ -105,7 +107,9 @@ if ($skill -notmatch 'private void UpdateAftershock\(\)' -or $skill -notmatch 'U
 # The Defense branch is authored to the keystone: nineteen nodes, so no path filler is generated.
 if (([regex]::Matches($registry, '"Defense",\s*\n')).Count -ne 19) { throw "The Defense branch has nineteen authored nodes (BranchTarget 20 with the keystone): a new node replaces a weak one." }
 if ($retaliate -notmatch 'if \(tier >= MechanicTier\.Perfected && dealt > 0\)[\s\S]{0,400}GuardianBastion\.HealFraction[\s\S]{0,200}GuardianBastion\.HealCapOfMaxLife') { throw "Perfected (Moon Lord): a tenth of what it dealt heals, capped by HealCapOfMaxLife." }
-if ($retaliate -notmatch 'GuardianBastionUI\.FireRetaliation\(damage, struck, Player\.Center\);' -or $retaliate -notmatch 'Announce\(\$"RETALIATION - \{damage\}!", GuardianBastion\.BastionColor\);') { throw "The burst has its screen and its number." }
+if ($retaliate -notmatch 'GuardianBastionUI\.FireRetaliation\(damage, struck, Player\.Center\);' -or $retaliate -notmatch 'RetaliationCeremony\(damage, radius\);') { throw "The burst has its screen and its world side." }
+$retaliationCeremony = [regex]::Match($skill, 'private void RetaliationCeremony\(int damage, float radius\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($retaliationCeremony -notmatch 'Shockwave\(radius, 48\);' -or $retaliationCeremony -notmatch 'Announce\(\$"RETALIATION - \{damage\}!", GuardianBastion\.BastionColor\);') { throw "The burst's world side (shared with the remote copies) has its shockwave and its number." }
 
 # --- The readout and the screen ---------------------------------------------------------------------
 if ($ui -notmatch 'public static void FirePlant\(Vector2 at\)' -or $ui -notmatch 'public static void FireRetaliation\(int damage, int struck, Vector2 at\)' -or $ui -notmatch 'PunchCameraModifier') { throw "GuardianBastionUI fires the planting and the burst on the screen, with a camera punch." }

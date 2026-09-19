@@ -45,6 +45,14 @@ namespace Eternia.Content.Projectiles.Guardian
 
         // ai[0] = lifetime tick counter (spin-up). localAI[0] = pulse timer.
         // localAI[1] = ticks since the last pulse LANDED (the flash), FlashTicks when it did.
+        //
+        // ON EVERY SCREEN (0.4, MP sync): the ring's radius comes from the owner's tree and
+        // accessories, which no other client knows (their copy drew it small), and the flash
+        // from a landed pulse, which only the owner resolves (their copy never flashed). So the
+        // owner writes its share of the radius into ai[1] and counts landed pulses in ai[2], both synced
+        // (netUpdate), and every other client draws from those: localAI[2] remembers the last
+        // count seen, and a new one is a flash and the tick, exactly as on the owner's screen.
+        private const float RadiusSyncSlack = 8f;
         public override void SetDefaults()
         {
             Projectile.width = 88;
@@ -83,8 +91,10 @@ namespace Eternia.Content.Projectiles.Guardian
 
             var guardian = owner.GetModPlayer<GuardianPlayer>();
 
-            // The shield's own signature can change the reach this frame (the tide, the night).
-            float radius = shield.AuraRadius * guardian.AuraRadiusMultiplier() * shield.AuraRadiusMult(owner);
+            // The owner's share of the reach (tree, accessories, the Bastion) is synced; the
+            // shield's own signature (the tide, the night) reads the world clock, the same on
+            // every client, so each multiplies it in on its own.
+            float radius = SyncedRadius(shield.AuraRadius * guardian.AuraRadiusMultiplier()) * shield.AuraRadiusMult(owner);
 
             Projectile.width = Projectile.height = (int)(radius * 2f);
             Projectile.Center = owner.Center;
@@ -105,6 +115,17 @@ namespace Eternia.Content.Projectiles.Guardian
             }
 
             DrawRing(shield.AuraColor, radius, warmedUp);
+
+            // Someone else's aura: the flash and the tick when the owner's count moves.
+            if (Projectile.owner != Main.myPlayer && Projectile.ai[2] != Projectile.localAI[2])
+            {
+                Projectile.localAI[2] = Projectile.ai[2];
+                Projectile.localAI[1] = FlashTicks;
+
+                SoundEngine.PlaySound(
+                    SoundID.DD2_WitherBeastAuraPulse with { Volume = 0.3f, Pitch = guardian.IsActiveGuardian() ? 0.2f : 0f },
+                    owner.position);
+            }
 
             if (!warmedUp)
             {
@@ -202,8 +223,11 @@ namespace Eternia.Content.Projectiles.Guardian
                 return;
             }
 
-            // A pulse that landed: the ring flashes, a tick is heard, and Guard builds.
+            // A pulse that landed: the ring flashes, a tick is heard, and Guard builds -- and
+            // the count moves, so every other screen flashes too.
             Projectile.localAI[1] = FlashTicks;
+            Projectile.ai[2]++;
+            Projectile.netUpdate = true;
 
             SoundEngine.PlaySound(
                 SoundID.DD2_WitherBeastAuraPulse with { Volume = 0.3f, Pitch = guardian.IsActiveGuardian() ? 0.2f : 0f },
@@ -290,6 +314,26 @@ namespace Eternia.Content.Projectiles.Guardian
             }
 
             return false;
+        }
+
+        // The owner's share of the radius, published in ai[1] when it moves more than the slack
+        // (the Bastion doubles it, a plate changes it; a sync per pixel would flood the wire);
+        // every other client reads ai[1] and only falls back to its own guess before the first
+        // sync lands.
+        private float SyncedRadius(float computed)
+        {
+            if (Projectile.owner == Main.myPlayer)
+            {
+                if (Math.Abs(computed - Projectile.ai[1]) > RadiusSyncSlack)
+                {
+                    Projectile.ai[1] = computed;
+                    Projectile.netUpdate = true;
+                }
+
+                return computed;
+            }
+
+            return Projectile.ai[1] > 0f ? Projectile.ai[1] : computed;
         }
 
         // A circle of MagicPixel segments: crisp at any radius, no texture needed.

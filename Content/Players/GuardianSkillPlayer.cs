@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 
+using ETERNIA;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameInput;
@@ -100,20 +101,16 @@ namespace Eternia.Content.Players
             var guardian = Player.GetModPlayer<GuardianPlayer>();
 
             guardian.Guard = 0;
-            Absorbed = 0;
 
-            BastionDuration = (int)(GuardianBastion.BastionTicks * guardian.AccBastionDurationMult);
+            int duration = (int)(GuardianBastion.BastionTicks * guardian.AccBastionDurationMult);
 
             // Held Ground (deep Defense node): the stance holds a second longer.
             if (guardian.HasDefensePassive("Held Ground"))
             {
-                BastionDuration += 60;
+                duration += 60;
             }
 
-            BastionTicksLeft = BastionDuration;
-
-            // Planted feet: whatever you were doing sideways stops here.
-            Player.velocity.X = 0f;
+            PlantState(duration);
 
             // Tremor (deep Defense node): the planting itself is a blow -- everything in the
             // reflect's reach takes three times your defense and is thrown back.
@@ -128,6 +125,36 @@ namespace Eternia.Content.Players
                     out _);
             }
 
+            PlantCeremony();
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                GuardianBastionUI.FirePlant(Player.Center);
+
+                // The other clients plant the same stance on their copy of you (0.4, MP sync).
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    SendBastion(Mod, Player.whoAmI, BastionPlanted, duration, 0, ignoreClient: -1);
+                }
+            }
+        }
+
+        // The stance itself: the count cleared, the timer set, the feet stopped.
+        private void PlantState(int duration)
+        {
+            Absorbed = 0;
+            BastionDuration = duration;
+            BastionTicksLeft = duration;
+            remoteGrace = 0;
+
+            // Planted feet: whatever you were doing sideways stops here.
+            Player.velocity.X = 0f;
+        }
+
+        // The world side of the planting, on every client: the thud, the ring of iron dust
+        // thrown outward, the ground struck, the word.
+        private void PlantCeremony()
+        {
             SoundEngine.PlaySound(SoundID.DD2_MonkStaffGroundImpact with { Volume = 0.9f, Pitch = -0.3f }, Player.position);
             SoundEngine.PlaySound(SoundID.DD2_DefenseTowerSpawn with { Volume = 0.7f, Pitch = -0.2f }, Player.position);
 
@@ -157,10 +184,87 @@ namespace Eternia.Content.Players
             }
 
             Announce("BASTION", color);
+        }
 
+        // --- Multiplayer: the Bastion on every screen (0.4) -----------------------------------
+        // The key is read on the owner's client alone, so the stance lived there alone: every
+        // other client's copy of the Escudero was never Planted -- no gold ring, no outline, no
+        // shockwave, no word. The owner sends the planting (with the timer) and every
+        // Retaliation (with its damage and reach, whatever ended the stance); the server
+        // relays; every other copy plants and runs the same ceremonies. A remote copy never
+        // decides on its own: it counts the timer down for the look, holds at the end until the
+        // owner's word arrives (a grace of two seconds against the wire), and strikes nothing.
+        public const byte BastionPlanted = 0;
+        public const byte BastionReturned = 1;
+
+        private const int RemoteGraceTicks = 120;
+        private int remoteGrace;
+
+        public static void SendBastion(Mod mod, int who, byte mode, int value, int radius, int ignoreClient)
+        {
+            ModPacket packet = mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.Bastion);
+            packet.Write((byte)who);
+            packet.Write(mode);
+            packet.Write(value);
+            packet.Write((short)System.Math.Clamp(radius, 0, short.MaxValue));
+            packet.Send(-1, ignoreClient);
+        }
+
+        public void ReceiveBastion(byte mode, int value, int radius)
+        {
             if (Player.whoAmI == Main.myPlayer)
             {
-                GuardianBastionUI.FirePlant(Player.Center);
+                return;
+            }
+
+            if (mode == BastionPlanted)
+            {
+                if (value <= 0)
+                {
+                    return;
+                }
+
+                PlantState(value);
+                PlantCeremony();
+                return;
+            }
+
+            if (mode == BastionReturned)
+            {
+                BastionTicksLeft = 0;
+                Absorbed = 0;
+                remoteGrace = 0;
+                RetaliationCeremony(System.Math.Max(0, value), radius);
+            }
+        }
+
+        // A remote copy's tick while planted: the light and the sparks, the timer down to its
+        // last tick, then the grace; past it, the stance ends quietly (the word was lost, or
+        // the owner is gone).
+        private void RemoteTick()
+        {
+            Lighting.AddLight(Player.Center, GuardianBastion.BastionColor.ToVector3() * 0.6f);
+
+            if (Main.rand.NextBool(3))
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.GoldFlame);
+                d.noGravity = true;
+                d.velocity = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), Main.rand.NextFloat(-2f, -0.5f));
+                d.scale = 1.1f;
+            }
+
+            if (BastionTicksLeft > 1)
+            {
+                BastionTicksLeft--;
+                return;
+            }
+
+            if (++remoteGrace >= RemoteGraceTicks)
+            {
+                BastionTicksLeft = 0;
+                Absorbed = 0;
+                remoteGrace = 0;
             }
         }
 
@@ -231,6 +335,13 @@ namespace Eternia.Content.Players
 
             if (!Planted)
             {
+                return;
+            }
+
+            // Someone else's Escudero: the owner decides when the stance ends (ReceiveBastion).
+            if (Player.whoAmI != Main.myPlayer)
+            {
+                RemoteTick();
                 return;
             }
 
@@ -306,10 +417,7 @@ namespace Eternia.Content.Players
 
             float knockback = GuardianBastion.RetaliationKnockback * (counterweight ? 2f : 1f);
 
-            SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { Volume = 0.9f, Pitch = -0.2f }, Player.position);
-            SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.5f, Pitch = -0.4f }, Player.position);
-
-            Shockwave(radius, 48);
+            RetaliationCeremony(damage, radius);
 
             int struck = 0;
             int dealt = 0;
@@ -317,6 +425,12 @@ namespace Eternia.Content.Players
             // Only the owner strikes (the strikes are synced; two clients would strike twice).
             if (Player.whoAmI == Main.myPlayer)
             {
+                // The other clients see the same burst on their copy of you (0.4, MP sync).
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    SendBastion(Mod, Player.whoAmI, BastionReturned, damage, (int)radius, ignoreClient: -1);
+                }
+
                 Burst(damage, radius, knockback, tier >= MechanicTier.Deepened, out struck, out dealt);
 
                 // PERFECTED (Moon Lord): a tenth of what it returned heals you, a quarter of
@@ -351,12 +465,22 @@ namespace Eternia.Content.Players
                 Player.GetModPlayer<FightReportPlayer>().RecordRetaliation(absorbed, dealt);
             }
 
-            Announce($"RETALIATION - {damage}!", GuardianBastion.BastionColor);
-
             if (reason != "BASTION FALLS")
             {
                 Announce(reason, EterniaUI.MutedText);
             }
+        }
+
+        // The world side of the Retaliation, on every client: the blast and the crack, the
+        // shockwave to the burst's edge, the word with the number.
+        private void RetaliationCeremony(int damage, float radius)
+        {
+            SoundEngine.PlaySound(SoundID.DD2_ExplosiveTrapExplode with { Volume = 0.9f, Pitch = -0.2f }, Player.position);
+            SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.5f, Pitch = -0.4f }, Player.position);
+
+            Shockwave(radius, 48);
+
+            Announce($"RETALIATION - {damage}!", GuardianBastion.BastionColor);
         }
 
         // --- The aftershock: scheduled by Retaliate, fired a second later --------------------

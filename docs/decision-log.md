@@ -22,6 +22,31 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-18 - Multiplayer: la copia remota de un jugador nunca decide ni golpea
+
+- Estado: Aceptada (punto 4 de la lista del dueno para la 0.4, "haz todo en ese orden").
+- Contexto: las posturas de las subclases (Bastion del Guardian, puertas del Peleador) nacen de
+  ProcessTriggers, que solo corre en el cliente del dueno; cada otro cliente tiene una COPIA del
+  jugador que corre los mismos hooks (PostUpdate, PostUpdateEquips) sin la tecla. Al sincronizar
+  el estado, la copia remota podia terminar la postura por su cuenta (su temporizador) Y recibir
+  el paquete del dueno: dos ceremonias, y en el peor caso dos golpes.
+- Decision: en multiplayer, para cualquier estado sincronizado de un ModPlayer, el DUENO decide
+  (empieza, termina, golpea) y la copia remota solo MUESTRA: aplica el estado que llega por
+  paquete, corre la ceremonia compartida (sonidos, dust, texto) y cuenta su temporizador para el
+  aspecto, pero nunca llama a la accion (Retaliate/Burst/Gancho) ni la termina sola -- espera la
+  palabra del dueno con una gracia corta (120 ticks) y, si no llega, termina en silencio. Cada
+  accion se parte en estado + ceremonia compartida + extras del dueno (UI, golpes, paquete).
+  El servidor nunca se fia del indice de jugador que dice el cliente (who = whoAmI) y reenvia a
+  todos menos al emisor. Lo que la copia remota necesita para derivar el mismo estado (la
+  promocion bloqueada) viaja por SyncPlayer/SendClientChanges, el patron de tML.
+- Consecuencias: una ceremonia por accion en cada pantalla; ningun golpe duplicado; un paquete
+  perdido cuesta como mucho dos segundos de postura fantasma. Las afinidades y el arbol NO
+  viajan: lo que dependa de ellos y deba verse (el radio del aura) viaja ya resuelto (ai[1] del
+  proyectil). Regla para las siguientes subclases con postura (Berserker, etc.).
+- Archivos relacionados: ETERNIA.cs (SubclassSync, GateOpened, Bastion), SubclassPlayer.cs,
+  FighterSkillPlayer.cs, GuardianSkillPlayer.cs, DefensiveAuraProjectile.cs,
+  tests/MultiplayerVisualSyncSourceSmokeTest.ps1.
+
 ## 2026-09-18 - La Q del Guardian es una postura que devuelve lo absorbido (Bastion)
 
 - Estado: Aceptada (dueno: "si hazlo" a la propuesta de la revision).
