@@ -31,7 +31,7 @@ punished, and owning a class Soul without keeping one active weakens the player.
 FIRST STEPS (new characters)
 - Talk to the Eternal, the robed NPC who appears beside you, and take your Empty Soul.
 - Craft it into your class Soul in your inventory, then EQUIP it -- a Soul is an accessory.
-- Keys: "Open Eternia Menu" (M by default) opens stats, passives and the Codex; "Class Skill"
+- Keys: "Open Eternia Menu" (P by default) opens stats, passives and the Codex; "Class Skill"
   (Q by default) is your subclass ability from the Wall of Flesh on. If a key does nothing, bind
   it in Settings > Controls > Keybindings > Mod Controls. The game shows these steps on screen
   until your Soul is active.
@@ -69,15 +69,14 @@ CHANGELOG
   without moving or being moved, the aura at twice the reach and pace, a fifth less taken,
   every blow counted; when it ends (time, the shield lowered, or the key again) the count
   returns DOUBLED as a RETALIATION on everything around you, with your defense as the floor
-  (Plantera: it stuns; Moon Lord: a tenth of it heals you). The aura is drawn, a ring that
-  flashes with every pulse; a readout shows Guard (a shield that fills), the stance and the
-  reflect.
+  (Plantera: it stuns; Moon Lord: a tenth heals you). The aura is drawn, a ring that flashes
+  with every pulse; a readout shows Guard (a shield that fills), the stance and the reflect.
 - Guardian: the Defense branch is written to its keystone (eleven new nodes, Shield Wall to
   Anvil; less flat defense, and EVERY node widens the aura, +230% with the whole branch);
   Immovable Object rebuilt (with the shield up, +15% reduction and no knockback, the
-  Retaliation tripled; no move-speed price). RAMPART, a third set after Golem (a bucket helm
-  with a lit cross-visor; the Bastion holds longer, the Retaliation reaches further, Guard
-  builds faster). The shield accessories are a family: the WARDSTONE (Core + Ward in one slot)
+  Retaliation tripled; no move-speed price). RAMPART, a third set after Golem (the Bastion
+  holds longer, the Retaliation reaches further, Guard builds faster). The shield accessories
+  are a family: the WARDSTONE (Core + Ward in one slot)
   and the ADAMANT COVENANT (Wardstone + Eternal Bulwark on one seal). Every shield has a
   SIGNATURE and a silhouette of its own, like the fists (Splinters, Temper, Frost, Rot,
   Eruption, Sanctuary, Discipline, Resonance, Radiance, Eclipse, Plague, Lunar Tide, Aegis).
@@ -93,7 +92,7 @@ CHANGELOG
   boss's rarity, the hits you took and what they cost, your deaths, and what your subclass
   did (the Guardian's Retaliations, absorbed vs returned; the Fighter's gates and peak Combo).
 - Multiplayer: your promotion, the Fighter's gates, the Guardian's Bastion and the aura ring
-  now show on every other client (a Guardian was a plain Warrior to everyone else).
+  now show on every other client.
 - HUD: the EXP bar and the class panel never sit over the hotbar (a player's report): on
   narrow screens the row starts right of it.
 - Berserker and Cursed Mage: the Rage's and the Corruption's bonuses reach your attacks now
@@ -102,13 +101,15 @@ CHANGELOG
   the summon item and how to use it; the world remembers which of them it has beaten.
 - Death ends a Bastion or open gates quietly and empties Guard; the aura's base damage reads
   your full defense (Temper and the promotion's +8 included).
+- The menu key is P (it was M, the game's full map: one press opened both and the map hid
+  the cursor -- a player's report); Change Note is N (R is Quick Mount). Old bindings still
+  work: the menu closes the map.
 0.3 (2026-09-17)
-- The FIGHTER finished as the second subclass: the Remate OPENS THE GATES, like Rock Lee
-  (five named gates, a sacrifice at max Combo each, the tree and the armour extending them),
-  the Combo branch as a melee stat before the promotion, three hardmode sets, the stats panel
-  and the Soul page as a character sheet. Full notes: docs/change-log.md on GitHub.
+- The FIGHTER finished: the Remate OPENS THE GATES, like Rock Lee (five gates, a sacrifice at
+  max Combo each), the Combo branch as a melee stat before the promotion, three hardmode sets,
+  the stats panel and the Soul page as a character sheet. Full notes on GitHub.
 0.2 (2026-09-16)
-- First Steps for new characters, thirteen fists with their own signature and punch, the EXP
-  bar clear of the open inventory, the Eternal's warning about unfinished subclasses.
+- First Steps, thirteen fists with their own signature, the EXP bar clear of the open
+  inventory, the Eternal's warning about unfinished subclasses.
 0.1
 - First public build.

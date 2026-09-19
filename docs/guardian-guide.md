@@ -58,7 +58,8 @@ tModLoader **no asigna la tecla de skill automáticamente**. Ve a
 `Esc → Controles → "Class Skill"`. Si está en blanco, asígnale una tecla. Sin esto, tu
 habilidad no hace nada y parece rota. *(Es el error #1 de todo el mundo.)*
 
-La tecla **M** abre tu menú (Soul / Stats / Passives / Codex en pestañas).
+La tecla **P** abre tu menú (Soul / Stats / Passives / Codex en pestañas). (Era la M hasta el
+19-09-2026: la M es el mapa completo del juego, y una sola pulsación abría los dos.)
 
 ## 4. La barra — cómo se carga la Guardia
 

@@ -273,9 +273,12 @@ namespace Eternia.Content.UI
         // "The player exists and is in the world." The major panels gate themselves on this,
         // so it must NOT consider whether a panel is open -- doing that made every panel hide
         // itself the instant it was opened.
+        // The full-screen map is the whole screen: none of the mod's UI belongs on top of it
+        // (the map draws its own cursor, and a panel of ours over it hid that cursor).
         public static bool ShouldDrawPlayerUI(Player player)
         {
             return !Main.gameMenu &&
+                !Main.mapFullscreen &&
                 player != null &&
                 player.active &&
                 !player.dead;

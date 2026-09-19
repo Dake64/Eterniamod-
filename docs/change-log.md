@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - La tecla del menu era la M del mapa (reporte: "the mouse disappears")
+
+- elitehunter912 en la pagina del Workshop (18-09): "i cannot spend passive points, the mouse
+  disappears when i try". Causa: la tecla del menu era **M por defecto, la misma que el mapa
+  completo de vanilla** ("Toggle Full Map", M). Un keybind de mod no le quita la tecla al juego:
+  con una pulsacion se abrian el mapa a pantalla completa Y el menu de Eternia encima. El mapa
+  dibuja su propio cursor dentro de su capa (antes que las nuestras), asi que sobre nuestro
+  panel el cursor quedaba tapado: "el raton desaparece" justo al intentar pinchar un nodo. Al
+  dueno no le pasaba porque no juega con las teclas por defecto (o con el mapa activo), y a
+  los amigos del playtest tampoco lo reportaron. "Change Note" (Virtuoso) estaba en R, la
+  Quick Mount de vanilla.
+- Arreglo en tres capas:
+  1. Defaults que vanilla deja libres (terraria.wiki.gg, Game controls): **menu en P** (libre;
+     la tecla que usa el propio ExampleMod) y **Change Note en N**. Q (Class Skill) se queda:
+     Throw esta sin asignar en 1.4. Z y V ya eran libres. Nota: quien ya tenga el perfil
+     guardado con M la conserva (tML guarda la asignacion en el perfil); por eso las otras dos.
+  2. EterniaHubUI.UpdateUI: mientras el menu esta abierto, `Main.mapFullscreen = false` cada
+     frame (gane quien gane el orden de proceso de la tecla): el menu gana, el mapa se cierra.
+  3. EterniaUI.ShouldDrawPlayerUI excluye `Main.mapFullscreen`: nada del mod se dibuja sobre el
+     mapa completo (tampoco los lectores sobre el jugador ni el medidor de dano, que antes
+     flotaban sobre el mapa).
+- Tests: KeybindDefaults (ampliado; conserva sus comprobaciones de localizacion): cada RegisterKeybind contra la tabla de defaults de vanilla,
+  sin duplicados, P/N/Q pinneados, el cierre del mapa en el hub y el gate del mapa en
+  ShouldDrawPlayerUI (rotos M y el guard: atrapados). Hub, BossLog, FirstSteps,
+  ExpBarPlacement y OverlayClamp siguen en verde.
+- Textos: README, las dos descripciones (FIRST STEPS y CHANGELOG 0.4), las guias del Espadachin
+  y del Guardian (md) y la pagina del Guardian (v4). Las paginas del Espadachin y del Peleador
+  (artefactos anteriores) siguen diciendo M: se actualizan aparte.
+- Para responder al jugador: en 0.3 la solucion es reasignar "Open Eternia Menu" a otra tecla
+  (Settings > Controls > Keybindings > Mod Controls) o cerrar el mapa con Esc antes de usar el
+  menu; en 0.4 sale arreglado.
+
 ## 2026-09-18 - Auditoria de errores futuros (muerte, defensa final, el reporte mientras estas muerto)
 
 - Dueno: "no has detectado mas errores futuros o que podrian pasar para arreglarlos?". Barrido

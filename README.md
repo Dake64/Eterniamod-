@@ -33,7 +33,7 @@ mecánica, su arsenal y su forma de ganar poder.
 
 1. Habla con el **Eternal** (el NPC de túnica que aparece a tu lado) y toma tu **Alma Vacía**.
 2. Craftéala en tu inventario en el Alma de tu clase y **equípala** (es un accesorio).
-3. Teclas: **Open Eternia Menu** (M por defecto) abre stats, pasivas y códice; **Class Skill**
+3. Teclas: **Open Eternia Menu** (P por defecto) abre stats, pasivas y códice; **Class Skill**
    (Q por defecto) es la habilidad de tu subclase desde el Muro de Carne. Si una tecla no hace
    nada, asígnala en *Settings → Controls → Keybindings → Mod Controls*. El juego te muestra estos
    pasos en pantalla hasta que tu Alma esté activa.

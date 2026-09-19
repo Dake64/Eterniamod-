@@ -87,6 +87,16 @@ namespace Eternia.Content.UI
             {
                 Toggle();
             }
+
+            // The menu and the full-screen map never share the screen. A player who keeps the
+            // menu on M (the default until 2026-09-19; vanilla's full map) opens both with one
+            // press, and the map draws its own cursor UNDER our panel: the menu wins, the map
+            // closes -- every frame the menu is open, whichever of the two the game handled
+            // first. Open the map after closing the menu, as with the inventory.
+            if (IsOpen && Main.mapFullscreen)
+            {
+                Main.mapFullscreen = false;
+            }
         }
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
