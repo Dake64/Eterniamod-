@@ -81,35 +81,51 @@ AssertEqual(
         none with { BowAffinity = 2 }),
     "ranger bow promotion");
 
-// The Necromancer is now a MAGE subclass reached via the Infinity path.
+// 2026-09-19: the Infinity path is the Infinity Mage's again; the Necromancer is a MAGE
+// subclass with a route of its own, Shadow (moved from the Summoner's tree).
+AssertEqual(
+    "Infinity Mage",
+    ClassPromotionRules.ResolveSubclass(
+        SoulId.Mage,
+        hardMode: true,
+        none with { InfinityAffinity = 5 }),
+    "mage infinity promotion (Infinity Mage)");
+
 AssertEqual(
     "Necromancer",
     ClassPromotionRules.ResolveSubclass(
         SoulId.Mage,
         hardMode: true,
-        none with { InfinityAffinity = 5 }),
-    "mage infinity promotion (Necromancer)");
+        none with { ShadowAffinity = 5 }),
+    "mage shadow promotion (Necromancer)");
+
+AssertEqual(
+    "Shadow",
+    ClassPromotionRules.GetDominantAffinityName(
+        SoulId.Mage,
+        none with { CurseAffinity = 5, ShadowAffinity = 6 }),
+    "mage dominant affinity name (Shadow)");
 
 AssertEqual(
     "Beast Tamer",
     ClassPromotionRules.ResolveSubclass(
         SoulId.Summoner,
         hardMode: true,
-        none with { BeastAffinity = 5, ShadowAffinity = 5 }),
-    "summoner beast wins the tie (Shadow no longer promotes)");
+        none with { BeastAffinity = 5, ShadowAffinity = 50 }),
+    "summoner ignores Shadow (it is the Mage's now)");
 
 AssertEqual(
-    "Shadow",
+    "Beast",
     ClassPromotionRules.GetDominantAffinityName(
         SoulId.Summoner,
-        none with { BeastAffinity = 5, ShadowAffinity = 5 }),
-    "summoner dominant affinity name");
+        none with { BeastAffinity = 5, ShadowAffinity = 50 }),
+    "summoner dominant affinity name ignores Shadow");
 
 if (ClassPromotionRules.GetDominantAffinityValue(
     SoulId.Summoner,
-    none with { ShadowAffinity = 5 }) != 5)
+    none with { ShadowAffinity = 5 }) != 0)
 {
-    throw new Exception("summoner dominant affinity value: expected 5");
+    throw new Exception("summoner dominant affinity value: Shadow must not count, expected 0");
 }
 
 AssertEqual(

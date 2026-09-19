@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - El Mago del Infinito vuelve (Overflow) y el Nigromante tiene su propia ruta: Sombra
+
+- Dueno: "hagamos que el mago del infinito de mana sea el de overflow y el nigromante aparte".
+  Desde el 10-07 la ruta Infinity promovia al Nigromante y "Infinity Mage" era un nombre
+  legado plegado en el. Ahora son dos subclases: la ruta INFINITY promueve al MAGO DEL
+  INFINITO (Overflow / Arcane Overload, su codigo -- InfinityMagePlayer, InfinityTome, el
+  bloque de SubclassEffectsPlayer, la ceremonia y los hitos -- seguia entero), y el NIGROMANTE
+  tiene la ruta SOMBRA, la afinidad que su codigo siempre leyo (NecromancerPlayer lee
+  ShadowAffinity y "Bone Conduit").
+- ClassPromotionRules: MagePromotions son cinco (Elementalist, Cursed Mage, Infinity Mage,
+  Necromancer, Arcane Bard); ResolveMagePromotion mira Elemental/Curse/Infinity/Shadow/Arcane;
+  el Invocador ya no cuenta Shadow (ni en nombre ni en valor dominante); LegacyPromotions
+  queda vacio -- un bloqueo reescrito a Necromancer entre el 10-07 y hoy sigue Nigromante (ahora
+  por Sombra) y un "Infinity Mage" guardado vuelve a ser un bloqueo valido. La lista de
+  recompensas otorgadas nunca solto "Infinity Mage" (el tomo tenia recompensa), asi que quien
+  lo recibio no lo cobra dos veces.
+- Arbol del Mago: los 8 nodos de Sombra (Necrotic Pact ... Undying Horde) pasan de
+  SummonerPassives a MagePassives; el Mago ve CUATRO rutas (Elemental, Curse, Infinity, Shadow;
+  Arcane sigue oculta) y el Invocador tres (Beast, Fusion, Tech). Con cuatro radios a 90 grados
+  el abanico Elemental (+-531 px de ancho en los anillos 1-3) queda a mas de 250 px de los
+  carriles vecinos. Los nodos de Sombra siguen escritos para el Invocador (dano de invocacion,
+  capacidad de minions) hasta el pase propio del Nigromante, que los reescribira para magia
+  de no muertos.
+- Textos: Workshop y description.txt cuentan DIECIOCHO subclases (el Mago lista Infinity Mage
+  (Overflow)); EN PROGRESO suma al Mago del Infinito; el CHANGELOG 0.4 nombra las cuatro rutas.
+  Comentarios que aun decian "la ruta Infinity es del Nigromante" (PassiveUI, SubclassPlayer,
+  PromotionRewardPlayer, roadmap-known-issues) reescritos.
+- Tests: PromotionRules (Infinity -> Infinity Mage, Shadow -> Necromancer, el Invocador ignora
+  Shadow en ruta, nombre y valor), SaveMigration (LegacyPromotions NO debe plegar "Infinity
+  Mage"), ReleaseState (dieciocho), V1Visibility (Shadow visible para el Mago), TreeDepth (Mago
+  50, Invocador 24), ElementalBranches (Shadow entre las rutas del Mago). Suite completa:
+  162/162 en verde.
+
 ## 2026-09-19 - La rama Elemental es un abanico: Flux, y despues una cadena por elemento
 
 - Dueno: "me gustaria que dentro del elementalista, despues del Elemental Flux, esa se divida

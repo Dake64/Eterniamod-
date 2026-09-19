@@ -199,7 +199,8 @@ namespace Eternia.Content.Players
         }
 
         // Saves carry raw promotion NAMES. If a promotion is renamed or folded into another
-        // (the Infinity path became the Necromancer's), a save written before the change holds
+        // (as "Infinity Mage" was into "Necromancer" from 2026-07-10 to 2026-09-19; the map is
+        // empty since the Infinity Mage returned), a save written before the change holds
         // a name no rule recognises, and the character sits in a state the game cannot
         // reproduce. So the save is versioned, and every locked name is run through
         // ClassPromotionRules.SanitizeLockedPromotion on load: legacy names move to their

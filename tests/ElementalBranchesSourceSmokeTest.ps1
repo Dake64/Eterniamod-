@@ -20,7 +20,8 @@ $proj = Get-Content -Raw (Join-Path $c "Globals\ElementalAffinityGlobalProjectil
 $item = Get-Content -Raw (Join-Path $c "Globals\ElementalAffinityGlobalItem.cs")
 $ui = Get-Content -Raw (Join-Path $c "UI\PassiveUI.cs")
 
-# --- 1. The Mage list carries exactly three visible routes' affinities plus the hidden Arcane --
+# --- 1. The Mage list carries its routes: Elemental, Curse, Infinity, Shadow (the Necromancer,
+#        its own since 2026-09-19) and the hidden Arcane --------------------------------------
 $mageBody = [regex]::Match($registry, '(?s)List<PassiveNode> MagePassives =\s*new List<PassiveNode>\(\)\s*\{(.*?)\n\};').Groups[1].Value
 if ([string]::IsNullOrEmpty($mageBody)) { throw "Could not read MagePassives." }
 
@@ -31,7 +32,7 @@ $affinities = $nodes | ForEach-Object { $_.Affinity } | Sort-Object -Unique
 foreach ($gone in @("Fire", "Ice", "Lightning", "Wind", "Earth")) {
     if ($affinities -contains $gone) { throw "'$gone' must not be an affinity spoke any more: its nodes belong to the Elemental branch." }
 }
-foreach ($route in @("Elemental", "Curse", "Infinity", "Arcane")) {
+foreach ($route in @("Elemental", "Curse", "Infinity", "Shadow", "Arcane")) {
     if ($affinities -notcontains $route) { throw "The Mage list should still carry the '$route' affinity." }
 }
 

@@ -6,8 +6,8 @@ $ErrorActionPreference = "Stop"
 #   - both players write a SaveVersion and tolerate its absence (version 0 = older saves);
 #   - the promotion names live in ONE place (ClassPromotionRules.*Promotions arrays) and
 #     IsPromotionForSoul reads them, so a rename is one edit;
-#   - LegacyPromotions carries retired names to their successor ("Infinity Mage" ->
-#     "Necromancer": the Infinity path became the Necromancer's);
+#   - LegacyPromotions carries retired names to their successor (it carried "Infinity Mage" ->
+#     "Necromancer" from 2026-07-10 to 2026-09-19; empty since the Infinity Mage returned);
 #   - SubclassPlayer sanitises every locked promotion on load through
 #     SanitizeLockedPromotion (legacy -> successor, unknown -> None) and logs what changed;
 #   - PromotionRewardPlayer drops awarded names with no reward, collapses duplicates, and does
@@ -33,8 +33,10 @@ $ruleNames = [regex]::Matches($rules, 'string\[\] \w+Promotions =\s*\{([^}]*)\}'
 foreach ($n in $ruleNames) { if ($rosterNames -notcontains $n) { throw "Promotion '$n' is lockable but has no reward on the roster." } }
 
 # --- legacy names ----------------------------------------------------------------------------
-if ($rules -notmatch 'LegacyPromotions' -or $rules -notmatch '\{ "Infinity Mage", "Necromancer" \}') {
-    throw "ClassPromotionRules.LegacyPromotions must carry 'Infinity Mage' to 'Necromancer'."
+# 2026-09-19: the Infinity Mage is a live promotion again (the Infinity path is its own), so
+# the legacy map must NOT fold it into the Necromancer any more -- the map exists, empty.
+if ($rules -notmatch 'LegacyPromotions' -or $rules -match '\{ "Infinity Mage", "Necromancer" \}') {
+    throw "ClassPromotionRules.LegacyPromotions must not fold 'Infinity Mage' into 'Necromancer': the Infinity Mage is a promotion of its own again."
 }
 if ($rules -notmatch 'public static string SanitizeLockedPromotion\(' -or
     $rules -notmatch 'LegacyPromotions\.TryGetValue\(saved, out string successor\)' -or

@@ -84,9 +84,11 @@ $expectedCounts = @{
     "List<PassiveNode> WarriorPassives"  = 81
     "List<PassiveNode> RangerPassives"   = 32
     # Mage = Elemental(18: Flux/Momentum Shift/Grand Attunement + the five elements' three
-    #        nodes each, one branch since 2026-09-19) + Curse(8) + Infinity(8) + Arcane(8) = 42.
-    "List<PassiveNode> MagePassives"     = 42
-    "List<PassiveNode> SummonerPassives" = 32
+    #        nodes each, one branch since 2026-09-19) + Curse(8) + Infinity(8) + Arcane(8)
+    #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 50.
+    "List<PassiveNode> MagePassives"     = 50
+    # Summoner = Beast(8) + Fusion(8) + Tech(8) = 24 (Shadow left with the Necromancer).
+    "List<PassiveNode> SummonerPassives" = 24
 }
 
 foreach ($marker in $expectedCounts.Keys) {

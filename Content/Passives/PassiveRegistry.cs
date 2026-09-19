@@ -1891,6 +1891,98 @@ new List<PassiveNode>()
         "Ley Line",
         1440,
         910
+    ),
+
+    // NECROMANCER -- the Shadow route, its own (owner, 2026-09-19: "el nigromante aparte").
+    // Moved from the Summoner's tree with the subclass; the nodes still read as the Summoner's
+    // (summon damage, minion capacity) until the Necromancer's own pass re-authors them.
+
+    new PassiveNode(
+        "Necrotic Pact",
+        "+5% summon damage",
+        1,
+        "Shadow",
+        3,
+        "",
+        880,
+        140
+    ),
+
+    new PassiveNode(
+        "Bone Conduit",
+        "+1 necro slot scaling",
+        1,
+        "Shadow",
+        4,
+        "Necrotic Pact",
+        880,
+        250
+    ),
+
+    new PassiveNode(
+        "Grave Legion",
+        "+15% necromancy power",
+        2,
+        "Shadow",
+        5,
+        "Bone Conduit",
+        880,
+        360
+    ),
+
+    new PassiveNode(
+        "Soul Harvest",
+        "+8% summon damage",
+        2,
+        "Shadow",
+        6,
+        "Grave Legion",
+        880,
+        470
+    ),
+
+    new PassiveNode(
+        "Legion of the Dead",
+        "+1 minion capacity",
+        3,
+        "Shadow",
+        7,
+        "Soul Harvest",
+        880,
+        580
+    ),
+
+    new PassiveNode(
+        "Dark Communion",
+        "+8% summon damage",
+        3,
+        "Shadow",
+        8,
+        "Legion of the Dead",
+        880,
+        690
+    ),
+
+    new PassiveNode(
+        "Wraith Form",
+        "+8% summon crit",
+        3,
+        "Shadow",
+        9,
+        "Dark Communion",
+        880,
+        800
+    ),
+
+    new PassiveNode(
+        "Undying Horde",
+        "+1 minion capacity",
+        4,
+        "Shadow",
+        10,
+        "Wraith Form",
+        880,
+        910
     )
 };
         public static List<PassiveNode> SummonerPassives =
@@ -2167,96 +2259,6 @@ new List<PassiveNode>()
         600,
         910
     ),
-
-    // NECROMANCER
-
-    new PassiveNode(
-        "Necrotic Pact",
-        "+5% summon damage",
-        1,
-        "Shadow",
-        3,
-        "",
-        880,
-        140
-    ),
-
-    new PassiveNode(
-        "Bone Conduit",
-        "+1 necro slot scaling",
-        1,
-        "Shadow",
-        4,
-        "Necrotic Pact",
-        880,
-        250
-    ),
-
-    new PassiveNode(
-        "Grave Legion",
-        "+15% necromancy power",
-        2,
-        "Shadow",
-        5,
-        "Bone Conduit",
-        880,
-        360
-    ),
-
-    new PassiveNode(
-        "Soul Harvest",
-        "+8% summon damage",
-        2,
-        "Shadow",
-        6,
-        "Grave Legion",
-        880,
-        470
-    ),
-
-    new PassiveNode(
-        "Legion of the Dead",
-        "+1 minion capacity",
-        3,
-        "Shadow",
-        7,
-        "Soul Harvest",
-        880,
-        580
-    ),
-
-    new PassiveNode(
-        "Dark Communion",
-        "+8% summon damage",
-        3,
-        "Shadow",
-        8,
-        "Legion of the Dead",
-        880,
-        690
-    ),
-
-    new PassiveNode(
-        "Wraith Form",
-        "+8% summon crit",
-        3,
-        "Shadow",
-        9,
-        "Dark Communion",
-        880,
-        800
-    ),
-
-    new PassiveNode(
-        "Undying Horde",
-        "+1 minion capacity",
-        4,
-        "Shadow",
-        10,
-        "Wraith Form",
-        880,
-        910
-    )
 };
 
         // =====================================================

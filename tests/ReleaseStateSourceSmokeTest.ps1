@@ -52,13 +52,13 @@ foreach ($name in $roster) {
     if (-not $isFinished -and $inReady) { throw "description_workshop.txt: '$name' is named READY but ReleaseState does not list it as finished." }
 }
 if ($readyLine -notmatch ($countWord + ' subclass')) { throw "The Workshop page should say plainly that $countWord subclass(es) are ready (ReleaseState lists $($finished.Count))." }
-if ($workshop -notmatch 'Seventeen subclasses' -or $roster.Count -ne 17) { throw "The Workshop page counts $($roster.Count) subclasses as seventeen; keep the number true to ClassPromotionRules." }
+if ($workshop -notmatch 'Eighteen subclasses' -or $roster.Count -ne 18) { throw "The Workshop page counts $($roster.Count) subclasses as eighteen; keep the number true to ClassPromotionRules." }
 
 foreach ($name in $finished) {
     if ($ingame -notmatch [regex]::Escape($name)) { throw "description.txt (in-game) must name the finished subclass '$name'." }
 }
 if ($ingame -notmatch ($countWord + ' subclass(es)? (is|are) ready') -or $ingame -notmatch 'Every other subclass is in progress') { throw "description.txt must say $countWord subclass(es) are ready and every other is in progress." }
-if ($ingame -notmatch 'seventeen subclasses') { throw "description.txt should count the subclasses as seventeen." }
+if ($ingame -notmatch 'eighteen subclasses') { throw "description.txt should count the subclasses as eighteen." }
 
 # --- 3. The Eternal warns before the Wall seals an unfinished path -----------------------------
 

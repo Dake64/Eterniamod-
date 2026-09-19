@@ -97,8 +97,12 @@ namespace Eternia.Content.Progression
         public static readonly string[] WarriorPromotions =
             { "Swordsman", "Fighter", "Guardian", "Yoyo Master", "Berserker", "Stunner" };
 
+        // 2026-09-19 (owner: "que el mago del infinito de mana sea el de overflow y el
+        // nigromante aparte"): the Infinity path is the Infinity Mage's again (Overflow /
+        // Arcane Overload), and the Necromancer has a route of its own -- Shadow, the
+        // affinity its code always read, moved from the Summoner's tree into the Mage's.
         public static readonly string[] MagePromotions =
-            { "Elementalist", "Cursed Mage", "Necromancer", "Arcane Bard" };
+            { "Elementalist", "Cursed Mage", "Infinity Mage", "Necromancer", "Arcane Bard" };
 
         public static readonly string[] RangerPromotions =
             { "Energy Gunner", "Archer", "Gunner", "Virtuoso" };
@@ -107,13 +111,11 @@ namespace Eternia.Content.Progression
             { "Beast Tamer", "Advanced Summoner", "Tech Summoner" };
 
         // Names a save may still carry from before a promotion was renamed or folded into
-        // another. The Infinity path became the Necromancer's; a Mage who had locked
-        // "Infinity Mage" continues as a Necromancer instead of silently losing the lock.
+        // another. (From 2026-07-10 to 2026-09-19 "Infinity Mage" folded into "Necromancer";
+        // the Infinity Mage is a live promotion again, so the map is empty -- a lock that was
+        // rewritten to Necromancer in between stays a Necromancer, now reached through Shadow.)
         public static readonly Dictionary<string, string> LegacyPromotions =
-            new Dictionary<string, string>
-            {
-                { "Infinity Mage", "Necromancer" },
-            };
+            new Dictionary<string, string>();
 
         public static string[] PromotionsFor(SoulId activeSoul)
         {
@@ -183,6 +185,7 @@ namespace Eternia.Content.Progression
                     ("Elemental", affinities.ElementalAffinity),
                     ("Curse", affinities.CurseAffinity),
                     ("Infinity", affinities.InfinityAffinity),
+                    ("Shadow", affinities.ShadowAffinity),
                     ("Arcane", affinities.ArcaneAffinity)),
                 SoulId.Ranger => GetHighestName(
                     ("Energy", affinities.EnergyAffinity),
@@ -190,7 +193,6 @@ namespace Eternia.Content.Progression
                     ("Gun", affinities.GunAffinity),
                     ("Music", affinities.MusicAffinity)),
                 SoulId.Summoner => GetHighestName(
-                    ("Shadow", affinities.ShadowAffinity),
                     ("Beast", affinities.BeastAffinity),
                     ("Fusion", affinities.FusionAffinity),
                     ("Tech", affinities.TechAffinity)),
@@ -215,6 +217,7 @@ namespace Eternia.Content.Progression
                     affinities.ElementalAffinity,
                     affinities.CurseAffinity,
                     affinities.InfinityAffinity,
+                    affinities.ShadowAffinity,
                     affinities.ArcaneAffinity),
                 SoulId.Ranger => Highest(
                     affinities.EnergyAffinity,
@@ -224,8 +227,7 @@ namespace Eternia.Content.Progression
                 SoulId.Summoner => Highest(
                     affinities.BeastAffinity,
                     affinities.FusionAffinity,
-                    affinities.TechAffinity,
-                    affinities.ShadowAffinity),
+                    affinities.TechAffinity),
                 _ => 0
             };
         }
@@ -316,6 +318,7 @@ namespace Eternia.Content.Progression
                 affinities.ElementalAffinity,
                 affinities.CurseAffinity,
                 affinities.InfinityAffinity,
+                affinities.ShadowAffinity,
                 affinities.ArcaneAffinity);
 
             if (highest <= 0)
@@ -333,8 +336,14 @@ namespace Eternia.Content.Progression
                 return "Cursed Mage";
             }
 
-            // The Infinity path now leads to the Necromancer (a Mage subclass).
+            // Infinity is the mana path: the Infinity Mage (Overflow / Arcane Overload).
             if (highest == affinities.InfinityAffinity)
+            {
+                return "Infinity Mage";
+            }
+
+            // Shadow is the Necromancer's own route (dark magic that raises the dead).
+            if (highest == affinities.ShadowAffinity)
             {
                 return "Necromancer";
             }
@@ -346,11 +355,11 @@ namespace Eternia.Content.Progression
             ClassAffinitySnapshot affinities,
             string fallback)
         {
+            // Shadow left the Summoner with the Necromancer (it lives in the Mage's tree).
             int highest = Highest(
                 affinities.BeastAffinity,
                 affinities.FusionAffinity,
-                affinities.TechAffinity,
-                affinities.ShadowAffinity);
+                affinities.TechAffinity);
 
             if (highest <= 0)
             {

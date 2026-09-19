@@ -774,20 +774,20 @@ namespace Eternia.Content.UI
         // data, player mechanics and weapons of the hidden subclasses all stay in the
         // code -- re-enabling one later is just adding its affinity back to this set.
         //   Warrior : Bleed (Swordsman), Combo (Fighter), Defense (Guardian/Escudero)
-        //   Mage    : Elemental (5 element sub-branches Fire/Ice/Lightning/Wind/Earth),
-        //             Curse, Infinity (the Infinity path promotes to the NECROMANCER)
+        //   Mage    : Elemental (5 element chains Fire/Ice/Lightning/Wind/Earth),
+        //             Curse, Infinity (Infinity Mage), Shadow (Necromancer)
         //             (Arcane / Arcane Bard hidden)
         //   Ranger  : Energy, Bow, Gun             (Music / Virtuoso hidden)
-        //   Summoner: Beast, Fusion, Tech          (Shadow hidden -- the Necromancer
-        //             moved to the Mage tree)
+        //   Summoner: Beast, Fusion, Tech          (Shadow left with the Necromancer,
+        //             a Mage subclass since 2026-07-10, its own route since 2026-09-19)
         private static readonly HashSet<string> V1VisibleAffinities =
             new HashSet<string>
             {
                 "Bleed", "Combo", "Defense",
-                // Mage: three routes (owner, 2026-09-19: "3 rutas: infinity, elemental y curse;
-                // en el elemental las afinidades de elementos juntos"). The five elements are
-                // nodes INSIDE the Elemental branch now, not spokes of their own.
-                "Elemental", "Curse", "Infinity",
+                // Mage: Elemental (the five elements are nodes INSIDE it, not spokes), Curse,
+                // Infinity (the Infinity Mage's mana path) and Shadow (the Necromancer's own
+                // route since 2026-09-19: "el nigromante aparte").
+                "Elemental", "Curse", "Infinity", "Shadow",
                 "Energy", "Bow", "Gun",
                 "Beast", "Fusion", "Tech"
             };
@@ -1507,6 +1507,7 @@ namespace Eternia.Content.UI
                     new AffinityInfo("Elemental", stats.ElementalAffinity, GetAffinityColor("Elemental")),
                     new AffinityInfo("Curse", stats.CurseAffinity, GetAffinityColor("Curse")),
                     new AffinityInfo("Infinity", stats.InfinityAffinity, GetAffinityColor("Infinity")),
+                    new AffinityInfo("Shadow", stats.ShadowAffinity, GetAffinityColor("Shadow")),
                     new AffinityInfo("Arcane", stats.ArcaneAffinity, GetAffinityColor("Arcane"))
                 },
                 SoulId.Ranger => new[]
@@ -1520,8 +1521,7 @@ namespace Eternia.Content.UI
                 {
                     new AffinityInfo("Beast", stats.BeastAffinity, GetAffinityColor("Beast")),
                     new AffinityInfo("Fusion", stats.FusionAffinity, GetAffinityColor("Fusion")),
-                    new AffinityInfo("Tech", stats.TechAffinity, GetAffinityColor("Tech")),
-                    new AffinityInfo("Shadow", stats.ShadowAffinity, GetAffinityColor("Shadow"))
+                    new AffinityInfo("Tech", stats.TechAffinity, GetAffinityColor("Tech"))
                 },
                 _ => new AffinityInfo[0]
             };

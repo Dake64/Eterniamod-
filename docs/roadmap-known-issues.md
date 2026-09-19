@@ -57,7 +57,8 @@ Plan si se conservan varias promociones Summoner temporalmente:
 
 Resuelto: SubclassPlayer y PromotionRewardPlayer escriben `SaveVersion` (1; ausente = 0),
 los nombres de promocion viven en `ClassPromotionRules.*Promotions` (una sola fuente),
-`LegacyPromotions` lleva "Infinity Mage" -> "Necromancer", `SanitizeLockedPromotion` limpia
+`LegacyPromotions` mapea nombres plegados (llevo "Infinity Mage" -> "Necromancer" hasta el
+19-09, cuando el Mago del Infinito volvio como promocion viva; hoy esta vacio), `SanitizeLockedPromotion` limpia
 cada bloqueo al cargar (legado -> sucesor, desconocido -> None, con log) y las recompensas
 otorgadas se filtran contra el roster y se deduplican (sin mapear legado: la recompensa del
 sucesor nunca se entrego). Test: tests/SaveMigrationSourceSmokeTest.ps1.

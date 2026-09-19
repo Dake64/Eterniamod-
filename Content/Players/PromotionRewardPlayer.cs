@@ -152,9 +152,11 @@ namespace Eternia.Content.Players
 
         // Versioned like SubclassPlayer. The awarded list is a set of promotion NAMES; on load
         // it is sanitised: names with no reward on the roster are dropped, duplicates collapse.
-        // Legacy names are deliberately NOT mapped to their successor here: a Mage who was
-        // handed the Infinity Tome never received the Necromancer's reward, so the migrated
-        // lock must still earn it. The old entry stays, harmless, since nothing awards it.
+        // Legacy names are deliberately NOT mapped to their successor here: a promotion that
+        // folded into another (2026-07-10 to 2026-09-19: "Infinity Mage" into "Necromancer")
+        // never handed out the successor's reward, so the migrated lock must still earn it.
+        // The old entry stays, harmless, until its promotion is live again -- as the Infinity
+        // Mage is since 2026-09-19, when the entry simply counts as awarded once more.
         public const int SaveVersion = 1;
 
         public override void SaveData(TagCompound tag)

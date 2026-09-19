@@ -6,11 +6,11 @@ Core loop:
 - Spend stat points and passive points to shape your build.
 - After the Wall of Flesh, your dominant passive affinity decides your promotion.
 
-Seventeen subclasses, each with its own mechanic and arsenal:
+Eighteen subclasses, each with its own mechanic and arsenal:
 - Warrior: Swordsman (Crimson Trail), Fighter (Combo), Guardian (the Aura), Berserker (Rage),
   Stunner (Impact), Yoyo Master (the String).
-- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Necromancer (Reserved Life), Arcane
-  Bard (the Refrain).
+- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Infinity Mage (Overflow), Necromancer
+  (Reserved Life), Arcane Bard (the Refrain).
 - Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunner (Momentum), Virtuoso (the
   Volley).
 - Summoner: Beast Tamer (Ferocity), Advanced Summoner (Legion), Tech Summoner (the Power Core).
@@ -51,8 +51,8 @@ STATE OF THE MOD (0.4) -- what works, honestly
   balanced live. For the finished experience today, bind a Warrior Soul and feed the Bleed, the
   Combo or the Defense branch.
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Elementalist,
-  Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
-  Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
+  Cursed Mage, Infinity Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner,
+  Virtuoso, Beast Tamer, Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
@@ -87,22 +87,22 @@ CHANGELOG
   rarity, and a TIME column: how long the weapon in your hand would take to kill it; beaten
   rarities wear a gem.
 - YOUR FIGHT: when the boss dies, the damage meter grows a card with your own fight -- the
-  boss's rarity, hits taken and their cost, deaths, and what your subclass did (the Guardian's
-  Retaliations, absorbed vs returned; the Fighter's gates and peak Combo).
+  boss's rarity, hits taken and their cost, deaths, and what your subclass did (Retaliations,
+  absorbed vs returned; gates and peak Combo).
 - Multiplayer: your promotion, the Fighter's gates, the Guardian's Bastion and the aura ring
   now show on every other client.
-- HUD: the EXP bar and the class panel never sit over the hotbar (a player's report): on
-  narrow screens the row starts right of it.
+- HUD: the EXP bar and the class panel never sit over the hotbar (a player's report).
 - Berserker and Cursed Mage: the Rage's and the Corruption's bonuses reach your attacks now
-  (they only reached the tooltip).
+  (they only reached the tooltip before).
 - Boss Checklist: with it loaded, Prototype-01 and -02 appear in its log in their place, with
   the summon item and how to use it; the world remembers which of them it has beaten.
-- Death ends a Bastion or open gates quietly and empties Guard; the aura's base damage reads
-  your full defense.
+- Death ends a Bastion or open gates quietly and empties Guard; the aura reads your full
+  defense.
 - The Mage's passive tree never drew (two generated nodes shared a name, the panel died and
   took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page
-  that fails to draw now says so in chat instead of hiding the mouse. The Mage's tree is
-  three routes now (Elemental, Curse, Infinity); Elemental opens into one chain per element. The
+  that fails to draw now says so in chat instead of hiding the mouse. The Mage's tree:
+  Elemental (one chain per element), Curse, Infinity (the INFINITY MAGE, a subclass of its own
+  again) and Shadow (the Necromancer's route). The
   menu key is P (it
   was M, the game's full map: one press opened both); Change Note is N (R is Quick Mount).
 0.3 (2026-09-17)
@@ -110,7 +110,7 @@ CHANGELOG
   max Combo each), the Combo branch as a melee stat before the promotion, three hardmode sets,
   the stats panel and the Soul page as a character sheet. Full notes on GitHub.
 0.2 (2026-09-16)
-- First Steps, thirteen fists with their own signature, the EXP bar clear of the open
-  inventory, the Eternal's warning about unfinished subclasses.
+- First Steps, thirteen signature fists, the EXP bar clear of the inventory, the Eternal's
+  warning about unfinished subclasses.
 0.1
 - First public build.
