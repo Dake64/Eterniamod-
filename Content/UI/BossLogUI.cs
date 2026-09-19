@@ -111,7 +111,7 @@ namespace Eternia.Content.UI
                     index,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Boss Codex",
-                        () =>
+                        () => EterniaUI.GuardedDraw("Boss Codex", () =>
                         {
                             if (Visible)
                             {
@@ -119,7 +119,7 @@ namespace Eternia.Content.UI
                             }
 
                             return true;
-                        },
+                        }),
                         InterfaceScaleType.UI));
             }
         }

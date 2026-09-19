@@ -60,7 +60,7 @@ namespace Eternia.Content.UI
                     mouseTextIndex,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Stats UI",
-                        DrawUI,
+                        () => EterniaUI.GuardedDraw("Stats UI", DrawUI),
                         InterfaceScaleType.UI
                     )
                 );

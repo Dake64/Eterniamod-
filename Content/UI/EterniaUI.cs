@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.ModLoader;
 
 namespace Eternia.Content.UI
 {
@@ -273,6 +274,31 @@ namespace Eternia.Content.UI
         // "The player exists and is in the world." The major panels gate themselves on this,
         // so it must NOT consider whether a panel is open -- doing that made every panel hide
         // itself the instant it was opened.
+        // AN EXCEPTION IN A LAYER ABORTS THE REST OF THE INTERFACE -- the cursor included, which
+        // is drawn after every layer of ours. tML logs it as a "silent exception" and the player
+        // sees an empty panel and no mouse (the Mage's passive tree, 2026-09-19). So the hub's
+        // pages draw through this: a fault is logged ONCE with its stack, said once in chat, and
+        // the panel keeps its frame with a line of red instead of taking the screen down.
+        private static readonly HashSet<string> reportedDrawFaults = new HashSet<string>();
+
+        public static bool GuardedDraw(string layer, Func<bool> draw)
+        {
+            try
+            {
+                return draw();
+            }
+            catch (Exception e)
+            {
+                if (reportedDrawFaults.Add(layer))
+                {
+                    ModContent.GetInstance<ETERNIA.ETERNIA>().Logger.Error($"Eternia: the {layer} failed to draw: {e}");
+                    Main.NewText($"Eternia: the {layer} could not be drawn (details in client.log).", 255, 80, 80);
+                }
+
+                return true;
+            }
+        }
+
         // The full-screen map is the whole screen: none of the mod's UI belongs on top of it
         // (the map draws its own cursor, and a panel of ours over it hid that cursor).
         public static bool ShouldDrawPlayerUI(Player player)

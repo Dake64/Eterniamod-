@@ -86,7 +86,7 @@ namespace Eternia.Content.UI
                     mouseTextIndex,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Passive UI",
-                        DrawUI,
+                        () => EterniaUI.GuardedDraw("Passive UI", DrawUI),
                         InterfaceScaleType.UI
                     )
                 );
@@ -559,10 +559,15 @@ namespace Eternia.Content.UI
             List<PassiveLayout> layouts =
                 BuildLayouts(groups, treeArea);
 
-            Dictionary<string, PassiveLayout> byName =
-                layouts.ToDictionary(
-                    layout => layout.Node.Name,
-                    layout => layout);
+            // Built by hand, not ToDictionary: a duplicate name (a data fault -- the Mage's
+            // generated path nodes wrapped and collided until 2026-09-19) used to throw here,
+            // and an exception in a layer aborts the rest of the interface, cursor included.
+            var byName = new Dictionary<string, PassiveLayout>();
+
+            foreach (PassiveLayout layout in layouts)
+            {
+                byName.TryAdd(layout.Node.Name, layout);
+            }
 
             SoulId activeSoul =
                 Main.LocalPlayer.GetModPlayer<EterniaPlayer>().ActiveSoul;

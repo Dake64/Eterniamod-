@@ -2265,12 +2265,32 @@ new List<PassiveNode>()
 
         public const int BranchTarget = 20;
 
+        // Eighteen titles: a branch with a single hand node needs eighteen path nodes
+        // (BranchTarget - 1 - 1). It was fourteen, and the Mage's element spokes (three hand
+        // nodes each, sixteen path nodes) wrapped past the end: "Fire Adept" twice, "Fire Focus"
+        // twice, and PassiveUI's name dictionary threw -- the tree never drew for a Mage and
+        // took the cursor with it (Workshop report, 2026-09-18: "i cannot spend passive points,
+        // the mouse disappears when i try"; the owner reproduced it on 2026-09-19). The lap
+        // suffix below keeps a name unique even if this list is ever shorter than a branch.
         private static readonly string[] MasteryTitles =
         {
             "Adept", "Focus", "Discipline", "Insight", "Resolve",
             "Veteran", "Expert", "Ascendant", "Paragon", "Apex",
-            "Pinnacle", "Zenith", "Sovereign", "Eternal"
+            "Pinnacle", "Zenith", "Sovereign", "Eternal",
+            "Master", "Grandmaster", "Legend", "Myth"
         };
+
+        // A path node's name: "<affinity> <title>", and a numeral once the titles have all
+        // been used ("Fire Adept II") -- generated names must never collide, saves store them.
+        public static string PathNodeName(string affinity, int step)
+        {
+            string title = MasteryTitles[step % MasteryTitles.Length];
+            int lap = step / MasteryTitles.Length;
+
+            return lap == 0
+                ? affinity + " " + title
+                : affinity + " " + title + " " + new string('I', lap + 1);
+        }
 
         static PassiveRegistry()
         {
@@ -2400,8 +2420,7 @@ new List<PassiveNode>()
                 for (int i = have; i < perBranch - 1; i++)
                 {
                     int step = i - have;
-                    string title = MasteryTitles[step % MasteryTitles.Length];
-                    string name = affinity + " " + title;
+                    string name = PathNodeName(affinity, step);
 
                     PassiveNode minor =
                         new PassiveNode(

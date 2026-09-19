@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-19 - El arbol del Mago no se dibujaba y se llevaba el cursor (la causa real del reporte)
+
+- El dueno reprodujo el reporte de elitehunter912 con un personaje nuevo: Soul de Mago
+  equipado, PASSIVES abierto -> el lienzo vacio y el raton desaparecido. En client.log, a las
+  11:53:50: `[tML]: Excepcion silenciosa: System.ArgumentException: An item with the same key
+  has already been added. Key: Fire Adept` en `PassiveUI.DrawTree` (el `ToDictionary` por
+  nombre, linea 562). Causa: PassiveRegistry.PadBranchesTo rellena cada rama hasta
+  BranchTarget (20) con nodos de camino "<afinidad> <titulo>" tomando el titulo de
+  MasteryTitles[step % 14]. Las cinco ramas elementales del Mago (Fire, Ice, Lightning, Wind...)
+  tienen TRES nodos a mano cada una -> dieciseis de camino -> el indice daba la vuelta:
+  "Fire Adept" y "Fire Focus" dos veces por rama. Ningun Mago pudo abrir el arbol nunca (y
+  ninguna otra clase con una rama de menos de seis nodos a mano). Y como una excepcion en una
+  capa de interfaz aborta el resto de la interfaz DEL FRAME (tML la registra y sale), el cursor
+  -- que se dibuja despues de nuestras capas -- desaparecia: "the mouse disappears when i try".
+  La tecla M (entrada anterior) era un conflicto real, pero no lo que vio el jugador.
+- Arreglo en tres capas:
+  1. Raiz: MasteryTitles pasa a 18 titulos (+Master, Grandmaster, Legend, Myth: una rama con un
+     solo nodo a mano necesita 18) y `PathNodeName(affinity, step)` anade un numeral romano si
+     los titulos se acaban ("Fire Adept II"): un nombre generado no puede colisionar nunca.
+     Los saves guardan nombres: los nodos que existian conservan el suyo (los titulos nuevos van
+     detras); los nombres repetidos nunca se pudieron desbloquear (el arbol no abria).
+  2. PassiveUI.DrawTree construye el diccionario con TryAdd (gana el primero): un fallo de datos
+     ya no tira el dibujo.
+  3. EterniaUI.GuardedDraw(capa, dibujo): las cuatro paginas del hub (Passive, Stats, Codex,
+     Soul) dibujan a traves de un try/catch que registra la excepcion UNA vez con su pila en
+     client.log, lo dice una vez en el chat ("Eternia: the Passive UI could not be drawn
+     (details in client.log)") y devuelve true: el resto de la interfaz -- el cursor -- sigue.
+- Test PassiveTreeNames (nuevo): REPRODUCE el relleno desde el fuente (BranchTarget, los
+  titulos, los nodos a mano por afinidad en orden de aparicion, la regla del numeral, los
+  keystones con su fallback "<afinidad> Keystone") y exige nombres unicos por Alma; ademas 18
+  titulos, PathNodeName con numeral, TryAdd en PassiveUI y GuardedDraw en las cuatro paginas.
+  Con la lista de 14 titulos de la 0.3: "MasteryTitles needs at least 18 titles"; con un nodo a
+  mano duplicado: "Mage: the hand-authored node 'Kindling' is defined twice". Atrapados.
+- LECCION: el reporte de un jugador con la configuracion por defecto y una clase que el dueno no
+  juega (Mago) vale una reproduccion antes que una hipotesis; y client.log tenia la pila desde
+  el primer momento. Regla: ante "desaparece el raton" / "panel vacio", buscar "Excepcion
+  silenciosa" en client.log.
+- Textos: CHANGELOG 0.4 en las dos descripciones. Sin cambio de guias (el Mago sigue en proceso).
+
 ## 2026-09-19 - 0.4 lista para publicar: el Guardian es la tercera subclase terminada
 
 - Dueno: "ya el escudero esta balanceado, ahora si prepara todo para publicar la 0.4". El

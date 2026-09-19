@@ -140,7 +140,7 @@ namespace Eternia.Content.UI
                 layers.Insert(insertIndex++,
                     new LegacyGameInterfaceLayer(
                     "Eternia: Soul UI",
-                    delegate
+                    () => EterniaUI.GuardedDraw("Soul UI", delegate
                     {
                         if (Visible)
                         {
@@ -150,7 +150,7 @@ namespace Eternia.Content.UI
                         }
 
                         return true;
-                    },
+                    }),
                     InterfaceScaleType.UI));
 
                 // ==========================================
