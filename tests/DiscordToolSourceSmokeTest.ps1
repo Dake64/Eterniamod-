@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $path = Join-Path $repoRoot "tools\discord.ps1"
 if (-not (Test-Path $path)) { throw "tools\discord.ps1 is missing." }
-$src = Get-Content -Raw $path
+$src = (Get-Content -Raw $path) -replace "`r`n", "`n"   # a git checkout brings CRLF; the blocks are matched on LF
 
 # --- 1. It parses ----------------------------------------------------------------------------------
 $parseErrors = $null
@@ -37,7 +37,7 @@ if ($src -match 'Set-Content[^\n]*\$TokenFile|Out-File[^\n]*\$TokenFile|Add-Cont
 function Get-CommandBlock([string] $name) {
     return [regex]::Match($src, "(?s)\n    '$name' \{\n(.*?)\n    \}\n").Groups[1].Value
 }
-foreach ($command in @('setup', 'announce', 'reply', 'tag')) {
+foreach ($command in @('setup', 'announce', 'reply', 'tag', 'guides')) {
     $block = Get-CommandBlock $command
     if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
     $gate = $block.IndexOf('if (-not $Yes)')
@@ -50,6 +50,13 @@ foreach ($command in @('status', 'invite', 'reports', 'read')) {
     $block = Get-CommandBlock $command
     if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
     if ($block -match 'Invoke-Discord (POST|PATCH|PUT|DELETE)') { throw "'$command' only reads; it must not change the server." }
+}
+
+# --- 3b. No local variable wears a parameter's name ----------------------------------------------------------
+# PowerShell names are case-blind: `$thread = <the new post>` assigned to the [string] -Thread
+# parameter, the post became text and lost its id, and the first guide was left half-posted.
+foreach ($param in @('Command', 'Guild', 'Thread', 'Text', 'Tag', 'File', 'Limit', 'All', 'Yes')) {
+    if ($src -match "(?m)^\s*\`$$param\s*=[^=]") { throw "A variable named `$$param would overwrite the -$param parameter (and its type): rename it." }
 }
 
 # --- 4. The invite never asks for Administrator ------------------------------------------------------------

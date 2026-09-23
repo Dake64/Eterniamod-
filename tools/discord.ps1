@@ -21,8 +21,13 @@ COMMANDS
   status                           the bot, its server, the channels this tool manages
   invite                           the link that adds the bot to a server
   setup [-Yes]                     category ETERNIA: #announcements (read-only), #bug-reports (a
-                                   forum with tags and a pinned READ FIRST post), #dev-log (read-only,
-                                   with a webhook for GitHub pushes, copied to the clipboard)
+                                   forum with tags and a pinned READ FIRST post), #guides (a read-only
+                                   forum, one post per guide), #dev-log (read-only, with a webhook for
+                                   GitHub pushes, copied to the clipboard)
+  guides [-Yes]                    the repo's guides (docs\*-guide.md) posted to #guides, one post each:
+                                   tables become lists, every "## " section its own message; a guide
+                                   posted before is EDITED in place (never deleted). The dry run
+                                   writes each post to %USERPROFILE%\.eternia\guides-preview\
   reports [-All] [-Limit n]        the bug-report forum, newest first; [NEW] since the last check
   read -Thread <id>                one report in full, with its replies
   announce [-File <path>] [-Yes]   post the release notes (changelog.txt) to #announcements
@@ -36,7 +41,7 @@ reports) lives in %USERPROFILE%\.eternia\discord.json, outside the repo.
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag')]
+    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides')]
     [string] $Command = 'status',
     [string] $Guild,
     [string] $Thread,
@@ -172,6 +177,141 @@ function Assert-Channels($cfg) {
 }
 
 # ================================================================================================
+# The guides: the repo's markdown, made into Discord posts
+# ================================================================================================
+
+$GitHubDocs = "https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/docs/"
+$MaxChunk = 1900                    # a message holds 2000; the rest is headroom
+$Dot = [string][char]0x00B7
+$Dash = [string][char]0x2014
+
+# One forum post per guide. The Spanish ones say so in the title: the server speaks English.
+$Guides = @(
+    @{ File = 'docs/progression-guide.md';   Title = 'Start here: first steps and progression';    Tags = @('Getting started');   Pin = $true },
+    @{ File = 'docs/swordsman-guide.md';     Title = 'Swordsman guide (Spanish)';                  Tags = @('Warrior') },
+    @{ File = 'docs/fighter-guide.md';       Title = 'Fighter guide (Spanish)';                    Tags = @('Warrior') },
+    @{ File = 'docs/guardian-guide.md';      Title = 'Guardian guide (Spanish)';                   Tags = @('Warrior') },
+    @{ File = 'docs/infinity-mage-guide.md'; Title = 'Infinity Mage guide (Spanish, in progress)'; Tags = @('Mage', 'In progress') }
+)
+
+function Split-TableRow([string] $row) {
+    $cells = $row.Trim().Trim('|') -split '\|'
+    return @($cells | ForEach-Object { $_.Trim() })
+}
+
+# Discord draws no tables: a row becomes one bullet, the first cell bold, the rest after a dash and
+# split by " | " (some cells already use a middle dot) -- named by their column when the table has
+# three columns or more.
+function Format-TableRow($cells, $headers) {
+    $first = $cells[0]
+    if ($first -and $first -notmatch '^\*\*') { $first = "**$first**" }
+    $rest = @()
+    for ($c = 1; $c -lt $cells.Count; $c++) {
+        if (-not $cells[$c]) { continue }
+        if ($headers.Count -ge 3 -and $headers[$c]) { $rest += "$($headers[$c]): $($cells[$c])" } else { $rest += $cells[$c] }
+    }
+    if ($rest.Count -eq 0) { return "- $first" }
+    return "- $first $Dash " + ($rest -join " | ")
+}
+
+# The markdown as units that are never split: a fenced code block, one table row (as a bullet), or
+# one paragraph, list item or quote. The guides are hard-wrapped at ~100 columns and Discord keeps
+# every line break, so a paragraph's lines are joined back into one (as GitHub shows them). Rules
+# become blank lines, level-4 headings bold (Discord draws three levels), links to other docs point
+# at GitHub.
+function ConvertTo-DiscordUnits([string] $markdown) {
+    $lines = $markdown.TrimStart([char]0xFEFF) -split "`r?`n"
+    $units = New-Object System.Collections.Generic.List[string]
+    $open = $false          # the last unit is a paragraph, item or quote a next line may continue
+    $i = 0
+    while ($i -lt $lines.Count) {
+        $line = $lines[$i]
+        if ($line -match '^\s*```') {
+            $block = New-Object System.Collections.Generic.List[string]
+            $block.Add($line); $i++
+            while ($i -lt $lines.Count -and $lines[$i] -notmatch '^\s*```') { $block.Add($lines[$i]); $i++ }
+            if ($i -lt $lines.Count) { $block.Add($lines[$i]); $i++ }
+            $units.Add(($block -join "`n"))
+            $open = $false
+            continue
+        }
+        if ($line -match '^\s*\|' -and ($i + 1) -lt $lines.Count -and $lines[$i + 1] -match '^\s*\|[\s:|-]+\|\s*$') {
+            $headers = Split-TableRow $line
+            $i += 2
+            while ($i -lt $lines.Count -and $lines[$i] -match '^\s*\|') {
+                $units.Add((Format-TableRow (Split-TableRow $lines[$i]) $headers))
+                $i++
+            }
+            $open = $false
+            continue
+        }
+        if ($line -match '^\s*---+\s*$') { $units.Add(''); $open = $false; $i++; continue }
+        if ($line -match '^#{4,}\s+(.*)$') { $line = "**$($Matches[1])**" }
+        $line = [regex]::Replace($line, '\]\((?:docs/)?([A-Za-z0-9-]+\.md)\)', { param($m) '](' + $GitHubDocs + $m.Groups[1].Value + ')' })
+
+        if (-not $line.Trim()) { $units.Add(''); $open = $false; $i++; continue }
+
+        $last = $units.Count - 1
+        $startsBlock = $line -match '^\s*(#{1,6}\s|[-*+]\s|\d+\.\s|>|\||-#\s)'
+        if ($open -and $last -ge 0) {
+            # A quote goes on as a quote; anything that is not a new block goes on the line before.
+            # (The quoted text is taken before the second -match, which would overwrite $Matches.)
+            if ($line -match '^\s*>\s?(.*)$') {
+                $quoted = "$($Matches[1])".Trim()
+                if ($units[$last] -match '^\s*>') {
+                    $units[$last] = $units[$last].TrimEnd() + ' ' + $quoted
+                    $i++
+                    continue
+                }
+            }
+            if (-not $startsBlock) {
+                $units[$last] = $units[$last].TrimEnd() + ' ' + $line.Trim()
+                $i++
+                continue
+            }
+        }
+
+        $units.Add($line)
+        $open = $line -notmatch '^\s*(#{1,6}\s|-#\s)'
+        $i++
+    }
+    return ,$units
+}
+
+# A unit longer than a message on its own (none of today's guides has one), cut at line ends or spaces.
+function Split-LongUnit([string] $unit) {
+    if ($unit.Length -le $MaxChunk) { return @($unit) }
+    $pieces = @()
+    $rest = $unit
+    while ($rest.Length -gt $MaxChunk) {
+        $cut = $rest.LastIndexOf("`n", $MaxChunk)
+        if ($cut -lt ($MaxChunk / 2)) { $cut = $rest.LastIndexOf(' ', $MaxChunk) }
+        if ($cut -lt 1) { $cut = $MaxChunk }
+        $pieces += $rest.Substring(0, $cut)
+        $rest = $rest.Substring($cut).TrimStart()
+    }
+    if ($rest) { $pieces += $rest }
+    return $pieces
+}
+
+# The units packed into messages: every "## " section starts a new one, and none passes $MaxChunk.
+function Join-DiscordChunks($units) {
+    $chunks = New-Object System.Collections.Generic.List[string]
+    $current = ''
+    foreach ($unit in $units) {
+        if ($unit -match '^## ' -and $current.Trim()) { $chunks.Add($current.TrimEnd()); $current = '' }
+        foreach ($piece in (Split-LongUnit $unit)) {
+            $candidate = if ($current) { $current + "`n" + $piece } else { $piece }
+            if ($candidate.Length -le $MaxChunk) { $current = $candidate; continue }
+            if ($current.Trim()) { $chunks.Add($current.TrimEnd()) }
+            $current = $piece
+        }
+    }
+    if ($current.Trim()) { $chunks.Add($current.TrimEnd()) }
+    return ,$chunks
+}
+
+# ================================================================================================
 # What the server says to players
 # ================================================================================================
 
@@ -202,6 +342,11 @@ Thanks for playing Eternia! One report per post, so each one can be answered and
 Guides (Spanish for now): https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
 "@
 
+$GuidesGuidelines = @"
+The player guides, one post per guide. Read-only: questions and reports go to #bug-reports.
+The subclass guides are in Spanish for now; the progression guide is in English.
+"@
+
 # ================================================================================================
 # The commands
 # ================================================================================================
@@ -220,7 +365,7 @@ switch ($Command) {
         $guildId = Resolve-Guild $cfg
         $info = Invoke-Discord GET "/guilds/$guildId"
         "Community enabled: " + (@($info.features) -contains 'COMMUNITY')
-        foreach ($name in @('categoryId', 'announcementsId', 'forumId', 'devlogId')) {
+        foreach ($name in @('categoryId', 'announcementsId', 'forumId', 'guidesForumId', 'devlogId')) {
             if ($cfg.$name) { "  $name = $($cfg.$name)" }
         }
         if ($cfg.lastReportsCheck) { "Last check of the reports: $($cfg.lastReportsCheck)" }
@@ -251,6 +396,7 @@ switch ($Command) {
         if (-not $category) { $category = Find-Channel 'eternia' $TypeCategory }
         $announcements = Find-Channel 'announcements' $TypeAnnouncement
         $forum = Find-Channel 'bug-reports' $TypeForum
+        $guidesForum = Find-Channel 'guides' $TypeForum
         $devlog = Find-Channel 'dev-log' $TypeText
 
         # Read-only for everyone: @everyone may not send; the bot may (a webhook always may).
@@ -259,10 +405,17 @@ switch ($Command) {
             @{ id = "$($me.id)"; type = 1; allow = "$($Permission.SendMessages -bor $Permission.EmbedLinks)"; deny = "0" }
         )
 
+        # A read-only forum: nobody else opens posts or answers in them; the bot does both.
+        $readOnlyForum = @(
+            @{ id = "$guildId"; type = 0; allow = "0"; deny = "$($Permission.SendMessages -bor $Permission.SendMessagesInThreads)" },
+            @{ id = "$($me.id)"; type = 1; allow = "$($Permission.SendMessages -bor $Permission.SendMessagesInThreads -bor $Permission.EmbedLinks)"; deny = "0" }
+        )
+
         "Server: $($info.name)"
         "  category ETERNIA .............. " + $(if ($category) { "exists ($($category.id))" } else { "will be created" })
         "  #announcements (read-only) .... " + $(if ($announcements) { "exists ($($announcements.id)) -- the bot gets permission to post in it (a read-only channel denies everyone, the bot included)" } else { "will be created" })
         "  #bug-reports (forum) .......... " + $(if ($forum) { "exists ($($forum.id))" } else { "will be created, with tags Bug, Crash, Balance, Suggestion, Fixed (only mods apply Fixed), the posting guidelines, a pinned READ FIRST post, and a tag required on every post" })
+        "  #guides (forum, read-only) .... " + $(if ($guidesForum) { "exists ($($guidesForum.id))" } else { "will be created, tags Getting started, Warrior, Mage, In progress; the guides themselves go in with the guides command" })
         "  #dev-log (read-only) .......... " + $(if ($devlog) { "exists ($($devlog.id))" } else { "will be created, with a webhook for GitHub pushes (its URL goes to the clipboard, never to the screen)" })
 
         if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
@@ -303,6 +456,20 @@ switch ($Command) {
             Set-ConfigValue $cfg 'readFirstId' "$($post.id)"
         }
 
+        if (-not $guidesForum) {
+            $guidesForum = Invoke-Discord POST "/guilds/$guildId/channels" @{
+                name = 'guides'; type = $TypeForum; parent_id = $category.id
+                topic = $GuidesGuidelines
+                permission_overwrites = $readOnlyForum
+                available_tags = @(
+                    @{ name = 'Getting started'; moderated = $true; emoji_name = (Get-Emoji 0x1F4D6) },
+                    @{ name = 'Warrior';         moderated = $true; emoji_name = ((Get-Emoji 0x2694) + [char]0xFE0F) },
+                    @{ name = 'Mage';            moderated = $true; emoji_name = (Get-Emoji 0x2728) },
+                    @{ name = 'In progress';     moderated = $true; emoji_name = (Get-Emoji 0x1F6A7) }
+                )
+            }
+        }
+
         if (-not $devlog) {
             $devlog = Invoke-Discord POST "/guilds/$guildId/channels" @{
                 name = 'dev-log'; type = $TypeText; parent_id = $category.id
@@ -320,6 +487,7 @@ switch ($Command) {
         Set-ConfigValue $cfg 'categoryId' "$($category.id)"
         Set-ConfigValue $cfg 'announcementsId' "$($announcements.id)"
         Set-ConfigValue $cfg 'forumId' "$($forum.id)"
+        Set-ConfigValue $cfg 'guidesForumId' "$($guidesForum.id)"
         Set-ConfigValue $cfg 'devlogId' "$($devlog.id)"
         Save-Config $cfg
         "Done. The channels are saved in $ConfigFile."
@@ -414,7 +582,7 @@ switch ($Command) {
         "Reply to `"$($channel.name)`":"
         $Text
         if (-not $Yes) { ""; "DRY RUN -- nothing was posted. Run again with -Yes to post it."; break }
-        $message = Invoke-Discord POST "/channels/$Thread/messages" @{ content = $Text }
+        $message = Invoke-Discord POST "/channels/$Thread/messages" @{ content = $Text; allowed_mentions = @{ parse = @() } }
         "Posted (message $($message.id))."
     }
 
@@ -432,5 +600,82 @@ switch ($Command) {
         if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
         Invoke-Discord PATCH "/channels/$Thread" @{ applied_tags = $tags } | Out-Null
         "Tagged."
+    }
+
+    'guides' {
+        if (-not $cfg.guidesForumId) { throw "The #guides forum is not set up yet: run .\tools\discord.ps1 setup (then setup -Yes)." }
+        $forum = Invoke-Discord GET "/channels/$($cfg.guidesForumId)"
+        $tagIds = @{}
+        foreach ($t in @($forum.available_tags)) { $tagIds[$t.name] = "$($t.id)" }
+        $posted = if ($cfg.guides) { $cfg.guides } else { [pscustomobject]@{} }
+        $previewDir = Join-Path $StateDir "guides-preview"
+        New-Item -ItemType Directory -Force $previewDir | Out-Null
+
+        # The plan: every guide converted, with what happens to it.
+        $plan = @()
+        foreach ($guide in $Guides) {
+            $key = [IO.Path]::GetFileNameWithoutExtension($guide.File)
+            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File))
+            $units.Add('')
+            $units.Add("-# Source: $GitHubDocs$([IO.Path]::GetFileName($guide.File)) $Dot updated $((Get-Date).ToString('yyyy-MM-dd'))")
+            $chunks = Join-DiscordChunks $units
+            $previewFile = Join-Path $previewDir "$key.txt"
+            (@($chunks) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
+            $tagList = @(@($guide.Tags) | ForEach-Object { $tagIds[$_] } | Where-Object { $_ })
+            $entry = $posted.$key
+            "$($guide.Title): $($chunks.Count) messages, tags $(@($guide.Tags) -join ', ') -- " + $(if ($entry) { "EDITED in place (post $($entry.threadId))" } else { "a new post" }) + " (preview: $previewFile)"
+            $plan += [pscustomobject]@{ Guide = $guide; Key = $key; Chunks = $chunks; TagIds = $tagList }
+        }
+
+        if (-not $Yes) { "DRY RUN -- nothing was posted. Run again with -Yes to post them."; break }
+
+        foreach ($item in $plan) {
+            $guide = $item.Guide
+            $chunks = $item.Chunks
+            $entry = $posted.($item.Key)
+            $ids = New-Object System.Collections.Generic.List[string]
+
+            if (-not $entry) {
+                # (Not $thread: PowerShell names are case-blind, and -Thread is a [string] parameter --
+                # the new post would be turned into text and lose its id.)
+                $newPost = Invoke-Discord POST "/channels/$($cfg.guidesForumId)/threads" @{
+                    name = $guide.Title; applied_tags = $item.TagIds
+                    message = @{ content = $chunks[0]; allowed_mentions = @{ parse = @() } }
+                }
+                $threadId = "$($newPost.id)"
+                if (-not $threadId) { throw "Discord created the post for $($guide.Title) but sent no id back." }
+                $ids.Add($threadId)       # a forum post's first message carries the post's own id
+                for ($k = 1; $k -lt $chunks.Count; $k++) {
+                    $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $chunks[$k]; allowed_mentions = @{ parse = @() } }
+                    $ids.Add("$($m.id)")
+                }
+                if ($guide.Pin) { Invoke-Discord PATCH "/channels/$threadId" @{ flags = $ThreadPinned } | Out-Null }
+                "Posted: $($guide.Title) ($($chunks.Count) messages)"
+            } else {
+                $threadId = "$($entry.threadId)"
+                $edit = @{ name = $guide.Title; applied_tags = $item.TagIds; archived = $false }
+                if ($guide.Pin) { $edit.flags = $ThreadPinned }
+                Invoke-Discord PATCH "/channels/$threadId" $edit | Out-Null
+                foreach ($id in @($entry.messageIds)) { $ids.Add("$id") }
+                $count = [Math]::Max($chunks.Count, $ids.Count)
+                for ($k = 0; $k -lt $count; $k++) {
+                    if ($k -lt $chunks.Count -and $k -lt $ids.Count) {
+                        Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $chunks[$k] } | Out-Null
+                    } elseif ($k -lt $chunks.Count) {
+                        $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $chunks[$k]; allowed_mentions = @{ parse = @() } }
+                        $ids.Add("$($m.id)")
+                    } else {
+                        # A guide that got shorter: its leftover message is emptied, never deleted.
+                        Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = "-# (end of the guide)" } | Out-Null
+                    }
+                }
+                "Updated: $($guide.Title) ($($chunks.Count) messages)"
+            }
+
+            # Saved after every guide: a failure halfway keeps what was already posted.
+            $posted | Add-Member -NotePropertyName $item.Key -NotePropertyValue ([pscustomobject]@{ threadId = $threadId; messageIds = @($ids) }) -Force
+            Set-ConfigValue $cfg 'guides' $posted
+            Save-Config $cfg
+        }
     }
 }

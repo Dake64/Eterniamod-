@@ -8,6 +8,7 @@ desde aquí:
 - lee los reportes del foro `#bug-reports` (y marca cuáles son nuevos desde la última revisión);
 - abre un reporte entero con sus respuestas;
 - publica el anuncio de cada versión en `#announcements` (el texto de `changelog.txt`);
+- publica y mantiene al día **las guías** en el foro `#guides` (un post por guía);
 - responde a un reporte y le pone la etiqueta **Fixed** cuando sale el arreglo.
 
 El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios salen solos.
@@ -31,6 +32,14 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
    - **#bug-reports**: un foro — cada reporte es un post; etiquetas Bug, Crash, Balance,
      Suggestion y **Fixed** (solo los moderadores ponen Fixed); una etiqueta obligatoria; las
      reglas de cómo reportar y un post fijado **READ FIRST**, todo en inglés;
+   - **#guides**: un foro de solo lectura, un post por guía (la de progresión, fijada, y las de
+     Espadachín, Peleador, Guardián y Mago del Infinito), con etiquetas Getting started, Warrior,
+     Mage e In progress. `guides` convierte el markdown al formato de Discord: une los párrafos
+     (las guías están cortadas a unas 100 columnas y Discord respeta cada salto), las tablas pasan a
+     listas (Discord no dibuja tablas), cada sección `##` es un mensaje (máximo 1 900 caracteres) y
+     los enlaces a otras guías apuntan a GitHub. Una guía ya publicada se **edita en su sitio**
+     (nunca se borra); si encoge, los mensajes sobrantes quedan como "(end of the guide)". El ensayo
+     deja cada post en `%USERPROFILE%\.eternia\guides-preview\` para revisarlo.
    - **#dev-log**: solo lectura; recibe cada `git push` del repo por un webhook de GitHub. Su URL
      queda en el portapapeles (nunca en pantalla); se pega en GitHub → el repo → Settings →
      Webhooks → Add webhook (Content type `application/json`, "Just the push event").
@@ -42,6 +51,8 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
   "sí" lo publica en `#announcements`.
 - Al arreglar un reporte → Claude te enseña la respuesta ("Fixed in 0.X") y la etiqueta; con tu
   "sí" las pone.
+- "**Actualiza las guías del Discord**" (tras cambiar una guía) → `guides` en seco y luego `-Yes`:
+  edita los posts, no crea duplicados.
 
 ## Reglas
 
@@ -68,4 +79,13 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
 .\tools\discord.ps1 announce         # en seco; announce -Yes publica changelog.txt
 .\tools\discord.ps1 reply -Thread <id> -Text "Fixed in 0.6, thanks!"   # -Yes para enviar
 .\tools\discord.ps1 tag -Thread <id> -Tag Fixed                        # -Yes para poner
+.\tools\discord.ps1 guides           # en seco (deja las vistas previas); guides -Yes publica o edita
 ```
+
+## Estado (23-09-2026)
+
+Montado en **Eternia Mod Discord**: bot **Eternalbot**; categoría ETERNIA con `#bug-reports`
+(foro, READ FIRST fijado), `#guides` (las cinco guías publicadas: 10, 20, 21, 24 y 20 mensajes) y
+`#dev-log` (webhook de GitHub creado; su URL se pega en el repo → Settings → Webhooks). El
+`#announcements` que ya existía se dejó donde estaba, con permiso para que el bot publique. Los
+ids viven en `%USERPROFILE%\.eternia\discord.json`.

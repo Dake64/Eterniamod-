@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - El Discord montado: canales, foro de reportes y las guias publicadas en #guides
+
+- El dueño creo el bot (**Eternalbot**), guardo el token en `%USERPROFILE%\.eternia\` (nunca en el
+  chat), lo autorizo en **Eternia Mod Discord** y activo Comunidad. Con su "agrega todo lo
+  necesario tambien agrega las guias que llevamos en el discord", `setup -Yes` creo la categoria
+  ETERNIA con `#bug-reports` (foro, etiquetas, READ FIRST fijado, etiqueta obligatoria), `#guides`
+  y `#dev-log` (webhook de GitHub; su URL al portapapeles). El `#announcements` que ya habia (del
+  asistente de Comunidad) se dejo donde estaba; `setup` solo le da al bot permiso para publicar
+  (un canal de solo lectura niega a todos, el bot incluido).
+- `#guides`: foro de solo lectura (nadie mas abre posts ni responde), etiquetas Getting started,
+  Warrior, Mage, In progress. Comando nuevo `guides`: convierte cada `docs/*-guide.md` al formato de
+  Discord y lo publica, un post por guia -- une los parrafos (las guias estan cortadas a unas 100
+  columnas y Discord respeta cada salto de linea), las tablas pasan a viñetas (Discord no dibuja
+  tablas: primera celda en negrita, el resto tras una raya, columnas separadas por " | " y
+  nombradas si la tabla tiene tres o mas), cada seccion "##" es un mensaje (max. 1 900 de 2 000
+  caracteres), los h4 a negrita, los enlaces a otras guias a GitHub y un pie "-# Source". Una guia
+  ya publicada se EDITA en su sitio (mensajes reutilizados, nunca borrados; si encoge, los
+  sobrantes quedan "(end of the guide)"); el ensayo deja cada post en
+  `%USERPROFILE%\.eternia\guides-preview\`. Publicadas: progresion (fijada; 10 mensajes),
+  Espadachin 20, Peleador 21, Guardian 24, Mago del Infinito 20.
+- Dos fallos encontrados al publicar: (1) `$thread = <el post nuevo>` escribia en el parametro
+  `-Thread` (los nombres de PowerShell no distinguen mayusculas y el parametro es [string]): el
+  post se volvia texto, perdia su id y la primera guia quedo a medias; renombrado a `$newPost`, el
+  post a medias se ADOPTO en el estado y se completo editandolo (sin duplicado), y el test prohibe
+  variables con nombre de parametro. (2) Un `-match` dentro de otro pisaba `$Matches` al unir las
+  citas; se guarda el texto antes. Y el test normaliza CRLF (un checkout de git lo trae).
+- Tambien: `reply` y las guias no mencionan a nadie (`allowed_mentions` vacio). `reports` funciona
+  (0 reportes todavia).
+
 ## 2026-09-23 - El Discord manejado desde el repo: tools/discord.ps1 y el bot del dueño
 
 - Dueño: "hay alguna forma de que puedas meterte al discord y configurarlo? asi cuando haya un
