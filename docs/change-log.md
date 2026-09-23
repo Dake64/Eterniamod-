@@ -17,6 +17,34 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - La comunidad del Discord: canales, roles (clases, avisos, Patreon) y bienvenida
+
+- El dueño: "en community agregale cosas para que el server se sienta mas vivo y tambien agrega
+  roles para luego en un futuro meter patreon". `status -All` (nuevo, solo lectura) enseño el
+  servidor: 2 miembros, la categoria **💬 COMMUNITY** vacia, ningun canal para charlar, solo el rol
+  Admin, sin bienvenida, sin selector de roles, sin emojis, y `#rules` (las reglas del dueño) con
+  escritura abierta a todos.
+- Comando nuevo `community` (en seco; `-Yes` lo hace, y se puede repetir): en COMMUNITY,
+  `#general` (bienvenida fijada; los "X se unio"), `#showcase`, `#builds` (foro: etiquetas de clase
+  y etapa, plantilla fijada), `#suggestions` (foro con 👍 por defecto; Planned/Added solo
+  moderadores), `#multiplayer` y `#patron-lounge` oculto. Roles sin ningun permiso: Warrior, Mage,
+  Ranger, Summoner con los colores del juego (`SoulUI.GetSoulColor`), Release Pings y Playtester
+  (avisos opcionales) y los de Patreon (Awakened/Ascended/Eternal Soul en bronce, plata y oro, y
+  Patron, listado aparte), ordenados bajo el rol del bot. `#rules` a solo lectura sin tocar su
+  texto; `#bug-reports` manda las ideas a `#suggestions` (descripcion y READ FIRST en su sitio).
+- Lo que son ajustes del servidor -- Channels & Roles (dos preguntas opcionales que reparten los
+  roles), la pantalla de bienvenida y los mensajes de entrada -- pide **Manage Server**; los
+  emojis (las almas de clase, el alma vacia, el Eternal y Prototype-01, ampliados sin suavizar a
+  128x128) piden **Create Expressions**. La tabla de permisos suma esos dos, **Mention Everyone**
+  (solo para mencionar @Release Pings en `announce`: `allowed_mentions` nombra ese rol y nada mas)
+  y **Pin Messages** (fijar la bienvenida). El dueño reautoriza con el enlace de `invite`; sin eso,
+  `community` hace el resto y lo dice.
+- `reports` lee tambien `#suggestions` y salta los posts fijados; `announce` menciona
+  @Release Pings si existe.
+- Test (`DiscordToolSourceSmokeTest`): `community` va detras del ensayo; la herramienta no borra
+  nada (ningun `DELETE`); cada rol se crea con permisos "0"; `#patron-lounge` niega la vista a
+  @everyone; un anuncio solo menciona el rol opcional; nunca se parsean everyone/here.
+
 ## 2026-09-23 - Las guias del Discord, en ingles
 
 - El dueño: "mejor haz que las guias sean en ingles". Las cuatro guias de subclase (Espadachin,

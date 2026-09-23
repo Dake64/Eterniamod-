@@ -37,7 +37,7 @@ if ($src -match 'Set-Content[^\n]*\$TokenFile|Out-File[^\n]*\$TokenFile|Add-Cont
 function Get-CommandBlock([string] $name) {
     return [regex]::Match($src, "(?s)\n    '$name' \{\n(.*?)\n    \}\n").Groups[1].Value
 }
-foreach ($command in @('setup', 'announce', 'reply', 'tag', 'guides')) {
+foreach ($command in @('setup', 'announce', 'reply', 'tag', 'guides', 'community')) {
     $block = Get-CommandBlock $command
     if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
     $gate = $block.IndexOf('if (-not $Yes)')
@@ -73,6 +73,21 @@ foreach ($guideFile in $guideFiles) {
 if ($src -match "Title = '[^']*Spanish" -or $src -match 'Spanish for now') { throw "The guides are in English now: no title or text may still say Spanish." }
 $guidesBlock = Get-CommandBlock 'guides'
 if ($guidesBlock -notmatch 'topic = \$GuidesGuidelines' -or $guidesBlock -notmatch 'content = \$ReadFirst') { throw "'guides' keeps the #guides description and READ FIRST's guides line in step." }
+
+# --- 3d. The community: nothing removed, no role grants power, the patrons' room hidden -----------------------
+# Owner, 2026-09-23: "en community agregale cosas para que el server se sienta mas vivo y tambien agrega
+# roles para luego en un futuro meter patreon". What 'community' makes must stay harmless: the tool
+# never deletes anything (a message, a post, a channel, a role); every role it creates grants no
+# permission ("0": @everyone's are enough, so a class or Patreon role can never be a back door);
+# #patron-lounge is denied to @everyone; and an announcement pings the opt-in @Release Pings role and
+# nobody else (allowed_mentions names that one role; everyone and here are never parsed).
+if ($src -match 'Invoke-Discord DELETE') { throw "The tool never deletes: messages, posts, channels and roles are edited or left alone." }
+$communityBlock = Get-CommandBlock 'community'
+if ($communityBlock -notmatch 'Invoke-Discord POST "/guilds/\$guildId/roles" @\{[^\n]*permissions = "0"') { throw "'community' creates every role with permissions `"0`"." }
+if ($communityBlock -notmatch 'PatronsOnly[\s\S]*?@\{ id = "\$guildId"; type = 0; allow = "0"; deny = "\$\(\$Permission\.ViewChannel\)" \}') { throw "#patron-lounge denies @everyone the view." }
+$announceBlock = Get-CommandBlock 'announce'
+if ($announceBlock -notmatch 'allowed_mentions = @\{ parse = @\(\); roles = @\(\$pingRole') { throw "An announcement may ping only the opt-in @Release Pings role (allowed_mentions: parse nothing, that one role)." }
+if ($src -match "parse = @\([^)]*'(everyone|here)'") { throw "The bot never parses @everyone or @here mentions." }
 
 # --- 4. The invite never asks for Administrator ------------------------------------------------------------
 $table = [regex]::Match($src, '(?s)\$Permission = \[ordered\]@\{(.*?)\n\}').Groups[1].Value

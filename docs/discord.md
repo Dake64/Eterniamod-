@@ -22,7 +22,10 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
    **Nunca** pegarlo en un chat ni en el repo: quien lo tenga maneja el bot.
 3. Decirle a Claude "ya está el token": Claude corre `tools\discord.ps1 invite` y te da un enlace;
    ábrelo, elige el servidor y pulsa **Authorize**. El bot pide solo lo que usa (gestionar
-   canales, hilos, mensajes, webhooks y roles; leer y escribir). **Nunca Administrador.**
+   canales, hilos, mensajes, webhooks y roles; leer y escribir; desde el 23-09 también los ajustes
+   del servidor, mencionar el rol opcional de avisos, crear emojis y fijar mensajes -- ver
+   `community`). **Nunca Administrador.** Abrir el enlace otra vez no duplica el bot: le da los
+   permisos que pida la tabla en ese momento.
 4. En el servidor: **Server Settings → Enable Community** (los foros y los canales de anuncios lo
    necesitan; es un asistente de un minuto).
 5. Claude corre `setup` en seco, te enseña lo que va a crear, y con tu "sí" lo crea:
@@ -45,9 +48,45 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
      queda en el portapapeles (nunca en pantalla); se pega en GitHub → el repo → Settings →
      Webhooks → Add webhook (Content type `application/json`, "Just the push event").
 
+## La comunidad (`community`)
+
+Dueño, 23-09-2026: *"en community agrégale cosas para que el server se sienta más vivo y también
+agrega roles para luego en un futuro meter patreon"*. El servidor tenía la categoría
+**💬 COMMUNITY** vacía, ningún canal para charlar y solo el rol Admin. `community` (en seco; con
+`-Yes` lo hace) deja:
+
+- **En 💬 COMMUNITY:** `#general` (el chat, con una bienvenida fijada que explica qué es Eternia y
+  dónde está cada cosa; ahí caen los mensajes de "X se unió"), `#showcase` (capturas y clips),
+  `#builds` (foro: una build por post, etiquetas por clase y etapa, una plantilla fijada),
+  `#suggestions` (foro de ideas, votadas con 👍; solo los moderadores ponen **Planned** y
+  **Added**), `#multiplayer` (buscar con quién jugar; de paso se prueba el multijugador) y
+  `#patron-lounge`, **oculto**: solo lo ven el rol Patron y los admins. Pocos canales a propósito:
+  en un servidor joven, una docena de salas vacías se lee como un servidor muerto.
+- **Roles, ninguno con permisos** (los de @everyone bastan; un rol nunca es una puerta trasera):
+  las cuatro clases con los colores del juego (`SoulUI.GetSoulColor`), dos avisos opcionales
+  (**Release Pings**: `announce` los menciona al salir una versión, y a nadie más; **Playtester**:
+  para avisar cuando haya algo que probar) y **Patreon**: `Awakened Soul` (bronce), `Ascended Soul`
+  (plata), `Eternal Soul` (oro) y `Patron` (se lista aparte y ve `#patron-lounge`). Se renombran
+  cuando haya niveles de verdad.
+- **#rules** pasa a solo lectura (tus reglas no se tocan) y `#bug-reports` manda las ideas a
+  `#suggestions` (su descripción y el READ FIRST, editado en su sitio).
+- **Con "Manage Server"** (hay que reautorizar el bot: `invite`, abrir el enlace, Authorize):
+  **Channels & Roles**, el selector de Discord que reparte los roles (dos preguntas opcionales:
+  "Which class do you play?" y "What should we ping you about?"), la **pantalla de bienvenida**
+  (guías, general, ideas, reportes, showcase) y los mensajes de entrada en `#general`.
+- **Con "Create Expressions"** (el mismo enlace): los sprites del mod como **emojis**
+  (`:warrior:` `:mage:` `:ranger:` `:summoner:` `:soul:` `:eternal:` `:prototype:`), ampliados
+  sin suavizar a 128×128; las almas de clase marcan las respuestas del selector.
+
+Todo se puede volver a correr: lo que existe se deja, la bienvenida se edita en su sitio si cambió
+el texto. Para **Patreon**, cuando exista: en Patreon → Discord, conectar el servidor y dar a cada
+nivel su rol (`Awakened/Ascended/Eternal Soul`) **más** `Patron`; el rol del bot de Patreon tiene
+que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Roles).
+
 ## El día a día
 
-- "**Revisa el Discord**" → Claude corre `reports`, te resume lo nuevo y lo convierte en trabajo.
+- "**Revisa el Discord**" → Claude corre `reports` (los reportes y, desde que existe, las ideas de
+  `#suggestions`), te resume lo nuevo y lo convierte en trabajo.
 - "**Publiqué la 0.X**" → Claude verifica el `.tmod` subido y te enseña el anuncio en seco; con tu
   "sí" lo publica en `#announcements`.
 - Al arreglar un reporte → Claude te enseña la respuesta ("Fixed in 0.X") y la etiqueta; con tu
@@ -83,6 +122,8 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
 .\tools\discord.ps1 reply -Thread <id> -Text "Fixed in 0.6, thanks!"   # -Yes para enviar
 .\tools\discord.ps1 tag -Thread <id> -Tag Fixed                        # -Yes para poner
 .\tools\discord.ps1 guides           # en seco (deja las vistas previas); guides -Yes publica o edita
+.\tools\discord.ps1 community        # en seco; community -Yes crea la comunidad, los roles, la bienvenida
+.\tools\discord.ps1 status -All      # el servidor entero: canales, roles, miembros, la bienvenida
 ```
 
 ## Estado (23-09-2026)

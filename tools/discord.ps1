@@ -18,8 +18,10 @@ ONE-TIME SETUP (the owner, in this order; nothing here creates accounts or handl
      .\tools\discord.ps1 setup -Yes
 
 COMMANDS
-  status                           the bot, its server, the channels this tool manages
-  invite                           the link that adds the bot to a server
+  status [-All]                    the bot, its server, the channels this tool manages; -All: every
+                                   channel and role on the server, the members, the welcome
+  invite                           the link that adds the bot to a server (or, opened again, gives
+                                   it the permissions this table asks for now)
   setup [-Yes]                     category ETERNIA: #announcements (read-only), #bug-reports (a
                                    forum with tags and a pinned READ FIRST post), #guides (a read-only
                                    forum, one post per guide), #dev-log (read-only, with a webhook for
@@ -30,7 +32,13 @@ COMMANDS
                                    before is EDITED in place (never deleted), and the forum's text and
                                    READ FIRST's guides line are kept in step. The dry run writes each
                                    post to %USERPROFILE%\.eternia\guides-preview\
-  reports [-All] [-Limit n]        the bug-report forum, newest first; [NEW] since the last check
+  community [-Yes]                 the COMMUNITY category: #general (with a pinned welcome), #showcase,
+                                   #builds and #suggestions (forums), #multiplayer, a hidden
+                                   #patron-lounge; the roles -- the four classes, two opt-in pings, the
+                                   Patreon tiers -- granting nothing; #rules made read-only. With Manage
+                                   Server also Channels & Roles (the role picker), the welcome screen
+                                   and join messages; with Create Expressions the mod's sprites as emojis
+  reports [-All] [-Limit n]        the bug reports and suggestions, newest first; [NEW] since the last check
   read -Thread <id>                one report in full, with its replies
   announce [-File <path>] [-Yes]   post the release notes (changelog.txt) to #announcements
   reply -Thread <id> -Text "" [-Yes]  answer a report
@@ -43,7 +51,7 @@ reports) lives in %USERPROFILE%\.eternia\discord.json, outside the repo.
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides')]
+    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides', 'community')]
     [string] $Command = 'status',
     [string] $Guild,
     [string] $Thread,
@@ -75,20 +83,27 @@ $ThreadPinned = 2          # a forum post's PINNED flag
 $ForumRequireTag = 16      # a forum's REQUIRE_TAG flag
 
 # The permissions the bot asks for -- never Administrator: exactly what the commands use.
-# (Manage Roles is what lets a new channel be created read-only for everyone else.)
+# (Manage Roles is what lets a new channel be created read-only for everyone else. Manage Server is
+# the role picker, the welcome screen and the join messages -- server settings. Mention Everyone
+# only ever pings the opt-in @Release Pings role in an announcement: allowed_mentions names that
+# one role. Create Expressions uploads the mod's sprites as emojis and can touch no other emoji.)
 $Permission = [ordered]@{
-    ManageChannels        = [long]1 -shl 4
-    AddReactions          = [long]1 -shl 6
-    ViewChannel           = [long]1 -shl 10
-    SendMessages          = [long]1 -shl 11
-    ManageMessages        = [long]1 -shl 13
-    EmbedLinks            = [long]1 -shl 14
-    AttachFiles           = [long]1 -shl 15
-    ReadMessageHistory    = [long]1 -shl 16
-    ManageRoles           = [long]1 -shl 28
-    ManageWebhooks        = [long]1 -shl 29
-    ManageThreads         = [long]1 -shl 34
-    SendMessagesInThreads = [long]1 -shl 38
+    ManageChannels         = [long]1 -shl 4
+    ManageGuild            = [long]1 -shl 5
+    AddReactions           = [long]1 -shl 6
+    ViewChannel            = [long]1 -shl 10
+    SendMessages           = [long]1 -shl 11
+    ManageMessages         = [long]1 -shl 13
+    EmbedLinks             = [long]1 -shl 14
+    AttachFiles            = [long]1 -shl 15
+    ReadMessageHistory     = [long]1 -shl 16
+    MentionEveryone        = [long]1 -shl 17
+    ManageRoles            = [long]1 -shl 28
+    ManageWebhooks         = [long]1 -shl 29
+    ManageThreads          = [long]1 -shl 34
+    SendMessagesInThreads  = [long]1 -shl 38
+    CreateGuildExpressions = [long]1 -shl 43
+    PinMessages            = [long]1 -shl 51
 }
 
 # ================================================================================================
@@ -333,7 +348,7 @@ One report per post, in any language. Tell us:
 - screenshots or a short clip if you can.
 For a crash, an empty panel or a missing mouse cursor, attach your client.log:
 Documents/My Games/Terraria/tModLoader/Logs/client.log
-Pick a tag: Bug, Crash, Balance or Suggestion. We tag it Fixed when the fix ships.
+Pick a tag: Bug, Crash or Balance (ideas have their own forum: #suggestions). We tag it Fixed when the fix ships.
 "@
 
 $ReadFirst = @"
@@ -348,7 +363,7 @@ Thanks for playing Eternia! One report per post, so each one can be answered and
 - for a crash, an empty panel or a missing cursor: your **client.log** from
   ``Documents/My Games/Terraria/tModLoader/Logs/client.log``
 
-**Tags:** Bug, Crash, Balance or Suggestion. When a fix ships we tag the post **Fixed** and say in which version.
+**Tags:** Bug, Crash or Balance $Dash ideas have their own forum, #suggestions. When a fix ships we tag the post **Fixed** and say in which version.
 
 Guides: in #guides, one post per guide, and on GitHub: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
 "@
@@ -356,6 +371,191 @@ Guides: in #guides, one post per guide, and on GitHub: https://github.com/Dake64
 $GuidesGuidelines = @"
 The player guides, in English, one post per guide. Read-only: questions and reports go to #bug-reports.
 "@
+
+# ================================================================================================
+# The community (owner, 2026-09-23: "en community agregale cosas para que el server se sienta mas
+# vivo y tambien agrega roles para luego en un futuro meter patreon")
+# ================================================================================================
+
+# The COMMUNITY category: few channels, each with a clear use -- on a young server, a dozen empty
+# rooms read as a dead one. "{#name}" in a text becomes a link to that channel.
+$CommunityChannels = @(
+    @{ Key = 'generalId'; Name = 'general'; Type = $TypeText
+       Topic = "Eternia, Terraria and everything else. Questions are welcome $Dash the guides are in {#guides}."
+       Plan = "the main chat, with a pinned welcome; join messages land here" },
+    @{ Key = 'showcaseId'; Name = 'showcase'; Type = $TypeText
+       Topic = "Boss kills, builds, your subclass in action: screenshots and clips. Talk about a post in its thread."
+       Plan = "screenshots and clips" },
+    @{ Key = 'buildsId'; Name = 'builds'; Type = $TypeForum; Reaction = (Get-Emoji 0x1F525)
+       Topic = "One build per post: class and subclass, weapon, armour, accessories and passive tree $Dash and what it's good against. Tag the class and the stage; the pinned post has a template."
+       Tags = @(
+           @{ name = 'Warrior';        moderated = $false; emoji_name = ((Get-Emoji 0x2694) + [char]0xFE0F) },
+           @{ name = 'Mage';           moderated = $false; emoji_name = (Get-Emoji 0x2728) },
+           @{ name = 'Ranger';         moderated = $false; emoji_name = (Get-Emoji 0x1F3F9) },
+           @{ name = 'Summoner';       moderated = $false; emoji_name = (Get-Emoji 0x1F409) },
+           @{ name = 'Pre-Hardmode';   moderated = $false; emoji_name = (Get-Emoji 0x1F331) },
+           @{ name = 'Hardmode';       moderated = $false; emoji_name = (Get-Emoji 0x1F525) },
+           @{ name = 'Post-Moon Lord'; moderated = $false; emoji_name = (Get-Emoji 0x1F319) }
+       )
+       Plan = "a forum, one build per post, tags by class and stage, a pinned template" },
+    @{ Key = 'suggestionsId'; Name = 'suggestions'; Type = $TypeForum; Reaction = (Get-Emoji 0x1F44D)
+       Topic = "One idea per post: what you'd add or change, and why. Search first $Dash if it's already here, add to that post. Vote with a thumbs up; we tag what's Planned and what's Added."
+       Tags = @(
+           @{ name = 'Classes';         moderated = $false; emoji_name = (Get-Emoji 0x1F9D9) },
+           @{ name = 'Items';           moderated = $false; emoji_name = ((Get-Emoji 0x1F5E1) + [char]0xFE0F) },
+           @{ name = 'Bosses';          moderated = $false; emoji_name = (Get-Emoji 0x1F480) },
+           @{ name = 'Balance';         moderated = $false; emoji_name = ((Get-Emoji 0x2696) + [char]0xFE0F) },
+           @{ name = 'Quality of life'; moderated = $false; emoji_name = ((Get-Emoji 0x1F6E0) + [char]0xFE0F) },
+           @{ name = 'Planned';         moderated = $true;  emoji_name = (Get-Emoji 0x1F4CC) },
+           @{ name = 'Added';           moderated = $true;  emoji_name = (Get-Emoji 0x2705) }
+       )
+       Plan = "a forum for ideas, voted with a thumbs up; only mods tag Planned and Added" },
+    @{ Key = 'multiplayerId'; Name = 'multiplayer'; Type = $TypeText
+       Topic = "Find people to play Eternia with. Multiplayer is experimental: if something goes out of sync, report it in {#bug-reports}."
+       Plan = "find people to play with (and test the experimental multiplayer)" },
+    @{ Key = 'patronLoungeId'; Name = 'patron-lounge'; Type = $TypeText; PatronsOnly = $true
+       Topic = "The supporters' corner. Thank you for keeping Eternia going!"
+       Plan = "HIDDEN: only the Patron role (and admins) see it -- ready for Patreon" }
+)
+
+# The roles, top to bottom, all under the bot's own role (a bot can only place roles below its
+# own). None grants a permission: @everyone's are enough. The Patreon tiers wait for Patreon: in
+# Patreon each tier then gets its tier role plus Patron, and the Patreon bot's role must sit above
+# them. The class colours are the mod's own (SoulUI.GetSoulColor).
+$CommunityRoles = @(
+    @{ Key = 'eternalSoul';  Name = 'Eternal Soul';  Color = 0xFFD700; Hoist = $false; Note = 'Patreon, third tier (gold)' },
+    @{ Key = 'ascendedSoul'; Name = 'Ascended Soul'; Color = 0xC0C0C0; Hoist = $false; Note = 'Patreon, second tier (silver)' },
+    @{ Key = 'awakenedSoul'; Name = 'Awakened Soul'; Color = 0xCD7F32; Hoist = $false; Note = 'Patreon, first tier (bronze)' },
+    @{ Key = 'patron';       Name = 'Patron';        Color = 0;        Hoist = $true;  Note = 'every patron: listed apart, sees #patron-lounge' },
+    @{ Key = 'warrior';      Name = 'Warrior';       Color = 0xFF4500; Hoist = $false; Note = 'picked in Channels & Roles (in-game OrangeRed)' },
+    @{ Key = 'mage';         Name = 'Mage';          Color = 0x00BFFF; Hoist = $false; Note = 'picked in Channels & Roles (DeepSkyBlue)' },
+    @{ Key = 'ranger';       Name = 'Ranger';        Color = 0x32CD32; Hoist = $false; Note = 'picked in Channels & Roles (LimeGreen)' },
+    @{ Key = 'summoner';     Name = 'Summoner';      Color = 0x9370DB; Hoist = $false; Note = 'picked in Channels & Roles (MediumPurple)' },
+    @{ Key = 'playtester';   Name = 'Playtester';    Color = 0;        Hoist = $false; Note = 'opt-in: pinged when there is a build to test' },
+    @{ Key = 'releasePings'; Name = 'Release Pings'; Color = 0;        Hoist = $false; Note = 'opt-in: pinged by announce when a version ships' }
+)
+
+# The mod's sprites as emojis: blown up by whole steps (nearest neighbour) onto 128x128.
+$CommunityEmojis = @(
+    @{ Name = 'warrior';   File = 'Content/Items/Souls/WarriorSoul.png' },
+    @{ Name = 'mage';      File = 'Content/Items/Souls/MageSoul.png' },
+    @{ Name = 'ranger';    File = 'Content/Items/Souls/RangerSoul.png' },
+    @{ Name = 'summoner';  File = 'Content/Items/Souls/SummonerSoul.png' },
+    @{ Name = 'soul';      File = 'Content/Items/Souls/EmptySoul.png' },
+    @{ Name = 'eternal';   File = 'Content/NPCs/EternalNPC_Head.png' },
+    @{ Name = 'prototype'; File = 'Content/NPCs/Bosses/Prototype01_Head_Boss.png' }
+)
+
+# Channels & Roles (Discord's onboarding): two questions, both optional.
+$ClassOptions = @(
+    @{ Role = 'warrior';  Title = 'Warrior';  Text = 'Swords, fists and shields'; Unicode = ((Get-Emoji 0x2694) + [char]0xFE0F) },
+    @{ Role = 'mage';     Title = 'Mage';     Text = 'Spells and mana';           Unicode = (Get-Emoji 0x2728) },
+    @{ Role = 'ranger';   Title = 'Ranger';   Text = 'Bows and guns';             Unicode = (Get-Emoji 0x1F3F9) },
+    @{ Role = 'summoner'; Title = 'Summoner'; Text = 'Minions and whips';         Unicode = (Get-Emoji 0x1F409) }
+)
+$PingOptions = @(
+    @{ Role = 'releasePings'; Title = 'New versions'; Text = 'When a new version of Eternia is out'; Unicode = (Get-Emoji 0x1F4E3) },
+    @{ Role = 'playtester';   Title = 'Test builds';  Text = "When there's something new to test";  Unicode = (Get-Emoji 0x1F9EA) }
+)
+
+# The welcome screen (what a new member sees first): five channels at most.
+$WelcomeScreenText = "An RPG overhaul for Terraria: bind a Soul, grow your class, earn your subclass."
+$WelcomeChannels = @(
+    @{ Name = 'guides';      Text = 'Start here: the player guides'; Emoji = (Get-Emoji 0x1F4D6) },
+    @{ Name = 'general';     Text = 'Say hi, ask anything';          Emoji = (Get-Emoji 0x1F44B) },
+    @{ Name = 'suggestions'; Text = 'Ideas for the mod';             Emoji = (Get-Emoji 0x1F4A1) },
+    @{ Name = 'bug-reports'; Text = 'Found a bug? Report it';        Emoji = (Get-Emoji 0x1F41E) },
+    @{ Name = 'showcase';    Text = 'Show off your runs';            Emoji = (Get-Emoji 0x1F4F8) }
+)
+$JoinMessageFlags = 4      # join messages on (with the wave reply), boosts on, Discord's setup tips off
+
+# The pinned post in #builds. (Single quotes: a code fence is three backticks, PowerShell's escape.)
+$BuildTemplate = @'
+**One build per post**, so each one can be found, copied and talked about on its own. Tag its class and its stage.
+
+Copy this and fill it in:
+```
+Class / subclass:
+Stage:
+Weapon:
+Armour:
+Accessories:
+Passive tree: (a screenshot)
+Stats:
+Good against:
+```
+Screenshots of your gear and your tree help others copy it. Questions about a build go in its post.
+'@
+
+# The pinned welcome in #general. $refs: channel name -> mention; $rolePicker: Channels & Roles is on.
+function Get-WelcomeText($refs, [bool] $rolePicker) {
+    $lines = @(
+        "**Welcome to the Eternia Discord!** $(Get-Emoji 0x1F44B)",
+        "Eternia is an RPG overhaul for Terraria: bind a Soul to your class, level up, grow your passive tree and earn your subclass at the Wall of Flesh.",
+        "",
+        "$(Get-Emoji 0x1F4D6) New here? The guides start in $($refs['guides'])",
+        "$(Get-Emoji 0x1F4AC) Chat, questions, anything: right here",
+        "$(Get-Emoji 0x1F4F8) Show off your runs in $($refs['showcase']) and your builds in $($refs['builds'])",
+        "$(Get-Emoji 0x1F4A1) Ideas for the mod: $($refs['suggestions'])",
+        "$(Get-Emoji 0x1F41E) Found a bug or a crash? $($refs['bug-reports'])",
+        "$(Get-Emoji 0x1F91D) Looking for co-op? $($refs['multiplayer'])",
+        "$(Get-Emoji 0x1F4E3) New versions land in $($refs['announcements'])"
+    )
+    if ($rolePicker) { $lines += @("", "Pick your class and your pings in **Channels & Roles**, at the top of the channel list.") }
+    $lines += @("", "Eternia on the Steam Workshop: $WorkshopUrl")
+    return ($lines -join "`n")
+}
+
+# A sprite as an emoji: the largest whole-number blow-up that fits 128x128, centred, crisp.
+function Get-EmojiImage([string] $path) {
+    Add-Type -AssemblyName System.Drawing
+    $source = [System.Drawing.Image]::FromFile($path)
+    try {
+        $scale = [Math]::Max(1, [Math]::Floor(128 / [Math]::Max($source.Width, $source.Height)))
+        $w = [int]($source.Width * $scale); $h = [int]($source.Height * $scale)
+        $canvas = New-Object System.Drawing.Bitmap 128, 128, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+        $g = [System.Drawing.Graphics]::FromImage($canvas)
+        $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::NearestNeighbor
+        $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::Half
+        $g.Clear([System.Drawing.Color]::Transparent)
+        $g.DrawImage($source, [int]((128 - $w) / 2), [int]((128 - $h) / 2), $w, $h)
+        $g.Dispose()
+        $stream = New-Object IO.MemoryStream
+        $canvas.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+        $canvas.Dispose()
+        return "data:image/png;base64," + [Convert]::ToBase64String($stream.ToArray())
+    } finally { $source.Dispose() }
+}
+
+# A fresh id for a new onboarding question or answer (Discord takes any snowflake for new ones).
+$script:SnowflakeStep = 0
+function New-Snowflake {
+    $script:SnowflakeStep++
+    $ms = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - 1420070400000
+    return "$(([long]$ms * 4194304) + $script:SnowflakeStep)"
+}
+
+# One Channels & Roles question. A question or answer that is already there keeps its id, so the
+# members keep what they picked; a class answer wears the class emoji once it exists.
+function New-OnboardingPrompt($onboarding, [string] $title, $options, $roleIds, $emojis) {
+    $old = @($onboarding.prompts) | Where-Object { $_ -and $_.title -eq $title } | Select-Object -First 1
+    $answers = @(foreach ($o in $options) {
+        $oldAnswer = if ($old) { @($old.options) | Where-Object { $_.title -eq $o.Title } | Select-Object -First 1 }
+        $answer = @{
+            id = $(if ($oldAnswer) { "$($oldAnswer.id)" } else { New-Snowflake })
+            title = $o.Title; description = $o.Text
+            role_ids = @("$($roleIds[$o.Role])"); channel_ids = @()
+        }
+        $custom = @($emojis) | Where-Object { $_ -and $_.name -eq $o.Role } | Select-Object -First 1
+        if ($custom) { $answer.emoji_id = "$($custom.id)" } else { $answer.emoji_name = $o.Unicode }
+        $answer
+    })
+    return @{
+        id = $(if ($old) { "$($old.id)" } else { New-Snowflake })
+        type = 0; title = $title; single_select = $false; required = $false; in_onboarding = $true
+        options = $answers
+    }
+}
 
 # ================================================================================================
 # The commands
@@ -375,10 +575,49 @@ switch ($Command) {
         $guildId = Resolve-Guild $cfg
         $info = Invoke-Discord GET "/guilds/$guildId"
         "Community enabled: " + (@($info.features) -contains 'COMMUNITY')
-        foreach ($name in @('categoryId', 'announcementsId', 'forumId', 'guidesForumId', 'devlogId')) {
+        foreach ($name in @('categoryId', 'announcementsId', 'forumId', 'guidesForumId', 'devlogId', 'generalId', 'showcaseId', 'buildsId', 'suggestionsId', 'multiplayerId', 'patronLoungeId')) {
             if ($cfg.$name) { "  $name = $($cfg.$name)" }
         }
         if ($cfg.lastReportsCheck) { "Last check of the reports: $($cfg.lastReportsCheck)" }
+        if (-not $All) { break }
+
+        # status -All: the whole server as it is -- every channel and role, the welcome, the members.
+        $counted = Invoke-Discord GET "/guilds/$($guildId)?with_counts=true"
+        $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
+        $roles = @(Invoke-Discord GET "/guilds/$guildId/roles")
+        $typeNames = @{ 0 = 'text'; 2 = 'voice'; 4 = 'category'; 5 = 'announcement'; 13 = 'stage'; 15 = 'forum'; 16 = 'media' }
+        function Get-ChannelName([string] $id) {
+            if (-not $id) { return "(none)" }
+            $c = $channels | Where-Object { $_.id -eq $id } | Select-Object -First 1
+            if ($c) { return "#$($c.name)" } else { return "($id)" }
+        }
+        function Format-Channel($c) {
+            $hidden = @($c.permission_overwrites) | Where-Object { $_.id -eq "$guildId" -and ([long]$_.deny -band $Permission.ViewChannel) }
+            $mute = @($c.permission_overwrites) | Where-Object { $_.id -eq "$guildId" -and ([long]$_.deny -band $Permission.SendMessages) }
+            return "#$($c.name) [$($typeNames[[int]$c.type])] $($c.id)" + $(if ($hidden) { " (private)" } elseif ($mute) { " (read-only)" } else { "" })
+        }
+        ""
+        "Members: about $($counted.approximate_member_count) ($($counted.approximate_presence_count) online)"
+        "Join messages go to: $(Get-ChannelName $counted.system_channel_id) (flags $($counted.system_channel_flags)); rules: $(Get-ChannelName $counted.rules_channel_id); Discord's updates: $(Get-ChannelName $counted.public_updates_channel_id)"
+        "Description: $(if ($counted.description) { $counted.description } else { '(none)' }); icon: $(if ($counted.icon) { 'yes' } else { 'none' }); features: $(@($counted.features) -join ', ')"
+        ""
+        "Channels:"
+        foreach ($c in @($channels | Where-Object { -not $_.parent_id -and $_.type -ne $TypeCategory } | Sort-Object position)) { "  " + (Format-Channel $c) }
+        foreach ($category in @($channels | Where-Object { $_.type -eq $TypeCategory } | Sort-Object position)) {
+            "  $($category.name) [category] $($category.id)"
+            foreach ($c in @($channels | Where-Object { $_.parent_id -eq $category.id } | Sort-Object position)) { "    " + (Format-Channel $c) }
+        }
+        ""
+        "Roles (top first):"
+        foreach ($r in @($roles | Sort-Object position -Descending)) {
+            "  $($r.name) $($r.id) color #$('{0:X6}' -f [int]$r.color)" + $(if ($r.hoist) { ", shown apart" } else { "" }) + $(if ($r.managed) { ", managed" } else { "" })
+        }
+        ""
+        try {
+            $onboarding = Invoke-Discord GET "/guilds/$guildId/onboarding"
+            "Onboarding: enabled $($onboarding.enabled), $(@($onboarding.prompts).Count) questions, $(@($onboarding.default_channel_ids).Count) default channels"
+        } catch { "Onboarding: not readable ($($_.Exception.Message))" }
+        "Custom emojis: $(@(Invoke-Discord GET "/guilds/$guildId/emojis").Count)"
     }
 
     'invite' {
@@ -505,37 +744,44 @@ switch ($Command) {
 
     'reports' {
         Assert-Channels $cfg
-        $forum = Invoke-Discord GET "/channels/$($cfg.forumId)"
-        $tagNames = @{}
-        foreach ($t in @($forum.available_tags)) { $tagNames["$($t.id)"] = $t.name }
-
         $active = Invoke-Discord GET "/guilds/$($cfg.guildId)/threads/active"
-        $threads = @(@($active.threads) | Where-Object { $_.parent_id -eq $cfg.forumId })
-        if ($All) {
-            $archived = Invoke-Discord GET "/channels/$($cfg.forumId)/threads/archived/public?limit=50"
-            $threads += @($archived.threads)
-        }
-        $threads = @($threads | Where-Object { $_.id -ne $cfg.readFirstId } | Sort-Object { [uint64]$_.id } -Descending | Select-Object -First $Limit)
-
         $since = if ($cfg.lastReportsCheck) { [DateTime]::Parse($cfg.lastReportsCheck) } else { [DateTime]::MinValue }
         $newCount = 0
-        "Bug reports: $($threads.Count) shown" + $(if ($All) { " (open and archived)" } else { " (open)" })
 
-        foreach ($t in $threads) {
-            $created = Get-SnowflakeTime $t.id
-            $isNew = $created -gt $since
-            if ($isNew) { $newCount++ }
-            $tags = @(@($t.applied_tags) | ForEach-Object { $tagNames["$_"] }) -join ', '
-            $starter = $null
-            try { $starter = Invoke-Discord GET "/channels/$($t.id)/messages/$($t.id)" } catch {}
-            $author = if ($starter) { if ($starter.author.global_name) { $starter.author.global_name } else { $starter.author.username } } else { "?" }
+        # The bug reports, and the ideas once #suggestions exists; pinned posts (READ FIRST) are skipped.
+        $forums = @(@{ Id = "$($cfg.forumId)"; Label = 'Bug reports' })
+        if ($cfg.suggestionsId) { $forums += @{ Id = "$($cfg.suggestionsId)"; Label = 'Suggestions' } }
+        foreach ($f in $forums) {
+            $forum = Invoke-Discord GET "/channels/$($f.Id)"
+            $tagNames = @{}
+            foreach ($t in @($forum.available_tags)) { $tagNames["$($t.id)"] = $t.name }
+
+            $threads = @(@($active.threads) | Where-Object { $_.parent_id -eq $f.Id })
+            if ($All) {
+                $archived = Invoke-Discord GET "/channels/$($f.Id)/threads/archived/public?limit=50"
+                $threads += @($archived.threads)
+            }
+            $threads = @($threads | Where-Object { $_.id -ne $cfg.readFirstId -and -not ([int]$_.flags -band $ThreadPinned) } | Sort-Object { [uint64]$_.id } -Descending | Select-Object -First $Limit)
+
             ""
-            ($(if ($isNew) { "[NEW] " } else { "      " }) + "$($t.id)  `"$($t.name)`"  [$tags]  by $author, $($created.ToString('yyyy-MM-dd HH:mm')), $($t.message_count) replies")
-            if ($starter) {
-                "      " + (Get-OneLine $starter.content 500)
-                $files = @(@($starter.attachments) | ForEach-Object { $_.filename })
-                if ($files.Count -gt 0) { "      attachments: " + ($files -join ', ') }
-                if (-not $starter.content -and $files.Count -eq 0) { "      (empty -- if every report reads empty, turn on Message Content Intent for the bot)" }
+            "$($f.Label): $($threads.Count) shown" + $(if ($All) { " (open and archived)" } else { " (open)" })
+
+            foreach ($t in $threads) {
+                $created = Get-SnowflakeTime $t.id
+                $isNew = $created -gt $since
+                if ($isNew) { $newCount++ }
+                $tags = @(@($t.applied_tags) | ForEach-Object { $tagNames["$_"] }) -join ', '
+                $starter = $null
+                try { $starter = Invoke-Discord GET "/channels/$($t.id)/messages/$($t.id)" } catch {}
+                $author = if ($starter) { if ($starter.author.global_name) { $starter.author.global_name } else { $starter.author.username } } else { "?" }
+                ""
+                ($(if ($isNew) { "[NEW] " } else { "      " }) + "$($t.id)  `"$($t.name)`"  [$tags]  by $author, $($created.ToString('yyyy-MM-dd HH:mm')), $($t.message_count) replies")
+                if ($starter) {
+                    "      " + (Get-OneLine $starter.content 500)
+                    $files = @(@($starter.attachments) | ForEach-Object { $_.filename })
+                    if ($files.Count -gt 0) { "      attachments: " + ($files -join ', ') }
+                    if (-not $starter.content -and $files.Count -eq 0) { "      (empty -- if every report reads empty, turn on Message Content Intent for the bot)" }
+                }
             }
         }
 
@@ -570,15 +816,20 @@ switch ($Command) {
         if ($body.Length -gt 4000) { throw "The notes are $($body.Length) characters; an announcement holds 4000. Tighten changelog.txt." }
         $version = [regex]::Match((Get-Content -Raw (Join-Path $RepoRoot "build.txt")), '(?m)^version = (\S+)').Groups[1].Value
         $content = "**Eternia $version is out on the Steam Workshop!** $WorkshopUrl"
+        # The opt-in @Release Pings role (community) hears about it; nobody else is pinged.
+        $pingRole = if ($cfg.roles -and $cfg.roles.releasePings) { "$($cfg.roles.releasePings)" } else { "" }
+        if ($pingRole) { $content = "<@&$pingRole> $content" }
 
         "#announcements will get:"
         $content
         "[embed] $title"
         $body
+        if ($pingRole) { ""; "(It pings @Release Pings: only the members who asked for it.)" }
         if (-not $Yes) { ""; "DRY RUN -- nothing was posted. Run again with -Yes to post it."; break }
 
         $message = Invoke-Discord POST "/channels/$($cfg.announcementsId)/messages" @{
             content = $content
+            allowed_mentions = @{ parse = @(); roles = @($pingRole | Where-Object { $_ }) }
             embeds = @(@{ title = $title; description = $body; url = $WorkshopUrl; color = 0xB01E2D })
         }
         try { Invoke-Discord POST "/channels/$($cfg.announcementsId)/messages/$($message.id)/crosspost" | Out-Null } catch {}
@@ -710,5 +961,221 @@ switch ($Command) {
             Set-ConfigValue $cfg 'guides' $posted
             Save-Config $cfg
         }
+    }
+
+    'community' {
+        $guildId = Resolve-Guild $cfg
+        $info = Invoke-Discord GET "/guilds/$guildId"
+        if (-not (@($info.features) -contains 'COMMUNITY')) { throw "Enable Community first (Server Settings -> Enable Community)." }
+        $me = Invoke-Discord GET "/users/@me"
+        $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
+        $roles = @(Invoke-Discord GET "/guilds/$guildId/roles")
+        $emojis = @(Invoke-Discord GET "/guilds/$guildId/emojis")
+        $onboarding = $null
+        try { $onboarding = Invoke-Discord GET "/guilds/$guildId/onboarding" } catch {}
+
+        # What the bot may do here: its own role and @everyone. The server settings need Manage Server
+        # and the emojis Create Expressions -- both come from authorizing the bot again (invite).
+        $botRole = $roles | Where-Object { $_.managed -and "$($_.tags.bot_id)" -eq "$($me.id)" } | Select-Object -First 1
+        $everyoneRole = $roles | Where-Object { "$($_.id)" -eq "$guildId" } | Select-Object -First 1
+        $granted = [long]$everyoneRole.permissions
+        if ($botRole) { $granted = $granted -bor [long]$botRole.permissions }
+        $canSettings = ($granted -band $Permission.ManageGuild) -ne 0
+        $canEmojis = ($granted -band $Permission.CreateGuildExpressions) -ne 0
+
+        function Find-Channel([string] $name, [int] $type) { return $channels | Where-Object { $_.name -eq $name -and $_.type -eq $type } | Select-Object -First 1 }
+        function Find-Role([string] $name) { return $roles | Where-Object { $_.name -eq $name } | Select-Object -First 1 }
+        function Get-ChannelRef([string] $name) {
+            $c = $channels | Where-Object { $_.name -eq $name } | Select-Object -First 1
+            if ($c) { return "<#$($c.id)>" } else { return "#$name" }
+        }
+        function Expand-ChannelRefs([string] $text) {
+            foreach ($m in [regex]::Matches($text, '\{#([a-z-]+)\}')) { $text = $text.Replace($m.Value, (Get-ChannelRef $m.Groups[1].Value)) }
+            return $text
+        }
+
+        $category = $channels | Where-Object { $_.type -eq $TypeCategory -and $_.name -match 'COMMUNITY' } | Select-Object -First 1
+        $rules = $channels | Where-Object { "$($_.id)" -eq "$($info.rules_channel_id)" } | Select-Object -First 1
+        $rulesEveryone = if ($rules) { @($rules.permission_overwrites) | Where-Object { $_.id -eq "$guildId" } | Select-Object -First 1 }
+        $mute = $Permission.SendMessages -bor $Permission.SendMessagesInThreads
+        $rulesOpen = $rules -and -not ($rulesEveryone -and ([long]$rulesEveryone.deny -band $Permission.SendMessages))
+        # #bug-reports sends ideas to #suggestions now: its description and READ FIRST follow.
+        $bugForum = $channels | Where-Object { "$($_.id)" -eq "$($cfg.forumId)" } | Select-Object -First 1
+        $readFirstMessage = $null
+        if ($cfg.readFirstId) { try { $readFirstMessage = Invoke-Discord GET "/channels/$($cfg.readFirstId)/messages/$($cfg.readFirstId)" } catch {} }
+        $topicStale = [bool]($bugForum -and ((Get-Plain $bugForum.topic) -ne (Get-Plain $ReportGuidelines)))
+        $readFirstStale = [bool]($readFirstMessage -and ((Get-Plain $readFirstMessage.content) -ne (Get-Plain $ReadFirst)))
+        $missingEmojis = @($CommunityEmojis | Where-Object { $wanted = $_.Name; -not ($emojis | Where-Object { $_.name -eq $wanted }) })
+
+        "Server: $($info.name). The bot " + $(if ($canSettings) { "may change the server settings" } else { "may NOT change the server settings yet (no Manage Server)" }) + " and " + $(if ($canEmojis) { "may add emojis." } else { "may NOT add emojis yet (no Create Expressions)." })
+        ""
+        "Channels, in " + $(if ($category) { "$($category.name) ($($category.id))" } else { "a new COMMUNITY category" }) + ":"
+        foreach ($spec in $CommunityChannels) {
+            $existing = Find-Channel $spec.Name $spec.Type
+            "  #$($spec.Name) $(if ($spec.Type -eq $TypeForum) { '[forum]' } else { '[text]' }) -- " + $(if ($existing) { "exists ($($existing.id))" } else { "will be created: $($spec.Plan)" })
+        }
+        ""
+        "Roles, top to bottom under the bot's own role; none grants a permission:"
+        foreach ($spec in $CommunityRoles) {
+            "  $($spec.Name)" + $(if ($spec.Color) { " #$('{0:X6}' -f $spec.Color)" } else { "" }) + $(if ($spec.Hoist) { " (listed apart)" } else { "" }) + " -- $($spec.Note) -- " + $(if (Find-Role $spec.Name) { "exists" } else { "will be created" })
+        }
+        ""
+        if ($rulesOpen) { "#rules: anyone can still write in it -- it becomes read-only (your rules stay as they are)." }
+        "#general: a pinned welcome (what Eternia is, where everything is)" + $(if ($cfg.welcomeMessageId) { " -- posted before: kept in step, edited in place" } else { "" })
+        "#builds: a pinned READ FIRST post with a build template" + $(if ($cfg.buildsReadFirstId) { " -- posted before" } else { "" })
+        if ($topicStale) { "#bug-reports description: ideas point to #suggestions." }
+        if ($readFirstStale) { "READ FIRST (in #bug-reports): EDITED in place -- ideas point to #suggestions." }
+        ""
+        if ($canSettings) {
+            "Join messages: in #general, with the wave reply."
+            "Welcome screen: `"$WelcomeScreenText`" + " + (($WelcomeChannels | ForEach-Object { "#$($_.Name)" }) -join ', ')
+            "Channels & Roles: `"Which class do you play?`" (Warrior, Mage, Ranger, Summoner) and `"What should we ping you about?`" (new versions, test builds); every public channel shown by default."
+        } else {
+            "WAITING FOR MANAGE SERVER: join messages in #general, the welcome screen, and Channels & Roles -- the picker that hands out the class and ping roles. Run .\tools\discord.ps1 invite, open the link and Authorize again: the bot stays, it gets the new permissions."
+        }
+        $emojiList = ($missingEmojis | ForEach-Object { ":$($_.Name):" }) -join ' '
+        if ($missingEmojis.Count -eq 0) { "Emojis: all there." } elseif ($canEmojis) { "Emojis from the mod's sprites: $emojiList" } else { "WAITING FOR CREATE EXPRESSIONS: the emojis $emojiList from the mod's sprites (the same invite)." }
+
+        if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
+
+        # 1. The roles first (the hidden lounge needs the Patron role), then in order under the bot's.
+        $roleIds = [ordered]@{}
+        foreach ($spec in $CommunityRoles) {
+            $role = Find-Role $spec.Name
+            if (-not $role) {
+                $role = Invoke-Discord POST "/guilds/$guildId/roles" @{ name = $spec.Name; color = $spec.Color; hoist = [bool]$spec.Hoist; mentionable = $false; permissions = "0" }
+                "Created the role $($spec.Name)."
+            }
+            $roleIds[$spec.Key] = "$($role.id)"
+        }
+        Set-ConfigValue $cfg 'roles' ([pscustomobject]$roleIds)
+        Save-Config $cfg
+        try {
+            $roles = @(Invoke-Discord GET "/guilds/$guildId/roles")
+            $botRole = $roles | Where-Object { $_.managed -and "$($_.tags.bot_id)" -eq "$($me.id)" } | Select-Object -First 1
+            $slot = [int]$botRole.position - 1
+            $moves = @()
+            foreach ($spec in $CommunityRoles) { $moves += @{ id = $roleIds[$spec.Key]; position = $slot }; $slot-- }
+            Invoke-Discord PATCH "/guilds/$guildId/roles" $moves | Out-Null
+            "The roles are in order."
+        } catch { "The roles could not be put in order (drag them under the bot's role in Server Settings -> Roles): $($_.Exception.Message)" }
+
+        # 2. The category and its channels.
+        if (-not $category) {
+            $category = Invoke-Discord POST "/guilds/$guildId/channels" @{ name = "$(Get-Emoji 0x1F4AC) COMMUNITY"; type = $TypeCategory }
+            "Created the COMMUNITY category."
+        }
+        foreach ($spec in $CommunityChannels) {
+            $channel = Find-Channel $spec.Name $spec.Type
+            if (-not $channel) {
+                $body = @{ name = $spec.Name; type = $spec.Type; parent_id = "$($category.id)"; topic = (Expand-ChannelRefs $spec.Topic) }
+                if ($spec.Tags) { $body.available_tags = $spec.Tags }
+                if ($spec.Reaction) { $body.default_reaction_emoji = @{ emoji_name = $spec.Reaction } }
+                if ($spec.PatronsOnly) {
+                    # Hidden: @everyone may not see it; the Patron role and the bot may (admins see all).
+                    $body.permission_overwrites = @(
+                        @{ id = "$guildId"; type = 0; allow = "0"; deny = "$($Permission.ViewChannel)" },
+                        @{ id = $roleIds['patron']; type = 0; allow = "$($Permission.ViewChannel)"; deny = "0" },
+                        @{ id = "$($me.id)"; type = 1; allow = "$($Permission.ViewChannel -bor $Permission.SendMessages)"; deny = "0" }
+                    )
+                }
+                $channel = Invoke-Discord POST "/guilds/$guildId/channels" $body
+                "Created #$($spec.Name)."
+            }
+            Set-ConfigValue $cfg $spec.Key "$($channel.id)"
+        }
+        Save-Config $cfg
+        $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
+
+        # 3. #rules read-only (the rules themselves untouched); #bug-reports sends ideas to #suggestions.
+        if ($rulesOpen) {
+            $allow = if ($rulesEveryone) { [long]$rulesEveryone.allow } else { [long]0 }
+            $deny = if ($rulesEveryone) { [long]$rulesEveryone.deny } else { [long]0 }
+            Invoke-Discord PUT "/channels/$($rules.id)/permissions/$guildId" @{ type = 0; allow = "$($allow -band -bnot $mute)"; deny = "$($deny -bor $mute)" } | Out-Null
+            "#rules is read-only now."
+        }
+        if ($topicStale) {
+            Invoke-Discord PATCH "/channels/$($cfg.forumId)" @{ topic = $ReportGuidelines } | Out-Null
+            "Updated: the #bug-reports description."
+        }
+        if ($readFirstStale) {
+            Invoke-Discord PATCH "/channels/$($cfg.readFirstId)" @{ archived = $false } | Out-Null
+            Invoke-Discord PATCH "/channels/$($cfg.readFirstId)/messages/$($cfg.readFirstId)" @{ content = $ReadFirst; allowed_mentions = @{ parse = @() } } | Out-Null
+            "Updated: READ FIRST."
+        }
+
+        # 4. The emojis (the class ones also mark the answers in Channels & Roles).
+        if ($canEmojis) {
+            foreach ($spec in $missingEmojis) {
+                try {
+                    $emojis += Invoke-Discord POST "/guilds/$guildId/emojis" @{ name = $spec.Name; image = (Get-EmojiImage (Join-Path $RepoRoot $spec.File)) }
+                    "Added the emoji :$($spec.Name):."
+                } catch { "The emoji :$($spec.Name): failed: $($_.Exception.Message)" }
+            }
+        }
+
+        # 5. The server settings: join messages, the welcome screen, Channels & Roles.
+        $rolePicker = [bool]($onboarding -and $onboarding.enabled)
+        if ($canSettings) {
+            try {
+                Invoke-Discord PATCH "/guilds/$guildId" @{ system_channel_id = "$($cfg.generalId)"; system_channel_flags = $JoinMessageFlags } | Out-Null
+                "Join messages go to #general."
+            } catch { "Join messages failed: $($_.Exception.Message)" }
+            try {
+                $shown = @(foreach ($w in $WelcomeChannels) {
+                    $c = $channels | Where-Object { $_.name -eq $w.Name } | Select-Object -First 1
+                    if ($c) { @{ channel_id = "$($c.id)"; description = $w.Text; emoji_name = $w.Emoji } }
+                })
+                Invoke-Discord PATCH "/guilds/$guildId/welcome-screen" @{ enabled = $true; description = $WelcomeScreenText; welcome_channels = $shown } | Out-Null
+                "The welcome screen is on."
+            } catch { "The welcome screen failed: $($_.Exception.Message)" }
+            try {
+                $prompts = @(
+                    (New-OnboardingPrompt $onboarding 'Which class do you play?' $ClassOptions $roleIds $emojis),
+                    (New-OnboardingPrompt $onboarding 'What should we ping you about?' $PingOptions $roleIds $emojis)
+                )
+                $public = @($channels | Where-Object {
+                    $c = $_
+                    ($c.type -in @($TypeText, $TypeAnnouncement, $TypeForum)) -and -not (@($c.permission_overwrites) | Where-Object { $_.id -eq "$guildId" -and ([long]$_.deny -band $Permission.ViewChannel) })
+                } | ForEach-Object { "$($_.id)" })
+                Invoke-Discord PUT "/guilds/$guildId/onboarding" @{ prompts = $prompts; default_channel_ids = $public; enabled = $true; mode = 0 } | Out-Null
+                $rolePicker = $true
+                "Channels & Roles is on: $($prompts.Count) questions, $($public.Count) channels shown by default."
+            } catch { "Channels & Roles failed: $($_.Exception.Message)" }
+        }
+
+        # 6. The pinned welcome in #general, kept in step with the text here.
+        $refs = @{}
+        foreach ($n in @('guides', 'showcase', 'builds', 'suggestions', 'bug-reports', 'multiplayer', 'announcements')) { $refs[$n] = Get-ChannelRef $n }
+        $welcome = Get-WelcomeText $refs $rolePicker
+        $welcomeMessage = $null
+        if ($cfg.welcomeMessageId) { try { $welcomeMessage = Invoke-Discord GET "/channels/$($cfg.generalId)/messages/$($cfg.welcomeMessageId)" } catch {} }
+        if ($welcomeMessage) {
+            if ((Get-Plain $welcomeMessage.content) -ne (Get-Plain $welcome)) {
+                Invoke-Discord PATCH "/channels/$($cfg.generalId)/messages/$($cfg.welcomeMessageId)" @{ content = $welcome; allowed_mentions = @{ parse = @() } } | Out-Null
+                "Updated: the welcome in #general."
+            }
+        } else {
+            $message = Invoke-Discord POST "/channels/$($cfg.generalId)/messages" @{ content = $welcome; allowed_mentions = @{ parse = @() } }
+            Set-ConfigValue $cfg 'welcomeMessageId' "$($message.id)"
+            Save-Config $cfg
+            "Posted the welcome in #general."
+            try { Invoke-Discord PUT "/channels/$($cfg.generalId)/messages/pins/$($message.id)" @{} | Out-Null; "Pinned it." }
+            catch {
+                try { Invoke-Discord PUT "/channels/$($cfg.generalId)/pins/$($message.id)" @{} | Out-Null; "Pinned it." }
+                catch { "(It could not be pinned: $($_.Exception.Message))" }
+            }
+        }
+
+        # 7. The pinned template in #builds.
+        if (-not $cfg.buildsReadFirstId) {
+            $post = Invoke-Discord POST "/channels/$($cfg.buildsId)/threads" @{ name = 'READ FIRST: how to post a build'; message = @{ content = $BuildTemplate; allowed_mentions = @{ parse = @() } } }
+            Invoke-Discord PATCH "/channels/$($post.id)" @{ flags = $ThreadPinned } | Out-Null
+            Set-ConfigValue $cfg 'buildsReadFirstId' "$($post.id)"
+            Save-Config $cfg
+            "Posted the build template in #builds (pinned)."
+        }
+        Save-Config $cfg
+        "Done. The ids are saved in $ConfigFile."
     }
 }
