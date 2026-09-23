@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - La familia del pozo: Starwell Charm, Siphon Ring, Overload Core, Infinity Loop, Boundless Covenant
+
+- El Mago del Infinito no tenia ni un accesorio propio. Ahora tiene una FAMILIA que se funde,
+  el espejo de la del escudo, la del Rastro Carmesi y la del Combo:
+
+      Starwell Charm ─┬─ Siphon Ring ────┐
+                      └─ Overload Core ──┴─ Infinity Loop ─┐
+      Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
+
+  - STARWELL CHARM (Cristal de Mana + 10 Estrellas Caidas, yunque; pre-HM): +20 mana, 5%
+    menos coste -- poder de Mago normal que funciona antes de que existan las subclases -- y,
+    ya Mago del Infinito, el pozo baja 15% mas lento.
+  - SIPHON RING (Charm + 10 Almas de Luz + 8 Fragmentos de Cristal): la mitad del POZO -- lo
+    del Charm y el pozo se llena 25% mas rapido; +20 mana mas.
+  - OVERLOAD CORE (Charm + Emblema de Hechicero + 10 Almas de Noche): la mitad de la
+    SOBRECARGA -- lo del Charm, +6% daño magico, la Sobrecarga dura 20% mas y el eco lleva 10%
+    mas.
+  - INFINITY LOOP (Ring + Core + 10 Ectoplasma; post-Plantera): los dos en un hueco (el Charm
+    contado UNA vez) y lo que ninguno tenia: sobrevive un 15% mas del pozo a la Sobrecarga (el
+    primer objeto que tira de AccOverloadKeep).
+  - BOUNDLESS COVENANT (Loop + Eternal Grimoire + 8 barras lunares, Manipulador Antiguo;
+    post-Moon Lord): toda la familia Y el capstone del Mago en un dedo -- +20% magia, +100
+    mana, todos los ganchos del pozo y la Sobrecarga, los regalos del Grimorio a los otros
+    Magos (cambio de elemento y Surge, Corrupcion base, el peaje de los no muertos) para que
+    siga siendo EL capstone sea cual sea tu subclase -- y lo suyo: la Sobrecarga pega 10% mas.
+  - El ETERNAL GRIMOIRE (capstone del Mago) servia a tres mecanicas; ahora a las cuatro: el
+    pozo pesa 5% mas sobre cada hechizo. Y entra en la familia (lo absorbe el Covenant).
+  - Regla de la familia (WellFamily): una pieza combinada no se equipa junto a lo que absorbio,
+    en las dos direcciones.
+- Iconos (gen_items): colgante morado con estrella dorada, anillo que bebe, nucleo azul, el
+  Loop como piedra tallada (la regla del Wardstone) y el Covenant como el pozo sellado en un
+  frasco (la corona del generador es de oro fijo y ya es del Invocador). Nombres y tooltips en
+  el hjson (solo lo nuestro en stage; las lineas de tML fuera).
+- Test nuevo: WellFamilySourceSmokeTest (las partes, las sumas con el Charm contado una vez, lo
+  propio de cada combinado, la copia del Grimorio en el Covenant, recetas por etapa, absorcion
+  en las dos direcciones y los seis miembros enrutados, sprites, paletas, formas y nombres).
+  Rotos: el Loop contando el Charm dos veces, el Covenant sin rechazar el Grimorio, el Grimorio
+  fuera de la familia y el Covenant sin su regalo: los cuatro atrapados. Suite 164/164.
+
 ## 2026-09-23 - La escalera de armaduras del Mago del Infinito: Manaweave, Everflow, Boundless
 
 - El Mago del Infinito tenia un solo set (Everflow, Hallowed). Ahora es una escalera de tres,

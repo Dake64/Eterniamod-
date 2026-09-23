@@ -1938,8 +1938,64 @@ Mods: {
 				DisplayName: Eternal Grimoire
 				Tooltip:
 					'''
-					The Mage's capstone. Serves all three Mage mechanics at once --
-					attunement, Corruption, and the undead's toll.
+					The Mage's capstone. Serves every Mage mechanic at once --
+					attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more).
+					With the Infinity Loop it forges the Boundless Covenant
+					'''
+			}
+
+			StarwellCharm: {
+				DisplayName: Starwell Charm
+				Tooltip:
+					'''
+					+20 maximum mana; spells cost 5% less mana
+					Infinity Mage: your Overflow settles 15% slower
+					'''
+			}
+
+			SiphonRing: {
+				DisplayName: Siphon Ring
+				Tooltip:
+					'''
+					The Starwell Charm, set in a ring that drinks.
+					+40 maximum mana; spells cost 5% less mana
+					Infinity Mage: your Overflow builds 25% faster and settles 15% slower
+					Will not be worn beside the charm it was made from
+					'''
+			}
+
+			OverloadCore: {
+				DisplayName: Overload Core
+				Tooltip:
+					'''
+					The Starwell Charm, fused to a sorcerer's emblem.
+					+20 maximum mana; +6% magic damage; spells cost 5% less mana
+					Infinity Mage: the Arcane Overload runs 20% longer, its echo carries 10% more; your Overflow settles 15% slower
+					Will not be worn beside the charm it was made from
+					'''
+			}
+
+			InfinityLoop: {
+				DisplayName: Infinity Loop
+				Tooltip:
+					'''
+					The Siphon Ring and the Overload Core, closed into one loop.
+					+40 maximum mana; +6% magic damage; spells cost 5% less mana
+					Infinity Mage: your Overflow builds 25% faster and settles 15% slower; the Overload runs 20% longer and its echo carries 10% more
+					15% more of the well survives the Arcane Overload
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			BoundlessCovenant: {
+				DisplayName: Boundless Covenant
+				Tooltip:
+					'''
+					The whole well family and the Eternal Grimoire, sealed in one vessel.
+					+20% magic damage, +100 maximum mana; spells cost 5% less mana
+					Infinity Mage: the Overflow builds 25% faster and settles 15% slower and weighs 5% more on every spell; the Overload runs 20% longer, hits 10% harder, its echo carries 10% more, and 15% more of the well survives it
+					And the Grimoire's gifts: faster element switches and longer Surges, more base Corruption, a lighter toll for the undead
+					Will not be worn beside the pieces it was forged from
 					'''
 			}
 

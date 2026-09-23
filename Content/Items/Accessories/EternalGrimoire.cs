@@ -4,8 +4,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Post-Moon Lord. The Mage's capstone -- it serves all three Mage mechanics at once
-    // (elemental attunement, Corruption, the undead's toll).
+    // Post-Moon Lord. The Mage's capstone -- it serves every Mage mechanic at once (elemental
+    // attunement, Corruption, the undead's toll, and since 2026-09-23 the Infinity Mage's well:
+    // the well weighs a twentieth more on every spell). With the Infinity Loop it forges the
+    // Boundless Covenant, which refuses it (WellFamily).
     public class EternalGrimoire : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/EternalGrimoire";
@@ -28,9 +30,15 @@ namespace Eternia.Content.Items.Accessories
             necro.AccReserveMult *= 0.80f;
             necro.AccManaDrainMult *= 0.70f;
 
+            // Infinity Mage
+            player.GetModPlayer<Players.InfinityMagePlayer>().AccBrimDamage += 0.05f;
+
             player.GetDamage(DamageClass.Magic) += 0.14f;
             player.statManaMax2 += 60;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            WellFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {
