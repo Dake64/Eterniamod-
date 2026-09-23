@@ -696,6 +696,65 @@ namespace Eternia.Content.Players
                 Player.manaRegenBonus += 4;
             }
 
+            // The Infinity branch's back half (2026-09-23): the plain Mage share of each node.
+            // Their other half -- the turn of the loop each one gives the promoted Infinity
+            // Mage -- is read by name in InfinityMagePlayer, the way the Defense branch's is
+            // read by GuardianPlayer.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Spellweaver"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.03f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Deep Reservoir"))
+            {
+                Player.statManaMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Font of Power"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.08f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Surging Well"))
+            {
+                Player.manaRegenBonus += 3;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Arcane Momentum"))
+            {
+                Player.manaCost -= 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Long Burn"))
+            {
+                Player.statManaMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Overcharge"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Twin Cast"))
+            {
+                Player.GetCritChance(DamageClass.Magic) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Wellspring"))
+            {
+                Player.statManaMax2 += 30;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Residual Charge"))
+            {
+                Player.manaCost -= 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Second Wind"))
+            {
+                Player.manaRegenBonus += 4;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Astral Resonance"))
             {
                 Player.manaRegenBonus += 4;

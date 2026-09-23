@@ -17,6 +17,47 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - La rama Infinity llega hasta la keystone, y PERPETUUM sustituye a Endless Well
+
+- La rama Infinity eran 8 nodos escritos y 11 nodos de camino generados: NADA de la mitad de
+  atras tocaba el pozo sobre el que vive la subclase. Ahora son 19 escritos + keystone, como
+  Bleed, Combo y Defensa. Cada nodo nuevo da su parte de Mago normal (EterniaStatsPlayer) Y una
+  vuelta del bucle al Mago del Infinito promovido (InfinityMagePlayer los lee por nombre, como
+  GuardianPlayer lee los de Defensa):
+    Spellweaver (4)     +3% daño magico    - el pozo se llena 15% mas rapido
+    Deep Reservoir (4)  +20 mana           - el pozo baja 20% mas lento
+    Font of Power (5)   +8% daño magico
+    Surging Well (5)    +3 regen de mana   - con medio pozo o mas, +10% daño magico
+    Arcane Momentum (5) +4% eficiencia     - al borde, +5 regen de mana
+    Long Burn (6)       +20 mana           - la Sobrecarga dura 25% mas
+    Overcharge (6)      +5% daño magico    - la Sobrecarga pega 10% mas
+    Twin Cast (6)       +4% crit magico    - el eco de la Sobrecarga lleva 15% mas
+    Wellspring (7)      +30 mana           - el pozo se llena 15% mas rapido
+    Residual Charge (7) +5% eficiencia     - sobrevive un cuarto mas del pozo a la Sobrecarga
+    Second Wind (7)     +4 regen de mana   - al cerrarse la Sobrecarga devuelve 100 de mana
+  La escalera de coste solo sube (1 1 2 2 3 3 3 4 | 4 4 5 5 5 6 6 6 7 7 7) y la keystone cuesta
+  8. Un especialista llega a PERPETUUM con 86 puntos.
+- Keystone: "Endless Well: -30% coste de mana, pero -14% de daño magico" se retira (a
+  RetiredPassives con su coste 5, asi que un save la suelta y devuelve los puntos). La nueva es
+  PERPETUUM y la lleva la mecanica: cada hechizo lanzado durante la Sobrecarga la alarga 9
+  ticks (tope 3 s) y al cerrarse el pozo vuelve a la mitad. Razon: una keystone que QUITA daño
+  a la subclase cuyo bucle entero es "gasta el pozo y pega mas" peleaba con su propia mecanica
+  (la misma leccion que Immovable Object y FRENZY).
+- BUG VIEJO, arreglado de paso: escribir una rama hasta el final BORRA los nodos de camino
+  generados con los que terminaba ("Infinity Adept", "Bleed Veteran"...), y un save que habia
+  gastado puntos en uno se quedaba con el nombre Y con los puntos -- el nombre ya no esta en
+  ninguna lista, asi que nada lo devolvia y nada le daba efecto. Paso con Bleed y Combo el
+  17-09, con Defensa el 18-09 y con Infinity hoy. DropRetired ahora tambien devuelve 1 punto
+  por cada nombre que PadBranchesTo PUDO generar y que el registro ya no tiene
+  (IsOrphanedPathNode contra KnownPassiveNames/AllAffinities, indexados una vez despues del
+  padding). Nunca adivina nombres escritos a mano.
+- Tests: InfinityOverflow amplia con la forma de la rama (19 nodos, orden, escalera de costes),
+  "cada nodo nuevo da algo al Mago Y algo al bucle", "lo que promete la tarjeta es lo que hace
+  la mecanica" (7 pares), la keystone retirada con su reembolso y el reembolso de huerfanos;
+  PassiveTreeDepth pasa a 61 nodos de Mago. Rotos a proposito: Long Burn prometiendo sin hacer,
+  la escalera bajando, Endless Well sin reembolso, el reembolso de huerfanos apagado y un nodo
+  sin su parte de Mago: los cinco atrapados.
+
 ## 2026-09-23 - El Mago del Infinito: el pozo, la Sobrecarga y el eco
 
 - Dueno: "empecemos con el mago del infinito" y, sobre el pase, "lo que quiero dar a entender

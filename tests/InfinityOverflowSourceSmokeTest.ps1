@@ -166,4 +166,68 @@ if ($milestones -notmatch 'case "Infinity Mage":\s*Player\.statManaMax2 \+= m \*
 if ($keys -match 'case "Infinity":\s*Player\.manaCost -= 0\.30f;') { throw "The Infinity keystone is Perpetuum, handled by InfinityMagePlayer -- not a flat -30% cost / -14% damage." }
 if ($keys -notmatch '\{ "Elemental", "Curse", "Infinity", "Shadow", "Arcane" \}') { throw "KeystonePlayer applies the Shadow keystone for the MAGE (the Necromancer's route since 2026-09-19)." }
 
+# --- 10. The branch is written to the keystone, and every node it added turns the loop -----------------
+$registry = Read-File (Join-Path $repoRoot "Content\Passives\PassiveRegistry.cs")
+$stats    = Read-File (Join-Path $repoRoot "Content\Players\EterniaStatsPlayer.cs")
+
+# The Infinity branch is authored to BranchTarget - 1 (the keystone is the padding's), like the
+# three finished Warrior branches. It used to be 8 nodes and 11 generated path nodes: nothing in
+# the back half touched the well the subclass is built on.
+$infinityNodes = [regex]::Matches($registry, 'new PassiveNode\(\s*"([^"]+)",\s*"([^"]*)",\s*(\d+),\s*"Infinity"')
+if ($infinityNodes.Count -ne 19) { throw "The Infinity branch carries $($infinityNodes.Count) authored nodes; it is written to the keystone (19 + PERPETUUM)." }
+
+# The order and the cost ladder: it only ever climbs, and it ends one under the keystone's 8.
+$expected = @(
+    @{ Name = "Infinite Pages"; Cost = 1 }, @{ Name = "Endless Wisdom"; Cost = 1 },
+    @{ Name = "Limit Break"; Cost = 2 },    @{ Name = "Boundless Mana"; Cost = 2 },
+    @{ Name = "Eternal Flow"; Cost = 3 },   @{ Name = "Mana Font"; Cost = 3 },
+    @{ Name = "Overflow"; Cost = 3 },       @{ Name = "Infinite Well"; Cost = 4 },
+    @{ Name = "Spellweaver"; Cost = 4 },    @{ Name = "Deep Reservoir"; Cost = 4 },
+    @{ Name = "Font of Power"; Cost = 5 },  @{ Name = "Surging Well"; Cost = 5 },
+    @{ Name = "Arcane Momentum"; Cost = 5 },@{ Name = "Long Burn"; Cost = 6 },
+    @{ Name = "Overcharge"; Cost = 6 },     @{ Name = "Twin Cast"; Cost = 6 },
+    @{ Name = "Wellspring"; Cost = 7 },     @{ Name = "Residual Charge"; Cost = 7 },
+    @{ Name = "Second Wind"; Cost = 7 })
+for ($i = 0; $i -lt $expected.Count; $i++) {
+    $node = $infinityNodes[$i]
+    if ($node.Groups[1].Value -ne $expected[$i].Name) { throw "Infinity node $i is '$($node.Groups[1].Value)'; expected '$($expected[$i].Name)' (the branch is a chain: the order is the path)." }
+    if ([int]$node.Groups[3].Value -ne $expected[$i].Cost) { throw "'$($expected[$i].Name)' costs $($node.Groups[3].Value); expected $($expected[$i].Cost) -- the ladder only climbs." }
+}
+
+# Every node the pass added gives a plain Mage bonus (EterniaStatsPlayer) AND a turn of the loop
+# the mechanic reads by name. A node that promises one and does neither is a lie on a card.
+foreach ($node in @("Spellweaver", "Deep Reservoir", "Font of Power", "Surging Well", "Arcane Momentum",
+                    "Long Burn", "Overcharge", "Twin Cast", "Wellspring", "Residual Charge", "Second Wind")) {
+    if ($stats -notmatch "HasActivePassive\(soulPlayer\.ActiveSoul, `"$node`"\)") { throw "'$node' has no plain Mage effect in EterniaStatsPlayer." }
+}
+foreach ($node in @("Spellweaver", "Deep Reservoir", "Surging Well", "Arcane Momentum",
+                    "Long Burn", "Overcharge", "Twin Cast", "Wellspring", "Residual Charge", "Second Wind")) {
+    if ($mage -notmatch "HasInfinityPassive\(`"$node`"\)") { throw "'$node' promises the Infinity Mage something its card describes, but the mechanic never reads it." }
+}
+# And what a card promises is what the mechanic does.
+foreach ($pair in @(
+    @{ Node = "Spellweaver";      Card = "the well fills 15% faster";                          Code = 'HasInfinityPassive\("Spellweaver"\)\) gain \*= 1\.15f;' },
+    @{ Node = "Wellspring";       Card = "the well fills 15% faster";                          Code = 'HasInfinityPassive\("Wellspring"\)\) gain \*= 1\.15f;' },
+    @{ Node = "Deep Reservoir";   Card = "the well settles 20% slower";                        Code = 'decay \*= 0\.8f;' },
+    @{ Node = "Overcharge";       Card = "the Overload hits 10% harder";                       Code = 'HasInfinityPassive\("Overcharge"\) \? 0\.10f : 0f' },
+    @{ Node = "Residual Charge";  Card = "a quarter more of the well survives the Overload";   Code = 'HasInfinityPassive\("Residual Charge"\) \? 0\.25f : 0f' },
+    @{ Node = "Long Burn";        Card = "the Arcane Overload runs 25% longer";                Code = 'duration \+= InfinityOverflow\.OverloadTicks / 4;' },
+    @{ Node = "Twin Cast";        Card = "the Overload's echo carries 15% more";               Code = 'HasInfinityPassive\("Twin Cast"\) \? 0\.15f : 0f' })) {
+    if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
+    if ($mage -notmatch $pair.Code) { throw "'$($pair.Node)' promises '$($pair.Card)' but the mechanic does not do it." }
+}
+
+# --- 11. The old keystone retires, and a save's orphaned path nodes are refunded -----------------------
+if ($registry -notmatch '"Infinity" => "Perpetuum",') { throw "The Infinity keystone is PERPETUUM." }
+if ($registry -match '"Infinity" => "Endless Well",') { throw "Endless Well is retired, not still the keystone's name." }
+if ($registry -notmatch '\["Endless Well"\] = 5,') { throw "Endless Well must be in RetiredPassives at its old cost, or a save keeps it and its points." }
+if ($registry -notmatch 'KEYSTONE - PERPETUUM: every spell cast during the Arcane Overload prolongs it') { throw "The keystone's card must describe PERPETUUM." }
+# Writing a branch to the end deletes its generated padding; a save that spent points on one gets them back.
+if ($registry -notmatch 'private static bool IsOrphanedPathNode\(string name\)' -or $registry -notmatch 'if \(IsOrphanedPathNode\(unlocked\[i\]\)\)\s*\{\s*refund \+= 1;') {
+    throw "DropRetired must refund a generated path node the registry no longer holds (Bleed/Combo/Defense/Infinity were written to the end)."
+}
+if ($registry -notmatch 'KnownPassiveNames\.Contains\(name\)' -or $registry -notmatch 'IndexPassives\(\);') {
+    throw "'No longer exists' is decided against the padded lists, indexed once after PadBranchesTo."
+}
+
 Write-Host "Infinity Overflow source smoke test passed."

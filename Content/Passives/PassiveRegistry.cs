@@ -1803,6 +1803,133 @@ new List<PassiveNode>()
         910
     ),
 
+    // The back half of the branch is the OVERFLOW ITSELF (2026-09-23, the Infinity Mage pass).
+    // It used to be eleven generated path nodes and a keystone that took magic damage away:
+    // nothing in the branch touched the well the subclass is built on. Each node below gives a
+    // plain Mage bonus (EterniaStatsPlayer) AND, for the promoted Infinity Mage, one turn of
+    // the loop (InfinityMagePlayer reads them by name) -- the Defense branch's shape.
+
+    new PassiveNode(
+        "Spellweaver",
+        "+3% magic damage - Infinity Mage: the well fills 15% faster",
+        4,
+        "Infinity",
+        10,
+        "Infinite Well",
+        1160,
+        1020
+    ),
+
+    new PassiveNode(
+        "Deep Reservoir",
+        "+20 mana - Infinity Mage: the well settles 20% slower",
+        4,
+        "Infinity",
+        11,
+        "Spellweaver",
+        1160,
+        1130
+    ),
+
+    new PassiveNode(
+        "Font of Power",
+        "+8% magic damage",
+        5,
+        "Infinity",
+        11,
+        "Deep Reservoir",
+        1160,
+        1240
+    ),
+
+    new PassiveNode(
+        "Surging Well",
+        "+3 mana regen - Infinity Mage: at half the well and up, +10% magic damage",
+        5,
+        "Infinity",
+        12,
+        "Font of Power",
+        1160,
+        1350
+    ),
+
+    new PassiveNode(
+        "Arcane Momentum",
+        "+4% mana efficiency - Infinity Mage: brimming, +5 mana regen",
+        5,
+        "Infinity",
+        12,
+        "Surging Well",
+        1160,
+        1460
+    ),
+
+    new PassiveNode(
+        "Long Burn",
+        "+20 mana - Infinity Mage: the Arcane Overload runs 25% longer",
+        6,
+        "Infinity",
+        13,
+        "Arcane Momentum",
+        1160,
+        1570
+    ),
+
+    new PassiveNode(
+        "Overcharge",
+        "+5% magic damage - Infinity Mage: the Overload hits 10% harder",
+        6,
+        "Infinity",
+        13,
+        "Long Burn",
+        1160,
+        1680
+    ),
+
+    new PassiveNode(
+        "Twin Cast",
+        "+4% magic crit - Infinity Mage: the Overload's echo carries 15% more",
+        6,
+        "Infinity",
+        14,
+        "Overcharge",
+        1160,
+        1790
+    ),
+
+    new PassiveNode(
+        "Wellspring",
+        "+30 mana - Infinity Mage: the well fills 15% faster",
+        7,
+        "Infinity",
+        14,
+        "Twin Cast",
+        1160,
+        1900
+    ),
+
+    new PassiveNode(
+        "Residual Charge",
+        "+5% mana efficiency - Infinity Mage: a quarter more of the well survives the Overload",
+        7,
+        "Infinity",
+        15,
+        "Wellspring",
+        1160,
+        2010
+    ),
+
+    new PassiveNode(
+        "Second Wind",
+        "+4 mana regen - Infinity Mage: the closing Overload hands back 100 mana",
+        7,
+        "Infinity",
+        15,
+        "Residual Charge",
+        1160,
+        2120
+    ),
+
     // ARCANE
 
     new PassiveNode(
@@ -2274,14 +2401,27 @@ new List<PassiveNode>()
         //     trigger and number, against the gate loop that asks you to spend it.
         //   Knockout (2026-09-17): folded into Follow-Through; the Gancho is the opening blow,
         //     not the prize, and did not need two nodes.
+        //   Endless Well (2026-09-23): the Infinity keystone was "-30% mana cost, but -14%
+        //     magic damage" -- it took damage away from the one subclass whose loop is "spend
+        //     the well and hit harder". Replaced by PERPETUUM, a different name, so the old one
+        //     retires at the cost PadBranchesTo gave it (5).
         public static readonly Dictionary<string, int> RetiredPassives =
             new Dictionary<string, int>
             {
                 ["Haymaker"] = 5,
                 ["Knockout"] = 6,
+                ["Endless Well"] = 5,
             };
 
         // Removes every retired name from `unlocked` and returns the points owed back for them.
+        //
+        // A GENERATED PATH NODE that no longer exists counts as retired too, at its cost of 1.
+        // Writing a branch to the end (Bleed and Combo 2026-09-17, Defense 09-18, Infinity
+        // 09-23) deletes the padding it used to end with -- "Infinity Adept", "Bleed Veteran"
+        // -- and a save that spent points on one kept both the name and the points: the name is
+        // in no list any more, so nothing refunded it and nothing gave it an effect. Named
+        // nodes are never guessed at here: only a name PadBranchesTo itself could have
+        // generated, and that the registry no longer holds.
         public static int DropRetired(List<string> unlocked, List<string> dropped)
         {
             int refund = 0;
@@ -2293,10 +2433,64 @@ new List<PassiveNode>()
                     refund += cost;
                     dropped?.Add(unlocked[i]);
                     unlocked.RemoveAt(i);
+                    continue;
+                }
+
+                if (IsOrphanedPathNode(unlocked[i]))
+                {
+                    refund += 1;
+                    dropped?.Add(unlocked[i]);
+                    unlocked.RemoveAt(i);
                 }
             }
 
             return refund;
+        }
+
+        // A name PadBranchesTo could have generated ("<affinity> <title>", with a numeral past
+        // the first lap) that no node in any list carries any more.
+        private static bool IsOrphanedPathNode(string name)
+        {
+            if (string.IsNullOrEmpty(name) || KnownPassiveNames.Contains(name))
+            {
+                return false;
+            }
+
+            foreach (string affinity in AllAffinities)
+            {
+                for (int step = 0; step < BranchTarget; step++)
+                {
+                    if (PathNodeName(affinity, step) == name)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        // Every affinity the four lists carry, and every node name in them. Built once, after
+        // the padding, so "no longer exists" means exactly that.
+        private static readonly List<string> AllAffinities = new List<string>();
+
+        private static readonly HashSet<string> KnownPassiveNames = new HashSet<string>();
+
+        private static void IndexPassives()
+        {
+            foreach (List<PassiveNode> list in
+                new[] { WarriorPassives, RangerPassives, MagePassives, SummonerPassives })
+            {
+                foreach (PassiveNode node in list)
+                {
+                    KnownPassiveNames.Add(node.Name);
+
+                    if (!AllAffinities.Contains(node.AffinityType))
+                    {
+                        AllAffinities.Add(node.AffinityType);
+                    }
+                }
+            }
         }
 
         // THE ONE RULE FOR "CAN I TAKE IT": every prerequisite owned -- or, for a merge that
@@ -2366,6 +2560,8 @@ new List<PassiveNode>()
             PadBranchesTo(RangerPassives, BranchTarget);
             PadBranchesTo(MagePassives, BranchTarget);
             PadBranchesTo(SummonerPassives, BranchTarget);
+
+            IndexPassives();
         }
 
         // Short themed description of what a branch's minor nodes give, matching the
@@ -2415,7 +2611,7 @@ new List<PassiveNode>()
                 "Music" => "Grand Maestro",
                 "Elemental" => "Cataclysm",
                 "Curse" => "Pact of Ruin",
-                "Infinity" => "Endless Well",
+                "Infinity" => "Perpetuum",
                 "Arcane" => "Ley Conduit",
                 "Beast" => "Apex Alpha",
                 "Fusion" => "Living Swarm",
@@ -2448,7 +2644,10 @@ new List<PassiveNode>()
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 "Elemental" => "KEYSTONE: +25% magic damage, but +25% mana cost.",
                 "Curse" => "KEYSTONE: +30% magic damage, but -40 max life.",
-                "Infinity" => "KEYSTONE: -30% mana cost, but -14% magic damage.",
+                // It used to be -30% mana cost for -14% magic damage: a keystone that took
+                // damage away from a subclass whose whole loop is "spend the well and hit
+                // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.
+                "Infinity" => "KEYSTONE - PERPETUUM: every spell cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
                 "Beast" => "KEYSTONE: +30% summon damage, but -1 minion.",
                 "Fusion" => "KEYSTONE: +2 minions, but -15% summon damage.",
