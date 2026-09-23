@@ -15,6 +15,7 @@ continuar el mod sin reconstruir todo el contexto desde cero.
 8. `ui-rework.md` - estado del rework de UI, helpers y riesgos pendientes.
 9. `testing-verification.md` - comandos de build, smoke tests y checklist manual.
 10. `roadmap-known-issues.md` - prioridades siguientes y decisiones abiertas.
+11. `discord.md` - el Discord de la comunidad manejado desde el repo (`tools/discord.ps1`, el bot).
 
 ## Datos rapidos
 

@@ -1,0 +1,70 @@
+$ErrorActionPreference = "Stop"
+
+# THE DISCORD TOOL (2026-09-23). Owner: "quiero que tu puedas manejarlo y me lo dejes mas facil a
+# mi". tools/discord.ps1 drives the Eternia server through Discord's REST API with the owner's
+# bot. It holds a secret (the bot token) and it changes a public space, so what has to stay true:
+#   - it parses (nobody finds out it is broken on the day of a release);
+#   - the token is only READ -- from %USERPROFILE%\.eternia or ETERNIA_DISCORD_TOKEN, never from the
+#     repo -- and only goes into the Authorization header;
+#   - every command that changes the server is a dry run until -Yes: the owner sees it first;
+#   - the invite never asks for Administrator;
+#   - the GitHub webhook's URL (a secret too) goes to the clipboard, never to the screen;
+#   - it lives in tools\, which the build never packs into the .tmod.
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$path = Join-Path $repoRoot "tools\discord.ps1"
+if (-not (Test-Path $path)) { throw "tools\discord.ps1 is missing." }
+$src = Get-Content -Raw $path
+
+# --- 1. It parses ----------------------------------------------------------------------------------
+$parseErrors = $null
+[void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$null, [ref]$parseErrors)
+if ($parseErrors.Count -gt 0) { throw "tools\discord.ps1 does not parse: $($parseErrors[0].Message) (line $($parseErrors[0].Extent.StartLineNumber))." }
+if ($src -match '[^\x00-\x7F]') { throw "tools\discord.ps1 must stay ASCII: Windows PowerShell 5.1 reads a script without a BOM as ANSI (emoji are built with ConvertFromUtf32)." }
+
+# --- 2. The token: read from outside the repo, only sent in the header -------------------------------
+if ($src -notmatch '\$StateDir = Join-Path \$env:USERPROFILE "\.eternia"' -or $src -notmatch '\$TokenFile = Join-Path \$StateDir "discord-token\.txt"') {
+    throw "The token lives in %USERPROFILE%\.eternia\discord-token.txt, outside the repo."
+}
+if ($src -notmatch 'if \(\$env:ETERNIA_DISCORD_TOKEN\)') { throw "The token may also come from ETERNIA_DISCORD_TOKEN." }
+$tokenUses = [regex]::Matches($src, '\$script:Token')
+if ($tokenUses.Count -ne 2 -or $src -notmatch '\$script:Token = Get-Token' -or $src -notmatch '\$headers = @\{ Authorization = "Bot \$script:Token" \}') {
+    throw "The token is read once (Get-Token) and used once (the Authorization header); found $($tokenUses.Count) uses."
+}
+if ($src -match 'Set-Content[^\n]*\$TokenFile|Out-File[^\n]*\$TokenFile|Add-Content[^\n]*\$TokenFile') { throw "The tool never writes the token file: the owner does, once." }
+
+# --- 3. Every change to the server is a dry run until -Yes -------------------------------------------
+function Get-CommandBlock([string] $name) {
+    return [regex]::Match($src, "(?s)\n    '$name' \{\n(.*?)\n    \}\n").Groups[1].Value
+}
+foreach ($command in @('setup', 'announce', 'reply', 'tag')) {
+    $block = Get-CommandBlock $command
+    if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
+    $gate = $block.IndexOf('if (-not $Yes)')
+    $firstWrite = [regex]::Match($block, 'Invoke-Discord (POST|PATCH|PUT|DELETE)')
+    if ($gate -lt 0) { throw "'$command' changes the server: it must stop at a dry run unless -Yes." }
+    if ($firstWrite.Success -and $firstWrite.Index -lt $gate) { throw "'$command' writes to the server before its -Yes gate." }
+    if ($block.Substring($gate, [Math]::Min(200, $block.Length - $gate)) -notmatch 'DRY RUN') { throw "'$command''s dry run must say so." }
+}
+foreach ($command in @('status', 'invite', 'reports', 'read')) {
+    $block = Get-CommandBlock $command
+    if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
+    if ($block -match 'Invoke-Discord (POST|PATCH|PUT|DELETE)') { throw "'$command' only reads; it must not change the server." }
+}
+
+# --- 4. The invite never asks for Administrator ------------------------------------------------------------
+$table = [regex]::Match($src, '(?s)\$Permission = \[ordered\]@\{(.*?)\n\}').Groups[1].Value
+if (-not $table) { throw "The bot's permissions are one table (`$Permission)." }
+if ($table -match 'Administrator' -or $table -match '-shl 3\b') { throw "The bot never asks for Administrator (bit 3)." }
+if ((Get-CommandBlock 'invite') -notmatch 'scope=bot&permissions=\$bits') { throw "The invite asks for exactly the table's permissions." }
+
+# --- 5. The webhook URL goes to the clipboard only ------------------------------------------------------------
+$setup = Get-CommandBlock 'setup'
+if ($setup -notmatch 'Set-Clipboard -Value "https://discord\.com/api/webhooks/\$\(\$hook\.id\)/\$\(\$hook\.token\)/github"') { throw "The GitHub webhook URL (with /github) goes to the clipboard." }
+if (([regex]::Matches($src, '\$hook\.token')).Count -ne 1) { throw "The webhook's token appears once: in the clipboard, never on the screen." }
+
+# --- 6. It is a tool, not part of the mod -----------------------------------------------------------------------
+$build = Get-Content -Raw (Join-Path $repoRoot "build.txt")
+if ($build -notmatch '(?m)^buildIgnore = [^\n]*tools\\\*') { throw "build.txt must keep tools\* out of the .tmod." }
+
+Write-Host "Discord tool source smoke test passed."

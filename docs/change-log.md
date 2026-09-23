@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - El Discord manejado desde el repo: tools/discord.ps1 y el bot del dueño
+
+- Dueño: "hay alguna forma de que puedas meterte al discord y configurarlo? asi cuando haya un
+  cambio o algo asi avises o haya tickets de reportes los pueda ver mas facil" y "quiero que tu
+  puedas manejarlo y me lo dejes mas facil a mi". No hay conector de Discord (buscado en el
+  registro de conectores), asi que: un BOT que el dueño crea una vez + `tools/discord.ps1`, que
+  habla con la API REST de Discord (v10) desde PowerShell 5.1 sin dependencias.
+- Comandos: `status`, `invite` (el enlace para añadir el bot: pide gestionar canales, hilos,
+  mensajes, webhooks y roles, leer y escribir -- permisos 292863208528, NUNCA Administrador),
+  `setup` (categoria ETERNIA: #announcements de solo lectura, #bug-reports como FORO con
+  etiquetas Bug/Crash/Balance/Suggestion/Fixed -- Fixed solo la ponen moderadores --, etiqueta
+  obligatoria, reglas y un post fijado READ FIRST en ingles, y #dev-log de solo lectura con un
+  webhook de GitHub cuya URL va al portapapeles), `reports` (el foro, lo nuevo marcado [NEW]
+  desde la ultima revision), `read` (un reporte con sus respuestas), `announce` (changelog.txt a
+  #announcements, con el enlace del Workshop, y crosspost), `reply` y `tag`.
+- Reglas: todo lo que CAMBIA el servidor es EN SECO sin `-Yes` (imprime lo que haria); Claude lo
+  enseña y solo pasa -Yes con el "si" del dueño. El token se lee de
+  `%USERPROFILE%\.eternia\discord-token.txt` o de ETERNIA_DISCORD_TOKEN, nunca del repo, y solo
+  va a la cabecera Authorization; el estado (ids y la ultima revision) en
+  `%USERPROFILE%\.eternia\discord.json`. Respuestas decodificadas como UTF-8 a mano (PS 5.1
+  adivina Latin-1 sin charset), 429 respetado. El script es ASCII (PS 5.1 lee sin BOM como ANSI;
+  los emoji salen de ConvertFromUtf32). Vive en tools\ (buildIgnore: nunca entra al .tmod).
+- `docs/discord.md`: los pasos del dueño (crear la aplicacion y el bot, activar Message Content
+  Intent, guardar el token en el archivo, autorizar el enlace, activar Comunidad), el dia a dia
+  ("revisa el Discord", "publique la 0.X") y las reglas.
+- Test nuevo: DiscordToolSourceSmokeTest (parsea y es ASCII; el token solo se lee y solo va a la
+  cabecera; setup/announce/reply/tag paran en seco antes de escribir; status/invite/reports/read
+  no escriben; sin Administrador; la URL del webhook solo al portapapeles; tools\ fuera del
+  .tmod). Rotos: announce sin la puerta, el token impreso, Administrador en la tabla, la URL del
+  webhook en pantalla y reports escribiendo: los cinco atrapados.
+- Sin probar contra Discord todavia: falta el token del dueño.
+
 ## 2026-09-23 - El Discord en las descripciones; el Mago del Infinito "jugable, aun en balance"; changelog.txt como notas de la subida
 
 - Dueño: "en la descripcion puedes agregar este link que es el del grupo del discord
