@@ -261,7 +261,7 @@ switch ($Command) {
 
         "Server: $($info.name)"
         "  category ETERNIA .............. " + $(if ($category) { "exists ($($category.id))" } else { "will be created" })
-        "  #announcements (read-only) .... " + $(if ($announcements) { "exists ($($announcements.id))" } else { "will be created" })
+        "  #announcements (read-only) .... " + $(if ($announcements) { "exists ($($announcements.id)) -- the bot gets permission to post in it (a read-only channel denies everyone, the bot included)" } else { "will be created" })
         "  #bug-reports (forum) .......... " + $(if ($forum) { "exists ($($forum.id))" } else { "will be created, with tags Bug, Crash, Balance, Suggestion, Fixed (only mods apply Fixed), the posting guidelines, a pinned READ FIRST post, and a tag required on every post" })
         "  #dev-log (read-only) .......... " + $(if ($devlog) { "exists ($($devlog.id))" } else { "will be created, with a webhook for GitHub pushes (its URL goes to the clipboard, never to the screen)" })
 
@@ -277,6 +277,11 @@ switch ($Command) {
                 topic = "New versions of Eternia and what changed. Follow it to get them in your own server."
                 permission_overwrites = $readOnly
             }
+        } else {
+            # The owner's own channel: left where it is, as it is -- only the bot is let in to post.
+            Invoke-Discord PUT "/channels/$($announcements.id)/permissions/$($me.id)" @{
+                type = 1; allow = "$($Permission.SendMessages -bor $Permission.EmbedLinks)"; deny = "0"
+            } | Out-Null
         }
 
         if (-not $forum) {
