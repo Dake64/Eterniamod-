@@ -38,6 +38,9 @@ COMMANDS
                                    Patreon tiers -- granting nothing; #rules made read-only. With Manage
                                    Server also Channels & Roles (the role picker), the welcome screen
                                    and join messages; with Create Expressions the mod's sprites as emojis
+  post -To <channel> -File <text> [-Attach a.png,b.png] [-Yes]
+                                   one message (a UTF-8 text file; "{#name}" links a channel) with
+                                   images, to any channel -- news, sneak peeks
   reports [-All] [-Limit n]        the bug reports and suggestions, newest first; [NEW] since the last check
   read -Thread <id>                one report in full, with its replies
   announce [-File <path>] [-Yes]   post the release notes (changelog.txt) to #announcements
@@ -51,13 +54,15 @@ reports) lives in %USERPROFILE%\.eternia\discord.json, outside the repo.
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides', 'community')]
+    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides', 'community', 'post')]
     [string] $Command = 'status',
     [string] $Guild,
     [string] $Thread,
     [string] $Text,
     [string] $Tag,
     [string] $File,
+    [string] $To,
+    [string[]] $Attach,
     [int] $Limit = 25,
     [switch] $All,
     [switch] $Yes
@@ -116,15 +121,36 @@ function Get-Token {
     throw "No bot token yet. Save ONLY the token in $TokenFile (see the one-time setup at the top of tools\discord.ps1)."
 }
 
-# One REST call. The body goes out as UTF-8 JSON; the answer is decoded as UTF-8 by hand (Windows
-# PowerShell 5.1 guesses Latin-1 when the charset is missing and mangles every accent). A 429
-# waits what Discord asks and tries again.
-function Invoke-Discord([string] $Method, [string] $Path, $Body = $null) {
+# A message with files, as Discord takes it: the JSON as payload_json, then files[0], files[1]...
+# (multipart/form-data; Windows PowerShell 5.1 has no -Form, so the body is built by hand).
+function New-MultipartBody([string] $boundary, [string] $json, [string[]] $files) {
+    $stream = New-Object IO.MemoryStream
+    $write = { param($text) $bytes = [Text.Encoding]::UTF8.GetBytes($text); $stream.Write($bytes, 0, $bytes.Length) }
+    & $write "--$boundary`r`nContent-Disposition: form-data; name=`"payload_json`"`r`nContent-Type: application/json`r`n`r`n$json`r`n"
+    for ($k = 0; $k -lt $files.Count; $k++) {
+        $name = [IO.Path]::GetFileName($files[$k])
+        $type = switch ([IO.Path]::GetExtension($name).ToLowerInvariant()) { '.png' { 'image/png' } '.jpg' { 'image/jpeg' } '.jpeg' { 'image/jpeg' } '.gif' { 'image/gif' } '.webp' { 'image/webp' } default { 'application/octet-stream' } }
+        & $write "--$boundary`r`nContent-Disposition: form-data; name=`"files[$k]`"; filename=`"$name`"`r`nContent-Type: $type`r`n`r`n"
+        $bytes = [IO.File]::ReadAllBytes($files[$k]); $stream.Write($bytes, 0, $bytes.Length)
+        & $write "`r`n"
+    }
+    & $write "--$boundary--`r`n"
+    return ,$stream.ToArray()
+}
+
+# One REST call. The body goes out as UTF-8 JSON (or, with files, as multipart); the answer is
+# decoded as UTF-8 by hand (Windows PowerShell 5.1 guesses Latin-1 when the charset is missing and
+# mangles every accent). A 429 waits what Discord asks and tries again.
+function Invoke-Discord([string] $Method, [string] $Path, $Body = $null, [string[]] $Files = @()) {
     $headers = @{ Authorization = "Bot $script:Token" }
     for ($attempt = 0; $attempt -lt 5; $attempt++) {
         try {
             $request = @{ Method = $Method; Uri = "$Api$Path"; Headers = $headers; UserAgent = $UserAgent; UseBasicParsing = $true }
-            if ($null -ne $Body) {
+            if ($Files.Count -gt 0) {
+                $boundary = "EterniaBoundary" + [Guid]::NewGuid().ToString("N")
+                $request.Body = New-MultipartBody $boundary (ConvertTo-Json -InputObject $Body -Depth 12 -Compress) $Files
+                $request.ContentType = "multipart/form-data; boundary=$boundary"
+            } elseif ($null -ne $Body) {
                 $json = ConvertTo-Json -InputObject $Body -Depth 12 -Compress
                 $request.Body = [Text.Encoding]::UTF8.GetBytes($json)
                 $request.ContentType = "application/json; charset=utf-8"
@@ -543,6 +569,16 @@ function Get-EmojiImage([string] $path) {
         $canvas.Dispose()
         return "data:image/png;base64," + [Convert]::ToBase64String($stream.ToArray())
     } finally { $source.Dispose() }
+}
+
+# "{#name}" in a text becomes a link to that channel ("#name" while the server has no such channel).
+function Expand-ChannelMentions([string] $source, $channels) {
+    $expanded = $source
+    foreach ($m in [regex]::Matches($source, '\{#([a-z0-9-]+)\}')) {
+        $c = @($channels) | Where-Object { $_.name -eq $m.Groups[1].Value } | Select-Object -First 1
+        $expanded = $expanded.Replace($m.Value, $(if ($c) { "<#$($c.id)>" } else { "#" + $m.Groups[1].Value }))
+    }
+    return $expanded
 }
 
 # A fresh id for a new onboarding question or answer (Discord takes any snowflake for new ones).
@@ -1004,14 +1040,7 @@ switch ($Command) {
 
         function Find-Channel([string] $name, [int] $type) { return $channels | Where-Object { $_.name -eq $name -and $_.type -eq $type } | Select-Object -First 1 }
         function Find-Role([string] $name) { return $roles | Where-Object { $_.name -eq $name } | Select-Object -First 1 }
-        function Get-ChannelRef([string] $name) {
-            $c = $channels | Where-Object { $_.name -eq $name } | Select-Object -First 1
-            if ($c) { return "<#$($c.id)>" } else { return "#$name" }
-        }
-        function Expand-ChannelRefs([string] $text) {
-            foreach ($m in [regex]::Matches($text, '\{#([a-z-]+)\}')) { $text = $text.Replace($m.Value, (Get-ChannelRef $m.Groups[1].Value)) }
-            return $text
-        }
+        function Get-ChannelRef([string] $name) { return Expand-ChannelMentions "{#$name}" $channels }
 
         $category = $channels | Where-Object { $_.type -eq $TypeCategory -and $_.name -match 'COMMUNITY' } | Select-Object -First 1
         $rules = $channels | Where-Object { "$($_.id)" -eq "$($info.rules_channel_id)" } | Select-Object -First 1
@@ -1100,7 +1129,7 @@ switch ($Command) {
         foreach ($spec in $CommunityChannels) {
             $channel = Find-Channel $spec.Name $spec.Type
             if (-not $channel) {
-                $body = @{ name = $spec.Name; type = $spec.Type; parent_id = "$($category.id)"; topic = (Expand-ChannelRefs $spec.Topic) }
+                $body = @{ name = $spec.Name; type = $spec.Type; parent_id = "$($category.id)"; topic = (Expand-ChannelMentions $spec.Topic $channels) }
                 if ($spec.Tags) { $body.available_tags = $spec.Tags }
                 if ($spec.Reaction) { $body.default_reaction_emoji = @{ emoji_name = $spec.Reaction } }
                 if ($spec.PatronsOnly) {
@@ -1242,5 +1271,27 @@ switch ($Command) {
         }
         Save-Config $cfg
         "Done. The ids are saved in $ConfigFile."
+    }
+
+    'post' {
+        if (-not $To -or -not $File) { throw "post needs -To <channel name or id> and -File <the message, a UTF-8 text file>; -Attach <images> is optional." }
+        $guildId = Resolve-Guild $cfg
+        $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
+        $target = $channels | Where-Object { "$($_.id)" -eq $To -or $_.name -eq $To.TrimStart('#') } | Select-Object -First 1
+        if (-not $target) { throw "The server has no channel '$To'." }
+        $content = Expand-ChannelMentions ((Get-Content -Raw -Encoding UTF8 $File).Trim()) $channels
+        if ($content.Length -gt 2000) { throw "A Discord message holds 2000 characters; this one is $($content.Length)." }
+        $files = @($Attach | Where-Object { $_ })
+        foreach ($f in $files) { if (-not (Test-Path $f)) { throw "No file at $f." } }
+
+        "#$($target.name) will get:"
+        $content
+        foreach ($f in $files) { "[image] $([IO.Path]::GetFileName($f)) ($([Math]::Round((Get-Item $f).Length / 1KB)) KB)" }
+        if (-not $Yes) { ""; "DRY RUN -- nothing was posted. Run again with -Yes to post it."; break }
+
+        $posted = Invoke-Discord POST "/channels/$($target.id)/messages" @{ content = $content; allowed_mentions = @{ parse = @() } } $files
+        # In an announcement channel the post also goes out to the servers that follow it.
+        if ($target.type -eq $TypeAnnouncement) { try { Invoke-Discord POST "/channels/$($target.id)/messages/$($posted.id)/crosspost" @{} | Out-Null } catch {} }
+        "Posted (message $($posted.id))."
     }
 }

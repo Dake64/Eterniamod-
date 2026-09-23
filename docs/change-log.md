@@ -17,6 +17,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - Noticias en el Discord: el comando `post` y el adelanto del Mago del Infinito
+
+- El dueño pidio un primer post para `#mod-news` (donde cae la invitacion publica y estaba vacio):
+  un adelanto del Mago del Infinito con imagenes. `tools/discord.ps1` gana `post -To <canal>
+  -File <texto> [-Attach imagenes] [-Yes]`: un mensaje (texto UTF-8; "{#nombre}" enlaza un canal)
+  con imagenes a cualquier canal, en seco primero; en un canal de anuncios tambien sale a los
+  servidores que lo siguen. `Invoke-Discord` sube archivos como multipart (payload_json y
+  files[n], armado a mano: Windows PowerShell 5.1 no tiene -Form) con la misma cabecera, asi que el
+  token sigue usandose en un solo sitio. `Expand-ChannelMentions` pasa a ser comun (community lo
+  usa). Parametros nuevos `-To` y `-Attach` (el test prohibe variables con su nombre; el pin cazo
+  un `$text =` dentro de una funcion, renombrado).
+- La imagen (`docs/discord-posts/2026-09-23-infinity-mage-preview.png`, 1280x1000): los tres sets
+  PUESTOS -- las texturas del repo sobre la piel, los ojos y el pelo del juego (frame 0, en el
+  orden del juego; pelo de sombrero bajo el Manaweave, pelo entero bajo las coronas), a 6x -- mas
+  las ocho armas con su firma y la familia de accesorios, cada sprite tal cual sale de `Content\`.
+  El texto, en `docs/discord-posts/2026-09-23-infinity-mage-preview.md`.
+- `docs/discord.md`: el flujo de una version (verificar el `.tmod`, anunciar con aviso solo a
+  Release Pings) y el de las noticias.
+
 ## 2026-09-23 - La comunidad del Discord: canales, roles (clases, avisos, Patreon) y bienvenida
 
 - El dueño: "en community agregale cosas para que el server se sienta mas vivo y tambien agrega

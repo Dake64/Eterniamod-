@@ -95,8 +95,13 @@ que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Rol
 
 - "**Revisa el Discord**" → Claude corre `reports` (los reportes y, desde que existe, las ideas de
   `#suggestions`), te resume lo nuevo y lo convierte en trabajo.
-- "**Publiqué la 0.X**" → Claude verifica el `.tmod` subido y te enseña el anuncio en seco; con tu
-  "sí" lo publica en `#announcements`.
+- "**Publiqué la 0.X**" → Claude verifica el `.tmod` subido (que sea esa versión y ese código) y te
+  enseña el anuncio en seco; con tu "sí" lo publica en `#announcements`: las notas de
+  `changelog.txt`, el enlace al Workshop, un aviso solo para quien eligió **Release Pings**, y de
+  paso sale a los servidores que siguen el canal.
+- **Noticias y adelantos** (`#mod-news`) → `post -To mod-news -File <texto> -Attach <imágenes>`:
+  un mensaje con imágenes, en seco primero. Los textos publicados se guardan en
+  `docs/discord-posts/` (con su imagen).
 - Al arreglar un reporte → Claude te enseña la respuesta ("Fixed in 0.X") y la etiqueta; con tu
   "sí" las pone.
 - "**Actualiza las guías del Discord**" (tras cambiar una guía) → `guides` en seco y luego `-Yes`:
@@ -132,6 +137,7 @@ que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Rol
 .\tools\discord.ps1 tag -Thread <id> -Tag Fixed                        # -Yes para poner
 .\tools\discord.ps1 guides           # en seco (deja las vistas previas); guides -Yes publica o edita
 .\tools\discord.ps1 community        # en seco; community -Yes crea la comunidad, los roles, la bienvenida
+.\tools\discord.ps1 post -To mod-news -File .\docs\discord-posts\<post>.md -Attach .\docs\discord-posts\<post>.png   # -Yes para publicar
 .\tools\discord.ps1 status -All      # el servidor entero: canales, roles, miembros, la bienvenida
 ```
 
