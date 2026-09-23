@@ -31,14 +31,18 @@ namespace Eternia.Content.Progression
         // --- Overflow: the resource -------------------------------------------------------
         public const float Max = 100f;
 
-        // A cast: four, plus a little per point of mana it cost -- 4.6 for a 4-mana wand, 7 for
-        // a 20-mana tome, 10 for a 40-mana staff. The wand fills the well in twelve seconds of
-        // casting, the tome in fifteen: every magic weapon reaches the brim; the heavy ones
-        // reach it by weight, the light ones by rhythm.
+        // A cast: four, plus a little per point of mana it cost -- 4.45 for a 3-mana rod, 5.5 for
+        // a 10-mana Water Bolt, 7 for a 20-mana tome, 10 for a 40-mana staff. Casting without
+        // pause, a Water Bolt fills the well in about five seconds, a Razorblade Typhoon in ten:
+        // every magic weapon reaches the brim; the heavy ones by weight, the light ones by rhythm.
         public const float GainBase = 4f;
         public const float GainPerMana = 0.15f;
 
-        // Silence settles the well: full to empty in fourteen seconds.
+        // SILENCE settles the well: a second and a half after the last cast it starts to drain,
+        // full to empty in fourteen seconds. (It drained on every tick at first, casting or not,
+        // and a slow heavy staff -- a cast every 40 ticks -- lost most of what it poured in: the
+        // Razorblade Typhoon needed half a minute to fill it. Rhythm is the price, not the tax.)
+        public const int DecayGraceTicks = 90;
         public const float DecayPerTick = 0.12f;
 
         // Brimming: nine tenths or more. What the sets and the deep nodes read.

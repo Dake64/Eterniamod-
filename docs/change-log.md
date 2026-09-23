@@ -17,6 +17,41 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - La 0.4 subida es bb837f0 (sin el arreglo del arbol del Mago): se abre la 0.5; la guia del Mago del Infinito; el pozo solo baja en silencio
+
+- VERIFICADO al preparar los textos: la copia del Workshop (D:\Steam\...\3801748753\2026.7\
+  Eternia.tmod, 628 archivos, bajada el 19-09 a las 16:13) es "Eternia 0.4" y su description.txt
+  empaquetado es IDENTICO al de **bb837f0** (09-19 10:54, "The menu key was M"). En la DLL subida
+  estan FightReportPlayer y BossChecklistSupport (la lista de seis puntos) pero NO
+  `PathNodeName`, `GuardedDraw` ni el literal "Grandmaster": **el arreglo del crash del arbol del
+  Mago (bd09805) NO se subio**. La 0.4 publicada sigue teniendo el error que reporto elitehunter912
+  ("i cannot spend passive points, the mouse disappears") para CUALQUIER Mago. Tampoco llevo el
+  Guardian terminado (513be96), el arbol del Mago en rutas ni nada del Mago del Infinito.
+- Regla (docs/decision-log.md, 17-09): una version la cierra el .tmod SUBIDO, no los commits. Asi
+  que la 0.4 esta CERRADA en bb837f0 y:
+  - build.txt -> **0.5**; ambas descripciones "STATE OF THE MOD (0.5)".
+  - description.txt: la linea 0.4 es otra vez EXACTAMENTE la que se subio (sacada de
+    `git show bb837f0:description.txt`); una linea 0.5 nueva lleva lo demas.
+  - description_workshop.txt: bloque 0.5 (el crash del arbol del Mago -- primero, porque es lo
+    que la gente tiene roto --, el Guardian terminado, las cuatro rutas del Mago y las dieciocho
+    subclases, el Mago del Infinito, el reembolso de nodos de camino) y la 0.4 colapsada a un
+    resumen "Full notes on GitHub" como la 0.3. El texto baja a 6 344 caracteres.
+  - GUIDES en ambas y el README: la guia del Mago del Infinito.
+- **El pozo solo baja en silencio** (arreglo al escribir la guia): bajaba 0,12 por tick SIEMPRE,
+  lanzando o no, y un arma lenta y pesada perdia casi todo lo que echaba (un Razorblade Typhoon:
+  ~36 s para llenarlo). Ahora un hechizo pagado reinicia `ticksSinceCast` y el pozo solo baja tras
+  `InfinityOverflow.DecayGraceTicks` = 90 ticks (1,5 s) sin lanzar; mientras lanzas, no baja.
+  Water Bolt ~5 s, Razorblade Typhoon ~10 s. Test ampliado; roto (el hechizo sin reiniciar el
+  contador): atrapado.
+- El WELLSPRING TOME pedia un Libro, que solo esta en las estanterias de la Mazmorra (despues de
+  Skeletron): no encajaba en su etapa. Ahora 12 infernal + 8 obsidiana + 10 estrellas.
+- `docs/infinity-mage-guide.md`: las 14 secciones de las otras guias (que eres, como te
+  conviertes, la tecla, el pozo, la Sobrecarga y el eco, los tres niveles, el arbol con sus 20
+  nodos y costes -- 89 en total --, stats, el arsenal por etapa, la escalera de armaduras y la
+  familia de accesorios, el bucle de combate, errores comunes, y jefe a jefe en pre-HM y HM).
+  Estado: pase hecho, EN PROGRESO hasta que se juegue.
+- Corregido en esta misma bitacora: "86 puntos" hasta Perpetuum eran 89 (19 + 62 + 8).
+
 ## 2026-09-23 - El arsenal del Infinito: ocho armas de mana puro, cada una con su firma
 
 - El Elementalista tiene 14 bastones y el Mago Maldito 11; el Mago del Infinito -- el Mago de
@@ -152,7 +187,7 @@ Formato sugerido por entrada:
     Residual Charge (7) +5% eficiencia     - sobrevive un cuarto mas del pozo a la Sobrecarga
     Second Wind (7)     +4 regen de mana   - al cerrarse la Sobrecarga devuelve 100 de mana
   La escalera de coste solo sube (1 1 2 2 3 3 3 4 | 4 4 5 5 5 6 6 6 7 7 7) y la keystone cuesta
-  8. Un especialista llega a PERPETUUM con 86 puntos.
+  8. Un especialista llega a PERPETUUM con 89 puntos (19 + 62 + 8).
 - Keystone: "Endless Well: -30% coste de mana, pero -14% de daño magico" se retira (a
   RetiredPassives con su coste 5, asi que un save la suelta y devuelve los puntos). La nueva es
   PERPETUUM y la lleva la mecanica: cada hechizo lanzado durante la Sobrecarga la alarga 9

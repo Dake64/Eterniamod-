@@ -40,6 +40,7 @@ foreach ($constant in @(
     'public const float Max = 100f;',
     'public const float GainBase = 4f;',
     'public const float GainPerMana = 0.15f;',
+    'public const int DecayGraceTicks = 90;',
     'public const float DecayPerTick = 0.12f;',
     'public const float BrimFraction = 0.9f;',
     'public const float BrimDamage = 0.15f;',
@@ -85,6 +86,10 @@ if ($consume -notmatch 'PassiveRegistry\.KeystoneName\("Infinity"\)' -or $consum
     throw "Perpetuum (the Infinity keystone) prolongs the Overload per cast, capped."
 }
 if ($mage -match 'public override bool CanUseItem') { throw "The well no longer fills on CanUseItem: a cast refused for want of mana fed it." }
+# The well settles in SILENCE: a paid spell resets the grace, and the decay waits it out (a slow
+# heavy staff used to lose most of what it poured in to a decay that ran while casting).
+if ($consume -notmatch 'ticksSinceCast = 0;') { throw "A paid spell resets the silence counter." }
+if ($mage -notmatch 'if \(ticksSinceCast < InfinityOverflow\.DecayGraceTicks\)\s*\{\s*ticksSinceCast\+\+;\s*\}\s*else if \(Overflow > 0f\)') { throw "The well only settles after InfinityOverflow.DecayGraceTicks of silence." }
 
 # --- 3. The hooks: reset every frame, read by the mechanic ------------------------------------------
 $reset = [regex]::Match($mage, 'public override void ResetEffects\(\)([\s\S]+?)\n        \}').Groups[1].Value

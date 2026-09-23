@@ -40,10 +40,10 @@ GUIDES
 There is no wiki yet; the guides live on GitHub (Spanish for now) and the mod's in-game info page
 links there ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-  (the Swordsman, Fighter and Guardian guides are docs/swordsman-guide.md, docs/fighter-guide.md
-  and docs/guardian-guide.md there).
+  (the Swordsman, Fighter, Guardian and Infinity Mage guides are docs/swordsman-guide.md,
+  docs/fighter-guide.md, docs/guardian-guide.md and docs/infinity-mage-guide.md there).
 
-STATE OF THE MOD (0.4) -- what works, honestly
+STATE OF THE MOD (0.5) -- what works, honestly
 - READY: THREE subclasses, all Warrior. The SWORDSMAN (Crimson Trail, the bleed subclass):
   playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates): thirteen
   signature fists, the Combo and the five gates it opens, played and shaped live. The GUARDIAN
@@ -63,48 +63,28 @@ STATE OF THE MOD (0.4) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.5 (2026-09-23)
+- The Mage's passive tree never drew (two generated nodes shared a name; the panel died and
+  took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page that
+  fails to draw now says so in chat instead of hiding the mouse.
+- The GUARDIAN is finished, played and balanced live: three subclasses ready.
+- The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
+  Infinity and Shadow. The INFINITY MAGE is a subclass of its own again and the Necromancer
+  has a route of its own: eighteen subclasses.
+- The INFINITY MAGE, the plain Mage perfected (in progress until played): every spell that
+  costs mana fills the WELL, and the fuller it is the harder every spell hits; full, the skill
+  key opens the ARCANE OVERLOAD -- five seconds of free casts, a quarter harder, every spell
+  cast twice (the echo); Plantera leaves half the well after it, the Moon Lord all of it. The
+  Infinity branch is written to a new keystone, PERPETUUM (Endless Well's points come back);
+  an armour ladder (Manaweave, Everflow, Boundless); an accessory family that fuses (Starwell
+  Charm to Boundless Covenant); eight weapons of pure mana, each with a signature.
+- Saves give back the points spent on generated path nodes that a rewritten branch removed.
 0.4 (2026-09-18)
-- Guardian: the shield has a skill. GUARD builds while the shield is up (pulses that land,
-  blows taken); at full Guard the skill key PLANTS the shield -- the BASTION: four seconds
-  without moving or being moved, the aura at twice the reach and pace, a fifth less taken,
-  every blow counted; when it ends (time, the shield lowered, or the key again) the count
-  returns DOUBLED as a RETALIATION on everything around you, with your defense as the floor
-  (Plantera: it stuns; Moon Lord: a tenth heals you). The aura is drawn, a ring that flashes
-  with every pulse; a readout shows Guard (a shield that fills), the stance and the reflect.
-- Guardian: the Defense branch is written to its keystone (eleven new nodes, Shield Wall to
-  Anvil; less flat defense, and EVERY node widens the aura, +230% with the whole branch);
-  Immovable Object rebuilt (with the shield up, +15% reduction and no knockback, the
-  Retaliation tripled; no move-speed price). RAMPART, a third set after Golem (the Bastion
-  holds longer, the Retaliation reaches further, Guard builds faster). The shield accessories
-  are a family: the WARDSTONE (Core + Ward in one slot) and the ADAMANT COVENANT (Wardstone +
-  Eternal Bulwark on one seal). Every shield has a SIGNATURE and a silhouette of its own, like
-  the fists (Splinters, Temper, Frost, Rot, Eruption, Sanctuary, Discipline, Resonance,
-  Radiance, Eclipse, Plague, Lunar Tide, Aegis). Shields deal their own "shield damage": any
-  Warrior's shield gains +1 base damage per 6 defense (the Guardian a quarter more), the
-  number on the weapon climbs with your armour, tree and accessories, and the aura hits with
-  exactly that; bases retuned, and every aura reaches much further.
-- Boss Codex: a BY RARITY tab on every boss -- odds, level, life, defense and damage per
-  rarity, and a TIME column: how long the weapon in your hand would take to kill it; beaten
-  rarities wear a gem.
-- YOUR FIGHT: when the boss dies, the damage meter grows a card with your own fight -- the
-  boss's rarity, hits taken and their cost, deaths, and what your subclass did (Retaliations,
-  absorbed vs returned; gates and peak Combo).
-- Multiplayer: your promotion, the Fighter's gates, the Guardian's Bastion and the aura ring
-  now show on every other client.
-- HUD: the EXP bar and the class panel never sit over the hotbar (a player's report).
-- Berserker and Cursed Mage: the Rage's and the Corruption's bonuses reach your attacks now
-  (they only reached the tooltip before).
-- Boss Checklist: with it loaded, Prototype-01 and -02 appear in its log in their place, with
-  the summon item and how to use it; the world remembers which of them it has beaten.
-- Death ends a Bastion or open gates quietly and empties Guard; the aura reads your full
-  defense.
-- The Mage's passive tree never drew (two generated nodes shared a name, the panel died and
-  took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page
-  that fails to draw now says so in chat instead of hiding the mouse. The Mage's tree:
-  Elemental (one chain per element), Curse, Infinity (the INFINITY MAGE, a subclass of its own
-  again) and Shadow (the Necromancer's route). The
-  menu key is P (it
-  was M, the game's full map: one press opened both); Change Note is N (R is Quick Mount).
+- The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
+  it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,
+  thirteen signature shields and "shield damage"; the Codex's BY RARITY tab; the YOUR FIGHT
+  card; promotions, gates and the Bastion synced in multiplayer; Boss Checklist support; the
+  menu key is P (it was M, the full map). Full notes on GitHub.
 0.3 (2026-09-17)
 - The FIGHTER finished: the Remate OPENS THE GATES, like Rock Lee (five gates, a sacrifice at
   max Combo each), the Combo branch as a melee stat before the promotion, three hardmode sets,

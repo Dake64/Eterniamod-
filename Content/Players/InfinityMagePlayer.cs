@@ -68,6 +68,9 @@ namespace Eternia.Content.Players
         // echo, read by ArcaneEchoGlobalProjectile.
         public uint LastEchoTick;
 
+        // Ticks since the last spell was paid for: the well only settles in silence.
+        private int ticksSinceCast;
+
         public override void ResetEffects()
         {
             AccOverflowGainMult = 1f;
@@ -94,6 +97,8 @@ namespace Eternia.Content.Players
             {
                 return;
             }
+
+            ticksSinceCast = 0;
 
             if (Overloaded)
             {
@@ -190,9 +195,13 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Silence settles the well. Deep Reservoir (deep Infinity node): a fifth slower, on
-            // top of the equipment's hook.
-            if (Overflow > 0f)
+            // Silence settles the well: after the grace, and never while you keep casting. Deep
+            // Reservoir (deep Infinity node): a fifth slower, on top of the equipment's hook.
+            if (ticksSinceCast < InfinityOverflow.DecayGraceTicks)
+            {
+                ticksSinceCast++;
+            }
+            else if (Overflow > 0f)
             {
                 float decay = InfinityOverflow.DecayPerTick * AccOverflowDecayMult;
 

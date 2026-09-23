@@ -8,7 +8,8 @@ using Eternia.Content.Projectiles;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // THE INFINITY ARSENAL, 3/8 -- the underworld's bars. A tome that rewards a full cup.
+    // THE INFINITY ARSENAL, 3/8 -- the underworld's bars (no Book: books sit on the Dungeon's
+    // shelves, after Skeletron, and this tome belongs before him). A tome that rewards a full cup.
     // OVERFILL: cast at full mana -- or, as an Infinity Mage, with the well brimming -- and the
     // bolt pierces two foes more.
     public class WellspringTome : InfinityWeapon
@@ -39,8 +40,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.Book, 1)
                 .AddIngredient(ItemID.HellstoneBar, 12)
+                .AddIngredient(ItemID.Obsidian, 8)
                 .AddIngredient(ItemID.FallenStar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();

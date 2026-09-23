@@ -7,13 +7,16 @@ mecánica, su arsenal y su forma de ganar poder.
 
 *The mod's texts are in English; these guides are in Spanish for now.*
 
-## Estado (0.4)
+## Estado (0.5)
 
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
+  avanzada es el **Mago del Infinito** (el Mago de siempre, mejorado): su pase completo está
+  hecho (el pozo, la Sobrecarga Arcana y su eco, el árbol, tres sets, la familia de accesorios y
+  ocho armas), falta jugarlo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -26,6 +29,7 @@ mecánica, su arsenal y su forma de ganar poder.
 | [Espadachín](docs/swordsman-guide.md) | La subclase terminada: sangrado, Rastro Carmesí, Ejecución, espadas, armaduras, accesorios, árbol y jefe a jefe |
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Mago del Infinito](docs/infinity-mage-guide.md) | En proceso (pase hecho, sin jugar): el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 ## Lo primero que debes hacer en un mundo nuevo
 
