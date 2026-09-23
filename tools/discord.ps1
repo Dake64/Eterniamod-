@@ -1283,12 +1283,26 @@ switch ($Command) {
         if ($content.Length -gt 2000) { throw "A Discord message holds 2000 characters; this one is $($content.Length)." }
         $files = @($Attach | Where-Object { $_ })
         foreach ($f in $files) { if (-not (Test-Path $f)) { throw "No file at $f." } }
+        # A read-only channel (the owner's #mod-news) denies everyone, the bot included (Discord: 403):
+        # the bot gets an allow of its own there, the way setup lets it into #announcements.
+        $meId = "$((Invoke-Discord GET "/users/@me").id)"
+        $mine = @($target.permission_overwrites) | Where-Object { "$($_.id)" -eq $meId } | Select-Object -First 1
+        $mutedForAll = @($target.permission_overwrites) | Where-Object { "$($_.id)" -eq "$guildId" -and ([long]$_.deny -band $Permission.SendMessages) }
+        $letIn = [bool]($mutedForAll -and -not ($mine -and ([long]$mine.allow -band $Permission.SendMessages)))
 
         "#$($target.name) will get:"
         $content
         foreach ($f in $files) { "[image] $([IO.Path]::GetFileName($f)) ($([Math]::Round((Get-Item $f).Length / 1KB)) KB)" }
+        if ($letIn) { ""; "#$($target.name) is read-only for everyone: the bot gets permission to post there (nothing else changes)." }
         if (-not $Yes) { ""; "DRY RUN -- nothing was posted. Run again with -Yes to post it."; break }
 
+        if ($letIn) {
+            $allow = $Permission.SendMessages -bor $Permission.EmbedLinks -bor $Permission.AttachFiles
+            if ($mine) { $allow = $allow -bor [long]$mine.allow }
+            $deny = if ($mine) { [long]$mine.deny -band -bnot $allow } else { [long]0 }
+            Invoke-Discord PUT "/channels/$($target.id)/permissions/$meId" @{ type = 1; allow = "$allow"; deny = "$deny" } | Out-Null
+            "The bot may post in #$($target.name) now."
+        }
         $posted = Invoke-Discord POST "/channels/$($target.id)/messages" @{ content = $content; allowed_mentions = @{ parse = @() } } $files
         # In an announcement channel the post also goes out to the servers that follow it.
         if ($target.type -eq $TypeAnnouncement) { try { Invoke-Discord POST "/channels/$($target.id)/messages/$($posted.id)/crosspost" @{} | Out-Null } catch {} }

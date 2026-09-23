@@ -154,8 +154,9 @@ que el bot publique. Los ids viven en `%USERPROFILE%\.eternia\discord.json`.
 `#multiplayer` y `#patron-lounge` oculto; los diez roles; `#rules` de solo lectura; Channels &
 Roles encendido (2 preguntas, 11 canales por defecto); pantalla de bienvenida; mensajes de entrada
 en `#general`; 7 emojis; AutoMod con 3 reglas; descripción; 🔊 VOICE al final. La invitación
-pública (discord.gg/FSdekkxq6Y) **no caduca**; cae en `#mod-news`, tu canal de noticias, todavía
-vacío.
+pública (discord.gg/FSdekkxq6Y) **no caduca** y cae en `#mod-news`, que ya tiene su primer post (el
+adelanto del Mago del Infinito, con su imagen; 23-09). `#mod-news` es de solo lectura: `post` le
+dio al bot permiso para escribir ahí (como `setup` en `#announcements`) y nada más.
 
 Desde este equipo, `tools/discord.ps1` necesita salir a la red: en la sesión de Claude Code se
 corre fuera del sandbox (dentro, falla con "No es posible conectar con el servidor remoto").

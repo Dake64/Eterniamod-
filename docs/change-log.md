@@ -35,6 +35,11 @@ Formato sugerido por entrada:
   El texto, en `docs/discord-posts/2026-09-23-infinity-mage-preview.md`.
 - `docs/discord.md`: el flujo de una version (verificar el `.tmod`, anunciar con aviso solo a
   Release Pings) y el de las noticias.
+- PUBLICADO con el "lo que ya tenemos lo puedes subir?" del dueño. El primer intento dio 403:
+  `#mod-news` niega escribir a @everyone, el bot incluido (lo mismo que `#announcements` en
+  `setup`). `post` ahora lo ve en el ensayo y, tras el `-Yes`, le da al bot un permiso propio en ese
+  canal (enviar, enlaces, adjuntos) antes de publicar; nada mas cambia. El post quedo con su imagen
+  (mensaje 1552435257700122654).
 
 ## 2026-09-23 - La comunidad del Discord: canales, roles (clases, avisos, Patreon) y bienvenida
 
