@@ -42,8 +42,9 @@ mecánica, su arsenal y su forma de ganar poder.
 
 ## Reportar algo
 
-Si algo se siente mal, se rompe o no cuadra con la guía, dilo en la página del Workshop o abre un
-issue aquí. Cada versión lista sus cambios en la descripción del mod (sección CHANGELOG).
+Si algo se siente mal, se rompe o no cuadra con la guía, dilo en el **Discord**
+(https://discord.gg/FSdekkxq6Y), en la página del Workshop o abre un issue aquí. Cada versión
+lista sus cambios en la descripción del mod (sección CHANGELOG).
 
 ---
 

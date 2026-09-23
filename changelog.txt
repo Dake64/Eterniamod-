@@ -1,0 +1,21 @@
+0.5 -- the Mage's tree is fixed, and the Infinity Mage is here
+
+- FIXED: the Mage's passive tree never drew for any Mage (two generated nodes shared a name;
+  the panel died and took the mouse with it -- "the mouse disappears", a player's report). A
+  page that fails to draw now says so in chat instead of hiding the cursor.
+- The GUARDIAN is finished: played and balanced live. Three subclasses are ready.
+- The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
+  Infinity and Shadow. The Infinity Mage is a subclass of its own again and the Necromancer has
+  its own route: eighteen subclasses.
+- NEW: the INFINITY MAGE, the plain Mage perfected. You can play it now, but it is still being
+  balanced -- its numbers may change. Every spell that costs mana fills the WELL, and the fuller
+  it is, the harder every spell hits; full, the skill key opens the ARCANE OVERLOAD: five
+  seconds of free casts, a quarter harder, every spell cast twice (the echo). Plantera leaves
+  half the well after it, the Moon Lord all of it. Its passive branch is written to a new
+  keystone (Perpetuum; Endless Well's points come back), three armour sets (Manaweave,
+  Everflow, Boundless), an accessory family that fuses (Starwell Charm to Boundless Covenant)
+  and eight weapons of pure mana, each with a signature. The full guide is on GitHub.
+- Saves give back the points spent on passive nodes that a rewritten branch removed.
+
+Join the Discord -- bug reports, builds, balance talk and what's coming next:
+https://discord.gg/FSdekkxq6Y

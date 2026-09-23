@@ -94,4 +94,24 @@ foreach ($pair in @(
     } finally { $img.Dispose() }
 }
 
+# The community (owner, 2026-09-23: "en la descripcion puedes agregar este link que es el del
+# grupo del discord"): both descriptions carry the invite, so a player on the Workshop page and a
+# player on the in-game mod page both find where to report and talk balance.
+$discord = "https://discord.gg/FSdekkxq6Y"
+foreach ($pair in @(
+    @{Name="description.txt"; Content=$description},
+    @{Name="description_workshop.txt"; Content=$workshop})) {
+    if ($pair.Content -notmatch [regex]::Escape($discord)) { throw "$($pair.Name) must carry the Discord invite ($discord)." }
+}
+
+# The Workshop CHANGE NOTES: tModLoader reads changelog.txt from the mod's source folder when it
+# publishes (the literal sits among its publish properties -- displayname, author, homepage,
+# description, changelog), so the notes of an upload are this file. It moves with the version,
+# like the descriptions: an upload whose notes still describe the last one lies on Steam.
+$notesPath = Join-Path $repoRoot "changelog.txt"
+if (-not (Test-Path $notesPath)) { throw "changelog.txt is missing: tModLoader uploads it as the Workshop change notes." }
+$notes = Get-Content -Raw $notesPath
+if ($notes -notmatch ("^" + $escaped + "\b")) { throw "changelog.txt must open with the current version ($version): it is this upload's change notes." }
+if ($notes -notmatch [regex]::Escape($discord)) { throw "changelog.txt should close with the Discord invite." }
+
 Write-Host "Mod metadata source smoke test passed (version $version, state and changelog in step)."

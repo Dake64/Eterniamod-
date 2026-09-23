@@ -43,6 +43,10 @@ links there ("Visit the Mod's Homepage"):
   (the Swordsman, Fighter, Guardian and Infinity Mage guides are docs/swordsman-guide.md,
   docs/fighter-guide.md, docs/guardian-guide.md and docs/infinity-mage-guide.md there).
 
+DISCORD
+Join the community -- bug reports, builds, balance talk and what's coming next:
+https://discord.gg/FSdekkxq6Y
+
 STATE OF THE MOD (0.5) -- what works, honestly
 - READY: THREE subclasses, all Warrior. The SWORDSMAN (Crimson Trail, the bleed subclass):
   playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates): thirteen
@@ -54,6 +58,9 @@ STATE OF THE MOD (0.5) -- what works, honestly
   Cursed Mage, Infinity Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner,
   Virtuoso, Beast Tamer, Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
+  The INFINITY MAGE is the furthest along: its whole pass is in (the well, the Arcane Overload
+  and its echo, the tree, three armour sets, an accessory family, eight weapons) -- you can play
+  it now, but its numbers are still being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
@@ -71,7 +78,7 @@ CHANGELOG
 - The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
   Infinity and Shadow. The INFINITY MAGE is a subclass of its own again and the Necromancer
   has a route of its own: eighteen subclasses.
-- The INFINITY MAGE, the plain Mage perfected (in progress until played): every spell that
+- The INFINITY MAGE, the plain Mage perfected -- playable now, still being balanced: every spell that
   costs mana fills the WELL, and the fuller it is the harder every spell hits; full, the skill
   key opens the ARCANE OVERLOAD -- five seconds of free casts, a quarter harder, every spell
   cast twice (the echo); Plantera leaves half the well after it, the Moon Lord all of it. The

@@ -17,6 +17,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - El Discord en las descripciones; el Mago del Infinito "jugable, aun en balance"; changelog.txt como notas de la subida
+
+- Dueño: "en la descripcion puedes agregar este link que es el del grupo del discord
+  https://discord.gg/FSdekkxq6Y y tambien para subir la 0.4 diciendo que el mago del infinito
+  todavia esta en balance pero ya pueden jugarlo, todo en ingles obvio".
+- DISCORD: una seccion propia en la pagina del Workshop (tras GUIDES), una linea en la
+  descripcion del juego, y en el README (donde se dice como reportar).
+- El MAGO DEL INFINITO sigue EN PROGRESO en ReleaseState (no esta terminado: falta jugarlo),
+  pero las dos descripciones lo dicen claro dentro de IN PROGRESS: es el mas avanzado, su pase
+  esta entero, se puede jugar ya y sus numeros todavia se estan balanceando. El bullet 0.5 dice
+  "playable now, still being balanced" (decia "in progress until played"). La regla del test de
+  ReleaseState se respeta: todo lo no terminado sigue nombrado en la linea IN PROGRESS.
+- La subida es la **0.5**, no la 0.4: la 0.4 ya esta en Steam con otro build (bb837f0), y dos
+  builds con el mismo numero no se pueden distinguir.
+- `changelog.txt` (nuevo, en la raiz): tModLoader lo lee al publicar -- el literal esta en su
+  DLL entre las propiedades de publicacion (displayname, author, homepage, description,
+  changelog) -- y lo sube como NOTAS DE CAMBIO del Workshop. Lleva la 0.5 en ingles: el arreglo
+  del arbol del Mago primero, el Guardian terminado, las rutas del Mago, el Mago del Infinito
+  "you can play it now, but it is still being balanced", el reembolso de nodos, y el Discord.
+- Test: ModMetadata exige la invitacion en las dos descripciones y que changelog.txt exista,
+  abra con la version actual y cierre con el Discord. Rotos: las notas con la version vieja y
+  la descripcion sin la invitacion: atrapados.
+
 ## 2026-09-23 - La 0.4 subida es bb837f0 (sin el arreglo del arbol del Mago): se abre la 0.5; la guia del Mago del Infinito; el pozo solo baja en silencio
 
 - VERIFICADO al preparar los textos: la copia del Workshop (D:\Steam\...\3801748753\2026.7\
