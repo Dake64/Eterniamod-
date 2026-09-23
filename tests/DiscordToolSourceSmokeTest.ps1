@@ -88,6 +88,8 @@ if ($communityBlock -notmatch 'PatronsOnly[\s\S]*?@\{ id = "\$guildId"; type = 0
 $announceBlock = Get-CommandBlock 'announce'
 if ($announceBlock -notmatch 'allowed_mentions = @\{ parse = @\(\); roles = @\(\$pingRole') { throw "An announcement may ping only the opt-in @Release Pings role (allowed_mentions: parse nothing, that one role)." }
 if ($src -match "parse = @\([^)]*'(everyone|here)'") { throw "The bot never parses @everyone or @here mentions." }
+# AutoMod only blocks the message (action 1): no rule of ours times anyone out or sends them away.
+if ($communityBlock -notmatch 'auto-moderation/rules" @\{[^}]*\}?[\s\S]{0,200}?actions = @\(@\{ type = 1; metadata = @\{ custom_message') { throw "AutoMod rules only block the message (action type 1)." }
 
 # --- 4. The invite never asks for Administrator ------------------------------------------------------------
 $table = [regex]::Match($src, '(?s)\$Permission = \[ordered\]@\{(.*?)\n\}').Groups[1].Value

@@ -44,6 +44,18 @@ Formato sugerido por entrada:
 - Test (`DiscordToolSourceSmokeTest`): `community` va detras del ensayo; la herramienta no borra
   nada (ningun `DELETE`); cada rol se crea con permisos "0"; `#patron-lounge` niega la vista a
   @everyone; un anuncio solo menciona el rol opcional; nunca se parsean everyone/here.
+- APLICADO el mismo dia. El dueño reautorizo el bot y dijo "haz todo lo necesario para que el
+  servidor este completo para mi comunidad": `community -Yes` creo los seis canales, los diez
+  roles (en orden bajo el del bot), los siete emojis, encendio Channels & Roles (2 preguntas, 11
+  canales por defecto), los mensajes de entrada, la descripcion y AutoMod ("Block suspected spam"
+  y "Block slurs and sexual content"; se quedo el "Block Mention Spam" de Community -- solo
+  bloquean el mensaje, pin nuevo), dejo `#rules` de solo lectura y fijo la bienvenida y la
+  plantilla de builds. Para "completo" tambien: las categorias en ingles con emoji como las del
+  dueño ("Canales de voz" -> 🔊 VOICE, al final; ETERNIA -> ⚔️ ETERNIA, y `setup` la busca por su
+  id guardado) y los canales de COMMUNITY en orden, `#general` arriba. Un fallo y su arreglo: la
+  pantalla de bienvenida no admite foros ("Invalid channel for welcome channel"): ahora lleva
+  `#rules`, `#general`, `#showcase`, `#multiplayer` y `#announcements`. La segunda pasada no
+  duplico nada. La invitacion publica no caduca (cae en `#mod-news`, vacio).
 
 ## 2026-09-23 - Las guias del Discord, en ingles
 

@@ -458,16 +458,34 @@ $PingOptions = @(
     @{ Role = 'playtester';   Title = 'Test builds';  Text = "When there's something new to test";  Unicode = (Get-Emoji 0x1F9EA) }
 )
 
-# The welcome screen (what a new member sees first): five channels at most.
+# The welcome screen (what a new member sees first): five channels at most, text or announcement
+# ones only -- Discord refuses a forum there ("Invalid channel for welcome channel"), so the guides,
+# the ideas and the reports are pointed at by the pinned welcome instead.
 $WelcomeScreenText = "An RPG overhaul for Terraria: bind a Soul, grow your class, earn your subclass."
 $WelcomeChannels = @(
-    @{ Name = 'guides';      Text = 'Start here: the player guides'; Emoji = (Get-Emoji 0x1F4D6) },
-    @{ Name = 'general';     Text = 'Say hi, ask anything';          Emoji = (Get-Emoji 0x1F44B) },
-    @{ Name = 'suggestions'; Text = 'Ideas for the mod';             Emoji = (Get-Emoji 0x1F4A1) },
-    @{ Name = 'bug-reports'; Text = 'Found a bug? Report it';        Emoji = (Get-Emoji 0x1F41E) },
-    @{ Name = 'showcase';    Text = 'Show off your runs';            Emoji = (Get-Emoji 0x1F4F8) }
+    @{ Name = 'rules';         Text = 'Read the rules first';     Emoji = (Get-Emoji 0x1F4DC) },
+    @{ Name = 'general';       Text = 'Say hi, ask anything';     Emoji = (Get-Emoji 0x1F44B) },
+    @{ Name = 'showcase';      Text = 'Show off your runs';       Emoji = (Get-Emoji 0x1F4F8) },
+    @{ Name = 'multiplayer';   Text = 'Find people to play with'; Emoji = (Get-Emoji 0x1F91D) },
+    @{ Name = 'announcements'; Text = 'New versions of Eternia';  Emoji = (Get-Emoji 0x1F4E3) }
 )
 $JoinMessageFlags = 4      # join messages on (with the wave reply), boosts on, Discord's setup tips off
+
+# AutoMod, Discord's own filter, from day one on a public server: it only BLOCKS the message (with
+# a word to its author) -- nobody is timed out or kicked by a rule. A kind already there is kept
+# (Community brought "Block Mention Spam"); only a missing one is added.
+$AutoModRules = @(
+    @{ Name = 'Block suspected spam'; Trigger = 3; Metadata = @{}
+       Message = 'Blocked: this looks like spam. If it is not, ask the staff.' },
+    @{ Name = 'Block mention spam'; Trigger = 5; Metadata = @{ mention_total_limit = 5; mention_raid_protection_enabled = $true }
+       Message = 'Blocked: too many mentions in one message.' },
+    @{ Name = 'Block slurs and sexual content'; Trigger = 4; Metadata = @{ presets = @(2, 3) }
+       Message = 'Blocked by the server rules: keep it friendly and safe for work.' }
+)
+
+# The categories in English with an emoji, like the owner's own (INFORMATION, COMMUNITY); voice last.
+$VoiceCategoryName = "$(Get-Emoji 0x1F50A) VOICE"
+$EterniaCategoryName = "$((Get-Emoji 0x2694) + [char]0xFE0F) ETERNIA"
 
 # The pinned post in #builds. (Single quotes: a code fence is three backticks, PowerShell's escape.)
 $BuildTemplate = @'
@@ -641,8 +659,9 @@ switch ($Command) {
         $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
         function Find-Channel([string] $name, [int] $type) { return $channels | Where-Object { $_.name -eq $name -and $_.type -eq $type } | Select-Object -First 1 }
 
-        $category = Find-Channel 'ETERNIA' $TypeCategory
-        if (-not $category) { $category = Find-Channel 'eternia' $TypeCategory }
+        # (By its saved id first: community renames it with an emoji.)
+        $category = $channels | Where-Object { $cfg.categoryId -and "$($_.id)" -eq "$($cfg.categoryId)" } | Select-Object -First 1
+        if (-not $category) { $category = $channels | Where-Object { $_.type -eq $TypeCategory -and $_.name -match 'ETERNIA' } | Select-Object -First 1 }
         $announcements = Find-Channel 'announcements' $TypeAnnouncement
         $forum = Find-Channel 'bug-reports' $TypeForum
         $guidesForum = Find-Channel 'guides' $TypeForum
@@ -1036,6 +1055,19 @@ switch ($Command) {
         $emojiList = ($missingEmojis | ForEach-Object { ":$($_.Name):" }) -join ' '
         if ($missingEmojis.Count -eq 0) { "Emojis: all there." } elseif ($canEmojis) { "Emojis from the mod's sprites: $emojiList" } else { "WAITING FOR CREATE EXPRESSIONS: the emojis $emojiList from the mod's sprites (the same invite)." }
 
+        # The polish: AutoMod, the server's description, the categories in English and in order.
+        $autoMod = @()
+        if ($canSettings) { try { $autoMod = @(Invoke-Discord GET "/guilds/$guildId/auto-moderation/rules") } catch {} }
+        $missingAutoMod = @($AutoModRules | Where-Object { $kind = $_.Trigger; -not ($autoMod | Where-Object { $_.trigger_type -eq $kind }) })
+        if ($canSettings) {
+            if ($missingAutoMod.Count -gt 0) { "AutoMod (blocks the message, nothing more): " + (($missingAutoMod | ForEach-Object { $_.Name }) -join ', ') + $(if ($autoMod.Count) { "; kept: " + ((@($autoMod) | ForEach-Object { $_.name }) -join ', ') } else { "" }) } else { "AutoMod: all there." }
+            if ($info.description -ne $WelcomeScreenText) { "Server description: `"$WelcomeScreenText`"" }
+        }
+        $voiceCategory = $channels | Where-Object { $_.type -eq $TypeCategory -and $_.name -in @('Canales de voz', 'Voice Channels') } | Select-Object -First 1
+        $eterniaCategory = $channels | Where-Object { "$($_.id)" -eq "$($cfg.categoryId)" -and $_.name -eq 'ETERNIA' } | Select-Object -First 1
+        if ($voiceCategory) { "Category `"$($voiceCategory.name)`" -> `"$VoiceCategoryName`" (English, like the others), moved to the bottom." }
+        if ($eterniaCategory) { "Category `"ETERNIA`" -> `"$EterniaCategoryName`" (an emoji, like the others)." }
+
         if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
 
         # 1. The roles first (the hidden lounge needs the Patron role), then in order under the bot's.
@@ -1085,6 +1117,12 @@ switch ($Command) {
             Set-ConfigValue $cfg $spec.Key "$($channel.id)"
         }
         Save-Config $cfg
+        # In the order of the list, #general on top (new channels do not land where they read best).
+        try {
+            $slots = @()
+            for ($k = 0; $k -lt $CommunityChannels.Count; $k++) { $slots += @{ id = "$($cfg.($CommunityChannels[$k].Key))"; position = $k } }
+            Invoke-Discord PATCH "/guilds/$guildId/channels" $slots | Out-Null
+        } catch { "The COMMUNITY channels could not be put in order: $($_.Exception.Message)" }
         $channels = @(Invoke-Discord GET "/guilds/$guildId/channels")
 
         # 3. #rules read-only (the rules themselves untouched); #bug-reports sends ideas to #suggestions.
@@ -1123,7 +1161,7 @@ switch ($Command) {
             } catch { "Join messages failed: $($_.Exception.Message)" }
             try {
                 $shown = @(foreach ($w in $WelcomeChannels) {
-                    $c = $channels | Where-Object { $_.name -eq $w.Name } | Select-Object -First 1
+                    $c = $channels | Where-Object { $_.name -eq $w.Name -and $_.type -in @($TypeText, $TypeAnnouncement) } | Select-Object -First 1
                     if ($c) { @{ channel_id = "$($c.id)"; description = $w.Text; emoji_name = $w.Emoji } }
                 })
                 Invoke-Discord PATCH "/guilds/$guildId/welcome-screen" @{ enabled = $true; description = $WelcomeScreenText; welcome_channels = $shown } | Out-Null
@@ -1142,6 +1180,33 @@ switch ($Command) {
                 $rolePicker = $true
                 "Channels & Roles is on: $($prompts.Count) questions, $($public.Count) channels shown by default."
             } catch { "Channels & Roles failed: $($_.Exception.Message)" }
+            foreach ($rule in $missingAutoMod) {
+                try {
+                    Invoke-Discord POST "/guilds/$guildId/auto-moderation/rules" @{
+                        name = $rule.Name; event_type = 1; trigger_type = $rule.Trigger; trigger_metadata = $rule.Metadata
+                        actions = @(@{ type = 1; metadata = @{ custom_message = $rule.Message } }); enabled = $true
+                    } | Out-Null
+                    "AutoMod: $($rule.Name) is on."
+                } catch { "AutoMod `"$($rule.Name)`" failed: $($_.Exception.Message)" }
+            }
+            if ($info.description -ne $WelcomeScreenText) {
+                try { Invoke-Discord PATCH "/guilds/$guildId" @{ description = $WelcomeScreenText } | Out-Null; "The server description is set." }
+                catch { "The server description failed: $($_.Exception.Message)" }
+            }
+        }
+
+        # The categories: English names with an emoji, and voice at the bottom.
+        if ($voiceCategory) { Invoke-Discord PATCH "/channels/$($voiceCategory.id)" @{ name = $VoiceCategoryName } | Out-Null; "Renamed `"$($voiceCategory.name)`" to $VoiceCategoryName." }
+        if ($eterniaCategory) { Invoke-Discord PATCH "/channels/$($eterniaCategory.id)" @{ name = $EterniaCategoryName } | Out-Null; "Renamed ETERNIA to $EterniaCategoryName." }
+        if ($voiceCategory) {
+            try {
+                $categories = @(@(Invoke-Discord GET "/guilds/$guildId/channels") | Where-Object { $_.type -eq $TypeCategory } | Sort-Object position)
+                $ordered = @($categories | Where-Object { "$($_.id)" -ne "$($voiceCategory.id)" }) + @($categories | Where-Object { "$($_.id)" -eq "$($voiceCategory.id)" })
+                $slots = @()
+                for ($k = 0; $k -lt $ordered.Count; $k++) { $slots += @{ id = "$($ordered[$k].id)"; position = $k } }
+                Invoke-Discord PATCH "/guilds/$guildId/channels" $slots | Out-Null
+                "The voice category is at the bottom."
+            } catch { "The categories could not be reordered: $($_.Exception.Message)" }
         }
 
         # 6. The pinned welcome in #general, kept in step with the text here.

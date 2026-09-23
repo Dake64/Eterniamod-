@@ -73,10 +73,18 @@ agrega roles para luego en un futuro meter patreon"*. El servidor tenía la cate
 - **Con "Manage Server"** (hay que reautorizar el bot: `invite`, abrir el enlace, Authorize):
   **Channels & Roles**, el selector de Discord que reparte los roles (dos preguntas opcionales:
   "Which class do you play?" y "What should we ping you about?"), la **pantalla de bienvenida**
-  (guías, general, ideas, reportes, showcase) y los mensajes de entrada en `#general`.
+  (`#rules`, `#general`, `#showcase`, `#multiplayer`, `#announcements`: Discord no admite foros
+  ahí -- "Invalid channel for welcome channel" --, así que las guías, ideas y reportes los señala
+  la bienvenida fijada), los mensajes de entrada en `#general`, la **descripción** del servidor y
+  **AutoMod**: además del "Block Mention Spam" que trajo Community, "Block suspected spam" y
+  "Block slurs and sexual content". Las reglas solo **bloquean el mensaje** y le dicen por qué a
+  quien lo escribió; ninguna silencia ni expulsa a nadie.
 - **Con "Create Expressions"** (el mismo enlace): los sprites del mod como **emojis**
   (`:warrior:` `:mage:` `:ranger:` `:summoner:` `:soul:` `:eternal:` `:prototype:`), ampliados
   sin suavizar a 128×128; las almas de clase marcan las respuestas del selector.
+- **Las categorías**, en inglés y con emoji como las tuyas: "Canales de voz" → **🔊 VOICE** (al
+  final) y ETERNIA → **⚔️ ETERNIA**; los canales de COMMUNITY en el orden de la lista, `#general`
+  arriba.
 
 Todo se puede volver a correr: lo que existe se deja, la bienvenida se edita en su sitio si cambió
 el texto. Para **Patreon**, cuando exista: en Patreon → Discord, conectar el servidor y dar a cada
@@ -107,8 +115,9 @@ que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Rol
   `%USERPROFILE%\.eternia\discord.json`.
 - `tests/DiscordToolSourceSmokeTest.ps1` fija las reglas: el script parsea, el token solo se lee
   (del archivo o de `ETERNIA_DISCORD_TOKEN`) y solo va a la cabecera de autorización, todo cambio
-  pasa por el seco, la invitación nunca pide Administrador, y la URL del webhook solo va al
-  portapapeles.
+  pasa por el seco, la invitación nunca pide Administrador, la URL del webhook solo va al
+  portapapeles, la herramienta nunca borra nada, ningún rol que crea da permisos, `#patron-lounge`
+  está oculto, un anuncio solo menciona @Release Pings y AutoMod solo bloquea el mensaje.
 
 ## Comandos
 
@@ -128,11 +137,19 @@ que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Rol
 
 ## Estado (23-09-2026)
 
-Montado en **Eternia Mod Discord**: bot **Eternalbot**; categoría ETERNIA con `#bug-reports`
+Montado en **Eternia Mod Discord**: bot **Eternalbot**; categoría ⚔️ ETERNIA con `#bug-reports`
 (foro, READ FIRST fijado), `#guides` (las cinco guías publicadas, en inglés desde el mismo 23-09:
 10, 19, 20, 24 y 20 mensajes) y `#dev-log` (webhook de GitHub creado; su URL se pega en el repo →
 Settings → Webhooks). El `#announcements` que ya existía se dejó donde estaba, con permiso para
 que el bot publique. Los ids viven en `%USERPROFILE%\.eternia\discord.json`.
+
+**Comunidad completa (23-09, `community -Yes`, con el bot ya reautorizado):** 💬 COMMUNITY con
+`#general` (bienvenida fijada), `#showcase`, `#builds` (plantilla fijada), `#suggestions`,
+`#multiplayer` y `#patron-lounge` oculto; los diez roles; `#rules` de solo lectura; Channels &
+Roles encendido (2 preguntas, 11 canales por defecto); pantalla de bienvenida; mensajes de entrada
+en `#general`; 7 emojis; AutoMod con 3 reglas; descripción; 🔊 VOICE al final. La invitación
+pública (discord.gg/FSdekkxq6Y) **no caduca**; cae en `#mod-news`, tu canal de noticias, todavía
+vacío.
 
 Desde este equipo, `tools/discord.ps1` necesita salir a la red: en la sesión de Claude Code se
 corre fuera del sandbox (dentro, falla con "No es posible conectar con el servidor remoto").
