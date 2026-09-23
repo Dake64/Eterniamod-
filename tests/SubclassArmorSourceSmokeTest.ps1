@@ -101,7 +101,11 @@ foreach ($ladder in @(
     @{ Sub = "Swordsman"; Sets = @("Hemocarnage", "Gorewrought", "Carnifex") },
     # The Guardian's (2026-09-18): Wardplate, Aegis Bulwark, and Rampart -- the third rung, a
     # bucket helm with a lit cross-visor (greathelm/cross), dark iron, over Steelbound's plate.
-    @{ Sub = "Guardian";  Sets = @("Steelbound", "Wardplate", "AegisBulwark", "Rampart") })) {
+    @{ Sub = "Guardian";  Sets = @("Steelbound", "Wardplate", "AegisBulwark", "Rampart") },
+    # The Infinity Mage's (2026-09-23): Manaweave -- the plain Mage's own wizard hat, purple with
+    # a gold rune, because the subclass IS the Mage perfected -- then Everflow (the teal
+    # diadem), then Boundless (the diadem under a halo, luminous blue-white over a cape).
+    @{ Sub = "Infinity Mage"; Sets = @("Manaweave", "Everflow", "Boundless") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -140,6 +144,36 @@ if ($rampart -notmatch 'guardian\.AccBastionDurationMult \*= 1\.25f;' -or $rampa
 if ($rampart -notmatch 'AddIngredient\(ItemID\.BeetleHusk, 6\)' -or $rampart -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Rampart is forged after Golem, from Beetle Husks and Nullsteel, like Titanfist and Carnifex." }
 if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { throw "Rampart wears the bucket helm (greathelm/cross) in the generator's table." }
 if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
+
+# The Mage's wardrobe, like the Warrior's: no two sets share a helm (family + option).
+$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless")
+$mageHelms = @{}
+foreach ($name in $mageSets) {
+    $row = SetRow $name
+    if ($mageHelms.ContainsKey($row.Helm)) { throw "Mage sets $($mageHelms[$row.Helm]) and $name share the helm '$($row.Helm)'; every Mage set gets its own head." }
+    $mageHelms[$row.Helm] = $name
+}
+
+# The Infinity Mage's ladder (2026-09-23): each rung reaches a DIFFERENT half of the loop through
+# the mechanic's own hooks, gated on being the subclass. Manaweave feeds the WELL (it fills
+# faster and holds longer), Everflow pays off the BRIM, Boundless is the OVERLOAD (longer,
+# harder, and a quarter more of the well survives it).
+$manaweave = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\ManaweaveSet.cs")
+$boundless = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\BoundlessSet.cs")
+foreach ($piece in @(@{ Src = $manaweave; Name = "ManaweaveHat" }, @{ Src = $manaweave; Name = "ManaweaveRobe" }, @{ Src = $manaweave; Name = "ManaweaveLeggings" },
+                     @{ Src = $boundless; Name = "BoundlessCrown" }, @{ Src = $boundless; Name = "BoundlessRobe" }, @{ Src = $boundless; Name = "BoundlessLeggings" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Infinity Mage's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Manaweave"; Src = $manaweave }, @{ Name = "Boundless"; Src = $boundless })) {
+    if ($set.Src -notmatch 'if \(!mage\.IsActiveInfinityMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Infinity Mage before it touches the loop." }
+}
+if ($manaweave -notmatch 'mage\.AccOverflowGainMult \*= 1\.20f;' -or $manaweave -notmatch 'mage\.AccOverflowDecayMult \*= 0\.80f;') { throw "Manaweave feeds the well: Overflow builds 20% faster and settles 20% slower." }
+if ($boundless -notmatch 'mage\.AccOverloadDurationMult \*= 1\.25f;' -or $boundless -notmatch 'mage\.AccOverloadPower \+= 0\.10f;' -or $boundless -notmatch 'mage\.AccOverloadKeep \+= 0\.25f;') { throw "Boundless is the Overload: 25% longer, 10% harder, a quarter more of the well kept." }
+if ($manaweave -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Manaweave's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }
+if ($boundless -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $boundless -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Boundless is forged after Golem, from Spectre and Nullsteel, the rung of Rampart and Carnifex." }
+if ($gen -notmatch "@\{n='Manaweave';[^\n]*helm='wizardhat';" -or $gen -notmatch "    'wizardhat' \{") { throw "Manaweave wears the wizard hat (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Boundless';[^\n]*helm='diadem';\s*hopt='halo';" -or $gen -notmatch 'if \(\$opt -eq ''halo''\)') { throw "Boundless wears the diadem under a halo (diadem/halo in the generator)." }
 
 Write-Host "Subclass armor source smoke test passed."
 

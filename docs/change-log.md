@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - La escalera de armaduras del Mago del Infinito: Manaweave, Everflow, Boundless
+
+- El Mago del Infinito tenia un solo set (Everflow, Hallowed). Ahora es una escalera de tres,
+  como la del Escudero, y cada peldaño toca una MITAD DISTINTA del bucle por los ganchos de la
+  mecanica, siempre detras de `IsActiveInfinityMage()` (las piezas dan poder de Mago normal a
+  cualquiera; solo el bonus de set es de la subclase):
+    1. MANAWEAVE (Adamantita/Titanio + Almas de Noche; rosa; desde que entras a Hardmode) --
+       EL POZO: Overflow sube 20% mas rapido y baja 20% mas lento. No toca la Sobrecarga: un
+       Mago del Infinito recien promovido vive en el pozo (la Sobrecarga quema todo y bloquea
+       10 s). Piezas: +6% magia +40 mana / +9% magia +regen / +20 mana +6% velocidad.
+    2. EVERFLOW (sin cambios, Hallowed) -- EL BORDE: con el pozo rebosando, -20% coste y +12%
+       daño. Ahora lee `mage.Brimming` (la definicion unica del 90%).
+    3. BOUNDLESS (Spectre + Nullsteel + Almas de Poder; cian; desde Golem, el peldaño de
+       Rampart y Carnifex) -- LA SOBRECARGA: dura 25% mas, pega 10% mas y conserva un cuarto
+       mas del pozo (a nivel Plantera: sales de una Sobrecarga con tres cuartos de pozo).
+       Piezas: +12% magia +60 mana / +16% magia +regen alta / +8% crit +10% velocidad.
+- El aspecto (la regla del Peleador "una escalera se ve como escalera"): MANAWEAVE lleva el
+  SOMBRERO DE MAGO -- la silueta del Wizard Hat vanilla, porque esta subclase ES el Mago de
+  siempre, mejorado -- morado con una runa dorada en la cinta (familia nueva `wizardhat` en
+  gen_armor; el objeto es ManaweaveHat con DrawHatHair, como dibuja vanilla sus sombreros).
+  EVERFLOW la diadema teal. BOUNDLESS la diadema bajo un HALO (opcion nueva `halo`: el pozo
+  llevado como aureola), azul-blanco luminoso, con capa. De oscuro a luminoso.
+- Tests: SubclassArmor mete la escalera del Mago del Infinito en la regla de escaleras (dos de
+  tres familias distintas y pintadas aparte, par a par), "ningun set de Mago comparte casco",
+  y los bonus de set con su puerta; ArmorSpriteQuality pasa a 93 iconos / 31 sets. Rotos:
+  Boundless sin la puerta, Manaweave pintado como Everflow, Boundless con la diadema y el manto
+  de Everflow, el sombrero dibujado como diadema: los cuatro atrapados. (Un primer intento con
+  acento blanco puro dejo la corona en 3 tonos -- la rampa A0/A/A1 colapsa en blanco -- y el
+  test de calidad lo cazo.)
+
 ## 2026-09-23 - La rama Infinity llega hasta la keystone, y PERPETUUM sustituye a Endless Well
 
 - La rama Infinity eran 8 nodos escritos y 11 nodos de camino generados: NADA de la mitad de

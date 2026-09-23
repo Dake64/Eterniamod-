@@ -2298,6 +2298,36 @@ Mods: {
 				DisplayName: Everflow Leggings
 			}
 
+			ManaweaveHat: {
+				DisplayName: Manaweave Hat
+				Tooltip: +6% magic damage and +40 maximum mana
+			}
+
+			ManaweaveRobe: {
+				DisplayName: Manaweave Robe
+				Tooltip: +9% magic damage and faster mana regeneration
+			}
+
+			ManaweaveLeggings: {
+				DisplayName: Manaweave Leggings
+				Tooltip: +20 maximum mana and +6% movement speed
+			}
+
+			BoundlessCrown: {
+				DisplayName: Boundless Crown
+				Tooltip: +12% magic damage and +60 maximum mana
+			}
+
+			BoundlessRobe: {
+				DisplayName: Boundless Robe
+				Tooltip: +16% magic damage and much faster mana regeneration
+			}
+
+			BoundlessLeggings: {
+				DisplayName: Boundless Leggings
+				Tooltip: +8% magic critical chance and +10% movement speed
+			}
+
 			EverflowCrown: {
 				Tooltip: ""
 				DisplayName: Everflow Crown

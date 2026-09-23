@@ -29,8 +29,8 @@ Initialize-VanillaMasks $repoRoot
 
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
-# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band) flamecrest optic brimhat
-#                beastskull ritualmask
+# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band, halo) flamecrest optic brimhat
+#                beastskull ritualmask wizardhat
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -54,7 +54,9 @@ $sets = @(
  @{n='Rampart';      hc='RampartHelm';      cc='RampartChest';      lc='RampartGreaves';      helm='greathelm';  hopt='cross';   chest='pauldronplate'; legs='spurred';     m='3A3F4A';k='22262E';b='8A9AB0';s='101216';h='6C7484';a='96C8FF';o='08090C'},
 
  @{n='Emberweave';   hc='EmberweaveHood';   cc='EmberweaveRobe';    lc='EmberweaveLeggings';  helm='deephood';   hopt='peak';        chest='robeflow';      legs='robehem';     m='A03412';k='6A1E08';b='3A3038';s='280A04';h='E87A20';a='FFD060';o='180602'},
+ @{n='Manaweave';    hc='ManaweaveHat';     cc='ManaweaveRobe';     lc='ManaweaveLeggings';   helm='wizardhat';  hopt='';        chest='robeflow';      legs='robehem';     m='4A3A8A';k='2E2260';b='C8C0E0';s='140E30';h='7A68C0';a='FFD070';o='0A0818'},
  @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
+ @{n='Boundless';    hc='BoundlessCrown';   cc='BoundlessRobe';     lc='BoundlessLeggings';   helm='diadem';     hopt='halo';    chest='cape';   ctorso='robe';   legs='robehem';     m='6A80E0';k='3E50B0';b='F0ECFF';s='1A2258';h='A8B8FF';a='C8D4FF';o='0A0E22'},
  @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
  @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
  @{n='LichRegalia';  hc='LichRegaliaHood';  cc='LichRegaliaRobe';   lc='LichRegaliaLeggings'; helm='deephood';   hopt='crownpeak';        chest='cape';   ctorso='robe';   legs='robehem';     m='2A2440';k='181428';b='BCB49C';s='0A0814';h='5A5080';a='60E8D0';o='060410'},
@@ -170,7 +172,24 @@ function DrawHelm($g,$fam,$opt,$dy){
       } else {
         Line $g @(@(8,5),@(10,5),@(10,4),@(12,5)) 'A' $dy; Put $g 10 (3+$dy) 'A1'; Put $g 8 (4+$dy) 'A0'; Put $g 12 (4+$dy) 'A0'
       }
+      if ($opt -eq 'halo') {
+        # the well worn as a halo (Boundless, the Infinity Mage's last rung): a flat ring of light
+        # floating over the peak, seen edge-on -- lit on top, its ends a shade down
+        Fill $g 8 (1+$dy) 12 (1+$dy) 'A'; Put $g 10 (1+$dy) 'A1'; Put $g 7 (2+$dy) 'A0'; Put $g 13 (2+$dy) 'A0'; Put $g 9 (1+$dy) 'W'
+      }
       Put $g 13 (6+$dy) 'W'
+    }
+    'wizardhat' {
+      # THE MAGE'S OWN HAT (Manaweave, the Infinity Mage's first rung): the plain Mage's
+      # silhouette -- vanilla's Wizard Hat -- because the Infinity Mage IS the plain Mage,
+      # perfected. A tall cone leaning back to a drooping tip, a wide brim, a band with a rune.
+      $m=NewMask; Rows $m @(@(1,4,7),@(2,6,10),@(3,7,11),@(4,7,12),@(5,7,13),@(6,6,14)) $dy
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Put $g 3 (2+$dy) 'K'; Put $g 3 (3+$dy) 'O'                                              # the tip droops behind
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 7 (6+$dy) 'B0'; Put $g 13 (6+$dy) 'B1'          # the band
+      Put $g 11 (6+$dy) 'A'; Put $g 11 (5+$dy) 'A1'; Put $g 12 (6+$dy) 'A0'                    # the rune on it
+      Fill $g 3 (7+$dy) 16 (7+$dy) 'K'; Fill $g 4 (7+$dy) 15 (7+$dy) 'M'; Put $g 3 (7+$dy) 'O'; Put $g 16 (7+$dy) 'O'   # the brim
+      Fill $g 6 (8+$dy) 14 (8+$dy) 'S'                                                        # its shadow on the brow
     }
     'flamecrest' {
       # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over
