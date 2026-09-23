@@ -548,6 +548,8 @@ namespace Eternia.Content.UI
                 var fighter = player.GetModPlayer<FighterPlayer>();
                 var gates = player.GetModPlayer<FighterSkillPlayer>();
                 bool isFighter = Subclass == "Fighter";
+                var infinity = player.GetModPlayer<InfinityMagePlayer>();
+                bool isInfinity = Subclass == "Infinity Mage";
 
                 // --- OFFENSE -------------------------------------------------------------------
                 var offense = new List<SheetRow>();
@@ -569,6 +571,13 @@ namespace Eternia.Content.UI
                     if (isFighter)
                     {
                         parts.Add("Gates (open)", gates.GateDamageBonus * 100f);
+                    }
+
+                    // The Infinity Mage: the well's weight and the Overload (InfinityMagePlayer.PostUpdateEquips).
+                    if (isInfinity)
+                    {
+                        parts.Add("Overflow (the well)", InfinityOverflow.WeightBonus(infinity.Overflow, InfinityOverflow.BrimDamage + infinity.AccBrimDamage) * 100f);
+                        parts.Add("Overload (open)", infinity.OverloadDamageBonus() * 100f);
                     }
 
                     offense.Add(new SheetRow($"{dcName} damage", $"+{total:0}%", Color.OrangeRed, total / 100f, parts.Lines("gear, buffs & other passives")));
@@ -629,7 +638,17 @@ namespace Eternia.Content.UI
                 if (soul == SoulId.Mage)
                 {
                     float cost = (player.manaCost - 1f) * 100f;
-                    offense.Add(new SheetRow("Mana cost", $"{(cost >= 0 ? "+" : "")}{cost:0}%", Color.Cyan, -1f, new[] { $"Total: {(cost >= 0 ? "+" : "")}{cost:0}%", "Subclass, milestones, gear & buffs" }));
+                    var parts = new Parts(cost, "%");
+                    parts.Add("Subclass", SubclassManaCost(Subclass) * 100f);
+                    parts.Add("Milestones", MilestoneManaCost(Subclass, m) * 100f);
+
+                    // Overloaded, every spell is free: the whole cost, whatever it was, is the Overload's.
+                    if (isInfinity && infinity.Overloaded)
+                    {
+                        parts.Add("Overload (open)", -100f);
+                    }
+
+                    offense.Add(new SheetRow("Mana cost", $"{(cost >= 0 ? "+" : "")}{cost:0}%", Color.Cyan, -1f, parts.Lines("gear, buffs & passives")));
                 }
 
                 Groups.Add(new SheetGroup("OFFENSE", offense));
@@ -680,6 +699,8 @@ namespace Eternia.Content.UI
                     parts.Add("Base & mana crystals", player.statManaMax);
                     parts.Add("Focus stat", stats.Focus * StatCatalog.FocusManaPerPoint);
                     parts.Add("Affinity mastery", AffinityMana(soul, stats));
+                    parts.Add("Subclass", SubclassMana(Subclass));
+                    parts.Add("Milestones", MilestoneMana(Subclass, m));
                     defense.Add(new SheetRow("Mana", $"{mana}", Color.Cyan, -1f, parts.Lines("gear, buffs & passives")));
                     defense.Add(new SheetRow("Mana regen", $"{player.manaRegen}", Color.Cyan, -1f, new[] { $"Total: {player.manaRegen}", $"Focus stat: +{stats.Focus / StatCatalog.FocusPointsPerManaRegen}", "The rest: regeneration, gear & buffs" }));
                 }
@@ -827,6 +848,11 @@ namespace Eternia.Content.UI
 
             private static float SubclassArmorPen(string sub) => sub == "Swordsman" ? 5f : 0f;
 
+            // The Mage's mana (SubclassEffectsPlayer): the Infinity Mage's flat well and discount.
+            private static int SubclassMana(string sub) => sub switch { "Infinity Mage" => 40, "Necromancer" => 20, _ => 0 };
+
+            private static float SubclassManaCost(string sub) => sub == "Infinity Mage" ? -0.15f : 0f;
+
             private static int SubclassDefense(string sub) => sub switch { "Guardian" => 8, "Tech Summoner" => 5, _ => 0 };
 
             private static float SubclassReduction(string sub) => sub == "Guardian" ? 0.08f : 0f;
@@ -864,6 +890,10 @@ namespace Eternia.Content.UI
             });
 
             private static int MilestoneDefense(string sub, int m) => sub == "Guardian" ? m * 3 : 0;
+
+            private static int MilestoneMana(string sub, int m) => sub == "Infinity Mage" ? m * 15 : 0;
+
+            private static float MilestoneManaCost(string sub, int m) => sub == "Infinity Mage" ? m * -0.02f : 0f;
 
             private static float MilestoneReduction(string sub, int m) => sub == "Guardian" ? m * 0.02f : 0f;
 
@@ -927,6 +957,17 @@ namespace Eternia.Content.UI
                             : $"Reach max Combo ({fighter.EffectiveMaxCombo}) to open a gate";
                     case "Swordsman":
                         return "Crimson Execution: executes everything bleeding nearby";
+                    case "Infinity Mage":
+                        var infinityMage = player.GetModPlayer<InfinityMagePlayer>();
+
+                        if (infinityMage.Overloaded)
+                        {
+                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- free casts, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, every spell echoed";
+                        }
+
+                        return infinityMage.OverflowFull
+                            ? "The well is full: open the Arcane Overload"
+                            : $"Fill the well to {(int)InfinityOverflow.Max} by casting (more per cast the more it costs)";
                     case "Guardian":
                         var guardian = player.GetModPlayer<GuardianPlayer>();
                         var bastion = player.GetModPlayer<GuardianSkillPlayer>();
@@ -969,7 +1010,7 @@ namespace Eternia.Content.UI
                 "Virtuoso" => "Play note melodies for buffs",
                 "Elementalist" => "Swap 5 elemental affinities that reshape all magic",
                 "Cursed Mage" => "Cursed energy + risky corruption",
-                "Infinity Mage" => "Overflow into free-cast Overload",
+                "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",
                 "Beast Tamer" => "Ferocity into a Primal Roar frenzy",
@@ -1009,7 +1050,10 @@ namespace Eternia.Content.UI
                     case "Cursed Mage":
                         return player.GetModPlayer<CursedMagePlayer>().CursedEnergy / 100f;
                     case "Infinity Mage":
-                        return player.GetModPlayer<InfinityMagePlayer>().Overflow / 100f;
+                        var infinityGauge = player.GetModPlayer<InfinityMagePlayer>();
+                        return infinityGauge.Overloaded
+                            ? (infinityGauge.OverloadDuration <= 0 ? 0f : infinityGauge.OverloadTicksLeft / (float)infinityGauge.OverloadDuration)
+                            : infinityGauge.Overflow / InfinityOverflow.Max;
                     case "Arcane Bard":
                         return player.GetModPlayer<ArcaneBardPlayer>().Crescendo / 100f;
                     case "Necromancer":
@@ -1083,7 +1127,10 @@ namespace Eternia.Content.UI
                     case "Cursed Mage":
                         return $"Cursed Energy {player.GetModPlayer<CursedMagePlayer>().CursedEnergy}/100";
                     case "Infinity Mage":
-                        return $"Overflow {(int)player.GetModPlayer<InfinityMagePlayer>().Overflow}/100";
+                        var infinityWell = player.GetModPlayer<InfinityMagePlayer>();
+                        return infinityWell.Overloaded
+                            ? $"Overload {infinityWell.OverloadTicksLeft / 60f:0.0} s"
+                            : $"Overflow {(int)infinityWell.Overflow}/{(int)InfinityOverflow.Max}" + (infinityWell.Brimming ? " (brimming)" : "");
                     case "Arcane Bard":
                         return $"Crescendo {(int)player.GetModPlayer<ArcaneBardPlayer>().Crescendo}/100";
 

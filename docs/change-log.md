@@ -17,6 +17,59 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - El Mago del Infinito: el pozo, la Sobrecarga y el eco
+
+- Dueno: "empecemos con el mago del infinito" y, sobre el pase, "lo que quiero dar a entender
+  es que esta subclase sea una version mejorada del mago que ya existe". Asi que NO es un mago
+  con truco: es el Mago perfeccionado. Cualquier arma magica -- vanilla o del mod, sin elemento,
+  sin maldicion, sin no muertos -- en manos que nunca se quedan secas.
+- OVERFLOW (InfinityOverflow.cs, fuente unica de numeros): cada hechizo que cuesta mana llena
+  el pozo por ritmo y por peso (4 + 0,15 por punto de mana: 4,6 una varita de 4, 7 un tomo de
+  20, 10 un baculo de 40 -- todas llegan al borde). En silencio baja 0,12/tick (lleno a vacio
+  en 14 s). Cuanto mas lleno, mas pega TODO hechizo (hasta +15% al borde). El pozo se llena en
+  **OnConsumeMana** (cuando el mana se paga de verdad), no en CanUseItem: un lanzamiento
+  rechazado por falta de mana ya no alimentaba nada.
+- ARCANE OVERLOAD (Q con el pozo lleno): 5 s en los que cada hechizo es GRATIS, pega un cuarto
+  mas y se lanza DOS VECES -- el eco, una copia del mismo proyectil al 35%, con el ai del
+  original (un rayo de fuego eco-a como fuego), uno por hechizo (no uno por proyectil de un
+  abanico), nunca eco de un eco, nunca un rayo sostenido (aiStyle 75). Mientras corre, el pozo
+  esta sellado. Niveles: Despertado quema el pozo entero y bloquea 10 s; Plantera conserva la
+  mitad y bloquea 5; Moon Lord lo conserva entero y dura 7,5 s.
+- La regla del Peleador ("un estado de poder debe verse en numeros, en el cuerpo Y en el
+  ataque"): numeros en el pozo dibujado sobre el jugador (un orbe que se llena, como el escudo
+  del Escudero: +X% MAGIC DMG debajo, chapa BRIMMING al 90%, OVERLOAD READY al 100%, y durante
+  la Sobrecarga los segundos, FREE CASTS, el daño y el eco); cuerpo: sombra tenue al borde,
+  estelas y contorno en Sobrecarga, fantasmas de dash al nivel final; ataque: el eco.
+  InfinityOverflowUI tambien hace la ceremonia de apertura (lavado azul-blanco, golpe de camara
+  que crece con el nivel, la palabra y lo que cuesta el pozo a este nivel).
+- Ganchos Acc* (el patron del Escudero, reseteados cada frame y leidos por la mecanica), para
+  que el arbol, los sets y los accesorios alcancen el bucle: AccOverflowGainMult,
+  AccOverflowDecayMult, AccBrimDamage, AccOverloadDurationMult, AccOverloadPower,
+  AccOverloadKeep, AccEchoDamage. Los stats se escriben en PostUpdateEquips, nunca en
+  PostUpdate. La muerte vacia el pozo y cierra la Sobrecarga.
+- Multijugador: paquete Overload (cliente -> servidor -> los demas) con la duracion; el servidor
+  no se fia del indice que dice el cliente (who = whoAmI) y reenvia a todos menos al emisor;
+  una copia remota nunca decide -- corre el reloj para el look, aguanta 2 s de gracia al final y
+  no lanza ecos (los proyectiles que ve son del dueño, ya sincronizados). El eco lleva su marca
+  en SendExtraAI/ReceiveExtraAI para que todas las pantallas lo tinten.
+- La keystone de Infinity era "Endless Well: -30% coste de mana, pero -14% de daño magico": una
+  keystone que QUITA daño a una subclase cuyo bucle entero es "gasta el pozo y pega mas" peleaba
+  con su propia mecanica. Ahora es PERPETUUM y la lleva la mecanica: cada hechizo lanzado
+  durante la Sobrecarga la alarga 9 ticks (tope 3 s) y al cerrarse el pozo vuelve a la mitad.
+- Mas: SubclassResourceUI deja de dibujar al Mago del Infinito (dos lecturas del mismo recurso
+  encimadas); el set Everflow lee `mage.Brimming` en vez de repetir el 0,9; la hoja del Alma
+  muestra el peso del pozo y la Sobrecarga en la fila de daño, el -100% de coste mientras corre,
+  y el mana/coste de la subclase y los hitos; la ceremonia de promocion y las dos de
+  profundizacion, y la lectura del Eterno, cuentan el pozo; KeystonePlayer aplica Shadow al
+  MAGO (la ruta del Nigromante desde el 19-09) y ya no al Invocador.
+- Test nuevo: InfinityOverflowSourceSmokeTest (numeros en un solo sitio, el pozo se llena al
+  pagar mana y sellado bajo la Sobrecarga, los siete ganchos reseteados Y leidos, stats fuera de
+  PostUpdate, el porque de cada pulsacion fallida, la muerte, el eco uno-por-hechizo, el
+  paquete y la copia remota, el orbe y la chapa, los espejos de la hoja y la keystone).
+  Rotos a proposito: la copia remota gastando el pozo, un stat en PostUpdate, el eco sin su
+  tick, la mecanica escribiendo el 0,12 y el pozo llenandose otra vez en CanUseItem: los cinco
+  atrapados. Suite completa 163/163.
+
 ## 2026-09-19 - El Mago del Infinito vuelve (Overflow) y el Nigromante tiene su propia ruta: Sombra
 
 - Dueno: "hagamos que el mago del infinito de mana sea el de overflow y el nigromante aparte".

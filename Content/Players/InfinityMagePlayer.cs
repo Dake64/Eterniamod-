@@ -1,32 +1,141 @@
 using Microsoft.Xna.Framework;
 
+using ETERNIA;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
+using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
 {
-    // Infinity Mage signature: OVERFLOW. Every spell overfills a bottomless mana
-    // well; while the well is topped off it passively empowers your magic. At a
-    // full Overflow the class Skill key triggers ARCANE OVERLOAD - a short window
-    // of FREE casting and a real damage spike. This is the "you never run dry"
-    // fantasy turned into an active resource instead of a flat stat block.
+    // THE INFINITY MAGE: the Mage, perfected (owner, 2026-09-19: "una version mejorada del mago
+    // que ya existe"). Any magic weapon in hands that never run dry.
+    //
+    //   * OVERFLOW builds with every spell that costs mana (by rhythm and by weight) and settles
+    //     in silence; the fuller the well, the harder every spell hits.
+    //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: free casting, a quarter more
+    //     damage, and every spell cast twice (ArcaneEchoGlobalProjectile) while the mana pours
+    //     back. Plantera teaches the well to survive it in half, the Moon Lord in whole.
+    //
+    // Numbers and words live in InfinityOverflow. The hooks below are how the tree, the sets and
+    // the accessories reach the loop (the Guardian's Acc* pattern): reset every frame, re-applied
+    // by whatever is worn or unlocked, read by the mechanic.
+    //
+    // A failed press SAYS why (a silent key reads as "the key is broken"): on cooldown, the
+    // well not full.
     public class InfinityMagePlayer : ModPlayer
     {
+        // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
+        //   * AccOverflowGainMult     -- the well fills faster;
+        //   * AccOverflowDecayMult    -- silence settles it slower (<1);
+        //   * AccBrimDamage           -- the well's weight on every spell, over the base sixth;
+        //   * AccOverloadDurationMult -- the Overload runs longer;
+        //   * AccOverloadPower        -- the Overload's damage, over the base quarter;
+        //   * AccOverloadKeep         -- what the well keeps when the Overload opens, over the tier's share;
+        //   * AccEchoDamage           -- the echo's share, over the base third.
+        public float AccOverflowGainMult = 1f;
+        public float AccOverflowDecayMult = 1f;
+        public float AccBrimDamage;
+        public float AccOverloadDurationMult = 1f;
+        public float AccOverloadPower;
+        public float AccOverloadKeep;
+        public float AccEchoDamage;
+
+        // --- Overflow: the resource -------------------------------------------------------
         public float Overflow;
 
-        public const float MaxOverflow = 100f;
+        public bool OverflowFull => Overflow >= InfinityOverflow.Max;
 
-        public int OverloadTimer;
+        public bool Brimming => Overflow >= InfinityOverflow.Max * InfinityOverflow.BrimFraction;
 
-        private const int OverloadDuration = 300; // ~5s
+        // --- The Overload ---------------------------------------------------------------
+        //   OverloadTicksLeft  how long it still runs; OverloadDuration what it was set to;
+        //   OverloadExtended   what Perpetuum has added to it so far (capped).
+        public int OverloadTicksLeft;
+        public int OverloadDuration;
+        public int OverloadExtended;
 
-        private const int OverloadCooldown = 600; // ~10s shared skill cooldown
+        public bool Overloaded => OverloadTicksLeft > 0;
+
+        // The echo spawns one copy per spell, not one per bolt of a spread: the tick of the last
+        // echo, read by ArcaneEchoGlobalProjectile.
+        public uint LastEchoTick;
+
+        public override void ResetEffects()
+        {
+            AccOverflowGainMult = 1f;
+            AccOverflowDecayMult = 1f;
+            AccBrimDamage = 0f;
+            AccOverloadDurationMult = 1f;
+            AccOverloadPower = 0f;
+            AccOverloadKeep = 0f;
+            AccEchoDamage = 0f;
+        }
+
+        // =================================================
+        // OVERFLOW
+        // =================================================
+
+        // Every spell that costs mana overfills the well: by rhythm (the base) and by weight
+        // (its cost). Read here, when the mana is actually paid, not when the key is pressed --
+        // a cast refused for want of mana feeds nothing. Sealed while the Overload runs (the
+        // mana loops through the Overload itself); Perpetuum prolongs the Overload instead.
+        public override void OnConsumeMana(Item item, int manaConsumed)
+        {
+            if (!IsActiveInfinityMage() || item == null || item.mana <= 0
+                || !item.DamageType.CountsAsClass(DamageClass.Magic))
+            {
+                return;
+            }
+
+            if (Overloaded)
+            {
+                // PERPETUUM (the Infinity keystone): every spell prolongs the Overload nine
+                // ticks, three seconds at most.
+                if (HasInfinityPassive(PassiveRegistry.KeystoneName("Infinity"))
+                    && OverloadExtended < InfinityOverflow.KeystoneExtendCap)
+                {
+                    OverloadTicksLeft += InfinityOverflow.KeystoneExtendTicks;
+                    OverloadExtended += InfinityOverflow.KeystoneExtendTicks;
+                }
+
+                return;
+            }
+
+            AddOverflow(InfinityOverflow.GainForCast(item.mana));
+        }
+
+        private void AddOverflow(float amount)
+        {
+            if (amount <= 0f || OverflowFull)
+            {
+                return;
+            }
+
+            // Spellweaver and Wellspring (deep Infinity nodes): the well fills faster, on top
+            // of whatever the equipment adds through the hook.
+            float gain = AccOverflowGainMult;
+
+            if (HasInfinityPassive("Spellweaver")) gain *= 1.15f;
+            if (HasInfinityPassive("Wellspring")) gain *= 1.15f;
+
+            bool wasFull = OverflowFull;
+
+            Overflow = System.Math.Min(InfinityOverflow.Max, Overflow + amount * gain);
+
+            // Full: a chime once, so the well filling is heard as well as seen.
+            if (!wasFull && OverflowFull && Player.whoAmI == Main.myPlayer)
+            {
+                SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f, Pitch = 0.4f }, Player.position);
+            }
+        }
 
         public override void PostUpdate()
         {
@@ -34,54 +143,66 @@ namespace Eternia.Content.Players
             if (!IsActiveInfinityMage())
             {
                 Overflow = 0f;
-                OverloadTimer = 0;
+                OverloadTicksLeft = 0;
+                OverloadExtended = 0;
                 return;
             }
 
-            // The well slowly settles once you stop casting.
-            if (Overflow > 0f)
+            if (Overloaded)
             {
-                Overflow -= 0.12f;
-
-                if (Overflow < 0f)
+                // Someone else's Infinity Mage: the owner decides when the Overload ends.
+                if (Player.whoAmI != Main.myPlayer)
                 {
-                    Overflow = 0f;
+                    RemoteTick();
+                    return;
                 }
-            }
 
-            if (OverloadTimer > 0)
-            {
-                OverloadTimer--;
+                OverloadTicksLeft--;
+
+                Lighting.AddLight(Player.Center, InfinityOverflow.OverloadColor.ToVector3() * 0.6f);
 
                 if (Main.rand.NextBool(2))
                 {
-                    Dust.NewDust(
-                        Player.position,
-                        Player.width,
-                        Player.height,
-                        DustID.BlueTorch);
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.BlueTorch);
+                    d.noGravity = true;
+                    d.velocity = new Vector2(Main.rand.NextFloat(-0.6f, 0.6f), Main.rand.NextFloat(-2.5f, -0.8f));
+                    d.scale = 1.2f;
                 }
-            }
-        }
 
-        // Casting overfills the well.
-        public override bool CanUseItem(Item item)
-        {
-            if (IsActiveInfinityMage()
-                && item.DamageType.CountsAsClass(DamageClass.Magic)
-                && item.mana > 0)
-            {
-                Overflow += 7f;
-
-                if (Overflow > MaxOverflow)
+                if (OverloadTicksLeft == 0)
                 {
-                    Overflow = MaxOverflow;
+                    EndOverload();
                 }
+
+                return;
             }
 
-            return true;
+            // Silence settles the well. Deep Reservoir (deep Infinity node): a fifth slower, on
+            // top of the equipment's hook.
+            if (Overflow > 0f)
+            {
+                float decay = InfinityOverflow.DecayPerTick * AccOverflowDecayMult;
+
+                if (HasInfinityPassive("Deep Reservoir"))
+                {
+                    decay *= 0.8f;
+                }
+
+                Overflow = System.Math.Max(0f, Overflow - decay);
+            }
+
+            if (Brimming)
+            {
+                Lighting.AddLight(Player.Center, InfinityOverflow.OverflowColor.ToVector3() * 0.25f);
+            }
         }
 
+        // =================================================
+        // THE WELL'S WEIGHT, THE OVERLOAD'S BODY
+        // =================================================
+
+        // Set here, before the frame's movement and item use, like every stat (never in
+        // PostUpdate: a stat written there lands a frame late and only reaches the tooltip).
         public override void PostUpdateEquips()
         {
             if (!IsActiveInfinityMage())
@@ -89,21 +210,72 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            float percent = Overflow / MaxOverflow;
+            // The fuller the well, the harder every spell hits: a sixth at the brim, plus the hook.
+            Player.GetDamage(DamageClass.Magic) +=
+                InfinityOverflow.WeightBonus(Overflow, InfinityOverflow.BrimDamage + AccBrimDamage);
 
-            // A full well steadily empowers every spell.
-            Player.GetDamage(DamageClass.Magic) += percent * 0.15f;
-
-            // ARCANE OVERLOAD: free casting + a damage spike.
-            if (OverloadTimer > 0)
+            // Arcane Momentum and Surging Well (deep Infinity nodes): the well at the brim
+            // regenerates you; the well half full and up hits a tenth harder.
+            if (Brimming && HasInfinityPassive("Arcane Momentum"))
             {
-                Player.manaCost = 0f;
+                Player.manaRegenBonus += 5;
+            }
 
-                Player.GetDamage(DamageClass.Magic) += 0.25f;
+            if (Overflow >= InfinityOverflow.Max * 0.5f && HasInfinityPassive("Surging Well"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.10f;
+            }
 
-                Player.manaRegenBonus += 20;
+            // The body shows the brim: a faint shadow.
+            if (Brimming)
+            {
+                Player.armorEffectDrawShadowSubtle = true;
+            }
+
+            if (!Overloaded)
+            {
+                return;
+            }
+
+            // ARCANE OVERLOAD: free casting, a quarter harder (plus the hook and Overcharge, a
+            // deep Infinity node), the mana pouring back.
+            Player.manaCost = 0f;
+            Player.GetDamage(DamageClass.Magic) +=
+                InfinityOverflow.OverloadDamage + AccOverloadPower + (HasInfinityPassive("Overcharge") ? 0.10f : 0f);
+            Player.manaRegenBonus += InfinityOverflow.OverloadManaRegen;
+
+            // THE TRANSFORMATION: the body shows the Overload -- afterimages when you move and the
+            // pulsing outline; Perfected, the dash ghosts on top. All reset each frame like the stats.
+            Player.armorEffectDrawShadow = true;
+            Player.armorEffectDrawOutlines = true;
+
+            if (MechanicTier.Current() >= MechanicTier.Perfected)
+            {
+                Player.armorEffectDrawShadowEOCShield = true;
             }
         }
+
+        // The Overload's damage share as the stats see it, for the sheet and the readout.
+        public float OverloadDamageBonus()
+        {
+            if (!Overloaded)
+            {
+                return 0f;
+            }
+
+            return InfinityOverflow.OverloadDamage + AccOverloadPower + (HasInfinityPassive("Overcharge") ? 0.10f : 0f);
+        }
+
+        // The echo's share of the spell's damage: a third, plus the hook, plus Twin Cast (a deep
+        // Infinity node).
+        public float EchoFraction()
+        {
+            return InfinityOverflow.EchoDamage + AccEchoDamage + (HasInfinityPassive("Twin Cast") ? 0.15f : 0f);
+        }
+
+        // =================================================
+        // THE KEY: ARCANE OVERLOAD
+        // =================================================
 
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
@@ -117,55 +289,235 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            if (Overflow < MaxOverflow)
+            // Running: nothing to press for -- the loop is already open.
+            if (Overloaded)
             {
+                Announce($"OVERLOAD {OverloadTicksLeft / 60f:0.0} s", InfinityOverflow.OverloadColor);
                 return;
             }
 
             var skill = Player.GetModPlayer<SkillPlayer>();
 
+            // --- Failed presses: big text + a distinct sound, so you always learn WHY ---
+
             if (!skill.CanUseSkill())
+            {
+                Announce("ON COOLDOWN", new Color(170, 170, 175));
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
+
+            if (!OverflowFull)
+            {
+                Announce($"OVERFLOW {(int)Overflow}/{(int)InfinityOverflow.Max}", InfinityOverflow.OverflowColor);
+                SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
+                return;
+            }
+
+            Overload();
+        }
+
+        // THE OPENING: the well is spent (what the tier and the hooks let it keep survives), the
+        // Overload begins. The world side is here -- the crack, the ring of blue fire thrown
+        // outward, the word; the screen side (the wash, the camera punch, the word over the
+        // player) is InfinityOverflowUI.
+        private void Overload()
+        {
+            int tier = MechanicTier.Current();
+
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(InfinityOverflow.CooldownFor(tier));
+
+            // The loop tightens as the world hardens:
+            //   AWAKENED  (Muro)      Overload burns the whole well and locks for 10s.
+            //   DEEPENED  (Plantera)  half the well survives the cast and the lock halves, so
+            //                         Overload stops being a once-a-fight button.
+            //   PERFECTED (Moon Lord) the well is untouched and it runs half again as long --
+            //                         the mana truly loops.
+            // Residual Charge (deep Infinity node) and the hook add to what survives.
+            float keep = MathHelper.Clamp(
+                InfinityOverflow.KeepFor(tier) + AccOverloadKeep + (HasInfinityPassive("Residual Charge") ? 0.25f : 0f),
+                0f,
+                1f);
+
+            Overflow *= keep;
+
+            int duration = (int)(InfinityOverflow.DurationFor(tier) * AccOverloadDurationMult);
+
+            // Long Burn (deep Infinity node): a quarter longer.
+            if (HasInfinityPassive("Long Burn"))
+            {
+                duration += InfinityOverflow.OverloadTicks / 4;
+            }
+
+            OverloadState(duration);
+            OverloadCeremony();
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                InfinityOverflowUI.FireOverload(tier, Player.Center);
+
+                // The other clients open the same Overload on their copy of you (MP sync).
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    SendOverload(Mod, Player.whoAmI, duration, ignoreClient: -1);
+                }
+            }
+        }
+
+        // The Overload itself: the timer set, the extension cleared.
+        private void OverloadState(int duration)
+        {
+            OverloadDuration = duration;
+            OverloadTicksLeft = duration;
+            OverloadExtended = 0;
+            remoteGrace = 0;
+        }
+
+        // The world side of the opening, on every client: the crack, the ring of blue fire
+        // thrown outward, the word.
+        private void OverloadCeremony()
+        {
+            SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.9f, Pitch = -0.2f }, Player.position);
+            SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.6f, Pitch = 0.2f }, Player.position);
+
+            Color color = InfinityOverflow.OverloadColor;
+
+            for (int i = 0; i < 36; i++)
+            {
+                Vector2 direction = (MathHelper.TwoPi * i / 36f).ToRotationVector2();
+
+                Dust d = Dust.NewDustPerfect(
+                    Player.Center + direction * 12f,
+                    DustID.BlueTorch,
+                    direction * 6f,
+                    0,
+                    color,
+                    1.6f);
+
+                d.noGravity = true;
+            }
+
+            for (int i = 0; i < 20; i++)
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.BlueTorch);
+                d.noGravity = true;
+                d.velocity = Main.rand.NextVector2Circular(3f, 3f);
+                d.scale = 1.3f;
+            }
+
+            Announce("ARCANE OVERLOAD", color);
+        }
+
+        // The Overload closes (the owner's clock ran out): Perpetuum refills the well to at
+        // least half; a last puff of blue.
+        private void EndOverload()
+        {
+            OverloadTicksLeft = 0;
+            OverloadExtended = 0;
+
+            if (HasInfinityPassive(PassiveRegistry.KeystoneName("Infinity")))
+            {
+                Overflow = System.Math.Max(Overflow, InfinityOverflow.Max * InfinityOverflow.KeystoneRefill);
+            }
+
+            // Second Wind (deep Infinity node): the closing Overload hands back a hundred mana.
+            if (HasInfinityPassive("Second Wind"))
+            {
+                int mana = System.Math.Min(100, Player.statManaMax2 - Player.statMana);
+
+                if (mana > 0)
+                {
+                    Player.statMana += mana;
+                    Player.ManaEffect(mana);
+                }
+            }
+
+            for (int i = 0; i < 16; i++)
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.BlueTorch);
+                d.noGravity = true;
+                d.velocity = new Vector2(Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-3f, -1f));
+            }
+
+            Announce("OVERLOAD ENDS", EterniaUI.MutedText);
+        }
+
+        // Death closes the loop where it stands: no Overload waiting through the respawn, no
+        // well full at the spawn point. Kill runs on every client, so the remote copies clear too.
+        public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
+        {
+            Overflow = 0f;
+            OverloadTicksLeft = 0;
+            OverloadExtended = 0;
+            remoteGrace = 0;
+        }
+
+        // --- Multiplayer: the Overload on every screen ---------------------------------------
+        // The key is read on the owner's client alone, so the Overload lived there alone: every
+        // other client's copy of the Infinity Mage was never Overloaded -- no outline, no blue
+        // fire, no word. The owner sends the opening (with the timer); the server relays; every
+        // other copy opens and runs the same ceremony. A remote copy never decides on its own:
+        // it counts the timer down for the look, holds at the end until the owner's word arrives
+        // (a grace of two seconds against the wire), and casts no echo (the projectiles it sees
+        // are the owner's, already synced).
+        private const int RemoteGraceTicks = 120;
+        private int remoteGrace;
+
+        public static void SendOverload(Mod mod, int who, int duration, int ignoreClient)
+        {
+            ModPacket packet = mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.Overload);
+            packet.Write((byte)who);
+            packet.Write(duration);
+            packet.Send(-1, ignoreClient);
+        }
+
+        public void ReceiveOverload(int duration)
+        {
+            if (Player.whoAmI == Main.myPlayer || duration <= 0)
             {
                 return;
             }
 
-            // The loop tightens as the world hardens:
-            //   AWAKENED  (Muro)      Overload burns the whole reservoir and locks for 10s.
-            //   DEEPENED  (Plantera)  half the Overflow survives the cast and the lock halves,
-            //                         so Overload stops being a once-a-fight button.
-            //   PERFECTED (Moon Lord) the reservoir is untouched and it runs half again as
-            //                         long -- the mana truly loops.
-            int tier = MechanicTier.Current();
+            OverloadState(duration);
+            OverloadCeremony();
+        }
 
-            skill.SetCooldown(
-                tier >= MechanicTier.Deepened ? OverloadCooldown / 2 : OverloadCooldown);
+        // A remote copy's tick while Overloaded: the light and the sparks, the timer down to its
+        // last tick, then the grace; past it, the Overload ends quietly (the word was lost, or
+        // the owner is gone).
+        private void RemoteTick()
+        {
+            Lighting.AddLight(Player.Center, InfinityOverflow.OverloadColor.ToVector3() * 0.6f);
 
-            Overflow = tier switch
+            if (Main.rand.NextBool(2))
             {
-                >= MechanicTier.Perfected => Overflow,
-                >= MechanicTier.Deepened => Overflow * 0.5f,
-                _ => 0f,
-            };
-
-            OverloadTimer = tier >= MechanicTier.Perfected
-                ? OverloadDuration * 3 / 2
-                : OverloadDuration;
-
-            SoundEngine.PlaySound(SoundID.Item29, Player.position);
-
-            CombatText.NewText(
-                Player.Hitbox,
-                new Color(120, 180, 255),
-                "ARCANE OVERLOAD!");
-
-            for (int i = 0; i < 30; i++)
-            {
-                Dust.NewDust(
-                    Player.position,
-                    Player.width,
-                    Player.height,
-                    DustID.BlueTorch);
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.BlueTorch);
+                d.noGravity = true;
+                d.velocity = new Vector2(Main.rand.NextFloat(-0.6f, 0.6f), Main.rand.NextFloat(-2.5f, -0.8f));
+                d.scale = 1.2f;
             }
+
+            if (OverloadTicksLeft > 1)
+            {
+                OverloadTicksLeft--;
+                return;
+            }
+
+            if (++remoteGrace >= RemoteGraceTicks)
+            {
+                OverloadTicksLeft = 0;
+                OverloadExtended = 0;
+                remoteGrace = 0;
+            }
+        }
+
+        public bool HasInfinityPassive(string node)
+        {
+            var stats = Player.GetModPlayer<EterniaStatsPlayer>();
+            var soul = Player.GetModPlayer<EterniaPlayer>();
+
+            return stats.HasActivePassive(soul.ActiveSoul, node);
         }
 
         public bool IsActiveInfinityMage()
@@ -177,6 +529,13 @@ namespace Eternia.Content.Players
                 soul.EffectiveSoul == SoulId.Mage &&
                 Player.GetModPlayer<SubclassPlayer>().CurrentSubclass ==
                     "Infinity Mage";
+        }
+
+        // Dramatic = bigger, bolder combat text that flies up over the player -- impossible
+        // to miss mid-fight, unlike the tiny default combat text.
+        private void Announce(string text, Color color)
+        {
+            CombatText.NewText(Player.Hitbox, color, text, true);
         }
     }
 }

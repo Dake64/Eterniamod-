@@ -1,0 +1,131 @@
+using System;
+using Microsoft.Xna.Framework;
+
+namespace Eternia.Content.Progression
+{
+    // THE OVERFLOW: what the Infinity Mage's casting buys. Owner, 2026-09-19: "hagamos que el
+    // mago del infinito de mana sea el de overflow", and on the pass itself: "que esta subclase
+    // sea una version mejorada del mago que ya existe" -- the plain Mage, perfected. ANY magic
+    // weapon, vanilla or the mod's, in hands that never run dry: no element, no curse, no
+    // undead. The well amplifies whatever you already cast.
+    //
+    // OVERFLOW is the resource: every spell that costs mana overfills the well -- four points a
+    // cast plus a little per point of mana it cost, so a cheap wand fills it by rhythm and a
+    // heavy tome by weight. Stop casting and it settles. The fuller the well, the harder every
+    // spell hits, up to a sixth more at the brim (nine tenths full or more, where the sets and
+    // the deep nodes read "brimming").
+    //
+    // At FULL Overflow the skill key opens ARCANE OVERLOAD: for five seconds every spell is
+    // FREE, hits a quarter harder and casts TWICE -- an echo of the same spell follows it at a
+    // third of the damage -- while the mana pours back. The well is sealed while it runs.
+    // Awakened, the Overload burns the whole well and the key rests ten seconds; Plantera
+    // teaches it to keep half the well and to rest five; the Moon Lord, to keep the whole well
+    // and to run half again as long -- the mana truly loops.
+    //
+    // It is the Mage's own loop made into a verb ("cast, and you may cast more") and a
+    // different shape from the Elementalist's attunement and the Cursed Mage's poison: nothing
+    // to switch, nothing that turns on you. The price is the rhythm: stop casting and the well
+    // settles.
+    public static class InfinityOverflow
+    {
+        // --- Overflow: the resource -------------------------------------------------------
+        public const float Max = 100f;
+
+        // A cast: four, plus a little per point of mana it cost -- 4.6 for a 4-mana wand, 7 for
+        // a 20-mana tome, 10 for a 40-mana staff. The wand fills the well in twelve seconds of
+        // casting, the tome in fifteen: every magic weapon reaches the brim; the heavy ones
+        // reach it by weight, the light ones by rhythm.
+        public const float GainBase = 4f;
+        public const float GainPerMana = 0.15f;
+
+        // Silence settles the well: full to empty in fourteen seconds.
+        public const float DecayPerTick = 0.12f;
+
+        // Brimming: nine tenths or more. What the sets and the deep nodes read.
+        public const float BrimFraction = 0.9f;
+
+        // The well's weight on every spell: a sixth more at the brim, less below it.
+        public const float BrimDamage = 0.15f;
+
+        // --- Arcane Overload ---------------------------------------------------------------
+        public const int OverloadTicks = 300;
+        public const int Cooldown = 600;
+        public const float OverloadDamage = 0.25f;
+        public const int OverloadManaRegen = 20;
+
+        // The echo: a second cast of the same spell, a third of the damage, a hair off the line.
+        public const float EchoDamage = 0.35f;
+
+        // DEEPENED (Plantera): half the well survives the cast, the key rests half as long.
+        public const float DeepenedKeep = 0.5f;
+
+        // PERFECTED (Moon Lord): the whole well survives, and the Overload runs half again as long.
+        public const float PerfectedDurationMult = 1.5f;
+
+        // PERPETUUM (the Infinity keystone): every spell cast during the Overload prolongs it
+        // nine ticks, three seconds at most; when it ends the well refills to at least half.
+        public const int KeystoneExtendTicks = 9;
+        public const int KeystoneExtendCap = 180;
+        public const float KeystoneRefill = 0.5f;
+
+        public static readonly Color OverflowColor = new Color(120, 180, 255);
+        public static readonly Color OverloadColor = new Color(200, 235, 255);
+
+        // What a cast of `mana` adds to the well.
+        public static float GainForCast(int mana)
+        {
+            return GainBase + GainPerMana * Math.Max(0, mana);
+        }
+
+        // The well's weight on every spell, for the stats, the readout and the sheet.
+        public static float WeightBonus(float overflow, float brimBonus)
+        {
+            return MathHelper.Clamp(overflow / Max, 0f, 1f) * brimBonus;
+        }
+
+        // How long an Overload runs at this tier, before the hooks.
+        public static int DurationFor(int tier)
+        {
+            return tier >= MechanicTier.Perfected
+                ? (int)(OverloadTicks * PerfectedDurationMult)
+                : OverloadTicks;
+        }
+
+        // What the well keeps when the Overload opens, at this tier, before the hooks.
+        public static float KeepFor(int tier)
+        {
+            return tier switch
+            {
+                >= MechanicTier.Perfected => 1f,
+                >= MechanicTier.Deepened => DeepenedKeep,
+                _ => 0f,
+            };
+        }
+
+        public static int CooldownFor(int tier)
+        {
+            return tier >= MechanicTier.Deepened ? Cooldown / 2 : Cooldown;
+        }
+
+        // What the Overload gives, for the readout and the sheet.
+        public static string OverloadText(int tier)
+        {
+            string text = "Arcane Overload: every spell free, a quarter harder, and cast twice";
+
+            if (tier >= MechanicTier.Perfected)
+            {
+                text += "; the well survives whole and it runs half again as long";
+            }
+            else if (tier >= MechanicTier.Deepened)
+            {
+                text += "; half the well survives";
+            }
+            else
+            {
+                text += "; it burns the whole well";
+            }
+
+            return text;
+        }
+    }
+}

@@ -11,10 +11,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.UI
 {
-    // Resource bar for the six subclasses whose signature mechanic used to have no
-    // HUD (only combat text): Infinity Mage (Overflow), Arcane Bard (Crescendo),
-    // Beast Tamer (Ferocity), Advanced Summoner (Command), Tech Summoner (Power
-    // Core) and Yoyo Master (Precision stacks). One consolidated ModSystem, in the
+    // Resource bar for the five subclasses whose signature mechanic used to have no
+    // HUD (only combat text): Arcane Bard (Crescendo), Beast Tamer (Ferocity), Advanced
+    // Summoner (Command), Tech Summoner (Power Core) and Yoyo Master (Precision stacks).
+    // (The Infinity Mage's Overflow was the sixth until 2026-09-19: it is a well that fills
+    // now, InfinityOverflowUI.) One consolidated ModSystem, in the
     // spirit of BaseClassResourceUI: it shows the active subclass's bar and a
     // technique-ready highlight. The bar never prints the skill key -- players rebind it, and a
     // printed key silently goes stale. Only one is ever active at once, and none of the six
@@ -94,17 +95,6 @@ namespace Eternia.Content.UI
             max = 0f;
             color = Color.White;
             hasTechnique = false;
-
-            var infinity = player.GetModPlayer<InfinityMagePlayer>();
-            if (infinity.IsActiveInfinityMage())
-            {
-                label = "OVERFLOW";
-                value = infinity.Overflow;
-                max = InfinityMagePlayer.MaxOverflow;
-                color = new Color(120, 180, 255);
-                hasTechnique = true;
-                return true;
-            }
 
             var bard = player.GetModPlayer<ArcaneBardPlayer>();
             if (bard.IsActiveArcaneBard())

@@ -43,7 +43,11 @@ namespace ETERNIA
 
         // The Escudero planted the shield or the Bastion returned (client -> server -> every
         // other client): the stance's gold ring and outline, the shockwave and the word.
-        Bastion
+        Bastion,
+
+        // The Infinity Mage opened an Arcane Overload (client -> server -> every other client):
+        // the outline, the blue fire and the word, for the timer's length. InfinityMagePlayer.
+        Overload
     }
 
     public class ETERNIA : Mod
@@ -252,6 +256,31 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         GuardianSkillPlayer.SendBastion(this, who, mode, value, radius, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.Overload:
+                {
+                    int who = reader.ReadByte();
+                    int duration = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<InfinityMagePlayer>().ReceiveOverload(duration);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        InfinityMagePlayer.SendOverload(this, who, duration, ignoreClient: whoAmI);
                     }
 
                     break;

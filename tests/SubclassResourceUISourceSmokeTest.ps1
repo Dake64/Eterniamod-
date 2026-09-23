@@ -1,15 +1,17 @@
 $ErrorActionPreference = "Stop"
 
-# The six subclasses whose signature mechanic used to have no HUD (Infinity Mage,
-# Arcane Bard, Beast Tamer, Advanced Summoner, Tech Summoner, Yoyo Master) now show
-# a resource bar, like the other subclasses already do. One consolidated ModSystem
-# surfaces all six. This pins that bar to its source.
+# The subclasses whose signature mechanic used to have no HUD (Arcane Bard, Beast Tamer,
+# Advanced Summoner, Tech Summoner, Yoyo Master -- and the Infinity Mage until 2026-09-19,
+# when its Overflow became a well that fills, InfinityOverflowUI) show a resource bar, like
+# the other subclasses already do. One consolidated ModSystem surfaces the five. This pins
+# that bar to its source, and pins the Infinity Mage OUT of it: two readouts of one resource
+# would sit on top of each other.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $ui = Join-Path $repoRoot "Content\UI\SubclassResourceUI.cs"
 
 if (-not (Test-Path $ui)) {
-    throw "Missing Content\UI\SubclassResourceUI.cs (HUD bars for the 6 mechanics)."
+    throw "Missing Content\UI\SubclassResourceUI.cs (HUD bars for the 5 mechanics)."
 }
 
 $src = Get-Content -Raw $ui
@@ -37,9 +39,8 @@ Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {
     }
 }
 
-# It must surface each of the six mechanics (active check + resource field).
+# It must surface each of the five mechanics (active check + resource field).
 foreach ($token in @(
-    "IsActiveInfinityMage", "Overflow",
     "IsActiveArcaneBard", "Crescendo",
     "IsActiveBeastTamer", "Ferocity",
     "IsActiveAdvancedSummoner", "Command",
@@ -48,6 +49,11 @@ foreach ($token in @(
     if ($src -notmatch [regex]::Escape($token)) {
         throw "SubclassResourceUI should surface '$token'."
     }
+}
+
+# The Infinity Mage draws its own well (InfinityOverflowUI): the generic bar must not draw it too.
+if ($src -match "IsActiveInfinityMage") {
+    throw "SubclassResourceUI must not draw the Infinity Mage: its Overflow is the well in InfinityOverflowUI."
 }
 
 Write-Host "Subclass resource UI source smoke test passed."

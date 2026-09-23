@@ -160,9 +160,9 @@ namespace Eternia.Content.Systems
                     "The dead serve. Your own blood pays them.",
                     "Every minion reserves part of your maximum life -- a bigger army leaves you frailer.",
                     new Color(150, 220, 170)),
-                "Infinity Mage" => ("INFINITY",
-                    "Cast without end. Let the mana loop.",
-                    "Cast to build Overflow, then press {KEY} to Overload and burn it all at once.",
+                "Infinity Mage" => ("THE WELL",
+                    "The Mage, perfected. Cast without end.",
+                    "Every spell fills the well and the well weighs on every spell; full, press {KEY} for the Arcane Overload: free casts, harder, and every spell twice.",
                     new Color(120, 200, 255)),
                 "Arcane Bard" => ("THE REFRAIN",
                     "Keep the song alive and it repays you.",
@@ -247,6 +247,9 @@ namespace Eternia.Content.Systems
 
                 // MAGE
                 "Elementalist" => $"Every Surge lasts {window} longer and elements switch {15 * steps / 60f:0.##} s sooner.",
+                "Infinity Mage" => final
+                    ? "The WELL NEVER EMPTIES: the Arcane Overload leaves the whole well where it was and runs half again as long -- the mana truly loops."
+                    : "HALF THE WELL SURVIVES the Arcane Overload, and the key rests five seconds instead of ten: the Overload stops being a once-a-fight button.",
                 "Necromancer" => $"Your undead reserve {slower}% less of your life.",
 
                 // RANGER

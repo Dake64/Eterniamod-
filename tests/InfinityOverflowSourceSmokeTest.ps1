@@ -1,0 +1,169 @@
+$ErrorActionPreference = "Stop"
+
+# THE INFINITY MAGE'S WELL (2026-09-19, the Infinity Mage pass). Owner: "que esta subclase sea una
+# version mejorada del mago que ya existe" -- the plain Mage, perfected: any magic weapon in hands
+# that never run dry. OVERFLOW fills with every spell that costs mana (by rhythm and by weight)
+# and settles in silence; the fuller the well, the harder every spell hits. Full, the skill key
+# opens the ARCANE OVERLOAD: free casts, a quarter harder, every spell echoed, for five seconds;
+# Plantera teaches the well to survive it in half, the Moon Lord in whole. What has to stay true:
+#   - the numbers live in ONE place (InfinityOverflow) and the mechanic reads them from there;
+#   - the well fills when mana is PAID (OnConsumeMana), never when the key is merely pressed,
+#     and it is sealed while the Overload runs;
+#   - the tree, the sets and the accessories reach the loop through Acc* hooks that are reset
+#     every frame and read by the mechanic;
+#   - stats are written in PostUpdateEquips, never in PostUpdate (a stat written there lands a
+#     frame late and only reaches the tooltip);
+#   - a failed press SAYS why; death closes the loop; the echo is one per spell, never of an
+#     echo, never a held beam, never from a remote copy;
+#   - the Overload travels (packet, relay, server never trusts the claimed index) and a remote
+#     copy never decides;
+#   - the readout is a well that fills, prints no key, and the generic bar leaves the Infinity
+#     Mage alone.
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+
+function Read-File($path) {
+    if (-not (Test-Path $path)) { throw "Missing expected file: $path" }
+    return Get-Content -Raw $path
+}
+
+$numbers = Read-File (Join-Path $repoRoot "Content\Progression\InfinityOverflow.cs")
+$mage    = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
+$echo    = Read-File (Join-Path $repoRoot "Content\Projectiles\ArcaneEchoGlobalProjectile.cs")
+$ui      = Read-File (Join-Path $repoRoot "Content\UI\InfinityOverflowUI.cs")
+$mod     = Read-File (Join-Path $repoRoot "ETERNIA.cs")
+$sheet   = Read-File (Join-Path $repoRoot "Content\UI\SoulUI.cs")
+$keys    = Read-File (Join-Path $repoRoot "Content\Players\KeystonePlayer.cs")
+
+# --- 1. One source of numbers --------------------------------------------------------------------
+foreach ($constant in @(
+    'public const float Max = 100f;',
+    'public const float GainBase = 4f;',
+    'public const float GainPerMana = 0.15f;',
+    'public const float DecayPerTick = 0.12f;',
+    'public const float BrimFraction = 0.9f;',
+    'public const float BrimDamage = 0.15f;',
+    'public const int OverloadTicks = 300;',
+    'public const int Cooldown = 600;',
+    'public const float OverloadDamage = 0.25f;',
+    'public const int OverloadManaRegen = 20;',
+    'public const float EchoDamage = 0.35f;',
+    'public const float DeepenedKeep = 0.5f;',
+    'public const float PerfectedDurationMult = 1.5f;',
+    'public const int KeystoneExtendTicks = 9;',
+    'public const int KeystoneExtendCap = 180;',
+    'public const float KeystoneRefill = 0.5f;')) {
+    if ($numbers -notmatch [regex]::Escape($constant)) { throw "InfinityOverflow.cs is missing '$constant'." }
+}
+foreach ($helper in @('GainForCast\(int mana\)', 'WeightBonus\(float overflow, float brimBonus\)', 'DurationFor\(int tier\)', 'KeepFor\(int tier\)', 'CooldownFor\(int tier\)', 'OverloadText\(int tier\)')) {
+    if ($numbers -notmatch "public static [a-z]+ $helper") { throw "InfinityOverflow must carry the helper $helper." }
+}
+# The mechanic never spells the well's own numbers: they live in InfinityOverflow. (A node's
+# own bonus -- Residual Charge's quarter, Overcharge's tenth -- is the node's, and stays here.)
+$mageBody = ($mage -split "`n" | Where-Object { $_ -notmatch '^\s*//' }) -join "`n"
+foreach ($literal in @('0\.12f', '= 300', '= 600', '\+= 7f', 'MaxOverflow')) {
+    if ($mageBody -match $literal) { throw "InfinityMagePlayer spells '$literal' instead of reading InfinityOverflow." }
+}
+# And nothing anywhere still reads the retired constant or its hardcoded hundred.
+foreach ($file in @("Content\UI\SoulUI.cs", "Content\UI\SubclassResourceUI.cs", "Content\Items\Armor\EverflowSet.cs")) {
+    $text = Read-File (Join-Path $repoRoot $file)
+    if ($text -match 'InfinityMagePlayer\.MaxOverflow' -or $text -match 'Overflow / 100f') { throw "$file still reads the retired MaxOverflow / a hardcoded 100: read InfinityOverflow.Max." }
+}
+if ($mage -notmatch 'InfinityOverflow\.GainForCast\(item\.mana\)' -or $mage -notmatch 'InfinityOverflow\.DecayPerTick \* AccOverflowDecayMult' -or $mage -notmatch 'InfinityOverflow\.WeightBonus\(Overflow, InfinityOverflow\.BrimDamage \+ AccBrimDamage\)') {
+    throw "The mechanic reads its gain, decay and weight from InfinityOverflow."
+}
+if ($mage -notmatch 'InfinityOverflow\.CooldownFor\(tier\)' -or $mage -notmatch 'InfinityOverflow\.KeepFor\(tier\)' -or $mage -notmatch 'InfinityOverflow\.DurationFor\(tier\)') {
+    throw "The Overload's cooldown, keep and duration come from InfinityOverflow, by tier."
+}
+
+# --- 2. The well fills when mana is PAID, sealed under the Overload ------------------------------
+$consume = [regex]::Match($mage, 'public override void OnConsumeMana\(Item item, int manaConsumed\)([\s\S]+?)\n        \}').Groups[1].Value
+if (-not $consume) { throw "InfinityMagePlayer fills the well in OnConsumeMana (when the mana is actually paid)." }
+if ($consume -notmatch 'item\.DamageType\.CountsAsClass\(DamageClass\.Magic\)') { throw "Only a MAGIC spell feeds the well." }
+if ($consume -notmatch 'if \(Overloaded\)[\s\S]{0,600}return;\s*\}\s*AddOverflow\(InfinityOverflow\.GainForCast\(item\.mana\)\);') { throw "Overloaded, a cast feeds nothing (the well is sealed); otherwise it adds GainForCast." }
+if ($consume -notmatch 'PassiveRegistry\.KeystoneName\("Infinity"\)' -or $consume -notmatch 'OverloadExtended < InfinityOverflow\.KeystoneExtendCap' -or $consume -notmatch 'OverloadTicksLeft \+= InfinityOverflow\.KeystoneExtendTicks;') {
+    throw "Perpetuum (the Infinity keystone) prolongs the Overload per cast, capped."
+}
+if ($mage -match 'public override bool CanUseItem') { throw "The well no longer fills on CanUseItem: a cast refused for want of mana fed it." }
+
+# --- 3. The hooks: reset every frame, read by the mechanic ------------------------------------------
+$reset = [regex]::Match($mage, 'public override void ResetEffects\(\)([\s\S]+?)\n        \}').Groups[1].Value
+foreach ($hook in @('AccOverflowGainMult = 1f;', 'AccOverflowDecayMult = 1f;', 'AccBrimDamage = 0f;', 'AccOverloadDurationMult = 1f;', 'AccOverloadPower = 0f;', 'AccOverloadKeep = 0f;', 'AccEchoDamage = 0f;')) {
+    if ($reset -notmatch [regex]::Escape($hook)) { throw "ResetEffects must reset the hook: $hook" }
+}
+foreach ($read in @('AccOverflowGainMult;', 'InfinityOverflow\.DecayPerTick \* AccOverflowDecayMult', 'AccBrimDamage\)', '\* AccOverloadDurationMult\)', 'AccOverloadPower', '\+ AccOverloadKeep', 'InfinityOverflow\.EchoDamage \+ AccEchoDamage')) {
+    if ($mage -notmatch $read) { throw "A hook nothing reads is a lie: '$read' must reach the mechanic." }
+}
+
+# --- 4. Stats in PostUpdateEquips, never in PostUpdate ----------------------------------------------------
+$postUpdate = [regex]::Match($mage, 'public override void PostUpdate\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($postUpdate -match 'GetDamage\(|manaCost|manaRegenBonus|statManaMax2') { throw "InfinityMagePlayer.PostUpdate writes a stat; stats belong in PostUpdateEquips." }
+$equips = [regex]::Match($mage, 'public override void PostUpdateEquips\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($equips -notmatch 'Player\.manaCost = 0f;' -or $equips -notmatch 'Player\.manaRegenBonus \+= InfinityOverflow\.OverloadManaRegen;' -or $equips -notmatch 'Player\.GetDamage\(DamageClass\.Magic\) \+=\s*InfinityOverflow\.WeightBonus') {
+    throw "PostUpdateEquips carries the well's weight and the Overload's free casting, damage and regen."
+}
+# The Overload shows on the body (a power state must show in numbers, on the body and on the attack).
+if ($equips -notmatch 'Player\.armorEffectDrawShadow = true;\s*Player\.armorEffectDrawOutlines = true;' -or $equips -notmatch 'armorEffectDrawShadowEOCShield = true;') {
+    throw "The Overload shows on the body: afterimages and the outline, the dash ghosts when Perfected."
+}
+
+# --- 5. A failed press says why; death closes the loop -----------------------------------------------------
+$triggers = [regex]::Match($mage, 'public override void ProcessTriggers\(TriggersSet triggersSet\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($triggers -notmatch 'Announce\("ON COOLDOWN"' -or $triggers -notmatch 'Announce\(\$"OVERFLOW \{\(int\)Overflow\}/\{\(int\)InfinityOverflow\.Max\}"') { throw "A failed press must say why (cooldown, the well not full)." }
+if ($triggers -notmatch 'EterniaKeybinds\.SkillKey\.JustPressed') { throw "The Overload is the class Skill key." }
+$kill = [regex]::Match($mage, 'public override void Kill\(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($kill -notmatch 'Overflow = 0f;' -or $kill -notmatch 'OverloadTicksLeft = 0;') { throw "Death empties the well and closes the Overload." }
+if ($mage -notmatch 'public bool Brimming => Overflow >= InfinityOverflow\.Max \* InfinityOverflow\.BrimFraction;') { throw "Brimming is the one definition of 'nine tenths full', for the sets and the nodes." }
+
+# --- 6. The echo: one per spell, never of an echo, never a held beam, only the owner's client ---------------
+if ($echo -notmatch 'public override bool InstancePerEntity => true;' -or $echo -notmatch 'public bool IsEcho;') { throw "The echo is a per-projectile flag." }
+$spawn = [regex]::Match($echo, 'public override void OnSpawn\(Projectile projectile, IEntitySource source\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($spawn -notmatch 'if \(IsEcho \|\| projectile\.owner != Main\.myPlayer') { throw "An echo never echoes, and only the owner's client casts one." }
+if ($spawn -notmatch 'source is not EntitySource_ItemUse') { throw "Only a spell CAST (an item use) is echoed -- not a split, not a child." }
+if ($spawn -notmatch 'projectile\.aiStyle == ProjAIStyleID\.HeldProjectile' -or $spawn -notmatch 'projectile\.minion \|\| projectile\.sentry') { throw "Held beams, minions and sentries are never echoed." }
+if ($spawn -notmatch 'mage\.LastEchoTick == Main\.GameUpdateCount' -or $spawn -notmatch 'mage\.LastEchoTick = Main\.GameUpdateCount;') { throw "One echo per spell: a spread's bolts share a tick." }
+if ($spawn -notmatch 'projectile\.ai\[0\],\s*projectile\.ai\[1\],\s*projectile\.ai\[2\]\);') { throw "The echo carries the spell's own ai (a bolt that was fire echoes as fire)." }
+if ($spawn -notmatch 'mage\.EchoFraction\(\)') { throw "The echo's share is the mechanic's (base + hook + Twin Cast)." }
+if ($echo -notmatch 'SendExtraAI' -or $echo -notmatch 'ReceiveExtraAI') { throw "The echo's look travels with the projectile." }
+
+# --- 7. Multiplayer: the Overload travels; a remote copy never decides ------------------------------------------
+if ($mod -notmatch "(?m)^\s+Overload,?\s*$" -or $mod -notmatch 'case EterniaMessageType\.Overload:') { throw "EterniaMessageType.Overload and its HandlePacket case must exist." }
+$case = [regex]::Match($mod, 'case EterniaMessageType\.Overload:([\s\S]+?)(?=\n\s+case EterniaMessageType\.)').Groups[1].Value
+if ($case -notmatch 'if \(Main\.netMode == NetmodeID\.Server\)\s*\{\s*who = whoAmI;' -or $case -notmatch 'ReceiveOverload\(duration\);' -or $case -notmatch 'InfinityMagePlayer\.SendOverload\(this, who, duration, ignoreClient: whoAmI\);') {
+    throw "The server never trusts the claimed index, applies the Overload and relays it to everyone but the sender."
+}
+if ($mage -notmatch 'public static void SendOverload\(Mod mod, int who, int duration, int ignoreClient\)') { throw "SendOverload is static so the server can relay." }
+$overload = [regex]::Match($mage, 'private void Overload\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($overload -notmatch 'OverloadState\(duration\);\s*OverloadCeremony\(\);' -or $overload -notmatch 'if \(Main\.netMode == NetmodeID\.MultiplayerClient\)\s*\{\s*SendOverload\(Mod, Player\.whoAmI, duration, ignoreClient: -1\);') {
+    throw "Overload is state + the shared ceremony + the owner's packet."
+}
+$receive = [regex]::Match($mage, 'public void ReceiveOverload\(int duration\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($receive -notmatch 'if \(Player\.whoAmI == Main\.myPlayer \|\| duration <= 0\)\s*\{\s*return;' -or $receive -notmatch 'OverloadState\(duration\);\s*OverloadCeremony\(\);') { throw "A received Overload never touches your own copy; it opens state + ceremony." }
+if ($receive -match 'SetCooldown|Overflow \*=') { throw "A remote copy never decides: no cooldown, no well spent." }
+if ($postUpdate -notmatch 'if \(Player\.whoAmI != Main\.myPlayer\)\s*\{\s*RemoteTick\(\);\s*return;') { throw "A remote copy's PostUpdate only ticks the look." }
+$remote = [regex]::Match($mage, 'private void RemoteTick\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($remote -match 'EndOverload\(|Overflow =') { throw "RemoteTick never ends the loop on its own or touches the well." }
+if ($mage -notmatch 'private const int RemoteGraceTicks = 120;' -or $remote -notmatch 'if \(OverloadTicksLeft > 1\)\s*\{\s*OverloadTicksLeft--;\s*return;') { throw "A remote copy holds at the last tick for a two-second grace." }
+
+# --- 8. The readout: a well that fills, no key printed; the generic bar leaves the Infinity Mage alone ---------------
+if ($ui -notmatch 'private const int OrbSize = 19;' -or $ui -notmatch 'private static void DrawOrb\(SpriteBatch spriteBatch, int orbX, int orbY, float fraction, Color color\)') { throw "The readout is an orb that fills, drawn from art pixels." }
+if ($ui -notmatch 'EterniaUI\.ShouldDrawWorldOverlay\(player\)') { throw "The readout steps aside for the mod's panels (the world-overlay gate)." }
+if ($ui -notmatch '"OVERLOAD READY"' -or $ui -notmatch '"BRIMMING"' -or $ui -notmatch 'FREE CASTS') { throw "The readout tags the brim, the ready Overload, and what the Overload gives." }
+$uiBody = ($ui -split "`n" | Where-Object { $_ -notmatch '^\s*//' }) -join "`n"
+if ($uiBody -match '"[A-Z0-9]{1,2}:\s') { throw "InfinityOverflowUI hardcodes a keybind in UI text." }
+if ($ui -notmatch 'public static void FireOverload\(int tier, Vector2 at\)' -or $ui -notmatch 'PunchCameraModifier') { throw "The opening is a screen ceremony (wash, camera crack, the word) that scales with the tier." }
+$generic = Read-File (Join-Path $repoRoot "Content\UI\SubclassResourceUI.cs")
+if ($generic -match 'IsActiveInfinityMage') { throw "SubclassResourceUI must not draw the Infinity Mage's bar over the well." }
+
+# --- 9. The sheet mirrors the loop; the keystone is the mechanic's --------------------------------------------------------
+foreach ($mirror in @('parts\.Add\("Overflow \(the well\)", InfinityOverflow\.WeightBonus\(infinity\.Overflow, InfinityOverflow\.BrimDamage \+ infinity\.AccBrimDamage\) \* 100f\);', 'parts\.Add\("Overload \(open\)", infinity\.OverloadDamageBonus\(\) \* 100f\);', 'private static int SubclassMana\(string sub\) => sub switch \{ "Infinity Mage" => 40,', 'private static float SubclassManaCost\(string sub\) => sub == "Infinity Mage" \? -0\.15f : 0f;', 'private static int MilestoneMana\(string sub, int m\) => sub == "Infinity Mage" \? m \* 15 : 0;', 'private static float MilestoneManaCost\(string sub, int m\) => sub == "Infinity Mage" \? m \* -0\.02f : 0f;')) {
+    if ($sheet -notmatch $mirror) { throw "The character sheet must mirror the Infinity Mage's loop: $mirror" }
+}
+$effects = Read-File (Join-Path $repoRoot "Content\Players\SubclassEffectsPlayer.cs")
+if ($effects -notmatch 'IsActiveSubclass\(SoulId\.Mage, "Infinity Mage"\)[\s\S]{0,80}manaCost -= 0\.15f;[\s\S]{0,40}statManaMax2 \+= 40;') { throw "SubclassEffectsPlayer changed the Infinity Mage's flat bonuses; update the sheet's mirror." }
+$milestones = Read-File (Join-Path $repoRoot "Content\Players\MilestonePlayer.cs")
+if ($milestones -notmatch 'case "Infinity Mage":\s*Player\.statManaMax2 \+= m \* 15;\s*Player\.manaCost -= m \* 0\.02f;') { throw "MilestonePlayer changed the Infinity Mage's milestones; update the sheet's mirror." }
+if ($keys -match 'case "Infinity":\s*Player\.manaCost -= 0\.30f;') { throw "The Infinity keystone is Perpetuum, handled by InfinityMagePlayer -- not a flat -30% cost / -14% damage." }
+if ($keys -notmatch '\{ "Elemental", "Curse", "Infinity", "Shadow", "Arcane" \}') { throw "KeystonePlayer applies the Shadow keystone for the MAGE (the Necromancer's route since 2026-09-19)." }
+
+Write-Host "Infinity Overflow source smoke test passed."

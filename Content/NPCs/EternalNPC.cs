@@ -413,6 +413,27 @@ namespace Eternia.Content.NPCs
                     "Only ascending your Soul carries it further.";
             }
 
+            // The Infinity Mage's well: the Overload learns to spare half the well at Plantera
+            // and the whole of it at the Moon Lord (InfinityOverflow).
+            if (subclass == "Infinity Mage")
+            {
+                if (!NPC.downedPlantBoss)
+                {
+                    return "Every spell fills the well and the well weighs on every spell; full, open the Arcane " +
+                        "Overload -- free casts, harder, every spell twice -- and it burns the whole well. When " +
+                        "Plantera falls half the well will survive it, and the key will rest half as long.";
+                }
+
+                if (!NPC.downedMoonlord)
+                {
+                    return "Half your well survives the Overload. When the Moon Lord falls the whole of it will, " +
+                        "and the Overload will run half again as long: the mana will truly loop.";
+                }
+
+                return "Your well is bottomless: the Overload spares it whole and runs long. Only ascending your " +
+                    "Soul carries it further.";
+            }
+
             if (subclass != "Swordsman")
             {
                 return MechanicTier.NextMilestoneHint();

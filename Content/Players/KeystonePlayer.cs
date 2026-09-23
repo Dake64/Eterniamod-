@@ -47,9 +47,9 @@ namespace Eternia.Content.Players
                 SoulId.Ranger => new[]
                     { "Energy", "Bow", "Gun", "Music" },
                 SoulId.Mage => new[]
-                    { "Elemental", "Curse", "Infinity", "Arcane" },
+                    { "Elemental", "Curse", "Infinity", "Shadow", "Arcane" },
                 SoulId.Summoner => new[]
-                    { "Beast", "Fusion", "Tech", "Shadow" },
+                    { "Beast", "Fusion", "Tech" },
                 _ => new string[0]
             };
         }
@@ -116,8 +116,11 @@ namespace Eternia.Content.Players
                     Player.statLifeMax2 -= 40;
                     break;
                 case "Infinity":
-                    Player.manaCost -= 0.30f;
-                    Player.GetDamage(DamageClass.Magic) -= 0.14f;
+                    // PERPETUUM: handled by InfinityMagePlayer (every spell cast during the
+                    // Overload prolongs it, and the closing Overload refills the well to half),
+                    // not a flat always-on keystone. It used to be -30% mana cost for -14% magic
+                    // damage: a keystone that took damage from a subclass whose whole loop is
+                    // "spend the well and hit harder" fought the mechanic it sat on.
                     break;
                 case "Arcane":
                     Player.manaRegenBonus += 8;

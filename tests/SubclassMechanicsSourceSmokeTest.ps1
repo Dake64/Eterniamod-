@@ -20,7 +20,7 @@ function Load($name) {
 $inf = Load "InfinityMagePlayer.cs"
 if ($inf -notmatch "IsActiveInfinityMage" -or
     $inf -notmatch "Overflow" -or
-    $inf -notmatch "OverloadTimer" -or
+    $inf -notmatch "OverloadTicksLeft" -or
     $inf -notmatch "manaCost" -or
     $inf -notmatch "SkillKey") {
     throw "InfinityMagePlayer should build Overflow from casting and spend it on a free-cast Overload window."
