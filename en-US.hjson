@@ -587,6 +587,46 @@ Mods: {
 				Tooltip: Lightning. A very fast bolt. Dropped by King Slime.
 			}
 
+			ManaSpark: {
+				DisplayName: Mana Spark
+				Tooltip: A rod of pure mana -- the Infinity arsenal's first.
+			}
+
+			StarlitWand: {
+				DisplayName: Starlit Wand
+				Tooltip: Fallen stars answer the one who spends them well.
+			}
+
+			WellspringTome: {
+				DisplayName: Wellspring Tome
+				Tooltip: It asks for a full cup, and pays for one.
+			}
+
+			ArcaneSiphon: {
+				DisplayName: Arcane Siphon
+				Tooltip: It drinks what it strikes.
+			}
+
+			RecursionScepter: {
+				DisplayName: Recursion Scepter
+				Tooltip: Its spells do not end where they kill.
+			}
+
+			Loopstaff: {
+				DisplayName: Loopstaff
+				Tooltip: What it casts comes home.
+			}
+
+			BoundlessOrb: {
+				DisplayName: Boundless Orb
+				Tooltip: An orb with no bottom.
+			}
+
+			CodexOfTheInfinite: {
+				DisplayName: Codex of the Infinite
+				Tooltip: The last page of the Infinity arsenal. Three bolts a cast.
+			}
+
 			GaleScepter: {
 				DisplayName: Gale Scepter
 				Tooltip: Wind. Throws a piercing air blade.
@@ -2453,6 +2493,8 @@ Mods: {
 			CrimsonSlash.DisplayName: Crimson Slash
 			DefensiveAuraProjectile.DisplayName: Defensive Aura
 			ElementalArsenalBolt.DisplayName: Elemental Bolt
+			ManaBolt.DisplayName: Mana Bolt
+			ManaSingularity.DisplayName: Mana Singularity
 			CurseBolt.DisplayName: Curse Bolt
 			EnergyBolt.DisplayName: Energy Bolt
 			SpectralDragon.DisplayName: Spectral Dragon

@@ -1,0 +1,110 @@
+$ErrorActionPreference = "Stop"
+
+# THE INFINITY ARSENAL (2026-09-23, the Infinity Mage pass): eight weapons of pure mana, one per
+# stage, each a plain magic weapon for anyone with a SIGNATURE on its tooltip that reads better in
+# the well. What has to stay true:
+#   - eight weapons on one base (InfinityWeapon), Item.damage literal in each file, a damage and
+#     rarity ladder that only climbs, a recipe at the right station for its stage;
+#   - every signature is named, described, and DONE: the mana spark's free cast, the tithe and
+#     the siphon feeding the well through FeedOverflow (sealed under the Overload), the overfill,
+#     the recursion's shards, the loop's return and refund, the orb's singularity, the Codex's
+#     whole echo;
+#   - an echo strikes but never PAYS (no tithe, siphon or refund twice);
+#   - the singularity pulls only where NPCs are simulated and strikes only from the owner;
+#   - sprites from the generators, names in the hjson, and the promotion tome on its own art.
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$magic = Join-Path $repoRoot "Content\Items\Weapons\Magic"
+function Read-File($path) {
+    if (-not (Test-Path $path)) { throw "Missing expected file: $path" }
+    Get-Content -Raw $path
+}
+
+$base  = Read-File (Join-Path $magic "InfinityWeapon.cs")
+$bolt  = Read-File (Join-Path $repoRoot "Content\Projectiles\ManaBolt.cs")
+$sing  = Read-File (Join-Path $repoRoot "Content\Projectiles\ManaSingularity.cs")
+$echo  = Read-File (Join-Path $repoRoot "Content\Projectiles\ArcaneEchoGlobalProjectile.cs")
+$mage  = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
+
+# --- 1. The ladder ------------------------------------------------------------------------------------
+$ladder = @(
+    @{ Name = "ManaSpark";          Damage = 12; Rare = "White";    Station = "WorkBenches";          Signature = "Kindle" },
+    @{ Name = "StarlitWand";        Damage = 22; Rare = "Blue";     Station = "Anvils";               Signature = "Star Tithe" },
+    @{ Name = "WellspringTome";     Damage = 42; Rare = "Orange";   Station = "Anvils";               Signature = "Overfill" },
+    @{ Name = "ArcaneSiphon";       Damage = 58; Rare = "LightRed"; Station = "MythrilAnvil";         Signature = "Siphon" },
+    @{ Name = "RecursionScepter";   Damage = 66; Rare = "Pink";     Station = "MythrilAnvil";         Signature = "Recursion" },
+    @{ Name = "Loopstaff";          Damage = 82; Rare = "Lime";     Station = "MythrilAnvil";         Signature = "Loop" },
+    @{ Name = "BoundlessOrb";       Damage = 96; Rare = "Yellow";   Station = "MythrilAnvil";         Signature = "Singularity" },
+    @{ Name = "CodexOfTheInfinite"; Damage = 84; Rare = "Red";      Station = "LunarCraftingStation"; Signature = "Perpetual" })
+$hjson = Read-File (Join-Path $repoRoot "en-US.hjson")
+$previousPerCast = 0
+foreach ($w in $ladder) {
+    $src = Read-File (Join-Path $magic "$($w.Name).cs")
+    if ($src -notmatch "class $($w.Name)\s*:\s*InfinityWeapon") { throw "$($w.Name) must be an InfinityWeapon." }
+    if ($src -notmatch "Item\.damage = $($w.Damage);") { throw "$($w.Name) must declare Item.damage = $($w.Damage); in plain sight." }
+    if ($src -notmatch "rare: ItemRarityID\.$($w.Rare)\b") { throw "$($w.Name) is $($w.Rare) (its stage)." }
+    if ($src -notmatch "\.AddTile\(TileID\.$($w.Station)\)") { throw "$($w.Name) is made at the $($w.Station) (its stage)." }
+    if ($src -notmatch "SignatureName => `"$($w.Signature)`";" -or $src -notmatch 'SignatureText => "[^"]{20,}";') { throw "$($w.Name) names and describes its signature ($($w.Signature))." }
+    if (-not (Test-Path (Join-Path $magic "$($w.Name).png"))) { throw "$($w.Name).png is missing; run tools\gen_items.ps1." }
+    if ($hjson -notmatch "$($w.Name)\s*:\s*\{" -and $hjson -notmatch "$($w.Name)\.DisplayName") { throw "en-US.hjson has no entry for $($w.Name)." }
+
+    # What a cast is worth only climbs (the Codex fires three bolts).
+    $perCast = if ($w.Name -eq "CodexOfTheInfinite") { $w.Damage * 3 } else { $w.Damage }
+    if ($perCast -le $previousPerCast) { throw "$($w.Name) is worth $perCast a cast, not more than the rung before ($previousPerCast): the ladder only climbs." }
+    $previousPerCast = $perCast
+}
+if ($base -notmatch 'public abstract class InfinityWeapon : ModItem' -or $base -notmatch 'new TooltipLine\(Mod, "EterniaInfinitySignature", \$"SIGNATURE - \{SignatureName\}: \{SignatureText\}"\)') {
+    throw "InfinityWeapon puts the signature on the tooltip, the shields' way."
+}
+if ($base -notmatch 'Item\.shoot = ModContent\.ProjectileType<ManaBolt>\(\);') { throw "Every Infinity weapon fires the ManaBolt." }
+
+# --- 2. Every signature is DONE --------------------------------------------------------------------------
+$spark = Read-File (Join-Path $magic "ManaSpark.cs")
+if ($spark -notmatch 'public override void ModifyManaCost\(Player player, ref float reduce, ref float mult\)' -or $spark -notmatch 'if \(casts % FreeEvery == FreeEvery - 1\)\s*\{\s*mult = 0f;' -or $spark -notmatch 'casts\+\+;') { throw "Kindle: every fifth cast costs nothing (counted on the casts actually made)." }
+$tome = Read-File (Join-Path $magic "WellspringTome.cs")
+if ($tome -notmatch 'player\.statMana \+ player\.GetManaCost\(Item\) >= player\.statManaMax2' -or $tome -notmatch 'full \|\| Brimming\(player\)') { throw "Overfill: full BEFORE the cast (the mana is already paid in Shoot), or brimming." }
+if ($bolt -notmatch 'case Well:\s*if \(Projectile\.ai\[1\] >= 1f\)\s*\{\s*Projectile\.penetrate \+= OverfillPierce;') { throw "The overfilled bolt pierces two more." }
+$scepter = Read-File (Join-Path $magic "RecursionScepter.cs")
+if ($scepter -notmatch 'float shards = Brimming\(player\) \? 3f : 2f;') { throw "Recursion splits in two, in three when brimming." }
+if ($bolt -notmatch 'case Recursion when killed:\s*Split\(' -or $bolt -notmatch 'Type,\s*damage,\s*Projectile\.knockBack \* 0\.5f,\s*Projectile\.owner,\s*Shard\);') { throw "A killing recursion bolt splits into Shards (which never split again)." }
+$loopstaff = Read-File (Join-Path $magic "Loopstaff.cs")
+if ($loopstaff -notmatch 'float refund = player\.GetManaCost\(Item\) / 2;') { throw "A caught Loop hands back half its cost." }
+if ($bolt -notmatch 'case Loop:\s*// Out and back[^\n]*\s*Projectile\.penetrate = -1;\s*Projectile\.usesLocalNPCImmunity = true;') { throw "The Loop strikes on both passes (local immunity, no pierce limit)." }
+$orb = Read-File (Join-Path $magic "BoundlessOrb.cs")
+if ($orb -notmatch 'int every = Overloaded\(player\) \? SingularityEveryOverloaded : SingularityEvery;' -or $orb -notmatch 'ModContent\.ProjectileType<ManaSingularity>\(\)') { throw "The orb looses a singularity every sixth cast, every third in the Overload." }
+$codex = Read-File (Join-Path $magic "CodexOfTheInfinite.cs")
+if ($codex -notmatch 'public override float EchoFractionFor\(Player player, float fraction\) => 1f;' -or $codex -notmatch 'for \(int i = 0; i < Bolts; i\+\+\)') { throw "The Codex fires three bolts and its echo carries the whole spell." }
+if ($echo -notmatch 'fraction = weapon\.EchoFractionFor\(owner, fraction\);') { throw "The echo asks the weapon what it carries." }
+
+# --- 3. The well is fed through the mechanic, and an echo never pays -------------------------------------
+if ($mage -notmatch 'public void FeedOverflow\(float amount\)\s*\{\s*if \(!IsActiveInfinityMage\(\) \|\| Overloaded\)\s*\{\s*return;\s*\}\s*AddOverflow\(amount\);') { throw "FeedOverflow is sealed under the Overload and goes through AddOverflow (the tree's multipliers)." }
+if ($bolt -notmatch 'case Star when killed && !IsEcho:\s*GiveMana\(owner, StarTitheMana\);\s*mage\.FeedOverflow\(StarTitheOverflow\);') { throw "Star Tithe: a kill hands back mana and feeds the well -- never from an echo." }
+if ($bolt -notmatch 'case Siphon when !IsEcho:\s*GiveMana\(owner, SiphonMana\);\s*mage\.FeedOverflow\(SiphonOverflow\);') { throw "Siphon: a hit hands back mana and feeds the well -- never from an echo." }
+if ($bolt -notmatch 'Projectile\.owner == Main\.myPlayer && !IsEcho && Projectile\.ai\[2\] > 0f') { throw "A caught Loop refunds on the owner's client only, and never an echo's." }
+if ($bolt -notmatch 'if \(Projectile\.owner != Main\.myPlayer\)\s*\{\s*return;\s*\}') { throw "The bolt's economy moves on the owner's client only." }
+# Signature shapes are set on EVERY client (ai travels; OnSpawn only runs where the bolt was cast).
+if ($bolt -match 'public override void OnSpawn' -or $bolt -notmatch 'if \(Projectile\.localAI\[0\] == 0f\)\s*\{\s*Projectile\.localAI\[0\] = 1f;\s*Setup\(\);') { throw "The bolt's signature shape is set on the first tick of every client, not in OnSpawn." }
+
+# --- 4. The singularity: pulls where NPCs live, strikes from the owner, never on contact -----------------------
+if ($sing -notmatch 'public override bool\? CanDamage\(\) => false;') { throw "The singularity never strikes on contact: the burst is the blow." }
+if ($sing -notmatch 'if \(Main\.netMode == NetmodeID\.MultiplayerClient\)\s*\{\s*return;\s*\}') { throw "The pull moves NPCs only where they are simulated (server or single player)." }
+if ($sing -notmatch 'npc\.boss') { throw "Bosses are never dragged." }
+if ($sing -notmatch 'if \(Projectile\.owner != Main\.myPlayer\)\s*\{\s*return;\s*\}\s*int damage = System\.Math\.Max\(1, \(int\)\(Projectile\.damage \* BurstMult\)\);') { throw "The burst strikes from the owner's client, for three times the spell." }
+
+# --- 5. Sprites and names ----------------------------------------------------------------------------------------------------
+foreach ($png in @("Content\Projectiles\ManaBolt.png", "Content\Projectiles\ManaSingularity.png", "Content\Items\Weapons\Promotion\InfinityTome.png")) {
+    if (-not (Test-Path (Join-Path $repoRoot $png))) { throw "$png is missing; run the generators." }
+}
+$bolts = Read-File (Join-Path $repoRoot "tools\gen_bolts.ps1")
+if ($bolts -notmatch "n='ManaBolt'" -or $bolts -notmatch "n='ManaSingularity'") { throw "The two projectiles are drawn by tools\gen_bolts.ps1." }
+if ($hjson -notmatch 'ManaBolt\.DisplayName: Mana Bolt' -or $hjson -notmatch 'ManaSingularity\.DisplayName: Mana Singularity') { throw "The projectiles have their names in the hjson (so tML does not add them itself)." }
+$tomeReward = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Promotion\InfinityTome.cs")
+if ($tomeReward -notmatch '"ETERNIA/Content/Items/Weapons/Promotion/InfinityTome"') { throw "The Infinity Tome wears its own art, not the Cursed Apprentice Tome's." }
+$gen = Read-File (Join-Path $repoRoot "tools\gen_items.ps1")
+$materialsBlock = [regex]::Match($gen, '\$materials = \[ordered\]@\{([\s\S]+?)\n\}').Groups[1].Value
+foreach ($key in @("ManaSpark", "Starlit", "Wellspring", "ArcaneSiphon", "Recursion", "Loopstaff", "BoundlessOrb", "Infinite", "InfinityTome")) {
+    # In MATERIALS (matched first), or 'Spark' and 'Arc' win: the Mana Spark came out as the Spark Rod's twin.
+    if ($materialsBlock -notmatch "'$key'=@\(") { throw "tools\gen_items.ps1 must list '$key' among the MATERIALS, or a short material key ('Spark', 'Arc') takes its icon." }
+}
+
+Write-Host "Infinity arsenal source smoke test passed."

@@ -112,7 +112,18 @@ $sprites = @(
     pal=@{ seed=(Tone '4E7A2E' 0.3 0.3); thorn=(Tone '2E4A1E' 0.25 0.3); shine='A8D080' } },
  @{ n='EmberPatch'; dir=(Join-Path $proj 'Warrior'); w=10; h=10; outline='2A0A04'; noRim=@('glow','hot')
     draw={ param($g) Ellipse $g 5 5.6 4.8 3.8 'crust'; Ellipse $g 3.6 3.6 1.6 1.4 'crust'; Seg $g 2 5.6 8 5.4 0.9 'glow'; Seg $g 4 3.2 5.6 7.6 0.8 'glow'; Px $g 6.4 4.4 'hot'; Px $g 3 6.6 'hot' }
-    pal=@{ crust=(Tone '4A2418' 0.2 0.3); glow='FF8020'; hot='FFE080' } }
+    pal=@{ crust=(Tone '4A2418' 0.2 0.3); glow='FF8020'; hot='FFE080' } },
+
+ # ---------------- the Infinity arsenal (2026-09-23) ----------------
+ # A dart of pure mana, drawn near-white: ManaBolt.GetAlpha tints it per signature (star gold,
+ # siphon violet, loop mint...). Points UP; the AI turns it with velocity.ToRotation() + PiOver2.
+ @{ n='ManaBolt'; dir=$proj; w=6; h=14; outline='A8B0C8'; noRim=@('core')
+    draw={ param($g) Dart $g 3 0.4 13.2 5 'body' 'core'; Px $g 3 1.4 'core' }
+    pal=@{ body=(Tone 'EEF2FF' 0.1 0.2); core='FFFFFF' } },
+ # The Boundless Orb's singularity: full colour -- a dark knot inside a bright ring, spun.
+ @{ n='ManaSingularity'; dir=$proj; w=14; h=14; outline='1A2050'; noRim=@('ring','spark')
+    draw={ param($g) Ellipse $g 7 7 6.4 6.4 'halo'; Ellipse $g 7 7 4.6 4.6 'ring'; Ellipse $g 7 7 3 3 'void'; Px $g 7 0.6 'spark'; Px $g 13.4 7 'spark'; Px $g 7 13.4 'spark'; Px $g 0.6 7 'spark'; Px $g 5.6 5.6 'glint' }
+    pal=@{ halo=(Tone '4A60C0' 0.25 0.3); ring='C8D8FF'; void='0E1238'; spark='FFFFFF'; glint='6A80E0' } }
 )
 
 $made=@()

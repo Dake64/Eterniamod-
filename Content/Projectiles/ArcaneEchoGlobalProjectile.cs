@@ -66,7 +66,15 @@ namespace Eternia.Content.Projectiles
 
             mage.LastEchoTick = Main.GameUpdateCount;
 
-            int damage = System.Math.Max(1, (int)(projectile.damage * mage.EchoFraction()));
+            // The weapon may say what its echo carries (the Codex of the Infinite: all of it).
+            float fraction = mage.EchoFraction();
+
+            if (owner.HeldItem?.ModItem is Eternia.Content.Items.Weapons.Magic.InfinityWeapon weapon)
+            {
+                fraction = weapon.EchoFractionFor(owner, fraction);
+            }
+
+            int damage = System.Math.Max(1, (int)(projectile.damage * fraction));
 
             Vector2 velocity = projectile.velocity.RotatedBy(Main.rand.NextFloat(-0.12f, 0.12f)) * 0.92f;
 

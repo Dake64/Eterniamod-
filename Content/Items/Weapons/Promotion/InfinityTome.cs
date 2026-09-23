@@ -9,8 +9,10 @@ namespace Eternia.Content.Items.Weapons.Promotion
     {
         protected override string RequiredSubclass => "Infinity Mage";
 
+        // Its own book (the lemniscate on blue, tools/gen_items.ps1); it borrowed the Cursed
+        // Apprentice Tome's art until the Infinity Mage pass (2026-09-23).
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Weapons/Magic/CursedApprenticeTome";
+            "ETERNIA/Content/Items/Weapons/Promotion/InfinityTome";
 
         public override void SetDefaults()
         {

@@ -112,6 +112,19 @@ namespace Eternia.Content.Players
             AddOverflow(InfinityOverflow.GainForCast(item.mana));
         }
 
+        // A weapon's signature feeding the well directly (the Starlit Wand's tithe, the Arcane
+        // Siphon's drink). Sealed under the Overload, like a cast; the tree's and the hooks'
+        // multipliers apply, like a cast.
+        public void FeedOverflow(float amount)
+        {
+            if (!IsActiveInfinityMage() || Overloaded)
+            {
+                return;
+            }
+
+            AddOverflow(amount);
+        }
+
         private void AddOverflow(float amount)
         {
             if (amount <= 0f || OverflowFull)

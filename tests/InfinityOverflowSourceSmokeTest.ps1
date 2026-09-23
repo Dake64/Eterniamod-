@@ -123,7 +123,8 @@ if ($spawn -notmatch 'source is not EntitySource_ItemUse') { throw "Only a spell
 if ($spawn -notmatch 'projectile\.aiStyle == ProjAIStyleID\.HeldProjectile' -or $spawn -notmatch 'projectile\.minion \|\| projectile\.sentry') { throw "Held beams, minions and sentries are never echoed." }
 if ($spawn -notmatch 'mage\.LastEchoTick == Main\.GameUpdateCount' -or $spawn -notmatch 'mage\.LastEchoTick = Main\.GameUpdateCount;') { throw "One echo per spell: a spread's bolts share a tick." }
 if ($spawn -notmatch 'projectile\.ai\[0\],\s*projectile\.ai\[1\],\s*projectile\.ai\[2\]\);') { throw "The echo carries the spell's own ai (a bolt that was fire echoes as fire)." }
-if ($spawn -notmatch 'mage\.EchoFraction\(\)') { throw "The echo's share is the mechanic's (base + hook + Twin Cast)." }
+if ($spawn -notmatch 'float fraction = mage\.EchoFraction\(\);') { throw "The echo's share is the mechanic's (base + hook + Twin Cast)." }
+if ($spawn -notmatch 'is Eternia\.Content\.Items\.Weapons\.Magic\.InfinityWeapon weapon\)\s*\{\s*fraction = weapon\.EchoFractionFor\(owner, fraction\);') { throw "An Infinity weapon may say what its echo carries (the Codex: all of it)." }
 if ($echo -notmatch 'SendExtraAI' -or $echo -notmatch 'ReceiveExtraAI') { throw "The echo's look travels with the projectile." }
 
 # --- 7. Multiplayer: the Overload travels; a remote copy never decides ------------------------------------------

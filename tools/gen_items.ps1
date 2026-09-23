@@ -45,6 +45,8 @@ $materials = [ordered]@{
   'Vortex'=@('2A6A70','80FFE0','103038'); 'Wind'=@('B8C8D0','FFFFFF','58686E'); 'Gale'=@('B8C8D0','FFFFFF','58686E'); 'Hurricane'=@('8AA0B0','E0FFFF','3A4A56'); 'Falcon'=@('8A6A40','F0E0B0','3A2A14'); 'Hunter'=@('5A6E3A','C9E08A','2E3A1E'); 'Hunt'=@('5A6E3A','C9E08A','2E3A1E'); 'Eagle'=@('8A6A40','F0E0B0','3A2A14'); 'Whisper'=@('B8C8D0','FFFFFF','58686E')
   'Iron'=@('8A8A92','C8CCD2','3E3E44'); 'Steel'=@('7A8A9A','C8D8E8','303A44'); 'Scrap'=@('7A5A3A','C08048','3A2A18'); 'Wooden'=@('8A6A42','C8A070','4A3416'); 'Wood'=@('8A6A42','C8A070','4A3416'); 'Leather'=@('8B4A20','C08048','3A1E0C'); 'Padded'=@('9A8A6A','D8C8A8','4A4030'); 'Training'=@('8A6A42','C8A070','4A3416'); 'Practice'=@('8A6A42','C8A070','4A3416'); 'Beginner'=@('6A5A4A','C0B0A0','2A2018'); 'Apprentice'=@('6A6A9A','C0C0FF','2A2A4A'); 'Initiate'=@('5A4A6A','C0A0E0','241C30'); 'Prototype'=@('8A9AA0','60E0FF','3A4448'); 'Experimental'=@('8A9AA0','60E0FF','3A4448'); 'Ancient'=@('8A7A5A','F0D090','3A3020'); 'Damaged'=@('6A5A50','C08040','2A2420')
   'Alpha'=@('C89860','FFD060','5A3A18'); 'Feral'=@('C07A30','F8F0E0','5A3010'); 'Savage'=@('C86A20','F8F0E0','5A2A08'); 'Beast'=@('C89860','F0E0C0','5A3A18'); 'Wolf'=@('6E7A8A','F0B030','2A2E36'); 'Boar'=@('7A4A32','F4ECD4','2E1A12'); 'Ursine'=@('5A3A24','F0C040','1E140C'); 'Sabertooth'=@('C08A46','FFFFFF','4A2E14'); 'Raptor'=@('4E8A3E','F0E040','1C3418'); 'Wyrm'=@('4A3A8A','F0F060','1A1030'); 'Pack'=@('C89860','F0E0C0','5A3A18')
+  # the Infinity arsenal (2026-09-23): names, not materials, but they must beat 'Spark' and 'Arc'
+  'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
 $nouns = [ordered]@{
@@ -127,7 +129,8 @@ function Shp-Book($g,$n,$w,$h){
   Box $g 1 ($h-2.4) ($w-2) ($h-1.4) 'light'
   Seg $g 2.2 2 2.2 ($h-2.5) 0.8 'dark'
   $cx=$w/2+0.5; $cy=$h/2-0.5
-  if ($n -match 'Necro|Death|Dead|Lich|Grimoire|Codex') { Ellipse $g $cx $cy 2.4 2.6 'a'; Px $g ($cx-1) $cy 'dark'; Px $g ($cx+1) $cy 'dark'; Box $g ($cx-1) ($cy+1.6) ($cx+1) ($cy+2) 'dark' }
+  if ($n -match 'Infinite|InfinityTome') { Ellipse $g ($cx-1.7) $cy 1.6 1.3 'a'; Ellipse $g ($cx+1.7) $cy 1.6 1.3 'a'; Px $g ($cx-1.7) $cy 'm'; Px $g ($cx+1.7) $cy 'm' }   # the Infinity Mage's books: a lemniscate, not a skull
+  elseif ($n -match 'Necro|Death|Dead|Lich|Grimoire|Codex') { Ellipse $g $cx $cy 2.4 2.6 'a'; Px $g ($cx-1) $cy 'dark'; Px $g ($cx+1) $cy 'dark'; Box $g ($cx-1) ($cy+1.6) ($cx+1) ($cy+2) 'dark' }
   elseif ($n -match 'Five|Elemental|Arcane') { foreach ($a in 0,72,144,216,288) { $r=[Math]::PI*$a/180; Px $g ($cx+2.6*[Math]::Cos($r-1.57)) ($cy+2.6*[Math]::Sin($r-1.57)) 'a' }; Px $g $cx $cy 'a' }
   elseif ($n -match 'Magma|Ember|Fire') { Poly $g @(($cx-2),($cy+2),$cx,($cy-3),($cx+2),($cy+2)) 'a' }
   else { Seg $g $cx ($cy-3) $cx ($cy+3) 0.9 'a'; Seg $g ($cx-2.5) $cy ($cx+2.5) $cy 0.9 'a' }

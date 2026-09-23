@@ -17,6 +17,53 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - El arsenal del Infinito: ocho armas de mana puro, cada una con su firma
+
+- El Elementalista tiene 14 bastones y el Mago Maldito 11; el Mago del Infinito -- el Mago de
+  siempre, mejorado -- no tenia ninguna: su escalera era "cualquier baston vanilla". Lo sigue
+  siendo (el pozo y el eco funcionan con todo), pero ahora tiene OCHO armas de mana puro, una por
+  etapa, cada una arma magica normal para cualquiera (sin candado de subclase) con una FIRMA en
+  su tooltip (el patron de los escudos) que rinde mas dentro del pozo:
+    1. MANA SPARK (12, blanca; madera + 3 estrellas) -- KINDLE: cada quinto lanzamiento gratis.
+    2. STARLIT WAND (22, azul; estrellas + zafiros) -- STAR TITHE: cada muerte devuelve 10 de
+       mana (Mago del Infinito: y 4 de Overflow).
+    3. WELLSPRING TOME (42, naranja; libro + infernal + estrellas) -- OVERFILL: lanzado con el
+       mana lleno (o con el pozo rebosando) atraviesa dos enemigos mas.
+    4. ARCANE SIPHON (58, rojo claro; almas de luz y noche + cristal) -- SIPHON: cada golpe
+       devuelve 2 de mana (y 1 de Overflow); golpea a dos.
+    5. RECURSION SCEPTER (66, rosa; Hallowed + almas de vista) -- RECURSION: el rayo que mata se
+       parte en dos esquirlas que buscan (tres con el pozo rebosando); no se vuelven a partir.
+    6. LOOPSTAFF (82, lima; clorofita + ectoplasma) -- LOOP: el rayo va y VUELVE atravesando a
+       los enemigos (golpea en los dos pasos); atrapado, devuelve la mitad de su mana.
+    7. BOUNDLESS ORB (96, amarillo; espectral + Nullsteel) -- SINGULARITY: cada sexto
+       lanzamiento suelta una singularidad que arrastra y revienta por el triple (cada tercero
+       durante la Sobrecarga).
+    8. CODEX OF THE INFINITE (84 x3, rojo; luminita + nebulosa) -- PERPETUAL: tres rayos en
+       abanico; durante la Sobrecarga su eco lleva el hechizo ENTERO, no un tercio.
+- Un proyectil para todo el arsenal (ManaBolt, etiquetado por firma en ai[0], un dardo casi
+  blanco teñido por firma) y la singularidad (ManaSingularity). Reglas: la forma de cada firma
+  se fija en el PRIMER TICK de cada cliente (OnSpawn solo corre donde se lanzo); un ECO golpea
+  pero NUNCA PAGA (ni diezmo, ni sifon, ni reembolso: la economia se duplicaria); el mana y el
+  Overflow se mueven solo en el cliente del dueño; la singularidad arrastra NPCs solo donde se
+  simulan (servidor o un jugador), nunca a jefes, nunca golpea por contacto y revienta desde el
+  dueño. El pozo se alimenta por `FeedOverflow` (sellado bajo la Sobrecarga, con los
+  multiplicadores del arbol). El eco pregunta al arma cuanto lleva (`EchoFractionFor`).
+- Sprites: iconos por gen_items (una vara, una varita con estrella, dos libros, dos bastones,
+  un cetro, un orbe); los libros del Infinito llevan una lemniscata en vez de la calavera que el
+  generador daba a todo "Codex". El INFINITY TOME (la recompensa de promocion) por fin tiene arte
+  propio (usaba el del Cursed Apprentice Tome). Proyectiles por gen_bolts. Nombres en el hjson,
+  proyectiles incluidos (para que tML no los añada solo).
+- Trampa encontrada: las claves de paleta del generador estan en dos tablas (materiales, que se
+  miran primero, y sustantivos); puesta entre los sustantivos, "ManaSpark" perdia contra el
+  material "Spark" y salia gemela del Spark Rod -- que a su vez cambiaba de tono por la regla
+  anti-duplicados. Las claves del arsenal van en MATERIALES (el test lo exige).
+- Test nuevo: InfinityArsenalSourceSmokeTest (escalera de daño y rareza que solo sube, estacion
+  por etapa, cada firma nombrada, descrita Y hecha, el pozo alimentado por la mecanica, el eco
+  que no paga, la forma en el primer tick, la singularidad, sprites, nombres, el tomo con arte
+  propio, las claves en materiales). Rotos: el eco pagando el diezmo, el overfill leyendo el
+  mana despues de pagar, la singularidad arrastrando en un cliente, el Loopstaff por debajo del
+  Siphon y la clave de nuevo entre los sustantivos: los cinco atrapados. Suite 165/165.
+
 ## 2026-09-23 - La familia del pozo: Starwell Charm, Siphon Ring, Overload Core, Infinity Loop, Boundless Covenant
 
 - El Mago del Infinito no tenia ni un accesorio propio. Ahora tiene una FAMILIA que se funde,
