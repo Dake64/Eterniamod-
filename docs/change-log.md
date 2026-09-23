@@ -17,6 +17,34 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-23 - Las guias del Discord, en ingles
+
+- El dueño: "mejor haz que las guias sean en ingles". Las cuatro guias de subclase (Espadachin,
+  Peleador, Guardian, Mago del Infinito) estan traducidas en `docs/en/`, enteras: las mismas
+  secciones, tablas y numeros. Los originales en español siguen en `docs/`; la de progresion ya era
+  inglesa.
+- `tools/discord.ps1`: `$Guides` publica las de `docs/en/`, con titulos sin "(Spanish)". Un post se
+  reconoce por el nombre del archivo, asi que `guides -Yes` EDITO los cinco posts en su sitio (10,
+  19, 20, 24 y 20 mensajes; el ultimo del Espadachin y del Peleador quedo "(end of the guide)", y
+  Discord deja su aviso de "cambio el titulo" en cada post renombrado). Los enlaces y el pie
+  "Source" apuntan a la carpeta de cada guia. `guides` tambien pone al dia la descripcion de
+  `#guides` y la linea de guias del READ FIRST (decian que las guias eran en español): solo si
+  cambian, y el ensayo lo enseña antes.
+- Las guias inglesas dan la ruta real de las teclas (`Settings → Controls → Keybindings → Mod
+  Controls`, la de `FirstSteps.KeybindsPath`); las españolas dicen "Esc → Controles". Y los avisos
+  del Espadachin, como los escribe el juego: `CRIMSON EXECUTION!` (sin "¡") y `NOTHING IN RANGE`
+  desde Plantera.
+- Tablas a Discord: una primera celda con negrita dentro va en negrita entera ("**a **b****"
+  enseñaba los asteriscos; pasaba en la Guardia y en el Rastro).
+- Descripciones, `changelog.txt` y README: las guias estan en ingles, en `#guides` y en GitHub
+  (`docs/en/`), con una linea en el CHANGELOG de la 0.5.
+- Tests: `DiscordToolSourceSmokeTest` (las guias publicadas existen, ninguna es un original en
+  español, ningun titulo ni texto dice Spanish, y `guides` mantiene la descripcion y el READ FIRST)
+  y `ModMetadataSourceSmokeTest` (cada guia de subclase tiene su traduccion, con las mismas
+  secciones `##` y las mismas filas de tabla -- una guia cambiada en un idioma y no en el otro
+  salta --, y el README las enlaza). Cada pin, verificado rompiendolo.
+- `tools/discord.ps1` necesita red: en la sesion de Claude Code se corre fuera del sandbox.
+
 ## 2026-09-23 - El Discord montado: canales, foro de reportes y las guias publicadas en #guides
 
 - El dueño creo el bot (**Eternalbot**), guardo el token en `%USERPROFILE%\.eternia\` (nunca en el

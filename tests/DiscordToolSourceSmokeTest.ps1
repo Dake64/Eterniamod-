@@ -59,6 +59,21 @@ foreach ($param in @('Command', 'Guild', 'Thread', 'Text', 'Tag', 'File', 'Limit
     if ($src -match "(?m)^\s*\`$$param\s*=[^=]") { throw "A variable named `$$param would overwrite the -$param parameter (and its type): rename it." }
 }
 
+# --- 3c. #guides gets the guides in English --------------------------------------------------------------
+# Owner, 2026-09-23: "mejor haz que las guias sean en ingles". Every guide the tool posts exists and
+# none is a Spanish original (a docs\ guide with a docs\en\ translation); no title or text still says
+# Spanish; and 'guides' keeps the other texts about the guides in step (they said "Spanish for now").
+$guideFiles = @([regex]::Matches($src, "File = '([^']+)'") | ForEach-Object { $_.Groups[1].Value })
+if ($guideFiles.Count -lt 5) { throw "The guides table lists the five guides; found $($guideFiles.Count)." }
+foreach ($guideFile in $guideFiles) {
+    if (-not (Test-Path (Join-Path $repoRoot $guideFile))) { throw "The guides table posts $guideFile, which does not exist." }
+    $leaf = Split-Path -Leaf $guideFile
+    if ($guideFile -notmatch '^docs/en/' -and (Test-Path (Join-Path $repoRoot "docs\en\$leaf"))) { throw "$guideFile is a Spanish original: #guides posts docs/en/$leaf." }
+}
+if ($src -match "Title = '[^']*Spanish" -or $src -match 'Spanish for now') { throw "The guides are in English now: no title or text may still say Spanish." }
+$guidesBlock = Get-CommandBlock 'guides'
+if ($guidesBlock -notmatch 'topic = \$GuidesGuidelines' -or $guidesBlock -notmatch 'content = \$ReadFirst') { throw "'guides' keeps the #guides description and READ FIRST's guides line in step." }
+
 # --- 4. The invite never asks for Administrator ------------------------------------------------------------
 $table = [regex]::Match($src, '(?s)\$Permission = \[ordered\]@\{(.*?)\n\}').Groups[1].Value
 if (-not $table) { throw "The bot's permissions are one table (`$Permission)." }

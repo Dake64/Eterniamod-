@@ -68,6 +68,22 @@ foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "doc
     if ($readme -notmatch [regex]::Escape($link)) { throw "The root README (the players' landing page) must link $link." }
     if (-not (Test-Path (Join-Path $repoRoot $link))) { throw "$link is linked from the README but does not exist." }
 }
+# The guides in English (owner, 2026-09-23: "mejor haz que las guias sean en ingles"): every
+# subclass guide has its translation in docs\en\ -- the one the Discord's #guides posts, linked
+# from the README -- and the translation keeps its original's shape: the same "## " sections and
+# the same table rows, so a guide changed in one language and not the other shows up here.
+foreach ($name in @("swordsman-guide.md", "fighter-guide.md", "guardian-guide.md", "infinity-mage-guide.md")) {
+    $englishPath = Join-Path $repoRoot "docs\en\$name"
+    if (-not (Test-Path $englishPath)) { throw "docs\en\$name is missing: the Discord posts the English guides." }
+    $spanish = Get-Content -Raw -Encoding UTF8 (Join-Path $repoRoot "docs\$name")
+    $english = Get-Content -Raw -Encoding UTF8 $englishPath
+    foreach ($shape in @(@{ What = "sections"; Pattern = '(?m)^## ' }, @{ What = "table rows"; Pattern = '(?m)^\s*\|' })) {
+        $inSpanish = [regex]::Matches($spanish, $shape.Pattern).Count
+        $inEnglish = [regex]::Matches($english, $shape.Pattern).Count
+        if ($inSpanish -ne $inEnglish) { throw "docs\en\$name has $inEnglish $($shape.What) and docs\$name $inSpanish -- a guide changed in one language only: update the other." }
+    }
+    if ($readme -notmatch [regex]::Escape("docs/en/$name")) { throw "The root README must link the English guide docs/en/$name." }
+}
 if ($build -notmatch 'buildIgnore = .*\*\.md') { throw "The README and the guides are markdown; buildIgnore must keep *.md out of the .tmod." }
 
 # The .tmod ships whatever buildIgnore does not exclude. docs\ (650 KB) and tests\ (830 KB)

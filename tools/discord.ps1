@@ -24,10 +24,12 @@ COMMANDS
                                    forum with tags and a pinned READ FIRST post), #guides (a read-only
                                    forum, one post per guide), #dev-log (read-only, with a webhook for
                                    GitHub pushes, copied to the clipboard)
-  guides [-Yes]                    the repo's guides (docs\*-guide.md) posted to #guides, one post each:
-                                   tables become lists, every "## " section its own message; a guide
-                                   posted before is EDITED in place (never deleted). The dry run
-                                   writes each post to %USERPROFILE%\.eternia\guides-preview\
+  guides [-Yes]                    the player guides, in English (docs\progression-guide.md and
+                                   docs\en\*-guide.md), posted to #guides, one post each: tables
+                                   become lists, every "## " section its own message; a guide posted
+                                   before is EDITED in place (never deleted), and the forum's text and
+                                   READ FIRST's guides line are kept in step. The dry run writes each
+                                   post to %USERPROFILE%\.eternia\guides-preview\
   reports [-All] [-Limit n]        the bug-report forum, newest first; [NEW] since the last check
   read -Thread <id>                one report in full, with its replies
   announce [-File <path>] [-Yes]   post the release notes (changelog.txt) to #announcements
@@ -180,19 +182,27 @@ function Assert-Channels($cfg) {
 # The guides: the repo's markdown, made into Discord posts
 # ================================================================================================
 
-$GitHubDocs = "https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/docs/"
+$GitHubBlob = "https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/"
+$GitHubDocs = $GitHubBlob + "docs/"
 $MaxChunk = 1900                    # a message holds 2000; the rest is headroom
 $Dot = [string][char]0x00B7
 $Dash = [string][char]0x2014
 
-# One forum post per guide. The Spanish ones say so in the title: the server speaks English.
+# One forum post per guide, all in English (owner, 2026-09-23: "mejor haz que las guias sean en
+# ingles"): the subclass guides are translated in docs/en/, the Spanish originals stay in docs/.
+# A post is known by its file's bare name, so a guide that moved to docs/en/ edits its old post.
 $Guides = @(
-    @{ File = 'docs/progression-guide.md';   Title = 'Start here: first steps and progression';    Tags = @('Getting started');   Pin = $true },
-    @{ File = 'docs/swordsman-guide.md';     Title = 'Swordsman guide (Spanish)';                  Tags = @('Warrior') },
-    @{ File = 'docs/fighter-guide.md';       Title = 'Fighter guide (Spanish)';                    Tags = @('Warrior') },
-    @{ File = 'docs/guardian-guide.md';      Title = 'Guardian guide (Spanish)';                   Tags = @('Warrior') },
-    @{ File = 'docs/infinity-mage-guide.md'; Title = 'Infinity Mage guide (Spanish, in progress)'; Tags = @('Mage', 'In progress') }
+    @{ File = 'docs/progression-guide.md';      Title = 'Start here: first steps and progression'; Tags = @('Getting started');   Pin = $true },
+    @{ File = 'docs/en/swordsman-guide.md';     Title = 'Swordsman guide';                         Tags = @('Warrior') },
+    @{ File = 'docs/en/fighter-guide.md';       Title = 'Fighter guide';                           Tags = @('Warrior') },
+    @{ File = 'docs/en/guardian-guide.md';      Title = 'Guardian guide';                          Tags = @('Warrior') },
+    @{ File = 'docs/en/infinity-mage-guide.md'; Title = 'Infinity Mage guide (in progress)';       Tags = @('Mage', 'In progress') }
 )
+
+# A text as Discord keeps it: one kind of line break, nothing around it (to compare, not to send).
+function Get-Plain([string] $text) {
+    return ("$text" -replace "`r`n", "`n").Trim()
+}
 
 function Split-TableRow([string] $row) {
     $cells = $row.Trim().Trim('|') -split '\|'
@@ -204,7 +214,8 @@ function Split-TableRow([string] $row) {
 # three columns or more.
 function Format-TableRow($cells, $headers) {
     $first = $cells[0]
-    if ($first -and $first -notmatch '^\*\*') { $first = "**$first**" }
+    # (A first cell with bold inside goes bold as a whole: "**a **b****" would show its asterisks.)
+    if ($first -and $first -notmatch '^\*\*') { $first = "**$($first -replace '\*\*', '')**" }
     $rest = @()
     for ($c = 1; $c -lt $cells.Count; $c++) {
         if (-not $cells[$c]) { continue }
@@ -218,8 +229,8 @@ function Format-TableRow($cells, $headers) {
 # one paragraph, list item or quote. The guides are hard-wrapped at ~100 columns and Discord keeps
 # every line break, so a paragraph's lines are joined back into one (as GitHub shows them). Rules
 # become blank lines, level-4 headings bold (Discord draws three levels), links to other docs point
-# at GitHub.
-function ConvertTo-DiscordUnits([string] $markdown) {
+# at GitHub, next to the guide ($linkBase: its folder there).
+function ConvertTo-DiscordUnits([string] $markdown, [string] $linkBase = $GitHubDocs) {
     $lines = $markdown.TrimStart([char]0xFEFF) -split "`r?`n"
     $units = New-Object System.Collections.Generic.List[string]
     $open = $false          # the last unit is a paragraph, item or quote a next line may continue
@@ -247,7 +258,7 @@ function ConvertTo-DiscordUnits([string] $markdown) {
         }
         if ($line -match '^\s*---+\s*$') { $units.Add(''); $open = $false; $i++; continue }
         if ($line -match '^#{4,}\s+(.*)$') { $line = "**$($Matches[1])**" }
-        $line = [regex]::Replace($line, '\]\((?:docs/)?([A-Za-z0-9-]+\.md)\)', { param($m) '](' + $GitHubDocs + $m.Groups[1].Value + ')' })
+        $line = $line -replace '\]\((?:docs/)?([A-Za-z0-9-]+\.md)\)', ('](' + $linkBase + '$1)')
 
         if (-not $line.Trim()) { $units.Add(''); $open = $false; $i++; continue }
 
@@ -339,12 +350,11 @@ Thanks for playing Eternia! One report per post, so each one can be answered and
 
 **Tags:** Bug, Crash, Balance or Suggestion. When a fix ships we tag the post **Fixed** and say in which version.
 
-Guides (Spanish for now): https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
+Guides: in #guides, one post per guide, and on GitHub: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
 "@
 
 $GuidesGuidelines = @"
-The player guides, one post per guide. Read-only: questions and reports go to #bug-reports.
-The subclass guides are in Spanish for now; the progression guide is in English.
+The player guides, in English, one post per guide. Read-only: questions and reports go to #bug-reports.
 "@
 
 # ================================================================================================
@@ -615,9 +625,10 @@ switch ($Command) {
         $plan = @()
         foreach ($guide in $Guides) {
             $key = [IO.Path]::GetFileNameWithoutExtension($guide.File)
-            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File))
+            $folder = $guide.File.Substring(0, $guide.File.LastIndexOf('/') + 1)      # docs/ or docs/en/
+            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File)) ($GitHubBlob + $folder)
             $units.Add('')
-            $units.Add("-# Source: $GitHubDocs$([IO.Path]::GetFileName($guide.File)) $Dot updated $((Get-Date).ToString('yyyy-MM-dd'))")
+            $units.Add("-# Source: $GitHubBlob$($guide.File) $Dot updated $((Get-Date).ToString('yyyy-MM-dd'))")
             $chunks = Join-DiscordChunks $units
             $previewFile = Join-Path $previewDir "$key.txt"
             (@($chunks) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
@@ -627,7 +638,29 @@ switch ($Command) {
             $plan += [pscustomobject]@{ Guide = $guide; Key = $key; Chunks = $chunks; TagIds = $tagList }
         }
 
+        # What else speaks of the guides: the forum's own text and READ FIRST's guides line (both
+        # called the subclass guides Spanish). Compared as Discord keeps them; only a change is written.
+        $topicStale = (Get-Plain $forum.topic) -ne (Get-Plain $GuidesGuidelines)
+        if ($topicStale) { "#guides description: updated to the current text." }
+        $readFirstStale = $false
+        if ($cfg.readFirstId) {
+            $readFirstMessage = Invoke-Discord GET "/channels/$($cfg.readFirstId)/messages/$($cfg.readFirstId)"
+            $readFirstStale = (Get-Plain $readFirstMessage.content) -ne (Get-Plain $ReadFirst)
+            if ($readFirstStale) { "READ FIRST (in #bug-reports): EDITED in place to the current text (its guides line)." }
+        }
+
         if (-not $Yes) { "DRY RUN -- nothing was posted. Run again with -Yes to post them."; break }
+
+        if ($topicStale) {
+            Invoke-Discord PATCH "/channels/$($cfg.guidesForumId)" @{ topic = $GuidesGuidelines } | Out-Null
+            "Updated: the #guides description."
+        }
+        if ($readFirstStale) {
+            # A forum post goes to sleep after a while; a sleeping post takes no edits.
+            Invoke-Discord PATCH "/channels/$($cfg.readFirstId)" @{ archived = $false } | Out-Null
+            Invoke-Discord PATCH "/channels/$($cfg.readFirstId)/messages/$($cfg.readFirstId)" @{ content = $ReadFirst; allowed_mentions = @{ parse = @() } } | Out-Null
+            "Updated: READ FIRST."
+        }
 
         foreach ($item in $plan) {
             $guide = $item.Guide

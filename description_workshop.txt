@@ -37,11 +37,11 @@ FIRST STEPS (new characters)
   until your Soul is active.
 
 GUIDES
-There is no wiki yet; the guides live on GitHub (Spanish for now) and the mod's in-game info page
-links there ("Visit the Mod's Homepage"):
+There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel,
+and on GitHub, where the mod's in-game info page links ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-  (the Swordsman, Fighter, Guardian and Infinity Mage guides are docs/swordsman-guide.md,
-  docs/fighter-guide.md, docs/guardian-guide.md and docs/infinity-mage-guide.md there).
+  (the Swordsman, Fighter, Guardian and Infinity Mage guides are docs/en/swordsman-guide.md,
+  docs/en/fighter-guide.md, docs/en/guardian-guide.md and docs/en/infinity-mage-guide.md there).
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
@@ -86,6 +86,7 @@ CHANGELOG
   an armour ladder (Manaweave, Everflow, Boundless); an accessory family that fuses (Starwell
   Charm to Boundless Covenant); eight weapons of pure mana, each with a signature.
 - Saves give back the points spent on generated path nodes that a rewritten branch removed.
+- The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,

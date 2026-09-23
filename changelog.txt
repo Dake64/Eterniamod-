@@ -14,8 +14,10 @@
   half the well after it, the Moon Lord all of it. Its passive branch is written to a new
   keystone (Perpetuum; Endless Well's points come back), three armour sets (Manaweave,
   Everflow, Boundless), an accessory family that fuses (Starwell Charm to Boundless Covenant)
-  and eight weapons of pure mana, each with a signature. The full guide is on GitHub.
+  and eight weapons of pure mana, each with a signature. Its full guide is in the Discord.
 - Saves give back the points spent on passive nodes that a rewritten branch removed.
+- The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage):
+  one post each in the Discord's #guides channel, and on GitHub.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

@@ -32,9 +32,10 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
    - **#bug-reports**: un foro — cada reporte es un post; etiquetas Bug, Crash, Balance,
      Suggestion y **Fixed** (solo los moderadores ponen Fixed); una etiqueta obligatoria; las
      reglas de cómo reportar y un post fijado **READ FIRST**, todo en inglés;
-   - **#guides**: un foro de solo lectura, un post por guía (la de progresión, fijada, y las de
-     Espadachín, Peleador, Guardián y Mago del Infinito), con etiquetas Getting started, Warrior,
-     Mage e In progress. `guides` convierte el markdown al formato de Discord: une los párrafos
+   - **#guides**: un foro de solo lectura, un post por guía, **en inglés** (la de progresión,
+     fijada, y las de Espadachín, Peleador, Guardián y Mago del Infinito, traducidas en
+     `docs/en/`), con etiquetas Getting started, Warrior, Mage e In progress. `guides` convierte
+     el markdown al formato de Discord: une los párrafos
      (las guías están cortadas a unas 100 columnas y Discord respeta cada salto), las tablas pasan a
      listas (Discord no dibuja tablas), cada sección `##` es un mensaje (máximo 1 900 caracteres) y
      los enlaces a otras guías apuntan a GitHub. Una guía ya publicada se **edita en su sitio**
@@ -52,7 +53,9 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
 - Al arreglar un reporte → Claude te enseña la respuesta ("Fixed in 0.X") y la etiqueta; con tu
   "sí" las pone.
 - "**Actualiza las guías del Discord**" (tras cambiar una guía) → `guides` en seco y luego `-Yes`:
-  edita los posts, no crea duplicados.
+  edita los posts, no crea duplicados. Una guía de subclase vive en dos idiomas: el original en
+  español en `docs/` y la traducción que publica el Discord en `docs/en/`; se cambian las dos
+  (`ModMetadataSourceSmokeTest` compara sus secciones y sus filas de tabla).
 
 ## Reglas
 
@@ -85,7 +88,10 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
 ## Estado (23-09-2026)
 
 Montado en **Eternia Mod Discord**: bot **Eternalbot**; categoría ETERNIA con `#bug-reports`
-(foro, READ FIRST fijado), `#guides` (las cinco guías publicadas: 10, 20, 21, 24 y 20 mensajes) y
-`#dev-log` (webhook de GitHub creado; su URL se pega en el repo → Settings → Webhooks). El
-`#announcements` que ya existía se dejó donde estaba, con permiso para que el bot publique. Los
-ids viven en `%USERPROFILE%\.eternia\discord.json`.
+(foro, READ FIRST fijado), `#guides` (las cinco guías publicadas, en inglés desde el mismo 23-09:
+10, 19, 20, 24 y 20 mensajes) y `#dev-log` (webhook de GitHub creado; su URL se pega en el repo →
+Settings → Webhooks). El `#announcements` que ya existía se dejó donde estaba, con permiso para
+que el bot publique. Los ids viven en `%USERPROFILE%\.eternia\discord.json`.
+
+Desde este equipo, `tools/discord.ps1` necesita salir a la red: en la sesión de Claude Code se
+corre fuera del sandbox (dentro, falla con "No es posible conectar con el servidor remoto").

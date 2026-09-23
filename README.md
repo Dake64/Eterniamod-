@@ -5,7 +5,10 @@ Invocador), subes de nivel con EXP de combate, gastas puntos en stats y en un á
 al matar al Muro de Carne la rama que más alimentaste decide tu **subclase** — cada una con su
 mecánica, su arsenal y su forma de ganar poder.
 
-*The mod's texts are in English; these guides are in Spanish for now.*
+*In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
+[Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md) and
+[Infinity Mage](docs/en/infinity-mage-guide.md) (in progress) — also posted in the Discord's #guides
+channel. The guides below are the Spanish originals.*
 
 ## Estado (0.5)
 
@@ -30,6 +33,9 @@ mecánica, su arsenal y su forma de ganar poder.
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | En proceso (pase hecho, sin jugar): el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+
+Las cuatro de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+**#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo
 
