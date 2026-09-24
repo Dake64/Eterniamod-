@@ -6,9 +6,9 @@ al matar al Muro de Carne la rama que más alimentaste decide tu **subclase** �
 mecánica, su arsenal y su forma de ganar poder.
 
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
-[Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md) and
-[Infinity Mage](docs/en/infinity-mage-guide.md) (in progress) — also posted in the Discord's #guides
-channel. The guides below are the Spanish originals.*
+[Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
+[Infinity Mage](docs/en/infinity-mage-guide.md) and [Cursed Mage](docs/en/cursed-mage-guide.md) (both
+in progress) — also posted in the Discord's #guides channel. The guides below are the Spanish originals.*
 
 ## Estado (0.5)
 
@@ -16,10 +16,11 @@ channel. The guides below are the Spanish originals.*
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
-  avanzada es el **Mago del Infinito** (el Mago de siempre, mejorado): su pase completo está
-  hecho (el pozo, la Sobrecarga Arcana y su eco, el árbol, tres sets, la familia de accesorios y
-  ocho armas), falta jugarlo.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. Las más
+  avanzadas son el **Mago del Infinito** (el Mago de siempre, mejorado: el pozo, la Sobrecarga
+  Arcana y su eco) y el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse): el pase
+  completo de cada uno está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el
+  arsenal), falta jugarlos.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -33,8 +34,9 @@ channel. The guides below are the Spanish originals.*
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | En proceso (pase hecho, sin jugar): el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Mago Maldito](docs/cursed-mage-guide.md) | En proceso (pase hecho, sin jugar): la Corrupción, el Cursed Burst y el Collapse, la Energía, las 13 armas de maldición, armaduras, accesorios, árbol y jefe a jefe |
 
-Las cuatro de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las cinco de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo

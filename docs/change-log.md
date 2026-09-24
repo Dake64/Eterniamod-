@@ -17,6 +17,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (6/6): la guia (espanol e ingles) y las descripciones
+
+- `docs/cursed-mage-guide.md` y su traduccion `docs/en/cursed-mage-guide.md`, con las catorce
+  secciones de las otras guias (que eres, como llegas, la tecla, la Corrupcion, el Burst y el
+  Collapse, los tres niveles, el arbol con sus 19 nodos y PACT OF RUIN, stats, las 13 armas con
+  receta / dano / Energia / Corrupcion / firma, la escalera y la familia, el bucle, errores
+  comunes, y jefe a jefe antes y despues del Muro). Todos los numeros salen del codigo; las dos
+  tienen la misma forma (14 secciones, 75 filas de tabla: `ModMetadata` las compara). Estado: EN
+  PROGRESO hasta que se juegue; lo primero a mirar, la economia de Energia de las armas grandes.
+- README (la guia en los dos idiomas, el estado: el Mago del Infinito y el Mago Maldito son las
+  mas avanzadas), la tabla de guias de `tools/discord.ps1` (un post nuevo en #guides: **no
+  publicado**, espera el si del dueno) y la lista de `ModMetadata` (3 pines, verificados
+  rompiendolos).
+- La 0.5 en las dos descripciones y en `changelog.txt`: el pase del Mago Maldito entero, y el
+  estado ("IN PROGRESS", con el Mago del Infinito: jugables, en balance). Para que entrara en el
+  limite de Workshop se apretaron las lineas del Mago del Infinito, los colores de dano y el
+  balance de espadas: 7548 caracteres (tope 7900). El Mago Maldito sigue EN PROGRESO
+  (`ReleaseState` no cambia): se termina cuando el dueno lo juegue.
+
 ## 2026-09-24 - Mago Maldito (5/6): el arsenal que se lee, y cinco portadas propias
 
 - Revisado el arsenal de maldicion (13 armas: 5 antes del Muro, la recompensa de promocion, 7 de

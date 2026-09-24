@@ -40,8 +40,8 @@ GUIDES
 There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel,
 and on GitHub, where the mod's in-game info page links ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-  (the Swordsman, Fighter, Guardian and Infinity Mage guides are docs/en/swordsman-guide.md,
-  docs/en/fighter-guide.md, docs/en/guardian-guide.md and docs/en/infinity-mage-guide.md there).
+  (the subclass guides are docs/en/swordsman-guide.md, fighter-guide.md, guardian-guide.md,
+  infinity-mage-guide.md and cursed-mage-guide.md there).
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
@@ -58,9 +58,9 @@ STATE OF THE MOD (0.5) -- what works, honestly
   Cursed Mage, Infinity Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner,
   Virtuoso, Beast Tamer, Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The INFINITY MAGE is the furthest along: its whole pass is in (the well, the Arcane Overload
-  and its echo, the tree, three armour sets, an accessory family, eight weapons) -- you can play
-  it now, but its numbers are still being balanced.
+  The INFINITY MAGE and the CURSED MAGE are the furthest along: their whole passes are in (the
+  mechanic, the tree, three armour sets, an accessory family, the arsenal) -- you can play them
+  now, but their numbers are still being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
@@ -78,24 +78,23 @@ CHANGELOG
 - The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
   Infinity and Shadow. The INFINITY MAGE is a subclass of its own again and the Necromancer
   has a route of its own: eighteen subclasses.
-- The INFINITY MAGE, the plain Mage perfected -- playable now, still being balanced: every spell that
-  costs mana fills the WELL, and the fuller it is the harder every spell hits; full, the skill
-  key opens the ARCANE OVERLOAD -- five seconds of free casts, a quarter harder, every spell
-  cast twice (the echo); Plantera leaves half the well after it, the Moon Lord all of it. The
-  Infinity branch is written to a new keystone, PERPETUUM (Endless Well's points come back);
-  an armour ladder (Manaweave, Everflow, Boundless); an accessory family that fuses (Starwell
-  Charm to Boundless Covenant); eight weapons of pure mana, each with a signature.
+- The INFINITY MAGE, the plain Mage perfected -- playable now, still being balanced: spells fill
+  the WELL and the fuller it is the harder they hit; full, the skill key opens the ARCANE
+  OVERLOAD: five seconds of free casts, a quarter harder, every spell cast twice. Its branch to a
+  new keystone (PERPETUUM), three armour sets, an accessory family that fuses, eight weapons.
+- The CURSED MAGE's whole pass -- playable now, still being balanced: the CURSED BURST is the
+  skill key, from 25 Corruption, and rests between uses (it had no rest); the Collapse drains
+  life through any defense (it made you nearly untouchable); worn Corruption counts up to 100; a
+  flask over you shows it all; the Burst shows in multiplayer. Its branch to PACT OF RUIN, three
+  armour sets (Hexbinder, Blightweave, Ruinsworn), a family that fuses into the Covenant of Ruin,
+  and curse weapons that print their Energy cost.
 - Saves give back the points spent on generated path nodes that a rewritten branch removed.
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
-- Damage numbers and each weapon's damage line wear their class's colour (Warrior red-orange,
-  Ranger green, Mage blue, Summoner purple, shields gold; crits deeper) -- built in; with
-  Colored Damage Types loaded, its colours win.
-- Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
-  ring of pixel light, a flash and sparks -- Eternia's own particle system.
+- Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).
+- Census support: the Eternal is in its town NPC checklist. Eternia has its own particles.
 - Weapon balance, from a player's feedback: a sword's thrown slash flies at most once every half
   second, and the early swords hit closer to their tier (they reached 3 to 5 times a vanilla
-  sword of the same stage): Silverlight Rapier 16 -> 10, Corruptor's Ripper 22 -> 16, Soulforged
-  Sabre 46 -> 30, Bloodletter Blade 42 -> 30, Quicksilver Fang 44 -> 32, and more.
+  sword of the same stage): Silverlight Rapier 16 -> 10, Soulforged Sabre 46 -> 30, and more.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,

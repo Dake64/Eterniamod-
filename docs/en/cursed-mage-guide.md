@@ -1,0 +1,357 @@
+# Cursed Mage guide
+
+A complete guide to playing the Cursed Mage from scratch, as if you were watching a video of how
+it's played. Every number comes from the code as of this guide; if the balance is adjusted,
+check them again.
+
+> Status as of 2026-09-24: **the whole pass is in, IN PROGRESS until it's played.** Corruption with
+> its Burst on the skill key and the Collapse that drains, the Curse branch written to its keystone
+> (PACT OF RUIN), the three-set armour ladder, the accessory family that fuses and the arsenal that
+> prints its price are all in 0.5. The numbers are a first proposal: nobody has played them yet.
+> **First thing to watch:** the Energy economy of the big weapons.
+
+---
+
+## 1. What you are
+
+The Cursed Mage is the Mage whose **power and poison are the same thing**. You cast curse spells,
+and each one corrupts you a little more: Corruption makes you hit harder and cast faster, and at
+the same time it takes away defense, life and staying power. Your identity is:
+**cast → raise your Corruption → hit harder the more corrupted you are → detonate it with the
+CURSED BURST before it consumes you.**
+
+- **Curse weapons don't use mana: they use Cursed Energy** (0 to 100, regenerates on its own;
+  §4). Any Mage can use them from the start. Normal magic weapons (vanilla or the mod's) work for
+  you too: they take the damage Corruption gives, but **they don't build it**.
+- **Corruption** goes from 0 to 200 and only exists once you're promoted (§4). Every point is
+  magic damage, cast speed and Energy regen; every point costs defense, max life and damage
+  taken. **Past 175, the Collapse drains your life** (§5).
+- **The Q key, from 25 Corruption, detonates the CURSED BURST** (§5): an explosion around you, by
+  the points spent, with Shadowflame; it empties what you cast and gives you Energy back.
+- On promotion you also get a flat **+20% magic damage** and **−20 max life**.
+- You'll see all of it: over your head there's **a corked flask that fills**: what you wear in
+  dark purple (it never empties), what you cast in bright purple, and **the Collapse line marked
+  on the glass**; past the line it all turns red and pulses. Beside it, a small vial with your
+  Energy; above it **BURST READY**, `BURST IN 4.2 s` or **COLLAPSE**; below it what it's doing to
+  you (`+25% MAGIC  -5 DEF  -20 LIFE`). On your body: a shadow and shadowflame from the halfway
+  mark, blood in the Collapse. In multiplayer, others see your Burst.
+
+## 2. How you become a Cursed Mage
+
+**Before hardmode you are NOT a Cursed Mage** — you're a base Mage. You become one by **killing
+the Wall of Flesh**, and the subclass is decided by your **highest affinity** among the Mage's
+(Elemental, **Curse**, Infinity, Shadow, Arcane).
+
+- To come out a Cursed Mage, your **Curse affinity** must be the highest.
+- You raise it by spending passive points in the **Curse branch** of the Mage's tree.
+- Before the Wall, talk to the **Eternal → "Read my soul"**: it tells you which subclass you're
+  heading for.
+
+> **Throughout pre-hardmode: level the Curse branch.** It's what guarantees you come out a Cursed
+> Mage — and **it already works before the promotion**: its first nodes give magic damage,
+> penetration and crit to any Mage, and the affinity gives **+0.18% magic damage per point** (up to
+> +18%). What the promotion adds is Corruption, the Burst and the other half of every node.
+
+## 3. ⚙️ Required setup (don't skip it)
+
+tModLoader **doesn't bind the skill key automatically**. Go to
+`Esc → Controls → "Class Skill"`. If it's blank, bind a key. Without this, the Burst never fires
+and it looks broken. *(It's everyone's #1 mistake.)*
+
+The Burst had a key of its own (**V**, "Cursed Burst") until 2026-09-24: it's gone. **It's your
+Class Skill**, the same key every subclass uses.
+
+The **P** key opens your menu (Soul / Stats / Passives / Codex in tabs).
+
+## 4. Corruption — how it rises and what it does
+
+A scale from **0 to 200**, in two parts:
+
+| What | How much |
+|---|---|
+| Each curse spell (once promoted) | whatever the weapon says: from **1** (Cursed Apprentice Tome) to **10** (Necronomicon); every weapon prints it on its tooltip |
+| Doom Orb | **+1** per hit of the orb |
+| What you wear (accessories, sets) | a **floor that never drops**; it counts **up to 100** (the top half is only reached by casting) |
+| Silence | what you cast drops **1 per second** (Lingering Hex: 1 every 2 s) |
+
+Hex Weaver (+15%), Hexbinder (+20%) and the Pact Seal / Ruinstone / Covenant (+10%) make every
+cast give more.
+
+**What it gives you, per point:** +0.25% magic damage (Cursed Blood: +0.375%), +0.1% cast speed
+(Doom Bringer: +0.15%), and **faster Energy**:
+
+| Corruption | 0-25 | 26-50 | 51-75 | 76-100 | 101-150 | 151+ |
+|---|---|---|---|---|---|---|
+| Energy per second | 1 | 2 | 4 | 6 | 8 | 12 |
+
+(plus Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, the Talisman family +1 and every milestone
++1). Before the promotion, Energy comes back at a flat **3 per second**.
+
+**What it costs you, per point:** −1 defense every 20 (Withering Curse: half), −1 max life every 5
+(Soul Rot: every 8), and 0.15% more damage taken (Profane Ward: half). At 100 Corruption: **+25%
+magic, +10% speed, −5 defense, −20 life, +15% damage taken.**
+
+## 5. The Q key — the Cursed Burst (and the Collapse)
+
+**CURSED BURST** (Q with 25 Corruption or more):
+
+- Hits **every enemy around you** for **40 + 4 per point of Corruption** (at 100: 440; at 200:
+  840), puts **Shadowflame on it for 4 s**, in a ring of **220 + 1 pixel per point** (at 100:
+  about 20 tiles; at 200: 26). The particle ring reaches exactly the edge: **you see the reach**.
+- **Empties the Corruption you cast** (what you wear stays; Residual Malice keeps a quarter) and
+  **gives you 40 Energy back** (Malediction: 70; +20 with the Blighted Heart / Ruinstone /
+  Covenant, +20 with Sovereign of Ruin, +20 with Ruinsworn).
+- The key **rests 10 s** (7 s from Plantera, 5 s from the Moon Lord; Dark Reprieve −2 s).
+- Its damage is **fixed**: your damage bonuses don't raise it, its multipliers do: the
+  Necronomicon in hand ×1.5, Blight ×1.5, Cataclysmic Pact +20%, the family +25%, Ruinsworn +25%,
+  the tier (§6) and PACT OF RUIN ×2 from over the line.
+
+It always tells you what's happening:
+- `CORRUPTION 12/25` → you're short on Corruption
+- `ON COOLDOWN` → the key is resting
+- `CURSED BURST` → detonated!
+
+**THE COLLAPSE:** from **175** Corruption (190 with Malediction; Blightweave and the Ruinstone /
+Covenant raise it 10 each) the curse **drains 24 life per second**, through any defense and with
+no invincibility frames (the Covenant of Ruin halves it). The Burst brings you down. If you die
+like that, the message says so; on death, what you cast empties.
+
+## 6. The 3 tiers of your mechanic (they grow with the world)
+
+| Tier | Unlocked by | Burst damage | Reach | Q rest |
+|---|---|---|---|---|
+| **Awakened** | Wall of Flesh | ×1 | ×1 | 10 s |
+| **Deepened** | Plantera | **×1.5** | **×1.3** | **7 s** |
+| **Perfected** | Moon Lord | **×2** | **×1.6** | **5 s** |
+
+At Perfected, detonating a dangerous load **clears the room that caused it**.
+
+> 🔔 **How you find out:** when Plantera dies (and later the Moon Lord), about two seconds later
+> the Awakening ceremony plays again with the banner **YOUR MECHANIC DEEPENS** and a line with
+> what the Burst gained; the chat repeats it. It shows only once per character and per tier.
+
+## 7. The passive tree (Curse branch)
+
+Nineteen hand-written nodes and the keystone. They all give their plain Mage share; from Cursed
+Blood on, each one **also** gives a turn of the loop to the promoted Cursed Mage.
+
+| Node | Cost | What it does |
+|---|---|---|
+| Dark Ritual | 1 | +3% magic damage · +1 Energy per second |
+| Forbidden Hex | 1 | +4 magic armor penetration |
+| Cursed Blood | 2 | +15% magic damage · each point of Corruption gives half again the damage |
+| Withering Curse | 2 | +5 penetration · Corruption takes half the defense |
+| Doom Bringer | 3 | +12% magic damage · each point gives half again the speed |
+| Soul Rot | 3 | +5 penetration · Corruption takes 1 life every 8 points, not every 5 |
+| Blight | 3 | +8% magic damage · the Burst hits 50% harder |
+| Malediction | 4 | +8% magic crit · the Burst gives back 70 (not 40) and the Collapse starts at 190 |
+| **Hex Weaver** | 4 | +3% magic damage · every cast gives 15% more Corruption |
+| **Lingering Hex** | 4 | +4 penetration · what you cast drops half as fast |
+| **Unholy Vigor** | 5 | +20 max life · +2 Energy per second |
+| **Black Sacrament** | 5 | +8% magic damage · from 100 Corruption, +10% magic damage |
+| **Grave Tithe** | 5 | +4% magic crit · every magic kill gives back 6 Energy |
+| **Cataclysmic Pact** | 6 | +5 penetration · the Burst hits 20% harder |
+| **Widening Doom** | 6 | +5% magic damage · the Burst reaches 20% further |
+| **Profane Ward** | 6 | +4 defense · the extra damage Corruption makes you take is halved |
+| **Dark Reprieve** | 7 | +20 max life · the Burst rests 2 s less |
+| **Residual Malice** | 7 | +5% magic damage · a quarter of what you cast survives the Burst |
+| **Sovereign of Ruin** | 7 | +4% magic crit · the Burst also inflicts Cursed Inferno and gives back 20 more Energy |
+| **Pact of Ruin** (keystone) | 8 | Over the Collapse line your spells hit **30%** harder, and a Burst detonated from there hits **twice as hard** |
+
+The first eight cost 19 points; the eleven new ones 62 and the keystone 8: **89 in total**.
+
+**Suggested order:** the first eight before the Wall (damage and penetration for any Mage), then
+**Hex Weaver** and **Unholy Vigor** as soon as you promote (climbing and having Energy is
+everything at first), **Black Sacrament** (from 100 you're already paid), **Cataclysmic Pact**,
+**Widening Doom** and **Dark Reprieve** when the Burst becomes your big hit (Plantera), **Profane
+Ward** if you spend a lot of time up top, and the keystone last. **Pact of Ruin has no fixed
+price**: the price is the Collapse itself. (The old one was "+30% magic damage, −40 life" for any
+Mage; if you bought it in the old tree, loading the save gives its 5 points back and you buy it
+again at the summit.)
+
+## 8. Stats — what to raise
+
+**Curse affinity first** (it decides the subclass and gives magic damage). Then **Power** (+0.25%
+all damage per point: it multiplies your spells, though **not the Burst**, whose damage is fixed)
+and **Vitality** (+3 life and +0.05% damage reduction per point): Corruption eats your life and
+the Collapse drains it. **Precision** helps too (+0.1% crit per point). **Focus** only gives mana:
+useful if you alternate with mana staves.
+
+## 9. Weapons by stage — the cursed arsenal
+
+Curse weapons spend **Energy**, not mana: each one prints on its tooltip what a cast costs you,
+what a hit gives back and the Corruption it builds. All of them are crafted (except the promotion
+reward).
+
+| Stage | Weapon (recipe) | Damage · Energy · pace | Corruption | Signature |
+|---|---|---|---|---|
+| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 14 · 3 · 22 t | — | gives 2 Energy back per hit |
+| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 20 · 6 · 24 t | — | pierces 3; gives 2 back per hit |
+| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 10 · 2 · 8 t | — | a rapid stream: every bolt pays its own Energy |
+| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 24 · 8 · 28 t | — | bursts on hit (half damage within 6 tiles); gives back 2 + 1 per enemy caught |
+| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 40 · 18 · 26 t | — | pre-hardmode's big hit: a few casts per full bar |
+| Promotion | **Cursed Apprentice Tome** (the Wall's reward) | 34 · 3 · 20 t | +1 | gives 2 back per hit |
+| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 60 · 6 · 20 t | +2 | gives 3 back per hit |
+| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 68 · 8 · 22 t | +3 | +30% damage above 50 Corruption |
+| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 78 · 10 · 26 t | +4 | bursts on hit, for groups |
+| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 50 · 12 · 30 t | +1 per hit | an orb that chases for 5 s and hits every half second; +0.4% damage per point (+80% at 200) |
+| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 95 · 14 · 24 t | +5 | +50% damage above 150 |
+| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 115 · 16 · 22 t | +8 | pierces 2; +0.3% per point (+60% at 200) |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 140 · 18 · 20 t | +10 | pierces 2; +0.4% per point (+80%); **in hand, the Burst ×1.5** |
+
+Times are ticks per cast (60 = 1 s). The Weak Curse takes 1 Energy off every cast (never below
+1) and the Blood Curse adds 10% damage to them, for any Mage.
+
+**Energy is the leash:** with little Corruption the big weapons get cast little; up top (with the
+nodes, the gear and the Burst's refund) they get cast most of the time. **Tip:** mana is a second
+pool — alternate with a mana staff while your Energy refills.
+
+> **Which boss each weapon is good against, the Codex tells you:** in each boss's **BY RARITY**
+> tab, the **TIME** column is how long the weapon in your hand would take to kill it.
+
+## 10. Armour and accessories
+
+- **Pre-HM:** the mod's Mage set is **Emberweave** (−14% mana cost and a lot of regen: for the
+  mana staves), or vanilla mage sets (Jungle, Meteor).
+- **Hardmode — the Cursed Mage's ladder (three sets):** each one touches **a different part of
+  the loop**, and the set bonus only works if you're a Cursed Mage (the pieces give Mage power to
+  anyone).
+  1. **Hexbinder** (10/14/12 Adamantite or Titanium + 6/8/6 Souls of Night; 27 def, pink rarity)
+     — *the climb*: every cast gives **20% more Corruption** and **+1 Energy per second**. A
+     **crooked witch's hat**, deep violet with its lit buckle. From your first steps into
+     Hardmode.
+  2. **Blightweave** (12/18/14 spectre bars + 10/12/10 Souls of Night; 30 def, yellow rarity) —
+     *the edge*: **+40 worn Corruption** and the **Collapse line 10 points higher**. The tattered
+     green hood. From Plantera.
+  3. **Ruinsworn** (8/12/10 spectre bars + 8/12/10 Nullsteel + 6/8/6 Souls of Fright; 43 def, cyan
+     rarity) — *the Burst*: it hits **25% harder**, reaches **15% further** and gives back **20
+     more Energy**. A black-crimson cowl with bone **horns** and violet-fire eyes. The definitive
+     pre-Moon Lord set.
+- **Accessories — the curse family (fuses into one):**
+
+  ```
+  Cursed Talisman ─┬─ Pact Seal ───────┐
+                   └─ Blighted Heart ──┴─ Ruinstone ─┐
+  Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
+  ```
+
+  - **Cursed Talisman** (Shackle + 8 evil bars + 6 chunks, anvil): **+1 Energy per second** for
+    any Mage; once promoted, 15 worn Corruption. **Works pre-HM.**
+  - **Pact Seal** (Talisman + Sorcerer Emblem + 12 Souls of Night) — *the load*: the Talisman's
+    share, +6% magic, **40 worn Corruption** and 10% more per cast.
+  - **Blighted Heart** (Talisman + Philosopher's Stone + 12 Souls of Fright) — *the Burst, paid in
+    life*: the Talisman's share, +8% magic for **−30 life**, and **the Burst hits 25% harder and
+    gives back 20 more Energy**.
+  - **Ruinstone** (Seal + Heart + 10 ectoplasm; post-Plantera): **both in one slot** (the
+    Talisman counted once) and its own: **the Collapse 10 points higher**.
+  - **Eternal Grimoire** (the Mage capstone, post-Moon Lord): +14% magic, +60 mana, and it serves
+    all four Mage mechanics — for you, 35 worn Corruption.
+  - **Covenant of Ruin** (Ruinstone + Eternal Grimoire + 8 luminite bars, Ancient Manipulator):
+    **the whole family and the capstone on one finger** — +28% magic, +60 mana, everything above,
+    the Grimoire's gifts to the other Mages, and its own: **the Collapse drains at half the
+    rate**. It won't go beside the Boundless Covenant (both carry the Grimoire).
+  - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed**.
+  - **Standalone, pre-HM:** **Weak Curse** (5 evil chunks + 1 fallen star; −1 Energy per cast, 10
+    worn Corruption, −2 defense) and **Blood Curse** (5 chunks + 3 stars; +10% curse damage, 35
+    worn Corruption, −20 life). Any world can make them.
+- **Remember:** what you wear **counts up to 100**. Anything above is wasted.
+- **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
+  Destroyer Emblem, Magic Power potions), magic crit, and **life and defense** (Worm Scarf, Frozen
+  Turtle Shell, Ironskin / Endurance potions): Corruption takes them away.
+
+## 11. 🔁 The combat loop
+
+**The rhythm:** cast curses → Corruption rises → you hit and cast more, Energy comes back faster
+→ **above 25, Q when there's someone to hit**: the Burst detonates what you cast, gives you Energy
+back and drops you to your floor → climb again. What you wear leaves you close to a Burst from the
+first second of every fight.
+
+**Against a boss:** climb to 100-170 and stay there: it's your damage zone. Detonate when the boss
+holds still, or when you get close to the line. **From Plantera** the Burst rests 7 s and hits
+×1.5; **from the Moon Lord**, 5 s and ×2. With **Pact of Ruin**, cross the line on purpose: your
+spells hit 30% harder while the Collapse drains you, and the Burst from there hits twice as hard —
+detonate it before your life runs out.
+
+**Against hordes:** the Burst is your cleaner: at 150 Corruption it reaches about 23 tiles. The
+Forbidden Tome and the Tome of the Abyss burst on hit; the Doom Orb chases on its own.
+
+**When NOT to detonate:** with the boss invulnerable or outside the ring (the Burst spends what you
+cast: you lose its damage and speed while you climb back up).
+
+> 📋 **When the boss dies**, the damage meter grows the **YOUR FIGHT** card: hits taken, damage
+> taken and deaths. If you die a lot, check how long you spent in the Collapse.
+
+## 12. Common mistakes
+
+- ❌ **Q does nothing** → the key is unbound (§3), or you're short on Corruption
+  (`CORRUPTION 12/25`), or it's resting (`ON COOLDOWN`).
+- ❌ **I'm looking for V** → it's gone: the Burst is your Class Skill.
+- ❌ **Corruption doesn't rise** → only **curse weapons** build it, and only once promoted. Mana
+  staves don't raise it.
+- ❌ **I run out of Energy** → the big weapons cost a lot: raise your Corruption (more Energy),
+  detonate (the Burst refunds), or alternate with a mana staff.
+- ❌ **I keep losing life** → you're over the Collapse line: **detonate**.
+- ❌ **I put 150 Corruption on my gear** → what you wear counts up to 100.
+- ❌ **The Burst didn't drop me to zero** → it empties what you cast; what you wear stays (and
+  Residual Malice keeps a quarter).
+- ❌ **I raise Power for the Burst** → its damage is fixed: Power raises your spells, not the Burst.
+- ❌ **I died up top** → on death, what you cast empties. Vitality and Profane Ward help you hold on.
+
+---
+
+## 13. Progression by boss — PRE-HARDMODE
+
+> ⚠️ **Before the Wall you are NOT a Cursed Mage yet** — you're a base Mage. You have no Corruption
+> and no Burst: only Energy (3 per second, plus the Talisman). But **the Curse branch is already
+> yours**: its first nodes are magic damage and penetration for any Mage, and the affinity gives
+> magic damage. Your only pre-HM goal: **raise your Curse affinity** to come out a Cursed Mage.
+
+| Boss | Weapon | Armour | Accessories |
+|---|---|---|---|
+| **King Slime** | **Initiate's Grimoire** (wood + cobweb) or the Eternal's Apprentice Wand | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
+| **Eye of Cthulhu** | Initiate's Grimoire + a mana staff (two pools) | Vanilla | Band of Starpower, **Weak Curse** (−1 Energy per cast) |
+| **Eater / Brain** | **Void Rod** / **Eclipse Staff** from their bars | Vanilla / Jungle | Weak Curse, **Cursed Talisman** (Shackle + bars + chunks) |
+| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | **Emberweave** (for the mana) | Cursed Talisman, Blood Curse |
+| **Skeletron** | Forbidden Tome | Emberweave | Cursed Talisman, Obsidian Skull |
+| **Deerclops** | Forbidden Tome, Water Bolt | Emberweave | Cursed Talisman |
+| **Prototype-01** (the mod's boss) | Forbidden Tome / Demon Scythe | Emberweave | Cursed Talisman, Mana Flower, boots + balloon |
+| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, a mana staff between bars | Emberweave | Cursed Talisman, Magic Power potions |
+
+**How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
+once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
+10 Damaged Circuit. It's the close of pre-hardmode.
+
+> ✨ **When you kill the Wall you become a Cursed Mage** and receive the **Cursed Apprentice Tome
+> (34 / 20 t, 3 Energy, +1 Corruption)**. Corruption, the Burst and the other half of the nodes
+> start here.
+
+---
+
+## 14. Progression by boss — HARDMODE
+
+> Now you ARE a Cursed Mage: you have Corruption, the Burst and the Collapse. Your mechanic's
+> unlocks: **Deepened when you kill Plantera** (Burst ×1.5, more reach, 7 s), **Perfected when you
+> kill the Moon Lord** (×2, 5 s). **Golden rule:** climb with curses, live between 100 and the
+> line, and detonate before you cross it (or, with Pact of Ruin, right after).
+
+| Boss | Weapon | Armour | Key accessories |
+|---|---|---|---|
+| **Queen Slime** | Cursed Apprentice Tome → **Grimoire of Sin** (mythril + souls of night) | **Hexbinder** (Adamantite/Titanium + souls of night): you climb faster | Cursed Talisman → **Pact Seal** (Talisman + Sorcerer Emblem) |
+| **The Twins** | Grimoire of Sin / **Cursed Staff** (+30% past 50) | Hexbinder | Pact Seal |
+| **The Destroyer** | **Tome of the Abyss** (adamantite): it bursts between its segments; the Burst reaches them all | Hexbinder | Pact Seal |
+| **Skeletron Prime** | Tome of the Abyss / Cursed Staff | Hexbinder | Pact Seal, **Blighted Heart** if you have the Philosopher's Stone |
+| **Prototype-02** (the mod's boss) | Tome of the Abyss | Hexbinder | Pact Seal / Blighted Heart |
+| **Plantera** 🔓 Deepened | **Doom Orb** (chlorophyte + souls of night): it chases while you dodge | Hexbinder → **Blightweave** after her (spectre + souls of night) | With ectoplasm, **Ruinstone** (Seal + Heart): both in one slot and the Collapse higher |
+| **Golem** | **Book of Collapse** (chlorophyte + souls of fright): live above 150 | Blightweave → **Ruinsworn** (spectre + Nullsteel + souls of fright): the strongest Burst | Ruinstone |
+| **Duke Fishron** | Book of Collapse / Doom Orb | Ruinsworn | Ruinstone. His charges keep everyone moving: the Burst for his Sharkrons |
+| **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
+| **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |
+| **Pillars** | Book of Collapse — and the Burst clears every wave | Ruinsworn | Ruinstone |
+| **Moon Lord** 🔓 Perfected | Book of Collapse → after him, the **Scepter of the End** and the **Necronomicon** (luminite + nebula): with it in hand, the Burst ×1.5 | Ruinsworn | **Eternal Grimoire** → with the Ruinstone and 8 luminite bars, **Covenant of Ruin**: the whole family in one slot |
+
+**How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01) +
+3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three
+mechanical bosses.
+
+> ✨ **Against multi-part bosses (Twins, Destroyer, Moon Lord):** the Burst hits every part inside
+> the ring at once, and every hit leaves them Shadowflame.
