@@ -22,6 +22,24 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-24 - Un arma no pasa de 1,7x una de vanilla de su etapa (DPS, no dano por golpe)
+
+- Estado: Aceptada
+- Contexto: el primer feedback de un jugador senalo armas por encima de su etapa. Los tests solo
+  limitaban el dano POR GOLPE contra vanilla; la velocidad y los proyectiles extra (el tajo en cada
+  golpe) llevaban el DPS a 1,6x-5,1x.
+- Decision: se mide el DPS: la hoja mas su tajo a la cadencia permitida (uno cada medio segundo),
+  con su parte (70 % antes del Muro, 100 % despues) y las piezas de su patron. Tope: 1,7x la
+  espada de vanilla de su etapa; las ajustadas quedan en 1,5x-1,7x. El crecimiento RPG (niveles,
+  stats, arbol, subclase) va encima, asi que el arma sola no debe cargarlo. Referencias de vanilla
+  aproximadas y con nombre en el test, para ajustarlas si hace falta.
+- Consecuencias: `SwordDpsSourceSmokeTest` lo vigila para las espadas; los puños, los escudos y
+  las demas clases se miden con la misma regla cuando se revisen. Una espada nueva entra en esa
+  tabla.
+- Archivos relacionados: `Content/Players/SlashCadencePlayer.cs`,
+  `Content/Globals/EterniaGlobalItem.cs`, `Content/Items/Weapons/*`,
+  `tests/SwordDpsSourceSmokeTest.ps1`.
+
 ## 2026-09-24 - Particulas propias en vez de ParticleLibrary o Luminance
 
 - Estado: Aceptada

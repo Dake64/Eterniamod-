@@ -27,10 +27,10 @@ namespace Eternia.Content.Items.Weapons.Promotion
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 42;
+            Item.damage = 30;
             Item.DamageType = DamageClass.Melee;
-            Item.useTime = 21;
-            Item.useAnimation = 21;
+            Item.useTime = 24;
+            Item.useAnimation = 24;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 4f;
             Item.value = Item.buyPrice(gold: 2);

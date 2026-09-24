@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.Items.Weapons.Boss
@@ -13,12 +14,12 @@ namespace Eternia.Content.Items.Weapons.Boss
     {
         public override void SetDefaults()
         {
-            Item.damage = 92;
+            Item.damage = 70;
             Item.DamageType = DamageClass.Melee;
             Item.width = 56;
             Item.height = 56;
-            Item.useTime = 16;
-            Item.useAnimation = 16;
+            Item.useTime = 20;
+            Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 6.5f;
             Item.value = Item.sellPrice(gold: 8);
@@ -29,6 +30,14 @@ namespace Eternia.Content.Items.Weapons.Boss
 
             Item.shoot = ModContent.ProjectileType<SoulSlash>();
             Item.shootSpeed = 13f;
+        }
+
+        // The crescent flies at most once every half second, like every sword's slash
+        // (SlashCadencePlayer): it used to fly on every swing at full damage, which made this
+        // blade hit about three times as hard as a vanilla sword of its tier.
+        public override bool CanShoot(Player player)
+        {
+            return player.GetModPlayer<SlashCadencePlayer>().TryFire();
         }
 
         public override void AddRecipes()

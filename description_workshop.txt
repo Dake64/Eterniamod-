@@ -92,6 +92,10 @@ CHANGELOG
   Colored Damage Types loaded, its colours win.
 - Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
   ring of pixel light, a flash and sparks -- Eternia's own particle system.
+- Weapon balance, from a player's feedback: a sword's thrown slash flies at most once every half
+  second, and the early swords hit closer to their tier (they reached 3 to 5 times a vanilla
+  sword of the same stage): Silverlight Rapier 16 -> 10, Corruptor's Ripper 22 -> 16, Soulforged
+  Sabre 46 -> 30, Bloodletter Blade 42 -> 30, Quicksilver Fang 44 -> 32, and more.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,

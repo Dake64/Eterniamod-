@@ -338,7 +338,7 @@ enemies) + 6 Energy Crystal (1/4 from Meteor Heads) + 10 Damaged Circuit (1/2 fr
 All pre-hardmode. It's the close of pre-hardmode: go with the Wall's kit. Endure its modules with
 the shield up and let the aura peel them.
 
-**What Prototype-01 drops:** 8-15 Prototype Core, 2-4 Soul Alloy, the Soulforged Sabre (46, a
+**What Prototype-01 drops:** 8-15 Prototype Core, 2-4 Soul Alloy, the Soulforged Sabre (30, a
 sword: no use to you) and the **Prototype Learning Module**: a consumable you raise over your head
 like a Life Crystal that gives you **+5% experience forever**. It's **one per character**: the
 second copy can't be used and is only good for another player or for selling.
@@ -383,7 +383,7 @@ also **Rampart**'s bar.
 
 **How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
 + 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. That is, after the
-three mechanical bosses. It drops the **Soulforged Greatsaber (92, melee, not a shield)** and
+three mechanical bosses. It drops the **Soulforged Greatsaber (70, melee, not a shield)** and
 10-18 Refined Prototype Core. Endure its modules with the shield up, like the first one, and plant
 the Bastion when its fast phase has you pinned.
 

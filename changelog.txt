@@ -23,6 +23,12 @@
   if you run Colored Damage Types, its colours win.
 - Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
   ring of pixel light, a flash and sparks, drawn by Eternia's own particle system.
+- Weapon balance, from a player's feedback (thank you!): a sword's thrown slash flies at most
+  once every half second, and the early and early-hardmode swords hit closer to their tier --
+  they reached 3 to 5 times a vanilla sword of the same stage. Silverlight Rapier 16 -> 10,
+  Corruptor's Ripper 22 -> 16, Bonewarden Sabre 24 -> 19, Soulforged Sabre 46 -> 30, Bloodletter
+  Blade 42 -> 30, Quicksilver Fang 44 -> 32 (its two fangs 60% each), Soulforged Greatsaber
+  92 -> 70, and a few smaller cuts.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

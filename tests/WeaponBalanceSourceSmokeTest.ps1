@@ -26,7 +26,7 @@ $baseStarters = @(
 
 # Best damage craftable before hardmode, per damage class.
 $preHardmodeBest = @{
-    "Melee"  = 27   # Molten Gutripper
+    "Melee"  = 25   # Molten Gutripper (27 until the 2026-09-24 balance pass)
     "Ranged" = 9    # Training Bow
     "Magic"  = 10   # Apprentice Wand
     "Summon" = 8    # Training Whip

@@ -328,7 +328,7 @@ enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 
 (1/2 de la Mazmorra). Todo pre-hardmode. Es el cierre de pre-hardmode: ve con el kit del Muro.
 Aguanta sus módulos con el escudo en alto y deja que el aura los pele.
 
-**Lo que suelta Prototype-01:** 8-15 Prototype Core, 2-4 Soul Alloy, el Soulforged Sabre (46, una
+**Lo que suelta Prototype-01:** 8-15 Prototype Core, 2-4 Soul Alloy, el Soulforged Sabre (30, una
 espada: no te sirve) y el **Prototype Learning Module**: un consumible que se alza sobre la cabeza
 como un Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la
 segunda copia no se puede usar y solo sirve para otro jugador o para venderla.
@@ -371,7 +371,7 @@ barra; Nullsteel además es la barra de **Rampart**.
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Es decir, después de
-los tres mecánicos. Dropea el **Soulforged Greatsaber (92, melee, no es escudo)** y 10-18 Refined
+los tres mecánicos. Dropea el **Soulforged Greatsaber (70, melee, no es escudo)** y 10-18 Refined
 Prototype Core. Aguanta sus módulos con el escudo en alto, como con el primero, y clava el Bastión
 cuando su fase rápida te tenga encima.
 

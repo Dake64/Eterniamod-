@@ -19,7 +19,8 @@ $line = @(
     @{ Name = "Exsanguinator";       Cap = 190 }    # Endgame (Terrarian = 190)
 )
 
-$previousDamage = 42   # Bloodletter Blade (cobalt-tier promotion reward) precedes the line.
+$previousDamage = 30   # Bloodletter Blade (cobalt-tier promotion reward) precedes the line (42 until the
+                       # 2026-09-24 balance pass; see WeaponBalanceSourceSmokeTest).
 
 foreach ($entry in $line) {
     $path = Join-Path $w "$($entry.Name).cs"

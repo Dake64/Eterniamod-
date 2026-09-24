@@ -149,6 +149,18 @@ namespace Eternia.Content.Globals
             }
         }
 
+        // The slash flies at most once every half second (SlashCadencePlayer): the blade still
+        // swings at its own speed, only the thrown slash waits.
+        public override bool CanShoot(Item item, Player player)
+        {
+            if (item.ModItem is not IBleedWeapon)
+            {
+                return true;
+            }
+
+            return player.GetModPlayer<SlashCadencePlayer>().TryFire();
+        }
+
         // Half of CrimsonSlash's 30x30 hitbox, so the spawn point centres the slash on the
         // player instead of hanging it down-right of the intended origin.
         private static readonly Vector2 SlashHalfSize = new Vector2(15f, 15f);
@@ -286,14 +298,15 @@ namespace Eternia.Content.Globals
 
                     return false;
 
-                // Quicksilver Fang: two fangs crossing in an X.
+                // Quicksilver Fang: two fangs crossing in an X, 60% each -- two full slashes a
+                // swing made its reach alone worth two swords (2026-09-24 balance pass).
                 case SlashStyle.Cross:
                     for (int sgn = -1; sgn <= 1; sgn += 2)
                     {
                         Projectile.NewProjectile(
                             source, position,
                             velocity.RotatedBy(MathHelper.ToRadians(14 * sgn)),
-                            slash, damage, knockback, player.whoAmI);
+                            slash, Math.Max(1, (int)(damage * 0.6f)), knockback, player.whoAmI);
                     }
 
                     return false;

@@ -28,10 +28,10 @@ namespace Eternia.Content.Items.Weapons.Warrior
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 16;
+            Item.damage = 10;
             Item.DamageType = DamageClass.Melee;
-            Item.useTime = 14;
-            Item.useAnimation = 14;
+            Item.useTime = 16;
+            Item.useAnimation = 16;
             Item.useStyle = ItemUseStyleID.Swing;
             Item.knockBack = 2.5f;
             Item.value = Item.buyPrice(silver: 40);

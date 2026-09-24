@@ -119,15 +119,15 @@ other Warriors make), so **pick by raw DAMAGE**.
 
 | Stage | Weapon | Damage |
 |---|---|---|
-| Pre-HM | Bloodletter Blade | 42 |
-| Post-Wall | Sanguine Cleaver (14 Adamantite/Titanium bars) | 56 |
+| Pre-HM | Bloodletter Blade | 30 |
+| Post-Wall | Sanguine Cleaver (14 Adamantite/Titanium bars) | 48 |
 | Mechanical bosses | Hallowed Bloodletter | 62 |
 | Post-Plantera | Crimson Requiem | 92 |
 | Endgame | Exsanguinator (Luminite bars) | 112 |
 
 **Bonus:** your swords throw a **ranged bleeding slash** (25–40 tiles depending on the sword; the
 three starter ones, shorter) that also bleeds and charges the gauge. Use it against flying
-bosses. **Before the Wall the slash deals 70% of the sword's damage; in hardmode, 100%.**
+bosses. **Before the Wall the slash deals 70% of the sword's damage; in hardmode, 100%. It flies at most once every half second** (since 2026-09-24: on every swing, a fast sword threw it four times a second and hit twice as hard as a vanilla sword of its tier).
 
 ## 10. Armour and accessories
 
@@ -200,14 +200,14 @@ armour set and bar.
 
 | Boss | Bleeding sword (how to get it) | Armour | Accessories (vanilla) |
 |---|---|---|---|
-| **King Slime** | Serrated Iron Blade (11) — 8 iron/lead bars + 5 wood | Soulstone (8/14 bars) or vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
-| **Eye of Cthulhu** | Silverlight Rapier (16, silver/tungsten) → EoC drops the **Dread Reaver (22)** at 50% | Soulstone / Animite | + Band of Regeneration |
-| **Eater / Brain** | **Corruptor's Ripper (22)** — 10 demonite/crimtane bars + 5 scales/tissue; or Hunter's Warblade (20, gold/platinum) | Animite (10/16 bars) | + Feral Claws (melee speed) |
+| **King Slime** | Serrated Iron Blade (9) — 8 iron/lead bars + 5 wood | Soulstone (8/14 bars) or vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
+| **Eye of Cthulhu** | Silverlight Rapier (10, silver/tungsten) → EoC drops the **Dread Reaver (19)** at 50% | Soulstone / Animite | + Band of Regeneration |
+| **Eater / Brain** | **Corruptor's Ripper (16)** — 10 demonite/crimtane bars + 5 scales/tissue; or Hunter's Warblade (15, gold/platinum) | Animite (10/16 bars) | + Feral Claws (melee speed) |
 | **Queen Bee** | **Thornrender (24)** — she drops it at 33%, or 12 wax + 8 stingers + 6 spores | Animite / Revenite | + Shark Tooth Necklace |
-| **Skeletron** | Thornrender / **Bonewarden Sabre (24)** — dungeon chests, or 1/60 from Angry Bones, Dark Caster and Cursed Skull | Revenite (12/20 bars) | + Obsidian Shield |
-| **Deerclops** | Bonewarden Sabre (24) | Revenite | + Fledgling Wings if you have them |
-| **Prototype-01** (the mod's boss) | **Revenite Cleaver (25)** (14 Revenite bars) or **Molten Gutripper (27)** (12 hellstone + 5 wood) | **Revenite** (the mod's pre-HM top) or Steelbound (hellstone; its bonus is Combo, not bleeding) | Feral Claws, Cross Necklace, boots + balloon |
-| **Wall of Flesh** | **Soulforged Sabre (46)** — Prototype-01 drops it; it's melee and **doesn't bleed**, but it's by far the best pre-HM DPS (46/18). A bleeding alternative: Molten Gutripper (27) | Revenite or vanilla Molten | Wings, Feral Claws, Rage/Lifeforce potions |
+| **Skeletron** | Thornrender / **Bonewarden Sabre (19)** — dungeon chests, or 1/60 from Angry Bones, Dark Caster and Cursed Skull | Revenite (12/20 bars) | + Obsidian Shield |
+| **Deerclops** | Bonewarden Sabre (19) | Revenite | + Fledgling Wings if you have them |
+| **Prototype-01** (the mod's boss) | **Revenite Cleaver (22)** (14 Revenite bars) or **Molten Gutripper (25)** (12 hellstone + 5 wood) | **Revenite** (the mod's pre-HM top) or Steelbound (hellstone; its bonus is Combo, not bleeding) | Feral Claws, Cross Necklace, boots + balloon |
+| **Wall of Flesh** | **Soulforged Sabre (30)** — Prototype-01 drops it; it's melee and **doesn't bleed**, but it's by far the best pre-HM DPS (30/20 and its crescent). A bleeding alternative: Molten Gutripper (25) | Revenite or vanilla Molten | Wings, Feral Claws, Rage/Lifeforce potions |
 
 **How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
 once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery (1/20 from Dungeon
@@ -219,7 +219,7 @@ All pre-hardmode. It closes pre-hardmode: go with your Wall kit.
 Crystal that gives you **+5% experience forever**. It's **one per character**: a second copy can't
 be used (its tooltip says so) and is only good for another player or for selling.
 
-> 🩸 **When you kill the Wall you become a Swordsman** and receive the **Bloodletter Blade (42)** —
+> 🩸 **When you kill the Wall you become a Swordsman** and receive the **Bloodletter Blade (30)** —
 > your signature weapon. Here the Crimson Trail and the Q begin. From here on, a sword that
 > **bleeds** is always worth more than one that hits a little harder and doesn't bleed (the
 > Sabre): the Trail is paid for with open wounds.
@@ -237,10 +237,10 @@ also makes the **Nullsteel Reaver (62)**.
 
 | Boss | Bleeding sword | Armour | Key accessories |
 |---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mythril/Orichalcum + 4 wood) | Wraithite → **Hemocarnage** as soon as you have Adamantite/Titanium (12/18 bars + Souls of Night) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Souls of Night): ×1.35 Trail. Wings, boots |
-| **The Twins** | **Sanguine Cleaver (56)** (14 Adamantite/Titanium bars + 6 wood) — use the **ranged slash** (reaches ~28 tiles; the charged guillotine, 16-23), they fly | Hemocarnage (+60% Trail) | Hemophage Sigil, Mechanical Glove, wings |
-| **The Destroyer** | Sanguine Cleaver (56) — your bleeding catches on **every segment** | Hemocarnage | Hemophage Sigil, Ankh Shield in progress |
-| **Skeletron Prime** | Sanguine Cleaver (56) → with the three mechs dead, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → once Prime falls, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Souls of Fright): +20% vs bleeding, +3 s wounds, Q ×2 | + with Souls of Fright, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Souls of Fright): ×1.35; with the Sigil, ×1.82 |
+| **Queen Slime** | Bloodletter Blade (30) → **Quicksilver Fang (32)** (12 Mythril/Orichalcum + 4 wood) | Wraithite → **Hemocarnage** as soon as you have Adamantite/Titanium (12/18 bars + Souls of Night) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Souls of Night): ×1.35 Trail. Wings, boots |
+| **The Twins** | **Sanguine Cleaver (48)** (14 Adamantite/Titanium bars + 6 wood) — use the **ranged slash** (reaches ~28 tiles; the charged guillotine, 16-23), they fly | Hemocarnage (+60% Trail) | Hemophage Sigil, Mechanical Glove, wings |
+| **The Destroyer** | Sanguine Cleaver (48) — your bleeding catches on **every segment** | Hemocarnage | Hemophage Sigil, Ankh Shield in progress |
+| **Skeletron Prime** | Sanguine Cleaver (48) → with the three mechs dead, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → once Prime falls, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Souls of Fright): +20% vs bleeding, +3 s wounds, Q ×2 | + with Souls of Fright, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Souls of Fright): ×1.35; with the Sigil, ×1.82 |
 | **Prototype-02** (the mod's boss) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | With the three mechs dead, **Crimson Reliquary** (Sigil + Chalice + 8 Souls of Sight): both in one slot, ×1.8 |
 | **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 bars) | Gorewrought | Crimson Reliquary |
 | **Golem** | Chlorophyte Hemoblade (64) → its Beetle Husks make the next one | Gorewrought → with its Beetle Husks, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Fright): the definitive pre-Moon Lord set | Fire Gauntlet, Celestial Stone |
@@ -251,8 +251,8 @@ also makes the **Nullsteel Reaver (62)**.
 
 **How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
 + 3 Souls of Might + 3 of Sight + 3 of Fright. In other words, after the three mechs. It drops
-the **Soulforged Greatsaber (92, melee, doesn't bleed)**: the highest raw DPS until the
-Exsanguinator, but no Trail. Good for Golem/Duke if you're missing the Titan's; a bad idea if you
+the **Soulforged Greatsaber (70, melee, doesn't bleed)**: strong raw damage (about a Chlorophyte
+Hemoblade's), but no Trail. Good for Golem/Duke if you're missing the Titan's; a bad idea if you
 rely on the Q.
 
 > 🩸 **Against multi-part bosses (Twins, Destroyer, Moon Lord):** from Plantera on, a single Q

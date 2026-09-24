@@ -45,7 +45,8 @@ COMMANDS
   read -Thread <id>                one report in full, with its replies
   announce [-File <path>] [-Yes]   post the release notes (changelog.txt) to #announcements
   reply -Thread <id> -Text "" [-Yes]  answer a report
-  tag -Thread <id> -Tag Fixed [-Yes]  add a tag to a report (Bug, Crash, Balance, Suggestion, Fixed)
+  tag -Thread <id> -Tag Fixed [-Yes]  add a tag to a post, with its own forum's tags (#bug-reports:
+                                   Bug, Crash, Balance, Fixed; #suggestions: Planned, Added...)
 
 Every command that changes the server is a DRY RUN unless -Yes is given: it prints exactly what
 it would do. Claude runs the dry run, shows it to the owner, and passes -Yes only after the owner
@@ -907,10 +908,11 @@ switch ($Command) {
     'tag' {
         Assert-Channels $cfg
         if (-not $Thread -or -not $Tag) { throw "tag needs -Thread <id> and -Tag <name>." }
-        $forum = Invoke-Discord GET "/channels/$($cfg.forumId)"
-        $wanted = @($forum.available_tags) | Where-Object { $_.name -ieq $Tag } | Select-Object -First 1
-        if (-not $wanted) { throw "The forum has no tag '$Tag': " + ((@($forum.available_tags) | ForEach-Object { $_.name }) -join ', ') }
+        # The post's own forum: #bug-reports (Fixed...) or #suggestions (Planned, Added...).
         $channel = Invoke-Discord GET "/channels/$Thread"
+        $forum = Invoke-Discord GET "/channels/$($channel.parent_id)"
+        $wanted = @($forum.available_tags) | Where-Object { $_.name -ieq $Tag } | Select-Object -First 1
+        if (-not $wanted) { throw "#$($forum.name) has no tag '$Tag': " + ((@($forum.available_tags) | ForEach-Object { $_.name }) -join ', ') }
         $tags = @(@($channel.applied_tags) | ForEach-Object { "$_" })
         if ($tags -contains "$($wanted.id)") { "`"$($channel.name)`" already carries $($wanted.name)."; break }
         $tags = @($tags + "$($wanted.id)" | Select-Object -Last 5)

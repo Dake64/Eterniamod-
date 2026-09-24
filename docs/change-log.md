@@ -17,6 +17,34 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Balance de armas: el tajo cada medio segundo y las espadas a su etapa
+
+- Primer feedback de un jugador (goober, en `#suggestions`, tras jugar con un amigo hasta el inicio
+  de hardmode): "the weapons are overtuned. They have much higher dps than similar weapons of their
+  tier/progression and many of the early-game swords have large and/or rapid-fire projectiles".
+  El dueño: "haz lo primero del feedback y cuando ya este checado y arreglado avisalo".
+- Medido: cada espada de sangrado lanzaba su tajo en CADA golpe (70 % antes del Muro, 100 % despues),
+  las rapidas pegaban cuatro veces por segundo, la Quicksilver Fang lanzaba dos tajos completos por
+  golpe y las Soulforged una media luna a dano completo en cada golpe: de 1,6x a 5,1x el DPS de una
+  espada de vanilla de su etapa (la Quicksilver, 5,1x). Los topes por golpe de
+  `SwordsmanHardmodeArsenal` no lo veian: el exceso era la velocidad. Los enemigos de Eternia tienen
+  algo mas de vida (+10-30 % los comunes), no tanto.
+- Arreglo: `SlashCadencePlayer` -- el tajo de cualquier espada (y la media luna de las Soulforged)
+  sale como mucho una vez cada 30 ticks; una espada lenta no cambia. Los dos colmillos de la
+  Quicksilver, 60 % cada uno. Danos: Serrated Iron Blade 11/17 -> 9/19, Silverlight Rapier 16/14 ->
+  10/16, Hunter's Warblade 20 -> 15, Dread Reaver 22 -> 19, Corruptor's Ripper 22/15 -> 16/18,
+  Bonewarden Sabre 24 -> 19, Revenite Cleaver 25 -> 22, Molten Gutripper 27 -> 25, Soulforged Sabre
+  46/18 -> 30/20, Bloodletter Blade 42/21 -> 30/24, Quicksilver Fang 44/14 -> 32/18, Sanguine Cleaver
+  56 -> 48, Soulforged Greatsaber 92/16 -> 70/20. Todas quedan entre 1,5x y 1,7x su etapa de vanilla,
+  tajo incluido; el crecimiento RPG va encima. Puños, escudos y armas de otras clases, sin tocar
+  (el feedback habla de espadas y el dueño las ajusto en vivo); quedan medidas para revisar.
+- Test nuevo `SwordDpsSourceSmokeTest`: 17 espadas, DPS con el tajo a su cadencia <= 1,7x la
+  referencia de vanilla de su etapa; la cadencia y los 60 % fijados (6 pines, cada uno verificado
+  rompiendolo; con los numeros viejos la Silverlight saldria 2,76x). `SwordsmanHardmodeArsenal`: la
+  linea sube desde los 30 de la Bloodletter. Guias (espanol e ingles) con los numeros nuevos y la
+  regla del tajo; la Greatsaber ya no es "la mayor DPS hasta el Exsanguinator".
+- Una linea en la 0.5 de las dos descripciones y de `changelog.txt`.
+
 ## 2026-09-24 - Discord: las clases y los niveles de Patreon, por separado en la lista de miembros
 
 - El dueño: "podriamos irnos ahora al discord los roles que tengo los puedes hacer q se dividan".

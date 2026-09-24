@@ -118,15 +118,15 @@ sangrado (te saltas la tirada que hacen los otros Guerreros), así que **elige p
 
 | Etapa | Arma | Daño |
 |---|---|---|
-| Pre-HM | Bloodletter Blade | 42 |
-| Post-Muro | Sanguine Cleaver (14 barras Adamantita/Titanio) | 56 |
+| Pre-HM | Bloodletter Blade | 30 |
+| Post-Muro | Sanguine Cleaver (14 barras Adamantita/Titanio) | 48 |
 | Jefes mecánicos | Hallowed Bloodletter | 62 |
 | Post-Plantera | Crimson Requiem | 92 |
 | Endgame | Exsanguinator (barras lunares) | 112 |
 
 **Bonus:** tus espadas lanzan un **tajo de sangrado a distancia** (25–40 bloques según la
 espada; las tres iniciales, más corto) que también sangra y carga la barra. Úsalo contra jefes
-voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hardmode, el 100 %.**
+voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hardmode, el 100 %. Sale como mucho una vez cada medio segundo** (desde el 24-09-2026: en cada golpe, una espada rápida lo lanzaba cuatro veces por segundo y pegaba el doble que una de vanilla de su etapa).
 
 ## 10. Armadura y accesorios
 
@@ -196,14 +196,14 @@ set de armadura y barra propios.
 
 | Jefe | Espada de sangrado (cómo se consigue) | Armadura | Accesorios (vanilla) |
 |---|---|---|---|
-| **King Slime** | Serrated Iron Blade (11) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
-| **Eye of Cthulhu** | Silverlight Rapier (16, plata/tungsteno) → EoC dropea **Dread Reaver (22)** al 50 % | Soulstone / Animite | + Band of Regeneration |
-| **Eater / Brain** | **Corruptor's Ripper (22)** — 10 barras demonita/crimtane + 5 escamas/tejido; o Hunter's Warblade (20, oro/platino) | Animite (10/16 barras) | + Feral Claws (velocidad melee) |
+| **King Slime** | Serrated Iron Blade (9) — 8 barras de hierro/plomo + 5 madera | Soulstone (8/14 barras) o vanilla | Hermes Boots, Cloud in a Bottle, Shackle |
+| **Eye of Cthulhu** | Silverlight Rapier (10, plata/tungsteno) → EoC dropea **Dread Reaver (19)** al 50 % | Soulstone / Animite | + Band of Regeneration |
+| **Eater / Brain** | **Corruptor's Ripper (16)** — 10 barras demonita/crimtane + 5 escamas/tejido; o Hunter's Warblade (15, oro/platino) | Animite (10/16 barras) | + Feral Claws (velocidad melee) |
 | **Queen Bee** | **Thornrender (24)** — lo dropea al 33 %, o 12 cera + 8 aguijón + 6 esporas | Animite / Revenite | + Shark Tooth Necklace |
-| **Skeletron** | Thornrender / **Bonewarden Sabre (24)** — cofres de la mazmorra, o 1/60 de Angry Bones, Dark Caster y Cursed Skull | Revenite (12/20 barras) | + Obsidian Shield |
-| **Deerclops** | Bonewarden Sabre (24) | Revenite | + Fledgling Wings si las tienes |
-| **Prototype-01** (jefe del mod) | **Revenite Cleaver (25)** (14 barras Revenite) o **Molten Gutripper (27)** (12 hellstone + 5 madera) | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no de sangrado) | Feral Claws, Cross Necklace, botas + globo |
-| **Wall of Flesh** | **Soulforged Sabre (46)** — lo dropea Prototype-01; es melee y **no sangra**, pero es con diferencia la mayor DPS pre-HM (46/18). Alternativa que sangra: Molten Gutripper (27) | Revenite o Molten vanilla | Wings, Feral Claws, pociones de Rage/Lifeforce |
+| **Skeletron** | Thornrender / **Bonewarden Sabre (19)** — cofres de la mazmorra, o 1/60 de Angry Bones, Dark Caster y Cursed Skull | Revenite (12/20 barras) | + Obsidian Shield |
+| **Deerclops** | Bonewarden Sabre (19) | Revenite | + Fledgling Wings si las tienes |
+| **Prototype-01** (jefe del mod) | **Revenite Cleaver (22)** (14 barras Revenite) o **Molten Gutripper (25)** (12 hellstone + 5 madera) | **Revenite** (tope pre-HM del mod) o Steelbound (hellstone; su bonus es de Combo, no de sangrado) | Feral Claws, Cross Necklace, botas + globo |
+| **Wall of Flesh** | **Soulforged Sabre (30)** — lo dropea Prototype-01; es melee y **no sangra**, pero es con diferencia la mayor DPS pre-HM (30/20 y su media luna). Alternativa que sangra: Molten Gutripper (25) | Revenite o Molten vanilla | Wings, Feral Claws, pociones de Rage/Lifeforce |
 
 **Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery (1/20 de los
@@ -215,7 +215,7 @@ enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 
 Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la segunda
 copia no se puede usar (lo dice su tooltip) y solo sirve para otro jugador o para venderla.
 
-> 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (42)** — tu
+> 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (30)** — tu
 > arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
 > siempre vale más que una que pega un poco más y no sangra (el Sabre): el Rastro se paga con
 > heridas abiertas.
@@ -233,10 +233,10 @@ barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 
 | Jefe | Espada de sangrado | Armadura | Accesorios clave |
 |---|---|---|---|
-| **Queen Slime** | Bloodletter Blade (42) → **Quicksilver Fang (44)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1,35 al Rastro. Wings, botas |
-| **Los Gemelos** | **Sanguine Cleaver (56)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia** (llega a ~28 tiles; la guillotina cargada, 16-23), vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
-| **The Destroyer** | Sanguine Cleaver (56) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
-| **Skeletron Prime** | Sanguine Cleaver (56) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → al caer Prime, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Almas de Miedo): +20 % vs sangrando, +3 s de herida, Q ×2 | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
+| **Queen Slime** | Bloodletter Blade (30) → **Quicksilver Fang (32)** (12 Mithril/Oricalco + 4 madera) | Wraithite → **Hemocarnage** en cuanto tengas Adamantita/Titanio (12/18 barras + Almas de Noche) | **Hemophage Sigil** (Bloodletter Band + Warrior Emblem + 10 Almas de Noche): ×1,35 al Rastro. Wings, botas |
+| **Los Gemelos** | **Sanguine Cleaver (48)** (14 barras Adamantita/Titanio + 6 madera) — usa el **tajo a distancia** (llega a ~28 tiles; la guillotina cargada, 16-23), vuelan | Hemocarnage (+60 % Rastro) | Hemophage Sigil, Mechanical Glove, wings |
+| **The Destroyer** | Sanguine Cleaver (48) — tu sangrado prende en **todos los segmentos** | Hemocarnage | Hemophage Sigil, Ankh Shield en progreso |
+| **Skeletron Prime** | Sanguine Cleaver (48) → con los tres mecánicos muertos, **Hallowed Bloodletter (62)** (14 Hallowed + 5 Might + 5 Sight + 5 Fright) | Hemocarnage → al caer Prime, **Gorewrought** (12/18/14 Hallowed + 8/10/8 Almas de Miedo): +20 % vs sangrando, +3 s de herida, Q ×2 | + con Almas de Miedo, **Crimson Chalice** (Bloodletter Band + Cross Necklace + 8 Almas de Miedo): ×1,35; con el Sigil, ×1,82 |
 | **Prototype-02** (jefe del mod) | Hallowed Bloodletter (62) / Nullsteel Reaver (62) | Gorewrought | Con los tres mecánicos muertos, **Crimson Reliquary** (Sigil + Chalice + 8 Almas de Vista): los dos en un hueco, ×1,8 |
 | **Plantera** 🔓 | Hallowed Bloodletter / Nullsteel Reaver (62) / **Chlorophyte Hemoblade (64)** (16 barras) | Gorewrought | Crimson Reliquary |
 | **Golem** | Chlorophyte Hemoblade (64) → sus Beetle Husk hacen la siguiente | Gorewrought → con sus Beetle Husk, **Carnifex** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo): la definitiva pre-Moon Lord | Fire Gauntlet, Celestial Stone |
@@ -247,8 +247,8 @@ barra; Nullsteel además hace el **Nullsteel Reaver (62)**.
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo. Es decir, después de los tres mecánicos. Dropea el
-**Soulforged Greatsaber (92, melee, no sangra)**: la mayor DPS cruda hasta el Exsanguinator, pero
-sin Rastro. Buena para Golem/Duke si te falta el Titan's; mala idea si dependes de la Q.
+**Soulforged Greatsaber (70, melee, no sangra)**: mucho daño crudo (como una Chlorophyte
+Hemoblade), pero sin Rastro. Buena para Golem/Duke si te falta el Titan's; mala idea si dependes de la Q.
 
 > 🩸 **Contra jefes multi-parte (Gemelos, Destructor, Moon Lord):** desde Plantera, una sola Q
 > hace sangrar TODAS las partes a la vez y cada una te paga ingreso pasivo. Es el mejor
