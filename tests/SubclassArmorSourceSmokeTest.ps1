@@ -55,7 +55,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -109,7 +109,12 @@ foreach ($ladder in @(
     # The Cursed Mage's (2026-09-24): Hexbinder -- a crooked witch's hat (a family of its own),
     # deep violet with a lit buckle -- then Blightweave (the tattered green hood), then Ruinsworn
     # (a black-crimson cowl the horns have grown through, over a cape). Violet, blight, ruin.
-    @{ Sub = "Cursed Mage"; Sets = @("Hexbinder", "Blightweave", "Ruinsworn") })) {
+    @{ Sub = "Cursed Mage"; Sets = @("Hexbinder", "Blightweave", "Ruinsworn") },
+    # The Elementalist's (2026-09-24): Attuner -- a wrapped headcloth with a sky stone and a
+    # feather (a family of its own), ochre under an ivory mantle -- then Prismatic (the wide pale
+    # hood), then Quintessence (a gold circlet set with five crystals, one per element, over a
+    # sapphire robe and a gold cape). The wanderer, the prism, the five crowned.
+    @{ Sub = "Elementalist"; Sets = @("Attuner", "Prismatic", "Quintessence") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -150,7 +155,7 @@ if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { t
 if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
 
 # The Mage's wardrobe, like the Warrior's: no two sets share a helm (family + option).
-$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Hexbinder", "Ruinsworn")
+$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Hexbinder", "Ruinsworn", "Attuner", "Quintessence")
 $mageHelms = @{}
 foreach ($name in $mageSets) {
     $row = SetRow $name
@@ -203,6 +208,46 @@ if ($hexbinder -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "H
 if ($ruinsworn -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $ruinsworn -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Ruinsworn is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Rampart." }
 if ($gen -notmatch "@\{n='Hexbinder';[^\n]*helm='witchhat';" -or $gen -notmatch "    'witchhat' \{") { throw "Hexbinder wears the witch's hat (a family of its own in the generator)." }
 if ($gen -notmatch "@\{n='Ruinsworn';[^\n]*helm='deephood';\s*hopt='horns';" -or $gen -notmatch "        'horns'     \{") { throw "Ruinsworn wears the horned cowl (deephood/horns in the generator)." }
+
+# The Elementalist's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
+# the mechanic's own hooks, gated on being the subclass. Attuner is the CHARGE (every cast fills
+# it more, and it fills on its own), Prismatic the FLOW between the elements (faster swaps, a
+# longer Surge), Quintessence the ULTIMATE (harder, wider, and a fifth of the charge left behind).
+# Prismatic was the only rung, and it did not gate.
+$attuner = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\AttunerSet.cs")
+$prismatic = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\PrismaticSet.cs")
+$quintessence = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\QuintessenceSet.cs")
+foreach ($piece in @(@{ Src = $attuner; Name = "AttunerWrap" }, @{ Src = $attuner; Name = "AttunerMantle" }, @{ Src = $attuner; Name = "AttunerLeggings" },
+                     @{ Src = $quintessence; Name = "QuintessenceCrown" }, @{ Src = $quintessence; Name = "QuintessenceRobe" }, @{ Src = $quintessence; Name = "QuintessenceLeggings" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Elementalist's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Attuner"; Src = $attuner }, @{ Name = "Prismatic"; Src = $prismatic }, @{ Name = "Quintessence"; Src = $quintessence })) {
+    if ($set.Src -notmatch 'if \(!elem\.IsActiveElementalist\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Elementalist before it touches the loop." }
+}
+if ($attuner -notmatch 'elem\.AccChargeGain \+= 0\.25f;' -or $attuner -notmatch 'elem\.AccChargeRegen \+= 1f;') { throw "Attuner is the charge: every cast charges 25% more, and the charge fills by 1 a second on its own." }
+if ($prismatic -notmatch 'elem\.AccSwitchCooldownCut \+= 20;' -or $prismatic -notmatch 'elem\.AccSurgeBonusTicks \+= 180;') { throw "Prismatic is the flow: swaps far faster, every Surge 3 seconds longer." }
+if ($quintessence -notmatch 'elem\.AccUltimateDamage \+= 0\.25f;' -or $quintessence -notmatch 'elem\.AccUltimateRadius \+= 0\.15f;' -or $quintessence -notmatch 'elem\.AccChargeKeep \+= 20f;') { throw "Quintessence is the Ultimate: 25% harder, 15% further, 20 charge left behind." }
+if ($attuner -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Attuner's head is a WRAP: vanilla draws the hair below it (DrawHatHair)." }
+if ($quintessence -notmatch 'ArmorIDs\.Head\.Sets\.DrawFullHair\[Item\.headSlot\] = true;') { throw "Quintessence's head is a CROWN: the whole hair shows under it (DrawFullHair)." }
+if ($attuner -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Attuner is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's and Hexbinder's rung." }
+if ($quintessence -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $quintessence -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Quintessence is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Ruinsworn." }
+if ($gen -notmatch "@\{n='Attuner';[^\n]*helm='turban';" -or $gen -notmatch "    'turban' \{") { throw "Attuner wears the wrapped headcloth (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Quintessence';[^\n]*helm='elementcrown';" -or $gen -notmatch "    'elementcrown' \{") { throw "Quintessence wears the crown of the five (a family of its own in the generator)." }
+$crown = [regex]::Match($gen, "    'elementcrown' \{[\s\S]+?\n    \}").Value
+foreach ($tone in @("E0", "E1", "E2", "E3", "E4")) {
+    if ($crown -notmatch "'$tone'") { throw "The crown of the five must carry every element's crystal (tone $tone)." }
+}
+# The crystals are the elements' own colours: the palette's tones and ElementalAttunement.ColorOf agree.
+$numbers = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\ElementalAttunement.cs")
+$tones = [regex]::Match($gen, "E0=\(C '([0-9A-F]{6})'\); E1=\(C '([0-9A-F]{6})'\); E2=\(C '([0-9A-F]{6})'\); E3=\(C '([0-9A-F]{6})'\); E4=\(C '([0-9A-F]{6})'\)")
+if (-not $tones.Success) { throw "gen_armor's palette must carry the five element tones E0-E4." }
+$elements = @("Fire", "Ice", "Lightning", "Wind", "Earth")
+for ($i = 0; $i -lt 5; $i++) {
+    $hex = $tones.Groups[$i + 1].Value
+    $rgb = "{0}, {1}, {2}" -f [Convert]::ToInt32($hex.Substring(0, 2), 16), [Convert]::ToInt32($hex.Substring(2, 2), 16), [Convert]::ToInt32($hex.Substring(4, 2), 16)
+    if ($numbers -notmatch ([regex]::Escape($elements[$i]) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The crown's $($elements[$i]) crystal ($hex) is not the colour ElementalAttunement.ColorOf gives $($elements[$i])." }
+}
 
 Write-Host "Subclass armor source smoke test passed."
 

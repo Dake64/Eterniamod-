@@ -2294,6 +2294,21 @@ Mods: {
 				Tooltip: +4 defense, faster life regeneration and +6% movement speed
 			}
 
+			AttunerWrap: {
+				DisplayName: Attuner's Wrap
+				Tooltip: +6% magic damage and +20 maximum mana
+			}
+
+			AttunerMantle: {
+				DisplayName: Attuner's Mantle
+				Tooltip: +8% magic damage and -6% mana cost
+			}
+
+			AttunerLeggings: {
+				DisplayName: Attuner's Leggings
+				Tooltip: +4% magic critical strike chance and +6% movement speed
+			}
+
 			PrismaticHood: {
 				DisplayName: Prismatic Hood
 				Tooltip: +8% magic critical strike chance and +60 maximum mana
@@ -2307,6 +2322,21 @@ Mods: {
 			PrismaticLeggings: {
 				DisplayName: Prismatic Leggings
 				Tooltip: -10% mana cost and +8% movement speed
+			}
+
+			QuintessenceCrown: {
+				DisplayName: Quintessence Crown
+				Tooltip: +12% magic damage and +6% magic critical strike chance
+			}
+
+			QuintessenceRobe: {
+				DisplayName: Quintessence Robe
+				Tooltip: +14% magic damage and +40 maximum mana
+			}
+
+			QuintessenceLeggings: {
+				DisplayName: Quintessence Leggings
+				Tooltip: +8% magic critical strike chance and +10% movement speed
 			}
 
 			BlightweaveHood: {

@@ -73,6 +73,13 @@ if ($consume -notmatch "item\.mana <= 0" -or $consume -notmatch "CountsAsClass\(
 }
 $gain = Get-Block $player "private float ChargeGain()"
 if ($gain -notmatch "return 1f \+ AccChargeGain") { throw "The equipment's AccChargeGain must speed the charge." }
+# The armour's charge hooks (Attuner, Quintessence): a charge that fills on its own, on the owner's
+# client; a share of it left behind by an Ultimate, never more than half.
+$reset = Get-Block $player "public override void ResetEffects()"
+if ($reset -notmatch "AccChargeRegen = 0f;" -or $reset -notmatch "AccChargeKeep = 0f;") { throw "The charge hooks reset every tick: the equipment re-applies them." }
+if ($post -notmatch "if \(Player\.whoAmI == Main\.myPlayer && AccChargeRegen > 0f\)\s*\{\s*GainCharge\(AccChargeRegen / 60f\);") { throw "AccChargeRegen fills the owner's charge, a sixtieth of it a tick." }
+$spend = Get-Block $player "public void ConsumeCharge()"
+if ($spend -notmatch "ElementCharge = System\.Math\.Clamp\(AccChargeKeep, 0f, MaxElementCharge / 2f\);") { throw "An Ultimate spends the charge down to AccChargeKeep, never more than half." }
 foreach ($projectile in @("ElementalArsenalBolt", "FireBoltProjectile", "IceBoltProjectile", "LightningBoltProjectile")) {
     $src = Read-File "Content\Projectiles\$projectile.cs"
     if ($src -match "GainCharge\(|GainAffinity\(") { throw "$projectile still charges on hit: the charge and the mastery come from casting." }

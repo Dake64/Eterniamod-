@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 33 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 35 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -30,7 +30,7 @@ Initialize-VanillaMasks $repoRoot
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
-#                optic brimhat beastskull ritualmask wizardhat witchhat
+#                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -57,7 +57,9 @@ $sets = @(
  @{n='Manaweave';    hc='ManaweaveHat';     cc='ManaweaveRobe';     lc='ManaweaveLeggings';   helm='wizardhat';  hopt='';        chest='robeflow';      legs='robehem';     m='4A3A8A';k='2E2260';b='C8C0E0';s='140E30';h='7A68C0';a='FFD070';o='0A0818'},
  @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
  @{n='Boundless';    hc='BoundlessCrown';   cc='BoundlessRobe';     lc='BoundlessLeggings';   helm='diadem';     hopt='halo';    chest='cape';   ctorso='robe';   legs='robehem';     m='6A80E0';k='3E50B0';b='F0ECFF';s='1A2258';h='A8B8FF';a='C8D4FF';o='0A0E22'},
+ @{n='Attuner';      hc='AttunerWrap';      cc='AttunerMantle';     lc='AttunerLeggings';     helm='turban';     hopt='';        chest='mantle';        legs='robehem';     m='B8864A';k='7A5428';b='E8DCC0';s='2E1E0C';h='E0B878';a='3AC0E8';o='160E04'},
  @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
+ @{n='Quintessence'; hc='QuintessenceCrown'; cc='QuintessenceRobe'; lc='QuintessenceLeggings'; helm='elementcrown'; hopt='';  chest='cape';   ctorso='robe';   legs='robehem';     m='1C2A5E';k='101838';b='D09A30';s='080C1E';h='4A5CA0';a='F4F0FF';o='04061A'},
  @{n='Hexbinder';    hc='HexbinderHat';     cc='HexbinderRobe';     lc='HexbinderLeggings';   helm='witchhat';   hopt='';        chest='robeflow';      legs='robehem';     m='3E2458';k='26143A';b='8A7040';s='120A1C';h='6A4A90';a='D060F0';o='0A0612'},
  @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
  @{n='Ruinsworn';    hc='RuinswornHood';    cc='RuinswornRobe';     lc='RuinswornLeggings';   helm='deephood';   hopt='horns';   chest='cape';   ctorso='robe';   legs='robehem';     m='3A1020';k='220810';b='D8C8B0';s='14040A';h='7A2A40';a='B060FF';o='0A0206'},
@@ -88,6 +90,7 @@ function BuildPalette($sd){
     BL=(Toward $bb (Toward $bb $white 0.28) 0.5); BS=(Toward $bb (Scale $bb 0.68) 0.5)
     A0=(Scale $a 0.66); A=$a; A1=(Toward $a $white 0.45)
     F=(Scale $s 0.6)                                   # the shadow inside a hood
+    E0=(C 'FF6E32'); E1=(C '78DCFF'); E2=(C 'FFE65A'); E3=(C '96F0AA'); E4=(C 'D2A064')   # the five elements: fire, ice, lightning, wind, earth (ElementalAttunement.ColorOf)
   }
 }
 
@@ -212,6 +215,32 @@ function DrawHelm($g,$fam,$opt,$dy){
       Fill $g 9 (6+$dy) 10 (6+$dy) 'A'; Put $g 9 (5+$dy) 'A1'                                   # its buckle, lit
       Fill $g 2 (7+$dy) 17 (7+$dy) 'K'; Fill $g 3 (7+$dy) 16 (7+$dy) 'M'; Put $g 2 (7+$dy) 'O'; Put $g 17 (8+$dy) 'O'   # the brim, drooping at the front
       Fill $g 6 (8+$dy) 14 (8+$dy) 'S'                                                          # its shadow on the brow
+    }
+    'turban' {
+      # THE ATTUNER'S WRAP (Attuner, the Elementalist's first rung): cloth wound round the head in
+      # folds that climb to the front, a sky stone at the brow with a plume leaning back behind it,
+      # and a tail of cloth down the nape. Not a hood (five Mage sets wear one), not a hat.
+      $m=NewMask; Rows $m @(@(3,8,12),@(4,6,14),@(5,5,15),@(6,5,15),@(7,5,15),@(8,5,10),@(9,5,8)) $dy
+      Rows $m @(@(9,4,4),@(10,3,4),@(11,3,4),@(12,3,3),@(13,3,3)) $dy                        # the tail down the nape
+      PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'
+      Line $g @(@(6,6),@(7,6),@(8,5),@(9,5),@(10,4),@(11,4)) 'B0' $dy                          # the folds, climbing to the front
+      Line $g @(@(7,8),@(8,7),@(9,7),@(10,6),@(11,6),@(12,5),@(13,5)) 'B0' $dy
+      Fill $g 13 (6+$dy) 14 (7+$dy) 'A'; Put $g 13 (6+$dy) 'A1'; Put $g 14 (7+$dy) 'A0'           # the stone at the brow
+      Put $g 12 (3+$dy) 'K'; Line $g @(@(12,2),@(11,1),@(10,0)) 'M' $dy; Line $g @(@(11,2),@(10,1)) 'H' $dy   # the plume: a feather two pixels wide, leaning back (one pixel read as an antenna)
+    }
+    'elementcrown' {
+      # THE FIVE, CROWNED (Quintessence, the Elementalist's last rung): a gold circlet and five
+      # crystals set in it, one per element -- fire, ice, lightning, wind, earth, back to
+      # front, the order of the gems over your head -- the storm in the middle the tallest, and a
+      # white stone at the centre of the band.
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Fill $g 8 (6+$dy) 10 (6+$dy) 'B1'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B0'   # the circlet
+      Fill $g 6 (7+$dy) 14 (7+$dy) 'B0'                                                                                  # its lower rim, in shade
+      Put $g 6 (5+$dy) 'E0'; Put $g 6 (4+$dy) 'E0'                                                                      # fire
+      Put $g 8 (5+$dy) 'E1'; Put $g 8 (4+$dy) 'E1'; Put $g 8 (3+$dy) 'E1'                                             # ice
+      Put $g 10 (5+$dy) 'E2'; Put $g 10 (4+$dy) 'E2'; Put $g 10 (3+$dy) 'E2'; Put $g 10 (2+$dy) 'E2'                 # lightning, the tallest
+      Put $g 12 (5+$dy) 'E3'; Put $g 12 (4+$dy) 'E3'; Put $g 12 (3+$dy) 'E3'                                          # wind
+      Put $g 14 (5+$dy) 'E4'; Put $g 14 (4+$dy) 'E4'                                                                    # earth
+      Put $g 11 (6+$dy) 'A'; Put $g 10 (6+$dy) 'A1'                                                                      # the white stone
     }
     'flamecrest' {
       # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over

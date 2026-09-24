@@ -83,21 +83,29 @@ namespace Eternia.Content.Players
         //   * AccSwitchCooldownCut -- ticks off the switch's rest;
         //   * AccSurgeBonusTicks   -- ticks on the swap surge;
         //   * AccChargeGain        -- every cast charges this much more (0.2 = a fifth);
+        //   * AccChargeRegen       -- charge a second, filling on its own;
         //   * AccUltimateDamage    -- the Ultimate hits this much harder;
-        //   * AccUltimateRadius    -- the Ultimate reaches this much further.
+        //   * AccUltimateRadius    -- the Ultimate reaches this much further;
+        //   * AccChargeKeep        -- charge an Ultimate leaves behind (never more than half).
+        // The keys are read in ProcessTriggers, BEFORE this tick's ResetEffects: an Ultimate
+        // fired there still sees the hooks the equipment set on the tick before.
         public int AccSwitchCooldownCut;
         public int AccSurgeBonusTicks;
         public float AccChargeGain;
+        public float AccChargeRegen;
         public float AccUltimateDamage;
         public float AccUltimateRadius;
+        public float AccChargeKeep;
 
         public override void ResetEffects()
         {
             AccSwitchCooldownCut = 0;
             AccSurgeBonusTicks = 0;
             AccChargeGain = 0f;
+            AccChargeRegen = 0f;
             AccUltimateDamage = 0f;
             AccUltimateRadius = 0f;
+            AccChargeKeep = 0f;
         }
 
         // =================================================
@@ -168,6 +176,13 @@ namespace Eternia.Content.Players
             if (SurgeTimer > 0)
             {
                 SurgeTimer--;
+            }
+
+            // The charge that fills on its own (the equipment's AccChargeRegen): the owner's, a
+            // sixtieth of it a tick.
+            if (Player.whoAmI == Main.myPlayer && AccChargeRegen > 0f)
+            {
+                GainCharge(AccChargeRegen / 60f);
             }
 
             // The owner's body carries a ready Ultimate: the element swirls around you.
@@ -374,9 +389,11 @@ namespace Eternia.Content.Players
             return true;
         }
 
+        // An Ultimate spends the charge; the equipment's AccChargeKeep leaves some behind, never
+        // more than half (the next Ultimate is always earned by casting).
         public void ConsumeCharge()
         {
-            ElementCharge = 0f;
+            ElementCharge = System.Math.Clamp(AccChargeKeep, 0f, MaxElementCharge / 2f);
         }
 
         // =================================================

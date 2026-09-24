@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Elementalista (3/6): la escalera de armaduras -- Attuner, Prismatic, Quintessence
+
+- Lo que habia: una sola armadura (Prismatic, Hallowed: cambio de elemento mas rapido y Surge mas
+  largo), sin la puerta de la subclase. El Mago Infinito y el Maldito ya tenian escalera de tres.
+- Ahora, como las otras escaleras, cada peldano toca una parte DISTINTA del ciclo por los ganchos de
+  la mecanica, siempre detras de `IsActiveElementalist()` (las piezas son poder de Mago para
+  cualquiera; solo el bono de set es de la subclase):
+  - **Attuner** (Adamantita/Titanio + Almas de Luz, desde el Muro) -- LA CARGA: cada hechizo carga
+    el Ultimate un 25 % mas, y la carga sube sola 1 por segundo. Gancho nuevo `AccChargeRegen`.
+  - **Prismatic** (Hallowed) -- EL FLUJO: igual que antes, ahora con la puerta.
+  - **Quintessence** (Espectro + Nullsteel + Almas de Vista, tras Golem, el peldano de Boundless y
+    Ruinsworn) -- EL ULTIMATE: 25 % mas fuerte, 15 % mas lejos, y deja 20 de carga. Gancho nuevo
+    `AccChargeKeep` (nunca mas de la mitad: el siguiente se gana lanzando).
+- Verificado en tModLoader.dll: las teclas (`ProcessTriggers`, llamado desde `TriggersSet.CopyInto`)
+  se leen ANTES del `ResetEffects` del tick, asi que el Ultimate ve los ganchos que la armadura puso
+  el tick anterior. Queda escrito junto a los ganchos.
+- El aspecto, con la regla "una escalera parece escalera": Attuner lleva un TURBANTE (familia nueva
+  en `gen_armor`: tela enrollada en pliegues que suben al frente, una piedra celeste en la frente, una
+  pluma de dos pixeles inclinada atras -- la de uno parecia antena, como los cuernos de Ruinsworn -- y
+  una cola de tela en la nuca), ocre bajo un manto marfil. Quintessence lleva una CORONA de cinco
+  cristales, uno por elemento, en el orden de las gemas sobre tu cabeza, el trueno el mas alto, sobre
+  una tunica zafiro y una capa de oro. La paleta del generador lleva los cinco tonos de
+  `ElementalAttunement.ColorOf`. El generador redibujo los 35 sets y los 33 viejos salieron byte a
+  byte: solo archivos nuevos. Ninguna cabeza repetida en los once sets del Mago.
+- Nombres y tooltips en el hjson (nuestras 30 lineas; las de tML sin tocar).
+- Tests: `SubclassArmor` (la escalera del Elementalista, la regla de cabezas del Mago, cada peldano
+  con su puerta, ganchos, cabello y receta, el turbante y la corona en el generador, y que los
+  cristales sean los colores de `ColorOf`: 17 roturas, todas muerden), `ArmorSource` (los dos sets y
+  sus ganchos, 2), `ElementalAttunement` (los ganchos nuevos se reinician, la carga sola es del dueno,
+  lo que deja un Ultimate: 3), `ArmorSpriteQuality` (105 iconos, 35 sets: verificado quitando un
+  icono). Suite 173/173.
+- Sigue: fase 4 (la familia de accesorios).
+
 ## 2026-09-24 - Elementalista (2/6): la rama domina el Ultimate, y CATACLYSM
 
 - Lo que encontro la auditoria: la rama Elemental nunca tocaba el Ultimate, la habilidad de la

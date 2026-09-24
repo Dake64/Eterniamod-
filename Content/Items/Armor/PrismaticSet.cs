@@ -6,9 +6,13 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ELEMENTALIST (elemental affinity).
-    // Set bonus: you flow between elements almost instantly AND every Surge lasts longer -- it
-    // gives you BOTH halves of the mechanic, which the accessories force you to choose between.
+    // HARDMODE -- ELEMENTALIST (the flow), the middle rung. Attuner fed the CHARGE; this one is
+    // the FLOW between the elements: you swap almost instantly AND every Surge lasts longer --
+    // both halves of the swap, which the accessories force you to choose between. Quintessence,
+    // after Golem, is the Ultimate.
+    //
+    // Gated on being an Elementalist since 2026-09-24, like every rung of every ladder: its
+    // hooks were only ever read by one, but the rule is that the set says so itself.
     [AutoloadEquip(EquipType.Head)]
     public class PrismaticHood : MageArmor
     {
@@ -35,6 +39,12 @@ namespace Eternia.Content.Items.Armor
             player.setBonus = "Element switching is far faster, and every Surge lasts 3 seconds longer";
 
             var elem = player.GetModPlayer<ElementalistPlayer>();
+
+            if (!elem.IsActiveElementalist())
+            {
+                return;
+            }
+
             elem.AccSwitchCooldownCut += 20;
             elem.AccSurgeBonusTicks += 180;
         }
