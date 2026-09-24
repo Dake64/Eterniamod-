@@ -109,7 +109,8 @@ que quedar por encima de esos roles (arrastrarlo en Ajustes del servidor → Rol
 - Al arreglar un reporte → Claude te enseña la respuesta ("Fixed in 0.X") y la etiqueta; con tu
   "sí" las pone.
 - "**Actualiza las guías del Discord**" (tras cambiar una guía) → `guides` en seco y luego `-Yes`:
-  edita los posts, no crea duplicados. Una guía de subclase vive en dos idiomas: el original en
+  edita los posts, no crea duplicados. Lee cada post de una vez y solo edita los mensajes cuyo texto cambió
+  (Discord limita las ediciones: reeditar noventa mensajes para cambiar unos números lo frenaba). Una guía de subclase vive en dos idiomas: el original en
   español en `docs/` y la traducción que publica el Discord en `docs/en/`; se cambian las dos
   (`ModMetadataSourceSmokeTest` compara sus secciones y sus filas de tabla).
 

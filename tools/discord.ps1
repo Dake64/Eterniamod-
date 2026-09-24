@@ -144,7 +144,7 @@ function New-MultipartBody([string] $boundary, [string] $json, [string[]] $files
 # mangles every accent). A 429 waits what Discord asks and tries again.
 function Invoke-Discord([string] $Method, [string] $Path, $Body = $null, [string[]] $Files = @()) {
     $headers = @{ Authorization = "Bot $script:Token" }
-    for ($attempt = 0; $attempt -lt 5; $attempt++) {
+    for ($attempt = 0; $attempt -lt 8; $attempt++) {
         try {
             $request = @{ Method = $Method; Uri = "$Api$Path"; Headers = $headers; UserAgent = $UserAgent; UseBasicParsing = $true }
             if ($Files.Count -gt 0) {
@@ -174,7 +174,7 @@ function Invoke-Discord([string] $Method, [string] $Path, $Body = $null, [string
             throw "Discord $Method $Path failed: $($_.Exception.Message) $detail"
         }
     }
-    throw "Discord $Method $Path was rate-limited five times in a row."
+    throw "Discord $Method $Path was rate-limited eight times in a row."
 }
 
 function Get-Config {
@@ -1000,19 +1000,30 @@ switch ($Command) {
                 if ($guide.Pin) { $edit.flags = $ThreadPinned }
                 Invoke-Discord PATCH "/channels/$threadId" $edit | Out-Null
                 foreach ($id in @($entry.messageIds)) { $ids.Add("$id") }
+                # What each message says now (the whole post in one read): only a message whose text
+                # changed is edited. Discord rate-limits edits, and re-editing a guide's ninety
+                # messages to change a few numbers ran into it (2026-09-24).
+                $current = @{}
+                foreach ($m in @(Invoke-Discord GET "/channels/$threadId/messages?limit=100")) { $current["$($m.id)"] = "$($m.content)" }
+                $edited = 0
                 $count = [Math]::Max($chunks.Count, $ids.Count)
                 for ($k = 0; $k -lt $count; $k++) {
                     if ($k -lt $chunks.Count -and $k -lt $ids.Count) {
-                        Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $chunks[$k] } | Out-Null
+                        if ((Get-Plain $current[$ids[$k]]) -ne (Get-Plain $chunks[$k])) {
+                            Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $chunks[$k] } | Out-Null
+                            $edited++
+                        }
                     } elseif ($k -lt $chunks.Count) {
                         $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $chunks[$k]; allowed_mentions = @{ parse = @() } }
                         $ids.Add("$($m.id)")
-                    } else {
+                        $edited++
+                    } elseif ((Get-Plain $current[$ids[$k]]) -ne "-# (end of the guide)") {
                         # A guide that got shorter: its leftover message is emptied, never deleted.
                         Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = "-# (end of the guide)" } | Out-Null
+                        $edited++
                     }
                 }
-                "Updated: $($guide.Title) ($($chunks.Count) messages)"
+                "Updated: $($guide.Title) ($edited of $($chunks.Count) messages changed)"
             }
 
             # Saved after every guide: a failure halfway keeps what was already posted.
