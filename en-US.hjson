@@ -1816,20 +1816,56 @@ Mods: {
 
 			AttunementCharm: {
 				DisplayName: Attunement Charm
-				Tooltip: You flow between elements faster. +5% magic damage.
+				Tooltip:
+					'''
+					+5% magic damage
+					Elementalist: you switch element faster, and every cast charges your Ultimate 10% more
+					'''
 			}
 
 			ElementalPrism: {
 				DisplayName: Elemental Prism
-				Tooltip: Element switching is almost instant. Weave all five in one fight.
+				Tooltip:
+					'''
+					The Attunement Charm, cut into a prism.
+					+9% magic damage
+					Elementalist: element switching is almost instant, and every cast charges your Ultimate 10% more
+					Will not be worn beside the Attunement Charm
+					'''
 			}
 
 			PrimalConvergence: {
 				DisplayName: Primal Convergence
 				Tooltip:
 					'''
-					Switching stays slow, but every switch Surge lasts 4 seconds longer.
-					Commit to an element and ride the wave.
+					The Attunement Charm, bound to a Mana Flower.
+					+12% magic damage and +40 maximum mana
+					Elementalist: every switch Surge lasts 4 seconds longer; you switch element faster, and every cast charges your Ultimate 10% more
+					Will not be worn beside the Attunement Charm
+					'''
+			}
+
+			ElementalNexus: {
+				DisplayName: Elemental Nexus
+				Tooltip:
+					'''
+					The Elemental Prism and the Primal Convergence, set into one crystal.
+					+16% magic damage and +40 maximum mana
+					Elementalist: element switching is almost instant and every Surge lasts 4 seconds longer; every cast charges your Ultimate 10% more
+					Your Ultimate reaches 20% further
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			PrimordialCovenant: {
+				DisplayName: Primordial Covenant
+				Tooltip:
+					'''
+					The whole element family and the Eternal Grimoire, bound in one covenant.
+					+30% magic damage and +100 maximum mana
+					Elementalist: element switching is almost instant and every Surge lasts 6 seconds longer; every cast charges your Ultimate 10% more; your Ultimate reaches 20% further and hits 25% harder
+					And the Grimoire's gifts: more worn Corruption, a lighter toll for the undead, a heavier well
+					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
 			}
 
@@ -1884,7 +1920,7 @@ Mods: {
 					+28% magic damage, +60 maximum mana; +1 Cursed Energy a second; -30 maximum life
 					Cursed Mage: +75 worn Corruption and every cast builds 10% more; the Cursed Burst hits 25% harder and hands back 20 more Cursed Energy; the Collapse starts 10 points higher and drains at half the rate
 					And the Grimoire's gifts: faster element switches and longer Surges, a lighter toll for the undead, a heavier well
-					Will not be worn beside the pieces it was forged from, or the Boundless Covenant
+					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
 			}
 
@@ -2025,7 +2061,7 @@ Mods: {
 					'''
 					The Mage's capstone. Serves every Mage mechanic at once --
 					attunement, Corruption, the undead's toll, and the Infinity Mage's well (it weighs 5% more).
-					With the Infinity Loop it forges the Boundless Covenant
+					With the Infinity Loop, the Ruinstone or the Elemental Nexus it forges a covenant
 					'''
 			}
 
@@ -2080,7 +2116,7 @@ Mods: {
 					+20% magic damage, +100 maximum mana; spells cost 5% less mana
 					Infinity Mage: the Overflow builds 25% faster and settles 15% slower and weighs 5% more on every spell; the Overload runs 20% longer, hits 10% harder, its echo carries 10% more, and 15% more of the well survives it
 					And the Grimoire's gifts: faster element switches and longer Surges, more base Corruption, a lighter toll for the undead
-					Will not be worn beside the pieces it was forged from
+					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
 			}
 

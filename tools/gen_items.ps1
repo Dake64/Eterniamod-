@@ -50,7 +50,7 @@ $materials = [ordered]@{
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
 $nouns = [ordered]@{
-  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
+  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'PrimordialCovenant'=@('1C2A5E','FFFFFF','0C1430'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
 }
 $classFallback = @{ Ranger=@('5A6E3A','C9E08A','2E3A1E'); Summoner=@('C89860','F0E0C0','5A3A18'); Magic=@('6A50E0','F0E0FF','2A1E60'); Fighter=@('8A5A3A','F0D0B0','3A2414'); Guardian=@('7A8A9A','C8D8E8','303A44'); Warrior=@('B01E2D','FF6A72','3A0808'); Mage=@('6A50E0','F0E0FF','2A1E60'); Other=@('8A8A92','C8CCD2','3E3E44') }
 
@@ -78,7 +78,8 @@ function PalFor($mat,$hueTurn=0){
   $main = C $mat[0]; $acc = C $mat[1]; $grip = C $mat[2]
   if ($hueTurn -ne 0) { $acc = Mix $acc ([System.Drawing.Color]::FromArgb(255,(($acc.R+80*$hueTurn) % 256),(($acc.G+130*$hueTurn) % 256),(($acc.B+200*$hueTurn) % 256))) 0.5 }
   return @{ m=(Tone (Hex $main)); a=(Hex $acc); g=(Tone (Hex $grip) 0.28 0.35); dark=(Hex (Mix $main ([System.Drawing.Color]::Black) 0.6)); light=(Hex (Mix $main ([System.Drawing.Color]::White) 0.55))
-            wood=(Tone '8A6A42'); steel=(Tone '7A8290'); string='E8E0D0'; glass=(Tone 'C8D8E8' 0.4 0.3); gold=(Tone 'D0B060'); bone=(Tone 'E8E0C8' 0.25 0.3); white='FFFFFF'; leather=(Tone '6A4A2A') }
+            wood=(Tone '8A6A42'); steel=(Tone '7A8290'); string='E8E0D0'; glass=(Tone 'C8D8E8' 0.4 0.3); gold=(Tone 'D0B060'); bone=(Tone 'E8E0C8' 0.25 0.3); white='FFFFFF'; leather=(Tone '6A4A2A')
+            e0='FF6E32'; e1='78DCFF'; e2='FFE65A'; e3='96F0AA'; e4='D2A064' }   # the five elements (ElementalAttunement.ColorOf): fire, ice, lightning, wind, earth
 }
 function Ho($name,$s){ $v=0; foreach ($ch in $name.ToCharArray()) { $v = ($v*31 + [int]$ch + $s) % 100003 }; return $v }
 
@@ -234,6 +235,33 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
     'standard'{ Seg $g ($w*0.25) ($h-1.5) ($w*0.25) 1.5 1.4 'wood'; Poly $g @(($w*0.3),2,($w-1.5),2,($w-2.5),($h*0.45),($w-1.5),($h*0.62),($w*0.3),($h*0.62)) 'm'; Px $g ($w*0.6) ($h*0.3) 'a'; Px $g ($w*0.25) 1 'gold' }
     'wraps'   { Box $g 2 ($h*0.2) ($w-3) ($h*0.8) 'g'; foreach ($y in @(($h*0.3),($h*0.45),($h*0.6),($h*0.75))) { Seg $g 2 $y ($w-3) ($y+1) 0.7 'dark' }; Px $g ($w-4) ($h*0.35) 'a' }
     'core'    { Ellipse $g $cx $cy ($w*0.38) ($h*0.38) 'g'; Ellipse $g $cx $cy ($w*0.26) ($h*0.26) 'm'; Ellipse $g $cx $cy ($w*0.12) ($h*0.12) 'a'; foreach ($a in 45,135,225,315) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.44*[Math]::Cos($r)) ($cy+$h*0.44*[Math]::Sin($r)) 'steel' } }
+    'fiveprism' {
+      # THE ELEMENTAL PRISM: a white beam into a glass prism, the five elements fanning out of its
+      # far face as one band that fans open -- fire, ice, lightning, wind, earth, top to bottom, the
+      # order of the gems. (Single-pixel diagonal rays read as confetti.)
+      Seg $g 0 9.5 4 9.5 0.8 'white'
+      Poly $g @(5.5,2,10.5,13.5,0.5,13.5) 'glass'; Poly $g @(5.5,5.5,8.3,12,2.7,12) 'm'; Px $g 4.5 8 'white'
+      $rays = @('e0','e1','e2','e3','e4')
+      for ($i=0;$i -lt 5;$i++) { for ($x=8;$x -lt $w;$x++) { Px $g $x (6 + $i + [Math]::Floor(($x-8) * ($i-2) * 0.25)) $rays[$i] } }
+    }
+    'nexus' {
+      # THE ELEMENTAL NEXUS: the Prism and the Convergence set into one cut crystal -- a tall
+      # hexagonal stone holding the five elements in bands, fire to earth, lit at its crown.
+      Poly $g @($cx,0.5,($w-1.5),4,($w-1.5),($h-4.5),$cx,($h-0.5),1.5,($h-4.5),1.5,4) 'glass'
+      $bands = @('e0','e1','e2','e3','e4')
+      for ($i=0;$i -lt 5;$i++) { $x0 = 2+$i*2; for ($y=4;$y -le ($h-5);$y++){ for ($x=$x0;$x -le ($x0+1);$x++){ if ((At $g $x $y) -eq 'glass') { Px $g $x $y $bands[$i] } } } }
+      Px $g $cx 1.5 'white'; Px $g ($cx-1) 2.5 'white'; Px $g $cx ($h-2) 'white'
+    }
+    'pentacle' {
+      # THE PRIMORDIAL COVENANT: a gold ring set with the five elements at the points of a star,
+      # the star drawn in gold across a dark field, a white heart where its lines meet.
+      Ellipse $g $cx $cy ($w*0.46) ($w*0.46) 'gold'; Ellipse $g $cx $cy ($w*0.31) ($w*0.31) 'm'
+      $pts = @(); for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; $pts += ,@(($cx+$w*0.3*[Math]::Cos($r)),($cy+$w*0.3*[Math]::Sin($r))) }
+      for ($i=0;$i -lt 5;$i++) { $a=$pts[$i]; $b=$pts[($i+2)%5]; Seg $g $a[0] $a[1] $b[0] $b[1] 0.5 'gold' }
+      $gems = @('e0','e1','e2','e3','e4')
+      for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; $gx=$cx+$w*0.38*[Math]::Cos($r); $gy=$cy+$w*0.38*[Math]::Sin($r); Box $g ($gx-0.5) ($gy-0.5) ($gx+0.5) ($gy+0.5) $gems[$i] }
+      Px $g $cx $cy 'white'
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -357,6 +385,9 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'BoundlessCovenant') { $k='jar' }   # the Mage's covenant is the well itself sealed in glass (the crown is fixed gold, and the Summoner's)
       elseif ($n -match 'Ruinstone') { $k='prism' }       # the Seal and the Heart set into one cut stone (the Wardstone's and the Loop's rule)
       elseif ($n -match 'RuinCovenant') { $k='core' }     # the curse's covenant is a black sun: the whole family bound round the Grimoire's heart
+      elseif ($n -match 'PrimordialCovenant') { $k='pentacle' }   # the element covenant is a gold ring set with the five at the points of a star, bound round the Grimoire's white heart
+      elseif ($n -match 'ElementalNexus') { $k='nexus' }   # the Prism and the Convergence set into one cut crystal that holds all five, in bands
+      elseif ($n -match 'ElementalPrism') { $k='fiveprism' }   # a prism splitting a white beam into the five elements (it was a plain grey prism)
       elseif ($n -match 'Covenant') { $k='pendant' }     # the whole family sworn on one seal
       elseif ($n -match 'Heart') { $k='heart' }
       elseif ($n -match 'Grimoire') { $k='book' }
@@ -448,7 +479,7 @@ foreach ($folder in $folders) {
       if ($liquids.ContainsKey($n)) { $pal['lq'] = (Tone $liquids[$n] 0.28 0.3) }
       $g = NewGrid $spec.w $spec.h
       Draw-Shape $g $spec $n
-      $noRim = @('white','string','a')
+      $noRim = @('white','string','a','e0','e1','e2','e3','e4')
       $bmp = Finish $g $pal $pal.dark $noRim
       # signature of the rendered pixels; a duplicate turns the accent and draws again
       $sb = New-Object System.Text.StringBuilder

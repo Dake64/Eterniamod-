@@ -90,6 +90,8 @@ $mechanicHooks = @{
     "AttunementCharm"    = "AccSwitchCooldownCut"
     "ElementalPrism"     = "AccSwitchCooldownCut"
     "PrimalConvergence"  = "AccSurgeBonusTicks"
+    "ElementalNexus"     = "AccUltimateRadius"
+    "PrimordialCovenant" = "AccUltimateDamage"
     "CursedTalisman"     = "BaseCorruption"
     "PactSeal"           = "AccCorruptionGain"
     "BlightedHeart"      = "AccBurstDamage"
@@ -124,7 +126,7 @@ $playerHooks = @{
     "WarriorBleedPlayer"     = @("AccBleedingTargetDamage", "AccBleedDurationBonus")
     "SwordsmanSkillPlayer"   = @("AccExecutionDamageMult", "AccExecutionKillRefund")
     "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
-    "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks")
+    "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks", "AccChargeGain", "AccChargeRegen", "AccUltimateDamage", "AccUltimateRadius", "AccChargeKeep")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
     "CursedMagePlayer"       = @("AccCorruptionGain", "AccEnergyRegen", "AccEnergyDiscount", "AccCurseDamage", "AccBurstDamage", "AccBurstRadius", "AccBurstRefund", "AccCollapseHeadroom", "AccCollapseDrainMult")
 }

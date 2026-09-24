@@ -15,7 +15,8 @@ namespace Eternia.Content.Items
     // A combined piece gives what its parts gave, in ONE slot, and refuses to be equipped next
     // to anything it absorbs, in both directions -- a part worn beside its whole would count its
     // share twice. See CrimsonTrailFamily for the reasoning. The Covenant of Ruin and the Boundless
-    // Covenant both carry the Eternal Grimoire, so they refuse each other as well.
+    // Covenant both carry the Eternal Grimoire, so they refuse each other as well (and the Primordial
+    // Covenant, the third, refuses both in ElementFamily).
     public static class HexFamily
     {
         public static bool CanEquipTogether(Item equipped, Item incoming) =>

@@ -14,7 +14,8 @@ namespace Eternia.Content.Items.Accessories
     // Elementalist's switch and Surge, the Cursed Mage's Corruption, the Necromancer's toll --
     // so it stays the capstone whichever subclass you took), and the covenant's own: the
     // Arcane Overload hits a tenth harder. Three slots become one; that is the reward. Refuses
-    // every piece it absorbs (WellFamily).
+    // every piece it absorbs (WellFamily), and the other two covenants, which carry the Grimoire
+    // too (HexFamily and ElementFamily list it).
     public class BoundlessCovenant : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/BoundlessCovenant";

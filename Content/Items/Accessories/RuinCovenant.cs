@@ -15,7 +15,8 @@ namespace Eternia.Content.Items.Accessories
     // Mage's Corruption, the Necromancer's toll, the Infinity Mage's well -- so it stays a
     // capstone whichever subclass you took), and the covenant's own: the Collapse drains at half
     // the rate. Three slots become one; that is the reward. Refuses every piece it absorbs, and
-    // the Boundless Covenant, which carries the Grimoire too (HexFamily).
+    // the Boundless Covenant, which carries the Grimoire too (HexFamily) -- and the Primordial
+    // Covenant, the third, refuses it in ElementFamily.
     public class RuinCovenant : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/RuinCovenant";

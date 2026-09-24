@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,7 +6,15 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. You flow between elements faster (switch cooldown -10 ticks).
+    // Pre-hardmode: the first piece of the ELEMENT family (the Elementalist pass, 2026-09-24), the
+    // Mage's mirror of the Starwell Charm and the Cursed Talisman. It works before any subclass
+    // exists -- +5% magic damage is plain Mage power -- and once you are an Elementalist you swap
+    // element faster and every cast charges the Ultimate a tenth more. (It was the swap alone,
+    // which does not exist before the Wall.)
+    //
+    //   Attunement Charm ─┬─ Elemental Prism ──────┐
+    //                     └─ Primal Convergence ───┴─ Elemental Nexus ─┐
+    //   Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
     public class AttunementCharm : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/AttunementCharm";
@@ -16,10 +24,15 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<ElementalistPlayer>().AccSwitchCooldownCut += 10;
+            var elem = player.GetModPlayer<ElementalistPlayer>();
 
             player.GetDamage(DamageClass.Magic) += 0.05f;
+            elem.AccSwitchCooldownCut += 10;
+            elem.AccChargeGain += 0.10f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            ElementFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

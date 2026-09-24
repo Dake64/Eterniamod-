@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Elementalista (4/6): la familia de accesorios -- el Nexo y el Pacto Primordial
+
+- Lo que habia: tres piezas sueltas que solo sabian del cambio de elemento. El Amuleto de Sintonia
+  no hacia nada antes del Muro (nadie cambia de elemento todavia), el Prisma y la Convergencia no
+  se combinaban, y nada en la familia tocaba el Ultimate, la habilidad de la subclase.
+- Ahora es UNA familia con dos niveles combinados, como el Pozo y el Maleficio (`ElementFamily`):
+  - **Amuleto de Sintonia** (pre-Muro): +5 % de dano magico para cualquier Mago; Elementalista:
+    cambio 10 ticks mas rapido y cada hechizo carga el Ultimate un 10 % mas.
+  - **Prisma Elemental** (EL FLUJO) y **Convergencia Primal** (EL SURGE, 4 s mas): cada uno lleva lo
+    del Amuleto y lo rechaza.
+  - **Nexo Elemental** (nuevo, tras Plantera, Ectoplasma): lo de los dos en un espacio (el Amuleto
+    una vez) y lo suyo: el Ultimate llega un 20 % mas lejos -- la primera pieza con ese gancho.
+  - **Pacto Primordial** (nuevo, tras el Moon Lord, con el Grimorio): toda la familia y el Grimorio
+    en un espacio (+30 % de dano, +100 de mana, los regalos del Grimorio a los otros Magos) y lo suyo:
+    el Ultimate golpea un 25 % mas. Rechaza lo que absorbe y los otros dos pactos (los tres llevan el
+    Grimorio). Verificado en tModLoader.dll: `CanAccessoryBeEquippedWith` pregunta a LOS DOS
+    accesorios, asi que basta con que la familia nueva conozca a los pactos viejos; el Grimorio ya
+    pasa tambien por `ElementFamily`.
+- Los iconos, de `gen_items` y en los cinco colores de `ElementalAttunement.ColorOf` (tonos planos,
+  sin contorno): el Prisma parte un rayo blanco en los cinco elementos (era un prisma gris; los
+  rayos de un pixel parecian confeti, ahora es una banda que se abre), el Nexo es un cristal
+  hexagonal con los cinco en franjas, el Pacto un pentaculo de oro sobre zafiro con las cinco
+  gemas en las puntas. Solo cambiaron esos tres iconos de los 284.
+- Textos: los tres viejos reescritos, los dos nuevos, y el Pacto de Ruina, el Pacto Sin Limites y el
+  Grimorio dicen ahora que hay tres pactos.
+- Tests: nuevo `ElementFamilySourceSmokeTest` (las sumas, las recetas, la absorcion en los dos
+  sentidos, que la mecanica lea cada gancho, los iconos y sus colores, los textos: 24 roturas,
+  todas muerden); `Accessory` (los dos nuevos y los ganchos del Elementalista que se reinician: 2).
+  Suite 174/174.
+- Sigue: fase 5 (el arsenal).
+
 ## 2026-09-24 - Elementalista (3/6): la escalera de armaduras -- Attuner, Prismatic, Quintessence
 
 - Lo que habia: una sola armadura (Prismatic, Hallowed: cambio de elemento mas rapido y Surge mas
