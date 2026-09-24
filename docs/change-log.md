@@ -44,6 +44,13 @@ Formato sugerido por entrada:
   linea sube desde los 30 de la Bloodletter. Guias (espanol e ingles) con los numeros nuevos y la
   regla del tajo; la Greatsaber ya no es "la mayor DPS hasta el Exsanguinator".
 - Una linea en la 0.5 de las dos descripciones y de `changelog.txt`.
+- AVISADO en el Discord (el dueño: "cuando ya este checado y arreglado avisalo"): respuesta a goober
+  en su post de `#suggestions` con los cambios y etiqueta Planned (`tag` usa ahora las etiquetas del
+  foro del propio post). Las guias del Discord se sincronizaron con los numeros nuevos; la primera
+  pasada choco con el limite de ediciones de Discord (reeditaba los 93 mensajes), asi que `guides`
+  lee cada post de una vez y solo edita lo que cambio (12 ediciones) y `Invoke-Discord` reintenta
+  hasta 8 veces. Un tropiezo propio: el test nuevo se escribio sobre `WeaponBalanceSourceSmokeTest`
+  (ya existia, con las recompensas de promocion); se restauro y el nuevo es `SwordDpsSourceSmokeTest`.
 
 ## 2026-09-24 - Discord: las clases y los niveles de Patreon, por separado en la lista de miembros
 
