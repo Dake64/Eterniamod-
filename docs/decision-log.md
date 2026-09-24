@@ -22,6 +22,35 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-24 - Un castigo periodico es un drenaje, no un golpe; toda habilidad va en la Class Skill
+
+- Estado: Aceptada
+- Contexto: el pase del Mago Maldito encontro tres fallos de la misma familia. El Collapse era un
+  `Player.Hurt` cada medio segundo: la defensa lo bajaba a 1 y cada "golpe" daba los frames de
+  invencibilidad de un golpe real, asi que quedarse en el Collapse te hacia casi intocable. El
+  Burst tenia tecla propia (V), leida en `PostUpdate` (para cada copia de cada jugador del
+  cliente) y sin descanso. Y la Corrupcion base del equipo podia pasar sola la linea del Collapse,
+  donde el Burst (que solo vacia lo lanzado) no podia bajarte.
+- Decision:
+  - Todo dano periodico que una mecanica le hace al propio jugador va por `UpdateBadLifeRegen`
+    (`lifeRegen` negativo, `lifeRegenTime = 0`), como un debuff de fuego: atraviesa la defensa y no
+    da frames de invencibilidad. Nunca `Player.Hurt` en un temporizador. La muerte se nombra en
+    `PreKill` (las de regeneracion llegan como `ByOther` 8/9/10).
+  - Toda habilidad activa de subclase va en la **Class Skill**, leida en `ProcessTriggers` (solo el
+    dueno), con el descanso de `SkillPlayer` y un aviso que dice por que un intento falla. Ninguna
+    subclase tiene tecla propia.
+  - Una escala de riesgo con una linea peligrosa no deja que el EQUIPO la cruce: lo puesto cuenta
+    hasta la mitad (`CursedCorruption.GearCap`), la mitad de arriba solo se alcanza jugando, donde
+    la valvula (el Burst) funciona.
+  - Una keystone que cambia de efecto pero conserva su nombre y sube de costo se migra: la partida
+    que la compro en el arbol viejo sin su nodo previo la pierde y recupera lo que pago
+    (`PassiveRegistry.RewrittenKeystones`), igual que los nombres retirados.
+- Consecuencias: el Collapse mata de verdad; el Burst descansa 10/7/5 s y viaja en multijugador;
+  la tecla V ya no existe (su linea del hjson se quito); `CursedCorruptionSourceSmokeTest` lo fija.
+- Archivos relacionados: `Content/Players/CursedMagePlayer.cs`,
+  `Content/Progression/CursedCorruption.cs`, `Content/Systems/EterniaKeybinds.cs`,
+  `Content/Passives/PassiveRegistry.cs`, `tests/CursedCorruptionSourceSmokeTest.ps1`.
+
 ## 2026-09-24 - Un arma no pasa de 1,7x una de vanilla de su etapa (DPS, no dano por golpe)
 
 - Estado: Aceptada
