@@ -6,9 +6,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- CURSED MAGE (Corruption).
-    // Set bonus: +55 base Corruption. Corruption is both this class's power AND its poison, so
-    // the armour is not "safer" -- it shoves you further onto the ladder you already climb.
+    // POST-PLANTERA -- CURSED MAGE (the edge), the middle rung. Corruption is both this class's
+    // power AND its poison, so the armour is not "safer" -- it shoves you further onto the ladder
+    // you already climb: +40 worn Corruption (a floor that never bleeds off), and the Collapse
+    // line ten points higher, so you can ride closer to the top before the curse turns on you.
+    // It was +55 worn and nothing else until 2026-09-24 -- in a curse outfit that alone sat
+    // past the Collapse line, before the worn Corruption was capped at half the scale.
     [AutoloadEquip(EquipType.Head)]
     public class BlightweaveHood : MageArmor
     {
@@ -32,9 +35,17 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "+55 base Corruption. Your power and your poison, both.";
+            player.setBonus = "+40 worn Corruption, and the Collapse starts 10 points higher. Your power and your poison, both.";
 
-            player.GetModPlayer<CursedMagePlayer>().BaseCorruption += 55;
+            var cursed = player.GetModPlayer<CursedMagePlayer>();
+
+            if (!cursed.IsActiveCursedMage())
+            {
+                return;
+            }
+
+            cursed.BaseCorruption += 40;
+            cursed.AccCollapseHeadroom += 10;
         }
 
         public override void AddRecipes() =>

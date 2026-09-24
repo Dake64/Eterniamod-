@@ -55,7 +55,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -105,7 +105,11 @@ foreach ($ladder in @(
     # The Infinity Mage's (2026-09-23): Manaweave -- the plain Mage's own wizard hat, purple with
     # a gold rune, because the subclass IS the Mage perfected -- then Everflow (the teal
     # diadem), then Boundless (the diadem under a halo, luminous blue-white over a cape).
-    @{ Sub = "Infinity Mage"; Sets = @("Manaweave", "Everflow", "Boundless") })) {
+    @{ Sub = "Infinity Mage"; Sets = @("Manaweave", "Everflow", "Boundless") },
+    # The Cursed Mage's (2026-09-24): Hexbinder -- a crooked witch's hat (a family of its own),
+    # deep violet with a lit buckle -- then Blightweave (the tattered green hood), then Ruinsworn
+    # (a black-crimson cowl the horns have grown through, over a cape). Violet, blight, ruin.
+    @{ Sub = "Cursed Mage"; Sets = @("Hexbinder", "Blightweave", "Ruinsworn") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -146,7 +150,7 @@ if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { t
 if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
 
 # The Mage's wardrobe, like the Warrior's: no two sets share a helm (family + option).
-$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless")
+$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Hexbinder", "Ruinsworn")
 $mageHelms = @{}
 foreach ($name in $mageSets) {
     $row = SetRow $name
@@ -174,6 +178,31 @@ if ($manaweave -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = 
 if ($boundless -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $boundless -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Boundless is forged after Golem, from Spectre and Nullsteel, the rung of Rampart and Carnifex." }
 if ($gen -notmatch "@\{n='Manaweave';[^\n]*helm='wizardhat';" -or $gen -notmatch "    'wizardhat' \{") { throw "Manaweave wears the wizard hat (a family of its own in the generator)." }
 if ($gen -notmatch "@\{n='Boundless';[^\n]*helm='diadem';\s*hopt='halo';" -or $gen -notmatch 'if \(\$opt -eq ''halo''\)') { throw "Boundless wears the diadem under a halo (diadem/halo in the generator)." }
+
+# The Cursed Mage's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
+# the mechanic's own hooks, gated on being the subclass. Hexbinder is the CLIMB (Corruption
+# builds faster, energy comes back faster), Blightweave the EDGE (worn Corruption, the Collapse
+# line higher), Ruinsworn the BURST (harder, wider, more energy back). Blightweave was +55 worn
+# Corruption for anyone, ungated, and nothing else.
+$hexbinder = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\HexbinderSet.cs")
+$blightweave = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\BlightweaveSet.cs")
+$ruinsworn = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\RuinswornSet.cs")
+foreach ($piece in @(@{ Src = $hexbinder; Name = "HexbinderHat" }, @{ Src = $hexbinder; Name = "HexbinderRobe" }, @{ Src = $hexbinder; Name = "HexbinderLeggings" },
+                     @{ Src = $ruinsworn; Name = "RuinswornHood" }, @{ Src = $ruinsworn; Name = "RuinswornRobe" }, @{ Src = $ruinsworn; Name = "RuinswornLeggings" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Cursed Mage's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Hexbinder"; Src = $hexbinder }, @{ Name = "Blightweave"; Src = $blightweave }, @{ Name = "Ruinsworn"; Src = $ruinsworn })) {
+    if ($set.Src -notmatch 'if \(!cursed\.IsActiveCursedMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Cursed Mage before it touches the loop." }
+}
+if ($hexbinder -notmatch 'cursed\.AccCorruptionGain \+= 0\.20f;' -or $hexbinder -notmatch 'cursed\.AccEnergyRegen \+= 1;') { throw "Hexbinder is the climb: every cast builds 20% more Corruption, and a Cursed Energy more a second." }
+if ($blightweave -notmatch 'cursed\.BaseCorruption \+= 40;' -or $blightweave -notmatch 'cursed\.AccCollapseHeadroom \+= 10;') { throw "Blightweave is the edge: +40 worn Corruption, and the Collapse line 10 higher." }
+if ($ruinsworn -notmatch 'cursed\.AccBurstDamage \+= 0\.25f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRadius \+= 0\.15f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRefund \+= 20;') { throw "Ruinsworn is the Burst: 25% harder, 15% further, 20 more energy back." }
+if ($hexbinder -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Hexbinder's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }
+if ($hexbinder -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Hexbinder is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's rung." }
+if ($ruinsworn -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $ruinsworn -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Ruinsworn is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Rampart." }
+if ($gen -notmatch "@\{n='Hexbinder';[^\n]*helm='witchhat';" -or $gen -notmatch "    'witchhat' \{") { throw "Hexbinder wears the witch's hat (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Ruinsworn';[^\n]*helm='deephood';\s*hopt='horns';" -or $gen -notmatch "        'horns'     \{") { throw "Ruinsworn wears the horned cowl (deephood/horns in the generator)." }
 
 Write-Host "Subclass armor source smoke test passed."
 

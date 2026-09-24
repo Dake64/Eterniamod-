@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (3/6): la escalera de armaduras, Hexbinder, Blightweave, Ruinsworn
+
+- El Mago Maldito tenia UN set (Blightweave: +55 de Corrupcion puesta para cualquiera, sin puerta
+  de subclase, y nada mas). Ahora es una escalera de tres, como la del Guardian y la del Mago del
+  Infinito, y cada peldano toca una parte DISTINTA del ciclo por los ganchos de la mecanica,
+  siempre detras de `IsActiveCursedMage()` (las piezas son poder de Mago para cualquiera; solo el
+  bonus de set es de la subclase):
+  - **Hexbinder** (Adamantita/Titanio + Almas de la Noche, al salir del Muro; Pink) -- LA SUBIDA:
+    cada lanzamiento da 20 % mas de Corrupcion y +1 de Energia por segundo. El Mago Maldito recien
+    promovido vive en la subida (el Burst pide 25 y descansa 10 s).
+  - **Blightweave** (Spectre + Almas de la Noche, tras Plantera; Yellow) -- EL BORDE: +40 de
+    Corrupcion puesta (antes 55, sin puerta) y la linea del Collapse 10 puntos mas arriba.
+  - **Ruinsworn** (Spectre + Nullsteel + Almas del Terror, tras Golem; Cyan, el peldano de
+    Boundless y Rampart) -- EL BURST: 25 % mas fuerte, 15 % mas lejos y 20 de Energia mas de vuelta.
+- El aspecto, por la regla "una escalera se ve como escalera" (dos de tres familias distintas y
+  pintadas aparte, par a par): Hexbinder lleva un SOMBRERO DE BRUJA torcido -- una familia nueva
+  `witchhat` en `tools/gen_armor.ps1`: la punta doblada hacia delante sobre la cara, el ala ancha
+  caida al frente, una banda con una hebilla encendida -- en violeta profundo con runas magenta (el
+  sombrero del Mago es el de Manaweave; este es el del hechicero de maleficios). Blightweave
+  conserva su capucha verde rasgada. Ruinsworn es una capucha negro-carmesi por la que le han
+  crecido dos CUERNOS de hueso (la opcion nueva `horns` de `deephood`; no el yelmo con cuernos del
+  Guerrero, Hemocarnage) sobre tunica y capa, con los ojos en fuego violeta: el pacto, pagado.
+  Violeta, plaga, ruina. La primera pasada de los cuernos parecian antenas (un pixel, rectos); van
+  en V, gruesos en la raiz. El generador rehizo los 33 sets y los 31 viejos salieron identicos byte
+  a byte; solo hay archivos nuevos.
+- Nombres y tooltips en el hjson (solo nuestras 29 lineas; las de tModLoader se quedan fuera).
+- Tests: `SubclassArmor` (la escalera del Mago Maldito en la regla de escaleras, los dos sets en la
+  regla de cabezas del Mago, cada peldano con su puerta, sus ganchos y sus recetas, el sombrero de
+  bruja y la capucha con cuernos en el generador; 9 pines, cada uno verificado rompiendolo),
+  `ArmorSource` (los dos sets y sus ganchos; 2 pines verificados), `ArmorSpriteQuality` (99
+  iconos, 33 sets). PixelScale: 661 PNG, todos a 2x2.
+
 ## 2026-09-24 - Mago Maldito (2/6): la rama de Maldicion hasta su keystone, PACT OF RUIN
 
 - La rama tenia 8 nodos escritos y 11 nodos de relleno generados ("Curse Adept"...), y un keystone

@@ -2277,6 +2277,35 @@ Mods: {
 				DisplayName: Blightweave Leggings
 				Tooltip: +8% magic critical strike chance and +8% movement speed
 			}
+			HexbinderHat: {
+				DisplayName: Hexbinder Hat
+				Tooltip: +6% magic damage and +4% magic critical strike chance
+			}
+
+			HexbinderRobe: {
+				DisplayName: Hexbinder Robe
+				Tooltip: +9% magic damage
+			}
+
+			HexbinderLeggings: {
+				DisplayName: Hexbinder Leggings
+				Tooltip: +5% magic critical strike chance and +6% movement speed
+			}
+
+			RuinswornHood: {
+				DisplayName: Ruinsworn Hood
+				Tooltip: +12% magic damage and +6% magic critical strike chance
+			}
+
+			RuinswornRobe: {
+				DisplayName: Ruinsworn Robe
+				Tooltip: +14% magic damage and +20 maximum life
+			}
+
+			RuinswornLeggings: {
+				DisplayName: Ruinsworn Leggings
+				Tooltip: +8% magic critical strike chance and +10% movement speed
+			}
 
 			LichRegaliaHood: {
 				DisplayName: Lich's Crown

@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 29 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 33 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -29,8 +29,8 @@ Initialize-VanillaMasks $repoRoot
 
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
-# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood diadem (opt band, halo) flamecrest optic brimhat
-#                beastskull ritualmask wizardhat
+# helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
+#                optic brimhat beastskull ritualmask wizardhat witchhat
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -58,7 +58,9 @@ $sets = @(
  @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
  @{n='Boundless';    hc='BoundlessCrown';   cc='BoundlessRobe';     lc='BoundlessLeggings';   helm='diadem';     hopt='halo';    chest='cape';   ctorso='robe';   legs='robehem';     m='6A80E0';k='3E50B0';b='F0ECFF';s='1A2258';h='A8B8FF';a='C8D4FF';o='0A0E22'},
  @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
+ @{n='Hexbinder';    hc='HexbinderHat';     cc='HexbinderRobe';     lc='HexbinderLeggings';   helm='witchhat';   hopt='';        chest='robeflow';      legs='robehem';     m='3E2458';k='26143A';b='8A7040';s='120A1C';h='6A4A90';a='D060F0';o='0A0612'},
  @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
+ @{n='Ruinsworn';    hc='RuinswornHood';    cc='RuinswornRobe';     lc='RuinswornLeggings';   helm='deephood';   hopt='horns';   chest='cape';   ctorso='robe';   legs='robehem';     m='3A1020';k='220810';b='D8C8B0';s='14040A';h='7A2A40';a='B060FF';o='0A0206'},
  @{n='LichRegalia';  hc='LichRegaliaHood';  cc='LichRegaliaRobe';   lc='LichRegaliaLeggings'; helm='deephood';   hopt='crownpeak';        chest='cape';   ctorso='robe';   legs='robehem';     m='2A2440';k='181428';b='BCB49C';s='0A0814';h='5A5080';a='60E8D0';o='060410'},
 
  @{n='HuntersGarb';  hc='HuntersGarbHood';  cc='HuntersGarbChest';  lc='HuntersGarbLeggings'; helm='deephood';   hopt='feather'; chest='rig';           legs='wraps';       m='6A5432';k='46351C';b='6A6A3A';s='20180C';h='A0885C';a='8A9A48';o='120C06'},
@@ -161,6 +163,14 @@ function DrawHelm($g,$fam,$opt,$dy){
         'crownpeak' { Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 10 (6+$dy) 'B1' }                # a bone circlet round the cowl
         'tatty'     { Put $g 4 (11+$dy) 'F' }
         'ironmask'  { Fill $g 11 (9+$dy) 15 (13+$dy) 'K'; Fill $g 11 (10+$dy) 14 (10+$dy) 'A'; Put $g 15 (10+$dy) 'A0'; Put $g 12 (12+$dy) 'S'; Put $g 14 (12+$dy) 'S'; Put $g 11 (13+$dy) 'O'; Put $g 15 (9+$dy) 'H' }   # the executioner: an iron mask under the hood, one glowing slit (Carnifex)
+        'horns'     {
+          # THE PACT'S PRICE (Ruinsworn, the Cursed Mage's last rung): two horns of pale bone
+          # grown out through the cowl, curling back and forward, and eyes burning violet.
+          # Not the Warrior's horned helm (Hemocarnage): cloth, with the horns grown through it.
+          Line $g @(@(6,4),@(7,4),@(5,3),@(6,3),@(4,2),@(5,2)) 'B' $dy; Put $g 4 (1+$dy) 'B1'; Put $g 3 (2+$dy) 'B0'; Put $g 7 (5+$dy) 'B0'      # the back horn sweeps out and back, two pixels thick at the root
+          Line $g @(@(11,4),@(12,4),@(12,3),@(13,3),@(13,2),@(14,2)) 'B' $dy; Put $g 14 (1+$dy) 'B1'; Put $g 15 (2+$dy) 'B0'; Put $g 11 (5+$dy) 'B0'   # the front horn sweeps out and forward
+          Put $g 12 (10+$dy) 'A1'; Put $g 13 (10+$dy) 'A1'
+        }
       }
     }
     'diadem' {
@@ -190,6 +200,18 @@ function DrawHelm($g,$fam,$opt,$dy){
       Put $g 11 (6+$dy) 'A'; Put $g 11 (5+$dy) 'A1'; Put $g 12 (6+$dy) 'A0'                    # the rune on it
       Fill $g 3 (7+$dy) 16 (7+$dy) 'K'; Fill $g 4 (7+$dy) 15 (7+$dy) 'M'; Put $g 3 (7+$dy) 'O'; Put $g 16 (7+$dy) 'O'   # the brim
       Fill $g 6 (8+$dy) 14 (8+$dy) 'S'                                                        # its shadow on the brow
+    }
+    'witchhat' {
+      # THE HEX-CASTER'S HAT (Hexbinder, the Cursed Mage's first rung): not the Mage's own
+      # wizard hat (Manaweave, its tip drooping behind) -- a crooked witch's hat, the cone
+      # bent FORWARD over the face, a wide brim drooping at the front, a band with a lit buckle.
+      $m=NewMask; Rows $m @(@(1,12,13),@(2,10,12),@(3,9,11),@(4,8,12),@(5,7,13),@(6,6,14)) $dy
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Put $g 14 (1+$dy) 'K'; Put $g 14 (2+$dy) 'O'                                            # the bent tip hangs forward
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B1'          # the band
+      Fill $g 9 (6+$dy) 10 (6+$dy) 'A'; Put $g 9 (5+$dy) 'A1'                                   # its buckle, lit
+      Fill $g 2 (7+$dy) 17 (7+$dy) 'K'; Fill $g 3 (7+$dy) 16 (7+$dy) 'M'; Put $g 2 (7+$dy) 'O'; Put $g 17 (8+$dy) 'O'   # the brim, drooping at the front
+      Fill $g 6 (8+$dy) 14 (8+$dy) 'S'                                                          # its shadow on the brow
     }
     'flamecrest' {
       # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over
