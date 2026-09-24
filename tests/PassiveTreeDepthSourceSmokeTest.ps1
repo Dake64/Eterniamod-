@@ -83,12 +83,13 @@ $expectedCounts = @{
     # Bastion, so that branch too is hand-written to the keystone.
     "List<PassiveNode> WarriorPassives"  = 81
     "List<PassiveNode> RangerPassives"   = 32
-    # Mage = Elemental(18: Flux/Momentum Shift/Grand Attunement + the five elements' three
-    #        nodes each, one branch since 2026-09-19) + Curse(19, written to the keystone in
+    # Mage = Elemental(19: Flux/Momentum Shift/Grand Attunement + the five elements' three
+    #        nodes each, one branch since 2026-09-19, + Primordial Tide, the Ultimate's node
+    #        that replaced the path node on 2026-09-24) + Curse(19, written to the keystone in
     #        the Cursed Mage pass on 2026-09-24) + Infinity(19, written to the keystone in the
     #        Infinity Mage pass on 2026-09-23) + Arcane(8)
-    #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 72.
-    "List<PassiveNode> MagePassives"     = 72
+    #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 73.
+    "List<PassiveNode> MagePassives"     = 73
     # Summoner = Beast(8) + Fusion(8) + Tech(8) = 24 (Shadow left with the Necromancer).
     "List<PassiveNode> SummonerPassives" = 24
 }

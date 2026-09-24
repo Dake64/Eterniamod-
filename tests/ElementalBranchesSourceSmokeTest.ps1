@@ -8,8 +8,9 @@ $ErrorActionPreference = "Stop"
 # nameless keystone: 160 nodes, 85 of them filler, and the name collision that crashed the
 # tree). Now the branch declares its own shape (PassiveNode.Tier / Requires / RequiresAny):
 # Flux opens, five chains of three run side by side (each node needs only the one below it in
-# ITS element), Momentum Shift merges them needing ANY ONE mastery, then Grand Attunement, the
-# path node and Cataclysm. The Elementalist still finds the element nodes by name.
+# ITS element), Momentum Shift merges them needing ANY ONE mastery, then Grand Attunement,
+# Primordial Tide (the Ultimate's node, 2026-09-24: it was a generated path node) and Cataclysm.
+# The Elementalist still finds the element nodes by name.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $c = Join-Path $repoRoot "Content"
@@ -44,9 +45,10 @@ $expected = @(
     "Ember Fury", "Deep Freeze", "Chain Master", "Gale Force", "Tremor",
     "Pyromancer", "Absolute Zero", "Tempest", "Tempest Winds", "Tectonic",
     "Momentum Shift",
-    "Grand Attunement"
+    "Grand Attunement",
+    "Primordial Tide"
 )
-if ($elemental.Count -ne 18) { throw "The Elemental branch should have 18 hand nodes (3 core + 15 element), found $($elemental.Count)." }
+if ($elemental.Count -ne 19) { throw "The Elemental branch should have 19 hand nodes (3 core + 15 element + the Ultimate's node), found $($elemental.Count)." }
 for ($i = 0; $i -lt $expected.Count; $i++) {
     if ($elemental[$i] -ne $expected[$i]) { throw "Elemental branch order: position $($i + 1) should be '$($expected[$i])', found '$($elemental[$i])'." }
 }
@@ -83,6 +85,7 @@ foreach ($mastery in @("Pyromancer", "Absolute Zero", "Tempest", "Tempest Winds"
     if ($merge -notmatch ('"' + [regex]::Escape($mastery) + '"')) { throw "Momentum Shift must list the mastery '$mastery' among its options." }
 }
 if ((Shape "Grand Attunement") -notmatch 'Tier = 5' -or (Shape "Grand Attunement") -notmatch 'Requires = new\[\] \{ "Momentum Shift" \}') { throw "Grand Attunement is ring 5, off Momentum Shift." }
+if ((Shape "Primordial Tide") -notmatch 'Tier = 6' -or (Shape "Primordial Tide") -notmatch 'Requires = new\[\] \{ "Grand Attunement" \}') { throw "Primordial Tide is ring 6, off Grand Attunement: the keystone follows it." }
 
 # The machinery behind the shape: explicit tiers lay out the branch, explicit prerequisites
 # replace the lattice's, the padding continues the rings, and ONE rule answers "can I take it".

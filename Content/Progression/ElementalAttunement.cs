@@ -25,6 +25,10 @@ namespace Eternia.Content.Progression
     //   EARTHQUAKE (Earth)   120%, and armour shattered (Ichor).
     // It was on a key of its own (Z) and did little: a burn, a Frostburn and a nudge, a THUNDER
     // STORM that only put "electrified" on NPCs (nothing), and a fixed 120.
+    //
+    // THE BRANCH masters the Ultimate: each element's mastery node sharpens that element's
+    // Ultimate, Primordial Tide charges it faster, and the keystone CATACLYSM unleashes all five
+    // at once, each at its own mastery and 40% of its weight.
     //   AWAKENED  (Wall)      the Ultimate as above.
     //   DEEPENED  (Plantera)  half again the damage over a wider ring.
     //   PERFECTED (Moon Lord) double the damage over a far wider ring.
@@ -71,6 +75,17 @@ namespace Eternia.Content.Progression
         public const int CycloneHasteTicks = 300;
         public const float QuakeMult = 1.2f;
         public const int QuakeIchorTicks = 600;
+
+        // --- The branch (2026-09-24): each element's mastery masters its Ultimate too ----------
+        // The branch never touched the Ultimate before: its summit was a generated path node and
+        // a keystone of +25% magic damage for +25% mana cost.
+        public const float PyromancerInfernoMult = 1.3f;  // Pyromancer: the Inferno hits 30% harder
+        public const int AbsoluteZeroHoldMult = 2;         // Absolute Zero: the Blizzard holds twice as long
+        public const int TempestExtraTargets = 3;          // Tempest: the Thunderstorm strikes 3 more foes
+        public const float TempestWindsReach = 1.25f;      // Tempest Winds: the Cyclone reaches 25% further
+        public const float TectonicQuakeMult = 1.3f;       // Tectonic: the Earthquake hits 30% harder
+        public const float PrimordialTideCharge = 0.25f;   // Primordial Tide: every cast charges 25% more
+        public const float CataclysmShare = 0.4f;          // CATACLYSM: all five at once, each at 40%
 
         // --- The element on every hit -------------------------------------------------------
         public const int ChillTicks = 120;

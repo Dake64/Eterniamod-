@@ -108,8 +108,9 @@ namespace Eternia.Content.Players
                     break;
 
                 case "Elemental":
-                    Player.GetDamage(DamageClass.Magic) += 0.25f;
-                    Player.manaCost += 0.25f;
+                    // CATACLYSM: handled by ElementalistPlayer (the Ultimate unleashes all five
+                    // elements at once, each at 40%), not a flat always-on keystone. It used to be
+                    // +25% magic damage for +25% mana cost: nothing in it touched the elements.
                     break;
                 case "Curse":
                     // PACT OF RUIN: handled by CursedMagePlayer (over the Collapse line, +30% magic

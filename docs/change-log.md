@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Elementalista (2/6): la rama domina el Ultimate, y CATACLYSM
+
+- Lo que encontro la auditoria: la rama Elemental nunca tocaba el Ultimate, la habilidad de la
+  subclase. Su cima era un nodo de relleno generado ("Elemental Adept", +poder magico) y un keystone
+  de +25 % de dano magico por +25 % de coste de mana, que cualquier Mago aplicaba: nada en el tocaba
+  los elementos.
+- Ahora:
+  - **Cada maestria (anillo 3) domina tambien el Ultimate de su elemento**: Pyromancer (el Inferno
+    golpea un 30 % mas), Absolute Zero (el Blizzard congela -- y a los jefes los enfria -- el doble
+    de tiempo), Tempest (el Thunderstorm golpea a 3 enemigos mas: 8), Tempest Winds (el Cyclone
+    llega un 25 % mas lejos: el golpe, el anillo y el paquete), Tectonic (el Earthquake golpea un
+    30 % mas). Las cartas lo dicen.
+  - **Primordial Tide**, nodo nuevo (anillo 6, 5 puntos, tras Grand Attunement): +8 % de dano
+    magico y cada hechizo carga el Ultimate un 25 % mas rapido. Ocupa el lugar del relleno
+    "Elemental Adept" (que se reembolsa solo: `IsOrphanedPathNode`).
+  - **CATACLYSM** (el keystone, ahora cuesta 6): tu Ultimate desata los cinco elementos a la vez,
+    cada uno con su propia maestria y al 40 % de su peso -- cada quemadura, congelacion, rayo,
+    vendaval y terremoto. En el mundo: los cinco anillos uno tras otro y la palabra CATACLYSM; en
+    la pantalla del dueno el lavado recorre los cinco colores (suave, nunca un parpadeo), el nombre
+    rodeado de los cinco y la camara mas fuerte. `KeystonePlayer` ya no le da un stat plano.
+  - Migracion: `RewrittenKeystones["Cataclysm"] = ("Primordial Tide", 5)`: una partida que lo
+    compro en el arbol viejo lo suelta y recupera sus 5 puntos (la cima se compra otra vez, al
+    precio de la cima).
+  - El paquete `ElementalUltimate` lleva ahora si fue un CATACLYSM y el alcance del Cyclone aparte;
+    los numeros nuevos viven en `ElementalAttunement`.
+- Verificacion: build OK; suite 173/173. `ElementalAttunementSourceSmokeTest` seccion 9 (cada carta
+  con el numero que lee del codigo, CATACLYSM, ningun stat plano, la migracion) y los pines del
+  paquete (se lee campo por campo como se escribe): 36 roturas, todas muerden. `ElementalBranches`
+  (19 nodos, la forma de Primordial Tide) y `PassiveTreeDepth` (Mago 73), verificados igual.
+- Para probar: CATACLYSM suma ~1,6x el dano de area de un Ultimate (mas el trueno en los mas
+  cercanos) y todos los efectos. Si pesa demasiado, se baja `CataclysmShare`.
+- Sigue: fase 3 (la escalera de armaduras).
+
 ## 2026-09-24 - Elementalista (1/6): el Ultimate en la tecla de habilidad, elementos que de verdad hacen algo
 
 - El dueno: "continua con el otro mago" -> eligio el Elementalista. Primer paso del pase (el orden

@@ -10,6 +10,7 @@ using Terraria.ModLoader.IO;
 
 using Eternia.Content.Globals;
 using Eternia.Content.Particles;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
@@ -343,7 +344,14 @@ namespace Eternia.Content.Players
             }
 
             GainAffinity(CurrentElement);
-            GainCharge(ElementalAttunement.ChargeForCast(item.mana) * (1f + AccChargeGain));
+            GainCharge(ElementalAttunement.ChargeForCast(item.mana) * ChargeGain());
+        }
+
+        // How much more every cast charges: the equipment's share, and Primordial Tide's quarter.
+        private float ChargeGain()
+        {
+            return 1f + AccChargeGain
+                + (HasElementNode("Primordial Tide") ? ElementalAttunement.PrimordialTideCharge : 0f);
         }
 
         public bool GainCharge(float amount)
@@ -516,54 +524,84 @@ namespace Eternia.Content.Players
             Ultimate();
         }
 
-        // The active element's Ultimate: real damage to everything around you, grown by that
-        // element's mastery and the tier, plus the element's own effect. The owner strikes (the
-        // strikes sync themselves); every client plays the ceremony.
+        // The active element's Ultimate -- with the keystone CATACLYSM, all five at once: real
+        // damage to everything around you, grown by each element's mastery and the tier, plus the
+        // element's own effect. The owner strikes (the strikes sync themselves); every client plays
+        // the ceremony.
         public void Ultimate()
         {
             int element = CurrentElement;
             int tier = MechanicTier.Current();
-            int level = LevelOf(element);
+            bool cataclysm = HasElementNode(PassiveRegistry.KeystoneName("Elemental"));
 
-            int damage = (int)(ElementalAttunement.UltimateDamage(level, tier) * (1f + AccUltimateDamage));
-            float radius = ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius);
+            float reach = ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius);
+            float windReach = ReachOf(ElementalAttunement.Wind, reach);
 
             Player.GetModPlayer<SkillPlayer>().SetCooldown(ElementalAttunement.UltimateRest);
             ConsumeCharge();
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                switch (element)
+                // CATACLYSM: every element, each at its own mastery and 40% of its weight.
+                float share = cataclysm ? ElementalAttunement.CataclysmShare : 1f;
+
+                for (int e = 0; e < Elements.Length; e++)
                 {
-                    case ElementalAttunement.Fire:
-                        Inferno(damage, radius);
-                        break;
-                    case ElementalAttunement.Ice:
-                        Blizzard(damage, radius);
-                        break;
-                    case ElementalAttunement.Lightning:
-                        Thunderstorm(damage, radius);
-                        break;
-                    case ElementalAttunement.Wind:
-                        Cyclone(damage, radius);
-                        break;
-                    default:
-                        Earthquake(damage, radius);
-                        break;
+                    if (cataclysm || e == element)
+                    {
+                        Unleash(e, UltimateDamageOf(e, tier, share), ReachOf(e, reach));
+                    }
                 }
             }
 
-            UltimateCeremony(element, radius);
+            UltimateCeremony(element, cataclysm, reach, windReach);
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                ElementalAttunementUI.FireUltimate(element, tier, level, Player.Center);
+                ElementalAttunementUI.FireUltimate(element, tier, LevelOf(element), cataclysm, Player.Center);
 
                 // The other clients see the same Ultimate on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
-                    SendUltimate(Mod, Player.whoAmI, element, radius, ignoreClient: -1);
+                    SendUltimate(Mod, Player.whoAmI, element, cataclysm, reach, windReach, ignoreClient: -1);
                 }
+            }
+        }
+
+        // An element's Ultimate damage: its own mastery and the tier, the equipment, and the share
+        // of its weight it comes out at (all of it, or CATACLYSM's 40%).
+        private int UltimateDamageOf(int element, int tier, float share)
+        {
+            return (int)(ElementalAttunement.UltimateDamage(LevelOf(element), tier) * (1f + AccUltimateDamage) * share);
+        }
+
+        // An element's reach: the Ultimate's, and Tempest Winds carries the Cyclone further.
+        private float ReachOf(int element, float reach)
+        {
+            return element == ElementalAttunement.Wind && HasElementNode("Tempest Winds")
+                ? reach * ElementalAttunement.TempestWindsReach
+                : reach;
+        }
+
+        private void Unleash(int element, int damage, float radius)
+        {
+            switch (element)
+            {
+                case ElementalAttunement.Fire:
+                    Inferno(damage, radius);
+                    break;
+                case ElementalAttunement.Ice:
+                    Blizzard(damage, radius);
+                    break;
+                case ElementalAttunement.Lightning:
+                    Thunderstorm(damage, radius);
+                    break;
+                case ElementalAttunement.Wind:
+                    Cyclone(damage, radius);
+                    break;
+                default:
+                    Earthquake(damage, radius);
+                    break;
             }
         }
 
@@ -579,9 +617,14 @@ namespace Eternia.Content.Players
             npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
         }
 
-        // INFERNO: everything in reach struck and set ablaze with Hellfire.
+        // INFERNO: everything in reach struck and set ablaze with Hellfire. Pyromancer: 30% harder.
         private void Inferno(int damage, float radius)
         {
+            if (HasElementNode("Pyromancer"))
+            {
+                damage = (int)(damage * ElementalAttunement.PyromancerInfernoMult);
+            }
+
             foreach (NPC npc in Main.ActiveNPCs)
             {
                 if (!InReach(npc, radius))
@@ -595,9 +638,11 @@ namespace Eternia.Content.Players
         }
 
         // BLIZZARD: everything in reach struck and frostbitten; lesser foes frozen solid, bosses
-        // chilled deep.
+        // chilled deep. Absolute Zero: the freeze and the chill hold twice as long.
         private void Blizzard(int damage, float radius)
         {
+            int hold = HasElementNode("Absolute Zero") ? ElementalAttunement.AbsoluteZeroHoldMult : 1;
+
             foreach (NPC npc in Main.ActiveNPCs)
             {
                 if (!InReach(npc, radius))
@@ -610,18 +655,22 @@ namespace Eternia.Content.Players
 
                 if (npc.boss)
                 {
-                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.BlizzardChillTicks);
+                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.BlizzardChillTicks * hold);
                 }
                 else
                 {
-                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.BlizzardFreezeTicks);
+                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.BlizzardFreezeTicks * hold);
                 }
             }
         }
 
         // THUNDERSTORM: the nearest foes in reach, struck hard -- the single-target Ultimate.
+        // Tempest: three more foes struck.
         private void Thunderstorm(int damage, float radius)
         {
+            int count = ElementalAttunement.ThunderTargets
+                + (HasElementNode("Tempest") ? ElementalAttunement.TempestExtraTargets : 0);
+
             var targets = new System.Collections.Generic.List<NPC>();
 
             foreach (NPC npc in Main.ActiveNPCs)
@@ -637,7 +686,7 @@ namespace Eternia.Content.Players
 
             int struck = (int)(damage * ElementalAttunement.ThunderMult);
 
-            for (int i = 0; i < targets.Count && i < ElementalAttunement.ThunderTargets; i++)
+            for (int i = 0; i < targets.Count && i < count; i++)
             {
                 Strike(targets[i], struck);
 
@@ -647,7 +696,7 @@ namespace Eternia.Content.Players
         }
 
         // CYCLONE: everything in reach struck; lesser foes blasted away and confused; you run
-        // faster for a while.
+        // faster for a while. Tempest Winds: it reaches 25% further (ReachOf).
         private void Cyclone(int damage, float radius)
         {
             int struck = (int)(damage * ElementalAttunement.CycloneMult);
@@ -674,10 +723,13 @@ namespace Eternia.Content.Players
             Player.AddBuff(BuffID.Swiftness, ElementalAttunement.CycloneHasteTicks);
         }
 
-        // EARTHQUAKE: everything in reach struck harder, its armour shattered.
+        // EARTHQUAKE: everything in reach struck harder, its armour shattered. Tectonic: 30% harder.
         private void Earthquake(int damage, float radius)
         {
-            int struck = (int)(damage * ElementalAttunement.QuakeMult);
+            float mult = ElementalAttunement.QuakeMult
+                * (HasElementNode("Tectonic") ? ElementalAttunement.TectonicQuakeMult : 1f);
+
+            int struck = (int)(damage * mult);
 
             foreach (NPC npc in Main.ActiveNPCs)
             {
@@ -693,8 +745,25 @@ namespace Eternia.Content.Players
 
         // The world side of the Ultimate, on every client: the element's sound, the ring thrown
         // out to the Ultimate's own edge (you SEE the reach), the element's particles, the word.
-        private void UltimateCeremony(int element, float radius)
+        // CATACLYSM throws all five rings, one after another, and says its own name.
+        private void UltimateCeremony(int element, bool cataclysm, float reach, float windReach)
         {
+            if (cataclysm)
+            {
+                SoundEngine.PlaySound(SoundID.Item74 with { Volume = 0.9f, Pitch = -0.4f }, Player.Center);
+                SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.7f, Pitch = -0.3f }, Player.Center);
+
+                ParticleBursts.Flash(Player.Center, Color.White, 1, 6, 22);
+
+                for (int e = 0; e < Elements.Length; e++)
+                {
+                    ElementBurst(e, e == ElementalAttunement.Wind ? windReach : reach, 24 + 6 * e, 12);
+                }
+
+                Announce(PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant(), Color.White);
+                return;
+            }
+
             Color color = ElementColor(element);
 
             SoundStyle sound = element switch
@@ -709,8 +778,19 @@ namespace Eternia.Content.Players
             SoundEngine.PlaySound(sound with { Volume = 0.9f, Pitch = -0.2f }, Player.Center);
 
             ParticleBursts.Flash(Player.Center, color, 1, 5, 18);
-            ParticleBursts.Ring(Player.Center, color, 16f, radius, 30, 2);
-            ParticleBursts.Sparks(Player.Center, color, 26, 12f, 30);
+            ElementBurst(element, element == ElementalAttunement.Wind ? windReach : reach, 30, 24);
+
+            Announce(ElementalAttunement.UltimateNames[element], color);
+        }
+
+        // One element's burst around you: its ring out to its reach, its sparks, its particles and
+        // its dust.
+        private void ElementBurst(int element, float radius, int ringLife, int amount)
+        {
+            Color color = ElementColor(element);
+
+            ParticleBursts.Ring(Player.Center, color, 16f, radius, ringLife, 2);
+            ParticleBursts.Sparks(Player.Center, color, amount, 12f, 30);
 
             if (element == ElementalAttunement.Earth)
             {
@@ -721,31 +801,32 @@ namespace Eternia.Content.Players
                 ParticleBursts.Motes(Player.Center, color, 18, 40f, 40);
             }
 
-            for (int i = 0; i < 24; i++)
+            for (int i = 0; i < amount; i++)
             {
                 Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(element));
                 d.noGravity = true;
                 d.velocity = Main.rand.NextVector2Circular(6f, 6f);
                 d.scale = 1.3f;
             }
-
-            Announce(ElementalAttunement.UltimateNames[element], color);
         }
 
         // --- Multiplayer: the Ultimate on every screen -----------------------------------------
-        // The owner strikes (the strikes sync themselves) and sends the element and the reach; the
+        // The owner strikes (the strikes sync themselves) and sends the element, whether it was a
+        // CATACLYSM, and the reach (the Cyclone's apart: Tempest Winds carries it further); the
         // server relays; every other copy plays the same ceremony. A remote copy never strikes.
-        public static void SendUltimate(Mod mod, int who, int element, float radius, int ignoreClient)
+        public static void SendUltimate(Mod mod, int who, int element, bool cataclysm, float reach, float windReach, int ignoreClient)
         {
             ModPacket packet = mod.GetPacket();
             packet.Write((byte)EterniaMessageType.ElementalUltimate);
             packet.Write((byte)who);
             packet.Write((byte)element);
-            packet.Write(radius);
+            packet.Write(cataclysm);
+            packet.Write(reach);
+            packet.Write(windReach);
             packet.Send(-1, ignoreClient);
         }
 
-        public void ReceiveUltimate(int element, float radius)
+        public void ReceiveUltimate(int element, bool cataclysm, float reach, float windReach)
         {
             if (Player.whoAmI == Main.myPlayer || element < 0 || element >= Elements.Length)
             {
@@ -753,7 +834,7 @@ namespace Eternia.Content.Players
             }
 
             CurrentElement = element;
-            UltimateCeremony(element, radius);
+            UltimateCeremony(element, cataclysm, reach, windReach);
         }
 
         // Dramatic = bigger, bolder combat text that flies up over the player -- impossible

@@ -7,6 +7,7 @@ using Terraria.Graphics.CameraModifiers;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Passives;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 
@@ -21,7 +22,9 @@ namespace Eternia.Content.UI
     //                your spells right now; above it all, ULTIMATE READY or the swap's SURGE. It
     //                replaces the 238-pixel panel ElementalistUI drew at the top of the screen.
     //   THE ULTIMATE a wash of the element's colour, a camera crack that grows with the tier, and
-    //                the Ultimate's name over the player with the mastery it was cast at.
+    //                the Ultimate's name over the player with the mastery it was cast at. The
+    //                keystone's CATACLYSM walks the wash through all five colours, rings its name
+    //                with them, and cracks the camera harder.
     //
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class ElementalAttunementUI : ModSystem
@@ -38,14 +41,16 @@ namespace Eternia.Content.UI
         private static int openedTier;
         private static int openedElement;
         private static int openedLevel;
+        private static bool openedCataclysm;
 
         public const int UltimateTicks = 40;
 
-        public static void FireUltimate(int element, int tier, int level, Vector2 at)
+        public static void FireUltimate(int element, int tier, int level, bool cataclysm, Vector2 at)
         {
             openedElement = element;
             openedTier = tier;
             openedLevel = level;
+            openedCataclysm = cataclysm;
             totalTicks = UltimateTicks;
             remainingTicks = totalTicks;
 
@@ -54,7 +59,8 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            float strength = tier >= MechanicTier.Perfected ? 10f : tier >= MechanicTier.Deepened ? 7f : 5f;
+            float strength = (tier >= MechanicTier.Perfected ? 10f : tier >= MechanicTier.Deepened ? 7f : 5f)
+                + (cataclysm ? 3f : 0f);
 
             Main.instance.CameraModifiers.Add(
                 new PunchCameraModifier(at, Main.rand.NextVector2Unit(), strength, 6f, 16, 1200f, "EterniaElementalUltimate"));
@@ -262,10 +268,12 @@ namespace Eternia.Content.UI
             }
 
             Texture2D pixel = TextureAssets.MagicPixel.Value;
-            Color color = ElementalAttunement.ColorOf(openedElement);
 
             float life = remainingTicks / (float)totalTicks;      // 1 at the start, 0 at the end
             float elapsed = 1f - life;
+
+            // CATACLYSM's wash walks through all five colours, smoothly (never a strobe).
+            Color color = openedCataclysm ? CataclysmColor(elapsed) : ElementalAttunement.ColorOf(openedElement);
 
             float wash = openedTier >= MechanicTier.Perfected ? 0.22f : openedTier >= MechanicTier.Deepened ? 0.17f : 0.13f;
 
@@ -280,9 +288,11 @@ namespace Eternia.Content.UI
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;
 
-            string word = ElementalAttunement.UltimateNames[openedElement];
-            float wordScale = openedTier >= MechanicTier.Perfected ? 1.3f : 1.15f;
-            int glowCopies = 6 + 2 * openedTier;
+            string word = openedCataclysm
+                ? PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant()
+                : ElementalAttunement.UltimateNames[openedElement];
+            float wordScale = openedTier >= MechanicTier.Perfected || openedCataclysm ? 1.3f : 1.15f;
+            int glowCopies = openedCataclysm ? 10 : 6 + 2 * openedTier;
             float glowSpread = 3f + openedTier;
 
             Rectangle wordRect =
@@ -293,11 +303,14 @@ namespace Eternia.Content.UI
                 float angle = MathHelper.TwoPi * i / glowCopies;
                 Vector2 off = angle.ToRotationVector2() * glowSpread;
 
+                // CATACLYSM's glow is the five elements around the word.
+                Color glow = openedCataclysm ? ElementalAttunement.ColorOf(i % 5) : color;
+
                 EterniaUI.DrawCenteredText(
                     spriteBatch,
                     word,
                     new Rectangle(wordRect.X + (int)off.X, wordRect.Y + (int)off.Y, wordRect.Width, wordRect.Height),
-                    color * (0.3f * alpha),
+                    glow * (0.3f * alpha),
                     wordScale);
             }
 
@@ -310,10 +323,19 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"{ElementalAttunement.Names[openedElement]} mastery {openedLevel}",
+                openedCataclysm ? "all five elements" : $"{ElementalAttunement.Names[openedElement]} mastery {openedLevel}",
                 new Rectangle(wordRect.X, wordRect.Bottom + 2, wordRect.Width, 20),
                 EterniaUI.MutedText * alpha,
                 0.6f);
+        }
+
+        // Fire to Earth across the effect's life, each colour blending into the next.
+        private static Color CataclysmColor(float elapsed)
+        {
+            float t = MathHelper.Clamp(elapsed, 0f, 1f) * 4f;
+            int from = System.Math.Min(3, (int)t);
+
+            return Color.Lerp(ElementalAttunement.ColorOf(from), ElementalAttunement.ColorOf(from + 1), t - from);
         }
     }
 }

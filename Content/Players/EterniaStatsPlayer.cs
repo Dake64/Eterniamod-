@@ -591,6 +591,13 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Magic) += 0.10f;
             }
 
+            // The Ultimate's node (2026-09-24): its plain Mage share; the faster charge is read by
+            // ElementalistPlayer.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Primordial Tide"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.08f;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Dark Ritual"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.03f;

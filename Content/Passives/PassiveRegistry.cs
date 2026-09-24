@@ -1510,9 +1510,10 @@ new List<PassiveNode>()
     //   ring 1  Kindling  Frost Touch  Static Charge  Zephyr  Stone Skin      one per element
     //   ring 2  Ember Fury  Deep Freeze  Chain Master  Gale Force  Tremor    each needs its own
     //   ring 3  Pyromancer  Absolute Zero  Tempest  Tempest Winds  Tectonic  first rank
+    //           (each mastery also masters its element's ULTIMATE)
     //   ring 4  Momentum Shift   -- needs ANY ONE mastery: finish one element and go on
     //   ring 5  Grand Attunement
-    //   ring 6  Elemental Adept (the path node)   ring 7  CATACLYSM (the keystone)
+    //   ring 6  Primordial Tide (the Ultimate's node)   ring 7  CATACLYSM (the keystone)
     //
     // A chain's node needs only the node below it in ITS element, so a Mage specialises in
     // one element (6 points to its mastery) or spreads across several. Every node feeds the
@@ -1582,30 +1583,30 @@ new List<PassiveNode>()
         2, "Elemental", 5, "Stone Skin", 360, 250
     ) { Tier = 2, Requires = new[] { "Stone Skin" } },
 
-    // --- Ring 3: the masteries ---
+    // --- Ring 3: the masteries -- each also masters its element's ULTIMATE (2026-09-24) ---
     new PassiveNode(
         "Pyromancer",
-        "+10% magic damage - Fire affinity: bigger bonus vs burning foes",
+        "+10% magic damage - Fire affinity: bigger bonus vs burning foes, and the Inferno hits 30% harder",
         3, "Elemental", 7, "Ember Fury", 40, 360
     ) { Tier = 3, Requires = new[] { "Ember Fury" } },
     new PassiveNode(
         "Absolute Zero",
-        "+8% magic damage - Ice affinity: freezes far more often",
+        "+8% magic damage - Ice affinity: freezes far more often, and the Blizzard freezes twice as long",
         3, "Elemental", 7, "Deep Freeze", 120, 360
     ) { Tier = 3, Requires = new[] { "Deep Freeze" } },
     new PassiveNode(
         "Tempest",
-        "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc",
+        "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc, and the Thunderstorm strikes 3 more foes",
         3, "Elemental", 7, "Chain Master", 200, 360
     ) { Tier = 3, Requires = new[] { "Chain Master" } },
     new PassiveNode(
         "Tempest Winds",
-        "+12% magic damage - Wind affinity: even faster projectiles",
+        "+12% magic damage - Wind affinity: even faster projectiles, and the Cyclone reaches 25% further",
         3, "Elemental", 7, "Gale Force", 280, 360
     ) { Tier = 3, Requires = new[] { "Gale Force" } },
     new PassiveNode(
         "Tectonic",
-        "+8 defense, +10% magic damage - Earth affinity: larger explosions",
+        "+8 defense, +10% magic damage - Earth affinity: larger explosions, and the Earthquake hits 30% harder",
         3, "Elemental", 7, "Tremor", 360, 360
     ) { Tier = 3, Requires = new[] { "Tremor" } },
 
@@ -1616,12 +1617,21 @@ new List<PassiveNode>()
         3, "Elemental", 5, "Pyromancer", 440, 250
     ) { Tier = 4, RequiresAny = true, Requires = new[] { "Pyromancer", "Absolute Zero", "Tempest", "Tempest Winds", "Tectonic" } },
 
-    // --- Ring 5: the summit before the path node and Cataclysm ---
+    // --- Ring 5: the summit before the Ultimate's node and Cataclysm ---
     new PassiveNode(
         "Grand Attunement",
         "Hardmode: even faster swaps, and the surge is stronger and lasts longer",
         4, "Elemental", 6, "Momentum Shift", 440, 360
     ) { Tier = 5, Requires = new[] { "Momentum Shift" } },
+
+    // --- Ring 6: the ULTIMATE's own node (2026-09-24, the Elementalist pass). It was the
+    // generated path node "Elemental Adept" (+magic power, nothing else): the branch never
+    // touched the Ultimate, the subclass's skill. The padding ends here now; the keystone follows.
+    new PassiveNode(
+        "Primordial Tide",
+        "+8% magic damage - Elementalist: every cast charges the Ultimate 25% faster",
+        5, "Elemental", 7, "Grand Attunement", 440, 470
+    ) { Tier = 6, Requires = new[] { "Grand Attunement" } },
 
     // CURSE
 
@@ -2550,6 +2560,9 @@ new List<PassiveNode>()
             new Dictionary<string, (string Predecessor, int OldCost)>
             {
                 ["Pact of Ruin"] = ("Sovereign of Ruin", 5),
+                // Cataclysm (2026-09-24): bought at 5 behind the generated "Elemental Adept"; the
+                // branch ends in Primordial Tide now, and the keystone costs 6.
+                ["Cataclysm"] = ("Primordial Tide", 5),
             };
 
         // Removes every retired name from `unlocked` and returns the points owed back for them.
@@ -2790,7 +2803,10 @@ new List<PassiveNode>()
                 "Bow" => "KEYSTONE: +30% ranged crit, but -12% ranged damage.",
                 "Gun" => "KEYSTONE: +28% fire rate, but -14% ranged damage.",
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
-                "Elemental" => "KEYSTONE: +25% magic damage, but +25% mana cost.",
+                // It used to be a flat trade (+25% magic damage, +25% mana cost): nothing in it
+                // touched the elements. Held by ElementalistPlayer now: the name, at last, is what
+                // it does.
+                "Elemental" => "KEYSTONE - CATACLYSM: your Ultimate unleashes all five elements at once, each at 40% -- every burn, freeze, arc, gale and quake.",
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".
