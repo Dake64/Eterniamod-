@@ -3,11 +3,14 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Fire, Underworld tier. Craftable from Hellstone. The strongest fire staff before
-    // the Elemental Sage Scepter.
+    // Fire, Underworld tier. Craftable from Hellstone. The strongest fire staff before the
+    // Elemental Sage Scepter. HELLFIRE: its fire is Hellfire (it said "Hellforged" and burnt like
+    // the Ember Spark).
     public class MagmaTome : ElementalStaff
     {
         public override int Element => 0;
+
+        public override int Signature => ElementalSignature.Hellfire;
 
         public override void SetDefaults() =>
             SetElementalDefaults(47, 28, 9, ItemRarityID.Orange);

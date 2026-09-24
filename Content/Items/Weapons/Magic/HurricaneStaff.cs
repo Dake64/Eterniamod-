@@ -2,11 +2,13 @@ using Terraria.ID;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Wind, Pirate Invasion drop -- not craftable. Fast piercing gusts; the Wind
-    // affinity trims mana cost and speeds projectiles further in Hardmode.
+    // Wind, Pirate Invasion drop -- not craftable. SQUALL: fast gusts that pierce five foes and
+    // hurl them back; the Wind affinity trims mana cost and speeds projectiles further in Hardmode.
     public class HurricaneStaff : ElementalStaff
     {
         public override int Element => 3;
+
+        public override int Signature => ElementalSignature.Squall;
 
         public override void SetDefaults() =>
             SetElementalDefaults(96, 20, 12, ItemRarityID.Yellow, 15f);

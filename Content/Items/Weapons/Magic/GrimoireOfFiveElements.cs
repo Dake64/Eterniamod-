@@ -3,11 +3,18 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Crafted from the five Hardmode elemental staves. Fires the player's ACTIVE
-    // affinity (Element = -1), or a random element if none is active.
+    // Crafted from the five Hardmode elemental staves. Fires the active element (Element = -1), or
+    // each of the five in turn for anyone else. FIVEFOLD: every fifth cast looses all five at
+    // once, each at 40% of the hit.
     public class GrimoireOfFiveElements : ElementalStaff
     {
         public override int Element => -1;
+
+        public override bool Fivefold => true;
+
+        public override string SignatureName => "Fivefold";
+        public override string SignatureText =>
+            $"every fifth cast looses all five elements at once, at {(int)(ElementalSignature.FivefoldShare * 100)}% each";
 
         public override void SetDefaults() =>
             SetElementalDefaults(118, 22, 14, ItemRarityID.Cyan);

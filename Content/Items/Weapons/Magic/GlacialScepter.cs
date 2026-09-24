@@ -3,10 +3,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Ice, Hardmode ice biome. Craftable. Giant crystals with a chance to freeze.
+    // Ice, Hardmode ice biome. Craftable. GLACIER: a great crystal, and one hit in five freezes a
+    // lesser foe (a boss is chilled deep). (It promised both and fired the Boreal Staff's bolt.)
     public class GlacialScepter : ElementalStaff
     {
         public override int Element => 1;
+
+        public override int Signature => ElementalSignature.Glacier;
 
         public override void SetDefaults() =>
             SetElementalDefaults(80, 24, 11, ItemRarityID.Lime);

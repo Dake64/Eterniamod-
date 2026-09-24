@@ -111,4 +111,87 @@ if ($chest -notmatch "PostWorldGen" -or $chest -notmatch "BorealStaff" -or
     throw "ElementalChestLoot should seed BorealStaff into Ice-biome chests."
 }
 
+# --- The signatures (2026-09-24, the Elementalist pass) ------------------------------------------
+# Fifteen staves fired one bolt and differed only in their numbers, and five tooltips promised what
+# the bolt never did ("fiery explosions", "giant crystals with a chance to freeze", "bounce between
+# foes", "rock pillars", "its whole playstyle changes"). Each promise is a signature now, carried by
+# the bolt's ai[1]; the Sage cycles (it drew at random); the promotion staff's tooltip was "".
+$sig = Get-Content -Raw (Join-Path $m "ElementalSignature.cs")
+$signed = @(
+    @{ Name = "MagmaTome";      Sig = "Hellfire" },
+    @{ Name = "PhoenixStaff";   Sig = "Phoenix" },
+    @{ Name = "GlacialScepter"; Sig = "Glacier" },
+    @{ Name = "StormOrb";       Sig = "Ricochet" },
+    @{ Name = "HurricaneStaff"; Sig = "Squall" },
+    @{ Name = "SeismicScepter"; Sig = "Aftershock" }
+)
+foreach ($s in $signed) {
+    $c = Get-Content -Raw (Join-Path $m "$($s.Name).cs")
+    if ($c -notmatch "public override int Signature => ElementalSignature\.$($s.Sig);") { throw "$($s.Name) carries the $($s.Sig) signature." }
+}
+$grimoire = Get-Content -Raw (Join-Path $m "GrimoireOfFiveElements.cs")
+$cataclysm = Get-Content -Raw (Join-Path $m "CataclysmStaff.cs")
+$gaia = Get-Content -Raw (Join-Path $m "HeartOfGaia.cs")
+if ($grimoire -notmatch "public override bool Fivefold => true;" -or $grimoire -match "Attuned => true") { throw "The Grimoire of the Five Elements is FIVEFOLD." }
+if ($cataclysm -notmatch "public override bool Attuned => true;" -or $cataclysm -match "Fivefold => true") { throw "The Cataclysm Staff is ATTUNED (its attack changes with the element, as it always said)." }
+if ($gaia -notmatch "public override bool Attuned => true;" -or $gaia -notmatch "public override bool Fivefold => true;") { throw "The Heart of Gaia is both lines it is forged from: attuned and fivefold." }
+
+# The staff sends the element AND its signature; the five-element staves cycle, never draw at random.
+if ($staff -notmatch "player\.whoAmI,\s*element,\s*SignatureFor\(element\)\);" -or
+    $staff -notmatch "return Attuned \? ElementalSignature\.OfElement\(element\) : Signature;") {
+    throw "ElementalStaff fires the bolt with its element and its signature (the element's own when attuned)."
+}
+if ($staff -notmatch "if \(Fivefold && \+\+casts % ElementalSignature\.FivefoldEvery == 0\)" -or
+    $staff -notmatch "damage \* ElementalSignature\.FivefoldShare" -or $staff -notmatch "player\.whoAmI, e, SignatureFor\(e\)\);") {
+    throw "FIVEFOLD: every fifth cast looses all five elements, each at the fivefold share, each with its signature."
+}
+$resolve = [regex]::Match($staff, "protected virtual int ResolveElement\(Player player\)[\s\S]+?\n        \}").Value
+if ($resolve -match "Main\.rand" -or $resolve -notmatch "cycle = \(cycle \+ 1\) % 5;") { throw "The five-element staves cycle through the five for anyone who is not an Elementalist." }
+if ($staff -notmatch '"EterniaElement"' -or $staff -notmatch '"EterniaElementalSignature"' -or $staff -notmatch "ElementalSignature\.BaseTextOf\(Element\)") {
+    throw "Every staff prints its element's effect and its signature on its tooltip."
+}
+
+# The bolt does every signature, and its shape is set on every client (OnSpawn runs only where it was cast).
+if ($bolt -match "public override void OnSpawn" -or $bolt -notmatch "if \(Projectile\.localAI\[0\] == 0f\)\s*\{\s*Projectile\.localAI\[0\] = 1f;\s*Shape\(\);") {
+    throw "ElementalArsenalBolt sets its shape on its first tick, on every client -- not in OnSpawn."
+}
+if ($bolt -notmatch "if \(Projectile\.penetrate > 0\)\s*\{\s*Projectile\.penetrate \+= more;") { throw "The bolt ADDS pierce (the Wind affinity's own pierce, given at spawn, must stay)." }
+foreach ($pin in @(
+    @{ P = "if \(Signature == ElementalSignature\.Hellfire\)\s*\{\s*target\.AddBuff\(BuffID\.OnFire3, ElementalSignature\.HellfireTicks\);"; N = "HELLFIRE burns with Hellfire" },
+    @{ P = "case ElementalSignature\.Phoenix:\s*FlameBurst\(target, damageDone\);"; N = "PHOENIX bursts into flame" },
+    @{ P = "damageDone \* ElementalSignature\.PhoenixShare"; N = "PHOENIX's burst is its share of the hit" },
+    @{ P = "Main\.rand\.NextBool\(ElementalSignature\.GlacierFreezeOneIn\)\)\s*\{\s*ElementalStatusGlobalNPC\.Freeze\(target, ElementalSignature\.GlacierFreezeTicks\);"; N = "GLACIER freezes one hit in five" },
+    @{ P = "Projectile\.scale = ElementalSignature\.GlacierScale;"; N = "GLACIER is a great crystal" },
+    @{ P = "case ElementalSignature\.Ricochet:\s*Leap\(target\);"; N = "RICOCHET leaps" },
+    @{ P = "AddPierce\(ElementalSignature\.RicochetLeaps\);\s*Projectile\.usesLocalNPCImmunity = true;\s*Projectile\.localNPCHitCooldown = -1;"; N = "RICOCHET strikes each foe once" },
+    @{ P = "Projectile\.netUpdate = true;"; N = "a leap is synced" },
+    @{ P = "AddPierce\(ElementalSignature\.SquallPierce - 1\);"; N = "SQUALL pierces five" },
+    @{ P = "modifiers\.Knockback \*= ElementalSignature\.SquallKnockback;"; N = "SQUALL hurls them back" },
+    @{ P = "RockBurst\(target, damageDone, Signature == ElementalSignature\.Aftershock\);"; N = "AFTERSHOCK is the Earth burst, bigger" },
+    @{ P = "float radius = aftershock \? ElementalSignature\.AftershockRadius : ElementalSignature\.RockRadius;"; N = "AFTERSHOCK is wider" })) {
+    if ($bolt -notmatch $pin.P) { throw "ElementalArsenalBolt: $($pin.N)." }
+}
+
+# The signatures say what the numbers are.
+function SigConst($name) { [double]([regex]::Match($sig, "public const (?:float|int) $name = ([0-9.]+)f?(?: / ([0-9.]+)f?)?;").Groups[1].Value) }
+if ($sig -notmatch "public const float PhoenixShare = 1f / 3f;" -or $sig -notmatch '"bursts into flame where it lands, a third of the hit') { throw "PHOENIX: a third of the hit, and it says so." }
+if ((SigConst "GlacierFreezeOneIn") -ne 5 -or $sig -notmatch '"a great crystal; one hit in five freezes a lesser foe"') { throw "GLACIER: one hit in five, and it says so." }
+if ((SigConst "RicochetLeaps") -ne 2 -or $sig -notmatch '"leaps to the next foe, twice"') { throw "RICOCHET: two leaps, and it says so." }
+if ((SigConst "SquallPierce") -ne 5 -or $sig -notmatch '"pierces five foes and hurls them back"') { throw "SQUALL: five foes, and it says so." }
+if ((SigConst "AftershockRadius") -ne 2 * (SigConst "RockRadius") -or (SigConst "AftershockShare") -ne 2 * (SigConst "RockShare") -or $sig -notmatch '"the ground bursts twice as wide, for half the hit"') { throw "AFTERSHOCK: the Earth burst twice as wide and twice the share (half the hit), and it says so." }
+if ((SigConst "FivefoldEvery") -ne 5 -or $grimoire -notmatch '"every fifth cast looses all five elements') { throw "FIVEFOLD: every fifth cast, and it says so." }
+
+# The texts: no promise the bolt does not keep, and the promotion staff says what it is.
+$hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
+if ($hjson -match "Fiery explosions|Giant crystals|bounce between foes|Rock pillars|whole playstyle changes|or a random element") { throw "An elemental staff's tooltip still promises what its bolt never did." }
+$apprentice = [regex]::Match($hjson, "ElementalApprenticeStaff: \{[\s\S]+?\n\t\t\t\}").Value
+if ($apprentice -match 'Tooltip: ""' -or $apprentice -notmatch "fires your active element") { throw "The Elemental Apprentice Staff's tooltip was empty: it must say what the staff does." }
+
+# The art: the Grimoire wears the five (the skull rule caught every "Grimoire" first), and the staves
+# of the five elements wear the five in their heads.
+$gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_items.ps1")
+$five = $gen.IndexOf("elseif (`$n -match 'FiveElements')")
+if ($five -lt 0 -or $five -gt $gen.IndexOf("elseif (`$n -match 'Necro|Death|Dead|Lich|Grimoire|Codex')")) { throw "The Grimoire of the Five Elements' cover rule must come before the skull rule." }
+if ($gen -notmatch 'if \(\$n -match ''ElementalSage\|Cataclysm\|HeartOfGaia''\)') { throw "The staves of the five elements must wear the five in their heads (gen_items)." }
+
 Write-Host "Elemental arsenal source smoke test passed."

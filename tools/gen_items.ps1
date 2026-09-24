@@ -139,6 +139,7 @@ function Shp-Book($g,$n,$w,$h){
   elseif ($n -match 'BookOfCollapse') { Seg $g ($cx-1) ($cy-4) ($cx+1) ($cy-1) 0.9 'a'; Seg $g ($cx+1) ($cy-1) ($cx-1) ($cy+1) 0.9 'a'; Seg $g ($cx-1) ($cy+1) ($cx+1) ($cy+4) 0.9 'a' }   # the cover cracked top to bottom
   elseif ($n -match 'GrimoireOfSin') { Ellipse $g $cx ($cy+1) 1.8 1.8 'a'; Ellipse $g $cx ($cy+1) 0.8 0.8 'm'; Seg $g ($cx-1.8) $cy ($cx-3) ($cy-3) 0.9 'a'; Seg $g ($cx+1.8) $cy ($cx+3) ($cy-3) 0.9 'a' }   # a horned ring
   elseif ($n -match 'CursedApprenticeTome') { Poly $g @(($cx-2.5),($cy-2),($cx+2.5),($cy-2),$cx,($cy+2.5)) 'a'; Px $g $cx ($cy-0.5) 'dark' }   # the apprentice's first rune: a triangle pointing down
+  elseif ($n -match 'FiveElements') { $gems = @('e0','e1','e2','e3','e4'); for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; Px $g ($cx+2.6*[Math]::Cos($r)) ($cy+2.6*[Math]::Sin($r)) $gems[$i] }; Px $g $cx $cy 'white' }   # the five elements round a white heart (it wore the skull every 'Grimoire' gets: that rule came first)
   elseif ($n -match 'Necro|Death|Dead|Lich|Grimoire|Codex') { Ellipse $g $cx $cy 2.4 2.6 'a'; Px $g ($cx-1) $cy 'dark'; Px $g ($cx+1) $cy 'dark'; Box $g ($cx-1) ($cy+1.6) ($cx+1) ($cy+2) 'dark' }
   elseif ($n -match 'Five|Elemental|Arcane') { foreach ($a in 0,72,144,216,288) { $r=[Math]::PI*$a/180; Px $g ($cx+2.6*[Math]::Cos($r-1.57)) ($cy+2.6*[Math]::Sin($r-1.57)) 'a' }; Px $g $cx $cy 'a' }
   elseif ($n -match 'Magma|Ember|Fire') { Poly $g @(($cx-2),($cy+2),$cx,($cy-3),($cx+2),($cy+2)) 'a' }
@@ -174,6 +175,14 @@ function Shp-Staff($g,$n,$w,$h,$kind){
     'wand'    { Poly $g @(($w-5),4.5,($w-2),1.5,($w-1),3,($w-4),6) 'm'; Px $g ($w-2.4) 2.4 'a' }
     'rod'     { Box $g ($w-5) 1.5 ($w-2) 5 'm'; Px $g ($w-3.5) 3 'a'; Seg $g ($w-3.5) 0.5 ($w-3.5) 1.5 0.8 'a' }
     'orb'     { Ellipse $g ($w*0.5) ($h*0.45) ($w*0.36) ($w*0.36) 'm'; Ellipse $g ($w*0.5) ($h*0.45) ($w*0.18) ($w*0.18) 'a'; Px $g ($w*0.36) ($h*0.32) 'light'; Box $g ($w*0.3) ($h*0.82) ($w*0.7) ($h*0.92) 'gold' }
+  }
+  # The staves of the five elements wear the five in their heads (2026-09-24): the Sage, the
+  # Cataclysm and the Heart of Gaia fire whichever element is active, and looked like any staff.
+  if ($n -match 'ElementalSage|Cataclysm|HeartOfGaia') {
+    $hx = if ($kind -eq 'sceptre') { $w-4.2 } else { $w-3.5 }; $hy = if ($kind -eq 'sceptre') { 4.2 } else { 3.5 }
+    $tones = @('e0','e1','e2','e3','e4')
+    for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; Px $g ($hx+1.6*[Math]::Cos($r)) ($hy+1.6*[Math]::Sin($r)) $tones[$i] }
+    Px $g $hx $hy 'white'
   }
   if ($n -match 'Phoenix|Storm|Hurricane|Gale') { Px $g ($w-6) 1.5 'a'; Px $g ($w-1.6) 0.8 'a' }
 }

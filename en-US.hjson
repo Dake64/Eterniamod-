@@ -578,22 +578,26 @@ Mods: {
 
 			ElementalApprenticeStaff: {
 				DisplayName: Elemental Apprentice Staff
-				Tooltip: ""
+				Tooltip:
+					'''
+					The Elementalist's first staff: it fires your active element.
+					Its fire, ice and lightning grow with that element's mastery.
+					'''
 			}
 
 			EmberSpark: {
 				DisplayName: Ember Spark
-				Tooltip: Fire. Hurls a burning fireball. As an Elementalist, your affinity reshapes it.
+				Tooltip: The first flame a mage learns to throw.
 			}
 
 			BorealStaff: {
 				DisplayName: Boreal Staff
-				Tooltip: Ice. Fires a chilling crystal that slows foes. Found in Ice-biome chests.
+				Tooltip: Cut from ice that never thaws. Found in Ice-biome chests.
 			}
 
 			SparkRod: {
 				DisplayName: Spark Rod
-				Tooltip: Lightning. A very fast bolt. Dropped by King Slime.
+				Tooltip: A very fast bolt. Dropped by King Slime.
 			}
 
 			ManaSpark: {
@@ -638,74 +642,62 @@ Mods: {
 
 			GaleScepter: {
 				DisplayName: Gale Scepter
-				Tooltip: Wind. Throws a piercing air blade.
+				Tooltip: It throws the wind itself.
 			}
 
 			GraniteCore: {
 				DisplayName: Granite Core
-				Tooltip: Earth. Fires an explosive rock. Dropped in the Granite biome.
+				Tooltip: The heart of a granite elemental. Dropped in the Granite biome.
 			}
 
 			MagmaTome: {
 				DisplayName: Magma Tome
-				Tooltip: Fire. Hellforged. The strongest fire staff before Hardmode.
+				Tooltip: Hellforged: the strongest fire before Hardmode.
 			}
 
 			ElementalSageScepter: {
 				DisplayName: Elemental Sage Scepter
-				Tooltip:
-					'''
-					The strongest pre-Hardmode magic weapon. Dropped by Skeletron.
-					Cycles through all five elements (or fires your active affinity).
-					'''
+				Tooltip: The strongest pre-Hardmode magic weapon. Dropped by Skeletron.
 			}
 
 			PhoenixStaff: {
 				DisplayName: Phoenix Staff
-				Tooltip: Fire. Hardmode. Fiery explosions and enhanced burn.
+				Tooltip: It rises from its own ashes.
 			}
 
 			GlacialScepter: {
 				DisplayName: Glacial Scepter
-				Tooltip: Ice. Giant crystals with a chance to freeze.
+				Tooltip: Winter, carved into a sceptre.
 			}
 
 			StormOrb: {
 				DisplayName: Storm Orb
-				Tooltip: Lightning. Fast bolts that bounce between foes.
+				Tooltip: A storm held in glass.
 			}
 
 			HurricaneStaff: {
 				DisplayName: Hurricane Staff
-				Tooltip: Wind. Piercing gusts. Dropped during the Pirate Invasion.
+				Tooltip: Dropped during the Pirate Invasion.
 			}
 
 			SeismicScepter: {
 				DisplayName: Seismic Scepter
-				Tooltip: Earth. Rock pillars and bursts. Dropped by Golem.
+				Tooltip: Dropped by Golem.
 			}
 
 			GrimoireOfFiveElements: {
 				DisplayName: Grimoire of the Five Elements
-				Tooltip:
-					'''
-					Forged from the five Hardmode elemental staves.
-					Fires your active Elemental Affinity, or a random element.
-					'''
+				Tooltip: Forged from the five Hardmode elemental staves.
 			}
 
 			CataclysmStaff: {
 				DisplayName: Cataclysm Staff
-				Tooltip: Its attack changes with your Elemental Affinity. Dropped by the Nebula Pillar.
+				Tooltip: Dropped by the Nebula Pillar.
 			}
 
 			HeartOfGaia: {
 				DisplayName: Heart of Gaia
-				Tooltip:
-					'''
-					The Elemental Mage's ultimate weapon. Its whole playstyle changes
-					with the active affinity: fire, ice, lightning, wind or earth.
-					'''
+				Tooltip: The Elementalist's last staff, forged from the Grimoire of the Five Elements.
 			}
 
 			ArcaneFocus: {

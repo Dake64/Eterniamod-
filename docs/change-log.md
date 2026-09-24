@@ -17,6 +17,41 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Elementalista (5/6): el arsenal -- lo que prometia cada baston, de verdad
+
+- Lo que encontro la auditoria: los 15 bastones disparaban EL MISMO proyectil y solo cambiaban sus
+  numeros, y cinco tooltips prometian lo que ese proyectil nunca hizo: el Phoenix "explosiones de
+  fuego", el Glacial "cristales gigantes con probabilidad de congelar", el Storm Orb "rebotan entre
+  enemigos", el Seismic "pilares de roca", el Heart of Gaia "cambia todo su estilo de juego". El
+  Cetro del Sabio decia "recorre los cinco elementos" y tiraba uno al azar. El Grimorio de los Cinco
+  Elementos llevaba la calavera (la regla del generador para "Grimoire" iba antes que la de los cinco
+  elementos). El baston de promocion tenia el tooltip vacio ("").
+- Ahora (`ElementalSignature`, la fuente de los numeros; el proyectil lleva la firma en `ai[1]`):
+  - Cada baston imprime su ELEMENTO (lo que hace cada golpe, para cualquiera) y su FIRMA, como el
+    arsenal del Mago Infinito: Magma Tome HELLFIRE (su fuego es Hellfire), Phoenix PHOENIX (estalla
+    en llamas: un tercio del golpe alrededor), Glacial GLACIER (un gran cristal; uno de cada cinco
+    golpes congela a un enemigo menor), Storm Orb RICOCHET (salta al siguiente enemigo, dos veces),
+    Hurricane SQUALL (atraviesa cinco y los lanza), Seismic AFTERSHOCK (la rafaga de tierra el doble
+    de ancha y por la mitad del golpe, con pilares de polvo).
+  - El Grimorio: FIVEFOLD (cada quinto hechizo suelta los cinco elementos, al 40 % cada uno). El
+    Cataclysm Staff: ATTUNED (cada rayo lleva la firma del baston de hardmode de su elemento: su
+    ataque SI cambia con el elemento). El Heart of Gaia, hecho del Grimorio: las dos cosas.
+  - Los bastones de los cinco elementos (Sabio, Grimorio, Cataclysm, Heart) disparan el elemento
+    activo del Elementalista y, para cualquier otro, cada uno de los cinco por turno.
+  - La forma del proyectil (perforacion, tamano, rebote) se pone en el primer tick de TODOS los
+    clientes (`OnSpawn` solo corre donde se lanzo), y la perforacion se SUMA: la del Viento del
+    Elementalista, que se da al nacer, se conserva. El salto del rebote se sincroniza.
+  - Textos: el hjson se queda con el sabor y donde se encuentra; lo que hace lo dice el codigo. El
+    baston de promocion dice que es: tu elemento activo, y su fuego, hielo y rayo crecen con la
+    maestria.
+  - Arte: el Grimorio lleva los cinco elementos alrededor de un corazon blanco; el Sabio, el
+    Cataclysm y el Heart los llevan en la cabeza. Solo cambiaron esos cuatro iconos de los 284.
+- Tests: `ElementalArsenalSourceSmokeTest` nueva seccion (cada firma declarada y hecha por el
+  proyectil, el elemento Y la firma enviados, el ciclo sin azar, la forma en el primer tick, la
+  perforacion sumada, cada texto con su numero, ninguna promesa vieja, el tooltip del baston de
+  promocion, el arte): 30 roturas, todas muerden. Suite 174/174.
+- Sigue: fase 6 (la guia en espanol e ingles, las descripciones y el post en #guides).
+
 ## 2026-09-24 - Elementalista (4/6): la familia de accesorios -- el Nexo y el Pacto Primordial
 
 - Lo que habia: tres piezas sueltas que solo sabian del cambio de elemento. El Amuleto de Sintonia

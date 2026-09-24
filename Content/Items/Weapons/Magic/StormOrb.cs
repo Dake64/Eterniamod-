@@ -3,11 +3,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Lightning, early Hardmode. Craftable. Fast bolts that bounce between foes (the
-    // Lightning affinity arcs even more in Hardmode).
+    // Lightning, early Hardmode. Craftable. RICOCHET: fast bolts that leap to the next foe, twice
+    // (they promised to bounce and did not; the Lightning affinity arcs on top in Hardmode).
     public class StormOrb : ElementalStaff
     {
         public override int Element => 2;
+
+        public override int Signature => ElementalSignature.Ricochet;
 
         public override void SetDefaults() =>
             SetElementalDefaults(88, 16, 11, ItemRarityID.Lime, 16f);
