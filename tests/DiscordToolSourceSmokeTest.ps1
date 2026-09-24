@@ -85,6 +85,10 @@ if ($src -match 'Invoke-Discord DELETE') { throw "The tool never deletes: messag
 $communityBlock = Get-CommandBlock 'community'
 if ($communityBlock -notmatch 'Invoke-Discord POST "/guilds/\$guildId/roles" @\{[^\n]*permissions = "0"') { throw "'community' creates every role with permissions `"0`"." }
 if ($communityBlock -notmatch 'PatronsOnly[\s\S]*?@\{ id = "\$guildId"; type = 0; allow = "0"; deny = "\$\(\$Permission\.ViewChannel\)" \}') { throw "#patron-lounge denies @everyone the view." }
+# An existing role is kept in step only in whether it is listed apart (owner, 2026-09-24: "que se
+# dividan"): never its permissions, and its name and colour stay the owner's.
+if ($communityBlock -notmatch 'Invoke-Discord PATCH "/guilds/\$guildId/roles/\$\(\$role\.id\)" @\{ hoist = \[bool\]\$spec\.Hoist \}') { throw "An existing role is only updated in whether it is listed apart (hoist)." }
+if ($communityBlock -match 'PATCH "/guilds/\$guildId/roles/[^\n]*(permissions|color|name) =') { throw "An existing role's permissions, colour and name are never changed by the tool." }
 $announceBlock = Get-CommandBlock 'announce'
 if ($announceBlock -notmatch 'allowed_mentions = @\{ parse = @\(\); roles = @\(\$pingRole') { throw "An announcement may ping only the opt-in @Release Pings role (allowed_mentions: parse nothing, that one role)." }
 if ($src -match "parse = @\([^)]*'(everyone|here)'") { throw "The bot never parses @everyone or @here mentions." }

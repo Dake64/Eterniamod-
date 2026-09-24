@@ -447,16 +447,18 @@ $CommunityChannels = @(
 # The roles, top to bottom, all under the bot's own role (a bot can only place roles below its
 # own). None grants a permission: @everyone's are enough. The Patreon tiers wait for Patreon: in
 # Patreon each tier then gets its tier role plus Patron, and the Patreon bot's role must sit above
-# them. The class colours are the mod's own (SoulUI.GetSoulColor).
+# them. The class colours are the mod's own (SoulUI.GetSoulColor). The tiers and the classes are
+# listed apart in the member list (owner, 2026-09-24: "los roles que tengo los puedes hacer q se
+# dividan"): a member sits under the highest of them, so the list reads who plays what.
 $CommunityRoles = @(
-    @{ Key = 'eternalSoul';  Name = 'Eternal Soul';  Color = 0xFFD700; Hoist = $false; Note = 'Patreon, third tier (gold)' },
-    @{ Key = 'ascendedSoul'; Name = 'Ascended Soul'; Color = 0xC0C0C0; Hoist = $false; Note = 'Patreon, second tier (silver)' },
-    @{ Key = 'awakenedSoul'; Name = 'Awakened Soul'; Color = 0xCD7F32; Hoist = $false; Note = 'Patreon, first tier (bronze)' },
+    @{ Key = 'eternalSoul';  Name = 'Eternal Soul';  Color = 0xFFD700; Hoist = $true;  Note = 'Patreon, third tier (gold)' },
+    @{ Key = 'ascendedSoul'; Name = 'Ascended Soul'; Color = 0xC0C0C0; Hoist = $true;  Note = 'Patreon, second tier (silver)' },
+    @{ Key = 'awakenedSoul'; Name = 'Awakened Soul'; Color = 0xCD7F32; Hoist = $true;  Note = 'Patreon, first tier (bronze)' },
     @{ Key = 'patron';       Name = 'Patron';        Color = 0;        Hoist = $true;  Note = 'every patron: listed apart, sees #patron-lounge' },
-    @{ Key = 'warrior';      Name = 'Warrior';       Color = 0xFF4500; Hoist = $false; Note = 'picked in Channels & Roles (in-game OrangeRed)' },
-    @{ Key = 'mage';         Name = 'Mage';          Color = 0x00BFFF; Hoist = $false; Note = 'picked in Channels & Roles (DeepSkyBlue)' },
-    @{ Key = 'ranger';       Name = 'Ranger';        Color = 0x32CD32; Hoist = $false; Note = 'picked in Channels & Roles (LimeGreen)' },
-    @{ Key = 'summoner';     Name = 'Summoner';      Color = 0x9370DB; Hoist = $false; Note = 'picked in Channels & Roles (MediumPurple)' },
+    @{ Key = 'warrior';      Name = 'Warrior';       Color = 0xFF4500; Hoist = $true;  Note = 'picked in Channels & Roles (in-game OrangeRed)' },
+    @{ Key = 'mage';         Name = 'Mage';          Color = 0x00BFFF; Hoist = $true;  Note = 'picked in Channels & Roles (DeepSkyBlue)' },
+    @{ Key = 'ranger';       Name = 'Ranger';        Color = 0x32CD32; Hoist = $true;  Note = 'picked in Channels & Roles (LimeGreen)' },
+    @{ Key = 'summoner';     Name = 'Summoner';      Color = 0x9370DB; Hoist = $true;  Note = 'picked in Channels & Roles (MediumPurple)' },
     @{ Key = 'playtester';   Name = 'Playtester';    Color = 0;        Hoist = $false; Note = 'opt-in: pinged when there is a build to test' },
     @{ Key = 'releasePings'; Name = 'Release Pings'; Color = 0;        Hoist = $false; Note = 'opt-in: pinged by announce when a version ships' }
 )
@@ -1065,7 +1067,7 @@ switch ($Command) {
         ""
         "Roles, top to bottom under the bot's own role; none grants a permission:"
         foreach ($spec in $CommunityRoles) {
-            "  $($spec.Name)" + $(if ($spec.Color) { " #$('{0:X6}' -f $spec.Color)" } else { "" }) + $(if ($spec.Hoist) { " (listed apart)" } else { "" }) + " -- $($spec.Note) -- " + $(if (Find-Role $spec.Name) { "exists" } else { "will be created" })
+            "  $($spec.Name)" + $(if ($spec.Color) { " #$('{0:X6}' -f $spec.Color)" } else { "" }) + $(if ($spec.Hoist) { " (listed apart)" } else { "" }) + " -- $($spec.Note) -- " + $(if (-not (Find-Role $spec.Name)) { "will be created" } elseif ([bool](Find-Role $spec.Name).hoist -ne [bool]$spec.Hoist) { "exists -- will be " + $(if ($spec.Hoist) { "listed apart" } else { "no longer listed apart" }) } else { "exists" })
         }
         ""
         if ($rulesOpen) { "#rules: anyone can still write in it -- it becomes read-only (your rules stay as they are)." }
@@ -1106,6 +1108,10 @@ switch ($Command) {
             if (-not $role) {
                 $role = Invoke-Discord POST "/guilds/$guildId/roles" @{ name = $spec.Name; color = $spec.Color; hoist = [bool]$spec.Hoist; mentionable = $false; permissions = "0" }
                 "Created the role $($spec.Name)."
+            } elseif ([bool]$role.hoist -ne [bool]$spec.Hoist) {
+                # Only whether it is listed apart is kept in step: its name and colour are the owner's.
+                Invoke-Discord PATCH "/guilds/$guildId/roles/$($role.id)" @{ hoist = [bool]$spec.Hoist } | Out-Null
+                "The role $($spec.Name) is " + $(if ($spec.Hoist) { "listed apart now." } else { "no longer listed apart." })
             }
             $roleIds[$spec.Key] = "$($role.id)"
         }

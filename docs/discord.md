@@ -67,7 +67,11 @@ agrega roles para luego en un futuro meter patreon"*. El servidor tenía la cate
   (**Release Pings**: `announce` los menciona al salir una versión, y a nadie más; **Playtester**:
   para avisar cuando haya algo que probar) y **Patreon**: `Awakened Soul` (bronce), `Ascended Soul`
   (plata), `Eternal Soul` (oro) y `Patron` (se lista aparte y ve `#patron-lounge`). Se renombran
-  cuando haya niveles de verdad.
+  cuando haya niveles de verdad. Desde el 24-09 (*"los roles que tengo los puedes hacer q se
+  dividan"*) las cuatro clases y los tres niveles también salen **por separado** en la lista de
+  miembros, cada uno con su sección; quien tiene varios sale bajo el más alto (Patreon, luego
+  Warrior, Mage, Ranger, Summoner). Los avisos no, que son solo notificaciones. Volver a correr
+  `community` solo toca eso de un rol que ya existe: su nombre y su color son tuyos.
 - **#rules** pasa a solo lectura (tus reglas no se tocan) y `#bug-reports` manda las ideas a
   `#suggestions` (su descripción y el READ FIRST, editado en su sitio).
 - **Con "Manage Server"** (hay que reautorizar el bot: `invite`, abrir el enlace, Authorize):

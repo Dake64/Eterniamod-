@@ -17,6 +17,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Discord: las clases y los niveles de Patreon, por separado en la lista de miembros
+
+- El dueño: "podriamos irnos ahora al discord los roles que tengo los puedes hacer q se dividan".
+  En Discord eso es "mostrar a los miembros del rol por separado" (hoist). Antes solo Admin, el bot
+  y Patron. Ahora tambien Warrior, Mage, Ranger, Summoner y Awakened/Ascended/Eternal Soul: la lista
+  de miembros enseña quien juega que; un miembro sale bajo el mas alto de sus roles. Los avisos
+  (Release Pings, Playtester) no, que no son identidad.
+- `community` mantiene al dia eso, y solo eso, de un rol que ya existe (su nombre y su color son
+  del dueño): el ensayo dice "will be listed apart" y el `-Yes` hace un PATCH de `hoist`. Pines
+  nuevos: un rol existente solo cambia en `hoist`; nunca permisos, color ni nombre (verificados
+  rompiendolos). Aplicado y comprobado con `status -All`.
+
 ## 2026-09-24 - Libreria de particulas propia y Census: el Eternal en la lista de NPC
 
 - El dueño: "si el census y alguna forma de generar nuestra libreria de particulas?".
