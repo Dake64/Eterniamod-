@@ -18,9 +18,9 @@ namespace Eternia.Content.UI
         internal static UserInterface ElementalistInterface;
         internal static ElementalistUI ElementalistUI;
 
-        internal static UserInterface CursedMageInterface;
-        internal static CursedMageUI CursedMageUI;
-        
+        // (The Cursed Mage's top panel lived here until 2026-09-24: its Corruption is a flask
+        // over the player now, CursedCorruptionUI.)
+
         internal static UserInterface NecromancerInterface;
         internal static NecromancerUI NecromancerUI;
 
@@ -59,16 +59,6 @@ namespace Eternia.Content.UI
                 ElementalistInterface = new UserInterface();
                 ElementalistInterface.SetState(ElementalistUI);
 
-                // ==========================================
-                // CURSED MAGE UI
-                // ==========================================
-
-                CursedMageUI = new CursedMageUI();
-                CursedMageUI.Activate();
-
-                CursedMageInterface = new UserInterface();
-                CursedMageInterface.SetState(CursedMageUI);
-                
                 NecromancerUI = new NecromancerUI();
                 NecromancerUI.Activate();
 
@@ -86,8 +76,6 @@ namespace Eternia.Content.UI
             ExpBarUI = null;
             ElementalistInterface = null;
             ElementalistUI = null;
-            CursedMageInterface = null;
-            CursedMageUI = null;
             NecromancerInterface = null;
             NecromancerUI = null;
         }
@@ -101,7 +89,6 @@ namespace Eternia.Content.UI
 
             ExpInterface?.Update(gameTime);
             ElementalistInterface?.Update(gameTime);
-            CursedMageInterface?.Update(gameTime);
             NecromancerInterface?.Update(gameTime);
         }
 
@@ -187,22 +174,6 @@ namespace Eternia.Content.UI
                     },
                     InterfaceScaleType.UI));
 
-                // ==========================================
-                // CURSED MAGE UI
-                // ==========================================
-
-                layers.Insert(insertIndex++,
-                    new LegacyGameInterfaceLayer(
-                    "Eternia: Cursed Mage UI",
-                    delegate
-                    {
-                        CursedMageInterface?.Draw(
-                            Main.spriteBatch,
-                            new GameTime());
-
-                        return true;
-                    },
-                    InterfaceScaleType.UI));
                 layers.Insert(insertIndex++,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Necromancer UI",

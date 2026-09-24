@@ -20,8 +20,6 @@ foreach ($field in @(
     "ExpBarUI",
     "ElementalistInterface",
     "ElementalistUI",
-    "CursedMageInterface",
-    "CursedMageUI",
     "NecromancerInterface",
     "NecromancerUI")) {
     if ($field -eq "Visible") {

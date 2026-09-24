@@ -18,12 +18,15 @@ namespace Eternia
         // Stats, Passives, Codex); they were kept for a while as shortcuts, but four bindings
         // to maintain is the very thing the hub exists to remove. Pages are chosen by clicking
         // a tab now. P: free in vanilla, the key ExampleMod itself reaches for.
+        //
+        // The Cursed Burst had a key of its own (V) until 2026-09-24, the one subclass skill off
+        // the Class Skill key -- read in PostUpdate, for every copy of every Cursed Mage on your
+        // client. It is the Cursed Mage's skill now, on the key every other subclass uses.
         public static ModKeybind ToggleEterniaMenu;
 
         public static ModKeybind SkillKey;
         public static ModKeybind ChangeNote;
         public static ModKeybind UltimateKey;
-        public static ModKeybind CursedBurst;
         public override void Load()
         {
             ToggleEterniaMenu =
@@ -49,11 +52,6 @@ namespace Eternia
                 Mod,
                 "Elemental Ultimate",
                 "Z");
-            CursedBurst = KeybindLoader.RegisterKeybind(
-                Mod,
-                "Cursed Burst",
-                "V");
-           
         }
 
         public override void Unload()
@@ -62,7 +60,6 @@ namespace Eternia
             SkillKey = null;
             ChangeNote = null;
             UltimateKey = null;
-            CursedBurst = null;
         }
     }
 }

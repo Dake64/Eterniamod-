@@ -27,8 +27,9 @@ $registrations = [regex]::Matches(
     [System.Text.RegularExpressions.RegexOptions]::Singleline)
 
 # Was 7 before the four per-panel keys (Soul/Stats/Passives/Codex) were retired in favour of
-# the single hub key plus clickable tabs.
-if ($registrations.Count -lt 5) { throw "Expected all Eternia keybind registrations to use explicit default keys (found $($registrations.Count))." }
+# the single hub key plus clickable tabs, and 5 until the Cursed Burst joined the Class Skill
+# key (2026-09-24): menu, skill, note, ultimate.
+if ($registrations.Count -lt 4) { throw "Expected all Eternia keybind registrations to use explicit default keys (found $($registrations.Count))." }
 
 # Vanilla 1.4 PC defaults (terraria.wiki.gg, Game controls): the keys a mod must leave alone.
 $vanilla = @{
@@ -53,6 +54,7 @@ if ($defaults["P"] -ne "Open Eternia Menu") { throw "The menu's default is P (fr
 if ($defaults["N"] -ne "Change Note") { throw "Change Note's default is N (R is vanilla's Quick Mount)." }
 if ($defaults["Q"] -ne "Class Skill") { throw "Class Skill stays on Q (Throw is unbound in 1.4)." }
 if ($keybinds -notmatch '"Elemental Ultimate",\s*"Z"') { throw "Elemental Ultimate should default to Z so it does not collide with Class Skill on Q." }
+if ($keybinds -match 'CursedBurst|"Cursed Burst"') { throw "The Cursed Burst is the Cursed Mage's Class Skill (Q), not a key of its own: every subclass skill is on one key." }
 
 # --- 2. The guards for anyone who keeps an old binding on M -----------------------------------
 if ($hub -notmatch 'if \(IsOpen && Main\.mapFullscreen\)\s*\{\s*Main\.mapFullscreen = false;') {

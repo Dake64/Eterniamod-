@@ -47,7 +47,12 @@ namespace ETERNIA
 
         // The Infinity Mage opened an Arcane Overload (client -> server -> every other client):
         // the outline, the blue fire and the word, for the timer's length. InfinityMagePlayer.
-        Overload
+        Overload,
+
+        // The Cursed Mage detonated a Cursed Burst (client -> server -> every other client): the
+        // load and the reach, so the ring, the shadowflame and the word show on every screen.
+        // The strikes are the owner's, already synced. CursedMagePlayer.
+        CursedBurst
     }
 
     public class ETERNIA : Mod
@@ -281,6 +286,32 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         InfinityMagePlayer.SendOverload(this, who, duration, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.CursedBurst:
+                {
+                    int who = reader.ReadByte();
+                    int corruption = reader.ReadInt16();
+                    float radius = reader.ReadSingle();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<CursedMagePlayer>().ReceiveBurst(corruption, radius);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        CursedMagePlayer.SendBurst(this, who, corruption, radius, ignoreClient: whoAmI);
                     }
 
                     break;

@@ -56,20 +56,27 @@ $post = [regex]::Match(
 if ($post -match "HandleCorruptionEffects\(\)") {
     throw "PostUpdate must not apply the Corruption's stats (they would reach the tooltip and never a bolt)."
 }
+# The Collapse is a DRAIN (2026-09-24): it was a Player.Hurt every half second, twelve damage
+# that defense cut to one and that handed out the mercy frames of a real hit -- held at the top,
+# the Cursed Mage was nearly untouchable. CursedCorruptionSourceSmokeTest pins the drain itself.
 $collapse = [regex]::Match(
     $player,
-    "private void HandleCorruptionCollapse\([\s\S]+?\n {8}\}",
+    "public override void UpdateBadLifeRegen\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($collapse -notmatch "Player\.Hurt\(" -or $post -notmatch "HandleCorruptionCollapse\(\);") {
-    throw "Extreme corruption should cause a Cursed Collapse (damage over time), ticked from PostUpdate."
+if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
+    throw "Extreme corruption should cause a Cursed Collapse: a life drain in UpdateBadLifeRegen."
+}
+if ($player -match "Player\.Hurt\(") {
+    throw "The Collapse must not be a Player.Hurt (defense cuts it to one, and every tick hands out invincibility frames)."
 }
 
-# --- Cursed Burst: spend ALL corruption for a scaling explosion --------------
+# --- Cursed Burst: spend the corruption for a scaling explosion ---------------
+$corruptionNumbers = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CursedCorruption.cs")
 $burst = [regex]::Match(
     $player,
     "public void ActivateBurst\([\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($burst -notmatch "corruption \* 4" -and $burst -notmatch "corruption \*") {
+if ($burst -notmatch "CursedCorruption\.BurstDamage\(corruption," -or $corruptionNumbers -notmatch "corruption \* BurstDamagePerPoint") {
     throw "The Cursed Burst explosion should scale with the corruption spent."
 }
 if ($burst -notmatch "SimpleStrikeNPC") {

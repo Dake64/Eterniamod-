@@ -957,6 +957,17 @@ namespace Eternia.Content.UI
                             : $"Reach max Combo ({fighter.EffectiveMaxCombo}) to open a gate";
                     case "Swordsman":
                         return "Crimson Execution: executes everything bleeding nearby";
+                    case "Cursed Mage":
+                        var cursed = player.GetModPlayer<CursedMagePlayer>();
+
+                        if (cursed.Collapsing)
+                        {
+                            return $"COLLAPSE: the curse drains {CursedCorruption.CollapseLifeRegen / 2} life a second -- detonate it";
+                        }
+
+                        return cursed.TotalCorruption >= CursedCorruption.BurstMin
+                            ? CursedCorruption.BurstText(MechanicTier.Current())
+                            : $"Cast curse spells to build Corruption to {CursedCorruption.BurstMin}, then detonate it";
                     case "Infinity Mage":
                         var infinityMage = player.GetModPlayer<InfinityMagePlayer>();
 
@@ -1009,7 +1020,7 @@ namespace Eternia.Content.UI
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
                 "Elementalist" => "Swap 5 elemental affinities that reshape all magic",
-                "Cursed Mage" => "Cursed energy + risky corruption",
+                "Cursed Mage" => "Corruption: power and poison, and the Burst that detonates it",
                 "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",
@@ -1048,7 +1059,7 @@ namespace Eternia.Content.UI
                     case "Elementalist":
                         return player.GetModPlayer<ElementalistPlayer>().ElementCharge / 100f;
                     case "Cursed Mage":
-                        return player.GetModPlayer<CursedMagePlayer>().CursedEnergy / 100f;
+                        return player.GetModPlayer<CursedMagePlayer>().TotalCorruption / (float)CursedCorruption.Max;
                     case "Infinity Mage":
                         var infinityGauge = player.GetModPlayer<InfinityMagePlayer>();
                         return infinityGauge.Overloaded
@@ -1125,7 +1136,10 @@ namespace Eternia.Content.UI
                         var elementalist = player.GetModPlayer<ElementalistPlayer>();
                         return $"{elementalist.GetCurrentElement()} charge {elementalist.ElementCharge}/100";
                     case "Cursed Mage":
-                        return $"Cursed Energy {player.GetModPlayer<CursedMagePlayer>().CursedEnergy}/100";
+                        var cursedLoad = player.GetModPlayer<CursedMagePlayer>();
+                        return $"Corruption {cursedLoad.TotalCorruption}/{CursedCorruption.Max}"
+                            + (cursedLoad.Collapsing ? " (COLLAPSE)" : cursedLoad.WornCorruption > 0 ? $" ({cursedLoad.WornCorruption} worn)" : "")
+                            + $", energy {cursedLoad.CursedEnergy}/{CursedMagePlayer.MaxCursedEnergy}";
                     case "Infinity Mage":
                         var infinityWell = player.GetModPlayer<InfinityMagePlayer>();
                         return infinityWell.Overloaded

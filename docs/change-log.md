@@ -17,6 +17,55 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (1/6): la Corrupcion, el Burst en la tecla de habilidad, el Collapse que si mata
+
+- El dueño: "sigamos con la siguiente subclase de mago" -> eligio el Mago Maldito. Primer paso del
+  pase (el mismo orden que el del Mago del Infinito: mecanica, rama, armaduras, accesorios, armas,
+  guia).
+- Lo que encontro la auditoria, todo arreglado aqui:
+  - El **Cursed Burst** tenia tecla propia (V), leida en `PostUpdate` -- para CADA copia de cada
+    Mago Maldito en tu cliente (en multijugador, tu V detonaba el efecto de los demas) -- y SIN
+    enfriamiento; ademas contaba la Corrupcion base: con ropa de maldicion (>= 25 de base) cada
+    pulsacion era otra explosion (~460 de dano en area por pulsacion con 105 de base).
+  - El **Collapse** era un `Player.Hurt` cada medio segundo: 12 de dano que la defensa bajaba a 1, y
+    cada golpe daba los frames de invencibilidad de un golpe de verdad: arriba de 175 el Mago Maldito
+    era casi intocable en vez de morir.
+  - La Corrupcion base del equipo sumaba hasta 210 (Blighted Heart 70 + Blightweave 55 + Pact Seal 40
+    + Blood Curse 35 + Weak Curse 10): encima de la linea del Collapse, donde el Burst (que solo
+    limpia lo lanzado) nunca podia bajarte.
+  - El Burst solo se veia en la pantalla del dueño; el panel de arriba decia "Press V".
+- Ahora (`Content/Progression/CursedCorruption.cs`, la fuente unica de los numeros):
+  - El Burst es la **Class Skill (Q)**, en `ProcessTriggers`; un intento fallido dice por que
+    (ON COOLDOWN, "CORRUPTION n/25"). Descansa 10 s (7 s tras Plantera, 5 s tras el Moon Lord). La
+    tecla V se retiro (y su linea del hjson); todas las subclases usan la misma tecla.
+  - La Corrupcion que LLEVAS PUESTA cuenta hasta 100 (la mitad): la mitad de arriba solo se alcanza
+    lanzando, asi que ningun equipo te deja pasado el Collapse.
+  - El Collapse es un **drenaje** (`UpdateBadLifeRegen`): 24 de vida por segundo, atraviesa la
+    defensa, sin frames de invencibilidad; solo en la copia del dueño; una muerte por el lee
+    "was consumed by corruption". Morir vacia la Corrupcion lanzada.
+  - **Multijugador**: el dueño golpea (los golpes se sincronizan solos) y manda la carga y el alcance
+    (`EterniaMessageType.CursedBurst`); el servidor lo reenvia; las demas copias hacen la ceremonia.
+  - **La ceremonia** con la libreria de particulas: destello, un anillo que llega exactamente al
+    borde de la explosion (se VE el alcance), otro rojo, chispas, humo, llama sombria y la palabra;
+    en la pantalla del dueño, un destello oscuro, un lavado morado, la camara que se sacude con la
+    carga y "CURSED BURST -- n Corruption detonated".
+  - **La lectura sobre el jugador** (`CursedCorruptionUI`, reemplaza a `CursedMageUI`): un frasco con
+    corcho, de pixeles de arte, que se llena desde abajo -- lo que llevas puesto en morado oscuro
+    (no se vacia), lo lanzado en morado vivo, la linea del Collapse marcada en el vidrio; pasado de
+    la linea todo se pone rojo y late. A su lado la Energia en un frasquito; arriba BURST READY /
+    "BURST IN n s" / COLLAPSE; abajo lo que te esta haciendo (+% magia, -defensa, -vida). No imprime
+    ninguna tecla. Antes de la promocion, un Mago con un arma de maldicion ve solo su Energia.
+  - Ganchos `Acc*` (ganancia de Corrupcion, regen de Energia, dano/alcance/reembolso del Burst,
+    margen del Collapse) para la rama, los sets y los accesorios de los pasos siguientes.
+  - Hoja del personaje (Specialty, recurso, detalle del skill por etapa) y el texto del Despertar con
+    `{KEY}`.
+- Tests: nuevo `CursedCorruptionSourceSmokeTest` (19 pines, cada uno verificado rompiendolo);
+  `CursedMageMechanic` (el Collapse es drenaje, el dano del Burst via `CursedCorruption`),
+  `KeybindDefaults` (4 teclas; nunca una tecla del Burst aparte -- verificado rompiendolo), y las
+  listas de `ExpBarPlacement`, `OverlayPlayerState` y `UILifecycle` apuntan al frasco.
+- Pendiente (siguientes pasos): la rama de Maldicion a 19 nodos + keystone, la escalera de tres
+  armaduras, la familia de accesorios que se fusiona, la revision del arsenal y la guia (ES + EN).
+
 ## 2026-09-24 - Balance de armas: el tajo cada medio segundo y las espadas a su etapa
 
 - Primer feedback de un jugador (goober, en `#suggestions`, tras jugar con un amigo hasta el inicio

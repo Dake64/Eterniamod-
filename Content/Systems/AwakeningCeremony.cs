@@ -154,7 +154,7 @@ namespace Eternia.Content.Systems
                     new Color(180, 140, 255)),
                 "Cursed Mage" => ("CORRUPTION",
                     "Your power and your poison are the same thing.",
-                    "Your spells build Corruption; release it with the Cursed Burst key before it turns on you.",
+                    "Curse spells build Corruption: more magic damage, less defense and life. From 25, press {KEY} for a CURSED BURST that detonates what you cast; past 175 the curse drains your life until you do.",
                     new Color(170, 90, 210)),
                 "Necromancer" => ("RESERVED LIFE",
                     "The dead serve. Your own blood pays them.",
