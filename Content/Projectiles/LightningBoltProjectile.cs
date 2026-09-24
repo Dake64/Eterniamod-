@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
@@ -57,61 +58,50 @@ namespace Eternia.Content.Projectiles
                 return;
             }
 
-            target.AddBuff(
-                BuffID.Electrified,
-                300);
-
-            float chainRange = 250f;
-
-            if (elementalist.LightningLevel >= 5)
+            // The arc: the nearest other foe takes a third of the hit (half from Lightning level 2),
+            // reaching further from level 5. It used to put "electrified" on the target -- a
+            // PLAYER debuff; NPCs have none, so it did nothing -- and to draw sparks on the next
+            // foe without striking it.
+            if (Projectile.owner != Main.myPlayer)
             {
-                chainRange = 350f;
+                return;
             }
 
-            foreach (NPC npc in Main.npc)
+            float chainRange = elementalist.LightningLevel >= 5 ? 350f : 250f;
+            NPC best = null;
+
+            foreach (NPC npc in Main.ActiveNPCs)
             {
-                if (!npc.active ||
-                    npc.friendly ||
-                    npc.whoAmI == target.whoAmI)
+                if (npc.friendly || npc.dontTakeDamage || npc.CountsAsACritter || npc.whoAmI == target.whoAmI)
                 {
                     continue;
                 }
 
-                float distance =
-                    Vector2.Distance(
-                        target.Center,
-                        npc.Center);
+                float distance = Vector2.Distance(target.Center, npc.Center);
 
-                if (distance <= chainRange)
+                if (distance <= chainRange && (best == null || distance < Vector2.Distance(target.Center, best.Center)))
                 {
-                    int dustAmount =
-                        elementalist.LightningLevel >= 3
-                        ? 25
-                        : 10;
-
-                    for (int i = 0; i < dustAmount; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.YellowTorch);
-                    }
-
-                    break;
+                    best = npc;
                 }
             }
 
-            int chargeGain =
-                elementalist.LightningLevel >= 2
-                ? 10
-                : 5;
+            if (best == null)
+            {
+                return;
+            }
 
-            elementalist.GainCharge(chargeGain);
+            float share = elementalist.LightningLevel >= 2 ? ElementalAttunement.AffinityArcFraction : ElementalAttunement.ArcFraction;
 
-            elementalist.GainAffinity(2);
+            best.SimpleStrikeNPC(System.Math.Max(1, (int)(damageDone * share)), 0, false, 0f, DamageClass.Magic);
 
-           
+            int dustAmount = elementalist.LightningLevel >= 3 ? 25 : 10;
+
+            for (int i = 0; i < dustAmount; i++)
+            {
+                Dust.NewDust(best.position, best.width, best.height, DustID.YellowTorch);
+            }
+
+            // (The charge and the mastery come from casting now -- ElementalistPlayer.OnConsumeMana.)
         }
     }
 }

@@ -5,7 +5,9 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Globals;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
@@ -13,7 +15,7 @@ namespace Eternia.Content.Projectiles
     // ai[0] (0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth). Every elemental staff fires
     // this; the affinity/cycle staves pass the player's ACTIVE element.
     //
-    // The base element effect (burn/slow/electrify/pierce/burst) applies to ANY caster,
+    // The base element effect (burn/chill/arc/pierce/burst) applies to ANY caster,
     // so pre-Hardmode these read as normal elemental weapons. In Hardmode the Elemental
     // Affinity globals (ElementalAffinityGlobalProjectile/Item) overlay the active
     // affinity on top, so the same arsenal plays completely differently per affinity.
@@ -60,41 +62,95 @@ namespace Eternia.Content.Projectiles
             return ElementalistPlayer.ElementColor(Element);
         }
 
+        // Base element effect -- applies to any caster (works pre-Hardmode), and every one of
+        // them REAL. Until 2026-09-24 Ice's slow was vanilla's Chilled and Lightning's was
+        // Electrified -- PLAYER debuffs, which an NPC does not have: they did nothing -- and
+        // Earth was a puff of dust. (The charge and the mastery come from casting now, for every
+        // magic weapon: ElementalistPlayer.OnConsumeMana.)
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            // Base element effect -- applies to any caster (works pre-Hardmode).
             switch (Element)
             {
                 case 0: // Fire
                     target.AddBuff(BuffID.OnFire, 240);
                     break;
 
-                case 1: // Ice: chill + slow
-                    target.AddBuff(BuffID.Chilled, 120);
+                case 1: // Ice: frostburn + the chill (a real slow)
                     target.AddBuff(BuffID.Frostburn, 120);
+                    ElementalStatusGlobalNPC.Chill(target, deep: false, ElementalAttunement.ChillTicks);
                     break;
 
-                case 2: // Lightning
-                    target.AddBuff(BuffID.Electrified, 180);
+                case 2: // Lightning: an arc to the nearest other foe, a third of the hit
+                    if (Projectile.owner == Main.myPlayer)
+                    {
+                        Arc(target, damageDone);
+                    }
                     break;
 
                 case 3: // Wind: pure pierce, no debuff
                     break;
 
-                case 4: // Earth: a little rock burst
+                case 4: // Earth: a little rock burst, a quarter of the hit to what stands close
                     for (int i = 0; i < 14; i++)
                     {
                         Dust.NewDust(target.position, target.width, target.height, DustID.Dirt);
                     }
+
+                    if (Projectile.owner == Main.myPlayer)
+                    {
+                        RockBurst(target, damageDone);
+                    }
                     break;
             }
+        }
 
-            // Feed the per-element leveling / charge if the caster is an Elementalist.
-            var ele = Main.player[Projectile.owner].GetModPlayer<ElementalistPlayer>();
-            if (ele.IsActiveElementalist())
+        private static void Arc(NPC source, int damageDone)
+        {
+            NPC best = null;
+            float bestDist = 250f;
+
+            foreach (NPC npc in Main.ActiveNPCs)
             {
-                ele.GainCharge(5);
-                ele.GainAffinity(Element);
+                if (npc.friendly || npc.dontTakeDamage || npc.CountsAsACritter || npc.whoAmI == source.whoAmI)
+                {
+                    continue;
+                }
+
+                float dist = Vector2.Distance(source.Center, npc.Center);
+
+                if (dist < bestDist)
+                {
+                    bestDist = dist;
+                    best = npc;
+                }
+            }
+
+            if (best == null)
+            {
+                return;
+            }
+
+            best.SimpleStrikeNPC(System.Math.Max(1, (int)(damageDone * ElementalAttunement.ArcFraction)), 0, false, 0f, DamageClass.Magic);
+
+            for (int i = 0; i < 8; i++)
+            {
+                Dust.NewDust(best.position, best.width, best.height, DustID.YellowTorch);
+            }
+        }
+
+        private static void RockBurst(NPC source, int damageDone)
+        {
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (npc.friendly || npc.dontTakeDamage || npc.CountsAsACritter || npc.whoAmI == source.whoAmI)
+                {
+                    continue;
+                }
+
+                if (Vector2.Distance(source.Center, npc.Center) <= 48f)
+                {
+                    npc.SimpleStrikeNPC(System.Math.Max(1, damageDone / 4), 0, false, 0f, DamageClass.Magic);
+                }
             }
         }
 

@@ -125,5 +125,30 @@ Poly $g @(8,3.4,10.8,6,8,12.2,5.2,6) 'hollow'
 Seg $g 5.6 7.6 10.4 11.4 0.9 'x'; Seg $g 10.4 7.6 5.6 11.4 0.9 'x'
 $bmp = Finish $g @{ gem=(Tone '5A5A66' 0.25 0.35); hollow='1A1A22'; x='8A8A96' } '141418' @('hollow','x')
 SavePng $bmp (Join-Path $buffs "SoulLessDebuff.png"); $made += @{N='SoulLessDebuff';B=$bmp;F=1}
+
+# ---- The Elementalist's Ice on an NPC (2026-09-24): the chill, the deep chill and the freeze.
+# A snowflake on a frost disc; the same, darker and ringed; a block of ice with a foe's shadow
+# caught inside.
+$g = NewGrid 16 16
+Ellipse $g 8 8 7.4 7.4 'disc'
+Seg $g 8 2.2 8 13.8 1.0 'flake'; Seg $g 3 5.2 13 10.8 1.0 'flake'; Seg $g 3 10.8 13 5.2 1.0 'flake'
+Px $g 6.6 3.4 'flake'; Px $g 9.4 3.4 'flake'; Px $g 6.6 12.6 'flake'; Px $g 9.4 12.6 'flake'; Px $g 8 8 'core'
+$bmp = Finish $g @{ disc=(Tone '1E3A5A' 0.2 0.3); flake=(Tone 'C8F0FF' 0.2 0.2); core='FFFFFF' } '0A1420' @('core')
+SavePng $bmp (Join-Path $buffs "ElementalChill.png"); $made += @{N='ElementalChill';B=$bmp;F=1}
+
+$g = NewGrid 16 16
+Ellipse $g 8 8 7.4 7.4 'ring'; Ellipse $g 8 8 6 6 'disc'
+Seg $g 8 3.2 8 12.8 1.1 'flake'; Seg $g 3.8 5.6 12.2 10.4 1.1 'flake'; Seg $g 3.8 10.4 12.2 5.6 1.1 'flake'
+Px $g 8 8 'core'
+$bmp = Finish $g @{ ring=(Tone '4AA0E0' 0.25 0.3); disc=(Tone '0E2440' 0.2 0.3); flake=(Tone '80D8FF' 0.25 0.25); core='E8FAFF' } '06101C' @('core')
+SavePng $bmp (Join-Path $buffs "ElementalDeepChill.png"); $made += @{N='ElementalDeepChill';B=$bmp;F=1}
+
+$g = NewGrid 16 16
+Poly $g @(3,2,13,2,14.4,4,14.4,14,2,14,1.6,4) 'ice'
+Ellipse $g 8 9 3.4 3.8 'shadow'
+Seg $g 3.6 3.6 6 3.6 0.9 'shine'; Seg $g 3.6 3.6 3.6 6 0.9 'shine'; Px $g 12.4 12 'shine'
+$bmp = Finish $g @{ ice=(Tone '9ADCF8' 0.25 0.3); shadow=(Tone '3A6A8A' 0.2 0.2); shine='FFFFFF' } '10283A' @('shine')
+SavePng $bmp (Join-Path $buffs "ElementalFrozen.png"); $made += @{N='ElementalFrozen';B=$bmp;F=1}
+
 Montage $made (Join-Path $env:TEMP "eternia_buffs_preview.png") 4 6
 Write-Host ("{0} buff icons (preview: {1}\eternia_buffs_preview.png)" -f $made.Count,$env:TEMP)

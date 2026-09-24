@@ -27,9 +27,9 @@ $registrations = [regex]::Matches(
     [System.Text.RegularExpressions.RegexOptions]::Singleline)
 
 # Was 7 before the four per-panel keys (Soul/Stats/Passives/Codex) were retired in favour of
-# the single hub key plus clickable tabs, and 5 until the Cursed Burst joined the Class Skill
-# key (2026-09-24): menu, skill, note, ultimate.
-if ($registrations.Count -lt 4) { throw "Expected all Eternia keybind registrations to use explicit default keys (found $($registrations.Count))." }
+# the single hub key plus clickable tabs, and 5 until the Cursed Burst and then the Elemental
+# Ultimate joined the Class Skill key (2026-09-24): menu, skill, note.
+if ($registrations.Count -lt 3) { throw "Expected all Eternia keybind registrations to use explicit default keys (found $($registrations.Count))." }
 
 # Vanilla 1.4 PC defaults (terraria.wiki.gg, Game controls): the keys a mod must leave alone.
 $vanilla = @{
@@ -53,7 +53,7 @@ foreach ($m in $registrations) {
 if ($defaults["P"] -ne "Open Eternia Menu") { throw "The menu's default is P (free in vanilla; the key ExampleMod reaches for)." }
 if ($defaults["N"] -ne "Change Note") { throw "Change Note's default is N (R is vanilla's Quick Mount)." }
 if ($defaults["Q"] -ne "Class Skill") { throw "Class Skill stays on Q (Throw is unbound in 1.4)." }
-if ($keybinds -notmatch '"Elemental Ultimate",\s*"Z"') { throw "Elemental Ultimate should default to Z so it does not collide with Class Skill on Q." }
+if ($keybinds -match 'UltimateKey|"Elemental Ultimate"') { throw "The Elemental Ultimate is the Elementalist's Class Skill (Q), not a key of its own." }
 if ($keybinds -match 'CursedBurst|"Cursed Burst"') { throw "The Cursed Burst is the Cursed Mage's Class Skill (Q), not a key of its own: every subclass skill is on one key." }
 
 # --- 2. The guards for anyone who keeps an old binding on M -----------------------------------
@@ -63,6 +63,23 @@ if ($hub -notmatch 'if \(IsOpen && Main\.mapFullscreen\)\s*\{\s*Main\.mapFullscr
 $gate = [regex]::Match($ui, 'public static bool ShouldDrawPlayerUI\(Player player\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($gate -notmatch '!Main\.mapFullscreen') {
     throw "Nothing of the mod's UI draws over the full-screen map: ShouldDrawPlayerUI must exclude Main.mapFullscreen."
+}
+
+# --- 2b. A key is read where only its owner reads it (2026-09-24) ---------------------------
+# ModPlayer.ProcessTriggers runs for the local player alone; PostUpdate runs for every copy of
+# every player on the client. The Cursed Burst, the Elemental Ultimate and the element switch,
+# and the Virtuoso's note and melody were read in PostUpdate: one press fired them for every
+# such player on your screen (the Earthquake even struck from there). Every JustPressed in a
+# ModPlayer lives inside ProcessTriggers.
+Get-ChildItem -Path (Join-Path $repoRoot "Content\Players") -Filter *.cs | ForEach-Object {
+    $lines = Get-Content $_.FullName
+    $method = ""
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match 'public override \w+ (\w+)\(') { $method = $Matches[1] }
+        if ($lines[$i] -match 'EterniaKeybinds\.\w+\.JustPressed' -and $method -ne "ProcessTriggers") {
+            throw "$($_.Name) reads a key in $method (line $($i + 1)): keys are read in ProcessTriggers, which runs for the owner alone."
+        }
+    }
 }
 
 # --- 3. Every keybind is localised, none is stale, no generated double-spaced labels ---------

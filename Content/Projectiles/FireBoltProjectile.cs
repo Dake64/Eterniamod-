@@ -80,10 +80,8 @@ namespace Eternia.Content.Projectiles
                     DustID.Torch);
             }
 
-            elementalist.GainCharge(5);
-            elementalist.GainAffinity(0);
-
-            
+            // (The charge and the mastery come from casting now -- ElementalistPlayer.OnConsumeMana
+            // -- for every magic weapon; a hit no longer adds them.)
         }
     }
 }

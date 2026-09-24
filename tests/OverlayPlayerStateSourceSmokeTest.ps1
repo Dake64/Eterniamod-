@@ -13,7 +13,7 @@ $overlayFiles = @(
     "BerserkerUI.cs",
     "ClassProgressionUI.cs",
     "CursedCorruptionUI.cs",
-    "ElementalistUI.cs",
+    "ElementalAttunementUI.cs",
     "EnergyHeatUI.cs",
     "ExpBarUI.cs",
     "FighterComboUI.cs",
@@ -44,7 +44,9 @@ $worldSpaceOverlays = @(
     # The first-steps checklist and the tag over the Eternal (2026-09-16).
     "FirstStepsUI.cs",
     # The Cursed Mage's flask replaced its top-of-the-screen panel (2026-09-24).
-    "CursedCorruptionUI.cs"
+    "CursedCorruptionUI.cs",
+    # And the Elementalist's gems replaced its own (2026-09-24).
+    "ElementalAttunementUI.cs"
 )
 
 foreach ($file in $worldSpaceOverlays) {
@@ -84,7 +86,7 @@ $runtimeOverlayChecks = @{
     "ArcherFocusUI.cs" = "IsActiveArcher"
     "BerserkerUI.cs" = "IsActiveBerserker"
     "CursedCorruptionUI.cs" = "IsActiveCursedMage"
-    "ElementalistUI.cs" = "IsActiveElementalist"
+    "ElementalAttunementUI.cs" = "IsActiveElementalist"
     "EnergyHeatUI.cs" = "IsActiveEnergyGunner"
     "FighterComboUI.cs" = "IsActiveWarrior"   # any Warrior builds and benefits from the Combo (2026-09-16)
     "GunnerUI.cs" = "IsActiveGunner"

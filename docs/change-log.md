@@ -17,6 +17,57 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Elementalista (1/6): el Ultimate en la tecla de habilidad, elementos que de verdad hacen algo
+
+- El dueno: "continua con el otro mago" -> eligio el Elementalista. Primer paso del pase (el orden
+  de los otros magos: mecanica, rama, armaduras, accesorios, armas, guia).
+- Lo que encontro la auditoria, todo arreglado aqui:
+  - Las dos teclas (N para cambiar de elemento, Z para el Ultimate, tecla propia) se leian en
+    `PostUpdate`: para CADA copia de cada Elementalista del cliente. En multijugador tu Z lanzaba los
+    Ultimates de los demas en tu pantalla, y el Terremoto golpeaba desde ahi (dano duplicado).
+  - La carga del Ultimate SOLO subia con los proyectiles de los bastones del mod (+5 por golpe): con un
+    bastón vanilla nunca habia Ultimate. La maestria de cada elemento, igual.
+  - Los Ultimates casi no hacian nada: fuego y hielo solo ponian debuffs, el viento empujaba, la
+    tierra 120 fijos, y el TRUENO solo ponia "Electrified"...
+  - ...que es un debuff de JUGADOR: los NPC no tienen "electrificado", ni "Chilled", ni "Frozen"
+    (verificado en tModLoader.dll: los NPC solo tienen onFire/onFire2/onFire3, onFrostBurn(2),
+    poisoned, venom, shadowFlame, ichor, confused, daybreak, oiled). El hielo "ralentizaba" y
+    "congelaba" con esos: nada. El rayo antes del Muro: nada. El bastón de promocion lanzaba FUEGO
+    con viento o tierra activos.
+  - Un panel de 238 px arriba de la pantalla.
+- Ahora (`Content/Progression/ElementalAttunement.cs`, la fuente unica de los numeros):
+  - El Ultimate es la **Class Skill (Q)**; la tecla de nota (N, ahora "Change Note / Element") cambia
+    de elemento; las dos en `ProcessTriggers`. La tecla Z y su linea del hjson se retiraron. Un
+    intento fallido dice por que (ON COOLDOWN, "CHARGE n/100").
+  - **La carga** sube con CADA hechizo que cuesta mana, de cualquier arma magica (2 + 0,1 por punto de
+    mana), y cada lanzamiento sube la **maestria** del elemento activo (un nivel cada 50, hasta 10).
+  - **Los Ultimates hacen dano de verdad**: 200 (+10 % por nivel de maestria) x1 / x1,5 (Plantera) /
+    x2 (Moon Lord), en 20 casillas (x1,3 / x1,6): INFERNO (Hellfire), BLIZZARD (Frostbite y congela a
+    los enemigos menores; a los jefes los enfria), THUNDERSTORM (los 5 mas cercanos al 160 %: el de un
+    solo objetivo), CYCLONE (80 %, lanza y confunde a los menores, te da Swiftness), EARTHQUAKE (120 %
+    e Ichor). La tecla descansa 2 s. El dueno golpea; el paquete `ElementalUltimate` lleva la ceremonia
+    a los demas. Morir vacia la carga.
+  - **El hielo enfria y congela de verdad**: debuffs propios para NPC (`ElementalChill`,
+    `ElementalDeepChill` con Deep Freeze -- su carta prometia "slows harder" y nada lo leia --,
+    `ElementalFrozen` con Absolute Zero) -- cada uno con su propio icono de `tools/gen_buffs.ps1` (un copo, un copo mas hondo con su anillo, un bloque de hielo): la regla del proyecto es que todo buff dibuja el suyo --, que `ElementalStatusGlobalNPC` aplica quitando parte del
+    movimiento de cada tick DESPUES de la IA (posicion, no velocidad: recortar la velocidad se acumula
+    en los que aceleran y los para en seco). Los jefes nunca se congelan (se enfrian). El rayo ARCO
+    de verdad (un tercio al enemigo mas cercano, para cualquiera). La tierra de los bastones golpea
+    un cuarto alrededor. El baston de promocion lanza viento y tierra de verdad.
+  - **La lectura** (`ElementalAttunementUI`, reemplaza a `ElementalistUI`): cinco gemas sobre la
+    cabeza, la activa grande y encendida; arriba el elemento y su nivel; abajo la carga en su color y
+    lo que el elemento le hace a tus hechizos; ULTIMATE READY / SURGE. En la pantalla del dueno: el
+    lavado del color, la camara y el nombre del Ultimate.
+  - Ganchos `Acc*` (carga, dano y alcance del Ultimate) para la rama, los sets y los accesorios.
+  - Hoja del personaje y textos del Despertar (con lo que gana el Ultimate en Plantera y Moon Lord).
+- De paso, la misma familia de fallo: el **Virtuoso** leia su nota y su melodia en `PostUpdate`;
+  ahora en `ProcessTriggers`. Y un pin general en `KeybindDefaults`: ningun `JustPressed` fuera de
+  `ProcessTriggers` en `Content/Players` (verificado rompiendolo). El decision-log lo recoge.
+- Tests: nuevo `ElementalAttunementSourceSmokeTest` (26 pines, cada uno verificado rompiendolo;
+  uno no mordia porque `-match` de PowerShell ignora mayusculas: se rompio de verdad y mordio);
+  `ElementalAffinity` / `ElementalArsenal` exigen efectos reales y prohiben los debuffs de jugador
+  (verificados), `KeybindDefaults` (3 teclas, ninguna del Ultimate), listas de la UI.
+
 ## 2026-09-24 - Mago Maldito (6/6): la guia (espanol e ingles) y las descripciones
 
 - `docs/cursed-mage-guide.md` y su traduccion `docs/en/cursed-mage-guide.md`, con las catorce

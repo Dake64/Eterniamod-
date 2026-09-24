@@ -54,8 +54,33 @@ namespace Eternia.Content.Players
             }
 
             // =============================================
-            // CHANGE NOTE
+            // TIMERS
             // =============================================
+
+            if (DamageBuffTimer > 0)
+            {
+                DamageBuffTimer--;
+            }
+
+            if (SpeedBuffTimer > 0)
+            {
+                SpeedBuffTimer--;
+            }
+        }
+
+        // =================================================
+        // THE KEYS: the note key picks a note, the skill key plays the melody
+        // =================================================
+
+        // Read here, where only the owner reads keys. They were read in PostUpdate until
+        // 2026-09-24 -- for every copy of every Virtuoso on the client, so your key changed the
+        // others' notes and played their melodies on your screen.
+        public override void ProcessTriggers(Terraria.GameInput.TriggersSet triggersSet)
+        {
+            if (!IsActiveVirtuoso())
+            {
+                return;
+            }
 
             if (EterniaKeybinds.ChangeNote.JustPressed)
             {
@@ -73,27 +98,9 @@ namespace Eternia.Content.Players
                 );
             }
 
-            // =============================================
-            // PLAY MELODY
-            // =============================================
-
             if (EterniaKeybinds.SkillKey.JustPressed)
             {
                 PlayMelody();
-            }
-
-            // =============================================
-            // TIMERS
-            // =============================================
-
-            if (DamageBuffTimer > 0)
-            {
-                DamageBuffTimer--;
-            }
-
-            if (SpeedBuffTimer > 0)
-            {
-                SpeedBuffTimer--;
             }
         }
 

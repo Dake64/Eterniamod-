@@ -19,14 +19,15 @@ namespace Eternia
         // to maintain is the very thing the hub exists to remove. Pages are chosen by clicking
         // a tab now. P: free in vanilla, the key ExampleMod itself reaches for.
         //
-        // The Cursed Burst had a key of its own (V) until 2026-09-24, the one subclass skill off
-        // the Class Skill key -- read in PostUpdate, for every copy of every Cursed Mage on your
-        // client. It is the Cursed Mage's skill now, on the key every other subclass uses.
+        // The Cursed Burst (V) and the Elemental Ultimate (Z) had keys of their own until
+        // 2026-09-24, the two subclass skills off the Class Skill key -- both read in PostUpdate,
+        // for every copy of every such player on your client. They are those subclasses' skills
+        // now, on the key every other subclass uses. The note key cycles a subclass's MODE: the
+        // Virtuoso's note, the Elementalist's element.
         public static ModKeybind ToggleEterniaMenu;
 
         public static ModKeybind SkillKey;
         public static ModKeybind ChangeNote;
-        public static ModKeybind UltimateKey;
         public override void Load()
         {
             ToggleEterniaMenu =
@@ -48,10 +49,6 @@ namespace Eternia
                     "Change Note",
                     "N"
                 );
-            UltimateKey = KeybindLoader.RegisterKeybind(
-                Mod,
-                "Elemental Ultimate",
-                "Z");
         }
 
         public override void Unload()
@@ -59,7 +56,6 @@ namespace Eternia
             ToggleEterniaMenu = null;
             SkillKey = null;
             ChangeNote = null;
-            UltimateKey = null;
         }
     }
 }

@@ -50,13 +50,19 @@ if ($proj -notmatch "CountsAsClass\(DamageClass\.Magic\)" -or
     $proj -notmatch "IsActiveElementalist\(\)") {
     throw "The affinity global should only affect an active Elementalist's magic projectiles."
 }
-# On-hit behaviour per element: burn, frost, chain lightning, earth burst.
+# On-hit behaviour per element: burn, frost and the chill, chain lightning, earth burst -- every
+# one REAL. Until 2026-09-24 Ice's slow and freeze and Lightning's "electrify" were vanilla's
+# Chilled / Frozen / Electrified: PLAYER debuffs, which an NPC does not have.
 if ($proj -notmatch "BuffID\.OnFire" -or
     $proj -notmatch "BuffID\.Frostburn" -or
-    $proj -notmatch "BuffID\.Electrified" -or
+    $proj -notmatch "ElementalStatusGlobalNPC\.Chill\(" -or
+    $proj -notmatch "ElementalStatusGlobalNPC\.Freeze\(" -or
     $proj -notmatch "ChainLightning" -or
     $proj -notmatch "EarthBurst") {
     throw "The affinity global should apply per-element on-hit effects."
+}
+if ($proj -match "BuffID\.(Electrified|Chilled|Frozen)") {
+    throw "Chilled, Frozen and Electrified are player debuffs: on an NPC they do nothing."
 }
 # Fire's bonus-vs-burning and Wind's pierce.
 if ($proj -notmatch "ModifyHitNPC" -or $proj -notmatch "penetrate") {

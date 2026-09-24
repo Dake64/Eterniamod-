@@ -4,7 +4,9 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Globals;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
@@ -66,19 +68,11 @@ namespace Eternia.Content.Projectiles
                 BuffID.Frostburn,
                 frostTime);
 
-            float slowMultiplier = 0.5f;
+            // The chill, deeper from Ice level 2. It was a one-time cut of the target's velocity,
+            // which its AI set back on the next tick: no slow at all.
+            ElementalStatusGlobalNPC.Chill(target, deep: elementalist.IceLevel >= 2, ElementalAttunement.ChillTicks);
 
-            if (elementalist.IceLevel >= 2)
-            {
-                slowMultiplier = 0.3f;
-            }
-
-            target.velocity *= slowMultiplier;
-
-            elementalist.GainCharge(5);
-            elementalist.GainAffinity(1);
-
-            
+            // (The charge and the mastery come from casting now -- ElementalistPlayer.OnConsumeMana.)
         }
     }
 }

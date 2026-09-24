@@ -18,8 +18,6 @@ foreach ($field in @(
     "SoulUI",
     "ExpInterface",
     "ExpBarUI",
-    "ElementalistInterface",
-    "ElementalistUI",
     "NecromancerInterface",
     "NecromancerUI")) {
     if ($field -eq "Visible") {

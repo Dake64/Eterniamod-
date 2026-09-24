@@ -38,7 +38,9 @@ Formato sugerido:
     `PreKill` (las de regeneracion llegan como `ByOther` 8/9/10).
   - Toda habilidad activa de subclase va en la **Class Skill**, leida en `ProcessTriggers` (solo el
     dueno), con el descanso de `SkillPlayer` y un aviso que dice por que un intento falla. Ninguna
-    subclase tiene tecla propia.
+    subclase tiene tecla propia (el Ultimate del Elementalista tambien paso de la Z a la Q). La
+    tecla de nota ("Change Note / Element") solo cambia un MODO: la nota del Virtuoso, el elemento
+    del Elementalista; tambien se lee en `ProcessTriggers`.
   - Una escala de riesgo con una linea peligrosa no deja que el EQUIPO la cruce: lo puesto cuenta
     hasta la mitad (`CursedCorruption.GearCap`), la mitad de arriba solo se alcanza jugando, donde
     la valvula (el Burst) funciona.

@@ -15,11 +15,9 @@ namespace Eternia.Content.UI
         internal static UserInterface ExpInterface;
         internal static ExpBarUI ExpBarUI;
 
-        internal static UserInterface ElementalistInterface;
-        internal static ElementalistUI ElementalistUI;
-
-        // (The Cursed Mage's top panel lived here until 2026-09-24: its Corruption is a flask
-        // over the player now, CursedCorruptionUI.)
+        // (The Elementalist's and the Cursed Mage's top panels lived here until 2026-09-24: the
+        // elements are gems over the player now, ElementalAttunementUI, and the Corruption a
+        // flask, CursedCorruptionUI.)
 
         internal static UserInterface NecromancerInterface;
         internal static NecromancerUI NecromancerUI;
@@ -49,16 +47,6 @@ namespace Eternia.Content.UI
                 ExpInterface = new UserInterface();
                 ExpInterface.SetState(ExpBarUI);
 
-                // ==========================================
-                // ELEMENTALIST UI
-                // ==========================================
-
-                ElementalistUI = new ElementalistUI();
-                ElementalistUI.Activate();
-
-                ElementalistInterface = new UserInterface();
-                ElementalistInterface.SetState(ElementalistUI);
-
                 NecromancerUI = new NecromancerUI();
                 NecromancerUI.Activate();
 
@@ -74,8 +62,6 @@ namespace Eternia.Content.UI
             SoulUI = null;
             ExpInterface = null;
             ExpBarUI = null;
-            ElementalistInterface = null;
-            ElementalistUI = null;
             NecromancerInterface = null;
             NecromancerUI = null;
         }
@@ -88,7 +74,6 @@ namespace Eternia.Content.UI
             }
 
             ExpInterface?.Update(gameTime);
-            ElementalistInterface?.Update(gameTime);
             NecromancerInterface?.Update(gameTime);
         }
 
@@ -150,23 +135,6 @@ namespace Eternia.Content.UI
                     delegate
                     {
                         ExpInterface?.Draw(
-                            Main.spriteBatch,
-                            new GameTime());
-
-                        return true;
-                    },
-                    InterfaceScaleType.UI));
-
-                // ==========================================
-                // ELEMENTALIST UI
-                // ==========================================
-
-                layers.Insert(insertIndex++,
-                    new LegacyGameInterfaceLayer(
-                    "Eternia: Elementalist UI",
-                    delegate
-                    {
-                        ElementalistInterface?.Draw(
                             Main.spriteBatch,
                             new GameTime());
 

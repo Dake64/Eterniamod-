@@ -64,30 +64,32 @@ namespace Eternia.Content.Items.Weapons.Magic
             var elementalist =
                 player.GetModPlayer<ElementalistPlayer>();
 
-            int projectileType;
+            // The active element's bolt. Wind and Earth fell through to the FIRE bolt until
+            // 2026-09-24; they fire the arsenal's bolt with their own element now. (The mastery
+            // comes from casting -- ElementalistPlayer.OnConsumeMana -- not from here.)
+            int element = elementalist.CurrentElement;
 
-            switch (elementalist.CurrentElement)
+            if (element == 3 || element == 4)
             {
-                case 0:
-                    projectileType =
-                        ModContent.ProjectileType<FireBoltProjectile>();
-                    elementalist.GainAffinity(0);
-                    break;
-                case 1:
-                    projectileType =
-                        ModContent.ProjectileType<IceBoltProjectile>();
-                    elementalist.GainAffinity(1);
-                    break;
-                case 2:
-                    projectileType =
-                        ModContent.ProjectileType<LightningBoltProjectile>();
-                    elementalist.GainAffinity(2);
-                    break;
-                default:
-                    projectileType =
-                        ModContent.ProjectileType<FireBoltProjectile>();
-                    break;
+                Projectile.NewProjectile(
+                    source,
+                    position,
+                    velocity,
+                    ModContent.ProjectileType<ElementalArsenalBolt>(),
+                    damage,
+                    knockback,
+                    player.whoAmI,
+                    element);
+
+                return false;
             }
+
+            int projectileType = element switch
+            {
+                1 => ModContent.ProjectileType<IceBoltProjectile>(),
+                2 => ModContent.ProjectileType<LightningBoltProjectile>(),
+                _ => ModContent.ProjectileType<FireBoltProjectile>(),
+            };
 
             Projectile.NewProjectile(
                 source,

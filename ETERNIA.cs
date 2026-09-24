@@ -52,7 +52,12 @@ namespace ETERNIA
         // The Cursed Mage detonated a Cursed Burst (client -> server -> every other client): the
         // load and the reach, so the ring, the shadowflame and the word show on every screen.
         // The strikes are the owner's, already synced. CursedMagePlayer.
-        CursedBurst
+        CursedBurst,
+
+        // The Elementalist unleashed an Ultimate (client -> server -> every other client): the
+        // element and the reach, so the ring, the element's particles and the word show on every
+        // screen. The strikes are the owner's, already synced. ElementalistPlayer.
+        ElementalUltimate
     }
 
     public class ETERNIA : Mod
@@ -312,6 +317,32 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         CursedMagePlayer.SendBurst(this, who, corruption, radius, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.ElementalUltimate:
+                {
+                    int who = reader.ReadByte();
+                    int element = reader.ReadByte();
+                    float radius = reader.ReadSingle();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<ElementalistPlayer>().ReceiveUltimate(element, radius);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        ElementalistPlayer.SendUltimate(this, who, element, radius, ignoreClient: whoAmI);
                     }
 
                     break;

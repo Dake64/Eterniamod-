@@ -3,8 +3,7 @@ Mods: {
 		Keybinds: {
 			"Open Eternia Menu.DisplayName": Open Eternia Menu
 			"Class Skill.DisplayName": Class Skill
-			"Change Note.DisplayName": Change Note
-			"Elemental Ultimate.DisplayName": Elemental Ultimate
+			"Change Note.DisplayName": Change Note / Element
 		}
 
 		Buffs: {

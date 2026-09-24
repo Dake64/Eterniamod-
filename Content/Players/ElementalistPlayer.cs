@@ -1,33 +1,53 @@
 using Microsoft.Xna.Framework;
 
+using ETERNIA;
 using Terraria;
+using Terraria.Audio;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
+using Eternia.Content.Globals;
+using Eternia.Content.Particles;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Eternia.Content.Systems;
+using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
 {
+    // THE ELEMENTALIST: five elements, one at a time. The active element reshapes every magic
+    // weapon (stats here; on-hit and projectile tweaks in ElementalAffinityGlobalProjectile /
+    // ElementalAffinityGlobalItem); the mode key cycles it; every spell that costs mana fills
+    // the CHARGE and raises that element's MASTERY; full, the skill key unleashes the element's
+    // ULTIMATE. Numbers and words live in ElementalAttunement.
+    //
+    // Both keys were read in PostUpdate until 2026-09-24 -- for every copy of every Elementalist
+    // on the client, so your Z ran the others' Ultimates on your screen (an Earthquake struck
+    // from there) -- and the Ultimate had a key of its own (Z). The keys are read in
+    // ProcessTriggers now, where only the owner reads them, and the Ultimate is the Class Skill.
+    //
+    // A failed press SAYS why (a silent key reads as "the key is broken"): on cooldown, not
+    // enough charge.
     public class ElementalistPlayer : ModPlayer
     {
         // =================================================
         // ELEMENTS (Fire / Ice / Lightning / Wind / Earth)
         // =================================================
 
+        // Casts made in each element: its MASTERY (a level every fifty, up to ten).
         public int FireAffinity;
         public int IceAffinity;
         public int LightningAffinity;
         public int WindAffinity;
         public int EarthAffinity;
 
-        public int FireLevel => FireAffinity / 50 + 1;
-        public int IceLevel => IceAffinity / 50 + 1;
-        public int LightningLevel => LightningAffinity / 50 + 1;
-        public int WindLevel => WindAffinity / 50 + 1;
-        public int EarthLevel => EarthAffinity / 50 + 1;
+        public int FireLevel => ElementalAttunement.LevelOf(FireAffinity);
+        public int IceLevel => ElementalAttunement.LevelOf(IceAffinity);
+        public int LightningLevel => ElementalAttunement.LevelOf(LightningAffinity);
+        public int WindLevel => ElementalAttunement.LevelOf(WindAffinity);
+        public int EarthLevel => ElementalAttunement.LevelOf(EarthAffinity);
 
         // Element indices: 0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth.
         public int CurrentElement;
@@ -40,12 +60,14 @@ namespace Eternia.Content.Players
         private const int BaseSwitchCooldown = 45; // 0.75s
 
         // =================================================
-        // CHARGE
+        // CHARGE (the Ultimate's fuel)
         // =================================================
 
-        public int ElementCharge;
+        public float ElementCharge;
 
         public const int MaxElementCharge = 100;
+
+        public bool ChargeFull => ElementCharge >= MaxElementCharge;
 
         public readonly string[] Elements =
         {
@@ -55,6 +77,27 @@ namespace Eternia.Content.Players
             "Wind",
             "Earth"
         };
+
+        // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
+        //   * AccSwitchCooldownCut -- ticks off the switch's rest;
+        //   * AccSurgeBonusTicks   -- ticks on the swap surge;
+        //   * AccChargeGain        -- every cast charges this much more (0.2 = a fifth);
+        //   * AccUltimateDamage    -- the Ultimate hits this much harder;
+        //   * AccUltimateRadius    -- the Ultimate reaches this much further.
+        public int AccSwitchCooldownCut;
+        public int AccSurgeBonusTicks;
+        public float AccChargeGain;
+        public float AccUltimateDamage;
+        public float AccUltimateRadius;
+
+        public override void ResetEffects()
+        {
+            AccSwitchCooldownCut = 0;
+            AccSurgeBonusTicks = 0;
+            AccChargeGain = 0f;
+            AccUltimateDamage = 0f;
+            AccUltimateRadius = 0f;
+        }
 
         // =================================================
         // ELEMENTAL AFFINITY (the subclass mechanic)
@@ -97,15 +140,16 @@ namespace Eternia.Content.Players
                 // projectile), so they add no passive stat here.
             }
 
-            // Momentum Shift's swap surge: a temporary magic-damage boost.
+            // Momentum Shift's swap surge: a temporary magic-damage boost, and the body shows it.
             if (SurgeTimer > 0)
             {
                 Player.GetDamage(DamageClass.Magic) += SurgeAmount();
+                Player.armorEffectDrawShadowSubtle = true;
             }
         }
 
         // =================================================
-        // POST UPDATE (switch element + ultimate)
+        // POST UPDATE (the clocks, the body)
         // =================================================
 
         public override void PostUpdate()
@@ -114,10 +158,6 @@ namespace Eternia.Content.Players
             {
                 return;
             }
-
-            // =============================================
-            // COOLDOWNS
-            // =============================================
 
             if (SwitchTimer > 0)
             {
@@ -129,66 +169,94 @@ namespace Eternia.Content.Players
                 SurgeTimer--;
             }
 
-            // =============================================
-            // CHANGE ELEMENT (short cooldown; Elemental Mastery nodes speed it up)
-            // =============================================
-
-            if (EterniaKeybinds.ChangeNote.JustPressed && SwitchTimer <= 0)
+            // The owner's body carries a ready Ultimate: the element swirls around you.
+            if (Player.whoAmI == Main.myPlayer && ChargeFull && Main.rand.NextBool(5))
             {
-                CurrentElement++;
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(CurrentElement));
+                d.noGravity = true;
+                d.velocity = Main.rand.NextVector2Circular(1.5f, 1.5f);
+                d.scale = 1.1f;
+            }
+        }
 
-                if (CurrentElement >= Elements.Length)
-                {
-                    CurrentElement = 0;
-                }
+        // =================================================
+        // THE KEYS: the mode key cycles, the skill key unleashes
+        // =================================================
 
-                SwitchTimer = SwitchCooldown();
+        public override void ProcessTriggers(TriggersSet triggersSet)
+        {
+            if (!IsActiveElementalist())
+            {
+                return;
+            }
 
-                // Momentum Shift: a brief magic surge on swap.
-                if (HasElementNode("Momentum Shift"))
-                {
-                    SurgeTimer = SurgeDuration();
+            if (EterniaKeybinds.ChangeNote.JustPressed)
+            {
+                TrySwitch();
+            }
 
-                    CombatText.NewText(
-                        Player.Hitbox,
-                        Color.White,
-                        "SURGE!"
-                    );
-                }
+            if (EterniaKeybinds.SkillKey.JustPressed)
+            {
+                TryUltimate();
+            }
+        }
+
+        // CHANGE ELEMENT (short cooldown; Elemental Mastery nodes speed it up)
+        private void TrySwitch()
+        {
+            if (SwitchTimer > 0)
+            {
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
+
+            CurrentElement++;
+
+            if (CurrentElement >= Elements.Length)
+            {
+                CurrentElement = 0;
+            }
+
+            SwitchTimer = SwitchCooldown();
+
+            // Momentum Shift: a brief magic surge on swap.
+            if (HasElementNode("Momentum Shift"))
+            {
+                SurgeTimer = SurgeDuration();
 
                 CombatText.NewText(
                     Player.Hitbox,
-                    ElementColor(CurrentElement),
-                    Elements[CurrentElement]
+                    Color.White,
+                    "SURGE!"
                 );
             }
 
-            // =============================================
-            // ULTIMATE
-            // =============================================
+            CombatText.NewText(
+                Player.Hitbox,
+                ElementColor(CurrentElement),
+                Elements[CurrentElement]
+            );
 
-            if (EterniaKeybinds.UltimateKey.JustPressed)
-            {
-                TryUseUltimate();
-            }
+            ParticleBursts.Ring(Player.Center, ElementColor(CurrentElement), 6f, 40f, 16, 1);
         }
 
         public static Color ElementColor(int element)
         {
-            return element switch
-            {
-                0 => Color.OrangeRed,   // Fire
-                1 => Color.Cyan,        // Ice
-                2 => Color.Yellow,      // Lightning
-                3 => Color.PaleGreen,   // Wind
-                4 => Color.SandyBrown,  // Earth
-                _ => Color.White
-            };
+            return ElementalAttunement.ColorOf(element);
         }
 
-        // =================================================
-        // CHARGE
-        // =================================================
+        public static int ElementDust(int element)
+        {
+            return element switch
+            {
+                0 => DustID.Torch,
+                1 => DustID.IceTorch,
+                2 => DustID.Electric,
+                3 => DustID.Cloud,
+                4 => DustID.Dirt,
+                _ => DustID.Torch
+            };
+        }
 
         public bool IsActiveElementalist()
         {
@@ -253,33 +321,46 @@ namespace Eternia.Content.Players
             return (HasElementNode("Grand Attunement") ? 300 : 180) + AccSurgeBonusTicks;
         }
 
-        // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
-        public int AccSwitchCooldownCut;
-        public int AccSurgeBonusTicks;
-
-        public override void ResetEffects()
-        {
-            AccSwitchCooldownCut = 0;
-            AccSurgeBonusTicks = 0;
-        }
-
         private float SurgeAmount()
         {
             return HasElementNode("Grand Attunement") ? 0.25f : 0.15f;
         }
 
-        public bool GainCharge(int amount)
+        // =================================================
+        // THE CHARGE AND THE MASTERY: every paid spell, any magic weapon
+        // =================================================
+
+        // Read when the mana is actually paid, not when the key is pressed -- a cast refused for
+        // want of mana charges nothing. Until 2026-09-24 only the mod's own elemental bolts
+        // charged (on hit), so a vanilla staff never reached an Ultimate, and the mastery grew
+        // only from them too.
+        public override void OnConsumeMana(Item item, int manaConsumed)
         {
-            if (!IsActiveElementalist())
+            if (!IsActiveElementalist() || item == null || item.mana <= 0
+                || !item.DamageType.CountsAsClass(DamageClass.Magic))
+            {
+                return;
+            }
+
+            GainAffinity(CurrentElement);
+            GainCharge(ElementalAttunement.ChargeForCast(item.mana) * (1f + AccChargeGain));
+        }
+
+        public bool GainCharge(float amount)
+        {
+            if (!IsActiveElementalist() || amount <= 0f)
             {
                 return false;
             }
 
-            ElementCharge += amount;
+            bool wasFull = ChargeFull;
 
-            if (ElementCharge > MaxElementCharge)
+            ElementCharge = System.Math.Min(MaxElementCharge, ElementCharge + amount);
+
+            // Full: a chime once, so the charge filling is heard as well as seen.
+            if (!wasFull && ChargeFull && Player.whoAmI == Main.myPlayer)
             {
-                ElementCharge = MaxElementCharge;
+                SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f, Pitch = 0.1f }, Player.position);
             }
 
             return true;
@@ -287,11 +368,11 @@ namespace Eternia.Content.Players
 
         public void ConsumeCharge()
         {
-            ElementCharge = 0;
+            ElementCharge = 0f;
         }
 
         // =================================================
-        // AFFINITY
+        // AFFINITY (mastery)
         // =================================================
 
         public bool GainAffinity()
@@ -330,6 +411,19 @@ namespace Eternia.Content.Players
             }
 
             return false;
+        }
+
+        public int LevelOf(int element)
+        {
+            return element switch
+            {
+                0 => FireLevel,
+                1 => IceLevel,
+                2 => LightningLevel,
+                3 => WindLevel,
+                4 => EarthLevel,
+                _ => 1,
+            };
         }
 
         // =================================================
@@ -390,252 +484,283 @@ namespace Eternia.Content.Players
             }
         }
 
+        // Death empties the charge and ends the surge: no Ultimate waiting at the spawn point.
+        public override void Kill(double damage, int hitDirection, bool pvp, Terraria.DataStructures.PlayerDeathReason damageSource)
+        {
+            ElementCharge = 0f;
+            SurgeTimer = 0;
+        }
+
         // =================================================
-        // ULTIMATE SYSTEM
+        // THE ULTIMATE (the skill key, at a full charge)
         // =================================================
 
-        private void TryUseUltimate()
+        private void TryUltimate()
         {
-            if (ElementCharge < MaxElementCharge)
+            var skill = Player.GetModPlayer<SkillPlayer>();
+
+            if (!skill.CanUseSkill())
+            {
+                Announce("ON COOLDOWN", new Color(170, 170, 175));
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
+
+            if (!ChargeFull)
+            {
+                Announce($"CHARGE {(int)ElementCharge}/{MaxElementCharge}", ElementColor(CurrentElement));
+                SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
+                return;
+            }
+
+            Ultimate();
+        }
+
+        // The active element's Ultimate: real damage to everything around you, grown by that
+        // element's mastery and the tier, plus the element's own effect. The owner strikes (the
+        // strikes sync themselves); every client plays the ceremony.
+        public void Ultimate()
+        {
+            int element = CurrentElement;
+            int tier = MechanicTier.Current();
+            int level = LevelOf(element);
+
+            int damage = (int)(ElementalAttunement.UltimateDamage(level, tier) * (1f + AccUltimateDamage));
+            float radius = ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius);
+
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(ElementalAttunement.UltimateRest);
+            ConsumeCharge();
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                switch (element)
+                {
+                    case ElementalAttunement.Fire:
+                        Inferno(damage, radius);
+                        break;
+                    case ElementalAttunement.Ice:
+                        Blizzard(damage, radius);
+                        break;
+                    case ElementalAttunement.Lightning:
+                        Thunderstorm(damage, radius);
+                        break;
+                    case ElementalAttunement.Wind:
+                        Cyclone(damage, radius);
+                        break;
+                    default:
+                        Earthquake(damage, radius);
+                        break;
+                }
+            }
+
+            UltimateCeremony(element, radius);
+
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                ElementalAttunementUI.FireUltimate(element, tier, level, Player.Center);
+
+                // The other clients see the same Ultimate on their copy of you (MP sync).
+                if (Main.netMode == NetmodeID.MultiplayerClient)
+                {
+                    SendUltimate(Mod, Player.whoAmI, element, radius, ignoreClient: -1);
+                }
+            }
+        }
+
+        // Everything the Ultimate can reach: hostile, hittable, not a critter.
+        private bool InReach(NPC npc, float radius)
+        {
+            return npc.active && !npc.friendly && !npc.dontTakeDamage && !npc.CountsAsACritter
+                && Vector2.Distance(Player.Center, npc.Center) <= radius;
+        }
+
+        private void Strike(NPC npc, int damage)
+        {
+            npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
+        }
+
+        // INFERNO: everything in reach struck and set ablaze with Hellfire.
+        private void Inferno(int damage, float radius)
+        {
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!InReach(npc, radius))
+                {
+                    continue;
+                }
+
+                Strike(npc, damage);
+                npc.AddBuff(BuffID.OnFire3, ElementalAttunement.InfernoBurnTicks);
+            }
+        }
+
+        // BLIZZARD: everything in reach struck and frostbitten; lesser foes frozen solid, bosses
+        // chilled deep.
+        private void Blizzard(int damage, float radius)
+        {
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!InReach(npc, radius))
+                {
+                    continue;
+                }
+
+                Strike(npc, damage);
+                npc.AddBuff(BuffID.Frostburn2, ElementalAttunement.BlizzardFrostbiteTicks);
+
+                if (npc.boss)
+                {
+                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.BlizzardChillTicks);
+                }
+                else
+                {
+                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.BlizzardFreezeTicks);
+                }
+            }
+        }
+
+        // THUNDERSTORM: the nearest foes in reach, struck hard -- the single-target Ultimate.
+        private void Thunderstorm(int damage, float radius)
+        {
+            var targets = new System.Collections.Generic.List<NPC>();
+
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (InReach(npc, radius))
+                {
+                    targets.Add(npc);
+                }
+            }
+
+            targets.Sort((a, b) =>
+                Vector2.DistanceSquared(Player.Center, a.Center).CompareTo(Vector2.DistanceSquared(Player.Center, b.Center)));
+
+            int struck = (int)(damage * ElementalAttunement.ThunderMult);
+
+            for (int i = 0; i < targets.Count && i < ElementalAttunement.ThunderTargets; i++)
+            {
+                Strike(targets[i], struck);
+
+                ParticleBursts.Flash(targets[i].Center, ElementColor(ElementalAttunement.Lightning), 1, 3, 12);
+                ParticleBursts.Sparks(targets[i].Center, ElementColor(ElementalAttunement.Lightning), 12, 9f, 20);
+            }
+        }
+
+        // CYCLONE: everything in reach struck; lesser foes blasted away and confused; you run
+        // faster for a while.
+        private void Cyclone(int damage, float radius)
+        {
+            int struck = (int)(damage * ElementalAttunement.CycloneMult);
+
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!InReach(npc, radius))
+                {
+                    continue;
+                }
+
+                Strike(npc, struck);
+
+                if (!npc.boss)
+                {
+                    Vector2 away = npc.Center - Player.Center;
+                    npc.velocity = (away == Vector2.Zero ? Vector2.UnitX : Vector2.Normalize(away)) * ElementalAttunement.CycloneKnockback
+                        + new Vector2(0f, -4f);
+                    npc.netUpdate = true;
+                    npc.AddBuff(BuffID.Confused, ElementalAttunement.CycloneConfuseTicks);
+                }
+            }
+
+            Player.AddBuff(BuffID.Swiftness, ElementalAttunement.CycloneHasteTicks);
+        }
+
+        // EARTHQUAKE: everything in reach struck harder, its armour shattered.
+        private void Earthquake(int damage, float radius)
+        {
+            int struck = (int)(damage * ElementalAttunement.QuakeMult);
+
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!InReach(npc, radius))
+                {
+                    continue;
+                }
+
+                Strike(npc, struck);
+                npc.AddBuff(BuffID.Ichor, ElementalAttunement.QuakeIchorTicks);
+            }
+        }
+
+        // The world side of the Ultimate, on every client: the element's sound, the ring thrown
+        // out to the Ultimate's own edge (you SEE the reach), the element's particles, the word.
+        private void UltimateCeremony(int element, float radius)
+        {
+            Color color = ElementColor(element);
+
+            SoundStyle sound = element switch
+            {
+                ElementalAttunement.Fire => SoundID.Item74,
+                ElementalAttunement.Ice => SoundID.Item28,
+                ElementalAttunement.Lightning => SoundID.Item122,
+                ElementalAttunement.Wind => SoundID.Item43,
+                _ => SoundID.Item14,
+            };
+
+            SoundEngine.PlaySound(sound with { Volume = 0.9f, Pitch = -0.2f }, Player.Center);
+
+            ParticleBursts.Flash(Player.Center, color, 1, 5, 18);
+            ParticleBursts.Ring(Player.Center, color, 16f, radius, 30, 2);
+            ParticleBursts.Sparks(Player.Center, color, 26, 12f, 30);
+
+            if (element == ElementalAttunement.Earth)
+            {
+                ParticleBursts.Puff(Player.Center, new Color(120, 90, 60), 10, 50);
+            }
+            else if (element == ElementalAttunement.Wind)
+            {
+                ParticleBursts.Motes(Player.Center, color, 18, 40f, 40);
+            }
+
+            for (int i = 0; i < 24; i++)
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(element));
+                d.noGravity = true;
+                d.velocity = Main.rand.NextVector2Circular(6f, 6f);
+                d.scale = 1.3f;
+            }
+
+            Announce(ElementalAttunement.UltimateNames[element], color);
+        }
+
+        // --- Multiplayer: the Ultimate on every screen -----------------------------------------
+        // The owner strikes (the strikes sync themselves) and sends the element and the reach; the
+        // server relays; every other copy plays the same ceremony. A remote copy never strikes.
+        public static void SendUltimate(Mod mod, int who, int element, float radius, int ignoreClient)
+        {
+            ModPacket packet = mod.GetPacket();
+            packet.Write((byte)EterniaMessageType.ElementalUltimate);
+            packet.Write((byte)who);
+            packet.Write((byte)element);
+            packet.Write(radius);
+            packet.Send(-1, ignoreClient);
+        }
+
+        public void ReceiveUltimate(int element, float radius)
+        {
+            if (Player.whoAmI == Main.myPlayer || element < 0 || element >= Elements.Length)
             {
                 return;
             }
 
-            switch (CurrentElement)
-            {
-                case 0:
-                    UseFireUltimate();
-                    break;
-
-                case 1:
-                    UseIceUltimate();
-                    break;
-
-                case 2:
-                    UseLightningUltimate();
-                    break;
-
-                case 3:
-                    UseWindUltimate();
-                    break;
-
-                case 4:
-                    UseEarthUltimate();
-                    break;
-            }
-
-            ConsumeCharge();
+            CurrentElement = element;
+            UltimateCeremony(element, radius);
         }
 
-        // =================================================
-        // FIRE ULTIMATE
-        // =================================================
-
-        private void UseFireUltimate()
+        // Dramatic = bigger, bolder combat text that flies up over the player -- impossible
+        // to miss mid-fight, unlike the tiny default combat text.
+        private void Announce(string text, Color color)
         {
-            CombatText.NewText(
-                Player.Hitbox,
-                Color.OrangeRed,
-                "INFERNO!"
-            );
-
-            foreach (NPC npc in Main.npc)
-            {
-                if (!npc.active ||
-                    npc.friendly)
-                {
-                    continue;
-                }
-
-                if (Vector2.Distance(
-                    Player.Center,
-                    npc.Center) < 300f)
-                {
-                    npc.AddBuff(
-                        BuffID.OnFire,
-                        600);
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.Torch);
-                    }
-                }
-            }
-        }
-
-        // =================================================
-        // ICE ULTIMATE
-        // =================================================
-
-        private void UseIceUltimate()
-        {
-            CombatText.NewText(
-                Player.Hitbox,
-                Color.Cyan,
-                "BLIZZARD!"
-            );
-
-            foreach (NPC npc in Main.npc)
-            {
-                if (!npc.active ||
-                    npc.friendly)
-                {
-                    continue;
-                }
-
-                if (Vector2.Distance(
-                    Player.Center,
-                    npc.Center) < 300f)
-                {
-                    npc.AddBuff(
-                        BuffID.Frostburn,
-                        600);
-
-                    npc.velocity *= 0.2f;
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.Ice);
-                    }
-                }
-            }
-        }
-
-        // =================================================
-        // LIGHTNING ULTIMATE
-        // =================================================
-
-        private void UseLightningUltimate()
-        {
-            CombatText.NewText(
-                Player.Hitbox,
-                Color.Yellow,
-                "THUNDER STORM!"
-            );
-
-            foreach (NPC npc in Main.npc)
-            {
-                if (!npc.active ||
-                    npc.friendly)
-                {
-                    continue;
-                }
-
-                if (Vector2.Distance(
-                    Player.Center,
-                    npc.Center) < 400f)
-                {
-                    npc.AddBuff(
-                        BuffID.Electrified,
-                        600);
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.YellowTorch);
-                    }
-                }
-            }
-        }
-
-        // =================================================
-        // WIND ULTIMATE
-        // =================================================
-
-        private void UseWindUltimate()
-        {
-            CombatText.NewText(
-                Player.Hitbox,
-                Color.PaleGreen,
-                "CYCLONE!"
-            );
-
-            foreach (NPC npc in Main.npc)
-            {
-                if (!npc.active ||
-                    npc.friendly ||
-                    npc.boss)
-                {
-                    continue;
-                }
-
-                if (Vector2.Distance(
-                    Player.Center,
-                    npc.Center) < 360f)
-                {
-                    // Blast the enemy away from the player.
-                    Vector2 push =
-                        Vector2.Normalize(npc.Center - Player.Center) * 12f;
-
-                    npc.velocity = push;
-                    npc.AddBuff(BuffID.Confused, 240);
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.Cloud);
-                    }
-                }
-            }
-        }
-
-        // =================================================
-        // EARTH ULTIMATE
-        // =================================================
-
-        private void UseEarthUltimate()
-        {
-            CombatText.NewText(
-                Player.Hitbox,
-                Color.SandyBrown,
-                "EARTHQUAKE!"
-            );
-
-            foreach (NPC npc in Main.npc)
-            {
-                if (!npc.active ||
-                    npc.friendly)
-                {
-                    continue;
-                }
-
-                if (Vector2.Distance(
-                    Player.Center,
-                    npc.Center) < 320f)
-                {
-                    npc.SimpleStrikeNPC(
-                        120,
-                        0,
-                        false,
-                        0f,
-                        DamageClass.Magic);
-
-                    npc.AddBuff(BuffID.Confused, 180);
-
-                    for (int i = 0; i < 20; i++)
-                    {
-                        Dust.NewDust(
-                            npc.position,
-                            npc.width,
-                            npc.height,
-                            DustID.Dirt);
-                    }
-                }
-            }
+            CombatText.NewText(Player.Hitbox, color, text, true);
         }
     }
 }

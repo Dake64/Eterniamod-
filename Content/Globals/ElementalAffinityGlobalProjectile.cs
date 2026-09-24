@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Globals
 {
@@ -89,19 +90,21 @@ namespace Eternia.Content.Globals
                     target.AddBuff(BuffID.OnFire, ele.HasElementNode("Ember Fury") ? 360 : 240);
                     break;
 
-                case 1: // Ice: chill, frostburn, and a chance to freeze (Absolute Zero
-                        // freezes far more often).
+                case 1: // Ice: frostburn, the chill (deeper with Deep Freeze) and a chance to
+                        // freeze (Absolute Zero freezes far more often). Until 2026-09-24 the
+                        // chill and the freeze were vanilla's Chilled and Frozen -- PLAYER
+                        // debuffs an NPC does not have: they did nothing.
                     target.AddBuff(BuffID.Frostburn, 180);
-                    target.AddBuff(BuffID.Chilled, 120);
+                    ElementalStatusGlobalNPC.Chill(target, deep: ele.HasElementNode("Deep Freeze"), ElementalAttunement.ChillTicks);
                     if (Main.rand.NextBool(ele.HasElementNode("Absolute Zero") ? 4 : 8))
                     {
-                        target.AddBuff(BuffID.Frozen, 30);
+                        ElementalStatusGlobalNPC.Freeze(target, ElementalAttunement.FreezeTicks);
                     }
                     break;
 
-                case 2: // Lightning: electrify and arc. Chain Master arcs on every hit,
-                        // Tempest adds a second arc.
-                    target.AddBuff(BuffID.Electrified, 120);
+                case 2: // Lightning: the arc. Chain Master arcs on every hit, Tempest adds a
+                        // second arc. (It also put "electrified" on the target -- a player
+                        // debuff; an NPC has none.)
                     if (projectile.owner == Main.myPlayer &&
                         (ele.HasElementNode("Chain Master") || Main.rand.NextBool(2)))
                     {
@@ -158,13 +161,12 @@ namespace Eternia.Content.Globals
                 }
 
                 best.SimpleStrikeNPC(
-                    System.Math.Max(1, damageDone / 2),
+                    System.Math.Max(1, (int)(damageDone * ElementalAttunement.AffinityArcFraction)),
                     0,
                     false,
                     0f,
                     DamageClass.Magic);
 
-                best.AddBuff(BuffID.Electrified, 120);
                 hit = best.whoAmI; // so the next arc goes to a different foe
 
                 for (int i = 0; i < 12; i++)

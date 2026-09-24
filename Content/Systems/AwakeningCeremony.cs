@@ -150,7 +150,7 @@ namespace Eternia.Content.Systems
                 // MAGE
                 "Elementalist" => ("AFFINITY",
                     "Five elements answer. Only one at a time.",
-                    "Cast an element to raise its Affinity; the dominant one powers your Ultimate.",
+                    "The active element reshapes every spell you cast; the Change Note key cycles the five. Every spell charges its ULTIMATE: full, press {KEY} for an Inferno, a Blizzard, a Thunderstorm, a Cyclone or an Earthquake. Casting an element raises its mastery.",
                     new Color(180, 140, 255)),
                 "Cursed Mage" => ("CORRUPTION",
                     "Your power and your poison are the same thing.",
@@ -246,7 +246,9 @@ namespace Eternia.Content.Systems
                     : $"The RETALIATION STUNS what it hits, and the reflect returns every blow in FULL and staggers whatever it touches. Your aura hits {power}% harder and reaches {12 * steps}% further.",
 
                 // MAGE
-                "Elementalist" => $"Every Surge lasts {window} longer and elements switch {15 * steps / 60f:0.##} s sooner.",
+                "Elementalist" => final
+                    ? $"Every ULTIMATE doubles over a far wider ring, and you flow between the elements with no rest at all. Every Surge lasts {window} longer."
+                    : $"Every ULTIMATE hits half again as hard over a wider ring, switching element costs half as long ({15 * steps / 60f:0.##} s sooner), and every Surge lasts {window} longer.",
                 // The Cursed Mage had no line here until 2026-09-24 -- no banner at Plantera or the Moon
                 // Lord -- while its Burst grew at both (CursedCorruption.BurstDamageMult / CooldownFor).
                 "Cursed Mage" => final

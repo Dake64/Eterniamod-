@@ -77,10 +77,15 @@ $bolt = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ElementalArse
 if ($bolt -notmatch "DamageClass\.Magic" -or $bolt -notmatch "ai\[0\]") {
     throw "ElementalArsenalBolt should be a Magic projectile keyed by element (ai[0])."
 }
-# Base element effect applies to any caster (works pre-hardmode).
+# Base element effect applies to any caster (works pre-hardmode), and every one is REAL: the
+# chill is Eternia's own NPC debuff and Lightning arcs (vanilla's Chilled and Electrified are
+# player debuffs; on an NPC they did nothing until 2026-09-24).
 if ($bolt -notmatch "BuffID\.OnFire" -or $bolt -notmatch "BuffID\.Frostburn" -or
-    $bolt -notmatch "BuffID\.Electrified") {
+    $bolt -notmatch "ElementalStatusGlobalNPC\.Chill\(" -or $bolt -notmatch "Arc\(target, damageDone\)") {
     throw "ElementalArsenalBolt should apply the base element effect regardless of subclass."
+}
+if ($bolt -match "BuffID\.(Electrified|Chilled|Frozen)") {
+    throw "Chilled, Frozen and Electrified are player debuffs: on an NPC they do nothing."
 }
 
 # --- Obtention: drops + ice chest --------------------------------------------

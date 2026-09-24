@@ -16,7 +16,6 @@ if ($shared -notmatch "public static Rectangle GetTopCenterPanel\(") {
 $hudPanels = @(
     "ExpBarUI",
     "ClassProgressionUI",
-    "ElementalistUI",
     "NecromancerUI")
 
 foreach ($ui in $hudPanels) {
