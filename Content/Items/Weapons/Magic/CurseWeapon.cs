@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Collections.Generic;
+
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -27,6 +29,35 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.staff[Type] = true;
         }
+
+        // THE PRICE, where vanilla prints a spell's mana. Curse spells spend Cursed Energy
+        // (Item.mana is 0), so the tooltip showed no cost at all until 2026-09-24 -- a player
+        // learned the price by running dry. What this cast costs YOU (the Weak Curse's discount
+        // counted), what it builds once you are a Cursed Mage, what a hit hands back.
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            var cursed = Main.LocalPlayer.GetModPlayer<CursedMagePlayer>();
+
+            string text = $"Costs {cursed.EnergyCostOf(EnergyCost)} Cursed Energy";
+
+            if (RefundOnHit > 0)
+            {
+                text += $", {RefundOnHit} back on a hit";
+            }
+
+            var lines = new List<TooltipLine> { new TooltipLine(Mod, "CurseCost", text) { OverrideColor = CurseCostColor } };
+
+            if (CorruptionPerCast > 0)
+            {
+                lines.Add(new TooltipLine(Mod, "CurseCorruption", $"Cursed Mage: builds {CorruptionPerCast} Corruption a cast") { OverrideColor = CurseCostColor });
+            }
+
+            int at = tooltips.FindLastIndex(t => t.Mod == "Terraria" && (t.Name == "Knockback" || t.Name == "Speed" || t.Name == "CritChance" || t.Name == "Damage"));
+
+            tooltips.InsertRange(at >= 0 ? at + 1 : tooltips.Count, lines);
+        }
+
+        public static readonly Color CurseCostColor = new Color(205, 140, 255);
 
         protected void SetCurseDefaults(int damage, int useTime, int rare, float shootSpeed = 10f)
         {

@@ -510,7 +510,7 @@ Mods: {
 
 			CursedApprenticeTome: {
 				DisplayName: Cursed Apprentice Tome
-				Tooltip: ""
+				Tooltip: Bolts of shadowflame, for the newly promoted Cursed Mage
 			}
 
 			InitiatesGrimoire: {
@@ -530,7 +530,7 @@ Mods: {
 
 			EclipseStaff: {
 				DisplayName: Eclipse Staff
-				Tooltip: A rapid stream that drains Cursed Energy while you hold it.
+				Tooltip: A rapid stream of small curse bolts; every bolt pays its own Energy, so held down it drains you fast.
 			}
 
 			AbyssalCodex: {

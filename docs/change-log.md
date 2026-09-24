@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (5/6): el arsenal que se lee, y cinco portadas propias
+
+- Revisado el arsenal de maldicion (13 armas: 5 antes del Muro, la recompensa de promocion, 7 de
+  hardmode). Lo que faltaba no era un arma mas sino LEERLAS:
+  - Los hechizos de maldicion gastan Energia (Item.mana es 0), asi que el tooltip no mostraba
+    ningun costo: se aprendia el precio quedandose seco. `CurseWeapon.ModifyTooltips` imprime,
+    donde vanilla pone el mana, lo que el lanzamiento te cuesta A TI (con el descuento de la Weak
+    Curse), lo que devuelve un golpe y, para el Mago Maldito, la Corrupcion que construye. El
+    Cursed Apprentice Tome (la recompensa de promocion) hace lo mismo y ya gasta el costo con
+    descuento; su tooltip estaba VACIO (""). El del Eclipse Staff decia que drena "mientras lo
+    sostienes": cada proyectil paga su Energia.
+  - La economia de Energia no se toca: el costo alto de las armas grandes es la correa del ciclo
+    (con poca Corrupcion casi no se lanza; arriba, con los nodos, el equipo y el reembolso del
+    Burst, se lanza la mayor parte del tiempo), y sus danos altos estan pensados para ese ritmo.
+    Queda como lo primero a mirar en la prueba de juego (anotado en la guia).
+- Arte: ocho de las trece armas son libros y llevaban dos portadas entre todos (una calavera o
+  una cruz): el Abyssal Codex y el Tome of the Abyss eran gemelos. Cinco llevan portada propia en
+  `tools/gen_items.ps1`, antes de la regla generica de la calavera: el Forbidden Tome encadenado
+  con un candado, el Tome of the Abyss con un ojo, el Book of Collapse agrietado de arriba abajo,
+  el Grimoire of Sin con un anillo con cuernos y el Cursed Apprentice Tome con una runa. El
+  generador rehizo los 282 iconos y solo esos cinco cambiaron.
+- El Despertar: el Mago Maldito no tenia linea de "YOUR MECHANIC DEEPENS" (no salia rotulo al
+  matar a Plantera ni al Moon Lord) aunque su Burst crece en los dos. Ahora: Plantera, "The CURSED
+  BURST detonates half again as hard over a wider ring, and the key rests seven seconds"; Moon Lord,
+  "doubles over a far wider ring and the key rests only five seconds".
+- Tests: `CursedCorruptionSourceSmokeTest` seccion 8 (el costo impreso y gastado igual, el tomo,
+  los dos textos, las cinco portadas antes de la calavera; 6 pines, cada uno verificado
+  rompiendolo). ItemSprite: ninguna imagen repetida. El pin de las lineas del Despertar, verificado
+  rompiendolo.
+
 ## 2026-09-24 - Mago Maldito (4/6): la familia de la maldicion, Ruinstone y Covenant of Ruin
 
 - El Mago Maldito tenia cinco accesorios sueltos, y antes de la promocion -- cuando la Corrupcion

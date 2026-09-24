@@ -44,12 +44,24 @@ namespace Eternia.Content.Items.Weapons.Magic
                 player.GetModPlayer<CursedMagePlayer>();
 
             return cursed.CursedEnergy >=
-                CursedMagePlayer.MinimumCastEnergy;
+                cursed.EnergyCostOf(CursedMagePlayer.MinimumCastEnergy);
         }
 
+        // The price, as every curse weapon prints it (CurseWeapon.ModifyTooltips): Item.mana is
+        // 0, so nothing else would show what a cast costs.
         public override void ModifyTooltips(
             List<TooltipLine> tooltips)
         {
+            var cursed = Main.LocalPlayer.GetModPlayer<CursedMagePlayer>();
+
+            int at = tooltips.FindLastIndex(t => t.Mod == "Terraria" && (t.Name == "Knockback" || t.Name == "Speed" || t.Name == "CritChance" || t.Name == "Damage"));
+
+            tooltips.InsertRange(at >= 0 ? at + 1 : tooltips.Count, new List<TooltipLine>
+            {
+                new TooltipLine(Mod, "CurseCost", $"Costs {cursed.EnergyCostOf(CursedMagePlayer.MinimumCastEnergy)} Cursed Energy, 2 back on a hit") { OverrideColor = CurseWeapon.CurseCostColor },
+                new TooltipLine(Mod, "CurseCorruption", "Cursed Mage: builds 1 Corruption a cast") { OverrideColor = CurseWeapon.CurseCostColor },
+            });
+
             SubclassLockHelper.AddTooltip(
                 Mod,
                 tooltips,
@@ -69,7 +81,7 @@ namespace Eternia.Content.Items.Weapons.Magic
                 player.GetModPlayer<CursedMagePlayer>();
 
             if (!cursed.ConsumeEnergy(
-                CursedMagePlayer.MinimumCastEnergy))
+                cursed.EnergyCostOf(CursedMagePlayer.MinimumCastEnergy)))
             {
                 return false;
             }

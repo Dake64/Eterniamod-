@@ -247,6 +247,11 @@ namespace Eternia.Content.Systems
 
                 // MAGE
                 "Elementalist" => $"Every Surge lasts {window} longer and elements switch {15 * steps / 60f:0.##} s sooner.",
+                // The Cursed Mage had no line here until 2026-09-24 -- no banner at Plantera or the Moon
+                // Lord -- while its Burst grew at both (CursedCorruption.BurstDamageMult / CooldownFor).
+                "Cursed Mage" => final
+                    ? "The CURSED BURST doubles over a far wider ring and the key rests only five seconds: discharging the curse clears the room that caused it."
+                    : "The CURSED BURST detonates half again as hard over a wider ring, and the key rests seven seconds instead of ten.",
                 "Infinity Mage" => final
                     ? "The WELL NEVER EMPTIES: the Arcane Overload leaves the whole well where it was and runs half again as long -- the mana truly loops."
                     : "HALF THE WELL SURVIVES the Arcane Overload, and the key rests five seconds instead of ten: the Overload stops being a once-a-fight button.",

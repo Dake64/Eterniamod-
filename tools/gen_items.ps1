@@ -130,6 +130,14 @@ function Shp-Book($g,$n,$w,$h){
   Seg $g 2.2 2 2.2 ($h-2.5) 0.8 'dark'
   $cx=$w/2+0.5; $cy=$h/2-0.5
   if ($n -match 'Infinite|InfinityTome') { Ellipse $g ($cx-1.7) $cy 1.6 1.3 'a'; Ellipse $g ($cx+1.7) $cy 1.6 1.3 'a'; Px $g ($cx-1.7) $cy 'm'; Px $g ($cx+1.7) $cy 'm' }   # the Infinity Mage's books: a lemniscate, not a skull
+  # The Cursed Mage's books (2026-09-24): eight of its thirteen weapons are books, and they wore
+  # two covers between them (a skull or a cross) -- the Abyssal Codex and the Tome of the Abyss
+  # were twins. Each keeps its palette and gets a cover of its own.
+  elseif ($n -match 'ForbiddenTome') { Seg $g ($cx-3) ($cy-3) ($cx+3) ($cy+3) 0.9 'a'; Seg $g ($cx+3) ($cy-3) ($cx-3) ($cy+3) 0.9 'a'; Box $g ($cx-1) ($cy-1) ($cx+1) ($cy+1) 'light' }   # chained shut, a lock where the chains cross
+  elseif ($n -match 'TomeOfTheAbyss') { Ellipse $g $cx $cy 2.8 1.6 'a'; Ellipse $g $cx $cy 1 1 'dark' }   # the abyss looks back: an eye
+  elseif ($n -match 'BookOfCollapse') { Seg $g ($cx-1) ($cy-4) ($cx+1) ($cy-1) 0.9 'a'; Seg $g ($cx+1) ($cy-1) ($cx-1) ($cy+1) 0.9 'a'; Seg $g ($cx-1) ($cy+1) ($cx+1) ($cy+4) 0.9 'a' }   # the cover cracked top to bottom
+  elseif ($n -match 'GrimoireOfSin') { Ellipse $g $cx ($cy+1) 1.8 1.8 'a'; Ellipse $g $cx ($cy+1) 0.8 0.8 'm'; Seg $g ($cx-1.8) $cy ($cx-3) ($cy-3) 0.9 'a'; Seg $g ($cx+1.8) $cy ($cx+3) ($cy-3) 0.9 'a' }   # a horned ring
+  elseif ($n -match 'CursedApprenticeTome') { Poly $g @(($cx-2.5),($cy-2),($cx+2.5),($cy-2),$cx,($cy+2.5)) 'a'; Px $g $cx ($cy-0.5) 'dark' }   # the apprentice's first rune: a triangle pointing down
   elseif ($n -match 'Necro|Death|Dead|Lich|Grimoire|Codex') { Ellipse $g $cx $cy 2.4 2.6 'a'; Px $g ($cx-1) $cy 'dark'; Px $g ($cx+1) $cy 'dark'; Box $g ($cx-1) ($cy+1.6) ($cx+1) ($cy+2) 'dark' }
   elseif ($n -match 'Five|Elemental|Arcane') { foreach ($a in 0,72,144,216,288) { $r=[Math]::PI*$a/180; Px $g ($cx+2.6*[Math]::Cos($r-1.57)) ($cy+2.6*[Math]::Sin($r-1.57)) 'a' }; Px $g $cx $cy 'a' }
   elseif ($n -match 'Magma|Ember|Fire') { Poly $g @(($cx-2),($cy+2),$cx,($cy-3),($cx+2),($cy+2)) 'a' }

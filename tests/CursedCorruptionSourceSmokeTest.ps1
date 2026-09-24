@@ -61,6 +61,13 @@ $cooldown = [regex]::Match($numbers, "public static int CooldownFor\(int tier\)[
 if ($cooldown -notmatch "Perfected \? Cooldown / 2" -or $cooldown -notmatch "Deepened \? Cooldown \* 7 / 10" -or $numbers -notmatch "public const int Cooldown = 600;") {
     throw "The Burst's rest is 10 s awakened, 7 s after Plantera, 5 s after the Moon Lord."
 }
+# The Burst grows at Plantera and the Moon Lord, so the Cursed Mage gets the banner that says so
+# (it had no deepening line: the ceremony stayed silent while the mechanic grew).
+$ceremonyText = Read-File "Content\Systems\AwakeningCeremony.cs"
+if ($ceremonyText -notmatch '"Cursed Mage" => final\s*\?\s*"The CURSED BURST doubles over a far wider ring and the key rests only five seconds' -or
+    $ceremonyText -notmatch ':\s*"The CURSED BURST detonates half again as hard over a wider ring, and the key rests seven seconds instead of ten\."') {
+    throw "The Cursed Mage's deepening lines (Plantera, the Moon Lord) must say what the Burst gains."
+}
 
 # --- 3. What you wear counts up to half the scale; the Collapse line stays above it ----------
 if ($player -notmatch "public int WornCorruption =>[\s\S]*?System\.Math\.Min\(CursedCorruption\.GearCap, BaseCorruption\)") {
@@ -214,6 +221,33 @@ if ($bonus -notmatch "if \(Collapsing && HasPact\(\)\)\s*\{\s*bonus \+= CursedCo
 if ($registry -notmatch '\["Pact of Ruin"\] = \("Sovereign of Ruin", 5\),' -or
     $registry -notmatch 'RewrittenKeystones\.TryGetValue\(unlocked\[i\], out var rewritten\) &&\s*!unlocked\.Contains\(rewritten\.Predecessor\)\)\s*\{\s*refund \+= rewritten\.OldCost;') {
     throw "A save holding the old Pact of Ruin (5 points, without Sovereign of Ruin) must drop it and get its 5 points back."
+}
+
+# --- 8. The arsenal is readable ------------------------------------------------------------
+# Curse spells spend Cursed Energy (Item.mana is 0), so their tooltips showed no cost at all: a
+# player learned the price by running dry. Every curse weapon prints what a cast costs YOU (the
+# Weak Curse's discount counted), what it builds once promoted, what a hit hands back.
+$curseWeapon = Read-File "Content\Items\Weapons\Magic\CurseWeapon.cs"
+$tome = Read-File "Content\Items\Weapons\Magic\CursedApprenticeTome.cs"
+$tips = Get-Block $curseWeapon "public override void ModifyTooltips(List<TooltipLine> tooltips)"
+if ($tips -notmatch 'Costs \{cursed\.EnergyCostOf\(EnergyCost\)\} Cursed Energy' -or $tips -notmatch 'if \(CorruptionPerCast > 0\)' -or $tips -notmatch 'builds \{CorruptionPerCast\} Corruption a cast' -or $tips -notmatch 'if \(RefundOnHit > 0\)') {
+    throw "Every curse weapon's tooltip must print its Energy cost (discounted), its Corruption and its refund."
+}
+if ($tome -notmatch 'Costs \{cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)\} Cursed Energy' -or $tome -notmatch 'cursed\.CursedEnergy >=\s*cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)' -or $tome -notmatch 'ConsumeEnergy\(\s*cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)\)') {
+    throw "The Cursed Apprentice Tome prints and spends the same discounted cost as every curse weapon."
+}
+$hjsonText = Read-File "en-US.hjson"
+if ($hjsonText -match 'CursedApprenticeTome: \{\s*DisplayName: Cursed Apprentice Tome\s*Tooltip: ""') { throw "The Cursed Apprentice Tome (the promotion reward) had an empty tooltip." }
+if ($hjsonText -match 'drains Cursed Energy while you hold it') { throw "The Eclipse Staff does not drain while held: every bolt pays its own Energy." }
+
+# Eight of the thirteen curse weapons are books, and they wore two covers between them (the
+# Abyssal Codex and the Tome of the Abyss were twins): five wear covers of their own now, set
+# before the generator's skull rule.
+$itemsGen = Read-File "tools\gen_items.ps1"
+$skullAt = $itemsGen.IndexOf("elseif (`$n -match 'Necro|Death|Dead|Lich|Grimoire|Codex')")
+foreach ($cover in @("ForbiddenTome", "TomeOfTheAbyss", "BookOfCollapse", "GrimoireOfSin", "CursedApprenticeTome")) {
+    $at = $itemsGen.IndexOf("elseif (`$n -match '$cover')")
+    if ($at -lt 0 -or $skullAt -lt 0 -or $at -gt $skullAt) { throw "The $cover wears a cover of its own, decided before the generic skull rule." }
 }
 
 Write-Host "Cursed Corruption source smoke test passed."
