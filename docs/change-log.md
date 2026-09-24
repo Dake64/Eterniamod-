@@ -17,6 +17,48 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (4/6): la familia de la maldicion, Ruinstone y Covenant of Ruin
+
+- El Mago Maldito tenia cinco accesorios sueltos, y antes de la promocion -- cuando la Corrupcion
+  todavia no existe -- el Cursed Talisman no hacia nada, la Weak Curse era -2 de defensa por nada y
+  la Blood Curse -20 de vida por nada; la Weak Curse solo se hacia con Rotten Chunks y la Blood
+  Curse solo con Vertebrae (cada mundo podia hacer solo una). El Blighted Heart (+70 de Corrupcion
+  puesta) llegaba casi solo a la linea del Collapse. Ahora es UNA familia que se fusiona, el
+  espejo de la del pozo (`HexFamily`, la regla de "un todo no se pone junto a sus partes"):
+
+      Cursed Talisman -+- Pact Seal -------+
+                       +- Blighted Heart --+- Ruinstone -+
+      Eternal Grimoire ----------------------------------+- Covenant of Ruin
+
+  - **Cursed Talisman** (antes del hardmode): +1 de Energia por segundo para CUALQUIER Mago; con
+    la promocion, 15 de Corrupcion puesta.
+  - **Pact Seal** -- LA CARGA: +6 % magia (era 10), 40 de Corrupcion puesta en total, cada
+    lanzamiento da 10 % mas.
+  - **Blighted Heart** -- EL BURST, pagado en vida: +8 % magia por -30 de vida (era +15 % por -40
+    y +70 puesta), el Burst 25 % mas fuerte y 20 de Energia mas de vuelta.
+  - **Ruinstone** (nueva, tras Plantera: Seal + Heart + Ectoplasma): las dos en una ranura (el
+    Talisman cuenta una vez) y lo suyo: la linea del Collapse 10 puntos mas arriba.
+  - **Covenant of Ruin** (nueva, tras el Moon Lord: Ruinstone + Eternal Grimoire + Luminita): toda
+    la familia, todo lo que da el Grimoire (tambien sus regalos a los otros Magos, asi que sigue
+    siendo un remate para cualquier subclase) y lo suyo: el Collapse drena a la mitad. Se niega a
+    ponerse junto al Boundless Covenant: los dos llevan el Grimoire.
+  - El dano plano de la familia es bajo a proposito: el poder del Mago Maldito es la Corrupcion
+    misma (cada punto es un cuarto de % de dano magico).
+- **Weak Curse**: los hechizos de maldicion cuestan 1 de Energia menos (nunca menos de 1) para
+  cualquier Mago. **Blood Curse**: pegan 10 % mas para cualquier Mago. Las dos se hacen con los
+  trozos de cualquiera de los dos males, y son accesorios de Mago.
+- Ganchos nuevos en `CursedMagePlayer` (se reinician cada frame): `AccEnergyDiscount`
+  (`EnergyCostOf`, que usan las armas de maldicion), `AccCurseDamage`, `AccCollapseDrainMult`; y
+  `AccEnergyRegen` llega ahora a cualquier Mago (el Talisman es de antes del hardmode). La lectura
+  y la hoja muestran el drenaje real del Collapse.
+- Iconos del generador: el Ruinstone es una piedra tallada (la regla del Wardstone y del Infinity
+  Loop) y el Covenant of Ruin un sol negro; la Weak Curse, ya accesorio de Mago, toma la paleta
+  del Mago (antes gris). Nombres y tooltips en el hjson (solo nuestras 59 lineas).
+- Tests: nuevo `HexFamilySourceSmokeTest` (las sumas, las recetas, la absorcion en los dos
+  sentidos, los dos covenants, cada gancho leido por la mecanica, las dos maldiciones, iconos y
+  textos; 16 pines, cada uno verificado rompiendolo); `AccessorySource` (los ganchos del Mago
+  Maldito se reinician), `CurseAccessories` y `CurseArsenal` aceptan la forma nueva.
+
 ## 2026-09-24 - Mago Maldito (3/6): la escalera de armaduras, Hexbinder, Blightweave, Ruinsworn
 
 - El Mago Maldito tenia UN set (Blightweave: +55 de Corrupcion puesta para cualquiera, sin puerta

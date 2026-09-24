@@ -250,7 +250,7 @@ namespace Eternia.Content.UI
 
                 if (collapsing)
                 {
-                    cost = $"-{CursedCorruption.CollapseLifeRegen / 2} LIFE A SECOND";
+                    cost = $"-{mage.CollapseDrainPerSecond} LIFE A SECOND";
                 }
 
                 EterniaUI.DrawCenteredText(

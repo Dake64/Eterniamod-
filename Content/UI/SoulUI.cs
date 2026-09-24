@@ -962,7 +962,7 @@ namespace Eternia.Content.UI
 
                         if (cursed.Collapsing)
                         {
-                            return $"COLLAPSE: the curse drains {CursedCorruption.CollapseLifeRegen / 2} life a second -- detonate it";
+                            return $"COLLAPSE: the curse drains {cursed.CollapseDrainPerSecond} life a second -- detonate it";
                         }
 
                         return cursed.TotalCorruption >= CursedCorruption.BurstMin

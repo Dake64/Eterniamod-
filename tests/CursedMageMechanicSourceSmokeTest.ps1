@@ -63,7 +63,7 @@ $collapse = [regex]::Match(
     $player,
     "public override void UpdateBadLifeRegen\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
+if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= \(int\)\(CursedCorruption\.CollapseLifeRegen \* AccCollapseDrainMult\);") {
     throw "Extreme corruption should cause a Cursed Collapse: a life drain in UpdateBadLifeRegen."
 }
 if ($player -match "Player\.Hurt\(") {

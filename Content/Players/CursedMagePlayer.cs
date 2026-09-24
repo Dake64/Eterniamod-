@@ -69,17 +69,23 @@ namespace Eternia.Content.Players
 
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
         //   * AccCorruptionGain   -- every cast builds this much more Corruption (0.2 = a fifth);
-        //   * AccEnergyRegen      -- Cursed Energy a second, on top of the Corruption's regen;
+        //   * AccEnergyRegen      -- Cursed Energy a second, for any Mage (pre-hardmode too);
+        //   * AccEnergyDiscount   -- curse spells cost this much less energy (never under one);
+        //   * AccCurseDamage      -- curse spells hit this much harder, for any Mage;
         //   * AccBurstDamage      -- the Burst hits this much harder;
         //   * AccBurstRadius      -- the Burst's ring reaches this much further;
         //   * AccBurstRefund      -- energy the Burst hands back, on top of its own;
-        //   * AccCollapseHeadroom -- points the Collapse line moves up.
+        //   * AccCollapseHeadroom -- points the Collapse line moves up;
+        //   * AccCollapseDrainMult -- the Collapse drains at this fraction.
         public float AccCorruptionGain;
         public int AccEnergyRegen;
+        public int AccEnergyDiscount;
+        public float AccCurseDamage;
         public float AccBurstDamage;
         public float AccBurstRadius;
         public int AccBurstRefund;
         public int AccCollapseHeadroom;
+        public float AccCollapseDrainMult = 1f;
 
         // The fraction of a point each cast leaves over, so a hook of a fifth is a fifth.
         private float corruptionRemainder;
@@ -92,6 +98,10 @@ namespace Eternia.Content.Players
         public bool Collapsing =>
             IsActiveCursedMage() && TotalCorruption >= CollapseLine;
 
+        // What the Collapse takes a second, as the drain takes it (the equipment can slow it).
+        public int CollapseDrainPerSecond =>
+            (int)(CursedCorruption.CollapseLifeRegen * AccCollapseDrainMult) / 2;
+
         // =========================================
         // RESET EFFECTS
         // =========================================
@@ -102,10 +112,13 @@ namespace Eternia.Content.Players
 
             AccCorruptionGain = 0f;
             AccEnergyRegen = 0;
+            AccEnergyDiscount = 0;
+            AccCurseDamage = 0f;
             AccBurstDamage = 0f;
             AccBurstRadius = 0f;
             AccBurstRefund = 0;
             AccCollapseHeadroom = 0;
+            AccCollapseDrainMult = 1f;
         }
 
         // =========================================
@@ -189,9 +202,10 @@ namespace Eternia.Content.Players
                 {
                     regen += 2;
                 }
-
-                regen += AccEnergyRegen;
             }
+
+            // The equipment's energy (the Cursed Talisman and its family) reaches any Mage.
+            regen += AccEnergyRegen;
 
             regen += Player.GetModPlayer<MilestonePlayer>().Milestones;
 
@@ -314,7 +328,7 @@ namespace Eternia.Content.Players
             }
 
             Player.lifeRegenTime = 0;
-            Player.lifeRegen -= CursedCorruption.CollapseLifeRegen;
+            Player.lifeRegen -= (int)(CursedCorruption.CollapseLifeRegen * AccCollapseDrainMult);
         }
 
         // A drain that kills reads as the Collapse, not as a generic burn: vanilla ends a life
@@ -616,6 +630,12 @@ namespace Eternia.Content.Players
             {
                 CursedEnergy = MaxCursedEnergy;
             }
+        }
+
+        // What a curse spell of `cost` really costs: the equipment's discount, never under one.
+        public int EnergyCostOf(int cost)
+        {
+            return System.Math.Max(1, cost - AccEnergyDiscount);
         }
 
         // Any Mage can spend Cursed Energy (curse weapons work pre-Hardmode too).

@@ -58,7 +58,7 @@ namespace Eternia.Content.Items.Accessories
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
-            WellFamily.CanEquipTogether(equippedItem, incomingItem);
+            WellFamily.CanEquipTogether(equippedItem, incomingItem) && HexFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

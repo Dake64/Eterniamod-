@@ -81,7 +81,7 @@ if ($gearCap -le 0 -or $gearCap -ge $collapseAt -or $burstMin -ge $gearCap) {
 $drain = Get-Block $player "public override void UpdateBadLifeRegen()"
 if ($drain -notmatch "if \(!Collapsing \|\| Player\.whoAmI != Main\.myPlayer\)" -or
     $drain -notmatch "Player\.lifeRegenTime = 0;" -or
-    $drain -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
+    $drain -notmatch "Player\.lifeRegen -= \(int\)\(CursedCorruption\.CollapseLifeRegen \* AccCollapseDrainMult\);") {
     throw "The Collapse must drain life in UpdateBadLifeRegen (the owner's copy only), like a burning debuff."
 }
 if ($player -match "Player\.Hurt\(") {

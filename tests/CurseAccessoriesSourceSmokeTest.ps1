@@ -6,18 +6,19 @@ $curseRoot = Join-Path $repoRoot "Content\Items\Accessories\Curses"
 $weak = Get-Content -Raw (Join-Path $curseRoot "WeakCurse.cs")
 $blood = Get-Content -Raw (Join-Path $curseRoot "BloodCurse.cs")
 
-if ($weak -notmatch "class WeakCurse : ModItem") {
+if ($weak -notmatch "class WeakCurse : (ModItem|MageAccessory)") {
     throw "WeakCurse should remain a real ModItem accessory."
 }
 
-if ($blood -notmatch "class BloodCurse : ModItem") {
+if ($blood -notmatch "class BloodCurse : (ModItem|MageAccessory)") {
     throw "BloodCurse should be a real ModItem accessory, not an empty placeholder class."
 }
 
 foreach ($pair in @(
     @{Name="WeakCurse"; Content=$weak; Corruption="10"},
     @{Name="BloodCurse"; Content=$blood; Corruption="35"})) {
-    if ($pair.Content -notmatch "Item\.accessory\s*=\s*true") {
+    # (Mage accessories since 2026-09-24: SetAccessoryDefaults sets Item.accessory.)
+    if ($pair.Content -notmatch "Item\.accessory\s*=\s*true" -and $pair.Content -notmatch "SetAccessoryDefaults\(") {
         throw "$($pair.Name) should be an accessory."
     }
 

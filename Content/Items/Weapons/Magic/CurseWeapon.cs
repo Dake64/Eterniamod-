@@ -49,15 +49,22 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.shootSpeed = shootSpeed;
         }
 
+        // The cost the equipment leaves (the Weak Curse takes a point off, never under one).
         public override bool CanUseItem(Player player)
         {
-            return player.GetModPlayer<CursedMagePlayer>().CursedEnergy >= EnergyCost;
+            var cursed = player.GetModPlayer<CursedMagePlayer>();
+
+            return cursed.CursedEnergy >= cursed.EnergyCostOf(EnergyCost);
         }
 
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
-            int corruption = player.GetModPlayer<CursedMagePlayer>().TotalCorruption;
-            damage *= CorruptionDamageMultiplier(corruption);
+            var cursed = player.GetModPlayer<CursedMagePlayer>();
+
+            damage *= CorruptionDamageMultiplier(cursed.TotalCorruption);
+
+            // The Blood Curse's share: curse spells hit harder, for any Mage.
+            damage += cursed.AccCurseDamage;
         }
 
         // Overridden by the scaling weapons (Cursed Staff, Book of Collapse, etc.).
@@ -74,7 +81,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
-            if (!cursed.ConsumeEnergy(EnergyCost))
+            if (!cursed.ConsumeEnergy(cursed.EnergyCostOf(EnergyCost)))
             {
                 return false;
             }

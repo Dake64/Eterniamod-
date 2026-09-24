@@ -91,8 +91,10 @@ $mechanicHooks = @{
     "ElementalPrism"     = "AccSwitchCooldownCut"
     "PrimalConvergence"  = "AccSurgeBonusTicks"
     "CursedTalisman"     = "BaseCorruption"
-    "PactSeal"           = "BaseCorruption"
-    "BlightedHeart"      = "BaseCorruption"
+    "PactSeal"           = "AccCorruptionGain"
+    "BlightedHeart"      = "AccBurstDamage"
+    "Ruinstone"          = "AccCollapseHeadroom"
+    "RuinCovenant"       = "AccCollapseDrainMult"
     "BonePhylactery"     = "AccReserveMult"
     "SoulConduit"        = "AccManaDrainMult"
     "LichsSigil"         = "AccManaDrainMult"
@@ -124,6 +126,7 @@ $playerHooks = @{
     "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
     "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
+    "CursedMagePlayer"       = @("AccCorruptionGain", "AccEnergyRegen", "AccEnergyDiscount", "AccCurseDamage", "AccBurstDamage", "AccBurstRadius", "AccBurstRefund", "AccCollapseHeadroom", "AccCollapseDrainMult")
 }
 
 foreach ($p in $playerHooks.Keys) {

@@ -56,13 +56,15 @@ foreach ($entry in $line) {
 
 # --- Base class enforces the two-resource contract ---------------------------
 $base = Get-Content -Raw (Join-Path $m "CurseWeapon.cs")
-if ($base -notmatch "ConsumeEnergy\(EnergyCost\)") {
+# The cost is the discounted one since the curse family (2026-09-24): the Weak Curse takes a
+# point off, never under one.
+if ($base -notmatch "ConsumeEnergy\(cursed\.EnergyCostOf\(EnergyCost\)\)") {
     throw "CurseWeapon should consume Cursed Energy on cast."
 }
 if ($base -notmatch "IsActiveCursedMage\(\)[\s\S]*AddTemporaryCorruption\(CorruptionPerCast\)") {
     throw "CurseWeapon should add Corruption per cast only for a promoted Cursed Mage."
 }
-if ($base -notmatch "CanUseItem" -or $base -notmatch "CursedEnergy >= EnergyCost") {
+if ($base -notmatch "CanUseItem" -or $base -notmatch "CursedEnergy >= cursed\.EnergyCostOf\(EnergyCost\)") {
     throw "CurseWeapon.CanUseItem should gate on Cursed Energy."
 }
 if ($base -notmatch "ModifyWeaponDamage" -or $base -notmatch "CorruptionDamageMultiplier") {

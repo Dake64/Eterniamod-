@@ -6,8 +6,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. The reckless pact: +70 base Corruption, but it eats 40 of your maximum life. The
-    // Cursed Mage is a risk/reward class -- this is the accessory that says so out loud.
+    // Hardmode: the BURST half of the curse family, the reckless pact -- the Talisman fused to a
+    // Philosopher's Stone. It eats 30 of your maximum life for +8% magic damage, and once you are
+    // a Cursed Mage your Burst hits a quarter harder and hands back 20 more energy. The Cursed
+    // Mage is a risk/reward class; this is the accessory that says so out loud. (It was +70 worn
+    // Corruption and +15% for 40 life: with a curse outfit that alone sat past the Collapse line,
+    // before worn Corruption was capped at half the scale -- the LOAD is the Pact Seal's half.)
     public class BlightedHeart : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/BlightedHeart";
@@ -17,11 +21,21 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<CursedMagePlayer>().BaseCorruption += 70;
+            var cursed = player.GetModPlayer<CursedMagePlayer>();
 
-            player.GetDamage(DamageClass.Magic) += 0.15f;
-            player.statLifeMax2 -= 40;
+            // The Talisman's share
+            cursed.AccEnergyRegen += 1;
+            cursed.BaseCorruption += 15;
+
+            // The Heart's own
+            player.GetDamage(DamageClass.Magic) += 0.08f;
+            player.statLifeMax2 -= 30;
+            cursed.AccBurstDamage += 0.25f;
+            cursed.AccBurstRefund += 20;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            HexFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

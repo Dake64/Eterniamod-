@@ -439,12 +439,23 @@ Mods: {
 
 			BloodCurse: {
 				DisplayName: Blood Curse
-				Tooltip: Adds 35 base corruption but reduces max life by 20.
+				Tooltip:
+					'''
+					Curse spells deal 10% more damage
+					Cursed Mage: +35 worn Corruption
+					-20 maximum life
+					'''
 			}
 
 			WeakCurse: {
 				DisplayName: Weak Curse
-				Tooltip: Adds 10 base corruption. A safer curse for learning Cursed Mage.
+				Tooltip:
+					'''
+					A safer curse, for learning the Cursed Mage's rhythm.
+					Curse spells cost 1 less Cursed Energy
+					Cursed Mage: +10 worn Corruption
+					-2 defense
+					'''
 			}
 
 			EmptySoul: {
@@ -1825,20 +1836,56 @@ Mods: {
 
 			CursedTalisman: {
 				DisplayName: Cursed Talisman
-				Tooltip: +15 base Corruption. You start every fight already tainted.
+				Tooltip:
+					'''
+					+1 Cursed Energy a second
+					Cursed Mage: +15 worn Corruption -- you start every fight already tainted
+					'''
 			}
 
 			PactSeal: {
 				DisplayName: Pact Seal
-				Tooltip: +40 base Corruption. Your Cursed Burst starts loaded.
+				Tooltip:
+					'''
+					The Cursed Talisman, sealed to a Sorcerer Emblem.
+					+6% magic damage; +1 Cursed Energy a second
+					Cursed Mage: +40 worn Corruption -- your Cursed Burst starts loaded -- and every cast builds 10% more
+					Will not be worn beside the Cursed Talisman
+					'''
 			}
 
 			BlightedHeart: {
 				DisplayName: Blighted Heart
 				Tooltip:
 					'''
-					+70 base Corruption and +15% magic damage, but it eats 40 of your
-					maximum life. The reckless pact.
+					The reckless pact: the Cursed Talisman, fused to a Philosopher's Stone.
+					+8% magic damage; +1 Cursed Energy a second; -30 maximum life
+					Cursed Mage: +15 worn Corruption; your Cursed Burst hits 25% harder and hands back 20 more Cursed Energy
+					Will not be worn beside the Cursed Talisman
+					'''
+			}
+
+			Ruinstone: {
+				DisplayName: Ruinstone
+				Tooltip:
+					'''
+					The Pact Seal and the Blighted Heart, set into one stone.
+					+14% magic damage; +1 Cursed Energy a second; -30 maximum life
+					Cursed Mage: +40 worn Corruption and every cast builds 10% more; the Cursed Burst hits 25% harder and hands back 20 more Cursed Energy
+					The Collapse starts 10 points higher
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			RuinCovenant: {
+				DisplayName: Covenant of Ruin
+				Tooltip:
+					'''
+					The whole curse family and the Eternal Grimoire, bound in one covenant.
+					+28% magic damage, +60 maximum mana; +1 Cursed Energy a second; -30 maximum life
+					Cursed Mage: +75 worn Corruption and every cast builds 10% more; the Cursed Burst hits 25% harder and hands back 20 more Cursed Energy; the Collapse starts 10 points higher and drains at half the rate
+					And the Grimoire's gifts: faster element switches and longer Surges, a lighter toll for the undead, a heavier well
+					Will not be worn beside the pieces it was forged from, or the Boundless Covenant
 					'''
 			}
 
