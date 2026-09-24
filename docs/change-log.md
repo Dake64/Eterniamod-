@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Colores de dano propios: cada clase con el color de su Alma, sin depender de otro mod
+
+- Tras buscar librerias del Workshop, el dueño: "mejor creamos un colored damage types nosotros para
+  el mod sin tener dependencia". Eternia pinta sola el numero de cada golpe y la linea de dano del
+  tooltip con el color del Alma de su clase: Guerrero rojo-naranja, Ranger verde, Mago azul,
+  Invocador morado (la familia de `SoulUI.GetSoulColor`) y los escudos en el dorado del Guardian; un
+  critico, en el tono mas hondo (como `DamagedHostileCrit` en vanilla). Una clase que no es de
+  ninguna Alma (Generic, Throwing, el Rogue de Calamity, Bardo, Clicker) conserva los colores de
+  vanilla. Los latigos son de Invocador: su clase propia se mira antes que "cuenta como melee".
+- Como: `DamageColors` (la paleta y a que Alma pertenece una clase), `DamageColorSystem` (dos hooks:
+  `On_NPC.StrikeNPC` recuerda la clase del golpe mientras dura -- con `finally`, aunque lance -- y
+  `On_CombatText.NewText` cambia el color solo del numero de ese golpe; nunca un tick de dano en el
+  tiempo, una cura ni el dano del jugador) y `DamageColorGlobalItem` (la linea "Damage" del
+  tooltip). La documentacion de tModLoader confirma que `StrikeNPC(HitInfo)` crea el numero el
+  mismo. Cada cliente pinta cada golpe que muestra, asi que en multijugador los golpes de los demas
+  tambien salen de color. Nada en un servidor dedicado. Si el jugador carga Colored Damage Types,
+  Eternia no pinta nada (manda ese mod); build.txt no lo nombra.
+- Compilado aqui con `dotnet build` (0 errores): los hooks existen con esos nombres.
+- Test nuevo `DamageColorsSourceSmokeTest` (11 pines, cada uno verificado rompiendolo). Una linea en
+  la 0.5 de las dos descripciones y de `changelog.txt`.
+
 ## 2026-09-23 - Noticias en el Discord: el comando `post` y el adelanto del Mago del Infinito
 
 - El dueño pidio un primer post para `#mod-news` (donde cae la invitacion publica y estaba vacio):

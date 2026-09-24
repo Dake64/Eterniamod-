@@ -22,6 +22,23 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-24 - Colores de dano propios en vez de depender de Colored Damage Types
+
+- Estado: Aceptada
+- Contexto: buscando librerias del Workshop, Colored Damage Types (546 mil suscriptores) coloreaba
+  el dano por clase y se integraba con una llamada, pero su autor ya no lo mantiene y habria sido
+  una dependencia mas. El dueño: "mejor creamos un colored damage types nosotros para el mod sin
+  tener dependencia".
+- Decision: Eternia pinta sola el numero de cada golpe y la linea de dano del tooltip con el color
+  del Alma de su clase (escudos en dorado, criticos mas hondos). Si el jugador carga Colored Damage
+  Types, Eternia se aparta. Sin ModConfig (regla del dueño): siempre encendido.
+- Consecuencias: dos hooks de tModLoader (`On_NPC.StrikeNPC`, `On_CombatText.NewText`) a revisar
+  cuando tModLoader pase a 1.4.5. Criterio general que deja: integraciones propias u opcionales
+  (llamadas debiles como Boss Checklist) antes que librerias obligatorias.
+- Archivos relacionados: `Content/DamageClasses/DamageColors.cs`,
+  `Content/Systems/DamageColorSystem.cs`, `Content/Globals/DamageColorGlobalItem.cs`,
+  `tests/DamageColorsSourceSmokeTest.ps1`.
+
 ## 2026-09-18 - Multiplayer: la copia remota de un jugador nunca decide ni golpea
 
 - Estado: Aceptada (punto 4 de la lista del dueno para la 0.4, "haz todo en ese orden").

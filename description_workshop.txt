@@ -87,6 +87,9 @@ CHANGELOG
   Charm to Boundless Covenant); eight weapons of pure mana, each with a signature.
 - Saves give back the points spent on generated path nodes that a rewritten branch removed.
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
+- Damage numbers and each weapon's damage line wear their class's colour (Warrior red-orange,
+  Ranger green, Mage blue, Summoner purple, shields gold; crits deeper) -- built in; with
+  Colored Damage Types loaded, its colours win.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,

@@ -18,6 +18,9 @@
 - Saves give back the points spent on passive nodes that a rewritten branch removed.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage):
   one post each in the Discord's #guides channel, and on GitHub.
+- Damage numbers and each weapon's damage line wear their class's colour: Warrior red-orange,
+  Ranger green, Mage blue, Summoner purple, shields gold, a crit in the deeper shade. Built in;
+  if you run Colored Damage Types, its colours win.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
