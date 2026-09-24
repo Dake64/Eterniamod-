@@ -11,6 +11,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Particles;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Eternia.Content.UI;
@@ -131,9 +132,12 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Temporary corruption slowly bleeds off.
+            // Temporary corruption slowly bleeds off (Lingering Hex, a deep Curse node: half as
+            // fast).
+            int decayTicks = HasCurse("Lingering Hex") ? CursedCorruption.DecayTicks * 2 : CursedCorruption.DecayTicks;
+
             if (TemporaryCorruption > 0 &&
-                Main.GameUpdateCount % CursedCorruption.DecayTicks == 0)
+                Main.GameUpdateCount % decayTicks == 0)
             {
                 TemporaryCorruption--;
             }
@@ -175,10 +179,15 @@ namespace Eternia.Content.Players
                     c >= 26 ? 2 :
                     1;
 
-                // Curse tree: Dark Ritual speeds the regen further.
+                // Curse tree: Dark Ritual and Unholy Vigor speed the regen further.
                 if (HasCurse("Dark Ritual"))
                 {
                     regen += 1;
+                }
+
+                if (HasCurse("Unholy Vigor"))
+                {
+                    regen += 2;
                 }
 
                 regen += AccEnergyRegen;
@@ -219,18 +228,17 @@ namespace Eternia.Content.Players
             }
 
             // Reward: magic damage and cast speed scale with Corruption (the Curse tree
-            // deepens the reward).
-            float dmgPer = CursedCorruption.DamagePerPoint + (HasCurse("Cursed Blood") ? 0.00125f : 0f);
+            // deepens the reward; Black Sacrament and the Pact of Ruin add theirs).
             float castPer = CursedCorruption.CastSpeedPerPoint + (HasCurse("Doom Bringer") ? 0.0005f : 0f);
 
-            Player.GetDamage(DamageClass.Magic) += c * dmgPer;       // +25% at 100 (+more)
-            Player.GetAttackSpeed(DamageClass.Magic) += c * castPer; // +10% at 100 (+more)
+            Player.GetDamage(DamageClass.Magic) += CorruptionDamageBonus(); // +25% at 100 (+more)
+            Player.GetAttackSpeed(DamageClass.Magic) += c * castPer;        // +10% at 100 (+more)
 
             // Risk: less defense, less max life, and more damage taken (the Curse tree
             // softens the defensive/vitality penalties).
             Player.statDefense -= DefensePenalty(c);   // -5 at 100 (halved with Withering Curse)
             Player.statLifeMax2 -= LifePenalty(c);     // -20 at 100 (less with Soul Rot)
-            Player.endurance -= c * CursedCorruption.EndurancePerPoint; // -15% at 100
+            Player.endurance -= c * CursedCorruption.EndurancePerPoint * (HasCurse("Profane Ward") ? 0.5f : 1f); // -15% at 100
 
             // The body shows the load: a shadow past the halfway mark.
             if (c >= CursedCorruption.GearCap)
@@ -251,10 +259,37 @@ namespace Eternia.Content.Players
             return HasCurse("Soul Rot") ? c / 8 : c / CursedCorruption.PointsPerLife;
         }
 
-        // The Corruption's magic damage as the stats see it, for the readout and the sheet.
+        // The Corruption's magic damage as the stats see it -- the stats, the readout and the sheet
+        // all read this one: per point (half again with Cursed Blood), +10% from 100 with Black
+        // Sacrament, and PACT OF RUIN's +30% over the Collapse line.
         public float CorruptionDamageBonus()
         {
-            return TotalCorruption * (CursedCorruption.DamagePerPoint + (HasCurse("Cursed Blood") ? 0.00125f : 0f));
+            int c = TotalCorruption;
+
+            if (c <= 0)
+            {
+                return 0f;
+            }
+
+            float bonus = c * (CursedCorruption.DamagePerPoint + (HasCurse("Cursed Blood") ? 0.00125f : 0f));
+
+            if (c >= CursedCorruption.GearCap && HasCurse("Black Sacrament"))
+            {
+                bonus += 0.10f;
+            }
+
+            if (Collapsing && HasPact())
+            {
+                bonus += CursedCorruption.PactDamage;
+            }
+
+            return bonus;
+        }
+
+        // PACT OF RUIN, the Curse keystone: over the Collapse line the drain feeds your spells.
+        public bool HasPact()
+        {
+            return HasCurse(PassiveRegistry.KeystoneName("Curse"));
         }
 
         // =========================================
@@ -355,27 +390,40 @@ namespace Eternia.Content.Players
             }
 
             int tier = MechanicTier.Current();
+            bool fromOverTheLine = Collapsing;
 
             // The more Corruption spent, the bigger the blast. The held curse weapon can
-            // amplify it (the Necronomicon); Blight (Curse tree) makes it bigger; the curse
-            // learns to detonate cleaner and wider:
+            // amplify it (the Necronomicon); Blight and Cataclysmic Pact (Curse tree) make it
+            // bigger; the curse learns to detonate cleaner and wider:
             //   DEEPENED  (Plantera)  half again the blast, and it reaches noticeably further.
             //   PERFECTED (Moon Lord) double the blast over a far wider ring, so discharging a
             //                         dangerous Corruption load clears the room that caused it.
             float burstMult =
                 (Player.HeldItem?.ModItem is ICurseWeapon cw ? cw.BurstMultiplier : 1f)
                 * CursedCorruption.BurstDamageMult(tier)
-                * (1f + AccBurstDamage);
+                * (1f + AccBurstDamage + (HasCurse("Cataclysmic Pact") ? 0.20f : 0f));
 
             if (HasCurse("Blight"))
             {
                 burstMult *= 1.5f;
             }
 
-            int damage = CursedCorruption.BurstDamage(corruption, burstMult);
-            float radius = CursedCorruption.BurstRadius(corruption, tier) * (1f + AccBurstRadius);
+            // PACT OF RUIN (the Curse keystone): detonated from over the Collapse line, twice.
+            if (fromOverTheLine && HasPact())
+            {
+                burstMult *= CursedCorruption.PactBurstMult;
+            }
 
-            Player.GetModPlayer<SkillPlayer>().SetCooldown(CursedCorruption.CooldownFor(tier));
+            int damage = CursedCorruption.BurstDamage(corruption, burstMult);
+
+            // Widening Doom (deep Curse node): a fifth further, on top of the hook.
+            float radius = CursedCorruption.BurstRadius(corruption, tier)
+                * (1f + AccBurstRadius + (HasCurse("Widening Doom") ? 0.20f : 0f));
+
+            // Sovereign of Ruin (the branch's last node): Cursed Inferno on top of the Shadowflame.
+            bool sovereign = HasCurse("Sovereign of Ruin");
+
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(BurstRest(tier));
 
             if (Player.whoAmI == Main.myPlayer)
             {
@@ -395,14 +443,22 @@ namespace Eternia.Content.Players
 
                     npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
                     npc.AddBuff(BuffID.ShadowFlame, CursedCorruption.BurstShadowflameTicks);
+
+                    if (sovereign)
+                    {
+                        npc.AddBuff(BuffID.CursedInferno, CursedCorruption.BurstShadowflameTicks);
+                    }
                 }
             }
 
-            // Discharge: reset the temporary Corruption and refund some energy (the
-            // Curse tree's Malediction refunds more).
-            TemporaryCorruption = 0;
+            // Discharge: reset the temporary Corruption (Residual Malice, a deep Curse node, keeps
+            // a quarter of it) and refund some energy (Malediction and Sovereign of Ruin refund more).
+            TemporaryCorruption = HasCurse("Residual Malice") ? TemporaryCorruption / 4 : 0;
             corruptionRemainder = 0f;
-            GainEnergy((HasCurse("Malediction") ? CursedCorruption.MaledictionRefund : CursedCorruption.BurstRefund) + AccBurstRefund);
+            GainEnergy(
+                (HasCurse("Malediction") ? CursedCorruption.MaledictionRefund : CursedCorruption.BurstRefund)
+                + (sovereign ? CursedCorruption.SovereignRefund : 0)
+                + AccBurstRefund);
 
             BurstCeremony(corruption, radius);
 
@@ -415,6 +471,41 @@ namespace Eternia.Content.Players
                 {
                     SendBurst(Mod, Player.whoAmI, corruption, radius, ignoreClient: -1);
                 }
+            }
+        }
+
+        // How long the key rests after a Burst: the tier's rest, two seconds less with Dark
+        // Reprieve (a deep Curse node), never under a second.
+        public int BurstRest(int tier)
+        {
+            int rest = CursedCorruption.CooldownFor(tier) - (HasCurse("Dark Reprieve") ? CursedCorruption.ReprieveTicks : 0);
+
+            return System.Math.Max(60, rest);
+        }
+
+        // Grave Tithe (deep Curse node): a magic kill hands back Cursed Energy. Kills land on the
+        // client that owns the weapon, so the energy moves where it lives.
+        public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            GraveTithe(target, hit);
+        }
+
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            GraveTithe(target, hit);
+        }
+
+        private void GraveTithe(NPC target, NPC.HitInfo hit)
+        {
+            if (target.life > 0 || target.friendly || target.CountsAsACritter ||
+                !hit.DamageType.CountsAsClass(DamageClass.Magic))
+            {
+                return;
+            }
+
+            if (IsActiveCursedMage() && HasCurse("Grave Tithe"))
+            {
+                GainEnergy(CursedCorruption.TitheEnergy);
             }
         }
 
@@ -548,7 +639,8 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            corruptionRemainder += amount * (1f + AccCorruptionGain);
+            // Hex Weaver (deep Curse node): 15% more per cast, on top of the hook.
+            corruptionRemainder += amount * (1f + AccCorruptionGain + (HasCurse("Hex Weaver") ? 0.15f : 0f));
 
             int whole = (int)corruptionRemainder;
             corruptionRemainder -= whole;

@@ -53,8 +53,9 @@ if ($triggers -notmatch "CanUseSkill\(\)[\s\S]*Announce\(`"ON COOLDOWN`"" -or $t
 
 # --- 2. The Burst rests the key, and the rest shortens with the tier ------------------------
 $burst = Get-Block $player "public void ActivateBurst()"
-if ($burst -notmatch "SetCooldown\(CursedCorruption\.CooldownFor\(tier\)\)") {
-    throw "The Burst must rest the skill key (SkillPlayer.SetCooldown(CursedCorruption.CooldownFor(tier)))."
+$rest = Get-Block $player "public int BurstRest(int tier)"
+if ($burst -notmatch "SetCooldown\(BurstRest\(tier\)\)" -or $rest -notmatch "CursedCorruption\.CooldownFor\(tier\)" -or $rest -notmatch "System\.Math\.Max\(60, rest\)") {
+    throw "The Burst must rest the skill key (SkillPlayer.SetCooldown(BurstRest(tier)), the tier's rest, never under a second)."
 }
 $cooldown = [regex]::Match($numbers, "public static int CooldownFor\(int tier\)[\s\S]+?\n {8}\}").Value
 if ($cooldown -notmatch "Perfected \? Cooldown / 2" -or $cooldown -notmatch "Deepened \? Cooldown \* 7 / 10" -or $numbers -notmatch "public const int Cooldown = 600;") {
@@ -131,6 +132,88 @@ if ($ui -notmatch "EterniaUI\.ShouldDrawWorldOverlay\(player\)" -or $ui -notmatc
 }
 if ($ui -match '"Press |\$"Press ') {
     throw "The readout must never print a key: players rebind, and a printed key goes stale."
+}
+
+# --- 7. The Curse branch is written to its keystone, and every card tells the truth ---------
+# It was 8 authored nodes and 11 generated path nodes, and a keystone that was a flat trade any
+# Mage could buy (+30% magic damage, -40 max life): nothing past Malediction touched the loop.
+$registry = Read-File "Content\Passives\PassiveRegistry.cs"
+$stats    = Read-File "Content\Players\EterniaStatsPlayer.cs"
+$keystone = Read-File "Content\Players\KeystonePlayer.cs"
+
+$curseNodes = [regex]::Matches($registry, 'new PassiveNode\(\s*"([^"]+)",\s*"([^"]*)",\s*(\d+),\s*"Curse"')
+if ($curseNodes.Count -ne 19) { throw "The Curse branch carries $($curseNodes.Count) authored nodes; it is written to the keystone (19 + PACT OF RUIN)." }
+
+# The order and the cost ladder: it only ever climbs, and it ends one under the keystone's 8.
+$expected = @(
+    @{ Name = "Dark Ritual"; Cost = 1 },      @{ Name = "Forbidden Hex"; Cost = 1 },
+    @{ Name = "Cursed Blood"; Cost = 2 },     @{ Name = "Withering Curse"; Cost = 2 },
+    @{ Name = "Doom Bringer"; Cost = 3 },     @{ Name = "Soul Rot"; Cost = 3 },
+    @{ Name = "Blight"; Cost = 3 },           @{ Name = "Malediction"; Cost = 4 },
+    @{ Name = "Hex Weaver"; Cost = 4 },       @{ Name = "Lingering Hex"; Cost = 4 },
+    @{ Name = "Unholy Vigor"; Cost = 5 },     @{ Name = "Black Sacrament"; Cost = 5 },
+    @{ Name = "Grave Tithe"; Cost = 5 },      @{ Name = "Cataclysmic Pact"; Cost = 6 },
+    @{ Name = "Widening Doom"; Cost = 6 },    @{ Name = "Profane Ward"; Cost = 6 },
+    @{ Name = "Dark Reprieve"; Cost = 7 },    @{ Name = "Residual Malice"; Cost = 7 },
+    @{ Name = "Sovereign of Ruin"; Cost = 7 })
+for ($i = 0; $i -lt $expected.Count; $i++) {
+    $node = $curseNodes[$i]
+    if ($node.Groups[1].Value -ne $expected[$i].Name) { throw "Curse node $i is '$($node.Groups[1].Value)'; expected '$($expected[$i].Name)' (the branch is a chain: the order is the path)." }
+    if ([int]$node.Groups[3].Value -ne $expected[$i].Cost) { throw "'$($expected[$i].Name)' costs $($node.Groups[3].Value); expected $($expected[$i].Cost) -- the ladder only climbs." }
+}
+
+# Every node gives a plain Mage bonus, and every node past the first two turns the loop.
+foreach ($entry in $expected) {
+    if ($stats -notmatch "HasActivePassive\(soulPlayer\.ActiveSoul, `"$($entry.Name)`"\)") { throw "'$($entry.Name)' has no plain Mage effect in EterniaStatsPlayer." }
+}
+foreach ($entry in $expected) {
+    if ($entry.Name -eq "Forbidden Hex") { continue }
+    if ($player -notmatch "HasCurse\(`"$($entry.Name)`"\)") { throw "'$($entry.Name)' promises the Cursed Mage something its card describes, but the mechanic never reads it." }
+}
+
+# And what a card promises is what the code does.
+$cards = @(
+    @{ Node = "Dark Ritual";       Card = "+1 Cursed Energy a second";                        Code = 'HasCurse\("Dark Ritual"\)\)\s*\{\s*regen \+= 1;'; Src = $player },
+    @{ Node = "Forbidden Hex";     Card = "`"+4 magic armor penetration`"";                    Code = 'HasActivePassive\(soulPlayer\.ActiveSoul, "Forbidden Hex"\)\)\s*\{\s*Player\.GetArmorPenetration\(DamageClass\.Magic\) \+= 4;'; Src = $stats },
+    @{ Node = "Soul Rot";          Card = "a point of max life per 8, not per 5";              Code = 'HasCurse\("Soul Rot"\) \? c / 8 : c / CursedCorruption\.PointsPerLife'; Src = $player },
+    @{ Node = "Blight";            Card = "the Cursed Burst hits 50% harder";                  Code = 'HasCurse\("Blight"\)\)\s*\{\s*burstMult \*= 1\.5f;'; Src = $player },
+    @{ Node = "Malediction";       Card = "hands back 70 Energy (not 40), and the Collapse starts at 190"; Code = 'MaledictionRefund = 70;[\s\S]*MaledictionCollapseAt = 190;|MaledictionCollapseAt = 190;[\s\S]*MaledictionRefund = 70;'; Src = $numbers },
+    @{ Node = "Hex Weaver";        Card = "every cast builds 15% more Corruption";             Code = 'HasCurse\("Hex Weaver"\) \? 0\.15f : 0f'; Src = $player },
+    @{ Node = "Lingering Hex";     Card = "cast Corruption bleeds off half as fast";           Code = 'HasCurse\("Lingering Hex"\) \? CursedCorruption\.DecayTicks \* 2'; Src = $player },
+    @{ Node = "Unholy Vigor";      Card = "+2 Cursed Energy a second";                         Code = 'HasCurse\("Unholy Vigor"\)\)\s*\{\s*regen \+= 2;'; Src = $player },
+    @{ Node = "Black Sacrament";   Card = "from 100 Corruption, +10% magic damage";            Code = 'c >= CursedCorruption\.GearCap && HasCurse\("Black Sacrament"\)\)\s*\{\s*bonus \+= 0\.10f;'; Src = $player },
+    @{ Node = "Grave Tithe";       Card = "a magic kill hands back 6 Cursed Energy";           Code = 'HasCurse\("Grave Tithe"\)\)\s*\{\s*GainEnergy\(CursedCorruption\.TitheEnergy\);'; Src = $player },
+    @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst hits 20% harder";                  Code = 'HasCurse\("Cataclysmic Pact"\) \? 0\.20f : 0f'; Src = $player },
+    @{ Node = "Widening Doom";     Card = "the Cursed Burst reaches 20% further";              Code = 'HasCurse\("Widening Doom"\) \? 0\.20f : 0f'; Src = $player },
+    @{ Node = "Profane Ward";      Card = "Corruption's extra damage taken is halved";         Code = 'HasCurse\("Profane Ward"\) \? 0\.5f : 1f'; Src = $player },
+    @{ Node = "Dark Reprieve";     Card = "the Cursed Burst rests 2 s less";                   Code = 'HasCurse\("Dark Reprieve"\) \? CursedCorruption\.ReprieveTicks : 0'; Src = $player },
+    @{ Node = "Residual Malice";   Card = "a quarter of the cast Corruption survives the Burst"; Code = 'HasCurse\("Residual Malice"\) \? TemporaryCorruption / 4 : 0'; Src = $player },
+    @{ Node = "Sovereign of Ruin"; Card = "the Burst also sets Cursed Inferno and hands back 20 more Energy"; Code = 'if \(sovereign\)\s*\{\s*npc\.AddBuff\(BuffID\.CursedInferno'; Src = $player })
+foreach ($pair in $cards) {
+    if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
+    if ($pair.Src -notmatch $pair.Code) { throw "'$($pair.Node)' promises '$($pair.Card)' but the code does not do it." }
+}
+foreach ($pair in @(@{ K = "TitheEnergy"; V = "6" }, @{ K = "ReprieveTicks"; V = "120" }, @{ K = "SovereignRefund"; V = "20" }, @{ K = "BurstRefund"; V = "40" }, @{ K = "PointsPerLife"; V = "5" })) {
+    if ($numbers -notmatch "public const int $($pair.K) = $($pair.V);") { throw "CursedCorruption.$($pair.K) must stay $($pair.V): a card promises it." }
+}
+
+# PACT OF RUIN: held by the mechanic, over the Collapse line; never the old flat trade again.
+if ($registry -notmatch '"Curse" => "Pact of Ruin",') { throw "The Curse keystone keeps its name, Pact of Ruin." }
+if ($registry -notmatch '"Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst detonated from over it hits twice as hard\."') { throw "The keystone's card must describe PACT OF RUIN as the mechanic does it." }
+if ($keystone -match 'case "Curse":\s*Player\.') { throw "PACT OF RUIN is held by CursedMagePlayer, not a flat always-on stat in KeystonePlayer." }
+$bonus = Get-Block $player "public float CorruptionDamageBonus()"
+if ($bonus -notmatch "if \(Collapsing && HasPact\(\)\)\s*\{\s*bonus \+= CursedCorruption\.PactDamage;" -or
+    $burst -notmatch "if \(fromOverTheLine && HasPact\(\)\)\s*\{\s*burstMult \*= CursedCorruption\.PactBurstMult;" -or
+    $numbers -notmatch "public const float PactDamage = 0\.30f;" -or $numbers -notmatch "public const float PactBurstMult = 2f;") {
+    throw "PACT OF RUIN: +30% magic damage over the Collapse line, and a Burst from over it hits twice as hard."
+}
+
+# The Pact kept its name and climbed from 5 to 8: a save that bought it in the old tree (behind
+# generated path nodes, now refunded) holds it without Sovereign of Ruin, and a respec would hand
+# back 8 for 5. It drops, and its 5 come back.
+if ($registry -notmatch '\["Pact of Ruin"\] = \("Sovereign of Ruin", 5\),' -or
+    $registry -notmatch 'RewrittenKeystones\.TryGetValue\(unlocked\[i\], out var rewritten\) &&\s*!unlocked\.Contains\(rewritten\.Predecessor\)\)\s*\{\s*refund \+= rewritten\.OldCost;') {
+    throw "A save holding the old Pact of Ruin (5 points, without Sovereign of Ruin) must drop it and get its 5 points back."
 }
 
 Write-Host "Cursed Corruption source smoke test passed."

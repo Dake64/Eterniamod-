@@ -82,7 +82,8 @@ if ($burst -notmatch "CursedCorruption\.BurstDamage\(corruption," -or $corruptio
 if ($burst -notmatch "SimpleStrikeNPC") {
     throw "The Cursed Burst should deal AoE damage."
 }
-if ($burst -notmatch "TemporaryCorruption = 0" -or $burst -notmatch "GainEnergy\(") {
+# (Residual Malice, a deep Curse node, keeps a quarter of it.)
+if ($burst -notmatch 'TemporaryCorruption = (HasCurse\("Residual Malice"\) \? TemporaryCorruption / 4 : )?0;' -or $burst -notmatch "GainEnergy\(") {
     throw "The Cursed Burst should reset corruption and refund energy."
 }
 

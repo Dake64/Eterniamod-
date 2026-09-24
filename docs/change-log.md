@@ -17,6 +17,43 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Mago Maldito (2/6): la rama de Maldicion hasta su keystone, PACT OF RUIN
+
+- La rama tenia 8 nodos escritos y 11 nodos de relleno generados ("Curse Adept"...), y un keystone
+  que era un canje plano (+30 % de dano magico, -40 de vida maxima) que cualquier Mago podia comprar:
+  nada despues de Malediction tocaba la Corrupcion. Ahora son 19 nodos escritos + el keystone, como
+  Bleed, Combo, Defense e Infinity. Cada nodo nuevo da su parte al Mago normal
+  (`EterniaStatsPlayer`) Y una vuelta del ciclo al Mago Maldito (`CursedMagePlayer` los lee por
+  nombre); la escalera de costos solo sube (4,4,5,5,5,6,6,6,7,7,7) y el keystone cuesta 8:
+  - Hex Weaver (+3 % magia | cada lanzamiento da 15 % mas de Corrupcion), Lingering Hex (+4 pen. |
+    la Corrupcion lanzada se va la mitad de rapido), Unholy Vigor (+20 vida | +2 de Energia por
+    segundo), Black Sacrament (+8 % magia | desde 100 de Corrupcion, +10 % magia), Grave Tithe (+4 %
+    crit | una muerte magica devuelve 6 de Energia), Cataclysmic Pact (+5 pen. | el Burst pega 20 %
+    mas), Widening Doom (+5 % magia | el Burst llega 20 % mas lejos), Profane Ward (+4 defensa | el
+    dano extra que recibes por la Corrupcion se reduce a la mitad), Dark Reprieve (+20 vida | el
+    Burst descansa 2 s menos), Residual Malice (+5 % magia | un cuarto de lo lanzado sobrevive al
+    Burst), Sovereign of Ruin (+4 % crit | el Burst tambien pone Cursed Inferno y devuelve 20 de
+    Energia mas).
+  - **PACT OF RUIN** (el keystone conserva su nombre): encima de la linea del Collapse tus hechizos
+    pegan 30 % mas, y un Burst detonado desde ahi pega el doble. El precio es el propio drenaje del
+    Collapse -- "tu poder y tu veneno son lo mismo". Lo sostiene `CursedMagePlayer`;
+    `KeystonePlayer` ya no da nada plano. La leccion de Immovable Object, FRENZY y PERPETUUM: un
+    keystone que no toca la mecanica sobre la que esta no es un keystone de esa subclase.
+- Las cartas viejas decian otra cosa que el codigo: Forbidden Hex prometia "+10 % debuff duration"
+  y daba +4 de penetracion (ahora la carta dice eso); "curse power" y "cursed damage" eran dano
+  magico; las de Cursed Blood, Doom Bringer, Soul Rot, Blight y Malediction dicen ahora sus numeros
+  exactos.
+- Partidas guardadas: los 11 nodos de relleno que ya no existen se devuelven solos (a 1 punto, el
+  mecanismo de la rama Infinity). El Pact subio de 5 a 8 con el mismo nombre: una partida que lo
+  compro en el arbol viejo lo tiene sin Sovereign of Ruin, y un respec le daria 8 por 5.
+  `PassiveRegistry.RewrittenKeystones` lo quita al cargar y devuelve sus 5 (se compra de nuevo en
+  la cima).
+- Tests: `CursedCorruptionSourceSmokeTest` seccion 7 (la forma y el orden de la rama, la escalera,
+  cada nodo con su parte normal y su vuelta del ciclo, 16 pares carta = codigo, las constantes que
+  una carta promete, PACT OF RUIN y la migracion; 14 pines nuevos, cada uno verificado
+  rompiendolo); `PassiveTreeDepth`: el Mago pasa de 61 a 72 nodos; `CursedMageMechanic` acepta el
+  cuarto que deja Residual Malice.
+
 ## 2026-09-24 - Mago Maldito (1/6): la Corrupcion, el Burst en la tecla de habilidad, el Collapse que si mata
 
 - El dueño: "sigamos con la siguiente subclase de mago" -> eligio el Mago Maldito. Primer paso del

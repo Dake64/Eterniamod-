@@ -112,8 +112,10 @@ namespace Eternia.Content.Players
                     Player.manaCost += 0.25f;
                     break;
                 case "Curse":
-                    Player.GetDamage(DamageClass.Magic) += 0.30f;
-                    Player.statLifeMax2 -= 40;
+                    // PACT OF RUIN: handled by CursedMagePlayer (over the Collapse line, +30% magic
+                    // damage, and a Burst detonated from over it hits twice as hard), not a flat
+                    // always-on keystone. It used to be +30% magic damage for -40 max life, bought
+                    // by any Mage: nothing in it touched the Corruption it capped.
                     break;
                 case "Infinity":
                     // PERPETUUM: handled by InfinityMagePlayer (every spell cast during the

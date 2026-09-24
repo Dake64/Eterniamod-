@@ -1627,7 +1627,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Dark Ritual",
-        "+3% curse power - Cursed Mage: +1 Cursed Energy regen",
+        "+3% magic damage - Cursed Mage: +1 Cursed Energy a second",
         1,
         "Curse",
         3,
@@ -1638,7 +1638,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Forbidden Hex",
-        "+10% debuff duration",
+        "+4 magic armor penetration",
         1,
         "Curse",
         4,
@@ -1649,7 +1649,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Cursed Blood",
-        "+15% cursed damage - Cursed Mage: Corruption gives more magic damage",
+        "+15% magic damage - Cursed Mage: each point of Corruption gives half again the magic damage",
         2,
         "Curse",
         5,
@@ -1671,7 +1671,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Doom Bringer",
-        "+12% magic damage - Cursed Mage: Corruption gives more cast speed",
+        "+12% magic damage - Cursed Mage: each point of Corruption gives half again the cast speed",
         3,
         "Curse",
         7,
@@ -1682,7 +1682,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Soul Rot",
-        "+5 magic armor penetration - Cursed Mage: less max-life loss from Corruption",
+        "+5 magic armor penetration - Cursed Mage: Corruption takes a point of max life per 8, not per 5",
         3,
         "Curse",
         8,
@@ -1693,7 +1693,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Blight",
-        "+8% magic damage - Cursed Mage: +50% Cursed Burst explosion",
+        "+8% magic damage - Cursed Mage: the Cursed Burst hits 50% harder",
         3,
         "Curse",
         9,
@@ -1704,13 +1704,140 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Malediction",
-        "+8% magic crit - Cursed Mage: Burst refunds more Energy, Collapse starts later",
+        "+8% magic crit - Cursed Mage: the Burst hands back 70 Energy (not 40), and the Collapse starts at 190",
         4,
         "Curse",
         10,
         "Blight",
         600,
         910
+    ),
+
+    // The back half of the branch is the CORRUPTION ITSELF (2026-09-24, the Cursed Mage pass). It
+    // used to be eleven generated path nodes and a keystone that was a flat trade (+30% magic
+    // damage, -40 max life): nothing past Malediction touched the loop the subclass is built on.
+    // Each node below gives a plain Mage bonus (EterniaStatsPlayer) AND, for the promoted Cursed
+    // Mage, one turn of the loop (CursedMagePlayer reads them by name) -- the Infinity branch's
+    // shape: the climb, the edge, the Burst, the recovery.
+    new PassiveNode(
+        "Hex Weaver",
+        "+3% magic damage - Cursed Mage: every cast builds 15% more Corruption",
+        4,
+        "Curse",
+        10,
+        "Malediction",
+        600,
+        1020
+    ),
+
+    new PassiveNode(
+        "Lingering Hex",
+        "+4 magic armor penetration - Cursed Mage: cast Corruption bleeds off half as fast",
+        4,
+        "Curse",
+        11,
+        "Hex Weaver",
+        600,
+        1130
+    ),
+
+    new PassiveNode(
+        "Unholy Vigor",
+        "+20 max life - Cursed Mage: +2 Cursed Energy a second",
+        5,
+        "Curse",
+        11,
+        "Lingering Hex",
+        600,
+        1240
+    ),
+
+    new PassiveNode(
+        "Black Sacrament",
+        "+8% magic damage - Cursed Mage: from 100 Corruption, +10% magic damage",
+        5,
+        "Curse",
+        12,
+        "Unholy Vigor",
+        600,
+        1350
+    ),
+
+    new PassiveNode(
+        "Grave Tithe",
+        "+4% magic crit - Cursed Mage: a magic kill hands back 6 Cursed Energy",
+        5,
+        "Curse",
+        12,
+        "Black Sacrament",
+        600,
+        1460
+    ),
+
+    new PassiveNode(
+        "Cataclysmic Pact",
+        "+5 magic armor penetration - Cursed Mage: the Cursed Burst hits 20% harder",
+        6,
+        "Curse",
+        13,
+        "Grave Tithe",
+        600,
+        1570
+    ),
+
+    new PassiveNode(
+        "Widening Doom",
+        "+5% magic damage - Cursed Mage: the Cursed Burst reaches 20% further",
+        6,
+        "Curse",
+        13,
+        "Cataclysmic Pact",
+        600,
+        1680
+    ),
+
+    new PassiveNode(
+        "Profane Ward",
+        "+4 defense - Cursed Mage: Corruption's extra damage taken is halved",
+        6,
+        "Curse",
+        14,
+        "Widening Doom",
+        600,
+        1790
+    ),
+
+    new PassiveNode(
+        "Dark Reprieve",
+        "+20 max life - Cursed Mage: the Cursed Burst rests 2 s less",
+        7,
+        "Curse",
+        14,
+        "Profane Ward",
+        600,
+        1900
+    ),
+
+    new PassiveNode(
+        "Residual Malice",
+        "+5% magic damage - Cursed Mage: a quarter of the cast Corruption survives the Burst",
+        7,
+        "Curse",
+        15,
+        "Dark Reprieve",
+        600,
+        2010
+    ),
+
+    new PassiveNode(
+        "Sovereign of Ruin",
+        "+4% magic crit - Cursed Mage: the Burst also sets Cursed Inferno and hands back 20 more Energy",
+        7,
+        "Curse",
+        15,
+        "Residual Malice",
+        600,
+        2120
     ),
 
     // INFINITY
@@ -2413,6 +2540,18 @@ new List<PassiveNode>()
                 ["Endless Well"] = 5,
             };
 
+        // A keystone that KEPT its name while its branch was written to the end in front of it: a
+        // save that bought it in the old tree holds it without the node that now leads to it, at
+        // the old price -- and a respec would hand back the new one. It leaves the list and its
+        // old cost comes back: the summit is bought again, at the summit's price.
+        //   Pact of Ruin (2026-09-24): bought at 5 behind generated path nodes; the Curse branch
+        //     ends in Sovereign of Ruin now, and the Pact costs 8.
+        public static readonly Dictionary<string, (string Predecessor, int OldCost)> RewrittenKeystones =
+            new Dictionary<string, (string Predecessor, int OldCost)>
+            {
+                ["Pact of Ruin"] = ("Sovereign of Ruin", 5),
+            };
+
         // Removes every retired name from `unlocked` and returns the points owed back for them.
         //
         // A GENERATED PATH NODE that no longer exists counts as retired too, at its cost of 1.
@@ -2431,6 +2570,15 @@ new List<PassiveNode>()
                 if (RetiredPassives.TryGetValue(unlocked[i], out int cost))
                 {
                     refund += cost;
+                    dropped?.Add(unlocked[i]);
+                    unlocked.RemoveAt(i);
+                    continue;
+                }
+
+                if (RewrittenKeystones.TryGetValue(unlocked[i], out var rewritten) &&
+                    !unlocked.Contains(rewritten.Predecessor))
+                {
+                    refund += rewritten.OldCost;
                     dropped?.Add(unlocked[i]);
                     unlocked.RemoveAt(i);
                     continue;
@@ -2643,7 +2791,10 @@ new List<PassiveNode>()
                 "Gun" => "KEYSTONE: +28% fire rate, but -14% ranged damage.",
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 "Elemental" => "KEYSTONE: +25% magic damage, but +25% mana cost.",
-                "Curse" => "KEYSTONE: +30% magic damage, but -40 max life.",
+                // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
+                // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
+                // is the Collapse's own drain: "your power and your poison are the same thing".
+                "Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst detonated from over it hits twice as hard.",
                 // It used to be -30% mana cost for -14% magic damage: a keystone that took
                 // damage away from a subclass whose whole loop is "spend the well and hit
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.

@@ -67,6 +67,17 @@ namespace Eternia.Content.Progression
         public const int BurstShadowflameTicks = 240;
         public const int Cooldown = 600;
 
+        // --- The Curse branch's numbers the Burst reads -----------------------------------
+        public const int ReprieveTicks = 120;     // Dark Reprieve: the key rests two seconds less
+        public const int SovereignRefund = 20;    // Sovereign of Ruin: energy on top of the refund
+        public const int TitheEnergy = 6;         // Grave Tithe: a magic kill's energy
+
+        // PACT OF RUIN (the Curse keystone): over the Collapse line the drain feeds your spells --
+        // +30% magic damage while you stand over it, and a Burst detonated from over it hits
+        // twice as hard. The price is the Collapse's own drain.
+        public const float PactDamage = 0.30f;
+        public const float PactBurstMult = 2f;
+
         public static readonly Color CorruptionColor = new Color(170, 90, 210);
         public static readonly Color BaseColor = new Color(96, 52, 128);
         public static readonly Color CollapseColor = new Color(230, 50, 80);

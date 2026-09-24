@@ -681,6 +681,65 @@ namespace Eternia.Content.Players
                 Player.GetCritChance(DamageClass.Magic) += 8f;
             }
 
+            // The Curse branch's back half (2026-09-24): the plain Mage share of each node. Their
+            // other half -- the turn of the loop each one gives the promoted Cursed Mage -- is
+            // read by name in CursedMagePlayer, the way the Infinity branch's is read by
+            // InfinityMagePlayer.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Hex Weaver"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.03f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Lingering Hex"))
+            {
+                Player.GetArmorPenetration(DamageClass.Magic) += 4;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Unholy Vigor"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Black Sacrament"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.08f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Grave Tithe"))
+            {
+                Player.GetCritChance(DamageClass.Magic) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Cataclysmic Pact"))
+            {
+                Player.GetArmorPenetration(DamageClass.Magic) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Widening Doom"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Profane Ward"))
+            {
+                Player.statDefense += 4;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Dark Reprieve"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Residual Malice"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Sovereign of Ruin"))
+            {
+                Player.GetCritChance(DamageClass.Magic) += 4f;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Mana Font"))
             {
                 Player.statManaMax2 += 30;

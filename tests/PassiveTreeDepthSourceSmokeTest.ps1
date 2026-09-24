@@ -84,10 +84,11 @@ $expectedCounts = @{
     "List<PassiveNode> WarriorPassives"  = 81
     "List<PassiveNode> RangerPassives"   = 32
     # Mage = Elemental(18: Flux/Momentum Shift/Grand Attunement + the five elements' three
-    #        nodes each, one branch since 2026-09-19) + Curse(8) + Infinity(19, written to
-    #        the keystone in the Infinity Mage pass on 2026-09-23) + Arcane(8)
-    #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 61.
-    "List<PassiveNode> MagePassives"     = 61
+    #        nodes each, one branch since 2026-09-19) + Curse(19, written to the keystone in
+    #        the Cursed Mage pass on 2026-09-24) + Infinity(19, written to the keystone in the
+    #        Infinity Mage pass on 2026-09-23) + Arcane(8)
+    #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 72.
+    "List<PassiveNode> MagePassives"     = 72
     # Summoner = Beast(8) + Fusion(8) + Tech(8) = 24 (Shadow left with the Necromancer).
     "List<PassiveNode> SummonerPassives" = 24
 }
