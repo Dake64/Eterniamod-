@@ -21,6 +21,8 @@
 - Damage numbers and each weapon's damage line wear their class's colour: Warrior red-orange,
   Ranger green, Mage blue, Summoner purple, shields gold, a crit in the deeper shade. Built in;
   if you run Colored Damage Types, its colours win.
+- Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
+  ring of pixel light, a flash and sparks, drawn by Eternia's own particle system.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

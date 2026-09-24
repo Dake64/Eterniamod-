@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-24 - Libreria de particulas propia y Census: el Eternal en la lista de NPC
+
+- El dueño: "si el census y alguna forma de generar nuestra libreria de particulas?".
+- **Census** (Town NPC Checklist, 2,6 millones de jugadores): lee `<NPC>.Census.SpawnCondition`.
+  El Eternal lleva la suya en `en-US.hjson` ("Always -- and arrives beside anyone who has no Soul
+  yet": `CanTownNPCSpawn` siempre, y `EternalNPCSystem` lo trae junto a quien no tiene Alma). Solo
+  esa linea entro al commit; las que tModLoader anadio solo a la copia de trabajo se quedan fuera.
+  Sin dependencia. Test `CensusSupportSourceSmokeTest` (acepta la forma en bloque y la plana).
+- **Libreria de particulas** (`Content/Particles/`, ver `docs/particles.md`): `Particle` (base;
+  `Snap` a la rejilla de 2x2), `ParticleSystem` (tope de 2 500; nada en servidor dedicado ni
+  paquetes; se mueven en `PostUpdateDusts` y se dibujan tras `Main.DrawDust` -- que cierra su
+  propio lote, comprobado leyendo el IL de tModLoader con un programa .NET -- con el zoom del
+  juego, primero la pintura y luego la luz aditiva, muestreo `PointClamp`; se limpian al cerrar el
+  mundo), `CoreParticles` (pixel, chispa, brillo, anillo, humo; sprites escalados solo por pasos
+  enteros), `ParticleBursts` (Flash, Ring, Sparks, Motes, Puff). Sprites `Glow` y `Smoke` generados
+  por `tools/gen_particles.ps1` a 2x2 (el test de escala de pixel los cuenta: 648 PNG).
+- Primer uso: la apertura de la Sobrecarga Arcana. El anillo de 36 dust paso a un anillo de pixeles
+  de luz (12 a 190 px en 28 ticks, dos filas), con un destello y 30 chispas; al cerrarse, motas que
+  suben. Una simulacion cuadro a cuadro (misma logica, en la carpeta temporal) mostro chispas cortas:
+  arrastre 0,9 -> 0,92 y velocidad 10 -> 13.
+- Compilado aqui con `dotnet build` (0 errores). Test `ParticleSystemSourceSmokeTest` (14 pines) y
+  el de Census (2), cada pin verificado rompiendolo. Una linea en la 0.5 de las dos descripciones y
+  de `changelog.txt`.
+
 ## 2026-09-24 - Colores de dano propios: cada clase con el color de su Alma, sin depender de otro mod
 
 - Tras buscar librerias del Workshop, el dueño: "mejor creamos un colored damage types nosotros para

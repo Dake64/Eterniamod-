@@ -22,6 +22,21 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-24 - Particulas propias en vez de ParticleLibrary o Luminance
+
+- Estado: Aceptada
+- Contexto: el mod hacia sus efectos con *dust* de vanilla (161 llamadas) y dibujos a mano. Las
+  librerias del Workshop (ParticleLibrary, Luminance) lo resolverian, pero como dependencia
+  obligatoria. El dueño: "alguna forma de generar nuestra libreria de particulas?".
+- Decision: un sistema propio en `Content/Particles/`: solo visual y local, con tope, dibujado tras
+  el dust con el zoom del juego y siempre en la rejilla de 2x2 del mod (muestreo nitido, sprites
+  generados desde `tools/`, escalas enteras). Los efectos nuevos lo usan; los *dust* existentes se
+  quedan donde funcionan y se migran solo cuando se retoca ese efecto.
+- Consecuencias: un hook de tModLoader (`On_Main.DrawDust`) a revisar cuando llegue 1.4.5. Guia de
+  uso en `docs/particles.md`.
+- Archivos relacionados: `Content/Particles/*`, `tools/gen_particles.ps1`,
+  `tests/ParticleSystemSourceSmokeTest.ps1`.
+
 ## 2026-09-24 - Colores de dano propios en vez de depender de Colored Damage Types
 
 - Estado: Aceptada

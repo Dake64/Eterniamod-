@@ -8,6 +8,7 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
@@ -404,20 +405,11 @@ namespace Eternia.Content.Players
 
             Color color = InfinityOverflow.OverloadColor;
 
-            for (int i = 0; i < 36; i++)
-            {
-                Vector2 direction = (MathHelper.TwoPi * i / 36f).ToRotationVector2();
-
-                Dust d = Dust.NewDustPerfect(
-                    Player.Center + direction * 12f,
-                    DustID.BlueTorch,
-                    direction * 6f,
-                    0,
-                    color,
-                    1.6f);
-
-                d.noGravity = true;
-            }
+            // The ring of blue fire thrown outward, a flash at its heart and sparks flying off:
+            // Eternia's own particles (Content/Particles), on the art-pixel grid like the sprites.
+            ParticleBursts.Flash(Player.Center, color, 1, 4, 16);
+            ParticleBursts.Ring(Player.Center, color, 12f, 190f, 28, 2);
+            ParticleBursts.Sparks(Player.Center, color, 30, 13f, 30);
 
             for (int i = 0; i < 20; i++)
             {
@@ -460,6 +452,9 @@ namespace Eternia.Content.Players
                 d.noGravity = true;
                 d.velocity = new Vector2(Main.rand.NextFloat(-1f, 1f), Main.rand.NextFloat(-3f, -1f));
             }
+
+            // What is left of the loop drifts up as motes of light.
+            ParticleBursts.Motes(Player.Center, InfinityOverflow.OverloadColor, 14, 14f, 36);
 
             Announce("OVERLOAD ENDS", EterniaUI.MutedText);
         }

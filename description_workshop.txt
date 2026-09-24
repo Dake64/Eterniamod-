@@ -90,6 +90,8 @@ CHANGELOG
 - Damage numbers and each weapon's damage line wear their class's colour (Warrior red-orange,
   Ranger green, Mage blue, Summoner purple, shields gold; crits deeper) -- built in; with
   Colored Damage Types loaded, its colours win.
+- Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
+  ring of pixel light, a flash and sparks -- Eternia's own particle system.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,

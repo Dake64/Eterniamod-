@@ -2475,6 +2475,7 @@ Mods: {
 
 			EternalNPC: {
 				DisplayName: Eternal
+				Census.SpawnCondition: Always -- and arrives beside anyone who has no Soul yet
 
 				TownNPCMood: {
 					Content: I am at peace among the awakened souls.
