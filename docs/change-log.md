@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-25 - Los textos del mod volvieron: el bloque es Mods.ETERNIA
+
+- El dueno: "el starwell charm no te dice que hace" (captura: solo "Equipable / Material").
+- Causa: tModLoader nombra el mod por su CARPETA, escrita exacta. Hasta la 0.4 la carpeta era
+  "Eternia" (log del 09-17: "Construyendo: Eternia"); desde la 0.5 (09-23) es "ETERNIA"
+  ("Construyendo: ETERNIA", "Cargando mod: ETERNIA (Eternia)"), y el mod se llama ETERNIA. Los
+  textos se buscan por su clave EXACTA (el diccionario de `LanguageManager` distingue mayusculas;
+  el de los mods, `ModLoader`, no), asi que `en-US.hjson`, con todo bajo `Mods: { Eternia:`, dejo
+  de leerse: la 0.5 publicada salio sin tooltips, con los objetos nombrados por su clase y los
+  buffs en blanco. tML escribia las claves "que faltaban" (todas) en
+  `Localization/en-US_Mods.ETERNIA.hjson`, en blanco.
+- Arreglo: el bloque es `ETERNIA:`. Los tags `[i:Eternia/...]` del Boss Checklist (en el hjson y
+  en el texto de respaldo de `BossChecklistSupport.cs`) son `[i:ETERNIA/...]`: el tag busca el
+  objeto por su nombre completo exacto (`ItemID.Search`). Los tres buffs del hielo del
+  Elementalista (Elemental Chill, Deep Chill, Frozen Solid) tienen nombre y descripcion: eran las
+  unicas claves que le faltaban al archivo. `Localization/en-US_Mods.ETERNIA.hjson` vuelve a estar
+  vacio (lo que tML escribio eran solo valores por defecto).
+- El mod NO se renombra: la 0.5 publicada ya es ETERNIA, y buscar un MOD por nombre ignora
+  mayusculas (las partidas de la 0.4 cargan igual, y las rutas "ETERNIA/..." tambien).
+- Tests: `LocalizationIntegrity` -- el archivo abre con `Mods: { ETERNIA: {` y no hay otro bloque;
+  la carpeta, si se llama "eternia" en cualquier forma, se escribe ETERNIA; ningun tag
+  `[i:Eternia/` ni clave `"Mods.Eternia.` en el hjson o el codigo; el archivo de tML queda vacio
+  (si tML escribe ahi, al root le falta ese texto). Seis roturas, todas muerden.
+- Pendiente: la 0.5 publicada sigue sin textos hasta que se suba la 0.6.
+
 ## 2026-09-25 - El arsenal del Infinito: cada arma con su propio proyectil
 
 - El dueno: "trataste de hacer que cada arma sea unica y especial en cuestion de proyectil?" -> "si

@@ -71,6 +71,8 @@ STATE OF THE MOD (0.6) -- what works, honestly
 
 CHANGELOG
 0.6 (2026-09-25)
+- FIXED: the mod's texts never loaded in 0.5 (no item told you what it does): every tooltip,
+  name and description is back.
 - The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
   key (from 25 Corruption, with a rest), a Collapse that drains life through any defense, a flask
   over you that shows it all; its branch to PACT OF RUIN, three armour sets, a family that fuses,

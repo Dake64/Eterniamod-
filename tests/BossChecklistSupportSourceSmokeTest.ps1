@@ -51,7 +51,7 @@ if ($boss -notmatch 'public override void OnKill\(\) => Systems\.EterniaDownedBo
 foreach ($name in @('Prototype01', 'Prototype02')) {
     $inBlock = $hjson -match "(?ms)BossChecklist:\s*\{[^}]*$name\.SpawnInfo:\s*Use a"
     $flat = $hjson -match "BossChecklist\.$name\.SpawnInfo:\s*Use a"
-    if (-not ($inBlock -or $flat)) { throw "en-US.hjson is missing Mods.Eternia.BossChecklist.$name.SpawnInfo." }
+    if (-not ($inBlock -or $flat)) { throw "en-US.hjson is missing Mods.ETERNIA.BossChecklist.$name.SpawnInfo." }
 }
 
 Write-Host "Boss Checklist support source smoke test passed."

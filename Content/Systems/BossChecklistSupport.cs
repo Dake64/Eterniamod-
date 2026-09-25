@@ -41,7 +41,7 @@ namespace Eternia.Content.Systems
                     ModContent.ItemType<CorruptedSoulCore>(),
                     SpawnInfo(
                         nameof(Prototype01),
-                        "Use a [i:Eternia/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh."));
+                        "Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh."));
 
                 Log(
                     bossChecklist,
@@ -52,7 +52,7 @@ namespace Eternia.Content.Systems
                     ModContent.ItemType<AwakenedSoulCore>(),
                     SpawnInfo(
                         nameof(Prototype02),
-                        "Use an [i:Eternia/AwakenedSoulCore] Awakened Soul Core in Hardmode (one at a time), crafted at a Mythril or Orichalcum Anvil from Prototype Cores and the mechanical Souls. The second, sturdier vessel."));
+                        "Use an [i:ETERNIA/AwakenedSoulCore] Awakened Soul Core in Hardmode (one at a time), crafted at a Mythril or Orichalcum Anvil from Prototype Cores and the mechanical Souls. The second, sturdier vessel."));
             }
             catch (Exception e)
             {
@@ -83,7 +83,7 @@ namespace Eternia.Content.Systems
                 });
         }
 
-        // The summon text lives in the localization file (Mods.Eternia.BossChecklist.*); the
+        // The summon text lives in the localization file (Mods.ETERNIA.BossChecklist.*); the
         // literal is the default should the key be missing.
         private LocalizedText SpawnInfo(string name, string fallback) =>
             Language.GetOrRegister($"Mods.{Mod.Name}.BossChecklist.{name}.SpawnInfo", () => fallback);

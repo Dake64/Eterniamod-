@@ -1,5 +1,7 @@
 0.6 -- the Cursed Mage and the Elementalist are here
 
+- FIXED: the mod's texts never loaded in 0.5 -- no item told you what it does, and names and buff
+  descriptions were blank or wrong. Every tooltip, name and description is back.
 - NEW: the CURSED MAGE's whole pass. You can play it now, but it is still being balanced --
   its numbers may change. The CURSED BURST is your Class Skill now (its own V key is gone): from
   25 Corruption it detonates what you cast around you, and it rests between uses (10 s, 7 after

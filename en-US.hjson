@@ -1,5 +1,5 @@
 Mods: {
-	Eternia: {
+	ETERNIA: {
 		Keybinds: {
 			"Open Eternia Menu.DisplayName": Open Eternia Menu
 			"Class Skill.DisplayName": Class Skill
@@ -105,6 +105,21 @@ Mods: {
 			OverdriveDraughtBuff: {
 				DisplayName: Overdrive Draught
 				Description: Tech Summoner: the Power Core charges faster, Overdrive lasts longer.
+			}
+
+			ElementalChill: {
+				DisplayName: Elemental Chill
+				Description: Slowed by the Elementalist's ice
+			}
+
+			ElementalDeepChill: {
+				DisplayName: Deep Chill
+				Description: Slowed hard by the Elementalist's ice
+			}
+
+			ElementalFrozen: {
+				DisplayName: Frozen Solid
+				Description: Frozen in place by the Elementalist's ice
 			}
 		}
 
@@ -2696,8 +2711,8 @@ Mods: {
 		}
 
 		BossChecklist: {
-			Prototype01.SpawnInfo: Use a [i:Eternia/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.
-			Prototype02.SpawnInfo: Use an [i:Eternia/AwakenedSoulCore] Awakened Soul Core in Hardmode (one at a time), crafted at a Mythril or Orichalcum Anvil from Prototype Cores and the mechanical Souls. The second, sturdier vessel.
+			Prototype01.SpawnInfo: Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.
+			Prototype02.SpawnInfo: Use an [i:ETERNIA/AwakenedSoulCore] Awakened Soul Core in Hardmode (one at a time), crafted at a Mythril or Orichalcum Anvil from Prototype Cores and the mechanical Souls. The second, sturdier vessel.
 		}
 	}
 }
