@@ -61,8 +61,9 @@ Formato sugerido por entrada:
   (una firma) o se borra.
 - Verificacion: build OK; suite 174/174; pines nuevos verificados rompiendolos (la paridad de la
   guia, el enlace del README, la receta carmesi, la entrada de #guides).
-- Pendiente: publicar la guia en #guides (`guides`, primero en seco; `-Yes` solo con el si del
-  dueno). Y jugarlo: lo primero, cuanto pesa CATACLYSM.
+- Publicada en #guides el 25-09 con el si del dueno ("agrega la guia del nuevo mago al discord"):
+  un post nuevo de 22 mensajes; en los otros seis solo cambio la linea de la fecha (y en la del
+  Maldito, su estado: 0.5 -> 0.6). Falta jugarlo: lo primero, cuanto pesa CATACLYSM.
 
 ## 2026-09-24 - Elementalista (5/6): el arsenal -- lo que prometia cada baston, de verdad
 
