@@ -41,6 +41,15 @@ namespace Eternia.Content.Items.Accessories
                 .AddIngredient(ItemID.FallenStar, 10)
                 .AddTile(TileID.Anvils)
                 .Register();
+
+            // Crimson worlds have no Band of Starpower (a Shadow Orb's): the Panic Necklace, the
+            // Crimson Heart's, stands in -- until 2026-09-25 a Crimson world could not make the
+            // family's first piece at all.
+            CreateRecipe()
+                .AddIngredient(ItemID.PanicNecklace, 1)
+                .AddIngredient(ItemID.FallenStar, 10)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 }

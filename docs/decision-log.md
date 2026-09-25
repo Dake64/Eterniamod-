@@ -22,6 +22,33 @@ Formato sugerido:
 - Archivos relacionados:
 ```
 
+## 2026-09-25 - Un efecto sobre un NPC es un buff de NPC; lo que un arma promete, lo hace
+
+- Estado: Aceptada
+- Contexto: el pase del Elementalista encontro dos familias de fallo. (1) El hielo "ralentizaba" y
+  "congelaba" con `BuffID.Chilled` / `Frozen` y el rayo "electrificaba" con `BuffID.Electrified`:
+  son debuffs de JUGADOR, y en un NPC no hacen nada (verificado en tModLoader.dll: un NPC solo tiene
+  onFire / onFire2 / onFire3, onFrostBurn(2), poisoned, venom, shadowFlame, ichor, confused, daybreak
+  y oiled). (2) Quince bastones disparaban el mismo proyectil, y cinco tooltips prometian lo que ese
+  proyectil nunca hizo ("explosiones de fuego", "cristales que congelan", "rebotan entre enemigos",
+  "pilares de roca", "cambia todo su estilo de juego"); el Cetro del Sabio decia "recorre los cinco
+  elementos" y tiraba uno al azar.
+- Decision:
+  - Un efecto sobre un NPC se hace con lo que un NPC tiene (los flags de arriba) o con un ModBuff
+    propio que marca un GlobalNPC (`NPC.AddBuff` lo sincroniza); nunca con un debuff de jugador. Una
+    ralentizacion real quita parte del movimiento de cada tick DESPUES de la IA (la posicion), no la
+    velocidad, que la IA repone en el tick siguiente.
+  - La regla del 2026-07-09 (la descripcion de un nodo refleja su efecto real) vale para todo texto
+    que ve el jugador: lo que el tooltip de un arma promete lo hace el codigo -- una FIRMA, fijada
+    por un test -- o se borra. La mecanica la imprime el codigo (`ModifyTooltips`); el hjson guarda
+    el sabor y donde se consigue el arma.
+- Consecuencias: `ElementalStatusGlobalNPC` con `ElementalChill` / `ElementalDeepChill` /
+  `ElementalFrozen`; `ElementalSignature` y el `ai[1]` del proyectil; tests que fallan si vuelve un
+  `BuffID.(Electrified|Chilled|Frozen)` sobre un NPC o una promesa vieja al hjson.
+- Archivos relacionados: Content/Globals/ElementalStatusGlobalNPC.cs,
+  Content/Items/Weapons/Magic/ElementalSignature.cs, Content/Projectiles/ElementalArsenalBolt.cs,
+  tests/ElementalAttunementSourceSmokeTest.ps1, tests/ElementalArsenalSourceSmokeTest.ps1.
+
 ## 2026-09-24 - Un castigo periodico es un drenaje, no un golpe; toda habilidad va en la Class Skill
 
 - Estado: Aceptada

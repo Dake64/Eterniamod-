@@ -7,8 +7,9 @@ mecánica, su arsenal y su forma de ganar poder.
 
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
 [Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
-[Infinity Mage](docs/en/infinity-mage-guide.md) and [Cursed Mage](docs/en/cursed-mage-guide.md) (both
-in progress) — also posted in the Discord's #guides channel. The guides below are the Spanish originals.*
+[Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md) and
+[Elementalist](docs/en/elementalist-guide.md) (the three in progress) — also posted in the Discord's #guides channel.
+The guides below are the Spanish originals.*
 
 ## Estado (0.5)
 
@@ -17,9 +18,10 @@ in progress) — also posted in the Discord's #guides channel. The guides below 
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. Las más
-  avanzadas son el **Mago del Infinito** (el Mago de siempre, mejorado: el pozo, la Sobrecarga
-  Arcana y su eco) y el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse): el pase
-  completo de cada uno está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el
+  avanzadas son las tres del Mago: el **Mago del Infinito** (el Mago de siempre, mejorado: el pozo,
+  la Sobrecarga Arcana y su eco), el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse)
+  y el **Elementalista** (los cinco elementos, la carga y sus Ultimates): el pase completo de cada uno
+  está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el
   arsenal), falta jugarlos.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
@@ -35,8 +37,9 @@ in progress) — also posted in the Discord's #guides channel. The guides below 
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | En proceso (pase hecho, sin jugar): el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago Maldito](docs/cursed-mage-guide.md) | En proceso (pase hecho, sin jugar): la Corrupción, el Cursed Burst y el Collapse, la Energía, las 13 armas de maldición, armaduras, accesorios, árbol y jefe a jefe |
+| [Elementalista](docs/elementalist-guide.md) | En proceso (pase hecho, sin jugar): los cinco elementos, la carga y los Ultimates, CATACLYSM, los 15 bastones y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
-Las cinco de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo

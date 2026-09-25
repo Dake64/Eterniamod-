@@ -69,6 +69,9 @@ if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $g
 
 # --- Forged FROM their parts, at their tier ---------------------------------------------------------------
 if ($charm -notmatch 'ItemID\.BandofStarpower' -or $charm -notmatch 'TileID\.Anvils') { throw "The Attunement Charm is pre-hardmode (a Band of Starpower at an anvil)." }
+# Either evil makes it: the Band of Starpower is a Shadow Orb's, so a Crimson world takes the Panic
+# Necklace (the Crimson Heart's) -- a Crimson world could not make the family's first piece at all.
+if ($charm -notmatch 'ItemID\.PanicNecklace') { throw "A Crimson world has no Band of Starpower: the Attunement Charm needs a Panic Necklace recipe too." }
 if ($prism -notmatch 'AddIngredient<AttunementCharm>\(1\)' -or $prism -notmatch 'ItemID\.SorcererEmblem') { throw "The Elemental Prism is the Charm cut with a Sorcerer Emblem." }
 if ($conv -notmatch 'AddIngredient<AttunementCharm>\(1\)' -or $conv -notmatch 'ItemID\.ManaFlower') { throw "The Primal Convergence is the Charm bound to a Mana Flower." }
 if ($nexus -notmatch 'AddIngredient<ElementalPrism>\(1\)' -or $nexus -notmatch 'AddIngredient<PrimalConvergence>\(1\)' -or $nexus -notmatch 'ItemID\.Ectoplasm') { throw "The Elemental Nexus is forged from the Prism and the Convergence, after Plantera (Ectoplasm)." }

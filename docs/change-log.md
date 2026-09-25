@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-25 - Elementalista (6/6): la guia (espanol e ingles) y las descripciones
+
+- `docs/elementalist-guide.md` y su traduccion `docs/en/elementalist-guide.md`, con las catorce
+  secciones de las otras guias (que eres, como llegas, las dos teclas, los cinco elementos y el
+  cambio, la carga / la maestria / el Ultimate, los tres niveles, el arbol con sus 19 nodos y
+  CATACLYSM, stats, los 16 bastones con sus firmas, la escalera y la familia, el bucle, errores,
+  jefe a jefe). Mismas secciones y filas en los dos idiomas (14 y 90): `ModMetadata` las compara.
+- Revisando la guia contra el codigo salio un fallo de obtencion: el **Attunement Charm** se hacia
+  con una Band of Starpower, que solo sueltan los Orbes Sombrios -- un mundo carmesi no podia hacer
+  la primera pieza de la familia. Ahora tambien con un Panic Necklace (la del Corazon Carmesi); pin en
+  `ElementFamily`. La misma regla que las maldiciones del Mago Maldito: cualquier mundo la hace.
+- README (el enlace en ingles, el estado, la fila de la tabla), `tools/discord.ps1` (la entrada de
+  #guides: "Elementalist guide (in progress)", ASCII), las dos descripciones (el estado y la entrada
+  de la 0.5; las del Infinito y el Maldito, mas cortas para caber: el taller queda en 7677 de 7900) y
+  `changelog.txt` (la nota NEW del Elementalista).
+- decision-log: un efecto sobre un NPC es un buff de NPC, y lo que un arma promete lo hace el codigo
+  (una firma) o se borra.
+- Verificacion: build OK; suite 174/174; pines nuevos verificados rompiendolos (la paridad de la
+  guia, el enlace del README, la receta carmesi, la entrada de #guides).
+- Pendiente: publicar la guia en #guides (`guides`, primero en seco; `-Yes` solo con el si del
+  dueno). Y jugarlo: lo primero, cuanto pesa CATACLYSM.
+
 ## 2026-09-24 - Elementalista (5/6): el arsenal -- lo que prometia cada baston, de verdad
 
 - Lo que encontro la auditoria: los 15 bastones disparaban EL MISMO proyectil y solo cambiaban sus

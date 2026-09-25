@@ -41,7 +41,7 @@ There is no wiki yet. The guides are in English, one post each in the Discord's 
 and on GitHub, where the mod's in-game info page links ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
   (the subclass guides are docs/en/swordsman-guide.md, fighter-guide.md, guardian-guide.md,
-  infinity-mage-guide.md and cursed-mage-guide.md there).
+  infinity-mage-guide.md, cursed-mage-guide.md and elementalist-guide.md there).
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
@@ -58,7 +58,7 @@ STATE OF THE MOD (0.5) -- what works, honestly
   Cursed Mage, Infinity Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner,
   Virtuoso, Beast Tamer, Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The INFINITY MAGE and the CURSED MAGE are the furthest along: their whole passes are in (the
+  The INFINITY MAGE, the CURSED MAGE and the ELEMENTALIST are the furthest along: their whole passes are in (the
   mechanic, the tree, three armour sets, an accessory family, the arsenal) -- you can play them
   now, but their numbers are still being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
@@ -78,16 +78,18 @@ CHANGELOG
 - The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
   Infinity and Shadow. The INFINITY MAGE is a subclass of its own again and the Necromancer
   has a route of its own: eighteen subclasses.
-- The INFINITY MAGE, the plain Mage perfected -- playable now, still being balanced: spells fill
-  the WELL and the fuller it is the harder they hit; full, the skill key opens the ARCANE
-  OVERLOAD: five seconds of free casts, a quarter harder, every spell cast twice. Its branch to a
-  new keystone (PERPETUUM), three armour sets, an accessory family that fuses, eight weapons.
-- The CURSED MAGE's whole pass -- playable now, still being balanced: the CURSED BURST is the
-  skill key, from 25 Corruption, and rests between uses (it had no rest); the Collapse drains
-  life through any defense (it made you nearly untouchable); worn Corruption counts up to 100; a
-  flask over you shows it all; the Burst shows in multiplayer. Its branch to PACT OF RUIN, three
-  armour sets (Hexbinder, Blightweave, Ruinsworn), a family that fuses into the Covenant of Ruin,
-  and curse weapons that print their Energy cost.
+- The INFINITY MAGE, the plain Mage perfected -- playable, still being balanced: spells fill
+  the WELL, the fuller the harder they hit; full, the skill key opens the ARCANE OVERLOAD (five
+  seconds of free casts, a quarter harder, every spell cast twice). Its branch to PERPETUUM, three
+  armour sets, an accessory family that fuses, eight weapons.
+- The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
+  key (from 25 Corruption, with a rest), a Collapse that drains life through any defense, a flask
+  over you that shows it all; its branch to PACT OF RUIN, three armour sets, a family that fuses,
+  curse weapons that print their Energy cost.
+- The ELEMENTALIST's whole pass -- playable, still being balanced: the ULTIMATE on the skill key,
+  charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
+  nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with
+  signatures.
 - Saves give back the points spent on generated path nodes that a rewritten branch removed.
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).

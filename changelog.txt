@@ -1,4 +1,4 @@
-0.5 -- the Mage's tree is fixed, and the Infinity Mage and the Cursed Mage are here
+0.5 -- the Mage's tree is fixed, and the Infinity Mage, the Cursed Mage and the Elementalist are here
 
 - FIXED: the Mage's passive tree never drew for any Mage (two generated nodes shared a name;
   the panel died and took the mouse with it -- "the mouse disappears", a player's report). A
@@ -27,9 +27,21 @@
   armour sets (Hexbinder, Blightweave, Ruinsworn), a family that fuses (Cursed Talisman to the
   Covenant of Ruin), Weak and Blood Curses that work before the Wall in any world, and curse
   weapons that print their Energy cost. Its full guide is in the Discord.
+- NEW: the ELEMENTALIST's whole pass. You can play it now, but it is still being balanced -- its
+  numbers may change. The ULTIMATE is your Class Skill now (its own Z key is gone), and every spell
+  that costs mana charges it, from any magic weapon (it filled only from the mod's own staves).
+  Casting an element raises its mastery, and the five Ultimates deal real damage: INFERNO,
+  BLIZZARD, THUNDERSTORM (the boss one), CYCLONE and EARTHQUAKE. Ice's slow and freeze and
+  Lightning's electrify did nothing to an NPC: Ice slows and freezes for real now, Lightning arcs.
+  In multiplayer your key no longer fires the others' Ultimates (nor the Virtuoso's notes). Its
+  branch reaches the Ultimate, to a new keystone, CATACLYSM (all five elements at once; the old
+  keystone's points come back), three armour sets (Attuner, Prismatic, Quintessence), a family that
+  fuses (Attunement Charm to the Primordial Covenant; a Crimson world can make the Charm now), and
+  fifteen staves that print their element and their signature -- and do what they promised. Its
+  full guide is in the Discord.
 - Saves give back the points spent on passive nodes that a rewritten branch removed.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
-  Cursed Mage):
+  Cursed Mage, Elementalist):
   one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers and each weapon's damage line wear their class's colour: Warrior red-orange,
   Ranger green, Mage blue, Summoner purple, shields gold, a crit in the deeper shade. Built in;
