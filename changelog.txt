@@ -1,20 +1,5 @@
-0.5 -- the Mage's tree is fixed, and the Infinity Mage, the Cursed Mage and the Elementalist are here
+0.6 -- the Cursed Mage and the Elementalist are here
 
-- FIXED: the Mage's passive tree never drew for any Mage (two generated nodes shared a name;
-  the panel died and took the mouse with it -- "the mouse disappears", a player's report). A
-  page that fails to draw now says so in chat instead of hiding the cursor.
-- The GUARDIAN is finished: played and balanced live. Three subclasses are ready.
-- The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
-  Infinity and Shadow. The Infinity Mage is a subclass of its own again and the Necromancer has
-  its own route: eighteen subclasses.
-- NEW: the INFINITY MAGE, the plain Mage perfected. You can play it now, but it is still being
-  balanced -- its numbers may change. Every spell that costs mana fills the WELL, and the fuller
-  it is, the harder every spell hits; full, the skill key opens the ARCANE OVERLOAD: five
-  seconds of free casts, a quarter harder, every spell cast twice (the echo). Plantera leaves
-  half the well after it, the Moon Lord all of it. Its passive branch is written to a new
-  keystone (Perpetuum; Endless Well's points come back), three armour sets (Manaweave,
-  Everflow, Boundless), an accessory family that fuses (Starwell Charm to Boundless Covenant)
-  and eight weapons of pure mana, each with a signature. Its full guide is in the Discord.
 - NEW: the CURSED MAGE's whole pass. You can play it now, but it is still being balanced --
   its numbers may change. The CURSED BURST is your Class Skill now (its own V key is gone): from
   25 Corruption it detonates what you cast around you, and it rests between uses (10 s, 7 after
@@ -39,7 +24,6 @@
   fuses (Attunement Charm to the Primordial Covenant; a Crimson world can make the Charm now), and
   fifteen staves that print their element and their signature -- and do what they promised. Its
   full guide is in the Discord.
-- Saves give back the points spent on passive nodes that a rewritten branch removed.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
   Cursed Mage, Elementalist):
   one post each in the Discord's #guides channel, and on GitHub.

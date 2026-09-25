@@ -6,7 +6,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > Estado al 24-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** La Corrupción
 > con su Burst en la tecla de habilidad y el Collapse que drena, la rama Curse escrita hasta su
 > keystone (PACT OF RUIN), la escalera de tres sets, la familia de accesorios que se funde y el
-> arsenal que imprime su precio están en la 0.5. Los números son la primera propuesta: nadie los
+> arsenal que imprime su precio están en la 0.6. Los números son la primera propuesta: nadie los
 > ha jugado todavía. **Lo primero a mirar:** la economía de Energía de las armas grandes.
 
 ---

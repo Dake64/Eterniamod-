@@ -7,7 +7,7 @@ check them again.
 > Status as of 2026-09-24: **the whole pass is in, IN PROGRESS until it's played.** Corruption with
 > its Burst on the skill key and the Collapse that drains, the Curse branch written to its keystone
 > (PACT OF RUIN), the three-set armour ladder, the accessory family that fuses and the arsenal that
-> prints its price are all in 0.5. The numbers are a first proposal: nobody has played them yet.
+> prints its price are all in 0.6. The numbers are a first proposal: nobody has played them yet.
 > **First thing to watch:** the Energy economy of the big weapons.
 
 ---

@@ -6,7 +6,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > Estado al 25-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** El Ultimate en
 > la tecla de habilidad con una carga que llena cualquier hechizo, elementos que hacen algo de
 > verdad, la rama Elemental escrita hasta su keystone (CATACLYSM), la escalera de tres sets, la
-> familia de accesorios que se funde y el arsenal con sus firmas están en la 0.5. Los números son la
+> familia de accesorios que se funde y el arsenal con sus firmas están en la 0.6. Los números son la
 > primera propuesta: nadie los ha jugado todavía. **Lo primero a mirar:** cuánto pesa CATACLYSM.
 
 ---

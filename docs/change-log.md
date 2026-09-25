@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-25 - La 0.5 ya estaba publicada (b0851a7): todo lo de despues es la 0.6
+
+- Al preguntar el dueno "ahora que falta", revise la copia del taller: ya no es la 0.4.
+  `tools/tmod-inspect.ps1` sobre `3801748753\2026.7\Eternia.tmod` (bajada por Steam el 23-09 a las
+  14:08, 657 archivos) dice **ETERNIA 0.5**; su `description.txt` es la de **b0851a7** (23-09 11:41,
+  "el Mago del Infinito jugable"), letra por letra salvo la cabecera de la herramienta, y su DLL
+  tiene `PathNodeName`, `GuardedDraw`, `InfinityOverflow`, `ArcaneEchoGlobalProjectile` y `ManaBolt`
+  pero **no** `ParticleBursts`, `CursedCorruption`, `RuinCovenant`, `ElementalAttunement` ni
+  `ElementalSignature`. Entre b0851a7 y la bajada solo hay d46ff08 (herramientas de Discord). O sea:
+  **la 0.5 publicada tiene el arreglo del arbol del Mago (el "the mouse disappears") y el Mago del
+  Infinito, y nada del 24-09.**
+- Por la regla de siempre (una version la cierra el .tmod SUBIDO, no los commits) y porque tML no
+  publica una actualizacion sin subir la version: `build.txt` pasa a **0.6**. Las dos descripciones
+  dicen STATE OF THE MOD (0.6); su CHANGELOG abre con la 0.6 (el Mago Maldito, el Elementalista, las
+  guias en ingles, los colores de dano, las particulas y Census, el balance de espadas) y la 0.5
+  vuelve a ser lo que se subio: en el juego, la linea de b0851a7 byte a byte; en el taller, en un
+  solo punto (7054 caracteres). `changelog.txt` es la nota de la 0.6. El README dice Estado (0.6), y
+  las guias del Maldito y del Elementalista dicen "en la 0.6" (la del Infinito sigue en la 0.5: se
+  subio).
+- Verificacion: suite 174/174 (una corrida marco AdvancedSummoner como fallo con su salida "passed":
+  el mismo tropiezo del runner que ya habia pasado; paso 3 de 3 solo y la suite entera paso limpia).
+- Pendiente del dueno: la respuesta a elitehunter912 ya puede decir "arreglado en la 0.5" (ya esta
+  publicada); pegar la descripcion del taller a mano si no se hizo; anunciar la 0.5 en Discord si no
+  se anuncio (en seco primero) y pasar la etiqueta de goober de Planned a Added.
+
 ## 2026-09-25 - Elementalista (6/6): la guia (espanol e ingles) y las descripciones
 
 - `docs/elementalist-guide.md` y su traduccion `docs/en/elementalist-guide.md`, con las catorce

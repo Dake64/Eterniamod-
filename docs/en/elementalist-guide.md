@@ -7,7 +7,7 @@ check them again.
 > Status as of 2026-09-25: **the whole pass is in, IN PROGRESS until it's played.** The Ultimate on
 > the skill key with a charge any spell fills, elements that really do something, the Elemental
 > branch written to its keystone (CATACLYSM), the three-set armour ladder, the accessory family that
-> fuses and the arsenal with its signatures are all in 0.5. The numbers are a first proposal: nobody
+> fuses and the arsenal with its signatures are all in 0.6. The numbers are a first proposal: nobody
 > has played them yet. **First thing to watch:** how heavy CATACLYSM hits.
 
 ---

@@ -11,7 +11,7 @@ mecánica, su arsenal y su forma de ganar poder.
 [Elementalist](docs/en/elementalist-guide.md) (the three in progress) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
-## Estado (0.5)
+## Estado (0.6)
 
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el

@@ -47,7 +47,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.5) -- what works, honestly
+STATE OF THE MOD (0.6) -- what works, honestly
 - READY: THREE subclasses, all Warrior. The SWORDSMAN (Crimson Trail, the bleed subclass):
   playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates): thirteen
   signature fists, the Combo and the five gates it opens, played and shaped live. The GUARDIAN
@@ -70,18 +70,7 @@ STATE OF THE MOD (0.5) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.5 (2026-09-23)
-- The Mage's passive tree never drew (two generated nodes shared a name; the panel died and
-  took the cursor with it -- "the mouse disappears", a player's report): fixed, and a page that
-  fails to draw now says so in chat instead of hiding the mouse.
-- The GUARDIAN is finished, played and balanced live: three subclasses ready.
-- The Mage's tree has four routes: Elemental (Flux, then one chain per element), Curse,
-  Infinity and Shadow. The INFINITY MAGE is a subclass of its own again and the Necromancer
-  has a route of its own: eighteen subclasses.
-- The INFINITY MAGE, the plain Mage perfected -- playable, still being balanced: spells fill
-  the WELL, the fuller the harder they hit; full, the skill key opens the ARCANE OVERLOAD (five
-  seconds of free casts, a quarter harder, every spell cast twice). Its branch to PERPETUUM, three
-  armour sets, an accessory family that fuses, eight weapons.
+0.6 (2026-09-25)
 - The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
   key (from 25 Corruption, with a rest), a Collapse that drains life through any defense, a flask
   over you that shows it all; its branch to PACT OF RUIN, three armour sets, a family that fuses,
@@ -90,13 +79,17 @@ CHANGELOG
   charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with
   signatures.
-- Saves give back the points spent on generated path nodes that a rewritten branch removed.
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).
 - Census support: the Eternal is in its town NPC checklist. Eternia has its own particles.
 - Weapon balance, from a player's feedback: a sword's thrown slash flies at most once every half
   second, and the early swords hit closer to their tier (they reached 3 to 5 times a vanilla
   sword of the same stage): Silverlight Rapier 16 -> 10, Soulforged Sabre 46 -> 30, and more.
+0.5 (2026-09-23)
+- The Mage's passive tree fixed (it never drew for any Mage: "the mouse disappears"); the
+  GUARDIAN finished; the Mage's tree in four routes; the INFINITY MAGE playable, still being
+  balanced (the well and the Arcane Overload, its tree to PERPETUUM, three sets, a family, eight
+  weapons); points spent on removed path nodes come back. Full notes on GitHub.
 0.4 (2026-09-18)
 - The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
   it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,
