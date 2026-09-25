@@ -52,8 +52,8 @@ Formato sugerido por entrada:
   mordia porque `-notmatch` de PowerShell ignora mayusculas ("Eternia/" = "ETERNIA/"): ahora
   `-cnotmatch`. Suite 174/174.
 - Pendiente: verlo en el juego (desde aqui solo se ven los sprites quietos). Si algun disparo no se
-  lee en movimiento, se ajusta en `gen_bolts.ps1`. La guia del Infinito en #guides cambio: se sube
-  con el si del dueno (primero en seco).
+  lee en movimiento, se ajusta en `gen_bolts.ps1`. La guia del Infinito se actualizo en #guides el
+  25-09 (el dueno: "sigue"): 2 de 20 mensajes cambiaron; las otras seis guias, ninguno.
 
 ## 2026-09-25 - La 0.5 ya estaba publicada (b0851a7): todo lo de despues es la 0.6
 
