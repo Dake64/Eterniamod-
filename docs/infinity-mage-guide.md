@@ -178,7 +178,7 @@ se craftean.
 | Inicio | **Mana Spark** (10 madera + 3 estrellas caídas, mesa de trabajo) | 12 · 3 · 20 t | **KINDLE:** cada quinto lanzamiento es gratis |
 | Tras el primer jefe | **Starlit Wand** (8 estrellas caídas + 6 zafiros, yunque) | 22 · 5 · 22 t | **STAR TITHE:** cada muerte te devuelve 10 de maná (y 4 de Overflow al Mago del Infinito) |
 | Infierno | **Wellspring Tome** (12 infernal + 8 obsidiana + 10 estrellas, yunque) | 42 · 9 · 24 t | **OVERFILL:** lanzado con el maná lleno (o con el pozo rebosando), atraviesa dos enemigos más |
-| Promoción | **Infinity Tome** (recompensa del Muro al promover) | 31 · 4 · 18 t | — (el tomo que enseña el pozo: barato y rápido) |
+| Promoción | **Infinity Tome** (recompensa del Muro al promover) | 31 · 4 · 18 t | — (páginas de maná: el tomo que enseña el pozo, barato y rápido) |
 | Primeras almas | **Arcane Siphon** (8 almas de luz + 8 de noche + 12 cristal, yunque de mitrilo) | 58 · 8 · 20 t | **SIPHON:** cada golpe devuelve 2 de maná (y 1 de Overflow); golpea a dos |
 | Mecánicos | **Recursion Scepter** (12 Hallowed + 8 almas de vista) | 66 · 10 · 22 t | **RECURSION:** el rayo que mata se parte en dos esquirlas que buscan (tres con el pozo rebosando) |
 | Plantera | **Loopstaff** (14 clorofita + 6 ectoplasma) | 82 · 12 · 24 t | **LOOP:** el rayo va y **vuelve** a tu mano atravesando a los enemigos (golpea en los dos pasos); atrapado, te devuelve la mitad de su maná |
@@ -187,6 +187,15 @@ se craftean.
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). El **eco nunca paga**: el diezmo, el sifón y
 el reembolso del Loop solo cuentan en el hechizo original, no en su copia.
+
+**Cada arma dispara su propio proyectil**, para que al verla disparar sepas cuál es: la Mana Spark
+una chispa que crepita (el quinto disparo, el gratis, sale más grande), la Starlit Wand una
+estrella dorada que gira (al matar, sus chispas vuelan hacia ti), el Wellspring Tome una gota de
+maná que tiembla (más grande con el maná lleno, y salpica), el Arcane Siphon una garra violeta (al
+golpear, un hilo de luz vuelve a tu mano), el Recursion Scepter un cristal que se rompe en
+esquirlas, el Loopstaff un anillo que va y vuelve, el Boundless Orb un orbe que gira, el Codex tres
+runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **el eco se ve como un
+fantasma** del disparo.
 
 **Vanilla que funciona muy bien:** todo lo que se lanza rápido llena el pozo por ritmo (Water
 Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Blaze...). Los

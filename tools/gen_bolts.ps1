@@ -1,7 +1,8 @@
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_bolts.ps1 -- the 22 projectiles that had no sprite of their own.
+# tools/gen_bolts.ps1 -- the 22 projectiles that had no sprite of their own, and since 2026-09-25
+# every Infinity weapon's own bolt (twelve looks for ManaBolt, picked by signature).
 #
 # The five base bolts (Fire/Ice/Lightning/Cursed bolt, the Fighter's punch) turned out to be
 # tModLoader's own "MOD" placeholder image -- an 80x80 logo -- and three 16x16 "M"s; the
@@ -28,6 +29,11 @@ function Dart($g,$cx,$top,$len,$w,$body,$core){
 }
 function Star5($g,$cx,$cy,$outer,$inner,$k){
   $pts=@(); for ($i=0;$i -lt 10;$i++){ $a=-[Math]::PI/2+$i*[Math]::PI/5; $rr = if ($i % 2 -eq 0) { $outer } else { $inner }; $pts += ($cx+$rr*[Math]::Cos($a)); $pts += ($cy+$rr*[Math]::Sin($a)) }
+  Poly $g $pts $k
+}
+# An n-pointed star, turned by $rot radians (0 = a point straight up).
+function StarN($g,$cx,$cy,$outer,$inner,$points,$rot,$k){
+  $pts=@(); for ($i=0;$i -lt 2*$points;$i++){ $a=-[Math]::PI/2+$rot+$i*[Math]::PI/$points; $rr = if ($i % 2 -eq 0) { $outer } else { $inner }; $pts += ($cx+$rr*[Math]::Cos($a)); $pts += ($cy+$rr*[Math]::Sin($a)) }
   Poly $g $pts $k
 }
 
@@ -123,7 +129,48 @@ $sprites = @(
  # The Boundless Orb's singularity: full colour -- a dark knot inside a bright ring, spun.
  @{ n='ManaSingularity'; dir=$proj; w=14; h=14; outline='1A2050'; noRim=@('ring','spark')
     draw={ param($g) Ellipse $g 7 7 6.4 6.4 'halo'; Ellipse $g 7 7 4.6 4.6 'ring'; Ellipse $g 7 7 3 3 'void'; Px $g 7 0.6 'spark'; Px $g 13.4 7 'spark'; Px $g 7 13.4 'spark'; Px $g 0.6 7 'spark'; Px $g 5.6 5.6 'glint' }
-    pal=@{ halo=(Tone '4A60C0' 0.25 0.3); ring='C8D8FF'; void='0E1238'; spark='FFFFFF'; glint='6A80E0' } }
+    pal=@{ halo=(Tone '4A60C0' 0.25 0.3); ring='C8D8FF'; void='0E1238'; spark='FFFFFF'; glint='6A80E0' } },
+ # ---------------- every Infinity weapon's own bolt (2026-09-25) ----------------
+ # The arsenal fired one near-white dart tinted seven ways: in flight the Mana Spark and the
+ # Arcane Siphon were the same shot in two colours. Each look is drawn in full colour and
+ # ManaBolt.PreDraw picks it by the bolt's signature: darts point UP and turn with the velocity,
+ # the star, the ring, the spark, the crystal and the orb spin, the runes stand upright.
+ @{ n='ManaBolt_Spark'; dir=$proj; w=7; h=7; outline='1E3A7A'; noRim=@('core')
+    draw={ param($g) StarN $g 3.5 3.5 3.4 1.0 4 0 'body'; StarN $g 3.5 3.5 2.2 0.8 4 ([Math]::PI/4) 'body'; Ellipse $g 3.5 3.5 1.0 1.0 'core' }
+    pal=@{ body=(Tone '8AB8FF' 0.3 0.3); core='FFFFFF' } },
+ @{ n='ManaBolt_Star'; dir=$proj; w=9; h=9; outline='8A5A10'; noRim=@('star','lit','core')
+    draw={ param($g) Star5 $g 4.5 4.6 4.5 1.9 'star'; Star5 $g 4.5 4.6 2.8 1.2 'lit'; Ellipse $g 4.5 4.6 0.9 0.9 'core' }
+    pal=@{ star='F2A820'; lit='FFDC5A'; core='FFFFFF' } },
+ @{ n='ManaBolt_Well'; dir=$proj; w=7; h=10; outline='153A6A'; noRim=@('shine')
+    draw={ param($g) Ellipse $g 3.5 6.3 3.2 3.4 'water'; Poly $g @(3.5,0.2,5.8,4.6,1.2,4.6) 'water'; Px $g 2.2 5.2 'shine'; Px $g 2.6 4.4 'shine' }
+    pal=@{ water=(Tone '4AA0EE' 0.35 0.35); shine='F0FAFF' } },
+ @{ n='ManaBolt_Siphon'; dir=$proj; w=8; h=12; outline='2A0E4A'; noRim=@('glow')
+    draw={ param($g) Ellipse $g 4 6.6 3.7 5.9 'fang'; Ellipse $g 5.9 7.6 2.9 5.2 ''; Poly $g @(3.4,0.2,4.6,0.2,4.6,2.6) 'fang'; Seg $g 1.6 3.4 1.4 8.6 0.6 'glow' }
+    pal=@{ fang=(Tone '9A58E0' 0.35 0.3); glow='F0C0FF' } },
+ @{ n='ManaBolt_Recursion'; dir=$proj; w=7; h=11; outline='0E3A4A'; noRim=@('glint','edge')
+    draw={ param($g) Poly $g @(3.5,0.2,6.8,5.5,3.5,10.8,0.2,5.5) 'facetL'; Poly $g @(3.5,0.2,6.8,5.5,3.5,10.8) 'facetR'; Seg $g 3.5 1.6 3.5 9.4 0.6 'edge'; Px $g 2 4.5 'glint' }
+    pal=@{ facetL=(Tone '8AE8FF' 0.3 0.25); facetR=(Tone '3AB0D8' 0.25 0.3); edge='D8FAFF'; glint='FFFFFF' } },
+ @{ n='ManaBolt_Shard'; dir=$proj; w=4; h=7; outline='0E3A4A'; noRim=@('glint')
+    draw={ param($g) Poly $g @(2,0.2,3.8,3.5,2,6.8,0.2,3.5) 'shard'; Px $g 1.4 2.6 'glint' }
+    pal=@{ shard=(Tone 'A8F0FF' 0.25 0.3); glint='FFFFFF' } },
+ @{ n='ManaBolt_Loop'; dir=$proj; w=9; h=9; outline='0A4A3A'; noRim=@('hot')
+    draw={ param($g) Ellipse $g 4.5 4.5 4.3 4.3 'ring'; Ellipse $g 4.5 4.5 2.3 2.3 ''; Px $g 6.5 1.2 'hot'; Px $g 7.6 2.4 'hot'; Px $g 7.9 3.8 'hot' }
+    pal=@{ ring=(Tone '5AE8B8' 0.3 0.3); hot='F0FFF8' } },
+ @{ n='ManaBolt_Rune0'; dir=$proj; w=7; h=9; outline='1A2A5A'; noRim=@('rune')
+    draw={ param($g) foreach ($k in @(@('edge',2.2),@('rune',0.9))) { Seg $g 2.5 1 2.5 8 $k[1] $k[0]; Seg $g 2.5 2 5 1 $k[1] $k[0]; Seg $g 2.5 4.2 5 3.2 $k[1] $k[0] } }
+    pal=@{ edge=(Tone '7A96E0' 0.3 0.3); rune='FFFFFF' } },
+ @{ n='ManaBolt_Rune1'; dir=$proj; w=7; h=9; outline='1A2A5A'; noRim=@('rune')
+    draw={ param($g) foreach ($cy in @(2.9,6.1)) { Ellipse $g 3.5 $cy 2.3 2.2 'edge' }; foreach ($cy in @(2.9,6.1)) { Ellipse $g 3.5 $cy 1.6 1.6 'rune'; Ellipse $g 3.5 $cy 0.6 0.6 '' } }
+    pal=@{ edge=(Tone '7A96E0' 0.3 0.3); rune='FFFFFF' } },
+ @{ n='ManaBolt_Rune2'; dir=$proj; w=7; h=9; outline='1A2A5A'; noRim=@('rune')
+    draw={ param($g) foreach ($k in @(@('edge',2.2),@('rune',0.9))) { Seg $g 3.5 1 3.5 8 $k[1] $k[0]; Seg $g 3.5 4 1.2 1.4 $k[1] $k[0]; Seg $g 3.5 4 5.8 1.4 $k[1] $k[0] } }
+    pal=@{ edge=(Tone '7A96E0' 0.3 0.3); rune='FFFFFF' } },
+ @{ n='ManaBolt_Page'; dir=$proj; w=7; h=8; outline='3A2A5A'; noRim=@('ink')
+    draw={ param($g) Box $g 0.5 0.5 6.2 7.2 'paper'; Poly $g @(4.6,0.3,6.5,0.3,6.5,2.3) ''; Poly $g @(4.6,0.5,4.6,2.2,6.3,2.2) 'fold'; Seg $g 1.6 3.4 5 3.4 0.6 'ink'; Seg $g 1.6 5.2 4.4 5.2 0.6 'ink' }
+    pal=@{ paper=(Tone 'E6DEF8' 0.2 0.25); fold=(Tone 'B8A8E0' 0.2 0.25); ink='7A9CFF' } },
+ @{ n='ManaBolt_Orb'; dir=$proj; w=9; h=9; outline='0A1438'; noRim=@('glint','swirl')
+    draw={ param($g) Ellipse $g 4.5 4.5 4.3 4.3 'orb'; Px $g 3 5.5 'swirl'; Px $g 4 6.3 'swirl'; Px $g 5.4 6 'swirl'; Px $g 6 4.6 'swirl'; Px $g 5.2 3.4 'swirl'; Px $g 2.4 2.4 'glint' }
+    pal=@{ orb=(Tone '3A5AD8' 0.35 0.35); swirl='A8C0FF'; glint='FFFFFF' } }
 )
 
 $made=@()

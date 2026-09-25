@@ -38,10 +38,15 @@ namespace Eternia.Content.Items.Weapons.Magic
             }
         }
 
+        // The fifth cast is the free one, and its spark comes out KINDLED (ai[1] = 1): bigger and
+        // brighter, so you see the free cast leave the rod.
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Microsoft.Xna.Framework.Vector2 position, Microsoft.Xna.Framework.Vector2 velocity, int type, int damage, float knockback)
         {
+            bool kindled = casts % FreeEvery == FreeEvery - 1;
             casts++;
-            return base.Shoot(player, source, position, velocity, type, damage, knockback);
+
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, Signature, kindled ? 1f : 0f);
+            return false;
         }
 
         public override void AddRecipes()

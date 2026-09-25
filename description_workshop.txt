@@ -79,6 +79,9 @@ CHANGELOG
   charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with
   signatures.
+- The INFINITY arsenal: every weapon fires a bolt of its own (a spark, a star, a droplet, a claw, a
+  crystal, a ring, an orb, runes, a page) and the echo is its ghost; the Infinity Tome fires mana
+  (it fired the Elementalist's fire bolt).
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).
 - Census support: the Eternal is in its town NPC checklist. Eternia has its own particles.

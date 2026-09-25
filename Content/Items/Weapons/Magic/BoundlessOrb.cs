@@ -18,7 +18,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override string SignatureName => "Singularity";
         public override string SignatureText => "every sixth cast also looses a singularity that drags foes in and bursts for triple damage (in the Overload: every third)";
 
-        protected override int Signature => ManaBolt.Infinite;
+        // Its own bolt, a heavy swirling orb (it fired the Codex's until 2026-09-25).
+        protected override int Signature => ManaBolt.Orb;
 
         public const int SingularityEvery = 6;
         public const int SingularityEveryOverloaded = 3;

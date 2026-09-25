@@ -183,7 +183,7 @@ them are crafted.
 | Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 12 · 3 · 20 t | **KINDLE:** every fifth cast is free |
 | After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 22 · 5 · 22 t | **STAR TITHE:** every kill gives you back 10 mana (and 4 Overflow to the Infinity Mage) |
 | Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 42 · 9 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
-| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 31 · 4 · 18 t | — (the tome that teaches the well: cheap and fast) |
+| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 31 · 4 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
 | First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 58 · 8 · 20 t | **SIPHON:** every hit gives back 2 mana (and 1 Overflow); it hits two |
 | Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 66 · 10 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
 | Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 82 · 12 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
@@ -192,6 +192,15 @@ them are crafted.
 
 The times are ticks per cast (60 = 1 s). The **echo never pays**: the tithe, the siphon and the
 Loop's refund only count on the original spell, not on its copy.
+
+**Every weapon fires a projectile of its own**, so you know which one it is by seeing it fire: the
+Mana Spark a crackling spark (the fifth, free cast comes out bigger), the Starlit Wand a spinning
+gold star (on a kill its sparks fly back to you), the Wellspring Tome a wobbling droplet of mana
+(bigger at full mana, and it splashes), the Arcane Siphon a violet claw (on a hit, a thread of light
+runs back to your hand), the Recursion Scepter a crystal that breaks into shards, the Loopstaff a
+ring that goes out and comes back, the Boundless Orb a spinning orb, the Codex three different
+runes and the Infinity Tome a page of mana. In the Overload, **the echo looks like a ghost** of the
+shot.
 
 **Vanilla that works very well:** everything that casts fast fills the well by rhythm (Water
 Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Blaze...). Held beams

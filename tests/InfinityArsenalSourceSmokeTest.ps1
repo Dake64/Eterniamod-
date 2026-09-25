@@ -107,4 +107,50 @@ foreach ($key in @("ManaSpark", "Starlit", "Wellspring", "ArcaneSiphon", "Recurs
     if ($materialsBlock -notmatch "'$key'=@\(") { throw "tools\gen_items.ps1 must list '$key' among the MATERIALS, or a short material key ('Spark', 'Arc') takes its icon." }
 }
 
+# --- 6. Every weapon's bolt LOOKS like its own (2026-09-25) -------------------------------------------
+# Owner: "trataste de hacer que cada arma sea unica y especial en cuestion de proyectil?" -- the
+# arsenal fired one near-white dart tinted seven ways (in flight the Mana Spark and the Arcane Siphon
+# were the same shot in two colours, and the Boundless Orb fired the Codex's). Each signature has a
+# look of its own now, drawn by tools\gen_bolts.ps1 and picked by ManaBolt.PreDraw.
+$signatures = @{}
+foreach ($w in $ladder) {
+    $src = Read-File (Join-Path $magic "$($w.Name).cs")
+    $sig = [regex]::Match($src, 'protected override int Signature => ManaBolt\.(\w+);').Groups[1].Value
+    if (-not $sig) { throw "$($w.Name) must tag its bolt with a ManaBolt signature." }
+    if ($signatures.ContainsKey($sig)) { throw "$($w.Name) and $($signatures[$sig]) fire the same bolt ($sig): every weapon has a look of its own." }
+    $signatures[$sig] = $w.Name
+}
+# The look table follows the signature numbers (the Codex's runes apart: one per glyph).
+$consts = @{}
+$signatureBlock = [regex]::Match($bolt, 'public const int Spark = 0;[\s\S]*?\r?\n\s*\r?\n').Value
+foreach ($m in [regex]::Matches($signatureBlock, 'public const int (\w+) = (\d+);')) { $consts[[int]$m.Groups[2].Value] = $m.Groups[1].Value }
+if ($consts.Count -lt 10) { throw "ManaBolt's signature numbers (Spark = 0 ... Orb = 9) must stand together." }
+$lookPaths = @([regex]::Match($bolt, 'LookPaths =\s*\{([^}]+)\}').Groups[1].Value -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+if ($lookPaths.Count -ne $consts.Count) { throw "ManaBolt.LookPaths has $($lookPaths.Count) looks for $($consts.Count) signatures." }
+for ($i = 0; $i -lt $lookPaths.Count; $i++) {
+    $expected = if ($consts[$i] -eq 'Infinite') { 'null' } else { '"ETERNIA/Content/Projectiles/ManaBolt_' + $consts[$i] + '"' }
+    if ($lookPaths[$i] -cne $expected) { throw "ManaBolt.LookPaths[$i] is $($lookPaths[$i]), but signature $i is $($consts[$i]): the looks must follow the signature numbers (ETERNIA/ prefix)." }
+}
+$looks = @($consts.Values | Where-Object { $_ -ne 'Infinite' } | ForEach-Object { "ManaBolt_$_" }) + @("ManaBolt_Rune0", "ManaBolt_Rune1", "ManaBolt_Rune2")
+Add-Type -AssemblyName System.Drawing
+foreach ($look in $looks) {
+    $png = Join-Path $repoRoot "Content\Projectiles\$look.png"
+    if (-not (Test-Path $png)) { throw "$look.png is missing; run tools\gen_bolts.ps1." }
+    if ($bolts -notmatch "n='$look'") { throw "$look is drawn by tools\gen_bolts.ps1." }
+    $img = [System.Drawing.Image]::FromFile($png)
+    try { if ($img.Width -gt 48 -or $img.Height -gt 48 -or $img.Width -lt 4) { throw "$look.png is $($img.Width)x$($img.Height): bolts are small (4-48 px)." } } finally { $img.Dispose() }
+}
+if ($bolt -notmatch 'looks\[i\] = ModContent\.Request<Texture2D>\(LookPaths\[i\]\);' -or $bolt -notmatch 'runes\[i\] = ModContent\.Request<Texture2D>\(RunePaths\[i\]\);') { throw "ManaBolt loads every look." }
+foreach ($r in 0..2) {
+    if ($bolt -cnotmatch ('"ETERNIA/Content/Projectiles/ManaBolt_Rune' + $r + '"')) { throw "ManaBolt loads the Codex's rune $r (ETERNIA/ prefix, case and all)." }
+}
+if ($bolt -notmatch 'public override bool PreDraw\(ref Color lightColor\)[\s\S]*?Main\.EntitySpriteDraw\(texture, Projectile\.Center \+ offset - Main\.screenPosition[\s\S]*?return false;') { throw "ManaBolt draws its own look (PreDraw returns false after drawing it)." }
+if ($bolt -notmatch 'if \(IsEcho\)\s*\{\s*color = Color\.Lerp\(color, InfinityOverflow\.OverloadColor, 0\.45f\) \* 0\.55f;') { throw "The echo is drawn as a ghost of the spell." }
+if ($spark -notmatch 'bool kindled = casts % FreeEvery == FreeEvery - 1;' -or $spark -notmatch 'player\.whoAmI, Signature, kindled \? 1f : 0f\);') { throw "The Mana Spark's free cast comes out kindled (ai[1] = 1)." }
+if ($codex -notmatch 'player\.whoAmI, Signature, i\);') { throw "Each bolt of the Codex's fan is a different rune (ai[1] = the glyph)." }
+# The promotion tome fires a page of the well -- it fired the Elementalist's fire bolt -- and says so.
+if ($tomeReward -notmatch 'Item\.shoot = ModContent\.ProjectileType<ManaBolt>\(\);' -or $tomeReward -notmatch 'player\.whoAmI, ManaBolt\.Page\);' -or $tomeReward -match 'FireBoltProjectile') { throw "The Infinity Tome fires the well's page, not the Elementalist's fire bolt." }
+$tomeEntry = [regex]::Match($hjson, 'InfinityTome: \{[\s\S]+?\n\t\t\t\}').Value
+if ($tomeEntry -match 'Tooltip: ""') { throw "The Infinity Tome's tooltip was empty: it must say what the tome is." }
+
 Write-Host "Infinity arsenal source smoke test passed."

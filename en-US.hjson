@@ -732,7 +732,7 @@ Mods: {
 
 			InfinityTome: {
 				DisplayName: Infinity Tome
-				Tooltip: ""
+				Tooltip: The Infinity Mage's first tome: cheap, quick pages of pure mana that keep the well filling.
 			}
 
 			Longbow: {

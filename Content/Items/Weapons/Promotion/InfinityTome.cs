@@ -1,10 +1,18 @@
+using Microsoft.Xna.Framework;
+
 using Eternia.Content.Projectiles;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Promotion
 {
+    // The Infinity Mage's promotion tome: cheap and quick, the book that teaches the well (every
+    // cast fills it by rhythm). It fires a PAGE of the well -- the Infinity arsenal's ManaBolt in
+    // its own look -- since 2026-09-25: until then it fired the Elementalist's fire bolt, which only
+    // burns for an Elementalist, so in the Infinity Mage's hands it was a fireball that did nothing
+    // a fireball does.
     public class InfinityTome : SubclassLockedItem
     {
         protected override string RequiredSubclass => "Infinity Mage";
@@ -28,10 +36,16 @@ namespace Eternia.Content.Items.Weapons.Promotion
             Item.knockBack = 2f;
             Item.value = Item.buyPrice(gold: 2);
             Item.rare = ItemRarityID.LightRed;
-            Item.UseSound = SoundID.Item20;
-            Item.shoot = ModContent.ProjectileType<FireBoltProjectile>();
+            Item.UseSound = SoundID.Item9;
+            Item.shoot = ModContent.ProjectileType<ManaBolt>();
             Item.shootSpeed = 10f;
             Item.autoReuse = true;
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ManaBolt.Page);
+            return false;
         }
     }
 }

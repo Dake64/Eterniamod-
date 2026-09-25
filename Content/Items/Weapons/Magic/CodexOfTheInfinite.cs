@@ -38,7 +38,8 @@ namespace Eternia.Content.Items.Weapons.Magic
             {
                 float angle = (i - (Bolts - 1) / 2f) * FanRadians;
 
-                Projectile.NewProjectile(source, position, velocity.RotatedBy(angle), type, damage, knockback, player.whoAmI, Signature);
+                // Each bolt of the fan is a different rune (ai[1]: the glyph).
+                Projectile.NewProjectile(source, position, velocity.RotatedBy(angle), type, damage, knockback, player.whoAmI, Signature, i);
             }
 
             return false;

@@ -17,6 +17,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-25 - El arsenal del Infinito: cada arma con su propio proyectil
+
+- El dueno: "trataste de hacer que cada arma sea unica y especial en cuestion de proyectil?" -> "si
+  hazlo". Las ocho armas disparaban UN dardo casi blanco tenido de siete colores: en vuelo, la Mana
+  Spark y el Arcane Siphon eran el mismo disparo en dos colores, y el Boundless Orb disparaba el del
+  Codex (las dos con la firma `Infinite`).
+- Ahora `ManaBolt` sigue siendo un solo proyectil (las firmas, el eco y la economia no cambian ni
+  una linea), pero cada firma tiene su LOOK, dibujado a color por `tools/gen_bolts.ps1`
+  (`ManaBolt_<Look>.png`) y elegido en `PreDraw`, con su movimiento, su estela y su final:
+  - Mana Spark: una chispa de cuatro puntas que gira y parpadea; el quinto disparo (el gratis) sale
+    ENCENDIDO (`ai[1] = 1`: mas grande, con halo).
+  - Starlit Wand: una estrella dorada que gira, con estela; al matar, sus chispas vuelan hacia ti.
+  - Wellspring Tome: una gota de mana que tiembla (se estira y se encoge); llena de mana, mas
+    grande; salpica en cada enemigo que atraviesa.
+  - Arcane Siphon: una garra violeta; cada golpe deja un hilo de luz que vuelve a tu mano.
+  - Recursion Scepter: un cristal que da vueltas y, al matar, se rompe (esquirlas: un cristal chico).
+  - Loopstaff: un anillo que gira, con estela (se ve la curva de ida y vuelta).
+  - Boundless Orb: un orbe que gira y late; tiene firma propia (`Orb`), ya no la del Codex.
+  - Codex of the Infinite: tres runas distintas (`ai[1]` = la runa), derechas, flotando.
+  - Infinity Tome: una pagina de mana que aletea.
+  - El ECO se dibuja como un fantasma del disparo (mezclado con el color de la Sobrecarga, al 55 %).
+- Arreglos de paso: el **Infinity Tome** disparaba la bola de fuego del Elementalista (que solo
+  quema a un Elementalista: en las manos del Mago del Infinito era una bola de fuego que no hacia lo
+  que hace el fuego); ahora dispara paginas de mana con el sonido del arsenal. Su tooltip estaba
+  vacio ("").
+- Las rutas de las texturas van enteras (no concatenadas), asi `ResourceTexturePaths` comprueba que
+  cada archivo existe.
+- Guia del Infinito (ES+EN, 14 secciones y 67 filas en los dos), las dos descripciones y
+  `changelog.txt` (0.6).
+- Tests: `InfinityArsenal` seccion 6 (cada arma con su firma y su look, ninguna repetida; la tabla
+  de looks sigue a los numeros de firma; cada PNG existe y es chico; el eco fantasma; la chispa
+  encendida; la runa por rayo; el Tome con su pagina y su texto). 16 roturas, todas muerden -- una no
+  mordia porque `-notmatch` de PowerShell ignora mayusculas ("Eternia/" = "ETERNIA/"): ahora
+  `-cnotmatch`. Suite 174/174.
+- Pendiente: verlo en el juego (desde aqui solo se ven los sprites quietos). Si algun disparo no se
+  lee en movimiento, se ajusta en `gen_bolts.ps1`. La guia del Infinito en #guides cambio: se sube
+  con el si del dueno (primero en seco).
+
 ## 2026-09-25 - La 0.5 ya estaba publicada (b0851a7): todo lo de despues es la 0.6
 
 - Al preguntar el dueno "ahora que falta", revise la copia del taller: ya no es la 0.4.

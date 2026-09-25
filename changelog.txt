@@ -24,6 +24,10 @@
   fuses (Attunement Charm to the Primordial Covenant; a Crimson world can make the Charm now), and
   fifteen staves that print their element and their signature -- and do what they promised. Its
   full guide is in the Discord.
+- The INFINITY arsenal: every weapon fires a bolt of its own -- a crackling spark, a spinning star,
+  a wobbling droplet, a violet claw, a crystal that breaks into shards, a ring that comes back, a
+  swirling orb, three runes -- and the Overload's echo is drawn as a ghost of the shot. The Infinity
+  Tome fires pages of mana (it fired the Elementalist's fire bolt).
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
   Cursed Mage, Elementalist):
   one post each in the Discord's #guides channel, and on GitHub.
