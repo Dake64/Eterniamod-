@@ -49,7 +49,8 @@ Formato sugerido por entrada:
 - Guias ES+EN (Infinito, Elementalista, Maldito): las 38 filas con el dano nuevo. Changelogs 0.6.
 - Mutaciones: la Spark Rod vieja, el Loopstaff +1, el Codex con 4 rayos, un arma sin etapa y un
   baston fuera de su etapa: todas muerden.
-- Pendiente: las guias de #guides cambiaron (solo con el si del dueno, primero en seco).
+- #guides: actualizado el 2026-09-25 con el si del dueno ("si actualizala"), editado en su lugar:
+  Infinito 2 de 20 mensajes, Maldito 2 de 20, Elementalista 3 de 22; las otras cuatro guias, 0.
 
 ## 2026-09-25 - Los textos del mod volvieron: el bloque es Mods.ETERNIA
 
