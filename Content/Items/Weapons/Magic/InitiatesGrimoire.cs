@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override int RefundOnHit => 2;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(14, 22, ItemRarityID.White);
+            SetCurseDefaults(11, 22, ItemRarityID.White);
 
         public override void AddRecipes()
         {

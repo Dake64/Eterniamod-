@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 36;
+            Item.damage = 30;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 5;
             Item.useTime = 22;

@@ -17,7 +17,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             "carries your element's hardmode signature: Phoenix, Glacier, Ricochet, Squall or Aftershock";
 
         public override void SetDefaults() =>
-            SetElementalDefaults(135, 20, 14, ItemRarityID.Red);
+            SetElementalDefaults(114, 20, 14, ItemRarityID.Red);
 
         // No recipe: dropped by the Nebula Pillar.
     }

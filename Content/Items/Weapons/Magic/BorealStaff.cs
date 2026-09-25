@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Element => 1;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(25, 26, 6, ItemRarityID.Blue);
+            SetElementalDefaults(21, 26, 6, ItemRarityID.Blue);
 
         // No recipe: found in Ice-biome chests.
     }

@@ -90,6 +90,8 @@ CHANGELOG
 - Weapon balance, from a player's feedback: a sword's thrown slash flies at most once every half
   second, and the early swords hit closer to their tier (they reached 3 to 5 times a vanilla
   sword of the same stage): Silverlight Rapier 16 -> 10, Soulforged Sabre 46 -> 30, and more.
+- Mage weapon balance: every mage weapon hits less, none above the vanilla magic weapon of its
+  stage: Spark Rod 29 -> 15, Elemental Sage Scepter 56 -> 38, Storm Orb 88 -> 58, and more.
 0.5 (2026-09-23)
 - The Mage's passive tree fixed (it never drew for any Mage: "the mouse disappears"); the
   GUARDIAN finished; the Mage's tree in four routes; the INFINITY MAGE playable, still being

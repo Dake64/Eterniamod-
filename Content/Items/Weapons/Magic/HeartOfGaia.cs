@@ -20,7 +20,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             $"attuned, and every fifth cast looses all five elements at {(int)(ElementalSignature.FivefoldShare * 100)}%, each with its own signature";
 
         public override void SetDefaults() =>
-            SetElementalDefaults(155, 18, 16, ItemRarityID.Purple);
+            SetElementalDefaults(131, 18, 16, ItemRarityID.Purple);
 
         public override void AddRecipes()
         {

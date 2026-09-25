@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override bool AoEOnHit => true;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(24, 28, ItemRarityID.Green);
+            SetCurseDefaults(20, 28, ItemRarityID.Green);
 
         public override void AddRecipes()
         {

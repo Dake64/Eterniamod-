@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Element => 4;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(40, 30, 8, ItemRarityID.Orange, 11f);
+            SetElementalDefaults(26, 30, 8, ItemRarityID.Orange, 11f);
 
         // No recipe: dropped by Granite Elementals / Granite Golems.
     }

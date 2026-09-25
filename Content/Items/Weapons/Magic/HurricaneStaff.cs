@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Squall;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(96, 20, 12, ItemRarityID.Yellow, 15f);
+            SetElementalDefaults(73, 20, 12, ItemRarityID.Yellow, 15f);
 
         // No recipe: dropped during the Pirate Invasion.
     }

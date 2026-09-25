@@ -9,18 +9,18 @@ $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 
 # In progression order. Corruption = weapon adds Corruption per cast (hardmode).
 $line = @(
-    @{ Name = "InitiatesGrimoire";     Dmg = 14;  Corruption = $false },
-    @{ Name = "VoidRod";               Dmg = 20;  Corruption = $false },
-    @{ Name = "ForbiddenTome";         Dmg = 24;  Corruption = $false },
-    @{ Name = "EclipseStaff";          Dmg = 10;  Corruption = $false },  # rapid; low per-hit
-    @{ Name = "AbyssalCodex";          Dmg = 40;  Corruption = $false },
-    @{ Name = "GrimoireOfSin";         Dmg = 60;  Corruption = $true  },
-    @{ Name = "CursedStaff";           Dmg = 68;  Corruption = $true  },
-    @{ Name = "TomeOfTheAbyss";        Dmg = 78;  Corruption = $true  },
-    @{ Name = "DoomOrb";               Dmg = 50;  Corruption = $false },  # power is the orb
-    @{ Name = "BookOfCollapse";        Dmg = 95;  Corruption = $true  },
-    @{ Name = "ScepterOfTheEnd";       Dmg = 115; Corruption = $true  },
-    @{ Name = "NecronomiconOfEternia"; Dmg = 140; Corruption = $true  }
+    @{ Name = "InitiatesGrimoire";     Dmg = 11;  Corruption = $false },
+    @{ Name = "VoidRod";               Dmg = 17;  Corruption = $false },
+    @{ Name = "ForbiddenTome";         Dmg = 20;  Corruption = $false },
+    @{ Name = "EclipseStaff";          Dmg = 8;   Corruption = $false },  # rapid; low per-hit
+    @{ Name = "AbyssalCodex";          Dmg = 34;  Corruption = $false },
+    @{ Name = "GrimoireOfSin";         Dmg = 51;  Corruption = $true  },
+    @{ Name = "CursedStaff";           Dmg = 57;  Corruption = $true  },
+    @{ Name = "TomeOfTheAbyss";        Dmg = 66;  Corruption = $true  },
+    @{ Name = "DoomOrb";               Dmg = 42;  Corruption = $false },  # power is the orb
+    @{ Name = "BookOfCollapse";        Dmg = 80;  Corruption = $true  },
+    @{ Name = "ScepterOfTheEnd";       Dmg = 97;  Corruption = $true  },
+    @{ Name = "NecronomiconOfEternia"; Dmg = 119; Corruption = $true  }
 )
 
 foreach ($entry in $line) {

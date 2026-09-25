@@ -17,6 +17,40 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-25 - Las armas de mago bajan: ninguna pasa al arma vanilla de su etapa
+
+- El dueno: "todas las armas que creaste de mago reduceles el dano y mas la spark rod hace mucho
+  dano como para que lo dropie el primer boss que es el rey slime".
+- Medido contra el juego que corre tModLoader (Terraria 1.4.4.9): los valores vanilla (dano y
+  use time) se leyeron del IL de `Item.SetDefaults1..5` en tModLoader.dll con una herramienta del
+  scratchpad (`ilitems`, que salta los bloques `Variant == StrongerVariant` de las semillas). La
+  wiki ya muestra los numeros de la 1.4.5.
+- Antes: la Spark Rod hacia 97 de dano por segundo, 1.8x el Diamond Staff (el mejor baston de
+  gema); Gale Scepter 1.75x, Granite Core 1.5x, Elemental Sage Scepter 1.47x el Magic Missile,
+  Ember Spark 1.4x la Wand of Sparking, Starlit Wand 1.33x el Ruby Staff, Storm Orb 1.5x y
+  Hurricane Staff 1.31x el Cursed Flames, Loopstaff 1.28x el Shadowbeam Staff, Grimoire of the
+  Five Elements 1.24x el Staff of Earth, Codex 1.15x el Lunar Flare.
+- La regla (test nuevo `MagicDps`, como `SwordDps` pero a 1.0x): el dano por segundo de un arma de
+  mago (dano x golpes por lanzamiento x lanzamientos por segundo) no pasa del arma magica vanilla
+  de su etapa. La clase (el pozo y la Sobrecarga, la Ultimate, la Corrupcion), el arbol, las
+  stats y las firmas van encima. Golpes: el Codex tira 3 rayos, el rayo del Loopstaff vuelve (2),
+  la singularidad del Boundless Orb (+50 %), el quinto lanzamiento Fivefold (+20 %). Una arma de
+  mago nueva sin etapa en la lista rompe el test.
+- Ademas, como pidio "todas", cada arma perdio al menos un 15 %. Las 42: Spark Rod 29 -> 15,
+  Gale Scepter 34 -> 19, Granite Core 40 -> 26, Ember Spark 18 -> 12, Starlit Wand 22 -> 16,
+  Elemental Sage Scepter 56 -> 38, Storm Orb 88 -> 58, Hurricane Staff 96 -> 73, Loopstaff
+  82 -> 64, Grimoire of the Five Elements 118 -> 95, y el resto un 15-20 % (tabla en las guias).
+  Los tomos de promocion tambien (28/28/26/30; el test `WeaponBalance` sigue: >= 24).
+- `ElementalArsenal`: el dano ya no sube baston a baston (con velocidades distintas eso no mide
+  nada: la Spark Rod es rapida, el Boreal lento) sino ETAPA a etapa: cada baston de una etapa pega
+  mas que todos los de la anterior.
+- Fuera: los grimorios del Nigromante (levantan un ejercito; su dano es el de las criaturas):
+  van con el pase del Nigromante.
+- Guias ES+EN (Infinito, Elementalista, Maldito): las 38 filas con el dano nuevo. Changelogs 0.6.
+- Mutaciones: la Spark Rod vieja, el Loopstaff +1, el Codex con 4 rayos, un arma sin etapa y un
+  baston fuera de su etapa: todas muerden.
+- Pendiente: las guias de #guides cambiaron (solo con el si del dueno, primero en seco).
+
 ## 2026-09-25 - Los textos del mod volvieron: el bloque es Mods.ETERNIA
 
 - El dueno: "el starwell charm no te dice que hace" (captura: solo "Equipable / Material").

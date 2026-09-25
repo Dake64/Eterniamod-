@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Aftershock;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(104, 28, 12, ItemRarityID.Yellow, 11f);
+            SetElementalDefaults(88, 28, 12, ItemRarityID.Yellow, 11f);
 
         // No recipe: dropped by Golem.
     }

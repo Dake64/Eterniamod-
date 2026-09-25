@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override void SetDefaults()
         {
-            Item.damage = 34;
+            Item.damage = 28;
             Item.DamageType = DamageClass.Magic;
             Item.width = 32;
             Item.height = 32;

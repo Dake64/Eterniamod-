@@ -180,15 +180,15 @@ them are crafted.
 
 | Stage | Weapon (recipe) | Damage · mana · rhythm | Signature |
 |---|---|---|---|
-| Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 12 · 3 · 20 t | **KINDLE:** every fifth cast is free |
-| After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 22 · 5 · 22 t | **STAR TITHE:** every kill gives you back 10 mana (and 4 Overflow to the Infinity Mage) |
-| Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 42 · 9 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
-| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 31 · 4 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
-| First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 58 · 8 · 20 t | **SIPHON:** every hit gives back 2 mana (and 1 Overflow); it hits two |
-| Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 66 · 10 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
-| Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 82 · 12 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
-| Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 96 · 14 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
-| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 84 ×3 · 16 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload their echo carries the **whole** spell |
+| Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 10 · 3 · 20 t | **KINDLE:** every fifth cast is free |
+| After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 16 · 5 · 22 t | **STAR TITHE:** every kill gives you back 10 mana (and 4 Overflow to the Infinity Mage) |
+| Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 35 · 9 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
+| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 26 · 4 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
+| First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 49 · 8 · 20 t | **SIPHON:** every hit gives back 2 mana (and 1 Overflow); it hits two |
+| Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 56 · 10 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
+| Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 64 · 12 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
+| Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 81 · 14 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
+| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 16 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload their echo carries the **whole** spell |
 
 The times are ticks per cast (60 = 1 s). The **echo never pays**: the tithe, the siphon and the
 Loop's refund only count on the original spell, not on its copy.

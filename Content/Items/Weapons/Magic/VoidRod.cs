@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override int Pierce => 3;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(20, 24, ItemRarityID.Blue, 12f);
+            SetCurseDefaults(17, 24, ItemRarityID.Blue, 12f);
 
         public override void AddRecipes()
         {

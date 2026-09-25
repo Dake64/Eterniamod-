@@ -22,7 +22,7 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            Item.damage = 66;
+            Item.damage = 56;
             SetInfinityDefaults(useTime: 22, mana: 10, rare: ItemRarityID.Pink, shootSpeed: 12f, staff: true);
         }
 

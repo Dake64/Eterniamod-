@@ -202,22 +202,22 @@ your active element comes on top.
 
 | Stage | Staff (how to get it) | Damage · mana · rhythm | Element | Signature |
 |---|---|---|---|---|
-| Start | **Ember Spark** (15 torches + 10 wood, work bench) | 18 · 6 · 24 t | Fire | — |
-| Ice | **Boreal Staff** (in half the ice chests) | 25 · 6 · 26 t | Ice | — |
-| King Slime | **Spark Rod** (1 in 2 King Slimes) | 29 · 7 · 18 t | Lightning | — (a very fast bolt) |
-| Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 34 · 7 · 22 t | Wind | — |
-| Granite | **Granite Core** (1 in 12 granite elementals / golems) | 40 · 8 · 30 t | Earth | — |
-| Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 47 · 9 · 28 t | Fire | **Hellfire**: its fire is Hellfire |
-| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 56 · 10 · 24 t | the five, in turn | — |
-| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 34 · 5 · 20 t | your active element | — (its fire, ice and lightning grow with the mastery) |
-| First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 72 · 10 · 22 t | Fire | **Phoenix**: bursts into flame, a third of the hit to everything within 5 tiles |
-| Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 80 · 11 · 24 t | Ice | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s |
-| Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 88 · 11 · 16 t | Lightning | **Ricochet**: leaps to the next foe, twice |
-| Pirates | **Hurricane Staff** (1 in 3 Pirate Captains / Flying Dutchmen) | 96 · 12 · 20 t | Wind | **Squall**: pierces five foes and hurls them away |
-| Golem | **Seismic Scepter** (1 in 2 Golems) | 104 · 12 · 28 t | Earth | **Aftershock**: the rock burst twice as wide (6 tiles), for half the hit |
-| The five | **Grimoire of the Five Elements** (the five hardmode staves, mythril anvil) | 118 · 14 · 22 t | the five | **Fivefold**: every fifth cast looses all five elements at once, at 40% |
-| Nebula Pillar | **Cataclysm Staff** (1 in 2 Nebula Pillars) | 135 · 14 · 20 t | the five | **Attuned**: every bolt carries the signature of its element's hardmode staff |
-| Moon Lord | **Heart of Gaia** (the Grimoire + 15 luminite + 8 nebula fragments, Ancient Manipulator) | 155 · 16 · 18 t | the five | **Worldheart**: attuned, and fivefold with each one's signature |
+| Start | **Ember Spark** (15 torches + 10 wood, work bench) | 12 · 6 · 24 t | Fire | — |
+| Ice | **Boreal Staff** (in half the ice chests) | 21 · 6 · 26 t | Ice | — |
+| King Slime | **Spark Rod** (1 in 2 King Slimes) | 15 · 7 · 18 t | Lightning | — (a very fast bolt) |
+| Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 19 · 7 · 22 t | Wind | — |
+| Granite | **Granite Core** (1 in 12 granite elementals / golems) | 26 · 8 · 30 t | Earth | — |
+| Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 39 · 9 · 28 t | Fire | **Hellfire**: its fire is Hellfire |
+| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the five, in turn | — |
+| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 28 · 5 · 20 t | your active element | — (its fire, ice and lightning grow with the mastery) |
+| First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 61 · 10 · 22 t | Fire | **Phoenix**: bursts into flame, a third of the hit to everything within 5 tiles |
+| Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 68 · 11 · 24 t | Ice | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s |
+| Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 58 · 11 · 16 t | Lightning | **Ricochet**: leaps to the next foe, twice |
+| Pirates | **Hurricane Staff** (1 in 3 Pirate Captains / Flying Dutchmen) | 73 · 12 · 20 t | Wind | **Squall**: pierces five foes and hurls them away |
+| Golem | **Seismic Scepter** (1 in 2 Golems) | 88 · 12 · 28 t | Earth | **Aftershock**: the rock burst twice as wide (6 tiles), for half the hit |
+| The five | **Grimoire of the Five Elements** (the five hardmode staves, mythril anvil) | 95 · 14 · 22 t | the five | **Fivefold**: every fifth cast looses all five elements at once, at 40% |
+| Nebula Pillar | **Cataclysm Staff** (1 in 2 Nebula Pillars) | 114 · 14 · 20 t | the five | **Attuned**: every bolt carries the signature of its element's hardmode staff |
+| Moon Lord | **Heart of Gaia** (the Grimoire + 15 luminite + 8 nebula fragments, Ancient Manipulator) | 131 · 16 · 18 t | the five | **Worldheart**: attuned, and fivefold with each one's signature |
 
 Times are ticks per cast (60 = 1 s). **The staves of the five** fire your active element if you're
 an Elementalist, and each of the five in turn for anyone else.

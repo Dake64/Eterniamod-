@@ -199,22 +199,22 @@ eres Elementalista, tu elemento activo se suma encima.
 
 | Etapa | Bastón (cómo se consigue) | Daño · maná · ritmo | Elemento | Firma |
 |---|---|---|---|---|
-| Inicio | **Ember Spark** (15 antorchas + 10 madera, mesa) | 18 · 6 · 24 t | Fuego | — |
-| Hielo | **Boreal Staff** (en la mitad de los cofres de hielo) | 25 · 6 · 26 t | Hielo | — |
-| King Slime | **Spark Rod** (1 de cada 2 King Slime) | 29 · 7 · 18 t | Rayo | — (un rayo muy rápido) |
-| Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 34 · 7 · 22 t | Viento | — |
-| Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 40 · 8 · 30 t | Tierra | — |
-| Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 47 · 9 · 28 t | Fuego | **Hellfire**: su fuego es Hellfire |
-| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 56 · 10 · 24 t | los cinco, por turno | — |
-| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 34 · 5 · 20 t | tu elemento activo | — (su fuego, hielo y rayo crecen con la maestría) |
-| Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 72 · 10 · 22 t | Fuego | **Phoenix**: estalla en llamas, un tercio del golpe a todo lo que hay a 5 casillas |
-| Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 80 · 11 · 24 t | Hielo | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s |
-| Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 88 · 11 · 16 t | Rayo | **Ricochet**: salta al siguiente enemigo, dos veces |
-| Piratas | **Hurricane Staff** (1 de cada 3 Capitanes Pirata / Holandés Errante) | 96 · 12 · 20 t | Viento | **Squall**: atraviesa cinco enemigos y los lanza lejos |
-| Golem | **Seismic Scepter** (1 de cada 2 Golem) | 104 · 12 · 28 t | Tierra | **Aftershock**: la ráfaga de roca el doble de ancha (6 casillas) y por la mitad del golpe |
-| Los cinco | **Grimoire of the Five Elements** (los cinco bastones de hardmode, yunque de mitrilo) | 118 · 14 · 22 t | los cinco | **Fivefold**: cada quinto hechizo suelta los cinco elementos a la vez, al 40 % |
-| Pilar Nebulosa | **Cataclysm Staff** (1 de cada 2 Pilar Nebulosa) | 135 · 14 · 20 t | los cinco | **Attuned**: cada rayo lleva la firma del bastón de hardmode de su elemento |
-| Moon Lord | **Heart of Gaia** (el Grimorio + 15 luminita + 8 fragmentos de nebulosa, Manipulador Antiguo) | 155 · 16 · 18 t | los cinco | **Worldheart**: attuned, y fivefold con la firma de cada uno |
+| Inicio | **Ember Spark** (15 antorchas + 10 madera, mesa) | 12 · 6 · 24 t | Fuego | — |
+| Hielo | **Boreal Staff** (en la mitad de los cofres de hielo) | 21 · 6 · 26 t | Hielo | — |
+| King Slime | **Spark Rod** (1 de cada 2 King Slime) | 15 · 7 · 18 t | Rayo | — (un rayo muy rápido) |
+| Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 19 · 7 · 22 t | Viento | — |
+| Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 26 · 8 · 30 t | Tierra | — |
+| Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 39 · 9 · 28 t | Fuego | **Hellfire**: su fuego es Hellfire |
+| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cinco, por turno | — |
+| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 28 · 5 · 20 t | tu elemento activo | — (su fuego, hielo y rayo crecen con la maestría) |
+| Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 61 · 10 · 22 t | Fuego | **Phoenix**: estalla en llamas, un tercio del golpe a todo lo que hay a 5 casillas |
+| Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 68 · 11 · 24 t | Hielo | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s |
+| Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 58 · 11 · 16 t | Rayo | **Ricochet**: salta al siguiente enemigo, dos veces |
+| Piratas | **Hurricane Staff** (1 de cada 3 Capitanes Pirata / Holandés Errante) | 73 · 12 · 20 t | Viento | **Squall**: atraviesa cinco enemigos y los lanza lejos |
+| Golem | **Seismic Scepter** (1 de cada 2 Golem) | 88 · 12 · 28 t | Tierra | **Aftershock**: la ráfaga de roca el doble de ancha (6 casillas) y por la mitad del golpe |
+| Los cinco | **Grimoire of the Five Elements** (los cinco bastones de hardmode, yunque de mitrilo) | 95 · 14 · 22 t | los cinco | **Fivefold**: cada quinto hechizo suelta los cinco elementos a la vez, al 40 % |
+| Pilar Nebulosa | **Cataclysm Staff** (1 de cada 2 Pilar Nebulosa) | 114 · 14 · 20 t | los cinco | **Attuned**: cada rayo lleva la firma del bastón de hardmode de su elemento |
+| Moon Lord | **Heart of Gaia** (el Grimorio + 15 luminita + 8 fragmentos de nebulosa, Manipulador Antiguo) | 131 · 16 · 18 t | los cinco | **Worldheart**: attuned, y fivefold con la firma de cada uno |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). **Los bastones de los cinco** disparan tu elemento
 activo si eres Elementalista, y cada uno de los cinco por turno para cualquier otro.

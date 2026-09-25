@@ -28,14 +28,14 @@ $mage  = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
 
 # --- 1. The ladder ------------------------------------------------------------------------------------
 $ladder = @(
-    @{ Name = "ManaSpark";          Damage = 12; Rare = "White";    Station = "WorkBenches";          Signature = "Kindle" },
-    @{ Name = "StarlitWand";        Damage = 22; Rare = "Blue";     Station = "Anvils";               Signature = "Star Tithe" },
-    @{ Name = "WellspringTome";     Damage = 42; Rare = "Orange";   Station = "Anvils";               Signature = "Overfill" },
-    @{ Name = "ArcaneSiphon";       Damage = 58; Rare = "LightRed"; Station = "MythrilAnvil";         Signature = "Siphon" },
-    @{ Name = "RecursionScepter";   Damage = 66; Rare = "Pink";     Station = "MythrilAnvil";         Signature = "Recursion" },
-    @{ Name = "Loopstaff";          Damage = 82; Rare = "Lime";     Station = "MythrilAnvil";         Signature = "Loop" },
-    @{ Name = "BoundlessOrb";       Damage = 96; Rare = "Yellow";   Station = "MythrilAnvil";         Signature = "Singularity" },
-    @{ Name = "CodexOfTheInfinite"; Damage = 84; Rare = "Red";      Station = "LunarCraftingStation"; Signature = "Perpetual" })
+    @{ Name = "ManaSpark";          Damage = 10; Rare = "White";    Station = "WorkBenches";          Signature = "Kindle" },
+    @{ Name = "StarlitWand";        Damage = 16; Rare = "Blue";     Station = "Anvils";               Signature = "Star Tithe" },
+    @{ Name = "WellspringTome";     Damage = 35; Rare = "Orange";   Station = "Anvils";               Signature = "Overfill" },
+    @{ Name = "ArcaneSiphon";       Damage = 49; Rare = "LightRed"; Station = "MythrilAnvil";         Signature = "Siphon" },
+    @{ Name = "RecursionScepter";   Damage = 56; Rare = "Pink";     Station = "MythrilAnvil";         Signature = "Recursion" },
+    @{ Name = "Loopstaff";          Damage = 64; Rare = "Lime";     Station = "MythrilAnvil";         Signature = "Loop" },
+    @{ Name = "BoundlessOrb";       Damage = 81; Rare = "Yellow";   Station = "MythrilAnvil";         Signature = "Singularity" },
+    @{ Name = "CodexOfTheInfinite"; Damage = 71; Rare = "Red";      Station = "LunarCraftingStation"; Signature = "Perpetual" })
 $hjson = Read-File (Join-Path $repoRoot "en-US.hjson")
 $previousPerCast = 0
 foreach ($w in $ladder) {

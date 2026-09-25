@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int EnergyCost => 18;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(40, 26, ItemRarityID.Orange);
+            SetCurseDefaults(34, 26, ItemRarityID.Orange);
 
         public override void AddRecipes()
         {

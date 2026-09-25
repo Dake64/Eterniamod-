@@ -183,19 +183,19 @@ la recompensa de promoción).
 
 | Etapa | Arma (receta) | Daño · Energía · ritmo | Corrupción | Firma |
 |---|---|---|---|---|
-| Inicio | **Initiate's Grimoire** (15 madera + 10 telaraña, mesa) | 14 · 3 · 22 t | — | devuelve 2 de Energía por golpe |
-| Mal (barras) | **Void Rod** (8 barras del mal + 15 telaraña, yunque) | 20 · 6 · 24 t | — | atraviesa 3; devuelve 2 por golpe |
-| Mal (barras) | **Eclipse Staff** (10 barras del mal, yunque) | 10 · 2 · 8 t | — | un chorro rápido: cada proyectil paga su Energía |
-| Mal (escamas) | **Forbidden Tome** (8 barras + 6 escamas/muestras, yunque) | 24 · 8 · 28 t | — | estalla al golpear (mitad de daño a 6 casillas); devuelve 2 + 1 por enemigo atrapado |
-| Infierno | **Abyssal Codex** (12 infernal + 8 obsidiana, yunque) | 40 · 18 · 26 t | — | el golpe grande de pre-HM: unos pocos lanzamientos por carga |
-| Promoción | **Cursed Apprentice Tome** (recompensa del Muro) | 34 · 3 · 20 t | +1 | devuelve 2 por golpe |
-| Primeras almas | **Grimoire of Sin** (12 mitrilo/oricalco + 6 almas de noche) | 60 · 6 · 20 t | +2 | devuelve 3 por golpe |
-| Primeras almas | **Cursed Staff** (12 mitrilo/oricalco + 10 almas de noche) | 68 · 8 · 22 t | +3 | +30 % de daño con más de 50 de Corrupción |
-| Adamantita | **Tome of the Abyss** (12 adamantita/titanio + 10 almas de noche) | 78 · 10 · 26 t | +4 | estalla al golpear, contra grupos |
-| Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 50 · 12 · 30 t | +1 por golpe | un orbe que persigue 5 s y golpea cada medio segundo; +0,4 % de daño por punto (+80 % a 200) |
-| Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 95 · 14 · 24 t | +5 | +50 % de daño con más de 150 |
-| Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 115 · 16 · 22 t | +8 | atraviesa 2; +0,3 % por punto (+60 % a 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 140 · 18 · 20 t | +10 | atraviesa 2; +0,4 % por punto (+80 %); **en la mano, el Burst ×1,5** |
+| Inicio | **Initiate's Grimoire** (15 madera + 10 telaraña, mesa) | 11 · 3 · 22 t | — | devuelve 2 de Energía por golpe |
+| Mal (barras) | **Void Rod** (8 barras del mal + 15 telaraña, yunque) | 17 · 6 · 24 t | — | atraviesa 3; devuelve 2 por golpe |
+| Mal (barras) | **Eclipse Staff** (10 barras del mal, yunque) | 8 · 2 · 8 t | — | un chorro rápido: cada proyectil paga su Energía |
+| Mal (escamas) | **Forbidden Tome** (8 barras + 6 escamas/muestras, yunque) | 20 · 8 · 28 t | — | estalla al golpear (mitad de daño a 6 casillas); devuelve 2 + 1 por enemigo atrapado |
+| Infierno | **Abyssal Codex** (12 infernal + 8 obsidiana, yunque) | 34 · 18 · 26 t | — | el golpe grande de pre-HM: unos pocos lanzamientos por carga |
+| Promoción | **Cursed Apprentice Tome** (recompensa del Muro) | 28 · 3 · 20 t | +1 | devuelve 2 por golpe |
+| Primeras almas | **Grimoire of Sin** (12 mitrilo/oricalco + 6 almas de noche) | 51 · 6 · 20 t | +2 | devuelve 3 por golpe |
+| Primeras almas | **Cursed Staff** (12 mitrilo/oricalco + 10 almas de noche) | 57 · 8 · 22 t | +3 | +30 % de daño con más de 50 de Corrupción |
+| Adamantita | **Tome of the Abyss** (12 adamantita/titanio + 10 almas de noche) | 66 · 10 · 26 t | +4 | estalla al golpear, contra grupos |
+| Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 42 · 12 · 30 t | +1 por golpe | un orbe que persigue 5 s y golpea cada medio segundo; +0,4 % de daño por punto (+80 % a 200) |
+| Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 80 · 14 · 24 t | +5 | +50 % de daño con más de 150 |
+| Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 97 · 16 · 22 t | +8 | atraviesa 2; +0,3 % por punto (+60 % a 200) |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 119 · 18 · 20 t | +10 | atraviesa 2; +0,4 % por punto (+80 %); **en la mano, el Burst ×1,5** |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). La Weak Curse le quita 1 de Energía a cada
 lanzamiento (nunca menos de 1) y la Blood Curse les suma un 10 % de daño, a cualquier Mago.

@@ -28,7 +28,7 @@ $baseStarters = @(
 $preHardmodeBest = @{
     "Melee"  = 25   # Molten Gutripper (27 until the 2026-09-24 balance pass)
     "Ranged" = 9    # Training Bow
-    "Magic"  = 10   # Apprentice Wand
+    "Magic"  = 8    # Apprentice Wand (10 until the 2026-09-25 magic pass)
     "Summon" = 8    # Training Whip
 }
 

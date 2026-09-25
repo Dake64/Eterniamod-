@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Element => -1;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(56, 24, 10, ItemRarityID.LightRed);
+            SetElementalDefaults(38, 24, 10, ItemRarityID.LightRed);
 
         // No recipe: dropped by Skeletron.
     }

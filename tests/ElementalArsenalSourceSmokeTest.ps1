@@ -9,25 +9,30 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 
 # In progression order. Element: 0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth, -1 cycle.
+# Damage climbs STAGE to stage, not staff to staff: a stage's staves come in any order (the ice
+# chests, King Slime, the clouds and the granite are the same early reach) at different speeds,
+# so every staff of a stage out-damages every staff of the stage before. What a staff is worth per
+# second -- never more than the vanilla weapon of its stage -- is MagicDps' rule (2026-09-25).
 $line = @(
-    @{ Name = "EmberSpark";             Dmg = 18;  Element = 0;  DropOnly = $false },
-    @{ Name = "BorealStaff";            Dmg = 25;  Element = 1;  DropOnly = $true  },  # ice chests
-    @{ Name = "SparkRod";               Dmg = 29;  Element = 2;  DropOnly = $true  },  # King Slime
-    @{ Name = "GaleScepter";            Dmg = 34;  Element = 3;  DropOnly = $false },
-    @{ Name = "GraniteCore";            Dmg = 40;  Element = 4;  DropOnly = $true  },  # granite
-    @{ Name = "MagmaTome";              Dmg = 47;  Element = 0;  DropOnly = $false },
-    @{ Name = "ElementalSageScepter";   Dmg = 56;  Element = -1; DropOnly = $true  },  # Skeletron
-    @{ Name = "PhoenixStaff";           Dmg = 72;  Element = 0;  DropOnly = $false },
-    @{ Name = "GlacialScepter";         Dmg = 80;  Element = 1;  DropOnly = $false },
-    @{ Name = "StormOrb";               Dmg = 88;  Element = 2;  DropOnly = $false },
-    @{ Name = "HurricaneStaff";         Dmg = 96;  Element = 3;  DropOnly = $true  },  # Pirates
-    @{ Name = "SeismicScepter";         Dmg = 104; Element = 4;  DropOnly = $true  },  # Golem
-    @{ Name = "GrimoireOfFiveElements"; Dmg = 118; Element = -1; DropOnly = $false },
-    @{ Name = "CataclysmStaff";         Dmg = 135; Element = -1; DropOnly = $true  },  # Nebula Pillar
-    @{ Name = "HeartOfGaia";            Dmg = 155; Element = -1; DropOnly = $false }
+    @{ Name = "EmberSpark";             Dmg = 12;  Stage = 0; Element = 0;  DropOnly = $false },
+    @{ Name = "BorealStaff";            Dmg = 21;  Stage = 1; Element = 1;  DropOnly = $true  },  # ice chests
+    @{ Name = "SparkRod";               Dmg = 15;  Stage = 1; Element = 2;  DropOnly = $true  },  # King Slime
+    @{ Name = "GaleScepter";            Dmg = 19;  Stage = 1; Element = 3;  DropOnly = $false },
+    @{ Name = "GraniteCore";            Dmg = 26;  Stage = 1; Element = 4;  DropOnly = $true  },  # granite
+    @{ Name = "MagmaTome";              Dmg = 39;  Stage = 2; Element = 0;  DropOnly = $false },
+    @{ Name = "ElementalSageScepter";   Dmg = 38;  Stage = 2; Element = -1; DropOnly = $true  },  # Skeletron
+    @{ Name = "PhoenixStaff";           Dmg = 61;  Stage = 3; Element = 0;  DropOnly = $false },
+    @{ Name = "GlacialScepter";         Dmg = 68;  Stage = 3; Element = 1;  DropOnly = $false },
+    @{ Name = "StormOrb";               Dmg = 58;  Stage = 3; Element = 2;  DropOnly = $false },
+    @{ Name = "HurricaneStaff";         Dmg = 73;  Stage = 3; Element = 3;  DropOnly = $true  },  # Pirates
+    @{ Name = "SeismicScepter";         Dmg = 88;  Stage = 4; Element = 4;  DropOnly = $true  },  # Golem
+    @{ Name = "GrimoireOfFiveElements"; Dmg = 95;  Stage = 4; Element = -1; DropOnly = $false },
+    @{ Name = "CataclysmStaff";         Dmg = 114; Stage = 5; Element = -1; DropOnly = $true  },  # Nebula Pillar
+    @{ Name = "HeartOfGaia";            Dmg = 131; Stage = 5; Element = -1; DropOnly = $false }
 )
 
-$previous = 0
+$stageMin = @{}
+$stageMax = @{}
 
 foreach ($entry in $line) {
     $path = Join-Path $m "$($entry.Name).cs"
@@ -58,10 +63,16 @@ foreach ($entry in $line) {
     if ($dmg -ne $entry.Dmg) {
         throw "$($entry.Name) should do $($entry.Dmg) damage but does $dmg."
     }
-    if ($dmg -le $previous) {
-        throw "$($entry.Name) ($dmg) should out-damage the previous tier ($previous)."
+    $s = $entry.Stage
+    if (!$stageMin.ContainsKey($s) -or $dmg -lt $stageMin[$s]) { $stageMin[$s] = $dmg }
+    if (!$stageMax.ContainsKey($s) -or $dmg -gt $stageMax[$s]) { $stageMax[$s] = $dmg }
+}
+$stages = @($stageMin.Keys | Sort-Object)
+for ($k = 1; $k -lt $stages.Count; $k++) {
+    $now = $stages[$k]; $before = $stages[$k - 1]
+    if ($stageMin[$now] -le $stageMax[$before]) {
+        throw "Stage $now's weakest staff ($($stageMin[$now])) should out-damage stage $before's strongest ($($stageMax[$before]))."
     }
-    $previous = $dmg
 }
 
 # --- Shared mechanic: one bolt parameterized by element ----------------------

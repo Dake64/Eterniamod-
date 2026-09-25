@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Element => 3;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(34, 22, 7, ItemRarityID.Green, 14f);
+            SetElementalDefaults(19, 22, 7, ItemRarityID.Green, 14f);
 
         public override void AddRecipes()
         {

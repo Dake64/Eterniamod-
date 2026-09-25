@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Glacier;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(80, 24, 11, ItemRarityID.Lime);
+            SetElementalDefaults(68, 24, 11, ItemRarityID.Lime);
 
         public override void AddRecipes()
         {

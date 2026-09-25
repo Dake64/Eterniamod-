@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Ricochet;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(88, 16, 11, ItemRarityID.Lime, 16f);
+            SetElementalDefaults(58, 16, 11, ItemRarityID.Lime, 16f);
 
         public override void AddRecipes()
         {

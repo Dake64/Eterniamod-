@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             corruption > 150 ? 1.5f : 1f;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(95, 24, ItemRarityID.Yellow);
+            SetCurseDefaults(80, 24, ItemRarityID.Yellow);
 
         public override void AddRecipes()
         {

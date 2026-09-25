@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Hellfire;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(47, 28, 9, ItemRarityID.Orange);
+            SetElementalDefaults(39, 28, 9, ItemRarityID.Orange);
 
         public override void AddRecipes()
         {

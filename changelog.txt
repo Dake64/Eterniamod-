@@ -44,6 +44,11 @@
   Corruptor's Ripper 22 -> 16, Bonewarden Sabre 24 -> 19, Soulforged Sabre 46 -> 30, Bloodletter
   Blade 42 -> 30, Quicksilver Fang 44 -> 32 (its two fangs 60% each), Soulforged Greatsaber
   92 -> 70, and a few smaller cuts.
+- Mage weapon balance, from playtesting: every mage weapon of the mod hits less. None does more
+  damage per second than the vanilla magic weapon of its stage any more, and each lost at least
+  15%. The Spark Rod (King Slime's) 29 -> 15 -- it did twice a Diamond Staff -- Gale Scepter
+  34 -> 19, Granite Core 40 -> 26, Elemental Sage Scepter 56 -> 38, Starlit Wand 22 -> 16,
+  Storm Orb 88 -> 58, Hurricane Staff 96 -> 73, Loopstaff 82 -> 64, and the rest 15-20% less.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

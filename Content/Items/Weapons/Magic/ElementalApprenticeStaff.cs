@@ -21,7 +21,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 34;
+            Item.damage = 28;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 5;
             Item.useTime = 20;

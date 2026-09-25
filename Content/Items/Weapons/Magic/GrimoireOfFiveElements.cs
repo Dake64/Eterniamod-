@@ -17,7 +17,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             $"every fifth cast looses all five elements at once, at {(int)(ElementalSignature.FivefoldShare * 100)}% each";
 
         public override void SetDefaults() =>
-            SetElementalDefaults(118, 22, 14, ItemRarityID.Cyan);
+            SetElementalDefaults(95, 22, 14, ItemRarityID.Cyan);
 
         public override void AddRecipes()
         {

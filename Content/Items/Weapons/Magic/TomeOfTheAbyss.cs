@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override bool AoEOnHit => true;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(78, 26, ItemRarityID.Lime);
+            SetCurseDefaults(66, 26, ItemRarityID.Lime);
 
         public override void AddRecipes()
         {

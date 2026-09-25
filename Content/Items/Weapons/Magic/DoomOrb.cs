@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            SetCurseDefaults(50, 30, ItemRarityID.Yellow, 9f);
+            SetCurseDefaults(42, 30, ItemRarityID.Yellow, 9f);
         }
 
         protected override void SpawnCurse(

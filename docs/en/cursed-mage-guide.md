@@ -185,19 +185,19 @@ reward).
 
 | Stage | Weapon (recipe) | Damage · Energy · pace | Corruption | Signature |
 |---|---|---|---|---|
-| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 14 · 3 · 22 t | — | gives 2 Energy back per hit |
-| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 20 · 6 · 24 t | — | pierces 3; gives 2 back per hit |
-| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 10 · 2 · 8 t | — | a rapid stream: every bolt pays its own Energy |
-| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 24 · 8 · 28 t | — | bursts on hit (half damage within 6 tiles); gives back 2 + 1 per enemy caught |
-| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 40 · 18 · 26 t | — | pre-hardmode's big hit: a few casts per full bar |
-| Promotion | **Cursed Apprentice Tome** (the Wall's reward) | 34 · 3 · 20 t | +1 | gives 2 back per hit |
-| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 60 · 6 · 20 t | +2 | gives 3 back per hit |
-| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 68 · 8 · 22 t | +3 | +30% damage above 50 Corruption |
-| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 78 · 10 · 26 t | +4 | bursts on hit, for groups |
-| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 50 · 12 · 30 t | +1 per hit | an orb that chases for 5 s and hits every half second; +0.4% damage per point (+80% at 200) |
-| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 95 · 14 · 24 t | +5 | +50% damage above 150 |
-| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 115 · 16 · 22 t | +8 | pierces 2; +0.3% per point (+60% at 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 140 · 18 · 20 t | +10 | pierces 2; +0.4% per point (+80%); **in hand, the Burst ×1.5** |
+| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 11 · 3 · 22 t | — | gives 2 Energy back per hit |
+| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 17 · 6 · 24 t | — | pierces 3; gives 2 back per hit |
+| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 8 · 2 · 8 t | — | a rapid stream: every bolt pays its own Energy |
+| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 20 · 8 · 28 t | — | bursts on hit (half damage within 6 tiles); gives back 2 + 1 per enemy caught |
+| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 34 · 18 · 26 t | — | pre-hardmode's big hit: a few casts per full bar |
+| Promotion | **Cursed Apprentice Tome** (the Wall's reward) | 28 · 3 · 20 t | +1 | gives 2 back per hit |
+| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 51 · 6 · 20 t | +2 | gives 3 back per hit |
+| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 57 · 8 · 22 t | +3 | +30% damage above 50 Corruption |
+| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 66 · 10 · 26 t | +4 | bursts on hit, for groups |
+| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 42 · 12 · 30 t | +1 per hit | an orb that chases for 5 s and hits every half second; +0.4% damage per point (+80% at 200) |
+| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 80 · 14 · 24 t | +5 | +50% damage above 150 |
+| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 97 · 16 · 22 t | +8 | pierces 2; +0.3% per point (+60% at 200) |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 119 · 18 · 20 t | +10 | pierces 2; +0.4% per point (+80%); **in hand, the Burst ×1.5** |
 
 Times are ticks per cast (60 = 1 s). The Weak Curse takes 1 Energy off every cast (never below
 1) and the Blood Curse adds 10% damage to them, for any Mage.
