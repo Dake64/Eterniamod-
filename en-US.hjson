@@ -2702,6 +2702,8 @@ Mods: {
 			SoulSlash.DisplayName: Soul Slash
 			BoneSpike.DisplayName: Bone Spike
 			TitanShockwave.DisplayName: Titan Shockwave
+			OverloadDrop.DisplayName: Mana Drop
+			OverloadDropBolt.DisplayName: Mana Drop Bolt
 		}
 
 		DamageClasses: {

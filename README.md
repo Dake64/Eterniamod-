@@ -19,7 +19,7 @@ The guides below are the Spanish originals.*
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. Las más
   avanzadas son las tres del Mago: el **Mago del Infinito** (el Mago de siempre, mejorado: el pozo,
-  la Sobrecarga Arcana y su eco), el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse)
+  la Sobrecarga Arcana y sus gotas de maná), el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse)
   y el **Elementalista** (los cinco elementos, la carga y sus Ultimates): el pase completo de cada uno
   está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el
   arsenal), falta jugarlos.

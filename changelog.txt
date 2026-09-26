@@ -1,4 +1,4 @@
-0.6 -- the Cursed Mage and the Elementalist are here
+0.6 -- the Cursed Mage, the Elementalist and a new Arcane Overload
 
 - FIXED: the mod's texts never loaded in 0.5 -- no item told you what it does, and names and buff
   descriptions were blank or wrong. Every tooltip, name and description is back.
@@ -28,8 +28,8 @@
   full guide is in the Discord.
 - The INFINITY arsenal: every weapon fires a bolt of its own -- a crackling spark, a spinning star,
   a wobbling droplet, a violet claw, a crystal that breaks into shards, a ring that comes back, a
-  swirling orb, three runes -- and the Overload's echo is drawn as a ghost of the shot. The Infinity
-  Tome fires pages of mana (it fired the Elementalist's fire bolt).
+  swirling orb, three runes. The Infinity Tome fires pages of mana (it fired the Elementalist's
+  fire bolt).
 - The INFINITY MAGE's mana, from playtesting: the well is its arsenal's -- the Infinity weapons
   and vanilla's fill it and carry its weight, the Overload's free casts and damage, and the echo;
   another subclass's weapons (staves, curses, necromancy) are just spells. The Infinity weapons
@@ -43,8 +43,7 @@
   bolt with each spell; your mana shields you (half of every blow is paid with mana); and when
   it closes, the drops dive at your foes and burst.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
-  Cursed Mage, Elementalist):
-  one post each in the Discord's #guides channel, and on GitHub.
+  Cursed Mage, Elementalist): one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers and each weapon's damage line wear their class's colour: Warrior red-orange,
   Ranger green, Mage blue, Summoner purple, shields gold, a crit in the deeper shade. Built in;
   if you run Colored Damage Types, its colours win.

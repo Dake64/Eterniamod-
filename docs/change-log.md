@@ -17,6 +17,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-26 - La 0.6, lista para publicar
+
+- El dueño: "ahora ya que esta preparalo para publicarlo".
+- Textos: los dos proyectiles nuevos de la Sobrecarga (`OverloadDrop`, `OverloadDropBolt`) tienen
+  nombre en `en-US.hjson` ("Mana Drop", "Mana Drop Bolt"): así tML no escribe nada en
+  `Localization/` al cargar (`LocalizationIntegrity` lo exige vacío). Eran lo único nuevo desde la
+  última carga del dueño (09-25 11:25).
+- Changelogs 0.6: la fecha es el 26-09; el título de `changelog.txt` es "0.6 -- the Cursed Mage, the
+  Elementalist and a new Arcane Overload"; se quitó "el eco se dibuja como un fantasma" (el eco
+  fantasma se retiró con las gotas); una línea rota de las guías. README: la Sobrecarga "y sus
+  gotas de maná". Workshop: 7747 caracteres.
+- El anuncio: `changelog.txt` pasa del límite de 4000 del anuncio de `discord.ps1 announce`, así
+  que hay uno corto en `docs/discord-posts/2026-09-26-0.6-announcement.md` (probado en seco: cabe y
+  menciona solo a @Release Pings). Se publica con el sí del dueño, después de subir la 0.6.
+- Compila; 175/175.
+- Lo que hace el dueño: Build + Reload; probar un momento; publicar desde tModLoader (las notas
+  son `changelog.txt`); pegar `description_workshop.txt` en la página a mano; `git push`. Después:
+  verificar la subida con `tools/tmod-inspect.ps1` y las notas de Steam, anunciar (con su sí), y
+  subir build.txt a 0.7.
+
 ## 2026-09-26 - La Sobrecarga Arcana, nueva: gotas que orbitan, responden, protegen y caen
 
 - El dueño: "yo creo q deberiamos de mejorar la habilidad del mago del infinito, porque siento que

@@ -70,7 +70,7 @@ STATE OF THE MOD (0.6) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.6 (2026-09-25)
+0.6 (2026-09-26)
 - FIXED: the mod's texts never loaded in 0.5 (no item told you what it does): every tooltip,
   name and description is back.
 - The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
@@ -82,7 +82,7 @@ CHANGELOG
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with
   signatures.
 - The INFINITY arsenal: every weapon fires a bolt of its own (a spark, a star, a droplet, a claw, a
-  crystal, a ring, an orb, runes, a page) and the echo is its ghost; the Infinity Tome fires mana
+  crystal, a ring, an orb, runes, a page); the Infinity Tome fires mana
   (it fired the Elementalist's fire bolt).
 - The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
 - Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).
