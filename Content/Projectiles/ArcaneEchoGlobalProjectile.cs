@@ -16,9 +16,9 @@ namespace Eternia.Content.Projectiles
     // ARSENAL is cast TWICE -- a copy of the same projectile, a third of the damage, a hair off
     // the line, a breath behind. It is the Overload ON THE ATTACK (the gates taught it: a power
     // state must show in numbers, on the body and on the attack, or it "does not feel" real),
-    // with the projectile's own ai, so a signature echoes as itself. Only the Infinity weapons'
-    // since 2026-09-26 (InfinityOverflow.IsArsenal): it echoed WHATEVER you cast, and a Mage
-    // filled the well with the arsenal and emptied the Overload through a vanilla nuke.
+    // with the projectile's own ai, so a bolt that was fire echoes as fire. Since 2026-09-26 only
+    // the arsenal's spells (InfinityOverflow.IsArsenal: the Infinity weapons, vanilla's, any magic
+    // weapon that is not another subclass's) -- an Elementalist's staff or a curse is never echoed.
     //
     // One echo per spell, not one per bolt of a spread (the owner's LastEchoTick), and never an
     // echo of an echo. Held beams (aiStyle 75: the Last Prism, the Charged Blaster) are left

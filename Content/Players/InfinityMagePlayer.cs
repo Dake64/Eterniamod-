@@ -17,10 +17,10 @@ using Eternia.Content.UI;
 namespace Eternia.Content.Players
 {
     // THE INFINITY MAGE: the Mage, perfected (owner, 2026-09-19: "una version mejorada del mago
-    // que ya existe"), and since 2026-09-26 the master of its own ARSENAL: the well is the Infinity
-    // weapons' (InfinityOverflow.IsArsenal).
+    // que ya existe"), and since 2026-09-26 the master of its own ARSENAL: the Infinity weapons,
+    // vanilla's, and every magic weapon that is not another subclass's (InfinityOverflow.IsArsenal).
     //
-    //   * OVERFLOW builds with every cast of an Infinity weapon (by rhythm and by weight) and
+    //   * OVERFLOW builds with every cast of the arsenal (by rhythm and by weight) and
     //     settles in silence; the fuller the well, the harder the arsenal hits.
     //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: the arsenal casts free, a quarter
     //     harder, and every one of its spells twice (ArcaneEchoGlobalProjectile) while the mana
@@ -237,7 +237,7 @@ namespace Eternia.Content.Players
             }
 
             // The fuller the well, the harder the arsenal hits: a sixth at the brim, plus the hook.
-            // Only with an Infinity weapon in hand (WellWeightBonus): the well is the arsenal's.
+            // Only with the arsenal in hand (WellWeightBonus): never another subclass's weapon.
             Player.GetDamage(DamageClass.Magic) += WellWeightBonus();
 
             // Arcane Momentum and Surging Well (deep Infinity nodes): the well at the brim
@@ -284,7 +284,7 @@ namespace Eternia.Content.Players
             }
         }
 
-        // An Infinity weapon in hand: the well's weight and the Overload reach only the arsenal.
+        // The arsenal in hand (InfinityOverflow.IsArsenal): the well's weight and the Overload reach nothing else.
         public bool WieldingArsenal => InfinityOverflow.IsArsenal(Player.HeldItem);
 
         // The well's weight on the spell in hand, for the stats and the sheet: a sixth at the

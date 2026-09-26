@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ModLoader;
 
 namespace Eternia.Content.Progression
 {
@@ -30,10 +31,12 @@ namespace Eternia.Content.Progression
     //
     // THE ARSENAL'S WELL (2026-09-26). The owner, on the Infinity Mage wielding anyone's weapons:
     // "deberias hacer que las armas del mago infinito si llenen el pozo, que tengan esa
-    // caracteristica". Since then the well is the Infinity weapons' (IsArsenal): only their casts
-    // fill it and prolong the Overload, and only they carry its weight, the Overload's free casts
-    // and damage, and the echo. Any other spell -- vanilla, a staff, a curse -- is just a spell, and
-    // the well settles while you cast it. (Until then: ANY magic weapon, the paragraph above.)
+    // caracteristica", and then "haz que tambien las armas que ya existen del vanilla sean parte
+    // del mago infinito". So the well is the Infinity Mage's ARSENAL (IsArsenal): the Infinity
+    // weapons, vanilla's magic weapons, and any magic weapon that is not ANOTHER subclass's. Only
+    // their casts fill it and prolong the Overload, and only they carry its weight, the Overload's
+    // free casts and damage, and the echo. The Elementalist's staves, the curse weapons and the
+    // Necromancer's books are just spells to it, and the well settles while you cast them.
     public static class InfinityOverflow
     {
         // --- Overflow: the resource -------------------------------------------------------
@@ -85,15 +88,31 @@ namespace Eternia.Content.Progression
         public static readonly Color OverflowColor = new Color(120, 180, 255);
         public static readonly Color OverloadColor = new Color(200, 235, 255);
 
-        // The Infinity arsenal: the eight Infinity weapons and the promotion's tome. The only
-        // weapons whose casts fill the well and carry its weight, the Overload and the echo.
-        // Every one of them says so on its tooltip.
+        // The Infinity Mage's arsenal: every magic weapon that is not another subclass's -- its own
+        // eight and the promotion's tome, vanilla's (the owner's "tambien las armas que ya existen
+        // del vanilla"), the mod's plain mage weapons. The only weapons whose casts fill the well
+        // and carry its weight, the Overload and the echo. The Infinity weapons print it on their
+        // tooltip; for an Infinity Mage, InfinityArsenalGlobalItem tells every other magic weapon
+        // whether it fills the well.
         public const string ArsenalText =
-            "INFINITY - its casts fill the Infinity Mage's well; only the Infinity weapons carry the well and the Overload";
+            "INFINITY - its casts fill the Infinity Mage's well and carry its power";
 
         public static bool IsArsenal(Item item) =>
-            item?.ModItem is Eternia.Content.Items.Weapons.Magic.InfinityWeapon
-            || item?.ModItem is Eternia.Content.Items.Weapons.Promotion.InfinityTome;
+            item != null && !item.IsAir
+            && item.DamageType.CountsAsClass(DamageClass.Magic)
+            && !IsOtherSubclassWeapon(item);
+
+        // Another subclass's weapon: the Elementalist's staves and staff, the Cursed Mage's curse
+        // weapons and tome, the Necromancer's books and grimoires, the Arcane Bard's focus. Never
+        // the Infinity Mage's well.
+        public static bool IsOtherSubclassWeapon(Item item) =>
+            item.ModItem is Eternia.Content.Items.Weapons.Magic.ElementalStaff
+            || item.ModItem is Eternia.Content.Items.Weapons.Magic.ElementalApprenticeStaff
+            || item.ModItem is Eternia.Content.Items.Weapons.Magic.CurseWeapon
+            || item.ModItem is Eternia.Content.Items.Weapons.Magic.CursedApprenticeTome
+            || item.ModItem is Eternia.Content.Items.Weapons.Summoner.BeginnerNecromancyBook
+            || item.ModItem is Eternia.Content.Items.Weapons.Summoner.SpecializedGrimoire
+            || item.ModItem is Eternia.Content.Items.Weapons.Promotion.ArcaneFocus;
 
         // What a cast of `mana` adds to the well.
         public static float GainForCast(int mana)
@@ -134,7 +153,7 @@ namespace Eternia.Content.Progression
         // What the Overload gives, for the readout and the sheet.
         public static string OverloadText(int tier)
         {
-            string text = "Arcane Overload: every Infinity spell free, a quarter harder, and cast twice";
+            string text = "Arcane Overload: your arsenal casts free, a quarter harder, and twice";
 
             if (tier >= MechanicTier.Perfected)
             {

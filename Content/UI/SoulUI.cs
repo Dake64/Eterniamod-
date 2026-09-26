@@ -979,12 +979,12 @@ namespace Eternia.Content.UI
 
                         if (infinityMage.Overloaded)
                         {
-                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- the Infinity weapons cast free, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, echoed";
+                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- your arsenal casts free, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, echoed";
                         }
 
                         return infinityMage.OverflowFull
                             ? "The well is full: open the Arcane Overload"
-                            : $"Fill the well to {(int)InfinityOverflow.Max} by casting the Infinity weapons (more per cast the more it costs)";
+                            : $"Fill the well to {(int)InfinityOverflow.Max} by casting (never another subclass's weapon; more per cast the more it costs)";
                     case "Guardian":
                         var guardian = player.GetModPlayer<GuardianPlayer>();
                         var bastion = player.GetModPlayer<GuardianSkillPlayer>();
