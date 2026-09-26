@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-26 - El arsenal del Infinito incluye las vanilla; el pozo es una gota de maná
+
+- El dueño: "haz que tambien las armas que ya existen del vanilla sean parte del mago infinito y lo
+  visual de la pasiva de la subclase sea una gota de mana y no sea un circulo".
+- `InfinityOverflow.IsArsenal` ya no es "las del Infinito": es **toda arma mágica que no sea de
+  otra subclase** (`IsOtherSubclassWeapon`: los bastones y el bastón de promoción del
+  Elementalista, las armas malditas y su tomo, los libros y grimorios del Nigromante, el foco del
+  Bardo). Entran las vanilla (lo pedido), las neutrales del mod (Apprentice Wand, Revenite,
+  Nullsteel) y las de otros mods. Todo lo demás (llenar, peso, Sobrecarga, eco) sigue la misma
+  regla, sin tocar más código.
+- `InfinityArsenalGlobalItem`: a un Mago del Infinito (y solo a él), cada arma mágica que no es
+  del Infinito le dice en el tooltip si llena su pozo ("INFINITY - its casts fill your well...")
+  o si es de otra subclase ("... it does not fill your well"). La línea de las del Infinito ahora
+  dice "fill the Infinity Mage's well and carry its power".
+- El indicador sobre la cabeza era un orbe (círculo): ahora es **una gota** (`DrawDrop`, 17 × 25
+  art pixels: una panza redonda apoyada abajo y el cono de la punta tangente a ella, anchos
+  1 1 3 5 5 7 7 9 11 11 13 13 15 15 17 … 9 5), que se llena desde abajo con su superficie clara y
+  un brillo arriba a la izquierda; el readout sube 12 px para seguir sin tapar la cabeza. Vista
+  previa dibujada con el mismo algoritmo (scratchpad `drop_preview.png`).
+- Tests: `InfinityOverflow` fija la regla (magia y no de otra subclase), la lista de subclases
+  ajenas (y que las del Infinito no estén), el GlobalItem, la gota (`DropWidth`/`DropHeight`,
+  `DrawDrop`, la geometría de la punta) y que el orbe ya no exista; mutaciones (un bastón que
+  llena, sin vanilla, sin punta) muerden. Compila; guías ES+EN y changelogs 0.6.
+- Descripción del Workshop: 7888 de 7900 caracteres (la próxima entrada tiene que comprimir otra).
+
 ## 2026-09-26 - El Mago del Infinito: el pozo es de sus armas, el maná vuelve a contar
 
 - El dueno: "el mago del infinito siento que puede a llegar tener mucho mana", "deberiamos

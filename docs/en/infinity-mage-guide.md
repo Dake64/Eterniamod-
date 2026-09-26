@@ -7,9 +7,9 @@ them.
 > Status as of 2026-09-26: **full pass done, IN PROGRESS until it's played.** The well and the
 > Overload with its echo, the Infinity branch written up to its new keystone (PERPETUUM), the
 > three-set ladder, the accessory family that fuses and the eight weapons of the arsenal with
-> their signatures are in 0.5. In 0.6: **the well is your weapons'** (only the Infinity weapons
-> fill it and carry its power), **they cost twice the mana**, and **your own max mana is
-> halved**: mana counts again, and efficiency is worth it.
+> their signatures are in 0.5. In 0.6: **the well is your weapons'** (the Infinity ones and
+> vanilla's fill it; other subclasses' don't), **the Infinity weapons cost twice the mana**,
+> **your own max mana is halved**, and the well over your head is **a drop of mana**.
 
 ---
 
@@ -21,22 +21,22 @@ you cast more and better. Your identity is:
 **cast your weapons → fill the well → a full well makes them hit harder → open the Arcane Overload →
 cast for free, stronger and TWICE.**
 
-- **Your well is your weapons':** only the **Infinity weapons** (§9: the eight of the arsenal
-  and the Infinity Tome) fill it, and only they carry its power and the Overload's. With any
-  other magic weapon (vanilla, an Elementalist staff, a curse weapon) you cast normally, but the
-  well doesn't fill and slowly drains. Every Infinity weapon says so on its tooltip (**INFINITY**).
-- **The well (OVERFLOW)** goes from 0 to 100: every cast of an Infinity weapon fills it (§4).
-  **The fuller it is, the harder your Infinity weapons hit**: up to **+15%** with the well at the
-  top.
-- **Q with a full well opens the ARCANE OVERLOAD** (§5): 5 s in which your Infinity weapons cast
-  **free**, hit **a quarter harder** and every spell **is cast twice** (the echo).
-- **Mana counts:** your weapons cost a lot of mana (twice as much since 0.6). Efficiency (the
+- **Your well is your weapons'** (your **arsenal**): the **Infinity** ones (§9: the eight and
+  the Infinity Tome), **vanilla's**, and any magic weapon that isn't another subclass's. Only
+  they fill it and carry its power and the Overload's. **Other subclasses'** weapons (the
+  Elementalist's staves, curse weapons, the Necromancer's books) you can use, but they don't fill
+  the well, and while you use them it slowly drains. Your tooltip tells you on every magic weapon.
+- **The well (OVERFLOW)** goes from 0 to 100: every cast of your arsenal fills it (§4). **The
+  fuller it is, the harder your arsenal hits**: up to **+15%** with the well at the top.
+- **Q with a full well opens the ARCANE OVERLOAD** (§5): 5 s in which your arsenal casts
+  **free**, hits **a quarter harder** and every spell **is cast twice** (the echo).
+- **Mana counts:** the Infinity weapons cost a lot of mana (twice as much since 0.6). Efficiency (the
   subclass's −15%, the family, the tree) and the refunds (Star Tithe, Siphon, Loop) are what make
   them sustainable.
 - On promotion you also get a flat **−15% mana cost and +20 max mana**.
-- You'll see all of it: over your head there's **an orb that fills** (the well) with what it's
+- You'll see all of it: over your head there's **a drop of mana that fills** (the well) with what it's
   worth right now (`+12% MAGIC DMG`), the **BRIMMING** tag at 90% and **OVERLOAD READY** at 100%;
-  in the Overload the orb turns white-blue and empties with time, showing the seconds, `FREE
+  in the Overload the drop turns white-blue and empties with time, showing the seconds, `FREE
   CASTS`, the damage and the echo. On your body: a faint shadow with the well brimming, trails
   and an outline in the Overload, and in your attack: the echo. In multiplayer the others see
   your Overload.
@@ -70,13 +70,13 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex in tabs).
 
 A well from **0 to 100**. Golden rule:
 
-> **It fills when you PAY mana for a spell of an Infinity weapon.** A spell you couldn't pay for
-> doesn't count, and neither does any other weapon's.
+> **It fills when you PAY mana for a spell of your arsenal** (the Infinity weapons, vanilla's,
+> any that isn't another subclass's). A spell you couldn't pay for doesn't count; another subclass's neither.
 
 | What | How much |
 |---|---|
-| Every cast of an Infinity weapon | **4 + 0.075 per point of mana** it costs (the 4-mana Mana Spark → 4.3; the 16-mana Wellspring Tome → 5.2; the 32-mana Codex → 6.4) |
-| Silence | after **1.5 s without casting an Infinity weapon** it starts to drop: from full to empty in about 14 s |
+| Every cast of your arsenal | **4 + 0.075 per point of mana** it costs (the 4-mana Mana Spark → 4.3; the 16-mana Wellspring Tome → 5.2; the 32-mana Codex → 6.4) |
+| Silence | after **1.5 s without casting your arsenal** it starts to drop: from full to empty in about 14 s |
 | During the Overload | **sealed**: casting doesn't fill it (the Overload already is the well opened) |
 
 **By rhythm and by weight:** a cheap weapon fills it because you cast a lot; an expensive one
@@ -87,20 +87,20 @@ Fill multipliers: Spellweaver ×1.15 and Wellspring ×1.15 (tree), Manaweave ×1
 Ring / Infinity Loop / Boundless Covenant ×1.25. What slows the drop in silence: Deep Reservoir
 ×0.8 (tree), Manaweave ×0.8, any piece of the family ×0.85.
 
-**What it's worth:** the well weighs on **your Infinity weapons** (in hand), in proportion: half a well = +7.5%, full
+**What it's worth:** the well weighs on **your arsenal** (in hand), in proportion: half a well = +7.5%, full
 = +15% (the Eternal Grimoire and the Boundless Covenant raise the cap by +5%). At **90%** it's
 **brimming** (BRIMMING): that's what the sets, several nodes and several signatures read. When it
-fills a bell rings and the orb shows **OVERLOAD READY**.
+fills a bell rings and the drop shows **OVERLOAD READY**.
 
 ## 5. The Q — the Arcane Overload
 
 **ARCANE OVERLOAD** (Q with the well at 100%), **5 s**:
 
-- **Your Infinity weapons cast free** (mana cost 0); any other weapon pays as usual.
-- **+25% magic damage** with an Infinity weapon in hand (Overcharge +10%, Boundless +10%,
+- **Your arsenal casts free** (mana cost 0); other subclasses' weapons pay as usual.
+- **+25% magic damage** with your arsenal in hand (Overcharge +10%, Boundless +10%,
   Covenant +10%).
 - **+20 mana regeneration**, whatever you hold: your mana refills while you cast for free.
-- **THE ECHO:** every spell of your Infinity weapons **is cast twice** — a copy of the same projectile, with the
+- **THE ECHO:** every spell of your arsenal **is cast twice** — a copy of the same projectile, with the
   same behaviour (a fire bolt repeats as fire), at **35%** damage, slightly off-angle and a
   moment behind. One per spell (a fan of 3 bolts gives one echo, not three), never an echo of an
   echo, and held beams (Last Prism, Charged Blaster Cannon), minions and sentries are **not**
@@ -182,8 +182,8 @@ closes.
 
 ## 9. Weapons by stage — the Infinity arsenal
 
-These eight (and the promotion's Infinity Tome) are **the only ones that fill your well** and
-carry its power and the Overload's: **pure mana** weapons, one per stage, that anyone can use,
+These eight (and the promotion's Infinity Tome) are **the heart of your arsenal** (vanilla's
+fill it too): **pure mana** weapons, one per stage, that anyone can use,
 with the **INFINITY** line and a **SIGNATURE** in their tooltip that does more inside the well.
 All of them are crafted.
 
@@ -211,9 +211,13 @@ ring that goes out and comes back, the Boundless Orb a spinning orb, the Codex t
 runes and the Infinity Tome a page of mana. In the Overload, **the echo looks like a ghost** of the
 shot.
 
-**What about vanilla weapons or other subclasses'?** You can use them, but for you they're just
-spells: **they don't fill the well**, don't get its bonus, **pay mana** in the Overload and **have
-no echo**, and while you use them the well drains. Before the Wall (no well yet) use them freely.
+**Vanilla's weapons are your arsenal too:** they fill the well, get its bonus, cast free in the
+Overload and have an echo (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade
+Typhoon, Nebula Blaze...; held beams like the Last Prism fill it but have no echo). They fill a
+little less per cast than the Infinity weapons, which weigh more. **Other subclasses' don't**
+(Elementalist staves, curse weapons, the Necromancer's books): for you they're just spells --
+**they don't fill the well**, don't get its bonus, pay mana in the Overload and have no echo --
+and while you use them the well drains.
 
 > **Which weapon works against which boss is in the Codex:** in each boss's **BY RARITY** tab,
 > the **TIME** column is how long the weapon in your hand would take to kill it.
@@ -290,16 +294,16 @@ lose its +15% while you refill it.
 ## 12. Common mistakes
 
 - ❌ **The Q does nothing** → the key isn't bound (§3).
-- ❌ **The well doesn't rise** → it only rises with **your Infinity weapons** (and when you **paid**
-  the mana). A vanilla weapon, an Elementalist staff or a curse weapon doesn't fill it (nor does a
-  spell that failed for lack of mana).
+- ❌ **The well doesn't rise** → it only rises with **your arsenal** (and when you **paid** the
+  mana). An Elementalist staff, a curse weapon or a Necromancer's book doesn't fill it (nor does a
+  spell that failed for lack of mana); every weapon's tooltip tells you.
 - ❌ **The well drops by itself** → you went more than 1.5 s without casting. Keep casting, or
   Deep Reservoir / Manaweave / the family slow it down.
 - ❌ **`OVERFLOW 87/100` shows up** → almost: the Overload asks for a **full** well.
 - ❌ **I cast in the Overload and the well didn't rise** → it's sealed on purpose: the Overload is
   the well opened. With Perpetuum, casting **extends** it.
-- ❌ **My Last Prism (or any weapon that isn't an Infinity one) has no echo** → in the Overload
-  only your Infinity weapons' spells are repeated, and only they cast free.
+- ❌ **My Last Prism has no echo** → held beams aren't repeated (the second would fight the first
+  for your hand), nor are minions, nor other subclasses' weapons.
 - ❌ **The echo didn't give me mana back** → the echo never pays: the tithe, the siphon and the
   Loop count on the original spell.
 - ❌ **You raise stats other than Infinity / Power** → the affinity decides the subclass and gives

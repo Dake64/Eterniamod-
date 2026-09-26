@@ -6,9 +6,9 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > Estado al 26-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** El pozo y la
 > Sobrecarga con su eco, la rama Infinity escrita hasta su keystone nueva (PERPETUUM), la
 > escalera de tres sets, la familia de accesorios que se funde y las ocho armas del arsenal con
-> sus firmas están en la 0.5. En la 0.6: **el pozo es de tus armas** (solo las del Infinito lo
-> llenan y reciben su fuerza), **cuestan el doble de maná** y **tu maná máximo propio es la
-> mitad**: el maná vuelve a contar y la eficiencia vale.
+> sus firmas están en la 0.5. En la 0.6: **el pozo es de tus armas** (las del Infinito y las
+> vanilla lo llenan; las de otras subclases no), **las del Infinito cuestan el doble de maná**,
+> **tu maná máximo propio es la mitad** y el pozo sobre tu cabeza es **una gota de maná**.
 
 ---
 
@@ -20,21 +20,22 @@ mejor. Tu identidad es:
 **lanzar tus armas → llenar el pozo → que el pozo lleno las haga pegar más → abrir la
 Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 
-- **Tu pozo es de tus armas:** solo las **armas del Infinito** (§9: las ocho del arsenal y el
-  Infinity Tome) lo llenan, y solo ellas reciben su fuerza y la de la Sobrecarga. Con cualquier
-  otra arma mágica (vanilla, un bastón del Elementalista, un arma maldita) lanzas normal, pero el
-  pozo no se llena y se va vaciando. Cada arma del Infinito lo dice en su tooltip (**INFINITY**).
-- **El pozo (OVERFLOW)** va de 0 a 100: cada lanzamiento de un arma del Infinito lo llena (§4).
-  **Cuanto más lleno, más pegan tus armas del Infinito**: hasta **+15 %** con el pozo al tope.
-- **La Q con el pozo lleno abre la SOBRECARGA ARCANA** (§5): 5 s en los que tus armas del
-  Infinito lanzan **gratis**, pegan un **cuarto más** y cada hechizo **se lanza dos veces** (el eco).
-- **El maná cuenta:** tus armas cuestan mucho maná (el doble desde la 0.6). La eficiencia (−15 %
-  de la subclase, la familia, el árbol) y las devoluciones (Star Tithe, Siphon, Loop) son lo que
-  las hace sostenibles.
+- **Tu pozo es de tus armas** (tu **arsenal**): las **del Infinito** (§9: las ocho y el Infinity
+  Tome), **las vanilla** y cualquier arma mágica que no sea de otra subclase. Solo ellas lo
+  llenan y reciben su fuerza y la de la Sobrecarga. Las armas de **otras subclases** (los bastones
+  del Elementalista, las armas malditas, los libros del Nigromante) las puedes usar, pero no
+  llenan el pozo y mientras las usas se va vaciando. Tu tooltip te lo dice en cada arma mágica.
+- **El pozo (OVERFLOW)** va de 0 a 100: cada lanzamiento de tu arsenal lo llena (§4). **Cuanto
+  más lleno, más pega tu arsenal**: hasta **+15 %** con el pozo al tope.
+- **La Q con el pozo lleno abre la SOBRECARGA ARCANA** (§5): 5 s en los que tu arsenal lanza
+  **gratis**, pega un **cuarto más** y cada hechizo **se lanza dos veces** (el eco).
+- **El maná cuenta:** las armas del Infinito cuestan mucho maná (el doble desde la 0.6). La
+  eficiencia (−15 % de la subclase, la familia, el árbol) y las devoluciones (Star Tithe, Siphon,
+  Loop) son lo que las hace sostenibles.
 - Al promover ganas además **−15 % de coste de maná y +20 de maná máximo** fijos.
-- Lo verás todo: sobre tu cabeza hay **un orbe que se llena** (el pozo) con lo que vale ahora
-  (`+12% MAGIC DMG`), la etiqueta **BRIMMING** al 90 % y **OVERLOAD READY** al 100 %; en la
-  Sobrecarga el orbe se vuelve blanco-azul y se vacía con el tiempo, con los segundos, `FREE
+- Lo verás todo: sobre tu cabeza hay **una gota de maná que se llena** (el pozo) con lo que vale
+  ahora (`+12% MAGIC DMG`), la etiqueta **BRIMMING** al 90 % y **OVERLOAD READY** al 100 %; en la
+  Sobrecarga la gota se vuelve blanco-azul y se vacía con el tiempo, con los segundos, `FREE
   CASTS`, el daño y el eco. En el cuerpo: una sombra tenue con el pozo rebosando, estelas y
   contorno en la Sobrecarga, y en el ataque: el eco. En multijugador los demás ven tu Sobrecarga.
 
@@ -65,13 +66,13 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex en pestañas).
 
 Pozo de **0 a 100**. Regla de oro:
 
-> **Se llena cuando PAGAS maná por un hechizo de un arma del Infinito.** Un hechizo que no pudiste
-> pagar no cuenta, y el de cualquier otra arma tampoco.
+> **Se llena cuando PAGAS maná por un hechizo de tu arsenal** (las del Infinito, las vanilla, las
+> que no son de otra subclase). Un hechizo que no pudiste pagar no cuenta; el de otra subclase tampoco.
 
 | Qué | Cuánto |
 |---|---|
-| Cada lanzamiento de un arma del Infinito | **4 + 0,075 por punto de maná** que cueste (la Mana Spark de 4 → 4,3; el Wellspring Tome de 16 → 5,2; el Codex de 32 → 6,4) |
-| Silencio | tras **1,5 s sin lanzar un arma del Infinito** empieza a bajar: de lleno a vacío en unos 14 s |
+| Cada lanzamiento de tu arsenal | **4 + 0,075 por punto de maná** que cueste (la Mana Spark de 4 → 4,3; el Wellspring Tome de 16 → 5,2; el Codex de 32 → 6,4) |
+| Silencio | tras **1,5 s sin lanzar tu arsenal** empieza a bajar: de lleno a vacío en unos 14 s |
 | Durante la Sobrecarga | **sellado**: lanzar no llena (la Sobrecarga ya es el pozo abierto) |
 
 **Por ritmo y por peso:** un arma barata lo llena porque lanzas mucho; una cara porque cada
@@ -82,20 +83,20 @@ Multiplicadores del llenado: Spellweaver ×1,15 y Wellspring ×1,15 (árbol), Ma
 (set), Siphon Ring / Infinity Loop / Boundless Covenant ×1,25. Lo que baja en silencio: Deep
 Reservoir ×0,8 (árbol), Manaweave ×0,8, cualquier pieza de la familia ×0,85.
 
-**Lo que vale:** el pozo pesa sobre **tus armas del Infinito** (en la mano), en proporción: medio pozo = +7,5 %, lleno
+**Lo que vale:** el pozo pesa sobre **tu arsenal** (en la mano), en proporción: medio pozo = +7,5 %, lleno
 = +15 % (el Eternal Grimoire y el Boundless Covenant suben el tope +5 %). Al **90 %** está
 **rebosando** (BRIMMING): ahí leen los sets, varios nodos y varias firmas. Al llenarse suena una
-campanada y el orbe marca **OVERLOAD READY**.
+campanada y la gota marca **OVERLOAD READY**.
 
 ## 5. La Q — la Sobrecarga Arcana
 
 **SOBRECARGA ARCANA** (Q con el pozo al 100 %), **5 s**:
 
-- **Tus armas del Infinito lanzan gratis** (coste de maná 0); cualquier otra arma paga normal.
-- **+25 % de daño mágico** con un arma del Infinito en la mano (Overcharge +10 %, Boundless
+- **Tu arsenal lanza gratis** (coste de maná 0); las armas de otras subclases pagan normal.
+- **+25 % de daño mágico** con tu arsenal en la mano (Overcharge +10 %, Boundless
   +10 %, Covenant +10 %).
 - **+20 de regeneración de maná**, lleves lo que lleves: el maná se rehace mientras lanzas gratis.
-- **EL ECO:** cada hechizo de tus armas del Infinito **se lanza dos veces** — una copia del mismo proyectil, con
+- **EL ECO:** cada hechizo de tu arsenal **se lanza dos veces** — una copia del mismo proyectil, con
   su mismo comportamiento (un rayo de fuego se repite como fuego), al **35 %** del daño, un
   pelo desviada y un instante detrás. Uno por hechizo (un abanico de 3 rayos da un eco, no tres),
   nunca eco de un eco, y **no** se repiten los rayos sostenidos (Last Prism, Charged Blaster
@@ -177,8 +178,8 @@ morir el pozo se vacía y la Sobrecarga se cierra.
 
 ## 9. Armas por etapa — el arsenal del Infinito
 
-Estas ocho (y el Infinity Tome de la promoción) son **las únicas que llenan tu pozo** y reciben
-su fuerza y la de la Sobrecarga: armas de **maná puro**, una por etapa, que cualquiera puede usar,
+Estas ocho (y el Infinity Tome de la promoción) son **el corazón de tu arsenal** (también lo
+llenan las vanilla): armas de **maná puro**, una por etapa, que cualquiera puede usar,
 con la línea **INFINITY** y una **FIRMA** en su tooltip que rinde más dentro del pozo. Todas
 se craftean.
 
@@ -206,9 +207,13 @@ esquirlas, el Loopstaff un anillo que va y vuelve, el Boundless Orb un orbe que 
 runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **el eco se ve como un
 fantasma** del disparo.
 
-**¿Y las armas vanilla o de otras subclases?** Se pueden usar, pero para ti son solo hechizos:
-**no llenan el pozo**, no reciben su bono, en la Sobrecarga **pagan maná** y **no tienen eco**, y
-mientras las uses el pozo baja. Antes del Muro (sin pozo todavía) úsalas sin problema.
+**Las vanilla también son tu arsenal:** llenan el pozo, reciben su bono, en la Sobrecarga lanzan
+gratis y tienen eco (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon,
+Nebula Blaze...; los rayos sostenidos como el Last Prism llenan pero no tienen eco). Llenan un
+poco menos por lanzamiento que las del Infinito, que pesan más. **Las de otras subclases no**
+(bastones del Elementalista, armas malditas, libros del Nigromante): para ti son solo hechizos
+—**no llenan el pozo**, no reciben su bono, en la Sobrecarga pagan maná y no tienen eco— y
+mientras las uses el pozo baja.
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el arma que llevas en la mano en matarlo.
@@ -285,16 +290,16 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 ## 12. Errores comunes
 
 - ❌ **La Q no hace nada** → la tecla está sin asignar (§3).
-- ❌ **El pozo no sube** → solo sube con **tus armas del Infinito** (y cuando **pagaste** el
-  maná). Una vanilla, un bastón del Elementalista o un arma maldita no llenan (ni un hechizo
-  fallido por falta de maná).
+- ❌ **El pozo no sube** → solo sube con **tu arsenal** (y cuando **pagaste** el maná). Un bastón
+  del Elementalista, un arma maldita o un libro del Nigromante no llenan (ni un hechizo fallido
+  por falta de maná); el tooltip de cada arma te lo dice.
 - ❌ **El pozo baja solo** → llevas más de 1,5 s sin lanzar. Sigue lanzando, o Deep Reservoir /
   Manaweave / la familia lo frenan.
 - ❌ **Sale `OVERFLOW 87/100`** → casi: la Sobrecarga pide el pozo **lleno**.
 - ❌ **Lancé en la Sobrecarga y el pozo no subió** → está sellado a propósito: la Sobrecarga es
   el pozo abierto. Con Perpetuum, lanzar la **alarga**.
-- ❌ **Mi Last Prism (o cualquier arma que no es del Infinito) no tiene eco** → en la Sobrecarga
-  solo se repiten los hechizos de tus armas del Infinito, y tampoco lanzan gratis las demás.
+- ❌ **Mi Last Prism no tiene eco** → los rayos sostenidos no se repiten (el segundo pelearía con
+  el primero por tu mano), ni los súbditos, ni las armas de otras subclases.
 - ❌ **El eco no me devolvió maná** → el eco nunca paga: el diezmo, el sifón y el Loop cuentan en
   el hechizo original.
 - ❌ **Subes stats que no sean Infinity / Power** → la afinidad decide la subclase y da maná;

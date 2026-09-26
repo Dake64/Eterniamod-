@@ -30,12 +30,13 @@
   a wobbling droplet, a violet claw, a crystal that breaks into shards, a ring that comes back, a
   swirling orb, three runes -- and the Overload's echo is drawn as a ghost of the shot. The Infinity
   Tome fires pages of mana (it fired the Elementalist's fire bolt).
-- The INFINITY MAGE's mana, from playtesting: the well is the arsenal's now -- only the
-  Infinity weapons (and the Infinity Tome) fill it, and only they carry its weight, the
-  Overload's free casts and damage, and the echo; any other spell is just a spell. The arsenal
-  costs twice the mana (the Codex 16 -> 32) so efficiency is worth it (Star Tithe and Siphon give
-  back twice as much), and the Infinity Mage's own max mana is halved (it stacked to about 750).
-  Nine armour pieces (Everflow, Ironknuckle, Wardplate) had no description: they have one now.
+- The INFINITY MAGE's mana, from playtesting: the well is its arsenal's -- the Infinity weapons
+  and vanilla's fill it and carry its weight, the Overload's free casts and damage, and the echo;
+  another subclass's weapons (staves, curses, necromancy) are just spells. The Infinity weapons
+  cost twice the mana (the Codex 16 -> 32) so efficiency is worth it (Star Tithe and Siphon give
+  back twice as much), the Infinity Mage's own max mana is halved (it stacked to about 750), and
+  the well over your head is a drop of mana, not an orb. Nine armour pieces (Everflow,
+  Ironknuckle, Wardplate) had no description: they have one now.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
   Cursed Mage, Elementalist):
   one post each in the Discord's #guides channel, and on GitHub.
