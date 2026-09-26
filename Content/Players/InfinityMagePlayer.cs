@@ -17,13 +17,14 @@ using Eternia.Content.UI;
 namespace Eternia.Content.Players
 {
     // THE INFINITY MAGE: the Mage, perfected (owner, 2026-09-19: "una version mejorada del mago
-    // que ya existe"). Any magic weapon in hands that never run dry.
+    // que ya existe"), and since 2026-09-26 the master of its own ARSENAL: the well is the Infinity
+    // weapons' (InfinityOverflow.IsArsenal).
     //
-    //   * OVERFLOW builds with every spell that costs mana (by rhythm and by weight) and settles
-    //     in silence; the fuller the well, the harder every spell hits.
-    //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: free casting, a quarter more
-    //     damage, and every spell cast twice (ArcaneEchoGlobalProjectile) while the mana pours
-    //     back. Plantera teaches the well to survive it in half, the Moon Lord in whole.
+    //   * OVERFLOW builds with every cast of an Infinity weapon (by rhythm and by weight) and
+    //     settles in silence; the fuller the well, the harder the arsenal hits.
+    //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: the arsenal casts free, a quarter
+    //     harder, and every one of its spells twice (ArcaneEchoGlobalProjectile) while the mana
+    //     pours back. Plantera teaches the well to survive it in half, the Moon Lord in whole.
     //
     // Numbers and words live in InfinityOverflow. The hooks below are how the tree, the sets and
     // the accessories reach the loop (the Guardian's Acc* pattern): reset every frame, re-applied
@@ -87,14 +88,16 @@ namespace Eternia.Content.Players
         // OVERFLOW
         // =================================================
 
-        // Every spell that costs mana overfills the well: by rhythm (the base) and by weight
-        // (its cost). Read here, when the mana is actually paid, not when the key is pressed --
-        // a cast refused for want of mana feeds nothing. Sealed while the Overload runs (the
-        // mana loops through the Overload itself); Perpetuum prolongs the Overload instead.
+        // Every cast of the Infinity ARSENAL overfills the well: by rhythm (the base) and by weight
+        // (its cost). Only the arsenal's since 2026-09-26 (InfinityOverflow.IsArsenal): any other
+        // spell is just a spell, and the well settles while you cast it. Read here, when the mana
+        // is actually paid, not when the key is pressed -- a cast refused for want of mana feeds
+        // nothing. Sealed while the Overload runs (the mana loops through the Overload itself);
+        // Perpetuum prolongs the Overload instead.
         public override void OnConsumeMana(Item item, int manaConsumed)
         {
             if (!IsActiveInfinityMage() || item == null || item.mana <= 0
-                || !item.DamageType.CountsAsClass(DamageClass.Magic))
+                || !InfinityOverflow.IsArsenal(item))
             {
                 return;
             }
@@ -233,18 +236,18 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // The fuller the well, the harder every spell hits: a sixth at the brim, plus the hook.
-            Player.GetDamage(DamageClass.Magic) +=
-                InfinityOverflow.WeightBonus(Overflow, InfinityOverflow.BrimDamage + AccBrimDamage);
+            // The fuller the well, the harder the arsenal hits: a sixth at the brim, plus the hook.
+            // Only with an Infinity weapon in hand (WellWeightBonus): the well is the arsenal's.
+            Player.GetDamage(DamageClass.Magic) += WellWeightBonus();
 
             // Arcane Momentum and Surging Well (deep Infinity nodes): the well at the brim
-            // regenerates you; the well half full and up hits a tenth harder.
+            // regenerates you; the well half full and up hits a tenth harder -- with the arsenal.
             if (Brimming && HasInfinityPassive("Arcane Momentum"))
             {
                 Player.manaRegenBonus += 5;
             }
 
-            if (Overflow >= InfinityOverflow.Max * 0.5f && HasInfinityPassive("Surging Well"))
+            if (WieldingArsenal && Overflow >= InfinityOverflow.Max * 0.5f && HasInfinityPassive("Surging Well"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.10f;
             }
@@ -260,11 +263,14 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // ARCANE OVERLOAD: free casting, a quarter harder (plus the hook and Overcharge, a
-            // deep Infinity node), the mana pouring back.
-            Player.manaCost = 0f;
-            Player.GetDamage(DamageClass.Magic) +=
-                InfinityOverflow.OverloadDamage + AccOverloadPower + (HasInfinityPassive("Overcharge") ? 0.10f : 0f);
+            // ARCANE OVERLOAD: the arsenal casts free and a quarter harder (plus the hook and
+            // Overcharge, a deep Infinity node); the mana pours back whatever you hold.
+            if (WieldingArsenal)
+            {
+                Player.manaCost = 0f;
+                Player.GetDamage(DamageClass.Magic) += OverloadDamageBonus();
+            }
+
             Player.manaRegenBonus += InfinityOverflow.OverloadManaRegen;
 
             // THE TRANSFORMATION: the body shows the Overload -- afterimages when you move and the
@@ -278,10 +284,26 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The Overload's damage share as the stats see it, for the sheet and the readout.
+        // An Infinity weapon in hand: the well's weight and the Overload reach only the arsenal.
+        public bool WieldingArsenal => InfinityOverflow.IsArsenal(Player.HeldItem);
+
+        // The well's weight on the spell in hand, for the stats and the sheet: a sixth at the
+        // brim plus the hook, with the arsenal; nothing on any other weapon.
+        public float WellWeightBonus()
+        {
+            if (!WieldingArsenal)
+            {
+                return 0f;
+            }
+
+            return InfinityOverflow.WeightBonus(Overflow, InfinityOverflow.BrimDamage + AccBrimDamage);
+        }
+
+        // The Overload's damage share as the stats see it, for the sheet and the readout: open,
+        // with the arsenal in hand.
         public float OverloadDamageBonus()
         {
-            if (!Overloaded)
+            if (!Overloaded || !WieldingArsenal)
             {
                 return 0f;
             }

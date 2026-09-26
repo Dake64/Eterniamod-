@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 using Terraria;
 using Terraria.DataStructures;
@@ -46,6 +48,16 @@ namespace Eternia.Content.Items.Weapons.Promotion
         {
             Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, ManaBolt.Page);
             return false;
+        }
+
+        // Part of the arsenal: its pages fill the well (InfinityOverflow.IsArsenal).
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            base.ModifyTooltips(tooltips);
+            tooltips.Add(new TooltipLine(Mod, "EterniaInfinityArsenal", InfinityOverflow.ArsenalText)
+            {
+                OverrideColor = InfinityOverflow.OverflowColor
+            });
         }
     }
 }

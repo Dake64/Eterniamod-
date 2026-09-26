@@ -573,10 +573,10 @@ namespace Eternia.Content.UI
                         parts.Add("Gates (open)", gates.GateDamageBonus * 100f);
                     }
 
-                    // The Infinity Mage: the well's weight and the Overload (InfinityMagePlayer.PostUpdateEquips).
+                    // The Infinity Mage: the well's weight and the Overload, with the arsenal in hand (InfinityMagePlayer.PostUpdateEquips).
                     if (isInfinity)
                     {
-                        parts.Add("Overflow (the well)", InfinityOverflow.WeightBonus(infinity.Overflow, InfinityOverflow.BrimDamage + infinity.AccBrimDamage) * 100f);
+                        parts.Add("Overflow (the well)", infinity.WellWeightBonus() * 100f);
                         parts.Add("Overload (open)", infinity.OverloadDamageBonus() * 100f);
                     }
 
@@ -643,7 +643,7 @@ namespace Eternia.Content.UI
                     parts.Add("Milestones", MilestoneManaCost(Subclass, m) * 100f);
 
                     // Overloaded, every spell is free: the whole cost, whatever it was, is the Overload's.
-                    if (isInfinity && infinity.Overloaded)
+                    if (isInfinity && infinity.Overloaded && infinity.WieldingArsenal)
                     {
                         parts.Add("Overload (open)", -100f);
                     }
@@ -979,12 +979,12 @@ namespace Eternia.Content.UI
 
                         if (infinityMage.Overloaded)
                         {
-                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- free casts, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, every spell echoed";
+                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- the Infinity weapons cast free, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, echoed";
                         }
 
                         return infinityMage.OverflowFull
                             ? "The well is full: open the Arcane Overload"
-                            : $"Fill the well to {(int)InfinityOverflow.Max} by casting (more per cast the more it costs)";
+                            : $"Fill the well to {(int)InfinityOverflow.Max} by casting the Infinity weapons (more per cast the more it costs)";
                     case "Guardian":
                         var guardian = player.GetModPlayer<GuardianPlayer>();
                         var bastion = player.GetModPlayer<GuardianSkillPlayer>();

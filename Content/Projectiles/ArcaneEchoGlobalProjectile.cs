@@ -12,13 +12,13 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
-    // THE ECHO: while the Arcane Overload runs, every spell the Infinity Mage casts is cast
-    // TWICE -- a copy of the same projectile, a third of the damage, a hair off the line, a
-    // breath behind. It is the Overload ON THE ATTACK (the gates taught it: a power state must
-    // show in numbers, on the body and on the attack, or it "does not feel" real), and it is
-    // what makes the subclass the Mage improved rather than a mage with a gimmick: it echoes
-    // WHATEVER you cast -- a vanilla Water Bolt, the mod's staves, a Razorblade Typhoon -- with
-    // the projectile's own ai, so a bolt that was fire echoes as fire.
+    // THE ECHO: while the Arcane Overload runs, every spell the Infinity Mage casts from its
+    // ARSENAL is cast TWICE -- a copy of the same projectile, a third of the damage, a hair off
+    // the line, a breath behind. It is the Overload ON THE ATTACK (the gates taught it: a power
+    // state must show in numbers, on the body and on the attack, or it "does not feel" real),
+    // with the projectile's own ai, so a signature echoes as itself. Only the Infinity weapons'
+    // since 2026-09-26 (InfinityOverflow.IsArsenal): it echoed WHATEVER you cast, and a Mage
+    // filled the well with the arsenal and emptied the Overload through a vanilla nuke.
     //
     // One echo per spell, not one per bolt of a spread (the owner's LastEchoTick), and never an
     // echo of an echo. Held beams (aiStyle 75: the Last Prism, the Charged Blaster) are left
@@ -38,7 +38,7 @@ namespace Eternia.Content.Projectiles
                 return;
             }
 
-            if (source is not EntitySource_ItemUse)
+            if (source is not EntitySource_ItemUse use || !InfinityOverflow.IsArsenal(use.Item))
             {
                 return;
             }

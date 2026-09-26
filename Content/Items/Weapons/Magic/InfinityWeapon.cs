@@ -78,6 +78,11 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
+            // The arsenal's line: only these weapons fill the well (InfinityOverflow.IsArsenal).
+            tooltips.Add(new TooltipLine(Mod, "EterniaInfinityArsenal", InfinityOverflow.ArsenalText)
+            {
+                OverrideColor = InfinityOverflow.OverflowColor
+            });
             tooltips.Add(new TooltipLine(Mod, "EterniaInfinitySignature", $"SIGNATURE - {SignatureName}: {SignatureText}")
             {
                 OverrideColor = InfinityOverflow.OverflowColor

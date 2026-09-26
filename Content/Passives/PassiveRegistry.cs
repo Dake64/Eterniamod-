@@ -2814,7 +2814,7 @@ new List<PassiveNode>()
                 // It used to be -30% mana cost for -14% magic damage: a keystone that took
                 // damage away from a subclass whose whole loop is "spend the well and hit
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.
-                "Infinity" => "KEYSTONE - PERPETUUM: every spell cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
+                "Infinity" => "KEYSTONE - PERPETUUM: every Infinity spell cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
                 "Beast" => "KEYSTONE: +30% summon damage, but -1 minion.",
                 "Fusion" => "KEYSTONE: +2 minions, but -15% summon damage.",

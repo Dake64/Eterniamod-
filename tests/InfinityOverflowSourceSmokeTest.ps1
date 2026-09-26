@@ -1,11 +1,15 @@
 $ErrorActionPreference = "Stop"
 
 # THE INFINITY MAGE'S WELL (2026-09-19, the Infinity Mage pass). Owner: "que esta subclase sea una
-# version mejorada del mago que ya existe" -- the plain Mage, perfected: any magic weapon in hands
-# that never run dry. OVERFLOW fills with every spell that costs mana (by rhythm and by weight)
-# and settles in silence; the fuller the well, the harder every spell hits. Full, the skill key
-# opens the ARCANE OVERLOAD: free casts, a quarter harder, every spell echoed, for five seconds;
-# Plantera teaches the well to survive it in half, the Moon Lord in whole. What has to stay true:
+# version mejorada del mago que ya existe" -- the plain Mage, perfected. Since 2026-09-26 the well is
+# its ARSENAL's ("deberias hacer que las armas del mago infinito si llenen el pozo, que tengan esa
+# caracteristica"): OVERFLOW fills with every cast of an Infinity weapon (by rhythm and by weight)
+# and settles in silence; the fuller the well, the harder the arsenal hits. Full, the skill key
+# opens the ARCANE OVERLOAD: the arsenal casts free, a quarter harder, every spell echoed, for five
+# seconds; Plantera teaches the well to survive it in half, the Moon Lord in whole. What has to
+# stay true:
+#   - only the arsenal (InfinityOverflow.IsArsenal: the Infinity weapons and the Infinity Tome)
+#     fills the well, carries its weight and the Overload, and is echoed;
 #   - the numbers live in ONE place (InfinityOverflow) and the mechanic reads them from there;
 #   - the well fills when mana is PAID (OnConsumeMana), never when the key is merely pressed,
 #     and it is sealed while the Overload runs;
@@ -80,7 +84,18 @@ if ($mage -notmatch 'InfinityOverflow\.CooldownFor\(tier\)' -or $mage -notmatch 
 # --- 2. The well fills when mana is PAID, sealed under the Overload ------------------------------
 $consume = [regex]::Match($mage, 'public override void OnConsumeMana\(Item item, int manaConsumed\)([\s\S]+?)\n        \}').Groups[1].Value
 if (-not $consume) { throw "InfinityMagePlayer fills the well in OnConsumeMana (when the mana is actually paid)." }
-if ($consume -notmatch 'item\.DamageType\.CountsAsClass\(DamageClass\.Magic\)') { throw "Only a MAGIC spell feeds the well." }
+if ($consume -notmatch '\|\| !InfinityOverflow\.IsArsenal\(item\)\)') { throw "Only the Infinity ARSENAL feeds the well (2026-09-26): any other spell is just a spell." }
+if ($consume -match 'CountsAsClass\(DamageClass\.Magic\)') { throw "The well no longer takes any magic spell: the arsenal decides (InfinityOverflow.IsArsenal)." }
+if ($numbers -notmatch 'public static bool IsArsenal\(Item item\) =>\s*item\?\.ModItem is Eternia\.Content\.Items\.Weapons\.Magic\.InfinityWeapon\s*\|\| item\?\.ModItem is Eternia\.Content\.Items\.Weapons\.Promotion\.InfinityTome;') {
+    throw "The arsenal is the Infinity weapons and the Infinity Tome (InfinityOverflow.IsArsenal)."
+}
+# Every weapon of the arsenal says so on its tooltip.
+$base = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Magic\InfinityWeapon.cs")
+$tome = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Promotion\InfinityTome.cs")
+foreach ($pair in @(@('InfinityWeapon', $base), @('InfinityTome', $tome))) {
+    if ($pair[1] -notmatch 'new TooltipLine\(Mod, "EterniaInfinityArsenal", InfinityOverflow\.ArsenalText\)') { throw "$($pair[0]) must print the arsenal's line (InfinityOverflow.ArsenalText)." }
+}
+if ($numbers -notmatch 'public const string ArsenalText =\s*"INFINITY - its casts fill the Infinity Mage''s well; only the Infinity weapons carry the well and the Overload";') { throw "The arsenal's line says what it means." }
 if ($consume -notmatch 'if \(Overloaded\)[\s\S]{0,600}return;\s*\}\s*AddOverflow\(InfinityOverflow\.GainForCast\(item\.mana\)\);') { throw "Overloaded, a cast feeds nothing (the well is sealed); otherwise it adds GainForCast." }
 if ($consume -notmatch 'PassiveRegistry\.KeystoneName\("Infinity"\)' -or $consume -notmatch 'OverloadExtended < InfinityOverflow\.KeystoneExtendCap' -or $consume -notmatch 'OverloadTicksLeft \+= InfinityOverflow\.KeystoneExtendTicks;') {
     throw "Perpetuum (the Infinity keystone) prolongs the Overload per cast, capped."
@@ -104,9 +119,19 @@ foreach ($read in @('AccOverflowGainMult;', 'InfinityOverflow\.DecayPerTick \* A
 $postUpdate = [regex]::Match($mage, 'public override void PostUpdate\(\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($postUpdate -match 'GetDamage\(|manaCost|manaRegenBonus|statManaMax2') { throw "InfinityMagePlayer.PostUpdate writes a stat; stats belong in PostUpdateEquips." }
 $equips = [regex]::Match($mage, 'public override void PostUpdateEquips\(\)([\s\S]+?)\n        \}').Groups[1].Value
-if ($equips -notmatch 'Player\.manaCost = 0f;' -or $equips -notmatch 'Player\.manaRegenBonus \+= InfinityOverflow\.OverloadManaRegen;' -or $equips -notmatch 'Player\.GetDamage\(DamageClass\.Magic\) \+=\s*InfinityOverflow\.WeightBonus') {
+if ($equips -notmatch 'Player\.manaCost = 0f;' -or $equips -notmatch 'Player\.manaRegenBonus \+= InfinityOverflow\.OverloadManaRegen;' -or $equips -notmatch 'Player\.GetDamage\(DamageClass\.Magic\) \+= WellWeightBonus\(\);') {
     throw "PostUpdateEquips carries the well's weight and the Overload's free casting, damage and regen."
 }
+# The well's weight and the Overload reach only the arsenal in hand; the mana pours back whatever you hold.
+if ($mage -notmatch 'public bool WieldingArsenal => InfinityOverflow\.IsArsenal\(Player\.HeldItem\);') { throw "WieldingArsenal reads the arsenal in hand." }
+$weight = [regex]::Match($mage, 'public float WellWeightBonus\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($weight -notmatch 'if \(!WieldingArsenal\)\s*\{\s*return 0f;\s*\}\s*return InfinityOverflow\.WeightBonus\(Overflow, InfinityOverflow\.BrimDamage \+ AccBrimDamage\);') { throw "The well weighs only on the arsenal." }
+$overloadBonus = [regex]::Match($mage, 'public float OverloadDamageBonus\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($overloadBonus -notmatch 'if \(!Overloaded \|\| !WieldingArsenal\)\s*\{\s*return 0f;') { throw "The Overload's damage is the arsenal's." }
+if ($equips -notmatch 'if \(WieldingArsenal\)\s*\{\s*Player\.manaCost = 0f;\s*Player\.GetDamage\(DamageClass\.Magic\) \+= OverloadDamageBonus\(\);\s*\}\s*Player\.manaRegenBonus \+= InfinityOverflow\.OverloadManaRegen;') {
+    throw "Overloaded, the arsenal casts free and harder; the regen is for whatever you hold."
+}
+if ($equips -notmatch 'if \(WieldingArsenal && Overflow >= InfinityOverflow\.Max \* 0\.5f && HasInfinityPassive\("Surging Well"\)\)') { throw "Surging Well weighs on the arsenal, like the well." }
 # The Overload shows on the body (a power state must show in numbers, on the body and on the attack).
 if ($equips -notmatch 'Player\.armorEffectDrawShadow = true;\s*Player\.armorEffectDrawOutlines = true;' -or $equips -notmatch 'armorEffectDrawShadowEOCShield = true;') {
     throw "The Overload shows on the body: afterimages and the outline, the dash ghosts when Perfected."
@@ -124,7 +149,7 @@ if ($mage -notmatch 'public bool Brimming => Overflow >= InfinityOverflow\.Max \
 if ($echo -notmatch 'public override bool InstancePerEntity => true;' -or $echo -notmatch 'public bool IsEcho;') { throw "The echo is a per-projectile flag." }
 $spawn = [regex]::Match($echo, 'public override void OnSpawn\(Projectile projectile, IEntitySource source\)([\s\S]+?)\n        \}').Groups[1].Value
 if ($spawn -notmatch 'if \(IsEcho \|\| projectile\.owner != Main\.myPlayer') { throw "An echo never echoes, and only the owner's client casts one." }
-if ($spawn -notmatch 'source is not EntitySource_ItemUse') { throw "Only a spell CAST (an item use) is echoed -- not a split, not a child." }
+if ($spawn -notmatch 'source is not EntitySource_ItemUse use \|\| !InfinityOverflow\.IsArsenal\(use\.Item\)') { throw "Only a spell CAST (an item use) of the ARSENAL is echoed -- not a split, not a child, not another weapon's spell." }
 if ($spawn -notmatch 'projectile\.aiStyle == ProjAIStyleID\.HeldProjectile' -or $spawn -notmatch 'projectile\.minion \|\| projectile\.sentry') { throw "Held beams, minions and sentries are never echoed." }
 if ($spawn -notmatch 'mage\.LastEchoTick == Main\.GameUpdateCount' -or $spawn -notmatch 'mage\.LastEchoTick = Main\.GameUpdateCount;') { throw "One echo per spell: a spread's bolts share a tick." }
 if ($spawn -notmatch 'projectile\.ai\[0\],\s*projectile\.ai\[1\],\s*projectile\.ai\[2\]\);') { throw "The echo carries the spell's own ai (a bolt that was fire echoes as fire)." }
@@ -162,7 +187,7 @@ $generic = Read-File (Join-Path $repoRoot "Content\UI\SubclassResourceUI.cs")
 if ($generic -match 'IsActiveInfinityMage') { throw "SubclassResourceUI must not draw the Infinity Mage's bar over the well." }
 
 # --- 9. The sheet mirrors the loop; the keystone is the mechanic's --------------------------------------------------------
-foreach ($mirror in @('parts\.Add\("Overflow \(the well\)", InfinityOverflow\.WeightBonus\(infinity\.Overflow, InfinityOverflow\.BrimDamage \+ infinity\.AccBrimDamage\) \* 100f\);', 'parts\.Add\("Overload \(open\)", infinity\.OverloadDamageBonus\(\) \* 100f\);', 'private static int SubclassMana\(string sub\) => sub switch \{ "Infinity Mage" => 40,', 'private static float SubclassManaCost\(string sub\) => sub == "Infinity Mage" \? -0\.15f : 0f;', 'private static int MilestoneMana\(string sub, int m\) => sub == "Infinity Mage" \? m \* 15 : 0;', 'private static float MilestoneManaCost\(string sub, int m\) => sub == "Infinity Mage" \? m \* -0\.02f : 0f;')) {
+foreach ($mirror in @('parts\.Add\("Overflow \(the well\)", infinity\.WellWeightBonus\(\) \* 100f\);', 'if \(isInfinity && infinity\.Overloaded && infinity\.WieldingArsenal\)','parts\.Add\("Overload \(open\)", infinity\.OverloadDamageBonus\(\) \* 100f\);', 'private static int SubclassMana\(string sub\) => sub switch \{ "Infinity Mage" => 40,', 'private static float SubclassManaCost\(string sub\) => sub == "Infinity Mage" \? -0\.15f : 0f;', 'private static int MilestoneMana\(string sub, int m\) => sub == "Infinity Mage" \? m \* 15 : 0;', 'private static float MilestoneManaCost\(string sub, int m\) => sub == "Infinity Mage" \? m \* -0\.02f : 0f;')) {
     if ($sheet -notmatch $mirror) { throw "The character sheet must mirror the Infinity Mage's loop: $mirror" }
 }
 $effects = Read-File (Join-Path $repoRoot "Content\Players\SubclassEffectsPlayer.cs")
@@ -227,7 +252,7 @@ foreach ($pair in @(
 if ($registry -notmatch '"Infinity" => "Perpetuum",') { throw "The Infinity keystone is PERPETUUM." }
 if ($registry -match '"Infinity" => "Endless Well",') { throw "Endless Well is retired, not still the keystone's name." }
 if ($registry -notmatch '\["Endless Well"\] = 5,') { throw "Endless Well must be in RetiredPassives at its old cost, or a save keeps it and its points." }
-if ($registry -notmatch 'KEYSTONE - PERPETUUM: every spell cast during the Arcane Overload prolongs it') { throw "The keystone's card must describe PERPETUUM." }
+if ($registry -notmatch 'KEYSTONE - PERPETUUM: every Infinity spell cast during the Arcane Overload prolongs it') { throw "The keystone's card must describe PERPETUUM." }
 # Writing a branch to the end deletes its generated padding; a save that spent points on one gets them back.
 if ($registry -notmatch 'private static bool IsOrphanedPathNode\(string name\)' -or $registry -notmatch 'if \(IsOrphanedPathNode\(unlocked\[i\]\)\)\s*\{\s*refund \+= 1;') {
     throw "DropRetired must refund a generated path node the registry no longer holds (Bleed/Combo/Defense/Infinity were written to the end)."
