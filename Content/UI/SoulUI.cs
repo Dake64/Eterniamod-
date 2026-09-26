@@ -979,7 +979,7 @@ namespace Eternia.Content.UI
 
                         if (infinityMage.Overloaded)
                         {
-                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- your arsenal casts free, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, echoed";
+                            return $"Overloaded: {infinityMage.OverloadTicksLeft / 60f:0.0} s left -- your arsenal casts free, +{infinityMage.OverloadDamageBonus() * 100f:0}% damage, {infinityMage.OrbitingDrops().Count} drops fire with it, your mana shields you";
                         }
 
                         return infinityMage.OverflowFull

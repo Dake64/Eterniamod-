@@ -13,7 +13,7 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Projectiles
 {
     // The Infinity arsenal's one bolt, tagged by its weapon's SIGNATURE in ai[0] (the Elemental
-    // arsenal's pattern) -- one class, so every signature, the echo and the economy stay in one
+    // arsenal's pattern) -- one class, so every signature and the economy stay in one
     // place. Since 2026-09-25 every signature also has a LOOK of its own (owner: "trataste de
     // hacer que cada arma sea unica y especial en cuestion de proyectil?" -- it was one near-white
     // dart tinted seven ways, and in flight the Mana Spark and the Arcane Siphon were the same
@@ -34,7 +34,7 @@ namespace Eternia.Content.Projectiles
     //   Loop       (Loopstaff)           a spinning ring. LOOP: flies out, curves back through the
     //                                    foes to you; caught, it hands back ai[2] mana
     //   Infinite   (Codex of the Infinite) three runes, one glyph per bolt of the fan (ai[1]),
-    //                                    standing upright -- the Codex's signature is its echo
+    //                                    standing upright -- the Codex's signature: its drops carry the whole echo
     //   Page       (Infinity Tome)       a page of the well, fluttering: the promotion's tome
     //   Orb        (Boundless Orb)       a heavy swirling orb (it fired the Codex's bolt)
     //
@@ -165,8 +165,6 @@ namespace Eternia.Content.Projectiles
             }
         }
 
-        private bool IsEcho => Projectile.GetGlobalProjectile<ArcaneEchoGlobalProjectile>().IsEcho;
-
         public override void AI()
         {
             if (Projectile.localAI[0] == 0f)
@@ -217,7 +215,7 @@ namespace Eternia.Content.Projectiles
         }
 
         // LOOP: out for a moment, then home on the owner through whatever is in the way; caught
-        // within a body's reach, it ends -- and hands half its mana back (never an echo's).
+        // within a body's reach, it ends -- and hands half its mana back.
         private void LoopAI()
         {
             Projectile.ai[1]++;
@@ -241,7 +239,7 @@ namespace Eternia.Content.Projectiles
 
             if (toOwner.Length() < 28f)
             {
-                if (Projectile.owner == Main.myPlayer && !IsEcho && Projectile.ai[2] > 0f)
+                if (Projectile.owner == Main.myPlayer && Projectile.ai[2] > 0f)
                 {
                     int mana = System.Math.Min((int)Projectile.ai[2], owner.statManaMax2 - owner.statMana);
 
@@ -321,14 +319,14 @@ namespace Eternia.Content.Projectiles
             switch (Signature)
             {
                 // STAR TITHE: a kill hands back mana, and feeds the well.
-                case Star when killed && !IsEcho:
+                case Star when killed:
                     GiveMana(owner, StarTitheMana);
                     mage.FeedOverflow(StarTitheOverflow);
                     FlyHome(target.Center, owner, DustID.GoldFlame, 7);
                     break;
 
                 // SIPHON: every hit drinks.
-                case Siphon when !IsEcho:
+                case Siphon:
                     GiveMana(owner, SiphonMana);
                     mage.FeedOverflow(SiphonOverflow);
                     SiphonThread(target.Center, owner);
@@ -505,13 +503,8 @@ namespace Eternia.Content.Projectiles
                     break;
             }
 
-            // Magic shines by itself; the ECHO is a ghost of the spell.
+            // Magic shines by itself.
             Color color = Color.White * Projectile.Opacity;
-
-            if (IsEcho)
-            {
-                color = Color.Lerp(color, InfinityOverflow.OverloadColor, 0.45f) * 0.55f;
-            }
 
             Vector2 origin = texture.Size() / 2f;
 

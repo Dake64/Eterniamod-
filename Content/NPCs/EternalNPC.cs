@@ -420,7 +420,7 @@ namespace Eternia.Content.NPCs
                 if (!NPC.downedPlantBoss)
                 {
                     return "Your spells fill the well -- never another subclass's weapon -- and the well weighs on them; full, open the Arcane " +
-                        "Overload -- they cast free, harder, every spell twice -- and it burns the whole well. When " +
+                        "Overload -- they cast free and harder, drops of mana orbit you and fire with them, your mana shields you -- and it burns the whole well. When " +
                         "Plantera falls half the well will survive it, and the key will rest half as long.";
                 }
 

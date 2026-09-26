@@ -170,7 +170,16 @@ $sprites = @(
     pal=@{ paper=(Tone 'E6DEF8' 0.2 0.25); fold=(Tone 'B8A8E0' 0.2 0.25); ink='7A9CFF' } },
  @{ n='ManaBolt_Orb'; dir=$proj; w=9; h=9; outline='0A1438'; noRim=@('glint','swirl')
     draw={ param($g) Ellipse $g 4.5 4.5 4.3 4.3 'orb'; Px $g 3 5.5 'swirl'; Px $g 4 6.3 'swirl'; Px $g 5.4 6 'swirl'; Px $g 6 4.6 'swirl'; Px $g 5.2 3.4 'swirl'; Px $g 2.4 2.4 'glint' }
-    pal=@{ orb=(Tone '3A5AD8' 0.35 0.35); swirl='A8C0FF'; glint='FFFFFF' } }
+    pal=@{ orb=(Tone '3A5AD8' 0.35 0.35); swirl='A8C0FF'; glint='FFFFFF' } },
+ # The Arcane Overload's drops (2026-09-26): a drop of mana that orbits the Infinity Mage (the
+ # readout's drop, small, tip up) and the bolt it fires -- a round head leading, a tail behind,
+ # pointing UP like every dart here.
+ @{ n='OverloadDrop'; dir=$proj; w=9; h=12; outline='143A6E'; noRim=@('shine')
+    draw={ param($g) Ellipse $g 4.5 8 4.2 3.8 'water'; Poly $g @(4.5,0.2,8.2,6.4,0.8,6.4) 'water'; Px $g 2.4 6.6 'shine'; Px $g 2.6 5.6 'shine'; Px $g 3.4 4.4 'shine' }
+    pal=@{ water=(Tone '8CC8FF' 0.4 0.35); shine='FFFFFF' } },
+ @{ n='OverloadDropBolt'; dir=$proj; w=5; h=8; outline='1A4A8A'; noRim=@('core')
+    draw={ param($g) Ellipse $g 2.5 2.4 2.3 2.2 'water'; Poly $g @(0.6,2.8,4.4,2.8,2.5,7.8) 'water'; Px $g 2 1.6 'core'; Px $g 2.5 2.6 'core' }
+    pal=@{ water=(Tone 'B8E0FF' 0.4 0.35); core='FFFFFF' } }
 )
 
 $made=@()

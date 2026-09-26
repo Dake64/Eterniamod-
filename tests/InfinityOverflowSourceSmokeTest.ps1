@@ -5,12 +5,15 @@ $ErrorActionPreference = "Stop"
 # its ARSENAL's ("deberias hacer que las armas del mago infinito si llenen el pozo, que tengan esa
 # caracteristica"): OVERFLOW fills with every cast of an Infinity weapon (by rhythm and by weight)
 # and settles in silence; the fuller the well, the harder the arsenal hits. Full, the skill key
-# opens the ARCANE OVERLOAD: the arsenal casts free, a quarter harder, every spell echoed, for five
-# seconds; Plantera teaches the well to survive it in half, the Moon Lord in whole. What has to
+# opens the ARCANE OVERLOAD: the arsenal casts free and a quarter harder for five seconds, and --
+# since 2026-09-26 ("siento que esta muy normal") -- the well bursts into DROPS that orbit you
+# (one more with every spell up to 3/4/5 by tier), fire homing bolts with every spell (the echo,
+# made visible), shield you with your mana (half of every blow) and dive at the foes when it
+# closes. Plantera teaches the well to survive it in half, the Moon Lord in whole. What has to
 # stay true:
 #   - only the arsenal (InfinityOverflow.IsArsenal: the Infinity weapons, vanilla's and any magic
 #     weapon that is not another subclass's) fills the well, carries its weight and the
-#     Overload, and is echoed;
+#     Overload, and wakes the drops;
 #   - the readout is a DROP of mana that fills (the owner: "una gota de mana y no ... un circulo");
 #   - the numbers live in ONE place (InfinityOverflow) and the mechanic reads them from there;
 #   - the well fills when mana is PAID (OnConsumeMana), never when the key is merely pressed,
@@ -19,8 +22,8 @@ $ErrorActionPreference = "Stop"
 #     every frame and read by the mechanic;
 #   - stats are written in PostUpdateEquips, never in PostUpdate (a stat written there lands a
 #     frame late and only reaches the tooltip);
-#   - a failed press SAYS why; death closes the loop; the echo is one per spell, never of an
-#     echo, never a held beam, never from a remote copy;
+#   - a failed press SAYS why; death closes the loop; the drops are spawned, fired and sent
+#     diving by the owner's client alone, and never pay anything back;
 #   - the Overload travels (packet, relay, server never trusts the claimed index) and a remote
 #     copy never decides;
 #   - the readout is a well that fills, prints no key, and the generic bar leaves the Infinity
@@ -35,7 +38,8 @@ function Read-File($path) {
 
 $numbers = Read-File (Join-Path $repoRoot "Content\Progression\InfinityOverflow.cs")
 $mage    = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
-$echo    = Read-File (Join-Path $repoRoot "Content\Projectiles\ArcaneEchoGlobalProjectile.cs")
+$drop    = Read-File (Join-Path $repoRoot "Content\Projectiles\OverloadDrop.cs")
+$dropBolt = Read-File (Join-Path $repoRoot "Content\Projectiles\OverloadDropBolt.cs")
 $ui      = Read-File (Join-Path $repoRoot "Content\UI\InfinityOverflowUI.cs")
 $mod     = Read-File (Join-Path $repoRoot "ETERNIA.cs")
 $sheet   = Read-File (Join-Path $repoRoot "Content\UI\SoulUI.cs")
@@ -110,7 +114,7 @@ $lines = Read-File (Join-Path $repoRoot "Content\Globals\InfinityArsenalGlobalIt
 if ($lines -notmatch 'GetModPlayer<InfinityMagePlayer>\(\)\.IsActiveInfinityMage\(\)' -or $lines -notmatch 'if \(InfinityOverflow\.IsOtherSubclassWeapon\(item\)\)[\s\S]{0,200}ForeignText' -or $lines -notmatch 'else if \(item\.mana > 0\)[\s\S]{0,200}FillsText') {
     throw "InfinityArsenalGlobalItem tells an Infinity Mage whether a magic weapon fills the well (another subclass's: no)."
 }
-if ($consume -notmatch 'if \(Overloaded\)[\s\S]{0,600}return;\s*\}\s*AddOverflow\(InfinityOverflow\.GainForCast\(item\.mana\)\);') { throw "Overloaded, a cast feeds nothing (the well is sealed); otherwise it adds GainForCast." }
+if ($consume -notmatch 'if \(Overloaded\)[\s\S]{0,1200}return;\s*\}\s*AddOverflow\(InfinityOverflow\.GainForCast\(item\.mana\)\);') { throw "Overloaded, a cast feeds nothing (the well is sealed); otherwise it adds GainForCast." }
 if ($consume -notmatch 'PassiveRegistry\.KeystoneName\("Infinity"\)' -or $consume -notmatch 'OverloadExtended < InfinityOverflow\.KeystoneExtendCap' -or $consume -notmatch 'OverloadTicksLeft \+= InfinityOverflow\.KeystoneExtendTicks;') {
     throw "Perpetuum (the Infinity keystone) prolongs the Overload per cast, capped."
 }
@@ -159,17 +163,42 @@ $kill = [regex]::Match($mage, 'public override void Kill\(double damage, int hit
 if ($kill -notmatch 'Overflow = 0f;' -or $kill -notmatch 'OverloadTicksLeft = 0;') { throw "Death empties the well and closes the Overload." }
 if ($mage -notmatch 'public bool Brimming => Overflow >= InfinityOverflow\.Max \* InfinityOverflow\.BrimFraction;') { throw "Brimming is the one definition of 'nine tenths full', for the sets and the nodes." }
 
-# --- 6. The echo: one per spell, never of an echo, never a held beam, only the owner's client ---------------
-if ($echo -notmatch 'public override bool InstancePerEntity => true;' -or $echo -notmatch 'public bool IsEcho;') { throw "The echo is a per-projectile flag." }
-$spawn = [regex]::Match($echo, 'public override void OnSpawn\(Projectile projectile, IEntitySource source\)([\s\S]+?)\n        \}').Groups[1].Value
-if ($spawn -notmatch 'if \(IsEcho \|\| projectile\.owner != Main\.myPlayer') { throw "An echo never echoes, and only the owner's client casts one." }
-if ($spawn -notmatch 'source is not EntitySource_ItemUse use \|\| !InfinityOverflow\.IsArsenal\(use\.Item\)') { throw "Only a spell CAST (an item use) of the ARSENAL is echoed -- not a split, not a child, not another weapon's spell." }
-if ($spawn -notmatch 'projectile\.aiStyle == ProjAIStyleID\.HeldProjectile' -or $spawn -notmatch 'projectile\.minion \|\| projectile\.sentry') { throw "Held beams, minions and sentries are never echoed." }
-if ($spawn -notmatch 'mage\.LastEchoTick == Main\.GameUpdateCount' -or $spawn -notmatch 'mage\.LastEchoTick = Main\.GameUpdateCount;') { throw "One echo per spell: a spread's bolts share a tick." }
-if ($spawn -notmatch 'projectile\.ai\[0\],\s*projectile\.ai\[1\],\s*projectile\.ai\[2\]\);') { throw "The echo carries the spell's own ai (a bolt that was fire echoes as fire)." }
-if ($spawn -notmatch 'float fraction = mage\.EchoFraction\(\);') { throw "The echo's share is the mechanic's (base + hook + Twin Cast)." }
-if ($spawn -notmatch 'is Eternia\.Content\.Items\.Weapons\.Magic\.InfinityWeapon weapon\)\s*\{\s*fraction = weapon\.EchoFractionFor\(owner, fraction\);') { throw "An Infinity weapon may say what its echo carries (the Codex: all of it)." }
-if ($echo -notmatch 'SendExtraAI' -or $echo -notmatch 'ReceiveExtraAI') { throw "The echo's look travels with the projectile." }
+# --- 6. The Overload's DROPS (2026-09-26): the owner found the Overload "muy normal" ----------------------------
+# The pale ghost copy of the spell is gone; the echo is the drops' bolts now.
+if (Test-Path (Join-Path $repoRoot "Content\Projectiles\ArcaneEchoGlobalProjectile.cs")) { throw "The ghost echo retired: the drops answer the spells (OverloadDrop / OverloadDropBolt)." }
+$bolt = Read-File (Join-Path $repoRoot "Content\Projectiles\ManaBolt.cs")
+if ($bolt -match 'IsEcho') { throw "ManaBolt has no echo copies to tell apart any more." }
+foreach ($pin in @('public const float DropShare = 0.4f;', 'public const int DropFireCooldown = 20;', 'public const float DropReach = 640f;', 'public const float FinaleShare = 0.6f;', 'public const float ManaShieldShare = 0.5f;')) {
+    if ($numbers -notmatch [regex]::Escape($pin)) { throw "InfinityOverflow must declare: $pin" }
+}
+# The crescendo's cap: three, four from Plantera, five from the Moon Lord.
+if ($numbers -notmatch 'return tier >= MechanicTier\.Perfected \? 5\s*: tier >= MechanicTier\.Deepened \? 4\s*: 3;') { throw "DropCapFor: three, four from Plantera, five from the Moon Lord." }
+# The opening: the first drop, on the owner's client.
+$overload = [regex]::Match($mage, 'private void Overload\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($overload -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{[\s\S]{0,400}AddDrop\(\);') { throw "The Overload opens with the first drop, spawned by the owner's client." }
+# Every spell of the arsenal in the Overload: the drops answer, then the crescendo adds one -- owner only.
+$consume = [regex]::Match($mage, 'public override void OnConsumeMana\(Item item, int manaConsumed\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($consume -notmatch 'if \(Player\.whoAmI == Main\.myPlayer\)\s*\{\s*lastArsenalDamage = Player\.GetWeaponDamage\(item\);\s*FireDrops\(item\);\s*AddDrop\(\);') { throw "Overloaded, each spell makes the drops fire and adds one (the owner's client)." }
+$add = [regex]::Match($mage, 'private void AddDrop\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($add -notmatch 'int cap = InfinityOverflow\.DropCapFor\(MechanicTier\.Current\(\)\);' -or $add -notmatch 'if \(drops\.Count >= cap\)') { throw "The crescendo stops at the tier's cap." }
+$fire = [regex]::Match($mage, 'private void FireDrops\(Item item\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($fire -notmatch 'float fraction = EchoFraction\(\);' -or $fire -notmatch 'fraction = weapon\.EchoFractionFor\(Player, fraction\);') { throw "The drops carry the echo's share (the hooks, Twin Cast, the Codex's whole spell)." }
+if ($fire -notmatch 'Player\.GetWeaponDamage\(item\) \* fraction \* InfinityOverflow\.DropShare' -or $fire -notmatch 'if \(drop\.localAI\[0\] > 0f\)\s*\{\s*continue;' -or $fire -notmatch 'drop\.localAI\[0\] = InfinityOverflow\.DropFireCooldown;') {
+    throw "Each ready drop fires DropShare of the echo, then rests DropFireCooldown ticks."
+}
+# The finale: the drops dive when the Overload closes; the closing is the owner's.
+$end = [regex]::Match($mage, 'private void EndOverload\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($end -notmatch '^\s*\{\s*// The finale first, while the drops still orbit\.\s*StartFinale\(\);') { throw "The finale opens the closing, while the drops still orbit." }
+$finale = [regex]::Match($mage, 'private void StartFinale\(\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($finale -notmatch 'lastArsenalDamage \* InfinityOverflow\.FinaleShare' -or $finale -notmatch 'drop\.ai\[1\] = 1f;' -or $finale -notmatch 'drop\.netUpdate = true;') { throw "The finale sends every drop diving for FinaleShare of the last spell, synced." }
+# The mana shield: half of every blow paid with mana, while overloaded.
+if ($mage -notmatch 'public override void ModifyHurt\(ref Player\.HurtModifiers modifiers\)\s*\{\s*if \(Overloaded && IsActiveInfinityMage\(\)\)\s*\{\s*modifiers\.ModifyHurtInfo \+= PayWithMana;') { throw "Overloaded, the mana shield takes every blow." }
+$shield = [regex]::Match($mage, 'private void PayWithMana\(ref Player\.HurtInfo info\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($shield -notmatch 'System\.Math\.Min\(\(int\)\(info\.Damage \* InfinityOverflow\.ManaShieldShare\), Player\.statMana\)' -or $shield -notmatch 'info\.Damage -= absorbed;\s*Player\.statMana -= absorbed;') { throw "The shield pays ManaShieldShare of the blow with mana, never more than there is." }
+# The drop's life is the owner's; orbiting it strikes nothing, diving it strikes once.
+if ($drop -notmatch 'Projectile\.friendly = Diving;' -or $drop -notmatch 'if \(Projectile\.owner == Main\.myPlayer && \(!owner\.active \|\| owner\.dead \|\| !mage\.Overloaded\)\)\s*\{\s*Projectile\.Kill\(\);') { throw "OverloadDrop: harmless while it orbits; only the owner kills it when the Overload is gone." }
+if ($drop -notmatch 'float angle = Main\.GameUpdateCount \* InfinityOverflow\.DropOrbitSpeed \+ Projectile\.ai\[0\] \* MathHelper\.TwoPi / cap;') { throw "Every client places the orbit from the drop's slot." }
+if ($dropBolt -notmatch 'InfinityMagePlayer\.NearestFoe\(Projectile\.Center, InfinityOverflow\.DropReach, null\)' -or $dropBolt -match 'GiveMana|FeedOverflow') { throw "OverloadDropBolt seeks the nearest foe and never pays anything back." }
 
 # --- 7. Multiplayer: the Overload travels; a remote copy never decides ------------------------------------------
 if ($mod -notmatch "(?m)^\s+Overload,?\s*$" -or $mod -notmatch 'case EterniaMessageType\.Overload:') { throw "EterniaMessageType.Overload and its HandlePacket case must exist." }
@@ -261,7 +290,7 @@ foreach ($pair in @(
     @{ Node = "Overcharge";       Card = "the Overload hits 10% harder";                       Code = 'HasInfinityPassive\("Overcharge"\) \? 0\.10f : 0f' },
     @{ Node = "Residual Charge";  Card = "a quarter more of the well survives the Overload";   Code = 'HasInfinityPassive\("Residual Charge"\) \? 0\.25f : 0f' },
     @{ Node = "Long Burn";        Card = "the Arcane Overload runs 25% longer";                Code = 'duration \+= InfinityOverflow\.OverloadTicks / 4;' },
-    @{ Node = "Twin Cast";        Card = "the Overload's echo carries 15% more";               Code = 'HasInfinityPassive\("Twin Cast"\) \? 0\.15f : 0f' })) {
+    @{ Node = "Twin Cast";        Card = "the Overload's echo (its drops' bolts) carries 15% more"; Code ='HasInfinityPassive\("Twin Cast"\) \? 0\.15f : 0f' })) {
     if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
     if ($mage -notmatch $pair.Code) { throw "'$($pair.Node)' promises '$($pair.Card)' but the mechanic does not do it." }
 }

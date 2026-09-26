@@ -8,8 +8,8 @@ $ErrorActionPreference = "Stop"
 #   - every signature is named, described, and DONE: the mana spark's free cast, the tithe and
 #     the siphon feeding the well through FeedOverflow (sealed under the Overload), the overfill,
 #     the recursion's shards, the loop's return and refund, the orb's singularity, the Codex's
-#     whole echo;
-#   - an echo strikes but never PAYS (no tithe, siphon or refund twice);
+#     whole echo (its drops' bolts carry the whole spell);
+#   - nothing pays twice: the Overload's drops fire their own bolts, not ManaBolts;
 #   - the singularity pulls only where NPCs are simulated and strikes only from the owner;
 #   - sprites from the generators, names in the hjson, and the promotion tome on its own art.
 
@@ -23,7 +23,7 @@ function Read-File($path) {
 $base  = Read-File (Join-Path $magic "InfinityWeapon.cs")
 $bolt  = Read-File (Join-Path $repoRoot "Content\Projectiles\ManaBolt.cs")
 $sing  = Read-File (Join-Path $repoRoot "Content\Projectiles\ManaSingularity.cs")
-$echo  = Read-File (Join-Path $repoRoot "Content\Projectiles\ArcaneEchoGlobalProjectile.cs")
+$mage2 = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
 $mage  = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
 
 # --- 1. The ladder ------------------------------------------------------------------------------------
@@ -81,13 +81,13 @@ $orb = Read-File (Join-Path $magic "BoundlessOrb.cs")
 if ($orb -notmatch 'int every = Overloaded\(player\) \? SingularityEveryOverloaded : SingularityEvery;' -or $orb -notmatch 'ModContent\.ProjectileType<ManaSingularity>\(\)') { throw "The orb looses a singularity every sixth cast, every third in the Overload." }
 $codex = Read-File (Join-Path $magic "CodexOfTheInfinite.cs")
 if ($codex -notmatch 'public override float EchoFractionFor\(Player player, float fraction\) => 1f;' -or $codex -notmatch 'for \(int i = 0; i < Bolts; i\+\+\)') { throw "The Codex fires three bolts and its echo carries the whole spell." }
-if ($echo -notmatch 'fraction = weapon\.EchoFractionFor\(owner, fraction\);') { throw "The echo asks the weapon what it carries." }
+if ($mage2 -notmatch 'fraction = weapon\.EchoFractionFor\(Player, fraction\);') { throw "The Overload's drops ask the weapon what the echo carries." }
 
-# --- 3. The well is fed through the mechanic, and an echo never pays -------------------------------------
+# --- 3. The well is fed through the mechanic; the drops' bolts are not ManaBolts, so nothing pays twice ---
 if ($mage -notmatch 'public void FeedOverflow\(float amount\)\s*\{\s*if \(!IsActiveInfinityMage\(\) \|\| Overloaded\)\s*\{\s*return;\s*\}\s*AddOverflow\(amount\);') { throw "FeedOverflow is sealed under the Overload and goes through AddOverflow (the tree's multipliers)." }
-if ($bolt -notmatch 'case Star when killed && !IsEcho:\s*GiveMana\(owner, StarTitheMana\);\s*mage\.FeedOverflow\(StarTitheOverflow\);') { throw "Star Tithe: a kill hands back mana and feeds the well -- never from an echo." }
-if ($bolt -notmatch 'case Siphon when !IsEcho:\s*GiveMana\(owner, SiphonMana\);\s*mage\.FeedOverflow\(SiphonOverflow\);') { throw "Siphon: a hit hands back mana and feeds the well -- never from an echo." }
-if ($bolt -notmatch 'Projectile\.owner == Main\.myPlayer && !IsEcho && Projectile\.ai\[2\] > 0f') { throw "A caught Loop refunds on the owner's client only, and never an echo's." }
+if ($bolt -notmatch 'case Star when killed:\s*GiveMana\(owner, StarTitheMana\);\s*mage\.FeedOverflow\(StarTitheOverflow\);') { throw "Star Tithe: a kill hands back mana and feeds the well." }
+if ($bolt -notmatch 'case Siphon:\s*GiveMana\(owner, SiphonMana\);\s*mage\.FeedOverflow\(SiphonOverflow\);') { throw "Siphon: a hit hands back mana and feeds the well." }
+if ($bolt -notmatch 'Projectile\.owner == Main\.myPlayer && Projectile\.ai\[2\] > 0f') { throw "A caught Loop refunds on the owner's client only." }
 if ($bolt -notmatch 'if \(Projectile\.owner != Main\.myPlayer\)\s*\{\s*return;\s*\}') { throw "The bolt's economy moves on the owner's client only." }
 # Signature shapes are set on EVERY client (ai travels; OnSpawn only runs where the bolt was cast).
 if ($bolt -match 'public override void OnSpawn' -or $bolt -notmatch 'if \(Projectile\.localAI\[0\] == 0f\)\s*\{\s*Projectile\.localAI\[0\] = 1f;\s*Setup\(\);') { throw "The bolt's signature shape is set on the first tick of every client, not in OnSpawn." }
@@ -153,7 +153,7 @@ foreach ($r in 0..2) {
     if ($bolt -cnotmatch ('"ETERNIA/Content/Projectiles/ManaBolt_Rune' + $r + '"')) { throw "ManaBolt loads the Codex's rune $r (ETERNIA/ prefix, case and all)." }
 }
 if ($bolt -notmatch 'public override bool PreDraw\(ref Color lightColor\)[\s\S]*?Main\.EntitySpriteDraw\(texture, Projectile\.Center \+ offset - Main\.screenPosition[\s\S]*?return false;') { throw "ManaBolt draws its own look (PreDraw returns false after drawing it)." }
-if ($bolt -notmatch 'if \(IsEcho\)\s*\{\s*color = Color\.Lerp\(color, InfinityOverflow\.OverloadColor, 0\.45f\) \* 0\.55f;') { throw "The echo is drawn as a ghost of the spell." }
+if ($bolt -match 'IsEcho') { throw "The ghost echo retired (2026-09-26): the Overload's drops fire the echo." }
 if ($spark -notmatch 'bool kindled = casts % FreeEvery == FreeEvery - 1;' -or $spark -notmatch 'player\.whoAmI, Signature, kindled \? 1f : 0f\);') { throw "The Mana Spark's free cast comes out kindled (ai[1] = 1)." }
 if ($codex -notmatch 'player\.whoAmI, Signature, i\);') { throw "Each bolt of the Codex's fan is a different rune (ai[1] = the glyph)." }
 # The promotion tome fires a page of the well -- it fired the Elementalist's fire bolt -- and says so.

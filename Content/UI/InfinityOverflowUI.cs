@@ -198,7 +198,7 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"{mage.OverloadTicksLeft / 60f:0.0} s  FREE CASTS  +{mage.OverloadDamageBonus() * 100f:0}% DMG  ECHO {mage.EchoFraction() * 100f:0}%",
+                $"{mage.OverloadTicksLeft / 60f:0.0} s  FREE CASTS  +{mage.OverloadDamageBonus() * 100f:0}% DMG  DROPS {mage.OrbitingDrops().Count}/{InfinityOverflow.DropCapFor(MechanicTier.Current())}  MANA SHIELD",
                 new Rectangle(dropX - 110, underY, DropPixelsWide + 220, 14),
                 Color.Lerp(overloadColor, Color.White, 0.35f + 0.25f * pulse),
                 0.5f);

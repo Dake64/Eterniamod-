@@ -35,7 +35,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected abstract int Signature { get; }
 
         // What the Arcane Overload's echo carries for this weapon's spells, given the
-        // mechanic's share (ArcaneEchoGlobalProjectile asks). Only the Codex changes it.
+        // mechanic's share (InfinityMagePlayer.FireDrops asks, for the Overload's drops). Only the Codex changes it.
         public virtual float EchoFractionFor(Player player, float fraction) => fraction;
 
         protected void SetInfinityDefaults(int useTime, int mana, int rare, float shootSpeed, bool staff)

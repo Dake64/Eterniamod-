@@ -162,7 +162,7 @@ namespace Eternia.Content.Systems
                     new Color(150, 220, 170)),
                 "Infinity Mage" => ("THE WELL",
                     "The Mage, perfected. Cast without end.",
-                    "Your spells fill the well -- never another subclass's weapon -- and the well weighs on them; full, press {KEY} for the Arcane Overload: they cast free, harder, and every spell twice.",
+                    "Your spells fill the well -- never another subclass's weapon -- and the well weighs on them; full, press {KEY} for the Arcane Overload: they cast free and harder, drops of mana fire with them, and your mana shields you.",
                     new Color(120, 200, 255)),
                 "Arcane Bard" => ("THE REFRAIN",
                     "Keep the song alive and it repays you.",

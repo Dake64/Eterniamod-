@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override string Texture => "ETERNIA/Content/Items/Weapons/Magic/CodexOfTheInfinite";
 
         public override string SignatureName => "Perpetual";
-        public override string SignatureText => "three bolts a cast; in the Arcane Overload its echo carries the whole spell, not a third";
+        public override string SignatureText => "three bolts a cast; in the Arcane Overload its drops' bolts carry the whole spell, not a third";
 
         protected override int Signature => ManaBolt.Infinite;
 

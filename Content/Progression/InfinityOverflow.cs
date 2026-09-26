@@ -70,8 +70,38 @@ namespace Eternia.Content.Progression
         public const float OverloadDamage = 0.25f;
         public const int OverloadManaRegen = 20;
 
-        // The echo: a second cast of the same spell, a third of the damage, a hair off the line.
+        // The echo's share of a spell: what the drops' bolts carry between them (below). It was a
+        // pale second copy of the spell until 2026-09-26.
         public const float EchoDamage = 0.35f;
+
+        // --- The Overload's DROPS (2026-09-26) -----------------------------------------------
+        // The owner: "siento que esta muy normal que solo no te haga consumir mana y te de dano".
+        // The Overload rebuilt around the well itself:
+        //   * the drop over you BURSTS into drops of mana that orbit you (OverloadDrop);
+        //   * CRESCENDO: it opens with one, every spell of the arsenal adds another -- up to three,
+        //     four from Plantera, five from the Moon Lord (DropCapFor);
+        //   * every spell of the arsenal is answered by every ready drop: a homing bolt of mana
+        //     (OverloadDropBolt) carrying DropShare of the echo -- the echo, made visible;
+        //   * a MANA SHIELD: casting is free, so your mana guards you -- half of every blow is paid
+        //     with mana while there is any (ManaShieldShare);
+        //   * the FINALE: when it closes, the drops dive at the nearest foes and burst, each for
+        //     FinaleShare of your last spell.
+        public const float DropShare = 0.4f;          // each drop's bolt: this share of the echo
+        public const int DropFireCooldown = 20;       // ticks between one drop's bolts
+        public const float DropOrbitRadius = 52f;     // three tiles and a bit
+        public const float DropOrbitSpeed = 0.05f;    // radians a tick: a turn every two seconds
+        public const float DropReach = 640f;          // forty tiles: whom a bolt or a dive seeks
+        public const float DropBoltSpeed = 12f;
+        public const float FinaleShare = 0.6f;        // each diving drop: this share of your last spell
+        public const float ManaShieldShare = 0.5f;    // half of every blow paid with mana
+
+        // How many drops can orbit at this tier: three, four from Plantera, five from the Moon Lord.
+        public static int DropCapFor(int tier)
+        {
+            return tier >= MechanicTier.Perfected ? 5
+                : tier >= MechanicTier.Deepened ? 4
+                : 3;
+        }
 
         // DEEPENED (Plantera): half the well survives the cast, the key rests half as long.
         public const float DeepenedKeep = 0.5f;
@@ -153,7 +183,7 @@ namespace Eternia.Content.Progression
         // What the Overload gives, for the readout and the sheet.
         public static string OverloadText(int tier)
         {
-            string text = "Arcane Overload: your arsenal casts free, a quarter harder, and twice";
+            string text = $"Arcane Overload: your arsenal casts free and a quarter harder, up to {DropCapFor(tier)} drops of mana orbit you and fire with it, your mana shields you";
 
             if (tier >= MechanicTier.Perfected)
             {

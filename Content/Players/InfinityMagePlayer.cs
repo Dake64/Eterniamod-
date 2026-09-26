@@ -22,9 +22,14 @@ namespace Eternia.Content.Players
     //
     //   * OVERFLOW builds with every cast of the arsenal (by rhythm and by weight) and
     //     settles in silence; the fuller the well, the harder the arsenal hits.
-    //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: the arsenal casts free, a quarter
-    //     harder, and every one of its spells twice (ArcaneEchoGlobalProjectile) while the mana
-    //     pours back. Plantera teaches the well to survive it in half, the Moon Lord in whole.
+    //   * At FULL Overflow the skill key opens ARCANE OVERLOAD: the arsenal casts free and a
+    //     quarter harder while the mana pours back, and -- since 2026-09-26, when the owner found
+    //     it "muy normal" -- the well BURSTS into drops of mana that orbit you (OverloadDrop): one
+    //     at the opening, one more with every spell up to the tier's cap (the crescendo); every
+    //     ready drop answers each spell with a homing bolt (OverloadDropBolt, the echo made
+    //     visible); your mana shields you (half of every blow); and when it closes the drops
+    //     dive at the foes and burst (the finale). Plantera teaches the well to survive it in
+    //     half, the Moon Lord in whole.
     //
     // Numbers and words live in InfinityOverflow. The hooks below are how the tree, the sets and
     // the accessories reach the loop (the Guardian's Acc* pattern): reset every frame, re-applied
@@ -66,9 +71,9 @@ namespace Eternia.Content.Players
 
         public bool Overloaded => OverloadTicksLeft > 0;
 
-        // The echo spawns one copy per spell, not one per bolt of a spread: the tick of the last
-        // echo, read by ArcaneEchoGlobalProjectile.
-        public uint LastEchoTick;
+        // The last spell of the arsenal cast in the Overload, as the weapon's damage: what the
+        // finale's drops burst for (a share of it). Owner's client only.
+        private int lastArsenalDamage;
 
         // Ticks since the last spell was paid for: the well only settles in silence.
         private int ticksSinceCast;
@@ -115,10 +120,195 @@ namespace Eternia.Content.Players
                     OverloadExtended += InfinityOverflow.KeystoneExtendTicks;
                 }
 
+                // THE DROPS: every ready drop answers the spell, then the crescendo adds one. The
+                // owner's client alone: the projectiles sync on their own.
+                if (Player.whoAmI == Main.myPlayer)
+                {
+                    lastArsenalDamage = Player.GetWeaponDamage(item);
+                    FireDrops(item);
+                    AddDrop();
+                }
+
                 return;
             }
 
             AddOverflow(InfinityOverflow.GainForCast(item.mana));
+        }
+
+        // =================================================
+        // THE OVERLOAD'S DROPS
+        // =================================================
+
+        // The drops of this player still orbiting (not diving).
+        public System.Collections.Generic.List<Projectile> OrbitingDrops()
+        {
+            var drops = new System.Collections.Generic.List<Projectile>();
+            int type = ModContent.ProjectileType<Projectiles.OverloadDrop>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile p = Main.projectile[i];
+
+                if (p.active && p.owner == Player.whoAmI && p.type == type && p.ai[1] == 0f)
+                {
+                    drops.Add(p);
+                }
+            }
+
+            return drops;
+        }
+
+        // THE CRESCENDO: a new drop in the first free slot, while there are fewer than the tier's
+        // cap (three, four from Plantera, five from the Moon Lord).
+        private void AddDrop()
+        {
+            int cap = InfinityOverflow.DropCapFor(MechanicTier.Current());
+            var drops = OrbitingDrops();
+
+            if (drops.Count >= cap)
+            {
+                return;
+            }
+
+            var taken = new bool[cap];
+
+            foreach (Projectile drop in drops)
+            {
+                int slot = (int)drop.ai[0];
+
+                if (slot >= 0 && slot < cap)
+                {
+                    taken[slot] = true;
+                }
+            }
+
+            int free = System.Array.IndexOf(taken, false);
+
+            if (free < 0)
+            {
+                return;
+            }
+
+            Projectile.NewProjectile(Player.GetSource_Misc("ArcaneOverload"), Player.MountedCenter, Vector2.Zero,
+                ModContent.ProjectileType<Projectiles.OverloadDrop>(), 0, 0f, Player.whoAmI, free, 0f, -1f);
+        }
+
+        // THE DROPS ANSWER THE SPELL: every orbiting drop that is ready fires a homing bolt of mana
+        // at the nearest foe (or where you aim) -- the echo, made visible. Each bolt carries
+        // DropShare of the echo's share of the spell (EchoFraction, or what the weapon says: the
+        // Codex, all of it); a drop fires at most every DropFireCooldown ticks, so a fast wand
+        // does not turn the drops into a storm.
+        private void FireDrops(Item item)
+        {
+            float fraction = EchoFraction();
+
+            if (item.ModItem is Eternia.Content.Items.Weapons.Magic.InfinityWeapon weapon)
+            {
+                fraction = weapon.EchoFractionFor(Player, fraction);
+            }
+
+            int damage = System.Math.Max(1, (int)(Player.GetWeaponDamage(item) * fraction * InfinityOverflow.DropShare));
+            float knockback = Player.GetWeaponKnockback(item) * 0.5f;
+            int bolt = ModContent.ProjectileType<Projectiles.OverloadDropBolt>();
+
+            foreach (Projectile drop in OrbitingDrops())
+            {
+                if (drop.localAI[0] > 0f)
+                {
+                    continue;
+                }
+
+                drop.localAI[0] = InfinityOverflow.DropFireCooldown;
+
+                NPC target = NearestFoe(drop.Center, InfinityOverflow.DropReach, null);
+                Vector2 aim = target != null ? target.Center - drop.Center : Main.MouseWorld - drop.Center;
+
+                Projectile.NewProjectile(Player.GetSource_Misc("ArcaneOverload"), drop.Center,
+                    aim.SafeNormalize(Vector2.UnitY) * InfinityOverflow.DropBoltSpeed, bolt, damage, knockback, Player.whoAmI);
+            }
+        }
+
+        // THE FINALE: the Overload closes and the drops dive at the nearest foes -- a different
+        // one each while there are enough -- and burst for FinaleShare of the last spell. With no
+        // foe in reach a drop just bursts where it is.
+        private void StartFinale()
+        {
+            int damage = System.Math.Max(1, (int)(lastArsenalDamage * InfinityOverflow.FinaleShare));
+            var claimed = new System.Collections.Generic.HashSet<int>();
+
+            foreach (Projectile drop in OrbitingDrops())
+            {
+                NPC target = NearestFoe(drop.Center, InfinityOverflow.DropReach, claimed)
+                    ?? NearestFoe(drop.Center, InfinityOverflow.DropReach, null);
+
+                if (target == null)
+                {
+                    drop.Kill();
+                    continue;
+                }
+
+                claimed.Add(target.whoAmI);
+                drop.ai[1] = 1f;
+                drop.ai[2] = target.whoAmI;
+                drop.damage = damage;
+                drop.knockBack = 3f;
+                drop.velocity = (target.Center - drop.Center).SafeNormalize(Vector2.UnitY) * 6f;
+                drop.netUpdate = true;
+            }
+        }
+
+        // The nearest foe a drop may seek from `from`, within `reach`, skipping the claimed ones.
+        public static NPC NearestFoe(Vector2 from, float reach, System.Collections.Generic.HashSet<int> skip)
+        {
+            NPC best = null;
+            float bestDistance = reach;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.CanBeChasedBy() || (skip != null && skip.Contains(i)))
+                {
+                    continue;
+                }
+
+                float distance = Vector2.Distance(npc.Center, from);
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = npc;
+                }
+            }
+
+            return best;
+        }
+
+        // THE MANA SHIELD: overloaded, casting is free, so the mana guards you -- half of every
+        // blow (after defense) is paid with mana instead of life, while there is any. The owner's
+        // client pays it; a remote copy only shows the same smaller number.
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+        {
+            if (Overloaded && IsActiveInfinityMage())
+            {
+                modifiers.ModifyHurtInfo += PayWithMana;
+            }
+        }
+
+        private void PayWithMana(ref Player.HurtInfo info)
+        {
+            int absorbed = System.Math.Min((int)(info.Damage * InfinityOverflow.ManaShieldShare), Player.statMana);
+
+            if (absorbed <= 0)
+            {
+                return;
+            }
+
+            info.Damage -= absorbed;
+            Player.statMana -= absorbed;
+
+            CombatText.NewText(Player.Hitbox, InfinityOverflow.OverflowColor, $"-{absorbed} mana");
+            ParticleBursts.Ring(Player.Center, InfinityOverflow.OverloadColor, 10f, 36f, 12, 1);
         }
 
         // A weapon's signature feeding the well directly (the Starlit Wand's tithe, the Arcane
@@ -399,6 +589,11 @@ namespace Eternia.Content.Players
 
             if (Player.whoAmI == Main.myPlayer)
             {
+                // The drop over you bursts: the first drop of the crescendo, and what the finale
+                // bursts for if no spell is cast before it closes.
+                lastArsenalDamage = InfinityOverflow.IsArsenal(Player.HeldItem) ? Player.GetWeaponDamage(Player.HeldItem) : 0;
+                AddDrop();
+
                 InfinityOverflowUI.FireOverload(tier, Player.Center);
 
                 // The other clients open the same Overload on their copy of you (MP sync).
@@ -448,6 +643,9 @@ namespace Eternia.Content.Players
         // least half; a last puff of blue.
         private void EndOverload()
         {
+            // The finale first, while the drops still orbit.
+            StartFinale();
+
             OverloadTicksLeft = 0;
             OverloadExtended = 0;
 

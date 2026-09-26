@@ -2025,7 +2025,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Twin Cast",
-        "+4% magic crit - Infinity Mage: the Overload's echo carries 15% more",
+        "+4% magic crit - Infinity Mage: the Overload's echo (its drops' bolts) carries 15% more",
         6,
         "Infinity",
         14,
