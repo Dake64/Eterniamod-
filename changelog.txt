@@ -37,6 +37,11 @@
   back twice as much), the Infinity Mage's own max mana is halved (it stacked to about 750), and
   the well over your head is a drop of mana, not an orb. Nine armour pieces (Everflow,
   Ironknuckle, Wardplate) had no description: they have one now.
+- The ARCANE OVERLOAD, rebuilt from playtesting (it was free casts and a quarter more damage,
+  with a pale echo): the drop over you bursts into drops of mana that orbit you -- one more with
+  every spell, up to 3 (4 from Plantera, 5 from the Moon Lord) -- and every drop fires a homing
+  bolt with each spell; your mana shields you (half of every blow is paid with mana); and when
+  it closes, the drops dive at your foes and burst.
 - The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
   Cursed Mage, Elementalist):
   one post each in the Discord's #guides channel, and on GitHub.

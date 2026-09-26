@@ -93,18 +93,16 @@ CHANGELOG
 - Mage weapon balance: every mage weapon hits less, none above the vanilla magic weapon of its
   stage: Spark Rod 29 -> 15, Elemental Sage Scepter 56 -> 38, Storm Orb 88 -> 58, and more.
 - Infinity Mage: its weapons and vanilla's fill the well (not other subclasses'); its own cost
-  twice the mana; its max mana is halved; the well is a drop of mana.
+  twice the mana; its max mana is halved; the well is a drop of mana. The ARCANE OVERLOAD reborn:
+  drops of mana orbit you, fire with every spell, shield you with your mana and dive at the end.
 0.5 (2026-09-23)
 - The Mage's passive tree fixed (it never drew for any Mage: "the mouse disappears"); the
   GUARDIAN finished; the Mage's tree in four routes; the INFINITY MAGE playable, still being
   balanced (the well and the Arcane Overload, its tree to PERPETUUM, three sets, a family, eight
   weapons); points spent on removed path nodes come back. Full notes on GitHub.
 0.4 (2026-09-18)
-- The GUARDIAN's pass: GUARD and the BASTION (a planted shield whose Retaliation returns what
-  it absorbed), the Defense branch to its keystone, the Rampart set, the shield family,
-  thirteen signature shields and "shield damage"; the Codex's BY RARITY tab; the YOUR FIGHT
-  card; promotions, gates and the Bastion synced in multiplayer; Boss Checklist support; the
-  menu key is P (it was M, the full map). Full notes on GitHub.
+- The GUARDIAN's pass (GUARD, the BASTION, its branch, Rampart, the shield family, thirteen
+  signature shields), BY RARITY, YOUR FIGHT, multiplayer sync, Boss Checklist. Full notes on GitHub.
 0.3 (2026-09-17)
 - The FIGHTER finished: the Remate OPENS THE GATES, like Rock Lee (five gates, a sacrifice at
   max Combo each), the Combo branch as a melee stat before the promotion, three hardmode sets,

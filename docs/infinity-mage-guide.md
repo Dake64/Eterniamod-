@@ -8,7 +8,9 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > escalera de tres sets, la familia de accesorios que se funde y las ocho armas del arsenal con
 > sus firmas están en la 0.5. En la 0.6: **el pozo es de tus armas** (las del Infinito y las
 > vanilla lo llenan; las de otras subclases no), **las del Infinito cuestan el doble de maná**,
-> **tu maná máximo propio es la mitad** y el pozo sobre tu cabeza es **una gota de maná**.
+> **tu maná máximo propio es la mitad**, el pozo sobre tu cabeza es **una gota de maná**, y la
+> **Sobrecarga es nueva**: la gota revienta en gotas que te orbitan, disparan con tus hechizos, te
+> protegen con tu maná y caen sobre los enemigos al final.
 
 ---
 
@@ -28,7 +30,9 @@ Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 - **El pozo (OVERFLOW)** va de 0 a 100: cada lanzamiento de tu arsenal lo llena (§4). **Cuanto
   más lleno, más pega tu arsenal**: hasta **+15 %** con el pozo al tope.
 - **La Q con el pozo lleno abre la SOBRECARGA ARCANA** (§5): 5 s en los que tu arsenal lanza
-  **gratis**, pega un **cuarto más** y cada hechizo **se lanza dos veces** (el eco).
+  **gratis** y pega un **cuarto más**, la gota revienta en **gotas que te orbitan** (más con cada
+  hechizo) y **disparan con cada hechizo**, tu maná te sirve de **escudo**, y al cerrarse las
+  gotas **caen sobre los enemigos**.
 - **El maná cuenta:** las armas del Infinito cuestan mucho maná (el doble desde la 0.6). La
   eficiencia (−15 % de la subclase, la familia, el árbol) y las devoluciones (Star Tithe, Siphon,
   Loop) son lo que las hace sostenibles.
@@ -36,8 +40,9 @@ Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 - Lo verás todo: sobre tu cabeza hay **una gota de maná que se llena** (el pozo) con lo que vale
   ahora (`+12% MAGIC DMG`), la etiqueta **BRIMMING** al 90 % y **OVERLOAD READY** al 100 %; en la
   Sobrecarga la gota se vuelve blanco-azul y se vacía con el tiempo, con los segundos, `FREE
-  CASTS`, el daño y el eco. En el cuerpo: una sombra tenue con el pozo rebosando, estelas y
-  contorno en la Sobrecarga, y en el ataque: el eco. En multijugador los demás ven tu Sobrecarga.
+  CASTS`, el daño, las gotas (`DROPS 3/5`) y el `MANA SHIELD`. En el cuerpo: una sombra tenue con
+  el pozo rebosando, estelas y contorno en la Sobrecarga, y a tu alrededor: las gotas. En
+  multijugador los demás ven tu Sobrecarga y tus gotas.
 
 ## 2. Cómo te conviertes en Mago del Infinito
 
@@ -90,18 +95,24 @@ campanada y la gota marca **OVERLOAD READY**.
 
 ## 5. La Q — la Sobrecarga Arcana
 
-**SOBRECARGA ARCANA** (Q con el pozo al 100 %), **5 s**:
+**SOBRECARGA ARCANA** (Q con el pozo al 100 %), **5 s**. La gota de tu cabeza **revienta**:
 
-- **Tu arsenal lanza gratis** (coste de maná 0); las armas de otras subclases pagan normal.
-- **+25 % de daño mágico** con tu arsenal en la mano (Overcharge +10 %, Boundless
-  +10 %, Covenant +10 %).
-- **+20 de regeneración de maná**, lleves lo que lleves: el maná se rehace mientras lanzas gratis.
-- **EL ECO:** cada hechizo de tu arsenal **se lanza dos veces** — una copia del mismo proyectil, con
-  su mismo comportamiento (un rayo de fuego se repite como fuego), al **35 %** del daño, un
-  pelo desviada y un instante detrás. Uno por hechizo (un abanico de 3 rayos da un eco, no tres),
-  nunca eco de un eco, y **no** se repiten los rayos sostenidos (Last Prism, Charged Blaster
-  Cannon), ni los súbditos ni las torretas. Twin Cast +15 %, Overload Core / Infinity Loop /
-  Covenant +10 %; con el **Codex of the Infinite** el eco lleva el hechizo **entero**.
+- **LAS GOTAS:** la gota se rompe en **gotas de maná que te orbitan**. Empieza con **1** y **cada
+  hechizo de tu arsenal suma otra** (el *crescendo*): hasta **3**, **4 desde Plantera**, **5 desde
+  Moon Lord**. Premia no dejar de lanzar.
+- **EL ECO, AHORA VISIBLE:** con **cada hechizo** de tu arsenal, **cada gota lista dispara un rayo
+  de maná que persigue** al enemigo más cercano (40 bloques de alcance). Cada rayo lleva el **40 %
+  del eco** (el eco es el 35 % del hechizo: cada rayo ≈ 14 %; con 5 gotas, +70 % por hechizo).
+  Cada gota descansa un tercio de segundo entre rayos. Twin Cast +15 % de eco, Overload Core /
+  Infinity Loop / Covenant +10 %; con el **Codex of the Infinite** los rayos llevan el hechizo
+  **entero** (no un tercio).
+- **ESCUDO DE MANÁ:** como tus hechizos son gratis, tu maná te protege: **la mitad de cada golpe se
+  paga con maná** en vez de vida (se ve `-X mana` y un destello). Sin maná, el golpe va a la vida.
+- **EL FINAL:** cuando la Sobrecarga se cierra, **las gotas se lanzan** contra los enemigos cercanos
+  (una a cada uno mientras haya) y **revientan**, cada una por el **60 %** de tu último hechizo.
+- **Tu arsenal lanza gratis** (coste de maná 0) y pega **+25 %** (Overcharge +10 %, Boundless
+  +10 %, Covenant +10 %); las armas de otras subclases pagan normal.
+- **+20 de regeneración de maná**, lleves lo que lleves.
 - El pozo se gasta al abrirla (lo que conserva depende del nivel, §6) y queda sellado mientras
   corre; la tecla descansa **10 s** (5 s desde Plantera).
 
@@ -113,11 +124,11 @@ Siempre te avisa qué pasa:
 
 ## 6. Los 3 niveles de tu mecánica (crecen con el mundo)
 
-| Nivel | Se desbloquea | Al abrir la Sobrecarga | Duración | Descanso de la Q |
-|---|---|---|---|---|
-| **Despierta** | Muro de Carne | **Quema el pozo entero** | 5 s | 10 s |
-| **Profunda** | Plantera | **Conserva la mitad** del pozo | 5 s | **5 s** |
-| **Perfecta** | Moon Lord | **Conserva el pozo entero** | **7,5 s** | 5 s |
+| Nivel | Se desbloquea | Al abrir la Sobrecarga | Duración | Descanso de la Q | Gotas máx. |
+|---|---|---|---|---|---|
+| **Despierta** | Muro de Carne | **Quema el pozo entero** | 5 s | 10 s | 3 |
+| **Profunda** | Plantera | **Conserva la mitad** del pozo | 5 s | **5 s** | **4** |
+| **Perfecta** | Moon Lord | **Conserva el pozo entero** | **7,5 s** | 5 s | **5** |
 
 Residual Charge (+25 %), Boundless (+25 %) y la Infinity Loop / Covenant (+15 %) suman a lo que
 se conserva. En Perfecta, con el pozo intacto y el descanso corto, **la Sobrecarga vuelve cada
@@ -151,7 +162,7 @@ Infinito promovido.
 | **Arcane Momentum** | 5 | +4 % eficiencia · rebosando, +5 regeneración de maná |
 | **Long Burn** | 6 | +10 maná · la Sobrecarga dura un 25 % más (+1,25 s) |
 | **Overcharge** | 6 | +5 % daño mágico · la Sobrecarga pega un 10 % más |
-| **Twin Cast** | 6 | +4 % crítico mágico · el eco lleva un 15 % más |
+| **Twin Cast** | 6 | +4 % crítico mágico · el eco (los rayos de las gotas) lleva un 15 % más |
 | **Wellspring** | 7 | +15 maná · el pozo se llena un 15 % más rápido |
 | **Residual Charge** | 7 | +5 % eficiencia · un cuarto más del pozo sobrevive a la Sobrecarga |
 | **Second Wind** | 7 | +4 regeneración · al cerrarse la Sobrecarga te devuelve 100 de maná |
@@ -193,10 +204,10 @@ se craftean.
 | Mecánicos | **Recursion Scepter** (12 Hallowed + 8 almas de vista) | 56 · 20 · 22 t | **RECURSION:** el rayo que mata se parte en dos esquirlas que buscan (tres con el pozo rebosando) |
 | Plantera | **Loopstaff** (14 clorofita + 6 ectoplasma) | 64 · 24 · 24 t | **LOOP:** el rayo va y **vuelve** a tu mano atravesando a los enemigos (golpea en los dos pasos); atrapado, te devuelve la mitad de su maná |
 | Golem | **Boundless Orb** (12 espectral + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** cada sexto lanzamiento suelta además una singularidad que arrastra a los enemigos (no a los jefes) y revienta por el **triple** (cada tercero en la Sobrecarga) |
-| Moon Lord | **Codex of the Infinite** (12 luminita + 10 nebulosa, Manipulador Antiguo) | 71 ×3 · 32 · 22 t | **PERPETUAL:** tres rayos en abanico; en la Sobrecarga su eco lleva el hechizo **entero** |
+| Moon Lord | **Codex of the Infinite** (12 luminita + 10 nebulosa, Manipulador Antiguo) | 71 ×3 · 32 · 22 t | **PERPETUAL:** tres rayos en abanico; en la Sobrecarga los rayos de sus gotas llevan el hechizo **entero** |
 
-Los tiempos son ticks por lanzamiento (60 = 1 s). El **eco nunca paga**: el diezmo, el sifón y
-el reembolso del Loop solo cuentan en el hechizo original, no en su copia.
+Los tiempos son ticks por lanzamiento (60 = 1 s). Los **rayos de las gotas nunca pagan**: el
+diezmo, el sifón y el reembolso del Loop solo cuentan en tus hechizos.
 
 **Cada arma dispara su propio proyectil**, para que al verla disparar sepas cuál es: la Mana Spark
 una chispa que crepita (el quinto disparo, el gratis, sale más grande), la Starlit Wand una
@@ -204,15 +215,15 @@ estrella dorada que gira (al matar, sus chispas vuelan hacia ti), el Wellspring 
 maná que tiembla (más grande con el maná lleno, y salpica), el Arcane Siphon una garra violeta (al
 golpear, un hilo de luz vuelve a tu mano), el Recursion Scepter un cristal que se rompe en
 esquirlas, el Loopstaff un anillo que va y vuelve, el Boundless Orb un orbe que gira, el Codex tres
-runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **el eco se ve como un
-fantasma** del disparo.
+runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **las gotas que te
+orbitan disparan** con cada uno.
 
 **Las vanilla también son tu arsenal:** llenan el pozo, reciben su bono, en la Sobrecarga lanzan
-gratis y tienen eco (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon,
-Nebula Blaze...; los rayos sostenidos como el Last Prism llenan pero no tienen eco). Llenan un
+gratis y las gotas disparan con ellas (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
+Razorblade Typhoon, Nebula Blaze... y hasta el Last Prism mientras lo sostienes). Llenan un
 poco menos por lanzamiento que las del Infinito, que pesan más. **Las de otras subclases no**
 (bastones del Elementalista, armas malditas, libros del Nigromante): para ti son solo hechizos
-—**no llenan el pozo**, no reciben su bono, en la Sobrecarga pagan maná y no tienen eco— y
+—**no llenan el pozo**, no reciben su bono, en la Sobrecarga pagan maná y las gotas no disparan— y
 mientras las uses el pozo baja.
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
@@ -265,20 +276,20 @@ mientras las uses el pozo baja.
 ## 11. 🔁 El bucle de combate
 
 **El ritmo:** lanza sin parar → el pozo sube (y no baja mientras lances) → cada hechizo pega más
-cuanto más lleno → **al 100 %, Q** → 5 s de hechizos gratis, un cuarto más fuertes y repetidos
-por el eco → al cerrarse sales con el maná lleno (la regeneración de la Sobrecarga) → vuelve a
-llenar.
+cuanto más lleno → **al 100 %, Q** → 5 s de hechizos gratis y un cuarto más fuertes, con
+las gotas creciendo y disparando con cada uno → al cerrarse las gotas caen sobre los enemigos y
+sales con el maná lleno (la regeneración de la Sobrecarga) → vuelve a llenar.
 
-**Contra un jefe:** abre la Sobrecarga en su fase vulnerable o cuando se queda quieto (el eco
-sale un instante detrás y un pelo desviado: contra un blanco que se mueve rápido, parte de los
-ecos fallan). **Desde Plantera** conservas medio pozo y la Q descansa 5 s: la Sobrecarga vuelve
+**Contra un jefe:** abre la Sobrecarga en su fase vulnerable o cuando se queda quieto, y **no
+dejes de lanzar**: cada hechizo suma una gota, y con todas las gotas cada hechizo pega mucho más.
+El escudo de maná te deja aguantar golpes mientras tanto (guarda maná para él). **Desde Plantera** conservas medio pozo y la Q descansa 5 s: la Sobrecarga vuelve
 en cuanto rellenas la otra mitad. **Desde Moon Lord** el pozo no se vacía: Sobrecarga, 5 s de
 descanso, y otra vez. Con **Perpetuum** cada hechizo la alarga y al cerrarse el pozo queda a la
 mitad.
 
 **Contra hordas:** el Boundless Orb (singularidad cada tercer lanzamiento en la Sobrecarga), el
-Recursion Scepter (las muertes se parten en esquirlas que buscan) y el Codex (tres rayos más tres
-ecos enteros) son tus limpiadores.
+Recursion Scepter (las muertes se parten en esquirlas que buscan) y el Codex (tres rayos, y los rayos de
+sus gotas con el hechizo entero) son tus limpiadores; el final de las gotas remata a los heridos.
 
 **Cuándo NO abrirla:** con el jefe invulnerable o fuera de pantalla (la Sobrecarga tiene tiempo:
 no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al principio) y pierdes su
@@ -298,10 +309,12 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 - ❌ **Sale `OVERFLOW 87/100`** → casi: la Sobrecarga pide el pozo **lleno**.
 - ❌ **Lancé en la Sobrecarga y el pozo no subió** → está sellado a propósito: la Sobrecarga es
   el pozo abierto. Con Perpetuum, lanzar la **alarga**.
-- ❌ **Mi Last Prism no tiene eco** → los rayos sostenidos no se repiten (el segundo pelearía con
-  el primero por tu mano), ni los súbditos, ni las armas de otras subclases.
-- ❌ **El eco no me devolvió maná** → el eco nunca paga: el diezmo, el sifón y el Loop cuentan en
-  el hechizo original.
+- ❌ **Las gotas no disparan** → solo responden a **tu arsenal** (no a las armas de otras
+  subclases), y cada gota descansa un tercio de segundo entre rayo y rayo: con un arma muy rápida
+  no disparan con cada hechizo.
+- ❌ **Los rayos de las gotas no me devolvieron maná** → nunca pagan: el diezmo, el sifón y el
+  Loop cuentan en tus hechizos.
+- ❌ **El escudo no me protegió** → paga con maná: si te quedaste sin maná, el golpe va a la vida.
 - ❌ **Subes stats que no sean Infinity / Power** → la afinidad decide la subclase y da maná;
   Power multiplica todo lo demás.
 - ❌ **Morí con el pozo lleno** → al morir el pozo se vacía y la Sobrecarga se cierra. Se vuelve a
@@ -358,7 +371,7 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 | **Empress of Light** | Boundless Orb / Loopstaff | Boundless | Infinity Loop, Celestial Cuffs |
 | **Lunatic Cultist** | Boundless Orb | Boundless | Infinity Loop |
 | **Pilares** | Boundless Orb — en la Sobrecarga, una singularidad cada tercer lanzamiento limpia las hordas | Boundless | Infinity Loop |
-| **Moon Lord** 🔓 Perfecta | Boundless Orb → tras él, **Codex of the Infinite** (luminita + nebulosa): tres rayos y, en la Sobrecarga, tres ecos enteros | Boundless | **Eternal Grimoire** → con la Infinity Loop y 8 barras lunares, **Boundless Covenant**: toda la familia en un hueco |
+| **Moon Lord** 🔓 Perfecta | Boundless Orb → tras él, **Codex of the Infinite** (luminita + nebulosa): tres rayos y, en la Sobrecarga, cinco gotas que disparan el hechizo entero | Boundless | **Eternal Grimoire** → con la Infinity Loop y 8 barras lunares, **Boundless Covenant**: toda la familia en un hueco |
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres

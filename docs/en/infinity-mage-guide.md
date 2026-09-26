@@ -9,7 +9,9 @@ them.
 > three-set ladder, the accessory family that fuses and the eight weapons of the arsenal with
 > their signatures are in 0.5. In 0.6: **the well is your weapons'** (the Infinity ones and
 > vanilla's fill it; other subclasses' don't), **the Infinity weapons cost twice the mana**,
-> **your own max mana is halved**, and the well over your head is **a drop of mana**.
+> **your own max mana is halved**, the well over your head is **a drop of mana**, and the
+> **Overload is new**: the drop bursts into drops that orbit you, fire with your spells, shield you
+> with your mana and fall on the foes at the end.
 
 ---
 
@@ -29,7 +31,9 @@ cast for free, stronger and TWICE.**
 - **The well (OVERFLOW)** goes from 0 to 100: every cast of your arsenal fills it (§4). **The
   fuller it is, the harder your arsenal hits**: up to **+15%** with the well at the top.
 - **Q with a full well opens the ARCANE OVERLOAD** (§5): 5 s in which your arsenal casts
-  **free**, hits **a quarter harder** and every spell **is cast twice** (the echo).
+  **free** and hits **a quarter harder**, the drop bursts into **drops that orbit you** (more with
+  every spell) and **fire with every spell**, your mana becomes a **shield**, and when it closes
+  the drops **fall on the foes**.
 - **Mana counts:** the Infinity weapons cost a lot of mana (twice as much since 0.6). Efficiency (the
   subclass's −15%, the family, the tree) and the refunds (Star Tithe, Siphon, Loop) are what make
   them sustainable.
@@ -37,9 +41,9 @@ cast for free, stronger and TWICE.**
 - You'll see all of it: over your head there's **a drop of mana that fills** (the well) with what it's
   worth right now (`+12% MAGIC DMG`), the **BRIMMING** tag at 90% and **OVERLOAD READY** at 100%;
   in the Overload the drop turns white-blue and empties with time, showing the seconds, `FREE
-  CASTS`, the damage and the echo. On your body: a faint shadow with the well brimming, trails
-  and an outline in the Overload, and in your attack: the echo. In multiplayer the others see
-  your Overload.
+  CASTS`, the damage, the drops (`DROPS 3/5`) and the `MANA SHIELD`. On your body: a faint
+  shadow with the well brimming, trails and an outline in the Overload, and around you: the
+  drops. In multiplayer the others see your Overload and your drops.
 
 ## 2. How you become an Infinity Mage
 
@@ -94,18 +98,24 @@ fills a bell rings and the drop shows **OVERLOAD READY**.
 
 ## 5. The Q — the Arcane Overload
 
-**ARCANE OVERLOAD** (Q with the well at 100%), **5 s**:
+**ARCANE OVERLOAD** (Q with the well at 100%), **5 s**. The drop over your head **bursts**:
 
-- **Your arsenal casts free** (mana cost 0); other subclasses' weapons pay as usual.
-- **+25% magic damage** with your arsenal in hand (Overcharge +10%, Boundless +10%,
-  Covenant +10%).
-- **+20 mana regeneration**, whatever you hold: your mana refills while you cast for free.
-- **THE ECHO:** every spell of your arsenal **is cast twice** — a copy of the same projectile, with the
-  same behaviour (a fire bolt repeats as fire), at **35%** damage, slightly off-angle and a
-  moment behind. One per spell (a fan of 3 bolts gives one echo, not three), never an echo of an
-  echo, and held beams (Last Prism, Charged Blaster Cannon), minions and sentries are **not**
-  repeated. Twin Cast +15%, Overload Core / Infinity Loop / Covenant +10%; with the **Codex of the
-  Infinite** the echo carries the **whole** spell.
+- **THE DROPS:** the drop breaks into **drops of mana that orbit you**. It starts with **1** and
+  **every spell of your arsenal adds another** (the *crescendo*): up to **3**, **4 from Plantera**,
+  **5 from the Moon Lord**. It rewards never stopping.
+- **THE ECHO, NOW VISIBLE:** with **every spell** of your arsenal, **every ready drop fires a
+  homing bolt of mana** at the nearest foe (40 tiles of reach). Each bolt carries **40% of the
+  echo** (the echo is 35% of the spell: each bolt ~14%; with 5 drops, +70% per spell). Each drop
+  rests a third of a second between bolts. Twin Cast +15% echo, Overload Core / Infinity Loop /
+  Covenant +10%; with the **Codex of the Infinite** the bolts carry the **whole** spell (not a
+  third).
+- **MANA SHIELD:** your spells are free, so your mana protects you: **half of every blow is paid
+  with mana** instead of life (you see `-X mana` and a flash). With no mana, the blow goes to life.
+- **THE FINALE:** when the Overload closes, **the drops dive** at the nearby foes (one each while
+  there are enough) and **burst**, each for **60%** of your last spell.
+- **Your arsenal casts free** (mana cost 0) and hits **+25%** (Overcharge +10%, Boundless +10%,
+  Covenant +10%); other subclasses' weapons pay as usual.
+- **+20 mana regeneration**, whatever you hold.
 - The well is spent when you open it (what it keeps depends on the tier, §6) and stays sealed
   while it runs; the key rests for **10 s** (5 s from Plantera on).
 
@@ -117,11 +127,11 @@ It always tells you what's happening:
 
 ## 6. The 3 tiers of your mechanic (they grow with the world)
 
-| Tier | Unlocked by | When you open the Overload | Duration | Q cooldown |
-|---|---|---|---|---|
-| **Awakened** | Wall of Flesh | **Burns the whole well** | 5 s | 10 s |
-| **Deepened** | Plantera | **Keeps half** the well | 5 s | **5 s** |
-| **Perfected** | Moon Lord | **Keeps the whole well** | **7.5 s** | 5 s |
+| Tier | Unlocked by | When you open the Overload | Duration | Q cooldown | Max drops |
+|---|---|---|---|---|---|
+| **Awakened** | Wall of Flesh | **Burns the whole well** | 5 s | 10 s | 3 |
+| **Deepened** | Plantera | **Keeps half** the well | 5 s | **5 s** | **4** |
+| **Perfected** | Moon Lord | **Keeps the whole well** | **7.5 s** | 5 s | **5** |
 
 Residual Charge (+25%), Boundless (+25%) and the Infinity Loop / Covenant (+15%) add to what's
 kept. At Perfected, with the well intact and the short cooldown, **the Overload comes back every
@@ -155,7 +165,7 @@ Infinity Mage.
 | **Arcane Momentum** | 5 | +4% efficiency · while brimming, +5 mana regeneration |
 | **Long Burn** | 6 | +10 mana · the Overload lasts 25% longer (+1.25 s) |
 | **Overcharge** | 6 | +5% magic damage · the Overload hits 10% harder |
-| **Twin Cast** | 6 | +4% magic crit · the echo carries 15% more |
+| **Twin Cast** | 6 | +4% magic crit · the echo (the drops' bolts) carries 15% more |
 | **Wellspring** | 7 | +15 mana · the well fills 15% faster |
 | **Residual Charge** | 7 | +5% efficiency · another quarter of the well survives the Overload |
 | **Second Wind** | 7 | +4 regeneration · when the Overload closes it gives you back 100 mana |
@@ -197,10 +207,10 @@ All of them are crafted.
 | Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 56 · 20 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
 | Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 64 · 24 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
 | Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
-| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 32 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload their echo carries the **whole** spell |
+| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 32 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload its drops' bolts carry the **whole** spell |
 
-The times are ticks per cast (60 = 1 s). The **echo never pays**: the tithe, the siphon and the
-Loop's refund only count on the original spell, not on its copy.
+The times are ticks per cast (60 = 1 s). The **drops' bolts never pay**: the tithe, the siphon and
+the Loop's refund only count on your spells.
 
 **Every weapon fires a projectile of its own**, so you know which one it is by seeing it fire: the
 Mana Spark a crackling spark (the fifth, free cast comes out bigger), the Starlit Wand a spinning
@@ -208,15 +218,15 @@ gold star (on a kill its sparks fly back to you), the Wellspring Tome a wobbling
 (bigger at full mana, and it splashes), the Arcane Siphon a violet claw (on a hit, a thread of light
 runs back to your hand), the Recursion Scepter a crystal that breaks into shards, the Loopstaff a
 ring that goes out and comes back, the Boundless Orb a spinning orb, the Codex three different
-runes and the Infinity Tome a page of mana. In the Overload, **the echo looks like a ghost** of the
-shot.
+runes and the Infinity Tome a page of mana. In the Overload, **the drops orbiting you fire** with
+each of them.
 
 **Vanilla's weapons are your arsenal too:** they fill the well, get its bonus, cast free in the
-Overload and have an echo (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade
-Typhoon, Nebula Blaze...; held beams like the Last Prism fill it but have no echo). They fill a
+Overload and the drops fire with them (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
+Razorblade Typhoon, Nebula Blaze... and even the Last Prism while you hold it). They fill a
 little less per cast than the Infinity weapons, which weigh more. **Other subclasses' don't**
 (Elementalist staves, curse weapons, the Necromancer's books): for you they're just spells --
-**they don't fill the well**, don't get its bonus, pay mana in the Overload and have no echo --
+**they don't fill the well**, don't get its bonus, pay mana in the Overload and the drops don't fire --
 and while you use them the well drains.
 
 > **Which weapon works against which boss is in the Codex:** in each boss's **BY RARITY** tab,
@@ -269,20 +279,20 @@ and while you use them the well drains.
 ## 11. 🔁 The combat loop
 
 **The rhythm:** cast nonstop → the well rises (and doesn't drop while you cast) → every spell hits
-harder the fuller it is → **at 100%, Q** → 5 s of free spells, a quarter stronger and repeated by
-the echo → when it closes you come out with full mana (the Overload's regeneration) → fill it
-again.
+harder the fuller it is → **at 100%, Q** → 5 s of free spells, a quarter stronger, with the drops
+growing and firing with each one → when it closes the drops fall on the foes and you come out
+with full mana (the Overload's regeneration) → fill it again.
 
-**Against a boss:** open the Overload in its vulnerable phase or when it stands still (the echo
-comes out a moment behind and slightly off-angle: against a fast-moving target, some echoes
-miss). **From Plantera on** you keep half the well and the Q rests 5 s: the Overload comes back as
+**Against a boss:** open the Overload in its vulnerable phase or when it stands still, and **don't
+stop casting**: every spell adds a drop, and with all the drops every spell hits much harder. The
+mana shield lets you take hits meanwhile (keep some mana for it). **From Plantera on** you keep half the well and the Q rests 5 s: the Overload comes back as
 soon as you refill the other half. **From the Moon Lord on** the well doesn't empty: Overload, 5 s
 of rest, and again. With **Perpetuum** every spell extends it and when it closes the well is left
 at half.
 
 **Against hordes:** the Boundless Orb (a singularity every third cast in the Overload), the
-Recursion Scepter (kills split into homing shards) and the Codex (three bolts plus three whole
-echoes) are your cleaners.
+Recursion Scepter (kills split into homing shards) and the Codex (three bolts, and its drops'
+bolts with the whole spell) are your cleaners; the drops' finale finishes the wounded.
 
 **When NOT to open it:** with the boss invulnerable or off-screen (the Overload is on a timer:
 don't spend it waiting). And remember: **opening it spends the well** (all of it at first) and you
@@ -302,10 +312,12 @@ lose its +15% while you refill it.
 - ❌ **`OVERFLOW 87/100` shows up** → almost: the Overload asks for a **full** well.
 - ❌ **I cast in the Overload and the well didn't rise** → it's sealed on purpose: the Overload is
   the well opened. With Perpetuum, casting **extends** it.
-- ❌ **My Last Prism has no echo** → held beams aren't repeated (the second would fight the first
-  for your hand), nor are minions, nor other subclasses' weapons.
-- ❌ **The echo didn't give me mana back** → the echo never pays: the tithe, the siphon and the
-  Loop count on the original spell.
+- ❌ **The drops don't fire** → they only answer **your arsenal** (not other subclasses'
+  weapons), and each drop rests a third of a second between bolts: with a very fast weapon they
+  don't fire with every spell.
+- ❌ **The drops' bolts didn't give me mana back** → they never pay: the tithe, the siphon and
+  the Loop count on your spells.
+- ❌ **The shield didn't protect me** → it pays with mana: if you ran out of mana, the blow goes to life.
 - ❌ **You raise stats other than Infinity / Power** → the affinity decides the subclass and gives
   mana; Power multiplies everything else.
 - ❌ **I died with a full well** → on death the well empties and the Overload closes. It fills up
@@ -363,7 +375,7 @@ once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery + 6 
 | **Empress of Light** | Boundless Orb / Loopstaff | Boundless | Infinity Loop, Celestial Cuffs |
 | **Lunatic Cultist** | Boundless Orb | Boundless | Infinity Loop |
 | **Pillars** | Boundless Orb — in the Overload, a singularity every third cast clears the hordes | Boundless | Infinity Loop |
-| **Moon Lord** 🔓 Perfected | Boundless Orb → after him, **Codex of the Infinite** (Luminite + Nebula): three bolts and, in the Overload, three whole echoes | Boundless | **Eternal Grimoire** → with the Infinity Loop and 8 Luminite bars, **Boundless Covenant**: the whole family in one slot |
+| **Moon Lord** 🔓 Perfected | Boundless Orb → after him, **Codex of the Infinite** (Luminite + Nebula): three bolts and, in the Overload, five drops firing the whole spell | Boundless | **Eternal Grimoire** → with the Infinity Loop and 8 Luminite bars, **Boundless Covenant**: the whole family in one slot |
 
 **How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01)
 + 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three

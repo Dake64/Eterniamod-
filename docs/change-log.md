@@ -17,6 +17,42 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-26 - La Sobrecarga Arcana, nueva: gotas que orbitan, responden, protegen y caen
+
+- El dueño: "yo creo q deberiamos de mejorar la habilidad del mago del infinito, porque siento que
+  esta muy normal que solo solo no te haga consumir mana y te de daño" -> propuesta (gotas en
+  órbita, crescendo, escudo de maná, final) -> "sii me parece bien".
+- Antes: lanzar gratis, +25 % de daño, +20 de regeneración y el eco (una copia pálida del hechizo
+  al 35 %, casi invisible).
+- Ahora (`InfinityOverflow`: `DropCapFor`, `DropShare` 0,4, `DropFireCooldown` 20, `DropReach`
+  640, `FinaleShare` 0,6, `ManaShieldShare` 0,5):
+  - **Las gotas** (`OverloadDrop`): al abrirla, la gota de la cabeza revienta; la primera gota
+    orbita, y cada hechizo del arsenal suma otra (el **crescendo**) hasta 3 / 4 (Plantera) / 5
+    (Moon Lord). Cada cliente pone la órbita por el slot (ai[0]); solo el dueño decide su vida.
+  - **El eco, visible** (`OverloadDropBolt`): con cada hechizo del arsenal, cada gota lista
+    dispara un rayo de maná que persigue al más cercano, con `DropShare` de la parte del eco
+    (`EchoFraction` o `EchoFractionFor`: el Codex, entera); cada gota descansa 20 ticks. Se
+    dispara desde `OnConsumeMana` (que sigue llegando con coste 0: comprobado en el IL de
+    `Player.CheckMana`), así hasta el Last Prism las despierta.
+  - **Escudo de maná**: `ModifyHurt` → `ModifyHurtInfo`: la mitad de cada golpe se paga con maná
+    mientras haya (`-X mana` en azul y un anillo).
+  - **El final**: `EndOverload` → `StartFinale`: las gotas se lanzan contra los enemigos más
+    cercanos (uno distinto cada una mientras alcance) y revientan por el 60 % del último hechizo.
+- Se retiró `ArcaneEchoGlobalProjectile` (la copia fantasma) y el `IsEcho` de `ManaBolt`: los rayos
+  de las gotas no son ManaBolts, así que nada paga dos veces.
+- Sprites nuevos en `tools/gen_bolts.ps1` (`OverloadDrop`, `OverloadDropBolt`: gotas a 2x, la
+  que orbita con la punta arriba y la que vuela con la cabeza redonda adelante). Textos: el
+  readout (`DROPS n/cap  MANA SHIELD`), la hoja, el Eternal, la ceremonia, el Codex, Twin Cast.
+- Tests: `InfinityOverflow` sección 6 (sin la copia fantasma; las constantes; el tope por nivel;
+  la primera gota del dueño; disparar y sumar en cada hechizo; el descanso por gota; el final
+  sincronizado; el escudo; la vida de la gota y su órbita; el rayo que no paga); `InfinityArsenal`
+  (el Codex pregunta desde `FireDrops`; sin `IsEcho`). Mutaciones (sin crescendo, sin tope, sin
+  escudo, cualquier cliente matando gotas) muerden. Compila. 175/175.
+- Guías ES+EN (§1, §5 reescrita, la tabla de niveles con "Gotas máx.", §9, §11, §12), changelogs
+  0.6 (en la del Workshop se comprimió la 0.4 para caber: 7773 caracteres).
+- Pendiente: jugarlo (el daño de las gotas, 0,4 del eco por gota, y el final, 0,6 del hechizo por
+  gota, son la primera propuesta); #guides con el sí del dueño.
+
 ## 2026-09-26 - El arsenal del Infinito incluye las vanilla; el pozo es una gota de maná
 
 - El dueño: "haz que tambien las armas que ya existen del vanilla sean parte del mago infinito y lo
