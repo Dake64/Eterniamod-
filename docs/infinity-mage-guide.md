@@ -3,10 +3,12 @@
 Guía completa para jugar al Mago del Infinito de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 23-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** El pozo y la
+> Estado al 26-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** El pozo y la
 > Sobrecarga con su eco, la rama Infinity escrita hasta su keystone nueva (PERPETUUM), la
 > escalera de tres sets, la familia de accesorios que se funde y las ocho armas del arsenal con
-> sus firmas están en la 0.5. Los números son la primera propuesta: nadie los ha jugado todavía.
+> sus firmas están en la 0.5. En la 0.6: **el pozo es de tus armas** (solo las del Infinito lo
+> llenan y reciben su fuerza), **cuestan el doble de maná** y **tu maná máximo propio es la
+> mitad**: el maná vuelve a contar y la eficiencia vale.
 
 ---
 
@@ -15,17 +17,21 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 El Mago del Infinito es **el Mago de siempre, mejorado** — no un mago con truco. No cambias de
 elemento, no te maldices, no levantas muertos: lanzas hechizos, y lanzar te hace lanzar más y
 mejor. Tu identidad es:
-**lanzar → llenar el pozo → que el pozo lleno haga pegar más a cada hechizo → abrir la
+**lanzar tus armas → llenar el pozo → que el pozo lleno las haga pegar más → abrir la
 Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 
-- **Cualquier arma mágica sirve**, vanilla o del mod: tu mecánica vive en el pozo, no en el
-  arma. El arsenal propio (§9) rinde más dentro del pozo, pero una Water Bolt o un Razorblade
-  Typhoon también lo llenan.
-- **El pozo (OVERFLOW)** va de 0 a 100: cada hechizo que te cuesta maná lo llena (§4). **Cuanto
-  más lleno, más pega TODO hechizo**: hasta **+15 %** de daño mágico con el pozo al tope.
-- **La Q con el pozo lleno abre la SOBRECARGA ARCANA** (§5): 5 s en los que cada hechizo es
-  **gratis**, pega un **cuarto más** y **se lanza dos veces** (el eco).
-- Al promover ganas además **−15 % de coste de maná y +40 de maná máximo** fijos.
+- **Tu pozo es de tus armas:** solo las **armas del Infinito** (§9: las ocho del arsenal y el
+  Infinity Tome) lo llenan, y solo ellas reciben su fuerza y la de la Sobrecarga. Con cualquier
+  otra arma mágica (vanilla, un bastón del Elementalista, un arma maldita) lanzas normal, pero el
+  pozo no se llena y se va vaciando. Cada arma del Infinito lo dice en su tooltip (**INFINITY**).
+- **El pozo (OVERFLOW)** va de 0 a 100: cada lanzamiento de un arma del Infinito lo llena (§4).
+  **Cuanto más lleno, más pegan tus armas del Infinito**: hasta **+15 %** con el pozo al tope.
+- **La Q con el pozo lleno abre la SOBRECARGA ARCANA** (§5): 5 s en los que tus armas del
+  Infinito lanzan **gratis**, pegan un **cuarto más** y cada hechizo **se lanza dos veces** (el eco).
+- **El maná cuenta:** tus armas cuestan mucho maná (el doble desde la 0.6). La eficiencia (−15 %
+  de la subclase, la familia, el árbol) y las devoluciones (Star Tithe, Siphon, Loop) son lo que
+  las hace sostenibles.
+- Al promover ganas además **−15 % de coste de maná y +20 de maná máximo** fijos.
 - Lo verás todo: sobre tu cabeza hay **un orbe que se llena** (el pozo) con lo que vale ahora
   (`+12% MAGIC DMG`), la etiqueta **BRIMMING** al 90 % y **OVERLOAD READY** al 100 %; en la
   Sobrecarga el orbe se vuelve blanco-azul y se vacía con el tiempo, con los segundos, `FREE
@@ -44,7 +50,7 @@ el Muro de Carne**, y la subclase la decide tu **afinidad más alta** entre las 
 
 > **Durante todo pre-hardmode: sube la rama Infinity.** Es lo que garantiza salir Mago del
 > Infinito — y **ya trabaja antes de la promoción**: cada nodo da maná, eficiencia o daño mágico
-> a cualquier Mago, y la afinidad da **+1 de maná máximo por cada 2 puntos** (hasta +50). Lo que
+> a cualquier Mago, y la afinidad da **+1 de maná máximo por cada 4 puntos** (hasta +25). Lo que
 > la promoción añade es el pozo, la Sobrecarga y la otra mitad de cada nodo del fondo de la rama.
 
 ## 3. ⚙️ Configuración obligatoria (no te la saltes)
@@ -59,23 +65,24 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex en pestañas).
 
 Pozo de **0 a 100**. Regla de oro:
 
-> **Se llena cuando PAGAS maná por un hechizo mágico.** Un hechizo que no pudiste pagar no cuenta.
+> **Se llena cuando PAGAS maná por un hechizo de un arma del Infinito.** Un hechizo que no pudiste
+> pagar no cuenta, y el de cualquier otra arma tampoco.
 
 | Qué | Cuánto |
 |---|---|
-| Cada hechizo que cuesta maná | **4 + 0,15 por punto de maná** que cueste (una varita de 3 → 4,45; una Water Bolt de 10 → 5,5; un tomo de 20 → 7; un bastón de 40 → 10) |
-| Silencio | tras **1,5 s sin lanzar** empieza a bajar: de lleno a vacío en unos 14 s |
+| Cada lanzamiento de un arma del Infinito | **4 + 0,075 por punto de maná** que cueste (la Mana Spark de 4 → 4,3; el Wellspring Tome de 16 → 5,2; el Codex de 32 → 6,4) |
+| Silencio | tras **1,5 s sin lanzar un arma del Infinito** empieza a bajar: de lleno a vacío en unos 14 s |
 | Durante la Sobrecarga | **sellado**: lanzar no llena (la Sobrecarga ya es el pozo abierto) |
 
-**Por ritmo y por peso:** una varita barata lo llena porque lanzas mucho; un bastón caro porque
-cada lanzamiento pesa. Lanzando sin parar, una Water Bolt lo llena en ~5 s y un Razorblade
-Typhoon en ~10 s. Mientras sigas lanzando, **no baja**.
+**Por ritmo y por peso:** un arma barata lo llena porque lanzas mucho; una cara porque cada
+lanzamiento pesa. Lanzando sin parar, tus armas lo llenan en 6-8 s. Mientras sigas lanzando
+**no baja**; si cambias a otra arma, cuenta como silencio.
 
 Multiplicadores del llenado: Spellweaver ×1,15 y Wellspring ×1,15 (árbol), Manaweave ×1,2
 (set), Siphon Ring / Infinity Loop / Boundless Covenant ×1,25. Lo que baja en silencio: Deep
 Reservoir ×0,8 (árbol), Manaweave ×0,8, cualquier pieza de la familia ×0,85.
 
-**Lo que vale:** el pozo pesa sobre **todo hechizo**, en proporción: medio pozo = +7,5 %, lleno
+**Lo que vale:** el pozo pesa sobre **tus armas del Infinito** (en la mano), en proporción: medio pozo = +7,5 %, lleno
 = +15 % (el Eternal Grimoire y el Boundless Covenant suben el tope +5 %). Al **90 %** está
 **rebosando** (BRIMMING): ahí leen los sets, varios nodos y varias firmas. Al llenarse suena una
 campanada y el orbe marca **OVERLOAD READY**.
@@ -84,10 +91,11 @@ campanada y el orbe marca **OVERLOAD READY**.
 
 **SOBRECARGA ARCANA** (Q con el pozo al 100 %), **5 s**:
 
-- **Cada hechizo es gratis** (coste de maná 0).
-- **+25 % de daño mágico** (Overcharge +10 %, Boundless +10 %, Covenant +10 %).
-- **+20 de regeneración de maná**: el maná se rehace mientras lanzas gratis.
-- **EL ECO:** cada hechizo que lanzas **se lanza dos veces** — una copia del mismo proyectil, con
+- **Tus armas del Infinito lanzan gratis** (coste de maná 0); cualquier otra arma paga normal.
+- **+25 % de daño mágico** con un arma del Infinito en la mano (Overcharge +10 %, Boundless
+  +10 %, Covenant +10 %).
+- **+20 de regeneración de maná**, lleves lo que lleves: el maná se rehace mientras lanzas gratis.
+- **EL ECO:** cada hechizo de tus armas del Infinito **se lanza dos veces** — una copia del mismo proyectil, con
   su mismo comportamiento (un rayo de fuego se repite como fuego), al **35 %** del daño, un
   pelo desviada y un instante detrás. Uno por hechizo (un abanico de 3 rayos da un eco, no tres),
   nunca eco de un eco, y **no** se repiten los rayos sostenidos (Last Prism, Charged Blaster
@@ -128,22 +136,22 @@ Infinito promovido.
 | Nodo | Coste | Qué hace |
 |---|---|---|
 | Infinite Pages | 1 | +4 % eficiencia de maná |
-| Endless Wisdom | 1 | +20 maná |
+| Endless Wisdom | 1 | +10 maná |
 | Limit Break | 2 | +15 % daño mágico |
-| Boundless Mana | 2 | +30 maná |
+| Boundless Mana | 2 | +15 maná |
 | Eternal Flow | 3 | +5 % eficiencia de maná |
-| Mana Font | 3 | +30 maná |
+| Mana Font | 3 | +15 maná |
 | Overflow | 3 | +5 % eficiencia de maná |
 | Infinite Well | 4 | +4 regeneración de maná |
 | **Spellweaver** | 4 | +3 % daño mágico · el pozo se llena un 15 % más rápido |
-| **Deep Reservoir** | 4 | +20 maná · el pozo baja un 20 % más lento |
+| **Deep Reservoir** | 4 | +10 maná · el pozo baja un 20 % más lento |
 | **Font of Power** | 5 | +8 % daño mágico |
 | **Surging Well** | 5 | +3 regeneración · con medio pozo o más, +10 % daño mágico |
 | **Arcane Momentum** | 5 | +4 % eficiencia · rebosando, +5 regeneración de maná |
-| **Long Burn** | 6 | +20 maná · la Sobrecarga dura un 25 % más (+1,25 s) |
+| **Long Burn** | 6 | +10 maná · la Sobrecarga dura un 25 % más (+1,25 s) |
 | **Overcharge** | 6 | +5 % daño mágico · la Sobrecarga pega un 10 % más |
 | **Twin Cast** | 6 | +4 % crítico mágico · el eco lleva un 15 % más |
-| **Wellspring** | 7 | +30 maná · el pozo se llena un 15 % más rápido |
+| **Wellspring** | 7 | +15 maná · el pozo se llena un 15 % más rápido |
 | **Residual Charge** | 7 | +5 % eficiencia · un cuarto más del pozo sobrevive a la Sobrecarga |
 | **Second Wind** | 7 | +4 regeneración · al cerrarse la Sobrecarga te devuelve 100 de maná |
 | **Perpetuum** (keystone) | 8 | Cada hechizo lanzado en la Sobrecarga la alarga 0,15 s (tope +3 s); al cerrarse, el pozo vuelve **a la mitad** |
@@ -160,7 +168,7 @@ puntos vuelven al cargar).
 
 ## 8. Stats — qué subir
 
-**Afinidad de Infinity primero** (define la subclase y da +1 de maná por cada 2 puntos). Después
+**Afinidad de Infinity primero** (define la subclase y da +1 de maná por cada 4 puntos). Después
 **Power** (+0,25 % de daño de todo por punto: multiplica todo lo que el pozo y la Sobrecarga
 suman) y **Focus** (+3 de maná máximo por punto y +1 de regeneración cada 2): el maná sigue
 importando fuera de la Sobrecarga. **Precision** sí sirve (+0,1 % de crítico por punto: los
@@ -169,21 +177,22 @@ morir el pozo se vacía y la Sobrecarga se cierra.
 
 ## 9. Armas por etapa — el arsenal del Infinito
 
-Cualquier arma mágica sirve; estas ocho son las de **maná puro**, una por etapa, armas mágicas
-normales para cualquiera con una **FIRMA** en su tooltip que rinde más dentro del pozo. Todas
+Estas ocho (y el Infinity Tome de la promoción) son **las únicas que llenan tu pozo** y reciben
+su fuerza y la de la Sobrecarga: armas de **maná puro**, una por etapa, que cualquiera puede usar,
+con la línea **INFINITY** y una **FIRMA** en su tooltip que rinde más dentro del pozo. Todas
 se craftean.
 
 | Etapa | Arma (receta) | Daño · maná · ritmo | Firma |
 |---|---|---|---|
-| Inicio | **Mana Spark** (10 madera + 3 estrellas caídas, mesa de trabajo) | 10 · 3 · 20 t | **KINDLE:** cada quinto lanzamiento es gratis |
-| Tras el primer jefe | **Starlit Wand** (8 estrellas caídas + 6 zafiros, yunque) | 16 · 5 · 22 t | **STAR TITHE:** cada muerte te devuelve 10 de maná (y 4 de Overflow al Mago del Infinito) |
-| Infierno | **Wellspring Tome** (12 infernal + 8 obsidiana + 10 estrellas, yunque) | 35 · 9 · 24 t | **OVERFILL:** lanzado con el maná lleno (o con el pozo rebosando), atraviesa dos enemigos más |
-| Promoción | **Infinity Tome** (recompensa del Muro al promover) | 26 · 4 · 18 t | — (páginas de maná: el tomo que enseña el pozo, barato y rápido) |
-| Primeras almas | **Arcane Siphon** (8 almas de luz + 8 de noche + 12 cristal, yunque de mitrilo) | 49 · 8 · 20 t | **SIPHON:** cada golpe devuelve 2 de maná (y 1 de Overflow); golpea a dos |
-| Mecánicos | **Recursion Scepter** (12 Hallowed + 8 almas de vista) | 56 · 10 · 22 t | **RECURSION:** el rayo que mata se parte en dos esquirlas que buscan (tres con el pozo rebosando) |
-| Plantera | **Loopstaff** (14 clorofita + 6 ectoplasma) | 64 · 12 · 24 t | **LOOP:** el rayo va y **vuelve** a tu mano atravesando a los enemigos (golpea en los dos pasos); atrapado, te devuelve la mitad de su maná |
-| Golem | **Boundless Orb** (12 espectral + 8 Nullsteel) | 81 · 14 · 26 t | **SINGULARITY:** cada sexto lanzamiento suelta además una singularidad que arrastra a los enemigos (no a los jefes) y revienta por el **triple** (cada tercero en la Sobrecarga) |
-| Moon Lord | **Codex of the Infinite** (12 luminita + 10 nebulosa, Manipulador Antiguo) | 71 ×3 · 16 · 22 t | **PERPETUAL:** tres rayos en abanico; en la Sobrecarga su eco lleva el hechizo **entero** |
+| Inicio | **Mana Spark** (10 madera + 3 estrellas caídas, mesa de trabajo) | 10 · 4 · 20 t | **KINDLE:** cada quinto lanzamiento es gratis |
+| Tras el primer jefe | **Starlit Wand** (8 estrellas caídas + 6 zafiros, yunque) | 16 · 8 · 22 t | **STAR TITHE:** cada muerte te devuelve 16 de maná (y 4 de Overflow al Mago del Infinito) |
+| Infierno | **Wellspring Tome** (12 infernal + 8 obsidiana + 10 estrellas, yunque) | 35 · 16 · 24 t | **OVERFILL:** lanzado con el maná lleno (o con el pozo rebosando), atraviesa dos enemigos más |
+| Promoción | **Infinity Tome** (recompensa del Muro al promover) | 26 · 8 · 18 t | — (páginas de maná: el tomo que enseña el pozo, barato y rápido) |
+| Primeras almas | **Arcane Siphon** (8 almas de luz + 8 de noche + 12 cristal, yunque de mitrilo) | 49 · 16 · 20 t | **SIPHON:** cada golpe devuelve 4 de maná (y 1 de Overflow); golpea a dos |
+| Mecánicos | **Recursion Scepter** (12 Hallowed + 8 almas de vista) | 56 · 20 · 22 t | **RECURSION:** el rayo que mata se parte en dos esquirlas que buscan (tres con el pozo rebosando) |
+| Plantera | **Loopstaff** (14 clorofita + 6 ectoplasma) | 64 · 24 · 24 t | **LOOP:** el rayo va y **vuelve** a tu mano atravesando a los enemigos (golpea en los dos pasos); atrapado, te devuelve la mitad de su maná |
+| Golem | **Boundless Orb** (12 espectral + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** cada sexto lanzamiento suelta además una singularidad que arrastra a los enemigos (no a los jefes) y revienta por el **triple** (cada tercero en la Sobrecarga) |
+| Moon Lord | **Codex of the Infinite** (12 luminita + 10 nebulosa, Manipulador Antiguo) | 71 ×3 · 32 · 22 t | **PERPETUAL:** tres rayos en abanico; en la Sobrecarga su eco lleva el hechizo **entero** |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). El **eco nunca paga**: el diezmo, el sifón y
 el reembolso del Loop solo cuentan en el hechizo original, no en su copia.
@@ -197,9 +206,9 @@ esquirlas, el Loopstaff un anillo que va y vuelve, el Boundless Orb un orbe que 
 runas distintas y el Infinity Tome una página de maná. En la Sobrecarga, **el eco se ve como un
 fantasma** del disparo.
 
-**Vanilla que funciona muy bien:** todo lo que se lanza rápido llena el pozo por ritmo (Water
-Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Blaze...). Los
-rayos sostenidos (Last Prism) llenan el pozo pero **no tienen eco**.
+**¿Y las armas vanilla o de otras subclases?** Se pueden usar, pero para ti son solo hechizos:
+**no llenan el pozo**, no reciben su bono, en la Sobrecarga **pagan maná** y **no tienen eco**, y
+mientras las uses el pozo baja. Antes del Muro (sin pozo todavía) úsalas sin problema.
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el arma que llevas en la mano en matarlo.
@@ -229,9 +238,9 @@ rayos sostenidos (Last Prism) llenan el pozo pero **no tienen eco**.
   Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
   ```
 
-  - **Starwell Charm** (Cristal de Maná + 10 estrellas caídas, yunque): +20 maná, −5 % coste; el
+  - **Starwell Charm** (Cristal de Maná + 10 estrellas caídas, yunque): +10 maná, −5 % coste; el
     pozo baja un 15 % más lento. **Funciona pre-HM** (el maná es de cualquier Mago).
-  - **Siphon Ring** (Charm + 10 Almas de Luz + 8 cristal): lo del Charm, +20 maná más, y **el
+  - **Siphon Ring** (Charm + 10 Almas de Luz + 8 cristal): lo del Charm, +10 maná más, y **el
     pozo se llena un 25 % más rápido**.
   - **Overload Core** (Charm + Emblema de Hechicero + 10 Almas de Noche): lo del Charm, +6 % daño
     mágico, **la Sobrecarga dura un 20 % más y su eco lleva un 10 % más**.
@@ -240,7 +249,7 @@ rayos sostenidos (Last Prism) llenan el pozo pero **no tienen eco**.
   - **Eternal Grimoire** (capstone del Mago, post-Moon Lord): +14 % magia, +60 maná, y sirve a
     las cuatro mecánicas del Mago — a ti, el pozo pesa **un 5 % más** sobre cada hechizo.
   - **Boundless Covenant** (Loop + Eternal Grimoire + 8 barras lunares, Manipulador Antiguo):
-    **toda la familia y el capstone en un dedo** — +20 % magia, +100 maná, todo lo anterior, los
+    **toda la familia y el capstone en un dedo** — +20 % magia, +80 maná, todo lo anterior, los
     regalos del Grimorio a los otros Magos, y lo suyo: **la Sobrecarga pega un 10 % más**.
   - **Regla:** una pieza combinada **no se puede equipar junto a las piezas que absorbió**.
 - **Vanilla que cuenta:** todo el daño mágico y de "todo" (Sorcerer / Celestial Emblem, Avenger /
@@ -276,15 +285,16 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 ## 12. Errores comunes
 
 - ❌ **La Q no hace nada** → la tecla está sin asignar (§3).
-- ❌ **El pozo no sube** → solo sube con hechizos **mágicos que cuestan maná** y que **pagaste**.
-  Un arma sin coste de maná (o un hechizo fallido por falta de maná) no llena.
+- ❌ **El pozo no sube** → solo sube con **tus armas del Infinito** (y cuando **pagaste** el
+  maná). Una vanilla, un bastón del Elementalista o un arma maldita no llenan (ni un hechizo
+  fallido por falta de maná).
 - ❌ **El pozo baja solo** → llevas más de 1,5 s sin lanzar. Sigue lanzando, o Deep Reservoir /
   Manaweave / la familia lo frenan.
 - ❌ **Sale `OVERFLOW 87/100`** → casi: la Sobrecarga pide el pozo **lleno**.
 - ❌ **Lancé en la Sobrecarga y el pozo no subió** → está sellado a propósito: la Sobrecarga es
   el pozo abierto. Con Perpetuum, lanzar la **alarga**.
-- ❌ **El Last Prism no tiene eco** → los rayos sostenidos no se repiten (el segundo pelearía con
-  el primero por tu mano). Los súbditos y las torretas tampoco.
+- ❌ **Mi Last Prism (o cualquier arma que no es del Infinito) no tiene eco** → en la Sobrecarga
+  solo se repiten los hechizos de tus armas del Infinito, y tampoco lanzan gratis las demás.
 - ❌ **El eco no me devolvió maná** → el eco nunca paga: el diezmo, el sifón y el Loop cuentan en
   el hechizo original.
 - ❌ **Subes stats que no sean Infinity / Power** → la afinidad decide la subclase y da maná;
@@ -316,8 +326,8 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Mago del Infinito** y recibes el **Infinity Tome (31 /
-> 18 t, 4 de maná)**: barato y rápido, llena el pozo por ritmo. Aquí empiezan el pozo, la Q y la
+> ✨ **Al matar el Muro te conviertes en Mago del Infinito** y recibes el **Infinity Tome (26 /
+> 18 t, 8 de maná)**: barato y rápido, llena el pozo por ritmo. Aquí empiezan el pozo, la Q y la
 > otra mitad de los nodos del fondo de la rama.
 
 ---

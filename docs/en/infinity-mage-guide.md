@@ -4,10 +4,12 @@ A complete guide to playing the Infinity Mage from zero, as if you were watching
 it's played. Every number comes from the code as of this guide; if the balance changes, check
 them.
 
-> Status as of 2026-09-23: **full pass done, IN PROGRESS until it's played.** The well and the
+> Status as of 2026-09-26: **full pass done, IN PROGRESS until it's played.** The well and the
 > Overload with its echo, the Infinity branch written up to its new keystone (PERPETUUM), the
 > three-set ladder, the accessory family that fuses and the eight weapons of the arsenal with
-> their signatures are in 0.5. The numbers are the first proposal: nobody has played them yet.
+> their signatures are in 0.5. In 0.6: **the well is your weapons'** (only the Infinity weapons
+> fill it and carry its power), **they cost twice the mana**, and **your own max mana is
+> halved**: mana counts again, and efficiency is worth it.
 
 ---
 
@@ -16,18 +18,22 @@ them.
 The Infinity Mage is **the Mage you know, upgraded** — not a mage with a gimmick. You don't swap
 elements, you don't curse yourself, you don't raise the dead: you cast spells, and casting makes
 you cast more and better. Your identity is:
-**cast → fill the well → a full well makes every spell hit harder → open the Arcane Overload →
+**cast your weapons → fill the well → a full well makes them hit harder → open the Arcane Overload →
 cast for free, stronger and TWICE.**
 
-- **Any magic weapon works**, vanilla or from the mod: your mechanic lives in the well, not in
-  the weapon. The mod's own arsenal (§9) does more inside the well, but a Water Bolt or a
-  Razorblade Typhoon fills it too.
-- **The well (OVERFLOW)** goes from 0 to 100: every spell that costs you mana fills it (§4).
-  **The fuller it is, the harder EVERY spell hits**: up to **+15%** magic damage with the well at
-  the top.
-- **Q with a full well opens the ARCANE OVERLOAD** (§5): 5 s in which every spell is **free**,
-  hits **a quarter harder** and **is cast twice** (the echo).
-- On promotion you also get a flat **−15% mana cost and +40 max mana**.
+- **Your well is your weapons':** only the **Infinity weapons** (§9: the eight of the arsenal
+  and the Infinity Tome) fill it, and only they carry its power and the Overload's. With any
+  other magic weapon (vanilla, an Elementalist staff, a curse weapon) you cast normally, but the
+  well doesn't fill and slowly drains. Every Infinity weapon says so on its tooltip (**INFINITY**).
+- **The well (OVERFLOW)** goes from 0 to 100: every cast of an Infinity weapon fills it (§4).
+  **The fuller it is, the harder your Infinity weapons hit**: up to **+15%** with the well at the
+  top.
+- **Q with a full well opens the ARCANE OVERLOAD** (§5): 5 s in which your Infinity weapons cast
+  **free**, hit **a quarter harder** and every spell **is cast twice** (the echo).
+- **Mana counts:** your weapons cost a lot of mana (twice as much since 0.6). Efficiency (the
+  subclass's −15%, the family, the tree) and the refunds (Star Tithe, Siphon, Loop) are what make
+  them sustainable.
+- On promotion you also get a flat **−15% mana cost and +20 max mana**.
 - You'll see all of it: over your head there's **an orb that fills** (the well) with what it's
   worth right now (`+12% MAGIC DMG`), the **BRIMMING** tag at 90% and **OVERLOAD READY** at 100%;
   in the Overload the orb turns white-blue and empties with time, showing the seconds, `FREE
@@ -48,8 +54,8 @@ cast for free, stronger and TWICE.**
 
 > **All through pre-hardmode: raise the Infinity branch.** It's what guarantees coming out an
 > Infinity Mage — and **it already works before the promotion**: every node gives mana,
-> efficiency or magic damage to any Mage, and the affinity gives **+1 max mana for every 2
-> points** (up to +50). What the promotion adds is the well, the Overload and the other half of
+> efficiency or magic damage to any Mage, and the affinity gives **+1 max mana for every 4
+> points** (up to +25). What the promotion adds is the well, the Overload and the other half of
 > every node at the bottom of the branch.
 
 ## 3. ⚙️ Required setup (don't skip it)
@@ -64,23 +70,24 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex in tabs).
 
 A well from **0 to 100**. Golden rule:
 
-> **It fills when you PAY mana for a magic spell.** A spell you couldn't pay for doesn't count.
+> **It fills when you PAY mana for a spell of an Infinity weapon.** A spell you couldn't pay for
+> doesn't count, and neither does any other weapon's.
 
 | What | How much |
 |---|---|
-| Every spell that costs mana | **4 + 0.15 per point of mana** it costs (a 3-mana wand → 4.45; a 10-mana Water Bolt → 5.5; a 20-mana tome → 7; a 40-mana staff → 10) |
-| Silence | after **1.5 s without casting** it starts to drop: from full to empty in about 14 s |
+| Every cast of an Infinity weapon | **4 + 0.075 per point of mana** it costs (the 4-mana Mana Spark → 4.3; the 16-mana Wellspring Tome → 5.2; the 32-mana Codex → 6.4) |
+| Silence | after **1.5 s without casting an Infinity weapon** it starts to drop: from full to empty in about 14 s |
 | During the Overload | **sealed**: casting doesn't fill it (the Overload already is the well opened) |
 
-**By rhythm and by weight:** a cheap wand fills it because you cast a lot; an expensive staff
-because every cast weighs. Casting nonstop, a Water Bolt fills it in ~5 s and a Razorblade
-Typhoon in ~10 s. As long as you keep casting, **it doesn't drop**.
+**By rhythm and by weight:** a cheap weapon fills it because you cast a lot; an expensive one
+because every cast weighs. Casting nonstop, your weapons fill it in 6-8 s. As long as you keep
+casting **it doesn't drop**; switching to another weapon counts as silence.
 
 Fill multipliers: Spellweaver ×1.15 and Wellspring ×1.15 (tree), Manaweave ×1.2 (set), Siphon
 Ring / Infinity Loop / Boundless Covenant ×1.25. What slows the drop in silence: Deep Reservoir
 ×0.8 (tree), Manaweave ×0.8, any piece of the family ×0.85.
 
-**What it's worth:** the well weighs on **every spell**, in proportion: half a well = +7.5%, full
+**What it's worth:** the well weighs on **your Infinity weapons** (in hand), in proportion: half a well = +7.5%, full
 = +15% (the Eternal Grimoire and the Boundless Covenant raise the cap by +5%). At **90%** it's
 **brimming** (BRIMMING): that's what the sets, several nodes and several signatures read. When it
 fills a bell rings and the orb shows **OVERLOAD READY**.
@@ -89,10 +96,11 @@ fills a bell rings and the orb shows **OVERLOAD READY**.
 
 **ARCANE OVERLOAD** (Q with the well at 100%), **5 s**:
 
-- **Every spell is free** (mana cost 0).
-- **+25% magic damage** (Overcharge +10%, Boundless +10%, Covenant +10%).
-- **+20 mana regeneration**: your mana refills while you cast for free.
-- **THE ECHO:** every spell you cast **is cast twice** — a copy of the same projectile, with the
+- **Your Infinity weapons cast free** (mana cost 0); any other weapon pays as usual.
+- **+25% magic damage** with an Infinity weapon in hand (Overcharge +10%, Boundless +10%,
+  Covenant +10%).
+- **+20 mana regeneration**, whatever you hold: your mana refills while you cast for free.
+- **THE ECHO:** every spell of your Infinity weapons **is cast twice** — a copy of the same projectile, with the
   same behaviour (a fire bolt repeats as fire), at **35%** damage, slightly off-angle and a
   moment behind. One per spell (a fan of 3 bolts gives one echo, not three), never an echo of an
   echo, and held beams (Last Prism, Charged Blaster Cannon), minions and sentries are **not**
@@ -133,22 +141,22 @@ Infinity Mage.
 | Node | Cost | What it does |
 |---|---|---|
 | Infinite Pages | 1 | +4% mana efficiency |
-| Endless Wisdom | 1 | +20 mana |
+| Endless Wisdom | 1 | +10 mana |
 | Limit Break | 2 | +15% magic damage |
-| Boundless Mana | 2 | +30 mana |
+| Boundless Mana | 2 | +15 mana |
 | Eternal Flow | 3 | +5% mana efficiency |
-| Mana Font | 3 | +30 mana |
+| Mana Font | 3 | +15 mana |
 | Overflow | 3 | +5% mana efficiency |
 | Infinite Well | 4 | +4 mana regeneration |
 | **Spellweaver** | 4 | +3% magic damage · the well fills 15% faster |
-| **Deep Reservoir** | 4 | +20 mana · the well drops 20% slower |
+| **Deep Reservoir** | 4 | +10 mana · the well drops 20% slower |
 | **Font of Power** | 5 | +8% magic damage |
 | **Surging Well** | 5 | +3 regeneration · with half a well or more, +10% magic damage |
 | **Arcane Momentum** | 5 | +4% efficiency · while brimming, +5 mana regeneration |
-| **Long Burn** | 6 | +20 mana · the Overload lasts 25% longer (+1.25 s) |
+| **Long Burn** | 6 | +10 mana · the Overload lasts 25% longer (+1.25 s) |
 | **Overcharge** | 6 | +5% magic damage · the Overload hits 10% harder |
 | **Twin Cast** | 6 | +4% magic crit · the echo carries 15% more |
-| **Wellspring** | 7 | +30 mana · the well fills 15% faster |
+| **Wellspring** | 7 | +15 mana · the well fills 15% faster |
 | **Residual Charge** | 7 | +5% efficiency · another quarter of the well survives the Overload |
 | **Second Wind** | 7 | +4 regeneration · when the Overload closes it gives you back 100 mana |
 | **Perpetuum** (keystone) | 8 | Every spell cast in the Overload extends it by 0.15 s (cap +3 s); when it closes, the well comes back **at half** |
@@ -165,7 +173,7 @@ it, its points come back when you load).
 
 ## 8. Stats — what to raise
 
-**Infinity affinity first** (it decides the subclass and gives +1 mana for every 2 points). After
+**Infinity affinity first** (it decides the subclass and gives +1 mana for every 4 points). After
 that **Power** (+0.25% all damage per point: it multiplies everything the well and the Overload
 add) and **Focus** (+3 max mana per point and +1 regeneration every 2): mana still matters
 outside the Overload. **Precision** does help (+0.1% crit per point: critical spells count, unlike
@@ -174,21 +182,22 @@ closes.
 
 ## 9. Weapons by stage — the Infinity arsenal
 
-Any magic weapon works; these eight are the **pure mana** ones, one per stage, normal magic
-weapons for anyone with a **SIGNATURE** in their tooltip that does more inside the well. All of
-them are crafted.
+These eight (and the promotion's Infinity Tome) are **the only ones that fill your well** and
+carry its power and the Overload's: **pure mana** weapons, one per stage, that anyone can use,
+with the **INFINITY** line and a **SIGNATURE** in their tooltip that does more inside the well.
+All of them are crafted.
 
 | Stage | Weapon (recipe) | Damage · mana · rhythm | Signature |
 |---|---|---|---|
-| Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 10 · 3 · 20 t | **KINDLE:** every fifth cast is free |
-| After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 16 · 5 · 22 t | **STAR TITHE:** every kill gives you back 10 mana (and 4 Overflow to the Infinity Mage) |
-| Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 35 · 9 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
-| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 26 · 4 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
-| First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 49 · 8 · 20 t | **SIPHON:** every hit gives back 2 mana (and 1 Overflow); it hits two |
-| Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 56 · 10 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
-| Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 64 · 12 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
-| Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 81 · 14 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
-| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 16 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload their echo carries the **whole** spell |
+| Start | **Mana Spark** (10 wood + 3 fallen stars, work bench) | 10 · 4 · 20 t | **KINDLE:** every fifth cast is free |
+| After the first boss | **Starlit Wand** (8 fallen stars + 6 sapphires, anvil) | 16 · 8 · 22 t | **STAR TITHE:** every kill gives you back 16 mana (and 4 Overflow to the Infinity Mage) |
+| Underworld | **Wellspring Tome** (12 hellstone + 8 obsidian + 10 stars, anvil) | 35 · 16 · 24 t | **OVERFILL:** cast with full mana (or with the well brimming), it pierces two more enemies |
+| Promotion | **Infinity Tome** (the Wall's reward on promotion) | 26 · 8 · 18 t | — (pages of mana: the tome that teaches the well, cheap and fast) |
+| First souls | **Arcane Siphon** (8 Souls of Light + 8 Souls of Night + 12 crystal shards, Mythril anvil) | 49 · 16 · 20 t | **SIPHON:** every hit gives back 4 mana (and 1 Overflow); it hits two |
+| Mechanical bosses | **Recursion Scepter** (12 Hallowed + 8 Souls of Sight) | 56 · 20 · 22 t | **RECURSION:** the bolt that kills splits into two homing shards (three with the well brimming) |
+| Plantera | **Loopstaff** (14 Chlorophyte + 6 Ectoplasm) | 64 · 24 · 24 t | **LOOP:** the bolt goes out and **comes back** to your hand piercing enemies (it hits on both passes); caught, it gives you back half its mana |
+| Golem | **Boundless Orb** (12 Spectre bars + 8 Nullsteel) | 81 · 28 · 26 t | **SINGULARITY:** every sixth cast also releases a singularity that drags enemies in (not bosses) and bursts for **triple** (every third in the Overload) |
+| Moon Lord | **Codex of the Infinite** (12 Luminite + 10 Nebula, Ancient Manipulator) | 71 ×3 · 32 · 22 t | **PERPETUAL:** three bolts in a fan; in the Overload their echo carries the **whole** spell |
 
 The times are ticks per cast (60 = 1 s). The **echo never pays**: the tithe, the siphon and the
 Loop's refund only count on the original spell, not on its copy.
@@ -202,9 +211,9 @@ ring that goes out and comes back, the Boundless Orb a spinning orb, the Codex t
 runes and the Infinity Tome a page of mana. In the Overload, **the echo looks like a ghost** of the
 shot.
 
-**Vanilla that works very well:** everything that casts fast fills the well by rhythm (Water
-Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Blaze...). Held beams
-(Last Prism) fill the well but **have no echo**.
+**What about vanilla weapons or other subclasses'?** You can use them, but for you they're just
+spells: **they don't fill the well**, don't get its bonus, **pay mana** in the Overload and **have
+no echo**, and while you use them the well drains. Before the Wall (no well yet) use them freely.
 
 > **Which weapon works against which boss is in the Codex:** in each boss's **BY RARITY** tab,
 > the **TIME** column is how long the weapon in your hand would take to kill it.
@@ -234,9 +243,9 @@ Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Bla
   Eternal Grimoire ─────────────────────────────────────┴─ Boundless Covenant
   ```
 
-  - **Starwell Charm** (Mana Crystal + 10 fallen stars, anvil): +20 mana, −5% cost; the well drops
+  - **Starwell Charm** (Mana Crystal + 10 fallen stars, anvil): +10 mana, −5% cost; the well drops
     15% slower. **Works pre-HM** (the mana is for any Mage).
-  - **Siphon Ring** (Charm + 10 Souls of Light + 8 crystal shards): the Charm's, +20 more mana,
+  - **Siphon Ring** (Charm + 10 Souls of Light + 8 crystal shards): the Charm's, +10 more mana,
     and **the well fills 25% faster**.
   - **Overload Core** (Charm + Sorcerer Emblem + 10 Souls of Night): the Charm's, +6% magic
     damage, **the Overload lasts 20% longer and its echo carries 10% more**.
@@ -245,7 +254,7 @@ Bolt, Demon Scythe, Crystal Storm, Golden Shower, Razorblade Typhoon, Nebula Bla
   - **Eternal Grimoire** (the Mage capstone, post-Moon Lord): +14% magic, +60 mana, and it serves
     all four of the Mage's mechanics — for you, the well weighs **5% more** on every spell.
   - **Boundless Covenant** (Loop + Eternal Grimoire + 8 Luminite bars, Ancient Manipulator):
-    **the whole family and the capstone in one slot** — +20% magic, +100 mana, everything above,
+    **the whole family and the capstone in one slot** — +20% magic, +80 mana, everything above,
     the Grimoire's gifts to the other Mages, and its own: **the Overload hits 10% harder**.
   - **Rule:** a combined piece **can't be equipped next to the pieces it absorbed**.
 - **Vanilla that counts:** all magic and "all" damage (Sorcerer / Celestial Emblem, Avenger /
@@ -281,16 +290,16 @@ lose its +15% while you refill it.
 ## 12. Common mistakes
 
 - ❌ **The Q does nothing** → the key isn't bound (§3).
-- ❌ **The well doesn't rise** → it only rises with **magic spells that cost mana** and that you
-  **paid for**. A weapon without a mana cost (or a spell that failed for lack of mana) doesn't
-  fill it.
+- ❌ **The well doesn't rise** → it only rises with **your Infinity weapons** (and when you **paid**
+  the mana). A vanilla weapon, an Elementalist staff or a curse weapon doesn't fill it (nor does a
+  spell that failed for lack of mana).
 - ❌ **The well drops by itself** → you went more than 1.5 s without casting. Keep casting, or
   Deep Reservoir / Manaweave / the family slow it down.
 - ❌ **`OVERFLOW 87/100` shows up** → almost: the Overload asks for a **full** well.
 - ❌ **I cast in the Overload and the well didn't rise** → it's sealed on purpose: the Overload is
   the well opened. With Perpetuum, casting **extends** it.
-- ❌ **The Last Prism has no echo** → held beams aren't repeated (the second would fight the first
-  for your hand). Neither are minions or sentries.
+- ❌ **My Last Prism (or any weapon that isn't an Infinity one) has no echo** → in the Overload
+  only your Infinity weapons' spells are repeated, and only they cast free.
 - ❌ **The echo didn't give me mana back** → the echo never pays: the tithe, the siphon and the
   Loop count on the original spell.
 - ❌ **You raise stats other than Infinity / Power** → the affinity decides the subclass and gives
@@ -323,8 +332,8 @@ lose its +15% while you refill it.
 once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery + 6 Energy Crystal +
 10 Damaged Circuit. It's the close of pre-hardmode.
 
-> ✨ **When you kill the Wall you become an Infinity Mage** and get the **Infinity Tome (31 /
-> 18 t, 4 mana)**: cheap and fast, it fills the well by rhythm. Here the well, the Q and the other
+> ✨ **When you kill the Wall you become an Infinity Mage** and get the **Infinity Tome (26 /
+> 18 t, 8 mana)**: cheap and fast, it fills the well by rhythm. Here the well, the Q and the other
 > half of the nodes at the bottom of the branch begin.
 
 ---

@@ -17,6 +17,43 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-26 - El Mago del Infinito: el pozo es de sus armas, el maná vuelve a contar
+
+- El dueno: "el mago del infinito siento que puede a llegar tener mucho mana", "deberiamos
+  aumentar el costo de mana de ellas para q la eficiencia valga la pena", "podria ocupar armas de
+  otras subclases y no estaria chido" -> (propuesta) -> "deberias hacer q las armas del mago
+  infinito si llenen el pozo, que tengan esa caracteristica sabes y si reduce el mana".
+- Medido: sin tope de maná en el juego (ningún `statManaMax2 = 400` en tModLoader.dll; herramienta
+  `ilstore` del scratchpad), el Infinito llegaba a ~750 (rama +150, afinidad +50, subclase +40,
+  familia +100, casco +60, hitos +15 cada uno sin límite); con ~60 % de descuento, reembolsos y
+  lanzamientos gratis, el Codex le costaba 6 de maná.
+- 6596c37 el pozo es del ARSENAL (`InfinityOverflow.IsArsenal`: las ocho armas y el Infinity Tome):
+  solo sus lanzamientos lo llenan y alargan la Sobrecarga (Perpetuum); solo con una en la mano
+  (`WieldingArsenal`) pesa el pozo, Surging Well, y la Sobrecarga da lanzamientos gratis y daño;
+  solo sus hechizos tienen eco. La regeneración de la Sobrecarga es para lo que sea. Tooltip
+  `INFINITY` en cada arma; la hoja, el readout, el Eternal, la ceremonia y la carta de Perpetuum lo
+  dicen. No es un candado: cualquiera puede usar cualquier arma; al Infinito las demás no le
+  llenan el pozo.
+- eeea106 el precio: el maná de cada arma al doble (Spark 3 -> 4, Starlit 5 -> 8, Wellspring 9 ->
+  16, Tome 4 -> 8, Siphon 8 -> 16, Recursion 10 -> 20, Loop 12 -> 24, Boundless 14 -> 28, Codex
+  16 -> 32; el test pide que solo suba por la escalera); Star Tithe 10 -> 16 y Siphon 2 -> 4 (la
+  misma parte del precio); el peso del pozo `GainPerMana` 0,15 -> 0,075 (llena al mismo ritmo).
+- 1a2d699 el maná máximo propio a la mitad (~500 al final): los seis nodos de maná de la rama,
+  la afinidad (/4), la subclase (+20), los hitos (+8), la familia (Charm +10, Ring y Loop +20,
+  Core +10, Covenant +80 con el +60 del Grimorio intacto) y los sets (Manaweave +20/+10, Everflow
+  +20, Boundless +30); cartas, tooltips y el espejo de la hoja igual. De paso: nueve piezas de
+  armadura (Everflow, Ironknuckle, Wardplate) tenían el tooltip vacío (el juego solo muestra la
+  defensa): ya dicen lo que dan, y `LocalizationIntegrity` rechaza una pieza sin tooltip.
+- Compila (`dotnet msbuild ETERNIA.csproj -restore -t:Compile`, sin empaquetar el .tmod). Suite
+  175/175. Mutaciones del pozo: cualquier hechizo llenando, eco de todo, peso para todo, gratis
+  para todo -- todas muerden; la regla de las armaduras muerde.
+- Guías ES+EN (el pozo, la Sobrecarga, los costos, el maná de nodos, afinidad, accesorios; el
+  Infinity Tome decía 31 / 4 de maná: 26 / 8). Descripción del Workshop: 7855 caracteres (la
+  próxima entrada tendrá que comprimir otra).
+- Pendiente: #guides (solo con el sí del dueño); jugarlo: si 32 de maná por Codex pesa demasiado
+  temprano, se ajusta el precio por etapa. Posible después: la misma regla para el Elementalista
+  (su carga viene de cualquier arma mágica desde la 0.6).
+
 ## 2026-09-25 - Las armas de mago bajan: ninguna pasa al arma vanilla de su etapa
 
 - El dueno: "todas las armas que creaste de mago reduceles el dano y mas la spark rod hace mucho
