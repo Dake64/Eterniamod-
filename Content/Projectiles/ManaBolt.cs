@@ -22,11 +22,11 @@ namespace Eternia.Content.Projectiles
     //   Spark      (Mana Spark)          a crackling four-point spark, spinning and flickering;
     //                                    the fifth, free cast (ai[1] = 1) comes out KINDLED
     //   Star       (Starlit Wand)        a spinning gold star with a trail. STAR TITHE: a kill
-    //                                    hands back 10 mana, and 4 Overflow -- you see it fly back
+    //                                    hands back 16 mana, and 4 Overflow -- you see it fly back
     //   Well       (Wellspring Tome)     a droplet of mana that wobbles; OVERFILL: ai[1] = 1 when
     //                                    cast at full mana (or brimming): bigger, and it pierces
     //                                    two foes more
-    //   Siphon     (Arcane Siphon)       a violet claw. SIPHON: every hit hands back 2 mana and 1
+    //   Siphon     (Arcane Siphon)       a violet claw. SIPHON: every hit hands back 4 mana and 1
     //                                    Overflow -- a thread of light runs back to you
     //   Recursion  (Recursion Scepter)   a tumbling crystal. RECURSION: a kill splits it into
     //                                    ai[1] shards at half damage
@@ -54,9 +54,9 @@ namespace Eternia.Content.Projectiles
         public const int Page = 8;
         public const int Orb = 9;
 
-        public const int StarTitheMana = 10;
+        public const int StarTitheMana = 16;
         public const int StarTitheOverflow = 4;
-        public const int SiphonMana = 2;
+        public const int SiphonMana = 4;
         public const int SiphonOverflow = 1;
         public const int OverfillPierce = 2;
         public const int LoopOutTicks = 28;

@@ -39,12 +39,14 @@ namespace Eternia.Content.Progression
         // --- Overflow: the resource -------------------------------------------------------
         public const float Max = 100f;
 
-        // A cast: four, plus a little per point of mana it cost -- 4.45 for a 3-mana rod, 5.5 for
-        // a 10-mana Water Bolt, 7 for a 20-mana tome, 10 for a 40-mana staff. Casting without
-        // pause, a Water Bolt fills the well in about five seconds, a Razorblade Typhoon in ten:
-        // every magic weapon reaches the brim; the heavy ones by weight, the light ones by rhythm.
+        // A cast: four, plus a little per point of mana it cost -- 4.3 for the 4-mana Mana Spark,
+        // 5.2 for the 16-mana Wellspring Tome, 6.4 for the 32-mana Codex. Casting without pause,
+        // the arsenal fills the well in six to eight seconds: the heavy weapons by weight, the
+        // light ones by rhythm. The weight is half a point per two of mana since 2026-09-26, when
+        // the arsenal's mana costs doubled (the owner: "aumentar el costo de mana de ellas para que
+        // la eficiencia valga la pena") -- it was 0.15 a point, and the well kept its pace.
         public const float GainBase = 4f;
-        public const float GainPerMana = 0.15f;
+        public const float GainPerMana = 0.075f;
 
         // SILENCE settles the well: a second and a half after the last cast it starts to drain,
         // full to empty in fourteen seconds. (It drained on every tick at first, casting or not,

@@ -26,7 +26,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void SetDefaults()
         {
             Item.damage = 71;
-            SetInfinityDefaults(useTime: 22, mana: 16, rare: ItemRarityID.Red, shootSpeed: 14f, staff: false);
+            SetInfinityDefaults(useTime: 22, mana: 32, rare: ItemRarityID.Red, shootSpeed: 14f, staff: false);
         }
 
         // PERPETUAL: the echo is the whole spell.

@@ -28,20 +28,27 @@ $mage  = Read-File (Join-Path $repoRoot "Content\Players\InfinityMagePlayer.cs")
 
 # --- 1. The ladder ------------------------------------------------------------------------------------
 $ladder = @(
-    @{ Name = "ManaSpark";          Damage = 10; Rare = "White";    Station = "WorkBenches";          Signature = "Kindle" },
-    @{ Name = "StarlitWand";        Damage = 16; Rare = "Blue";     Station = "Anvils";               Signature = "Star Tithe" },
-    @{ Name = "WellspringTome";     Damage = 35; Rare = "Orange";   Station = "Anvils";               Signature = "Overfill" },
-    @{ Name = "ArcaneSiphon";       Damage = 49; Rare = "LightRed"; Station = "MythrilAnvil";         Signature = "Siphon" },
-    @{ Name = "RecursionScepter";   Damage = 56; Rare = "Pink";     Station = "MythrilAnvil";         Signature = "Recursion" },
-    @{ Name = "Loopstaff";          Damage = 64; Rare = "Lime";     Station = "MythrilAnvil";         Signature = "Loop" },
-    @{ Name = "BoundlessOrb";       Damage = 81; Rare = "Yellow";   Station = "MythrilAnvil";         Signature = "Singularity" },
-    @{ Name = "CodexOfTheInfinite"; Damage = 71; Rare = "Red";      Station = "LunarCraftingStation"; Signature = "Perpetual" })
+    @{ Name = "ManaSpark";          Damage = 10; Mana = 4;  Rare = "White";    Station = "WorkBenches";          Signature = "Kindle" },
+    @{ Name = "StarlitWand";        Damage = 16; Mana = 8;  Rare = "Blue";     Station = "Anvils";               Signature = "Star Tithe" },
+    @{ Name = "WellspringTome";     Damage = 35; Mana = 16; Rare = "Orange";   Station = "Anvils";               Signature = "Overfill" },
+    @{ Name = "ArcaneSiphon";       Damage = 49; Mana = 16; Rare = "LightRed"; Station = "MythrilAnvil";         Signature = "Siphon" },
+    @{ Name = "RecursionScepter";   Damage = 56; Mana = 20; Rare = "Pink";     Station = "MythrilAnvil";         Signature = "Recursion" },
+    @{ Name = "Loopstaff";          Damage = 64; Mana = 24; Rare = "Lime";     Station = "MythrilAnvil";         Signature = "Loop" },
+    @{ Name = "BoundlessOrb";       Damage = 81; Mana = 28; Rare = "Yellow";   Station = "MythrilAnvil";         Signature = "Singularity" },
+    @{ Name = "CodexOfTheInfinite"; Damage = 71; Mana = 32; Rare = "Red";      Station = "LunarCraftingStation"; Signature = "Perpetual" })
 $hjson = Read-File (Join-Path $repoRoot "en-US.hjson")
 $previousPerCast = 0
+$previousMana = 0
 foreach ($w in $ladder) {
     $src = Read-File (Join-Path $magic "$($w.Name).cs")
     if ($src -notmatch "class $($w.Name)\s*:\s*InfinityWeapon") { throw "$($w.Name) must be an InfinityWeapon." }
     if ($src -notmatch "Item\.damage = $($w.Damage);") { throw "$($w.Name) must declare Item.damage = $($w.Damage); in plain sight." }
+    # What a cast costs only climbs. Doubled on 2026-09-26 (the owner: "aumentar el costo de mana de
+    # ellas para que la eficiencia valga la pena"): the sticker price is the arsenal's, the
+    # Infinity Mage's efficiency is what makes it cheap.
+    if ($src -notmatch "mana: $($w.Mana),") { throw "$($w.Name) costs $($w.Mana) mana a cast." }
+    if ($w.Mana -lt $previousMana) { throw "$($w.Name) costs less mana ($($w.Mana)) than the rung before ($previousMana): the arsenal's price only climbs." }
+    $previousMana = $w.Mana
     if ($src -notmatch "rare: ItemRarityID\.$($w.Rare)\b") { throw "$($w.Name) is $($w.Rare) (its stage)." }
     if ($src -notmatch "\.AddTile\(TileID\.$($w.Station)\)") { throw "$($w.Name) is made at the $($w.Station) (its stage)." }
     if ($src -notmatch "SignatureName => `"$($w.Signature)`";" -or $src -notmatch 'SignatureText => "[^"]{20,}";') { throw "$($w.Name) names and describes its signature ($($w.Signature))." }
@@ -100,6 +107,7 @@ if ($bolts -notmatch "n='ManaBolt'" -or $bolts -notmatch "n='ManaSingularity'") 
 if ($hjson -notmatch 'ManaBolt\.DisplayName: Mana Bolt' -or $hjson -notmatch 'ManaSingularity\.DisplayName: Mana Singularity') { throw "The projectiles have their names in the hjson (so tML does not add them itself)." }
 $tomeReward = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Promotion\InfinityTome.cs")
 if ($tomeReward -notmatch '"ETERNIA/Content/Items/Weapons/Promotion/InfinityTome"') { throw "The Infinity Tome wears its own art, not the Cursed Apprentice Tome's." }
+if ($tomeReward -notmatch 'Item\.mana = 8;') { throw "The Infinity Tome costs 8 mana a page (doubled 2026-09-26, like the arsenal)." }
 $gen = Read-File (Join-Path $repoRoot "tools\gen_items.ps1")
 $materialsBlock = [regex]::Match($gen, '\$materials = \[ordered\]@\{([\s\S]+?)\n\}').Groups[1].Value
 foreach ($key in @("ManaSpark", "Starlit", "Wellspring", "ArcaneSiphon", "Recursion", "Loopstaff", "BoundlessOrb", "Infinite", "InfinityTome")) {

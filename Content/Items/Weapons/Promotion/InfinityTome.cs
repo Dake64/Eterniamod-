@@ -30,7 +30,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
             Item.height = 32;
             Item.damage = 26;
             Item.DamageType = DamageClass.Magic;
-            Item.mana = 4;
+            Item.mana = 8;
             Item.useTime = 18;
             Item.useAnimation = 18;
             Item.useStyle = ItemUseStyleID.Shoot;

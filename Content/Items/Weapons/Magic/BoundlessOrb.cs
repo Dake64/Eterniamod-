@@ -30,7 +30,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void SetDefaults()
         {
             Item.damage = 81;
-            SetInfinityDefaults(useTime: 26, mana: 14, rare: ItemRarityID.Yellow, shootSpeed: 13f, staff: false);
+            SetInfinityDefaults(useTime: 26, mana: 28, rare: ItemRarityID.Yellow, shootSpeed: 13f, staff: false);
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

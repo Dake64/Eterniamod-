@@ -43,7 +43,7 @@ $keys    = Read-File (Join-Path $repoRoot "Content\Players\KeystonePlayer.cs")
 foreach ($constant in @(
     'public const float Max = 100f;',
     'public const float GainBase = 4f;',
-    'public const float GainPerMana = 0.15f;',
+    'public const float GainPerMana = 0.075f;',
     'public const int DecayGraceTicks = 90;',
     'public const float DecayPerTick = 0.12f;',
     'public const float BrimFraction = 0.9f;',
