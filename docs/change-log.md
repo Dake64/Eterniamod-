@@ -50,8 +50,10 @@ Formato sugerido por entrada:
   escudo, cualquier cliente matando gotas) muerden. Compila. 175/175.
 - Guías ES+EN (§1, §5 reescrita, la tabla de niveles con "Gotas máx.", §9, §11, §12), changelogs
   0.6 (en la del Workshop se comprimió la 0.4 para caber: 7773 caracteres).
+- #guides: actualizado con el sí del dueño ("actualizalo"), editado en su lugar: Infinito 22 de 22
+  mensajes (tenía 20); las otras seis guías, 1 cada una (la línea de fecha).
 - Pendiente: jugarlo (el daño de las gotas, 0,4 del eco por gota, y el final, 0,6 del hechizo por
-  gota, son la primera propuesta); #guides con el sí del dueño.
+  gota, son la primera propuesta).
 
 ## 2026-09-26 - El arsenal del Infinito incluye las vanilla; el pozo es una gota de maná
 
