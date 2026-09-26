@@ -209,7 +209,7 @@ namespace Eternia.Content.Players
             {
                 Player.manaCost -= 0.15f;
 
-                Player.statManaMax2 += 40;
+                Player.statManaMax2 += 20;
             }
 
             // =============================================

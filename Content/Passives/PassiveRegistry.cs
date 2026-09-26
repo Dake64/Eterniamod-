@@ -1865,7 +1865,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Endless Wisdom",
-        "+20 mana",
+        "+10 mana",
         1,
         "Infinity",
         4,
@@ -1887,7 +1887,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Boundless Mana",
-        "+30 mana",
+        "+15 mana",
         2,
         "Infinity",
         6,
@@ -1909,7 +1909,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Mana Font",
-        "+30 mana",
+        "+15 mana",
         3,
         "Infinity",
         8,
@@ -1959,7 +1959,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Deep Reservoir",
-        "+20 mana - Infinity Mage: the well settles 20% slower",
+        "+10 mana - Infinity Mage: the well settles 20% slower",
         4,
         "Infinity",
         11,
@@ -2003,7 +2003,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Long Burn",
-        "+20 mana - Infinity Mage: the Arcane Overload runs 25% longer",
+        "+10 mana - Infinity Mage: the Arcane Overload runs 25% longer",
         6,
         "Infinity",
         13,
@@ -2036,7 +2036,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Wellspring",
-        "+30 mana - Infinity Mage: the well fills 15% faster",
+        "+15 mana - Infinity Mage: the well fills 15% faster",
         7,
         "Infinity",
         14,

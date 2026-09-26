@@ -30,22 +30,22 @@ $grim   = Read-File (Join-Path $accDir "EternalGrimoire.cs")
 $coven  = Read-File (Join-Path $accDir "BoundlessCovenant.cs")
 
 # --- The parts, so the sums below stay sums ----------------------------------------------------------
-if ($charm -notmatch 'player\.statManaMax2 \+= 20;' -or $charm -notmatch 'player\.manaCost -= 0\.05f;' -or $charm -notmatch 'AccOverflowDecayMult \*= 0\.85f;') { throw "Starwell Charm: +20 mana, 5% off the cost, the well settling 15% slower." }
+if ($charm -notmatch 'player\.statManaMax2 \+= 10;' -or $charm -notmatch 'player\.manaCost -= 0\.05f;' -or $charm -notmatch 'AccOverflowDecayMult \*= 0\.85f;') { throw "Starwell Charm: +10 mana, 5% off the cost, the well settling 15% slower." }
 if ($ring -notmatch 'mage\.AccOverflowGainMult \*= 1\.25f;') { throw "Siphon Ring: the well fills a quarter faster." }
 if ($core -notmatch 'GetDamage\(DamageClass\.Magic\) \+= 0\.06f;' -or $core -notmatch 'mage\.AccOverloadDurationMult \*= 1\.20f;' -or $core -notmatch 'mage\.AccEchoDamage \+= 0\.10f;') { throw "Overload Core: +6% magic, the Overload a fifth longer, its echo a tenth stronger." }
 if ($grim -notmatch 'InfinityMagePlayer>\(\)\.AccBrimDamage \+= 0\.05f;') { throw "The Eternal Grimoire serves the Infinity Mage too: the well weighs a twentieth more." }
 # Both halves carry the Charm they were made from.
 foreach ($half in @(@{ N = "SiphonRing"; S = $ring }, @{ N = "OverloadCore"; S = $core })) {
-    if ($half.S -notmatch "// The Charm's share\s*player\.statManaMax2 \+= 20;\s*player\.manaCost -= 0\.05f;\s*mage\.AccOverflowDecayMult \*= 0\.85f;") { throw "$($half.N) gives what the Charm gave (it absorbs it)." }
+    if ($half.S -notmatch "// The Charm's share\s*player\.statManaMax2 \+= 10;\s*player\.manaCost -= 0\.05f;\s*mage\.AccOverflowDecayMult \*= 0\.85f;") { throw "$($half.N) gives what the Charm gave (it absorbs it)." }
 }
 
 # --- The combined pieces give what their parts gave, in one slot, plus their own -----------------------
 foreach ($pin in @(
-    @{ S = $loop;  N = "InfinityLoop";      P = "// The Charm's share, once\s*player\.statManaMax2 \+= 20;\s*player\.manaCost -= 0\.05f;\s*mage\.AccOverflowDecayMult \*= 0\.85f;" },
-    @{ S = $loop;  N = "InfinityLoop";      P = "// The Ring's share\s*player\.statManaMax2 \+= 20;\s*mage\.AccOverflowGainMult \*= 1\.25f;" },
+    @{ S = $loop;  N = "InfinityLoop";      P = "// The Charm's share, once\s*player\.statManaMax2 \+= 10;\s*player\.manaCost -= 0\.05f;\s*mage\.AccOverflowDecayMult \*= 0\.85f;" },
+    @{ S = $loop;  N = "InfinityLoop";      P = "// The Ring's share\s*player\.statManaMax2 \+= 10;\s*mage\.AccOverflowGainMult \*= 1\.25f;" },
     @{ S = $loop;  N = "InfinityLoop";      P = "// The Core's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.06f;\s*mage\.AccOverloadDurationMult \*= 1\.20f;\s*mage\.AccEchoDamage \+= 0\.10f;" },
     @{ S = $loop;  N = "InfinityLoop";      P = "// The loop's own\s*mage\.AccOverloadKeep \+= 0\.15f;" },
-    @{ S = $coven; N = "BoundlessCovenant"; P = 'player\.statManaMax2 \+= 40;' },
+    @{ S = $coven; N = "BoundlessCovenant"; P = 'player\.statManaMax2 \+= 20;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'mage\.AccOverflowDecayMult \*= 0\.85f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'mage\.AccOverflowGainMult \*= 1\.25f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'mage\.AccOverloadDurationMult \*= 1\.20f;' },

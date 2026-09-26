@@ -75,4 +75,22 @@ if (Test-Path $retiredPath) {
     }
 }
 
+# 7. Every armour piece says what it gives. The game shows only its defense; the piece's own
+#    bonuses reach the player through its tooltip alone. Nine pieces (Everflow, Ironknuckle,
+#    Wardplate) said nothing until 2026-09-26 -- the owner's "no te dice que hace", on armour.
+$armorDir = Join-Path $repoRoot "Content\Items\Armor"
+$pieces = 0
+foreach ($file in Get-ChildItem -Path $armorDir -Filter *.cs) {
+    $code = Get-Content -Raw $file.FullName
+    foreach ($m in [regex]::Matches($code, 'public class (\w+)\s*:\s*(?:Warrior|Mage|Ranger|Summoner|SoulMetal)Armor\b')) {
+        $name = $m.Groups[1].Value
+        $pieces++
+        $block = [regex]::Match($content, "(?ms)^\t\t\t$name`:\s*\{\s*\r?\n(.*?)^\t\t\t\}").Groups[1].Value
+        $tooltip = [regex]::Match($block, '(?m)^\s*Tooltip:[ \t]*(.*?)\s*$').Groups[1].Value
+        if (-not $block) { $tooltip = [regex]::Match($content, "(?m)^\t\t\t$name\.Tooltip:[ \t]*(.*?)\s*$").Groups[1].Value }
+        if (-not $tooltip -or $tooltip -eq '""') { throw "$name (armour) has no tooltip in en-US.hjson: write what the piece gives (its UpdateEquip)." }
+    }
+}
+if ($pieces -lt 100) { throw "Only $pieces armour pieces found: the armour classes moved (the rule reads Content\Items\Armor)." }
+
 Write-Host "Localization integrity source smoke test passed."

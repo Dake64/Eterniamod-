@@ -187,13 +187,13 @@ $generic = Read-File (Join-Path $repoRoot "Content\UI\SubclassResourceUI.cs")
 if ($generic -match 'IsActiveInfinityMage') { throw "SubclassResourceUI must not draw the Infinity Mage's bar over the well." }
 
 # --- 9. The sheet mirrors the loop; the keystone is the mechanic's --------------------------------------------------------
-foreach ($mirror in @('parts\.Add\("Overflow \(the well\)", infinity\.WellWeightBonus\(\) \* 100f\);', 'if \(isInfinity && infinity\.Overloaded && infinity\.WieldingArsenal\)','parts\.Add\("Overload \(open\)", infinity\.OverloadDamageBonus\(\) \* 100f\);', 'private static int SubclassMana\(string sub\) => sub switch \{ "Infinity Mage" => 40,', 'private static float SubclassManaCost\(string sub\) => sub == "Infinity Mage" \? -0\.15f : 0f;', 'private static int MilestoneMana\(string sub, int m\) => sub == "Infinity Mage" \? m \* 15 : 0;', 'private static float MilestoneManaCost\(string sub, int m\) => sub == "Infinity Mage" \? m \* -0\.02f : 0f;')) {
+foreach ($mirror in @('parts\.Add\("Overflow \(the well\)", infinity\.WellWeightBonus\(\) \* 100f\);', 'if \(isInfinity && infinity\.Overloaded && infinity\.WieldingArsenal\)','parts\.Add\("Overload \(open\)", infinity\.OverloadDamageBonus\(\) \* 100f\);', 'private static int SubclassMana\(string sub\) => sub switch \{ "Infinity Mage" => 20,', 'private static float SubclassManaCost\(string sub\) => sub == "Infinity Mage" \? -0\.15f : 0f;', 'private static int MilestoneMana\(string sub, int m\) => sub == "Infinity Mage" \? m \* 8 : 0;', 'private static float MilestoneManaCost\(string sub, int m\) => sub == "Infinity Mage" \? m \* -0\.02f : 0f;')) {
     if ($sheet -notmatch $mirror) { throw "The character sheet must mirror the Infinity Mage's loop: $mirror" }
 }
 $effects = Read-File (Join-Path $repoRoot "Content\Players\SubclassEffectsPlayer.cs")
-if ($effects -notmatch 'IsActiveSubclass\(SoulId\.Mage, "Infinity Mage"\)[\s\S]{0,80}manaCost -= 0\.15f;[\s\S]{0,40}statManaMax2 \+= 40;') { throw "SubclassEffectsPlayer changed the Infinity Mage's flat bonuses; update the sheet's mirror." }
+if ($effects -notmatch 'IsActiveSubclass\(SoulId\.Mage, "Infinity Mage"\)[\s\S]{0,80}manaCost -= 0\.15f;[\s\S]{0,40}statManaMax2 \+= 20;') { throw "SubclassEffectsPlayer changed the Infinity Mage's flat bonuses; update the sheet's mirror." }
 $milestones = Read-File (Join-Path $repoRoot "Content\Players\MilestonePlayer.cs")
-if ($milestones -notmatch 'case "Infinity Mage":\s*Player\.statManaMax2 \+= m \* 15;\s*Player\.manaCost -= m \* 0\.02f;') { throw "MilestonePlayer changed the Infinity Mage's milestones; update the sheet's mirror." }
+if ($milestones -notmatch 'case "Infinity Mage":\s*Player\.statManaMax2 \+= m \* 8;\s*Player\.manaCost -= m \* 0\.02f;') { throw "MilestonePlayer changed the Infinity Mage's milestones; update the sheet's mirror." }
 if ($keys -match 'case "Infinity":\s*Player\.manaCost -= 0\.30f;') { throw "The Infinity keystone is Perpetuum, handled by InfinityMagePlayer -- not a flat -30% cost / -14% damage." }
 if ($keys -notmatch '\{ "Elemental", "Curse", "Infinity", "Shadow", "Arcane" \}') { throw "KeystonePlayer applies the Shadow keystone for the MAGE (the Necromancer's route since 2026-09-19)." }
 

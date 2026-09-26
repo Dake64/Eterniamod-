@@ -106,7 +106,7 @@ namespace Eternia.Content.Players
                     Player.GetArmorPenetration(DamageClass.Magic) += m * 2;
                     break;
                 case "Infinity Mage":
-                    Player.statManaMax2 += m * 15;
+                    Player.statManaMax2 += m * 8;
                     Player.manaCost -= m * 0.02f;
                     break;
                 case "Arcane Bard":

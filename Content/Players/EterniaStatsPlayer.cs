@@ -81,7 +81,7 @@ namespace Eternia.Content.Players
             // Mage
             Player.GetDamage(DamageClass.Magic) += AffinityCap(ElementalAffinity) * 0.0018f;
             Player.GetDamage(DamageClass.Magic) += AffinityCap(CurseAffinity) * 0.0018f;
-            Player.statManaMax2 += AffinityCap(InfinityAffinity) / 2;
+            Player.statManaMax2 += AffinityCap(InfinityAffinity) / 4;
             Player.manaRegenBonus += AffinityCap(ArcaneAffinity) / 8;
 
             // Summoner
@@ -620,7 +620,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Endless Wisdom"))
             {
-                Player.statManaMax2 += 20;
+                Player.statManaMax2 += 10;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Limit Break"))
@@ -655,7 +655,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Boundless Mana"))
             {
-                Player.statManaMax2 += 30;
+                Player.statManaMax2 += 15;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Eternal Flow"))
@@ -749,7 +749,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Mana Font"))
             {
-                Player.statManaMax2 += 30;
+                Player.statManaMax2 += 15;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Overflow"))
@@ -773,7 +773,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Deep Reservoir"))
             {
-                Player.statManaMax2 += 20;
+                Player.statManaMax2 += 10;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Font of Power"))
@@ -793,7 +793,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Long Burn"))
             {
-                Player.statManaMax2 += 20;
+                Player.statManaMax2 += 10;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Overcharge"))
@@ -808,7 +808,7 @@ namespace Eternia.Content.Players
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Wellspring"))
             {
-                Player.statManaMax2 += 30;
+                Player.statManaMax2 += 15;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Residual Charge"))

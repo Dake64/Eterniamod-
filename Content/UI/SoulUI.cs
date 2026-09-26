@@ -827,7 +827,7 @@ namespace Eternia.Content.UI
                 soul == SoulId.Ranger ? Cap(s.MusicAffinity) * 0.0015f : 0f;
 
             private static int AffinityMana(SoulId soul, EterniaStatsPlayer s) =>
-                soul == SoulId.Mage ? Cap(s.InfinityAffinity) / 2 : 0;
+                soul == SoulId.Mage ? Cap(s.InfinityAffinity) / 4 : 0;
 
             private static float SubclassDamage(string sub) => sub switch
             {
@@ -849,7 +849,7 @@ namespace Eternia.Content.UI
             private static float SubclassArmorPen(string sub) => sub == "Swordsman" ? 5f : 0f;
 
             // The Mage's mana (SubclassEffectsPlayer): the Infinity Mage's flat well and discount.
-            private static int SubclassMana(string sub) => sub switch { "Infinity Mage" => 40, "Necromancer" => 20, _ => 0 };
+            private static int SubclassMana(string sub) => sub switch { "Infinity Mage" => 20, "Necromancer" => 20, _ => 0 };
 
             private static float SubclassManaCost(string sub) => sub == "Infinity Mage" ? -0.15f : 0f;
 
@@ -891,7 +891,7 @@ namespace Eternia.Content.UI
 
             private static int MilestoneDefense(string sub, int m) => sub == "Guardian" ? m * 3 : 0;
 
-            private static int MilestoneMana(string sub, int m) => sub == "Infinity Mage" ? m * 15 : 0;
+            private static int MilestoneMana(string sub, int m) => sub == "Infinity Mage" ? m * 8 : 0;
 
             private static float MilestoneManaCost(string sub, int m) => sub == "Infinity Mage" ? m * -0.02f : 0f;
 

@@ -7,8 +7,8 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Hardmode: the Starwell Charm set in a ring that drinks -- THE WELL'S half of the family.
-    // The Charm's share (+20 mana, a twentieth off the cost, the well settling 15% slower) and
-    // the ring's own: every spell overfills the well a quarter more. +20 mana more. Refuses the
+    // The Charm's share (+10 mana, a twentieth off the cost, the well settling 15% slower) and
+    // the ring's own: every spell overfills the well a quarter more. +10 mana more. Refuses the
     // Charm it was made from (WellFamily).
     public class SiphonRing : MageAccessory
     {
@@ -22,12 +22,12 @@ namespace Eternia.Content.Items.Accessories
             var mage = player.GetModPlayer<InfinityMagePlayer>();
 
             // The Charm's share
-            player.statManaMax2 += 20;
+            player.statManaMax2 += 10;
             player.manaCost -= 0.05f;
             mage.AccOverflowDecayMult *= 0.85f;
 
             // The ring's own
-            player.statManaMax2 += 20;
+            player.statManaMax2 += 10;
             mage.AccOverflowGainMult *= 1.25f;
         }
 

@@ -34,7 +34,7 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateEquip(Player player)
         {
             player.GetDamage(DamageClass.Magic) += 0.08f;
-            player.statManaMax2 += 40;
+            player.statManaMax2 += 20;
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs) =>

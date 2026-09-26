@@ -2076,7 +2076,7 @@ Mods: {
 				DisplayName: Starwell Charm
 				Tooltip:
 					'''
-					+20 maximum mana; spells cost 5% less mana
+					+10 maximum mana; spells cost 5% less mana
 					Infinity Mage: your Overflow settles 15% slower
 					'''
 			}
@@ -2086,7 +2086,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Starwell Charm, set in a ring that drinks.
-					+40 maximum mana; spells cost 5% less mana
+					+20 maximum mana; spells cost 5% less mana
 					Infinity Mage: your Overflow builds 25% faster and settles 15% slower
 					Will not be worn beside the charm it was made from
 					'''
@@ -2097,7 +2097,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Starwell Charm, fused to a sorcerer's emblem.
-					+20 maximum mana; +6% magic damage; spells cost 5% less mana
+					+10 maximum mana; +6% magic damage; spells cost 5% less mana
 					Infinity Mage: the Arcane Overload runs 20% longer, its echo carries 10% more; your Overflow settles 15% slower
 					Will not be worn beside the charm it was made from
 					'''
@@ -2108,7 +2108,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Siphon Ring and the Overload Core, closed into one loop.
-					+40 maximum mana; +6% magic damage; spells cost 5% less mana
+					+20 maximum mana; +6% magic damage; spells cost 5% less mana
 					Infinity Mage: your Overflow builds 25% faster and settles 15% slower; the Overload runs 20% longer and its echo carries 10% more
 					15% more of the well survives the Arcane Overload
 					Will not be worn beside the pieces it was forged from
@@ -2120,7 +2120,7 @@ Mods: {
 				Tooltip:
 					'''
 					The whole well family and the Eternal Grimoire, sealed in one vessel.
-					+20% magic damage, +100 maximum mana; spells cost 5% less mana
+					+20% magic damage, +80 maximum mana; spells cost 5% less mana
 					Infinity Mage: the Overflow builds 25% faster and settles 15% slower and weighs 5% more on every spell; the Overload runs 20% longer, hits 10% harder, its echo carries 10% more, and 15% more of the well survives it
 					And the Grimoire's gifts: faster element switches and longer Surges, more base Corruption, a lighter toll for the undead
 					Will not be worn beside the pieces it was forged from, or the other covenants
@@ -2532,18 +2532,18 @@ Mods: {
 			}
 
 			EverflowRobe: {
-				Tooltip: ""
+				Tooltip: +12% magic damage and faster mana regeneration
 				DisplayName: Everflow Robe
 			}
 
 			EverflowLeggings: {
-				Tooltip: ""
+				Tooltip: +6% magic critical strike chance and +8% movement speed
 				DisplayName: Everflow Leggings
 			}
 
 			ManaweaveHat: {
 				DisplayName: Manaweave Hat
-				Tooltip: +6% magic damage and +40 maximum mana
+				Tooltip: +6% magic damage and +20 maximum mana
 			}
 
 			ManaweaveRobe: {
@@ -2553,12 +2553,12 @@ Mods: {
 
 			ManaweaveLeggings: {
 				DisplayName: Manaweave Leggings
-				Tooltip: +20 maximum mana and +6% movement speed
+				Tooltip: +10 maximum mana and +6% movement speed
 			}
 
 			BoundlessCrown: {
 				DisplayName: Boundless Crown
-				Tooltip: +12% magic damage and +60 maximum mana
+				Tooltip: +12% magic damage and +30 maximum mana
 			}
 
 			BoundlessRobe: {
@@ -2572,38 +2572,38 @@ Mods: {
 			}
 
 			EverflowCrown: {
-				Tooltip: ""
+				Tooltip: +8% magic damage and +20 maximum mana
 				DisplayName: Everflow Crown
 			}
 
 			IronknuckleChest: {
 				DisplayName: Ironknuckle Chest
-				Tooltip: ""
+				Tooltip: +10% melee damage and +6% melee speed
 			}
 
 			IronknuckleGreaves: {
 				DisplayName: Ironknuckle Greaves
-				Tooltip: ""
+				Tooltip: +6% melee critical strike chance and +10% movement speed
 			}
 
 			IronknuckleHelm: {
 				DisplayName: Ironknuckle Helm
-				Tooltip: ""
+				Tooltip: +6% melee speed
 			}
 
 			WardplateChest: {
 				DisplayName: Wardplate Chest
-				Tooltip: ""
+				Tooltip: +6 defense and +5% damage reduction
 			}
 
 			WardplateGreaves: {
 				DisplayName: Wardplate Greaves
-				Tooltip: ""
+				Tooltip: +4 defense
 			}
 
 			WardplateHelm: {
 				DisplayName: Wardplate Helm
-				Tooltip: ""
+				Tooltip: +4 defense
 			}
 		}
 

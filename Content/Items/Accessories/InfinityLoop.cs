@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Post-Plantera: the Siphon Ring and the Overload Core closed into ONE loop -- the whole
-    // well family on a single slot. What both gave (the Charm counted once): +40 mana, a
+    // well family on a single slot. What both gave (the Charm counted once): +20 mana, a
     // twentieth off the cost, the well settling 15% slower and filling a quarter faster, +6%
     // magic damage, the Overload a fifth longer and its echo a tenth stronger. And what neither
     // had: a sixth more of the well survives the Overload -- the first piece to pull that hook.
@@ -24,12 +24,12 @@ namespace Eternia.Content.Items.Accessories
             var mage = player.GetModPlayer<InfinityMagePlayer>();
 
             // The Charm's share, once
-            player.statManaMax2 += 20;
+            player.statManaMax2 += 10;
             player.manaCost -= 0.05f;
             mage.AccOverflowDecayMult *= 0.85f;
 
             // The Ring's share
-            player.statManaMax2 += 20;
+            player.statManaMax2 += 10;
             mage.AccOverflowGainMult *= 1.25f;
 
             // The Core's share

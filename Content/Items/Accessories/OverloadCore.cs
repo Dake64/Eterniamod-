@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Hardmode: the Starwell Charm fused to a Sorcerer Emblem -- THE OVERLOAD'S half of the
-    // family. The Charm's share (+20 mana, a twentieth off the cost, the well settling 15%
+    // family. The Charm's share (+10 mana, a twentieth off the cost, the well settling 15%
     // slower) and the core's own: +6% magic damage, the Arcane Overload runs a fifth longer and
     // its echo carries a tenth more. Refuses the Charm it was made from (WellFamily).
     public class OverloadCore : MageAccessory
@@ -22,7 +22,7 @@ namespace Eternia.Content.Items.Accessories
             var mage = player.GetModPlayer<InfinityMagePlayer>();
 
             // The Charm's share
-            player.statManaMax2 += 20;
+            player.statManaMax2 += 10;
             player.manaCost -= 0.05f;
             mage.AccOverflowDecayMult *= 0.85f;
 

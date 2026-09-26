@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord: the Infinity Loop and the Eternal Grimoire bound into ONE covenant -- the
     // whole well family, and the Mage capstone with it, on a single slot. Everything the Loop
-    // gave (+40 mana, a twentieth off the cost, the well slower to settle and faster to fill,
+    // gave (+20 mana, a twentieth off the cost, the well slower to settle and faster to fill,
     // the Overload longer, its echo stronger, a sixth more of the well kept), everything the
     // Grimoire gives (+14% magic damage, +60 mana, and its gifts to the other Mages -- the
     // Elementalist's switch and Surge, the Cursed Mage's Corruption, the Necromancer's toll --
@@ -28,7 +28,7 @@ namespace Eternia.Content.Items.Accessories
             var mage = player.GetModPlayer<InfinityMagePlayer>();
 
             // Infinity Mage (the Loop's share and the Grimoire's, together)
-            player.statManaMax2 += 40;
+            player.statManaMax2 += 20;
             player.manaCost -= 0.05f;
             mage.AccOverflowDecayMult *= 0.85f;
             mage.AccOverflowGainMult *= 1.25f;

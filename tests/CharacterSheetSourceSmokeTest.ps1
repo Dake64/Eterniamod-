@@ -50,7 +50,7 @@ foreach ($pair in @(
     @{ Player = 'AffinityCap\(ComboAffinity\) \* 0\.0012f'; Sheet = 'Cap\(s\.ComboAffinity\) \* 0\.0012f' },
     @{ Player = 'AffinityCap\(DefenseAffinity\) / 12'; Sheet = 'Cap\(s\.DefenseAffinity\) / 12' },
     @{ Player = 'AffinityCap\(MusicAffinity\) \* 0\.0015f'; Sheet = 'Cap\(s\.MusicAffinity\) \* 0\.0015f' },
-    @{ Player = 'AffinityCap\(InfinityAffinity\) / 2'; Sheet = 'Cap\(s\.InfinityAffinity\) / 2' })) {
+    @{ Player = 'AffinityCap\(InfinityAffinity\) / 4'; Sheet = 'Cap\(s\.InfinityAffinity\) / 4' })) {
     if ($stats -notmatch $pair.Player) { throw "EterniaStatsPlayer changed its affinity mastery ('$($pair.Player)'); update the sheet's mirror." }
     if ($soul -notmatch $pair.Sheet) { throw "The sheet's affinity mastery mirror is missing '$($pair.Sheet)'." }
 }
