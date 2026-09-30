@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-30 - El set Ritualista: la armadura prehardmode del Mago Maldito
+
+- El dueño preguntó si la clase tenía armas y armaduras de prehardmode (armadura solo había
+  Emberweave, la del Mago base) y aprobó la propuesta: "Llama Sombría", "Sin precio", y que las
+  vanilla malditas sigan llenando el pozo del Infinito ("Sí, que sigan": el Mago Infinito no cambia).
+- `RitualistSet.cs`: capucha, túnica y perneras con el presupuesto de Emberweave (4/6/4 def, +6 %
+  crítico, +8 % daño, +8 % velocidad, +40 de maná cada pieza), de barras y escamas del mal
+  (`EterniaEvilBar` 10/14/12 + `EterniaEvilScale` 6/10/8, yunque), rareza azul. El bonus pide
+  `EnergyUnlocked` (Dark Ritual; antes del Muro nadie es Mago Maldito todavía): `AccEnergyRegen += 2`
+  (5/s antes del Muro; ya promovido solo corre con Corrupción) y `RitualShadowflame`.
+- `CurseSpellGlobalProjectile`: marca lo que dispara un hechizo maldito (`EntitySource_ItemUse` +
+  `CurseArsenal.IsCurseSpell`) y sus hijos (`EntitySource_Parent`: vanilla los crea con
+  `GetSource_FromThis`, visto en el IL de tModLoader.dll: las espinas de la Vilethorn, la lluvia de
+  la Crimson Rod); con el set, `OnHitNPC` pone Shadowflame 3 s (`RitualShadowflameTicks`).
+- Arte: `gen_armor.ps1` con la opción `deephood/veil` (un velo hasta el mentón con cuentas de hueso
+  y los ojos encendidos; cambia la silueta) y la fila Ritualist, carbón, hueso y violeta. Quedan 108
+  iconos y 36 sets.
+- Pruebas: Armor, SubclassArmor (la escalera del Mago Maldito es de cuatro, ningún casco repetido,
+  la puerta es la Energía, sin precio, las tres recetas), ArmorSpriteQuality (108/36) y CurseSpells
+  (la Llama Sombría). 14 mutaciones, todas detectadas; 177/177.
+- Guías ES+EN (§10 el set, §13 la columna de armadura) y notas 0.6. Para que cupiera, el Workshop
+  (7889/7900) perdió en la 0.5 la cita del ratón y acortó la línea de las guías.
+- Pendiente: jugarlo. Por ver si 3 s de Llama Sombría es poco o mucho.
+
 ## 2026-09-30 - El Mago Maldito: la Corrupción es lo que llevas puesto, y solo lanza maldiciones
 
 - El dueño, idea por idea: "las armas consumiran energia maldita y los accesorios te daran

@@ -59,4 +59,25 @@ if ($readout -notmatch 'bool holdingCurse = CurseArsenal\.IsCurseSpell\(player\.
     throw "The Corruption readout counts every curse spell in hand, the vanilla ones and the tome included."
 }
 
+# --- 4. The Ritualist set's Shadowflame reaches every curse spell (2026-09-30) ---------------------
+# The owner chose "Llama Sombría" for the pre-hardmode set: whatever a curse spell fires leaves
+# Shadowflame -- the vanilla curses too, and what their projectiles spawn (a Vilethorn's thorns, a
+# Crimson Rod's rain) -- while the set is worn. The projectile remembers where it came from.
+$tag = Read-File "Content\Globals\CurseSpellGlobalProjectile.cs"
+$cursed = Read-File "Content\Players\CursedMagePlayer.cs"
+if ($tag -notmatch 'public override bool InstancePerEntity => true;' -or
+    $tag -notmatch 'source is EntitySource_ItemUse use && CurseArsenal\.IsCurseSpell\(use\.Item\)' -or
+    $tag -notmatch 'source is EntitySource_Parent parent && parent\.Entity is Projectile from' -or
+    $tag -notmatch 'fromCurse\.FromCurseSpell') {
+    throw "A projectile is from a curse spell when a curse spell fired it, or a projectile from one spawned it."
+}
+if ($tag -notmatch 'if \(!FromCurseSpell' -or
+    $tag -notmatch 'GetModPlayer<CursedMagePlayer>\(\)\.RitualShadowflame' -or
+    $tag -notmatch 'target\.AddBuff\(BuffID\.ShadowFlame, CursedMagePlayer\.RitualShadowflameTicks\);') {
+    throw "With the Ritualist set on, what a curse spell fired leaves Shadowflame on what it hits -- and nothing else does."
+}
+if ($cursed -notmatch 'public bool RitualShadowflame;' -or $cursed -notmatch 'RitualShadowflame = false;') {
+    throw "RitualShadowflame is set by the armour every frame and reset with the other hooks."
+}
+
 Write-Host "Curse spells source smoke test passed."

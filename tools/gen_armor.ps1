@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 35 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 36 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -60,6 +60,7 @@ $sets = @(
  @{n='Attuner';      hc='AttunerWrap';      cc='AttunerMantle';     lc='AttunerLeggings';     helm='turban';     hopt='';        chest='mantle';        legs='robehem';     m='B8864A';k='7A5428';b='E8DCC0';s='2E1E0C';h='E0B878';a='3AC0E8';o='160E04'},
  @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
  @{n='Quintessence'; hc='QuintessenceCrown'; cc='QuintessenceRobe'; lc='QuintessenceLeggings'; helm='elementcrown'; hopt='';  chest='cape';   ctorso='robe';   legs='robehem';     m='1C2A5E';k='101838';b='D09A30';s='080C1E';h='4A5CA0';a='F4F0FF';o='04061A'},
+ @{n='Ritualist';    hc='RitualistHood';    cc='RitualistRobe';     lc='RitualistLeggings';   helm='deephood';   hopt='veil';    chest='mantle';        legs='robehem';     m='3A3440';k='24202A';b='C8B898';s='100C14';h='6A6078';a='B070F0';o='08060A'},
  @{n='Hexbinder';    hc='HexbinderHat';     cc='HexbinderRobe';     lc='HexbinderLeggings';   helm='witchhat';   hopt='';        chest='robeflow';      legs='robehem';     m='3E2458';k='26143A';b='8A7040';s='120A1C';h='6A4A90';a='D060F0';o='0A0612'},
  @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
  @{n='Ruinsworn';    hc='RuinswornHood';    cc='RuinswornRobe';     lc='RuinswornLeggings';   helm='deephood';   hopt='horns';   chest='cape';   ctorso='robe';   legs='robehem';     m='3A1020';k='220810';b='D8C8B0';s='14040A';h='7A2A40';a='B060FF';o='0A0206'},
@@ -156,6 +157,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'tail'  { Rows $m @(@(15,2,3),@(16,2,2),@(17,1,2),@(18,1,1)) $dy }                       # cloth trailing far down
         'tatty' { Rows $m @(@(15,2,2),@(16,3,3)) $dy; ClearBox $m 3 (13+$dy) 3 (13+$dy); ClearBox $m 4 (11+$dy) 4 (11+$dy) }   # torn, holes in it
         'crownpeak' { Rows $m @(@(3,8,12),@(2,9,11),@(1,10,10)) $dy }
+        'veil'  { Rows $m @(@(3,8,11),@(2,9,10),@(15,11,15),@(16,12,14)) $dy }                    # a low point, and a veil hanging past the chin
       }
       PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
       Fill $g 11 (9+$dy) 14 (13+$dy) 'F'; Fill $g 15 (10+$dy) 15 (12+$dy) 'F'      # the face is shadow
@@ -165,6 +167,14 @@ function DrawHelm($g,$fam,$opt,$dy){
         'lens'      { Put $g 13 (10+$dy) 'A'; Put $g 14 (10+$dy) 'A'; Put $g 14 (9+$dy) 'A0'; Put $g 13 (10+$dy) 'W'; Put $g 16 (10+$dy) 'A0'; Put $g 16 (9+$dy) 'A' }   # the monocle's rim stands off the face
         'crownpeak' { Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 10 (6+$dy) 'B1' }                # a bone circlet round the cowl
         'tatty'     { Put $g 4 (11+$dy) 'F' }
+        'veil'      {
+          # THE RITUALIST'S VEIL (the Cursed Mage's pre-hardmode rung, 2026-09-30): only the eyes
+          # show -- the cloth drops over the mouth and hangs past the chin, a bone-bead hem at
+          # its end, and the lit eyes above it.
+          Fill $g 11 (11+$dy) 14 (14+$dy) 'M'; Fill $g 11 (11+$dy) 14 (11+$dy) 'K'; Fill $g 12 (15+$dy) 14 (15+$dy) 'S'
+          Put $g 12 (16+$dy) 'B'; Put $g 13 (16+$dy) 'B1'; Put $g 14 (16+$dy) 'B'
+          Put $g 12 (10+$dy) 'A1'; Put $g 13 (10+$dy) 'A1'
+        }
         'ironmask'  { Fill $g 11 (9+$dy) 15 (13+$dy) 'K'; Fill $g 11 (10+$dy) 14 (10+$dy) 'A'; Put $g 15 (10+$dy) 'A0'; Put $g 12 (12+$dy) 'S'; Put $g 14 (12+$dy) 'S'; Put $g 11 (13+$dy) 'O'; Put $g 15 (9+$dy) 'H' }   # the executioner: an iron mask under the hood, one glowing slit (Carnifex)
         'horns'     {
           # THE PACT'S PRICE (Ruinsworn, the Cursed Mage's last rung): two horns of pale bone

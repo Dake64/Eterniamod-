@@ -2396,6 +2396,21 @@ Mods: {
 				DisplayName: Blightweave Leggings
 				Tooltip: +8% magic critical strike chance and +8% movement speed
 			}
+			RitualistHood: {
+				DisplayName: Ritualist Hood
+				Tooltip: +6% magic critical strike chance and +40 maximum mana
+			}
+
+			RitualistRobe: {
+				DisplayName: Ritualist Robe
+				Tooltip: +8% magic damage and +40 maximum mana
+			}
+
+			RitualistLeggings: {
+				DisplayName: Ritualist Leggings
+				Tooltip: +40 maximum mana and +8% movement speed
+			}
+
 			HexbinderHat: {
 				DisplayName: Hexbinder Hat
 				Tooltip: +6% magic damage and +4% magic critical strike chance

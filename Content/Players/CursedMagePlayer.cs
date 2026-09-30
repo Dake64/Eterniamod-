@@ -147,6 +147,11 @@ namespace Eternia.Content.Players
         public int CurseLife;
         public int CurseDefense;
 
+        // The Ritualist set (the pre-hardmode rung): every curse spell leaves Shadowflame, the
+        // vanilla ones too (CurseSpellGlobalProjectile reads it). Reset every frame like the hooks.
+        public bool RitualShadowflame;
+        public const int RitualShadowflameTicks = 180;
+
         public int CollapseLine =>
             CursedCorruption.CollapseLine(HasCurse("Malediction"), AccCollapseHeadroom);
 
@@ -178,6 +183,8 @@ namespace Eternia.Content.Players
             CurseHealing = 0f;
             CurseLife = 0;
             CurseDefense = 0;
+
+            RitualShadowflame = false;
         }
 
         // =========================================
@@ -294,7 +301,8 @@ namespace Eternia.Content.Players
                 }
             }
 
-            // The equipment's energy (the Cursed Talisman and its family) reaches any Mage.
+            // The armour's energy (Hexbinder; before the Wall, the Ritualist set) -- the curse
+            // accessories give only Corruption since 2026-09-30.
             regen += AccEnergyRegen;
 
             regen += Player.GetModPlayer<MilestonePlayer>().Milestones;

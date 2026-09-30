@@ -16,7 +16,8 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > nada); **las armas solo gastan Energía**; la Corrupción **la dan los accesorios y sets malditos
 > que llevas puestos**, y cada accesorio maldito trae **su maldición**; el **Burst la gasta toda** y
 > vuelve sola en 10 s; y **solo las armas malditas se lanzan con la Energía**: las 13 del mod y 14
-> vanilla con aspecto maldito (§9).
+> vanilla con aspecto maldito (§9). Y el camino tiene por fin **armadura pre-hardmode**: el set
+> **Ritualista** (§10), +2 de Energía por segundo y Llama Sombría en tus maldiciones.
 
 ---
 
@@ -34,9 +35,9 @@ con el CURSED BURST → esperar a que vuelva.**
   - Es el mismo depósito: su máximo es tu **maná máximo** (los Mana Crystal, Focus y el equipo de
     maná la suben) y **las pociones de maná la rellenan**.
   - **No se regenera como el maná**: la regeneración normal (y la Banda, la poción y el Cristal
-    Arcano que la suben) no la toca. Vuelve a su ritmo: **3 por segundo** antes de promover, y ya
-    promovido **solo de la Corrupción**: cuanta más tengas, más genera, y **con 0 no genera nada**
-    (§4). Aparte, los reembolsos.
+    Arcano que la suben) no la toca. Vuelve a su ritmo: **3 por segundo** antes de promover (5 con
+    el set Ritualista), y ya promovido **solo de la Corrupción**: cuanta más tengas, más genera, y
+    **con 0 no genera nada** (§4). Aparte, los reembolsos.
   - **Las armas de maldición solo se lanzan con ella**: sin Dark Ritual no disparan, y su tooltip
     te dice por qué. Un Mago que promovió a otra subclase (Infinito, Elementalista…) conserva su
     maná normal y no las puede usar.
@@ -113,8 +114,8 @@ de lanzamiento (Doom Bringer: +0,15 %), y **Energía más rápido**:
 (más Dark Ritual +1, Unholy Vigor +2, Hexbinder +1 y cada hito +1, **siempre que tengas
 Corrupción**). **La Energía no se genera sola: con 0 de Corrupción no vuelve nada, ni los bonos.**
 Con tu equipo maldito puesto siempre tienes Corrupción, salvo justo después de un Burst, mientras
-vuelve. Antes de promover (desde Dark Ritual), como aún no existe
-la Corrupción, vuelve a **3 por segundo** fijos. La regeneración normal del maná nunca la toca; las
+vuelve. Antes de promover (desde Dark Ritual), como aún no existe la Corrupción, vuelve a **3 por
+segundo** fijos (5 con el set Ritualista). La regeneración normal del maná nunca la toca; las
 pociones de maná sí la rellenan.
 
 **Lo que te cuesta, por punto:** −1 de defensa cada 20 (Withering Curse: la mitad), −1 de vida
@@ -267,9 +268,20 @@ Energía (Mana Crystal, Focus, Band of Starpower), y una poción de maná la rel
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** el set de Mago del mod es **Emberweave**: su **+maná máximo es más Energía**, pero su
-  regeneración no la toca y su −14 % de coste de maná no toca a las armas de maldición. O vanilla
-  de mago (Jungle, Meteor).
+- **Pre-HM — el set Ritualista, la armadura del camino maldito** (30-09-2026): 10/14/12 barras del
+  mal (Demonita o Carmesí) + 6/10/8 Shadow Scales o Tissue Samples, en yunque; 14 def, rareza azul.
+  Se hace en cuanto cae Eater of Worlds o Brain of Cthulhu. Las piezas son las de Emberweave: +6 %
+  de crítico, +8 % de daño mágico, +8 % de velocidad y **+40 de maná máximo cada una, +120 de
+  Energía**. **El bonus de set necesita la Energía (Dark Ritual)**:
+  - **+2 de Energía por segundo** (5 en vez de 3 antes del Muro).
+  - **Tus hechizos de maldición dejan Llama Sombría** (Shadowflame, 3 s): los del mod y los vanilla
+    malditos, y lo que suelten (las espinas de la Vilethorn, la lluvia de la Crimson Rod).
+  - **Sin precio**: las maldiciones son cosa de los accesorios.
+
+  Ya como Mago Maldito, esos +2 solo corren con Corrupción, como toda tu regeneración (§4). Es una
+  capucha gris carbón cuyo velo cae hasta el mentón: solo se le ven los ojos. Antes de Eater/Brain,
+  el set de la Jungla es **Emberweave**: su +maná máximo es más Energía, pero su regeneración no la
+  toca y su −14 % de coste de maná no toca a las armas de maldición del mod.
 - **Hardmode — la escalera del Mago Maldito (tres sets):** cada uno toca **una parte distinta
   del bucle**, y el bonus de set solo funciona si eres Mago Maldito (las piezas dan poder de Mago
   a cualquiera).
@@ -375,18 +387,19 @@ su daño, su velocidad y su Energía los 10 s que tarda en volver).
 > Burst: solo la Energía, **desde que tomas Dark Ritual** (tu maná se vuelve gotas moradas; 3 por
 > segundo). **La rama Curse ya es tuya**: sus primeros nodos son daño mágico y penetración para
 > cualquier Mago, y la afinidad da daño mágico. Los accesorios malditos no hacen nada hasta el Muro:
-> hazlos y guárdalos. Tu único objetivo pre-HM: **subir afinidad de Curse** para salir Mago Maldito.
+> hazlos y guárdalos. **El set Ritualista sí trabaja ya**: su bonus corre desde Dark Ritual. Tu
+> único objetivo pre-HM: **subir afinidad de Curse** para salir Mago Maldito.
 
 | Jefe | Arma | Armadura | Accesorios |
 |---|---|---|---|
 | **King Slime** | **Initiate's Grimoire** (madera + telaraña), o **Vilethorn** / **Crimson Rod** de los orbes y corazones | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
 | **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (más maná es más Energía) | Vanilla | Band of Starpower |
-| **Eater / Brain** | **Void Rod** / **Eclipse Staff** con sus barras | Vanilla / Jungle | Hazte el **Cursed Talisman** (Grillete + barras + trozos) y la **Weak Curse** para el Muro |
-| **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | **Emberweave** (su maná máximo es Energía) | Hazte la **Blood Curse** para el Muro |
-| **Skeletron** | Forbidden Tome | Emberweave | Obsidian Skull |
-| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Emberweave | Band of Starpower |
-| **Prototype-01** (jefe del mod) | Forbidden Tome / Demon Scythe | Emberweave | Mana Flower, botas + globo |
-| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, **Demon Scythe** entre cargas | Emberweave | Pociones de Magic Power; al caer, ponte el Talismán y las Curses |
+| **Eater / Brain** | **Void Rod** / **Eclipse Staff** con sus barras | **Ritualista** (barras + escamas que sueltan): +2 de Energía por segundo y Llama Sombría en tus maldiciones | Hazte el **Cursed Talisman** (Grillete + barras + trozos) y la **Weak Curse** para el Muro |
+| **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | Ritualista | Hazte la **Blood Curse** para el Muro |
+| **Skeletron** | Forbidden Tome | Ritualista | Obsidian Skull |
+| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Ritualista | Band of Starpower |
+| **Prototype-01** (jefe del mod) | Forbidden Tome / Demon Scythe | Ritualista | Mana Flower, botas + globo |
+| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, **Demon Scythe** entre cargas | Ritualista | Pociones de Magic Power; al caer, ponte el Talismán y las Curses |
 
 **Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy

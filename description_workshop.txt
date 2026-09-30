@@ -61,7 +61,7 @@ STATE OF THE MOD (0.6) -- what works, honestly
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
   The CURSED MAGE and the ELEMENTALIST are the furthest along: their whole passes are in (the
-  mechanic, the tree, three armour sets, an accessory family, the arsenal) -- you can play them
+  mechanic, the tree, an armour ladder, an accessory family, the arsenal) -- you can play them
   now, but their numbers are still being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
@@ -80,7 +80,8 @@ CHANGELOG
   CURSED ENERGY (purple drops) and only curse spells cast with it, fourteen vanilla ones included;
   Corruption comes from what you wear, every curse accessory with a curse of its own; the CURSED
   BURST on the skill key spends it all and it comes back in 10 s; a Collapse that drains life
-  through any defense; its branch to PACT OF RUIN, three armour sets, a family that fuses.
+  through any defense; its branch to PACT OF RUIN, four armour sets (the RITUALIST before the
+  Wall), a family that fuses.
 - The ELEMENTALIST's whole pass -- playable, still being balanced: the ULTIMATE on the skill key,
   charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with
@@ -88,7 +89,7 @@ CHANGELOG
 - The INFINITY arsenal: every weapon fires a bolt of its own (a spark, a star, a droplet, a claw, a
   crystal, a ring, an orb, runes, a page); the Infinity Tome fires mana
   (it fired the Elementalist's fire bolt).
-- The guides are in English now: one post each in the Discord's #guides channel, and on GitHub.
+- The guides are in English now, in the Discord's #guides channel and on GitHub.
 - Damage numbers wear their class's colour (built in; Colored Damage Types wins if loaded).
 - Census support: the Eternal is in its town NPC checklist. Eternia has its own particles.
 - Weapon balance, from a player's feedback: a sword's thrown slash flies at most once every half
@@ -100,10 +101,10 @@ CHANGELOG
   twice the mana; its max mana is halved; the well is a drop of mana. The ARCANE OVERLOAD reborn:
   drops of mana orbit you, fire with every spell, shield you with your mana and dive at the end.
 0.5 (2026-09-23)
-- The Mage's passive tree fixed (it never drew for any Mage: "the mouse disappears"); the
-  GUARDIAN finished; the Mage's tree in four routes; the INFINITY MAGE playable, still being
-  balanced (the well and the Arcane Overload, its tree to PERPETUUM, three sets, a family, eight
-  weapons); points spent on removed path nodes come back. Full notes on GitHub.
+- The Mage's passive tree fixed (it never drew for any Mage); the GUARDIAN finished; the Mage's
+  tree in four routes; the INFINITY MAGE playable, still being balanced (the well and the Arcane
+  Overload, its tree to PERPETUUM, three sets, a family, eight weapons); points spent on removed
+  path nodes come back. Full notes on GitHub.
 0.4 (2026-09-18)
 - The GUARDIAN's pass (GUARD, the BASTION, its branch, Rampart, the shield family, thirteen
   signature shields), BY RARITY, YOUR FIGHT, multiplayer sync, Boss Checklist. Full notes on GitHub.

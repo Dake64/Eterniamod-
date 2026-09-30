@@ -17,7 +17,8 @@ check them again.
 > comes back); **weapons only spend Energy**; Corruption **comes from the curse accessories and
 > sets you wear**, and every curse accessory brings **its curse**; the **Burst spends all of it** and
 > it comes back on its own in 10 s; and **only curse weapons cast with the Energy**: the mod's 13 and
-> 14 cursed-looking vanilla ones (§9).
+> 14 cursed-looking vanilla ones (§9). And the path finally has **pre-hardmode armour**: the
+> **Ritualist** set (§10), +2 Energy a second and Shadowflame on your curses.
 
 ---
 
@@ -36,8 +37,9 @@ corrupted you are → detonate it all with the CURSED BURST → wait for it to c
     and **mana potions refill it**.
   - **It doesn't regenerate like mana**: normal regeneration (and the Band, the potion and the
     Arcane Crystal that raise it) never touches it. It comes back at its own pace: **3 per
-    second** before the promotion, and once promoted **from your Corruption alone**: the more
-    you have, the more it makes, and **at 0 it makes nothing** (§4). The refunds come on top.
+    second** before the promotion (5 with the Ritualist set), and once promoted **from your
+    Corruption alone**: the more you have, the more it makes, and **at 0 it makes nothing** (§4).
+    The refunds come on top.
   - **Curse weapons only cast with it**: without Dark Ritual they don't fire, and their tooltip
     tells you why. A Mage promoted to another subclass (Infinity, Elementalist…) keeps its normal
     mana and can't use them.
@@ -114,9 +116,9 @@ The more curse gear, the more power and the more risk: with enough you cross the
 (plus Dark Ritual +1, Unholy Vigor +2, Hexbinder +1 and every milestone +1, **as long as you have
 Corruption**). **Energy doesn't make itself: at 0 Corruption nothing comes back, not even the
 bonuses.** With your curse gear on you always have Corruption, except right after a Burst, while it
-comes back. Before the promotion (from Dark Ritual on), with no Corruption yet,
-it comes back at a flat **3 per second**. Mana's normal regeneration never touches it; mana potions
-do refill it.
+comes back. Before the promotion (from Dark Ritual on), with no Corruption yet, it comes back at a
+flat **3 per second** (5 with the Ritualist set). Mana's normal regeneration never touches it; mana
+potions do refill it.
 
 **What it costs you, per point:** −1 defense every 20 (Withering Curse: half), −1 max life every 5
 (Soul Rot: every 8), and 0.15% more damage taken (Profane Ward: half). At 100 Corruption: **+25%
@@ -267,9 +269,20 @@ Crystals, Focus, Band of Starpower), and a mana potion refills it at once.
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** the mod's Mage set is **Emberweave**: its **+max mana is more Energy**, but its regen
-  never touches it and its −14% mana cost doesn't touch curse weapons. Or vanilla mage sets
-  (Jungle, Meteor).
+- **Pre-HM — the Ritualist set, the cursed path's armour** (2026-09-30): 10/14/12 evil bars
+  (Demonite or Crimtane) + 6/10/8 Shadow Scales or Tissue Samples, at an anvil; 14 def, blue
+  rarity. You can make it as soon as the Eater of Worlds or the Brain of Cthulhu falls. The pieces
+  are Emberweave's: +6% crit, +8% magic damage, +8% speed and **+40 max mana each, +120
+  Energy**. **The set bonus needs the Energy (Dark Ritual)**:
+  - **+2 Energy a second** (5 instead of 3 before the Wall).
+  - **Your curse spells leave Shadowflame** (3 s): the mod's and the cursed vanilla ones, and
+    what they spawn (the Vilethorn's thorns, the Crimson Rod's rain).
+  - **No price**: the curses are the accessories' business.
+
+  Once you're a Cursed Mage, that +2 only runs with Corruption, like all your regen (§4). It's a
+  charcoal hood whose veil falls to the chin: only the eyes show. Before the Eater/Brain, the
+  Jungle set is **Emberweave**: its +max mana is more Energy, but its regen never touches it and
+  its −14% mana cost doesn't touch the mod's curse weapons.
 - **Hardmode — the Cursed Mage's ladder (three sets):** each one touches **a different part of
   the loop**, and the set bonus only works if you're a Cursed Mage (the pieces give Mage power to
   anyone).
@@ -375,19 +388,19 @@ you lose its damage, its speed and its Energy for the 10 s it takes to come back
 > and no Burst: only Energy, **from the moment you take Dark Ritual** (your mana turns into purple
 > drops; 3 per second). **The Curse branch is already yours**: its first nodes are magic damage
 > and penetration for any Mage, and the affinity gives magic damage. Curse accessories do nothing
-> until the Wall: make them and keep them. Your only pre-HM goal: **raise your Curse affinity** to
-> come out a Cursed Mage.
+> until the Wall: make them and keep them. **The Ritualist set already works**: its bonus runs from
+> Dark Ritual on. Your only pre-HM goal: **raise your Curse affinity** to come out a Cursed Mage.
 
 | Boss | Weapon | Armour | Accessories |
 |---|---|---|---|
 | **King Slime** | **Initiate's Grimoire** (wood + cobweb), or **Vilethorn** / **Crimson Rod** from the orbs and hearts | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
 | **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (more mana is more Energy) | Vanilla | Band of Starpower |
-| **Eater / Brain** | **Void Rod** / **Eclipse Staff** from their bars | Vanilla / Jungle | Make the **Cursed Talisman** (Shackle + bars + chunks) and the **Weak Curse** for the Wall |
-| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | **Emberweave** (its max mana is Energy) | Make the **Blood Curse** for the Wall |
-| **Skeletron** | Forbidden Tome | Emberweave | Obsidian Skull |
-| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Emberweave | Band of Starpower |
-| **Prototype-01** (the mod's boss) | Forbidden Tome / Demon Scythe | Emberweave | Mana Flower, boots + balloon |
-| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, **Demon Scythe** between bars | Emberweave | Magic Power potions; once it falls, put on the Talisman and the Curses |
+| **Eater / Brain** | **Void Rod** / **Eclipse Staff** from their bars | **Ritualist** (the bars + scales they drop): +2 Energy a second and Shadowflame on your curses | Make the **Cursed Talisman** (Shackle + bars + chunks) and the **Weak Curse** for the Wall |
+| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | Ritualist | Make the **Blood Curse** for the Wall |
+| **Skeletron** | Forbidden Tome | Ritualist | Obsidian Skull |
+| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Ritualist | Band of Starpower |
+| **Prototype-01** (the mod's boss) | Forbidden Tome / Demon Scythe | Ritualist | Mana Flower, boots + balloon |
+| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, **Demon Scythe** between bars | Ritualist | Magic Power potions; once it falls, put on the Talisman and the Curses |
 
 **How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
 once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +

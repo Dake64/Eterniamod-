@@ -7,7 +7,8 @@ $ErrorActionPreference = "Stop"
 # never trigger, because no one can become that subclass yet.
 #
 # Pre-hardmode is per BASE CLASS (subclasses do not exist before the Wall of Flesh), so it is
-# out of scope here.
+# out of scope here -- with one exception: the Ritualist (2026-09-30), the Cursed path's rung
+# before the Wall, which gates on the Cursed Energy (Dark Ritual) instead of on a subclass.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $armorDir = Join-Path $repoRoot "Content\Items\Armor"
@@ -109,7 +110,9 @@ foreach ($ladder in @(
     # The Cursed Mage's (2026-09-24): Hexbinder -- a crooked witch's hat (a family of its own),
     # deep violet with a lit buckle -- then Blightweave (the tattered green hood), then Ruinsworn
     # (a black-crimson cowl the horns have grown through, over a cape). Violet, blight, ruin.
-    @{ Sub = "Cursed Mage"; Sets = @("Hexbinder", "Blightweave", "Ruinsworn") },
+    # Since 2026-09-30 the ladder has a pre-hardmode rung for the Dark Ritual path: Ritualist, a
+    # charcoal hood whose veil hangs past the chin (deephood/veil) over a bone-trimmed mantle.
+    @{ Sub = "Cursed Mage"; Sets = @("Ritualist", "Hexbinder", "Blightweave", "Ruinsworn") },
     # The Elementalist's (2026-09-24): Attuner -- a wrapped headcloth with a sky stone and a
     # feather (a family of its own), ochre under an ivory mantle -- then Prismatic (the wide pale
     # hood), then Quintessence (a gold circlet set with five crystals, one per element, over a
@@ -155,7 +158,7 @@ if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { t
 if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
 
 # The Mage's wardrobe, like the Warrior's: no two sets share a helm (family + option).
-$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Hexbinder", "Ruinsworn", "Attuner", "Quintessence")
+$mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Ritualist", "Hexbinder", "Ruinsworn", "Attuner", "Quintessence")
 $mageHelms = @{}
 foreach ($name in $mageSets) {
     $row = SetRow $name
@@ -201,6 +204,20 @@ foreach ($set in @(@{ Name = "Hexbinder"; Src = $hexbinder }, @{ Name = "Blightw
     if ($set.Src -notmatch 'if \(!cursed\.IsActiveCursedMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Cursed Mage before it touches the loop." }
 }
 if ($hexbinder -notmatch 'cursed\.AccRegrowSpeed \+= 0\.20f;' -or $hexbinder -notmatch 'cursed\.AccEnergyRegen \+= 1;') { throw "Hexbinder is the climb: after a Burst the Corruption comes back 20% faster (the weapons build none since 2026-09-30), and a Cursed Energy more a second." }
+# Ritualist (2026-09-30), the rung before the Wall, owner-approved: "+2 Cursed Energy a second" and
+# Shadowflame on every curse spell, no price. No one is a Cursed Mage yet, so it gates on the
+# Cursed Energy (Dark Ritual), not on the promotion; the pieces are Emberweave's budget.
+$ritualist = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\RitualistSet.cs")
+foreach ($piece in @("RitualistHood", "RitualistRobe", "RitualistLeggings")) {
+    if ($ritualist -notmatch "class $piece\s*:\s*MageArmor") { throw "The Ritualist set is missing $piece." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run tools\gen_armor.ps1." }
+}
+if ($ritualist -notmatch 'if \(!cursed\.EnergyUnlocked\)\s*\{\s*return;\s*\}\s*cursed\.AccEnergyRegen \+= 2;\s*cursed\.RitualShadowflame = true;') { throw "Ritualist: with the Cursed Energy, +2 of it a second and Shadowflame on every curse spell." }
+foreach ($forge in @('AddRecipeGroup\("EterniaEvilBar", \d+\)', 'AddRecipeGroup\("EterniaEvilScale", \d+\)', 'AddTile\(TileID\.Anvils\)')) {
+    if ([regex]::Matches($ritualist, $forge).Count -ne 3) { throw "Each Ritualist piece is forged before the Wall from either evil's bars and scales at an anvil, like the curse weapons of the same stretch." }
+}
+if ($ritualist -match 'CurseSpeed|CurseHealing|CurseLife|CurseDefense|statLifeMax2 -=') { throw "Ritualist has no price: the curses are the accessories' (the owner's choice)." }
+if ($gen -notmatch "@\{n='Ritualist';[^\n]*helm='deephood';\s*hopt='veil';" -or $gen -notmatch "'veil'\s+\{ Rows \`$m") { throw "Ritualist wears the veiled hood (deephood/veil), an option that changes the silhouette." }
 if ($blightweave -notmatch 'cursed\.BaseCorruption \+= 40;' -or $blightweave -notmatch 'cursed\.AccCollapseHeadroom \+= 10;') { throw "Blightweave is the edge: +40 worn Corruption, and the Collapse line 10 higher." }
 if ($ruinsworn -notmatch 'cursed\.AccBurstDamage \+= 0\.25f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRadius \+= 0\.15f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRefund \+= 20;') { throw "Ruinsworn is the Burst: 25% harder, 15% further, 20 more energy back." }
 if ($hexbinder -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Hexbinder's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }

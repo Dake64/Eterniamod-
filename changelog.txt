@@ -19,7 +19,8 @@
   Past 175 the Collapse drains 24 life a second through any defense. A corked flask over your
   head shows it all, and the Burst shows in multiplayer. Its branch is written to its keystone,
   PACT OF RUIN (over the Collapse line your spells hit 30% harder and the Burst twice as hard;
-  the old Pact's points come back), three armour sets (Hexbinder, Blightweave, Ruinsworn) and a
+  the old Pact's points come back), four armour sets (the RITUALIST before the Wall: +2 Energy a
+  second and Shadowflame on your curse spells; then Hexbinder, Blightweave, Ruinsworn) and a
   family that fuses (Cursed Talisman to the Covenant of Ruin). Its full guide is in the Discord.
 - NEW: the ELEMENTALIST's whole pass. You can play it now, but it is still being balanced -- its
   numbers may change. The ULTIMATE is your Class Skill now (its own Z key is gone), and every spell
