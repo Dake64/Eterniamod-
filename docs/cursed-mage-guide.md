@@ -319,7 +319,7 @@ pierdes su daño y su velocidad mientras vuelves a subir).
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (34
+> ✨ **Al matar el Muro te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (28
 > / 20 t, 3 de Energía, +1 de Corrupción)**. Aquí empiezan la Corrupción, el Burst y la otra mitad
 > de los nodos.
 

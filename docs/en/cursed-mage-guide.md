@@ -322,7 +322,7 @@ once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 
 10 Damaged Circuit. It's the close of pre-hardmode.
 
 > ✨ **When you kill the Wall you become a Cursed Mage** and receive the **Cursed Apprentice Tome
-> (34 / 20 t, 3 Energy, +1 Corruption)**. Corruption, the Burst and the other half of the nodes
+> (28 / 20 t, 3 Energy, +1 Corruption)**. Corruption, the Burst and the other half of the nodes
 > start here.
 
 ---
