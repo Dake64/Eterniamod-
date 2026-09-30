@@ -1,7 +1,9 @@
-0.6 -- the Cursed Mage, the Elementalist and a new Arcane Overload
+0.6 -- the Infinity Mage finished, the Cursed Mage and the Elementalist
 
 - FIXED: the mod's texts never loaded in 0.5 -- no item told you what it does, and names and buff
   descriptions were blank or wrong. Every tooltip, name and description is back.
+- FINISHED: the INFINITY MAGE, the Mage perfected -- played and reshaped live (its well, its
+  arsenal, its mana and the new Arcane Overload, all below). Four subclasses are ready now.
 - NEW: the CURSED MAGE's whole pass. You can play it now, but it is still being balanced --
   its numbers may change. The CURSED BURST is your Class Skill now (its own V key is gone): from
   25 Corruption it detonates what you cast around you, and it rests between uses (10 s, 7 after

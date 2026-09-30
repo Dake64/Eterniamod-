@@ -17,6 +17,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-30 - El Mago del Infinito, terminado: cuatro subclases listas
+
+- El dueño (26-09): "ahora el mago infinito esta por completo y jugable" -- después de jugarlo y de
+  rehacerlo en vivo ese día (el daño de las armas de mago, el pozo que es de su arsenal, el maná
+  que cuesta y que tiene, la gota sobre la cabeza, la Sobrecarga con gotas de maná).
+- `ReleaseState.FinishedSubclasses` + "Infinity Mage" (la cuarta y la primera del Mago): el Eternal
+  deja de avisar que está en proceso. Las dos descripciones: READY dice FOUR (tres Guerreros y un
+  Mago) y nombra al Mago del Infinito; IN PROGRESS ya no lo nombra; los más avanzados son el Mago
+  Maldito y el Elementalista. Changelogs 0.6: "The INFINITY MAGE is FINISHED" (y el título de
+  `changelog.txt`: "0.6 -- the Infinity Mage finished, the Cursed Mage and the Elementalist"), el
+  anuncio igual. README: terminadas, con el Mago del Infinito. Guía ES+EN: "subclase terminada".
+- `discord.ps1`: la guía del Infinito se llama "Infinity Mage guide" y lleva solo la etiqueta Mage
+  (sin "In progress"); se sube con el sí del dueño.
+- Workshop: 7988 caracteres al añadirlo; se comprimió la 0.3 a una línea -> 7870. La fecha de la
+  0.6 es el 30-09 (la de la publicación; la copia del Workshop sigue siendo la 0.5, 657
+  archivos, y el build local del dueño es la 0.6 del 26-09 12:47, sin este cambio).
+- Compila; 175/175 (`ReleaseState`: 4 de 18 terminadas).
+- Para publicar: Build + Reload de nuevo (el build del 26-09 no trae esto), publicar, pegar
+  `description_workshop.txt`, `git push`.
+
 ## 2026-09-26 - La 0.6, lista para publicar
 
 - El dueño: "ahora ya que esta preparalo para publicarlo".

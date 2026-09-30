@@ -4,7 +4,8 @@ A complete guide to playing the Infinity Mage from zero, as if you were watching
 it's played. Every number comes from the code as of this guide; if the balance changes, check
 them.
 
-> Status as of 2026-09-26: **full pass done, IN PROGRESS until it's played.** The well and the
+> Status as of 2026-09-26: **finished subclass** (the fourth, and the Mage's first), played and
+> reshaped live by the owner. The well and the
 > Overload with its echo, the Infinity branch written up to its new keystone (PERPETUUM), the
 > three-set ladder, the accessory family that fuses and the eight weapons of the arsenal with
 > their signatures are in 0.5. In 0.6: **the well is your weapons'** (the Infinity ones and

@@ -48,17 +48,19 @@ Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.6) -- what works, honestly
-- READY: THREE subclasses, all Warrior. The SWORDSMAN (Crimson Trail, the bleed subclass):
-  playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates): thirteen
-  signature fists, the Combo and the five gates it opens, played and shaped live. The GUARDIAN
-  (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion, played and
-  balanced live. For the finished experience today, bind a Warrior Soul and feed the Bleed, the
-  Combo or the Defense branch.
+- READY: FOUR subclasses, three Warrior and one Mage. The SWORDSMAN (Crimson Trail, the bleed
+  subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
+  thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
+  GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
+  played and balanced live. The INFINITY MAGE (the well and the Arcane Overload): eight weapons
+  of pure mana and the drops of its Overload, played and reshaped live. For the finished
+  experience today, bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage
+  Soul (the Infinity branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Elementalist,
-  Cursed Mage, Infinity Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner,
-  Virtuoso, Beast Tamer, Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
+  Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
+  Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The INFINITY MAGE, the CURSED MAGE and the ELEMENTALIST are the furthest along: their whole passes are in (the
+  The CURSED MAGE and the ELEMENTALIST are the furthest along: their whole passes are in (the
   mechanic, the tree, three armour sets, an accessory family, the arsenal) -- you can play them
   now, but their numbers are still being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
@@ -70,9 +72,10 @@ STATE OF THE MOD (0.6) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.6 (2026-09-26)
+0.6 (2026-09-30)
 - FIXED: the mod's texts never loaded in 0.5 (no item told you what it does): every tooltip,
   name and description is back.
+- The INFINITY MAGE is FINISHED, played and reshaped live: four subclasses are ready.
 - The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
   key (from 25 Corruption, with a rest), a Collapse that drains life through any defense, a flask
   over you that shows it all; its branch to PACT OF RUIN, three armour sets, a family that fuses,
@@ -104,9 +107,8 @@ CHANGELOG
 - The GUARDIAN's pass (GUARD, the BASTION, its branch, Rampart, the shield family, thirteen
   signature shields), BY RARITY, YOUR FIGHT, multiplayer sync, Boss Checklist. Full notes on GitHub.
 0.3 (2026-09-17)
-- The FIGHTER finished: the Remate OPENS THE GATES, like Rock Lee (five gates, a sacrifice at
-  max Combo each), the Combo branch as a melee stat before the promotion, three hardmode sets,
-  the stats panel and the Soul page as a character sheet. Full notes on GitHub.
+- The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel, the
+  Soul page as a character sheet. Full notes on GitHub.
 0.2 (2026-09-16)
 - First Steps, thirteen signature fists, the EXP bar clear of the inventory, the Eternal's
   warning about unfinished subclasses.

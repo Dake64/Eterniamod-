@@ -3,7 +3,8 @@
 Guía completa para jugar al Mago del Infinito de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 26-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** El pozo y la
+> Estado al 26-09-2026: **subclase terminada** (la cuarta, y la primera del Mago), jugada y rehecha
+> en vivo por el dueño. El pozo y la
 > Sobrecarga con su eco, la rama Infinity escrita hasta su keystone nueva (PERPETUUM), la
 > escalera de tres sets, la familia de accesorios que se funde y las ocho armas del arsenal con
 > sus firmas están en la 0.5. En la 0.6: **el pozo es de tus armas** (las del Infinito y las

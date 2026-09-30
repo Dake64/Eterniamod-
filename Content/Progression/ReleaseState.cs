@@ -13,13 +13,18 @@ namespace Eternia.Content.Progression
     // ("yo creo que asi esta bien ya, el peleador ya es clase jugable").
     // 2026-09-19: the Guardian joins, played and balanced live over the 18th (the shields'
     // damage, the tree's defense, the aura's reach) -- "ya el escudero esta balanceado".
+    // 2026-09-26: the Infinity Mage joins, the first Mage -- played by the owner and reshaped live
+    // (the mage weapons' damage, the well that is its arsenal's, the mana it costs and holds, the
+    // drop over its head, the Arcane Overload rebuilt around drops of mana): "ahora el mago
+    // infinito esta por completo y jugable".
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
         {
             "Swordsman",
             "Fighter",
-            "Guardian"
+            "Guardian",
+            "Infinity Mage"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

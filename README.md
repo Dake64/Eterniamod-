@@ -16,13 +16,14 @@ The guides below are the Spanish originals.*
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
+  Y la primera del Mago: el **Mago del Infinito** (el pozo, la Sobrecarga Arcana y sus gotas de
+  maná), jugado y rehecho en vivo el 26-09-2026.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. Las más
-  avanzadas son las tres del Mago: el **Mago del Infinito** (el Mago de siempre, mejorado: el pozo,
-  la Sobrecarga Arcana y sus gotas de maná), el **Mago Maldito** (la Corrupción, el Cursed Burst y el Collapse)
-  y el **Elementalista** (los cinco elementos, la carga y sus Ultimates): el pase completo de cada uno
-  está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el
-  arsenal), falta jugarlos.
+  avanzadas son las otras dos del Mago: el **Mago Maldito** (la Corrupción, el Cursed Burst y el
+  Collapse) y el **Elementalista** (los cinco elementos, la carga y sus Ultimates): el pase completo
+  de cada uno está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el arsenal),
+  falta jugarlos.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
