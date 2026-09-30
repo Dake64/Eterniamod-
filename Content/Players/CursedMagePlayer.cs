@@ -23,8 +23,8 @@ namespace Eternia.Content.Players
     //     FIXED regen. Curse weapons spend it; you learn to manage a non-mana resource. No
     //     Corruption.
     //   Hardmode (promoted Cursed Mage): dark spells build Corruption (0-200). More
-    //     Corruption = faster energy regen + more magic damage/speed, but less defense,
-    //     less max life and more damage taken -- and a Cursed Collapse at the top.
+    //     Corruption = faster energy regen (and none without it) + more magic damage/speed, but
+    //     less defense, less max life and more damage taken -- and a Cursed Collapse at the top.
     //     The skill key's Cursed Burst detonates what you cast: an explosion by the points
     //     spent, the temporary Corruption reset, energy refunded, the key resting.
     //
@@ -226,13 +226,22 @@ namespace Eternia.Content.Players
 
             if (!cursedMage)
             {
-                // Pre-Hardmode: fixed regen.
+                // Before the promotion there is no Corruption yet: a fixed regen to learn on.
                 regen = PreHardmodeRegen;
             }
             else
             {
-                // Hardmode: the more Corruption, the faster the regen.
+                // Hardmode: the more Corruption, the faster the regen -- and with none, none at all,
+                // not even the bonuses below (2026-09-30, the owner: "depende que tanta corrupcion
+                // tengas es que tanta energia maldita te va generando, no te genera por si sola").
+                // It had a floor of 1 a second plus every flat bonus at zero. The way back from
+                // empty is what you wear (worn Corruption never drains), a mana potion, or a hit.
                 int c = TotalCorruption;
+
+                if (c <= 0)
+                {
+                    return;
+                }
 
                 regen =
                     c >= 151 ? 12 :

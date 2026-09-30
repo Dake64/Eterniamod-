@@ -74,6 +74,15 @@ $regen = Get-Block $player "private void HandleEnergyRegen(bool cursedMage)"
 if ($regen -notmatch 'Player\.whoAmI != Main\.myPlayer \|\| !EnergyUnlocked' -or $regen -notmatch 'regen = PreHardmodeRegen;' -or $regen -notmatch 'GainEnergy\(regen\);') {
     throw "The curse's own rate is paid on the owner's copy (the mana is synced from there), once unlocked."
 }
+# The owner, 2026-09-30: "depende que tanta corrupcion tengas es que tanta energia maldita te va
+# generando, no te genera por si sola". Once promoted, zero Corruption generates NOTHING -- not the
+# band's old floor of 1, not the flat bonuses (nodes, gear, milestones) added after it.
+$zero = [regex]::Match($regen, 'int c = TotalCorruption;\s*if \(c <= 0\)\s*\{\s*return;\s*\}\s*regen =')
+if (-not $zero.Success) { throw "A promoted Cursed Mage with no Corruption generates no Cursed Energy: the regen returns before the band and every bonus." }
+if ($regen.IndexOf('regen += AccEnergyRegen;') -lt $zero.Index) { throw "The flat bonuses are added after the zero check, never before it." }
+# ...and the flask says so while a curse is in hand, instead of a vial that silently stops.
+if ($readout -notmatch 'else if \(mage\.CursedEnergy < mage\.MaxCursedEnergy\)\s*\{[\s\S]*?"NO CORRUPTION, NO ENERGY"') { throw "At zero Corruption the readout must say why the Energy does not come back." }
+if ($readout -notmatch 'if \(c <= 0 && !holdingCurse && skill\.CanUseSkill\(\)\)') { throw "At zero Corruption the flask hides when idle: the Energy never refills there, so it cannot wait for a full vial." }
 
 # --- 4. No Energy, no curse spell -- and the tooltip says why -----------------------------------
 $canUse = Get-Block $weapon "public override bool CanUseItem(Player player)"

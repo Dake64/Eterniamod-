@@ -46,6 +46,13 @@ Formato sugerido por entrada:
   detectadas); `CursedMageBootstrapSourceSmokeTest` pide la regla nueva.
 - Por confirmar con el dueño al jugarlo: una sola barra (la Energía es el maná, con su máximo),
   la regeneración de maná no la toca, las pociones sí.
+- Después, el dueño: "depende que tanta corrupcion tengas es que tanto energia maldita te va
+  generando, no te genera por si sola la energia maldita"; entre tres opciones eligió "Solo con
+  Corrupción". Ya promovido, con 0 de Corrupción `HandleEnergyRegen` sale antes de la tabla y de
+  todo bono (tenía un mínimo de 1/s más los bonos fijos). Antes de promover siguen los 3/s: ahí no
+  existe la Corrupción. La salida del cero: la Corrupción puesta (nunca baja), una poción de maná
+  o un golpe. El frasco dice `NO CORRUPTION, NO ENERGY` y en reposo con 0 se esconde (esperaba el
+  vial lleno, que ahí ya nunca llega). La prueba lo fija (4 mutaciones, todas detectadas).
 
 ## 2026-09-30 - El Mago del Infinito, terminado: cuatro subclases listas
 

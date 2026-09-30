@@ -17,10 +17,13 @@ if ($player -notmatch "public bool IsActiveCursedMage\(") {
     throw "CursedMagePlayer should expose IsActiveCursedMage for delayed projectiles and energy spending."
 }
 
-# Energy always bootstraps: a FIXED pre-hardmode regen, and a >=1 hardmode baseline even
-# at zero corruption, so casting is never soft-locked.
+# Before the promotion the Energy bootstraps on a FIXED regen (there is no Corruption yet). Once
+# promoted it comes from the Corruption alone -- none at zero (2026-09-30, the owner: "no te genera
+# por si sola"; it had a floor of 1 a second): the way back from empty is worn Corruption, which
+# never drains, a mana potion (the Energy is the mana) or a hit. CursedEnergyUnlockSourceSmokeTest
+# pins the zero.
 if ($player -notmatch "PreHardmodeRegen" -or $player -notmatch "c >= 26 \? 2 :") {
-    throw "CursedMagePlayer should bootstrap energy (fixed pre-hardmode regen + hardmode baseline)."
+    throw "CursedMagePlayer should bootstrap energy on a fixed regen before the promotion, and scale it with the Corruption after."
 }
 
 # Curse weapons work pre-hardmode too -- from Dark Ritual on, the node that turns a Mage's mana

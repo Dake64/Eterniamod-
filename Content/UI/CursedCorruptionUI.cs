@@ -139,7 +139,10 @@ namespace Eternia.Content.UI
             var skill = player.GetModPlayer<SkillPlayer>();
             int c = mage.TotalCorruption;
 
-            if (c <= 0 && !holdingCurse && mage.CursedEnergy >= mage.MaxCursedEnergy && skill.CanUseSkill())
+            // Idle: no Corruption, no curse in hand, the key ready. The Energy no longer counts (it
+            // waited for a full vial): with no Corruption it never refills, and the flask would
+            // hang over the player for good; the drops in the mana display carry it.
+            if (c <= 0 && !holdingCurse && skill.CanUseSkill())
             {
                 return;
             }
@@ -249,6 +252,17 @@ namespace Eternia.Content.UI
                     cost,
                     new Rectangle(x - 110, bottomY + 4, 220, 14),
                     collapsing ? CursedCorruption.CollapseColor : EterniaUI.MutedText * 0.9f,
+                    0.42f);
+            }
+            else if (mage.CursedEnergy < mage.MaxCursedEnergy)
+            {
+                // The Energy comes from the Corruption alone (2026-09-30): at zero it stays where it
+                // is, and a drop display that stops filling reads as a bug unless something says why.
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    "NO CORRUPTION, NO ENERGY",
+                    new Rectangle(x - 110, bottomY + 4, 220, 14),
+                    CursedCorruption.EnergyColor * 0.85f,
                     0.42f);
             }
         }

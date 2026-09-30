@@ -30,7 +30,8 @@ CURSED BURST before it consumes you.**
     and **mana potions refill it**.
   - **It doesn't regenerate like mana**: normal regeneration (and the Band, the potion and the
     Arcane Crystal that raise it) never touches it. It comes back at its own pace: **3 per
-    second** before the promotion, and **by your Corruption** after (§4), plus the refunds.
+    second** before the promotion, and once promoted **from your Corruption alone**: the more
+    you have, the more it makes, and **at 0 it makes nothing** (§4). The refunds come on top.
   - **Curse weapons only cast with it**: without Dark Ritual they don't fire, and their tooltip
     tells you why. A Mage promoted to another subclass (Infinity, Elementalist…) keeps its normal
     mana and can't use them.
@@ -47,7 +48,7 @@ CURSED BURST before it consumes you.**
   on the glass**; past the line it all turns red and pulses. Beside it, a small vial with your
   Energy (the same as the purple drops of the mana display); above it **BURST READY**,
   `BURST IN 4.2 s` or **COLLAPSE**; below it what it's doing to
-  you (`+25% MAGIC  -5 DEF  -20 LIFE`). On your body: a shadow and shadowflame from the halfway
+  you (`+25% MAGIC  -5 DEF  -20 LIFE`), or `NO CORRUPTION, NO ENERGY` at 0. On your body: a shadow and shadowflame from the halfway
   mark, blood in the Collapse. In multiplayer, others see your Burst.
 
 ## 2. How you become a Cursed Mage
@@ -96,13 +97,16 @@ cast give more.
 **What it gives you, per point:** +0.25% magic damage (Cursed Blood: +0.375%), +0.1% cast speed
 (Doom Bringer: +0.15%), and **faster Energy**:
 
-| Corruption | 0-25 | 26-50 | 51-75 | 76-100 | 101-150 | 151+ |
-|---|---|---|---|---|---|---|
-| Energy per second | 1 | 2 | 4 | 6 | 8 | 12 |
+| Corruption | 0 | 1-25 | 26-50 | 51-75 | 76-100 | 101-150 | 151+ |
+|---|---|---|---|---|---|---|---|
+| Energy per second | **0** | 1 | 2 | 4 | 6 | 8 | 12 |
 
 (plus Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, the Talisman family +1 and every milestone
-+1). Before the promotion (from Dark Ritual on), Energy comes back at a flat **3 per second**.
-Mana's normal regeneration never touches it; mana potions do refill it.
++1, **as long as you have Corruption**). **Energy doesn't make itself: at 0 Corruption nothing
+comes back, not even the bonuses.** The Corruption you wear counts and never drains, so curse gear
+always leaves you some Energy. Before the promotion (from Dark Ritual on), with no Corruption yet,
+it comes back at a flat **3 per second**. Mana's normal regeneration never touches it; mana potions
+do refill it.
 
 **What it costs you, per point:** −1 defense every 20 (Withering Curse: half), −1 max life every 5
 (Soul Rot: every 8), and 0.15% more damage taken (Profane Ward: half). At 100 Corruption: **+25%
@@ -315,7 +319,9 @@ cast: you lose its damage and speed while you climb back up).
   detonate (the Burst refunds), raise your max mana or drink a mana potion. A mana staff is no
   second pool any more: it spends the same one.
 - ❌ **My mana doesn't regenerate like before** → it isn't mana any more: it's Cursed Energy, and
-  it comes back at its own pace (§4).
+  once promoted it only comes back with Corruption (§4). **At 0 nothing comes back**
+  (`NO CORRUPTION, NO ENERGY`): put on curse gear (its Corruption never drains) or drink a mana
+  potion.
 - ❌ **I keep losing life** → you're over the Collapse line: **detonate**.
 - ❌ **I put 150 Corruption on my gear** → what you wear counts up to 100.
 - ❌ **The Burst didn't drop me to zero** → it empties what you cast; what you wear stays (and

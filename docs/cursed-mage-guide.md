@@ -28,8 +28,9 @@ BURST antes de que te consuma.**
   - Es el mismo depósito: su máximo es tu **maná máximo** (los Mana Crystal, Focus y el equipo de
     maná la suben) y **las pociones de maná la rellenan**.
   - **No se regenera como el maná**: la regeneración normal (y la Banda, la poción y el Cristal
-    Arcano que la suben) no la toca. Vuelve a su ritmo: **3 por segundo** antes de promover, y
-    **según la Corrupción** después (§4), más los reembolsos.
+    Arcano que la suben) no la toca. Vuelve a su ritmo: **3 por segundo** antes de promover, y ya
+    promovido **solo de la Corrupción**: cuanta más tengas, más genera, y **con 0 no genera nada**
+    (§4). Aparte, los reembolsos.
   - **Las armas de maldición solo se lanzan con ella**: sin Dark Ritual no disparan, y su tooltip
     te dice por qué. Un Mago que promovió a otra subclase (Infinito, Elementalista…) conserva su
     maná normal y no las puede usar.
@@ -46,7 +47,7 @@ BURST antes de que te consuma.**
   en el vidrio**; pasada la línea, todo se pone rojo y late. Al lado, un frasquito con tu Energía
   (la misma que las gotas moradas de la barra de maná);
   arriba **BURST READY**, `BURST IN 4.2 s` o **COLLAPSE**; abajo lo que te está haciendo
-  (`+25% MAGIC  -5 DEF  -20 LIFE`). En el cuerpo: sombra y llama sombría desde la mitad, sangre
+  (`+25% MAGIC  -5 DEF  -20 LIFE`), o `NO CORRUPTION, NO ENERGY` si estás en 0. En el cuerpo: sombra y llama sombría desde la mitad, sangre
   en el Collapse. En multijugador los demás ven tu Burst.
 
 ## 2. Cómo te conviertes en Mago Maldito
@@ -94,13 +95,16 @@ cada lanzamiento dé más.
 **Lo que te da, por punto:** +0,25 % de daño mágico (Cursed Blood: +0,375 %), +0,1 % de velocidad
 de lanzamiento (Doom Bringer: +0,15 %), y **Energía más rápido**:
 
-| Corrupción | 0-25 | 26-50 | 51-75 | 76-100 | 101-150 | 151+ |
-|---|---|---|---|---|---|---|
-| Energía por segundo | 1 | 2 | 4 | 6 | 8 | 12 |
+| Corrupción | 0 | 1-25 | 26-50 | 51-75 | 76-100 | 101-150 | 151+ |
+|---|---|---|---|---|---|---|---|
+| Energía por segundo | **0** | 1 | 2 | 4 | 6 | 8 | 12 |
 
-(más Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, la familia del Talismán +1 y cada hito +1).
-Antes de promover (desde Dark Ritual) la Energía vuelve a **3 por segundo** fijos. La regeneración
-normal del maná nunca la toca; las pociones de maná sí la rellenan.
+(más Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, la familia del Talismán +1 y cada hito +1,
+**siempre que tengas Corrupción**). **La Energía no se genera sola: con 0 de Corrupción no vuelve
+nada, ni los bonos.** La Corrupción que llevas puesta cuenta y nunca baja, así que el equipo
+maldito te deja siempre algo de Energía. Antes de promover (desde Dark Ritual), como aún no existe
+la Corrupción, vuelve a **3 por segundo** fijos. La regeneración normal del maná nunca la toca; las
+pociones de maná sí la rellenan.
 
 **Lo que te cuesta, por punto:** −1 de defensa cada 20 (Withering Curse: la mitad), −1 de vida
 máxima cada 5 (Soul Rot: cada 8), y un 0,15 % más de daño recibido (Profane Ward: la mitad). A 100
@@ -312,8 +316,9 @@ pierdes su daño y su velocidad mientras vuelves a subir).
 - ❌ **Me quedo sin Energía** → las armas grandes cuestan mucho: sube la Corrupción (más Energía),
   detona (el Burst devuelve), sube tu maná máximo o bebe una poción de maná. Un bastón de maná ya
   no es otra reserva: gasta la misma.
-- ❌ **Mi maná no se regenera como antes** → ya no es maná: es Energía Maldita, y vuelve a su propio
-  ritmo (§4).
+- ❌ **Mi maná no se regenera como antes** → ya no es maná: es Energía Maldita, y ya promovido solo
+  vuelve con Corrupción (§4). **Con 0 no vuelve nada** (`NO CORRUPTION, NO ENERGY`): ponte equipo
+  maldito (su Corrupción nunca baja) o bebe una poción de maná.
 - ❌ **Pierdo vida sin parar** → estás encima de la línea del Collapse: **detona**.
 - ❌ **Me puse 150 de Corrupción en equipo** → lo puesto cuenta hasta 100.
 - ❌ **El Burst no me dejó en cero** → vacía lo lanzado; lo puesto se queda (y Residual Malice guarda

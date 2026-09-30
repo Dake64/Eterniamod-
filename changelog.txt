@@ -16,9 +16,9 @@
   armour sets (Hexbinder, Blightweave, Ruinsworn), a family that fuses (Cursed Talisman to the
   Covenant of Ruin), Weak and Blood Curses that work before the Wall in any world, and curse
   weapons that print their Energy cost. DARK RITUAL, the branch's first node, turns your mana
-  into CURSED ENERGY: the mana display becomes purple drops instead of stars, it refills at the
-  curse's own pace (not mana's; potions still fill it), and no curse spell casts without it. Its
-  full guide is in the Discord.
+  into CURSED ENERGY: the mana display becomes purple drops instead of stars, it never
+  regenerates like mana (potions still fill it) -- once promoted it comes from your Corruption
+  alone, none at zero -- and no curse spell casts without it. Its full guide is in the Discord.
 - NEW: the ELEMENTALIST's whole pass. You can play it now, but it is still being balanced -- its
   numbers may change. The ULTIMATE is your Class Skill now (its own Z key is gone), and every spell
   that costs mana charges it, from any magic weapon (it filled only from the mod's own staves).
