@@ -15,7 +15,8 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > Ese mismo día, más ideas del dueño: la Energía **solo sale de la Corrupción** (con 0 no vuelve
 > nada); **las armas solo gastan Energía**; la Corrupción **la dan los accesorios y sets malditos
 > que llevas puestos**, y cada accesorio maldito trae **su maldición**; el **Burst la gasta toda** y
-> vuelve sola en 10 s.
+> vuelve sola en 10 s; y **solo las armas malditas se lanzan con la Energía**: las 13 del mod y 14
+> vanilla con aspecto maldito (§9).
 
 ---
 
@@ -39,8 +40,9 @@ con el CURSED BURST → esperar a que vuelva.**
   - **Las armas de maldición solo se lanzan con ella**: sin Dark Ritual no disparan, y su tooltip
     te dice por qué. Un Mago que promovió a otra subclase (Infinito, Elementalista…) conserva su
     maná normal y no las puede usar.
-  - **Todo hechizo la gasta**: las armas mágicas normales (vanilla o del mod) también, y se llevan
-    el daño que da la Corrupción. **Ninguna arma construye Corrupción**, tampoco las malditas.
+  - **Solo las armas malditas la usan**: las 13 del mod y 14 vanilla con aspecto maldito (§9). Las
+    demás armas mágicas (Water Bolt, Space Gun, las de otras subclases) no se lanzan con Energía
+    Maldita, y su tooltip lo dice. **Ninguna arma construye Corrupción**, tampoco las malditas.
 - **La Corrupción** va de 0 a 200, solo existe una vez promovido y **la dan los accesorios y sets
   malditos que llevas puestos** (§4, §10). Cada punto es daño mágico, velocidad de lanzamiento y
   regeneración de Energía; cada punto cuesta defensa, vida máxima y daño recibido. **Cada accesorio
@@ -212,7 +214,9 @@ te sirve).
 Las armas de maldición gastan **Energía Maldita** (tu maná desde Dark Ritual; sin él no se lanzan):
 cada una imprime en su tooltip lo que te cuesta un lanzamiento y lo que devuelve un golpe.
 **Ninguna construye Corrupción** (hasta el 30-09-2026 lo hacían): eso lo hace lo que llevas puesto.
-Todas se craftean (menos la recompensa de promoción).
+Todas se craftean (menos la recompensa de promoción). Y **14 armas vanilla con aspecto maldito**
+también son tuyas (la segunda tabla): con tu maná convertido, son las únicas mágicas que se lanzan
+aparte de las del mod.
 
 | Etapa | Arma (receta) | Daño · Energía · ritmo | Firma |
 |---|---|---|---|
@@ -232,6 +236,26 @@ Todas se craftean (menos la recompensa de promoción).
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). Las que escalan con la Corrupción (Cursed Staff,
 Doom Orb, Book of Collapse, Scepter, Necronomicon) pegan menos justo después de un Burst.
+
+**Las vanilla malditas** gastan su costo de maná en Energía Maldita; su tooltip dice `CURSE` y el
+costo en Energía:
+
+| Etapa | Arma vanilla | Daño · costo | De dónde sale |
+|---|---|---|---|
+| Pre-HM | **Vilethorn** | 10 · 10 | los orbes de sombra (Corrupción) |
+| Pre-HM | **Crimson Rod** | 12 · 30 | los corazones carmesí (Carmesí) |
+| Pre-HM | **Demon Scythe** | 35 · 14 | los Demonios del Inframundo |
+| Pre-HM | **Book of Skulls** | 29 · 18 | Skeletron |
+| Hardmode | **Cursed Flames** | 55 · 9 | Libro de hechizos + llamas malditas (Corrupción) |
+| Hardmode | **Golden Shower** | 30 · 7 | Libro de hechizos + icor (Carmesí) |
+| Hardmode | **Clinger Staff** | 43 · 40 | el Mímico de la Corrupción |
+| Hardmode | **Soul Drain** | 35 · 10 | el Mímico del Carmesí |
+| Hardmode | **Unholy Trident** | 88 · 19 | los Red Devils del Inframundo |
+| Hardmode | **Shadowflame Hex Doll** | 32 · 6 | el Goblin Summoner |
+| Hardmode | **Shadowbeam Staff** | 80 · 7 | los Necromancers de la mazmorra (post-Plantera) |
+| Hardmode | **Spectre Staff** | 65 · 15 | los Ragged Casters de la mazmorra |
+| Hardmode | **Inferno Fork** | 70 · 18 | los Diabolists de la mazmorra |
+| Hardmode | **Bat Scepter** | 45 · 6 | Pumpking (Pumpkin Moon) |
 
 **La Energía es la correa:** con poca Corrupción las armas grandes se lanzan poco; arriba (con los
 nodos, el equipo y el reembolso del Burst) se lanzan la mayor parte del tiempo. Ya no hay una
@@ -326,6 +350,8 @@ su daño, su velocidad y su Energía los 10 s que tarda en volver).
   siendo Mago Maldito. Las armas no la suben.
 - ❌ **Mis armas de maldición no disparan** → te falta **Dark Ritual**, el primer nodo de la rama
   Curse (el tooltip lo dice). Si promoviste a otra subclase del Mago, ya no son tuyas.
+- ❌ **Mi Water Bolt (o cualquier otra arma mágica) no dispara** → tu maná es Energía Maldita:
+  solo lanzas maldiciones, las 13 del mod y las 14 vanilla de §9.
 - ❌ **Me quedo sin Energía** → las armas grandes cuestan mucho: sube la Corrupción (más Energía),
   detona (el Burst devuelve), sube tu maná máximo o bebe una poción de maná. Un bastón de maná ya
   no es otra reserva: gasta la misma.
@@ -353,14 +379,14 @@ su daño, su velocidad y su Energía los 10 s que tarda en volver).
 
 | Jefe | Arma | Armadura | Accesorios |
 |---|---|---|---|
-| **King Slime** | **Initiate's Grimoire** (madera + telaraña) o el Apprentice Wand del Eternal | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
+| **King Slime** | **Initiate's Grimoire** (madera + telaraña), o **Vilethorn** / **Crimson Rod** de los orbes y corazones | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
 | **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (más maná es más Energía) | Vanilla | Band of Starpower |
 | **Eater / Brain** | **Void Rod** / **Eclipse Staff** con sus barras | Vanilla / Jungle | Hazte el **Cursed Talisman** (Grillete + barras + trozos) y la **Weak Curse** para el Muro |
 | **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | **Emberweave** (su maná máximo es Energía) | Hazte la **Blood Curse** para el Muro |
 | **Skeletron** | Forbidden Tome | Emberweave | Obsidian Skull |
-| **Deerclops** | Forbidden Tome, Water Bolt | Emberweave | Band of Starpower |
+| **Deerclops** | Forbidden Tome, **Book of Skulls** (Skeletron) | Emberweave | Band of Starpower |
 | **Prototype-01** (jefe del mod) | Forbidden Tome / Demon Scythe | Emberweave | Mana Flower, botas + globo |
-| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, pociones de maná entre cargas | Emberweave | Pociones de Magic Power; al caer, ponte el Talismán y las Curses |
+| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, **Demon Scythe** entre cargas | Emberweave | Pociones de Magic Power; al caer, ponte el Talismán y las Curses |
 
 **Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
@@ -383,12 +409,12 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 | Jefe | Arma | Armadura | Accesorios clave |
 |---|---|---|---|
 | **Queen Slime** | Cursed Apprentice Tome → **Grimoire of Sin** (mitrilo + almas de noche) | **Hexbinder** (Adamantita/Titanio + almas de noche): la Corrupción vuelve más rápido tras el Burst | Cursed Talisman, Weak y Blood Curse → **Pact Seal** (Talismán + Emblema de Hechicero) |
-| **Los Gemelos** | Grimoire of Sin / **Cursed Staff** (+30 % pasado 50) | Hexbinder | Pact Seal |
+| **Los Gemelos** | Grimoire of Sin / **Cursed Staff** (+30 % pasado 50), o **Cursed Flames** / **Golden Shower** | Hexbinder | Pact Seal |
 | **The Destroyer** | **Tome of the Abyss** (adamantita): estalla entre sus segmentos; el Burst los alcanza todos | Hexbinder | Pact Seal |
 | **Skeletron Prime** | Tome of the Abyss / Cursed Staff | Hexbinder | Pact Seal, **Blighted Heart** si tienes la Piedra Filosofal |
 | **Prototype-02** (jefe del mod) | Tome of the Abyss | Hexbinder | Pact Seal / Blighted Heart |
 | **Plantera** 🔓 Profunda | **Doom Orb** (clorofita + almas de noche): persigue mientras esquivas | Hexbinder → **Blightweave** tras ella (espectral + almas de noche) | Con ectoplasma, **Ruinstone** (Seal + Heart): los dos en un hueco, 95 de Corrupción |
-| **Golem** | **Book of Collapse** (clorofita + almas de miedo): lleva más de 150 de Corrupción | Blightweave → **Ruinsworn** (espectral + Nullsteel + almas de miedo): el Burst más fuerte | Ruinstone |
+| **Golem** | **Book of Collapse** (clorofita + almas de miedo): lleva más de 150 de Corrupción; **Shadowbeam Staff** / **Inferno Fork** de la mazmorra | Blightweave → **Ruinsworn** (espectral + Nullsteel + almas de miedo): el Burst más fuerte | Ruinstone |
 | **Duke Fishron** | Book of Collapse / Doom Orb | Ruinsworn | Ruinstone. Sus embestidas no dejan quieto a nadie: el Burst para sus Sharkrons |
 | **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
 | **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |

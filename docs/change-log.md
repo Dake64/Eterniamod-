@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-30 - El Mago Maldito: la Corrupción es lo que llevas puesto, y solo lanza maldiciones
+
+- El dueño, idea por idea: "las armas consumiran energia maldita y los accesorios te daran
+  corrupcion, solo que aparte de corrupcion te daran efectos negativos" -- eligió "las armas solo
+  gastan Energía" y "solo Corrupción y negativo", y para el Burst "la gasta y regresa"; luego
+  "haz que algunas del vanilla sean de energia maldita solo las que tengan el aspecto de eso" --
+  eligió "solo las malditas" para todas las demás armas mágicas.
+- 9467a4b: la Corrupción viene solo de lo puesto, hasta 200 (se fueron la Corrupción lanzada, su
+  decaimiento y el tope de 100). El Burst la gasta toda (`spentCorruption`; Residual Malice guarda un
+  cuarto) y vuelve a lo puesto en `RegrowSeconds` = 10 (Hexbinder +20 %, Hex Weaver +25 %,
+  Lingering Hex +50 %), nunca muerto; al morir o entrar al mundo empieza en 0. Accesorios: solo
+  Corrupción y maldición (`CurseSpeed/Healing/Life/Defense`, solo para el Mago Maldito, en
+  `ApplyCurses` y `GetHealLife`): Talismán 25 (-10 % velocidad), Seal 60 (pociones -25 %), Heart 60
+  (-30 vida), Ruinstone 95, Covenant 130, Weak 20 (-2 def), Blood 45 (-20 vida). Las armas, el tomo
+  y el orbe no construyen Corrupción. El frasco: lo actual y, tenue, lo que falta por volver.
+- Luego: `CurseArsenal` -- con la Energía desbloqueada solo se lanzan los hechizos malditos: los del
+  mod (`ICurseWeapon`; el Cursed Apprentice Tome lo implementa ahora) y 14 vanilla (Vilethorn, Crimson
+  Rod, Demon Scythe, Book of Skulls, Cursed Flames, Clinger Staff, Golden Shower, Soul Drain, Unholy
+  Trident, Shadowflame Hex Doll, Shadowbeam Staff, Spectre Staff, Bat Scepter, Inferno Fork).
+  `CurseArsenalGlobalItem` bloquea las demás mágicas (`CanUseItem`) y lo dice en el tooltip; las
+  vanilla malditas dicen `CURSE` y su costo en Energía.
+- Guías ES+EN (la inglesa, pendiente desde 9467a4b, reescrita entera), notas 0.6. Pruebas: 17 + 10
+  mutaciones, todas detectadas.
+- Por decidir con el dueño: el set de prehardmode del Mago Maldito (propuesto); si las vanilla
+  malditas siguen llenando el pozo del Infinito (hoy sí).
+
 ## 2026-09-30 - La Energía Maldita: Dark Ritual convierte el maná en gotas moradas
 
 - El dueño: "me gustaria que el primer nodo del arbol de pasivas te desbloquie la energia maldita

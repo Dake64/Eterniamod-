@@ -127,7 +127,7 @@ namespace Eternia.Content.UI
         private static void DrawReadout(SpriteBatch spriteBatch, Player player)
         {
             var mage = player.GetModPlayer<CursedMagePlayer>();
-            bool holdingCurse = player.HeldItem?.ModItem is ICurseWeapon;
+            bool holdingCurse = CurseArsenal.IsCurseSpell(player.HeldItem);
 
             // Before the promotion there is no Corruption to show, and the Energy has its own place
             // since 2026-09-30: the mana's, as purple drops (CursedEnergyOverlay). The bar that

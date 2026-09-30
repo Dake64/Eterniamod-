@@ -76,11 +76,11 @@ CHANGELOG
 - FIXED: the mod's texts never loaded in 0.5 (no item told you what it does): every tooltip,
   name and description is back.
 - The INFINITY MAGE is FINISHED, played and reshaped live: four subclasses are ready.
-- The CURSED MAGE's whole pass -- playable, still being balanced: the CURSED BURST on the skill
-  key (from 25 Corruption, with a rest), a Collapse that drains life through any defense, a flask
-  over you that shows it all; its branch to PACT OF RUIN, three armour sets, a family that fuses,
-  curse weapons that print their Energy cost. DARK RITUAL turns your mana into CURSED ENERGY
-  (purple drops instead of stars).
+- The CURSED MAGE's whole pass -- playable, still being balanced: DARK RITUAL turns your mana into
+  CURSED ENERGY (purple drops) and only curse spells cast with it, fourteen vanilla ones included;
+  Corruption comes from what you wear, every curse accessory with a curse of its own; the CURSED
+  BURST on the skill key spends it all and it comes back in 10 s; a Collapse that drains life
+  through any defense; its branch to PACT OF RUIN, three armour sets, a family that fuses.
 - The ELEMENTALIST's whole pass -- playable, still being balanced: the ULTIMATE on the skill key,
   charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with

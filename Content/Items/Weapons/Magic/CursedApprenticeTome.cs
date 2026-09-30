@@ -10,8 +10,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    public class CursedApprenticeTome : ModItem
+    // A curse weapon of its own (not a CurseWeapon: it is subclass-locked, the promotion's reward),
+    // so it says so -- ICurseWeapon keeps the flask up while it is held and counts it among the curse
+    // spells that may draw on Cursed Energy (CurseArsenal).
+    public class CursedApprenticeTome : ModItem, ICurseWeapon
     {
+        public int EnergyCost => CursedMagePlayer.MinimumCastEnergy;
+
         public override void SetDefaults()
         {
             Item.damage = 28;
