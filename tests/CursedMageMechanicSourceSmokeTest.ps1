@@ -1,11 +1,12 @@
 $ErrorActionPreference = "Stop"
 
 # The Cursed Mage runs in two phases:
-#  Pre-Hardmode (any Mage): only Cursed Energy, with a FIXED regen. No Corruption/Burst.
-#  Hardmode (promoted Cursed Mage): Corruption (0-200) drives energy regen and boosts
-#    magic damage/speed, at the cost of defense/max-life/damage-taken and a Collapse at
-#    the top. Cursed Burst spends ALL Corruption for a scaling explosion + resets it +
-#    refunds energy.
+#  Before the promotion (a Mage with Dark Ritual): only Cursed Energy, with a FIXED regen. No
+#    Corruption/Burst.
+#  Hardmode (promoted Cursed Mage): Corruption (0-200), carried by what you WEAR since
+#    2026-09-30, drives energy regen and boosts magic damage/speed, at the cost of
+#    defense/max-life/damage-taken and a Collapse at the top. Cursed Burst spends ALL of it for
+#    a scaling explosion + refunds energy, and it climbs back to what you wear.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $player = Get-Content -Raw (Join-Path $repoRoot "Content\Players\CursedMagePlayer.cs")
@@ -21,8 +22,8 @@ if ($player -notmatch "TotalCorruption\s*=>[\s\S]*IsActiveCursedMage\(\)") {
     throw "TotalCorruption must be 0 unless the player is a promoted Cursed Mage."
 }
 
-# Pre-hardmode returns early before any corruption/burst handling.
-if ($player -notmatch "if \(!cursedMage\)[\s\S]*TemporaryCorruption = 0;[\s\S]*return;") {
+# Pre-hardmode returns early before any corruption handling (the climb back after a Burst).
+if ($player -notmatch "if \(!cursedMage\)\s*\{\s*return;\s*\}\s*Regrow\(\);") {
     throw "Pre-hardmode should skip all corruption/burst handling."
 }
 
@@ -63,7 +64,7 @@ $collapse = [regex]::Match(
     $player,
     "public override void UpdateBadLifeRegen\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= \(int\)\(CursedCorruption\.CollapseLifeRegen \* AccCollapseDrainMult\);") {
+if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
     throw "Extreme corruption should cause a Cursed Collapse: a life drain in UpdateBadLifeRegen."
 }
 if ($player -match "Player\.Hurt\(") {
@@ -82,9 +83,10 @@ if ($burst -notmatch "CursedCorruption\.BurstDamage\(corruption," -or $corruptio
 if ($burst -notmatch "SimpleStrikeNPC") {
     throw "The Cursed Burst should deal AoE damage."
 }
-# (Residual Malice, a deep Curse node, keeps a quarter of it.)
-if ($burst -notmatch 'TemporaryCorruption = (HasCurse\("Residual Malice"\) \? TemporaryCorruption / 4 : )?0;' -or $burst -notmatch "GainEnergy\(") {
-    throw "The Cursed Burst should reset corruption and refund energy."
+# It spends ALL of it, what you wear included, and it climbs back (Residual Malice, a deep Curse
+# node, keeps a quarter of what went off).
+if ($burst -notmatch 'spentCorruption = WornCorruption - \(HasCurse\("Residual Malice"\) \? corruption / 4 : 0\);' -or $burst -notmatch "GainEnergy\(") {
+    throw "The Cursed Burst should spend the corruption and refund energy."
 }
 
 # --- The Curse passive tree shapes the mechanic ------------------------------

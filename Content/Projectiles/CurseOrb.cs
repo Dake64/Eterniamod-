@@ -62,18 +62,11 @@ namespace Eternia.Content.Projectiles
             modifiers.SourceDamage *= 1f + corruption * 0.004f; // +80% at 200
         }
 
+        // Shadowflame on every hit. It raised a point of Corruption per hit until 2026-09-30:
+        // what you wear carries the Corruption now, and the weapons only spend Energy.
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.ShadowFlame, 120);
-
-            var cursed = Main.player[Projectile.owner]
-                .GetModPlayer<CursedMagePlayer>();
-
-            // While it stays out attacking, it slowly raises Corruption.
-            if (cursed.IsActiveCursedMage())
-            {
-                cursed.AddTemporaryCorruption(1);
-            }
         }
 
         private NPC FindTarget()

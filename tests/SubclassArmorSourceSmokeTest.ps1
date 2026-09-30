@@ -185,8 +185,8 @@ if ($gen -notmatch "@\{n='Manaweave';[^\n]*helm='wizardhat';" -or $gen -notmatch
 if ($gen -notmatch "@\{n='Boundless';[^\n]*helm='diadem';\s*hopt='halo';" -or $gen -notmatch 'if \(\$opt -eq ''halo''\)') { throw "Boundless wears the diadem under a halo (diadem/halo in the generator)." }
 
 # The Cursed Mage's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
-# the mechanic's own hooks, gated on being the subclass. Hexbinder is the CLIMB (Corruption
-# builds faster, energy comes back faster), Blightweave the EDGE (worn Corruption, the Collapse
+# the mechanic's own hooks, gated on being the subclass. Hexbinder is the CLIMB (the Corruption
+# comes back faster after a Burst, energy comes back faster), Blightweave the EDGE (worn Corruption, the Collapse
 # line higher), Ruinsworn the BURST (harder, wider, more energy back). Blightweave was +55 worn
 # Corruption for anyone, ungated, and nothing else.
 $hexbinder = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\HexbinderSet.cs")
@@ -200,7 +200,7 @@ foreach ($piece in @(@{ Src = $hexbinder; Name = "HexbinderHat" }, @{ Src = $hex
 foreach ($set in @(@{ Name = "Hexbinder"; Src = $hexbinder }, @{ Name = "Blightweave"; Src = $blightweave }, @{ Name = "Ruinsworn"; Src = $ruinsworn })) {
     if ($set.Src -notmatch 'if \(!cursed\.IsActiveCursedMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Cursed Mage before it touches the loop." }
 }
-if ($hexbinder -notmatch 'cursed\.AccCorruptionGain \+= 0\.20f;' -or $hexbinder -notmatch 'cursed\.AccEnergyRegen \+= 1;') { throw "Hexbinder is the climb: every cast builds 20% more Corruption, and a Cursed Energy more a second." }
+if ($hexbinder -notmatch 'cursed\.AccRegrowSpeed \+= 0\.20f;' -or $hexbinder -notmatch 'cursed\.AccEnergyRegen \+= 1;') { throw "Hexbinder is the climb: after a Burst the Corruption comes back 20% faster (the weapons build none since 2026-09-30), and a Cursed Energy more a second." }
 if ($blightweave -notmatch 'cursed\.BaseCorruption \+= 40;' -or $blightweave -notmatch 'cursed\.AccCollapseHeadroom \+= 10;') { throw "Blightweave is the edge: +40 worn Corruption, and the Collapse line 10 higher." }
 if ($ruinsworn -notmatch 'cursed\.AccBurstDamage \+= 0\.25f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRadius \+= 0\.15f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRefund \+= 20;') { throw "Ruinsworn is the Burst: 25% harder, 15% further, 20 more energy back." }
 if ($hexbinder -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Hexbinder's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }

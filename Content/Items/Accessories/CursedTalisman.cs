@@ -6,12 +6,13 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-hardmode: the first piece of the CURSE family (the Cursed Mage pass, 2026-09-24), the
-    // Mage's mirror of the Starwell Charm. It works before any subclass exists -- a Cursed Energy
-    // more a second, for any Mage -- and once you are a Cursed Mage it
-    // carries 15 worn Corruption, so you start every fight already tainted. (It was only the
-    // worn Corruption until 2026-09-24: before the promotion, when Corruption does not exist yet,
-    // it did nothing at all.)
+    // The first piece of the CURSE family (the Cursed Mage pass, 2026-09-24), forged before the
+    // Wall from a Shackle. A curse accessory is CORRUPTION AND A CURSE, nothing else (2026-09-30,
+    // the owner: "los accesorios te daran corrupcion, solo que aparte de corrupcion te daran
+    // efectos negativos"): 25 worn Corruption, and the shackle's weight -- a tenth of your
+    // movement speed. Both bind a Cursed Mage alone (CursedMagePlayer.ApplyCurses), so before the
+    // promotion it does nothing, good or bad. (It was a Cursed Energy more a second for any Mage
+    // and 15 worn Corruption.)
     //
     //   Cursed Talisman ─┬─ Pact Seal ───────┐
     //                    └─ Blighted Heart ──┴─ Ruinstone ─┐
@@ -27,8 +28,8 @@ namespace Eternia.Content.Items.Accessories
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
-            cursed.AccEnergyRegen += 1;
-            cursed.BaseCorruption += 15;
+            cursed.BaseCorruption += 25;
+            cursed.CurseSpeed += 0.10f;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

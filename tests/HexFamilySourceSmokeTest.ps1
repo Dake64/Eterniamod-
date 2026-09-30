@@ -7,24 +7,29 @@ $ErrorActionPreference = "Stop"
 #                    └─ Blighted Heart ──┴─ Ruinstone ─┐
 #   Eternal Grimoire ──────────────────────────────────┴─ Covenant of Ruin
 #
-# The Talisman works before any subclass exists (Cursed Energy for any Mage). The Seal is the
-# LOAD's half (worn Corruption, more per cast), the Heart the BURST's (harder, more energy back,
-# paid in life). A combined piece gives what its parts gave in ONE slot -- the Talisman counted
-# once -- plus its own gift (the stone: the Collapse line higher; the covenant: the Collapse
-# drains at half the rate), and refuses to be equipped next to anything it absorbs. The two
-# covenants both carry the Grimoire, so they refuse each other.
+# A combined piece gives what its parts gave in ONE slot -- the Talisman counted once -- and
+# refuses to be equipped next to anything it absorbs. The two covenants both carry the Grimoire,
+# so they refuse each other.
 #
-# What it replaced: five loose pieces. Before the promotion -- when Corruption does not exist --
-# the Talisman did nothing, the Weak Curse was two points of defense for nothing and the Blood
-# Curse twenty life for nothing; the Weak Curse took only Rotten Chunks and the Blood Curse only
-# Vertebrae, so each world could make only one of them. The Blighted Heart's +70 worn Corruption
-# alone sat most of the way to the Collapse line.
+# CORRUPTION AND A CURSE, NOTHING ELSE (2026-09-30). The owner: "los accesorios te daran
+# corrupcion, solo que aparte de corrupcion te daran efectos negativos". Every curse accessory is
+# worn Corruption (what you wear carries it all now; the weapons build none) and a curse of its own
+# -- the Talisman's shackle takes a tenth of your speed, the Seal's pact a quarter of your potions'
+# healing, the Heart 30 of your life, the Weak Curse two defense, the Blood Curse 20 life -- and
+# both bind a Cursed Mage alone. They carried Cursed Energy, magic damage, the Burst's and the
+# Collapse's gifts until then; the Covenant keeps only the Grimoire's share besides.
+#
+# What the family replaced (2026-09-24): five loose pieces; the Weak Curse took only Rotten Chunks
+# and the Blood Curse only Vertebrae, so each world could make only one of them.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $accDir = Join-Path $repoRoot "Content\Items\Accessories"
 function Read-File($path) {
     if (-not (Test-Path $path)) { throw "Missing expected file: $path" }
     Get-Content -Raw $path
+}
+function Get-Block($source, $signature) {
+    return [regex]::Match($source, [regex]::Escape($signature) + "[\s\S]+?\n {8}\}").Value
 }
 
 $family = Read-File (Join-Path $repoRoot "Content\Items\HexFamily.cs")
@@ -40,40 +45,63 @@ $player = Read-File (Join-Path $repoRoot "Content\Players\CursedMagePlayer.cs")
 $weapon = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Magic\CurseWeapon.cs")
 
 # --- The parts, so the sums below stay sums ----------------------------------------------------------
-if ($charm -notmatch 'cursed\.AccEnergyRegen \+= 1;' -or $charm -notmatch 'cursed\.BaseCorruption \+= 15;') { throw "Cursed Talisman: a Cursed Energy more a second, 15 worn Corruption." }
+if ($charm -notmatch 'cursed\.BaseCorruption \+= 25;\s*cursed\.CurseSpeed \+= 0\.10f;') { throw "Cursed Talisman: 25 worn Corruption, and a tenth of your speed." }
 foreach ($half in @(@{ N = "PactSeal"; S = $seal }, @{ N = "BlightedHeart"; S = $heart })) {
-    if ($half.S -notmatch "// The Talisman's share\s*cursed\.AccEnergyRegen \+= 1;\s*cursed\.BaseCorruption \+= 15;") { throw "$($half.N) gives what the Talisman gave (it absorbs it)." }
+    if ($half.S -notmatch "// The Talisman's share\s*cursed\.BaseCorruption \+= 25;\s*cursed\.CurseSpeed \+= 0\.10f;") { throw "$($half.N) gives what the Talisman gave (it absorbs it)." }
 }
-if ($seal -notmatch "// The Seal's own\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.06f;\s*cursed\.BaseCorruption \+= 25;\s*cursed\.AccCorruptionGain \+= 0\.10f;") { throw "Pact Seal (the load): +6% magic, 40 worn Corruption in all, a tenth more per cast." }
-if ($heart -notmatch "// The Heart's own\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.08f;\s*player\.statLifeMax2 -= 30;\s*cursed\.AccBurstDamage \+= 0\.25f;\s*cursed\.AccBurstRefund \+= 20;") { throw "Blighted Heart (the Burst, paid in life): +8% magic for 30 life, the Burst a quarter harder and 20 more energy back." }
+if ($seal -notmatch "// The Seal's own\s*cursed\.BaseCorruption \+= 35;\s*cursed\.CurseHealing \+= 0\.25f;") { throw "Pact Seal: 35 more Corruption (60 in all), and healing potions heal a quarter less." }
+if ($heart -notmatch "// The Heart's own\s*cursed\.BaseCorruption \+= 35;\s*cursed\.CurseLife \+= 30;") { throw "Blighted Heart: 35 more Corruption (60 in all), paid with 30 of your life." }
 
-# --- The combined pieces give what their parts gave, in one slot, plus their own -----------------------
+# --- The combined pieces carry what their parts carried, in one slot -----------------------------------
 foreach ($pin in @(
-    @{ S = $stone; N = "Ruinstone";    P = "// The Talisman's share, once\s*cursed\.AccEnergyRegen \+= 1;\s*cursed\.BaseCorruption \+= 15;" },
-    @{ S = $stone; N = "Ruinstone";    P = "// The Seal's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.06f;\s*cursed\.BaseCorruption \+= 25;\s*cursed\.AccCorruptionGain \+= 0\.10f;" },
-    @{ S = $stone; N = "Ruinstone";    P = "// The Heart's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.08f;\s*player\.statLifeMax2 -= 30;\s*cursed\.AccBurstDamage \+= 0\.25f;\s*cursed\.AccBurstRefund \+= 20;" },
-    @{ S = $stone; N = "Ruinstone";    P = "// The stone's own\s*cursed\.AccCollapseHeadroom \+= 10;" },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.AccEnergyRegen \+= 1;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.BaseCorruption \+= 40;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.AccCorruptionGain \+= 0\.10f;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'player\.statLifeMax2 -= 30;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.AccBurstDamage \+= 0\.25f;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.AccBurstRefund \+= 20;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'cursed\.AccCollapseHeadroom \+= 10;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.28f;' },
+    @{ S = $stone; N = "Ruinstone";    P = "// The Talisman's share, once\s*cursed\.BaseCorruption \+= 25;\s*cursed\.CurseSpeed \+= 0\.10f;" },
+    @{ S = $stone; N = "Ruinstone";    P = "// The Seal's share\s*cursed\.BaseCorruption \+= 35;\s*cursed\.CurseHealing \+= 0\.25f;" },
+    @{ S = $stone; N = "Ruinstone";    P = "// The Heart's share\s*cursed\.BaseCorruption \+= 35;\s*cursed\.CurseLife \+= 30;" },
+    @{ S = $coven; N = "RuinCovenant"; P = "// Cursed Mage \(the Ruinstone's share\)\s*cursed\.BaseCorruption \+= 95;\s*cursed\.CurseSpeed \+= 0\.10f;\s*cursed\.CurseHealing \+= 0\.25f;\s*cursed\.CurseLife \+= 30;" },
+    @{ S = $coven; N = "RuinCovenant"; P = 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' },
     @{ S = $coven; N = "RuinCovenant"; P = 'player\.statManaMax2 \+= 60;' },
     @{ S = $coven; N = "RuinCovenant"; P = '// Cursed Mage \(the Grimoire''s share\)\s*cursed\.BaseCorruption \+= 35;' },
     @{ S = $coven; N = "RuinCovenant"; P = 'elem\.AccSwitchCooldownCut \+= 15;' },
     @{ S = $coven; N = "RuinCovenant"; P = 'elem\.AccSurgeBonusTicks \+= 120;' },
     @{ S = $coven; N = "RuinCovenant"; P = 'necro\.AccReserveMult \*= 0\.80f;' },
     @{ S = $coven; N = "RuinCovenant"; P = 'necro\.AccManaDrainMult \*= 0\.70f;' },
-    @{ S = $coven; N = "RuinCovenant"; P = 'InfinityMagePlayer>\(\)\.AccBrimDamage \+= 0\.05f;' },
-    @{ S = $coven; N = "RuinCovenant"; P = "// The covenant's own\s*cursed\.AccCollapseDrainMult \*= 0\.5f;" })) {
-    if ($pin.S -notmatch $pin.P) { throw "$($pin.N) must carry '$($pin.P)' (the sum of its parts, plus its own)." }
+    @{ S = $coven; N = "RuinCovenant"; P = 'InfinityMagePlayer>\(\)\.AccBrimDamage \+= 0\.05f;' })) {
+    if ($pin.S -notmatch $pin.P) { throw "$($pin.N) must carry '$($pin.P)' (the sum of its parts)." }
 }
 # The Grimoire's own numbers, so the Covenant's copy of them stays a copy.
 if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $grim -notmatch 'player\.statManaMax2 \+= 60;' -or $grim -notmatch 'elem\.AccSwitchCooldownCut \+= 15;' -or $grim -notmatch 'elem\.AccSurgeBonusTicks \+= 120;' -or $grim -notmatch 'BaseCorruption \+= 35;' -or $grim -notmatch 'necro\.AccReserveMult \*= 0\.80f;' -or $grim -notmatch 'necro\.AccManaDrainMult \*= 0\.70f;' -or $grim -notmatch 'AccBrimDamage \+= 0\.05f;') {
     throw "The Eternal Grimoire changed; the Covenant of Ruin copies its share -- update both."
+}
+
+# --- Nothing but Corruption and curses: no old gift survives, and every curse goes through the hooks ------
+$curseMembers = @(@{ N = "CursedTalisman"; S = $charm }, @{ N = "PactSeal"; S = $seal }, @{ N = "BlightedHeart"; S = $heart }, @{ N = "Ruinstone"; S = $stone }, @{ N = "RuinCovenant"; S = $coven }, @{ N = "WeakCurse"; S = $weak }, @{ N = "BloodCurse"; S = $blood })
+foreach ($member in $curseMembers) {
+    if ($member.S -match 'AccEnergyRegen|AccCorruptionGain|AccBurst|AccCollapse|AccEnergyDiscount|AccCurseDamage|player\.statLifeMax2|player\.statDefense|player\.moveSpeed') {
+        throw "$($member.N) must give Corruption and a curse only, and take its curse through the Cursed Mage's hooks (they bind a Cursed Mage alone)."
+    }
+}
+foreach ($member in @(@{ N = "CursedTalisman"; S = $charm }, @{ N = "PactSeal"; S = $seal }, @{ N = "BlightedHeart"; S = $heart }, @{ N = "Ruinstone"; S = $stone }, @{ N = "WeakCurse"; S = $weak }, @{ N = "BloodCurse"; S = $blood })) {
+    if ($member.S -match 'GetDamage|statManaMax2') { throw "$($member.N) gives no plain power any more: its Corruption is the reward." }
+}
+
+# --- The curses bind a Cursed Mage alone, and the mechanic takes each ---------------------------------------
+$equips = Get-Block $player "public override void PostUpdateEquips()"
+$apply = Get-Block $player "private void ApplyCurses()"
+$heal = Get-Block $player "public override void GetHealLife(Item item, bool quickHeal, ref int healValue)"
+if ($equips -notmatch 'if \(!IsActiveCursedMage\(\)\)\s*\{\s*return;\s*\}\s*ApplyCurses\(\);') { throw "The curses apply in PostUpdateEquips, for a Cursed Mage alone." }
+if ($apply -notmatch 'Player\.moveSpeed -= CurseSpeed;' -or $apply -notmatch 'Player\.statLifeMax2 -= CurseLife;' -or $apply -notmatch 'Player\.statDefense -= CurseDefense;') { throw "ApplyCurses takes the speed, the life and the defense the curses ask." }
+if ($heal -notmatch 'CurseHealing > 0f && IsActiveCursedMage\(\)' -or $heal -notmatch 'healValue = \(int\)\(healValue \* \(1f - CurseHealing\)\);') { throw "The Pact Seal's curse cuts a potion's healing, for a Cursed Mage alone." }
+$reset = Get-Block $player "public override void ResetEffects()"
+foreach ($hook in @("CurseSpeed = 0f;", "CurseHealing = 0f;", "CurseLife = 0;", "CurseDefense = 0;")) {
+    if ($reset -notmatch [regex]::Escape($hook)) { throw "ResetEffects must clear '$hook' -- a curse would stack forever." }
+}
+if ($player -notmatch 'public int WornCorruption =>\s*IsActiveCursedMage\(\)') { throw "The worn Corruption binds a Cursed Mage alone, like the curses: on anyone else a curse piece is inert." }
+# The hooks the family pulled are the sets' now (Ruinsworn's Burst, Blightweave's Collapse line).
+if ($player -notmatch '1f \+ AccBurstDamage \+' -or $player -notmatch 'AccBurstRefund\);' -or $player -notmatch 'CursedCorruption\.CollapseLine\(HasCurse\("Malediction"\), AccCollapseHeadroom\)') {
+    throw "CursedMagePlayer must still read the Burst's damage and refund and the Collapse's headroom (the sets pull them)."
+}
+if ($weapon -notmatch 'cursed\.CursedEnergy >= cursed\.EnergyCostOf\(EnergyCost\)' -or $weapon -notmatch 'cursed\.ConsumeEnergy\(cursed\.EnergyCostOf\(EnergyCost\)\)' -or $player -notmatch 'return System\.Math\.Max\(1, cost\);') {
+    throw "The curse weapons spend their cost, never under one."
 }
 
 # --- Forged FROM their parts, at their tier ---------------------------------------------------------------
@@ -97,20 +125,9 @@ foreach ($member in @(@{ N = "CursedTalisman"; S = $charm }, @{ N = "PactSeal"; 
     if ($member.S -notmatch 'HexFamily\.CanEquipTogether\(equippedItem, incomingItem\)') { throw "$($member.N) must route CanAccessoryBeEquippedWith through HexFamily." }
 }
 
-# --- The mechanic reads every hook the family pulls ------------------------------------------------------------
-# The energy reaches ANY Mage: the Talisman is pre-hardmode, when no one is a Cursed Mage yet.
-$regen = [regex]::Match($player, "private void HandleEnergyRegen\(bool cursedMage\)[\s\S]+?\n {8}\}").Value
-if ($regen -notmatch "\}\s*// The equipment's energy \(the Cursed Talisman and its family\) reaches any Mage\.\s*regen \+= AccEnergyRegen;") { throw "AccEnergyRegen must reach any Mage (outside the hardmode branch): the Talisman is a pre-hardmode piece." }
-if ($player -notmatch 'AccCorruptionGain \+ \(HasCurse\("Hex Weaver"\)' -or $player -notmatch '1f \+ AccBurstDamage \+' -or $player -notmatch 'AccBurstRefund\);' -or $player -notmatch 'CursedCorruption\.CollapseLine\(HasCurse\("Malediction"\), AccCollapseHeadroom\)' -or $player -notmatch 'CollapseLifeRegen \* AccCollapseDrainMult') {
-    throw "CursedMagePlayer must read every hook the family pulls: the gain, the Burst's damage and refund, the Collapse's line and drain."
-}
-if ($weapon -notmatch 'cursed\.CursedEnergy >= cursed\.EnergyCostOf\(EnergyCost\)' -or $weapon -notmatch 'cursed\.ConsumeEnergy\(cursed\.EnergyCostOf\(EnergyCost\)\)' -or $weapon -notmatch 'damage \+= cursed\.AccCurseDamage;' -or $player -notmatch 'return System\.Math\.Max\(1, cost - AccEnergyDiscount\);') {
-    throw "The curse weapons must spend the discounted cost (never under one) and take the curse damage."
-}
-
-# --- The two pre-hardmode curses: a use before the promotion, and either world makes them ---------------------
-if ($weak -notmatch 'cursedPlayer\.AccEnergyDiscount \+= 1;' -or $weak -notmatch 'ItemID\.RottenChunk' -or $weak -notmatch 'ItemID\.Vertebrae') { throw "The Weak Curse: curse spells a Cursed Energy cheaper for any Mage, from either evil's chunks." }
-if ($blood -notmatch 'cursedPlayer\.AccCurseDamage \+= 0\.10f;' -or $blood -notmatch 'ItemID\.RottenChunk' -or $blood -notmatch 'ItemID\.Vertebrae') { throw "The Blood Curse: curse spells a tenth harder for any Mage, from either evil's chunks." }
+# --- The two loose curses: Corruption and a curse, from either world's chunks -------------------------------
+if ($weak -notmatch 'cursedPlayer\.BaseCorruption \+= 20;\s*cursedPlayer\.CurseDefense \+= 2;' -or $weak -notmatch 'ItemID\.RottenChunk' -or $weak -notmatch 'ItemID\.Vertebrae') { throw "The Weak Curse: 20 worn Corruption for two points of defense, from either evil's chunks." }
+if ($blood -notmatch 'cursedPlayer\.BaseCorruption \+= 45;\s*cursedPlayer\.CurseLife \+= 20;' -or $blood -notmatch 'ItemID\.RottenChunk' -or $blood -notmatch 'ItemID\.Vertebrae') { throw "The Blood Curse: 45 worn Corruption for 20 of your life, from either evil's chunks." }
 
 # --- Their own sprites, from the generator, and their names ---------------------------------------------------
 foreach ($name in @("CursedTalisman", "PactSeal", "BlightedHeart", "Ruinstone", "RuinCovenant")) {
@@ -130,6 +147,10 @@ $hjson = Read-File (Join-Path $repoRoot "en-US.hjson")
 foreach ($name in @("CursedTalisman", "PactSeal", "BlightedHeart", "Ruinstone", "RuinCovenant", "WeakCurse", "BloodCurse")) {
     if ($hjson -notmatch "$name\s*:\s*\{" -and $hjson -notmatch "$name\.DisplayName") { throw "en-US.hjson has no entry for $name." }
 }
-if ($hjson -match "Adds 10 base corruption|Adds 35 base corruption|\+70 base Corruption") { throw "A curse tooltip still promises the old numbers." }
+if ($hjson -match "Adds 10 base corruption|Adds 35 base corruption|\+70 base Corruption|every cast builds|\+1 Cursed Energy a second|Curse spells cost 1 less|Curse spells deal 10% more") { throw "A curse tooltip still promises the old gifts or numbers." }
+foreach ($line in @("+25 worn Corruption", "+60 worn Corruption", "+95 worn Corruption", "+130 worn Corruption", "+20 worn Corruption", "+45 worn Corruption",
+                    "Curse: -10% movement speed", "healing potions heal 25% less", "Curse: -2 defense", "Curse: -20 maximum life")) {
+    if ($hjson -notmatch [regex]::Escape($line)) { throw "The curse tooltips must say what they carry and cost: '$line' is missing." }
+}
 
 Write-Host "Hex family source smoke test passed."

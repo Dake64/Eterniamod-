@@ -455,9 +455,9 @@ Mods: {
 				DisplayName: Blood Curse
 				Tooltip:
 					'''
-					Curse spells deal 10% more damage
-					Cursed Mage: +35 worn Corruption
-					-20 maximum life
+					The curse paid in blood. Binds a Cursed Mage alone:
+					+45 worn Corruption
+					Curse: -20 maximum life
 					'''
 			}
 
@@ -465,10 +465,9 @@ Mods: {
 				DisplayName: Weak Curse
 				Tooltip:
 					'''
-					A safer curse, for learning the Cursed Mage's rhythm.
-					Curse spells cost 1 less Cursed Energy
-					Cursed Mage: +10 worn Corruption
-					-2 defense
+					The safer curse. Binds a Cursed Mage alone:
+					+20 worn Corruption
+					Curse: -2 defense
 					'''
 			}
 
@@ -554,7 +553,7 @@ Mods: {
 
 			GrimoireOfSin: {
 				DisplayName: Grimoire of Sin
-				Tooltip: Early Hardmode. Little Corruption, refunds Energy on hit.
+				Tooltip: Early Hardmode. Cheap, and refunds Energy on hit.
 			}
 
 			CursedStaff: {
@@ -564,12 +563,12 @@ Mods: {
 
 			TomeOfTheAbyss: {
 				DisplayName: Tome of the Abyss
-				Tooltip: Area attacks, moderate Corruption. Great against groups.
+				Tooltip: Area attacks. Great against groups.
 			}
 
 			DoomOrb: {
 				DisplayName: Doom Orb
-				Tooltip: Summons a homing orb that raises Corruption and scales with it.
+				Tooltip: Summons a homing orb that hits harder the more Corruption you carry.
 			}
 
 			BookOfCollapse: {
@@ -579,7 +578,7 @@ Mods: {
 
 			ScepterOfTheEnd: {
 				DisplayName: Scepter of the End
-				Tooltip: Generates huge Corruption; its bolts strengthen near the limit.
+				Tooltip: Its bolts strengthen the more Corruption you carry.
 			}
 
 			NecronomiconOfEternia: {
@@ -1880,8 +1879,9 @@ Mods: {
 				DisplayName: Cursed Talisman
 				Tooltip:
 					'''
-					+1 Cursed Energy a second
-					Cursed Mage: +15 worn Corruption -- you start every fight already tainted
+					A shackle's curse. Binds a Cursed Mage alone:
+					+25 worn Corruption
+					Curse: -10% movement speed
 					'''
 			}
 
@@ -1889,9 +1889,9 @@ Mods: {
 				DisplayName: Pact Seal
 				Tooltip:
 					'''
-					The Cursed Talisman, sealed to a Sorcerer Emblem.
-					+6% magic damage; +1 Cursed Energy a second
-					Cursed Mage: +40 worn Corruption -- your Cursed Burst starts loaded -- and every cast builds 10% more
+					The Cursed Talisman, sealed to a Sorcerer Emblem. Binds a Cursed Mage alone:
+					+60 worn Corruption
+					Curses: -10% movement speed; healing potions heal 25% less
 					Will not be worn beside the Cursed Talisman
 					'''
 			}
@@ -1900,9 +1900,9 @@ Mods: {
 				DisplayName: Blighted Heart
 				Tooltip:
 					'''
-					The reckless pact: the Cursed Talisman, fused to a Philosopher's Stone.
-					+8% magic damage; +1 Cursed Energy a second; -30 maximum life
-					Cursed Mage: +15 worn Corruption; your Cursed Burst hits 25% harder and hands back 20 more Cursed Energy
+					The reckless pact: the Cursed Talisman, fused to a Philosopher's Stone. Binds a Cursed Mage alone:
+					+60 worn Corruption
+					Curses: -10% movement speed; -30 maximum life
 					Will not be worn beside the Cursed Talisman
 					'''
 			}
@@ -1911,10 +1911,9 @@ Mods: {
 				DisplayName: Ruinstone
 				Tooltip:
 					'''
-					The Pact Seal and the Blighted Heart, set into one stone.
-					+14% magic damage; +1 Cursed Energy a second; -30 maximum life
-					Cursed Mage: +40 worn Corruption and every cast builds 10% more; the Cursed Burst hits 25% harder and hands back 20 more Cursed Energy
-					The Collapse starts 10 points higher
+					The Pact Seal and the Blighted Heart, set into one stone. Binds a Cursed Mage alone:
+					+95 worn Corruption
+					Curses: -10% movement speed; healing potions heal 25% less; -30 maximum life
 					Will not be worn beside the pieces it was forged from
 					'''
 			}
@@ -1924,8 +1923,9 @@ Mods: {
 				Tooltip:
 					'''
 					The whole curse family and the Eternal Grimoire, bound in one covenant.
-					+28% magic damage, +60 maximum mana; +1 Cursed Energy a second; -30 maximum life
-					Cursed Mage: +75 worn Corruption and every cast builds 10% more; the Cursed Burst hits 25% harder and hands back 20 more Cursed Energy; the Collapse starts 10 points higher and drains at half the rate
+					+14% magic damage, +60 maximum mana
+					Cursed Mage: +130 worn Corruption
+					Curses (a Cursed Mage's alone): -10% movement speed; healing potions heal 25% less; -30 maximum life
 					And the Grimoire's gifts: faster element switches and longer Surges, a lighter toll for the undead, a heavier well
 					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''

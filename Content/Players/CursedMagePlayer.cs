@@ -22,11 +22,13 @@ namespace Eternia.Content.Players
     //   Before the promotion (a Mage who took Dark Ritual): only Cursed Energy exists, with a
     //     FIXED regen. Curse weapons spend it; you learn to manage a non-mana resource. No
     //     Corruption.
-    //   Hardmode (promoted Cursed Mage): dark spells build Corruption (0-200). More
-    //     Corruption = faster energy regen (and none without it) + more magic damage/speed, but
-    //     less defense, less max life and more damage taken -- and a Cursed Collapse at the top.
-    //     The skill key's Cursed Burst detonates what you cast: an explosion by the points
-    //     spent, the temporary Corruption reset, energy refunded, the key resting.
+    //   Hardmode (promoted Cursed Mage): what you WEAR carries Corruption (0-200) -- the curse
+    //     accessories and the sets; the weapons only spend Energy (2026-09-30). More Corruption =
+    //     faster energy regen (and none without it) + more magic damage/speed, but less defense,
+    //     less max life and more damage taken -- and a Cursed Collapse at the top. Each curse
+    //     accessory also costs a curse of its own. The skill key's Cursed Burst detonates all of
+    //     it: an explosion by the points spent, energy refunded, the key resting -- and the
+    //     Corruption climbs back to what you wear.
     //
     // The numbers and the words live in CursedCorruption. The Acc* hooks are how the tree, the
     // sets and the accessories reach the loop (the Guardian's pattern): reset every frame,
@@ -90,61 +92,72 @@ namespace Eternia.Content.Players
         private bool? energyWasUnlocked;
 
         // =========================================
-        // CORRUPTION (Hardmode only)
+        // CORRUPTION (Hardmode only) -- what you wear
         // =========================================
 
-        public int BaseCorruption;       // from equipped curse accessories and sets
-        public int TemporaryCorruption;  // from casting dark spells
+        public int BaseCorruption;       // from the equipped curse accessories and sets, every frame
 
         public const int MaxCorruption = CursedCorruption.Max;
         public const int BurstMinCorruption = CursedCorruption.BurstMin;
 
-        // What you wear counts up to half the scale; the top half is only ever cast.
+        // What the last Burst spent of what you wear. It regrows -- falls back to zero -- over
+        // CursedCorruption.RegrowSeconds (Regrow). The owner's alone: the key is read there.
+        private float spentCorruption;
+
+        // What you wear, up to the whole scale (2026-09-30). It counted up to half until then,
+        // with the top half reached by casting; the weapons build none now, so a heavy outfit
+        // sits over the Collapse line -- the risk you chose -- and the Burst brings you down.
         public int WornCorruption =>
             IsActiveCursedMage()
-                ? System.Math.Min(CursedCorruption.GearCap, BaseCorruption)
+                ? System.Math.Min(MaxCorruption, BaseCorruption)
                 : 0;
 
+        // What you carry right now: what you wear, less what the Burst spent and has not regrown.
         // Corruption only exists once promoted; pre-Hardmode it is always 0.
         public int TotalCorruption =>
             IsActiveCursedMage()
-                ? System.Math.Min(MaxCorruption, WornCorruption + TemporaryCorruption)
+                ? System.Math.Max(0, WornCorruption - (int)System.Math.Ceiling(spentCorruption))
                 : 0;
 
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
-        //   * AccCorruptionGain   -- every cast builds this much more Corruption (0.2 = a fifth);
-        //   * AccEnergyRegen      -- Cursed Energy a second, for any Mage (pre-hardmode too);
-        //   * AccEnergyDiscount   -- curse spells cost this much less energy (never under one);
-        //   * AccCurseDamage      -- curse spells hit this much harder, for any Mage;
+        //   * AccRegrowSpeed      -- after a Burst the Corruption climbs back this much faster;
+        //   * AccEnergyRegen      -- Cursed Energy a second (while you carry Corruption);
         //   * AccBurstDamage      -- the Burst hits this much harder;
         //   * AccBurstRadius      -- the Burst's ring reaches this much further;
         //   * AccBurstRefund      -- energy the Burst hands back, on top of its own;
-        //   * AccCollapseHeadroom -- points the Collapse line moves up;
-        //   * AccCollapseDrainMult -- the Collapse drains at this fraction.
-        public float AccCorruptionGain;
+        //   * AccCollapseHeadroom -- points the Collapse line moves up.
+        public float AccRegrowSpeed;
         public int AccEnergyRegen;
-        public int AccEnergyDiscount;
-        public float AccCurseDamage;
         public float AccBurstDamage;
         public float AccBurstRadius;
         public int AccBurstRefund;
         public int AccCollapseHeadroom;
-        public float AccCollapseDrainMult = 1f;
 
-        // The fraction of a point each cast leaves over, so a hook of a fifth is a fifth.
-        private float corruptionRemainder;
+        // --- THE CURSES (2026-09-30) ---------------------------------------------------------------
+        // A curse accessory gives Corruption and a price, nothing else (the owner: "los accesorios
+        // te daran corrupcion, solo que aparte de corrupcion te daran efectos negativos"). The price
+        // binds a Cursed Mage alone, like the Corruption it comes with (ApplyCurses); for anyone
+        // else the piece is inert. Reset every frame like the hooks:
+        //   * CurseSpeed   -- movement speed lost (0.1 = a tenth);
+        //   * CurseHealing -- healing potions heal this much less;
+        //   * CurseLife    -- maximum life lost;
+        //   * CurseDefense -- defense lost.
+        public float CurseSpeed;
+        public float CurseHealing;
+        public int CurseLife;
+        public int CurseDefense;
 
         public int CollapseLine =>
             CursedCorruption.CollapseLine(HasCurse("Malediction"), AccCollapseHeadroom);
 
-        // Over the line: the curse is draining you. Only the owner knows its own Temporary
-        // Corruption, so only the owner's copy ever collapses.
+        // Over the line: the curse is draining you. Only the owner knows what its Burst spent, so
+        // only the owner's copy ever drains (UpdateBadLifeRegen).
         public bool Collapsing =>
             IsActiveCursedMage() && TotalCorruption >= CollapseLine;
 
-        // What the Collapse takes a second, as the drain takes it (the equipment can slow it).
+        // What the Collapse takes a second, as the drain takes it.
         public int CollapseDrainPerSecond =>
-            (int)(CursedCorruption.CollapseLifeRegen * AccCollapseDrainMult) / 2;
+            CursedCorruption.CollapseLifeRegen / 2;
 
         // =========================================
         // RESET EFFECTS
@@ -154,15 +167,17 @@ namespace Eternia.Content.Players
         {
             BaseCorruption = 0; // re-added by equipped curse accessories
 
-            AccCorruptionGain = 0f;
+            AccRegrowSpeed = 0f;
             AccEnergyRegen = 0;
-            AccEnergyDiscount = 0;
-            AccCurseDamage = 0f;
             AccBurstDamage = 0f;
             AccBurstRadius = 0f;
             AccBurstRefund = 0;
             AccCollapseHeadroom = 0;
-            AccCollapseDrainMult = 1f;
+
+            CurseSpeed = 0f;
+            CurseHealing = 0f;
+            CurseLife = 0;
+            CurseDefense = 0;
         }
 
         // =========================================
@@ -179,7 +194,6 @@ namespace Eternia.Content.Players
             // Cursed Energy only exists for Mages.
             if (!IsActiveMage())
             {
-                TemporaryCorruption = 0;
                 return;
             }
 
@@ -190,24 +204,41 @@ namespace Eternia.Content.Players
             // Pre-Hardmode: no Corruption, no Burst -- just the energy rhythm.
             if (!cursedMage)
             {
-                TemporaryCorruption = 0;
                 return;
             }
 
-            // Temporary corruption slowly bleeds off (Lingering Hex, a deep Curse node: half as
-            // fast).
-            int decayTicks = HasCurse("Lingering Hex") ? CursedCorruption.DecayTicks * 2 : CursedCorruption.DecayTicks;
-
-            if (TemporaryCorruption > 0 &&
-                Main.GameUpdateCount % decayTicks == 0)
-            {
-                TemporaryCorruption--;
-            }
+            Regrow();
 
             if (Player.whoAmI == Main.myPlayer)
             {
                 BodyTick();
             }
+        }
+
+        // What the Burst spent climbs back to what you wear, in RegrowSeconds whatever the load
+        // (the rate is a share of it); Hexbinder, Hex Weaver and Lingering Hex hurry it. Never
+        // while dead: you come back to nothing and it climbs from there, so an outfit over the
+        // Collapse line does not greet a respawn with the drain.
+        private void Regrow()
+        {
+            int worn = WornCorruption;
+
+            // A piece taken off takes its spent share with it.
+            if (spentCorruption > worn)
+            {
+                spentCorruption = worn;
+            }
+
+            if (spentCorruption <= 0f || Player.dead)
+            {
+                return;
+            }
+
+            float speed = 1f + AccRegrowSpeed
+                + (HasCurse("Hex Weaver") ? CursedCorruption.HexWeaverRegrow : 0f)
+                + (HasCurse("Lingering Hex") ? CursedCorruption.LingeringHexRegrow : 0f);
+
+            spentCorruption = System.Math.Max(0f, spentCorruption - worn * speed / (CursedCorruption.RegrowSeconds * 60f));
         }
 
         // =========================================
@@ -310,9 +341,11 @@ namespace Eternia.Content.Players
             energyWasUnlocked = now;
         }
 
+        // A world entered starts the curse from nothing; it climbs to what you wear (Regrow).
         public override void OnEnterWorld()
         {
             energyWasUnlocked = null;
+            spentCorruption = MaxCorruption;
         }
 
         // =========================================
@@ -332,7 +365,27 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            ApplyCurses();
             HandleCorruptionEffects();
+        }
+
+        // What the curse accessories cost besides their Corruption (2026-09-30), whatever the
+        // Corruption is doing: they are worn, so they bind. The healing curse is in GetHealLife.
+        private void ApplyCurses()
+        {
+            Player.moveSpeed -= CurseSpeed;
+            Player.statLifeMax2 -= CurseLife;
+            Player.statDefense -= CurseDefense;
+        }
+
+        // The Pact Seal's curse: a healing potion heals less (the item's tooltip says the true
+        // number too, since it asks this same hook).
+        public override void GetHealLife(Item item, bool quickHeal, ref int healValue)
+        {
+            if (CurseHealing > 0f && IsActiveCursedMage())
+            {
+                healValue = (int)(healValue * (1f - CurseHealing));
+            }
         }
 
         private void HandleCorruptionEffects()
@@ -358,7 +411,7 @@ namespace Eternia.Content.Players
             Player.endurance -= c * CursedCorruption.EndurancePerPoint * (HasCurse("Profane Ward") ? 0.5f : 1f); // -15% at 100
 
             // The body shows the load: a shadow past the halfway mark.
-            if (c >= CursedCorruption.GearCap)
+            if (c >= CursedCorruption.Halfway)
             {
                 Player.armorEffectDrawShadowSubtle = true;
             }
@@ -390,7 +443,7 @@ namespace Eternia.Content.Players
 
             float bonus = c * (CursedCorruption.DamagePerPoint + (HasCurse("Cursed Blood") ? 0.00125f : 0f));
 
-            if (c >= CursedCorruption.GearCap && HasCurse("Black Sacrament"))
+            if (c >= CursedCorruption.Halfway && HasCurse("Black Sacrament"))
             {
                 bonus += 0.10f;
             }
@@ -431,7 +484,7 @@ namespace Eternia.Content.Players
             }
 
             Player.lifeRegenTime = 0;
-            Player.lifeRegen -= (int)(CursedCorruption.CollapseLifeRegen * AccCollapseDrainMult);
+            Player.lifeRegen -= CursedCorruption.CollapseLifeRegen;
         }
 
         // A drain that kills reads as the Collapse, not as a generic burn: vanilla ends a life
@@ -451,11 +504,11 @@ namespace Eternia.Content.Players
             return true;
         }
 
-        // Death empties what you cast: no Collapse waiting through the respawn.
+        // Death spends it all: you come back to nothing and it climbs from there (Regrow waits
+        // out the death), so an outfit over the Collapse line does not greet the respawn.
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
-            TemporaryCorruption = 0;
-            corruptionRemainder = 0f;
+            spentCorruption = MaxCorruption;
         }
 
         // =========================================
@@ -568,10 +621,11 @@ namespace Eternia.Content.Players
                 }
             }
 
-            // Discharge: reset the temporary Corruption (Residual Malice, a deep Curse node, keeps
-            // a quarter of it) and refund some energy (Malediction and Sovereign of Ruin refund more).
-            TemporaryCorruption = HasCurse("Residual Malice") ? TemporaryCorruption / 4 : 0;
-            corruptionRemainder = 0f;
+            // Discharge: ALL of it is spent -- what you wear included, since it is all worn now
+            // (2026-09-30) -- and it climbs back over RegrowSeconds (Regrow). Residual Malice (a
+            // deep Curse node) keeps a quarter of what went off. Energy comes back (Malediction and
+            // Sovereign of Ruin refund more).
+            spentCorruption = WornCorruption - (HasCurse("Residual Malice") ? corruption / 4 : 0);
             GainEnergy(
                 (HasCurse("Malediction") ? CursedCorruption.MaledictionRefund : CursedCorruption.BurstRefund)
                 + (sovereign ? CursedCorruption.SovereignRefund : 0)
@@ -676,7 +730,7 @@ namespace Eternia.Content.Players
                 }
             }
 
-            if (c >= CursedCorruption.GearCap && Main.rand.NextBool(4))
+            if (c >= CursedCorruption.Halfway && Main.rand.NextBool(4))
             {
                 Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Shadowflame);
                 d.noGravity = true;
@@ -736,10 +790,11 @@ namespace Eternia.Content.Players
             Player.statMana = System.Math.Min(Player.statManaMax2, Player.statMana + amount);
         }
 
-        // What a curse spell of `cost` really costs: the equipment's discount, never under one.
+        // What a curse spell of `cost` really costs, never under one. (The Weak Curse took a point
+        // off until 2026-09-30; a curse accessory gives Corruption and a price, nothing else.)
         public int EnergyCostOf(int cost)
         {
-            return System.Math.Max(1, cost - AccEnergyDiscount);
+            return System.Math.Max(1, cost);
         }
 
         // Only a Soul whose mana Dark Ritual turned can spend it (curse weapons work pre-Hardmode
@@ -754,28 +809,6 @@ namespace Eternia.Content.Players
             Player.statMana -= amount;
 
             return true;
-        }
-
-        // A dark spell's Corruption, with the hook's share (the fraction carried to the next cast).
-        public void AddTemporaryCorruption(int amount)
-        {
-            if (amount <= 0)
-            {
-                return;
-            }
-
-            // Hex Weaver (deep Curse node): 15% more per cast, on top of the hook.
-            corruptionRemainder += amount * (1f + AccCorruptionGain + (HasCurse("Hex Weaver") ? 0.15f : 0f));
-
-            int whole = (int)corruptionRemainder;
-            corruptionRemainder -= whole;
-
-            TemporaryCorruption += whole;
-
-            if (TemporaryCorruption > MaxCorruption)
-            {
-                TemporaryCorruption = MaxCorruption;
-            }
         }
 
         // =========================================

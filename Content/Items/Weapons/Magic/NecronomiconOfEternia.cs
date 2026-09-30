@@ -3,13 +3,12 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // The Cursed Mage's ultimate weapon. Scales directly with current Corruption,
-    // generates enormous Corruption, and greatly amplifies Cursed Burst -- the peak of
-    // the class's risk/reward. Crafted from the Scepter of the End.
+    // The Cursed Mage's ultimate weapon. Scales directly with the Corruption you carry and
+    // greatly amplifies Cursed Burst -- the peak of the class's risk/reward. Crafted from the
+    // Scepter of the End.
     public class NecronomiconOfEternia : CurseWeapon
     {
         public override int EnergyCost => 18;
-        protected override int CorruptionPerCast => 10;
         protected override int Pierce => 2;
         public override float BurstMultiplier => 1.5f;
 

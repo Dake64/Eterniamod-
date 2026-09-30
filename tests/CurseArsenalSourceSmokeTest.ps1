@@ -1,26 +1,28 @@
 $ErrorActionPreference = "Stop"
 
 # The Cursed Mage arsenal: 5 pre-hardmode + 7 hardmode weapons. Each is a CurseWeapon
-# that runs on Cursed Energy (not mana): CanUseItem gates on energy, Shoot consumes it
-# and (in hardmode) adds Corruption. Damage rises tier to tier. None are subclass-locked.
+# that runs on Cursed Energy (not mana): CanUseItem gates on energy, Shoot consumes it --
+# and that is all a cast does. The hardmode ones built Corruption per cast until 2026-09-30
+# (the owner: "las armas consumiran energia maldita y los accesorios te daran corrupcion"):
+# what you wear carries it now. Damage rises tier to tier. None are subclass-locked.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 
-# In progression order. Corruption = weapon adds Corruption per cast (hardmode).
+# In progression order.
 $line = @(
-    @{ Name = "InitiatesGrimoire";     Dmg = 11;  Corruption = $false },
-    @{ Name = "VoidRod";               Dmg = 17;  Corruption = $false },
-    @{ Name = "ForbiddenTome";         Dmg = 20;  Corruption = $false },
-    @{ Name = "EclipseStaff";          Dmg = 8;   Corruption = $false },  # rapid; low per-hit
-    @{ Name = "AbyssalCodex";          Dmg = 34;  Corruption = $false },
-    @{ Name = "GrimoireOfSin";         Dmg = 51;  Corruption = $true  },
-    @{ Name = "CursedStaff";           Dmg = 57;  Corruption = $true  },
-    @{ Name = "TomeOfTheAbyss";        Dmg = 66;  Corruption = $true  },
-    @{ Name = "DoomOrb";               Dmg = 42;  Corruption = $false },  # power is the orb
-    @{ Name = "BookOfCollapse";        Dmg = 80;  Corruption = $true  },
-    @{ Name = "ScepterOfTheEnd";       Dmg = 97;  Corruption = $true  },
-    @{ Name = "NecronomiconOfEternia"; Dmg = 119; Corruption = $true  }
+    @{ Name = "InitiatesGrimoire";     Dmg = 11  },
+    @{ Name = "VoidRod";               Dmg = 17  },
+    @{ Name = "ForbiddenTome";         Dmg = 20  },
+    @{ Name = "EclipseStaff";          Dmg = 8   },  # rapid; low per-hit
+    @{ Name = "AbyssalCodex";          Dmg = 34  },
+    @{ Name = "GrimoireOfSin";         Dmg = 51  },
+    @{ Name = "CursedStaff";           Dmg = 57  },
+    @{ Name = "TomeOfTheAbyss";        Dmg = 66  },
+    @{ Name = "DoomOrb";               Dmg = 42  },  # power is the orb
+    @{ Name = "BookOfCollapse";        Dmg = 80  },
+    @{ Name = "ScepterOfTheEnd";       Dmg = 97  },
+    @{ Name = "NecronomiconOfEternia"; Dmg = 119 }
 )
 
 foreach ($entry in $line) {
@@ -49,8 +51,15 @@ foreach ($entry in $line) {
         throw "$($entry.Name) should do $($entry.Dmg) damage but does $dmg."
     }
 
-    if ($entry.Corruption -and $c -notmatch "CorruptionPerCast =>") {
-        throw "$($entry.Name) is a hardmode curse weapon and should generate Corruption."
+    if ($c -match "CorruptionPerCast|AddTemporaryCorruption") {
+        throw "$($entry.Name) builds Corruption: a curse weapon only spends Energy since 2026-09-30."
+    }
+}
+
+# The promotion's tome and the Doom Orb's orb built it too (a point a cast, a point a hit).
+foreach ($other in @("Content\Items\Weapons\Magic\CursedApprenticeTome.cs", "Content\Projectiles\CurseOrb.cs")) {
+    if ((Get-Content -Raw (Join-Path $repoRoot $other)) -match "AddTemporaryCorruption|builds \d+ Corruption") {
+        throw "$other builds Corruption: what you wear carries it now."
     }
 }
 
@@ -61,8 +70,8 @@ $base = Get-Content -Raw (Join-Path $m "CurseWeapon.cs")
 if ($base -notmatch "ConsumeEnergy\(cursed\.EnergyCostOf\(EnergyCost\)\)") {
     throw "CurseWeapon should consume Cursed Energy on cast."
 }
-if ($base -notmatch "IsActiveCursedMage\(\)[\s\S]*AddTemporaryCorruption\(CorruptionPerCast\)") {
-    throw "CurseWeapon should add Corruption per cast only for a promoted Cursed Mage."
+if ($base -match "CorruptionPerCast|AddTemporaryCorruption|builds .* Corruption a cast") {
+    throw "CurseWeapon must not build Corruption, nor print that it does: what you wear carries it (2026-09-30)."
 }
 if ($base -notmatch "CanUseItem" -or $base -notmatch "CursedEnergy >= cursed\.EnergyCostOf\(EnergyCost\)") {
     throw "CurseWeapon.CanUseItem should gate on Cursed Energy."

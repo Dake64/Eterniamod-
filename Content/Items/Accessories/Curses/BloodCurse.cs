@@ -6,12 +6,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories.Curses
 {
-    // Pre-hardmode: the curse paid in blood. For any Mage, curse spells hit a tenth harder; once
-    // you are a Cursed Mage it carries 35 worn Corruption; the price is 20 of your maximum life.
-    //
-    // Until 2026-09-24 it was only the worn Corruption -- which does not exist before the
-    // promotion, so pre-hardmode it was 20 life for nothing -- and it could only be made from
-    // Vertebrae: a Corruption world never saw one. Either evil's chunks now.
+    // The curse paid in blood, made before the Wall. Since 2026-09-30 a curse accessory is
+    // Corruption and a curse, nothing else: 45 worn Corruption, for 20 of your maximum life. Both
+    // bind a Cursed Mage alone (CursedMagePlayer.ApplyCurses), so before the promotion it does
+    // nothing, good or bad. (It was 35 worn Corruption, and curse spells a tenth harder for any
+    // Mage.) Either evil's chunks make it (it took only Vertebrae until 2026-09-24).
     public class BloodCurse : MageAccessory
     {
         public override void SetDefaults() =>
@@ -21,10 +20,8 @@ namespace Eternia.Content.Items.Accessories.Curses
         {
             var cursedPlayer = player.GetModPlayer<CursedMagePlayer>();
 
-            cursedPlayer.AccCurseDamage += 0.10f;
-            cursedPlayer.BaseCorruption += 35;
-
-            player.statLifeMax2 -= 20;
+            cursedPlayer.BaseCorruption += 45;
+            cursedPlayer.CurseLife += 20;
         }
 
         public override void AddRecipes()

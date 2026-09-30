@@ -6,13 +6,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories.Curses
 {
-    // Pre-hardmode: the safer curse, for learning the Cursed Mage's rhythm. For any Mage, every
-    // curse spell costs a Cursed Energy less (never under one); once you are a Cursed Mage it
-    // carries 10 worn Corruption; the curse's price is two points of defense.
-    //
-    // Until 2026-09-24 it was only the worn Corruption -- which does not exist before the
-    // promotion, so pre-hardmode it was two points of defense for nothing -- and it could only
-    // be made from Rotten Chunks: a Crimson world never saw one. Either evil's chunks now.
+    // The safer curse, made before the Wall. Since 2026-09-30 a curse accessory is Corruption and
+    // a curse, nothing else (the owner: "los accesorios te daran corrupcion, solo que aparte de
+    // corrupcion te daran efectos negativos"): 20 worn Corruption, for two points of defense. Both
+    // bind a Cursed Mage alone (CursedMagePlayer.ApplyCurses), so before the promotion it does
+    // nothing, good or bad. (It was 10 worn Corruption, and curse spells a Cursed Energy cheaper
+    // for any Mage.) Either evil's chunks make it (it took only Rotten Chunks until 2026-09-24).
     public class WeakCurse : MageAccessory
     {
         public override void SetDefaults() =>
@@ -22,10 +21,8 @@ namespace Eternia.Content.Items.Accessories.Curses
         {
             var cursedPlayer = player.GetModPlayer<CursedMagePlayer>();
 
-            cursedPlayer.AccEnergyDiscount += 1;
-            cursedPlayer.BaseCorruption += 10;
-
-            player.statDefense -= 2;
+            cursedPlayer.BaseCorruption += 20;
+            cursedPlayer.CurseDefense += 2;
         }
 
         public override void AddRecipes()

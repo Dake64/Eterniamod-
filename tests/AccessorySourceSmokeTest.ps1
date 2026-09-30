@@ -93,10 +93,11 @@ $mechanicHooks = @{
     "ElementalNexus"     = "AccUltimateRadius"
     "PrimordialCovenant" = "AccUltimateDamage"
     "CursedTalisman"     = "BaseCorruption"
-    "PactSeal"           = "AccCorruptionGain"
-    "BlightedHeart"      = "AccBurstDamage"
-    "Ruinstone"          = "AccCollapseHeadroom"
-    "RuinCovenant"       = "AccCollapseDrainMult"
+    # the curse family is Corruption and a curse, nothing else (2026-09-30)
+    "PactSeal"           = "CurseHealing"
+    "BlightedHeart"      = "CurseLife"
+    "Ruinstone"          = "BaseCorruption"
+    "RuinCovenant"       = "BaseCorruption"
     "BonePhylactery"     = "AccReserveMult"
     "SoulConduit"        = "AccManaDrainMult"
     "LichsSigil"         = "AccManaDrainMult"
@@ -128,7 +129,7 @@ $playerHooks = @{
     "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
     "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks", "AccChargeGain", "AccChargeRegen", "AccUltimateDamage", "AccUltimateRadius", "AccChargeKeep")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
-    "CursedMagePlayer"       = @("AccCorruptionGain", "AccEnergyRegen", "AccEnergyDiscount", "AccCurseDamage", "AccBurstDamage", "AccBurstRadius", "AccBurstRefund", "AccCollapseHeadroom", "AccCollapseDrainMult")
+    "CursedMagePlayer"       = @("AccRegrowSpeed", "AccEnergyRegen", "AccBurstDamage", "AccBurstRadius", "AccBurstRefund", "AccCollapseHeadroom", "CurseSpeed", "CurseHealing", "CurseLife", "CurseDefense")
 }
 
 foreach ($p in $playerHooks.Keys) {

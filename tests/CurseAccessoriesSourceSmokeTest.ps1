@@ -14,9 +14,11 @@ if ($blood -notmatch "class BloodCurse : (ModItem|MageAccessory)") {
     throw "BloodCurse should be a real ModItem accessory, not an empty placeholder class."
 }
 
+# A curse accessory is Corruption and a curse, nothing else (2026-09-30; the owner: "los
+# accesorios te daran corrupcion, solo que aparte de corrupcion te daran efectos negativos").
 foreach ($pair in @(
-    @{Name="WeakCurse"; Content=$weak; Corruption="10"},
-    @{Name="BloodCurse"; Content=$blood; Corruption="35"})) {
+    @{Name="WeakCurse"; Content=$weak; Corruption="20"},
+    @{Name="BloodCurse"; Content=$blood; Corruption="45"})) {
     # (Mage accessories since 2026-09-24: SetAccessoryDefaults sets Item.accessory.)
     if ($pair.Content -notmatch "Item\.accessory\s*=\s*true" -and $pair.Content -notmatch "SetAccessoryDefaults\(") {
         throw "$($pair.Name) should be an accessory."
@@ -35,8 +37,19 @@ foreach ($pair in @(
     }
 }
 
-if ($blood -notmatch "statLifeMax2\s*-=\s*20") {
-    throw "BloodCurse should have a clear life tradeoff for its stronger corruption."
+# Their curses go through the CursedMagePlayer hooks, which bind a Cursed Mage alone.
+if ($blood -notmatch "CurseLife\s*\+=\s*20") {
+    throw "BloodCurse should have a clear life tradeoff for its stronger corruption (CurseLife)."
+}
+
+if ($weak -notmatch "CurseDefense\s*\+=\s*2") {
+    throw "WeakCurse's curse is two points of defense (CurseDefense)."
+}
+
+foreach ($pair in @(@{Name="WeakCurse"; Content=$weak}, @{Name="BloodCurse"; Content=$blood})) {
+    if ($pair.Content -match "player\.(statLifeMax2|statDefense|GetDamage|moveSpeed)|AccEnergyDiscount|AccCurseDamage") {
+        throw "$($pair.Name) gives Corruption and a curse through the Cursed Mage's hooks, nothing else and nothing ungated."
+    }
 }
 
 if ($blood -notmatch "ItemID\.Vertebrae" -or

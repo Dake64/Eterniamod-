@@ -11,16 +11,16 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Base for every Cursed Mage weapon. Curse weapons run on Cursed Energy (not mana):
-    // casting costs EnergyCost and, once the wielder is a promoted Cursed Mage, adds
-    // CorruptionPerCast. Damage can scale with Corruption. They are NOT subclass-locked:
-    // a Mage uses them pre-Hardmode to learn the energy rhythm -- from Dark Ritual on, the node
-    // that turns the mana into Cursed Energy (2026-09-30); without it they do not cast, and the
-    // tooltip says why.
+    // Base for every Cursed Mage weapon. Curse weapons run on Cursed Energy (not mana): casting
+    // costs EnergyCost, and that is all a cast does to you -- since 2026-09-30 they build no
+    // Corruption (the owner: "las armas consumiran energia maldita y los accesorios te daran
+    // corrupcion"); what you wear carries it. Damage can scale with the Corruption you carry.
+    // They are NOT subclass-locked: a Mage uses them pre-Hardmode to learn the energy rhythm --
+    // from Dark Ritual on, the node that turns the mana into Cursed Energy; without it they do not
+    // cast, and the tooltip says why.
     public abstract class CurseWeapon : ModItem, ICurseWeapon
     {
         public abstract int EnergyCost { get; }
-        protected virtual int CorruptionPerCast => 0;
         protected virtual int RefundOnHit => 0;
         protected virtual int Pierce => 1;
         protected virtual bool AoEOnHit => false;
@@ -33,8 +33,7 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         // THE PRICE, where vanilla prints a spell's mana. Curse spells spend Cursed Energy
         // (Item.mana is 0), so the tooltip showed no cost at all until 2026-09-24 -- a player
-        // learned the price by running dry. What this cast costs YOU (the Weak Curse's discount
-        // counted), what it builds once you are a Cursed Mage, what a hit hands back.
+        // learned the price by running dry. What this cast costs, and what a hit hands back.
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             var cursed = Main.LocalPlayer.GetModPlayer<CursedMagePlayer>();
@@ -47,11 +46,6 @@ namespace Eternia.Content.Items.Weapons.Magic
             }
 
             var lines = new List<TooltipLine> { new TooltipLine(Mod, "CurseCost", text) { OverrideColor = CurseCostColor } };
-
-            if (CorruptionPerCast > 0)
-            {
-                lines.Add(new TooltipLine(Mod, "CurseCorruption", $"Cursed Mage: builds {CorruptionPerCast} Corruption a cast") { OverrideColor = CurseCostColor });
-            }
 
             AddLockLine(Mod, lines, cursed);
 
@@ -95,8 +89,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.shootSpeed = shootSpeed;
         }
 
-        // The cost the equipment leaves (the Weak Curse takes a point off, never under one), from
-        // the Cursed Energy -- which is 0 for a Soul that does not hold it.
+        // The cost, from the Cursed Energy -- which is 0 for a Soul that does not hold it.
         public override bool CanUseItem(Player player)
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
@@ -109,9 +102,6 @@ namespace Eternia.Content.Items.Weapons.Magic
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
             damage *= CorruptionDamageMultiplier(cursed.TotalCorruption);
-
-            // The Blood Curse's share: curse spells hit harder, for any Mage.
-            damage += cursed.AccCurseDamage;
         }
 
         // Overridden by the scaling weapons (Cursed Staff, Book of Collapse, etc.).
@@ -131,11 +121,6 @@ namespace Eternia.Content.Items.Weapons.Magic
             if (!cursed.ConsumeEnergy(cursed.EnergyCostOf(EnergyCost)))
             {
                 return false;
-            }
-
-            if (cursed.IsActiveCursedMage() && CorruptionPerCast > 0)
-            {
-                cursed.AddTemporaryCorruption(CorruptionPerCast);
             }
 
             SpawnCurse(player, source, position, velocity, damage, knockback);

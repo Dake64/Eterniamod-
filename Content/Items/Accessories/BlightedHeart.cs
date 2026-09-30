@@ -6,12 +6,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode: the BURST half of the curse family, the reckless pact -- the Talisman fused to a
-    // Philosopher's Stone. It eats 30 of your maximum life for +8% magic damage, and once you are
-    // a Cursed Mage your Burst hits a quarter harder and hands back 20 more energy. The Cursed
-    // Mage is a risk/reward class; this is the accessory that says so out loud. (It was +70 worn
-    // Corruption and +15% for 40 life: with a curse outfit that alone sat past the Collapse line,
-    // before worn Corruption was capped at half the scale -- the LOAD is the Pact Seal's half.)
+    // Hardmode: the other half of the curse family, the reckless pact -- the Talisman fused to a
+    // Philosopher's Stone. Since 2026-09-30 a curse accessory is Corruption and a curse, nothing
+    // else: the Talisman's (25, a tenth of your speed) and the heart's own -- 35 more Corruption
+    // (60 in all), paid with 30 of your maximum life. (It was 15 worn Corruption, +8% magic damage
+    // and a Cursed Energy a second, and the Burst a quarter harder with 20 more energy back.)
     public class BlightedHeart : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/BlightedHeart";
@@ -24,14 +23,12 @@ namespace Eternia.Content.Items.Accessories
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
             // The Talisman's share
-            cursed.AccEnergyRegen += 1;
-            cursed.BaseCorruption += 15;
+            cursed.BaseCorruption += 25;
+            cursed.CurseSpeed += 0.10f;
 
             // The Heart's own
-            player.GetDamage(DamageClass.Magic) += 0.08f;
-            player.statLifeMax2 -= 30;
-            cursed.AccBurstDamage += 0.25f;
-            cursed.AccBurstRefund += 20;
+            cursed.BaseCorruption += 35;
+            cursed.CurseLife += 30;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

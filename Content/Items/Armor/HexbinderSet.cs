@@ -7,10 +7,11 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Armor
 {
     // EARLY HARDMODE -- CURSED MAGE (the climb). The first rung of the ladder, from the first
-    // bars the Wall of Flesh opens: it does not touch the Burst at all, it makes the CLIMB --
-    // every cast builds more Corruption and the energy comes back faster, which is the half of
-    // the loop a freshly promoted Cursed Mage lives in (the Burst needs 25 and rests ten
-    // seconds). Manaweave's place in the Infinity Mage's ladder, for the curse.
+    // bars the Wall of Flesh opens: it does not touch the Burst at all, it makes the CLIMB -- after
+    // a Burst the Corruption comes back a fifth faster, and the energy comes back faster, which is
+    // the half of the loop a freshly promoted Cursed Mage lives in (the Burst needs 25 and rests
+    // ten seconds). Every cast built a fifth more Corruption until 2026-09-30, when the weapons
+    // stopped building any. Manaweave's place in the Infinity Mage's ladder, for the curse.
     //
     // Inert for any other class -- the pieces' own bonuses are plain Mage power, as every
     // ladder's are; only the set bonus is the subclass's, and it gates on being one.
@@ -48,7 +49,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Every cast builds 20% more Corruption, and you regain 1 more Cursed Energy a second";
+            player.setBonus = "After a Cursed Burst your Corruption comes back 20% faster, and you regain 1 more Cursed Energy a second";
 
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
@@ -57,7 +58,7 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            cursed.AccCorruptionGain += 0.20f;
+            cursed.AccRegrowSpeed += 0.20f;
             cursed.AccEnergyRegen += 1;
         }
 

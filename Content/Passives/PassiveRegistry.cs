@@ -1731,10 +1731,12 @@ new List<PassiveNode>()
     // damage, -40 max life): nothing past Malediction touched the loop the subclass is built on.
     // Each node below gives a plain Mage bonus (EterniaStatsPlayer) AND, for the promoted Cursed
     // Mage, one turn of the loop (CursedMagePlayer reads them by name) -- the Infinity branch's
-    // shape: the climb, the edge, the Burst, the recovery.
+    // shape: the climb, the edge, the Burst, the recovery. Since 2026-09-30 the Corruption comes
+    // from what you wear and the Burst spends it all, so Hex Weaver and Lingering Hex (a cast built
+    // more, cast Corruption bled off slower) hurry its climb back after a Burst instead.
     new PassiveNode(
         "Hex Weaver",
-        "+3% magic damage - Cursed Mage: every cast builds 15% more Corruption",
+        "+3% magic damage - Cursed Mage: after a Cursed Burst your Corruption comes back 25% faster",
         4,
         "Curse",
         10,
@@ -1745,7 +1747,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Lingering Hex",
-        "+4 magic armor penetration - Cursed Mage: cast Corruption bleeds off half as fast",
+        "+4 magic armor penetration - Cursed Mage: after a Cursed Burst your Corruption comes back 50% faster",
         4,
         "Curse",
         11,
@@ -1833,7 +1835,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Residual Malice",
-        "+5% magic damage - Cursed Mage: a quarter of the cast Corruption survives the Burst",
+        "+5% magic damage - Cursed Mage: a quarter of your Corruption survives the Burst",
         7,
         "Curse",
         15,

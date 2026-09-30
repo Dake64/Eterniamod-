@@ -6,16 +6,20 @@ namespace Eternia.Content.Progression
     // your poison are the same thing" (the Awakening's line). The single source of the numbers;
     // CursedMagePlayer runs them, CursedCorruptionUI reads them.
     //
-    // CURSED ENERGY is the ammunition (CursedMagePlayer): curse weapons spend it instead of mana,
-    // any Mage has it, and the promoted Cursed Mage regenerates it faster the more Corruption it
-    // carries.
+    // CURSED ENERGY is the ammunition (CursedMagePlayer): the Mage's mana, turned by Dark Ritual.
+    // Curse weapons spend it, and the promoted Cursed Mage regenerates it by the Corruption it
+    // carries -- none at zero.
     //
-    // CORRUPTION (0-200, the promoted Cursed Mage only) is the pressure:
-    //   * TEMPORARY -- every dark spell adds to it; a point a second bleeds off.
-    //   * BASE -- what you WEAR (the curse accessories, the sets) sets a floor that never bleeds
-    //     off. It counts up to half the scale: the top half is only ever reached by CASTING, so
-    //     no outfit can hold you over the Collapse line where the Burst cannot bring you down (a
-    //     full curse outfit added up to 210 of base, and the Burst only ever clears what you cast).
+    // CORRUPTION (0-200, the promoted Cursed Mage only) is the pressure, and since 2026-09-30 it
+    // comes from what you WEAR alone. The owner: "las armas consumiran energia maldita y los
+    // accesorios te daran corrupcion, solo que aparte de corrupcion te daran efectos negativos" --
+    // weapons only spend Energy; every curse accessory is Corruption and a curse, nothing else.
+    // Until then every dark spell built TEMPORARY Corruption (a point a second bled off) over a
+    // worn floor capped at half the scale, and the Burst cleared only what was cast. Now:
+    //   * WORN -- the curse accessories and the sets, up to the whole scale: a heavy outfit sits
+    //     over the Collapse line, and that is the risk you chose.
+    //   * SPENT -- what the last Burst detonated. It regrows: the Corruption climbs back to what
+    //     you wear in RegrowSeconds (faster with Hexbinder, Hex Weaver and Lingering Hex).
     //   Every point is magic damage, cast speed and energy regen; every point costs defense,
     //   maximum life and damage taken.
     //
@@ -23,13 +27,13 @@ namespace Eternia.Content.Progression
     // second, through any defense and with no mercy frames. It was a Player.Hurt every half
     // second until 2026-09-24: twelve damage that defense cut to one, and a hurt that hands out
     // the invincibility frames of a real hit -- held at the top, the Collapse made the Cursed Mage
-    // nearly untouchable instead of killing it.
+    // nearly untouchable instead of killing it. An outfit over the line drains you until you
+    // detonate, and again when the Corruption climbs back over it.
     //
     // CURSED BURST (the skill key, from 25 Corruption): the Corruption detonates around you --
     // damage by the points spent, a ring as wide as the load, Shadowflame on everything it
-    // touches -- the TEMPORARY part resets, energy comes back and the key rests. It is the valve:
-    // how you come down from the Collapse line. It had no rest at all until 2026-09-24 and read
-    // the base too: in a curse outfit the key was an explosion on every press.
+    // touches -- ALL of it is spent (it regrows), energy comes back and the key rests. It is the
+    // valve: how you come down from the Collapse line. It had no rest at all until 2026-09-24.
     //   AWAKENED  (Wall)      the key rests ten seconds.
     //   DEEPENED  (Plantera)  half again the blast over a wider ring; it rests seven.
     //   PERFECTED (Moon Lord) double the blast over a far wider ring; it rests five.
@@ -37,11 +41,16 @@ namespace Eternia.Content.Progression
     {
         public const int Max = 200;
 
-        // What you wear counts up to here; the rest is cast.
-        public const int GearCap = 100;
+        // The middle of the scale: where the load starts to show on the body, and Black
+        // Sacrament's line. (It was also the cap on what you wear, GearCap, until 2026-09-30.)
+        public const int Halfway = 100;
 
-        // Temporary Corruption bleeds off a point every this many ticks.
-        public const int DecayTicks = 60;
+        // After a Burst the Corruption climbs back to what you wear in this many seconds.
+        public const float RegrowSeconds = 10f;
+
+        // The Curse branch's hold on the climb back: a quarter and a half faster.
+        public const float HexWeaverRegrow = 0.25f;
+        public const float LingeringHexRegrow = 0.50f;
 
         // --- Reward and risk, per point ---------------------------------------------------
         public const float DamagePerPoint = 0.0025f;     // +25% magic damage at 100
@@ -120,7 +129,7 @@ namespace Eternia.Content.Progression
         // What the Burst does at this tier, for the sheet.
         public static string BurstText(int tier)
         {
-            string text = "Cursed Burst: from 25 Corruption, detonate what you cast -- damage by the points spent, Shadowflame, energy back";
+            string text = "Cursed Burst: from 25 Corruption, detonate all you carry -- damage by the points spent, Shadowflame, energy back; it climbs back to what you wear";
 
             if (tier >= MechanicTier.Perfected)
             {

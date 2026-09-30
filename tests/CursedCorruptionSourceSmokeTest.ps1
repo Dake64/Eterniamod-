@@ -9,6 +9,7 @@ $ErrorActionPreference = "Stop"
 #   * The Collapse was a Player.Hurt every half second: twelve damage that defense cut to one,
 #     and a hurt that hands out the mercy frames of a real hit -- held at the top, the Cursed Mage
 #     was nearly untouchable. It is a drain now (UpdateBadLifeRegen), through any defense.
+#   * (Superseded on 2026-09-30, see 3: the Corruption is all worn and the Burst spends all of it.)
 #   * What you WEAR added up to 210 of base Corruption, over the Collapse line, where the Burst
 #     (which only clears what you cast) could never bring you down. Worn Corruption counts up to
 #     half the scale.
@@ -69,26 +70,45 @@ if ($ceremonyText -notmatch '"Cursed Mage" => final\s*\?\s*"The CURSED BURST dou
     throw "The Cursed Mage's deepening lines (Plantera, the Moon Lord) must say what the Burst gains."
 }
 
-# --- 3. What you wear counts up to half the scale; the Collapse line stays above it ----------
-if ($player -notmatch "public int WornCorruption =>[\s\S]*?System\.Math\.Min\(CursedCorruption\.GearCap, BaseCorruption\)") {
-    throw "Worn Corruption must be capped at CursedCorruption.GearCap."
+# --- 3. What you wear IS the Corruption (2026-09-30), and the Burst always brings you down ------
+# Until 2026-09-30 every dark spell built Temporary Corruption over a worn floor capped at half the
+# scale, and the Burst cleared only what was cast -- so no outfit could be let over the Collapse
+# line. The owner: "las armas consumiran energia maldita y los accesorios te daran corrupcion".
+# What you wear counts up to the whole scale now, the Burst spends ALL of it (the worn part too),
+# and it climbs back to what you wear in RegrowSeconds.
+if ($player -notmatch "public int WornCorruption =>[\s\S]*?System\.Math\.Min\(MaxCorruption, BaseCorruption\)") {
+    throw "Worn Corruption counts up to the whole scale (MaxCorruption)."
 }
 $total = [regex]::Match($player, "public int TotalCorruption =>[\s\S]+?;").Value
-if ($total -notmatch "WornCorruption \+ TemporaryCorruption" -or $total -match "BaseCorruption") {
-    throw "TotalCorruption must add the CAPPED worn Corruption, never BaseCorruption itself."
+if ($total -notmatch "WornCorruption - \(int\)System\.Math\.Ceiling\(spentCorruption\)" -or $total -match "BaseCorruption") {
+    throw "TotalCorruption is what you wear (capped), less what the Burst spent and has not regrown -- never BaseCorruption itself."
 }
-$gearCap = [int][regex]::Match($numbers, "public const int GearCap = (\d+);").Groups[1].Value
+if ($burst -notmatch [regex]::Escape('spentCorruption = WornCorruption - (HasCurse("Residual Malice") ? corruption / 4 : 0);')) {
+    throw "The Burst spends all you carry, what you wear included: the valve down from the Collapse line, whatever the outfit."
+}
+$regrow = Get-Block $player "private void Regrow()"
+if ($regrow -notmatch 'if \(spentCorruption > worn\)' -or $regrow -notmatch 'spentCorruption <= 0f \|\| Player\.dead' -or
+    $regrow -notmatch 'worn \* speed / \(CursedCorruption\.RegrowSeconds \* 60f\)' -or $regrow -notmatch 'AccRegrowSpeed' -or
+    $regrow -notmatch 'HasCurse\("Hex Weaver"\) \? CursedCorruption\.HexWeaverRegrow' -or $regrow -notmatch 'HasCurse\("Lingering Hex"\) \? CursedCorruption\.LingeringHexRegrow') {
+    throw "What the Burst spent climbs back to what you wear in RegrowSeconds (a share of it a tick), faster with Hexbinder, Hex Weaver and Lingering Hex, and never while dead."
+}
+if ($numbers -notmatch "public const float RegrowSeconds = 10f;") {
+    throw "The Corruption climbs back in ten seconds (the owner chose it: back to what you wear in about 10 s)."
+}
+if ($numbers -match "public const int (GearCap|DecayTicks)" -or $player -match "public int TemporaryCorruption|AddTemporaryCorruption\(") {
+    throw "The cast Corruption is gone (its half-scale cap, its decay): what you wear carries it now."
+}
 $collapseAt = [int][regex]::Match($numbers, "public const int CollapseAt = (\d+);").Groups[1].Value
 $burstMin = [int][regex]::Match($numbers, "public const int BurstMin = (\d+);").Groups[1].Value
-if ($gearCap -le 0 -or $gearCap -ge $collapseAt -or $burstMin -ge $gearCap) {
-    throw "No outfit may hold the Cursed Mage over the Collapse line: GearCap ($gearCap) must sit under CollapseAt ($collapseAt) and over BurstMin ($burstMin)."
+if ($collapseAt -ge 200 -or $burstMin -ge $collapseAt) {
+    throw "The Collapse line ($collapseAt) must be reachable by an outfit (under 200) and above the Burst's minimum ($burstMin)."
 }
 
 # --- 4. The Collapse is a drain: through defense, no mercy frames, the owner's own ---------
 $drain = Get-Block $player "public override void UpdateBadLifeRegen()"
 if ($drain -notmatch "if \(!Collapsing \|\| Player\.whoAmI != Main\.myPlayer\)" -or
     $drain -notmatch "Player\.lifeRegenTime = 0;" -or
-    $drain -notmatch "Player\.lifeRegen -= \(int\)\(CursedCorruption\.CollapseLifeRegen \* AccCollapseDrainMult\);") {
+    $drain -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
     throw "The Collapse must drain life in UpdateBadLifeRegen (the owner's copy only), like a burning debuff."
 }
 if ($player -match "Player\.Hurt\(") {
@@ -98,10 +118,12 @@ if ($player -notmatch "public override bool PreKill\([\s\S]*?Collapsing[\s\S]*?w
     throw "A death by the Collapse must read as the Collapse."
 }
 
-# Death empties what you cast: no Collapse waiting at the spawn point.
+# Death spends it all (and a world entered starts from nothing): it climbs back from zero, so an
+# outfit over the Collapse line does not greet the spawn point with the drain.
 $kill = Get-Block $player "public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)"
-if ($kill -notmatch "TemporaryCorruption = 0;") {
-    throw "Death must clear the Temporary Corruption."
+$enter = Get-Block $player "public override void OnEnterWorld()"
+if ($kill -notmatch "spentCorruption = MaxCorruption;" -or $enter -notmatch "spentCorruption = MaxCorruption;") {
+    throw "Death and a world entered must spend all the Corruption, so it climbs back from zero."
 }
 
 # --- 5. Multiplayer: the owner strikes; every screen sees the detonation --------------------
@@ -185,16 +207,16 @@ $cards = @(
     @{ Node = "Soul Rot";          Card = "a point of max life per 8, not per 5";              Code = 'HasCurse\("Soul Rot"\) \? c / 8 : c / CursedCorruption\.PointsPerLife'; Src = $player },
     @{ Node = "Blight";            Card = "the Cursed Burst hits 50% harder";                  Code = 'HasCurse\("Blight"\)\)\s*\{\s*burstMult \*= 1\.5f;'; Src = $player },
     @{ Node = "Malediction";       Card = "hands back 70 Energy (not 40), and the Collapse starts at 190"; Code = 'MaledictionRefund = 70;[\s\S]*MaledictionCollapseAt = 190;|MaledictionCollapseAt = 190;[\s\S]*MaledictionRefund = 70;'; Src = $numbers },
-    @{ Node = "Hex Weaver";        Card = "every cast builds 15% more Corruption";             Code = 'HasCurse\("Hex Weaver"\) \? 0\.15f : 0f'; Src = $player },
-    @{ Node = "Lingering Hex";     Card = "cast Corruption bleeds off half as fast";           Code = 'HasCurse\("Lingering Hex"\) \? CursedCorruption\.DecayTicks \* 2'; Src = $player },
+    @{ Node = "Hex Weaver";        Card = "after a Cursed Burst your Corruption comes back 25% faster"; Code = 'HasCurse\("Hex Weaver"\) \? CursedCorruption\.HexWeaverRegrow[\s\S]*HexWeaverRegrow = 0\.25f;'; Src = $player + $numbers },
+    @{ Node = "Lingering Hex";     Card = "after a Cursed Burst your Corruption comes back 50% faster"; Code = 'HasCurse\("Lingering Hex"\) \? CursedCorruption\.LingeringHexRegrow[\s\S]*LingeringHexRegrow = 0\.50f;'; Src = $player + $numbers },
     @{ Node = "Unholy Vigor";      Card = "+2 Cursed Energy a second";                         Code = 'HasCurse\("Unholy Vigor"\)\)\s*\{\s*regen \+= 2;'; Src = $player },
-    @{ Node = "Black Sacrament";   Card = "from 100 Corruption, +10% magic damage";            Code = 'c >= CursedCorruption\.GearCap && HasCurse\("Black Sacrament"\)\)\s*\{\s*bonus \+= 0\.10f;'; Src = $player },
+    @{ Node = "Black Sacrament";   Card = "from 100 Corruption, +10% magic damage";            Code = 'c >= CursedCorruption\.Halfway && HasCurse\("Black Sacrament"\)\)\s*\{\s*bonus \+= 0\.10f;[\s\S]*public const int Halfway = 100;'; Src = $player + $numbers },
     @{ Node = "Grave Tithe";       Card = "a magic kill hands back 6 Cursed Energy";           Code = 'HasCurse\("Grave Tithe"\)\)\s*\{\s*GainEnergy\(CursedCorruption\.TitheEnergy\);'; Src = $player },
     @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst hits 20% harder";                  Code = 'HasCurse\("Cataclysmic Pact"\) \? 0\.20f : 0f'; Src = $player },
     @{ Node = "Widening Doom";     Card = "the Cursed Burst reaches 20% further";              Code = 'HasCurse\("Widening Doom"\) \? 0\.20f : 0f'; Src = $player },
     @{ Node = "Profane Ward";      Card = "Corruption's extra damage taken is halved";         Code = 'HasCurse\("Profane Ward"\) \? 0\.5f : 1f'; Src = $player },
     @{ Node = "Dark Reprieve";     Card = "the Cursed Burst rests 2 s less";                   Code = 'HasCurse\("Dark Reprieve"\) \? CursedCorruption\.ReprieveTicks : 0'; Src = $player },
-    @{ Node = "Residual Malice";   Card = "a quarter of the cast Corruption survives the Burst"; Code = 'HasCurse\("Residual Malice"\) \? TemporaryCorruption / 4 : 0'; Src = $player },
+    @{ Node = "Residual Malice";   Card = "a quarter of your Corruption survives the Burst";   Code = 'HasCurse\("Residual Malice"\) \? corruption / 4 : 0'; Src = $player },
     @{ Node = "Sovereign of Ruin"; Card = "the Burst also sets Cursed Inferno and hands back 20 more Energy"; Code = 'if \(sovereign\)\s*\{\s*npc\.AddBuff\(BuffID\.CursedInferno'; Src = $player })
 foreach ($pair in $cards) {
     if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
@@ -230,8 +252,9 @@ if ($registry -notmatch '\["Pact of Ruin"\] = \("Sovereign of Ruin", 5\),' -or
 $curseWeapon = Read-File "Content\Items\Weapons\Magic\CurseWeapon.cs"
 $tome = Read-File "Content\Items\Weapons\Magic\CursedApprenticeTome.cs"
 $tips = Get-Block $curseWeapon "public override void ModifyTooltips(List<TooltipLine> tooltips)"
-if ($tips -notmatch 'Costs \{cursed\.EnergyCostOf\(EnergyCost\)\} Cursed Energy' -or $tips -notmatch 'if \(CorruptionPerCast > 0\)' -or $tips -notmatch 'builds \{CorruptionPerCast\} Corruption a cast' -or $tips -notmatch 'if \(RefundOnHit > 0\)') {
-    throw "Every curse weapon's tooltip must print its Energy cost (discounted), its Corruption and its refund."
+# (They printed the Corruption a cast built too, until 2026-09-30: the weapons build none now.)
+if ($tips -notmatch 'Costs \{cursed\.EnergyCostOf\(EnergyCost\)\} Cursed Energy' -or $tips -notmatch 'if \(RefundOnHit > 0\)' -or $tips -match 'Corruption a cast') {
+    throw "Every curse weapon's tooltip must print its Energy cost and its refund (and no Corruption it no longer builds)."
 }
 if ($tome -notmatch 'Costs \{cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)\} Cursed Energy' -or $tome -notmatch 'cursed\.CursedEnergy >=\s*cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)' -or $tome -notmatch 'ConsumeEnergy\(\s*cursed\.EnergyCostOf\(CursedMagePlayer\.MinimumCastEnergy\)\)') {
     throw "The Cursed Apprentice Tome prints and spends the same discounted cost as every curse weapon."

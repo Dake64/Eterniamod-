@@ -7,11 +7,12 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Post-Plantera: the Pact Seal and the Blighted Heart set into ONE stone -- the whole curse
-    // family on a single slot. What both gave (the Talisman counted once): a Cursed Energy more
-    // a second, +14% magic damage for 30 of your maximum life, 40 worn Corruption, every cast
-    // building a tenth more, the Burst a quarter harder and 20 more energy back. And what
-    // neither had: the Collapse line 10 points higher -- the first piece to pull that hook.
-    // Two slots become one; that is the reward. Refuses every piece it absorbs (HexFamily).
+    // family on a single slot. Since 2026-09-30 a curse accessory is Corruption and a curse,
+    // nothing else, so the stone carries both halves' (the Talisman counted once): 95 worn
+    // Corruption, a tenth of your speed, a quarter of your potions' healing and 30 of your life.
+    // Two slots become one; that is the reward. (It also moved the Collapse line 10 higher, and
+    // carried the old bonuses: +14% magic damage, a Cursed Energy a second, the Burst's.)
+    // Refuses every piece it absorbs (HexFamily).
     public class Ruinstone : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/Ruinstone";
@@ -24,22 +25,16 @@ namespace Eternia.Content.Items.Accessories
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
             // The Talisman's share, once
-            cursed.AccEnergyRegen += 1;
-            cursed.BaseCorruption += 15;
+            cursed.BaseCorruption += 25;
+            cursed.CurseSpeed += 0.10f;
 
             // The Seal's share
-            player.GetDamage(DamageClass.Magic) += 0.06f;
-            cursed.BaseCorruption += 25;
-            cursed.AccCorruptionGain += 0.10f;
+            cursed.BaseCorruption += 35;
+            cursed.CurseHealing += 0.25f;
 
             // The Heart's share
-            player.GetDamage(DamageClass.Magic) += 0.08f;
-            player.statLifeMax2 -= 30;
-            cursed.AccBurstDamage += 0.25f;
-            cursed.AccBurstRefund += 20;
-
-            // The stone's own
-            cursed.AccCollapseHeadroom += 10;
+            cursed.BaseCorruption += 35;
+            cursed.CurseLife += 30;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

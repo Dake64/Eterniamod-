@@ -6,8 +6,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Summons a homing Doom Orb. While it lingers it raises Corruption on hit, and it
-    // hits harder the more Corruption you hold.
+    // Summons a homing Doom Orb that hits harder the more Corruption you carry.
     public class DoomOrb : CurseWeapon
     {
         public override int EnergyCost => 12;

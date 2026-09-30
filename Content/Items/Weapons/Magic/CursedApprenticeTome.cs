@@ -59,7 +59,6 @@ namespace Eternia.Content.Items.Weapons.Magic
             tooltips.InsertRange(at >= 0 ? at + 1 : tooltips.Count, new List<TooltipLine>
             {
                 new TooltipLine(Mod, "CurseCost", $"Costs {cursed.EnergyCostOf(CursedMagePlayer.MinimumCastEnergy)} Cursed Energy, 2 back on a hit") { OverrideColor = CurseWeapon.CurseCostColor },
-                new TooltipLine(Mod, "CurseCorruption", "Cursed Mage: builds 1 Corruption a cast") { OverrideColor = CurseWeapon.CurseCostColor },
             });
 
             SubclassLockHelper.AddTooltip(
@@ -80,13 +79,13 @@ namespace Eternia.Content.Items.Weapons.Magic
             var cursed =
                 player.GetModPlayer<CursedMagePlayer>();
 
+            // A cast spends Energy and nothing else: what you wear carries the Corruption
+            // (2026-09-30; it built a point a cast).
             if (!cursed.ConsumeEnergy(
                 cursed.EnergyCostOf(CursedMagePlayer.MinimumCastEnergy)))
             {
                 return false;
             }
-
-            cursed.AddTemporaryCorruption(1);
 
             Projectile.NewProjectile(
                 source,

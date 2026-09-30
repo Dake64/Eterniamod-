@@ -8,7 +8,6 @@ namespace Eternia.Content.Items.Weapons.Magic
     public class CursedStaff : CurseWeapon
     {
         public override int EnergyCost => 8;
-        protected override int CorruptionPerCast => 3;
 
         protected override float CorruptionDamageMultiplier(int corruption) =>
             corruption > 50 ? 1.3f : 1f;

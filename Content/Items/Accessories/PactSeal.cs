@@ -6,12 +6,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode: the LOAD half of the curse family -- the Talisman sealed to a Sorcerer Emblem.
-    // 40 worn Corruption in all (your Cursed Burst starts loaded, and the weapons that scale with
-    // Corruption come online immediately) and every cast builds a tenth more; +6% magic damage
-    // for anyone. It was +10% and the worn Corruption only; the family's plain damage is kept low
-    // because the Cursed Mage's power is the Corruption itself (a point of it is a quarter of a
-    // percent of magic damage).
+    // Hardmode: one half of the curse family -- the Talisman sealed to a Sorcerer Emblem. Since
+    // 2026-09-30 a curse accessory is Corruption and a curse, nothing else: the Talisman's (25,
+    // a tenth of your speed) and the pact's own -- 35 more Corruption (60 in all), and healing
+    // potions heal a quarter less, the pact refusing your body's mending. (It was 40 worn
+    // Corruption, a tenth more per cast, +6% magic damage and a Cursed Energy a second.)
     public class PactSeal : MageAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/PactSeal";
@@ -24,13 +23,12 @@ namespace Eternia.Content.Items.Accessories
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
             // The Talisman's share
-            cursed.AccEnergyRegen += 1;
-            cursed.BaseCorruption += 15;
+            cursed.BaseCorruption += 25;
+            cursed.CurseSpeed += 0.10f;
 
             // The Seal's own
-            player.GetDamage(DamageClass.Magic) += 0.06f;
-            cursed.BaseCorruption += 25;
-            cursed.AccCorruptionGain += 0.10f;
+            cursed.BaseCorruption += 35;
+            cursed.CurseHealing += 0.25f;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

@@ -3,11 +3,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Area attacks, moderate Corruption. Excellent against groups.
+    // Area attacks. Excellent against groups.
     public class TomeOfTheAbyss : CurseWeapon
     {
         public override int EnergyCost => 10;
-        protected override int CorruptionPerCast => 4;
         protected override bool AoEOnHit => true;
 
         public override void SetDefaults() =>

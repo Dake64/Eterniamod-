@@ -3,12 +3,10 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Base-endgame curse weapon. Generates huge Corruption and its bolts get stronger the
-    // closer you sit to the Corruption limit.
+    // Base-endgame curse weapon. Its bolts get stronger the more Corruption you carry.
     public class ScepterOfTheEnd : CurseWeapon
     {
         public override int EnergyCost => 16;
-        protected override int CorruptionPerCast => 8;
         protected override int Pierce => 2;
 
         protected override float CorruptionDamageMultiplier(int corruption) =>

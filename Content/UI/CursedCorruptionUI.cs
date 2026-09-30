@@ -16,10 +16,11 @@ namespace Eternia.Content.UI
     // The Cursed Mage's readout over the player, and what the screen does at the Burst.
     //
     //   THE READOUT  the Corruption as A CURSED FLASK THAT FILLS: a corked flask drawn from art
-    //                pixels, filling from the bottom -- what you WEAR in a darker purple at the
-    //                bottom (it never drains), what you CAST in bright purple on top -- with the
-    //                Collapse line marked on the glass at its height. Over the line the whole
-    //                load turns red and pulses. Beside it the Cursed Energy, the ammunition, as
+    //                pixels, filling from the bottom -- what you carry in bright purple, and above
+    //                it, dim, what a Burst spent and is still coming back, up to what you WEAR
+    //                (since 2026-09-30 the Corruption is all worn; it showed the worn floor and the
+    //                cast load on top) -- with the Collapse line marked on the glass at its
+    //                height. Over the line the whole load turns red and pulses. Beside it the Cursed Energy, the ammunition, as
     //                a thin vial of its own; above it the tag (BURST READY, the key resting, or
     //                COLLAPSE); under it what the Corruption is doing to you right now: the
     //                magic damage it gives, the defense and the life it takes. It replaces the
@@ -195,10 +196,12 @@ namespace Eternia.Content.UI
                     0.42f);
             }
 
-            // --- The word -------------------------------------------------------------------------
+            // --- The word: what you carry, and while a Burst's spend climbs back, what it climbs to --
+            int worn = mage.WornCorruption;
+
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"CORRUPTION {c}",
+                c < worn ? $"CORRUPTION {c}/{worn}" : $"CORRUPTION {c}",
                 new Rectangle(x - 110, top + 20, 220, 14),
                 collapsing ? Color.Lerp(CursedCorruption.CollapseColor, Color.White, 0.3f) : EterniaUI.MutedText,
                 0.5f);
@@ -213,10 +216,10 @@ namespace Eternia.Content.UI
                 flaskX,
                 corkY,
                 c / (float)CursedCorruption.Max,
-                mage.WornCorruption / (float)CursedCorruption.Max,
+                worn / (float)CursedCorruption.Max,
                 mage.CollapseLine / (float)CursedCorruption.Max,
                 load,
-                collapsing ? load : CursedCorruption.BaseColor);
+                CursedCorruption.BaseColor * 0.6f);
 
             // --- The energy: the ammunition, a thin vial at the flask's side ---------------------
             int energyX = flaskX - 6 * ArtPixel;
@@ -295,19 +298,20 @@ namespace Eternia.Content.UI
                 color);
         }
 
-        // A corked flask that fills from the bottom up: `fraction` of it lit, the bottom `worn`
-        // of it in the worn colour, the collapse line marked on the glass. The stroke (the
-        // silhouette shifted an art pixel each way, in the panel outline) keeps it readable over
-        // any background -- the Infinity Mage's well is drawn the same way.
+        // A corked flask that fills from the bottom up: `fraction` of it lit in the load's colour,
+        // and above that, up to `target` (what you wear, which the Corruption climbs back to after
+        // a Burst), the part still coming back, dim; the collapse line marked on the glass. The
+        // stroke (the silhouette shifted an art pixel each way, in the panel outline) keeps it
+        // readable over any background -- the Infinity Mage's well is drawn the same way.
         private static void DrawFlask(
             SpriteBatch spriteBatch,
             int flaskX,
             int corkY,
             float fraction,
-            float worn,
+            float target,
             float collapseLine,
-            Color cast,
-            Color wornColor)
+            Color load,
+            Color returning)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
             Color stroke = EterniaUI.PanelOutline * 0.9f;
@@ -339,14 +343,14 @@ namespace Eternia.Content.UI
 
             int innerRows = FlaskRows - 2;
             int filled = (int)System.Math.Clamp(System.Math.Ceiling(fraction * innerRows), 0, innerRows);
-            int wornRows = (int)System.Math.Clamp(System.Math.Ceiling(worn * innerRows), 0, filled);
+            int targetRows = (int)System.Math.Clamp(System.Math.Ceiling(target * innerRows), filled, innerRows);
 
             for (int row = 1; row < FlaskRows - 1; row++)
             {
                 int halfWidth = InnerHalfWidth(row);
                 int fromBottom = FlaskRows - 1 - row;   // 1 at the row just above the bottom
                 bool lit = fromBottom <= filled;
-                Color color = !lit ? trough : fromBottom <= wornRows ? wornColor : cast;
+                Color color = lit ? load : fromBottom <= targetRows ? returning : trough;
 
                 DrawRow(spriteBatch, pixel, flaskX, rimY + row * ArtPixel, halfWidth, color);
 
