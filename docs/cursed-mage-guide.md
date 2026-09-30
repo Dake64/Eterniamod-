@@ -17,7 +17,9 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > que llevas puestos**, y cada accesorio maldito trae **su maldición**; el **Burst la gasta toda** y
 > vuelve sola en 10 s; y **solo las armas malditas se lanzan con la Energía**: las 13 del mod y 14
 > vanilla con aspecto maldito (§9). Y el camino tiene por fin **armadura pre-hardmode**: el set
-> **Ritualista** (§10), +2 de Energía por segundo y Llama Sombría en tus maldiciones.
+> **Ritualista** (§10), +2 de Energía por segundo y Llama Sombría en tus maldiciones. Y **cada
+> arma maldita tiene su firma y su propio proyectil** (§9), con los números revisados contra las
+> demás armas: ninguna pasa del arma vanilla de su etapa.
 
 ---
 
@@ -221,22 +223,29 @@ aparte de las del mod.
 
 | Etapa | Arma (receta) | Daño · Energía · ritmo | Firma |
 |---|---|---|---|
-| Inicio | **Initiate's Grimoire** (15 madera + 10 telaraña, mesa) | 11 · 3 · 22 t | devuelve 2 de Energía por golpe |
-| Mal (barras) | **Void Rod** (8 barras del mal + 15 telaraña, yunque) | 17 · 6 · 24 t | atraviesa 3; devuelve 2 por golpe |
-| Mal (barras) | **Eclipse Staff** (10 barras del mal, yunque) | 8 · 2 · 8 t | un chorro rápido: cada proyectil paga su Energía |
-| Mal (escamas) | **Forbidden Tome** (8 barras + 6 escamas/muestras, yunque) | 20 · 8 · 28 t | estalla al golpear (mitad de daño a 6 casillas); devuelve 2 + 1 por enemigo atrapado |
-| Infierno | **Abyssal Codex** (12 infernal + 8 obsidiana, yunque) | 34 · 18 · 26 t | el golpe grande de pre-HM: unos pocos lanzamientos por carga |
+| Inicio | **Initiate's Grimoire** (15 madera + 10 telaraña, mesa) | 10 · 3 · 22 t | **Maleficio:** cada golpe maldice al enemigo (hasta 5 marcas): tus maldiciones le pegan un 3 % más por marca; devuelve 2 de Energía por golpe |
+| Mal (barras) | **Void Rod** (8 barras del mal + 15 telaraña, yunque) | 20 · 6 · 24 t | **Vacío:** atraviesa 3 y los arrastra en su camino; devuelve 2 por golpe |
+| Mal (barras) | **Eclipse Staff** (10 barras del mal, yunque) | 7 · 2 · 9 t | **Eclipse:** un chorro rápido; cada 6.º proyectil es un sol negro, el doble de grande y de daño, que atraviesa 2 |
+| Mal (escamas) | **Forbidden Tome** (8 barras + 6 escamas/muestras, yunque) | 16 · 8 · 28 t | **Prohibido:** estalla al golpear (mitad de daño a 6 casillas) y deja un charco maldito que quema 1,5 s; devuelve 2 + 1 por enemigo atrapado |
+| Infierno | **Abyssal Codex** (12 infernal + 8 obsidiana, yunque) | 41 · 18 · 34 t | **Abismo:** una calavera lenta que crece al volar, hasta +40 % a 25 casillas: el golpe grande de pre-HM |
 | Promoción | **Cursed Apprentice Tome** (recompensa del Muro) | 28 · 3 · 20 t | devuelve 2 por golpe |
-| Primeras almas | **Grimoire of Sin** (12 mitrilo/oricalco + 6 almas de noche) | 51 · 6 · 20 t | devuelve 3 por golpe |
-| Primeras almas | **Cursed Staff** (12 mitrilo/oricalco + 10 almas de noche) | 57 · 8 · 22 t | +30 % de daño con más de 50 de Corrupción |
-| Adamantita | **Tome of the Abyss** (12 adamantita/titanio + 10 almas de noche) | 66 · 10 · 26 t | estalla al golpear, contra grupos |
-| Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 42 · 12 · 30 t | un orbe que persigue 5 s y golpea cada medio segundo; +0,4 % de daño por punto (+80 % a 200) |
-| Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 80 · 14 · 24 t | +50 % de daño con más de 150 |
-| Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 97 · 16 · 22 t | atraviesa 2; +0,3 % por punto (+60 % a 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 119 · 18 · 20 t | atraviesa 2; +0,4 % por punto (+80 %); **en la mano, el Burst ×1,5** |
+| Primeras almas | **Grimoire of Sin** (12 mitrilo/oricalco + 6 almas de noche) | 51 · 6 · 20 t | **Pecado:** salta a 2 enemigos más, cada salto al 60 %; devuelve 3 por golpe |
+| Primeras almas | **Cursed Staff** (12 mitrilo/oricalco + 10 almas de noche) | 57 · 8 · 22 t | **Llama maldita:** Fuego Maldito y un rastro de llamas que queman a quien las toca; +30 % con más de 50 de Corrupción |
+| Adamantita | **Tome of the Abyss** (12 adamantita/titanio + 10 almas de noche) | 64 · 10 · 26 t | **Grieta:** estalla al golpear y la explosión suelta 3 esquirlas que buscan enemigos |
+| Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 32 · 12 · 30 t | **Condena:** un orbe que persigue y golpea hasta 3 veces (golpeaba 10); +0,4 % de daño por punto (+80 % a 200) |
+| Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 80 · 14 · 24 t | **Colapso:** implosiona: golpea a los de alrededor y los jala hacia el golpe; +50 % con más de 150 |
+| Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 105 · 16 · 22 t | **Sentencia:** atraviesa 2; 3 s después de su primer golpe, el 30 % de lo que le hizo vuelve a golpear; +0,3 % por punto (+60 % a 200) |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 130 · 18 · 20 t | **Nigromancia:** atraviesa 2; lo que mata se levanta como espectro y caza al más cercano; +0,4 % por punto (+80 %); **en la mano, el Burst ×1,5** |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). Las que escalan con la Corrupción (Cursed Staff,
 Doom Orb, Book of Collapse, Scepter, Necronomicon) pegan menos justo después de un Burst.
+
+**Cada una tiene su firma y su propio proyectil** (desde el 30-09-2026: antes 11 de las 12
+disparaban la misma bola morada); su tooltip la nombra (SIGNATURE). Lo que dejan atrás (el charco,
+las llamas, las esquirlas, el espectro) también es maldición: le llegan la Corrupción, el árbol,
+las marcas del Maleficio y la Llama Sombría del Ritualista. Ya no ponen Llama Sombría por sí solas
+(esa es del Ritualista). **Ninguna pasa del arma vanilla de su etapa**, contando lo que su firma
+añade contra un solo enemigo.
 
 **Las vanilla malditas** gastan su costo de maná en Energía Maldita; su tooltip dice `CURSE` y el
 costo en Energía:
@@ -345,7 +354,8 @@ hechizos pegan un 30 % más mientras el Collapse te drena, y el Burst desde ahí
 detónalo antes de que la vida se acabe.
 
 **Contra hordas:** el Burst es tu limpiador: a 150 de Corrupción llega a unas 23 casillas. El
-Forbidden Tome y el Tome of the Abyss estallan al golpear; el Doom Orb persigue solo.
+Forbidden Tome y el Tome of the Abyss estallan al golpear, el Grimoire of Sin salta de uno a otro y
+el Book of Collapse los junta; el Doom Orb persigue solo.
 
 **Cuándo NO detonar:** con el jefe invulnerable o fuera del anillo (el Burst lo gasta todo: pierdes
 su daño, su velocidad y su Energía los 10 s que tarda en volver).

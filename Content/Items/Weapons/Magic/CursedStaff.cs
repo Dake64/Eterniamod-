@@ -1,13 +1,16 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Scales its damage once Corruption passes 50 -- the player's introduction to the
-    // high-risk game.
+    // high-risk game. CURSED BLAZE: Cursed Inferno, and a trail of cursed flames behind it.
     public class CursedStaff : CurseWeapon
     {
         public override int EnergyCost => 8;
+        public override int Signature => CurseSignatures.Blaze;
 
         protected override float CorruptionDamageMultiplier(int corruption) =>
             corruption > 50 ? 1.3f : 1f;

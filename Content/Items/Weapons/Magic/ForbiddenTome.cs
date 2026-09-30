@@ -1,18 +1,21 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Area attack. Rewards catching multiple enemies by returning extra Cursed Energy
-    // per foe in the burst.
+    // per foe in the burst. FORBIDDEN: the burst leaves a cursed pool that burns (20 -> 16:
+    // the pool counts in MagicDps).
     public class ForbiddenTome : CurseWeapon
     {
         public override int EnergyCost => 8;
         protected override int RefundOnHit => 2;
-        protected override bool AoEOnHit => true;
+        public override int Signature => CurseSignatures.Forbidden;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(20, 28, ItemRarityID.Green);
+            SetCurseDefaults(16, 28, ItemRarityID.Green);
 
         public override void AddRecipes()
         {

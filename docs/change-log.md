@@ -17,6 +17,42 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-30 - El arsenal maldito: una firma por arma, y los números revisados
+
+- El dueño: "hiciste que cada arma sea unica?" -- 11 de las 12 armas malditas disparaban la misma
+  bola morada (`CurseBolt`) y solo sus números las distinguían; el Doom Orb tenía su orbe. Propuse
+  una firma por arma y contestó "bien ahora checa todo en cuestion de numero y que no este muy roto
+  comparado a las demas armas y que el arbol de pasivas si le sirva".
+- `CurseSignatures` (Progression): los ids, los números y los textos. `CurseBolt` reescrito: la
+  firma en ai[0], el reembolso en ai[1] y el número de la firma en ai[2]; la forma se fija en el
+  primer tick de cada cliente, la economía y los hijos van en el del dueño, y cada firma tiene su
+  look (`CurseBolt_<Look>.png`, 16 en `gen_bolts.ps1`). Los hijos (charco, llama, esquirla, espectro)
+  salen con `GetSource_FromThis`, así que son hechizos malditos: les llegan la Corrupción, el árbol,
+  el Maleficio y la Llama Sombría del Ritualista. El proyectil ya no pone Llama Sombría por su
+  cuenta: ahora es del Ritualista.
+- `CurseMarkGlobalNPC`: el Maleficio (hasta 5 marcas, 5 s, +3 % por marca a los hechizos malditos
+  de quien marcó, en `CurseSpellGlobalProjectile.ModifyHitNPC`) y la Sentencia (3 s: guarda el 30 %
+  y golpea desde el cliente del dueño).
+- Números (MagicDps cuenta lo que la firma añade contra UN enemigo): Initiate 11 -> 10, Void Rod
+  17 -> 20, Eclipse 8/8 t -> 7/9 t, Forbidden 20 -> 16, Abyssal Codex 34/26 t -> 41/34 t (y más
+  lento), Tome of the Abyss 66 -> 64, Scepter 97 -> 105, Necronomicon 119 -> 130, y el Doom Orb
+  42 -> 32 con 3 golpes. El orbe golpeaba cada medio segundo durante 5 s, unos 10 golpes: más del
+  doble de un Magical Harp, y MagicDps contaba uno. Además es de clorofita, o sea de la etapa
+  post-mecánicos, no de la post-Plantera (el Book of Collapse también). Todas quedan entre 0,62x y
+  0,97x del arma vanilla de su etapa.
+- Árbol: los 19 nodos y Pact of Ruin funcionan con el diseño nuevo. El daño, el crítico, la
+  penetración, la velocidad (Doom Bringer) y la Energía (Dark Ritual, Unholy Vigor, Grave Tithe,
+  los reembolsos del Burst) llegan a todas las armas y a lo que dejan. Arreglado: Grave Tithe no
+  contaba lo que matan las explosiones y la Sentencia (SimpleStrikeNPC no llama ganchos), ahora con
+  `TitheFor`.
+- Pruebas: CurseSignaturesSourceSmokeTest (nuevo), MagicDps (los golpes de las firmas; el Doom Orb y
+  el Book of Collapse, a la etapa del Magical Harp) y CurseArsenal (los daños). 27 mutaciones, todas
+  detectadas.
+- Observación, sin tocar: con Blight (×1,5), Cataclysmic Pact (+20 %) y Ruinsworn (+25 %), el
+  Burst pega 2-3 veces la Ultimate del Elementalista de la misma etapa, y con Pact of Ruin (×2) entre
+  4 y 6 veces. Queda pendiente de lo que diga el dueño.
+- Pendiente: jugarlo.
+
 ## 2026-09-30 - El set Ritualista: la armadura prehardmode del Mago Maldito
 
 - El dueño preguntó si la clase tenía armas y armaduras de prehardmode (armadura solo había

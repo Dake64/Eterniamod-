@@ -4,16 +4,22 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Summons a homing Doom Orb that hits harder the more Corruption you carry.
+    // Summons a homing Doom Orb that hits harder the more Corruption you carry. The orb struck
+    // every half second for five seconds, through anything: ten strikes a cast (2026-09-30). It
+    // strikes three times now, 42 -> 32 each: Chlorophyte opens it after the mechanical bosses,
+    // the Magical Harp's stage, not the Shadowbeam Staff's.
     public class DoomOrb : CurseWeapon
     {
         public override int EnergyCost => 12;
+        public override int Signature => CurseSignatures.Doom;
 
         public override void SetDefaults()
         {
-            SetCurseDefaults(42, 30, ItemRarityID.Yellow, 9f);
+            SetCurseDefaults(32, 30, ItemRarityID.Yellow, 9f);
         }
 
         protected override void SpawnCurse(

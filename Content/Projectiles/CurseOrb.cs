@@ -5,12 +5,15 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
-    // The Doom Orb: a homing orb that lingers, raising Corruption as it hits and dealing
-    // more damage the more Corruption the wielder holds. Reuses the CursedBoltProjectile
-    // texture.
+    // The Doom Orb: a homing orb that lingers and hits harder the more Corruption the wielder
+    // holds. It struck every half second for its five seconds, through anything (2026-09-30:
+    // "que no este muy roto comparado a las demas armas"): ten strikes a cast on a boss, while
+    // MagicDps counted one -- more than twice a Magical Harp's damage a second, at the stage the
+    // Chlorophyte opens. It strikes three times now (CurseSignatures.DoomStrikes), then fades.
     public class CurseOrb : ModProjectile
     {
         public override void SetDefaults()
@@ -19,7 +22,7 @@ namespace Eternia.Content.Projectiles
             Projectile.height = 24;
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Magic;
-            Projectile.penetrate = -1;
+            Projectile.penetrate = CurseSignatures.DoomStrikes;
             Projectile.timeLeft = 300; // ~5s
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
@@ -62,11 +65,15 @@ namespace Eternia.Content.Projectiles
             modifiers.SourceDamage *= 1f + corruption * 0.004f; // +80% at 200
         }
 
-        // Shadowflame on every hit. It raised a point of Corruption per hit until 2026-09-30:
-        // what you wear carries the Corruption now, and the weapons only spend Energy.
+        // It set Shadowflame on every hit, and raised a point of Corruption a hit, until
+        // 2026-09-30: what you wear carries the Corruption now, and Shadowflame is the Ritualist's.
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.ShadowFlame, 120);
+            for (int i = 0; i < 6; i++)
+            {
+                Dust d = Dust.NewDustPerfect(target.Center, DustID.Shadowflame, Main.rand.NextVector2Circular(3f, 3f), 0, default, 1.2f);
+                d.noGravity = true;
+            }
         }
 
         private NPC FindTarget()

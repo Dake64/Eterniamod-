@@ -1,13 +1,17 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Very high damage, and a big power spike once Corruption passes 150 -- it rewards
-    // wearing a load that rides the edge of the Cursed Collapse.
+    // wearing a load that rides the edge of the Cursed Collapse. COLLAPSE: it implodes -- the
+    // foes around are struck and pulled in.
     public class BookOfCollapse : CurseWeapon
     {
         public override int EnergyCost => 14;
+        public override int Signature => CurseSignatures.Collapse;
 
         protected override float CorruptionDamageMultiplier(int corruption) =>
             corruption > 150 ? 1.5f : 1f;

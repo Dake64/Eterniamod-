@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
@@ -18,13 +19,18 @@ namespace Eternia.Content.Items.Weapons.Magic
     // They are NOT subclass-locked: a Mage uses them pre-Hardmode to learn the energy rhythm --
     // from Dark Ritual on, the node that turns the mana into Cursed Energy; without it they do not
     // cast, and the tooltip says why.
+    //
+    // Every one curses its own way (2026-09-30, the owner: "hiciste que cada arma sea unica?"): a
+    // SIGNATURE (CurseSignatures), named on the tooltip, with a bolt of its own look.
     public abstract class CurseWeapon : ModItem, ICurseWeapon
     {
         public abstract int EnergyCost { get; }
         protected virtual int RefundOnHit => 0;
-        protected virtual int Pierce => 1;
-        protected virtual bool AoEOnHit => false;
         public virtual float BurstMultiplier => 1f;
+
+        // The bolt's signature (CurseBolt's ai[0]) and its own number (ai[2]).
+        public abstract int Signature { get; }
+        protected virtual float SignatureParam => 0f;
 
         public override void SetStaticDefaults()
         {
@@ -45,7 +51,11 @@ namespace Eternia.Content.Items.Weapons.Magic
                 text += $", {RefundOnHit} back on a hit";
             }
 
-            var lines = new List<TooltipLine> { new TooltipLine(Mod, "CurseCost", text) { OverrideColor = CurseCostColor } };
+            var lines = new List<TooltipLine>
+            {
+                new TooltipLine(Mod, "CurseCost", text) { OverrideColor = CurseCostColor },
+                new TooltipLine(Mod, "CurseSignature", $"SIGNATURE - {CurseSignatures.NameOf(Signature)}: {CurseSignatures.TextOf(Signature)}") { OverrideColor = CurseCostColor },
+            };
 
             AddLockLine(Mod, lines, cursed);
 
@@ -136,7 +146,21 @@ namespace Eternia.Content.Items.Weapons.Magic
             int damage,
             float knockback)
         {
-            int p = Projectile.NewProjectile(
+            FireBolt(player, source, position, velocity, damage, knockback, SignatureParam);
+        }
+
+        // The bolt, tagged: its signature, the Energy a hit hands back, the signature's number. How
+        // many foes it passes through is the signature's (CurseSignatures.PierceOf).
+        protected void FireBolt(
+            Player player,
+            EntitySource_ItemUse_WithAmmo source,
+            Vector2 position,
+            Vector2 velocity,
+            int damage,
+            float knockback,
+            float param)
+        {
+            Projectile.NewProjectile(
                 source,
                 position,
                 velocity,
@@ -144,10 +168,9 @@ namespace Eternia.Content.Items.Weapons.Magic
                 damage,
                 knockback,
                 player.whoAmI,
+                Signature,
                 RefundOnHit,
-                AoEOnHit ? 1f : 0f);
-
-            Main.projectile[p].penetrate = Pierce;
+                param);
         }
     }
 }

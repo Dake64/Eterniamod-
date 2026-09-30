@@ -1,8 +1,9 @@
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_bolts.ps1 -- the 22 projectiles that had no sprite of their own, and since 2026-09-25
-# every Infinity weapon's own bolt (twelve looks for ManaBolt, picked by signature).
+# tools/gen_bolts.ps1 -- the 22 projectiles that had no sprite of their own, since 2026-09-25
+# every Infinity weapon's own bolt (twelve looks for ManaBolt, picked by signature), and since
+# 2026-09-30 every curse weapon's (sixteen looks for CurseBolt, picked by signature).
 #
 # The five base bolts (Fire/Ice/Lightning/Cursed bolt, the Fighter's punch) turned out to be
 # tModLoader's own "MOD" placeholder image -- an 80x80 logo -- and three 16x16 "M"s; the
@@ -179,7 +180,63 @@ $sprites = @(
     pal=@{ water=(Tone '8CC8FF' 0.4 0.35); shine='FFFFFF' } },
  @{ n='OverloadDropBolt'; dir=$proj; w=5; h=8; outline='1A4A8A'; noRim=@('core')
     draw={ param($g) Ellipse $g 2.5 2.4 2.3 2.2 'water'; Poly $g @(0.6,2.8,4.4,2.8,2.5,7.8) 'water'; Px $g 2 1.6 'core'; Px $g 2.5 2.6 'core' }
-    pal=@{ water=(Tone 'B8E0FF' 0.4 0.35); core='FFFFFF' } }
+    pal=@{ water=(Tone 'B8E0FF' 0.4 0.35); core='FFFFFF' } },
+
+ # ---------------- every curse weapon's own bolt (2026-09-30) ----------------
+ # Eleven of the twelve curse weapons fired one purple ball (owner: "hiciste que cada arma sea
+ # unica?"). CurseBolt.PreDraw picks a look by the bolt's signature (CurseSignatures), in full
+ # colour: darts point UP and turn with the flight (Eclipse, Forbidden, Sin, Blaze, Necro,
+ # Sentence); the void, the collapse, the rift, its shards and the black sun spin; the hex, the
+ # skull, the wraith, the flame and the pool stand upright, and the skull and the wraith face
+ # RIGHT (they flip to face their way).
+ @{ n='CurseBolt_Hex'; dir=$proj; w=9; h=9; outline='2A0A3A'; noRim=@('glyph','eye')
+    draw={ param($g) Ellipse $g 4.5 4.5 4.4 4.4 'ring'; Ellipse $g 4.5 4.5 3.1 3.1 ''; Seg $g 2.7 3.2 6.3 3.2 0.8 'glyph'; Seg $g 2.7 3.2 4.5 6.6 0.8 'glyph'; Seg $g 6.3 3.2 4.5 6.6 0.8 'glyph'; Px $g 4.5 4.4 'eye' }
+    pal=@{ ring=(Tone 'A050E0' 0.3 0.3); glyph='F0C8FF'; eye='FFFFFF' } },
+ @{ n='CurseBolt_Void'; dir=$proj; w=9; h=9; outline='1A0828'; noRim=@('void','glow')
+    draw={ param($g) Ellipse $g 4.5 4.5 4.3 4.3 'rim'; Ellipse $g 4.5 4.5 2.9 2.9 'void'; Px $g 1.2 3 'glow'; Px $g 7.8 6 'glow'; Px $g 3 7.8 'glow'; Px $g 6 1.2 'glow'; Px $g 5.4 3.6 'glow' }
+    pal=@{ rim=(Tone '6A3AB0' 0.3 0.3); void='0A0412'; glow='D0A8FF' } },
+ @{ n='CurseBolt_Eclipse'; dir=$proj; w=6; h=9; outline='0A0612'; noRim=@('corona','spark')
+    draw={ param($g) Poly $g @(1.2,4.6,4.8,4.6,3,8.8) 'tail'; Ellipse $g 3 3.2 2.8 2.8 'corona'; Ellipse $g 3 3.7 2.2 2.2 'moon'; Px $g 3 0.3 'spark' }
+    pal=@{ tail=(Tone '5A3A8A' 0.3 0.3); corona='F0E0FF'; moon='120A1C'; spark='FFFFFF' } },
+ @{ n='CurseBolt_BlackSun'; dir=$proj; w=13; h=13; outline='2A1840'; noRim=@('ray','corona','sun')
+    draw={ param($g) foreach ($a in 0,45,90,135,180,225,270,315) { $r=[Math]::PI*$a/180; Seg $g 6.5 6.5 (6.5+6.2*[Math]::Cos($r)) (6.5+6.2*[Math]::Sin($r)) 1 'ray' }; Ellipse $g 6.5 6.5 4.7 4.7 'corona'; Ellipse $g 6.5 6.5 3.7 3.7 'sun' }
+    pal=@{ ray='E8D0FF'; corona='F4E8FF'; sun='08040E' } },
+ @{ n='CurseBolt_Forbidden'; dir=$proj; w=8; h=11; outline='1E0A2A'; noRim=@('seal')
+    draw={ param($g) Ellipse $g 4 4.4 3.7 3.8 'ooze'; Poly $g @(1.4,6,6.6,6,4,10.8) 'ooze'; Seg $g 2.6 3 5.4 5.8 0.7 'seal'; Seg $g 5.4 3 2.6 5.8 0.7 'seal' }
+    pal=@{ ooze=(Tone '8040B0' 0.3 0.3); seal='B8FF50' } },
+ @{ n='CurseBolt_Pool'; dir=$proj; w=24; h=7; outline='142A08'; noRim=@('shine','bubble')
+    draw={ param($g) Ellipse $g 12 4.6 11.6 2.3 'pool'; Seg $g 6 3.8 10 3.8 0.6 'shine'; Px $g 16 4.2 'bubble'; Px $g 18.6 3.6 'bubble'; Ellipse $g 8 1.6 0.9 0.9 'bubble'; Px $g 14.4 0.6 'bubble' }
+    pal=@{ pool=(Tone '5A9A28' 0.35 0.3); shine='D8FF90'; bubble='B8F070' } },
+ @{ n='CurseBolt_Abyss'; dir=$proj; w=11; h=11; outline='0A0210'; noRim=@('eye')
+    draw={ param($g) Ellipse $g 5.5 4.6 4.2 3.8 'bone'; Poly $g @(3.2,6.6,7.8,6.6,7,9.8,4,9.8) 'bone'; Ellipse $g 3.9 4.8 0.9 1.1 'eye'; Ellipse $g 7.1 4.8 0.9 1.1 'eye'; Px $g 5.5 6.6 'dark'; Seg $g 4.2 8.4 6.8 8.4 0.5 'dark'; Px $g 5 9.2 'dark'; Px $g 6 9.2 'dark'; Seg $g 2.4 2.4 0.4 0.2 1.1 'horn'; Seg $g 8.6 2.4 10.6 0.2 1.1 'horn' }
+    pal=@{ bone=(Tone '5A2A80' 0.3 0.3); eye='E070FF'; dark='14041E'; horn=(Tone '2A1438' 0.2 0.3) } },
+ @{ n='CurseBolt_Sin'; dir=$proj; w=7; h=11; outline='2A0410'; noRim=@('core')
+    draw={ param($g) Poly $g @(3.5,0.2,6.2,4,5,10.8,3.5,8.6,2,10.8,0.8,4) 'thorn'; Seg $g 3.5 1.4 3.5 7 0.8 'core'; Px $g 0.4 5.6 'thorn'; Px $g 6.4 5.6 'thorn' }
+    pal=@{ thorn=(Tone 'B01E50' 0.35 0.3); core='FF90B0' } },
+ @{ n='CurseBolt_Blaze'; dir=$proj; w=8; h=12; outline='143A06'; noRim=@('core')
+    draw={ param($g) Ellipse $g 4 4 3.4 3.4 'fire'; Poly $g @(1,4.6,7,4.6,5.6,9,4,11.8,2.4,9) 'fire'; Ellipse $g 4 4.2 1.6 1.7 'core' }
+    pal=@{ fire=(Tone '6ACC20' 0.3 0.3); core='E8FFB0' } },
+ @{ n='CurseBolt_Flame'; dir=$proj; w=6; h=8; outline='1A4008'; noRim=@('core')
+    draw={ param($g) Poly $g @(0.8,6.2,5.2,6.2,4.2,2.6,3,0.2,1.8,2.8) 'fire'; Ellipse $g 3 6 2.4 1.8 'fire'; Ellipse $g 3 5.8 1 1.2 'core' }
+    pal=@{ fire=(Tone '7ADC30' 0.3 0.3); core='F0FFC0' } },
+ @{ n='CurseBolt_Rift'; dir=$proj; w=9; h=11; outline='1E0838'; noRim=@('crack')
+    draw={ param($g) Poly $g @(4.5,0.2,8.4,5.5,4.5,10.8,0.6,5.5) 'facetL'; Poly $g @(4.5,0.2,8.4,5.5,4.5,10.8) 'facetR'; Seg $g 3 3 5.8 6.4 0.6 'crack'; Seg $g 5.8 6.4 4 8.6 0.6 'crack' }
+    pal=@{ facetL=(Tone 'A060F0' 0.3 0.25); facetR=(Tone '6A28B8' 0.25 0.3); crack='FFE8FF' } },
+ @{ n='CurseBolt_Shard'; dir=$proj; w=4; h=7; outline='1E0838'; noRim=@('glint')
+    draw={ param($g) Poly $g @(2,0.2,3.8,3.5,2,6.8,0.2,3.5) 'shard'; Px $g 1.4 2.6 'glint' }
+    pal=@{ shard=(Tone '9050E0' 0.3 0.3); glint='F4E0FF' } },
+ @{ n='CurseBolt_Collapse'; dir=$proj; w=11; h=11; outline='14062A'; noRim=@('core','ring2')
+    draw={ param($g) Ellipse $g 5.5 5.5 5.2 5.2 'ring1'; Ellipse $g 5.5 5.5 4.1 4.1 ''; Ellipse $g 5.5 5.5 3.1 3.1 'ring2'; Ellipse $g 5.5 5.5 2.1 2.1 ''; Ellipse $g 5.5 5.5 1.2 1.2 'core' }
+    pal=@{ ring1=(Tone '7A48D0' 0.25 0.3); ring2=(Tone 'B088FF' 0.2 0.25); core='FFFFFF' } },
+ @{ n='CurseBolt_Necro'; dir=$proj; w=8; h=12; outline='0A2414'; noRim=@('eye')
+    draw={ param($g) Ellipse $g 4 3.6 3.2 3 'skull'; Box $g 2.6 5.6 5.4 6.8 'skull'; Px $g 2.8 3.4 'eye'; Px $g 5.2 3.4 'eye'; Poly $g @(1.6,7,6.4,7,5,11.6,4,9.6,3,11.6) 'wisp' }
+    pal=@{ skull=(Tone 'C8E8C8' 0.2 0.25); eye='40FF90'; wisp=(Tone '2A8A50' 0.3 0.3) } },
+ @{ n='CurseBolt_Wraith'; dir=$proj; w=10; h=9; outline='0A2A18'; noRim=@('eye')
+    draw={ param($g) Ellipse $g 6.4 4.2 3.2 3 'skull'; Box $g 5 6 7.8 7.2 'skull'; Px $g 5.4 4 'eye'; Px $g 7.6 4 'eye'; Poly $g @(4,2.6,4,6.6,0.2,5.4,1.6,4.4,0.2,3.2) 'wisp' }
+    pal=@{ skull=(Tone 'D8FFE0' 0.2 0.25); eye='20C060'; wisp=(Tone '5ADC8A' 0.3 0.3) } },
+ @{ n='CurseBolt_Sentence'; dir=$proj; w=7; h=13; outline='2A0404'; noRim=@('edge')
+    draw={ param($g) Poly $g @(3.5,0.2,6,3,5.4,9.4,1.6,9.4,1,3) 'blade'; Box $g 0.4 9.4 6.6 10.4 'guard'; Seg $g 3.5 10.6 3.5 12.8 1.2 'grip'; Seg $g 3.5 1.2 3.5 8.6 0.6 'edge' }
+    pal=@{ blade=(Tone 'C02828' 0.3 0.3); guard='3A0A0A'; grip='5A1A1A'; edge='FFB0A0' } }
 )
 
 $made=@()

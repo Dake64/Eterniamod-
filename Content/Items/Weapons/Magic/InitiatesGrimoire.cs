@@ -1,17 +1,21 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // First curse weapon. Low damage, low cost, refunds a little Cursed Energy on hit --
-    // it teaches you to keep casting without draining out.
+    // it teaches you to keep casting without draining out. HEX: every hit hexes the foe, and
+    // your curse spells strike a hexed foe harder (11 -> 10: the hexes count in MagicDps).
     public class InitiatesGrimoire : CurseWeapon
     {
         public override int EnergyCost => 3;
         protected override int RefundOnHit => 2;
+        public override int Signature => CurseSignatures.Hex;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(11, 22, ItemRarityID.White);
+            SetCurseDefaults(10, 22, ItemRarityID.White);
 
         public override void AddRecipes()
         {

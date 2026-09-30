@@ -4,25 +4,27 @@ $ErrorActionPreference = "Stop"
 # that runs on Cursed Energy (not mana): CanUseItem gates on energy, Shoot consumes it --
 # and that is all a cast does. The hardmode ones built Corruption per cast until 2026-09-30
 # (the owner: "las armas consumiran energia maldita y los accesorios te daran corrupcion"):
-# what you wear carries it now. Damage rises tier to tier. None are subclass-locked.
+# what you wear carries it now. Damage rises tier to tier. None are subclass-locked. The numbers
+# were checked against the other weapons on 2026-09-30, when each got its signature (MagicDps
+# counts what a signature adds on one foe; CurseSignaturesSourceSmokeTest pins the signatures).
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 
 # In progression order.
 $line = @(
-    @{ Name = "InitiatesGrimoire";     Dmg = 11  },
-    @{ Name = "VoidRod";               Dmg = 17  },
-    @{ Name = "ForbiddenTome";         Dmg = 20  },
-    @{ Name = "EclipseStaff";          Dmg = 8   },  # rapid; low per-hit
-    @{ Name = "AbyssalCodex";          Dmg = 34  },
+    @{ Name = "InitiatesGrimoire";     Dmg = 10  },
+    @{ Name = "VoidRod";               Dmg = 20  },
+    @{ Name = "ForbiddenTome";         Dmg = 16  },
+    @{ Name = "EclipseStaff";          Dmg = 7   },  # rapid; low per-hit
+    @{ Name = "AbyssalCodex";          Dmg = 41  },
     @{ Name = "GrimoireOfSin";         Dmg = 51  },
     @{ Name = "CursedStaff";           Dmg = 57  },
-    @{ Name = "TomeOfTheAbyss";        Dmg = 66  },
-    @{ Name = "DoomOrb";               Dmg = 42  },  # power is the orb
+    @{ Name = "TomeOfTheAbyss";        Dmg = 64  },
+    @{ Name = "DoomOrb";               Dmg = 32  },  # three strikes an orb
     @{ Name = "BookOfCollapse";        Dmg = 80  },
-    @{ Name = "ScepterOfTheEnd";       Dmg = 97  },
-    @{ Name = "NecronomiconOfEternia"; Dmg = 119 }
+    @{ Name = "ScepterOfTheEnd";       Dmg = 105 },
+    @{ Name = "NecronomiconOfEternia"; Dmg = 130 }
 )
 
 foreach ($entry in $line) {

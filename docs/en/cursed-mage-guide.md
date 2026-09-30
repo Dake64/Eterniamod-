@@ -18,7 +18,9 @@ check them again.
 > sets you wear**, and every curse accessory brings **its curse**; the **Burst spends all of it** and
 > it comes back on its own in 10 s; and **only curse weapons cast with the Energy**: the mod's 13 and
 > 14 cursed-looking vanilla ones (§9). And the path finally has **pre-hardmode armour**: the
-> **Ritualist** set (§10), +2 Energy a second and Shadowflame on your curses.
+> **Ritualist** set (§10), +2 Energy a second and Shadowflame on your curses. And **every curse
+> weapon has its own signature and its own bolt** (§9), with the numbers checked against the other
+> weapons: none goes past the vanilla weapon of its stage.
 
 ---
 
@@ -222,22 +224,29 @@ with your mana turned, they are the only magic weapons that cast besides the mod
 
 | Stage | Weapon (recipe) | Damage · Energy · pace | Signature |
 |---|---|---|---|
-| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 11 · 3 · 22 t | gives 2 Energy back per hit |
-| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 17 · 6 · 24 t | pierces 3; gives 2 back per hit |
-| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 8 · 2 · 8 t | a rapid stream: every bolt pays its own Energy |
-| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 20 · 8 · 28 t | bursts on hit (half damage within 6 tiles); gives back 2 + 1 per enemy caught |
-| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 34 · 18 · 26 t | pre-hardmode's big hit: a few casts per full bar |
+| Start | **Initiate's Grimoire** (15 wood + 10 cobweb, work bench) | 10 · 3 · 22 t | **Hex:** every hit hexes the foe (up to 5 hexes): your curse spells hit it 3% harder per hex; gives 2 Energy back per hit |
+| Evil (bars) | **Void Rod** (8 evil bars + 15 cobweb, anvil) | 20 · 6 · 24 t | **Void:** pierces 3 and drags them along its path; gives 2 back per hit |
+| Evil (bars) | **Eclipse Staff** (10 evil bars, anvil) | 7 · 2 · 9 t | **Eclipse:** a rapid stream; every 6th bolt is a black sun, twice the size and damage, piercing 2 |
+| Evil (scales) | **Forbidden Tome** (8 bars + 6 scales/samples, anvil) | 16 · 8 · 28 t | **Forbidden:** bursts on hit (half damage within 6 tiles) and leaves a cursed pool that burns for 1.5 s; gives back 2 + 1 per enemy caught |
+| Underworld | **Abyssal Codex** (12 hellstone + 8 obsidian, anvil) | 41 · 18 · 34 t | **Abyss:** a slow skull that grows as it flies, up to +40% at 25 tiles: pre-hardmode's big hit |
 | Promotion | **Cursed Apprentice Tome** (the Wall's reward) | 28 · 3 · 20 t | gives 2 back per hit |
-| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 51 · 6 · 20 t | gives 3 back per hit |
-| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 57 · 8 · 22 t | +30% damage above 50 Corruption |
-| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 66 · 10 · 26 t | bursts on hit, for groups |
-| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 42 · 12 · 30 t | an orb that chases for 5 s and hits every half second; +0.4% damage per point (+80% at 200) |
-| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 80 · 14 · 24 t | +50% damage above 150 |
-| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 97 · 16 · 22 t | pierces 2; +0.3% per point (+60% at 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 119 · 18 · 20 t | pierces 2; +0.4% per point (+80%); **in hand, the Burst ×1.5** |
+| First souls | **Grimoire of Sin** (12 mythril/orichalcum + 6 souls of night) | 51 · 6 · 20 t | **Sin:** leaps to 2 more foes, each leap at 60%; gives 3 back per hit |
+| First souls | **Cursed Staff** (12 mythril/orichalcum + 10 souls of night) | 57 · 8 · 22 t | **Cursed Blaze:** Cursed Inferno and a trail of flames that burn whoever touches them; +30% above 50 Corruption |
+| Adamantite | **Tome of the Abyss** (12 adamantite/titanium + 10 souls of night) | 64 · 10 · 26 t | **Rift:** bursts on hit, and the blast breaks into 3 shards that seek foes |
+| Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 32 · 12 · 30 t | **Doom:** an orb that chases and strikes up to 3 times (it struck 10); +0.4% damage per point (+80% at 200) |
+| Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 80 · 14 · 24 t | **Collapse:** implodes: strikes the foes around and pulls them toward the blow; +50% above 150 |
+| Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 105 · 16 · 22 t | **Sentence:** pierces 2; 3 s after its first hit, 30% of what it dealt strikes again; +0.3% per point (+60% at 200) |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 130 · 18 · 20 t | **Necromancy:** pierces 2; what it kills rises as a wraith and hunts the nearest foe; +0.4% per point (+80%); **in hand, the Burst ×1.5** |
 
 Times are ticks per cast (60 = 1 s). The ones that scale with Corruption (Cursed Staff, Doom Orb,
 Book of Collapse, Scepter, Necronomicon) hit less right after a Burst.
+
+**Each one has its own signature and its own bolt** (since 2026-09-30: before, 11 of the 12 fired
+the same purple ball); its tooltip names it (SIGNATURE). What they leave behind (the pool, the
+flames, the shards, the wraith) is a curse too: the Corruption, the tree, the Hex's marks and the
+Ritualist's Shadowflame reach it. They no longer set Shadowflame on their own (that is the
+Ritualist's). **None goes past the vanilla weapon of its stage**, counting what its signature adds
+against a single foe.
 
 **The cursed vanilla weapons** spend their mana cost in Cursed Energy; their tooltip says `CURSE`
 and the cost in Energy:
@@ -346,7 +355,8 @@ spells hit 30% harder while the Collapse drains you, and the Burst from there hi
 detonate it before your life runs out.
 
 **Against hordes:** the Burst is your cleaner: at 150 Corruption it reaches about 23 tiles. The
-Forbidden Tome and the Tome of the Abyss burst on hit; the Doom Orb chases on its own.
+Forbidden Tome and the Tome of the Abyss burst on hit, the Grimoire of Sin leaps from one to the
+next and the Book of Collapse pulls them together; the Doom Orb chases on its own.
 
 **When NOT to detonate:** with the boss invulnerable or outside the ring (the Burst spends it all:
 you lose its damage, its speed and its Energy for the 10 s it takes to come back).

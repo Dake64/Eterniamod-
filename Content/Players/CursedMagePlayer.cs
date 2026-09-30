@@ -152,6 +152,9 @@ namespace Eternia.Content.Players
         public bool RitualShadowflame;
         public const int RitualShadowflameTicks = 180;
 
+        // The Eclipse Staff's stream: every sixth bolt is a black sun (CurseSignatures.EclipseEvery).
+        public int EclipseCasts;
+
         public int CollapseLine =>
             CursedCorruption.CollapseLine(HasCurse("Malediction"), AccCollapseHeadroom);
 
@@ -676,8 +679,17 @@ namespace Eternia.Content.Players
 
         private void GraveTithe(NPC target, NPC.HitInfo hit)
         {
-            if (target.life > 0 || target.friendly || target.CountsAsACritter ||
-                !hit.DamageType.CountsAsClass(DamageClass.Magic))
+            if (hit.DamageType.CountsAsClass(DamageClass.Magic))
+            {
+                TitheFor(target);
+            }
+        }
+
+        // A foe a curse signature struck down with a blow of its own -- a blast, a collapse, a
+        // sentence (SimpleStrikeNPC calls no hit hook) -- is a magic kill too (2026-09-30).
+        public void TitheFor(NPC target)
+        {
+            if (target.life > 0 || target.friendly || target.CountsAsACritter)
             {
                 return;
             }

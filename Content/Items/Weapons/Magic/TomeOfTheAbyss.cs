@@ -1,16 +1,19 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Area attacks. Excellent against groups.
+    // Area attacks. Excellent against groups. RIFT: the blast breaks into three shards that
+    // seek foes (66 -> 64: the shards count in MagicDps).
     public class TomeOfTheAbyss : CurseWeapon
     {
         public override int EnergyCost => 10;
-        protected override bool AoEOnHit => true;
+        public override int Signature => CurseSignatures.Rift;
 
         public override void SetDefaults() =>
-            SetCurseDefaults(66, 26, ItemRarityID.Lime);
+            SetCurseDefaults(64, 26, ItemRarityID.Lime);
 
         public override void AddRecipes()
         {

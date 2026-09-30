@@ -34,6 +34,15 @@
   fuses (Attunement Charm to the Primordial Covenant; a Crimson world can make the Charm now), and
   fifteen staves that print their element and their signature -- and do what they promised. Its
   full guide is in the Discord.
+- The CURSED arsenal: every curse weapon curses its own way, with a bolt of its own -- the
+  Initiate's Grimoire hexes (your curse spells strike a hexed foe harder), the Void Rod drags what
+  it pierces, every sixth Eclipse bolt is a black sun, the Forbidden Tome leaves a burning pool,
+  the Abyssal Codex's skull grows as it flies, the Grimoire of Sin leaps from foe to foe, the
+  Cursed Staff leaves cursed flames, the Tome of the Abyss breaks into seeking shards, the Book of
+  Collapse pulls foes in, the Scepter of the End sentences (30% of its damage strikes again 3 s
+  later) and what the Necronomicon kills rises as a wraith. Checked against the other weapons: none
+  goes past the vanilla weapon of its stage; the Doom Orb's orb struck ten times a cast (three
+  now); the Scepter and the Necronomicon hit harder (97 -> 105, 119 -> 130).
 - The INFINITY arsenal: every weapon fires a bolt of its own -- a crackling spark, a spinning star,
   a wobbling droplet, a violet claw, a crystal that breaks into shards, a ring that comes back, a
   swirling orb, three runes. The Infinity Tome fires pages of mana (it fired the Elementalist's
