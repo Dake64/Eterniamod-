@@ -1145,7 +1145,7 @@ namespace Eternia.Content.UI
                         var cursedLoad = player.GetModPlayer<CursedMagePlayer>();
                         return $"Corruption {cursedLoad.TotalCorruption}/{CursedCorruption.Max}"
                             + (cursedLoad.Collapsing ? " (COLLAPSE)" : cursedLoad.WornCorruption > 0 ? $" ({cursedLoad.WornCorruption} worn)" : "")
-                            + $", energy {cursedLoad.CursedEnergy}/{CursedMagePlayer.MaxCursedEnergy}";
+                            + $", energy {cursedLoad.CursedEnergy}/{cursedLoad.MaxCursedEnergy}";
                     case "Infinity Mage":
                         var infinityWell = player.GetModPlayer<InfinityMagePlayer>();
                         return infinityWell.Overloaded

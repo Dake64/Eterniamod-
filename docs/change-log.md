@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-09-30 - La Energía Maldita: Dark Ritual convierte el maná en gotas moradas
+
+- El dueño: "me gustaria que el primer nodo del arbol de pasivas te desbloquie la energia maldita
+  (tu mana cambia de color a un color morado de corrupcion, y en vez de estrellas con gotas)".
+- Antes: la Energía Maldita era un depósito de 100 aparte del maná que todo Mago tenía desde el
+  principio, con una barra flotante sobre la cabeza antes de promover.
+- `CursedMagePlayer`: `UnlockNode = "Dark Ritual"`; `EnergyUnlocked` = Mago activo, con el camino
+  de la maldición abierto (sin promover, o Mago Maldito) y Dark Ritual (o ya Mago Maldito). La
+  Energía ES el maná: `CursedEnergy` lee `statMana` (0 sin desbloquear), su máximo es
+  `statManaMax2`, `GainEnergy`/`ConsumeEnergy` escriben el maná. La regeneración vanilla se
+  aguanta (`PostUpdateMiscEffects` mantiene `manaRegenDelay` en 60, el último hook antes de
+  `UpdateManaRegen`) y la paga el ritmo de la maldición (3/s antes de promover, por Corrupción
+  después), solo en el cliente dueño. Las pociones de maná sí la llenan. Al tomar el nodo sale
+  "CURSED ENERGY" sobre el jugador, una vez (al cargar la partida no).
+- Sin Energía no se lanza ninguna maldición (`CurseWeapon.CanUseItem`) y el tooltip dice por qué
+  (`EnergyLockText`). Un Mago promovido a otra subclase conserva su maná y ya no las usa (antes
+  cualquier Mago podía).
+- El HUD (`CursedEnergyOverlay`, un `ModResourceOverlay`): en Classic, Fancy y Bars las texturas
+  del maná se cambian por las de `Content/UI/CursedEnergy` (`tools/gen_energy_hud.ps1`): gotas
+  moradas, paneles dorados con ventana de gota, una barra morada que termina en una gota dorada.
+  Mismo tamaño que las vanilla (medidas en el XNB: 22x24, 30x26/22/28/32, 12x12, 12x24, 46x40):
+  el juego las coloca igual. La vida no se toca. Se quitó la barra flotante de antes de promover.
+- Dark Ritual dice primero lo que desbloquea. Guías ES+EN: ya no hay "dos reservas", la
+  Energía máxima sube con el maná máximo, las pociones la llenan. Notas 0.6: las dos
+  descripciones, `changelog.txt` y el anuncio.
+- Verificación: compila; `CursedEnergyUnlockSourceSmokeTest` (nueva; 16 mutaciones, todas
+  detectadas); `CursedMageBootstrapSourceSmokeTest` pide la regla nueva.
+- Por confirmar con el dueño al jugarlo: una sola barra (la Energía es el maná, con su máximo),
+  la regeneración de maná no la toca, las pociones sí.
+
 ## 2026-09-30 - El Mago del Infinito, terminado: cuatro subclases listas
 
 - El dueño (26-09): "ahora el mago infinito esta por completo y jugable" -- después de jugarlo y de

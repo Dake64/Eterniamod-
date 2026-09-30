@@ -24,7 +24,8 @@ namespace Eternia.Content.UI
     //                COLLAPSE); under it what the Corruption is doing to you right now: the
     //                magic damage it gives, the defense and the life it takes. It replaces the
     //                top-of-the-screen panel CursedMageUI drew, which printed the V key.
-    //                Before the promotion a Mage holding a curse weapon sees only the energy.
+    //                Before the promotion nothing floats: the Energy is the mana, drawn as purple
+    //                drops (CursedEnergyOverlay).
     //   THE BURST    a dark flash and a purple wash, a camera crack that grows with the load,
     //                and the word over the player with what was discharged.
     //
@@ -127,28 +128,18 @@ namespace Eternia.Content.UI
             var mage = player.GetModPlayer<CursedMagePlayer>();
             bool holdingCurse = player.HeldItem?.ModItem is ICurseWeapon;
 
+            // Before the promotion there is no Corruption to show, and the Energy has its own place
+            // since 2026-09-30: the mana's, as purple drops (CursedEnergyOverlay). The bar that
+            // floated over a Mage holding a curse weapon went with it.
             if (!mage.IsActiveCursedMage())
             {
-                // Before the promotion: a Mage holding a curse weapon still spends Cursed Energy.
-                if (mage.IsActiveMage() && holdingCurse)
-                {
-                    EterniaUI.DrawFloatingResourceBar(
-                        spriteBatch,
-                        player,
-                        "CURSED ENERGY",
-                        mage.CursedEnergy,
-                        CursedMagePlayer.MaxCursedEnergy,
-                        CursedCorruption.EnergyColor,
-                        alwaysShow: true);
-                }
-
                 return;
             }
 
             var skill = player.GetModPlayer<SkillPlayer>();
             int c = mage.TotalCorruption;
 
-            if (c <= 0 && !holdingCurse && mage.CursedEnergy >= CursedMagePlayer.MaxCursedEnergy && skill.CanUseSkill())
+            if (c <= 0 && !holdingCurse && mage.CursedEnergy >= mage.MaxCursedEnergy && skill.CanUseSkill())
             {
                 return;
             }
@@ -233,7 +224,7 @@ namespace Eternia.Content.UI
                 energyX,
                 energyTop,
                 bottomY - energyTop,
-                mage.CursedEnergy / (float)CursedMagePlayer.MaxCursedEnergy);
+                mage.CursedEnergy / (float)System.Math.Max(1, mage.MaxCursedEnergy));
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,

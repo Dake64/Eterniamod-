@@ -14,8 +14,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     // Base for every Cursed Mage weapon. Curse weapons run on Cursed Energy (not mana):
     // casting costs EnergyCost and, once the wielder is a promoted Cursed Mage, adds
     // CorruptionPerCast. Damage can scale with Corruption. They are NOT subclass-locked:
-    // any Mage can use them pre-Hardmode to learn the energy rhythm (the Soul rules and
-    // the energy gate already keep them Mage-only).
+    // a Mage uses them pre-Hardmode to learn the energy rhythm -- from Dark Ritual on, the node
+    // that turns the mana into Cursed Energy (2026-09-30); without it they do not cast, and the
+    // tooltip says why.
     public abstract class CurseWeapon : ModItem, ICurseWeapon
     {
         public abstract int EnergyCost { get; }
@@ -52,12 +53,26 @@ namespace Eternia.Content.Items.Weapons.Magic
                 lines.Add(new TooltipLine(Mod, "CurseCorruption", $"Cursed Mage: builds {CorruptionPerCast} Corruption a cast") { OverrideColor = CurseCostColor });
             }
 
+            AddLockLine(Mod, lines, cursed);
+
             int at = tooltips.FindLastIndex(t => t.Mod == "Terraria" && (t.Name == "Knockback" || t.Name == "Speed" || t.Name == "CritChance" || t.Name == "Damage"));
 
             tooltips.InsertRange(at >= 0 ? at + 1 : tooltips.Count, lines);
         }
 
         public static readonly Color CurseCostColor = new Color(205, 140, 255);
+        public static readonly Color CurseLockedColor = new Color(190, 110, 130);
+
+        // Why it will not cast yet (no Cursed Energy: Dark Ritual not taken, or another path).
+        public static void AddLockLine(Mod mod, List<TooltipLine> lines, CursedMagePlayer cursed)
+        {
+            string locked = cursed.EnergyLockText();
+
+            if (locked.Length > 0)
+            {
+                lines.Add(new TooltipLine(mod, "CurseLocked", locked) { OverrideColor = CurseLockedColor });
+            }
+        }
 
         protected void SetCurseDefaults(int damage, int useTime, int rare, float shootSpeed = 10f)
         {
@@ -80,12 +95,13 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.shootSpeed = shootSpeed;
         }
 
-        // The cost the equipment leaves (the Weak Curse takes a point off, never under one).
+        // The cost the equipment leaves (the Weak Curse takes a point off, never under one), from
+        // the Cursed Energy -- which is 0 for a Soul that does not hold it.
         public override bool CanUseItem(Player player)
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
-            return cursed.CursedEnergy >= cursed.EnergyCostOf(EnergyCost);
+            return cursed.EnergyUnlocked && cursed.CursedEnergy >= cursed.EnergyCostOf(EnergyCost);
         }
 
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)

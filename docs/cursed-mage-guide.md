@@ -8,6 +8,9 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > keystone (PACT OF RUIN), la escalera de tres sets, la familia de accesorios que se funde y el
 > arsenal que imprime su precio están en la 0.6. Los números son la primera propuesta: nadie los
 > ha jugado todavía. **Lo primero a mirar:** la economía de Energía de las armas grandes.
+>
+> 30-09-2026: **Dark Ritual, el primer nodo de la rama Curse, desbloquea la Energía Maldita**, y la
+> Energía **es tu maná**: la barra de maná se vuelve **gotas moradas** en vez de estrellas (§1).
 
 ---
 
@@ -19,9 +22,19 @@ a la vez te quita defensa, vida y aguante. Tu identidad es:
 **lanzar → subir la Corrupción → pegar más fuerte cuanto más corrupto → detonarla con el CURSED
 BURST antes de que te consuma.**
 
-- **Las armas de maldición no usan maná: usan Energía Maldita** (0 a 100, se regenera sola; §4).
-  Cualquier Mago puede usarlas desde el principio. Las armas mágicas normales (vanilla o del mod)
-  también te sirven: se llevan el daño que da la Corrupción, pero **no la construyen**.
+- **La Energía Maldita se desbloquea con Dark Ritual**, el primer nodo de la rama Curse: **tu maná
+  se convierte en ella**. La barra de maná se vuelve **gotas moradas** en vez de estrellas (en los
+  tres estilos: Classic, Fancy y Bars), y al tomarlo lo ves: **CURSED ENERGY** sobre ti.
+  - Es el mismo depósito: su máximo es tu **maná máximo** (los Mana Crystal, Focus y el equipo de
+    maná la suben) y **las pociones de maná la rellenan**.
+  - **No se regenera como el maná**: la regeneración normal (y la Banda, la poción y el Cristal
+    Arcano que la suben) no la toca. Vuelve a su ritmo: **3 por segundo** antes de promover, y
+    **según la Corrupción** después (§4), más los reembolsos.
+  - **Las armas de maldición solo se lanzan con ella**: sin Dark Ritual no disparan, y su tooltip
+    te dice por qué. Un Mago que promovió a otra subclase (Infinito, Elementalista…) conserva su
+    maná normal y no las puede usar.
+  - **Todo hechizo la gasta**: las armas mágicas normales (vanilla o del mod) también. Se llevan
+    el daño que da la Corrupción, pero **no la construyen**.
 - **La Corrupción** va de 0 a 200 y solo existe una vez promovido (§4). Cada punto es daño mágico,
   velocidad de lanzamiento y regeneración de Energía; cada punto cuesta defensa, vida máxima y
   daño recibido. **Pasado 175, el Collapse te drena la vida** (§5).
@@ -30,7 +43,8 @@ BURST antes de que te consuma.**
 - Al promover ganas además **+20 % de daño mágico** y **−20 de vida máxima** fijos.
 - Lo verás todo: sobre tu cabeza hay **un frasco con corcho que se llena**: lo que llevas puesto en
   morado oscuro (no se vacía), lo que lanzaste en morado vivo, y la **línea del Collapse marcada
-  en el vidrio**; pasada la línea, todo se pone rojo y late. Al lado, un frasquito con tu Energía;
+  en el vidrio**; pasada la línea, todo se pone rojo y late. Al lado, un frasquito con tu Energía
+  (la misma que las gotas moradas de la barra de maná);
   arriba **BURST READY**, `BURST IN 4.2 s` o **COLLAPSE**; abajo lo que te está haciendo
   (`+25% MAGIC  -5 DEF  -20 LIFE`). En el cuerpo: sombra y llama sombría desde la mitad, sangre
   en el Collapse. En multijugador los demás ven tu Burst.
@@ -46,9 +60,11 @@ de Carne**, y la subclase la decide tu **afinidad más alta** entre las del Mago
 - Antes del Muro, habla con el **Eternal → "Read my soul"**: te dice hacia qué subclase vas.
 
 > **Durante todo pre-hardmode: sube la rama Curse.** Es lo que garantiza salir Mago Maldito — y
-> **ya trabaja antes de la promoción**: sus primeros nodos dan daño mágico, penetración y crítico
-> a cualquier Mago, y la afinidad da **+0,18 % de daño mágico por punto** (hasta +18 %). Lo que la
-> promoción añade es la Corrupción, el Burst y la otra mitad de cada nodo.
+> **ya trabaja antes de la promoción**: su primer nodo, **Dark Ritual, convierte tu maná en
+> Energía Maldita** (sin él, las armas de maldición no se lanzan), sus primeros nodos dan daño
+> mágico, penetración y crítico a cualquier Mago, y la afinidad da **+0,18 % de daño mágico por
+> punto** (hasta +18 %). Lo que la promoción añade es la Corrupción, el Burst y la otra mitad de
+> cada nodo.
 
 ## 3. ⚙️ Configuración obligatoria (no te la saltes)
 
@@ -83,7 +99,8 @@ de lanzamiento (Doom Bringer: +0,15 %), y **Energía más rápido**:
 | Energía por segundo | 1 | 2 | 4 | 6 | 8 | 12 |
 
 (más Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, la familia del Talismán +1 y cada hito +1).
-Antes de promover la Energía vuelve a **3 por segundo** fijos.
+Antes de promover (desde Dark Ritual) la Energía vuelve a **3 por segundo** fijos. La regeneración
+normal del maná nunca la toca; las pociones de maná sí la rellenan.
 
 **Lo que te cuesta, por punto:** −1 de defensa cada 20 (Withering Curse: la mitad), −1 de vida
 máxima cada 5 (Soul Rot: cada 8), y un 0,15 % más de daño recibido (Profane Ward: la mitad). A 100
@@ -135,7 +152,7 @@ Blood, cada uno da **además** una vuelta del bucle al Mago Maldito promovido.
 
 | Nodo | Coste | Qué hace |
 |---|---|---|
-| Dark Ritual | 1 | +3 % daño mágico · +1 de Energía por segundo |
+| Dark Ritual | 1 | **Tu maná se convierte en Energía Maldita** (gotas moradas; sin él no se lanza ninguna maldición) · +3 % daño mágico · +1 de Energía por segundo |
 | Forbidden Hex | 1 | +4 penetración mágica |
 | Cursed Blood | 2 | +15 % daño mágico · cada punto de Corrupción da la mitad más de daño |
 | Withering Curse | 2 | +5 penetración · la Corrupción quita la mitad de defensa |
@@ -158,7 +175,8 @@ Blood, cada uno da **además** una vuelta del bucle al Mago Maldito promovido.
 
 Los ocho primeros cuestan 19 puntos; los once nuevos 62 y la keystone 8: **89 en total**.
 
-**Orden sugerido:** los ocho primeros antes del Muro (daño y penetración para cualquier Mago),
+**Orden sugerido:** **Dark Ritual el primero** (sin él no tienes Energía), los ocho primeros
+antes del Muro (daño y penetración para cualquier Mago),
 luego **Hex Weaver** y **Unholy Vigor** en cuanto promuevas (subir y tener Energía es todo al
 principio), **Black Sacrament** (desde 100 ya pagas), **Cataclysmic Pact**, **Widening Doom** y
 **Dark Reprieve** cuando el Burst sea tu golpe grande (Plantera), **Profane Ward** si pasas mucho
@@ -172,14 +190,15 @@ comprar en la cima.)
 **Afinidad de Curse primero** (define la subclase y da daño mágico). Después **Power** (+0,25 % de
 daño de todo por punto: multiplica tus hechizos, aunque **no el Burst**, que tiene daño fijo) y
 **Vitality** (+3 de vida y +0,05 % de reducción de daño por punto): la Corrupción te come vida y el
-Collapse te la drena. **Precision** también sirve (+0,1 % de crítico por punto). **Focus** solo da
-maná: sirve si alternas con bastones de maná.
+Collapse te la drena. **Precision** también sirve (+0,1 % de crítico por punto). **Focus** da +3 de
+maná máximo por punto, y tu maná es tu Energía: sube tu Energía máxima (su regeneración de maná no
+te sirve).
 
 ## 9. Armas por etapa — el arsenal maldito
 
-Las armas de maldición gastan **Energía**, no maná: cada una imprime en su tooltip lo que te cuesta
-un lanzamiento, lo que devuelve un golpe y la Corrupción que construye. Todas se craftean (menos
-la recompensa de promoción).
+Las armas de maldición gastan **Energía Maldita** (tu maná desde Dark Ritual; sin él no se lanzan):
+cada una imprime en su tooltip lo que te cuesta un lanzamiento, lo que devuelve un golpe y la
+Corrupción que construye. Todas se craftean (menos la recompensa de promoción).
 
 | Etapa | Arma (receta) | Daño · Energía · ritmo | Corrupción | Firma |
 |---|---|---|---|---|
@@ -201,16 +220,18 @@ Los tiempos son ticks por lanzamiento (60 = 1 s). La Weak Curse le quita 1 de En
 lanzamiento (nunca menos de 1) y la Blood Curse les suma un 10 % de daño, a cualquier Mago.
 
 **La Energía es la correa:** con poca Corrupción las armas grandes se lanzan poco; arriba (con los
-nodos, el equipo y el reembolso del Burst) se lanzan la mayor parte del tiempo. **Truco:** el maná
-es otra reserva — alterna con un bastón de maná mientras se recarga la Energía.
+nodos, el equipo y el reembolso del Burst) se lanzan la mayor parte del tiempo. Ya no hay una
+segunda reserva: un bastón de maná gasta la misma Energía. **Truco:** más maná máximo es más
+Energía (Mana Crystal, Focus, Band of Starpower), y una poción de maná la rellena de golpe.
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el arma que llevas en la mano en matarlo.
 
 ## 10. Armadura y accesorios
 
-- **Pre-HM:** el set de Mago del mod es **Emberweave** (−14 % coste de maná y mucha regeneración:
-  para los bastones de maná), o vanilla de mago (Jungle, Meteor).
+- **Pre-HM:** el set de Mago del mod es **Emberweave**: su **+maná máximo es más Energía**, pero su
+  regeneración no la toca y su −14 % de coste de maná no toca a las armas de maldición. O vanilla
+  de mago (Jungle, Meteor).
 - **Hardmode — la escalera del Mago Maldito (tres sets):** cada uno toca **una parte distinta
   del bucle**, y el bonus de set solo funciona si eres Mago Maldito (las piezas dan poder de Mago
   a cualquiera).
@@ -286,8 +307,13 @@ pierdes su daño y su velocidad mientras vuelves a subir).
 - ❌ **Busco la V** → ya no existe: el Burst es tu Class Skill.
 - ❌ **La Corrupción no sube** → solo la construyen las **armas de maldición**, y solo ya
   promovido. Los bastones de maná no la suben.
+- ❌ **Mis armas de maldición no disparan** → te falta **Dark Ritual**, el primer nodo de la rama
+  Curse (el tooltip lo dice). Si promoviste a otra subclase del Mago, ya no son tuyas.
 - ❌ **Me quedo sin Energía** → las armas grandes cuestan mucho: sube la Corrupción (más Energía),
-  detona (el Burst devuelve), o alterna con un bastón de maná.
+  detona (el Burst devuelve), sube tu maná máximo o bebe una poción de maná. Un bastón de maná ya
+  no es otra reserva: gasta la misma.
+- ❌ **Mi maná no se regenera como antes** → ya no es maná: es Energía Maldita, y vuelve a su propio
+  ritmo (§4).
 - ❌ **Pierdo vida sin parar** → estás encima de la línea del Collapse: **detona**.
 - ❌ **Me puse 150 de Corrupción en equipo** → lo puesto cuenta hasta 100.
 - ❌ **El Burst no me dejó en cero** → vacía lo lanzado; lo puesto se queda (y Residual Malice guarda
@@ -300,20 +326,21 @@ pierdes su daño y su velocidad mientras vuelves a subir).
 ## 13. Progresión por jefe — PRE-HARDMODE
 
 > ⚠️ **Antes del Muro NO eres Mago Maldito todavía** — eres un Mago base. No tienes Corrupción ni
-> Burst: solo la Energía (3 por segundo, más el Talismán). Pero **la rama Curse ya es tuya**: sus
-> primeros nodos son daño mágico y penetración para cualquier Mago, y la afinidad da daño mágico.
-> Tu único objetivo pre-HM: **subir afinidad de Curse** para salir Mago Maldito.
+> Burst: solo la Energía, **desde que tomas Dark Ritual** (tu maná se vuelve gotas moradas; 3 por
+> segundo, más el Talismán). **La rama Curse ya es tuya**: sus primeros nodos son daño mágico y
+> penetración para cualquier Mago, y la afinidad da daño mágico. Tu único objetivo pre-HM: **subir
+> afinidad de Curse** para salir Mago Maldito.
 
 | Jefe | Arma | Armadura | Accesorios |
 |---|---|---|---|
 | **King Slime** | **Initiate's Grimoire** (madera + telaraña) o el Apprentice Wand del Eternal | Vanilla / mineral del mod | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Initiate's Grimoire + un bastón de maná (dos reservas) | Vanilla | Band of Starpower, **Weak Curse** (−1 de Energía por lanzamiento) |
+| **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (más maná es más Energía) | Vanilla | Band of Starpower, **Weak Curse** (−1 de Energía por lanzamiento) |
 | **Eater / Brain** | **Void Rod** / **Eclipse Staff** con sus barras | Vanilla / Jungle | Weak Curse, **Cursed Talisman** (Grillete + barras + trozos) |
-| **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | **Emberweave** (para el maná) | Cursed Talisman, Blood Curse |
+| **Queen Bee** | **Forbidden Tome** (barras + escamas): estalla contra sus abejas | **Emberweave** (su maná máximo es Energía) | Cursed Talisman, Blood Curse |
 | **Skeletron** | Forbidden Tome | Emberweave | Cursed Talisman, Obsidian Skull |
 | **Deerclops** | Forbidden Tome, Water Bolt | Emberweave | Cursed Talisman |
 | **Prototype-01** (jefe del mod) | Forbidden Tome / Demon Scythe | Emberweave | Cursed Talisman, Mana Flower, botas + globo |
-| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, un bastón de maná entre cargas | Emberweave | Cursed Talisman, pociones de Magic Power |
+| **Wall of Flesh** | **Abyssal Codex** (infernal + obsidiana) para el golpe grande, pociones de maná entre cargas | Emberweave | Cursed Talisman, pociones de Magic Power |
 
 **Cómo invocar a Prototype-01:** el **Corrupted Soul Core** — se lo compras al Eternal por 3 de oro
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy

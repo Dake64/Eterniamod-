@@ -65,7 +65,10 @@ if ($stats -notmatch "EterniaUI\.DrawButton" -or
 
 $allowedWithoutToolkit = @(
     "EterniaUI.cs",
-    "SoulUISystem.cs"
+    "SoulUISystem.cs",
+    # Draws nothing of its own: it swaps the textures of vanilla's mana display for the Cursed
+    # Energy's drops (2026-09-30), where the game places them.
+    "CursedEnergyOverlay.cs"
 )
 
 Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {

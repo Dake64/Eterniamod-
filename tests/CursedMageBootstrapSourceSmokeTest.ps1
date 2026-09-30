@@ -23,9 +23,11 @@ if ($player -notmatch "PreHardmodeRegen" -or $player -notmatch "c >= 26 \? 2 :")
     throw "CursedMagePlayer should bootstrap energy (fixed pre-hardmode regen + hardmode baseline)."
 }
 
-# Any Mage can spend Cursed Energy so curse weapons work pre-hardmode too.
-if ($player -notmatch "ConsumeEnergy\(int amount\)[\s\S]*if \(!IsActiveMage\(\)") {
-    throw "CursedMagePlayer.ConsumeEnergy should let any Mage spend energy (pre-hardmode curse weapons)."
+# Curse weapons work pre-hardmode too -- from Dark Ritual on, the node that turns a Mage's mana
+# into Cursed Energy (2026-09-30; it was "any Mage" until then). CursedEnergyUnlockSourceSmokeTest
+# holds the rest of that rule.
+if ($player -notmatch "ConsumeEnergy\(int amount\)[\s\S]*?if \(!EnergyUnlocked \|\| Player\.statMana < amount\)") {
+    throw "CursedMagePlayer.ConsumeEnergy should spend the mana once Dark Ritual has turned it into Cursed Energy, and only then."
 }
 
 if ($tome -notmatch "CursedMagePlayer\.MinimumCastEnergy" -or

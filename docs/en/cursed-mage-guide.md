@@ -9,6 +9,9 @@ check them again.
 > (PACT OF RUIN), the three-set armour ladder, the accessory family that fuses and the arsenal that
 > prints its price are all in 0.6. The numbers are a first proposal: nobody has played them yet.
 > **First thing to watch:** the Energy economy of the big weapons.
+>
+> 2026-09-30: **Dark Ritual, the Curse branch's first node, unlocks Cursed Energy**, and the Energy
+> **is your mana**: the mana display turns into **purple drops** instead of stars (§1).
 
 ---
 
@@ -20,9 +23,19 @@ the same time it takes away defense, life and staying power. Your identity is:
 **cast → raise your Corruption → hit harder the more corrupted you are → detonate it with the
 CURSED BURST before it consumes you.**
 
-- **Curse weapons don't use mana: they use Cursed Energy** (0 to 100, regenerates on its own;
-  §4). Any Mage can use them from the start. Normal magic weapons (vanilla or the mod's) work for
-  you too: they take the damage Corruption gives, but **they don't build it**.
+- **Cursed Energy is unlocked by Dark Ritual**, the Curse branch's first node: **your mana turns
+  into it**. The mana display becomes **purple drops** instead of stars (in all three styles:
+  Classic, Fancy and Bars), and you see it happen: **CURSED ENERGY** over you.
+  - It's the same pool: its max is your **max mana** (Mana Crystals, Focus and mana gear raise it)
+    and **mana potions refill it**.
+  - **It doesn't regenerate like mana**: normal regeneration (and the Band, the potion and the
+    Arcane Crystal that raise it) never touches it. It comes back at its own pace: **3 per
+    second** before the promotion, and **by your Corruption** after (§4), plus the refunds.
+  - **Curse weapons only cast with it**: without Dark Ritual they don't fire, and their tooltip
+    tells you why. A Mage promoted to another subclass (Infinity, Elementalist…) keeps its normal
+    mana and can't use them.
+  - **Every spell spends it**: normal magic weapons (vanilla or the mod's) too. They take the
+    damage Corruption gives, but **they don't build it**.
 - **Corruption** goes from 0 to 200 and only exists once you're promoted (§4). Every point is
   magic damage, cast speed and Energy regen; every point costs defense, max life and damage
   taken. **Past 175, the Collapse drains your life** (§5).
@@ -32,7 +45,8 @@ CURSED BURST before it consumes you.**
 - You'll see all of it: over your head there's **a corked flask that fills**: what you wear in
   dark purple (it never empties), what you cast in bright purple, and **the Collapse line marked
   on the glass**; past the line it all turns red and pulses. Beside it, a small vial with your
-  Energy; above it **BURST READY**, `BURST IN 4.2 s` or **COLLAPSE**; below it what it's doing to
+  Energy (the same as the purple drops of the mana display); above it **BURST READY**,
+  `BURST IN 4.2 s` or **COLLAPSE**; below it what it's doing to
   you (`+25% MAGIC  -5 DEF  -20 LIFE`). On your body: a shadow and shadowflame from the halfway
   mark, blood in the Collapse. In multiplayer, others see your Burst.
 
@@ -48,9 +62,11 @@ the Wall of Flesh**, and the subclass is decided by your **highest affinity** am
   heading for.
 
 > **Throughout pre-hardmode: level the Curse branch.** It's what guarantees you come out a Cursed
-> Mage — and **it already works before the promotion**: its first nodes give magic damage,
-> penetration and crit to any Mage, and the affinity gives **+0.18% magic damage per point** (up to
-> +18%). What the promotion adds is Corruption, the Burst and the other half of every node.
+> Mage — and **it already works before the promotion**: its first node, **Dark Ritual, turns your
+> mana into Cursed Energy** (without it, curse weapons don't cast), its first nodes give magic
+> damage, penetration and crit to any Mage, and the affinity gives **+0.18% magic damage per
+> point** (up to +18%). What the promotion adds is Corruption, the Burst and the other half of
+> every node.
 
 ## 3. ⚙️ Required setup (don't skip it)
 
@@ -85,7 +101,8 @@ cast give more.
 | Energy per second | 1 | 2 | 4 | 6 | 8 | 12 |
 
 (plus Dark Ritual +1, Unholy Vigor +2, Hexbinder +1, the Talisman family +1 and every milestone
-+1). Before the promotion, Energy comes back at a flat **3 per second**.
++1). Before the promotion (from Dark Ritual on), Energy comes back at a flat **3 per second**.
+Mana's normal regeneration never touches it; mana potions do refill it.
 
 **What it costs you, per point:** −1 defense every 20 (Withering Curse: half), −1 max life every 5
 (Soul Rot: every 8), and 0.15% more damage taken (Profane Ward: half). At 100 Corruption: **+25%
@@ -137,7 +154,7 @@ Blood on, each one **also** gives a turn of the loop to the promoted Cursed Mage
 
 | Node | Cost | What it does |
 |---|---|---|
-| Dark Ritual | 1 | +3% magic damage · +1 Energy per second |
+| Dark Ritual | 1 | **Your mana turns into Cursed Energy** (purple drops; without it no curse casts) · +3% magic damage · +1 Energy per second |
 | Forbidden Hex | 1 | +4 magic armor penetration |
 | Cursed Blood | 2 | +15% magic damage · each point of Corruption gives half again the damage |
 | Withering Curse | 2 | +5 penetration · Corruption takes half the defense |
@@ -160,7 +177,8 @@ Blood on, each one **also** gives a turn of the loop to the promoted Cursed Mage
 
 The first eight cost 19 points; the eleven new ones 62 and the keystone 8: **89 in total**.
 
-**Suggested order:** the first eight before the Wall (damage and penetration for any Mage), then
+**Suggested order:** **Dark Ritual first** (without it you have no Energy), the first eight before
+the Wall (damage and penetration for any Mage), then
 **Hex Weaver** and **Unholy Vigor** as soon as you promote (climbing and having Energy is
 everything at first), **Black Sacrament** (from 100 you're already paid), **Cataclysmic Pact**,
 **Widening Doom** and **Dark Reprieve** when the Burst becomes your big hit (Plantera), **Profane
@@ -174,14 +192,15 @@ again at the summit.)
 **Curse affinity first** (it decides the subclass and gives magic damage). Then **Power** (+0.25%
 all damage per point: it multiplies your spells, though **not the Burst**, whose damage is fixed)
 and **Vitality** (+3 life and +0.05% damage reduction per point): Corruption eats your life and
-the Collapse drains it. **Precision** helps too (+0.1% crit per point). **Focus** only gives mana:
-useful if you alternate with mana staves.
+the Collapse drains it. **Precision** helps too (+0.1% crit per point). **Focus** gives +3 max mana
+per point, and your mana is your Energy: it raises your max Energy (its mana regen does nothing
+for you).
 
 ## 9. Weapons by stage — the cursed arsenal
 
-Curse weapons spend **Energy**, not mana: each one prints on its tooltip what a cast costs you,
-what a hit gives back and the Corruption it builds. All of them are crafted (except the promotion
-reward).
+Curse weapons spend **Cursed Energy** (your mana from Dark Ritual on; without it they don't cast):
+each one prints on its tooltip what a cast costs you, what a hit gives back and the Corruption it
+builds. All of them are crafted (except the promotion reward).
 
 | Stage | Weapon (recipe) | Damage · Energy · pace | Corruption | Signature |
 |---|---|---|---|---|
@@ -203,16 +222,18 @@ Times are ticks per cast (60 = 1 s). The Weak Curse takes 1 Energy off every cas
 1) and the Blood Curse adds 10% damage to them, for any Mage.
 
 **Energy is the leash:** with little Corruption the big weapons get cast little; up top (with the
-nodes, the gear and the Burst's refund) they get cast most of the time. **Tip:** mana is a second
-pool — alternate with a mana staff while your Energy refills.
+nodes, the gear and the Burst's refund) they get cast most of the time. There is no second pool
+any more: a mana staff spends the same Energy. **Tip:** more max mana is more Energy (Mana
+Crystals, Focus, Band of Starpower), and a mana potion refills it at once.
 
 > **Which boss each weapon is good against, the Codex tells you:** in each boss's **BY RARITY**
 > tab, the **TIME** column is how long the weapon in your hand would take to kill it.
 
 ## 10. Armour and accessories
 
-- **Pre-HM:** the mod's Mage set is **Emberweave** (−14% mana cost and a lot of regen: for the
-  mana staves), or vanilla mage sets (Jungle, Meteor).
+- **Pre-HM:** the mod's Mage set is **Emberweave**: its **+max mana is more Energy**, but its regen
+  never touches it and its −14% mana cost doesn't touch curse weapons. Or vanilla mage sets
+  (Jungle, Meteor).
 - **Hardmode — the Cursed Mage's ladder (three sets):** each one touches **a different part of
   the loop**, and the set bonus only works if you're a Cursed Mage (the pieces give Mage power to
   anyone).
@@ -288,8 +309,13 @@ cast: you lose its damage and speed while you climb back up).
 - ❌ **I'm looking for V** → it's gone: the Burst is your Class Skill.
 - ❌ **Corruption doesn't rise** → only **curse weapons** build it, and only once promoted. Mana
   staves don't raise it.
+- ❌ **My curse weapons don't fire** → you're missing **Dark Ritual**, the Curse branch's first
+  node (the tooltip says so). If you promoted to another Mage subclass, they're not yours any more.
 - ❌ **I run out of Energy** → the big weapons cost a lot: raise your Corruption (more Energy),
-  detonate (the Burst refunds), or alternate with a mana staff.
+  detonate (the Burst refunds), raise your max mana or drink a mana potion. A mana staff is no
+  second pool any more: it spends the same one.
+- ❌ **My mana doesn't regenerate like before** → it isn't mana any more: it's Cursed Energy, and
+  it comes back at its own pace (§4).
 - ❌ **I keep losing life** → you're over the Collapse line: **detonate**.
 - ❌ **I put 150 Corruption on my gear** → what you wear counts up to 100.
 - ❌ **The Burst didn't drop me to zero** → it empties what you cast; what you wear stays (and
@@ -302,20 +328,21 @@ cast: you lose its damage and speed while you climb back up).
 ## 13. Progression by boss — PRE-HARDMODE
 
 > ⚠️ **Before the Wall you are NOT a Cursed Mage yet** — you're a base Mage. You have no Corruption
-> and no Burst: only Energy (3 per second, plus the Talisman). But **the Curse branch is already
-> yours**: its first nodes are magic damage and penetration for any Mage, and the affinity gives
-> magic damage. Your only pre-HM goal: **raise your Curse affinity** to come out a Cursed Mage.
+> and no Burst: only Energy, **from the moment you take Dark Ritual** (your mana turns into purple
+> drops; 3 per second, plus the Talisman). **The Curse branch is already yours**: its first nodes
+> are magic damage and penetration for any Mage, and the affinity gives magic damage. Your only
+> pre-HM goal: **raise your Curse affinity** to come out a Cursed Mage.
 
 | Boss | Weapon | Armour | Accessories |
 |---|---|---|---|
 | **King Slime** | **Initiate's Grimoire** (wood + cobweb) or the Eternal's Apprentice Wand | Vanilla / the mod's ore | Hermes Boots, Cloud in a Bottle |
-| **Eye of Cthulhu** | Initiate's Grimoire + a mana staff (two pools) | Vanilla | Band of Starpower, **Weak Curse** (−1 Energy per cast) |
+| **Eye of Cthulhu** | Initiate's Grimoire; Mana Crystals (more mana is more Energy) | Vanilla | Band of Starpower, **Weak Curse** (−1 Energy per cast) |
 | **Eater / Brain** | **Void Rod** / **Eclipse Staff** from their bars | Vanilla / Jungle | Weak Curse, **Cursed Talisman** (Shackle + bars + chunks) |
-| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | **Emberweave** (for the mana) | Cursed Talisman, Blood Curse |
+| **Queen Bee** | **Forbidden Tome** (bars + scales): it bursts against her bees | **Emberweave** (its max mana is Energy) | Cursed Talisman, Blood Curse |
 | **Skeletron** | Forbidden Tome | Emberweave | Cursed Talisman, Obsidian Skull |
 | **Deerclops** | Forbidden Tome, Water Bolt | Emberweave | Cursed Talisman |
 | **Prototype-01** (the mod's boss) | Forbidden Tome / Demon Scythe | Emberweave | Cursed Talisman, Mana Flower, boots + balloon |
-| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, a mana staff between bars | Emberweave | Cursed Talisman, Magic Power potions |
+| **Wall of Flesh** | **Abyssal Codex** (hellstone + obsidian) for the big hit, mana potions between bars | Emberweave | Cursed Talisman, Magic Power potions |
 
 **How to summon Prototype-01:** the **Corrupted Soul Core** — buy it from the Eternal for 3 gold
 once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +

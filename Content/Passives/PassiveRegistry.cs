@@ -1635,9 +1635,12 @@ new List<PassiveNode>()
 
     // CURSE
 
+    // The branch's door (2026-09-30): Dark Ritual turns the Mage's mana into Cursed Energy --
+    // purple drops where the stars were, spent by the curse spells, refilled at the curse's rate
+    // (CursedMagePlayer.EnergyUnlocked). Before it, no curse spell casts.
     new PassiveNode(
         "Dark Ritual",
-        "+3% magic damage - Cursed Mage: +1 Cursed Energy a second",
+        "Your mana turns into CURSED ENERGY: purple drops that curse spells spend; it refills with the curse, not with mana regeneration - +3% magic damage - Cursed Mage: +1 Cursed Energy a second",
         1,
         "Curse",
         3,

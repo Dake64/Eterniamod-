@@ -19,8 +19,9 @@ using Eternia.Content.UI;
 namespace Eternia.Content.Players
 {
     // The Cursed Mage runs on Cursed Energy instead of mana, in two phases:
-    //   Pre-Hardmode (any Mage): only Cursed Energy exists, with a FIXED regen. Curse
-    //     weapons spend it; you learn to manage a non-mana resource. No Corruption.
+    //   Before the promotion (a Mage who took Dark Ritual): only Cursed Energy exists, with a
+    //     FIXED regen. Curse weapons spend it; you learn to manage a non-mana resource. No
+    //     Corruption.
     //   Hardmode (promoted Cursed Mage): dark spells build Corruption (0-200). More
     //     Corruption = faster energy regen + more magic damage/speed, but less defense,
     //     less max life and more damage taken -- and a Cursed Collapse at the top.
@@ -39,11 +40,54 @@ namespace Eternia.Content.Players
         // CURSED ENERGY
         // =========================================
 
-        public int CursedEnergy;
+        // THE CURSE'S FIRST NODE TURNS YOUR MANA INTO IT (2026-09-30). The owner: "me gustaria
+        // que el primer nodo del arbol de pasivas te desbloquie la energia maldita (tu mana cambia
+        // de color a un color morado de corrupcion, y en vez de estrellas con gotas)". It was a
+        // pool of 100 beside the mana that any Mage had from the start. Now Dark Ritual makes the
+        // MANA the Cursed Energy: the same pool and max, the potions that fill it, drawn as purple
+        // drops where the stars were (CursedEnergyOverlay) -- and filled only by the curse's own
+        // rate, never by mana's regeneration (PostUpdateMiscEffects). Every spell draws from it.
+        // The promoted Cursed Mage always holds it; a Mage promoted to another path keeps a mana
+        // of its own, and its curse spells go quiet. Without it no curse spell casts.
+        public const string UnlockNode = "Dark Ritual";
 
-        public const int MaxCursedEnergy = 100;
+        public bool EnergyUnlocked =>
+            IsActiveMage() && CursePathOpen() && (IsActiveCursedMage() || HasCurse(UnlockNode));
+
+        public int CursedEnergy => EnergyUnlocked ? Player.statMana : 0;
+
+        public int MaxCursedEnergy => Player.statManaMax2;
+
         public const int MinimumCastEnergy = 3;
         public const int PreHardmodeRegen = 3;
+
+        // Mana's regeneration waits while its delay runs; the curse keeps it waiting.
+        public const float HeldRegenDelay = 60f;
+
+        // Whether this Soul could still become a Cursed Mage: not promoted yet, or promoted to it.
+        private bool CursePathOpen()
+        {
+            string subclass = Player.GetModPlayer<SubclassPlayer>().CurrentSubclass;
+
+            return subclass == "Cursed Mage" ||
+                !ClassPromotionRules.IsPromotionForSoul(SoulId.Mage, subclass);
+        }
+
+        // Why a curse spell will not cast, for its tooltip; empty once the Energy is yours.
+        public string EnergyLockText()
+        {
+            if (EnergyUnlocked)
+            {
+                return string.Empty;
+            }
+
+            return IsActiveMage() && CursePathOpen()
+                ? $"Needs Cursed Energy: {UnlockNode}, the Curse branch's first node, turns your mana into it"
+                : "Needs Cursed Energy: only a Mage on the Curse path holds it";
+        }
+
+        // The moment it turns: said once, over you, when the node is taken (never at load).
+        private bool? energyWasUnlocked;
 
         // =========================================
         // CORRUPTION (Hardmode only)
@@ -127,6 +171,11 @@ namespace Eternia.Content.Players
 
         public override void PostUpdate()
         {
+            if (Player.whoAmI == Main.myPlayer)
+            {
+                MarkTheTurn();
+            }
+
             // Cursed Energy only exists for Mages.
             if (!IsActiveMage())
             {
@@ -165,9 +214,10 @@ namespace Eternia.Content.Players
         // ENERGY REGEN
         // =========================================
 
+        // Paid where the Energy lives: the mana is the owner's, and vanilla carries it to the others.
         private void HandleEnergyRegen(bool cursedMage)
         {
-            if (Main.GameUpdateCount % 60 != 0)
+            if (Main.GameUpdateCount % 60 != 0 || Player.whoAmI != Main.myPlayer || !EnergyUnlocked)
             {
                 return;
             }
@@ -210,6 +260,50 @@ namespace Eternia.Content.Players
             regen += Player.GetModPlayer<MilestonePlayer>().Milestones;
 
             GainEnergy(regen);
+        }
+
+        // The curse's mana regenerates at the curse's rate alone: vanilla's regeneration (and all
+        // it listens to -- the Mana Regeneration Band and Potion, the Arcane Crystal, every regen
+        // bonus) waits on its delay, and that delay is held up here, the last hook before
+        // Player.UpdateManaRegen reads it.
+        public override void PostUpdateMiscEffects()
+        {
+            if (!EnergyUnlocked)
+            {
+                return;
+            }
+
+            if (Player.manaRegenDelay < HeldRegenDelay)
+            {
+                Player.manaRegenDelay = HeldRegenDelay;
+            }
+        }
+
+        // Said once when Dark Ritual turns the mana (the drops take the stars' place the same
+        // frame); the first frame in a world only records, so loading a save says nothing.
+        private void MarkTheTurn()
+        {
+            bool now = EnergyUnlocked;
+
+            if (energyWasUnlocked == false && now)
+            {
+                Announce("CURSED ENERGY", CursedCorruption.EnergyColor);
+                SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.7f, Pitch = 0.2f }, Player.Center);
+
+                for (int i = 0; i < 20; i++)
+                {
+                    Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Shadowflame);
+                    d.noGravity = true;
+                    d.velocity = Main.rand.NextVector2Circular(3f, 3f) - new Vector2(0f, 1.5f);
+                }
+            }
+
+            energyWasUnlocked = now;
+        }
+
+        public override void OnEnterWorld()
+        {
+            energyWasUnlocked = null;
         }
 
         // =========================================
@@ -622,14 +716,15 @@ namespace Eternia.Content.Players
         // ENERGY API
         // =========================================
 
+        // Into the mana, up to its max; nothing for a Soul that holds no Cursed Energy.
         public void GainEnergy(int amount)
         {
-            CursedEnergy += amount;
-
-            if (CursedEnergy > MaxCursedEnergy)
+            if (amount <= 0 || !EnergyUnlocked)
             {
-                CursedEnergy = MaxCursedEnergy;
+                return;
             }
+
+            Player.statMana = System.Math.Min(Player.statManaMax2, Player.statMana + amount);
         }
 
         // What a curse spell of `cost` really costs: the equipment's discount, never under one.
@@ -638,15 +733,16 @@ namespace Eternia.Content.Players
             return System.Math.Max(1, cost - AccEnergyDiscount);
         }
 
-        // Any Mage can spend Cursed Energy (curse weapons work pre-Hardmode too).
+        // Only a Soul whose mana Dark Ritual turned can spend it (curse weapons work pre-Hardmode
+        // too, from that node on).
         public bool ConsumeEnergy(int amount)
         {
-            if (!IsActiveMage() || CursedEnergy < amount)
+            if (!EnergyUnlocked || Player.statMana < amount)
             {
                 return false;
             }
 
-            CursedEnergy -= amount;
+            Player.statMana -= amount;
 
             return true;
         }
