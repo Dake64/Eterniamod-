@@ -29,7 +29,8 @@ Formato sugerido por entrada:
   `changelog.txt`: "0.6 -- the Infinity Mage finished, the Cursed Mage and the Elementalist"), el
   anuncio igual. README: terminadas, con el Mago del Infinito. Guía ES+EN: "subclase terminada".
 - `discord.ps1`: la guía del Infinito se llama "Infinity Mage guide" y lleva solo la etiqueta Mage
-  (sin "In progress"); se sube con el sí del dueño.
+  (sin "In progress"); subida el 30-09 con el sí del dueño ("si actualizlo"):
+  2 de 22 mensajes (el estado) y el título y la etiqueta del post; las otras seis, 1 (la fecha).
 - Workshop: 7988 caracteres al añadirlo; se comprimió la 0.3 a una línea -> 7870. La fecha de la
   0.6 es el 30-09 (la de la publicación; la copia del Workshop sigue siendo la 0.5, 657
   archivos, y el build local del dueño es la 0.6 del 26-09 12:47, sin este cambio).
