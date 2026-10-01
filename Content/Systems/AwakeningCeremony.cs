@@ -247,8 +247,8 @@ namespace Eternia.Content.Systems
 
                 // MAGE
                 "Elementalist" => final
-                    ? $"Your INFUSION's power doubles and it lasts twelve seconds; every spell fills the Link {gain}% faster, and every Surge lasts {window} longer."
-                    : $"Your INFUSION's power grows by half and it lasts ten seconds; every spell fills the Link {gain}% faster, and every Surge lasts {window} longer.",
+                    ? $"Your INFUSION's power doubles and it lasts twelve seconds, and every Surge lasts {window} longer."
+                    : $"Your INFUSION's power grows by half and it lasts ten seconds, and every Surge lasts {window} longer.",
                 // The Cursed Mage had no line here until 2026-09-24 -- no banner at Plantera or the Moon
                 // Lord -- while its Burst grew at both (CursedCorruption.BurstDamageMult / CooldownFor).
                 "Cursed Mage" => final

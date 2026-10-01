@@ -144,7 +144,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public const int AwakenedEmberShots = 3;
         public const int AwakenedGaleShots = 2;
         public const float AwakenedShotShare = 0.6f;       // each of the Ember Spark's three, the Gale's two
-        public const float AwakenedDualShare = 0.75f;      // the Sage's two elements, the Apprentice's two bolts
+        public const float AwakenedDualShare = 0.6f;       // the Sage's two elements, the Apprentice's two bolts (75% until the balance pass)
 
         // The FIRST staff of each element, whose signature the Sage carries (LORE)...
         public static int EarlyOf(int element) => element switch

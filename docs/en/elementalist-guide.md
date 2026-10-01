@@ -4,7 +4,8 @@ A complete guide to playing the Elementalist from scratch, as if you were watchi
 it's played. Every number comes from the code as of this guide; if the balance is adjusted,
 check them again.
 
-> Status as of 2026-10-01: **reworked (coming in 0.8), IN PROGRESS until it's played.** The
+> Status as of 2026-10-01: **FINISHED (coming in 0.8)**, reworked idea by idea by the owner, its
+> infusion balanced in simulated fights; what still needs fixing, the players will tell. The
 > Elementalist keeps **ONE element** now, of four — Fire, Water, Wind or Earth — and **the tree
 > chooses it**: the chain of the Elemental branch you feed most is your element. There is no
 > element switch any more. Its skill is no Ultimate now: every spell fills your **ELEMENTAL LINK**,
@@ -103,14 +104,14 @@ damage for 5 s**. The gear and the tiers make it longer (§6, §10).
 
 | What | How much |
 |---|---|
-| Every spell that costs mana (any magic weapon) | **2 + 0.1 per point of mana**: 2.6 with the Ember Spark (6 mana), 3 with a 10-mana bolt, 3.6 with the Heart of Gaia (16) |
+| Every spell that costs mana (any magic weapon) | **the time it takes to cast**: 10 s of casting fill it, whatever the staff (3.7 a spell with a 22-tick staff, 3 with an 18-tick one) |
 | Primordial Tide / Attuner set / the accessory family | every spell fills it **25% / 25% / 10%** more |
 | Attuner set | also **+1 a second** on its own |
 | While the infusion runs | **it doesn't fill**: the next one is earned after |
 | After an infusion | back to 0 (the Quintessence set leaves 20) |
 | On death | it empties |
 
-Casting without pause, 8 to 15 seconds fill it depending on the staff; full, your element swirls
+Casting without pause, 10 seconds fill it (less with the gear and the tree); full, your element swirls
 around you and a chime rings. Weapons that spend no mana (the curse weapons spend Energy) **don't
 fill it**.
 
@@ -122,16 +123,17 @@ the gear more (§10). Every level past the first makes your infusion **5%** stro
 
 **The INFUSION** (Q with a full Link): for **8 s** (10 from Plantera, 12 from the Moon Lord: §6),
 **every missile you cast** — from any magic weapon, vanilla or the mod's — carries your element: it
-glows, trails, changes shape and **hits harder**: **30%** for Fire, **20%** for Water and Wind,
-**40%** for Earth; 5% more of that per mastery level, ×1.5 from Plantera and ×2 from the Moon Lord.
+glows, trails, changes shape and **hits harder**: **30%** for Fire and Earth, **20%** for Water,
+**10%** for Wind (which also makes you cast faster); 5% more of that per mastery level, ×1.5 from
+Plantera and ×2 from the Moon Lord.
 The key **rests 1 s** and the Link is spent. And every element does it its own way:
 
 | Element | Infusion | Its missiles | Besides | Its nodes |
 |---|---|---|---|---|
 | Fire | **INFERNO** | +30%, 30% bigger, wreathed in fire | every hit **explodes**: **half the hit** onto every foe within **4 tiles** (which burns too), and the target burns with **Hellfire for 3 s** | Pyromancer: the blast takes 65% |
 | Water | **TIDAL WAVE** | +20%, 15% bigger, they pierce **2 more foes** | one hit in **3** **freezes** a lesser foe for 1 s; every hit **heals you 1% of your life** (three times a second at most) | Frozen Tide: freezes one in 2; Tidecaller: heals twice as much |
-| Wind | **CYCLONE** | +20%, **60% faster**, they **hunt** the nearest foe within 25 tiles, pierce **3 more** | you cast **25% faster** | Tempest Winds: they hunt from 35 tiles; Eye of the Storm: 10% more cast speed |
-| Earth | **EARTHQUAKE** | +40%, **40% bigger**, twice the knockback | they break armour (**Ichor for 5 s**) and **shatter**: **a third of the hit** onto the **3 nearest foes** within 5 tiles; you, **+10 defense** | Tectonic: 5 shards; Mountain Heart: 5 more defense |
+| Wind | **CYCLONE** | +10%, **60% faster**, they **hunt** the nearest foe within 25 tiles, pierce **3 more** | you cast **25% faster** | Tempest Winds: they hunt from 35 tiles; Eye of the Storm: 10% more cast speed |
+| Earth | **EARTHQUAKE** | +30%, **40% bigger**, twice the knockback | they break armour (**Ichor for 5 s**) and **shatter**: **a third of the hit** onto the **3 nearest foes** within 5 tiles; you, **+10 defense** | Tectonic: 5 shards; Mountain Heart: 5 more defense |
 
 The pierce adds to what the missile already has (the ones that pierce without limit stay as they
 are). The CYCLONE never bends the missiles you steer with the cursor nor the ones you hold (beams,
@@ -149,13 +151,13 @@ blast and the Earthquake's shards are a share of the hit you dealt. The Quintess
 Primordial Covenant each make the infusion add **25% more** (Fire's +30% becomes +37.5%, and +45%
 with both); the Nexus and the Covenant make it last 20% longer.
 
-**AVATAR** (the keystone, §7): your infusion **lasts half again as long** (12 s; 15 and 18 with the
+**AVATAR** (the keystone, §7): your infusion **lasts a quarter longer** (10 s; 12.5 and 15 with the
 tiers) and **its element's effect is doubled** — not the missiles' extra damage, but what its
 element does:
 - **Fire**: the blast takes **the whole hit**.
 - **Water**: it freezes **two hits in three** (with Frozen Tide, every one), and heals **twice as
   much**.
-- **Wind**: **6 more foes** pierced, and you cast **50% faster**.
+- **Wind**: **6 more foes** pierced (the CYCLONE's haste is never doubled).
 - **Earth**: **6 shards** (10 with Tectonic) and **+20 defense**.
 
 It shows on your body: your outline lights up, and when you infuse **AVATAR OF FIRE** (or yours)
@@ -163,11 +165,15 @@ appears.
 
 ## 6. The 3 tiers of your mechanic (they grow with the world)
 
-| Tier | Unlocked by | Infusion damage | Duration | Link | Surge |
-|---|---|---|---|---|---|
-| **Awakened** | Wall of Flesh | ×1 | 8 s | — | — |
-| **Deepened** | Plantera | **×1.5** | **10 s** | **+20%** per spell | **+1 s** |
-| **Perfected** | Moon Lord | **×2** | **12 s** | **+40%** per spell | **+2 s** |
+| Tier | Unlocked by | Infusion damage | Duration | Surge |
+|---|---|---|---|---|
+| **Awakened** | Wall of Flesh | ×1 | 8 s | — |
+| **Deepened** | Plantera | **×1.5** | **10 s** | **+1 s** |
+| **Perfected** | Moon Lord | **×2** | **12 s** | **+2 s** |
+
+The tiers **don't fill the Link faster**: they lengthen and strengthen the infusion. (Until the
+balance pass of 2026-10-01 they filled it 20% and 40% faster, and late in the game the infusion
+was on for almost the whole fight.)
 
 > 🔔 **How you find out:** when Plantera dies (and later the Moon Lord), about two seconds later the
 > Awakening ceremony plays again under the banner **YOUR MECHANIC DEEPENS**, with the line saying
@@ -202,7 +208,7 @@ and infusion part is the promoted Elementalist's.
 | **Mountain Heart** | 4 | +6 defense · **10% less damage taken** with a magic weapon in hand · the burst reaches 5 foes · **the EARTHQUAKE gives 5 more defense** |
 | Elemental Surge | 4 | +6% magic damage · as your infusion fades it leaves the SURGE: +20% magic damage for 5 s |
 | **Primordial Tide** | 5 | +8% magic damage · **every spell fills the Link 25% more** |
-| **Avatar** (keystone) | 6 | your infusion **lasts half again as long and its element's effect is doubled** (§5) |
+| **Avatar** (keystone) | 6 | your infusion **lasts a quarter longer and its element's effect is doubled** (§5) |
 
 The whole branch costs **57 points**; the shortest path to AVATAR (Flux, your chain, Elemental
 Surge, Primordial Tide and the keystone) costs **27**.
@@ -251,8 +257,8 @@ the Heart of Gaia (131 → 156); the Spark Rod went down to 13, because its flar
 | Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 19 · 7 · 22 t | Wind | **Carom**: an air blade that **bounces** off walls and floors, twice | **2 air blades**, 60% each |
 | Granite | **Granite Core** (1 in 12 granite elementals / golems) | 26 · 8 · 30 t | Earth | **Boulder**: a granite stone thrown in an arc that **rolls** along the ground through 3 foes | a stone **twice as big** that rolls through **6** |
 | Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 46 · 9 · 28 t | Fire | **Hellfire**: a glob of magma; its fire is Hellfire | its Hellfire **spreads** to every foe within 5 tiles |
-| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the four, in turn | **Lore**: an orb of your element carrying the signature of that element's **first staff** (the cinders, the shards, the carom or the boulder) | **two elements** at once, yours and the next, 75% each |
-| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 66 · 8 · 20 t | your element | **Apprentice**: a dart of your element; every one that strikes **fills your Link by 1** (not during the infusion) | **two bolts** at once, 75% each |
+| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the four, in turn | **Lore**: an orb of your element carrying the signature of that element's **first staff** (the cinders, the shards, the carom or the boulder) | **two elements** at once, yours and the next, 60% each |
+| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 66 · 8 · 20 t | your element | **Apprentice**: a dart of your element; every one that strikes **fills your Link by 1** (not during the infusion) | **two bolts** at once, 60% each |
 | First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 75 · 10 · 22 t | Fire | **Phoenix**: a firebird that bursts into flame, a third of the hit to the **5 nearest foes** within 5 tiles | the burst **twice as wide** (10 tiles), for **two thirds** of the hit, onto 8 |
 | Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 82 · 11 · 24 t | Water | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s | a crystal **twice as great**, and **every hit** freezes a lesser foe |
 | Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 58 · 11 · 16 t | Wind | **Ricochet**: a storm orb that leaps to the next foe, twice | it leaps **five times** |
@@ -334,11 +340,11 @@ fades, the Surge → fill it again.
   that pierce; its CYCLONE makes your missiles hunt on their own and you cast 25% faster: the
   element for whoever aims least.
 - **Earth** to hold on and against packs: +12 defense, no knockback, 10% less damage with Mountain
-  Heart, and the burst onto the nearest; its EARTHQUAKE hits 40% harder, breaks their armour
+  Heart, and the burst onto the nearest; its EARTHQUAKE hits 30% harder, breaks their armour
   (Ichor) and shatters onto the ones beside them.
 
 **Against a boss:** Fire is made for it — it burns, hits harder what burns, and the INFERNO blasts
-the parts and minions around too. Earth's EARTHQUAKE is the infusion that hits hardest (+40%) and
+the parts and minions around too. Earth's EARTHQUAKE hits as hard as the INFERNO (+30%) and
 opens the window with Ichor; Water's TIDAL WAVE keeps you standing. **Save the infusion for the
 damage window**: it's eight seconds of casting without pause. **From Plantera** it hits ×1.5 and
 lasts 10 s; **from the Moon Lord** ×2 and 12 s.
@@ -402,7 +408,7 @@ soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery +
 ## 14. Progression by boss — HARDMODE
 
 > Now you ARE an Elementalist: you have your element, the Link and the infusion. Your mechanic's
-> unlocks: **Deepened when Plantera dies** (the infusion ×1.5 and 10 s, a faster Link),
+> unlocks: **Deepened when Plantera dies** (the infusion ×1.5 and 10 s),
 > **Perfected when the Moon Lord dies** (×2 and 12 s). **Golden rule:** cast in your element, and
 > infuse where it counts.
 

@@ -48,24 +48,23 @@ Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.8) -- what works, honestly
-- READY: FIVE subclasses, three Warrior and two Mage. The SWORDSMAN (Crimson Trail, the bleed
+- READY: SIX subclasses, three Warrior and three Mage. The SWORDSMAN (Crimson Trail, the bleed
   subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
   GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
   played and balanced live. The INFINITY MAGE (the well and the Arcane Overload): eight weapons
   of pure mana and the drops of its Overload, played and reshaped live. The CURSED MAGE
   (Corruption and the Cursed Burst): twelve curse weapons with a signature each, the Energy
-  that is its mana and a Burst of power that eats your life, reworked idea by idea and balanced
-  in simulated fights -- tell us what still needs fixing. For the finished experience today,
-  bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage Soul (the Infinity
-  or the Curse branch).
-- IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Elementalist,
-  Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
+  that is its mana and a Burst of power that eats your life. The ELEMENTALIST (one element and
+  its infusion): one element of four chosen by the tree, an infusion that makes every missile
+  your element's, sixteen staves with a missile of their own. Both reworked idea by idea and
+  balanced in simulated fights -- tell us what still needs fixing. For the finished experience
+  today, bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage Soul (the
+  Infinity, the Curse or the Elemental branch).
+- IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
+  Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The ELEMENTALIST is being reworked: ONE element of four -- Fire, Water, Wind or Earth --
-  chosen by the tree (the chain you feed most), and a new skill, the INFUSION, that makes your
-  missiles your element's; you can play it now, but it is still changing.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
@@ -76,10 +75,11 @@ STATE OF THE MOD (0.8) -- what works, honestly
 
 CHANGELOG
 0.8 (2026-10-01)
-- The ELEMENTALIST, reworked (in progress): ONE element, chosen by the tree -- the chain you feed
-  most is your element: Fire, Water, Wind or Earth (Ice became Water, Lightning is gone; no more
-  switching, the points come back). Four-deep chains, each crowned. Earth's rock burst strikes
-  the nearest three, not every foe around.
+- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights: six subclasses are
+  ready. Tell us in the Discord what still needs fixing.
+- ONE element, chosen by the tree -- the chain you feed most is your element: Fire, Water, Wind
+  or Earth (Ice became Water, Lightning is gone; no more switching, the points come back).
+  Four-deep chains, each crowned. Earth's rock burst strikes the nearest three, not every foe.
 - NEW SKILL, the INFUSION (it replaces the Ultimate): every spell fills your ELEMENTAL LINK; at
   100 the skill key infuses your missiles for 8 s -- from any magic weapon they are your
   element's, bigger and harder: the INFERNO's explode, the TIDAL WAVE's freeze and heal you, the
@@ -89,15 +89,8 @@ CHANGELOG
   firebird, shards, a bouncing blade, a rolling boulder...), and all of them at 0.85x to 1x the
   vanilla weapon of their stage -- the promotion staff 28 -> 66, the Seismic 88 -> 136.
 0.7 (2026-10-01)
-- The CURSED MAGE is FINISHED, reworked idea by idea: five subclasses are ready. Tell us in the
-  Discord what still needs fixing.
-- DARK RITUAL turns your mana into CURSED ENERGY (purple drops) and only curse spells cast with
-  it, fourteen vanilla ones included; Corruption comes from what you wear, every curse accessory
-  with a curse of its own; the CURSED BURST is power now -- spend it all for 8 s of magic damage
-  that eats your life, back in 10 s -- balanced in simulated fights; the RITUALIST, a set before
-  the Wall; every curse weapon with a signature and a bolt of its own (hexes, a black sun, a
-  growing skull, leaps, a sentence), none past the vanilla weapon of its stage (the Doom Orb
-  struck ten times a cast; three now).
+- The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
+  power, the Ritualist, a signature for every curse weapon. Full notes on GitHub.
 0.6 (2026-09-30)
 - The mod's texts back (they never loaded in 0.5), the INFINITY MAGE finished, the Cursed Mage's
   and the Elementalist's whole passes, English guides, mage weapon balance. Full notes on GitHub.

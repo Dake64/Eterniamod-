@@ -2829,7 +2829,7 @@ new List<PassiveNode>()
                 // the Elementalist kept one element (2026-10-01): AVATAR, the element worn -- and since
                 // the infusion took the Ultimate's place the same day, the infusion made longer and
                 // its effect double. Held by ElementalistPlayer and the affinity global.
-                "Elemental" => "KEYSTONE - AVATAR: your infusion lasts half again as long, and its element's effect is doubled -- the Inferno's blast (up to the whole hit), the Tidal Wave's freezes and its heal, the Cyclone's pierce and its haste, the Earthquake's shards and its stance.",
+                "Elemental" => "KEYSTONE - AVATAR: your infusion lasts a quarter longer, and its element's effect is doubled -- the Inferno's blast (up to the whole hit), the Tidal Wave's freezes and its heal, the Cyclone's pierce, the Earthquake's shards and its stance.",
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".

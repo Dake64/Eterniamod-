@@ -11,21 +11,20 @@ mecánica, su arsenal y su forma de ganar poder.
 [Elementalist](docs/en/elementalist-guide.md) (still in progress) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
-## Estado (0.7)
+## Estado (0.8)
 
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
-  Y dos del Mago: el **Mago del Infinito** (el pozo, la Sobrecarga Arcana y sus gotas de maná),
-  jugado y rehecho en vivo el 26-09-2026; y el **Mago Maldito** (la Corrupción, la Energía Maldita y
+  Y tres del Mago: el **Mago del Infinito** (el pozo, la Sobrecarga Arcana y sus gotas de maná),
+  jugado y rehecho en vivo el 26-09-2026; el **Mago Maldito** (la Corrupción, la Energía Maldita y
   el Cursed Burst), rehecho idea por idea por el dueño y con el Burst equilibrado en peleas
-  simuladas el 01-10-2026: lo que haya que arreglar lo dirán quienes lo jueguen.
+  simuladas el 01-10-2026; y el **Elementalista** (un solo elemento de cuatro, elegido por el árbol,
+  y la infusión que carga el Enlace Elemental), rehecho idea por idea por el dueño y con la infusión
+  equilibrada en peleas simuladas el 01-10-2026 (llega en la 0.8). Lo que haya que arreglar lo
+  dirán quienes los jueguen.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
-  avanzada es la tercera del Mago, el **Elementalista**, rehecho para la 0.8: un solo elemento de
-  cuatro (Fuego, Agua, Viento o Tierra), elegido por la cadena del árbol que más alimentas, con su
-  Enlace Elemental, la infusión que hace de tus misiles los de tu elemento y despierta los
-  bastones, y la keystone AVATAR; falta jugarlo.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -40,7 +39,7 @@ The guides below are the Spanish originals.*
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | La cuarta subclase terminada: el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Elementalista](docs/elementalist-guide.md) | En proceso (rehecho para la 0.8, sin jugar): tu elemento, elegido por el árbol, el Enlace Elemental y la infusión, AVATAR, los 15 bastones, sus firmas y cómo despiertan, armaduras, accesorios, árbol y jefe a jefe |
+| [Elementalista](docs/elementalist-guide.md) | La sexta subclase terminada (llega en la 0.8): tu elemento, elegido por el árbol, el Enlace Elemental y la infusión, AVATAR, los 15 bastones, sus firmas y cómo despiertan, armaduras, accesorios, árbol y jefe a jefe |
 
 Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.

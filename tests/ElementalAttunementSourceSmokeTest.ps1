@@ -21,7 +21,14 @@ $ErrorActionPreference = "Stop"
 #     the tiers) -- bigger, harder, its element's own way. The Link does not fill while it runs.
 #     The infused missiles carry the mark to every client; their blows are the owner's.
 #   * The surge comes as the infusion fades (Elemental Surge); the keystone AVATAR makes the
-#     infusion last half again as long and its element's effect double.
+#     infusion last longer and its element's effect double.
+#   2026-10-01 (THE BALANCE PASS, tools\sim_elemental_infusion.ps1; the owner chose "Simular y
+#   terminar"): late in the game the infusion ran four fifths of every fight -- the quick, costly
+#   staves filled the Link in four seconds, the tiers filled it faster still, and the infusion
+#   lasted twenty -- and a Wind AVATAR cast 70% faster. The Link fills by the time spent casting
+#   (ten seconds, whatever the staff), the tiers lengthen and strengthen the infusion but fill no
+#   faster, Wind's share is 10% and Earth's 30%, AVATAR lasts a quarter longer and never doubles
+#   the haste, and the Apprentice's and the Sage's two bolts are 60% each.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
@@ -81,11 +88,11 @@ if ($player -match "private void (Unleash|Inferno|TidalWave|Cyclone|Earthquake|T
 $consume = Get-Block $player "public override void OnConsumeMana(Item item, int manaConsumed)"
 if ($consume -notmatch "item\.mana <= 0" -or $consume -notmatch "CountsAsClass\(DamageClass\.Magic\)" -or
     $consume -notmatch "GainMastery\(\);" -or
-    $consume -notmatch "if \(!Infused\)\s*\{\s*GainLink\(ElementalAttunement\.LinkForCast\(item\.mana\) \* LinkGain\(\)\);") {
+    $consume -notmatch "if \(!Infused\)\s*\{\s*GainLink\(ElementalAttunement\.LinkForCast\(item\.useTime\) \* LinkGain\(\)\);") {
     throw "Every spell that costs mana -- any magic weapon -- must raise your mastery, and fill the Link unless an infusion runs."
 }
-if ((Const "LinkBase") -ne 2 -or (Const "LinkPerMana") -ne 0.1 -or $numbers -notmatch "return LinkBase \+ LinkPerMana \* System\.Math\.Max\(0, mana\);") {
-    throw "A cast fills the Link by two, and a tenth per point of mana it cost."
+if ((Const "LinkPerSecond") -ne 10 -or $numbers -notmatch "return LinkPerSecond \* System\.Math\.Max\(1, useTime\) / 60f;" -or $numbers -match "LinkPerMana|LinkBase") {
+    throw "A cast fills the Link by the time it takes: ten seconds of casting fill it, whatever the staff."
 }
 $gain = Get-Block $player "private float LinkGain()"
 if ($gain -notmatch "return 1f \+ AccLinkGain") { throw "The equipment's AccLinkGain must speed the Link." }
@@ -136,8 +143,8 @@ if ((Const "InfusionTicks") -ne 480 -or (Const "InfusionTierTicks") -ne 120 -or
     $ticksFor -notmatch "Perfected \? 2 : tier >= MechanicTier\.Deepened \? 1 : 0" -or $ticksFor -notmatch "return InfusionTicks \+ InfusionTierTicks \* steps;") {
     throw "The infusion lasts eight seconds, ten after Plantera, twelve after the Moon Lord."
 }
-if ($numbers -notmatch "public static readonly float\[\] InfusionDamage = \{ 0\.30f, 0\.20f, 0\.20f, 0\.40f \};") {
-    throw "The infused missiles hit harder by Fire 30%, Water 20%, Wind 20%, Earth 40%."
+if ($numbers -notmatch "public static readonly float\[\] InfusionDamage = \{ 0\.30f, 0\.20f, 0\.10f, 0\.30f \};") {
+    throw "The infused missiles hit harder by Fire 30%, Water 20%, Wind 10% (and the Cyclone's haste), Earth 30%."
 }
 $power = [regex]::Match($numbers, "public static float InfusionPower\(int element, int level, int tier, float bonus\)[\s\S]+?\n {8}\}").Value
 if ($power -notmatch "1f \+ MasteryPower \* \(System\.Math\.Clamp\(level, 1, MaxLevel\) - 1\)" -or
@@ -265,13 +272,14 @@ if ($ui -notmatch 'int element = ele\.Infused \? ele\.InfusedElement : ele\.Elem
 # --- 9. The Awakening says what grows ------------------------------------------------------------
 $ceremonyText = Read-File "Content\Systems\AwakeningCeremony.cs"
 if ($ceremonyText -notmatch 'Every spell fills your ELEMENTAL LINK: full, press \{KEY\} and for eight seconds every missile you cast is your element' -or
-    $ceremonyText -notmatch '"Elementalist" => final\s*\?\s*\$"Your INFUSION''s power doubles and it lasts twelve seconds; every spell fills the Link \{gain\}% faster' -or
-    $ceremonyText -notmatch ':\s*\$"Your INFUSION''s power grows by half and it lasts ten seconds; every spell fills the Link \{gain\}% faster') {
+    $ceremonyText -notmatch '"Elementalist" => final\s*\?\s*\$"Your INFUSION''s power doubles and it lasts twelve seconds, and every Surge lasts \{window\} longer\."' -or
+    $ceremonyText -notmatch ':\s*\$"Your INFUSION''s power grows by half and it lasts ten seconds, and every Surge lasts \{window\} longer\."' -or
+    $ceremonyText -match "fills the Link \{gain\}") {
     throw "The Elementalist's Awakening and deepening lines must say what the Link and the infusion are, and what they gain."
 }
 if ($ceremonyText -match 'Five elements answer|switching element|flow between the elements|Every ULTIMATE') { throw "The Awakening still speaks of five elements, a switch or the Ultimate." }
 $tier = Read-File "Content\Players\MechanicTierPlayer.cs"
-if ($tier -notmatch "elementalist\.AccLinkGain \+= gain;" -or $tier -notmatch "elementalist\.AccSurgeBonusTicks \+= window;") { throw "The tiers speed the Link and lengthen the Surge, as the Awakening says." }
+if ($tier -match "elementalist\.AccLinkGain" -or $tier -notmatch "elementalist\.AccSurgeBonusTicks \+= window;") { throw "The tiers lengthen the Surge, as the Awakening says -- and never fill the Link faster (the balance pass)." }
 
 # --- 10. The branch sharpens your element and its infusion; AVATAR doubles it ------------------------------
 # Each card below promises a number; the number is the code's.
@@ -336,19 +344,19 @@ if ((Card "Primordial Tide") -notmatch "\+8% magic damage - Elementalist: every 
 # AVATAR: the keystone is the mechanic's, and the card says what it does.
 if ($registry -notmatch '"Elemental" => "Avatar",') { throw "The Elemental keystone is AVATAR." }
 $avatarCard = [regex]::Match($registry, '"Elemental" => "(KEYSTONE - AVATAR:[^"]+)"').Groups[1].Value
-if ($avatarCard -notmatch "your infusion lasts half again as long, and its element's effect is doubled" -or
-    $avatarCard -notmatch "the Inferno's blast \(up to the whole hit\), the Tidal Wave's freezes and its heal, the Cyclone's pierce and its haste, the Earthquake's shards and its stance" -or
-    (Const "AvatarDuration") -ne 1.5 -or (Const "AvatarEffect") -ne 2) {
-    throw "AVATAR's card: the infusion half again as long, its element's effect doubled -- the code's numbers."
+if ($avatarCard -notmatch "your infusion lasts a quarter longer, and its element's effect is doubled" -or
+    $avatarCard -notmatch "the Inferno's blast \(up to the whole hit\), the Tidal Wave's freezes and its heal, the Cyclone's pierce, the Earthquake's shards and its stance" -or
+    $avatarCard -match "haste" -or (Const "AvatarDuration") -ne 1.25 -or (Const "AvatarEffect") -ne 2) {
+    throw "AVATAR's card: the infusion a quarter longer, its element's effect doubled (never the haste) -- the code's numbers."
 }
 # Every doubled effect the card names reads AVATAR's Effect.
 if ($affinity -notmatch "private int Effect => InfusionAvatar \? ElementalAttunement\.AvatarEffect : 1;" -or
     $player -notmatch "public int EffectMult => InfusedAvatar \? ElementalAttunement\.AvatarEffect : 1;" -or
     $onHit -notmatch "float blast = System\.Math\.Min\(1f, Effect \*" -or $onHit -notmatch "Main\.rand\.NextFloat\(\) < Effect / \(float\)tideOneIn" -or
     $onHit -notmatch "int shards = Effect \*" -or $shape -notmatch "CyclonePierce \* Effect" -or
-    $player -notmatch "Player\.GetAttackSpeed\(DamageClass\.Magic\) \+= EffectMult \* \(ElementalAttunement\.CycloneCastSpeed" -or
+    $player -notmatch "Player\.GetAttackSpeed\(DamageClass\.Magic\) \+= ElementalAttunement\.CycloneCastSpeed" -or $player -match "EffectMult \* \(ElementalAttunement\.CycloneCastSpeed" -or
     $player -notmatch "Player\.statDefense \+= EffectMult \* \(ElementalAttunement\.QuakeDefense") {
-    throw "AVATAR doubles every effect its card names: the blast, the freezes, the heal, the pierce, the haste, the shards, the stance."
+    throw "AVATAR doubles every effect its card names -- the blast, the freezes, the heal, the pierce, the shards, the stance -- and never the Cyclone's haste."
 }
 $flat = [regex]::Match($keystones, 'case "Elemental":[\s\S]*?break;').Value
 if ($flat -match "Player\.") { throw "AVATAR lives in ElementalistPlayer and the affinity global: KeystonePlayer's Elemental case must add no flat stat." }

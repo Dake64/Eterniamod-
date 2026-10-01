@@ -216,13 +216,14 @@ namespace Eternia.Content.Players
                     break;
             }
 
-            // The infusion on you: the CYCLONE's haste, the EARTHQUAKE's stance. And it shows.
+            // The infusion on you: the CYCLONE's haste (AVATAR never doubles it: a Wind Elementalist
+            // cast 70% faster), the EARTHQUAKE's stance. And it shows.
             if (Infused)
             {
                 if (InfusedElement == ElementalAttunement.Wind)
                 {
-                    Player.GetAttackSpeed(DamageClass.Magic) += EffectMult * (ElementalAttunement.CycloneCastSpeed
-                        + (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCycloneCastSpeed : 0f));
+                    Player.GetAttackSpeed(DamageClass.Magic) += ElementalAttunement.CycloneCastSpeed
+                        + (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCycloneCastSpeed : 0f);
                 }
                 else if (InfusedElement == ElementalAttunement.Earth)
                 {
@@ -386,7 +387,7 @@ namespace Eternia.Content.Players
 
             if (!Infused)
             {
-                GainLink(ElementalAttunement.LinkForCast(item.mana) * LinkGain());
+                GainLink(ElementalAttunement.LinkForCast(item.useTime) * LinkGain());
             }
         }
 

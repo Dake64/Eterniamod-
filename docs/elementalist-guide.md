@@ -3,7 +3,8 @@
 Guía completa para jugar al Elementalista de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 01-10-2026: **rehecho (llega en la 0.8), EN PROGRESO hasta que se juegue.** El
+> Estado al 01-10-2026: **TERMINADO (llega en la 0.8)**, rehecho idea por idea por el dueño y con la
+> infusión equilibrada en peleas simuladas; lo que haya que arreglar lo dirán quienes lo jueguen. El
 > Elementalista tiene **UN solo elemento** ahora, de cuatro —Fuego, Agua, Viento o Tierra— y **lo
 > elige el árbol**: la cadena de la rama Elemental en la que más inviertes es tu elemento. Ya no hay
 > cambio de elemento. Su habilidad ya no es un Ultimate: cada hechizo llena tu **ENLACE ELEMENTAL**,
@@ -102,14 +103,14 @@ durante 5 s**. El equipo y los niveles lo alargan (§6, §10).
 
 | Qué | Cuánto |
 |---|---|
-| Cada hechizo que cuesta maná (cualquier arma mágica) | **2 + 0,1 por punto de maná**: 2,6 con la Ember Spark (6 de maná), 3 con un rayo de 10, 3,6 con el Heart of Gaia (16) |
+| Cada hechizo que cuesta maná (cualquier arma mágica) | **lo que tarda en lanzarse**: 10 s lanzando lo llenan, sea cual sea el bastón (3,7 por hechizo con uno de 22 ticks, 3 con uno de 18) |
 | Primordial Tide / set Attuner / la familia de accesorios | cada hechizo lo llena un **25 % / 25 % / 10 %** más |
 | Set Attuner | además, **+1 por segundo** solo |
 | Mientras corre la infusión | **no se llena**: la siguiente se gana después |
 | Tras una infusión | vuelve a 0 (el set Quintessence deja 20) |
 | Al morir | se vacía |
 
-Lanzando sin parar, de 8 a 15 segundos según el bastón lo llenan; lleno, tu elemento gira a tu
+Lanzando sin parar, 10 segundos lo llenan (menos con el equipo y el árbol); lleno, tu elemento gira a tu
 alrededor y suena una campanilla. Las armas que no gastan maná (las de maldición gastan Energía)
 **no lo llenan**.
 
@@ -121,17 +122,17 @@ fuerte (×1,45 en el 10): cuanto más tiempo sostienes tu elemento, más pega.
 
 **La INFUSIÓN** (Q con el Enlace lleno): durante **8 s** (10 desde Plantera, 12 desde Moon Lord:
 §6), **cada misil que lanzas** —con cualquier arma mágica, vanilla o del mod— lleva tu elemento:
-brilla, deja estela, cambia de forma y **pega más**: un **30 %** el Fuego, un **20 %** el Agua y el
-Viento, un **40 %** la Tierra; un 5 % más de eso por cada nivel de maestría, ×1,5 desde Plantera y
-×2 desde Moon Lord. La tecla **descansa 1 s** y el Enlace se gasta. Y cada elemento lo hace a su
+brilla, deja estela, cambia de forma y **pega más**: un **30 %** el Fuego y la Tierra, un **20 %** el
+Agua, un **10 %** el Viento (que además te hace lanzar más rápido); un 5 % más de eso por cada nivel
+de maestría, ×1,5 desde Plantera y ×2 desde Moon Lord. La tecla **descansa 1 s** y el Enlace se gasta. Y cada elemento lo hace a su
 manera:
 
 | Elemento | Infusión | Sus misiles | Además | Sus nodos |
 |---|---|---|---|---|
 | Fuego | **INFERNO** | +30 %, un 30 % más grandes, envueltos en fuego | cada golpe **explota**: **la mitad del golpe** a todo enemigo a **4 casillas** (que además arde), y el blanco arde con **Hellfire 3 s** | Pyromancer: la explosión se lleva el 65 % |
 | Agua | **MAREJADA** (TIDAL WAVE) | +20 %, un 15 % más grandes, atraviesan **2 enemigos más** | uno de cada **3** golpes **congela** a un enemigo menor 1 s; cada golpe **te cura un 1 % de tu vida** (tres veces por segundo como mucho) | Frozen Tide: congela uno de cada 2; Tidecaller: cura el doble |
-| Viento | **CYCLONE** | +20 %, un **60 % más rápidos**, **persiguen** al enemigo más cercano a 25 casillas, atraviesan **3 más** | tú lanzas un **25 % más rápido** | Tempest Winds: persiguen desde 35 casillas; Eye of the Storm: un 10 % más de lanzamiento |
-| Tierra | **EARTHQUAKE** | +40 %, un **40 % más grandes**, empujan el doble | rompen la armadura (**Ichor 5 s**) y **se astillan**: **un tercio del golpe** a los **3 enemigos más cercanos** a 5 casillas; tú, **+10 de defensa** | Tectonic: 5 astillas; Mountain Heart: 5 de defensa más |
+| Viento | **CYCLONE** | +10 %, un **60 % más rápidos**, **persiguen** al enemigo más cercano a 25 casillas, atraviesan **3 más** | tú lanzas un **25 % más rápido** | Tempest Winds: persiguen desde 35 casillas; Eye of the Storm: un 10 % más de lanzamiento |
+| Tierra | **EARTHQUAKE** | +30 %, un **40 % más grandes**, empujan el doble | rompen la armadura (**Ichor 5 s**) y **se astillan**: **un tercio del golpe** a los **3 enemigos más cercanos** a 5 casillas; tú, **+10 de defensa** | Tectonic: 5 astillas; Mountain Heart: 5 de defensa más |
 
 La penetración se suma a la que ya tiene el misil (los que atraviesan sin límite siguen igual). El
 CYCLONE no tuerce los misiles que guías con el cursor ni los que sostienes (rayos, prismas).
@@ -148,23 +149,27 @@ Inferno y las astillas del Terremoto son parte del golpe que diste. El set Quint
 Primordial Covenant hacen que la infusión sume un **25 % más** cada uno (el +30 % del Fuego pasa a
 +37,5 %, y a +45 % con los dos); el Nexus y el Covenant la alargan un 20 %.
 
-**AVATAR** (la keystone, §7): tu infusión **dura la mitad más** (12 s; 15 y 18 con los niveles) y
+**AVATAR** (la keystone, §7): tu infusión **dura un cuarto más** (10 s; 12,5 y 15 con los niveles) y
 **el efecto de su elemento se duplica** —no el daño extra de los misiles, sino lo que hace su
 elemento—:
 - **Fuego**: la explosión se lleva **el golpe entero**.
 - **Agua**: congela **dos de cada tres** (con Frozen Tide, todos), y cura **el doble**.
-- **Viento**: **6 enemigos más** atravesados, y lanzas un **50 % más rápido**.
+- **Viento**: **6 enemigos más** atravesados (la prisa del CYCLONE no se duplica).
 - **Tierra**: **6 astillas** (10 con Tectonic) y **+20 de defensa**.
 
 Se nota en el cuerpo: tu silueta se ilumina, y al infundir sale **AVATAR OF FIRE** (o el tuyo).
 
 ## 6. Los 3 niveles de tu mecánica (crecen con el mundo)
 
-| Nivel | Se desbloquea | Daño de la infusión | Duración | Enlace | Surge |
-|---|---|---|---|---|---|
-| **Despierta** | Muro de Carne | ×1 | 8 s | — | — |
-| **Profunda** | Plantera | **×1,5** | **10 s** | **+20 %** por hechizo | **+1 s** |
-| **Perfecta** | Moon Lord | **×2** | **12 s** | **+40 %** por hechizo | **+2 s** |
+| Nivel | Se desbloquea | Daño de la infusión | Duración | Surge |
+|---|---|---|---|---|
+| **Despierta** | Muro de Carne | ×1 | 8 s | — |
+| **Profunda** | Plantera | **×1,5** | **10 s** | **+1 s** |
+| **Perfecta** | Moon Lord | **×2** | **12 s** | **+2 s** |
+
+Los niveles **no llenan el Enlace más rápido**: alargan y refuerzan la infusión. (Hasta el balance
+del 01-10-2026 lo llenaban un 20 % y un 40 % más rápido, y al final del juego la infusión estaba
+encendida casi toda la pelea.)
 
 > 🔔 **Cómo te enteras:** al morir Plantera (y luego Moon Lord), unos dos segundos después se
 > repite la ceremonia del Despertar con el rótulo **YOUR MECHANIC DEEPENS** y la línea de lo que
@@ -199,7 +204,7 @@ normal; lo del elemento y la infusión es del Elementalista promovido.
 | **Mountain Heart** | 4 | +6 defensa · **10 % menos daño recibido** con un arma mágica en la mano · la ráfaga llega a 5 enemigos · **el EARTHQUAKE da 5 de defensa más** |
 | Elemental Surge | 4 | +6 % daño mágico · al apagarse tu infusión deja el SURGE: +20 % daño mágico 5 s |
 | **Primordial Tide** | 5 | +8 % daño mágico · **cada hechizo llena el Enlace un 25 % más** |
-| **Avatar** (keystone) | 6 | tu infusión **dura la mitad más y el efecto de su elemento se duplica** (§5) |
+| **Avatar** (keystone) | 6 | tu infusión **dura un cuarto más y el efecto de su elemento se duplica** (§5) |
 
 Toda la rama cuesta **57 puntos**; el camino más corto a AVATAR (Flux, tu cadena, Elemental Surge,
 Primordial Tide y la keystone) cuesta **27**.
@@ -247,8 +252,8 @@ promoción) a 1x: subieron el bastón de promoción (28 → 66), el Magma Tome (
 | Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 19 · 7 · 22 t | Viento | **Carom**: una cuchilla de aire que **rebota** en paredes y suelos, dos veces | **2 cuchillas de aire**, al 60 % cada una |
 | Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 26 · 8 · 30 t | Tierra | **Boulder**: una roca de granito lanzada en arco que **rueda** por el suelo y atraviesa 3 enemigos | una roca **el doble de grande** que atraviesa **6** |
 | Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 46 · 9 · 28 t | Fuego | **Hellfire**: un pegote de magma; su fuego es Hellfire | su Hellfire **se extiende** a todo enemigo a 5 casillas |
-| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cuatro, por turno | **Lore**: un orbe de tu elemento con la firma del **primer bastón** de ese elemento (las brasas, las esquirlas, el rebote o la roca) | **dos elementos** a la vez, el tuyo y el siguiente, al 75 % |
-| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 66 · 8 · 20 t | tu elemento | **Apprentice**: un dardo de tu elemento; cada uno que golpea **llena tu Enlace en 1** (no durante la infusión) | **dos rayos** a la vez, al 75 % |
+| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cuatro, por turno | **Lore**: un orbe de tu elemento con la firma del **primer bastón** de ese elemento (las brasas, las esquirlas, el rebote o la roca) | **dos elementos** a la vez, el tuyo y el siguiente, al 60 % |
+| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 66 · 8 · 20 t | tu elemento | **Apprentice**: un dardo de tu elemento; cada uno que golpea **llena tu Enlace en 1** (no durante la infusión) | **dos rayos** a la vez, al 60 % |
 | Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 75 · 10 · 22 t | Fuego | **Phoenix**: un ave de fuego que estalla en llamas, un tercio del golpe a los **5 enemigos más cercanos** a 5 casillas | el estallido **el doble de ancho** (10 casillas), por **dos tercios** del golpe, a 8 |
 | Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 82 · 11 · 24 t | Agua | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s | un cristal **el doble de grande**, y **cada golpe** congela a un menor |
 | Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 58 · 11 · 16 t | Viento | **Ricochet**: un orbe de tormenta que salta al siguiente enemigo, dos veces | salta **cinco veces** |
@@ -330,12 +335,12 @@ lanzando sin parar: cada misil es de tu elemento y tus bastones despiertan → a
   atraviesan; su CYCLONE hace que tus misiles persigan solos y que lances un 25 % más rápido: el
   elemento del que menos apunta.
 - **Tierra** para aguantar y contra manadas: +12 defensa, sin retroceso, 10 % menos daño con
-  Mountain Heart, y la ráfaga sobre los más cercanos; su EARTHQUAKE pega un 40 % más, les rompe la
+  Mountain Heart, y la ráfaga sobre los más cercanos; su EARTHQUAKE pega un 30 % más, les rompe la
   armadura (Ichor) y se astilla sobre los de al lado.
 
 **Contra un jefe:** el Fuego está hecho para eso — quema, pega más a lo que arde, y el INFERNO
-revienta también a las partes y los esbirros de alrededor. El EARTHQUAKE de la Tierra es la
-infusión que más pega (+40 %) y abre la ventana con Ichor; la MAREJADA del Agua te mantiene de pie.
+revienta también a las partes y los esbirros de alrededor. El EARTHQUAKE de la Tierra pega lo
+mismo que el INFERNO (+30 %) y abre la ventana con Ichor; la MAREJADA del Agua te mantiene de pie.
 **Guarda la infusión para la ventana de daño**: son ocho segundos lanzando sin parar. **Desde
 Plantera** pega ×1,5 y dura 10 s; **desde Moon Lord** ×2 y 12 s.
 
@@ -399,7 +404,7 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 ## 14. Progresión por jefe — HARDMODE
 
 > Ahora SÍ eres Elementalista: tienes tu elemento, el Enlace y la infusión. Los desbloqueos de tu
-> mecánica: **Profunda al matar Plantera** (la infusión ×1,5 y 10 s, un Enlace más rápido),
+> mecánica: **Profunda al matar Plantera** (la infusión ×1,5 y 10 s),
 > **Perfecta al matar Moon Lord** (×2 y 12 s). **Regla de oro:** lanza en tu elemento, e infunde
 > donde cuente.
 

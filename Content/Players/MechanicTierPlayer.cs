@@ -48,7 +48,8 @@ namespace Eternia.Content.Players
 
             var elementalist = Player.GetModPlayer<ElementalistPlayer>();
             elementalist.AccSurgeBonusTicks += window;
-            elementalist.AccLinkGain += gain;
+            // (The Link fills no faster: the tiers lengthen and strengthen the infusion instead --
+            // the balance pass of 2026-10-01, tools\sim_elemental_infusion.ps1.)
 
             // Lower reserve = the same army costs less of your maximum life.
             Player.GetModPlayer<NecromancerPlayer>().AccReserveMult *= slower;

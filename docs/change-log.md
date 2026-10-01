@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - El Elementalista, TERMINADO: la infusión balanceada en peleas simuladas
+
+- Objetivo: el dueño preguntó "cual seria la siguiente actualizacion entonces?" y eligió "Simular y
+  terminar (Recomendado)" para la 0.8 ("todavia no" para la 0.9): simular la infusión, arreglar lo
+  roto y dar el Elementalista por terminado, como el Mago Maldito.
+- Archivos principales: `tools/sim_elemental_infusion.ps1` (nuevo), `ElementalAttunement`,
+  `ElementalistPlayer`, `MechanicTierPlayer`, `AwakeningCeremony`, `PassiveRegistry` (AVATAR),
+  `ElementalSignature`, `ReleaseState`, las dos descripciones, `changelog.txt`, README, guías ES + EN,
+  `tools/discord.ps1` (el título de la guía), los borradores de Discord de la 0.8.
+- La simulación (tick a tick, un jefe, dos minutos, con y sin la tecla; referencia: el Burst tras su
+  balance, +18-31 % / +30-40 % / +71 % / +109 %) encontró la infusión bien al principio del
+  hardmode (+10-25 %) y rota al final: encendida el 83-87 % de la pelea y hasta +208 % (el Viento con
+  AVATAR lanzaba un 70 % más rápido). El Enlace se llenaba en 4 s con los bastones tardíos (rápidos y
+  caros) y los niveles lo llenaban un 20/40 % más rápido mientras la infusión duraba 20-24 s. El
+  bastón de promoción daba +45-70 % (despierto x1,5 y Enlace por golpe).
+- Cambios: el Enlace se llena por el tiempo lanzando (`LinkPerSecond` 10: diez segundos, con
+  cualquier bastón; era 2 + 0,1 por punto de maná); los niveles ya no lo llenan más rápido (alargan y
+  refuerzan la infusión); el Viento suma un 10 % (era 20 %; ya tiene la prisa del Ciclón) y la Tierra
+  un 30 % (era 40 %, superaba al Fuego, el elemento contra jefes); AVATAR alarga la infusión un cuarto
+  (era la mitad) y ya no duplica la prisa del Ciclón; los dos rayos del bastón de promoción y del
+  Sage despiertos van al 60 % (era 75 %). Ahora: +12-20 % al principio del hardmode (+26-37 % con el
+  bastón de promoción), +26-38 % tras Plantera, +53-74 % en Moon Lord, +88-125 % después; la
+  infusión, encendida la mitad de la pelea al principio y unos dos tercios al final.
+- TERMINADO: `ReleaseState.FinishedSubclasses` suma "Elementalist" (seis listas: tres de Guerrero y
+  tres de Mago); las descripciones lo pasan a READY, el CHANGELOG de la 0.8 lo dice, la 0.7 del
+  Workshop queda en una línea (7192 de 7900); README "Estado (0.8)"; las guías dicen TERMINADO; el
+  post de #guides ya no dirá "(in progress)" cuando se publique.
+- Verificación: compila (solo el aviso viejo); la suite pasa.
+- Pendiente: el dueño hace Build + Reload, publica la 0.8 y hace el `git push` (211 commits de
+  atraso); yo verifico la subida (tmod-inspect y las notas de Steam), actualizo #guides, anuncio la
+  0.8 (`docs/discord-posts/2026-10-01-0.8-announcement.md`) y hago el post de #mod-news con su póster
+  (`2026-10-01-elementalist-finished.md`) -- cada uno en seco primero y con su sí.
+
 ## 2026-10-01 - Cada bastón elemental, único y balanceado contra el vanilla
 
 - Objetivo: el dueño pidió "las armas hazlas unicas tambien para cada elemento y asi y

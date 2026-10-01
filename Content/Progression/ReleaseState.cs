@@ -22,6 +22,11 @@ namespace Eternia.Content.Progression
     // Ritualist, a signature for every curse weapon) and its Burst balanced in simulated fights
     // (tools/sim_cursed_burst.ps1). Ready, and the players say what still needs fixing: "deja que
     // el cursed mage este listo y ya luego me digan si tenemos que arreglarlo".
+    // 2026-10-01: the Elementalist joins, the third Mage -- reworked by the owner's ideas in one day
+    // (ONE element of four, chosen by the tree; the INFUSION the Elemental Link charges, which makes
+    // every missile your element's; every staff with a missile and a signature of its own) and its
+    // infusion balanced in simulated fights (tools/sim_elemental_infusion.ps1). Finished the way the
+    // Cursed Mage was: "Simular y terminar".
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -30,7 +35,8 @@ namespace Eternia.Content.Progression
             "Fighter",
             "Guardian",
             "Infinity Mage",
-            "Cursed Mage"
+            "Cursed Mage",
+            "Elementalist"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

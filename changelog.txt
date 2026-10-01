@@ -1,8 +1,9 @@
-0.8 -- the Elementalist reworked: one element, and its infusion
+0.8 -- the Elementalist is finished: one element, and its infusion
 
-- REWORKED (in progress): the ELEMENTALIST keeps ONE element now, and the tree chooses it: the
-  chain of the Elemental branch you feed most is your element. The Eternal tells you which when
-  he reads your soul; the Soul Reforge lets you choose again. No more switching.
+- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights: six subclasses are
+  ready -- tell us in the Discord what still needs fixing. It keeps ONE element now, and the tree
+  chooses it: the chain of the Elemental branch you feed most is your element. The Eternal tells
+  you which when he reads your soul; the Soul Reforge lets you choose again. No more switching.
 - FIRE is damage, for bosses: +12% magic damage, every hit burns, more against what burns.
   WATER is control and staying alive: every hit soaks and chills, some freeze a lesser foe, and
   you regenerate life. WIND is speed: cheaper and faster casting, faster projectiles that pierce
@@ -44,7 +45,10 @@
   elements every second cast, the Sage Scepter fires two elements, the Apprentice Staff two
   bolts.
 - ELEMENTAL SURGE: your infusion leaves +20% magic damage for 5 s as it fades. The keystone is
-  AVATAR: the infusion lasts half again as long and its element's effect doubles.
+  AVATAR: the infusion lasts a quarter longer and its element's effect doubles.
+- Balanced in simulated fights: ten seconds of casting fill the Link, whatever the staff, so the
+  infusion stays a window -- about half of a fight early on, two thirds at the end -- from +20%
+  damage early in Hardmode to about +100% after the Moon Lord.
 - The gear that sped the switch fills the Link faster and lengthens the Surge; the Quintessence
   set makes the infusion last longer and hit harder. The Grimoire of the Four Elements, the
   Quintessence crown and the family's gems carry the four elements.

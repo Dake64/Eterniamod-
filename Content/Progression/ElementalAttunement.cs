@@ -31,7 +31,7 @@ namespace Eternia.Content.Progression
     // cargue algo llamado enlace elemental ... cuando llegue al enlace elemental al 100 puedas
     // mejorar los misiles de manera visual y de daño, y esta habilidad afecta de diferente maneras a
     // todas las armas elementales"). Every spell that costs mana fills the Link -- any magic weapon
-    // -- by rhythm and by weight. Full, the SKILL KEY spends it on an INFUSION: for eight seconds
+    // -- by the time it takes to cast. Full, the SKILL KEY spends it on an INFUSION: for eight seconds
     // (ten after Plantera, twelve after the Moon Lord) every missile you cast is your element's --
     // bigger, harder, and its own way -- and the Link does not fill while it lasts:
     //   INFERNO     (Fire)   wreathed in fire, a third bigger, and it EXPLODES: half the hit onto
@@ -71,11 +71,13 @@ namespace Eternia.Content.Progression
         // --- The Elemental Link -----------------------------------------------------------
         public const float LinkMax = 100f;
 
-        // A cast: two, plus a tenth per point of mana it cost -- 3 for a 10-mana bolt, 4 for a
-        // 20-mana tome, 6 for a 40-mana staff. Casting without pause, about ten seconds of a
-        // cheap staff fills it, a little more of a heavy one.
-        public const float LinkBase = 2f;
-        public const float LinkPerMana = 0.1f;
+        // A cast fills it by the time it takes: ten seconds of casting fill it, whatever the staff
+        // -- 3.7 for a staff of 22 ticks, 3 for one of 18. It was two and a tenth per point of mana
+        // until the balance pass of 2026-10-01 (tools\sim_elemental_infusion.ps1): the late staves,
+        // quick and costly, filled it in four seconds while the infusion lasted twenty -- always on,
+        // not a window (the owner: "que eso dure solo un tiempo"). For the same reason the tiers no
+        // longer fill it faster: they lengthen and strengthen the infusion.
+        public const float LinkPerSecond = 10f;
 
         // --- Mastery: your element's level, from the casts made in it --------------------------
         // Level L takes MasteryStep x L x (L - 1) casts: 100 for the second, 1,000 for the fifth,
@@ -91,8 +93,10 @@ namespace Eternia.Content.Progression
         public const int InfusionTierTicks = 120;      // ...two more after Plantera and after the Moon Lord
         public const int InfusionRest = 60;            // the key rests a second after one
 
-        // What every infused missile hits harder by: Fire 30%, Water 20%, Wind 20%, Earth 40%.
-        public static readonly float[] InfusionDamage = { 0.30f, 0.20f, 0.20f, 0.40f };
+        // What every infused missile hits harder by: Fire 30%, Water 20%, Wind 10%, Earth 30%. Wind
+        // was 20% and Earth 40% until the balance pass: the Cyclone's haste multiplies on top of
+        // Wind's share, and Earth outhit Fire, the boss element.
+        public static readonly float[] InfusionDamage = { 0.30f, 0.20f, 0.10f, 0.30f };
 
         // INFERNO (Fire)
         public const float InfernoScale = 1.3f;
@@ -131,11 +135,13 @@ namespace Eternia.Content.Progression
         public const int QuakeDefense = 10;
         public const int MountainQuakeDefense = 5;         // Mountain Heart: 5 more
 
-        // AVATAR (the keystone): the infusion lasts half again as long, and its element's effect is
+        // AVATAR (the keystone): the infusion lasts a quarter longer, and its element's effect is
         // doubled -- the blast's share (up to the whole hit), the freeze's odds, the heal, the
-        // pierce, the haste, the shards, the stance. It made you your element for six seconds
-        // after the Ultimate until the infusion took the Ultimate's place.
-        public const float AvatarDuration = 1.5f;
+        // pierce, the shards, the stance. It made you your element for six seconds after the
+        // Ultimate until the infusion took the Ultimate's place; until the balance pass it lasted
+        // half again as long and doubled the Cyclone's haste too (a Wind Elementalist cast 70%
+        // faster, and the infusion ran four fifths of every fight).
+        public const float AvatarDuration = 1.25f;
         public const int AvatarEffect = 2;
 
         // ELEMENTAL SURGE: when the infusion fades, a last surge.
@@ -216,9 +222,10 @@ namespace Eternia.Content.Progression
             return level;
         }
 
-        public static float LinkForCast(int mana)
+        // The Link a cast fills: the time it takes (its use time, in ticks).
+        public static float LinkForCast(int useTime)
         {
-            return LinkBase + LinkPerMana * System.Math.Max(0, mana);
+            return LinkPerSecond * System.Math.Max(1, useTime) / 60f;
         }
 
         // The tier's hold on the infusion's damage: half again after Plantera, double after the
