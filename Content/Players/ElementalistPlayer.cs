@@ -21,20 +21,22 @@ namespace Eternia.Content.Players
     // THE ELEMENTALIST: ONE element (2026-10-01) -- the chain of the Elemental branch you fed most
     // (ElementFromTree). It reshapes every magic weapon (stats here; on-hit and projectile tweaks
     // in ElementalAffinityGlobalProjectile / ElementalAffinityGlobalItem); every spell that costs
-    // mana fills the CHARGE and raises your MASTERY; full, the skill key unleashes your element's
-    // ULTIMATE. Numbers and words live in ElementalAttunement.
+    // mana fills the ELEMENTAL LINK and raises your MASTERY; full, the skill key spends it on an
+    // INFUSION: for a while every missile you cast is your element's, bigger and harder and its own
+    // way, and the elemental staves awaken. Numbers and words live in ElementalAttunement.
     //
-    // It cycled five elements with the mode key until the owner chose to specialise it; the
-    // switch, its rest and the surge each switch gave are gone. The surge is the Ultimate's now
-    // (Elemental Surge), and the keystone AVATAR makes you your element for a few seconds.
+    // It cycled five elements with the mode key until the owner chose to specialise it, and the
+    // skill was an ULTIMATE -- a blast around you -- until the owner asked the same day for "que
+    // mejore los proyectiles de cada arma ... que se sienta como una mejora para el arma
+    // significativa". The surge comes when the infusion fades (Elemental Surge); the keystone
+    // AVATAR makes the infusion longer and its element's effect double.
     //
     // Both keys were read in PostUpdate until 2026-09-24 -- for every copy of every Elementalist
-    // on the client, so your key ran the others' Ultimates on your screen -- and the Ultimate had
-    // a key of its own (Z). The skill key is read in ProcessTriggers, where only the owner reads
-    // it, and the Ultimate is the Class Skill.
+    // on the client, so your key ran the others' skills on your screen. The skill key is read in
+    // ProcessTriggers, where only the owner reads it.
     //
-    // A failed press SAYS why (a silent key reads as "the key is broken"): on cooldown, not
-    // enough charge.
+    // A failed press SAYS why (a silent key reads as "the key is broken"): on cooldown, already
+    // infused, not enough Link.
     public class ElementalistPlayer : ModPlayer
     {
         // =================================================
@@ -59,54 +61,64 @@ namespace Eternia.Content.Players
         private float masteryRemainder;
 
         // =================================================
-        // THE SURGE AND THE AVATAR (both start at an Ultimate)
+        // THE ELEMENTAL LINK (the infusion's fuel)
         // =================================================
+
+        public float Link;
+
+        public const int MaxLink = 100;
+
+        public bool LinkFull => Link >= MaxLink;
+
+        // =================================================
+        // THE INFUSION, and the surge it leaves
+        // =================================================
+
+        public int InfusionTimer;
+        public int InfusionTicksTotal;
+
+        // The running infusion's element (yours when it began), whether AVATAR came with it, and
+        // how much harder its missiles hit.
+        public int InfusedElement;
+        public bool InfusedAvatar;
+        public float InfusionPowerNow;
+
+        public bool Infused => InfusionTimer > 0;
+
+        // AVATAR doubles the element's effect.
+        public int EffectMult => InfusedAvatar ? ElementalAttunement.AvatarEffect : 1;
 
         public int SurgeTimer;
-        public int AvatarTimer;
 
-        public bool Avatar => AvatarTimer > 0;
-
-        private int avatarHealCooldown;
-
-        // =================================================
-        // CHARGE (the Ultimate's fuel)
-        // =================================================
-
-        public float ElementCharge;
-
-        public const int MaxElementCharge = 100;
-
-        public bool ChargeFull => ElementCharge >= MaxElementCharge;
+        private int tideHealCooldown;
 
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
-        //   * AccMasteryGain     -- every cast counts this much more toward your mastery (0.5 =
-        //                           half again);
-        //   * AccSurgeBonusTicks -- ticks on the surge after an Ultimate;
-        //   * AccChargeGain      -- every cast charges this much more (0.2 = a fifth);
-        //   * AccChargeRegen     -- charge a second, filling on its own;
-        //   * AccUltimateDamage  -- the Ultimate hits this much harder;
-        //   * AccUltimateRadius  -- the Ultimate reaches this much further;
-        //   * AccChargeKeep      -- charge an Ultimate leaves behind (never more than half).
-        // The skill key is read in ProcessTriggers, BEFORE this tick's ResetEffects: an Ultimate
-        // fired there still sees the hooks the equipment set on the tick before.
+        //   * AccMasteryGain      -- every cast counts this much more toward your mastery;
+        //   * AccSurgeBonusTicks  -- ticks on the surge the infusion leaves;
+        //   * AccLinkGain         -- every cast fills the Link this much more (0.2 = a fifth);
+        //   * AccLinkRegen        -- Link a second, filling on its own;
+        //   * AccLinkKeep         -- Link an infusion leaves behind (never more than half);
+        //   * AccInfusionPower    -- the infused missiles hit this much harder (added to the share);
+        //   * AccInfusionDuration -- the infusion lasts this much longer.
+        // The skill key is read in ProcessTriggers, BEFORE this tick's ResetEffects: an infusion
+        // begun there still sees the hooks the equipment set on the tick before.
         public float AccMasteryGain;
         public int AccSurgeBonusTicks;
-        public float AccChargeGain;
-        public float AccChargeRegen;
-        public float AccUltimateDamage;
-        public float AccUltimateRadius;
-        public float AccChargeKeep;
+        public float AccLinkGain;
+        public float AccLinkRegen;
+        public float AccLinkKeep;
+        public float AccInfusionPower;
+        public float AccInfusionDuration;
 
         public override void ResetEffects()
         {
             AccMasteryGain = 0f;
             AccSurgeBonusTicks = 0;
-            AccChargeGain = 0f;
-            AccChargeRegen = 0f;
-            AccUltimateDamage = 0f;
-            AccUltimateRadius = 0f;
-            AccChargeKeep = 0f;
+            AccLinkGain = 0f;
+            AccLinkRegen = 0f;
+            AccLinkKeep = 0f;
+            AccInfusionPower = 0f;
+            AccInfusionDuration = 0f;
 
             Element = ElementFromTree();
         }
@@ -180,17 +192,16 @@ namespace Eternia.Content.Players
                     break;
 
                 case ElementalAttunement.Wind:
-                    float haste = Avatar ? ElementalAttunement.AvatarWindHaste : 0f;
                     Player.manaCost -= ElementalAttunement.WindManaCost;
-                    Player.GetAttackSpeed(DamageClass.Magic) += ElementalAttunement.WindCastSpeed + haste
+                    Player.GetAttackSpeed(DamageClass.Magic) += ElementalAttunement.WindCastSpeed
                         + (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCastSpeed : 0f);
-                    Player.moveSpeed += ElementalAttunement.WindMoveSpeed + haste;
+                    Player.moveSpeed += ElementalAttunement.WindMoveSpeed;
                     break;
 
                 case ElementalAttunement.Earth:
                     if (holdingMagic)
                     {
-                        Player.statDefense += ElementalAttunement.EarthDefense + (Avatar ? ElementalAttunement.AvatarEarthDefense : 0);
+                        Player.statDefense += ElementalAttunement.EarthDefense;
                         Player.noKnockback = true;
 
                         if (HasElementNode("Mountain Heart"))
@@ -201,18 +212,33 @@ namespace Eternia.Content.Players
                     break;
             }
 
-            // Elemental Surge: the Ultimate's afterglow, and the body shows it.
+            // The infusion on you: the CYCLONE's haste, the EARTHQUAKE's stance. And it shows.
+            if (Infused)
+            {
+                if (InfusedElement == ElementalAttunement.Wind)
+                {
+                    Player.GetAttackSpeed(DamageClass.Magic) += EffectMult * (ElementalAttunement.CycloneCastSpeed
+                        + (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCycloneCastSpeed : 0f));
+                }
+                else if (InfusedElement == ElementalAttunement.Earth)
+                {
+                    Player.statDefense += EffectMult * (ElementalAttunement.QuakeDefense
+                        + (HasElementNode("Mountain Heart") ? ElementalAttunement.MountainQuakeDefense : 0));
+                }
+
+                Player.armorEffectDrawShadow = true;
+
+                if (InfusedAvatar)
+                {
+                    Player.armorEffectDrawOutlines = true;
+                }
+            }
+
+            // Elemental Surge: the infusion's afterglow, and the body shows it.
             if (SurgeTimer > 0)
             {
                 Player.GetDamage(DamageClass.Magic) += ElementalAttunement.SurgeDamage;
                 Player.armorEffectDrawShadowSubtle = true;
-            }
-
-            // AVATAR: you are your element, and it shows.
-            if (Avatar)
-            {
-                Player.armorEffectDrawShadow = true;
-                Player.armorEffectDrawOutlines = true;
             }
         }
 
@@ -225,7 +251,7 @@ namespace Eternia.Content.Players
             if (!IsActiveElementalist())
             {
                 SurgeTimer = 0;
-                AvatarTimer = 0;
+                InfusionTimer = 0;
                 return;
             }
 
@@ -234,26 +260,30 @@ namespace Eternia.Content.Players
                 SurgeTimer--;
             }
 
-            if (avatarHealCooldown > 0)
+            if (tideHealCooldown > 0)
             {
-                avatarHealCooldown--;
+                tideHealCooldown--;
             }
 
-            if (AvatarTimer > 0)
+            if (InfusionTimer > 0)
             {
-                AvatarTimer--;
-                AvatarAura();
+                InfusionAura();
+
+                if (--InfusionTimer <= 0)
+                {
+                    EndInfusion();
+                }
             }
 
-            // The charge that fills on its own (the equipment's AccChargeRegen): the owner's, a
-            // sixtieth of it a tick.
-            if (Player.whoAmI == Main.myPlayer && AccChargeRegen > 0f)
+            // The Link that fills on its own (the equipment's AccLinkRegen): the owner's, a sixtieth
+            // of it a tick -- never while an infusion runs.
+            if (Player.whoAmI == Main.myPlayer && AccLinkRegen > 0f && !Infused)
             {
-                GainCharge(AccChargeRegen / 60f);
+                GainLink(AccLinkRegen / 60f);
             }
 
-            // The owner's body carries a ready Ultimate: the element swirls around you.
-            if (Player.whoAmI == Main.myPlayer && ChargeFull && Main.rand.NextBool(5))
+            // The owner's body carries a full Link: the element swirls around you.
+            if (Player.whoAmI == Main.myPlayer && LinkFull && !Infused && Main.rand.NextBool(5))
             {
                 Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(Element));
                 d.noGravity = true;
@@ -262,23 +292,23 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The AVATAR's body: the element pours off you, on every client.
-        private void AvatarAura()
+        // The infusion's body: the element pours off you, on every client.
+        private void InfusionAura()
         {
-            Color color = ElementColor(Element);
-            Lighting.AddLight(Player.Center, color.ToVector3() * 0.6f);
+            Color color = ElementColor(InfusedElement);
+            Lighting.AddLight(Player.Center, color.ToVector3() * (InfusedAvatar ? 0.7f : 0.45f));
 
-            if (Main.rand.NextBool(2))
+            if (Main.rand.NextBool(InfusedAvatar ? 1 : 2))
             {
-                Dust d = Dust.NewDustDirect(Player.position - new Vector2(4f, 4f), Player.width + 8, Player.height + 8, ElementDust(Element));
+                Dust d = Dust.NewDustDirect(Player.position - new Vector2(4f, 4f), Player.width + 8, Player.height + 8, ElementDust(InfusedElement));
                 d.noGravity = true;
                 d.velocity = new Vector2(Main.rand.NextFloat(-1.2f, 1.2f), Main.rand.NextFloat(-2.4f, -0.6f));
-                d.scale = 1.35f;
+                d.scale = InfusedAvatar ? 1.5f : 1.25f;
             }
         }
 
         // =================================================
-        // THE KEY: the skill key unleashes
+        // THE KEY: the skill key infuses
         // =================================================
 
         public override void ProcessTriggers(TriggersSet triggersSet)
@@ -290,7 +320,7 @@ namespace Eternia.Content.Players
 
             if (EterniaKeybinds.SkillKey.JustPressed)
             {
-                TryUltimate();
+                TryInfuse();
             }
         }
 
@@ -322,7 +352,7 @@ namespace Eternia.Content.Players
                 "Elementalist";
         }
 
-        // Whether an Elemental node is invested. The affinity globals and the Ultimate read the
+        // Whether an Elemental node is invested. The affinity globals and the infusion read the
         // element nodes by name.
         public bool HasElementNode(string node)
         {
@@ -332,19 +362,14 @@ namespace Eternia.Content.Players
             return stats.HasActivePassive(soul.ActiveSoul, node);
         }
 
-        private int SurgeDuration()
-        {
-            return ElementalAttunement.SurgeTicks + AccSurgeBonusTicks;
-        }
-
         // =================================================
-        // THE CHARGE AND THE MASTERY: every paid spell, any magic weapon
+        // THE LINK AND THE MASTERY: every paid spell, any magic weapon
         // =================================================
 
         // Read when the mana is actually paid, not when the key is pressed -- a cast refused for
-        // want of mana charges nothing. Until 2026-09-24 only the mod's own elemental bolts
-        // charged (on hit), so a vanilla staff never reached an Ultimate, and the mastery grew
-        // only from them too.
+        // want of mana fills nothing. Until 2026-09-24 only the mod's own elemental bolts charged
+        // (on hit), so a vanilla staff never reached the skill, and the mastery grew only from them
+        // too. The Link does not fill while an infusion runs: the next one is earned after it.
         public override void OnConsumeMana(Item item, int manaConsumed)
         {
             if (!IsActiveElementalist() || item == null || item.mana <= 0
@@ -354,29 +379,34 @@ namespace Eternia.Content.Players
             }
 
             GainMastery();
-            GainCharge(ElementalAttunement.ChargeForCast(item.mana) * ChargeGain());
+
+            if (!Infused)
+            {
+                GainLink(ElementalAttunement.LinkForCast(item.mana) * LinkGain());
+            }
         }
 
-        // How much more every cast charges: the equipment's share, and Primordial Tide's quarter.
-        private float ChargeGain()
+        // How much more every cast fills the Link: the equipment's share, and Primordial Tide's
+        // quarter.
+        private float LinkGain()
         {
-            return 1f + AccChargeGain
+            return 1f + AccLinkGain
                 + (HasElementNode("Primordial Tide") ? ElementalAttunement.PrimordialTideCharge : 0f);
         }
 
-        public bool GainCharge(float amount)
+        public bool GainLink(float amount)
         {
             if (!IsActiveElementalist() || amount <= 0f)
             {
                 return false;
             }
 
-            bool wasFull = ChargeFull;
+            bool wasFull = LinkFull;
 
-            ElementCharge = System.Math.Min(MaxElementCharge, ElementCharge + amount);
+            Link = System.Math.Min(MaxLink, Link + amount);
 
-            // Full: a chime once, so the charge filling is heard as well as seen.
-            if (!wasFull && ChargeFull && Player.whoAmI == Main.myPlayer)
+            // Full: a chime once, so the Link filling is heard as well as seen.
+            if (!wasFull && LinkFull && Player.whoAmI == Main.myPlayer)
             {
                 SoundEngine.PlaySound(SoundID.Item29 with { Volume = 0.5f, Pitch = 0.1f }, Player.position);
             }
@@ -384,11 +414,11 @@ namespace Eternia.Content.Players
             return true;
         }
 
-        // An Ultimate spends the charge; the equipment's AccChargeKeep leaves some behind, never
-        // more than half (the next Ultimate is always earned by casting).
-        public void ConsumeCharge()
+        // An infusion spends the Link; the equipment's AccLinkKeep leaves some behind, never more
+        // than half (the next infusion is always earned by casting).
+        public void ConsumeLink()
         {
-            ElementCharge = System.Math.Clamp(AccChargeKeep, 0f, MaxElementCharge / 2f);
+            Link = System.Math.Clamp(AccLinkKeep, 0f, MaxLink / 2f);
         }
 
         // A cast counts toward your element's mastery: one, and more with Elemental Flux and the
@@ -446,16 +476,20 @@ namespace Eternia.Content.Players
             return ElementalAttunement.LevelOf(CastsOf(element));
         }
 
-        // AVATAR in Water: a hit heals you, three times a second at most. The owner's.
-        public void TryAvatarHeal()
+        // The TIDAL WAVE's heal: an infused hit heals you, three times a second at most. The owner's.
+        public void TryTideHeal()
         {
-            if (!Avatar || avatarHealCooldown > 0 || Player.whoAmI != Main.myPlayer)
+            if (!Infused || InfusedElement != ElementalAttunement.Water || tideHealCooldown > 0 || Player.whoAmI != Main.myPlayer)
             {
                 return;
             }
 
-            avatarHealCooldown = ElementalAttunement.AvatarHealEvery;
-            Player.Heal(System.Math.Max(1, (int)(Player.statLifeMax2 * ElementalAttunement.AvatarHeal)));
+            tideHealCooldown = ElementalAttunement.TideHealEvery;
+
+            float share = ElementalAttunement.TideHeal * EffectMult
+                * (HasElementNode("Tidecaller") ? ElementalAttunement.TidecallerHealMult : 1);
+
+            Player.Heal(System.Math.Max(1, (int)(Player.statLifeMax2 * share)));
         }
 
         // =================================================
@@ -481,22 +515,29 @@ namespace Eternia.Content.Players
             EarthAffinity = tag.ContainsKey("EarthAffinity") ? tag.GetInt("EarthAffinity") : 0;
         }
 
-        // Death empties the charge and ends the surge and the avatar: no Ultimate waiting at the
+        // Death empties the Link and ends the infusion and the surge: no infusion waiting at the
         // spawn point.
         public override void Kill(double damage, int hitDirection, bool pvp, Terraria.DataStructures.PlayerDeathReason damageSource)
         {
-            ElementCharge = 0f;
+            Link = 0f;
+            InfusionTimer = 0;
             SurgeTimer = 0;
-            AvatarTimer = 0;
         }
 
         // =================================================
-        // THE ULTIMATE (the skill key, at a full charge)
+        // THE INFUSION (the skill key, at a full Link)
         // =================================================
 
-        private void TryUltimate()
+        private void TryInfuse()
         {
             var skill = Player.GetModPlayer<SkillPlayer>();
+
+            if (Infused)
+            {
+                Announce($"{ElementalAttunement.InfusionNames[InfusedElement]} {InfusionTimer / 60f:0.0} s", ElementColor(InfusedElement));
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
 
             if (!skill.CanUseSkill())
             {
@@ -505,223 +546,75 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            if (!ChargeFull)
+            if (!LinkFull)
             {
-                Announce($"CHARGE {(int)ElementCharge}/{MaxElementCharge}", ElementColor(Element));
+                Announce($"LINK {(int)Link}/{MaxLink}", ElementColor(Element));
                 SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
                 return;
             }
 
-            Ultimate();
+            Infuse();
         }
 
-        // Your element's Ultimate: real damage to everything around you, grown by your mastery and
-        // the tier, plus the element's own effect. The owner strikes (the strikes sync themselves)
-        // and heals; every client plays the ceremony; every ally a Tidal Wave reaches heals itself.
-        public void Ultimate()
+        // Your element infuses every missile you cast: for the tier's seconds (longer with the
+        // equipment and AVATAR), at your element's share of damage grown by your mastery and the
+        // tier. The owner decides; every client sees it.
+        public void Infuse()
         {
             int element = Element;
             int tier = MechanicTier.Current();
             bool avatar = HasElementNode(PassiveRegistry.KeystoneName("Elemental"));
 
-            float reach = ReachOf(element, ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius));
-            float heal = element == ElementalAttunement.Water ? TideHealShare() : 0f;
+            int ticks = (int)(ElementalAttunement.InfusionTicksFor(tier) * (1f + AccInfusionDuration)
+                * (avatar ? ElementalAttunement.AvatarDuration : 1f));
+            float power = ElementalAttunement.InfusionPower(element, LevelOf(element), tier, AccInfusionPower);
 
-            Player.GetModPlayer<SkillPlayer>().SetCooldown(ElementalAttunement.UltimateRest);
-            ConsumeCharge();
-
-            if (Player.whoAmI == Main.myPlayer)
-            {
-                Unleash(element, UltimateDamageOf(element, tier), reach);
-
-                if (heal > 0f)
-                {
-                    Player.Heal(System.Math.Max(1, (int)(Player.statLifeMax2 * heal)));
-                }
-            }
-
-            // Elemental Surge: the Ultimate's afterglow. AVATAR: your element, for a while.
-            if (HasElementNode("Elemental Surge"))
-            {
-                SurgeTimer = SurgeDuration();
-            }
-
-            if (avatar)
-            {
-                AvatarTimer = ElementalAttunement.AvatarTicks;
-            }
-
-            UltimateCeremony(element, avatar, reach);
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(ElementalAttunement.InfusionRest);
+            ConsumeLink();
+            BeginInfusion(element, avatar, ticks, power);
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                ElementalAttunementUI.FireUltimate(element, tier, LevelOf(element), avatar, Player.Center);
+                ElementalAttunementUI.FireInfusion(element, tier, LevelOf(element), avatar, Player.Center);
 
-                // The other clients see the same Ultimate on their copy of you (MP sync).
+                // The other clients see the same infusion on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
-                    SendUltimate(Mod, Player.whoAmI, element, avatar, reach, heal, ignoreClient: -1);
+                    SendInfusion(Mod, Player.whoAmI, element, avatar, ticks, power, ignoreClient: -1);
                 }
             }
         }
 
-        // The Ultimate's damage: your mastery and the tier, and the equipment.
-        private int UltimateDamageOf(int element, int tier)
+        private void BeginInfusion(int element, bool avatar, int ticks, float power)
         {
-            return (int)(ElementalAttunement.UltimateDamage(LevelOf(element), tier) * (1f + AccUltimateDamage));
+            InfusedElement = element;
+            InfusedAvatar = avatar;
+            InfusionPowerNow = power;
+            InfusionTimer = ticks;
+            InfusionTicksTotal = ticks;
+
+            InfusionCeremony(element, avatar);
         }
 
-        // The Ultimate's reach: the tier's and the equipment's; Tempest Winds carries the Cyclone
-        // further.
-        private float ReachOf(int element, float reach)
+        // The infusion fades: Elemental Surge leaves its afterglow.
+        private void EndInfusion()
         {
-            return element == ElementalAttunement.Wind && HasElementNode("Tempest Winds")
-                ? reach * ElementalAttunement.TempestWindsReach
-                : reach;
-        }
+            InfusionTimer = 0;
 
-        // The share of their max life a Tidal Wave gives back: a tenth, a fifth with Tidecaller.
-        private float TideHealShare()
-        {
-            return ElementalAttunement.TideHeal * (HasElementNode("Tidecaller") ? ElementalAttunement.TidecallerHealMult : 1);
-        }
-
-        private void Unleash(int element, int damage, float radius)
-        {
-            switch (element)
+            if (HasElementNode("Elemental Surge"))
             {
-                case ElementalAttunement.Fire:
-                    Inferno(damage, radius);
-                    break;
-                case ElementalAttunement.Water:
-                    TidalWave(damage, radius);
-                    break;
-                case ElementalAttunement.Wind:
-                    Cyclone(damage, radius);
-                    break;
-                default:
-                    Earthquake(damage, radius);
-                    break;
+                SurgeTimer = ElementalAttunement.SurgeTicks + AccSurgeBonusTicks;
             }
-        }
 
-        // Everything the Ultimate can reach: hostile, hittable, not a critter.
-        private bool InReach(NPC npc, float radius)
-        {
-            return npc.active && !npc.friendly && !npc.dontTakeDamage && !npc.CountsAsACritter
-                && Vector2.Distance(Player.Center, npc.Center) <= radius;
-        }
-
-        private void Strike(NPC npc, int damage)
-        {
-            npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
-        }
-
-        // INFERNO: everything in reach struck and set ablaze with Hellfire; a boss takes half again
-        // as much (the boss Ultimate, since the Thunderstorm went with Lightning). Pyromancer: 30%
-        // harder.
-        private void Inferno(int damage, float radius)
-        {
-            if (HasElementNode("Pyromancer"))
+            if (Player.whoAmI == Main.myPlayer)
             {
-                damage = (int)(damage * ElementalAttunement.PyromancerInfernoMult);
-            }
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (!InReach(npc, radius))
-                {
-                    continue;
-                }
-
-                Strike(npc, npc.boss ? (int)(damage * ElementalAttunement.InfernoBossMult) : damage);
-                npc.AddBuff(BuffID.OnFire3, ElementalAttunement.InfernoBurnTicks);
+                CombatText.NewText(Player.Hitbox, ElementColor(InfusedElement) * 0.8f, "INFUSION FADES");
             }
         }
 
-        // TIDAL WAVE: everything in reach struck, soaked and frostbitten; lesser foes frozen solid,
-        // bosses chilled deep. Frozen Tide: the freeze and the chill hold twice as long. (The heal
-        // is the Ultimate's: yours here, every ally's on its own client.)
-        private void TidalWave(int damage, float radius)
-        {
-            int hold = HasElementNode("Frozen Tide") ? ElementalAttunement.FrozenTideHoldMult : 1;
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (!InReach(npc, radius))
-                {
-                    continue;
-                }
-
-                Strike(npc, damage);
-                npc.AddBuff(BuffID.Wet, ElementalAttunement.TideSoakTicks);
-                npc.AddBuff(BuffID.Frostburn2, ElementalAttunement.TideFrostbiteTicks);
-
-                if (npc.boss)
-                {
-                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.TideChillTicks * hold);
-                }
-                else
-                {
-                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.TideFreezeTicks * hold);
-                }
-            }
-        }
-
-        // CYCLONE: everything in reach struck; lesser foes blasted away and confused; you run
-        // faster for a while. Tempest Winds: it reaches 25% further (ReachOf). Eye of the Storm:
-        // half again as hard.
-        private void Cyclone(int damage, float radius)
-        {
-            int struck = (int)(damage * ElementalAttunement.CycloneMult
-                * (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCycloneMult : 1f));
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (!InReach(npc, radius))
-                {
-                    continue;
-                }
-
-                Strike(npc, struck);
-
-                if (!npc.boss)
-                {
-                    Vector2 away = npc.Center - Player.Center;
-                    npc.velocity = (away == Vector2.Zero ? Vector2.UnitX : Vector2.Normalize(away)) * ElementalAttunement.CycloneKnockback
-                        + new Vector2(0f, -4f);
-                    npc.netUpdate = true;
-                    npc.AddBuff(BuffID.Confused, ElementalAttunement.CycloneConfuseTicks);
-                }
-            }
-
-            Player.AddBuff(BuffID.Swiftness, ElementalAttunement.CycloneHasteTicks);
-        }
-
-        // EARTHQUAKE: everything in reach struck harder, its armour shattered. Tectonic: 30% harder.
-        private void Earthquake(int damage, float radius)
-        {
-            float mult = ElementalAttunement.QuakeMult
-                * (HasElementNode("Tectonic") ? ElementalAttunement.TectonicQuakeMult : 1f);
-
-            int struck = (int)(damage * mult);
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (!InReach(npc, radius))
-                {
-                    continue;
-                }
-
-                Strike(npc, struck);
-                npc.AddBuff(BuffID.Ichor, ElementalAttunement.QuakeIchorTicks);
-            }
-        }
-
-        // The world side of the Ultimate, on every client: the element's sound, the ring thrown
-        // out to the Ultimate's own edge (you SEE the reach), the element's particles, the word.
-        // AVATAR adds a white flash and its own word.
-        private void UltimateCeremony(int element, bool avatar, float reach)
+        // The world side of the infusion, on every client: the element's sound, a ring and its
+        // particles, the word. AVATAR adds a white flash and its own word.
+        private void InfusionCeremony(int element, bool avatar)
         {
             Color color = ElementColor(element);
 
@@ -736,9 +629,9 @@ namespace Eternia.Content.Players
             SoundEngine.PlaySound(sound with { Volume = 0.9f, Pitch = -0.2f }, Player.Center);
 
             ParticleBursts.Flash(Player.Center, color, 1, 5, 18);
-            ElementBurst(element, reach, 30, 24);
+            ElementBurst(element, 140f, 28, 24);
 
-            Announce(ElementalAttunement.UltimateNames[element], color);
+            Announce(ElementalAttunement.InfusionNames[element], color);
 
             if (avatar)
             {
@@ -748,8 +641,7 @@ namespace Eternia.Content.Players
             }
         }
 
-        // Your element's burst around you: its ring out to its reach, its sparks, its particles and
-        // its dust.
+        // Your element's burst around you: its ring, its sparks, its particles and its dust.
         private void ElementBurst(int element, float radius, int ringLife, int amount)
         {
             Color color = ElementColor(element);
@@ -775,47 +667,31 @@ namespace Eternia.Content.Players
             }
         }
 
-        // --- Multiplayer: the Ultimate on every screen -----------------------------------------
-        // The owner strikes (the strikes sync themselves) and sends the element, whether AVATAR
-        // came with it, the reach and the share of life a Tidal Wave gives back; the server
-        // relays; every other copy plays the same ceremony, and every client whose player the
-        // wave reaches heals it. A remote copy never strikes.
-        public static void SendUltimate(Mod mod, int who, int element, bool avatar, float reach, float heal, int ignoreClient)
+        // --- Multiplayer: the infusion on every screen -------------------------------------------
+        // The owner decides and sends the element, whether AVATAR came with it, how long it lasts
+        // and how hard it hits; the server relays; every other copy plays the same ceremony and
+        // wears the same aura. The missiles carry their own infusion (ElementalAffinityGlobalProjectile
+        // syncs it), and the hits are the owner's.
+        public static void SendInfusion(Mod mod, int who, int element, bool avatar, int ticks, float power, int ignoreClient)
         {
             ModPacket packet = mod.GetPacket();
             packet.Write((byte)EterniaMessageType.ElementalUltimate);
             packet.Write((byte)who);
             packet.Write((byte)element);
             packet.Write(avatar);
-            packet.Write(reach);
-            packet.Write(heal);
+            packet.Write(ticks);
+            packet.Write(power);
             packet.Send(-1, ignoreClient);
         }
 
-        public void ReceiveUltimate(int element, bool avatar, float reach, float heal)
+        public void ReceiveInfusion(int element, bool avatar, int ticks, float power)
         {
             if (Player.whoAmI == Main.myPlayer || element < 0 || element >= ElementalAttunement.Count)
             {
                 return;
             }
 
-            if (avatar)
-            {
-                AvatarTimer = ElementalAttunement.AvatarTicks;
-            }
-
-            UltimateCeremony(element, avatar, reach);
-
-            // A Tidal Wave heals every ally it reaches: each client its own player.
-            if (heal > 0f && Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                Player me = Main.LocalPlayer;
-
-                if (me.active && !me.dead && Vector2.Distance(me.Center, Player.Center) <= reach)
-                {
-                    me.Heal(System.Math.Max(1, (int)(me.statLifeMax2 * heal)));
-                }
-            }
+            BeginInfusion(element, avatar, ticks, power);
         }
 
         // Dramatic = bigger, bolder combat text that flies up over the player -- impossible

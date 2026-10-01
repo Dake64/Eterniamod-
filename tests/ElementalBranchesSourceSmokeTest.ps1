@@ -149,12 +149,15 @@ foreach ($route in @("Elemental", "Curse", "Infinity")) {
 }
 
 # --- 6. The nodes sharpen your element, read by name -----------------------------------------------
-foreach ($node in @("Ember Fury", "Pyromancer", "Wildfire", "Undertow", "Frozen Tide", "Gale Force", "Tremor", "Tectonic", "Mountain Heart")) {
+# The element on every hit and the infusion's blow are the global's (since the infusion took the
+# Ultimate's place, 2026-10-01, the masteries sharpen the infusion there); what you carry is the
+# player's.
+foreach ($node in @("Ember Fury", "Pyromancer", "Wildfire", "Undertow", "Frozen Tide", "Gale Force", "Tremor", "Tectonic", "Mountain Heart", "Tempest Winds")) {
     if ($proj -notmatch ('HasElementNode\("' + [regex]::Escape($node) + '"\)')) {
         throw "The affinity global should let '$node' sharpen its element."
     }
 }
-foreach ($node in @("Tidecaller", "Eye of the Storm", "Mountain Heart", "Elemental Surge", "Elemental Flux", "Primordial Tide", "Pyromancer", "Frozen Tide", "Tempest Winds", "Tectonic")) {
+foreach ($node in @("Tidecaller", "Eye of the Storm", "Mountain Heart", "Elemental Surge", "Elemental Flux", "Primordial Tide")) {
     if ($player -notmatch ('HasElementNode\("' + [regex]::Escape($node) + '"\)')) {
         throw "ElementalistPlayer should read '$node'."
     }

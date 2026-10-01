@@ -24,7 +24,8 @@ The guides below are the Spanish originals.*
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
   avanzada es la tercera del Mago, el **Elementalista**, rehecho para la 0.8: un solo elemento de
   cuatro (Fuego, Agua, Viento o Tierra), elegido por la cadena del árbol que más alimentas, con su
-  carga, su Ultimate y la keystone AVATAR; falta jugarlo.
+  Enlace Elemental, la infusión que hace de tus misiles los de tu elemento y despierta los
+  bastones, y la keystone AVATAR; falta jugarlo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -39,7 +40,7 @@ The guides below are the Spanish originals.*
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | La cuarta subclase terminada: el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Elementalista](docs/elementalist-guide.md) | En proceso (rehecho para la 0.8, sin jugar): tu elemento, elegido por el árbol, la carga y los Ultimates, AVATAR, los 15 bastones y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Elementalista](docs/elementalist-guide.md) | En proceso (rehecho para la 0.8, sin jugar): tu elemento, elegido por el árbol, el Enlace Elemental y la infusión, AVATAR, los 15 bastones, sus firmas y cómo despiertan, armaduras, accesorios, árbol y jefe a jefe |
 
 Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.

@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Accessories
 {
     // Hardmode: the MASTERY half of the element family -- the Attunement Charm cut into a prism:
     // your element's mastery grows half again as fast; with the Charm's share, every cast charges
-    // the Ultimate a tenth more. The Primal Convergence is the other half (the Surge). (It made
+    // the Link a tenth more. The Primal Convergence is the other half (the Surge). (It made
     // element switching almost instant until 2026-10-01, when the Elementalist kept one element.)
     public class ElementalPrism : MageAccessory
     {
@@ -23,7 +23,7 @@ namespace Eternia.Content.Items.Accessories
 
             // The Charm's share
             player.GetDamage(DamageClass.Magic) += 0.05f;
-            elem.AccChargeGain += 0.10f;
+            elem.AccLinkGain += 0.10f;
 
             // The Prism's own
             player.GetDamage(DamageClass.Magic) += 0.04f;

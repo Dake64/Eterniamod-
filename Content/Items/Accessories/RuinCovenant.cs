@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Accessories
     // a curse accessory is since 2026-09-30, Corruption and a curse (95 worn Corruption, a tenth
     // of your speed, a quarter of your potions' healing, 30 of your life); the Grimoire's is
     // everything it gives (+14% magic damage, +60 mana, 35 more Corruption for you, and its gifts
-    // to the other Mages -- the Elementalist's switch and Surge, the Necromancer's toll, the
+    // to the other Mages -- the Elementalist's mastery and Surge, the Necromancer's toll, the
     // Infinity Mage's well -- so it stays a capstone whichever subclass you took). Three slots
     // become one; that is the reward. (Its own gift was the Collapse draining at half the rate,
     // and the stone's old bonuses rode along: +14% magic damage, the Burst's, a Cursed Energy a

@@ -10,6 +10,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int Element => 0;
 
+        // Awakened (the Elementalist's infusion): the spark leaps to one more foe.
+        public override int AwakenedSignature => ElementalSignature.Leap;
+
         public override void SetDefaults() =>
             SetElementalDefaults(15, 18, 7, ItemRarityID.Blue, 15f);
 

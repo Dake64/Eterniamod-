@@ -48,7 +48,7 @@ namespace Eternia.Content.Players
 
             var elementalist = Player.GetModPlayer<ElementalistPlayer>();
             elementalist.AccSurgeBonusTicks += window;
-            elementalist.AccChargeGain += gain;
+            elementalist.AccLinkGain += gain;
 
             // Lower reserve = the same army costs less of your maximum life.
             Player.GetModPlayer<NecromancerPlayer>().AccReserveMult *= slower;

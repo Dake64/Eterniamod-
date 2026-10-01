@@ -7,11 +7,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // POST-GOLEM -- ELEMENTALIST (the Ultimate), the last rung and the definitive set before the
-    // Moon Lord. Attuner fed the CHARGE, Prismatic the FLOW between the elements; this one is the
-    // ULTIMATE: it hits a quarter harder, reaches further, and leaves a fifth of the charge
-    // behind, so the next one comes sooner. Boundless's place in the Infinity Mage's ladder,
-    // Ruinsworn's in the Cursed Mage's.
+    // POST-GOLEM -- ELEMENTALIST (the infusion), the last rung and the definitive set before the
+    // Moon Lord. Attuner feeds the LINK, Prismatic the MASTERY; this one is the INFUSION: its
+    // missiles hit a quarter harder, it lasts longer, and it leaves a fifth of the Link behind, so
+    // the next one comes sooner (it was the Ultimate's -- harder, further -- until the infusion
+    // took its place, 2026-10-01). Boundless's place in the Infinity Mage's ladder, Ruinsworn's in
+    // the Cursed Mage's.
     //
     // A gold circlet with five points, each lit in its element -- fire, ice, lightning, wind,
     // earth, the order of the gems over your head, the storm the tallest -- over a sapphire robe
@@ -49,7 +50,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Your Ultimate hits 25% harder, reaches 15% further and leaves 20 charge behind";
+            player.setBonus = "Your infused missiles hit 25% harder, the infusion lasts 15% longer, and it leaves 20 Link behind";
 
             var elem = player.GetModPlayer<ElementalistPlayer>();
 
@@ -58,9 +59,9 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            elem.AccUltimateDamage += 0.25f;
-            elem.AccUltimateRadius += 0.15f;
-            elem.AccChargeKeep += 20f;
+            elem.AccInfusionPower += 0.25f;
+            elem.AccInfusionDuration += 0.15f;
+            elem.AccLinkKeep += 20f;
         }
 
         public override void AddRecipes() =>

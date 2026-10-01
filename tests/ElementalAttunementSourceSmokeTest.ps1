@@ -2,23 +2,26 @@ $ErrorActionPreference = "Stop"
 
 # THE ELEMENTALIST'S ATTUNEMENT. What the audits found and this pins shut:
 #   2026-09-24 (the Elementalist pass)
-#   * Both keys -- the element switch and the Ultimate (Z, a key of its own) -- were read in
+#   * Both keys -- the element switch and the skill (Z, a key of its own) -- were read in
 #     PostUpdate, for every copy of every Elementalist on the client: your Z ran the others'
-#     Ultimates on your screen. The Ultimate is the Class Skill, read in ProcessTriggers.
+#     skills on your screen. The skill is the Class Skill, read in ProcessTriggers.
 #   * The charge filled only from the mod's own elemental bolts (on hit): every spell that costs
-#     mana charges it now, and raises the mastery.
-#   * The Ultimates did little (a burn, a Frostburn and a nudge, a fixed 120): real damage now,
-#     grown by mastery and tier.
+#     mana fills it now, and raises the mastery.
 #   * The chill and the freeze were vanilla's Chilled / Frozen: PLAYER debuffs, which an NPC does
 #     not have. Eternia's own NPC debuffs now.
 #   2026-10-01 (ONE element: "que el elementalista se especialice solo en un elemento")
 #   * Four elements -- Fire, Water, Wind, Earth -- and YOUR element is the chain of the Elemental
 #     branch fed most. No switch, no mode key: the skill key alone.
 #   * The mastery filled in minutes (fifty casts a level): MasteryStep x L x (L - 1) casts now.
-#   * The Thunderstorm went with Lightning; the INFERNO hits bosses half again as hard; Water's
-#     TIDAL WAVE heals you and every ally it reaches (each on its own client).
-#   * The surge is the Ultimate's (Elemental Surge), and the keystone is AVATAR: your element, worn,
-#     for six seconds (it was CATACLYSM, all five Ultimates at once).
+#   2026-10-01 (THE INFUSION: "que mejore los proyectiles de cada arma ... que se sienta como una
+#   mejora para el arma significativa", then "enlace elemental ... cuando llegue al 100 puedas
+#   mejorar los misiles de manera visual y de daño")
+#   * The skill is no blast any more (the ULTIMATE went): every spell fills the ELEMENTAL LINK,
+#     and full, the skill key INFUSES every missile you cast for eight seconds (ten, twelve with
+#     the tiers) -- bigger, harder, its element's own way. The Link does not fill while it runs.
+#     The infused missiles carry the mark to every client; their blows are the owner's.
+#   * The surge comes as the infusion fades (Elemental Surge); the keystone AVATAR makes the
+#     infusion last half again as long and its element's effect double.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
@@ -57,39 +60,47 @@ function Const($name) {
 # --- 1. The key: the skill key alone, read where only the owner reads it -------------------------------
 $triggers = Get-Block $player "public override void ProcessTriggers(TriggersSet triggersSet)"
 if ($triggers -notmatch "if \(!IsActiveElementalist\(\)\)" -or
-    $triggers -notmatch "EterniaKeybinds\.SkillKey\.JustPressed\)\s*\{\s*TryUltimate\(\);") {
-    throw "The Ultimate (the Class Skill) must be read in ProcessTriggers."
+    $triggers -notmatch "EterniaKeybinds\.SkillKey\.JustPressed\)\s*\{\s*TryInfuse\(\);") {
+    throw "The infusion (the Class Skill) must be read in ProcessTriggers."
 }
 if ($triggers -match "ChangeNote|TrySwitch") { throw "There is no element switch since 2026-10-01: the mode key does nothing for the Elementalist." }
 $post = Get-Block $player "public override void PostUpdate()"
-if ($post -match "JustPressed|TryUltimate") {
+if ($post -match "JustPressed|TryInfuse") {
     throw "PostUpdate runs for every copy of every player: the Elementalist's key must never be read there."
 }
-if ($keybinds -match "UltimateKey") {
-    throw "The Ultimate has no key of its own: it is the Class Skill."
+if ($keybinds -match "UltimateKey") { throw "The skill has no key of its own: it is the Class Skill." }
+$try = Get-Block $player "private void TryInfuse()"
+if ($try -notmatch 'if \(Infused\)' -or $try -notmatch 'Announce\("ON COOLDOWN"' -or $try -notmatch 'Announce\(\$"LINK ') {
+    throw "A refused infusion must say why: one already runs, ON COOLDOWN, or the Link it still lacks."
 }
-$try = Get-Block $player "private void TryUltimate()"
-if ($try -notmatch 'Announce\("ON COOLDOWN"' -or $try -notmatch 'Announce\(\$"CHARGE ') {
-    throw "A refused Ultimate must say why: ON COOLDOWN, or the charge it still lacks."
+if ($player -match "private void (Unleash|Inferno|TidalWave|Cyclone|Earthquake|Thunderstorm|Blizzard)\(" -or $player -match "public void Ultimate\(\)|TryUltimate") {
+    throw "The Ultimate's blast is gone: the infusion took its place (2026-10-01)."
 }
 
-# --- 2. The charge and the mastery: every paid spell, any magic weapon -------------------------
+# --- 2. The Link and the mastery: every paid spell, any magic weapon -------------------------
 $consume = Get-Block $player "public override void OnConsumeMana(Item item, int manaConsumed)"
 if ($consume -notmatch "item\.mana <= 0" -or $consume -notmatch "CountsAsClass\(DamageClass\.Magic\)" -or
     $consume -notmatch "GainMastery\(\);" -or
-    $consume -notmatch "GainCharge\(ElementalAttunement\.ChargeForCast\(item\.mana\) \* ChargeGain\(\)\);") {
-    throw "Every spell that costs mana -- any magic weapon -- must charge the Ultimate and raise your mastery."
+    $consume -notmatch "if \(!Infused\)\s*\{\s*GainLink\(ElementalAttunement\.LinkForCast\(item\.mana\) \* LinkGain\(\)\);") {
+    throw "Every spell that costs mana -- any magic weapon -- must raise your mastery, and fill the Link unless an infusion runs."
 }
-$gain = Get-Block $player "private float ChargeGain()"
-if ($gain -notmatch "return 1f \+ AccChargeGain") { throw "The equipment's AccChargeGain must speed the charge." }
+if ((Const "LinkBase") -ne 2 -or (Const "LinkPerMana") -ne 0.1 -or $numbers -notmatch "return LinkBase \+ LinkPerMana \* System\.Math\.Max\(0, mana\);") {
+    throw "A cast fills the Link by two, and a tenth per point of mana it cost."
+}
+$gain = Get-Block $player "private float LinkGain()"
+if ($gain -notmatch "return 1f \+ AccLinkGain") { throw "The equipment's AccLinkGain must speed the Link." }
 $reset = Get-Block $player "public override void ResetEffects()"
-if ($reset -notmatch "AccChargeRegen = 0f;" -or $reset -notmatch "AccChargeKeep = 0f;" -or $reset -notmatch "AccMasteryGain = 0f;") { throw "The equipment hooks reset every tick: the equipment re-applies them." }
-if ($post -notmatch "if \(Player\.whoAmI == Main\.myPlayer && AccChargeRegen > 0f\)\s*\{\s*GainCharge\(AccChargeRegen / 60f\);") { throw "AccChargeRegen fills the owner's charge, a sixtieth of it a tick." }
-$spend = Get-Block $player "public void ConsumeCharge()"
-if ($spend -notmatch "ElementCharge = System\.Math\.Clamp\(AccChargeKeep, 0f, MaxElementCharge / 2f\);") { throw "An Ultimate spends the charge down to AccChargeKeep, never more than half." }
+foreach ($hook in @("AccMasteryGain = 0f;", "AccLinkGain = 0f;", "AccLinkRegen = 0f;", "AccLinkKeep = 0f;", "AccInfusionPower = 0f;", "AccInfusionDuration = 0f;")) {
+    if ($reset -notmatch [regex]::Escape($hook)) { throw "The equipment hooks reset every tick (the equipment re-applies them): '$hook' is missing." }
+}
+if ($post -notmatch "if \(Player\.whoAmI == Main\.myPlayer && AccLinkRegen > 0f && !Infused\)\s*\{\s*GainLink\(AccLinkRegen / 60f\);") {
+    throw "AccLinkRegen fills the owner's Link, a sixtieth of it a tick -- never while infused."
+}
+$spend = Get-Block $player "public void ConsumeLink()"
+if ($spend -notmatch "Link = System\.Math\.Clamp\(AccLinkKeep, 0f, MaxLink / 2f\);") { throw "An infusion spends the Link down to AccLinkKeep, never more than half." }
 foreach ($projectile in @("ElementalArsenalBolt", "FireBoltProjectile", "IceBoltProjectile", "LightningBoltProjectile")) {
     $src = Read-File "Content\Projectiles\$projectile.cs"
-    if ($src -match "GainCharge\(|GainMastery\(") { throw "$projectile still charges on hit: the charge and the mastery come from casting." }
+    if ($src -match "GainLink\(|GainMastery\(") { throw "$projectile still fills on hit: the Link and the mastery come from casting." }
 }
 # The mastery: MasteryStep x L x (L - 1) casts to level L, up to ten; a cast counts one, and more
 # with Elemental Flux and the equipment, the fraction carried to the next.
@@ -105,84 +116,100 @@ if ($mastery -notmatch "if \(!IsActiveElementalist\(\)\)" -or
     throw "GainMastery: one cast, and more with Elemental Flux and AccMasteryGain, into YOUR element's mastery."
 }
 
-# --- 3. The Ultimate: real damage by mastery and tier, the owner strikes ------------------------
-$ult = Get-Block $player "public void Ultimate()"
-$damageOf = Get-Block $player "private int UltimateDamageOf(int element, int tier)"
-if ($damageOf -notmatch "ElementalAttunement\.UltimateDamage\(LevelOf\(element\), tier\) \* \(1f \+ AccUltimateDamage\)" -or
-    $ult -notmatch "int element = Element;" -or
-    $ult -notmatch "SetCooldown\(ElementalAttunement\.UltimateRest\)" -or
-    $ult -notmatch "ConsumeCharge\(\);") {
-    throw "The Ultimate is YOUR element's: ElementalAttunement.UltimateDamage (your mastery and the tier), the key rests, the charge is spent."
+# --- 3. The infusion: how long, how hard; the owner decides, every client sees ------------------------
+$infuse = Get-Block $player "public void Infuse()"
+if ($infuse -notmatch "int element = Element;" -or
+    $infuse -notmatch 'bool avatar = HasElementNode\(PassiveRegistry\.KeystoneName\("Elemental"\)\);' -or
+    $infuse -notmatch "int ticks = \(int\)\(ElementalAttunement\.InfusionTicksFor\(tier\) \* \(1f \+ AccInfusionDuration\)\s*\* \(avatar \? ElementalAttunement\.AvatarDuration : 1f\)\);" -or
+    $infuse -notmatch "float power = ElementalAttunement\.InfusionPower\(element, LevelOf\(element\), tier, AccInfusionPower\);" -or
+    $infuse -notmatch "SetCooldown\(ElementalAttunement\.InfusionRest\)" -or $infuse -notmatch "ConsumeLink\(\);" -or
+    $infuse -notmatch "BeginInfusion\(element, avatar, ticks, power\);") {
+    throw "Infuse: YOUR element, for the tier's seconds (longer with the equipment and AVATAR), at its share grown by mastery and tier; the key rests and the Link is spent."
 }
-$owner = [regex]::Match($ult, "if \(Player\.whoAmI == Main\.myPlayer\)\s*\{[\s\S]*?\n {12}\}").Value
-if ($owner -notmatch "Unleash\(element, UltimateDamageOf\(element, tier\), reach\);" -or ([regex]::Matches($ult, "Unleash\(")).Count -ne 1) {
-    throw "Only the owner's client strikes with the Ultimate (the strikes sync themselves)."
+$ticksFor = [regex]::Match($numbers, "public static int InfusionTicksFor\(int tier\)[\s\S]+?\n {8}\}").Value
+if ((Const "InfusionTicks") -ne 480 -or (Const "InfusionTierTicks") -ne 120 -or
+    $ticksFor -notmatch "Perfected \? 2 : tier >= MechanicTier\.Deepened \? 1 : 0" -or $ticksFor -notmatch "return InfusionTicks \+ InfusionTierTicks \* steps;") {
+    throw "The infusion lasts eight seconds, ten after Plantera, twelve after the Moon Lord."
 }
-$unleash = Get-Block $player "private void Unleash(int element, int damage, float radius)"
-foreach ($m in @("Inferno", "TidalWave", "Cyclone", "Earthquake")) {
-    if ($unleash -notmatch "$m\(damage, radius\);") { throw "Unleash must reach the $m." }
+if ($numbers -notmatch "public static readonly float\[\] InfusionDamage = \{ 0\.30f, 0\.20f, 0\.20f, 0\.40f \};") {
+    throw "The infused missiles hit harder by Fire 30%, Water 20%, Wind 20%, Earth 40%."
 }
-if ($player -match "private void (Thunderstorm|Blizzard)\(") { throw "The Thunderstorm went with Lightning, and the Blizzard is the Tidal Wave (2026-10-01)." }
-foreach ($pair in @(@{ M = "Inferno"; P = "BuffID\.OnFire3" }, @{ M = "TidalWave"; P = "ElementalStatusGlobalNPC\.Freeze\(" },
-                    @{ M = "Cyclone"; P = "BuffID\.Confused" }, @{ M = "Earthquake"; P = "BuffID\.Ichor" })) {
-    $body = Get-Block $player "private void $($pair.M)(int damage, float radius)"
-    if ($body -notmatch "Strike\(" -or $body -notmatch $pair.P) { throw "$($pair.M) must strike for real damage and carry its element's effect ($($pair.P))." }
-}
-$inferno = Get-Block $player "private void Inferno(int damage, float radius)"
-if ($inferno -notmatch "npc\.boss \? \(int\)\(damage \* ElementalAttunement\.InfernoBossMult\) : damage" -or (Const "InfernoBossMult") -ne 1.5) {
-    throw "The Inferno is the boss Ultimate now: a boss takes half again as much."
-}
-$tide = Get-Block $player "private void TidalWave(int damage, float radius)"
-if ($tide -notmatch "BuffID\.Wet" -or $tide -notmatch "TideFreezeTicks \* hold" -or $tide -notmatch "TideChillTicks \* hold") {
-    throw "The Tidal Wave soaks, freezes the lesser foes and chills the bosses."
-}
-# The heal: yours on the owner's client, every ally's on its own.
-if ($ult -notmatch "float heal = element == ElementalAttunement\.Water \? TideHealShare\(\) : 0f;" -or
-    $owner -notmatch "Player\.Heal\(System\.Math\.Max\(1, \(int\)\(Player\.statLifeMax2 \* heal\)\)\);") {
-    throw "The Tidal Wave heals you, on your own client."
-}
-$damage = [regex]::Match($numbers, "public static int UltimateDamage\(int level, int tier\)[\s\S]+?\n {8}\}").Value
-if ($damage -notmatch "UltimateBaseDamage \* mastery \* DamageMult\(tier\)" -or (Const "UltimateBaseDamage") -ne 200) {
-    throw "The Ultimate's damage: 200, +10% per mastery level, times the tier."
+$power = [regex]::Match($numbers, "public static float InfusionPower\(int element, int level, int tier, float bonus\)[\s\S]+?\n {8}\}").Value
+if ($power -notmatch "1f \+ MasteryPower \* \(System\.Math\.Clamp\(level, 1, MaxLevel\) - 1\)" -or
+    $power -notmatch "InfusionDamage\[System\.Math\.Clamp\(element, 0, Count - 1\)\] \* mastery \* DamageMult\(tier\) \* \(1f \+ bonus\)" -or
+    (Const "MasteryPower") -ne 0.05) {
+    throw "The infusion's power: its element's share, +5% a mastery level past the first, the tier, the equipment."
 }
 $mult = [regex]::Match($numbers, "public static float DamageMult\(int tier\)[\s\S]+?\n {8}\}").Value
 if ($mult -notmatch "Perfected \? 2f : tier >= MechanicTier\.Deepened \? 1\.5f : 1f") {
-    throw "The Ultimate grows with the world: x1.5 after Plantera, x2 after the Moon Lord."
+    throw "The infusion grows with the world: x1.5 after Plantera, x2 after the Moon Lord."
 }
+$end = Get-Block $player "private void EndInfusion()"
+if ($end -notmatch 'if \(HasElementNode\("Elemental Surge"\)\)\s*\{\s*SurgeTimer = ElementalAttunement\.SurgeTicks \+ AccSurgeBonusTicks;') {
+    throw "Elemental Surge: the infusion leaves its surge as it fades."
+}
+if ($post -notmatch "if \(--InfusionTimer <= 0\)\s*\{\s*EndInfusion\(\);") { throw "The infusion runs out, and ends there." }
 $kill = Get-Block $player "public override void Kill(double damage, int hitDirection, bool pvp, Terraria.DataStructures.PlayerDeathReason damageSource)"
-if ($kill -notmatch "ElementCharge = 0f;" -or $kill -notmatch "AvatarTimer = 0;") { throw "Death empties the charge and ends the avatar." }
+if ($kill -notmatch "Link = 0f;" -or $kill -notmatch "InfusionTimer = 0;") { throw "Death empties the Link and ends the infusion." }
 
-# --- 4. Multiplayer: the owner strikes; every screen sees the Ultimate; every ally the wave reaches heals
-if ($ult -notmatch "SendUltimate\(Mod, Player\.whoAmI, element, avatar, reach, heal, ignoreClient: -1\)" -or
+# --- 4. The infused missiles: marked where cast, shaped, harder, their element's blow ---------------------
+if ($affinity -notmatch "public override bool InstancePerEntity => true;") { throw "Each missile carries its own infusion: the global is per entity." }
+$spawn = Get-Block $affinity "public override void OnSpawn(Projectile projectile, IEntitySource source)"
+if ($spawn -notmatch "if \(ele\.Infused && projectile\.friendly && projectile\.damage > 0\)" -or
+    $spawn -notmatch "Infusion = ele\.InfusedElement \+ 1;" -or $spawn -notmatch "InfusionPower = ele\.InfusionPowerNow;" -or $spawn -notmatch "Shape\(projectile, ele\);") {
+    throw "Every missile that hurts, cast while the infusion runs, is marked with it and shaped."
+}
+$shape = Get-Block $affinity "private void Shape(Projectile projectile, ElementalistPlayer ele)"
+foreach ($pin in @("projectile\.scale \*= ElementalAttunement\.InfernoScale;", "projectile\.penetrate \+= ElementalAttunement\.TidePierce \* Effect;",
+                   "projectile\.velocity \*= ElementalAttunement\.CycloneVelocity;", "projectile\.penetrate \+= ElementalAttunement\.CyclonePierce \* Effect;",
+                   "projectile\.scale \*= ElementalAttunement\.QuakeScale;")) {
+    if ($shape -notmatch $pin) { throw "The infusion shapes its missiles: '$pin' is missing." }
+}
+$modify = Get-Block $affinity "public override void ModifyHitNPC("
+if ($modify -notmatch "if \(Infused\)\s*\{\s*modifiers\.SourceDamage \*= 1f \+ InfusionPower;" -or $modify -notmatch "modifiers\.Knockback \*= ElementalAttunement\.QuakeKnockback;") {
+    throw "An infused missile hits harder by its share; the Earthquake's hurls back."
+}
+$onHit = Get-Block $affinity "public override void OnHitNPC("
+foreach ($pin in @("if \(!Infused \|\| !owner\)", "InfernoBlast\(target, damageDone, blast\);", "target\.AddBuff\(BuffID\.OnFire3, ElementalAttunement\.InfernoHellfireTicks\);",
+                   "ElementalStatusGlobalNPC\.Freeze\(target, ElementalAttunement\.TideFreezeTicks\);", "ele\.TryTideHeal\(\);",
+                   "target\.AddBuff\(BuffID\.Ichor, ElementalAttunement\.QuakeIchorTicks\);", "Shatter\(target, damageDone, shards\);")) {
+    if ($onHit -notmatch $pin) { throw "The infusion's blow is the owner's: '$pin' is missing." }
+}
+$heal = Get-Block $player "public void TryTideHeal()"
+if ($heal -notmatch "Player\.whoAmI != Main\.myPlayer" -or $heal -notmatch "tideHealCooldown = ElementalAttunement\.TideHealEvery;" -or
+    $heal -notmatch "ElementalAttunement\.TideHeal \* EffectMult" -or $heal -notmatch "Player\.Heal\(") {
+    throw "The Tidal Wave's heal: the owner's, three times a second at most, doubled by AVATAR."
+}
+$postAI = Get-Block $affinity "public override void PostAI(Projectile projectile)"
+if ($postAI -notmatch "Lighting\.AddLight\(" -or $postAI -notmatch "Dust\.NewDustDirect\(" -or $postAI -notmatch "if \(InfusedElement == ElementalAttunement\.Wind && projectile\.owner == Main\.myPlayer\)\s*\{\s*Seek\(projectile\);") {
+    throw "An infused missile trails its element on every client, and the Cyclone's seeks, steered by its owner."
+}
+# The mark travels: written and read field for field.
+if ($affinity -notmatch "binaryWriter\.Write\(\(byte\)Infusion\);\s*if \(Infusion > 0\)\s*\{\s*bitWriter\.WriteBit\(InfusionAvatar\);\s*binaryWriter\.Write\(InfusionPower\);" -or
+    $affinity -notmatch "Infusion = binaryReader\.ReadByte\(\);\s*if \(Infusion > 0\)\s*\{\s*InfusionAvatar = bitReader\.ReadBit\(\);\s*InfusionPower = binaryReader\.ReadSingle\(\);") {
+    throw "The infusion's mark must be sent and read field for field (Send/ReceiveExtraAI)."
+}
+
+# --- 5. Multiplayer: the owner decides; every screen sees the infusion ------------------------------------
+if ($infuse -notmatch "SendInfusion\(Mod, Player\.whoAmI, element, avatar, ticks, power, ignoreClient: -1\)" -or
     $player -notmatch "packet\.Write\(\(byte\)EterniaMessageType\.ElementalUltimate\);") {
-    throw "The owner must send the Ultimate (EterniaMessageType.ElementalUltimate) so the other clients see it."
+    throw "The owner must send the infusion so the other clients see it."
 }
-$receive = Get-Block $player "public void ReceiveUltimate(int element, bool avatar, float reach, float heal)"
-if ($receive -notmatch "Player\.whoAmI == Main\.myPlayer" -or $receive -notmatch "UltimateCeremony\(element, avatar, reach\);" -or $receive -match "Strike\(|Unleash\(") {
-    throw "A remote copy plays the Ultimate's ceremony and never strikes; the owner's own copy ignores the echo."
+$receive = Get-Block $player "public void ReceiveInfusion(int element, bool avatar, int ticks, float power)"
+if ($receive -notmatch "Player\.whoAmI == Main\.myPlayer" -or $receive -notmatch "BeginInfusion\(element, avatar, ticks, power\);" -or $receive -match "SimpleStrikeNPC|Heal\(") {
+    throw "A remote copy wears the infusion and never strikes or heals; the owner's own copy ignores the echo."
 }
-if ($receive -notmatch "if \(heal > 0f && Main\.netMode == NetmodeID\.MultiplayerClient\)" -or
-    $receive -notmatch "Vector2\.Distance\(me\.Center, Player\.Center\) <= reach" -or
-    $receive -notmatch "me\.Heal\(") {
-    throw "A Tidal Wave heals every ally it reaches: each client heals its own player."
+$case = [regex]::Match($mod, "case EterniaMessageType\.ElementalUltimate:[\s\S]+?ElementalistPlayer\.SendInfusion\([^\n]+").Value
+if ($case -notmatch "ReceiveInfusion\(element, avatar, ticks, power\)" -or $case -notmatch "SendInfusion\(this, who, element, avatar, ticks, power, ignoreClient: whoAmI\)" -or $case -notmatch "who = whoAmI;") {
+    throw "ETERNIA.HandlePacket must apply an infusion to the sender's copy and relay it to every other client."
 }
-$case = [regex]::Match($mod, "case EterniaMessageType\.ElementalUltimate:[\s\S]+?ElementalistPlayer\.SendUltimate\([^\n]+").Value
-if ($case -notmatch "ReceiveUltimate\(element, avatar, reach, heal\)" -or $case -notmatch "SendUltimate\(this, who, element, avatar, reach, heal, ignoreClient: whoAmI\)" -or $case -notmatch "who = whoAmI;") {
-    throw "ETERNIA.HandlePacket must apply an Ultimate to the sender's copy and relay it to every other client."
-}
-# The packet is read in the order it is written: who, element, avatar, reach, heal.
-if ($player -notmatch "packet\.Write\(\(byte\)who\);\s*packet\.Write\(\(byte\)element\);\s*packet\.Write\(avatar\);\s*packet\.Write\(reach\);\s*packet\.Write\(heal\);" -or
-    $case -notmatch "int who = reader\.ReadByte\(\);\s*int element = reader\.ReadByte\(\);\s*bool avatar = reader\.ReadBoolean\(\);\s*float reach = reader\.ReadSingle\(\);\s*float heal = reader\.ReadSingle\(\);") {
-    throw "The Ultimate's packet must be read field for field as it is written."
-}
-$ceremony = Get-Block $player "private void UltimateCeremony(int element, bool avatar, float reach)"
-$burst = Get-Block $player "private void ElementBurst(int element, float radius, int ringLife, int amount)"
-if ($burst -notmatch "ParticleBursts\.Ring\(Player\.Center, color, 16f, radius" -or
-    $ceremony -notmatch "ElementBurst\(element, reach, 30, 24\);") {
-    throw "The Ultimate's ring must reach its radius: you see the reach."
+# The packet is read in the order it is written: who, element, avatar, ticks, power.
+if ($player -notmatch "packet\.Write\(\(byte\)who\);\s*packet\.Write\(\(byte\)element\);\s*packet\.Write\(avatar\);\s*packet\.Write\(ticks\);\s*packet\.Write\(power\);" -or
+    $case -notmatch "int who = reader\.ReadByte\(\);\s*int element = reader\.ReadByte\(\);\s*bool avatar = reader\.ReadBoolean\(\);\s*int ticks = reader\.ReadInt32\(\);\s*float power = reader\.ReadSingle\(\);") {
+    throw "The infusion's packet must be read field for field as it is written."
 }
 
-# --- 5. The element on every hit is REAL ------------------------------------------------------------
+# --- 6. The element on every hit is REAL ------------------------------------------------------------
 foreach ($pair in @(@{ N = "ElementalAffinityGlobalProjectile"; S = $affinity }, @{ N = "ElementalArsenalBolt"; S = $bolt }, @{ N = "ElementalistPlayer"; S = $player })) {
     if ($pair.S -match "BuffID\.(Electrified|Chilled|Frozen)") { throw "$($pair.N) puts a PLAYER debuff on an NPC (Chilled / Frozen / Electrified do nothing there)." }
 }
@@ -203,15 +230,15 @@ if ($affinity -notmatch 'ElementalStatusGlobalNPC\.Chill\(target, deep: ele\.Has
     throw "Undertow's card promises a harder slow: the element's chill is deep with it."
 }
 
-# --- 6. The promotion staff fires your element --------------------------------------------------------
+# --- 7. The promotion staff fires your element --------------------------------------------------------
 $staff = Read-File "Content\Items\Weapons\Magic\ElementalApprenticeStaff.cs"
 if ($staff -notmatch "int element = elementalist\.Element;" -or
-    $staff -notmatch "if \(element == ElementalAttunement\.Wind \|\| element == ElementalAttunement\.Earth\)[\s\S]*?ElementalArsenalBolt>\(\)[\s\S]*?element\);" -or
+    $staff -notmatch "if \(element == ElementalAttunement\.Wind \|\| element == ElementalAttunement\.Earth\)[\s\S]*?ElementalArsenalBolt>\(\)[\s\S]*?element," -or
     $staff -notmatch "element == ElementalAttunement\.Water\s*\? ModContent\.ProjectileType<IceBoltProjectile>\(\)") {
     throw "The Elemental Apprentice Staff fires your element: Wind and Earth the arsenal's bolt, Water the ice bolt, Fire the fire bolt."
 }
 
-# --- 7. The readout over the player: your element's gem, no printed key ----------------------------------
+# --- 8. The readout over the player: your element's gem, the Link, no printed key -------------------------
 if (Test-Path (Join-Path $repoRoot "Content\UI\ElementalistUI.cs")) {
     throw "ElementalistUI (the 238-pixel top panel) is retired: ElementalAttunementUI replaces it."
 }
@@ -224,22 +251,24 @@ if ($ui -notmatch "EterniaUI\.ShouldDrawWorldOverlay\(player\)" -or $ui -notmatc
 if ($ui -match '"Press |\$"Press ') {
     throw "The readout must never print a key: players rebind, and a printed key goes stale."
 }
-if ($ui -match "for \(int i = 0; i < 5; i\+\+\)|CataclysmColor|openedCataclysm") { throw "The readout shows YOUR element's gem, not the five; CATACLYSM is gone." }
-if ($ui -notmatch 'int element = ele\.Element;' -or $ui -notmatch '\$"AVATAR \{ele\.AvatarTimer / 60f:0\.0\} s"' -or $ui -notmatch '\$"SURGE \{ele\.SurgeTimer / 60f:0\.0\} s"') {
-    throw "The readout carries your element, and the AVATAR's time or the SURGE's."
+if ($ui -match "for \(int i = 0; i < 5; i\+\+\)|CataclysmColor|openedCataclysm|ULTIMATE READY") { throw "The readout shows YOUR element's gem and the Link: no five gems, no CATACLYSM, no Ultimate." }
+if ($ui -notmatch 'int element = ele\.Infused \? ele\.InfusedElement : ele\.Element;' -or $ui -notmatch '"LINK READY"' -or
+    $ui -notmatch '\$"\{ElementalAttunement\.InfusionNames\[element\]\} \{ele\.InfusionTimer / 60f:0\.0\} s"' -or $ui -notmatch '\$"SURGE \{ele\.SurgeTimer / 60f:0\.0\} s"') {
+    throw "The readout carries your element (the infusion's while it runs), LINK READY, the infusion's name and time, or the SURGE's."
 }
 
-# --- 8. The Awakening says what grows ------------------------------------------------------------
+# --- 9. The Awakening says what grows ------------------------------------------------------------
 $ceremonyText = Read-File "Content\Systems\AwakeningCeremony.cs"
-if ($ceremonyText -notmatch '"Elementalist" => final\s*\?\s*\$"Every ULTIMATE doubles over a far wider ring, every spell charges it \{gain\}% faster' -or
-    $ceremonyText -notmatch ':\s*\$"Every ULTIMATE hits half again as hard over a wider ring, every spell charges it \{gain\}% faster') {
-    throw "The Elementalist's deepening lines must say what the Ultimate gains."
+if ($ceremonyText -notmatch 'Every spell fills your ELEMENTAL LINK: full, press \{KEY\} and for eight seconds every missile you cast is your element' -or
+    $ceremonyText -notmatch '"Elementalist" => final\s*\?\s*\$"Your INFUSION''s power doubles and it lasts twelve seconds; every spell fills the Link \{gain\}% faster' -or
+    $ceremonyText -notmatch ':\s*\$"Your INFUSION''s power grows by half and it lasts ten seconds; every spell fills the Link \{gain\}% faster') {
+    throw "The Elementalist's Awakening and deepening lines must say what the Link and the infusion are, and what they gain."
 }
-if ($ceremonyText -match 'Five elements answer|switching element|flow between the elements') { throw "The Awakening still speaks of five elements and a switch." }
+if ($ceremonyText -match 'Five elements answer|switching element|flow between the elements|Every ULTIMATE') { throw "The Awakening still speaks of five elements, a switch or the Ultimate." }
 $tier = Read-File "Content\Players\MechanicTierPlayer.cs"
-if ($tier -notmatch "elementalist\.AccChargeGain \+= gain;" -or $tier -notmatch "elementalist\.AccSurgeBonusTicks \+= window;") { throw "The tiers speed the charge and lengthen the Surge, as the Awakening says." }
+if ($tier -notmatch "elementalist\.AccLinkGain \+= gain;" -or $tier -notmatch "elementalist\.AccSurgeBonusTicks \+= window;") { throw "The tiers speed the Link and lengthen the Surge, as the Awakening says." }
 
-# --- 9. The branch sharpens your element; AVATAR wears it -------------------------------------------
+# --- 10. The branch sharpens your element and its infusion; AVATAR doubles it ------------------------------
 # Each card below promises a number; the number is the code's.
 $registry  = Read-File "Content\Passives\PassiveRegistry.cs"
 $stats     = Read-File "Content\Players\EterniaStatsPlayer.cs"
@@ -252,73 +281,69 @@ function Card($name) {
 }
 function Pct($value) { return [math]::Round($value * 100) }
 
-$pyro = Pct ((Const "PyromancerInfernoMult") - 1)
-if ((Card "Pyromancer") -notmatch "the Inferno hits $pyro% harder" -or (Card "Pyromancer") -notmatch "\+$(Pct ((Const 'PyromancerVsBurning') - 1))% against burning foes \(not $(Pct ((Const 'FireVsBurning') - 1))%\)" -or
-    $inferno -notmatch 'if \(HasElementNode\("Pyromancer"\)\)\s*\{\s*damage = \(int\)\(damage \* ElementalAttunement\.PyromancerInfernoMult\);') {
-    throw "Pyromancer's card promises an Inferno $pyro% harder and more against burning foes: the code must read both."
+$blast = Pct ((Const "InfernoBlastShare") + (Const "PyromancerBlastShare"))
+if ((Card "Pyromancer") -notmatch "\+$(Pct ((Const 'PyromancerVsBurning') - 1))% against burning foes \(not $(Pct ((Const 'FireVsBurning') - 1))%\), and the Inferno's blast takes $blast% of the hit, not half" -or
+    (Const "InfernoBlastShare") -ne 0.5 -or
+    $onHit -notmatch 'ElementalAttunement\.InfernoBlastShare\s*\+ \(ele\.HasElementNode\("Pyromancer"\) \? ElementalAttunement\.PyromancerBlastShare : 0f\)') {
+    throw "Pyromancer's card promises a stronger burn bonus and a $blast% Inferno blast: the code must read both."
 }
 if ((Card "Ember Fury") -notmatch "your burn lasts $((Const 'EmberFuryBurnTicks') / 60) s, not $((Const 'FireBurnTicks') / 60)") { throw "Ember Fury's card: the burn's seconds are the code's." }
 if ((Card "Wildfire") -notmatch "within $((Const 'WildfireRadius') / 16) tiles ablaze" -or $affinity -notmatch 'if \(owner && diedBurning && ele\.HasElementNode\("Wildfire"\)\)') { throw "Wildfire: a foe that dies burning sets the tiles around it ablaze, as far as the card says." }
-$hold = Const "FrozenTideHoldMult"
-if ($hold -ne 2 -or (Card "Frozen Tide") -notmatch "the Tidal Wave freezes twice as long" -or (Card "Frozen Tide") -notmatch "one hit in four freezes a lesser foe \(not one in eight\)" -or (Const "FrozenTideFreezeOneIn") -ne 4 -or (Const "FreezeOneIn") -ne 8 -or
-    $tide -notmatch 'int hold = HasElementNode\("Frozen Tide"\) \? ElementalAttunement\.FrozenTideHoldMult : 1;') {
-    throw "Frozen Tide's card promises a Tidal Wave that holds twice as long and a freeze one hit in four."
+if ((Card "Frozen Tide") -notmatch "one hit in four freezes a lesser foe \(not one in eight\), and in the Tidal Wave one in two \(not one in three\)" -or
+    (Const "FrozenTideHitFreezeOneIn") -ne 4 -or (Const "FreezeOneIn") -ne 8 -or (Const "FrozenTideFreezeOneIn") -ne 2 -or (Const "TideFreezeOneIn") -ne 3 -or
+    $onHit -notmatch 'int tideOneIn = ele\.HasElementNode\("Frozen Tide"\) \? ElementalAttunement\.FrozenTideFreezeOneIn : ElementalAttunement\.TideFreezeOneIn;') {
+    throw "Frozen Tide's card: one hit in four, one in two in the Tidal Wave -- the code's numbers."
 }
-if ((Card "Tidecaller") -notmatch "two more life a second, and the Tidal Wave heals twice as much" -or (Const "TidecallerRegen") -ne 4 -or (Const "TidecallerHealMult") -ne 2) {
-    throw "Tidecaller's card: two more life a second (four half-points of regen) and a heal twice as large."
+if ((Card "Tidecaller") -notmatch "two more life a second, and the Tidal Wave heals twice as much" -or (Const "TidecallerRegen") -ne 4 -or (Const "TidecallerHealMult") -ne 2 -or
+    $heal -notmatch 'HasElementNode\("Tidecaller"\) \? ElementalAttunement\.TidecallerHealMult : 1') {
+    throw "Tidecaller's card: two more life a second (four half-points of regen) and the Tidal Wave's heal twice as large."
 }
 if ((Card "Undertow") -notmatch "\($(Pct (Const 'DeepChillSlow'))%, bosses $(Pct (Const 'BossDeepChillSlow'))%\)") { throw "Undertow's card gives the deep chill's numbers." }
-$winds = Pct ((Const "TempestWindsReach") - 1)
-$reachOf = Get-Block $player "private float ReachOf(int element, float reach)"
-if ((Card "Tempest Winds") -notmatch "the Cyclone reaches $winds% further" -or
-    $reachOf -notmatch 'element == ElementalAttunement\.Wind && HasElementNode\("Tempest Winds"\)' -or $reachOf -notmatch "reach \* ElementalAttunement\.TempestWindsReach") {
-    throw "Tempest Winds' card promises a Cyclone $winds% further: the strike and the ring must reach it."
+if ((Card "Tempest Winds") -notmatch "the Cyclone's missiles seek from $((Const 'TempestWindsSeekRange') / 16) tiles, not $((Const 'CycloneSeekRange') / 16)" -or
+    $affinity -notmatch 'HasElementNode\("Tempest Winds"\)\s*\? ElementalAttunement\.TempestWindsSeekRange\s*: ElementalAttunement\.CycloneSeekRange') {
+    throw "Tempest Winds' card: the Cyclone's seeking reach is the code's."
 }
-if ((Card "Eye of the Storm") -notmatch "\+$(Pct (Const 'EyeCastSpeed'))% cast speed, and the Cyclone hits half again as hard" -or (Const "EyeCycloneMult") -ne 1.5) {
-    throw "Eye of the Storm's card: its cast speed and the Cyclone half again as hard."
+if ((Card "Eye of the Storm") -notmatch "\+$(Pct (Const 'EyeCastSpeed'))% cast speed, and $(Pct (Const 'EyeCycloneCastSpeed'))% more while the Cyclone runs" -or
+    $player -notmatch 'HasElementNode\("Eye of the Storm"\) \? ElementalAttunement\.EyeCycloneCastSpeed : 0f') {
+    throw "Eye of the Storm's card: its cast speed, and more in the Cyclone."
 }
-$tect = Pct ((Const "TectonicQuakeMult") - 1)
-if ((Card "Tectonic") -notmatch "the Earthquake hits $tect% harder" -or (Card "Tectonic") -notmatch "the rock burst reaches $((Const 'TectonicBurstRadius') / 16 -replace ',', '.' ) tiles|the rock burst reaches 9 tiles" -or
-    (Get-Block $player "private void Earthquake(int damage, float radius)") -notmatch 'HasElementNode\("Tectonic"\) \? ElementalAttunement\.TectonicQuakeMult : 1f') {
-    throw "Tectonic's card promises an Earthquake $tect% harder: the Earthquake must read it."
+if ((Card "Tectonic") -notmatch "the rock burst reaches $([math]::Round((Const 'TectonicBurstRadius') / 16)) tiles, and the Earthquake's stones shatter into five shards, not three" -or
+    (Const "TectonicShards") -ne 5 -or (Const "QuakeShards") -ne 3 -or
+    $onHit -notmatch 'HasElementNode\("Tectonic"\) \? ElementalAttunement\.TectonicShards : ElementalAttunement\.QuakeShards') {
+    throw "Tectonic's card: the Earthquake's five shards are the code's."
 }
-if ((Card "Mountain Heart") -notmatch "you take $(Pct (Const 'MountainEndurance'))% less damage with magic in hand, and the rock burst reaches two more foes" -or (Const "MountainBurstTargets") -ne 2) {
-    throw "Mountain Heart's card: the damage taken and the two more foes are the code's."
+if ((Card "Mountain Heart") -notmatch "you take $(Pct (Const 'MountainEndurance'))% less damage with magic in hand, the rock burst reaches two more foes, and the Earthquake gives $((Const 'MountainQuakeDefense')) more defense" -or
+    (Const "MountainBurstTargets") -ne 2 -or
+    $player -notmatch 'HasElementNode\("Mountain Heart"\) \? ElementalAttunement\.MountainQuakeDefense : 0') {
+    throw "Mountain Heart's card: the damage taken, the two more foes and the Earthquake's defense are the code's."
 }
 if ((Card "Elemental Flux") -notmatch "your element's mastery grows half again as fast" -or (Const "FluxMasteryGain") -ne 0.5) { throw "Elemental Flux: the mastery half again as fast." }
-if ((Card "Elemental Surge") -notmatch "your Ultimate leaves a SURGE, \+$(Pct (Const 'SurgeDamage'))% magic damage for $((Const 'SurgeTicks') / 60) s" -or
-    $ult -notmatch 'if \(HasElementNode\("Elemental Surge"\)\)\s*\{\s*SurgeTimer = SurgeDuration\(\);') {
-    throw "Elemental Surge: the Ultimate leaves the surge the card promises."
+if ((Card "Elemental Surge") -notmatch "your infusion leaves a SURGE as it fades, \+$(Pct (Const 'SurgeDamage'))% magic damage for $((Const 'SurgeTicks') / 60) s") {
+    throw "Elemental Surge: the infusion leaves the surge the card promises."
 }
 $tideNode = Pct (Const "PrimordialTideCharge")
-if ((Card "Primordial Tide") -notmatch "\+8% magic damage - Elementalist: every cast charges the Ultimate $tideNode% faster" -or
+if ((Card "Primordial Tide") -notmatch "\+8% magic damage - Elementalist: every cast fills the Elemental Link $tideNode% faster" -or
     $gain -notmatch 'HasElementNode\("Primordial Tide"\) \? ElementalAttunement\.PrimordialTideCharge : 0f' -or
     $stats -notmatch 'HasActivePassive\(soulPlayer\.ActiveSoul, "Primordial Tide"\)\)\s*\{\s*Player\.GetDamage\(DamageClass\.Magic\) \+= 0\.08f;') {
-    throw "Primordial Tide's card: +8% magic damage (EterniaStatsPlayer) and a charge $tideNode% faster (ChargeGain)."
+    throw "Primordial Tide's card: +8% magic damage (EterniaStatsPlayer) and a Link $tideNode% faster (LinkGain)."
 }
 
 # AVATAR: the keystone is the mechanic's, and the card says what it does.
 if ($registry -notmatch '"Elemental" => "Avatar",') { throw "The Elemental keystone is AVATAR." }
 $avatarCard = [regex]::Match($registry, '"Elemental" => "(KEYSTONE - AVATAR:[^"]+)"').Groups[1].Value
-if ([string]::IsNullOrEmpty($avatarCard)) { throw "The Elemental keystone's card must be AVATAR's." }
-foreach ($pin in @(
-    "makes you your element for $((Const 'AvatarTicks') / 60) s",
-    "a third of it onto the foes around",
-    "heals you \($(Pct (Const 'AvatarHeal'))% of your life, three times a second at most\)",
-    "freezes a lesser foe one time in three",
-    "a quarter faster casting and running, and two more foes pierced",
-    "\+$((Const 'AvatarEarthDefense')) defense, and the rock burst reaches six foes")) {
-    if ($avatarCard -notmatch $pin) { throw "AVATAR's card must say '$pin' (the numbers are the code's)." }
+if ($avatarCard -notmatch "your infusion lasts half again as long, and its element's effect is doubled" -or
+    $avatarCard -notmatch "the Inferno's blast \(up to the whole hit\), the Tidal Wave's freezes and its heal, the Cyclone's pierce and its haste, the Earthquake's shards and its stance" -or
+    (Const "AvatarDuration") -ne 1.5 -or (Const "AvatarEffect") -ne 2) {
+    throw "AVATAR's card: the infusion half again as long, its element's effect doubled -- the code's numbers."
 }
-if ((Const "AvatarFlameShare") -ne (1 / 3) -or (Const "AvatarHealEvery") -ne 20 -or (Const "AvatarFreezeOneIn") -ne 3 -or (Const "AvatarWindHaste") -ne 0.25 -or (Const "AvatarWindPierce") -ne 2 -or (Const "AvatarBurstTargets") -ne 6) {
-    throw "AVATAR's numbers changed: update its card."
-}
-if ($ult -notmatch 'bool avatar = HasElementNode\(PassiveRegistry\.KeystoneName\("Elemental"\)\);' -or
-    $ult -notmatch "if \(avatar\)\s*\{\s*AvatarTimer = ElementalAttunement\.AvatarTicks;") {
-    throw "AVATAR starts with the Ultimate, when the keystone is held."
-}
-foreach ($pin in @("if \(owner && ele\.Avatar\)", "ele\.Avatar \? ElementalAttunement\.AvatarFreezeOneIn", "ele\.TryAvatarHeal\(\);", "ele\.Avatar \? ElementalAttunement\.AvatarBurstTargets", "\(ele\.Avatar \? ElementalAttunement\.AvatarWindPierce : 0\)")) {
-    if ($affinity -notmatch $pin) { throw "AVATAR's every hit is the affinity global's: '$pin' is missing." }
+# Every doubled effect the card names reads AVATAR's Effect.
+if ($affinity -notmatch "private int Effect => InfusionAvatar \? ElementalAttunement\.AvatarEffect : 1;" -or
+    $player -notmatch "public int EffectMult => InfusedAvatar \? ElementalAttunement\.AvatarEffect : 1;" -or
+    $onHit -notmatch "float blast = System\.Math\.Min\(1f, Effect \*" -or $onHit -notmatch "Main\.rand\.NextFloat\(\) < Effect / \(float\)tideOneIn" -or
+    $onHit -notmatch "int shards = Effect \*" -or $shape -notmatch "CyclonePierce \* Effect" -or
+    $player -notmatch "Player\.GetAttackSpeed\(DamageClass\.Magic\) \+= EffectMult \* \(ElementalAttunement\.CycloneCastSpeed" -or
+    $player -notmatch "Player\.statDefense \+= EffectMult \* \(ElementalAttunement\.QuakeDefense") {
+    throw "AVATAR doubles every effect its card names: the blast, the freezes, the heal, the pierce, the haste, the shards, the stance."
 }
 $flat = [regex]::Match($keystones, 'case "Elemental":[\s\S]*?break;').Value
 if ($flat -match "Player\.") { throw "AVATAR lives in ElementalistPlayer and the affinity global: KeystonePlayer's Elemental case must add no flat stat." }

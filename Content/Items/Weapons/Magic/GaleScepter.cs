@@ -8,6 +8,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int Element => 2;
 
+        // Awakened (the Elementalist's infusion): twin air blades.
+        public override int AwakenedShots => ElementalSignature.AwakenedGaleShots;
+
         public override void SetDefaults() =>
             SetElementalDefaults(19, 22, 7, ItemRarityID.Green, 14f);
 

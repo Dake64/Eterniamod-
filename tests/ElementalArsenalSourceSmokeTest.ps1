@@ -150,16 +150,37 @@ if ($grimoire -notmatch "public override bool Fourfold => true;" -or $grimoire -
 if ($cataclysm -notmatch "public override bool Attuned => true;" -or $cataclysm -match "Fourfold => true") { throw "The Cataclysm Staff is ATTUNED (its attack changes with the element, as it always said)." }
 if ($gaia -notmatch "public override bool Attuned => true;" -or $gaia -notmatch "public override bool Fourfold => true;") { throw "The Heart of Gaia is both lines it is forged from: attuned and fourfold." }
 
-# The staff sends the element AND its signature; the five-element staves cycle, never draw at random.
-if ($staff -notmatch "player\.whoAmI,\s*element,\s*SignatureFor\(element\)\);" -or
-    $staff -notmatch "return Attuned \? ElementalSignature\.OfElement\(element\) : Signature;") {
-    throw "ElementalStaff fires the bolt with its element and its signature (the element's own when attuned)."
+# The staff sends the element, its signature and whether it was cast AWAKENED (ai[2]); the staves of
+# many elements cycle, never draw at random.
+if ($staff -notmatch "player\.whoAmI, element, SignatureFor\(element, awakened\), wake\);" -or
+    $staff -notmatch "return Attuned \? ElementalSignature\.OfElement\(element\) : awakened \? AwakenedSignature : Signature;") {
+    throw "ElementalStaff fires the bolt with its element and its signature (the element's own when attuned, the awakened one while the infusion runs)."
 }
-if ($staff -notmatch "if \(Fourfold && \+\+casts % ElementalSignature\.FourfoldEvery == 0\)" -or
+if ($staff -notmatch "int every = awakened \? ElementalSignature\.AwakenedFourfoldEvery : ElementalSignature\.FourfoldEvery;" -or
+    $staff -notmatch "if \(Fourfold && \+\+casts % every == 0\)" -or
     $staff -notmatch "damage \* ElementalSignature\.FourfoldShare" -or $staff -notmatch "for \(int e = 0; e < ElementalAttunement\.Count; e\+\+\)" -or
-    $staff -notmatch "player\.whoAmI, e, SignatureFor\(e\)\);") {
-    throw "FOURFOLD: every fourth cast looses all four elements, each at the fourfold share, each with its signature."
+    $staff -notmatch "player\.whoAmI, e, SignatureFor\(e, awakened\), wake\);") {
+    throw "FOURFOLD: every fourth cast (every second, awakened) looses all four elements, each at the fourfold share, each with its signature."
 }
+
+# AWAKENED (2026-10-01, the owner: "esta habilidad afecta de diferente maneras a todas las armas
+# elementales"): while an Elementalist's infusion runs, every staff fires its own way.
+if ($staff -notmatch "bool awakened = ele\.IsActiveElementalist\(\) && ele\.Infused;" -or
+    $staff -notmatch "if \(awakened && Element < 0 && !Attuned && !Fourfold\)" -or
+    $staff -notmatch "int shots = awakened \? System\.Math\.Max\(1, AwakenedShots\) : 1;" -or
+    $staff -notmatch '"EterniaElementalAwakened"') {
+    throw "ElementalStaff: awakened, the Sage looses two elements, a staff of many bolts its fan, and every staff says what it does awakened."
+}
+foreach ($pair in @(@{ N = "EmberSpark"; P = "public override int AwakenedShots => ElementalSignature\.AwakenedEmberShots;" },
+                    @{ N = "GaleScepter"; P = "public override int AwakenedShots => ElementalSignature\.AwakenedGaleShots;" },
+                    @{ N = "SparkRod"; P = "public override int AwakenedSignature => ElementalSignature\.Leap;" },
+                    @{ N = "BorealStaff"; P = "public override int AwakenedSignature => ElementalSignature\.Icicles;" },
+                    @{ N = "GraniteCore"; P = "public override int AwakenedSignature => ElementalSignature\.Aftershock;" })) {
+    $c = Get-Content -Raw (Join-Path $m "$($pair.N).cs")
+    if ($c -notmatch $pair.P) { throw "$($pair.N) has no awakened self of its own." }
+}
+$apprentice = Get-Content -Raw (Join-Path $m "ElementalApprenticeStaff.cs")
+if ($apprentice -notmatch "bool awakened = elementalist\.Infused;" -or $apprentice -notmatch "int shots = awakened \? 2 : 1;") { throw "The Elemental Apprentice Staff, awakened, fires two bolts." }
 $resolve = [regex]::Match($staff, "protected virtual int ResolveElement\(Player player\)[\s\S]+?\n        \}").Value
 if ($resolve -match "Main\.rand" -or $resolve -notmatch "cycle = \(cycle \+ 1\) % ElementalAttunement\.Count;") { throw "The staves of many elements cycle through the four for anyone who is not an Elementalist." }
 if ($staff -notmatch '"EterniaElement"' -or $staff -notmatch '"EterniaElementalSignature"' -or $staff -notmatch "ElementalSignature\.BaseTextOf\(Element\)") {
@@ -173,17 +194,21 @@ if ($bolt -match "public override void OnSpawn" -or $bolt -notmatch "if \(Projec
 if ($bolt -notmatch "if \(Projectile\.penetrate > 0\)\s*\{\s*Projectile\.penetrate \+= more;") { throw "The bolt ADDS pierce (the Wind affinity's own pierce, given at spawn, must stay)." }
 foreach ($pin in @(
     @{ P = "if \(Signature == ElementalSignature\.Hellfire\)\s*\{\s*target\.AddBuff\(BuffID\.OnFire3, ElementalSignature\.HellfireTicks\);"; N = "HELLFIRE burns with Hellfire" },
-    @{ P = "case ElementalSignature\.Phoenix:\s*FlameBurst\(target, damageDone\);"; N = "PHOENIX bursts into flame" },
-    @{ P = "damageDone \* ElementalSignature\.PhoenixShare"; N = "PHOENIX's burst is its share of the hit" },
-    @{ P = "Main\.rand\.NextBool\(ElementalSignature\.GlacierFreezeOneIn\)\)\s*\{\s*ElementalStatusGlobalNPC\.Freeze\(target, ElementalSignature\.GlacierFreezeTicks\);"; N = "GLACIER freezes one hit in five" },
-    @{ P = "Projectile\.scale = ElementalSignature\.GlacierScale;"; N = "GLACIER is a great crystal" },
-    @{ P = "case ElementalSignature\.Ricochet:\s*Leap\(target\);"; N = "RICOCHET leaps" },
-    @{ P = "AddPierce\(ElementalSignature\.RicochetLeaps\);\s*Projectile\.usesLocalNPCImmunity = true;\s*Projectile\.localNPCHitCooldown = -1;"; N = "RICOCHET strikes each foe once" },
+    @{ P = "case ElementalSignature\.Phoenix:\s*FlameBurst\(target, damageDone, Awakened\);"; N = "PHOENIX bursts into flame" },
+    @{ P = "damageDone \* \(awakened \? ElementalSignature\.AwakenedPhoenixShare : ElementalSignature\.PhoenixShare\)"; N = "PHOENIX's burst is its share of the hit (two thirds, awakened)" },
+    @{ P = "float radius = awakened \? ElementalSignature\.AwakenedPhoenixRadius : ElementalSignature\.PhoenixRadius;"; N = "PHOENIX's burst twice as wide, awakened" },
+    @{ P = "if \(Awakened \|\| Main\.rand\.NextBool\(ElementalSignature\.GlacierFreezeOneIn\)\)\s*\{\s*ElementalStatusGlobalNPC\.Freeze\(target, ElementalSignature\.GlacierFreezeTicks\);"; N = "GLACIER freezes one hit in five (every hit, awakened)" },
+    @{ P = "float scale = Awakened \? ElementalSignature\.AwakenedGlacierScale : ElementalSignature\.GlacierScale;"; N = "GLACIER is a great crystal (twice as great, awakened)" },
+    @{ P = "case ElementalSignature\.Ricochet:\s*case ElementalSignature\.Leap:\s*Leap\(target\);"; N = "RICOCHET and the awakened LEAP leap" },
+    @{ P = "AddPierce\(Signature == ElementalSignature\.Leap \? ElementalSignature\.LeapLeaps\s*: Awakened \? ElementalSignature\.AwakenedRicochetLeaps : ElementalSignature\.RicochetLeaps\);\s*Projectile\.usesLocalNPCImmunity = true;\s*Projectile\.localNPCHitCooldown = -1;"; N = "RICOCHET strikes each foe once (five leaps, awakened)" },
     @{ P = "Projectile\.netUpdate = true;"; N = "a leap is synced" },
-    @{ P = "AddPierce\(ElementalSignature\.SquallPierce - 1\);"; N = "SQUALL pierces five" },
-    @{ P = "modifiers\.Knockback \*= ElementalSignature\.SquallKnockback;"; N = "SQUALL hurls them back" },
-    @{ P = "RockBurst\(target, damageDone, Signature == ElementalSignature\.Aftershock\);"; N = "AFTERSHOCK is the Earth burst, bigger" },
-    @{ P = "float radius = aftershock \? ElementalSignature\.AftershockRadius : ElementalSignature\.RockRadius;"; N = "AFTERSHOCK is wider" })) {
+    @{ P = "AddPierce\(\(Awakened \? ElementalSignature\.AwakenedSquallPierce : ElementalSignature\.SquallPierce\) - 1\);"; N = "SQUALL pierces five (ten, awakened)" },
+    @{ P = "modifiers\.Knockback \*= Awakened \? ElementalSignature\.AwakenedSquallKnockback : ElementalSignature\.SquallKnockback;"; N = "SQUALL hurls them back (twice as far, awakened)" },
+    @{ P = "RockBurst\(target, damageDone, Signature == ElementalSignature\.Aftershock, Awakened\);"; N = "AFTERSHOCK is the Earth burst, bigger" },
+    @{ P = ": awakened \? ElementalSignature\.AwakenedAftershockRadius : ElementalSignature\.AftershockRadius;"; N = "AFTERSHOCK is wider (nine tiles, awakened)" },
+    @{ P = "if \(Awakened && owner\)\s*\{\s*SpreadHellfire\(target\);"; N = "HELLFIRE spreads, awakened" },
+    @{ P = "case ElementalSignature\.Icicles:\s*Icicles\(target, damageDone\);"; N = "the awakened Boreal Staff's ICICLES burst" },
+    @{ P = "private bool Awakened => Projectile\.ai\[2\] == 1f;"; N = "the bolt knows it was cast awakened (ai[2])" })) {
     if ($bolt -notmatch $pin.P) { throw "ElementalArsenalBolt: $($pin.N)." }
 }
 

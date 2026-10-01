@@ -9,11 +9,11 @@ namespace Eternia.Content.Items.Accessories
     // Post-Moon Lord: the Elemental Nexus and the Eternal Grimoire bound into ONE covenant -- the
     // whole element family, and the Mage capstone with it, on a single slot. Everything the Nexus
     // gave (+16% magic damage and 40 mana, the mastery half again as fast, every Surge 4 seconds longer,
-    // a tenth more charge per cast, the Ultimate a fifth further), everything the Grimoire gives
+    // a tenth more Link per cast, the infusion a fifth longer), everything the Grimoire gives
     // (+14% magic damage, +60 mana, a faster-growing mastery and a longer Surge, and its gifts to the other
     // Mages -- the Cursed Mage's Corruption, the Necromancer's toll, the Infinity Mage's well --
-    // so it stays a capstone whichever subclass you took), and the covenant's own: the Ultimate
-    // hits a quarter harder. Three slots become one; that is the reward. Refuses every piece it
+    // so it stays a capstone whichever subclass you took), and the covenant's own: the infused
+    // missiles hit a quarter harder. Three slots become one; that is the reward. Refuses every piece it
     // absorbs, and the other two covenants, which carry the Grimoire too (ElementFamily).
     public class PrimordialCovenant : MageAccessory
     {
@@ -29,8 +29,8 @@ namespace Eternia.Content.Items.Accessories
             // Elementalist (the Nexus's share and the Grimoire's, together)
             elem.AccMasteryGain += 0.75f;
             elem.AccSurgeBonusTicks += 360;
-            elem.AccChargeGain += 0.10f;
-            elem.AccUltimateRadius += 0.20f;
+            elem.AccLinkGain += 0.10f;
+            elem.AccInfusionDuration += 0.20f;
 
             // The Nexus's +16% and 40 mana, and the Grimoire's share for every Mage
             player.GetDamage(DamageClass.Magic) += 0.30f;
@@ -48,7 +48,7 @@ namespace Eternia.Content.Items.Accessories
             player.GetModPlayer<InfinityMagePlayer>().AccBrimDamage += 0.05f;
 
             // The covenant's own
-            elem.AccUltimateDamage += 0.25f;
+            elem.AccInfusionPower += 0.25f;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

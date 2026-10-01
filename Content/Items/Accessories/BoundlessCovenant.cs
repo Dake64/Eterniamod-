@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Accessories
     // gave (+20 mana, a twentieth off the cost, the well slower to settle and faster to fill,
     // the Overload longer, its echo stronger, a sixth more of the well kept), everything the
     // Grimoire gives (+14% magic damage, +60 mana, and its gifts to the other Mages -- the
-    // Elementalist's switch and Surge, the Cursed Mage's Corruption, the Necromancer's toll --
+    // Elementalist's mastery and Surge, the Cursed Mage's Corruption, the Necromancer's toll --
     // so it stays the capstone whichever subclass you took), and the covenant's own: the
     // Arcane Overload hits a tenth harder. Three slots become one; that is the reward. Refuses
     // every piece it absorbs (WellFamily), and the other two covenants, which carry the Grimoire

@@ -108,9 +108,11 @@ namespace Eternia.Content.Players
                     break;
 
                 case "Elemental":
-                    // CATACLYSM: handled by ElementalistPlayer (the Ultimate unleashes all five
-                    // elements at once, each at 40%), not a flat always-on keystone. It used to be
-                    // +25% magic damage for +25% mana cost: nothing in it touched the elements.
+                    // AVATAR: handled by ElementalistPlayer and ElementalAffinityGlobalProjectile (the
+                    // infusion lasts half again as long and its element's effect doubles), not a flat
+                    // always-on keystone. It was CATACLYSM until 2026-10-01 (all five Ultimates at
+                    // once), and before that +25% magic damage for +25% mana cost: nothing in it
+                    // touched the elements.
                     break;
                 case "Curse":
                     // PACT OF RUIN: handled by CursedMagePlayer (over the Collapse line, +30% magic

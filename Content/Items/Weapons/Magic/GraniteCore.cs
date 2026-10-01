@@ -8,6 +8,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int Element => 3;
 
+        // Awakened (the Elementalist's infusion): the rock bursts as an Aftershock.
+        public override int AwakenedSignature => ElementalSignature.Aftershock;
+
         public override void SetDefaults() =>
             SetElementalDefaults(26, 30, 8, ItemRarityID.Orange, 11f);
 

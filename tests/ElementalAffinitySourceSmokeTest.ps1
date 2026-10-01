@@ -82,8 +82,11 @@ if ($proj -match "BuffID\.(Electrified|Chilled|Frozen)") {
 if ($proj -match "ChainLightning|ElementalAttunement\.Lightning") { throw "Lightning went with its element (2026-10-01)." }
 # The rock burst onto the NEAREST few, never every foe around (it was several times any other
 # element in a pack, or on a worm's segments).
-$burst = Get-Block $proj "private static void EarthBurst(NPC source, int damageDone, float radius, int targets)"
-if ($burst -notmatch "near\.Sort\(" -or $burst -notmatch "for \(int i = 0; i < near\.Count && i < targets; i\+\+\)" -or $burst -notmatch "ElementalAttunement\.BurstShare") {
+$burst = Get-Block $proj "private static void EarthBurst(NPC source, int damageDone, float radius, float shareOfHit, int targets)"
+$nearest = Get-Block $proj "private static List<NPC> Nearest(NPC source, float radius)"
+if ($nearest -notmatch "near\.Sort\(" -or $burst -notmatch "List<NPC> near = Nearest\(source, radius\);" -or
+    $burst -notmatch "for \(int i = 0; i < near\.Count && i < targets; i\+\+\)" -or
+    $proj -notmatch "EarthBurst\(target, damageDone, radius, ElementalAttunement\.BurstShare, targets\);") {
     throw "The Earth burst strikes the nearest few foes (BurstTargets), at its share of the hit."
 }
 if ($numbers -notmatch "public const int BurstTargets = 3;" -or $numbers -notmatch "public const float BurstShare = 0\.5f;") { throw "The Earth burst: half the hit, onto the nearest three." }

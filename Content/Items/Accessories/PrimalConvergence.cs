@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Hardmode: the SURGE half of the element family -- the Attunement Charm bound to a Mana
-    // Flower. The Surge after your Ultimate (Elemental Surge) lasts 4 seconds longer, with more
+    // Flower. The Surge your infusion leaves (Elemental Surge) lasts 4 seconds longer, with more
     // mana to ride it on; with the Charm's share, a tenth more charge per cast. The Elemental Prism
     // is the other half (the mastery). (The Surge came with every element switch until 2026-10-01.)
     public class PrimalConvergence : MageAccessory
@@ -23,7 +23,7 @@ namespace Eternia.Content.Items.Accessories
 
             // The Charm's share
             player.GetDamage(DamageClass.Magic) += 0.05f;
-            elem.AccChargeGain += 0.10f;
+            elem.AccLinkGain += 0.10f;
 
             // The Convergence's own
             player.GetDamage(DamageClass.Magic) += 0.07f;

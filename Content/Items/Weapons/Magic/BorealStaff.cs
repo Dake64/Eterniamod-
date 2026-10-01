@@ -8,6 +8,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int Element => 1;
 
+        // Awakened (the Elementalist's infusion): the crystal bursts into four icicles.
+        public override int AwakenedSignature => ElementalSignature.Icicles;
+
         public override void SetDefaults() =>
             SetElementalDefaults(21, 26, 6, ItemRarityID.Blue);
 

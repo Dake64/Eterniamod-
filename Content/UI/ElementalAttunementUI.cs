@@ -13,15 +13,16 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.UI
 {
-    // The Elementalist's readout over the player, and what the screen does at an Ultimate.
+    // The Elementalist's readout over the player, and what the screen does at an infusion.
     //
     //   THE READOUT  your element's gem, of art pixels, lit; over it the element and its mastery
-    //                ("FIRE  Lv.3"), under it the CHARGE filling in the element's colour and what
-    //                the element is doing to your spells right now; above it all, ULTIMATE READY,
-    //                the AVATAR's time or the SURGE's. It showed the five elements as five gems,
-    //                the cycle the mode key walked, until the Elementalist kept one (2026-10-01).
-    //   THE ULTIMATE a wash of the element's colour, a camera crack that grows with the tier, and
-    //                the Ultimate's name over the player with the mastery it was cast at -- or,
+    //                ("FIRE  Lv.3"), under it the ELEMENTAL LINK filling in the element's colour --
+    //                draining as the infusion runs -- and what the element is doing to your spells
+    //                right now; above it all, LINK READY, the infusion's name and time, or the
+    //                SURGE's. It showed the five elements as five gems, the cycle the mode key
+    //                walked, until the Elementalist kept one (2026-10-01).
+    //   THE INFUSION a wash of the element's colour, a camera crack that grows with the tier, and
+    //                the infusion's name over the player with the mastery it was cast at -- or,
     //                with the keystone, "AVATAR OF FIRE" and a harder crack.
     //
     // Nothing prints a key: players rebind, and a printed key goes stale.
@@ -29,7 +30,7 @@ namespace Eternia.Content.UI
     {
         private const int ArtPixel = 2;
         private const int GemHalf = 4;         // nine art pixels across
-        private const int ChargeWidth = 84;
+        private const int LinkWidth = 84;
 
         // The screen effect running.
         private static int remainingTicks;
@@ -39,15 +40,15 @@ namespace Eternia.Content.UI
         private static int openedLevel;
         private static bool openedAvatar;
 
-        public const int UltimateTicks = 40;
+        public const int InfusionScreenTicks = 40;
 
-        public static void FireUltimate(int element, int tier, int level, bool avatar, Vector2 at)
+        public static void FireInfusion(int element, int tier, int level, bool avatar, Vector2 at)
         {
             openedElement = element;
             openedTier = tier;
             openedLevel = level;
             openedAvatar = avatar;
-            totalTicks = UltimateTicks;
+            totalTicks = InfusionScreenTicks;
             remainingTicks = totalTicks;
 
             if (Main.dedServ)
@@ -55,11 +56,11 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            float strength = (tier >= MechanicTier.Perfected ? 10f : tier >= MechanicTier.Deepened ? 7f : 5f)
+            float strength = (tier >= MechanicTier.Perfected ? 8f : tier >= MechanicTier.Deepened ? 6f : 4f)
                 + (avatar ? 3f : 0f);
 
             Main.instance.CameraModifiers.Add(
-                new PunchCameraModifier(at, Main.rand.NextVector2Unit(), strength, 6f, 16, 1200f, "EterniaElementalUltimate"));
+                new PunchCameraModifier(at, Main.rand.NextVector2Unit(), strength, 6f, 16, 1200f, "EterniaElementalInfusion"));
         }
 
         public override void Unload()
@@ -105,10 +106,22 @@ namespace Eternia.Content.UI
             return true;
         }
 
-        // What your element is doing to your spells, in a line.
-        private static string EffectLine(int element)
+        // What your element is doing to your spells, in a line -- and while infused, what the
+        // infusion makes of them.
+        private static string EffectLine(ElementalistPlayer ele)
         {
-            return element switch
+            if (ele.Infused)
+            {
+                return ele.InfusedElement switch
+                {
+                    ElementalAttunement.Fire => $"+{(int)(ele.InfusionPowerNow * 100)}%  MISSILES EXPLODE",
+                    ElementalAttunement.Water => $"+{(int)(ele.InfusionPowerNow * 100)}%  PIERCE  FREEZE  HEAL",
+                    ElementalAttunement.Wind => $"+{(int)(ele.InfusionPowerNow * 100)}%  MISSILES SEEK",
+                    _ => $"+{(int)(ele.InfusionPowerNow * 100)}%  MISSILES SHATTER",
+                };
+            }
+
+            return ele.Element switch
             {
                 ElementalAttunement.Fire => "+12% MAGIC  BURNS",
                 ElementalAttunement.Water => "SOAKS  CHILLS  REGEN",
@@ -132,13 +145,13 @@ namespace Eternia.Content.UI
 
             bool holdingMagic = player.HeldItem != null && player.HeldItem.DamageType.CountsAsClass(DamageClass.Magic);
 
-            if (!holdingMagic && ele.ElementCharge <= 0f && ele.SurgeTimer <= 0 && !ele.Avatar)
+            if (!holdingMagic && ele.Link <= 0f && ele.SurgeTimer <= 0 && !ele.Infused)
             {
                 return;
             }
 
             var skill = player.GetModPlayer<SkillPlayer>();
-            int element = ele.Element;
+            int element = ele.Infused ? ele.InfusedElement : ele.Element;
             Color color = ElementalAttunement.ColorOf(element);
             float pulse = 0.5f + 0.5f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
 
@@ -150,22 +163,22 @@ namespace Eternia.Content.UI
             int top = (int)anchor.Y;
 
             // --- The tag ------------------------------------------------------------------------
-            if (ele.ChargeFull && skill.CanUseSkill())
+            if (ele.Infused)
             {
                 EterniaUI.DrawPill(
                     spriteBatch,
-                    new Rectangle(x - 58, top, 116, 18),
-                    "ULTIMATE READY",
-                    Color.Lerp(color, Color.White, 0.45f * pulse),
+                    new Rectangle(x - 66, top, 132, 18),
+                    $"{ElementalAttunement.InfusionNames[element]} {ele.InfusionTimer / 60f:0.0} s",
+                    Color.Lerp(color, Color.White, 0.3f + 0.3f * pulse),
                     0.42f);
             }
-            else if (ele.Avatar)
+            else if (ele.LinkFull && skill.CanUseSkill())
             {
                 EterniaUI.DrawPill(
                     spriteBatch,
                     new Rectangle(x - 58, top, 116, 18),
-                    $"AVATAR {ele.AvatarTimer / 60f:0.0} s",
-                    Color.Lerp(color, Color.White, 0.3f + 0.3f * pulse),
+                    "LINK READY",
+                    Color.Lerp(color, Color.White, 0.45f * pulse),
                     0.42f);
             }
             else if (ele.SurgeTimer > 0)
@@ -181,27 +194,29 @@ namespace Eternia.Content.UI
             // --- The element and its mastery ------------------------------------------------
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.MasteryLevel}",
+                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.LevelOf(element)}",
                 new Rectangle(x - 110, top + 20, 220, 14),
                 color,
                 0.5f);
 
-            // --- Your element's gem -------------------------------------------------------------
+            // --- Your element's gem: it burns while the infusion runs ------------------------------
             int gemY = top + 46;
 
-            DrawGem(spriteBatch, x, gemY, GemHalf, ele.Avatar ? Color.Lerp(color, Color.White, 0.3f * pulse) : color, true);
+            DrawGem(spriteBatch, x, gemY, GemHalf, ele.Infused ? Color.Lerp(color, Color.White, 0.35f * pulse) : color, true);
 
-            // --- The charge ---------------------------------------------------------------------
+            // --- The Link: it fills as you cast, and drains with the infusion -----------------------
             int barY = gemY + (GemHalf + 2) * ArtPixel + 4;
-            float fraction = MathHelper.Clamp(ele.ElementCharge / ElementalistPlayer.MaxElementCharge, 0f, 1f);
-            Color barColor = ele.ChargeFull ? Color.Lerp(color, Color.White, 0.4f * pulse) : color;
+            float fraction = ele.Infused
+                ? MathHelper.Clamp(ele.InfusionTimer / (float)System.Math.Max(1, ele.InfusionTicksTotal), 0f, 1f)
+                : MathHelper.Clamp(ele.Link / ElementalistPlayer.MaxLink, 0f, 1f);
+            Color barColor = ele.Infused || ele.LinkFull ? Color.Lerp(color, Color.White, 0.4f * pulse) : color;
 
-            DrawBar(spriteBatch, x - ChargeWidth / 2, barY, ChargeWidth, fraction, barColor);
+            DrawBar(spriteBatch, x - LinkWidth / 2, barY, LinkWidth, fraction, barColor);
 
             // --- What the element is doing -------------------------------------------------
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                EffectLine(element),
+                EffectLine(ele),
                 new Rectangle(x - 110, barY + 3 * ArtPixel + 4, 220, 14),
                 EterniaUI.MutedText * 0.9f,
                 0.42f);
@@ -235,7 +250,7 @@ namespace Eternia.Content.UI
             }
         }
 
-        // The charge: a bar three art pixels tall, filling from the left.
+        // The Link: a bar three art pixels tall, filling from the left.
         private static void DrawBar(SpriteBatch spriteBatch, int x, int y, int width, float fraction, Color color)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
@@ -254,7 +269,7 @@ namespace Eternia.Content.UI
         }
 
         // =================================================
-        // THE SCREEN: the Ultimate
+        // THE SCREEN: the infusion begins
         // =================================================
 
         private static void DrawScreen(SpriteBatch spriteBatch, Player player)
@@ -271,7 +286,7 @@ namespace Eternia.Content.UI
 
             Color color = ElementalAttunement.ColorOf(openedElement);
 
-            float wash = (openedTier >= MechanicTier.Perfected ? 0.22f : openedTier >= MechanicTier.Deepened ? 0.17f : 0.13f)
+            float wash = (openedTier >= MechanicTier.Perfected ? 0.2f : openedTier >= MechanicTier.Deepened ? 0.15f : 0.11f)
                 + (openedAvatar ? 0.04f : 0f);
 
             spriteBatch.Draw(
@@ -285,7 +300,7 @@ namespace Eternia.Content.UI
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;
 
-            string word = ElementalAttunement.UltimateNames[openedElement];
+            string word = ElementalAttunement.InfusionNames[openedElement];
             float wordScale = openedTier >= MechanicTier.Perfected || openedAvatar ? 1.3f : 1.15f;
             int glowCopies = openedAvatar ? 10 : 6 + 2 * openedTier;
             float glowSpread = 3f + openedTier + (openedAvatar ? 1f : 0f);
@@ -320,7 +335,7 @@ namespace Eternia.Content.UI
                 spriteBatch,
                 openedAvatar
                     ? $"{PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant()} OF {ElementalAttunement.Names[openedElement].ToUpperInvariant()}"
-                    : $"{ElementalAttunement.Names[openedElement]} mastery {openedLevel}",
+                    : $"your missiles are {ElementalAttunement.Names[openedElement]}'s -- mastery {openedLevel}",
                 new Rectangle(wordRect.X, wordRect.Bottom + 2, wordRect.Width, 20),
                 (openedAvatar ? Color.Lerp(color, Color.White, 0.6f) : EterniaUI.MutedText) * alpha,
                 0.6f);

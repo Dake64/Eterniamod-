@@ -6,11 +6,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // EARLY HARDMODE -- ELEMENTALIST (the charge). The first rung of the ladder, from the first
-    // bars the Wall of Flesh opens: it does not touch the elements or the swap, it makes the
-    // CHARGE -- every cast fills it more, and it fills a little on its own -- which is the half of
-    // the loop a freshly promoted Elementalist lives in (the Ultimate is ten seconds of casting
-    // away). Manaweave's place in the Infinity Mage's ladder, Hexbinder's in the Cursed Mage's.
+    // EARLY HARDMODE -- ELEMENTALIST (the Link). The first rung of the ladder, from the first
+    // bars the Wall of Flesh opens: it does not touch the element, it makes the ELEMENTAL LINK --
+    // every cast fills it more, and it fills a little on its own -- which is the half of the loop a
+    // freshly promoted Elementalist lives in (the infusion is ten seconds of casting away; the
+    // Ultimate was, until the infusion took its place on 2026-10-01). Manaweave's place in the
+    // Infinity Mage's ladder, Hexbinder's in the Cursed Mage's.
     //
     // Inert for any other class -- the pieces' own bonuses are plain Mage power, as every
     // ladder's are; only the set bonus is the subclass's, and it gates on being one.
@@ -50,7 +51,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Every cast charges your Ultimate 25% more, and the charge fills by 1 a second on its own";
+            player.setBonus = "Every cast fills your Elemental Link 25% more, and the Link fills by 1 a second on its own";
 
             var elem = player.GetModPlayer<ElementalistPlayer>();
 
@@ -59,8 +60,8 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            elem.AccChargeGain += 0.25f;
-            elem.AccChargeRegen += 1f;
+            elem.AccLinkGain += 0.25f;
+            elem.AccLinkRegen += 1f;
         }
 
         public override void AddRecipes() =>

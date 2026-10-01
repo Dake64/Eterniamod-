@@ -17,6 +17,58 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - La habilidad del Elementalista: el Enlace Elemental y la INFUSIÓN
+
+- Objetivo: el dueño pidió que la habilidad "mejore los proyectiles de cada arma ... que se
+  necesita cargar y que eso dure solo un tiempo, que se sienta como una mejora para el arma
+  significativa y asi con todos", y lo precisó: "entre mas tire un elemento ... cargue algo llamado
+  enlace elemental ... cuando llegue al enlace elemental al 100 puedas mejorar los misiles de
+  manera visual y de daño, y esta habilidad afecta de diferente maneras a todas las armas
+  elementales". Eligió "8 s y crece" y aprobó ("Sí, hazlo").
+- Archivos principales: `ElementalAttunement`, `ElementalistPlayer`,
+  `ElementalAffinityGlobalProjectile`, `ElementalSignature`, `ElementalStaff` y los bastones,
+  `ElementalArsenalBolt`, `ElementalApprenticeStaff`, `ElementalAttunementUI`, `ETERNIA.cs` (el
+  paquete), `PassiveRegistry`, `AwakeningCeremony`, los sets y la familia de accesorios,
+  `en-US.hjson`.
+- Cambios:
+  - El Ultimate (un golpe en área por maestría y nivel) se va. Cada hechizo que cuesta maná llena
+    el ENLACE ELEMENTAL (2 + 0,1 por punto de maná); lleno, la Class Skill INFUNDE los misiles 8 s
+    (10 tras Plantera, 12 tras Moon Lord); el Enlace no se llena mientras corre; la tecla descansa
+    1 s.
+  - Cada misil mágico que hace daño, lanzado durante la infusión, queda marcado (GlobalProjectile
+    por entidad, sincronizado con Send/ReceiveExtraAI) y pega más: Fuego 30 %, Agua 20 %, Viento
+    20 %, Tierra 40 %, x(1 + 5 % por nivel de maestría) x1,5 / x2 por nivel de mundo x(1 + equipo).
+    INFERNO: más grande, explota (la mitad del golpe a 4 casillas; Pyromancer 65 %) y Hellfire.
+    MAREJADA: más grande, +2 de penetración, congela 1 de cada 3 (Frozen Tide 1 de 2) y cura un 1 %
+    por golpe (tres veces por segundo; Tidecaller el doble). CYCLONE: un 60 % más rápido, persigue
+    (25 casillas, Tempest Winds 35; no tuerce misiles guiados ni sostenidos), +3 de penetración y
+    +25 % de lanzamiento (Eye of the Storm +10 %). EARTHQUAKE: más grande, el doble de empuje,
+    Ichor y astillas (un tercio del golpe a los 3 más cercanos; Tectonic 5) y +10 de defensa
+    (Mountain Heart +5).
+  - Los bastones elementales DESPIERTAN durante la infusión: Ember Spark 3 rayos, Gale Scepter 2,
+    Spark Rod salta, Boreal Staff estalla en 4 carámbanos, Granite Core réplica, Magma Tome Hellfire
+    que se extiende, Phoenix el doble de ancho, Glacial congela siempre, Storm Orb 5 saltos,
+    Hurricane 10 de penetración, Seismic réplica a 9 casillas, Grimorio y Heart of Gaia los cuatro
+    cada 2 lanzamientos, Cataclysm y Heart las firmas despiertas, Sage dos elementos, Apprentice
+    dos rayos. Cada tooltip dice qué hace despierto.
+  - AVATAR: la infusión dura la mitad más y el efecto de su elemento se duplica. Elemental Surge: la
+    infusión deja el Surge al apagarse. Las cartas, los sets (Attuner el Enlace, Prismatic el Surge,
+    Quintessence la infusión: +25 %, +15 % de duración, deja 20), la familia (Nexus +20 % de
+    duración, Covenant +25 % de poder) y la ceremonia hablan del Enlace y la infusión.
+    Multijugador: el dueño manda elemento, AVATAR, duración y poder; los demás ven el aura y los
+    misiles; los golpes son del dueño.
+  - Textos que aún decían "Ultimate" o "switch": la línea del Elementalista en la ficha del alma
+    (SoulUI), y comentarios de KeystonePlayer, EterniaStatsPlayer, PassiveRegistry y los pactos.
+  - Notas de la 0.8 (changelog.txt y las dos descripciones) y STATE OF THE MOD; la 0.6 del Workshop
+    queda en una línea (7441 de 7900 caracteres). Guías ES + EN reescritas, con una columna
+    "Despierto" en el arsenal; README.
+- Verificación: compila (solo el aviso viejo de HeldItemOnBackLayer); 178/178 pruebas; la de
+  ElementalAttunement reescrita para fijar la infusión (la tecla, el Enlace, las fórmulas, el
+  paquete, la marca de los misiles, las cartas contra las constantes, AVATAR, la UI, la ceremonia).
+- Pendientes/riesgos: sin jugar. Falta simular los números, como el Burst del Mago Maldito: sobre
+  todo el +40 % de la Tierra con sus astillas, y la réplica despierta (el 75 % del golpe a todo lo
+  que haya a 9 casillas, como la firma Aftershock). #guides se actualiza al publicar la 0.8.
+
 ## 2026-10-01 - La guía del Elementalista, rehecha (ES + EN)
 
 - `docs/elementalist-guide.md` y `docs/en/elementalist-guide.md` reescritas para el Elementalista

@@ -960,9 +960,11 @@ namespace Eternia.Content.UI
                     case "Elementalist":
                         var elem = player.GetModPlayer<ElementalistPlayer>();
 
-                        return elem.ChargeFull
-                            ? $"{ElementalAttunement.UltimateNames[elem.Element]}: the {elem.ElementName} Ultimate is ready"
-                            : $"Cast any spell to charge the {elem.ElementName} Ultimate ({(int)elem.ElementCharge}/{ElementalistPlayer.MaxElementCharge})";
+                        return elem.Infused
+                            ? $"{ElementalAttunement.InfusionNames[elem.InfusedElement]}: your missiles are infused ({elem.InfusionTimer / 60f:0.0} s)"
+                            : elem.LinkFull
+                                ? $"{ElementalAttunement.InfusionNames[elem.Element]}: the Elemental Link is full -- infuse your missiles"
+                                : $"Cast any spell to fill the Elemental Link ({(int)elem.Link}/{ElementalistPlayer.MaxLink})";
                     case "Cursed Mage":
                         var cursed = player.GetModPlayer<CursedMagePlayer>();
 
@@ -1030,7 +1032,7 @@ namespace Eternia.Content.UI
                 "Gunner" => "Hit the sweet spot for Dead Eye",
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
-                "Elementalist" => "One element, the chain you fed, and the Ultimate it charges",
+                "Elementalist" => "One element, the chain you fed, and the missiles its Link infuses",
                 "Cursed Mage" => "Corruption: power and poison, and the Burst that unleashes it",
                 "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
@@ -1068,7 +1070,7 @@ namespace Eternia.Content.UI
                     case "Virtuoso":
                         return player.GetModPlayer<VirtuosoPlayer>().Notes.Count / 3f;
                     case "Elementalist":
-                        return player.GetModPlayer<ElementalistPlayer>().ElementCharge / 100f;
+                        return player.GetModPlayer<ElementalistPlayer>().Link / ElementalistPlayer.MaxLink;
                     case "Cursed Mage":
                         return player.GetModPlayer<CursedMagePlayer>().TotalCorruption / (float)CursedCorruption.Max;
                     case "Infinity Mage":
@@ -1145,7 +1147,7 @@ namespace Eternia.Content.UI
 
                     case "Elementalist":
                         var elementalist = player.GetModPlayer<ElementalistPlayer>();
-                        return $"{elementalist.ElementName} Lv.{elementalist.MasteryLevel}, charge {(int)elementalist.ElementCharge}/{ElementalistPlayer.MaxElementCharge}";
+                        return $"{elementalist.ElementName} Lv.{elementalist.MasteryLevel}, Link {(int)elementalist.Link}/{ElementalistPlayer.MaxLink}";
                     case "Cursed Mage":
                         var cursedLoad = player.GetModPlayer<CursedMagePlayer>();
                         return $"Corruption {cursedLoad.TotalCorruption}/{CursedCorruption.Max}"

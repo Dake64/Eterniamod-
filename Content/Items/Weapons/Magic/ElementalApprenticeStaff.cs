@@ -71,33 +71,46 @@ namespace Eternia.Content.Items.Weapons.Magic
             // ElementalistPlayer.OnConsumeMana -- not from here.)
             int element = elementalist.Element;
 
-            if (element == ElementalAttunement.Wind || element == ElementalAttunement.Earth)
+            // Awakened (the Elementalist's infusion, 2026-10-01): two bolts a cast, three quarters
+            // each.
+            bool awakened = elementalist.Infused;
+            int shots = awakened ? 2 : 1;
+            int dealt = awakened ? System.Math.Max(1, (int)(damage * ElementalSignature.AwakenedDualShare)) : damage;
+
+            for (int i = 0; i < shots; i++)
             {
+                Vector2 aim = awakened ? velocity.RotatedBy(MathHelper.ToRadians(i == 0 ? -5f : 5f)) : velocity;
+
+                if (element == ElementalAttunement.Wind || element == ElementalAttunement.Earth)
+                {
+                    Projectile.NewProjectile(
+                        source,
+                        position,
+                        aim,
+                        ModContent.ProjectileType<ElementalArsenalBolt>(),
+                        dealt,
+                        knockback,
+                        player.whoAmI,
+                        element,
+                        ElementalSignature.None,
+                        awakened ? 1f : 0f);
+
+                    continue;
+                }
+
+                int projectileType = element == ElementalAttunement.Water
+                    ? ModContent.ProjectileType<IceBoltProjectile>()
+                    : ModContent.ProjectileType<FireBoltProjectile>();
+
                 Projectile.NewProjectile(
                     source,
                     position,
-                    velocity,
-                    ModContent.ProjectileType<ElementalArsenalBolt>(),
-                    damage,
+                    aim,
+                    projectileType,
+                    dealt,
                     knockback,
-                    player.whoAmI,
-                    element);
-
-                return false;
+                    player.whoAmI);
             }
-
-            int projectileType = element == ElementalAttunement.Water
-                ? ModContent.ProjectileType<IceBoltProjectile>()
-                : ModContent.ProjectileType<FireBoltProjectile>();
-
-            Projectile.NewProjectile(
-                source,
-                position,
-                velocity,
-                projectileType,
-                damage,
-                knockback,
-                player.whoAmI);
 
             return false;
         }

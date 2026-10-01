@@ -6,10 +6,10 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ELEMENTALIST (the flow), the middle rung. Attuner fed the CHARGE; this one is
-    // the FLOW between the elements: you swap almost instantly AND every Surge lasts longer --
-    // both halves of the swap, which the accessories force you to choose between. Quintessence,
-    // after Golem, is the Ultimate.
+    // HARDMODE -- ELEMENTALIST (the mastery), the middle rung. Attuner feeds the LINK; this one is
+    // the MASTERY: your element's grows twice as fast, AND the Surge the infusion leaves lasts
+    // longer. (It was the FLOW between five elements -- a swap almost instant -- until the
+    // Elementalist kept one, 2026-10-01.) Quintessence, after Golem, is the infusion.
     //
     // Gated on being an Elementalist since 2026-09-24, like every rung of every ladder: its
     // hooks were only ever read by one, but the rule is that the set says so itself.
@@ -36,7 +36,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Your element's mastery grows twice as fast, and the Surge after your Ultimate lasts 3 seconds longer";
+            player.setBonus = "Your element's mastery grows twice as fast, and the Surge your infusion leaves lasts 3 seconds longer";
 
             var elem = player.GetModPlayer<ElementalistPlayer>();
 

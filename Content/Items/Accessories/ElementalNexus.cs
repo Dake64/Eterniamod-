@@ -9,8 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Post-Plantera: the Elemental Prism and the Primal Convergence set into ONE crystal -- the
     // whole element family on a single slot. What both gave (the Charm counted once): +16% magic
     // damage and 40 mana, the mastery half again as fast, every Surge 4 seconds longer, every cast
-    // charging the Ultimate a tenth more. And what neither had: the Ultimate reaches a fifth
-    // further -- the first piece to pull that hook. Two slots become one; that is the reward.
+    // filling the Elemental Link a tenth more. And what neither had: the infusion lasts a fifth
+    // longer -- the first piece to pull that hook. Two slots become one; that is the reward.
     // Refuses every piece it absorbs (ElementFamily).
     public class ElementalNexus : MageAccessory
     {
@@ -25,7 +25,7 @@ namespace Eternia.Content.Items.Accessories
 
             // The Charm's share, once
             player.GetDamage(DamageClass.Magic) += 0.05f;
-            elem.AccChargeGain += 0.10f;
+            elem.AccLinkGain += 0.10f;
 
             // The Prism's share
             player.GetDamage(DamageClass.Magic) += 0.04f;
@@ -37,7 +37,7 @@ namespace Eternia.Content.Items.Accessories
             elem.AccSurgeBonusTicks += 240;
 
             // The crystal's own
-            elem.AccUltimateRadius += 0.20f;
+            elem.AccInfusionDuration += 0.20f;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

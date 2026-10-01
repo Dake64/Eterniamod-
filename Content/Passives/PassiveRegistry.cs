@@ -1514,10 +1514,10 @@ new List<PassiveNode>()
     //   ring 0  Elemental Flux                                   the opener
     //   ring 1  Kindling     Ripple       Zephyr          Stone Skin       one per element
     //   ring 2  Ember Fury   Undertow     Gale Force      Tremor           each needs its own
-    //   ring 3  Pyromancer   Frozen Tide  Tempest Winds   Tectonic         (masters its ULTIMATE)
+    //   ring 3  Pyromancer   Frozen Tide  Tempest Winds   Tectonic         (masters its INFUSION)
     //   ring 4  Wildfire     Tidecaller   Eye of the Storm Mountain Heart  (crowns the element)
     //   ring 5  Elemental Surge  -- needs ANY ONE crown: finish your element and go on
-    //   ring 6  Primordial Tide (the Ultimate's node)   ring 7  AVATAR (the keystone)
+    //   ring 6  Primordial Tide (the Link's node)       ring 7  AVATAR (the keystone)
     //
     // Lightning's chain (Static Charge, Chain Master, Tempest) went with its element, Ice's
     // (Frost Touch, Deep Freeze, Absolute Zero) became Water's, and the switch's own nodes
@@ -1577,25 +1577,26 @@ new List<PassiveNode>()
         2, "Elemental", 5, "Stone Skin", 360, 250
     ) { Tier = 2, Requires = new[] { "Stone Skin" } },
 
-    // --- Ring 3: the masteries -- each also masters its element's ULTIMATE ---
+    // --- Ring 3: the masteries -- each also masters its element's INFUSION (its ULTIMATE, until
+    //     the infusion took the Ultimate's place on 2026-10-01) ---
     new PassiveNode(
         "Pyromancer",
-        "+10% magic damage - Fire: +30% against burning foes (not 15%), and the Inferno hits 30% harder",
+        "+10% magic damage - Fire: +30% against burning foes (not 15%), and the Inferno's blast takes 65% of the hit, not half",
         3, "Elemental", 7, "Ember Fury", 40, 360
     ) { Tier = 3, Requires = new[] { "Ember Fury" } },
     new PassiveNode(
         "Frozen Tide",
-        "+8% magic damage - Water: one hit in four freezes a lesser foe (not one in eight), and the Tidal Wave freezes twice as long",
+        "+8% magic damage - Water: one hit in four freezes a lesser foe (not one in eight), and in the Tidal Wave one in two (not one in three)",
         3, "Elemental", 7, "Undertow", 147, 360
     ) { Tier = 3, Requires = new[] { "Undertow" } },
     new PassiveNode(
         "Tempest Winds",
-        "+12% magic damage - Wind: even faster projectiles, and the Cyclone reaches 25% further",
+        "+12% magic damage - Wind: even faster projectiles, and the Cyclone's missiles seek from 35 tiles, not 25",
         3, "Elemental", 7, "Gale Force", 253, 360
     ) { Tier = 3, Requires = new[] { "Gale Force" } },
     new PassiveNode(
         "Tectonic",
-        "+8 defense, +10% magic damage - Earth: the rock burst reaches 9 tiles, and the Earthquake hits 30% harder",
+        "+8 defense, +10% magic damage - Earth: the rock burst reaches 9 tiles, and the Earthquake's stones shatter into five shards, not three",
         3, "Elemental", 7, "Tremor", 360, 360
     ) { Tier = 3, Requires = new[] { "Tremor" } },
 
@@ -1612,28 +1613,28 @@ new List<PassiveNode>()
     ) { Tier = 4, Requires = new[] { "Frozen Tide" } },
     new PassiveNode(
         "Eye of the Storm",
-        "+8% magic crit - Wind: +10% cast speed, and the Cyclone hits half again as hard",
+        "+8% magic crit - Wind: +10% cast speed, and 10% more while the Cyclone runs",
         4, "Elemental", 5, "Tempest Winds", 253, 470
     ) { Tier = 4, Requires = new[] { "Tempest Winds" } },
     new PassiveNode(
         "Mountain Heart",
-        "+6 defense - Earth: you take 10% less damage with magic in hand, and the rock burst reaches two more foes",
+        "+6 defense - Earth: you take 10% less damage with magic in hand, the rock burst reaches two more foes, and the Earthquake gives 5 more defense",
         4, "Elemental", 5, "Tectonic", 360, 470
     ) { Tier = 4, Requires = new[] { "Tectonic" } },
 
     // --- Ring 5: the merge -- one crowned element is enough ---
     new PassiveNode(
         "Elemental Surge",
-        "+6% magic damage - Elementalist: your Ultimate leaves a SURGE, +20% magic damage for 5 s",
+        "+6% magic damage - Elementalist: your infusion leaves a SURGE as it fades, +20% magic damage for 5 s",
         4, "Elemental", 6, "Wildfire", 440, 250
     ) { Tier = 5, RequiresAny = true, Requires = new[] { "Wildfire", "Tidecaller", "Eye of the Storm", "Mountain Heart" } },
 
-    // --- Ring 6: the ULTIMATE's own node (2026-09-24, the Elementalist pass). It was the
-    // generated path node "Elemental Adept" (+magic power, nothing else): the branch never
-    // touched the Ultimate, the subclass's skill. The padding ends here; the keystone follows.
+    // --- Ring 6: the skill's own node (2026-09-24, the Elementalist pass; the skill was the
+    // Ultimate then, the infusion since 2026-10-01). It was the generated path node "Elemental
+    // Adept" (+magic power, nothing else). The padding ends here; the keystone follows.
     new PassiveNode(
         "Primordial Tide",
-        "+8% magic damage - Elementalist: every cast charges the Ultimate 25% faster",
+        "+8% magic damage - Elementalist: every cast fills the Elemental Link 25% faster",
         5, "Elemental", 7, "Elemental Surge", 440, 360
     ) { Tier = 6, Requires = new[] { "Elemental Surge" } },
 
@@ -2825,9 +2826,10 @@ new List<PassiveNode>()
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 // It used to be a flat trade (+25% magic damage, +25% mana cost): nothing in it
                 // touched the elements. Then CATACLYSM, all five Ultimates at once (2026-09-24), until
-                // the Elementalist kept one element (2026-10-01): AVATAR is that element, worn. Held
-                // by ElementalistPlayer and the affinity global.
-                "Elemental" => "KEYSTONE - AVATAR: your Ultimate makes you your element for 6 s. Fire: every hit bursts into flame, a third of it onto the foes around, and burns with Hellfire. Water: every hit heals you (1% of your life, three times a second at most) and freezes a lesser foe one time in three. Wind: a quarter faster casting and running, and two more foes pierced. Earth: +20 defense, and the rock burst reaches six foes.",
+                // the Elementalist kept one element (2026-10-01): AVATAR, the element worn -- and since
+                // the infusion took the Ultimate's place the same day, the infusion made longer and
+                // its effect double. Held by ElementalistPlayer and the affinity global.
+                "Elemental" => "KEYSTONE - AVATAR: your infusion lasts half again as long, and its element's effect is doubled -- the Inferno's blast (up to the whole hit), the Tidal Wave's freezes and its heal, the Cyclone's pierce and its haste, the Earthquake's shards and its stance.",
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".

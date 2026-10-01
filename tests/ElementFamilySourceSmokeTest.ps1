@@ -12,12 +12,12 @@ $ErrorActionPreference = "Stop"
 # Prism was the FLOW's -- the swap almost instant -- until the Elementalist kept one element,
 # 2026-10-01: AccSwitchCooldownCut is gone, AccMasteryGain took its place). A combined
 # piece gives what its parts gave in ONE slot -- the Charm counted once -- plus its own gift (the
-# crystal: the Ultimate further; the covenant: the Ultimate harder), and refuses to be equipped
-# next to anything it absorbs. The three covenants all carry the Grimoire, so they refuse each other.
+# crystal: the infusion longer; the covenant: its missiles harder -- the Ultimate's reach and damage
+# until the infusion took the Ultimate's place, 2026-10-01), and refuses to be equipped next to
+# anything it absorbs. The three covenants all carry the Grimoire, so they refuse each other.
 #
 # What it replaced: three loose pieces that only knew the swap -- the Charm's did nothing before
-# the Wall (no one switches element yet), and nothing in the family touched the Ultimate, the
-# subclass's skill.
+# the Wall (no one switches element yet), and nothing in the family touched the subclass's skill.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $accDir = Join-Path $repoRoot "Content\Items\Accessories"
@@ -36,7 +36,7 @@ $coven  = Read-File (Join-Path $accDir "PrimordialCovenant.cs")
 $player = Read-File (Join-Path $repoRoot "Content\Players\ElementalistPlayer.cs")
 
 # --- The parts, so the sums below stay sums ----------------------------------------------------------
-$charmShare = "player\.GetDamage\(DamageClass\.Magic\) \+= 0\.05f;\s*elem\.AccChargeGain \+= 0\.10f;"
+$charmShare = "player\.GetDamage\(DamageClass\.Magic\) \+= 0\.05f;\s*elem\.AccLinkGain \+= 0\.10f;"
 if ($charm -notmatch $charmShare) { throw "Attunement Charm: +5% magic damage and a tenth more charge per cast." }
 foreach ($half in @(@{ N = "ElementalPrism"; S = $prism }, @{ N = "PrimalConvergence"; S = $conv })) {
     if ($half.S -notmatch ("// The Charm's share\s*" + $charmShare)) { throw "$($half.N) gives what the Charm gave (it absorbs it)." }
@@ -49,19 +49,19 @@ foreach ($pin in @(
     @{ S = $nexus; N = "ElementalNexus";     P = "// The Charm's share, once\s*" + $charmShare },
     @{ S = $nexus; N = "ElementalNexus";     P = "// The Prism's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.04f;\s*elem\.AccMasteryGain \+= 0\.5f;" },
     @{ S = $nexus; N = "ElementalNexus";     P = "// The Convergence's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.07f;\s*player\.statManaMax2 \+= 40;\s*elem\.AccSurgeBonusTicks \+= 240;" },
-    @{ S = $nexus; N = "ElementalNexus";     P = "// The crystal's own\s*elem\.AccUltimateRadius \+= 0\.20f;" },
+    @{ S = $nexus; N = "ElementalNexus";     P = "// The crystal's own\s*elem\.AccInfusionDuration \+= 0\.20f;" },
     # the covenant: the Nexus's 0.5 + the Grimoire's 0.25; 240 + 120; 16% + 14%; 40 + 60
     @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccMasteryGain \+= 0\.75f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccSurgeBonusTicks \+= 360;' },
-    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccChargeGain \+= 0\.10f;' },
-    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccUltimateRadius \+= 0\.20f;' },
+    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccLinkGain \+= 0\.10f;' },
+    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccInfusionDuration \+= 0\.20f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.30f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'player\.statManaMax2 \+= 100;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = '// Cursed Mage \(the Grimoire''s share\)\s*player\.GetModPlayer<CursedMagePlayer>\(\)\.BaseCorruption \+= 35;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'necro\.AccReserveMult \*= 0\.80f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'necro\.AccManaDrainMult \*= 0\.70f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'InfinityMagePlayer>\(\)\.AccBrimDamage \+= 0\.05f;' },
-    @{ S = $coven; N = "PrimordialCovenant"; P = "// The covenant's own\s*elem\.AccUltimateDamage \+= 0\.25f;" })) {
+    @{ S = $coven; N = "PrimordialCovenant"; P = "// The covenant's own\s*elem\.AccInfusionPower \+= 0\.25f;" })) {
     if ($pin.S -notmatch $pin.P) { throw "$($pin.N) must carry '$($pin.P)' (the sum of its parts, plus its own)." }
 }
 # The Grimoire's own numbers, so the Covenant's copy of them stays a copy.
@@ -94,9 +94,9 @@ foreach ($member in @(@{ N = "AttunementCharm"; S = $charm }, @{ N = "ElementalP
 }
 
 # --- The mechanic reads every hook the family pulls ------------------------------------------------------------
-if ($player -notmatch 'masteryRemainder \+= 1f \+ AccMasteryGain' -or $player -notmatch '\+ AccSurgeBonusTicks;' -or $player -notmatch 'return 1f \+ AccChargeGain' -or
-    $player -notmatch '\(1f \+ AccUltimateRadius\)' -or $player -notmatch '\(1f \+ AccUltimateDamage\)') {
-    throw "ElementalistPlayer must read every hook the family pulls: the mastery, the Surge, the charge, the Ultimate's reach and damage."
+if ($player -notmatch 'masteryRemainder \+= 1f \+ AccMasteryGain' -or $player -notmatch '\+ AccSurgeBonusTicks;' -or $player -notmatch 'return 1f \+ AccLinkGain' -or
+    $player -notmatch '\(1f \+ AccInfusionDuration\)' -or $player -notmatch 'InfusionPower\(element, LevelOf\(element\), tier, AccInfusionPower\)') {
+    throw "ElementalistPlayer must read every hook the family pulls: the mastery, the Surge, the Link, the infusion's length and power."
 }
 if ($player -match 'AccSwitchCooldownCut') { throw "The switch is gone (2026-10-01): nothing may still pull AccSwitchCooldownCut." }
 

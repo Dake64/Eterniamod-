@@ -595,7 +595,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Elementalist's first staff: it fires your element.
-					Its fire and water grow with your mastery.
+					Its fire and water grow with your mastery; while your infusion runs, it fires two bolts at once.
 					'''
 			}
 
@@ -1825,7 +1825,7 @@ Mods: {
 				Tooltip:
 					'''
 					+5% magic damage
-					Elementalist: every cast charges your Ultimate 10% more
+					Elementalist: every cast fills your Elemental Link 10% more
 					'''
 			}
 
@@ -1835,7 +1835,7 @@ Mods: {
 					'''
 					The Attunement Charm, cut into a prism.
 					+9% magic damage
-					Elementalist: your element's mastery grows half again as fast, and every cast charges your Ultimate 10% more
+					Elementalist: your element's mastery grows half again as fast, and every cast fills your Elemental Link 10% more
 					Will not be worn beside the Attunement Charm
 					'''
 			}
@@ -1846,7 +1846,7 @@ Mods: {
 					'''
 					The Attunement Charm, bound to a Mana Flower.
 					+12% magic damage and +40 maximum mana
-					Elementalist: the Surge after your Ultimate lasts 4 seconds longer, and every cast charges your Ultimate 10% more
+					Elementalist: the Surge your infusion leaves lasts 4 seconds longer, and every cast fills your Elemental Link 10% more
 					Will not be worn beside the Attunement Charm
 					'''
 			}
@@ -1857,8 +1857,8 @@ Mods: {
 					'''
 					The Elemental Prism and the Primal Convergence, set into one crystal.
 					+16% magic damage and +40 maximum mana
-					Elementalist: your element's mastery grows half again as fast and every Surge lasts 4 seconds longer; every cast charges your Ultimate 10% more
-					Your Ultimate reaches 20% further
+					Elementalist: your element's mastery grows half again as fast and every Surge lasts 4 seconds longer; every cast fills your Elemental Link 10% more
+					Your infusion lasts 20% longer
 					Will not be worn beside the pieces it was forged from
 					'''
 			}
@@ -1869,7 +1869,7 @@ Mods: {
 					'''
 					The whole element family and the Eternal Grimoire, bound in one covenant.
 					+30% magic damage and +100 maximum mana
-					Elementalist: your element's mastery grows 75% faster and every Surge lasts 6 seconds longer; every cast charges your Ultimate 10% more; your Ultimate reaches 20% further and hits 25% harder
+					Elementalist: your element's mastery grows 75% faster and every Surge lasts 6 seconds longer; every cast fills your Elemental Link 10% more; your infusion lasts 20% longer and its missiles hit 25% harder
 					And the Grimoire's gifts: more worn Corruption, a lighter toll for the undead, a heavier well
 					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''

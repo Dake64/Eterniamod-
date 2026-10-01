@@ -325,11 +325,13 @@ namespace ETERNIA
 
                 case EterniaMessageType.ElementalUltimate:
                 {
+                    // The Elementalist's INFUSION (the message keeps the Ultimate's name: the
+                    // infusion took the Ultimate's place on 2026-10-01).
                     int who = reader.ReadByte();
                     int element = reader.ReadByte();
                     bool avatar = reader.ReadBoolean();
-                    float reach = reader.ReadSingle();
-                    float heal = reader.ReadSingle();
+                    int ticks = reader.ReadInt32();
+                    float power = reader.ReadSingle();
 
                     if (Main.netMode == NetmodeID.Server)
                     {
@@ -341,11 +343,11 @@ namespace ETERNIA
                         break;
                     }
 
-                    Main.player[who].GetModPlayer<ElementalistPlayer>().ReceiveUltimate(element, avatar, reach, heal);
+                    Main.player[who].GetModPlayer<ElementalistPlayer>().ReceiveInfusion(element, avatar, ticks, power);
 
                     if (Main.netMode == NetmodeID.Server)
                     {
-                        ElementalistPlayer.SendUltimate(this, who, element, avatar, reach, heal, ignoreClient: whoAmI);
+                        ElementalistPlayer.SendInfusion(this, who, element, avatar, ticks, power, ignoreClient: whoAmI);
                     }
 
                     break;

@@ -8,6 +8,9 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int Element => 0;
 
+        // Awakened (the Elementalist's infusion): three embers a cast.
+        public override int AwakenedShots => ElementalSignature.AwakenedEmberShots;
+
         public override void SetDefaults() =>
             SetElementalDefaults(12, 24, 6, ItemRarityID.White);
 

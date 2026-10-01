@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Accessories
     // Pre-hardmode: the first piece of the ELEMENT family (the Elementalist pass, 2026-09-24), the
     // Mage's mirror of the Starwell Charm and the Cursed Talisman. It works before any subclass
     // exists -- +5% magic damage is plain Mage power -- and once you are an Elementalist every cast
-    // charges the Ultimate a tenth more. (It was the swap alone, which does not exist before the
+    // fills the Elemental Link a tenth more. (It was the swap alone, which does not exist before the
     // Wall; the swap itself went on 2026-10-01, when the Elementalist kept one element.)
     //
     //   Attunement Charm ─┬─ Elemental Prism ──────┐
@@ -27,7 +27,7 @@ namespace Eternia.Content.Items.Accessories
             var elem = player.GetModPlayer<ElementalistPlayer>();
 
             player.GetDamage(DamageClass.Magic) += 0.05f;
-            elem.AccChargeGain += 0.10f;
+            elem.AccLinkGain += 0.10f;
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>

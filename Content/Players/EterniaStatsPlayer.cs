@@ -598,14 +598,14 @@ namespace Eternia.Content.Players
                 Player.statDefense += 6;
             }
 
-            // The merge (2026-10-01): its plain Mage share; the surge after the Ultimate is read by
+            // The merge (2026-10-01): its plain Mage share; the surge the infusion leaves is read by
             // ElementalistPlayer.
             if (HasActivePassive(soulPlayer.ActiveSoul, "Elemental Surge"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.06f;
             }
 
-            // The Ultimate's node (2026-09-24): its plain Mage share; the faster charge is read by
+            // The skill's node (2026-09-24): its plain Mage share; the faster Link is read by
             // ElementalistPlayer.
             if (HasActivePassive(soulPlayer.ActiveSoul, "Primordial Tide"))
             {

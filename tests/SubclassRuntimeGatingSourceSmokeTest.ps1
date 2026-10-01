@@ -37,7 +37,7 @@ if ($activeElementalist -notmatch "GetModPlayer<EterniaPlayer>\(\)" -or
     throw "ElementalistPlayer.IsActiveElementalist should require an equipped Mage class Soul, not only a subclass name."
 }
 
-foreach ($method in @("GainCharge", "GainMastery")) {
+foreach ($method in @("GainLink", "GainMastery")) {
     $pattern = "public bool $method[\s\S]*?if \(!IsActiveElementalist\(\)\)"
 
     if ($elementalist -notmatch $pattern) {
