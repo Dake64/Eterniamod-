@@ -1,7 +1,7 @@
-0.7 -- the Cursed Mage reworked
+0.7 -- the Cursed Mage is finished
 
-- REWORKED: the CURSED MAGE, idea by idea from the owner. You can play it, but it is still being
-  balanced -- its numbers may change.
+- FINISHED: the CURSED MAGE, reworked idea by idea from the owner -- five subclasses are ready
+  now. If something plays wrong, tell us in the Discord and it gets fixed.
 - DARK RITUAL, the Curse branch's first node, turns your mana into CURSED ENERGY: the mana display
   becomes purple drops instead of stars, and only curse spells cast with it -- the mod's thirteen
   and fourteen vanilla ones that look cursed (Vilethorn, Demon Scythe, Cursed Flames, Shadowbeam

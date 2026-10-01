@@ -48,21 +48,24 @@ Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.7) -- what works, honestly
-- READY: FOUR subclasses, three Warrior and one Mage. The SWORDSMAN (Crimson Trail, the bleed
+- READY: FIVE subclasses, three Warrior and two Mage. The SWORDSMAN (Crimson Trail, the bleed
   subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
   GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
   played and balanced live. The INFINITY MAGE (the well and the Arcane Overload): eight weapons
-  of pure mana and the drops of its Overload, played and reshaped live. For the finished
-  experience today, bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage
-  Soul (the Infinity branch).
+  of pure mana and the drops of its Overload, played and reshaped live. The CURSED MAGE
+  (Corruption and the Cursed Burst): twelve curse weapons with a signature each, the Energy
+  that is its mana and a Burst of power that eats your life, reworked idea by idea and balanced
+  in simulated fights -- tell us what still needs fixing. For the finished experience today,
+  bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage Soul (the Infinity
+  or the Curse branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Elementalist,
-  Cursed Mage, Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
+  Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The CURSED MAGE and the ELEMENTALIST are the furthest along: their whole passes are in (the
-  mechanic, the tree, an armour ladder, an accessory family, the arsenal) -- you can play them
-  now, but their numbers are still being balanced.
+  The ELEMENTALIST is the furthest along: its whole pass is in (the mechanic, the tree, an armour
+  ladder, an accessory family, the arsenal) -- you can play it now, but its numbers are still
+  being balanced.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
@@ -73,13 +76,15 @@ STATE OF THE MOD (0.7) -- what works, honestly
 
 CHANGELOG
 0.7 (2026-10-01)
-- The CURSED MAGE reworked, idea by idea -- playable, still being balanced: DARK RITUAL turns your
-  mana into CURSED ENERGY (purple drops) and only curse spells cast with it, fourteen vanilla ones
-  included; Corruption comes from what you wear, every curse accessory with a curse of its own; the
-  CURSED BURST is power now -- spend it all for 8 s of magic damage that eats your life, back in
-  10 s -- balanced in simulated fights; the RITUALIST, a set before the Wall; every curse weapon
-  with a signature and a bolt of its own (hexes, a black sun, a growing skull, leaps, a sentence),
-  none past the vanilla weapon of its stage (the Doom Orb struck ten times a cast; three now).
+- The CURSED MAGE is FINISHED, reworked idea by idea: five subclasses are ready. Tell us in the
+  Discord what still needs fixing.
+- DARK RITUAL turns your mana into CURSED ENERGY (purple drops) and only curse spells cast with
+  it, fourteen vanilla ones included; Corruption comes from what you wear, every curse accessory
+  with a curse of its own; the CURSED BURST is power now -- spend it all for 8 s of magic damage
+  that eats your life, back in 10 s -- balanced in simulated fights; the RITUALIST, a set before
+  the Wall; every curse weapon with a signature and a bolt of its own (hexes, a black sun, a
+  growing skull, leaps, a sentence), none past the vanilla weapon of its stage (the Doom Orb
+  struck ten times a cast; three now).
 0.6 (2026-09-30)
 - FIXED: the mod's texts never loaded in 0.5: every tooltip, name and description is back.
 - The INFINITY MAGE is FINISHED: four subclasses are ready. Its well is its arsenal's, the ARCANE

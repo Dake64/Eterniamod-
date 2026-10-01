@@ -3,13 +3,15 @@
 Guía completa para jugar al Mago Maldito de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 24-09-2026: **pase completo hecho, EN PROGRESO hasta que se juegue.** La Corrupción
-> con su Burst en la tecla de habilidad y el Collapse que drena, la rama Curse escrita hasta su
-> keystone (PACT OF RUIN), la escalera de tres sets, la familia de accesorios que se funde y el
-> arsenal que imprime su precio están en la 0.6. Los números son la primera propuesta: nadie los
-> ha jugado todavía. **Lo primero a mirar:** la economía de Energía de las armas grandes.
+> Estado al 01-10-2026: **subclase terminada** (la quinta, y la segunda del Mago) en la 0.7. El
+> dueño la rehízo idea por idea y la da por lista; el Burst se equilibró en peleas simuladas. Si
+> algo no cuadra al jugarla, dilo en el Discord (#bug-reports) y se arregla.
 >
-> 30-09-2026 (llega en la 0.7): **Dark Ritual, el primer nodo de la rama Curse, desbloquea la Energía Maldita**, y la
+> La 0.6 trajo el pase completo: la Corrupción con su Burst en la tecla de habilidad y el Collapse
+> que drena, la rama Curse escrita hasta su keystone (PACT OF RUIN), la escalera de tres sets, la
+> familia de accesorios que se funde y el arsenal que imprime su precio. La 0.7 lo rehízo:
+>
+> 30-09-2026: **Dark Ritual, el primer nodo de la rama Curse, desbloquea la Energía Maldita**, y la
 > Energía **es tu maná**: la barra de maná se vuelve **gotas moradas** en vez de estrellas (§1).
 >
 > Ese mismo día, más ideas del dueño: la Energía **solo sale de la Corrupción** (con 0 no vuelve
@@ -21,7 +23,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > arma maldita tiene su firma y su propio proyectil** (§9), con los números revisados contra las
 > demás armas: ninguna pasa del arma vanilla de su etapa.
 >
-> 01-10-2026 (también en la 0.7): **el Burst ya no es una explosión.** Gastas tu Corrupción y durante 8 s tus hechizos
+> 01-10-2026: **el Burst ya no es una explosión.** Gastas tu Corrupción y durante 8 s tus hechizos
 > pegan **+0,5 % por punto gastado**, mientras la maldición **te come la vida** (§5).
 
 ---

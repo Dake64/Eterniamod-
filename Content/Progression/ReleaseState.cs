@@ -17,6 +17,11 @@ namespace Eternia.Content.Progression
     // (the mage weapons' damage, the well that is its arsenal's, the mana it costs and holds, the
     // drop over its head, the Arcane Overload rebuilt around drops of mana): "ahora el mago
     // infinito esta por completo y jugable".
+    // 2026-10-01: the Cursed Mage joins, the second Mage -- reworked idea by idea by the owner (the
+    // Energy that is its mana, the Corruption you wear, a Burst of power that eats your life, the
+    // Ritualist, a signature for every curse weapon) and its Burst balanced in simulated fights
+    // (tools/sim_cursed_burst.ps1). Ready, and the players say what still needs fixing: "deja que
+    // el cursed mage este listo y ya luego me digan si tenemos que arreglarlo".
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -24,7 +29,8 @@ namespace Eternia.Content.Progression
             "Swordsman",
             "Fighter",
             "Guardian",
-            "Infinity Mage"
+            "Infinity Mage",
+            "Cursed Mage"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

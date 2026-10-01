@@ -4,13 +4,15 @@ A complete guide to playing the Cursed Mage from scratch, as if you were watchin
 it's played. Every number comes from the code as of this guide; if the balance is adjusted,
 check them again.
 
-> Status as of 2026-09-24: **the whole pass is in, IN PROGRESS until it's played.** Corruption with
-> its Burst on the skill key and the Collapse that drains, the Curse branch written to its keystone
-> (PACT OF RUIN), the three-set armour ladder, the accessory family that fuses and the arsenal that
-> prints its price are all in 0.6. The numbers are a first proposal: nobody has played them yet.
-> **First thing to watch:** the Energy economy of the big weapons.
+> Status as of 2026-10-01: **finished subclass** (the fifth, and the Mage's second) in 0.7. The
+> owner reworked it idea by idea and calls it ready; the Burst was balanced in simulated fights. If
+> something feels off when you play it, say so in #bug-reports and it gets fixed.
 >
-> 2026-09-30 (coming in 0.7): **Dark Ritual, the Curse branch's first node, unlocks Cursed Energy**, and the Energy
+> 0.6 brought the whole pass: Corruption with its Burst on the skill key and the Collapse that
+> drains, the Curse branch written to its keystone (PACT OF RUIN), the three-set armour ladder, the
+> accessory family that fuses and the arsenal that prints its price. 0.7 reworked it:
+>
+> 2026-09-30: **Dark Ritual, the Curse branch's first node, unlocks Cursed Energy**, and the Energy
 > **is your mana**: the mana display turns into **purple drops** instead of stars (§1).
 >
 > The same day, more of the owner's ideas: Energy **comes from Corruption alone** (at 0 nothing
@@ -22,7 +24,7 @@ check them again.
 > weapon has its own signature and its own bolt** (§9), with the numbers checked against the other
 > weapons: none goes past the vanilla weapon of its stage.
 >
-> 2026-10-01 (also in 0.7): **the Burst is no longer an explosion.** You spend your Corruption and for 8 s your
+> 2026-10-01: **the Burst is no longer an explosion.** You spend your Corruption and for 8 s your
 > spells hit **+0.5% harder per point spent**, while the curse **eats your life** (§5).
 
 ---

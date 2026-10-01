@@ -8,22 +8,23 @@ mecánica, su arsenal y su forma de ganar poder.
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
 [Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
 [Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md) and
-[Elementalist](docs/en/elementalist-guide.md) (the three in progress) — also posted in the Discord's #guides channel.
+[Elementalist](docs/en/elementalist-guide.md) (still in progress) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
-## Estado (0.6)
+## Estado (0.7)
 
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
   17-09-2026; y el **Guardián** (Defensa, el del escudo), jugado y balanceado en vivo el 19-09-2026.
-  Y la primera del Mago: el **Mago del Infinito** (el pozo, la Sobrecarga Arcana y sus gotas de
-  maná), jugado y rehecho en vivo el 26-09-2026.
+  Y dos del Mago: el **Mago del Infinito** (el pozo, la Sobrecarga Arcana y sus gotas de maná),
+  jugado y rehecho en vivo el 26-09-2026; y el **Mago Maldito** (la Corrupción, la Energía Maldita y
+  el Cursed Burst), rehecho idea por idea por el dueño y con el Burst equilibrado en peleas
+  simuladas el 01-10-2026: lo que haya que arreglar lo dirán quienes lo jueguen.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
-  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. Las más
-  avanzadas son las otras dos del Mago: el **Mago Maldito** (la Corrupción, el Cursed Burst y el
-  Collapse) y el **Elementalista** (los cinco elementos, la carga y sus Ultimates): el pase completo
-  de cada uno está hecho (la mecánica, el árbol, tres sets, la familia de accesorios y el arsenal),
-  falta jugarlos.
+  balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
+  avanzada es la tercera del Mago, el **Elementalista** (los cinco elementos, la carga y sus
+  Ultimates): el pase completo está hecho (la mecánica, el árbol, tres sets, la familia de
+  accesorios y el arsenal), falta jugarlo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -36,8 +37,8 @@ The guides below are the Spanish originals.*
 | [Espadachín](docs/swordsman-guide.md) | La subclase terminada: sangrado, Rastro Carmesí, Ejecución, espadas, armaduras, accesorios, árbol y jefe a jefe |
 | [Peleador](docs/fighter-guide.md) | La segunda subclase terminada: Combo, las Puertas, los 13 puños y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Mago del Infinito](docs/infinity-mage-guide.md) | En proceso (pase hecho, sin jugar): el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Mago Maldito](docs/cursed-mage-guide.md) | En proceso (pase hecho, sin jugar): la Corrupción, el Cursed Burst y el Collapse, la Energía, las 13 armas de maldición, armaduras, accesorios, árbol y jefe a jefe |
+| [Mago del Infinito](docs/infinity-mage-guide.md) | La cuarta subclase terminada: el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Elementalista](docs/elementalist-guide.md) | En proceso (pase hecho, sin jugar): los cinco elementos, la carga y los Ultimates, CATACLYSM, los 15 bastones y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal

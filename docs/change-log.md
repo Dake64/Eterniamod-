@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - El Mago Maldito, terminado (0.7)
+
+- El dueño: "deja que el cursed mage este listo y ya luego me digan si tenemos que arreglarlo".
+  Se marca terminado como el Mago del Infinito en 599a5c1, pero sin haberlo jugado: lo rehízo idea
+  por idea y el Burst se equilibró en peleas simuladas; lo que haya que arreglar lo dirán los
+  jugadores (#bug-reports).
+- `ReleaseState.FinishedSubclasses` suma "Cursed Mage" (cinco terminadas): el Eternal ya no avisa
+  de que está en construcción. Descripciones: READY es FIVE (tres Guerrero, dos Mago) y lo nombra;
+  IN PROGRESS ya no, y el Elementalista queda como la más avanzada. Las notas de la 0.7
+  (`changelog.txt`, las dos entradas 0.7 y el anuncio) dicen que está terminado; la línea 0.6 de
+  description.txt sigue idéntica a 599a5c1. README en Estado (0.7), con la fila del Mago del
+  Infinito corregida (aún decía "En proceso"). Guías ES + EN: estado nuevo, y lo que trajo cada
+  versión. #guides: "Cursed Mage guide" sin "(in progress)" ni su etiqueta, al publicar las guías
+  tras subir la 0.7. Workshop: 7127/7900.
+- Le toca al dueño: Build + Reload, publicar la 0.7, pegar description_workshop.txt y git push.
+  Después: comprobar la subida, anunciar la 0.7 y actualizar #guides.
+
 ## 2026-10-01 - La 0.6 está publicada (599a5c1) y anunciada; se abre la 0.7
 
 - El dueño: "bien ahora haz todo lo demas para publicarla tambien en el discord". Revisado con
