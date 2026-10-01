@@ -227,10 +227,11 @@ if ($gen -notmatch "@\{n='Hexbinder';[^\n]*helm='witchhat';" -or $gen -notmatch 
 if ($gen -notmatch "@\{n='Ruinsworn';[^\n]*helm='deephood';\s*hopt='horns';" -or $gen -notmatch "        'horns'     \{") { throw "Ruinsworn wears the horned cowl (deephood/horns in the generator)." }
 
 # The Elementalist's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
-# the mechanic's own hooks, gated on being the subclass. Attuner is the CHARGE (every cast fills
-# it more, and it fills on its own), Prismatic the FLOW between the elements (faster swaps, a
-# longer Surge), Quintessence the ULTIMATE (harder, wider, and a fifth of the charge left behind).
-# Prismatic was the only rung, and it did not gate.
+# the mechanic's own hooks, gated on being the subclass. Attuner is the ELEMENTAL LINK (every cast
+# fills it more, and it fills on its own), Prismatic the MASTERY (it grows faster, a longer Surge),
+# Quintessence the INFUSION (its missiles harder, the infusion longer, a fifth of the Link left
+# behind). Prismatic was the only rung, and it did not gate. (Until 2026-10-01 they were the
+# charge, the flow between five elements, and the Ultimate.)
 $attuner = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\AttunerSet.cs")
 $prismatic = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\PrismaticSet.cs")
 $quintessence = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\QuintessenceSet.cs")
@@ -242,9 +243,9 @@ foreach ($piece in @(@{ Src = $attuner; Name = "AttunerWrap" }, @{ Src = $attune
 foreach ($set in @(@{ Name = "Attuner"; Src = $attuner }, @{ Name = "Prismatic"; Src = $prismatic }, @{ Name = "Quintessence"; Src = $quintessence })) {
     if ($set.Src -notmatch 'if \(!elem\.IsActiveElementalist\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Elementalist before it touches the loop." }
 }
-if ($attuner -notmatch 'elem\.AccLinkGain \+= 0\.25f;' -or $attuner -notmatch 'elem\.AccLinkRegen \+= 1f;') { throw "Attuner is the charge: every cast charges 25% more, and the charge fills by 1 a second on its own." }
-if ($prismatic -notmatch 'elem\.AccMasteryGain \+= 1f;' -or $prismatic -notmatch 'elem\.AccSurgeBonusTicks \+= 180;') { throw "Prismatic is the mastery: it grows twice as fast, and the Surge after the Ultimate lasts 3 seconds longer (it was the flow -- swaps far faster -- until the switch went, 2026-10-01)." }
-if ($quintessence -notmatch 'elem\.AccInfusionPower \+= 0\.25f;' -or $quintessence -notmatch 'elem\.AccInfusionDuration \+= 0\.15f;' -or $quintessence -notmatch 'elem\.AccLinkKeep \+= 20f;') { throw "Quintessence is the Ultimate: 25% harder, 15% further, 20 charge left behind." }
+if ($attuner -notmatch 'elem\.AccLinkGain \+= 0\.25f;' -or $attuner -notmatch 'elem\.AccLinkRegen \+= 1f;') { throw "Attuner is the Link: every cast fills it 25% more, and it fills by 1 a second on its own." }
+if ($prismatic -notmatch 'elem\.AccMasteryGain \+= 1f;' -or $prismatic -notmatch 'elem\.AccSurgeBonusTicks \+= 180;') { throw "Prismatic is the mastery: it grows twice as fast, and the Surge the infusion leaves lasts 3 seconds longer (it was the flow -- swaps far faster -- until the switch went, 2026-10-01)." }
+if ($quintessence -notmatch 'elem\.AccInfusionPower \+= 0\.25f;' -or $quintessence -notmatch 'elem\.AccInfusionDuration \+= 0\.15f;' -or $quintessence -notmatch 'elem\.AccLinkKeep \+= 20f;') { throw "Quintessence is the infusion: its missiles 25% harder, the infusion 15% longer, 20 Link left behind." }
 if ($attuner -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Attuner's head is a WRAP: vanilla draws the hair below it (DrawHatHair)." }
 if ($quintessence -notmatch 'ArmorIDs\.Head\.Sets\.DrawFullHair\[Item\.headSlot\] = true;') { throw "Quintessence's head is a CROWN: the whole hair shows under it (DrawFullHair)." }
 if ($attuner -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Attuner is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's and Hexbinder's rung." }

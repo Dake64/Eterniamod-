@@ -11,6 +11,11 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
+    // The Elementalist's promotion staff (the Wall of Flesh's reward; only an Elementalist casts
+    // it). It fires your element -- in your element's own form -- and APPRENTICE: every bolt that
+    // strikes fills your Elemental Link by 1, never while the infusion runs. It fired the fire bolt
+    // or the ice bolt (the Eternal's wand's) until 2026-10-01, at 28 damage: 0.38x the Cursed
+    // Flames, the vanilla weapon of its stage. 66 now, 0.9x.
     public class ElementalApprenticeStaff : ModItem
     {
         public override void SetStaticDefaults()
@@ -22,9 +27,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 28;
+            Item.damage = 66;
             Item.DamageType = DamageClass.Magic;
-            Item.mana = 5;
+            Item.mana = 8;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -33,7 +38,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.value = Item.buyPrice(gold: 2);
             Item.rare = ItemRarityID.LightRed;
             Item.UseSound = SoundID.Item20;
-            Item.shoot = ModContent.ProjectileType<FireBoltProjectile>();
+            Item.shoot = ModContent.ProjectileType<ElementalArsenalBolt>();
             Item.shootSpeed = 10f;
         }
 
@@ -47,6 +52,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void ModifyTooltips(
             List<TooltipLine> tooltips)
         {
+            ElementalStaff.AddArsenalLines(Mod, tooltips, -1, ElementalSignature.Apprentice,
+                $"two bolts at once, {(int)(ElementalSignature.AwakenedDualShare * 100)}% each");
+
             SubclassLockHelper.AddTooltip(
                 Mod,
                 tooltips,
@@ -65,10 +73,9 @@ namespace Eternia.Content.Items.Weapons.Magic
             var elementalist =
                 player.GetModPlayer<ElementalistPlayer>();
 
-            // Your element's bolt. Wind and Earth fell through to the FIRE bolt until 2026-09-24;
-            // they fire the arsenal's bolt with their own element now. Water fires the ice bolt
-            // (Ice's until 2026-10-01). (The mastery comes from casting --
-            // ElementalistPlayer.OnConsumeMana -- not from here.)
+            // Your element's bolt, in its form. Wind and Earth fell through to the FIRE bolt until
+            // 2026-09-24. (The Link and the mastery come from casting --
+            // ElementalistPlayer.OnConsumeMana -- and the Apprentice's own Link from its strikes.)
             int element = elementalist.Element;
 
             // Awakened (the Elementalist's infusion, 2026-10-01): two bolts a cast, three quarters
@@ -81,35 +88,17 @@ namespace Eternia.Content.Items.Weapons.Magic
             {
                 Vector2 aim = awakened ? velocity.RotatedBy(MathHelper.ToRadians(i == 0 ? -5f : 5f)) : velocity;
 
-                if (element == ElementalAttunement.Wind || element == ElementalAttunement.Earth)
-                {
-                    Projectile.NewProjectile(
-                        source,
-                        position,
-                        aim,
-                        ModContent.ProjectileType<ElementalArsenalBolt>(),
-                        dealt,
-                        knockback,
-                        player.whoAmI,
-                        element,
-                        ElementalSignature.None,
-                        awakened ? 1f : 0f);
-
-                    continue;
-                }
-
-                int projectileType = element == ElementalAttunement.Water
-                    ? ModContent.ProjectileType<IceBoltProjectile>()
-                    : ModContent.ProjectileType<FireBoltProjectile>();
-
                 Projectile.NewProjectile(
                     source,
                     position,
                     aim,
-                    projectileType,
+                    ModContent.ProjectileType<ElementalArsenalBolt>(),
                     dealt,
                     knockback,
-                    player.whoAmI);
+                    player.whoAmI,
+                    element,
+                    ElementalSignature.Apprentice,
+                    awakened ? 1f : 0f);
             }
 
             return false;

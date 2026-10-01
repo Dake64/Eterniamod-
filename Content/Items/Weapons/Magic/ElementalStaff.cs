@@ -11,50 +11,41 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Base for every Elemental Mage staff. Each staff fires the shared ElementalArsenalBolt tagged
-    // with its element (ai[0]), its SIGNATURE (ai[1], see ElementalSignature) and whether it was
-    // cast AWAKENED (ai[2]). Any class can cast them (they are magic weapons, not subclass-locked);
-    // the Elementalist's element modifies them in Hardmode once promoted, and while the
-    // Elementalist's INFUSION runs each staff AWAKENS -- it fires its own way (2026-10-01, the
-    // owner: "esta habilidad afecta de diferente maneras a todas las armas elementales").
+    // with its element (ai[0]), its SIGNATURE (ai[1], see ElementalSignature) -- its own missile
+    // and what it does -- and whether it was cast AWAKENED (ai[2]). Any class can cast them (they
+    // are magic weapons, not subclass-locked); the Elementalist's element modifies them in Hardmode
+    // once promoted, and while the Elementalist's INFUSION runs each staff AWAKENS -- it fires its
+    // own way (2026-10-01, the owner: "esta habilidad afecta de diferente maneras a todas las armas
+    // elementales").
+    //
+    // Every staff has a signature of its own since 2026-10-01 ("las armas hazlas unicas"): seven
+    // had none and all sixteen fired one round dot.
     //
     // Element: 0 Fire, 1 Water, 2 Wind, 3 Earth (ElementalAttunement; Ice became Water and
     // Lightning went on 2026-10-01). Use -1 for the staves of many elements, which fire the
     // Elementalist's ONE element -- or, when the caster is not a promoted Elementalist, each of the
-    // four in turn.
+    // four in turn -- and whose missile takes that element's form.
     public abstract class ElementalStaff : ModItem
     {
         public abstract int Element { get; }
 
         // The staff's own signature (ElementalSignature), carried by every bolt it fires.
-        public virtual int Signature => ElementalSignature.None;
-
-        // ATTUNED staves carry the signature of the element's hardmode staff instead.
-        public virtual bool Attuned => false;
+        public abstract int Signature { get; }
 
         // FOURFOLD staves loose all four elements on every fourth cast (every second, awakened).
-        public virtual bool Fourfold => false;
+        public bool Fourfold => Signature == ElementalSignature.Fourfold || Signature == ElementalSignature.Worldheart;
 
-        // AWAKENED: the signature its bolts carry while the infusion runs (a staff with none of its
-        // own awakens one: the Spark Rod's Leap, the Boreal Staff's Icicles, the Granite Core's
-        // Aftershock), and how many bolts a cast looses then, at what share each (the Ember Spark's
-        // three embers, the Gale Scepter's twin blades).
-        public virtual int AwakenedSignature => Signature;
+        // AWAKENED: how many bolts a cast looses while the infusion runs, at what share each (the
+        // Ember Spark's three embers, the Gale Scepter's twin blades); the rest awaken their
+        // signature (ElementalSignature.AwakenedTextOf).
         public virtual int AwakenedShots => 1;
         public virtual float AwakenedShotShare => ElementalSignature.AwakenedShotShare;
 
-        // The signature line's name and text, for the staves whose signature is not one of the
-        // bolt's (the attuned and fourfold ones say what they do themselves).
-        public virtual string SignatureName => ElementalSignature.NameOf(Signature);
-        public virtual string SignatureText => ElementalSignature.TextOf(Signature);
-
         // What the staff does awakened, in a line.
-        public virtual string AwakenedText =>
-            Attuned && Fourfold ? "attuned to your awakened signature, and every second cast looses all four elements"
-            : Fourfold ? "every second cast looses all four elements"
-            : Attuned ? "every bolt carries your element's awakened signature"
-            : Element < 0 ? "two elements a cast, yours and the next, three quarters each"
-            : AwakenedShots > 1 ? $"{AwakenedShots} bolts a cast, {(int)(AwakenedShotShare * 100)}% each"
-            : ElementalSignature.AwakenedTextOf(AwakenedSignature);
+        public string AwakenedText =>
+            AwakenedShots > 1 ? $"{AwakenedShots} bolts a cast, {(int)(AwakenedShotShare * 100)}% each"
+            : Signature == ElementalSignature.Lore ? $"two elements a cast, yours and the next, {(int)(ElementalSignature.AwakenedDualShare * 100)}% each"
+            : ElementalSignature.AwakenedTextOf(Signature);
 
         // The next of the four, for a caster who is not an Elementalist; and the casts made, for
         // the fourth. Both on the staff itself, on the caster's client (Shoot runs only there).
@@ -117,7 +108,7 @@ namespace Eternia.Content.Items.Weapons.Magic
                 for (int e = 0; e < ElementalAttunement.Count; e++)
                 {
                     Vector2 spread = velocity.RotatedBy(MathHelper.ToRadians(-9f + 6f * e));
-                    Projectile.NewProjectile(source, position, spread, bolt, share, knockback, player.whoAmI, e, SignatureFor(e, awakened), wake);
+                    Projectile.NewProjectile(source, position, spread, bolt, share, knockback, player.whoAmI, e, Signature, wake);
                 }
 
                 return false;
@@ -125,14 +116,15 @@ namespace Eternia.Content.Items.Weapons.Magic
 
             int element = ResolveElement(player);
 
-            // The Sage, awakened: your element and the next, together.
-            if (awakened && Element < 0 && !Attuned && !Fourfold)
+            // The Sage, awakened: your element and the next, together -- each with its own first
+            // signature.
+            if (awakened && Signature == ElementalSignature.Lore)
             {
                 int share = System.Math.Max(1, (int)(damage * ElementalSignature.AwakenedDualShare));
                 int next = (element + 1) % ElementalAttunement.Count;
 
-                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(-4f)), bolt, share, knockback, player.whoAmI, element, SignatureFor(element, true), wake);
-                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(4f)), bolt, share, knockback, player.whoAmI, next, SignatureFor(next, true), wake);
+                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(-4f)), bolt, share, knockback, player.whoAmI, element, Signature, wake);
+                Projectile.NewProjectile(source, position, velocity.RotatedBy(MathHelper.ToRadians(4f)), bolt, share, knockback, player.whoAmI, next, Signature, wake);
 
                 return false;
             }
@@ -145,16 +137,10 @@ namespace Eternia.Content.Items.Weapons.Magic
             {
                 Vector2 aim = shots > 1 ? velocity.RotatedBy(MathHelper.ToRadians(8f * (i - (shots - 1) / 2f))) : velocity;
 
-                Projectile.NewProjectile(source, position, aim, bolt, dealt, knockback, player.whoAmI, element, SignatureFor(element, awakened), wake);
+                Projectile.NewProjectile(source, position, aim, bolt, dealt, knockback, player.whoAmI, element, Signature, wake);
             }
 
             return false;
-        }
-
-        // The signature a bolt of this element carries from this staff, awakened or not.
-        protected int SignatureFor(int element, bool awakened)
-        {
-            return Attuned ? ElementalSignature.OfElement(element) : awakened ? AwakenedSignature : Signature;
         }
 
         // Fixed-element staves return their element; the staves of many elements (Element < 0) fire
@@ -182,34 +168,38 @@ namespace Eternia.Content.Items.Weapons.Magic
         // found.)
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            if (Element >= 0)
+            AddArsenalLines(Mod, tooltips, Element, Signature, AwakenedText);
+        }
+
+        // The arsenal's three lines, for every staff and the Elemental Apprentice Staff.
+        public static void AddArsenalLines(Mod mod, List<TooltipLine> tooltips, int element, int signature, string awakenedText)
+        {
+            if (element >= 0)
             {
-                tooltips.Add(new TooltipLine(Mod, "EterniaElement",
-                    $"{ElementalAttunement.Names[Element].ToUpperInvariant()} - {ElementalSignature.BaseTextOf(Element)}")
+                tooltips.Add(new TooltipLine(mod, "EterniaElement",
+                    $"{ElementalAttunement.Names[element].ToUpperInvariant()} - {ElementalSignature.BaseTextOf(element)}")
                 {
-                    OverrideColor = ElementalAttunement.ColorOf(Element)
+                    OverrideColor = ElementalAttunement.ColorOf(element)
                 });
             }
             else
             {
-                tooltips.Add(new TooltipLine(Mod, "EterniaElement",
-                    "FOUR ELEMENTS - an Elementalist's own element; anyone else's, each of the four in turn")
+                tooltips.Add(new TooltipLine(mod, "EterniaElement",
+                    "FOUR ELEMENTS - an Elementalist's own element, in its form; anyone else's, each of the four in turn")
                 {
                     OverrideColor = new Color(235, 225, 255)
                 });
             }
 
-            if (!string.IsNullOrEmpty(SignatureName))
+            tooltips.Add(new TooltipLine(mod, "EterniaElementalSignature",
+                $"SIGNATURE - {ElementalSignature.NameOf(signature)}: {ElementalSignature.TextOf(signature)}")
             {
-                tooltips.Add(new TooltipLine(Mod, "EterniaElementalSignature", $"SIGNATURE - {SignatureName}: {SignatureText}")
-                {
-                    OverrideColor = new Color(255, 214, 120)
-                });
-            }
+                OverrideColor = new Color(255, 214, 120)
+            });
 
-            if (!string.IsNullOrEmpty(AwakenedText))
+            if (!string.IsNullOrEmpty(awakenedText))
             {
-                tooltips.Add(new TooltipLine(Mod, "EterniaElementalAwakened", $"AWAKENED - while an Elementalist's infusion runs: {AwakenedText}")
+                tooltips.Add(new TooltipLine(mod, "EterniaElementalAwakened", $"AWAKENED - while an Elementalist's infusion runs: {awakenedText}")
                 {
                     OverrideColor = new Color(150, 230, 255)
                 });

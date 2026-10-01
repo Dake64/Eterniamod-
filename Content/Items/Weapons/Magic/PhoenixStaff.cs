@@ -3,8 +3,9 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Fire, start of Hardmode. Craftable. PHOENIX: the bolt bursts into flame where it lands, a
-    // third of the hit to every foe around it. (It promised "fiery explosions" and did none.)
+    // Fire, start of Hardmode. Craftable. PHOENIX: a firebird that bursts into flame where it
+    // lands, a third of the hit to the five foes nearest. (It promised "fiery explosions" and did
+    // none.) 75 damage since 2026-10-01: at 61 it was 0.76x the Cursed Flames.
     public class PhoenixStaff : ElementalStaff
     {
         public override int Element => 0;
@@ -12,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int Signature => ElementalSignature.Phoenix;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(61, 22, 10, ItemRarityID.LightRed);
+            SetElementalDefaults(75, 22, 10, ItemRarityID.LightRed);
 
         public override void AddRecipes()
         {

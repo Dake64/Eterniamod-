@@ -222,35 +222,47 @@ seguidos —la infusión se aprovecha lanzando sin parar— y cada hechizo es En
 ## 9. Armas por etapa — el arsenal elemental
 
 Quince bastones, uno por etapa, más la recompensa de promoción. **Cualquier Mago** puede usarlos.
-Cada uno imprime en su tooltip **su ELEMENTO** — lo que hace cada golpe, para cualquiera: el Fuego
+**Cada uno es único**: dispara **su propio proyectil** —una brasa, una chispa, un pegote de magma,
+un ave de fuego, un cristal, un glaciar, una cuchilla de aire, un orbe de tormenta, un remolino,
+una roca, una lanza de piedra— y tiene **su FIRMA**, lo que hace distinto. Los de varios elementos
+toman **la forma de tu elemento**: el bastón de promoción dispara dardos, el Sage orbes, el Grimorio
+los glifos alquímicos de los elementos, el Cataclysm cometas y el Heart of Gaia corazones del mundo.
+Cada uno imprime en su tooltip **su ELEMENTO** —lo que hace cada golpe, para cualquiera: el Fuego
 quema, el Agua empapa con Frostburn y un frío que ralentiza, el Viento atraviesa uno más, la Tierra
-revienta un cuarto del golpe a 3 casillas —, los de hardmode **su FIRMA**, y todos **qué hacen
-DESPIERTOS**: mientras corre la infusión de un Elementalista, cada bastón elemental despierta a su
-manera, y su rayo brilla más. Si eres Elementalista, tu elemento se suma encima.
+revienta un cuarto del golpe sobre los 3 enemigos más cercanos—, **su FIRMA** y **qué hace
+DESPIERTO**: mientras corre la infusión de un Elementalista, cada bastón despierta a su manera y su
+proyectil brilla con un halo de su elemento. Si eres Elementalista, tu elemento se suma encima.
+
+**El balance (01-10-2026):** todos rinden entre **0,85x y 1x** el daño por segundo del arma vanilla
+de su etapa, contando lo que su firma suma sobre un solo enemigo. Iban de 0,38x (el bastón de
+promoción) a 1x: subieron el bastón de promoción (28 → 66), el Magma Tome (39 → 46), el Phoenix
+(61 → 75), el Glacial (68 → 82), el Seismic (88 → 136), el Cataclysm (114 → 190) y el Heart of Gaia
+(131 → 156); el Spark Rod bajó a 13, porque su destello suma un 20 %.
 
 | Etapa | Bastón (cómo se consigue) | Daño · maná · ritmo | Elemento | Firma | Despierto |
 |---|---|---|---|---|---|
-| Inicio | **Ember Spark** (15 antorchas + 10 madera, mesa) | 12 · 6 · 24 t | Fuego | — | **3 brasas** por lanzamiento, al 60 % cada una |
-| Hielo | **Boreal Staff** (en la mitad de los cofres de hielo) | 21 · 6 · 26 t | Agua | — | el cristal **estalla en 4 carámbanos**, al 30 % cada uno |
-| King Slime | **Spark Rod** (1 de cada 2 King Slime) | 15 · 7 · 18 t | Fuego | — (una chispa muy rápida) | la chispa **salta a otro enemigo** |
-| Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 19 · 7 · 22 t | Viento | — | **2 cuchillas de aire**, al 60 % cada una |
-| Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 26 · 8 · 30 t | Tierra | — | su roca revienta como una **réplica**: a 9 casillas, por 3/4 del golpe |
-| Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 39 · 9 · 28 t | Fuego | **Hellfire**: su fuego es Hellfire | su Hellfire **se extiende** a todo enemigo a 5 casillas |
-| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cuatro, por turno | — | **dos elementos** a la vez, el tuyo y el siguiente, al 75 % |
-| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 28 · 5 · 20 t | tu elemento | — (su fuego y su agua crecen con tu maestría) | **dos rayos** a la vez, al 75 % |
-| Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 61 · 10 · 22 t | Fuego | **Phoenix**: estalla en llamas, un tercio del golpe a todo lo que hay a 5 casillas | el estallido **el doble de ancho** (10 casillas), por **dos tercios** del golpe |
-| Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 68 · 11 · 24 t | Agua | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s | un cristal **el doble de grande**, y **cada golpe** congela a un menor |
-| Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 58 · 11 · 16 t | Viento | **Ricochet**: salta al siguiente enemigo, dos veces | salta **cinco veces** |
-| Piratas | **Hurricane Staff** (1 de cada 3 Capitanes Pirata / Holandés Errante) | 73 · 12 · 20 t | Viento | **Squall**: atraviesa cinco enemigos y los lanza lejos | atraviesa **diez** y los lanza **el doble de lejos** |
-| Golem | **Seismic Scepter** (1 de cada 2 Golem) | 88 · 12 · 28 t | Tierra | **Aftershock**: la ráfaga de roca el doble de ancha (6 casillas) y por la mitad del golpe | la réplica a **9 casillas**, por **3/4** del golpe |
-| Los cinco bastones | **Grimoire of the Four Elements** (los cinco bastones de hardmode, yunque de mitrilo) | 95 · 14 · 22 t | los cuatro | **Fourfold**: cada cuarto hechizo suelta los cuatro elementos a la vez, al 40 % | los cuatro elementos **cada segundo hechizo** |
-| Pilar Nebulosa | **Cataclysm Staff** (1 de cada 2 Pilar Nebulosa) | 114 · 14 · 20 t | los cuatro | **Attuned**: cada rayo lleva la firma del bastón de hardmode de su elemento | cada rayo lleva esa firma **despierta** |
-| Moon Lord | **Heart of Gaia** (el Grimorio + 15 luminita + 8 fragmentos de nebulosa, Manipulador Antiguo) | 131 · 16 · 18 t | los cuatro | **Worldheart**: attuned, y fourfold con la firma de cada uno | sus firmas despiertas, y los cuatro elementos **cada segundo hechizo** |
+| Inicio | **Ember Spark** (15 antorchas + 10 madera, mesa) | 12 · 6 · 24 t | Fuego | **Cinders**: una brasa que va soltando brasas encendidas al volar, un quinto del golpe cada una | **3 brasas** por lanzamiento, al 60 % cada una |
+| Hielo | **Boreal Staff** (en la mitad de los cofres de hielo) | 21 · 6 · 26 t | Agua | **Shards**: el cristal se rompe en **2 esquirlas** que siguen volando, un cuarto del golpe cada una | se rompe en **4 carámbanos**, al 30 % cada uno |
+| King Slime | **Spark Rod** (1 de cada 2 King Slime) | 13 · 7 · 18 t | Fuego | **Flashpoint**: una chispa muy rápida; **cada tercera** que golpea estalla por un 60 % más | la chispa además **salta a otro enemigo** |
+| Nubes | **Gale Scepter** (25 nubes + 10 madera, yunque) | 19 · 7 · 22 t | Viento | **Carom**: una cuchilla de aire que **rebota** en paredes y suelos, dos veces | **2 cuchillas de aire**, al 60 % cada una |
+| Granito | **Granite Core** (1 de cada 12 elementales / golems de granito) | 26 · 8 · 30 t | Tierra | **Boulder**: una roca de granito lanzada en arco que **rueda** por el suelo y atraviesa 3 enemigos | una roca **el doble de grande** que atraviesa **6** |
+| Infierno | **Magma Tome** (15 infernal + 10 obsidiana, yunque) | 46 · 9 · 28 t | Fuego | **Hellfire**: un pegote de magma; su fuego es Hellfire | su Hellfire **se extiende** a todo enemigo a 5 casillas |
+| Skeletron | **Elemental Sage Scepter** (1 de cada 2 Skeletron) | 38 · 10 · 24 t | los cuatro, por turno | **Lore**: un orbe de tu elemento con la firma del **primer bastón** de ese elemento (las brasas, las esquirlas, el rebote o la roca) | **dos elementos** a la vez, el tuyo y el siguiente, al 75 % |
+| Promoción | **Elemental Apprentice Staff** (recompensa del Muro) | 66 · 8 · 20 t | tu elemento | **Apprentice**: un dardo de tu elemento; cada uno que golpea **llena tu Enlace en 1** (no durante la infusión) | **dos rayos** a la vez, al 75 % |
+| Primeras barras | **Phoenix Staff** (12 mitrilo / oricalco + 10 infernal) | 75 · 10 · 22 t | Fuego | **Phoenix**: un ave de fuego que estalla en llamas, un tercio del golpe a los **5 enemigos más cercanos** a 5 casillas | el estallido **el doble de ancho** (10 casillas), por **dos tercios** del golpe, a 8 |
+| Adamantita | **Glacial Scepter** (12 adamantita / titanio + 25 bloques de hielo) | 82 · 11 · 24 t | Agua | **Glacier**: un gran cristal; uno de cada 5 golpes congela a un menor 1,5 s | un cristal **el doble de grande**, y **cada golpe** congela a un menor |
+| Adamantita | **Storm Orb** (12 adamantita / titanio + 8 almas de luz) | 58 · 11 · 16 t | Viento | **Ricochet**: un orbe de tormenta que salta al siguiente enemigo, dos veces | salta **cinco veces** |
+| Piratas | **Hurricane Staff** (1 de cada 3 Capitanes Pirata / Holandés Errante) | 73 · 12 · 20 t | Viento | **Squall**: un remolino que atraviesa cinco enemigos y los lanza lejos | atraviesa **diez** y los lanza **el doble de lejos** |
+| Golem | **Seismic Scepter** (1 de cada 2 Golem) | 136 · 12 · 28 t | Tierra | **Aftershock**: una lanza de roca; la ráfaga el doble de ancha (6 casillas) y por la mitad del golpe, sobre los **5 más cercanos** | la réplica a **9 casillas**, por **3/4** del golpe, sobre 8 |
+| Los cinco bastones | **Grimoire of the Four Elements** (los cinco bastones de hardmode, yunque de mitrilo) | 95 · 14 · 22 t | los cuatro | **Fourfold**: el glifo de tu elemento; cada cuarto hechizo suelta los cuatro a la vez, al 40 % | los cuatro elementos **cada segundo hechizo** |
+| Pilar Nebulosa | **Cataclysm Staff** (1 de cada 2 Pilar Nebulosa) | 190 · 14 · 20 t | los cuatro | **Attuned**: un cometa de tu elemento con la firma del **bastón de hardmode** de ese elemento | cada cometa lleva esa firma **despierta** |
+| Moon Lord | **Heart of Gaia** (el Grimorio + 15 luminita + 8 fragmentos de nebulosa, Manipulador Antiguo) | 156 · 16 · 18 t | los cuatro | **Worldheart**: un corazón del mundo; attuned, y fourfold con la firma de cada uno | sus firmas despiertas, y los cuatro elementos **cada segundo hechizo** |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). **Los bastones de varios elementos** disparan tu
 elemento si eres Elementalista, y cada uno de los cuatro por turno para cualquier otro. (Hasta la
 0.7 el Spark Rod y el Storm Orb eran del Rayo, el Boreal Staff y el Glacial Scepter del Hielo, y el
-Grimorio era "of the Five Elements".)
+Grimorio era "of the Five Elements"; hasta el 01-10-2026 todos disparaban la misma bolita y siete
+no tenían firma.)
 
 > **Contra qué jefe rinde cada arma lo dice el Códice:** en la pestaña **BY RARITY** de cada
 > jefe, la columna **TIME** es cuánto tardaría el arma que llevas en la mano en matarlo.
@@ -379,7 +391,7 @@ en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Batt
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
 > ✨ **Al matar el Muro te conviertes en Elementalista** y recibes el **Elemental Apprentice Staff
-> (28 / 20 t, 5 de maná)**, que dispara tu elemento. Aquí empiezan tu elemento, el Enlace, la
+> (66 / 20 t, 8 de maná)**, que dispara tu elemento. Aquí empiezan tu elemento, el Enlace, la
 > infusión y la otra mitad de los nodos.
 
 ---

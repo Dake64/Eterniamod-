@@ -225,36 +225,48 @@ damage reduction per point).
 
 ## 9. Weapons by stage — the elemental arsenal
 
-Fifteen staves, one per stage, plus the promotion reward. **Any Mage** can use them. Each prints
-on its tooltip **its ELEMENT** — what every hit does, for anyone: Fire burns, Water soaks with
-Frostburn and a chill, Wind pierces one more, Earth bursts a quarter of the hit within 3 tiles —,
-the hardmode ones **its SIGNATURE**, and all of them **what they do AWAKENED**: while an
-Elementalist's infusion runs, every elemental staff awakens its own way, and its bolt burns
-brighter. If you're an Elementalist, your element comes on top.
+Fifteen staves, one per stage, plus the promotion reward. **Any Mage** can use them. **Each one is
+unique**: it fires **its own missile** — an ember, a spark, a glob of magma, a firebird, a crystal,
+a glacier, an air blade, a storm orb, a whirlwind, a boulder, a spear of rock — and has **its
+SIGNATURE**, what sets it apart. The staves of many elements take **your element's form**: the
+promotion staff fires darts, the Sage orbs, the Grimoire the elements' alchemical glyphs, the
+Cataclysm comets and the Heart of Gaia hearts of the world. Each prints on its tooltip **its
+ELEMENT** — what every hit does, for anyone: Fire burns, Water soaks with Frostburn and a chill,
+Wind pierces one more, Earth bursts a quarter of the hit onto the 3 nearest foes —, **its
+SIGNATURE** and **what it does AWAKENED**: while an Elementalist's infusion runs, every staff
+awakens its own way and its missile glows with a halo of its element. If you're an Elementalist,
+your element comes on top.
+
+**The balance (2026-10-01):** every one deals **0.85x to 1x** the damage per second of the vanilla
+weapon of its stage, counting what its signature adds on one foe. They ran from 0.38x (the
+promotion staff) to 1x: up went the promotion staff (28 → 66), the Magma Tome (39 → 46), the
+Phoenix (61 → 75), the Glacial (68 → 82), the Seismic (88 → 136), the Cataclysm (114 → 190) and
+the Heart of Gaia (131 → 156); the Spark Rod went down to 13, because its flare adds 20%.
 
 | Stage | Staff (how to get it) | Damage · mana · rhythm | Element | Signature | Awakened |
 |---|---|---|---|---|---|
-| Start | **Ember Spark** (15 torches + 10 wood, work bench) | 12 · 6 · 24 t | Fire | — | **3 embers** a cast, 60% each |
-| Ice | **Boreal Staff** (in half the ice chests) | 21 · 6 · 26 t | Water | — | the crystal **bursts into 4 icicles**, 30% each |
-| King Slime | **Spark Rod** (1 in 2 King Slimes) | 15 · 7 · 18 t | Fire | — (a very fast spark) | the spark **leaps to another foe** |
-| Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 19 · 7 · 22 t | Wind | — | **2 air blades**, 60% each |
-| Granite | **Granite Core** (1 in 12 granite elementals / golems) | 26 · 8 · 30 t | Earth | — | its rock bursts as an **aftershock**: 9 tiles wide, for 3/4 of the hit |
-| Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 39 · 9 · 28 t | Fire | **Hellfire**: its fire is Hellfire | its Hellfire **spreads** to every foe within 5 tiles |
-| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the four, in turn | — | **two elements** at once, yours and the next, 75% each |
-| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 28 · 5 · 20 t | your element | — (its fire and water grow with your mastery) | **two bolts** at once, 75% each |
-| First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 61 · 10 · 22 t | Fire | **Phoenix**: bursts into flame, a third of the hit to everything within 5 tiles | the burst **twice as wide** (10 tiles), for **two thirds** of the hit |
-| Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 68 · 11 · 24 t | Water | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s | a crystal **twice as great**, and **every hit** freezes a lesser foe |
-| Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 58 · 11 · 16 t | Wind | **Ricochet**: leaps to the next foe, twice | it leaps **five times** |
-| Pirates | **Hurricane Staff** (1 in 3 Pirate Captains / Flying Dutchmen) | 73 · 12 · 20 t | Wind | **Squall**: pierces five foes and hurls them away | it pierces **ten** and hurls them **twice as far** |
-| Golem | **Seismic Scepter** (1 in 2 Golems) | 88 · 12 · 28 t | Earth | **Aftershock**: the rock burst twice as wide (6 tiles), for half the hit | the aftershock **9 tiles** wide, for **3/4** of the hit |
-| The five staves | **Grimoire of the Four Elements** (the five hardmode staves, mythril anvil) | 95 · 14 · 22 t | the four | **Fourfold**: every fourth cast looses all four elements at once, at 40% | all four elements **every second cast** |
-| Nebula Pillar | **Cataclysm Staff** (1 in 2 Nebula Pillars) | 114 · 14 · 20 t | the four | **Attuned**: every bolt carries the signature of its element's hardmode staff | every bolt carries that signature **awakened** |
-| Moon Lord | **Heart of Gaia** (the Grimoire + 15 luminite + 8 nebula fragments, Ancient Manipulator) | 131 · 16 · 18 t | the four | **Worldheart**: attuned, and fourfold with each one's signature | its signatures awakened, and all four elements **every second cast** |
+| Start | **Ember Spark** (15 torches + 10 wood, work bench) | 12 · 6 · 24 t | Fire | **Cinders**: an ember that sheds burning cinders as it flies, a fifth of the hit each | **3 embers** a cast, 60% each |
+| Ice | **Boreal Staff** (in half the ice chests) | 21 · 6 · 26 t | Water | **Shards**: the crystal breaks into **2 shards** that fly on, a quarter of the hit each | it breaks into **4 icicles**, 30% each |
+| King Slime | **Spark Rod** (1 in 2 King Slimes) | 13 · 7 · 18 t | Fire | **Flashpoint**: a very fast spark; **every third** that strikes flares for 60% more | the spark also **leaps to another foe** |
+| Clouds | **Gale Scepter** (25 clouds + 10 wood, anvil) | 19 · 7 · 22 t | Wind | **Carom**: an air blade that **bounces** off walls and floors, twice | **2 air blades**, 60% each |
+| Granite | **Granite Core** (1 in 12 granite elementals / golems) | 26 · 8 · 30 t | Earth | **Boulder**: a granite stone thrown in an arc that **rolls** along the ground through 3 foes | a stone **twice as big** that rolls through **6** |
+| Underworld | **Magma Tome** (15 hellstone + 10 obsidian, anvil) | 46 · 9 · 28 t | Fire | **Hellfire**: a glob of magma; its fire is Hellfire | its Hellfire **spreads** to every foe within 5 tiles |
+| Skeletron | **Elemental Sage Scepter** (1 in 2 Skeletrons) | 38 · 10 · 24 t | the four, in turn | **Lore**: an orb of your element carrying the signature of that element's **first staff** (the cinders, the shards, the carom or the boulder) | **two elements** at once, yours and the next, 75% each |
+| Promotion | **Elemental Apprentice Staff** (the Wall's reward) | 66 · 8 · 20 t | your element | **Apprentice**: a dart of your element; every one that strikes **fills your Link by 1** (not during the infusion) | **two bolts** at once, 75% each |
+| First bars | **Phoenix Staff** (12 mythril / orichalcum + 10 hellstone) | 75 · 10 · 22 t | Fire | **Phoenix**: a firebird that bursts into flame, a third of the hit to the **5 nearest foes** within 5 tiles | the burst **twice as wide** (10 tiles), for **two thirds** of the hit, onto 8 |
+| Adamantite | **Glacial Scepter** (12 adamantite / titanium + 25 ice blocks) | 82 · 11 · 24 t | Water | **Glacier**: a great crystal; one hit in 5 freezes a lesser foe for 1.5 s | a crystal **twice as great**, and **every hit** freezes a lesser foe |
+| Adamantite | **Storm Orb** (12 adamantite / titanium + 8 souls of light) | 58 · 11 · 16 t | Wind | **Ricochet**: a storm orb that leaps to the next foe, twice | it leaps **five times** |
+| Pirates | **Hurricane Staff** (1 in 3 Pirate Captains / Flying Dutchmen) | 73 · 12 · 20 t | Wind | **Squall**: a whirlwind that pierces five foes and hurls them away | it pierces **ten** and hurls them **twice as far** |
+| Golem | **Seismic Scepter** (1 in 2 Golems) | 136 · 12 · 28 t | Earth | **Aftershock**: a spear of rock; the burst twice as wide (6 tiles), for half the hit, onto the **5 nearest** | the aftershock **9 tiles** wide, for **3/4** of the hit, onto 8 |
+| The five staves | **Grimoire of the Four Elements** (the five hardmode staves, mythril anvil) | 95 · 14 · 22 t | the four | **Fourfold**: your element's glyph; every fourth cast looses all four at once, at 40% | all four elements **every second cast** |
+| Nebula Pillar | **Cataclysm Staff** (1 in 2 Nebula Pillars) | 190 · 14 · 20 t | the four | **Attuned**: a comet of your element carrying the signature of that element's **hardmode staff** | every comet carries that signature **awakened** |
+| Moon Lord | **Heart of Gaia** (the Grimoire + 15 luminite + 8 nebula fragments, Ancient Manipulator) | 156 · 16 · 18 t | the four | **Worldheart**: a heart of the world; attuned, and fourfold with each one's signature | its signatures awakened, and all four elements **every second cast** |
 
 Times are ticks per cast (60 = 1 s). **The staves of many elements** fire your element if you're
 an Elementalist, and each of the four in turn for anyone else. (Until 0.7 the Spark Rod and the
 Storm Orb were Lightning's, the Boreal Staff and the Glacial Scepter Ice's, and the Grimoire was
-"of the Five Elements".)
+"of the Five Elements"; until 2026-10-01 they all fired the same round dot, and seven had no
+signature.)
 
 > **Which weapon works against which boss, the Codex tells you:** in each boss's **BY RARITY** tab,
 > the **TIME** column is how long the weapon in your hand would take to kill it.
@@ -382,7 +394,7 @@ soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery +
 10 Damaged Circuit. It's the close of pre-hardmode.
 
 > ✨ **When you kill the Wall you become an Elementalist** and receive the **Elemental Apprentice
-> Staff (28 / 20 t, 5 mana)**, which fires your element. Here your element, the Link, the infusion
+> Staff (66 / 20 t, 8 mana)**, which fires your element. Here your element, the Link, the infusion
 > and the other half of the nodes begin.
 
 ---

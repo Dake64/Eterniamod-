@@ -5,22 +5,19 @@ namespace Eternia.Content.Items.Weapons.Magic
 {
     // The Elemental Mage's ultimate weapon (post Moon Lord). Craftable, from the Grimoire of the
     // Four Elements. Fires your element (Element = -1), or each of the four in turn for anyone
-    // else. WORLDHEART: both lines it comes from -- ATTUNED like the Cataclysm Staff (every bolt
-    // carries its element's hardmode signature: flame bursts, freezes, squalls, aftershocks) and
-    // FOURFOLD like the Grimoire, its four bolts each with their own signature.
+    // else: a seed of the world, in the element's colours. WORLDHEART: both lines it comes from --
+    // ATTUNED like the Cataclysm Staff (every bolt carries its element's hardmode signature: flame
+    // bursts, freezes, squalls, aftershocks) and FOURFOLD like the Grimoire, its four bolts each
+    // with their own signature. 156 damage since 2026-10-01 (131 before): the Lunar Flare's
+    // damage per second with the fourfold cast, above the Cataclysm Staff it comes after.
     public class HeartOfGaia : ElementalStaff
     {
         public override int Element => -1;
 
-        public override bool Attuned => true;
-        public override bool Fourfold => true;
-
-        public override string SignatureName => "Worldheart";
-        public override string SignatureText =>
-            $"attuned, and every fourth cast looses all four elements at {(int)(ElementalSignature.FourfoldShare * 100)}%, each with its own signature";
+        public override int Signature => ElementalSignature.Worldheart;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(131, 18, 16, ItemRarityID.Purple);
+            SetElementalDefaults(156, 18, 16, ItemRarityID.Purple);
 
         public override void AddRecipes()
         {

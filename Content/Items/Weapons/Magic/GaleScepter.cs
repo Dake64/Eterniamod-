@@ -3,10 +3,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Wind tier. Craftable. Fires an air blade that pierces.
+    // Wind tier. Craftable. CAROM: an air blade that pierces, and bounces off walls and floors
+    // twice.
     public class GaleScepter : ElementalStaff
     {
         public override int Element => 2;
+
+        public override int Signature => ElementalSignature.Carom;
 
         // Awakened (the Elementalist's infusion): twin air blades.
         public override int AwakenedShots => ElementalSignature.AwakenedGaleShots;

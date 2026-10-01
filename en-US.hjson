@@ -594,8 +594,7 @@ Mods: {
 				DisplayName: Elemental Apprentice Staff
 				Tooltip:
 					'''
-					The Elementalist's first staff: it fires your element.
-					Its fire and water grow with your mastery; while your infusion runs, it fires two bolts at once.
+					The Elementalist's first staff: it fires your element, in its own form.
 					'''
 			}
 

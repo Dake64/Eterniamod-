@@ -85,6 +85,9 @@ CHANGELOG
   element's, bigger and harder: the INFERNO's explode, the TIDAL WAVE's freeze and heal you, the
   CYCLONE's seek, the EARTHQUAKE's shatter. Your mastery makes them hit harder; the elemental
   staves AWAKEN, each its own way; the keystone AVATAR doubles it all.
+- EVERY ELEMENTAL STAFF IS UNIQUE: its own missile and signature (cinders, a flaring spark, a
+  firebird, shards, a bouncing blade, a rolling boulder...), and all of them at 0.85x to 1x the
+  vanilla weapon of their stage -- the promotion staff 28 -> 66, the Seismic 88 -> 136.
 0.7 (2026-10-01)
 - The CURSED MAGE is FINISHED, reworked idea by idea: five subclasses are ready. Tell us in the
   Discord what still needs fixing.

@@ -239,10 +239,164 @@ $sprites = @(
     pal=@{ blade=(Tone 'C02828' 0.3 0.3); guard='3A0A0A'; grip='5A1A1A'; edge='FFB0A0' } }
 )
 
+# ---------------- every elemental staff's own missile (2026-10-01) ----------------
+# Sixteen staves fired ElementalArsenalBolt's one round dot, tinted four ways (owner: "las armas
+# hazlas unicas tambien para cada elemento"). ElementalArsenalBolt.PreDraw picks a look by the
+# bolt's signature (ElementalSignature), in full colour: darts point UP and turn with the flight
+# (the ember, the firebird, the crystals, the air blade, the rock spear, the icicle, the
+# Apprentice's bolts, the comets); the spark, the magma, the storm, the whirlwind, the boulder,
+# the Sage's orbs and the Heart's seeds spin; the glyphs and the cinder stand upright.
+$sprites += @(
+ @{ n='ElementalArsenalBolt_Ember'; dir=$proj; w=7; h=11; outline='5A1A08'; noRim=@('hot','core')
+    draw={ param($g) Ellipse $g 3.5 3.8 3 3 'flame'; Poly $g @(0.8,4.6,6.2,4.6,4.8,8.4,3.5,10.8,2.2,8.4) 'flame'; Ellipse $g 3.5 4 1.6 1.7 'hot'; Px $g 3 3.2 'core' }
+    pal=@{ flame=(Tone 'E8641E' 0.3 0.3); hot='FFC040'; core='FFF6D0' } },
+ @{ n='ElementalArsenalBolt_Spark'; dir=$proj; w=9; h=9; outline='6A3A08'; noRim=@('spark2','core')
+    draw={ param($g) StarN $g 4.5 4.5 4.5 1.9 4 0 'spark'; StarN $g 4.5 4.5 3.2 1.4 4 ([Math]::PI/4) 'spark'; Ellipse $g 4.5 4.5 1.9 1.9 'spark2'; Px $g 4 4 'core' }
+    pal=@{ spark=(Tone 'F8B030' 0.3 0.3); spark2='FFE090'; core='FFFFFF' } },
+ @{ n='ElementalArsenalBolt_Magma'; dir=$proj; w=11; h=11; outline='1A0806'; noRim=@('glow','hot')
+    draw={ param($g) Ellipse $g 5.5 5.5 5 4.7 'crust'; Seg $g 2.4 4 5.2 5.6 0.9 'glow'; Seg $g 5.2 5.6 8.2 3.6 0.9 'glow'; Seg $g 5.2 5.6 6 8.8 0.9 'glow'; Seg $g 3 7.6 4.4 9 0.8 'glow'; Ellipse $g 5.5 5.5 1.3 1.3 'hot'; Px $g 3 2 'glow' }
+    pal=@{ crust=(Tone '4A2420' 0.25 0.3); glow='FF7A28'; hot='FFD060' } },
+ @{ n='ElementalArsenalBolt_Phoenix'; dir=$proj; w=13; h=13; outline='5A1408'; noRim=@('head','eye')
+    draw={ param($g)
+      Poly $g @(4.6,8,8.4,8,10,12.8,6.5,10.4,3,12.8) 'tail'
+      Poly $g @(5.6,4.6,0.3,2.6,1,6,2.4,8.2,5.4,8.4) 'wing'; Poly $g @(7.4,4.6,12.7,2.6,12,6,10.6,8.2,7.6,8.4) 'wing'
+      Poly $g @(6.5,1.6,8.2,5,7.6,9,5.4,9,4.8,5) 'body'
+      Ellipse $g 6.5 2.6 1.7 1.7 'head'; Px $g 6.5 2.2 'eye' }
+    pal=@{ tail=(Tone 'D84418' 0.3 0.3); wing=(Tone 'F0A030' 0.3 0.3); body=(Tone 'F06A20' 0.3 0.3); head='FFE070'; eye='FFFFFF' } },
+ @{ n='ElementalArsenalBolt_Boreal'; dir=$proj; w=7; h=13; outline='1E3A6A'; noRim=@('shine')
+    draw={ param($g) Poly $g @(3.5,0.3,6.4,3.4,6.4,9.4,3.5,12.7,0.6,9.4,0.6,3.4) 'ice'; Poly $g @(3.5,0.3,6.4,3.4,3.5,5) 'ice2'; Seg $g 2 4 2 9 0.8 'shine' }
+    pal=@{ ice=(Tone '78C0F0' 0.3 0.3); ice2=(Tone 'C0E8FF' 0.2 0.25); shine='FFFFFF' } },
+ @{ n='ElementalArsenalBolt_Glacier'; dir=$proj; w=11; h=17; outline='163060'; noRim=@('shine')
+    draw={ param($g)
+      Poly $g @(5.5,0.3,9.8,4.6,9.8,12,5.5,16.6,1.2,12,1.2,4.6) 'ice'
+      Poly $g @(1.2,4.6,5.5,6.4,5.5,16.6,1.2,12) 'ice3'
+      Poly $g @(5.5,0.3,9.8,4.6,5.5,6.4) 'ice2'
+      Poly $g @(1.2,8,0,9.6,0.4,12,1.4,11) 'ice2'
+      Seg $g 7.4 6.4 7.4 12.4 0.9 'shine' }
+    pal=@{ ice=(Tone '6AB0EC' 0.3 0.3); ice2=(Tone 'C8ECFF' 0.2 0.25); ice3=(Tone '4A90D8' 0.3 0.3); shine='FFFFFF' } },
+ @{ n='ElementalArsenalBolt_Gale'; dir=$proj; w=13; h=9; outline='2A6A48'; noRim=@('pale')
+    draw={ param($g) Ellipse $g 6.5 6.6 6.3 6 'air'; Ellipse $g 6.5 9 5 4.6 ''; Px $g 4 1.6 'pale'; Px $g 6.5 1 'pale'; Px $g 9 1.6 'pale' }
+    pal=@{ air=(Tone 'A8F0C8' 0.2 0.3); pale='F0FFF8' } },
+ @{ n='ElementalArsenalBolt_Storm'; dir=$proj; w=11; h=11; outline='1A1E2E'; noRim=@('bolt')
+    draw={ param($g)
+      Ellipse $g 5.5 5.5 5.1 5.1 'cloud'; Ellipse $g 4.6 4.4 2.6 2.4 'cloud2'; Ellipse $g 7 6.8 2.2 2 'cloud2'
+      Seg $g 3.6 2.6 6 5.2 0.9 'bolt'; Seg $g 6 5.2 4.6 6 0.9 'bolt'; Seg $g 4.6 6 7.4 8.6 0.9 'bolt'; Px $g 1.6 7.6 'bolt'; Px $g 9 2.4 'bolt' }
+    pal=@{ cloud=(Tone '5A6480' 0.3 0.3); cloud2=(Tone '8A94B0' 0.25 0.3); bolt='FFF4A0' } },
+ @{ n='ElementalArsenalBolt_Squall'; dir=$proj; w=13; h=13; outline='245A40'; noRim=@('pale')
+    draw={ param($g)
+      foreach ($pass in @(@{k='wind';t=2.4}, @{k='pale';t=1.0})) {
+        for ($arm=0;$arm -lt 3;$arm++) {
+          for ($i=0;$i -lt 7;$i++) {
+            $a0 = $arm*2*[Math]::PI/3 + $i*0.32; $r0 = 1.2 + $i*0.72
+            $a1 = $a0 + 0.32; $r1 = $r0 + 0.72
+            Seg $g (6.5+$r0*[Math]::Cos($a0)) (6.5+$r0*[Math]::Sin($a0)) (6.5+$r1*[Math]::Cos($a1)) (6.5+$r1*[Math]::Sin($a1)) $pass.t $pass.k
+          }
+        }
+      }
+      Ellipse $g 6.5 6.5 1.4 1.4 'pale' }
+    pal=@{ wind=(Tone 'A0E8C4' 0.25 0.3); pale='F0FFF8' } },
+ @{ n='ElementalArsenalBolt_Boulder'; dir=$proj; w=13; h=13; outline='1A1E28'; noRim=@('fleck','crack')
+    draw={ param($g)
+      Poly $g @(4,0.6,9,0.4,12.4,4,12.6,9,9.4,12.4,4.2,12.6,0.6,9.2,0.4,4.2) 'granite'
+      foreach ($p in @(@(3,4),@(6,3),@(9,5),@(4,8),@(8,9),@(10,7))) { Px $g $p[0] $p[1] 'fleck' }
+      Seg $g 5 5 7.6 7.4 0.8 'crack' }
+    pal=@{ granite=(Tone '5C6678' 0.3 0.35); fleck='C8D4E8'; crack='323848' } },
+ @{ n='ElementalArsenalBolt_Seismic'; dir=$proj; w=11; h=15; outline='2E1C0C'; noRim=@('crack','glint')
+    draw={ param($g)
+      Poly $g @(5.5,0.3,9.4,5,10.6,10.4,7.6,14.6,3.4,14.6,0.4,10.4,1.6,5) 'rock'
+      Poly $g @(5.5,0.3,9.4,5,6,7.2) 'rock2'
+      Seg $g 4 7 6.4 10 0.8 'crack'; Seg $g 6.4 10 5.4 13 0.8 'crack'; Px $g 7 9 'glint' }
+    pal=@{ rock=(Tone 'A07444' 0.3 0.35); rock2=(Tone 'C89A64' 0.25 0.3); crack='5A3A1E'; glint='F0C070' } },
+ @{ n='ElementalArsenalBolt_Cinder'; dir=$proj; w=5; h=5; outline='4A1406'; noRim=@('hot')
+    draw={ param($g) Ellipse $g 2.5 2.6 2.2 2.2 'cinder'; Px $g 2 2 'hot' }
+    pal=@{ cinder=(Tone 'E86020' 0.3 0.3); hot='FFE070' } },
+ @{ n='ElementalArsenalBolt_Icicle'; dir=$proj; w=5; h=9; outline='1E3A6A'; noRim=@('shine')
+    draw={ param($g) Poly $g @(2.5,0.2,4.6,3,3.6,8.8,1.4,8.8,0.4,3) 'ice'; Seg $g 1.8 2.4 1.8 6.6 0.7 'shine' }
+    pal=@{ ice=(Tone '90D0F8' 0.25 0.3); shine='FFFFFF' } }
+)
+
+# The staves of many elements: each draws its motif in the four elements' colours, with a touch of
+# each element (a flame lick, a droplet, a wisp, a crack). Fire, Water, Wind, Earth -- the order
+# of ElementalAttunement.Names, which names the files.
+$elementNames = @('Fire','Water','Wind','Earth')
+$elementOutlines = @('5A1A08','142E5A','1E4A34','3A2412')
+$elementPals = @(
+  @{ main=(Tone 'F06A24' 0.3 0.3); dark=(Tone 'B03A14' 0.25 0.3); light='FFC860'; core='FFF6D0'; glow='FF9A40'; leaf='6AC860' },
+  @{ main=(Tone '3E88E0' 0.3 0.3); dark=(Tone '2458A8' 0.25 0.3); light='A8DCFF'; core='FFFFFF'; glow='78C0FF'; leaf='6AC860' },
+  @{ main=(Tone '62D49A' 0.3 0.3); dark=(Tone '3A9A6A' 0.25 0.3); light='D0FFE4'; core='FFFFFF'; glow='A0F4C8'; leaf='6AC860' },
+  @{ main=(Tone 'A87444' 0.3 0.3); dark=(Tone '6E4A2A' 0.25 0.3); light='E0BE88'; core='FFF0D0'; glow='E8B870'; leaf='6AC860' }
+)
+$motifs = @(
+ # The Elemental Apprentice Staff: a dart of your element.
+ @{ n='Apprentice'; w=7; h=12
+    draw={ param($g,$s) $e=$s.el
+      Dart $g 3.5 0.4 11.2 5.6 'main' 'light'
+      switch ($e) {
+        0 { Poly $g @(1.4,8.4,2.8,7.4,2.4,11.6) 'dark'; Poly $g @(5.6,8.4,4.2,7.4,4.6,11.6) 'dark' }
+        1 { Ellipse $g 3.5 3.4 2.7 2.9 'main'; Px $g 2.4 2.4 'core' }
+        2 { Seg $g 0.6 5.6 1.8 9.6 0.8 'light'; Seg $g 6.4 5.6 5.2 9.6 0.8 'light' }
+        3 { Box $g 1.8 3.4 5.2 7.6 'main'; Px $g 2.6 4.4 'dark'; Px $g 4.4 6.4 'dark' }
+      }
+      Px $g 3.5 1.6 'core' } },
+ # The Elemental Sage Scepter: an orb of your element, motes about it.
+ @{ n='Sage'; w=11; h=11
+    draw={ param($g,$s) $e=$s.el
+      Ellipse $g 5.5 5.5 4.6 4.6 'main'; Ellipse $g 5.5 5.5 2.7 2.7 'light'; Ellipse $g 5.5 5.5 1.2 1.2 'core'
+      Px $g 5 0 'glow'; Px $g 10 5 'glow'; Px $g 5 10 'glow'; Px $g 0 5 'glow'
+      switch ($e) {
+        0 { Seg $g 3.6 2.2 3 0.6 0.9 'main'; Seg $g 7.4 2.2 8 0.6 0.9 'main' }
+        1 { Seg $g 2.8 4 4 2.6 0.8 'core' }
+        2 { Seg $g 2.6 7.4 5.5 5.5 0.8 'dark'; Seg $g 5.5 5.5 8.4 3.6 0.8 'dark' }
+        3 { Seg $g 3 4 5.4 6 0.8 'dark'; Seg $g 5.4 6 7.8 5 0.8 'dark' }
+      } } },
+ # The Grimoire of the Four Elements: the element's alchemical sign -- fire and air point up,
+ # water and earth down, air and earth crossed by a bar.
+ @{ n='Glyph'; w=11; h=11
+    draw={ param($g,$s) $e=$s.el
+      $up = ($e -eq 0 -or $e -eq 2)
+      $p = if ($up) { @(5.5,1,10,9.6,1,9.6) } else { @(1,1.4,10,1.4,5.5,10) }
+      foreach ($pass in @(@{k='main';t=2.4}, @{k='glow';t=0.9})) {
+        Seg $g $p[0] $p[1] $p[2] $p[3] $pass.t $pass.k; Seg $g $p[2] $p[3] $p[4] $p[5] $pass.t $pass.k; Seg $g $p[4] $p[5] $p[0] $p[1] $pass.t $pass.k
+        if ($e -eq 2) { Seg $g 1.8 6.4 9.2 6.4 ($pass.t * 0.9) $pass.k }
+        if ($e -eq 3) { Seg $g 1.8 5 9.2 5 ($pass.t * 0.9) $pass.k }
+      }
+      if ($up) { Ellipse $g 5.5 6.6 1 1 'core' } else { Ellipse $g 5.5 4 1 1 'core' } } },
+ # The Cataclysm Staff: a comet of the element (Earth's head is a rock).
+ @{ n='Comet'; w=9; h=17
+    draw={ param($g,$s) $e=$s.el
+      Poly $g @(1.4,5.6,7.6,5.6,6.2,11.4,4.5,16.6,2.8,11.4) 'dark'
+      Poly $g @(3,6,6,6,4.5,13.4) 'light'
+      if ($e -eq 3) { Poly $g @(1,3.2,2.8,0.6,6.4,0.6,8.2,3.4,7.4,7,4.4,8,1.6,6.8) 'main'; Seg $g 3 2.6 5 4.6 0.7 'dark'; Px $g 6 5.4 'dark' }
+      else { Ellipse $g 4.5 4.2 3.9 3.9 'main' }
+      Ellipse $g 4.5 3.8 1.7 1.7 'core'
+      switch ($e) {
+        0 { Px $g 1 9 'main'; Px $g 7.8 9.6 'main'; Px $g 2.4 13.4 'glow' }
+        1 { Px $g 2 14.4 'light'; Px $g 7 12.6 'light'; Px $g 5.6 15.6 'light' }
+        2 { Seg $g 2.4 5.8 6 2.4 0.7 'light' }
+      } } },
+ # The Heart of Gaia: a heart of the world in the element's colours, a sprout at its notch.
+ @{ n='Gaia'; w=11; h=11
+    draw={ param($g,$s) $e=$s.el
+      Ellipse $g 3.7 4.4 2.9 2.9 'main'; Ellipse $g 7.3 4.4 2.9 2.9 'main'; Poly $g @(0.9,5.2,10.1,5.2,5.5,10.6) 'main'
+      Ellipse $g 3.4 3.8 1.1 1.1 'light'; Px $g 6.8 6 'core'
+      Seg $g 5.5 2.6 6.6 0.6 0.9 'leaf'; Px $g 7.2 0.4 'leaf'
+      switch ($e) {
+        0 { Px $g 0.4 2.6 'glow'; Px $g 10.4 2.6 'glow' }
+        1 { Px $g 5.5 7.8 'glow' }
+        2 { Px $g 0.2 6.2 'glow'; Px $g 10.6 6.2 'glow' }
+        3 { Seg $g 6.6 3.6 8.2 5.2 0.7 'dark' }
+      } } }
+)
+foreach ($m in $motifs) {
+  for ($e=0;$e -lt 4;$e++) {
+    $sprites += @{ n=('ElementalArsenalBolt_' + $m.n + $elementNames[$e]); el=$e; dir=$proj; w=$m.w; h=$m.h; outline=$elementOutlines[$e]; noRim=@('light','core','glow','leaf'); draw=$m.draw; pal=$elementPals[$e] }
+  }
+}
+
 $made=@()
 foreach ($s in $sprites) {
   $g = NewGrid $s.w $s.h
-  & $s.draw $g
+  & $s.draw $g $s
   $bmp = Finish $g $s.pal $s.outline $s.noRim
   SavePng $bmp (Join-Path $s.dir ($s.n + ".png"))
   $made += @{N=$s.n;B=$bmp;F=1}

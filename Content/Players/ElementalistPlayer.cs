@@ -92,6 +92,10 @@ namespace Eternia.Content.Players
 
         private int tideHealCooldown;
 
+        // The Spark Rod's FLASHPOINT: its sparks that struck since the last flare -- any caster's,
+        // Elementalist or not (ElementalArsenalBolt.ModifyHitNPC, on the owner's client).
+        public int FlashpointHits;
+
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
         //   * AccMasteryGain      -- every cast counts this much more toward your mastery;
         //   * AccSurgeBonusTicks  -- ticks on the surge the infusion leaves;

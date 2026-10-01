@@ -22,13 +22,27 @@
   EARTHQUAKE's break armour and shatter onto the three nearest foes, and you stand 10 defense
   firmer. The longer you hold your element, the harder they hit: your mastery grows over hours
   of play, not minutes.
+- EVERY ELEMENTAL STAFF IS UNIQUE: each fires its own missile -- an ember that sheds burning
+  cinders, a spark that flares every third strike, a glob of magma, a firebird, an ice crystal
+  that breaks into shards, a glacier, an air blade that bounces off walls, a storm orb, a
+  whirlwind, a granite boulder that rolls along the ground, a spear of rock -- and the staves of
+  many elements take your element's form (darts, orbs, alchemical glyphs, comets, hearts of the
+  world). The Sage carries the signature of your element's first staff; the promotion staff
+  fires your element's dart and fills your Link with every strike.
+- BALANCED against vanilla: every elemental staff deals 0.85x to 1x the damage per second of the
+  vanilla magic weapon of its stage (they ran from 0.38x) -- the promotion staff 28 -> 66, the
+  Magma Tome 39 -> 46, the Phoenix 61 -> 75, the Glacial 68 -> 82, the Seismic 88 -> 136, the
+  Cataclysm 114 -> 190, the Heart of Gaia 131 -> 156; the Spark Rod 15 -> 13 (its flare adds a
+  fifth). The Phoenix's and the Aftershock's bursts strike the nearest few foes, not every foe
+  around.
 - The elemental staves AWAKEN while you are infused, each its own way: the Ember Spark fires
-  three bolts, the Gale Scepter two, the Spark Rod's spark leaps to another foe, the Boreal
-  Staff's crystal bursts into icicles, the Granite Core's rock and the Seismic Scepter's
-  aftershock shake the ground nine tiles wide, the Magma Tome's Hellfire spreads, the Phoenix
-  bursts twice as wide, the Glacial freezes on every hit, the Storm Orb leaps five times, the
-  Hurricane pierces ten, the Grimoire looses all four elements every second cast, the Sage
-  Scepter fires two elements, the Apprentice Staff two bolts.
+  three embers, the Gale Scepter two blades, the Spark Rod's spark leaps to another foe, the
+  Boreal Staff's crystal breaks into four icicles, the Granite Core's boulder doubles and rolls
+  through six, the Seismic Scepter's aftershock shakes the ground nine tiles wide, the Magma
+  Tome's Hellfire spreads, the Phoenix bursts twice as wide, the Glacial freezes on every hit,
+  the Storm Orb leaps five times, the Hurricane pierces ten, the Grimoire looses all four
+  elements every second cast, the Sage Scepter fires two elements, the Apprentice Staff two
+  bolts.
 - ELEMENTAL SURGE: your infusion leaves +20% magic damage for 5 s as it fades. The keystone is
   AVATAR: the infusion lasts half again as long and its element's effect doubles.
 - The gear that sped the switch fills the Link faster and lengthens the Surge; the Quintessence

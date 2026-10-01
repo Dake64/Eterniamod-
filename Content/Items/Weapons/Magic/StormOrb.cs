@@ -4,7 +4,8 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Wind, early Hardmode (Lightning's until it went, 2026-10-01: a storm is Wind's). Craftable.
-    // RICOCHET: fast bolts that leap to the next foe, twice (they promised to bounce and did not).
+    // RICOCHET: a crackling storm orb that leaps to the next foe, twice (it promised to bounce and
+    // did not).
     public class StormOrb : ElementalStaff
     {
         public override int Element => 2;

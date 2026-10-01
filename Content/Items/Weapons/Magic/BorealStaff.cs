@@ -3,13 +3,14 @@ using Terraria.ID;
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Water, frozen: Ice's until Ice became Water (2026-10-01). Obtention: Ice-biome chests (see
-    // ElementalChestLoot) -- not craftable. Shoots an ice crystal that soaks, chills and slows.
+    // ElementalChestLoot) -- not craftable. SHARDS: an ice crystal that soaks, chills and slows,
+    // and breaks into two shards that fly on.
     public class BorealStaff : ElementalStaff
     {
         public override int Element => 1;
 
-        // Awakened (the Elementalist's infusion): the crystal bursts into four icicles.
-        public override int AwakenedSignature => ElementalSignature.Icicles;
+        // Awakened (the Elementalist's infusion): the crystal breaks into four icicles.
+        public override int Signature => ElementalSignature.Shards;
 
         public override void SetDefaults() =>
             SetElementalDefaults(21, 26, 6, ItemRarityID.Blue);

@@ -17,6 +17,46 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - Cada bastón elemental, único y balanceado contra el vanilla
+
+- Objetivo: el dueño pidió "las armas hazlas unicas tambien para cada elemento y asi y
+  balancealas teniendo encuenta el daño del vanilla" y eligió "Cada bastón único (Recomendado)":
+  cada bastón con su propio proyectil y su propia firma, los de varios elementos con la forma de tu
+  elemento, y todos entre 0,85x y 1x del arma vanilla de su etapa.
+- Archivos principales: `ElementalSignature` (reescrito), `ElementalStaff`, los quince bastones,
+  `ElementalApprenticeStaff`, `ElementalArsenalBolt` (reescrito), `ElementalistPlayer`
+  (`FlashpointHits`), `tools/gen_bolts.ps1` (33 sprites nuevos), `en-US.hjson` (el bastón de
+  promoción).
+- Cambios:
+  - Firmas nuevas: Ember Spark CINDERS (suelta brasas al volar, 20 % cada una), Spark Rod
+    FLASHPOINT (cada tercera chispa que golpea, +60 %; despierta, salta), Boreal Staff SHARDS (2
+    esquirlas al 25 %; despierto, 4 carámbanos al 30 %), Gale Scepter CAROM (rebota dos veces en
+    paredes y suelos), Granite Core BOULDER (cae en arco y rueda por el suelo atravesando 3; despierto
+    el doble de grande y 6), Sage LORE (la firma del primer bastón de tu elemento), bastón de
+    promoción APPRENTICE (cada golpe llena 1 de Enlace, no durante la infusión). Los de varios
+    elementos tienen firma propia: FOURFOLD (Grimorio), ATTUNED (Cataclysm), WORLDHEART (Heart);
+    `ElementalSignature.Behaviour` dice qué hace cada una por elemento. `AwakenedSignature` y
+    `SignatureFor` se fueron: despierto es ai[2] y cada firma tiene su versión despierta.
+  - Proyectil propio: `ElementalArsenalBolt.PreDraw` dibuja cada firma (brasa, chispa, magma, ave de
+    fuego, cristal, glaciar, cuchilla de aire, orbe de tormenta, remolino, roca, lanza de piedra,
+    brasa suelta, carámbano) y los de varios elementos uno por elemento (dardos, orbes, glifos
+    alquímicos, cometas, corazones del mundo); despierto, un halo de su elemento. Rastro de copias
+    en los rápidos.
+  - Balance (MagicDps, con piso nuevo de 0,85x para el arsenal elemental): bastón de promoción
+    28 → 66 (maná 5 → 8), Magma Tome 39 → 46, Phoenix 61 → 75, Glacial 68 → 82, Seismic 88 → 136,
+    Cataclysm 114 → 190, Heart of Gaia 131 → 156, Spark Rod 15 → 13 (Flashpoint cuenta +20 %).
+  - Las ráfagas del Phoenix y del Aftershock (y la ráfaga de roca de cada rayo de Tierra) golpean a
+    los más cercanos (5/8 y 3), no a todo lo que hay alrededor: en un gusano o una manada valían
+    varias veces el bastón. Así queda resuelto lo de la réplica despierta que golpeaba a todo a 9
+    casillas.
+  - Notas de la 0.8, guías ES + EN (§9 con firmas, proyectiles y el balance; §13), textos viejos de
+    las pruebas.
+- Verificación: compila (solo el aviso viejo); la suite pasa; los sprites se revisaron en una
+  vista previa.
+- Pendientes/riesgos: sin jugar. El Granite Core rueda con física propia (rebote, fricción); si
+  se atora en escalones o en pendientes, ajustar `Roll`. Las brasas del Ember Spark son muchos
+  proyectiles pequeños (unos 18 vivos como mucho, despierto).
+
 ## 2026-10-01 - La habilidad del Elementalista: el Enlace Elemental y la INFUSIÓN
 
 - Objetivo: el dueño pidió que la habilidad "mejore los proyectiles de cada arma ... que se

@@ -3,21 +3,18 @@ using Terraria.ID;
 namespace Eternia.Content.Items.Weapons.Magic
 {
     // Nebula Pillar drop -- not craftable. Fires your element (Element = -1), or each of the four
-    // in turn for anyone else. ATTUNED: every bolt carries the signature of its element's hardmode
-    // staff -- Phoenix, Glacier, Squall, Aftershock -- so its attack really changes with the
-    // element (it said so, and only the colour changed).
+    // in turn for anyone else: a comet of the element. ATTUNED: every bolt carries the signature of
+    // its element's hardmode staff -- Phoenix, Glacier, Squall, Aftershock -- so its attack really
+    // changes with the element (it said so, and only the colour changed). 190 damage since
+    // 2026-10-01: at 114 it was half the Nebula Blaze.
     public class CataclysmStaff : ElementalStaff
     {
         public override int Element => -1;
 
-        public override bool Attuned => true;
-
-        public override string SignatureName => "Attuned";
-        public override string SignatureText =>
-            "carries your element's hardmode signature: Phoenix, Glacier, Squall or Aftershock";
+        public override int Signature => ElementalSignature.Attuned;
 
         public override void SetDefaults() =>
-            SetElementalDefaults(114, 20, 14, ItemRarityID.Red);
+            SetElementalDefaults(190, 20, 14, ItemRarityID.Red);
 
         // No recipe: dropped by the Nebula Pillar.
     }

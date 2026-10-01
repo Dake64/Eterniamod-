@@ -100,7 +100,12 @@ $spend = Get-Block $player "public void ConsumeLink()"
 if ($spend -notmatch "Link = System\.Math\.Clamp\(AccLinkKeep, 0f, MaxLink / 2f\);") { throw "An infusion spends the Link down to AccLinkKeep, never more than half." }
 foreach ($projectile in @("ElementalArsenalBolt", "FireBoltProjectile", "IceBoltProjectile", "LightningBoltProjectile")) {
     $src = Read-File "Content\Projectiles\$projectile.cs"
-    if ($src -match "GainLink\(|GainMastery\(") { throw "$projectile still fills on hit: the Link and the mastery come from casting." }
+    # The one exception is a staff's own signature: the Elemental Apprentice Staff's APPRENTICE
+    # (2026-10-01) -- its strikes add a little Link on top of the casting, never while infused.
+    if ($projectile -eq "ElementalArsenalBolt") {
+        $src = [regex]::Replace($src, "case ElementalSignature\.Apprentice:\s*var ele = Main\.player\[Projectile\.owner\]\.GetModPlayer<ElementalistPlayer>\(\);\s*if \(!ele\.Infused\)\s*\{\s*ele\.GainLink\(ElementalSignature\.ApprenticeLink\);", "")
+    }
+    if ($src -match "GainLink\(|GainMastery\(") { throw "$projectile still fills on hit: the Link and the mastery come from casting (only the Apprentice's own strikes add Link, never while infused)." }
 }
 # The mastery: MasteryStep x L x (L - 1) casts to level L, up to ten; a cast counts one, and more
 # with Elemental Flux and the equipment, the fraction carried to the next.
@@ -233,9 +238,9 @@ if ($affinity -notmatch 'ElementalStatusGlobalNPC\.Chill\(target, deep: ele\.Has
 # --- 7. The promotion staff fires your element --------------------------------------------------------
 $staff = Read-File "Content\Items\Weapons\Magic\ElementalApprenticeStaff.cs"
 if ($staff -notmatch "int element = elementalist\.Element;" -or
-    $staff -notmatch "if \(element == ElementalAttunement\.Wind \|\| element == ElementalAttunement\.Earth\)[\s\S]*?ElementalArsenalBolt>\(\)[\s\S]*?element," -or
-    $staff -notmatch "element == ElementalAttunement\.Water\s*\? ModContent\.ProjectileType<IceBoltProjectile>\(\)") {
-    throw "The Elemental Apprentice Staff fires your element: Wind and Earth the arsenal's bolt, Water the ice bolt, Fire the fire bolt."
+    $staff -notmatch "ModContent\.ProjectileType<ElementalArsenalBolt>\(\),[\s\S]*?element,\s*ElementalSignature\.Apprentice," -or
+    $staff -match "IceBoltProjectile|FireBoltProjectile>\(\);") {
+    throw "The Elemental Apprentice Staff fires your element: the arsenal's bolt in your element's form, with its APPRENTICE signature (it fired the Eternal's fire and ice bolts until 2026-10-01)."
 }
 
 # --- 8. The readout over the player: your element's gem, the Link, no printed key -------------------------

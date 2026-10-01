@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 #
 # The rule now: a mage weapon's damage per second -- its damage x the hits a cast throws x casts a
 # second -- is at most the vanilla magic weapon of its stage (1.0x). The class (the well and the
-# Overload, the Ultimate, the Corruption), the tree, the stats and the signatures go on top, so
+# Overload, the infusion, the Corruption), the tree, the stats and the signatures go on top, so
 # the weapon alone must not carry it. (That pass also took at least 15% off every one of them.)
 # Reference DPS = the vanilla weapon's damage x 60 / its use time, read from Terraria 1.4.4.9's own
 # Item.SetDefaults -- the game tModLoader runs (the wiki shows 1.4.5's numbers).
@@ -29,10 +29,22 @@ $ErrorActionPreference = "Stop"
 # The Doom Orb struck every half second for five seconds and this rule counted ONE hit: ten on a
 # boss, over twice a Magical Harp. And the Doom Orb and the Book of Collapse are Chlorophyte, which
 # the mechanical bosses open -- the Harp's stage, not the Shadowbeam Staff's.
+#
+# THE ELEMENTAL ARSENAL (2026-10-01, the owner: "balancealas teniendo en cuenta el daño del
+# vanilla"): every staff has a signature of its own now, and every one sits between 0.85x and 1x
+# its stage -- they ran from 0.38x (the promotion staff) to 1x. What a signature adds on ONE foe
+# counts: the Spark Rod's Flashpoint (every third spark that strikes flares for 60% more: +20%)
+# and Fourfold's fourth cast (+15%). The rest strike other foes (cinders, shards, the Phoenix's
+# and the Aftershock's bursts, the leaps, the pierce, the rolling boulder), freeze, or fill the
+# Link -- a group's or the class's.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
 $limit = 1.0
+$elementalFloor = 0.85
+$elemental = @('EmberSpark', 'SparkRod', 'BorealStaff', 'GaleScepter', 'GraniteCore', 'ElementalSageScepter', 'MagmaTome',
+               'ElementalApprenticeStaff', 'PhoenixStaff', 'GlacialScepter', 'StormOrb', 'HurricaneStaff', 'SeismicScepter',
+               'GrimoireOfFiveElements', 'CataclysmStaff', 'HeartOfGaia')
 
 # Vanilla 1.4.4.9: damage, use time.
 $vanilla = @{
@@ -50,7 +62,7 @@ $line = @(
     @{ File = 'Magic\ManaSpark';                Vs = 'Wand of Sparking'; Hits = 1 },
     # Gems at an anvil; the first boss, the ice chests, the clouds, the granite.
     @{ File = 'Magic\StarlitWand';              Vs = 'Ruby Staff';       Hits = 1 },
-    @{ File = 'Magic\SparkRod';                 Vs = 'Diamond Staff';    Hits = 1 },
+    @{ File = 'Magic\SparkRod';                 Vs = 'Diamond Staff';    Hits = 1.2 },
     @{ File = 'Magic\BorealStaff';              Vs = 'Diamond Staff';    Hits = 1 },
     @{ File = 'Magic\GaleScepter';              Vs = 'Diamond Staff';    Hits = 1 },
     @{ File = 'Magic\GraniteCore';              Vs = 'Diamond Staff';    Hits = 1 },
@@ -104,6 +116,7 @@ $singularity = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ManaSi
 if ($orb -notmatch 'public const int SingularityEvery = 6;' -or $singularity -notmatch 'public const float BurstMult = 3f;') { throw "The Boundless Orb's singularity (three times the spell, every sixth cast) is the +50% this rule counts." }
 $signature = Get-Content -Raw (Join-Path $weapons "Magic\ElementalSignature.cs")
 if ($signature -notmatch 'public const int FourfoldEvery = 4;' -or $signature -notmatch 'public const float FourfoldShare = 0\.4f;') { throw "A Fourfold staff's fourth cast (all four at 40%) is the +15% this rule counts." }
+if ($signature -notmatch 'public const int FlashpointEvery = 3;' -or $signature -notmatch 'public const float FlashpointBonus = 0\.6f;') { throw "The Spark Rod's Flashpoint (every third strike +60%) is the +20% this rule counts." }
 $curse = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CurseSignatures.cs")
 foreach ($pin in @(
     @('public const float HexShare = 0\.03f;', 'public const int HexMax = 5;', "the Initiate's five hexes at 3% (+15%)"),
@@ -150,6 +163,11 @@ foreach ($w in $line) {
     if ($ratio -gt $limit + 1e-9) {
         throw ("{0}: {1:0} damage per second ({2} x {3} hits every {4} ticks) is {5:0.00}x the {6} ({7} / {8}: {9:0}); the cap is {10}x." -f $w.File, $dps, $damage, $w.Hits, $useTime, $ratio, $w.Vs, $v[0], $v[1], $ref, $limit)
     }
+    if ($elemental -contains (Split-Path -Leaf $w.File) -and $ratio -lt $elementalFloor - 1e-9) {
+        throw ("{0}: {1:0} damage per second is {2:0.00}x the {3}; an elemental staff sits at {4}x to {5}x its stage." -f $w.File, $dps, $ratio, $w.Vs, $elementalFloor, $limit)
+    }
 }
 
-Write-Host "Magic DPS source smoke test passed ($($line.Count) mage weapons within ${limit}x the vanilla weapon of their stage)."
+foreach ($name in $elemental) { if (@($line | Where-Object { (Split-Path -Leaf $_.File) -eq $name }).Count -ne 1) { throw "$name is an elemental staff: it must be measured here." } }
+
+Write-Host "Magic DPS source smoke test passed ($($line.Count) mage weapons within ${limit}x the vanilla weapon of their stage; the elemental arsenal at ${elementalFloor}x or more)."
