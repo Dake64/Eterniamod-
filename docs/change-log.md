@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - La guía del Elementalista, rehecha (ES + EN)
+
+- `docs/elementalist-guide.md` y `docs/en/elementalist-guide.md` reescritas para el Elementalista
+  de un solo elemento, con el estado "rehecho (llega en la 0.8), EN PROGRESO hasta que se juegue".
+- Cuentan cómo el árbol elige tu elemento (y cómo cambiarlo con el Soul Reforge), qué hace cada uno
+  de los cuatro, la maestría lenta, los Ultimates (el INFERNO contra jefes, la MAREJADA que cura),
+  AVATAR, los niveles (la carga +20 % y +40 %), el árbol nodo por nodo (57 puntos, 27 hasta AVATAR),
+  el arsenal con sus elementos nuevos, el equipo, el bucle y los errores comunes.
+- De paso corregí el daño del bastón de promoción en §13: decía 34 y es 28.
+- Paridad: 14 secciones y 88 filas de tabla en cada idioma. README: la línea del Elementalista y su
+  fila de la tabla.
+- #guides sigue con la guía de la 0.7 hasta que se publique la 0.8.
+
 ## 2026-10-01 - El Elementalista, un solo elemento (se abre la 0.8)
 
 - El dueño eligió el Elementalista como siguiente ("Elementalista (Recomendado)"). El repaso

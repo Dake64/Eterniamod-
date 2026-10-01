@@ -22,9 +22,9 @@ The guides below are the Spanish originals.*
   simuladas el 01-10-2026: lo que haya que arreglar lo dirán quienes lo jueguen.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una. La más
-  avanzada es la tercera del Mago, el **Elementalista** (los cinco elementos, la carga y sus
-  Ultimates): el pase completo está hecho (la mecánica, el árbol, tres sets, la familia de
-  accesorios y el arsenal), falta jugarlo.
+  avanzada es la tercera del Mago, el **Elementalista**, rehecho para la 0.8: un solo elemento de
+  cuatro (Fuego, Agua, Viento o Tierra), elegido por la cadena del árbol que más alimentas, con su
+  carga, su Ultimate y la keystone AVATAR; falta jugarlo.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
 - 🧩 **Boss Checklist:** si lo tienes cargado, los dos Prototype aparecen en su registro (sin
   dependencia: Eternia carga igual sin él).
@@ -39,7 +39,7 @@ The guides below are the Spanish originals.*
 | [Guardián](docs/guardian-guide.md) | La tercera subclase terminada: el aura, Guardia y Bastión, el reflejo, los 13 escudos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago del Infinito](docs/infinity-mage-guide.md) | La cuarta subclase terminada: el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
-| [Elementalista](docs/elementalist-guide.md) | En proceso (pase hecho, sin jugar): los cinco elementos, la carga y los Ultimates, CATACLYSM, los 15 bastones y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Elementalista](docs/elementalist-guide.md) | En proceso (rehecho para la 0.8, sin jugar): tu elemento, elegido por el árbol, la carga y los Ultimates, AVATAR, los 15 bastones y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
 Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
