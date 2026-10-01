@@ -57,7 +57,7 @@ vuelva.**
   la vida** (§5).
 - **La Q, desde 25 de Corrupción, desata el CURSED BURST** (§5): **gastas toda tu Corrupción** y
   durante 8 s tus hechizos pegan **+0,5 % por punto gastado** (+50 % con 100, +100 % con 200),
-  mientras **la maldición te come 1 de vida por segundo por cada 10 puntos** (nunca te baja de 1).
+  mientras **la maldición te come 1 de vida por segundo por cada 20 puntos** (nunca te baja de 1).
   La Corrupción vuelve sola a lo que llevas puesto en 10 s, y te devuelve Energía.
 - Al promover ganas además **+20 % de daño mágico** y **−20 de vida máxima** fijos.
 - Lo verás todo: sobre tu cabeza hay **un frasco con corcho que se llena**: tu Corrupción en
@@ -65,7 +65,7 @@ vuelva.**
   **línea del Collapse marcada en el vidrio**; pasada la línea, todo se pone rojo y late. Al lado, un frasquito con tu Energía
   (la misma que las gotas moradas de la barra de maná);
   arriba **BURST READY**, `BURST IN 4.2 s`, **COLLAPSE** o, con el Burst activo, **UNLEASHED 6.0 s**;
-  abajo lo que te está haciendo (`+25% MAGIC  -5 DEF  -20 LIFE`; con el Burst, `+100% MAGIC  -20
+  abajo lo que te está haciendo (`+25% MAGIC  -5 DEF  -20 LIFE`; con el Burst, `+100% MAGIC  -10
   LIFE A SECOND`), o `NO CORRUPTION, NO ENERGY` si estás en 0. En el cuerpo: sombra y llama sombría
   desde la mitad, sangre en el Collapse, y con el Burst estelas, un contorno que late y llama sombría
   que te sube. En multijugador los demás ven tu Burst.
@@ -139,16 +139,17 @@ de Corrupción: **+25 % magia, +10 % velocidad, −5 defensa, −20 vida, +15 % 
 - **Gastas toda tu Corrupción**, la de tu equipo incluida (Residual Malice guarda un cuarto), y
   durante **8 s** tus hechizos pegan **+0,5 % por punto gastado**: con 100, **+50 %**; con 200,
   **+100 %**. Desde Plantera ×1,5 y desde Moon Lord ×2 (§6).
-- **El precio:** mientras dura, la maldición **te come 1 de vida por segundo por cada 10 puntos
-  gastados** (con 200: 20 por segundo), atravesando la defensa. **Nunca te baja de 1**: te deja al
-  borde, no te mata. Mientras dura no hay Collapse: la maldición te quema por el Burst.
+- **El precio:** mientras dura, la maldición **te come 1 de vida por segundo por cada 20 puntos
+  gastados** (con 200: 10 por segundo; **Profane Ward lo reduce a la mitad**), atravesando la
+  defensa. **Nunca te baja de 1**: te deja al borde, no te mata. Y mientras dura, **la Energía vuelve
+  como si aún tuvieras la Corrupción que gastaste**: el poder viene con Energía para lanzarlo.
 - La Corrupción **vuelve sola a lo que llevas puesto en 10 s** (empieza a volver en cuanto la
   gastas), y **te devuelve 40 de Energía** (Malediction: 70; +20 con Sovereign of Ruin, +20 con
   Ruinsworn).
 - La tecla **descansa mientras dura el poder y 10 s más** cuando se acaba (7 s desde Plantera, 5 s
   desde Moon Lord; Dark Reprieve −2 s).
-- Lo que lo hace más fuerte **se suma**, no se multiplica: Blight +25 %, Cataclysmic Pact +20 %,
-  Ruinsworn +25 %, el Necronomicon en la mano +25 % y PACT OF RUIN +25 % si lo desatas desde encima
+- Lo que lo hace más fuerte **se suma**, no se multiplica: Blight +25 %, Cataclysmic Pact +10 %,
+  Ruinsworn +15 %, el Necronomicon en la mano +15 % y PACT OF RUIN +15 % si lo desatas desde encima
   de la línea del Collapse. Widening Doom lo alarga 2 s y Ruinsworn un 15 %. Power y tus demás bonos
   de daño mágico se suman igual.
 - Se ve: **estelas y un contorno que late** en tu cuerpo, llama sombría que te sube y sangre que
@@ -162,8 +163,9 @@ Siempre te avisa qué pasa:
 
 **EL COLLAPSE:** desde **175** de Corrupción (190 con Malediction; Blightweave la sube 10) la
 maldición **te drena 24 de vida por segundo**, atravesando cualquier defensa y sin frames de
-invencibilidad. Se baja con el Burst, que gasta toda la Corrupción; si tu equipo pasa la línea, al
-volver a pasarla te drena otra vez. Si mueres así, el mensaje lo dice; al revivir empiezas en 0.
+invencibilidad, **solo mientras la tecla está lista**: ni durante el poder del Burst ni mientras
+descansa después (sin salida que abrir, te mataba entre un Burst y otro). Se baja con el Burst, que
+gasta toda la Corrupción. Si mueres así, el mensaje lo dice; al revivir empiezas en 0.
 
 ## 6. Los 3 niveles de tu mecánica (crecen con el mundo)
 
@@ -173,8 +175,8 @@ volver a pasarla te drena otra vez. Si mueres así, el mensaje lo dice; al reviv
 | **Profunda** | Plantera | **×1,5** | **+0,75 %** | **7 s** |
 | **Perfecta** | Moon Lord | **×2** | **+1 %** | **5 s** |
 
-En Perfecta, desatar 200 de Corrupción te da **+200 % de daño mágico** durante 8 s, y te come 20
-de vida por segundo.
+En Perfecta, desatar 200 de Corrupción te da **+200 % de daño mágico** durante 8 s, y te come 10
+de vida por segundo (5 con Profane Ward).
 
 > 🔔 **Cómo te enteras:** al morir Plantera (y luego Moon Lord), unos dos segundos después se
 > repite la ceremonia del Despertar con el rótulo **YOUR MECHANIC DEEPENS** y la línea de lo que
@@ -200,13 +202,13 @@ Blood, cada uno da **además** una vuelta del bucle al Mago Maldito promovido.
 | **Unholy Vigor** | 5 | +20 vida máxima · +2 de Energía por segundo |
 | **Black Sacrament** | 5 | +8 % daño mágico · desde 100 de Corrupción, +10 % daño mágico |
 | **Grave Tithe** | 5 | +4 % crítico mágico · cada muerte mágica devuelve 6 de Energía |
-| **Cataclysmic Pact** | 6 | +5 penetración · el poder del Burst, un 20 % más fuerte |
+| **Cataclysmic Pact** | 6 | +5 penetración · el poder del Burst, un 10 % más fuerte |
 | **Widening Doom** | 6 | +5 % daño mágico · el poder del Burst dura 2 s más |
-| **Profane Ward** | 6 | +4 defensa · el daño extra que recibes por la Corrupción se reduce a la mitad |
+| **Profane Ward** | 6 | +4 defensa · el daño extra que recibes por la Corrupción se reduce a la mitad, y también la vida que te come el poder del Burst |
 | **Dark Reprieve** | 7 | +20 vida máxima · el Burst descansa 2 s menos |
 | **Residual Malice** | 7 | +5 % daño mágico · un cuarto de tu Corrupción sobrevive al Burst |
 | **Sovereign of Ruin** | 7 | +4 % crítico mágico · mientras dura el poder del Burst tu magia pone Cursed Inferno, y devuelve 20 de Energía más |
-| **Pact of Ruin** (keystone) | 8 | Encima de la línea del Collapse tus hechizos pegan un **30 %** más, y un Burst desatado desde ahí es **un 25 % más fuerte** |
+| **Pact of Ruin** (keystone) | 8 | Encima de la línea del Collapse tus hechizos pegan un **30 %** más, y un Burst desatado desde ahí es **un 15 % más fuerte** |
 
 Los ocho primeros cuestan 19 puntos; los once nuevos 62 y la keystone 8: **89 en total**.
 
@@ -252,7 +254,7 @@ aparte de las del mod.
 | Clorofita | **Doom Orb** (12 clorofita + 8 almas de noche) | 32 · 12 · 30 t | **Condena:** un orbe que persigue y golpea hasta 3 veces (golpeaba 10); +0,4 % de daño por punto (+80 % a 200) |
 | Clorofita + terror | **Book of Collapse** (14 clorofita + 8 almas de miedo) | 80 · 14 · 24 t | **Colapso:** implosiona: golpea a los de alrededor y los jala hacia el golpe; +50 % con más de 150 |
 | Moon Lord | **Scepter of the End** (12 luminita + 6 nebulosa, Manipulador Antiguo) | 105 · 16 · 22 t | **Sentencia:** atraviesa 2; 3 s después de su primer golpe, el 30 % de lo que le hizo vuelve a golpear; +0,3 % por punto (+60 % a 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 130 · 18 · 20 t | **Nigromancia:** atraviesa 2; lo que mata se levanta como espectro y caza al más cercano; +0,4 % por punto (+80 %); **en la mano, el poder del Burst +25 %** |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminita + 8 nebulosa) | 130 · 18 · 20 t | **Nigromancia:** atraviesa 2; lo que mata se levanta como espectro y caza al más cercano; +0,4 % por punto (+80 %); **en la mano, el poder del Burst +15 %** |
 
 Los tiempos son ticks por lanzamiento (60 = 1 s). Las que escalan con la Corrupción (Cursed Staff,
 Doom Orb, Book of Collapse, Scepter, Necronomicon) pegan menos justo después de un Burst.
@@ -319,7 +321,7 @@ Energía (Mana Crystal, Focus, Band of Starpower), y una poción de maná la rel
      amarilla) — *el borde*: **+40 de Corrupción puesta** y la **línea del Collapse 10 puntos más
      arriba**. La capucha verde rasgada. Desde Plantera.
   3. **Ruinsworn** (8/12/10 barras espectrales + 8/12/10 Nullsteel + 6/8/6 Almas de Miedo; 43 def,
-     rareza cian) — *el Burst*: su poder **un 25 % más fuerte**, **dura un 15 % más** y devuelve **20
+     rareza cian) — *el Burst*: su poder **un 15 % más fuerte**, **dura un 15 % más** y devuelve **20
      de Energía más**. Una capucha negro-carmesí con **cuernos** de hueso y ojos de fuego violeta.
      La definitiva pre-Moon Lord.
 - **Accesorios — la familia de la maldición (se funde en uno):**
@@ -368,14 +370,14 @@ primer segundo de cada pelea llevas la carga de tu equipo.
 esté a tiro y tengas Energía para lanzar sin parar esos 8 s; mientras vuelve pegas menos y generas
 menos Energía. **Desde Plantera** el poder es ×1,5 y la tecla descansa 7 s; **desde Moon Lord**, ×2
 y 5 s. Con **Pact of Ruin**, lleva equipo que pase la línea: tus hechizos pegan un 30 % más mientras
-el Collapse te drena, y el Burst desatado desde ahí es un 25 % más fuerte.
+el Collapse te drena, y el Burst desatado desde ahí es un 15 % más fuerte.
 
 **Contra hordas:** el Burst hace más fuertes todos tus hechizos, y los de área los reparten: el
 Forbidden Tome y el Tome of the Abyss estallan al golpear, el Grimoire of Sin salta de uno a otro y
 el Book of Collapse los junta; el Doom Orb persigue solo.
 
 **Cuándo NO desatarlo:** con el jefe invulnerable o lejos, con poca vida (el Burst te come vida:
-con 200 de Corrupción, hasta 160 en 8 s) o sin Energía para aprovecharlo. Lo gasta todo: pierdes la
+con 200 de Corrupción, hasta 80 en 8 s) o sin Energía para aprovecharlo. Lo gasta todo: pierdes la
 Corrupción, su velocidad y su Energía los 10 s que tarda en volver.
 
 > 📋 **Al morir el jefe**, el medidor de daño crece con la tarjeta **YOUR FIGHT**: golpes
@@ -461,7 +463,7 @@ Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 | **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
 | **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |
 | **Pilares** | Book of Collapse — y el Burst cuando cae el escudo | Ruinsworn | Ruinstone |
-| **Moon Lord** 🔓 Perfecta | Book of Collapse → tras él, **Scepter of the End** y el **Necronomicon** (luminita + nebulosa): con él en la mano, el poder del Burst +25 % | Ruinsworn | **Eternal Grimoire** → con el Ruinstone y 8 barras lunares, **Covenant of Ruin**: toda la familia en un hueco |
+| **Moon Lord** 🔓 Perfecta | Book of Collapse → tras él, **Scepter of the End** y el **Necronomicon** (luminita + nebulosa): con él en la mano, el poder del Burst +15 % | Ruinsworn | **Eternal Grimoire** → con el Ruinstone y 8 barras lunares, **Covenant of Ruin**: toda la familia en un hueco |
 
 **Cómo invocar a Prototype-02:** el **Awakened Soul Core** — 6 Prototype Core (de Prototype-01) +
 3 Almas de Poder + 3 de Vista + 3 de Miedo, en un yunque de Mithril/Oricalco. Después de los tres

@@ -1791,7 +1791,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Cataclysmic Pact",
-        "+5 magic armor penetration - Cursed Mage: the Cursed Burst's power is a fifth stronger",
+        "+5 magic armor penetration - Cursed Mage: the Cursed Burst's power is a tenth stronger",
         6,
         "Curse",
         13,
@@ -1813,7 +1813,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Profane Ward",
-        "+4 defense - Cursed Mage: Corruption's extra damage taken is halved",
+        "+4 defense - Cursed Mage: Corruption's extra damage taken is halved, and so is the life the Burst's power eats",
         6,
         "Curse",
         14,
@@ -2815,7 +2815,7 @@ new List<PassiveNode>()
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".
-                "Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is a quarter stronger.",
+                "Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is 15% stronger.",
                 // It used to be -30% mana cost for -14% magic damage: a keystone that took
                 // damage away from a subclass whose whole loop is "spend the well and hit
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.

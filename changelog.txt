@@ -16,12 +16,12 @@
   defense); weapons only spend Energy. The CURSED BURST is your Class Skill (its own V key is
   gone): from 25 Corruption you spend all of it for POWER -- for 8 s your magic hits 0.5% harder
   per point spent (half again after Plantera, double after the Moon Lord) while the curse eats a
-  life a second for every 10 points, never below one -- and it climbs back to what you wear in
-  10 s; the key rests once the power fades (10 s, 7 after Plantera, 5 after the Moon Lord).
-  Past 175 the Collapse drains 24 life a second through any defense. A corked flask over your
-  head shows it all, and the Burst shows in multiplayer. Its branch is written to its keystone,
-  PACT OF RUIN (over the Collapse line your spells hit 30% harder and a Burst from there is a
-  quarter stronger;
+  life a second for every 20 points (Profane Ward halves it), never below one -- and it climbs
+  back to what you wear in 10 s; the key rests once the power fades (10 s, 7 after Plantera, 5
+  after the Moon Lord). Past 175 the Collapse drains 24 life a second through any defense while
+  the key is ready. A corked flask over your head shows it all, and the Burst shows in
+  multiplayer. Its branch is written to its keystone, PACT OF RUIN (over the Collapse line your
+  spells hit 30% harder and a Burst from there is 15% stronger;
   the old Pact's points come back), four armour sets (the RITUALIST before the Wall: +2 Energy a
   second and Shadowflame on your curse spells; then Hexbinder, Blightweave, Ruinsworn) and a
   family that fuses (Cursed Talisman to the Covenant of Ruin). Its full guide is in the Discord.

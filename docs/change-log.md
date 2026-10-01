@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - El Burst equilibrado para jugar (simulado)
+
+- El dueño: "hazlo equilibrado en cuestion jugabilidad y checalo". Sin poder jugarlo, simulé
+  peleas tick a tick (`tools/sim_cursed_burst.ps1`, que replica CursedMagePlayer y corre "before" y
+  "now"): seis builds del Muro al post-Moon Lord, el Burst usado cada vez que estaba listo con la
+  carga llena, dos minutos, una poción de 150 por minuto y 2 de regeneración cuando nada drena.
+- Lo que rompía la versión anterior: con 1 de vida por segundo cada 10 puntos, toda build desde 130
+  de Corrupción acababa en 1 de vida; un equipo pasado de la línea moría en el Collapse mientras la
+  tecla descansaba (sin salida que abrir); y el poder venía sin Energía (la Corrupción gastada no
+  regenera), así que valía +6 % en el Muro.
+- Cambios: drenaje 1 por cada 20 puntos (`DrainPointsPerLife` 20), que Profane Ward reduce a la
+  mitad; el Collapse solo drena con la tecla lista (`Collapsing` pide `CanUseSkill()`); mientras
+  dura el poder la Energía regenera como si aún tuvieras lo gastado (`HandleEnergyRegen`). Bonos
+  tardíos: Cataclysmic Pact +10 % (era 20), Ruinsworn +15 % (25), Necronomicon +15 % (25) y Pact
+  +15 % (25). Blight sigue en +25 %.
+- Resultado simulado (ganancia de daño con el Burst / vida mínima en 2 min): Muro 90 +18 % / 240
+  de 400; Muro 130 +31 % / 160 de 400; Plantera 155 +30 % / 164 de 500; Plantera 170 +40 % / 90
+  de 500; pelea con Moon Lord 200+Pact +71 % / 212 de 500; post-Moon Lord 200+Pact+Necronomicon
+  +109 % / 264 de 600. Antes: +6 % / 48 en el Muro, 1 de vida desde 130 de Corrupción, y muerte con
+  200. Lo alto del final es sobre todo Energía: sin Burst esas armas pasan el 52-67 % del tiempo sin
+  poder lanzar.
+- Pruebas: CursedCorruption, CursedEnergyUnlock y SubclassArmor; 9 mutaciones, todas detectadas.
+  Guías ES+EN y notas 0.6. Pendiente: jugarlo; la simulación no sabe esquivar.
+
 ## 2026-10-01 - El Cursed Burst es poder, no una explosión
 
 - El dueño: "lo del anillo suena como lo del escudero, yo solo quiero que la habilidad cuando se

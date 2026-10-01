@@ -146,8 +146,12 @@ namespace Eternia.Content.Players
 
         public bool Unleashed => BurstTicks > 0;
 
-        // What the curse eats a second while the power runs (CursedCorruption.DrainPerSecond).
-        public int BurstDrainPerSecond => Unleashed ? CursedCorruption.DrainPerSecond(BurstPoints) : 0;
+        // What the curse eats a second while the power runs (CursedCorruption.DrainPerSecond):
+        // Profane Ward (a deep Curse node) halves it, as it halves the Corruption's extra damage.
+        public int BurstDrainPerSecond =>
+            !Unleashed ? 0
+            : HasCurse("Profane Ward") ? CursedCorruption.DrainPerSecond(BurstPoints) / 2
+            : CursedCorruption.DrainPerSecond(BurstPoints);
 
         // --- THE CURSES (2026-09-30) ---------------------------------------------------------------
         // A curse accessory gives Corruption and a price, nothing else (the owner: "los accesorios
@@ -175,10 +179,12 @@ namespace Eternia.Content.Players
             CursedCorruption.CollapseLine(HasCurse("Malediction"), AccCollapseHeadroom);
 
         // Over the line: the curse is draining you. Only the owner knows what its Burst spent, so
-        // only the owner's copy ever drains (UpdateBadLifeRegen). Never while the Burst's power
-        // runs: the curse burns through you then (its own drain), it does not collapse on you.
+        // only the owner's copy ever drains (UpdateBadLifeRegen). Only while you could unleash it:
+        // never while the Burst's power runs (the curse burns through you then, its own drain), nor
+        // while the key rests after it -- with no valve to open, an outfit over the line was
+        // drained to death between Bursts (the balance pass, 2026-10-01).
         public bool Collapsing =>
-            IsActiveCursedMage() && !Unleashed && TotalCorruption >= CollapseLine;
+            IsActiveCursedMage() && !Unleashed && Player.GetModPlayer<SkillPlayer>().CanUseSkill() && TotalCorruption >= CollapseLine;
 
         // What the Collapse takes a second, as the drain takes it.
         public int CollapseDrainPerSecond =>
@@ -308,7 +314,10 @@ namespace Eternia.Content.Players
                 // tengas es que tanta energia maldita te va generando, no te genera por si sola").
                 // It had a floor of 1 a second plus every flat bonus at zero. The way back from
                 // empty is what you wear (worn Corruption never drains), a mana potion, or a hit.
-                int c = TotalCorruption;
+                // While the Burst's power runs, the Energy comes back as if you still carried what you
+                // spent (the balance pass, 2026-10-01): the Corruption is gone and climbing back, and
+                // the power came with nothing to cast it with -- worth +6% at the Wall.
+                int c = System.Math.Max(TotalCorruption, Unleashed ? BurstPoints : 0);
 
                 if (c <= 0)
                 {

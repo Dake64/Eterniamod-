@@ -77,7 +77,9 @@ if ($regen -notmatch 'Player\.whoAmI != Main\.myPlayer \|\| !EnergyUnlocked' -or
 # The owner, 2026-09-30: "depende que tanta corrupcion tengas es que tanta energia maldita te va
 # generando, no te genera por si sola". Once promoted, zero Corruption generates NOTHING -- not the
 # band's old floor of 1, not the flat bonuses (nodes, gear, milestones) added after it.
-$zero = [regex]::Match($regen, 'int c = TotalCorruption;\s*if \(c <= 0\)\s*\{\s*return;\s*\}\s*regen =')
+# (While the Burst's power runs, the Energy comes back as if you still carried what you spent: the
+# balance pass, 2026-10-01. Out of it, zero Corruption is zero Energy.)
+$zero = [regex]::Match($regen, 'int c = System\.Math\.Max\(TotalCorruption, Unleashed \? BurstPoints : 0\);\s*if \(c <= 0\)\s*\{\s*return;\s*\}\s*regen =')
 if (-not $zero.Success) { throw "A promoted Cursed Mage with no Corruption generates no Cursed Energy: the regen returns before the band and every bonus." }
 if ($regen.IndexOf('regen += AccEnergyRegen;') -lt $zero.Index) { throw "The flat bonuses are added after the zero check, never before it." }
 # ...and the flask says so while a curse is in hand, instead of a vial that silently stops.

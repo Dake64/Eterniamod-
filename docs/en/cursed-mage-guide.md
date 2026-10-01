@@ -58,7 +58,7 @@ paying with your life → wait for it to come back.**
   its curse**: a drawback of its own. **Past 175, the Collapse drains your life** (§5).
 - **The Q key, from 25 Corruption, unleashes the CURSED BURST** (§5): **you spend all your
   Corruption** and for 8 s your spells hit **+0.5% harder per point spent** (+50% at 100, +100% at
-  200), while **the curse eats 1 life per second for every 10 points** (never below 1). The
+  200), while **the curse eats 1 life per second for every 20 points** (never below 1). The
   Corruption comes back on its own to what you wear in 10 s, and it gives you Energy back.
 - On promotion you also get a flat **+20% magic damage** and **−20 max life**.
 - You'll see all of it: over your head there's **a corked flask that fills**: your Corruption in
@@ -66,7 +66,7 @@ paying with your life → wait for it to come back.**
   and **the Collapse line marked on the glass**; past the line it all turns red and pulses. Beside it, a small vial with your
   Energy (the same as the purple drops of the mana display); above it **BURST READY**,
   `BURST IN 4.2 s`, **COLLAPSE** or, with the Burst running, **UNLEASHED 6.0 s**; below it what
-  it's doing to you (`+25% MAGIC  -5 DEF  -20 LIFE`; with the Burst, `+100% MAGIC  -20 LIFE A
+  it's doing to you (`+25% MAGIC  -5 DEF  -20 LIFE`; with the Burst, `+100% MAGIC  -10 LIFE A
   SECOND`), or `NO CORRUPTION, NO ENERGY` at 0. On your body: a shadow and shadowflame from the
   halfway mark, blood in the Collapse, and with the Burst afterimages, a pulsing outline and
   shadowflame rising off you. In multiplayer, others see your Burst.
@@ -141,16 +141,17 @@ magic, +10% speed, −5 defense, −20 life, +15% damage taken.**
 - **You spend all your Corruption**, your gear's included (Residual Malice keeps a quarter), and
   for **8 s** your spells hit **+0.5% harder per point spent**: at 100, **+50%**; at 200,
   **+100%**. ×1.5 from Plantera and ×2 from the Moon Lord (§6).
-- **The price:** while it lasts, the curse **eats 1 life per second for every 10 points spent**
-  (at 200: 20 per second), through defense. **It never takes you below 1**: it leaves you on the
-  edge, it doesn't kill you. While it lasts there's no Collapse: the curse burns you through the Burst.
+- **The price:** while it lasts, the curse **eats 1 life per second for every 20 points spent**
+  (at 200: 10 per second; **Profane Ward halves it**), through defense. **It never takes you below
+  1**: it leaves you on the edge, it doesn't kill you. And while it lasts, **the Energy comes back as
+  if you still carried the Corruption you spent**: the power comes with something to cast it with.
 - The Corruption **comes back on its own to what you wear in 10 s** (it starts coming back as soon
   as you spend it), and it **gives you 40 Energy back** (Malediction: 70; +20 with Sovereign of
   Ruin, +20 with Ruinsworn).
 - The key **rests while the power runs and 10 s more** once it fades (7 s from Plantera, 5 s from
   the Moon Lord; Dark Reprieve −2 s).
-- What makes it stronger **adds up**, it doesn't multiply: Blight +25%, Cataclysmic Pact +20%,
-  Ruinsworn +25%, the Necronomicon in hand +25% and PACT OF RUIN +25% if you unleash it from over
+- What makes it stronger **adds up**, it doesn't multiply: Blight +25%, Cataclysmic Pact +10%,
+  Ruinsworn +15%, the Necronomicon in hand +15% and PACT OF RUIN +15% if you unleash it from over
   the Collapse line. Widening Doom makes it last 2 s longer and Ruinsworn 15%. Power and your other
   magic damage bonuses add up the same way.
 - You see it: **afterimages and a pulsing outline** on your body, shadowflame rising off you and
@@ -163,10 +164,10 @@ It always tells you what's happening:
 - `UNLEASHED +100%` → unleashed!, with the power you bought; `THE CURSE RECEDES` when it ends
 
 **THE COLLAPSE:** from **175** Corruption (190 with Malediction; Blightweave raises it 10) the
-curse **drains 24 life per second**, through any defense and with no invincibility frames. The
-Burst brings you down, since it spends all the Corruption; if your gear crosses the line, it drains
-you again when it climbs back over it. If you die like that, the message says so; on respawn you
-start at 0.
+curse **drains 24 life per second**, through any defense and with no invincibility frames, **only
+while the key is ready**: neither during the Burst's power nor while it rests afterwards (with no
+valve to open, it killed you between Bursts). The Burst brings you down, since it spends all the
+Corruption. If you die like that, the message says so; on respawn you start at 0.
 
 ## 6. The 3 tiers of your mechanic (they grow with the world)
 
@@ -176,8 +177,8 @@ start at 0.
 | **Deepened** | Plantera | **×1.5** | **+0.75%** | **7 s** |
 | **Perfected** | Moon Lord | **×2** | **+1%** | **5 s** |
 
-At Perfected, unleashing 200 Corruption gives you **+200% magic damage** for 8 s, and eats 20
-life a second.
+At Perfected, unleashing 200 Corruption gives you **+200% magic damage** for 8 s, and eats 10
+life a second (5 with Profane Ward).
 
 > 🔔 **How you find out:** when Plantera dies (and later the Moon Lord), about two seconds later
 > the Awakening ceremony plays again with the banner **YOUR MECHANIC DEEPENS** and a line with
@@ -203,13 +204,13 @@ Blood on, each one **also** gives a turn of the loop to the promoted Cursed Mage
 | **Unholy Vigor** | 5 | +20 max life · +2 Energy per second |
 | **Black Sacrament** | 5 | +8% magic damage · from 100 Corruption, +10% magic damage |
 | **Grave Tithe** | 5 | +4% magic crit · every magic kill gives back 6 Energy |
-| **Cataclysmic Pact** | 6 | +5 penetration · the Burst's power, 20% stronger |
+| **Cataclysmic Pact** | 6 | +5 penetration · the Burst's power, 10% stronger |
 | **Widening Doom** | 6 | +5% magic damage · the Burst's power lasts 2 s longer |
-| **Profane Ward** | 6 | +4 defense · the extra damage Corruption makes you take is halved |
+| **Profane Ward** | 6 | +4 defense · the extra damage Corruption makes you take is halved, and so is the life the Burst's power eats |
 | **Dark Reprieve** | 7 | +20 max life · the Burst rests 2 s less |
 | **Residual Malice** | 7 | +5% magic damage · a quarter of your Corruption survives the Burst |
 | **Sovereign of Ruin** | 7 | +4% magic crit · while the Burst's power runs your magic inflicts Cursed Inferno, and it gives back 20 more Energy |
-| **Pact of Ruin** (keystone) | 8 | Over the Collapse line your spells hit **30%** harder, and a Burst unleashed from there is **25% stronger** |
+| **Pact of Ruin** (keystone) | 8 | Over the Collapse line your spells hit **30%** harder, and a Burst unleashed from there is **15% stronger** |
 
 The first eight cost 19 points; the eleven new ones 62 and the keystone 8: **89 in total**.
 
@@ -254,7 +255,7 @@ with your mana turned, they are the only magic weapons that cast besides the mod
 | Chlorophyte | **Doom Orb** (12 chlorophyte + 8 souls of night) | 32 · 12 · 30 t | **Doom:** an orb that chases and strikes up to 3 times (it struck 10); +0.4% damage per point (+80% at 200) |
 | Chlorophyte + fright | **Book of Collapse** (14 chlorophyte + 8 souls of fright) | 80 · 14 · 24 t | **Collapse:** implodes: strikes the foes around and pulls them toward the blow; +50% above 150 |
 | Moon Lord | **Scepter of the End** (12 luminite + 6 nebula, Ancient Manipulator) | 105 · 16 · 22 t | **Sentence:** pierces 2; 3 s after its first hit, 30% of what it dealt strikes again; +0.3% per point (+60% at 200) |
-| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 130 · 18 · 20 t | **Necromancy:** pierces 2; what it kills rises as a wraith and hunts the nearest foe; +0.4% per point (+80%); **in hand, the Burst's power +25%** |
+| Moon Lord | **Necronomicon of Eternia** (Scepter + 15 luminite + 8 nebula) | 130 · 18 · 20 t | **Necromancy:** pierces 2; what it kills rises as a wraith and hunts the nearest foe; +0.4% per point (+80%); **in hand, the Burst's power +15%** |
 
 Times are ticks per cast (60 = 1 s). The ones that scale with Corruption (Cursed Staff, Doom Orb,
 Book of Collapse, Scepter, Necronomicon) hit less right after a Burst.
@@ -321,7 +322,7 @@ Crystals, Focus, Band of Starpower), and a mana potion refills it at once.
      *the edge*: **+40 worn Corruption** and the **Collapse line 10 points higher**. The tattered
      green hood. From Plantera.
   3. **Ruinsworn** (8/12/10 spectre bars + 8/12/10 Nullsteel + 6/8/6 Souls of Fright; 43 def, cyan
-     rarity) — *the Burst*: its power **25% stronger**, **lasting 15% longer**, and it gives back
+     rarity) — *the Burst*: its power **15% stronger**, **lasting 15% longer**, and it gives back
      **20 more Energy**. A black-crimson cowl with bone **horns** and violet-fire eyes. The definitive
      pre-Moon Lord set.
 - **Accessories — the curse family (fuses into one):**
@@ -370,14 +371,14 @@ Corruption, gives you 8 s of power and Energy back, and costs you life → it co
 in reach and you have the Energy to cast nonstop for those 8 s; while it comes back you hit less and
 make less Energy. **From Plantera** the power is ×1.5 and the key rests 7 s; **from the Moon Lord**,
 ×2 and 5 s. With **Pact of Ruin**, wear gear that crosses the line: your spells hit 30% harder while
-the Collapse drains you, and a Burst unleashed from there is 25% stronger.
+the Collapse drains you, and a Burst unleashed from there is 15% stronger.
 
 **Against hordes:** the Burst makes all your spells stronger, and the area ones spread it: the
 Forbidden Tome and the Tome of the Abyss burst on hit, the Grimoire of Sin leaps from one to the
 next and the Book of Collapse pulls them together; the Doom Orb chases on its own.
 
 **When NOT to unleash it:** with the boss invulnerable or far away, with little life (the Burst eats
-life: at 200 Corruption, up to 160 in 8 s) or with no Energy to make use of it. It spends it all:
+life: at 200 Corruption, up to 80 in 8 s) or with no Energy to make use of it. It spends it all:
 you lose the Corruption, its speed and its Energy for the 10 s it takes to come back.
 
 > 📋 **When the boss dies**, the damage meter grows the **YOUR FIGHT** card: hits taken, damage
@@ -464,7 +465,7 @@ once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 
 | **Empress of Light** | Book of Collapse | Ruinsworn | Ruinstone, Celestial Emblem |
 | **Lunatic Cultist** | Book of Collapse | Ruinsworn | Ruinstone |
 | **Pillars** | Book of Collapse — and the Burst when the shield drops | Ruinsworn | Ruinstone |
-| **Moon Lord** 🔓 Perfected | Book of Collapse → after him, the **Scepter of the End** and the **Necronomicon** (luminite + nebula): with it in hand, the Burst's power +25% | Ruinsworn | **Eternal Grimoire** → with the Ruinstone and 8 luminite bars, **Covenant of Ruin**: the whole family in one slot |
+| **Moon Lord** 🔓 Perfected | Book of Collapse → after him, the **Scepter of the End** and the **Necronomicon** (luminite + nebula): with it in hand, the Burst's power +15% | Ruinsworn | **Eternal Grimoire** → with the Ruinstone and 8 luminite bars, **Covenant of Ruin**: the whole family in one slot |
 
 **How to summon Prototype-02:** the **Awakened Soul Core** — 6 Prototype Core (from Prototype-01) +
 3 Souls of Might + 3 of Sight + 3 of Fright, at a Mythril/Orichalcum anvil. After the three

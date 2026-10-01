@@ -69,8 +69,19 @@ if ($burst -notmatch "SetCooldown\(ticks \+ BurstRest\(tier\)\)" -or $rest -notm
 # "Daño según lo gastado": +0.5% magic damage a point spent, eight seconds. "Te consume la vida": a
 # life a second for every ten points while it runs, through defense, never below one. "Más poder":
 # half again after Plantera, double after the Moon Lord. The tree and the gear ADD to the power.
-if ($numbers -notmatch "public const float PowerPerPoint = 0\.005f;" -or $numbers -notmatch "public const int PowerTicks = 480;" -or $numbers -notmatch "public const int DrainPointsPerLife = 10;") {
-    throw "The Burst's numbers are the owner's: +0.5% magic damage a point spent, 8 s, a life a second for every 10 points."
+if ($numbers -notmatch "public const float PowerPerPoint = 0\.005f;" -or $numbers -notmatch "public const int PowerTicks = 480;" -or $numbers -notmatch "public const int DrainPointsPerLife = 20;") {
+    throw "The Burst's numbers: the owner's +0.5% magic damage a point spent for 8 s, and -- after the balance pass -- a life a second for every 20 points."
+}
+# THE BALANCE PASS (2026-10-01, the owner: "hazlo equilibrado en cuestion jugabilidad y checalo"). A
+# fight simulated tick by tick showed every build from Plantera on left at one life, an outfit over
+# the Collapse line drained to death while the key rested, and the power starved of Energy. So:
+# Profane Ward halves the Burst's drain; the Collapse drains only while the key is ready; and while
+# the power runs the Energy comes back as if you still carried what you spent.
+if ($player -notmatch 'HasCurse\("Profane Ward"\) \? CursedCorruption\.DrainPerSecond\(BurstPoints\) / 2') {
+    throw "Profane Ward halves what the Burst's power eats (the late node that makes the edge livable)."
+}
+if ($player -notmatch 'int c = System\.Math\.Max\(TotalCorruption, Unleashed \? BurstPoints : 0\);') {
+    throw "While the Burst's power runs, the Energy comes back as if you still carried what you spent."
 }
 $powerMult = [regex]::Match($numbers, "public static float PowerMult\(int tier\)[\s\S]+?\n {8}\}").Value
 if ($powerMult -notmatch "Perfected \? 2f : tier >= MechanicTier\.Deepened \? 1\.5f : 1f") {
@@ -89,8 +100,8 @@ $drainBlock = Get-Block $player "public override void UpdateBadLifeRegen()"
 if ($drainBlock -notmatch "if \(Unleashed && Player\.statLife > 1\)\s*\{\s*drain \+= 2 \* BurstDrainPerSecond;") {
     throw "While the power runs the curse eats a life a second for every ten points spent, never below one life."
 }
-if ($player -notmatch "IsActiveCursedMage\(\) && !Unleashed && TotalCorruption >= CollapseLine") {
-    throw "The Collapse never drains while the Burst's power runs: the curse burns through you then, it does not collapse on you."
+if ($player -notmatch "IsActiveCursedMage\(\) && !Unleashed && Player\.GetModPlayer<SkillPlayer>\(\)\.CanUseSkill\(\) && TotalCorruption >= CollapseLine") {
+    throw "The Collapse drains only while you could unleash: never while the Burst's power runs, nor while the key rests after it."
 }
 $post = Get-Block $player "public override void PostUpdate()"
 if ($post -notmatch "if \(!IsActiveCursedMage\(\) \|\| --BurstTicks <= 0\)\s*\{\s*EndBurst\(\);" -or (Get-Block $player "public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)") -notmatch "BurstTicks = 0;") {
@@ -255,9 +266,9 @@ $cards = @(
     @{ Node = "Unholy Vigor";      Card = "+2 Cursed Energy a second";                         Code = 'HasCurse\("Unholy Vigor"\)\)\s*\{\s*regen \+= 2;'; Src = $player },
     @{ Node = "Black Sacrament";   Card = "from 100 Corruption, +10% magic damage";            Code = 'c >= CursedCorruption\.Halfway && HasCurse\("Black Sacrament"\)\)\s*\{\s*bonus \+= 0\.10f;[\s\S]*public const int Halfway = 100;'; Src = $player + $numbers },
     @{ Node = "Grave Tithe";       Card = "a magic kill hands back 6 Cursed Energy";           Code = 'HasCurse\("Grave Tithe"\)\)\s*\{\s*GainEnergy\(CursedCorruption\.TitheEnergy\);'; Src = $player },
-    @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst's power is a fifth stronger";      Code = 'HasCurse\("Cataclysmic Pact"\) \? CursedCorruption\.CataclysmicPower : 0f[\s\S]*CataclysmicPower = 0\.20f;'; Src = $player + $numbers },
+    @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst's power is a tenth stronger";      Code = 'HasCurse\("Cataclysmic Pact"\) \? CursedCorruption\.CataclysmicPower : 0f[\s\S]*CataclysmicPower = 0\.10f;'; Src = $player + $numbers },
     @{ Node = "Widening Doom";     Card = "the Cursed Burst's power lasts 2 s longer";         Code = 'HasCurse\("Widening Doom"\) \? CursedCorruption\.WideningDoomTicks : 0[\s\S]*WideningDoomTicks = 120;'; Src = $player + $numbers },
-    @{ Node = "Profane Ward";      Card = "Corruption's extra damage taken is halved";         Code = 'HasCurse\("Profane Ward"\) \? 0\.5f : 1f'; Src = $player },
+    @{ Node = "Profane Ward";      Card = "Corruption's extra damage taken is halved, and so is the life the Burst's power eats"; Code = '(?s)(?=.*HasCurse\("Profane Ward"\) \? 0\.5f : 1f)(?=.*HasCurse\("Profane Ward"\) \? CursedCorruption\.DrainPerSecond\(BurstPoints\) / 2)'; Src = $player },
     @{ Node = "Dark Reprieve";     Card = "the Cursed Burst rests 2 s less";                   Code = 'HasCurse\("Dark Reprieve"\) \? CursedCorruption\.ReprieveTicks : 0'; Src = $player },
     @{ Node = "Residual Malice";   Card = "a quarter of your Corruption survives the Burst";   Code = 'HasCurse\("Residual Malice"\) \? corruption / 4 : 0'; Src = $player },
     @{ Node = "Sovereign of Ruin"; Card = "while the Burst's power runs your magic sets Cursed Inferno, and it hands back 20 more Energy"; Code = '(?s)(?=.*Unleashed && hit\.DamageType\.CountsAsClass\(DamageClass\.Magic\)[^\n]*HasCurse\("Sovereign of Ruin"\)\)\s*\{\s*target\.AddBuff\(BuffID\.CursedInferno)(?=.*HasCurse\("Sovereign of Ruin"\) \? CursedCorruption\.SovereignRefund : 0)'; Src = $player })
@@ -271,13 +282,13 @@ foreach ($pair in @(@{ K = "TitheEnergy"; V = "6" }, @{ K = "ReprieveTicks"; V =
 
 # PACT OF RUIN: held by the mechanic, over the Collapse line; never the old flat trade again.
 if ($registry -notmatch '"Curse" => "Pact of Ruin",') { throw "The Curse keystone keeps its name, Pact of Ruin." }
-if ($registry -notmatch '"Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is a quarter stronger\."') { throw "The keystone's card must describe PACT OF RUIN as the mechanic does it." }
+if ($registry -notmatch '"Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is 15% stronger\."') { throw "The keystone's card must describe PACT OF RUIN as the mechanic does it." }
 if ($keystone -match 'case "Curse":\s*Player\.') { throw "PACT OF RUIN is held by CursedMagePlayer, not a flat always-on stat in KeystonePlayer." }
 $bonus = Get-Block $player "public float CorruptionDamageBonus()"
 if ($bonus -notmatch "if \(Collapsing && HasPact\(\)\)\s*\{\s*bonus \+= CursedCorruption\.PactDamage;" -or
     $burst -notmatch "\+ \(fromOverTheLine && HasPact\(\) \? CursedCorruption\.PactPower : 0f\)" -or
-    $numbers -notmatch "public const float PactDamage = 0\.30f;" -or $numbers -notmatch "public const float PactPower = 0\.25f;") {
-    throw "PACT OF RUIN: +30% magic damage over the Collapse line, and a Burst unleashed from over it a quarter stronger."
+    $numbers -notmatch "public const float PactDamage = 0\.30f;" -or $numbers -notmatch "public const float PactPower = 0\.15f;") {
+    throw "PACT OF RUIN: +30% magic damage over the Collapse line, and a Burst unleashed from over it 15% stronger."
 }
 
 # The Pact kept its name and climbed from 5 to 8: a save that bought it in the old tree (behind

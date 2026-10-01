@@ -8,7 +8,7 @@ namespace Eternia.Content.Items
     {
         int EnergyCost { get; }
 
-        // The Necronomicon amplifies Cursed Burst (1.25: its power a quarter stronger, ADDED to
+        // The Necronomicon amplifies Cursed Burst (1.15: its power 15% stronger, ADDED to
         // the tree's and the set's); everything else leaves it at 1.
         float BurstMultiplier => 1f;
     }
