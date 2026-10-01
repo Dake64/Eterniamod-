@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - #mod-news: el Mago Maldito terminado, con su póster
+
+- El dueño: "en mod news no pondras lo nuevo?". Con su sí, un post nuevo en #mod-news (mensaje
+  1555220801379115080): `docs/discord-posts/2026-10-01-cursed-mage-finished.md` y su póster `.png`
+  (1280x1110), como el adelanto del Mago del Infinito del 23-09. Sin menciones.
+- El póster muestra los cuatro sets puestos (Ritualista, Hexbinder, Blightweave, Ruinsworn), las doce
+  armas malditas con lo que hace cada una y la familia de accesorios. Los sets van sobre la piel, los
+  ojos y el pelo del juego: Player_0_0/1/2/3/7/9/10 y Player_Hair(Alt)_1, decodificados con
+  tools/xnbdump en %TEMP%\eternia_vanilla. Piel 255,125,90 y ojos 105,90,75; Hexbinder con el pelo
+  de sombrero (DrawHatHair). Las capas van en el orden de la vista previa de gen_armor, y los sprites
+  a píxel de arte entero (escala en múltiplos de 0,5). Lo generó un script de System.Drawing que no
+  está en el repo.
+- El texto cuenta Dark Ritual, la Corrupción que llevas puesta con sus maldiciones, el Collapse, el
+  Burst y lo que trae (sets, armas, familia, Pact of Ruin). Dice "balanced in simulated fights", no
+  que se jugó.
+
 ## 2026-10-01 - La 0.7 está publicada (955ee47) y anunciada
 
 - El dueño: "ya la publique en la whorkshop". Revisado con `tools/tmod-inspect.ps1`: la copia del
