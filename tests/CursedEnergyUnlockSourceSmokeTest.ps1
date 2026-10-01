@@ -82,7 +82,7 @@ if (-not $zero.Success) { throw "A promoted Cursed Mage with no Corruption gener
 if ($regen.IndexOf('regen += AccEnergyRegen;') -lt $zero.Index) { throw "The flat bonuses are added after the zero check, never before it." }
 # ...and the flask says so while a curse is in hand, instead of a vial that silently stops.
 if ($readout -notmatch 'else if \(mage\.CursedEnergy < mage\.MaxCursedEnergy\)\s*\{[\s\S]*?"NO CORRUPTION, NO ENERGY"') { throw "At zero Corruption the readout must say why the Energy does not come back." }
-if ($readout -notmatch 'if \(c <= 0 && !holdingCurse && skill\.CanUseSkill\(\)\)') { throw "At zero Corruption the flask hides when idle: the Energy never refills there, so it cannot wait for a full vial." }
+if ($readout -notmatch 'if \(c <= 0 && !holdingCurse && skill\.CanUseSkill\(\) && !mage\.Unleashed\)') { throw "At zero Corruption the flask hides when idle (not while the Burst's power runs): the Energy never refills there, so it cannot wait for a full vial." }
 
 # --- 4. No Energy, no curse spell -- and the tooltip says why -----------------------------------
 $canUse = Get-Block $weapon "public override bool CanUseItem(Player player)"

@@ -26,9 +26,11 @@ namespace Eternia.Content.Players
     //     accessories and the sets; the weapons only spend Energy (2026-09-30). More Corruption =
     //     faster energy regen (and none without it) + more magic damage/speed, but less defense,
     //     less max life and more damage taken -- and a Cursed Collapse at the top. Each curse
-    //     accessory also costs a curse of its own. The skill key's Cursed Burst detonates all of
-    //     it: an explosion by the points spent, energy refunded, the key resting -- and the
-    //     Corruption climbs back to what you wear.
+    //     accessory also costs a curse of its own. The skill key's Cursed Burst spends all of it
+    //     for POWER (2026-09-30; it was an explosion around you): your magic hits harder by the
+    //     points spent for eight seconds while the curse eats your life by them too, energy comes
+    //     back, the key rests once the power fades -- and the Corruption climbs back to what you
+    //     wear.
     //
     // The numbers and the words live in CursedCorruption. The Acc* hooks are how the tree, the
     // sets and the accessories reach the loop (the Guardian's pattern): reset every frame,
@@ -122,16 +124,30 @@ namespace Eternia.Content.Players
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
         //   * AccRegrowSpeed      -- after a Burst the Corruption climbs back this much faster;
         //   * AccEnergyRegen      -- Cursed Energy a second (while you carry Corruption);
-        //   * AccBurstDamage      -- the Burst hits this much harder;
-        //   * AccBurstRadius      -- the Burst's ring reaches this much further;
+        //   * AccBurstPower       -- the Burst's power this much stronger (added to the tree's);
+        //   * AccBurstDuration    -- the Burst's power lasts this much longer;
         //   * AccBurstRefund      -- energy the Burst hands back, on top of its own;
         //   * AccCollapseHeadroom -- points the Collapse line moves up.
         public float AccRegrowSpeed;
         public int AccEnergyRegen;
-        public float AccBurstDamage;
-        public float AccBurstRadius;
+        public float AccBurstPower;
+        public float AccBurstDuration;
         public int AccBurstRefund;
         public int AccCollapseHeadroom;
+
+        // --- THE BURST'S POWER (2026-09-30) ---------------------------------------------------------
+        // What the last Burst unleashed: the magic damage it gives, the ticks it has left (of how
+        // many), and the points spent, which set what the curse eats meanwhile. A remote copy holds
+        // them too, from the Burst's packet: it draws the power on your body.
+        public float BurstPower;
+        public int BurstTicks;
+        public int BurstTicksTotal;
+        public int BurstPoints;
+
+        public bool Unleashed => BurstTicks > 0;
+
+        // What the curse eats a second while the power runs (CursedCorruption.DrainPerSecond).
+        public int BurstDrainPerSecond => Unleashed ? CursedCorruption.DrainPerSecond(BurstPoints) : 0;
 
         // --- THE CURSES (2026-09-30) ---------------------------------------------------------------
         // A curse accessory gives Corruption and a price, nothing else (the owner: "los accesorios
@@ -159,9 +175,10 @@ namespace Eternia.Content.Players
             CursedCorruption.CollapseLine(HasCurse("Malediction"), AccCollapseHeadroom);
 
         // Over the line: the curse is draining you. Only the owner knows what its Burst spent, so
-        // only the owner's copy ever drains (UpdateBadLifeRegen).
+        // only the owner's copy ever drains (UpdateBadLifeRegen). Never while the Burst's power
+        // runs: the curse burns through you then (its own drain), it does not collapse on you.
         public bool Collapsing =>
-            IsActiveCursedMage() && TotalCorruption >= CollapseLine;
+            IsActiveCursedMage() && !Unleashed && TotalCorruption >= CollapseLine;
 
         // What the Collapse takes a second, as the drain takes it.
         public int CollapseDrainPerSecond =>
@@ -177,8 +194,8 @@ namespace Eternia.Content.Players
 
             AccRegrowSpeed = 0f;
             AccEnergyRegen = 0;
-            AccBurstDamage = 0f;
-            AccBurstRadius = 0f;
+            AccBurstPower = 0f;
+            AccBurstDuration = 0f;
             AccBurstRefund = 0;
             AccCollapseHeadroom = 0;
 
@@ -199,6 +216,20 @@ namespace Eternia.Content.Players
             if (Player.whoAmI == Main.myPlayer)
             {
                 MarkTheTurn();
+            }
+
+            // The Burst's power runs out on every copy (a remote one holds it from the packet, to
+            // draw it); it ends at once if the Cursed Mage stops being one, or dies (Kill).
+            if (BurstTicks > 0)
+            {
+                if (!IsActiveCursedMage() || --BurstTicks <= 0)
+                {
+                    EndBurst();
+                }
+                else
+                {
+                    UnleashedTick();
+                }
             }
 
             // Cursed Energy only exists for Mages.
@@ -357,6 +388,8 @@ namespace Eternia.Content.Players
         {
             energyWasUnlocked = null;
             spentCorruption = MaxCorruption;
+            BurstTicks = 0;
+            BurstPower = 0f;
         }
 
         // =========================================
@@ -378,6 +411,22 @@ namespace Eternia.Content.Players
 
             ApplyCurses();
             HandleCorruptionEffects();
+            ApplyBurstPower();
+        }
+
+        // THE BURST'S POWER, while it runs: the magic damage it bought, and the body shows it --
+        // vanilla's afterimages and the pulsing outline (the Fighter's gates taught it: a power that
+        // does not show on the body "does not feel" real).
+        private void ApplyBurstPower()
+        {
+            if (!Unleashed)
+            {
+                return;
+            }
+
+            Player.GetDamage(DamageClass.Magic) += BurstPower;
+            Player.armorEffectDrawShadow = true;
+            Player.armorEffectDrawOutlines = true;
         }
 
         // What the curse accessories cost besides their Corruption (2026-09-30), whatever the
@@ -482,9 +531,26 @@ namespace Eternia.Content.Players
         // defense, with no invincibility frames. It was a Player.Hurt every half second -- twelve
         // damage that defense cut to one, handing out the mercy frames of a real hit, so a Cursed
         // Mage held at the top was nearly untouchable.
+        //
+        // THE BURST'S PRICE (2026-09-30) runs here too: while the power lasts the curse eats a life a
+        // second for every ten points spent -- the owner's "te consume la vida" -- through any
+        // defense, and never below one life: it leaves you on the edge, it does not kill you.
         public override void UpdateBadLifeRegen()
         {
-            if (!Collapsing || Player.whoAmI != Main.myPlayer)
+            if (Player.whoAmI != Main.myPlayer)
+            {
+                return;
+            }
+
+            // Life regen counts half-points a second.
+            int drain = Collapsing ? CursedCorruption.CollapseLifeRegen : 0;
+
+            if (Unleashed && Player.statLife > 1)
+            {
+                drain += 2 * BurstDrainPerSecond;
+            }
+
+            if (drain <= 0)
             {
                 return;
             }
@@ -495,7 +561,7 @@ namespace Eternia.Content.Players
             }
 
             Player.lifeRegenTime = 0;
-            Player.lifeRegen -= CursedCorruption.CollapseLifeRegen;
+            Player.lifeRegen -= drain;
         }
 
         // A drain that kills reads as the Collapse, not as a generic burn: vanilla ends a life
@@ -520,6 +586,9 @@ namespace Eternia.Content.Players
         public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
         {
             spentCorruption = MaxCorruption;
+            BurstTicks = 0;
+            BurstPower = 0f;
+            BurstPoints = 0;
         }
 
         // =========================================
@@ -540,6 +609,13 @@ namespace Eternia.Content.Players
 
             // --- Failed presses: big text + a distinct sound, so you always learn WHY ---
 
+            if (Unleashed)
+            {
+                Announce("ALREADY UNLEASHED", CursedCorruption.CorruptionColor);
+                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
+                return;
+            }
+
             if (!Player.GetModPlayer<SkillPlayer>().CanUseSkill())
             {
                 Announce("ON COOLDOWN", new Color(170, 170, 175));
@@ -558,14 +634,14 @@ namespace Eternia.Content.Players
         }
 
         // =========================================
-        // CURSED BURST (spend the corruption -> explosion)
+        // CURSED BURST (spend the corruption -> power, and its price)
         // =========================================
 
         public void ActivateBurst()
         {
             int corruption = TotalCorruption;
 
-            if (corruption < BurstMinCorruption)
+            if (corruption < BurstMinCorruption || Unleashed)
             {
                 return;
             }
@@ -573,90 +649,77 @@ namespace Eternia.Content.Players
             int tier = MechanicTier.Current();
             bool fromOverTheLine = Collapsing;
 
-            // The more Corruption spent, the bigger the blast. The held curse weapon can
-            // amplify it (the Necronomicon); Blight and Cataclysmic Pact (Curse tree) make it
-            // bigger; the curse learns to detonate cleaner and wider:
-            //   DEEPENED  (Plantera)  half again the blast, and it reaches noticeably further.
-            //   PERFECTED (Moon Lord) double the blast over a far wider ring, so discharging a
-            //                         dangerous Corruption load clears the room that caused it.
-            float burstMult =
-                (Player.HeldItem?.ModItem is ICurseWeapon cw ? cw.BurstMultiplier : 1f)
-                * CursedCorruption.BurstDamageMult(tier)
-                * (1f + AccBurstDamage + (HasCurse("Cataclysmic Pact") ? 0.20f : 0f));
+            // The more Corruption spent, the more power: +0.5% magic damage a point, half again
+            // after Plantera, double after the Moon Lord. What the tree and the gear add is summed
+            // and never multiplies itself: the held curse weapon (the Necronomicon), Blight and
+            // Cataclysmic Pact, the set (Ruinsworn), and PACT OF RUIN (the Curse keystone) when you
+            // unleash it from over the Collapse line.
+            float bonus =
+                (Player.HeldItem?.ModItem is ICurseWeapon cw ? cw.BurstMultiplier - 1f : 0f)
+                + AccBurstPower
+                + (HasCurse("Blight") ? CursedCorruption.BlightPower : 0f)
+                + (HasCurse("Cataclysmic Pact") ? CursedCorruption.CataclysmicPower : 0f)
+                + (fromOverTheLine && HasPact() ? CursedCorruption.PactPower : 0f);
 
-            if (HasCurse("Blight"))
-            {
-                burstMult *= 1.5f;
-            }
+            float power = CursedCorruption.Power(corruption, tier, bonus);
 
-            // PACT OF RUIN (the Curse keystone): detonated from over the Collapse line, twice.
-            if (fromOverTheLine && HasPact())
-            {
-                burstMult *= CursedCorruption.PactBurstMult;
-            }
+            // Eight seconds; Widening Doom (deep Curse node) two more, the set's hook on top.
+            int ticks = (int)((CursedCorruption.PowerTicks + (HasCurse("Widening Doom") ? CursedCorruption.WideningDoomTicks : 0)) * (1f + AccBurstDuration));
 
-            int damage = CursedCorruption.BurstDamage(corruption, burstMult);
+            // The key rests while the power runs and the tier's rest after it fades.
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(ticks + BurstRest(tier));
 
-            // Widening Doom (deep Curse node): a fifth further, on top of the hook.
-            float radius = CursedCorruption.BurstRadius(corruption, tier)
-                * (1f + AccBurstRadius + (HasCurse("Widening Doom") ? 0.20f : 0f));
+            Unleash(corruption, power, ticks);
 
-            // Sovereign of Ruin (the branch's last node): Cursed Inferno on top of the Shadowflame.
-            bool sovereign = HasCurse("Sovereign of Ruin");
-
-            Player.GetModPlayer<SkillPlayer>().SetCooldown(BurstRest(tier));
-
-            if (Player.whoAmI == Main.myPlayer)
-            {
-                for (int i = 0; i < Main.maxNPCs; i++)
-                {
-                    NPC npc = Main.npc[i];
-
-                    if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.CountsAsACritter)
-                    {
-                        continue;
-                    }
-
-                    if (Vector2.Distance(Player.Center, npc.Center) > radius)
-                    {
-                        continue;
-                    }
-
-                    npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
-                    npc.AddBuff(BuffID.ShadowFlame, CursedCorruption.BurstShadowflameTicks);
-
-                    if (sovereign)
-                    {
-                        npc.AddBuff(BuffID.CursedInferno, CursedCorruption.BurstShadowflameTicks);
-                    }
-                }
-            }
-
-            // Discharge: ALL of it is spent -- what you wear included, since it is all worn now
-            // (2026-09-30) -- and it climbs back over RegrowSeconds (Regrow). Residual Malice (a
-            // deep Curse node) keeps a quarter of what went off. Energy comes back (Malediction and
-            // Sovereign of Ruin refund more).
+            // ALL of it is spent -- what you wear included -- and it climbs back over RegrowSeconds
+            // (Regrow). Residual Malice (a deep Curse node) keeps a quarter of it. Energy comes back
+            // (Malediction, Sovereign of Ruin and Ruinsworn hand back more).
             spentCorruption = WornCorruption - (HasCurse("Residual Malice") ? corruption / 4 : 0);
             GainEnergy(
                 (HasCurse("Malediction") ? CursedCorruption.MaledictionRefund : CursedCorruption.BurstRefund)
-                + (sovereign ? CursedCorruption.SovereignRefund : 0)
+                + (HasCurse("Sovereign of Ruin") ? CursedCorruption.SovereignRefund : 0)
                 + AccBurstRefund);
-
-            BurstCeremony(corruption, radius);
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                CursedCorruptionUI.FireBurst(tier, Player.Center, corruption);
+                CursedCorruptionUI.FireBurst(tier, Player.Center, corruption, power);
 
-                // The other clients see the same detonation on their copy of you (MP sync).
+                // The other clients see the power on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
-                    SendBurst(Mod, Player.whoAmI, corruption, radius, ignoreClient: -1);
+                    SendBurst(Mod, Player.whoAmI, corruption, power, ticks, ignoreClient: -1);
                 }
             }
         }
 
-        // How long the key rests after a Burst: the tier's rest, two seconds less with Dark
+        // The power taken up, on whichever copy: what it gives, for how long, what it costs; the
+        // ceremony on every screen.
+        private void Unleash(int points, float power, int ticks)
+        {
+            BurstPoints = points;
+            BurstPower = power;
+            BurstTicks = ticks;
+            BurstTicksTotal = ticks;
+
+            BurstCeremony(points, power);
+        }
+
+        // The power gone: by time, by death, or by no longer being a Cursed Mage.
+        private void EndBurst()
+        {
+            bool wasUnleashed = BurstTicks > 0 || BurstPower > 0f;
+
+            BurstTicks = 0;
+            BurstPower = 0f;
+            BurstPoints = 0;
+
+            if (wasUnleashed && Player.whoAmI == Main.myPlayer && !Player.dead)
+            {
+                Announce("THE CURSE RECEDES", CursedCorruption.BaseColor);
+            }
+        }
+
+        // How long the key rests once the power fades: the tier's rest, two seconds less with Dark
         // Reprieve (a deep Curse node), never under a second.
         public int BurstRest(int tier)
         {
@@ -670,11 +733,23 @@ namespace Eternia.Content.Players
         public override void OnHitNPCWithItem(Item item, NPC target, NPC.HitInfo hit, int damageDone)
         {
             GraveTithe(target, hit);
+            SovereignBurn(target, hit);
         }
 
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
             GraveTithe(target, hit);
+            SovereignBurn(target, hit);
+        }
+
+        // Sovereign of Ruin (the branch's last node): while the Burst's power runs, your magic sets
+        // Cursed Inferno on what it hits (it set it in the old blast's ring).
+        private void SovereignBurn(NPC target, NPC.HitInfo hit)
+        {
+            if (Unleashed && hit.DamageType.CountsAsClass(DamageClass.Magic) && IsActiveCursedMage() && HasCurse("Sovereign of Ruin"))
+            {
+                target.AddBuff(BuffID.CursedInferno, CursedCorruption.SovereignInfernoTicks);
+            }
         }
 
         private void GraveTithe(NPC target, NPC.HitInfo hit)
@@ -700,32 +775,53 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The world side of the Burst, on every client: the crack, the ring thrown out to the
-        // blast's edge (you SEE how far it reached), the shadowflame, the word.
-        private void BurstCeremony(int corruption, float radius)
+        // The world side of the Burst, on every client: the curse rushing INTO you -- a dark flash,
+        // the shadowflame drawn in from all around to your body, sparks rising off you -- and the
+        // word with the power it bought. (It threw a ring out to the blast's edge until 2026-09-30:
+        // the owner found it the Guardian's.)
+        private void BurstCeremony(int corruption, float power)
         {
-            SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.9f, Pitch = -0.4f }, Player.Center);
-            SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.8f, Pitch = -0.2f }, Player.Center);
+            SoundEngine.PlaySound(SoundID.Item103 with { Volume = 0.9f, Pitch = -0.3f }, Player.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath52 with { Volume = 0.55f, Pitch = 0.2f }, Player.Center);
 
             Color color = CursedCorruption.CorruptionColor;
             float load = MathHelper.Clamp(corruption / (float)MaxCorruption, 0f, 1f);
 
             // Eternia's own particles (Content/Particles), on the art-pixel grid like the sprites.
             ParticleBursts.Flash(Player.Center, color, 1, 3 + (int)(3 * load), 18);
-            ParticleBursts.Ring(Player.Center, color, 16f, radius, 30, 2);
-            ParticleBursts.Ring(Player.Center, CursedCorruption.CollapseColor, 8f, radius * 0.55f, 22, 1);
-            ParticleBursts.Sparks(Player.Center, color, 16 + corruption / 6, 12f, 32);
-            ParticleBursts.Puff(Player.Center, new Color(70, 36, 92), 8, 50);
+            ParticleBursts.Sparks(Player.Center, color, 12 + corruption / 8, 8f, 32);
+            ParticleBursts.Puff(Player.Center, new Color(70, 36, 92), 6, 40);
 
-            for (int i = 0; i < 30; i++)
+            // The curse rushes in: shadowflame from a ring around you, flying to your body.
+            for (int i = 0; i < 36; i++)
+            {
+                Vector2 from = Player.Center + Main.rand.NextVector2CircularEdge(1f, 1f) * Main.rand.NextFloat(90f, 150f);
+                Dust d = Dust.NewDustPerfect(from, DustID.Shadowflame, (Player.Center - from) / 14f, 0, default, 1.5f);
+                d.noGravity = true;
+            }
+
+            Announce($"UNLEASHED +{power * 100f:0}%", color);
+        }
+
+        // While the power runs, on every copy: shadowflame licking up off the body and a violet light.
+        private void UnleashedTick()
+        {
+            Lighting.AddLight(Player.Center, CursedCorruption.CorruptionColor.ToVector3() * 0.6f);
+
+            if (Main.rand.NextBool(2))
             {
                 Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Shadowflame);
                 d.noGravity = true;
-                d.velocity = Main.rand.NextVector2Circular(6f, 6f);
-                d.scale = 1.4f;
+                d.velocity = new Vector2(Main.rand.NextFloat(-0.8f, 0.8f), Main.rand.NextFloat(-3.2f, -1.2f));
+                d.scale = 1.3f;
             }
 
-            Announce("CURSED BURST", color);
+            // The price, seen: the curse drawing blood from you as it burns.
+            if (Main.rand.NextBool(8))
+            {
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Blood);
+                d.velocity = new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), Main.rand.NextFloat(0.5f, 1.5f));
+            }
         }
 
         // The owner's body carries the load: shadowflame rising past the halfway mark, and the
@@ -760,28 +856,30 @@ namespace Eternia.Content.Players
 
         // --- Multiplayer: the Burst on every screen -------------------------------------------
         // The key is read on the owner's client alone, and the key used to be read in PostUpdate
-        // for EVERY copy of a Cursed Mage: pressing it on your client detonated the burst's look
-        // on every remote Cursed Mage in a curse outfit. Now the owner detonates, strikes and
-        // sends the load and the reach; the server relays; every other copy plays the same
-        // ceremony. A remote copy never strikes (the strikes are the owner's, already synced).
-        public static void SendBurst(Mod mod, int who, int corruption, float radius, int ignoreClient)
+        // for EVERY copy of a Cursed Mage: pressing it on your client set the Burst off on every
+        // remote Cursed Mage in a curse outfit. Now the owner unleashes it and sends the points,
+        // the power and how long it runs; the server relays; every other copy takes the power up
+        // (to draw it on the body) and plays the same ceremony. The damage is the owner's own: a
+        // remote copy's power changes no hit, and it never drains (UpdateBadLifeRegen).
+        public static void SendBurst(Mod mod, int who, int corruption, float power, int ticks, int ignoreClient)
         {
             ModPacket packet = mod.GetPacket();
             packet.Write((byte)EterniaMessageType.CursedBurst);
             packet.Write((byte)who);
             packet.Write((short)corruption);
-            packet.Write(radius);
+            packet.Write(power);
+            packet.Write((short)ticks);
             packet.Send(-1, ignoreClient);
         }
 
-        public void ReceiveBurst(int corruption, float radius)
+        public void ReceiveBurst(int corruption, float power, int ticks)
         {
-            if (Player.whoAmI == Main.myPlayer || corruption <= 0)
+            if (Player.whoAmI == Main.myPlayer || corruption <= 0 || ticks <= 0)
             {
                 return;
             }
 
-            BurstCeremony(corruption, radius);
+            Unleash(corruption, power, ticks);
         }
 
         // Whether a Curse tree node is invested. Used to shape the corruption mechanic

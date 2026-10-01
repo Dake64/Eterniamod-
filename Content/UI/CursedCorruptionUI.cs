@@ -21,14 +21,16 @@ namespace Eternia.Content.UI
     //                (since 2026-09-30 the Corruption is all worn; it showed the worn floor and the
     //                cast load on top) -- with the Collapse line marked on the glass at its
     //                height. Over the line the whole load turns red and pulses. Beside it the Cursed Energy, the ammunition, as
-    //                a thin vial of its own; above it the tag (BURST READY, the key resting, or
-    //                COLLAPSE); under it what the Corruption is doing to you right now: the
-    //                magic damage it gives, the defense and the life it takes. It replaces the
-    //                top-of-the-screen panel CursedMageUI drew, which printed the V key.
+    //                a thin vial of its own; above it the tag (BURST READY, the key resting,
+    //                COLLAPSE, or while the Burst's power runs UNLEASHED and the seconds it has
+    //                left); under it what the Corruption is doing to you right now: the magic
+    //                damage it gives, the defense and the life it takes -- or, unleashed, the
+    //                power and the life the curse eats a second. It replaces the top-of-the-screen
+    //                panel CursedMageUI drew, which printed the V key.
     //                Before the promotion nothing floats: the Energy is the mana, drawn as purple
     //                drops (CursedEnergyOverlay).
     //   THE BURST    a dark flash and a purple wash, a camera crack that grows with the load,
-    //                and the word over the player with what was discharged.
+    //                and the word over the player with the power it bought.
     //
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class CursedCorruptionUI : ModSystem
@@ -54,13 +56,15 @@ namespace Eternia.Content.UI
         private static int totalTicks;
         private static int openedTier;
         private static int discharged;
+        private static float unleashed;
 
         public const int BurstTicks = 36;
 
-        public static void FireBurst(int tier, Vector2 at, int corruption)
+        public static void FireBurst(int tier, Vector2 at, int corruption, float power)
         {
             openedTier = tier;
             discharged = corruption;
+            unleashed = power;
             totalTicks = BurstTicks;
             remainingTicks = totalTicks;
 
@@ -143,7 +147,7 @@ namespace Eternia.Content.UI
             // Idle: no Corruption, no curse in hand, the key ready. The Energy no longer counts (it
             // waited for a full vial): with no Corruption it never refills, and the flask would
             // hang over the player for good; the drops in the mana display carry it.
-            if (c <= 0 && !holdingCurse && skill.CanUseSkill())
+            if (c <= 0 && !holdingCurse && skill.CanUseSkill() && !mage.Unleashed)
             {
                 return;
             }
@@ -168,7 +172,16 @@ namespace Eternia.Content.UI
             int bottomY = rimY + FlaskRows * ArtPixel;
 
             // --- The tag: what the key would do right now ---------------------------------------
-            if (collapsing)
+            if (mage.Unleashed)
+            {
+                EterniaUI.DrawPill(
+                    spriteBatch,
+                    new Rectangle(x - 64, top, 128, 18),
+                    $"UNLEASHED {mage.BurstTicks / 60f:0.0} s",
+                    Color.Lerp(CursedCorruption.CorruptionColor, Color.White, 0.45f * pulse),
+                    0.42f);
+            }
+            else if (collapsing)
             {
                 EterniaUI.DrawPill(
                     spriteBatch,
@@ -240,7 +253,17 @@ namespace Eternia.Content.UI
                 0.38f);
 
             // --- What it is doing to you ---------------------------------------------------------
-            if (c > 0)
+            if (mage.Unleashed)
+            {
+                // The Burst's power and its price, while it runs.
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    $"+{mage.BurstPower * 100f:0}% MAGIC   -{mage.BurstDrainPerSecond} LIFE A SECOND",
+                    new Rectangle(x - 110, bottomY + 4, 220, 14),
+                    Color.Lerp(CursedCorruption.CorruptionColor, CursedCorruption.CollapseColor, 0.35f),
+                    0.42f);
+            }
+            else if (c > 0)
             {
                 string cost =
                     $"+{mage.CorruptionDamageBonus() * 100f:0}% MAGIC   -{mage.DefensePenalty(c)} DEF   -{mage.LifePenalty(c)} LIFE";
@@ -460,7 +483,7 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"{discharged} Corruption detonated",
+                $"{discharged} Corruption unleashed: +{unleashed * 100f:0}% magic damage",
                 new Rectangle(wordRect.X, wordRect.Bottom + 2, wordRect.Width, 20),
                 EterniaUI.MutedText * alpha,
                 0.6f);

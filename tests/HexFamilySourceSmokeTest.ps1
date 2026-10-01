@@ -97,8 +97,8 @@ foreach ($hook in @("CurseSpeed = 0f;", "CurseHealing = 0f;", "CurseLife = 0;", 
 }
 if ($player -notmatch 'public int WornCorruption =>\s*IsActiveCursedMage\(\)') { throw "The worn Corruption binds a Cursed Mage alone, like the curses: on anyone else a curse piece is inert." }
 # The hooks the family pulled are the sets' now (Ruinsworn's Burst, Blightweave's Collapse line).
-if ($player -notmatch '1f \+ AccBurstDamage \+' -or $player -notmatch 'AccBurstRefund\);' -or $player -notmatch 'CursedCorruption\.CollapseLine\(HasCurse\("Malediction"\), AccCollapseHeadroom\)') {
-    throw "CursedMagePlayer must still read the Burst's damage and refund and the Collapse's headroom (the sets pull them)."
+if ($player -notmatch '\+ AccBurstPower\s' -or $player -notmatch '\(1f \+ AccBurstDuration\)' -or $player -notmatch 'AccBurstRefund\);' -or $player -notmatch 'CursedCorruption\.CollapseLine\(HasCurse\("Malediction"\), AccCollapseHeadroom\)') {
+    throw "CursedMagePlayer must still read the Burst's power, its duration and its refund, and the Collapse's headroom (the sets pull them)."
 }
 if ($weapon -notmatch 'cursed\.CursedEnergy >= cursed\.EnergyCostOf\(EnergyCost\)' -or $weapon -notmatch 'cursed\.ConsumeEnergy\(cursed\.EnergyCostOf\(EnergyCost\)\)' -or $player -notmatch 'return System\.Math\.Max\(1, cost\);') {
     throw "The curse weapons spend their cost, never under one."

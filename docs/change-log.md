@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - El Cursed Burst es poder, no una explosión
+
+- El dueño: "lo del anillo suena como lo del escudero, yo solo quiero que la habilidad cuando se
+  gaste te de mucho daño pero recibas una penalizacion por manejar ese poder". Eligió "Daño según
+  lo gastado", "Te consume la vida" y "Más poder" por etapa.
+- `CursedCorruption`: se fueron el daño y el radio de la explosión (40 + 4 por punto, 220 + 1 px) y
+  el ×2 de Pact of Ruin. Ahora: `PowerPerPoint` 0,005 (+0,5 % de daño mágico por punto gastado),
+  `PowerTicks` 480 (8 s), `DrainPointsPerLife` 10 (1 de vida por segundo cada 10 puntos) y
+  `PowerMult` 1 / 1,5 / 2 (Muro / Plantera / Moon Lord). El descanso (10/7/5 s) cuenta cuando el
+  poder se acaba: `SetCooldown(ticks + BurstRest(tier))`.
+- `CursedMagePlayer`: `BurstPower`, `BurstTicks` y `BurstPoints`. El poder se aplica en
+  `PostUpdateEquips` (daño mágico, más las estelas y el contorno de vanilla) y el drenaje en
+  `UpdateBadLifeRegen` (nunca baja de 1). Mientras dura no hay Collapse, y termina por tiempo, al
+  morir o si dejas de ser Mago Maldito. En multijugador el paquete lleva puntos, poder y ticks: la
+  copia remota lo dibuja, no pega ni drena. Sin anillo: la ceremonia mete la maldición hacia ti, y
+  el marcador muestra `UNLEASHED 6.0 s` y `+X% MAGIC -N LIFE A SECOND`.
+- Árbol y equipo, sumados y no multiplicados (la explosión vieja llegaba a ×12): Blight +25 %,
+  Cataclysmic Pact +20 %, Ruinsworn +25 % (y +15 % de duración), Necronomicon en la mano +25 % y
+  Pact of Ruin +25 % si lo desatas desde encima de la línea. Widening Doom alarga 2 s. Sovereign of
+  Ruin pone Cursed Inferno con tu magia mientras dura, y sigue devolviendo +20 de Energía.
+- Textos (ceremonias, la hoja, las tarjetas, Ruinsworn, el Necronomicon), guías ES+EN (§1, §5, §6,
+  §7, §8, §9, §10, §11, §12, §14) y notas 0.6 (Workshop 7881/7900). Pruebas: siete actualizadas; 21
+  mutaciones, todas detectadas; 178/178.
+- Números de ejemplo: con 200 de Corrupción, +100 % de daño mágico durante 8 s (×2 tras el Moon
+  Lord: +200 %), y 20 de vida por segundo (160 en total). Pendiente: jugarlo.
+
 ## 2026-09-30 - El arsenal maldito: una firma por arma, y los números revisados
 
 - El dueño: "hiciste que cada arma sea unica?" -- 11 de las 12 armas malditas disparaban la misma

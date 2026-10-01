@@ -79,10 +79,10 @@ CHANGELOG
 - The CURSED MAGE's whole pass -- playable, still being balanced: DARK RITUAL turns your mana into
   CURSED ENERGY (purple drops) and only curse spells cast with it, fourteen vanilla ones included;
   Corruption comes from what you wear, every curse accessory with a curse of its own; the CURSED
-  BURST on the skill key spends it all and it comes back in 10 s; a Collapse that drains life
-  through any defense; its branch to PACT OF RUIN, four armour sets (the RITUALIST before the
-  Wall), a family that fuses; every curse weapon with a signature and a bolt of its own (hexes, a
-  black sun, a growing skull, leaps, a sentence).
+  BURST on the skill key spends it all for 8 s of power that eats your life, back in 10 s; a
+  Collapse that drains life through any defense; its branch to PACT OF RUIN, four armour sets (the
+  RITUALIST before the Wall), a family that fuses; every curse weapon with a signature and a bolt
+  of its own (hexes, a black sun, a growing skull, leaps, a sentence).
 - The ELEMENTALIST's whole pass -- playable, still being balanced: the ULTIMATE on the skill key,
   charged by any spell that costs mana; Ice slows and freezes and Lightning arcs for real (they did
   nothing); its branch to CATACLYSM, three armour sets, a family that fuses, fifteen staves with

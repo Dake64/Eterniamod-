@@ -966,14 +966,19 @@ namespace Eternia.Content.UI
                     case "Cursed Mage":
                         var cursed = player.GetModPlayer<CursedMagePlayer>();
 
+                        if (cursed.Unleashed)
+                        {
+                            return $"UNLEASHED: +{cursed.BurstPower * 100f:0}% magic damage, {cursed.BurstTicks / 60f:0.0} s left -- the curse eats {cursed.BurstDrainPerSecond} life a second";
+                        }
+
                         if (cursed.Collapsing)
                         {
-                            return $"COLLAPSE: the curse drains {cursed.CollapseDrainPerSecond} life a second -- detonate it";
+                            return $"COLLAPSE: the curse drains {cursed.CollapseDrainPerSecond} life a second -- unleash it";
                         }
 
                         return cursed.TotalCorruption >= CursedCorruption.BurstMin
                             ? CursedCorruption.BurstText(MechanicTier.Current())
-                            : $"Cast curse spells to build Corruption to {CursedCorruption.BurstMin}, then detonate it";
+                            : $"Wear curse gear to carry {CursedCorruption.BurstMin} Corruption, then unleash it";
                     case "Infinity Mage":
                         var infinityMage = player.GetModPlayer<InfinityMagePlayer>();
 
@@ -1026,7 +1031,7 @@ namespace Eternia.Content.UI
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
                 "Elementalist" => "Five elements, one at a time, and the Ultimate each one charges",
-                "Cursed Mage" => "Corruption: power and poison, and the Burst that detonates it",
+                "Cursed Mage" => "Corruption: power and poison, and the Burst that unleashes it",
                 "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",

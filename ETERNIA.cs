@@ -300,7 +300,8 @@ namespace ETERNIA
                 {
                     int who = reader.ReadByte();
                     int corruption = reader.ReadInt16();
-                    float radius = reader.ReadSingle();
+                    float power = reader.ReadSingle();
+                    int ticks = reader.ReadInt16();
 
                     if (Main.netMode == NetmodeID.Server)
                     {
@@ -312,11 +313,11 @@ namespace ETERNIA
                         break;
                     }
 
-                    Main.player[who].GetModPlayer<CursedMagePlayer>().ReceiveBurst(corruption, radius);
+                    Main.player[who].GetModPlayer<CursedMagePlayer>().ReceiveBurst(corruption, power, ticks);
 
                     if (Main.netMode == NetmodeID.Server)
                     {
-                        CursedMagePlayer.SendBurst(this, who, corruption, radius, ignoreClient: whoAmI);
+                        CursedMagePlayer.SendBurst(this, who, corruption, power, ticks, ignoreClient: whoAmI);
                     }
 
                     break;

@@ -154,7 +154,7 @@ namespace Eternia.Content.Systems
                     new Color(180, 140, 255)),
                 "Cursed Mage" => ("CORRUPTION",
                     "Your power and your poison are the same thing.",
-                    "Every cursed thing you wear carries Corruption: more magic damage and Energy, less defense and life. From 25, press {KEY} for a CURSED BURST that detonates all of it; it comes back in ten seconds. Past 175 the curse drains your life until you do.",
+                    "Every cursed thing you wear carries Corruption: more magic damage and Energy, less defense and life. From 25, press {KEY} for a CURSED BURST: spend all of it for power -- your magic hits harder by what you spent -- while the curse eats your life; it comes back in ten seconds. Past 175 the curse drains your life until you do.",
                     new Color(170, 90, 210)),
                 "Necromancer" => ("RESERVED LIFE",
                     "The dead serve. Your own blood pays them.",
@@ -252,8 +252,8 @@ namespace Eternia.Content.Systems
                 // The Cursed Mage had no line here until 2026-09-24 -- no banner at Plantera or the Moon
                 // Lord -- while its Burst grew at both (CursedCorruption.BurstDamageMult / CooldownFor).
                 "Cursed Mage" => final
-                    ? "The CURSED BURST doubles over a far wider ring and the key rests only five seconds: discharging the curse clears the room that caused it."
-                    : "The CURSED BURST detonates half again as hard over a wider ring, and the key rests seven seconds instead of ten.",
+                    ? "The CURSED BURST unleashes double the power, and the key rests only five seconds once it fades: the curse is yours to wield."
+                    : "The CURSED BURST unleashes half again the power, and the key rests seven seconds instead of ten once it fades.",
                 "Infinity Mage" => final
                     ? "The WELL NEVER EMPTIES: the Arcane Overload leaves the whole well where it was and runs half again as long -- the mana truly loops."
                     : "HALF THE WELL SURVIVES the Arcane Overload, and the key rests five seconds instead of ten: the Overload stops being a once-a-fight button.",

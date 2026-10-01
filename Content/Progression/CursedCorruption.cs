@@ -18,7 +18,7 @@ namespace Eternia.Content.Progression
     // worn floor capped at half the scale, and the Burst cleared only what was cast. Now:
     //   * WORN -- the curse accessories and the sets, up to the whole scale: a heavy outfit sits
     //     over the Collapse line, and that is the risk you chose.
-    //   * SPENT -- what the last Burst detonated. It regrows: the Corruption climbs back to what
+    //   * SPENT -- what the last Burst spent. It regrows: the Corruption climbs back to what
     //     you wear in RegrowSeconds (faster with Hexbinder, Hex Weaver and Lingering Hex).
     //   Every point is magic damage, cast speed and energy regen; every point costs defense,
     //   maximum life and damage taken.
@@ -28,15 +28,26 @@ namespace Eternia.Content.Progression
     // second until 2026-09-24: twelve damage that defense cut to one, and a hurt that hands out
     // the invincibility frames of a real hit -- held at the top, the Collapse made the Cursed Mage
     // nearly untouchable instead of killing it. An outfit over the line drains you until you
-    // detonate, and again when the Corruption climbs back over it.
+    // unleash it, and again when the Corruption climbs back over it -- never while the Burst's
+    // power runs: the curse is burning through you then, not collapsing on you.
     //
-    // CURSED BURST (the skill key, from 25 Corruption): the Corruption detonates around you --
-    // damage by the points spent, a ring as wide as the load, Shadowflame on everything it
-    // touches -- ALL of it is spent (it regrows), energy comes back and the key rests. It is the
-    // valve: how you come down from the Collapse line. It had no rest at all until 2026-09-24.
-    //   AWAKENED  (Wall)      the key rests ten seconds.
-    //   DEEPENED  (Plantera)  half again the blast over a wider ring; it rests seven.
-    //   PERFECTED (Moon Lord) double the blast over a far wider ring; it rests five.
+    // CURSED BURST (the skill key, from 25 Corruption): the curse UNLEASHED THROUGH YOU
+    // (2026-09-30). It was an explosion around you -- damage by the points spent, a ring as wide
+    // as the load -- and the owner: "lo del anillo suena como lo del escudero, yo solo quiero que
+    // la habilidad cuando se gaste te de mucho daño pero recibas una penalizacion por manejar ese
+    // poder". ALL the Corruption you carry is spent (it regrows) for POWER, and he chose the rest:
+    //   * THE POWER   -- for eight seconds your magic hits harder by what you spent: +0.5% a point
+    //                    (+50% at 100, +100% at 200) -- "daño según lo gastado";
+    //   * THE PRICE   -- while it lasts the curse eats a point of life a second for every ten
+    //                    points spent (twenty at 200), through any defense, never below one life:
+    //                    "te consume la vida" -- more power, more it burns;
+    //   * THE TIERS   -- "más poder":
+    //       AWAKENED  (Wall)      the power as spent; the key rests ten seconds after it fades.
+    //       DEEPENED  (Plantera)  half again the power; it rests seven.
+    //       PERFECTED (Moon Lord) double the power; it rests five.
+    // Energy still comes back, and it is still the valve down from the Collapse line. The tree and
+    // the gear add to the power instead of multiplying each other (the old blast stacked Blight,
+    // the Pact and the Necronomicon to twelve times its size).
     public static class CursedCorruption
     {
         public const int Max = 200;
@@ -66,26 +77,30 @@ namespace Eternia.Content.Progression
         // Life regen counts half-points a second: 48 is twenty-four life a second.
         public const int CollapseLifeRegen = 48;
 
-        // --- The Burst ----------------------------------------------------------------------
+        // --- The Burst: the power and its price -------------------------------------------------
         public const int BurstMin = 25;
-        public const int BurstBaseDamage = 40;
-        public const int BurstDamagePerPoint = 4;
-        public const float BurstBaseRadius = 220f;
+        public const float PowerPerPoint = 0.005f;    // +0.5% magic damage a point spent
+        public const int PowerTicks = 480;            // eight seconds
+        public const int DrainPointsPerLife = 10;     // a life a second for every ten points spent
         public const int BurstRefund = 40;
         public const int MaledictionRefund = 70;
-        public const int BurstShadowflameTicks = 240;
-        public const int Cooldown = 600;
+        public const int Cooldown = 600;              // the rest after the power fades
 
         // --- The Curse branch's numbers the Burst reads -----------------------------------
-        public const int ReprieveTicks = 120;     // Dark Reprieve: the key rests two seconds less
-        public const int SovereignRefund = 20;    // Sovereign of Ruin: energy on top of the refund
-        public const int TitheEnergy = 6;         // Grave Tithe: a magic kill's energy
+        // Bonuses ADD to the power (1 + their sum); none multiplies another.
+        public const float BlightPower = 0.25f;       // Blight: the power a quarter stronger
+        public const float CataclysmicPower = 0.20f;  // Cataclysmic Pact: a fifth stronger
+        public const int WideningDoomTicks = 120;     // Widening Doom: two seconds longer
+        public const int ReprieveTicks = 120;         // Dark Reprieve: the key rests two seconds less
+        public const int SovereignRefund = 20;        // Sovereign of Ruin: energy on top of the refund
+        public const int SovereignInfernoTicks = 180; // Sovereign of Ruin: Cursed Inferno while it runs
+        public const int TitheEnergy = 6;             // Grave Tithe: a magic kill's energy
 
         // PACT OF RUIN (the Curse keystone): over the Collapse line the drain feeds your spells --
-        // +30% magic damage while you stand over it, and a Burst detonated from over it hits
-        // twice as hard. The price is the Collapse's own drain.
+        // +30% magic damage while you stand over it, and a Burst unleashed from over it is a
+        // quarter stronger. The price is the Collapse's own drain.
         public const float PactDamage = 0.30f;
-        public const float PactBurstMult = 2f;
+        public const float PactPower = 0.25f;
 
         public static readonly Color CorruptionColor = new Color(170, 90, 210);
         public static readonly Color BaseColor = new Color(96, 52, 128);
@@ -98,16 +113,13 @@ namespace Eternia.Content.Progression
             return System.Math.Min(Max, (malediction ? MaledictionCollapseAt : CollapseAt) + headroom);
         }
 
-        public static float BurstDamageMult(int tier)
+        // The tier's hold on the power: half again after Plantera, double after the Moon Lord.
+        public static float PowerMult(int tier)
         {
             return tier >= MechanicTier.Perfected ? 2f : tier >= MechanicTier.Deepened ? 1.5f : 1f;
         }
 
-        public static float BurstRadiusMult(int tier)
-        {
-            return tier >= MechanicTier.Perfected ? 1.6f : tier >= MechanicTier.Deepened ? 1.3f : 1f;
-        }
-
+        // How long the key rests once the power fades.
         public static int CooldownFor(int tier)
         {
             return tier >= MechanicTier.Perfected ? Cooldown / 2
@@ -115,33 +127,34 @@ namespace Eternia.Content.Progression
                 : Cooldown;
         }
 
-        // The blast of `corruption` points, before the tier's multiplier and the amplifiers.
-        public static int BurstDamage(int corruption, float mult)
+        // The magic damage `points` spent buy at this tier, with the bonuses (summed) on top.
+        public static float Power(int points, int tier, float bonus)
         {
-            return (int)((BurstBaseDamage + corruption * BurstDamagePerPoint) * mult);
+            return points * PowerPerPoint * PowerMult(tier) * (1f + bonus);
         }
 
-        public static float BurstRadius(int corruption, int tier)
+        // What the curse eats while the power runs: a life a second for every ten points spent.
+        public static int DrainPerSecond(int points)
         {
-            return (BurstBaseRadius + corruption) * BurstRadiusMult(tier);
+            return points / DrainPointsPerLife;
         }
 
         // What the Burst does at this tier, for the sheet.
         public static string BurstText(int tier)
         {
-            string text = "Cursed Burst: from 25 Corruption, detonate all you carry -- damage by the points spent, Shadowflame, energy back; it climbs back to what you wear";
+            string text = "Cursed Burst: from 25 Corruption, spend all you carry for power -- +0.5% magic damage a point for 8 s, while the curse eats a life a second for every 10 points; energy back, and it climbs back to what you wear";
 
             if (tier >= MechanicTier.Perfected)
             {
-                text += "; double the blast over a far wider ring, every 5 s";
+                text += "; double the power, the key rests 5 s";
             }
             else if (tier >= MechanicTier.Deepened)
             {
-                text += "; half again the blast over a wider ring, every 7 s";
+                text += "; half again the power, the key rests 7 s";
             }
             else
             {
-                text += "; every 10 s";
+                text += "; the key rests 10 s";
             }
 
             return text;

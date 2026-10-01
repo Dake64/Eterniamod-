@@ -114,7 +114,7 @@ namespace Eternia.Content.Players
                     break;
                 case "Curse":
                     // PACT OF RUIN: handled by CursedMagePlayer (over the Collapse line, +30% magic
-                    // damage, and a Burst detonated from over it hits twice as hard), not a flat
+                    // damage, and a Burst unleashed from over it a quarter stronger), not a flat
                     // always-on keystone. It used to be +30% magic damage for -40 max life, bought
                     // by any Mage: nothing in it touched the Corruption it capped.
                     break;

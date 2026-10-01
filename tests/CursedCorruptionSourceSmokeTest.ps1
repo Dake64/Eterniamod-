@@ -15,6 +15,12 @@ $ErrorActionPreference = "Stop"
 #     half the scale.
 #   * The Burst lived on the owner's screen alone; it travels in multiplayer now.
 #   * The top panel printed "Press V"; the readout is a flask over the player and prints no key.
+#   * (2026-10-01) The Burst was an explosion around you, a ring -- the owner: "lo del anillo suena
+#     como lo del escudero, yo solo quiero que la habilidad cuando se gaste te de mucho daño pero
+#     recibas una penalizacion por manejar ese poder". It spends the Corruption for POWER now, and
+#     he chose the numbers: +0.5% magic damage a point spent for 8 s, a life a second for every
+#     ten points while it runs (never below one), half again after Plantera and double after the
+#     Moon Lord, the key resting 10/7/5 s once it fades. See 2b.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
@@ -48,15 +54,47 @@ if ($post -match "JustPressed|ActivateBurst") {
 }
 
 # A failed press says why (a silent key reads as "the key is broken").
-if ($triggers -notmatch "CanUseSkill\(\)[\s\S]*Announce\(`"ON COOLDOWN`"" -or $triggers -notmatch "TotalCorruption < BurstMinCorruption[\s\S]*Announce\(\`$`"CORRUPTION ") {
-    throw "A refused Burst must say why: ON COOLDOWN, or the Corruption it still lacks."
+if ($triggers -notmatch "if \(Unleashed\)\s*\{\s*Announce\(`"ALREADY UNLEASHED`"" -or $triggers -notmatch "CanUseSkill\(\)[\s\S]*Announce\(`"ON COOLDOWN`"" -or $triggers -notmatch "TotalCorruption < BurstMinCorruption[\s\S]*Announce\(\`$`"CORRUPTION ") {
+    throw "A refused Burst must say why: already unleashed, ON COOLDOWN, or the Corruption it still lacks."
 }
 
-# --- 2. The Burst rests the key, and the rest shortens with the tier ------------------------
+# --- 2. The Burst rests the key once its power fades, and the rest shortens with the tier ---
 $burst = Get-Block $player "public void ActivateBurst()"
 $rest = Get-Block $player "public int BurstRest(int tier)"
-if ($burst -notmatch "SetCooldown\(BurstRest\(tier\)\)" -or $rest -notmatch "CursedCorruption\.CooldownFor\(tier\)" -or $rest -notmatch "System\.Math\.Max\(60, rest\)") {
-    throw "The Burst must rest the skill key (SkillPlayer.SetCooldown(BurstRest(tier)), the tier's rest, never under a second)."
+if ($burst -notmatch "SetCooldown\(ticks \+ BurstRest\(tier\)\)" -or $rest -notmatch "CursedCorruption\.CooldownFor\(tier\)" -or $rest -notmatch "System\.Math\.Max\(60, rest\)") {
+    throw "The Burst must rest the skill key while its power runs and the tier's rest after it fades (SetCooldown(ticks + BurstRest(tier)), never under a second)."
+}
+
+# --- 2b. THE BURST'S POWER AND ITS PRICE (2026-10-01, the owner's numbers) ------------------
+# "Daño según lo gastado": +0.5% magic damage a point spent, eight seconds. "Te consume la vida": a
+# life a second for every ten points while it runs, through defense, never below one. "Más poder":
+# half again after Plantera, double after the Moon Lord. The tree and the gear ADD to the power.
+if ($numbers -notmatch "public const float PowerPerPoint = 0\.005f;" -or $numbers -notmatch "public const int PowerTicks = 480;" -or $numbers -notmatch "public const int DrainPointsPerLife = 10;") {
+    throw "The Burst's numbers are the owner's: +0.5% magic damage a point spent, 8 s, a life a second for every 10 points."
+}
+$powerMult = [regex]::Match($numbers, "public static float PowerMult\(int tier\)[\s\S]+?\n {8}\}").Value
+if ($powerMult -notmatch "Perfected \? 2f : tier >= MechanicTier\.Deepened \? 1\.5f : 1f") {
+    throw "The power grows half again after Plantera and doubles after the Moon Lord."
+}
+if ($numbers -notmatch "return points \* PowerPerPoint \* PowerMult\(tier\) \* \(1f \+ bonus\);" -or $numbers -notmatch "return points / DrainPointsPerLife;") {
+    throw "The power is the points spent at the tier, with the bonuses summed on top; the drain is a life a second for every ten points."
+}
+if ($burst -notmatch "float bonus =" -or $burst -notmatch "float power = CursedCorruption\.Power\(corruption, tier, bonus\);" -or $burst -match "\*=" -or $burst -match "SimpleStrikeNPC") {
+    throw "The Burst strikes nothing: it buys power, and what the tree and the gear give is summed into one bonus (none multiplies another)."
+}
+if ($player -notmatch "Player\.GetDamage\(DamageClass\.Magic\) \+= BurstPower;" -or $player -notmatch "public bool Unleashed => BurstTicks > 0;") {
+    throw "While it runs, the Burst's power is magic damage."
+}
+$drainBlock = Get-Block $player "public override void UpdateBadLifeRegen()"
+if ($drainBlock -notmatch "if \(Unleashed && Player\.statLife > 1\)\s*\{\s*drain \+= 2 \* BurstDrainPerSecond;") {
+    throw "While the power runs the curse eats a life a second for every ten points spent, never below one life."
+}
+if ($player -notmatch "IsActiveCursedMage\(\) && !Unleashed && TotalCorruption >= CollapseLine") {
+    throw "The Collapse never drains while the Burst's power runs: the curse burns through you then, it does not collapse on you."
+}
+$post = Get-Block $player "public override void PostUpdate()"
+if ($post -notmatch "if \(!IsActiveCursedMage\(\) \|\| --BurstTicks <= 0\)\s*\{\s*EndBurst\(\);" -or (Get-Block $player "public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)") -notmatch "BurstTicks = 0;") {
+    throw "The power runs out on time, at death, or when the Cursed Mage stops being one."
 }
 $cooldown = [regex]::Match($numbers, "public static int CooldownFor\(int tier\)[\s\S]+?\n {8}\}").Value
 if ($cooldown -notmatch "Perfected \? Cooldown / 2" -or $cooldown -notmatch "Deepened \? Cooldown \* 7 / 10" -or $numbers -notmatch "public const int Cooldown = 600;") {
@@ -65,8 +103,8 @@ if ($cooldown -notmatch "Perfected \? Cooldown / 2" -or $cooldown -notmatch "Dee
 # The Burst grows at Plantera and the Moon Lord, so the Cursed Mage gets the banner that says so
 # (it had no deepening line: the ceremony stayed silent while the mechanic grew).
 $ceremonyText = Read-File "Content\Systems\AwakeningCeremony.cs"
-if ($ceremonyText -notmatch '"Cursed Mage" => final\s*\?\s*"The CURSED BURST doubles over a far wider ring and the key rests only five seconds' -or
-    $ceremonyText -notmatch ':\s*"The CURSED BURST detonates half again as hard over a wider ring, and the key rests seven seconds instead of ten\."') {
+if ($ceremonyText -notmatch '"Cursed Mage" => final\s*\?\s*"The CURSED BURST unleashes double the power, and the key rests only five seconds once it fades' -or
+    $ceremonyText -notmatch ':\s*"The CURSED BURST unleashes half again the power, and the key rests seven seconds instead of ten once it fades\."') {
     throw "The Cursed Mage's deepening lines (Plantera, the Moon Lord) must say what the Burst gains."
 }
 
@@ -106,10 +144,11 @@ if ($collapseAt -ge 200 -or $burstMin -ge $collapseAt) {
 
 # --- 4. The Collapse is a drain: through defense, no mercy frames, the owner's own ---------
 $drain = Get-Block $player "public override void UpdateBadLifeRegen()"
-if ($drain -notmatch "if \(!Collapsing \|\| Player\.whoAmI != Main\.myPlayer\)" -or
+if ($drain -notmatch "if \(Player\.whoAmI != Main\.myPlayer\)\s*\{\s*return;" -or
+    $drain -notmatch "int drain = Collapsing \? CursedCorruption\.CollapseLifeRegen : 0;" -or
     $drain -notmatch "Player\.lifeRegenTime = 0;" -or
-    $drain -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
-    throw "The Collapse must drain life in UpdateBadLifeRegen (the owner's copy only), like a burning debuff."
+    $drain -notmatch "Player\.lifeRegen -= drain;") {
+    throw "The Collapse (and the Burst's price) must drain life in UpdateBadLifeRegen (the owner's copy only), like a burning debuff."
 }
 if ($player -match "Player\.Hurt\(") {
     throw "The Collapse must never be a Player.Hurt: defense cuts it to one and every tick hands out invincibility frames."
@@ -126,27 +165,31 @@ if ($kill -notmatch "spentCorruption = MaxCorruption;" -or $enter -notmatch "spe
     throw "Death and a world entered must spend all the Corruption, so it climbs back from zero."
 }
 
-# --- 5. Multiplayer: the owner strikes; every screen sees the detonation --------------------
-if ($burst -notmatch "if \(Player\.whoAmI == Main\.myPlayer\)\s*\{\s*for \(int i = 0; i < Main\.maxNPCs; i\+\+\)") {
-    throw "Only the owner's client strikes with the Burst (the strikes sync themselves)."
-}
-if ($burst -notmatch "SendBurst\(Mod, Player\.whoAmI, corruption, radius, ignoreClient: -1\)" -or
+# --- 5. Multiplayer: the owner unleashes; every screen sees the power -----------------------
+if ($burst -notmatch "SendBurst\(Mod, Player\.whoAmI, corruption, power, ticks, ignoreClient: -1\)" -or
     $player -notmatch "packet\.Write\(\(byte\)EterniaMessageType\.CursedBurst\);") {
     throw "The owner must send the Burst (EterniaMessageType.CursedBurst) so the other clients see it."
 }
-$receive = Get-Block $player "public void ReceiveBurst(int corruption, float radius)"
-if ($receive -notmatch "if \(Player\.whoAmI == Main\.myPlayer \|\| corruption <= 0\)" -or $receive -notmatch "BurstCeremony\(corruption, radius\);" -or $receive -match "SimpleStrikeNPC") {
-    throw "A remote copy plays the Burst's ceremony and never strikes; the owner's own copy ignores the echo."
+$receive = Get-Block $player "public void ReceiveBurst(int corruption, float power, int ticks)"
+if ($receive -notmatch "if \(Player\.whoAmI == Main\.myPlayer \|\| corruption <= 0 \|\| ticks <= 0\)" -or $receive -notmatch "Unleash\(corruption, power, ticks\);" -or $receive -match "SimpleStrikeNPC") {
+    throw "A remote copy takes the Burst's power up (to draw it) and plays its ceremony; the owner's own copy ignores the echo."
 }
 $case = [regex]::Match($mod, "case EterniaMessageType\.CursedBurst:[\s\S]+?CursedMagePlayer\.SendBurst\([^\n]+").Value
-if ($case -notmatch "ReceiveBurst\(corruption, radius\)" -or $case -notmatch "SendBurst\(this, who, corruption, radius, ignoreClient: whoAmI\)" -or $case -notmatch "who = whoAmI;") {
+if ($case -notmatch "ReceiveBurst\(corruption, power, ticks\)" -or $case -notmatch "SendBurst\(this, who, corruption, power, ticks, ignoreClient: whoAmI\)" -or $case -notmatch "who = whoAmI;") {
     throw "ETERNIA.HandlePacket must apply a Burst to the sender's copy and relay it to every other client."
 }
 
-# The ring is thrown out to the blast's own edge: you see how far it reached.
-$ceremony = Get-Block $player "private void BurstCeremony(int corruption, float radius)"
-if ($ceremony -notmatch "ParticleBursts\.Ring\(Player\.Center, color, 16f, radius") {
-    throw "The Burst's ring must reach the blast's radius."
+# No ring any more (the owner: it read as the Guardian's): the curse rushes INTO you, and the
+# word carries the power it bought; the body shows it while it runs.
+$ceremony = Get-Block $player "private void BurstCeremony(int corruption, float power)"
+if ($ceremony -match "ParticleBursts\.Ring" -or $ceremony -notmatch 'Announce\(\$"UNLEASHED \+\{power \* 100f:0\}%"') {
+    throw "The Burst throws no ring: the curse rushes into you, and the word says the power."
+}
+if ($player -notmatch "Player\.armorEffectDrawShadow = true;\s*Player\.armorEffectDrawOutlines = true;") {
+    throw "The Burst's power shows on the body while it runs (afterimages, the pulsing outline)."
+}
+if ($ui -notmatch 'UNLEASHED \{mage\.BurstTicks / 60f:0\.0\} s' -or $ui -notmatch '\+\{mage\.BurstPower \* 100f:0\}% MAGIC   -\{mage\.BurstDrainPerSecond\} LIFE A SECOND') {
+    throw "The readout says the power, the seconds it has left and the life it eats."
 }
 
 # --- 6. The readout: a flask over the player, no printed key --------------------------------
@@ -205,19 +248,19 @@ $cards = @(
     @{ Node = "Dark Ritual";       Card = "+1 Cursed Energy a second";                        Code = 'HasCurse\("Dark Ritual"\)\)\s*\{\s*regen \+= 1;'; Src = $player },
     @{ Node = "Forbidden Hex";     Card = "`"+4 magic armor penetration`"";                    Code = 'HasActivePassive\(soulPlayer\.ActiveSoul, "Forbidden Hex"\)\)\s*\{\s*Player\.GetArmorPenetration\(DamageClass\.Magic\) \+= 4;'; Src = $stats },
     @{ Node = "Soul Rot";          Card = "a point of max life per 8, not per 5";              Code = 'HasCurse\("Soul Rot"\) \? c / 8 : c / CursedCorruption\.PointsPerLife'; Src = $player },
-    @{ Node = "Blight";            Card = "the Cursed Burst hits 50% harder";                  Code = 'HasCurse\("Blight"\)\)\s*\{\s*burstMult \*= 1\.5f;'; Src = $player },
+    @{ Node = "Blight";            Card = "the Cursed Burst's power is a quarter stronger";    Code = 'HasCurse\("Blight"\) \? CursedCorruption\.BlightPower : 0f[\s\S]*BlightPower = 0\.25f;'; Src = $player + $numbers },
     @{ Node = "Malediction";       Card = "hands back 70 Energy (not 40), and the Collapse starts at 190"; Code = 'MaledictionRefund = 70;[\s\S]*MaledictionCollapseAt = 190;|MaledictionCollapseAt = 190;[\s\S]*MaledictionRefund = 70;'; Src = $numbers },
     @{ Node = "Hex Weaver";        Card = "after a Cursed Burst your Corruption comes back 25% faster"; Code = 'HasCurse\("Hex Weaver"\) \? CursedCorruption\.HexWeaverRegrow[\s\S]*HexWeaverRegrow = 0\.25f;'; Src = $player + $numbers },
     @{ Node = "Lingering Hex";     Card = "after a Cursed Burst your Corruption comes back 50% faster"; Code = 'HasCurse\("Lingering Hex"\) \? CursedCorruption\.LingeringHexRegrow[\s\S]*LingeringHexRegrow = 0\.50f;'; Src = $player + $numbers },
     @{ Node = "Unholy Vigor";      Card = "+2 Cursed Energy a second";                         Code = 'HasCurse\("Unholy Vigor"\)\)\s*\{\s*regen \+= 2;'; Src = $player },
     @{ Node = "Black Sacrament";   Card = "from 100 Corruption, +10% magic damage";            Code = 'c >= CursedCorruption\.Halfway && HasCurse\("Black Sacrament"\)\)\s*\{\s*bonus \+= 0\.10f;[\s\S]*public const int Halfway = 100;'; Src = $player + $numbers },
     @{ Node = "Grave Tithe";       Card = "a magic kill hands back 6 Cursed Energy";           Code = 'HasCurse\("Grave Tithe"\)\)\s*\{\s*GainEnergy\(CursedCorruption\.TitheEnergy\);'; Src = $player },
-    @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst hits 20% harder";                  Code = 'HasCurse\("Cataclysmic Pact"\) \? 0\.20f : 0f'; Src = $player },
-    @{ Node = "Widening Doom";     Card = "the Cursed Burst reaches 20% further";              Code = 'HasCurse\("Widening Doom"\) \? 0\.20f : 0f'; Src = $player },
+    @{ Node = "Cataclysmic Pact";  Card = "the Cursed Burst's power is a fifth stronger";      Code = 'HasCurse\("Cataclysmic Pact"\) \? CursedCorruption\.CataclysmicPower : 0f[\s\S]*CataclysmicPower = 0\.20f;'; Src = $player + $numbers },
+    @{ Node = "Widening Doom";     Card = "the Cursed Burst's power lasts 2 s longer";         Code = 'HasCurse\("Widening Doom"\) \? CursedCorruption\.WideningDoomTicks : 0[\s\S]*WideningDoomTicks = 120;'; Src = $player + $numbers },
     @{ Node = "Profane Ward";      Card = "Corruption's extra damage taken is halved";         Code = 'HasCurse\("Profane Ward"\) \? 0\.5f : 1f'; Src = $player },
     @{ Node = "Dark Reprieve";     Card = "the Cursed Burst rests 2 s less";                   Code = 'HasCurse\("Dark Reprieve"\) \? CursedCorruption\.ReprieveTicks : 0'; Src = $player },
     @{ Node = "Residual Malice";   Card = "a quarter of your Corruption survives the Burst";   Code = 'HasCurse\("Residual Malice"\) \? corruption / 4 : 0'; Src = $player },
-    @{ Node = "Sovereign of Ruin"; Card = "the Burst also sets Cursed Inferno and hands back 20 more Energy"; Code = 'if \(sovereign\)\s*\{\s*npc\.AddBuff\(BuffID\.CursedInferno'; Src = $player })
+    @{ Node = "Sovereign of Ruin"; Card = "while the Burst's power runs your magic sets Cursed Inferno, and it hands back 20 more Energy"; Code = '(?s)(?=.*Unleashed && hit\.DamageType\.CountsAsClass\(DamageClass\.Magic\)[^\n]*HasCurse\("Sovereign of Ruin"\)\)\s*\{\s*target\.AddBuff\(BuffID\.CursedInferno)(?=.*HasCurse\("Sovereign of Ruin"\) \? CursedCorruption\.SovereignRefund : 0)'; Src = $player })
 foreach ($pair in $cards) {
     if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
     if ($pair.Src -notmatch $pair.Code) { throw "'$($pair.Node)' promises '$($pair.Card)' but the code does not do it." }
@@ -228,13 +271,13 @@ foreach ($pair in @(@{ K = "TitheEnergy"; V = "6" }, @{ K = "ReprieveTicks"; V =
 
 # PACT OF RUIN: held by the mechanic, over the Collapse line; never the old flat trade again.
 if ($registry -notmatch '"Curse" => "Pact of Ruin",') { throw "The Curse keystone keeps its name, Pact of Ruin." }
-if ($registry -notmatch '"Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst detonated from over it hits twice as hard\."') { throw "The keystone's card must describe PACT OF RUIN as the mechanic does it." }
+if ($registry -notmatch '"Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is a quarter stronger\."') { throw "The keystone's card must describe PACT OF RUIN as the mechanic does it." }
 if ($keystone -match 'case "Curse":\s*Player\.') { throw "PACT OF RUIN is held by CursedMagePlayer, not a flat always-on stat in KeystonePlayer." }
 $bonus = Get-Block $player "public float CorruptionDamageBonus()"
 if ($bonus -notmatch "if \(Collapsing && HasPact\(\)\)\s*\{\s*bonus \+= CursedCorruption\.PactDamage;" -or
-    $burst -notmatch "if \(fromOverTheLine && HasPact\(\)\)\s*\{\s*burstMult \*= CursedCorruption\.PactBurstMult;" -or
-    $numbers -notmatch "public const float PactDamage = 0\.30f;" -or $numbers -notmatch "public const float PactBurstMult = 2f;") {
-    throw "PACT OF RUIN: +30% magic damage over the Collapse line, and a Burst from over it hits twice as hard."
+    $burst -notmatch "\+ \(fromOverTheLine && HasPact\(\) \? CursedCorruption\.PactPower : 0f\)" -or
+    $numbers -notmatch "public const float PactDamage = 0\.30f;" -or $numbers -notmatch "public const float PactPower = 0\.25f;") {
+    throw "PACT OF RUIN: +30% magic damage over the Collapse line, and a Burst unleashed from over it a quarter stronger."
 }
 
 # The Pact kept its name and climbed from 5 to 8: a save that bought it in the old tree (behind

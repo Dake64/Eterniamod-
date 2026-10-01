@@ -9,9 +9,9 @@ namespace Eternia.Content.Items.Armor
 {
     // POST-GOLEM -- CURSED MAGE (the Burst), the last rung and the definitive set before the
     // Moon Lord. Hexbinder fed the CLIMB, Blightweave paid for the EDGE; this one is the BURST:
-    // it hits a quarter harder, reaches further and hands back more energy, so the valve you
-    // open at the Collapse line is also the biggest thing you do. Boundless's place in the
-    // Infinity Mage's ladder, for the curse.
+    // its power a quarter stronger and longer, and more energy back, so the valve you open at the
+    // Collapse line is also the biggest thing you do. Boundless's place in the Infinity Mage's
+    // ladder, for the curse. (Until 2026-10-01 the Burst was a blast: a quarter harder, 15% wider.)
     //
     // A cowl the horns have grown through, over a robe and a cape, in black-crimson with violet
     // fire in the eyes: the pact, paid.
@@ -39,7 +39,7 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "Your Cursed Burst hits 25% harder, reaches 15% further and hands back 20 more Cursed Energy";
+                "Your Cursed Burst's power is a quarter stronger, lasts 15% longer and hands back 20 more Cursed Energy";
 
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
@@ -48,8 +48,8 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            cursed.AccBurstDamage += 0.25f;
-            cursed.AccBurstRadius += 0.15f;
+            cursed.AccBurstPower += 0.25f;
+            cursed.AccBurstDuration += 0.15f;
             cursed.AccBurstRefund += 20;
         }
 

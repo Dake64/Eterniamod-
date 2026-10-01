@@ -1706,7 +1706,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Blight",
-        "+8% magic damage - Cursed Mage: the Cursed Burst hits 50% harder",
+        "+8% magic damage - Cursed Mage: the Cursed Burst's power is a quarter stronger",
         3,
         "Curse",
         9,
@@ -1791,7 +1791,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Cataclysmic Pact",
-        "+5 magic armor penetration - Cursed Mage: the Cursed Burst hits 20% harder",
+        "+5 magic armor penetration - Cursed Mage: the Cursed Burst's power is a fifth stronger",
         6,
         "Curse",
         13,
@@ -1802,7 +1802,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Widening Doom",
-        "+5% magic damage - Cursed Mage: the Cursed Burst reaches 20% further",
+        "+5% magic damage - Cursed Mage: the Cursed Burst's power lasts 2 s longer",
         6,
         "Curse",
         13,
@@ -1846,7 +1846,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Sovereign of Ruin",
-        "+4% magic crit - Cursed Mage: the Burst also sets Cursed Inferno and hands back 20 more Energy",
+        "+4% magic crit - Cursed Mage: while the Burst's power runs your magic sets Cursed Inferno, and it hands back 20 more Energy",
         7,
         "Curse",
         15,
@@ -2815,7 +2815,7 @@ new List<PassiveNode>()
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".
-                "Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst detonated from over it hits twice as hard.",
+                "Curse" => "KEYSTONE - PACT OF RUIN: over the Collapse line your spells hit 30% harder, and a Cursed Burst unleashed from over it is a quarter stronger.",
                 // It used to be -30% mana cost for -14% magic damage: a keystone that took
                 // damage away from a subclass whose whole loop is "spend the well and hit
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.

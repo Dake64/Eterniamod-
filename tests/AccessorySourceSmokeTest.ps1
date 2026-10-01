@@ -129,7 +129,7 @@ $playerHooks = @{
     "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
     "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks", "AccChargeGain", "AccChargeRegen", "AccUltimateDamage", "AccUltimateRadius", "AccChargeKeep")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
-    "CursedMagePlayer"       = @("AccRegrowSpeed", "AccEnergyRegen", "AccBurstDamage", "AccBurstRadius", "AccBurstRefund", "AccCollapseHeadroom", "CurseSpeed", "CurseHealing", "CurseLife", "CurseDefense")
+    "CursedMagePlayer"       = @("AccRegrowSpeed", "AccEnergyRegen", "AccBurstPower", "AccBurstDuration", "AccBurstRefund", "AccCollapseHeadroom", "CurseSpeed", "CurseHealing", "CurseLife", "CurseDefense")
 }
 
 foreach ($p in $playerHooks.Keys) {

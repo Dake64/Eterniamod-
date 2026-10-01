@@ -6,7 +6,8 @@ $ErrorActionPreference = "Stop"
 #  Hardmode (promoted Cursed Mage): Corruption (0-200), carried by what you WEAR since
 #    2026-09-30, drives energy regen and boosts magic damage/speed, at the cost of
 #    defense/max-life/damage-taken and a Collapse at the top. Cursed Burst spends ALL of it for
-#    a scaling explosion + refunds energy, and it climbs back to what you wear.
+#    power that scales with it (and a life drain while it runs) + refunds energy, and it climbs
+#    back to what you wear.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $player = Get-Content -Raw (Join-Path $repoRoot "Content\Players\CursedMagePlayer.cs")
@@ -64,24 +65,27 @@ $collapse = [regex]::Match(
     $player,
     "public override void UpdateBadLifeRegen\(\)[\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($collapse -notmatch "Collapsing" -or $collapse -notmatch "Player\.lifeRegen -= CursedCorruption\.CollapseLifeRegen;") {
+if ($collapse -notmatch "int drain = Collapsing \? CursedCorruption\.CollapseLifeRegen : 0;" -or $collapse -notmatch "Player\.lifeRegen -= drain;") {
     throw "Extreme corruption should cause a Cursed Collapse: a life drain in UpdateBadLifeRegen."
 }
 if ($player -match "Player\.Hurt\(") {
     throw "The Collapse must not be a Player.Hurt (defense cuts it to one, and every tick hands out invincibility frames)."
 }
 
-# --- Cursed Burst: spend the corruption for a scaling explosion ---------------
+# --- Cursed Burst: spend the corruption for power, and pay for it -------------
+# It was an explosion around you until 2026-10-01; the owner wanted the power in YOUR hands: "que
+# la habilidad cuando se gaste te de mucho daño pero recibas una penalizacion por manejar ese
+# poder". CursedCorruptionSourceSmokeTest pins the numbers he chose.
 $corruptionNumbers = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CursedCorruption.cs")
 $burst = [regex]::Match(
     $player,
     "public void ActivateBurst\([\s\S]+?\n {8}\}",
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
-if ($burst -notmatch "CursedCorruption\.BurstDamage\(corruption," -or $corruptionNumbers -notmatch "corruption \* BurstDamagePerPoint") {
-    throw "The Cursed Burst explosion should scale with the corruption spent."
+if ($burst -notmatch "CursedCorruption\.Power\(corruption, tier, bonus\)" -or $corruptionNumbers -notmatch "return points \* PowerPerPoint") {
+    throw "The Cursed Burst's power should scale with the corruption spent."
 }
-if ($burst -notmatch "SimpleStrikeNPC") {
-    throw "The Cursed Burst should deal AoE damage."
+if ($burst -match "SimpleStrikeNPC") {
+    throw "The Cursed Burst strikes nothing: its power is your magic damage while it runs."
 }
 # It spends ALL of it, what you wear included, and it climbs back (Residual Malice, a deep Curse
 # node, keeps a quarter of what went off).
