@@ -9,7 +9,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > arsenal que imprime su precio están en la 0.6. Los números son la primera propuesta: nadie los
 > ha jugado todavía. **Lo primero a mirar:** la economía de Energía de las armas grandes.
 >
-> 30-09-2026: **Dark Ritual, el primer nodo de la rama Curse, desbloquea la Energía Maldita**, y la
+> 30-09-2026 (llega en la 0.7): **Dark Ritual, el primer nodo de la rama Curse, desbloquea la Energía Maldita**, y la
 > Energía **es tu maná**: la barra de maná se vuelve **gotas moradas** en vez de estrellas (§1).
 >
 > Ese mismo día, más ideas del dueño: la Energía **solo sale de la Corrupción** (con 0 no vuelve
@@ -21,7 +21,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 > arma maldita tiene su firma y su propio proyectil** (§9), con los números revisados contra las
 > demás armas: ninguna pasa del arma vanilla de su etapa.
 >
-> 01-10-2026: **el Burst ya no es una explosión.** Gastas tu Corrupción y durante 8 s tus hechizos
+> 01-10-2026 (también en la 0.7): **el Burst ya no es una explosión.** Gastas tu Corrupción y durante 8 s tus hechizos
 > pegan **+0,5 % por punto gastado**, mientras la maldición **te come la vida** (§5).
 
 ---

@@ -10,7 +10,7 @@ check them again.
 > prints its price are all in 0.6. The numbers are a first proposal: nobody has played them yet.
 > **First thing to watch:** the Energy economy of the big weapons.
 >
-> 2026-09-30: **Dark Ritual, the Curse branch's first node, unlocks Cursed Energy**, and the Energy
+> 2026-09-30 (coming in 0.7): **Dark Ritual, the Curse branch's first node, unlocks Cursed Energy**, and the Energy
 > **is your mana**: the mana display turns into **purple drops** instead of stars (§1).
 >
 > The same day, more of the owner's ideas: Energy **comes from Corruption alone** (at 0 nothing
@@ -22,7 +22,7 @@ check them again.
 > weapon has its own signature and its own bolt** (§9), with the numbers checked against the other
 > weapons: none goes past the vanilla weapon of its stage.
 >
-> 2026-10-01: **the Burst is no longer an explosion.** You spend your Corruption and for 8 s your
+> 2026-10-01 (also in 0.7): **the Burst is no longer an explosion.** You spend your Corruption and for 8 s your
 > spells hit **+0.5% harder per point spent**, while the curse **eats your life** (§5).
 
 ---

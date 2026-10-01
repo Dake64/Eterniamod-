@@ -1,85 +1,31 @@
-0.6 -- the Infinity Mage finished, the Cursed Mage and the Elementalist
+0.7 -- the Cursed Mage reworked
 
-- FIXED: the mod's texts never loaded in 0.5 -- no item told you what it does, and names and buff
-  descriptions were blank or wrong. Every tooltip, name and description is back.
-- FINISHED: the INFINITY MAGE, the Mage perfected -- played and reshaped live (its well, its
-  arsenal, its mana and the new Arcane Overload, all below). Four subclasses are ready now.
-- NEW: the CURSED MAGE's whole pass. You can play it now, but it is still being balanced --
-  its numbers may change. DARK RITUAL, the Curse branch's first node, turns your mana into
-  CURSED ENERGY: the mana display becomes purple drops instead of stars, and only curse spells
-  cast with it -- the mod's thirteen and fourteen vanilla ones that look cursed (Vilethorn,
-  Demon Scythe, Cursed Flames, Shadowbeam Staff and more); every other magic weapon says why it
-  will not. It never regenerates like mana (potions still fill it): once promoted it comes from
-  your Corruption alone, none at zero. CORRUPTION comes from what you WEAR: every curse
-  accessory is Corruption and a curse of its own (the Talisman slows you, the Pact Seal weakens
-  your healing potions, the Blighted Heart and the Blood Curse take life, the Weak Curse
-  defense); weapons only spend Energy. The CURSED BURST is your Class Skill (its own V key is
-  gone): from 25 Corruption you spend all of it for POWER -- for 8 s your magic hits 0.5% harder
-  per point spent (half again after Plantera, double after the Moon Lord) while the curse eats a
-  life a second for every 20 points (Profane Ward halves it), never below one -- and it climbs
+- REWORKED: the CURSED MAGE, idea by idea from the owner. You can play it, but it is still being
+  balanced -- its numbers may change.
+- DARK RITUAL, the Curse branch's first node, turns your mana into CURSED ENERGY: the mana display
+  becomes purple drops instead of stars, and only curse spells cast with it -- the mod's thirteen
+  and fourteen vanilla ones that look cursed (Vilethorn, Demon Scythe, Cursed Flames, Shadowbeam
+  Staff and more); every other magic weapon says why it will not. It never regenerates like mana
+  (potions still fill it): once promoted it comes from your Corruption alone, none at zero.
+- CORRUPTION comes from what you WEAR, up to 200: every curse accessory is Corruption and a curse
+  of its own (the Talisman slows you, the Pact Seal weakens your healing potions, the Blighted Heart
+  and the Blood Curse take life, the Weak Curse defense); weapons only spend Energy.
+- The CURSED BURST is POWER now, not an explosion: from 25 Corruption you spend all of it and for
+  8 s your magic hits 0.5% harder per point spent (half again after Plantera, double after the
+  Moon Lord), while the curse eats a life a second for every 20 points (Profane Ward halves it),
+  never below one, and the Energy keeps coming as if you still carried it. The Corruption climbs
   back to what you wear in 10 s; the key rests once the power fades (10 s, 7 after Plantera, 5
-  after the Moon Lord). Past 175 the Collapse drains 24 life a second through any defense while
-  the key is ready. A corked flask over your head shows it all, and the Burst shows in
-  multiplayer. Its branch is written to its keystone, PACT OF RUIN (over the Collapse line your
-  spells hit 30% harder and a Burst from there is 15% stronger;
-  the old Pact's points come back), four armour sets (the RITUALIST before the Wall: +2 Energy a
-  second and Shadowflame on your curse spells; then Hexbinder, Blightweave, Ruinsworn) and a
-  family that fuses (Cursed Talisman to the Covenant of Ruin). Its full guide is in the Discord.
-- NEW: the ELEMENTALIST's whole pass. You can play it now, but it is still being balanced -- its
-  numbers may change. The ULTIMATE is your Class Skill now (its own Z key is gone), and every spell
-  that costs mana charges it, from any magic weapon (it filled only from the mod's own staves).
-  Casting an element raises its mastery, and the five Ultimates deal real damage: INFERNO,
-  BLIZZARD, THUNDERSTORM (the boss one), CYCLONE and EARTHQUAKE. Ice's slow and freeze and
-  Lightning's electrify did nothing to an NPC: Ice slows and freezes for real now, Lightning arcs.
-  In multiplayer your key no longer fires the others' Ultimates (nor the Virtuoso's notes). Its
-  branch reaches the Ultimate, to a new keystone, CATACLYSM (all five elements at once; the old
-  keystone's points come back), three armour sets (Attuner, Prismatic, Quintessence), a family that
-  fuses (Attunement Charm to the Primordial Covenant; a Crimson world can make the Charm now), and
-  fifteen staves that print their element and their signature -- and do what they promised. Its
-  full guide is in the Discord.
-- The CURSED arsenal: every curse weapon curses its own way, with a bolt of its own -- the
-  Initiate's Grimoire hexes (your curse spells strike a hexed foe harder), the Void Rod drags what
-  it pierces, every sixth Eclipse bolt is a black sun, the Forbidden Tome leaves a burning pool,
-  the Abyssal Codex's skull grows as it flies, the Grimoire of Sin leaps from foe to foe, the
-  Cursed Staff leaves cursed flames, the Tome of the Abyss breaks into seeking shards, the Book of
-  Collapse pulls foes in, the Scepter of the End sentences (30% of its damage strikes again 3 s
-  later) and what the Necronomicon kills rises as a wraith. Checked against the other weapons: none
-  goes past the vanilla weapon of its stage; the Doom Orb's orb struck ten times a cast (three
-  now); the Scepter and the Necronomicon hit harder (97 -> 105, 119 -> 130).
-- The INFINITY arsenal: every weapon fires a bolt of its own -- a crackling spark, a spinning star,
-  a wobbling droplet, a violet claw, a crystal that breaks into shards, a ring that comes back, a
-  swirling orb, three runes. The Infinity Tome fires pages of mana (it fired the Elementalist's
-  fire bolt).
-- The INFINITY MAGE's mana, from playtesting: the well is its arsenal's -- the Infinity weapons
-  and vanilla's fill it and carry its weight, the Overload's free casts and damage, and the echo;
-  another subclass's weapons (staves, curses, necromancy) are just spells. The Infinity weapons
-  cost twice the mana (the Codex 16 -> 32) so efficiency is worth it (Star Tithe and Siphon give
-  back twice as much), the Infinity Mage's own max mana is halved (it stacked to about 750), and
-  the well over your head is a drop of mana, not an orb. Nine armour pieces (Everflow,
-  Ironknuckle, Wardplate) had no description: they have one now.
-- The ARCANE OVERLOAD, rebuilt from playtesting (it was free casts and a quarter more damage,
-  with a pale echo): the drop over you bursts into drops of mana that orbit you -- one more with
-  every spell, up to 3 (4 from Plantera, 5 from the Moon Lord) -- and every drop fires a homing
-  bolt with each spell; your mana shields you (half of every blow is paid with mana); and when
-  it closes, the drops dive at your foes and burst.
-- The guides are in English now (progression, Swordsman, Fighter, Guardian, Infinity Mage,
-  Cursed Mage, Elementalist): one post each in the Discord's #guides channel, and on GitHub.
-- Damage numbers and each weapon's damage line wear their class's colour: Warrior red-orange,
-  Ranger green, Mage blue, Summoner purple, shields gold, a crit in the deeper shade. Built in;
-  if you run Colored Damage Types, its colours win.
-- Census support: the Eternal is in its town NPC checklist. The Arcane Overload opens with a
-  ring of pixel light, a flash and sparks, drawn by Eternia's own particle system.
-- Weapon balance, from a player's feedback (thank you!): a sword's thrown slash flies at most
-  once every half second, and the early and early-hardmode swords hit closer to their tier --
-  they reached 3 to 5 times a vanilla sword of the same stage. Silverlight Rapier 16 -> 10,
-  Corruptor's Ripper 22 -> 16, Bonewarden Sabre 24 -> 19, Soulforged Sabre 46 -> 30, Bloodletter
-  Blade 42 -> 30, Quicksilver Fang 44 -> 32 (its two fangs 60% each), Soulforged Greatsaber
-  92 -> 70, and a few smaller cuts.
-- Mage weapon balance, from playtesting: every mage weapon of the mod hits less. None does more
-  damage per second than the vanilla magic weapon of its stage any more, and each lost at least
-  15%. The Spark Rod (King Slime's) 29 -> 15 -- it did twice a Diamond Staff -- Gale Scepter
-  34 -> 19, Granite Core 40 -> 26, Elemental Sage Scepter 56 -> 38, Starlit Wand 22 -> 16,
-  Storm Orb 88 -> 58, Hurricane Staff 96 -> 73, Loopstaff 82 -> 64, and the rest 15-20% less.
+  after the Moon Lord). Past 175 the Collapse drains 24 life a second, only while the key is ready.
+  The tree and the gear add to the power: Blight, Cataclysmic Pact, Ruinsworn, the Necronomicon and
+  PACT OF RUIN (a Burst from over the Collapse line is 15% stronger). Balanced in simulated fights;
+  your feedback decides the rest.
+- The RITUALIST, the path's set before the Wall: +2 Cursed Energy a second, and your curse spells
+  leave Shadowflame.
+- Every curse weapon curses its own way, with a bolt of its own -- hexes, a void that drags, a
+  black sun, a burning pool, a skull that grows, leaps, cursed flames, seeking shards, a pull, a
+  sentence, rising wraiths -- and none goes past the vanilla weapon of its stage: the Doom Orb's orb
+  struck ten times a cast (three now); the Scepter of the End and the Necronomicon hit harder.
+- Its full guide is in the Discord's #guides channel.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

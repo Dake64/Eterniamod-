@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - La 0.6 está publicada (599a5c1) y anunciada; se abre la 0.7
+
+- El dueño: "bien ahora haz todo lo demas para publicarla tambien en el discord". Revisado con
+  `tools/tmod-inspect.ps1`: la copia del Workshop (3801748753\2026.7\Eternia.tmod, bajada el 30 a
+  las 12:49) es ETERNIA 0.6, 706 archivos, y su description.txt es la de **599a5c1** (30-09 07:51,
+  "el Mago Infinito está terminado"), la build local de las 07:54. No lleva nada del Mago Maldito
+  posterior (aca9e01..1615109). #announcements estaba vacío: nunca se anunció ninguna versión.
+- Eligió "Anunciar la 0.6 ya": anuncio publicado (mensaje 1555153322984345722) con el texto de
+  599a5c1, devuelto a lo que de verdad salió. La guía del Mago Maldito en #guides se queda como está
+  hasta la 0.7, porque coincide con la 0.6.
+- 0.7 abierta: `build.txt` 0.7; las descripciones con STATE OF THE MOD (0.7) y el CHANGELOG 0.6
+  devuelto a lo que salió (la línea de description.txt idéntica a 599a5c1); la 0.7 lleva el Mago
+  Maldito rehecho. `changelog.txt` son las notas de la 0.7, y el anuncio de la 0.7 queda en
+  `docs/discord-posts/2026-10-01-0.7-announcement.md`. Workshop: 6838/7900.
+- Le toca al dueño: Build + Reload, publicar la 0.7, pegar description_workshop.txt y git push.
+  Después: comprobar la subida, anunciar la 0.7 y actualizar la guía en #guides.
+
 ## 2026-10-01 - El Burst equilibrado para jugar (simulado)
 
 - El dueño: "hazlo equilibrado en cuestion jugabilidad y checalo". Sin poder jugarlo, simulé
