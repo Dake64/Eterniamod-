@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - La 0.7 está publicada (955ee47) y anunciada
+
+- El dueño: "ya la publique en la whorkshop". Revisado con `tools/tmod-inspect.ps1`: la copia del
+  Workshop (3801748753\2026.7\Eternia.tmod, 07:39) es ETERNIA 0.7, 737 archivos, idéntica a la
+  build local (mismo SHA-256), y su description.txt es la de **955ee47** (07:37). Las notas de
+  cambio de Steam muestran la 0.7 (1 OCT).
+- La descripción de la PÁGINA sigue siendo la de la 0.1 ("Twelve subclasses", sin STATE ni
+  CHANGELOG): hay que pegar description_workshop.txt a mano. GitHub sigue en 39e8534 (09-09): falta
+  el git push (205 commits), y hasta entonces allí no hay README ni guías de subclase (solo la de
+  progresión).
+- Con su sí ("Ambos"): primero #guides, editado en su lugar (el Mago Maldito, 26 de 26 mensajes, ya
+  sin "(in progress)" ni su etiqueta; las otras seis, solo la fecha), y después el anuncio de la
+  0.7 en #announcements (mensaje 1555216205835542631, avisa a @Release Pings).
+- `build.txt` se queda en 0.7 hasta el próximo cambio, porque la descripción que hay que pegar es
+  la de la 0.7. El primer cambio que llegue abre la 0.8: build.txt, STATE OF THE MOD y una entrada
+  nueva en los dos CHANGELOG y en changelog.txt.
+
 ## 2026-10-01 - El Mago Maldito, terminado (0.7)
 
 - El dueño: "deja que el cursed mage este listo y ya luego me digan si tenemos que arreglarlo".
