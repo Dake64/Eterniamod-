@@ -91,7 +91,7 @@ function BuildPalette($sd){
     BL=(Toward $bb (Toward $bb $white 0.28) 0.5); BS=(Toward $bb (Scale $bb 0.68) 0.5)
     A0=(Scale $a 0.66); A=$a; A1=(Toward $a $white 0.45)
     F=(Scale $s 0.6)                                   # the shadow inside a hood
-    E0=(C 'FF6E32'); E1=(C '78DCFF'); E2=(C 'FFE65A'); E3=(C '96F0AA'); E4=(C 'D2A064')   # the five elements: fire, ice, lightning, wind, earth (ElementalAttunement.ColorOf)
+    E0=(C 'FF6E32'); E1=(C '4696FF'); E2=(C '96F0AA'); E3=(C 'D2A064')   # the four elements: fire, water, wind, earth (ElementalAttunement.ColorOf) -- five until 2026-10-01
   }
 }
 
@@ -239,18 +239,17 @@ function DrawHelm($g,$fam,$opt,$dy){
       Put $g 12 (3+$dy) 'K'; Line $g @(@(12,2),@(11,1),@(10,0)) 'M' $dy; Line $g @(@(11,2),@(10,1)) 'H' $dy   # the plume: a feather two pixels wide, leaning back (one pixel read as an antenna)
     }
     'elementcrown' {
-      # THE FIVE, CROWNED (Quintessence, the Elementalist's last rung): a gold circlet and five
-      # crystals set in it, one per element -- fire, ice, lightning, wind, earth, back to
-      # front, the order of the gems over your head -- the storm in the middle the tallest, and a
-      # white stone at the centre of the band.
+      # THE FOUR, CROWNED (Quintessence, the Elementalist's last rung): a gold circlet and four
+      # crystals set in it, one per element -- fire, water, wind, earth, back to front -- the two
+      # in the middle the tallest, and a white stone at the centre of the band. (Five crystals,
+      # with ice and lightning, until the Elementalist kept four elements on 2026-10-01.)
       Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Fill $g 8 (6+$dy) 10 (6+$dy) 'B1'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B0'   # the circlet
       Fill $g 6 (7+$dy) 14 (7+$dy) 'B0'                                                                                  # its lower rim, in shade
-      Put $g 6 (5+$dy) 'E0'; Put $g 6 (4+$dy) 'E0'                                                                      # fire
-      Put $g 8 (5+$dy) 'E1'; Put $g 8 (4+$dy) 'E1'; Put $g 8 (3+$dy) 'E1'                                             # ice
-      Put $g 10 (5+$dy) 'E2'; Put $g 10 (4+$dy) 'E2'; Put $g 10 (3+$dy) 'E2'; Put $g 10 (2+$dy) 'E2'                 # lightning, the tallest
-      Put $g 12 (5+$dy) 'E3'; Put $g 12 (4+$dy) 'E3'; Put $g 12 (3+$dy) 'E3'                                          # wind
-      Put $g 14 (5+$dy) 'E4'; Put $g 14 (4+$dy) 'E4'                                                                    # earth
-      Put $g 11 (6+$dy) 'A'; Put $g 10 (6+$dy) 'A1'                                                                      # the white stone
+      Put $g 7 (5+$dy) 'E0'; Put $g 7 (4+$dy) 'E0'                                                                      # fire
+      Put $g 9 (5+$dy) 'E1'; Put $g 9 (4+$dy) 'E1'; Put $g 9 (3+$dy) 'E1'; Put $g 9 (2+$dy) 'E1'                     # water, tall
+      Put $g 11 (5+$dy) 'E2'; Put $g 11 (4+$dy) 'E2'; Put $g 11 (3+$dy) 'E2'; Put $g 11 (2+$dy) 'E2'                 # wind, tall
+      Put $g 13 (5+$dy) 'E3'; Put $g 13 (4+$dy) 'E3'                                                                    # earth
+      Put $g 10 (6+$dy) 'A'; Put $g 11 (6+$dy) 'A1'                                                                      # the white stone
     }
     'flamecrest' {
       # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over

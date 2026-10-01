@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     // hurl them back; the Wind affinity trims mana cost and speeds projectiles further in Hardmode.
     public class HurricaneStaff : ElementalStaff
     {
-        public override int Element => 3;
+        public override int Element => 2;
 
         public override int Signature => ElementalSignature.Squall;
 

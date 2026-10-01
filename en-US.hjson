@@ -594,8 +594,8 @@ Mods: {
 				DisplayName: Elemental Apprentice Staff
 				Tooltip:
 					'''
-					The Elementalist's first staff: it fires your active element.
-					Its fire, ice and lightning grow with that element's mastery.
+					The Elementalist's first staff: it fires your element.
+					Its fire and water grow with your mastery.
 					'''
 			}
 
@@ -700,7 +700,7 @@ Mods: {
 			}
 
 			GrimoireOfFiveElements: {
-				DisplayName: Grimoire of the Five Elements
+				DisplayName: Grimoire of the Four Elements
 				Tooltip: Forged from the five Hardmode elemental staves.
 			}
 
@@ -711,7 +711,7 @@ Mods: {
 
 			HeartOfGaia: {
 				DisplayName: Heart of Gaia
-				Tooltip: The Elementalist's last staff, forged from the Grimoire of the Five Elements.
+				Tooltip: The Elementalist's last staff, forged from the Grimoire of the Four Elements.
 			}
 
 			ArcaneFocus: {
@@ -1825,7 +1825,7 @@ Mods: {
 				Tooltip:
 					'''
 					+5% magic damage
-					Elementalist: you switch element faster, and every cast charges your Ultimate 10% more
+					Elementalist: every cast charges your Ultimate 10% more
 					'''
 			}
 
@@ -1835,7 +1835,7 @@ Mods: {
 					'''
 					The Attunement Charm, cut into a prism.
 					+9% magic damage
-					Elementalist: element switching is almost instant, and every cast charges your Ultimate 10% more
+					Elementalist: your element's mastery grows half again as fast, and every cast charges your Ultimate 10% more
 					Will not be worn beside the Attunement Charm
 					'''
 			}
@@ -1846,7 +1846,7 @@ Mods: {
 					'''
 					The Attunement Charm, bound to a Mana Flower.
 					+12% magic damage and +40 maximum mana
-					Elementalist: every switch Surge lasts 4 seconds longer; you switch element faster, and every cast charges your Ultimate 10% more
+					Elementalist: the Surge after your Ultimate lasts 4 seconds longer, and every cast charges your Ultimate 10% more
 					Will not be worn beside the Attunement Charm
 					'''
 			}
@@ -1857,7 +1857,7 @@ Mods: {
 					'''
 					The Elemental Prism and the Primal Convergence, set into one crystal.
 					+16% magic damage and +40 maximum mana
-					Elementalist: element switching is almost instant and every Surge lasts 4 seconds longer; every cast charges your Ultimate 10% more
+					Elementalist: your element's mastery grows half again as fast and every Surge lasts 4 seconds longer; every cast charges your Ultimate 10% more
 					Your Ultimate reaches 20% further
 					Will not be worn beside the pieces it was forged from
 					'''
@@ -1869,7 +1869,7 @@ Mods: {
 					'''
 					The whole element family and the Eternal Grimoire, bound in one covenant.
 					+30% magic damage and +100 maximum mana
-					Elementalist: element switching is almost instant and every Surge lasts 6 seconds longer; every cast charges your Ultimate 10% more; your Ultimate reaches 20% further and hits 25% harder
+					Elementalist: your element's mastery grows 75% faster and every Surge lasts 6 seconds longer; every cast charges your Ultimate 10% more; your Ultimate reaches 20% further and hits 25% harder
 					And the Grimoire's gifts: more worn Corruption, a lighter toll for the undead, a heavier well
 					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
@@ -1926,7 +1926,7 @@ Mods: {
 					+14% magic damage, +60 maximum mana
 					Cursed Mage: +130 worn Corruption
 					Curses (a Cursed Mage's alone): -10% movement speed; healing potions heal 25% less; -30 maximum life
-					And the Grimoire's gifts: faster element switches and longer Surges, a lighter toll for the undead, a heavier well
+					And the Grimoire's gifts: a faster-growing element mastery and longer Surges, a lighter toll for the undead, a heavier well
 					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
 			}
@@ -2122,7 +2122,7 @@ Mods: {
 					The whole well family and the Eternal Grimoire, sealed in one vessel.
 					+20% magic damage, +80 maximum mana; spells cost 5% less mana
 					Infinity Mage: the Overflow builds 25% faster and settles 15% slower and weighs 5% more on every spell; the Overload runs 20% longer, hits 10% harder, its echo carries 10% more, and 15% more of the well survives it
-					And the Grimoire's gifts: faster element switches and longer Surges, more base Corruption, a lighter toll for the undead
+					And the Grimoire's gifts: a faster-growing element mastery and longer Surges, more base Corruption, a lighter toll for the undead
 					Will not be worn beside the pieces it was forged from, or the other covenants
 					'''
 			}

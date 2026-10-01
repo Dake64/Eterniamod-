@@ -21,7 +21,7 @@ namespace Eternia.Content.Items.Accessories
         {
             // Elementalist
             var elem = player.GetModPlayer<Players.ElementalistPlayer>();
-            elem.AccSwitchCooldownCut += 15;
+            elem.AccMasteryGain += 0.25f;
             elem.AccSurgeBonusTicks += 120;
 
             // Cursed Mage

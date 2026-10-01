@@ -2,8 +2,8 @@ using Terraria.ID;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Ice tier. Obtention: Ice-biome chests (see ElementalChestLoot) -- not craftable.
-    // Shoots an ice crystal that chills/slows.
+    // Water, frozen: Ice's until Ice became Water (2026-10-01). Obtention: Ice-biome chests (see
+    // ElementalChestLoot) -- not craftable. Shoots an ice crystal that soaks, chills and slows.
     public class BorealStaff : ElementalStaff
     {
         public override int Element => 1;

@@ -1,31 +1,24 @@
-0.7 -- the Cursed Mage is finished
+0.8 -- the Elementalist reworked: one element
 
-- FINISHED: the CURSED MAGE, reworked idea by idea from the owner -- five subclasses are ready
-  now. If something plays wrong, tell us in the Discord and it gets fixed.
-- DARK RITUAL, the Curse branch's first node, turns your mana into CURSED ENERGY: the mana display
-  becomes purple drops instead of stars, and only curse spells cast with it -- the mod's thirteen
-  and fourteen vanilla ones that look cursed (Vilethorn, Demon Scythe, Cursed Flames, Shadowbeam
-  Staff and more); every other magic weapon says why it will not. It never regenerates like mana
-  (potions still fill it): once promoted it comes from your Corruption alone, none at zero.
-- CORRUPTION comes from what you WEAR, up to 200: every curse accessory is Corruption and a curse
-  of its own (the Talisman slows you, the Pact Seal weakens your healing potions, the Blighted Heart
-  and the Blood Curse take life, the Weak Curse defense); weapons only spend Energy.
-- The CURSED BURST is POWER now, not an explosion: from 25 Corruption you spend all of it and for
-  8 s your magic hits 0.5% harder per point spent (half again after Plantera, double after the
-  Moon Lord), while the curse eats a life a second for every 20 points (Profane Ward halves it),
-  never below one, and the Energy keeps coming as if you still carried it. The Corruption climbs
-  back to what you wear in 10 s; the key rests once the power fades (10 s, 7 after Plantera, 5
-  after the Moon Lord). Past 175 the Collapse drains 24 life a second, only while the key is ready.
-  The tree and the gear add to the power: Blight, Cataclysmic Pact, Ruinsworn, the Necronomicon and
-  PACT OF RUIN (a Burst from over the Collapse line is 15% stronger). Balanced in simulated fights;
-  your feedback decides the rest.
-- The RITUALIST, the path's set before the Wall: +2 Cursed Energy a second, and your curse spells
-  leave Shadowflame.
-- Every curse weapon curses its own way, with a bolt of its own -- hexes, a void that drags, a
-  black sun, a burning pool, a skull that grows, leaps, cursed flames, seeking shards, a pull, a
-  sentence, rising wraiths -- and none goes past the vanilla weapon of its stage: the Doom Orb's orb
-  struck ten times a cast (three now); the Scepter of the End and the Necronomicon hit harder.
-- Its full guide is in the Discord's #guides channel.
-
+- REWORKED (in progress): the ELEMENTALIST keeps ONE element now, and the tree chooses it: the
+  chain of the Elemental branch you feed most is your element. The Eternal tells you which when
+  he reads your soul; the Soul Reforge lets you choose again. No more switching.
+- FIRE is damage, for bosses: +12% magic damage, every hit burns, more against what burns.
+  WATER is control and staying alive: every hit soaks and chills, some freeze a lesser foe, and
+  you regenerate life. WIND is speed: cheaper and faster casting, faster projectiles that pierce
+  one more foe, and you move faster. EARTH is defense and crowds: +12 defense, no knockback, and
+  every hit bursts rock onto the nearest three foes (it struck every foe around -- several times
+  any other element in a pack or on a worm).
+- Ice became Water and Lightning is gone: the Spark Rod is Fire's, the Storm Orb Wind's. The
+  nodes of both, the switch's and CATACLYSM's give their points back when you load in.
+- Each chain runs four deep, crowned by WILDFIRE (a foe that dies burning sets its neighbours
+  ablaze), TIDECALLER, EYE OF THE STORM or MOUNTAIN HEART.
+- Your ULTIMATE is your element's: the INFERNO hits bosses half again as hard, the new TIDAL
+  WAVE freezes lesser foes and heals you and every ally it reaches, the CYCLONE and the
+  EARTHQUAKE as before. Your mastery grows over hours of play, not minutes.
+- ELEMENTAL SURGE: your Ultimate leaves +20% magic damage for 5 s. The keystone is AVATAR: your
+  Ultimate makes you your element for 6 s -- every hit a flame burst, a heal, a gale or a quake.
+- The gear that sped the switch speeds your mastery and the Surge. The Grimoire of the Four
+  Elements, the Quintessence crown and the family's gems carry the four elements.
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

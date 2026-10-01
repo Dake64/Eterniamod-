@@ -14,11 +14,12 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Projectiles
 {
     // One projectile for the whole Elemental Mage arsenal, parameterized by element in ai[0]
-    // (0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth) and by the staff's SIGNATURE in ai[1]
-    // (ElementalSignature). Every elemental staff fires this; the staves of the five elements
-    // pass the player's ACTIVE element (or the next of the five).
+    // (0 Fire, 1 Water, 2 Wind, 3 Earth -- ElementalAttunement; until 2026-10-01 there were five,
+    // with Ice and Lightning) and by the staff's SIGNATURE in ai[1] (ElementalSignature). Every
+    // elemental staff fires this; the staves of many elements pass the Elementalist's element (or
+    // the next of the four).
     //
-    // The base element effect (burn/chill/arc/pierce/burst) applies to ANY caster, so
+    // The base element effect (burn/soak and chill/pierce/burst) applies to ANY caster, so
     // pre-Hardmode these read as normal elemental weapons; the signatures are what the hardmode
     // staves do on top. In Hardmode the Elemental Affinity globals (ElementalAffinityGlobalProjectile
     // /Item) overlay the active affinity on top of everything.
@@ -70,7 +71,7 @@ namespace Eternia.Content.Projectiles
         private void Shape()
         {
             // Wind pierces a little on its own; a SQUALL pierces five.
-            if (Element == 3)
+            if (Element == ElementalAttunement.Wind)
             {
                 AddPierce(1);
             }
@@ -127,7 +128,7 @@ namespace Eternia.Content.Projectiles
         {
             switch (Element)
             {
-                case 0: // Fire -- HELLFIRE: Hellfire
+                case ElementalAttunement.Fire: // HELLFIRE: Hellfire
                     if (Signature == ElementalSignature.Hellfire)
                     {
                         target.AddBuff(BuffID.OnFire3, ElementalSignature.HellfireTicks);
@@ -138,22 +139,16 @@ namespace Eternia.Content.Projectiles
                     }
                     break;
 
-                case 1: // Ice: frostburn + the chill (a real slow)
+                case ElementalAttunement.Water: // the soak, frostburn and the chill (a real slow)
+                    target.AddBuff(BuffID.Wet, ElementalAttunement.SoakTicks);
                     target.AddBuff(BuffID.Frostburn, 120);
                     ElementalStatusGlobalNPC.Chill(target, deep: false, ElementalAttunement.ChillTicks);
                     break;
 
-                case 2: // Lightning: an arc to the nearest other foe, a third of the hit
-                    if (Projectile.owner == Main.myPlayer)
-                    {
-                        Arc(target, damageDone);
-                    }
+                case ElementalAttunement.Wind: // pure pierce, no debuff
                     break;
 
-                case 3: // Wind: pure pierce, no debuff
-                    break;
-
-                case 4: // Earth: a rock burst -- AFTERSHOCK: twice as wide, for half the hit
+                case ElementalAttunement.Earth: // a rock burst -- AFTERSHOCK: twice as wide, for half the hit
                     for (int i = 0; i < 14; i++)
                     {
                         Dust.NewDust(target.position, target.width, target.height, DustID.Dirt);
@@ -194,40 +189,6 @@ namespace Eternia.Content.Projectiles
         private static bool Burstable(NPC npc, NPC source)
         {
             return !npc.friendly && !npc.dontTakeDamage && !npc.CountsAsACritter && npc.whoAmI != source.whoAmI;
-        }
-
-        private static void Arc(NPC source, int damageDone)
-        {
-            NPC best = null;
-            float bestDist = 250f;
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (!Burstable(npc, source))
-                {
-                    continue;
-                }
-
-                float dist = Vector2.Distance(source.Center, npc.Center);
-
-                if (dist < bestDist)
-                {
-                    bestDist = dist;
-                    best = npc;
-                }
-            }
-
-            if (best == null)
-            {
-                return;
-            }
-
-            best.SimpleStrikeNPC(System.Math.Max(1, (int)(damageDone * ElementalAttunement.ArcFraction)), 0, false, 0f, DamageClass.Magic);
-
-            for (int i = 0; i < 8; i++)
-            {
-                Dust.NewDust(best.position, best.width, best.height, DustID.YellowTorch);
-            }
         }
 
         private static void RockBurst(NPC source, int damageDone, bool aftershock)
@@ -321,18 +282,17 @@ namespace Eternia.Content.Projectiles
             Projectile.velocity = Vector2.Normalize(next.Center - Projectile.Center) * speed;
             Projectile.netUpdate = true;
 
-            ParticleBursts.Sparks(from.Center, ElementalAttunement.ColorOf(ElementalAttunement.Lightning), 8, 6f, 14);
+            ParticleBursts.Sparks(from.Center, ElementalAttunement.ColorOf(ElementalAttunement.Wind), 8, 6f, 14);
         }
 
         private static int ElementDust(int element)
         {
             return element switch
             {
-                0 => DustID.Torch,
-                1 => DustID.Ice,
-                2 => DustID.YellowTorch,
-                3 => DustID.Cloud,
-                4 => DustID.Dirt,
+                ElementalAttunement.Fire => DustID.Torch,
+                ElementalAttunement.Water => DustID.Ice,
+                ElementalAttunement.Wind => DustID.Cloud,
+                ElementalAttunement.Earth => DustID.Dirt,
                 _ => DustID.Torch
             };
         }

@@ -67,7 +67,8 @@ namespace Eternia.Content.Projectiles
                 return;
             }
 
-            float chainRange = elementalist.LightningLevel >= 5 ? 350f : 250f;
+            // Lightning's mastery went with Lightning (2026-10-01): the bolt grows with yours.
+            float chainRange = elementalist.MasteryLevel >= 5 ? 350f : 250f;
             NPC best = null;
 
             foreach (NPC npc in Main.ActiveNPCs)
@@ -90,11 +91,11 @@ namespace Eternia.Content.Projectiles
                 return;
             }
 
-            float share = elementalist.LightningLevel >= 2 ? ElementalAttunement.AffinityArcFraction : ElementalAttunement.ArcFraction;
+            float share = elementalist.MasteryLevel >= 2 ? ElementalAttunement.AffinityArcFraction : ElementalAttunement.ArcFraction;
 
             best.SimpleStrikeNPC(System.Math.Max(1, (int)(damageDone * share)), 0, false, 0f, DamageClass.Magic);
 
-            int dustAmount = elementalist.LightningLevel >= 3 ? 25 : 10;
+            int dustAmount = elementalist.MasteryLevel >= 3 ? 25 : 10;
 
             for (int i = 0; i < dustAmount; i++)
             {

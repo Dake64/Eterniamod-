@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -9,12 +10,12 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.Globals
 {
-    // The Elemental Affinity mechanic in action: while a promoted Elementalist has an
-    // element active, it modifies practically EVERY magic weapon. This global applies
-    // the active element's on-hit behaviour (burn / frost / chain lightning / earth
-    // burst) and projectile tweaks (wind pierce) to any Magic-class projectile the
-    // Elementalist fires. Stat effects (fire damage, wind mana/cast, earth defense)
-    // live in ElementalistPlayer; cast/projectile speed lives in the global item.
+    // The Elementalist's element in action: it modifies practically EVERY magic weapon the
+    // promoted Elementalist casts. This global applies the element's on-hit behaviour (burn /
+    // soak and chill / rock burst) and projectile tweaks (wind pierce) to any Magic-class
+    // projectile they fire, and AVATAR's on top. Stat effects (fire damage, wind mana and cast,
+    // water regen, earth defense) live in ElementalistPlayer; projectile speed lives in the
+    // global item.
     public class ElementalAffinityGlobalProjectile : GlobalProjectile
     {
         private static bool IsElementalMagic(Projectile projectile, out ElementalistPlayer ele)
@@ -46,12 +47,13 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            // Wind: extra pierce (only for projectiles that already pierce a finite
-            // amount, so it does not turn single-hit spells into infinite piercers).
-            // Gale Force deepens it.
-            if (ele.CurrentElement == 3 && projectile.penetrate > 0)
+            // Wind: extra pierce (only for projectiles that already pierce a finite amount, so it
+            // does not turn single-hit spells into infinite piercers). Gale Force deepens it, and
+            // so does the AVATAR.
+            if (ele.Element == ElementalAttunement.Wind && projectile.penetrate > 0)
             {
-                projectile.penetrate += ele.HasElementNode("Gale Force") ? 2 : 1;
+                projectile.penetrate += (ele.HasElementNode("Gale Force") ? 2 : 1)
+                    + (ele.Avatar ? ElementalAttunement.AvatarWindPierce : 0);
             }
         }
 
@@ -66,10 +68,11 @@ namespace Eternia.Content.Globals
             }
 
             // Fire: extra damage against burning enemies. Pyromancer sharpens it.
-            if (ele.CurrentElement == 0 &&
-                (target.HasBuff(BuffID.OnFire) || target.HasBuff(BuffID.OnFire3)))
+            if (ele.Element == ElementalAttunement.Fire && Burning(target))
             {
-                modifiers.SourceDamage *= ele.HasElementNode("Pyromancer") ? 1.30f : 1.15f;
+                modifiers.SourceDamage *= ele.HasElementNode("Pyromancer")
+                    ? ElementalAttunement.PyromancerVsBurning
+                    : ElementalAttunement.FireVsBurning;
             }
         }
 
@@ -84,127 +87,157 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            switch (ele.CurrentElement)
+            bool owner = projectile.owner == Main.myPlayer;
+
+            switch (ele.Element)
             {
-                case 0: // Fire: Ember Fury makes the burn last longer.
-                    target.AddBuff(BuffID.OnFire, ele.HasElementNode("Ember Fury") ? 360 : 240);
+                case ElementalAttunement.Fire:
+                    // A foe that dies burning spreads its fire (Wildfire) -- read before this hit
+                    // sets the burn.
+                    bool diedBurning = target.life <= 0 && Burning(target);
+
+                    target.AddBuff(BuffID.OnFire, ele.HasElementNode("Ember Fury")
+                        ? ElementalAttunement.EmberFuryBurnTicks
+                        : ElementalAttunement.FireBurnTicks);
+
+                    if (owner && ele.Avatar)
+                    {
+                        target.AddBuff(BuffID.OnFire3, ElementalAttunement.InfernoBurnTicks / 2);
+                        FlameBurst(target, damageDone);
+                    }
+
+                    if (owner && diedBurning && ele.HasElementNode("Wildfire"))
+                    {
+                        Wildfire(target);
+                    }
                     break;
 
-                case 1: // Ice: frostburn, the chill (deeper with Deep Freeze) and a chance to
-                        // freeze (Absolute Zero freezes far more often). Until 2026-09-24 the
-                        // chill and the freeze were vanilla's Chilled and Frozen -- PLAYER
-                        // debuffs an NPC does not have: they did nothing.
+                case ElementalAttunement.Water:
+                    // The soak, the cold of the deep and the chill (deeper with Undertow), and a
+                    // chance to freeze (Frozen Tide and the AVATAR freeze far more often). Until
+                    // 2026-09-24 Ice's chill and freeze were vanilla's Chilled and Frozen -- PLAYER
+                    // debuffs an NPC does not have: they did nothing.
+                    target.AddBuff(BuffID.Wet, ElementalAttunement.SoakTicks);
                     target.AddBuff(BuffID.Frostburn, 180);
-                    ElementalStatusGlobalNPC.Chill(target, deep: ele.HasElementNode("Deep Freeze"), ElementalAttunement.ChillTicks);
-                    if (Main.rand.NextBool(ele.HasElementNode("Absolute Zero") ? 4 : 8))
+                    ElementalStatusGlobalNPC.Chill(target, deep: ele.HasElementNode("Undertow"), ElementalAttunement.ChillTicks);
+
+                    int oneIn = ele.Avatar ? ElementalAttunement.AvatarFreezeOneIn
+                        : ele.HasElementNode("Frozen Tide") ? ElementalAttunement.FrozenTideFreezeOneIn
+                        : ElementalAttunement.FreezeOneIn;
+
+                    if (Main.rand.NextBool(oneIn))
                     {
                         ElementalStatusGlobalNPC.Freeze(target, ElementalAttunement.FreezeTicks);
                     }
-                    break;
 
-                case 2: // Lightning: the arc. Chain Master arcs on every hit, Tempest adds a
-                        // second arc. (It also put "electrified" on the target -- a player
-                        // debuff; an NPC has none.)
-                    if (projectile.owner == Main.myPlayer &&
-                        (ele.HasElementNode("Chain Master") || Main.rand.NextBool(2)))
+                    if (owner)
                     {
-                        ChainLightning(target, damageDone, ele.HasElementNode("Tempest") ? 2 : 1);
+                        ele.TryAvatarHeal();
                     }
                     break;
 
-                case 4: // Earth: a rock burst around the hit (Tremor / Tectonic widen it).
-                    if (projectile.owner == Main.myPlayer)
+                case ElementalAttunement.Earth:
+                    // The rock burst: half the hit onto the NEAREST few foes (Tremor / Tectonic
+                    // widen it, Mountain Heart and the AVATAR reach more).
+                    if (owner)
                     {
-                        float radius = ele.HasElementNode("Tectonic") ? 140f
-                            : ele.HasElementNode("Tremor") ? 120f : 96f;
-                        EarthBurst(target, damageDone, radius);
+                        float radius = ele.HasElementNode("Tectonic") ? ElementalAttunement.TectonicBurstRadius
+                            : ele.HasElementNode("Tremor") ? ElementalAttunement.TremorBurstRadius
+                            : ElementalAttunement.BurstRadius;
+
+                        int targets = ele.Avatar ? ElementalAttunement.AvatarBurstTargets
+                            : ElementalAttunement.BurstTargets + (ele.HasElementNode("Mountain Heart") ? ElementalAttunement.MountainBurstTargets : 0);
+
+                        EarthBurst(target, damageDone, radius, targets);
                     }
                     break;
 
-                // Wind (3): its payoff is pierce + speed + cheap casting, no on-hit.
+                // Wind: its payoff is pierce + speed + cheap casting, no on-hit.
             }
         }
 
-        // Arc weaker bolts of damage to the nearest OTHER enemies. Uses direct strikes
-        // (not projectiles) so it never recurses through OnHitNPC.
-        private static void ChainLightning(NPC source, int damageDone, int count)
+        private static bool Burning(NPC npc)
         {
-            int hit = source.whoAmI;
-
-            for (int c = 0; c < count; c++)
-            {
-                NPC best = null;
-                float bestDist = 260f;
-
-                for (int i = 0; i < Main.maxNPCs; i++)
-                {
-                    NPC npc = Main.npc[i];
-
-                    if (!npc.active || npc.friendly ||
-                        npc.dontTakeDamage || npc.whoAmI == source.whoAmI ||
-                        npc.whoAmI == hit)
-                    {
-                        continue;
-                    }
-
-                    float dist = Vector2.Distance(source.Center, npc.Center);
-                    if (dist < bestDist)
-                    {
-                        bestDist = dist;
-                        best = npc;
-                    }
-                }
-
-                if (best == null)
-                {
-                    return;
-                }
-
-                best.SimpleStrikeNPC(
-                    System.Math.Max(1, (int)(damageDone * ElementalAttunement.AffinityArcFraction)),
-                    0,
-                    false,
-                    0f,
-                    DamageClass.Magic);
-
-                hit = best.whoAmI; // so the next arc goes to a different foe
-
-                for (int i = 0; i < 12; i++)
-                {
-                    Dust.NewDust(best.position, best.width, best.height, DustID.YellowTorch);
-                }
-            }
+            return npc.HasBuff(BuffID.OnFire) || npc.HasBuff(BuffID.OnFire3);
         }
 
-        // An area burst around the struck enemy (rock/explosion feel).
-        private static void EarthBurst(NPC source, int damageDone, float radius)
+        // Everything a burst can reach: hostile, hittable, not a critter, not the foe it came from.
+        private static bool Burstable(NPC npc, NPC source)
         {
-            for (int i = 0; i < Main.maxNPCs; i++)
+            return npc.active && !npc.friendly && !npc.dontTakeDamage && !npc.CountsAsACritter && npc.whoAmI != source.whoAmI;
+        }
+
+        // The rock burst: half the hit onto the nearest few foes within reach. Direct strikes, not
+        // projectiles, so it never recurses through OnHitNPC. It struck EVERY foe within reach
+        // until 2026-10-01 -- several times any other element in a pack, or on a worm's segments.
+        private static void EarthBurst(NPC source, int damageDone, float radius, int targets)
+        {
+            var near = new List<NPC>();
+
+            foreach (NPC npc in Main.ActiveNPCs)
             {
-                NPC npc = Main.npc[i];
-
-                if (!npc.active || npc.friendly ||
-                    npc.dontTakeDamage || npc.whoAmI == source.whoAmI)
+                if (Burstable(npc, source) && Vector2.Distance(source.Center, npc.Center) <= radius)
                 {
-                    continue;
+                    near.Add(npc);
                 }
+            }
 
-                if (Vector2.Distance(source.Center, npc.Center) > radius)
-                {
-                    continue;
-                }
+            near.Sort((a, b) =>
+                Vector2.DistanceSquared(source.Center, a.Center).CompareTo(Vector2.DistanceSquared(source.Center, b.Center)));
 
-                npc.SimpleStrikeNPC(
-                    System.Math.Max(1, damageDone / 2),
-                    0,
-                    false,
-                    0f,
-                    DamageClass.Magic);
+            int share = System.Math.Max(1, (int)(damageDone * ElementalAttunement.BurstShare));
+
+            for (int i = 0; i < near.Count && i < targets; i++)
+            {
+                near[i].SimpleStrikeNPC(share, 0, false, 0f, DamageClass.Magic);
             }
 
             for (int i = 0; i < 16; i++)
             {
                 Dust.NewDust(source.position, source.width, source.height, DustID.Dirt);
+            }
+        }
+
+        // AVATAR in Fire: the hit bursts into flame -- a third of it onto every foe around -- and
+        // they burn.
+        private static void FlameBurst(NPC source, int damageDone)
+        {
+            int share = System.Math.Max(1, (int)(damageDone * ElementalAttunement.AvatarFlameShare));
+
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (Burstable(npc, source) && Vector2.Distance(source.Center, npc.Center) <= ElementalAttunement.AvatarFlameRadius)
+                {
+                    npc.SimpleStrikeNPC(share, 0, false, 0f, DamageClass.Magic);
+                    npc.AddBuff(BuffID.OnFire, ElementalAttunement.FireBurnTicks);
+                }
+            }
+
+            for (int i = 0; i < 10; i++)
+            {
+                Dust d = Dust.NewDustDirect(source.position, source.width, source.height, DustID.Torch);
+                d.velocity *= 2f;
+                d.noGravity = true;
+            }
+        }
+
+        // WILDFIRE: a foe that dies burning sets every foe near it ablaze.
+        private static void Wildfire(NPC source)
+        {
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (Burstable(npc, source) && Vector2.Distance(source.Center, npc.Center) <= ElementalAttunement.WildfireRadius)
+                {
+                    npc.AddBuff(BuffID.OnFire, ElementalAttunement.WildfireBurnTicks);
+                }
+            }
+
+            for (int i = 0; i < 24; i++)
+            {
+                Dust d = Dust.NewDustDirect(source.position, source.width, source.height, DustID.Torch);
+                d.velocity = Main.rand.NextVector2Circular(5f, 5f);
+                d.noGravity = true;
+                d.scale = 1.4f;
             }
         }
     }

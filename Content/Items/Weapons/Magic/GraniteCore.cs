@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     // craftable. Fires an explosive rock (the Earth affinity widens the burst in HM).
     public class GraniteCore : ElementalStaff
     {
-        public override int Element => 4;
+        public override int Element => 3;
 
         public override void SetDefaults() =>
             SetElementalDefaults(26, 30, 8, ItemRarityID.Orange, 11f);

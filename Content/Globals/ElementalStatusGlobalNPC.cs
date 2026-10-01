@@ -8,7 +8,8 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.Globals
 {
-    // What the Elementalist's Ice does to an NPC's movement, carried by the Elemental buffs.
+    // What the Elementalist's Water does to an NPC's movement (Ice's, until Ice became Water on
+    // 2026-10-01), carried by the Elemental buffs.
     //
     // The slow takes away a share of each tick's movement AFTER the AI chose it (position, not
     // velocity): an AI that accelerates toward its top speed keeps doing so, it just covers less
@@ -88,7 +89,7 @@ namespace Eternia.Content.Globals
             }
         }
 
-        // Apply the Ice's cold on a hit: the chill (deep with Deep Freeze), the freeze on a proc.
+        // Apply the Water's cold on a hit: the chill (deep with Undertow), the freeze on a proc.
         // Frozen is for lesser foes; a boss hit by a freeze is chilled deep instead.
         public static void Chill(NPC target, bool deep, int ticks)
         {

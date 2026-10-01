@@ -2,13 +2,13 @@ using Terraria.ID;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Lightning tier. Obtention: King Slime drop -- not craftable. A very fast bolt
-    // (the Lightning affinity adds secondary sparks in Hardmode). 15 damage: the Diamond Staff's
+    // Fire, a spark. Obtention: King Slime drop -- not craftable. A very fast bolt. It was the
+    // Lightning tier until Lightning went (2026-10-01): a spark is Fire's. 15 damage: the Diamond Staff's
     // damage per second, the first boss's reach. It did 29 until 2026-09-25 -- 1.8x that, off the
     // first boss (the owner's report; the rule is tests/MagicDpsSourceSmokeTest.ps1).
     public class SparkRod : ElementalStaff
     {
-        public override int Element => 2;
+        public override int Element => 0;
 
         public override void SetDefaults() =>
             SetElementalDefaults(15, 18, 7, ItemRarityID.Blue, 15f);

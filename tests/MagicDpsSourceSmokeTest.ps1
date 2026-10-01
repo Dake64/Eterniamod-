@@ -13,8 +13,10 @@ $ErrorActionPreference = "Stop"
 # Reference DPS = the vanilla weapon's damage x 60 / its use time, read from Terraria 1.4.4.9's own
 # Item.SetDefaults -- the game tModLoader runs (the wiki shows 1.4.5's numbers).
 # Hits: the Codex throws three bolts; the Loopstaff's bolt comes back (two hits); the Boundless
-# Orb's singularity bursts for three times the spell every sixth cast (+50%); a Fivefold staff
-# looses all five at 40% every fifth cast (+20%). The Necromancer's grimoires raise an army (their
+# Orb's singularity bursts for three times the spell every sixth cast (+50%); a Fourfold staff
+# looses all four elements at 40% every fourth cast (+15%; it was Fivefold, all five every fifth
+# cast, +20%, until the Elementalist kept four elements on 2026-10-01). The Necromancer's
+# grimoires raise an army (their
 # damage is the creatures'), so they are not measured here.
 #
 # THE CURSE SIGNATURES (2026-09-30, the owner: "checa todo en cuestion de numero y que no este muy
@@ -85,12 +87,12 @@ $line = @(
     @{ File = 'Magic\BoundlessOrb';             Vs = 'Shadowbeam Staff'; Hits = 1.5 },
     # Golem.
     @{ File = 'Magic\SeismicScepter';           Vs = 'Staff of Earth';   Hits = 1 },
-    @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = 1.2 },
+    @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = 1.15 },
     # The Nebula Pillar; the Moon Lord.
     @{ File = 'Magic\CataclysmStaff';           Vs = 'Nebula Blaze';     Hits = 1 },
     @{ File = 'Magic\ScepterOfTheEnd';          Vs = 'Lunar Flare';      Hits = 1.3 },
     @{ File = 'Magic\CodexOfTheInfinite';       Vs = 'Lunar Flare';      Hits = 3 },
-    @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1.2 },
+    @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1.15 },
     @{ File = 'Magic\NecronomiconOfEternia';    Vs = 'Lunar Flare';      Hits = 1 }
 )
 
@@ -101,7 +103,7 @@ $orb = Get-Content -Raw (Join-Path $weapons "Magic\BoundlessOrb.cs")
 $singularity = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ManaSingularity.cs")
 if ($orb -notmatch 'public const int SingularityEvery = 6;' -or $singularity -notmatch 'public const float BurstMult = 3f;') { throw "The Boundless Orb's singularity (three times the spell, every sixth cast) is the +50% this rule counts." }
 $signature = Get-Content -Raw (Join-Path $weapons "Magic\ElementalSignature.cs")
-if ($signature -notmatch 'public const int FivefoldEvery = 5;' -or $signature -notmatch 'public const float FivefoldShare = 0\.4f;') { throw "A Fivefold staff's fifth cast (all five at 40%) is the +20% this rule counts." }
+if ($signature -notmatch 'public const int FourfoldEvery = 4;' -or $signature -notmatch 'public const float FourfoldShare = 0\.4f;') { throw "A Fourfold staff's fourth cast (all four at 40%) is the +15% this rule counts." }
 $curse = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CurseSignatures.cs")
 foreach ($pin in @(
     @('public const float HexShare = 0\.03f;', 'public const int HexMax = 5;', "the Initiate's five hexes at 3% (+15%)"),

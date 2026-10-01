@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // Ice, Hardmode ice biome. Craftable. GLACIER: a great crystal, and one hit in five freezes a
+    // Water, frozen (Ice's until 2026-10-01), Hardmode ice biome. Craftable. GLACIER: a great crystal, and one hit in five freezes a
     // lesser foe (a boss is chilled deep). (It promised both and fired the Boreal Staff's bolt.)
     public class GlacialScepter : ElementalStaff
     {

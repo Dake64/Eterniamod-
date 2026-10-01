@@ -8,7 +8,9 @@ $ErrorActionPreference = "Stop"
 #   Eternal Grimoire ──────────────────────────────────────────────┴─ Primordial Covenant
 #
 # The Charm works before any subclass exists (+5% magic damage for any Mage). The Prism is the
-# FLOW's half (the swap almost instant), the Convergence the SURGE's (4 seconds longer). A combined
+# MASTERY's half (it grows half again as fast), the Convergence the SURGE's (4 seconds longer; the
+# Prism was the FLOW's -- the swap almost instant -- until the Elementalist kept one element,
+# 2026-10-01: AccSwitchCooldownCut is gone, AccMasteryGain took its place). A combined
 # piece gives what its parts gave in ONE slot -- the Charm counted once -- plus its own gift (the
 # crystal: the Ultimate further; the covenant: the Ultimate harder), and refuses to be equipped
 # next to anything it absorbs. The three covenants all carry the Grimoire, so they refuse each other.
@@ -34,22 +36,22 @@ $coven  = Read-File (Join-Path $accDir "PrimordialCovenant.cs")
 $player = Read-File (Join-Path $repoRoot "Content\Players\ElementalistPlayer.cs")
 
 # --- The parts, so the sums below stay sums ----------------------------------------------------------
-$charmShare = "player\.GetDamage\(DamageClass\.Magic\) \+= 0\.05f;\s*elem\.AccSwitchCooldownCut \+= 10;\s*elem\.AccChargeGain \+= 0\.10f;"
-if ($charm -notmatch $charmShare) { throw "Attunement Charm: +5% magic damage; the swap 10 ticks faster and a tenth more charge per cast." }
+$charmShare = "player\.GetDamage\(DamageClass\.Magic\) \+= 0\.05f;\s*elem\.AccChargeGain \+= 0\.10f;"
+if ($charm -notmatch $charmShare) { throw "Attunement Charm: +5% magic damage and a tenth more charge per cast." }
 foreach ($half in @(@{ N = "ElementalPrism"; S = $prism }, @{ N = "PrimalConvergence"; S = $conv })) {
     if ($half.S -notmatch ("// The Charm's share\s*" + $charmShare)) { throw "$($half.N) gives what the Charm gave (it absorbs it)." }
 }
-if ($prism -notmatch "// The Prism's own\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.04f;\s*elem\.AccSwitchCooldownCut \+= 15;") { throw "Elemental Prism (the flow): +9% magic in all, the swap 25 ticks faster in all." }
+if ($prism -notmatch "// The Prism's own\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.04f;\s*elem\.AccMasteryGain \+= 0\.5f;") { throw "Elemental Prism (the mastery): +9% magic in all, the mastery half again as fast." }
 if ($conv -notmatch "// The Convergence's own\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.07f;\s*player\.statManaMax2 \+= 40;\s*elem\.AccSurgeBonusTicks \+= 240;") { throw "Primal Convergence (the Surge): +12% magic in all, +40 mana, every Surge 4 seconds longer." }
 
 # --- The combined pieces give what their parts gave, in one slot, plus their own -----------------------
 foreach ($pin in @(
     @{ S = $nexus; N = "ElementalNexus";     P = "// The Charm's share, once\s*" + $charmShare },
-    @{ S = $nexus; N = "ElementalNexus";     P = "// The Prism's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.04f;\s*elem\.AccSwitchCooldownCut \+= 15;" },
+    @{ S = $nexus; N = "ElementalNexus";     P = "// The Prism's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.04f;\s*elem\.AccMasteryGain \+= 0\.5f;" },
     @{ S = $nexus; N = "ElementalNexus";     P = "// The Convergence's share\s*player\.GetDamage\(DamageClass\.Magic\) \+= 0\.07f;\s*player\.statManaMax2 \+= 40;\s*elem\.AccSurgeBonusTicks \+= 240;" },
     @{ S = $nexus; N = "ElementalNexus";     P = "// The crystal's own\s*elem\.AccUltimateRadius \+= 0\.20f;" },
-    # the covenant: the Nexus's 25 + the Grimoire's 15; 240 + 120; 16% + 14%; 40 + 60
-    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccSwitchCooldownCut \+= 40;' },
+    # the covenant: the Nexus's 0.5 + the Grimoire's 0.25; 240 + 120; 16% + 14%; 40 + 60
+    @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccMasteryGain \+= 0\.75f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccSurgeBonusTicks \+= 360;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccChargeGain \+= 0\.10f;' },
     @{ S = $coven; N = "PrimordialCovenant"; P = 'elem\.AccUltimateRadius \+= 0\.20f;' },
@@ -63,7 +65,7 @@ foreach ($pin in @(
     if ($pin.S -notmatch $pin.P) { throw "$($pin.N) must carry '$($pin.P)' (the sum of its parts, plus its own)." }
 }
 # The Grimoire's own numbers, so the Covenant's copy of them stays a copy.
-if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $grim -notmatch 'player\.statManaMax2 \+= 60;' -or $grim -notmatch 'elem\.AccSwitchCooldownCut \+= 15;' -or $grim -notmatch 'elem\.AccSurgeBonusTicks \+= 120;' -or $grim -notmatch 'BaseCorruption \+= 35;' -or $grim -notmatch 'necro\.AccReserveMult \*= 0\.80f;' -or $grim -notmatch 'necro\.AccManaDrainMult \*= 0\.70f;' -or $grim -notmatch 'AccBrimDamage \+= 0\.05f;') {
+if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $grim -notmatch 'player\.statManaMax2 \+= 60;' -or $grim -notmatch 'elem\.AccMasteryGain \+= 0\.25f;' -or $grim -notmatch 'elem\.AccSurgeBonusTicks \+= 120;' -or $grim -notmatch 'BaseCorruption \+= 35;' -or $grim -notmatch 'necro\.AccReserveMult \*= 0\.80f;' -or $grim -notmatch 'necro\.AccManaDrainMult \*= 0\.70f;' -or $grim -notmatch 'AccBrimDamage \+= 0\.05f;') {
     throw "The Eternal Grimoire changed; the Primordial Covenant copies its share -- update both."
 }
 
@@ -92,12 +94,13 @@ foreach ($member in @(@{ N = "AttunementCharm"; S = $charm }, @{ N = "ElementalP
 }
 
 # --- The mechanic reads every hook the family pulls ------------------------------------------------------------
-if ($player -notmatch 'cd -= AccSwitchCooldownCut;' -or $player -notmatch '\+ AccSurgeBonusTicks;' -or $player -notmatch 'return 1f \+ AccChargeGain' -or
+if ($player -notmatch 'masteryRemainder \+= 1f \+ AccMasteryGain' -or $player -notmatch '\+ AccSurgeBonusTicks;' -or $player -notmatch 'return 1f \+ AccChargeGain' -or
     $player -notmatch '\(1f \+ AccUltimateRadius\)' -or $player -notmatch '\(1f \+ AccUltimateDamage\)') {
-    throw "ElementalistPlayer must read every hook the family pulls: the swap, the Surge, the charge, the Ultimate's reach and damage."
+    throw "ElementalistPlayer must read every hook the family pulls: the mastery, the Surge, the charge, the Ultimate's reach and damage."
 }
+if ($player -match 'AccSwitchCooldownCut') { throw "The switch is gone (2026-10-01): nothing may still pull AccSwitchCooldownCut." }
 
-# --- Their own sprites, from the generator, in the five elements' colours ---------------------------------------
+# --- Their own sprites, from the generator, in the four elements' colours (five until 2026-10-01) -----------------
 foreach ($name in @("AttunementCharm", "ElementalPrism", "PrimalConvergence", "ElementalNexus", "PrimordialCovenant")) {
     if (-not (Test-Path (Join-Path $accDir "$name.png"))) { throw "$name.png is missing; run tools\gen_items.ps1." }
 }
@@ -109,25 +112,28 @@ foreach ($rule in @(@{ N = "PrimordialCovenant"; K = "pentacle" }, @{ N = "Eleme
         throw "$($rule.N)'s shape rule must come before the generic Covenant and Prism rules, or it is drawn as a pendant or a grey prism."
     }
     $shape = [regex]::Match($gen, "    '$($rule.K)' \{[\s\S]+?\n    \}").Value
-    foreach ($tone in @("e0", "e1", "e2", "e3", "e4")) {
+    foreach ($tone in @("e0", "e1", "e2", "e3")) {
         if ($shape -notmatch "'$tone'") { throw "$($rule.N)'s icon must carry every element ($tone)." }
     }
 }
 $numbers = Read-File (Join-Path $repoRoot "Content\Progression\ElementalAttunement.cs")
-$tones = [regex]::Match($gen, "e0='([0-9A-F]{6})'; e1='([0-9A-F]{6})'; e2='([0-9A-F]{6})'; e3='([0-9A-F]{6})'; e4='([0-9A-F]{6})'")
-if (-not $tones.Success) { throw "tools\gen_items.ps1's palette must carry the five element tones e0-e4." }
-$elements = @("Fire", "Ice", "Lightning", "Wind", "Earth")
-for ($i = 0; $i -lt 5; $i++) {
+$tones = [regex]::Match($gen, "e0='([0-9A-F]{6})'; e1='([0-9A-F]{6})'; e2='([0-9A-F]{6})'; e3='([0-9A-F]{6})' \}")
+if (-not $tones.Success) { throw "tools\gen_items.ps1's palette must carry the four element tones e0-e3 (and no fifth)." }
+$elements = @("Fire", "Water", "Wind", "Earth")
+for ($i = 0; $i -lt 4; $i++) {
     $hex = $tones.Groups[$i + 1].Value
     $rgb = "{0}, {1}, {2}" -f [Convert]::ToInt32($hex.Substring(0, 2), 16), [Convert]::ToInt32($hex.Substring(2, 2), 16), [Convert]::ToInt32($hex.Substring(4, 2), 16)
     if ($numbers -notmatch ([regex]::Escape($elements[$i]) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The icons' $($elements[$i]) ($hex) is not the colour ElementalAttunement.ColorOf gives $($elements[$i])." }
 }
-if ($gen -notmatch "\`$noRim = @\('white','string','a','e0','e1','e2','e3','e4'\)") { throw "The element tones are flat and never rimmed (a one-pixel gem would be drawn as outline)." }
+if ($gen -notmatch "\`$noRim = @\('white','string','a','e0','e1','e2','e3'\)") { throw "The element tones are flat and never rimmed (a one-pixel gem would be drawn as outline)." }
+# The Covenant's pentacle is the classical one: the spirit at the top point, then water, fire,
+# earth and wind.
+if ($gen -notmatch "\`$gems = @\('white','e1','e0','e3','e2'\)") { throw "The Primordial Covenant's pentacle: the spirit (white) at the top, then water, fire, earth and wind." }
 
 $hjson = Read-File (Join-Path $repoRoot "en-US.hjson")
 foreach ($name in @("AttunementCharm", "ElementalPrism", "PrimalConvergence", "ElementalNexus", "PrimordialCovenant")) {
     if ($hjson -notmatch "$name\s*:\s*\{" -and $hjson -notmatch "$name\.DisplayName") { throw "en-US.hjson has no entry for $name." }
 }
-if ($hjson -match "Switching stays slow|You flow between elements faster\. \+5%|or the Boundless Covenant") { throw "An element tooltip still promises the old family." }
+if ($hjson -match "Switching stays slow|You flow between elements faster\. \+5%|or the Boundless Covenant|switch element|element switch") { throw "An element tooltip still promises the old family (or the switch, gone since 2026-10-01)." }
 
 Write-Host "Element family source smoke test passed."

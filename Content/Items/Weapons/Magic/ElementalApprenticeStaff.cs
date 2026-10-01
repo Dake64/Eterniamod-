@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -64,12 +65,13 @@ namespace Eternia.Content.Items.Weapons.Magic
             var elementalist =
                 player.GetModPlayer<ElementalistPlayer>();
 
-            // The active element's bolt. Wind and Earth fell through to the FIRE bolt until
-            // 2026-09-24; they fire the arsenal's bolt with their own element now. (The mastery
-            // comes from casting -- ElementalistPlayer.OnConsumeMana -- not from here.)
-            int element = elementalist.CurrentElement;
+            // Your element's bolt. Wind and Earth fell through to the FIRE bolt until 2026-09-24;
+            // they fire the arsenal's bolt with their own element now. Water fires the ice bolt
+            // (Ice's until 2026-10-01). (The mastery comes from casting --
+            // ElementalistPlayer.OnConsumeMana -- not from here.)
+            int element = elementalist.Element;
 
-            if (element == 3 || element == 4)
+            if (element == ElementalAttunement.Wind || element == ElementalAttunement.Earth)
             {
                 Projectile.NewProjectile(
                     source,
@@ -84,12 +86,9 @@ namespace Eternia.Content.Items.Weapons.Magic
                 return false;
             }
 
-            int projectileType = element switch
-            {
-                1 => ModContent.ProjectileType<IceBoltProjectile>(),
-                2 => ModContent.ProjectileType<LightningBoltProjectile>(),
-                _ => ModContent.ProjectileType<FireBoltProjectile>(),
-            };
+            int projectileType = element == ElementalAttunement.Water
+                ? ModContent.ProjectileType<IceBoltProjectile>()
+                : ModContent.ProjectileType<FireBoltProjectile>();
 
             Projectile.NewProjectile(
                 source,

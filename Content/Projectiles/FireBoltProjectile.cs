@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
@@ -57,7 +58,7 @@ namespace Eternia.Content.Projectiles
 
             int burnTime = 180;
 
-            if (elementalist.FireLevel >= 2)
+            if (elementalist.LevelOf(ElementalAttunement.Fire) >= 2)
             {
                 burnTime += 60;
             }
@@ -67,7 +68,7 @@ namespace Eternia.Content.Projectiles
                 burnTime);
 
             int dustAmount =
-                elementalist.FireLevel >= 3
+                elementalist.LevelOf(ElementalAttunement.Fire) >= 3
                     ? 30
                     : 15;
 

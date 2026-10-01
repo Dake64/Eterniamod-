@@ -79,7 +79,7 @@ function PalFor($mat,$hueTurn=0){
   if ($hueTurn -ne 0) { $acc = Mix $acc ([System.Drawing.Color]::FromArgb(255,(($acc.R+80*$hueTurn) % 256),(($acc.G+130*$hueTurn) % 256),(($acc.B+200*$hueTurn) % 256))) 0.5 }
   return @{ m=(Tone (Hex $main)); a=(Hex $acc); g=(Tone (Hex $grip) 0.28 0.35); dark=(Hex (Mix $main ([System.Drawing.Color]::Black) 0.6)); light=(Hex (Mix $main ([System.Drawing.Color]::White) 0.55))
             wood=(Tone '8A6A42'); steel=(Tone '7A8290'); string='E8E0D0'; glass=(Tone 'C8D8E8' 0.4 0.3); gold=(Tone 'D0B060'); bone=(Tone 'E8E0C8' 0.25 0.3); white='FFFFFF'; leather=(Tone '6A4A2A')
-            e0='FF6E32'; e1='78DCFF'; e2='FFE65A'; e3='96F0AA'; e4='D2A064' }   # the five elements (ElementalAttunement.ColorOf): fire, ice, lightning, wind, earth
+            e0='FF6E32'; e1='4696FF'; e2='96F0AA'; e3='D2A064' }   # the four elements (ElementalAttunement.ColorOf): fire, water, wind, earth -- five, with ice and lightning, until 2026-10-01
 }
 function Ho($name,$s){ $v=0; foreach ($ch in $name.ToCharArray()) { $v = ($v*31 + [int]$ch + $s) % 100003 }; return $v }
 
@@ -139,7 +139,7 @@ function Shp-Book($g,$n,$w,$h){
   elseif ($n -match 'BookOfCollapse') { Seg $g ($cx-1) ($cy-4) ($cx+1) ($cy-1) 0.9 'a'; Seg $g ($cx+1) ($cy-1) ($cx-1) ($cy+1) 0.9 'a'; Seg $g ($cx-1) ($cy+1) ($cx+1) ($cy+4) 0.9 'a' }   # the cover cracked top to bottom
   elseif ($n -match 'GrimoireOfSin') { Ellipse $g $cx ($cy+1) 1.8 1.8 'a'; Ellipse $g $cx ($cy+1) 0.8 0.8 'm'; Seg $g ($cx-1.8) $cy ($cx-3) ($cy-3) 0.9 'a'; Seg $g ($cx+1.8) $cy ($cx+3) ($cy-3) 0.9 'a' }   # a horned ring
   elseif ($n -match 'CursedApprenticeTome') { Poly $g @(($cx-2.5),($cy-2),($cx+2.5),($cy-2),$cx,($cy+2.5)) 'a'; Px $g $cx ($cy-0.5) 'dark' }   # the apprentice's first rune: a triangle pointing down
-  elseif ($n -match 'FiveElements') { $gems = @('e0','e1','e2','e3','e4'); for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; Px $g ($cx+2.6*[Math]::Cos($r)) ($cy+2.6*[Math]::Sin($r)) $gems[$i] }; Px $g $cx $cy 'white' }   # the five elements round a white heart (it wore the skull every 'Grimoire' gets: that rule came first)
+  elseif ($n -match 'FiveElements') { $gems = @('e0','e1','e2','e3'); for ($i=0;$i -lt 4;$i++) { $r=[Math]::PI*(-90+$i*90)/180; Px $g ($cx+2.6*[Math]::Cos($r)) ($cy+2.6*[Math]::Sin($r)) $gems[$i] }; Px $g $cx $cy 'white' }   # the four elements round a white heart (the Grimoire of the Four Elements since 2026-10-01) (it wore the skull every 'Grimoire' gets: that rule came first)
   elseif ($n -match 'Necro|Death|Dead|Lich|Grimoire|Codex') { Ellipse $g $cx $cy 2.4 2.6 'a'; Px $g ($cx-1) $cy 'dark'; Px $g ($cx+1) $cy 'dark'; Box $g ($cx-1) ($cy+1.6) ($cx+1) ($cy+2) 'dark' }
   elseif ($n -match 'Five|Elemental|Arcane') { foreach ($a in 0,72,144,216,288) { $r=[Math]::PI*$a/180; Px $g ($cx+2.6*[Math]::Cos($r-1.57)) ($cy+2.6*[Math]::Sin($r-1.57)) 'a' }; Px $g $cx $cy 'a' }
   elseif ($n -match 'Magma|Ember|Fire') { Poly $g @(($cx-2),($cy+2),$cx,($cy-3),($cx+2),($cy+2)) 'a' }
@@ -176,12 +176,13 @@ function Shp-Staff($g,$n,$w,$h,$kind){
     'rod'     { Box $g ($w-5) 1.5 ($w-2) 5 'm'; Px $g ($w-3.5) 3 'a'; Seg $g ($w-3.5) 0.5 ($w-3.5) 1.5 0.8 'a' }
     'orb'     { Ellipse $g ($w*0.5) ($h*0.45) ($w*0.36) ($w*0.36) 'm'; Ellipse $g ($w*0.5) ($h*0.45) ($w*0.18) ($w*0.18) 'a'; Px $g ($w*0.36) ($h*0.32) 'light'; Box $g ($w*0.3) ($h*0.82) ($w*0.7) ($h*0.92) 'gold' }
   }
-  # The staves of the five elements wear the five in their heads (2026-09-24): the Sage, the
-  # Cataclysm and the Heart of Gaia fire whichever element is active, and looked like any staff.
+  # The staves of many elements wear them in their heads (2026-09-24): the Sage, the Cataclysm and
+  # the Heart of Gaia fire the Elementalist's element, and looked like any staff. Four since
+  # 2026-10-01 (fire, water, wind, earth), set round a white heart.
   if ($n -match 'ElementalSage|Cataclysm|HeartOfGaia') {
     $hx = if ($kind -eq 'sceptre') { $w-4.2 } else { $w-3.5 }; $hy = if ($kind -eq 'sceptre') { 4.2 } else { 3.5 }
-    $tones = @('e0','e1','e2','e3','e4')
-    for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; Px $g ($hx+1.6*[Math]::Cos($r)) ($hy+1.6*[Math]::Sin($r)) $tones[$i] }
+    $tones = @('e0','e1','e2','e3')
+    for ($i=0;$i -lt 4;$i++) { $r=[Math]::PI*(-90+$i*90)/180; Px $g ($hx+1.6*[Math]::Cos($r)) ($hy+1.6*[Math]::Sin($r)) $tones[$i] }
     Px $g $hx $hy 'white'
   }
   if ($n -match 'Phoenix|Storm|Hurricane|Gale') { Px $g ($w-6) 1.5 'a'; Px $g ($w-1.6) 0.8 'a' }
@@ -245,29 +246,31 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
     'wraps'   { Box $g 2 ($h*0.2) ($w-3) ($h*0.8) 'g'; foreach ($y in @(($h*0.3),($h*0.45),($h*0.6),($h*0.75))) { Seg $g 2 $y ($w-3) ($y+1) 0.7 'dark' }; Px $g ($w-4) ($h*0.35) 'a' }
     'core'    { Ellipse $g $cx $cy ($w*0.38) ($h*0.38) 'g'; Ellipse $g $cx $cy ($w*0.26) ($h*0.26) 'm'; Ellipse $g $cx $cy ($w*0.12) ($h*0.12) 'a'; foreach ($a in 45,135,225,315) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.44*[Math]::Cos($r)) ($cy+$h*0.44*[Math]::Sin($r)) 'steel' } }
     'fiveprism' {
-      # THE ELEMENTAL PRISM: a white beam into a glass prism, the five elements fanning out of its
-      # far face as one band that fans open -- fire, ice, lightning, wind, earth, top to bottom, the
-      # order of the gems. (Single-pixel diagonal rays read as confetti.)
+      # THE ELEMENTAL PRISM: a white beam into a glass prism, the four elements fanning out of its
+      # far face as one band that fans open -- fire, water, wind, earth, top to bottom, the order of
+      # the gems. (Single-pixel diagonal rays read as confetti.)
       Seg $g 0 9.5 4 9.5 0.8 'white'
       Poly $g @(5.5,2,10.5,13.5,0.5,13.5) 'glass'; Poly $g @(5.5,5.5,8.3,12,2.7,12) 'm'; Px $g 4.5 8 'white'
-      $rays = @('e0','e1','e2','e3','e4')
-      for ($i=0;$i -lt 5;$i++) { for ($x=8;$x -lt $w;$x++) { Px $g $x (6 + $i + [Math]::Floor(($x-8) * ($i-2) * 0.25)) $rays[$i] } }
+      $rays = @('e0','e1','e2','e3')
+      for ($i=0;$i -lt 4;$i++) { for ($x=8;$x -lt $w;$x++) { Px $g $x (6.5 + $i + [Math]::Floor(($x-8) * ($i-1.5) * 0.3)) $rays[$i] } }
     }
     'nexus' {
       # THE ELEMENTAL NEXUS: the Prism and the Convergence set into one cut crystal -- a tall
-      # hexagonal stone holding the five elements in bands, fire to earth, lit at its crown.
+      # hexagonal stone holding the four elements in bands, fire to earth, lit at its crown.
       Poly $g @($cx,0.5,($w-1.5),4,($w-1.5),($h-4.5),$cx,($h-0.5),1.5,($h-4.5),1.5,4) 'glass'
-      $bands = @('e0','e1','e2','e3','e4')
-      for ($i=0;$i -lt 5;$i++) { $x0 = 2+$i*2; for ($y=4;$y -le ($h-5);$y++){ for ($x=$x0;$x -le ($x0+1);$x++){ if ((At $g $x $y) -eq 'glass') { Px $g $x $y $bands[$i] } } } }
+      $bands = @('e0','e1','e2','e3')
+      for ($i=0;$i -lt 4;$i++) { $x0 = 3+$i*2; for ($y=4;$y -le ($h-5);$y++){ for ($x=$x0;$x -le ($x0+1);$x++){ if ((At $g $x $y) -eq 'glass') { Px $g $x $y $bands[$i] } } } }
       Px $g $cx 1.5 'white'; Px $g ($cx-1) 2.5 'white'; Px $g $cx ($h-2) 'white'
     }
     'pentacle' {
-      # THE PRIMORDIAL COVENANT: a gold ring set with the five elements at the points of a star,
-      # the star drawn in gold across a dark field, a white heart where its lines meet.
+      # THE PRIMORDIAL COVENANT: a gold ring set with the classical pentacle -- the spirit (white) at
+      # the top point, then water, fire, earth and wind round the star -- the star drawn in gold
+      # across a dark field, a white heart where its lines meet. (Five elements, one at each point,
+      # until the Elementalist kept four on 2026-10-01.)
       Ellipse $g $cx $cy ($w*0.46) ($w*0.46) 'gold'; Ellipse $g $cx $cy ($w*0.31) ($w*0.31) 'm'
       $pts = @(); for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; $pts += ,@(($cx+$w*0.3*[Math]::Cos($r)),($cy+$w*0.3*[Math]::Sin($r))) }
       for ($i=0;$i -lt 5;$i++) { $a=$pts[$i]; $b=$pts[($i+2)%5]; Seg $g $a[0] $a[1] $b[0] $b[1] 0.5 'gold' }
-      $gems = @('e0','e1','e2','e3','e4')
+      $gems = @('white','e1','e0','e3','e2')
       for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; $gx=$cx+$w*0.38*[Math]::Cos($r); $gy=$cy+$w*0.38*[Math]::Sin($r); Box $g ($gx-0.5) ($gy-0.5) ($gx+0.5) ($gy+0.5) $gems[$i] }
       Px $g $cx $cy 'white'
     }
@@ -488,7 +491,7 @@ foreach ($folder in $folders) {
       if ($liquids.ContainsKey($n)) { $pal['lq'] = (Tone $liquids[$n] 0.28 0.3) }
       $g = NewGrid $spec.w $spec.h
       Draw-Shape $g $spec $n
-      $noRim = @('white','string','a','e0','e1','e2','e3','e4')
+      $noRim = @('white','string','a','e0','e1','e2','e3')
       $bmp = Finish $g $pal $pal.dark $noRim
       # signature of the rendered pixels; a duplicate turns the accent and draws again
       $sb = New-Object System.Text.StringBuilder

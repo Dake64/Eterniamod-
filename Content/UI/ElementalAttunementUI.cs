@@ -15,24 +15,20 @@ namespace Eternia.Content.UI
 {
     // The Elementalist's readout over the player, and what the screen does at an Ultimate.
     //
-    //   THE READOUT  the five elements as five gems of art pixels in a row, the active one larger
-    //                and lit, the others dim -- the cycle the mode key walks, left to right;
-    //                over them the active element and its mastery ("FIRE  Lv.3"), under them the
-    //                CHARGE filling in that element's colour and what the element is doing to
-    //                your spells right now; above it all, ULTIMATE READY or the swap's SURGE. It
-    //                replaces the 238-pixel panel ElementalistUI drew at the top of the screen.
+    //   THE READOUT  your element's gem, of art pixels, lit; over it the element and its mastery
+    //                ("FIRE  Lv.3"), under it the CHARGE filling in the element's colour and what
+    //                the element is doing to your spells right now; above it all, ULTIMATE READY,
+    //                the AVATAR's time or the SURGE's. It showed the five elements as five gems,
+    //                the cycle the mode key walked, until the Elementalist kept one (2026-10-01).
     //   THE ULTIMATE a wash of the element's colour, a camera crack that grows with the tier, and
-    //                the Ultimate's name over the player with the mastery it was cast at. The
-    //                keystone's CATACLYSM walks the wash through all five colours, rings its name
-    //                with them, and cracks the camera harder.
+    //                the Ultimate's name over the player with the mastery it was cast at -- or,
+    //                with the keystone, "AVATAR OF FIRE" and a harder crack.
     //
     // Nothing prints a key: players rebind, and a printed key goes stale.
     public class ElementalAttunementUI : ModSystem
     {
         private const int ArtPixel = 2;
-        private const int GemHalf = 2;         // a small gem: five art pixels across
-        private const int ActiveGemHalf = 3;   // the active one: seven
-        private const int GemSpacing = 18;
+        private const int GemHalf = 4;         // nine art pixels across
         private const int ChargeWidth = 84;
 
         // The screen effect running.
@@ -41,16 +37,16 @@ namespace Eternia.Content.UI
         private static int openedTier;
         private static int openedElement;
         private static int openedLevel;
-        private static bool openedCataclysm;
+        private static bool openedAvatar;
 
         public const int UltimateTicks = 40;
 
-        public static void FireUltimate(int element, int tier, int level, bool cataclysm, Vector2 at)
+        public static void FireUltimate(int element, int tier, int level, bool avatar, Vector2 at)
         {
             openedElement = element;
             openedTier = tier;
             openedLevel = level;
-            openedCataclysm = cataclysm;
+            openedAvatar = avatar;
             totalTicks = UltimateTicks;
             remainingTicks = totalTicks;
 
@@ -60,7 +56,7 @@ namespace Eternia.Content.UI
             }
 
             float strength = (tier >= MechanicTier.Perfected ? 10f : tier >= MechanicTier.Deepened ? 7f : 5f)
-                + (cataclysm ? 3f : 0f);
+                + (avatar ? 3f : 0f);
 
             Main.instance.CameraModifiers.Add(
                 new PunchCameraModifier(at, Main.rand.NextVector2Unit(), strength, 6f, 16, 1200f, "EterniaElementalUltimate"));
@@ -109,14 +105,13 @@ namespace Eternia.Content.UI
             return true;
         }
 
-        // What the active element is doing to your spells, in a line.
+        // What your element is doing to your spells, in a line.
         private static string EffectLine(int element)
         {
             return element switch
             {
                 ElementalAttunement.Fire => "+12% MAGIC  BURNS",
-                ElementalAttunement.Ice => "FROSTBURN  CHILLS",
-                ElementalAttunement.Lightning => "ARCS TO THE NEXT FOE",
+                ElementalAttunement.Water => "SOAKS  CHILLS  REGEN",
                 ElementalAttunement.Wind => "-15% MANA  +15% CAST  PIERCE",
                 _ => "+12 DEF  ROCK BURSTS",
             };
@@ -137,13 +132,13 @@ namespace Eternia.Content.UI
 
             bool holdingMagic = player.HeldItem != null && player.HeldItem.DamageType.CountsAsClass(DamageClass.Magic);
 
-            if (!holdingMagic && ele.ElementCharge <= 0f && ele.SurgeTimer <= 0)
+            if (!holdingMagic && ele.ElementCharge <= 0f && ele.SurgeTimer <= 0 && !ele.Avatar)
             {
                 return;
             }
 
             var skill = player.GetModPlayer<SkillPlayer>();
-            int element = ele.CurrentElement;
+            int element = ele.Element;
             Color color = ElementalAttunement.ColorOf(element);
             float pulse = 0.5f + 0.5f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
 
@@ -164,6 +159,15 @@ namespace Eternia.Content.UI
                     Color.Lerp(color, Color.White, 0.45f * pulse),
                     0.42f);
             }
+            else if (ele.Avatar)
+            {
+                EterniaUI.DrawPill(
+                    spriteBatch,
+                    new Rectangle(x - 58, top, 116, 18),
+                    $"AVATAR {ele.AvatarTimer / 60f:0.0} s",
+                    Color.Lerp(color, Color.White, 0.3f + 0.3f * pulse),
+                    0.42f);
+            }
             else if (ele.SurgeTimer > 0)
             {
                 EterniaUI.DrawCenteredText(
@@ -177,25 +181,18 @@ namespace Eternia.Content.UI
             // --- The element and its mastery ------------------------------------------------
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.LevelOf(element)}",
+                $"{ElementalAttunement.Names[element].ToUpperInvariant()}  Lv.{ele.MasteryLevel}",
                 new Rectangle(x - 110, top + 20, 220, 14),
                 color,
                 0.5f);
 
-            // --- The five gems ------------------------------------------------------------------
-            int gemsY = top + 44;
+            // --- Your element's gem -------------------------------------------------------------
+            int gemY = top + 46;
 
-            for (int i = 0; i < 5; i++)
-            {
-                int cx = x + (i - 2) * GemSpacing;
-                bool active = i == element;
-                Color gem = ElementalAttunement.ColorOf(i);
-
-                DrawGem(spriteBatch, cx, gemsY, active ? ActiveGemHalf : GemHalf, active ? gem : gem * 0.35f, active);
-            }
+            DrawGem(spriteBatch, x, gemY, GemHalf, ele.Avatar ? Color.Lerp(color, Color.White, 0.3f * pulse) : color, true);
 
             // --- The charge ---------------------------------------------------------------------
-            int barY = gemsY + (ActiveGemHalf + 2) * ArtPixel + 4;
+            int barY = gemY + (GemHalf + 2) * ArtPixel + 4;
             float fraction = MathHelper.Clamp(ele.ElementCharge / ElementalistPlayer.MaxElementCharge, 0f, 1f);
             Color barColor = ele.ChargeFull ? Color.Lerp(color, Color.White, 0.4f * pulse) : color;
 
@@ -211,7 +208,7 @@ namespace Eternia.Content.UI
         }
 
         // A gem: a diamond of art pixels, a stroke around it in the panel outline so it reads over
-        // any background, a lighter top-left facet on the active one.
+        // any background, a lighter top-left facet.
         private static void DrawGem(SpriteBatch spriteBatch, int cx, int cy, int half, Color color, bool lit)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
@@ -221,7 +218,7 @@ namespace Eternia.Content.UI
 
             if (lit)
             {
-                spriteBatch.Draw(pixel, new Rectangle(cx - ArtPixel, cy - ArtPixel * (half - 1), ArtPixel, ArtPixel), Color.Lerp(color, Color.White, 0.6f));
+                spriteBatch.Draw(pixel, new Rectangle(cx - ArtPixel, cy - ArtPixel * (half - 1), ArtPixel, ArtPixel * 2), Color.Lerp(color, Color.White, 0.6f));
             }
         }
 
@@ -272,10 +269,10 @@ namespace Eternia.Content.UI
             float life = remainingTicks / (float)totalTicks;      // 1 at the start, 0 at the end
             float elapsed = 1f - life;
 
-            // CATACLYSM's wash walks through all five colours, smoothly (never a strobe).
-            Color color = openedCataclysm ? CataclysmColor(elapsed) : ElementalAttunement.ColorOf(openedElement);
+            Color color = ElementalAttunement.ColorOf(openedElement);
 
-            float wash = openedTier >= MechanicTier.Perfected ? 0.22f : openedTier >= MechanicTier.Deepened ? 0.17f : 0.13f;
+            float wash = (openedTier >= MechanicTier.Perfected ? 0.22f : openedTier >= MechanicTier.Deepened ? 0.17f : 0.13f)
+                + (openedAvatar ? 0.04f : 0f);
 
             spriteBatch.Draw(
                 pixel,
@@ -288,12 +285,10 @@ namespace Eternia.Content.UI
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;
 
-            string word = openedCataclysm
-                ? PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant()
-                : ElementalAttunement.UltimateNames[openedElement];
-            float wordScale = openedTier >= MechanicTier.Perfected || openedCataclysm ? 1.3f : 1.15f;
-            int glowCopies = openedCataclysm ? 10 : 6 + 2 * openedTier;
-            float glowSpread = 3f + openedTier;
+            string word = ElementalAttunement.UltimateNames[openedElement];
+            float wordScale = openedTier >= MechanicTier.Perfected || openedAvatar ? 1.3f : 1.15f;
+            int glowCopies = openedAvatar ? 10 : 6 + 2 * openedTier;
+            float glowSpread = 3f + openedTier + (openedAvatar ? 1f : 0f);
 
             Rectangle wordRect =
                 new Rectangle((int)anchor.X - 200, (int)(anchor.Y - 130f - rise), 400, 40);
@@ -303,8 +298,8 @@ namespace Eternia.Content.UI
                 float angle = MathHelper.TwoPi * i / glowCopies;
                 Vector2 off = angle.ToRotationVector2() * glowSpread;
 
-                // CATACLYSM's glow is the five elements around the word.
-                Color glow = openedCataclysm ? ElementalAttunement.ColorOf(i % 5) : color;
+                // The AVATAR's glow alternates the element with white.
+                Color glow = openedAvatar && i % 2 == 1 ? Color.White : color;
 
                 EterniaUI.DrawCenteredText(
                     spriteBatch,
@@ -323,19 +318,12 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                openedCataclysm ? "all five elements" : $"{ElementalAttunement.Names[openedElement]} mastery {openedLevel}",
+                openedAvatar
+                    ? $"{PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant()} OF {ElementalAttunement.Names[openedElement].ToUpperInvariant()}"
+                    : $"{ElementalAttunement.Names[openedElement]} mastery {openedLevel}",
                 new Rectangle(wordRect.X, wordRect.Bottom + 2, wordRect.Width, 20),
-                EterniaUI.MutedText * alpha,
+                (openedAvatar ? Color.Lerp(color, Color.White, 0.6f) : EterniaUI.MutedText) * alpha,
                 0.6f);
-        }
-
-        // Fire to Earth across the effect's life, each colour blending into the next.
-        private static Color CataclysmColor(float elapsed)
-        {
-            float t = MathHelper.Clamp(elapsed, 0f, 1f) * 4f;
-            int from = System.Math.Min(3, (int)t);
-
-            return Color.Lerp(ElementalAttunement.ColorOf(from), ElementalAttunement.ColorOf(from + 1), t - from);
         }
     }
 }

@@ -327,9 +327,9 @@ namespace ETERNIA
                 {
                     int who = reader.ReadByte();
                     int element = reader.ReadByte();
-                    bool cataclysm = reader.ReadBoolean();
+                    bool avatar = reader.ReadBoolean();
                     float reach = reader.ReadSingle();
-                    float windReach = reader.ReadSingle();
+                    float heal = reader.ReadSingle();
 
                     if (Main.netMode == NetmodeID.Server)
                     {
@@ -341,11 +341,11 @@ namespace ETERNIA
                         break;
                     }
 
-                    Main.player[who].GetModPlayer<ElementalistPlayer>().ReceiveUltimate(element, cataclysm, reach, windReach);
+                    Main.player[who].GetModPlayer<ElementalistPlayer>().ReceiveUltimate(element, avatar, reach, heal);
 
                     if (Main.netMode == NetmodeID.Server)
                     {
-                        ElementalistPlayer.SendUltimate(this, who, element, cataclysm, reach, windReach, ignoreClient: whoAmI);
+                        ElementalistPlayer.SendUltimate(this, who, element, avatar, reach, heal, ignoreClient: whoAmI);
                     }
 
                     break;

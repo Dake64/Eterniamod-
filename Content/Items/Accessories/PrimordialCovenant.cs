@@ -8,9 +8,9 @@ namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord: the Elemental Nexus and the Eternal Grimoire bound into ONE covenant -- the
     // whole element family, and the Mage capstone with it, on a single slot. Everything the Nexus
-    // gave (+16% magic damage and 40 mana, the swap almost instant, every Surge 4 seconds longer,
+    // gave (+16% magic damage and 40 mana, the mastery half again as fast, every Surge 4 seconds longer,
     // a tenth more charge per cast, the Ultimate a fifth further), everything the Grimoire gives
-    // (+14% magic damage, +60 mana, a faster swap and a longer Surge, and its gifts to the other
+    // (+14% magic damage, +60 mana, a faster-growing mastery and a longer Surge, and its gifts to the other
     // Mages -- the Cursed Mage's Corruption, the Necromancer's toll, the Infinity Mage's well --
     // so it stays a capstone whichever subclass you took), and the covenant's own: the Ultimate
     // hits a quarter harder. Three slots become one; that is the reward. Refuses every piece it
@@ -27,7 +27,7 @@ namespace Eternia.Content.Items.Accessories
             var elem = player.GetModPlayer<ElementalistPlayer>();
 
             // Elementalist (the Nexus's share and the Grimoire's, together)
-            elem.AccSwitchCooldownCut += 40;
+            elem.AccMasteryGain += 0.75f;
             elem.AccSurgeBonusTicks += 360;
             elem.AccChargeGain += 0.10f;
             elem.AccUltimateRadius += 0.20f;

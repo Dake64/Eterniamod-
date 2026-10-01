@@ -12,13 +12,14 @@ namespace Eternia.Content.Items.Weapons.Magic
     //   Storm Orb         RICOCHET    leaps to the next foe, twice
     //   Hurricane Staff   SQUALL      pierces five foes and hurls them back
     //   Seismic Scepter   AFTERSHOCK  the ground bursts twice as wide, for half the hit
-    //   Grimoire of the Five Elements   FIVEFOLD    every fifth cast looses all five elements
+    //   Grimoire of the Four Elements   FOURFOLD    every fourth cast looses all four elements
     //   Cataclysm Staff                 ATTUNED     your element's hardmode signature
-    //   Heart of Gaia                   WORLDHEART  both: attuned, and fivefold with signatures
+    //   Heart of Gaia                   WORLDHEART  both: attuned, and fourfold with signatures
     //
-    // The staves of the five elements (the Sage, the Grimoire, the Cataclysm, the Heart) fire the
-    // active element for an Elementalist and CYCLE through the five for anyone else -- the Sage's
-    // tooltip always said "cycles"; it drew one at random.
+    // The staves of many elements (the Sage, the Grimoire, the Cataclysm, the Heart) fire the
+    // Elementalist's element and CYCLE through the four for anyone else -- the Sage's tooltip
+    // always said "cycles"; it drew one at random. Four since 2026-10-01: Ice became Water,
+    // Lightning went, and the Storm Orb's Ricochet is Wind's.
     public static class ElementalSignature
     {
         public const int None = 0;
@@ -46,17 +47,16 @@ namespace Eternia.Content.Items.Weapons.Magic
         public const float RockRadius = 48f;
         public const float RockShare = 0.25f;
 
-        // FIVEFOLD: the fifth cast looses all five elements, each at this share of the hit.
-        public const int FivefoldEvery = 5;
-        public const float FivefoldShare = 0.4f;
+        // FOURFOLD: the fourth cast looses all four elements, each at this share of the hit.
+        public const int FourfoldEvery = 4;
+        public const float FourfoldShare = 0.4f;
 
         // The hardmode staff of each element, whose signature the attuned staves carry.
         public static int OfElement(int element) => element switch
         {
             0 => Phoenix,
             1 => Glacier,
-            2 => Ricochet,
-            3 => Squall,
+            2 => Squall,
             _ => Aftershock,
         };
 
@@ -86,9 +86,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         public static string BaseTextOf(int element) => element switch
         {
             0 => "sets foes ablaze",
-            1 => "frostburn, and a chill that slows",
-            2 => "arcs a third of the hit to the nearest other foe",
-            3 => "pierces one more foe",
+            1 => "soaks, with frostburn and a chill that slows",
+            2 => "pierces one more foe",
             _ => "a quarter of the hit bursts onto foes close by",
         };
     }

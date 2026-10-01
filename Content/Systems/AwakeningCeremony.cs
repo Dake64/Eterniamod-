@@ -149,8 +149,8 @@ namespace Eternia.Content.Systems
 
                 // MAGE
                 "Elementalist" => ("AFFINITY",
-                    "Five elements answer. Only one at a time.",
-                    "The active element reshapes every spell you cast; the Change Note key cycles the five. Every spell charges its ULTIMATE: full, press {KEY} for an Inferno, a Blizzard, a Thunderstorm, a Cyclone or an Earthquake. Casting an element raises its mastery.",
+                    "One element answers you, and it answers whole.",
+                    "Your element is the chain of the Elemental branch you fed most -- Fire, Water, Wind or Earth -- and it reshapes every spell you cast. Every spell charges its ULTIMATE: full, press {KEY} for an Inferno, a Tidal Wave, a Cyclone or an Earthquake. Casting raises your mastery.",
                     new Color(180, 140, 255)),
                 "Cursed Mage" => ("CORRUPTION",
                     "Your power and your poison are the same thing.",
@@ -247,8 +247,8 @@ namespace Eternia.Content.Systems
 
                 // MAGE
                 "Elementalist" => final
-                    ? $"Every ULTIMATE doubles over a far wider ring, and you flow between the elements with no rest at all. Every Surge lasts {window} longer."
-                    : $"Every ULTIMATE hits half again as hard over a wider ring, switching element costs half as long ({15 * steps / 60f:0.##} s sooner), and every Surge lasts {window} longer.",
+                    ? $"Every ULTIMATE doubles over a far wider ring, every spell charges it {gain}% faster, and every Surge lasts {window} longer."
+                    : $"Every ULTIMATE hits half again as hard over a wider ring, every spell charges it {gain}% faster, and every Surge lasts {window} longer.",
                 // The Cursed Mage had no line here until 2026-09-24 -- no banner at Plantera or the Moon
                 // Lord -- while its Burst grew at both (CursedCorruption.BurstDamageMult / CooldownFor).
                 "Cursed Mage" => final

@@ -356,6 +356,18 @@ namespace Eternia.Content.NPCs
                     : $"If the Wall of Flesh fell today, you would awaken as {predicted}.",
                 accent.R, accent.G, accent.B);
 
+            // The Elementalist keeps ONE element (2026-10-01): the chain of the Elemental branch fed
+            // most. The soul says which, before the Wall seals the path.
+            if (predicted == "Elementalist")
+            {
+                var elementalist = Main.LocalPlayer.GetModPlayer<ElementalistPlayer>();
+                int element = elementalist.ElementFromTree();
+
+                Main.NewText(
+                    $"The element that answers you is {ElementalAttunement.Names[element]}: the chain you fed most. Feed another, and another answers.",
+                    accent.R, accent.G, accent.B);
+            }
+
             // A path that is still being built (ReleaseState): said here, before the Wall seals
             // it, because the Workshop page is not something a player rereads mid-run.
             string note = ReleaseState.InProgressNote(predicted);

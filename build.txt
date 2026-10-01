@@ -1,5 +1,5 @@
 displayName = Eternia
 author = DAKE
 homepage = https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-version = 0.7
+version = 0.8
 buildIgnore = tools\*, docs\*, tests\*, *.md

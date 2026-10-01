@@ -8,7 +8,9 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 
-# In progression order. Element: 0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth, -1 cycle.
+# In progression order. Element: 0 Fire, 1 Water, 2 Wind, 3 Earth, -1 cycle. (Five until 2026-10-01,
+# when the Elementalist kept one element of four: Ice became Water, Lightning went -- the Spark Rod
+# is Fire's now, the Storm Orb Wind's.)
 # Damage climbs STAGE to stage, not staff to staff: a stage's staves come in any order (the ice
 # chests, King Slime, the clouds and the granite are the same early reach) at different speeds,
 # so every staff of a stage out-damages every staff of the stage before. What a staff is worth per
@@ -16,16 +18,16 @@ $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 $line = @(
     @{ Name = "EmberSpark";             Dmg = 12;  Stage = 0; Element = 0;  DropOnly = $false },
     @{ Name = "BorealStaff";            Dmg = 21;  Stage = 1; Element = 1;  DropOnly = $true  },  # ice chests
-    @{ Name = "SparkRod";               Dmg = 15;  Stage = 1; Element = 2;  DropOnly = $true  },  # King Slime
-    @{ Name = "GaleScepter";            Dmg = 19;  Stage = 1; Element = 3;  DropOnly = $false },
-    @{ Name = "GraniteCore";            Dmg = 26;  Stage = 1; Element = 4;  DropOnly = $true  },  # granite
+    @{ Name = "SparkRod";               Dmg = 15;  Stage = 1; Element = 0;  DropOnly = $true  },  # King Slime
+    @{ Name = "GaleScepter";            Dmg = 19;  Stage = 1; Element = 2;  DropOnly = $false },
+    @{ Name = "GraniteCore";            Dmg = 26;  Stage = 1; Element = 3;  DropOnly = $true  },  # granite
     @{ Name = "MagmaTome";              Dmg = 39;  Stage = 2; Element = 0;  DropOnly = $false },
     @{ Name = "ElementalSageScepter";   Dmg = 38;  Stage = 2; Element = -1; DropOnly = $true  },  # Skeletron
     @{ Name = "PhoenixStaff";           Dmg = 61;  Stage = 3; Element = 0;  DropOnly = $false },
     @{ Name = "GlacialScepter";         Dmg = 68;  Stage = 3; Element = 1;  DropOnly = $false },
     @{ Name = "StormOrb";               Dmg = 58;  Stage = 3; Element = 2;  DropOnly = $false },
-    @{ Name = "HurricaneStaff";         Dmg = 73;  Stage = 3; Element = 3;  DropOnly = $true  },  # Pirates
-    @{ Name = "SeismicScepter";         Dmg = 88;  Stage = 4; Element = 4;  DropOnly = $true  },  # Golem
+    @{ Name = "HurricaneStaff";         Dmg = 73;  Stage = 3; Element = 2;  DropOnly = $true  },  # Pirates
+    @{ Name = "SeismicScepter";         Dmg = 88;  Stage = 4; Element = 3;  DropOnly = $true  },  # Golem
     @{ Name = "GrimoireOfFiveElements"; Dmg = 95;  Stage = 4; Element = -1; DropOnly = $false },
     @{ Name = "CataclysmStaff";         Dmg = 114; Stage = 5; Element = -1; DropOnly = $true  },  # Nebula Pillar
     @{ Name = "HeartOfGaia";            Dmg = 131; Stage = 5; Element = -1; DropOnly = $false }
@@ -80,8 +82,8 @@ $staff = Get-Content -Raw (Join-Path $m "ElementalStaff.cs")
 if ($staff -notmatch "ElementalArsenalBolt" -or $staff -notmatch "ResolveElement") {
     throw "ElementalStaff should fire the ElementalArsenalBolt with the resolved element."
 }
-if ($staff -notmatch "IsActiveElementalist\(\)" -or $staff -notmatch "CurrentElement") {
-    throw "Affinity/cycle staves should fire the active affinity when promoted."
+if ($staff -notmatch "IsActiveElementalist\(\)" -or $staff -notmatch "return ele\.Element;") {
+    throw "The staves of many elements should fire the Elementalist's element when promoted."
 }
 
 $bolt = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ElementalArsenalBolt.cs")
@@ -89,12 +91,13 @@ if ($bolt -notmatch "DamageClass\.Magic" -or $bolt -notmatch "ai\[0\]") {
     throw "ElementalArsenalBolt should be a Magic projectile keyed by element (ai[0])."
 }
 # Base element effect applies to any caster (works pre-hardmode), and every one is REAL: the
-# chill is Eternia's own NPC debuff and Lightning arcs (vanilla's Chilled and Electrified are
-# player debuffs; on an NPC they did nothing until 2026-09-24).
-if ($bolt -notmatch "BuffID\.OnFire" -or $bolt -notmatch "BuffID\.Frostburn" -or
-    $bolt -notmatch "ElementalStatusGlobalNPC\.Chill\(" -or $bolt -notmatch "Arc\(target, damageDone\)") {
+# chill is Eternia's own NPC debuff (vanilla's Chilled and Electrified are player debuffs; on an
+# NPC they did nothing until 2026-09-24), and Water soaks. Lightning's arc went with Lightning.
+if ($bolt -notmatch "BuffID\.OnFire" -or $bolt -notmatch "BuffID\.Frostburn" -or $bolt -notmatch "BuffID\.Wet" -or
+    $bolt -notmatch "ElementalStatusGlobalNPC\.Chill\(") {
     throw "ElementalArsenalBolt should apply the base element effect regardless of subclass."
 }
+if ($bolt -match "Arc\(|ElementalAttunement\.Lightning") { throw "Lightning went on 2026-10-01: the bolt arcs no more." }
 if ($bolt -match "BuffID\.(Electrified|Chilled|Frozen)") {
     throw "Chilled, Frozen and Electrified are player debuffs: on an NPC they do nothing."
 }
@@ -143,21 +146,22 @@ foreach ($s in $signed) {
 $grimoire = Get-Content -Raw (Join-Path $m "GrimoireOfFiveElements.cs")
 $cataclysm = Get-Content -Raw (Join-Path $m "CataclysmStaff.cs")
 $gaia = Get-Content -Raw (Join-Path $m "HeartOfGaia.cs")
-if ($grimoire -notmatch "public override bool Fivefold => true;" -or $grimoire -match "Attuned => true") { throw "The Grimoire of the Five Elements is FIVEFOLD." }
-if ($cataclysm -notmatch "public override bool Attuned => true;" -or $cataclysm -match "Fivefold => true") { throw "The Cataclysm Staff is ATTUNED (its attack changes with the element, as it always said)." }
-if ($gaia -notmatch "public override bool Attuned => true;" -or $gaia -notmatch "public override bool Fivefold => true;") { throw "The Heart of Gaia is both lines it is forged from: attuned and fivefold." }
+if ($grimoire -notmatch "public override bool Fourfold => true;" -or $grimoire -match "Attuned => true") { throw "The Grimoire of the Four Elements is FOURFOLD." }
+if ($cataclysm -notmatch "public override bool Attuned => true;" -or $cataclysm -match "Fourfold => true") { throw "The Cataclysm Staff is ATTUNED (its attack changes with the element, as it always said)." }
+if ($gaia -notmatch "public override bool Attuned => true;" -or $gaia -notmatch "public override bool Fourfold => true;") { throw "The Heart of Gaia is both lines it is forged from: attuned and fourfold." }
 
 # The staff sends the element AND its signature; the five-element staves cycle, never draw at random.
 if ($staff -notmatch "player\.whoAmI,\s*element,\s*SignatureFor\(element\)\);" -or
     $staff -notmatch "return Attuned \? ElementalSignature\.OfElement\(element\) : Signature;") {
     throw "ElementalStaff fires the bolt with its element and its signature (the element's own when attuned)."
 }
-if ($staff -notmatch "if \(Fivefold && \+\+casts % ElementalSignature\.FivefoldEvery == 0\)" -or
-    $staff -notmatch "damage \* ElementalSignature\.FivefoldShare" -or $staff -notmatch "player\.whoAmI, e, SignatureFor\(e\)\);") {
-    throw "FIVEFOLD: every fifth cast looses all five elements, each at the fivefold share, each with its signature."
+if ($staff -notmatch "if \(Fourfold && \+\+casts % ElementalSignature\.FourfoldEvery == 0\)" -or
+    $staff -notmatch "damage \* ElementalSignature\.FourfoldShare" -or $staff -notmatch "for \(int e = 0; e < ElementalAttunement\.Count; e\+\+\)" -or
+    $staff -notmatch "player\.whoAmI, e, SignatureFor\(e\)\);") {
+    throw "FOURFOLD: every fourth cast looses all four elements, each at the fourfold share, each with its signature."
 }
 $resolve = [regex]::Match($staff, "protected virtual int ResolveElement\(Player player\)[\s\S]+?\n        \}").Value
-if ($resolve -match "Main\.rand" -or $resolve -notmatch "cycle = \(cycle \+ 1\) % 5;") { throw "The five-element staves cycle through the five for anyone who is not an Elementalist." }
+if ($resolve -match "Main\.rand" -or $resolve -notmatch "cycle = \(cycle \+ 1\) % ElementalAttunement\.Count;") { throw "The staves of many elements cycle through the four for anyone who is not an Elementalist." }
 if ($staff -notmatch '"EterniaElement"' -or $staff -notmatch '"EterniaElementalSignature"' -or $staff -notmatch "ElementalSignature\.BaseTextOf\(Element\)") {
     throw "Every staff prints its element's effect and its signature on its tooltip."
 }
@@ -190,19 +194,23 @@ if ((SigConst "GlacierFreezeOneIn") -ne 5 -or $sig -notmatch '"a great crystal; 
 if ((SigConst "RicochetLeaps") -ne 2 -or $sig -notmatch '"leaps to the next foe, twice"') { throw "RICOCHET: two leaps, and it says so." }
 if ((SigConst "SquallPierce") -ne 5 -or $sig -notmatch '"pierces five foes and hurls them back"') { throw "SQUALL: five foes, and it says so." }
 if ((SigConst "AftershockRadius") -ne 2 * (SigConst "RockRadius") -or (SigConst "AftershockShare") -ne 2 * (SigConst "RockShare") -or $sig -notmatch '"the ground bursts twice as wide, for half the hit"') { throw "AFTERSHOCK: the Earth burst twice as wide and twice the share (half the hit), and it says so." }
-if ((SigConst "FivefoldEvery") -ne 5 -or $grimoire -notmatch '"every fifth cast looses all five elements') { throw "FIVEFOLD: every fifth cast, and it says so." }
+if ((SigConst "FourfoldEvery") -ne 4 -or $grimoire -notmatch '"every fourth cast looses all four elements') { throw "FOURFOLD: every fourth cast, and it says so." }
+# The attuned signature of each of the four: Fire's Phoenix, Water's Glacier, Wind's Squall, Earth's Aftershock.
+if ($sig -notmatch "0 => Phoenix,\s*1 => Glacier,\s*2 => Squall,\s*_ => Aftershock,") { throw "OfElement: Fire's Phoenix, Water's Glacier, Wind's Squall, Earth's Aftershock." }
 
 # The texts: no promise the bolt does not keep, and the promotion staff says what it is.
 $hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
 if ($hjson -match "Fiery explosions|Giant crystals|bounce between foes|Rock pillars|whole playstyle changes|or a random element") { throw "An elemental staff's tooltip still promises what its bolt never did." }
 $apprentice = [regex]::Match($hjson, "ElementalApprenticeStaff: \{[\s\S]+?\n\t\t\t\}").Value
-if ($apprentice -match 'Tooltip: ""' -or $apprentice -notmatch "fires your active element") { throw "The Elemental Apprentice Staff's tooltip was empty: it must say what the staff does." }
+if ($apprentice -match 'Tooltip: ""' -or $apprentice -notmatch "fires your element") { throw "The Elemental Apprentice Staff's tooltip was empty: it must say what the staff does." }
+if ($hjson -match "Grimoire of the Five Elements") { throw "It is the Grimoire of the Four Elements since 2026-10-01." }
 
-# The art: the Grimoire wears the five (the skull rule caught every "Grimoire" first), and the staves
-# of the five elements wear the five in their heads.
+# The art: the Grimoire wears the four (the skull rule caught every "Grimoire" first), and the staves
+# of many elements wear the four in their heads.
 $gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_items.ps1")
 $five = $gen.IndexOf("elseif (`$n -match 'FiveElements')")
-if ($five -lt 0 -or $five -gt $gen.IndexOf("elseif (`$n -match 'Necro|Death|Dead|Lich|Grimoire|Codex')")) { throw "The Grimoire of the Five Elements' cover rule must come before the skull rule." }
-if ($gen -notmatch 'if \(\$n -match ''ElementalSage\|Cataclysm\|HeartOfGaia''\)') { throw "The staves of the five elements must wear the five in their heads (gen_items)." }
+if ($five -lt 0 -or $five -gt $gen.IndexOf("elseif (`$n -match 'Necro|Death|Dead|Lich|Grimoire|Codex')")) { throw "The Grimoire of the Four Elements' cover rule must come before the skull rule." }
+if ($gen -notmatch 'if \(\$n -match ''ElementalSage\|Cataclysm\|HeartOfGaia''\)') { throw "The staves of many elements must wear the four in their heads (gen_items)." }
+if ($gen -notmatch "\`$gems = @\('e0','e1','e2','e3'\); for \(\`$i=0;\`$i -lt 4;\`$i\+\+\)" -or $gen -notmatch "\`$tones = @\('e0','e1','e2','e3'\)") { throw "The Grimoire and the staves' heads carry the four elements." }
 
 Write-Host "Elemental arsenal source smoke test passed."

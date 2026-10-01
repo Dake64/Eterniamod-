@@ -43,7 +43,7 @@ namespace Eternia.Content.Items.Accessories
 
             // Elementalist (the Grimoire's share)
             var elem = player.GetModPlayer<ElementalistPlayer>();
-            elem.AccSwitchCooldownCut += 15;
+            elem.AccMasteryGain += 0.25f;
             elem.AccSurgeBonusTicks += 120;
 
             // Cursed Mage (the Grimoire's share)

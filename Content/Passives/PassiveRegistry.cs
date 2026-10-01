@@ -1504,134 +1504,138 @@ new List<PassiveNode>()
     // Owner, 2026-09-19: "el arbol de pasivas tiene que haber 3 rutas: infinity, elemental y
     // curse; en el elemental poner las afinidades de elementos juntos", then "despues del
     // Elemental Flux esa se divida, 1 para cada elemento". So this branch declares its own
-    // shape (Tier / Requires, see PassiveNode) instead of the lattice:
+    // shape (Tier / Requires, see PassiveNode) instead of the lattice.
     //
-    //   ring 0  Elemental Flux                      the opener
-    //   ring 1  Kindling  Frost Touch  Static Charge  Zephyr  Stone Skin      one per element
-    //   ring 2  Ember Fury  Deep Freeze  Chain Master  Gale Force  Tremor    each needs its own
-    //   ring 3  Pyromancer  Absolute Zero  Tempest  Tempest Winds  Tectonic  first rank
-    //           (each mastery also masters its element's ULTIMATE)
-    //   ring 4  Momentum Shift   -- needs ANY ONE mastery: finish one element and go on
-    //   ring 5  Grand Attunement
-    //   ring 6  Primordial Tide (the Ultimate's node)   ring 7  CATACLYSM (the keystone)
+    // ONE ELEMENT (2026-10-01): the owner chose "que el elementalista se especialice solo en un
+    // elemento", with the four that are the elements -- "fuego agua viento y tierra" -- and the
+    // tree to choose it: the chain you feed most IS your element (ElementalAttunement.Chains,
+    // ElementalistPlayer.ElementFromTree). So the chains run four deep, a specialisation each:
     //
-    // A chain's node needs only the node below it in ITS element, so a Mage specialises in
-    // one element (6 points to its mastery) or spreads across several. Every node feeds the
-    // Elemental affinity; ElementalistPlayer / ElementalAffinityGlobalProjectile read the
-    // element nodes BY NAME, so nothing they do changes. (Until today the five elements were
-    // spokes of their own, padded to twenty each with filler: 160 nodes, and the collision
-    // that crashed the tree.)
+    //   ring 0  Elemental Flux                                   the opener
+    //   ring 1  Kindling     Ripple       Zephyr          Stone Skin       one per element
+    //   ring 2  Ember Fury   Undertow     Gale Force      Tremor           each needs its own
+    //   ring 3  Pyromancer   Frozen Tide  Tempest Winds   Tectonic         (masters its ULTIMATE)
+    //   ring 4  Wildfire     Tidecaller   Eye of the Storm Mountain Heart  (crowns the element)
+    //   ring 5  Elemental Surge  -- needs ANY ONE crown: finish your element and go on
+    //   ring 6  Primordial Tide (the Ultimate's node)   ring 7  AVATAR (the keystone)
+    //
+    // Lightning's chain (Static Charge, Chain Master, Tempest) went with its element, Ice's
+    // (Frost Touch, Deep Freeze, Absolute Zero) became Water's, and the switch's own nodes
+    // (Momentum Shift, Grand Attunement) went with the switch: RetiredPassives hands their points
+    // back. Every node feeds the Elemental affinity (the whole branch: a hundred); the
+    // Elementalist reads the element nodes BY NAME.
     // =================================================
 
     new PassiveNode(
         "Elemental Flux",
-        "Hardmode: swap your element much faster",
+        "+4% magic damage - Elementalist: your element's mastery grows half again as fast",
         2, "Elemental", 4, "", 440, 140
     ) { Tier = 0 },
 
-    // --- Ring 1: the five elements open, side by side, each off Flux ---
+    // --- Ring 1: the four elements open, side by side, each off Flux: the one you feed most is
+    //     your element ---
     new PassiveNode(
         "Kindling",
-        "+6% magic damage",
+        "+6% magic damage - an Elementalist's element is the chain fed most: this one is FIRE",
         1, "Elemental", 3, "Elemental Flux", 40, 140
     ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
-        "Frost Touch",
-        "+6% magic damage",
-        1, "Elemental", 3, "Elemental Flux", 120, 140
-    ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
-    new PassiveNode(
-        "Static Charge",
-        "+6% magic damage",
-        1, "Elemental", 3, "Elemental Flux", 200, 140
+        "Ripple",
+        "+6% magic damage - an Elementalist's element is the chain fed most: this one is WATER",
+        1, "Elemental", 3, "Elemental Flux", 147, 140
     ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Zephyr",
-        "+5% magic damage, -5% mana cost",
-        1, "Elemental", 3, "Elemental Flux", 280, 140
+        "+5% magic damage, -5% mana cost - an Elementalist's element is the chain fed most: this one is WIND",
+        1, "Elemental", 3, "Elemental Flux", 253, 140
     ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
     new PassiveNode(
         "Stone Skin",
-        "+5 defense",
+        "+5 defense - an Elementalist's element is the chain fed most: this one is EARTH",
         1, "Elemental", 3, "Elemental Flux", 360, 140
     ) { Tier = 1, Requires = new[] { "Elemental Flux" } },
 
     // --- Ring 2: the second rank of each element, off its own first ---
     new PassiveNode(
         "Ember Fury",
-        "+8% magic damage - Fire affinity: burn lasts longer",
+        "+8% magic damage - Fire: your burn lasts 6 s, not 4",
         2, "Elemental", 5, "Kindling", 40, 250
     ) { Tier = 2, Requires = new[] { "Kindling" } },
     new PassiveNode(
-        "Deep Freeze",
-        "+10% magic crit - Ice affinity: slows harder",
-        2, "Elemental", 5, "Frost Touch", 120, 250
-    ) { Tier = 2, Requires = new[] { "Frost Touch" } },
-    new PassiveNode(
-        "Chain Master",
-        "+8% magic damage - Lightning affinity: arcs on every hit",
-        2, "Elemental", 5, "Static Charge", 200, 250
-    ) { Tier = 2, Requires = new[] { "Static Charge" } },
+        "Undertow",
+        "+10% magic crit - Water: your chill slows harder (55%, bosses 20%)",
+        2, "Elemental", 5, "Ripple", 147, 250
+    ) { Tier = 2, Requires = new[] { "Ripple" } },
     new PassiveNode(
         "Gale Force",
-        "-10% mana cost - Wind affinity: extra pierce",
-        2, "Elemental", 5, "Zephyr", 280, 250
+        "-10% mana cost - Wind: your spells pierce two more foes, not one",
+        2, "Elemental", 5, "Zephyr", 253, 250
     ) { Tier = 2, Requires = new[] { "Zephyr" } },
     new PassiveNode(
         "Tremor",
-        "+8% magic damage - Earth affinity: bigger rock bursts",
+        "+8% magic damage - Earth: the rock burst reaches 7.5 tiles",
         2, "Elemental", 5, "Stone Skin", 360, 250
     ) { Tier = 2, Requires = new[] { "Stone Skin" } },
 
-    // --- Ring 3: the masteries -- each also masters its element's ULTIMATE (2026-09-24) ---
+    // --- Ring 3: the masteries -- each also masters its element's ULTIMATE ---
     new PassiveNode(
         "Pyromancer",
-        "+10% magic damage - Fire affinity: bigger bonus vs burning foes, and the Inferno hits 30% harder",
+        "+10% magic damage - Fire: +30% against burning foes (not 15%), and the Inferno hits 30% harder",
         3, "Elemental", 7, "Ember Fury", 40, 360
     ) { Tier = 3, Requires = new[] { "Ember Fury" } },
     new PassiveNode(
-        "Absolute Zero",
-        "+8% magic damage - Ice affinity: freezes far more often, and the Blizzard freezes twice as long",
-        3, "Elemental", 7, "Deep Freeze", 120, 360
-    ) { Tier = 3, Requires = new[] { "Deep Freeze" } },
-    new PassiveNode(
-        "Tempest",
-        "+8% magic damage, +8% magic crit - Lightning affinity: an extra arc, and the Thunderstorm strikes 3 more foes",
-        3, "Elemental", 7, "Chain Master", 200, 360
-    ) { Tier = 3, Requires = new[] { "Chain Master" } },
+        "Frozen Tide",
+        "+8% magic damage - Water: one hit in four freezes a lesser foe (not one in eight), and the Tidal Wave freezes twice as long",
+        3, "Elemental", 7, "Undertow", 147, 360
+    ) { Tier = 3, Requires = new[] { "Undertow" } },
     new PassiveNode(
         "Tempest Winds",
-        "+12% magic damage - Wind affinity: even faster projectiles, and the Cyclone reaches 25% further",
-        3, "Elemental", 7, "Gale Force", 280, 360
+        "+12% magic damage - Wind: even faster projectiles, and the Cyclone reaches 25% further",
+        3, "Elemental", 7, "Gale Force", 253, 360
     ) { Tier = 3, Requires = new[] { "Gale Force" } },
     new PassiveNode(
         "Tectonic",
-        "+8 defense, +10% magic damage - Earth affinity: larger explosions, and the Earthquake hits 30% harder",
+        "+8 defense, +10% magic damage - Earth: the rock burst reaches 9 tiles, and the Earthquake hits 30% harder",
         3, "Elemental", 7, "Tremor", 360, 360
     ) { Tier = 3, Requires = new[] { "Tremor" } },
 
-    // --- Ring 4: the merge -- one finished element is enough ---
+    // --- Ring 4: each element's crown (2026-10-01) ---
     new PassiveNode(
-        "Momentum Shift",
-        "Hardmode: swapping element grants a brief magic surge",
-        3, "Elemental", 5, "Pyromancer", 440, 250
-    ) { Tier = 4, RequiresAny = true, Requires = new[] { "Pyromancer", "Absolute Zero", "Tempest", "Tempest Winds", "Tectonic" } },
+        "Wildfire",
+        "+8% magic damage - Fire: a foe that dies burning sets every foe within 8 tiles ablaze",
+        4, "Elemental", 5, "Pyromancer", 40, 470
+    ) { Tier = 4, Requires = new[] { "Pyromancer" } },
+    new PassiveNode(
+        "Tidecaller",
+        "+8% magic damage - Water: two more life a second, and the Tidal Wave heals twice as much",
+        4, "Elemental", 5, "Frozen Tide", 147, 470
+    ) { Tier = 4, Requires = new[] { "Frozen Tide" } },
+    new PassiveNode(
+        "Eye of the Storm",
+        "+8% magic crit - Wind: +10% cast speed, and the Cyclone hits half again as hard",
+        4, "Elemental", 5, "Tempest Winds", 253, 470
+    ) { Tier = 4, Requires = new[] { "Tempest Winds" } },
+    new PassiveNode(
+        "Mountain Heart",
+        "+6 defense - Earth: you take 10% less damage with magic in hand, and the rock burst reaches two more foes",
+        4, "Elemental", 5, "Tectonic", 360, 470
+    ) { Tier = 4, Requires = new[] { "Tectonic" } },
 
-    // --- Ring 5: the summit before the Ultimate's node and Cataclysm ---
+    // --- Ring 5: the merge -- one crowned element is enough ---
     new PassiveNode(
-        "Grand Attunement",
-        "Hardmode: even faster swaps, and the surge is stronger and lasts longer",
-        4, "Elemental", 6, "Momentum Shift", 440, 360
-    ) { Tier = 5, Requires = new[] { "Momentum Shift" } },
+        "Elemental Surge",
+        "+6% magic damage - Elementalist: your Ultimate leaves a SURGE, +20% magic damage for 5 s",
+        4, "Elemental", 6, "Wildfire", 440, 250
+    ) { Tier = 5, RequiresAny = true, Requires = new[] { "Wildfire", "Tidecaller", "Eye of the Storm", "Mountain Heart" } },
 
     // --- Ring 6: the ULTIMATE's own node (2026-09-24, the Elementalist pass). It was the
     // generated path node "Elemental Adept" (+magic power, nothing else): the branch never
-    // touched the Ultimate, the subclass's skill. The padding ends here now; the keystone follows.
+    // touched the Ultimate, the subclass's skill. The padding ends here; the keystone follows.
     new PassiveNode(
         "Primordial Tide",
         "+8% magic damage - Elementalist: every cast charges the Ultimate 25% faster",
-        5, "Elemental", 7, "Grand Attunement", 440, 470
-    ) { Tier = 6, Requires = new[] { "Grand Attunement" } },
+        5, "Elemental", 7, "Elemental Surge", 440, 360
+    ) { Tier = 6, Requires = new[] { "Elemental Surge" } },
 
     // CURSE
 
@@ -2553,6 +2557,18 @@ new List<PassiveNode>()
                 ["Haymaker"] = 5,
                 ["Knockout"] = 6,
                 ["Endless Well"] = 5,
+                // The Elementalist kept ONE element (2026-10-01): Lightning's chain went with its
+                // element, Ice's became Water's (new nodes, new names), the switch's nodes went with
+                // the switch, and CATACLYSM (all five at once) became AVATAR.
+                ["Static Charge"] = 1,
+                ["Chain Master"] = 2,
+                ["Tempest"] = 3,
+                ["Frost Touch"] = 1,
+                ["Deep Freeze"] = 2,
+                ["Absolute Zero"] = 3,
+                ["Momentum Shift"] = 3,
+                ["Grand Attunement"] = 4,
+                ["Cataclysm"] = 6,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -2565,9 +2581,8 @@ new List<PassiveNode>()
             new Dictionary<string, (string Predecessor, int OldCost)>
             {
                 ["Pact of Ruin"] = ("Sovereign of Ruin", 5),
-                // Cataclysm (2026-09-24): bought at 5 behind the generated "Elemental Adept"; the
-                // branch ends in Primordial Tide now, and the keystone costs 6.
-                ["Cataclysm"] = ("Primordial Tide", 5),
+                // (Cataclysm was here from 2026-09-24, bought at 5 behind the generated "Elemental
+                // Adept"; it is retired now, at the 6 it cost since -- RetiredPassives.)
             };
 
         // Removes every retired name from `unlocked` and returns the points owed back for them.
@@ -2775,7 +2790,7 @@ new List<PassiveNode>()
                 "Bow" => "Hawkeye",
                 "Gun" => "Trigger Discipline",
                 "Music" => "Grand Maestro",
-                "Elemental" => "Cataclysm",
+                "Elemental" => "Avatar",
                 "Curse" => "Pact of Ruin",
                 "Infinity" => "Perpetuum",
                 "Arcane" => "Ley Conduit",
@@ -2809,9 +2824,10 @@ new List<PassiveNode>()
                 "Gun" => "KEYSTONE: +28% fire rate, but -14% ranged damage.",
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 // It used to be a flat trade (+25% magic damage, +25% mana cost): nothing in it
-                // touched the elements. Held by ElementalistPlayer now: the name, at last, is what
-                // it does.
-                "Elemental" => "KEYSTONE - CATACLYSM: your Ultimate unleashes all five elements at once, each at 40% -- every burn, freeze, arc, gale and quake.",
+                // touched the elements. Then CATACLYSM, all five Ultimates at once (2026-09-24), until
+                // the Elementalist kept one element (2026-10-01): AVATAR is that element, worn. Held
+                // by ElementalistPlayer and the affinity global.
+                "Elemental" => "KEYSTONE - AVATAR: your Ultimate makes you your element for 6 s. Fire: every hit bursts into flame, a third of it onto the foes around, and burns with Hellfire. Water: every hit heals you (1% of your life, three times a second at most) and freezes a lesser foe one time in three. Wind: a quarter faster casting and running, and two more foes pierced. Earth: +20 defense, and the rock burst reaches six foes.",
                 // It used to be a flat trade (+30% magic damage, -40 max life) any Mage could buy:
                 // nothing in it touched the Corruption. Held by CursedMagePlayer now, and the price
                 // is the Collapse's own drain: "your power and your poison are the same thing".

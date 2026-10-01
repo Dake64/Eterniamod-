@@ -243,24 +243,25 @@ foreach ($set in @(@{ Name = "Attuner"; Src = $attuner }, @{ Name = "Prismatic";
     if ($set.Src -notmatch 'if \(!elem\.IsActiveElementalist\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Elementalist before it touches the loop." }
 }
 if ($attuner -notmatch 'elem\.AccChargeGain \+= 0\.25f;' -or $attuner -notmatch 'elem\.AccChargeRegen \+= 1f;') { throw "Attuner is the charge: every cast charges 25% more, and the charge fills by 1 a second on its own." }
-if ($prismatic -notmatch 'elem\.AccSwitchCooldownCut \+= 20;' -or $prismatic -notmatch 'elem\.AccSurgeBonusTicks \+= 180;') { throw "Prismatic is the flow: swaps far faster, every Surge 3 seconds longer." }
+if ($prismatic -notmatch 'elem\.AccMasteryGain \+= 1f;' -or $prismatic -notmatch 'elem\.AccSurgeBonusTicks \+= 180;') { throw "Prismatic is the mastery: it grows twice as fast, and the Surge after the Ultimate lasts 3 seconds longer (it was the flow -- swaps far faster -- until the switch went, 2026-10-01)." }
 if ($quintessence -notmatch 'elem\.AccUltimateDamage \+= 0\.25f;' -or $quintessence -notmatch 'elem\.AccUltimateRadius \+= 0\.15f;' -or $quintessence -notmatch 'elem\.AccChargeKeep \+= 20f;') { throw "Quintessence is the Ultimate: 25% harder, 15% further, 20 charge left behind." }
 if ($attuner -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Attuner's head is a WRAP: vanilla draws the hair below it (DrawHatHair)." }
 if ($quintessence -notmatch 'ArmorIDs\.Head\.Sets\.DrawFullHair\[Item\.headSlot\] = true;') { throw "Quintessence's head is a CROWN: the whole hair shows under it (DrawFullHair)." }
 if ($attuner -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Attuner is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's and Hexbinder's rung." }
 if ($quintessence -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $quintessence -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Quintessence is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Ruinsworn." }
 if ($gen -notmatch "@\{n='Attuner';[^\n]*helm='turban';" -or $gen -notmatch "    'turban' \{") { throw "Attuner wears the wrapped headcloth (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Quintessence';[^\n]*helm='elementcrown';" -or $gen -notmatch "    'elementcrown' \{") { throw "Quintessence wears the crown of the five (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Quintessence';[^\n]*helm='elementcrown';" -or $gen -notmatch "    'elementcrown' \{") { throw "Quintessence wears the crown of the four (a family of its own in the generator)." }
 $crown = [regex]::Match($gen, "    'elementcrown' \{[\s\S]+?\n    \}").Value
-foreach ($tone in @("E0", "E1", "E2", "E3", "E4")) {
-    if ($crown -notmatch "'$tone'") { throw "The crown of the five must carry every element's crystal (tone $tone)." }
+foreach ($tone in @("E0", "E1", "E2", "E3")) {
+    if ($crown -notmatch "'$tone'") { throw "The crown of the four must carry every element's crystal (tone $tone)." }
 }
+if ($crown -match "'E4'") { throw "The crown carries four elements since 2026-10-01: no fifth crystal." }
 # The crystals are the elements' own colours: the palette's tones and ElementalAttunement.ColorOf agree.
 $numbers = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\ElementalAttunement.cs")
-$tones = [regex]::Match($gen, "E0=\(C '([0-9A-F]{6})'\); E1=\(C '([0-9A-F]{6})'\); E2=\(C '([0-9A-F]{6})'\); E3=\(C '([0-9A-F]{6})'\); E4=\(C '([0-9A-F]{6})'\)")
-if (-not $tones.Success) { throw "gen_armor's palette must carry the five element tones E0-E4." }
-$elements = @("Fire", "Ice", "Lightning", "Wind", "Earth")
-for ($i = 0; $i -lt 5; $i++) {
+$tones = [regex]::Match($gen, "E0=\(C '([0-9A-F]{6})'\); E1=\(C '([0-9A-F]{6})'\); E2=\(C '([0-9A-F]{6})'\); E3=\(C '([0-9A-F]{6})'\)")
+if (-not $tones.Success) { throw "gen_armor's palette must carry the four element tones E0-E3." }
+$elements = @("Fire", "Water", "Wind", "Earth")
+for ($i = 0; $i -lt 4; $i++) {
     $hex = $tones.Groups[$i + 1].Value
     $rgb = "{0}, {1}, {2}" -f [Convert]::ToInt32($hex.Substring(0, 2), 16), [Convert]::ToInt32($hex.Substring(2, 2), 16), [Convert]::ToInt32($hex.Substring(4, 2), 16)
     if ($numbers -notmatch ([regex]::Escape($elements[$i]) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The crown's $($elements[$i]) crystal ($hex) is not the colour ElementalAttunement.ColorOf gives $($elements[$i])." }

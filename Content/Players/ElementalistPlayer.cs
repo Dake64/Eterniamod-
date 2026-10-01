@@ -18,47 +18,56 @@ using Eternia.Content.UI;
 
 namespace Eternia.Content.Players
 {
-    // THE ELEMENTALIST: five elements, one at a time. The active element reshapes every magic
-    // weapon (stats here; on-hit and projectile tweaks in ElementalAffinityGlobalProjectile /
-    // ElementalAffinityGlobalItem); the mode key cycles it; every spell that costs mana fills
-    // the CHARGE and raises that element's MASTERY; full, the skill key unleashes the element's
+    // THE ELEMENTALIST: ONE element (2026-10-01) -- the chain of the Elemental branch you fed most
+    // (ElementFromTree). It reshapes every magic weapon (stats here; on-hit and projectile tweaks
+    // in ElementalAffinityGlobalProjectile / ElementalAffinityGlobalItem); every spell that costs
+    // mana fills the CHARGE and raises your MASTERY; full, the skill key unleashes your element's
     // ULTIMATE. Numbers and words live in ElementalAttunement.
     //
+    // It cycled five elements with the mode key until the owner chose to specialise it; the
+    // switch, its rest and the surge each switch gave are gone. The surge is the Ultimate's now
+    // (Elemental Surge), and the keystone AVATAR makes you your element for a few seconds.
+    //
     // Both keys were read in PostUpdate until 2026-09-24 -- for every copy of every Elementalist
-    // on the client, so your Z ran the others' Ultimates on your screen (an Earthquake struck
-    // from there) -- and the Ultimate had a key of its own (Z). The keys are read in
-    // ProcessTriggers now, where only the owner reads them, and the Ultimate is the Class Skill.
+    // on the client, so your key ran the others' Ultimates on your screen -- and the Ultimate had
+    // a key of its own (Z). The skill key is read in ProcessTriggers, where only the owner reads
+    // it, and the Ultimate is the Class Skill.
     //
     // A failed press SAYS why (a silent key reads as "the key is broken"): on cooldown, not
     // enough charge.
     public class ElementalistPlayer : ModPlayer
     {
         // =================================================
-        // ELEMENTS (Fire / Ice / Lightning / Wind / Earth)
+        // YOUR ELEMENT AND ITS MASTERY
         // =================================================
 
-        // Casts made in each element: its MASTERY (a level every fifty, up to ten).
+        // Casts made in each element: its MASTERY. Only your element's grows; the others keep what
+        // a save carried in, so a Soul Reforge into another chain finds it where it was.
         public int FireAffinity;
-        public int IceAffinity;
-        public int LightningAffinity;
+        public int WaterAffinity;
         public int WindAffinity;
         public int EarthAffinity;
 
-        public int FireLevel => ElementalAttunement.LevelOf(FireAffinity);
-        public int IceLevel => ElementalAttunement.LevelOf(IceAffinity);
-        public int LightningLevel => ElementalAttunement.LevelOf(LightningAffinity);
-        public int WindLevel => ElementalAttunement.LevelOf(WindAffinity);
-        public int EarthLevel => ElementalAttunement.LevelOf(EarthAffinity);
+        // Your element, read from the tree every tick (ResetEffects).
+        public int Element { get; private set; }
 
-        // Element indices: 0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth.
-        public int CurrentElement;
+        public string ElementName => ElementalAttunement.Names[Element];
 
-        // Hardmode switching mechanic: a short cooldown between swaps (reduced by the
-        // Elemental Mastery nodes) and a temporary magic surge on swap (Momentum Shift).
-        public int SwitchTimer;
+        public int MasteryLevel => LevelOf(Element);
+
+        // The fraction of a cast the mastery bonuses leave over, carried to the next cast.
+        private float masteryRemainder;
+
+        // =================================================
+        // THE SURGE AND THE AVATAR (both start at an Ultimate)
+        // =================================================
+
         public int SurgeTimer;
+        public int AvatarTimer;
 
-        private const int BaseSwitchCooldown = 45; // 0.75s
+        public bool Avatar => AvatarTimer > 0;
+
+        private int avatarHealCooldown;
 
         // =================================================
         // CHARGE (the Ultimate's fuel)
@@ -70,26 +79,18 @@ namespace Eternia.Content.Players
 
         public bool ChargeFull => ElementCharge >= MaxElementCharge;
 
-        public readonly string[] Elements =
-        {
-            "Fire",
-            "Ice",
-            "Lightning",
-            "Wind",
-            "Earth"
-        };
-
         // --- Equipment hooks (reset every frame; the tree, sets and accessories re-apply them) --
-        //   * AccSwitchCooldownCut -- ticks off the switch's rest;
-        //   * AccSurgeBonusTicks   -- ticks on the swap surge;
-        //   * AccChargeGain        -- every cast charges this much more (0.2 = a fifth);
-        //   * AccChargeRegen       -- charge a second, filling on its own;
-        //   * AccUltimateDamage    -- the Ultimate hits this much harder;
-        //   * AccUltimateRadius    -- the Ultimate reaches this much further;
-        //   * AccChargeKeep        -- charge an Ultimate leaves behind (never more than half).
-        // The keys are read in ProcessTriggers, BEFORE this tick's ResetEffects: an Ultimate
+        //   * AccMasteryGain     -- every cast counts this much more toward your mastery (0.5 =
+        //                           half again);
+        //   * AccSurgeBonusTicks -- ticks on the surge after an Ultimate;
+        //   * AccChargeGain      -- every cast charges this much more (0.2 = a fifth);
+        //   * AccChargeRegen     -- charge a second, filling on its own;
+        //   * AccUltimateDamage  -- the Ultimate hits this much harder;
+        //   * AccUltimateRadius  -- the Ultimate reaches this much further;
+        //   * AccChargeKeep      -- charge an Ultimate leaves behind (never more than half).
+        // The skill key is read in ProcessTriggers, BEFORE this tick's ResetEffects: an Ultimate
         // fired there still sees the hooks the equipment set on the tick before.
-        public int AccSwitchCooldownCut;
+        public float AccMasteryGain;
         public int AccSurgeBonusTicks;
         public float AccChargeGain;
         public float AccChargeRegen;
@@ -99,20 +100,57 @@ namespace Eternia.Content.Players
 
         public override void ResetEffects()
         {
-            AccSwitchCooldownCut = 0;
+            AccMasteryGain = 0f;
             AccSurgeBonusTicks = 0;
             AccChargeGain = 0f;
             AccChargeRegen = 0f;
             AccUltimateDamage = 0f;
             AccUltimateRadius = 0f;
             AccChargeKeep = 0f;
+
+            Element = ElementFromTree();
+        }
+
+        // The chain of the Elemental branch with the most nodes bought; a tie goes to the chain
+        // you bought into first (UnlockedPassives keeps the order). With none bought, Fire.
+        public int ElementFromTree()
+        {
+            var stats = Player.GetModPlayer<EterniaStatsPlayer>();
+            SoulId soul = Player.GetModPlayer<EterniaPlayer>().ActiveSoul;
+
+            int best = ElementalAttunement.Fire;
+            int bestCount = 0;
+            int bestFirst = int.MaxValue;
+
+            for (int e = 0; e < ElementalAttunement.Count; e++)
+            {
+                int count = 0;
+                int first = int.MaxValue;
+
+                foreach (string node in ElementalAttunement.Chains[e])
+                {
+                    int at = stats.UnlockedPassives.IndexOf(node);
+
+                    if (at >= 0 && PassiveRegistry.IsPassiveAllowedForSoul(soul, node))
+                    {
+                        count++;
+                        first = System.Math.Min(first, at);
+                    }
+                }
+
+                if (count > bestCount || (count > 0 && count == bestCount && first < bestFirst))
+                {
+                    best = e;
+                    bestCount = count;
+                    bestFirst = first;
+                }
+            }
+
+            return best;
         }
 
         // =================================================
-        // ELEMENTAL AFFINITY (the subclass mechanic)
-        // While promoted, the active element modifies practically every magic weapon:
-        // the on-hit / projectile effects live in ElementalAffinityGlobalProjectile and
-        // ElementalAffinityGlobalItem; the passive stat effects live here.
+        // YOUR ELEMENT ON YOU (on-hit and projectile tweaks live in the affinity globals)
         // =================================================
 
         public override void PostUpdateEquips()
@@ -126,34 +164,55 @@ namespace Eternia.Content.Players
                 Player.HeldItem != null &&
                 Player.HeldItem.DamageType.CountsAsClass(DamageClass.Magic);
 
-            switch (CurrentElement)
+            switch (Element)
             {
-                case 0: // Fire: more magic damage.
-                    Player.GetDamage(DamageClass.Magic) += 0.12f;
+                case ElementalAttunement.Fire:
+                    Player.GetDamage(DamageClass.Magic) += ElementalAttunement.FireDamage;
                     break;
 
-                case 3: // Wind: cheaper, faster casting.
-                    Player.manaCost -= 0.15f;
-                    Player.GetAttackSpeed(DamageClass.Magic) += 0.15f;
-                    break;
-
-                case 4: // Earth: defensive while wielding magic.
+                case ElementalAttunement.Water:
+                    // Staying alive: a life a second with magic in hand, two more with Tidecaller.
                     if (holdingMagic)
                     {
-                        Player.statDefense += 12;
-                        Player.noKnockback = true;
+                        Player.lifeRegen += ElementalAttunement.WaterRegen
+                            + (HasElementNode("Tidecaller") ? ElementalAttunement.TidecallerRegen : 0);
                     }
                     break;
 
-                // Ice (1) and Lightning (2) are on-hit affinities (see the global
-                // projectile), so they add no passive stat here.
+                case ElementalAttunement.Wind:
+                    float haste = Avatar ? ElementalAttunement.AvatarWindHaste : 0f;
+                    Player.manaCost -= ElementalAttunement.WindManaCost;
+                    Player.GetAttackSpeed(DamageClass.Magic) += ElementalAttunement.WindCastSpeed + haste
+                        + (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCastSpeed : 0f);
+                    Player.moveSpeed += ElementalAttunement.WindMoveSpeed + haste;
+                    break;
+
+                case ElementalAttunement.Earth:
+                    if (holdingMagic)
+                    {
+                        Player.statDefense += ElementalAttunement.EarthDefense + (Avatar ? ElementalAttunement.AvatarEarthDefense : 0);
+                        Player.noKnockback = true;
+
+                        if (HasElementNode("Mountain Heart"))
+                        {
+                            Player.endurance += ElementalAttunement.MountainEndurance;
+                        }
+                    }
+                    break;
             }
 
-            // Momentum Shift's swap surge: a temporary magic-damage boost, and the body shows it.
+            // Elemental Surge: the Ultimate's afterglow, and the body shows it.
             if (SurgeTimer > 0)
             {
-                Player.GetDamage(DamageClass.Magic) += SurgeAmount();
+                Player.GetDamage(DamageClass.Magic) += ElementalAttunement.SurgeDamage;
                 Player.armorEffectDrawShadowSubtle = true;
+            }
+
+            // AVATAR: you are your element, and it shows.
+            if (Avatar)
+            {
+                Player.armorEffectDrawShadow = true;
+                Player.armorEffectDrawOutlines = true;
             }
         }
 
@@ -165,17 +224,25 @@ namespace Eternia.Content.Players
         {
             if (!IsActiveElementalist())
             {
+                SurgeTimer = 0;
+                AvatarTimer = 0;
                 return;
-            }
-
-            if (SwitchTimer > 0)
-            {
-                SwitchTimer--;
             }
 
             if (SurgeTimer > 0)
             {
                 SurgeTimer--;
+            }
+
+            if (avatarHealCooldown > 0)
+            {
+                avatarHealCooldown--;
+            }
+
+            if (AvatarTimer > 0)
+            {
+                AvatarTimer--;
+                AvatarAura();
             }
 
             // The charge that fills on its own (the equipment's AccChargeRegen): the owner's, a
@@ -188,15 +255,30 @@ namespace Eternia.Content.Players
             // The owner's body carries a ready Ultimate: the element swirls around you.
             if (Player.whoAmI == Main.myPlayer && ChargeFull && Main.rand.NextBool(5))
             {
-                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(CurrentElement));
+                Dust d = Dust.NewDustDirect(Player.position, Player.width, Player.height, ElementDust(Element));
                 d.noGravity = true;
                 d.velocity = Main.rand.NextVector2Circular(1.5f, 1.5f);
                 d.scale = 1.1f;
             }
         }
 
+        // The AVATAR's body: the element pours off you, on every client.
+        private void AvatarAura()
+        {
+            Color color = ElementColor(Element);
+            Lighting.AddLight(Player.Center, color.ToVector3() * 0.6f);
+
+            if (Main.rand.NextBool(2))
+            {
+                Dust d = Dust.NewDustDirect(Player.position - new Vector2(4f, 4f), Player.width + 8, Player.height + 8, ElementDust(Element));
+                d.noGravity = true;
+                d.velocity = new Vector2(Main.rand.NextFloat(-1.2f, 1.2f), Main.rand.NextFloat(-2.4f, -0.6f));
+                d.scale = 1.35f;
+            }
+        }
+
         // =================================================
-        // THE KEYS: the mode key cycles, the skill key unleashes
+        // THE KEY: the skill key unleashes
         // =================================================
 
         public override void ProcessTriggers(TriggersSet triggersSet)
@@ -206,54 +288,10 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            if (EterniaKeybinds.ChangeNote.JustPressed)
-            {
-                TrySwitch();
-            }
-
             if (EterniaKeybinds.SkillKey.JustPressed)
             {
                 TryUltimate();
             }
-        }
-
-        // CHANGE ELEMENT (short cooldown; Elemental Mastery nodes speed it up)
-        private void TrySwitch()
-        {
-            if (SwitchTimer > 0)
-            {
-                SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
-                return;
-            }
-
-            CurrentElement++;
-
-            if (CurrentElement >= Elements.Length)
-            {
-                CurrentElement = 0;
-            }
-
-            SwitchTimer = SwitchCooldown();
-
-            // Momentum Shift: a brief magic surge on swap.
-            if (HasElementNode("Momentum Shift"))
-            {
-                SurgeTimer = SurgeDuration();
-
-                CombatText.NewText(
-                    Player.Hitbox,
-                    Color.White,
-                    "SURGE!"
-                );
-            }
-
-            CombatText.NewText(
-                Player.Hitbox,
-                ElementColor(CurrentElement),
-                Elements[CurrentElement]
-            );
-
-            ParticleBursts.Ring(Player.Center, ElementColor(CurrentElement), 6f, 40f, 16, 1);
         }
 
         public static Color ElementColor(int element)
@@ -265,11 +303,10 @@ namespace Eternia.Content.Players
         {
             return element switch
             {
-                0 => DustID.Torch,
-                1 => DustID.IceTorch,
-                2 => DustID.Electric,
-                3 => DustID.Cloud,
-                4 => DustID.Dirt,
+                ElementalAttunement.Fire => DustID.Torch,
+                ElementalAttunement.Water => DustID.Water,
+                ElementalAttunement.Wind => DustID.Cloud,
+                ElementalAttunement.Earth => DustID.Dirt,
                 _ => DustID.Torch
             };
         }
@@ -285,8 +322,8 @@ namespace Eternia.Content.Players
                 "Elementalist";
         }
 
-        // Whether an element sub-branch node is invested. Used by the affinity globals
-        // to supercharge the active element in Hardmode (longer burns, more arcs, etc.).
+        // Whether an Elemental node is invested. The affinity globals and the Ultimate read the
+        // element nodes by name.
         public bool HasElementNode(string node)
         {
             var soul = Player.GetModPlayer<EterniaPlayer>();
@@ -295,51 +332,9 @@ namespace Eternia.Content.Players
             return stats.HasActivePassive(soul.ActiveSoul, node);
         }
 
-        // Elemental Mastery (Hardmode): faster swaps + the swap surge.
-        private int SwitchCooldown()
-        {
-            int cd = BaseSwitchCooldown;
-
-            if (HasElementNode("Elemental Flux"))
-            {
-                cd -= 20;
-            }
-
-            if (HasElementNode("Grand Attunement"))
-            {
-                cd -= 15;
-            }
-
-            // Attunement accessories let you flow between elements faster.
-            cd -= AccSwitchCooldownCut;
-
-            // The elements stop resisting the change of hands:
-            //   DEEPENED  (Plantera)  switching costs half as long.
-            //   PERFECTED (Moon Lord) no cooldown at all -- you flow between all five freely,
-            //                         which is the whole point of being an Elementalist.
-            int tier = MechanicTier.Current();
-
-            if (tier >= MechanicTier.Perfected)
-            {
-                return 0;
-            }
-
-            if (tier >= MechanicTier.Deepened)
-            {
-                cd /= 2;
-            }
-
-            return System.Math.Max(8, cd);
-        }
-
         private int SurgeDuration()
         {
-            return (HasElementNode("Grand Attunement") ? 300 : 180) + AccSurgeBonusTicks;
-        }
-
-        private float SurgeAmount()
-        {
-            return HasElementNode("Grand Attunement") ? 0.25f : 0.15f;
+            return ElementalAttunement.SurgeTicks + AccSurgeBonusTicks;
         }
 
         // =================================================
@@ -358,7 +353,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            GainAffinity(CurrentElement);
+            GainMastery();
             GainCharge(ElementalAttunement.ChargeForCast(item.mana) * ChargeGain());
         }
 
@@ -396,124 +391,103 @@ namespace Eternia.Content.Players
             ElementCharge = System.Math.Clamp(AccChargeKeep, 0f, MaxElementCharge / 2f);
         }
 
-        // =================================================
-        // AFFINITY (mastery)
-        // =================================================
-
-        public bool GainAffinity()
-        {
-            return GainAffinity(CurrentElement);
-        }
-
-        public bool GainAffinity(int element)
+        // A cast counts toward your element's mastery: one, and more with Elemental Flux and the
+        // equipment (AccMasteryGain); a fraction carries to the next cast.
+        public bool GainMastery()
         {
             if (!IsActiveElementalist())
             {
                 return false;
             }
 
+            masteryRemainder += 1f + AccMasteryGain
+                + (HasElementNode("Elemental Flux") ? ElementalAttunement.FluxMasteryGain : 0f);
+
+            int whole = (int)masteryRemainder;
+            masteryRemainder -= whole;
+            AddCasts(Element, whole);
+
+            return true;
+        }
+
+        private void AddCasts(int element, int casts)
+        {
             switch (element)
             {
-                case 0:
-                    FireAffinity++;
-                    return true;
-
-                case 1:
-                    IceAffinity++;
-                    return true;
-
-                case 2:
-                    LightningAffinity++;
-                    return true;
-
-                case 3:
-                    WindAffinity++;
-                    return true;
-
-                case 4:
-                    EarthAffinity++;
-                    return true;
+                case ElementalAttunement.Fire:
+                    FireAffinity += casts;
+                    break;
+                case ElementalAttunement.Water:
+                    WaterAffinity += casts;
+                    break;
+                case ElementalAttunement.Wind:
+                    WindAffinity += casts;
+                    break;
+                case ElementalAttunement.Earth:
+                    EarthAffinity += casts;
+                    break;
             }
+        }
 
-            return false;
+        public int CastsOf(int element)
+        {
+            return element switch
+            {
+                ElementalAttunement.Fire => FireAffinity,
+                ElementalAttunement.Water => WaterAffinity,
+                ElementalAttunement.Wind => WindAffinity,
+                ElementalAttunement.Earth => EarthAffinity,
+                _ => 0,
+            };
         }
 
         public int LevelOf(int element)
         {
-            return element switch
-            {
-                0 => FireLevel,
-                1 => IceLevel,
-                2 => LightningLevel,
-                3 => WindLevel,
-                4 => EarthLevel,
-                _ => 1,
-            };
+            return ElementalAttunement.LevelOf(CastsOf(element));
         }
 
-        // =================================================
-        // ELEMENT
-        // =================================================
-
-        public string GetCurrentElement()
+        // AVATAR in Water: a hit heals you, three times a second at most. The owner's.
+        public void TryAvatarHeal()
         {
-            return Elements[CurrentElement];
+            if (!Avatar || avatarHealCooldown > 0 || Player.whoAmI != Main.myPlayer)
+            {
+                return;
+            }
+
+            avatarHealCooldown = ElementalAttunement.AvatarHealEvery;
+            Player.Heal(System.Math.Max(1, (int)(Player.statLifeMax2 * ElementalAttunement.AvatarHeal)));
         }
+
+        // =================================================
+        // SAVE / LOAD
+        // =================================================
 
         public override void SaveData(TagCompound tag)
         {
             tag["FireAffinity"] = FireAffinity;
-            tag["IceAffinity"] = IceAffinity;
-            tag["LightningAffinity"] = LightningAffinity;
+            tag["WaterAffinity"] = WaterAffinity;
             tag["WindAffinity"] = WindAffinity;
             tag["EarthAffinity"] = EarthAffinity;
-            tag["CurrentElement"] = CurrentElement;
         }
 
+        // The element is the tree's now: the saved CurrentElement and Lightning's mastery are left
+        // behind. Ice's mastery is Water's (a save from before 2026-10-01 carries IceAffinity).
         public override void LoadData(TagCompound tag)
         {
-            FireAffinity =
-                tag.ContainsKey("FireAffinity")
-                    ? tag.GetInt("FireAffinity")
-                    : 0;
-
-            IceAffinity =
-                tag.ContainsKey("IceAffinity")
-                    ? tag.GetInt("IceAffinity")
-                    : 0;
-
-            LightningAffinity =
-                tag.ContainsKey("LightningAffinity")
-                    ? tag.GetInt("LightningAffinity")
-                    : 0;
-
-            WindAffinity =
-                tag.ContainsKey("WindAffinity")
-                    ? tag.GetInt("WindAffinity")
-                    : 0;
-
-            EarthAffinity =
-                tag.ContainsKey("EarthAffinity")
-                    ? tag.GetInt("EarthAffinity")
-                    : 0;
-
-            CurrentElement =
-                tag.ContainsKey("CurrentElement")
-                    ? tag.GetInt("CurrentElement")
-                    : 0;
-
-            if (CurrentElement < 0 ||
-                CurrentElement >= Elements.Length)
-            {
-                CurrentElement = 0;
-            }
+            FireAffinity = tag.ContainsKey("FireAffinity") ? tag.GetInt("FireAffinity") : 0;
+            WaterAffinity = tag.ContainsKey("WaterAffinity") ? tag.GetInt("WaterAffinity")
+                : tag.ContainsKey("IceAffinity") ? tag.GetInt("IceAffinity") : 0;
+            WindAffinity = tag.ContainsKey("WindAffinity") ? tag.GetInt("WindAffinity") : 0;
+            EarthAffinity = tag.ContainsKey("EarthAffinity") ? tag.GetInt("EarthAffinity") : 0;
         }
 
-        // Death empties the charge and ends the surge: no Ultimate waiting at the spawn point.
+        // Death empties the charge and ends the surge and the avatar: no Ultimate waiting at the
+        // spawn point.
         public override void Kill(double damage, int hitDirection, bool pvp, Terraria.DataStructures.PlayerDeathReason damageSource)
         {
             ElementCharge = 0f;
             SurgeTimer = 0;
+            AvatarTimer = 0;
         }
 
         // =================================================
@@ -533,7 +507,7 @@ namespace Eternia.Content.Players
 
             if (!ChargeFull)
             {
-                Announce($"CHARGE {(int)ElementCharge}/{MaxElementCharge}", ElementColor(CurrentElement));
+                Announce($"CHARGE {(int)ElementCharge}/{MaxElementCharge}", ElementColor(Element));
                 SoundEngine.PlaySound(SoundID.MenuClose, Player.position);
                 return;
             }
@@ -541,63 +515,75 @@ namespace Eternia.Content.Players
             Ultimate();
         }
 
-        // The active element's Ultimate -- with the keystone CATACLYSM, all five at once: real
-        // damage to everything around you, grown by each element's mastery and the tier, plus the
-        // element's own effect. The owner strikes (the strikes sync themselves); every client plays
-        // the ceremony.
+        // Your element's Ultimate: real damage to everything around you, grown by your mastery and
+        // the tier, plus the element's own effect. The owner strikes (the strikes sync themselves)
+        // and heals; every client plays the ceremony; every ally a Tidal Wave reaches heals itself.
         public void Ultimate()
         {
-            int element = CurrentElement;
+            int element = Element;
             int tier = MechanicTier.Current();
-            bool cataclysm = HasElementNode(PassiveRegistry.KeystoneName("Elemental"));
+            bool avatar = HasElementNode(PassiveRegistry.KeystoneName("Elemental"));
 
-            float reach = ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius);
-            float windReach = ReachOf(ElementalAttunement.Wind, reach);
+            float reach = ReachOf(element, ElementalAttunement.UltimateRadius * ElementalAttunement.RadiusMult(tier) * (1f + AccUltimateRadius));
+            float heal = element == ElementalAttunement.Water ? TideHealShare() : 0f;
 
             Player.GetModPlayer<SkillPlayer>().SetCooldown(ElementalAttunement.UltimateRest);
             ConsumeCharge();
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                // CATACLYSM: every element, each at its own mastery and 40% of its weight.
-                float share = cataclysm ? ElementalAttunement.CataclysmShare : 1f;
+                Unleash(element, UltimateDamageOf(element, tier), reach);
 
-                for (int e = 0; e < Elements.Length; e++)
+                if (heal > 0f)
                 {
-                    if (cataclysm || e == element)
-                    {
-                        Unleash(e, UltimateDamageOf(e, tier, share), ReachOf(e, reach));
-                    }
+                    Player.Heal(System.Math.Max(1, (int)(Player.statLifeMax2 * heal)));
                 }
             }
 
-            UltimateCeremony(element, cataclysm, reach, windReach);
+            // Elemental Surge: the Ultimate's afterglow. AVATAR: your element, for a while.
+            if (HasElementNode("Elemental Surge"))
+            {
+                SurgeTimer = SurgeDuration();
+            }
+
+            if (avatar)
+            {
+                AvatarTimer = ElementalAttunement.AvatarTicks;
+            }
+
+            UltimateCeremony(element, avatar, reach);
 
             if (Player.whoAmI == Main.myPlayer)
             {
-                ElementalAttunementUI.FireUltimate(element, tier, LevelOf(element), cataclysm, Player.Center);
+                ElementalAttunementUI.FireUltimate(element, tier, LevelOf(element), avatar, Player.Center);
 
                 // The other clients see the same Ultimate on their copy of you (MP sync).
                 if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
-                    SendUltimate(Mod, Player.whoAmI, element, cataclysm, reach, windReach, ignoreClient: -1);
+                    SendUltimate(Mod, Player.whoAmI, element, avatar, reach, heal, ignoreClient: -1);
                 }
             }
         }
 
-        // An element's Ultimate damage: its own mastery and the tier, the equipment, and the share
-        // of its weight it comes out at (all of it, or CATACLYSM's 40%).
-        private int UltimateDamageOf(int element, int tier, float share)
+        // The Ultimate's damage: your mastery and the tier, and the equipment.
+        private int UltimateDamageOf(int element, int tier)
         {
-            return (int)(ElementalAttunement.UltimateDamage(LevelOf(element), tier) * (1f + AccUltimateDamage) * share);
+            return (int)(ElementalAttunement.UltimateDamage(LevelOf(element), tier) * (1f + AccUltimateDamage));
         }
 
-        // An element's reach: the Ultimate's, and Tempest Winds carries the Cyclone further.
+        // The Ultimate's reach: the tier's and the equipment's; Tempest Winds carries the Cyclone
+        // further.
         private float ReachOf(int element, float reach)
         {
             return element == ElementalAttunement.Wind && HasElementNode("Tempest Winds")
                 ? reach * ElementalAttunement.TempestWindsReach
                 : reach;
+        }
+
+        // The share of their max life a Tidal Wave gives back: a tenth, a fifth with Tidecaller.
+        private float TideHealShare()
+        {
+            return ElementalAttunement.TideHeal * (HasElementNode("Tidecaller") ? ElementalAttunement.TidecallerHealMult : 1);
         }
 
         private void Unleash(int element, int damage, float radius)
@@ -607,11 +593,8 @@ namespace Eternia.Content.Players
                 case ElementalAttunement.Fire:
                     Inferno(damage, radius);
                     break;
-                case ElementalAttunement.Ice:
-                    Blizzard(damage, radius);
-                    break;
-                case ElementalAttunement.Lightning:
-                    Thunderstorm(damage, radius);
+                case ElementalAttunement.Water:
+                    TidalWave(damage, radius);
                     break;
                 case ElementalAttunement.Wind:
                     Cyclone(damage, radius);
@@ -634,7 +617,9 @@ namespace Eternia.Content.Players
             npc.SimpleStrikeNPC(damage, npc.Center.X < Player.Center.X ? -1 : 1, false, 0f, DamageClass.Magic);
         }
 
-        // INFERNO: everything in reach struck and set ablaze with Hellfire. Pyromancer: 30% harder.
+        // INFERNO: everything in reach struck and set ablaze with Hellfire; a boss takes half again
+        // as much (the boss Ultimate, since the Thunderstorm went with Lightning). Pyromancer: 30%
+        // harder.
         private void Inferno(int damage, float radius)
         {
             if (HasElementNode("Pyromancer"))
@@ -649,16 +634,17 @@ namespace Eternia.Content.Players
                     continue;
                 }
 
-                Strike(npc, damage);
+                Strike(npc, npc.boss ? (int)(damage * ElementalAttunement.InfernoBossMult) : damage);
                 npc.AddBuff(BuffID.OnFire3, ElementalAttunement.InfernoBurnTicks);
             }
         }
 
-        // BLIZZARD: everything in reach struck and frostbitten; lesser foes frozen solid, bosses
-        // chilled deep. Absolute Zero: the freeze and the chill hold twice as long.
-        private void Blizzard(int damage, float radius)
+        // TIDAL WAVE: everything in reach struck, soaked and frostbitten; lesser foes frozen solid,
+        // bosses chilled deep. Frozen Tide: the freeze and the chill hold twice as long. (The heal
+        // is the Ultimate's: yours here, every ally's on its own client.)
+        private void TidalWave(int damage, float radius)
         {
-            int hold = HasElementNode("Absolute Zero") ? ElementalAttunement.AbsoluteZeroHoldMult : 1;
+            int hold = HasElementNode("Frozen Tide") ? ElementalAttunement.FrozenTideHoldMult : 1;
 
             foreach (NPC npc in Main.ActiveNPCs)
             {
@@ -668,55 +654,27 @@ namespace Eternia.Content.Players
                 }
 
                 Strike(npc, damage);
-                npc.AddBuff(BuffID.Frostburn2, ElementalAttunement.BlizzardFrostbiteTicks);
+                npc.AddBuff(BuffID.Wet, ElementalAttunement.TideSoakTicks);
+                npc.AddBuff(BuffID.Frostburn2, ElementalAttunement.TideFrostbiteTicks);
 
                 if (npc.boss)
                 {
-                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.BlizzardChillTicks * hold);
+                    ElementalStatusGlobalNPC.Chill(npc, deep: true, ElementalAttunement.TideChillTicks * hold);
                 }
                 else
                 {
-                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.BlizzardFreezeTicks * hold);
+                    ElementalStatusGlobalNPC.Freeze(npc, ElementalAttunement.TideFreezeTicks * hold);
                 }
-            }
-        }
-
-        // THUNDERSTORM: the nearest foes in reach, struck hard -- the single-target Ultimate.
-        // Tempest: three more foes struck.
-        private void Thunderstorm(int damage, float radius)
-        {
-            int count = ElementalAttunement.ThunderTargets
-                + (HasElementNode("Tempest") ? ElementalAttunement.TempestExtraTargets : 0);
-
-            var targets = new System.Collections.Generic.List<NPC>();
-
-            foreach (NPC npc in Main.ActiveNPCs)
-            {
-                if (InReach(npc, radius))
-                {
-                    targets.Add(npc);
-                }
-            }
-
-            targets.Sort((a, b) =>
-                Vector2.DistanceSquared(Player.Center, a.Center).CompareTo(Vector2.DistanceSquared(Player.Center, b.Center)));
-
-            int struck = (int)(damage * ElementalAttunement.ThunderMult);
-
-            for (int i = 0; i < targets.Count && i < count; i++)
-            {
-                Strike(targets[i], struck);
-
-                ParticleBursts.Flash(targets[i].Center, ElementColor(ElementalAttunement.Lightning), 1, 3, 12);
-                ParticleBursts.Sparks(targets[i].Center, ElementColor(ElementalAttunement.Lightning), 12, 9f, 20);
             }
         }
 
         // CYCLONE: everything in reach struck; lesser foes blasted away and confused; you run
-        // faster for a while. Tempest Winds: it reaches 25% further (ReachOf).
+        // faster for a while. Tempest Winds: it reaches 25% further (ReachOf). Eye of the Storm:
+        // half again as hard.
         private void Cyclone(int damage, float radius)
         {
-            int struck = (int)(damage * ElementalAttunement.CycloneMult);
+            int struck = (int)(damage * ElementalAttunement.CycloneMult
+                * (HasElementNode("Eye of the Storm") ? ElementalAttunement.EyeCycloneMult : 1f));
 
             foreach (NPC npc in Main.ActiveNPCs)
             {
@@ -762,32 +720,15 @@ namespace Eternia.Content.Players
 
         // The world side of the Ultimate, on every client: the element's sound, the ring thrown
         // out to the Ultimate's own edge (you SEE the reach), the element's particles, the word.
-        // CATACLYSM throws all five rings, one after another, and says its own name.
-        private void UltimateCeremony(int element, bool cataclysm, float reach, float windReach)
+        // AVATAR adds a white flash and its own word.
+        private void UltimateCeremony(int element, bool avatar, float reach)
         {
-            if (cataclysm)
-            {
-                SoundEngine.PlaySound(SoundID.Item74 with { Volume = 0.9f, Pitch = -0.4f }, Player.Center);
-                SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.7f, Pitch = -0.3f }, Player.Center);
-
-                ParticleBursts.Flash(Player.Center, Color.White, 1, 6, 22);
-
-                for (int e = 0; e < Elements.Length; e++)
-                {
-                    ElementBurst(e, e == ElementalAttunement.Wind ? windReach : reach, 24 + 6 * e, 12);
-                }
-
-                Announce(PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant(), Color.White);
-                return;
-            }
-
             Color color = ElementColor(element);
 
             SoundStyle sound = element switch
             {
                 ElementalAttunement.Fire => SoundID.Item74,
-                ElementalAttunement.Ice => SoundID.Item28,
-                ElementalAttunement.Lightning => SoundID.Item122,
+                ElementalAttunement.Water => SoundID.Item21,
                 ElementalAttunement.Wind => SoundID.Item43,
                 _ => SoundID.Item14,
             };
@@ -795,12 +736,19 @@ namespace Eternia.Content.Players
             SoundEngine.PlaySound(sound with { Volume = 0.9f, Pitch = -0.2f }, Player.Center);
 
             ParticleBursts.Flash(Player.Center, color, 1, 5, 18);
-            ElementBurst(element, element == ElementalAttunement.Wind ? windReach : reach, 30, 24);
+            ElementBurst(element, reach, 30, 24);
 
             Announce(ElementalAttunement.UltimateNames[element], color);
+
+            if (avatar)
+            {
+                SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.6f, Pitch = -0.3f }, Player.Center);
+                ParticleBursts.Flash(Player.Center, Color.White, 1, 6, 22);
+                Announce(PassiveRegistry.KeystoneName("Elemental").ToUpperInvariant(), Color.Lerp(color, Color.White, 0.5f));
+            }
         }
 
-        // One element's burst around you: its ring out to its reach, its sparks, its particles and
+        // Your element's burst around you: its ring out to its reach, its sparks, its particles and
         // its dust.
         private void ElementBurst(int element, float radius, int ringLife, int amount)
         {
@@ -813,7 +761,7 @@ namespace Eternia.Content.Players
             {
                 ParticleBursts.Puff(Player.Center, new Color(120, 90, 60), 10, 50);
             }
-            else if (element == ElementalAttunement.Wind)
+            else if (element == ElementalAttunement.Wind || element == ElementalAttunement.Water)
             {
                 ParticleBursts.Motes(Player.Center, color, 18, 40f, 40);
             }
@@ -828,30 +776,46 @@ namespace Eternia.Content.Players
         }
 
         // --- Multiplayer: the Ultimate on every screen -----------------------------------------
-        // The owner strikes (the strikes sync themselves) and sends the element, whether it was a
-        // CATACLYSM, and the reach (the Cyclone's apart: Tempest Winds carries it further); the
-        // server relays; every other copy plays the same ceremony. A remote copy never strikes.
-        public static void SendUltimate(Mod mod, int who, int element, bool cataclysm, float reach, float windReach, int ignoreClient)
+        // The owner strikes (the strikes sync themselves) and sends the element, whether AVATAR
+        // came with it, the reach and the share of life a Tidal Wave gives back; the server
+        // relays; every other copy plays the same ceremony, and every client whose player the
+        // wave reaches heals it. A remote copy never strikes.
+        public static void SendUltimate(Mod mod, int who, int element, bool avatar, float reach, float heal, int ignoreClient)
         {
             ModPacket packet = mod.GetPacket();
             packet.Write((byte)EterniaMessageType.ElementalUltimate);
             packet.Write((byte)who);
             packet.Write((byte)element);
-            packet.Write(cataclysm);
+            packet.Write(avatar);
             packet.Write(reach);
-            packet.Write(windReach);
+            packet.Write(heal);
             packet.Send(-1, ignoreClient);
         }
 
-        public void ReceiveUltimate(int element, bool cataclysm, float reach, float windReach)
+        public void ReceiveUltimate(int element, bool avatar, float reach, float heal)
         {
-            if (Player.whoAmI == Main.myPlayer || element < 0 || element >= Elements.Length)
+            if (Player.whoAmI == Main.myPlayer || element < 0 || element >= ElementalAttunement.Count)
             {
                 return;
             }
 
-            CurrentElement = element;
-            UltimateCeremony(element, cataclysm, reach, windReach);
+            if (avatar)
+            {
+                AvatarTimer = ElementalAttunement.AvatarTicks;
+            }
+
+            UltimateCeremony(element, avatar, reach);
+
+            // A Tidal Wave heals every ally it reaches: each client its own player.
+            if (heal > 0f && Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                Player me = Main.LocalPlayer;
+
+                if (me.active && !me.dead && Vector2.Distance(me.Center, Player.Center) <= reach)
+                {
+                    me.Heal(System.Math.Max(1, (int)(me.statLifeMax2 * heal)));
+                }
+            }
         }
 
         // Dramatic = bigger, bolder combat text that flies up over the player -- impossible

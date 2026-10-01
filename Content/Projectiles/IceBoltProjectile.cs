@@ -59,7 +59,7 @@ namespace Eternia.Content.Projectiles
 
             int frostTime = 180;
 
-            if (elementalist.IceLevel >= 3)
+            if (elementalist.LevelOf(ElementalAttunement.Water) >= 3)
             {
                 frostTime += 60;
             }
@@ -68,9 +68,9 @@ namespace Eternia.Content.Projectiles
                 BuffID.Frostburn,
                 frostTime);
 
-            // The chill, deeper from Ice level 2. It was a one-time cut of the target's velocity,
+            // The chill, deeper from Water mastery 2 (Ice's until 2026-10-01). It was a one-time cut of the target's velocity,
             // which its AI set back on the next tick: no slow at all.
-            ElementalStatusGlobalNPC.Chill(target, deep: elementalist.IceLevel >= 2, ElementalAttunement.ChillTicks);
+            ElementalStatusGlobalNPC.Chill(target, deep: elementalist.LevelOf(ElementalAttunement.Water) >= 2, ElementalAttunement.ChillTicks);
 
             // (The charge and the mastery come from casting now -- ElementalistPlayer.OnConsumeMana.)
         }

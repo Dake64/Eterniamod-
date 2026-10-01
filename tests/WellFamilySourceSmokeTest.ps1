@@ -54,14 +54,14 @@ foreach ($pin in @(
     @{ S = $coven; N = "BoundlessCovenant"; P = 'mage\.AccBrimDamage \+= 0\.05f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.20f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'player\.statManaMax2 \+= 60;' },
-    @{ S = $coven; N = "BoundlessCovenant"; P = 'elem\.AccSwitchCooldownCut \+= 15;' },
+    @{ S = $coven; N = "BoundlessCovenant"; P = 'elem\.AccMasteryGain \+= 0\.25f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'BaseCorruption \+= 35;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = 'necro\.AccReserveMult \*= 0\.80f;' },
     @{ S = $coven; N = "BoundlessCovenant"; P = "// The covenant's own\s*mage\.AccOverloadPower \+= 0\.10f;" })) {
     if ($pin.S -notmatch $pin.P) { throw "$($pin.N) must carry '$($pin.P)' (the sum of its parts, plus its own)." }
 }
 # The Grimoire's own numbers, so the Covenant's copy of them stays a copy.
-if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $grim -notmatch 'player\.statManaMax2 \+= 60;' -or $grim -notmatch 'elem\.AccSwitchCooldownCut \+= 15;' -or $grim -notmatch 'BaseCorruption \+= 35;') {
+if ($grim -notmatch 'player\.GetDamage\(DamageClass\.Magic\) \+= 0\.14f;' -or $grim -notmatch 'player\.statManaMax2 \+= 60;' -or $grim -notmatch 'elem\.AccMasteryGain \+= 0\.25f;' -or $grim -notmatch 'BaseCorruption \+= 35;') {
     throw "The Eternal Grimoire changed; the Boundless Covenant copies its share -- update both."
 }
 

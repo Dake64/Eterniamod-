@@ -47,7 +47,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.7) -- what works, honestly
+STATE OF THE MOD (0.8) -- what works, honestly
 - READY: FIVE subclasses, three Warrior and two Mage. The SWORDSMAN (Crimson Trail, the bleed
   subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
@@ -63,9 +63,8 @@ STATE OF THE MOD (0.7) -- what works, honestly
   Necromancer, Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
-  The ELEMENTALIST is the furthest along: its whole pass is in (the mechanic, the tree, an armour
-  ladder, an accessory family, the arsenal) -- you can play it now, but its numbers are still
-  being balanced.
+  The ELEMENTALIST is being reworked: ONE element of four -- Fire, Water, Wind or Earth --
+  chosen by the tree (the chain you feed most); you can play it now, but it is still changing.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
@@ -75,6 +74,13 @@ STATE OF THE MOD (0.7) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.8 (2026-10-01)
+- The ELEMENTALIST, reworked (in progress): ONE element, chosen by the tree -- the chain you feed
+  most is your element: Fire, Water, Wind or Earth (Ice became Water, Lightning is gone; no more
+  switching, the points come back). Four-deep chains, each crowned; your Ultimate is your
+  element's (a new TIDAL WAVE heals you and your allies, the Inferno hits bosses harder); mastery
+  over hours; the keystone AVATAR makes you your element for 6 s. Earth's rock burst strikes the
+  nearest three, not every foe around.
 0.7 (2026-10-01)
 - The CURSED MAGE is FINISHED, reworked idea by idea: five subclasses are ready. Tell us in the
   Discord what still needs fixing.

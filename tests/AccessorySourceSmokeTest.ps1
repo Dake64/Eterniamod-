@@ -87,8 +87,8 @@ $mechanicHooks = @{
     "Wardstone"          = "AccGuardGainMult"
     "AdamantCovenant"    = "AccRetaliationMult"
     # Mage
-    "AttunementCharm"    = "AccSwitchCooldownCut"
-    "ElementalPrism"     = "AccSwitchCooldownCut"
+    "AttunementCharm"    = "AccChargeGain"
+    "ElementalPrism"     = "AccMasteryGain"
     "PrimalConvergence"  = "AccSurgeBonusTicks"
     "ElementalNexus"     = "AccUltimateRadius"
     "PrimordialCovenant" = "AccUltimateDamage"
@@ -127,7 +127,7 @@ $playerHooks = @{
     "WarriorBleedPlayer"     = @("AccBleedingTargetDamage", "AccBleedDurationBonus")
     "SwordsmanSkillPlayer"   = @("AccExecutionDamageMult", "AccExecutionKillRefund")
     "GuardianPlayer"         = @("AccAuraDamage", "AccAuraRadius", "AccAuraPulseMult", "AccGuardGainMult", "AccBastionDurationMult", "AccRetaliationMult", "AccRetaliationRadiusMult")
-    "ElementalistPlayer"     = @("AccSwitchCooldownCut", "AccSurgeBonusTicks", "AccChargeGain", "AccChargeRegen", "AccUltimateDamage", "AccUltimateRadius", "AccChargeKeep")
+    "ElementalistPlayer"     = @("AccMasteryGain", "AccSurgeBonusTicks", "AccChargeGain", "AccChargeRegen", "AccUltimateDamage", "AccUltimateRadius", "AccChargeKeep")
     "NecromancerPlayer"      = @("AccReserveMult", "AccManaDrainMult")
     "CursedMagePlayer"       = @("AccRegrowSpeed", "AccEnergyRegen", "AccBurstPower", "AccBurstDuration", "AccBurstRefund", "AccCollapseHeadroom", "CurseSpeed", "CurseHealing", "CurseLife", "CurseDefense")
 }

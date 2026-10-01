@@ -17,6 +17,60 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-01 - El Elementalista, un solo elemento (se abre la 0.8)
+
+- El dueño eligió el Elementalista como siguiente ("Elementalista (Recomendado)"). El repaso
+  encontró: la Tierra rota en grupos (la mitad del golpe a TODO enemigo a 6 casillas, con cualquier
+  arma mágica: en una manada o en los segmentos de un gusano, varias veces cualquier otro
+  elemento); el THUNDERSTORM apuntaba a los 5 más cercanos y no al jefe; la carga sin arsenal
+  propio; la maestría llena en minutos; CATACLYSM, que dejaba sin sentido elegir elemento; y los
+  saltos y ráfagas que golpeaban bichos.
+- Tenía dos ideas, todos los elementos con una tecla o uno solo, y eligió "Un solo elemento" con
+  "fuego agua viento y tierra" (el Hielo pasa a Agua y el Rayo se va). Para elegirlo escogió "Con
+  el árbol": tu elemento es la cadena de la rama Elemental en la que más inviertes (un empate se
+  lo lleva la que compraste primero; sin ninguna, Fuego). Aprobó la propuesta ("Sí, hazlo").
+- Mecánica (`ElementalAttunement`, `ElementalistPlayer`): Fire 0, Water 1, Wind 2, Earth 3;
+  `ElementFromTree()` cada tick; sin cambio de elemento (la tecla N ya no hace nada para él).
+  - Fuego: +12 % de daño mágico, quema y +15 % a lo que arde (Pyromancer +30 %).
+  - Agua: empapa (Wet), Frostburn, el frío que ralentiza (Undertow más), congela a un menor 1 de
+    cada 8 (Frozen Tide 1 de 4) y da 1 de vida por segundo con magia en la mano.
+  - Viento: -15 % de maná, +15 % de lanzamiento, +10 % de movimiento, proyectiles más rápidos y
+    +1 de penetración.
+  - Tierra: +12 de defensa, sin retroceso, y la ráfaga a los 3 más cercanos (era a todos).
+  - La maestría: el nivel L pide 50 x L x (L - 1) lanzamientos (4,500 para el 10).
+- Ultimates: INFERNO (los jefes reciben un 50 % más), TIDAL WAVE (nuevo: congela a los menores,
+  enfría a los jefes y cura un 10 % de la vida a ti y a cada aliado que alcanza; en multijugador
+  cada cliente cura a su jugador), CYCLONE y EARTHQUAKE. El THUNDERSTORM se va con el Rayo.
+- Árbol: Elemental Flux (la maestría crece un 50 % más rápido), cuatro cadenas de cuatro
+  (Kindling/Ember Fury/Pyromancer/Wildfire, Ripple/Undertow/Frozen Tide/Tidecaller,
+  Zephyr/Gale Force/Tempest Winds/Eye of the Storm, Stone Skin/Tremor/Tectonic/Mountain Heart),
+  Elemental Surge (el Ultimate deja +20 % de daño mágico 5 s), Primordial Tide y la keystone
+  AVATAR: 6 s siendo tu elemento. Fuego: cada golpe estalla (un tercio alrededor) y Hellfire.
+  Agua: cura un 1 % (tres veces por segundo como máximo) y congela 1 de cada 3. Viento: +25 % de
+  lanzamiento y de carrera y +2 de penetración. Tierra: +20 de defensa y la ráfaga a 6.
+  RetiredPassives devuelve los puntos de las cadenas del Rayo y del Hielo, de Momentum Shift, de
+  Grand Attunement y de Cataclysm (6).
+- Equipo: lo que aceleraba el cambio ahora acelera la maestría (AccMasteryGain): el Prism y el
+  Nexus +50 %, el Primordial Covenant +75 %, el Eternal Grimoire y los otros dos pactos +25 %, y el
+  set Prismatic el doble. Con los niveles (Plantera, Moon Lord), la carga es un 20 % y un 40 % más
+  rápida.
+- Bastones: el Spark Rod pasa a Fuego, el Storm Orb a Viento y el Boreal y el Glacial a Agua. Los
+  bastones de varios elementos disparan tu elemento o recorren los cuatro. FIVEFOLD pasa a
+  FOURFOLD (cada cuarto lanzamiento, los cuatro al 40 %; MagicDps lo cuenta como +15 %). El
+  Grimoire of the Five Elements pasa a "of the Four Elements" (la clase conserva el nombre, así que
+  los saves conservan el libro).
+- Arte: gen_items con cuatro tonos (el Grimorio, las cabezas del Sage, del Cataclysm y del Heart of
+  Gaia, el Prism, el Nexus, y el pentáculo del Covenant, con el espíritu en blanco arriba) y
+  gen_armor con la corona de Quintessence de cuatro cristales. Solo cambiaron esos 8 sprites.
+- El Eternal te dice tu elemento cuando lee tu alma, y la ceremonia del Despertar lo explica.
+  Textos en el hjson con el procedimiento de la copia de HEAD.
+- Se abre la 0.8 (la 0.7 está publicada): build.txt, STATE OF THE MOD (0.8), una entrada 0.8 en los
+  dos CHANGELOG y las notas en changelog.txt. Workshop: 7639/7900.
+- Pruebas reescritas: ElementalAttunement, ElementalAffinity, ElementalBranches,
+  ElementalistPersistence y ElementalArsenal; además ElementFamily, Hex/WellFamily,
+  SubclassArmor, Accessory, Armor, MagicDps, PassiveRuntimeEffects y SubclassRuntimeGating.
+  178/178. Pendiente: la guía (ES + EN) y jugarlo.
+
 ## 2026-10-01 - #mod-news: el Mago Maldito terminado, con su póster
 
 - El dueño: "en mod news no pondras lo nuevo?". Con su sí, un post nuevo en #mod-news (mensaje

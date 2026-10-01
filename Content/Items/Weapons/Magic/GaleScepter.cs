@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     // Wind tier. Craftable. Fires an air blade that pierces.
     public class GaleScepter : ElementalStaff
     {
-        public override int Element => 3;
+        public override int Element => 2;
 
         public override void SetDefaults() =>
             SetElementalDefaults(19, 22, 7, ItemRarityID.Green, 14f);

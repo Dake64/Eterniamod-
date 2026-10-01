@@ -520,8 +520,13 @@ namespace Eternia.Content.Players
             // MAGE PASSIVES
             // =====================================================
 
-            // --- Elemental sub-branches (pre-Hardmode magic bonuses; the Hardmode
-            //     affinity synergies live in the affinity globals) ---
+            // --- The Elemental branch's plain Mage share: it works for any Mage, before the
+            //     promotion too. What each node does to the Elementalist's ONE element (2026-10-01:
+            //     the chain fed most) lives in ElementalistPlayer and the affinity globals ---
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Elemental Flux"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.04f;
+            }
             // Fire
             if (HasActivePassive(soulPlayer.ActiveSoul, "Kindling"))
             {
@@ -535,32 +540,26 @@ namespace Eternia.Content.Players
             {
                 Player.GetDamage(DamageClass.Magic) += 0.10f;
             }
-            // Ice
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Frost Touch"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Wildfire"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.08f;
+            }
+            // Water (Ice's chain until 2026-10-01)
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Ripple"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.06f;
             }
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Deep Freeze"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Undertow"))
             {
                 Player.GetCritChance(DamageClass.Magic) += 10f;
             }
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Absolute Zero"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Frozen Tide"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.08f;
             }
-            // Lightning
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Static Charge"))
-            {
-                Player.GetDamage(DamageClass.Magic) += 0.06f;
-            }
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Chain Master"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Tidecaller"))
             {
                 Player.GetDamage(DamageClass.Magic) += 0.08f;
-            }
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Tempest"))
-            {
-                Player.GetDamage(DamageClass.Magic) += 0.08f;
-                Player.GetCritChance(DamageClass.Magic) += 8f;
             }
             // Wind
             if (HasActivePassive(soulPlayer.ActiveSoul, "Zephyr"))
@@ -576,6 +575,10 @@ namespace Eternia.Content.Players
             {
                 Player.GetDamage(DamageClass.Magic) += 0.12f;
             }
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Eye of the Storm"))
+            {
+                Player.GetCritChance(DamageClass.Magic) += 8f;
+            }
             // Earth
             if (HasActivePassive(soulPlayer.ActiveSoul, "Stone Skin"))
             {
@@ -589,6 +592,17 @@ namespace Eternia.Content.Players
             {
                 Player.statDefense += 8;
                 Player.GetDamage(DamageClass.Magic) += 0.10f;
+            }
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Mountain Heart"))
+            {
+                Player.statDefense += 6;
+            }
+
+            // The merge (2026-10-01): its plain Mage share; the surge after the Ultimate is read by
+            // ElementalistPlayer.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Elemental Surge"))
+            {
+                Player.GetDamage(DamageClass.Magic) += 0.06f;
             }
 
             // The Ultimate's node (2026-09-24): its plain Mage share; the faster charge is read by

@@ -36,7 +36,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Element switching is far faster, and every Surge lasts 3 seconds longer";
+            player.setBonus = "Your element's mastery grows twice as fast, and the Surge after your Ultimate lasts 3 seconds longer";
 
             var elem = player.GetModPlayer<ElementalistPlayer>();
 
@@ -45,7 +45,7 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            elem.AccSwitchCooldownCut += 20;
+            elem.AccMasteryGain += 1f;
             elem.AccSurgeBonusTicks += 180;
         }
 

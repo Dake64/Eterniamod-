@@ -961,8 +961,8 @@ namespace Eternia.Content.UI
                         var elem = player.GetModPlayer<ElementalistPlayer>();
 
                         return elem.ChargeFull
-                            ? $"{ElementalAttunement.UltimateNames[elem.CurrentElement]}: the {elem.GetCurrentElement()} Ultimate is ready"
-                            : $"Cast any spell to charge the {elem.GetCurrentElement()} Ultimate ({(int)elem.ElementCharge}/{ElementalistPlayer.MaxElementCharge})";
+                            ? $"{ElementalAttunement.UltimateNames[elem.Element]}: the {elem.ElementName} Ultimate is ready"
+                            : $"Cast any spell to charge the {elem.ElementName} Ultimate ({(int)elem.ElementCharge}/{ElementalistPlayer.MaxElementCharge})";
                     case "Cursed Mage":
                         var cursed = player.GetModPlayer<CursedMagePlayer>();
 
@@ -1030,7 +1030,7 @@ namespace Eternia.Content.UI
                 "Gunner" => "Hit the sweet spot for Dead Eye",
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
-                "Elementalist" => "Five elements, one at a time, and the Ultimate each one charges",
+                "Elementalist" => "One element, the chain you fed, and the Ultimate it charges",
                 "Cursed Mage" => "Corruption: power and poison, and the Burst that unleashes it",
                 "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
@@ -1145,7 +1145,7 @@ namespace Eternia.Content.UI
 
                     case "Elementalist":
                         var elementalist = player.GetModPlayer<ElementalistPlayer>();
-                        return $"{elementalist.GetCurrentElement()} Lv.{elementalist.LevelOf(elementalist.CurrentElement)}, charge {(int)elementalist.ElementCharge}/{ElementalistPlayer.MaxElementCharge}";
+                        return $"{elementalist.ElementName} Lv.{elementalist.MasteryLevel}, charge {(int)elementalist.ElementCharge}/{ElementalistPlayer.MaxElementCharge}";
                     case "Cursed Mage":
                         var cursedLoad = player.GetModPlayer<CursedMagePlayer>();
                         return $"Corruption {cursedLoad.TotalCorruption}/{CursedCorruption.Max}"

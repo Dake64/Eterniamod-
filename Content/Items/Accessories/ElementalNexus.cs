@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Accessories
 {
     // Post-Plantera: the Elemental Prism and the Primal Convergence set into ONE crystal -- the
     // whole element family on a single slot. What both gave (the Charm counted once): +16% magic
-    // damage and 40 mana, the swap almost instant, every Surge 4 seconds longer, every cast
+    // damage and 40 mana, the mastery half again as fast, every Surge 4 seconds longer, every cast
     // charging the Ultimate a tenth more. And what neither had: the Ultimate reaches a fifth
     // further -- the first piece to pull that hook. Two slots become one; that is the reward.
     // Refuses every piece it absorbs (ElementFamily).
@@ -25,12 +25,11 @@ namespace Eternia.Content.Items.Accessories
 
             // The Charm's share, once
             player.GetDamage(DamageClass.Magic) += 0.05f;
-            elem.AccSwitchCooldownCut += 10;
             elem.AccChargeGain += 0.10f;
 
             // The Prism's share
             player.GetDamage(DamageClass.Magic) += 0.04f;
-            elem.AccSwitchCooldownCut += 15;
+            elem.AccMasteryGain += 0.5f;
 
             // The Convergence's share
             player.GetDamage(DamageClass.Magic) += 0.07f;

@@ -37,7 +37,7 @@ if ($activeElementalist -notmatch "GetModPlayer<EterniaPlayer>\(\)" -or
     throw "ElementalistPlayer.IsActiveElementalist should require an equipped Mage class Soul, not only a subclass name."
 }
 
-foreach ($method in @("GainCharge", "GainAffinity")) {
+foreach ($method in @("GainCharge", "GainMastery")) {
     $pattern = "public bool $method[\s\S]*?if \(!IsActiveElementalist\(\)\)"
 
     if ($elementalist -notmatch $pattern) {
@@ -55,14 +55,14 @@ foreach ($projectileName in @(
         throw "$projectileName should stop OnHitNPC subclass effects when the owner is no longer Elementalist."
     }
 
-    if ($projectile -match "elementalist\.(FireAffinity|IceAffinity|LightningAffinity)\+\+") {
-        throw "$projectileName should use ElementalistPlayer.GainAffinity instead of mutating affinity fields directly."
+    if ($projectile -match "elementalist\.(FireAffinity|WaterAffinity|WindAffinity|EarthAffinity)\+\+") {
+        throw "$projectileName should use ElementalistPlayer.GainMastery instead of mutating mastery fields directly."
     }
 }
 
 $elementalStaff = Get-Content -Raw (Join-Path $contentRoot "Items\Weapons\Magic\ElementalApprenticeStaff.cs")
-if ($elementalStaff -match "elementalist\.(FireAffinity|IceAffinity|LightningAffinity)\+\+") {
-    throw "ElementalApprenticeStaff should use ElementalistPlayer.GainAffinity instead of mutating affinity fields directly."
+if ($elementalStaff -match "elementalist\.(FireAffinity|WaterAffinity|WindAffinity|EarthAffinity)\+\+") {
+    throw "ElementalApprenticeStaff should use ElementalistPlayer.GainMastery instead of mutating mastery fields directly."
 }
 
 if ($virtuoso -notmatch "public bool IsActiveVirtuoso\(") {

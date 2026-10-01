@@ -15,9 +15,10 @@ namespace Eternia.Content.Items.Weapons.Magic
     // them (they are magic weapons, not subclass-locked); the Elemental Affinity mechanic modifies
     // them in Hardmode once promoted.
     //
-    // Element: 0 Fire, 1 Ice, 2 Lightning, 3 Wind, 4 Earth. Use -1 for the staves of the five
-    // elements, which fire the player's ACTIVE element -- or, when the caster is not a promoted
-    // Elementalist, each of the five in turn.
+    // Element: 0 Fire, 1 Water, 2 Wind, 3 Earth (ElementalAttunement; Ice became Water and
+    // Lightning went on 2026-10-01). Use -1 for the staves of many elements, which fire the
+    // Elementalist's ONE element -- or, when the caster is not a promoted Elementalist, each of the
+    // four in turn.
     public abstract class ElementalStaff : ModItem
     {
         public abstract int Element { get; }
@@ -25,19 +26,19 @@ namespace Eternia.Content.Items.Weapons.Magic
         // The staff's own signature (ElementalSignature), carried by every bolt it fires.
         public virtual int Signature => ElementalSignature.None;
 
-        // ATTUNED staves carry the signature of the active element's hardmode staff instead.
+        // ATTUNED staves carry the signature of the element's hardmode staff instead.
         public virtual bool Attuned => false;
 
-        // FIVEFOLD staves loose all five elements on every fifth cast.
-        public virtual bool Fivefold => false;
+        // FOURFOLD staves loose all four elements on every fourth cast.
+        public virtual bool Fourfold => false;
 
         // The signature line's name and text, for the staves whose signature is not one of the
         // bolt's (the attuned and fivefold ones say what they do themselves).
         public virtual string SignatureName => ElementalSignature.NameOf(Signature);
         public virtual string SignatureText => ElementalSignature.TextOf(Signature);
 
-        // The next of the five, for a caster who is not an Elementalist; and the casts made, for
-        // the fifth. Both on the staff itself, on the caster's client (Shoot runs only there).
+        // The next of the four, for a caster who is not an Elementalist; and the casts made, for
+        // the fourth. Both on the staff itself, on the caster's client (Shoot runs only there).
         private int cycle = -1;
         private int casts;
 
@@ -83,14 +84,14 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             int bolt = ModContent.ProjectileType<Eternia.Content.Projectiles.ElementalArsenalBolt>();
 
-            // FIVEFOLD: the fifth cast looses all five elements in a fan, each at a share of the hit.
-            if (Fivefold && ++casts % ElementalSignature.FivefoldEvery == 0)
+            // FOURFOLD: the fourth cast looses all four elements in a fan, each at a share of the hit.
+            if (Fourfold && ++casts % ElementalSignature.FourfoldEvery == 0)
             {
-                int share = System.Math.Max(1, (int)(damage * ElementalSignature.FivefoldShare));
+                int share = System.Math.Max(1, (int)(damage * ElementalSignature.FourfoldShare));
 
-                for (int e = 0; e < 5; e++)
+                for (int e = 0; e < ElementalAttunement.Count; e++)
                 {
-                    Vector2 spread = velocity.RotatedBy(MathHelper.ToRadians(-12f + 6f * e));
+                    Vector2 spread = velocity.RotatedBy(MathHelper.ToRadians(-9f + 6f * e));
                     Projectile.NewProjectile(source, position, spread, bolt, share, knockback, player.whoAmI, e, SignatureFor(e));
                 }
 
@@ -119,8 +120,8 @@ namespace Eternia.Content.Items.Weapons.Magic
             return Attuned ? ElementalSignature.OfElement(element) : Signature;
         }
 
-        // Fixed-element staves return their element; the staves of the five elements (Element < 0)
-        // fire the promoted Elementalist's active element, or the next of the five otherwise.
+        // Fixed-element staves return their element; the staves of many elements (Element < 0) fire
+        // the promoted Elementalist's element, or the next of the four otherwise.
         protected virtual int ResolveElement(Player player)
         {
             if (Element >= 0)
@@ -132,10 +133,10 @@ namespace Eternia.Content.Items.Weapons.Magic
 
             if (ele.IsActiveElementalist())
             {
-                return ele.CurrentElement;
+                return ele.Element;
             }
 
-            cycle = (cycle + 1) % 5;
+            cycle = (cycle + 1) % ElementalAttunement.Count;
             return cycle;
         }
 
@@ -154,7 +155,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             else
             {
                 tooltips.Add(new TooltipLine(Mod, "EterniaElement",
-                    "FIVE ELEMENTS - an Elementalist's active element; anyone else's, each of the five in turn")
+                    "FOUR ELEMENTS - an Elementalist's own element; anyone else's, each of the four in turn")
                 {
                     OverrideColor = new Color(235, 225, 255)
                 });

@@ -7,7 +7,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     // rock pillars and gave the Granite Core's puff).
     public class SeismicScepter : ElementalStaff
     {
-        public override int Element => 4;
+        public override int Element => 3;
 
         public override int Signature => ElementalSignature.Aftershock;
 
