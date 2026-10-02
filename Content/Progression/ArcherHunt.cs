@@ -76,6 +76,30 @@ namespace Eternia.Content.Progression
         public const float DistanceBonus = 0.40f;
         public const float MarksmanDistance = 1.5f;
 
+        // --- THE BOW BRANCH: what each node adds to the hunt (PassiveRegistry's cards) ----------
+        public const float BowPrecisionVelocity = 1.10f;   // Bow Precision: arrows fly 10% faster
+        public const float EagleEyeRegen = 1.5f;           // Eagle Eye: patience half again as fast
+        public const float HunterInstinctFocus = 22f;      // Hunter Instinct: a foe felled fills 22
+        public const float VolleyBonus = 0.25f;            // Volley: +25% to a foe at full health
+        public const float HuntersMarkPreyBonus = 0.10f;   // Hunter's Mark: the prey's share 20%, not 10%
+        public const float TrackerPreyFocus = 8f;          // Tracker: 8 a strike on the prey, not 5
+        public const float SteadyHandsLoss = 0.5f;         // Steady Hands: a blow rattles half as much
+        public const float KeenTalonsTurn = 2f;            // Keen Talons: the eye's arrows bend twice as hard...
+        public const float KeenTalonsSeekRange = 800f;     // ...from 50 tiles, not 40
+        public const int LongWatchTicks = 60;              // Long Watch: the Hawk's Eye a second longer
+        public const float PursuitJumpRange = 720f;        // Tireless Pursuit: the mark jumps 45 tiles, not 30...
+        public const float PursuitFocus = 15f;             // ...and fills 15 as it jumps
+        public const int ExposedPreyArmorPen = 15;         // Exposed Prey: your arrows ignore 15 of its defense
+        public const float FullDrawMult = 2f;              // Full Draw: the bar's own bonus doubled
+        public const float FlurrySpeed = 1.15f;            // Flurry: inside the eye, bows shoot 15% faster
+        public const int UnblinkingRest = 420;             // Unblinking: the key rests 7 s after the eye, not 10
+        public const float SkySovereignPerfect = 0.15f;    // Sky Sovereign: another +15% on every Perfect Shot
+
+        // LEGEND OF THE HUNT (the keystone): every eighth Perfect Shot is Legendary (above), and a
+        // prey felled inside the Hawk's Eye keeps it open a second longer -- three at most an eye.
+        public const int LegendFallTicks = 60;
+        public const int LegendMaxTicks = 180;
+
         public static readonly Color HuntColor = new Color(255, 200, 90);
         public static readonly Color EyeColor = new Color(255, 150, 60);
 

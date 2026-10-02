@@ -82,7 +82,10 @@ $expectedCounts = @{
     # Bastion, the Retaliation, the reflect) replaced the generated path filler after Last
     # Bastion, so that branch too is hand-written to the keystone.
     "List<PassiveNode> WarriorPassives"  = 81
-    "List<PassiveNode> RangerPassives"   = 32
+    # Ranger = Energy(8) + Bow(19, written to the keystone in the Archer pass on 2026-10-02: eleven
+    #          authored hunt nodes replaced the generated path filler after Volley) + Gun(8)
+    #          + Music(8) = 43.
+    "List<PassiveNode> RangerPassives"   = 43
     # Mage = Elemental(19: Flux/Momentum Shift/Grand Attunement + the five elements' three
     #        nodes each, one branch since 2026-09-19, + Primordial Tide, the Ultimate's node
     #        that replaced the path node on 2026-09-24) + Curse(19, written to the keystone in

@@ -10,6 +10,9 @@ $ErrorActionPreference = "Stop"
 #   * The Perfect Shot's gold showed only on the archer's own screen: it travels with the arrow.
 #   * The keystone made every eighth Perfect Shot Legendary and its card did not say so.
 #   * A bunny or a town NPC within twelve tiles stopped the patience: critters and friends never count.
+#   * The Bow branch was eight nodes with stale cards, then eleven generated path nodes and HAWKEYE,
+#     a flat trade. It is written to the keystone now: nineteen nodes, each a plain Ranger bonus and
+#     one turn of the hunt, and LEGEND OF THE HUNT at the top (section 8).
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
@@ -78,15 +81,15 @@ if ($find -notmatch "Vector2\.Distance\(Main\.MouseWorld, npc\.Center\)" -or $fi
     throw "The prey is the foe nearest your cursor (within MarkPickRadius of it, MarkRange of you) -- a foe that can be chased, never a critter."
 }
 $onHit = Get-Block $player "public override void OnHitNPCWithProj("
-if ($onHit -notmatch "if \(target\.whoAmI == Prey && !Eye\)\s*\{\s*AddFocus\(ArcherHunt\.PreyFocus \* AccFocusRegenMult\);" -or
-    $onHit -notmatch "if \(target\.whoAmI == Prey\)\s*\{\s*Jump\(target\);") {
+if ($onHit -notmatch 'if \(target\.whoAmI == Prey && !Eye\)\s*\{\s*AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult\);' -or
+    $onHit -notmatch "if \(target\.whoAmI == Prey\)\s*\{[\s\S]*?Jump\(target\);") {
     throw "THE HUNT: every arrow that strikes the prey fills the bar (never inside the Hawk's Eye), and a fallen prey's mark jumps."
 }
 $jump = Get-Block $player "private void Jump(NPC from)"
 if ($jump -notmatch "ArcherHunt\.JumpRange" -or $jump -notmatch "npc\.CanBeChasedBy\(\)" -or $jump -notmatch "SetPrey\(next\);") { throw "The mark jumps to the nearest foe within JumpRange." }
 $open = Get-Block $player "private void OpenEye()"
 if ($open -notmatch "int ticks = ArcherHunt\.EyeTicksFor\(AccEyeBonusTicks\);" -or $open -notmatch "Focus = 0f;" -or
-    $open -notmatch "SetCooldown\(ticks \+ ArcherHunt\.EyeRest\)" -or $open -notmatch "SendHunt\(Mod, Player\.whoAmI, HuntEye, ticks, ignoreClient: -1\)") {
+    $open -notmatch "SetCooldown\(ticks \+ rest\)" -or $open -notmatch "SendHunt\(Mod, Player\.whoAmI, HuntEye, ticks, ignoreClient: -1\)") {
     throw "The Hawk's Eye: its seconds (the tiers' and the gear's on top), the bar spent, the key resting until EyeRest after it closes, and every client told."
 }
 if ((Const "EyeTicks") -ne 300 -or (Const "EyeRest") -ne 600 -or $numbers -notmatch "return EyeTicks \+ System\.Math\.Max\(0, bonusTicks\);") {
@@ -106,7 +109,7 @@ if ($damage -notmatch "damage \*= ArcherHunt\.LegendaryDamage \+ AccPerfectDamag
     throw "A Perfect Shot hits PerfectDamage harder (Storm of Arrows more), a Legendary LegendaryDamage."
 }
 $crit = Get-Block $player "public override void ModifyWeaponCrit(Item item, ref float crit)"
-if ($crit -notmatch "crit \+= ArcherHunt\.LegendaryCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.PerfectCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.HighCrit;") {
+if ($crit -notmatch "crit \+= ArcherHunt\.LegendaryCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.PerfectCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.HighCrit \* FullDraw\(\);") {
     throw "A Perfect Shot is a crit far more often (a Legendary more still), and a high bar adds its own."
 }
 if ((Const "PerfectDamage") -ne 1.35 -or (Const "StormPerfectDamage") -ne 1.55 -or (Const "LegendaryDamage") -ne 1.8 -or (Const "PerfectCrit") -ne 25 -or (Const "LegendaryCrit") -ne 50 -or (Const "LegendaryEvery") -ne 8) {
@@ -167,7 +170,7 @@ if ($reticle -notmatch "class ArcherPreyGlobalNPC : GlobalNPC" -or $reticle -not
     throw "The prey wears a reticle drawn in the world (ArcherPreyGlobalNPC)."
 }
 
-# --- 7. The tiers and the tree shape it ---------------------------------------------------------
+# --- 7. The tiers shape it -------------------------------------------------------------------------
 $tier = Read-File "Content\Players\MechanicTierPlayer.cs"
 if ($tier -notmatch "archer\.AccFocusRegenMult \+= gain;" -or $tier -notmatch "archer\.AccFocusLossMult \*= slower;" -or
     $tier -notmatch "archer\.AccPerfectDamage \+= power;" -or $tier -notmatch "archer\.AccEyeBonusTicks \+= window;") {
@@ -177,8 +180,120 @@ $ceremony = Read-File "Content\Systems\AwakeningCeremony.cs"
 if ($ceremony -notmatch "MARK YOUR PREY" -or $ceremony -notmatch 'opens the HAWK''S EYE' -or $ceremony -notmatch '"Archer" => \$"Your HAWK''S EYE lasts \{window\} longer') {
     throw "The Awakening says what the hunt is, and what the tiers add."
 }
-foreach ($node in @("Eagle Eye", "Hunter Instinct", "Storm of Arrows")) {
-    if ($player -notmatch "HasPassive\(`"$node`"\)") { throw "Bow node '$node' should shape the hunt in ArcherPlayer." }
+
+# --- 8. The Bow branch, written to the keystone ------------------------------------------------------
+# Nineteen nodes in a chain, each a plain Ranger bonus (EterniaStatsPlayer) and one turn of the hunt
+# for the promoted Archer -- and every card says what the code does, with the code's own numbers.
+$registry = Read-File "Content\Passives\PassiveRegistry.cs"
+$stats    = Read-File "Content\Players\EterniaStatsPlayer.cs"
+$keystone = Read-File "Content\Players\KeystonePlayer.cs"
+
+$bowNodes = [regex]::Matches($registry, 'new PassiveNode\(\s*"([^"]+)",\s*"([^"]*)",\s*(\d+),\s*"Bow",\s*(\d+),\s*"([^"]*)"')
+if ($bowNodes.Count -ne 19) { throw "The Bow branch carries $($bowNodes.Count) authored nodes; it is written to the keystone (19 + LEGEND OF THE HUNT)." }
+
+$ladder = @(
+    @{ Name = "Bow Precision"; Cost = 1 }, @{ Name = "Eagle Eye"; Cost = 1 }, @{ Name = "Hunter Instinct"; Cost = 2 },
+    @{ Name = "Piercing Shot"; Cost = 2 }, @{ Name = "Storm of Arrows"; Cost = 3 }, @{ Name = "Marksman"; Cost = 3 },
+    @{ Name = "True Flight"; Cost = 3 }, @{ Name = "Volley"; Cost = 4 }, @{ Name = "Hunter's Mark"; Cost = 4 },
+    @{ Name = "Tracker"; Cost = 4 }, @{ Name = "Steady Hands"; Cost = 5 }, @{ Name = "Keen Talons"; Cost = 5 },
+    @{ Name = "Long Watch"; Cost = 5 }, @{ Name = "Tireless Pursuit"; Cost = 6 }, @{ Name = "Exposed Prey"; Cost = 6 },
+    @{ Name = "Full Draw"; Cost = 6 }, @{ Name = "Flurry"; Cost = 7 }, @{ Name = "Unblinking"; Cost = 7 },
+    @{ Name = "Sky Sovereign"; Cost = 7 })
+$previous = ""
+$lastAffinity = 0
+for ($i = 0; $i -lt $ladder.Count; $i++) {
+    $node = $bowNodes[$i]
+    $name = $node.Groups[1].Value
+    if ($name -ne $ladder[$i].Name) { throw "Bow node $i is '$name'; expected '$($ladder[$i].Name)' (the branch is a chain: the order is the path)." }
+    if ([int]$node.Groups[3].Value -ne $ladder[$i].Cost) { throw "'$name' costs $($node.Groups[3].Value); expected $($ladder[$i].Cost) -- the ladder only climbs." }
+    if ([int]$node.Groups[4].Value -lt $lastAffinity) { throw "'$name' gives less affinity than the node before it." }
+    if ($node.Groups[5].Value -ne $previous) { throw "'$name' should follow '$previous'." }
+    if ($node.Groups[2].Value -notmatch ' - Archer: ') { throw "The card of '$name' should read '<plain Ranger bonus> - Archer: <its turn of the hunt>'." }
+    if ($stats -notmatch ('HasActivePassive\(soulPlayer\.ActiveSoul, "' + [regex]::Escape($name) + '"\)')) { throw "EterniaStatsPlayer should give '$name' its plain Ranger bonus." }
+    $previous = $name
+    $lastAffinity = [int]$node.Groups[4].Value
 }
+
+$cards = @(
+    @{ Node = "Bow Precision"; Src = $player; Card = 'your arrows fly 10% faster'
+       Code = @('if \(IsActiveArcher\(\) && HasPassive\("Bow Precision"\)\)\s*\{\s*velocity \*= ArcherHunt\.BowPrecisionVelocity;') },
+    @{ Node = "Eagle Eye"; Src = $player; Card = 'patience fills your Concentration half again as fast'
+       Code = @('if \(IsActiveArcher\(\) && HasPassive\("Eagle Eye"\)\)\s*\{\s*regen \*= ArcherHunt\.EagleEyeRegen;') },
+    @{ Node = "Hunter Instinct"; Src = $player; Card = 'a foe your arrows fell fills 22 Concentration'
+       Code = @('if \(HasPassive\("Hunter Instinct"\) && !Eye\)\s*\{\s*AddFocus\(ArcherHunt\.HunterInstinctFocus\);') },
+    @{ Node = "Piercing Shot"; Src = $global; Card = 'a Perfect Shot pierces 3 more foes'
+       Code = @('"Piercing Shot"\) && projectile\.penetrate > 0\)\s*\{\s*projectile\.penetrate \+= ArcherHunt\.PiercingShotPierce;') },
+    @{ Node = "Storm of Arrows"; Src = $player; Card = 'a Perfect Shot hits 55% harder than a plain arrow, not 35%'
+       Code = @('HasPassive\("Storm of Arrows"\) \? ArcherHunt\.StormPerfectDamage : ArcherHunt\.PerfectDamage\) \+ AccPerfectDamage') },
+    @{ Node = "Marksman"; Src = $global; Card = 'the distance bonus is half again: up to +60% from 50 tiles away, not +40%'
+       Code = @('ArcherHunt\.DistanceBonusAt\(tiles, stats\.HasActivePassive\(soul\.ActiveSoul, "Marksman"\)\)') },
+    @{ Node = "True Flight"; Src = $global; Card = 'a Perfect Shot ignores 30 defense, not 15'
+       Code = @('"True Flight"\)\s*\? ArcherHunt\.TrueFlightArmorPen\s*: ArcherHunt\.PerfectArmorPen') },
+    @{ Node = "Volley"; Src = $global; Card = 'your arrows hit a foe still at full health 25% harder'
+       Code = @('HasActivePassive\(soul\.ActiveSoul, "Volley"\) &&\s*target\.life >= target\.lifeMax\)\s*\{\s*bonus \+= ArcherHunt\.VolleyBonus;') },
+    @{ Node = "Hunter's Mark"; Src = $player; Card = 'your arrows hit your prey 20% harder, not 10%'
+       Code = @('if \(HasPassive\("Hunter''s Mark"\)\)\s*\{\s*AccPreyBonus \+= ArcherHunt\.HuntersMarkPreyBonus;') },
+    @{ Node = "Tracker"; Src = $player; Card = 'every arrow that strikes your prey fills 8 Concentration, not 5'
+       Code = @('AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult\)') },
+    @{ Node = "Steady Hands"; Src = $player; Card = 'a blow rattles your Concentration half as much'
+       Code = @('if \(HasPassive\("Steady Hands"\)\)\s*\{\s*AccFocusLossMult \*= ArcherHunt\.SteadyHandsLoss;') },
+    @{ Node = "Keen Talons"; Src = $global; Card = 'inside the Hawk''s Eye your arrows bend toward your prey twice as hard, from 50 tiles away, not 40'
+       Code = @('bool keen = archer\.HasPassive\("Keen Talons"\);', 'keen \? ArcherHunt\.KeenTalonsSeekRange : ArcherHunt\.EyeSeekRange',
+                'keen \? ArcherHunt\.EyeSeekTurn \* ArcherHunt\.KeenTalonsTurn : ArcherHunt\.EyeSeekTurn') },
+    @{ Node = "Long Watch"; Src = $player; Card = 'your Hawk''s Eye lasts a second longer'
+       Code = @('if \(HasPassive\("Long Watch"\)\)\s*\{\s*AccEyeBonusTicks \+= ArcherHunt\.LongWatchTicks;') },
+    @{ Node = "Tireless Pursuit"; Src = $player; Card = 'when your prey falls the mark jumps up to 45 tiles, not 30, and the jump fills 15 Concentration'
+       Code = @('bool pursuit = HasPassive\("Tireless Pursuit"\);', 'pursuit \? ArcherHunt\.PursuitJumpRange : ArcherHunt\.JumpRange',
+                'if \(pursuit && !Eye\)\s*\{\s*AddFocus\(ArcherHunt\.PursuitFocus \* AccFocusRegenMult\);') },
+    @{ Node = "Exposed Prey"; Src = $global; Card = 'your arrows ignore 15 of your prey''s defense'
+       Code = @('if \(target\.whoAmI == archer\.Prey\)\s*\{[^}]*if \(stats\.HasActivePassive\(soul\.ActiveSoul, "Exposed Prey"\)\)\s*\{\s*modifiers\.ArmorPenetration \+= ArcherHunt\.ExposedPreyArmorPen;') },
+    @{ Node = "Full Draw"; Src = $player; Card = 'your bar''s own bonus is doubled: +10% damage from 31 Concentration, +20% and +10% crit from 61'
+       Code = @('return IsActiveArcher\(\) && HasPassive\("Full Draw"\) \? ArcherHunt\.FullDrawMult : 1f;', 'return ArcherHunt\.HighBonus \* FullDraw\(\);',
+                'ArcherHunt\.MidBonus \* FullDraw\(\)', 'crit \+= ArcherHunt\.HighCrit \* FullDraw\(\);') },
+    @{ Node = "Flurry"; Src = $player; Card = 'inside the Hawk''s Eye your bows shoot 15% faster'
+       Code = @('public override float UseSpeedMultiplier\(Item item\)\s*\{\s*return IsActiveArcher\(\) && Eye && IsBow\(item\) && HasPassive\("Flurry"\) \? ArcherHunt\.FlurrySpeed : 1f;') },
+    @{ Node = "Unblinking"; Src = $player; Card = 'after your Hawk''s Eye closes the key rests 7 s, not 10'
+       Code = @('int rest = HasPassive\("Unblinking"\) \? ArcherHunt\.UnblinkingRest : ArcherHunt\.EyeRest;', 'SetCooldown\(ticks \+ rest\)') },
+    @{ Node = "Sky Sovereign"; Src = $player; Card = 'every Perfect Shot gains another +15% (50% harder than a plain arrow, 70% with Storm of Arrows), and so does a Legendary Shot'
+       Code = @('if \(HasPassive\("Sky Sovereign"\)\)\s*\{\s*AccPerfectDamage \+= ArcherHunt\.SkySovereignPerfect;', 'damage \*= ArcherHunt\.LegendaryDamage \+ AccPerfectDamage;') })
+foreach ($pair in $cards) {
+    if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
+    foreach ($pattern in $pair.Code) {
+        if ($pair.Src -notmatch $pattern) { throw "'$($pair.Node)' promises '$($pair.Card)' but the code does not do it." }
+    }
+}
+$equips = Get-Block $player "public override void PostUpdateEquips()"
+if ($equips -notmatch "if \(!IsActiveArcher\(\)\)\s*\{\s*return;\s*\}\s*ApplyBranch\(\);") {
+    throw "The promoted Archer's Bow nodes ride the hooks every frame (PostUpdateEquips -> ApplyBranch)."
+}
+
+# The numbers the cards quote.
+$promised = @{
+    BowPrecisionVelocity = 1.1; EagleEyeRegen = 1.5; HunterInstinctFocus = 22; PiercingShotPierce = 3; StormPerfectDamage = 1.55; PerfectDamage = 1.35
+    MarksmanDistance = 1.5; TrueFlightArmorPen = 30; PerfectArmorPen = 15; VolleyBonus = 0.25; PreyBonus = 0.1; HuntersMarkPreyBonus = 0.1
+    TrackerPreyFocus = 8; PreyFocus = 5; SteadyHandsLoss = 0.5; KeenTalonsTurn = 2; KeenTalonsSeekRange = 800; EyeSeekRange = 640; LongWatchTicks = 60
+    PursuitJumpRange = 720; JumpRange = 480; PursuitFocus = 15; ExposedPreyArmorPen = 15; FullDrawMult = 2; MidBonus = 0.05; HighBonus = 0.1; HighCrit = 5
+    MidBar = 31; HighBar = 61; FlurrySpeed = 1.15; UnblinkingRest = 420; EyeRest = 600; SkySovereignPerfect = 0.15
+    LegendaryDamage = 1.8; LegendaryCrit = 50; LegendaryArmorPen = 40; LegendFallTicks = 60; LegendMaxTicks = 180 }
+foreach ($k in $promised.Keys) {
+    if ([math]::Abs((Const $k) - $promised[$k]) -gt 0.0001) { throw "ArcherHunt.$k must stay $($promised[$k]): a card promises it." }
+}
+
+# LEGEND OF THE HUNT: the summit is the hunt's, not a flat trade.
+if ($registry -notmatch '"Bow" => "Legend of the Hunt",') { throw "The Bow keystone is LEGEND OF THE HUNT (HAWKEYE sat beside the HAWK'S EYE and touched nothing of the hunt)." }
+if ($registry -notmatch [regex]::Escape('"Bow" => "KEYSTONE - LEGEND OF THE HUNT: every 8th Perfect Shot is a LEGENDARY SHOT (80% harder than a plain arrow, +50% crit, through 40 defense, piercing everything), and a prey felled inside the Hawk''s Eye keeps it open a second longer (3 s more at most).",')) {
+    throw "The keystone's card must say what LEGEND OF THE HUNT does, with its own numbers."
+}
+if ($keystone -match 'case "Bow":\s*Player\.') { throw "LEGEND OF THE HUNT is held by ArcherPlayer, not a flat always-on stat in KeystonePlayer." }
+if ($registry -notmatch '\["Hawkeye"\] = 5,') { throw "A save holding HAWKEYE (bought at 5) must drop it and get its 5 points back (RetiredPassives)." }
+$lengthen = Get-Block $player "private void LengthenEye()"
+if ($lengthen -notmatch "int add = System\.Math\.Min\(ArcherHunt\.LegendFallTicks, ArcherHunt\.LegendMaxTicks - eyeLengthened\);" -or
+    $lengthen -notmatch "skill\.SetCooldown\(skill\.SkillCooldown \+ add\);" -or
+    $lengthen -notmatch "SendHunt\(Mod, Player\.whoAmI, HuntEyeLonger, add, ignoreClient: -1\)" -or
+    $onHit -notmatch "if \(Eye && HasKeystone\(PassiveRegistry_KeystoneBow\)\)\s*\{\s*LengthenEye\(\);\s*\}\s*Jump\(target\);" -or
+    $open -notmatch "eyeLengthened = 0;") {
+    throw "LEGEND OF THE HUNT: a prey felled inside the Hawk's Eye keeps it open a second longer (three at most an eye), the key's rest waits for it, and every client is told."
+}
+if ($receive -notmatch "else if \(kind == HuntEyeLonger && Eye && value > 0\)\s*\{\s*EyeTimer \+= value;\s*EyeTicksTotal \+= value;") { throw "A remote copy wears the longer eye too." }
 
 Write-Host "Archer hunt source smoke test passed."

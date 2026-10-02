@@ -486,6 +486,64 @@ namespace Eternia.Content.Players
                 Player.GetAttackSpeed(DamageClass.Ranged) += 0.08f;
             }
 
+            // The Bow branch's back half (2026-10-02, the Archer pass): the plain Ranger share of each
+            // node. Their other half -- the turn of the hunt each one gives the promoted Archer -- is
+            // read by name in ArcherPlayer and ArcherGlobalProjectile.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Hunter's Mark"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Tracker"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Steady Hands"))
+            {
+                Player.statDefense += 4;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Keen Talons"))
+            {
+                Player.GetArmorPenetration(DamageClass.Ranged) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Long Watch"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Tireless Pursuit"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Exposed Prey"))
+            {
+                Player.GetArmorPenetration(DamageClass.Ranged) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Full Draw"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Flurry"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Unblinking"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Sky Sovereign"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Full Auto"))
             {
                 Player.GetAttackSpeed(DamageClass.Ranged) += 0.08f;

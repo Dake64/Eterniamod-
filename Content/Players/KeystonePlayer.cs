@@ -95,8 +95,10 @@ namespace Eternia.Content.Players
                     Player.GetCritChance(DamageClass.Ranged) -= 12f;
                     break;
                 case "Bow":
-                    Player.GetCritChance(DamageClass.Ranged) += 30f;
-                    Player.GetDamage(DamageClass.Ranged) -= 0.12f;
+                    // LEGEND OF THE HUNT: handled by ArcherPlayer (every eighth Perfect Shot is a
+                    // Legendary Shot, and a prey felled inside the Hawk's Eye keeps it open longer),
+                    // not a flat always-on keystone. It was HAWKEYE until 2026-10-02: +30% ranged
+                    // crit for -12% ranged damage, and nothing in it touched the hunt.
                     break;
                 case "Gun":
                     Player.GetAttackSpeed(DamageClass.Ranged) += 0.28f;

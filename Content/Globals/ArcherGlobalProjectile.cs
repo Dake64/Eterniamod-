@@ -13,10 +13,11 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Globals
 {
     // A promoted Archer's arrows: the SNIPER's distance (10 tiles nothing, 50 or more +40%;
-    // Marksman half again), Volley's bite into a foe at full health, the PREY's share (ArcherHunt)
-    // -- and the PERFECT SHOT, every arrow loosed inside the Hawk's Eye: it pierces (Piercing
-    // Shot), punches through armour (True Flight more), trails gold and BENDS TOWARD THE PREY;
-    // a Legendary Shot (the keystone) pierces everything.
+    // Marksman half again), Volley's bite into a foe at full health, the PREY's share (ArcherHunt;
+    // Hunter's Mark more, Exposed Prey through its armour) -- and the PERFECT SHOT, every arrow
+    // loosed inside the Hawk's Eye: it pierces (Piercing Shot), punches through armour (True
+    // Flight more), trails gold and BENDS TOWARD THE PREY (Keen Talons harder); a Legendary Shot
+    // (the keystone) pierces everything.
     //
     // The Perfect Shot is decided where the arrow is loosed (OnSpawn runs only there) and travels
     // with it to every client (Send/ReceiveExtraAI), so every screen sees the gold -- until
@@ -152,15 +153,24 @@ namespace Eternia.Content.Globals
             ArcherPlayer archer = OwnerArcher(projectile);
             NPC prey = archer?.PreyNpc;
 
-            if (prey == null || projectile.velocity.LengthSquared() < 1f
-                || Vector2.Distance(projectile.Center, prey.Center) > ArcherHunt.EyeSeekRange)
+            if (prey == null || projectile.velocity.LengthSquared() < 1f)
+            {
+                return;
+            }
+
+            // Keen Talons: they bend twice as hard, from farther.
+            bool keen = archer.HasPassive("Keen Talons");
+            float range = keen ? ArcherHunt.KeenTalonsSeekRange : ArcherHunt.EyeSeekRange;
+            float turn = keen ? ArcherHunt.EyeSeekTurn * ArcherHunt.KeenTalonsTurn : ArcherHunt.EyeSeekTurn;
+
+            if (Vector2.Distance(projectile.Center, prey.Center) > range)
             {
                 return;
             }
 
             float speed = projectile.velocity.Length();
             Vector2 wanted = Vector2.Normalize(prey.Center - projectile.Center) * speed;
-            projectile.velocity = Vector2.Lerp(projectile.velocity, wanted, ArcherHunt.EyeSeekTurn);
+            projectile.velocity = Vector2.Lerp(projectile.velocity, wanted, turn);
 
             if (projectile.timeLeft % 15 == 0)
             {
@@ -190,13 +200,19 @@ namespace Eternia.Content.Globals
             if (stats.HasActivePassive(soul.ActiveSoul, "Volley") &&
                 target.life >= target.lifeMax)
             {
-                bonus += 0.25f;
+                bonus += ArcherHunt.VolleyBonus;
             }
 
-            // THE PREY: your arrows hit it harder.
+            // THE PREY: your arrows hit it harder (Hunter's Mark more, through AccPreyBonus) --
+            // and through its armour with Exposed Prey.
             if (target.whoAmI == archer.Prey)
             {
                 bonus += ArcherHunt.PreyBonus + archer.AccPreyBonus;
+
+                if (stats.HasActivePassive(soul.ActiveSoul, "Exposed Prey"))
+                {
+                    modifiers.ArmorPenetration += ArcherHunt.ExposedPreyArmorPen;
+                }
             }
 
             if (bonus > 0f)

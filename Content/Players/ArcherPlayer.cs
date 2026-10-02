@@ -29,6 +29,11 @@ namespace Eternia.Content.Players
     //
     // A base Ranger already learns Concentration (the bar's bonus, spent shot by shot); the prey,
     // the Hawk's Eye and the Perfect Shot are the promoted Archer's.
+    //
+    // THE BOW BRANCH shapes the hunt node by node (the same day): four ride the equipment hooks
+    // (ApplyBranch), the rest are read by name where they act -- here and in ArcherGlobalProjectile.
+    // Its keystone, LEGEND OF THE HUNT, makes every eighth Perfect Shot Legendary and keeps the
+    // Hawk's Eye open a second longer for every prey felled inside it.
     public class ArcherPlayer : ModPlayer
     {
         public float Focus;
@@ -49,6 +54,9 @@ namespace Eternia.Content.Players
 
         private int ticksSinceFire;
         private int perfectShotCount;
+
+        // LEGEND OF THE HUNT: the ticks this Hawk's Eye has already been kept open.
+        private int eyeLengthened;
 
         public float FocusPercent => Focus / MaxFocus * 100f;
 
@@ -97,11 +105,47 @@ namespace Eternia.Content.Players
 
         public override void PostUpdateEquips()
         {
+            if (!IsActiveArcher())
+            {
+                return;
+            }
+
+            ApplyBranch();
+
             // The Hawk's Eye shows on the body: a golden outline, and the light.
-            if (Eye && IsActiveArcher())
+            if (Eye)
             {
                 Player.armorEffectDrawOutlines = true;
                 Lighting.AddLight(Player.Center, ArcherHunt.EyeColor.ToVector3() * 0.5f);
+            }
+        }
+
+        // The Bow branch's nodes that ride the equipment hooks (read before the next shot, the
+        // next key press and the next hit; the hooks are reset every frame).
+        private void ApplyBranch()
+        {
+            // Hunter's Mark: your arrows hit your prey 20% harder, not 10%.
+            if (HasPassive("Hunter's Mark"))
+            {
+                AccPreyBonus += ArcherHunt.HuntersMarkPreyBonus;
+            }
+
+            // Steady Hands: a blow rattles the bar half as much.
+            if (HasPassive("Steady Hands"))
+            {
+                AccFocusLossMult *= ArcherHunt.SteadyHandsLoss;
+            }
+
+            // Long Watch: the Hawk's Eye lasts a second longer.
+            if (HasPassive("Long Watch"))
+            {
+                AccEyeBonusTicks += ArcherHunt.LongWatchTicks;
+            }
+
+            // Sky Sovereign: another +15% on every Perfect Shot, and on a Legendary.
+            if (HasPassive("Sky Sovereign"))
+            {
+                AccPerfectDamage += ArcherHunt.SkySovereignPerfect;
             }
         }
 
@@ -158,10 +202,10 @@ namespace Eternia.Content.Players
                 bool still = Player.velocity.Length() < 0.5f;
                 float regen = still ? ArcherHunt.StillRegen : ArcherHunt.MovingRegen;
 
-                // Eagle Eye: Concentration charges faster.
-                if (HasPassive("Eagle Eye"))
+                // Eagle Eye: the promoted Archer's patience fills it half again as fast.
+                if (IsActiveArcher() && HasPassive("Eagle Eye"))
                 {
-                    regen *= 1.5f;
+                    regen *= ArcherHunt.EagleEyeRegen;
                 }
 
                 AddFocus(regen * AccFocusRegenMult);
@@ -316,11 +360,13 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The prey fell to your arrows: the mark jumps to the nearest foe around it.
+        // The prey fell to your arrows: the mark jumps to the nearest foe around it (Tireless
+        // Pursuit: farther, and the jump fills the bar).
         private void Jump(NPC from)
         {
+            bool pursuit = HasPassive("Tireless Pursuit");
             NPC next = null;
-            float best = ArcherHunt.JumpRange;
+            float best = pursuit ? ArcherHunt.PursuitJumpRange : ArcherHunt.JumpRange;
 
             foreach (NPC npc in Main.ActiveNPCs)
             {
@@ -343,6 +389,11 @@ namespace Eternia.Content.Players
             if (next != null)
             {
                 ParticleBursts.Sparks(from.Center, ArcherHunt.HuntColor, 8, 6f, 16);
+
+                if (pursuit && !Eye)
+                {
+                    AddFocus(ArcherHunt.PursuitFocus * AccFocusRegenMult);
+                }
             }
         }
 
@@ -351,9 +402,13 @@ namespace Eternia.Content.Players
         {
             int ticks = ArcherHunt.EyeTicksFor(AccEyeBonusTicks);
 
+            // Unblinking: the key rests seven seconds after the eye, not ten.
+            int rest = HasPassive("Unblinking") ? ArcherHunt.UnblinkingRest : ArcherHunt.EyeRest;
+
             Focus = 0f;
             perfectShotCount = 0;
-            Player.GetModPlayer<SkillPlayer>().SetCooldown(ticks + ArcherHunt.EyeRest);
+            eyeLengthened = 0;
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(ticks + rest);
             BeginEye(ticks);
 
             if (Player.whoAmI == Main.myPlayer && Main.netMode == NetmodeID.MultiplayerClient)
@@ -371,6 +426,32 @@ namespace Eternia.Content.Players
             ParticleBursts.Flash(Player.Center, ArcherHunt.EyeColor, 1, 4, 16);
             ParticleBursts.Ring(Player.Center, ArcherHunt.EyeColor, 12f, 120f, 24, 2);
             Announce("HAWK'S EYE", ArcherHunt.EyeColor);
+        }
+
+        // LEGEND OF THE HUNT: a prey felled inside the Hawk's Eye keeps it open a second longer --
+        // three at most an eye -- and the key's rest waits for it.
+        private void LengthenEye()
+        {
+            int add = System.Math.Min(ArcherHunt.LegendFallTicks, ArcherHunt.LegendMaxTicks - eyeLengthened);
+
+            if (add <= 0)
+            {
+                return;
+            }
+
+            eyeLengthened += add;
+            EyeTimer += add;
+            EyeTicksTotal += add;
+
+            var skill = Player.GetModPlayer<SkillPlayer>();
+            skill.SetCooldown(skill.SkillCooldown + add);
+
+            CombatText.NewText(Player.Hitbox, ArcherHunt.EyeColor, $"+{add / 60f:0.#} s");
+
+            if (Player.whoAmI == Main.myPlayer && Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                SendHunt(Mod, Player.whoAmI, HuntEyeLonger, add, ignoreClient: -1);
+            }
         }
 
         private void EndEye()
@@ -458,7 +539,7 @@ namespace Eternia.Content.Players
 
             if (Focus >= ArcherHunt.HighBar)
             {
-                crit += ArcherHunt.HighCrit;
+                crit += ArcherHunt.HighCrit * FullDraw();
             }
 
             if (ShotIsLegendary)
@@ -486,6 +567,12 @@ namespace Eternia.Content.Players
 
             velocity *= 1f + BarBonus();
 
+            // Bow Precision: the promoted Archer's arrows fly faster.
+            if (IsActiveArcher() && HasPassive("Bow Precision"))
+            {
+                velocity *= ArcherHunt.BowPrecisionVelocity;
+            }
+
             if (ShotIsLegendary)
             {
                 velocity *= ArcherHunt.LegendaryVelocity;
@@ -505,6 +592,12 @@ namespace Eternia.Content.Players
             }
         }
 
+        // Flurry: inside the Hawk's Eye the promoted Archer's bows shoot faster.
+        public override float UseSpeedMultiplier(Item item)
+        {
+            return IsActiveArcher() && Eye && IsBow(item) && HasPassive("Flurry") ? ArcherHunt.FlurrySpeed : 1f;
+        }
+
         public override void OnHitNPCWithProj(
             Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
@@ -513,24 +606,29 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // THE HUNT: every arrow that strikes the prey fills the bar -- not while the Hawk's Eye
-            // runs (it spent it).
+            // THE HUNT: every arrow that strikes the prey fills the bar (Tracker: more) -- not
+            // while the Hawk's Eye runs (it spent it).
             if (target.whoAmI == Prey && !Eye)
             {
-                AddFocus(ArcherHunt.PreyFocus * AccFocusRegenMult);
+                AddFocus((HasPassive("Tracker") ? ArcherHunt.TrackerPreyFocus : ArcherHunt.PreyFocus) * AccFocusRegenMult);
             }
 
             if (target.life <= 0)
             {
-                // Hunter Instinct: felling a foe restores Concentration.
+                // Hunter Instinct: a foe your arrows fell fills the bar.
                 if (HasPassive("Hunter Instinct") && !Eye)
                 {
-                    AddFocus(22f);
+                    AddFocus(ArcherHunt.HunterInstinctFocus);
                 }
 
-                // The prey fell: the mark jumps.
+                // The prey fell: the keystone keeps the Hawk's Eye open longer, and the mark jumps.
                 if (target.whoAmI == Prey)
                 {
+                    if (Eye && HasKeystone(PassiveRegistry_KeystoneBow))
+                    {
+                        LengthenEye();
+                    }
+
                     Jump(target);
                 }
             }
@@ -555,15 +653,21 @@ namespace Eternia.Content.Players
             Prey = -1;
         }
 
-        // 31-60 -> +5%, 61-100 -> +10% (damage and arrow speed).
+        // 31-60 -> +5%, 61-100 -> +10% (damage and arrow speed); Full Draw doubles it.
         private float BarBonus()
         {
             if (Focus >= ArcherHunt.HighBar)
             {
-                return ArcherHunt.HighBonus;
+                return ArcherHunt.HighBonus * FullDraw();
             }
 
-            return Focus >= ArcherHunt.MidBar ? ArcherHunt.MidBonus : 0f;
+            return Focus >= ArcherHunt.MidBar ? ArcherHunt.MidBonus * FullDraw() : 0f;
+        }
+
+        // Full Draw: the promoted Archer's bar gives twice its bonus.
+        private float FullDraw()
+        {
+            return IsActiveArcher() && HasPassive("Full Draw") ? ArcherHunt.FullDrawMult : 1f;
         }
 
         private static bool IsBow(Item item) => item.useAmmo == AmmoID.Arrow;
@@ -571,7 +675,8 @@ namespace Eternia.Content.Players
         // The Bow branch's keystone, by its registry name.
         private static string PassiveRegistry_KeystoneBow => Eternia.Content.Passives.PassiveRegistry.KeystoneName("Bow");
 
-        private bool HasPassive(string node)
+        // A Bow node owned on the active Soul (ArcherGlobalProjectile asks too).
+        public bool HasPassive(string node)
         {
             var soul = Player.GetModPlayer<EterniaPlayer>();
             var stats = Player.GetModPlayer<EterniaStatsPlayer>();
@@ -615,6 +720,7 @@ namespace Eternia.Content.Players
         // owner's.
         public const byte HuntMark = 0;
         public const byte HuntEye = 1;
+        public const byte HuntEyeLonger = 2;
 
         public static void SendHunt(Mod mod, int who, byte kind, int value, int ignoreClient)
         {
@@ -641,6 +747,11 @@ namespace Eternia.Content.Players
             else if (kind == HuntEye && value > 0)
             {
                 BeginEye(value);
+            }
+            else if (kind == HuntEyeLonger && Eye && value > 0)
+            {
+                EyeTimer += value;
+                EyeTicksTotal += value;
             }
         }
     }

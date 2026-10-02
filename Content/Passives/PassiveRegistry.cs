@@ -1225,11 +1225,16 @@ new List<PassiveNode>()
         910
     ),
 
-    // BOW
+    // BOW -- THE HUNT (2026-10-02, the Archer pass). The branch is written to the keystone: it was
+    // eight nodes whose cards still spoke of the Perfect Shot that went off by itself, then eleven
+    // generated path nodes in front of HAWKEYE, a flat trade (+30% ranged crit, -12% ranged damage)
+    // that touched nothing of the hunt. Each node gives a plain Ranger bonus (EterniaStatsPlayer)
+    // AND, for the promoted Archer, one turn of the hunt -- the arrow, the bar, the prey, the eye
+    // (ArcherPlayer and ArcherGlobalProjectile read them by name; the numbers are ArcherHunt's).
 
     new PassiveNode(
         "Bow Precision",
-        "Strong Draw: arrows fly faster (+5% arrow speed).",
+        "+5% ranged attack speed - Archer: your arrows fly 10% faster",
         1,
         "Bow",
         3,
@@ -1240,7 +1245,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Eagle Eye",
-        "Eagle Vision: Concentration charges 50% faster. +10% ranged crit.",
+        "+10% ranged crit - Archer: patience fills your Concentration half again as fast",
         1,
         "Bow",
         4,
@@ -1251,7 +1256,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Hunter Instinct",
-        "Felling an enemy restores Concentration. +15% bow damage.",
+        "+15% arrow damage - Archer: a foe your arrows fell fills 22 Concentration",
         2,
         "Bow",
         5,
@@ -1262,7 +1267,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Piercing Shot",
-        "Piercing Arrow: Perfect Shots pierce enemies. +5 ranged armor penetration.",
+        "+5 ranged armor penetration - Archer: a Perfect Shot pierces 3 more foes",
         2,
         "Bow",
         6,
@@ -1273,7 +1278,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Storm of Arrows",
-        "Deadeye: Perfect Shots hit much harder. +10% ranged attack speed.",
+        "+10% ranged attack speed - Archer: a Perfect Shot hits 55% harder than a plain arrow, not 35%",
         3,
         "Bow",
         7,
@@ -1284,7 +1289,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Marksman",
-        "Sniper: the distance damage bonus scales higher. +8% ranged damage.",
+        "+8% ranged damage - Archer: the distance bonus is half again: up to +60% from 50 tiles away, not +40%",
         3,
         "Bow",
         8,
@@ -1295,7 +1300,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "True Flight",
-        "Weak Point: Perfect Shots ignore far more defense. +8% ranged crit.",
+        "+8% ranged crit - Archer: a Perfect Shot ignores 30 defense, not 15",
         3,
         "Bow",
         9,
@@ -1306,13 +1311,134 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Volley",
-        "Predator: +25% damage to full-health enemies. +8% ranged attack speed.",
+        "+8% ranged attack speed - Archer: your arrows hit a foe still at full health 25% harder",
         4,
         "Bow",
         10,
         "True Flight",
         320,
         910
+    ),
+
+    new PassiveNode(
+        "Hunter's Mark",
+        "+6% ranged damage - Archer: your arrows hit your prey 20% harder, not 10%",
+        4,
+        "Bow",
+        10,
+        "Volley",
+        320,
+        1020
+    ),
+
+    new PassiveNode(
+        "Tracker",
+        "+4% ranged crit - Archer: every arrow that strikes your prey fills 8 Concentration, not 5",
+        4,
+        "Bow",
+        11,
+        "Hunter's Mark",
+        320,
+        1130
+    ),
+
+    new PassiveNode(
+        "Steady Hands",
+        "+4 defense - Archer: a blow rattles your Concentration half as much",
+        5,
+        "Bow",
+        11,
+        "Tracker",
+        320,
+        1240
+    ),
+
+    new PassiveNode(
+        "Keen Talons",
+        "+5 ranged armor penetration - Archer: inside the Hawk's Eye your arrows bend toward your prey twice as hard, from 50 tiles away, not 40",
+        5,
+        "Bow",
+        12,
+        "Steady Hands",
+        320,
+        1350
+    ),
+
+    new PassiveNode(
+        "Long Watch",
+        "+5% ranged damage - Archer: your Hawk's Eye lasts a second longer",
+        5,
+        "Bow",
+        12,
+        "Keen Talons",
+        320,
+        1460
+    ),
+
+    new PassiveNode(
+        "Tireless Pursuit",
+        "+20 max life - Archer: when your prey falls the mark jumps up to 45 tiles, not 30, and the jump fills 15 Concentration",
+        6,
+        "Bow",
+        13,
+        "Long Watch",
+        320,
+        1570
+    ),
+
+    new PassiveNode(
+        "Exposed Prey",
+        "+5 ranged armor penetration - Archer: your arrows ignore 15 of your prey's defense",
+        6,
+        "Bow",
+        13,
+        "Tireless Pursuit",
+        320,
+        1680
+    ),
+
+    new PassiveNode(
+        "Full Draw",
+        "+5% ranged damage - Archer: your bar's own bonus is doubled: +10% damage from 31 Concentration, +20% and +10% crit from 61",
+        6,
+        "Bow",
+        14,
+        "Exposed Prey",
+        320,
+        1790
+    ),
+
+    new PassiveNode(
+        "Flurry",
+        "+4% ranged crit - Archer: inside the Hawk's Eye your bows shoot 15% faster",
+        7,
+        "Bow",
+        14,
+        "Full Draw",
+        320,
+        1900
+    ),
+
+    new PassiveNode(
+        "Unblinking",
+        "+20 max life - Archer: after your Hawk's Eye closes the key rests 7 s, not 10",
+        7,
+        "Bow",
+        15,
+        "Flurry",
+        320,
+        2010
+    ),
+
+    new PassiveNode(
+        "Sky Sovereign",
+        "+5% ranged damage - Archer: every Perfect Shot gains another +15% (50% harder than a plain arrow, 70% with Storm of Arrows), and so does a Legendary Shot",
+        7,
+        "Bow",
+        15,
+        "Unblinking",
+        320,
+        2120
     ),
 
     // GUN
@@ -2570,6 +2696,11 @@ new List<PassiveNode>()
                 ["Momentum Shift"] = 3,
                 ["Grand Attunement"] = 4,
                 ["Cataclysm"] = 6,
+                // The Archer pass (2026-10-02): HAWKEYE, the Bow keystone, was a flat trade (+30%
+                // ranged crit, -12% ranged damage) bought at 5 behind eleven generated path nodes.
+                // The branch is written to the end now and its summit is LEGEND OF THE HUNT (a
+                // new name: "Hawkeye" sat beside the HAWK'S EYE it had nothing to do with).
+                ["Hawkeye"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -2788,7 +2919,7 @@ new List<PassiveNode>()
                 "Rage" => "Death Wish",
                 "Control" => "Juggernaut",
                 "Energy" => "Overcharged Core",
-                "Bow" => "Hawkeye",
+                "Bow" => "Legend of the Hunt",
                 "Gun" => "Trigger Discipline",
                 "Music" => "Grand Maestro",
                 "Elemental" => "Avatar",
@@ -2821,7 +2952,10 @@ new List<PassiveNode>()
                 "Rage" => "KEYSTONE: +25% melee damage, but -40 max life.",
                 "Control" => "KEYSTONE: +120% knockback and +12% melee, but -12% attack speed.",
                 "Energy" => "KEYSTONE: +22% ranged damage, but -12% ranged crit.",
-                "Bow" => "KEYSTONE: +30% ranged crit, but -12% ranged damage.",
+                // It was HAWKEYE until 2026-10-02: +30% ranged crit for -12% ranged damage, a flat
+                // trade any Ranger could buy -- and its card never said that it also made every
+                // eighth Perfect Shot Legendary. Held by ArcherPlayer now.
+                "Bow" => "KEYSTONE - LEGEND OF THE HUNT: every 8th Perfect Shot is a LEGENDARY SHOT (80% harder than a plain arrow, +50% crit, through 40 defense, piercing everything), and a prey felled inside the Hawk's Eye keeps it open a second longer (3 s more at most).",
                 "Gun" => "KEYSTONE: +28% fire rate, but -14% ranged damage.",
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 // It used to be a flat trade (+25% magic damage, +25% mana cost): nothing in it
