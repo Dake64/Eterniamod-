@@ -61,6 +61,8 @@ $mechanicHooks = @{
     "HuntersLens"        = "AccFocusRegenMult"
     "FalconEye"          = "AccPerfectDamage"
     "SteadyNerve"        = "AccFocusLossMult"
+    "HuntmastersScope"   = "AccEyeRestCut"
+    "HuntCovenant"       = "AccPreyBonus"
     "RecoilDamper"       = "AccMomentumDecayMult"
     "HotStreakRig"       = "AccMomentumGainMult"
     "DeadEyeRegulator"   = "AccDeadEyeBonusTicks"
@@ -116,7 +118,7 @@ foreach ($acc in $mechanicHooks.Keys) {
 
 $playerHooks = @{
     "EnergyShooterPlayer"    = @("AccHeatPerShotMult", "AccCoolRateMult", "AccOverheatShield")
-    "ArcherPlayer"           = @("AccFocusRegenMult", "AccPerfectDamage", "AccFocusLossMult")
+    "ArcherPlayer"           = @("AccFocusRegenMult", "AccPerfectDamage", "AccFocusLossMult", "AccEyeBonusTicks", "AccPreyBonus", "AccPreyFocusMult", "AccEyeRestCut", "AccEyeKeep")
     "GunnerPlayer"           = @("AccMomentumGainMult", "AccMomentumDecayMult", "AccDeadEyeBonusTicks")
     "BeastTamerPlayer"       = @("AccFerocityGainMult", "AccFerocityDecayMult", "AccFrenzyDamage")
     "TechSummonerPlayer"     = @("AccCoreRateMult", "AccOverdriveDefense", "AccOverdriveBonusTicks")

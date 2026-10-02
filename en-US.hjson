@@ -1971,20 +1971,52 @@ Mods: {
 
 			HuntersLens: {
 				DisplayName: Hunter's Lens
-				Tooltip: Concentration charges 25% faster. +4% ranged crit.
+				Tooltip: Concentration fills 25% faster. +4% ranged critical strike chance.
 			}
 
 			FalconEye: {
 				DisplayName: Falcon Eye
-				Tooltip: Perfect Shots hit 25% harder, and the bar fills 40% faster.
+				Tooltip:
+					'''
+					The Hunter's Lens, set in a falcon's eye.
+					+6% ranged damage and +4% ranged critical strike chance; Concentration fills 25% faster
+					Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder
+					Will not be worn beside the Hunter's Lens
+					'''
 			}
 
 			SteadyNerve: {
 				DisplayName: Steady Nerve
 				Tooltip:
 					'''
-					Taking a hit costs 65% less Concentration -- hold a charge through
-					a brawl. The survivalist's Archer.
+					The Hunter's Lens, strapped to an archer's bracer.
+					+4% ranged damage, +4% ranged critical strike chance and +5 defense; Concentration fills 25% faster
+					Archer: a blow rattles your Concentration 65% less, and every arrow that strikes your prey fills 25% more
+					Will not be worn beside the Hunter's Lens
+					'''
+			}
+
+			HuntmastersScope: {
+				DisplayName: Huntmaster's Scope
+				Tooltip:
+					'''
+					The Falcon Eye and the Steady Nerve, mounted in one scope.
+					+10% ranged damage, +4% ranged critical strike chance and +5 defense; Concentration fills 25% faster
+					Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder; a blow rattles your Concentration 65% less, and every arrow that strikes your prey fills 25% more
+					After your Hawk's Eye closes, the key rests 1 second less
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			HuntCovenant: {
+				DisplayName: Covenant of the Hunt
+				Tooltip:
+					'''
+					The whole hunt and the Eternal Sight, bound in one covenant.
+					+24% ranged damage, +12% ranged critical strike chance and +5 defense; Concentration fills 62.5% faster
+					Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 30% harder; a blow rattles your Concentration 65% less; every arrow that strikes your prey fills 25% more and hits it 10% harder; after the eye closes the key rests 1 second less
+					And the Sight's gifts: a cooler gun for the Energy Gunner, a steadier Momentum for the Gunner
+					Will not be worn beside the pieces it was forged from
 					'''
 			}
 

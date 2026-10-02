@@ -46,11 +46,13 @@ $materials = [ordered]@{
   'Iron'=@('8A8A92','C8CCD2','3E3E44'); 'Steel'=@('7A8A9A','C8D8E8','303A44'); 'Scrap'=@('7A5A3A','C08048','3A2A18'); 'Wooden'=@('8A6A42','C8A070','4A3416'); 'Wood'=@('8A6A42','C8A070','4A3416'); 'Leather'=@('8B4A20','C08048','3A1E0C'); 'Padded'=@('9A8A6A','D8C8A8','4A4030'); 'Training'=@('8A6A42','C8A070','4A3416'); 'Practice'=@('8A6A42','C8A070','4A3416'); 'Beginner'=@('6A5A4A','C0B0A0','2A2018'); 'Apprentice'=@('6A6A9A','C0C0FF','2A2A4A'); 'Initiate'=@('5A4A6A','C0A0E0','241C30'); 'Prototype'=@('8A9AA0','60E0FF','3A4448'); 'Experimental'=@('8A9AA0','60E0FF','3A4448'); 'Ancient'=@('8A7A5A','F0D090','3A3020'); 'Damaged'=@('6A5A50','C08040','2A2420')
   'Alpha'=@('C89860','FFD060','5A3A18'); 'Feral'=@('C07A30','F8F0E0','5A3010'); 'Savage'=@('C86A20','F8F0E0','5A2A08'); 'Beast'=@('C89860','F0E0C0','5A3A18'); 'Wolf'=@('6E7A8A','F0B030','2A2E36'); 'Boar'=@('7A4A32','F4ECD4','2E1A12'); 'Ursine'=@('5A3A24','F0C040','1E140C'); 'Sabertooth'=@('C08A46','FFFFFF','4A2E14'); 'Raptor'=@('4E8A3E','F0E040','1C3418'); 'Wyrm'=@('4A3A8A','F0F060','1A1030'); 'Pack'=@('C89860','F0E0C0','5A3A18')
   # the Infinity arsenal (2026-09-23): names, not materials, but they must beat 'Spark' and 'Arc'
+  # the hunt family (2026-10-02): names, not materials, but they must beat 'Falcon' and 'Hunt'
+  'FalconEye'=@('8A6A40','FFB040','3A2A14'); 'Huntmaster'=@('B08A40','FFB040','5A4018'); 'HuntCovenant'=@('3A2A14','FFB040','8A6A40');
   'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
 $nouns = [ordered]@{
-  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'PrimordialCovenant'=@('1C2A5E','FFFFFF','0C1430'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
+  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'PrimordialCovenant'=@('1C2A5E','FFFFFF','0C1430'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'SteadyNerve'=@('7A4A26','E8C040','3A2410'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
 }
 $classFallback = @{ Ranger=@('5A6E3A','C9E08A','2E3A1E'); Summoner=@('C89860','F0E0C0','5A3A18'); Magic=@('6A50E0','F0E0FF','2A1E60'); Fighter=@('8A5A3A','F0D0B0','3A2414'); Guardian=@('7A8A9A','C8D8E8','303A44'); Warrior=@('B01E2D','FF6A72','3A0808'); Mage=@('6A50E0','F0E0FF','2A1E60'); Other=@('8A8A92','C8CCD2','3E3E44') }
 
@@ -274,6 +276,50 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
       for ($i=0;$i -lt 5;$i++) { $r=[Math]::PI*(-90+$i*72)/180; $gx=$cx+$w*0.38*[Math]::Cos($r); $gy=$cy+$w*0.38*[Math]::Sin($r); Box $g ($gx-0.5) ($gy-0.5) ($gx+0.5) ($gy+0.5) $gems[$i] }
       Px $g $cx $cy 'white'
     }
+    'falconeye' {
+      # THE FALCON EYE (the hunt family's eye half, 2026-10-02): a falcon's head in profile, facing
+      # right -- brown feathers, the dark "moustache" stripe under the eye, a grey hooked beak with
+      # a gold cere, and the eye itself: dark, ringed in gold, a glint in it.
+      Ellipse $g ($cx-0.5) ($cy+1) ($w*0.42) ($h*0.36) 'm'
+      Poly $g @(1,6,3.5,2.5,6,4.5) 'm'                                                       # the crown, swept back
+      Poly $g @(10.5,6.5,13.6,8.6,12.2,11.2,10.5,10) 'steel'; Px $g 13.2 9.8 'dark'; Box $g 10 6.8 11 7.8 'gold'   # the hooked beak and its cere
+      Seg $g 8 9.5 6.8 14 1.3 'g'                                                             # the moustache stripe
+      Ellipse $g 8 7 2.1 2.1 'gold'; Ellipse $g 8 7 1.3 1.3 'dark'; Px $g 7.5 6.5 'white'     # the eye, ringed in gold
+      Seg $g 5.5 4.8 10 5.2 0.6 'g'                                                           # the brow over it
+      Px $g 3 10 'light'; Px $g 4 12 'light'                                                  # feather marks on the cheek
+    }
+    'bracer' {
+      # THE STEADY NERVE (the hunt family's prey half, 2026-10-02): the Hunter's Lens strapped to an
+      # archer's leather bracer -- the bracer laid corner to corner, wide at the elbow and tapered
+      # to the wrist, laced across, and the Lens set in gold at its top.
+      Poly $g @(0.8,6,6,1,13.4,11,8.6,15.4) 'm'                                               # the bracer
+      Seg $g 1.6 6.6 9 14.6 0.5 'g'; Seg $g 6.6 1.8 12.6 10.8 0.5 'g'                          # its stitched edges
+      foreach ($k in 0..2) { $x=6.4+$k*1.9; $y=9.4+$k*1.9; Seg $g ($x-1.6) ($y+0.6) ($x+1.4) ($y-1.8) 0.6 'string' }   # the laces across it
+      Ellipse $g 5.6 5.6 2.4 2.4 'gold'; Ellipse $g 5.6 5.6 1.5 1.5 'glass'; Px $g 5.1 5 'white'   # the Lens, set in gold
+      Px $g 6.2 6.2 'a'
+    }
+    'scope' {
+      # THE HUNTMASTER'S SCOPE (the Eye and the Nerve in one piece, 2026-10-02): a brass spyglass
+      # lying corner to corner -- a leather-wrapped eyepiece at the bottom, two dark bands down the
+      # tube, the wide objective at the top with its glass lit, and an orange glint at its rim.
+      Seg $g 3.6 12.4 9.6 5.4 3.4 'm'                                                         # the tube
+      Seg $g 9 6 11.8 2.8 4.6 'm'                                                             # the objective, wider
+      Ellipse $g 12 2.6 1.8 1.8 'glass'; Px $g 11.6 2 'white'                                 # its glass
+      Seg $g 1.4 14.6 4.2 11.6 2.6 'leather'                                                  # the eyepiece, wrapped
+      Seg $g 4.8 8.6 7.4 11.2 0.6 'dark'; Seg $g 7.4 5.8 10 8.4 0.6 'dark'                    # the bands
+      Px $g 9.8 3.2 'a'                                                                       # the glint
+    }
+    'hawkseal' {
+      # THE COVENANT OF THE HUNT (2026-10-02): a gold seal round a dark field, a hawk's eye on it --
+      # orange iris, dark pupil, the gold stripe under it -- and three cream feathers hanging below:
+      # the whole hunt and the Eternal Sight, sworn on one seal.
+      Seg $g ($cx-2.6) 11.4 ($cx-3.8) 15 1.7 'bone'; Seg $g $cx 11.6 $cx 15.4 1.7 'bone'; Seg $g ($cx+2.6) 11.4 ($cx+3.8) 15 1.7 'bone'   # the feathers
+      Px $g ($cx-3.6) 15.2 'g'; Px $g $cx 15.6 'g'; Px $g ($cx+3.6) 15.2 'g'                 # their tips
+      Ellipse $g $cx 6.5 5.6 5.6 'gold'; Ellipse $g $cx 6.5 4 4 'm'                           # the seal
+      Ellipse $g ($cx+0.5) 6.2 1.9 1.9 'a'; Px $g ($cx+0.6) 6.2 'dark'; Px $g ($cx-0.2) 5.4 'white'   # the eye
+      Seg $g ($cx+0.4) 8.4 ($cx-0.6) 10 0.6 'gold'                                            # the stripe under it
+      Seg $g ($cx-2.6) 4.4 ($cx+2.4) 4.6 0.5 'gold'                                           # the brow
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -382,6 +428,10 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'Band|Ring|Rhythm') { $k='ring' }
       elseif ($n -match 'Collar') { $k='collar' }
       elseif ($n -match 'Wraps|Breaker') { $k='wraps' }
+      elseif ($n -match 'FalconEye') { $k='falconeye' }          # the hunt's eye: a falcon's head, its dark eye ringed in gold (all four of the family were the Lens's magnifier)
+      elseif ($n -match 'SteadyNerve') { $k='bracer' }           # the steady arm: an archer's leather bracer, strapped, a gold boss
+      elseif ($n -match 'HuntmastersScope') { $k='scope' }       # the Eye and the Nerve mounted in one brass spyglass
+      elseif ($n -match 'HuntCovenant') { $k='hawkseal' }        # the hunt's covenant: a gold seal round a hawk's eye, three feathers hanging
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }

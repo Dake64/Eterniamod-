@@ -6,7 +6,9 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. Concentration charges 25% faster -- you draw a good shot sooner.
+    // Pre-Hardmode, the hunt family's first piece (HuntFamily): Concentration fills 25% faster
+    // -- for any Ranger, who learns it before the Wall -- and +4% ranged crit. Cut into the Falcon
+    // Eye or steadied into the Steady Nerve, each of which carries it.
     public class HuntersLens : RangerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/HuntersLens";
@@ -20,6 +22,9 @@ namespace Eternia.Content.Items.Accessories
 
             player.GetCritChance(DamageClass.Ranged) += 4f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            HuntFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {
