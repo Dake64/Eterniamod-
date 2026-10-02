@@ -64,6 +64,7 @@ namespace Eternia.Content.Players
             archer.AccFocusRegenMult += gain;
             archer.AccFocusLossMult *= slower;
             archer.AccPerfectDamage += power;
+            archer.AccEyeBonusTicks += window;
 
             var gunner = Player.GetModPlayer<GunnerPlayer>();
             gunner.AccMomentumGainMult += gain;

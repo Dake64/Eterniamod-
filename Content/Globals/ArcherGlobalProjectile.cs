@@ -1,23 +1,36 @@
+using System.IO;
 using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Globals
 {
-    // Distance-and-Perfect-Shot behaviour for a promoted Archer's arrows. Distance to the
-    // target scales damage (Sniper amplifies it); Perfect Shots pierce (Piercing Arrow) and
-    // punch through armour (Weak Point); Legendary Shots (Hawkeye) pierce everything.
+    // A promoted Archer's arrows: the SNIPER's distance (10 tiles nothing, 50 or more +40%;
+    // Marksman half again), Volley's bite into a foe at full health, the PREY's share (ArcherHunt)
+    // -- and the PERFECT SHOT, every arrow loosed inside the Hawk's Eye: it pierces (Piercing
+    // Shot), punches through armour (True Flight more), trails gold and BENDS TOWARD THE PREY;
+    // a Legendary Shot (the keystone) pierces everything.
+    //
+    // The Perfect Shot is decided where the arrow is loosed (OnSpawn runs only there) and travels
+    // with it to every client (Send/ReceiveExtraAI), so every screen sees the gold -- until
+    // 2026-10-02 only the archer saw it. The hits and the bending are the owner's.
     public class ArcherGlobalProjectile : GlobalProjectile
     {
         public override bool InstancePerEntity => true;
 
+        // Arrows only: the global carries no data for any other projectile.
+        public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => lateInstantiation && entity.arrow;
+
         private bool perfect;
         private bool legendary;
+        private bool shaped;
 
         private static ArcherPlayer OwnerArcher(Projectile projectile)
         {
@@ -51,43 +64,71 @@ namespace Eternia.Content.Globals
             legendary = archer.ShotIsLegendary;
             perfect = archer.ShotIsPerfect && !legendary;
 
-            var stats = Main.player[projectile.owner]
-                .GetModPlayer<EterniaStatsPlayer>();
-            var soul = Main.player[projectile.owner]
-                .GetModPlayer<EterniaPlayer>();
+            if (!perfect && !legendary)
+            {
+                return;
+            }
+
+            Player player = Main.player[projectile.owner];
+            var stats = player.GetModPlayer<EterniaStatsPlayer>();
+            var soul = player.GetModPlayer<EterniaPlayer>();
 
             if (legendary)
             {
                 projectile.penetrate = -1; // pierces everything
-                projectile.ArmorPenetration += 40;
-                projectile.scale *= 1.4f;
+                projectile.ArmorPenetration += ArcherHunt.LegendaryArmorPen;
             }
-            else if (perfect)
+            else
             {
-                // Weak Point: Perfect Shots ignore more defense.
-                projectile.ArmorPenetration +=
-                    stats.HasActivePassive(soul.ActiveSoul, "True Flight") ? 30 : 15;
+                // True Flight: Perfect Shots ignore more defense.
+                projectile.ArmorPenetration += stats.HasActivePassive(soul.ActiveSoul, "True Flight")
+                    ? ArcherHunt.TrueFlightArmorPen
+                    : ArcherHunt.PerfectArmorPen;
 
-                // Piercing Arrow: Perfect Shots punch through enemies.
-                if (stats.HasActivePassive(soul.ActiveSoul, "Piercing Shot"))
+                // Piercing Shot: Perfect Shots punch through foes.
+                if (stats.HasActivePassive(soul.ActiveSoul, "Piercing Shot") && projectile.penetrate > 0)
                 {
-                    projectile.penetrate = projectile.penetrate < 0
-                        ? -1
-                        : projectile.penetrate + 3;
+                    projectile.penetrate += ArcherHunt.PiercingShotPierce;
                 }
-
-                projectile.scale *= 1.2f;
             }
+
+            Shape(projectile);
         }
 
-        public override void AI(Projectile projectile)
+        // The Perfect Shot's look: bigger, the Legendary bigger still.
+        private void Shape(Projectile projectile)
+        {
+            shaped = true;
+            projectile.scale *= legendary ? ArcherHunt.LegendaryScale : ArcherHunt.PerfectScale;
+        }
+
+        // The Perfect Shot travels: 0 a plain arrow, 1 perfect, 2 legendary.
+        public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            binaryWriter.Write((byte)(legendary ? 2 : perfect ? 1 : 0));
+        }
+
+        public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
+        {
+            byte state = binaryReader.ReadByte();
+            legendary = state == 2;
+            perfect = state == 1;
+        }
+
+        public override void PostAI(Projectile projectile)
         {
             if (!perfect && !legendary)
             {
                 return;
             }
 
-            // Golden trail.
+            // A copy that arrived by the net never ran Shape: its size is the look, set once.
+            if (!shaped)
+            {
+                Shape(projectile);
+            }
+
+            // The golden trail, on every client.
             if (Main.rand.NextBool(legendary ? 1 : 2))
             {
                 int d = Dust.NewDust(
@@ -95,6 +136,35 @@ namespace Eternia.Content.Globals
                     DustID.GoldFlame, 0f, 0f, 100, default, legendary ? 1.4f : 1f);
 
                 Main.dust[d].noGravity = true;
+            }
+
+            Lighting.AddLight(projectile.Center, ArcherHunt.EyeColor.ToVector3() * (legendary ? 0.6f : 0.35f));
+
+            // The Hawk's Eye: the arrow bends toward the prey -- the owner's, synced.
+            if (projectile.owner == Main.myPlayer)
+            {
+                Seek(projectile);
+            }
+        }
+
+        private static void Seek(Projectile projectile)
+        {
+            ArcherPlayer archer = OwnerArcher(projectile);
+            NPC prey = archer?.PreyNpc;
+
+            if (prey == null || projectile.velocity.LengthSquared() < 1f
+                || Vector2.Distance(projectile.Center, prey.Center) > ArcherHunt.EyeSeekRange)
+            {
+                return;
+            }
+
+            float speed = projectile.velocity.Length();
+            Vector2 wanted = Vector2.Normalize(prey.Center - projectile.Center) * speed;
+            projectile.velocity = Vector2.Lerp(projectile.velocity, wanted, ArcherHunt.EyeSeekTurn);
+
+            if (projectile.timeLeft % 15 == 0)
+            {
+                projectile.netUpdate = true;
             }
         }
 
@@ -112,23 +182,21 @@ namespace Eternia.Content.Globals
             var stats = player.GetModPlayer<EterniaStatsPlayer>();
             var soul = player.GetModPlayer<EterniaPlayer>();
 
-            // Distance bonus: 10 blocks -> 0%, 50+ blocks -> +40% (a true sniper).
-            float blocks = Vector2.Distance(player.Center, target.Center) / 16f;
-            float distBonus = MathHelper.Clamp((blocks - 10f) / 40f, 0f, 1f) * 0.40f;
+            // The sniper: 10 tiles away nothing, 50 or more +40% (Marksman: half again).
+            float tiles = Vector2.Distance(player.Center, target.Center) / 16f;
+            float bonus = ArcherHunt.DistanceBonusAt(tiles, stats.HasActivePassive(soul.ActiveSoul, "Marksman"));
 
-            // Sniper: scales the distance bonus up further.
-            if (stats.HasActivePassive(soul.ActiveSoul, "Marksman"))
-            {
-                distBonus *= 1.5f;
-            }
-
-            float bonus = distBonus;
-
-            // Predator: extra damage to enemies still at full health.
+            // Volley: more to a foe still at full health.
             if (stats.HasActivePassive(soul.ActiveSoul, "Volley") &&
                 target.life >= target.lifeMax)
             {
                 bonus += 0.25f;
+            }
+
+            // THE PREY: your arrows hit it harder.
+            if (target.whoAmI == archer.Prey)
+            {
+                bonus += ArcherHunt.PreyBonus + archer.AccPreyBonus;
             }
 
             if (bonus > 0f)

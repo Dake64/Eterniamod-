@@ -54,10 +54,16 @@ namespace ETERNIA
         // The strikes are the owner's, already synced. CursedMagePlayer.
         CursedBurst,
 
-        // The Elementalist unleashed an Ultimate (client -> server -> every other client): the
-        // element and the reach, so the ring, the element's particles and the word show on every
-        // screen. The strikes are the owner's, already synced. ElementalistPlayer.
-        ElementalUltimate
+        // The Elementalist began an INFUSION (client -> server -> every other client): the element,
+        // AVATAR, the seconds and the power, so the ceremony and the aura show on every screen; the
+        // missiles carry their own mark. It was the Ultimate's until 2026-10-01 and keeps the name.
+        // ElementalistPlayer.
+        ElementalUltimate,
+
+        // The Archer marked a prey or opened the Hawk's Eye (client -> server -> every other
+        // client): the prey's slot, or the eye's seconds, so the reticle, the ceremony and the aura
+        // show on every screen. The arrows carry their Perfect Shot themselves. ArcherPlayer.
+        ArcherHunt
     }
 
     public class ETERNIA : Mod
@@ -348,6 +354,32 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         ElementalistPlayer.SendInfusion(this, who, element, avatar, ticks, power, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.ArcherHunt:
+                {
+                    int who = reader.ReadByte();
+                    byte kind = reader.ReadByte();
+                    int value = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<ArcherPlayer>().ReceiveHunt(kind, value);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        ArcherPlayer.SendHunt(this, who, kind, value, ignoreClient: whoAmI);
                     }
 
                     break;

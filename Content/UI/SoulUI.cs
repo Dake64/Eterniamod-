@@ -1028,7 +1028,7 @@ namespace Eternia.Content.UI
                 "Yoyo Master" => "Precision stacks into True Strike",
                 "Berserker" => "Rage builds into an Overrage frenzy",
                 "Stunner" => "Charge melee to stun on hit",
-                "Archer" => "Focus into an empowered Perfect Shot",
+                "Archer" => "Mark your prey; at a full bar, the Hawk's Eye",
                 "Gunner" => "Hit the sweet spot for Dead Eye",
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
@@ -1129,9 +1129,11 @@ namespace Eternia.Content.UI
 
                     case "Archer":
                         var ar = player.GetModPlayer<ArcherPlayer>();
-                        return ar.PerfectReady
-                            ? "Focus 100/100 (PERFECT READY)"
-                            : $"Focus {(int)ar.Focus}/100";
+                        return ar.Eye
+                            ? $"HAWK'S EYE {ar.EyeTimer / 60f:0.0} s"
+                            : ar.EyeReady
+                                ? "Focus 100/100 (HAWK'S EYE READY)"
+                                : $"Focus {(int)ar.Focus}/100";
                     case "Gunner":
                         var gn = player.GetModPlayer<GunnerPlayer>();
                         return gn.DeadEye

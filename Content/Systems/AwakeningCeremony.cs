@@ -174,9 +174,9 @@ namespace Eternia.Content.Systems
                     "Ride the red. Overheat and it burns you.",
                     "Firing raises Heat: hotter hits harder, but overheat and the weapon burns you.",
                     new Color(120, 230, 255)),
-                "Archer" => ("CONCENTRATION",
-                    "Patience, then one perfect shot.",
-                    "Hold still to build Concentration; a focused arrow becomes a perfect shot.",
+                "Archer" => ("THE HUNT",
+                    "Mark the prey. Then let the hawk see.",
+                    "Press {KEY} to MARK YOUR PREY: every arrow that strikes it builds Concentration, and holding your fire builds it too. Full, {KEY} opens the HAWK'S EYE: for five seconds every arrow is a Perfect Shot that bends toward your prey.",
                     new Color(255, 200, 90)),
                 "Gunner" => ("MOMENTUM",
                     "Never stop. Never miss. Never cool down.",
@@ -261,7 +261,7 @@ namespace Eternia.Content.Systems
 
                 // RANGER
                 "Energy Gunner" => $"Your weapons vent {gain}% faster and each shot heats {slower}% less.",
-                "Archer" => $"Concentration charges {gain}% faster, drops {slower}% slower, and Perfect Shots hit {power}% harder.",
+                "Archer" => $"Your HAWK'S EYE lasts {window} longer and its Perfect Shots hit {power}% harder; Concentration charges {gain}% faster and drops {slower}% slower.",
                 "Gunner" => $"Momentum builds {gain}% faster, decays {slower}% slower, and Dead Eye lasts {window} longer.",
 
                 // SUMMONER
