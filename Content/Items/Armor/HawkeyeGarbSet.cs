@@ -6,9 +6,13 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ARCHER (Concentration).
-    // Set bonus: Concentration charges 55% faster AND Perfect Shots hit 20% harder -- more
-    // Perfect Shots, each one deadlier. The sniper's set.
+    // HARDMODE -- ARCHER (the rhythm), the middle rung of the ladder. Stalker feeds the PREY,
+    // Sunhawk is the EYE; this one is how OFTEN the Hawk's Eye opens: Concentration fills faster,
+    // and the key rests less after the eye closes. Until 2026-10-02 (the Archer pass) it was
+    // "Concentration charges 55% faster, and Perfect Shots hit 20% harder" -- the bar and the
+    // eye's power at once, for anyone who wore it, and the only Archer set. It gates now, like
+    // every rung of every ladder; the monocle'd hood wears a short hunter's cloak since, so it
+    // no longer shares its cut with the Hunter's Garb.
     [AutoloadEquip(EquipType.Head)]
     public class HawkeyeGarbHood : RangerArmor
     {
@@ -30,11 +34,17 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "Concentration charges 55% faster, and Perfect Shots hit 20% harder";
+                "Concentration fills 40% faster, and after your Hawk's Eye closes the key rests 2 seconds less";
 
             var archer = player.GetModPlayer<ArcherPlayer>();
-            archer.AccFocusRegenMult *= 1.55f;
-            archer.AccPerfectDamage += 0.20f;
+
+            if (!archer.IsActiveArcher())
+            {
+                return;
+            }
+
+            archer.AccFocusRegenMult *= 1.40f;
+            archer.AccEyeRestCut += 120;
         }
 
         public override void AddRecipes() =>

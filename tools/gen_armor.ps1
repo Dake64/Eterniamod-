@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 36 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 38 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -30,7 +30,7 @@ Initialize-VanillaMasks $repoRoot
 # ---- the sets -----------------------------------------------------------------------------
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
-#                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown
+#                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown huntercap hawkhelm
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -67,7 +67,9 @@ $sets = @(
  @{n='LichRegalia';  hc='LichRegaliaHood';  cc='LichRegaliaRobe';   lc='LichRegaliaLeggings'; helm='deephood';   hopt='crownpeak';        chest='cape';   ctorso='robe';   legs='robehem';     m='2A2440';k='181428';b='BCB49C';s='0A0814';h='5A5080';a='60E8D0';o='060410'},
 
  @{n='HuntersGarb';  hc='HuntersGarbHood';  cc='HuntersGarbChest';  lc='HuntersGarbLeggings'; helm='deephood';   hopt='feather'; chest='rig';           legs='wraps';       m='6A5432';k='46351C';b='6A6A3A';s='20180C';h='A0885C';a='8A9A48';o='120C06'},
- @{n='HawkeyeGarb';  hc='HawkeyeGarbHood';  cc='HawkeyeGarbChest';  lc='HawkeyeGarbLeggings'; helm='deephood';   hopt='lens';    chest='rig';           legs='wraps';       m='3A6A4A';k='24462E';b='8A6A44';s='0E1E14';h='72B088';a='E8C040';o='061008'},
+ @{n='Stalker';      hc='StalkerCap';       cc='StalkerJerkin';     lc='StalkerLeggings';     helm='huntercap';  hopt='';        chest='chitin';        legs='spurred';     m='4A4A52';k='2E2E36';b='6A4A30';s='16161C';h='7E7E8A';a='D83A3A';o='0A0A0E'},
+ @{n='HawkeyeGarb';  hc='HawkeyeGarbHood';  cc='HawkeyeGarbChest';  lc='HawkeyeGarbLeggings'; helm='deephood';   hopt='lens';    chest='cape';   ctorso='rig';    legs='wraps';       m='3A6A4A';k='24462E';b='8A6A44';s='0E1E14';h='72B088';a='E8C040';o='061008'},
+ @{n='Sunhawk';      hc='SunhawkHelm';      cc='SunhawkCuirass';    lc='SunhawkGreaves';      helm='hawkhelm';   hopt='';        chest='cape';   ctorso='plate';  legs='tassets';     m='A86A2E';k='6E4418';b='E8DCC0';s='2A1A08';h='E0A860';a='FFB040';o='140A02'},
  @{n='GunslingerRig';hc='GunslingerRigHelm';cc='GunslingerRigChest';lc='GunslingerRigGreaves';helm='brimhat';    hopt='';        chest='duster';        legs='spurred';     m='4A4038';k='302820';b='A07A30';s='161210';h='847264';a='FF9030';o='0C0A08'},
  @{n='ReactorSuit';  hc='ReactorSuitHelm';  cc='ReactorSuitChest';  lc='ReactorSuitGreaves';  helm='optic';      hopt='antenna'; chest='corearmor';     legs='techgreaves'; m='2A4A5A';k='183038';b='7A8A94';s='0A1618';h='5A98B0';a='50FFC8';o='040C10'},
 
@@ -250,6 +252,32 @@ function DrawHelm($g,$fam,$opt,$dy){
       Put $g 11 (5+$dy) 'E2'; Put $g 11 (4+$dy) 'E2'; Put $g 11 (3+$dy) 'E2'; Put $g 11 (2+$dy) 'E2'                 # wind, tall
       Put $g 13 (5+$dy) 'E3'; Put $g 13 (4+$dy) 'E3'                                                                    # earth
       Put $g 10 (6+$dy) 'A'; Put $g 11 (6+$dy) 'A1'                                                                      # the white stone
+    }
+    'huntercap' {
+      # THE STALKER'S CAP (Stalker, the Archer's first rung, 2026-10-02): not a hood -- the Ranger's
+      # other two leather sets wear one -- a hunter's cap cocked forward, its back turned up in a
+      # flap, a leather band, and a long red feather standing up and back off the band: the mark.
+      $m=NewMask; Rows $m @(@(3,8,12),@(4,7,13),@(5,6,15),@(6,5,16)) $dy
+      Rows $m @(@(4,5,5),@(3,4,5),@(2,4,4)) $dy                                                # the turned-up flap at the back
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B1'            # the band
+      Put $g 16 (6+$dy) 'K'                                                                    # the bill's edge, forward
+      Line $g @(@(7,5),@(7,4),@(6,3),@(6,2),@(5,1),@(5,0)) 'A' $dy; Line $g @(@(8,4),@(7,3),@(7,2),@(6,1)) 'A0' $dy; Put $g 4 (0+$dy) 'A1'   # the feather, two pixels wide, standing up and back
+      Fill $g 6 (7+$dy) 15 (7+$dy) 'S'                                                         # the cap's shadow on the brow
+    }
+    'hawkhelm' {
+      # THE HAWK (Sunhawk, the Archer's last rung, 2026-10-02): a closed bronze helm whose front is a
+      # golden hooked beak over the face, one lit eye in the slit above it, and cream feathers swept
+      # back off the crown in three ranks. Not a hood, not a cap, not a horn: the raptor itself.
+      $m=NewMask; Rows $m $shellRows $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 11 (9+$dy) 14 (9+$dy) 'S'; Put $g 13 (9+$dy) 'A'; Put $g 14 (9+$dy) 'A1'           # the eye in its slit
+      Fill $g 11 (8+$dy) 15 (8+$dy) 'K'                                                        # the brow ridge over it
+      $bk=NewMask; Rows $bk @(@(10,14,16),@(11,15,17),@(12,16,17),@(13,16,16)) $dy              # the beak, hooked down past the face
+      for ($y=0;$y -lt 28;$y++){ for ($x=0;$x -lt 20;$x++){ if ($bk[$x,$y]) { Put $g $x $y 'A' } } }
+      Put $g 16 (10+$dy) 'A1'; Put $g 17 (12+$dy) 'A0'; Put $g 16 (13+$dy) 'A0'; Put $g 15 (12+$dy) 'K'
+      Line $g @(@(8,4),@(7,4),@(6,4),@(5,4),@(4,5),@(3,5),@(2,6)) 'B' $dy; Put $g 1 (6+$dy) 'B1'; Put $g 9 (4+$dy) 'B1'   # the upper rank of feathers, lying back off the crown
+      Line $g @(@(5,6),@(4,6),@(3,7),@(2,8)) 'B0' $dy; Put $g 1 (8+$dy) 'B'                                         # the lower rank, in its shade
+      Line $g @(@(4,9),@(3,9),@(2,10)) 'B' $dy; Put $g 1 (10+$dy) 'B1'                                               # a third at the nape
     }
     'flamecrest' {
       # THE TITAN (Titanfist, 2026-09-17): a steel cap that leaves the eyes open, a gold guard over

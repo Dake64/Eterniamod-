@@ -87,12 +87,20 @@ namespace Eternia.Content.Players
         //   * AccFocusLossMult  -- a blow rattles it this much;
         //   * AccPerfectDamage  -- added to a Perfect Shot's multiplier;
         //   * AccEyeBonusTicks  -- ticks on the Hawk's Eye;
-        //   * AccPreyBonus      -- added to the prey's share of every arrow.
+        //   * AccPreyBonus      -- added to the prey's share of every arrow;
+        //   * AccPreyFocusMult  -- an arrow that strikes the prey fills this much more;
+        //   * AccEyeRestCut     -- ticks off the key's rest after the Hawk's Eye;
+        //   * AccEyeKeep        -- Concentration the Hawk's Eye leaves behind when it closes.
+        // (The last three are the armour ladder's, 2026-10-02: Stalker the prey, Hawkeye Garb the
+        // rhythm, Sunhawk the eye.)
         public float AccFocusRegenMult = 1f;
         public float AccPerfectDamage;
         public float AccFocusLossMult = 1f;
         public int AccEyeBonusTicks;
         public float AccPreyBonus;
+        public float AccPreyFocusMult = 1f;
+        public int AccEyeRestCut;
+        public float AccEyeKeep;
 
         public override void ResetEffects()
         {
@@ -101,6 +109,9 @@ namespace Eternia.Content.Players
             AccFocusLossMult = 1f;
             AccEyeBonusTicks = 0;
             AccPreyBonus = 0f;
+            AccPreyFocusMult = 1f;
+            AccEyeRestCut = 0;
+            AccEyeKeep = 0f;
         }
 
         public override void PostUpdateEquips()
@@ -402,8 +413,10 @@ namespace Eternia.Content.Players
         {
             int ticks = ArcherHunt.EyeTicksFor(AccEyeBonusTicks);
 
-            // Unblinking: the key rests seven seconds after the eye, not ten.
+            // Unblinking: the key rests seven seconds after the eye, not ten; the gear takes more
+            // off (never under a second).
             int rest = HasPassive("Unblinking") ? ArcherHunt.UnblinkingRest : ArcherHunt.EyeRest;
+            rest = System.Math.Max(ArcherHunt.MinEyeRest, rest - AccEyeRestCut);
 
             Focus = 0f;
             perfectShotCount = 0;
@@ -457,6 +470,9 @@ namespace Eternia.Content.Players
         private void EndEye()
         {
             EyeTimer = 0;
+
+            // Sunhawk: the eye leaves some Concentration behind, so the next one comes sooner.
+            AddFocus(AccEyeKeep);
 
             if (Player.whoAmI == Main.myPlayer)
             {
@@ -610,7 +626,7 @@ namespace Eternia.Content.Players
             // while the Hawk's Eye runs (it spent it).
             if (target.whoAmI == Prey && !Eye)
             {
-                AddFocus((HasPassive("Tracker") ? ArcherHunt.TrackerPreyFocus : ArcherHunt.PreyFocus) * AccFocusRegenMult);
+                AddFocus((HasPassive("Tracker") ? ArcherHunt.TrackerPreyFocus : ArcherHunt.PreyFocus) * AccFocusRegenMult * AccPreyFocusMult);
             }
 
             if (target.life <= 0)

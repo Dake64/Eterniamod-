@@ -117,7 +117,13 @@ foreach ($ladder in @(
     # feather (a family of its own), ochre under an ivory mantle -- then Prismatic (the wide pale
     # hood), then Quintessence (a gold circlet set with five crystals, one per element, over a
     # sapphire robe and a gold cape). The wanderer, the prism, the five crowned.
-    @{ Sub = "Elementalist"; Sets = @("Attuner", "Prismatic", "Quintessence") })) {
+    @{ Sub = "Elementalist"; Sets = @("Attuner", "Prismatic", "Quintessence") },
+    # The Archer's (2026-10-02), over the Ranger's pre-hardmode Hunter's Garb (a feathered hood):
+    # Stalker -- a hunter's cap cocked forward with a long red feather (a family of its own), in
+    # charcoal leather and tall boots -- then the Hawkeye Garb (the monocle'd hood, now under a
+    # short cloak: it shared the Hunter's Garb's whole cut, chest and legs), then Sunhawk (a
+    # bronze raptor's helm with a golden beak, a cream cloak over plate). The mark, the eye, the hawk.
+    @{ Sub = "Archer"; Sets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -266,6 +272,55 @@ for ($i = 0; $i -lt 4; $i++) {
     $hex = $tones.Groups[$i + 1].Value
     $rgb = "{0}, {1}, {2}" -f [Convert]::ToInt32($hex.Substring(0, 2), 16), [Convert]::ToInt32($hex.Substring(2, 2), 16), [Convert]::ToInt32($hex.Substring(4, 2), 16)
     if ($numbers -notmatch ([regex]::Escape($elements[$i]) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The crown's $($elements[$i]) crystal ($hex) is not the colour ElementalAttunement.ColorOf gives $($elements[$i])." }
+}
+
+# The Ranger's wardrobe, like the Warrior's and the Mage's: no two sets share a helm (family + option).
+$rangerSets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk", "GunslingerRig", "ReactorSuit")
+$rangerHelms = @{}
+foreach ($name in $rangerSets) {
+    $row = SetRow $name
+    if ($rangerHelms.ContainsKey($row.Helm)) { throw "Ranger sets $($rangerHelms[$row.Helm]) and $name share the helm '$($row.Helm)'; every Ranger set gets its own head." }
+    $rangerHelms[$row.Helm] = $name
+}
+
+# The Archer's ladder (2026-10-02): each rung reaches a DIFFERENT part of the hunt through the
+# mechanic's own hooks, gated on being the subclass. Stalker is the PREY (your arrows hit it harder,
+# and every arrow that strikes it fills more Concentration), the Hawkeye Garb the RHYTHM
+# (Concentration faster, the key resting less after the eye), Sunhawk the HAWK'S EYE (longer,
+# harder, and some Concentration left behind). The Hawkeye Garb was the only rung, ungated: the
+# bar and the Perfect Shot at once.
+$stalker = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\StalkerSet.cs")
+$hawkeye = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\HawkeyeGarbSet.cs")
+$sunhawk = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\SunhawkSet.cs")
+foreach ($piece in @(@{ Src = $stalker; Name = "StalkerCap" }, @{ Src = $stalker; Name = "StalkerJerkin" }, @{ Src = $stalker; Name = "StalkerLeggings" },
+                     @{ Src = $sunhawk; Name = "SunhawkHelm" }, @{ Src = $sunhawk; Name = "SunhawkCuirass" }, @{ Src = $sunhawk; Name = "SunhawkGreaves" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*RangerArmor") { throw "The Archer's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Stalker"; Src = $stalker }, @{ Name = "Hawkeye Garb"; Src = $hawkeye }, @{ Name = "Sunhawk"; Src = $sunhawk })) {
+    if ($set.Src -notmatch 'if \(!archer\.IsActiveArcher\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Archer before it touches the hunt." }
+}
+if ($stalker -notmatch 'archer\.AccPreyBonus \+= 0\.10f;' -or $stalker -notmatch 'archer\.AccPreyFocusMult \+= 0\.50f;' -or
+    $stalker -notmatch 'player\.setBonus = "Your arrows hit your prey 10% harder, and every arrow that strikes it fills 50% more Concentration";') {
+    throw "Stalker is the prey: your arrows hit it 10% harder, and every arrow that strikes it fills 50% more Concentration."
+}
+if ($hawkeye -notmatch 'archer\.AccFocusRegenMult \*= 1\.40f;' -or $hawkeye -notmatch 'archer\.AccEyeRestCut \+= 120;' -or $hawkeye -match 'AccPerfectDamage' -or
+    $hawkeye -notmatch '"Concentration fills 40% faster, and after your Hawk''s Eye closes the key rests 2 seconds less"') {
+    throw "The Hawkeye Garb is the rhythm: Concentration 40% faster, and the key rests 2 seconds less after the Hawk's Eye (the Perfect Shot is Sunhawk's)."
+}
+if ($sunhawk -notmatch 'archer\.AccEyeBonusTicks \+= 90;' -or $sunhawk -notmatch 'archer\.AccPerfectDamage \+= 0\.20f;' -or $sunhawk -notmatch 'archer\.AccEyeKeep \+= 30f;' -or
+    $sunhawk -notmatch 'player\.setBonus = "Your Hawk''s Eye lasts 1\.5 seconds longer and its Perfect Shots hit 20% harder; when it closes, 30 Concentration stays";') {
+    throw "Sunhawk is the Hawk's Eye: 1.5 seconds longer, its Perfect Shots 20% harder, and 30 Concentration left when it closes."
+}
+if ($stalker -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Stalker's head is a CAP: vanilla draws the hair under it (DrawHatHair)." }
+if ([regex]::Matches($stalker, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Count -ne 3) { throw "Stalker is forged from the first bars the Wall opens (Adamantite/Titanium), Attuner's and Hexbinder's rung." }
+if ([regex]::Matches($sunhawk, 'AddIngredient\(ItemID\.ShroomiteBar, \d+\)').Count -ne 3 -or [regex]::Matches($sunhawk, 'AddIngredient<NullsteelBar>\(\d+\)').Count -ne 3) {
+    throw "Sunhawk is forged after Golem, from Shroomite (the Ranger's bar) and Nullsteel, the rung of Quintessence and Ruinsworn."
+}
+if ($gen -notmatch "@\{n='Stalker';[^\n]*helm='huntercap';" -or $gen -notmatch "    'huntercap' \{") { throw "Stalker wears the hunter's cap (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Sunhawk';[^\n]*helm='hawkhelm';" -or $gen -notmatch "    'hawkhelm' \{") { throw "Sunhawk wears the raptor's helm (a family of its own in the generator)." }
+foreach ($cape in @("HawkeyeGarbChest", "SunhawkCuirass")) {
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($cape)_Back.png"))) { throw "$cape wears a cloak: its _Back sheet is missing; run tools\gen_armor.ps1." }
 }
 
 Write-Host "Subclass armor source smoke test passed."

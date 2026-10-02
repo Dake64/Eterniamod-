@@ -268,10 +268,12 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 
 | Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
 |---|---|---|---|---|---|
-| **Hunter's Garb** | deephood · rig · wraps | `6A5432` | `6A6A3A` | `8A9A48` | Abrigo de caza y lona verde oliva, sin metal |
-| **Hawkeye Garb** | optic · rig · wraps | `3A6A4A` | `8A6A44` | `E8C040` | Visor y bandolera de cuero curtido; ojo dorado |
-| **Gunslinger Rig** | optic · duster · spurred | `4A4038` | `A07A30` | `FF9030` | Arnés de pólvora con herrajes de latón, correas y cartuchos |
-| **Reactor Suit** | optic · corearmor · techgreaves | `2A4A5A` | `7A8A94` | `50FFC8` | Traje presurizado con acero gris, energía verde. Cima de ranger |
+| **Hunter's Garb** | deephood (feather) · rig · wraps | `6A5432` | `6A6A3A` | `8A9A48` | Abrigo de caza y lona verde oliva, sin metal. El Ranger antes del Muro |
+| **Stalker** | huntercap · chitin · spurred | `4A4A52` | `6A4A30` | `D83A3A` | El acechador: gorra de cazador ladeada hacia delante con una pluma roja larga (la marca), cuero carbón tachonado y botas altas. Arquero, primer peldaño (Adamantita): la PRESA. Desde el 02-10-2026 |
+| **Hawkeye Garb** | deephood (lens) · cape (rig) · wraps | `3A6A4A` | `8A6A44` | `E8C040` | Capucha verde con monóculo dorado y bandolera de cuero curtido; desde el 02-10-2026, bajo una capa corta (compartía todo el corte con el Hunter's Garb). Arquero, segundo peldaño (Clorofita): el RITMO |
+| **Sunhawk** | hawkhelm · cape (plate) · tassets | `A86A2E` | `E8DCC0` | `FFB040` | El halcón: yelmo de bronce con un pico de oro ganchudo sobre la cara, un ojo encendido y tres filas de plumas crema echadas hacia atrás; peto bajo una capa crema. Arquero, peldaño definitivo pre-Moon Lord (Shroomite + Nullsteel): el OJO. Desde el 02-10-2026 |
+| **Gunslinger Rig** | brimhat · duster · spurred | `4A4038` | `A07A30` | `FF9030` | Arnés de pólvora con herrajes de latón, correas y cartuchos |
+| **Reactor Suit** | optic (antenna) · corearmor · techgreaves | `2A4A5A` | `7A8A94` | `50FFC8` | Traje presurizado con acero gris, energía verde. Cima de ranger |
 
 ### Invocador
 

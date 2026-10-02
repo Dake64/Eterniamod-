@@ -48,6 +48,7 @@ namespace Eternia.Content.Progression
         // --- THE HAWK'S EYE -------------------------------------------------------------------
         public const int EyeTicks = 300;             // five seconds (the tiers add one, then two)
         public const int EyeRest = 600;              // the key rests ten seconds after it closes
+        public const int MinEyeRest = 60;            // ...and never under one, whatever the gear takes off
         public const float EyeSeekRange = 640f;      // its arrows bend toward the prey within 40 tiles...
         public const float EyeSeekTurn = 0.10f;      // ...this much a tick
 

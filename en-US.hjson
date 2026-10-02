@@ -2485,6 +2485,36 @@ Mods: {
 				Tooltip: +6% ranged critical strike chance and +8% movement speed
 			}
 
+			StalkerCap: {
+				DisplayName: Stalker's Cap
+				Tooltip: +6% ranged damage and +4% ranged critical strike chance
+			}
+
+			StalkerJerkin: {
+				DisplayName: Stalker's Jerkin
+				Tooltip: +8% ranged damage and +4% ranged critical strike chance
+			}
+
+			StalkerLeggings: {
+				DisplayName: Stalker's Leggings
+				Tooltip: +4% ranged critical strike chance and +8% movement speed
+			}
+
+			SunhawkHelm: {
+				DisplayName: Sunhawk Helm
+				Tooltip: +12% ranged damage and +6% ranged critical strike chance
+			}
+
+			SunhawkCuirass: {
+				DisplayName: Sunhawk Cuirass
+				Tooltip: +14% ranged damage and 20% chance not to consume ammo
+			}
+
+			SunhawkGreaves: {
+				DisplayName: Sunhawk Greaves
+				Tooltip: +8% ranged critical strike chance and +10% movement speed
+			}
+
 			GunslingerRigHelm: {
 				DisplayName: Gunslinger's Mask
 				Tooltip: +10% ranged speed

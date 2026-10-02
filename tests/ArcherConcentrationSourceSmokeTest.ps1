@@ -81,7 +81,7 @@ if ($find -notmatch "Vector2\.Distance\(Main\.MouseWorld, npc\.Center\)" -or $fi
     throw "The prey is the foe nearest your cursor (within MarkPickRadius of it, MarkRange of you) -- a foe that can be chased, never a critter."
 }
 $onHit = Get-Block $player "public override void OnHitNPCWithProj("
-if ($onHit -notmatch 'if \(target\.whoAmI == Prey && !Eye\)\s*\{\s*AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult\);' -or
+if ($onHit -notmatch 'if \(target\.whoAmI == Prey && !Eye\)\s*\{\s*AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult \* AccPreyFocusMult\);' -or
     $onHit -notmatch "if \(target\.whoAmI == Prey\)\s*\{[\s\S]*?Jump\(target\);") {
     throw "THE HUNT: every arrow that strikes the prey fills the bar (never inside the Hawk's Eye), and a fallen prey's mark jumps."
 }
@@ -176,6 +176,14 @@ if ($tier -notmatch "archer\.AccFocusRegenMult \+= gain;" -or $tier -notmatch "a
     $tier -notmatch "archer\.AccPerfectDamage \+= power;" -or $tier -notmatch "archer\.AccEyeBonusTicks \+= window;") {
     throw "The tiers: Concentration faster and steadier, Perfect Shots harder, the Hawk's Eye longer."
 }
+# The armour ladder's hooks (2026-10-02): Stalker the prey, Hawkeye Garb the rhythm, Sunhawk the eye.
+$reset = Get-Block $player "public override void ResetEffects()"
+$end = Get-Block $player "private void EndEye()"
+if ($reset -notmatch "AccPreyFocusMult = 1f;" -or $reset -notmatch "AccEyeRestCut = 0;" -or $reset -notmatch "AccEyeKeep = 0f;" -or
+    $open -notmatch "rest = System\.Math\.Max\(ArcherHunt\.MinEyeRest, rest - AccEyeRestCut\);" -or (Const "MinEyeRest") -ne 60 -or
+    $end -notmatch "AddFocus\(AccEyeKeep\);") {
+    throw "The gear's hooks: the prey's fill (AccPreyFocusMult), the key's rest cut (never under MinEyeRest), and the Concentration the eye leaves (AccEyeKeep) -- reset every frame."
+}
 $ceremony = Read-File "Content\Systems\AwakeningCeremony.cs"
 if ($ceremony -notmatch "MARK YOUR PREY" -or $ceremony -notmatch 'opens the HAWK''S EYE' -or $ceremony -notmatch '"Archer" => \$"Your HAWK''S EYE lasts \{window\} longer') {
     throw "The Awakening says what the hunt is, and what the tiers add."
@@ -234,7 +242,7 @@ $cards = @(
     @{ Node = "Hunter's Mark"; Src = $player; Card = 'your arrows hit your prey 20% harder, not 10%'
        Code = @('if \(HasPassive\("Hunter''s Mark"\)\)\s*\{\s*AccPreyBonus \+= ArcherHunt\.HuntersMarkPreyBonus;') },
     @{ Node = "Tracker"; Src = $player; Card = 'every arrow that strikes your prey fills 8 Concentration, not 5'
-       Code = @('AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult\)') },
+       Code = @('AddFocus\(\(HasPassive\("Tracker"\) \? ArcherHunt\.TrackerPreyFocus : ArcherHunt\.PreyFocus\) \* AccFocusRegenMult \* AccPreyFocusMult\)') },
     @{ Node = "Steady Hands"; Src = $player; Card = 'a blow rattles your Concentration half as much'
        Code = @('if \(HasPassive\("Steady Hands"\)\)\s*\{\s*AccFocusLossMult \*= ArcherHunt\.SteadyHandsLoss;') },
     @{ Node = "Keen Talons"; Src = $global; Card = 'inside the Hawk''s Eye your arrows bend toward your prey twice as hard, from 50 tiles away, not 40'
