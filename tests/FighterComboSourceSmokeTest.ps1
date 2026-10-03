@@ -123,8 +123,15 @@ $highest = [regex]::Match($gates, 'public static int HighestFor\(int tier\)([\s\
 if ($highest -notmatch 'MechanicTier\.Perfected\)[\s\S]{0,40}return 5;' -or $highest -notmatch 'MechanicTier\.Deepened\)[\s\S]{0,40}return 4;' -or $highest -notmatch 'return 3;\s*$') {
     throw "Three gates at the Awakening, the fourth at Plantera (Deepened), the fifth at the Moon Lord (Perfected)."
 }
-if ($gates -notmatch 'BaseDurationTicks = 180;' -or $gates -notmatch 'DurationPerCombo = 6;' -or $gates -notmatch 'SpentCap = 40;') { throw "A gate lasts 3 s + 0.1 s per Combo spent, capped at 40 spent." }
-if ($gates -notmatch 'DamagePerCombo = 0\.015f;' -or $gates -notmatch 'AttackSpeedPerCombo = 0\.01f;' -or $gates -notmatch 'MoveSpeedPerCombo = 0\.01f;') { throw "A gate gives +1.5% damage, +1% attack speed and +1% move speed per Combo spent." }
+if ($gates -notmatch 'BaseDurationTicks = 180;' -or $gates -notmatch 'DurationPerCombo = 6;' -or $gates -notmatch 'SpentCap = 40;' -or $gates -notmatch 'ClimbTicks = 60;') { throw "The first sacrifice sets 3 s + 0.1 s per Combo spent (capped at 40 spent); every gate on top adds a second." }
+# 2026-10-03, the balance (tools/sim_fighter_gates.ps1; a player beat Skeletron Prime in Master Mode
+# in about thirty seconds): +1.5% / +1% / +1% per Combo and +10% / +8% / +8% a gate, with the
+# gates never closing, was +83% to +136% at every stage. Lower now, and growing with the world.
+if ($gates -notmatch 'DamagePerCombo = 0\.01f;' -or $gates -notmatch 'AttackSpeedPerCombo = 0\.005f;' -or $gates -notmatch 'MoveSpeedPerCombo = 0\.005f;') { throw "A gate gives +1% damage, +0.5% attack speed and +0.5% move speed per Combo spent." }
+$tierPower = [regex]::Match($gates, 'public static float TierPower\(int tier\)([\s\S]+?)\n        \}').Groups[1].Value
+if ($tierPower -notmatch 'MechanicTier\.Perfected\)[\s\S]{0,40}return 1\.75f;' -or $tierPower -notmatch 'MechanicTier\.Deepened\)[\s\S]{0,40}return 1\.25f;' -or $tierPower -notmatch 'return 1f;\s*$') {
+    throw "The gates' damage and attack speed grow with the world: x1.25 after Plantera (Deepened), x1.75 after the Moon Lord (Perfected)."
+}
 
 # The press: at MAX Combo (whatever the cap) the chain is sacrificed, the first gate opens or
 # the next one on top of the open ones (or the world's last gate burns on), the gancho flies --
@@ -136,13 +143,14 @@ if ($skill -notmatch 'if \(!GateOpen && !skill\.CanUseSkill\(\)\)') { throw "The
 if ($skill -match 'MinCombo') { throw "MinCombo is gone: max Combo is the only threshold." }
 if ($skill -match "NOTHING IN REACH" -or $skill -match "AnyTargetInPath") { throw "A gate opens whether or not anything is in the gancho's path: the state is the prize." }
 if ($skill -notmatch 'int highest = FighterGates\.HighestFor\(MechanicTier\.Current\(\)\);') { throw "The world caps how many gates can open (HighestFor)." }
-if ($skill -notmatch 'if \(!GateOpen\)\s*\{\s*OpenGate\(1, spent\);' -or $skill -notmatch 'else if \(GateTier < highest\)\s*\{[\s\S]{0,160}OpenGate\(GateTier \+ 1, spent\);' -or $skill -notmatch 'OpenGate\(GateTier, spent\);[\s\S]{0,200}BURNS ON - x\{spent\}!') { throw "First sacrifice: gate 1. Next: the next gate on top. At the world's last gate: it burns on (timer reset, more power)." }
+if ($skill -notmatch 'if \(!GateOpen\)\s*\{\s*OpenGate\(1, spent\);' -or $skill -notmatch 'else if \(GateTier < highest\)\s*\{[\s\S]{0,160}OpenGate\(GateTier \+ 1, spent\);' -or $skill -notmatch 'OpenGate\(GateTier, spent\);[\s\S]{0,200}BURNS ON - x\{spent\}!') { throw "First sacrifice: gate 1. Next: the next gate on top. At the world's last gate: it burns on (more power, no time)." }
 if ($skill -match 'IS OPEN') { throw "A press with a gate open is the next sacrifice, not a failure." }
 if ($skill -match 'SetCooldown\(\s*GateDuration') { throw "The cooldown is no longer set at the opening (it would block the next gate)." }
 $close = [regex]::Match($skill, 'private void CloseGate\(\)([\s\S]+?)\n        \}').Groups[1].Value
-if ($close -notmatch 'SetCooldown\(\s*fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown\);') { throw "The rest between chains (1.5 s, 1 s with Ring General) starts when the gates close." }
+if ($close -notmatch 'SetCooldown\(\s*fighter\.HasActivePassive\("Ring General"\) \? Cooldown - 120 : Cooldown\);' -or $skill -notmatch 'private const int Cooldown = 600;') { throw "The rest between chains (10 s, 8 s with Ring General; 1.5 s until 2026-10-03) starts when the gates close." }
 if ($skill -notmatch 'bool fresh = !GateOpen;' -or $skill -notmatch 'GateSpent = System\.Math\.Min\(\(fresh \? 0 : GateSpent\) \+ spent, FighterGates\.SpentCap\);') { throw "OpenGate: a fresh chain starts its power from zero; every next sacrifice ADDS to it (capped)." }
-if ($skill -notmatch 'int duration = FighterGates\.DurationTicks\(spent, durationMult\);' -or $skill -notmatch 'float durationMult =\s*AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\);' -or $skill -notmatch 'GateTicksLeft = fresh \? duration : System\.Math\.Max\(GateTicksLeft, duration\);') { throw "OpenGate sets the timer from this sacrifice (through the tree's duration hook), never shorter than what the last one left." }
+if ($skill -notmatch 'float durationMult =\s*AccGateDurationMult \* \(fighter\.HasActivePassive\("Open Stance"\) \? 1\.25f : 1f\);' -or $skill -notmatch 'bool climb = !fresh && gate > GateTier;' -or $skill -notmatch 'if \(fresh\)\s*\{\s*GateTicksLeft = FighterGates\.DurationTicks\(spent, durationMult\);' -or $skill -notmatch 'else if \(climb\)\s*\{\s*GateTicksLeft \+= \(int\)\(FighterGates\.ClimbTicks \* durationMult\);') { throw "OpenGate: the FIRST sacrifice sets the clock, every gate on top adds a second (both through the tree's duration hook), a stoke adds none." }
+if ($skill -match 'System\.Math\.Max\(GateTicksLeft, duration\)') { throw "A sacrifice no longer sets the clock again (2026-10-03: the stoke at the last gate kept the gates open for good)." }
 if ($skill -notmatch 'GateSpent = 0;') { throw "The power resets when the gates close." }
 foreach ($hook in @("AccGateDurationMult = 1f;", "AccGatePowerMult = 1f;")) {
     if ($skill -notmatch [regex]::Escape($hook)) { throw "FighterSkillPlayer must reset the tree's gate hook '$hook' every frame." }
@@ -155,12 +163,12 @@ if ($gateKill -match 'CloseGate\(\)') { throw "Death closes the gates without Cl
 
 # The gate's power lands before item use (PostUpdateEquips), never in PostUpdate.
 $gateStats = [regex]::Match($skill, 'public override void PostUpdateEquips\(\)\s*\{([\s\S]+?)\n        \}').Groups[1].Value
-if ($gateStats -notmatch 'float powerMult =\s*AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\);' -or $gateStats -notmatch 'GateDamageBonus = FighterGates\.DamageBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'GateAttackSpeedBonus = FighterGates\.AttackSpeedBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'GateMoveSpeedBonus = FighterGates\.MoveSpeedBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= GateDamageBonus;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= GateAttackSpeedBonus;' -or $gateStats -notmatch 'Player\.moveSpeed \+= GateMoveSpeedBonus;') {
+if ($gateStats -notmatch 'float powerMult =\s*AccGatePowerMult\s*\* \(Player\.GetModPlayer<FighterPlayer>\(\)\.HasActivePassive\("Inner Gate"\) \? 1\.25f : 1f\);' -or $gateStats -notmatch 'float tierPower = FighterGates\.TierPower\(MechanicTier\.Current\(\)\);' -or $gateStats -notmatch 'GateDamageBonus = FighterGates\.DamageBonus\(GateTier, GateSpent, powerMult \* tierPower\);' -or $gateStats -notmatch 'GateAttackSpeedBonus = FighterGates\.AttackSpeedBonus\(GateTier, GateSpent, powerMult \* tierPower\);' -or $gateStats -notmatch 'GateMoveSpeedBonus = FighterGates\.MoveSpeedBonus\(GateTier, GateSpent, powerMult\);' -or $gateStats -notmatch 'Player\.GetDamage\(DamageClass\.Melee\) \+= GateDamageBonus;' -or $gateStats -notmatch 'Player\.GetAttackSpeed\(DamageClass\.Melee\) \+= GateAttackSpeedBonus;' -or $gateStats -notmatch 'Player\.moveSpeed \+= GateMoveSpeedBonus;') {
     throw "The open gates' damage, attack speed and move speed come from FighterGates.*Bonus (per Combo sacrificed AND a step per gate, times the tree's hook), set in PostUpdateEquips and kept for the readout."
 }
 # A REAL power-up (owner, 2026-09-17: "no siento que sea un verdadero powerup"): a step per open
 # gate on top of the Combo sacrificed, the body transformed, the punch grown, the numbers shown.
-if ($gates -notmatch 'DamagePerGate = 0\.10f;' -or $gates -notmatch 'AttackSpeedPerGate = 0\.08f;' -or $gates -notmatch 'MoveSpeedPerGate = 0\.08f;') { throw "Each open gate is a step of its own: +10% damage, +8% attack speed, +8% move speed." }
+if ($gates -notmatch 'DamagePerGate = 0\.05f;' -or $gates -notmatch 'AttackSpeedPerGate = 0\.05f;' -or $gates -notmatch 'MoveSpeedPerGate = 0\.05f;') { throw "Each open gate is a step of its own: +5% damage, +5% attack speed, +5% move speed (+10 / +8 / +8 until 2026-10-03)." }
 if ($gates -notmatch '\(DamagePerCombo \* spent \+ DamagePerGate \* gate\) \* powerMult;' -or $gates -notmatch '\(AttackSpeedPerCombo \* spent \+ AttackSpeedPerGate \* gate\) \* powerMult;' -or $gates -notmatch '\(MoveSpeedPerCombo \* spent \+ MoveSpeedPerGate \* gate\) \* powerMult;') { throw "FighterGates.*Bonus = (per Combo x sacrificed + per gate x gates) x the power hook." }
 if ($skill -notmatch 'public float GateDamageBonus;' -or $skill -notmatch 'GateDamageBonus = 0f;') { throw "The gates' bonus this frame is public for the readout, and reset each frame." }
 foreach ($layer in @('Player\.armorEffectDrawShadowSubtle = true;', 'if \(GateTier >= 2\)\s*\{\s*Player\.armorEffectDrawShadow = true;', 'if \(GateTier >= 3\)\s*\{\s*Player\.armorEffectDrawOutlines = true;', 'if \(GateTier >= 4\)\s*\{\s*Player\.armorEffectDrawShadowEOCShield = true;', 'if \(GateTier >= 5\)\s*\{\s*Player\.armorEffectDrawOutlinesForbidden = true;')) {
@@ -221,9 +229,11 @@ if (-not (Test-Path (Join-Path $c "Projectiles\FighterRemateProjectile.png"))) {
 # The game teaches the ladder: the Awakening, the two deepenings, the Eternal.
 if ($ceremony -notmatch 'OPEN A GATE') { throw "The Awakening's lesson must teach the gate." }
 if ($ceremony -notmatch 'The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone' -or $ceremony -notmatch 'The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk') { throw "The deepening ceremonies must name the gate that Plantera and the Moon Lord open, as the next sacrifice." }
+if ($ceremony -notmatch 'Your gates burn 25% stronger' -or $ceremony -notmatch 'Your gates burn 75% stronger than when you awoke') { throw "The deepening ceremonies must say the gates burn stronger with the world (FighterGates.TierPower: x1.25, x1.75)." }
 if ($ceremony -notmatch 'At MAX Combo press \{KEY\} to SACRIFICE the whole chain and OPEN A GATE' -or $ceremony -notmatch 'the NEXT gate opens on top of the first, which stays') { throw "The Awakening's lesson must teach the sacrifice at max and the gates opening one on top of the other." }
 if ($eternal -notmatch 'a fourth sacrifice will open' -or $eternal -notmatch 'a fifth " \+\s*"sacrifice, the Gate of Dusk, which closes with a Gancho') { throw "The Eternal tells the Peleador which gate comes next, as the next sacrifice." }
 if ($comboUi -notmatch 'FighterGates\.ColorOf\(gates\.GateTier\)' -or $comboUi -notmatch '"GATE READY"' -or $comboUi -notmatch '"NEXT GATE"' -or $comboUi -notmatch '"BURN ON"' -or $comboUi -notmatch 'DrawGate\(') { throw "The Combo readout shows the open gate (its colour, its name, its time) and, at max Combo, what the key does: GATE READY, NEXT GATE or BURN ON." }
+if ($comboUi -notmatch 'bool resting = !gateOpen && !skill\.CanUseSkill\(\);' -or $comboUi -notmatch 'resting \? \$"REST \{\(skill\.SkillCooldown \+ 59\) / 60\}s"') { throw "While the gates rest (10 s) the readout counts the rest down instead of promising GATE READY." }
 
 # --- The opening grows with the gate (2026-09-17) -----------------------------------------------
 # Owner: "cada vez que abras una puerta tenga animacion y que exagere la animacion depende que

@@ -165,19 +165,28 @@ namespace Eternia.Content.UI
 
             // The gate is the promoted Fighter's; the tag says a sacrifice is ready -- the first
             // gate, the NEXT one on top of the open ones, or a stoke at the world's last gate --
-            // never which key. It reads at MAX Combo, whatever the cap is.
+            // never which key. It reads at MAX Combo, whatever the cap is. While the gates rest
+            // (ten seconds since 2026-10-03) it counts the rest down instead of promising a gate.
             if (fighterPlayer.IsActiveFighter() && fighterPlayer.AtMaxCombo)
             {
+                var skill = player.GetModPlayer<SkillPlayer>();
+                bool resting = !gateOpen && !skill.CanUseSkill();
+
                 string gateTag =
-                    !gateOpen ? "GATE READY"
+                    resting ? $"REST {(skill.SkillCooldown + 59) / 60}s"
+                    : !gateOpen ? "GATE READY"
                     : gates.GateTier < FighterGates.HighestFor(MechanicTier.Current()) ? "NEXT GATE"
                     : "BURN ON";
+
+                Color tagColor =
+                    resting ? new Color(170, 170, 175)
+                    : Color.Lerp(gateOpen ? FighterGates.ColorOf(gates.GateTier) : new Color(255, 160, 60), Color.White, 0.5f * pulse);
 
                 EterniaUI.DrawPill(
                     spriteBatch,
                     new Rectangle((int)drawPosition.X - 100, tagY - 3, 70, 18),
                     gateTag,
-                    Color.Lerp(gateOpen ? FighterGates.ColorOf(gates.GateTier) : new Color(255, 160, 60), Color.White, 0.5f * pulse),
+                    tagColor,
                     0.42f);
             }
 

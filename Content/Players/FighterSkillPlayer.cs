@@ -19,9 +19,10 @@ namespace Eternia.Content.Players
     // (FighterRemateProjectile) at the cursor as the opening blow. Inside the gate every punch
     // rebuilds the chain faster; reach max again and sacrifice again, and the NEXT gate opens
     // ON TOP of the first, which stays. Breath, then Pulse, then Blood; Bone once Plantera has
-    // fallen, Dusk once the Moon Lord has. The gates hold as long as the timer the last
-    // sacrifice set; when it runs out they all close together, and the rest between chains
-    // begins.
+    // fallen, Dusk once the Moon Lord has. The gates hold as long as the clock the first
+    // sacrifice set, a second more for every gate opened on top; when it runs out they all
+    // close together, and the rest between chains begins (FighterGates: the 2026-10-03
+    // balance).
     //
     // Owner, 2026-09-17, on the first version (which picked the gate by the size of ONE
     // sacrifice, 8/16/24/32/40): "lo que queria hacer es que cuando llegaras a tope de tu
@@ -39,8 +40,10 @@ namespace Eternia.Content.Players
     // is broken"), and the armour ladder / deep Combo nodes reach it through the Acc* hooks.
     public class FighterSkillPlayer : ModPlayer
     {
-        // The rest between chains of gates, once they have closed.
-        private const int Cooldown = 90;
+        // The rest between chains of gates, once they have closed: ten seconds, eight with Ring
+        // General -- the Hawk's Eye rests ten too. (A second and a half until 2026-10-03: with
+        // the gates always open, the rest was never felt.)
+        private const int Cooldown = 600;
 
         // How far the opening Gancho flies, in pixels (14 tiles).
         public const float BaseRadius = 220f;
@@ -56,8 +59,8 @@ namespace Eternia.Content.Players
         //   * AccRemateRadiusBonus   -- extra reach in pixels;
         //   * AccGateDurationMult    -- the gate lasts longer (Titanfist set; the Open Stance
         //                               node multiplies on top, at OpenGate);
-        //   * AccGatePowerMult       -- the gate's per-Combo power (nothing pulls it yet; the
-        //                               Inner Gate node multiplies on top, in PostUpdateEquips).
+        //   * AccGatePowerMult       -- the gate's power (Titanfist set; the Inner Gate node
+        //                               multiplies on top, in PostUpdateEquips).
         public float AccRemateDamageMult = 1f;
         public float AccRemateRefundFraction;
         public float AccRemateRadiusBonus;
@@ -159,8 +162,9 @@ namespace Eternia.Content.Players
             }
             else
             {
-                // At the world's last gate a sacrifice STOKES it: the timer resets, the power
-                // grows, no new gate. (Plantera and the Moon Lord add the next ones.)
+                // At the world's last gate a sacrifice STOKES it: the power grows (to the cap),
+                // no new gate and no more time -- until 2026-10-03 the stoke set the clock again,
+                // and the gates never closed. (Plantera and the Moon Lord add the next ones.)
                 OpenGate(GateTier, spent);
                 Announce($"{FighterGates.NameOf(GateTier).ToUpper()} BURNS ON - x{spent}!", FighterGates.ColorOf(GateTier));
             }
@@ -204,6 +208,7 @@ namespace Eternia.Content.Players
 
             // A fresh chain of gates starts its power from zero; the next gates add to it.
             bool fresh = !GateOpen;
+            bool climb = !fresh && gate > GateTier;
 
             GateTier = gate;
             GateSpent = System.Math.Min((fresh ? 0 : GateSpent) + spent, FighterGates.SpentCap);
@@ -213,11 +218,19 @@ namespace Eternia.Content.Players
             float durationMult =
                 AccGateDurationMult * (fighter.HasActivePassive("Open Stance") ? 1.25f : 1f);
 
-            // The timer this sacrifice sets -- never shorter than what the last one left.
-            int duration = FighterGates.DurationTicks(spent, durationMult);
-
-            GateTicksLeft = fresh ? duration : System.Math.Max(GateTicksLeft, duration);
-            GateDuration = GateTicksLeft;
+            // The clock: the FIRST sacrifice sets it, every gate opened on top adds a second
+            // (both through the duration hooks), a stoke adds no time. (Until 2026-10-03 every
+            // sacrifice set it again, never shorter than what was left.)
+            if (fresh)
+            {
+                GateTicksLeft = FighterGates.DurationTicks(spent, durationMult);
+                GateDuration = GateTicksLeft;
+            }
+            else if (climb)
+            {
+                GateTicksLeft += (int)(FighterGates.ClimbTicks * durationMult);
+                GateDuration = System.Math.Max(GateDuration, GateTicksLeft);
+            }
             openingTicks = GateOpeningUI.TicksFor(gate);
 
             // Gate of Bone opens: the debuffs already on the body are shaken off.
@@ -376,9 +389,13 @@ namespace Eternia.Content.Players
                 AccGatePowerMult
                 * (Player.GetModPlayer<FighterPlayer>().HasActivePassive("Inner Gate") ? 1.25f : 1f);
 
+            // The world's tiers: the damage and attack speed burn stronger once Plantera and the
+            // Moon Lord have fallen (FighterGates.TierPower); the move speed does not.
+            float tierPower = FighterGates.TierPower(MechanicTier.Current());
+
             // The power: per Combo sacrificed AND a step per open gate (FighterGates).
-            GateDamageBonus = FighterGates.DamageBonus(GateTier, GateSpent, powerMult);
-            GateAttackSpeedBonus = FighterGates.AttackSpeedBonus(GateTier, GateSpent, powerMult);
+            GateDamageBonus = FighterGates.DamageBonus(GateTier, GateSpent, powerMult * tierPower);
+            GateAttackSpeedBonus = FighterGates.AttackSpeedBonus(GateTier, GateSpent, powerMult * tierPower);
             GateMoveSpeedBonus = FighterGates.MoveSpeedBonus(GateTier, GateSpent, powerMult);
 
             Player.GetDamage(DamageClass.Melee) += GateDamageBonus;
@@ -465,7 +482,7 @@ namespace Eternia.Content.Players
         }
 
         // The timer ran out: every gate closes together and the rest between chains begins --
-        // a beat and a half, half a second less with Ring General (deep Combo node). Gate of
+        // ten seconds, two less with Ring General (deep Combo node). Gate of
         // Dusk: the last gate closes with a Gancho of its own, worth the chain rebuilt inside
         // it, at the nearest foe in reach -- and the chain is NOT spent for it.
         private void CloseGate()
@@ -477,7 +494,7 @@ namespace Eternia.Content.Players
             var fighter = Player.GetModPlayer<FighterPlayer>();
 
             Player.GetModPlayer<SkillPlayer>().SetCooldown(
-                fighter.HasActivePassive("Ring General") ? Cooldown - 30 : Cooldown);
+                fighter.HasActivePassive("Ring General") ? Cooldown - 120 : Cooldown);
 
             if (gate < 5)
             {

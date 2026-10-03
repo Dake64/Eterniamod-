@@ -73,8 +73,8 @@ if ($titan -notmatch 'ItemID\.BeetleHusk' -or $titan -notmatch 'AddIngredient<Nu
 if ($chain -notmatch 'AccHurtComboKeep = System\.Math\.Max\(fighter\.AccHurtComboKeep, 0\.75f\)' -or $chain -notmatch 'AccRemateRefundFraction \+= 0\.25f') {
     throw "Ironchain is 'the chain holds': three quarters survive a hit, the Remate refunds a quarter."
 }
-if ($titan -notmatch 'AccRemateDamageMult \*= 1\.5f' -or $titan -notmatch 'AccRemateRadiusBonus \+= 64f' -or $titan -notmatch 'AccBonusMaxCombo \+= 10' -or $titan -notmatch 'AccGateDurationMult \*= 1\.25f') {
-    throw "Titanfist is 'the finisher': gates last x1.25 (2026-09-17: the definitive set touches the prize), the Gancho x1.5 and +64 px, on top of +10 cap."
+if ($titan -notmatch 'AccRemateDamageMult \*= 1\.5f' -or $titan -notmatch 'AccRemateRadiusBonus \+= 64f' -or $titan -notmatch 'AccBonusMaxCombo \+= 10' -or $titan -notmatch 'AccGateDurationMult \*= 1\.25f' -or $titan -notmatch 'AccGatePowerMult \*= 1\.25f') {
+    throw "Titanfist is 'the finisher': gates last x1.25 (2026-09-17: the definitive set touches the prize) and burn x1.25 (2026-10-03, the gates' balance), the Gancho x1.5 and +64 px, on top of +10 cap."
 }
 
 # --- 3. The Combo accessory family -------------------------------------------------------
@@ -149,7 +149,7 @@ $reads = @{
     "Rope-a-Dope"    = @{ Src = $fighter; P = 'HasActivePassive\("Rope-a-Dope"\)\)\s*\{\s*Player\.endurance \+= 0\.08f;' }
     "One-Two"        = @{ Src = $fighter; P = 'HasActivePassive\("One-Two"\)[\s\S]{0,260}\+\+streakHits % 3 == 0' }
     "Bare-Knuckle"   = @{ Src = $fighter; P = 'pointBlank && HasActivePassive\("Bare-Knuckle"\)\)\s*\{\s*gain \+= 1;' }
-    "Ring General"   = @{ Src = $skill;   P = 'HasActivePassive\("Ring General"\) \? Cooldown - 30 : Cooldown' }
+    "Ring General"   = @{ Src = $skill;   P = 'HasActivePassive\("Ring General"\) \? Cooldown - 120 : Cooldown' }
 }
 foreach ($name in $reads.Keys) {
     if ($reads[$name].Src -notmatch $reads[$name].P) { throw "The '$name' node must be applied by code: $($reads[$name].P)" }

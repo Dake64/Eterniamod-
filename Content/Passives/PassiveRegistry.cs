@@ -636,7 +636,7 @@ new List<PassiveNode>()
     ),
     new PassiveNode(
         "Ring General",
-        "The rest between gates is half a second shorter",
+        "The rest between gates is two seconds shorter",
         7,
         "Combo",
         4,

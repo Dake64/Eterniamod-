@@ -22,7 +22,16 @@ namespace Eternia.Content.Progression
     // top of the first, which stays: the gates open one after another, like Rock Lee's. The
     // Gancho (FighterRemateProjectile) is thrown with every sacrifice as the opening blow. How
     // far the world has turned decides how many gates exist; at the last one a sacrifice
-    // stokes it instead (timer reset, more power).
+    // stokes it instead (more power, never more time).
+    //
+    // The balance, 2026-10-03 (a player in #suggestions beat Skeletron Prime in Master Mode in
+    // about thirty seconds with the Hallowed Knuckles; tools/sim_fighter_gates.ps1): every
+    // sacrifice used to set the clock again -- the last gate's stoke too -- and the Gate of
+    // Breath refills a chain in two seconds, so the gates never closed: open 94% to 99% of a
+    // boss fight, +83% to +136% at every stage, twice the Cursed Burst, the Elementalist's
+    // infusion and the Archer's hunt. Now the gates are a window: the first sacrifice sets the
+    // clock, every gate on top adds a second, they rest ten seconds once closed, their power is
+    // lower and it grows with the world (TierPower) and the Titanfist instead. +24% to +96%.
     //
     //   1  Gate of Breath   1st sacrifice  the state itself; every punch builds +1 Combo more
     //   2  Gate of Pulse    2nd            every punch PULSES: all within 3 tiles of the foe take
@@ -56,27 +65,51 @@ namespace Eternia.Content.Progression
         };
 
         // Beyond this the Combo sacrificed stops adding power: two full base chains (20 + 20)
-        // reach it, and a third sacrifice adds its gate, its time and nothing more.
+        // reach it, and a third sacrifice adds its gate, its second and nothing more.
         public const int SpentCap = 40;
 
-        // Length set by ONE sacrifice: 3 s, plus a tenth of a second per Combo (5 s at 20, 6 s
-        // at 30, 7 s at 40). The next sacrifice resets the timer to its own length, never
-        // shorter than what was left.
+        // The clock the FIRST sacrifice sets: 3 s, plus a tenth of a second per Combo (5 s at
+        // 20, 6 s at 30, 7 s at 40). Every gate opened on top adds a second (ClimbTicks); a
+        // stoke at the last gate adds none. (Until 2026-10-03 every sacrifice set the clock to
+        // its own length, never shorter than what was left -- the stoke too.)
         public const int BaseDurationTicks = 180;
         public const int DurationPerCombo = 6;
+        public const int ClimbTicks = 60;
 
-        // Power per Combo sacrificed while the gates are open.
-        public const float DamagePerCombo = 0.015f;
-        public const float AttackSpeedPerCombo = 0.01f;
-        public const float MoveSpeedPerCombo = 0.01f;
+        // Power per Combo sacrificed while the gates are open. (+1.5% damage and +1% speeds
+        // until 2026-10-03.)
+        public const float DamagePerCombo = 0.01f;
+        public const float AttackSpeedPerCombo = 0.005f;
+        public const float MoveSpeedPerCombo = 0.005f;
 
         // And a STEP per open gate on top (owner, 2026-09-17: "no siento que sea un verdadero
-        // powerup"): the first gate alone is a felt jump -- a base chain of 20 opens it at +40%
-        // damage, +28% attack speed, +28% move speed -- and every gate after it another step:
-        // the third at a full 40 sacrificed is +90 / +64 / +64, the fifth +110 / +80 / +80.
-        public const float DamagePerGate = 0.10f;
-        public const float AttackSpeedPerGate = 0.08f;
-        public const float MoveSpeedPerGate = 0.08f;
+        // powerup"): the first gate alone is a felt jump -- a base chain of 20 opens it at +25%
+        // damage, +15% attack speed, +15% move speed -- and every gate after it another step:
+        // the third at a full 40 sacrificed is +55 / +35 / +35. (+10% / +8% / +8% a gate until
+        // 2026-10-03.)
+        public const float DamagePerGate = 0.05f;
+        public const float AttackSpeedPerGate = 0.05f;
+        public const float MoveSpeedPerGate = 0.05f;
+
+        // The gates grow with the world (2026-10-03): their damage and attack speed burn a
+        // quarter stronger once Plantera has fallen and three quarters once the Moon Lord has --
+        // the fifth gate at a full 40 is +114% damage and +79% attack speed. The siblings' skills
+        // grow the same way (the Hawk's Eye 5/6/7 s, the infusion 8/10/12 s); without it the
+        // gates' share fell as the gear's grew. The move speed does not grow with the world.
+        public static float TierPower(int tier)
+        {
+            if (tier >= MechanicTier.Perfected)
+            {
+                return 1.75f;
+            }
+
+            if (tier >= MechanicTier.Deepened)
+            {
+                return 1.25f;
+            }
+
+            return 1f;
+        }
 
         // The punch itself grows with the gate: bigger, faster, trailing the gate's colour, and
         // from the third gate every hit rocks the camera. (FighterPunchProjectile.)

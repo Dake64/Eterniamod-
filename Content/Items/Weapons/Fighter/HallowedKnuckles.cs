@@ -8,6 +8,11 @@ namespace Eternia.Content.Items.Weapons.Fighter
     //
     // Signature -- RADIANCE: +12 % crit, and a critical punch bursts into light that hits
     // everything around the target (60 % damage). The only fist whose crits explode.
+    //
+    // Around it, not on it (2026-10-03, the Fighter's balance): the burst used to strike the
+    // foe the punch had just hit as well, so every crit hit a boss twice -- on one foe it
+    // out-punched the Nightfall Gauntlets, the fist after it. Like the Gate of Pulse and the
+    // Nightfall's shadow, it now leaves that foe out.
     public class HallowedKnuckles : ModItem, IFistWeapon
     {
         public override void SetDefaults()
@@ -40,7 +45,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         {
             if (hit.Crit)
             {
-                FistEffects.Burst(owner, target.Center, 100, punch.damage * 3 / 5, 0, DustID.Enchanted_Gold);
+                FistEffects.Burst(owner, target.Center, 100, punch.damage * 3 / 5, 0, DustID.Enchanted_Gold, target);
             }
         }
 

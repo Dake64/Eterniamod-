@@ -78,5 +78,15 @@
 - The gear that sped the switch fills the Link faster and lengthens the Surge; the Quintessence
   set makes the infusion last longer and hit harder. The Grimoire of the Four Elements, the
   Quintessence crown and the family's gems carry the four elements.
+- The FIGHTER, balanced in simulated fights (a player in the Discord beat Skeletron Prime in
+  Master Mode in about thirty seconds with the Hallowed Knuckles -- thank you): the GATES never
+  closed -- every sacrifice set their clock again, even the stoke at the last gate -- and gave
+  +83% to +136% at every stage, twice the other subclasses' skills. Now they are a window: the
+  FIRST sacrifice sets the clock and every gate opened on top adds a second (a stoke adds power,
+  not time); once closed they rest 10 s (Ring General: 8), and the Combo readout counts it down.
+  Their power is lower (+1% damage and +0.5% speeds a Combo sacrificed, +5% a gate) and grows
+  with the world -- a quarter more after Plantera, three quarters after the Moon Lord -- and
+  with the Titanfist (+25%): from +24% early in hardmode to about +95% after the Moon Lord. The
+  Hallowed Knuckles' burst no longer hits the foe you punched (it struck it twice).
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

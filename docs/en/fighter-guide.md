@@ -3,7 +3,8 @@
 > Status as of 2026-09-17: **finished subclass**, the mod's second after the Swordsman. The owner
 > played it and tuned it live through the day (the Gates, the drain, the sets, the stats panel):
 > "I think it's good like this, the Fighter is a playable class now". The numbers are that
-> session's; fine balance against each boss stays open to what shows up in play.
+> session's; fine balance against each boss stays open to what shows up in play. On 2026-10-03
+> the Gates were balanced in simulated fights (§2, "The balance").
 
 ## 1. What you are
 
@@ -32,8 +33,8 @@ Like Rock Lee: **reach the top of your Combo — whatever it is — and press Q 
 chain and open the first Gate.** Inside the Gate **every punch builds +1 extra Combo**, so you
 refill the chain fast; **reach the top again and sacrifice it again: the NEXT Gate opens on top of
 the first, which stays open.** And again the next. Gates open one after another, each adds its
-effect to the ones before, and they all close together when the time set by the last sacrifice
-runs out. The loop: reach the top → sacrifice → punch like crazy → reach the top → the next Gate
+effect to the ones before, and they all close together when the clock the first sacrifice set
+runs out (every Gate on top adds a second to it). The loop: reach the top → sacrifice → punch like crazy → reach the top → the next Gate
 → … Sacrificing the chain isn't a trade: with the Gates open you're stronger than you'd be
 holding it, and you rebuild it inside.
 
@@ -42,29 +43,34 @@ holding it, and you rebuild it inside.
   and accessories): a higher top sacrifices more and gives more power, but **no Gate asks for a
   number**.
 - **Power:** two parts that add up. For every point sacrificed **in the chain of Gates** (they
-  accumulate): +1.5% melee damage, +1% attack speed, +1% movement, up to 40 accumulated. **And a
-  step for every open Gate: +10% damage, +8% speed, +8% movement.** With a top of 20: the first
-  Gate is already **+40% damage, +28% speed, +28% movement**; the third with 40 accumulated,
-  **+90 / +64 / +64**; the fifth, **+110 / +80 / +80**. The readout shows it in numbers under the
-  clock (`+40% DMG  +28% SPD`).
+  accumulate): +1% melee damage, +0.5% attack speed, +0.5% movement, up to 40 accumulated. **And a
+  step for every open Gate: +5% damage, +5% speed, +5% movement.** With a top of 20: the first
+  Gate is already **+25% damage, +15% speed, +15% movement**; the third with 40 accumulated,
+  **+55 / +35 / +35**. **And they grow with the world:** the Gates' damage and speed rise 25% after
+  Plantera and 75% after the Moon Lord (the fifth with 40 accumulated: **+114% damage, +79%
+  speed**). The readout shows it in numbers under the clock (`+25% DMG  +15% SPD`). (Until
+  2026-10-03 it was +1.5 / +1 / +1 per point and +10 / +8 / +8 per Gate, with no growth: see "The
+  balance" below.)
 - **You transform:** the body shows the Gates — a faint shadow with the first, trails as you move
   with the second, the pulsing outline with the third, the dash ghosts with the fourth and the
   forbidden glow with the fifth — and a flame in the Gate's colour rises from the body (one more
   tongue per Gate). **And the punch grows:** 12% bigger (sprite and hitbox) and 6% faster per
   Gate, with a trail in the Gate's colour; from the third on, every hit booms (a deep sound and a
   camera shake).
-- **Time:** each sacrifice sets the clock to **3 s + 0.1 s per point** (5 s with 20, 6 s with 30,
-  7 s with 40) — never less than what was left. To chain you have to get back to the top within
-  that time: with Breath (+1 per hit) that's about ten punches.
+- **Time:** the **first** sacrifice sets the clock to **3 s + 0.1 s per point** (5 s with 20, 6 s
+  with 30, 7 s with 40), and **every Gate you open on top adds 1 s**. To climb you have to get back
+  to the top within that time: with Breath (+1 per hit) that's about ten punches.
 - **At the world's last Gate** (the 3rd when you awaken, the 4th after Plantera, the 5th after the
-  Moon Lord) one more sacrifice **stokes it** (`BURNS ON`): it resets the clock and adds power,
-  with no new Gate.
-- **Rest:** when they close, 1.5 s before you can start another chain (1 s with Ring General).
-  **With Gates open the key is never resting**: the next sacrifice is the goal.
+  Moon Lord) one more sacrifice **stokes it** (`BURNS ON`): it adds power (up to 40 accumulated)
+  and throws the Hook, **but no time**. With the power already at its top, a stoke only trades your
+  chain for the Hook: holding the chain is often worth more.
+- **Rest:** when they close, **10 s** before you can start another chain (8 s with Ring General);
+  the readout's tag counts it down (`REST 7s`). **With Gates open the key is never resting**: the
+  next sacrifice is the goal.
 - **How they're extended:** from the tree, **Open Stance** (the clock +25%) and **Inner Gate**
-  (+25% power per point), plus Relentless (each sacrifice leaves 10), Second Wind (each sacrifice
-  heals) and Ring General; from armour, **Titanfist** (the clock +25%). They multiply: with both,
-  a 20-point sacrifice sets ≈ 7.8 s.
+  (+25% power), plus Relentless (each sacrifice leaves 10), Second Wind (each sacrifice heals) and
+  Ring General; from armour, **Titanfist** (the clock +25% and the power +25%). They multiply: with
+  both, a first sacrifice of 20 sets ≈ 7.8 s and every Gate on top adds ≈ 1.6 s.
 - **The Hook (Gancho) is every sacrifice's opening blow:** you throw a **huge fist toward the
   cursor**, up to 14 tiles; the first enemy it touches takes **30 + 10 × Combo sacrificed** and is
   launched into the air (bosses don't move, but they pay); anything within 4 tiles of the impact
@@ -86,6 +92,17 @@ the fourth, Bone — and the chain also halves instead of being lost, +3 top and
 **Moon Lord** opens the fifth, Dusk — and the chain keeps two thirds, the top doesn't consume the
 window, +6 top and +2 s. The Eternal tells you which Gate comes next when he reads your soul.
 
+**The balance (2026-10-03).** A player killed Skeletron Prime in Master Mode in about thirty
+seconds with the Hallowed Knuckles. The simulation (`tools/sim_fighter_gates.ps1`, like the Cursed
+Mage's, the Elementalist's and the Archer's) confirmed it: every sacrifice set the clock again —
+the last Gate's stoke too —, Breath refills the chain in two seconds and the rest was 1.5 s, so the
+Gates never closed (open 94–99% of the fight) and gave **+83% to +136%** at every stage, twice the
+Burst, the infusion and the hunt. Now they're a window: the first sacrifice sets the clock, every
+Gate on top adds a second, they rest 10 s, their power is lower and it grows with the world and
+the Titanfist. The result: **+24% early in hardmode, +28% after the mechanical bosses, +47% after
+Plantera, +57% in the Moon Lord fight and +96% after it** (Gates open 45–72% of the fight). And
+the Hallowed Knuckles' burst no longer hits the enemy you punched (it hit it twice).
+
 **No Gate repeats the tree** (reviewed on 2026-09-17): Pulse used to be "taking a hit doesn't split
 the chain" — that's Thousand Cuts, which every deep Fighter has — and Bone gave damage reduction,
 which Rope-a-Dope and the keystone already give. What a Gate gives is of another kind: the area
@@ -105,12 +122,13 @@ another, the ceremony climbs by itself.
 On screen: the number and the aura change to the Gate's colour (orange, ember, crimson, bone,
 gold), its name appears, and under the window meter a second meter shows the time it has left. At
 the top, the tag says what the key will do: `GATE READY` (the first), `NEXT GATE` (the next) or
-`BURN ON` (stoke the last one). If the key fails, it says so in big letters:
+`BURN ON` (stoke the last one); while the Gates rest, it counts the rest down (`REST 7s`). If
+the key fails, it says so in big letters:
 
 | Text | Reason |
 |---|---|
 | `COMBO 14/20` | you're not at the top |
-| `ON COOLDOWN` | 1.5 s since the Gates closed |
+| `ON COOLDOWN` | less than 10 s since the Gates closed (8 with Ring General) |
 | `GATE OF PULSE - x20!` | you opened the second Gate sacrificing 20 |
 | `GATE OF BLOOD BURNS ON - x20!` | you stoked the world's last Gate |
 
@@ -119,8 +137,8 @@ the top, the tag says what the key will do: `GATE READY` (the first), `NEXT GATE
 | Tier | Unlocked by | What changes |
 |---|---|---|
 | **Awakened** | Wall of Flesh | Three Gates (Breath, Pulse, Blood). The whole chain is lost when the window runs out |
-| **Deepened** | Plantera | **The Gate of Bone opens** (4th sacrifice: no knockback and no debuffs). The window only **halves the chain**; +3 top and +1 s of window |
-| **Perfected** | Moon Lord | **The Gate of Dusk opens** (5th sacrifice: when it closes it throws another Hook). The chain keeps two thirds, **and at the top the window doesn't run**; +6 top and +2 s |
+| **Deepened** | Plantera | **The Gate of Bone opens** (4th sacrifice: no knockback and no debuffs). **The Gates burn 25% stronger** (damage and speed). The window only **halves the chain**; +3 top and +1 s of window |
+| **Perfected** | Moon Lord | **The Gate of Dusk opens** (5th sacrifice: when it closes it throws another Hook). **The Gates burn 75% stronger than when you awoke.** The chain keeps two thirds, **and at the top the window doesn't run**; +6 top and +2 s |
 
 When Plantera and the Moon Lord die you'll see the **YOUR MECHANIC DEEPENS** banner with your
 subclass's lesson.
@@ -151,7 +169,7 @@ The eleven deep ones (2026-09-13; readjusted on 2026-09-17 after the Gates), cos
 | **One-Two** | 6 | Every third punch in a row on the same enemy gives +1 Combo |
 | **Inner Gate** | 6 | **Gates are 25% stronger** (damage, attack speed and movement) |
 | **Bare-Knuckle** | 7 | Point-blank punches give +1 more Combo |
-| **Ring General** | 7 | The rest between Gates is half a second shorter |
+| **Ring General** | 7 | The rest between Gates is two seconds shorter (8 s instead of 10) |
 
 What changed on 2026-09-17 and why: the branch has twenty nodes like every branch (that's the
 tree's shape), so the Gate nodes take the places the Gates had left weak. **Knockout** was folded
@@ -180,7 +198,7 @@ with its own shape) and leaves its signature's trail.
 | Pre-HM close | Bloodfeast Gauntlets | 24 | **Feast:** 1 in 3 hits steals 2 life; under half the enemy's life, all of them; a kill heals 10 | drop only: Brain of Cthulhu (1/2) / Eater of Worlds |
 | Promotion | Training Gauntlet | 34 (slow) | **Footwork:** every punch that lands gives Swiftness for 1.5 s | a gift when you become a Fighter |
 | Early HM | Mythril Brawlers | 42 | **Icicles:** Frostburn 4 s; a punch on an enemy with Frostburn drops an icicle on it (1 in 2, 60% damage) | 12 mythril/orichalcum + 5 wood |
-| Post-mechs | Hallowed Knuckles | 54 | **Radiance:** +12% crit; a critical punch bursts into light (100 px, 60% damage to everything nearby) | 12 Hallowed + 8 Souls of Light |
+| Post-mechs | Hallowed Knuckles | 54 | **Radiance:** +12% crit; a critical punch bursts into light (100 px, 60% damage to everything around the enemy; since 2026-10-03 not to the enemy itself, which it hit twice) | 12 Hallowed + 8 Souls of Light |
 | Post-Plantera (Eclipse) | Nightfall Gauntlets | 64 | **Eclipse:** Ichor 5 s; the punch's shadow jumps to the next enemy within 240 px (60% damage) | Broken Hero Sword (Mothron, post-Plantera Eclipse) + 12 Hallowed |
 | Post-Golem | Plaguebringer Fists | 78 | **Contagion:** Venom 5 s; a venomed enemy that dies to punches infects everything within 120 px (40% damage, Venom) | 12 Chlorophyte + 6 Beetle Husk |
 | Post-Moon Lord | Luminite Knuckles | 98 | **Gravity:** the knockback goes TOWARD you: every hit drags the enemy point-blank; once there, it barely moves | 12 Luminite bars + 5 solar fragments |
@@ -209,7 +227,8 @@ the Gates: orange (Breath), crimson (Blood), gold (Dusk).
 4. **Titanfist** (6/8/6 Beetle Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 72 def, cyan
    rarity) — *the finisher*, **the definitive pre-Moon Lord set**: +10 top, +2 s, **Gates last 25%
    longer** (since 2026-09-17: the definitive set touches the prize, not just the opening blow)
-   **and the Hook hits 50% harder and flies 4 tiles farther**. Pieces: +12% crit +6% damage / +18%
+   **and burn 25% stronger** (since 2026-10-03), **and the Hook hits 50% harder and flies 4 tiles
+   farther**. Pieces: +12% crit +6% damage / +18%
    damage +10% speed / +8% crit +12% movement. From Golem.
 
 ## 7. Accessories — the Combo family (it fuses into one)
@@ -256,7 +275,8 @@ After that, **Power** (+0.25% damage per point).
 > Now besides the Combo damage you have **the Gates**, and the chain learns to hold at Plantera and
 > the Moon Lord. **Golden rule:** sacrifice at the top with the boss in the Hook's reach; inside the
 > Gate punch nonstop up to the top again and sacrifice again to open the next one on top; when they
-> close, start again as soon as the rest is over. The mod's HM ores: **Wraithite** (caverns) →
+> close they rest 10 s: hold the chain at the top (its damage still counts) and start again as soon
+> as the rest is over. The mod's HM ores: **Wraithite** (caverns) →
 > **Aetherium** → **Nullsteel** (near the underworld), all with a set and a bar.
 
 | Boss | Fist | Armour | Accessories | How |
@@ -266,19 +286,19 @@ After that, **Power** (+0.25% damage per point).
 | **The Destroyer** | Mythril Brawlers | Ironknuckle | Wraps, Ankh Shield in progress | The Fighter's best boss: every segment that passes is a punch, the chain never drops. Take it to the top and **open Gate after Gate with the Hook at the head**; the impact splashes the segments close by |
 | **Skeletron Prime** | Mythril → with Hallowed, **Hallowed Knuckles (54)** (12 Hallowed + 8 Souls of Light) | Ironknuckle → once Prime falls, **Ironchain** (12/18/14 Hallowed + 8/10/8 Souls of Might; 53 def): a hit costs you a quarter of the chain and opening a Gate gives a quarter back | **Chain Breaker** (Wraps + Warrior Emblem + 10 Hallowed) and **Endless Rhythm** (Wraps + Power Glove + 8 Souls of Might) | The arms come to you: they're chain. The head spins close in its spin phase: that's the Gate |
 | **Prototype-02** (the mod's boss) | Hallowed Knuckles (54) | Ironchain | **Unbroken Wraps** (Chain Breaker + Endless Rhythm + 8 Souls of Sight): both in one slot | **Summon:** Awakened Soul Core (6 Prototype Core + 3 Souls of Might, Sight and Fright). It drops the **Soulforged Greatsaber (70)**: a sword without Combo, the highest raw DPS until Plaguebringer — good against flying bosses where Combo doesn't pay |
-| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | A big arena. In phase 1 she follows you at fist pace: top and Gate. In phase 2 her tentacles are chain. When she dies the **Gate of Bone** opens (4th sacrifice), the window only halves the chain (+3 top, +1 s) and you'll see the **DEEPENED** banner |
-| **Golem** | With the Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → with its Beetle Husks, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 72 def): Hook ×1.5 and +4 tiles | Unbroken Wraps, Fire Gauntlet | Standing and slow: the other boss made for you. Punches to the body, a Gate at every top. Its loose fists are extra chain |
+| **Plantera** 🔓 | Hallowed Knuckles (54) | Ironchain | Unbroken Wraps, Charm of Myths | A big arena. In phase 1 she follows you at fist pace: top and Gate. In phase 2 her tentacles are chain. When she dies the **Gate of Bone** opens (4th sacrifice), the Gates burn 25% stronger, the window only halves the chain (+3 top, +1 s) and you'll see the **DEEPENED** banner |
+| **Golem** | With the Eclipse (Mothron, post-Plantera), **Nightfall Gauntlets (64)** (Broken Hero Sword + 12 Hallowed) | Ironchain → with its Beetle Husks, **Titanfist** (6/8/6 Husk + 8/12/10 Nullsteel + 6/8/6 Souls of Might; 72 def): Hook ×1.5 and +4 tiles, Gates +25% time and power | Unbroken Wraps, Fire Gauntlet | Standing and slow: the other boss made for you. Punches to the body, a Gate at every top. Its loose fists are extra chain |
 | **Duke Fishron** | **Plaguebringer Fists (78)** (12 Chlorophyte + 6 Beetle Husk) | Titanfist | Wings are a must, Master Ninja Gear (the dash puts you close), Frozen Turtle Shell | Hard: it charges and leaves. Hit it on its charges (it passes over you), open the Gate when it climbs back from below. Rope-a-Dope and Sure Footing pay here |
 | **Empress of Light** | Plaguebringer (78) | Titanfist | Ankh Shield, Master Ninja Gear, Star Veil | By day it's suicide for a brawler; at night, hit her on her horizontal passes and save the Gate for when she stands still casting |
 | **Lunatic Cultist** | Plaguebringer (78) | Titanfist | The full kit | He stands still between attacks: top + Gate. Careful with the clone: don't hit it |
-| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** and **Eternal Fury (116)** are post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 Luminite): the whole family in one hand | The hands and the head open their eye at intervals: punches to the open eye, a Gate when it closes and you're close. When he dies the **Gate of Dusk** opens (5th sacrifice), the window doesn't run at the top and the chain keeps two thirds (+6 top, +2 s), banner **PERFECTED** |
+| **Moon Lord** 🔓 | Plaguebringer (78); **Luminite Knuckles (98)** and **Eternal Fury (116)** are post-ML | Titanfist | **Eternal Bulwark** (Soul of Steel + Avenger Emblem + 12 Luminite bars) → **Iron Covenant** (Unbroken Wraps + Bulwark + 8 Luminite): the whole family in one hand | The hands and the head open their eye at intervals: punches to the open eye, a Gate when it closes and you're close. When he dies the **Gate of Dusk** opens (5th sacrifice), the Gates burn 75% stronger than when you awoke, the window doesn't run at the top and the chain keeps two thirds (+6 top, +2 s), banner **PERFECTED** |
 
 ## 11. Common mistakes
 
 - ❌ **Combo won't go past 20** → without Unbroken Chain or accessories the top is 20; and without
   fists there's no chain.
 - ❌ **The Q does nothing** → read the text: `COMBO 14/20` (you're not at the top: the Gate asks for
-  the whole chain) or `ON COOLDOWN` (the Gates just closed).
+  the whole chain) or `ON COOLDOWN` (the Gates closed less than 10 s ago).
 - ❌ **I lose the chain on every hit I take** → Thousand Cuts (keeps it) or Ironchain (you lose a
   quarter).
 - ❌ **The window runs out while I reposition** → Endless Rhythm / Unbroken Wraps (+3 s),

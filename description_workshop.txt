@@ -89,6 +89,10 @@ CHANGELOG
   branch written to its keystone, LEGEND OF THE HUNT; Stalker, Hawkeye Garb and Sunhawk; the
   hunt accessories fuse up to the Covenant of the Hunt; the sixteen bows at 0.85x to 1x the
   vanilla bow of their stage (they ran from 0.5x to 2.4x).
+- FIGHTER balanced in simulated fights: the GATES never closed (+83% to +136%). Now a window --
+  the first sacrifice sets the clock, every gate on top adds a second, they rest 10 s after --
+  weaker at first, growing after Plantera, the Moon Lord and with the Titanfist: +24% to about
+  +95%. The Hallowed Knuckles' burst no longer hits its target twice.
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon. Full notes on GitHub.

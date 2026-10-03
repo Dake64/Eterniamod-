@@ -58,7 +58,7 @@ Pin "MythrilBrawlers" $s 'target\.Center \+ new Vector2\(Main\.rand\.Next\(-24, 
 
 $s = Src "HallowedKnuckles"
 Pin "HallowedKnuckles" $s 'Item\.crit = 12;' "RADIANCE: +12 % crit"
-Pin "HallowedKnuckles" $s 'if \(hit\.Crit\)\s*\{\s*FistEffects\.Burst\(owner, target\.Center, 100, punch\.damage \* 3 / 5, 0, DustID\.Enchanted_Gold\);' "RADIANCE: a crit bursts into light (100 px, 60 %, no debuff)"
+Pin "HallowedKnuckles" $s 'if \(hit\.Crit\)\s*\{\s*FistEffects\.Burst\(owner, target\.Center, 100, punch\.damage \* 3 / 5, 0, DustID\.Enchanted_Gold, target\);' "RADIANCE: a crit bursts into light around the foe (100 px, 60 %, no debuff; since 2026-10-03 not on the foe itself, which it struck twice)"
 
 $s = Src "NightfallGauntlets"
 Pin "NightfallGauntlets" $s 'FistEffects\.Inflict\(target, BuffID\.Ichor, 300\)' "ECLIPSE: Ichor for 5 s"

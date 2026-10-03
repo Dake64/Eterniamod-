@@ -17,6 +17,50 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-03 - El Peleador: las Puertas balanceadas en peleas simuladas (el reporte de #suggestions)
+
+- Objetivo: el dueño: "ahora puedes atender en el discord lo suggestions y ver cuales ya se
+  checaron?". En el hilo "Feedback for item balance", Solar Knight: "the melee class weapons are
+  a bit too OP ... I beat Skeletron Prime with the hallowed gauntlets in roughly 30 seconds"
+  (Modo Maestro). El dueño eligió "Simular al Peleador (Recomendado)": si sale fuera de rango se
+  ajusta en la 0.8 y se le responde con lo que se hizo.
+- Archivos principales: `FighterGates`, `FighterSkillPlayer`, `TitanfistSet`, `HallowedKnuckles`,
+  `FighterComboUI`, `PassiveRegistry` (Ring General), `AwakeningCeremony`,
+  `tools/sim_fighter_gates.ps1` (nuevo), los tests `FighterComboSourceSmokeTest`,
+  `FighterPassSourceSmokeTest` y `FistSignatureSourceSmokeTest`, las guías ES + EN, las notas de
+  la 0.8 y el borrador del anuncio.
+- Lo que encontró la simulación (como las del Maldito, el Elementalista y el Arquero; cinco
+  etapas: HM temprano con Mythril Brawlers, post-mecánicos con Hallowed Knuckles, tras Plantera
+  con Nightfall, la pelea con Moon Lord con Plaguebringer y Titanfist, tras Moon Lord con Eternal
+  Fury): Puertas abiertas el 94-99 % de la pelea y +103 % / +92 % / +136 % / +96 % / +83 % de daño
+  con la tecla. Tres causas: cada sacrificio volvía a fijar el reloj (también avivar la última
+  Puerta), el Aliento rellena la cadena en dos segundos (y el Ironchain devuelve un cuarto), y el
+  descanso era 1,5 s. La referencia, los hermanos: +12-37 % al empezar el hardmode, +26-40 % tras
+  Plantera, +53-79 % en la pelea con Moon Lord, +88-125 % después.
+- Cambios:
+  - El reloj lo fija el PRIMER sacrificio (3 s + 0,1 s por punto); cada Puerta que se abre encima
+    suma 1 s (`ClimbTicks`, por los mismos ganchos de duración); avivar la última suma fuerza,
+    no tiempo.
+  - El descanso: 10 s (Ring General 8; antes 1,5 y 1). El lector lo cuenta (`REST 7s`) en vez de
+    prometer `GATE READY`.
+  - La fuerza: +1 % daño, +0,5 % velocidad de ataque y +0,5 % movimiento por punto sacrificado
+    (antes +1,5 / +1 / +1), +5 / +5 / +5 por Puerta (antes +10 / +8 / +8).
+  - Crece con el mundo (`FighterGates.TierPower`): daño y velocidad de ataque de las Puertas
+    x1,25 tras Plantera y x1,75 tras Moon Lord (el movimiento no); el Titanfist tira por fin del
+    gancho de fuerza (x1,25). Las ceremonias DEEPENED / PERFECTED lo dicen.
+  - Los Hallowed Knuckles: el estallido del crítico ya no golpea al enemigo del puñetazo (le
+    pegaba dos veces: en un solo enemigo superaba a los Nightfall Gauntlets, el puño siguiente).
+- Resultado (antes -> ahora): +103 -> +24 %, +92 -> +28 %, +136 -> +47 %, +96 -> +57 %,
+  +83 -> +96 %; Puertas abiertas el 45-72 %. Post-mecánicos con los Hallowed: 2685 -> 1576 de DPS
+  con la tecla (1400 -> 1233 sin ella).
+- Verificación: compila (solo el aviso de siempre de HeldItemOnBackLayer); 180/180 tests;
+  mutaciones atrapadas 15/15; la simulación reproduce el antes y el ahora.
+- Pendientes/riesgos: sin jugar. Tras Plantera queda algo alto (+47 %) y la pelea con Moon Lord
+  algo baja (+57 %) frente a los hermanos: las dos etapas comparten nivel del mundo. Los puños de
+  en medio (Nightfall 64, Plaguebringer 78) dan bastante menos DPS que los arcos de su etapa, y
+  la Eternal Fury más: un pase de puños contra vanilla, como el de los arcos, queda abierto. Las
+  respuestas en Discord (Solar Knight, el hilo de balance, "Level caps"), en simulacro primero.
+
 ## 2026-10-03 - El Arquero, TERMINADO: la caza (la presa y el Ojo de Halcón), su rama, su equipo y sus arcos
 
 - Objetivo: el dueño: "continuemos con la clase rango" → el Arquero, en la misma 0.8 que el

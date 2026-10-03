@@ -239,8 +239,8 @@ namespace Eternia.Content.Systems
                     ? $"Crimson Execution now reaches 50 tiles and outright KILLS anything under 25% life (more with Soul Ascension). Bosses are exempt. Trail builds {gain}% faster."
                     : $"Crimson Execution now bleeds everything within 32 tiles BY ITSELF: what already bled takes the cut, the rest is OPENED for your next press, and every wound pays you. Trail builds {gain}% faster.",
                 "Fighter" => final
-                    ? $"The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk, which closes with a Gancho of its own at the nearest foe. Combo caps {3 * steps} higher and the chain holds {window} longer."
-                    : $"The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone -- no knockback and no debuff can touch you while it is open. Combo caps {3 * steps} higher and the chain holds {window} longer.",
+                    ? $"The FIFTH GATE opens: a fifth sacrifice in the chain opens the Gate of Dusk, which closes with a Gancho of its own at the nearest foe. Your gates burn 75% stronger than when you awoke, Combo caps {3 * steps} higher and the chain holds {window} longer."
+                    : $"The FOURTH GATE opens: a fourth sacrifice in the chain opens the Gate of Bone -- no knockback and no debuff can touch you while it is open. Your gates burn 25% stronger, Combo caps {3 * steps} higher and the chain holds {window} longer.",
                 "Guardian" => final
                     ? $"The RETALIATION HEALS: a tenth of what the Bastion returns comes back as life, and the reflect exceeds the wound (x1.5) and reaches 18 tiles. Your aura hits {power}% harder and reaches {12 * steps}% further."
                     : $"The RETALIATION STUNS what it hits, and the reflect returns every blow in FULL and staggers whatever it touches. Your aura hits {power}% harder and reaches {12 * steps}% further.",
