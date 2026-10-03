@@ -308,9 +308,9 @@ if ($hawkeye -notmatch 'archer\.AccFocusRegenMult \*= 1\.40f;' -or $hawkeye -not
     $hawkeye -notmatch '"Concentration fills 40% faster, and after your Hawk''s Eye closes the key rests 2 seconds less"') {
     throw "The Hawkeye Garb is the rhythm: Concentration 40% faster, and the key rests 2 seconds less after the Hawk's Eye (the Perfect Shot is Sunhawk's)."
 }
-if ($sunhawk -notmatch 'archer\.AccEyeBonusTicks \+= 90;' -or $sunhawk -notmatch 'archer\.AccPerfectDamage \+= 0\.20f;' -or $sunhawk -notmatch 'archer\.AccEyeKeep \+= 30f;' -or
-    $sunhawk -notmatch 'player\.setBonus = "Your Hawk''s Eye lasts 1\.5 seconds longer and its Perfect Shots hit 20% harder; when it closes, 30 Concentration stays";') {
-    throw "Sunhawk is the Hawk's Eye: 1.5 seconds longer, its Perfect Shots 20% harder, and 30 Concentration left when it closes."
+if ($sunhawk -notmatch 'archer\.AccEyeBonusTicks \+= 60;' -or $sunhawk -notmatch 'archer\.AccPerfectDamage \+= 0\.15f;' -or $sunhawk -notmatch 'archer\.AccEyeKeep \+= 30f;' -or
+    $sunhawk -notmatch 'player\.setBonus = "Your Hawk''s Eye lasts 1 second longer and its Perfect Shots hit 15% harder; when it closes, 30 Concentration stays";') {
+    throw "Sunhawk is the Hawk's Eye: a second longer, its Perfect Shots 15% harder, and 30 Concentration left when it closes (1.5 s and 20% until the hunt's balance pass)."
 }
 if ($stalker -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Stalker's head is a CAP: vanilla draws the hair under it (DrawHatHair)." }
 if ([regex]::Matches($stalker, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Count -ne 3) { throw "Stalker is forged from the first bars the Wall opens (Adamantite/Titanium), Attuner's and Hexbinder's rung." }

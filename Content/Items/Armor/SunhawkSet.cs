@@ -38,7 +38,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Your Hawk's Eye lasts 1.5 seconds longer and its Perfect Shots hit 20% harder; when it closes, 30 Concentration stays";
+            player.setBonus = "Your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 15% harder; when it closes, 30 Concentration stays";
 
             var archer = player.GetModPlayer<ArcherPlayer>();
 
@@ -47,8 +47,8 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            archer.AccEyeBonusTicks += 90;
-            archer.AccPerfectDamage += 0.20f;
+            archer.AccEyeBonusTicks += 60;
+            archer.AccPerfectDamage += 0.15f;
             archer.AccEyeKeep += 30f;
         }
 

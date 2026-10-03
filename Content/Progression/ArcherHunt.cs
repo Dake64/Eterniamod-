@@ -53,9 +53,15 @@ namespace Eternia.Content.Progression
         public const float EyeSeekTurn = 0.10f;      // ...this much a tick
 
         // --- THE PERFECT SHOT (every arrow inside the Hawk's Eye) -----------------------------
+        // The balance pass (2026-10-02, tools\sim_archer_hunt.ps1): with every arrow of the eye a
+        // Perfect Shot, the gear, the tree and the tiers stacked on one multiplier, and late in the
+        // game the hunt gave +146% at the Moon Lord fight and +170% after it -- twice the Cursed
+        // Burst's and the Elementalist's infusion's. Storm of Arrows 55% -> 45%, the crit 25 -> 20,
+        // Sky Sovereign 15% -> 10%, Unblinking's rest 7 s -> 8 s, Flurry out of the eye (after it),
+        // the Sunhawk 1.5 s / 20% -> 1 s / 15%, the Celestial Horizon's rain every eighth.
         public const float PerfectDamage = 1.35f;
-        public const float StormPerfectDamage = 1.55f;   // Storm of Arrows
-        public const float PerfectCrit = 25f;
+        public const float StormPerfectDamage = 1.45f;   // Storm of Arrows
+        public const float PerfectCrit = 20f;
         public const int PerfectArmorPen = 15;
         public const int TrueFlightArmorPen = 30;        // True Flight
         public const int PiercingShotPierce = 3;         // Piercing Shot
@@ -92,9 +98,9 @@ namespace Eternia.Content.Progression
         public const float PursuitFocus = 15f;             // ...and fills 15 as it jumps
         public const int ExposedPreyArmorPen = 15;         // Exposed Prey: your arrows ignore 15 of its defense
         public const float FullDrawMult = 2f;              // Full Draw: the bar's own bonus doubled
-        public const float FlurrySpeed = 1.15f;            // Flurry: inside the eye, bows shoot 15% faster
-        public const int UnblinkingRest = 420;             // Unblinking: the key rests 7 s after the eye, not 10
-        public const float SkySovereignPerfect = 0.15f;    // Sky Sovereign: another +15% on every Perfect Shot
+        public const float FlurrySpeed = 1.15f;            // Flurry: after the eye closes, bows shoot 15% faster until the key is ready
+        public const int UnblinkingRest = 480;             // Unblinking: the key rests 8 s after the eye, not 10
+        public const float SkySovereignPerfect = 0.10f;    // Sky Sovereign: another +10% on every Perfect Shot
 
         // LEGEND OF THE HUNT (the keystone): every eighth Perfect Shot is Legendary (above), and a
         // prey felled inside the Hawk's Eye keeps it open a second longer -- three at most an eye.

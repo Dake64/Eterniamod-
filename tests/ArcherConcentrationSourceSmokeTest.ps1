@@ -121,7 +121,7 @@ $crit = Get-Block $player "public override void ModifyWeaponCrit(Item item, ref 
 if ($crit -notmatch "crit \+= ArcherHunt\.LegendaryCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.PerfectCrit;" -or $crit -notmatch "crit \+= ArcherHunt\.HighCrit \* FullDraw\(\);") {
     throw "A Perfect Shot is a crit far more often (a Legendary more still), and a high bar adds its own."
 }
-if ((Const "PerfectDamage") -ne 1.35 -or (Const "StormPerfectDamage") -ne 1.55 -or (Const "LegendaryDamage") -ne 1.8 -or (Const "PerfectCrit") -ne 25 -or (Const "LegendaryCrit") -ne 50 -or (Const "LegendaryEvery") -ne 8) {
+if ((Const "PerfectDamage") -ne 1.35 -or (Const "StormPerfectDamage") -ne 1.45 -or (Const "LegendaryDamage") -ne 1.8 -or (Const "PerfectCrit") -ne 20 -or (Const "LegendaryCrit") -ne 50 -or (Const "LegendaryEvery") -ne 8) {
     throw "The Perfect Shot's numbers changed: update the cards and the guide."
 }
 
@@ -240,7 +240,7 @@ $cards = @(
        Code = @('if \(HasPassive\("Hunter Instinct"\) && !Eye\)\s*\{\s*AddFocus\(ArcherHunt\.HunterInstinctFocus\);') },
     @{ Node = "Piercing Shot"; Src = $global; Card = 'a Perfect Shot pierces 3 more foes'
        Code = @('"Piercing Shot"\) && projectile\.penetrate > 0\)\s*\{\s*projectile\.penetrate \+= ArcherHunt\.PiercingShotPierce;') },
-    @{ Node = "Storm of Arrows"; Src = $player; Card = 'a Perfect Shot hits 55% harder than a plain arrow, not 35%'
+    @{ Node = "Storm of Arrows"; Src = $player; Card = 'a Perfect Shot hits 45% harder than a plain arrow, not 35%'
        Code = @('HasPassive\("Storm of Arrows"\) \? ArcherHunt\.StormPerfectDamage : ArcherHunt\.PerfectDamage\) \+ AccPerfectDamage') },
     @{ Node = "Marksman"; Src = $global; Card = 'the distance bonus is half again: up to +60% from 50 tiles away, not +40%'
        Code = @('ArcherHunt\.DistanceBonusAt\(tiles, stats\.HasActivePassive\(soul\.ActiveSoul, "Marksman"\)\)') },
@@ -267,11 +267,11 @@ $cards = @(
     @{ Node = "Full Draw"; Src = $player; Card = 'your bar''s own bonus is doubled: +10% damage from 31 Concentration, +20% and +10% crit from 61'
        Code = @('return IsActiveArcher\(\) && HasPassive\("Full Draw"\) \? ArcherHunt\.FullDrawMult : 1f;', 'return ArcherHunt\.HighBonus \* FullDraw\(\);',
                 'ArcherHunt\.MidBonus \* FullDraw\(\)', 'crit \+= ArcherHunt\.HighCrit \* FullDraw\(\);') },
-    @{ Node = "Flurry"; Src = $player; Card = 'inside the Hawk''s Eye your bows shoot 15% faster'
-       Code = @('public override float UseSpeedMultiplier\(Item item\)\s*\{\s*return IsActiveArcher\(\) && Eye && IsBow\(item\) && HasPassive\("Flurry"\) \? ArcherHunt\.FlurrySpeed : 1f;') },
-    @{ Node = "Unblinking"; Src = $player; Card = 'after your Hawk''s Eye closes the key rests 7 s, not 10'
+    @{ Node = "Flurry"; Src = $player; Card = 'after your Hawk''s Eye closes, your bows shoot 15% faster until the key is ready again'
+       Code = @('public override float UseSpeedMultiplier\(Item item\)\s*\{\s*return IsActiveArcher\(\) && !Eye && !Player\.GetModPlayer<SkillPlayer>\(\)\.CanUseSkill\(\) && IsBow\(item\) && HasPassive\("Flurry"\)\s*\? ArcherHunt\.FlurrySpeed\s*: 1f;') },
+    @{ Node = "Unblinking"; Src = $player; Card = 'after your Hawk''s Eye closes the key rests 8 s, not 10'
        Code = @('int rest = HasPassive\("Unblinking"\) \? ArcherHunt\.UnblinkingRest : ArcherHunt\.EyeRest;', 'SetCooldown\(ticks \+ rest\)') },
-    @{ Node = "Sky Sovereign"; Src = $player; Card = 'every Perfect Shot gains another +15% (50% harder than a plain arrow, 70% with Storm of Arrows), and so does a Legendary Shot'
+    @{ Node = "Sky Sovereign"; Src = $player; Card = 'every Perfect Shot gains another +10% (45% harder than a plain arrow, 55% with Storm of Arrows), and so does a Legendary Shot'
        Code = @('if \(HasPassive\("Sky Sovereign"\)\)\s*\{\s*AccPerfectDamage \+= ArcherHunt\.SkySovereignPerfect;', 'damage \*= ArcherHunt\.LegendaryDamage \+ AccPerfectDamage;') })
 foreach ($pair in $cards) {
     if ($registry -notmatch [regex]::Escape($pair.Card)) { throw "'$($pair.Node)' no longer promises '$($pair.Card)' on its card." }
@@ -286,11 +286,11 @@ if ($equips -notmatch "if \(!IsActiveArcher\(\)\)\s*\{\s*return;\s*\}\s*ApplyBra
 
 # The numbers the cards quote.
 $promised = @{
-    BowPrecisionVelocity = 1.1; EagleEyeRegen = 1.5; HunterInstinctFocus = 22; PiercingShotPierce = 3; StormPerfectDamage = 1.55; PerfectDamage = 1.35
+    BowPrecisionVelocity = 1.1; EagleEyeRegen = 1.5; HunterInstinctFocus = 22; PiercingShotPierce = 3; StormPerfectDamage = 1.45; PerfectDamage = 1.35
     MarksmanDistance = 1.5; TrueFlightArmorPen = 30; PerfectArmorPen = 15; VolleyBonus = 0.25; PreyBonus = 0.1; HuntersMarkPreyBonus = 0.1
     TrackerPreyFocus = 8; PreyFocus = 5; SteadyHandsLoss = 0.5; KeenTalonsTurn = 2; KeenTalonsSeekRange = 800; EyeSeekRange = 640; LongWatchTicks = 60
     PursuitJumpRange = 720; JumpRange = 480; PursuitFocus = 15; ExposedPreyArmorPen = 15; FullDrawMult = 2; MidBonus = 0.05; HighBonus = 0.1; HighCrit = 5
-    MidBar = 31; HighBar = 61; FlurrySpeed = 1.15; UnblinkingRest = 420; EyeRest = 600; SkySovereignPerfect = 0.15
+    MidBar = 31; HighBar = 61; FlurrySpeed = 1.15; UnblinkingRest = 480; EyeRest = 600; SkySovereignPerfect = 0.10
     LegendaryDamage = 1.8; LegendaryCrit = 50; LegendaryArmorPen = 40; LegendFallTicks = 60; LegendMaxTicks = 180 }
 foreach ($k in $promised.Keys) {
     if ([math]::Abs((Const $k) - $promised[$k]) -gt 0.0001) { throw "ArcherHunt.$k must stay $($promised[$k]): a card promises it." }

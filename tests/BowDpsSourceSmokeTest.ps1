@@ -27,7 +27,7 @@ $ErrorActionPreference = "Stop"
 # into poison (+15%), the Dragonbone's dragon (60% of the arrow, once a foe). A signature of the
 # PERFECT SHOT -- every arrow inside the Hawk's Eye since 2026-10-02 -- counts at the eye's share
 # of the time with nothing bought (five seconds of every fifteen): the Celestial Horizon's rain
-# (five stars at 40%, every fourth Perfect Shot) and the Eternal Horizon's Constellation Arrow
+# (five stars at 40%, every eighth Perfect Shot) and the Eternal Horizon's Constellation Arrow
 # (every third Perfect Shot, up to twice as hard). What the others add elsewhere -- the blasts, the
 # shockwaves, the pierce, the freeze, the debuffs -- is a group's or a status, not this foe's damage.
 
@@ -174,7 +174,7 @@ foreach ($promise in @(
     "Every third arrow strikes 30% harder, with 15% more critical strike chance.",
     "Poisons its targets; your arrows bite 15% harder into a poisoned foe.",
     "striking every foe in its path once for 60% of the arrow's damage.",
-    "Every fourth Perfect Shot calls a rain of five stars onto the target, each 40% of the arrow's damage.",
+    "Every eighth Perfect Shot calls a rain of five stars onto the target, each 40% of the arrow's damage.",
     "Every third Perfect Shot looses a Constellation Arrow:")) {
     if ($hjson -notmatch [regex]::Escape($promise)) { throw "A bow's tooltip no longer says '$promise'." }
 }

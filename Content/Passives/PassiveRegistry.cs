@@ -1278,7 +1278,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Storm of Arrows",
-        "+10% ranged attack speed - Archer: a Perfect Shot hits 55% harder than a plain arrow, not 35%",
+        "+10% ranged attack speed - Archer: a Perfect Shot hits 45% harder than a plain arrow, not 35%",
         3,
         "Bow",
         7,
@@ -1410,7 +1410,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Flurry",
-        "+4% ranged crit - Archer: inside the Hawk's Eye your bows shoot 15% faster",
+        "+4% ranged crit - Archer: after your Hawk's Eye closes, your bows shoot 15% faster until the key is ready again",
         7,
         "Bow",
         14,
@@ -1421,7 +1421,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Unblinking",
-        "+20 max life - Archer: after your Hawk's Eye closes the key rests 7 s, not 10",
+        "+20 max life - Archer: after your Hawk's Eye closes the key rests 8 s, not 10",
         7,
         "Bow",
         15,
@@ -1432,7 +1432,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Sky Sovereign",
-        "+5% ranged damage - Archer: every Perfect Shot gains another +15% (50% harder than a plain arrow, 70% with Storm of Arrows), and so does a Legendary Shot",
+        "+5% ranged damage - Archer: every Perfect Shot gains another +10% (45% harder than a plain arrow, 55% with Storm of Arrows), and so does a Legendary Shot",
         7,
         "Bow",
         15,

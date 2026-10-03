@@ -1384,7 +1384,7 @@ Mods: {
 
 			CelestialHorizon: {
 				DisplayName: Celestial Horizon
-				Tooltip: Every fourth Perfect Shot calls a rain of five stars onto the target, each 40% of the arrow's damage.
+				Tooltip: Every eighth Perfect Shot calls a rain of five stars onto the target, each 40% of the arrow's damage.
 			}
 
 			EternalHorizon: {

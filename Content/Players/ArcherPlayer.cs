@@ -614,10 +614,14 @@ namespace Eternia.Content.Players
             }
         }
 
-        // Flurry: inside the Hawk's Eye the promoted Archer's bows shoot faster.
+        // Flurry: after the Hawk's Eye closes, the promoted Archer's bows shoot faster until the key
+        // is ready again. (Inside the eye, on top of every Perfect Shot, it took the hunt to +146% at
+        // the Moon Lord fight -- the balance pass, 2026-10-02.)
         public override float UseSpeedMultiplier(Item item)
         {
-            return IsActiveArcher() && Eye && IsBow(item) && HasPassive("Flurry") ? ArcherHunt.FlurrySpeed : 1f;
+            return IsActiveArcher() && !Eye && !Player.GetModPlayer<SkillPlayer>().CanUseSkill() && IsBow(item) && HasPassive("Flurry")
+                ? ArcherHunt.FlurrySpeed
+                : 1f;
         }
 
         public override void OnHitNPCWithProj(

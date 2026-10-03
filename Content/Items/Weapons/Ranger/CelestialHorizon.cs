@@ -8,16 +8,17 @@ using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Crafted from Lunar fragments. Every fourth Perfect Shot calls down a rain of five stars onto
+    // Crafted from Lunar fragments. Every eighth Perfect Shot calls down a rain of five stars onto
     // the target, each 40% of the arrow -- burst damage heading into the final fight.
     //
     // It called the rain on EVERY Perfect Shot (five stars at half the arrow) when a Perfect Shot
     // came once a full bar. Since 2026-10-02 every arrow inside the Hawk's Eye is one: that was
-    // +250% on every shot of the eye. Counted where the arrow is loosed; the arrow carries the call
-    // (ArcherBowGlobalProjectile.signatureShot), and an arrow that pierces calls it once.
+    // +250% on every shot of the eye; every fourth still took the Moon Lord fight's hunt past its
+    // siblings' (tools\sim_archer_hunt.ps1). Counted where the arrow is loosed; the arrow carries
+    // the call (ArcherBowGlobalProjectile.signatureShot), and an arrow that pierces calls it once.
     public class CelestialHorizon : ArcherBow
     {
-        public const int StarRainEvery = 4;
+        public const int StarRainEvery = 8;
         public const int Stars = 5;
         public const float StarShare = 0.4f;
 
