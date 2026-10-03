@@ -57,7 +57,10 @@ namespace Eternia.Content.Globals
         {
             ArcherPlayer archer = OwnerArcher(projectile);
 
-            if (archer == null)
+            // Only an arrow a bow looses (its own shot, or the Phantasm's held draw): the Perfect
+            // tag holds the whole Hawk's Eye, and an arrow from anything else -- a sentry, a trap --
+            // is not the archer's.
+            if (archer == null || source is not EntitySource_ItemUse use || use.Item?.useAmmo != AmmoID.Arrow)
             {
                 return;
             }

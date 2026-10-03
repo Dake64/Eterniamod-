@@ -175,10 +175,13 @@ namespace Eternia.Content.Players
 
             ticksSinceFire++;
 
-            // The perfect/legendary tag only belongs to the arrows spawned on the firing tick.
+            // The Legendary tag only belongs to the arrows spawned on the firing tick. The Perfect
+            // one holds the whole Hawk's Eye: a drawn bow -- the Phantasm, whose held projectile
+            // looses its arrows long after the use began -- shoots Perfect Shots inside the eye too
+            // (until 2026-10-02 they were plain arrows past the first tick).
             if (ticksSinceFire > 1)
             {
-                ShotIsPerfect = false;
+                ShotIsPerfect = IsActiveArcher() && Eye;
                 ShotIsLegendary = false;
             }
 
@@ -206,9 +209,12 @@ namespace Eternia.Content.Players
 
             // PATIENCE: hold your fire and the bar fills, faster standing still -- never while the
             // Hawk's Eye runs, and a promoted Archer cannot concentrate with a foe at their throat.
+            // A bow still in motion is not holding fire: a bow slower than PatienceDelay used to fill
+            // the bar between its own shots, and a drawn Phantasm all the while it was held.
             bool blocked = IsActiveArcher() && EnemyTooClose();
+            bool drawing = Player.itemAnimation > 0 && IsBow(Player.HeldItem);
 
-            if (!Eye && ticksSinceFire > ArcherHunt.PatienceDelay && !blocked)
+            if (!Eye && !drawing && ticksSinceFire > ArcherHunt.PatienceDelay && !blocked)
             {
                 bool still = Player.velocity.Length() < 0.5f;
                 float regen = still ? ArcherHunt.StillRegen : ArcherHunt.MovingRegen;

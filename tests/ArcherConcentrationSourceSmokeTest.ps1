@@ -47,10 +47,19 @@ foreach ($member in @("public float Focus;", "public const float MaxFocus = Arch
 if ((Const "MaxFocus") -ne 100) { throw "Concentration runs 0 to 100." }
 if ($player -notmatch "bool IsRangerLearning\(") { throw "A base Ranger learns Concentration before the promotion (IsRangerLearning)." }
 $post = Get-Block $player "public override void PostUpdate()"
-if ($post -notmatch "if \(!Eye && ticksSinceFire > ArcherHunt\.PatienceDelay && !blocked\)" -or
+if ($post -notmatch "if \(!Eye && !drawing && ticksSinceFire > ArcherHunt\.PatienceDelay && !blocked\)" -or
+    $post -notmatch "bool drawing = Player\.itemAnimation > 0 && IsBow\(Player\.HeldItem\);" -or
     $post -notmatch "Player\.velocity\.Length\(\) < 0\.5f" -or $post -notmatch "still \? ArcherHunt\.StillRegen : ArcherHunt\.MovingRegen" -or
     $post -notmatch "bool blocked = IsActiveArcher\(\) && EnemyTooClose\(\);") {
-    throw "PATIENCE: hold your fire and the bar fills, faster standing still -- never inside the Hawk's Eye, never with a foe at your throat."
+    throw "PATIENCE: hold your fire and the bar fills, faster standing still -- never inside the Hawk's Eye, never with a foe at your throat, never while a bow is still drawn (a slow bow filled it between its own shots)."
+}
+# The Perfect tag holds the whole Hawk's Eye (a drawn bow -- the Phantasm -- looses its arrows long
+# after the use began); the Legendary one, the firing tick. And only a bow's arrows take it.
+if ($post -notmatch "if \(ticksSinceFire > 1\)\s*\{\s*ShotIsPerfect = IsActiveArcher\(\) && Eye;\s*ShotIsLegendary = false;") {
+    throw "Inside the Hawk's Eye every arrow a bow looses is a Perfect Shot, whenever it is loosed; a Legendary Shot is the firing tick's."
+}
+if ($global -notmatch "if \(archer == null \|\| source is not EntitySource_ItemUse use \|\| use\.Item\?\.useAmmo != AmmoID\.Arrow\)") {
+    throw "Only an arrow a bow looses takes the Perfect Shot (not a sentry's, not a trap's)."
 }
 if ($post -match "JustPressed") { throw "PostUpdate runs for every copy of every player: the Archer's key is read in ProcessTriggers." }
 $close = Get-Block $player "private bool EnemyTooClose()"
