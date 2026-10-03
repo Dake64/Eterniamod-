@@ -1,7 +1,33 @@
-0.8 -- the Elementalist is finished: one element, and its infusion
+0.8 -- the Elementalist and the Archer are finished: one element and its infusion; the hunt
 
-- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights: six subclasses are
-  ready -- tell us in the Discord what still needs fixing. It keeps ONE element now, and the tree
+- The ARCHER is FINISHED, rebuilt and balanced in simulated fights: seven subclasses are ready --
+  tell us in the Discord what still needs fixing.
+- NEW SKILL, THE HUNT (the Archer had none): the skill key MARKS YOUR PREY, the foe nearest your
+  cursor. Your arrows hit it 10% harder and every one that strikes it fills 5 Concentration;
+  when it falls to your arrows the mark jumps to the nearest foe. Golden corners frame it, on
+  every screen.
+- At a full bar the key opens the HAWK'S EYE: for 5 s (6 after Plantera, 7 after the Moon Lord)
+  EVERY arrow you loose is a Perfect Shot -- 35% harder, +20% crit, through 15 defense, faster and
+  bigger, a golden trail every player sees -- and it bends toward your prey. The bar is spent,
+  and the key rests 10 s after it closes. A full bar no longer fires the Perfect Shot by itself;
+  patience (holding your fire, faster standing still) still fills it, but not while a bow is
+  drawn.
+- The Bow branch is written to its keystone: nineteen nodes, each a Ranger bonus and a turn of
+  the hunt (the prey's share, the bar, the Eye's length and rest, the seeking), and LEGEND OF THE
+  HUNT: every 8th Perfect Shot is Legendary, and a prey felled inside the Eye keeps it open a
+  second longer. HAWKEYE's 5 points come back.
+- Armour: STALKER (the prey), the HAWKEYE GARB reworked (the rhythm: the Eye comes back sooner)
+  and SUNHAWK (the Eye: longer and harder). Accessories: the hunt family fuses -- Hunter's Lens,
+  Falcon Eye, Steady Nerve, the Huntmaster's Scope and the COVENANT OF THE HUNT with the Eternal
+  Sight -- each with a sprite of its own.
+- BALANCED against vanilla: the sixteen bows deal 0.85x to 1x the vanilla bow of their stage
+  (they ran from 0.5x to 2.4x) -- the early ones down (Falcon Bow 22 -> 10), the late ones up
+  (Temple Judgement 93 -> 174), the Tsunami's five arrows and the Phantasm's four counted. The
+  Falcon Bow's third arrow is truly every third; the Dragonbone's dragon and the Constellation
+  Arrow strike a foe once; the Phantasm's arrows are Perfect Shots inside the Eye.
+- Balanced in simulated fights: the Hawk's Eye runs about a third of a fight early in hardmode
+  and three fifths at the end, from +16% damage early to about +115% after the Moon Lord.
+- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights. It keeps ONE element now, and the tree
   chooses it: the chain of the Elemental branch you feed most is your element. The Eternal tells
   you which when he reads your soul; the Soul Reforge lets you choose again. No more switching.
 - FIRE is damage, for bosses: +12% magic damage, every hit burns, more against what burns.

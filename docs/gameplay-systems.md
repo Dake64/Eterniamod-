@@ -230,7 +230,7 @@ Estado por clase:
   Guardian (`GuardianPlayer` aura de reflejo), Yoyo Master (`YoyoMasterPlayer`
   Precision -> True Strike), Berserker (`BerserkerPlayer`/`BerserkerSkillPlayer`
   Rage), Stunner (`StunnerPlayer` Charge -> stun).
-- **Ranger**: Archer (`ArcherPlayer` Focus -> Perfect Shot), Gunner
+- **Ranger**: Archer (`ArcherPlayer` Concentracion, la presa y el Ojo de Halcon -> Disparos Perfectos), Gunner
   (`GunnerPlayer` Sweet Spot -> Dead Eye), Energy Gunner (`EnergyShooterPlayer`
   Heat/Overdrive), Virtuoso (`VirtuosoPlayer` Notas/Melodias).
 - **Mage**: Elementalist (`ElementalistPlayer` elementos + ultimates), Cursed Mage

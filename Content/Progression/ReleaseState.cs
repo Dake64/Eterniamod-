@@ -27,6 +27,12 @@ namespace Eternia.Content.Progression
     // every missile your element's; every staff with a missile and a signature of its own) and its
     // infusion balanced in simulated fights (tools/sim_elemental_infusion.ps1). Finished the way the
     // Cursed Mage was: "Simular y terminar".
+    // 2026-10-03: the Archer joins, the first Ranger -- rebuilt in one pass on the owner's ideas
+    // ("me gusta la idea de marca de presa y ojo de halcón", "Las dos en la Q": the skill key marks
+    // the prey and opens the Hawk's Eye), its branch written to the keystone, an armour ladder and a
+    // fusing accessory family, its bows balanced against vanilla's, and the hunt balanced in
+    // simulated fights (tools/sim_archer_hunt.ps1). Finished the way the Mages were, unplayed: the
+    // players say what still needs fixing.
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -36,7 +42,8 @@ namespace Eternia.Content.Progression
             "Guardian",
             "Infinity Mage",
             "Cursed Mage",
-            "Elementalist"
+            "Elementalist",
+            "Archer"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

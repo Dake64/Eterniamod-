@@ -17,6 +17,64 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-03 - El Arquero, TERMINADO: la caza (la presa y el Ojo de Halcón), su rama, su equipo y sus arcos
+
+- Objetivo: el dueño: "continuemos con la clase rango" → el Arquero, en la misma 0.8 que el
+  Elementalista ("Juntarla con el Ranger"). La auditoría encontró un Arquero sin habilidad (el
+  Disparo Perfecto salía solo con la barra llena, y la barra solo se llenaba sin disparar), la rama
+  de 8 nodos con textos viejos y una keystone plana, una sola armadura de hardmode sin condición,
+  cuatro accesorios sueltos dibujados como la misma lupa, y los arcos entre 0,5x y 2,4x su etapa.
+  El dueño: "quiero una mecanica diferente a la lluvia de flechas ... me gusta la idea de marca de
+  presa y ojo de halcon", "Sí, todo" y "Las dos en la Q".
+- Archivos principales: `ArcherHunt` (nuevo: todos los números), `ArcherPlayer`,
+  `ArcherGlobalProjectile`, `ArcherPreyGlobalNPC` (nuevo: la retícula), `ArcherFocusUI`,
+  `ArcherBowGlobalProjectile`, `PassiveRegistry` (la rama Bow), `EterniaStatsPlayer`,
+  `KeystonePlayer`, `StalkerSet` y `SunhawkSet` (nuevos), `HawkeyeGarbSet`, `HuntFamily`,
+  `HuntmastersScope` y `HuntCovenant` (nuevos), los 16 arcos, `SpectralDragon`,
+  `ConstellationArrow`, `tools/gen_armor.ps1`, `tools/gen_items.ps1`, `tools/sim_archer_hunt.ps1`
+  (nuevo), `ReleaseState`, las dos descripciones, `changelog.txt`, README, `docs/archer-guide.md` y
+  `docs/en/archer-guide.md` (nuevas), `tools/discord.ps1` (la guía en #guides).
+- Cambios, commit a commit:
+  - `7d3e63b` LA CAZA: la Q marca la presa (el enemigo más cercano al cursor; +10 % de daño, cada
+    flecha que la alcanza llena 5, la marca salta al caer) y, con la barra llena, abre el OJO DE
+    HALCÓN (5 s, 6 y 7 con los niveles; cada flecha es un Disparo Perfecto que se tuerce hacia la
+    presa; la tecla descansa 10 s). La paciencia sigue llenando la barra, y los bichos y aldeanos
+    ya no la cortan. La presa y el Ojo viajan por red; el Disparo Perfecto viaja con la flecha.
+  - `2f50841` LA RAMA: 19 nodos (los 8 de siempre con textos que dicen lo que hacen, y 11 nuevos
+    de la presa, la barra y el Ojo) y la keystone LEGEND OF THE HUNT (el Legendario cada 8.º
+    Disparo Perfecto, y una presa que cae dentro del Ojo lo alarga 1 s, 3 como mucho). HAWKEYE se
+    retira y devuelve sus 5 puntos. "Relentless" y "Apex Predator" ya eran nombres del Peleador y
+    del Invocador: Tireless Pursuit y Legend of the Hunt.
+  - `14be4d9` LAS ARMADURAS: Stalker (la presa), el Hawkeye Garb rehecho (el ritmo; con capa: era el
+    mismo corte que el Hunter's Garb) y Sunhawk (el Ojo); dos familias de casco nuevas (huntercap,
+    hawkhelm); 38 sets, 114 iconos.
+  - `0b1b420` LOS ACCESORIOS: la familia de la caza se funde (Lens → Falcon Eye / Steady Nerve →
+    Huntmaster's Scope → con la Eternal Sight, Covenant of the Hunt), cada uno con su forma.
+  - `825dcd9` LOS ARCOS: 0,85x a 1x el arco vanilla de su etapa (test BowDps), leyendo el código de
+    1.4.4.9: las cinco flechas paralelas del Tsunami, las 7/3 del Chlorophyte Shotbow, las cuatro
+    cada 18 ticks del Phantasm. Los primeros bajan (Falcon Bow 22 → 10), los tardíos suben (Temple
+    93 → 174). Las firmas del Disparo Perfecto (que ahora es cada flecha del Ojo) cuentan los suyos;
+    el dragón y la Constellation Arrow golpean una vez a cada enemigo; el contador del Falcon Bow
+    vivía en ModifyWeaponDamage (que pide cada tooltip); la flecha sabe su arco en OnSpawn, antes de
+    enviarse, y lo lleva a todos los clientes.
+  - `50d2c66` El Ojo alcanza a los arcos tensados (el Phantasm suelta sus flechas después del uso:
+    eran flechas normales), y un arco más lento que 18 ticks ya no llena la paciencia entre sus
+    propios disparos.
+  - `fc5b6a3` EL BALANCE (tools/sim_archer_hunt.ps1, como el del Elementalista): +146 % en la pelea
+    con Moon Lord y +170 % después, el doble que el Burst y la infusión. Flurry sale del Ojo (va
+    después), Storm of Arrows 45 %, el crítico del Disparo Perfecto 20, Sky Sovereign 10 %,
+    Unblinking 8 s, Sunhawk 1 s y 15 %, la lluvia del Celestial Horizon cada 8.º. Ahora: +16 % /
+    +30 % / +33 % / +79 % / +114 %.
+  - Este commit: TERMINADO (ReleaseState: siete subclases), las notas de la 0.8 (la página del
+    Workshop a 7371 de 7900), las guías ES + EN, el README y la guía en la lista de #guides.
+- Verificación: compila (solo el aviso de siempre de HeldItemOnBackLayer); 180/180 tests;
+  mutaciones atrapadas 16/16 (rama), 10/10 (armaduras), 10/10 (accesorios), 11/11 (arcos); la
+  simulación reproduce el antes y el después.
+- Pendientes/riesgos: sin jugar (lo dirán los jugadores); multijugador sin probar con dos clientes;
+  el Phantasm cuenta un solo Disparo Perfecto hacia el Legendario por cada vez que se tensa; la 0.8
+  está lista para publicar (anunciar antes de cualquier bump; tras publicarla: #guides, el anuncio
+  y #mod-news, siempre en simulacro primero).
+
 ## 2026-10-01 - El Elementalista, TERMINADO: la infusión balanceada en peleas simuladas
 
 - Objetivo: el dueño preguntó "cual seria la siguiente actualizacion entonces?" y eligió "Simular y

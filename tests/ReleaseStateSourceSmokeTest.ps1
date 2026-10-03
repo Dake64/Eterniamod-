@@ -36,7 +36,7 @@ if ($state -notmatch 'public static string InProgressNote\(string subclass\)' -o
     throw "ReleaseState.InProgressNote must name the finished subclasses from the set itself (FinishedList), so the note never goes stale."
 }
 # The count word both descriptions use, from the set: ONE, TWO, THREE...
-$countWord = @('NONE', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX')[[Math]::Min(6, $finished.Count)]
+$countWord = @('NONE', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'TEN')[[Math]::Min(10, $finished.Count)]
 
 # --- 2. The descriptions say the same: READY names the finished, IN PROGRESS the rest ---------
 

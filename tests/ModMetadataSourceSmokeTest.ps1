@@ -72,7 +72,7 @@ foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "doc
 # subclass guide has its translation in docs\en\ -- the one the Discord's #guides posts, linked
 # from the README -- and the translation keeps its original's shape: the same "## " sections and
 # the same table rows, so a guide changed in one language and not the other shows up here.
-foreach ($name in @("swordsman-guide.md", "fighter-guide.md", "guardian-guide.md", "infinity-mage-guide.md", "cursed-mage-guide.md", "elementalist-guide.md")) {
+foreach ($name in @("swordsman-guide.md", "fighter-guide.md", "guardian-guide.md", "infinity-mage-guide.md", "cursed-mage-guide.md", "elementalist-guide.md", "archer-guide.md")) {
     $englishPath = Join-Path $repoRoot "docs\en\$name"
     if (-not (Test-Path $englishPath)) { throw "docs\en\$name is missing: the Discord posts the English guides." }
     $spanish = Get-Content -Raw -Encoding UTF8 (Join-Path $repoRoot "docs\$name")

@@ -41,14 +41,14 @@ There is no wiki yet. The guides are in English, one post each in the Discord's 
 and on GitHub, where the mod's in-game info page links ("Visit the Mod's Homepage"):
 - All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
   (the subclass guides are docs/en/swordsman-guide.md, fighter-guide.md, guardian-guide.md,
-  infinity-mage-guide.md, cursed-mage-guide.md and elementalist-guide.md there).
+  infinity-mage-guide.md, cursed-mage-guide.md, elementalist-guide.md and archer-guide.md there).
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.8) -- what works, honestly
-- READY: SIX subclasses, three Warrior and three Mage. The SWORDSMAN (Crimson Trail, the bleed
+- READY: SEVEN subclasses: three Warrior, three Mage and the Archer. The SWORDSMAN (Crimson Trail, the bleed
   subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
   GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
@@ -57,12 +57,13 @@ STATE OF THE MOD (0.8) -- what works, honestly
   (Corruption and the Cursed Burst): twelve curse weapons with a signature each, the Energy
   that is its mana and a Burst of power that eats your life. The ELEMENTALIST (one element and
   its infusion): one element of four chosen by the tree, an infusion that makes every missile
-  your element's, sixteen staves with a missile of their own. Both reworked idea by idea and
-  balanced in simulated fights -- tell us what still needs fixing. For the finished experience
-  today, bind a Warrior Soul (the Bleed, the Combo or the Defense branch) or a Mage Soul (the
-  Infinity, the Curse or the Elemental branch).
+  your element's, sixteen staves with a missile of their own. The ARCHER (the hunt): mark your
+  prey, fill Concentration hitting it, then the Hawk's Eye -- every arrow a Perfect Shot that
+  seeks it. The last three reworked and balanced in simulated fights -- tell us what still needs
+  fixing. For the finished experience, bind a Warrior Soul (the Bleed, Combo or Defense branch),
+  a Mage Soul (the Infinity, Curse or Elemental branch) or a Ranger Soul (the Bow branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
-  Arcane Bard, Energy Gunner, Archer, Gunner, Virtuoso, Beast Tamer,
+  Arcane Bard, Energy Gunner, Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
@@ -74,20 +75,20 @@ STATE OF THE MOD (0.8) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.8 (2026-10-01)
-- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights: six subclasses are
-  ready. Tell us in the Discord what still needs fixing.
-- ONE element, chosen by the tree -- the chain you feed most is your element: Fire, Water, Wind
-  or Earth (Ice became Water, Lightning is gone; no more switching, the points come back).
-  Four-deep chains, each crowned. Earth's rock burst strikes the nearest three, not every foe.
-- NEW SKILL, the INFUSION (it replaces the Ultimate): every spell fills your ELEMENTAL LINK; at
-  100 the skill key infuses your missiles for 8 s -- from any magic weapon they are your
-  element's, bigger and harder: the INFERNO's explode, the TIDAL WAVE's freeze and heal you, the
-  CYCLONE's seek, the EARTHQUAKE's shatter. Your mastery makes them hit harder; the elemental
-  staves AWAKEN, each its own way; the keystone AVATAR doubles it all.
-- EVERY ELEMENTAL STAFF IS UNIQUE: its own missile and signature (cinders, a flaring spark, a
-  firebird, shards, a bouncing blade, a rolling boulder...), and all of them at 0.85x to 1x the
-  vanilla weapon of their stage -- the promotion staff 28 -> 66, the Seismic 88 -> 136.
+0.8 (2026-10-03)
+- The ELEMENTALIST and the ARCHER are FINISHED, reworked and balanced in simulated fights: seven
+  subclasses are ready. Tell us in the Discord what still needs fixing.
+- ELEMENTALIST: ONE element, chosen by the tree -- the chain you feed most: Fire, Water, Wind or
+  Earth (no more switching; the points come back). NEW SKILL, the INFUSION: every spell fills
+  your ELEMENTAL LINK; at 100 the key infuses your missiles for 8 s -- the INFERNO's explode, the
+  TIDAL WAVE's freeze and heal, the CYCLONE's seek, the EARTHQUAKE's shatter; the staves AWAKEN.
+  Every elemental staff is unique, at 0.85x to 1x the vanilla weapon of its stage.
+- ARCHER: NEW SKILL, THE HUNT -- the key MARKS YOUR PREY (your arrows hit it harder, every one
+  that strikes it fills Concentration, the mark jumps when it falls) and, at a full bar, opens
+  the HAWK'S EYE: 5 s in which every arrow is a Perfect Shot that bends toward your prey. The Bow
+  branch written to its keystone, LEGEND OF THE HUNT; Stalker, Hawkeye Garb and Sunhawk; the
+  hunt accessories fuse up to the Covenant of the Hunt; the sixteen bows at 0.85x to 1x the
+  vanilla bow of their stage (they ran from 0.5x to 2.4x).
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon. Full notes on GitHub.

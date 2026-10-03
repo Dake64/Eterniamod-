@@ -7,8 +7,8 @@ mecánica, su arsenal y su forma de ganar poder.
 
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
 [Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
-[Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md) and
-[Elementalist](docs/en/elementalist-guide.md) (still in progress) — also posted in the Discord's #guides channel.
+[Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md),
+[Elementalist](docs/en/elementalist-guide.md) and [Archer](docs/en/archer-guide.md) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
 ## Estado (0.8)
@@ -21,8 +21,10 @@ The guides below are the Spanish originals.*
   el Cursed Burst), rehecho idea por idea por el dueño y con el Burst equilibrado en peleas
   simuladas el 01-10-2026; y el **Elementalista** (un solo elemento de cuatro, elegido por el árbol,
   y la infusión que carga el Enlace Elemental), rehecho idea por idea por el dueño y con la infusión
-  equilibrada en peleas simuladas el 01-10-2026 (llega en la 0.8). Lo que haya que arreglar lo
-  dirán quienes los jueguen.
+  equilibrada en peleas simuladas el 01-10-2026. Y el primero del Ranger: el **Arquero** (la caza:
+  la presa que marcas con la Q y el Ojo de Halcón, en el que cada flecha es un Disparo Perfecto),
+  rehecho entero con las ideas del dueño y con la caza equilibrada en peleas simuladas el
+  03-10-2026. Los dos llegan en la 0.8. Lo que haya que arreglar lo dirán quienes los jueguen.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
@@ -40,8 +42,9 @@ The guides below are the Spanish originals.*
 | [Mago del Infinito](docs/infinity-mage-guide.md) | La cuarta subclase terminada: el pozo y la Sobrecarga Arcana, el eco, las 8 armas de maná puro y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Elementalista](docs/elementalist-guide.md) | La sexta subclase terminada (llega en la 0.8): tu elemento, elegido por el árbol, el Enlace Elemental y la infusión, AVATAR, los 15 bastones, sus firmas y cómo despiertan, armaduras, accesorios, árbol y jefe a jefe |
+| [Arquero](docs/archer-guide.md) | La séptima subclase terminada, la primera del Ranger (llega en la 0.8): la presa y el Ojo de Halcón, la Concentración, LEGEND OF THE HUNT, los 16 arcos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
-Las seis de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las siete de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo
