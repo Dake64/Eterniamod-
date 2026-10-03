@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class CrimsonHunter : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(41, 15, ItemRarityID.LightRed, shootSpeed: 12f);
+            SetBowDefaults(15, 18, ItemRarityID.LightRed, shootSpeed: 12f);
 
         public override void OnArrowHit(
             Projectile arrow, NPC target, Player player,

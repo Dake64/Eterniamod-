@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class ChlorophyteSniperBow : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(84, 13, ItemRarityID.Lime, shootSpeed: 14f);
+            SetBowDefaults(58, 13, ItemRarityID.Lime, shootSpeed: 14f);
 
         public override void UpdateArrow(Projectile arrow, Player player)
         {

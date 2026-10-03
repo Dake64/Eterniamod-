@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class EclipseRecurve : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(101, 13, ItemRarityID.Yellow, shootSpeed: 14f);
+            SetBowDefaults(145, 13, ItemRarityID.Yellow, shootSpeed: 14f);
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

@@ -5,12 +5,15 @@ using Terraria.ID;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Sold by the Merchant after the Eye of Cthulhu (see ArcherShop). A precise longbow that
-    // rewards distance -- your introduction to positioning.
+    // Sold by the Merchant after the Eye of Cthulhu (ArcherObtentionGlobalNPC). A longbow that
+    // rewards distance -- your introduction to positioning: from 15 tiles away its arrows hit
+    // harder, up to 20% at 40.
     public class WoodlandLongbow : ArcherBow
     {
+        public const float FarBonus = 0.20f;
+
         public override void SetDefaults() =>
-            SetBowDefaults(15, 20, ItemRarityID.Blue, shootSpeed: 12f, knockBack: 3f);
+            SetBowDefaults(9, 24, ItemRarityID.Blue, shootSpeed: 12f, knockBack: 3f);
 
         // Extra damage against distant enemies (available to any wielder, not just a Perfect Shot).
         public override void ModifyArrowHit(
@@ -20,7 +23,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
             if (blocks > 15f)
             {
-                float bonus = MathHelper.Clamp((blocks - 15f) / 25f, 0f, 1f) * 0.20f;
+                float bonus = MathHelper.Clamp((blocks - 15f) / 25f, 0f, 1f) * FarBonus;
                 modifiers.SourceDamage *= 1f + bonus;
             }
         }

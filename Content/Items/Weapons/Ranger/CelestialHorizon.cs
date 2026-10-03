@@ -8,24 +8,47 @@ using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Crafted from Lunar fragments. A Perfect Shot calls down a rain of stars onto the target --
-    // huge burst damage heading into the final fight.
+    // Crafted from Lunar fragments. Every fourth Perfect Shot calls down a rain of five stars onto
+    // the target, each 40% of the arrow -- burst damage heading into the final fight.
+    //
+    // It called the rain on EVERY Perfect Shot (five stars at half the arrow) when a Perfect Shot
+    // came once a full bar. Since 2026-10-02 every arrow inside the Hawk's Eye is one: that was
+    // +250% on every shot of the eye. Counted where the arrow is loosed; the arrow carries the call
+    // (ArcherBowGlobalProjectile.signatureShot), and an arrow that pierces calls it once.
     public class CelestialHorizon : ArcherBow
     {
+        public const int StarRainEvery = 4;
+        public const int Stars = 5;
+        public const float StarShare = 0.4f;
+
+        private int perfectShots;
+
         public override void SetDefaults() =>
-            SetBowDefaults(126, 14, ItemRarityID.Cyan, shootSpeed: 15f);
+            SetBowDefaults(144, 14, ItemRarityID.Cyan, shootSpeed: 15f);
+
+        public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
+        {
+            if (perfect && ++perfectShots % StarRainEvery == 0 &&
+                arrow.TryGetGlobalProjectile(out Globals.ArcherBowGlobalProjectile shot))
+            {
+                shot.signatureShot = true;
+            }
+        }
 
         public override void OnArrowHit(
             Projectile arrow, NPC target, Player player,
             bool perfect, NPC.HitInfo hit, int damageDone)
         {
-            if (!perfect || player.whoAmI != Main.myPlayer)
+            if (!perfect || player.whoAmI != Main.myPlayer ||
+                !arrow.TryGetGlobalProjectile(out Globals.ArcherBowGlobalProjectile shot) || !shot.signatureShot)
             {
                 return;
             }
 
+            shot.signatureShot = false;
+
             // Rain of stars from above the target.
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < Stars; i++)
             {
                 Vector2 spawn = target.Center
                     + new Vector2(Main.rand.NextFloat(-140f, 140f), -560f);
@@ -37,7 +60,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
                     spawn,
                     vel,
                     ModContent.ProjectileType<StarShard>(),
-                    (int)(arrow.damage * 0.5f),
+                    (int)(arrow.damage * StarShare),
                     2f,
                     player.whoAmI);
             }

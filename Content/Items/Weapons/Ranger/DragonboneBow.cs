@@ -7,11 +7,15 @@ using Eternia.Content.Projectiles.Ranger;
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Dropped by Duke Fishron. Each arrow looses a spectral dragon that streaks straight ahead,
-    // shredding anything in its path -- brutal on bosses and lines of enemies alike.
+    // striking every foe in its path once for 60% of the arrow -- lines of enemies feel it most.
+    // (Until 2026-10-02 the dragon struck a boss again every 10 ticks while it crossed it: twice
+    // on anything wide.)
     public class DragonboneBow : ArcherBow
     {
+        public const float DragonShare = 0.6f;
+
         public override void SetDefaults() =>
-            SetBowDefaults(112, 15, ItemRarityID.Yellow, shootSpeed: 14f, knockBack: 3.5f);
+            SetBowDefaults(107, 15, ItemRarityID.Yellow, shootSpeed: 14f, knockBack: 3.5f);
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {
@@ -25,7 +29,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
                 arrow.Center,
                 arrow.velocity,
                 ModContent.ProjectileType<SpectralDragon>(),
-                (int)(arrow.damage * 0.6f),
+                (int)(arrow.damage * DragonShare),
                 arrow.knockBack,
                 player.whoAmI);
         }

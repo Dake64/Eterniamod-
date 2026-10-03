@@ -4,30 +4,29 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Crafted from evil-biome ore. Every third arrow strikes with bonus damage and crit --
+    // Crafted from evil-biome ore. Every third arrow strikes 30% harder, with 15% more crit --
     // rewarding a steady firing rhythm.
+    //
+    // Counted where the arrow is loosed (2026-10-02). The counter used to tick in
+    // ModifyWeaponDamage, which the game also asks for every tooltip and every damage readout:
+    // the rhythm drifted while you hovered the bow, and the third arrow was rarely the third.
     public class FalconBow : ArcherBow
     {
+        public const int Every = 3;
+        public const float Bonus = 0.30f;
+        public const int BonusCrit = 15;
+
         private int shotCounter;
 
         public override void SetDefaults() =>
-            SetBowDefaults(22, 16, ItemRarityID.Green, shootSpeed: 12f);
+            SetBowDefaults(10, 24, ItemRarityID.Green, shootSpeed: 12f);
 
-        public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
+        public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {
-            shotCounter++;
-
-            if (shotCounter % 3 == 0)
+            if (++shotCounter % Every == 0)
             {
-                damage += 0.30f;
-            }
-        }
-
-        public override void ModifyWeaponCrit(Player player, ref float crit)
-        {
-            if (shotCounter % 3 == 0)
-            {
-                crit += 15f;
+                arrow.damage = (int)(arrow.damage * (1f + Bonus));
+                arrow.CritChance += BonusCrit;
             }
         }
 

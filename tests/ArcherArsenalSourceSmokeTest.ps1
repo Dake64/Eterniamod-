@@ -29,11 +29,15 @@ if ($base -notmatch "useAmmo\s*=\s*AmmoID\.Arrow") {
     throw "Archer bows should fire arrows (so Concentration applies)."
 }
 
-if ($base -notmatch "g\.bowType\s*=\s*Type" -or $base -notmatch "g\.perfectArrow\s*=\s*perfect") {
-    throw "ArcherBow.Shoot should tag the arrow with its bow type and Perfect-Shot state."
-}
-
 $global = Read-File (Join-Path $globalsDir "ArcherBowGlobalProjectile.cs")
+
+# Since 2026-10-02 the arrow is tagged where it is loosed -- the global's OnSpawn, which runs inside
+# NewProjectile before the arrow is sent -- and the tag travels with it (Send/ReceiveExtraAI). Shoot
+# used to set it afterwards, on the owner's copy alone.
+if ($global -notmatch "bowType = use\.Item\.type;" -or $global -notmatch "perfectArrow = archer\.ShotIsPerfect \|\| archer\.ShotIsLegendary;" -or
+    $base -notmatch "OnArrowSpawn\(Main\.projectile\[p\], player, perfect\);") {
+    throw "An Archer bow's arrow should be tagged with its bow type and Perfect-Shot state where it is loosed."
+}
 
 if ($global -notmatch "InstancePerEntity" -or $global -notmatch "int bowType" -or $global -notmatch "int pierceHits") {
     throw "ArcherBowGlobalProjectile should carry per-arrow bow type and pierce count."
@@ -65,7 +69,7 @@ foreach ($bow in $bows) {
 
 # --- Signature effects wired -------------------------------------------------
 
-if ($bowSrc["FalconBow"] -notmatch "shotCounter\s*%\s*3") {
+if ($bowSrc["FalconBow"] -notmatch "\+\+shotCounter % Every == 0" -or $bowSrc["FalconBow"] -notmatch "public const int Every = 3;") {
     throw "FalconBow should empower every third shot."
 }
 

@@ -17,7 +17,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
     //   ModifyArrowHit -- scale the hit (distance, poison, pierce-ramp bonuses)
     //   OnArrowHit     -- react to a hit (debuffs, lifesteal, explosions, star rain)
     //   UpdateArrow    -- per-tick behaviour (acceleration, homing)
-    // "perfect" is true when the shot was a Perfect or Legendary Shot.
+    // "perfect" is true when the shot was a Perfect or Legendary Shot -- since 2026-10-02 that is
+    // every arrow loosed inside the Hawk's Eye, not one arrow a full bar, so a signature that fires
+    // on a Perfect Shot fires dozens of times an eye: the star rain and the Constellation Arrow
+    // count their Perfect Shots now (CelestialHorizon, EternalHorizon).
+    //
+    // BALANCE (2026-10-02, the Archer pass; tests/BowDpsSourceSmokeTest.ps1): every bow's damage per
+    // second -- its damage plus the arrow's, what its signature adds on one foe -- sits between
+    // 0.85x and 1x the vanilla bow of its stage, the Tsunami's five arrows and the Phantasm's four
+    // counted. They ran from 0.5x (Temple Judgement) to 2.4x (the Falcon Bow).
     public abstract class ArcherBow : ModItem
     {
         protected void SetBowDefaults(
@@ -62,13 +70,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
             int p = Projectile.NewProjectile(
                 source, position, velocity, type, damage, knockback, player.whoAmI);
 
-            Projectile arrow = Main.projectile[p];
-
-            var g = arrow.GetGlobalProjectile<ArcherBowGlobalProjectile>();
-            g.bowType = Type;
-            g.perfectArrow = perfect;
-
-            OnArrowSpawn(arrow, player, perfect);
+            // The arrow already knows its bow and its Perfect Shot (ArcherBowGlobalProjectile.OnSpawn,
+            // from this source); the bow shapes it here, where it was loosed.
+            OnArrowSpawn(Main.projectile[p], player, perfect);
 
             return false;
         }

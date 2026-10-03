@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class MythrilPrecisionBow : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(64, 14, ItemRarityID.LightPurple, shootSpeed: 13f);
+            SetBowDefaults(25, 16, ItemRarityID.LightPurple, shootSpeed: 13f);
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

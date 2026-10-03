@@ -8,6 +8,10 @@ namespace Eternia.Content.Projectiles.Ranger
 {
     // Dragonbone Bow: a spectral dragon that flies straight ahead, tearing through anything in
     // a line. Ranged so the Archer's damage bonuses apply. Reuses the LightningBolt texture.
+    //
+    // It strikes every foe it meets ONCE (2026-10-02, the Archer pass): with a 10-tick cooldown
+    // it struck anything wide again while crossing it -- twice on most bosses, the bow's 60%
+    // counted twice.
     public class SpectralDragon : ModProjectile
     {
         public override void SetDefaults()
@@ -21,7 +25,7 @@ namespace Eternia.Content.Projectiles.Ranger
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 10;
+            Projectile.localNPCHitCooldown = -1;
         }
 
         public override void AI()

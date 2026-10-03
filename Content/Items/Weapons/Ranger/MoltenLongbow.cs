@@ -6,12 +6,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Forged from Hellstone. On a Perfect Shot the arrow detonates in a fiery blast that sets
-    // everything nearby alight -- the best bow to take into the Wall of Flesh.
+    // Forged from Hellstone. Every arrow sets its target On Fire!; a Perfect Shot (every arrow of
+    // the Hawk's Eye) detonates in a fiery blast that burns the foes around its target for half
+    // the hit -- the best bow to take into the Wall of Flesh.
     public class MoltenLongbow : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(50, 15, ItemRarityID.Orange, shootSpeed: 12f, knockBack: 3.5f);
+            SetBowDefaults(24, 20, ItemRarityID.Orange, shootSpeed: 12f, knockBack: 3.5f);
 
         public override void OnArrowHit(
             Projectile arrow, NPC target, Player player,

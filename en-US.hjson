@@ -1309,17 +1309,17 @@ Mods: {
 
 			HuntersBranch: {
 				DisplayName: Hunter's Branch
-				Tooltip: A starter bow. Fast, and pushes arrows a little faster.
+				Tooltip: A starter bow. Its arrows fly a little faster.
 			}
 
 			WoodlandLongbow: {
 				DisplayName: Woodland Longbow
-				Tooltip: Precise. Deals more damage the farther the target.
+				Tooltip: Deals up to 20% more damage the farther the target: from 15 tiles away, in full at 40.
 			}
 
 			FalconBow: {
 				DisplayName: Falcon Bow
-				Tooltip: Every third shot strikes with bonus damage and crit.
+				Tooltip: Every third arrow strikes 30% harder, with 15% more critical strike chance.
 			}
 
 			WindWhisper: {
@@ -1329,12 +1329,12 @@ Mods: {
 
 			JungleStinger: {
 				DisplayName: Jungle Stinger
-				Tooltip: Poisons its targets and bites harder into poisoned foes.
+				Tooltip: Poisons its targets; your arrows bite 15% harder into a poisoned foe.
 			}
 
 			CrimsonHunter: {
 				DisplayName: Crimson Hunter
-				Tooltip: Critical hits heal you a little.
+				Tooltip: Critical hits heal you 3 life.
 			}
 
 			CorruptHunter: {
@@ -1346,19 +1346,20 @@ Mods: {
 				DisplayName: Molten Longbow
 				Tooltip:
 					'''
-					Perfect Shots explode in fire and apply On Fire! The best bow for the
-					Wall of Flesh.
+					Sets foes On Fire!
+					A Perfect Shot bursts in flame: the foes around its target take half the hit and catch fire
+					The best bow for the Wall of Flesh
 					'''
 			}
 
 			MythrilPrecisionBow: {
 				DisplayName: Mythril Precision Bow
-				Tooltip: Perfect Shots ignore part of the enemy's defense.
+				Tooltip: Perfect Shots ignore 20 of the enemy's defense.
 			}
 
 			Frostpiercer: {
 				DisplayName: Frostpiercer
-				Tooltip: Chills enemies; Perfect Shots briefly freeze normal foes.
+				Tooltip: Chills and frostburns enemies; Perfect Shots briefly freeze normal foes.
 			}
 
 			ChlorophyteSniperBow: {
@@ -1368,30 +1369,30 @@ Mods: {
 
 			TempleJudgement: {
 				DisplayName: Temple Judgement
-				Tooltip: Perfect Shots pierce every enemy and release an energy shockwave.
+				Tooltip: Perfect Shots pierce every enemy and release an energy shockwave: the foes around the target take half the hit.
 			}
 
 			EclipseRecurve: {
 				DisplayName: Eclipse Recurve
-				Tooltip: Arrows pierce; each enemy hit makes the shot stronger.
+				Tooltip: Arrows pierce four more foes, and hit 15% harder for every foe they have already passed through.
 			}
 
 			DragonboneBow: {
 				DisplayName: Dragonbone Bow
-				Tooltip: Each arrow looses a spectral dragon that streaks straight ahead.
+				Tooltip: Each arrow looses a spectral dragon that streaks straight ahead, striking every foe in its path once for 60% of the arrow's damage.
 			}
 
 			CelestialHorizon: {
 				DisplayName: Celestial Horizon
-				Tooltip: Perfect Shots call a rain of stars onto the target.
+				Tooltip: Every fourth Perfect Shot calls a rain of five stars onto the target, each 40% of the arrow's damage.
 			}
 
 			EternalHorizon: {
 				DisplayName: Eternal Horizon
 				Tooltip:
 					'''
-					The Archer's ultimate. Every Perfect Shot looses a Constellation Arrow:
-					pierces forever, ignores half defense, and grows with distance.
+					The Archer's ultimate. Every third Perfect Shot looses a Constellation Arrow:
+					it strikes every foe in its path once, ignores half their defense, and hits up to twice as hard the farther it flies
 					'''
 			}
 

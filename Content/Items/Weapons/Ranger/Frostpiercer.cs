@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class Frostpiercer : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(73, 14, ItemRarityID.Pink, shootSpeed: 13f);
+            SetBowDefaults(32, 16, ItemRarityID.Pink, shootSpeed: 13f);
 
         public override void OnArrowHit(
             Projectile arrow, NPC target, Player player,

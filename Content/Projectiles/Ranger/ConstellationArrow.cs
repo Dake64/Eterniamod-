@@ -6,11 +6,19 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Projectiles.Ranger
 {
-    // Eternal Horizon's signature: spawned by each Perfect Shot. Pierces infinitely, halves the
-    // target's defense, grows stronger the farther it has flown, leaves a stellar trail and
-    // bursts on every hit. The Archer's mastery of precision and distance made manifest.
+    // Eternal Horizon's signature: spawned by every third Perfect Shot. Pierces infinitely, striking
+    // every foe once, halves the target's defense, grows stronger the farther it has flown (up to
+    // twice as hard at 60 tiles), leaves a stellar trail and bursts on every hit. The Archer's
+    // mastery of precision and distance made manifest.
+    //
+    // One strike a foe since 2026-10-02 (the Archer pass): with an 8-tick cooldown it struck a
+    // boss again while passing through it, and it came on every Perfect Shot -- every arrow of
+    // the Hawk's Eye.
     public class ConstellationArrow : ModProjectile
     {
+        public const float MaxDistanceBonus = 1f;
+        public const float FullDistanceTiles = 60f;
+
         private Vector2 startPos;
         private bool started;
 
@@ -25,7 +33,7 @@ namespace Eternia.Content.Projectiles.Ranger
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 8;
+            Projectile.localNPCHitCooldown = -1;
         }
 
         public override void AI()
@@ -54,12 +62,12 @@ namespace Eternia.Content.Projectiles.Ranger
             Lighting.AddLight(Projectile.Center, 0.5f, 0.5f, 0.3f);
         }
 
-        // Farther travelled = harder hit (up to +100% at ~60 blocks).
+        // Farther travelled = harder hit (up to +100% at 60 tiles).
         private float DistanceScale()
         {
             float blocks = Vector2.Distance(startPos, Projectile.Center) / 16f;
 
-            return 1f + MathHelper.Clamp(blocks / 60f, 0f, 1f);
+            return 1f + MathHelper.Clamp(blocks / FullDistanceTiles, 0f, 1f) * MaxDistanceBonus;
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class TempleJudgement : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(93, 15, ItemRarityID.Lime, shootSpeed: 14f);
+            SetBowDefaults(174, 15, ItemRarityID.Lime, shootSpeed: 14f);
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

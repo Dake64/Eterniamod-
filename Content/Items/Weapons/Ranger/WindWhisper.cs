@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class WindWhisper : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(28, 15, ItemRarityID.Green, shootSpeed: 12f);
+            SetBowDefaults(9, 20, ItemRarityID.Green, shootSpeed: 12f);
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

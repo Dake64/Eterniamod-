@@ -4,12 +4,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Starter bow. Fast, cheap, and pushes arrows a little faster -- built to teach the
-    // Concentration rhythm from the very first minutes.
+    // Starter bow, from wood and gel: its arrows fly a little faster (12.5, not 11). It was "fast"
+    // -- 7 damage every 14 ticks, 1.7x the Iron Bow once the arrow is counted -- until the balance
+    // of 2026-10-02 (tests/BowDpsSourceSmokeTest.ps1).
     public class HuntersBranch : ArcherBow
     {
         public override void SetDefaults() =>
-            SetBowDefaults(7, 14, ItemRarityID.White, shootSpeed: 12.5f, knockBack: 1.5f);
+            SetBowDefaults(5, 23, ItemRarityID.White, shootSpeed: 12.5f, knockBack: 1.5f);
 
         public override void AddRecipes()
         {
