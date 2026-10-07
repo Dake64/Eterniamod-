@@ -41,7 +41,9 @@ El dueño solo lee: los reportes llegan ordenados por etiquetas y los anuncios s
      el markdown al formato de Discord: une los párrafos
      (las guías están cortadas a unas 100 columnas y Discord respeta cada salto), las tablas pasan a
      listas (Discord no dibuja tablas), cada sección `##` es un mensaje (máximo 1 900 caracteres) y
-     los enlaces a otras guías apuntan a GitHub. Una guía ya publicada se **edita en su sitio**
+     los enlaces a otras guías van a su post en #guides (o quedan como texto si aún no lo tiene);
+     cada guía se firma solo con la fecha: desde el 06-10-2026 nada manda a los jugadores a GitHub
+     (el dueño: "que se metan mejor al discord"). Una guía ya publicada se **edita en su sitio**
      (nunca se borra); si encoge, los mensajes sobrantes quedan como "(end of the guide)". El ensayo
      deja cada post en `%USERPROFILE%\.eternia\guides-preview\` para revisarlo.
    - **#dev-log**: solo lectura; recibe cada `git push` del repo por un webhook de GitHub. Su URL

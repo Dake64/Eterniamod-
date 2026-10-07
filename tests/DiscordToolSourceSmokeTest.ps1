@@ -106,6 +106,16 @@ $setup = Get-CommandBlock 'setup'
 if ($setup -notmatch 'Set-Clipboard -Value "https://discord\.com/api/webhooks/\$\(\$hook\.id\)/\$\(\$hook\.token\)/github"') { throw "The GitHub webhook URL (with /github) goes to the clipboard." }
 if (([regex]::Matches($src, '\$hook\.token')).Count -ne 1) { throw "The webhook's token appears once: in the clipboard, never on the screen." }
 
+# --- 5b. The players' door is the Discord, not GitHub (owner, 2026-10-06: "puedes quitar el link de github
+# de todas partes para que no salga y se metan mejor al discord") ---------------------------------------------
+if ($src -match '\$GitHubBlob|\$GitHubDocs' -or $src -match '-# Source:') { throw "The #guides posts no longer link or sign with GitHub: a guide is signed with its date." }
+if ($src -notmatch 'function ConvertTo-DiscordUnits\(\[string\] \$markdown, \[hashtable\] \$links = @\{\}\)' -or $src -notmatch '"https://discord\.com/channels/\$guildId/\$\(\$other\.threadId\)"') { throw "A link between guides goes to the other guide's post in #guides (or becomes plain words)." }
+foreach ($text in @('ReportGuidelines', 'ReadFirst', 'GuidesGuidelines')) {
+    $body = [regex]::Match($src, '\$' + $text + ' = @"([\s\S]*?)"@').Groups[1].Value
+    if ([string]::IsNullOrEmpty($body)) { throw "Could not find `$$text in tools\discord.ps1." }
+    if ($body -match '(?i)github') { throw "`$$text is posted in the Discord: it sends players to #guides, not to GitHub." }
+}
+
 # --- 6. It is a tool, not part of the mod -----------------------------------------------------------------------
 $build = Get-Content -Raw (Join-Path $repoRoot "build.txt")
 if ($build -notmatch '(?m)^buildIgnore = [^\n]*tools\\\*') { throw "build.txt must keep tools\* out of the .tmod." }

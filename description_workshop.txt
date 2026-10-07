@@ -37,11 +37,10 @@ FIRST STEPS (new characters)
   until your Soul is active.
 
 GUIDES
-There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel,
-and on GitHub, where the mod's in-game info page links ("Visit the Mod's Homepage"):
-- All guides and the state of the mod: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
-  (the subclass guides are docs/en/swordsman-guide.md, fighter-guide.md, guardian-guide.md,
-  infinity-mage-guide.md, cursed-mage-guide.md, elementalist-guide.md and archer-guide.md there).
+There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel:
+progression, and every finished subclass (Swordsman, Fighter, Guardian, Infinity Mage, Cursed
+Mage, Elementalist, Archer). The mod's in-game page opens the Discord too ("Visit the Mod's
+Homepage"): https://discord.gg/FSdekkxq6Y
 
 DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
@@ -93,21 +92,22 @@ CHANGELOG
   the first sacrifice sets the clock, every gate on top adds a second, they rest 10 s after --
   weaker at first, growing after Plantera, the Moon Lord and with the Titanfist: +24% to about
   +95%. The Hallowed Knuckles' burst no longer hits its target twice.
+- The mod's homepage button opens the Discord: the guides are in its #guides channel.
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
-  power, the Ritualist, a signature for every curse weapon. Full notes on GitHub.
+  power, the Ritualist, a signature for every curse weapon. Full notes in the mod's in-game page.
 0.6 (2026-09-30)
 - The mod's texts back (they never loaded in 0.5), the INFINITY MAGE finished, the Cursed Mage's
-  and the Elementalist's whole passes, English guides, mage weapon balance. Full notes on GitHub.
+  and the Elementalist's whole passes, English guides, mage weapon balance. Full notes in the mod's in-game page.
 0.5 (2026-09-23)
 - The Mage's passive tree fixed and in four routes, the GUARDIAN finished, the INFINITY MAGE
-  playable. Full notes on GitHub.
+  playable. Full notes in the mod's in-game page.
 0.4 (2026-09-18)
 - The GUARDIAN's pass (GUARD, the BASTION, its branch, Rampart, the shield family, thirteen
-  signature shields), BY RARITY, YOUR FIGHT, multiplayer sync, Boss Checklist. Full notes on GitHub.
+  signature shields), BY RARITY, YOUR FIGHT, multiplayer sync, Boss Checklist. Full notes in the mod's in-game page.
 0.3 (2026-09-17)
 - The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel, the
-  Soul page as a character sheet. Full notes on GitHub.
+  Soul page as a character sheet. Full notes in the mod's in-game page.
 0.2 (2026-09-16)
 - First Steps, thirteen signature fists, the EXP bar clear of the inventory, the Eternal's
   warning about unfinished subclasses.

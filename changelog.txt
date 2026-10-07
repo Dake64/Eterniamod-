@@ -88,5 +88,6 @@
   with the world -- a quarter more after Plantera, three quarters after the Moon Lord -- and
   with the Titanfist (+25%): from +24% early in hardmode to about +95% after the Moon Lord. The
   Hallowed Knuckles' burst no longer hits the foe you punched (it struck it twice).
+- The mod's homepage button opens the Discord: the guides are in its #guides channel.
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

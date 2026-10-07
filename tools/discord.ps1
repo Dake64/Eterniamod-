@@ -224,8 +224,6 @@ function Assert-Channels($cfg) {
 # The guides: the repo's markdown, made into Discord posts
 # ================================================================================================
 
-$GitHubBlob = "https://github.com/Dake64/Eterniamod-/blob/soul-penalty-english-townnpc/"
-$GitHubDocs = $GitHubBlob + "docs/"
 $MaxChunk = 1900                    # a message holds 2000; the rest is headroom
 $Dot = [string][char]0x00B7
 $Dash = [string][char]0x2014
@@ -272,10 +270,12 @@ function Format-TableRow($cells, $headers) {
 
 # The markdown as units that are never split: a fenced code block, one table row (as a bullet), or
 # one paragraph, list item or quote. The guides are hard-wrapped at ~100 columns and Discord keeps
-# every line break, so a paragraph's lines are joined back into one (as GitHub shows them). Rules
-# become blank lines, level-4 headings bold (Discord draws three levels), links to other docs point
-# at GitHub, next to the guide ($linkBase: its folder there).
-function ConvertTo-DiscordUnits([string] $markdown, [string] $linkBase = $GitHubDocs) {
+# every line break, so a paragraph's lines are joined back into one (as a markdown viewer shows
+# them). Rules become blank lines, level-4 headings bold (Discord draws three levels), and a link
+# to another guide goes to that guide's post in #guides ($links: file name -> post URL) or, when it
+# has none yet, becomes its plain words. Never a link to GitHub: since 2026-10-06 the players'
+# door is the Discord (owner: "puedes quitar el link de github de todas partes").
+function ConvertTo-DiscordUnits([string] $markdown, [hashtable] $links = @{}) {
     $lines = $markdown.TrimStart([char]0xFEFF) -split "`r?`n"
     $units = New-Object System.Collections.Generic.List[string]
     $open = $false          # the last unit is a paragraph, item or quote a next line may continue
@@ -303,7 +303,11 @@ function ConvertTo-DiscordUnits([string] $markdown, [string] $linkBase = $GitHub
         }
         if ($line -match '^\s*---+\s*$') { $units.Add(''); $open = $false; $i++; continue }
         if ($line -match '^#{4,}\s+(.*)$') { $line = "**$($Matches[1])**" }
-        $line = $line -replace '\]\((?:docs/)?([A-Za-z0-9-]+\.md)\)', ('](' + $linkBase + '$1)')
+        $line = [regex]::Replace($line, '\[([^\]]+)\]\((?:\.\./|docs/|en/)*([A-Za-z0-9-]+)\.md\)', {
+            param($m)
+            $url = $links[$m.Groups[2].Value]
+            if ($url) { "[$($m.Groups[1].Value)]($url)" } else { $m.Groups[1].Value }
+        }.GetNewClosure())
 
         if (-not $line.Trim()) { $units.Add(''); $open = $false; $i++; continue }
 
@@ -395,7 +399,7 @@ Thanks for playing Eternia! One report per post, so each one can be answered and
 
 **Tags:** Bug, Crash or Balance $Dash ideas have their own forum, #suggestions. When a fix ships we tag the post **Fixed** and say in which version.
 
-Guides: in #guides, one post per guide, and on GitHub: https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc
+Guides: in #guides, one post per guide.
 "@
 
 $GuidesGuidelines = @"
@@ -934,14 +938,22 @@ switch ($Command) {
         $previewDir = Join-Path $StateDir "guides-preview"
         New-Item -ItemType Directory -Force $previewDir | Out-Null
 
-        # The plan: every guide converted, with what happens to it.
+        # A guide that names another links to that guide's post here, once it has one.
+        $guildId = Resolve-Guild $cfg
+        $links = @{}
+        foreach ($g in $Guides) {
+            $other = $posted.([IO.Path]::GetFileNameWithoutExtension($g.File))
+            if ($other -and $other.threadId) { $links[[IO.Path]::GetFileNameWithoutExtension($g.File)] = "https://discord.com/channels/$guildId/$($other.threadId)" }
+        }
+
+        # The plan: every guide converted, with what happens to it. Signed with its date only:
+        # no link to GitHub (2026-10-06, the players' door is the Discord).
         $plan = @()
         foreach ($guide in $Guides) {
             $key = [IO.Path]::GetFileNameWithoutExtension($guide.File)
-            $folder = $guide.File.Substring(0, $guide.File.LastIndexOf('/') + 1)      # docs/ or docs/en/
-            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File)) ($GitHubBlob + $folder)
+            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File)) $links
             $units.Add('')
-            $units.Add("-# Source: $GitHubBlob$($guide.File) $Dot updated $((Get-Date).ToString('yyyy-MM-dd'))")
+            $units.Add("-# Updated $((Get-Date).ToString('yyyy-MM-dd'))")
             $chunks = Join-DiscordChunks $units
             $previewFile = Join-Path $previewDir "$key.txt"
             (@($chunks) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
