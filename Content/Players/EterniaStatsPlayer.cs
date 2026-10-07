@@ -559,6 +559,65 @@ namespace Eternia.Content.Players
                 Player.GetCritChance(DamageClass.Ranged) += 10f;
             }
 
+            // The Gun branch's back half (2026-10-07, the Gunslinger pass): the plain Ranger share
+            // of each node, the Bow's back half's numbers. Their other half -- the turn of the weak
+            // points each one gives the Gunslinger -- is read by name in GunslingerPlayer and
+            // WeakPointGlobalProjectile.
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Hamstring"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Trick Shot"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Steady Aim"))
+            {
+                Player.statDefense += 4;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Second Wound"))
+            {
+                Player.GetArmorPenetration(DamageClass.Ranged) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Powder Keg"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Marked for Death"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Jammed"))
+            {
+                Player.GetArmorPenetration(DamageClass.Ranged) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Dead Man's Hand"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Ricochet"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Hammer Back"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "High Noon"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Encore"))
             {
                 Player.moveSpeed += 0.04f;

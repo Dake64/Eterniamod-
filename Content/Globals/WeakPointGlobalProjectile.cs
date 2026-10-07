@@ -17,7 +17,8 @@ namespace Eternia.Content.Globals
     //   * when it hits, THE LINE DECIDES: its course is carried on through the foe and every open
     //     point it crosses counts (a rifle's from Plantera, the first otherwise); the bullet is a
     //     crit, and GunslingerPlayer does the verb;
-    //   * a called shot bends to its point and counts as crossing it;
+    //   * a called shot bends to its point and counts as crossing it -- and so does a RICOCHET (the
+    //     Ricochet node: once a second, a bullet that did a verb flies on to an open point nearby);
     //   * a foe's projectile remembers who shot it (where the AI runs): a foe whose shots are CUT
     //     loses them as they spawn, and a COUNTERSHOT takes the ones in flight;
     //   * a foe that shoots opens its attack points (Weak Point III's windows). The server and a
@@ -31,9 +32,10 @@ namespace Eternia.Content.Globals
         public GunFamily Family;
         public int ShotId;
         public bool Calm;
-        public bool Called;
-        public int CalledNpc = -1;
-        public int CalledSpot = -1;
+        public bool Called;        // Dead Eye's: its verb is done in full
+        public bool Homing;        // a called shot or a ricochet: it bends to a point and counts as crossing it
+        public int HomingNpc = -1;
+        public int HomingSpot = -1;
 
         // The points this hit crossed (decided in ModifyHitNPC, done in OnHitNPC).
         private readonly int[] crossed = new int[WeakPointRules.MaxSpots];
@@ -89,8 +91,9 @@ namespace Eternia.Content.Globals
             if (gunslinger.TakeCalledShot(out int npc, out int spot))
             {
                 Called = true;
-                CalledNpc = npc;
-                CalledSpot = spot;
+                Homing = true;
+                HomingNpc = npc;
+                HomingSpot = spot;
                 projectile.netUpdate = true;
             }
         }
@@ -134,23 +137,23 @@ namespace Eternia.Content.Globals
 
         public override void AI(Projectile projectile)
         {
-            if (!Called || CalledNpc < 0 || CalledNpc >= Main.maxNPCs)
+            if (!Homing || HomingNpc < 0 || HomingNpc >= Main.maxNPCs)
             {
                 return;
             }
 
-            NPC target = Main.npc[CalledNpc];
+            NPC target = Main.npc[HomingNpc];
             WeakSpot[] spots = WeakPointProfiles.For(target);
 
-            if (!target.active || CalledSpot >= spots.Length)
+            if (!target.active || HomingSpot >= spots.Length)
             {
-                Called = false;
+                Homing = false;
                 return;
             }
 
-            // The called shot bends to its point, at its own speed.
+            // A called shot (or a ricochet) bends to its point, at its own speed.
             float speed = System.Math.Max(8f, projectile.velocity.Length());
-            Vector2 want = (WeakPointProfiles.WorldPosition(target, spots[CalledSpot]) - projectile.Center).SafeNormalize(projectile.velocity.SafeNormalize(Vector2.UnitX)) * speed;
+            Vector2 want = (WeakPointProfiles.WorldPosition(target, spots[HomingSpot]) - projectile.Center).SafeNormalize(projectile.velocity.SafeNormalize(Vector2.UnitX)) * speed;
             projectile.velocity = Vector2.Lerp(projectile.velocity, want, WeakPointRules.CalledTurn).SafeNormalize(Vector2.UnitX) * speed;
 
             if (projectile.owner == Main.myPlayer && projectile.timeLeft % 6 == 0)
@@ -182,11 +185,11 @@ namespace Eternia.Content.Globals
             var state = target.GetGlobalNPC<WeakPointGlobalNPC>();
             int tier = MechanicTier.Current();
 
-            // The called shot on its foe: its point, crossed or not.
-            if (Called && target.whoAmI == CalledNpc && CalledSpot < spots.Length &&
-                state.Available(target, CalledSpot, spots[CalledSpot], player.Center, tier, out int calledWindow))
+            // A called shot (or a ricochet) on its foe: its point, crossed or not.
+            if (Homing && target.whoAmI == HomingNpc && HomingSpot < spots.Length &&
+                state.Available(target, HomingSpot, spots[HomingSpot], player.Center, tier, out int calledWindow))
             {
-                crossed[0] = CalledSpot;
+                crossed[0] = HomingSpot;
                 crossedWindow[0] = calledWindow;
                 crossedCount = 1;
             }
@@ -198,7 +201,8 @@ namespace Eternia.Content.Globals
                 Vector2 from = projectile.Center - projectile.velocity;
                 Vector2 to = from + direction * (target.width + target.height + projectile.velocity.Length() * 2f + 16f);
                 float radiusMult = gunslinger.SpotRadiusMult * (Calm ? WeakPointRules.CalmRadius : 1f);
-                bool aligns = Family == GunFamily.Rifle && tier >= WeakPointRules.TierTwo;
+                // A rifle's from Plantera; any gun's with Trick Shot.
+                bool aligns = Family == GunFamily.Rifle && tier >= WeakPointRules.TierTwo || gunslinger.HasPassive("Trick Shot");
                 float firstAlong = 2f;
 
                 for (int i = 0; i < spots.Length && i < WeakPointRules.MaxSpots; i++)
@@ -256,6 +260,89 @@ namespace Eternia.Content.Globals
 
             crossedCount = 0;
             Called = false;
+
+            if (target.whoAmI == HomingNpc)
+            {
+                Homing = false;
+            }
+
+            // Ricochet: once a second, the bullet flies on to the nearest open point on another foe.
+            if (gunslinger.TryRicochet())
+            {
+                Ricochet(projectile, target);
+            }
+        }
+
+        // A copy of the bullet leaves the struck foe for the nearest open point on another foe within
+        // RicochetRange, bending to it like a called shot (but doing its verb at the bullet's own
+        // strength). Hits are the owner's, so the copy is tagged right here.
+        private void Ricochet(Projectile projectile, NPC from)
+        {
+            Player player = Main.player[projectile.owner];
+            int tier = MechanicTier.Current();
+            NPC best = null;
+            int bestSpot = -1;
+            float bestDistance = WeakPointRules.RicochetRange;
+
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (npc.whoAmI == from.whoAmI)
+                {
+                    continue;
+                }
+
+                WeakSpot[] spots = WeakPointProfiles.For(npc);
+
+                if (spots.Length == 0)
+                {
+                    continue;
+                }
+
+                var state = npc.GetGlobalNPC<WeakPointGlobalNPC>();
+
+                for (int i = 0; i < spots.Length && i < WeakPointRules.MaxSpots; i++)
+                {
+                    if (!state.Available(npc, i, spots[i], player.Center, tier, out _))
+                    {
+                        continue;
+                    }
+
+                    float d = Vector2.Distance(from.Center, WeakPointProfiles.WorldPosition(npc, spots[i]));
+
+                    if (d < bestDistance)
+                    {
+                        bestDistance = d;
+                        best = npc;
+                        bestSpot = i;
+                    }
+                }
+            }
+
+            if (best == null)
+            {
+                return;
+            }
+
+            WeakSpot spot = WeakPointProfiles.For(best)[bestSpot];
+            Vector2 to = WeakPointProfiles.WorldPosition(best, spot);
+            float speed = System.Math.Max(10f, projectile.velocity.Length());
+            int p = Projectile.NewProjectile(projectile.GetSource_FromThis(), from.Center, (to - from.Center).SafeNormalize(Vector2.UnitX) * speed,
+                projectile.type, projectile.damage, projectile.knockBack, projectile.owner);
+
+            if (p < 0 || p >= Main.maxProjectiles)
+            {
+                return;
+            }
+
+            var copy = Main.projectile[p].GetGlobalProjectile<WeakPointGlobalProjectile>();
+            copy.GunShot = true;
+            copy.Family = Family;
+            copy.ShotId = ShotId;
+            copy.Homing = true;
+            copy.HomingNpc = best.whoAmI;
+            copy.HomingSpot = bestSpot;
+
+            Particles.ParticleBursts.Sparks(from.Center, WeakPointGlobalNPC.ColorOf(spot.Verb), 6, 5f, 12);
         }
 
         // --- The foes' shots ----------------------------------------------------------------------

@@ -111,6 +111,30 @@ namespace Eternia.Content.Progression
         public const int PelletGather = 3;            // the ticks a blast's pellets have to land together
         public const float SuppressionMult = 0.5f;    // a hose does half
 
+        // --- THE GUN BRANCH: what each node adds to the weak points (PassiveRegistry's cards) ---
+        public const int QuickTriggerRestCut = 60;         // Quick Trigger: Dead Eye rests a second less
+        public const int RapidCalmTicks = 20;              // Rapid Chamber: a third of a second of silence is calm
+        public const float DeadshotPickRadius = 240f;      // Deadshot: Dead Eye picks from 15 tiles of the cursor...
+        public const int DeadshotArmTicks = 180;           // ...and waits three seconds for the shot
+        public const float HairTriggerRadius = 0.15f;      // Hair Trigger: the points look 15% bigger
+        public const int BulletStormPellets = 2;           // Bullet Storm: two pellets of a blast are POINT BLANK
+        public const float FullAutoMult = 0.75f;           // Full Auto: a hose does three quarters of a verb
+        public const float ArmorPiercingShatter = 0.15f;   // Armor Piercing: Shatter ignores 65%, not 50%
+        public const float ExecutionerFreeze = 1.5f;       // Executioner: Interrupt freezes half again as long
+        public const float HamstringSlow = 0.15f;          // Hamstring: Cripple 55%, not 40%
+        public const float SteadyAimEffect = 0.15f;        // Steady Aim: every verb 15% longer
+        public const float SecondWoundScar = 0.75f;        // Second Wound: points scar a quarter shorter
+        public const float PowderKegMult = 1.5f;           // Powder Keg: Rupture reaches and hits half again as far and hard
+        public const float MarkedExpose = 0.10f;           // Marked for Death: Expose +25%, not +15%
+        public const float JammedMult = 1.5f;              // Jammed: Disarm lasts half again as long
+        public const float DeadMansHandMult = 2f;          // Dead Man's Hand: the called shot's verb lasts twice as long
+        public const float RicochetRange = 320f;           // Ricochet: to an open point on another foe within 20 tiles...
+        public const int RicochetRest = 60;                // ...once a second
+        public const int HammerBackContraTicks = 20;       // Hammer Back: the last 20 ticks of a window are the COUNTERSHOT
+        public const float HighNoonShare = 1.5f;           // High Noon: the COUNTERSHOT hits half again as hard...
+        public const int HighNoonBrokenTicks = 60;         // ...and BROKEN holds a second longer
+        // NO BLIND SPOT (the keystone): every Interrupt and COUNTERSHOT you land readies Dead Eye.
+
         // How long the key rests after a called shot, at this tier, with the gear's cut.
         public static int RestFor(int tier, int cut)
         {
@@ -156,7 +180,13 @@ namespace Eternia.Content.Progression
         // The ring touches the point: the last ContraTicks of an open window.
         public static bool IsCountershot(int windowTicksLeft)
         {
-            return windowTicksLeft > 0 && windowTicksLeft <= ContraTicks;
+            return IsCountershot(windowTicksLeft, ContraTicks);
+        }
+
+        // ...or the last `contraTicks` of it (Hammer Back widens it).
+        public static bool IsCountershot(int windowTicksLeft, int contraTicks)
+        {
+            return windowTicksLeft > 0 && windowTicksLeft <= contraTicks;
         }
 
         // A vanilla gun's family from what the item says: the shotguns by name (they spread their

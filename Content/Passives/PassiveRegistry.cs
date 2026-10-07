@@ -1441,11 +1441,18 @@ new List<PassiveNode>()
         2120
     ),
 
-    // GUN
+    // GUN -- THE WEAK POINTS (2026-10-07, the Gunslinger pass). The branch is written to the
+    // keystone: it was eight nodes whose cards spoke of MOMENTUM and the automatic DEAD EYE, then
+    // eleven generated path nodes in front of TRIGGER DISCIPLINE, a flat trade (+28% fire rate,
+    // -14% ranged damage) that touched nothing of the class. The first eight keep their names (a
+    // save that bought them keeps them, at the same price); each node gives a plain Ranger bonus
+    // (EterniaStatsPlayer) AND, for the Gunslinger, one turn of the weak points -- the key, the
+    // sight, a family, a verb, the windows (GunslingerPlayer and WeakPointGlobalProjectile read them
+    // by name; the numbers are WeakPointRules').
 
     new PassiveNode(
         "Quick Trigger",
-        "Momentum builds faster on every hit. +4% gun speed.",
+        "+4% ranged attack speed - Gunslinger: Dead Eye rests 1 second less",
         1,
         "Gun",
         3,
@@ -1456,7 +1463,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Rapid Chamber",
-        "Momentum decays more slowly. +8% fire rate.",
+        "+8% ranged attack speed - Gunslinger: a pistol shot is calm after a third of a second of silence, not half",
         1,
         "Gun",
         4,
@@ -1467,7 +1474,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Deadshot",
-        "Dead Eye lasts longer. +15% crit damage.",
+        "+12% ranged crit - Gunslinger: Dead Eye picks a point up to 15 tiles from your cursor, not 10, and waits 3 seconds for your shot, not 2",
         2,
         "Gun",
         5,
@@ -1478,7 +1485,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Hair Trigger",
-        "Sharper fire-rate scaling from Momentum. +8% ranged speed.",
+        "+8% ranged attack speed - Gunslinger: weak points look 15% bigger to your bullets",
         2,
         "Gun",
         6,
@@ -1489,7 +1496,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Bullet Storm",
-        "Bigger damage at every Momentum tier. +12% ranged damage.",
+        "+12% ranged damage - Gunslinger: two pellets of one blast on one point are POINT BLANK, not three",
         3,
         "Gun",
         7,
@@ -1500,7 +1507,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Full Auto",
-        "Dead Eye bullets pierce an extra enemy. +8% ranged speed.",
+        "+8% ranged attack speed - Gunslinger: a hose (SMGs, miniguns) does three quarters of a verb, not half",
         3,
         "Gun",
         8,
@@ -1511,7 +1518,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Armor Piercing",
-        "Dead Eye bullets ignore far more defense. +5 ranged armor penetration.",
+        "+5 ranged armor penetration - Gunslinger: Shatter makes hits ignore 65% of a foe's defense, not 50% (a boss still 25%)",
         3,
         "Gun",
         9,
@@ -1522,13 +1529,134 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Executioner",
-        "Dead Eye grants even more crit. +10% ranged crit.",
+        "+10% ranged crit - Gunslinger: Interrupt freezes a common foe half again as long",
         4,
         "Gun",
         10,
         "Armor Piercing",
         600,
         910
+    ),
+
+    new PassiveNode(
+        "Hamstring",
+        "+6% ranged damage - Gunslinger: Cripple slows a common foe 55%, not 40%",
+        4,
+        "Gun",
+        10,
+        "Executioner",
+        600,
+        1020
+    ),
+
+    new PassiveNode(
+        "Trick Shot",
+        "+4% ranged crit - Gunslinger: any gun's bullet does every weak point it lines up (a rifle's gift from Plantera)",
+        4,
+        "Gun",
+        11,
+        "Hamstring",
+        600,
+        1130
+    ),
+
+    new PassiveNode(
+        "Steady Aim",
+        "+4 defense - Gunslinger: every verb of your weak points lasts 15% longer",
+        5,
+        "Gun",
+        11,
+        "Trick Shot",
+        600,
+        1240
+    ),
+
+    new PassiveNode(
+        "Second Wound",
+        "+5 ranged armor penetration - Gunslinger: a weak point you hit scars a quarter shorter",
+        5,
+        "Gun",
+        12,
+        "Steady Aim",
+        600,
+        1350
+    ),
+
+    new PassiveNode(
+        "Powder Keg",
+        "+5% ranged damage - Gunslinger: Rupture's burst reaches half again as far and hits half again as hard",
+        5,
+        "Gun",
+        12,
+        "Second Wound",
+        600,
+        1460
+    ),
+
+    new PassiveNode(
+        "Marked for Death",
+        "+20 max life - Gunslinger: Expose makes a foe take 25% more from everyone, not 15% (a boss still 8%)",
+        6,
+        "Gun",
+        13,
+        "Powder Keg",
+        600,
+        1570
+    ),
+
+    new PassiveNode(
+        "Jammed",
+        "+5 ranged armor penetration - Gunslinger: Disarm cuts a foe's shots 6 seconds, not 4",
+        6,
+        "Gun",
+        13,
+        "Marked for Death",
+        600,
+        1680
+    ),
+
+    new PassiveNode(
+        "Dead Man's Hand",
+        "+5% ranged damage - Gunslinger: the called shot's verb lasts twice as long",
+        6,
+        "Gun",
+        14,
+        "Jammed",
+        600,
+        1790
+    ),
+
+    new PassiveNode(
+        "Ricochet",
+        "+4% ranged crit - Gunslinger: once a second, a bullet that does a weak point's verb ricochets to the nearest open point on another foe within 20 tiles",
+        7,
+        "Gun",
+        14,
+        "Dead Man's Hand",
+        600,
+        1900
+    ),
+
+    new PassiveNode(
+        "Hammer Back",
+        "+20 max life - Gunslinger: the last 20 ticks of a window are the COUNTERSHOT, not 12",
+        7,
+        "Gun",
+        15,
+        "Ricochet",
+        600,
+        2010
+    ),
+
+    new PassiveNode(
+        "High Noon",
+        "+5% ranged damage - Gunslinger: a COUNTERSHOT hits half again as hard, and BROKEN holds a second longer",
+        7,
+        "Gun",
+        15,
+        "Hammer Back",
+        600,
+        2120
     ),
 
     // MUSIC
@@ -2701,6 +2829,10 @@ new List<PassiveNode>()
                 // The branch is written to the end now and its summit is LEGEND OF THE HUNT (a
                 // new name: "Hawkeye" sat beside the HAWK'S EYE it had nothing to do with).
                 ["Hawkeye"] = 5,
+                // The Gunslinger pass (2026-10-07): TRIGGER DISCIPLINE, the Gun keystone, was a flat
+                // trade (+28% fire rate, -14% ranged damage) bought at 5 behind eleven generated path
+                // nodes. The branch is written to the end now; its summit is NO BLIND SPOT.
+                ["Trigger Discipline"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -2920,7 +3052,7 @@ new List<PassiveNode>()
                 "Control" => "Juggernaut",
                 "Energy" => "Overcharged Core",
                 "Bow" => "Legend of the Hunt",
-                "Gun" => "Trigger Discipline",
+                "Gun" => "No Blind Spot",
                 "Music" => "Grand Maestro",
                 "Elemental" => "Avatar",
                 "Curse" => "Pact of Ruin",
@@ -2956,7 +3088,10 @@ new List<PassiveNode>()
                 // trade any Ranger could buy -- and its card never said that it also made every
                 // eighth Perfect Shot Legendary. Held by ArcherPlayer now.
                 "Bow" => "KEYSTONE - LEGEND OF THE HUNT: every 8th Perfect Shot is a LEGENDARY SHOT (80% harder than a plain arrow, +50% crit, through 40 defense, piercing everything), and a prey felled inside the Hawk's Eye keeps it open a second longer (3 s more at most).",
-                "Gun" => "KEYSTONE: +28% fire rate, but -14% ranged damage.",
+                // It was TRIGGER DISCIPLINE until 2026-10-07: +28% fire rate for -14% ranged damage, a flat
+                // trade any Ranger could buy -- and its kills only lengthened the old automatic Dead Eye.
+                // Held by GunslingerPlayer now.
+                "Gun" => "KEYSTONE - NO BLIND SPOT: every Interrupt and every COUNTERSHOT you land readies Dead Eye at once (a boss's part still rests 20 seconds before it can be interrupted again).",
                 "Music" => "KEYSTONE: +14% damage, but -12% damage reduction.",
                 // It used to be a flat trade (+25% magic damage, +25% mana cost): nothing in it
                 // touched the elements. Then CATACLYSM, all five Ultimates at once (2026-09-24), until

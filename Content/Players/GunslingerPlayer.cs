@@ -90,6 +90,83 @@ namespace Eternia.Content.Players
             AccExposeBonus = 0f;
         }
 
+        public override void PostUpdateEquips()
+        {
+            if (IsActiveGunslinger())
+            {
+                ApplyBranch();
+            }
+        }
+
+        // The Gun branch's nodes that ride the equipment hooks (read before the next shot, the next
+        // key press and the next verb; the hooks are reset every frame). The rest are read by name
+        // where they act -- below, and in WeakPointGlobalProjectile.
+        private void ApplyBranch()
+        {
+            // Quick Trigger: Dead Eye rests a second less.
+            if (HasPassive("Quick Trigger"))
+            {
+                AccRestCut += WeakPointRules.QuickTriggerRestCut;
+            }
+
+            // Hair Trigger: the points look 15% bigger to your bullets.
+            if (HasPassive("Hair Trigger"))
+            {
+                AccRadiusMult += WeakPointRules.HairTriggerRadius;
+            }
+
+            // Armor Piercing: Shatter ignores 65% of a foe's defense, not 50%.
+            if (HasPassive("Armor Piercing"))
+            {
+                AccShatterBonus += WeakPointRules.ArmorPiercingShatter;
+            }
+
+            // Hamstring: Cripple slows 55%, not 40%.
+            if (HasPassive("Hamstring"))
+            {
+                AccCrippleBonus += WeakPointRules.HamstringSlow;
+            }
+
+            // Steady Aim: every verb lasts 15% longer.
+            if (HasPassive("Steady Aim"))
+            {
+                AccEffectMult += WeakPointRules.SteadyAimEffect;
+            }
+
+            // Second Wound: a point scars a quarter shorter.
+            if (HasPassive("Second Wound"))
+            {
+                AccScarMult *= WeakPointRules.SecondWoundScar;
+            }
+
+            // Marked for Death: Expose +25%, not +15%.
+            if (HasPassive("Marked for Death"))
+            {
+                AccExposeBonus += WeakPointRules.MarkedExpose;
+            }
+        }
+
+        // The ticks of silence that make a pistol shot calm (Rapid Chamber: fewer).
+        private int CalmTicksNeeded => HasPassive("Rapid Chamber") ? WeakPointRules.RapidCalmTicks : WeakPointRules.CalmTicks;
+
+        // The last ticks of a window that are a COUNTERSHOT (Hammer Back: more). The sight draws the
+        // gold ring by it too.
+        public int ContraTicks => HasPassive("Hammer Back") ? WeakPointRules.HammerBackContraTicks : WeakPointRules.ContraTicks;
+
+        private int ricochetRest;
+
+        // Ricochet: a bullet that did a verb may ricochet, once a second (WeakPointGlobalProjectile).
+        public bool TryRicochet()
+        {
+            if (ricochetRest > 0 || !HasPassive("Ricochet"))
+            {
+                return false;
+            }
+
+            ricochetRest = WeakPointRules.RicochetRest;
+            return true;
+        }
+
         public override void PostUpdate()
         {
             // Cleared here (late), not in ResetEffects, which runs before the Soul re-activates.
@@ -102,6 +179,11 @@ namespace Eternia.Content.Players
             }
 
             ticksSinceFire++;
+
+            if (ricochetRest > 0)
+            {
+                ricochetRest--;
+            }
 
             if (CalledTimer > 0 && --CalledTimer <= 0)
             {
@@ -136,7 +218,7 @@ namespace Eternia.Content.Players
         {
             if (IsActiveGunslinger() && item.useAmmo == AmmoID.Bullet)
             {
-                ShotCalm = ticksSinceFire >= WeakPointRules.CalmTicks;
+                ShotCalm = ticksSinceFire >= CalmTicksNeeded;
                 ShotId++;
                 ticksSinceFire = 0;
             }
@@ -188,7 +270,8 @@ namespace Eternia.Content.Players
 
             CalledNpc = npc.whoAmI;
             CalledSpot = spot;
-            CalledTimer = WeakPointRules.CalledArmTicks;
+            // Deadshot: three seconds to take the shot, not two.
+            CalledTimer = HasPassive("Deadshot") ? WeakPointRules.DeadshotArmTicks : WeakPointRules.CalledArmTicks;
             skill.SetCooldown(WeakPointRules.RestFor(MechanicTier.Current(), AccRestCut));
 
             Announce("DEAD EYE", new Color(255, 215, 90));
@@ -200,7 +283,8 @@ namespace Eternia.Content.Players
         {
             best = null;
             bestSpot = -1;
-            float bestDistance = WeakPointRules.CalledPickRadius;
+            // Deadshot: from 15 tiles of the cursor, not 10.
+            float bestDistance = HasPassive("Deadshot") ? WeakPointRules.DeadshotPickRadius : WeakPointRules.CalledPickRadius;
             int tier = MechanicTier.Current();
 
             foreach (NPC npc in Main.ActiveNPCs)
@@ -288,14 +372,41 @@ namespace Eternia.Content.Players
             WeakSpot point = spots[spot];
             int tier = MechanicTier.Current();
             bool boss = WeakPointProfiles.IsBossLike(target);
-            float mult = WeakPointRules.FamilyMult(family, pellets, called) * AccEffectMult;
-            bool countershot = tier >= WeakPointRules.TierThree && point.Window && WeakPointRules.IsCountershot(window);
+
+            // Bullet Storm: two pellets of a blast are POINT BLANK, not three.
+            if (family == GunFamily.Shotgun && pellets >= WeakPointRules.BulletStormPellets && HasPassive("Bullet Storm"))
+            {
+                pellets = System.Math.Max(pellets, WeakPointRules.PointBlankPellets);
+            }
+
+            float familyMult = WeakPointRules.FamilyMult(family, pellets, called);
+
+            // Full Auto: a hose does three quarters of a verb, not half.
+            if (family == GunFamily.Suppression && !called && HasPassive("Full Auto"))
+            {
+                familyMult = WeakPointRules.FullAutoMult;
+            }
+
+            // Dead Man's Hand: the called shot's verb lasts twice as long.
+            if (called && HasPassive("Dead Man's Hand"))
+            {
+                familyMult *= WeakPointRules.DeadMansHandMult;
+            }
+
+            float mult = familyMult * AccEffectMult;
+            bool countershot = tier >= WeakPointRules.TierThree && point.Window && WeakPointRules.IsCountershot(window, ContraTicks);
+            bool highNoon = countershot && HasPassive("High Noon");
 
             byte flags = 0;
 
             if (countershot)
             {
                 flags |= WeakPointGlobalNPC.FlagCountershot;
+            }
+
+            if (highNoon)
+            {
+                flags |= WeakPointGlobalNPC.FlagHighNoon;
             }
 
             if (family == GunFamily.Shotgun && pellets >= WeakPointRules.PointBlankPellets)
@@ -313,15 +424,17 @@ namespace Eternia.Content.Players
                     power = WeakPointRules.ShatterShare + AccShatterBonus;
                     break;
                 case WeakVerb.Interrupt:
-                    // The freeze grows with the hit, never with the gear's flat seconds.
-                    ticks = WeakPointRules.Scale(WeakPointRules.InterruptFreeze, mult, 0);
+                    // The freeze grows with the hit (Executioner: half again), never with the gear's
+                    // flat seconds.
+                    ticks = WeakPointRules.Scale(WeakPointRules.InterruptFreeze, mult * (HasPassive("Executioner") ? WeakPointRules.ExecutionerFreeze : 1f), 0);
                     break;
                 case WeakVerb.Cripple:
                     ticks = WeakPointRules.Scale(WeakPointRules.CrippleTicks, mult, AccEffectBonusTicks);
                     power = WeakPointRules.CrippleSlow + AccCrippleBonus;
                     break;
                 case WeakVerb.Disarm:
-                    ticks = WeakPointRules.Scale(WeakPointRules.DisarmTicks, mult, AccEffectBonusTicks);
+                    // Jammed: six seconds, not four.
+                    ticks = WeakPointRules.Scale(WeakPointRules.DisarmTicks, mult * (HasPassive("Jammed") ? WeakPointRules.JammedMult : 1f), AccEffectBonusTicks);
                     break;
                 case WeakVerb.Expose:
                     ticks = WeakPointRules.Scale(WeakPointRules.ExposeTicks, mult, AccEffectBonusTicks);
@@ -338,20 +451,39 @@ namespace Eternia.Content.Players
                 WeakPointGlobalNPC.Send(Mod, target, spot, point.Verb, ticks, power, scar, flags, ignoreClient: -1);
             }
 
-            // The bursts are the owner's projectiles: RUPTURE on the neighbours (and its poison), the
-            // COUNTERSHOT on the foe and around it.
+            // The bursts are the owner's projectiles: RUPTURE on the neighbours (and its poison;
+            // Powder Keg: half again as far and as hard), the COUNTERSHOT on the foe and around it
+            // (High Noon: half again as hard).
             if (point.Verb == WeakVerb.Rupture)
             {
-                SpawnBurst(WeakPointProfiles.WorldPosition(target, point), (int)(damage * WeakPointRules.RuptureShare), point.Debuff, point.Verb, target.whoAmI);
+                float keg = HasPassive("Powder Keg") ? WeakPointRules.PowderKegMult : 1f;
+                SpawnBurst(WeakPointProfiles.WorldPosition(target, point), (int)(damage * WeakPointRules.RuptureShare * keg),
+                    WeakPointRules.RuptureRadius * keg, point.Debuff, point.Verb, target.whoAmI);
             }
 
             if (countershot)
             {
-                SpawnBurst(target.Center, (int)(damage * (boss ? WeakPointRules.BossContraShare : WeakPointRules.ContraShare)), 0, point.Verb, -1);
+                float share = (boss ? WeakPointRules.BossContraShare : WeakPointRules.ContraShare) * (highNoon ? WeakPointRules.HighNoonShare : 1f);
+                SpawnBurst(target.Center, (int)(damage * share), WeakPointRules.RuptureRadius, 0, point.Verb, -1);
+            }
+
+            // NO BLIND SPOT (the keystone): an Interrupt or a COUNTERSHOT readies Dead Eye at once.
+            if ((point.Verb == WeakVerb.Interrupt || countershot) && HasPassive(KeystoneGun))
+            {
+                var skill = Player.GetModPlayer<SkillPlayer>();
+
+                if (!skill.CanUseSkill())
+                {
+                    skill.SetCooldown(0);
+                    Announce("DEAD EYE READY", new Color(255, 215, 90));
+                }
             }
         }
 
-        private void SpawnBurst(Vector2 at, int damage, int debuff, WeakVerb verb, int skipNpc)
+        // The Gun branch's keystone, by its registry name.
+        private static string KeystoneGun => Eternia.Content.Passives.PassiveRegistry.KeystoneName("Gun");
+
+        private void SpawnBurst(Vector2 at, int damage, float radius, int debuff, WeakVerb verb, int skipNpc)
         {
             if (damage <= 0)
             {
@@ -360,7 +492,7 @@ namespace Eternia.Content.Players
 
             int p = Projectile.NewProjectile(
                 Player.GetSource_FromThis(), at, Vector2.Zero, ModContent.ProjectileType<WeakPointBurst>(),
-                damage, 0f, Player.whoAmI, WeakPointRules.RuptureRadius, debuff, (float)verb);
+                damage, 0f, Player.whoAmI, radius, debuff, (float)verb);
 
             if (p >= 0 && p < Main.maxProjectiles && skipNpc >= 0)
             {

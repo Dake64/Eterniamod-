@@ -256,6 +256,7 @@ namespace Eternia.Content.Globals
 
         public const byte FlagCountershot = 1;
         public const byte FlagPointBlank = 2;
+        public const byte FlagHighNoon = 4;     // High Noon: BROKEN holds a second longer
 
         // Apply a verb: the timers (every machine), the window's owner (where the AI runs), the word
         // and the sparks (every screen). `power` is the verb's strength (Shatter's share, Cripple's
@@ -309,7 +310,8 @@ namespace Eternia.Content.Globals
 
             if (countershot)
             {
-                Broken = boss ? WeakPointRules.BossBrokenTicks : WeakPointRules.BrokenTicks;
+                Broken = (boss ? WeakPointRules.BossBrokenTicks : WeakPointRules.BrokenTicks) +
+                    ((flags & FlagHighNoon) != 0 ? WeakPointRules.HighNoonBrokenTicks : 0);
                 BrokenShare = boss ? WeakPointRules.BossBrokenShare : 1f;
                 Window = 0;
 
@@ -485,7 +487,7 @@ namespace Eternia.Content.Globals
                 // A window: the ring closes on the point; gold as it touches (the COUNTERSHOT).
                 if (windowLeft > 0)
                 {
-                    bool contra = tier >= WeakPointRules.TierThree && WeakPointRules.IsCountershot(windowLeft);
+                    bool contra = tier >= WeakPointRules.TierThree && WeakPointRules.IsCountershot(windowLeft, gunslinger.ContraTicks);
                     float radius = half * 2f + 4f + windowLeft / (float)WeakPointRules.WindowTicks * 44f;
                     DrawRing(spriteBatch, at, radius, contra ? new Color(255, 215, 90) : Color.White * 0.85f);
                 }

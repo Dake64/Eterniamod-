@@ -101,8 +101,9 @@ namespace Eternia.Content.Players
                     // crit for -12% ranged damage, and nothing in it touched the hunt.
                     break;
                 case "Gun":
-                    Player.GetAttackSpeed(DamageClass.Ranged) += 0.28f;
-                    Player.GetDamage(DamageClass.Ranged) -= 0.14f;
+                    // NO BLIND SPOT is held by GunslingerPlayer: every Interrupt and COUNTERSHOT
+                    // readies Dead Eye. It was TRIGGER DISCIPLINE until 2026-10-07: +28% fire rate
+                    // for -14% ranged damage, and nothing in it touched the weak points.
                     break;
                 case "Music":
                     Player.GetDamage(DamageClass.Generic) += 0.14f;
