@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // First Hardmode Gunner gun. A fast, reliable Momentum builder.
+    // First Hardmode Gunslinger gun. Fast and reliable.
     public class MythrilRipper : GunnerGun
     {
         public override void SetDefaults() =>

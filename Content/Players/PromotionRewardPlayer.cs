@@ -109,7 +109,7 @@ namespace Eternia.Content.Players
                     ModContent.ItemType<Longbow>(),
                     ItemID.WoodenArrow,
                     250),
-                "Gunner" => new PromotionReward(
+                "Gunslinger" => new PromotionReward(
                     ModContent.ItemType<TrainingPistol>(),
                     ItemID.MusketBall,
                     250),

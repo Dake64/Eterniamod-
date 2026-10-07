@@ -61,7 +61,7 @@ if ($ceremony -notmatch "PromotionBannerUI\.Prepare" -or $ceremony -notmatch "Pr
 $subclasses = @(
     "Fighter", "Swordsman", "Guardian", "Berserker", "Stunner", "Yoyo Master",
     "Elementalist", "Cursed Mage", "Necromancer", "Infinity Mage", "Arcane Bard",
-    "Energy Gunner", "Archer", "Gunner", "Virtuoso",
+    "Energy Gunner", "Archer", "Gunslinger", "Virtuoso",
     "Beast Tamer", "Advanced Summoner", "Tech Summoner")
 
 $identity = [regex]::Match(

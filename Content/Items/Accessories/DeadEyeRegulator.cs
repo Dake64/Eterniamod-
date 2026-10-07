@@ -6,8 +6,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Dead Eye runs 4 seconds longer and Momentum barely decays -- the "stay in the
-    // rampage" build, instead of the "reach it faster" one.
+    // Hardmode. Dead Eye rests two seconds less, and every verb of a weak point lasts 15% longer
+    // (2026-10-07: it lengthened the automatic Dead Eye and slowed Momentum, and both are gone).
     public class DeadEyeRegulator : RangerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/DeadEyeRegulator";
@@ -17,10 +17,9 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            var gunner = player.GetModPlayer<GunnerPlayer>();
-
-            gunner.AccDeadEyeBonusTicks += 240; // +4s
-            gunner.AccMomentumDecayMult *= 0.55f;
+            var gunslinger = player.GetModPlayer<GunslingerPlayer>();
+            gunslinger.AccRestCut += 120;
+            gunslinger.AccEffectMult += 0.15f;
 
             player.GetCritChance(DamageClass.Ranged) += 6f;
         }

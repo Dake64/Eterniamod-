@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Lunar-tier. A blistering fire rate that keeps Momentum pinned near the top.
+    // Lunar-tier. A blistering fire rate, kept for the lunar fights.
     public class VortexRipper : GunnerGun
     {
         public override void SetDefaults() =>

@@ -66,10 +66,11 @@ namespace Eternia.Content.Players
             archer.AccPerfectDamage += power;
             archer.AccEyeBonusTicks += window;
 
-            var gunner = Player.GetModPlayer<GunnerPlayer>();
-            gunner.AccMomentumGainMult += gain;
-            gunner.AccMomentumDecayMult *= slower;
-            gunner.AccDeadEyeBonusTicks += window;
+            // The Gunslinger's verbs last longer and its points scar shorter (its tiers also open
+            // Weak Point II and III and shorten Dead Eye's rest: WeakPointRules).
+            var gunslinger = Player.GetModPlayer<GunslingerPlayer>();
+            gunslinger.AccEffectBonusTicks += window;
+            gunslinger.AccScarMult *= slower;
 
             // --- SUMMONER --------------------------------------------------------------
 

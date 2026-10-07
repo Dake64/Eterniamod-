@@ -136,10 +136,10 @@ namespace Eternia.Content.Players
             }
 
             // =============================================
-            // GUNNER
+            // GUNSLINGER
             // =============================================
 
-            else if (IsActiveSubclass(SoulId.Ranger, "Gunner"))
+            else if (IsActiveSubclass(SoulId.Ranger, "Gunslinger"))
             {
                 Player.GetAttackSpeed(DamageClass.Ranged)
                     += 0.12f;

@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // A bullet hose: very fast and a little inaccurate. The last pre-Hardmode Momentum machine
+    // A bullet hose: very fast and a little inaccurate. The last pre-Hardmode hose
     // before the evil-biome upgrades.
     public class Chatterbox : GunnerGun
     {

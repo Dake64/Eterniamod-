@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Souls
     //
     // Passives are permanent once unlocked, and your subclass is decided by whichever affinity
     // you invested in most. Without this item, a player who poured points into Bow and then
-    // discovered they wanted the Gunner's Momentum would be locked into Archer for the entire
+    // discovered they wanted the Gunslinger's weak points would be locked into Archer for the entire
     // life of that character -- in a mod whose whole point is twelve different subclasses.
     //
     // Deliberately EXPENSIVE: reforging your soul should hurt. It is a consumable, so every

@@ -11,6 +11,7 @@ using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
@@ -30,8 +31,58 @@ namespace Eternia.Content.NPCs.Bosses
     //
     // This used to borrow the vanilla GOLEM sprite, tinted, with the class Soul gem stuck over the
     // chest -- and BossHeadTexture pointed at that gem too, so the map marker was a gem as well.
-    public abstract class PrototypeBoss : ModNPC
+    //
+    // THE GUNSLINGER'S WINDOW (2026-10-07, the Gunslinger pass; docs/gunslinger-weak-points.md §7):
+    // the Core Vent opens the Soul core from its first tick until the ring of bolts. A Gunslinger's
+    // bullet in the open core CUTS THE VENT -- no shockwave, no ring -- and the machine stands still a
+    // second; every vent cut in the fight leaves the next window a quarter shorter (down to 40%): it
+    // learns to cover itself. From the Moon Lord, the hit as the ring touches the core is a
+    // COUNTERSHOT. The vent gained 24 ticks of warning for it -- for every class. Under half its life
+    // the core itself is a weak point too (Shatter). The window's ticks ride in NPC.ai[2] (synced, and
+    // counted down on every machine: a client's copy of the action is not the server's) and the cuts
+    // in NPC.ai[3].
+    public abstract class PrototypeBoss : ModNPC, IWeakPointBoss
     {
+        // The socket: the sprite centre plus (0,-6), as a fraction of the half-height.
+        private static readonly WeakSpot[] weakSpots =
+        {
+            new WeakSpot(WeakVerb.Interrupt, 0f, -6f / 56f, 22f, SpotWhen.Always, 1, -1, 0, true),
+            new WeakSpot(WeakVerb.Shatter, 0f, -6f / 56f, 20f, SpotWhen.Wounded, 1, -1, 0, false),
+        };
+
+        public WeakSpot[] WeakSpots => weakSpots;
+
+        // The vent's warning, its bolts and its end (VentTelegraph ticks later than before).
+        private const int VentFirstWave = 20 + WeakPointRules.VentTelegraph;
+        private const int VentRing = 32 + WeakPointRules.VentTelegraph;
+        private const int VentSecondWave = 44 + WeakPointRules.VentTelegraph;
+        private const int VentEnd = 64 + WeakPointRules.VentTelegraph;
+
+        private int stallTimer;
+
+        public bool WindowOpen(int spot, out int ticksLeft)
+        {
+            ticksLeft = spot == 0 ? (int)NPC.ai[2] : 0;
+            return ticksLeft > 0;
+        }
+
+        // The vent is cut (on the server, or a single player's machine).
+        public void OnWindowHit(int spot, bool countershot)
+        {
+            if (spot != 0 || action != Action.CoreVent || NPC.ai[2] <= 0f)
+            {
+                return;
+            }
+
+            NPC.ai[2] = 0f;
+            NPC.ai[3]++;
+            stallTimer = countershot ? WeakPointRules.VentStall * 3 / 2 : WeakPointRules.VentStall;
+            NPC.velocity *= 0.2f;
+            BeginReposition();
+            NPC.netUpdate = true;
+
+            SoundEngine.PlaySound(SoundID.NPCDeath14 with { Volume = 0.6f, Pitch = 0.6f }, NPC.Center);
+        }
         // --- Per-version tuning -------------------------------------------------------------
         protected virtual int BaseLife => 6000;
         protected virtual int BaseContactDamage => 42;
@@ -153,6 +204,13 @@ namespace Eternia.Content.NPCs.Bosses
             Lighting.AddLight(NPC.Center, 0.3f * coreGlow, 0.6f * coreGlow, 0.9f * coreGlow);
             AmbientDust();
 
+            // The Core Vent's window, counted down on every machine; the core flares while it is open.
+            if (NPC.ai[2] > 0f)
+            {
+                NPC.ai[2]--;
+                VentFlare();
+            }
+
             UpdatePhase(player);
 
             if (invulnTimer > 0)
@@ -161,6 +219,15 @@ namespace Eternia.Content.NPCs.Bosses
                 NPC.dontTakeDamage = true;
                 NPC.velocity *= 0.9f;
                 actionTimer++;
+                return;
+            }
+
+            // A cut vent: the machine stands still a moment.
+            if (stallTimer > 0)
+            {
+                stallTimer--;
+                NPC.velocity *= 0.85f;
+                VentSparks();
                 return;
             }
 
@@ -499,7 +566,16 @@ namespace Eternia.Content.NPCs.Bosses
         {
             NPC.velocity *= 0.9f;
 
-            if (actionTimer == 20 || actionTimer == 44)
+            // The core opens: the window runs until the ring, a quarter shorter for every vent cut. (The
+            // first tick of an action reads 1: ChooseAttack sets 0 and the AI counts it up the same tick.)
+            if (actionTimer == 1)
+            {
+                NPC.ai[2] = (int)((VentRing - 1) * WeakPointRules.VentWindowShare((int)NPC.ai[3]));
+                NPC.netUpdate = true;
+                SoundEngine.PlaySound(SoundID.Item13 with { Volume = 0.7f, Pitch = -0.3f }, NPC.Center);
+            }
+
+            if (actionTimer == VentFirstWave || actionTimer == VentSecondWave)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
@@ -512,7 +588,7 @@ namespace Eternia.Content.NPCs.Bosses
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
             }
 
-            if (actionTimer == 32 && Main.netMode != NetmodeID.MultiplayerClient)
+            if (actionTimer == VentRing && Main.netMode != NetmodeID.MultiplayerClient)
             {
                 const int spokes = 14;
 
@@ -527,7 +603,7 @@ namespace Eternia.Content.NPCs.Bosses
                 }
             }
 
-            if (actionTimer > 64)
+            if (actionTimer > VentEnd)
             {
                 BeginReposition();
             }
@@ -585,6 +661,33 @@ namespace Eternia.Content.NPCs.Bosses
                 DustID.BlueTorch, new Vector2(0f, -Main.rand.NextFloat(0.5f, 1.5f)),
                 150, default, 0.8f + coreGlow);
 
+            d.noGravity = true;
+        }
+
+        // The core flares while the vent's window is open -- the warning every class reads.
+        private void VentFlare()
+        {
+            if (Main.dedServ || !Main.rand.NextBool(2))
+            {
+                return;
+            }
+
+            Vector2 core = NPC.Center + new Vector2(0f, -6f);
+            Dust d = Dust.NewDustPerfect(core + Main.rand.NextVector2Circular(14f, 14f), DustID.BlueTorch,
+                Main.rand.NextVector2Circular(2.5f, 2.5f), 60, CoreColor, 1.6f);
+            d.noGravity = true;
+        }
+
+        // A cut vent spits sparks from the core while the machine stands.
+        private void VentSparks()
+        {
+            if (Main.dedServ || !Main.rand.NextBool(3))
+            {
+                return;
+            }
+
+            Dust d = Dust.NewDustPerfect(NPC.Center + new Vector2(0f, -6f), DustID.Electric,
+                Main.rand.NextVector2Circular(4f, 4f), 0, default, 1.1f);
             d.noGravity = true;
         }
 

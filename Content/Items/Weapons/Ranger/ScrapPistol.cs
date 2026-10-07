@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Starter sidearm. Cheap and steady -- your first taste of building Momentum.
+    // Starter sidearm. Cheap and steady, the first gun in your hand.
     public class ScrapPistol : GunnerGun
     {
         public override void SetDefaults() =>

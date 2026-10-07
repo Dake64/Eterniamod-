@@ -25,9 +25,9 @@ namespace Eternia.Content.Players
 
             if (Player.HasBuff(ModContent.BuffType<AdrenalineDraughtBuff>()))
             {
-                var g = Player.GetModPlayer<GunnerPlayer>();
-                g.AccMomentumGainMult += 0.5f;
-                g.AccMomentumDecayMult *= 0.55f;
+                var g = Player.GetModPlayer<GunslingerPlayer>();
+                g.AccEffectMult += 0.25f;
+                g.AccScarMult *= 0.75f;
             }
 
             if (Player.HasBuff(ModContent.BuffType<FocusDraughtBuff>()))

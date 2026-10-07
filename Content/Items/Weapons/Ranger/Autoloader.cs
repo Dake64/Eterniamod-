@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Extremely high fire rate at lower per-shot damage -- rockets Momentum to the top.
+    // Extremely high fire rate at lower per-shot damage, a hose of lead.
     public class Autoloader : GunnerGun
     {
         public override void SetDefaults() =>

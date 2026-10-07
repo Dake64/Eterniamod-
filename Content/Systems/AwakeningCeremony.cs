@@ -178,10 +178,10 @@ namespace Eternia.Content.Systems
                     "Mark the prey. Then let the hawk see.",
                     "Press {KEY} to MARK YOUR PREY: every arrow that strikes it builds Concentration, and holding your fire builds it too. Full, {KEY} opens the HAWK'S EYE: for five seconds every arrow is a Perfect Shot that bends toward your prey.",
                     new Color(255, 200, 90)),
-                "Gunner" => ("MOMENTUM",
-                    "Never stop. Never miss. Never cool down.",
-                    "Keep firing and moving to build Momentum until your aim locks into Dead Eye.",
-                    new Color(255, 140, 60)),
+                "Gunslinger" => ("WEAK POINTS",
+                    "Don't hit harder. Hit where it matters.",
+                    "Some foes show WEAK POINTS only you can see: shoot one and it does its verb -- shatter its armour, interrupt it, cripple it, disarm it. Press {KEY} for DEAD EYE: your next shot flies to the point nearest your cursor.",
+                    new Color(255, 205, 60)),
                 "Virtuoso" => ("THE VOLLEY",
                     "One draw, many arrows. Fill the sky.",
                     "Build your draw, then press {KEY} to loose a full volley instead of one arrow.",
@@ -262,7 +262,9 @@ namespace Eternia.Content.Systems
                 // RANGER
                 "Energy Gunner" => $"Your weapons vent {gain}% faster and each shot heats {slower}% less.",
                 "Archer" => $"Your HAWK'S EYE lasts {window} longer and its Perfect Shots hit {power}% harder; Concentration charges {gain}% faster and drops {slower}% slower.",
-                "Gunner" => $"Momentum builds {gain}% faster, decays {slower}% slower, and Dead Eye lasts {window} longer.",
+                "Gunslinger" => final
+                    ? $"WEAK POINT III: a foe's attack points become WINDOWS that open when it shoots -- hit one as its ring touches it for a COUNTERSHOT. Dead Eye rests six seconds, your verbs last {window} longer and your points scar {slower}% shorter."
+                    : $"WEAK POINT II: foes show more points -- heads that EXPOSE them, points hidden under others -- and a rifle's bullet does every point it lines up. Dead Eye rests eight seconds, your verbs last {window} longer and your points scar {slower}% shorter.",
 
                 // SUMMONER
                 "Beast Tamer" => $"Ferocity builds {gain}% faster, fades {slower}% slower, and the frenzy hits {power}% harder.",

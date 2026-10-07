@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- GUNNER (Momentum).
+    // HARDMODE -- GUNSLINGER (the weak points).
     // Set bonus: Momentum builds 50% faster and barely decays -- it gives you BOTH halves of the
     // mechanic that the accessories make you choose between. Dead Eye becomes your default state.
     [AutoloadEquip(EquipType.Head)]
@@ -40,11 +40,11 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "Momentum builds 50% faster and decays 50% slower. Dead Eye becomes home.";
+                "Your weak points' verbs last 30% longer, and Dead Eye rests 2 seconds less.";
 
-            var gunner = player.GetModPlayer<GunnerPlayer>();
-            gunner.AccMomentumGainMult *= 1.50f;
-            gunner.AccMomentumDecayMult *= 0.50f;
+                var gunslinger = player.GetModPlayer<GunslingerPlayer>();
+                gunslinger.AccEffectMult += 0.30f;
+                gunslinger.AccRestCut += 120;
         }
 
         public override void AddRecipes() =>

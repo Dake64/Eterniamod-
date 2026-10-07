@@ -839,7 +839,7 @@ namespace Eternia.Content.UI
 
             private static float SubclassDamage(string sub) => sub switch
             {
-                "Swordsman" => 0.10f, "Stunner" => 0.08f, "Gunner" => 0.08f, "Energy Gunner" => 0.12f,
+                "Swordsman" => 0.10f, "Stunner" => 0.08f, "Gunslinger" => 0.08f, "Energy Gunner" => 0.12f,
                 "Elementalist" => 0.15f, "Cursed Mage" => 0.20f, "Necromancer" => 0.10f,
                 "Beast Tamer" => 0.15f, "Tech Summoner" => 0.12f, _ => 0f,
             };
@@ -851,7 +851,7 @@ namespace Eternia.Content.UI
 
             private static float SubclassAttackSpeed(string sub) => sub switch
             {
-                "Fighter" => 0.12f, "Gunner" => 0.12f, "Advanced Summoner" => 0.10f, _ => 0f,
+                "Fighter" => 0.12f, "Gunslinger" => 0.12f, "Advanced Summoner" => 0.10f, _ => 0f,
             };
 
             private static float SubclassArmorPen(string sub) => sub == "Swordsman" ? 5f : 0f;
@@ -878,7 +878,7 @@ namespace Eternia.Content.UI
             private static float MilestoneDamage(string sub, int m) => m * (sub switch
             {
                 "Swordsman" => 0.04f, "Fighter" => 0.02f, "Yoyo Master" => 0.02f, "Berserker" => 0.05f,
-                "Stunner" => 0.03f, "Energy Gunner" => 0.03f, "Gunner" => 0.02f,
+                "Stunner" => 0.03f, "Energy Gunner" => 0.03f, "Gunslinger" => 0.02f,
                 "Elementalist" => 0.05f, "Cursed Mage" => 0.04f, "Arcane Bard" => 0.03f, _ => 0f,
             });
 
@@ -889,7 +889,7 @@ namespace Eternia.Content.UI
 
             private static float MilestoneAttackSpeed(string sub, int m) => m * (sub switch
             {
-                "Fighter" => 0.03f, "Gunner" => 0.04f, _ => 0f,
+                "Fighter" => 0.03f, "Gunslinger" => 0.04f, _ => 0f,
             });
 
             private static float MilestoneArmorPen(string sub, int m) => m * (sub switch
@@ -1037,7 +1037,7 @@ namespace Eternia.Content.UI
                 "Berserker" => "Rage builds into an Overrage frenzy",
                 "Stunner" => "Charge melee to stun on hit",
                 "Archer" => "Mark your prey; at a full bar, the Hawk's Eye",
-                "Gunner" => "Hit the sweet spot for Dead Eye",
+                "Gunslinger" => "Shoot the weak points; Dead Eye calls the shot",
                 "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
                 "Virtuoso" => "Play note melodies for buffs",
                 "Elementalist" => "One element, the chain you fed, and the missiles its Link infuses",
@@ -1071,8 +1071,10 @@ namespace Eternia.Content.UI
                         return stunner.MaxCharge <= 0 ? 0f : stunner.Charge / (float)stunner.MaxCharge;
                     case "Archer":
                         return player.GetModPlayer<ArcherPlayer>().Focus / 100f;
-                    case "Gunner":
-                        return player.GetModPlayer<GunnerPlayer>().MomentumPercent / 100f;
+                    case "Gunslinger":
+                        // Dead Eye's key: full when it is ready, filling back as it rests.
+                        var deadEye = player.GetModPlayer<SkillPlayer>();
+                        return deadEye.CanUseSkill() ? 1f : 1f - deadEye.SkillCooldown / (float)WeakPointRules.RestFor(MechanicTier.Current(), player.GetModPlayer<GunslingerPlayer>().AccRestCut);
                     case "Energy Gunner":
                         return player.GetModPlayer<EnergyShooterPlayer>().HeatPercent / 100f;
                     case "Virtuoso":
@@ -1142,11 +1144,14 @@ namespace Eternia.Content.UI
                             : ar.EyeReady
                                 ? "Focus 100/100 (HAWK'S EYE READY)"
                                 : $"Focus {(int)ar.Focus}/100";
-                    case "Gunner":
-                        var gn = player.GetModPlayer<GunnerPlayer>();
-                        return gn.DeadEye
-                            ? "Momentum: DEAD EYE"
-                            : $"Momentum {(int)gn.MomentumPercent}%";
+                    case "Gunslinger":
+                        var gn = player.GetModPlayer<GunslingerPlayer>();
+                        var gnKey = player.GetModPlayer<SkillPlayer>();
+                        return gn.CalledTimer > 0
+                            ? "DEAD EYE: shot called"
+                            : gnKey.CanUseSkill()
+                                ? $"{WeakPointRules.TierName(MechanicTier.Current())} (DEAD EYE READY)"
+                                : $"{WeakPointRules.TierName(MechanicTier.Current())} (Dead Eye {gnKey.SkillCooldown / 60f:0.0} s)";
                     case "Energy Gunner":
                         var eg = player.GetModPlayer<EnergyShooterPlayer>();
                         return eg.Overheated

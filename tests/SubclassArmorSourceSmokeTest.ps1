@@ -28,7 +28,7 @@ $playable = @(
     @{ Sub = "Infinity Mage";     Proof = "InfinityMagePlayer" },
     @{ Sub = "Energy Gunner";     Proof = "EnergyShooterPlayer" },
     @{ Sub = "Archer";            Proof = "ArcherPlayer" },
-    @{ Sub = "Gunner";            Proof = "GunnerPlayer" },
+    @{ Sub = "Gunslinger";        Proof = "GunslingerPlayer" },
     @{ Sub = "Beast Tamer";       Proof = "BeastTamerPlayer" },
     @{ Sub = "Advanced Summoner"; Proof = "AdvancedSummonerPlayer" },
     @{ Sub = "Tech Summoner";     Proof = "TechSummonerPlayer" }

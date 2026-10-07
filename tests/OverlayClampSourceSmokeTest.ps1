@@ -18,7 +18,7 @@ $overlays = @(
     "ArcherFocusUI",
     "BerserkerUI",
     "EnergyHeatUI",
-    "GunnerUI",
+    "GunslingerUI",
     "StunnerChargeUI",
     "VirtuosoUI",
     "FighterComboUI",

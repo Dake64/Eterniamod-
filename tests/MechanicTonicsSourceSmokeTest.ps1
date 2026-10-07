@@ -27,7 +27,7 @@ if ($applier -notmatch "HasBuff") {
 
 $tonics = @{
     "CoolantDraught"    = @("AccCoolRateMult\s*\+=", "AccHeatPerShotMult\s*\*=")
-    "AdrenalineDraught" = @("AccMomentumGainMult\s*\+=", "AccMomentumDecayMult\s*\*=")
+    "AdrenalineDraught" = @("AccEffectMult\s*\+=", "AccScarMult\s*\*=")
     "FocusDraught"      = @("AccFocusRegenMult\s*\+=", "AccFocusLossMult\s*\*=")
     "WarcryDraught"     = @("AccBonusMaxCombo\s*\+=", "AccBonusComboDuration\s*\+=")
     "BloodlustDraught"  = @("AccFerocityGainMult\s*\+=", "AccFerocityDecayMult\s*\*=")
@@ -61,7 +61,7 @@ foreach ($name in $tonics.Keys) {
 }
 
 # Decay/heat/loss multipliers must be < 1 (a benefit, not a nerf).
-foreach ($nerfHook in @("AccHeatPerShotMult", "AccMomentumDecayMult", "AccFocusLossMult", "AccFerocityDecayMult")) {
+foreach ($nerfHook in @("AccHeatPerShotMult", "AccScarMult", "AccFocusLossMult", "AccFerocityDecayMult")) {
     if ($applier -notmatch "$nerfHook\s*\*=\s*0\.") {
         throw "$nerfHook should be multiplied by a fraction (< 1) so the tonic helps."
     }

@@ -105,7 +105,7 @@ namespace Eternia.Content.Progression
             { "Elementalist", "Cursed Mage", "Infinity Mage", "Necromancer", "Arcane Bard" };
 
         public static readonly string[] RangerPromotions =
-            { "Energy Gunner", "Archer", "Gunner", "Virtuoso" };
+            { "Energy Gunner", "Archer", "Gunslinger", "Virtuoso" };
 
         public static readonly string[] SummonerPromotions =
             { "Beast Tamer", "Advanced Summoner", "Tech Summoner" };
@@ -114,8 +114,13 @@ namespace Eternia.Content.Progression
         // another. (From 2026-07-10 to 2026-09-19 "Infinity Mage" folded into "Necromancer";
         // the Infinity Mage is a live promotion again, so the map is empty -- a lock that was
         // rewritten to Necromancer in between stays a Necromancer, now reached through Shadow.)
+        // 2026-10-07: the Gunner became the GUNSLINGER (the weak points; the owner: "bueno hazlo"),
+        // so a save locked as a Gunner wakes as a Gunslinger.
         public static readonly Dictionary<string, string> LegacyPromotions =
-            new Dictionary<string, string>();
+            new Dictionary<string, string>
+            {
+                { "Gunner", "Gunslinger" }
+            };
 
         public static string[] PromotionsFor(SoulId activeSoul)
         {
@@ -304,7 +309,7 @@ namespace Eternia.Content.Progression
 
             if (highest == affinities.GunAffinity)
             {
-                return "Gunner";
+                return "Gunslinger";
             }
 
             return "Virtuoso";

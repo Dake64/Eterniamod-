@@ -6,17 +6,24 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Globals;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Base for every Gunner firearm. These are rapid-fire bullet weapons, so the Momentum
-    // mechanic (GunnerPlayer) and the Dead Eye global apply to them automatically. Guns differ
-    // by fire rate, bullets-per-shot and spread; a few carry an on-hit signature via
-    // OnBulletHit (dispatched by GunnerGunGlobalProjectile).
+    // Base for every Gunslinger firearm (the class was the Gunner until 2026-10-07). Any bullet gun
+    // reads the WEAK POINTS (WeakPointGlobalProjectile); these say their FAMILY -- how they read
+    // them -- instead of being classified by their speed like vanilla's. Guns differ by fire rate,
+    // bullets-per-shot and spread; a few carry an on-hit signature via OnBulletHit (dispatched by
+    // GunnerGunGlobalProjectile).
     public abstract class GunnerGun : ModItem
     {
         protected virtual int BulletsPerShot => 1;
         protected virtual float SpreadDegrees => 0f;
+
+        // Pistol, rifle, shotgun or suppression: by default what its speed and pellets make it.
+        public virtual GunFamily Family => BulletsPerShot >= 3
+            ? GunFamily.Shotgun
+            : WeakPointRules.Classify(Item.useTime, false);
 
         protected void SetGunDefaults(
             int damage, int useTime, int rare, float shootSpeed = 14f, float knockBack = 2f)

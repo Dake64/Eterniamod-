@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Hellstone-forged. Every bullet sets its target ablaze -- the best Gunner weapon for the
+    // Hellstone-forged. Every bullet sets its target ablaze -- the best Gunslinger weapon for the
     // Wall of Flesh.
     public class HellfireRepeater : GunnerGun
     {

@@ -88,7 +88,7 @@ namespace Eternia.Content.Players
                 case "Archer":
                     Player.arrowDamage += m * 0.05f;
                     break;
-                case "Gunner":
+                case "Gunslinger":
                     Player.GetAttackSpeed(DamageClass.Ranged) += m * 0.04f;
                     Player.GetDamage(DamageClass.Ranged) += m * 0.02f;
                     break;
@@ -153,7 +153,7 @@ namespace Eternia.Content.Players
                 "Stunner" => "knockback + damage",
                 "Energy Gunner" => "ranged crit",
                 "Archer" => "arrow damage",
-                "Gunner" => "fire rate",
+                "Gunslinger" => "fire rate",
                 "Virtuoso" => "mobility + mana",
                 "Elementalist" => "magic damage",
                 "Cursed Mage" => "curse + energy regen",

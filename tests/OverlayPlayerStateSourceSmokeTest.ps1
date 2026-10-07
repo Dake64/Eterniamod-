@@ -17,7 +17,7 @@ $overlayFiles = @(
     "EnergyHeatUI.cs",
     "ExpBarUI.cs",
     "FighterComboUI.cs",
-    "GunnerUI.cs",
+    "GunslingerUI.cs",
     "NecromancerUI.cs",
     "StunnerChargeUI.cs",
     "VirtuosoUI.cs"
@@ -35,7 +35,7 @@ $worldSpaceOverlays = @(
     "TechSummonerUI.cs",
     # Added after the audit found these six drawing over open panels: the world-overlay
     # split had missed them.
-    "GunnerUI.cs",
+    "GunslingerUI.cs",
     "ArcherFocusUI.cs",
     "VirtuosoUI.cs",
     "EnergyHeatUI.cs",
@@ -89,7 +89,7 @@ $runtimeOverlayChecks = @{
     "ElementalAttunementUI.cs" = "IsActiveElementalist"
     "EnergyHeatUI.cs" = "IsActiveEnergyGunner"
     "FighterComboUI.cs" = "IsActiveWarrior"   # any Warrior builds and benefits from the Combo (2026-09-16)
-    "GunnerUI.cs" = "IsActiveGunner"
+    "GunslingerUI.cs" = "IsActiveGunslinger"
     "NecromancerUI.cs" = "IsActiveNecromancer"
     "StunnerChargeUI.cs" = "IsActiveStunner"
     "VirtuosoUI.cs" = "IsActiveVirtuoso"

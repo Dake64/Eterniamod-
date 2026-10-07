@@ -5,8 +5,8 @@ using Eternia.Content.Items.Weapons.Ranger;
 
 namespace Eternia.Content.Globals
 {
-    // Carries which Gunner gun fired a bullet, then dispatches its on-hit signature back to the
-    // gun (burn, chill, extra Momentum...). Keeps each gun's effect in its own file.
+    // Carries which Gunslinger gun fired a bullet, then dispatches its on-hit signature back to the
+    // gun (burn, chill...). Keeps each gun's effect in its own file.
     public class GunnerGunGlobalProjectile : GlobalProjectile
     {
         public override bool InstancePerEntity => true;

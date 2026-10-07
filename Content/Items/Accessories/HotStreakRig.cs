@@ -6,7 +6,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Momentum builds 45% faster -- you reach Dead Eye in a fraction of the time.
+    // Hardmode. A weak point you hit scars 20% shorter: you can do it again sooner (2026-10-07: it
+    // built Momentum faster, and Momentum is gone).
     public class HotStreakRig : RangerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/HotStreakRig";
@@ -16,9 +17,8 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            var gunner = player.GetModPlayer<GunnerPlayer>();
-
-            gunner.AccMomentumGainMult *= 1.45f;
+            var gunslinger = player.GetModPlayer<GunslingerPlayer>();
+            gunslinger.AccScarMult *= 0.80f;
 
             player.GetAttackSpeed(DamageClass.Ranged) += 0.08f;
         }

@@ -63,7 +63,13 @@ namespace ETERNIA
         // The Archer marked a prey or opened the Hawk's Eye (client -> server -> every other
         // client): the prey's slot, or the eye's seconds, so the reticle, the ceremony and the aura
         // show on every screen. The arrows carry their Perfect Shot themselves. ArcherPlayer.
-        ArcherHunt
+        ArcherHunt,
+
+        // A Gunslinger's bullet did a WEAK POINT's verb (client -> server -> every other client): the
+        // foe, the point, the verb, its ticks and strength, the scar and the flags, so the server runs
+        // the freeze and the cut shots and every client deals the shattered and exposed damage.
+        // WeakPointGlobalNPC.
+        WeakPoint
     }
 
     public class ETERNIA : Mod
@@ -384,6 +390,10 @@ namespace ETERNIA
 
                     break;
                 }
+
+                case EterniaMessageType.WeakPoint:
+                    Eternia.Content.Globals.WeakPointGlobalNPC.Receive(this, reader, whoAmI);
+                    break;
 
                 case EterniaMessageType.BossLogRecord:
                 {

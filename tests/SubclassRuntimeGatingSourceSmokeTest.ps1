@@ -12,7 +12,7 @@ $berserker = Get-Content -Raw (Join-Path $contentRoot "Players\BerserkerPlayer.c
 $berserkerSkill = Get-Content -Raw (Join-Path $contentRoot "Players\BerserkerSkillPlayer.cs")
 $fighter = Get-Content -Raw (Join-Path $contentRoot "Players\FighterPlayer.cs")
 $guardian = Get-Content -Raw (Join-Path $contentRoot "Players\GuardianPlayer.cs")
-$gunner = Get-Content -Raw (Join-Path $contentRoot "Players\GunnerPlayer.cs")
+$gunner = Get-Content -Raw (Join-Path $contentRoot "Players\GunslingerPlayer.cs")
 $necromancer = Get-Content -Raw (Join-Path $contentRoot "Players\NecromancerPlayer.cs")
 $stunner = Get-Content -Raw (Join-Path $contentRoot "Players\StunnerPlayer.cs")
 $swordsman = Get-Content -Raw (Join-Path $contentRoot "Players\SwordsmanPlayer.cs")
@@ -165,11 +165,11 @@ foreach ($check in @(
         Methods=@("ResetEffects", "OnHurt")
     },
     @{
-        Name="GunnerPlayer"
+        Name="GunslingerPlayer"
         Content=$gunner
-        Helper="IsActiveGunner"
+        Helper="IsActiveGunslinger"
         Soul="Ranger"
-        Methods=@("PostUpdate", "ModifyShootStats", "ModifyWeaponCrit", "UseSpeedMultiplier", "OnHitNPCWithProj")
+        Methods=@("PostUpdate", "CanUseItem", "ProcessTriggers")
     },
     @{
         Name="NecromancerPlayer"
@@ -312,7 +312,7 @@ foreach ($promotion in @(
     @{ Soul="Warrior"; Subclass="Stunner" },
     @{ Soul="Ranger"; Subclass="Energy Gunner" },
     @{ Soul="Ranger"; Subclass="Archer" },
-    @{ Soul="Ranger"; Subclass="Gunner" },
+    @{ Soul="Ranger"; Subclass="Gunslinger" },
     @{ Soul="Ranger"; Subclass="Virtuoso" },
     @{ Soul="Mage"; Subclass="Elementalist" },
     @{ Soul="Mage"; Subclass="Cursed Mage" },

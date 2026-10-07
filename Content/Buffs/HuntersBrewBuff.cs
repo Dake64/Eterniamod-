@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Buffs
 {
-    // Hunter brew: steadies every ranged soul (Archer, Gunner, Energy Gunner, ...).
+    // Hunter brew: steadies every ranged soul (Archer, Gunslinger, Energy Gunner, ...).
     public class HuntersBrewBuff : EterniaPotionBuff
     {
         protected override void Apply(Player player)

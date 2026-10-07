@@ -14,15 +14,16 @@ function Read-File($path) {
 $base = Read-File (Join-Path $rangerDir "GunnerGun.cs")
 
 if ($base -notmatch "abstract class GunnerGun\s*:\s*ModItem") {
-    throw "GunnerGun should be the base ModItem for every Gunner firearm."
+    throw "GunnerGun should be the base ModItem for every Gunslinger firearm."
 }
 
-# Bullet weapons (so Momentum applies), with per-gun spread / bullets-per-shot.
+# Bullet weapons (so the weak points read them), with per-gun spread / bullets-per-shot and the
+# FAMILY each says (2026-10-07: how it reads the weak points -- WeakPointGlobalProjectile.FamilyOf).
 if ($base -notmatch "useAmmo\s*=\s*AmmoID\.Bullet") {
-    throw "Gunner guns should fire bullets (so Momentum applies)."
+    throw "Gunslinger guns should fire bullets (so the weak points read them)."
 }
 
-foreach ($v in @("BulletsPerShot", "SpreadDegrees", "OnBulletHit")) {
+foreach ($v in @("BulletsPerShot", "SpreadDegrees", "OnBulletHit", "public virtual GunFamily Family")) {
     if ($base -notmatch $v) {
         throw "GunnerGun should expose '$v'."
     }
@@ -61,8 +62,11 @@ if ($gunSrc["HellfireRepeater"] -notmatch "BuffID\.OnFire") {
     throw "HellfireRepeater bullets should burn."
 }
 
-if ($gunSrc["Suppressor"] -notmatch "AddMomentum") {
-    throw "Suppressor should feed extra Momentum on hit."
+# (The Suppressor fed extra Momentum until 2026-10-07; Momentum is gone.)
+foreach ($g in $guns) {
+    if ($gunSrc[$g] -match "Momentum|DeadEye") {
+        throw "$g still speaks of Momentum or the old Dead Eye; the Gunslinger reads weak points."
+    }
 }
 
 if ($gunSrc["FrostSweeper"] -notmatch "BuffID\.Frostburn") {
@@ -88,4 +92,4 @@ if ($drops -notmatch "MartianSaucerCore" -or $drops -notmatch "StormMinigun") {
     throw "Storm Minigun should drop from the Martian Saucer."
 }
 
-Write-Host "Gunner arsenal source smoke test passed."
+Write-Host "Gunslinger arsenal source smoke test passed."

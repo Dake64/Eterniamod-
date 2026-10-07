@@ -3,8 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // The first true spray gun. Low damage, blistering rate -- perfect for building Momentum
-    // fast on crowds.
+    // The first true spray gun. Low damage, blistering rate -- made for crowds.
     public class RattlerSMG : GunnerGun
     {
         protected override float SpreadDegrees => 4f;

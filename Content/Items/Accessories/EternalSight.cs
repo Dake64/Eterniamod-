@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord. The Ranger's capstone -- it feeds all three Ranger mechanics at once
-    // (Temperature, Concentration, Momentum). With the Huntmaster's Scope it forges the Covenant
+    // (Temperature, Concentration, the weak points). With the Huntmaster's Scope it forges the Covenant
     // of the Hunt (HuntFamily, 2026-10-02), which refuses it.
     public class EternalSight : RangerAccessory
     {
@@ -26,10 +26,10 @@ namespace Eternia.Content.Items.Accessories
             archer.AccFocusRegenMult *= 1.30f;
             archer.AccPerfectDamage += 0.15f;
 
-            // Gunner
-            var gunner = player.GetModPlayer<Players.GunnerPlayer>();
-            gunner.AccMomentumGainMult *= 1.30f;
-            gunner.AccMomentumDecayMult *= 0.70f;
+            // Gunslinger
+            var gunslinger = player.GetModPlayer<Players.GunslingerPlayer>();
+            gunslinger.AccRadiusMult += 0.15f;
+            gunslinger.AccEffectMult += 0.10f;
 
             player.GetDamage(DamageClass.Ranged) += 0.14f;
             player.GetCritChance(DamageClass.Ranged) += 8f;

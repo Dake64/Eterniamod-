@@ -11,8 +11,8 @@ Eighteen subclasses, each with its own mechanic and arsenal:
   Stunner (Impact), Yoyo Master (the String).
 - Mage: Elementalist (Affinity), Cursed Mage (Corruption), Infinity Mage (Overflow), Necromancer
   (Reserved Life), Arcane Bard (the Refrain).
-- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunner (Momentum), Virtuoso (the
-  Volley).
+- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunslinger (the weak points),
+  Virtuoso (the Volley).
 - Summoner: Beast Tamer (Ferocity), Advanced Summoner (Legion), Tech Summoner (the Power Core).
 
 More than progression:
@@ -62,7 +62,7 @@ STATE OF THE MOD (0.9) -- what works, honestly
   fixing. For the finished experience, bind a Warrior Soul (the Bleed, Combo or Defense branch),
   a Mage Soul (the Infinity, Curse or Elemental branch) or a Ranger Soul (the Bow branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
-  Arcane Bard, Energy Gunner, Gunner, Virtuoso, Beast Tamer,
+  Arcane Bard, Energy Gunner, Gunslinger, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage

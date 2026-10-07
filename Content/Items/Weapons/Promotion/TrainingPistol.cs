@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
 {
     public class TrainingPistol : SubclassLockedItem
     {
-        protected override string RequiredSubclass => "Gunner";
+        protected override string RequiredSubclass => "Gunslinger";
 
         protected override string TexturePath =>
             "ETERNIA/Content/Items/Souls/RangerSoul";

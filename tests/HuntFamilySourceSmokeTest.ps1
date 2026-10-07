@@ -67,14 +67,14 @@ foreach ($pin in @(
     'player\.GetCritChance\(DamageClass\.Ranged\) \+= 12f;',
     'player\.statDefense \+= 5;',
     '// Energy Gunner \(the Sight''s share\)\s*var energy = player\.GetModPlayer<EnergyShooterPlayer>\(\);\s*energy\.AccHeatPerShotMult \*= 0\.85f;\s*energy\.AccCoolRateMult \*= 1\.30f;',
-    '// Gunner \(the Sight''s share\)\s*var gunner = player\.GetModPlayer<GunnerPlayer>\(\);\s*gunner\.AccMomentumGainMult \*= 1\.30f;\s*gunner\.AccMomentumDecayMult \*= 0\.70f;',
+    '// Gunslinger \(the Sight''s share\)\s*var gunslinger = player\.GetModPlayer<GunslingerPlayer>\(\);\s*gunslinger\.AccRadiusMult \+= 0\.15f;\s*gunslinger\.AccEffectMult \+= 0\.10f;',
     "// The covenant's own\s*archer\.AccPreyBonus \+= 0\.10f;")) {
     if ($coven -notmatch $pin) { throw "The Covenant of the Hunt must carry '$pin' (the sum of its parts, plus its own)." }
 }
 # The Sight's own numbers, so the Covenant's copy of them stays a copy.
 if ($sight -notmatch 'archer\.AccFocusRegenMult \*= 1\.30f;' -or $sight -notmatch 'archer\.AccPerfectDamage \+= 0\.15f;' -or
     $sight -notmatch 'energy\.AccHeatPerShotMult \*= 0\.85f;' -or $sight -notmatch 'energy\.AccCoolRateMult \*= 1\.30f;' -or
-    $sight -notmatch 'gunner\.AccMomentumGainMult \*= 1\.30f;' -or $sight -notmatch 'gunner\.AccMomentumDecayMult \*= 0\.70f;' -or
+    $sight -notmatch 'gunslinger\.AccRadiusMult \+= 0\.15f;' -or $sight -notmatch 'gunslinger\.AccEffectMult \+= 0\.10f;' -or
     $sight -notmatch 'player\.GetDamage\(DamageClass\.Ranged\) \+= 0\.14f;' -or $sight -notmatch 'player\.GetCritChance\(DamageClass\.Ranged\) \+= 8f;') {
     throw "The Eternal Sight changed; the Covenant of the Hunt copies its share -- update both."
 }

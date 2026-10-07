@@ -63,9 +63,9 @@ $mechanicHooks = @{
     "SteadyNerve"        = "AccFocusLossMult"
     "HuntmastersScope"   = "AccEyeRestCut"
     "HuntCovenant"       = "AccPreyBonus"
-    "RecoilDamper"       = "AccMomentumDecayMult"
-    "HotStreakRig"       = "AccMomentumGainMult"
-    "DeadEyeRegulator"   = "AccDeadEyeBonusTicks"
+    "RecoilDamper"       = "AccRadiusMult"
+    "HotStreakRig"       = "AccScarMult"
+    "DeadEyeRegulator"   = "AccRestCut"
     # Summoner
     "AlphasFang"         = "AccFerocityGainMult"
     "BeastlordsCollar"   = "AccFerocityDecayMult"
@@ -119,7 +119,7 @@ foreach ($acc in $mechanicHooks.Keys) {
 $playerHooks = @{
     "EnergyShooterPlayer"    = @("AccHeatPerShotMult", "AccCoolRateMult", "AccOverheatShield")
     "ArcherPlayer"           = @("AccFocusRegenMult", "AccPerfectDamage", "AccFocusLossMult", "AccEyeBonusTicks", "AccPreyBonus", "AccPreyFocusMult", "AccEyeRestCut", "AccEyeKeep")
-    "GunnerPlayer"           = @("AccMomentumGainMult", "AccMomentumDecayMult", "AccDeadEyeBonusTicks")
+    "GunslingerPlayer"       = @("AccEffectMult", "AccEffectBonusTicks", "AccScarMult", "AccRestCut", "AccRadiusMult", "AccShatterBonus", "AccCrippleBonus", "AccExposeBonus")
     "BeastTamerPlayer"       = @("AccFerocityGainMult", "AccFerocityDecayMult", "AccFrenzyDamage")
     "TechSummonerPlayer"     = @("AccCoreRateMult", "AccOverdriveDefense", "AccOverdriveBonusTicks")
     "AdvancedSummonerPlayer" = @("AccCommandRateMult", "AccLegionScaleBonus", "AccOverclockBonusTicks")

@@ -3,8 +3,7 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // The Gunner's endgame minigun. An absurd fire rate that reaches Dead Eye in a heartbeat and
-    // shreds through it -- the pinnacle of rapid-fire.
+    // The Gunslinger's endgame minigun. An absurd fire rate -- the pinnacle of rapid-fire.
     public class SingularityBarrage : GunnerGun
     {
         protected override float SpreadDegrees => 4f;

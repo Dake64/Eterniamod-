@@ -7,7 +7,7 @@ using Eternia.Content.Items.Weapons.Ranger;
 
 namespace Eternia.Content.Globals
 {
-    // Obtention for the drop-based Gunner guns. The rest register their own recipes.
+    // Obtention for the drop-based Gunslinger guns. The rest register their own recipes.
     public class GunnerObtentionGlobalNPC : GlobalNPC
     {
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)

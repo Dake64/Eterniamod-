@@ -84,7 +84,7 @@ Mods: {
 
 			AdrenalineDraughtBuff: {
 				DisplayName: Adrenaline Draught
-				Description: Gunner: Momentum builds faster and decays slower.
+				Description: Gunslinger: weak point verbs last 25% longer and scar 25% shorter.
 			}
 
 			FocusDraughtBuff: {
@@ -185,7 +185,7 @@ Mods: {
 
 			AdrenalineDraught: {
 				DisplayName: Adrenaline Draught
-				Tooltip: Gunner tonic: Momentum builds faster and decays slower.
+				Tooltip: Gunslinger tonic: weak point verbs last 25% longer and scar 25% shorter.
 			}
 
 			FocusDraught: {
@@ -1398,12 +1398,12 @@ Mods: {
 
 			ScrapPistol: {
 				DisplayName: Scrap Pistol
-				Tooltip: A starter sidearm. Build Momentum with every hit.
+				Tooltip: A starter sidearm.
 			}
 
 			RattlerSMG: {
 				DisplayName: Rattler SMG
-				Tooltip: Blistering rate, low damage. Builds Momentum fast.
+				Tooltip: Blistering rate, low damage.
 			}
 
 			TwinDerringer: {
@@ -1423,12 +1423,12 @@ Mods: {
 
 			MythrilRipper: {
 				DisplayName: Mythril Ripper
-				Tooltip: A fast, reliable Momentum builder. First Hardmode gun.
+				Tooltip: A fast, reliable gun. First Hardmode gun.
 			}
 
 			Autoloader: {
 				DisplayName: Autoloader
-				Tooltip: Extreme fire rate. Rockets Momentum to the top.
+				Tooltip: Extreme fire rate.
 			}
 
 			TwinVortexSMG: {
@@ -1438,7 +1438,7 @@ Mods: {
 
 			Suppressor: {
 				DisplayName: Suppressor
-				Tooltip: Every hit feeds extra Momentum, reaching Dead Eye faster.
+				Tooltip: A steady hose of lead.
 			}
 
 			FrostSweeper: {
@@ -1458,7 +1458,7 @@ Mods: {
 
 			VortexRipper: {
 				DisplayName: Vortex Ripper
-				Tooltip: Lunar-tier. Keeps Momentum pinned near the top.
+				Tooltip: Lunar-tier. A blistering fire rate.
 			}
 
 			StormMinigun: {
@@ -1470,8 +1470,7 @@ Mods: {
 				DisplayName: Singularity Barrage
 				Tooltip:
 					'''
-					The Gunner's endgame minigun. An absurd fire rate that reaches Dead Eye
-					in a heartbeat and shreds through it.
+					The Gunslinger's endgame minigun. An absurd fire rate.
 					'''
 			}
 
@@ -2016,27 +2015,27 @@ Mods: {
 					The whole hunt and the Eternal Sight, bound in one covenant.
 					+24% ranged damage, +12% ranged critical strike chance and +5 defense; Concentration fills 62.5% faster
 					Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 30% harder; a blow rattles your Concentration 65% less; every arrow that strikes your prey fills 25% more and hits it 10% harder; after the eye closes the key rests 1 second less
-					And the Sight's gifts: a cooler gun for the Energy Gunner, a steadier Momentum for the Gunner
+					And the Sight's gifts: a cooler gun for the Energy Gunner; for the Gunslinger, weak points 15% bigger and verbs 10% longer
 					Will not be worn beside the pieces it was forged from
 					'''
 			}
 
 			RecoilDamper: {
 				DisplayName: Recoil Damper
-				Tooltip: Momentum bleeds away 30% slower. A missed beat will not cost you the run.
+				Tooltip: Gunslinger: weak points look 15% bigger to your bullets. +5% ranged attack speed.
 			}
 
 			HotStreakRig: {
 				DisplayName: Hot Streak Rig
-				Tooltip: Momentum builds 45% faster. Reach Dead Eye in a fraction of the time.
+				Tooltip: Gunslinger: a weak point you hit scars 20% shorter. +8% ranged attack speed.
 			}
 
 			DeadEyeRegulator: {
 				DisplayName: Dead Eye Regulator
 				Tooltip:
 					'''
-					Dead Eye runs 4 seconds longer and Momentum barely decays.
-					Stay in the rampage instead of racing to it.
+					Gunslinger: Dead Eye rests 2 seconds less, and every weak point's verb lasts 15% longer.
+					+6% ranged critical strike chance
 					'''
 			}
 
@@ -2164,7 +2163,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Ranger's capstone. Feeds all three Ranger mechanics at once --
-					Temperature, Concentration and Momentum.
+					Temperature, Concentration and the weak points.
 					'''
 			}
 
@@ -2781,6 +2780,7 @@ Mods: {
 			TitanShockwave.DisplayName: Titan Shockwave
 			OverloadDrop.DisplayName: Mana Drop
 			OverloadDropBolt.DisplayName: Mana Drop Bolt
+			WeakPointBurst.DisplayName: Weak Point Burst
 		}
 
 		DamageClasses: {
