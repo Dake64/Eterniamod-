@@ -10,7 +10,9 @@
   Moon Lord; the optional bosses add a bonus; every boss of the list makes 100, the highest level.
   Fixed caps, no config option: every world plays the same, in every difficulty.
 - At the cap your EXP is KEPT, never lost: the EXP bar says LEVEL CAP, names the next boss and how
-  much EXP waits; when a new boss falls -- LIMIT BROKEN -- you rise at once with what you kept.
+  much EXP waits; when a new boss falls -- LIMIT BROKEN -- a golden padlock with your old cap
+  breaks over you, the new cap counts up out of it, the EXP bar lights up, and you rise at once
+  with what you kept. The bigger the step, the bigger the break.
 - The AWAKENING waits for level 20 as well as the Wall of Flesh: 20 is the cap before the Wall,
   and its 19 passive points are exactly the first eight nodes of any branch. Fell the Wall sooner
   and you stay your base class until you reach it. A promotion you already have stays.

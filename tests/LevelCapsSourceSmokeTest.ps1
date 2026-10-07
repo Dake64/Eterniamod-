@@ -178,8 +178,23 @@ if ($add -match 'while \(currentExp >= expToNextLevel\)') { throw "AddExperience
 $grow = [regex]::Match($level, 'private void GrowToCap\(\)([\s\S]*?)\n        \}').Groups[1].Value
 if ($grow -notmatch 'int cap = LevelCaps\.Current\(\);' -or $grow -notmatch 'while \(currentExp >= expToNextLevel && level < cap\)') { throw "GrowToCap levels up only while below the world's cap." }
 $post = [regex]::Match($level, 'public override void PostUpdate\(\)([\s\S]*?)\n        \}').Groups[1].Value
-if ($post -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $post -notmatch 'bool rose = knownCap > 0 && cap > knownCap;' -or $post -notmatch 'LevelUpBannerUI\.ShowLimitBreak\(cap\);\s*GrowToCap\(\);') { throw "When the world's cap rises, the owner's client shows LIMIT BROKEN and pays out the kept EXP." }
-if ($level -notmatch 'public override void OnEnterWorld\(\)\s*\{\s*knownCap = LevelCaps\.Current\(\);\s*GrowToCap\(\);') { throw "Entering a world learns its cap and pays out what it already allows." }
+if ($post -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $post -notmatch 'bool rose = knownCap > 0 && cap > knownCap;' -or $post -notmatch 'LimitBreakUI\.Fire\(breakFrom, cap, Player\.Center\);\s*breakIn = LimitBreakUI\.BreakAt;') { throw "When the world's cap rises, the owner's client shows the padlock and starts the countdown to its break." }
+if ($post -notmatch 'if \(breakIn > 0 && --breakIn == 0\)\s*\{\s*LevelUpBannerUI\.ShowLimitBreak\(knownCap\);\s*LimitBreakBurst\(knownCap - breakFrom\);\s*GrowToCap\(\);') { throw "At the break: the LIMIT BROKEN banner, the burst, and the kept EXP paid out as levels." }
+if ($level -notmatch 'public override void OnEnterWorld\(\)\s*\{\s*knownCap = LevelCaps\.Current\(\);\s*breakIn = 0;\s*GrowToCap\(\);') { throw "Entering a world learns its cap and pays out what it already allows, with no animation." }
+
+# The animation (owner, 2026-10-06: "agregale animacion para dar entender que ya puedes subir
+# mas"): a padlock with the old cap shakes and breaks over the player, the new cap counts up out
+# of it, the screen flashes, the camera takes the blow, the EXP bar glows and is swept by light,
+# the world gets dust and the sound of a lock giving way -- all of it bigger for a bigger step.
+$limit = Read-Src "UI\LimitBreakUI.cs"
+if ($limit -notmatch 'public static float PowerFor\(int step\) => MathHelper\.Clamp\(step / 10f, 0\.4f, 1\.3f\);') { throw "The limit break scales with the step: +2 the least, +10 and up the most." }
+foreach ($piece in @('DrawPadlock\(spriteBatch, pixel, lockAt \+ shake, 1f, fadeIn\);', 'DrawBrokenPadlock\(spriteBatch, pixel, lockAt, broken, alpha\);', 'Vector2 at = lockAt \+ shardVelocity\[i\] \* since', 'DrawRing\(spriteBatch, lockAt,', '"LEVEL CAP"', 'int shown = oldCap \+ \(int\)System\.Math\.Round\(\(newCap - oldCap\) \* ease\);', 'if \(elapsed == BreakAt\)\s*\{\s*Main\.instance\.CameraModifiers\.Add\(\s*new PunchCameraModifier\(')) {
+    if ($limit -notmatch $piece) { throw "LimitBreakUI lost a piece of the animation: $piece" }
+}
+$expBarSrc = Read-Src "UI\ExpBarUI.cs"
+if ($expBarSrc -notmatch 'LimitBreakUI\.BarGlow' -or $expBarSrc -notmatch 'LimitBreakUI\.BarSweep') { throw "The EXP bar glows and is swept by light when the cap breaks." }
+$burst = [regex]::Match($level, 'private void LimitBreakBurst\(int step\)([\s\S]*?)\n        \}').Groups[1].Value
+if ($burst -notmatch 'LimitBreakUI\.PowerFor\(step\)' -or $burst -notmatch 'SoundID\.Unlock' -or $burst -notmatch 'SoundID\.Shatter' -or $burst -notmatch 'DustID\.GoldFlame' -or $burst -notmatch 'DustID\.Enchanted_Gold') { throw "The break sounds like a lock giving way and throws gold off the body, scaled by the step." }
 if ($level -notmatch 'public bool AtCap => level >= LevelCaps\.Current\(\);' -or $level -notmatch 'public int StoredExp => AtCap \? currentExp : 0;') { throw "AtCap / StoredExp feed the EXP bar and the character sheet." }
 
 $banner = Read-Src "UI\LevelUpBannerUI.cs"

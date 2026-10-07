@@ -44,8 +44,9 @@ Equip the class Soul in an accessory slot to activate the class.
   The main road (in bold) makes **20 before the Wall** and **65 before the Moon Lord**; the
   optional bosses add a bonus, and **every boss of the list makes 100**, the highest level. At the
   cap your EXP is **kept, not lost**: the bar says LEVEL CAP and names the next boss, and when a
-  new boss falls you rise at once (**LIMIT BROKEN**). The Boss Codex remembers your level at each
-  first win.
+  new boss falls a **golden padlock breaks over you** -- the new cap counts up out of it, the EXP bar
+  lights up -- and you rise at once with what you kept (**LIMIT BROKEN**; the bigger the step, the
+  bigger the break). The Boss Codex remembers your level at each first win.
 - Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**. The Soul page is your character
   sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
   affinities and where they point, your points) and what you are (offense, defense and mobility

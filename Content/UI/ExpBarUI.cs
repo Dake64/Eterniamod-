@@ -70,14 +70,47 @@ namespace Eternia.Content.UI
                     ? $"Level {levelPlayer.level}   LEVEL CAP"
                     : $"Level {levelPlayer.level}   {levelPlayer.currentExp}/{levelPlayer.expToNextLevel} EXP";
 
-            EterniaUI.DrawProgressBar(
-                spriteBatch,
+            Rectangle bar =
                 compact
                     ? new Rectangle(panel.X + 10, panel.Y + 12, panel.Width - 20, 18)
-                    : new Rectangle(panel.X + 12, panel.Y + 17, panel.Width - 24, 22),
+                    : new Rectangle(panel.X + 12, panel.Y + 17, panel.Width - 24, 22);
+
+            EterniaUI.DrawProgressBar(
+                spriteBatch,
+                bar,
                 progress,
                 accent,
                 label);
+
+            // LIMIT BROKEN (LimitBreakUI): the bar glows gold and a light sweeps across it, twice
+            // -- the eye goes where the room to grow just opened.
+            float glow = LimitBreakUI.BarGlow;
+
+            if (glow > 0f)
+            {
+                Color gold = new Color(255, 205, 90);
+                Texture2D pixel = Terraria.GameContent.TextureAssets.MagicPixel.Value;
+
+                EterniaUI.DrawBorder(
+                    spriteBatch,
+                    new Rectangle(bar.X - 2, bar.Y - 2, bar.Width + 4, bar.Height + 4),
+                    gold * glow);
+
+                EterniaUI.DrawBorder(
+                    spriteBatch,
+                    new Rectangle(bar.X - 4, bar.Y - 4, bar.Width + 8, bar.Height + 8),
+                    gold * (0.45f * glow));
+
+                float sweep = LimitBreakUI.BarSweep;
+
+                if (sweep >= 0f)
+                {
+                    int x = bar.X + (int)((bar.Width - 16) * sweep);
+
+                    spriteBatch.Draw(pixel, new Rectangle(x, bar.Y + 1, 16, bar.Height - 2), Color.White * (0.45f * glow));
+                    spriteBatch.Draw(pixel, new Rectangle(x + 5, bar.Y + 1, 6, bar.Height - 2), Color.White * (0.35f * glow));
+                }
+            }
 
             if (hasPoints)
             {

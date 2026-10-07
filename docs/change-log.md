@@ -52,6 +52,13 @@ Formato sugerido por entrada:
     (todas cuestan 19 salvo la Elemental, en abanico; el test lo comprueba). Una promoción ya fijada
     se queda; las copias remotas siguen tomando la promoción del paquete del dueño (el nivel no se
     sincroniza). Arregla que un personaje nuevo en un mundo hardmode ascendiera con su primer punto.
+  - LA ANIMACIÓN (el dueño: "agrégale animación para dar a entender que ya puedes subir más";
+    `LimitBreakUI`, nuevo): sobre el jugador, un candado dorado con el tope viejo tiembla y se rompe
+    (el arco sale volando, el cuerpo se parte, esquirlas, un anillo de luz) y de él sale el tope
+    nuevo contando hacia arriba ("LEVEL CAP"); destello de pantalla y golpe de cámara; la barra de
+    EXP brilla y la barre una luz dos veces; en el mundo, polvo dorado en anillo, chispas y el sonido
+    de una cerradura y de cristal. Escala con el salto (`PowerFor`: +2 poco, +10 o más todo). Los
+    niveles, el aviso y el polvo llegan AL romperse el candado (`breakIn`), no antes.
   - El Eternal dice hasta dónde crece tu alma y qué lo sube, y que despiertas a nivel 20; la hoja de
     personaje lo muestra; el Códice guarda tu nivel en cada primer triunfo (para afinar los topes con
     datos reales).
