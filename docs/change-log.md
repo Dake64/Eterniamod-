@@ -22,7 +22,9 @@ Formato sugerido por entrada:
 - Objetivo: goober en #suggestions ("level caps for different progression stages or for killing
   bosses for the first time"); el dueño: "Planearlo, sin ajustes" (topes fijos, sin opción de
   configuración), "me gustaría que a tal nivel y después de derrotar el muro de carne desbloquees la
-  subclase" y, sobre la propuesta, "haz lo más recomendado". En la rama `level-caps` (worktree
+  subclase", sobre la propuesta "haz lo más recomendado" y luego la forma: "cada vez que mates a
+  un boss de la lista o sea solo el primero del mundo te quite tu level cap ... pero quiero que sea
+  balanceado" (su ejemplo: 10 al empezar, 20 tras el Rey Slime). En la rama `level-caps` (worktree
   aparte) porque la 0.8 aún no se publica y en Discord se dijo que esto no entra en ella: abre la
   0.9 (build.txt, las dos descripciones, changelog.txt). Se fusiona después de publicar y anunciar
   la 0.8.
@@ -33,10 +35,16 @@ Formato sugerido por entrada:
   `tests/LevelCapsSourceSmokeTest.ps1` (nuevo: compila las reglas y las corre), las guías ES + EN,
   la guía de progresión, README y las notas de la 0.9.
 - Cambios:
-  - Topes por mundo (las banderas de vanilla, como los niveles de los monstruos): 10 al empezar;
-    Ojo +3, Devorador/Cerebro +3, Skeletron +4 (20 antes del Muro); Muro +10, cada mecánico +5,
-    Plantera +10, Golem +5, Sectario +5 (65 antes de Moon Lord); Moon Lord abre hasta 100. Se
-    suman en cualquier orden; los opcionales no cuentan.
+  - Topes por mundo (las banderas de vanilla y las de los Prototype): 10 al empezar y cada jefe
+    de la lista del Códice suma la primera vez que cae en el mundo, en cualquier orden: Rey Slime
+    +2, Ojo +3, Devorador/Cerebro +3, Abeja Reina +2, Skeletron +4, Deerclops +2, Prototype-01 +2,
+    Muro +10, Reina Slime +3, Prototype-02 +3, cada mecánico +5, Plantera +10, Golem +5, Fishron
+    +4, Emperatriz +4, Sectario +5, Moon Lord +13. Balanceado así: el camino principal conserva
+    las bandas (20 antes del Muro, 65 antes de Moon Lord, 78 después); los opcionales suman un
+    extra (+2 antes del Muro, +3/+4 después: nunca una etapa); toda la lista da 100 exacto. Pasos
+    chicos al principio, donde un nivel es barato: +10 por el Rey Slime dejaría a quien farmea
+    llegar al Despertar tras el primer jefe. (La primera versión de la rama, d267486, solo contaba
+    el camino principal.)
   - En el tope la EXP se guarda (no se pierde; tope de int a mil millones): la barra dice LEVEL CAP,
     qué jefe lo sube y cuánta EXP espera; al caer el jefe, LIMIT BROKEN y subes de golpe (un solo
     aviso que junta los niveles). Nadie pierde niveles.
@@ -47,7 +55,8 @@ Formato sugerido por entrada:
   - El Eternal dice hasta dónde crece tu alma y qué lo sube, y que despiertas a nivel 20; la hoja de
     personaje lo muestra; el Códice guarda tu nivel en cada primer triunfo (para afinar los topes con
     datos reales).
-- Verificación: compila (solo el aviso de siempre); 181/181 tests; mutaciones atrapadas 16/16.
+- Verificación: compila (solo el aviso de siempre); 181/181 tests; mutaciones atrapadas 16/16, y
+  17/17 con la lista completa (la tabla se compila, se corre y se cruza con el Códice).
 - Pendientes/riesgos: sin jugar. Los números de los topes son una primera propuesta: con el Códice
   se verá a qué nivel llega la gente a cada jefe. Con 1 punto por nivel y estos topes, en la pelea
   con Moon Lord hay como mucho 64 puntos de pasiva: las simulaciones de balance suponían más nodos

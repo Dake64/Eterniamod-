@@ -312,7 +312,8 @@ namespace Eternia.Content.NPCs
                     255, 220, 120);
             }
 
-            // How far this world lets the soul grow, and which boss raises it (LevelCaps).
+            // How far this world lets the soul grow, and what raises it (LevelCaps): every boss of
+            // the list the world has not yet beaten.
             int level = player.GetModPlayer<EterniaLevelPlayer>().level;
             int cap = LevelCaps.Current();
             string breaker = LevelCaps.NextBreaker();
@@ -321,8 +322,8 @@ namespace Eternia.Content.NPCs
                 breaker.Length == 0
                     ? $"Your soul may grow to level {cap}, as far as any soul can."
                     : level >= cap
-                        ? $"Your soul has grown as far as this world allows (level {cap}). When {breaker} falls it grows again -- nothing you earn meanwhile is lost."
-                        : $"This world lets your soul grow to level {cap}. When {breaker} falls, the limit rises.",
+                        ? $"Your soul has grown as far as this world allows (level {cap}). Every boss this world has not yet beaten raises the limit -- {breaker} is the next -- and nothing you earn meanwhile is lost."
+                        : $"This world lets your soul grow to level {cap}. Every boss it has not yet beaten raises the limit; {breaker} is the next.",
                 120, 190, 255);
 
             string affinity = sub.DominantAffinityName();

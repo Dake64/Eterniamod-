@@ -126,8 +126,8 @@ namespace Eternia.Content.UI
 
                 string capHint =
                     next.Length == 0 ? "The highest level a soul can reach"
-                    : stored > 0 ? $"Defeat {next} to rise ({stored:N0} EXP kept)"
-                    : $"Defeat {next} to rise";
+                    : stored > 0 ? $"Beat {next} or any new boss ({stored:N0} EXP kept)"
+                    : $"Beat {next} or any new boss to rise";
 
                 EterniaUI.DrawCenteredText(
                     spriteBatch,

@@ -26,14 +26,26 @@ Equip the class Soul in an accessory slot to activate the class.
 - Killing enemies grants **EXP** while a class Soul is active. Each level gives **stat points** and
   **passive points**.
 - **Level caps (0.9):** a soul grows only as far as its world has gone. A new world caps you at
-  **level 10**, and the main road's bosses raise the cap the first time they fall in the world, in
-  any order: the Eye of Cthulhu +3, the Eater of Worlds or the Brain of Cthulhu +3, Skeletron +4
-  (**20 before the Wall**), the Wall of Flesh +10, each mechanical boss +5, Plantera +10, Golem +5,
-  the Lunatic Cultist +5 (**65 before the Moon Lord**); the Moon Lord opens the way to **100**. The
-  optional bosses (King Slime, the Queen Bee, Deerclops, the Queen Slime, Fishron, the Empress)
-  raise nothing. At the cap your EXP is **kept, not lost**: the bar says which boss raises it, and
-  when that boss falls you rise at once (**LIMIT BROKEN**). The Boss Codex remembers your level at
-  each first win.
+  **level 10**, and **every boss of the Boss Codex** raises the cap the first time it falls in the
+  world, in any order:
+
+  | Before the Wall | | After it | |
+  |---|---|---|---|
+  | King Slime | +2 | **the Wall of Flesh** | **+10** |
+  | **the Eye of Cthulhu** | **+3** | the Queen Slime | +3 |
+  | **the Eater of Worlds / the Brain of Cthulhu** | **+3** | Prototype-02 | +3 |
+  | the Queen Bee | +2 | **each mechanical boss** | **+5** |
+  | **Skeletron** | **+4** | **Plantera** | **+10** |
+  | Deerclops | +2 | **Golem** | **+5** |
+  | Prototype-01 | +2 | Duke Fishron / the Empress of Light | +4 each |
+  | | | **the Lunatic Cultist** | **+5** |
+  | | | **the Moon Lord** | **+13** |
+
+  The main road (in bold) makes **20 before the Wall** and **65 before the Moon Lord**; the
+  optional bosses add a bonus, and **every boss of the list makes 100**, the highest level. At the
+  cap your EXP is **kept, not lost**: the bar says LEVEL CAP and names the next boss, and when a
+  new boss falls you rise at once (**LIMIT BROKEN**). The Boss Codex remembers your level at each
+  first win.
 - Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**. The Soul page is your character
   sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
   affinities and where they point, your points) and what you are (offense, defense and mobility

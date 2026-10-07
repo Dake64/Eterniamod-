@@ -2,13 +2,15 @@ $ErrorActionPreference = "Stop"
 
 # THE LEVEL CAPS (2026-10-06). goober in #suggestions: "It would be cool if there were level caps
 # for different progression stages or for killing bosses for the first time." The owner chose
-# fixed caps tied to the bosses, no config option ("Planearlo, sin ajustes"), then "haz lo mas
-# recomendado": the main road's bosses raise the cap the first time they fall in the world, EXP
-# over the cap is kept (never lost) and paid out when the cap rises, and the Awakening waits for
-# level 20 as well as the Wall.
+# fixed caps tied to the bosses, no config option ("Planearlo, sin ajustes"), "haz lo mas
+# recomendado", and then the shape: "cada vez que mates a un boss de la lista o sea solo el primero
+# del mundo te quite tu level cap ... pero quiero que sea balanceado". Every boss of the Boss
+# Codex's list raises the cap the first time it falls in the world; a new world starts at 10 and
+# the whole list adds up to 100; EXP over the cap is kept (never lost) and paid out when the cap
+# rises; the Awakening waits for level 20 as well as the Wall.
 #
 # Part 1 compiles Content/Progression/LevelCapRules.cs (no Terraria types) and runs the table.
-# Part 2 checks that the game reads it where it must.
+# The rest checks that the game reads it where it must.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $c = Join-Path $repoRoot "Content"
@@ -52,44 +54,64 @@ static void EqS(string expected, string actual, string scenario)
     if (!string.Equals(expected, actual, StringComparison.Ordinal)) throw new Exception($"{scenario}: expected '{expected}', got '{actual}'");
 }
 
-// eye, evil, skeletron, wall, mechs, plantera, golem, cultist, moonLord
-Eq(10, LevelCapRules.For(false, false, false, false, 0, false, false, false, false), "a new world");
-Eq(13, LevelCapRules.For(true, false, false, false, 0, false, false, false, false), "the Eye of Cthulhu");
-Eq(16, LevelCapRules.For(true, true, false, false, 0, false, false, false, false), "the evil boss");
-Eq(20, LevelCapRules.For(true, true, true, false, 0, false, false, false, false), "Skeletron: the cap before the Wall");
-Eq(30, LevelCapRules.For(true, true, true, true, 0, false, false, false, false), "the Wall of Flesh");
-Eq(35, LevelCapRules.For(true, true, true, true, 1, false, false, false, false), "one mechanical boss");
-Eq(40, LevelCapRules.For(true, true, true, true, 2, false, false, false, false), "two mechanical bosses");
-Eq(45, LevelCapRules.For(true, true, true, true, 3, false, false, false, false), "all three mechanical bosses");
-Eq(45, LevelCapRules.For(true, true, true, true, 7, false, false, false, false), "a mech count past three counts three");
-Eq(55, LevelCapRules.For(true, true, true, true, 3, true, false, false, false), "Plantera");
-Eq(60, LevelCapRules.For(true, true, true, true, 3, true, true, false, false), "Golem");
-Eq(65, LevelCapRules.For(true, true, true, true, 3, true, true, true, false), "the Lunatic Cultist: the cap before the Moon Lord");
-Eq(100, LevelCapRules.For(true, true, true, true, 3, true, true, true, true), "the Moon Lord");
-Eq(100, LevelCapRules.For(false, false, false, false, 0, false, false, false, true), "the Moon Lord opens the last stretch whatever was skipped");
+var b = LevelCapRules.Bosses;
+int Mask(params string[] names)
+{
+    int m = 0;
+    foreach (string n in names)
+    {
+        int i = Array.FindIndex(b, x => x.Name == n);
+        if (i < 0) throw new Exception($"no boss named '{n}' on the list");
+        m |= 1 << i;
+    }
+    return m;
+}
+int Where(Func<LevelCapRules.Boss, bool> pick)
+{
+    int m = 0;
+    for (int i = 0; i < b.Length; i++) if (pick(b[i])) m |= 1 << i;
+    return m;
+}
 
-// Any order: the steps add up, they are not a ladder that a skipped boss blocks.
-Eq(20, LevelCapRules.For(false, false, false, true, 0, false, false, false, false), "the Wall alone");
-Eq(17, LevelCapRules.For(true, false, true, false, 0, false, false, false, false), "Eye + Skeletron, no evil boss");
+// The list: the Codex's bosses in its order, the Eater and the Brain as one step.
+EqS("King Slime | the Eye of Cthulhu | the Eater of Worlds or the Brain of Cthulhu | the Queen Bee | Skeletron | Deerclops | Prototype-01 | the Wall of Flesh | the Queen Slime | Prototype-02 | the Twins | the Destroyer | Skeletron Prime | Plantera | Golem | Duke Fishron | the Empress of Light | the Lunatic Cultist | the Moon Lord",
+    string.Join(" | ", b.Select(x => x.Name)), "the list, in the Codex's order");
+EqS("2 3 3 2 4 2 2 10 3 3 5 5 5 10 5 4 4 5 13", string.Join(" ", b.Select(x => x.Step)), "the steps");
 
-// The Awakening's level is the cap before the Wall.
-Eq(LevelCapRules.PromotionLevel, LevelCapRules.For(true, true, true, false, 0, false, false, false, false), "PromotionLevel = the pre-Wall cap");
-Eq(20, LevelCapRules.PromotionLevel, "the Awakening waits for level 20");
-Eq(100, LevelCapRules.MaxLevel, "the highest level");
+int all = (1 << b.Length) - 1;
+int wall = Mask("the Wall of Flesh");
+int moonLord = Mask("the Moon Lord");
+int road = Where(x => x.MainRoad);
+int preHardmode = Mask("King Slime", "the Eye of Cthulhu", "the Eater of Worlds or the Brain of Cthulhu", "the Queen Bee", "Skeletron", "Deerclops", "Prototype-01");
 
-// What raises it next.
-EqS("the Eye of Cthulhu", LevelCapRules.NextBreaker(false, false, false, false, 0, false, false, false, false), "next: the Eye");
-EqS("the Eater of Worlds or the Brain of Cthulhu", LevelCapRules.NextBreaker(true, false, false, false, 0, false, false, false, false), "next: the evil boss");
-EqS("Skeletron", LevelCapRules.NextBreaker(true, true, false, false, 0, false, false, false, false), "next: Skeletron");
-EqS("the Wall of Flesh", LevelCapRules.NextBreaker(true, true, true, false, 0, false, false, false, false), "next: the Wall");
-EqS("a mechanical boss", LevelCapRules.NextBreaker(true, true, true, true, 2, false, false, false, false), "next: a mech");
-EqS("Plantera", LevelCapRules.NextBreaker(true, true, true, true, 3, false, false, false, false), "next: Plantera");
-EqS("Golem", LevelCapRules.NextBreaker(true, true, true, true, 3, true, false, false, false), "next: Golem");
-EqS("the Lunatic Cultist", LevelCapRules.NextBreaker(true, true, true, true, 3, true, true, false, false), "next: the Cultist");
-EqS("the Moon Lord", LevelCapRules.NextBreaker(true, true, true, true, 3, true, true, true, false), "next: the Moon Lord");
-EqS("", LevelCapRules.NextBreaker(true, true, true, true, 3, true, true, true, true), "nothing after the Moon Lord");
-EqS("Eater/Brain", LevelCapRules.NextBreaker(true, false, false, false, 0, false, false, false, false, shortName: true), "short names for the EXP bar");
-EqS("a mech boss", LevelCapRules.NextBreaker(true, true, true, true, 0, false, false, false, false, shortName: true), "short mech name");
+Eq(10, LevelCapRules.For(0), "a new world");
+Eq(12, LevelCapRules.For(Mask("King Slime")), "King Slime alone");
+Eq(100, LevelCapRules.For(all), "the whole list adds up to exactly 100");
+Eq(90, b.Sum(x => x.Step), "the steps share 90 levels");
+
+// The main road keeps the stage bands; the optional bosses add a bonus on top.
+Eq(20, LevelCapRules.For(road & preHardmode), "the road before the Wall: the Awakening's level");
+Eq(LevelCapRules.PromotionLevel, LevelCapRules.For(road & preHardmode), "PromotionLevel = the road's cap before the Wall");
+Eq(28, LevelCapRules.For(preHardmode), "every boss before the Wall");
+Eq(30, LevelCapRules.For((road & preHardmode) | wall), "the road through the Wall");
+Eq(45, LevelCapRules.For((road & preHardmode) | wall | Mask("the Twins", "the Destroyer", "Skeletron Prime")), "the road through the mechanical bosses");
+Eq(65, LevelCapRules.For(road & ~moonLord), "the road before the Moon Lord");
+Eq(87, LevelCapRules.For(all & ~moonLord), "every boss but the Moon Lord");
+Eq(78, LevelCapRules.For(road), "the road through the Moon Lord");
+
+// No optional boss is worth more than a main-road boss of its stage, and none is worth a stage.
+foreach (var x in b.Where(x => !x.MainRoad)) if (x.Step > 4) throw new Exception($"{x.Name} is optional and worth {x.Step}: an optional boss adds a bonus, never a stage");
+
+// Any order: the steps add up, nothing blocks.
+Eq(20, LevelCapRules.For(wall), "the Wall alone");
+
+// What raises it next: the first boss of the list the world has not beaten.
+EqS("King Slime", LevelCapRules.NextBreaker(0), "next in a new world");
+EqS("the Eye of Cthulhu", LevelCapRules.NextBreaker(Mask("King Slime")), "next after King Slime");
+EqS("the Queen Bee", LevelCapRules.NextBreaker(Mask("King Slime", "the Eye of Cthulhu", "the Eater of Worlds or the Brain of Cthulhu")), "next skips nothing on the list");
+EqS("the Moon Lord", LevelCapRules.NextBreaker(all & ~moonLord), "next: the Moon Lord");
+EqS("", LevelCapRules.NextBreaker(all), "nothing once every boss has fallen");
+EqS("Eater/Brain", LevelCapRules.NextBreaker(Mask("King Slime", "the Eye of Cthulhu"), shortName: true), "short names for the EXP bar");
 
 Console.WriteLine("Level cap rules OK.");
 '@ | Set-Content -Path (Join-Path $tempRoot "Program.cs") -Encoding UTF8
@@ -108,24 +130,44 @@ finally {
 $registry = Read-Src "Passives\PassiveRegistry.cs"
 $branches = [ordered]@{}
 foreach ($m in [regex]::Matches($registry, 'new PassiveNode\(\s*"[^"]+",\s*"(?:[^"\\]|\\.)*",\s*(\d+),\s*"([^"]+)"')) {
-    $b = $m.Groups[2].Value
-    if (-not $branches.Contains($b)) { $branches[$b] = @() }
-    $branches[$b] += [int]$m.Groups[1].Value
+    $br = $m.Groups[2].Value
+    if (-not $branches.Contains($br)) { $branches[$br] = @() }
+    $branches[$br] += [int]$m.Groups[1].Value
 }
 $promotion = [int][regex]::Match($rules, 'PromotionLevel = (\d+);').Groups[1].Value
-foreach ($b in $branches.Keys) {
-    if ($b -eq "Elemental") { continue }
-    $head = ($branches[$b] | Select-Object -First 8 | Measure-Object -Sum).Sum
-    if ($head -ne $promotion - 1) { throw "The $b branch's first eight nodes cost $head; level $promotion gives $($promotion - 1) points. Keep the Awakening's level and the branch heads in step." }
+foreach ($br in $branches.Keys) {
+    if ($br -eq "Elemental") { continue }
+    $head = ($branches[$br] | Select-Object -First 8 | Measure-Object -Sum).Sum
+    if ($head -ne $promotion - 1) { throw "The $br branch's first eight nodes cost $head; level $promotion gives $($promotion - 1) points. Keep the Awakening's level and the branch heads in step." }
 }
 
-# --- 3. The world is read where every client has it --------------------------------------------
+# --- 3. THE LIST is the Codex's, and the world is read in its order ----------------------------
+
+$names = @([regex]::Matches($rules, 'new Boss\("([^"]+)",') | ForEach-Object { $_.Groups[1].Value })
+$codex = Read-Src "Progression\BossCodex.cs"
+$codexNames = @([regex]::Matches($codex, 'new BossCodexEntry\([^,]+,\s*"([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -notmatch 'Eternal' })
+foreach ($n in $codexNames) {
+    $plain = $n -replace '^The ', ''
+    if (-not ($names | Where-Object { $_ -match [regex]::Escape($plain) })) { throw "The Codex's '$n' is missing from the level-cap list: the list IS the Codex's." }
+}
 
 $caps = Read-Src "Progression\LevelCaps.cs"
-foreach ($flag in @('NPC\.downedBoss1', 'NPC\.downedBoss2', 'NPC\.downedBoss3', 'Main\.hardMode', 'NPC\.downedMechBoss1', 'NPC\.downedMechBoss2', 'NPC\.downedMechBoss3', 'NPC\.downedPlantBoss', 'NPC\.downedGolemBoss', 'NPC\.downedAncientCultist', 'NPC\.downedMoonlord')) {
-    if ($caps -notmatch $flag) { throw "LevelCaps must read the world flag $flag (per world, like MechanicTier)." }
+$flagFor = [ordered]@{
+    "King Slime" = 'NPC\.downedSlimeKing'; "the Eye of Cthulhu" = 'NPC\.downedBoss1'
+    "the Eater of Worlds or the Brain of Cthulhu" = 'NPC\.downedBoss2'; "the Queen Bee" = 'NPC\.downedQueenBee'
+    "Skeletron" = 'NPC\.downedBoss3'; "Deerclops" = 'NPC\.downedDeerclops'
+    "Prototype-01" = 'EterniaDownedBosses\.DownedPrototype01'; "the Wall of Flesh" = 'Main\.hardMode'
+    "the Queen Slime" = 'NPC\.downedQueenSlime'; "Prototype-02" = 'EterniaDownedBosses\.DownedPrototype02'
+    "the Twins" = 'NPC\.downedMechBoss2'; "the Destroyer" = 'NPC\.downedMechBoss1'; "Skeletron Prime" = 'NPC\.downedMechBoss3'
+    "Plantera" = 'NPC\.downedPlantBoss'; "Golem" = 'NPC\.downedGolemBoss'; "Duke Fishron" = 'NPC\.downedFishron'
+    "the Empress of Light" = 'NPC\.downedEmpressOfLight'; "the Lunatic Cultist" = 'NPC\.downedAncientCultist'; "the Moon Lord" = 'NPC\.downedMoonlord'
 }
-if ($caps -match 'downedSlimeKing|downedQueenBee|downedDeerclops|downedQueenSlime|downedFishron|downedEmpressOfLight') { throw "The optional bosses raise no cap: nobody has to fight them to grow." }
+$read = @([regex]::Matches($caps, '\(\) => ([A-Za-z.0-9]+),\s*// ([^\r\n]+)') | ForEach-Object { @{ Flag = $_.Groups[1].Value; Name = $_.Groups[2].Value.Trim() } })
+if ($read.Count -ne $names.Count) { throw "LevelCaps reads $($read.Count) flags for $($names.Count) bosses on the list." }
+for ($i = 0; $i -lt $names.Count; $i++) {
+    if ($read[$i].Name -ne $names[$i]) { throw "LevelCaps flag $i is commented '$($read[$i].Name)' but the list's boss $i is '$($names[$i])': keep the same order." }
+    if ($read[$i].Flag -notmatch ('^' + $flagFor[$names[$i]] + '$')) { throw "'$($names[$i])' must be read from $($flagFor[$names[$i]]), not $($read[$i].Flag)." }
+}
 
 # --- 4. EXP over the cap is kept, and paid out when the cap rises -----------------------------
 
@@ -154,11 +196,11 @@ if ($sub -notmatch 'ResolveSubclass\(\s*soulPlayer\.ActiveSoul,\s*awakened,') { 
 # --- 6. Everyone who shows the level shows the cap ------------------------------------------
 
 $expBar = Read-Src "UI\ExpBarUI.cs"
-if ($expBar -notmatch 'bool capped = levelPlayer\.AtCap;' -or $expBar -notmatch 'LEVEL CAP' -or $expBar -notmatch 'LevelCaps\.NextBreaker\(shortName: true\)' -or $expBar -notmatch 'EXP kept') { throw "The EXP bar shows LEVEL CAP, the boss that raises it and the EXP kept." }
+if ($expBar -notmatch 'bool capped = levelPlayer\.AtCap;' -or $expBar -notmatch 'LEVEL CAP' -or $expBar -notmatch 'LevelCaps\.NextBreaker\(shortName: true\)' -or $expBar -notmatch 'or any new boss' -or $expBar -notmatch 'EXP kept') { throw "The EXP bar shows LEVEL CAP, that any new boss raises it (naming the next) and the EXP kept." }
 
 $eternal = Read-Src "NPCs\EternalNPC.cs"
-if ($eternal -notmatch 'This world lets your soul grow to level \{cap\}' -or $eternal -notmatch 'nothing you earn meanwhile is lost' -or $eternal -notmatch 'At level \{LevelCapRules\.PromotionLevel\} you will awaken as \{predicted\}' -or $eternal -notmatch 'but your soul is too young to awaken') {
-    throw "The Eternal says how far the soul can grow, what raises it, and that the Awakening waits for level 20."
+if ($eternal -notmatch 'This world lets your soul grow to level \{cap\}' -or $eternal -notmatch 'Every boss it has not yet beaten raises the limit' -or $eternal -notmatch 'nothing you earn meanwhile is lost' -or $eternal -notmatch 'At level \{LevelCapRules\.PromotionLevel\} you will awaken as \{predicted\}' -or $eternal -notmatch 'but your soul is too young to awaken') {
+    throw "The Eternal says how far the soul can grow, that every boss not yet beaten raises it, and that the Awakening waits for level 20."
 }
 
 $soulUi = Read-Src "UI\SoulUI.cs"
@@ -175,4 +217,4 @@ if ($log -notmatch 'if \(record\.Kills == 0\)\s*\{\s*record\.FirstKillLevel = Pl
 $logUi = Read-Src "UI\BossLogUI.cs"
 if ($logUi -notmatch 'first at Lv\.\{record\.FirstKillLevel\}') { throw "The boss card shows the level of your first win." }
 
-Write-Host "Level caps source smoke test passed (10 / 20 before the Wall / 30 / 45 / 65 / 100; the Awakening at level $promotion)."
+Write-Host "Level caps source smoke test passed ($($names.Count) bosses on the list: 10 at first, 20 on the road before the Wall, 100 with every boss; the Awakening at level $promotion)."

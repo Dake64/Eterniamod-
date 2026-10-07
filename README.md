@@ -25,10 +25,10 @@ The guides below are the Spanish originals.*
   la presa que marcas con la Q y el Ojo de Halcón, en el que cada flecha es un Disparo Perfecto),
   rehecho entero con las ideas del dueño y con la caza equilibrada en peleas simuladas el
   03-10-2026. Los dos llegan en la 0.8. Lo que haya que arreglar lo dirán quienes los jueguen.
-- 🧭 **Topes de nivel (0.9):** tu alma crece hasta donde llegó tu mundo -- nivel 10 al empezar, 20
-  antes del Muro, 65 antes de Moon Lord, 100 después; cada jefe principal sube el tope la primera
-  vez que cae. La EXP en el tope se guarda, no se pierde. La subclase despierta con el Muro **y** el
-  nivel 20.
+- 🧭 **Topes de nivel (0.9):** tu alma crece hasta donde llegó tu mundo -- nivel 10 al empezar, y
+  cada jefe del Códice sube el tope la primera vez que cae en el mundo (de +2 el Rey Slime a +13
+  Moon Lord): 20 antes del Muro y 65 antes de Moon Lord por el camino principal, 100 con todos. La
+  EXP en el tope se guarda, no se pierde. La subclase despierta con el Muro **y** el nivel 20.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).
