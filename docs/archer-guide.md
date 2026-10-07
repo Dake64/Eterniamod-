@@ -39,7 +39,7 @@ descansa → otra vez.**
 ## 2. Cómo te conviertes en Arquero
 
 **Antes de hardmode NO eres Arquero** — eres un Ranger base. Te conviertes al **matar el Muro de
-Carne**, y la subclase la decide tu **afinidad más alta** entre las del Ranger (Energy, **Bow**,
+Carne con nivel 20**, y la subclase la decide tu **afinidad más alta** entre las del Ranger (Energy, **Bow**,
 Gun, Music).
 
 - Para salir Arquero, tu **afinidad Bow** debe ser la mayor.
@@ -286,7 +286,7 @@ que dura, y la barra no se llena mientras corre.
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Arquero** y recibes el **Longbow (36 / 26 t)** y 250
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Arquero** y recibes el **Longbow (36 / 26 t)** y 250
 > flechas de madera. Aquí empiezan la presa, el Ojo de Halcón y la otra mitad de los nodos.
 
 ---

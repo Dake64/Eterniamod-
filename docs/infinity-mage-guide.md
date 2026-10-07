@@ -48,7 +48,7 @@ Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 ## 2. Cómo te conviertes en Mago del Infinito
 
 **Antes de hardmode NO eres Mago del Infinito** — eres un Mago base. Te conviertes al **matar
-el Muro de Carne**, y la subclase la decide tu **afinidad más alta** entre las del Mago
+el Muro de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta** entre las del Mago
 (Elemental, Curse, **Infinity**, Shadow, Arcane).
 
 - Para salir Mago del Infinito, tu **afinidad de Infinity** debe ser la mayor.
@@ -345,7 +345,7 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Mago del Infinito** y recibes el **Infinity Tome (26 /
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago del Infinito** y recibes el **Infinity Tome (26 /
 > 18 t, 8 de maná)**: barato y rápido, llena el pozo por ritmo. Aquí empiezan el pozo, la Q y la
 > otra mitad de los nodos del fondo de la rama.
 

@@ -18,7 +18,7 @@ opening a Gate.
 - **Pre-hardmode** any Warrior with fists builds Combo, **and the Combo branch already works** from
   the first point (damage, speed and movement per point, cap, window, retention): the points you
   put in to become a Fighter pay from day one, like the Bleed ones. The subclass exists from the
-  Wall of Flesh (dominant affinity: **Combo**) and adds the **Finisher** (the Remate) and the
+  Wall of Flesh and level 20 (dominant affinity: **Combo**) and adds the **Finisher** (the Remate) and the
   chain that learns to hold.
 - **Distance rules:** the punch deals 100% point-blank (**≤ 10 tiles**), 80% close (≤ 20), 65% at
   mid range (≤ 35) and 50% beyond. Hitting **close** is the style.
@@ -268,7 +268,7 @@ After that, **Power** (+0.25% damage per point).
 | **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 wood) | Revenite | + Obsidian Shield | The hands come to you: hit them; the head only when it spins close. Bloodfeast's life steal makes up for the punishment of fighting up close |
 | **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings if you have them | Slow and standing: the fist's ideal scenario. Step out of its ice spikes and come back |
 | **Prototype-01** (the mod's boss) | Bloodfeast (24) or Molten (20) | Revenite (the mod's pre-HM top) or **Steelbound** (23 def; its +3 top and +1 s of window already count) | Feral Claws, Cross Necklace, boots + balloon | **Summon:** Corrupted Soul Core — the Eternal sells it for 3 gold, or 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Three phases: hit it when it closes in, back off from the core when it pulses. **Loot:** Prototype Core, Soul Alloy, **Soulforged Sabre (30)** and the **Prototype Learning Module** (+5% EXP forever, one per character) |
-| **Wall of Flesh** 🔓 | **Bloodfeast (24)** with the chain at the top (+40% with Combo Instinct and Limit Breaker) hits like the **Soulforged Sabre (30)**, which is a sword and doesn't build Combo; if your chain keeps getting split, the sword | Steelbound or Revenite | Wings, Feral Claws, Rage and Lifeforce potions | Build the bridge. When it dies, if your dominant affinity is Combo: **you become a Fighter**, get the **Training Gauntlet (34)** and your Combo **awakens** |
+| **Wall of Flesh** 🔓 | **Bloodfeast (24)** with the chain at the top (+40% with Combo Instinct and Limit Breaker) hits like the **Soulforged Sabre (30)**, which is a sword and doesn't build Combo; if your chain keeps getting split, the sword | Steelbound or Revenite | Wings, Feral Claws, Rage and Lifeforce potions | Build the bridge. When it dies, if your dominant affinity is Combo and you're level 20: **you become a Fighter**, get the **Training Gauntlet (34)** and your Combo **awakens** |
 
 ## 10. Hardmode bosses — boss by boss
 

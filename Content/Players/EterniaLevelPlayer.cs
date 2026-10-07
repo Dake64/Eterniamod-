@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
+using Eternia.Content.Progression;
 using Eternia.Content.UI;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -73,12 +74,72 @@ namespace Eternia.Content.Players
 
             currentExp += amount;
 
-            while (currentExp >= expToNextLevel)
+            // THE LEVEL CAP (LevelCaps, 2026-10-06): a soul grows only as far as its world has
+            // gone. At the cap the EXP is KEPT -- the bar fills and waits -- and the boss that
+            // raises the cap pays it out as levels (PostUpdate). An endless grind must not wrap
+            // the int.
+            if (currentExp < 0 || currentExp > LevelCapRules.MaxStoredExp)
+            {
+                currentExp = LevelCapRules.MaxStoredExp;
+            }
+
+            GrowToCap();
+
+            return true;
+        }
+
+        // Every level the EXP pays for, up to the world's cap.
+        private void GrowToCap()
+        {
+            int cap = LevelCaps.Current();
+
+            while (currentExp >= expToNextLevel && level < cap)
             {
                 LevelUp();
             }
+        }
 
-            return true;
+        // At the world's cap: the EXP bar holds full and says which boss raises it.
+        public bool AtCap => level >= LevelCaps.Current();
+
+        // At the cap every point of EXP is kept for the next boss: the whole bar's worth.
+        public int StoredExp => AtCap ? currentExp : 0;
+
+        // The cap as this player last saw it, so the boss that raises it is announced once.
+        private int knownCap;
+
+        public override void OnEnterWorld()
+        {
+            knownCap = LevelCaps.Current();
+            GrowToCap();
+        }
+
+        // A boss fell and the world's cap rose: LIMIT BROKEN, and the kept EXP becomes levels at
+        // once (the banner gathers them). Only the owner's client: the level lives there.
+        public override void PostUpdate()
+        {
+            if (Player.whoAmI != Main.myPlayer)
+            {
+                return;
+            }
+
+            int cap = LevelCaps.Current();
+
+            if (cap == knownCap)
+            {
+                return;
+            }
+
+            bool rose = knownCap > 0 && cap > knownCap;
+            knownCap = cap;
+
+            if (!rose)
+            {
+                return;
+            }
+
+            LevelUpBannerUI.ShowLimitBreak(cap);
+            GrowToCap();
         }
 
         private void LevelUp()

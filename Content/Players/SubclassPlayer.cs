@@ -66,12 +66,25 @@ namespace Eternia.Content.Players
             var soulPlayer =
                 Player.GetModPlayer<EterniaPlayer>();
 
+            string locked =
+                GetLockedPromotion(soulPlayer.ActiveSoul);
+
+            // THE AWAKENING WAITS FOR LEVEL 20 as well as the Wall (LevelCapRules.PromotionLevel,
+            // 2026-10-06): the soul must be grown enough to take its path -- 19 passive points,
+            // the head of a branch. A promotion already locked stays as it is (saves from before
+            // the rule, a reforged soul): the gate only stops a NEW one. Remote copies never see
+            // the level (nothing syncs it) and take the lock from the owner's packet, as always.
+            bool awakened =
+                Main.hardMode &&
+                (ClassPromotionRules.IsPromotionForSoul(soulPlayer.ActiveSoul, locked) ||
+                 Player.GetModPlayer<EterniaLevelPlayer>().level >= LevelCapRules.PromotionLevel);
+
             CurrentSubclass =
                 ClassPromotionRules.ResolveSubclass(
                     soulPlayer.ActiveSoul,
-                    Main.hardMode,
+                    awakened,
                     CreateAffinitySnapshot(stats),
-                    GetLockedPromotion(soulPlayer.ActiveSoul));
+                    locked);
 
             string baseClass =
                 ClassPromotionRules.GetBaseClassName(

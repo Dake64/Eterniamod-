@@ -36,16 +36,35 @@ namespace Eternia.Content.UI
             remainingTicks = DisplayTicks;
         }
 
+        // The world's level cap rose (LevelCaps, 2026-10-06): the banner says LIMIT BROKEN, and
+        // the levels the kept EXP buys in the same breath land on it (Show gathers them while
+        // it is up). 0 = an ordinary level-up banner.
+        private static int limitCap;
+
+        public static void ShowLimitBreak(int cap)
+        {
+            if (remainingTicks <= 0)
+            {
+                pendingStats = 0;
+                pendingPassives = 0;
+                bannerLevel = 0;
+            }
+
+            limitCap = cap;
+            remainingTicks = DisplayTicks;
+        }
+
         public override void Unload()
         {
             remainingTicks = 0;
+            limitCap = 0;
         }
 
         public override void UpdateUI(GameTime gameTime)
         {
-            if (remainingTicks > 0)
+            if (remainingTicks > 0 && --remainingTicks == 0)
             {
-                remainingTicks--;
+                limitCap = 0;
             }
         }
 
@@ -130,24 +149,32 @@ namespace Eternia.Content.UI
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                "LEVEL UP!",
+                limitCap > 0 ? "LIMIT BROKEN" : "LEVEL UP!",
                 new Rectangle(panel.X, panel.Y + 12, panel.Width, 30),
                 accent * alpha,
                 0.95f);
 
+            string levelLine =
+                limitCap <= 0 ? $"Level {bannerLevel}"
+                : bannerLevel > 0 ? $"Level {bannerLevel}  -  your soul can grow to {limitCap}"
+                : $"Your soul can grow to level {limitCap}";
+
             EterniaUI.DrawCenteredText(
                 spriteBatch,
-                $"Level {bannerLevel}",
+                levelLine,
                 new Rectangle(panel.X, panel.Y + 44, panel.Width, 24),
                 Color.White * alpha,
                 0.7f);
 
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
-                $"+{pendingStats} Stats      +{pendingPassives} Passives",
-                new Rectangle(panel.X, panel.Y + 68, panel.Width, 22),
-                new Color(150, 255, 150) * alpha,
-                0.6f);
+            if (pendingStats > 0 || pendingPassives > 0)
+            {
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    $"+{pendingStats} Stats      +{pendingPassives} Passives",
+                    new Rectangle(panel.X, panel.Y + 68, panel.Width, 22),
+                    new Color(150, 255, 150) * alpha,
+                    0.6f);
+            }
 
             return true;
         }

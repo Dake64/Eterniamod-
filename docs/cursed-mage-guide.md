@@ -75,7 +75,7 @@ vuelva.**
 ## 2. Cómo te conviertes en Mago Maldito
 
 **Antes de hardmode NO eres Mago Maldito** — eres un Mago base. Te conviertes al **matar el Muro
-de Carne**, y la subclase la decide tu **afinidad más alta** entre las del Mago (Elemental,
+de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta** entre las del Mago (Elemental,
 **Curse**, Infinity, Shadow, Arcane).
 
 - Para salir Mago Maldito, tu **afinidad de Curse** debe ser la mayor.
@@ -438,7 +438,7 @@ Corrupción, su velocidad y su Energía los 10 s que tarda en volver.
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (28
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Mago Maldito** y recibes el **Cursed Apprentice Tome (28
 > / 20 t, 3 de Energía)**. Aquí empiezan la Corrupción (tus accesorios malditos despiertan), el
 > Burst y la otra mitad de los nodos.
 

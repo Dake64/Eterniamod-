@@ -39,7 +39,7 @@ para llenar la Guardia → clavar el Bastión → devolverlo todo de golpe en un
 ## 2. Cómo te conviertes en Guardián
 
 **Antes de hardmode NO eres Guardián** — eres un Guerrero base. Te conviertes al **matar el Muro
-de Carne**, y la subclase la decide tu **afinidad más alta**.
+de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta**.
 
 - Para salir Guardián, tu **afinidad de Defensa** debe ser la mayor.
 - La subes gastando puntos de pasiva en la **rama de Defensa**.
@@ -336,7 +336,7 @@ segunda copia no se puede usar y solo sirve para otro jugador o para venderla.
 **El Muro:** camina hacia atrás con el escudo en alto pegado a la boca; los Hungry mueren solos
 dentro del aura y cada uno que entra alimenta las astillas, ascuas o estrellas de tu firma.
 
-> 🛡️ **Al matar el Muro te conviertes en Guardián** y recibes el **Training Shield (30 / 15 t,
+> 🛡️ **Al matar el Muro con nivel 20 te conviertes en Guardián** y recibes el **Training Shield (30 / 15 t,
 > DISCIPLINE)** — tu arma insignia, la que enseña el Bastión. Aquí empiezan la Guardia, la Q y el
 > reflejo, y el aura gana su cuarto extra. Desde aquí, la defensa que llevas puesta cuenta tres
 > veces: aura, suelo de la Represalia y reflejo.

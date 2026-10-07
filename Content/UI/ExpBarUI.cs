@@ -1,4 +1,5 @@
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 using Eternia.Content.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -30,6 +31,12 @@ namespace Eternia.Content.UI
             int passivePoints = levelPlayer.passivePoints;
             bool hasPoints = statPoints > 0 || passivePoints > 0;
 
+            // At the world's level cap (LevelCaps, 2026-10-06) the bar holds full, and the line
+            // under it says which boss raises the cap and how much EXP waits for it. The points
+            // hint keeps that line when there are points to spend: it is the thing to do now.
+            bool capped = levelPlayer.AtCap;
+            bool hasHint = hasPoints || capped;
+
             Color accent =
                 Color.DeepSkyBlue;
 
@@ -37,7 +44,7 @@ namespace Eternia.Content.UI
             // ammo columns (EterniaUI.TryGetTopRowPanel); when even that has no room, not at all.
             bool compact = EterniaUI.TopStripsCompact;
 
-            int height = compact ? (hasPoints ? 64 : 44) : (hasPoints ? 82 : 56);
+            int height = compact ? (hasHint ? 64 : 44) : (hasHint ? 82 : 56);
 
             if (!EterniaUI.TryGetTopRowPanel(
                     compact ? 272 : 368,
@@ -53,11 +60,15 @@ namespace Eternia.Content.UI
             EterniaUI.DrawPanel(spriteBatch, panel, accent, 0.82f);
 
             float progress =
-                (float)levelPlayer.currentExp /
-                System.Math.Max(1, levelPlayer.expToNextLevel);
+                capped
+                    ? 1f
+                    : (float)levelPlayer.currentExp /
+                        System.Math.Max(1, levelPlayer.expToNextLevel);
 
             string label =
-                $"Level {levelPlayer.level}   {levelPlayer.currentExp}/{levelPlayer.expToNextLevel} EXP";
+                capped
+                    ? $"Level {levelPlayer.level}   LEVEL CAP"
+                    : $"Level {levelPlayer.level}   {levelPlayer.currentExp}/{levelPlayer.expToNextLevel} EXP";
 
             EterniaUI.DrawProgressBar(
                 spriteBatch,
@@ -105,6 +116,26 @@ namespace Eternia.Content.UI
                         ? new Rectangle(panel.X, panel.Y + 36, panel.Width, 22)
                         : new Rectangle(panel.X, panel.Y + 48, panel.Width, 24),
                     hintColor,
+                    compact ? 0.48f : 0.56f);
+            }
+            else if (capped)
+            {
+                // The short boss names keep the line inside the compact strip.
+                string next = LevelCaps.NextBreaker(shortName: true);
+                int stored = levelPlayer.StoredExp;
+
+                string capHint =
+                    next.Length == 0 ? "The highest level a soul can reach"
+                    : stored > 0 ? $"Defeat {next} to rise ({stored:N0} EXP kept)"
+                    : $"Defeat {next} to rise";
+
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    capHint,
+                    compact
+                        ? new Rectangle(panel.X, panel.Y + 36, panel.Width, 22)
+                        : new Rectangle(panel.X, panel.Y + 48, panel.Width, 24),
+                    new Color(150, 205, 255),
                     compact ? 0.48f : 0.56f);
             }
         }

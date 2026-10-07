@@ -47,7 +47,7 @@ missiles with Q → eight seconds of missiles of your element → ride what it l
 ## 2. How you become an Elementalist
 
 **Before hardmode you are NOT an Elementalist** — you're a base Mage. You become one by **killing
-the Wall of Flesh**, and the subclass is decided by your **highest affinity** among the Mage's
+the Wall of Flesh at level 20**, and the subclass is decided by your **highest affinity** among the Mage's
 (**Elemental**, Curse, Infinity, Shadow, Arcane).
 
 - To come out an Elementalist, your **Elemental affinity** must be the highest.
@@ -399,7 +399,7 @@ lasts what it lasts, whether you cast or not, and the Link doesn't fill while it
 soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
 10 Damaged Circuit. It's the close of pre-hardmode.
 
-> ✨ **When you kill the Wall you become an Elementalist** and receive the **Elemental Apprentice
+> ✨ **When you kill the Wall at level 20 you become an Elementalist** and receive the **Elemental Apprentice
 > Staff (66 / 20 t, 8 mana)**, which fires your element. Here your element, the Link, the infusion
 > and the other half of the nodes begin.
 

@@ -14,7 +14,7 @@ Ejecución** que revienta a todo lo que sangra a tu alrededor.
 ## 2. Cómo te conviertes en Espadachín
 
 **Antes de hardmode NO eres Espadachín** — eres un Guerrero base. Te conviertes al **matar el
-Muro de Carne**, y la subclase la decide tu **afinidad más alta**.
+Muro de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta**.
 
 - Para salir Espadachín, tu **afinidad de Sangrado** debe ser la mayor.
 - La subes gastando puntos de pasiva en la **rama de Sangrado**.
@@ -215,7 +215,7 @@ enemigos de la Mazmorra) + 6 Energy Crystal (1/4 de las Cabezas de Meteorito) + 
 Cristal de Vida y te da **+5 % de experiencia para siempre**. Es **uno por personaje**: la segunda
 copia no se puede usar (lo dice su tooltip) y solo sirve para otro jugador o para venderla.
 
-> 🩸 **Al matar el Muro te conviertes en Espadachín** y recibes la **Bloodletter Blade (30)** — tu
+> 🩸 **Al matar el Muro con nivel 20 te conviertes en Espadachín** y recibes la **Bloodletter Blade (30)** — tu
 > arma insignia. Aquí empiezan el Rastro Carmesí y la Q. Desde aquí, una espada que **sangra**
 > siempre vale más que una que pega un poco más y no sangra (el Sabre): el Rastro se paga con
 > heridas abiertas.

@@ -17,6 +17,44 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-06 - Topes de nivel y el Despertar a nivel 20 (la sugerencia de goober), rama level-caps
+
+- Objetivo: goober en #suggestions ("level caps for different progression stages or for killing
+  bosses for the first time"); el dueño: "Planearlo, sin ajustes" (topes fijos, sin opción de
+  configuración), "me gustaría que a tal nivel y después de derrotar el muro de carne desbloquees la
+  subclase" y, sobre la propuesta, "haz lo más recomendado". En la rama `level-caps` (worktree
+  aparte) porque la 0.8 aún no se publica y en Discord se dijo que esto no entra en ella: abre la
+  0.9 (build.txt, las dos descripciones, changelog.txt). Se fusiona después de publicar y anunciar
+  la 0.8.
+- Archivos principales: `LevelCapRules` (nuevo, sin tipos de Terraria: la tabla y el nivel del
+  Despertar), `LevelCaps` (nuevo: lee las banderas del mundo), `EterniaLevelPlayer` (el tope, la
+  EXP guardada, LIMIT BROKEN), `LevelUpBannerUI`, `ExpBarUI`, `SubclassPlayer` (el Despertar a
+  nivel 20), `EternalNPC`, `SoulUI`, `BossLogPlayer` y `BossLogUI` (el nivel del primer triunfo),
+  `tests/LevelCapsSourceSmokeTest.ps1` (nuevo: compila las reglas y las corre), las guías ES + EN,
+  la guía de progresión, README y las notas de la 0.9.
+- Cambios:
+  - Topes por mundo (las banderas de vanilla, como los niveles de los monstruos): 10 al empezar;
+    Ojo +3, Devorador/Cerebro +3, Skeletron +4 (20 antes del Muro); Muro +10, cada mecánico +5,
+    Plantera +10, Golem +5, Sectario +5 (65 antes de Moon Lord); Moon Lord abre hasta 100. Se
+    suman en cualquier orden; los opcionales no cuentan.
+  - En el tope la EXP se guarda (no se pierde; tope de int a mil millones): la barra dice LEVEL CAP,
+    qué jefe lo sube y cuánta EXP espera; al caer el jefe, LIMIT BROKEN y subes de golpe (un solo
+    aviso que junta los niveles). Nadie pierde niveles.
+  - El Despertar pide el Muro y nivel 20: 19 puntos = los primeros ocho nodos de cualquier rama
+    (todas cuestan 19 salvo la Elemental, en abanico; el test lo comprueba). Una promoción ya fijada
+    se queda; las copias remotas siguen tomando la promoción del paquete del dueño (el nivel no se
+    sincroniza). Arregla que un personaje nuevo en un mundo hardmode ascendiera con su primer punto.
+  - El Eternal dice hasta dónde crece tu alma y qué lo sube, y que despiertas a nivel 20; la hoja de
+    personaje lo muestra; el Códice guarda tu nivel en cada primer triunfo (para afinar los topes con
+    datos reales).
+- Verificación: compila (solo el aviso de siempre); 181/181 tests; mutaciones atrapadas 16/16.
+- Pendientes/riesgos: sin jugar. Los números de los topes son una primera propuesta: con el Códice
+  se verá a qué nivel llega la gente a cada jefe. Con 1 punto por nivel y estos topes, en la pelea
+  con Moon Lord hay como mucho 64 puntos de pasiva: las simulaciones de balance suponían más nodos
+  ahí (p. ej. el Peleador con su keystone) -- volver a correrlas con árboles topados o decidir 2
+  puntos por nivel en hardmode. Al publicar la 0.9: responder en el hilo "Level caps" (borrador en
+  docs/discord-posts/2026-10-06-level-caps.md).
+
 ## 2026-10-03 - El Peleador: las Puertas balanceadas en peleas simuladas (el reporte de #suggestions)
 
 - Objetivo: el dueño: "ahora puedes atender en el discord lo suggestions y ver cuales ya se

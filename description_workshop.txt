@@ -47,7 +47,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.8) -- what works, honestly
+STATE OF THE MOD (0.9) -- what works, honestly
 - READY: SEVEN subclasses: three Warrior, three Mage and the Archer. The SWORDSMAN (Crimson Trail, the bleed
   subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
@@ -75,24 +75,16 @@ STATE OF THE MOD (0.8) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.9 (2026-10-06)
+- LEVEL CAPS (suggested in the Discord): your soul grows only as far as your world has gone -- 10
+  at first, 20 before the Wall of Flesh, 65 before the Moon Lord, 100 after. Each main boss raises
+  the cap the first time it falls; the optional ones don't count. EXP at the cap is KEPT, and paid
+  out the moment the boss falls (LIMIT BROKEN).
+- The AWAKENING waits for level 20 as well as the Wall. The Boss Codex remembers your level at each
+  first win.
 0.8 (2026-10-03)
-- The ELEMENTALIST and the ARCHER are FINISHED, reworked and balanced in simulated fights: seven
-  subclasses are ready. Tell us in the Discord what still needs fixing.
-- ELEMENTALIST: ONE element, chosen by the tree -- the chain you feed most: Fire, Water, Wind or
-  Earth (no more switching; the points come back). NEW SKILL, the INFUSION: every spell fills
-  your ELEMENTAL LINK; at 100 the key infuses your missiles for 8 s -- the INFERNO's explode, the
-  TIDAL WAVE's freeze and heal, the CYCLONE's seek, the EARTHQUAKE's shatter; the staves AWAKEN.
-  Every elemental staff is unique, at 0.85x to 1x the vanilla weapon of its stage.
-- ARCHER: NEW SKILL, THE HUNT -- the key MARKS YOUR PREY (your arrows hit it harder, every one
-  that strikes it fills Concentration, the mark jumps when it falls) and, at a full bar, opens
-  the HAWK'S EYE: 5 s in which every arrow is a Perfect Shot that bends toward your prey. The Bow
-  branch written to its keystone, LEGEND OF THE HUNT; Stalker, Hawkeye Garb and Sunhawk; the
-  hunt accessories fuse up to the Covenant of the Hunt; the sixteen bows at 0.85x to 1x the
-  vanilla bow of their stage (they ran from 0.5x to 2.4x).
-- FIGHTER balanced in simulated fights: the GATES never closed (+83% to +136%). Now a window --
-  the first sacrifice sets the clock, every gate on top adds a second, they rest 10 s after --
-  weaker at first, growing after Plantera, the Moon Lord and with the Titanfist: +24% to about
-  +95%. The Hallowed Knuckles' burst no longer hits its target twice.
+- The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
+  infusion; the hunt; the Fighter's gates balanced. Full notes on GitHub.
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon. Full notes on GitHub.

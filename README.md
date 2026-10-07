@@ -11,7 +11,7 @@ mecánica, su arsenal y su forma de ganar poder.
 [Elementalist](docs/en/elementalist-guide.md) and [Archer](docs/en/archer-guide.md) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
-## Estado (0.8)
+## Estado (0.9)
 
 - ✅ **Terminadas:** las tres del Guerrero: el **Espadachín** (Rastro Carmesí, el de sangrado),
   probado de principio a fin; el **Peleador** (Combo, el de las Puertas), jugado y afinado en vivo el
@@ -25,6 +25,10 @@ The guides below are the Spanish originals.*
   la presa que marcas con la Q y el Ojo de Halcón, en el que cada flecha es un Disparo Perfecto),
   rehecho entero con las ideas del dueño y con la caza equilibrada en peleas simuladas el
   03-10-2026. Los dos llegan en la 0.8. Lo que haya que arreglar lo dirán quienes los jueguen.
+- 🧭 **Topes de nivel (0.9):** tu alma crece hasta donde llegó tu mundo -- nivel 10 al empezar, 20
+  antes del Muro, 65 antes de Moon Lord, 100 después; cada jefe principal sube el tope la primera
+  vez que cae. La EXP en el tope se guarda, no se pierde. La subclase despierta con el Muro **y** el
+  nivel 20.
 - 🔶 **En proceso:** todas las demás subclases. Se pueden jugar, pero están sin terminar y sin
   balancear, y van a cambiar. El Eternal te avisa cuando tu alma se inclina hacia una.
 - ⚠️ **Multijugador:** experimental (el netcode está, falta probarlo con dos clientes).

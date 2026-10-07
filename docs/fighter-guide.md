@@ -18,7 +18,7 @@ en daño, velocidad y movimiento, y lo **gasta** en abrir una Puerta.
 - **Pre-hardmode** cualquier Guerrero con puños construye Combo, **y la rama de Combo ya funciona**
   desde el primer punto (daño, velocidad y movimiento por punto, tope, ventana, conservación): los
   puntos que metes para volverte Peleador pagan desde el día uno, como los de Sangrado. La
-  subclase existe desde el Muro de Carne (afinidad dominante: **Combo**) y añade el **Remate** y
+  subclase existe desde el Muro de Carne y el nivel 20 (afinidad dominante: **Combo**) y añade el **Remate** y
   la cadena que aprende a aguantar.
 - **Distancia manda:** el puñetazo hace el 100 % a bocajarro (**≤ 10 bloques**), 80 % cerca
   (≤ 20), 65 % a media distancia (≤ 35) y 50 % más lejos. Pegar **cerca** es el estilo.
@@ -274,7 +274,7 @@ con franja de oro. Los acentos siguen a las Puertas: naranja (Aliento), carmesí
 | **Skeletron** | Bloodfeast (24) / Molten Knuckles (20; 12 hellstone + 5 madera) | Revenite | + Obsidian Shield | Las manos vienen a ti: pégales; a la cabeza solo cuando gira cerca. El robo de vida del Bloodfeast compensa el castigo de pelear pegado |
 | **Deerclops** | Bloodfeast / Molten | Revenite | + Fledgling Wings si las tienes | Lento y de pie: el escenario ideal del puño. Sal de sus picos de hielo y vuelve |
 | **Prototype-01** (jefe del mod) | Bloodfeast (24) o Molten (20) | Revenite (tope pre-HM del mod) o **Steelbound** (23 def; +3 de tope y +1 s de ventana ya cuentan) | Feral Claws, Cross Necklace, botas + globo | **Invocar:** Corrupted Soul Core — el Eternal lo vende por 3 de oro, o 2 Ancient Battery + 6 Energy Crystal + 10 Damaged Circuit. Tres fases: pégale cuando cierra distancia, aléjate del núcleo cuando pulsa. **Botín:** Prototype Core, Soul Alloy, **Soulforged Sabre (30)** y el **Prototype Learning Module** (+5 % EXP para siempre, uno por personaje) |
-| **Wall of Flesh** 🔓 | **Bloodfeast (24)** con la cadena al tope (+40 % con Combo Instinct y Limit Breaker) pega como el **Soulforged Sabre (30)**, que es espada y no construye Combo; si te parten la cadena mucho, la espada | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
+| **Wall of Flesh** 🔓 | **Bloodfeast (24)** con la cadena al tope (+40 % con Combo Instinct y Limit Breaker) pega como el **Soulforged Sabre (30)**, que es espada y no construye Combo; si te parten la cadena mucho, la espada | Steelbound o Revenite | Wings, Feral Claws, pociones de Rage y Lifeforce | Construye el puente. Al matarlo, si tu afinidad dominante es Combo y tienes nivel 20: **te vuelves Peleador**, recibes el **Training Gauntlet (34)** y el Combo **despierta** |
 
 ## 10. Jefes hardmode — jefe a jefe
 

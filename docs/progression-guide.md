@@ -25,6 +25,15 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Killing enemies grants **EXP** while a class Soul is active. Each level gives **stat points** and
   **passive points**.
+- **Level caps (0.9):** a soul grows only as far as its world has gone. A new world caps you at
+  **level 10**, and the main road's bosses raise the cap the first time they fall in the world, in
+  any order: the Eye of Cthulhu +3, the Eater of Worlds or the Brain of Cthulhu +3, Skeletron +4
+  (**20 before the Wall**), the Wall of Flesh +10, each mechanical boss +5, Plantera +10, Golem +5,
+  the Lunatic Cultist +5 (**65 before the Moon Lord**); the Moon Lord opens the way to **100**. The
+  optional bosses (King Slime, the Queen Bee, Deerclops, the Queen Slime, Fishron, the Empress)
+  raise nothing. At the cap your EXP is **kept, not lost**: the bar says which boss raises it, and
+  when that boss falls you rise at once (**LIMIT BROKEN**). The Boss Codex remembers your level at
+  each first win.
 - Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**. The Soul page is your character
   sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
   affinities and where they point, your points) and what you are (offense, defense and mobility
@@ -65,9 +74,12 @@ Equip the class Soul in an accessory slot to activate the class.
 
 ## 6. Wall of Flesh - the Awakening
 
-- Defeat the **Wall of Flesh**. Whichever affinity you fed the most seals your **promotion** into one
-  of eighteen subclasses, and the **Awakening ceremony** plays -- naming your subclass and the new
-  mechanic you now carry.
+- Defeat the **Wall of Flesh** and reach **level 20** -- the cap before the Wall, whose 19 passive
+  points are the eight nodes at the head of any branch. Whichever affinity you fed the most seals
+  your **promotion** into one of eighteen subclasses, and the **Awakening ceremony** plays -- naming
+  your subclass and the new mechanic you now carry.
+- The Wall fell before you were 20? You stay your base class, and the Awakening comes the moment you
+  reach it (the Eternal tells you how far you are).
 - Locked in the wrong subclass? The Eternal sells the **Soul Reforge** in Hardmode: it wipes your
   passives and affinities so your subclass is decided again. It is deliberately expensive.
 

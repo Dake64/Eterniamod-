@@ -531,13 +531,16 @@ namespace Eternia.Content.UI
                 entry.Hardmode ? "HARDMODE" : "PRE-HARDMODE",
                 entry.Hardmode ? new Color(210, 90, 90) : new Color(110, 170, 120), 0.56f);
 
-            // Status.
+            // Status, with the level of your first win when the Codex kept it (since 2026-10-06:
+            // the level caps are tuned from it).
             string status =
                 entry.IsMystery ? "Not yet risen" :
+                defeated && record.FirstKillLevel > 0 ? $"DEFEATED  (first at Lv.{record.FirstKillLevel})" :
                 defeated ? "DEFEATED" : "Not defeated";
 
-            EterniaUI.DrawText(
+            EterniaUI.DrawTrimmedText(
                 spriteBatch, status, new Vector2(textX + 150, pane.Y + 54),
+                pane.Right - textX - 162,
                 defeated ? RarityColor(record.HighestRarity) : EterniaUI.MutedText, 0.64f);
 
             EterniaUI.DrawDivider(spriteBatch, pane.X + 16, pane.Y + 112, pane.Width - 32, accent);
