@@ -42,7 +42,10 @@ namespace Eternia.Content.Players
         //   * AccScarMult         -- a point scars this much (lower heals sooner);
         //   * AccRestCut          -- ticks off Dead Eye's rest;
         //   * AccRadiusMult       -- the points look this much bigger to your bullets;
-        //   * AccShatterBonus / AccCrippleBonus / AccExposeBonus -- added to those verbs' strength.
+        //   * AccShatterBonus / AccCrippleBonus / AccExposeBonus -- added to those verbs' strength;
+        //   * AccCalledDamage / AccCalledMult -- Dead Eye's called shot hits harder / its verb lasts longer.
+        // (The armour ladder's, 2026-10-07: the Duelist the sight, the Rig the rhythm, the Marshal
+        // the called shot.)
         public float AccEffectMult = 1f;
         public int AccEffectBonusTicks;
         public float AccScarMult = 1f;
@@ -51,6 +54,8 @@ namespace Eternia.Content.Players
         public float AccShatterBonus;
         public float AccCrippleBonus;
         public float AccExposeBonus;
+        public float AccCalledDamage;
+        public float AccCalledMult = 1f;
 
         public float SpotRadiusMult => AccRadiusMult;
 
@@ -88,6 +93,8 @@ namespace Eternia.Content.Players
             AccShatterBonus = 0f;
             AccCrippleBonus = 0f;
             AccExposeBonus = 0f;
+            AccCalledDamage = 0f;
+            AccCalledMult = 1f;
         }
 
         public override void PostUpdateEquips()
@@ -385,6 +392,12 @@ namespace Eternia.Content.Players
             if (family == GunFamily.Suppression && !called && HasPassive("Full Auto"))
             {
                 familyMult = WeakPointRules.FullAutoMult;
+            }
+
+            // The Marshal: the called shot's verb lasts longer.
+            if (called)
+            {
+                familyMult *= AccCalledMult;
             }
 
             // Dead Man's Hand: the called shot's verb lasts twice as long.

@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,9 +6,14 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- GUNSLINGER (the weak points).
-    // Set bonus: Momentum builds 50% faster and barely decays -- it gives you BOTH halves of the
-    // mechanic that the accessories make you choose between. Dead Eye becomes your default state.
+    // HARDMODE, AFTER THE MECHANICAL BOSSES -- GUNSLINGER (the rhythm), the middle rung of the
+    // ladder (2026-10-07, the Gunslinger pass). The Duelist SEES the points; the Rig keeps the
+    // RHYTHM: a point you hit scars shorter, and Dead Eye's key rests less -- the same points come
+    // back to you sooner. The Hawkeye Garb's place in the Archer's ladder, and its bar: Chlorophyte.
+    //
+    // It was the Gunner's only set until 2026-10-07, from Shroomite, and its bonus was Momentum's
+    // (50% faster, 50% slower to bleed): Dead Eye became a default state. Momentum is gone, and the
+    // Marshal is the rung after Golem now.
     [AutoloadEquip(EquipType.Head)]
     public class GunslingerRigHelm : RangerArmor
     {
@@ -26,7 +31,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);
             Item.headSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head);
         }
 
@@ -39,17 +44,22 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus =
-                "Your weak points' verbs last 30% longer, and Dead Eye rests 2 seconds less.";
+            player.setBonus = "A weak point you hit scars 30% shorter, and Dead Eye rests 2 seconds less";
 
-                var gunslinger = player.GetModPlayer<GunslingerPlayer>();
-                gunslinger.AccEffectMult += 0.30f;
-                gunslinger.AccRestCut += 120;
+            var gunslinger = player.GetModPlayer<GunslingerPlayer>();
+
+            if (!gunslinger.IsActiveGunslinger())
+            {
+                return;
+            }
+
+            gunslinger.AccScarMult *= 0.70f;
+            gunslinger.AccRestCut += 120;
         }
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 12)
+                .AddIngredient(ItemID.ChlorophyteBar, 12)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -62,16 +72,16 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 320);
+            SetArmorDefaults(defense: 15, rare: ItemRarityID.Lime, valueSilver: 300);
             Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
         public override void UpdateEquip(Player player) =>
-            player.GetDamage(DamageClass.Ranged) += 0.16f;
+            player.GetDamage(DamageClass.Ranged) += 0.14f;
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 18)
+                .AddIngredient(ItemID.ChlorophyteBar, 18)
                 .AddIngredient(ItemID.SoulofMight, 10)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
@@ -84,19 +94,19 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);
             Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.GetCritChance(DamageClass.Ranged) += 8f;
-            player.moveSpeed += 0.10f;
+            player.GetCritChance(DamageClass.Ranged) += 6f;
+            player.moveSpeed += 0.08f;
         }
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.ShroomiteBar, 14)
+                .AddIngredient(ItemID.ChlorophyteBar, 14)
                 .AddIngredient(ItemID.SoulofMight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

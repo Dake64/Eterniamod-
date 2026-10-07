@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 38 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 40 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -31,6 +31,7 @@ Initialize-VanillaMasks $repoRoot
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
 #                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown huntercap hawkhelm
+#                tricorne marshalhat
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -70,7 +71,9 @@ $sets = @(
  @{n='Stalker';      hc='StalkerCap';       cc='StalkerJerkin';     lc='StalkerLeggings';     helm='huntercap';  hopt='';        chest='chitin';        legs='spurred';     m='4A4A52';k='2E2E36';b='6A4A30';s='16161C';h='7E7E8A';a='D83A3A';o='0A0A0E'},
  @{n='HawkeyeGarb';  hc='HawkeyeGarbHood';  cc='HawkeyeGarbChest';  lc='HawkeyeGarbLeggings'; helm='deephood';   hopt='lens';    chest='cape';   ctorso='rig';    legs='wraps';       m='3A6A4A';k='24462E';b='8A6A44';s='0E1E14';h='72B088';a='E8C040';o='061008'},
  @{n='Sunhawk';      hc='SunhawkHelm';      cc='SunhawkCuirass';    lc='SunhawkGreaves';      helm='hawkhelm';   hopt='';        chest='cape';   ctorso='plate';  legs='tassets';     m='A86A2E';k='6E4418';b='E8DCC0';s='2A1A08';h='E0A860';a='FFB040';o='140A02'},
+ @{n='Duelist';      hc='DuelistTricorne';  cc='DuelistCoat';       lc='DuelistBoots';        helm='tricorne';   hopt='';        chest='tatters';       legs='wraps';       m='7A1A2A';k='4E0E1A';b='C8C8D0';s='1A0408';h='A83A4A';a='F0F0F8';o='0E0206'},
  @{n='GunslingerRig';hc='GunslingerRigHelm';cc='GunslingerRigChest';lc='GunslingerRigGreaves';helm='brimhat';    hopt='';        chest='duster';        legs='spurred';     m='4A4038';k='302820';b='A07A30';s='161210';h='847264';a='FF9030';o='0C0A08'},
+ @{n='Marshal';      hc='MarshalHat';       cc='MarshalDuster';     lc='MarshalSpurs';        helm='marshalhat'; hopt='';        chest='cape';   ctorso='rig';    legs='spurred';     m='D8CDB0';k='A89A78';b='C89A30';s='3A3020';h='F4ECD8';a='FFD050';o='1A140A'},
  @{n='ReactorSuit';  hc='ReactorSuitHelm';  cc='ReactorSuitChest';  lc='ReactorSuitGreaves';  helm='optic';      hopt='antenna'; chest='corearmor';     legs='techgreaves'; m='2A4A5A';k='183038';b='7A8A94';s='0A1618';h='5A98B0';a='50FFC8';o='040C10'},
 
  @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
@@ -297,6 +300,29 @@ function DrawHelm($g,$fam,$opt,$dy){
       Fill $g 6 (7+$dy) 10 (7+$dy) 'H'
       if ($opt -eq 'antenna') { Fill $g 6 (2+$dy) 6 (4+$dy) 'K'; Put $g 6 (1+$dy) 'A' }
       if ($opt -eq 'visor')   { Fill $g 10 (8+$dy) 15 (8+$dy) 'A'; Fill $g 11 (12+$dy) 14 (12+$dy) 'K' }
+    }
+    'tricorne' {
+      # THE DUELIST'S TRICORNE (Duelist, the Gunslinger's first rung, 2026-10-07): a low crown and a
+      # brim cocked up into a point at the front and one at the back, laced in silver along its
+      # edge, a white cockade on the side. Not the Rig's flat brim, not a cap: the duel's hat.
+      $m=NewMask; Rows $m @(@(4,8,12),@(5,7,13),@(6,6,14)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 3 (7+$dy) 17 (7+$dy) 'M'; Fill $g 6 (7+$dy) 14 (7+$dy) 'H'                                           # the brim
+      Fill $g 3 (6+$dy) 4 (6+$dy) 'M'; Fill $g 2 (5+$dy) 3 (5+$dy) 'M'; Put $g 2 (4+$dy) 'B'                       # cocked up at the back...
+      Fill $g 16 (6+$dy) 17 (6+$dy) 'M'; Fill $g 17 (5+$dy) 18 (5+$dy) 'M'; Put $g 18 (4+$dy) 'B'                  # ...and at the front, into points
+      Fill $g 5 (8+$dy) 15 (8+$dy) 'B0'; Put $g 4 (7+$dy) 'B'; Put $g 16 (7+$dy) 'B'; Put $g 3 (6+$dy) 'B1'; Put $g 17 (6+$dy) 'B1'   # the silver lace
+      Fill $g 10 (5+$dy) 11 (6+$dy) 'A'; Put $g 10 (5+$dy) 'A1'; Put $g 11 (6+$dy) 'A0'                            # the cockade
+    }
+    'marshalhat' {
+      # THE MARSHAL'S HAT (Marshal, the Gunslinger's last rung, 2026-10-07): a tall crown pinched at
+      # the top, a wide brim curled up at both ends, a gold band, and the star of the law pinned to
+      # the crown's front. Paler and taller than the Rig's: high noon.
+      $m=NewMask; Rows $m @(@(1,8,12),@(2,7,13),@(3,7,13),@(4,7,13),@(5,7,13),@(6,6,14)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Put $g 10 (1+$dy) 'K'; Put $g 10 (2+$dy) 'K'                                                                   # the pinch in the crown
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B1'                               # the gold band
+      Put $g 12 (3+$dy) 'A1'; Fill $g 11 (4+$dy) 13 (4+$dy) 'A'; Put $g 12 (5+$dy) 'A0'                             # the star
+      Fill $g 3 (7+$dy) 17 (7+$dy) 'K'; Fill $g 4 (7+$dy) 16 (7+$dy) 'M'; Fill $g 6 (7+$dy) 14 (7+$dy) 'H'          # the wide brim...
+      Fill $g 2 (6+$dy) 3 (6+$dy) 'M'; Fill $g 17 (6+$dy) 18 (6+$dy) 'M'; Fill $g 1 (5+$dy) 2 (5+$dy) 'K'; Fill $g 18 (5+$dy) 19 (5+$dy) 'K'   # ...curled up at both ends
+      Fill $g 5 (8+$dy) 15 (8+$dy) 'O'
     }
     'brimhat' {
       $m=NewMask; Rows $m @(@(2,7,13),@(3,7,13),@(4,7,13),@(5,7,13),@(6,6,14)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'

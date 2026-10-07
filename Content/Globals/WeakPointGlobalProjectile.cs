@@ -185,6 +185,12 @@ namespace Eternia.Content.Globals
             var state = target.GetGlobalNPC<WeakPointGlobalNPC>();
             int tier = MechanicTier.Current();
 
+            // The Marshal: Dead Eye's called shot hits harder.
+            if (Called)
+            {
+                modifiers.SourceDamage *= 1f + gunslinger.AccCalledDamage;
+            }
+
             // A called shot (or a ricochet) on its foe: its point, crossed or not.
             if (Homing && target.whoAmI == HomingNpc && HomingSpot < spots.Length &&
                 state.Available(target, HomingSpot, spots[HomingSpot], player.Center, tier, out int calledWindow))

@@ -2547,18 +2547,48 @@ Mods: {
 				Tooltip: +8% ranged critical strike chance and +10% movement speed
 			}
 
+			DuelistTricorne: {
+				DisplayName: Duelist's Tricorne
+				Tooltip: +6% ranged damage and +4% ranged critical strike chance
+			}
+
+			DuelistCoat: {
+				DisplayName: Duelist's Coat
+				Tooltip: +8% ranged damage and +4% ranged critical strike chance
+			}
+
+			DuelistBoots: {
+				DisplayName: Duelist's Boots
+				Tooltip: +4% ranged critical strike chance and +8% movement speed
+			}
+
 			GunslingerRigHelm: {
-				DisplayName: Gunslinger's Mask
-				Tooltip: +10% ranged speed
+				DisplayName: Gunslinger's Hat
+				Tooltip: +10% ranged attack speed
 			}
 
 			GunslingerRigChest: {
 				DisplayName: Gunslinger's Rig
-				Tooltip: +16% ranged damage
+				Tooltip: +14% ranged damage
 			}
 
 			GunslingerRigGreaves: {
 				DisplayName: Gunslinger's Greaves
+				Tooltip: +6% ranged critical strike chance and +8% movement speed
+			}
+
+			MarshalHat: {
+				DisplayName: Marshal's Hat
+				Tooltip: +12% ranged damage and +6% ranged critical strike chance
+			}
+
+			MarshalDuster: {
+				DisplayName: Marshal's Duster
+				Tooltip: +14% ranged damage and 20% chance not to consume ammo
+			}
+
+			MarshalSpurs: {
+				DisplayName: Marshal's Spurs
 				Tooltip: +8% ranged critical strike chance and +10% movement speed
 			}
 

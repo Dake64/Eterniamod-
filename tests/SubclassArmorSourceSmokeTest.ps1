@@ -123,7 +123,11 @@ foreach ($ladder in @(
     # charcoal leather and tall boots -- then the Hawkeye Garb (the monocle'd hood, now under a
     # short cloak: it shared the Hunter's Garb's whole cut, chest and legs), then Sunhawk (a
     # bronze raptor's helm with a golden beak, a cream cloak over plate). The mark, the eye, the hawk.
-    @{ Sub = "Archer"; Sets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk") })) {
+    @{ Sub = "Archer"; Sets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk") },
+    # The Gunslinger's (2026-10-07): the Duelist (a tricorne, a crimson coat with tails), the
+    # Gunslinger Rig (the brim hat and the duster), the Marshal (a tall pale hat with the star, a
+    # bone-white duster over a gold harness). The sight, the rhythm, the called shot.
+    @{ Sub = "Gunslinger"; Sets = @("Duelist", "GunslingerRig", "Marshal") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -275,7 +279,7 @@ for ($i = 0; $i -lt 4; $i++) {
 }
 
 # The Ranger's wardrobe, like the Warrior's and the Mage's: no two sets share a helm (family + option).
-$rangerSets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk", "GunslingerRig", "ReactorSuit")
+$rangerSets = @("HuntersGarb", "Stalker", "HawkeyeGarb", "Sunhawk", "Duelist", "GunslingerRig", "Marshal", "ReactorSuit")
 $rangerHelms = @{}
 foreach ($name in $rangerSets) {
     $row = SetRow $name

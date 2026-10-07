@@ -119,7 +119,7 @@ foreach ($acc in $mechanicHooks.Keys) {
 $playerHooks = @{
     "EnergyShooterPlayer"    = @("AccHeatPerShotMult", "AccCoolRateMult", "AccOverheatShield")
     "ArcherPlayer"           = @("AccFocusRegenMult", "AccPerfectDamage", "AccFocusLossMult", "AccEyeBonusTicks", "AccPreyBonus", "AccPreyFocusMult", "AccEyeRestCut", "AccEyeKeep")
-    "GunslingerPlayer"       = @("AccEffectMult", "AccEffectBonusTicks", "AccScarMult", "AccRestCut", "AccRadiusMult", "AccShatterBonus", "AccCrippleBonus", "AccExposeBonus")
+    "GunslingerPlayer"       = @("AccEffectMult", "AccEffectBonusTicks", "AccScarMult", "AccRestCut", "AccRadiusMult", "AccShatterBonus", "AccCrippleBonus", "AccExposeBonus", "AccCalledDamage", "AccCalledMult")
     "BeastTamerPlayer"       = @("AccFerocityGainMult", "AccFerocityDecayMult", "AccFrenzyDamage")
     "TechSummonerPlayer"     = @("AccCoreRateMult", "AccOverdriveDefense", "AccOverdriveBonusTicks")
     "AdvancedSummonerPlayer" = @("AccCommandRateMult", "AccLegionScaleBonus", "AccOverclockBonusTicks")
