@@ -1,93 +1,24 @@
-0.8 -- the Elementalist and the Archer are finished: one element and its infusion; the hunt
+0.9 -- level caps: your soul grows with your world
 
-- The ARCHER is FINISHED, rebuilt and balanced in simulated fights: seven subclasses are ready --
-  tell us in the Discord what still needs fixing.
-- NEW SKILL, THE HUNT (the Archer had none): the skill key MARKS YOUR PREY, the foe nearest your
-  cursor. Your arrows hit it 10% harder and every one that strikes it fills 5 Concentration;
-  when it falls to your arrows the mark jumps to the nearest foe. Golden corners frame it, on
-  every screen.
-- At a full bar the key opens the HAWK'S EYE: for 5 s (6 after Plantera, 7 after the Moon Lord)
-  EVERY arrow you loose is a Perfect Shot -- 35% harder, +20% crit, through 15 defense, faster and
-  bigger, a golden trail every player sees -- and it bends toward your prey. The bar is spent,
-  and the key rests 10 s after it closes. A full bar no longer fires the Perfect Shot by itself;
-  patience (holding your fire, faster standing still) still fills it, but not while a bow is
-  drawn.
-- The Bow branch is written to its keystone: nineteen nodes, each a Ranger bonus and a turn of
-  the hunt (the prey's share, the bar, the Eye's length and rest, the seeking), and LEGEND OF THE
-  HUNT: every 8th Perfect Shot is Legendary, and a prey felled inside the Eye keeps it open a
-  second longer. HAWKEYE's 5 points come back.
-- Armour: STALKER (the prey), the HAWKEYE GARB reworked (the rhythm: the Eye comes back sooner)
-  and SUNHAWK (the Eye: longer and harder). Accessories: the hunt family fuses -- Hunter's Lens,
-  Falcon Eye, Steady Nerve, the Huntmaster's Scope and the COVENANT OF THE HUNT with the Eternal
-  Sight -- each with a sprite of its own.
-- BALANCED against vanilla: the sixteen bows deal 0.85x to 1x the vanilla bow of their stage
-  (they ran from 0.5x to 2.4x) -- the early ones down (Falcon Bow 22 -> 10), the late ones up
-  (Temple Judgement 93 -> 174), the Tsunami's five arrows and the Phantasm's four counted. The
-  Falcon Bow's third arrow is truly every third; the Dragonbone's dragon and the Constellation
-  Arrow strike a foe once; the Phantasm's arrows are Perfect Shots inside the Eye.
-- Balanced in simulated fights: the Hawk's Eye runs about a third of a fight early in hardmode
-  and three fifths at the end, from +16% damage early to about +115% after the Moon Lord.
-- The ELEMENTALIST is FINISHED, reworked and balanced in simulated fights. It keeps ONE element now, and the tree
-  chooses it: the chain of the Elemental branch you feed most is your element. The Eternal tells
-  you which when he reads your soul; the Soul Reforge lets you choose again. No more switching.
-- FIRE is damage, for bosses: +12% magic damage, every hit burns, more against what burns.
-  WATER is control and staying alive: every hit soaks and chills, some freeze a lesser foe, and
-  you regenerate life. WIND is speed: cheaper and faster casting, faster projectiles that pierce
-  one more foe, and you move faster. EARTH is defense and crowds: +12 defense, no knockback, and
-  every hit bursts rock onto the nearest three foes (it struck every foe around -- several times
-  any other element in a pack or on a worm).
-- Ice became Water and Lightning is gone: the Spark Rod is Fire's, the Storm Orb Wind's. The
-  nodes of both, the switch's and CATACLYSM's give their points back when you load in.
-- Each chain runs four deep, crowned by WILDFIRE (a foe that dies burning sets its neighbours
-  ablaze), TIDECALLER, EYE OF THE STORM or MOUNTAIN HEART.
-- NEW SKILL, the INFUSION (it replaces the Ultimate): every spell fills your ELEMENTAL LINK, and
-  at 100 the skill key infuses your missiles for 8 s (10 after Plantera, 12 after the Moon
-  Lord). Every missile you cast, from any magic weapon, is your element's -- bigger, harder and
-  its own way: the INFERNO's explode onto the foes around them and leave Hellfire; the TIDAL
-  WAVE's pierce two more foes, freeze a lesser foe one hit in three and heal you; the CYCLONE's
-  fly 60% faster, seek the nearest foe and pierce three more, and you cast a quarter faster; the
-  EARTHQUAKE's break armour and shatter onto the three nearest foes, and you stand 10 defense
-  firmer. The longer you hold your element, the harder they hit: your mastery grows over hours
-  of play, not minutes.
-- EVERY ELEMENTAL STAFF IS UNIQUE: each fires its own missile -- an ember that sheds burning
-  cinders, a spark that flares every third strike, a glob of magma, a firebird, an ice crystal
-  that breaks into shards, a glacier, an air blade that bounces off walls, a storm orb, a
-  whirlwind, a granite boulder that rolls along the ground, a spear of rock -- and the staves of
-  many elements take your element's form (darts, orbs, alchemical glyphs, comets, hearts of the
-  world). The Sage carries the signature of your element's first staff; the promotion staff
-  fires your element's dart and fills your Link with every strike.
-- BALANCED against vanilla: every elemental staff deals 0.85x to 1x the damage per second of the
-  vanilla magic weapon of its stage (they ran from 0.38x) -- the promotion staff 28 -> 66, the
-  Magma Tome 39 -> 46, the Phoenix 61 -> 75, the Glacial 68 -> 82, the Seismic 88 -> 136, the
-  Cataclysm 114 -> 190, the Heart of Gaia 131 -> 156; the Spark Rod 15 -> 13 (its flare adds a
-  fifth). The Phoenix's and the Aftershock's bursts strike the nearest few foes, not every foe
-  around.
-- The elemental staves AWAKEN while you are infused, each its own way: the Ember Spark fires
-  three embers, the Gale Scepter two blades, the Spark Rod's spark leaps to another foe, the
-  Boreal Staff's crystal breaks into four icicles, the Granite Core's boulder doubles and rolls
-  through six, the Seismic Scepter's aftershock shakes the ground nine tiles wide, the Magma
-  Tome's Hellfire spreads, the Phoenix bursts twice as wide, the Glacial freezes on every hit,
-  the Storm Orb leaps five times, the Hurricane pierces ten, the Grimoire looses all four
-  elements every second cast, the Sage Scepter fires two elements, the Apprentice Staff two
-  bolts.
-- ELEMENTAL SURGE: your infusion leaves +20% magic damage for 5 s as it fades. The keystone is
-  AVATAR: the infusion lasts a quarter longer and its element's effect doubles.
-- Balanced in simulated fights: ten seconds of casting fill the Link, whatever the staff, so the
-  infusion stays a window -- about half of a fight early on, two thirds at the end -- from +20%
-  damage early in Hardmode to about +100% after the Moon Lord.
-- The gear that sped the switch fills the Link faster and lengthens the Surge; the Quintessence
-  set makes the infusion last longer and hit harder. The Grimoire of the Four Elements, the
-  Quintessence crown and the family's gems carry the four elements.
-- The FIGHTER, balanced in simulated fights (a player in the Discord beat Skeletron Prime in
-  Master Mode in about thirty seconds with the Hallowed Knuckles -- thank you): the GATES never
-  closed -- every sacrifice set their clock again, even the stoke at the last gate -- and gave
-  +83% to +136% at every stage, twice the other subclasses' skills. Now they are a window: the
-  FIRST sacrifice sets the clock and every gate opened on top adds a second (a stoke adds power,
-  not time); once closed they rest 10 s (Ring General: 8), and the Combo readout counts it down.
-  Their power is lower (+1% damage and +0.5% speeds a Combo sacrificed, +5% a gate) and grows
-  with the world -- a quarter more after Plantera, three quarters after the Moon Lord -- and
-  with the Titanfist (+25%): from +24% early in hardmode to about +95% after the Moon Lord. The
-  Hallowed Knuckles' burst no longer hits the foe you punched (it struck it twice).
-- The mod's homepage button opens the Discord: the guides are in its #guides channel.
+- LEVEL CAPS (suggested in the Discord's #suggestions -- thank you, goober): a soul grows only as
+  far as its world has gone. A new world caps you at level 10, and every boss of the Boss Codex
+  raises the cap the first time it falls in the world, in any order: King Slime +2, the Eye of
+  Cthulhu +3, the Eater of Worlds or the Brain of Cthulhu +3, the Queen Bee +2, Skeletron +4,
+  Deerclops +2, Prototype-01 +2, the Wall of Flesh +10, the Queen Slime +3, Prototype-02 +3, each
+  mechanical boss +5, Plantera +10, Golem +5, Duke Fishron +4, the Empress of Light +4, the
+  Lunatic Cultist +5, the Moon Lord +13. The main road makes 20 before the Wall and 65 before the
+  Moon Lord; the optional bosses add a bonus; every boss of the list makes 100, the highest level.
+  Fixed caps, no config option: every world plays the same, in every difficulty.
+- At the cap your EXP is KEPT, never lost: the EXP bar says LEVEL CAP, names the next boss and how
+  much EXP waits; when a new boss falls -- LIMIT BROKEN -- a golden padlock with your old cap
+  breaks over you, the new cap counts up out of it, the EXP bar lights up, and you rise at once
+  with what you kept. The bigger the step, the bigger the break.
+- The AWAKENING waits for level 20 as well as the Wall of Flesh: 20 is the cap before the Wall,
+  and its 19 passive points are exactly the first eight nodes of any branch. Fell the Wall sooner
+  and you stay your base class until you reach it. A promotion you already have stays.
+- The Eternal tells you how far your soul can grow and what raises it; the character sheet shows
+  the cap; the Boss Codex remembers your level at each first win.
+- No level is taken away: a character already above a cap keeps it, and grows again when the
+  world catches up.
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

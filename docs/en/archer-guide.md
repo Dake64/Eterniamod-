@@ -40,7 +40,7 @@ Q: the HAWK'S EYE -> five seconds of Perfect Shots that seek your prey -> the ke
 ## 2. How you become an Archer
 
 **Before hardmode you are NOT an Archer** -- you are a base Ranger. You become one by **killing the
-Wall of Flesh**, and your subclass is decided by your **highest affinity** among the Ranger's
+Wall of Flesh at level 20**, and your subclass is decided by your **highest affinity** among the Ranger's
 (Energy, **Bow**, Gun, Music).
 
 - To come out an Archer, your **Bow affinity** must be the highest.
@@ -291,7 +291,7 @@ what it lasts, and the bar does not fill while it runs.
 soon as you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
 10 Damaged Circuit. It closes pre-hardmode.
 
-> ✨ **Killing the Wall makes you an Archer** and you receive the **Longbow (36 / 26 t)** and 250
+> ✨ **Killing the Wall at level 20 makes you an Archer** and you receive the **Longbow (36 / 26 t)** and 250
 > wooden arrows. Here the prey, the Hawk's Eye and the other half of the nodes begin.
 
 ---

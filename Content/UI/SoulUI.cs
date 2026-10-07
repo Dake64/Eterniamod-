@@ -152,16 +152,20 @@ namespace Eternia.Content.UI
             EterniaUI.DrawPill(
                 spriteBatch,
                 new Rectangle(identity.X + 120, identity.Y + 62, identity.Width - 132, 22),
-                sheet.Promoted ? sheet.TierName.ToUpperInvariant() : "AWAKENS AT THE WALL",
+                sheet.Promoted ? sheet.TierName.ToUpperInvariant() : $"AWAKENS: WALL + LV {LevelCapRules.PromotionLevel}",
                 sheet.Promoted ? accent : EterniaUI.MutedText,
                 0.5f);
 
+            // At the world's level cap (LevelCaps) the bar holds full and counts the EXP kept for
+            // the boss that raises it.
             EterniaUI.DrawProgressBar(
                 spriteBatch,
                 new Rectangle(identity.X + 12, identity.Y + 90, identity.Width - 24, 22),
                 sheet.ExpFraction,
                 Color.DeepSkyBlue,
-                $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
+                sheet.AtCap
+                    ? $"LEVEL CAP {sheet.Level}   {sheet.StoredExp} EXP kept"
+                    : $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
 
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
@@ -444,6 +448,8 @@ namespace Eternia.Content.UI
             public int CurrentExp;
             public int ExpToNext;
             public float ExpFraction;
+            public bool AtCap;
+            public int StoredExp;
             public string TierName;
             public string NextDeepening;
             public string ResourceText;
@@ -475,12 +481,14 @@ namespace Eternia.Content.UI
                 Level = level.level;
                 CurrentExp = level.currentExp;
                 ExpToNext = level.expToNextLevel;
-                ExpFraction = ExpToNext <= 0 ? 0f : MathHelper.Clamp(CurrentExp / (float)ExpToNext, 0f, 1f);
+                AtCap = level.AtCap;
+                StoredExp = level.StoredExp;
+                ExpFraction = AtCap ? 1f : ExpToNext <= 0 ? 0f : MathHelper.Clamp(CurrentExp / (float)ExpToNext, 0f, 1f);
 
                 int tier = MechanicTier.Current();
                 TierName = MechanicTier.Name(tier);
                 NextDeepening = !Promoted
-                    ? "The Wall of Flesh grants your subclass (the Eternal reads your soul)."
+                    ? $"The Wall of Flesh and level {LevelCapRules.PromotionLevel} grant your subclass (the Eternal reads your soul)."
                     : tier < MechanicTier.Deepened
                         ? "Next: Plantera deepens your mechanic."
                         : tier < MechanicTier.Perfected

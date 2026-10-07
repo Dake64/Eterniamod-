@@ -6,8 +6,8 @@ using Terraria.ModLoader.IO;
 namespace Eternia.Content.Players
 {
     // Your personal boss record. For each boss you have beaten it remembers: how many times, your
-    // fastest clear, and the highest enemy-rarity you have ever faced it at. Keyed by the boss's
-    // canonical NPC id, saved with the character.
+    // fastest clear, the highest enemy-rarity you have ever faced it at, and the level you were
+    // when you first beat it. Keyed by the boss's canonical NPC id, saved with the character.
     public class BossLogPlayer : ModPlayer
     {
         public struct BossRecord
@@ -15,6 +15,10 @@ namespace Eternia.Content.Players
             public int Kills;
             public int BestKillTicks; // 0 = never timed
             public byte HighestRarity; // EterniaGlobalNPC.EnemyRarity value
+
+            // Your level at the first kill (0 = beaten before 2026-10-06, when it was not kept):
+            // what the level caps (LevelCaps) are tuned from, and a line of your own story.
+            public int FirstKillLevel;
         }
 
         private readonly Dictionary<int, BossRecord> records =
@@ -32,6 +36,11 @@ namespace Eternia.Content.Players
         public void Record(int bossId, byte rarity, int durationTicks)
         {
             records.TryGetValue(bossId, out BossRecord record);
+
+            if (record.Kills == 0)
+            {
+                record.FirstKillLevel = Player.GetModPlayer<EterniaLevelPlayer>().level;
+            }
 
             record.Kills++;
 
@@ -55,6 +64,7 @@ namespace Eternia.Content.Players
             List<int> kills = new List<int>();
             List<int> best = new List<int>();
             List<int> rarity = new List<int>();
+            List<int> firstLevel = new List<int>();
 
             foreach (KeyValuePair<int, BossRecord> pair in records)
             {
@@ -62,12 +72,14 @@ namespace Eternia.Content.Players
                 kills.Add(pair.Value.Kills);
                 best.Add(pair.Value.BestKillTicks);
                 rarity.Add(pair.Value.HighestRarity);
+                firstLevel.Add(pair.Value.FirstKillLevel);
             }
 
             tag["BossLogIds"] = ids;
             tag["BossLogKills"] = kills;
             tag["BossLogBest"] = best;
             tag["BossLogRarity"] = rarity;
+            tag["BossLogFirstLevel"] = firstLevel;
         }
 
         public override void LoadData(TagCompound tag)
@@ -84,13 +96,20 @@ namespace Eternia.Content.Players
             List<int> best = tag.Get<List<int>>("BossLogBest");
             List<int> rarity = tag.Get<List<int>>("BossLogRarity");
 
+            // Saves from before 2026-10-06 have no first-kill levels: those read 0 ("--").
+            List<int> firstLevel =
+                tag.ContainsKey("BossLogFirstLevel")
+                    ? tag.Get<List<int>>("BossLogFirstLevel")
+                    : null;
+
             for (int i = 0; i < ids.Count; i++)
             {
                 records[ids[i]] = new BossRecord
                 {
                     Kills = Safe(kills, i),
                     BestKillTicks = Safe(best, i),
-                    HighestRarity = (byte)Safe(rarity, i)
+                    HighestRarity = (byte)Safe(rarity, i),
+                    FirstKillLevel = Safe(firstLevel, i)
                 };
             }
         }

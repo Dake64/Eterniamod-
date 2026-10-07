@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-07 - 0.8 PUBLICADA y anunciada; `level-caps` fusionada (abre la 0.9)
+
+- La 0.8 publicada = 9ffba42. El dueño la subió el 07-10 (notas de Steam: "Actualización: 7 OCT a
+  las 6:40 a. m.", con las notas de la 0.8). Verificado: la copia del Workshop
+  (`2026.8\ETERNIA.tmod`, ETERNIA 0.8, 786 archivos, 900 516 bytes) tiene el mismo SHA-256 que su
+  build local de las 07:40; su description.txt es la de 9ffba42; la página del mod abre el
+  Discord; ni una mención a GitHub.
+- Discord, con su sí ("listo ahora publica todo en el discord"):
+  - #guides: las 7 guías editadas en su sitio (el Peleador 20 de 21 mensajes, el Elementalista 27
+    de 27, las demás solo el pie, que ya no dice GitHub), la del Arquero nueva (21 mensajes) y el
+    READ FIRST de #bug-reports sin GitHub.
+  - El anuncio de la 0.8 (mensaje 1557388665338990623, con @Release Pings).
+  - #mod-news con sus pósters (`poster_08.ps1` en el scratchpad, el diseño del Mago Maldito): el
+    Elementalista (1557388692468006974) y el Arquero (1557388699279429773).
+- Luego se fusiona `level-caps` (los topes de nivel, el Despertar a nivel 20, la animación LIMIT
+  BROKEN): build.txt 0.9, las dos descripciones abren la 0.9, changelog.txt son las notas de la
+  0.9. Conflictos solo en las entradas del changelog de las descripciones (la de la rama).
+- Pendiente: al publicar la 0.9, volver a fecharla y responder en el hilo "Level caps" (borrador
+  en `docs/discord-posts/2026-10-06-level-caps.md`) y etiquetarlo Added; el webhook "GitHub" de
+  #dev-log (preguntado al dueño).
+
 ## 2026-10-06 - Sin enlaces a GitHub: la puerta de los jugadores es el Discord
 
 - Objetivo: el dueño: "puedes quitar el link de github de todas partes para que no salga y se metan
@@ -40,6 +61,59 @@ Formato sugerido por entrada:
   El repo sigue siendo público (nada enlaza a él). Hay que volver a compilar el mod antes de
   publicar (build.txt y description.txt van dentro del .tmod) y pegar la nueva descripción del
   Workshop.
+## 2026-10-06 - Topes de nivel y el Despertar a nivel 20 (la sugerencia de goober), rama level-caps
+
+- Objetivo: goober en #suggestions ("level caps for different progression stages or for killing
+  bosses for the first time"); el dueño: "Planearlo, sin ajustes" (topes fijos, sin opción de
+  configuración), "me gustaría que a tal nivel y después de derrotar el muro de carne desbloquees la
+  subclase", sobre la propuesta "haz lo más recomendado" y luego la forma: "cada vez que mates a
+  un boss de la lista o sea solo el primero del mundo te quite tu level cap ... pero quiero que sea
+  balanceado" (su ejemplo: 10 al empezar, 20 tras el Rey Slime). En la rama `level-caps` (worktree
+  aparte) porque la 0.8 aún no se publica y en Discord se dijo que esto no entra en ella: abre la
+  0.9 (build.txt, las dos descripciones, changelog.txt). Se fusiona después de publicar y anunciar
+  la 0.8.
+- Archivos principales: `LevelCapRules` (nuevo, sin tipos de Terraria: la tabla y el nivel del
+  Despertar), `LevelCaps` (nuevo: lee las banderas del mundo), `EterniaLevelPlayer` (el tope, la
+  EXP guardada, LIMIT BROKEN), `LevelUpBannerUI`, `ExpBarUI`, `SubclassPlayer` (el Despertar a
+  nivel 20), `EternalNPC`, `SoulUI`, `BossLogPlayer` y `BossLogUI` (el nivel del primer triunfo),
+  `tests/LevelCapsSourceSmokeTest.ps1` (nuevo: compila las reglas y las corre), las guías ES + EN,
+  la guía de progresión, README y las notas de la 0.9.
+- Cambios:
+  - Topes por mundo (las banderas de vanilla y las de los Prototype): 10 al empezar y cada jefe
+    de la lista del Códice suma la primera vez que cae en el mundo, en cualquier orden: Rey Slime
+    +2, Ojo +3, Devorador/Cerebro +3, Abeja Reina +2, Skeletron +4, Deerclops +2, Prototype-01 +2,
+    Muro +10, Reina Slime +3, Prototype-02 +3, cada mecánico +5, Plantera +10, Golem +5, Fishron
+    +4, Emperatriz +4, Sectario +5, Moon Lord +13. Balanceado así: el camino principal conserva
+    las bandas (20 antes del Muro, 65 antes de Moon Lord, 78 después); los opcionales suman un
+    extra (+2 antes del Muro, +3/+4 después: nunca una etapa); toda la lista da 100 exacto. Pasos
+    chicos al principio, donde un nivel es barato: +10 por el Rey Slime dejaría a quien farmea
+    llegar al Despertar tras el primer jefe. (La primera versión de la rama, d267486, solo contaba
+    el camino principal.)
+  - En el tope la EXP se guarda (no se pierde; tope de int a mil millones): la barra dice LEVEL CAP,
+    qué jefe lo sube y cuánta EXP espera; al caer el jefe, LIMIT BROKEN y subes de golpe (un solo
+    aviso que junta los niveles). Nadie pierde niveles.
+  - El Despertar pide el Muro y nivel 20: 19 puntos = los primeros ocho nodos de cualquier rama
+    (todas cuestan 19 salvo la Elemental, en abanico; el test lo comprueba). Una promoción ya fijada
+    se queda; las copias remotas siguen tomando la promoción del paquete del dueño (el nivel no se
+    sincroniza). Arregla que un personaje nuevo en un mundo hardmode ascendiera con su primer punto.
+  - LA ANIMACIÓN (el dueño: "agrégale animación para dar a entender que ya puedes subir más";
+    `LimitBreakUI`, nuevo): sobre el jugador, un candado dorado con el tope viejo tiembla y se rompe
+    (el arco sale volando, el cuerpo se parte, esquirlas, un anillo de luz) y de él sale el tope
+    nuevo contando hacia arriba ("LEVEL CAP"); destello de pantalla y golpe de cámara; la barra de
+    EXP brilla y la barre una luz dos veces; en el mundo, polvo dorado en anillo, chispas y el sonido
+    de una cerradura y de cristal. Escala con el salto (`PowerFor`: +2 poco, +10 o más todo). Los
+    niveles, el aviso y el polvo llegan AL romperse el candado (`breakIn`), no antes.
+  - El Eternal dice hasta dónde crece tu alma y qué lo sube, y que despiertas a nivel 20; la hoja de
+    personaje lo muestra; el Códice guarda tu nivel en cada primer triunfo (para afinar los topes con
+    datos reales).
+- Verificación: compila (solo el aviso de siempre); 181/181 tests; mutaciones atrapadas 16/16, y
+  17/17 con la lista completa (la tabla se compila, se corre y se cruza con el Códice).
+- Pendientes/riesgos: sin jugar. Los números de los topes son una primera propuesta: con el Códice
+  se verá a qué nivel llega la gente a cada jefe. Con 1 punto por nivel y estos topes, en la pelea
+  con Moon Lord hay como mucho 64 puntos de pasiva: las simulaciones de balance suponían más nodos
+  ahí (p. ej. el Peleador con su keystone) -- volver a correrlas con árboles topados o decidir 2
+  puntos por nivel en hardmode. Al publicar la 0.9: responder en el hilo "Level caps" (borrador en
+  docs/discord-posts/2026-10-06-level-caps.md).
 
 ## 2026-10-03 - El Peleador: las Puertas balanceadas en peleas simuladas (el reporte de #suggestions)
 

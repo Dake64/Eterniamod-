@@ -76,7 +76,7 @@ paying with your life → wait for it to come back.**
 ## 2. How you become a Cursed Mage
 
 **Before hardmode you are NOT a Cursed Mage** — you're a base Mage. You become one by **killing
-the Wall of Flesh**, and the subclass is decided by your **highest affinity** among the Mage's
+the Wall of Flesh at level 20**, and the subclass is decided by your **highest affinity** among the Mage's
 (Elemental, **Curse**, Infinity, Shadow, Arcane).
 
 - To come out a Cursed Mage, your **Curse affinity** must be the highest.
@@ -440,7 +440,7 @@ you lose the Corruption, its speed and its Energy for the 10 s it takes to come 
 once you carry a class Soul, or craft it at an anvil from 2 Ancient Battery + 6 Energy Crystal +
 10 Damaged Circuit. It's the close of pre-hardmode.
 
-> ✨ **When you kill the Wall you become a Cursed Mage** and receive the **Cursed Apprentice Tome
+> ✨ **When you kill the Wall at level 20 you become a Cursed Mage** and receive the **Cursed Apprentice Tome
 > (28 / 20 t, 3 Energy)**. Corruption (your curse accessories wake up), the Burst and the other
 > half of the nodes start here.
 

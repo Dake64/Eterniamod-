@@ -77,7 +77,7 @@ foreach ($ui in @("ExpBarUI", "ClassProgressionUI")) {
     if ($content -match 'EterniaUI\.GetTopRowPanel\(') { throw "$ui should place itself through TryGetTopRowPanel, which knows about the open inventory." }
 }
 $expUi = Get-Content -Raw (Join-Path $uiRoot "ExpBarUI.cs")
-if ($expUi -notmatch 'compact \? \(hasPoints \? 64 : 44\) : \(hasPoints \? 82 : 56\)') { throw "The compact EXP bar is 44 tall (64 with the points hint)." }
+if ($expUi -notmatch 'compact \? \(hasHint \? 64 : 44\) : \(hasHint \? 82 : 56\)') { throw "The compact EXP bar is 44 tall (64 with a hint: points to spend, or the level cap)." }
 if ($expUi -notmatch 'compact \? 0\.48f : 0\.56f') { throw "The compact EXP bar's hint is smaller too." }
 $classUi = Get-Content -Raw (Join-Path $uiRoot "ClassProgressionUI.cs")
 if ($classUi -notmatch 'compact \? 56 : 72' -or $classUi -notmatch 'compact \? 286 : 382' -or $classUi -notmatch 'compact \? 0\.56f : 0\.66f') { throw "The compact class panel is 56 tall at row offset 286, with smaller text." }

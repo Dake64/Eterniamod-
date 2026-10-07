@@ -45,7 +45,7 @@ INFUNDIR tus misiles con la Q → ocho segundos de misiles de tu elemento → ap
 ## 2. Cómo te conviertes en Elementalista
 
 **Antes de hardmode NO eres Elementalista** — eres un Mago base. Te conviertes al **matar el Muro
-de Carne**, y la subclase la decide tu **afinidad más alta** entre las del Mago (**Elemental**,
+de Carne con nivel 20**, y la subclase la decide tu **afinidad más alta** entre las del Mago (**Elemental**,
 Curse, Infinity, Shadow, Arcane).
 
 - Para salir Elementalista, tu **afinidad Elemental** debe ser la mayor.
@@ -395,7 +395,7 @@ lances o no, y el Enlace no se llena mientras corre.
 en cuanto llevas un Soul de clase, o lo crafteas en un yunque con 2 Ancient Battery + 6 Energy
 Crystal + 10 Damaged Circuit. Es el cierre de pre-hardmode.
 
-> ✨ **Al matar el Muro te conviertes en Elementalista** y recibes el **Elemental Apprentice Staff
+> ✨ **Al matar el Muro con nivel 20 te conviertes en Elementalista** y recibes el **Elemental Apprentice Staff
 > (66 / 20 t, 8 de maná)**, que dispara tu elemento. Aquí empiezan tu elemento, el Enlace, la
 > infusión y la otra mitad de los nodos.
 

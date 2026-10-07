@@ -40,7 +40,7 @@ fill your Guard → plant the Bastion → give it all back at once in a Retaliat
 ## 2. How you become a Guardian
 
 **Before hardmode you are NOT a Guardian** — you're a base Warrior. You become one by **killing
-the Wall of Flesh**, and your **highest affinity** decides the subclass.
+the Wall of Flesh at level 20**, and your **highest affinity** decides the subclass.
 
 - To come out a Guardian, your **Defense affinity** must be the highest.
 - You raise it by spending passive points in the **Defense branch**.
@@ -347,7 +347,7 @@ second copy can't be used and is only good for another player or for selling.
 themselves inside the aura and each one that comes in feeds your signature's splinters, embers or
 stars.
 
-> 🛡️ **When you kill the Wall you become a Guardian** and get the **Training Shield (30 / 15 t,
+> 🛡️ **When you kill the Wall at level 20 you become a Guardian** and get the **Training Shield (30 / 15 t,
 > DISCIPLINE)** — your signature weapon, the one that teaches the Bastion. Here the Guard, the Q
 > and the Reflect begin, and the aura gains its extra quarter. From here on, the defense you wear
 > counts three times: aura, the Retaliation's floor and the Reflect.

@@ -231,6 +231,13 @@ namespace Eternia.Content.NPCs
                 return $"You walk as {sub.CurrentSubclass} now. The soul remembers every point you spent to get here.";
             }
 
+            // The Wall has fallen, but the Awakening also waits for level 20 (LevelCapRules).
+            if (Main.hardMode &&
+                player.GetModPlayer<EterniaLevelPlayer>().level < LevelCapRules.PromotionLevel)
+            {
+                return $"The Wall has fallen, {className}, but your soul is too young to awaken. At level {LevelCapRules.PromotionLevel} it will.";
+            }
+
             if (Main.hardMode)
             {
                 return $"The world has turned, {className}, yet your soul leans nowhere. Feed a branch of your tree and it will choose for you.";
@@ -305,6 +312,20 @@ namespace Eternia.Content.NPCs
                     255, 220, 120);
             }
 
+            // How far this world lets the soul grow, and what raises it (LevelCaps): every boss of
+            // the list the world has not yet beaten.
+            int level = player.GetModPlayer<EterniaLevelPlayer>().level;
+            int cap = LevelCaps.Current();
+            string breaker = LevelCaps.NextBreaker();
+
+            Main.NewText(
+                breaker.Length == 0
+                    ? $"Your soul may grow to level {cap}, as far as any soul can."
+                    : level >= cap
+                        ? $"Your soul has grown as far as this world allows (level {cap}). Every boss this world has not yet beaten raises the limit -- {breaker} is the next -- and nothing you earn meanwhile is lost."
+                        : $"This world lets your soul grow to level {cap}. Every boss it has not yet beaten raises the limit; {breaker} is the next.",
+                120, 190, 255);
+
             string affinity = sub.DominantAffinityName();
             int value = sub.DominantAffinityValue();
             string baseClass = ClassPromotionRules.GetBaseClassName(soul.ActiveSoul);
@@ -350,10 +371,17 @@ namespace Eternia.Content.NPCs
 
             string predicted = sub.PredictedSubclass();
 
+            // The Awakening asks for the Wall AND level 20 (LevelCapRules.PromotionLevel).
+            bool young = level < LevelCapRules.PromotionLevel;
+
             Main.NewText(
                 Main.hardMode
-                    ? $"Feed it further and you will awaken as {predicted}."
-                    : $"If the Wall of Flesh fell today, you would awaken as {predicted}.",
+                    ? young
+                        ? $"At level {LevelCapRules.PromotionLevel} you will awaken as {predicted}. You are level {level}."
+                        : $"Feed it further and you will awaken as {predicted}."
+                    : young
+                        ? $"When the Wall of Flesh falls and you reach level {LevelCapRules.PromotionLevel}, you will awaken as {predicted}."
+                        : $"If the Wall of Flesh fell today, you would awaken as {predicted}.",
                 accent.R, accent.G, accent.B);
 
             // The Elementalist keeps ONE element (2026-10-01): the chain of the Elemental branch fed

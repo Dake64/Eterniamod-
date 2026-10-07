@@ -219,7 +219,7 @@ All pre-hardmode. It closes pre-hardmode: go with your Wall kit.
 Crystal that gives you **+5% experience forever**. It's **one per character**: a second copy can't
 be used (its tooltip says so) and is only good for another player or for selling.
 
-> 🩸 **When you kill the Wall you become a Swordsman** and receive the **Bloodletter Blade (30)** —
+> 🩸 **When you kill the Wall at level 20 you become a Swordsman** and receive the **Bloodletter Blade (30)** —
 > your signature weapon. Here the Crimson Trail and the Q begin. From here on, a sword that
 > **bleeds** is always worth more than one that hits a little harder and doesn't bleed (the
 > Sabre): the Trail is paid for with open wounds.

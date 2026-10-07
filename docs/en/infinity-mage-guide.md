@@ -49,7 +49,7 @@ cast for free, stronger and TWICE.**
 ## 2. How you become an Infinity Mage
 
 **Before hardmode you are NOT an Infinity Mage** — you're a base Mage. You become one by
-**killing the Wall of Flesh**, and your **highest affinity** among the Mage's (Elemental, Curse,
+**killing the Wall of Flesh at level 20**, and your **highest affinity** among the Mage's (Elemental, Curse,
 **Infinity**, Shadow, Arcane) decides the subclass.
 
 - To come out an Infinity Mage, your **Infinity affinity** must be the highest.
@@ -349,7 +349,7 @@ lose its +15% while you refill it.
 once you carry a class Soul, or craft it at an anvil with 2 Ancient Battery + 6 Energy Crystal +
 10 Damaged Circuit. It's the close of pre-hardmode.
 
-> ✨ **When you kill the Wall you become an Infinity Mage** and get the **Infinity Tome (26 /
+> ✨ **When you kill the Wall at level 20 you become an Infinity Mage** and get the **Infinity Tome (26 /
 > 18 t, 8 mana)**: cheap and fast, it fills the well by rhythm. Here the well, the Q and the other
 > half of the nodes at the bottom of the branch begin.
 
