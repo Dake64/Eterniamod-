@@ -13,6 +13,12 @@ namespace Eternia.Content.UI
     {
         private const int DisplayTicks = 150;
 
+        private const int Height = 98;
+
+        // Where the banner ends, so what shows with it over the player (LimitBreakUI) stays
+        // below it on a short screen.
+        public static float BottomY => Main.screenHeight * 0.2f + Height;
+
         private static int remainingTicks;
         private static int bannerLevel;
         private static int pendingStats;
@@ -123,14 +129,13 @@ namespace Eternia.Content.UI
             Color accent = Color.Gold;
 
             int width = 340;
-            int height = 98;
 
             Rectangle panel =
                 new Rectangle(
                     (Main.screenWidth - width) / 2,
                     (int)(Main.screenHeight * 0.2f - rise),
                     width,
-                    height);
+                    Height);
 
             spriteBatch.Draw(
                 pixel,

@@ -162,10 +162,13 @@ namespace Eternia.Content.UI
             SpriteBatch spriteBatch = Main.spriteBatch;
             Texture2D pixel = TextureAssets.MagicPixel.Value;
 
-            // Over the head, clamped like every over-the-player readout.
+            // Over the head, clamped like every over-the-player readout -- and never up under the
+            // LIMIT BROKEN banner (LevelUpBannerUI, a fifth of the way down the screen), which
+            // shows at the same moment and would hide the cap counting up on a short screen.
             Vector2 anchor = player.MountedCenter - Main.screenPosition;
             anchor = EterniaUI.ClampWorldAnchored(anchor, -160, -200, 320, 150);
             Vector2 lockAt = anchor + new Vector2(0f, -112f);
+            lockAt.Y = System.Math.Max(lockAt.Y, LevelUpBannerUI.BottomY + 64f);
 
             float fadeOut = elapsed > TotalTicks - 30 ? (TotalTicks - elapsed) / 30f : 1f;
 
@@ -230,7 +233,7 @@ namespace Eternia.Content.UI
                 int shown = oldCap + (int)System.Math.Round((newCap - oldCap) * ease);
                 float appear = MathHelper.Clamp(counting / 8f, 0f, 1f);
                 float alpha = appear * fadeOut;
-                float rise = 0.25f * counting;
+                float rise = 0.12f * counting;
 
                 float scale = 1.25f + 0.25f * power;
                 Rectangle numberRect = new Rectangle((int)lockAt.X - 120, (int)(lockAt.Y - 22f - rise), 240, 44);
