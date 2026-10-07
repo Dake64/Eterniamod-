@@ -74,7 +74,7 @@ STATE OF THE MOD (0.8) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.8 (2026-10-03)
+0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER are FINISHED, reworked and balanced in simulated fights: seven
   subclasses are ready. Tell us in the Discord what still needs fixing.
 - ELEMENTALIST: ONE element, chosen by the tree -- the chain you feed most: Fire, Water, Wind or
