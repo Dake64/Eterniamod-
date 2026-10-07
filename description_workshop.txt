@@ -74,7 +74,7 @@ STATE OF THE MOD (0.9) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.9 (2026-10-06)
+0.9 (2026-10-07)
 - LEVEL CAPS (suggested in the Discord): your soul grows only as far as your world has gone -- 10
   at first, and every boss of the Codex raises the cap the first time it falls in the world (from
   +2 for King Slime to +13 for the Moon Lord): 20 before the Wall and 65 before the Moon Lord on the
@@ -82,7 +82,7 @@ CHANGELOG
   (LIMIT BROKEN).
 - The AWAKENING waits for level 20 as well as the Wall. The Boss Codex remembers your level at each
   first win.
-0.8 (2026-10-03)
+0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
   infusion; the hunt; the Fighter's gates balanced; the homepage button opens the Discord.
   Full notes in the mod's in-game page.
