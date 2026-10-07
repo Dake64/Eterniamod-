@@ -17,6 +17,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-06 - Sin enlaces a GitHub: la puerta de los jugadores es el Discord
+
+- Objetivo: el dueño: "puedes quitar el link de github de todas partes para que no salga y se metan
+  mejor al discord para ya subir la siguiente version". Antes de publicar la 0.8.
+- Cambios:
+  - `build.txt`: `homepage` = la invitación de Discord (el botón "Visit the Mod's Homepage" de la
+    página del mod en el juego abre el Discord).
+  - Las dos descripciones: la sección GUIDES manda a #guides con la invitación; los "Full notes on
+    GitHub" del changelog del Workshop dicen "in the mod's in-game page" (description.txt trae la
+    historia completa). Una línea en las notas de la 0.8.
+  - `tools/discord.ps1`: las guías de #guides se firman solo con la fecha (era "Source: <GitHub>");
+    un enlace a otra guía va a su post en #guides o queda como texto; el mensaje READ FIRST de
+    #bug-reports ya no menciona GitHub. Simulacro limpio: ninguna vista previa contiene "github".
+  - Tests: `ModMetadataSourceSmokeTest` exige la invitación como homepage y en GUIDES y prohíbe
+    "github" en build.txt, las descripciones, changelog.txt, en-US.hjson y los textos de Content;
+    `DiscordToolSourceSmokeTest` prohíbe el pie y los enlaces a GitHub en lo que la herramienta
+    publica.
+- Pendientes: en Discord, las guías y el READ FIRST publicados aún llevan GitHub hasta correr
+  `guides -Yes` (con el sí del dueño, en el lanzamiento de la 0.8). #dev-log tiene un webhook
+  "GitHub" para los push: si el dueño lo conectó en GitHub, cada push publica enlaces al repo ahí.
+  El repo sigue siendo público (nada enlaza a él). Hay que volver a compilar el mod antes de
+  publicar (build.txt y description.txt van dentro del .tmod) y pegar la nueva descripción del
+  Workshop.
 ## 2026-10-06 - Topes de nivel y el Despertar a nivel 20 (la sugerencia de goober), rama level-caps
 
 - Objetivo: goober en #suggestions ("level caps for different progression stages or for killing

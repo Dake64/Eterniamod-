@@ -47,21 +47,34 @@ foreach ($pair in @(
 
 # Steam caps a Workshop description at 8000 characters and tModLoader refuses to publish past
 # it. The CHANGELOG grows with every change (2026-09-17: it crossed 8200), so the rule is: the
-# current version's entry in full, every older version one line, the full history in
-# docs\change-log.md on GitHub -- and this pin, with headroom, so a publish never fails on it.
+# current version's entry in full, every older version one line, the full history in the in-game
+# description -- and this pin, with headroom, so a publish never fails on it.
 $workshopChars = $workshop.Replace("`r", "").Length
 if ($workshopChars -gt 7900) { throw "description_workshop.txt is $workshopChars characters; Steam's limit is 8000. Collapse an older CHANGELOG version to one line or tighten the current entry." }
 
 # The guides have no wiki (owner, 2026-09-16: "como podriamos mostrar las guias a los jugadores
-# porque no tengo wiki del mod"): they live in docs/ on the public GitHub repo, the root README
-# is the players' landing page, build.txt's homepage puts a "Visit the Mod's Homepage" button
-# on the in-game mod page, and both descriptions link the same place.
-$guidesUrl = "https://github.com/Dake64/Eterniamod-/tree/soul-penalty-english-townnpc"
-if ($build -notmatch ("(?m)^homepage = " + [regex]::Escape($guidesUrl) + "\s*$")) { throw "build.txt needs 'homepage = $guidesUrl' so the in-game mod page links the guides." }
+# porque no tengo wiki del mod"). Since 2026-10-06 the players' door is the DISCORD, not GitHub
+# (owner: "puedes quitar el link de github de todas partes para que no salga y se metan mejor al
+# discord"): the guides are one post each in #guides, build.txt's homepage -- the "Visit the
+# Mod's Homepage" button on the in-game mod page -- opens the Discord, and both descriptions send
+# players there. GitHub stays the source (the README, docs/), never a link a player is given.
+$guidesUrl = "https://discord.gg/FSdekkxq6Y"
+if ($build -notmatch ("(?m)^homepage = " + [regex]::Escape($guidesUrl) + "\s*$")) { throw "build.txt needs 'homepage = $guidesUrl' so the in-game mod page opens the Discord, where the guides are." }
 foreach ($pair in @(
     @{Name="description.txt"; Content=$description},
     @{Name="description_workshop.txt"; Content=$workshop})) {
-    if ($pair.Content -notmatch "GUIDES" -or $pair.Content -notmatch [regex]::Escape($guidesUrl)) { throw "$($pair.Name) must carry a GUIDES section pointing at $guidesUrl." }
+    if ($pair.Content -notmatch "GUIDES" -or $pair.Content -notmatch "#guides" -or $pair.Content -notmatch [regex]::Escape($guidesUrl)) { throw "$($pair.Name) must carry a GUIDES section sending players to the Discord's #guides ($guidesUrl)." }
+}
+$playerFacing = [ordered]@{
+    "build.txt" = $build; "description.txt" = $description; "description_workshop.txt" = $workshop
+    "changelog.txt" = (Get-Content -Raw (Join-Path $repoRoot "changelog.txt"))
+    "en-US.hjson" = (Get-Content -Raw (Join-Path $repoRoot "en-US.hjson"))
+}
+foreach ($name in $playerFacing.Keys) {
+    if ($playerFacing[$name] -match '(?i)github') { throw "$name mentions GitHub: players are sent to the Discord, not to GitHub." }
+}
+foreach ($file in Get-ChildItem (Join-Path $repoRoot "Content") -Recurse -Filter *.cs) {
+    if ((Get-Content -Raw $file.FullName) -match '(?i)"[^"\r\n]*github[^"\r\n]*"') { throw "$($file.Name) shows players a text that mentions GitHub: send them to the Discord." }
 }
 $readme = Get-Content -Raw (Join-Path $repoRoot "README.md")
 foreach ($link in @("docs/progression-guide.md", "docs/swordsman-guide.md", "docs/fighter-guide.md", "docs/guardian-guide.md")) {
