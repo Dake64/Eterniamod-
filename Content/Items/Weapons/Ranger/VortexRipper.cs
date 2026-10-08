@@ -1,19 +1,35 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // Lunar-tier. A blistering fire rate, kept for the lunar fights.
+{    // RIFLE, the Celestial Pillars (vortex fragments). A vortex rifle whose bullets fly half again as
+    // fast: the far point is never out of reach. 0.94x the Chain Gun (GunDps). Until 2026-10-07 it
+    // took Luminite bars, so it came after the Moon Lord beside the Singularity Barrage; it is the
+    // pillars' gun now.
     public class VortexRipper : GunnerGun
     {
+        public const float FastBullet = 1.5f;
+
+        public override GunFamily Family => GunFamily.Rifle;
+
         public override void SetDefaults() =>
-            SetGunDefaults(54, 4, ItemRarityID.Cyan, knockBack: 1.5f);
+            SetGunDefaults(180, 18, ItemRarityID.Cyan, shootSpeed: 15f, knockBack: 4f);
+
+        protected override void ModifyBullet(Projectile bullet)
+        {
+            bullet.velocity *= FastBullet;
+        }
 
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.FragmentVortex, 16)
-                .AddIngredient(ItemID.LunarBar, 6)
+                .AddIngredient(ItemID.FragmentVortex, 18)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }

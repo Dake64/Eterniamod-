@@ -29,7 +29,7 @@ foreach ($v in @("BulletsPerShot", "SpreadDegrees", "OnBulletHit", "public virtu
     }
 }
 
-if ($base -notmatch "GetGlobalProjectile<GunnerGunGlobalProjectile>\(\)\.gunType\s*=\s*Type") {
+if ($base -notmatch "GetGlobalProjectile<GunnerGunGlobalProjectile>\(\);\s*tag\.gunType = Type;\s*tag\.Special = special;") {
     throw "GunnerGun.Shoot should tag each bullet with its gun type."
 }
 
@@ -64,7 +64,7 @@ if ($gunSrc["HellfireRepeater"] -notmatch "BuffID\.OnFire") {
 
 # (The Suppressor fed extra Momentum until 2026-10-07; Momentum is gone.)
 foreach ($g in $guns) {
-    if ($gunSrc[$g] -match "Momentum|DeadEye") {
+    if ($gunSrc[$g] -match "Momentum|GunnerPlayer") {
         throw "$g still speaks of Momentum or the old Dead Eye; the Gunslinger reads weak points."
     }
 }
@@ -80,9 +80,12 @@ foreach ($twin in @("TwinDerringer", "TwinVortexSMG")) {
     }
 }
 
-# The endgame minigun is the fastest-firing gun.
-if ($gunSrc["SingularityBarrage"] -notmatch "SetGunDefaults\(78,\s*3,") {
-    throw "SingularityBarrage should be the endgame minigun (fastest fire rate)."
+# The endgame minigun is a hose, and the only gun after the Moon Lord (its numbers are GunDps's).
+if ($gunSrc["SingularityBarrage"] -notmatch "GunFamily\.Suppression" -or $gunSrc["SingularityBarrage"] -notmatch "ItemID\.LunarBar") {
+    throw "SingularityBarrage should be the endgame minigun: a hose, forged from Luminite."
+}
+foreach ($g in $guns) {
+    if ($g -ne "SingularityBarrage" -and $gunSrc[$g] -match "ItemID\.LunarBar") { throw "$g takes Luminite; only the Singularity Barrage comes after the Moon Lord." }
 }
 
 # --- Obtention ---------------------------------------------------------------

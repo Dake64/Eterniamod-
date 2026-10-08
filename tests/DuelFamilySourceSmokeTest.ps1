@@ -90,7 +90,7 @@ foreach ($member in @(@{ N = "RecoilDamper"; S = $damper }, @{ N = "HotStreakRig
 }
 
 # --- The weak points read every hook the family pulls -----------------------------------------------
-foreach ($pin in @('public float SpotRadiusMult => AccRadiusMult;', 'WeakPointRules\.ScarFor\(AccScarMult\)', 'WeakPointRules\.RestFor\(MechanicTier\.Current\(\), AccRestCut\)', '\* AccEffectMult')) {
+foreach ($pin in @('public float SpotRadiusMult => AccRadiusMult \*', 'WeakPointRules\.ScarFor\(AccScarMult\)', 'WeakPointRules\.RestFor\(MechanicTier\.Current\(\), AccRestCut\)', '\* AccEffectMult')) {
     if ($player -notmatch $pin) { throw "GunslingerPlayer must read every hook the family pulls ('$pin')." }
 }
 if ($bullets -notmatch 'modifiers\.SourceDamage \*= 1f \+ gunslinger\.AccCalledDamage;') { throw "The called shot must read AccCalledDamage (the covenant's own)." }

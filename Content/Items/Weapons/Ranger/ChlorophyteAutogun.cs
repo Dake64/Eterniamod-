@@ -1,13 +1,38 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // Chlorophyte-fed autogun. High rate and solid damage -- a post-mech workhorse.
+{    // RIFLE, before Plantera (chlorophyte). A semi-automatic chlorophyte rifle: when its bullet does a
+    // weak point's verb, the point bursts into spores that poison every foe within six tiles. 0.93x the
+    // Megashark (GunDps; the spores are a status, not counted).
     public class ChlorophyteAutogun : GunnerGun
     {
+        public const float SporeRadius = 96f;
+        public const int SporeTicks = 240;
+
+        public override GunFamily Family => GunFamily.Rifle;
+
         public override void SetDefaults() =>
-            SetGunDefaults(40, 5, ItemRarityID.Lime, knockBack: 1.5f);
+            SetGunDefaults(86, 20, ItemRarityID.Lime, shootSpeed: 16f, knockBack: 4f);
+
+        public override void OnWeakPoint(Player player, NPC target, WeakVerb verb)
+        {
+            foreach (NPC npc in Main.ActiveNPCs)
+            {
+                if (!npc.friendly && npc.lifeMax > 5 && Vector2.Distance(npc.Center, target.Center) <= SporeRadius)
+                {
+                    npc.AddBuff(BuffID.Poisoned, SporeTicks);
+                }
+            }
+
+            Particles.ParticleBursts.Puff(target.Center, new Color(110, 220, 110), 10, 40);
+        }
 
         public override void AddRecipes()
         {

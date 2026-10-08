@@ -1,20 +1,32 @@
+using Microsoft.Xna.Framework;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // Post-mechs. A rapid gun that chills and frost-burns everything it sweeps across.
+{    // SHOTGUN, after the mechanical bosses (hallowed bars, Souls of Might, ice). A frost scattergun:
+    // six pellets that frost-burn what they sweep. 0.95x the Megashark (GunDps; the frostburn is a
+    // status, not counted). (Until 2026-10-07 it also put Chilled on its targets -- a player
+    // debuff that did nothing to a foe.)
     public class FrostSweeper : GunnerGun
     {
-        public override void SetDefaults() =>
-            SetGunDefaults(34, 6, ItemRarityID.Lime, knockBack: 1.5f);
+        public const int FrostburnTicks = 180;
 
-        public override void OnBulletHit(
-            Projectile bullet, NPC target, Player player, NPC.HitInfo hit, int damageDone)
+        protected override int BulletsPerShot => 6;
+        protected override float SpreadDegrees => 14f;
+
+        public override GunFamily Family => GunFamily.Shotgun;
+
+        public override void SetDefaults() =>
+            SetGunDefaults(18, 36, ItemRarityID.Lime, shootSpeed: 10f, knockBack: 3f);
+
+        public override void OnBulletHit(Projectile bullet, NPC target, Player player, NPC.HitInfo hit, int damageDone)
         {
-            target.AddBuff(BuffID.Chilled, 120);
-            target.AddBuff(BuffID.Frostburn, 180);
+            target.AddBuff(BuffID.Frostburn, FrostburnTicks);
         }
 
         public override void AddRecipes()

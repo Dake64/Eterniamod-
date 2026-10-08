@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Globals;
+using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 using Eternia.Content.Souls;
@@ -57,7 +58,8 @@ namespace Eternia.Content.Players
         public float AccCalledDamage;
         public float AccCalledMult = 1f;
 
-        public float SpotRadiusMult => AccRadiusMult;
+        // The gear's, and the gun in hand's own sight (the Mythril Ripper's).
+        public float SpotRadiusMult => AccRadiusMult * (1f + (Player.HeldItem?.ModItem is GunnerGun gun ? gun.SpotRadiusBonus : 0f));
 
         // --- The shot (decided in CanUseItem, read by the bullets as they spawn) ---
         public int ShotId;
@@ -79,6 +81,7 @@ namespace Eternia.Content.Players
             public int Window;
             public int Damage;
             public int Age;
+            public int GunType;
         }
 
         private readonly List<Blast> blasts = new List<Blast>();
@@ -214,7 +217,7 @@ namespace Eternia.Content.Players
 
                 if (blast.Npc >= 0 && blast.Npc < Main.maxNPCs && Main.npc[blast.Npc].active)
                 {
-                    Resolve(Main.npc[blast.Npc], blast.Spot, blast.Window, GunFamily.Shotgun, blast.Pellets, false, blast.Damage);
+                    Resolve(Main.npc[blast.Npc], blast.Spot, blast.Window, GunFamily.Shotgun, blast.Pellets, false, blast.Damage, blast.GunType);
                 }
             }
         }
@@ -334,7 +337,7 @@ namespace Eternia.Content.Players
         // --- THE VERB ------------------------------------------------------------------------------
 
         // A bullet crossed an open point (WeakPointGlobalProjectile.OnHitNPC, the owner's client).
-        public void OnWeakPointHit(NPC target, int spot, int window, GunFamily family, bool called, int shotId, int damage)
+        public void OnWeakPointHit(NPC target, int spot, int window, GunFamily family, bool called, int shotId, int damage, int gunType)
         {
             // A shotgun's pellets gather: the blast decides how much of the verb it does.
             if (family == GunFamily.Shotgun && !called)
@@ -352,14 +355,14 @@ namespace Eternia.Content.Players
                     }
                 }
 
-                blasts.Add(new Blast { Npc = target.whoAmI, Spot = spot, ShotId = shotId, Pellets = 1, Window = window, Damage = damage });
+                blasts.Add(new Blast { Npc = target.whoAmI, Spot = spot, ShotId = shotId, Pellets = 1, Window = window, Damage = damage, GunType = gunType });
                 return;
             }
 
-            Resolve(target, spot, window, family, 1, called, damage);
+            Resolve(target, spot, window, family, 1, called, damage, gunType);
         }
 
-        private void Resolve(NPC target, int spot, int window, GunFamily family, int pellets, bool called, int damage)
+        private void Resolve(NPC target, int spot, int window, GunFamily family, int pellets, bool called, int damage, int gunType)
         {
             WeakSpot[] spots = WeakPointProfiles.For(target);
 
@@ -478,6 +481,12 @@ namespace Eternia.Content.Players
             {
                 float share = (boss ? WeakPointRules.BossContraShare : WeakPointRules.ContraShare) * (highNoon ? WeakPointRules.HighNoonShare : 1f);
                 SpawnBurst(target.Center, (int)(damage * share), WeakPointRules.RuptureRadius, 0, point.Verb, -1);
+            }
+
+            // The gun's own signature, if it has one for a verb done (the Suppressor, the Chlorophyte Autogun).
+            if (gunType >= 0 && ModContent.GetModItem(gunType) is GunnerGun gunOf)
+            {
+                gunOf.OnWeakPoint(Player, target, point.Verb);
             }
 
             // NO BLIND SPOT (the keystone): an Interrupt or a COUNTERSHOT readies Dead Eye at once.

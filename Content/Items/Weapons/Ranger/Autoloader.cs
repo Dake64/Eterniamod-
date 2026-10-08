@@ -1,13 +1,30 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // Extremely high fire rate at lower per-shot damage, a hose of lead.
+{    // SHOTGUN, early hardmode (adamantite and Souls of Light). An auto-loading shotgun: five pellets,
+    // and every third blast loads two more. 0.94x the vanilla Shotgun, the extra pellets counted
+    // (GunDps).
     public class Autoloader : GunnerGun
     {
+        public const int ExtraEvery = 3;
+        public const int ExtraPellets = 2;
+
+        protected override int BulletsPerShot => 5;
+        protected override float SpreadDegrees => 12f;
+
+        public override GunFamily Family => GunFamily.Shotgun;
+
         public override void SetDefaults() =>
-            SetGunDefaults(22, 5, ItemRarityID.LightPurple, knockBack: 1.5f);
+            SetGunDefaults(12, 40, ItemRarityID.LightPurple, shootSpeed: 11f, knockBack: 3f);
+
+        protected override int PelletsFor(int shot) => BulletsPerShot + (shot % ExtraEvery == 0 ? ExtraPellets : 0);
 
         public override void AddRecipes()
         {

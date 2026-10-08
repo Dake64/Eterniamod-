@@ -50,6 +50,9 @@ $materials = [ordered]@{
   'FalconEye'=@('8A6A40','FFB040','3A2A14'); 'Huntmaster'=@('B08A40','FFB040','5A4018'); 'HuntCovenant'=@('3A2A14','FFB040','8A6A40');
   # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
   'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12');
+  # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
+  # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
+  'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
   'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
@@ -380,6 +383,17 @@ function ShapeFor($name,$base,$folder){
   $n=$name
   switch -regex ($folder) {
     'Ranger' {
+      # The Gunslinger's guns (2026-10-07) are drawn by their FAMILY -- how they read the weak points,
+      # GunnerGun.Family, read from the source -- not by their names: the Chatterbox and the Autoloader
+      # are shotguns now, the Ripper a revolver, the Shredder and the Autogun rifles.
+      if ($base -eq 'GunnerGun' -and $script:gunFamily) {
+        switch ($script:gunFamily) {
+          'Pistol'  { return @{ s='gun'; k='pistol'; w=13; h=9 } }
+          'Rifle'   { return @{ s='gun'; k='rifle'; w=22; h=9 } }
+          'Shotgun' { return @{ s='gun'; k='shotgun'; w=22; h=9 } }
+          default   { if ($n -match 'Minigun|Barrage') { return @{ s='gun'; k='minigun'; w=22; h=12 } } else { return @{ s='gun'; k='smg'; w=16; h=10 } } }
+        }
+      }
       if ($base -eq 'ArcherBow' -or $n -match 'Bow$|Longbow|Recurve|Horizon|Hunter$|Stinger|Frostpiercer|Whisper|Branch|Judgement') { return @{ s='bow'; w=10; h=18 } }
       if ($base -eq 'EnergyWeapon' -or $n -match 'Beam|Laser|Photon|Plasma|Pulse|Ion|Fusion|Quantum|Tesla|Arc|Nova|Antimatter|Neutron|Singularity|Coil|Spark|Electromagnetic|Reactor|Railgun|Stellar|Celestial') {
         if ($n -match 'Railgun|Rail') { return @{ s='gun'; k='railgun'; w=24; h=9 } }
@@ -536,6 +550,7 @@ foreach ($folder in $folders) {
     if ($src -match "abstract class $n\b" -or $src -match "interface $n\b" -or $src -match "static class $n\b") { continue }
     if ($folder -eq 'Materials' -and $n -match 'Bar$') { continue }    # the bars are gen_ores.ps1's
     $base = if ($src -match "class $n\s*:\s*(\w+)") { $Matches[1] } else { 'ModItem' }
+    $script:gunFamily = if ($base -eq 'GunnerGun' -and $src -match 'Family => GunFamily\.(\w+);') { $Matches[1] } else { $null }
     $classHint = if ($folder -match 'Ranger') { 'Ranger' } elseif ($folder -match 'Summoner') { 'Summoner' } elseif ($folder -match 'Magic') { 'Magic' } elseif ($folder -match 'Fighter') { 'Fighter' } elseif ($folder -match 'Guardian') { 'Guardian' } elseif ($base -match '^(Warrior|Ranger|Mage|Summoner)Accessory') { $Matches[1] } else { 'Other' }
     $spec = ShapeFor $n $base $folder.Split('\')[-1].Replace('Curses','Accessories')
     $mat = if ($soulColours.ContainsKey($n)) { $soulColours[$n] } else { MaterialOf $n $classHint }

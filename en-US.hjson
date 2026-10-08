@@ -1398,79 +1398,136 @@ Mods: {
 
 			ScrapPistol: {
 				DisplayName: Scrap Pistol
-				Tooltip: A starter sidearm.
+				Tooltip:
+					'''
+					Every fifth shot is a heavy round that hits 60% harder
+					Pistol: does a weak point's verb in full, and a calm shot (after half a second of silence) sees the point half again as big
+					'''
 			}
 
 			RattlerSMG: {
 				DisplayName: Rattler SMG
-				Tooltip: Blistering rate, low damage.
+				Tooltip:
+					'''
+					One bullet in five poisons what it hits
+					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
+					'''
 			}
 
 			TwinDerringer: {
 				DisplayName: Twin Derringer
-				Tooltip: Fires two bullets per shot in a small spread.
+				Tooltip:
+					'''
+					Fires both barrels: two bullets a shot
+					Pistol: does a weak point's verb in full, and a calm shot (after half a second of silence) sees the point half again as big
+					'''
 			}
 
 			Chatterbox: {
 				DisplayName: Chatterbox
-				Tooltip: A bullet hose: very fast and a little inaccurate.
+				Tooltip:
+					'''
+					A sawn-off scattergun: four pellets, each 20% harder within 6 tiles
+					Shotgun: three pellets of one blast on one weak point are POINT BLANK (its verb half again as long); fewer do half
+					'''
 			}
 
 			HellfireRepeater: {
 				DisplayName: Hellfire Repeater
-				Tooltip: Every bullet sets the target ablaze. Great for the Wall of Flesh.
+				Tooltip:
+					'''
+					A hellstone lever-action rifle: every bullet sets its target ablaze
+					Rifle: a weak point's verb lasts half again as long, and from Plantera its bullet does every point it lines up
+					'''
 			}
 
 			MythrilRipper: {
 				DisplayName: Mythril Ripper
-				Tooltip: A fast, reliable gun. First Hardmode gun.
+				Tooltip:
+					'''
+					A heavy mythril revolver: weak points look 30% bigger to its bullets
+					Pistol: does a weak point's verb in full, and a calm shot (after half a second of silence) sees the point half again as big
+					'''
 			}
 
 			Autoloader: {
 				DisplayName: Autoloader
-				Tooltip: Extreme fire rate.
+				Tooltip:
+					'''
+					An auto-loading shotgun: five pellets, and every third blast loads two more
+					Shotgun: three pellets of one blast on one weak point are POINT BLANK (its verb half again as long); fewer do half
+					'''
 			}
 
 			TwinVortexSMG: {
 				DisplayName: Twin Vortex SMG
-				Tooltip: Dual SMGs: two bullets per shot at a fast rate.
+				Tooltip:
+					'''
+					Dual SMGs: two bullets a shot, each piercing one more foe
+					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
+					'''
 			}
 
 			Suppressor: {
 				DisplayName: Suppressor
-				Tooltip: A steady hose of lead.
+				Tooltip:
+					'''
+					A silenced pistol: every bullet that does a weak point's verb gives Dead Eye back 1 second
+					Pistol: does a weak point's verb in full, and a calm shot (after half a second of silence) sees the point half again as big
+					'''
 			}
 
 			FrostSweeper: {
 				DisplayName: Frost Sweeper
-				Tooltip: Chills and frost-burns everything it sweeps across.
+				Tooltip:
+					'''
+					A frost scattergun: six pellets that frost-burn what they hit
+					Shotgun: three pellets of one blast on one weak point are POINT BLANK (its verb half again as long); fewer do half
+					'''
 			}
 
 			ChlorophyteAutogun: {
 				DisplayName: Chlorophyte Autogun
-				Tooltip: High rate, solid damage. A post-mech workhorse.
+				Tooltip:
+					'''
+					A chlorophyte rifle: a weak point it does bursts into spores that poison every foe within 6 tiles
+					Rifle: a weak point's verb lasts half again as long, and from Plantera its bullet does every point it lines up
+					'''
 			}
 
 			SpectralShredder: {
 				DisplayName: Spectral Shredder
-				Tooltip: Spectre-forged: heavy damage at a brutal fire rate.
+				Tooltip:
+					'''
+					A spectral rifle: its bullets pass through walls
+					Rifle: a weak point's verb lasts half again as long, and from Plantera its bullet does every point it lines up
+					'''
 			}
 
 			VortexRipper: {
 				DisplayName: Vortex Ripper
-				Tooltip: Lunar-tier. A blistering fire rate.
+				Tooltip:
+					'''
+					A vortex rifle: its bullets fly half again as fast
+					Rifle: a weak point's verb lasts half again as long, and from Plantera its bullet does every point it lines up
+					'''
 			}
 
 			StormMinigun: {
 				DisplayName: Storm Minigun
-				Tooltip: A true minigun: relentless volume, slight spread.
+				Tooltip:
+					'''
+					A true minigun: every eighth bullet is a thunder round that hits twice as hard
+					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
+					'''
 			}
 
 			SingularityBarrage: {
 				DisplayName: Singularity Barrage
 				Tooltip:
 					'''
-					The Gunslinger's endgame minigun. An absurd fire rate.
+					The endgame minigun: every twentieth bullet collapses, bursting on its target and everything within 5 tiles for three times its damage
+					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
 					'''
 			}
 

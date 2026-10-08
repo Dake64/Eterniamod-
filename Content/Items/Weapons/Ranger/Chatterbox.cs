@@ -1,16 +1,36 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // A bullet hose: very fast and a little inaccurate. The last pre-Hardmode hose
-    // before the evil-biome upgrades.
+{    // SHOTGUN, the evil biomes (gold and Illegal Gun Parts). A sawn-off scattergun that barks: four
+    // pellets, and within six tiles every pellet hits 20% harder. 0.95x the Boomstick, the bonus
+    // counted in full -- a scattergun is fired up close (GunDps).
     public class Chatterbox : GunnerGun
     {
-        protected override float SpreadDegrees => 7f;
+        public const float CloseRange = 96f;
+        public const float CloseBonus = 0.20f;
+
+        protected override int BulletsPerShot => 4;
+        protected override float SpreadDegrees => 12f;
+
+        public override GunFamily Family => GunFamily.Shotgun;
 
         public override void SetDefaults() =>
-            SetGunDefaults(8, 5, ItemRarityID.Green, knockBack: 1f);
+            SetGunDefaults(9, 45, ItemRarityID.Green, shootSpeed: 10f, knockBack: 3.5f);
+
+        public override void ModifyBulletHit(Projectile bullet, NPC target, Player player, ref NPC.HitModifiers modifiers)
+        {
+            if (Vector2.Distance(player.Center, target.Center) <= CloseRange + target.width * 0.5f)
+            {
+                modifiers.SourceDamage *= 1f + CloseBonus;
+            }
+        }
 
         public override void AddRecipes()
         {

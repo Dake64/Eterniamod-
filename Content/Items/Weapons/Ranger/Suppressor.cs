@@ -1,16 +1,34 @@
+using Microsoft.Xna.Framework;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // A steady hose.
+{    // PISTOL, after the mechanical bosses (hallowed bars and Souls of Night). A silenced pistol for the
+    // patient: every bullet of it that does a weak point's verb gives Dead Eye back a second. 0.92x
+    // the Megashark (GunDps).
     public class Suppressor : GunnerGun
     {
+        public const int DeadEyeRefund = 60;
+
+        public override GunFamily Family => GunFamily.Pistol;
+
         public override void SetDefaults() =>
-            SetGunDefaults(30, 6, ItemRarityID.Pink, knockBack: 1.5f);
+            SetGunDefaults(56, 14, ItemRarityID.Pink, shootSpeed: 15f, knockBack: 2.5f);
+
+        public override void OnWeakPoint(Player player, NPC target, WeakVerb verb)
+        {
+            var skill = player.GetModPlayer<SkillPlayer>();
+
+            if (!skill.CanUseSkill())
+            {
+                skill.SetCooldown(System.Math.Max(0, skill.SkillCooldown - DeadEyeRefund));
+            }
+        }
 
         public override void AddRecipes()
         {

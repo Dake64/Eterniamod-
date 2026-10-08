@@ -1,16 +1,24 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
+
 namespace Eternia.Content.Items.Weapons.Ranger
-{
-    // Fires two bullets per shot in a small spread. More burst per trigger pull.
+{    // PISTOL, the first ores (silver). Both barrels at once: two bullets a shot, slowly. 0.93x the
+    // Flintlock Pistol, both bullets counted (GunDps).
     public class TwinDerringer : GunnerGun
     {
         protected override int BulletsPerShot => 2;
-        protected override float SpreadDegrees => 9f;
+        protected override float SpreadDegrees => 6f;
+
+        public override GunFamily Family => GunFamily.Pistol;
 
         public override void SetDefaults() =>
-            SetGunDefaults(11, 15, ItemRarityID.Blue, knockBack: 2f);
+            SetGunDefaults(7, 24, ItemRarityID.Blue, shootSpeed: 12f, knockBack: 2f);
 
         public override void AddRecipes()
         {

@@ -261,7 +261,8 @@ namespace Eternia.Content.Globals
 
             for (int i = 0; i < crossedCount; i++)
             {
-                gunslinger.OnWeakPointHit(target, crossed[i], crossedWindow[i], Family, Called, ShotId, hit.SourceDamage);
+                gunslinger.OnWeakPointHit(target, crossed[i], crossedWindow[i], Family, Called, ShotId, hit.SourceDamage,
+                    projectile.GetGlobalProjectile<GunnerGunGlobalProjectile>().gunType);
             }
 
             crossedCount = 0;
