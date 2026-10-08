@@ -15,8 +15,8 @@ namespace Eternia.Content.Items
     // A combined piece gives what its parts gave, in ONE slot, and refuses to be equipped next
     // to anything it absorbs, in both directions -- a part worn beside its whole would count its
     // share twice. See CrimsonTrailFamily for the reasoning. The Covenant carries the Eternal
-    // Sight, the Ranger's capstone; it is the Ranger's first covenant, so there is no other one
-    // for it to refuse yet.
+    // Sight, the Ranger's capstone; the Covenant of the Duel carries it too (2026-10-07), and
+    // DuelFamily refuses the pair (tModLoader asks BOTH accessories).
     public static class HuntFamily
     {
         public static bool CanEquipTogether(Item equipped, Item incoming) =>

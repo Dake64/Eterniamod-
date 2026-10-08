@@ -48,6 +48,8 @@ $materials = [ordered]@{
   # the Infinity arsenal (2026-09-23): names, not materials, but they must beat 'Spark' and 'Arc'
   # the hunt family (2026-10-02): names, not materials, but they must beat 'Falcon' and 'Hunt'
   'FalconEye'=@('8A6A40','FFB040','3A2A14'); 'Huntmaster'=@('B08A40','FFB040','5A4018'); 'HuntCovenant'=@('3A2A14','FFB040','8A6A40');
+  # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
+  'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12');
   'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
@@ -432,6 +434,8 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'SteadyNerve') { $k='bracer' }           # the steady arm: an archer's leather bracer, strapped, a gold boss
       elseif ($n -match 'HuntmastersScope') { $k='scope' }       # the Eye and the Nerve mounted in one brass spyglass
       elseif ($n -match 'HuntCovenant') { $k='hawkseal' }        # the hunt's covenant: a gold seal round a hawk's eye, three feathers hanging
+      elseif ($n -match 'QuickdrawHolster') { $k='bracer' }      # the Rig and the Regulator stitched into one leather holster, a brass buckle
+      elseif ($n -match 'DuelCovenant') { $k='medal' }           # the duel's covenant: the star of the law struck in gold on crimson
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }
