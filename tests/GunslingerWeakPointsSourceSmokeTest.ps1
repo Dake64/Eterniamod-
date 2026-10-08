@@ -47,6 +47,13 @@ Need $player '"NO WEAK POINT"' "With no point near the cursor, Dead Eye must say
 Need $player 'CalledTimer = HasPassive\("Deadshot"\) \? WeakPointRules\.DeadshotArmTicks : WeakPointRules\.CalledArmTicks' "Dead Eye must wait CalledArmTicks for the shot (Deadshot: DeadshotArmTicks)."
 Need $bullet 'TakeCalledShot\(out int npc, out int spot\)' "The first bullet after the key must take the call."
 Need $bullet 'WeakPointRules\.CalledTurn' "A called shot must bend to its point."
+# THE DEAD EYE SHOT (the balance pass, tools\sim_gunslinger_weakpoints.ps1): the weak points alone gave
+# +4% to +18% against a boss; the class's payoff is the one bullet it aims with its key.
+Need $bullet 'modifiers\.SourceDamage \*= WeakPointRules\.CalledShotFor\(tier\) \* \(1f \+ gunslinger\.AccCalledDamage\);' "THE DEAD EYE SHOT: the called bullet hits five times as hard (six after the Moon Lord), the Marshal's and the covenant's on top."
+$sim = Get-Content -Raw (Join-Path $repoRoot "tools\sim_gunslinger_weakpoints.ps1")
+if ($sim -notmatch '"now"    = @\{ BossShatter = 0\.25; BossExpose = 0\.08; Called = @\(5, 5, 6\); Rests = @\(600, 480, 360\); MinRest = 240;') {
+    throw "tools\sim_gunslinger_weakpoints.ps1's 'now' rules must be the game's (the boss's caps, the Dead Eye shot x5/x5/x6, the rests 10/8/6 s, never under 4) -- rerun it when they move."
+}
 
 # --- THE LINE DECIDES, and the bullet is a crit ----------------------------------------------
 Need $bullet 'public override void ModifyHitNPC[\s\S]*?WeakPointRules\.LineCrosses\(' "The hit must measure the bullet's course through the foe (WeakPointRules.LineCrosses), not where it first touched."

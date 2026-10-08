@@ -10,8 +10,8 @@ namespace Eternia.Content.Items.Armor
     // POST-GOLEM -- GUNSLINGER (the law), the last rung and the definitive set before the Moon Lord
     // (2026-10-07, the Gunslinger pass): Shroomite, the Ranger's own bar, and Nullsteel, Sunhawk's
     // and Quintessence's rung. The Duelist SEES the points, the Rig keeps the RHYTHM; the Marshal is
-    // THE CALLED SHOT -- the one bullet the class aims with its key hits harder, and its verb holds
-    // longer. The law does not miss.
+    // THE CALLED SHOT -- the one bullet the class aims with its key, the Dead Eye shot, hits harder
+    // still, and its verb holds longer. The law does not miss.
     //
     // A tall pale hat with the star pinned to it, a gold harness under a long bone-white duster that
     // falls behind, and spurred boots: high noon.
@@ -49,7 +49,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "Dead Eye's called shot hits 30% harder, and the verb it does lasts 50% longer";
+            player.setBonus = "Dead Eye's called shot hits 50% harder, and the verb it does lasts 50% longer";
 
             var gunslinger = player.GetModPlayer<GunslingerPlayer>();
 
@@ -58,7 +58,7 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            gunslinger.AccCalledDamage += 0.30f;
+            gunslinger.AccCalledDamage += 0.50f;
             gunslinger.AccCalledMult += 0.50f;
         }
 

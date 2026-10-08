@@ -99,7 +99,15 @@ namespace Eternia.Content.Progression
         public const int DeadEyeRest = 600;          // the key rests ten seconds...
         public const int DeepenedRest = 480;         // ...eight after Plantera...
         public const int PerfectedRest = 360;        // ...six after the Moon Lord...
-        public const int MinRest = 120;              // ...and never under two
+        public const int MinRest = 240;              // ...and never under four, whatever the gear cuts
+
+        // THE DEAD EYE SHOT (the balance pass, 2026-10-07, tools\sim_gunslinger_weakpoints.ps1): the
+        // called bullet hits five times as hard (six after the Moon Lord). The weak points alone gave
+        // +4% to +18% against a boss -- their verbs are control, not damage, and the owner's design
+        // forbids "Weak Point = +50% damage" -- while the siblings' mechanics give +16% to +114%. The
+        // class's payoff is the ONE bullet it aims with its key: the decisive shot, every few seconds.
+        public const float CalledShotDamage = 5f;
+        public const float PerfectedCalledShotDamage = 6f;
 
         // --- THE FAMILIES ----------------------------------------------------------------------
         public const int CalmTicks = 30;              // a pistol shot after half a second of silence...
@@ -134,6 +142,12 @@ namespace Eternia.Content.Progression
         public const float HighNoonShare = 1.5f;           // High Noon: the COUNTERSHOT hits half again as hard...
         public const int HighNoonBrokenTicks = 60;         // ...and BROKEN holds a second longer
         // NO BLIND SPOT (the keystone): every Interrupt and COUNTERSHOT you land readies Dead Eye.
+
+        // The called shot's damage multiplier at this tier.
+        public static float CalledShotFor(int tier)
+        {
+            return tier >= TierThree ? PerfectedCalledShotDamage : CalledShotDamage;
+        }
 
         // How long the key rests after a called shot, at this tier, with the gear's cut.
         public static int RestFor(int tier, int cut)

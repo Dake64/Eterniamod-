@@ -185,10 +185,11 @@ namespace Eternia.Content.Globals
             var state = target.GetGlobalNPC<WeakPointGlobalNPC>();
             int tier = MechanicTier.Current();
 
-            // The Marshal: Dead Eye's called shot hits harder.
+            // THE DEAD EYE SHOT: the called bullet hits five times as hard (six after the Moon Lord),
+            // and the Marshal's and the covenant's on top.
             if (Called)
             {
-                modifiers.SourceDamage *= 1f + gunslinger.AccCalledDamage;
+                modifiers.SourceDamage *= WeakPointRules.CalledShotFor(tier) * (1f + gunslinger.AccCalledDamage);
             }
 
             // A called shot (or a ricochet) on its foe: its point, crossed or not.

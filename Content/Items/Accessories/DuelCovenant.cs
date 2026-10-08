@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Accessories
     // Post-Moon Lord: the Quickdraw Holster and the Eternal Sight bound into ONE covenant -- the
     // whole duel family, and the Ranger capstone with it, on a single slot (DuelFamily, the
     // Gunslinger pass, 2026-10-07). Everything the Holster gave (the points 15% bigger, +5% ranged
-    // attack speed, +6% ranged damage, +6% crit, scars 20% shorter, Dead Eye resting three seconds
+    // attack speed, +6% ranged damage, +6% crit, scars 20% shorter, Dead Eye resting two seconds
     // less, every verb 15% longer), everything the Sight gives (+14% ranged damage, +8% crit, the
     // points another 15% bigger, every verb another 10% longer, and its gifts to the other Rangers
     // -- the Energy Gunner's Temperature, the Archer's Concentration and Perfect Shots -- so it stays
@@ -31,7 +31,7 @@ namespace Eternia.Content.Items.Accessories
             // Sight's +0.15; the Regulator's 0.15 and the Sight's 0.10
             gunslinger.AccRadiusMult += 0.30f;
             gunslinger.AccScarMult *= 0.80f;
-            gunslinger.AccRestCut += 180;
+            gunslinger.AccRestCut += 120;
             gunslinger.AccEffectMult += 0.25f;
 
             // The Holster's +5% speed, +6% damage and +6% crit, and the Sight's share for every Ranger

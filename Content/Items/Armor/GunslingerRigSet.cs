@@ -8,8 +8,10 @@ namespace Eternia.Content.Items.Armor
 {
     // HARDMODE, AFTER THE MECHANICAL BOSSES -- GUNSLINGER (the rhythm), the middle rung of the
     // ladder (2026-10-07, the Gunslinger pass). The Duelist SEES the points; the Rig keeps the
-    // RHYTHM: a point you hit scars shorter, and Dead Eye's key rests less -- the same points come
-    // back to you sooner. The Hawkeye Garb's place in the Archer's ladder, and its bar: Chlorophyte.
+    // RHYTHM: a point you hit scars 35% shorter -- the same points come back to you sooner. (It cut
+    // Dead Eye's rest too until the balance pass made the called shot the class's payoff: every
+    // second off the key is damage now, and the cuts are the Regulator's and the Holster's.) The
+    // Hawkeye Garb's place in the Archer's ladder, and its bar: Chlorophyte.
     //
     // It was the Gunner's only set until 2026-10-07, from Shroomite, and its bonus was Momentum's
     // (50% faster, 50% slower to bleed): Dead Eye became a default state. Momentum is gone, and the
@@ -44,7 +46,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "A weak point you hit scars 30% shorter, and Dead Eye rests 2 seconds less";
+            player.setBonus = "A weak point you hit scars 35% shorter";
 
             var gunslinger = player.GetModPlayer<GunslingerPlayer>();
 
@@ -53,8 +55,7 @@ namespace Eternia.Content.Items.Armor
                 return;
             }
 
-            gunslinger.AccScarMult *= 0.70f;
-            gunslinger.AccRestCut += 120;
+            gunslinger.AccScarMult *= 0.65f;
         }
 
         public override void AddRecipes() =>

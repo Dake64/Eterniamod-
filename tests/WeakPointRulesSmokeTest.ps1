@@ -82,7 +82,12 @@ True(WeakPointRules.Classify(45, true) == GunFamily.Shotgun, "a shotgun is a sho
 Eq(600, WeakPointRules.RestFor(1, 0), "ten seconds at the Awakening");
 Eq(480, WeakPointRules.RestFor(2, 0), "eight after Plantera");
 Eq(360, WeakPointRules.RestFor(3, 0), "six after the Moon Lord");
-Eq(WeakPointRules.MinRest, WeakPointRules.RestFor(3, 10000), "never under two seconds, whatever the gear cuts");
+Eq(240, WeakPointRules.RestFor(3, 10000), "never under four seconds, whatever the gear cuts (the called shot is damage)");
+
+// --- THE DEAD EYE SHOT (the balance pass, tools\sim_gunslinger_weakpoints.ps1) --------------------
+Eq(5f, WeakPointRules.CalledShotFor(1), "the called bullet hits five times as hard");
+Eq(5f, WeakPointRules.CalledShotFor(2), "...after Plantera too (its rest is shorter)");
+Eq(6f, WeakPointRules.CalledShotFor(3), "...six after the Moon Lord");
 
 // --- The boss caps: a boss is never shattered, slowed or exposed like a common foe -------------
 True(WeakPointRules.BossShatterShare <= WeakPointRules.ShatterShare / 2f, "a boss ignores at most half the defense share a common foe does");

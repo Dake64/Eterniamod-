@@ -89,7 +89,7 @@ namespace Eternia.Content.UI
             }
             else if (skill.CanUseSkill())
             {
-                EterniaUI.DrawPill(spriteBatch, pill, "DEAD EYE READY", gold, 0.48f);
+                EterniaUI.DrawPill(spriteBatch, pill, $"DEAD EYE READY x{WeakPointRules.CalledShotFor(tier):0.#}", gold, 0.48f);
             }
             else
             {

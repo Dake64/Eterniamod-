@@ -8,7 +8,7 @@ namespace Eternia.Content.Items.Accessories
 {
     // Hardmode: the Recoil Damper tuned into a regulator for the key (DuelFamily, the Gunslinger pass,
     // 2026-10-07). What the Damper gave (the points 15% bigger, +5% ranged attack speed), and its
-    // own: +6% ranged crit, Dead Eye rests two seconds less, and every verb of a weak point lasts 15%
+    // own: +6% ranged crit, Dead Eye rests a second less, and every verb of a weak point lasts 15%
     // longer. Refuses the Damper. (Until 2026-10-07 it lengthened the automatic Dead Eye and slowed
     // Momentum; both are gone. Its Sniper Scope came after Plantera; Hallowed bars come before.)
     public class DeadEyeRegulator : RangerAccessory
@@ -27,7 +27,7 @@ namespace Eternia.Content.Items.Accessories
             player.GetAttackSpeed(DamageClass.Ranged) += 0.05f;
 
             // The regulator's own
-            gunslinger.AccRestCut += 120;
+            gunslinger.AccRestCut += 60;
             gunslinger.AccEffectMult += 0.15f;
             player.GetCritChance(DamageClass.Ranged) += 6f;
         }

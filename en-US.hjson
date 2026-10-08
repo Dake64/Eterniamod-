@@ -2103,7 +2103,7 @@ Mods: {
 					'''
 					The Recoil Damper, tuned into a regulator for the key.
 					+5% ranged attack speed and +6% ranged critical strike chance
-					Gunslinger: weak points look 15% bigger to your bullets; Dead Eye rests 2 seconds less, and every verb of a weak point lasts 15% longer
+					Gunslinger: weak points look 15% bigger to your bullets; Dead Eye rests 1 second less, and every verb of a weak point lasts 15% longer
 					Will not be worn beside the Recoil Damper
 					'''
 			}
@@ -2115,7 +2115,7 @@ Mods: {
 					The Hot Streak Rig and the Dead Eye Regulator, stitched into one holster.
 					+5% ranged attack speed, +6% ranged damage and +6% ranged critical strike chance
 					Gunslinger: weak points look 15% bigger to your bullets and scar 20% shorter; every verb lasts 15% longer
-					Dead Eye rests 3 seconds less
+					Dead Eye rests 2 seconds less
 					Will not be worn beside the pieces it was forged from
 					'''
 			}
@@ -2126,7 +2126,7 @@ Mods: {
 					'''
 					The whole duel and the Eternal Sight, bound in one covenant.
 					+5% ranged attack speed, +20% ranged damage and +14% ranged critical strike chance
-					Gunslinger: weak points look 30% bigger to your bullets and scar 20% shorter; every verb lasts 25% longer; Dead Eye rests 3 seconds less, and its called shot hits 20% harder
+					Gunslinger: weak points look 30% bigger to your bullets and scar 20% shorter; every verb lasts 25% longer; Dead Eye rests 2 seconds less, and its called shot hits 20% harder
 					And the Sight's gifts: a cooler gun for the Energy Gunner; for the Archer, Concentration 30% faster and Perfect Shots 15% harder
 					Will not be worn beside the pieces it was forged from, or the Covenant of the Hunt
 					'''

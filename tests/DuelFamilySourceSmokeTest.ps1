@@ -43,9 +43,9 @@ foreach ($half in @(@{ N = "HotStreakRig"; S = $rig }, @{ N = "DeadEyeRegulator"
     if ($half.S -notmatch ("// The Damper's share\s*" + $damperShare)) { throw "$($half.N) gives what the Damper gave (it absorbs it)." }
 }
 $rigOwn = "gunslinger\.AccScarMult \*= 0\.80f;\s*player\.GetDamage\(DamageClass\.Ranged\) \+= 0\.06f;"
-$regOwn = "gunslinger\.AccRestCut \+= 120;\s*gunslinger\.AccEffectMult \+= 0\.15f;\s*player\.GetCritChance\(DamageClass\.Ranged\) \+= 6f;"
+$regOwn = "gunslinger\.AccRestCut \+= 60;\s*gunslinger\.AccEffectMult \+= 0\.15f;\s*player\.GetCritChance\(DamageClass\.Ranged\) \+= 6f;"
 if ($rig -notmatch ("// The rig's own\s*" + $rigOwn)) { throw "Hot Streak Rig: points scar 20% shorter, +6% ranged damage." }
-if ($reg -notmatch ("// The regulator's own\s*" + $regOwn)) { throw "Dead Eye Regulator: Dead Eye 2 s less, verbs 15% longer, +6% ranged crit." }
+if ($reg -notmatch ("// The regulator's own\s*" + $regOwn)) { throw "Dead Eye Regulator: Dead Eye 1 s less (2 s until the balance pass made the called shot the payoff), verbs 15% longer, +6% ranged crit." }
 
 # --- The combined pieces give what their parts gave, in one slot, plus their own -------------------
 if ($holster -notmatch ("// The Damper's share, once\s*" + $damperShare) -or
@@ -60,7 +60,7 @@ if ($sight -notmatch 'gunslinger\.AccRadiusMult \+= 0\.15f;' -or $sight -notmatc
     throw "The Eternal Sight changed; the Covenant of the Duel copies its share -- update both."
 }
 foreach ($pin in @(
-    'gunslinger\.AccRadiusMult \+= 0\.30f;', 'gunslinger\.AccScarMult \*= 0\.80f;', 'gunslinger\.AccRestCut \+= 180;', 'gunslinger\.AccEffectMult \+= 0\.25f;',
+    'gunslinger\.AccRadiusMult \+= 0\.30f;', 'gunslinger\.AccScarMult \*= 0\.80f;', 'gunslinger\.AccRestCut \+= 120;', 'gunslinger\.AccEffectMult \+= 0\.25f;',
     'player\.GetAttackSpeed\(DamageClass\.Ranged\) \+= 0\.05f;', 'player\.GetDamage\(DamageClass\.Ranged\) \+= 0\.20f;', 'player\.GetCritChance\(DamageClass\.Ranged\) \+= 14f;',
     'energy\.AccHeatPerShotMult \*= 0\.85f;', 'energy\.AccCoolRateMult \*= 1\.30f;', 'archer\.AccFocusRegenMult \*= 1\.30f;', 'archer\.AccPerfectDamage \+= 0\.15f;',
     "// The covenant's own\s*gunslinger\.AccCalledDamage \+= 0\.20f;")) {
@@ -93,7 +93,7 @@ foreach ($member in @(@{ N = "RecoilDamper"; S = $damper }, @{ N = "HotStreakRig
 foreach ($pin in @('public float SpotRadiusMult => AccRadiusMult \*', 'WeakPointRules\.ScarFor\(AccScarMult\)', 'WeakPointRules\.RestFor\(MechanicTier\.Current\(\), AccRestCut\)', '\* AccEffectMult')) {
     if ($player -notmatch $pin) { throw "GunslingerPlayer must read every hook the family pulls ('$pin')." }
 }
-if ($bullets -notmatch 'modifiers\.SourceDamage \*= 1f \+ gunslinger\.AccCalledDamage;') { throw "The called shot must read AccCalledDamage (the covenant's own)." }
+if ($bullets -notmatch '\(1f \+ gunslinger\.AccCalledDamage\);') { throw "The called shot must read AccCalledDamage (the covenant's own)." }
 
 # --- Their own sprites, from the generator -------------------------------------------------------------
 foreach ($name in @("RecoilDamper", "HotStreakRig", "DeadEyeRegulator", "QuickdrawHolster", "DuelCovenant")) {

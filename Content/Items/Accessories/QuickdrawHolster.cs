@@ -9,8 +9,8 @@ namespace Eternia.Content.Items.Accessories
     // Post-Plantera: the Hot Streak Rig and the Dead Eye Regulator stitched into ONE quickdraw
     // holster -- the whole duel family on a single slot (DuelFamily, the Gunslinger pass,
     // 2026-10-07). What both gave (the Damper counted once): the points 15% bigger, +5% ranged attack
-    // speed, +6% ranged damage, +6% ranged crit; points scarring 20% shorter; Dead Eye resting two
-    // seconds less and every verb 15% longer. And what neither had: Dead Eye rests a further second
+    // speed, +6% ranged damage, +6% ranged crit; points scarring 20% shorter; Dead Eye resting a
+    // second less and every verb 15% longer. And what neither had: Dead Eye rests a further second
     // less. Two slots become one; that is the reward. Refuses every piece it absorbs.
     public class QuickdrawHolster : RangerAccessory
     {
@@ -32,7 +32,7 @@ namespace Eternia.Content.Items.Accessories
             player.GetDamage(DamageClass.Ranged) += 0.06f;
 
             // The Regulator's share
-            gunslinger.AccRestCut += 120;
+            gunslinger.AccRestCut += 60;
             gunslinger.AccEffectMult += 0.15f;
             player.GetCritChance(DamageClass.Ranged) += 6f;
 
