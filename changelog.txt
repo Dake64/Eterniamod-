@@ -23,7 +23,9 @@
   (the rhythm) and the MARSHAL (the shot). Accessories that fuse: Recoil Damper, Hot Streak Rig,
   Dead Eye Regulator, Quickdraw Holster and the COVENANT OF THE DUEL with the Eternal Sight.
 - Fifteen guns -- four pistols, four rifles, three shotguns, four hoses, each with a signature -- at
-  0.92x to 0.96x the vanilla bullet gun of their stage (they ran from 0.88x to 2.16x).
+  0.92x to 0.96x the vanilla bullet gun of their stage (they ran from 0.88x to 2.16x), and each one
+  drawn anew at vanilla's size: the Derringer's two barrels, the Ripper's cylinder, the Suppressor's
+  silencer, the Hellfire's lever, the Storm's lightning, the Singularity's void.
 - Saves locked as a Gunner wake as a Gunslinger.
 - LEVEL CAPS (suggested in the Discord's #suggestions -- thank you, goober): a soul grows only as
   far as its world has gone. A new world caps you at level 10, and every boss of the Boss Codex

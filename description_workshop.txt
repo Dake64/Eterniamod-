@@ -81,7 +81,7 @@ CHANGELOG
 - The GUNSLINGER finished (eight subclasses ready): the Gunner rebuilt on WEAK POINTS -- points
   only you see, each a verb (shatter, interrupt, cripple, disarm, expose, rupture); Dead Eye calls
   the shot (x5); windows and COUNTERSHOTS after the Moon Lord; nineteen nodes, three sets, a
-  fusing family, fifteen guns. Saves locked as a Gunner wake as a Gunslinger.
+  fusing family, fifteen guns, each drawn anew. Saves locked as a Gunner wake as a Gunslinger.
 - LEVEL CAPS (suggested in the Discord): your soul grows only as far as your world has gone -- 10
   at first, and every boss of the Codex raises the cap the first time it falls in the world (from
   +2 for King Slime to +13 for the Moon Lord): 20 before the Wall and 65 before the Moon Lord on the

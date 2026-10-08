@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-07 - Las 15 armas del Gunslinger, dibujadas una por una
+
+- Objetivo: "puedes mejorar los sprites de las armas". Eran las formas de familia de
+  `tools/gen_items.ps1` (`Shp-Gun`: cada pistola las mismas tres cajas en otro color, a unos dos
+  tercios del tamaño de vanilla).
+- Cambios: `Shp-GunslingerGun` dibuja cada arma por su nombre, al tamaño de su par vanilla
+  (Flintlock 18x11 px de arte, Revolver 26x13, Sniper 31x12, Megashark 35x14, medidos de los
+  Item_*.xnb), con su firma: el remiendo y la empuñadura atada de la Scrap Pistol, los dos cañones
+  y la empuñadura de nácar del Derringer, el tambor del Ripper, el silenciador del Suppressor, la
+  palanca y las llamas del Hellfire, la culata de hoja y la mira del Chlorophyte, las ranuras
+  espectrales del Shredder, el remolino del Vortex, los cañones recortados del Chatterbox, los
+  cartuchos del Autoloader, el hielo del Sweeper, la culata de alambre del Rattler, las dos SMG, el
+  rayo del Storm y el vacío de la Singularity. Un arma nueva que no esté en la tabla cae a su
+  familia, como antes. Paleta nueva `Derringer` (níquel y oro; caía al oliva del Ranger) y la
+  clave `shine` (el brillo del acero: `light` es el tono del material, rosa en el hellstone).
+- Verificación: el generador solo cambió los 15 PNG; suite 184/184.
+
 ## 2026-10-07 - El GUNSLINGER (era el Gunner): los puntos débiles, terminado para la 0.9
 
 - Objetivo: la subclase de rango siguiente ("Gunner (Recomendado)"); el dueño pidió "una mecanica

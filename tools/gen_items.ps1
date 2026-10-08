@@ -11,8 +11,8 @@ $ErrorActionPreference="Stop"
 # at art resolution and at vanilla sizes (Wooden Bow 16x32, Lesser Healing Potion 20x26,
 # Iron Bar 30x24, Magic Missile 26x26, Iron Pickaxe 32x32, measured off decoded Item_*.xnb):
 #
-#   the SHAPE comes from the class's base and its name (ArcherBow is a bow, GunnerGun splits
-#   into pistol/SMG/shotgun/rifle/minigun by name, SpecializedGrimoire is a tome, BeastStaff a
+#   the SHAPE comes from the class's base and its name (ArcherBow is a bow, the Gunslinger's
+#   GunnerGuns are drawn one by one, SpecializedGrimoire is a tome, BeastStaff a
 #   totem, LegionStaff a standard/lantern/core, DroneKit a folded drone, ElementalStaff and
 #   CurseWeapon split into staff/sceptre/wand/rod/tome/orb, accessories by their noun...);
 #
@@ -53,6 +53,8 @@ $materials = [ordered]@{
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
   'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
+  # and the Derringer, drawn on its own since 2026-10-07: nickel and gold, not the Ranger's olive
+  'Derringer'=@('B8B8C0','E8C060','6A4A2A');
   'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
@@ -86,6 +88,7 @@ function PalFor($mat,$hueTurn=0){
   if ($hueTurn -ne 0) { $acc = Mix $acc ([System.Drawing.Color]::FromArgb(255,(($acc.R+80*$hueTurn) % 256),(($acc.G+130*$hueTurn) % 256),(($acc.B+200*$hueTurn) % 256))) 0.5 }
   return @{ m=(Tone (Hex $main)); a=(Hex $acc); g=(Tone (Hex $grip) 0.28 0.35); dark=(Hex (Mix $main ([System.Drawing.Color]::Black) 0.6)); light=(Hex (Mix $main ([System.Drawing.Color]::White) 0.55))
             wood=(Tone '8A6A42'); steel=(Tone '7A8290'); string='E8E0D0'; glass=(Tone 'C8D8E8' 0.4 0.3); gold=(Tone 'D0B060'); bone=(Tone 'E8E0C8' 0.25 0.3); white='FFFFFF'; leather=(Tone '6A4A2A')
+            shine='DCE2EA'   # a glint on bare steel (the guns' barrels): 'light' is the material's own tint, pink on hellstone
             e0='FF6E32'; e1='4696FF'; e2='96F0AA'; e3='D2A064' }   # the four elements (ElementalAttunement.ColorOf): fire, water, wind, earth -- five, with ice and lightning, until 2026-10-01
 }
 function Ho($name,$s){ $v=0; foreach ($ch in $name.ToCharArray()) { $v = ($v*31 + [int]$ch + $s) % 100003 }; return $v }
@@ -123,6 +126,170 @@ function Shp-Gun($g,$n,$w,$h,$kind){
     'cannon'  { Poly $g @(1,($by-2),($w*0.45),($by-3.5),($w-1.2),($by-2.6),($w-1.2),($by+2.6),($w*0.45),($by+3.5),1,($by+2)) 'm'; Ellipse $g ($w*0.3) $by 2.4 3.2 'g'; Ellipse $g ($w-2.6) $by 1.2 2.2 'dark'; Px $g ($w*0.3) $by 'a'; Box $g ($w*0.36) ($by+3) ($w*0.48) ($h-1) 'g' }
     'railgun' { Box $g 1 ($by-2) ($w*0.4) ($by+2) 'm'; Seg $g ($w*0.4) $by ($w-1.2) $by 2.2 'steel'; foreach ($x in @(0.5,0.62,0.74)) { Px $g ($w*$x) ($by-2) 'a'; Px $g ($w*$x) ($by+2) 'a' }; Poly $g @(($w*0.2),($by+2),($w*0.34),($by+2),($w*0.3),($h-1),($w*0.18),($h-1)) 'g'; Px $g ($w-1.6) $by 'light' }
     'energy'  { Poly $g @(1,($by-2),($w*0.5),($by-2.6),($w*0.7),($by-1.8),($w-1.2),($by-1),($w-1.2),($by+1),($w*0.7),($by+1.8),($w*0.5),($by+2.6),1,($by+2)) 'm'; Ellipse $g ($w*0.5) $by 2.2 1.6 'g'; Ellipse $g ($w*0.5) $by 1.0 0.9 'a'; Px $g ($w-1.6) $by 'a'; Poly $g @(($w*0.26),($by+2),($w*0.4),($by+2),($w*0.36),($h-1),($w*0.24),($h-1)) 'g'; Seg $g ($w*0.62) ($by-1) ($w-2) ($by-1) 0.6 'light' }
+  }
+}
+# THE GUNSLINGER'S GUNS, drawn one by one (2026-10-07; the owner: "puedes mejorar los sprites de
+# las armas"). They were the family shapes -- every pistol the same three boxes in another colour,
+# at about two thirds of vanilla's size. Now each gun is its own drawing at vanilla's size (the
+# Flintlock is 18x11 art pixels, the Revolver 26x13, the Sniper Rifle 31x12, the Megashark 35x14,
+# measured off the decoded Item_*.xnb), facing right, with its signature on it: the Scrap Pistol's
+# patched scrap and bound grip, the Derringer's over-under barrels and pearl grip, the Ripper's
+# cylinder, the Suppressor's silencer, the Hellfire's lever and flames, the Chlorophyte's leaf
+# stock and scope, the Shredder's spectral vents, the Vortex's swirl, the Chatterbox's sawn-off
+# barrels, the Autoloader's shells, the Sweeper's ice, the Rattler's wire stock, the twin SMGs, the
+# Storm's lightning and the Singularity's void.
+# Keys: m main (the material), g grip, a accent (a flat glow, no rim), steel, wood, leather, gold,
+# bone, glass, dark, shine (a glint on steel). Barrels are three pixels thick: the rim, a core, the
+# rim. Nothing floats: every pixel touches the gun, or it reads as dust at 1x.
+$GunslingerGunSizes = @{
+  ScrapPistol=@(18,11); TwinDerringer=@(16,11); MythrilRipper=@(24,13); Suppressor=@(26,11)
+  HellfireRepeater=@(30,11); ChlorophyteAutogun=@(31,12); SpectralShredder=@(32,12); VortexRipper=@(33,13)
+  Chatterbox=@(22,10); Autoloader=@(26,10); FrostSweeper=@(26,11)
+  RattlerSMG=@(22,12); TwinVortexSMG=@(24,13); StormMinigun=@(34,15); SingularityBarrage=@(36,16)
+}
+function Shp-GunslingerGun($g,$n,$w,$h){
+  # a pistol grip slanting down and back from the frame
+  function Grip($x0,$y0,$x1,$len,$k){ Poly $g @($x0,$y0,$x1,$y0,($x1-1.6),($y0+$len),($x0-1.6),($y0+$len)) $k }
+  # a trigger guard: a small dark loop under the frame
+  function Guard($x,$y){ Px $g $x $y 'dark'; Px $g ($x+1) ($y+1) 'dark'; Px $g ($x+2) ($y+1) 'dark'; Px $g ($x+3) $y 'dark' }
+  switch ($n) {
+    'ScrapPistol' {
+      Box $g 8 2 17 4 'steel'                                   # the barrel, a scrap pipe
+      Px $g 12 3 'g'; Px $g 13 3 'g'                            # a wire clamp round it
+      Box $g 3 2 9 6 'm'                                        # the frame, hammered scrap
+      Box $g 5 3 6 4 'g'; Px $g 4 3 'a'; Px $g 8 5 'a'          # a patch plate and its rivets
+      Px $g 3 1 'm'; Px $g 4 1 'm'                              # the hammer
+      Grip 3 6 7 4 'leather'; Seg $g 1.6 8.5 5.8 8.5 0.9 'g'    # a leather-wrapped grip, bound
+      Guard 7 6; Px $g 16 1 'steel'; Px $g 10 3 'shine'; Px $g 15 3 'shine'
+    }
+    'TwinDerringer' {
+      Box $g 6 1 15 5 'steel'; Seg $g 6 3.5 15 3.5 0.9 'dark'   # two barrels, over and under
+      Box $g 3 1 7 6 'm'; Px $g 6 2 'gold'; Px $g 4 3 'gold'; Px $g 5 4 'gold'   # the frame, engraved
+      Px $g 3 0 'm'                                             # the hammer
+      Grip 3 6 7 4 'bone'                                       # a pearl bird's-head grip
+      Px $g 7 7 'gold'; Px $g 9 2 'shine'; Px $g 12 4 'shine'   # the spur trigger, the barrels' shine
+    }
+    'MythrilRipper' {
+      Box $g 11 2 23 4 'm'; Box $g 11 5 18 5 'm'                # the long barrel and its under-lug
+      Box $g 5 2 12 7 'm'                                       # the frame
+      Ellipse $g 9 5 2.7 2.5 'steel'                            # the cylinder...
+      Px $g 8 4 'dark'; Px $g 10 4 'dark'; Px $g 9 6 'dark'     # ...and its chambers
+      Box $g 4 0 5 1 'steel'                                    # the hammer
+      Grip 4 7 8 5 'g'; Px $g 4 9 'a'                           # the grip, a mithril medallion
+      Guard 8 8; Px $g 22 1 'm'; Px $g 14 3 'shine'; Px $g 18 3 'shine'
+    }
+    'Suppressor' {
+      Box $g 3 2 13 5 'm'                                       # the slide, matte
+      Px $g 4 3 'dark'; Px $g 5 3 'dark'; Px $g 6 3 'dark'      # its serrations
+      Box $g 13 2 25 5 'steel'                                  # the silencer...
+      Seg $g 17.5 2.5 17.5 4.5 0.9 'dark'; Seg $g 21.5 2.5 21.5 4.5 0.9 'dark'   # ...in its rings
+      Px $g 12 3 'a'; Box $g 5 6 12 6 'm'                       # a gold sight, the frame below
+      Grip 3 6 7 5 'wood'; Px $g 4 8 'a'                        # a walnut grip, a gold inlay
+      Guard 8 7; Px $g 15 3 'shine'; Px $g 23 3 'shine'
+    }
+    'HellfireRepeater' {
+      Poly $g @(0,4.5,8.5,3,8.5,7,3.5,9,0,9) 'wood'             # the stock
+      Box $g 8 2 14 6 'm'                                       # the receiver, hellstone
+      Box $g 14 2 29 4 'steel'; Box $g 14 5 25 6 'gold'         # the barrel and the tube magazine under it
+      Box $g 20 2 20 6 'g'                                      # a band round both
+      Seg $g 9.5 7.5 12.5 7.5 0.9 'steel'; Seg $g 12.5 7.5 12.5 9.5 0.9 'steel'; Seg $g 9.5 9.5 12.5 9.5 0.9 'steel'   # the lever's loop
+      Px $g 11 4 'a'; Px $g 24 1 'a'; Px $g 26 1 'a'; Px $g 26 0 'a'; Px $g 28 1 'a'   # an ember in the receiver, flames licking off the barrel
+      Px $g 16 3 'shine'; Px $g 22 3 'shine'; Px $g 26 3 'shine'
+    }
+    'ChlorophyteAutogun' {
+      Poly $g @(0,6,3,4,9.5,3,9.5,7.5,3,8.5) 'm'                # the stock, a leaf...
+      Seg $g 1.5 6.2 8.5 5.5 0.9 'a'                            # ...and its vein
+      Box $g 9 3 16 7 'm'                                       # the receiver
+      Box $g 16 4 30 6 'steel'; Box $g 23 4 23 6 'm'            # the barrel, a chlorophyte band
+      Box $g 10 0 15 2 'steel'; Px $g 15 1 'glass'              # the scope, its lens
+      Poly $g @(16,4,18,1.5,21,1,19.5,3,17,4.5) 'm'             # a leaf growing off the barrel
+      Grip 9 7 12 4 'g'; Box $g 14 8 15 10 'steel'              # the grip, the magazine
+      Px $g 12 5 'a'; Px $g 19 5 'shine'; Px $g 27 5 'shine'
+    }
+    'SpectralShredder' {
+      Poly $g @(0,4.5,9.5,3,9.5,7.5,5,9.5,0,8.5) 'm'            # the stock, spectral
+      Box $g 9 2 17 7 'm'                                       # the receiver...
+      Px $g 11 4 'a'; Px $g 13 4 'a'; Px $g 15 4 'a'            # ...its runes
+      Box $g 17 3 31 5 'g'                                      # the barrel, dark...
+      foreach ($x in 18,19,22,23,26,27) { Px $g $x 4 'a' }      # ...the spectre burning in its vents
+      Poly $g @(28,3,31,1.5,31,3) 'm'                           # a ghostly sight
+      Grip 9 7 12 4 'g'; Px $g 30 4 'a'
+    }
+    'VortexRipper' {
+      Poly $g @(0,5.5,4,3,16,3,18.5,5,18.5,8.5,4,8.5,0,7.5) 'm' # the body, sleek
+      Poly $g @(12,3.5,15.5,0.5,17.5,0.5,16.5,3.5) 'm'          # a swept fin
+      Ellipse $g 10.5 6 2.6 2.6 'g'; Ellipse $g 10.5 6 1.1 1.1 'a'   # the vortex, its eye
+      Seg $g 2 7.5 7 7.5 0.9 'a'; Seg $g 14 7.5 17 7.5 0.9 'a'  # the glow along its belly
+      Box $g 18 4 32 6 'steel'                                  # the barrel...
+      Px $g 22 5 'dark'; Px $g 26 5 'dark'                      # ...in segments
+      Grip 6 8.5 9 4 'g'
+      Px $g 31 5 'a'; Px $g 20 5 'shine'; Px $g 24 5 'shine'
+    }
+    'Chatterbox' {
+      Box $g 9 1 21 5 'steel'; Seg $g 9 3.5 21 3.5 0.9 'dark'   # two short barrels, sawn off
+      Box $g 15 1 15 5 'gold'                                   # a brass band
+      Box $g 6 1 10 6 'm'                                       # the breech, brass
+      Px $g 6 0 'm'; Px $g 8 0 'm'                              # two hammers
+      Poly $g @(1,3,7,3,7,6.5,4,9,1,9,0,6) 'wood'               # a short pistol grip
+      Px $g 8 2 'a'; Guard 7 6; Px $g 12 2 'shine'; Px $g 18 4 'shine'
+    }
+    'Autoloader' {
+      Poly $g @(0,3,6.5,2,7,6.5,3,8.5,0,8.5) 'm'                # the stock
+      Box $g 6 1 13 6 'm'; Box $g 10 2 11 2 'dark'              # the receiver, its port
+      Box $g 13 1 24 3 'steel'                                  # the barrel
+      Box $g 13 4 22 6 'g'; Px $g 15 5 'a'; Px $g 17 5 'a'; Px $g 19 5 'a'   # the tube, shells showing
+      Box $g 24 0 25 4 'steel'                                  # the muzzle brake
+      Grip 6 6 9 3 'g'; Px $g 10 7 'dark'
+      Px $g 15 2 'shine'; Px $g 18 2 'shine'; Px $g 21 2 'shine'
+    }
+    'FrostSweeper' {
+      Poly $g @(0,3,7,2,7,6.5,3,8.5,0,8.5) 'm'                  # the stock, frost-blue
+      Box $g 7 2 13 6 'steel'                                   # the receiver
+      Box $g 13 2 22 5 'm'                                      # the wide barrel...
+      Poly $g @(22,1.5,25.5,0,25.5,7,22,5.5) 'steel'            # ...flaring to the muzzle
+      foreach ($p in @(@(10,1),@(10,0),@(11,1),@(16,1),@(16,0),@(17,1),@(19,1))) { Px $g $p[0] $p[1] 'a' }   # ice growing along the top
+      Grip 7 6 10 4 'g'; Px $g 15 3 'shine'; Px $g 19 3 'shine'
+    }
+    'RattlerSMG' {
+      Box $g 4 3 14 7 'm'                                       # the receiver
+      Box $g 14 4 20 6 'steel'                                  # the barrel shroud...
+      Px $g 15 5 'dark'; Px $g 17 5 'dark'; Px $g 19 5 'dark'   # ...and its holes
+      Px $g 21 5 'steel'; Box $g 6 2 12 2 'steel'; Px $g 6 1 'steel'; Px $g 19 3 'steel'   # the muzzle, the rail and its sights
+      Poly $g @(9,8,11.5,8,12.5,11.5,10,11.5) 'steel'           # the stick magazine
+      Grip 4 7 7 4 'g'
+      Seg $g 0.5 4 4 4 0.9 'steel'; Seg $g 0.5 4 0.5 7 0.9 'steel'; Seg $g 0.5 7 4 6 0.9 'steel'   # the wire stock
+      Px $g 12 4 'a'; Px $g 8 4 'dark'; Px $g 9 4 'dark'        # the gel window, the port
+    }
+    'TwinVortexSMG' {
+      Box $g 9 0 18 3 'g'; Box $g 18 1 23 3 'steel'             # the second gun, behind and above
+      Px $g 11 1 'a'; Px $g 20 2 'shine'
+      Box $g 4 4 14 8 'm'; Box $g 14 5 21 7 'steel'             # the first, in front
+      Px $g 16 6 'dark'; Px $g 18 6 'dark'; Px $g 22 6 'steel'
+      Poly $g @(9,9,11.5,9,12,12.5,9.5,12.5) 'steel'; Grip 4 8 7 4 'g'   # its magazine and grip
+      Px $g 7 5 'a'; Px $g 12 6 'a'
+    }
+    'StormMinigun' {
+      Box $g 2 3 13 10 'm'; Px $g 2 3 ''; Px $g 2 10 ''         # the housing, its corners rounded
+      Box $g 0 5 1 8 'g'                                        # the rear handle
+      Box $g 13 3 31 10 'steel'                                 # the barrels...
+      Seg $g 13 5.5 31 5.5 0.9 'dark'; Seg $g 13 8.5 31 8.5 0.9 'dark'   # ...three of them
+      Box $g 18 3 18 10 'g'; Box $g 26 3 26 10 'g'              # the clamps
+      Box $g 31 2 32 11 'steel'                                 # the muzzle plate
+      Box $g 5 1 11 1 'steel'; Px $g 5 2 'steel'; Px $g 11 2 'steel'   # the carry handle
+      Box $g 4 11 9 14 'g'; Grip 10 10 13 4 'g'                 # the ammo box, the grip
+      foreach ($p in @(@(9,4),@(8,5),@(7,6),@(8,6),@(9,6),@(8,7),@(7,8))) { Px $g $p[0] $p[1] 'a' }   # a bolt of lightning on the housing
+      Px $g 20 4 'shine'; Px $g 23 4 'shine'; Px $g 28 4 'shine'
+    }
+    'SingularityBarrage' {
+      Poly $g @(1,5,4,3,14,3,16.5,5,16.5,11.5,4,12.5,1,10.5) 'm'   # the housing
+      Ellipse $g 9 7.5 3.6 3.6 'a'; Ellipse $g 9 7.5 2.5 2.5 'dark'; Px $g 9 7 'white'   # the void, ringed in light
+      Box $g 16 4 34 11 'steel'                                 # the barrels...
+      Seg $g 16 6.5 34 6.5 0.9 'dark'; Seg $g 16 9.5 34 9.5 0.9 'dark'   # ...three of them
+      Box $g 22 4 22 11 'a'; Box $g 29 4 29 11 'a'              # energy bands
+      Box $g 34 3 35 12 'steel'                                 # the muzzle
+      Grip 11 11.5 14 4 'g'
+      Px $g 25 5 'shine'; Px $g 32 5 'shine'
+    }
   }
 }
 function Shp-WhipCoil($g,$n,$w,$h){
@@ -383,9 +550,11 @@ function ShapeFor($name,$base,$folder){
   $n=$name
   switch -regex ($folder) {
     'Ranger' {
-      # The Gunslinger's guns (2026-10-07) are drawn by their FAMILY -- how they read the weak points,
-      # GunnerGun.Family, read from the source -- not by their names: the Chatterbox and the Autoloader
-      # are shotguns now, the Ripper a revolver, the Shredder and the Autogun rifles.
+      # The Gunslinger's guns (2026-10-07) are drawn one by one (Shp-GunslingerGun). A gun that is not in
+      # its table yet is drawn by its FAMILY -- how it reads the weak points, GunnerGun.Family, read from
+      # the source -- not by its name: the Chatterbox and the Autoloader are shotguns, the Ripper a
+      # revolver, the Shredder and the Autogun rifles.
+      if ($base -eq 'GunnerGun' -and $GunslingerGunSizes.ContainsKey($n)) { $sz = $GunslingerGunSizes[$n]; return @{ s='gsgun'; w=$sz[0]; h=$sz[1] } }
       if ($base -eq 'GunnerGun' -and $script:gunFamily) {
         switch ($script:gunFamily) {
           'Pistol'  { return @{ s='gun'; k='pistol'; w=13; h=9 } }
@@ -511,6 +680,7 @@ function Draw-Shape($g,$spec,$n){
     'bow'      { Shp-Bow $g $n $w $h }
     'crossbow' { Shp-Crossbow $g $n $w $h }
     'gun'      { Shp-Gun $g $n $w $h $spec.k }
+    'gsgun'    { Shp-GunslingerGun $g $n $w $h }
     'whip'     { Shp-WhipCoil $g $n $w $h }
     'book'     { Shp-Book $g $n $w $h }
     'totem'    { Shp-Totem $g $n $w $h }
