@@ -17,6 +17,39 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-10-07 - El GUNSLINGER (era el Gunner): los puntos débiles, terminado para la 0.9
+
+- Objetivo: la subclase de rango siguiente ("Gunner (Recomendado)"); el dueño pidió "una mecanica
+  unica", escribió él mismo el diseño ("Mecánica principal: Weak Points": "No tengo que dispararle
+  al enemigo; tengo que encontrar dónde dispararle", "No quiero ... Weak Point = +50% damage"),
+  aceptó las cuatro recomendaciones con "bueno hazlo" (fuera el Impulso, arsenal de pistolas /
+  rifles / escopetas, el nombre GUNSLINGER, Dead Eye en la Q como disparo llamado) y luego "haz
+  todo lo necesario para tener la subclase lista". Diseño: `docs/gunslinger-weak-points.md`.
+- Commits: 944a25d la mecánica (WeakPointRules puro, WeakPointProfiles ~150 enemigos y jefes por
+  familias, WeakPointGlobalNPC: los verbos como temporizadores en todas las máquinas y la mira solo
+  para el Gunslinger, WeakPointGlobalProjectile: la LÍNEA de la bala, el disparo llamado, los
+  disparos cortados; la ventana del Core Vent de los Prototipos; paquete WeakPoint;
+  LegacyPromotions "Gunner" -> "Gunslinger"); 11f5653 la rama Gun (19 nodos + NO BLIND SPOT,
+  TRIGGER DISCIPLINE retirada a 5); 1c57131 la escalera (Duelist, Gunslinger Rig, Marshal; gen_armor
+  con dos sombreros propios); 069e404 la familia del duelo (Damper, Hot Streak Rig, Dead Eye
+  Regulator, Quickdraw Holster, Covenant of the Duel; los dos pactos se rechazan); e3dd3cd el arsenal
+  (familia y firma por arma, 0.92-0.96x vanilla, GunDps; iconos por familia); f5f5af1 el balance.
+- Balance (`tools/sim_gunslinger_weakpoints.ps1`): tal como se escribieron, los puntos daban
+  +4/+2/+9/+10/+18 % contra un jefe (los verbos son control). La recompensa pasó a ser el DISPARO DEL
+  DEAD EYE (×5, ×6 tras Moon Lord; descanso nunca menos de 4 s), menos recortes de descanso en el
+  equipo y el Marshal +50 %: +11/+16/+44/+50/+94 % con rifle, +33 % con manguera tras Moon Lord.
+  Los topes del jefe no se movieron. Volver a correr la simulación si se mueven sus números.
+- Terminado como los demás, sin jugar: ReleaseState (ocho), las dos descripciones (ocho READY), las
+  notas de la 0.9, las guías ES/EN (`docs/gunslinger-guide.md`, `docs/en/gunslinger-guide.md`),
+  README y la lista de guías de `tools/discord.ps1` (publicar sigue siendo una prueba en seco hasta
+  el sí del dueño).
+- Efectos colaterales: el icono del Singularity Rifle (Energy Gunner) recupera su color (el Barrage
+  ya no se dibuja como arma de energía); el Core Vent de los Prototipos avisa 24 ticks más para
+  todas las clases.
+- Pendientes/riesgos: sin jugar; el multijugador de los puntos (el paquete WeakPoint) sin probar con
+  dos clientes; las ventanas de los jefes de vanilla se abren por los proyectiles (los que no
+  disparan proyectiles, como las burbujas de Duke Fishron, casi no abren ventana).
+
 ## 2026-10-07 - 0.8 PUBLICADA y anunciada; `level-caps` fusionada (abre la 0.9)
 
 - La 0.8 publicada = 9ffba42. El dueño la subió el 07-10 (notas de Steam: "Actualización: 7 OCT a

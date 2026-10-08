@@ -8,7 +8,7 @@ mecánica, su arsenal y su forma de ganar poder.
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
 [Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
 [Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md),
-[Elementalist](docs/en/elementalist-guide.md) and [Archer](docs/en/archer-guide.md) — also posted in the Discord's #guides channel.
+[Elementalist](docs/en/elementalist-guide.md), [Archer](docs/en/archer-guide.md) and [Gunslinger](docs/en/gunslinger-guide.md) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
 ## Estado (0.9)
@@ -24,7 +24,11 @@ The guides below are the Spanish originals.*
   equilibrada en peleas simuladas el 01-10-2026. Y el primero del Ranger: el **Arquero** (la caza:
   la presa que marcas con la Q y el Ojo de Halcón, en el que cada flecha es un Disparo Perfecto),
   rehecho entero con las ideas del dueño y con la caza equilibrada en peleas simuladas el
-  03-10-2026. Los dos llegan en la 0.8. Lo que haya que arreglar lo dirán quienes los jueguen.
+  03-10-2026. Los dos llegan en la 0.8. Y el segundo del Ranger: el **Gunslinger** (era el
+  Gunner): los **puntos débiles** que solo él ve —romper, interrumpir, lisiar, desarmar, exponer—, sus
+  ventanas y el COUNTERSHOT, y el **Dead Eye** en la Q, un disparo que pega ×5; rehecho sobre el
+  diseño del propio dueño y equilibrado en peleas simuladas el 07-10-2026, llega en la 0.9. Lo que
+  haya que arreglar lo dirán quienes los jueguen.
 - 🧭 **Topes de nivel (0.9):** tu alma crece hasta donde llegó tu mundo -- nivel 10 al empezar, y
   cada jefe del Códice sube el tope la primera vez que cae en el mundo (de +2 el Rey Slime a +13
   Moon Lord): 20 antes del Muro y 65 antes de Moon Lord por el camino principal, 100 con todos. La
@@ -47,8 +51,9 @@ The guides below are the Spanish originals.*
 | [Mago Maldito](docs/cursed-mage-guide.md) | La quinta subclase terminada: la Corrupción, el Cursed Burst y el Collapse, la Energía Maldita, las armas malditas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Elementalista](docs/elementalist-guide.md) | La sexta subclase terminada (llega en la 0.8): tu elemento, elegido por el árbol, el Enlace Elemental y la infusión, AVATAR, los 15 bastones, sus firmas y cómo despiertan, armaduras, accesorios, árbol y jefe a jefe |
 | [Arquero](docs/archer-guide.md) | La séptima subclase terminada, la primera del Ranger (llega en la 0.8): la presa y el Ojo de Halcón, la Concentración, LEGEND OF THE HUNT, los 16 arcos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Gunslinger](docs/gunslinger-guide.md) | La octava subclase terminada, la segunda del Ranger (llega en la 0.9): los puntos débiles y sus verbos, las ventanas y el COUNTERSHOT, el Dead Eye, las familias de armas, NO BLIND SPOT, las 15 armas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
-Las siete de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las ocho de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo

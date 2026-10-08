@@ -39,7 +39,7 @@ FIRST STEPS (new characters)
 GUIDES
 There is no wiki yet. The guides are in English, one post each in the Discord's #guides channel:
 progression, and every finished subclass (Swordsman, Fighter, Guardian, Infinity Mage, Cursed
-Mage, Elementalist, Archer). The mod's in-game page opens the Discord too ("Visit the Mod's
+Mage, Elementalist, Archer, Gunslinger). The mod's in-game page opens the Discord too ("Visit the Mod's
 Homepage"): https://discord.gg/FSdekkxq6Y
 
 DISCORD
@@ -47,8 +47,9 @@ Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.9) -- what works, honestly
-- READY: SEVEN subclasses: three Warrior, three Mage and the Archer. The SWORDSMAN (Crimson Trail, the bleed
-  subclass): playtested from a fresh character to the Moon Lord. The FIGHTER (Combo, the gates):
+- READY: EIGHT subclasses: three Warrior, three Mage, the Archer and the Gunslinger.
+  The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
+  Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
   GUARDIAN (Defense, the shield): thirteen signature shields, the aura, Guard and the Bastion,
   played and balanced live. The INFINITY MAGE (the well and the Arcane Overload): eight weapons
@@ -58,11 +59,13 @@ STATE OF THE MOD (0.9) -- what works, honestly
   its infusion): one element of four chosen by the tree, an infusion that makes every missile
   your element's, sixteen staves with a missile of their own. The ARCHER (the hunt): mark your
   prey, fill Concentration hitting it, then the Hawk's Eye -- every arrow a Perfect Shot that
-  seeks it. The last three reworked and balanced in simulated fights -- tell us what still needs
-  fixing. For the finished experience, bind a Warrior Soul (the Bleed, Combo or Defense branch),
-  a Mage Soul (the Infinity, Curse or Elemental branch) or a Ranger Soul (the Bow branch).
+  seeks it. The GUNSLINGER (the weak points): points only you see on foes and bosses -- shatter,
+  interrupt, cripple, disarm, expose -- and Dead Eye's called shot, five times as hard. The last
+  four reworked and balanced in simulated fights -- tell us what still needs fixing. For the
+  finished experience, bind a Warrior Soul (the Bleed, Combo or Defense branch), a Mage Soul (the
+  Infinity, Curse or Elemental branch) or a Ranger Soul (the Bow or Gun branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
-  Arcane Bard, Energy Gunner, Gunslinger, Virtuoso, Beast Tamer,
+  Arcane Bard, Energy Gunner, Virtuoso, Beast Tamer,
   Advanced Summoner, Tech Summoner. They load and play, but they are unfinished and
   not balance-tested, and they will change; the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
@@ -75,6 +78,10 @@ STATE OF THE MOD (0.9) -- what works, honestly
 
 CHANGELOG
 0.9 (2026-10-07)
+- The GUNSLINGER finished (eight subclasses ready): the Gunner rebuilt on WEAK POINTS -- points
+  only you see, each a verb (shatter, interrupt, cripple, disarm, expose, rupture); Dead Eye calls
+  the shot (x5); windows and COUNTERSHOTS after the Moon Lord; nineteen nodes, three sets, a
+  fusing family, fifteen guns. Saves locked as a Gunner wake as a Gunslinger.
 - LEVEL CAPS (suggested in the Discord): your soul grows only as far as your world has gone -- 10
   at first, and every boss of the Codex raises the cap the first time it falls in the world (from
   +2 for King Slime to +13 for the Moon Lord): 20 before the Wall and 65 before the Moon Lord on the

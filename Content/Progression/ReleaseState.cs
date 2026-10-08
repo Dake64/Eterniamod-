@@ -33,6 +33,13 @@ namespace Eternia.Content.Progression
     // fusing accessory family, its bows balanced against vanilla's, and the hunt balanced in
     // simulated fights (tools/sim_archer_hunt.ps1). Finished the way the Mages were, unplayed: the
     // players say what still needs fixing.
+    // 2026-10-07: the Gunslinger joins, the second Ranger -- it was the Gunner (Momentum and a Dead Eye
+    // that went off by itself), rebuilt on the owner's own design, WEAK POINTS ("bueno hazlo", then
+    // "haz todo lo necesario para tener la subclase lista"): the points only it sees, the verbs, the
+    // windows and the COUNTERSHOT, DEAD EYE's called shot on the key; its branch written to the
+    // keystone, an armour ladder, a fusing accessory family, its guns balanced against vanilla's, and
+    // the Dead Eye shot balanced in simulated fights (tools/sim_gunslinger_weakpoints.ps1). Unplayed,
+    // like the others: the players say what still needs fixing.
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -43,7 +50,8 @@ namespace Eternia.Content.Progression
             "Infinity Mage",
             "Cursed Mage",
             "Elementalist",
-            "Archer"
+            "Archer",
+            "Gunslinger"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

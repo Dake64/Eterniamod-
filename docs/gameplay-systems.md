@@ -99,7 +99,7 @@ Promociones validas actuales por codigo:
 - Ranger:
   - Energy Gunner
   - Archer
-  - Gunner
+  - Gunslinger
   - Virtuoso
 - Mage:
   - Elementalist
@@ -230,8 +230,8 @@ Estado por clase:
   Guardian (`GuardianPlayer` aura de reflejo), Yoyo Master (`YoyoMasterPlayer`
   Precision -> True Strike), Berserker (`BerserkerPlayer`/`BerserkerSkillPlayer`
   Rage), Stunner (`StunnerPlayer` Charge -> stun).
-- **Ranger**: Archer (`ArcherPlayer` Concentracion, la presa y el Ojo de Halcon -> Disparos Perfectos), Gunner
-  (`GunnerPlayer` Sweet Spot -> Dead Eye), Energy Gunner (`EnergyShooterPlayer`
+- **Ranger**: Archer (`ArcherPlayer` Concentracion, la presa y el Ojo de Halcon -> Disparos Perfectos), Gunslinger
+  (`GunslingerPlayer` los puntos debiles -> el Dead Eye en la Q), Energy Gunner (`EnergyShooterPlayer`
   Heat/Overdrive), Virtuoso (`VirtuosoPlayer` Notas/Melodias).
 - **Mage**: Elementalist (`ElementalistPlayer` elementos + ultimates), Cursed Mage
   (`CursedMagePlayer` energia), **Infinity Mage** (`InfinityMagePlayer`), **Arcane
@@ -268,7 +268,7 @@ delegan el dibujo a `EterniaUI.DrawFloatingResourceBar` (barra flotante comparti
 fade in/out con el valor, relleno pulido, glow al estar casi llena, pill "Q: ..."
 cuando la tecnica esta lista, clamp de posicion incluido). El resto conserva su UI
 propia con estilo bespoke (`FighterComboUI`, `ArcherFocusUI`, `EnergyHeatUI`,
-`GunnerUI`, `VirtuosoUI`, `StunnerChargeUI`, `BerserkerUI`, `CursedMageUI`,
+`GunslingerUI`, `VirtuosoUI`, `StunnerChargeUI`, `BerserkerUI`, `CursedMageUI`,
 `ElementalistUI`, `NecromancerUI`).
 
 ## Whips Summoner

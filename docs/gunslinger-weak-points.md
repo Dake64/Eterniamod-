@@ -77,7 +77,10 @@
 - La Q elige el punto débil más cercano a tu cursor (a 10 bloques de él, el enemigo a 60 de ti).
 - Tu siguiente disparo en **2 s** es un **CALLED SHOT**: la bala vuela sola a ese punto y lo
   activa con fuerza completa, sea cual sea el arma.
-- Recarga: **10 s**; **8 s** después de Plantera; **6 s** después del Moon Lord.
+- Recarga: **10 s**; **8 s** después de Plantera; **6 s** después del Moon Lord; **nunca menos de 4 s**.
+- **El disparo del Dead Eye** (el balance, ver §11): la bala llamada **pega ×5** (×6 después del
+  Moon Lord). Es la recompensa de la clase: los verbos son control, y el diseño prohíbe
+  "punto débil = +50 % de daño".
 - Sin punto cerca: "NO WEAK POINT" y no gasta nada.
 - Resuelve el *dónde*; el *cuándo* (ventanas, cicatrices, la recarga del boss) sigue siendo tuyo.
 
@@ -151,10 +154,36 @@ Pixel art a 2x, dibujado sobre el enemigo y **solo en la pantalla del Gunslinger
 5. El valor de una interrupción es supervivencia, no daño: la simulación mide Shatter y Expose; lo
    demás se juzga jugando.
 
-## 10. Lo que se rediseña alrededor de los verbos
+## 10. Lo que se rediseñó alrededor de los verbos (hecho el 07-10-2026)
 
-- **La rama Gun:** 19 nodos y el keystone **NO BLIND SPOT** (cada interrupción lograda recarga tu
-  Q; en bosses manda su recarga de 20 s).
-- **Las armaduras:** una escalera en la que cada set se especializa en un verbo.
-- **Los accesorios:** una familia que se fusiona hasta un Pacto con el Eternal Sight.
-- **El arsenal:** pistolas, rifles, escopetas y algo de supresión, entre 0.85x y 1x de vanilla.
+- **La rama Gun:** 19 nodos y el keystone **NO BLIND SPOT** (cada Interrupt y cada COUNTERSHOT
+  logrados dejan listo el Dead Eye; en un jefe manda su descanso de 20 s). Los ocho primeros
+  conservan sus nombres; TRIGGER DISCIPLINE devuelve sus 5 puntos.
+- **Las armaduras:** una escalera en la que cada set es una parte del oficio (no un verbo cada uno:
+  los verbos dependen del enemigo): **Duelist** (la vista: puntos un 20 % más grandes y verbos un
+  20 % más largos), **Gunslinger Rig** (el ritmo: cicatrices un 35 % más cortas) y **Marshal** (el
+  disparo: el disparo llamado pega un 50 % más y su verbo dura un 50 % más).
+- **Los accesorios:** la familia del duelo — Recoil Damper → Hot Streak Rig / Dead Eye Regulator →
+  Quickdraw Holster → con la Eternal Sight, el **Covenant of the Duel** (rechaza al Covenant of the
+  Hunt: los dos llevan la Sight).
+- **El arsenal:** 4 pistolas, 4 rifles, 3 escopetas y 4 mangueras, cada una con su firma, entre
+  **0.92x y 0.96x** el arma de balas de vanilla de su etapa (`tests/GunDpsSourceSmokeTest.ps1`).
+- **POINT BLANK** no empuja (el empuje de un cliente no se sincroniza).
+
+## 11. El balance (`tools/sim_gunslinger_weakpoints.ps1`)
+
+Un jefe con núcleo (Shatter), cabeza (Expose desde Plantera) y una parte que dispara (ventanas y
+COUNTERSHOT desde el Moon Lord), los puntos acertados ~45 ticks después de abrirse, cinco etapas
+de equipo:
+
+| Reglas | Temprano HM | Tras mecánicos | Tras Plantera | Pelea Moon Lord | Tras Moon Lord |
+|---|---|---|---|---|---|
+| Tal como se escribieron | +4 % | +2 % | +9 % | +10 % | +18 % |
+| **Ahora** (rifle) | **+11 %** | **+16 %** | **+44 %** | **+50 %** | **+94 %** (+33 % con manguera) |
+| Referencia: el Arquero | +16 % | +30 % | +33 % | +79 % | +114 % |
+
+Lo que cambió: el **disparo del Dead Eye** (×5, ×6 tras Moon Lord), el descanso nunca menos de 4 s,
+y menos recortes de descanso en el equipo — cada segundo menos de la tecla es daño ahora (el Rig ya
+no recorta: sus cicatrices son un 35 % más cortas; el Regulator 1 s, no 2; el Holster y el Pacto
+2 s, no 3); el Marshal +50 % (no +30 %). Los topes del jefe no se movieron. Las mangueras ganan
+menos con una sola bala decisiva: las armas precisas son las de la clase.

@@ -1,5 +1,30 @@
-0.9 -- level caps: your soul grows with your world
+0.9 -- the Gunslinger is finished, and level caps: your soul grows with your world
 
+- THE GUNSLINGER IS FINISHED (it was the Gunner): rebuilt on WEAK POINTS and balanced in simulated
+  fights -- eight subclasses are ready, so tell us what still needs fixing. It does not hit harder:
+  it hits WHERE IT MATTERS. Some foes and every boss carry weak points only a Gunslinger sees -- a
+  coloured rhombus and a VERB: SHATTER (everyone's hits ignore half its defense), INTERRUPT (it
+  freezes and its shots are cut; a boss loses its volley, once every 20 s a part), CRIPPLE (40%
+  slower, fliers sink), DISARM (no shots for 4 s), EXPOSE (from Plantera: +15% from everyone) and
+  RUPTURE (it bursts on its neighbours with its poison). The bullet's LINE through the foe decides,
+  the bullet is a crit, and the point scars for 6 s. Some only count from behind, in the air or
+  wounded. After Plantera foes show several points, in layers, and rifles align two; after the Moon
+  Lord a foe's attack points open as WINDOWS when it shoots -- hit one as its ring turns gold for a
+  COUNTERSHOT (a burst, its shots in flight gone, BROKEN). The Cultist's clones show no points.
+- DEAD EYE is the class skill (Momentum and the automatic Dead Eye are gone): the next shot flies to
+  the point nearest your cursor, does its verb in full and hits x5 (x6 after the Moon Lord); the key
+  rests 10 s (8 after Plantera, 6 after the Moon Lord), never under 4.
+- The Prototypes' CORE VENT opens the Soul core: a Gunslinger's bullet in it cuts the whole attack,
+  and every cut makes the next window shorter. The vent warns 24 ticks longer, for every class.
+- Pistols do full verbs and a calm shot sees the point bigger; rifles' verbs last longer; three
+  pellets of one shotgun blast are POINT BLANK; hoses do half.
+- The Gun branch has nineteen nodes and NO BLIND SPOT (every interrupt and countershot readies Dead
+  Eye); TRIGGER DISCIPLINE's 5 points come back. Armour: the DUELIST (the sight), the GUNSLINGER RIG
+  (the rhythm) and the MARSHAL (the shot). Accessories that fuse: Recoil Damper, Hot Streak Rig,
+  Dead Eye Regulator, Quickdraw Holster and the COVENANT OF THE DUEL with the Eternal Sight.
+- Fifteen guns -- four pistols, four rifles, three shotguns, four hoses, each with a signature -- at
+  0.92x to 0.96x the vanilla bullet gun of their stage (they ran from 0.88x to 2.16x).
+- Saves locked as a Gunner wake as a Gunslinger.
 - LEVEL CAPS (suggested in the Discord's #suggestions -- thank you, goober): a soul grows only as
   far as its world has gone. A new world caps you at level 10, and every boss of the Boss Codex
   raises the cap the first time it falls in the world, in any order: King Slime +2, the Eye of
