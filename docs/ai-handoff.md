@@ -1,3 +1,6 @@
+> **OBSOLETO (2026-12-04), ver `CLAUDE.md`** en la raíz y `docs/ESTADO_ACTUAL.md`. Se conserva
+> como historial de julio de 2026; sus datos ya no son ciertos.
+
 # Handoff para IA
 
 Este archivo esta escrito para una IA que continue el desarrollo, especialmente

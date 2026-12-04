@@ -1,0 +1,142 @@
+# Decisiones vigentes
+
+Lista corta: una línea por decisión que **sigue en pie**. La explicación larga (contexto,
+consecuencias, archivos) está en `decision-log.md`, bajo la misma fecha. Las decisiones nuevas se
+añaden al final con el siguiente número; una decisión reemplazada se mueve abajo, a
+"Reemplazadas", sin borrarla.
+
+Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
+
+## Reglas del Alma y de las clases
+
+- **D-001** · 2026-07-03 · Las penalizaciones del Alma son parte central: usar un arma de otra
+  clase con un Alma de clase puesta mata al jugador. *Por qué:* sin castigo, la clase sería
+  opcional y el mod perdería su identidad.
+- **D-002** · 2026-07-03 · Las Almas se activan como accesorios; el Alma Vacía no da clase.
+  *Por qué:* la clase se lleva puesta y se ve en el equipo.
+- **D-003** · 2026-07-03 · El Cartomante queda descartado; no se reintroduce nada de él.
+  *Por qué:* decisión del dueño.
+- **D-004** · 2026-07-06 · Sin ningún Alma equipada, el jugador queda debilitado (incluido un
+  personaje nuevo). *Por qué:* "un cuerpo siempre ocupa un Alma": empuja a elegir clase desde el
+  inicio.
+- **D-005** · 2026-07-06 · Activar un Alma no regala arma; las armas de práctica se fabrican con
+  10 de madera. *Por qué:* el Alma solo define la clase, y cualquier clase puede armarse desde el
+  minuto 1.
+- **D-006** · 2026-07-06 · El Eterno es un NPC del pueblo permanente. *Por qué:* entrega el Alma
+  Vacía y tiene la tienda; tiene que estar siempre.
+- **D-007** · 2026-07-13 · El Nigromante es subclase del Mago (desde 2026-09-19, dueño de la
+  ruta Sombra); el Invocador queda con 3 rutas. *Por qué:* sus muertos hacen daño mágico.
+
+## Subclases y mecánicas
+
+- **D-008** · 2026-07-08 · El sangrado es del Guerrero, solo con espadas elegibles y con la
+  probabilidad visible. *Por qué:* que no toda espada sangre y que el jugador vea su chance.
+- **D-009** · 2026-07-08 · El Rastro Carmesí es solo del Espadachín. *Por qué:* separado del
+  sangrado, otras subclases del Guerrero pueden usar el sangrado.
+- **D-010** · 2026-07-09 · Cada subclase tiene una mecánica propia, no solo "+stats".
+  *Por qué:* es lo que hace que cada subclase se sienta distinta.
+- **D-011** · 2026-07-09 · Las barras de recurso son de la SUBCLASE; las clases base no tienen.
+  *Por qué:* el recurso es lo que ganas al promoverte.
+- **D-012** · 2026-07-09 · La descripción de cada nodo del árbol dice su efecto real.
+  *Por qué:* el jugador decide con lo que lee.
+- **D-013** · 2026-07-10 · Los escudos son una categoría de arma con Aura Defensiva; su daño
+  crece con la defensa. *Por qué:* el Guardián pelea con su aguante.
+- **D-014** · 2026-07-14 · Cada subclase del Invocador consigue sus invocaciones de forma
+  distinta (el Domador las DOMA). *Por qué:* que las rutas no se repitan.
+- **D-015** · 2026-07-16 · La Ejecución Carmesí es un remate que escala en 3 escalones dentro
+  de hardmode; los jefes no mueren de golpe. *Por qué:* "quiero que se sienta ese poder".
+- **D-016** · 2026-09-16 · Cada subclase tiene su propio VERBO de habilidad (distinto en forma,
+  no solo en cifras), siempre en la Class Skill (Q). *Por qué:* cambiar números no separa dos
+  habilidades con la misma forma.
+- **D-017** · 2026-09-16 · Una rama de pasivas paga desde el primer punto, antes de la
+  promoción. *Por qué:* invertir antes del Muro tiene que notarse.
+- **D-018** · 2026-09-16 · Gastar el recurso de una subclase da más que sostenerlo.
+  *Por qué:* un remate que quita tanto como da no se usa.
+- **D-019** · 2026-09-17 · Lo que da un estado de subclase no repite lo que da su árbol; una
+  rama no crece: lo nuevo sustituye nodos flojos. *Por qué:* evitar bonos duplicados y árboles
+  inflados.
+- **D-020** · 2026-10-01 · El Elementalista se queda con UN elemento de cuatro, elegido en el
+  árbol. *Por qué:* una identidad clara en vez de cambiar de elemento a cada rato.
+- **D-021** · 2026-10-07 · El Gunner se rehízo como Gunslinger: puntos débiles que solo él ve y
+  Dead Eye en la Q. Los 3 Ranger no se solapan. *Por qué:* diseño del dueño; el Momentum y un
+  Dead Eye que se disparaba solo no convencían.
+
+## Progresión y balance
+
+- **D-022** · 2026-07-15 · La vida extra de los jefes por rareza se QUEDA. *Por qué:* al dueño le
+  gustan los jefes-élite de dificultad variable. No volver a proponer quitarla.
+- **D-023** · 2026-07-15 · Mejorar el Alma = Ascensión (nivel permanente por jugador), no ítems
+  de Alma mejorados. *Por qué:* casi todos juegan una sola clase.
+- **D-024** · 2026-09-13 · El nivel de un enemigo normal parte del progreso del mundo.
+  *Por qué:* en hardmode un zombi seguía en nivel 1-4 y la etiqueta de nivel no decía nada.
+- **D-025** · 2026-09-24 · Un arma no pasa de 1,7 veces el DPS de la vanilla de su etapa.
+  *Por qué:* el crecimiento RPG (niveles, árbol, subclase) va encima; el arma sola no lo carga.
+- **D-026** · 2026-10-06 · Topes de nivel: cada jefe del Códice sube el tope (del 10 al 100), y
+  el Despertar llega a nivel 20. *Por qué:* sugerencia de un jugador (goober); ver
+  `change-log.md`.
+
+## Equipo y arte
+
+- **D-027** · 2026-07-16 · Armadura: antes de hardmode, una por clase base; en hardmode, una
+  ESCALERA por subclase (2026-09-12). *Por qué:* "quiero que el crecimiento del jugador sea
+  único".
+- **D-028** · 2026-09-11 · Todo el arte va a escala 2x2 y sale de los scripts de `tools/`.
+  *Por qué:* es la escala de vanilla; a 1x se ve fuera de lugar.
+- **D-029** · 2026-09-10 · La forma de un ítem sale de su clase y su nombre; la paleta, de su
+  material. *Por qué:* no mantener tablas a mano por cada ítem.
+- **D-030** · 2026-09-09 · Un sprite se mide contra arte real y el fallo se nombra antes de
+  retocar. *Por qué:* los retoques a ojo no arreglaban nada.
+- **D-031** · 2026-09-17 · Dentro de una escalera de sets, cada set se distingue por su paleta.
+  *Por qué:* "que no se parecieran".
+- **D-032** · 2026-09-13 · Los accesorios combinados dan lo mismo que sus partes en un solo
+  hueco y no se apilan con ellas. *Por qué:* ahorrar huecos sin regalar poder.
+- **D-033** · 2026-09-11 · El set de desarrollador cae de las bolsas de jefe (1/20); no se
+  fabrica. *Por qué:* igual que los de vanilla.
+- **D-034** · 2026-09-11 · El ítem en la mano se dibuja en la espalda mientras no se usa.
+  *Por qué:* el dueño lo quería dentro del mod y por defecto; el mod no tiene ModConfig, así
+  que no hay interruptor.
+
+## Técnica
+
+- **D-035** · 2026-07-03 · Toda la interfaz usa `EterniaUI`. *Por qué:* un solo estilo y paneles
+  que no se tapan entre sí.
+- **D-036** · 2026-07-06 · El archivo de textos vivo es `en-US.hjson` de la raíz, bloque
+  `ETERNIA` (desde la 0.5). *Por qué:* es el que tModLoader lee; las claves distinguen mayúsculas.
+- **D-037** · 2026-09-13 · Red: el estado de un NPC lo escribe el servidor; lo que necesita viaja
+  en un `ModPacket`. *Por qué:* antes el sangrado no hacía daño en multijugador.
+- **D-038** · 2026-09-18 · Red: el dueño de un jugador decide; su copia remota solo muestra.
+  *Por qué:* evitar golpes y efectos dobles.
+- **D-039** · 2026-09-16 · `ReleaseState.FinishedSubclasses` es la única lista de subclases
+  terminadas, y el juego avisa en las demás. *Por qué:* un solo sitio que leen el juego y los
+  textos.
+- **D-040** · 2026-09-17 · Un número que lee el jugador vive en un solo sitio (`StatCatalog`) y
+  dice de dónde sale. *Por qué:* que el panel y los tooltips nunca se contradigan.
+- **D-041** · 2026-09-24 · Partículas y colores de daño propios, sin depender de otros mods.
+  *Por qué:* no obligar al jugador a instalar nada más.
+- **D-042** · 2026-09-24 · Un castigo periódico al propio jugador es un drenaje de vida, no un
+  golpe. *Por qué:* cada "golpe" daba invencibilidad y volvía casi intocable al jugador.
+- **D-043** · 2026-09-25 · Un efecto sobre un NPC es un buff de NPC; lo que un arma promete, lo
+  hace. *Por qué:* que el efecto se vea y que el tooltip no mienta.
+
+## Publicación y comunidad
+
+- **D-044** · 2026-09-17 · Una versión se cierra con el `.tmod` subido, no con el commit.
+  *Por qué:* el CHANGELOG debe describir lo que de verdad tienen los jugadores.
+- **D-045** · 2026-09-23 · En el Discord todo es simulación hasta que el dueño dice que sí.
+  *Por qué:* lo publicado no se puede retirar del todo.
+- **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
+  *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+
+## Forma de trabajar
+
+- **D-047** · 2026-12-04 · `CLAUDE.md` + estos documentos son el punto de entrada de cada sesión;
+  los relevos de julio quedan como OBSOLETOS. Commit solo con el sí del dueño. *Por qué:* que
+  cada sesión arranque con el estado real y el dueño controle cada punto de guardado.
+
+## Reemplazadas (no aplicar)
+
+- 2026-07-06 "Localización: fuente canónica única": tenía los archivos al revés; la reemplaza
+  D-036.
+- 2026-07-06 "Summoner conserva sus 4 rutas": el Nigromante pasó al Mago (D-007).
+- 2026-07-09 "Recursos como buff": descartada el mismo día (D-011).
+- 2026-07-14 "El Gunner es fuego rápido (Momentum)": lo reemplaza D-021.

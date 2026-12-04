@@ -1,5 +1,11 @@
 # ETERNIA docs
 
+> **Desde 2026-12-04 se empieza por `CLAUDE.md`** (en la raíz), que da el orden de lectura:
+> `ESTADO_ACTUAL.md`, `PROYECTO.md`, y luego `CONTENIDO.md`, `DECISIONES.md`,
+> `PENDIENTES_Y_RIESGOS.md` y `REFERENCIA_TMODLOADER.md` según la tarea. En la lista de abajo,
+> `current-state.md`, `ai-handoff.md` y `claude-code-workflow.md` están OBSOLETOS, y la ruta
+> local de "Datos rápidos" es de otro PC.
+
 Esta carpeta existe para que una IA nueva, por ejemplo Claude Code, pueda
 continuar el mod sin reconstruir todo el contexto desde cero.
 

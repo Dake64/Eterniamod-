@@ -1,0 +1,556 @@
+# Contenido del mod
+
+> **Archivo generado.** No edites los números a mano: salen del código. Para actualizarlo, corre
+> `powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_content_table.ps1`.
+> Lo único que se escribe a mano es la columna **Estado** (`idea` / `hecho` / `probado`): el
+> generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
+> cuando lo hayas jugado.
+
+**447 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
+que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
+
+**Cómo se obtiene:** `Receta` = se craftea (la receta está en su columna). `drop Enemigo (Archivo) 1/N`
+= lo suelta ese enemigo, 1 vez de cada N. `vía Archivo` = otro archivo del código lo menciona fuera de
+una receta: puede ser quien lo da (una tienda, una recompensa, un cofre) o solo quien lo revisa;
+abre ese archivo para saber cuál de las dos.
+
+## Armas -- Guerrero (espadas) (18)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `BonewardenSabre` | Bonewarden Sabre | ModItem | 19 | 16 |  | Blue |  | drop CursedSkull (SwordsmanDropsGlobalNPC) 1/60; vía SwordsmanChestLoot | hecho |
+| `ChlorophyteHemoblade` | Chlorophyte Hemoblade | ModItem | 64 | 15 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `CorruptorsRipper` | Corruptor's Ripper | ModItem | 16 | 18 |  | Blue | 10 EterniaEvilBar (grupo), 5 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `CrimsonRequiem` | Crimson Requiem | ModItem | 92 | 22 |  | Yellow | 1 BrokenHeroSword, 12 HallowedBar, 8 ChlorophyteBar @ MythrilAnvil | Receta; drop Mothron (SwordsmanDropsGlobalNPC) 1/4 | hecho |
+| `DreadReaver` | Dread Reaver | ModItem | 19 | 28 |  | Blue |  | drop EyeofCthulhu (SwordsmanDropsGlobalNPC) 1/2 | hecho |
+| `Exsanguinator` | Exsanguinator | ModItem | 112 | 14 |  | Red | 16 LunarBar, 10 FragmentSolar @ LunarCraftingStation | Receta | hecho |
+| `HallowedBloodletter` | Hallowed Bloodletter | ModItem | 62 | 20 |  | Lime | 14 HallowedBar, 5 SoulofMight, 5 SoulofSight, 5 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `HuntersWarblade` | Hunter's Warblade | ModItem | 15 | 21 |  | Blue | 12 EterniaGold (grupo), 8 Wood @ Anvils | Receta | hecho |
+| `MoltenGutripper` | Molten Gutripper | ModItem | 25 | 25 |  | Orange | 12 HellstoneBar, 5 Wood @ Anvils | Receta | hecho |
+| `NullsteelReaver` | Nullsteel Reaver | ModItem | 62 | 20 |  | Lime | 14 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `QuicksilverFang` | Quicksilver Fang | ModItem | 32 | 18 |  | Pink | 12 EterniaMythril (grupo), 4 Wood @ MythrilAnvil | Receta | hecho |
+| `ReveniteCleaver` | Revenite Cleaver | ModItem | 22 | 20 |  | Green | 14 ReveniteBar @ Anvils | Receta | hecho |
+| `SanguineCleaver` | Sanguine Cleaver | ModItem | 48 | 30 |  | LightPurple | 14 EterniaAdamantite (grupo), 6 Wood @ MythrilAnvil | Receta | hecho |
+| `SerratedIronBlade` | Serrated Iron Blade | ModItem | 9 | 19 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta | hecho |
+| `SilverlightRapier` | Silverlight Rapier | ModItem | 10 | 16 |  | White | 10 EterniaSilver (grupo), 4 Wood @ Anvils | Receta | hecho |
+| `Thornrender` | Thornrender | ModItem | 24 | 23 |  | Blue | 12 BeeWax, 8 Stinger, 6 JungleSpores @ Anvils | Receta; drop QueenBee (SwordsmanDropsGlobalNPC) 1/3 | hecho |
+| `TitansGutcleaver` | Titan's Gutcleaver | ModItem | 84 | 32 |  | Yellow | 8 BeetleHusk, 12 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `TrainingBlade` | Training Blade | ModItem | 8 | 22 |  | White | 10 Wood @ WorkBenches | Receta | hecho |
+
+## Armas -- Peleador (puños) (13)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `BloodfeastGauntlets` | Bloodfeast Gauntlets | ModItem | 24 | 13 |  | Orange |  | drop BrainofCthulhu (FighterDropsGlobalNPC) 1/2; vía FighterDropsGlobalNPC | hecho |
+| `EternalFury` | Eternal Fury | ModItem | 116 | 12 |  | Purple | 1 LuminiteKnuckles, 6 FragmentSolar, 6 FragmentVortex, 6 FragmentNebula, 6 FragmentStardust @ LunarCraftingStation | Receta | hecho |
+| `HallowedKnuckles` | Hallowed Knuckles | ModItem | 54 | 13 |  | Lime | 12 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `IronKnuckles` | Iron Knuckles | ModItem | 11 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta | hecho |
+| `LuminiteKnuckles` | Luminite Knuckles | ModItem | 98 | 13 |  | Red | 12 LunarBar, 5 FragmentSolar @ LunarCraftingStation | Receta | hecho |
+| `MoltenKnuckles` | Molten Knuckles | ModItem | 20 | 14 |  | Orange | 12 HellstoneBar, 5 Wood @ Anvils | Receta | hecho |
+| `MythrilBrawlers` | Mythril Brawlers | ModItem | 42 | 13 |  | LightRed | 12 EterniaMythril (grupo), 5 Wood @ MythrilAnvil | Receta | hecho |
+| `NightfallGauntlets` | Nightfall Gauntlets | ModItem | 64 | 13 |  | Yellow | 1 BrokenHeroSword, 12 HallowedBar @ MythrilAnvil | Receta; drop Mothron (FighterDropsGlobalNPC) 1/4 | hecho |
+| `PaddedFists` | Padded Fists | ModItem | 8 | 13 |  | White | 12 Wood @ WorkBenches | Receta | hecho |
+| `PlaguebringerFists` | Plaguebringer Fists | ModItem | 78 | 13 |  | Cyan | 12 ChlorophyteBar, 6 BeetleHusk @ MythrilAnvil | Receta; drop Plantera (FighterDropsGlobalNPC) 1/3 | hecho |
+| `ProspectorsGauntlets` | Prospector's Gauntlets | ModItem | 15 | 14 |  | Blue |  | drop UndeadMiner (FighterDropsGlobalNPC) 1/8; vía FighterChestLoot | hecho |
+| `ThornfistGauntlets` | Thornfist Gauntlets | ModItem | 17 | 13 |  | Green | 12 Stinger, 6 JungleSpores, 2 Vine @ Anvils | Receta; drop QueenBee (FighterDropsGlobalNPC) 1/3 | hecho |
+| `TrainingGauntlet` | Training Gauntlet | ModItem | 34 | 18 |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
+
+## Armas -- Guardián (escudos) (13)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `CorruptShield` | Corrupt Shield | ShieldWeapon | 15 |  |  | Green |  | drop BrainofCthulhu (ShieldDropsGlobalNPC) 1/2; vía ShieldDropsGlobalNPC | hecho |
+| `EmberShield` | Ember Shield | ShieldWeapon | 20 |  |  | Orange | 12 HellstoneBar @ Anvils | Receta | hecho |
+| `EternalAegis` | Eternal Aegis | ShieldWeapon | 86 |  |  | Purple | 1 LuminiteBarrier, 6 FragmentSolar, 6 FragmentVortex, 6 FragmentNebula, 6 FragmentStardust @ LunarCraftingStation | Receta | hecho |
+| `GlacialShield` | Glacial Shield | ShieldWeapon | 17 |  |  | Blue | 50 IceBlock, 8 EterniaSilver (grupo) @ Anvils | Receta; vía ShieldChestLoot | hecho |
+| `HallowedBulwark` | Hallowed Bulwark | ShieldWeapon | 41 |  |  | Lime | 14 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta; drop SkeletronPrime (ShieldDropsGlobalNPC) 1/4 | hecho |
+| `HolyShield` | Holy Shield | ShieldWeapon | 24 |  |  | Orange | 12 EterniaGold (grupo), 10 FallenStar @ Anvils | Receta | hecho |
+| `IronShield` | Iron Shield | ShieldWeapon | 12 |  |  | White | 12 IronBar (grupo) @ Anvils | Receta | hecho |
+| `LuminiteBarrier` | Luminite Barrier | ShieldWeapon | 70 |  |  | Red | 14 LunarBar, 6 FragmentSolar @ LunarCraftingStation | Receta | hecho |
+| `MythrilBulwark` | Mythril Bulwark | ShieldWeapon | 33 |  |  | LightRed | 14 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
+| `NightfallBarrier` | Nightfall Barrier | ShieldWeapon | 48 |  |  | Yellow | 1 BrokenHeroSword, 12 HallowedBar @ MythrilAnvil | Receta; drop Mothron (ShieldDropsGlobalNPC) 1/4 | hecho |
+| `PlaguebringerWall` | Plaguebringer Wall | ShieldWeapon | 57 |  |  | Cyan | 14 ChlorophyteBar, 6 BeetleHusk @ MythrilAnvil | Receta; drop Plantera (ShieldDropsGlobalNPC) 1/3 | hecho |
+| `TrainingShield` | Training Shield | ShieldWeapon | 30 |  |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
+| `WoodenShield` | Wooden Shield | ShieldWeapon | 9 |  |  | White | 25 Wood @ WorkBenches | Receta | hecho |
+
+## Armas -- Mago (40)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AbyssalCodex` | Abyssal Codex | CurseWeapon | 41 | 34 |  | Orange | 12 HellstoneBar, 8 Obsidian @ Anvils | Receta | hecho |
+| `ApprenticeWand` | Apprentice Wand | ModItem | 8 | 24 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
+| `ArcaneSiphon` | Arcane Siphon | InfinityWeapon | 49 | 20 |  | LightRed | 8 SoulofLight, 8 SoulofNight, 12 CrystalShard @ MythrilAnvil | Receta | hecho |
+| `BookOfCollapse` | Book of Collapse | CurseWeapon | 80 | 24 |  | Yellow | 14 ChlorophyteBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `BorealStaff` | Boreal Staff | ElementalStaff | 21 | 26 |  | Blue |  | vía ElementalChestLoot | hecho |
+| `BoundlessOrb` | Boundless Orb | InfinityWeapon | 81 | 26 |  | Yellow | 12 SpectreBar @ MythrilAnvil | Receta | hecho |
+| `CataclysmStaff` | Cataclysm Staff | ElementalStaff | 190 | 20 |  | Red |  | drop LunarTowerNebula (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `CodexOfTheInfinite` | Codex of the Infinite | InfinityWeapon | 71 | 22 |  | Red | 12 LunarBar, 10 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `CursedApprenticeTome` | Cursed Apprentice Tome | ModItem | 28 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `CursedStaff` | Cursed Staff | CurseWeapon | 57 | 22 |  | LightRed | 12 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `DoomOrb` | Doom Orb | CurseWeapon | 32 | 30 |  | Yellow | 12 ChlorophyteBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `EclipseStaff` | Eclipse Staff | CurseWeapon | 7 | 9 |  | Green | 10 EterniaEvilBar (grupo) @ Anvils | Receta | hecho |
+| `ElementalApprenticeStaff` | Elemental Apprentice Staff | ModItem | 66 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `ElementalSageScepter` | Elemental Sage Scepter | ElementalStaff | 38 | 24 |  | LightRed |  | drop SkeletronHead (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `EmberSpark` | Ember Spark | ElementalStaff | 12 | 24 |  | White | 15 Torch, 10 Wood @ WorkBenches | Receta | hecho |
+| `ForbiddenTome` | Forbidden Tome | CurseWeapon | 16 | 28 |  | Green | 8 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `GaleScepter` | Gale Scepter | ElementalStaff | 19 | 22 |  | Green | 25 Cloud, 10 Wood @ Anvils | Receta | hecho |
+| `GlacialScepter` | Glacial Scepter | ElementalStaff | 82 | 24 |  | Lime | 12 EterniaAdamantite (grupo), 25 IceBlock @ MythrilAnvil | Receta | hecho |
+| `GraniteCore` | Granite Core | ElementalStaff | 26 | 30 |  | Orange |  | drop GraniteGolem (ElementalDropsGlobalNPC) 1/12 | hecho |
+| `GrimoireOfFiveElements` | Grimoire of the Four Elements | ElementalStaff | 95 | 22 |  | Cyan | 1 PhoenixStaff, 1 GlacialScepter, 1 StormOrb, 1 HurricaneStaff, 1 SeismicScepter @ MythrilAnvil | Receta | hecho |
+| `GrimoireOfSin` | Grimoire of Sin | CurseWeapon | 51 | 20 |  | LightRed | 12 EterniaMythril (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HeartOfGaia` | Heart of Gaia | ElementalStaff | 156 | 18 |  | Purple | 1 GrimoireOfFiveElements, 15 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `HurricaneStaff` | Hurricane Staff | ElementalStaff | 73 | 20 |  | Yellow |  | drop PirateShip (ElementalDropsGlobalNPC) 1/3 | hecho |
+| `InitiatesGrimoire` | Initiate's Grimoire | CurseWeapon | 10 | 22 |  | White | 15 Wood, 10 Cobweb @ WorkBenches | Receta | hecho |
+| `Loopstaff` | Loopstaff | InfinityWeapon | 64 | 24 |  | Lime | 14 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `MagmaTome` | Magma Tome | ElementalStaff | 46 | 28 |  | Orange | 15 HellstoneBar, 10 Obsidian @ Anvils | Receta | hecho |
+| `ManaSpark` | Mana Spark | InfinityWeapon | 10 | 20 |  | White | 10 Wood (grupo), 3 FallenStar @ WorkBenches | Receta | hecho |
+| `NecronomiconOfEternia` | Necronomicon of Eternia | CurseWeapon | 130 | 20 |  | Purple | 1 ScepterOfTheEnd, 15 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `NullsteelScepter` | Nullsteel Scepter | ModItem | 44 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `PhoenixStaff` | Phoenix Staff | ElementalStaff | 75 | 22 |  | LightRed | 12 EterniaMythril (grupo), 10 HellstoneBar @ MythrilAnvil | Receta | hecho |
+| `RecursionScepter` | Recursion Scepter | InfinityWeapon | 56 | 22 |  | Pink | 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `ReveniteScepter` | Revenite Scepter | ModItem | 17 | 21 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
+| `ScepterOfTheEnd` | Scepter of the End | CurseWeapon | 105 | 22 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `SeismicScepter` | Seismic Scepter | ElementalStaff | 136 | 28 |  | Yellow |  | drop Golem (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `SparkRod` | Spark Rod | ElementalStaff | 13 | 18 |  | Blue |  | drop KingSlime (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `StarlitWand` | Starlit Wand | InfinityWeapon | 16 | 22 |  | Blue | 8 FallenStar, 6 Sapphire @ Anvils | Receta | hecho |
+| `StormOrb` | Storm Orb | ElementalStaff | 58 | 16 |  | Lime | 12 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `TomeOfTheAbyss` | Tome of the Abyss | CurseWeapon | 64 | 26 |  | Lime | 12 EterniaAdamantite (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `VoidRod` | Void Rod | CurseWeapon | 20 | 24 |  | Blue | 8 EterniaEvilBar (grupo), 15 Cobweb @ Anvils | Receta | hecho |
+| `WellspringTome` | Wellspring Tome | InfinityWeapon | 35 | 24 |  | Orange | 12 HellstoneBar, 8 Obsidian, 10 FallenStar @ Anvils | Receta | hecho |
+
+## Armas -- Ranger (64)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AntimatterCannon` | Antimatter Cannon | EnergyWeapon | 150 | 13 |  | Red | 12 LunarBar, 15 FragmentVortex, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `ArcCannon` | Arc Cannon | EnergyWeapon | 60 | 14 |  | Lime | 14 ChlorophyteBar, 8 PlasmaCore, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `Autoloader` | Autoloader | GunnerGun | 12 | 40 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `BeamPistol` | Beam Pistol | EnergyWeapon | 34 | 12 |  | LightRed | 10 EterniaMythril (grupo), 4 PlasmaCore, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `CelestialBeam` | Celestial Beam | EnergyWeapon | 120 | 6 |  | Red | 14 LunarBar, 18 FragmentNebula, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `CelestialHorizon` | Celestial Horizon | ArcherBow | 144 | 14 |  | Cyan | 6 FragmentSolar, 6 FragmentVortex, 6 FragmentNebula, 6 FragmentStardust @ LunarCraftingStation | Receta | hecho |
+| `Chatterbox` | Chatterbox | GunnerGun | 9 | 45 |  | Green | 12 EterniaGold (grupo), 1 IllegalGunParts @ Anvils | Receta | hecho |
+| `ChlorophyteAutogun` | Chlorophyte Autogun | GunnerGun | 86 | 20 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `ChlorophyteSniperBow` | Chlorophyte Sniper Bow | ArcherBow | 58 | 13 |  | Lime | 14 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `CoilPistol` | Coil Pistol | ModItem | 13 | 18 |  | Blue | 8 EnergeticFragment, 5 DamagedCircuit, 10 IronBar (grupo) @ Anvils | Receta | hecho |
+| `CorruptHunter` | Corrupt Hunter | ArcherBow | 15 | 18 |  | LightRed | 12 DemoniteBar, 8 ShadowScale @ Anvils | Receta | hecho |
+| `CrimsonHunter` | Crimson Hunter | ArcherBow | 15 | 18 |  | LightRed | 12 CrimtaneBar, 8 TissueSample @ Anvils | Receta | hecho |
+| `DragonboneBow` | Dragonbone Bow | ArcherBow | 107 | 15 |  | Yellow |  | drop DukeFishron (ArcherObtentionGlobalNPC) 1/4 | hecho |
+| `EclipseRecurve` | Eclipse Recurve | ArcherBow | 145 | 13 |  | Yellow |  | drop Mothron (ArcherObtentionGlobalNPC) 1/5 | hecho |
+| `ElectromagneticRifle` | Electromagnetic Rifle | ModItem | 24 | 26 |  | Green | 12 EnergeticFragment, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
+| `EternalHorizon` | Eternal Horizon | ArcherBow | 147 | 14 |  | Red | 16 LunarBar, 10 FragmentSolar, 10 FragmentStardust @ LunarCraftingStation | Receta | hecho |
+| `EterniaReactorCannon` | Eternia Reactor Cannon | EnergyWeapon | 180 | 12 |  | Purple | 18 LunarBar, 20 FragmentStardust, 15 AncientBattery @ LunarCraftingStation | Receta; drop MoonLordCore (EnergyDropsGlobalNPC) 1/9 | hecho |
+| `ExperimentalPhotonRifle` | Experimental Photon Rifle | ModItem | 26 | 15 |  | LightRed | 14 EnergyCrystal, 5 PlasmaCore @ Anvils | Receta | hecho |
+| `ExperimentalPlasmaShotgun` | Experimental Plasma Shotgun | ModItem | 10 | 34 |  | Orange | 15 EnergeticFragment, 6 PlasmaCore, 10 EnergyCrystal @ Anvils | Receta | hecho |
+| `FalconBow` | Falcon Bow | ArcherBow | 10 | 24 |  | Green | 8 EterniaEvilBar (grupo), 10 Wood @ Anvils | Receta | hecho |
+| `Frostpiercer` | Frostpiercer | ArcherBow | 32 | 16 |  | Pink |  | drop IceMimic (ArcherObtentionGlobalNPC) 1/3 | hecho |
+| `FrostSweeper` | Frost Sweeper | GunnerGun | 18 | 36 |  | Lime | 10 HallowedBar, 8 SoulofMight, 30 IceBlock @ MythrilAnvil | Receta | hecho |
+| `FusionRifle` | Fusion Rifle | EnergyWeapon | 90 | 11 |  | Yellow | 14 SpectreBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HellfireRepeater` | Hellfire Repeater | GunnerGun | 58 | 26 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
+| `HuntersBranch` | Hunter's Branch | ArcherBow | 5 | 23 |  | White | 12 Wood, 4 Gel @ WorkBenches | Receta | hecho |
+| `HyperBeam` | Hyper Beam | EnergyWeapon | 70 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `IonRifle` | Ion Rifle | EnergyWeapon | 55 | 12 |  | LightPurple | 12 HallowedBar, 6 PlasmaCore, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `JungleStinger` | Jungle Stinger | ArcherBow | 8 | 22 |  | Orange | 8 Stinger, 6 JungleSpores, 3 Vine @ Anvils | Receta | hecho |
+| `LaserRifle` | Laser Rifle | EnergyWeapon | 30 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `MoltenLongbow` | Molten Longbow | ArcherBow | 24 | 20 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
+| `MythrilPrecisionBow` | Mythril Precision Bow | ArcherBow | 25 | 16 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `MythrilRipper` | Mythril Ripper | GunnerGun | 40 | 12 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `NeutronLauncher` | Neutron Launcher | EnergyWeapon | 110 | 18 |  | Cyan | 12 SpectreBar, 8 AncientBattery, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `NovaCannon` | Nova Cannon | EnergyWeapon | 120 | 16 |  | Yellow | 12 SpectreBar, 12 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `NullsteelRepeater` | Nullsteel Repeater | ModItem | 46 | 18 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `PhotonBlaster` | Photon Blaster | EnergyWeapon | 78 | 11 |  | Lime | 14 ChlorophyteBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta; drop MartianSaucerCore (EnergyDropsGlobalNPC) 1/4 | hecho |
+| `PlasmaCarbine` | Plasma Carbine | EnergyWeapon | 24 | 7 |  | LightRed | 8 EterniaMythril (grupo), 12 EnergyCrystal @ MythrilAnvil | Receta | hecho |
+| `PlasmaShotgun` | Plasma Shotgun | EnergyWeapon | 22 | 26 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 PlasmaCore, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `PulseAccelerator` | Pulse Accelerator | EnergyWeapon | 42 | 6 |  | Lime | 12 ChlorophyteBar, 16 EnergyCrystal, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `PulseLauncher` | Pulse Launcher | ModItem | 19 | 25 |  | Orange | 12 EnergeticFragment, 8 EnergyCrystal, 3 PlasmaCore @ Anvils | Receta | hecho |
+| `PulseSMG` | Pulse SMG | EnergyWeapon | 20 | 6 |  | LightRed | 8 EterniaMythril (grupo), 14 EnergyCrystal @ MythrilAnvil | Receta | hecho |
+| `QuantumRifle` | Quantum Rifle | EnergyWeapon | 70 | 12 |  | Yellow | 16 ChlorophyteBar, 10 PlasmaCore, 4 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `RailgunMkII` | Railgun Mk II | EnergyWeapon | 95 | 30 |  | LightPurple | 14 EterniaAdamantite (grupo), 8 PlasmaCore, 3 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `RailgunPrototype` | Railgun Prototype | ModItem | 55 | 42 |  | LightRed | 8 PlasmaCore, 12 EnergyCrystal, 12 DamagedCircuit @ Anvils | Receta | hecho |
+| `RattlerSMG` | Rattler SMG | GunnerGun | 5 | 8 |  | Blue | 14 IronBar (grupo), 10 Gel @ Anvils | Receta | hecho |
+| `ReveniteLongbow` | Revenite Longbow | ModItem | 19 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
+| `ScrapPistol` | Scrap Pistol | GunnerGun | 7 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta | hecho |
+| `SingularityBarrage` | Singularity Barrage | GunnerGun | 50 | 4 |  | Red | 18 LunarBar, 14 FragmentVortex @ LunarCraftingStation | Receta | hecho |
+| `SingularityRifle` | Singularity Rifle | EnergyWeapon | 200 | 20 |  | Red | 14 LunarBar, 18 FragmentVortex, 10 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `SparkCarbine` | Spark Carbine | ModItem | 10 | 12 |  | Blue | 8 EnergeticFragment, 6 DamagedCircuit, 8 IronBar (grupo) @ Anvils | Receta | hecho |
+| `SpectralShredder` | Spectral Shredder | GunnerGun | 145 | 24 |  | Yellow | 14 SpectreBar @ MythrilAnvil | Receta | hecho |
+| `StellarRailgun` | Stellar Railgun | EnergyWeapon | 260 | 34 |  | Purple | 18 LunarBar, 20 FragmentSolar, 12 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `StormMinigun` | Storm Minigun | GunnerGun | 24 | 4 |  | Yellow |  | vía GunnerObtentionGlobalNPC | hecho |
+| `Suppressor` | Suppressor | GunnerGun | 56 | 14 |  | Pink | 10 HallowedBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `TempleJudgement` | Temple Judgement | ArcherBow | 174 | 15 |  | Lime |  | drop Golem (ArcherObtentionGlobalNPC) 1/3 | hecho |
+| `TeslaCannon` | Tesla Cannon | EnergyWeapon | 40 | 9 |  | LightPurple | 12 HallowedBar, 14 EnergyCrystal, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `TeslaRepeater` | Tesla Repeater | ModItem | 14 | 10 |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 4 EnergyCrystal @ Anvils | Receta | hecho |
+| `TrainingBow` | Training Bow | ModItem | 9 | 27 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
+| `TwinDerringer` | Twin Derringer | GunnerGun | 7 | 24 |  | Blue | 10 EterniaSilver (grupo) @ Anvils | Receta | hecho |
+| `TwinVortexSMG` | Twin Vortex SMG | GunnerGun | 13 | 10 |  | Pink | 10 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `UnstablePlasmaCannon` | Unstable Plasma Cannon | ModItem | 34 | 32 |  | LightRed | 12 EnergyCrystal, 6 PlasmaCore, 10 DamagedCircuit @ Anvils | Receta | hecho |
+| `VortexRipper` | Vortex Ripper | GunnerGun | 180 | 18 |  | Cyan | 18 FragmentVortex @ LunarCraftingStation | Receta | hecho |
+| `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
+| `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |
+
+## Armas -- Invocador (45)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AlphasLash` | Alpha's Lash | SummonerWhip | 110 | 20 |  | Red | 12 LunarBar, 6 FragmentSolar @ LunarCraftingStation | Receta | hecho |
+| `ArcaneGrimoire` | Arcane Grimoire | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 8 FallenStar @ WorkBenches | Receta | hecho |
+| `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta | hecho |
+| `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  | vía BeastTameRegistry | hecho |
+| `CircuitLash` | Circuit Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
+| `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
+| `ConstructCore` | Construct Core | LegionStaff | 21 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
+| `DeadKingGrimoire` | Dead King's Grimoire | SpecializedGrimoire | 60 |  |  | Yellow | 1 Book, 10 HallowedBar, 8 SoulofFright, 8 SoulofMight, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `FeralLash` | Feral Lash | SummonerWhip | 68 | 24 |  | Pink | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `FusionLash` | Fusion Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `FusionMatrix` | Fusion Matrix | LegionStaff | 32 | 32 |  | LightPurple | 1 ConstructCore, 1 SpiritBanner, 10 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `GrimoireOfDeath` | Grimoire of Death | SpecializedGrimoire | 26 |  |  | LightRed | 1 Book, 15 Bone @ WorkBenches | Receta | hecho |
+| `LeatherLash` | Leather Lash | SummonerWhip | 15 | 28 |  | Blue | 8 Leather, 6 IronBar (grupo) @ Anvils | Receta | hecho |
+| `LegionLash` | Legion Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `LichGrimoire` | Lich Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `MoltenLash` | Molten Lash | SummonerWhip | 40 | 24 |  | LightRed | 14 HellstoneBar @ Anvils | Receta | hecho |
+| `NullsteelLash` | Nullsteel Lash | ModItem | 40 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `OmegaDroneKit` | Omega Drone Kit | DroneKit | 64 | 30 |  | Red | 6 DroneChassis, 5 ServoCore, 5 CommandChip, 15 AncientBattery, 10 LunarBar @ LunarCraftingStation | Receta | hecho |
+| `OmegaLash` | Omega Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `PlagueGrimoire` | Plague Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 8 CursedFlame @ MythrilAnvil (+1 receta(s) más) | Receta | hecho |
+| `PlasmaDroneKit` | Plasma Drone Kit | DroneKit | 30 | 30 |  | LightPurple | 3 DroneChassis, 3 ServoCore, 2 CommandChip, 8 PlasmaCore, 8 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
+| `RailDroneKit` | Rail Drone Kit | DroneKit | 48 | 30 |  | Pink | 4 DroneChassis, 3 ServoCore, 3 CommandChip, 6 AncientBattery, 10 HallowedBar @ MythrilAnvil | Receta | hecho |
+| `RaptorTalon` | Raptor Talon | BeastStaff | 18 | 30 |  | Orange |  | vía BeastTameRegistry | hecho |
+| `RepeaterDroneKit` | Repeater Drone Kit | DroneKit | 13 | 30 |  | Green | 2 DroneChassis, 2 ServoCore, 1 CommandChip, 15 EnergeticFragment @ Anvils | Receta | hecho |
+| `ReveniteLash` | Revenite Lash | ModItem | 16 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
+| `SabertoothFang` | Sabertooth Fang | BeastStaff | 48 | 30 |  | Lime |  | vía BeastTameRegistry | hecho |
+| `SacrificeGrimoire` | Grimoire of Sacrifice | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 1 LifeCrystal @ WorkBenches | Receta | hecho |
+| `SavageLash` | Savage Lash | SummonerWhip | 84 | 22 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `ScoutDroneKit` | Scout Drone Kit | DroneKit | 10 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
+| `SentinelBeacon` | Sentinel Beacon | LegionStaff | 42 | 30 |  | Pink | 1 FusionMatrix, 1 ConstructCore, 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `SingularityCore` | Singularity Core | LegionStaff | 58 | 32 |  | Red | 1 SentinelBeacon, 1 FusionMatrix, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `SpiritBanner` | Spirit Banner | LegionStaff | 14 | 32 |  | Blue | 2 WispLantern, 15 Bone @ Anvils | Receta | hecho |
+| `SwarmGrimoire` | Swarm Grimoire | SpecializedGrimoire | 46 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `TeslaDroneKit` | Tesla Drone Kit | DroneKit | 19 | 30 |  | Orange | 2 DroneChassis, 2 ServoCore, 2 CommandChip, 4 PlasmaCore @ Anvils | Receta | hecho |
+| `ThornLash` | Thorn Lash | SummonerWhip | 23 | 26 |  | Orange | 8 Stinger, 4 Vine, 6 JungleSpores @ Anvils | Receta | hecho |
+| `TitanGrimoire` | Titan Grimoire | SpecializedGrimoire | 56 |  |  | LightRed | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `TrainingWhip` | Training Whip | ModItem | 8 | 28 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
+| `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  | vía BeastTameRegistry | hecho |
+| `VoidGrimoire` | Void Grimoire | SpecializedGrimoire | 54 |  |  | Lime | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `WarGrimoire` | War Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 8 RottenChunk @ WorkBenches (+1 receta(s) más) | Receta | hecho |
+| `WispLantern` | Wisp Lantern | LegionStaff | 8 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
+| `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  | vía BeastTameRegistry | hecho |
+| `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  | vía BeastTameRegistry | hecho |
+
+## Armas de promoción (la que da cada subclase) (13)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `ArcaneFocus` | Arcane Focus | SubclassLockedItem | 30 | 22 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `BeastWhip` | Beast Whip | SubclassLockedItem | 30 | 26 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `BloodletterBlade` | Bloodletter Blade | SubclassLockedItem | 30 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `EnergySidearm` | Energy Sidearm | SubclassLockedItem | 32 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `FusionWhip` | Fusion Whip | SubclassLockedItem | 26 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `ImpactMace` | Impact Mace | SubclassLockedItem | 50 | 28 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `InfinityTome` | Infinity Tome | SubclassLockedItem | 26 | 18 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `Longbow` | Longbow | SubclassLockedItem | 36 | 26 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `PracticeYoyo` | Practice Yoyo | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `RageCleaver` | Rage Cleaver | SubclassLockedItem | 58 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `ResonantCrossbow` | Resonant Crossbow | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `TechWhip` | Tech Whip | SubclassLockedItem | 29 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `TrainingPistol` | Training Pistol | SubclassLockedItem | 30 | 18 |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
+
+## Armas de jefe (2)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `SoulforgedGreatsaber` | Soulforged Greatsaber | ModItem | 70 | 20 |  | Lime | 1 SoulforgedSabre, 8 RefinedPrototypeCore @ MythrilAnvil | Receta; vía Prototype02 | hecho |
+| `SoulforgedSabre` | Soulforged Sabre | ModItem | 30 | 20 |  | LightRed | 10 PrototypeCore @ Anvils | Receta; vía Prototype01 | hecho |
+
+## Armaduras (una fila por pieza) (120)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AegisBulwarkChest` | Aegis Bulwark Plate | WarriorArmor |  |  | 24 | Lime | 18 HallowedBar, 10 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `AegisBulwarkGreaves` | Aegis Bulwark Greaves | WarriorArmor |  |  | 18 | Lime | 14 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `AegisBulwarkHelm` | Aegis Bulwark Helm | WarriorArmor |  |  | 18 | Lime | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `AetheriumChest` | Aetherium Mail | SoulMetalArmor |  |  | 18 | Pink | 20 AetheriumBar @ MythrilAnvil | Receta | hecho |
+| `AetheriumGreaves` | Aetherium Greaves | SoulMetalArmor |  |  | 14 | Pink | 16 AetheriumBar @ MythrilAnvil | Receta | hecho |
+| `AetheriumHelm` | Aetherium Helm | SoulMetalArmor |  |  | 14 | Pink | 12 AetheriumBar @ MythrilAnvil | Receta | hecho |
+| `AlphahideChest` | Alphahide Mantle | SummonerArmor |  |  | 13 | Yellow | 150 SpookyWood, 15 Leather @ MythrilAnvil | Receta | hecho |
+| `AlphahideGreaves` | Alphahide Greaves | SummonerArmor |  |  | 10 | Yellow | 120 SpookyWood, 12 Leather @ MythrilAnvil | Receta | hecho |
+| `AlphahideHood` | Alphahide Hood | SummonerArmor |  |  | 10 | Yellow | 100 SpookyWood, 10 Leather @ MythrilAnvil | Receta | hecho |
+| `AnimiteChest` | Animite Mail | SoulMetalArmor |  |  | 6 | Blue | 16 AnimiteBar @ Anvils | Receta | hecho |
+| `AnimiteGreaves` | Animite Greaves | SoulMetalArmor |  |  | 5 | Blue | 13 AnimiteBar @ Anvils | Receta | hecho |
+| `AnimiteHelm` | Animite Helm | SoulMetalArmor |  |  | 5 | Blue | 10 AnimiteBar @ Anvils | Receta | hecho |
+| `AttunerLeggings` | Attuner's Leggings | MageArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `AttunerMantle` | Attuner's Mantle | MageArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `AttunerWrap` | Attuner's Wrap | MageArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `BlightweaveHood` | Blightweave Hood | MageArmor |  |  | 9 | Yellow | 12 SpectreBar, 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `BlightweaveLeggings` | Blightweave Leggings | MageArmor |  |  | 9 | Yellow | 14 SpectreBar, 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `BlightweaveRobe` | Blightweave Robe | MageArmor |  |  | 12 | Yellow | 18 SpectreBar, 12 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `BoundlessCrown` | Boundless Crown | MageArmor |  |  | 13 | Cyan | 8 SpectreBar, 8 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `BoundlessLeggings` | Boundless Leggings | MageArmor |  |  | 13 | Cyan | 8 SpectreBar, 10 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `BoundlessRobe` | Boundless Robe | MageArmor |  |  | 17 | Cyan | 12 SpectreBar, 12 NullsteelBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `CarnifexGreaves` | Carnifex Greaves | WarriorArmor |  |  | 21 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `CarnifexHood` | Carnifex Hood | WarriorArmor |  |  | 22 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `CarnifexPlate` | Carnifex Plate | WarriorArmor |  |  | 29 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `DuelistBoots` | Duelist's Boots | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `DuelistCoat` | Duelist's Coat | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `DuelistTricorne` | Duelist's Tricorne | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `EmberweaveHood` | Emberweave Hood | MageArmor |  |  | 4 | Orange | 10 JungleSpores, 6 Stinger @ Anvils | Receta | hecho |
+| `EmberweaveLeggings` | Emberweave Leggings | MageArmor |  |  | 4 | Orange | 12 JungleSpores, 4 Stinger @ Anvils | Receta | hecho |
+| `EmberweaveRobe` | Emberweave Robe | MageArmor |  |  | 6 | Orange | 14 JungleSpores, 4 Vine @ Anvils | Receta | hecho |
+| `EverflowCrown` | Everflow Crown | MageArmor |  |  | 10 | LightPurple | 12 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `EverflowLeggings` | Everflow Leggings | MageArmor |  |  | 10 | LightPurple | 14 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `EverflowRobe` | Everflow Robe | MageArmor |  |  | 13 | LightPurple | 18 HallowedBar, 10 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `ExoframeChest` | Engineer's Exoframe | SummonerArmor |  |  | 16 | Yellow | 16 ChlorophyteBar, 5 DroneChassis, 5 ServoCore @ MythrilAnvil | Receta | hecho |
+| `ExoframeGreaves` | Exoframe Greaves | SummonerArmor |  |  | 12 | Yellow | 12 ChlorophyteBar, 4 ServoCore, 4 CommandChip @ MythrilAnvil | Receta | hecho |
+| `ExoframeHelm` | Exoframe Visor | SummonerArmor |  |  | 12 | Yellow | 10 ChlorophyteBar, 3 DroneChassis, 3 CommandChip @ MythrilAnvil | Receta | hecho |
+| `GorewroughtChest` | Gorewrought Chestplate | WarriorArmor |  |  | 21 | Lime | 18 HallowedBar, 10 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `GorewroughtGreaves` | Gorewrought Greaves | WarriorArmor |  |  | 16 | Lime | 14 HallowedBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `GorewroughtHelm` | Gorewrought Helm | WarriorArmor |  |  | 16 | Lime | 12 HallowedBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `GunslingerRigChest` | Gunslinger's Rig | RangerArmor |  |  | 15 | Lime | 18 ChlorophyteBar, 10 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `GunslingerRigGreaves` | Gunslinger's Greaves | RangerArmor |  |  | 12 | Lime | 14 ChlorophyteBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `GunslingerRigHelm` | Gunslinger's Hat | RangerArmor |  |  | 12 | Lime | 12 ChlorophyteBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `HawkeyeGarbChest` | Hawkeye Garb | RangerArmor |  |  | 15 | Lime | 18 ChlorophyteBar, 10 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `HawkeyeGarbHood` | Hawkeye Hood | RangerArmor |  |  | 12 | Lime | 12 ChlorophyteBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `HawkeyeGarbLeggings` | Hawkeye Leggings | RangerArmor |  |  | 12 | Lime | 14 ChlorophyteBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `HemocarnageChest` | Hemocarnage Chestplate | WarriorArmor |  |  | 17 | LightPurple | 18 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HemocarnageGreaves` | Hemocarnage Greaves | WarriorArmor |  |  | 13 | LightPurple | 14 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HemocarnageHelm` | Hemocarnage Helm | WarriorArmor |  |  | 13 | LightPurple | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HexbinderHat` | Hexbinder Hat | MageArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HexbinderLeggings` | Hexbinder Leggings | MageArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HexbinderRobe` | Hexbinder Robe | MageArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HuntersGarbChest` | Hunter's Garb | RangerArmor |  |  | 7 | Orange | 40 Bone, 35 Cobweb @ Anvils | Receta | hecho |
+| `HuntersGarbHood` | Hunter's Hood | RangerArmor |  |  | 5 | Orange | 30 Bone, 25 Cobweb @ Anvils | Receta | hecho |
+| `HuntersGarbLeggings` | Hunter's Leggings | RangerArmor |  |  | 5 | Orange | 35 Bone, 30 Cobweb @ Anvils | Receta | hecho |
+| `IronchainChest` | Ironchain Chestplate | WarriorArmor |  |  | 21 | Lime | 18 HallowedBar, 10 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `IronchainGreaves` | Ironchain Greaves | WarriorArmor |  |  | 16 | Lime | 14 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `IronchainHelm` | Ironchain Helm | WarriorArmor |  |  | 16 | Lime | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `IronknuckleChest` | Ironknuckle Chest | WarriorArmor |  |  | 16 | LightPurple | 18 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `IronknuckleGreaves` | Ironknuckle Greaves | WarriorArmor |  |  | 12 | LightPurple | 14 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `IronknuckleHelm` | Ironknuckle Helm | WarriorArmor |  |  | 12 | LightPurple | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `LegionRegaliaChest` | Legion Regalia | SummonerArmor |  |  | 14 | Yellow | 16 ChlorophyteBar, 12 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `LegionRegaliaHood` | Legion Crown | SummonerArmor |  |  | 10 | Yellow | 10 ChlorophyteBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `LegionRegaliaLeggings` | Legion Leggings | SummonerArmor |  |  | 10 | Yellow | 12 ChlorophyteBar, 10 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `LichRegaliaHood` | Lich's Crown | MageArmor |  |  | 11 | Yellow | 12 SpectreBar, 12 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `LichRegaliaLeggings` | Lich's Leggings | MageArmor |  |  | 11 | Yellow | 14 SpectreBar, 14 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `LichRegaliaRobe` | Lich's Regalia | MageArmor |  |  | 14 | Yellow | 18 SpectreBar, 18 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `ManaweaveHat` | Manaweave Hat | MageArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `ManaweaveLeggings` | Manaweave Leggings | MageArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `ManaweaveRobe` | Manaweave Robe | MageArmor |  |  | 11 | Pink | 16 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `MarshalDuster` | Marshal's Duster | RangerArmor |  |  | 17 | Cyan | 12 ShroomiteBar, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `MarshalHat` | Marshal's Hat | RangerArmor |  |  | 13 | Cyan | 8 ShroomiteBar, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `MarshalSpurs` | Marshal's Spurs | RangerArmor |  |  | 13 | Cyan | 10 ShroomiteBar, 10 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `NullsteelChest` | Nullsteel Mail | SoulMetalArmor |  |  | 22 | Lime | 24 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `NullsteelGreaves` | Nullsteel Greaves | SoulMetalArmor |  |  | 18 | Lime | 18 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `NullsteelHelm` | Nullsteel Helm | SoulMetalArmor |  |  | 18 | Lime | 14 NullsteelBar @ MythrilAnvil | Receta | hecho |
+| `PackmasterChest` | Packmaster's Hide | SummonerArmor |  |  | 6 | Orange | 14 BeeWax, 8 Leather @ Anvils | Receta | hecho |
+| `PackmasterHood` | Packmaster's Hood | SummonerArmor |  |  | 4 | Orange | 10 BeeWax, 6 Leather @ Anvils | Receta | hecho |
+| `PackmasterLeggings` | Packmaster's Leggings | SummonerArmor |  |  | 4 | Orange | 12 BeeWax, 6 Leather @ Anvils | Receta | hecho |
+| `PrismaticHood` | Prismatic Hood | MageArmor |  |  | 10 | LightPurple | 12 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `PrismaticLeggings` | Prismatic Leggings | MageArmor |  |  | 10 | LightPurple | 14 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `PrismaticRobe` | Prismatic Vestments | MageArmor |  |  | 13 | LightPurple | 18 HallowedBar, 10 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `QuintessenceCrown` | Quintessence Crown | MageArmor |  |  | 13 | Cyan | 8 SpectreBar, 8 NullsteelBar, 6 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `QuintessenceLeggings` | Quintessence Leggings | MageArmor |  |  | 13 | Cyan | 10 SpectreBar, 10 NullsteelBar, 6 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `QuintessenceRobe` | Quintessence Robe | MageArmor |  |  | 17 | Cyan | 12 SpectreBar, 12 NullsteelBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `RampartChest` | Rampart Plate | WarriorArmor |  |  | 32 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `RampartGreaves` | Rampart Greaves | WarriorArmor |  |  | 23 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `RampartHelm` | Rampart Helm | WarriorArmor |  |  | 24 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitChest` | Reactor Suit | RangerArmor |  |  | 16 | Yellow | 16 ChlorophyteBar, 12 PlasmaCore, 8 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitGreaves` | Reactor Greaves | RangerArmor |  |  | 12 | Yellow | 12 ChlorophyteBar, 10 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitHelm` | Reactor Visor | RangerArmor |  |  | 12 | Yellow | 10 ChlorophyteBar, 8 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReveniteChest` | Revenite Mail | SoulMetalArmor |  |  | 8 | Green | 20 ReveniteBar @ Anvils | Receta | hecho |
+| `ReveniteGreaves` | Revenite Greaves | SoulMetalArmor |  |  | 7 | Green | 16 ReveniteBar @ Anvils | Receta | hecho |
+| `ReveniteHelm` | Revenite Helm | SoulMetalArmor |  |  | 7 | Green | 12 ReveniteBar @ Anvils | Receta | hecho |
+| `RitualistHood` | Ritualist Hood | MageArmor |  |  | 4 | Blue | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `RitualistLeggings` | Ritualist Leggings | MageArmor |  |  | 4 | Blue | 12 EterniaEvilBar (grupo), 8 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `RitualistRobe` | Ritualist Robe | MageArmor |  |  | 6 | Blue | 14 EterniaEvilBar (grupo), 10 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `RuinswornHood` | Ruinsworn Hood | MageArmor |  |  | 13 | Cyan | 8 SpectreBar, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `RuinswornLeggings` | Ruinsworn Leggings | MageArmor |  |  | 13 | Cyan | 10 SpectreBar, 10 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `RuinswornRobe` | Ruinsworn Robe | MageArmor |  |  | 17 | Cyan | 12 SpectreBar, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `SoulstoneChest` | Soulstone Mail | SoulMetalArmor |  |  | 4 | White | 14 SoulstoneBar @ Anvils | Receta | hecho |
+| `SoulstoneGreaves` | Soulstone Greaves | SoulMetalArmor |  |  | 3 | White | 11 SoulstoneBar @ Anvils | Receta | hecho |
+| `SoulstoneHelm` | Soulstone Helm | SoulMetalArmor |  |  | 3 | White | 8 SoulstoneBar @ Anvils | Receta | hecho |
+| `StalkerCap` | Stalker's Cap | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `StalkerJerkin` | Stalker's Jerkin | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `StalkerLeggings` | Stalker's Leggings | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `SteelboundChest` | Steelbound Chestplate | WarriorArmor |  |  | 9 | Orange | 20 HellstoneBar, 8 Leather @ Anvils | Receta | hecho |
+| `SteelboundGreaves` | Steelbound Greaves | WarriorArmor |  |  | 7 | Orange | 16 HellstoneBar, 6 Leather @ Anvils | Receta | hecho |
+| `SteelboundHelm` | Steelbound Helm | WarriorArmor |  |  | 7 | Orange | 14 HellstoneBar, 6 Leather @ Anvils | Receta | hecho |
+| `SunhawkCuirass` | Sunhawk Cuirass | RangerArmor |  |  | 17 | Cyan | 12 ShroomiteBar, 12 NullsteelBar, 8 SoulofFlight @ MythrilAnvil | Receta | hecho |
+| `SunhawkGreaves` | Sunhawk Greaves | RangerArmor |  |  | 13 | Cyan | 10 ShroomiteBar, 10 NullsteelBar, 6 SoulofFlight @ MythrilAnvil | Receta | hecho |
+| `SunhawkHelm` | Sunhawk Helm | RangerArmor |  |  | 13 | Cyan | 8 ShroomiteBar, 8 NullsteelBar, 6 SoulofFlight @ MythrilAnvil | Receta | hecho |
+| `TitanfistChest` | Titanfist Chestplate | WarriorArmor |  |  | 29 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `TitanfistGreaves` | Titanfist Greaves | WarriorArmor |  |  | 21 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `TitanfistHelm` | Titanfist Helm | WarriorArmor |  |  | 22 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `WardplateChest` | Wardplate Chest | WarriorArmor |  |  | 20 | LightPurple | 18 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `WardplateGreaves` | Wardplate Greaves | WarriorArmor |  |  | 15 | LightPurple | 14 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `WardplateHelm` | Wardplate Helm | WarriorArmor |  |  | 15 | LightPurple | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `WraithiteChest` | Wraithite Mail | SoulMetalArmor |  |  | 14 | LightRed | 20 WraithiteBar @ MythrilAnvil | Receta | hecho |
+| `WraithiteGreaves` | Wraithite Greaves | SoulMetalArmor |  |  | 11 | LightRed | 16 WraithiteBar @ MythrilAnvil | Receta | hecho |
+| `WraithiteHelm` | Wraithite Helm | SoulMetalArmor |  |  | 11 | LightRed | 12 WraithiteBar @ MythrilAnvil | Receta | hecho |
+
+## Armadura de desarrollador (3)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `DakesSovereignCrown` | Dake's Sovereign Crown | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
+| `DakesSovereignGreaves` | Dake's Sovereign Greaves | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
+| `DakesSovereignMantle` | Dake's Sovereign Mantle | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
+
+## Accesorios (63)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AdamantCovenant` | Adamant Covenant | WarriorAccessory |  |  |  | Purple | 1 Wardstone, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
+| `AegisCore` | Aegis Core | WarriorAccessory |  |  |  | Pink | 1 BulwarkCharm, 1 WarriorEmblem, 12 HallowedBar @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
+| `AlphasFang` | Alpha's Fang | SummonerAccessory |  |  |  | Green | 10 Leather, 6 Stinger, 3 Vine @ Anvils | Receta | hecho |
+| `AttunementCharm` | Attunement Charm | MageAccessory |  |  |  | Green | 1 BandofStarpower, 10 FallenStar @ Anvils (+1 receta(s) más) | Receta; vía ElementFamily | hecho |
+| `BeastlordsCollar` | Beastlord's Collar | SummonerAccessory |  |  |  | Pink | 1 AlphasFang, 1 SummonerEmblem, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `BlightedHeart` | Blighted Heart | MageAccessory |  |  |  | Yellow | 1 CursedTalisman, 1 PhilosophersStone, 12 SoulofFright @ MythrilAnvil | Receta; vía HexFamily | hecho |
+| `BloodletterBand` | Bloodletter's Band | WarriorAccessory |  |  |  | Green | 1 Shackle, 8 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta; vía CrimsonTrailFamily | hecho |
+| `BonePhylactery` | Bone Phylactery | MageAccessory |  |  |  | Green | 1 Shackle, 40 Bone @ Anvils | Receta | hecho |
+| `BoundlessCovenant` | Boundless Covenant | MageAccessory |  |  |  | Purple | 1 InfinityLoop, 1 EternalGrimoire, 8 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily; vía WellFamily | hecho |
+| `BrawlersWraps` | Brawler's Wraps | WarriorAccessory |  |  |  | Green | 10 Leather, 8 IronBar (grupo) @ Anvils | Receta; vía ComboFamily | hecho |
+| `BulwarkCharm` | Bulwark Charm | WarriorAccessory |  |  |  | Green | 1 Shackle, 14 IronBar (grupo) @ Anvils | Receta; vía ShieldFamily | hecho |
+| `CapacitorBank` | Capacitor Bank | SummonerAccessory |  |  |  | Green | 8 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
+| `ChainBreaker` | Chain Breaker | WarriorAccessory |  |  |  | Pink | 1 BrawlersWraps, 1 WarriorEmblem, 10 HallowedBar @ MythrilAnvil | Receta; vía ComboFamily | hecho |
+| `CommandersSigil` | Commander's Sigil | SummonerAccessory |  |  |  | Green | 1 Shackle, 25 Bone, 8 EterniaSilver (grupo) @ Anvils | Receta | hecho |
+| `CoolantRig` | Coolant Rig | RangerAccessory |  |  |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 1 Shackle @ Anvils | Receta | hecho |
+| `CrimsonChalice` | Crimson Chalice | WarriorAccessory |  |  |  | Yellow | 1 BloodletterBand, 1 CrossNecklace, 8 SoulofFright @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
+| `CrimsonReliquary` | Crimson Reliquary | WarriorAccessory |  |  |  | Yellow | 1 HemophageSigil, 1 CrimsonChalice, 8 SoulofSight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
+| `CursedTalisman` | Cursed Talisman | MageAccessory |  |  |  | Green | 1 Shackle, 8 EterniaEvilBar (grupo), 6 RottenChunk @ Anvils (+1 receta(s) más) | Receta; vía HexFamily | hecho |
+| `DeadEyeRegulator` | Dead Eye Regulator | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 8 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
+| `DuelCovenant` | Covenant of the Duel | RangerAccessory |  |  |  | Purple | 1 QuickdrawHolster, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily | hecho |
+| `ElementalNexus` | Elemental Nexus | MageAccessory |  |  |  | Lime | 1 ElementalPrism, 1 PrimalConvergence, 10 Ectoplasm @ MythrilAnvil | Receta; vía ElementFamily | hecho |
+| `ElementalPrism` | Elemental Prism | MageAccessory |  |  |  | Pink | 1 AttunementCharm, 1 SorcererEmblem, 10 SoulofLight @ MythrilAnvil | Receta; vía ElementFamily | hecho |
+| `EndlessRhythm` | Endless Rhythm | WarriorAccessory |  |  |  | Yellow | 1 BrawlersWraps, 1 PowerGlove, 8 SoulofMight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
+| `EternalBulwark` | Eternal Bulwark | WarriorAccessory |  |  |  | Red | 1 SoulOfSteel, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
+| `EternalCrown` | Eternal Crown | SummonerAccessory |  |  |  | Red | 1 SoulOfThePack, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta | hecho |
+| `EternalGrimoire` | Eternal Grimoire | MageAccessory |  |  |  | Red | 1 SoulOfEmber, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily; vía WellFamily | hecho |
+| `EternalSight` | Eternal Sight | RangerAccessory |  |  |  | Red | 1 SoulOfTheHunt, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily | hecho |
+| `FalconEye` | Falcon Eye | RangerAccessory |  |  |  | Pink | 1 HuntersLens, 1 MagicQuiver, 1 RangerEmblem @ MythrilAnvil | Receta; vía HuntFamily | hecho |
+| `FusionCapacitor` | Fusion Capacitor | SummonerAccessory |  |  |  | Pink | 1 CapacitorBank, 1 SummonerEmblem, 10 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HeatSinkArray` | Heat Sink Array | RangerAccessory |  |  |  | Pink | 1 CoolantRig, 1 RangerEmblem, 8 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HemophageSigil` | Hemophage Sigil | WarriorAccessory |  |  |  | Pink | 1 BloodletterBand, 1 WarriorEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
+| `HotStreakRig` | Hot Streak Rig | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 1 RangerEmblem, 8 SoulofMight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
+| `HuntCovenant` | Covenant of the Hunt | RangerAccessory |  |  |  | Purple | 1 HuntmastersScope, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily | hecho |
+| `HuntersLens` | Hunter's Lens | RangerAccessory |  |  |  | Green | 1 Aglet, 8 Leather, 10 Feather @ Anvils | Receta; vía HuntFamily | hecho |
+| `HuntmastersScope` | Huntmaster's Scope | RangerAccessory |  |  |  | Lime | 1 FalconEye, 1 SteadyNerve, 10 ShroomiteBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
+| `InfinityLoop` | Infinity Loop | MageAccessory |  |  |  | Lime | 1 SiphonRing, 1 OverloadCore, 10 Ectoplasm @ MythrilAnvil | Receta; vía WellFamily | hecho |
+| `IronCovenant` | Iron Covenant | WarriorAccessory |  |  |  | Purple | 1 UnbrokenWraps, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
+| `LegionStandard` | Legion Standard | SummonerAccessory |  |  |  | Pink | 1 CommandersSigil, 1 SummonerEmblem, 1 NecromanticScroll @ MythrilAnvil | Receta | hecho |
+| `LichsSigil` | Lich's Sigil | MageAccessory |  |  |  | Yellow | 1 BonePhylactery, 1 ManaFlower, 15 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `OverclockGovernor` | Overclock Governor | SummonerAccessory |  |  |  | Yellow | 1 CommandersSigil, 1 PapyrusScarab, 10 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `OverloadCore` | Overload Core | MageAccessory |  |  |  | LightRed | 1 StarwellCharm, 1 SorcererEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía WellFamily | hecho |
+| `PactSeal` | Pact Seal | MageAccessory |  |  |  | Pink | 1 CursedTalisman, 1 SorcererEmblem, 12 SoulofNight @ MythrilAnvil | Receta; vía HexFamily | hecho |
+| `PrimalConvergence` | Primal Convergence | MageAccessory |  |  |  | Yellow | 1 AttunementCharm, 1 ManaFlower, 10 SoulofSight @ MythrilAnvil | Receta; vía ElementFamily | hecho |
+| `PrimalTotem` | Primal Totem | SummonerAccessory |  |  |  | Yellow | 1 AlphasFang, 1 PapyrusScarab, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `PrimordialCovenant` | Primordial Covenant | MageAccessory |  |  |  | Purple | 1 ElementalNexus, 1 EternalGrimoire, 8 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily | hecho |
+| `QuickdrawHolster` | Quickdraw Holster | RangerAccessory |  |  |  | Lime | 1 HotStreakRig, 1 DeadEyeRegulator, 10 ShroomiteBar @ MythrilAnvil | Receta; vía DuelFamily | hecho |
+| `ReactivePlating` | Reactive Plating | SummonerAccessory |  |  |  | Yellow | 1 CapacitorBank, 1 ObsidianShield, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `RecoilDamper` | Recoil Damper | RangerAccessory |  |  |  | Green | 1 Shackle, 12 IronBar (grupo), 6 Leather @ Anvils | Receta; vía DuelFamily | hecho |
+| `RefractoryPlating` | Refractory Plating | RangerAccessory |  |  |  | Yellow | 1 CoolantRig, 1 ObsidianShield, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `ResonatingWard` | Resonating Ward | WarriorAccessory |  |  |  | Yellow | 1 BulwarkCharm, 1 ObsidianShield, 10 SoulofMight @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
+| `RuinCovenant` | Covenant of Ruin | MageAccessory |  |  |  | Purple | 1 Ruinstone, 1 EternalGrimoire, 8 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily | hecho |
+| `Ruinstone` | Ruinstone | MageAccessory |  |  |  | Lime | 1 PactSeal, 1 BlightedHeart, 10 Ectoplasm @ MythrilAnvil | Receta; vía HexFamily | hecho |
+| `SanguineCovenant` | Sanguine Covenant | WarriorAccessory |  |  |  | Purple | 1 CrimsonReliquary, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
+| `SiphonRing` | Siphon Ring | MageAccessory |  |  |  | LightRed | 1 StarwellCharm, 10 SoulofLight, 8 CrystalShard @ MythrilAnvil | Receta; vía WellFamily | hecho |
+| `SoulConduit` | Soul Conduit | MageAccessory |  |  |  | Pink | 1 BonePhylactery, 1 SorcererEmblem, 12 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `SoulOfEmber` | Soul of Ember | MageAccessory |  |  |  | Blue | 12 FallenStar, 8 EterniaSilver (grupo) @ Anvils | Receta; vía EternalNPC | hecho |
+| `SoulOfSteel` | Soul of Steel | WarriorAccessory |  |  |  | Blue | 12 IronBar (grupo), 6 Leather @ Anvils | Receta; vía EternalNPC | hecho |
+| `SoulOfTheHunt` | Soul of the Hunt | RangerAccessory |  |  |  | Blue | 8 Leather, 12 Feather, 8 IronBar (grupo) @ Anvils | Receta; vía EternalNPC | hecho |
+| `SoulOfThePack` | Soul of the Pack | SummonerAccessory |  |  |  | Blue | 8 Leather, 20 Bone, 2 Vine @ Anvils | Receta; vía EternalNPC | hecho |
+| `StarwellCharm` | Starwell Charm | MageAccessory |  |  |  | Green | 1 ManaCrystal, 10 FallenStar @ Anvils | Receta; vía WellFamily | hecho |
+| `SteadyNerve` | Steady Nerve | RangerAccessory |  |  |  | Pink | 1 HuntersLens, 1 CrossNecklace, 8 HallowedBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
+| `UnbrokenWraps` | Unbroken Wraps | WarriorAccessory |  |  |  | Yellow | 1 ChainBreaker, 1 EndlessRhythm, 8 SoulofSight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
+| `Wardstone` | Wardstone | WarriorAccessory |  |  |  | Lime | 1 AegisCore, 1 ResonatingWard, 10 ChlorophyteBar @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
+
+## Accesorios -- maldiciones (2)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `BloodCurse` | Blood Curse | MageAccessory |  |  |  | Orange | 5 Vertebrae, 3 FallenStar @ WorkBenches (+1 receta(s) más) | Receta | hecho |
+| `WeakCurse` | Weak Curse | MageAccessory |  |  |  | Blue | 5 RottenChunk, 1 FallenStar @ WorkBenches (+1 receta(s) más) | Receta | hecho |
+
+## Consumibles (15)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AdrenalineDraught` | Adrenaline Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Daybloom, 1 Blinkroot @ Bottles | Receta | hecho |
+| `ArcanistsBrew` | Arcanist's Brew | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Moonglow @ Bottles | Receta | hecho |
+| `BattleTonic` | Battle Tonic | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Daybloom, 1 Moonglow, 1 Blinkroot, 1 Waterleaf @ Bottles | Receta | hecho |
+| `BloodlustDraught` | Bloodlust Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Deathweed, 1 Waterleaf @ Bottles | Receta | hecho |
+| `CoolantDraught` | Coolant Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Shiverthorn, 1 Blinkroot @ Bottles | Receta | hecho |
+| `EternalFeast` | Eternal Feast | EterniaConsumable |  |  |  |  | 5 Mushroom, 2 Daybloom @ CookingPots | Receta | hecho |
+| `FocusDraught` | Focus Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Moonglow, 1 Blinkroot @ Bottles | Receta | hecho |
+| `GrandBattleTonic` | Grand Battle Tonic | EterniaConsumable |  |  |  | LightRed | 2 BattleTonic, 1 SoulofMight, 1 SoulofSight, 1 SoulofFright @ Bottles | Receta | hecho |
+| `HuntersBrew` | Hunter's Brew | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Blinkroot @ Bottles | Receta | hecho |
+| `OverdriveDraught` | Overdrive Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Shiverthorn, 1 Waterleaf @ Bottles | Receta | hecho |
+| `PackleadersBrew` | Packleader's Brew | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Waterleaf @ Bottles | Receta | hecho |
+| `PrototypeLearningModule` | Prototype Learning Module | ModItem |  | 30 |  | Orange |  | vía Prototype01 | hecho |
+| `WarcryDraught` | Warcry Draught | EterniaConsumable |  |  |  | LightPurple | 1 BottledWater, 1 Daybloom, 1 Deathweed @ Bottles | Receta | hecho |
+| `WardingTonic` | Warding Tonic | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Shiverthorn, 1 Waterleaf @ Bottles | Receta | hecho |
+| `WarriorsBrew` | Warrior's Brew | EterniaConsumable |  |  |  |  | 1 BottledWater, 1 Daybloom @ Bottles | Receta | hecho |
+
+## Materiales (17)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AetheriumBar` | Aetherium Bar | ModItem |  |  |  | Pink | 4 AetheriumOre @ AdamantiteForge | Receta | hecho |
+| `AncientBattery` | Ancient Battery | TechMaterial |  |  |  | LightRed |  | drop CursedSkull (EnergyDropsGlobalNPC) 1/20; drop BrainScrambler (EnergyDropsGlobalNPC) 1/10; vía EnergyChestLoot | hecho |
+| `AnimiteBar` | Animite Bar | ModItem |  |  |  | Blue | 4 AnimiteOre @ Furnaces | Receta | hecho |
+| `CommandChip` | Command Chip | DroneComponent |  |  |  | Orange | 8 DamagedCircuit, 3 EnergyCrystal @ Anvils | Receta | hecho |
+| `DamagedCircuit` | Damaged Circuit | TechMaterial |  |  |  | Blue |  | drop CursedSkull (EnergyDropsGlobalNPC) 1/2 | hecho |
+| `DroneChassis` | Drone Chassis | DroneComponent |  |  |  | Blue | 10 EnergeticFragment, 5 DamagedCircuit @ Anvils | Receta | hecho |
+| `EnergeticFragment` | Energetic Fragment | TechMaterial |  |  |  | Blue |  | drop MeteorHead (EnergyDropsGlobalNPC) 1/1 | hecho |
+| `EnergyCrystal` | Energy Crystal | TechMaterial |  |  |  | Green |  | drop MeteorHead (EnergyDropsGlobalNPC) 1/4; drop BrainScrambler (EnergyDropsGlobalNPC) 1/2 | hecho |
+| `NullsteelBar` | Nullsteel Bar | ModItem |  |  |  | Lime | 5 NullsteelOre @ AdamantiteForge | Receta | hecho |
+| `PlasmaCore` | Plasma Core | TechMaterial |  |  |  | Orange |  | drop MeteorHead (EnergyDropsGlobalNPC) 1/15; drop BrainScrambler (EnergyDropsGlobalNPC) 1/4 | hecho |
+| `PrototypeCore` | Prototype Core | TechMaterial |  |  |  | LightRed |  | vía Prototype01 | hecho |
+| `RefinedPrototypeCore` | Refined Prototype Core | TechMaterial |  |  |  | Lime |  | vía Prototype02 | hecho |
+| `ReveniteBar` | Revenite Bar | ModItem |  |  |  | Green | 5 ReveniteOre @ Furnaces | Receta | hecho |
+| `ServoCore` | Servo Core | DroneComponent |  |  |  | Green | 5 EnergyCrystal, 4 DamagedCircuit @ Anvils | Receta | hecho |
+| `SoulAlloy` | Soul Alloy | TechMaterial |  |  |  | Pink |  | vía Prototype01; vía Prototype02 | hecho |
+| `SoulstoneBar` | Soulstone Bar | ModItem |  |  |  | White | 3 SoulstoneOre @ Furnaces | Receta | hecho |
+| `WraithiteBar` | Wraithite Bar | ModItem |  |  |  | LightRed | 4 WraithiteOre @ AdamantiteForge | Receta | hecho |
+
+## Almas (11)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `DemonEyeSoul` | Demon Eye Soul | EnemySoul |  |  |  |  |  | vía GrimoireRegistry | hecho |
+| `EmptySoul` | Empty Soul | ModItem |  |  |  | Gray |  | vía EternalNPC; vía SoulInventory | hecho |
+| `EyeOfCthulhuSoul` | Eye of Cthulhu Soul | EnemySoul |  |  |  | LightPurple |  | vía GrimoireRegistry | hecho |
+| `KingSlimeSoul` | King Slime Soul | EnemySoul |  |  |  | LightPurple |  | vía GrimoireRegistry | hecho |
+| `MageSoul` | Mage Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `RangerSoul` | Ranger Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `SoulAscension` | Soul Ascension | ModItem |  | 45 |  | Pink | 3 SoulAlloy, 2 PrototypeCore, 8 EterniaGold (grupo) @ DemonAltar | Receta | hecho |
+| `SoulReforge` | Soul Reforge | ModItem |  | 45 |  | Yellow | 1 EmptySoul, 30 SoulofLight, 30 SoulofNight, 20 EterniaGold (grupo) @ DemonAltar | Receta; vía EternalNPC | hecho |
+| `SummonerSoul` | Summoner Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `WarriorSoul` | Warrior Soul | ClassSoulItem |  |  |  |  |  | vía SoulInventory | hecho |
+| `ZombieSoul` | Zombie Soul | EnemySoul |  |  |  |  |  | vía GrimoireRegistry | hecho |
+
+## Invocadores de jefe (2)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AwakenedSoulCore` | Awakened Soul Core | ModItem |  | 30 |  | LightRed | 6 PrototypeCore, 3 SoulofMight, 3 SoulofSight, 3 SoulofFright @ MythrilAnvil | Receta; vía EternalNPC; vía BossChecklistSupport | hecho |
+| `CorruptedSoulCore` | Corrupted Soul Core | ModItem |  | 30 |  | Orange | 2 AncientBattery, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta; vía EternalNPC; vía BossChecklistSupport | hecho |
+
+## Colocables (6)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `AetheriumOre` | Aetherium | EterniaOreItem |  |  |  |  |  | vía AetheriumOreTile | hecho |
+| `AnimiteOre` | Animite | EterniaOreItem |  |  |  |  |  | vía AnimiteOreTile | hecho |
+| `NullsteelOre` | Nullsteel | EterniaOreItem |  |  |  |  |  | vía NullsteelOreTile | hecho |
+| `ReveniteOre` | Revenite | EterniaOreItem |  |  |  |  |  | vía ReveniteOreTile | hecho |
+| `SoulstoneOre` | Soulstone | EterniaOreItem |  |  |  |  |  | vía SoulstoneOreTile | hecho |
+| `WraithiteOre` | Wraithite | EterniaOreItem |  |  |  |  |  | vía WraithiteOreTile | hecho |
+
+## NPCs y jefes (3)
+
+| Clase (código) | Nombre visible | Tipo | Vida | Daño | Defensa | Cómo aparece | Estado |
+|---|---|---|---|---|---|---|---|
+| `EternalNPC` | Eternal | NPC del pueblo | 250 | 10 | 30 |  | hecho |
+| `Prototype01` | Prototype-01 | Jefe | 6000 | 34 | 20 | vía CorruptedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |
+| `Prototype02` | Prototype-02 | Jefe | 24000 | 70 | 34 | vía AwakenedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |

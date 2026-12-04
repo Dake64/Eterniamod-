@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-04 - CLAUDE.md y los documentos de arranque de cada sesión
+
+- Objetivo: el plan del dueño para que cada sesión arranque bien ("Paso 1" a "Paso 4"), con sus 8
+  respuestas ("si a todo").
+- Archivos nuevos: `CLAUDE.md` (reglas y orden de lectura, 83 líneas), `docs/PROYECTO.md`,
+  `docs/ESTADO_ACTUAL.md`, `docs/DECISIONES.md` (D-001 a D-047), `docs/PENDIENTES_Y_RIESGOS.md`,
+  `docs/REFERENCIA_TMODLOADER.md`, `docs/CONTENIDO.md` (447 objetos y 3 NPC/jefes) y su
+  generador `tools/gen_content_table.ps1` (lee `Content/` y `en-US.hjson`; conserva la columna
+  Estado al regenerar).
+- Cambios: `ai-handoff.md`, `current-state.md` y `claude-code-workflow.md` llevan arriba
+  "OBSOLETO, ver CLAUDE.md" (no se borraron); `docs/README.md` apunta a `CLAUDE.md`. Ningún
+  archivo del mod cambió.
+- Verificación: compila con tModLoader 2026.10.3.1 (actualizado solo por Steam; un aviso en
+  `HeldItemOnBackLayer.cs:80`); suite 184/184.
+- Pendientes/riesgos: el juego no se ha abierto con la 2026.10.3.1; las herramientas
+  `ilitems`/`ilstore` se perdieron; 240 commits sin subir.
+
 ## 2026-10-07 - Las 15 armas del Gunslinger, dibujadas una por una
 
 - Objetivo: "puedes mejorar los sprites de las armas". Eran las formas de familia de

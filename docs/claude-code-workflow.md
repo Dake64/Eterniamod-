@@ -1,3 +1,6 @@
+> **OBSOLETO (2026-12-04), ver `CLAUDE.md`** en la raíz y `docs/ESTADO_ACTUAL.md`. Se conserva
+> como historial de julio de 2026; sus reglas ahora están en `CLAUDE.md`.
+
 # Claude Code workflow
 
 Este archivo define como debe trabajar Claude Code en este repo. No reemplaza

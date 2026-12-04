@@ -1,0 +1,92 @@
+# Referencia técnica de tModLoader (solo lo comprobado)
+
+Cada nota de aquí se comprobó en este PC o en este proyecto. Si algo deja de ser cierto (por
+ejemplo, tras una actualización), se corrige aquí con la fecha. Lo que no está comprobado no
+entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
+
+## Versión instalada (comprobado 2026-12-04)
+
+- `D:\Steam\steamapps\common\tModLoader\tModLoader.dll` = **1.4.4.9+2026.10.3.1**, rama estable.
+  Corre Terraria **1.4.4.9**.
+- Steam la actualiza solo: la 0.8 se armó con la 2026.8.3.0. El último arranque del juego que
+  registra `client.log` también fue con la 2026.8.3.0, así que la versión nueva aún no se ha
+  abierto con el mod.
+- El mod compila contra la 2026.10.3.1 (un aviso menor, ningún error).
+
+## Cómo confirmar una API antes de usarla
+
+1. **Sin internet:** `D:\Steam\steamapps\common\tModLoader\tModLoader.xml` documenta cada método
+   de la versión instalada. Buscar el nombre, por ejemplo:
+   `Select-String -Path 'D:\Steam\steamapps\common\tModLoader\tModLoader.xml' -Pattern 'ModPlayer\.UpdateBadLifeRegen'`
+   Si no aparece, el método no existe en esta versión.
+2. **Compilar** (comando abajo): si el método no existe, falla.
+3. **Ejemplos:** el ExampleMod del repositorio de tModLoader (no está instalado aquí) y la wiki de
+   tML. Usar la versión que coincida con la instalada.
+
+## Proyecto y comandos
+
+- `ETERNIA.csproj` importa `..\tModLoader.targets` y compila para .NET 8 (`net8.0`). Saca
+  `tools/**` de la compilación (allí hay proyectos de ayuda sueltos).
+- `build.txt`: `displayName = Eternia`, `author = DAKE`, `homepage` = el Discord, `version = 0.9`,
+  `buildIgnore = tools\*, docs\*, tests\*, *.md`: ni los documentos ni `CLAUDE.md` entran en el
+  `.tmod`.
+- **Compilar sin empaquetar:** `dotnet msbuild ETERNIA.csproj -restore -t:Compile -nologo -v:q`
+  (en PowerShell; Git Bash estropea los argumentos `-p:`). Escribe `obj/Debug/net8.0/ETERNIA.dll`
+  y no toca el `.tmod`. `-p:BuildMod=false` NO funciona.
+- **Empaquetar:** `dotnet build ETERNIA.csproj` escribe
+  `...\My Games\Terraria\tModLoader\Mods\ETERNIA.tmod`. Con el juego cerrado.
+- **Las pruebas** de `tests/` leen el código; nunca detectaron un error de compilación. Después de
+  tocar C#, compilar siempre.
+- **Registro del juego:** `D:\Steam\steamapps\common\tModLoader\tModLoader-Logs\client.log`. Su
+  primera línea dice con qué versión de tML arrancó.
+- `tools\tmod-inspect.ps1 <.tmod>` lee la cabecera de un `.tmod` (nombre, versión, archivos).
+- `tools\mp-server-smoke.ps1` levanta un servidor dedicado aislado y comprueba que el mod carga.
+
+## Nombre del mod y textos
+
+- tModLoader nombra el mod con el **nombre de la carpeta**: `ETERNIA`. Las búsquedas de mod por
+  nombre ignoran mayúsculas, pero **las claves de texto no**: el bloque del `.hjson` tiene que ser
+  `ETERNIA`. La 0.5 salió sin textos por esto.
+- El archivo vivo es `en-US.hjson` en la raíz: `Mods: { ETERNIA: { Keybinds, Buffs, Items, ... } }`.
+  `Localization/en-US_Mods.ETERNIA.hjson` existe pero vacío (2 bytes), y así se queda.
+- **tML reescribe `en-US.hjson` al cargar el mod** (añade entradas y a veces las aplana). Las
+  pruebas aceptan las dos formas (bloque y plana). Al hacer commit de textos: partir de la copia
+  de HEAD (`git show HEAD:en-US.hjson`), añadir solo las líneas propias y dejar fuera las que
+  puso tML.
+- El mod no tiene `ModConfig`: no hay opciones para el jugador.
+
+## Arte
+
+- Escala de Terraria: **cada píxel del dibujo son 2x2 píxeles** en el PNG.
+  `tests/PixelScaleSourceSmokeTest.ps1` lo exige a todo PNG de `Content/`.
+- Los PNG se generan con scripts de `tools/` (ítems: `gen_items.ps1` con `sprite-kit.ps1`;
+  icono del mod: `gen_icon.ps1`). Se cambia el script y se regenera; no se edita el PNG a mano.
+- tML busca la textura con el mismo nombre y carpeta que la clase. Si una clase sobrescribe
+  `Texture`, usa la de otra (ejemplo: `WeakPointBurst` usa la del puñetazo del Fighter).
+
+## Números de vanilla
+
+- El juego corre la 1.4.4.9, pero la wiki (terraria.wiki.gg) ya muestra la 1.4.5: sus cifras
+  pueden no coincidir. Fuente fiable: el propio `tModLoader.dll` (`Item.SetDefaults`).
+- Las herramientas que lo leían (`ilitems`, `ilstore`) vivían en una carpeta temporal que ya se
+  borró. Si hacen falta, rehacerlas y guardarlas en `tools/`.
+
+## Patrones del proyecto que ya funcionan
+
+- **Daño periódico al propio jugador:** `ModPlayer.UpdateBadLifeRegen`, no `Player.Hurt` (un
+  golpe da invencibilidad).
+- **Multijugador:** lo que el servidor necesita para hacer daño o dar crédito viaja en un
+  `ModPacket`; el estado de un NPC lo escribe el servidor; la copia remota de un jugador solo
+  muestra.
+- **Interfaz:** todo pasa por `EterniaUI` (paneles, texto, botones, límites de pantalla); los
+  paneles grandes se cierran entre sí con `EterniaUI.CloseMajorPanelsExcept`.
+- **Subclase activa:** cada `ModPlayer` de subclase expone `IsActive...()`, que cruza el Alma
+  activa con `SubclassPlayer.CurrentSubclass`. Los efectos lo comprueban antes de aplicarse.
+- **Boss Checklist:** soporte suave, sin dependencia (los Prototipos aparecen si está instalado).
+
+## Workshop
+
+- `description_workshop.txt`: máximo 7900 caracteres. `changelog.txt` (raíz) son las notas de
+  la subida; tML lo lee al publicar. A veces la descripción de la página hay que pegarla a mano.
+- Una versión se cierra con el `.tmod` subido: después de publicar, comprobar con
+  `tmod-inspect` qué versión tiene.
