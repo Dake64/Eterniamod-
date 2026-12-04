@@ -62,6 +62,14 @@ desde el Muro de Carne. Dueño: DAKE. Respóndele siempre en español sencillo.
 11. **Al terminar cada sesión, actualiza `docs/ESTADO_ACTUAL.md`** (qué cambió, qué quedó a
     medias y cuál es el siguiente paso). Los cambios grandes también van a `docs/change-log.md`.
 
+## Skills
+
+- Las de Eternia (`.claude/skills/eternia-*`), una por tarea: `sprites`, `balance`, `design`,
+  `csharp`, `testing`, `debugging`, `vfx`, `ui`, `sound`, `localization`, `docs` y
+  `vanilla-research`. Úsalas.
+- Las públicas (en `%USERPROFILE%\.claude\skills`): `grill-me`, `game-feel`, `game-ai`,
+  `game-research-websearch`. Dan ideas; si chocan con Eternia, manda la `eternia-*` (D-049).
+
 ## Trampas conocidas (detalle en `docs/REFERENCIA_TMODLOADER.md`)
 
 - **Textos:** el archivo vivo es `en-US.hjson` en la RAÍZ, bloque `Mods: { ETERNIA: {`.

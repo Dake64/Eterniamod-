@@ -137,6 +137,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   `tools/sprite_check.ps1` junto a su par de vanilla; no se instalan skills públicas de arte.
   *Por qué:* las que hay usan IA de pago o Python y no conocen la escala 2x2; se tomaron sus reglas.
 
+- **D-049** · 2026-12-04 · Skills: una pública se instala solo si es texto (sin servicios de pago,
+  instaladores, servidores ni hooks), **sin cambios** y en `%USERPROFILE%\.claude\skills` con su
+  licencia y su origen (`SOURCE.md`); lo propio del mod va en `.claude/skills/eternia-*`, y si
+  chocan, manda la de Eternia. *Por qué:* el dueño pidió 27 skills; de los 6 repositorios solo 3
+  encajaban así (`game-feel`, `game-ai`, `game-research-websearch`); el resto se escribió para
+  Eternia sin repetir lo que ya está en `docs/`.
+
 ## Reemplazadas (no aplicar)
 
 - 2026-07-06 "Localización: fuente canónica única": tenía los archivos al revés; la reemplaza

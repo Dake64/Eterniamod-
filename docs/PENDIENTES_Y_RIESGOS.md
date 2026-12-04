@@ -69,6 +69,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - **Keystones:** ¿el +25 se queda?
 - **Rendimientos decrecientes** en stats: ¿sí o no?
 - **#dev-log del Discord:** ¿conectar el webhook de GitHub? (la URL va solo al portapapeles).
+- **Plugin de Aseprite** (OpenScaleOrg, trae 5 de las skills pedidas: pixel-art, pixel-animation,
+  pixel-dithering, sprite-export, aseprite-live): ¿instalarlo? Necesita instalar `uv` (Python),
+  un servidor con 125 herramientas y una extensión en Aseprite (`D:\aseritee\build\bin`) que pide
+  acceso a red. Y choca con D-028: el arte del mod sale de scripts, no se dibuja a mano. Sin
+  instalar (2026-12-04).
 
 ## Riesgos
 

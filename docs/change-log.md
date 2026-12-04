@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-04 - Skills: 3 públicas instaladas y 11 propias de Eternia
+
+- Objetivo: el dueño pidió revisar e instalar 27 skills de 6 repositorios ("no inventes skills
+  ni comandos", "evita duplicados", "crea las que falten para Eternia", "no modifiques el código").
+- Revisión (se leyó cada SKILL.md entero antes de instalar):
+  - `OpenScaleOrg/Aseprite-Plugin` (MIT): pixel-art, pixel-animation, pixel-dithering,
+    sprite-export y aseprite-live existen, pero son un plugin con servidor MCP en Python (`uv`, no
+    instalado) que dibuja en Aseprite. Sin instalar: decisión del dueño en `PENDIENTES_Y_RIESGOS.md`.
+  - `aldegad/sprite-gen` (Apache-2.0): IA de imagen (codex, Grok, Higgsfield, OpenAI; varias de
+    pago), Python 3.11, ffmpeg, node y un modelo de 830 MB. Sin instalar.
+  - `emreozogul/skills` (MIT): pixel-pipeline depende de un CLI en Rust, otro MCP de Aseprite y
+    ComfyUI (6,5 GB), y es para Godot. Sin instalar.
+  - `Aaronontheweb/dotnet-skills` (MIT): no hay "csharp-best-practices" ni "dotnet-architecture"
+    con ese nombre; las parecidas (coding-standards, project-structure) son C# de empresa y
+    chocan con tModLoader (que se basa en heredar y corre cada tick). Sin instalar.
+  - `Coldblackice/universal-modder-Claude-AI` es una COPIA de `rehan-remade/universal-modder`
+    (MIT); se usó el original. mod-any-game, game-recon y reverse-engineering dependen de su
+    programa `um` y de fal (pago). Se instaló `game-research-websearch`.
+  - `gamedev-org/awesome-gamedev-agent-skills` no existe (404); el real es
+    `gamedev-skills/awesome-gamedev-agent-skills` (Apache-2.0). Se instalaron `game-feel` y
+    `game-ai`; performance-optimization es de Godot/Unity/Unreal/Roblox; game-ui-ux y
+    audio-design no encajan con Terraria; game-docs choca con nuestros documentos.
+  - No existen con ese nombre en ningún repositorio: game-design, game-balance, game-testing,
+    debugging, vfx-design, ui-ux-design, sound-design, game-lore, localization, documentation.
+    `code-review` ya viene en Claude Code.
+- Archivos:
+  - Públicas, sin cambios, en `%USERPROFILE%\.claude\skills\` (fuera del repo): `game-feel`,
+    `game-ai`, `game-research-websearch`, cada una con LICENSE (y NOTICE) y `SOURCE.md` (repo y
+    commit de origen).
+  - Propias en `.claude/skills/`: `eternia-balance`, `eternia-design` (incluye tono y lore),
+    `eternia-testing`, `eternia-debugging`, `eternia-csharp` (estructura, red y rendimiento),
+    `eternia-vfx` (traduce game-feel a Terraria), `eternia-ui`, `eternia-sound`,
+    `eternia-localization`, `eternia-docs`, `eternia-vanilla-research`.
+  - Docs: `DECISIONES.md` (D-049), `PENDIENTES_Y_RIESGOS.md`, `ESTADO_ACTUAL.md`, `CLAUDE.md`
+    (sección Skills).
+- Cada método de tModLoader que citan las skills se buscó en `tModLoader.xml` o en un uso del mod
+  que ya compila. Ningún archivo de código, prueba ni herramienta cambió.
+- Verificación: suite 184/184; las 12 skills con encabezado válido (nombre = carpeta).
+
 ## 2026-12-04 - La skill de sprites y el revisor que compara con vanilla
 
 - Objetivo: "busques skills para el proyecto, para una mejora de todo en cuestion de sprites". Se

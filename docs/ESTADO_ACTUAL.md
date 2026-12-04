@@ -72,6 +72,12 @@
   par de vanilla. Auditoría de 337 iconos: 48 con avisos; la lista está en
   `PENDIENTES_Y_RIESGOS.md` ("Sprites a mejorar").
 - El disco C: se llenó a mitad de la sesión; el dueño liberó espacio (quedaban 4,4 GB).
+- Se revisaron las 27 skills pedidas en 6 repositorios. Instaladas sin cambios (fuera del repo,
+  en `%USERPROFILE%\.claude\skills`): `game-feel`, `game-ai`, `game-research-websearch`. Creadas
+  para Eternia en `.claude/skills/`: `eternia-balance`, `-design`, `-testing`, `-debugging`,
+  `-csharp`, `-vfx`, `-ui`, `-sound`, `-localization`, `-docs`, `-vanilla-research` (D-049; detalle
+  en `change-log.md`). El plugin de Aseprite queda a decisión del dueño (`PENDIENTES_Y_RIESGOS.md`).
+  Ningún código cambió; pruebas 184/184.
 
 **Siguiente paso con los sprites (cuando el dueño quiera):** arreglar primero las piezas que
 flotan (railguns, chips) y los sprites apagados (Nullsteel Reaver, los látigos Thorn/Revenite),
