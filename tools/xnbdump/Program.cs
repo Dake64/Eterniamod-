@@ -6,6 +6,27 @@ static int Read7(BinaryReader br){ int r=0, s=0; byte b; do { b=br.ReadByte(); r
 
 // FNA ships with tModLoader; its internal LzxDecoder is the only LZX we need.
 string tml = Environment.GetEnvironmentVariable("TMODLOADER_DIR") ?? @"D:\Steam\steamapps\common\tModLoader";
+
+// "--itemid FlintlockPistol Revolver ..." prints "<Name> <id>" per vanilla item (ItemID's
+// constants, read from the installed tModLoader.dll), or "<name> ?" when there is no such item.
+// tools/sprite_check.ps1 uses it to find Item_<id>.xnb from a name. (2026-12-04)
+if (args.Length > 0 && args[0] == "--itemid")
+{
+    AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+    {
+        string file = new AssemblyName(e.Name).Name + ".dll";
+        string hit = Directory.GetFiles(Path.Combine(tml, "Libraries"), file, SearchOption.AllDirectories).FirstOrDefault();
+        return hit == null ? null : Assembly.LoadFrom(hit);
+    };
+    var itemIds = Assembly.LoadFrom(Path.Combine(tml, "tModLoader.dll")).GetType("Terraria.ID.ItemID")
+        ?? throw new InvalidOperationException("Terraria.ID.ItemID not found in tModLoader.dll");
+    foreach (string name in args.Skip(1))
+    {
+        var field = itemIds.GetField(name, BindingFlags.Public | BindingFlags.Static | BindingFlags.IgnoreCase);
+        Console.WriteLine(field != null && field.IsLiteral ? $"{field.Name} {field.GetRawConstantValue()}" : $"{name} ?");
+    }
+    return;
+}
 string fnaPath = Directory.GetFiles(Path.Combine(tml, "Libraries", "FNA"), "FNA.dll", SearchOption.AllDirectories).FirstOrDefault()
     ?? throw new FileNotFoundException("FNA.dll not found under " + tml + "; set TMODLOADER_DIR");
 var fna = Assembly.LoadFrom(fnaPath);

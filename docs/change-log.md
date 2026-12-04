@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-04 - La skill de sprites y el revisor que compara con vanilla
+
+- Objetivo: "busques skills para el proyecto, para una mejora de todo en cuestion de sprites". Se
+  leyeron 12 skills públicas de sprites y 5 de desarrollo de juegos; ninguna sirve tal cual
+  (SpriteCook y creating-sprites dibujan con IA de pago; sprite-forge, además, falló una auditoría
+  de seguridad; pixel-art-studio es Python y no conoce el 2x2). El dueño eligió "Sprites".
+- Archivos: `.claude/skills/eternia-sprites/SKILL.md` (reglas de pixel art al estilo Terraria, qué
+  script dibuja qué, el flujo y las excepciones conocidas), `tools/sprite_check.ps1` (nuevo),
+  `tools/xnbdump/Program.cs` (modo `--itemid`: nombre de ítem de vanilla -> número, desde el
+  `tModLoader.dll` instalado), y en docs: `DECISIONES.md` (D-048), `PENDIENTES_Y_RIESGOS.md`,
+  `REFERENCIA_TMODLOADER.md`, `ESTADO_ACTUAL.md`, `CLAUDE.md` (una línea).
+- El revisor mide en la rejilla de arte: 2x2, píxeles sueltos, ruido, contorno, contraste, luz,
+  almohada, tono, tamaño y colores; decodifica el par de vanilla en `%TEMP%` (nunca al repo) y
+  dibuja una hoja a 1x y ampliada. Límites calibrados con 20 ítems de vanilla; dos falsos avisos
+  corregidos al calibrar (la cuerda de los arcos contaba como contorno; el ruido de los bastones
+  finos).
+- Auditoría: 337 iconos sin armaduras, 48 con avisos (lista en `PENDIENTES_Y_RIESGOS.md`). Ningún
+  sprite cambió todavía.
+- Verificación: el revisor corre en 27 s sobre los 337; suite 184/184; `xnbdump --itemid` probado
+  (FlintlockPistol 95, Revolver 2269, Megashark 533, WoodenBow 39, un nombre falso da "?").
+
 ## 2026-12-04 - CLAUDE.md y los documentos de arranque de cada sesión
 
 - Objetivo: el plan del dueño para que cada sesión arranque bien ("Paso 1" a "Paso 4"), con sus 8

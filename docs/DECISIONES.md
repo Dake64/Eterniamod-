@@ -133,6 +133,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   los relevos de julio quedan como OBSOLETOS. Commit solo con el sí del dueño. *Por qué:* que
   cada sesión arranque con el estado real y el dueño controle cada punto de guardado.
 
+- **D-048** · 2026-12-04 · Los sprites siguen la skill propia `eternia-sprites` y se miden con
+  `tools/sprite_check.ps1` junto a su par de vanilla; no se instalan skills públicas de arte.
+  *Por qué:* las que hay usan IA de pago o Python y no conocen la escala 2x2; se tomaron sus reglas.
+
 ## Reemplazadas (no aplicar)
 
 - 2026-07-06 "Localización: fuente canónica única": tenía los archivos al revés; la reemplaza

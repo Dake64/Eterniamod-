@@ -66,3 +66,13 @@
   `DECISIONES.md`, `PENDIENTES_Y_RIESGOS.md`, `REFERENCIA_TMODLOADER.md` y `CONTENIDO.md` (con su
   generador `tools/gen_content_table.ps1`).
 - Guardado en un commit con el sí del dueño ("si haz el commit"). Pruebas: 184/184.
+- Se buscaron skills de sprites y desarrollo de juegos: ninguna pública sirve tal cual (IA de
+  pago, Python, sin escala 2x2). El dueño eligió una propia: la skill **`eternia-sprites`**
+  (`.claude/skills/`) y el revisor **`tools/sprite_check.ps1`**, que compara cada sprite con su
+  par de vanilla. Auditoría de 337 iconos: 48 con avisos; la lista está en
+  `PENDIENTES_Y_RIESGOS.md` ("Sprites a mejorar").
+- El disco C: se llenó a mitad de la sesión; el dueño liberó espacio (quedaban 4,4 GB).
+
+**Siguiente paso con los sprites (cuando el dueño quiera):** arreglar primero las piezas que
+flotan (railguns, chips) y los sprites apagados (Nullsteel Reaver, los látigos Thorn/Revenite),
+regenerando desde `tools/` y revisando cada uno con `sprite_check.ps1`.

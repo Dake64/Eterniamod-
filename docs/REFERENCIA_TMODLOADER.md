@@ -61,6 +61,12 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   `tests/PixelScaleSourceSmokeTest.ps1` lo exige a todo PNG de `Content/`.
 - Los PNG se generan con scripts de `tools/` (ítems: `gen_items.ps1` con `sprite-kit.ps1`;
   icono del mod: `gen_icon.ps1`). Se cambia el script y se regenera; no se edita el PNG a mano.
+- **Revisar un sprite:** `tools\sprite_check.ps1 -Path <png o carpeta> -Vanilla <par>` mide
+  contorno, contraste, luz, piezas sueltas y tamaño, y arma una hoja junto al ítem de vanilla
+  (en `%TEMP%`). Reglas y límites: `.claude/skills/eternia-sprites/SKILL.md`.
+- **Número de un ítem de vanilla:** `dotnet run --project tools\xnbdump -- --itemid FlintlockPistol`
+  lo lee del `tModLoader.dll` instalado (la pistola de chispa es la 95). Su textura es
+  `...\Terraria\Content\Images\Item_<número>.xnb`.
 - tML busca la textura con el mismo nombre y carpeta que la clase. Si una clase sobrescribe
   `Texture`, usa la de otra (ejemplo: `WeakPointBurst` usa la del puñetazo del Fighter).
 

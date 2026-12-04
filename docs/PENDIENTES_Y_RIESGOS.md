@@ -34,6 +34,22 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   arcos, armas de fuego, magia y espadas sí la tienen (`tests/*DpsSourceSmokeTest.ps1`).
 - **P2 · Arte:** la Training Pistol conserva el dibujo genérico de septiembre (no entró en los 15
   redibujados), y `WeakPointBurst` usa prestada la textura del puñetazo del Fighter.
+- **P2 · Sprites a mejorar** (auditoría con `tools/sprite_check.ps1`, 2026-12-04: 337 iconos sin
+  armaduras, 48 con avisos; reglas en la skill `eternia-sprites`):
+  - *Piezas flotando sueltas* (vistas a ojo): la bobina de Railgun Prototype, Railgun Mk II y
+    Stellar Railgun (tres cuadros bajo el cañón); los pines de Command Chip y Prototype Learning
+    Module. Sin revisar a ojo: Soul Ascension, Gale Scepter, Storm Orb, Construct Core, Fusion
+    Matrix, Sentinel Beacon, Singularity Core.
+  - *Poco contraste, se ven apagados:* Nullsteel Reaver (0,17, casi una mancha negra), Thorn Lash
+    y Revenite Lash (0,25), Apprentice Wand y Primal Totem (0,26), Starlit Wand y Revenite Scepter
+    (0,31), Resonant Crossbow (0,33). Vanilla va de 0,37 a 0,86.
+  - *Contorno claro:* Damaged Circuit (marco claro, se lee como un cuadro), Crimson Reliquary,
+    Primal Convergence, Primal Totem, Primordial Covenant, Nightfall Barrier, Soulforged
+    Greatsaber, Crimson Requiem y tres puñetazos (Molten, Mythril, Thornfist).
+  - *Sombreado de almohada:* Glacial Shield, Bonewarden Sabre, Molten Gutripper, Thornrender.
+  - *Estilo, no error:* la "luz desde abajo" de 15 espadas es el filo templado de las katanas; el
+    ruido de la Scrap Pistol, sus remiendos. Lo mismo el Beastlord's Collar, a revisar a ojo.
+  - Falta pasar las armaduras (hojas grandes: de una en una) y los proyectiles.
 - **P2 · Textos de la interfaz** que siguen escritos en el código y no en `en-US.hjson`.
 - **P3 · Paneles de abajo a la izquierda:** cada uno usa su propio margen fijo; falta un ayudante
   común en `EterniaUI`.
@@ -56,6 +72,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Riesgos
 
+- **El disco C: anda justo de espacio** (se llenó por completo el 2026-12-04; tras liberar quedaron
+  4,4 GB). Sin espacio fallan la compilación, git, OneDrive y el juego. Si un comando falla sin
+  motivo claro, revisar primero el espacio libre.
 - **La carpeta del mod está dentro de OneDrive.** OneDrive puede bloquear archivos mientras
   sincroniza (falla la compilación con "archivo en uso") o crear copias en conflicto. Si pasa,
   pausar OneDrive mientras se compila.

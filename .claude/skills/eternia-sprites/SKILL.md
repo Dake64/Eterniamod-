@@ -1,0 +1,128 @@
+---
+name: eternia-sprites
+description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de Eternia (iconos de ítems y armas, armaduras, proyectiles, tajos, invocaciones, látigos, jefes, NPC, buffs, menas, partículas, HUD). Úsala siempre que se toque arte del mod o el dueño pida mejorar o revisar sprites. Dice qué generador de tools/ dibuja cada cosa, las reglas de pixel art al estilo Terraria a escala 2x2, y cómo medir el resultado con tools/sprite_check.ps1 junto al ítem de vanilla equivalente.
+---
+
+# Sprites de Eternia
+
+## 1. Lo que nunca cambia
+
+- **Todo PNG sale de un script de `tools/`.** Se cambia el script y se regenera; el PNG no se
+  retoca a mano (D-028). `tests/PixelScaleSourceSmokeTest.ps1` lo vigila.
+- **Escala 2x2:** se dibuja en la rejilla de ARTE; `Finish()` (`tools/sprite-kit.ps1`) o `Blit`
+  (`tools/vanilla-masks.ps1`) escriben cada píxel de arte como un bloque de 2x2.
+- **Las texturas de Re-Logic nunca entran al repo.** Vanilla se decodifica en
+  `%TEMP%\eternia_vanilla` con `tools/xnbdump`. La hoja del revisor también va a `%TEMP%`.
+- Decisiones que mandan (`docs/DECISIONES.md`): D-028 escala, D-029 forma por clase y nombre +
+  paleta por material, D-030 medir y nombrar el fallo antes de retocar, D-031 escaleras por paleta.
+
+## 2. Qué script dibuja qué
+
+| Arte | Script |
+|---|---|
+| Iconos de ítems (armas no espada, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
+| Espadas del Espadachín y sables | `gen_swords.ps1` |
+| Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
+| Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
+| Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |
+| Puñetazos del Fighter | `gen_punches.ps1` |
+| Invocaciones | `gen_summons.ps1` |
+| Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
+| Prototipos 01 y 02 | `gen_bosses.ps1` |
+| El Eterno | `gen_eternal.ps1` |
+| Iconos de buffs | `gen_buffs.ps1` |
+| Menas, lingotes y sus bloques | `gen_ores.ps1` |
+| Partículas | `gen_particles.ps1` |
+| Energía Maldita en el HUD | `gen_energy_hud.ps1` |
+| Icono del mod | `gen_icon.ps1` |
+
+La cabecera de cada script explica sus propias reglas: léela antes de tocarlo.
+
+## 3. Antes de dibujar
+
+1. **Busca el par de vanilla:** el ítem que este sprite reemplaza en la progresión (misma etapa,
+   mismo tipo). Pistola pre-hardmode → `FlintlockPistol`; arco inicial → `WoodenBow`.
+2. **Mide los dos:** `tools\sprite_check.ps1 -Path <png> -Vanilla <par>`. El PRIMER vanilla de la
+   lista es la referencia de tamaño y contraste; puedes añadir otros solo para verlos.
+3. **Si el dueño rechaza algo visual, nombra el fallo antes de tocar nada** (D-030): mira la hoja
+   ampliada, enumera las señales concretas ("la cuerda es una línea blanca recta", "tres cuadros
+   flotan bajo el cañón") y la línea del script que causa cada una.
+
+## 4. Reglas de pixel art al estilo Terraria
+
+**Silueta**
+- Se tiene que reconocer a 1x, en la barra rápida. Si no se lee, falta forma o sobra detalle.
+- Un solo cuerpo: ninguna pieza flotando suelta (salvo partículas y efectos).
+- Tamaño cercano al de su par de vanilla: entre 75 % y 135 % de su lado mayor.
+- Dos objetos nunca comparten imagen (`tests/ItemSpriteSourceSmokeTest.ps1`).
+
+**Contorno**
+- De 1 píxel de arte, el tono más oscuro de la pieza; un poco más claro del lado de la luz
+  (`Finish()` ya lo hace). Nada de contornos dobles.
+- Las líneas de 1 píxel (cuerdas, cables) no llevan contorno.
+- Sin suavizado (antialias) contra el fondo transparente.
+
+**Luz y volumen**
+- La luz viene de arriba a la izquierda, siempre. La pone `Finish()` con los tonos de la paleta
+  `@{m; l; s}`; no se pinta a mano en cada sprite.
+- Nada de sombreado de almohada (claro en el centro, oscuro en todo el borde, sin dirección).
+- De 3 a 5 tonos por material. Los brillos tiran a cálido y las sombras a frío; no basta con
+  aclarar y oscurecer.
+- Brillos de verdad: si el sprite tiene mucho menos contraste que su par, se ve "de barro".
+
+**Color**
+- La paleta sale del material que nombra el ítem (D-029); un acento (gema, filo, energía) lo
+  identifica.
+- Cantidad de colores del orden de su par de vanilla (vanilla usa de 6 a 40).
+- Pocos píxeles sueltos de color dentro de la figura: solo brillos y gemas.
+- Lo que brilla (energía, gemas encendidas) va en `$noRim`: sin contorno ni sombreado.
+
+**Animación**
+- Frames apilados en vertical (`Main.projFrames`). Invocaciones: 4 frames mirando a la derecha.
+  Látigos: la disposición de vanilla (decision-log, 2026-09-11).
+- Cada frame cumple las mismas reglas; el contorno no debe parpadear entre frames.
+
+## 5. Flujo de trabajo
+
+1. Cambia el script (nunca el PNG).
+2. Ejecútalo: `powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_<x>.ps1`. Con
+   `git status`, comprueba que solo cambiaron los PNG que querías (los scripts son deterministas).
+3. Revisa con `tools\sprite_check.ps1 -Path <png...> -Vanilla <par>`. Mira la hoja (es un PNG en
+   `%TEMP%`) y, si cambió algo visible, enséñasela al dueño. Los avisos son pistas, no sentencias.
+4. Pasa las pruebas de sprites (`tests/*Sprite*`, `PixelScale`, `ResourceTexturePaths`,
+   `DefaultAssetCoverage`) y luego la suite completa.
+5. Dile al dueño qué mirar en el juego: a 1x en la barra rápida, en la mano, al usarlo y tirado
+   en el suelo. Ni las pruebas ni el revisor ven el juego.
+6. Si el jugador lo ve: CHANGELOG de `description.txt` y `description_workshop.txt`,
+   `changelog.txt` y `docs/change-log.md`. Pregunta antes del commit.
+
+## 6. Qué mide el revisor (`tools/sprite_check.ps1`)
+
+Todo sobre la rejilla de arte. Límites calibrados con 20 ítems de vanilla 1.4.4.9 (2026-12-04).
+
+| Medida | Qué es | Avisa cuando |
+|---|---|---|
+| 2x2 | cada bloque de 2x2 de un solo color | no lo es |
+| sueltos | píxel sin ningún vecino dibujado | hay alguno |
+| ruido | píxeles interiores cuyo color no comparte ningún vecino | más de 45 % (vanilla: 6-62 %, casi todo bajo 34 %) |
+| contorno oscuro | borde del cuerpo más oscuro que la mediana del interior | menos de 80 % (vanilla: libros y pociones bajan) |
+| contraste | brillo del 95 % más claro menos el del 5 % más oscuro | menos de 3/4 del par, o menos de 0,35 sin par (vanilla: 0,37-0,86) |
+| luz | +1 más claro arriba-izquierda, -1 al revés | menos de -0,20 (vanilla: -0,17 a +0,44) |
+| almohada | +1 más claro cuanto más adentro, sin dirección | más de 0,45 con luz menor de 0,10 |
+| tono | ¿los brillos son más cálidos que las sombras? | solo informa |
+| tamaño | lado mayor contra el del primer vanilla | fuera de 75-135 % |
+| colores | colores distintos | más del doble del par + 4, o más de 48 sin par |
+
+Es una heurística: vanilla también dispara algún aviso, y la última palabra es el ojo en el
+juego. Las hojas de armadura son grandes y lentas: revísalas de una en una.
+
+**Avisos que ya se sabe que son estilo** (no "arreglarlos" sin que el dueño lo pida):
+- "Luz desde abajo/derecha" en las katanas del Espadachín: es el filo templado (hamon), que va
+  abajo y brilla (`docs/katana-redesign.md`).
+- "Ruido" en la Scrap Pistol: está hecha de remiendos a propósito.
+- El tamaño solo tiene sentido contra un par del mismo tipo: una espada medida contra un arco da
+  un aviso falso.
+
+La auditoría del 2026-12-04 (337 iconos, sin armaduras: 48 con avisos) y sus candidatos a mejorar
+están en `docs/PENDIENTES_Y_RIESGOS.md`. Para repetirla:
+`tools\sprite_check.ps1 -Path (Get-ChildItem Content\Items -Directory | ? Name -ne Armor).FullName`

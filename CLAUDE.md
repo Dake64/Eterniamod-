@@ -68,7 +68,8 @@ desde el Muro de Carne. Dueño: DAKE. Respóndele siempre en español sencillo.
   tModLoader lo reescribe al cargar: nunca metas en un commit las líneas que añade solo.
   `Localization/en-US_Mods.ETERNIA.hjson` se queda vacío.
 - **Arte:** escala 2x2 (cada píxel del dibujo ocupa 2x2). Los sprites salen de los scripts
-  de `tools/` (por ejemplo `gen_items.ps1`); se regeneran, no se retocan a mano.
+  de `tools/` (por ejemplo `gen_items.ps1`); se regeneran, no se retocan a mano. Reglas y flujo:
+  skill `eternia-sprites`; revisor: `tools\sprite_check.ps1` (compara con vanilla).
 - **Números de vanilla:** se sacan de `tModLoader.dll` (1.4.4.9), no de la wiki (que ya
   muestra la 1.4.5). Un arma no pasa de 1,7 veces el DPS de una vanilla de su etapa.
 - **Cambios que ve el jugador:** van al CHANGELOG de `description.txt` y de
