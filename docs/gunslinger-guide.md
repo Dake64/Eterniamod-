@@ -3,7 +3,7 @@
 Guía completa para jugar al Gunslinger de cero, como si vieras un vídeo de cómo se juega.
 Todos los números salen del código a fecha de esta guía; si el balance se ajusta, revísalos.
 
-> Estado al 07-10-2026: **TERMINADO (llega en la 0.9)**, rehecho entero sobre la idea del dueño
+> Estado al 05-12-2026: **TERMINADO (salió en la 0.9)**, rehecho entero sobre la idea del dueño
 > —**los puntos débiles**— y equilibrado en peleas simuladas; lo que haya que arreglar lo dirán
 > quienes lo jueguen. Era el **Gunner** hasta la 0.8: corría con **Impulso** y un **Dead Eye** que se
 > encendía solo. Las partidas guardadas como Gunner despiertan como Gunslinger.

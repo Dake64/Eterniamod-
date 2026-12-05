@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - 0.9 PUBLICADA y anunciada
+
+- El dueño pidió subirla y anunciarla ("haz el 1 para subir la nueva actualizacion y tambien
+  anunciala discord"), sin la lista de prueba completa.
+- Preparación:
+  - commit `4d02c49` (los proyectiles y el Eterno);
+  - la 0.9 fechada el 2026-12-05 en las dos descripciones ("the Eternal and its shop");
+  - la línea de estado de la guía del Gunslinger: "salió en la 0.9" / "out in 0.9";
+  - `tools/gen_poster.ps1` nuevo: el póster de #mod-news de una subclase terminada (el de la
+    0.8 vivía en una carpeta temporal y se perdió). El del Gunslinger está en
+    `docs/discord-posts/2026-12-05-gunslinger-finished.png`.
+- Subida por el dueño a las 13:53. Verificado:
+  - la copia del Workshop (`2026.10\ETERNIA.tmod`: ETERNIA 0.9, tModLoader 2026.10.3.1, 801
+    archivos, 950 910 bytes) tiene el mismo SHA-256 que el build local que tModLoader hizo al
+    publicar (`BF0488DF…041483`);
+  - las notas de Steam dicen "Actualización: 5 DIC" con las de la 0.9;
+  - el `client.log`: la 0.9 cargó sin errores (el único ERROR es "el elemento ya está
+    instalado", normal).
+- La **descripción de la página del Workshop es la de septiembre** (habla del Gunner y su
+  Momentum y no trae la invitación al Discord): tModLoader no la cambia al actualizar. Hay que
+  pegar `description_workshop.txt` a mano en Steam; queda en `PENDIENTES_Y_RIESGOS.md`.
+- Discord, con el sí del dueño ("ya lo subi ahora publicalo en el discord"):
+  - #guides: 8 guías editadas en su sitio (la de progresión, 9 de 11 mensajes) y la del
+    Gunslinger nueva (21 mensajes);
+  - el anuncio de la 0.9 (mensaje 1578862355922559108, con @Release Pings);
+  - #mod-news, el Gunslinger con su póster (1578862362994155590);
+  - la respuesta en el hilo "Level caps" de goober (1578862383672201454), etiquetado Added.
 ## 2026-12-05 - El Eterno, un ser sin forma (D-050)
 
 - Objetivo: el dueño pidió "mejora la apariencia del eternalNPC". Se midió primero contra el

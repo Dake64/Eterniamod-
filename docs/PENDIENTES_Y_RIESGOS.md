@@ -8,11 +8,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
-- **P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.** Compila y el `.tmod` se armó con ella
-  (2026-12-04), pero nadie ha abierto el juego. Lista paso a paso: `docs/PRUEBA_0.9.md` (cubre
-  también los dos puntos siguientes). Mirar `client.log` al cargar.
-- **P1 · Lo nuevo de la 0.9 sin jugar:** topes de nivel, el Despertar a nivel 20, LIMIT BROKEN y
-  el Gunslinger completo.
+- ~~**P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.**~~ **RESUELTO (2026-12-05):** cargó sin
+  errores al publicarla (`client.log`).
+- **P1 · Lo nuevo de la 0.9, ya publicado y sin jugar:** topes de nivel, el Despertar a nivel 20,
+  LIMIT BROKEN y el Gunslinger completo. Lista paso a paso: `docs/PRUEBA_0.9.md`. Vigilar
+  #bug-reports.
 - **P1 · Multijugador con dos clientes** contra un servidor: nunca se ha hecho. Lista de qué
   revisar en `roadmap-known-issues.md` (sangrado visible en el otro cliente, Códice en los dos,
   EXP repartida por daño, medidor de daño del jefe). Incluir ahora al Gunslinger y sus puntos
@@ -47,9 +47,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Por hacer
 
-- **P1 · Publicar la 0.9:** fecharla, que el dueño la suba, verificar el `.tmod` subido, anunciar
-  y responder el hilo "Level caps" de goober (borrador listo). El post del Gunslinger en
-  #guides es simulación hasta el sí.
+- ~~**P1 · Publicar la 0.9**~~ **HECHO (2026-12-05):** subida por el dueño y verificada
+  (SHA-256 igual al build local); anunciada; guías, #mod-news y el hilo "Level caps" (Added) al
+  día. Detalle en `change-log.md`.
+- **P1 · La descripción de la página del Workshop es la de septiembre:** habla del Gunner y su
+  Momentum, dice "Twelve subclasses" y no trae la invitación al Discord. tModLoader no la cambia
+  al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción") desde
+  `description_workshop.txt`.
 - **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). Siguiente recomendada: Energy
   Gunner. Falta la respuesta del dueño y diseñarla con `/grill-me`.
 - **P2 · Yoyo Master:** renombrar su nodo "Weakpoint Detection", que choca con los puntos débiles

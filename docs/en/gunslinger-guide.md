@@ -3,7 +3,7 @@
 A complete guide to playing the Gunslinger from scratch, as if you were watching a video of how it
 is played. Every number comes from the code as of this guide; if the balance changes, check them.
 
-> Status on 2026-10-07: **FINISHED (arrives in 0.9)**, rebuilt from the ground up on the owner's idea
+> Status on 2026-12-05: **FINISHED (out in 0.9)**, rebuilt from the ground up on the owner's idea
 > -- **weak points** -- and balanced in simulated fights; whatever needs fixing, the people who play
 > it will say. It was the **Gunner** up to 0.8: it ran on **Momentum** and a **Dead Eye** that went off
 > by itself. Saves locked as a Gunner wake as a Gunslinger.

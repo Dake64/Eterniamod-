@@ -4,15 +4,16 @@
 
 ## Versiones
 
-- **Publicada en el Workshop:** 0.8 (commit `9ffba42`, 2026-10-07), armada con tModLoader 2026.8.3.0.
-- **En desarrollo:** 0.9 (`build.txt` ya dice 0.9). No publicada. El `.tmod` de prueba se volvió
-  a armar el 2026-12-05 a las 13:38, con todo lo de ayer y hoy (la funda, todos los sprites, los
-  proyectiles animados y el Eterno sin forma) y tModLoader 2026.10.3.1 (`tmod-inspect`: ETERNIA
-  0.9, 801 archivos).
-  Solo para probar; no subido.
+- **Publicada en el Workshop:** **0.9**, subida por el dueño el 2026-12-05 a las 13:53 con
+  tModLoader 2026.10.3.1 (`2026.10\ETERNIA.tmod`: 801 archivos, SHA-256 `BF0488DF…041483`, igual
+  al build local). Anunciada en el Discord el mismo día. Las 0.8 (`2026.8`) y 0.7 (`2026.7`)
+  siguen en el Workshop para los tModLoader viejos.
+  - Se armó desde `4d02c49` + la preparación sin commit (las fechas, la guía, los textos de
+    Discord y `tools/gen_poster.ps1`). Falta ese commit, con el sí del dueño.
+- **Siguiente versión:** sin empezar ni numerar (`build.txt` sigue en 0.9). Antes de cambiar el
+  número, se anuncia al dueño.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub llega hasta `b72e0e7` (push del
-  2026-12-04); el commit `9ae3e20` (funda y sprites) está solo en esta computadora. `master` está
-  muy atrás.
+  2026-12-04); `9ae3e20` y `4d02c49` están solo en esta computadora. `master` está muy atrás.
 
 ## Qué funciona (comprobado 2026-12-04)
 
@@ -27,14 +28,14 @@
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
 - **Contenido:** 447 objetos y 3 NPC/jefes (tabla completa en `CONTENIDO.md`).
 
-## Hecho pero SIN probar dentro del juego
+## Publicado en la 0.9 pero SIN probar dentro del juego
 
 - Lo nuevo de la 0.9: **topes de nivel** (cada jefe sube el tope, de 10 a 100), **el Despertar a
   nivel 20** y la animación **LIMIT BROKEN**.
 - **El Gunslinger** completo, incluidos los 15 sprites nuevos de sus armas (`f05acdb`).
 - El Cursed Mage, el Elementalist y el Archer: publicados en la 0.7 y la 0.8, pero el dueño no
   los ha jugado; se esperan reportes de los jugadores.
-- Que el mod cargue bien con tModLoader 2026.10.3.1 (compila, pero no se ha abierto el juego).
+- Que el mod cargue bien con tModLoader 2026.10.3.1: **comprobado** al publicar (2026-12-05, `client.log` sin errores); lo demás de la 0.9 sigue sin jugarse.
 - **La funda en la espalda**, arreglada el 2026-12-04 (antes se dibujaba transparente).
 - **Los sprites redibujados** el 2026-12-04 y 05: 58 PNG del mod. Entre ellos, los 18 látigos
   (iconos y hojas animadas), varitas, cetros, tótems, estandartes, Resonant Crossbow, Nightfall
@@ -61,15 +62,18 @@
 
 ## Siguiente paso concreto
 
-1. **Abrir el juego** con la 0.9 y seguir `docs/PRUEBA_0.9.md` (5 pruebas, unos 45 min: que
-   cargue, personaje nuevo, tope de nivel y LIMIT BROKEN, el Despertar a nivel 20, el
-   Gunslinger; más la 6 y la 7, opcionales: los látigos y sprites nuevos, los proyectiles
-   animados y el Eterno). Después, Claude lee el `client.log`.
-2. Con eso, publicar la 0.9 (el dueño la sube; luego se verifica, se anuncia y se responde el
-   hilo "Level caps" de goober en el Discord).
-3. Después, la siguiente subclase: **Energy Gunner** (recomendado). Diseñarla primero con
-   `/grill-me`.
+**La 0.9 está publicada y anunciada (2026-12-05).** Se subió sin la lista de prueba completa:
+solo se vio que carga sin errores (el `client.log` de la subida).
 
+1. **El dueño pega la descripción del Workshop:** la página aún muestra la de septiembre (el
+   Gunner y su Momentum, sin el Discord). En Steam: la página del mod → "Editar título y
+   descripción" → pegar `description_workshop.txt`.
+2. **Guardar en git la preparación de la 0.9** (con el sí del dueño): las fechas, la guía, los
+   textos de Discord y `tools/gen_poster.ps1`. Así la versión publicada queda en un commit.
+3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
+   (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
+4. **Después,** la siguiente subclase: **Energy Gunner** (recomendado), diseñada primero con
+   `/grill-me`.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
