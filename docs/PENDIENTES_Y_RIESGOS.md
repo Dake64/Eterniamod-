@@ -56,12 +56,23 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
 - **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). **En curso: el Energy
-  Gunner** (D-051, diseñado con el dueño el 2026-12-05; paso 1 de 7 programado).
+  Gunner** (D-051, diseñado con el dueño el 2026-12-05; pasos 1 y 2 de 7 programados).
 - **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05). Mirar: que el rayo
   salga recto de la mano y se pare en las paredes; que la cifra de la barra coincida con el daño
   (6 golpes iguales a un enemigo quieto, menos su defensa); que las armas no disparen mientras
   dura; la Sobrecarga y su línea ardiendo tras Plantera; el barrido con el cursor tras el Moon
   Lord; y en multijugador, que el otro jugador vea el rayo y su giro.
+- **P1 · La rama Energy, sin jugar** (paso 2, 2026-12-05). Mirar: que una partida con nodos
+  viejos los pierda y recupere sus puntos al cargar; que las marcas de la barra se muevan con
+  Capacitor (25 %) y Red Zone (85 %); MELTDOWN al llegar al 100 % (rayo solo, Sobrecarga, sin
+  bloqueo, pero quema); Pressure Valve (que el estallido golpee y, en multijugador, que el daño
+  llegue al servidor: usa `SimpleStrikeNPC` desde el cliente del dueño); Twin Coils (que el
+  segundo rayo busque a otro enemigo y no tiemble la pantalla dos veces); Plasma Conduits
+  (atraviesa bloques).
+- **P3 · Overcharge con Long Burn:** quien compró el Overcharge VIEJO de Energy (1 punto) y además
+  tiene Long Burn (Infinity) se queda con el Overcharge de Infinity (cuesta 6) sin pagar la
+  diferencia: la lista de nodos no distingue de qué rama era. Caso raro (necesita las dos ramas
+  en la misma partida); se deja así.
 - **P2 · Energy Gunner, textos del calor viejo** hasta su paso: el bono del Reactor Suit ("Live
   in the critical zone", paso 3); Coolant Rig, Heat Sink Array, Refractory Plating, el tónico
   Coolant Draught (anula el daño del sobrecalentamiento: con la Descarga eso deja llenar al 100 %

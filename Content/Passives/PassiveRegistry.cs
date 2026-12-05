@@ -1131,15 +1131,18 @@ new List<PassiveNode>()
         public static List<PassiveNode> RangerPassives =
           new List<PassiveNode>()
          {
-    // =================================================
-    // ENERGY
-    // =================================================
-
-          // ENERGY
+    // ENERGY -- THE DISCHARGE (2026-12-05, the Energy Gunner pass, D-051). The branch is written to
+    // the keystone: it was eight nodes of "+stat and a detail" about the old Temperature (cooler
+    // shots, a hotter ceiling, more crit in the critical zone), eleven generated path nodes and
+    // OVERCHARGED CORE, a flat trade (+22% ranged damage, -12% ranged crit) that touched nothing of
+    // the class. All of them are retired and hand their points back (RetiredPassives; Overcharge,
+    // whose name the Infinity branch shares, through RewrittenKeystones). Each node gives a plain
+    // Ranger bonus (EterniaStatsPlayer) AND, for the Energy Gunner, one turn of the Discharge
+    // (EnergyShooterPlayer.ApplyBranch reads them by name; the numbers are EnergyDischargeRules').
 
     new PassiveNode(
-        "Energy Core",
-        "+5% ranged damage - Energy Gunner: -30% heat per shot (Cooling)",
+        "Heat Sink",
+        "+4% ranged damage - Energy Gunner: your heat waits 1 second more before it starts to cool",
         1,
         "Energy",
         3,
@@ -1149,80 +1152,201 @@ new List<PassiveNode>()
     ),
 
     new PassiveNode(
-        "Overcharge",
-        "+8% crit chance - Energy Gunner: more damage the hotter you run (Unstable Core)",
+        "Capacitor",
+        "+4% ranged attack speed - Energy Gunner: the Discharge is ready from 25% heat, not 30%",
         1,
         "Energy",
         4,
-        "Energy Core",
+        "Heat Sink",
         40,
         250
     ),
 
     new PassiveNode(
-        "Plasma Reactor",
-        "+12% energy damage - Energy Gunner: critical-zone shots pierce & burn (Plasma Conductors)",
+        "Focused Lens",
+        "+10% ranged crit - Energy Gunner: the Discharge's ray is a third wider",
         2,
         "Energy",
         5,
-        "Overcharge",
+        "Capacitor",
         40,
         360
     ),
 
     new PassiveNode(
-        "Ion Surge",
-        "+8% ranged damage - Energy Gunner: +50% cooling speed (Heat Sinks)",
+        "Thermal Feedback",
+        "+6% ranged damage - Energy Gunner: your shots heat 15% more",
         2,
         "Energy",
         6,
-        "Plasma Reactor",
+        "Focused Lens",
         40,
         470
     ),
 
     new PassiveNode(
-        "Fusion Cannon",
-        "+10% ranged crit - Energy Gunner: halves overheat self-damage (Refractory Plating)",
+        "Overclock",
+        "+8% ranged attack speed - Energy Gunner: the heat quickens your fire from 30%, not 40%",
         3,
         "Energy",
         7,
-        "Ion Surge",
+        "Thermal Feedback",
         40,
         580
     ),
 
     new PassiveNode(
-        "Overload",
-        "+8% ranged damage - Energy Gunner: overheat blasts nearby foes (Emergency Reactor)",
+        "Refractory Lining",
+        "+6 defense - Energy Gunner: an overheat burns you a third less",
         3,
         "Energy",
         8,
-        "Fusion Cannon",
+        "Overclock",
         40,
         690
     ),
 
     new PassiveNode(
-        "Particle Beam",
-        "+10% ranged crit - Energy Gunner: +8% crit in the critical zone",
+        "Expanded Core",
+        "+5% ranged damage - Energy Gunner: +20 max heat",
         3,
         "Energy",
         9,
-        "Overload",
+        "Refractory Lining",
         40,
         800
     ),
 
     new PassiveNode(
-        "Reactor Core",
-        "+6% ranged speed - Energy Gunner: +30 max temperature (Upgraded Reactor)",
+        "Scorch",
+        "+10% ranged crit - Energy Gunner: the Discharge sets what it hits on fire for 4 seconds",
         4,
         "Energy",
         10,
-        "Particle Beam",
+        "Expanded Core",
         40,
         910
+    ),
+
+    new PassiveNode(
+        "Afterglow",
+        "+5% ranged damage - Energy Gunner: a Discharge leaves your heat at 15%, not 0",
+        4,
+        "Energy",
+        10,
+        "Scorch",
+        40,
+        1020
+    ),
+
+    new PassiveNode(
+        "Long Exposure",
+        "+5% ranged damage - Energy Gunner: the Discharge's ray lasts a third longer",
+        4,
+        "Energy",
+        11,
+        "Afterglow",
+        40,
+        1130
+    ),
+
+    new PassiveNode(
+        "Chain Reaction",
+        "+20 max life - Energy Gunner: every foe the Discharge kills gives you back 10% heat",
+        5,
+        "Energy",
+        11,
+        "Long Exposure",
+        40,
+        1240
+    ),
+
+    new PassiveNode(
+        "Red Zone",
+        "+4% ranged crit - Energy Gunner: the red line starts at 85%, not 90% (from Plantera)",
+        5,
+        "Energy",
+        12,
+        "Chain Reaction",
+        40,
+        1350
+    ),
+
+    new PassiveNode(
+        "Plasma Conduits",
+        "+5 ranged armor penetration - Energy Gunner: the Discharge's ray goes through walls",
+        5,
+        "Energy",
+        12,
+        "Red Zone",
+        40,
+        1460
+    ),
+
+    new PassiveNode(
+        "Emergency Vent",
+        "+20 max life - Energy Gunner: an overheat frees your weapon 25% sooner",
+        6,
+        "Energy",
+        13,
+        "Plasma Conduits",
+        40,
+        1570
+    ),
+
+    new PassiveNode(
+        "Overload Coil",
+        "+5% ranged damage - Energy Gunner: an OVERLOAD pays x1.75, not x1.5",
+        6,
+        "Energy",
+        13,
+        "Emergency Vent",
+        40,
+        1680
+    ),
+
+    new PassiveNode(
+        "Lingering Charge",
+        "+4% ranged crit - Energy Gunner: for 3 seconds after the ray, your energy shots hit 15% harder",
+        6,
+        "Energy",
+        14,
+        "Overload Coil",
+        40,
+        1790
+    ),
+
+    new PassiveNode(
+        "Burning Ground",
+        "+5% ranged damage - Energy Gunner: an OVERLOAD's burning line lasts twice as long and burns twice as hard",
+        7,
+        "Energy",
+        14,
+        "Lingering Charge",
+        40,
+        1900
+    ),
+
+    new PassiveNode(
+        "Pressure Valve",
+        "+20 max life - Energy Gunner: an overheat blasts the foes near you for a tenth of what your heat held",
+        7,
+        "Energy",
+        15,
+        "Burning Ground",
+        40,
+        2010
+    ),
+
+    new PassiveNode(
+        "Twin Coils",
+        "+5% ranged damage - Energy Gunner: the Discharge also fires a thin second ray at another foe near you",
+        7,
+        "Energy",
+        15,
+        "Pressure Valve",
+        40,
+        2120
     ),
 
     // BOW -- THE HUNT (2026-10-02, the Archer pass). The branch is written to the keystone: it was
@@ -2833,6 +2957,19 @@ new List<PassiveNode>()
                 // trade (+28% fire rate, -14% ranged damage) bought at 5 behind eleven generated path
                 // nodes. The branch is written to the end now; its summit is NO BLIND SPOT.
                 ["Trigger Discipline"] = 5,
+                // The Energy Gunner pass (2026-12-05, D-051): the Energy branch was eight nodes about
+                // the old Temperature and OVERCHARGED CORE, a flat trade (+22% ranged damage, -12%
+                // ranged crit) bought at 5 behind eleven generated path nodes. The branch is written
+                // to the end now around the Discharge; its summit is MELTDOWN. (Overcharge, whose
+                // name the Infinity branch also carries, is in RewrittenKeystones below.)
+                ["Energy Core"] = 1,
+                ["Plasma Reactor"] = 2,
+                ["Ion Surge"] = 2,
+                ["Fusion Cannon"] = 3,
+                ["Overload"] = 3,
+                ["Particle Beam"] = 3,
+                ["Reactor Core"] = 4,
+                ["Overcharged Core"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -2845,6 +2982,12 @@ new List<PassiveNode>()
             new Dictionary<string, (string Predecessor, int OldCost)>
             {
                 ["Pact of Ruin"] = ("Sovereign of Ruin", 5),
+                // Overcharge (2026-12-05) is not a keystone, but it is the same case: two branches
+                // carried the name -- the Energy branch's second node (1 point, retired with the
+                // branch) and the Infinity branch's (6, after Long Burn) -- and a save keeps one list
+                // of names. Held without Long Burn it was the Energy one: it drops and its point
+                // comes back. Held with Long Burn it is the Infinity one, and it stays.
+                ["Overcharge"] = ("Long Burn", 1),
                 // (Cataclysm was here from 2026-09-24, bought at 5 behind the generated "Elemental
                 // Adept"; it is retired now, at the 6 it cost since -- RetiredPassives.)
             };
@@ -3089,7 +3232,7 @@ new List<PassiveNode>()
                 "Precision" => "Assassin's Mark",
                 "Rage" => "Death Wish",
                 "Control" => "Juggernaut",
-                "Energy" => "Overcharged Core",
+                "Energy" => "Meltdown",
                 "Bow" => "Legend of the Hunt",
                 "Gun" => "No Blind Spot",
                 "Music" => "Grand Maestro",
@@ -3122,7 +3265,10 @@ new List<PassiveNode>()
                 "Precision" => "KEYSTONE: +30% melee crit, but -15% melee damage.",
                 "Rage" => "KEYSTONE: +25% melee damage, but -40 max life.",
                 "Control" => "KEYSTONE: +120% knockback and +12% melee, but -12% attack speed.",
-                "Energy" => "KEYSTONE: +22% ranged damage, but -12% ranged crit.",
+                // It was OVERCHARGED CORE until 2026-12-05: +22% ranged damage for -12% ranged crit,
+                // a flat trade any Ranger could buy, and nothing in it touched the heat. Held by
+                // EnergyShooterPlayer now.
+                "Energy" => "KEYSTONE - MELTDOWN: at 100% heat your weapon no longer locks: the heat leaves by itself as a free OVERLOAD (from the Awakening on), its line burning. The overheat still burns you.",
                 // It was HAWKEYE until 2026-10-02: +30% ranged crit for -12% ranged damage, a flat
                 // trade any Ranger could buy -- and its card never said that it also made every
                 // eighth Perfect Shot Legendary. Held by ArcherPlayer now.

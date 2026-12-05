@@ -74,7 +74,8 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
    (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
 4. **En curso: el Energy Gunner** (D-051, `docs/energy-gunner-discharge.md`). Diseño cerrado;
-   paso 1 de 7 (la mecánica) programado y sin jugar. Siguiente: el paso 2, el árbol.
+   pasos 1 (la mecánica, commit `a3fde47`) y 2 (el árbol) de 7 programados y sin jugar.
+   Siguiente: el paso 3, las tres armaduras.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -207,5 +208,12 @@ Detalle en `change-log.md`.
   **Compila y pasan las pruebas, pero no se ha jugado.**
 - **Quedan con textos del calor viejo** hasta su paso: el Reactor Suit (paso 3), los accesorios
   y el tónico Coolant Draught (paso 4) y los tooltips de las armas (paso 5).
-- **Siguiente:** que el dueño pruebe la Descarga en el juego (pasos en la conversación) y el
-  paso 2, el árbol (19 nodos + MELTDOWN).
+- Paso 1 guardado en git: `a3fde47` (sin push).
+- **Paso 2 (el árbol) programado:** la rama Energy son 19 nodos y **MELTDOWN**; los 8 nodos
+  viejos y Overcharged Core se retiran y devuelven sus puntos. Cada nodo da algo a cualquier
+  Ranger y cambia la Descarga del Energy Gunner (tabla en la sección 4 del diseño). El nodo 16 se
+  llama **Lingering Charge** (Residual Charge ya era de Infinity). La barra mueve sus marcas con
+  los nodos. Prueba nueva `EnergyBranchSourceSmokeTest`; cuatro pruebas al día.
+  **Compila y pasan las 187 pruebas, pero no se ha jugado.**
+- **Siguiente:** que el dueño pruebe la Descarga y el árbol en el juego (pasos en la
+  conversación) y el paso 3, las tres armaduras (Coilwright, Reactor Suit, Fusion Exo).

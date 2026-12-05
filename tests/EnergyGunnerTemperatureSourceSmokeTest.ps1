@@ -57,9 +57,10 @@ $overheat = Body $player "Overheat"
 foreach ($need in @("Overheated = true", "Player\.Hurt\(", "BuffID\.OnFire")) {
     if ($overheat -notmatch $need) { throw "Overheat() should still lock, hurt and burn ($need missing)." }
 }
-if ($player -notmatch "EnergyDischargeRules\.ReleaseAt\(tier\)" -or $player -notmatch "EnergyDischargeRules\.Seizes\(tier\)") {
-    throw "An overheated weapon should free itself where the rules say (30% / 60%; from the Moon Lord it vents to 40% and never locks)."
+if ($player -notmatch "EnergyDischargeRules\.ReleaseFor\(tier, emergencyVent\)" -or $player -notmatch "EnergyDischargeRules\.Seizes\(tier\)") {
+    throw "An overheated weapon should free itself where the rules say (30% / 60%; from the Moon Lord it vents to 40% and never locks; Emergency Vent sooner)."
 }
+if ($overheat -notmatch "EnergyDischargeRules\.BurnFor\(refractoryLining\)") { throw "The overheat's burn should come from the rules (30; Refractory Lining 20)." }
 
 # --- HOLDING the heat gives little: no damage, no crit, fire rate only (D-018) ------------------
 
@@ -71,11 +72,14 @@ if ((Body $player "UseSpeedMultiplier") -notmatch "EnergyDischargeRules\.FireRat
 
 if ($player -notmatch "EterniaKeybinds\.SkillKey\.JustPressed\)\s*\{\s*TryDischarge\(\);") { throw "The class skill key should Discharge." }
 $try = Body $player "TryDischarge"
-foreach ($need in @("DischargeReady", "EnergyDischargeRules\.Total\(StoredDamage", "EnergyDischargeRules\.IsOverload\(", "EnergyDischargeRules\.RayTicksFor\(",
-    "ModContent\.ProjectileType<EnergyDischarge>\(\)", "EnergyDischargeRules\.PerStrike\(total, rayTicks\)", "Heat = 0f;", "StoredDamage = 0f;", "DischargeTicks = rayTicks;")) {
-    if ($try -notmatch $need) { throw "TryDischarge should spend all the heat on the ray ($need missing)." }
+if ($try -notmatch "if \(!DischargeReady\)" -or $try -notmatch "FireDischarge\(forcedOverload: false\)") { throw "TryDischarge should check DischargeReady, then fire." }
+# The ray itself is fired by FireDischarge (the key, or MELTDOWN at 100% heat).
+$fire = Body $player "FireDischarge"
+foreach ($need in @("EnergyDischargeRules\.Total\(StoredDamage", "EnergyDischargeRules\.IsOverload\(", "EnergyDischargeRules\.RayTicksFor\(",
+    "ModContent\.ProjectileType<EnergyDischarge>\(\)", "EnergyDischargeRules\.PerStrike\(total, rayTicks\)", "Heat = afterglow \?", "StoredDamage = 0f;", "DischargeTicks = rayTicks;")) {
+    if ($fire -notmatch $need) { throw "FireDischarge should spend all the heat on the ray ($need missing)." }
 }
-if ($try -notmatch "AccDischargePower") { throw "The Discharge should read the gear's AccDischargePower." }
+if ($fire -notmatch "AccDischargePower") { throw "The Discharge should read the gear's AccDischargePower." }
 if ($player -notmatch "AccDischargePower = 0f;") { throw "AccDischargePower should reset every frame like the other hooks." }
 if ($tierPlayer -notmatch "GetModPlayer<EnergyShooterPlayer>\(\)\.AccDischargePower \+= power;") { throw "Plantera and the Moon Lord should make the Discharge pay more (MechanicTierPlayer)." }
 
@@ -95,16 +99,22 @@ if ($ray -notmatch "if \(Main\.dedServ\)\s*\{\s*return;") { throw "The ray's eff
 
 # --- The bar ------------------------------------------------------------------------------------
 
-foreach ($need in @("EnergyDischargeRules\.ReadyPercent", "EnergyDischargeRules\.RedLinePercent", "NextDischarge", "AtRedLine", "DischargeReady")) {
+# The marks sit where THIS player's Discharge is ready and where THIS player's red line is (the
+# Capacitor and Red Zone nodes move them), and the label says what the next Discharge would pay.
+foreach ($need in @("energyPlayer\.ReadyPercent", "energyPlayer\.RedLine", "NextDischarge", "AtRedLine", "DischargeReady", "DrawMark\(")) {
     if ($hud -notmatch $need) { throw "The heat bar should show the Discharge ($need missing)." }
 }
-
-# --- The old tree still shapes it (until step 2 of the design rebuilds the branch) ---------------
-
-foreach ($node in @("Reactor Core", "Energy Core", "Ion Surge", "Fusion Cannon", "Overload", "Overcharge", "Particle Beam", "Plasma Reactor")) {
-    if ($player -notmatch "HasEnergy\(`"$node`"\)") { throw "Energy node '$node' should still do something until the branch is rebuilt." }
+if ($player -notmatch "public float ReadyPercent = EnergyDischargeRules\.ReadyPercent;" -or
+    $player -notmatch "public float RedLine = EnergyDischargeRules\.RedLinePercent;") {
+    throw "Without the nodes, the marks should sit at the rules' 30% and 90%."
 }
-if ($player -notmatch "ConductorsOfPlasma") { throw "EnergyShooterPlayer should expose ConductorsOfPlasma for plasma-conductor shots." }
+
+# --- The old tree is gone (step 2 rebuilt the branch: tests/EnergyBranchSourceSmokeTest.ps1) ------
+
+foreach ($node in @("Reactor Core", "Energy Core", "Ion Surge", "Fusion Cannon", "Overload", "Particle Beam", "Plasma Reactor", "Overcharge")) {
+    if ($player -match "HasEnergy\(`"$node`"\)") { throw "Retired Energy node '$node' should do nothing any more." }
+}
+if ($player -match "ConductorsOfPlasma" -or $global -match "ConductorsOfPlasma") { throw "The old tree's Plasma Conductors are retired." }
 
 # --- Only real energy weapons heat ---------------------------------------------------------------
 
@@ -131,10 +141,10 @@ foreach ($proto in @(
     if ($protoSrc -match "class\s+$proto\s*:[^\{]*IEnergyWeapon") { throw "Prototype '$proto' must NOT implement IEnergyWeapon (no heat pre-Hardmode)." }
 }
 
-# --- Global projectile: plasma conductors (the old tree's) ---------------------------------------
+# --- Global projectile: Lingering Charge's shots look charged -----------------------------------
 
-if ($global -notmatch "ConductorsOfPlasma") { throw "EnergyGunnerGlobalProjectile should read ConductorsOfPlasma." }
-if ($global -notmatch "penetrate\s*\+=" -or $global -notmatch "scale\s*\*=") { throw "Plasma conductors should make critical-zone shots pierce more and grow." }
-if ($global -notmatch "BuffID\.OnFire") { throw "Plasma-conductor shots should burn what they hit." }
+if ($global -notmatch "EntitySource_ItemUse" -or $global -notmatch "EnergyShooterPlayer\.IsEnergyWeapon\(use\.Item\)") { throw "Only shots from an energy weapon should look charged." }
+if ($global -notmatch "\.ChargedShots\)" -or $global -notmatch "scale \*= 1\.25f") { throw "In Lingering Charge's window, energy shots should leave the gun bigger." }
+if ($global -match "penetrate\s*\+=" -or $global -match "BuffID\.OnFire") { throw "The old Plasma Conductors (pierce, burn) are retired." }
 
 Write-Host "Energy Gunner heat source smoke test passed."

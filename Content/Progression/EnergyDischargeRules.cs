@@ -54,6 +54,48 @@ namespace Eternia.Content.Progression
         public const float LockedUntilAwakened = 0.30f;   // locked until it cools to 30%...
         public const float LockedUntilDeepened = 0.60f;   // ...60% from Plantera...
         public const float VentToPerfected = 0.40f;       // ...and from the Moon Lord it never locks: it vents to 40%
+        public const int OverheatBurn = 30;               // what an overheat costs you (true damage), and it sets you on fire
+
+        // --- THE ENERGY BRANCH (step 2 of the design: 19 nodes + MELTDOWN) ------------------------
+        // Each node is a plain Ranger bonus (EterniaStatsPlayer) AND one turn of the Discharge for
+        // the Energy Gunner (EnergyShooterPlayer.ApplyBranch reads them by name; these are the
+        // numbers their cards quote).
+        public const int HeatSinkDelayTicks = 60;          // Heat Sink: the heat waits a second more
+        public const float CapacitorReadyPercent = 25f;    // Capacitor: ready from 25%
+        public const float FocusedLensWidth = 4f / 3f;     // Focused Lens: the ray a third wider
+        public const float ThermalFeedbackHeat = 1.15f;    // Thermal Feedback: shots heat 15% more
+        public const float OverclockHotPercent = 30f;      // Overclock: the hot zone's fire rate from 30%
+        public const float RefractoryLiningBurn = 2f / 3f; // Refractory Lining: an overheat burns a third less
+        public const float ExpandedCoreHeat = 20f;         // Expanded Core: +20 max heat
+        public const int ScorchBurnTicks = 240;            // Scorch: the Discharge sets foes on fire 4 s
+        public const float AfterglowPercent = 15f;         // Afterglow: a Discharge leaves you at 15%
+        public const float LongExposureLength = 4f / 3f;   // Long Exposure: the ray lasts a third longer
+        public const float ChainReactionHeat = 0.10f;      // Chain Reaction: a Discharge kill gives back 10% heat
+        public const float RedZonePercent = 85f;           // Red Zone: the red line from 85%
+        public const float EmergencyVentShare = 0.75f;     // Emergency Vent: an overheat frees the weapon 25% sooner
+        public const float OverloadCoilMult = 1.75f;       // Overload Coil: the Overload x1.75
+        public const int LingeringChargeTicks = 180;       // Lingering Charge: 3 s after the ray...
+        public const float LingeringChargeDamage = 0.15f;  // ...energy shots hit 15% harder
+        public const float BurningGroundMult = 2f;         // Burning Ground: the burning line lasts and burns twice
+        public const float PressureValveShare = 0.10f;     // Pressure Valve: an overheat blasts foes near you for 10% of what the heat holds
+        public const float PressureValveRadius = 220f;     // ...within fourteen tiles
+        public const float TwinCoilsShare = 0.40f;         // Twin Coils: a second, thin ray at another foe, 40% of a strike
+        public const float TwinCoilsMinAngle = 0.17f;      // ...one at least ten degrees off the first ray
+
+        // An overheat frees the weapon at this share of the ceiling (Emergency Vent: 25% sooner,
+        // counted from the top). From the Moon Lord it never locks, so the vent stays at 40%.
+        public static float ReleaseFor(int tier, bool emergencyVent)
+        {
+            if (tier >= TierThree || !emergencyVent)
+            {
+                return ReleaseAt(tier);
+            }
+
+            return 1f - (1f - ReleaseAt(tier)) * EmergencyVentShare;
+        }
+
+        public static int BurnFor(bool refractoryLining) =>
+            (int)Math.Round(OverheatBurn * (refractoryLining ? RefractoryLiningBurn : 1f));
 
         // The fire-rate bonus for holding heat (hot zone from HotPercent, or earlier with a node).
         public static float FireRateBonus(float heatPercent, float hotFrom)
@@ -72,8 +114,9 @@ namespace Eternia.Content.Progression
         public static bool IsOverload(float heatPercent, int tier, float redLine) =>
             tier >= TierTwo && heatPercent >= redLine;
 
-        // What the whole ray pays: the stored damage's share, the gear's bonus, and the Overload.
-        public static float Total(float stored, float heatPercent, int tier, float powerBonus, float redLine, float overloadMult)
+        // What the whole ray pays: the stored damage's share, the gear's bonus, and the Overload (at
+        // the red line from Plantera -- IsOverload -- or always, when MELTDOWN fires it).
+        public static float Total(float stored, float powerBonus, bool overload, float overloadMult)
         {
             if (stored <= 0f)
             {
@@ -82,12 +125,7 @@ namespace Eternia.Content.Progression
 
             float total = stored * Share * (1f + Math.Max(0f, powerBonus));
 
-            if (IsOverload(heatPercent, tier, redLine))
-            {
-                total *= overloadMult;
-            }
-
-            return total;
+            return overload ? total * overloadMult : total;
         }
 
         public static int RayTicksFor(int tier, float lengthMult) =>

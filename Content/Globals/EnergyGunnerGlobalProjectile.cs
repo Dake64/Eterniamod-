@@ -1,56 +1,30 @@
 using Terraria;
 using Terraria.DataStructures;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 
 namespace Eternia.Content.Globals
 {
-    // Conductores de Plasma (Plasma Reactor node): while a promoted Energy Gunner runs in
-    // the critical temperature zone, its ranged shots pierce more, burn foes and grow.
+    // Lingering Charge (an Energy node, 2026-12-05): for 3 seconds after the Discharge's ray, the
+    // Energy Gunner's energy shots hit 15% harder (EnergyShooterPlayer.ModifyWeaponDamage) -- and
+    // they LOOK charged: they leave the gun a quarter bigger, so the window shows on the bolt itself.
+    // (Until then this file held the old tree's Plasma Conductors: critical-zone shots that pierced,
+    // burned and grew. That node, Plasma Reactor, is retired with the rest of the old branch.)
     public class EnergyGunnerGlobalProjectile : GlobalProjectile
     {
-        private static bool Conductors(Projectile projectile)
-        {
-            if (projectile.owner < 0 || projectile.owner >= Main.maxPlayers)
-            {
-                return false;
-            }
-
-            if (!projectile.DamageType.CountsAsClass(DamageClass.Ranged))
-            {
-                return false;
-            }
-
-            return Main.player[projectile.owner]
-                .GetModPlayer<EnergyShooterPlayer>().ConductorsOfPlasma;
-        }
-
         public override void OnSpawn(Projectile projectile, IEntitySource source)
         {
-            if (!Conductors(projectile))
+            if (source is not EntitySource_ItemUse use ||
+                !EnergyShooterPlayer.IsEnergyWeapon(use.Item) ||
+                projectile.owner < 0 || projectile.owner >= Main.maxPlayers)
             {
                 return;
             }
 
-            if (projectile.penetrate > 0)
+            if (Main.player[projectile.owner].GetModPlayer<EnergyShooterPlayer>().ChargedShots)
             {
-                projectile.penetrate += 2;
-            }
-
-            projectile.scale *= 1.3f;
-        }
-
-        public override void OnHitNPC(
-            Projectile projectile,
-            NPC target,
-            NPC.HitInfo hit,
-            int damageDone)
-        {
-            if (Conductors(projectile))
-            {
-                target.AddBuff(BuffID.OnFire, 180);
+                projectile.scale *= 1.25f;
             }
         }
     }

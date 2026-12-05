@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Particles;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 using Eternia.Content.Souls;
@@ -30,9 +31,11 @@ namespace Eternia.Content.Players
     // Until 2026-12-05 the heat was a thermostat: +10%/+20% damage at 40-70% and 70-99%, so the
     // best play was always to sit at 70-99% and decide nothing.
     //
+    // The Energy branch (19 nodes + MELTDOWN) turns each part of it: ApplyBranch reads the nodes by
+    // name every frame into the fields below, and the rest of the class reads only those.
+    //
     // The owner decides: the heat builds and the Discharge fires only on the owner's client (the
-    // ray is a projectile, so everyone sees it). The old Energy nodes still shape it here until the
-    // tree is rebuilt (step 2 of the design).
+    // ray is a projectile, so everyone sees it).
     public class EnergyShooterPlayer : ModPlayer
     {
         public float Heat;
@@ -44,11 +47,32 @@ namespace Eternia.Content.Players
         // While the ray is out (its ticks left), the gunner's weapons are quiet.
         public int DischargeTicks;
 
+        // Lingering Charge: the window after a ray when energy shots hit harder.
+        public int ChargedTicks;
+
         private int ticksSinceFire;
         private bool wasAtRedLine;
 
-        // Reactor Core raises the ceiling (Reactor Mejorado in the spec).
-        public float MaxHeat => EnergyDischargeRules.BaseMaxHeat + (HasEnergy("Reactor Core") ? 30f : 0f);
+        // --- The branch, read every frame (ApplyBranch) ------------------------------------------
+        public float ReadyPercent = EnergyDischargeRules.ReadyPercent;   // Capacitor: 25
+        public float RedLine = EnergyDischargeRules.RedLinePercent;      // Red Zone: 85
+        private float overloadMult = EnergyDischargeRules.OverloadMult;  // Overload Coil: x1.75
+        private float hotFrom = EnergyDischargeRules.HotPercent;         // Overclock: 30
+        private int ventDelay = EnergyDischargeRules.VentDelayTicks;     // Heat Sink: +60
+        private float heatMult = 1f;                                     // Thermal Feedback: x1.15
+        private float maxHeatBonus;                                      // Expanded Core: +20
+        private float rayLengthMult = 1f;                                // Long Exposure: x4/3
+        private int rayFlags;                                            // Focused Lens, Scorch, Plasma Conduits, Burning Ground
+        private bool afterglow;
+        private bool chainReaction;
+        private bool emergencyVent;
+        private bool refractoryLining;
+        private bool lingeringCharge;
+        private bool pressureValve;
+        private bool twinCoils;
+        private bool meltdown;
+
+        public float MaxHeat => EnergyDischargeRules.BaseMaxHeat + maxHeatBonus;
 
         public float HeatPercent => MaxHeat <= 0f ? 0f : Heat / MaxHeat * 100f;
 
@@ -60,16 +84,18 @@ namespace Eternia.Content.Players
 
         public bool DischargeReady =>
             !Overheated && DischargeTicks <= 0 && StoredDamage > 0f &&
-            EnergyDischargeRules.Ready(HeatPercent, EnergyDischargeRules.ReadyPercent);
+            EnergyDischargeRules.Ready(HeatPercent, ReadyPercent);
 
         // From Plantera, at the red line: the next Discharge is an OVERLOAD.
         public bool AtRedLine =>
-            !Overheated && EnergyDischargeRules.IsOverload(HeatPercent, MechanicTier.Current(), EnergyDischargeRules.RedLinePercent);
+            !Overheated && EnergyDischargeRules.IsOverload(HeatPercent, MechanicTier.Current(), RedLine);
 
         // What the next Discharge would pay in all (the bar's readout).
         public int NextDischarge =>
-            (int)EnergyDischargeRules.Total(StoredDamage, HeatPercent, MechanicTier.Current(), AccDischargePower,
-                EnergyDischargeRules.RedLinePercent, EnergyDischargeRules.OverloadMult);
+            (int)EnergyDischargeRules.Total(StoredDamage, AccDischargePower, AtRedLine, overloadMult);
+
+        // Lingering Charge's window is open: energy shots spawn charged (EnergyGunnerGlobalProjectile).
+        public bool ChargedShots => ChargedTicks > 0 && IsActiveEnergyGunner();
 
         // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
         public float AccHeatPerShotMult = 1f;
@@ -85,6 +111,44 @@ namespace Eternia.Content.Players
             AccDischargePower = 0f;
         }
 
+        public override void PostUpdateEquips()
+        {
+            ApplyBranch();
+        }
+
+        // THE ENERGY BRANCH: each node's turn of the Discharge (their plain Ranger share is in
+        // EterniaStatsPlayer; their numbers in EnergyDischargeRules).
+        private void ApplyBranch()
+        {
+            bool on = IsActiveEnergyGunner();
+
+            ventDelay = EnergyDischargeRules.VentDelayTicks + (on && HasEnergy("Heat Sink") ? EnergyDischargeRules.HeatSinkDelayTicks : 0);
+            ReadyPercent = on && HasEnergy("Capacitor") ? EnergyDischargeRules.CapacitorReadyPercent : EnergyDischargeRules.ReadyPercent;
+            heatMult = on && HasEnergy("Thermal Feedback") ? EnergyDischargeRules.ThermalFeedbackHeat : 1f;
+            hotFrom = on && HasEnergy("Overclock") ? EnergyDischargeRules.OverclockHotPercent : EnergyDischargeRules.HotPercent;
+            refractoryLining = on && HasEnergy("Refractory Lining");
+            maxHeatBonus = on && HasEnergy("Expanded Core") ? EnergyDischargeRules.ExpandedCoreHeat : 0f;
+            afterglow = on && HasEnergy("Afterglow");
+            rayLengthMult = on && HasEnergy("Long Exposure") ? EnergyDischargeRules.LongExposureLength : 1f;
+            chainReaction = on && HasEnergy("Chain Reaction");
+            RedLine = on && HasEnergy("Red Zone") ? EnergyDischargeRules.RedZonePercent : EnergyDischargeRules.RedLinePercent;
+            emergencyVent = on && HasEnergy("Emergency Vent");
+            overloadMult = on && HasEnergy("Overload Coil") ? EnergyDischargeRules.OverloadCoilMult : EnergyDischargeRules.OverloadMult;
+            lingeringCharge = on && HasEnergy("Lingering Charge");
+            pressureValve = on && HasEnergy("Pressure Valve");
+            twinCoils = on && HasEnergy("Twin Coils");
+            meltdown = on && HasEnergy(MeltdownNode);
+
+            rayFlags =
+                (on && HasEnergy("Focused Lens") ? EnergyDischarge.WideFlag : 0) |
+                (on && HasEnergy("Scorch") ? EnergyDischarge.FireFlag : 0) |
+                (on && HasEnergy("Plasma Conduits") ? EnergyDischarge.ConduitsFlag : 0) |
+                (on && HasEnergy("Burning Ground") ? EnergyDischarge.BurningGroundFlag : 0);
+        }
+
+        // The Energy keystone's name, from the registry (so the tree and the effect never disagree).
+        private static readonly string MeltdownNode = PassiveRegistry.KeystoneName("Energy");
+
         public override void PostUpdate()
         {
             // Cleared here (late), not in ResetEffects, which runs before the Soul re-activates.
@@ -94,6 +158,7 @@ namespace Eternia.Content.Players
                 Overheated = false;
                 StoredDamage = 0f;
                 DischargeTicks = 0;
+                ChargedTicks = 0;
                 return;
             }
 
@@ -102,14 +167,19 @@ namespace Eternia.Content.Players
                 DischargeTicks--;
             }
 
+            if (ChargedTicks > 0)
+            {
+                ChargedTicks--;
+            }
+
             ticksSinceFire++;
 
-            // The heat waits a moment after the last shot, then cools -- and what it stored cools
-            // with it. Disipadores (Ion Surge) vents faster.
-            if (ticksSinceFire > EnergyDischargeRules.VentDelayTicks && Heat > 0f)
+            // The heat waits a moment after the last shot (Heat Sink: a second more), then cools --
+            // and what it stored cools with it.
+            if (ticksSinceFire > ventDelay && Heat > 0f)
             {
                 float before = Heat;
-                Heat -= EnergyDischargeRules.VentPerTick * (HasEnergy("Ion Surge") ? 1.5f : 1f) * AccCoolRateMult;
+                Heat -= EnergyDischargeRules.VentPerTick * AccCoolRateMult;
 
                 if (Heat < 0f)
                 {
@@ -125,10 +195,11 @@ namespace Eternia.Content.Players
             //   DEEPENED  (Plantera)  released at 60%: an overheat costs a moment, not a fight.
             //   PERFECTED (Moon Lord) it never seizes at all: it vents straight to 40% and you keep
             //                         firing (it still burns).
+            // (Emergency Vent frees it a quarter sooner, counted from the top.)
             if (Overheated)
             {
                 int tier = MechanicTier.Current();
-                float release = MaxHeat * EnergyDischargeRules.ReleaseAt(tier);
+                float release = MaxHeat * EnergyDischargeRules.ReleaseFor(tier, emergencyVent);
 
                 if (!EnergyDischargeRules.Seizes(tier))
                 {
@@ -225,11 +296,10 @@ namespace Eternia.Content.Players
 
             ticksSinceFire = 0;
 
-            // Each energy weapon runs its own amount of heat. Refrigeración (Energy Core)
-            // reduces the heat per shot.
+            // Each energy weapon runs its own amount of heat (Thermal Feedback: 15% more).
             var energy = (IEnergyWeapon)item.ModItem;
 
-            Heat += energy.HeatPerShot * (HasEnergy("Energy Core") ? 0.7f : 1f) * AccHeatPerShotMult;
+            Heat += energy.HeatPerShot * heatMult * AccHeatPerShotMult;
 
             // ...and the heat keeps the shot's damage, every bolt of it.
             StoredDamage += Player.GetWeaponDamage(item) * System.Math.Max(1, energy.BoltsPerShot);
@@ -245,57 +315,61 @@ namespace Eternia.Content.Players
 
         private void Overheat()
         {
-            Overheated = true;
-
-            // True damage to the player. Materiales Refractarios (Fusion Cannon) softens it;
-            // a Coolant Rig (accessory) shrugs the meltdown off entirely.
-            int selfDamage = HasEnergy("Fusion Cannon") ? 15 : 30;
-
+            // The overheat burns (true damage) and sets you on fire. Refractory Lining: a third
+            // less; a Coolant Draught (tonic) shrugs it off entirely.
             if (!AccOverheatShield)
             {
                 Player.Hurt(
                     PlayerDeathReason.ByCustomReason(
                         NetworkText.FromLiteral($"{Player.name} overheated.")),
-                    selfDamage,
+                    EnergyDischargeRules.BurnFor(refractoryLining),
                     0);
             }
 
             Player.AddBuff(BuffID.OnFire, 180); // Burning
 
-            CombatText.NewText(Player.Hitbox, Color.OrangeRed, "OVERHEAT!");
-
-            // Reactor de Emergencia (Overload): the meltdown blasts nearby enemies.
-            if (HasEnergy("Overload") && Player.whoAmI == Main.myPlayer)
+            // Pressure Valve: the foes near you take a tenth of what the heat held.
+            if (pressureValve)
             {
-                EmergencyExplosion();
+                PressureBlast();
             }
+
+            // MELTDOWN: the weapon never locks -- the heat leaves by itself as a free Overload.
+            if (meltdown)
+            {
+                CombatText.NewText(Player.Hitbox, new Color(255, 90, 40), "MELTDOWN!", true);
+                FireDischarge(forcedOverload: true);
+                return;
+            }
+
+            Overheated = true;
+            CombatText.NewText(Player.Hitbox, Color.OrangeRed, "OVERHEAT!");
         }
 
-        private void EmergencyExplosion()
+        private void PressureBlast()
         {
-            const float radius = 220f;
+            int damage = System.Math.Max(1, (int)(StoredDamage * EnergyDischargeRules.PressureValveShare));
+            float radius = EnergyDischargeRules.PressureValveRadius;
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 NPC npc = Main.npc[i];
 
-                if (!npc.active || npc.friendly || npc.dontTakeDamage)
-                {
-                    continue;
-                }
-
-                if (Vector2.DistanceSquared(Player.Center, npc.Center) > radius * radius)
+                if (!npc.active || !npc.CanBeChasedBy() ||
+                    Vector2.DistanceSquared(Player.Center, npc.Center) > radius * radius)
                 {
                     continue;
                 }
 
                 int dir = System.Math.Sign(npc.Center.X - Player.Center.X);
-                npc.SimpleStrikeNPC(90, dir == 0 ? 1 : dir, false, 8f, DamageClass.Ranged);
+                npc.SimpleStrikeNPC(damage, dir == 0 ? 1 : dir, false, 6f, DamageClass.Ranged);
             }
 
-            for (int i = 0; i < 30; i++)
+            if (!Main.dedServ)
             {
-                Dust.NewDust(Player.position, Player.width, Player.height, DustID.Electric);
+                ParticleBursts.Ring(Player.Center, new Color(255, 140, 60), 10f, radius, 22, 3);
+                ParticleBursts.Sparks(Player.Center, new Color(255, 140, 60), 18, 6f);
+                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.8f }, Player.Center);
             }
         }
 
@@ -325,18 +399,25 @@ namespace Eternia.Content.Players
 
             if (!DischargeReady)
             {
-                Announce($"DISCHARGE AT {(int)EnergyDischargeRules.ReadyPercent}%", new Color(170, 170, 175));
+                Announce($"DISCHARGE AT {(int)ReadyPercent}%", new Color(170, 170, 175));
                 SoundEngine.PlaySound(SoundID.MenuTick, Player.position);
                 return;
             }
 
+            FireDischarge(forcedOverload: false);
+        }
+
+        // All the heat leaves as the ray. MELTDOWN fires it by itself at 100%, always an Overload.
+        private void FireDischarge(bool forcedOverload)
+        {
             int tier = MechanicTier.Current();
             float heatPercent = HeatPercent;
-            bool overload = EnergyDischargeRules.IsOverload(heatPercent, tier, EnergyDischargeRules.RedLinePercent);
-            float total = EnergyDischargeRules.Total(StoredDamage, heatPercent, tier, AccDischargePower,
-                EnergyDischargeRules.RedLinePercent, EnergyDischargeRules.OverloadMult);
-            int rayTicks = EnergyDischargeRules.RayTicksFor(tier, 1f);
-            int flags = (overload ? EnergyDischarge.OverloadFlag : 0) |
+            bool overload = forcedOverload || EnergyDischargeRules.IsOverload(heatPercent, tier, RedLine);
+            float total = EnergyDischargeRules.Total(StoredDamage, AccDischargePower, overload, overloadMult);
+            int rayTicks = EnergyDischargeRules.RayTicksFor(tier, rayLengthMult);
+            int perStrike = EnergyDischargeRules.PerStrike(total, rayTicks);
+            int flags = rayFlags |
+                (overload ? EnergyDischarge.OverloadFlag : 0) |
                 (EnergyDischargeRules.Sweeps(tier) ? EnergyDischarge.SweepFlag : 0);
 
             Vector2 aim = (Main.MouseWorld - Player.MountedCenter).SafeNormalize(Vector2.UnitX * Player.direction);
@@ -346,20 +427,94 @@ namespace Eternia.Content.Players
                 Player.MountedCenter,
                 aim,
                 ModContent.ProjectileType<EnergyDischarge>(),
-                EnergyDischargeRules.PerStrike(total, rayTicks),
+                perStrike,
                 2f,
                 Player.whoAmI,
                 rayTicks,
                 heatPercent,
                 flags);
 
-            // The heat is spent: all of it.
-            Heat = 0f;
+            // Twin Coils: a thin second ray at another foe near you.
+            if (twinCoils && FindTwinTarget(aim, out Vector2 twinAim))
+            {
+                Projectile.NewProjectile(
+                    Player.GetSource_FromThis(),
+                    Player.MountedCenter,
+                    twinAim,
+                    ModContent.ProjectileType<EnergyDischarge>(),
+                    System.Math.Max(1, (int)(perStrike * EnergyDischargeRules.TwinCoilsShare)),
+                    1f,
+                    Player.whoAmI,
+                    rayTicks,
+                    heatPercent,
+                    (flags & ~EnergyDischarge.SweepFlag) | EnergyDischarge.ThinFlag);
+            }
+
+            // The heat is spent: all of it (Afterglow: down to 15%, holding nothing).
+            Heat = afterglow ? MaxHeat * EnergyDischargeRules.AfterglowPercent / 100f : 0f;
             StoredDamage = 0f;
             DischargeTicks = rayTicks;
+            ChargedTicks = lingeringCharge ? rayTicks + EnergyDischargeRules.LingeringChargeTicks : 0;
+            Overheated = false;
             wasAtRedLine = false;
 
             Announce(overload ? "OVERLOAD!" : "DISCHARGE", overload ? new Color(255, 120, 60) : new Color(120, 230, 255));
+        }
+
+        // The nearest foe the second ray can see, at least ten degrees off the first ray.
+        private bool FindTwinTarget(Vector2 aim, out Vector2 twinAim)
+        {
+            twinAim = Vector2.Zero;
+            float best = EnergyDischargeRules.RayLength * EnergyDischargeRules.RayLength;
+            bool throughWalls = (rayFlags & EnergyDischarge.ConduitsFlag) != 0;
+            float minDot = (float)System.Math.Cos(EnergyDischargeRules.TwinCoilsMinAngle);
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.active || !npc.CanBeChasedBy())
+                {
+                    continue;
+                }
+
+                Vector2 to = npc.Center - Player.MountedCenter;
+                float distance = to.LengthSquared();
+
+                if (distance >= best || distance < 1f)
+                {
+                    continue;
+                }
+
+                Vector2 dir = to / (float)System.Math.Sqrt(distance);
+
+                if (Vector2.Dot(dir, aim) > minDot)
+                {
+                    continue;
+                }
+
+                if (!throughWalls && !Collision.CanHitLine(Player.MountedCenter, 1, 1, npc.position, npc.width, npc.height))
+                {
+                    continue;
+                }
+
+                best = distance;
+                twinAim = dir;
+            }
+
+            return twinAim != Vector2.Zero;
+        }
+
+        // Chain Reaction: a foe the Discharge kills gives back a tenth of the heat (never the
+        // overheat: it stops just short of the ceiling).
+        public void OnDischargeKill()
+        {
+            if (!chainReaction || !IsActiveEnergyGunner())
+            {
+                return;
+            }
+
+            Heat = System.Math.Min(MaxHeat * 0.99f, Heat + MaxHeat * EnergyDischargeRules.ChainReactionHeat);
         }
 
         // --- What holding the heat still gives --------------------------------------------------
@@ -374,28 +529,10 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Núcleo Inestable (Overcharge): the hotter you run, the harder you hit. (The old
-            // tree's; it goes when the tree is rebuilt -- holding heat should give little.)
-            if (HasEnergy("Overcharge"))
+            // Lingering Charge: for 3 seconds after the ray, energy shots hit 15% harder.
+            if (ChargedTicks > 0)
             {
-                damage += HeatPercent / 100f * 0.20f;
-            }
-        }
-
-        public override void ModifyWeaponCrit(Item item, ref float crit)
-        {
-            if (!IsActiveEnergyGunner() ||
-                !IsEnergyWeapon(item) ||
-                !item.DamageType
-                    .CountsAsClass(DamageClass.Ranged))
-            {
-                return;
-            }
-
-            // (The old tree's; it goes when the tree is rebuilt.)
-            if (Zone == 2 && HasEnergy("Particle Beam"))
-            {
-                crit += 8f;
+                damage += EnergyDischargeRules.LingeringChargeDamage;
             }
         }
 
@@ -411,7 +548,7 @@ namespace Eternia.Content.Players
                 return 1f;
             }
 
-            return 1f + EnergyDischargeRules.FireRateBonus(HeatPercent, EnergyDischargeRules.HotPercent);
+            return 1f + EnergyDischargeRules.FireRateBonus(HeatPercent, hotFrom);
         }
 
         public override void OnHitNPCWithProj(
@@ -436,14 +573,9 @@ namespace Eternia.Content.Players
             }
         }
 
-        // Conductores de Plasma (Plasma Reactor): in the critical zone, shots pierce,
-        // burn and grow. Read by EnergyGunnerGlobalProjectile. (The old tree's.)
-        public bool ConductorsOfPlasma =>
-            IsActiveEnergyGunner() && Zone == 2 && HasEnergy("Plasma Reactor");
-
         // Only real energy weapons heat. The pre-Hardmode prototypes and any vanilla gun stay
         // cold, so a promoted Energy Gunner feeds the Discharge purely with the energy arsenal.
-        private static bool IsEnergyWeapon(Item item)
+        public static bool IsEnergyWeapon(Item item)
         {
             return item.ModItem is
                 Content.Items.Weapons.Ranger.IEnergyWeapon;

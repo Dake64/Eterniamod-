@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Energy Gunner, paso 2: la rama Energy (19 nodos + MELTDOWN)
+
+- Objetivo: el paso 2 del diseño (`docs/energy-gunner-discharge.md`, sección 4).
+- Archivos principales: `Content/Passives/PassiveRegistry.cs`, `Content/Players/EterniaStatsPlayer.cs`,
+  `Content/Players/EnergyShooterPlayer.cs` (`ApplyBranch`), `Content/Progression/EnergyDischargeRules.cs`
+  (cifras de la rama, `ReleaseFor`, `BurnFor`, `Total` con la Sobrecarga ya decidida),
+  `Content/Projectiles/Ranger/EnergyDischarge.cs` (banderas), `Content/Globals/EnergyGunnerGlobalProjectile.cs`,
+  `Content/UI/EnergyHeatUI.cs`, `Content/Players/KeystonePlayer.cs` (solo un comentario).
+- Cambios:
+  - La rama Energy son 19 nodos escritos hasta la keystone, cada uno con un bono para cualquier
+    Ranger y un cambio de la Descarga para el Energy Gunner; la keystone es **MELTDOWN** (al 100 %
+    el arma no se bloquea: sale sola una Descarga gratis que siempre es Sobrecarga; sigue quemando).
+  - Se retiran con reembolso Energy Core, Plasma Reactor, Ion Surge, Fusion Cannon, Overload,
+    Particle Beam, Reactor Core y Overcharged Core (`RetiredPassives`); Overcharge, que comparte
+    nombre con un nodo de Infinity, se quita solo si no tienes Long Burn (`RewrittenKeystones`).
+  - El nodo 16 del diseño (Residual Charge) se llama **Lingering Charge**: el otro nombre ya era
+    de Infinity.
+  - `EnergyGunnerGlobalProjectile` deja los "Plasma Conductors" viejos (atravesar y quemar en la
+    zona crítica) y agranda un cuarto los disparos de Lingering Charge.
+  - La barra pone sus marcas justo en el porcentaje del jugador (25 % con Capacitor, 85 % con Red Zone).
+- Verificacion: compila; 187/187 pruebas (nueva `EnergyBranchSourceSmokeTest`, que compara carta y
+  código nodo por nodo; al día `EnergyDischargeRulesSmokeTest`, `EnergyGunnerTemperatureSourceSmokeTest`,
+  `PassiveRuntimeEffectsSourceSmokeTest`, `PassiveTreeDepthSourceSmokeTest`). No se ha jugado.
+- Pendientes/riesgos: `PENDIENTES_Y_RIESGOS.md` (la rama sin jugar, Pressure Valve en
+  multijugador, Overcharge con Long Burn).
+
 ## 2026-12-05 - Energy Gunner, paso 1: la Descarga (D-051)
 
 - Objetivo: el primer paso del Energy Gunner que el dueño diseñó en cuatro rondas de `/grill-me`

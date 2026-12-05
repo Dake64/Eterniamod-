@@ -23,7 +23,8 @@ $newNodes = @(
     "Berserk Momentum", "Undying Wrath",
     "Crushing Blows", "Overwhelming Force",
     # Ranger
-    "Ion Surge", "Fusion Cannon",
+    # (Ion Surge / Fusion Cannon were the Energy branch's; it was written to the keystone on
+    #  2026-12-05 and its nodes are pinned by EnergyBranchSourceSmokeTest.)
     "Piercing Shot", "Storm of Arrows",
     "Hair Trigger", "Bullet Storm",
     "Battle Hymn", "Grand Finale",
@@ -82,11 +83,13 @@ $expectedCounts = @{
     # Bastion, the Retaliation, the reflect) replaced the generated path filler after Last
     # Bastion, so that branch too is hand-written to the keystone.
     "List<PassiveNode> WarriorPassives"  = 81
-    # Ranger = Energy(8) + Bow(19, written to the keystone in the Archer pass on 2026-10-02: eleven
-    #          authored hunt nodes replaced the generated path filler after Volley) + Gun(19, written to the
-    #          keystone in the Gunslinger pass on 2026-10-07: eleven weak point nodes replaced the
-    #          generated path filler after Executioner) + Music(8) = 54.
-    "List<PassiveNode> RangerPassives"   = 54
+    # Ranger = Energy(19, written to the keystone in the Energy Gunner pass on 2026-12-05: the
+    #          Discharge's nineteen nodes replaced the old eight) + Bow(19, written to the keystone in
+    #          the Archer pass on 2026-10-02: eleven authored hunt nodes replaced the generated path
+    #          filler after Volley) + Gun(19, written to the keystone in the Gunslinger pass on
+    #          2026-10-07: eleven weak point nodes replaced the generated path filler after
+    #          Executioner) + Music(8) = 65.
+    "List<PassiveNode> RangerPassives"   = 65
     # Mage = Elemental(19: Flux/Momentum Shift/Grand Attunement + the five elements' three
     #        nodes each, one branch since 2026-09-19, + Primordial Tide, the Ultimate's node
     #        that replaced the path node on 2026-09-24) + Curse(19, written to the keystone in

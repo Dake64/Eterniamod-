@@ -43,7 +43,14 @@ Diseñado con el dueño en cuatro rondas de `/grill-me` (respuestas: "si a todo"
 
 Los 8 nodos de antes (Energy Core, Overcharge, Plasma Reactor, Ion Surge, Fusion Cannon,
 Overload, Particle Beam, Reactor Core) y la keystone **Overcharged Core** se retiran y devuelven
-sus puntos (`PassiveRegistry.RetiredPassives`).
+sus puntos (`PassiveRegistry.RetiredPassives`). **Overcharge** es especial: la rama Infinity
+tiene un nodo con el mismo nombre (cuesta 6, tras Long Burn), y la partida guarda una sola lista
+de nombres. Si lo tienes **sin** Long Burn, era el de Energy: se quita y te devuelve 1 punto
+(`RewrittenKeystones`). Si lo tienes **con** Long Burn, es el de Infinity y se queda.
+
+El nodo 16 se iba a llamar Residual Charge, pero ese nombre ya lo usa la rama Infinity: se llama
+**Lingering Charge**. Cada carta dice primero lo que da a cualquier Ranger y luego, tras
+"Energy Gunner:", lo que hace con la Descarga.
 
 | # | Nodo | Coste | Para cualquier Ranger | Energy Gunner |
 |---|---|---|---|---|
@@ -62,11 +69,15 @@ sus puntos (`PassiveRegistry.RetiredPassives`).
 | 13 | Plasma Conduits | 5 | +5 penetración | El rayo atraviesa bloques |
 | 14 | Emergency Vent | 6 | +20 vida | Un sobrecalentamiento libera el arma un 25 % antes |
 | 15 | Overload Coil | 6 | +5 % daño | La Sobrecarga pega x1,75, no x1,5 |
-| 16 | Residual Charge | 6 | +4 % crítico | 3 s tras una Descarga, tus disparos de energía pegan +15 % |
+| 16 | Lingering Charge | 6 | +4 % crítico | 3 s tras el rayo, tus disparos de energía pegan +15 % (y salen un cuarto más grandes, para que se vea) |
 | 17 | Burning Ground | 7 | +5 % daño | La línea de fuego dura y quema el doble |
-| 18 | Pressure Valve | 7 | +20 vida | Un sobrecalentamiento hace estallar a los enemigos cercanos |
-| 19 | Twin Coils | 7 | +5 % daño | La Descarga lanza un segundo rayo fino a otro enemigo cercano |
-| ★ | **MELTDOWN** | 8 | — | Al 100 %, en vez de bloquearse, sale sola una Descarga gratis a x1,5; la quemadura te sigue doliendo |
+| 18 | Pressure Valve | 7 | +20 vida | Un sobrecalentamiento golpea a los enemigos a menos de 14 casillas por un 10 % de lo que guardaba el calor |
+| 19 | Twin Coils | 7 | +5 % daño | La Descarga lanza un segundo rayo fino (mitad de ancho, no sigue al cursor) al enemigo más cercano que esté a 10° o más del primero, por un 40 % de cada golpe |
+| ★ | **MELTDOWN** | 8 | — | Al 100 %, en vez de bloquearse, sale sola una Descarga gratis que **siempre** es Sobrecarga (aunque aún no hayas matado a Plantera), con su línea ardiendo; la quemadura te sigue doliendo |
+
+Las cifras de cada carta viven en `EnergyDischargeRules` (sección "THE ENERGY BRANCH") y la
+prueba `tests/EnergyBranchSourceSmokeTest.ps1` comprueba carta por carta que el código hace lo
+que dice.
 
 ## 5. Armaduras (tres sets de hardmode)
 
@@ -140,13 +151,26 @@ descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en e
      "DISCHARGE 306" u "OVERLOAD 459" con lo que pagará.
    - El cuerpo: vapor desde el 40 %, chispas desde el 70 %, chispas rojas y luz en la línea roja
      (con un anillo y un sonido al llegar). Solo lo ve el dueño: el calor no viaja por red.
-   - Los 8 nodos viejos siguen haciendo lo suyo hasta el paso 2.
+   - (Los 8 nodos viejos siguieron haciendo lo suyo hasta el paso 2.)
    - Archivos: `Content/Progression/EnergyDischargeRules.cs` (las reglas y cifras),
      `Content/Projectiles/Ranger/EnergyDischarge.cs` (el rayo; su dibujo sale de
      `tools/gen_bolts.ps1`), `EnergyShooterPlayer.cs`, `EnergyHeatUI.cs`. Pruebas:
      `EnergyDischargeRulesSmokeTest.ps1` (nueva) y `EnergyGunnerTemperatureSourceSmokeTest.ps1`
      (reescrita).
-2. El árbol (sección 4).
+2. El árbol (sección 4). **Programado el 2026-12-05 (compila y pasan las pruebas; sin jugar).**
+   Cómo quedó:
+   - Los 19 nodos y MELTDOWN, como en la sección 4. Lo que da a cualquier Ranger está en
+     `EterniaStatsPlayer`; lo de la Descarga, en `EnergyShooterPlayer.ApplyBranch`, que lee los
+     nodos cada fotograma y solo si eres Energy Gunner.
+   - Las marcas de la barra se mueven con los nodos: la dorada al 25 % con Capacitor y la roja al
+     85 % con Red Zone. Ahora caen justo en su porcentaje, no al borde de un segmento.
+   - El rayo lleva banderas para los nodos (ancho, fuego, atravesar bloques, línea ardiendo
+     doble, rayo fino).
+   - Se quitó el efecto de "Plasma Conductors" de los nodos viejos (los disparos que atravesaban
+     y quemaban en la zona crítica). Ese archivo ahora agranda los disparos de Lingering Charge.
+   - Pruebas: `EnergyBranchSourceSmokeTest.ps1` (nueva); se pusieron al día
+     `EnergyDischargeRulesSmokeTest`, `EnergyGunnerTemperatureSourceSmokeTest`,
+     `PassiveRuntimeEffectsSourceSmokeTest` y `PassiveTreeDepthSourceSmokeTest` (Ranger: 65 nodos).
 3. Las tres armaduras.
 4. La familia de accesorios.
 5. Las 21 firmas, la Energy Sidearm y la ventana de daño.

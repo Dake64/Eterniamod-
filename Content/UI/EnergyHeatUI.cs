@@ -79,9 +79,11 @@ namespace Eternia.Content.UI
             // SETTINGS
             // =============================================
 
-            // THE DISCHARGE (D-051): the bar reads the heat as a charge. A gold mark at 30% (the
-            // Discharge is ready), the RED LINE at 90% (bright once Plantera has fallen: a Discharge
-            // past it is an OVERLOAD), and the label says what the next Discharge would pay.
+            // THE DISCHARGE (D-051): the bar reads the heat as a charge. A gold mark where the
+            // Discharge is ready (EnergyDischargeRules.ReadyPercent, 30%; Capacitor 25%), the RED
+            // LINE (RedLinePercent, 90%; Red Zone 85% -- bright once Plantera has fallen: a Discharge
+            // past it is an OVERLOAD), and the label says what the next Discharge would pay. The
+            // marks sit exactly at their percent, between or inside the segments.
             int totalSegments = 10;
 
             int filledSegments =
@@ -95,11 +97,8 @@ namespace Eternia.Content.UI
                 Eternia.Content.Progression.MechanicTier.Current() >=
                 Eternia.Content.Progression.MechanicTier.Deepened;
 
-            int readyMark =
-                (int)(Eternia.Content.Progression.EnergyDischargeRules.ReadyPercent / 10f);
-
-            int redMark =
-                (int)(Eternia.Content.Progression.EnergyDischargeRules.RedLinePercent / 10f);
+            float readyAt = energyPlayer.ReadyPercent;
+            float redAt = energyPlayer.RedLine;
 
             // =============================================
             // DRAW SEGMENTS
@@ -139,32 +138,10 @@ namespace Eternia.Content.UI
                     float pct = (i + 0.5f) / totalSegments * 100f;
 
                     color =
-                        i >= redMark ? (redLineOpen ? Color.OrangeRed : Color.Orange) :
+                        pct >= redAt ? (redLineOpen ? Color.OrangeRed : Color.Orange) :
                         pct >= Eternia.Content.Progression.EnergyDischargeRules.CriticalPercent ? Color.Orange :
-                        i >= readyMark ? Color.Cyan :
+                        pct >= readyAt ? Color.Cyan :
                         new Color(70, 130, 150);
-                }
-
-                // =========================================
-                // MARKS (30% ready, 90% the red line)
-                // =========================================
-
-                if (i == readyMark || i == redMark)
-                {
-                    Rectangle marker =
-                        new Rectangle(
-                            x - 1,
-                            y - 4,
-                            2,
-                            22
-                        );
-
-                    spriteBatch.Draw(
-                        texture,
-                        marker,
-                        i == readyMark ? Color.Gold :
-                        redLineOpen ? Color.Red : Color.Red * 0.35f
-                    );
                 }
 
                 // =========================================
@@ -182,6 +159,13 @@ namespace Eternia.Content.UI
                     segment,
                     EterniaUI.Border * 0.45f);
             }
+
+            // =============================================
+            // MARKS (ready, the red line), at their percent
+            // =============================================
+
+            DrawMark(spriteBatch, texture, drawPos, totalSegments, readyAt, Color.Gold);
+            DrawMark(spriteBatch, texture, drawPos, totalSegments, redAt, redLineOpen ? Color.Red : Color.Red * 0.35f);
 
             // =============================================
             // LABEL: what the next Discharge would pay
@@ -225,6 +209,14 @@ namespace Eternia.Content.UI
             );
 
             return true;
+        }
+
+        // A thin upright mark at a percent of the bar (each segment is 10%, 11 px with its gap).
+        private static void DrawMark(SpriteBatch spriteBatch, Texture2D texture, Vector2 drawPos, int segments, float percent, Color color)
+        {
+            int x = (int)(drawPos.X + percent / 100f * segments * 11f) - 1;
+
+            spriteBatch.Draw(texture, new Rectangle(x, (int)drawPos.Y - 4, 2, 22), color);
         }
     }
 }

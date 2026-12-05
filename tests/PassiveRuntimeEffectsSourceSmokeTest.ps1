@@ -8,9 +8,11 @@ $stats = Get-Content -Raw $statsPath
 $necro = Get-Content -Raw $necroPath
 
 $expectedPassives = @(
-    "Energy Core",
-    "Overcharge",
-    "Plasma Reactor",
+    # (The old Energy nodes -- Energy Core, Overcharge, Plasma Reactor -- were retired on
+    #  2026-12-05 with the Discharge's branch; EnergyBranchSourceSmokeTest pins the new 19.)
+    "Heat Sink",
+    "Scorch",
+    "Twin Coils",
     "Bow Precision",
     "Eagle Eye",
     "Hunter Instinct",

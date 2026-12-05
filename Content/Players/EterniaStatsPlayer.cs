@@ -356,19 +356,103 @@ namespace Eternia.Content.Players
             // RANGER PASSIVES
             // =====================================================
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Energy Core"))
+            // The Energy branch (2026-12-05, the Energy Gunner pass, D-051): the plain Ranger share
+            // of each node. Their other half -- the turn of the Discharge each one gives the Energy
+            // Gunner -- is read by name in EnergyShooterPlayer.ApplyBranch. (The old eight nodes are
+            // retired; "Overcharge" below, in the Mage's block, is the Infinity branch's own.)
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Heat Sink"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Capacitor"))
+            {
+                Player.GetAttackSpeed(DamageClass.Ranged) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Focused Lens"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 10f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Thermal Feedback"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Overclock"))
+            {
+                Player.GetAttackSpeed(DamageClass.Ranged) += 0.08f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Refractory Lining"))
+            {
+                Player.statDefense += 6;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Expanded Core"))
             {
                 Player.GetDamage(DamageClass.Ranged) += 0.05f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Overcharge"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Scorch"))
             {
-                Player.GetCritChance(DamageClass.Ranged) += 8f;
+                Player.GetCritChance(DamageClass.Ranged) += 10f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Plasma Reactor"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Afterglow"))
             {
-                Player.GetDamage(DamageClass.Ranged) += 0.12f;
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Long Exposure"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Chain Reaction"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Red Zone"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Plasma Conduits"))
+            {
+                Player.GetArmorPenetration(DamageClass.Ranged) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Emergency Vent"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Overload Coil"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Lingering Charge"))
+            {
+                Player.GetCritChance(DamageClass.Ranged) += 4f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Burning Ground"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Pressure Valve"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Twin Coils"))
+            {
+                Player.GetDamage(DamageClass.Ranged) += 0.05f;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Bow Precision"))
@@ -416,16 +500,6 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Generic) += 0.05f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Ion Surge"))
-            {
-                Player.GetDamage(DamageClass.Ranged) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Fusion Cannon"))
-            {
-                Player.GetCritChance(DamageClass.Ranged) += 10f;
-            }
-
             if (HasActivePassive(soulPlayer.ActiveSoul, "Piercing Shot"))
             {
                 Player.GetArmorPenetration(DamageClass.Ranged) += 5;
@@ -454,21 +528,6 @@ namespace Eternia.Content.Players
             if (HasActivePassive(soulPlayer.ActiveSoul, "Grand Finale"))
             {
                 Player.GetDamage(DamageClass.Generic) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Overload"))
-            {
-                Player.GetDamage(DamageClass.Ranged) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Particle Beam"))
-            {
-                Player.GetCritChance(DamageClass.Ranged) += 10f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Reactor Core"))
-            {
-                Player.GetAttackSpeed(DamageClass.Ranged) += 0.06f;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Marksman"))

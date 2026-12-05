@@ -91,8 +91,10 @@ namespace Eternia.Content.Players
                     break;
 
                 case "Energy":
-                    Player.GetDamage(DamageClass.Ranged) += 0.22f;
-                    Player.GetCritChance(DamageClass.Ranged) -= 12f;
+                    // MELTDOWN is held by EnergyShooterPlayer: at 100% heat the weapon does not lock,
+                    // the heat leaves by itself as a free Overload. It was OVERCHARGED CORE until
+                    // 2026-12-05: +22% ranged damage for -12% ranged crit, and nothing in it touched
+                    // the heat.
                     break;
                 case "Bow":
                     // LEGEND OF THE HUNT: handled by ArcherPlayer (every eighth Perfect Shot is a

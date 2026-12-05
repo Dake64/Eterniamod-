@@ -22,7 +22,11 @@ namespace Eternia.Content.Projectiles.Ranger
     //   ai[0]  the ray's ticks
     //   ai[1]  the heat it spent, in percent (how hard it lands: the flash, the shake, the sound)
     //   ai[2]  flags: 1 = an OVERLOAD (from Plantera, at the red line: its line keeps burning after
-    //          the ray, ScorchTicks), 2 = it SWEEPS toward the cursor (from the Moon Lord)
+    //          the ray, ScorchTicks), 2 = it SWEEPS toward the cursor (from the Moon Lord), and the
+    //          Energy branch's: 4 a third wider (Focused Lens), 8 sets foes on fire (Scorch),
+    //          16 through walls (Plasma Conduits), 32 the burning line twice as long and hot
+    //          (Burning Ground), 64 the thin second ray (Twin Coils: half as wide, no line, it does
+    //          not hold the gunner's arm)
     //
     // The owner aims and strikes; every client draws it from the same ai[] and the owner's centre,
     // and the owner syncs the direction while it sweeps (netUpdate). velocity is only the ray's
@@ -31,6 +35,11 @@ namespace Eternia.Content.Projectiles.Ranger
     {
         public const int OverloadFlag = 1;
         public const int SweepFlag = 2;
+        public const int WideFlag = 4;
+        public const int FireFlag = 8;
+        public const int ConduitsFlag = 16;
+        public const int BurningGroundFlag = 32;
+        public const int ThinFlag = 64;
 
         private const int Frames = 4;
         private const float Muzzle = 20f;
@@ -47,9 +56,24 @@ namespace Eternia.Content.Projectiles.Ranger
 
         private int RayTicks => Math.Max(1, (int)Projectile.ai[0]);
         private float HeatSpent => Projectile.ai[1];
-        private bool Overload => ((int)Projectile.ai[2] & OverloadFlag) != 0;
-        private bool Sweeps => ((int)Projectile.ai[2] & SweepFlag) != 0;
+        private int Flags => (int)Projectile.ai[2];
+        private bool Overload => (Flags & OverloadFlag) != 0;
+        private bool Sweeps => (Flags & SweepFlag) != 0;
+        private bool Fire => (Flags & FireFlag) != 0;
+        private bool Conduits => (Flags & ConduitsFlag) != 0;
+        private bool BurningGround => (Flags & BurningGroundFlag) != 0;
+        private bool Thin => (Flags & ThinFlag) != 0;
         private bool Scorching => age >= RayTicks;
+
+        private float WidthMult =>
+            ((Flags & WideFlag) != 0 ? EnergyDischargeRules.FocusedLensWidth : 1f) * (Thin ? 0.5f : 1f);
+
+        // An Overload's line keeps burning after the ray (Burning Ground: twice as long). The thin
+        // second ray never leaves one.
+        private int ScorchLife =>
+            Overload && !Thin
+                ? (int)(EnergyDischargeRules.ScorchTicks * (BurningGround ? EnergyDischargeRules.BurningGroundMult : 1f))
+                : 0;
 
         // How far the ray reaches this tick (it stops at walls).
         private float Length
@@ -91,7 +115,7 @@ namespace Eternia.Content.Projectiles.Ranger
                 return;
             }
 
-            int life = RayTicks + (Overload ? EnergyDischargeRules.ScorchTicks : 0);
+            int life = RayTicks + ScorchLife;
 
             if (age >= life)
             {
@@ -119,14 +143,27 @@ namespace Eternia.Content.Projectiles.Ranger
                     dir = turned;
                 }
 
-                // The ray stays in the gunner's hands: it moves with them and holds their arm out.
+                // The ray stays in the gunner's hands: it moves with them and holds their arm out
+                // (the thin second ray leaves the arm to the first).
                 Projectile.velocity = dir;
                 Projectile.Center = owner.MountedCenter + dir * Muzzle;
-                owner.ChangeDir(dir.X >= 0f ? 1 : -1);
-                owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, dir.ToRotation() - MathHelper.PiOver2);
 
-                Collision.LaserScan(Projectile.Center, dir, EnergyDischargeRules.RayWidth, EnergyDischargeRules.RayLength, Samples);
-                Length = (Samples[0] + Samples[1] + Samples[2]) / 3f;
+                if (!Thin)
+                {
+                    owner.ChangeDir(dir.X >= 0f ? 1 : -1);
+                    owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, dir.ToRotation() - MathHelper.PiOver2);
+                }
+
+                // It stops at the first wall (Plasma Conduits: it goes through them).
+                if (Conduits)
+                {
+                    Length = EnergyDischargeRules.RayLength;
+                }
+                else
+                {
+                    Collision.LaserScan(Projectile.Center, dir, EnergyDischargeRules.RayWidth * WidthMult, EnergyDischargeRules.RayLength, Samples);
+                    Length = (Samples[0] + Samples[1] + Samples[2]) / 3f;
+                }
 
                 if (age == 0)
                 {
@@ -136,8 +173,9 @@ namespace Eternia.Content.Projectiles.Ranger
             else if (age == RayTicks && Projectile.owner == Main.myPlayer)
             {
                 // The OVERLOAD's line keeps burning where the ray was: a tenth of a strike, every
-                // half second, to whatever stands on it.
-                Projectile.damage = Math.Max(1, (int)Math.Round(Projectile.damage * EnergyDischargeRules.ScorchShare));
+                // half second, to whatever stands on it (Burning Ground: twice that).
+                float share = EnergyDischargeRules.ScorchShare * (BurningGround ? EnergyDischargeRules.BurningGroundMult : 1f);
+                Projectile.damage = Math.Max(1, (int)Math.Round(Projectile.damage * share));
                 Projectile.localNPCHitCooldown = EnergyDischargeRules.ScorchHitTicks;
             }
 
@@ -158,6 +196,13 @@ namespace Eternia.Content.Projectiles.Ranger
 
             float spent = MathHelper.Clamp(HeatSpent / 100f, 0.3f, 1.2f);
             Color color = Overload ? OverloadColor : RayColor;
+
+            // The thin second ray leaves its own small spark; the press is the first ray's.
+            if (Thin)
+            {
+                ParticleBursts.Sparks(Projectile.Center, color, 5, 2.5f);
+                return;
+            }
 
             ParticleBursts.Flash(Projectile.Center, color, 1, Overload ? 5 : 3, 14);
             ParticleBursts.Ring(Projectile.Center, color, 6f, 24f + 30f * spent, 20, 2);
@@ -215,7 +260,7 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Vector2 dir = Projectile.velocity.SafeNormalize(Vector2.UnitX);
-            float width = EnergyDischargeRules.RayWidth * (Scorching ? 0.6f : 1f);
+            float width = EnergyDischargeRules.RayWidth * WidthMult * (Scorching ? 0.6f : 1f);
             float point = 0f;
 
             return Collision.CheckAABBvLineCollision(
@@ -224,12 +269,25 @@ namespace Eternia.Content.Projectiles.Ranger
                 width, ref point);
         }
 
+        // OnHitNPC runs where the hit is decided: on the owner's client.
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            // Chain Reaction: a foe the Discharge kills gives back some heat (the player checks the node).
+            if (target.life <= 0)
+            {
+                Main.player[Projectile.owner].GetModPlayer<Players.EnergyShooterPlayer>().OnDischargeKill();
+            }
+
             if (Scorching)
             {
                 target.AddBuff(BuffID.OnFire, 240);
                 return;
+            }
+
+            // Scorch: the ray sets what it hits on fire.
+            if (Fire)
+            {
+                target.AddBuff(BuffID.OnFire, EnergyDischargeRules.ScorchBurnTicks);
             }
 
             if (!Main.dedServ)
@@ -263,13 +321,13 @@ namespace Eternia.Content.Projectiles.Ranger
             {
                 float swell = MathHelper.Clamp(age / 5f, 0.3f, 1f);
                 float fade = MathHelper.Clamp((RayTicks - age) / 8f, 0.15f, 1f);
-                thickness = swell * fade;
+                thickness = swell * fade * WidthMult;
                 body = (Overload ? OverloadColor : RayColor) with { A = 0 };
                 core = Color.White with { A = 0 };
             }
             else
             {
-                float left = 1f - (age - RayTicks) / (float)EnergyDischargeRules.ScorchTicks;
+                float left = 1f - (age - RayTicks) / (float)Math.Max(1, ScorchLife);
                 thickness = 0.35f + 0.08f * (float)Math.Sin(age * 0.6f);
                 body = OverloadColor with { A = 0 } * (0.6f * left);
                 core = new Color(255, 200, 120, 0) * (0.5f * left);
