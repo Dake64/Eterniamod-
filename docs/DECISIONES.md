@@ -60,6 +60,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 - **D-021** · 2026-10-07 · El Gunner se rehízo como Gunslinger: puntos débiles que solo él ve y
   Dead Eye en la Q. Los 3 Ranger no se solapan. *Por qué:* diseño del dueño; el Momentum y un
   Dead Eye que se disparaba solo no convencían.
+- **D-051** · 2026-12-05 · El Energy Gunner: la **Temperatura se gasta**. Disparar armas de
+  energía calienta; la Q es la **Descarga**, un rayo que atraviesa en línea, más fuerte cuanto
+  más calor tenías, y deja el calor en 0 (mínimo 30 %, sin enfriamiento fijo). Mantener el calor
+  da poco (solo cadencia); sobrecalentarse sigue doliendo y bloquea. Escalones: Muro = la
+  Descarga; Plantera = la **línea roja** (Descarga al 90 %+ = Sobrecarga, x1,5 y fuego en el
+  suelo); Moon Lord = sin bloqueo y el rayo se barre con el cursor. Keystone **MELTDOWN**. Solo
+  las armas de energía calientan, sin candado. Diseño completo: `docs/energy-gunner-discharge.md`.
+  *Por qué:* el calor de antes era un termostato (quedarse en 70-99 % siempre); ahora cada ciclo
+  es una decisión: descargar ya o arriesgarse a llegar a la línea roja. Elegido por el dueño en
+  cuatro rondas de `/grill-me` ("si a todo", "siii esta bien").
 
 ## Progresión y balance
 

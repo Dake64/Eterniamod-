@@ -1194,8 +1194,8 @@ Mods: {
 				DisplayName: Laser Rifle
 				Tooltip:
 					'''
-					Start of Hardmode. Your first energy weapon. Firing builds Temperature; run
-					hot for bonus damage, fire rate and crit - but do not overheat.
+					Start of Hardmode. Your first energy weapon. An Energy Gunner's shots build
+					heat that keeps their damage - spend it with the Discharge before it overheats.
 					'''
 			}
 
@@ -2904,6 +2904,7 @@ Mods: {
 			OverloadDrop.DisplayName: Mana Drop
 			OverloadDropBolt.DisplayName: Mana Drop Bolt
 			WeakPointBurst.DisplayName: Weak Point Burst
+			EnergyDischarge.DisplayName: Discharge
 		}
 
 		DamageClasses: {

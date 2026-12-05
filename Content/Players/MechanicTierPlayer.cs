@@ -56,9 +56,11 @@ namespace Eternia.Content.Players
 
             // --- RANGER ----------------------------------------------------------------
 
-            var energy = Player.GetModPlayer<EnergyShooterPlayer>();
-            energy.AccCoolRateMult += gain;
-            energy.AccHeatPerShotMult *= slower;
+            // The Discharge pays more (its tiers also open the RED LINE at Plantera and, at the Moon
+            // Lord, a ray that lasts longer, follows the cursor and an overheat that never locks:
+            // EnergyDischargeRules). Until 2026-12-05 the heat vented faster and built slower here,
+            // which only made the heat a smaller thing to spend.
+            Player.GetModPlayer<EnergyShooterPlayer>().AccDischargePower += power;
 
             var archer = Player.GetModPlayer<ArcherPlayer>();
             archer.AccFocusRegenMult += gain;

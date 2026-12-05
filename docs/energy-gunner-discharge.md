@@ -1,0 +1,154 @@
+# Energy Gunner: la Temperatura que se gasta (diseño, 2026-12-05)
+
+Diseñado con el dueño en cuatro rondas de `/grill-me` (respuestas: "si a todo" tres veces y
+"siii esta bien"). Decisión: **D-051**. Se programa en la 0.10, en los pasos del final.
+
+## 0. Por qué se rehace
+
+- **Antes:** disparar calentaba el arma. De 40 a 70 % daba +10 % de daño y cadencia; de 70 a
+  99 %, +20 % y críticos; al 100 % se sobrecalentaba (30 de daño verdadero, fuego, bloqueo).
+- **El problema:** la mejor jugada era siempre la misma: quedarse entre 70 y 99 %. Un
+  termostato, sin decisiones (el mismo fallo que el Momentum del viejo Gunner).
+- **No tenía habilidad en la Q**, ni escalera de armaduras (solo Reactor Suit), ni familia de
+  accesorios completa, y su rama eran 8 nodos de "+stat + un detalle".
+
+## 1. Las reglas
+
+1. **Solo las armas de energía calientan** (las 21 del mod y la Energy Sidearm). Las armas de
+   vanilla y las del Gunslinger no. No hay candado: puedes llevar cualquier arma.
+2. **La Q es la DESCARGA:** todo tu calor sale como un **rayo** que atraviesa enemigos en línea
+   durante cerca de un segundo. Más calor = más fuerte. El calor queda en 0.
+3. **Mínimo 30 %** de calor para descargar. **Sin enfriamiento fijo**: el coste es el calor.
+4. **Mantener el calor da poco:** en las zonas calientes, solo **cadencia**. El daño grande está
+   en la Descarga (D-018: gastar da más que sostener).
+5. **Sobrecalentarse sigue siendo el riesgo:** duele y bloquea el arma. Así cada ciclo es una
+   decisión: "¿descargo ya al 85 % o aprieto hasta el 95 % y me arriesgo?".
+
+## 2. Lo que crece con cada jefe (los escalones de siempre)
+
+| Escalón | Qué trae |
+|---|---|
+| Muro (Awakened) | La Descarga. Sobrecalentado: bloqueado hasta enfriarse al 30 % |
+| Plantera (Deepened) | **La línea roja:** una Descarga al **90 %+** es una **Sobrecarga**: x1,5 y su línea se queda ardiendo 3 s donde pasó el rayo. Sobrecalentado: se libera al 60 % |
+| Moon Lord (Perfected) | Sobrecalentarse **ya no bloquea** (ventila al 40 % y sigues; aún duele). La Descarga dura más y se **barre con el cursor** |
+
+## 3. Cómo se nota (los tres sitios)
+
+- **Números:** la barra de calor con una marca al **30 %** ("lista") y la **línea roja al 90 %**;
+  la lectura dice cuánto pegará la próxima Descarga.
+- **Cuerpo:** el arma suelta vapor y chispas cada vez más fuertes al calentarse.
+- **Golpe:** el rayo, con un destello y un temblor que crecen con el calor gastado.
+
+## 4. La rama Energy (19 nodos + MELTDOWN)
+
+Los 8 nodos de antes (Energy Core, Overcharge, Plasma Reactor, Ion Surge, Fusion Cannon,
+Overload, Particle Beam, Reactor Core) y la keystone **Overcharged Core** se retiran y devuelven
+sus puntos (`PassiveRegistry.RetiredPassives`).
+
+| # | Nodo | Coste | Para cualquier Ranger | Energy Gunner |
+|---|---|---|---|---|
+| 1 | Heat Sink | 1 | +4 % daño a distancia | El calor espera 1 s más antes de enfriarse |
+| 2 | Capacitor | 1 | +4 % cadencia | La Descarga está lista desde el 25 %, no el 30 % |
+| 3 | Focused Lens | 2 | +10 % crítico | El rayo es un tercio más ancho |
+| 4 | Thermal Feedback | 2 | +6 % daño | Tus disparos calientan un 15 % más |
+| 5 | Overclock | 3 | +8 % cadencia | El bono de la zona caliente empieza en el 30 %, no el 40 % |
+| 6 | Refractory Lining | 3 | +6 defensa | Sobrecalentarte te quema un tercio menos |
+| 7 | Expanded Core | 3 | +5 % daño | +20 de calor máximo |
+| 8 | Scorch | 4 | +10 % crítico | La Descarga prende fuego 4 s |
+| 9 | Afterglow | 4 | +5 % daño | La Descarga te deja al 15 %, no en 0 |
+| 10 | Long Exposure | 4 | +5 % daño | El rayo dura un tercio más |
+| 11 | Chain Reaction | 5 | +20 vida | Cada enemigo que mata la Descarga devuelve 10 % de calor |
+| 12 | Red Zone | 5 | +4 % crítico | La línea roja empieza en el 85 % (desde Plantera) |
+| 13 | Plasma Conduits | 5 | +5 penetración | El rayo atraviesa bloques |
+| 14 | Emergency Vent | 6 | +20 vida | Un sobrecalentamiento libera el arma un 25 % antes |
+| 15 | Overload Coil | 6 | +5 % daño | La Sobrecarga pega x1,75, no x1,5 |
+| 16 | Residual Charge | 6 | +4 % crítico | 3 s tras una Descarga, tus disparos de energía pegan +15 % |
+| 17 | Burning Ground | 7 | +5 % daño | La línea de fuego dura y quema el doble |
+| 18 | Pressure Valve | 7 | +20 vida | Un sobrecalentamiento hace estallar a los enemigos cercanos |
+| 19 | Twin Coils | 7 | +5 % daño | La Descarga lanza un segundo rayo fino a otro enemigo cercano |
+| ★ | **MELTDOWN** | 8 | — | Al 100 %, en vez de bloquearse, sale sola una Descarga gratis a x1,5; la quemadura te sigue doliendo |
+
+## 5. Armaduras (tres sets de hardmode)
+
+| Etapa | Set | Idea del dibujo | Bono (a afinar en el paso 3) |
+|---|---|---|---|
+| Inicio de hardmode | **Coilwright** (nuevo) | gafas, bobinas de cobre en los hombros, cristales de energía | algo que ayude a aprender el ciclo de calor |
+| Tras los mecánicos | **Reactor Suit** (existe) | el de ahora | potencia la Descarga |
+| Tras Golem | **Fusion Exo** (nuevo) | casco cerrado con visor, placas, materiales marcianos | ensancha la línea roja |
+
+## 6. Accesorios (la familia del reactor)
+
+Coolant Rig → Heat Sink Array → Refractory Plating, más una pieza nueva para la Descarga:
+**Capacitor Bank** (+daño de la Descarga). Se funden por pasos hasta el **Covenant of the
+Reactor**, que se une al **Eternal Sight** y rechaza los otros dos covenants de Ranger.
+**Refractory Plating** ya no anula el daño del sobrecalentamiento: lo **reduce a la mitad**
+(si no costara nada, siempre llenarías al 100 %).
+
+## 7. El arsenal: las 21 firmas (y la Energy Sidearm)
+
+Se quedan las 21 armas (quitarlas rompería partidas y recetas). Cada una entre **0,85x y 1x**
+de la vanilla de su etapa (la prueba `EnergyDpsSourceSmokeTest` pasa a esa ventana), y cada una
+con su firma:
+
+| Etapa | Arma | Firma |
+|---|---|---|
+| Promoción | Energy Sidearm | Arma de energía de verdad: sin munición, poco calor; suena al llegar al 30 % |
+| Inicio HM | Laser Rifle | Línea firme: su calor por disparo no cambia; su Descarga dura un tercio más |
+| Inicio HM | Pulse SMG | Ráfaga fría: tras 1 s de fuego seguido, cada disparo calienta la mitad |
+| Inicio HM | Plasma Carbine | Balas calientes: desde el 40 %, queman 2 s |
+| Inicio HM | Beam Pistol | Punta de lanza: cada enemigo que atraviesa le da +1 de calor |
+| Inicio HM | Railgun Mk II | Peso muerto: calienta mucho; desde el 60 % empuja y atraviesa el doble |
+| Tras mecánicos | Plasma Shotgun | A quemarropa: a menos de 6 bloques los perdigones estallan también sobre el blanco (+25 %) |
+| Tras mecánicos | Tesla Cannon | Arco extra: desde el 70 %, su rayo salta a un enemigo más |
+| Tras mecánicos | Ion Rifle | Carga iónica: cada acierto suma +3 % de daño recibido de tus armas de energía (hasta 5, 4 s) |
+| Tras mecánicos | Photon Blaster | Empuje fotónico: su retroceso crece con el calor |
+| Tras mecánicos | Hyper Beam | Haz sostenido: su Descarga ya se barre con el cursor antes del Moon Lord |
+| Tras mecánicos | Pulse Accelerator | Acelera: +2 % de cadencia por disparo seguido, hasta +20 %; vuelve a 0 al descargar |
+| Tras mecánicos | Quantum Rifle | Salto cuántico: 1 de cada 5 disparos golpea dos veces |
+| Tras mecánicos | Arc Cannon | Electrifica: sus arcos quitan 8 de defensa 4 s |
+| Tras Plantera | Fusion Rifle | Corre caliente: calienta un 30 % más, pero pasada la línea roja pega +25 % |
+| Tras Plantera | Neutron Launcher | Gravedad: su bola atrae un poco a los enemigos cercanos |
+| Tras Plantera | Nova Cannon | Nova: su explosión golpea también al blanco, por un tercio |
+| Tras Moon Lord | Celestial Beam | Lluvia de estrellas: cada 8 disparos cae una estrella sobre el blanco |
+| Tras Moon Lord | Antimatter Cannon | Aniquilación: su explosión crece con el calor |
+| Tras Moon Lord | Eternia Reactor Cannon | Reactor gemelo: su Descarga lanza dos rayos |
+| Tras Moon Lord | Singularity Rifle | Singularidad: cada 5 disparos abre un pozo que atrae 1 s |
+| Tras Moon Lord | Stellar Railgun | Estela estelar: cada disparo deja una estela que golpea otra vez (x0,5) |
+
+## 8. Los números
+
+Por simulación, como las otras subclases: `tools/sim_energy_discharge.ps1` compara "nunca
+descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en el Muro y hasta
++90 % tras el Moon Lord, sin tocar los topes de los jefes.
+
+## 9. Orden de trabajo (un commit por paso, preguntando)
+
+1. La mecánica: la Descarga en la Q, el calor nuevo, la línea roja y los escalones, la barra,
+   el cuerpo y el rayo. **Programado el 2026-12-05 (compila y pasan las pruebas; sin jugar).**
+   Cómo quedó:
+   - Cada disparo de energía suma su calor y **guarda su daño** (el daño del arma con tus bonos,
+     por cada proyectil: la escopeta guarda sus cinco perdigones). Al enfriarse, lo guardado se
+     enfría en la misma proporción.
+   - La Descarga paga el **30 %** de lo guardado, repartido en 6 golpes (uno cada 10 ticks) a
+     todo lo que toque el rayo: 50 casillas, se para en las paredes. No hace crítico, para que
+     la cifra de la barra sea exacta. Mientras dura, tus armas no disparan (las pociones sí).
+   - Cadencia por calor: +5 % desde el 40 % y +10 % desde el 70 %. Nada de daño ni crítico.
+   - Escalones: Plantera abre la línea roja (x1,5 y la línea ardiendo: un 10 % de un golpe cada
+     medio segundo durante 3 s, con fuego) y la Descarga paga +10 %; el Moon Lord: el rayo dura
+     1,5 s, sigue al cursor, el sobrecalentamiento ventila al 40 % sin bloquear y paga +20 %.
+   - La barra: marca dorada al 30 %, línea roja al 90 % (tenue antes de Plantera) y la lectura
+     "DISCHARGE 306" u "OVERLOAD 459" con lo que pagará.
+   - El cuerpo: vapor desde el 40 %, chispas desde el 70 %, chispas rojas y luz en la línea roja
+     (con un anillo y un sonido al llegar). Solo lo ve el dueño: el calor no viaja por red.
+   - Los 8 nodos viejos siguen haciendo lo suyo hasta el paso 2.
+   - Archivos: `Content/Progression/EnergyDischargeRules.cs` (las reglas y cifras),
+     `Content/Projectiles/Ranger/EnergyDischarge.cs` (el rayo; su dibujo sale de
+     `tools/gen_bolts.ps1`), `EnergyShooterPlayer.cs`, `EnergyHeatUI.cs`. Pruebas:
+     `EnergyDischargeRulesSmokeTest.ps1` (nueva) y `EnergyGunnerTemperatureSourceSmokeTest.ps1`
+     (reescrita).
+2. El árbol (sección 4).
+3. Las tres armaduras.
+4. La familia de accesorios.
+5. Las 21 firmas, la Energy Sidearm y la ventana de daño.
+6. La simulación y los números finales.
+7. La guía (español e inglés), los textos, y marcarla terminada (`ReleaseState`).

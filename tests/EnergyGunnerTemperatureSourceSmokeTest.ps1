@@ -1,196 +1,140 @@
 $ErrorActionPreference = "Stop"
 
+# THE ENERGY GUNNER'S HEAT, wired (2026-12-05, D-051; docs/energy-gunner-discharge.md). Until then
+# this test pinned the old Temperature -- +10%/+20% damage and +10 crit for sitting at 40-70% and
+# 70-99% heat, a thermostat with no decision in it. The owner's redesign: the heat is SPENT. Every
+# shot stores its damage in the heat; the class skill (the DISCHARGE) lets all of it out as a ray;
+# holding the heat gives fire rate only; at 100% the weapon still overheats, burns and locks. The
+# numbers are pinned by EnergyDischargeRulesSmokeTest; this pins that the game uses them.
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$playerPath = Join-Path $repoRoot "Content\Players\EnergyShooterPlayer.cs"
-$globalPath = Join-Path $repoRoot "Content\Globals\EnergyGunnerGlobalProjectile.cs"
-$registryPath = Join-Path $repoRoot "Content\Passives\PassiveRegistry.cs"
 
-foreach ($p in @($playerPath, $globalPath, $registryPath)) {
-    if (-not (Test-Path $p)) {
-        throw "Missing expected file: $p"
-    }
+function Read-Src($rel) {
+    $p = Join-Path $repoRoot $rel
+    if (-not (Test-Path $p)) { throw "Missing expected file: $rel" }
+    return Get-Content -Raw $p
 }
 
-$player = Get-Content -Raw $playerPath
-$global = Get-Content -Raw $globalPath
-$registry = Get-Content -Raw $registryPath
-
-# --- Temperature backbone: heat, ceiling, percent, zones -----------------------
-
-foreach ($member in @("public float Heat", "public bool Overheated", "float MaxHeat", "float HeatPercent", "int Zone")) {
-    if ($player -notmatch [regex]::Escape($member)) {
-        throw "EnergyShooterPlayer should expose '$member' for the temperature mechanic."
-    }
+function Body($src, $name) {
+    return [regex]::Match($src, "(override|public|private) [^\n]*\b$name\([\s\S]+?\n        \}", 'Singleline').Value
 }
 
-# Zone thresholds must be 40% (hot) and 70% (critical).
-if ($player -notmatch "HeatPercent\s*>=\s*70f\s*\?\s*2") {
-    throw "Zone should turn critical (2) at 70% heat."
+$player = Read-Src "Content\Players\EnergyShooterPlayer.cs"
+$global = Read-Src "Content\Globals\EnergyGunnerGlobalProjectile.cs"
+$ray = Read-Src "Content\Projectiles\Ranger\EnergyDischarge.cs"
+$hud = Read-Src "Content\UI\EnergyHeatUI.cs"
+$tierPlayer = Read-Src "Content\Players\MechanicTierPlayer.cs"
+
+# --- The heat and what it holds -----------------------------------------------------------------
+
+foreach ($member in @("public float Heat", "public bool Overheated", "float MaxHeat", "float HeatPercent", "int Zone",
+    "public float StoredDamage", "public int DischargeTicks", "bool DischargeReady", "bool AtRedLine", "int NextDischarge")) {
+    if ($player -notmatch [regex]::Escape($member)) { throw "EnergyShooterPlayer should expose '$member'." }
 }
 
-if ($player -notmatch "HeatPercent\s*>=\s*40f\s*\?\s*1") {
-    throw "Zone should turn hot (1) at 40% heat."
+# The zones come from the rules (40% hot, 70% critical): they only set the fire rate now.
+if ($player -notmatch "HeatPercent >= EnergyDischargeRules\.CriticalPercent \? 2" -or
+    $player -notmatch "HeatPercent >= EnergyDischargeRules\.HotPercent \? 1") {
+    throw "Zone should read its thresholds from EnergyDischargeRules."
 }
 
-# Firing builds heat and overheats at the ceiling.
-if ($player -notmatch "Heat\s*\+=") {
-    throw "Firing a ranged weapon should build heat."
+$canUse = Body $player "CanUseItem"
+if ($canUse -notmatch "HeatPerShot" -or $canUse -notmatch "Heat \+=") { throw "Firing an energy weapon should add its own HeatPerShot." }
+if ($canUse -notmatch "StoredDamage \+= Player\.GetWeaponDamage\(item\) \* System\.Math\.Max\(1, energy\.BoltsPerShot\)") {
+    throw "Every shot should store its damage in the heat, every bolt of it (BoltsPerShot)."
+}
+if ($canUse -notmatch "Player\.whoAmI != Main\.myPlayer") { throw "Only the owner builds heat (a remote copy never decides)." }
+if ($canUse -notmatch "DischargeTicks > 0 && item\.damage > 0\)\s*\{\s*return false;") { throw "While the ray is out, the gunner's weapons should wait." }
+if ($canUse -notmatch "if \(Overheated\)\s*\{\s*return false;") { throw "CanUseItem should block firing while Overheated." }
+if ($canUse -notmatch "Heat >= MaxHeat" -or $canUse -notmatch "Overheat\(\)") { throw "Reaching MaxHeat should trigger Overheat()." }
+
+# What the heat stored cools with it.
+if ((Body $player "PostUpdate") -notmatch "StoredAfterCooling") { throw "As the heat cools, what it stored should cool with it (EnergyDischargeRules.StoredAfterCooling)." }
+
+# --- The overheat: lock, burn, then learn to vent ------------------------------------------------
+
+$overheat = Body $player "Overheat"
+foreach ($need in @("Overheated = true", "Player\.Hurt\(", "BuffID\.OnFire")) {
+    if ($overheat -notmatch $need) { throw "Overheat() should still lock, hurt and burn ($need missing)." }
+}
+if ($player -notmatch "EnergyDischargeRules\.ReleaseAt\(tier\)" -or $player -notmatch "EnergyDischargeRules\.Seizes\(tier\)") {
+    throw "An overheated weapon should free itself where the rules say (30% / 60%; from the Moon Lord it vents to 40% and never locks)."
 }
 
-# Heat is per-weapon: the player reads HeatPerShot off the held energy weapon.
-if ($player -notmatch "HeatPerShot") {
-    throw "EnergyShooterPlayer should read the weapon's HeatPerShot (per-weapon heat)."
+# --- HOLDING the heat gives little: no damage, no crit, fire rate only (D-018) ------------------
+
+if ((Body $player "ModifyWeaponDamage") -match "Zone\s*==\s*[12]") { throw "The zones must not give damage any more: the damage is in the Discharge." }
+if ($player -match "crit\s*\+=\s*10f") { throw "The critical zone must not give +10 crit any more." }
+if ((Body $player "UseSpeedMultiplier") -notmatch "EnergyDischargeRules\.FireRateBonus\(HeatPercent") { throw "The zones should give fire rate only, from EnergyDischargeRules.FireRateBonus." }
+
+# --- THE KEY: the Discharge ---------------------------------------------------------------------
+
+if ($player -notmatch "EterniaKeybinds\.SkillKey\.JustPressed\)\s*\{\s*TryDischarge\(\);") { throw "The class skill key should Discharge." }
+$try = Body $player "TryDischarge"
+foreach ($need in @("DischargeReady", "EnergyDischargeRules\.Total\(StoredDamage", "EnergyDischargeRules\.IsOverload\(", "EnergyDischargeRules\.RayTicksFor\(",
+    "ModContent\.ProjectileType<EnergyDischarge>\(\)", "EnergyDischargeRules\.PerStrike\(total, rayTicks\)", "Heat = 0f;", "StoredDamage = 0f;", "DischargeTicks = rayTicks;")) {
+    if ($try -notmatch $need) { throw "TryDischarge should spend all the heat on the ray ($need missing)." }
+}
+if ($try -notmatch "AccDischargePower") { throw "The Discharge should read the gear's AccDischargePower." }
+if ($player -notmatch "AccDischargePower = 0f;") { throw "AccDischargePower should reset every frame like the other hooks." }
+if ($tierPlayer -notmatch "GetModPlayer<EnergyShooterPlayer>\(\)\.AccDischargePower \+= power;") { throw "Plantera and the Moon Lord should make the Discharge pay more (MechanicTierPlayer)." }
+
+# --- The ray --------------------------------------------------------------------------------------
+
+if (-not (Test-Path (Join-Path $repoRoot "Content\Projectiles\Ranger\EnergyDischarge.png"))) { throw "The ray has no sprite (tools/gen_bolts.ps1 draws it)." }
+foreach ($need in @("Collision\.CheckAABBvLineCollision", "usesLocalNPCImmunity = true", "localNPCHitCooldown = EnergyDischargeRules\.HitTicks",
+    "ShouldUpdatePosition\(\) => false", "Collision\.LaserScan", "Main\.projFrames\[Type\]", "DrawScreenCheckFluff",
+    "EnergyDischargeRules\.ScorchTicks", "EnergyDischargeRules\.ScorchShare", "PunchCameraModifier")) {
+    if ($ray -notmatch $need) { throw "EnergyDischarge is missing '$need'." }
+}
+# Only the owner reads the cursor; everyone else is told by netUpdate.
+if ($ray -notmatch "Sweeps && Projectile\.owner == Main\.myPlayer" -or $ray -notmatch "Projectile\.netUpdate = true") {
+    throw "The Moon Lord's sweep should be turned by the owner and synced."
+}
+if ($ray -notmatch "if \(Main\.dedServ\)\s*\{\s*return;") { throw "The ray's effects are visual: never on a dedicated server." }
+
+# --- The bar ------------------------------------------------------------------------------------
+
+foreach ($need in @("EnergyDischargeRules\.ReadyPercent", "EnergyDischargeRules\.RedLinePercent", "NextDischarge", "AtRedLine", "DischargeReady")) {
+    if ($hud -notmatch $need) { throw "The heat bar should show the Discharge ($need missing)." }
 }
 
-if ($player -notmatch "Heat\s*>=\s*MaxHeat" -or $player -notmatch "Overheat\(\)") {
-    throw "Reaching MaxHeat should trigger Overheat()."
+# --- The old tree still shapes it (until step 2 of the design rebuilds the branch) ---------------
+
+foreach ($node in @("Reactor Core", "Energy Core", "Ion Surge", "Fusion Cannon", "Overload", "Overcharge", "Particle Beam", "Plasma Reactor")) {
+    if ($player -notmatch "HasEnergy\(`"$node`"\)") { throw "Energy node '$node' should still do something until the branch is rebuilt." }
 }
+if ($player -notmatch "ConductorsOfPlasma") { throw "EnergyShooterPlayer should expose ConductorsOfPlasma for plasma-conductor shots." }
 
-# --- Overheat penalty: lockout, true damage, Burning ---------------------------
-
-if ($player -notmatch "Overheated\s*=\s*true") {
-    throw "Overheat() should lock the weapon (Overheated = true)."
-}
-
-if ($player -notmatch "Player\.Hurt\(") {
-    throw "Overheat() should deal self damage."
-}
-
-if ($player -notmatch "BuffID\.OnFire") {
-    throw "Overheat() should inflict Burning (OnFire)."
-}
-
-# CanUseItem must refuse to fire while overheated.
-if ($player -notmatch "if\s*\(Overheated\)\s*[\r\n]+\s*\{\s*[\r\n]+\s*return false;") {
-    throw "CanUseItem should block firing while Overheated."
-}
-
-# Overheated weapon stays locked until it cools to a safe temperature.
-# Base tier still locks until 30% of MaxHeat; the milestone tiers release earlier and
-# eventually vent instead of seizing. 0.3f remains the untiered fallback.
-if ($player -notmatch "MaxHeat\s*\*\s*\(tier >= MechanicTier\.Deepened \? 0\.6f : 0\.3f\)") {
-    throw "An overheated weapon should stay locked until it cools to a safe fraction of MaxHeat."
-}
-
-# --- Zone bonuses: damage / fire-rate / crit -----------------------------------
-
-if ($player -notmatch "Zone\s*==\s*2" -or $player -notmatch "damage\s*\+=\s*0\.20f") {
-    throw "The critical zone should grant +20% damage."
-}
-
-if ($player -notmatch "Zone\s*==\s*1" -or $player -notmatch "damage\s*\+=\s*0\.10f") {
-    throw "The hot zone should grant +10% damage."
-}
-
-if ($player -notmatch "UseSpeedMultiplier" -or $player -notmatch "1\.20f\s*:\s*Zone\s*==\s*1\s*\?\s*1\.10f") {
-    throw "The zones should raise fire rate (+20% critical, +10% hot)."
-}
-
-if ($player -notmatch "crit\s*\+=\s*10f") {
-    throw "The critical zone should grant +10% crit."
-}
-
-# --- Passive tree shaping ------------------------------------------------------
-
-# Every Energy node must actually change the mechanic somewhere in the player.
-$energyNodes = @(
-    "Reactor Core",    # higher ceiling
-    "Energy Core",     # less heat per shot
-    "Ion Surge",       # faster cooling
-    "Fusion Cannon",   # softer overheat self-damage
-    "Overload",        # emergency explosion
-    "Overcharge",      # heat-scaled damage
-    "Particle Beam",   # crit in critical zone
-    "Plasma Reactor"   # plasma conductors
-)
-
-foreach ($node in $energyNodes) {
-    if ($player -notmatch "HasEnergy\(`"$node`"\)") {
-        throw "Energy node '$node' should shape the temperature mechanic in EnergyShooterPlayer."
-    }
-}
-
-# Conductors of Plasma is exposed for the global projectile.
-if ($player -notmatch "ConductorsOfPlasma") {
-    throw "EnergyShooterPlayer should expose ConductorsOfPlasma for plasma-conductor shots."
-}
-
-# --- Marker gating: only real energy weapons build heat --------------------------
+# --- Only real energy weapons heat ---------------------------------------------------------------
 
 $rangerDir = Join-Path $repoRoot "Content\Items\Weapons\Ranger"
-$markerPath = Join-Path $rangerDir "IEnergyWeapon.cs"
-$basePath = Join-Path $rangerDir "EnergyWeapon.cs"
+$marker = Read-Src "Content\Items\Weapons\Ranger\IEnergyWeapon.cs"
+$energyBase = Read-Src "Content\Items\Weapons\Ranger\EnergyWeapon.cs"
 
-if (-not (Test-Path $markerPath)) {
-    throw "Missing IEnergyWeapon marker interface."
-}
+if ($player -notmatch "item\.ModItem\s+is\s*[\r\n]?\s*Content\.Items\.Weapons\.Ranger\.IEnergyWeapon") { throw "IsEnergyWeapon should test for the IEnergyWeapon marker." }
+if ($energyBase -notmatch "EnergyWeapon\s*:\s*ModItem\s*,\s*IEnergyWeapon") { throw "EnergyWeapon base should implement IEnergyWeapon." }
+if ($marker -notmatch "float\s+HeatPerShot" -or $marker -notmatch "int\s+BoltsPerShot") { throw "IEnergyWeapon should declare HeatPerShot and BoltsPerShot." }
+if ($energyBase -notmatch "public int BoltsPerShot => ShotCount;") { throw "EnergyWeapon should report its ShotCount as BoltsPerShot (a shotgun stores every pellet)." }
 
-if (-not (Test-Path $basePath)) {
-    throw "Missing EnergyWeapon base class."
-}
-
-# The player only heats up for IEnergyWeapon items.
-if ($player -notmatch "IsEnergyWeapon\(item\)") {
-    throw "EnergyShooterPlayer should gate the temperature mechanic on IsEnergyWeapon(item)."
-}
-
-if ($player -notmatch "item\.ModItem\s+is\s*[\r\n]?\s*Content\.Items\.Weapons\.Ranger\.IEnergyWeapon") {
-    throw "IsEnergyWeapon should test for the IEnergyWeapon marker."
-}
-
-# The HM energy base opts in; the pre-HM prototypes deliberately do NOT.
-$energyBase = Get-Content -Raw $basePath
-if ($energyBase -notmatch "EnergyWeapon\s*:\s*ModItem\s*,\s*IEnergyWeapon") {
-    throw "EnergyWeapon base should implement IEnergyWeapon."
-}
-
-# The interface declares per-weapon heat, and the base exposes it.
-$marker = Get-Content -Raw $markerPath
-if ($marker -notmatch "float\s+HeatPerShot") {
-    throw "IEnergyWeapon should declare HeatPerShot (per-weapon heat)."
-}
-
-if ($energyBase -notmatch "HeatPerShot") {
-    throw "EnergyWeapon base should expose HeatPerShot."
-}
-
-# Every Hardmode energy weapon sets its own heat -> at least the full roster's worth.
-$heatOverrides =
-    ([regex]::Matches(
-        (Get-ChildItem -Path $rangerDir -Filter *.cs | Get-Content -Raw | Out-String),
-        "override\s+float\s+HeatPerShot")).Count
-
-if ($heatOverrides -lt 20) {
-    throw "Expected the full energy arsenal to each define HeatPerShot (found $heatOverrides)."
-}
+$heatOverrides = ([regex]::Matches(
+    (Get-ChildItem -Path $rangerDir -Filter *.cs | Get-Content -Raw | Out-String),
+    "override\s+float\s+HeatPerShot")).Count
+if ($heatOverrides -lt 20) { throw "Expected the full energy arsenal to each define HeatPerShot (found $heatOverrides)." }
 
 foreach ($proto in @(
     "CoilPistol", "SparkCarbine", "ElectromagneticRifle", "ExperimentalPlasmaShotgun",
     "TeslaRepeater", "PulseLauncher", "UnstablePlasmaCannon", "ExperimentalPhotonRifle",
     "RailgunPrototype")) {
-    $protoPath = Join-Path $rangerDir "$proto.cs"
-    if (-not (Test-Path $protoPath)) {
-        throw "Missing pre-Hardmode prototype: $proto."
-    }
-    $protoSrc = Get-Content -Raw $protoPath
+    $protoSrc = Read-Src "Content\Items\Weapons\Ranger\$proto.cs"
     # Check the class declaration, not comments -- prototypes explain they are NOT energy weapons.
-    if ($protoSrc -match "class\s+$proto\s*:[^\{]*IEnergyWeapon") {
-        throw "Prototype '$proto' must NOT implement IEnergyWeapon (no Temperature pre-Hardmode)."
-    }
+    if ($protoSrc -match "class\s+$proto\s*:[^\{]*IEnergyWeapon") { throw "Prototype '$proto' must NOT implement IEnergyWeapon (no heat pre-Hardmode)." }
 }
 
-# --- Global projectile: plasma conductors --------------------------------------
+# --- Global projectile: plasma conductors (the old tree's) ---------------------------------------
 
-if ($global -notmatch "ConductorsOfPlasma") {
-    throw "EnergyGunnerGlobalProjectile should read ConductorsOfPlasma."
-}
+if ($global -notmatch "ConductorsOfPlasma") { throw "EnergyGunnerGlobalProjectile should read ConductorsOfPlasma." }
+if ($global -notmatch "penetrate\s*\+=" -or $global -notmatch "scale\s*\*=") { throw "Plasma conductors should make critical-zone shots pierce more and grow." }
+if ($global -notmatch "BuffID\.OnFire") { throw "Plasma-conductor shots should burn what they hit." }
 
-if ($global -notmatch "penetrate\s*\+=" -or $global -notmatch "scale\s*\*=") {
-    throw "Plasma conductors should make critical-zone shots pierce more and grow."
-}
-
-if ($global -notmatch "BuffID\.OnFire") {
-    throw "Plasma-conductor shots should burn what they hit."
-}
-
-Write-Host "Energy Gunner temperature source smoke test passed."
+Write-Host "Energy Gunner heat source smoke test passed."

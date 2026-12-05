@@ -73,8 +73,8 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 2. ~~Guardar en git la preparación de la 0.9~~ **HECHO (2026-12-05):** commit `4647150` y push.
 3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
    (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
-4. **Después,** la siguiente subclase: **Energy Gunner** (recomendado), diseñada primero con
-   `/grill-me`.
+4. **En curso: el Energy Gunner** (D-051, `docs/energy-gunner-discharge.md`). Diseño cerrado;
+   paso 1 de 7 (la mecánica) programado y sin jugar. Siguiente: el paso 2, el árbol.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -196,6 +196,16 @@ Detalle en `change-log.md`.
     un escudo, un guantelete o un bastón).
 - **Estado:** compila; 185/185 pruebas. **Sin ver en el juego.** Se abrió la 0.10 con ellos y
   se guardó en un commit (el dueño: "si a todo").
-- **Siguiente:** diseñar el Energy Gunner con el dueño (`/grill-me`). Ronda 1 respondida: se
-  queda la Temperatura, pero como algo que se GASTA (la Q la cobra); el calor solo con las armas
-  de energía, sin candado; pasada completa como el Gunslinger; el nombre se queda.
+- **El Energy Gunner, diseñado** con el dueño en cuatro rondas de `/grill-me` ("si a todo" tres
+  veces y "siii esta bien"): **D-051** y `docs/energy-gunner-discharge.md`. El calor se GASTA:
+  cada disparo guarda su daño en el calor y la Q (la **Descarga**) lo suelta todo como un rayo.
+  Siete pasos, un commit por paso.
+- **Paso 1 (la mecánica) programado:** la Descarga, el calor que guarda daño, la cadencia como
+  único premio por mantenerlo, la línea roja y la Sobrecarga (Plantera), el rayo que sigue al
+  cursor y el sobrecalentamiento sin bloqueo (Moon Lord), la barra con su lectura, el cuerpo
+  (vapor, chispas) y los textos del Despertar y del panel. Detalle en la sección 9 del diseño.
+  **Compila y pasan las pruebas, pero no se ha jugado.**
+- **Quedan con textos del calor viejo** hasta su paso: el Reactor Suit (paso 3), los accesorios
+  y el tónico Coolant Draught (paso 4) y los tooltips de las armas (paso 5).
+- **Siguiente:** que el dueño pruebe la Descarga en el juego (pasos en la conversación) y el
+  paso 2, el árbol (19 nodos + MELTDOWN).

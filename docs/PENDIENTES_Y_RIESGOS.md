@@ -55,8 +55,20 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción"). OJO: desde el
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
-- **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). Siguiente recomendada: Energy
-  Gunner. Falta la respuesta del dueño y diseñarla con `/grill-me`.
+- **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). **En curso: el Energy
+  Gunner** (D-051, diseñado con el dueño el 2026-12-05; paso 1 de 7 programado).
+- **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05). Mirar: que el rayo
+  salga recto de la mano y se pare en las paredes; que la cifra de la barra coincida con el daño
+  (6 golpes iguales a un enemigo quieto, menos su defensa); que las armas no disparen mientras
+  dura; la Sobrecarga y su línea ardiendo tras Plantera; el barrido con el cursor tras el Moon
+  Lord; y en multijugador, que el otro jugador vea el rayo y su giro.
+- **P2 · Energy Gunner, textos del calor viejo** hasta su paso: el bono del Reactor Suit ("Live
+  in the critical zone", paso 3); Coolant Rig, Heat Sink Array, Refractory Plating, el tónico
+  Coolant Draught (anula el daño del sobrecalentamiento: con la Descarga eso deja llenar al 100 %
+  gratis; paso 4) y los tooltips del Pulse Accelerator, el Singularity Rifle y otros (paso 5).
+- **P3 · Energy Gunner, el cuerpo solo lo ve el dueño:** el calor no viaja por red, así que el
+  vapor y las chispas del arma no se ven en la copia de otro jugador (el rayo sí). Si se quiere,
+  sincronizar el porcentaje de calor con `SendClientChanges`.
 - ~~**P2 · Yoyo Master:** renombrar su nodo "Weakpoint Detection"~~ **RESUELTO (2026-12-05):**
   ahora es **Taut String**. Una partida que lo compró con el nombre viejo lo conserva con el nuevo
   (`PassiveRegistry.RenamedPassives`, al cargar; sin reembolso y sin romper la cadena).
@@ -126,7 +138,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Decisiones que esperan al dueño
 
-- ¿Le entramos al **Energy Gunner** como siguiente subclase?
+- ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.
 - **Puntos por nivel:** ¿se ajustan a lo que dicen las simulaciones?
 - **Armas de puño:** ¿pasada de balance contra vanilla?
 - **Keystones:** ¿el +25 se queda?

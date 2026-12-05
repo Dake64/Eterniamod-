@@ -10,17 +10,20 @@ using Eternia.Content.Projectiles.Ranger;
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Base for every Hardmode energy weapon. These run on the integrated reactor -- no ammo.
-    // Firing builds Temperature (handled by EnergyShooterPlayer, which reads HeatPerShot); the
-    // hotter the weapon the bigger the bonus, until it overheats. Implementing IEnergyWeapon is
-    // what opts a weapon into the mechanic, so the pre-Hardmode prototypes (plain guns) stay out.
+    // Firing builds HEAT and stores the shot's damage in it (EnergyShooterPlayer, which reads
+    // HeatPerShot and BoltsPerShot); the Energy Gunner spends it all with the DISCHARGE (D-051),
+    // and overheats if it never does. Implementing IEnergyWeapon is what opts a weapon into the
+    // mechanic, so the pre-Hardmode prototypes (plain guns) stay out.
     //
     // Subclasses tune behaviour through the knobs below instead of each rewriting Shoot:
-    //   HeatPerShot     -- Temperature per shot (distinct per weapon; that is the whole point)
+    //   HeatPerShot     -- heat per shot (distinct per weapon; that is the whole point)
     //   EnergyProjectile-- which bolt to fire (straight / plasma / chain / homing)
     //   Pierce, ShotCount, SpreadDegrees, ProjScale -- shape the volley
     public abstract class EnergyWeapon : ModItem, IEnergyWeapon
     {
         public virtual float HeatPerShot => 6f;
+
+        public int BoltsPerShot => ShotCount;
 
         protected virtual int Pierce => 1;
         protected virtual int ShotCount => 1;

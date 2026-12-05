@@ -107,7 +107,25 @@ $sprites = @(
  @{ n='EnergyPlasmaBolt'; dir=(Join-Path $proj 'Ranger'); w=9; h=9; frames=4; outline='C8A080'; noRim=@('core','halo')
     draw={ param($g,$s,$f) $hr=4.4; $cr=@(1.6,2.1,2.6,2.1)[$f]
       Ellipse $g 4.5 4.5 $hr $hr 'halo'; Ellipse $g 4.5 4.5 3.2 3.2 'body'; Ellipse $g 4.5 4.5 $cr $cr 'core' }
-    pal=@{ halo='FFE8D0'; body=(Tone 'FFF0E0' 0.2 0.2); core='FFFFFF' } }, @{ n='ConstellationArrow'; dir=(Join-Path $proj 'Ranger'); w=9; h=20; frames=4; outline='B8A060'; noRim=@('core','star')
+    pal=@{ halo='FFE8D0'; body=(Tone 'FFF0E0' 0.2 0.2); core='FFFFFF' } },
+ # THE DISCHARGE (2026-12-05, D-051): not a bolt but one SEGMENT of the Energy Gunner's ray, seen
+ # side-on -- a brightness map (dim haze at the edges, a white core) that EnergyDischarge tints
+ # (cyan, red for an Overload) and tiles end to end along the ray. Everything glows, so nothing has
+ # an outline (an outline would draw a seam every 32 px); every wobble repeats within the 16 columns
+ # so the tiles meet. Four frames: the bright band ripples and two sparks crackle at its edge.
+ @{ n='EnergyDischarge'; dir=(Join-Path $proj 'Ranger'); w=16; h=11; frames=4; outline='3A4A55'; noRim=@('haze','glow','bright','core','spark')
+    draw={ param($g,$s,$f)
+      for ($x=0;$x -lt 16;$x++) {
+        $wg = [int][Math]::Round(0.9*[Math]::Sin(2*[Math]::PI*$x/16 + $f*[Math]::PI/2))
+        $wb = [Math]::Max(0,[int][Math]::Round([Math]::Sin(2*[Math]::PI*$x/8 + $f*[Math]::PI/2)))
+        Box $g $x 1 $x 9 'haze'
+        Box $g $x (5-3-$wg) $x (5+3+$wg) 'glow'
+        Box $g $x (5-1-$wb) $x (5+1+$wb) 'bright'
+        Px $g $x 5 'core' }
+      $sparks = @(@(@(3,0),@(11,10)),@(@(7,10),@(14,0)),@(@(1,10),@(9,0)),@(@(5,0),@(13,10)))[$f]
+      foreach ($p in $sparks) { Px $g $p[0] $p[1] 'spark' } }
+    pal=@{ haze='3A4A55'; glow='7890A0'; bright='C0D8E8'; core='FFFFFF'; spark='E8F4FF' } },
+ @{ n='ConstellationArrow'; dir=(Join-Path $proj 'Ranger'); w=9; h=20; frames=4; outline='B8A060'; noRim=@('core','star')
     draw={ param($g,$s,$f) $k=@(1.0,0.7,1.0,1.2)[$f]
       Seg $g 4.5 5 4.5 18.6 1.4 'shaft'
       Poly $g @(4.5,(4.4-4.2*$k),(4.5+1.7*$k),(4.4-0.8*$k),(4.5+4.5*$k),4.4,(4.5+1.7*$k),(4.4+0.8*$k),4.5,(4.4+4.2*$k),(4.5-1.7*$k),(4.4+0.8*$k),(4.5-4.5*$k),4.4,(4.5-1.7*$k),(4.4-0.8*$k)) 'star'

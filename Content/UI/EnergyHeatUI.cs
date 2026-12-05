@@ -79,6 +79,9 @@ namespace Eternia.Content.UI
             // SETTINGS
             // =============================================
 
+            // THE DISCHARGE (D-051): the bar reads the heat as a charge. A gold mark at 30% (the
+            // Discharge is ready), the RED LINE at 90% (bright once Plantera has fallen: a Discharge
+            // past it is an OVERLOAD), and the label says what the next Discharge would pay.
             int totalSegments = 10;
 
             int filledSegments =
@@ -87,6 +90,16 @@ namespace Eternia.Content.UI
                     / energyPlayer.MaxHeat)
                     * totalSegments
                 );
+
+            bool redLineOpen =
+                Eternia.Content.Progression.MechanicTier.Current() >=
+                Eternia.Content.Progression.MechanicTier.Deepened;
+
+            int readyMark =
+                (int)(Eternia.Content.Progression.EnergyDischargeRules.ReadyPercent / 10f);
+
+            int redMark =
+                (int)(Eternia.Content.Progression.EnergyDischargeRules.RedLinePercent / 10f);
 
             // =============================================
             // DRAW SEGMENTS
@@ -121,20 +134,22 @@ namespace Eternia.Content.UI
 
                 if (filled)
                 {
-                    // Cool below 40%, hot 40-70%, searing 70-99%.
+                    // Dim below the Discharge, cyan once it is ready, orange where it turns
+                    // critical, red at the red line.
                     float pct = (i + 0.5f) / totalSegments * 100f;
 
                     color =
-                        pct >= 70f ? Color.OrangeRed :
-                        pct >= 40f ? Color.Orange :
-                        Color.Cyan;
+                        i >= redMark ? (redLineOpen ? Color.OrangeRed : Color.Orange) :
+                        pct >= Eternia.Content.Progression.EnergyDischargeRules.CriticalPercent ? Color.Orange :
+                        i >= readyMark ? Color.Cyan :
+                        new Color(70, 130, 150);
                 }
 
                 // =========================================
-                // ZONE THRESHOLD MARKS (40% Hot, 70% Critical)
+                // MARKS (30% ready, 90% the red line)
                 // =========================================
 
-                if (i == 4 || i == 7)
+                if (i == readyMark || i == redMark)
                 {
                     Rectangle marker =
                         new Rectangle(
@@ -147,7 +162,8 @@ namespace Eternia.Content.UI
                     spriteBatch.Draw(
                         texture,
                         marker,
-                        i == 7 ? Color.Red : Color.Gold
+                        i == readyMark ? Color.Gold :
+                        redLineOpen ? Color.Red : Color.Red * 0.35f
                     );
                 }
 
@@ -168,7 +184,7 @@ namespace Eternia.Content.UI
             }
 
             // =============================================
-            // ZONE LABEL
+            // LABEL: what the next Discharge would pay
             // =============================================
 
             string zoneText;
@@ -179,23 +195,25 @@ namespace Eternia.Content.UI
                 zoneText = "OVERHEAT";
                 zoneColor = Color.Red;
             }
+            else if (energyPlayer.DischargeTicks > 0)
+            {
+                zoneText = "DISCHARGING";
+                zoneColor = Color.White;
+            }
+            else if (energyPlayer.AtRedLine)
+            {
+                zoneText = $"OVERLOAD {energyPlayer.NextDischarge}";
+                zoneColor = Color.OrangeRed;
+            }
+            else if (energyPlayer.DischargeReady)
+            {
+                zoneText = $"DISCHARGE {energyPlayer.NextDischarge}";
+                zoneColor = Color.Cyan;
+            }
             else
             {
-                switch (energyPlayer.Zone)
-                {
-                    case 2:
-                        zoneText = $"CRITICAL {(int)energyPlayer.HeatPercent}%";
-                        zoneColor = Color.OrangeRed;
-                        break;
-                    case 1:
-                        zoneText = $"HOT {(int)energyPlayer.HeatPercent}%";
-                        zoneColor = Color.Orange;
-                        break;
-                    default:
-                        zoneText = $"STABLE {(int)energyPlayer.HeatPercent}%";
-                        zoneColor = Color.Cyan;
-                        break;
-                }
+                zoneText = $"HEAT {(int)energyPlayer.HeatPercent}%";
+                zoneColor = new Color(120, 170, 190);
             }
 
             EterniaUI.DrawText(

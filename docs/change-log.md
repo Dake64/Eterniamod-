@@ -17,6 +17,34 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Energy Gunner, paso 1: la Descarga (D-051)
+
+- Objetivo: el primer paso del Energy Gunner que el dueño diseñó en cuatro rondas de `/grill-me`
+  (`docs/energy-gunner-discharge.md`): el calor deja de ser un termostato y se GASTA.
+- Archivos principales: `Content/Progression/EnergyDischargeRules.cs` (nuevo, sin Terraria),
+  `Content/Projectiles/Ranger/EnergyDischarge.cs` (nuevo, el rayo) y su PNG (`tools/gen_bolts.ps1`),
+  `Content/Players/EnergyShooterPlayer.cs`, `Content/UI/EnergyHeatUI.cs`, `IEnergyWeapon.cs`
+  (+`BoltsPerShot`), `EnergyWeapon.cs`, `MechanicTierPlayer.cs`, `AwakeningCeremony.cs`,
+  `SoulUI.cs`, el tooltip del Laser Rifle y el nombre del rayo en `en-US.hjson`.
+- Cambios:
+  - Cada disparo de un arma de energía guarda su daño (`Player.GetWeaponDamage` x proyectiles) en
+    el calor; al enfriarse, lo guardado baja en la misma proporción.
+  - La Q (desde el 30 %) suelta un rayo de 50 casillas que dura 1 s (1,5 s tras el Moon Lord) y
+    paga el 30 % de lo guardado en 6 golpes; el calor queda en 0. Sin crítico, para que la cifra
+    de la barra sea exacta. Mientras dura, las armas no disparan.
+  - Mantener el calor ya no da daño ni crítico: solo cadencia (+5 % desde 40 %, +10 % desde 70 %).
+  - Escalones: Plantera abre la línea roja (al 90 %+ la Descarga es una Sobrecarga, x1,5, y su
+    línea arde 3 s) y libera el arma al 60 %; el Moon Lord: el rayo sigue al cursor y el
+    sobrecalentamiento ventila al 40 % sin bloquear. `MechanicTierPlayer` ya no enfría más rápido
+    ni calienta menos: la Descarga paga +10 % / +20 %.
+  - La barra marca el 30 % y la línea roja (90 %) y dice cuánto pagará la próxima Descarga.
+  - El cuerpo: vapor, chispas, chispas rojas y luz en la línea roja; solo en el cliente del dueño.
+  - Los 8 nodos viejos siguen haciendo lo suyo hasta el paso 2.
+- Verificacion: compila; 186/186 pruebas (nueva `EnergyDischargeRulesSmokeTest`, reescrita
+  `EnergyGunnerTemperatureSourceSmokeTest`). No se ha jugado.
+- Pendientes/riesgos: `PENDIENTES_Y_RIESGOS.md` (la Descarga sin jugar, los textos del calor viejo
+  en armadura, accesorios, tónico y armas, el cuerpo invisible para otros jugadores).
+
 ## 2026-12-05 - Arreglos pequeños tras la 0.9; se abre la 0.10
 
 - Objetivo: el punto 3 de "qué sigue" ("si haz los arreglos del punto 3"): cuatro pendientes que

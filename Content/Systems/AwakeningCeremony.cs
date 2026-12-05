@@ -170,9 +170,9 @@ namespace Eternia.Content.Systems
                     new Color(255, 170, 220)),
 
                 // RANGER
-                "Energy Gunner" => ("TEMPERATURE",
-                    "Ride the red. Overheat and it burns you.",
-                    "Firing raises Heat: hotter hits harder, but overheat and the weapon burns you.",
+                "Energy Gunner" => ("THE DISCHARGE",
+                    "The heat is your ammunition. Spend it.",
+                    "Energy weapons build HEAT, and the heat keeps the damage of every shot. From 30%, press {KEY} to DISCHARGE: all of it leaves as a ray that pierces everything in its line. Holding the heat only quickens your fire -- and at 100% the weapon overheats, burns you and locks.",
                     new Color(120, 230, 255)),
                 "Archer" => ("THE HUNT",
                     "Mark the prey. Then let the hawk see.",
@@ -260,7 +260,9 @@ namespace Eternia.Content.Systems
                 "Necromancer" => $"Your undead reserve {slower}% less of your life.",
 
                 // RANGER
-                "Energy Gunner" => $"Your weapons vent {gain}% faster and each shot heats {slower}% less.",
+                "Energy Gunner" => final
+                    ? $"THE REACTOR NEVER SEIZES: an overheat no longer locks your weapon -- it vents to 40% and you keep firing (it still burns). The Discharge lasts half again as long and FOLLOWS YOUR CURSOR, and it pays {power}% more."
+                    : $"THE RED LINE: a Discharge at 90% heat or more is an OVERLOAD -- half again as strong, and its line keeps burning. An overheat now frees your weapon at 60%, and the Discharge pays {power}% more.",
                 "Archer" => $"Your HAWK'S EYE lasts {window} longer and its Perfect Shots hit {power}% harder; Concentration charges {gain}% faster and drops {slower}% slower.",
                 "Gunslinger" => final
                     ? $"WEAK POINT III: a foe's attack points become WINDOWS that open when it shoots -- hit one as its ring touches it for a COUNTERSHOT. Dead Eye rests six seconds, your verbs last {window} longer and your points scar {slower}% shorter."

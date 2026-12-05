@@ -1038,7 +1038,7 @@ namespace Eternia.Content.UI
                 "Stunner" => "Charge melee to stun on hit",
                 "Archer" => "Mark your prey; at a full bar, the Hawk's Eye",
                 "Gunslinger" => "Shoot the weak points; Dead Eye calls the shot",
-                "Energy Gunner" => "Ride the 70-99% heat zone; don't overheat",
+                "Energy Gunner" => "Build heat, then spend it all on the Discharge",
                 "Virtuoso" => "Play note melodies for buffs",
                 "Elementalist" => "One element, the chain you fed, and the missiles its Link infuses",
                 "Cursed Mage" => "Corruption: power and poison, and the Burst that unleashes it",
@@ -1156,7 +1156,11 @@ namespace Eternia.Content.UI
                         var eg = player.GetModPlayer<EnergyShooterPlayer>();
                         return eg.Overheated
                             ? "Heat: OVERHEATED"
-                            : $"Heat {(int)eg.HeatPercent}% ({(eg.Zone == 2 ? "critical" : eg.Zone == 1 ? "hot" : "stable")})";
+                            : eg.AtRedLine
+                                ? $"Heat {(int)eg.HeatPercent}% (OVERLOAD {eg.NextDischarge})"
+                                : eg.DischargeReady
+                                    ? $"Heat {(int)eg.HeatPercent}% (DISCHARGE {eg.NextDischarge})"
+                                    : $"Heat {(int)eg.HeatPercent}%";
                     case "Virtuoso":
                         return $"Notes {player.GetModPlayer<VirtuosoPlayer>().Notes.Count}/3";
 
