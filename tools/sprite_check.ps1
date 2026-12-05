@@ -5,6 +5,7 @@
 #   tools\sprite_check.ps1 -Path Content\Items\Weapons\Ranger\Revolver.png -Vanilla Revolver
 #   tools\sprite_check.ps1 -Path Content\Items\Weapons\Ranger -Vanilla FlintlockPistol,Megashark
 #   tools\sprite_check.ps1 -Path Content\Items\Weapons\Ranger\Revolver.png -Vanilla 2269
+#   tools\sprite_check.ps1 -Path Content\Projectiles\Summoner\LeatherWhipProjectile.png -Vanilla Projectile_841
 #
 # For every sprite it measures, on the ART grid (one art pixel = one 2x2 block):
 #   - the 2x2 rule (every block one colour);
@@ -256,27 +257,32 @@ $vanillaEntries = @()
 if ($Vanilla.Count -gt 0) {
   if (-not (Test-Path $TerrariaImages)) { throw "Terraria images not found at $TerrariaImages; set TERRARIA_IMAGES." }
   $Vanilla = @($Vanilla | ForEach-Object { $_ -split ',' } | Where-Object { $_ -ne '' })
-  $ids = [ordered]@{}
-  $names = @($Vanilla | Where-Object { $_ -notmatch '^\d+$' })
-  foreach ($v in $Vanilla) { if ($v -match '^\d+$') { $ids["Item_$v"] = [int]$v } }
+  # label -> texture name. An item by its ItemID name or number; any other texture by its file
+  # name (Projectile_841, NPC_4, Buff_1: the whips' segments, the bosses' frames, the buff icons).
+  $tex = [ordered]@{}
+  $names = @($Vanilla | Where-Object { $_ -notmatch '^\d+$' -and $_ -notmatch '^[A-Za-z]+_\d+$' })
+  foreach ($v in $Vanilla) {
+    if ($v -match '^\d+$') { $tex["Item_$v ($v)"] = "Item_$v" }
+    elseif ($v -match '^[A-Za-z]+_\d+$') { $tex[$v] = $v }
+  }
   if ($names.Count -gt 0) {
     foreach ($line in (Invoke-Xnbdump (@('--itemid') + $names))) {
-      if ("$line" -match '^(\w+) (\d+)$') { $ids[$matches[1]] = [int]$matches[2] }
-      elseif ("$line" -match '^(\w+) \?$') { throw "No vanilla item is called '$($matches[1])' (use its ItemID name, e.g. FlintlockPistol)." }
+      if ("$line" -match '^(\w+) (\d+)$') { $tex["$($matches[1]) ($($matches[2]))"] = "Item_$($matches[2])" }
+      elseif ("$line" -match '^(\w+) \?$') { throw "No vanilla item is called '$($matches[1])' (use its ItemID name, e.g. FlintlockPistol, or a texture name like Projectile_841)." }
     }
   }
   $work = Join-Path $env:TEMP 'eternia_vanilla'; New-Item -ItemType Directory -Force $work | Out-Null
   $toDecode = @()
-  foreach ($id in $ids.Values) {
-    $src = Join-Path $TerrariaImages "Item_$id.xnb"
+  foreach ($t in $tex.Values) {
+    $src = Join-Path $TerrariaImages "$t.xnb"
     if (-not (Test-Path $src)) { throw "No texture $src" }
-    if (-not (Test-Path (Join-Path $work "Item_$id.rgba"))) { Copy-Item $src (Join-Path $work "Item_$id.xnb") -Force; $toDecode += (Join-Path $work "Item_$id.xnb") }
+    if (-not (Test-Path (Join-Path $work "$t.rgba"))) { Copy-Item $src (Join-Path $work "$t.xnb") -Force; $toDecode += (Join-Path $work "$t.xnb") }
   }
   if ($toDecode.Count -gt 0) { Invoke-Xnbdump $toDecode | Out-Null }
-  foreach ($k in $ids.Keys) {
-    $img = Read-Rgba (Join-Path $work "Item_$($ids[$k])")
+  foreach ($k in $tex.Keys) {
+    $img = Read-Rgba (Join-Path $work $tex[$k])
     $art = To-Art $img
-    $vanillaEntries += @{ Name = "$k ($($ids[$k]))"; Img = $img; Art = $art; M = (Measure-Art $art); Vanilla = $true; Warn = @() }
+    $vanillaEntries += @{ Name = $k; Img = $img; Art = $art; M = (Measure-Art $art); Vanilla = $true; Warn = @() }
   }
 }
 $ref = if ($vanillaEntries.Count -gt 0) { $vanillaEntries[0] } else { $null }

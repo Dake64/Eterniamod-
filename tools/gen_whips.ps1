@@ -25,7 +25,7 @@ $promo = Join-Path $repoRoot "Content\Items\Weapons\Promotion"
 # grip: wood, leather, bone, metal, rune, tech, skull
 $whips = @(
  @{ n='TrainingWhipProjectile'; lash='rope';    tip='knot';    grip='wood';    lc='9070B8'; hc='8A6A48'; ac='C0A0E8'; outline='2A1E3A' },
- @{ n='LeatherWhipProjectile';  lash='leather'; tip='popper';  grip='leather'; lc='8B4A20'; hc='5A3018'; ac='C08048'; outline='2A180C' },
+ @{ n='LeatherWhipProjectile';  lash='leather'; tip='popper';  grip='leather'; lc='A85E2C'; hc='5A3018'; ac='C08048'; outline='2A180C' },
  @{ n='ThornWhipProjectile';    lash='vine';    tip='thorn';   grip='wood';    lc='6B8E23'; hc='6A4A2A'; ac='B0D050'; outline='16240A' },
  @{ n='BloodfangWhipProjectile';lash='sinew';   tip='fang';    grip='bone';    lc='B01830'; hc='E0D8C0'; ac='FF6070'; outline='300810' },
  @{ n='MoltenWhipProjectile';   lash='chain';   tip='spike';   grip='metal';   lc='6A3A2A'; hc='4A3A3A'; ac='FF8020'; outline='1E0A06' },
@@ -60,8 +60,8 @@ function DrawGrip($g,$d){
 function DrawLash($g,$d,$k){
   $th = @(3.2,2.6,2.0)[$k]
   switch ($d.lash) {
-    'rope'    { Seg $g 5.5 0 5.5 8 $th 'lash'; for ($y=0.5;$y -lt 8;$y+=2) { Px $g (5.5-$th/2+0.2) $y 'dark' } }
-    'leather' { Seg $g 5.5 0 5.5 8 $th 'lash'; for ($y=0;$y -lt 8;$y+=2) { Seg $g (5.5-$th/2) $y (5.5+$th/2) ($y+1) 0.6 'dark' } }
+    'rope'    { Seg $g 5.5 0 5.5 8 ($th+1) 'lash'; for ($y=0;$y -lt 8;$y+=2) { Px $g (4 + (($y/2) % 3)) $y 'acc'; Px $g (4 + (($y/2) % 3)) ($y+1) 'acc' } }   # a twist, in strands two pixels long
+    'leather' { Seg $g 5.5 0 5.5 8 ($th+1) 'lash'; for ($y=0;$y -lt 8;$y++) { Px $g (4 + ($y % 3)) $y 'acc' } }   # a braid: light strands on the diagonal, one pixel wider so the core shows (was a flat stripe, contrast 0.24; vanilla's Projectile_841 0.55)
     'vine'    { Seg $g 5.5 0 5.5 8 ($th*0.85) 'lash'; Px $g (5.5+$th/2+0.4) 2 'leaf'; Px $g (5.5-$th/2-0.4) 5 'leaf'; if ($k -lt 2) { Px $g (5.5+$th/2+0.4) 6 'acc' } }
     'sinew'   { Seg $g 5.5 0 5.5 8 $th 'lash'; Seg $g 5.5 1 5.5 7 0.8 'dark'; Px $g (5.5+$th/2-0.3) 3 'acc' }
     'chain'   { for ($y=0.5;$y -lt 8;$y+=3) { Ellipse $g 5.5 ($y+1) ($th/2+0.3) 1.4 'lash'; Px $g 5.5 ($y+1) 'glow' } }
@@ -86,7 +86,7 @@ function DrawTip($g,$d){
     'jaw'     { Ellipse $g 5.5 6 3.2 2.4 'grip'; Poly $g @(2.6,7.4,4,7.4,3.4,11.4) 'white'; Poly $g @(4.6,7.8,6.4,7.8,5.5,13.6) 'white'; Poly $g @(7,7.4,8.4,7.4,7.6,11.4) 'white'; Px $g 4.4 5.6 'dark'; Px $g 6.6 5.6 'dark' }
     'crystal' { Poly $g @(5.5,3.6,8.2,7.4,5.5,13.6,2.8,7.4) 'lash'; Poly $g @(5.5,5.4,6.8,7.4,5.5,11,4.2,7.4) 'glow' }
     'blade'   { Poly $g @(3.6,4,7.4,4,6.6,6,7.2,13.6,5.5,12,3.8,13.6,4.4,6) 'lash'; Seg $g 5.5 6 5.5 12.4 0.7 'glow' }
-    'node'    { Box $g 3.6 4 7.4 7.4 'grip'; Ellipse $g 5.5 9.6 2.6 2.6 'lash'; Ellipse $g 5.5 9.6 1.3 1.3 'glow'; Px $g 3 12 'glow'; Px $g 8 12 'glow'; Px $g 5.5 13 'glow' }
+    'node'    { Box $g 3.6 4 7.4 7.4 'grip'; Ellipse $g 5.5 9.6 2.6 2.6 'lash'; Ellipse $g 5.5 9.6 1.3 1.3 'glow'; Px $g 3 12 'glow'; Px $g 7 12 'glow'; Px $g 5 12 'glow'; Px $g 5 13 'glow' }   # three prongs touching the node (two floated)
     'emitter' { Box $g 3.2 4 7.8 6.4 'grip'; Poly $g @(3.2,6.4,7.8,6.4,6.8,10.4,4.2,10.4) 'grip'; Ellipse $g 5.5 9.4 1.6 1.6 'glow'; Seg $g 5.5 10.4 5.5 13.6 1.4 'glow'; Px $g 3 8 'acc'; Px $g 8 8 'acc' }
   }
 }
@@ -116,26 +116,34 @@ foreach ($ic in $icons) {
   $d = $whips | Where-Object { $_.n -eq $ic.src }
   $pal = WhipPal $d
   $g = NewGrid 20 20
-  # the coil: a fat ring, then the lash's own detail on it
-  Ellipse $g 11.5 9 6.6 5.4 'lash'
-  Ellipse $g 11.5 9 4.2 3.2 ''
-  switch ($d.lash) {
-    'hide'   { foreach ($p in @(@(5.4,6),@(18,11),@(9,14.6),@(15,3.6))) { Px $g $p[0] $p[1] 'dark' } }
-    'energy' { foreach ($p in @(@(11.5,3.8),@(17.6,9),@(11.5,14.2),@(5.4,9))) { Px $g $p[0] $p[1] 'glow' } }
-    'cable'  { foreach ($p in @(@(11.5,3.8),@(17.6,9),@(11.5,14.2),@(5.4,9))) { Px $g $p[0] $p[1] 'glow' }; foreach ($p in @(@(15.8,5.2),@(7.2,12.8))) { Px $g $p[0] $p[1] 'band' } }
+  # The same coil as the other fifteen whip icons (sprite-kit.ps1's WhipCoilPath, vanilla's
+  # silhouette); until 2026-12-04 a fat ring with the tip hanging off it, which read as a
+  # magnifying glass. The handle and its pommel, the cord three pixels thick, the ferrule.
+  $pts = WhipCoilPath
+  Seg $g 2.2 17.8 6.0 14.0 2.8 'grip'
+  Box $g 1 17 2.9 18.9 'band'
+  for ($i=0; $i -lt $pts.Count-1; $i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 3.0 'lash' }
+  Box $g 6 12.6 7.6 14.2 'band'
+  if ($d.grip -eq 'tech' -or $d.grip -eq 'rune') { Px $g 4 15 'glow' }
+  # the lash's own detail, every other mark: fur tufts out of the loop, energy beads, cable bands
+  $marks = PathMarks $pts 2.6 @(13.2,9.6)
+  $k = 0
+  foreach ($m in $marks) {
+    if ($k % 2 -eq 0) {
+      switch ($d.lash) {
+        'hide'   { Px $g ($m[0]+$m[2]*1.9) ($m[1]+$m[3]*1.9) 'dark' }
+        'energy' { Px $g $m[0] $m[1] 'glow' }
+        'cable'  { Px $g $m[0] $m[1] 'band'; if ($k % 4 -eq 0) { Px $g ($m[0]+$m[2]) ($m[1]+$m[3]) 'glow' } }
+      }
+    }
+    $k++
   }
-  # the handle, diagonal, bottom-left
-  Seg $g 2.4 17.6 7.4 12.6 3.0 'grip'
-  Seg $g 1.6 18.4 3 17 3.2 'band'
-  Seg $g 6.6 13.4 8.2 11.8 2.6 'band'
-  if ($d.grip -eq 'tech') { Px $g 4.4 15 'glow' }
-  if ($d.grip -eq 'rune') { Px $g 4.6 15.2 'glow' }
-  # the loose end and its tip, hanging right
-  Seg $g 15.6 13.2 17.6 17 1.6 'lash'
+  # the tip, curled back inside the top of the loop
+  $tx = $pts[-1][0]; $ty = $pts[-1][1]
   switch ($d.tip) {
-    'claw'    { Poly $g @(16.4,16.6,18.8,16.4,19.6,19.4,18,18.6) 'white' }
-    'crystal' { Poly $g @(17.6,15.4,19.4,17.6,17.6,19.8,15.8,17.6) 'lash'; Px $g 17.6 17.6 'glow' }
-    'node'    { Ellipse $g 17.6 17.6 1.8 1.8 'lash'; Px $g 17.6 17.6 'glow' }
+    'claw'    { Poly $g @(($tx-0.6),($ty-0.6),($tx+1.6),($ty+0.2),($tx-0.2),($ty+3.2)) 'white' }
+    'crystal' { Poly $g @($tx,($ty-1.2),($tx+1.6),($ty+0.8),$tx,($ty+2.8),($tx-1.6),($ty+0.8)) 'lash'; Px $g $tx ($ty+0.8) 'glow' }
+    'node'    { Ellipse $g $tx ($ty+0.4) 1.5 1.5 'lash'; Px $g $tx ($ty+0.4) 'glow' }
   }
   $bmp = Finish $g $pal $d.outline @('glow')
   SavePng $bmp (Join-Path $promo ($ic.n + ".png"))

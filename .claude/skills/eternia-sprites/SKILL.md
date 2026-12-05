@@ -122,6 +122,27 @@ juego. Las hojas de armadura son grandes y lentas: revísalas de una en una.
 - "Ruido" en la Scrap Pistol: está hecha de remiendos a propósito.
 - El tamaño solo tiene sentido contra un par del mismo tipo: una espada medida contra un arco da
   un aviso falso.
+- "Almohada" o "luz desde abajo" en espadas curvas: vanilla también (Muramasa almohada +0,95,
+  Katana luz -0,40). Comprobado el 2026-12-05.
+- "Contorno claro" en lo que brilla: la punta de energía de Soulforged Greatsaber y Crimson
+  Requiem, el puño encendido de los puñetazos (`gen_punches`, 76-78 %), el halo de Legion
+  Regalia. Lo que brilla no lleva contorno oscuro (`$noRim`). También el vidrio (Crimson
+  Reliquary, como las pociones de vanilla) y las gemas puestas en el borde (Primordial Covenant).
+- "Almohada" en Glacial Shield: el rombo de hielo del centro brilla a propósito.
+- En cambio, "contorno 0 %" SÍ es un fallo: el cuerpo es más oscuro que su propio contorno y se
+  pierde en fondos oscuros (Nightfall Barrier, 2026-12-05). No rellenes zonas grandes con la
+  clave `dark`, que es el color del contorno; para detalles pequeños (un ojo, un hueco) sirve.
+- "Sueltos" en efectos animados: las chispas del golpe, los arcos de Arc Sentinel, las chispas
+  del brazo de Prototype-01. Son partículas, no piezas de la figura.
+- "Poco contraste" en proyectiles de energía: vanilla igual (Projectile_27 Water Bolt 0,19,
+  Projectile_114 0,23, láseres Projectile_20/_84 0,43). Los nuestros (0,16-0,32) entran.
+  PrototypeCore es una textura de resplandor suave a propósito.
+- Las capas `_Glow` y `_Back` (DakesSovereign) son superposiciones: no se miden como un ítem.
+- Cascos con cresta (Aetherium, Titanfist, Wardplate, Sunhawk, Duelist, Rampart): avisos
+  marginales; tocar los contornos de `gen_armor` arriesga las 120 referencias. Se dejan.
+
+Para medir contra un proyectil o una textura de vanilla, da su nombre de textura:
+`-Vanilla Projectile_841` (el látigo de cuero).
 
 La auditoría del 2026-12-04 (337 iconos, sin armaduras: 48 con avisos) y sus candidatos a mejorar
 están en `docs/PENDIENTES_Y_RIESGOS.md`. Para repetirla:

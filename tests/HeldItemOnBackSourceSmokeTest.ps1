@@ -32,13 +32,25 @@ foreach ($guard in @('drawInfo\.shadow != 0f', 'player\.dead', 'player\.invis', 
     if ($src -notmatch $guard) { throw "GetDefaultVisibility no longer checks '$guard'." }
 }
 
-foreach ($rule in @('item\.holdStyle != 0', 'item\.consumable', 'item\.noUseGraphic', 'item\.createTile >= 0', 'item\.createWall >= 0', 'ItemUseStyleID\.None', 'item\.damage > 0', 'item\.pick > 0 \|\| item\.axe > 0 \|\| item\.hammer > 0')) {
+# createTile/createWall: "-1 places nothing", written either way (">= 0" or "> -1", the same test).
+foreach ($rule in @('item\.holdStyle != 0', 'item\.consumable', 'item\.noUseGraphic', 'item\.createTile (>= 0|> -1)', 'item\.createWall (>= 0|> -1)', 'ItemUseStyleID\.None', 'item\.damage > 0', 'item\.pick > 0 \|\| item\.axe > 0 \|\| item\.hammer > 0')) {
     if ($src -notmatch $rule) { throw "ShowsOnBack lost the rule '$rule'; a torch, a block or a yoyo would end up sheathed." }
 }
 
-foreach ($draw in @('Main\.instance\.LoadItem\(item\.type\)', 'TextureAssets\.Item\[item\.type\]', 'Main\.itemAnimations\[item\.type\]', 'item\.GetAlpha\(drawInfo\.itemColor\)', 'drawInfo\.DrawDataCache\.Add', 'SpriteEffects\.FlipHorizontally', 'SpriteEffects\.FlipVertically', 'player\.gravDir')) {
+# THE COLOUR (2026-12-04). This test used to REQUIRE item.GetAlpha(drawInfo.itemColor), and that
+# was the bug: drawInfo.itemColor is (0,0,0,0) while the item is not in use, so the sheath was
+# drawn fully transparent -- 3714 of 3719 draws in the diagnostic's own logs (the one that
+# showed was the Rainbow Gun, whose GetAlpha ignores the light). The colour is the light where
+# the player stands, through the item's GetAlpha.
+foreach ($draw in @('Main\.instance\.LoadItem\(item\.type\)', 'TextureAssets\.Item\[item\.type\]', 'Main\.itemAnimations\[item\.type\]', 'item\.GetAlpha\(Lighting\.GetColor\(', 'drawInfo\.DrawDataCache\.Add', 'SpriteEffects\.FlipHorizontally', 'SpriteEffects\.FlipVertically', 'player\.gravDir')) {
     if ($src -notmatch $draw) { throw "Draw no longer does '$draw'." }
 }
+$code = ($src -split "`n" | Where-Object { $_ -notmatch '^\s*//' }) -join "`n"
+if ($code -match 'drawInfo\.itemColor') { throw "The sheath must not take drawInfo.itemColor: it is transparent while the item is not in use." }
+
+# The 2026-09-11 diagnostic wrote thousands of [sheath] lines into client.log per session; its
+# question is answered and it must not come back.
+if ($code -match 'Logger\.Info|\[sheath\]|DiagFrame') { throw "No per-frame logging in a player draw layer." }
 
 # The turn and the mirror have to travel together, or a left-facing player wears the sword
 # hilt-down.

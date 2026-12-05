@@ -47,5 +47,14 @@
   the cap; the Boss Codex remembers your level at each first win.
 - No level is taken away: a character already above a cap keeps it, and grows again when the
   world catches up.
+- What you hold rides on your back: the selected weapon or tool is sheathed across your back while
+  you are not using it, and comes off the moment you swing. It was there before, but drawn
+  invisible; fixed.
+- Sprites: the railguns' coils and the chips' legs no longer float off them, and the Nullsteel
+  Reaver is void steel instead of a black smear.
+- Whips redrawn: all eighteen icons now coil like vanilla's (grip, then an S of cord), with
+  thorns, plates, fangs or flames by family; the leather and training lashes are braided. The
+  Carnifex set and the bear summon's paws read better, a dozen icons lost stray pixels, the
+  sceptres' gems catch the light, and the Resonant Crossbow looks like a crossbow.
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

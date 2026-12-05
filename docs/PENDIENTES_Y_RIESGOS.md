@@ -8,8 +8,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
-- **P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.** Compila, pero nadie ha abierto el juego con
-  esta versión. Mirar `client.log` al cargar.
+- **P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.** Compila y el `.tmod` se armó con ella
+  (2026-12-04), pero nadie ha abierto el juego. Lista paso a paso: `docs/PRUEBA_0.9.md` (cubre
+  también los dos puntos siguientes). Mirar `client.log` al cargar.
 - **P1 · Lo nuevo de la 0.9 sin jugar:** topes de nivel, el Despertar a nivel 20, LIMIT BROKEN y
   el Gunslinger completo.
 - **P1 · Multijugador con dos clientes** contra un servidor: nunca se ha hecho. Lista de qué
@@ -20,6 +21,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   en el Discord.
 - **P2 · Personaje nuevo:** la lista "FIRST STEPS" bajo la barra de EXP y el mensaje con las
   teclas reales; debe desaparecer al equipar el Alma de clase.
+- **P1 · La funda en la espalda (D-034):** arreglada el 2026-12-04 (se dibujaba transparente:
+  tomaba `drawInfo.itemColor`, que vale 0 mientras no se usa el ítem). Sin ver en el juego:
+  `docs/PRUEBA_0.9.md`, prueba 2, paso 5. Si sale mal colocada o del revés, ajustar el
+  desplazamiento (-6 px) y el giro en `HeldItemOnBackLayer.cs`.
 
 ## Por hacer
 
@@ -36,25 +41,34 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   redibujados), y `WeakPointBurst` usa prestada la textura del puñetazo del Fighter.
 - **P2 · Sprites a mejorar** (auditoría con `tools/sprite_check.ps1`, 2026-12-04: 337 iconos sin
   armaduras, 48 con avisos; reglas en la skill `eternia-sprites`):
-  - *Piezas flotando sueltas* (vistas a ojo): la bobina de Railgun Prototype, Railgun Mk II y
-    Stellar Railgun (tres cuadros bajo el cañón); los pines de Command Chip y Prototype Learning
-    Module. Sin revisar a ojo: Soul Ascension, Gale Scepter, Storm Orb, Construct Core, Fusion
-    Matrix, Sentinel Beacon, Singularity Core.
-  - *Poco contraste, se ven apagados:* Nullsteel Reaver (0,17, casi una mancha negra), Thorn Lash
-    y Revenite Lash (0,25), Apprentice Wand y Primal Totem (0,26), Starlit Wand y Revenite Scepter
-    (0,31), Resonant Crossbow (0,33). Vanilla va de 0,37 a 0,86.
-  - *Contorno claro:* Damaged Circuit (marco claro, se lee como un cuadro), Crimson Reliquary,
-    Primal Convergence, Primal Totem, Primordial Covenant, Nightfall Barrier, Soulforged
-    Greatsaber, Crimson Requiem y tres puñetazos (Molten, Mythril, Thornfist).
-  - *Sombreado de almohada:* Glacial Shield, Bonewarden Sabre, Molten Gutripper, Thornrender.
-  - *Estilo, no error:* la "luz desde abajo" de 15 espadas es el filo templado de las katanas; el
-    ruido de la Scrap Pistol, sus remiendos. Lo mismo el Beastlord's Collar, a revisar a ojo.
-  - Falta pasar las armaduras (hojas grandes: de una en una) y los proyectiles.
+  - *Piezas flotando sueltas:* ~~las bobinas de los tres railguns y las patas de Command Chip y
+    Prototype Learning Module~~ **RESUELTO (2026-12-04)**. ~~Soul Ascension, Gale Scepter, Storm
+    Orb, Construct Core, Fusion Matrix, Sentinel Beacon, Singularity Core~~ **RESUELTO
+    (2026-12-05):** 0 sueltos medidos.
+  - *Poco contraste, se ven apagados:* ~~Nullsteel Reaver (0,17)~~ **RESUELTO (2026-12-04)**.
+    ~~Thorn y Revenite Lash, Apprentice Wand, Primal Totem, Starlit Wand, Revenite Scepter,
+    Resonant Crossbow~~ **RESUELTO (2026-12-05):** ahora de 0,45 a 0,57 (vanilla: 0,37-0,86).
+  - ~~*Los 18 látigos tienen la misma silueta de lupa*~~ **RESUELTO (2026-12-05):** mango y
+    cordón en S como vanilla (`WhipCoilPath` en `sprite-kit.ps1`), con una marca por familia.
+  - ~~*Contorno claro:* Damaged Circuit, Nightfall Barrier, Primal Totem, Primal
+    Convergence~~ **RESUELTO (2026-12-05)** (Nightfall Barrier: el disco de sombra era del
+    color del contorno, 0 % → 81 %; ahora lleva corona). Los demás son estilo, ver la skill:
+    Soulforged Greatsaber, Crimson Requiem y los tres puñetazos (lo que brilla), Crimson
+    Reliquary (vidrio, como las pociones de vanilla) y Primordial Covenant (gemas en el borde).
+  - *Sombreado de almohada:* Bonewarden Sabre, Molten Gutripper, Thornrender: vanilla hace lo
+    mismo en sus espadas curvas (Muramasa +0,95). Glacial Shield: el rombo de hielo del centro
+    brilla a propósito. Se dejan.
+  - *Estilo, no error* (lista completa en la skill `eternia-sprites`): la luz de las katanas, el
+    ruido de la Scrap Pistol, el contorno claro de lo que brilla, las chispas de las
+    animaciones, el poco contraste de los proyectiles de energía, los cascos con cresta.
+  - ~~Falta pasar las armaduras~~ **HECHO (2026-12-05):** iconos medidos; arreglados Carnifex
+    (0,32 → 0,48) y el halo de Legion Regalia. Las hojas puestas solo cambiaron de color.
+  - **Sin ver en el juego:** todo lo anterior (ver `PRUEBA_0.9.md`).
 - **P2 · Textos de la interfaz** que siguen escritos en el código y no en `en-US.hjson`.
 - **P3 · Paneles de abajo a la izquierda:** cada uno usa su propio margen fijo; falta un ayudante
   común en `EterniaUI`.
-- **P3 · Aviso de compilación** en `Content/Players/HeldItemOnBackLayer.cs:80`: escribir
-  `TileID.Dirt` en vez de `0`.
+- ~~**P3 · Aviso de compilación** en `Content/Players/HeldItemOnBackLayer.cs:80`.~~ **RESUELTO
+  (2026-12-04):** `createTile > -1` (-1 = "no coloca nada"); compila sin avisos.
 - **P3 · Lector de números de vanilla:** las herramientas `ilitems`/`ilstore` se perdieron (vivían
   en una carpeta temporal). Rehacerlas en `tools/` la próxima vez que haga falta balancear.
 - **P3 · Documentos viejos con datos desactualizados:** `gameplay-systems.md` (el Invocador aún
@@ -69,6 +83,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - **Keystones:** ¿el +25 se queda?
 - **Rendimientos decrecientes** en stats: ¿sí o no?
 - **#dev-log del Discord:** ¿conectar el webhook de GitHub? (la URL va solo al portapapeles).
+- **Látigos:** ¿rediseño la silueta de los 18 (mango y cordón enroscado, como vanilla)? Primero
+  se haría una hoja de muestra para verla.
 - **Plugin de Aseprite** (OpenScaleOrg, trae 5 de las skills pedidas: pixel-art, pixel-animation,
   pixel-dithering, sprite-export, aseprite-live): ¿instalarlo? Necesita instalar `uv` (Python),
   un servidor con 125 herramientas y una extensión en Aseprite (`D:\aseritee\build\bin`) que pide
@@ -83,8 +99,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - **La carpeta del mod está dentro de OneDrive.** OneDrive puede bloquear archivos mientras
   sincroniza (falla la compilación con "archivo en uso") o crear copias en conflicto. Si pasa,
   pausar OneDrive mientras se compila.
-- **240 commits sin subir a GitHub** (según git). La única copia completa está en este PC y en
-  OneDrive. Conviene hacer `git push` cuando el dueño lo autorice.
+- ~~**240 commits sin subir a GitHub.**~~ **RESUELTO (2026-12-04):** `git push` con el sí del
+  dueño; la rama `soul-penalty-english-townnpc` quedó al día en GitHub (`b72e0e7`).
 - **tModLoader se actualiza solo por Steam** (pasó de 2026.8.3.0 a 2026.10.3.1). Una actualización
   puede cambiar métodos. Tras cada actualización: compilar y abrir el juego.
 - **tModLoader reescribe `en-US.hjson` al cargar.** Si esas líneas automáticas entran en un commit,

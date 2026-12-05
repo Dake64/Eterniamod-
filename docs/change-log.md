@@ -17,6 +17,86 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Los 18 látigos redibujados y la pasada de sprites y animaciones
+
+- Objetivo: el dueño pidió "mejora todos los sprites y las animaciones con tus nuevas skills"
+  (y luego "continua"). Todo regenerado desde `tools/`, medido antes y después con
+  `tools/sprite_check.ps1` contra su par de vanilla, y comprobado con huellas SHA1 que solo
+  cambiaron los PNG buscados.
+- Látigos (`tools/sprite-kit.ps1`: `WhipCoilPath` y `PathMarks`, nuevos):
+  - Los 15 iconos de `gen_items` (`Shp-WhipCoil`) y los 3 de promoción (`gen_whips`) tienen la
+    silueta de vanilla: mango, virola y un cordón en S, en vez de la "lupa" que compartían.
+    Cada familia con su marca: espinas (Thorn, Revenite), placas de acero (Circuit, Fusion,
+    Legion, Omega, Tech), colmillo de hueso (Beast, Feral, Savage, Alpha, Bloodfang), llama
+    (Molten), muescas (los demás). La virola va después del cordón para que Beastcaller y
+    Alpha's Lash no salgan iguales.
+  - Hojas animadas (`gen_whips`): cuero trenzado y más claro (contraste 0,24 → 0,44; vanilla
+    `Projectile_841` 0,55), cuerda de entrenamiento con hebras (0,36 → 0,55), punta tecnológica
+    sin chispas sueltas. El orden de los cuadros no cambió.
+- Iconos (`gen_items`): varitas (Apprentice, Starlit) con la gema pegada a la vara, tótems con
+  bandas, Damaged Circuit con pistas visibles, estandartes de Construct Core, Fusion Matrix,
+  Sentinel Beacon y Singularity Core con su barra, la chispa de Gale Scepter, Hurricane Staff,
+  Phoenix Staff y Storm Orb unida a la pieza, destellos de Soul Ascension dentro.
+- Los dos que seguían apagados (`gen_items`):
+  - Cetros: un brillo blanco en la gema (menos el de los elementos, que ya lleva su corazón
+    blanco). Revenite Scepter 0,31 → 0,56, Scepter of the End 0,39 → 0,65; cambian 5 cetros
+    (Gale y Glacial, de gema blanca, quedan igual).
+  - Resonant Crossbow (del Virtuoso): era una cruz gris (su nombre no coincidía con ningún
+    material y caía al hierro) y medía 62 % de una ballesta de vanilla. Ahora: culata de madera,
+    cuerpo de acero, pala curva de latón con la cuerda detrás, virote y tres luces cian. Lienzo
+    de 18 a 22 de ancho (nada depende de su tamaño). Contraste 0,33 → 0,45. Paleta nueva
+    `'Resonant'` entre los sustantivos. Se probaron 7 variantes en la carpeta temporal.
+  - Nightfall Barrier: el disco de sombra del eclipse era del mismo color que el contorno y se
+    leía como un huevo negro (contorno oscuro 0 %). Ahora la sombra va en otro tono con una
+    corona violeta: 81 %, contraste 0,52 → 0,55. La paleta no cambió (Nightfall Gauntlets la
+    comparte y queda igual).
+- Animaciones: el oso invocado (`gen_summons`) solo saca garras bajo la pata que pisa (antes
+  flotaban bajo la pata levantada).
+- Armaduras (`gen_armor`): Carnifex con el cuerpo separado del contorno (contraste 0,32 → 0,48;
+  Molten Helmet 0,57); el halo de Legion Regalia es un arco entero (5 píxeles sueltos → 0).
+  Cambiaron sus 9 PNG y 4 de `docs/armor-reference`.
+- Revisado y dejado como está (vanilla hace lo mismo; anotado en la skill `eternia-sprites`):
+  la luz y la almohada de las katanas, el contorno claro de lo que brilla, las chispas de los
+  efectos animados, el poco contraste de los proyectiles de energía, los cascos con cresta.
+- `tools/sprite_check.ps1 -Vanilla` acepta texturas por nombre (`Projectile_841`).
+- Total del día y del anterior, sin commit: 62 PNG (58 del mod y 4 de referencia).
+- CHANGELOG 0.9 para jugadores (los tres textos; Workshop: 7769 caracteres).
+- Verificación: compila sin avisos; 184/184 pruebas. NO probado dentro del juego.
+- Pendiente: ver en el juego los látigos en la mano y al azotar, el oso corriendo y Carnifex
+  puesto. De la auditoría ya no queda ningún icono con poco contraste.
+
+## 2026-12-04 - La funda en la espalda por fin se ve, y cuatro sprites arreglados
+
+- Objetivo: el dueño pidió "con las skills que tienes aprendidas, mejora todo lo que puedas".
+- La funda (D-034, `Content/Players/HeldItemOnBackLayer.cs`), sin verse desde el 2026-09-11:
+  - Causa encontrada en los registros del propio diagnóstico (los `client.log` viejos, en
+    `tModLoader-Logs\Old`): SÍ se dibujaba, pero transparente. El color salía de
+    `drawInfo.itemColor`, que vale (0,0,0,0) mientras el ítem no se usa: 3714 de 3719 dibujos
+    con alfa 0. El único que se veía era la Rainbow Gun, cuyo `GetAlpha` ignora la luz.
+  - Arreglo: el color es la luz donde está el jugador (`Lighting.GetColor`) pasada por el
+    `GetAlpha` del ítem, como las partículas. Fuera el diagnóstico (`DiagFrame` y los
+    `[sheath]` del log: de 600 a 14.000 líneas por sesión). `createTile > -1` en vez de
+    `>= 0`: se fue el único aviso de compilación.
+  - `tests/HeldItemOnBackSourceSmokeTest.ps1` EXIGÍA `GetAlpha(drawInfo.itemColor)`, es decir,
+    el fallo. Ahora exige la luz, prohíbe `drawInfo.itemColor` y el registro por cuadro. Se
+    comprobó que falla con el código viejo.
+- Sprites (skill `eternia-sprites`; medido antes y después con `tools/sprite_check.ps1`;
+  regenerados desde el script, sin retocar a mano):
+  - `tools/gen_items.ps1`: las bobinas de los tres railguns (Prototype, Mk II, Stellar) abrazan
+    el cañón (las de abajo quedaban a un píxel); las patas de Command Chip y Prototype Learning
+    Module tocan el cuerpo, en los mismos sitios en los cuatro lados (flotaban por dos lados).
+    Sueltos: de 3 y 8 a 0. Se probaron tres colocaciones de patas; la elegida no rompe el borde.
+  - `tools/gen_swords.ps1`: Nullsteel Reaver con paleta de acero del vacío legible (el cuerpo
+    era 1A1420, el mismo color que el contorno): contraste de 0,17 a 0,40 (Night's Edge: 0,37).
+  - Se regeneraron los 288 iconos de `gen_items` y las 21 espadas: cambiaron exactamente esos 6
+    PNG (comparado con huellas SHA1 de antes).
+- CHANGELOG 0.9 para jugadores (`changelog.txt`, `description.txt`, `description_workshop.txt`,
+  7727 caracteres): la funda y los sprites. `docs/PRUEBA_0.9.md`: prueba 2, paso 5 (la funda) y
+  prueba 5, paso 8 (los iconos).
+- Verificación: compila sin avisos; 184/184 pruebas. NO probado dentro del juego.
+- Pendiente: los 18 látigos comparten la misma silueta de lupa (Thorn y Revenite Lash, además,
+  con contraste 0,25); rediseñar `Shp-WhipCoil` cambiaría los 18, así que es decisión del dueño.
+
 ## 2026-12-04 - Skills: 3 públicas instaladas y 11 propias de Eternia
 
 - Objetivo: el dueño pidió revisar e instalar 27 skills de 6 repositorios ("no inventes skills

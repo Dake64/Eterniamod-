@@ -23,8 +23,12 @@ namespace Eternia.Content.Players
     // child position, so its visibility is its own. (I first blamed AfterParent(BackAcc) for
     // the sheath not showing -- a child inherits its parent's visibility -- but vanilla layers
     // are always Visible and return early inside their draw, so that was not it. The real
-    // cause is still being diagnosed; see the logging below.) It draws only what the game
-    // would draw in the hand:
+    // cause, found 2026-12-04 in the diagnostic's own logs: it was drawn, but INVISIBLE. Its
+    // colour came from drawInfo.itemColor, which is (0,0,0,0) while the item is not in use --
+    // 3714 of 3719 logged draws were fully transparent; the one that showed was the Rainbow
+    // Gun, whose GetAlpha ignores the light. So the colour is now the light where the player
+    // stands, the way the particles take theirs.) It draws only what the game would draw in
+    // the hand:
     // items with a use animation and either damage or tool power. Nothing held out
     // permanently (torches, holdStyle != 0), nothing consumable, nothing that places, and
     // nothing that hides its own use graphic (yoyos) ever goes on the back.
@@ -36,15 +40,6 @@ namespace Eternia.Content.Players
 
         public override Position GetDefaultPosition() => new Between(PlayerDrawLayers.BackAcc, PlayerDrawLayers.HeadBack);
 
-        // DIAGNOSTIC (2026-09-11): the owner reports the sheath never shows, and I cannot see
-        // the game. Once every five seconds, while the local player holds a sheathable item,
-        // this writes what the layer decided and where it drew to client.log, so the next
-        // play session answers the question. Remove once the cause is known.
-        // Frame-based, not call-based: the first version counted calls, and since the head-only
-        // render asks for visibility too, every 300th call landed on a head-only pass and the
-        // main pass was never logged. Now every call in one frame out of 300 is logged.
-        private static bool DiagFrame => Main.GameUpdateCount % 300 == 0;
-
         public override bool GetDefaultVisibility(PlayerDrawSet drawInfo)
         {
             Player player = drawInfo.drawPlayer;
@@ -55,11 +50,6 @@ namespace Eternia.Content.Players
 
             bool sheathable = ShowsOnBack(player.HeldItem);
             bool visible = player.itemAnimation <= 0 && sheathable;
-
-            if (player.whoAmI == Main.myPlayer && DiagFrame)
-            {
-                Mod.Logger.Info($"[sheath] item={player.HeldItem?.Name ?? "none"} sheathable={sheathable} itemAnimation={player.itemAnimation} visible={visible} shadow={drawInfo.shadow} headOnly={drawInfo.headOnlyRender}");
-            }
 
             // In use, the game draws it in the hand; the sheath would be a second copy.
             return visible;
@@ -77,7 +67,8 @@ namespace Eternia.Content.Players
                 return false;
             }
 
-            if (item.createTile >= 0 || item.createWall >= 0 || item.useStyle == ItemUseStyleID.None)
+            // -1 means "places nothing"; any other value places a tile or a wall.
+            if (item.createTile > -1 || item.createWall > -1 || item.useStyle == ItemUseStyleID.None)
             {
                 return false;
             }
@@ -125,12 +116,9 @@ namespace Eternia.Content.Players
                 effects |= SpriteEffects.FlipVertically;
             }
 
-            Color color = item.GetAlpha(drawInfo.itemColor);
-
-            if (player.whoAmI == Main.myPlayer && DiagFrame)
-            {
-                Mod.Logger.Info($"[sheath] draw item={item.Name} texture={texture.Width}x{texture.Height} frame={frame} pos={position} playerScreen={drawInfo.Position - Main.screenPosition} scale={scale} rotation={rotation} color={color} effects={effects} cacheCount={drawInfo.DrawDataCache.Count}");
-            }
+            // The light where the player stands (not drawInfo.itemColor: see the note at the top),
+            // passed through the item's own GetAlpha so glowing items still glow.
+            Color color = item.GetAlpha(Lighting.GetColor(player.Center.ToTileCoordinates()));
 
             drawInfo.DrawDataCache.Add(new DrawData(
                 texture,

@@ -50,7 +50,7 @@ $sets = @(
  @{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='flamecrest'; hopt='';        chest='pauldronplate'; legs='techgreaves'; m='4A4060';k='2C2640';b='D0A848';s='16121E';h='8C82AC';a='FFD060';o='0A0812'},
  @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
  @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
- @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='2E262E';k='1A1420';b='7A0C18';s='0C080C';h='5C5262';a='FF2038';o='060406'},
+ @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='463C48';k='2C2434';b='7A0C18';s='161018';h='847896';a='FF2038';o='060406'},   # 2026-12-05: lifted off the outline (m was 2E262E): the set read as a black smear, contrast 0.32
  @{n='AegisBulwark'; hc='AegisBulwarkHelm'; cc='AegisBulwarkChest'; lc='AegisBulwarkGreaves'; helm='wingedhelm'; hopt='';        chest='aegis';         legs='tassets';     m='C8A24A';k='8A6A20';b='24406A';s='40300A';h='F8E0A0';a='6ED0F0';o='241A04'},
  @{n='Rampart';      hc='RampartHelm';      cc='RampartChest';      lc='RampartGreaves';      helm='greathelm';  hopt='cross';   chest='pauldronplate'; legs='spurred';     m='3A3F4A';k='22262E';b='8A9AB0';s='101216';h='6C7484';a='96C8FF';o='08090C'},
 
@@ -345,7 +345,8 @@ function DrawHelm($g,$fam,$opt,$dy){
       PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'                                              # cloth over the back of the head
       Fill $g 10 (7+$dy) 15 (13+$dy) 'A'; Fill $g 10 (7+$dy) 10 (13+$dy) 'A0'; Put $g 15 (7+$dy) 'A1'   # the mask
       Fill $g 12 (9+$dy) 13 (9+$dy) 'S'; Fill $g 12 (12+$dy) 14 (12+$dy) 'S'
-      Line $g @(@(5,4),@(7,3),@(9,2),@(11,3),@(13,4),@(4,7),@(15,5)) 'A0' $dy           # the halo of spikes
+      Line $g @(@(5,4),@(6,3),@(7,3),@(8,2),@(9,2),@(10,2),@(11,3),@(12,3),@(13,4),@(14,4),@(15,5),@(4,7)) 'A0' $dy   # the halo: one unbroken arc (seven separate dots, four of them floating, read as dust at 1x; 2026-12-05)
+      Put $g 6 (2+$dy) 'A1'; Put $g 9 (1+$dy) 'A1'; Put $g 12 (2+$dy) 'A1'                # and its spikes, standing on it
     }
   }
 }

@@ -89,6 +89,8 @@ CHANGELOG
   (LIMIT BROKEN).
 - The AWAKENING waits for level 20 as well as the Wall. The Boss Codex remembers your level at each
   first win.
+- What you hold rides on your back while unused (it was drawn invisible). Railgun, chip and
+  Nullsteel Reaver sprites fixed; all whips redrawn to coil like vanilla's.
 0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
   infusion; the hunt; the Fighter's gates balanced; the homepage button opens the Discord.

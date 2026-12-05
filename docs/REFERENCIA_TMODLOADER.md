@@ -11,7 +11,8 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
 - Steam la actualiza solo: la 0.8 se armó con la 2026.8.3.0. El último arranque del juego que
   registra `client.log` también fue con la 2026.8.3.0, así que la versión nueva aún no se ha
   abierto con el mod.
-- El mod compila contra la 2026.10.3.1 (un aviso menor, ningún error).
+- El mod compila contra la 2026.10.3.1 sin avisos ni errores (el único aviso se quitó el
+  2026-12-04).
 
 ## Cómo confirmar una API antes de usarla
 
@@ -89,6 +90,11 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
 - **Subclase activa:** cada `ModPlayer` de subclase expone `IsActive...()`, que cruza el Alma
   activa con `SubclassPlayer.CurrentSubclass`. Los efectos lo comprueban antes de aplicarse.
 - **Boss Checklist:** soporte suave, sin dependencia (los Prototipos aparecen si está instalado).
+- **Capas de dibujo del jugador (`PlayerDrawLayer`):** `drawInfo.itemColor` vale **(0,0,0,0)**
+  mientras el ítem no se está usando (comprobado 2026-12-04 en los `client.log` viejos: 3714 de
+  3719 dibujos de la funda con alfa 0). Para dibujar el ítem en reposo, el color es
+  `item.GetAlpha(Lighting.GetColor(player.Center.ToTileCoordinates()))`. Las capas de vanilla
+  siempre son visibles y se saltan el dibujo por dentro: ser hija de `BackAcc` no oculta nada.
 
 ## Workshop
 

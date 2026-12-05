@@ -83,7 +83,8 @@ $creatures = @(
       head=@(20,7.2,4.2,3.6); muzzle=@(23.2,8.4,2.1,1.6); muzzleKey='belly'; nose=@(24.6,8); mouth=@(22.4,9.6,24,9.6)
       ears=@(@(16.6,5.2,17.2,3,18.8,4.4),@(20.6,4.2,22,2.8,22.8,4.8)); earsBack=@(); earsInner=@(@(17.4,4),@(21.6,3.8))
       eye=@(21.2,6.4); shoulder=17.5; hip=8.5; legTop=16; legLen=6.2; legTh=3; paws=$false
-      extra={ param($g,$f,$bob) $fdx=$runF[$f]; $bdx=$runB[$f]; foreach ($p in @(@((17.5+$fdx),22.2),@((8.5+$bdx),22.2))) { Px $g ($p[0]-1) $p[1] 'tusk'; Px $g ($p[0]+1) $p[1] 'tusk' } } } } },
+      # the claws, only under a paw that is down: on the frame where the legs lift they hung in the air (2026-12-05)
+      extra={ param($g,$f,$bob) $fdx=$runF[$f]; $bdx=$runB[$f]; foreach ($p in @(@((17.5+$fdx),22.2),@((8.5+$bdx),22.2))) { foreach ($dx in -1,1) { $cx=[int][Math]::Floor($p[0]+$dx); if ((At $g $cx 21) -ne '') { Px $g $cx $p[1] 'tusk' } } } } } } },
  @{ n='SabertoothMinion'; dir=$summ; w=25; h=17; outline='2A1A0A'
     pal=@{ body=(Tone 'C08A46'); far=(Tone '8A6030' 0.2 0.3); belly=(Tone 'DCB878' 0.25 0.2); dark='4A2E14'; eye='60E060'; tusk='FFFFFF' }
     draw={ param($g,$f) Quadruped $g $f @{

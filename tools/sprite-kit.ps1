@@ -64,6 +64,27 @@ function Seg($g,$x0,$y0,$x1,$y1,$th,$k){
   } }
 }
 function Box($g,$x0,$y0,$x1,$y1,$k){ for ($y=[Math]::Floor($y0);$y -le [Math]::Floor($y1);$y++){ for ($x=[Math]::Floor($x0);$x -le [Math]::Floor($x1);$x++){ Px $g $x $y $k } } }
+# The coiled whip of the item icons (gen_items.ps1's Shp-WhipCoil, gen_whips.ps1's promotion
+# icons), one silhouette for all of them: vanilla's -- the cord leaves a handle at the
+# bottom-left, drops into a U and climbs the right side to a tip curled back over the top. The
+# centre line of the cord on a 20x20 art grid, scaled by $sx/$sy. (2026-12-04; they were rings.)
+function WhipCoilPath($sx=1.0,$sy=1.0){
+  $path = @(@(6.6,13.4),@(8.4,11.8),@(9.9,12.6),@(10.8,14.8),@(12.4,16.4),@(14.4,16.0),@(15.8,13.8),@(16.4,10.6),@(16.2,7.0),@(15.0,4.0),@(13.0,2.6),@(11.2,3.0),@(10.2,4.8))
+  $pts = @(); foreach ($p in $path) { $pts += ,@(($p[0]*$sx),($p[1]*$sy)) }
+  return ,$pts
+}
+# Points every $step art pixels along a polyline, each as @(x, y, nx, ny): (nx, ny) is the unit
+# vector pointing away from $mid -- out of the loop, where thorns and tufts go.
+function PathMarks($pts,$step,$mid){
+  $marks = @(); $acc = 0.0
+  for ($i=0; $i -lt $pts.Count-1; $i++) {
+    $ax=$pts[$i][0]; $ay=$pts[$i][1]; $bx=$pts[$i+1][0]; $by=$pts[$i+1][1]; $L=[Math]::Sqrt(($bx-$ax)*($bx-$ax)+($by-$ay)*($by-$ay))
+    $t = $step - $acc
+    while ($t -le $L) { $x=$ax+($bx-$ax)*$t/$L; $y=$ay+($by-$ay)*$t/$L; $nx=$x-$mid[0]; $ny=$y-$mid[1]; $nl=[Math]::Max(0.01,[Math]::Sqrt($nx*$nx+$ny*$ny)); $marks += ,@($x,$y,($nx/$nl),($ny/$nl)); $t += $step }
+    $acc = $L - ($t - $step)
+  }
+  return ,$marks
+}
 # Mirror the grid left<->right (drawn facing right, wanted facing left)
 function FlipX($g){ $w=GW $g; $h=GH $g; $o=NewGrid $w $h; for ($y=0;$y -lt $h;$y++){ for ($x=0;$x -lt $w;$x++){ $o[($w-1-$x),$y]=$g[$x,$y] } }; return ,$o }
 

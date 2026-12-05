@@ -59,7 +59,7 @@ $materials = [ordered]@{
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
 $nouns = [ordered]@{
-  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'PrimordialCovenant'=@('1C2A5E','FFFFFF','0C1430'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'SteadyNerve'=@('7A4A26','E8C040','3A2410'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
+  'Legion'=@('8A80D0','C0FFFF','2A2A5A'); 'Commander'=@('8A3040','FFD060','3A0C18'); 'War'=@('7A2A2A','FFD060','300C0C'); 'Swarm'=@('6A8A3A','D0FF80','2A3A10'); 'Arcane'=@('6A50E0','F0E0FF','2A1E60'); 'Starwell'=@('4A3A8A','FFD070','1E163A'); 'Siphon'=@('3A4A9A','A0C8FF','1A2048'); 'Overload'=@('6A80E0','E8F0FF','24306A'); 'InfinityLoop'=@('5A70D0','C8D4FF','20285A'); 'BoundlessCovenant'=@('7A8CE8','FFFFFF','2A3070'); 'Ruinstone'=@('4A1A3A','D060F0','200A1C'); 'RuinCovenant'=@('2A1030','B060FF','0C0612'); 'PrimordialCovenant'=@('1C2A5E','FFFFFF','0C1430'); 'Construct'=@('8A8A96','C080FF','38384A'); 'Sentinel'=@('3A6AA0','A0F0FF','204060'); 'Drone'=@('A0A8B0','40E0FF','3A424A'); 'Omega'=@('2E2E38','60F0FF','E0B040'); 'Scout'=@('A0A8B0','40E0FF','3A424A'); 'Repeater'=@('6A7078','FF9020','2A3034'); 'Circuit'=@('4A6A5A','60FF80','1A2A20'); 'Servo'=@('7A7A80','FF9020','303034'); 'Chip'=@('2A5A3A','60FF80','102818'); 'Battery'=@('4A4A50','FFE040','1C1C20'); 'Chassis'=@('8A9098','40E0FF','3A3E44'); 'Capacitor'=@('4A4A5A','60E0FF','1C1C24'); 'Overclock'=@('5A4A3A','FF9020','24180C'); 'Reactive'=@('6A7A8A','FF4040','2A3038'); 'Heat'=@('7A4A3A','FF8040','30180C'); 'Recoil'=@('5A5A5A','FFE060','202020'); 'Refractory'=@('8A8A7A','FFFFFF','3A3A30'); 'SteadyNerve'=@('7A4A26','E8C040','3A2410'); 'Steady'=@('6A6A5A','FFFFFF','2A2A24'); 'Hot'=@('9A3A2A','FFC040','3A100A'); 'Endless'=@('8A2A30','FFD060','3A0C10'); 'Chain'=@('6A6A72','FFB040','2A2A30'); 'Resonating'=@('5A6A9A','C0E0FF','24304A'); 'Resonant'=@('D8B048','80E0FF','4A3418'); 'Bulwark'=@('6A7080','C8D8E8','2A2E38'); 'Aegis'=@('B09040','FFFFFF','5A4818'); 'Brawler'=@('8A5A3A','F0D0B0','3A2414'); 'Attunement'=@('4A5AA0','C0E0FF','1E2650'); 'Blighted'=@('4A3A5A','B0FF40','1C1424'); 'Phylactery'=@('3A6A4A','C0FFC0','182A1E'); 'Elemental'=@('6A5A9A','FFD060','2A2450'); 'Primal'=@('7A5A2A','FF8030','32240C'); 'Conduit'=@('5A7A9A','80FFFF','203040'); 'Pact'=@('4A2A4A','FF60A0','1E101E'); 'Chalice'=@('B09040','FF3040','5A4818'); 'Crown'=@('D0B060','FFFFFF','6A5020'); 'Grimoire'=@('5A3A6A','FFD060','24162A'); 'Sight'=@('5A6A4A','FFFFFF','24301C'); 'Lens'=@('6A5A3A','A0F0FF','2A2410'); 'Eye'=@('5A6A4A','FFFFFF','24301C'); 'Nerve'=@('6A6A5A','FFFFFF','2A2A24'); 'Sigil'=@('6A2A3A','FFD060','2A0C16'); 'Talisman'=@('4A2A6A','B0FF3A','200E30'); 'Charm'=@('4A5AA0','C0E0FF','1E2650'); 'Collar'=@('7A4A2A','FFD060','32180C'); 'Wraps'=@('9A8A6A','D8C8A8','4A4030'); 'Standard'=@('8A80D0','FFD060','2A2A5A'); 'Totem'=@('7A5A2A','FF8030','32240C'); 'Fang'=@('E8E0C8','FFD060','8A7A5A'); 'Seal'=@('4A2A4A','FF60A0','1E101E'); 'Heart'=@('A02030','FF6070','40080E'); 'Prism'=@('C0D0E0','FFFFFF','506070'); 'Core'=@('6A7A8A','60E0FF','2A3038'); 'Plating'=@('6A7080','C8D8E8','2A2E38'); 'Rig'=@('5A5A5A','FFE060','202020'); 'Damper'=@('5A5A5A','FFE060','202020'); 'Governor'=@('5A4A3A','FF9020','24180C'); 'Regulator'=@('5A5A5A','FFE060','202020'); 'Array'=@('7A4A3A','FF8040','30180C'); 'Breaker'=@('6A6A72','FFB040','2A2A30'); 'Rhythm'=@('8A2A30','FFD060','3A0C10'); 'Streak'=@('9A3A2A','FFC040','3A100A'); 'Ward'=@('5A6A9A','C0E0FF','24304A'); 'Wardstone'=@('4A5A7A','96C8FF','1E2638'); 'Adamant'=@('3A3F4A','96C8FF','101216'); 'Bank'=@('4A4A5A','60E0FF','1C1C24'); 'Convergence'=@('7A5A2A','FF8030','32240C'); 'Soul'=@('7AB8D8','FFFFFF','2A4A5A'); 'Empty'=@('9A9AA4','E0E0E8','4A4A54'); 'Awakened'=@('D0A040','FFF0A0','6A4A10'); 'Corrupted'=@('6A3A9A','E0A0FF','2A1440'); 'Ascension'=@('F0A040','FFF0C0','7A4010'); 'Reforge'=@('A060E0','F0E0FF','48207A')
 }
 $classFallback = @{ Ranger=@('5A6E3A','C9E08A','2E3A1E'); Summoner=@('C89860','F0E0C0','5A3A18'); Magic=@('6A50E0','F0E0FF','2A1E60'); Fighter=@('8A5A3A','F0D0B0','3A2414'); Guardian=@('7A8A9A','C8D8E8','303A44'); Warrior=@('B01E2D','FF6A72','3A0808'); Mage=@('6A50E0','F0E0FF','2A1E60'); Other=@('8A8A92','C8CCD2','3E3E44') }
 
@@ -110,10 +110,20 @@ function Shp-Bow($g,$n,$w,$h){
   Px $g ((& $lx ($cy-3))+1) ($cy-3) 'a'; Px $g ((& $lx ($cy+3))+1) ($cy+3) 'a'
 }
 function Shp-Crossbow($g,$n,$w,$h){
-  Seg $g 2 ($h*0.55) ($w-2) ($h*0.55) 2.2 'wood'
-  Poly $g @(($w*0.5),($h*0.15),($w*0.62),($h*0.15),($w*0.62),($h*0.95),($w*0.5),($h*0.95)) 'm'
-  Seg $g ($w*0.5) ($h*0.15) ($w*0.5) ($h*0.95) 0.6 'string'
-  Box $g ($w*0.68) ($h*0.42) ($w-1.6) ($h*0.5) 'steel'; Px $g ($w*0.56) ($h*0.55) 'a'
+  # Read the way vanilla's repeaters read (Hallowed, Adamantite; 2026-12-05): a wooden butt, a long
+  # steel body, the limb a thick ")" at the front with the string behind it, a bolt along the top,
+  # and the accent as a row of lights on the body. (It was a grey cross -- a straight bar through a
+  # stick -- at contrast 0.33 and 62 % of a repeater's length. Its name matched no material, so it
+  # fell back to iron grey; 'Resonant' is now brass with cyan lights, among the nouns.)
+  $sy = $h*0.58; $lx = $w-4.5
+  Poly $g @(1,($sy-1.2),5,($sy-1.2),6,($sy+1.4),3.5,($sy+2.6),1,($sy+2.6)) 'wood'
+  Seg $g 5 $sy ($w-2.5) $sy 2.4 'steel'
+  Poly $g @(($w*0.38),($sy+1),($w*0.5),($sy+1),($w*0.46),($h-0.5),($w*0.35),($h-0.5)) 'g'
+  Seg $g ($lx-1.6) 1.2 ($lx-1.6) ($h-1) 0.6 'string'
+  $limb = @(@(($lx-1.4),0.6),@(($lx+0.3),2.6),@(($lx+0.8),$sy),@(($lx+0.3),($h-2.4)),@(($lx-1.4),($h-0.4)))
+  for ($i=0;$i -lt 4;$i++) { Seg $g $limb[$i][0] $limb[$i][1] $limb[$i+1][0] $limb[$i+1][1] 2.3 'm' }
+  Seg $g 6 ($sy-1.8) ($w-1.6) ($sy-1.8) 0.9 'gold'; Px $g ($w-1.2) ($sy-1.8) 'light'
+  foreach ($x in @(8,10,12)) { Px $g $x $sy 'a' }
 }
 function Shp-Gun($g,$n,$w,$h,$kind){
   $by = $h*0.45
@@ -124,7 +134,7 @@ function Shp-Gun($g,$n,$w,$h,$kind){
     'rifle'   { Box $g 1 ($by-1) ($w*0.28) ($by+2.5) 'wood'; Box $g ($w*0.28) ($by-2) ($w*0.6) ($by+2) 'm'; Seg $g ($w*0.6) $by ($w-1.2) $by 1.8 'steel'; Box $g ($w*0.38) ($by-4) ($w*0.52) ($by-2.4) 'steel'; Px $g ($w*0.45) ($by-3.2) 'a'; Poly $g @(($w*0.34),($by+2),($w*0.44),($by+2),($w*0.42),($h-1),($w*0.32),($h-1)) 'g' }
     'minigun' { Box $g 1 ($by-3) ($w*0.5) ($by+3) 'm'; foreach ($dy in @(-2.4,0,2.4)) { Seg $g ($w*0.5) ($by+$dy) ($w-1.2) ($by+$dy) 1.2 'steel' }; Box $g ($w*0.4) ($by+3) ($w*0.52) ($h-1) 'g'; Box $g 0.6 ($by-2) 1.6 ($by+2) 'g'; Px $g ($w*0.25) $by 'a'; Px $g ($w*0.35) $by 'a' }
     'cannon'  { Poly $g @(1,($by-2),($w*0.45),($by-3.5),($w-1.2),($by-2.6),($w-1.2),($by+2.6),($w*0.45),($by+3.5),1,($by+2)) 'm'; Ellipse $g ($w*0.3) $by 2.4 3.2 'g'; Ellipse $g ($w-2.6) $by 1.2 2.2 'dark'; Px $g ($w*0.3) $by 'a'; Box $g ($w*0.36) ($by+3) ($w*0.48) ($h-1) 'g' }
-    'railgun' { Box $g 1 ($by-2) ($w*0.4) ($by+2) 'm'; Seg $g ($w*0.4) $by ($w-1.2) $by 2.2 'steel'; foreach ($x in @(0.5,0.62,0.74)) { Px $g ($w*$x) ($by-2) 'a'; Px $g ($w*$x) ($by+2) 'a' }; Poly $g @(($w*0.2),($by+2),($w*0.34),($by+2),($w*0.3),($h-1),($w*0.18),($h-1)) 'g'; Px $g ($w-1.6) $by 'light' }
+    'railgun' { Box $g 1 ($by-2) ($w*0.4) ($by+2) 'm'; Seg $g ($w*0.4) $by ($w-1.2) $by 2.2 'steel'; foreach ($x in @(0.5,0.62,0.74)) { Px $g ($w*$x) ($by-2) 'a'; Px $g ($w*$x) ($by+1) 'a' }; Poly $g @(($w*0.2),($by+2),($w*0.34),($by+2),($w*0.3),($h-1),($w*0.18),($h-1)) 'g'; Px $g ($w-1.6) $by 'light' }
     'energy'  { Poly $g @(1,($by-2),($w*0.5),($by-2.6),($w*0.7),($by-1.8),($w-1.2),($by-1),($w-1.2),($by+1),($w*0.7),($by+1.8),($w*0.5),($by+2.6),1,($by+2)) 'm'; Ellipse $g ($w*0.5) $by 2.2 1.6 'g'; Ellipse $g ($w*0.5) $by 1.0 0.9 'a'; Px $g ($w-1.6) $by 'a'; Poly $g @(($w*0.26),($by+2),($w*0.4),($by+2),($w*0.36),($h-1),($w*0.24),($h-1)) 'g'; Seg $g ($w*0.62) ($by-1) ($w-2) ($by-1) 0.6 'light' }
   }
 }
@@ -293,10 +303,41 @@ function Shp-GunslingerGun($g,$n,$w,$h){
   }
 }
 function Shp-WhipCoil($g,$n,$w,$h){
-  Ellipse $g ($w*0.58) ($h*0.45) ($w*0.32) ($h*0.27) 'm'; Ellipse $g ($w*0.58) ($h*0.45) ($w*0.2) ($h*0.16) ''
-  Seg $g ($w*0.12) ($h*0.88) ($w*0.37) ($h*0.63) 3.0 'g'; Seg $g ($w*0.08) ($h*0.92) ($w*0.15) ($h*0.85) 3.2 'dark'
-  Seg $g ($w*0.78) ($h*0.66) ($w*0.88) ($h*0.85) 1.6 'm'; Ellipse $g ($w*0.88) ($h*0.86) 1.6 1.6 'a'
-  foreach ($p in @(@(($w*0.58),($h*0.18)),@(($w*0.9),($h*0.45)),@(($w*0.58),($h*0.72)))) { Px $g $p[0] $p[1] 'dark' }
+  # Read the way vanilla's whips read (Leather Whip, Snapthorn, Spinal Tap, decoded 2026-12-04):
+  # a leather handle across the bottom-left with a metal pommel, then the cord -- three pixels
+  # thick, so it keeps a lit core inside its rim -- dropping into a U and climbing the right
+  # side to a tip that curls back over the top. (It was a closed ring with a square tip off to
+  # one side: every lash read as a magnifying glass, and the thin ring was all rim.)
+  # The path and the marks along it live in sprite-kit.ps1 (gen_whips.ps1 draws the same coil).
+  $sx = $w/20.0; $sy = $h/20.0
+  $pts = WhipCoilPath $sx $sy
+  $fam = if ($n -match 'Thorn|Revenite') { 'thorn' } elseif ($n -match 'Circuit|Fusion|Legion|Omega|Tech') { 'tech' } elseif ($n -match 'Beast|Feral|Savage|Alpha|Bloodfang') { 'beast' } elseif ($n -match 'Molten') { 'fire' } else { 'plain' }
+  $grip = if ($fam -eq 'tech') { 'steel' } else { 'leather' }
+  # the handle and its pommel
+  Seg $g (2.2*$sx) (17.8*$sy) (6.0*$sx) (14.0*$sy) 2.8 $grip
+  Box $g (1*$sx) (17*$sy) (2.9*$sx) (18.9*$sy) $(if ($fam -eq 'tech') { 'g' } else { 'steel' })
+  # the cord
+  for ($i=0; $i -lt $pts.Count-1; $i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 3.0 'm' }
+  # the ferrule, over the cord's root (the beasts' accent lives here: their tip is a bone fang)
+  Box $g (6*$sx) (12.6*$sy) (7.6*$sx) (14.2*$sy) $(if ($fam -eq 'tech' -or $fam -eq 'beast') { 'a' } else { 'steel' })
+  # points along the cord, every 2.6 art pixels, with the normal pointing out of the loop
+  $marks = PathMarks $pts 2.6 @((13.2*$sx),(9.6*$sy))
+  # thorns touch the cord's outside; metal bands every other mark (every mark read as noise);
+  # leather gets a braid notch
+  switch ($fam) {
+    'thorn' { $k=0; foreach ($m in $marks) { if ($k % 2 -eq 0) { Px $g ($m[0]+$m[2]*1.9) ($m[1]+$m[3]*1.9) 'a' }; $k++ } }
+    'tech'  { $k=0; foreach ($m in $marks) { if ($k % 2 -eq 0) { Px $g $m[0] $m[1] 'steel'; Px $g ($m[0]+$m[2]) ($m[1]+$m[3]) 'steel' }; $k++ } }
+    'plain' { $k=0; foreach ($m in $marks) { if ($k % 2 -eq 1) { Px $g $m[0] $m[1] 'g' }; $k++ } }
+    default { }
+  }
+  # the tip, curled back inside the top of the loop
+  $tx = $pts[-1][0]; $ty = $pts[-1][1]
+  switch ($fam) {
+    'beast' { Poly $g @(($tx-0.6),($ty-0.6),($tx+1.6),($ty+0.2),($tx-0.2),($ty+3.2)) 'bone' }
+    'fire'  { Ellipse $g $tx ($ty+0.6) 1.5 1.6 'a'; Px $g ($tx-1) ($ty+2.4) 'a'; Px $g $tx $ty 'light' }
+    'tech'  { Ellipse $g $tx ($ty+0.4) 1.3 1.3 'a' }
+    default { Ellipse $g $tx ($ty+0.4) 1.2 1.2 'a' }
+  }
 }
 function Shp-Book($g,$n,$w,$h){
   Box $g 1 1 ($w-2) ($h-2) 'g'
@@ -331,7 +372,7 @@ function Shp-Totem($g,$n,$w,$h){
 function Shp-Banner($g,$n,$w,$h){
   Seg $g ($w*0.25) ($h-1.5) ($w*0.25) 1.5 1.4 'wood'; Px $g ($w*0.25) 1 'gold'
   if ($n -match 'Lantern') { Box $g ($w*0.35) 3 ($w*0.85) ($h*0.7) 'steel'; Box $g ($w*0.42) 4.5 ($w*0.78) ($h*0.62) 'a'; Seg $g ($w*0.35) 3 ($w*0.25) 2 0.8 'steel' }
-  elseif ($n -match 'Core|Matrix|Beacon') { Ellipse $g ($w*0.6) ($h*0.35) ($w*0.3) ($w*0.3) 'm'; Ellipse $g ($w*0.6) ($h*0.35) ($w*0.15) ($w*0.15) 'a'; Seg $g ($w*0.25) ($h*0.35) ($w*0.3) ($h*0.35) 1 'steel'; foreach ($k in 0,1,2) { Px $g ($w*0.6-3+$k*3) ($h*0.35+$w*0.3+1) 'a' } }
+  elseif ($n -match 'Core|Matrix|Beacon') { Ellipse $g ($w*0.6) ($h*0.35) ($w*0.3) ($w*0.3) 'm'; Ellipse $g ($w*0.6) ($h*0.35) ($w*0.15) ($w*0.15) 'a'; Seg $g ($w*0.25) ($h*0.35) ($w*0.3) ($h*0.35) 1 'steel'; $yb = $h*0.35+$w*0.3+1; Seg $g ($w*0.25) $yb ($w*0.6+3) $yb 0.9 'steel'; foreach ($k in 0,1,2) { Px $g ($w*0.6-3+$k*3) ($yb+1) 'a' } }   # the lights hang from a crossbar (two floated, 2026-12-04)
   else { Poly $g @(($w*0.3),2,($w-1.5),2,($w-2.5),($h*0.5),($w-1.5),($h*0.7),($w*0.3),($h*0.7)) 'm'; Seg $g ($w*0.45) 4 ($w*0.45) ($h*0.6) 0.8 'a'; Px $g ($w*0.7) ($h*0.3) 'a' }
 }
 function Shp-DroneKit($g,$n,$w,$h){
@@ -345,8 +386,8 @@ function Shp-Staff($g,$n,$w,$h,$kind){
   Seg $g 2 ($h-2) ($w-4) 4 1.8 $shaft
   switch ($kind) {
     'staff'   { Ellipse $g ($w-3.5) 3.5 2.6 2.6 'm'; Ellipse $g ($w-3.5) 3.5 1.2 1.2 'a'; Px $g ($w-6) 6 'g'; Px $g ($w-2.4) 6.2 'g' }
-    'sceptre' { Poly $g @(($w-7),5.5,($w-1.5),5.5,($w-2.5),1.5,($w-4.2),3.5,($w-6),1.5) 'gold'; Ellipse $g ($w-4.2) 4.2 1.3 1.3 'a' }
-    'wand'    { Poly $g @(($w-5),4.5,($w-2),1.5,($w-1),3,($w-4),6) 'm'; Px $g ($w-2.4) 2.4 'a' }
+    'sceptre' { Poly $g @(($w-7),5.5,($w-1.5),5.5,($w-2.5),1.5,($w-4.2),3.5,($w-6),1.5) 'gold'; Ellipse $g ($w-4.2) 4.2 1.3 1.3 'a'; if ($n -notmatch 'ElementalSage|Cataclysm|HeartOfGaia') { Px $g ($w-4.8) 3.6 'white' } }   # a glint on the gem: the Revenite Scepter's dark red stone left it at contrast 0.31 (2026-12-05)
+    'wand'    { Seg $g ($w-5.4) 5.4 ($w-4.4) 4.4 1.6 'gold'; Ellipse $g ($w-2.8) 2.8 1.8 1.8 'm'; Px $g ($w-2.8) 2.8 'a'; Px $g ($w-3.4) 2.0 'white' }   # a round gem with a glint on a gold collar: the one-pixel gem left the wands at contrast 0.26
     'rod'     { Box $g ($w-5) 1.5 ($w-2) 5 'm'; Px $g ($w-3.5) 3 'a'; Seg $g ($w-3.5) 0.5 ($w-3.5) 1.5 0.8 'a' }
     'orb'     { Ellipse $g ($w*0.5) ($h*0.45) ($w*0.36) ($w*0.36) 'm'; Ellipse $g ($w*0.5) ($h*0.45) ($w*0.18) ($w*0.18) 'a'; Px $g ($w*0.36) ($h*0.32) 'light'; Box $g ($w*0.3) ($h*0.82) ($w*0.7) ($h*0.92) 'gold' }
   }
@@ -359,7 +400,8 @@ function Shp-Staff($g,$n,$w,$h,$kind){
     for ($i=0;$i -lt 4;$i++) { $r=[Math]::PI*(-90+$i*90)/180; Px $g ($hx+1.6*[Math]::Cos($r)) ($hy+1.6*[Math]::Sin($r)) $tones[$i] }
     Px $g $hx $hy 'white'
   }
-  if ($n -match 'Phoenix|Storm|Hurricane|Gale') { Px $g ($w-6) 1.5 'a'; Px $g ($w-1.6) 0.8 'a' }
+  # a spark off the head, in two steps that touch (the second floated two pixels away, 2026-12-04)
+  if ($n -match 'Phoenix|Storm|Hurricane|Gale') { Px $g ($w-6) 1.5 'a'; Px $g ($w-5) 0.5 'a' }
 }
 function Shp-Gauntlet($g,$n,$w,$h){
   Box $g 2 ($h*0.45) ($w-3) ($h-2) 'g'                              # the cuff
@@ -387,7 +429,7 @@ function Shp-Shield($g,$n,$w,$h){
     'Holy'      { Ellipse $g $cx $cy ($w*0.46) ($h*0.44) 'gold'; Ellipse $g $cx $cy ($w*0.34) ($h*0.32) 'm'; foreach ($d in @(@(1,1),@(-1,1),@(1,-1),@(-1,-1))) { Seg $g ($cx+$d[0]*1.5) ($cy+$d[1]*1.5) ($cx+$d[0]*4) ($cy+$d[1]*4.2) 0.8 'light' }; Seg $g $cx ($cy-4.5) $cx ($cy+4.5) 0.8 'light'; Seg $g ($cx-4.5) $cy ($cx+4.5) $cy 0.8 'light'; Ellipse $g $cx $cy 1.6 1.6 'white' }   # sun disc: eight rays from a white heart
     'Mythril'   { Poly $g @(1.5,2,($w-2.5),2,($w-2.5),($h*0.55),$cx,($h-1.5),1.5,($h*0.55)) 'g'; Poly $g @(3,3.5,($w-4),3.5,($w-4),($h*0.52),$cx,($h-3.5),3,($h*0.52)) 'm'; Box $g 2.5 2.5 ($w-3.5) 4 'light'; Ellipse $g $cx ($cy+0.5) 2.2 2.2 'g'; Px $g $cx ($cy+0.5) 'a'; Px $g 2 4.5 'steel'; Px $g ($w-3) 4.5 'steel' }   # the heater with a bright top rail and a central boss
     'Hallowed'  { Poly $g @(2,3,($w-3),3,($w-2.5),($h*0.55),$cx,($h-1.5),1.5,($h*0.55)) 'g'; Poly $g @(3.5,4.5,($w-4.5),4.5,($w-4.5),($h*0.52),$cx,($h-3.5),3.5,($h*0.52)) 'm'; foreach ($p in @(@(0.5,0.5),@(1.5,1.5),@(2.5,2),@(($w-1.5),0.5),@(($w-2.5),1.5),@(($w-3.5),2))) { Px $g $p[0] $p[1] 'a' }; Px $g 1 2.5 'light'; Px $g ($w-2) 2.5 'light'; Px $g $cx ($cy+0.5) 'white' }   # wing tips sweeping off both shoulders
-    'Nightfall' { Ellipse $g $cx $cy ($w*0.44) ($h*0.44) 'm'; Ellipse $g ($cx+2.6) ($cy-1.2) ($w*0.34) ($h*0.34) 'dark'; foreach ($a in 200,240,280,320) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.42*[Math]::Cos($r)) ($cy+$h*0.42*[Math]::Sin($r)) 'a' }; Px $g ($cx-2.5) ($cy+1) 'light' }   # an eclipse: the disc bitten by its own shadow, a lit rim
+    'Nightfall' { Ellipse $g $cx $cy ($w*0.44) ($h*0.44) 'm'; Ellipse $g ($cx+2.6) ($cy-1.2) ($w*0.34) ($h*0.34) 'g'; foreach ($a in -70,-35,0,35,70) { $r=[Math]::PI*$a/180; Px $g (($cx+2.6)+($w*0.34-0.4)*[Math]::Cos($r)) (($cy-1.2)+($h*0.34-0.4)*[Math]::Sin($r)) 'a' }; foreach ($a in 200,240,280,320) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.42*[Math]::Cos($r)) ($cy+$h*0.42*[Math]::Sin($r)) 'a' }; Px $g ($cx-2.5) ($cy+1) 'light' }   # an eclipse: the disc bitten by its own shadow, a lit rim; the shadow wears a corona (2026-12-05: drawn in the outline's colour, the disc read as a black egg, rim 0 %)
     'Plague'    { Box $g 2 1 ($w-3) ($h-1.5) 'g'; Box $g 3 2 ($w-4) ($h-2.5) 'm'; Seg $g $cx 1 $cx ($h-1.5) 1.1 'a'; foreach ($y in @(3.5,($cy),($h-4))) { Px $g 2.5 $y 'dark'; Px $g ($w-3.5) $y 'dark' }; Box $g ($cx-2.5) ($cy-0.5) ($cx+2.5) ($cy+0.5) 'a' }   # pavise: a tall wall with a spine down its middle
     'Luminite'  { Poly $g @($cx,1,($w-1.5),($h*0.3),($w-1.5),($h*0.7),$cx,($h-1),1.5,($h*0.7),1.5,($h*0.3)) 'g'; Poly $g @($cx,3,($w-3.5),($h*0.34),($w-3.5),($h*0.66),$cx,($h-3),3.5,($h*0.66),3.5,($h*0.34)) 'm'; Poly $g @($cx,($cy-2.5),($cx+2.2),$cy,$cx,($cy+2.5),($cx-2.2),$cy) 'a'; Seg $g ($cx-3.5) ($h*0.34) $cx 3 0.6 'light'; Px $g $cx $cy 'white' }   # a hexagonal crystal, faceted
     'Eternal'   { Poly $g @($cx,0.5,($w-0.5),$cy,$cx,($h-0.5),0.5,$cy) 'gold'; Ellipse $g $cx $cy ($w*0.4) ($h*0.4) 'gold'; Ellipse $g $cx $cy ($w*0.3) ($h*0.3) 'm'; Ellipse $g $cx $cy 2.2 2.2 'a'; Px $g $cx $cy 'white'; foreach ($d in @(@(1,1),@(-1,1),@(1,-1),@(-1,-1))) { Px $g ($cx+$d[0]*3.6) ($cy+$d[1]*3.8) 'light' }; Px $g $cx 1.5 'light'; Px $g $cx ($h-2.5) 'light' }   # the ornate disc: a gem in a gold ring, studded, four points at the cardinals
@@ -406,7 +448,7 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
     'lens'    { Ellipse $g $cx $cy ($w*0.36) ($h*0.36) 'steel'; Ellipse $g $cx $cy ($w*0.26) ($h*0.26) 'glass'; Ellipse $g $cx $cy ($w*0.1) ($h*0.1) 'a'; Seg $g ($cx+$w*0.3) ($cy+$h*0.3) ($w-1.5) ($h-1.5) 1.2 'steel'; Px $g ($cx-$w*0.14) ($cy-$h*0.14) 'white' }
     'plate'   { Poly $g @(2,2,($w-3),2,($w-2),($h*0.55),$cx,($h-1.5),1,($h*0.55)) 'm'; Box $g 3.5 3.5 ($w-4.5) 4.5 'light'; Seg $g $cx 4 $cx ($h*0.7) 0.8 'a'; foreach ($p in @(@(3,3),@(($w-4),3))) { Px $g $p[0] $p[1] 'steel' } }
     'gadget'  { Box $g 1.5 ($h*0.3) ($w-2.5) ($h-2) 'g'; Box $g 3 ($h*0.4) ($w-4) ($h-3.5) 'steel'; foreach ($k in 0..2) { Px $g (4+$k*3) ($h*0.5) 'a' }; Box $g 4 ($h*0.7) ($w-5) ($h*0.78) 'dark'; Seg $g ($cx-3) ($h*0.3) ($cx-3) 1 0.8 'steel'; Seg $g ($cx+3) ($h*0.3) ($cx+3) 1 0.8 'steel' }
-    'totem'   { Seg $g $cx ($h-1.5) $cx 2 2.4 'wood'; Ellipse $g $cx 4 2.6 2.4 'm'; Px $g ($cx+1) 3.6 'a'; Box $g ($cx-2) ($h*0.5) ($cx+2) ($h*0.56) 'a'; Box $g ($cx-2) ($h*0.7) ($cx+2) ($h*0.76) 'a' }
+    'totem'   { Seg $g $cx ($h-1.5) $cx 2 3.2 'wood'; Ellipse $g $cx 4 2.6 2.4 'm'; Px $g ($cx+1) 3.6 'a'; foreach ($y in @(($h*0.5),($h*0.7))) { Box $g ($cx-2) $y ($cx+1.9) ($y+1.2) 'g'; Box $g ($cx-1) $y ($cx+0.9) ($y+1.2) 'a' } }   # a pole wide enough for a lit core; the bands as wide as the pole, their colour inside the rim (it bled over the edge)
     'crown'   { Poly $g @(2,($h-3),($w-3),($h-3),($w-3),($h*0.4),($w*0.75),($h*0.6),$cx,($h*0.15),($w*0.25),($h*0.6),2,($h*0.4)) 'gold'; Px $g $cx ($h*0.45) 'a'; Px $g ($w*0.25) ($h*0.7) 'a'; Px $g ($w*0.75) ($h*0.7) 'a' }
     'chalice' { Poly $g @(2,2,($w-3),2,($w*0.7),($h*0.5),($w*0.3),($h*0.5)) 'gold'; Box $g ($cx-1) ($h*0.5) ($cx+1) ($h*0.8) 'gold'; Box $g ($cx-3) ($h*0.8) ($cx+3) ($h-1.5) 'gold'; Box $g 3 3 ($w-4) 4 'a' }
     'heart'   { Ellipse $g ($cx-2.2) ($cy-2) 3 3 'm'; Ellipse $g ($cx+2.2) ($cy-2) 3 3 'm'; Poly $g @(($cx-5),($cy-1),($cx+5),($cy-1),$cx,($h-1.5)) 'm'; Px $g ($cx-3) ($cy-3) 'light'; Px $g $cx ($cy+1) 'a' }
@@ -503,12 +545,15 @@ function Shp-Potion($g,$n,$w,$h,$kind){
     'feast'   { Ellipse $g $cx ($h*0.7) ($w*0.46) ($h*0.22) 'steel'; Ellipse $g $cx ($h*0.66) ($w*0.36) ($h*0.14) 'glass'; Ellipse $g ($cx+1) ($h*0.45) ($w*0.24) ($h*0.22) 'lq'; Seg $g ($cx-4) ($h*0.6) ($cx-6.5) ($h*0.38) 1.6 'bone'; Px $g ($cx+2) ($h*0.36) 'white'; Seg $g ($cx+1) ($h*0.12) ($cx+1.6) ($h*0.22) 0.8 'string' }
   }
 }
+# The chip's legs touch its body, at the same places on all four sides (2026-12-04: they
+# floated a pixel off on two sides, and tools/sprite_check.ps1 counted 8 loose pixels). The
+# railgun's coils wrap its barrel for the same reason.
 function Shp-Material($g,$n,$w,$h,$kind){
   $cx=$w/2; $cy=$h/2
   switch ($kind) {
     'battery' { Box $g 2 3 ($w-3) ($h-2) 'g'; Box $g ($cx-2) 1 ($cx+2) 3 'steel'; Box $g 3.5 ($h*0.35) ($w-4.5) ($h*0.65) 'm'; Seg $g $cx ($h*0.4) $cx ($h*0.6) 0.9 'a'; Seg $g ($cx-1.5) $cy ($cx+1.5) $cy 0.9 'a' }
-    'chip'    { Box $g 3 3 ($w-4) ($h-4) 'g'; Box $g 5 5 ($w-6) ($h-6) 'm'; foreach ($k in 0..3) { Px $g (4+$k*2.6) 1.5 'steel'; Px $g (4+$k*2.6) ($h-2.5) 'steel'; Px $g 1.5 (4+$k*2.6) 'steel'; Px $g ($w-2.5) (4+$k*2.6) 'steel' }; Px $g $cx $cy 'a' }
-    'circuit' { Box $g 1.5 2 ($w-2.5) ($h-3) 'g'; foreach ($p in @(@(3,4),@(7,4),@(3,9),@(9,9))) { Seg $g $p[0] $p[1] ($p[0]+3) $p[1] 0.7 'a' }; Box $g ($cx-1.5) ($cy-1.5) ($cx+1.5) ($cy+1.5) 'dark'; Poly $g @(($w-3),($h-3),($w-6),($h-3),($w-3),($h-6)) '' ; Px $g 4 ($h-5) 'steel' }
+    'chip'    { Box $g 3 3 ($w-4) ($h-4) 'g'; Box $g 5 5 ($w-6) ($h-6) 'm'; foreach ($p in @(3,5,($w-6),($w-4))) { Px $g $p 2 'steel'; Px $g $p ($h-3) 'steel'; Px $g 2 $p 'steel'; Px $g ($w-3) $p 'steel' }; Px $g $cx $cy 'a' }
+    'circuit' { Box $g 1.5 2 ($w-2.5) ($h-3) 'm'; foreach ($p in @(@(3,4),@(7,4),@(3,9),@(9,9))) { Seg $g $p[0] $p[1] ($p[0]+3) $p[1] 0.7 'a' }; Box $g ($cx-1.5) ($cy-1.5) ($cx+1.5) ($cy+1.5) 'dark'; Poly $g @(($w-3),($h-3),($w-6),($h-3),($w-3),($h-6)) '' ; Px $g 4 ($h-5) 'steel' }   # the board in the main tone: in 'g', the darkest, its rim came out lighter than its middle
     'chassis' { Ellipse $g $cx ($cy+1) ($w*0.42) ($h*0.26) 'm'; Seg $g 2 ($cy-3) ($w-3) ($cy-3) 0.9 'steel'; Seg $g ($cx-4) ($cy-3) ($cx-4) ($cy-1) 0.9 'dark'; Seg $g ($cx+4) ($cy-3) ($cx+4) ($cy-1) 0.9 'dark'; Px $g ($cx+2) ($cy+1) 'a'; Box $g ($cx-3) ($cy+3.5) ($cx+3) ($cy+4.5) 'dark' }
     'fragment'{ Poly $g @(($cx-1),1.5,($w-2),($cy-2),($cx+2),($h-2),2,($cy+2)) 'm'; Poly $g @($cx,4,($w-5),($cy-1),($cx+1),($h-5),4.5,($cy+1)) 'light'; Px $g $cx $cy 'a' }
     'crystal' { Poly $g @($cx,1,($cx+4),($h*0.4),($cx+2.5),($h-1.5),($cx-2.5),($h-1.5),($cx-4),($h*0.4)) 'm'; Poly $g @($cx,4,($cx+1.8),($h*0.42),$cx,($h*0.8),($cx-1.8),($h*0.42)) 'light'; Px $g $cx ($h*0.5) 'a' }
@@ -524,7 +569,7 @@ function Shp-SoulGem($g,$n,$w,$h){
   Poly $g @($cx,3.5,($w-4.5),($h*0.42),$cx,($h-4),4.5,($h*0.42)) 'light'
   Poly $g @($cx,6,($cx+2),($h*0.45),$cx,($h-6.5),($cx-2),($h*0.45)) 'a'
   Px $g ($cx-2.5) ($h*0.32) 'white'
-  if ($n -match 'Ascension') { Poly $g @($cx,0,($cx+2.5),2.5,($cx-2.5),2.5) 'a'; Px $g 1 ($h*0.5) 'a'; Px $g ($w-2) ($h*0.5) 'a' }
+  if ($n -match 'Ascension') { Poly $g @($cx,0,($cx+2.5),2.5,($cx-2.5),2.5) 'a'; Px $g 1 ($h*0.4) 'a'; Px $g ($w-2) ($h*0.4) 'a' }   # the side glints on the gem's widest row, touching it (they floated)
   if ($n -match 'Reforge') { Box $g ($w-5) ($h-5) ($w-1.5) ($h-3) 'steel'; Seg $g ($w-3.5) ($h-3) ($w-3.5) ($h-1) 1 'wood' }
   if ($n -match 'Empty') { Seg $g ($cx-2.5) ($cy-2.5) ($cx+2.5) ($cy+2.5) 0.8 'dark'; Seg $g ($cx+2.5) ($cy-2.5) ($cx-2.5) ($cy+2.5) 0.8 'dark' }
 }
@@ -601,7 +646,7 @@ function ShapeFor($name,$base,$folder){
       if ($n -match 'Mace') { return @{ s='mace'; w=16; h=16 } }
       if ($n -match 'Tome|Grimoire') { return @{ s='book'; w=12; h=14 } }
       if ($n -match 'Focus') { return @{ s='staff'; k='orb'; w=12; h=14 } }
-      if ($n -match 'Crossbow') { return @{ s='crossbow'; w=18; h=12 } }
+      if ($n -match 'Crossbow') { return @{ s='crossbow'; w=22; h=12 } }   # 18 was 62 % of a repeater's length (2026-12-05)
       if ($n -match 'bow$|Longbow') { return @{ s='bow'; w=10; h=20 } }
       if ($n -match 'Pistol') { return @{ s='gun'; k='pistol'; w=13; h=9 } }
       if ($n -match 'Sidearm') { return @{ s='gun'; k='energy'; w=14; h=9 } }
