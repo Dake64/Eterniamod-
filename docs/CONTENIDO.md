@@ -148,7 +148,7 @@ abre ese archivo para saber cuál de las dos.
 | `FusionRifle` | Fusion Rifle | EnergyWeapon | 90 | 11 |  | Yellow | 14 SpectreBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `HellfireRepeater` | Hellfire Repeater | GunnerGun | 58 | 26 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `HuntersBranch` | Hunter's Branch | ArcherBow | 5 | 23 |  | White | 12 Wood, 4 Gel @ WorkBenches | Receta | hecho |
-| `HyperBeam` | Hyper Beam | EnergyWeapon | 70 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HyperBeam` | Hyper Beam | EnergyWeapon | 60 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `IonRifle` | Ion Rifle | EnergyWeapon | 55 | 12 |  | LightPurple | 12 HallowedBar, 6 PlasmaCore, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `JungleStinger` | Jungle Stinger | ArcherBow | 8 | 22 |  | Orange | 8 Stinger, 6 JungleSpores, 3 Vine @ Anvils | Receta | hecho |
 | `LaserRifle` | Laser Rifle | EnergyWeapon | 30 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |

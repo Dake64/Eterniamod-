@@ -8,8 +8,10 @@ namespace Eternia.Content.Items.Weapons.Promotion
     {
         protected override string RequiredSubclass => "Gunslinger";
 
+        // Its own revolver (tools/gen_items.ps1, drawn with the Gunslinger's guns). Until 2026-12-05
+        // it borrowed the Ranger Soul, so the game never showed the TrainingPistol.png beside it.
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/TrainingPistol";
 
         public override void SetDefaults()
         {

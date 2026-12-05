@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Arcane Bard";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Weapons/Magic/ElementalApprenticeStaff";
+            "ETERNIA/Content/Items/Weapons/Promotion/ArcaneFocus";
 
         public override void SetDefaults()
         {

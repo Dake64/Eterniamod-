@@ -56,7 +56,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            if (HasActivePassive("Weakpoint Detection"))
+            if (HasActivePassive("Taut String"))
             {
                 modifiers.SourceDamage += 0.08f;
             }

@@ -1,73 +1,16 @@
-0.9 -- the Gunslinger is finished, and level caps: your soul grows with your world
+0.10 -- every promotion weapon shows its own picture, and energy weapons checked against vanilla
 
-- THE GUNSLINGER IS FINISHED (it was the Gunner): rebuilt on WEAK POINTS and balanced in simulated
-  fights -- eight subclasses are ready, so tell us what still needs fixing. It does not hit harder:
-  it hits WHERE IT MATTERS. Some foes and every boss carry weak points only a Gunslinger sees -- a
-  coloured rhombus and a VERB: SHATTER (everyone's hits ignore half its defense), INTERRUPT (it
-  freezes and its shots are cut; a boss loses its volley, once every 20 s a part), CRIPPLE (40%
-  slower, fliers sink), DISARM (no shots for 4 s), EXPOSE (from Plantera: +15% from everyone) and
-  RUPTURE (it bursts on its neighbours with its poison). The bullet's LINE through the foe decides,
-  the bullet is a crit, and the point scars for 6 s. Some only count from behind, in the air or
-  wounded. After Plantera foes show several points, in layers, and rifles align two; after the Moon
-  Lord a foe's attack points open as WINDOWS when it shoots -- hit one as its ring turns gold for a
-  COUNTERSHOT (a burst, its shots in flight gone, BROKEN). The Cultist's clones show no points.
-- DEAD EYE is the class skill (Momentum and the automatic Dead Eye are gone): the next shot flies to
-  the point nearest your cursor, does its verb in full and hits x5 (x6 after the Moon Lord); the key
-  rests 10 s (8 after Plantera, 6 after the Moon Lord), never under 4.
-- The Prototypes' CORE VENT opens the Soul core: a Gunslinger's bullet in it cuts the whole attack,
-  and every cut makes the next window shorter. The vent warns 24 ticks longer, for every class.
-- Pistols do full verbs and a calm shot sees the point bigger; rifles' verbs last longer; three
-  pellets of one shotgun blast are POINT BLANK; hoses do half.
-- The Gun branch has nineteen nodes and NO BLIND SPOT (every interrupt and countershot readies Dead
-  Eye); TRIGGER DISCIPLINE's 5 points come back. Armour: the DUELIST (the sight), the GUNSLINGER RIG
-  (the rhythm) and the MARSHAL (the shot). Accessories that fuse: Recoil Damper, Hot Streak Rig,
-  Dead Eye Regulator, Quickdraw Holster and the COVENANT OF THE DUEL with the Eternal Sight.
-- Fifteen guns -- four pistols, four rifles, three shotguns, four hoses, each with a signature -- at
-  0.92x to 0.96x the vanilla bullet gun of their stage (they ran from 0.88x to 2.16x), and each one
-  drawn anew at vanilla's size: the Derringer's two barrels, the Ripper's cylinder, the Suppressor's
-  silencer, the Hellfire's lever, the Storm's lightning, the Singularity's void.
-- Saves locked as a Gunner wake as a Gunslinger.
-- LEVEL CAPS (suggested in the Discord's #suggestions -- thank you, goober): a soul grows only as
-  far as its world has gone. A new world caps you at level 10, and every boss of the Boss Codex
-  raises the cap the first time it falls in the world, in any order: King Slime +2, the Eye of
-  Cthulhu +3, the Eater of Worlds or the Brain of Cthulhu +3, the Queen Bee +2, Skeletron +4,
-  Deerclops +2, Prototype-01 +2, the Wall of Flesh +10, the Queen Slime +3, Prototype-02 +3, each
-  mechanical boss +5, Plantera +10, Golem +5, Duke Fishron +4, the Empress of Light +4, the
-  Lunatic Cultist +5, the Moon Lord +13. The main road makes 20 before the Wall and 65 before the
-  Moon Lord; the optional bosses add a bonus; every boss of the list makes 100, the highest level.
-  Fixed caps, no config option: every world plays the same, in every difficulty.
-- At the cap your EXP is KEPT, never lost: the EXP bar says LEVEL CAP, names the next boss and how
-  much EXP waits; when a new boss falls -- LIMIT BROKEN -- a golden padlock with your old cap
-  breaks over you, the new cap counts up out of it, the EXP bar lights up, and you rise at once
-  with what you kept. The bigger the step, the bigger the break.
-- The AWAKENING waits for level 20 as well as the Wall of Flesh: 20 is the cap before the Wall,
-  and its 19 passive points are exactly the first eight nodes of any branch. Fell the Wall sooner
-  and you stay your base class until you reach it. A promotion you already have stays.
-- The Eternal tells you how far your soul can grow and what raises it; the character sheet shows
-  the cap; the Boss Codex remembers your level at each first win.
-- No level is taken away: a character already above a cap keeps it, and grows again when the
-  world catches up.
-- What you hold rides on your back: the selected weapon or tool is sheathed across your back while
-  you are not using it, and comes off the moment you swing. It was there before, but drawn
-  invisible; fixed.
-- Sprites: the railguns' coils and the chips' legs no longer float off them, and the Nullsteel
-  Reaver is void steel instead of a black smear.
-- Whips redrawn: all eighteen icons now coil like vanilla's (grip, then an S of cord), with
-  thorns, plates, fangs or flames by family; the leather and training lashes are braided. The
-  Carnifex set and the bear summon's paws read better, a dozen icons lost stray pixels, the
-  sceptres' gems catch the light, and the Resonant Crossbow looks like a crossbow.
-- PROJECTILES COME ALIVE: twenty of them animate frame by frame -- the fire bolt's tail sways,
-  lightning crackles, the Archer's star twinkles, the spectral dragon works its jaw, the
-  Prototype's drone pulses faster while it winds up -- and most leave a trail of fading copies
-  and burst into sparks where they end. The bone spike bursts up out of the ground and crumbles;
-  the thorn seed sprouts, breathes its thorns and withers, and reads on dark ground; embers
-  flicker and dim out; the Doom Orb beats like a heart; the Overload's drops wobble like water;
-  the Boundless Orb's singularity swells and whitens before it bursts. Bolts fly head first on
-  their hitbox, and the Soulforged and Prototype crescents are drawn on the arc that hits.
-- THE ETERNAL REDRAWN as what it is, a being without form: a deep cowl over a void where two
-  calm lights watch, and no body beneath -- only smoke that trails into one tail and gives out
-  before the ground, so it floats. Its edges ripple as it glides, motes of soul rise under it,
-  and a tendril of shadow holds the lantern, the soul white at its heart and the only light
-  that falls on it. The same colours as ever; its map icon matches.
+- EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE, in the hotbar and in your hand: the
+  Training Pistol, the Longbow, the Resonant Crossbow and the Energy Sidearm showed the Ranger
+  Soul, the Impact Mace a shield, the Rage Cleaver and the Practice Yoyo the Fighter's gauntlet,
+  the Arcane Focus a staff. Each shows its own drawing now.
+- The TRAINING PISTOL, the Gunslinger's first gun, is redrawn with the rest of its guns: a
+  service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
+- ENERGY WEAPONS CHECKED AGAINST VANILLA, like bows, guns, magic and swords before them: no weapon
+  may pass 1.7x the damage per second of the vanilla gun its recipe reaches. The Hyper Beam, made
+  of chlorophyte (before Plantera), fired 1.89x the Megashark: 70 -> 60 damage (1.62x).
+- The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
+  Gunslinger's. A save that bought it keeps it under the new name.
+
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

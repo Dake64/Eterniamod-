@@ -46,7 +46,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.9) -- what works, honestly
+STATE OF THE MOD (0.10) -- what works, honestly
 - READY: EIGHT subclasses: three Warrior, three Mage, the Archer and the Gunslinger.
   The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
   Moon Lord. The FIGHTER (Combo, the gates):
@@ -77,21 +77,15 @@ STATE OF THE MOD (0.9) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.10 (2026-12-05)
+- Eight promotion weapons showed another item's picture (the Training Pistol, the Longbow, the
+  Resonant Crossbow and the Energy Sidearm showed the Ranger Soul): each shows its own now, and
+  the Training Pistol is redrawn as a service revolver.
+- Energy weapons checked against vanilla: the Hyper Beam 70 -> 60 damage (1.89x the Megashark).
+- The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING (saves keep it).
 0.9 (2026-12-05)
-- The GUNSLINGER finished (eight subclasses ready): the Gunner rebuilt on WEAK POINTS -- points
-  only you see, each a verb (shatter, interrupt, cripple, disarm, expose, rupture); Dead Eye calls
-  the shot (x5); windows and COUNTERSHOTS after the Moon Lord; nineteen nodes, three sets, a
-  fusing family, fifteen guns, each drawn anew. Saves locked as a Gunner wake as a Gunslinger.
-- LEVEL CAPS (suggested in the Discord): your soul grows only as far as your world has gone -- 10
-  at first, and every boss of the Codex raises the cap the first time it falls in the world (from
-  +2 for King Slime to +13 for the Moon Lord): 20 before the Wall and 65 before the Moon Lord on the
-  main road, 100 with every boss. EXP at the cap is KEPT, and paid out the moment a new boss falls
-  (LIMIT BROKEN).
-- The AWAKENING waits for level 20 as well as the Wall. The Boss Codex remembers your level at each
-  first win.
-- What you hold rides on your back while unused (it was drawn invisible). Railgun, chip and
-  Nullsteel Reaver sprites fixed; all whips redrawn to coil like vanilla's.
-- Twenty projectiles animate, most with a trail. The Eternal is redrawn: formless, a void, smoke.
+- The GUNSLINGER finished (weak points, Dead Eye), LEVEL CAPS (LIMIT BROKEN), the Awakening at
+  level 20, the Eternal redrawn formless. Full notes in the mod's in-game page.
 0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
   infusion; the hunt; the Fighter's gates balanced; the homepage button opens the Discord.

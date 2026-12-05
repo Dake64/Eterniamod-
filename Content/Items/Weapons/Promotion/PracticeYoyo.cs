@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Yoyo Master";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet";
+            "ETERNIA/Content/Items/Weapons/Promotion/PracticeYoyo";
 
         public override void SetDefaults()
         {

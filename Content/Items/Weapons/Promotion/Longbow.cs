@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Archer";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/Longbow";
 
         public override void SetDefaults()
         {

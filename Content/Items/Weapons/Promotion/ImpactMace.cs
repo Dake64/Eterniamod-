@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Stunner";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Weapons/Guardian/TrainingShield";
+            "ETERNIA/Content/Items/Weapons/Promotion/ImpactMace";
 
         public override void SetDefaults()
         {

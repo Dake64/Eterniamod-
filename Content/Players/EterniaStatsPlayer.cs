@@ -1212,6 +1212,12 @@ namespace Eternia.Content.Players
                         tag.Get<List<string>>("UnlockedPassives")
                     );
 
+                // Renamed nodes (PassiveRegistry.RenamedPassives) take their new name first.
+                if (PassiveRegistry.ApplyRenames(UnlockedPassives) > 0)
+                {
+                    Mod.Logger.Info($"[save] {Player.name}: renamed passives moved to their new names");
+                }
+
                 // Retired nodes (PassiveRegistry.RetiredPassives) leave the list here, and
                 // their cost is owed back. The points live in EterniaLevelPlayer, which loads
                 // separately, so the refund waits for OnEnterWorld.

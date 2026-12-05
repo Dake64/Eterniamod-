@@ -182,4 +182,12 @@ if ($keystones -match 'case "Gun":\s*Player\.') { throw "NO BLIND SPOT is held b
 if ($registry -notmatch '\["Trigger Discipline"\] = 5,') { throw "A save holding TRIGGER DISCIPLINE (bought at 5) must drop it and get its 5 points back (RetiredPassives)." }
 Need $player '\(point\.Verb == WeakVerb\.Interrupt \|\| countershot\) && HasPassive\(KeystoneGun\)[\s\S]*?skill\.SetCooldown\(0\);' "NO BLIND SPOT: an Interrupt or a COUNTERSHOT readies Dead Eye."
 
+# "Weak point" is the Gunslinger's word (2026-12-05): the Yoyo Master's node was renamed, and a
+# save that bought it under the old name keeps it under the new one (no refund, no broken chain).
+$yoyo = Read-Src "Players\YoyoMasterPlayer.cs"
+$statsPlayer = Read-Src "Players\EterniaStatsPlayer.cs"
+if (($registry + $yoyo) -match '"Weakpoint Detection",|HasActivePassive\("Weakpoint Detection"\)') { throw "No passive node may be called 'Weakpoint Detection' any more: weak points are the Gunslinger's (the Yoyo node is TAUT STRING)." }
+if ($registry -notmatch '\["Weakpoint Detection"\] = "Taut String",') { throw "RenamedPassives must move a saved 'Weakpoint Detection' to 'Taut String'." }
+if ($statsPlayer -notmatch 'PassiveRegistry\.ApplyRenames\(UnlockedPassives\)[\s\S]{0,900}PassiveRegistry\.DropRetired\(UnlockedPassives, dropped\)') { throw "EterniaStatsPlayer must apply RenamedPassives on load, before retired nodes are dropped." }
+
 Write-Host "Gunslinger weak points source smoke test passed."

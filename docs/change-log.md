@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Arreglos pequeños tras la 0.9; se abre la 0.10
+
+- Objetivo: el punto 3 de "qué sigue" ("si haz los arreglos del punto 3"): cuatro pendientes que
+  no necesitaban decisiones del dueño.
+- Cambios:
+  - **Yoyo Master:** su nodo "Weakpoint Detection" pasa a llamarse **Taut String** ("weak point"
+    es del Gunslinger). `PassiveRegistry.RenamedPassives` + `ApplyRenames`, que
+    `EterniaStatsPlayer.LoadData` llama antes de `DropRetired`: la partida conserva el nodo con
+    el nombre nuevo. Primera vez que se renombra un nodo (antes solo se retiraban, con reembolso).
+  - **Prueba de DPS de las 21 armas de energía:** `tests/EnergyDpsSourceSmokeTest.ps1`, tope D-025
+    (1,7x la vanilla de su etapa; la etapa la da la receta). Los números de vanilla son los de
+    `GunDpsSourceSmokeTest` (Uzi, Megashark, Venus Magnum, S.D.M.G., con su bala). **Hyper Beam
+    70 → 60** (era 1,89x el Megashark; ahora 1,62x).
+  - **Training Pistol redibujada** en `gen_items.ps1` con la familia del Gunslinger (revólver de
+    servicio, 20x12 de lienzo, 18x11 dibujado como la Flintlock; acero pavonado, latón, nogal).
+    Se nombraron dos fallos antes de retocar (D-030): la culata en `g` salía negra y la mira de
+    latón se la comía el contorno.
+  - **Ocho armas de promoción mostraban una textura prestada** aunque tenían PNG propio (desde
+    julio): la Training Pistol, el Longbow, la Resonant Crossbow y la Energy Sidearm mostraban el
+    Alma del Ranger; la Impact Mace, el Training Shield; la Rage Cleaver y la Practice Yoyo, el
+    Training Gauntlet; el Arcane Focus, el Elemental Apprentice Staff. Ahora `TexturePath` apunta
+    a su propio PNG y `ResourceTexturePathsSourceSmokeTest` lo exige.
+  - `WeakPointBurst`: no se tocó. Es invisible; la textura prestada no se ve.
+- Verificación: compila; 185 pruebas pasan; `sprite_check` de la Training Pistol sin avisos.
+  `CONTENIDO.md` regenerado (solo cambia el daño del Hyper Beam). Nada probado dentro del juego.
+- Versión: el dueño dijo "si a todo" (commit + abrir la 0.10). `build.txt` 0.10; CHANGELOG 0.10
+  en las dos descripciones (la 0.9 del Workshop quedó en dos líneas: 7306 de 7900) y
+  `changelog.txt` con las notas de la 0.10 (las de la 0.9 siguen en git y en Steam).
+
 ## 2026-12-05 - 0.9 PUBLICADA y anunciada
 
 - El dueño pidió subirla y anunciarla ("haz el 1 para subir la nueva actualizacion y tambien

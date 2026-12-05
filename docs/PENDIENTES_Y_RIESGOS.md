@@ -52,16 +52,42 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   día. Detalle en `change-log.md`.
 - **P1 · La descripción de la página del Workshop es la de septiembre:** habla del Gunner y su
   Momentum, dice "Twelve subclasses" y no trae la invitación al Discord. tModLoader no la cambia
-  al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción") desde
-  `description_workshop.txt`.
+  al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción"). OJO: desde el
+  2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
+  `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
 - **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). Siguiente recomendada: Energy
   Gunner. Falta la respuesta del dueño y diseñarla con `/grill-me`.
-- **P2 · Yoyo Master:** renombrar su nodo "Weakpoint Detection", que choca con los puntos débiles
-  del Gunslinger.
-- **P2 · Arsenal de energía:** sus armas no tienen prueba de DPS contra vanilla (regla D-025);
-  arcos, armas de fuego, magia y espadas sí la tienen (`tests/*DpsSourceSmokeTest.ps1`).
-- **P2 · Arte:** la Training Pistol conserva el dibujo genérico de septiembre (no entró en los 15
-  redibujados), y `WeakPointBurst` usa prestada la textura del puñetazo del Fighter.
+- ~~**P2 · Yoyo Master:** renombrar su nodo "Weakpoint Detection"~~ **RESUELTO (2026-12-05):**
+  ahora es **Taut String**. Una partida que lo compró con el nombre viejo lo conserva con el nuevo
+  (`PassiveRegistry.RenamedPassives`, al cargar; sin reembolso y sin romper la cadena).
+- **P3 · Yoyo Master, Taut String:** su tarjeta dice "+8% yoyo crit", pero el código da +8 % de
+  daño (`YoyoMasterPlayer`, `SourceDamage`). Arreglarlo en la pasada del Yoyo Master.
+- ~~**P2 · Arsenal de energía sin prueba de DPS**~~ **RESUELTO (2026-12-05):**
+  `tests/EnergyDpsSourceSmokeTest.ps1`, con el tope de D-025 (1,7x la vanilla de su etapa, según
+  la receta). Solo el Hyper Beam pasaba (1,89x el Megashark): bajó de 70 a 60 de daño (1,62x).
+  Para la pasada del Energy Gunner:
+  - Los comentarios y los textos dicen "Post-Plantera" o "Post-Golem", pero las recetas de
+    clorofita se hacen antes de Plantera (Photon Blaster, Hyper Beam, Pulse Accelerator, Quantum
+    Rifle, Arc Cannon). La prueba mide por la receta.
+  - Las armas lentas que perforan quedan muy flojas contra un solo enemigo: Stellar Railgun 0,36x,
+    Singularity Rifle 0,48x, Antimatter Cannon 0,55x.
+  - Cuando se termine la subclase, la prueba debe pasar a la ventana del Gunslinger (0,85x a 1x).
+- ~~**P2 · Arte:** la Training Pistol conserva el dibujo genérico de septiembre~~ **RESUELTO
+  (2026-12-05):** redibujada con las armas del Gunslinger (`gen_items.ps1`, 18x11 de arte como la
+  Flintlock). Además, el juego NO mostraba su dibujo: tomaba prestada el Alma del Ranger.
+- ~~**P2 · Ocho armas de promoción mostraban otra textura**~~ **RESUELTO (2026-12-05):** la
+  Training Pistol, el Longbow, la Resonant Crossbow y la Energy Sidearm mostraban el Alma del
+  Ranger; la Impact Mace, un escudo; la Rage Cleaver y la Practice Yoyo, el guantelete del Fighter;
+  el Arcane Focus, un bastón. Ahora cada una muestra su propio PNG, y
+  `ResourceTexturePathsSourceSmokeTest` lo exige.
+- **P2 · Sprites de promoción pequeños:** la Energy Sidearm (67 % de la Flintlock) y la Practice
+  Yoyo (60 % de la Wood Yoyo) son las formas genéricas de su familia. Redibujarlas en la pasada de
+  su subclase. La Resonant Crossbow da aviso de ruido (48 %).
+- ~~**P2 · `WeakPointBurst` usa prestada la textura del puñetazo**~~ **NO ES UN FALLO
+  (2026-12-05):** es un área de golpe invisible (`PreDraw` devuelve `false`); lo que se ve son
+  las partículas. Carga una textura solo porque tModLoader lo exige, igual que otros cinco
+  proyectiles invisibles del mod (`FistBurst`, `TitanShockwave`…).
+- **P2 · La Training Pistol no tiene descripción** (`Tooltip: ""` en `en-US.hjson`).
 - **P2 · Sprites a mejorar** (auditoría con `tools/sprite_check.ps1`, 2026-12-04: 337 iconos sin
   armaduras, 48 con avisos; reglas en la skill `eternia-sprites`):
   - *Piezas flotando sueltas:* ~~las bobinas de los tres railguns y las patas de Command Chip y

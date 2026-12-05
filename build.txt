@@ -1,5 +1,5 @@
 displayName = Eternia
 author = DAKE
 homepage = https://discord.gg/FSdekkxq6Y
-version = 0.9
+version = 0.10
 buildIgnore = tools\*, docs\*, tests\*, *.md

@@ -868,7 +868,7 @@ new List<PassiveNode>()
     ),
 
     new PassiveNode(
-        "Weakpoint Detection",
+        "Taut String",
         "+8% yoyo crit",
         1,
         "Precision",
@@ -884,7 +884,7 @@ new List<PassiveNode>()
         2,
         "Precision",
         5,
-        "Weakpoint Detection",
+        "Taut String",
         80,
         720
     ),
@@ -2848,6 +2848,45 @@ new List<PassiveNode>()
                 // (Cataclysm was here from 2026-09-24, bought at 5 behind the generated "Elemental
                 // Adept"; it is retired now, at the 6 it cost since -- RetiredPassives.)
             };
+
+        // A node that only CHANGED ITS NAME (same place, cost and effect): a save that bought it
+        // under the old name keeps it under the new one. Retiring it instead would refund it and
+        // leave the next node in the chain standing on nothing.
+        //   Weakpoint Detection -> Taut String (2026-12-05): "Weak Point" belongs to the
+        //     Gunslinger's weak points since 0.9; the Yoyo Master's node has nothing to do with them.
+        public static readonly Dictionary<string, string> RenamedPassives =
+            new Dictionary<string, string>
+            {
+                ["Weakpoint Detection"] = "Taut String",
+            };
+
+        // Swaps every old name in `unlocked` for its new one (once: a save already holding the
+        // new name just loses the old copy). Returns how many names changed.
+        public static int ApplyRenames(List<string> unlocked)
+        {
+            int renamed = 0;
+
+            for (int i = unlocked.Count - 1; i >= 0; i--)
+            {
+                if (!RenamedPassives.TryGetValue(unlocked[i], out string newName))
+                {
+                    continue;
+                }
+
+                if (unlocked.Contains(newName))
+                {
+                    unlocked.RemoveAt(i);
+                }
+                else
+                {
+                    unlocked[i] = newName;
+                }
+
+                renamed++;
+            }
+
+            return renamed;
+        }
 
         // Removes every retired name from `unlocked` and returns the points owed back for them.
         //

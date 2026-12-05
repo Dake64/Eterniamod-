@@ -55,6 +55,8 @@ $materials = [ordered]@{
   'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
   # and the Derringer, drawn on its own since 2026-10-07: nickel and gold, not the Ranger's olive
   'Derringer'=@('B8B8C0','E8C060','6A4A2A');
+  # and the Training Pistol (2026-12-05): blued steel, brass, walnut -- 'Training' alone is the wood of the practice gear
+  'TrainingPistol'=@('5E6878','E0B050','6A4024');
   'ManaSpark'=@('5A4A8A','A0D8FF','3A2A1A'); 'Starlit'=@('3A4A9A','FFE8A0','1E2448'); 'Wellspring'=@('2E6A9A','A8E8FF','1A2A48'); 'ArcaneSiphon'=@('5A3A9A','D0A8FF','24163A'); 'Recursion'=@('2E7A9A','B0F0FF','183848'); 'Loopstaff'=@('2E8A7A','B0FFE0','143A34'); 'BoundlessOrb'=@('6A80E0','FFFFFF','24306A'); 'Infinite'=@('D8DCF0','8AB0FF','3A3A5A'); 'InfinityTome'=@('4A5AB0','C8D4FF','1E2450');
 }
 # nouns: consulted only when no MATERIAL word matched (a VoidGrimoire is void, not "grimoire")
@@ -156,6 +158,7 @@ $GunslingerGunSizes = @{
   HellfireRepeater=@(30,11); ChlorophyteAutogun=@(31,12); SpectralShredder=@(32,12); VortexRipper=@(33,13)
   Chatterbox=@(22,10); Autoloader=@(26,10); FrostSweeper=@(26,11)
   RattlerSMG=@(22,12); TwinVortexSMG=@(24,13); StormMinigun=@(34,15); SingularityBarrage=@(36,16)
+  TrainingPistol=@(20,12)   # the promotion's gun (Weapons\Promotion), drawn with the family
 }
 function Shp-GunslingerGun($g,$n,$w,$h){
   # a pistol grip slanting down and back from the frame
@@ -299,6 +302,19 @@ function Shp-GunslingerGun($g,$n,$w,$h){
       Box $g 34 3 35 12 'steel'                                 # the muzzle
       Grip 11 11.5 14 4 'g'
       Px $g 25 5 'shine'; Px $g 32 5 'shine'
+    }
+    'TrainingPistol' {
+      # The Gunslinger's first gun, given at the promotion (2026-12-05): a plain service revolver.
+      # It drew the generic family pistol, and the game showed the Ranger Soul in its place
+      # (TexturePath borrowed it). Shorter than the Mythril Ripper, no under-lug, two chambers.
+      Box $g 10 2 19 4 'steel'                                  # a plain barrel
+      Px $g 18 1 'a'                                            # a brass front sight (flat: as 'gold' the rim ate it)
+      Box $g 4 2 11 6 'm'                                       # the frame, blued service steel
+      Ellipse $g 8.5 4 2.4 2.2 'steel'                          # the cylinder...
+      Px $g 8 3 'dark'; Px $g 9 5 'dark'                        # ...and its chambers
+      Px $g 4 1 'steel'; Px $g 3 0 'steel'                      # the hammer, cocked back
+      Grip 3 7 8 4 'wood'; Px $g 4 9 'a'                        # a walnut grip (as 'g', four wide, the rim left it black), the brass practice mark
+      Guard 8 7; Px $g 13 3 'shine'; Px $g 17 3 'shine'
     }
   }
 }
@@ -641,6 +657,7 @@ function ShapeFor($name,$base,$folder){
     'Fighter' { return @{ s='gauntlet'; w=13; h=13 } }
     'Guardian' { return @{ s='shield'; w=12; h=15 } }
     'Promotion' {
+      if ($GunslingerGunSizes.ContainsKey($n)) { $sz = $GunslingerGunSizes[$n]; return @{ s='gsgun'; w=$sz[0]; h=$sz[1] } }
       if ($n -match 'Yoyo') { return @{ s='yoyo'; w=10; h=10 } }
       if ($n -match 'Cleaver') { return @{ s='cleaver'; w=16; h=16 } }
       if ($n -match 'Mace') { return @{ s='mace'; w=16; h=16 } }

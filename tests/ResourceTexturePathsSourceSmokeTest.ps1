@@ -41,11 +41,21 @@ Get-ChildItem -Path (Join-Path $contentRoot "Items\Weapons\Promotion") -File -Fi
         $content = Get-Content -Raw $_.FullName
 
         if ($content -notmatch 'protected override string TexturePath =>') {
-            throw "$($_.Name) should provide TexturePath because promotion weapons currently reuse existing sprites."
+            throw "$($_.Name) should provide TexturePath (SubclassLockedItem.Texture reads it)."
         }
 
         if ($content -notmatch '"ETERNIA/Content/Items/') {
             throw "$($_.Name) should point TexturePath at a canonical ETERNIA/ item texture."
+        }
+
+        # A promotion weapon with its own PNG beside it shows THAT PNG (2026-12-05): eight of them
+        # had one and borrowed another texture anyway -- the Training Pistol, the Longbow, the
+        # Resonant Crossbow and the Energy Sidearm showed the Ranger Soul, the Impact Mace a
+        # shield, the Rage Cleaver and the Practice Yoyo the Fighter's gauntlet, the Arcane Focus
+        # a staff -- so the drawings tools/gen_items.ps1 made for them were never seen.
+        $own = Join-Path $_.DirectoryName ($_.BaseName + ".png")
+        if ((Test-Path $own) -and $content -notmatch ('protected override string TexturePath =>\s*"ETERNIA/Content/Items/Weapons/Promotion/' + $_.BaseName + '"')) {
+            throw "$($_.Name) has its own $($_.BaseName).png beside it, but TexturePath borrows another texture: the player never sees its drawing."
         }
     }
 

@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Berserker";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Weapons/Fighter/TrainingGauntlet";
+            "ETERNIA/Content/Items/Weapons/Promotion/RageCleaver";
 
         public override void SetDefaults()
         {

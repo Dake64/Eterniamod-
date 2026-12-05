@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Virtuoso";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/ResonantCrossbow";
 
         public override void SetDefaults()
         {

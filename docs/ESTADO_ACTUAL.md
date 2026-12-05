@@ -8,12 +8,13 @@
   tModLoader 2026.10.3.1 (`2026.10\ETERNIA.tmod`: 801 archivos, SHA-256 `BF0488DF…041483`, igual
   al build local). Anunciada en el Discord el mismo día. Las 0.8 (`2026.8`) y 0.7 (`2026.7`)
   siguen en el Workshop para los tModLoader viejos.
-  - Se armó desde `4d02c49` + la preparación sin commit (las fechas, la guía, los textos de
-    Discord y `tools/gen_poster.ps1`). Falta ese commit, con el sí del dueño.
-- **Siguiente versión:** sin empezar ni numerar (`build.txt` sigue en 0.9). Antes de cambiar el
-  número, se anuncia al dueño.
-- **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub llega hasta `b72e0e7` (push del
-  2026-12-04); `9ae3e20` y `4d02c49` están solo en esta computadora. `master` está muy atrás.
+  - Se armó desde `4d02c49` + la preparación que después quedó en el commit `4647150` (las
+    fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
+- **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
+  los arreglos pequeños tras la 0.9 y llevará el Energy Gunner. CHANGELOG en las dos
+  descripciones y `changelog.txt` (Workshop: 7306 de 7900). Se vuelve a fechar al publicarla.
+- **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
+  2026-12-05, con el sí del dueño). `master` está muy atrás.
 
 ## Qué funciona (comprobado 2026-12-04)
 
@@ -67,9 +68,9 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 
 1. **El dueño pega la descripción del Workshop:** la página aún muestra la de septiembre (el
    Gunner y su Momentum, sin el Discord). En Steam: la página del mod → "Editar título y
-   descripción" → pegar `description_workshop.txt`.
-2. **Guardar en git la preparación de la 0.9** (con el sí del dueño): las fechas, la guía, los
-   textos de Discord y `tools/gen_poster.ps1`. Así la versión publicada queda en un commit.
+   descripción" → pegar el texto de la 0.9, que se copia con
+   `git show 4647150:description_workshop.txt | Set-Clipboard` (el archivo actual ya dice 0.10).
+2. ~~Guardar en git la preparación de la 0.9~~ **HECHO (2026-12-05):** commit `4647150` y push.
 3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
    (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
 4. **Después,** la siguiente subclase: **Energy Gunner** (recomendado), diseñada primero con
@@ -181,4 +182,20 @@ Detalle en `change-log.md`.
   - CHANGELOG en los tres textos (Workshop: 7868 de 7900), `PRUEBA_0.9.md` (prueba 7, paso 4),
     `PENDIENTES_Y_RIESGOS.md`, `DECISIONES.md` y las skills `eternia-design` y `eternia-sprites`.
   - 184/184 pruebas. Sin ver en el juego.
-- **Sin commit todavía:** espera el sí del dueño (proyectiles y Eterno juntos o por separado).
+- **Commit:** `4d02c49` (proyectiles y Eterno juntos), con el sí del dueño.
+
+## Esta sesión (2026-12-05, noche): la 0.9 sale, y arreglos pequeños
+
+- La 0.9 se publicó, se anunció y se guardó en git (`4647150`, con push).
+- **Arreglos para la siguiente versión** (aún sin número; detalle en `change-log.md`):
+  - el nodo "Weakpoint Detection" del Yoyo Master ahora es **Taut String** (las partidas
+    guardadas lo conservan);
+  - prueba nueva `EnergyDpsSourceSmokeTest`: el **Hyper Beam** baja de 70 a 60 de daño;
+  - la **Training Pistol** redibujada;
+  - **ocho armas de promoción** ya muestran su propio dibujo (antes salían el Alma del Ranger,
+    un escudo, un guantelete o un bastón).
+- **Estado:** compila; 185/185 pruebas. **Sin ver en el juego.** Se abrió la 0.10 con ellos y
+  se guardó en un commit (el dueño: "si a todo").
+- **Siguiente:** diseñar el Energy Gunner con el dueño (`/grill-me`). Ronda 1 respondida: se
+  queda la Temperatura, pero como algo que se GASTA (la Q la cobra); el calor solo con las armas
+  de energía, sin candado; pasada completa como el Gunslinger; el nombre se queda.

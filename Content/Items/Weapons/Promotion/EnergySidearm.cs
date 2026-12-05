@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         protected override string RequiredSubclass => "Energy Gunner";
 
         protected override string TexturePath =>
-            "ETERNIA/Content/Items/Souls/RangerSoul";
+            "ETERNIA/Content/Items/Weapons/Promotion/EnergySidearm";
 
         public override void SetDefaults()
         {
