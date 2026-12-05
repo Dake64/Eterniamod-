@@ -38,6 +38,20 @@ namespace Eternia.Content.Projectiles
         // Contact never strikes: the burst is the blow.
         public override bool? CanDamage() => false;
 
+        // The warning (2026-12-05): it swells and breathes faster as it charges, and whitens over
+        // its last third of a second -- smoothly, never a strobe (fast flashes are kept to big
+        // moments, three a second at most). Visual only, the same on every screen.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            int age = LifeTicks - Projectile.timeLeft;
+            float charge = age / (float)LifeTicks;
+            float grow = 0.85f + 0.3f * charge + 0.06f * (float)System.Math.Sin(age * (0.2f + 0.4f * charge));
+            float white = MathHelper.Clamp((20 - Projectile.timeLeft) / 20f, 0f, 1f) * 0.6f;
+
+            ProjectileFx.Draw(Projectile, Color.Lerp(Projectile.GetAlpha(Color.White), Color.White, white), 0f, null, grow);
+            return false;
+        }
+
         public override void AI()
         {
             Projectile.velocity *= 0.97f;

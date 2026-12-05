@@ -25,6 +25,25 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   tomaba `drawInfo.itemColor`, que vale 0 mientras no se usa el ítem). Sin ver en el juego:
   `docs/PRUEBA_0.9.md`, prueba 2, paso 5. Si sale mal colocada o del revés, ajustar el
   desplazamiento (-6 px) y el giro en `HeldItemOnBackLayer.cs`.
+- **P2 · Los proyectiles animados (2026-12-05):** 20 con frames y casi todos con estela
+  (`ProjectileFx`). Sin ver en el juego: `PRUEBA_0.9.md`, prueba 7. Mirar sobre todo dos cosas:
+  - **Alineación.** Los dardos llevan la caja de golpe en la cabeza (`headFirst`). Los tajos
+    Soul Slash y Prototype Energy Slash ahora se dibujan centrados en su caja. Que el dibujo de
+    tModLoader los dejaba descentrados se dedujo de cómo vanilla coloca el sprite (y de que
+    existan `DrawOffsetX` y `DrawOriginOffsetY`), pero no se ha visto.
+  - **Ritmo.** El de cada animación se ajusta con el segundo número de `ProjectileFx.Animate`.
+- **P2 · El Eterno sin forma (2026-12-05, D-050):** sin ver en el juego (`PRUEBA_0.9.md`,
+  prueba 7, paso 4). Revisar:
+  - que flotar se vea bien: la cola acaba unos 2 píxeles de arte sobre la línea del suelo;
+  - que sentado encaje en la silla;
+  - que el gorro de fiesta (`HatOffsetY` 4 en `EternalNPC.cs`) caiga sobre la capucha (su pico
+    está en la misma fila que el del dibujo viejo);
+  - que de noche se distinga: es oscuro a propósito y solo lo ilumina su farol.
+  - El rediseño humano del mismo día (capucha dorada, capa, botas) lo rechazó el dueño; no se
+    guardó en ningún commit.
+- **P3 · Idea: que el Eterno ondule también quieto.** Hoy, parado, usa un solo dibujo, como
+  todos los NPC del pueblo (`AnimationType = NPCID.Guide`). Hacerlo necesitaría su propio
+  `FindFrame` y probar que no rompa sentarse ni lanzar. Solo si el dueño lo pide.
 
 ## Por hacer
 
@@ -83,8 +102,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - **Keystones:** ¿el +25 se queda?
 - **Rendimientos decrecientes** en stats: ¿sí o no?
 - **#dev-log del Discord:** ¿conectar el webhook de GitHub? (la URL va solo al portapapeles).
-- **Látigos:** ¿rediseño la silueta de los 18 (mango y cordón enroscado, como vanilla)? Primero
-  se haría una hoja de muestra para verla.
+- ~~**Látigos:** ¿rediseño la silueta de los 18?~~ **HECHO (2026-12-05).**
+- **Proyectiles por arma:** las tres familias que cambian de dibujo según el arma (`ManaBolt` del
+  Infinito, `CurseBolt` del Maldito, `ElementalArsenalBolt` del Elementalista: 46 dibujos) ya
+  giran, tiemblan y dejan estela por código, pero no tienen frames. ¿Se animan también? Es
+  trabajo largo: un diseño de 4 frames por dibujo y que su `PreDraw` lea el frame.
 - **Plugin de Aseprite** (OpenScaleOrg, trae 5 de las skills pedidas: pixel-art, pixel-animation,
   pixel-dithering, sprite-export, aseprite-live): ¿instalarlo? Necesita instalar `uv` (Python),
   un servidor con 125 herramientas y una extensión en Aseprite (`D:\aseritee\build\bin`) que pide

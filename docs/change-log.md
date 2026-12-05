@@ -17,6 +17,82 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - El Eterno, un ser sin forma (D-050)
+
+- Objetivo: el dueño pidió "mejora la apariencia del eternalNPC". Se midió primero contra el
+  Mago (NPC_108), el Recaudador (NPC_441), el Guía, el Sectario Lunático, el Espectro (NPC_82)
+  y el Fantasma (NPC_316), decodificados a `%TEMP%` (nada de Re-Logic entra al repo).
+- Primer intento, RECHAZADO: un hombre con túnica (capucha con borde dorado, capelina y capa de
+  cuero, cinturón, botas, guante y farol de latón; 46 colores). El dueño: "el eternal tiene que
+  ser un ser que no tiene forma y tiene que generar misterio con la misma paleta de colores".
+  No llegó a ningún commit; la regla quedó en D-050 y en la cabecera del script.
+- Fallos del dibujo viejo que se corrigieron sin darle cuerpo (D-030): un cono de un solo tono
+  pegado a su contorno; un "brazo" de 1 píxel que parecía cuerda; una franja marrón en el cuello
+  que parecía cinturón; el farol de 3x4 a la altura de la rodilla.
+- Cambios (`tools/gen_eternal.ps1`, reescrito sobre `sprite-kit.ps1`; solo los 14 colores de
+  siempre, elegidos por regla en `Shade`, y `Finish` solo escala a 2x):
+  - capucha honda cuya ala cubre un vacío con dos luces quietas;
+  - sin cuello ni hombros: la capucha cae en humo que se va hacia atrás y acaba en UNA cola
+    (cuatro jirones lado a lado parecían piernas) y dos hilos; las puntas se deshacen en motas
+    y nada llega al suelo: flota;
+  - al caminar los bordes ondulan, la cola da latigazos y suben motas de alma que se apagan;
+  - sin brazo: un zarcillo de sombra sostiene el farol por su correa de cuero (en la carga
+    del lanzamiento sale de la espalda);
+  - oscuro por dentro; solo se ilumina la copa de la capucha, el borde del vacío y lo que
+    alcanza la luz del farol (más claro cuanto más cerca);
+  - farol de 5x6: correa de cuero, jaula oscura, el alma blanca en el centro.
+  - Mismas 25 poses y mismo formato (40x1400, mira a la izquierda). El icono (28x28) es la
+    capucha con el vacío y las dos luces.
+- Medidas (`sprite_check`): contraste de la hoja 0,73 (Mago 0,69); 13 colores, todos de la
+  paleta; 44 "sueltos", que son las motas y las chispas de humo (partículas, a propósito).
+  Icono: contraste 0,38, igual que el viejo. Huellas SHA1: solo cambiaron `EternalNPC.png` y
+  `EternalNPC_Head.png`.
+- Verificación: 184/184 pruebas. NO visto en el juego.
+- Pendiente: en el juego, que flotar se vea bien, que el gorro de fiesta (`HatOffsetY` 4) caiga
+  sobre la capucha, que sentado encaje en la silla y que de noche se distinga.
+## 2026-12-05 - Los proyectiles animados: ProjectileFx, frames y estelas
+
+- Objetivo: el dueño pidió "mejorar todos los proyectiles del juego y darles mejor animacion".
+  Solo visual y local (skill `eternia-vfx`): nada se sincroniza, nada decide. El arte, desde
+  `tools/` (skill `eternia-sprites`), medido con `sprite_check.ps1` y con huellas SHA1 en cada
+  paso: solo cambiaron los PNG buscados.
+- Ayudante nuevo `Content/Projectiles/ProjectileFx.cs`:
+  - `KeepTrail(type, n)`: guarda las últimas n posiciones y giros (`TrailingMode` 2: posición,
+    giro y dirección, comprobado en `tModLoader.xml`).
+  - `Animate(projectile, ticks)`: avanza los frames en `AI` (en todos los clientes, como vanilla).
+    Con `extraUpdates = 1` la IA corre dos veces por tick: 6 = unos 3 ticks por frame.
+  - `Draw(projectile, color, trail, trailColor, grow, headFirst)`: copias que se desvanecen y
+    encogen a lo largo del camino, y encima el frame actual. `grow` escala solo el dibujo (sin
+    pisar el `scale` que ponen el Elementalista, el Arquero o el Artillero). `headFirst` deja la
+    caja de golpe sobre la cabeza de los dardos (como los ponía el dibujo de vanilla); centrados,
+    la punta pasaba hasta 11 px la caja y se metía en las paredes.
+- `tools/gen_bolts.ps1` acepta `frames=N`: el bloque `draw` recibe el frame y `Stack` los apila.
+  `gen_summons.ps1` hace lo mismo para el láser de los drones.
+- Animados con 4 frames (20): las 4 bolas del aprendiz (fuego, hielo, rayo, maldita), las 4 de
+  energía del Ranger, Constellation Arrow, Star Shard, Spectral Dragon, el dron y el plasma de
+  Prototype-01 (el dron late más rápido mientras se prepara), Drone Laser, Bone Spike (sale del
+  suelo, se queda y se desmorona: el frame va por edad, no en bucle), Thorn Seed (las espinas
+  respiran; brota creciendo y se marchita), Ember Patch (parpadea y se apaga), Curse Orb (late),
+  Overload Drop (tiembla como agua; estela solo en picada) y Overload Drop Bolt. Casi todos con
+  estela y un estallido de `ParticleBursts` al morir.
+- Sin dibujo nuevo: Mana Singularity se hincha y se aclara mientras carga (aviso del estallido,
+  sin parpadeo rápido: regla de fotosensibilidad); Soul Slash y Prototype Energy Slash dejan
+  estela y se dibujan centrados en su caja de golpe.
+- Thorn Seed: contraste 0,28 → 0,77. `Finish` pinta el contorno DENTRO de la figura, así que sus
+  espinas de 1 píxel eran todo contorno; ahora 11x11, espinas anchas en la base y puntas claras
+  sin contorno (`noRim`). Su brote de hojas no salía nunca (esperaba `timeLeft > 142` en una
+  semilla de 110 ticks): arreglado con constantes.
+- No tocados: el yoyo (lo gira la IA de vanilla), los minions y látigos (ya animados), los tajos
+  con dibujo propio, y las tres familias con un dibujo por arma (`ManaBolt`, `CurseBolt`,
+  `ElementalArsenalBolt`: 46 dibujos que ya giran, tiemblan y dejan estela por código).
+- Pruebas: `ProjectileSpriteSourceSmokeTest` mide cada frame (alto divisible, 4-48 px, ninguno
+  vacío, 2x2), exige `Animate` o `Projectile.frame` si hay frames, `headFirst: true` en los
+  dardos dibujados con `ProjectileFx`, y ahora incluye los 4 nuevos (permite el `Texture` que
+  nombra su propio PNG). Comprobado que falla al quitar `Animate` o `headFirst`.
+- Verificación: compila sin avisos; 184/184 pruebas. NO visto en el juego.
+- Pendientes/riesgos: ver en el juego la alineación de dardos y tajos, y el ritmo de cada
+  animación; las 3 familias por arma, si el dueño las quiere con frames.
+
 ## 2026-12-05 - Los 18 látigos redibujados y la pasada de sprites y animaciones
 
 - Objetivo: el dueño pidió "mejora todos los sprites y las animaciones con tus nuevas skills"

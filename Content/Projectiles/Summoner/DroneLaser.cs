@@ -4,16 +4,25 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Summoner
 {
     // The bolt a drone fires. Summon damage, so it rides the Tech Summoner's Power Core bonuses
     // and the whip tag. Its own slim dart sprite sits beside this file (tools/gen_summons.ps1),
-    // drawn pointing up and near-white: the rotation below and GetAlpha do the rest.
+    // drawn pointing up and near-white: the rotation below and GetAlpha do the rest. Four frames
+    // of a flickering core and a short trail of fading copies (ProjectileFx, 2026-12-05).
     public class DroneLaser : ModProjectile
     {
         // Set by the firing drone (see DroneMinion.ConfigureShot): the debuff this bolt inflicts.
         public int DebuffType = -1;
         public int DebuffTime = 120;
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 5);
+        }
 
         public override void SetDefaults()
         {
@@ -48,6 +57,21 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             Lighting.AddLight(Projectile.Center, 0.2f, 0.5f, 0.6f);
+
+            // extraUpdates = 1 runs this twice a tick: 6 updates is about 3 ticks a frame.
+            ProjectileFx.Animate(Projectile, 6);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f, headFirst: true);
+            return false;
+        }
+
+        // A few sparks where it hits or fizzles (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(140, 230, 255), 4, 2.5f, 12);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -29,9 +29,22 @@ los lanza y los mueve.
 | Luz | `Lighting.AddLight` | 50 usos |
 | Temblor de pantalla | `Main.instance.CameraModifiers.Add(new PunchCameraModifier(...))` | `PrototypeBoss.cs`, `SwordsmanSkillPlayer.cs`, `FighterPunchProjectile.cs` |
 | Número o palabra flotante | `CombatText.NewText` | 40 usos |
-| Estela de proyectil | `ProjectileID.Sets.TrailCacheLength` + `Projectile.oldPos` en `PreDraw` | buscar `TrailCacheLength` |
+| Estela y frames de un proyectil | `ProjectileFx.KeepTrail` (en `SetStaticDefaults`), `ProjectileFx.Animate` (en `AI`), `ProjectileFx.Draw` (en `PreDraw`, que devuelve `false`) | `FireBoltProjectile.cs`; las familias por arma tienen su propio `PreDraw` (`ManaBolt.cs`) |
 
 Copiar los argumentos de un ejemplo que ya funciona en vez de adivinarlos.
+
+**Proyectiles (`Content/Projectiles/ProjectileFx.cs`, 2026-12-05):**
+- Un dardo dibujado hacia ARRIBA y más largo que su caja de golpe usa `headFirst: true`.
+  Centrado, la punta se mete en las paredes antes de explotar. La prueba lo exige.
+- El color: `Projectile.GetAlpha(Color.White)` si brilla solo; `GetAlpha(lightColor)` si
+  `GetAlpha` ya devuelve su color.
+- Para que algo crezca, usa el parámetro `grow`, no `Projectile.scale`: el Elementalista, el
+  Arquero y el Artillero cambian `scale` al nacer el proyectil.
+- Con `extraUpdates = 1`, `AI` corre dos veces por tick: `Animate(..., 6)` ≈ 3 ticks por frame.
+- Un efecto con vida (sale, se queda, se rompe) elige el frame por edad, sin bucle
+  (`BoneSpike.cs`).
+- Para avisar de un estallido, que se hinche y se aclare poco a poco (`ManaSingularity.cs`),
+  nunca un parpadeo rápido.
 
 ## 3. Dar peso a un golpe (game-feel, a la manera de Terraria)
 

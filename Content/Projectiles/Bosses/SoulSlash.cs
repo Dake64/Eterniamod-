@@ -17,6 +17,13 @@ namespace Eternia.Content.Projectiles.Bosses
         public override string Texture =>
             "ETERNIA/Content/Projectiles/Warrior/Slashes/SoulSlash";
 
+        // Afterimages of the swing behind it, drawn centred on the hitbox (ProjectileFx,
+        // 2026-12-05): tModLoader's own drawing pinned the 52 px arc's corner to the 40 px hitbox's.
+        public override void SetStaticDefaults()
+        {
+            ProjectileFx.KeepTrail(Type, 5);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 40;
@@ -63,6 +70,12 @@ namespace Eternia.Content.Projectiles.Bosses
         public override Color? GetAlpha(Color lightColor)
         {
             return new Color(255, 255, 255, 80) * (1f - Projectile.alpha / 255f);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.35f);
+            return false;
         }
     }
 }

@@ -7,7 +7,8 @@ Preparada el 2026-12-04. El `.tmod` ya está armado con el código de hoy
 ver**. Si algo no se ve como dice, anota el número del paso y sigue con la siguiente prueba.
 **Si el juego muestra un error o se cierra, no pasa nada: dímelo y yo leo el `client.log`.**
 
-Tiempo total: unos 45 minutos (la prueba 5 es la más larga), más 10 de la prueba 6, opcional.
+Tiempo total: unos 45 minutos (la prueba 5 es la más larga), más 10 de la prueba 6 y otros 10
+de la prueba 7, las dos opcionales.
 
 ---
 
@@ -117,6 +118,46 @@ Redibujados el 2026-12-05. Usa el **personaje nuevo de la prueba 2**.
    - El set **Carnifex** puesto: gris oscuro con rojo, y se distingue el cuerpo de su contorno.
    - **Resonant Crossbow** (Virtuoso), **Revenite Scepter** o **Nightfall Barrier**: la ballesta
      ya parece ballesta, el cetro tiene un brillo en la gema y el escudo es un eclipse con corona.
+
+## Prueba 7: los proyectiles animados y el Eterno (10 min, opcional)
+
+Animados el 2026-12-05: veinte proyectiles cambian de dibujo mientras vuelan, casi todos dejan
+una estela y sueltan chispas al acabar. Usa el **personaje nuevo de la prueba 2**.
+
+1. En una **mesa de trabajo**, fabrica la **Apprentice Wand** (10 de madera) y dispara a una
+   pared y a un enemigo, de día y en una cueva oscura.
+   - **Debes ver:** la bola de fuego con la **cola moviéndose**, una **estela** corta de copias
+     que se desvanecen detrás, y **chispas naranjas** donde choca. La bola choca con la **cabeza**:
+     no se mete media baldosa dentro de la pared antes de explotar.
+2. Solo si ya los tienes (no hace falta buscarlos):
+   - **Bonewarden Sabre:** al golpear, el hueso **sale del suelo** en dos pasos, se queda y se
+     **agrieta** al final.
+   - **Thornrender:** las semillas **brotan** creciendo (con hojitas), sus **espinas entran y
+     salen** despacio y se **desvanecen** al acabar. Se ven bien sobre tierra oscura.
+   - **Molten Gutripper:** las brasas **parpadean** y se **apagan** poco a poco.
+   - **Doom Orb:** el orbe **late** como un corazón mientras gira. **Boundless Orb:** la
+     singularidad se **hincha y se aclara** justo antes de estallar (sin parpadeos rápidos).
+   - Arcos del Arquero (**Celestial Horizon**, **Eternal Horizon**, **Dragonbone Bow**): la
+     estrella **titila**, el dragón **abre y cierra la mandíbula** y deja una estela de fantasma.
+3. Si invocas a **Prototype-01**: en la fase 2, sus drones **laten rápido** mientras se preparan
+   y más lento al perseguirte; las bolas de plasma y el tajo de energía dejan estela, y el tajo se
+   ve **sobre la zona que golpea** (no corrido hacia un lado).
+4. **El Eterno** (redibujado el 2026-12-05 como un ser sin forma): míralo parado, caminando,
+   sentado en una silla y, si hay enemigos cerca, lanzando su luz. Hazlo de día y de noche.
+   - **Debes ver:**
+     - una capucha honda con un **vacío** por cara y **dos luces** quietas dentro;
+     - ningún cuerpo: ni brazos ni piernas; debajo solo **humo** que termina en una cola y se
+       deshace antes del suelo (**flota a propósito**);
+     - al caminar, los bordes **ondulan**, la cola da latigazos y suben **motitas** de luz;
+     - un **zarcillo de sombra** sostiene el farol con el alma blanca, que se mece y es lo único
+       que lo ilumina;
+     - los mismos colores de siempre: violetas oscuros, la correa de cuero y la luz lila.
+   - **Revisa también:**
+     - sentado, la cola se curva hacia delante sobre la silla;
+     - de noche o en una cueva se distingue, aunque sea oscuro;
+     - en el mapa y en la ventana de casas, su icono es la capucha con el vacío y las dos luces;
+     - si hay una fiesta, el gorro queda sobre la capucha.
+   - Parado no se mueve: así funcionan todos los NPC del pueblo (usan un solo dibujo quietos).
 
 ---
 

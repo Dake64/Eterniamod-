@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Bosses
 {
     // An energy "copy" the core spits out in phase 2+. It winds up briefly, then homes on the
@@ -13,6 +15,14 @@ namespace Eternia.Content.Projectiles.Bosses
         private const int WindupTicks = 45;
         private const float HomingAccel = 0.35f;
         private const float MaxSpeed = 11f;
+
+        // Four frames of a pulsing core and a light running round its ring (tools/gen_bolts.ps1),
+        // and a trail of fading copies once it hunts (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
 
         public override void SetDefaults()
         {
@@ -32,6 +42,9 @@ namespace Eternia.Content.Projectiles.Bosses
             Projectile.ai[0]++;
 
             Lighting.AddLight(Projectile.Center, 0.3f, 0.5f, 0.9f);
+
+            // It pulses fast while it winds up -- the warning -- and slower once it hunts.
+            ProjectileFx.Animate(Projectile, Projectile.ai[0] < WindupTicks ? 3 : 5);
 
             if (Main.rand.NextBool())
             {
@@ -102,8 +115,18 @@ namespace Eternia.Content.Projectiles.Bosses
             return new Color(140, 200, 255, 120);
         }
 
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f);
+            return false;
+        }
+
         public override void OnKill(int timeLeft)
         {
+            // It detonates: a flash and sparks (every client; nothing on a server).
+            ParticleBursts.Flash(Projectile.Center, new Color(150, 200, 255), 1, 3, 10);
+            ParticleBursts.Sparks(Projectile.Center, new Color(150, 200, 255), 8, 4f, 16);
+
             for (int i = 0; i < 16; i++)
             {
                 Dust d = Dust.NewDustDirect(

@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 
@@ -11,6 +12,14 @@ namespace Eternia.Content.Projectiles
 {
     public class FireBoltProjectile : ModProjectile
     {
+        // Four frames of a flickering flame (tools/gen_bolts.ps1) and a trail of fading copies
+        // (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 12;
@@ -33,11 +42,27 @@ namespace Eternia.Content.Projectiles
             Projectile.rotation =
                 Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
+            ProjectileFx.Animate(Projectile, 4);
+            Lighting.AddLight(Projectile.Center, 0.6f, 0.3f, 0.08f);
+
             Dust.NewDust(
                 Projectile.position,
                 Projectile.width,
                 Projectile.height,
                 DustID.Torch);
+        }
+
+        // Fire shines by itself, even in a cave.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.4f, headFirst: true);
+            return false;
+        }
+
+        // A puff of sparks where it ends (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(255, 150, 50), 6, 3f, 18);
         }
 
         public override void OnHitNPC(

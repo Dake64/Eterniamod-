@@ -370,9 +370,16 @@ Write-Host ("{0} minion sheets (preview: {1}\eternia_summons_preview.png)" -f $m
 
 # ---- the fleet's bolt (DroneLaser): a slim energy dart pointing UP, since the projectile
 # turns its sprite by velocity angle + PiOver2. Drawn near-white: GetAlpha tints it cyan.
-$g = NewGrid 5 12
-Poly $g @(2.5,0,4.6,3.2,4.4,9,2.5,12,0.6,9,0.4,3.2) 'edge'
-Seg $g 2.5 1.2 2.5 10.6 1.2 'core'
-$bolt = Finish $g @{ edge='9AE6FF'; core='FFFFFF' } '3AA0C8' @('core')
+# Four frames stacked (Main.projFrames = 4, 2026-12-05): the tail flickers and the white core
+# pulses, brightest at the tip on frames 0 and 2.
+$tailY = @(12,11.2,12,10.6); $coreTop = @(1.2,2.0,1.2,2.4); $coreEnd = @(10.6,9.8,10.6,9.2)
+$boltFrames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 5 12
+  Poly $g @(2.5,0,4.6,3.2,4.4,9,2.5,$tailY[$f],0.6,9,0.4,3.2) 'edge'
+  Seg $g 2.5 $coreTop[$f] 2.5 $coreEnd[$f] 1.2 'core'
+  $boltFrames += ,(Finish $g @{ edge='9AE6FF'; core='FFFFFF' } '3AA0C8' @('core'))
+}
+$bolt = Stack $boltFrames
 SavePng $bolt (Join-Path $summ "DroneLaser.png")
 Write-Host ("  {0,-24} {1}x{2}" -f 'DroneLaser',$bolt.Width,$bolt.Height)

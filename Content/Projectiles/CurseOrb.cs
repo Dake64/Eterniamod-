@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 
@@ -14,8 +15,17 @@ namespace Eternia.Content.Projectiles
     // "que no este muy roto comparado a las demas armas"): ten strikes a cast on a boss, while
     // MagicDps counted one -- more than twice a Magical Harp's damage a second, at the stage the
     // Chlorophyte opens. It strikes three times now (CurseSignatures.DoomStrikes), then fades.
+    //
+    // Four frames of a heartbeat (tools/gen_bolts.ps1) and a trail of fading copies as it spins
+    // and hunts (ProjectileFx, 2026-12-05).
     public class CurseOrb : ModProjectile
     {
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 24;
@@ -49,11 +59,25 @@ namespace Eternia.Content.Projectiles
                 DustID.Shadowflame);
 
             Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f));
+
+            ProjectileFx.Animate(Projectile, 6);
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
             return new Color(180, 90, 220);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f);
+            return false;
+        }
+
+        // It breaks apart in shadowflame (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(180, 90, 220), 8, 3.5f, 18);
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

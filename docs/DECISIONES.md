@@ -95,6 +95,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 - **D-034** · 2026-09-11 · El ítem en la mano se dibuja en la espalda mientras no se usa.
   *Por qué:* el dueño lo quería dentro del mod y por defecto; el mod no tiene ModConfig, así
   que no hay interruptor.
+- **D-050** · 2026-12-05 · El Eterno es un ser **sin forma** que genera misterio, con **su
+  paleta de siempre** (los 14 colores de `tools/gen_eternal.ps1`, sin añadir ninguno): sin
+  cuerpo bajo la capucha (ni hombros, brazos, manos, cintura, piernas ni pies), un vacío con dos
+  luces por cara, humo en vez de piernas y flota. Lo único brillante es el alma de su farol.
+  *Por qué:* el dueño rechazó el mismo día un rediseño humano (capucha dorada, capa, botas,
+  guante): "el eternal tiene que ser un ser que no tiene forma y tiene que generar misterio con
+  la misma paleta de colores".
 
 ## Técnica
 

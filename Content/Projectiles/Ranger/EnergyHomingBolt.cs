@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Ranger
 {
     // Guided bolt: curves toward the nearest enemy. For ion/neutron/quantum guided weapons.
@@ -11,6 +13,14 @@ namespace Eternia.Content.Projectiles.Ranger
     {
         private const float SightRange = 480f;
         private const float TurnRate = 0.09f;
+
+        // Four frames of fins flicking (tools/gen_bolts.ps1) and a longer trail that shows the
+        // curve it flies (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 8);
+        }
 
         public override void SetDefaults()
         {
@@ -53,6 +63,20 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Lighting.AddLight(Projectile.Center, 0.2f, 0.5f, 0.5f);
+
+            ProjectileFx.Animate(Projectile, 4);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f, headFirst: true);
+            return false;
+        }
+
+        // A spit of sparks where it ends (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(150, 240, 215), 5, 3f, 14);
         }
 
         private NPC FindTarget()

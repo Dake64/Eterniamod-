@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Ranger
 {
     // Eternal Horizon's signature: spawned by every third Perfect Shot. Pierces infinitely, striking
@@ -21,6 +23,14 @@ namespace Eternia.Content.Projectiles.Ranger
 
         private Vector2 startPos;
         private bool started;
+
+        // Four frames of the star at its tip twinkling (tools/gen_bolts.ps1) and a long trail of
+        // fading copies, a comet's (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 8);
+        }
 
         public override void SetDefaults()
         {
@@ -60,6 +70,20 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Lighting.AddLight(Projectile.Center, 0.5f, 0.5f, 0.3f);
+
+            ProjectileFx.Animate(Projectile, 5);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.45f, headFirst: true);
+            return false;
+        }
+
+        // Stardust where it fades (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(255, 240, 160), 6, 3f, 18);
         }
 
         // Farther travelled = harder hit (up to +100% at 60 tiles).

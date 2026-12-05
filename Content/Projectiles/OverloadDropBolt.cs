@@ -19,6 +19,14 @@ namespace Eternia.Content.Projectiles
     {
         public override string Texture => "ETERNIA/Content/Projectiles/OverloadDropBolt";
 
+        // Four frames of a flickering tail (tools/gen_bolts.ps1) and a short trail (ProjectileFx,
+        // 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 5);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 10;
@@ -48,6 +56,8 @@ namespace Eternia.Content.Projectiles
 
             Lighting.AddLight(Projectile.Center, InfinityOverflow.OverloadColor.ToVector3() * 0.35f);
 
+            ProjectileFx.Animate(Projectile, 4);
+
             if (Main.rand.NextBool(2))
             {
                 Dust d = Dust.NewDustPerfect(Projectile.Center, DustID.BlueTorch, -Projectile.velocity * 0.12f, 0, InfinityOverflow.OverloadColor, 0.8f);
@@ -61,5 +71,11 @@ namespace Eternia.Content.Projectiles
         }
 
         public override Color? GetAlpha(Color lightColor) => Color.White * 0.95f;
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f, headFirst: true);
+            return false;
+        }
     }
 }

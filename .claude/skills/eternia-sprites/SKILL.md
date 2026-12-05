@@ -29,7 +29,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
 | Prototipos 01 y 02 | `gen_bosses.ps1` |
-| El Eterno | `gen_eternal.ps1` |
+| El Eterno (sin forma y con su paleta de siempre: D-050) | `gen_eternal.ps1` |
 | Iconos de buffs | `gen_buffs.ps1` |
 | Menas, lingotes y sus bloques | `gen_ores.ps1` |
 | Partículas | `gen_particles.ps1` |
@@ -81,6 +81,13 @@ La cabecera de cada script explica sus propias reglas: léela antes de tocarlo.
 - Frames apilados en vertical (`Main.projFrames`). Invocaciones: 4 frames mirando a la derecha.
   Látigos: la disposición de vanilla (decision-log, 2026-09-11).
 - Cada frame cumple las mismas reglas; el contorno no debe parpadear entre frames.
+- **Proyectiles con frames:** en `gen_bolts.ps1`, `frames=N` y `draw={ param($g,$s,$f) ... }`.
+  Cambia de un frame a otro con tablas cortas (`@(0,1,0,-1)[$f]`), no con dibujos distintos; el
+  frame 0 suele ser el de antes. El código usa `Content/Projectiles/ProjectileFx.cs` (skill
+  `eternia-vfx`). `ProjectileSpriteSourceSmokeTest` mide cada frame.
+- `Finish()` pinta el contorno **dentro** de la figura: una pieza de 1 píxel de ancho queda toda
+  del color del contorno (las espinas de Thorn Seed, 2026-12-05). Para que se vea su color, dale
+  2 píxeles de ancho o métela en `$noRim`.
 
 ## 5. Flujo de trabajo
 

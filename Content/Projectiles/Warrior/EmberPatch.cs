@@ -12,8 +12,18 @@ namespace Eternia.Content.Projectiles.Warrior
     // "leave something behind" blades still feel different: thorns are a trap, embers are a fire.
     //
     // Melee + player-owned, so it inherits the Swordsman bleed / Crimson Trail pipeline.
+    //
+    // Four frames of its cracks flickering (tools/gen_bolts.ps1, 2026-12-05); it dims out over its
+    // last ticks instead of vanishing.
     public class EmberPatch : ModProjectile
     {
+        private const int DimTicks = 12;
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 20;
@@ -49,6 +59,16 @@ namespace Eternia.Content.Projectiles.Warrior
             }
 
             Lighting.AddLight(Projectile.Center, 0.55f, 0.28f, 0.06f);
+
+            ProjectileFx.Animate(Projectile, 5);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            float fade = MathHelper.Clamp(Projectile.timeLeft / (float)DimTicks, 0f, 1f);
+
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor) * fade, 0f);
+            return false;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

@@ -15,8 +15,21 @@ namespace Eternia.Content.Projectiles.Warrior
     // at one target.
     //
     // Melee + player-owned, so it inherits the Swordsman bleed / Crimson Trail pipeline.
+    //
+    // Four frames of its thorns breathing in and out (tools/gen_bolts.ps1, 2026-12-05); it pops up
+    // as it sprouts and fades as it withers. The sprout's leaf flick never showed before: it waited
+    // for timeLeft > 142 on a seed that lives 110 ticks.
     public class ThornSeed : ModProjectile
     {
+        private const int Life = 110;           // it lingers, but not long enough to carpet the screen
+        private const int SproutTicks = 8;
+        private const int WitherTicks = 15;
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 14;
@@ -24,7 +37,7 @@ namespace Eternia.Content.Projectiles.Warrior
             Projectile.friendly = true;
             Projectile.DamageType = DamageClass.Melee;
             Projectile.penetrate = -1;
-            Projectile.timeLeft = 110;          // it lingers, but not long enough to carpet the screen
+            Projectile.timeLeft = Life;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.aiStyle = -1;
@@ -37,7 +50,7 @@ namespace Eternia.Content.Projectiles.Warrior
             Projectile.velocity = Vector2.Zero;  // rooted
 
             // Sprouting: a quick flick of leaves, then it just sits and waits.
-            if (Projectile.timeLeft > 142)
+            if (Projectile.timeLeft > Life - SproutTicks)
             {
                 for (int i = 0; i < 2; i++)
                 {
@@ -55,6 +68,18 @@ namespace Eternia.Content.Projectiles.Warrior
             }
 
             Lighting.AddLight(Projectile.Center, 0.10f, 0.20f, 0.08f);
+
+            ProjectileFx.Animate(Projectile, 7);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            int age = Life - Projectile.timeLeft;
+            float grow = 0.5f + 0.5f * MathHelper.Clamp(age / (float)SproutTicks, 0f, 1f);
+            float fade = MathHelper.Clamp(Projectile.timeLeft / (float)WitherTicks, 0f, 1f);
+
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor) * fade, 0f, null, grow);
+            return false;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

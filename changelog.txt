@@ -56,5 +56,18 @@
   thorns, plates, fangs or flames by family; the leather and training lashes are braided. The
   Carnifex set and the bear summon's paws read better, a dozen icons lost stray pixels, the
   sceptres' gems catch the light, and the Resonant Crossbow looks like a crossbow.
+- PROJECTILES COME ALIVE: twenty of them animate frame by frame -- the fire bolt's tail sways,
+  lightning crackles, the Archer's star twinkles, the spectral dragon works its jaw, the
+  Prototype's drone pulses faster while it winds up -- and most leave a trail of fading copies
+  and burst into sparks where they end. The bone spike bursts up out of the ground and crumbles;
+  the thorn seed sprouts, breathes its thorns and withers, and reads on dark ground; embers
+  flicker and dim out; the Doom Orb beats like a heart; the Overload's drops wobble like water;
+  the Boundless Orb's singularity swells and whitens before it bursts. Bolts fly head first on
+  their hitbox, and the Soulforged and Prototype crescents are drawn on the arc that hits.
+- THE ETERNAL REDRAWN as what it is, a being without form: a deep cowl over a void where two
+  calm lights watch, and no body beneath -- only smoke that trails into one tail and gives out
+  before the ground, so it floats. Its edges ripple as it glides, motes of soul rise under it,
+  and a tendril of shadow holds the lantern, the soul white at its heart and the only light
+  that falls on it. The same colours as ever; its map icon matches.
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

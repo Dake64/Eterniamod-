@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Ranger
 {
     // Chain-lightning bolt: on hit it arcs to nearby enemies. For Tesla/Arc/Ion weapons.
@@ -11,6 +13,14 @@ namespace Eternia.Content.Projectiles.Ranger
     public class EnergyChainBolt : ModProjectile
     {
         private const float JumpRange = 200f;
+
+        // Four frames of arcs jumping off the dart (tools/gen_bolts.ps1) and a trail of fading
+        // copies (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
 
         public override void SetDefaults()
         {
@@ -51,11 +61,26 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Lighting.AddLight(Projectile.Center, 0.2f, 0.4f, 0.6f);
+
+            // Two updates a tick (extraUpdates): new arcs every three ticks.
+            ProjectileFx.Animate(Projectile, 6);
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
             return new Color(150, 220, 255, 150);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.45f, headFirst: true);
+            return false;
+        }
+
+        // A spit of sparks where it ends (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(170, 230, 255), 6, 3.5f, 14);
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

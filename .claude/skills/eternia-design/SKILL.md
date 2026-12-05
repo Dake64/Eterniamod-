@@ -60,7 +60,8 @@ Las 8 terminadas tienen todo esto (y solo entonces entran en
 - La forma de un ítem sale de su clase y su nombre; la paleta, de su material (D-029). El nombre
   manda en el sprite: elegirlo pensando en cómo se va a dibujar.
 - **No hay un documento de historia.** Lo que existe: el Eterno (NPC del pueblo que entrega el Alma,
-  D-006), las Almas, el Despertar, el Códice de Jefes y los Prototipos. Sus diálogos están en
+  D-006; un ser **sin forma** y misterioso, con su paleta de siempre, D-050), las Almas, el
+  Despertar, el Códice de Jefes y los Prototipos. Sus diálogos están en
   `Content/NPCs/EternalNPC.cs` (`GetChat`).
 - **No inventar historia por cuenta propia.** Si una tarea la necesita, proponer 2 o 3 opciones
   cortas y que el dueño elija; lo elegido se apunta en `DECISIONES.md`.

@@ -18,6 +18,12 @@ $ErrorActionPreference="Stop"
 # Orbs and things that spin are symmetric. Whatever is tinted by GetAlpha is drawn near-white
 # so the tint gives it its colour; the rest is drawn in full colour. All 2x2.
 #
+# Animation (2026-12-05, owner: "mejora todos los proyectiles y dales mejor animacion"): an entry
+# with frames=N is drawn N times -- its draw block gets the frame index as a third argument -- and
+# the frames are stacked top to bottom. Its class declares Main.projFrames = N and steps through them
+# with ProjectileFx.Animate; ProjectileFx.Draw draws the frame and its trail. Each frame keeps the
+# same outline and size, so nothing flickers but what should (a flame's tail, a glint, a crackle).
+#
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_bolts.ps1
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
@@ -40,59 +46,99 @@ function StarN($g,$cx,$cy,$outer,$inner,$points,$rot,$k){
 
 $sprites = @(
  # ---------------- the five base bolts (full colour, no tint) ----------------
- @{ n='FireBoltProjectile'; dir=$proj; w=8; h=14; outline='5A1A08'; noRim=@('core')
-    draw={ param($g) Ellipse $g 4 4.2 3.4 3.6 'fire'; Poly $g @(1.2,5,6.8,5,5.4,9.6,4,13.6,2.6,9.6) 'fire'; Poly $g @(2.4,7,5.6,7,4,11.4) 'red'; Ellipse $g 4 4.4 1.7 1.9 'core'; Px $g 2.2 2.4 'core' }
+ @{ n='FireBoltProjectile'; dir=$proj; w=8; h=14; frames=4; outline='5A1A08'; noRim=@('core')
+    draw={ param($g,$s,$f)
+      $sway = @(0,1,0,-1)[$f]; $len = @(13.6,12.4,13.2,12.0)[$f]; $cr = @(1.7,2.0,1.7,1.4)[$f]
+      Ellipse $g 4 4.2 3.4 3.6 'fire'
+      Poly $g @(1.2,5,6.8,5,(5.4+$sway*0.5),9.6,(4+$sway),$len,(2.6+$sway*0.5),9.6) 'fire'
+      Poly $g @(2.4,7,5.6,7,(4+$sway*0.6),($len-2.2)) 'red'
+      Ellipse $g 4 4.4 $cr ($cr+0.2) 'core'; Px $g 2.2 2.4 'core' }
     pal=@{ fire=(Tone 'F07A20' 0.3 0.3); red=(Tone 'C83A18' 0.25 0.3); core='FFF0A0' } },
- @{ n='IceBoltProjectile'; dir=$proj; w=8; h=16; outline='1E3A6A'; noRim=@('shine')
-    draw={ param($g) Poly $g @(4,0.4,7.4,4.4,6.6,11,4,15.6,1.4,11,0.6,4.4) 'ice'; Poly $g @(4,2.4,5.8,5,5.2,10,4,12.6,2.8,10,2.2,5) 'ice2'; Seg $g 2.6 3.4 2.4 9 0.8 'shine' }
-    pal=@{ ice=(Tone '8AC8F0' 0.3 0.3); ice2=(Tone 'C8ECFF' 0.2 0.25); shine='FFFFFF' } },
- @{ n='LightningBoltProjectile'; dir=$proj; w=8; h=16; outline='6A5A10'; noRim=@('core')
-    draw={ param($g) Poly $g @(5.4,0.4,2.2,6.4,4.4,6.4,1.4,12.2,3.2,15.6,6.2,8.6,4,8.6,7.4,2) 'bolt'; Seg $g 4.6 2 3.4 6 0.9 'core'; Seg $g 3.2 8.8 2.6 12 0.9 'core' }
+ @{ n='IceBoltProjectile'; dir=$proj; w=8; h=16; frames=4; outline='1E3A6A'; noRim=@('shine','glint')
+    draw={ param($g,$s,$f)
+      Poly $g @(4,0.4,7.4,4.4,6.6,11,4,15.6,1.4,11,0.6,4.4) 'ice'; Poly $g @(4,2.4,5.8,5,5.2,10,4,12.6,2.8,10,2.2,5) 'ice2'
+      $y0 = 3.4 + $f*1.8; Seg $g 2.6 $y0 2.5 ($y0+3.2) 0.8 'shine'
+      if ($f -eq 0) { Px $g 4 1.4 'glint' } elseif ($f -eq 2) { Px $g 5.4 6 'glint' } }
+    pal=@{ ice=(Tone '8AC8F0' 0.3 0.3); ice2=(Tone 'C8ECFF' 0.2 0.25); shine='FFFFFF'; glint='FFFFFF' } },
+ @{ n='LightningBoltProjectile'; dir=$proj; w=8; h=16; frames=4; outline='A07810'; noRim=@('core')
+    draw={ param($g,$s,$f)
+      $paths = @(
+        @(@(5.5,0.6),@(2.6,6),@(5.2,7.6),@(2.2,15.4)),
+        @(@(4.4,0.6),@(6,5),@(2.6,8.2),@(4.6,10.2),@(2.6,15.4)),
+        @(@(5.6,0.6),@(3,5.6),@(5.6,8.6),@(3.4,15.4)),
+        @(@(4,0.6),@(2.4,4),@(5.6,7.2),@(2.6,11),@(3.6,15.4)))
+      $pts = $paths[$f]
+      for ($i=0;$i -lt $pts.Count-1;$i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 3.2 'bolt' }
+      if ($f -eq 1) { Seg $g 4.6 10.2 6.6 13 1.8 'bolt' } elseif ($f -eq 3) { Seg $g 2.4 4 0.8 6.6 1.8 'bolt' }
+      for ($i=0;$i -lt $pts.Count-1;$i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 0.8 'core' } }
     pal=@{ bolt=(Tone 'F0D040' 0.3 0.3); core='FFFFFF' } },
- @{ n='CursedBoltProjectile'; dir=$proj; w=9; h=14; outline='2A0A3A'; noRim=@('core')
-    draw={ param($g) Ellipse $g 4.5 5 3.8 4 'flame'; Poly $g @(1,6,8,6,6.4,10.4,4.5,13.6,2.6,10.4) 'flame'; Poly $g @(3.6,0.2,5.6,1.4,4.8,4) 'flame'; Ellipse $g 4.5 5.4 1.8 2 'core'; Px $g 3.4 3.4 'dark'; Px $g 5.6 3.4 'dark' }
-    pal=@{ flame=(Tone '8A3AC0' 0.3 0.3); core='B8FF90'; dark='1A0620' } },
- @{ n='FighterPunchProjectile'; dir=$proj; w=15; h=15; outline='6A3A10'; noRim=@('glow')
+ @{ n='CursedBoltProjectile'; dir=$proj; w=9; h=14; frames=4; outline='2A0A3A'; noRim=@('core')
+    draw={ param($g,$s,$f)
+      $sway = @(0,1,0,-1)[$f]; $len = @(13.6,12.6,13.2,12.2)[$f]; $lick = @(4.6,5.6,4.6,3.6)[$f]
+      Ellipse $g 4.5 5 3.8 4 'flame'
+      Poly $g @(1,6,8,6,(6.4+$sway*0.5),10.4,(4.5+$sway),$len,(2.6+$sway*0.5),10.4) 'flame'
+      Poly $g @(($lick-1),0.2,($lick+1),1.4,4.8,4) 'flame'
+      Ellipse $g 4.5 5.4 1.8 2 'core'; Px $g 3.4 3.4 'dark'; Px $g 5.6 3.4 'dark' }
+    pal=@{ flame=(Tone '8A3AC0' 0.3 0.3); core='B8FF90'; dark='1A0620' } }, @{ n='FighterPunchProjectile'; dir=$proj; w=15; h=15; outline='6A3A10'; noRim=@('glow')
     draw={ param($g) Ellipse $g 7.5 8.6 6.6 5.4 'ki'; Box $g 2.4 3.6 12.6 7.2 'ki'; foreach ($x in @(3.6,6.2,8.8,11.4)) { Ellipse $g $x 3.8 1.5 1.6 'ki' }; foreach ($x in @(5,7.6,10.2)) { Seg $g $x 4.4 $x 7 0.7 'line' }; Seg $g 2.6 9.6 5.4 11.8 1.6 'ki'; Px $g 13.4 2.4 'glow'; Px $g 1.2 2.4 'glow'; Px $g 7.6 0.6 'glow' }
     pal=@{ ki=(Tone 'F0C060' 0.3 0.3); line='8A5020'; glow='FFF8D0' } },
 
  # ---------------- the Ranger's energy bolts (tinted by GetAlpha: drawn pale) ----------------
- @{ n='EnergyBolt'; dir=(Join-Path $proj 'Ranger'); w=5; h=12; outline='90B8C8'; noRim=@('core')
-    draw={ param($g) Dart $g 2.5 0.4 11.4 4.6 'body' 'core' }
-    pal=@{ body=(Tone 'D8F0FF' 0.2 0.2); core='FFFFFF' } },
- @{ n='EnergyChainBolt'; dir=(Join-Path $proj 'Ranger'); w=9; h=12; outline='90B8C8'; noRim=@('core','arc')
-    draw={ param($g) Dart $g 4.5 0.4 11.4 4.4 'body' 'core'; Seg $g 3 4 0.6 2 0.9 'arc'; Seg $g 6 5 8.4 3.2 0.9 'arc'; Seg $g 3 8 1 9.6 0.9 'arc' }
+ @{ n='EnergyBolt'; dir=(Join-Path $proj 'Ranger'); w=5; h=12; frames=4; outline='90B8C8'; noRim=@('core','spark')
+    draw={ param($g,$s,$f) $len=@(11.4,10.4,11.4,9.8)[$f]
+      Dart $g 2.5 0.4 $len 4.6 'body' 'core'
+      if ($f -eq 0 -or $f -eq 2) { Px $g 2.5 0.4 'spark' } }
+    pal=@{ body=(Tone 'D8F0FF' 0.2 0.2); core='FFFFFF'; spark='FFFFFF' } },
+ @{ n='EnergyChainBolt'; dir=(Join-Path $proj 'Ranger'); w=9; h=12; frames=4; outline='90B8C8'; noRim=@('core','arc')
+    draw={ param($g,$s,$f)
+      Dart $g 4.5 0.4 11.4 4.4 'body' 'core'
+      $arcs = @(
+        @(@(3,4,0.6,2),@(6,5,8.4,3.2),@(3,8,1,9.6)),
+        @(@(6,3.4,8.4,1.6),@(3,6,0.6,4.6),@(6,8.4,8,10)),
+        @(@(3,3,1,1),@(6,6.4,8.4,5),@(3,9,0.6,10.6)),
+        @(@(6,4,8.4,2.6),@(3,5.4,0.8,7),@(6,9,8.2,10.6)))
+      foreach ($a in $arcs[$f]) { Seg $g $a[0] $a[1] $a[2] $a[3] 0.9 'arc' } }
     pal=@{ body=(Tone 'D8F0FF' 0.2 0.2); core='FFFFFF'; arc='F0FFFF' } },
- @{ n='EnergyHomingBolt'; dir=(Join-Path $proj 'Ranger'); w=7; h=13; outline='90C8B8'; noRim=@('core')
-    draw={ param($g) Dart $g 3.5 0.4 10.6 4.4 'body' 'core'; Poly $g @(1.6,9,0.2,12.6,2.4,11) 'fin'; Poly $g @(5.4,9,6.8,12.6,4.6,11) 'fin' }
+ @{ n='EnergyHomingBolt'; dir=(Join-Path $proj 'Ranger'); w=7; h=13; frames=4; outline='90C8B8'; noRim=@('core')
+    draw={ param($g,$s,$f) $o=@(0,0.6,0,-0.4)[$f]; $len=@(10.6,10,10.6,9.6)[$f]
+      Dart $g 3.5 0.4 $len 4.4 'body' 'core'
+      Poly $g @(1.6,9,(0.2-$o),12.6,2.4,11) 'fin'; Poly $g @(5.4,9,(6.8+$o),12.6,4.6,11) 'fin' }
     pal=@{ body=(Tone 'D8FFF4' 0.2 0.2); core='FFFFFF'; fin=(Tone 'B8E8DC' 0.2 0.25) } },
- @{ n='EnergyPlasmaBolt'; dir=(Join-Path $proj 'Ranger'); w=9; h=9; outline='C8A080'; noRim=@('core','halo')
-    draw={ param($g) Ellipse $g 4.5 4.5 4.4 4.4 'halo'; Ellipse $g 4.5 4.5 3.2 3.2 'body'; Ellipse $g 4.5 4.5 1.6 1.6 'core' }
-    pal=@{ halo='FFE8D0'; body=(Tone 'FFF0E0' 0.2 0.2); core='FFFFFF' } },
- @{ n='ConstellationArrow'; dir=(Join-Path $proj 'Ranger'); w=9; h=20; outline='B8A060'; noRim=@('core','star')
-    draw={ param($g) Seg $g 4.5 5 4.5 18.6 1.4 'shaft'; Poly $g @(4.5,0.2,6.2,3.6,9,4.4,6.2,5.2,4.5,8.6,2.8,5.2,0,4.4,2.8,3.6) 'star'; Px $g 4.5 4.4 'core'; Poly $g @(4.5,14,7,17,6.4,19.4,4.5,17.4,2.6,19.4,2,17) 'fletch' }
+ @{ n='EnergyPlasmaBolt'; dir=(Join-Path $proj 'Ranger'); w=9; h=9; frames=4; outline='C8A080'; noRim=@('core','halo')
+    draw={ param($g,$s,$f) $hr=4.4; $cr=@(1.6,2.1,2.6,2.1)[$f]
+      Ellipse $g 4.5 4.5 $hr $hr 'halo'; Ellipse $g 4.5 4.5 3.2 3.2 'body'; Ellipse $g 4.5 4.5 $cr $cr 'core' }
+    pal=@{ halo='FFE8D0'; body=(Tone 'FFF0E0' 0.2 0.2); core='FFFFFF' } }, @{ n='ConstellationArrow'; dir=(Join-Path $proj 'Ranger'); w=9; h=20; frames=4; outline='B8A060'; noRim=@('core','star')
+    draw={ param($g,$s,$f) $k=@(1.0,0.7,1.0,1.2)[$f]
+      Seg $g 4.5 5 4.5 18.6 1.4 'shaft'
+      Poly $g @(4.5,(4.4-4.2*$k),(4.5+1.7*$k),(4.4-0.8*$k),(4.5+4.5*$k),4.4,(4.5+1.7*$k),(4.4+0.8*$k),4.5,(4.4+4.2*$k),(4.5-1.7*$k),(4.4+0.8*$k),(4.5-4.5*$k),4.4,(4.5-1.7*$k),(4.4-0.8*$k)) 'star'
+      Px $g 4.5 4.4 'core'; Poly $g @(4.5,14,7,17,6.4,19.4,4.5,17.4,2.6,19.4,2,17) 'fletch' }
     pal=@{ shaft=(Tone 'F0E8C8' 0.2 0.25); star='FFFFFF'; core='FFF8C0'; fletch=(Tone 'E0D8B0' 0.2 0.25) } },
- @{ n='StarShard'; dir=(Join-Path $proj 'Ranger'); w=9; h=9; outline='B8A060'; noRim=@('core')
-    draw={ param($g) Star5 $g 4.5 4.6 4.6 2 'star'; Ellipse $g 4.5 4.6 1.2 1.2 'core' }
+ @{ n='StarShard'; dir=(Join-Path $proj 'Ranger'); w=9; h=9; frames=4; outline='B8A060'; noRim=@('core')
+    draw={ param($g,$s,$f) $o=@(4.6,4.3,4.6,4.9)[$f]; $i=@(2.0,1.6,2.0,1.8)[$f]; $c=@(1.2,0.8,1.2,1.7)[$f]
+      Star5 $g 4.5 4.6 $o $i 'star'; Ellipse $g 4.5 4.6 $c $c 'core' }
     pal=@{ star=(Tone 'FFF4D0' 0.2 0.2); core='FFFFFF' } },
- @{ n='SpectralDragon'; dir=(Join-Path $proj 'Ranger'); w=13; h=22; outline='7090C0'; noRim=@('eye','core')
-    draw={ param($g)
-      Seg $g 6.5 11 6.5 21 4.4 'body'; Poly $g @(4,18,9,18,7.6,21.8,5.4,21.8) 'body'
-      Ellipse $g 6.5 7 4.6 4.2 'body'; Poly $g @(3.4,8.6,9.6,8.6,10.6,12,6.5,11,2.4,12) 'body'    # skull and jaw
+ @{ n='SpectralDragon'; dir=(Join-Path $proj 'Ranger'); w=13; h=22; frames=4; outline='7090C0'; noRim=@('eye','core')
+    draw={ param($g,$s,$f) $sw=@(0,1,0,-1)[$f]; $jaw=@(0,0.8,1.4,0.8)[$f]
+      Seg $g 6.5 11 (6.5+$sw) 21 4.4 'body'; Poly $g @((4+$sw),18,(9+$sw),18,(7.6+$sw),21.8,(5.4+$sw),21.8) 'body'
+      Ellipse $g 6.5 7 4.6 4.2 'body'; Poly $g @(3.4,8.6,9.6,8.6,10.6,(12+$jaw),6.5,(11+$jaw),2.4,(12+$jaw)) 'body'    # skull and jaw
       Seg $g 3.8 4 2 0.4 1.3 'horn'; Seg $g 9.2 4 11 0.4 1.3 'horn'
       Px $g 4.6 6.4 'eye'; Px $g 8.4 6.4 'eye'
-      Px $g 3.6 9.6 'core'; Px $g 9.4 9.6 'core'; Px $g 6.5 10 'core'
-      foreach ($y in @(13,16,19)) { Seg $g 4.6 $y 8.4 $y 0.8 'rib' } }
+      if ($f -eq 2) { Px $g 4.6 5.4 'eye'; Px $g 8.4 5.4 'eye' }
+      Px $g 3.6 (9.6+$jaw*0.5) 'core'; Px $g 9.4 (9.6+$jaw*0.5) 'core'; Px $g 6.5 10 'core'
+      foreach ($y in @(13,16,19)) { $dx = $sw*($y-11)/10; Seg $g (4.6+$dx) $y (8.4+$dx) $y 0.8 'rib' } }
     pal=@{ body=(Tone 'E0ECFF' 0.2 0.25); horn=(Tone 'F4F8FF' 0.1 0.2); eye='FFFFFF'; core='FFFFFF'; rib='B8CCF0' } },
-
  # ---------------- the boss's shots ----------------
- @{ n='PrototypeDrone'; dir=(Join-Path $proj 'Bosses'); w=11; h=11; outline='7898C8'; noRim=@('core')
-    draw={ param($g) Ellipse $g 5.5 5.5 5.2 2 'ring'; Ellipse $g 5.5 5.5 3.6 3.6 'body'; Ellipse $g 5.5 5.5 1.5 1.5 'core'; Poly $g @(5.5,0,7,2.2,4,2.2) 'fin'; Poly $g @(0.4,9,2.6,7.4,3,9.6) 'fin'; Poly $g @(10.6,9,8.4,7.4,8,9.6) 'fin' }
-    pal=@{ ring=(Tone 'C0D8FF' 0.2 0.25); body=(Tone 'E4F0FF' 0.2 0.2); core='FFFFFF'; fin=(Tone 'D0E0FF' 0.2 0.25) } },
- @{ n='PrototypePlasmaBolt'; dir=(Join-Path $proj 'Bosses'); w=8; h=16; outline='80B0D0'; noRim=@('core')
-    draw={ param($g) Dart $g 4 0.4 15.2 7 'body' 'core' }
-    pal=@{ body=(Tone 'D8F4FF' 0.2 0.2); core='FFFFFF' } },
- @{ n='PrototypeShockwave'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='80B0D0'; noRim=@()
+ @{ n='PrototypeDrone'; dir=(Join-Path $proj 'Bosses'); w=11; h=11; frames=4; outline='7898C8'; noRim=@('core','blink')
+    draw={ param($g,$s,$f) $cr=@(1.5,2.0,1.5,1.0)[$f]
+      Ellipse $g 5.5 5.5 5.2 2 'ring'; Ellipse $g 5.5 5.5 3.6 3.6 'body'; Ellipse $g 5.5 5.5 $cr $cr 'core'
+      Poly $g @(5.5,0,7,2.2,4,2.2) 'fin'; Poly $g @(0.4,9,2.6,7.4,3,9.6) 'fin'; Poly $g @(10.6,9,8.4,7.4,8,9.6) 'fin'
+      $b=@(@(0.6,5.5),@(5.5,6.8),@(10.4,5.5),@(5.5,4.2))[$f]; Px $g $b[0] $b[1] 'blink' }
+    pal=@{ ring=(Tone 'C0D8FF' 0.2 0.25); body=(Tone 'E4F0FF' 0.2 0.2); core='FFFFFF'; fin=(Tone 'D0E0FF' 0.2 0.25); blink='FFFFFF' } },
+ @{ n='PrototypePlasmaBolt'; dir=(Join-Path $proj 'Bosses'); w=8; h=16; frames=4; outline='80B0D0'; noRim=@('core','spark')
+    draw={ param($g,$s,$f) $len=@(15.2,14.0,15.2,13.4)[$f]
+      Dart $g 4 0.4 $len 7 'body' 'core'
+      if ($f -eq 0 -or $f -eq 2) { Px $g 4 0.6 'spark' } }
+    pal=@{ body=(Tone 'D8F4FF' 0.2 0.2); core='FFFFFF'; spark='FFFFFF' } }, @{ n='PrototypeShockwave'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='80B0D0'; noRim=@()
     draw={ param($g) Ellipse $g 2 2 1.9 1.9 'ring' }
     pal=@{ ring=(Tone 'C0E8FF' 0.2 0.2) } },
 
@@ -100,8 +146,12 @@ $sprites = @(
  @{ n='CurseBolt'; dir=$proj; w=8; h=8; outline='C0A0D8'; noRim=@('core')
     draw={ param($g) Ellipse $g 4 4 3.8 3.8 'body'; Ellipse $g 4 4 1.7 1.7 'core'; Px $g 0.6 1 'body'; Px $g 7 6.6 'body' }
     pal=@{ body=(Tone 'F0E4FF' 0.2 0.2); core='FFFFFF' } },
- @{ n='CurseOrb'; dir=$proj; w=12; h=12; outline='C0A0D8'; noRim=@('void')
-    draw={ param($g) foreach ($a in 0,45,90,135,180,225,270,315) { $r=[Math]::PI*$a/180; Seg $g 6 6 (6+5.6*[Math]::Cos($r)) (6+5.6*[Math]::Sin($r)) 1.2 'spike' }; Ellipse $g 6 6 4 4 'body'; Ellipse $g 6 6 2 2 'void' }
+ # Four frames (2026-12-05): a heartbeat -- the spikes draw in while the void at its heart swells.
+ @{ n='CurseOrb'; dir=$proj; w=12; h=12; frames=4; outline='C0A0D8'; noRim=@('void')
+    draw={ param($g,$s,$f)
+      $sp = @(5.8,5.5,5.2,5.5)[$f]; $vr = @(1.8,2.0,2.2,2.0)[$f]
+      foreach ($a in 0,45,90,135,180,225,270,315) { $r=[Math]::PI*$a/180; Seg $g 6 6 (6+$sp*[Math]::Cos($r)) (6+$sp*[Math]::Sin($r)) 1.2 'spike' }
+      Ellipse $g 6 6 4 4 'body'; Ellipse $g 6 6 $vr $vr 'void' }
     pal=@{ spike=(Tone 'E0D0F4' 0.2 0.25); body=(Tone 'F4ECFF' 0.15 0.2); void='2A0A3A' } },
  @{ n='ElementalArsenalBolt'; dir=$proj; w=7; h=7; outline='B0B0B8'; noRim=@('core','spark')
     draw={ param($g) Ellipse $g 3.5 3.5 3.3 3.3 'body'; Ellipse $g 3.5 3.5 1.5 1.5 'core'; Px $g 3.5 0 'spark'; Px $g 3.5 6.5 'spark'; Px $g 0 3.5 'spark'; Px $g 6.5 3.5 'spark' }
@@ -111,14 +161,42 @@ $sprites = @(
     pal=@{ wood=(Tone 'A06A38' 0.3 0.3); wood2=(Tone 'C89058' 0.25 0.25); axle='2A1808'; shine='F0D8B0' } },
 
  # ---------------- the Swordsman's planted effects (full colour) ----------------
- @{ n='BoneSpike'; dir=(Join-Path $proj 'Warrior'); w=9; h=22; outline='4A4030'; noRim=@()
-    draw={ param($g) Poly $g @(4.5,0.2,7.2,8,8.6,21.8,0.4,21.8,1.8,8) 'bone'; Poly $g @(0,21.8,2.6,15,3.6,21.8) 'bone'; Poly $g @(9,21.8,6.4,16,5.4,21.8) 'bone'; Seg $g 4 6 3.4 12 0.7 'crack'; Seg $g 5.6 13 6.2 18 0.7 'crack'; Px $g 4.5 3 'shine' }
+ # Four frames each (2026-12-05). The spike is a life, not a loop: BoneSpike.cs picks the frame
+ # by age -- 0 and 1 burst up out of the ground (the bottom row is the ground), 2 stands,
+ # 3 crumbles in its last ticks.
+ @{ n='BoneSpike'; dir=(Join-Path $proj 'Warrior'); w=9; h=22; frames=4; outline='4A4030'; noRim=@()
+    draw={ param($g,$s,$f)
+      $r = @(11,5,0,0)[$f]; $sh = @(3,1.5,0,0)[$f]
+      if ($f -lt 3) { Poly $g @(4.5,(0.2+$r),7.2,(8+$r),8.6,(21.8+$r),0.4,(21.8+$r),1.8,(8+$r)) 'bone' }
+      else { Poly $g @(1.8,8,3,5,4.2,6.6,5.8,4.4,7.2,8,8.6,21.8,0.4,21.8) 'bone' }
+      Poly $g @(0,21.8,2.6,(15+$sh),3.6,21.8) 'bone'; Poly $g @(9,21.8,6.4,(16+$sh),5.4,21.8) 'bone'
+      if ($f -eq 1 -or $f -eq 2) { Seg $g 4 (6+$r) 3.4 (12+$r) 0.7 'crack'; Seg $g 5.6 (13+$r) 6.2 (18+$r) 0.7 'crack'; Px $g 4.5 (3+$r) 'shine' }
+      if ($f -eq 3) { Seg $g 4 7 3.2 14 0.7 'crack'; Seg $g 5.6 11 6.4 19 0.7 'crack'; Seg $g 2.4 16 3.4 20 0.7 'crack' } }
     pal=@{ bone=(Tone 'E8E0C8' 0.25 0.3); crack='8A7A58'; shine='FFFBEE' } },
- @{ n='ThornSeed'; dir=(Join-Path $proj 'Warrior'); w=7; h=7; outline='14240E'; noRim=@()
-    draw={ param($g) Ellipse $g 3.5 3.5 2.6 2.6 'seed'; Poly $g @(3.5,-0.2,4.4,2,2.6,2) 'thorn'; Poly $g @(3.5,7.2,4.4,5,2.6,5) 'thorn'; Poly $g @(-0.2,3.5,2,2.6,2,4.4) 'thorn'; Poly $g @(7.2,3.5,5,2.6,5,4.4) 'thorn'; Px $g 2.6 2.6 'shine' }
-    pal=@{ seed=(Tone '4E7A2E' 0.3 0.3); thorn=(Tone '2E4A1E' 0.25 0.3); shine='A8D080' } },
- @{ n='EmberPatch'; dir=(Join-Path $proj 'Warrior'); w=10; h=10; outline='2A0A04'; noRim=@('glow','hot')
-    draw={ param($g) Ellipse $g 5 5.6 4.8 3.8 'crust'; Ellipse $g 3.6 3.6 1.6 1.4 'crust'; Seg $g 2 5.6 8 5.4 0.9 'glow'; Seg $g 4 3.2 5.6 7.6 0.8 'glow'; Px $g 6.4 4.4 'hot'; Px $g 3 6.6 'hot' }
+ # The thorns breathe: tucked in (frame 0), out to full length (frame 2). It measured 0.28
+ # contrast at 7x7 (2026-12-04): Finish draws the outline INSIDE the shape, so its 1-pixel thorns
+ # were all outline and the seed showed a 3x3 centre. Now 11x11: a bigger seed, thorns wide at
+ # the base, and pale points that take no outline (noRim).
+ @{ n='ThornSeed'; dir=(Join-Path $proj 'Warrior'); w=11; h=11; frames=4; outline='14240E'; noRim=@('tip')
+    draw={ param($g,$s,$f)
+      $t = @(4.2,4.8,5.5,4.8)[$f]; $c = 5.5
+      Ellipse $g $c $c 3.2 3.2 'seed'
+      Poly $g @($c,($c-$t),($c+1.3),($c-2),($c-1.3),($c-2)) 'thorn'
+      Poly $g @($c,($c+$t),($c+1.3),($c+2),($c-1.3),($c+2)) 'thorn'
+      Poly $g @(($c-$t),$c,($c-2),($c-1.3),($c-2),($c+1.3)) 'thorn'
+      Poly $g @(($c+$t),$c,($c+2),($c-1.3),($c+2),($c+1.3)) 'thorn'
+      Px $g $c ($c-$t+0.4) 'tip'; Px $g $c ($c+$t-0.4) 'tip'; Px $g ($c-$t+0.4) $c 'tip'; Px $g ($c+$t-0.4) $c 'tip'
+      Px $g 4 4 'shine'; Px $g 5 4 'shine'; Px $g 4 5 'shine' }
+    pal=@{ seed=(Tone '5E9438' 0.35 0.3); thorn=(Tone '3A5E24' 0.25 0.3); tip='C8D890'; shine='D8F0A8' } },
+ # The cracks flicker: full (frame 0), dimming (1), flaring (2), nearly out (3).
+ @{ n='EmberPatch'; dir=(Join-Path $proj 'Warrior'); w=10; h=10; frames=4; outline='2A0A04'; noRim=@('glow','hot')
+    draw={ param($g,$s,$f)
+      $a = @(1,0.7,1.15,0.5)[$f]
+      Ellipse $g 5 5.6 4.8 3.8 'crust'; Ellipse $g 3.6 3.6 1.6 1.4 'crust'
+      Seg $g (5-3*$a) 5.6 (5+3*$a) 5.4 0.9 'glow'; Seg $g (4.8-0.8*$a) (5.4-2.2*$a) (4.8+0.8*$a) (5.4+2.2*$a) 0.8 'glow'
+      if ($f -ne 3) { Px $g 6.4 4.4 'hot' }
+      if ($f -eq 0 -or $f -eq 2) { Px $g 3 6.6 'hot' }
+      if ($f -ge 2) { Px $g 5 5.4 'hot' } }
     pal=@{ crust=(Tone '4A2418' 0.2 0.3); glow='FF8020'; hot='FFE080' } },
 
  # ---------------- the Infinity arsenal (2026-09-23) ----------------
@@ -175,11 +253,19 @@ $sprites = @(
  # The Arcane Overload's drops (2026-09-26): a drop of mana that orbits the Infinity Mage (the
  # readout's drop, small, tip up) and the bolt it fires -- a round head leading, a tail behind,
  # pointing UP like every dart here.
- @{ n='OverloadDrop'; dir=$proj; w=9; h=12; outline='143A6E'; noRim=@('shine')
-    draw={ param($g) Ellipse $g 4.5 8 4.2 3.8 'water'; Poly $g @(4.5,0.2,8.2,6.4,0.8,6.4) 'water'; Px $g 2.4 6.6 'shine'; Px $g 2.6 5.6 'shine'; Px $g 3.4 4.4 'shine' }
+ # Four frames each (2026-12-05): the drop wobbles like water (its belly squashes and stretches,
+ # the shine slides with it); the bolt's tail flickers.
+ @{ n='OverloadDrop'; dir=$proj; w=9; h=12; frames=4; outline='143A6E'; noRim=@('shine')
+    draw={ param($g,$s,$f)
+      $rx = @(4.2,4.4,4.2,4.0)[$f]; $ry = @(3.8,3.6,3.8,4.0)[$f]; $cy = 12 - $ry - 0.2; $sy = @(0,0.4,0,-0.4)[$f]
+      Ellipse $g 4.5 $cy $rx $ry 'water'; Poly $g @(4.5,0.2,8.2,6.4,0.8,6.4) 'water'
+      Px $g 2.4 (6.6+$sy) 'shine'; Px $g 2.6 (5.6+$sy) 'shine'; Px $g 3.4 (4.4+$sy) 'shine' }
     pal=@{ water=(Tone '8CC8FF' 0.4 0.35); shine='FFFFFF' } },
- @{ n='OverloadDropBolt'; dir=$proj; w=5; h=8; outline='1A4A8A'; noRim=@('core')
-    draw={ param($g) Ellipse $g 2.5 2.4 2.3 2.2 'water'; Poly $g @(0.6,2.8,4.4,2.8,2.5,7.8) 'water'; Px $g 2 1.6 'core'; Px $g 2.5 2.6 'core' }
+ @{ n='OverloadDropBolt'; dir=$proj; w=5; h=8; frames=4; outline='1A4A8A'; noRim=@('core')
+    draw={ param($g,$s,$f)
+      $tail = @(7.8,7.0,7.8,6.6)[$f]
+      Ellipse $g 2.5 2.4 2.3 2.2 'water'; Poly $g @(0.6,2.8,4.4,2.8,2.5,$tail) 'water'
+      Px $g 2 1.6 'core'; Px $g 2.5 2.6 'core'; if ($f -eq 0 -or $f -eq 2) { Px $g 2.5 3.6 'core' } }
     pal=@{ water=(Tone 'B8E0FF' 0.4 0.35); core='FFFFFF' } },
 
  # ---------------- every curse weapon's own bolt (2026-09-30) ----------------
@@ -395,9 +481,15 @@ foreach ($m in $motifs) {
 
 $made=@()
 foreach ($s in $sprites) {
-  $g = NewGrid $s.w $s.h
-  & $s.draw $g $s
-  $bmp = Finish $g $s.pal $s.outline $s.noRim
+  # frames=N: the draw block runs once per frame (its third argument), stacked top to bottom
+  $count = if ($s.frames) { $s.frames } else { 1 }
+  $frames = @()
+  for ($f=0;$f -lt $count;$f++) {
+    $g = NewGrid $s.w $s.h
+    & $s.draw $g $s $f
+    $frames += ,(Finish $g $s.pal $s.outline $s.noRim)
+  }
+  $bmp = if ($count -gt 1) { Stack $frames } else { $frames[0] }
   SavePng $bmp (Join-Path $s.dir ($s.n + ".png"))
   $made += @{N=$s.n;B=$bmp;F=1}
   Write-Host ("  {0,-24} {1}x{2}" -f $s.n,$bmp.Width,$bmp.Height)

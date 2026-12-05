@@ -70,6 +70,16 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   `...\Terraria\Content\Images\Item_<número>.xnb`.
 - tML busca la textura con el mismo nombre y carpeta que la clase. Si una clase sobrescribe
   `Texture`, usa la de otra (ejemplo: `WeakPointBurst` usa la del puñetazo del Fighter).
+- **Proyectiles animados y con estela:** `Content/Projectiles/ProjectileFx.cs` (2026-12-05).
+  - Frames apilados en vertical. La clase declara `Main.projFrames[Type] = N` y avanza
+    `Projectile.frame` en `AI` (`ProjectileFx.Animate`). `gen_bolts.ps1` los dibuja con `frames=N`.
+  - La estela: `ProjectileID.Sets.TrailCacheLength` (por defecto 10) y `TrailingMode`. El modo 0
+    guarda solo la posición. El modo 2 guarda también el giro y la dirección (`oldRot`,
+    `oldSpriteDirection`). Comprobado en `tModLoader.xml` el 2026-12-05.
+  - `extraUpdates = 1` corre `AI` dos veces por tick: el contador de frames va al doble.
+  - **Sin ver en el juego:** el dibujo por defecto de un proyectil más grande que su caja de golpe
+    no lo centra en ella (por eso existen `DrawOffsetX` y `DrawOriginOffsetY`). `ProjectileFx` sí
+    lo centra; con `headFirst` deja la caja sobre la cabeza de los dardos.
 
 ## Números de vanilla
 

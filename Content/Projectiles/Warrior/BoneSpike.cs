@@ -11,9 +11,16 @@ namespace Eternia.Content.Projectiles.Warrior
     // couple more times before it crumbles -- a small pocket of zone denial fixed to the wound.
     //
     // It is a melee projectile owned by the player, so it inherits the Swordsman's bleed / Crimson
-    // Trail pipeline like any slash. Stationary, short-lived, drawn as a burst of bone dust.
+    // Trail pipeline like any slash. Stationary and short-lived. Its own bone sprite
+    // (tools/gen_bolts.ps1) in four frames that tell its life, not a loop (2026-12-05): it bursts
+    // up out of the ground (0, 1), stands (2) and crumbles in its last ticks (3).
     public class BoneSpike : ModProjectile
     {
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 18;
@@ -56,6 +63,19 @@ namespace Eternia.Content.Projectiles.Warrior
             }
 
             Lighting.AddLight(Projectile.Center, 0.28f, 0.26f, 0.2f);
+
+            // Its frame comes from its age (timeLeft starts at 42): three ticks for each step of
+            // the eruption, then it stands until its last eight ticks.
+            Projectile.frame = Projectile.timeLeft > 39 ? 0
+                : Projectile.timeLeft > 36 ? 1
+                : Projectile.timeLeft > 8 ? 2
+                : 3;
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0f);
+            return false;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

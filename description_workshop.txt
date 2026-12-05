@@ -91,6 +91,7 @@ CHANGELOG
   first win.
 - What you hold rides on your back while unused (it was drawn invisible). Railgun, chip and
   Nullsteel Reaver sprites fixed; all whips redrawn to coil like vanilla's.
+- Twenty projectiles animate, most with a trail. The Eternal is redrawn: formless, a void, smoke.
 0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
   infusion; the hunt; the Fighter's gates balanced; the homepage button opens the Discord.

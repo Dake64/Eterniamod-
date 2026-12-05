@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 
@@ -11,6 +12,14 @@ namespace Eternia.Content.Projectiles
 {
     public class LightningBoltProjectile : ModProjectile
     {
+        // Four frames, a different crackle in each (tools/gen_bolts.ps1), and a trail of fading
+        // copies (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 12;
@@ -35,11 +44,29 @@ namespace Eternia.Content.Projectiles
             Projectile.rotation =
                 Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
+            // Two updates a tick (extraUpdates): a new crackle every three ticks.
+            ProjectileFx.Animate(Projectile, 6);
+            Lighting.AddLight(Projectile.Center, 0.6f, 0.55f, 0.2f);
+
             Dust.NewDust(
                 Projectile.position,
                 Projectile.width,
                 Projectile.height,
                 DustID.YellowTorch);
+        }
+
+        // Lightning shines by itself, even in a cave.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.35f, headFirst: true);
+            return false;
+        }
+
+        // A snap of light and sparks where it ends (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(255, 240, 120), 7, 4f, 14);
+            ParticleBursts.Flash(Projectile.Center, new Color(255, 240, 150), 1, 2, 8);
         }
 
         public override void OnHitNPC(

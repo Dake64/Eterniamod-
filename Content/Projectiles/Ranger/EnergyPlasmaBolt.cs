@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Ranger
 {
     // Plasma bolt: detonates on impact, damaging everything nearby. For plasma/nova/fusion
@@ -11,6 +13,14 @@ namespace Eternia.Content.Projectiles.Ranger
     public class EnergyPlasmaBolt : ModProjectile
     {
         private const float BlastRadius = 96f;
+
+        // Four frames of a pulsing white heart (tools/gen_bolts.ps1) and a short trail of fading
+        // copies (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 5);
+        }
 
         public override void SetDefaults()
         {
@@ -33,11 +43,19 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Lighting.AddLight(Projectile.Center, 0.4f, 0.5f, 0.2f);
+
+            ProjectileFx.Animate(Projectile, 4);
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
             return new Color(255, 170, 90, 160);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f);
+            return false;
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -70,6 +88,9 @@ namespace Eternia.Content.Projectiles.Ranger
 
         public override void OnKill(int timeLeft)
         {
+            // It bursts: a flash of plasma light (every client; nothing on a server).
+            ParticleBursts.Flash(Projectile.Center, new Color(255, 180, 100), 1, 3, 10);
+
             for (int i = 0; i < 18; i++)
             {
                 Dust d = Dust.NewDustDirect(

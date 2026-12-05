@@ -34,6 +34,14 @@ namespace Eternia.Content.Projectiles
 
         public bool Diving => Projectile.ai[1] == 1f;
 
+        // Four frames of the drop wobbling like water (tools/gen_bolts.ps1); it leaves a trail only
+        // when it dives (ProjectileFx, 2026-12-05).
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 18;
@@ -55,6 +63,8 @@ namespace Eternia.Content.Projectiles
 
             // Orbiting strikes nothing; diving strikes (friendly is not synced: every client sets it).
             Projectile.friendly = Diving;
+
+            ProjectileFx.Animate(Projectile, Diving ? 4 : 8);
 
             if (Diving)
             {
@@ -162,5 +172,11 @@ namespace Eternia.Content.Projectiles
 
         // Mana shines by itself.
         public override Color? GetAlpha(Color lightColor) => Color.White * 0.95f;
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), Diving ? 0.45f : 0f);
+            return false;
+        }
     }
 }

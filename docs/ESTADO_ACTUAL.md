@@ -6,10 +6,13 @@
 
 - **Publicada en el Workshop:** 0.8 (commit `9ffba42`, 2026-10-07), armada con tModLoader 2026.8.3.0.
 - **En desarrollo:** 0.9 (`build.txt` ya dice 0.9). No publicada. El `.tmod` de prueba se volvió
-  a armar el 2026-12-05 a las 12:21, con todo lo de ayer y hoy (la funda y todos los sprites) y
-  tModLoader 2026.10.3.1 (`tmod-inspect`: ETERNIA 0.9, 801 archivos). Solo para probar; no subido.
-- **Rama de trabajo:** `soul-penalty-english-townnpc`, **al día en GitHub** (push del 2026-12-04,
-  `b72e0e7`). `master` está muy atrás.
+  a armar el 2026-12-05 a las 13:38, con todo lo de ayer y hoy (la funda, todos los sprites, los
+  proyectiles animados y el Eterno sin forma) y tModLoader 2026.10.3.1 (`tmod-inspect`: ETERNIA
+  0.9, 801 archivos).
+  Solo para probar; no subido.
+- **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub llega hasta `b72e0e7` (push del
+  2026-12-04); el commit `9ae3e20` (funda y sprites) está solo en esta computadora. `master` está
+  muy atrás.
 
 ## Qué funciona (comprobado 2026-12-04)
 
@@ -36,6 +39,11 @@
 - **Los sprites redibujados** el 2026-12-04 y 05: 58 PNG del mod. Entre ellos, los 18 látigos
   (iconos y hojas animadas), varitas, cetros, tótems, estandartes, Resonant Crossbow, Nightfall
   Barrier, el oso invocado y el set Carnifex (detalle en `change-log.md`).
+- **Los proyectiles animados** (2026-12-05): 20 con frames, casi todos con estela y chispas al
+  acabar; los dardos llevan la caja de golpe en la cabeza y dos tajos se dibujan centrados.
+- **El Eterno sin forma** (2026-12-05, D-050): capucha con un vacío y dos luces, sin cuerpo;
+  humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
+  colores de siempre.
 
 ## A medias (10 subclases)
 
@@ -55,8 +63,8 @@
 
 1. **Abrir el juego** con la 0.9 y seguir `docs/PRUEBA_0.9.md` (5 pruebas, unos 45 min: que
    cargue, personaje nuevo, tope de nivel y LIMIT BROKEN, el Despertar a nivel 20, el
-   Gunslinger; más la 6, opcional, de los látigos y sprites nuevos). Después, Claude lee el
-   `client.log`.
+   Gunslinger; más la 6 y la 7, opcionales: los látigos y sprites nuevos, los proyectiles
+   animados y el Eterno). Después, Claude lee el `client.log`.
 2. Con eso, publicar la 0.9 (el dueño la sube; luego se verifica, se anuncia y se responde el
    hilo "Level caps" de goober en el Discord).
 3. Después, la siguiente subclase: **Energy Gunner** (recomendado). Diseñarla primero con
@@ -97,7 +105,7 @@
     cuadro en el log.
   - CHANGELOG 0.9 (los tres textos) y `PRUEBA_0.9.md` (prueba 2, paso 5: la funda) al día.
   - Compila sin avisos, 184/184 pruebas, `.tmod` rearmado. **Nada de esto se ha visto en el juego.**
-  - Sin guardar en git todavía: falta el sí del dueño.
+  - Guardado en git el 2026-12-05, junto con los sprites (`9ae3e20`).
 
 ## Esta sesión (2026-12-05): "mejora todos los sprites y las animaciones" (TERMINADO)
 
@@ -120,6 +128,53 @@ en `change-log.md` (2026-12-05).
 - CHANGELOG 0.9 en los tres textos (Workshop: 7769 de 7900), `PRUEBA_0.9.md` (prueba 6),
   `PENDIENTES_Y_RIESGOS.md` y la skill, al día.
 - Compila sin avisos; 184/184 pruebas; `.tmod` rearmado. **Nada de esto se ha visto en el juego.**
-- **Sin guardar en git:** 62 PNG, 7 scripts de `tools/`, el arreglo de la funda y los documentos
-  (de ayer y de hoy). Falta el sí del dueño. `en-US.hjson` aparece cambiado, pero eso lo hizo
-  tModLoader: no entra al commit.
+- **Guardado en el commit `9ae3e20`** con el sí del dueño ("si haz el commit"): 62 PNG, 7
+  scripts de `tools/`, el arreglo de la funda y los documentos (de ayer y de hoy). Sin push.
+  `en-US.hjson` aparece cambiado, pero eso lo hizo tModLoader: se quedó fuera.
+
+## Esta sesión (2026-12-05, tarde): los proyectiles animados y el Eterno sin forma
+
+Solo visual y local: nada se sincroniza ni decide nada. El arte se regeneró desde `tools/`, se
+midió con `sprite_check.ps1` y se comprobó con huellas SHA1 (solo cambiaron los PNG buscados).
+Detalle en `change-log.md`.
+
+- **Ayudante nuevo** `Content/Projectiles/ProjectileFx.cs`:
+  - frames apilados (`Animate`);
+  - estela de copias que se desvanecen (`KeepTrail`, `Draw`);
+  - `grow` (tamaño solo del dibujo);
+  - `headFirst` (la caja de golpe en la cabeza de los dardos).
+  - `gen_bolts.ps1` acepta `frames=N`.
+- **20 proyectiles con 4 frames:**
+  - las bolas del aprendiz;
+  - las 4 de energía, la flecha de constelación, la estrella y el dragón del Arquero;
+  - el dron y el plasma de Prototype-01;
+  - el láser de los drones invocados;
+  - Bone Spike (sale del suelo y se desmorona), Thorn Seed (respira; contraste 0,28 → 0,77) y
+    Ember Patch;
+  - el orbe de la Perdición y las gotas del Overload.
+- **Sin dibujo nuevo:** la singularidad se hincha antes de estallar; Soul Slash y el tajo del
+  jefe dejan estela y se ven centrados.
+- **Arreglo de paso:** el brote de Thorn Seed nunca salía (esperaba un tiempo que la semilla no
+  llega a tener).
+- **No tocados:**
+  - el yoyo, los minions, los látigos y los tajos (ya animados);
+  - las 3 familias por arma, con 46 dibujos. Queda como decisión del dueño
+    (`PENDIENTES_Y_RIESGOS.md`).
+- **Documentos:**
+  - CHANGELOG 0.9 en los tres textos (Workshop: 7864 de 7900);
+  - `PRUEBA_0.9.md` (prueba 7), `PENDIENTES_Y_RIESGOS.md` y `REFERENCIA_TMODLOADER.md`;
+  - las skills `eternia-sprites` y `eternia-vfx`.
+- **Estado:** compila sin avisos; 184/184 pruebas; `.tmod` rearmado. **Nada de esto se ha visto
+  en el juego.**
+- **Después, "mejora la apariencia del eternalNPC":** primero lo hice humano (capucha dorada,
+  capa, botas, guante). El dueño lo rechazó: "el eternal tiene que ser un ser que no tiene forma
+  y tiene que generar misterio con la misma paleta de colores". Queda como regla **D-050**.
+  - `tools/gen_eternal.ps1` reescrito otra vez: capucha con un vacío y dos luces, sin cuerpo,
+    humo que acaba en una cola y flota, bordes que ondulan al caminar, motas de alma, y un
+    zarcillo de sombra que sostiene el farol (lo único que lo ilumina).
+  - Solo los 14 colores de siempre (usa 13). Contraste 0,73 (Mago 0,69).
+  - Mismas 25 poses; el icono es la capucha con el vacío. Solo cambiaron sus 2 PNG.
+  - CHANGELOG en los tres textos (Workshop: 7868 de 7900), `PRUEBA_0.9.md` (prueba 7, paso 4),
+    `PENDIENTES_Y_RIESGOS.md`, `DECISIONES.md` y las skills `eternia-design` y `eternia-sprites`.
+  - 184/184 pruebas. Sin ver en el juego.
+- **Sin commit todavía:** espera el sí del dueño (proyectiles y Eterno juntos o por separado).

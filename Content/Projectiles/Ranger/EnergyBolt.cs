@@ -4,14 +4,23 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
+
 namespace Eternia.Content.Projectiles.Ranger
 {
     // Shared bolt for the Energy Gunner's Hardmode energy arsenal. Ranged damage so the
     // temperature-zone bonuses and the Plasma Conductors global apply. Its tint (ai[0] as a
     // packed RGB hint isn't worth it here) stays a uniform energy cyan; weapons differ by
-    // fire rate, damage and shoot speed. Reuses the LightningBoltProjectile texture.
+    // fire rate, damage and shoot speed. Its own pale dart (tools/gen_bolts.ps1), tinted by GetAlpha:
+    // four frames of a flickering tail and a trail of fading copies (ProjectileFx, 2026-12-05).
     public class EnergyBolt : ModProjectile
     {
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = 4;
+            ProjectileFx.KeepTrail(Type, 6);
+        }
+
         public override void SetDefaults()
         {
             Projectile.width = 12;
@@ -46,11 +55,26 @@ namespace Eternia.Content.Projectiles.Ranger
             }
 
             Lighting.AddLight(Projectile.Center, 0.2f, 0.5f, 0.6f);
+
+            // Two updates a tick (extraUpdates): a new frame every three ticks.
+            ProjectileFx.Animate(Projectile, 6);
         }
 
         public override Color? GetAlpha(Color lightColor)
         {
             return new Color(120, 220, 255, 160);
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.45f, headFirst: true);
+            return false;
+        }
+
+        // A spit of sparks where it ends (every client; nothing on a server).
+        public override void OnKill(int timeLeft)
+        {
+            ParticleBursts.Sparks(Projectile.Center, new Color(120, 220, 255), 5, 3f, 14);
         }
     }
 }
