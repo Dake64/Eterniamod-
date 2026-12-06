@@ -96,10 +96,30 @@ por debajo del 10 % y la línea roja nunca baja de la zona crítica (70 %).
 ## 6. Accesorios (la familia del reactor)
 
 Coolant Rig → Heat Sink Array → Refractory Plating, más una pieza nueva para la Descarga:
-**Capacitor Bank** (+daño de la Descarga). Se funden por pasos hasta el **Covenant of the
-Reactor**, que se une al **Eternal Sight** y rechaza los otros dos covenants de Ranger.
+**Arc Condenser** (+daño de la Descarga; se iba a llamar Capacitor Bank, pero ese nombre ya es
+un accesorio del Tech Summoner). Se funden por pasos hasta el **Covenant of the Reactor**, que
+se une al **Eternal Sight** y rechaza los otros dos covenants de Ranger.
 **Refractory Plating** ya no anula el daño del sobrecalentamiento: lo **reduce a la mitad**
 (si no costara nada, siempre llenarías al 100 %).
+
+```
+Coolant Rig ─┬─ Heat Sink Array ─────┐
+             └─ Refractory Plating ──┴─ Arc Condenser ─┐
+Eternal Sight ─────────────────────────────────────────┴─ Covenant of the Reactor
+```
+
+| Pieza | Etapa | Lo suyo (solo cuenta si eres Energy Gunner, salvo los stats) | Receta |
+|---|---|---|---|
+| Coolant Rig | antes del Muro | disparos de energía calientan 10 % menos; +4 % de crítico | fragmentos, circuitos, grillete |
+| Heat Sink Array | hardmode | lo del Rig + lo guardado se enfría un 25 % más despacio; +6 % de crítico | Rig + Ranger Emblem + baterías |
+| Refractory Plating | hardmode | lo del Rig + el sobrecalentamiento quema la mitad; +6 de defensa | Rig + Obsidian Shield + lingotes sagrados |
+| Arc Condenser | tras Plantera | todo lo anterior (el Rig una vez) + **la Descarga paga 15 % más** | Array + Plating + Shroomite |
+| Covenant of the Reactor | tras el Moon Lord | el Condenser + el Eternal Sight + **la Descarga paga otro 20 % más** (en total: calor x0,765, Descarga +45 %) | Condenser + Sight + Luminita |
+
+El **Eternal Sight** le daba al Energy Gunner "enfría 30 % más rápido"; ahora le da "la Descarga
+paga 10 % más" (y sigue: disparos 15 % más fríos). Los covenants de la Caza y del Duelo copian
+ese cambio. El tónico **Coolant Draught** tampoco anula ya el sobrecalentamiento: quema la mitad,
+y sus disparos calientan 15 % menos (antes 30 %).
 
 ## 7. El arsenal: las 21 firmas (y la Energy Sidearm)
 
@@ -126,17 +146,34 @@ con su firma:
 | Tras Plantera | Fusion Rifle | Corre caliente: calienta un 30 % más, pero pasada la línea roja pega +25 % |
 | Tras Plantera | Neutron Launcher | Gravedad: su bola atrae un poco a los enemigos cercanos |
 | Tras Plantera | Nova Cannon | Nova: su explosión golpea también al blanco, por un tercio |
-| Tras Moon Lord | Celestial Beam | Lluvia de estrellas: cada 8 disparos cae una estrella sobre el blanco |
+| Tras Moon Lord | Celestial Beam | Lluvia de estrellas: cada 8 disparos cae una estrella sobre el blanco (x2 de daño) |
 | Tras Moon Lord | Antimatter Cannon | Aniquilación: su explosión crece con el calor |
 | Tras Moon Lord | Eternia Reactor Cannon | Reactor gemelo: su Descarga lanza dos rayos |
 | Tras Moon Lord | Singularity Rifle | Singularidad: cada 5 disparos abre un pozo que atrae 1 s |
-| Tras Moon Lord | Stellar Railgun | Estela estelar: cada disparo deja una estela que golpea otra vez (x0,5) |
+| Tras Moon Lord | Stellar Railgun | Estela estelar: cada enemigo que golpea recibe otro golpe (x0,5) |
 
 ## 8. Los números
 
 Por simulación, como las otras subclases: `tools/sim_energy_discharge.ps1` compara "nunca
 descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en el Muro y hasta
 +90 % tras el Moon Lord, sin tocar los topes de los jefes.
+
+La simulación juega 2 minutos contra un jefe, tick a tick, y mide tres cosas por equipo típico de
+cada etapa: el arma **sin calor** (lo que mide la prueba de DPS), **nunca descargar** (aprieta el
+gatillo, se sobrecalienta y espera) y **descargar bien** (descarga cuando el siguiente disparo lo
+sobrecalentaría; tras Plantera eso ya es Sobrecarga). Supone que un rayo fijo acierta el 80 % de
+sus golpes a un jefe que se mueve (el que se barre, todos) y la línea ardiendo, la mitad.
+
+| Etapa (equipo) | Descargar bien, contra el arma sola | Nunca descargar |
+|---|---|---|
+| Muro (Coilwright + Coolant Rig; Laser, Pulse SMG, Railgun) | +14 a +22 % | la mitad |
+| Tras los mecánicos (Reactor Suit + Heat Sink Array) | +20 a +28 % | algo más de la mitad |
+| Tras Plantera (Fusion Exo + Arc Condenser; Nova) | +38 % | menos de la mitad |
+| Pelea del Moon Lord (Fusion Rifle) | +57 % | menos de la mitad |
+| Tras el Moon Lord (Fusion Exo + Reactor Covenant) | +77 a +121 % (el Reactor Cannon, el más alto) | igual que el arma, pero quemándose 150-170 de vida por minuto |
+
+Las referencias, medidas igual: Gunslinger +11/+16/+44/+50/+94 %; Archer +16/+30/+33/+79/+114 %.
+El ajuste que hizo falta para llegar aquí está en la nota del paso 6 (sección 9).
 
 ## 9. Orden de trabajo (un commit por paso, preguntando)
 
@@ -149,6 +186,8 @@ descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en e
    - La Descarga paga el **30 %** de lo guardado, repartido en 6 golpes (uno cada 10 ticks) a
      todo lo que toque el rayo: 50 casillas, se para en las paredes. No hace crítico, para que
      la cifra de la barra sea exacta. Mientras dura, tus armas no disparan (las pociones sí).
+     *(El paso 6 cambió esto: paga el 20 %, las armas disparan durante el rayo y un rayo más largo
+     golpea más veces.)*
    - Cadencia por calor: +5 % desde el 40 % y +10 % desde el 70 %. Nada de daño ni crítico.
    - Escalones: Plantera abre la línea roja (x1,5 y la línea ardiendo: un 10 % de un golpe cada
      medio segundo durante 3 s, con fuego) y la Descarga paga +10 %; el Moon Lord: el rayo dura
@@ -188,7 +227,89 @@ descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en e
      `AccRedLineDrop`, `AccOverloadBonus`); los pisos están en `EnergyDischargeRules`.
    - Los dibujos salen de `tools/gen_armor.ps1`: dos cascos nuevos (`goggles`, `fusionhelm`) y un
      peto nuevo (`coilrig`). El revisor no da avisos.
-4. La familia de accesorios.
-5. Las 21 firmas, la Energy Sidearm y la ventana de daño.
-6. La simulación y los números finales.
-7. La guía (español e inglés), los textos, y marcarla terminada (`ReleaseState`).
+4. La familia de accesorios (sección 6). **Programado el 2026-12-05 (compila y pasan las
+   pruebas; sin jugar).** Cómo quedó:
+   - `ReactorFamily.cs` (nuevo) decide qué piezas no se llevan juntas, como `DuelFamily`.
+   - `ArcCondenser.cs` y `ReactorCovenant.cs` (nuevos); `CoolantRig`, `HeatSinkArray` y
+     `RefractoryPlating` reescritos. La Plating baja de Yellow a Pink y ya no pide Plasma Cores
+     (de los marcianos), sino lingotes sagrados.
+   - El escudo de sobrecalentamiento (`AccOverheatShield`) desapareció: ahora hay un gancho
+     `AccBurnMult` (x0,5 la Plating y el tónico) y `EnergyDischargeRules.BurnFor` lo aplica, sin
+     que llegue nunca a 0 por diseño (30 → 15; con Refractory Lining y tónico, 5).
+   - Los iconos nuevos salen de `tools/gen_items.ps1` (formas `condenser` y `reactorseal`); el
+     revisor no da avisos.
+   - Prueba nueva: `ReactorFamilySourceSmokeTest.ps1`; puestas al día `AccessorySourceSmokeTest`,
+     `HuntFamilySourceSmokeTest`, `DuelFamilySourceSmokeTest`, `MechanicTonicsSourceSmokeTest`,
+     `EnergyDischargeRulesSmokeTest`, `EnergyGunnerTemperatureSourceSmokeTest` y
+     `EnergyBranchSourceSmokeTest`.
+5. Las 21 firmas, la Energy Sidearm y la ventana de daño (sección 7). **Programado el 2026-12-05
+   (compila y pasan las pruebas; sin jugar).** Cómo quedó:
+   - `EnergySignatureRules.cs` (nuevo, sin tipos de Terraria) guarda las cifras y las reglas de
+     las 21 firmas. Cada disparo lleva su firma y el calor al disparar en `ai[1]` y `ai[2]`, que
+     viajan por red; `EnergyBoltSignatures.cs` (nuevo) hace lo que dice la firma cuando el disparo
+     vuela y cuando golpea. Los golpes los decide el dueño del disparo; los tirones de gravedad,
+     el servidor (nunca a un jefe ni a lo que no se deja empujar).
+   - Dos debuffs de NPC nuevos: `Electrified` (-8 de defensa, como el Ichor) e `IonCharge`; su
+     estado vive en `EnergySignatureGlobalNPC.cs`. Un proyectil nuevo: `SingularityWell.cs` (el
+     pozo, 1 s, golpea un 10 % cada cuarto de segundo). Sus dibujos salen de `tools/gen_buffs.ps1`
+     y `tools/gen_bolts.ps1`.
+   - `IEnergyWeapon` gana perillas con valor por defecto (el calor de este disparo, el largo, el
+     barrido y los rayos de la Descarga, el aviso de "lista"); `EnergyShooterPlayer` las lee del
+     arma en la mano y cuenta los disparos seguidos (se corta tras 15 ticks sin disparar o al
+     descargar).
+   - La **Energy Sidearm** ya es un arma de energía: sin munición, dispara un `EnergyBolt`,
+     3 de calor y suena ("READY") al llegar a la marca dorada.
+   - **La ventana de daño 0,85x-1x** movió mucho los números (daño viejo → nuevo): Pulse SMG
+     20 → 26, Plasma Carbine 24 → 30, Laser Rifle 30 → 43, Beam Pistol 34 → 52, Railgun 95 → 130
+     (y 8 → 12 de calor), Plasma Shotgun 22 → 21, Tesla 40 → 44, Ion 55 (igual), Photon 78 → 54,
+     Hyper Beam 60 → 34, Pulse Accelerator 42 → 25, Quantum 70 → 49, Arc 60 → 69, Fusion 90 → 60,
+     Neutron 110 → 121, Nova 120 → 81, Celestial 120 → 94, Antimatter 150 → 254, Reactor 180 →
+     117, Singularity 200 → 362, Stellar 260 → 443. La prueba cuenta lo que la firma añade sobre
+     un solo enemigo (la escopeta x1,25, el Ion x1,15, el Accelerator y el Quantum x1,2, Fusion
+     x1,25, Nova x4/3, Celestial x1,25, Singularity x1,08, Stellar x1,5). Todas quedan entre
+     0,92x y 1,00x.
+   - Las etiquetas de etapa de los textos se corrigieron por receta: Photon, Pulse Accelerator,
+     Quantum, Arc y Hyper Beam son de tras los mecánicos; Fusion, Neutron y Nova, de tras Plantera.
+   - Prueba nueva: `EnergySignaturesSourceSmokeTest.ps1` (compila las reglas solas y comprueba
+     que cada arma lleva su firma); `EnergyDpsSourceSmokeTest` pasa a la ventana 0,85x-1x;
+     puestas al día `EnergyBranchSourceSmokeTest` y `ReactorFamilySourceSmokeTest`.
+6. La simulación y los números finales (sección 8). **Programado el 2026-12-05 (compila y pasan las
+   pruebas; sin jugar).** Cómo quedó:
+   - `tools/sim_energy_discharge.ps1` (nuevo) copia el calor, el enfriamiento, el bloqueo, la
+     Descarga y la línea ardiendo, y compara "antes" (pasos 1 a 5) con "ahora".
+   - **Lo que encontró:** con los números de los pasos 1 a 5, descargar bien rendía MENOS que el
+     arma sola en casi todo (de -5 % a -58 %), y tras el Moon Lord era peor que no descargar nunca.
+     Tres causas: las armas rápidas y calientes (Hyper Beam, Celestial Beam) se llenaban en un
+     segundo y el rayo las dejaba sin disparar segundo y medio; las lentas se enfriaban entre
+     disparo y disparo (el calor esperaba solo 8 ticks); y un rayo más largo repartía el mismo daño
+     en más tiempo, así que el del Moon Lord, Long Exposure y la firma de la Laser Rifle castigaban.
+   - **Los cambios** (D-051, ajuste del paso 6):
+     - las armas siguen disparando mientras sale el rayo (`CanUseItem` ya no espera; la Beam
+       Pistol también alimenta el calor durante el rayo);
+     - el calor espera 30 ticks (medio segundo) antes de enfriarse (`VentDelayTicks`, antes 8);
+     - todas las armas se llenan en 5 s de fuego (`FillSeconds`, `HeatFor`): su calor por disparo
+       es su velocidad entre 3. Railgun Mk II 13 y Fusion Rifle 3,7 x 1,3 (corren calientes); la
+       Energy Sidearm, 6,7. `EnergyDpsSourceSmokeTest` comprueba la regla arma por arma;
+     - un golpe del rayo es siempre la sexta parte del pago (`PerStrike(total)`), así que un rayo
+       más largo golpea más veces; la barra lo cuenta (`RayPays`);
+     - la Descarga paga el 20 % de lo guardado (`Share`, antes 30 %);
+     - los dos rayos del Reactor Cannon, la mitad cada uno (antes 60 %: daba +140 % a un jefe).
+   - Textos: la carta de Long Exposure ("and strikes a third more"), el tooltip de la Laser Rifle y
+     el del Reactor Cannon, y el anuncio del escalón del Moon Lord ("half again the strikes").
+   - Pruebas: `EnergyDischargeRulesSmokeTest` (los nuevos números y que la simulación diga lo mismo
+     que el juego), `EnergyGunnerTemperatureSourceSmokeTest` (ya no espera al rayo),
+     `EnergyDpsSourceSmokeTest` (la regla del calor), `EnergySignaturesSourceSmokeTest` y
+     `EnergyBranchSourceSmokeTest`.
+7. La guía (español e inglés), los textos, y marcarla terminada (`ReleaseState`). **Hecho el
+   2026-12-05 (compila y pasan las 189 pruebas; sin jugar).** Cómo quedó:
+   - `docs/energy-gunner-guide.md` y su traducción `docs/en/energy-gunner-guide.md` (las 14
+     secciones de las demás guías), enlazadas en el README y en la lista de guías de
+     `ModMetadataSourceSmokeTest`, que comprueba que las dos tengan la misma forma.
+   - `ReleaseState.FinishedSubclasses` suma "Energy Gunner": nueve subclases terminadas. El Eterno
+     ya no avisa de "todavía se está construyendo" a quien vaya hacia él.
+   - STATE OF THE MOD y CHANGELOG 0.10 en `description.txt`, `description_workshop.txt` (7587 de
+     7900) y `changelog.txt`. La línea vieja del Hyper Beam (70 → 60) se quitó: el paso 5 lo dejó
+     en 34, y eso ya va en la entrada del Energy Gunner.
+   - `tools/discord.ps1`: la guía entra en la tabla de #guides. Ensayo hecho (sin `-Yes`): saldría
+     como un post nuevo de 19 mensajes con la etiqueta Ranger; las otras nueve guías se editarían
+     en su sitio. **No se publicó nada.**

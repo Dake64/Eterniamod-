@@ -50,6 +50,12 @@ namespace Eternia.Content.Players
         // Lingering Charge: the window after a ray when energy shots hit harder.
         public int ChargedTicks;
 
+        // The streak: how long the gunner has fired without a pause (the Pulse SMG's cold burst) and
+        // how many shots in a row (the Pulse Accelerator). A pause past StreakGapTicks breaks it; so
+        // does the Discharge.
+        public int FiringTicks;
+        public int StreakShots;
+
         private int ticksSinceFire;
         private bool wasAtRedLine;
 
@@ -99,9 +105,24 @@ namespace Eternia.Content.Players
         public bool AtRedLine =>
             !Overheated && EnergyDischargeRules.IsOverload(HeatPercent, MechanicTier.Current(), RedLine);
 
-        // What the next Discharge would pay in all (the bar's readout).
+        // What the next Discharge would pay in all (the bar's readout): its strikes, for the ray the
+        // weapon in hand would fire now (a longer ray strikes more times).
         public int NextDischarge =>
-            (int)EnergyDischargeRules.Total(StoredDamage, AccDischargePower, AtRedLine, overloadMult);
+            StoredDamage <= 0f
+                ? 0
+                : EnergyDischargeRules.RayPays(
+                    EnergyDischargeRules.Total(StoredDamage, AccDischargePower, AtRedLine, overloadMult),
+                    RayTicksNow());
+
+        // How long the ray would last if fired now: the tier, Long Exposure and the weapon in hand.
+        private int RayTicksNow()
+        {
+            var held = Player.HeldItem?.ModItem as IEnergyWeapon;
+
+            return EnergyDischargeRules.RayTicksFor(
+                MechanicTier.Current(),
+                rayLengthMult * (held?.DischargeLengthMult ?? 1f));
+        }
 
         // Lingering Charge's window is open: energy shots spawn charged (EnergyGunnerGlobalProjectile).
         public bool ChargedShots => ChargedTicks > 0 && IsActiveEnergyGunner();
@@ -109,7 +130,7 @@ namespace Eternia.Content.Players
         // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
         public float AccHeatPerShotMult = 1f;
         public float AccCoolRateMult = 1f;
-        public bool AccOverheatShield;
+        public float AccBurnMult = 1f;     // an overheat burns this share (Refractory Plating, a Coolant Draught: x0.5)
         public float AccDischargePower;   // the Discharge pays this much more (+0.10 = +10%)
         public float AccReadyDrop;        // the Discharge is ready this many points of heat sooner (Coilwright: 10)
         public float AccStoreKeep;        // as the heat cools, this share of what it would lose stays stored (Coilwright: 0.5)
@@ -120,7 +141,7 @@ namespace Eternia.Content.Players
         {
             AccHeatPerShotMult = 1f;
             AccCoolRateMult = 1f;
-            AccOverheatShield = false;
+            AccBurnMult = 1f;
             AccDischargePower = 0f;
             AccReadyDrop = 0f;
             AccStoreKeep = 0f;
@@ -176,6 +197,8 @@ namespace Eternia.Content.Players
                 StoredDamage = 0f;
                 DischargeTicks = 0;
                 ChargedTicks = 0;
+                FiringTicks = 0;
+                StreakShots = 0;
                 return;
             }
 
@@ -190,6 +213,17 @@ namespace Eternia.Content.Players
             }
 
             ticksSinceFire++;
+
+            // The streak runs while the shots keep coming; a pause breaks it.
+            if (ticksSinceFire > EnergySignatureRules.StreakGapTicks)
+            {
+                FiringTicks = 0;
+                StreakShots = 0;
+            }
+            else
+            {
+                FiringTicks++;
+            }
 
             // The heat waits a moment after the last shot (Heat Sink: a second more), then cools --
             // and what it stored cools with it.
@@ -292,12 +326,9 @@ namespace Eternia.Content.Players
                 return true;
             }
 
-            // While the ray is out, the gunner's weapons wait for it (potions and tools do not).
-            if (DischargeTicks > 0 && item.damage > 0)
-            {
-                return false;
-            }
-
+            // (Until step 6 the gunner's weapons waited while the ray was out. The Discharge's cost is
+            // the heat -- the owner's rule 3 -- and the wait made a fast gun pay twice: the guns fire
+            // through the ray now, and the heat they build is the next Discharge's.)
             if (!IsEnergyWeapon(item) ||
                 !item.DamageType
                     .CountsAsClass(DamageClass.Ranged))
@@ -312,14 +343,24 @@ namespace Eternia.Content.Players
             }
 
             ticksSinceFire = 0;
+            StreakShots++;
 
-            // Each energy weapon runs its own amount of heat (Thermal Feedback: 15% more).
+            // Each energy weapon runs its own amount of heat, bent by its signature (the Pulse SMG's
+            // cold burst; Thermal Feedback: 15% more).
             var energy = (IEnergyWeapon)item.ModItem;
+            bool wasReady = EnergyDischargeRules.Ready(HeatPercent, ReadyPercent);
 
-            Heat += energy.HeatPerShot * heatMult * AccHeatPerShotMult;
+            Heat += energy.HeatThisShot(Player) * heatMult * AccHeatPerShotMult;
 
             // ...and the heat keeps the shot's damage, every bolt of it.
             StoredDamage += Player.GetWeaponDamage(item) * System.Math.Max(1, energy.BoltsPerShot);
+
+            // The Energy Sidearm pings the moment the Discharge is ready: it teaches the key.
+            if (energy.PingsWhenReady && !wasReady && Heat < MaxHeat && EnergyDischargeRules.Ready(HeatPercent, ReadyPercent))
+            {
+                SoundEngine.PlaySound(SoundID.MaxMana with { Pitch = 0.3f, Volume = 0.7f }, Player.Center);
+                Announce("READY", new Color(255, 210, 90));
+            }
 
             if (Heat >= MaxHeat)
             {
@@ -333,13 +374,14 @@ namespace Eternia.Content.Players
         private void Overheat()
         {
             // The overheat burns (true damage) and sets you on fire. Refractory Lining: a third
-            // less; a Coolant Draught (tonic) shrugs it off entirely.
-            if (!AccOverheatShield)
+            // less; Refractory Plating and a Coolant Draught (tonic) halve it -- never to nothing.
+            int burn = EnergyDischargeRules.BurnFor(refractoryLining, AccBurnMult);
+            if (burn > 0)
             {
                 Player.Hurt(
                     PlayerDeathReason.ByCustomReason(
                         NetworkText.FromLiteral($"{Player.name} overheated.")),
-                    EnergyDischargeRules.BurnFor(refractoryLining),
+                    burn,
                     0);
             }
 
@@ -431,25 +473,60 @@ namespace Eternia.Content.Players
             float heatPercent = HeatPercent;
             bool overload = forcedOverload || EnergyDischargeRules.IsOverload(heatPercent, tier, RedLine);
             float total = EnergyDischargeRules.Total(StoredDamage, AccDischargePower, overload, overloadMult);
-            int rayTicks = EnergyDischargeRules.RayTicksFor(tier, rayLengthMult);
-            int perStrike = EnergyDischargeRules.PerStrike(total, rayTicks);
+
+            // The weapon in hand bends the ray (its signature): the Laser Rifle's lasts longer, the
+            // Hyper Beam's follows the cursor before the Moon Lord, the Reactor Cannon fires two.
+            var held = Player.HeldItem?.ModItem as IEnergyWeapon;
+            float lengthMult = rayLengthMult * (held?.DischargeLengthMult ?? 1f);
+            bool sweeps = EnergyDischargeRules.Sweeps(tier) || (held?.DischargeSweeps ?? false);
+            int rays = System.Math.Max(1, held?.DischargeRays ?? 1);
+
+            // A strike is cut from the base ray, so a longer ray strikes more times (step 6).
+            int rayTicks = EnergyDischargeRules.RayTicksFor(tier, lengthMult);
+            int perStrike = EnergyDischargeRules.PerStrike(total);
             int flags = rayFlags |
                 (overload ? EnergyDischarge.OverloadFlag : 0) |
-                (EnergyDischargeRules.Sweeps(tier) ? EnergyDischarge.SweepFlag : 0);
+                (sweeps ? EnergyDischarge.SweepFlag : 0);
 
             Vector2 aim = (Main.MouseWorld - Player.MountedCenter).SafeNormalize(Vector2.UnitX * Player.direction);
 
-            Projectile.NewProjectile(
-                Player.GetSource_FromThis(),
-                Player.MountedCenter,
-                aim,
-                ModContent.ProjectileType<EnergyDischarge>(),
-                perStrike,
-                2f,
-                Player.whoAmI,
-                rayTicks,
-                heatPercent,
-                flags);
+            if (rays <= 1)
+            {
+                Projectile.NewProjectile(
+                    Player.GetSource_FromThis(),
+                    Player.MountedCenter,
+                    aim,
+                    ModContent.ProjectileType<EnergyDischarge>(),
+                    perStrike,
+                    2f,
+                    Player.whoAmI,
+                    rayTicks,
+                    heatPercent,
+                    flags);
+            }
+            else
+            {
+                // The twin reactor: two rays fanned either side of the aim, each a share of the
+                // Discharge (on one big foe both land: the whole of it; on a crowd they cover twice the ground).
+                int share = System.Math.Max(1, (int)(perStrike * EnergySignatureRules.ReactorRayShare));
+
+                for (int r = 0; r < rays; r++)
+                {
+                    float offset = (r - (rays - 1) / 2f) * 2f * EnergySignatureRules.ReactorRaySpread;
+
+                    Projectile.NewProjectile(
+                        Player.GetSource_FromThis(),
+                        Player.MountedCenter,
+                        aim.RotatedBy(offset),
+                        ModContent.ProjectileType<EnergyDischarge>(),
+                        share,
+                        2f,
+                        Player.whoAmI,
+                        rayTicks,
+                        heatPercent,
+                        flags);
+                }
+            }
 
             // Twin Coils: a thin second ray at another foe near you.
             if (twinCoils && FindTwinTarget(aim, out Vector2 twinAim))
@@ -472,6 +549,8 @@ namespace Eternia.Content.Players
             StoredDamage = 0f;
             DischargeTicks = rayTicks;
             ChargedTicks = lingeringCharge ? rayTicks + EnergyDischargeRules.LingeringChargeTicks : 0;
+            StreakShots = 0; // the Pulse Accelerator starts over
+            FiringTicks = 0;
             Overheated = false;
             wasAtRedLine = false;
 
@@ -520,6 +599,22 @@ namespace Eternia.Content.Players
             }
 
             return twinAim != Vector2.Zero;
+        }
+
+        // The Beam Pistol's spearhead: a foe its bolt pierces feeds the heat a point and stores the
+        // bolt's damage, like a shot (never the overheat: it stops just short of the ceiling). The
+        // owner's client calls it, from the bolt's hit.
+        public void FeedFromHit(float heat, float damage)
+        {
+            // (The guns fire through the ray since step 6, so the Spearhead feeds through it too.)
+            if (!IsActiveEnergyGunner() || Overheated)
+            {
+                return;
+            }
+
+            Heat = System.Math.Min(MaxHeat * 0.99f, Heat + heat);
+            StoredDamage += System.Math.Max(0f, damage);
+            ticksSinceFire = 0;
         }
 
         // Chain Reaction: a foe the Discharge kills gives back a tenth of the heat (never the

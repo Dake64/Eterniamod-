@@ -44,7 +44,9 @@ if ($canUse -notmatch "StoredDamage \+= Player\.GetWeaponDamage\(item\) \* Syste
     throw "Every shot should store its damage in the heat, every bolt of it (BoltsPerShot)."
 }
 if ($canUse -notmatch "Player\.whoAmI != Main\.myPlayer") { throw "Only the owner builds heat (a remote copy never decides)." }
-if ($canUse -notmatch "DischargeTicks > 0 && item\.damage > 0\)\s*\{\s*return false;") { throw "While the ray is out, the gunner's weapons should wait." }
+# Step 6 (tools\sim_energy_discharge.ps1): the guns fire through the ray -- the Discharge's cost is
+# the heat (the owner's rule 3); the wait made a fast gun pay twice.
+if ($canUse -match "DischargeTicks > 0") { throw "The gunner's weapons fire through the ray since step 6; CanUseItem must not wait for it." }
 if ($canUse -notmatch "if \(Overheated\)\s*\{\s*return false;") { throw "CanUseItem should block firing while Overheated." }
 if ($canUse -notmatch "Heat >= MaxHeat" -or $canUse -notmatch "Overheat\(\)") { throw "Reaching MaxHeat should trigger Overheat()." }
 
@@ -60,7 +62,7 @@ foreach ($need in @("Overheated = true", "Player\.Hurt\(", "BuffID\.OnFire")) {
 if ($player -notmatch "EnergyDischargeRules\.ReleaseFor\(tier, emergencyVent\)" -or $player -notmatch "EnergyDischargeRules\.Seizes\(tier\)") {
     throw "An overheated weapon should free itself where the rules say (30% / 60%; from the Moon Lord it vents to 40% and never locks; Emergency Vent sooner)."
 }
-if ($overheat -notmatch "EnergyDischargeRules\.BurnFor\(refractoryLining\)") { throw "The overheat's burn should come from the rules (30; Refractory Lining 20)." }
+if ($overheat -notmatch "EnergyDischargeRules\.BurnFor\(refractoryLining, AccBurnMult\)") { throw "The overheat's burn should come from the rules (30; Refractory Lining 20; the gear's AccBurnMult halves it)." }
 
 # --- HOLDING the heat gives little: no damage, no crit, fire rate only (D-018) ------------------
 
@@ -76,7 +78,7 @@ if ($try -notmatch "if \(!DischargeReady\)" -or $try -notmatch "FireDischarge\(f
 # The ray itself is fired by FireDischarge (the key, or MELTDOWN at 100% heat).
 $fire = Body $player "FireDischarge"
 foreach ($need in @("EnergyDischargeRules\.Total\(StoredDamage", "EnergyDischargeRules\.IsOverload\(", "EnergyDischargeRules\.RayTicksFor\(",
-    "ModContent\.ProjectileType<EnergyDischarge>\(\)", "EnergyDischargeRules\.PerStrike\(total, rayTicks\)", "Heat = afterglow \?", "StoredDamage = 0f;", "DischargeTicks = rayTicks;")) {
+    "ModContent\.ProjectileType<EnergyDischarge>\(\)", "EnergyDischargeRules\.PerStrike\(total\);", "Heat = afterglow \?", "StoredDamage = 0f;", "DischargeTicks = rayTicks;")) {
     if ($fire -notmatch $need) { throw "FireDischarge should spend all the heat on the ray ($need missing)." }
 }
 if ($fire -notmatch "AccDischargePower") { throw "The Discharge should read the gear's AccDischargePower." }

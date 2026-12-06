@@ -18,9 +18,11 @@ namespace Eternia.Content.Players
             if (Player.HasBuff(ModContent.BuffType<CoolantDraughtBuff>()))
             {
                 var e = Player.GetModPlayer<EnergyShooterPlayer>();
+                // Faster cooling, 15% less heat per shot, and an overheat burns half (2026-12-05: it
+                // used to shrug the overheat off, which made every fill to 100% and MELTDOWN free).
                 e.AccCoolRateMult += 0.6f;
-                e.AccHeatPerShotMult *= 0.7f;
-                e.AccOverheatShield = true;
+                e.AccHeatPerShotMult *= 0.85f;
+                e.AccBurnMult *= 0.5f;
             }
 
             if (Player.HasBuff(ModContent.BuffType<AdrenalineDraughtBuff>()))

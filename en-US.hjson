@@ -79,7 +79,7 @@ Mods: {
 
 			CoolantDraughtBuff: {
 				DisplayName: Coolant Draught
-				Description: Energy Gunner: faster cooling, less heat per shot, overheat shielded.
+				Description: Energy Gunner: faster cooling, 15% less heat per shot, and an overheat burns half.
 			}
 
 			AdrenalineDraughtBuff: {
@@ -110,6 +110,16 @@ Mods: {
 			ElementalChill: {
 				DisplayName: Elemental Chill
 				Description: Slowed by the Elementalist's ice
+			}
+
+			Electrified: {
+				DisplayName: Electrified
+				Description: 8 less defense
+			}
+
+			IonCharge: {
+				DisplayName: Ion Charge
+				Description: Takes more from the Energy Gunner's bolts
 			}
 
 			ElementalDeepChill: {
@@ -180,7 +190,7 @@ Mods: {
 
 			CoolantDraught: {
 				DisplayName: Coolant Draught
-				Tooltip: Energy Gunner tonic: cool faster, gain less heat per shot, shrug off one overheat.
+				Tooltip: Energy Gunner tonic: cool faster, gain 15% less heat per shot, and an overheat burns half as much.
 			}
 
 			AdrenalineDraught: {
@@ -730,7 +740,12 @@ Mods: {
 
 			EnergySidearm: {
 				DisplayName: Energy Sidearm
-				Tooltip: ""
+				Tooltip:
+					'''
+					An energy gun: no ammo. Its shots build heat that keeps their damage -
+					press the Class Skill to spend it all as the Discharge.
+					It pings the moment your heat is enough to Discharge
+					'''
 			}
 
 			FusionWhip: {
@@ -1196,114 +1211,187 @@ Mods: {
 					'''
 					Start of Hardmode. Your first energy weapon. An Energy Gunner's shots build
 					heat that keeps their damage - spend it with the Discharge before it overheats.
+					Steady line: its heat never changes from shot to shot, and a Discharge fired while holding it lasts a third longer - a third more strikes
 					'''
 			}
 
 			PlasmaCarbine: {
 				DisplayName: Plasma Carbine
-				Tooltip: Start of Hardmode. Very fast, very low heat per shot.
+				Tooltip:
+					'''
+					Start of Hardmode. A light, quick spray.
+					Hot rounds: fired at 40% heat or more, its bolts set foes on fire
+					'''
 			}
 
 			BeamPistol: {
 				DisplayName: Beam Pistol
-				Tooltip: Start of Hardmode. A short piercing beam.
+				Tooltip:
+					'''
+					Start of Hardmode. A heavy piercing beam.
+					Spearhead: every foe a bolt pierces feeds your heat a point, and its damage
+					'''
 			}
 
 			PulseSMG: {
 				DisplayName: Pulse SMG
-				Tooltip: Start of Hardmode. The fastest-firing early energy weapon.
+				Tooltip:
+					'''
+					Start of Hardmode. The fastest-firing early energy weapon.
+					Cold burst: after a second of fire without a pause, every shot heats half
+					'''
 			}
 
 			RailgunMkII: {
 				DisplayName: Railgun Mk II
-				Tooltip: Post-mechs. Slow, brutal piercing precision. Spikes heat hard.
+				Tooltip:
+					'''
+					Start of Hardmode. Slow, brutal piercing slugs that run hot.
+					Dead weight: fired at 60% heat or more, a slug knocks back twice as hard and pierces twice as many
+					'''
 			}
 
 			TeslaCannon: {
 				DisplayName: Tesla Cannon
-				Tooltip: Post-mechs. Chain lightning between enemies. Fast, low heat.
+				Tooltip:
+					'''
+					Post-mechs. Chain lightning that leaps to two more foes.
+					Extra arc: fired at 70% heat or more, it leaps to one more
+					'''
 			}
 
 			IonRifle: {
 				DisplayName: Ion Rifle
-				Tooltip: Post-mechs. Guided ion bolts that curve into enemies.
+				Tooltip:
+					'''
+					Post-mechs. Guided ion bolts that curve into enemies.
+					Ion charge: every hit charges the foe, and your energy bolts strike it 3% harder a charge (5 at most, for 4 seconds)
+					'''
 			}
 
 			PlasmaShotgun: {
 				DisplayName: Plasma Shotgun
-				Tooltip: Post-mechs. Five plasma bolts that detonate on impact.
+				Tooltip:
+					'''
+					Post-mechs. Five plasma bolts that detonate on impact.
+					Point-blank: within six tiles, the pellets burst on the target too (+25%)
+					'''
 			}
 
 			PhotonBlaster: {
 				DisplayName: Photon Blaster
-				Tooltip: Post-Plantera. Heavy photon bolts with real knockback.
+				Tooltip:
+					'''
+					Post-mechs. Heavy photon bolts.
+					Photon push: its knockback grows with your heat, twice as hard at full
+					'''
 			}
 
 			PulseAccelerator: {
 				DisplayName: Pulse Accelerator
-				Tooltip: Post-Plantera. Blistering fire rate; holds the critical zone.
+				Tooltip:
+					'''
+					Post-mechs. A pulse gun that speeds up as it fires.
+					Accelerates: +2% fire rate for every shot in a row, +20% at most; a pause or a Discharge resets it
+					'''
 			}
 
 			ArcCannon: {
 				DisplayName: Arc Cannon
-				Tooltip: Post-Plantera. Powerful bolts that chain lightning between foes.
+				Tooltip:
+					'''
+					Post-mechs. Powerful bolts that chain lightning between foes.
+					Electrified: its arcs take 8 defense off every foe they strike, for 4 seconds
+					'''
 			}
 
 			QuantumRifle: {
 				DisplayName: Quantum Rifle
-				Tooltip: Post-Plantera. Guided bolts that pierce as they track.
+				Tooltip:
+					'''
+					Post-mechs. Guided bolts that pierce as they track.
+					Quantum leap: one shot in five fires twice
+					'''
 			}
 
 			NovaCannon: {
 				DisplayName: Nova Cannon
-				Tooltip: Post-Golem. A huge plasma nova that detonates on impact.
+				Tooltip:
+					'''
+					Post-Plantera. A plasma nova that detonates on impact, striking everything near it.
+					Nova: the blast strikes the target too, for a third
+					'''
 			}
 
 			FusionRifle: {
 				DisplayName: Fusion Rifle
-				Tooltip: Post-Golem. Fast, piercing, high-damage bolts. Runs hot.
+				Tooltip:
+					'''
+					Post-Plantera. Fast, piercing fusion bolts.
+					Runs hot: it heats 30% more, but past the red line its shots hit 25% harder
+					'''
 			}
 
 			NeutronLauncher: {
 				DisplayName: Neutron Launcher
-				Tooltip: Post-Golem. Large guided neutron bolts. Heavy hitter, heavy heat.
+				Tooltip:
+					'''
+					Post-Plantera. A large guided neutron orb.
+					Gravity: as it flies, it pulls nearby foes in a little (never a boss)
+					'''
 			}
 
 			HyperBeam: {
 				DisplayName: Hyper Beam
-				Tooltip: Post-Golem. A near-continuous, deeply piercing beam.
+				Tooltip:
+					'''
+					Post-mechs. A fast, deeply piercing beam.
+					Held beam: a Discharge fired while holding it follows your cursor, even before the Moon Lord
+					'''
 			}
 
 			AntimatterCannon: {
 				DisplayName: Antimatter Cannon
-				Tooltip: Post-Moon Lord. Large plasma detonations. Very high damage and heat.
+				Tooltip:
+					'''
+					Post-Moon Lord. Huge antimatter detonations.
+					Annihilation: the blast grows with your heat, twice as wide at full
+					'''
 			}
 
 			SingularityRifle: {
 				DisplayName: Singularity Rifle
 				Tooltip:
 					'''
-					Post-Moon Lord. A colossal singularity bolt that tears straight through
-					everything. Built to be ridden in the critical zone.
+					Post-Moon Lord. A colossal bolt that tears straight through everything.
+					Singularity: every fifth shot opens a well that pulls foes in for a second and strikes them
 					'''
 			}
 
 			StellarRailgun: {
 				DisplayName: Stellar Railgun
-				Tooltip: Post-Moon Lord. The ultimate precision weapon. Staggering single shots.
+				Tooltip:
+					'''
+					Post-Moon Lord. The ultimate precision weapon: staggering single shots.
+					Stellar trail: every foe it strikes is struck again, for half
+					'''
 			}
 
 			CelestialBeam: {
 				DisplayName: Celestial Beam
-				Tooltip: Post-Moon Lord. A relentless, deeply piercing continuous beam.
+				Tooltip:
+					'''
+					Post-Moon Lord. A relentless, deeply piercing beam.
+					Starfall: every eighth shot calls a star down on the foe it strikes, for twice the damage
+					'''
 			}
 
 			EterniaReactorCannon: {
 				DisplayName: Eternia Reactor Cannon
 				Tooltip:
 					'''
-					Post-Moon Lord. The Energy Gunner's signature: twin plasma detonations.
-					Colossal heat, colossal reward.
+					Post-Moon Lord. Twin plasma detonations.
+					Twin reactor: a Discharge fired while holding it fires two rays, each half as strong - on one foe the same, on a crowd twice the ground
 					'''
 			}
 
@@ -2008,21 +2096,56 @@ Mods: {
 
 			CoolantRig: {
 				DisplayName: Coolant Rig
-				Tooltip: Energy weapons run 15% cooler. Ride the hot zone a little longer.
+				Tooltip:
+					'''
+					+4% ranged critical strike chance
+					Energy Gunner: your energy shots heat 10% less, so more of them fit before the red
+					'''
 			}
 
 			HeatSinkArray: {
 				DisplayName: Heat Sink Array
-				Tooltip: Vents 60% faster and burns 20% less heat per shot. Live in the critical zone.
+				Tooltip:
+					'''
+					The Coolant Rig, built out into a heat sink.
+					+10% ranged critical strike chance
+					Energy Gunner: your energy shots heat 10% less, and as your heat cools, what it stored cools 25% slower
+					Will not be worn beside the Coolant Rig
+					'''
 			}
 
 			RefractoryPlating: {
 				DisplayName: Refractory Plating
 				Tooltip:
 					'''
-					Overheating no longer hurts you at all -- the weapon still locks out to
-					vent, but you can shove it into the red without fear.
-					Traps heat, so it cools 20% slower.
+					The Coolant Rig, plated against the red.
+					+4% ranged critical strike chance and +6 defense
+					Energy Gunner: your energy shots heat 10% less, and an overheat burns half as much
+					Will not be worn beside the Coolant Rig
+					'''
+			}
+
+			ArcCondenser: {
+				DisplayName: Arc Condenser
+				Tooltip:
+					'''
+					The Heat Sink Array and the Refractory Plating, wound into one condenser.
+					+10% ranged critical strike chance and +6 defense
+					Energy Gunner: your energy shots heat 10% less; as your heat cools, what it stored cools 25% slower; an overheat burns half as much
+					The Discharge pays 15% more
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			ReactorCovenant: {
+				DisplayName: Covenant of the Reactor
+				Tooltip:
+					'''
+					The whole reactor and the Eternal Sight, bound in one covenant.
+					+14% ranged damage, +18% ranged critical strike chance and +6 defense
+					Energy Gunner: your energy shots heat 23.5% less; as your heat cools, what it stored cools 25% slower; an overheat burns half as much; the Discharge pays 45% more
+					And the Sight's gifts: for the Archer, Concentration 30% faster and Perfect Shots 15% harder; for the Gunslinger, weak points 15% bigger and verbs 10% longer
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Hunt and the Duel
 					'''
 			}
 
@@ -2072,8 +2195,8 @@ Mods: {
 					The whole hunt and the Eternal Sight, bound in one covenant.
 					+24% ranged damage, +12% ranged critical strike chance and +5 defense; Concentration fills 62.5% faster
 					Archer: your Hawk's Eye lasts 1 second longer and its Perfect Shots hit 30% harder; a blow rattles your Concentration 65% less; every arrow that strikes your prey fills 25% more and hits it 10% harder; after the eye closes the key rests 1 second less
-					And the Sight's gifts: a cooler gun for the Energy Gunner; for the Gunslinger, weak points 15% bigger and verbs 10% longer
-					Will not be worn beside the pieces it was forged from
+					And the Sight's gifts: for the Energy Gunner, shots 15% cooler and the Discharge 10% stronger; for the Gunslinger, weak points 15% bigger and verbs 10% longer
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Duel and the Reactor
 					'''
 			}
 
@@ -2127,8 +2250,8 @@ Mods: {
 					The whole duel and the Eternal Sight, bound in one covenant.
 					+5% ranged attack speed, +20% ranged damage and +14% ranged critical strike chance
 					Gunslinger: weak points look 30% bigger to your bullets and scar 20% shorter; every verb lasts 25% longer; Dead Eye rests 2 seconds less, and its called shot hits 20% harder
-					And the Sight's gifts: a cooler gun for the Energy Gunner; for the Archer, Concentration 30% faster and Perfect Shots 15% harder
-					Will not be worn beside the pieces it was forged from, or the Covenant of the Hunt
+					And the Sight's gifts: for the Energy Gunner, shots 15% cooler and the Discharge 10% stronger; for the Archer, Concentration 30% faster and Perfect Shots 15% harder
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Hunt and the Reactor
 					'''
 			}
 
@@ -2255,8 +2378,11 @@ Mods: {
 				DisplayName: Eternal Sight
 				Tooltip:
 					'''
-					The Ranger's capstone. Feeds all three Ranger mechanics at once --
-					Temperature, Concentration and the weak points.
+					The Ranger's capstone. +14% ranged damage and +8% ranged critical strike chance
+					It feeds all three Ranger mechanics at once:
+					Energy Gunner: your energy shots heat 15% less, and the Discharge pays 10% more
+					Archer: Concentration fills 30% faster, and Perfect Shots hit 15% harder
+					Gunslinger: weak points look 15% bigger to your bullets, and every verb lasts 10% longer
 					'''
 			}
 
@@ -2935,6 +3061,7 @@ Mods: {
 			OverloadDropBolt.DisplayName: Mana Drop Bolt
 			WeakPointBurst.DisplayName: Weak Point Burst
 			EnergyDischarge.DisplayName: Discharge
+			SingularityWell.DisplayName: Singularity Well
 		}
 
 		DamageClasses: {

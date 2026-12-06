@@ -14,6 +14,12 @@ namespace Eternia.Content.Projectiles.Ranger
     {
         private const float BlastRadius = 96f;
 
+        // The Antimatter Cannon's annihilation: its blast grows with the heat it was fired at, to
+        // twice as wide at full heat (EnergySignatureRules). Every other plasma bolt: six tiles.
+        private float Radius => EnergyBoltSignatures.Of(Projectile) == Progression.EnergySignatureRules.Annihilation
+            ? Progression.EnergySignatureRules.GrowWithHeat(BlastRadius, EnergyBoltSignatures.HeatOf(Projectile))
+            : BlastRadius;
+
         // Four frames of a pulsing white heart (tools/gen_bolts.ps1) and a short trail of fading
         // copies (ProjectileFx, 2026-12-05).
         public override void SetStaticDefaults()
@@ -42,6 +48,8 @@ namespace Eternia.Content.Projectiles.Ranger
                     Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             }
 
+            EnergyBoltSignatures.AI(Projectile);
+
             Lighting.AddLight(Projectile.Center, 0.4f, 0.5f, 0.2f);
 
             ProjectileFx.Animate(Projectile, 4);
@@ -49,7 +57,7 @@ namespace Eternia.Content.Projectiles.Ranger
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(255, 170, 90, 160);
+            return EnergyBoltSignatures.Tint(Projectile) ?? new Color(255, 170, 90, 160);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -58,8 +66,14 @@ namespace Eternia.Content.Projectiles.Ranger
             return false;
         }
 
+        // Its signature (EnergySignatureRules), on the owner's client.
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) =>
+            EnergyBoltSignatures.ModifyHit(Projectile, target, ref modifiers);
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            EnergyBoltSignatures.OnHit(Projectile, target, hit, damageDone);
+
             if (Projectile.owner != Main.myPlayer)
             {
                 return;
@@ -75,7 +89,7 @@ namespace Eternia.Content.Projectiles.Ranger
                     continue;
                 }
 
-                if (Vector2.Distance(target.Center, npc.Center) > BlastRadius)
+                if (Vector2.Distance(target.Center, npc.Center) > Radius)
                 {
                     continue;
                 }
@@ -90,6 +104,12 @@ namespace Eternia.Content.Projectiles.Ranger
         {
             // It bursts: a flash of plasma light (every client; nothing on a server).
             ParticleBursts.Flash(Projectile.Center, new Color(255, 180, 100), 1, 3, 10);
+
+            // An annihilation shows how far it reached.
+            if (Radius > BlastRadius)
+            {
+                ParticleBursts.Ring(Projectile.Center, new Color(255, 140, 220), 6f, Radius, 20, 2);
+            }
 
             for (int i = 0; i < 18; i++)
             {

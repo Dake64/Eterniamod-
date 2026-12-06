@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Accessories
     // attack speed, +6% ranged damage, +6% crit, scars 20% shorter, Dead Eye resting two seconds
     // less, every verb 15% longer), everything the Sight gives (+14% ranged damage, +8% crit, the
     // points another 15% bigger, every verb another 10% longer, and its gifts to the other Rangers
-    // -- the Energy Gunner's Temperature, the Archer's Concentration and Perfect Shots -- so it stays
+    // -- the Energy Gunner's Discharge, the Archer's Concentration and Perfect Shots -- so it stays
     // a capstone whichever subclass you took), and the covenant's own: Dead Eye's called shot hits
     // 20% harder. Three slots become one. Refuses every piece it absorbs, and the Covenant of the
     // Hunt (both carry the Sight).
@@ -42,7 +42,7 @@ namespace Eternia.Content.Items.Accessories
             // Energy Gunner (the Sight's share)
             var energy = player.GetModPlayer<EnergyShooterPlayer>();
             energy.AccHeatPerShotMult *= 0.85f;
-            energy.AccCoolRateMult *= 1.30f;
+            energy.AccDischargePower += 0.10f;
 
             // Archer (the Sight's share)
             var archer = player.GetModPlayer<ArcherPlayer>();

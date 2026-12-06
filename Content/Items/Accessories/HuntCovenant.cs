@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Accessories
     // a blow rattling the bar 65% less, a quarter more from every arrow that strikes the prey, the
     // key resting a second less), everything the Sight gives (+14% ranged damage, +8% crit,
     // Concentration 30% faster, Perfect Shots 15% harder, and its gifts to the other Rangers -- the
-    // Energy Gunner's Temperature, the Gunslinger's weak points -- so it stays a capstone whichever
+    // Energy Gunner's Discharge, the Gunslinger's weak points -- so it stays a capstone whichever
     // subclass you took), and the covenant's own: your arrows hit your prey 10% harder. Three slots
     // become one; that is the reward. Refuses every piece it absorbs.
     public class HuntCovenant : RangerAccessory
@@ -44,7 +44,7 @@ namespace Eternia.Content.Items.Accessories
             // Energy Gunner (the Sight's share)
             var energy = player.GetModPlayer<EnergyShooterPlayer>();
             energy.AccHeatPerShotMult *= 0.85f;
-            energy.AccCoolRateMult *= 1.30f;
+            energy.AccDischargePower += 0.10f;
 
             // Gunslinger (the Sight's share)
             var gunslinger = player.GetModPlayer<GunslingerPlayer>();

@@ -1,15 +1,35 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-Plantera. Guided quantum bolts that pierce as they track -- high, reliable DPS.
+    // Post-mechs. Seeking bolts that pierce two. Its signature, QUANTUM LEAP: one shot in five
+    // fires twice -- a twin bolt beside the first.
     public class QuantumRifle : EnergyWeapon
     {
-        public override float HeatPerShot => 8f;
+        public override float HeatPerShot => 4f;
+
+        private int shots;
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            base.Shoot(player, source, position, velocity, type, damage, knockback);
+
+            if (EnergySignatureRules.EveryNth(++shots, EnergySignatureRules.QuantumEvery))
+            {
+                base.Shoot(player, source, position, velocity.RotatedBy(0.06f), type, damage, knockback);
+            }
+
+            return false;
+        }
 
         protected override int Pierce => 2;
 
@@ -17,7 +37,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
             ModContent.ProjectileType<EnergyHomingBolt>();
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(70, 12, ItemRarityID.Yellow, shootSpeed: 13f);
+            SetEnergyDefaults(49, 12, ItemRarityID.Yellow, shootSpeed: 13f);
 
         public override void AddRecipes()
         {

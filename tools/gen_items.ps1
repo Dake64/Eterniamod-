@@ -49,7 +49,7 @@ $materials = [ordered]@{
   # the hunt family (2026-10-02): names, not materials, but they must beat 'Falcon' and 'Hunt'
   'FalconEye'=@('8A6A40','FFB040','3A2A14'); 'Huntmaster'=@('B08A40','FFB040','5A4018'); 'HuntCovenant'=@('3A2A14','FFB040','8A6A40');
   # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
-  'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12');
+  'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12'); 'ReactorCovenant'=@('6A7080','FF8030','1C2028');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
   'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
@@ -550,6 +550,29 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
       Seg $g ($cx+0.4) 8.4 ($cx-0.6) 10 0.6 'gold'                                            # the stripe under it
       Seg $g ($cx-2.6) 4.4 ($cx+2.4) 4.6 0.5 'gold'                                           # the brow
     }
+    'condenser' {
+      # THE ARC CONDENSER (the reactor family's combined tier, D-051): the Heat Sink Array and the
+      # Refractory Plating wound into one capacitor -- a steel can standing upright, copper coil
+      # wound round it, a glowing gauge low on its side, two terminals on its cap and a cyan arc
+      # leaping between them.
+      Box $g 3 5 ($w-4) ($h-1.5) 'm'                                                          # the can
+      Box $g 2 3.5 ($w-3) 5 'steel'                                                           # its cap
+      foreach ($k in 0..2) { $y = 6.5 + $k*2.4; Seg $g 3 $y ($w-4) ($y+0.9) 0.6 'gold' }     # the coil, wound round it
+      Box $g 5 ($h-4.5) ($w-6) ($h-3) 'a'                                                     # the gauge, lit
+      Seg $g 4.5 3.5 4.5 1.6 0.7 'steel'; Seg $g ($w-5.5) 3.5 ($w-5.5) 1.6 0.7 'steel'        # the terminals
+      foreach ($p in @(@(5,1),@(6,0),@(7,1),@(8,0))) { Px $g $p[0] $p[1] 'a' }                # the arc between them
+    }
+    'reactorseal' {
+      # THE COVENANT OF THE REACTOR (D-051): a gold seal round a vented steel housing, four spokes
+      # out from a burning core -- orange going white at its heart: the whole reactor and the
+      # Eternal Sight, sworn on one seal.
+      Ellipse $g $cx $cy ($w*0.46) ($w*0.46) 'gold'                                           # the seal
+      Ellipse $g $cx $cy ($w*0.3) ($w*0.3) 'm'                                                # the housing
+      foreach ($a in 45,135,225,315) { $r=[Math]::PI*$a/180; Seg $g ($cx+2.2*[Math]::Cos($r)) ($cy+2.2*[Math]::Sin($r)) ($cx+$w*0.27*[Math]::Cos($r)) ($cy+$w*0.27*[Math]::Sin($r)) 0.7 'g' }   # the vents, dark slots
+      Ellipse $g $cx $cy 2.2 2.2 'a'                                                          # the core, burning
+      Px $g $cx $cy 'white'; Px $g ($cx-1) ($cy-1) 'white'                                    # its white heart
+      foreach ($a in 0,90,180,270) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.4*[Math]::Cos($r)) ($cy+$w*0.4*[Math]::Sin($r)) 'light' }   # studs on the seal
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -681,6 +704,8 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'HuntCovenant') { $k='hawkseal' }        # the hunt's covenant: a gold seal round a hawk's eye, three feathers hanging
       elseif ($n -match 'QuickdrawHolster') { $k='bracer' }      # the Rig and the Regulator stitched into one leather holster, a brass buckle
       elseif ($n -match 'DuelCovenant') { $k='medal' }           # the duel's covenant: the star of the law struck in gold on crimson
+      elseif ($n -match 'ArcCondenser') { $k='condenser' }       # the Heat Sink and the Plating wound into one capacitor: a steel can, copper coil, an arc between its terminals
+      elseif ($n -match 'ReactorCovenant') { $k='reactorseal' }  # the reactor's covenant: a gold seal round a burning core in a vented housing
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }

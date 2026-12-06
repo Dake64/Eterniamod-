@@ -21,6 +21,19 @@ foreach ($pair in @(@("TierOne", "Awakened"), @("TierTwo", "Deepened"), @("TierT
     if ($mine -eq "" -or $mine -ne $theirs) { throw "EnergyDischargeRules.$($pair[0]) ($mine) must equal MechanicTier.$($pair[1]) ($theirs)." }
 }
 
+# The balance (step 6): tools\sim_energy_discharge.ps1's "now" rules must be the game's -- rerun it
+# when they move.
+$sim = Get-Content -Raw (Join-Path $repoRoot "tools\sim_energy_discharge.ps1")
+$now = [regex]::Match($sim, '"now"\s*=\s*@\{([^\n]*)\}').Groups[1].Value
+$signatures = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\EnergySignatureRules.cs")
+function Const($src, $name) { [regex]::Match($src, "public const (?:float|int) $name = ([\d.]+)f?;").Groups[1].Value }
+foreach ($pair in @(@("Share", (Const $rules "Share")), @("VentPerTick", (Const $rules "VentPerTick")), @("VentDelay", (Const $rules "VentDelayTicks")),
+                    @("RayTicks", (Const $rules "RayTicks")), @("PerfRayTicks", (Const $rules "PerfectedRayTicks")), @("ReactorRayShare", (Const $signatures "ReactorRayShare")))) {
+    $simValue = [regex]::Match($now, "(?<![A-Za-z])$($pair[0]) = (\d+(?:\.\d+)?)").Groups[1].Value
+    if ($simValue -eq "" -or [double]$simValue -ne [double]$pair[1]) { throw "tools\sim_energy_discharge.ps1's 'now' $($pair[0]) ($simValue) must be the game's ($($pair[1])) -- rerun the sim when the rules move." }
+}
+if ($now -notmatch 'Blocks = \$false' -or $now -notmatch 'LengthPays = \$true') { throw "The sim's 'now' must fire through the ray and let a longer ray strike more, as the game does." }
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("eternia-discharge-test-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot | Out-Null
 
@@ -59,9 +72,9 @@ True(R.Ready(30f, R.ReadyPercent), "30% heat: the Discharge is ready");
 Eq(30f, R.ReadyPercent, "the Discharge needs 30%");
 
 // --- What it pays: a share of what the heat stored --------------------------------------------
-Eq(300f, R.Total(1000f, 0f, false, R.OverloadMult), "1000 stored: the ray pays 300");
-Eq(360f, R.Total(1000f, 0.2f, false, R.OverloadMult), "+20% Discharge power: 360");
-Eq(300f, R.Total(1000f, -5f, false, R.OverloadMult), "a negative power never takes from it");
+Eq(200f, R.Total(1000f, 0f, false, R.OverloadMult), "1000 stored: the ray pays 200 (a fifth; step 6)");
+Eq(240f, R.Total(1000f, 0.2f, false, R.OverloadMult), "+20% Discharge power: 240");
+Eq(200f, R.Total(1000f, -5f, false, R.OverloadMult), "a negative power never takes from it");
 Eq(0f, R.Total(0f, 0.5f, true, R.OverloadMult), "nothing stored: nothing to pay");
 True(R.Share > 0f && R.Share < 1f, "it pays back a SHARE (what was fired already hit once)");
 
@@ -70,10 +83,10 @@ True(!R.IsOverload(95f, R.TierOne, R.RedLinePercent), "at the Awakening there is
 True(R.IsOverload(90f, R.TierTwo, R.RedLinePercent), "from Plantera, 90% is the red line");
 True(!R.IsOverload(89.9f, R.TierTwo, R.RedLinePercent), "...and 89.9% is not");
 True(R.IsOverload(87f, R.TierTwo, R.RedZonePercent), "Red Zone lowers the line to 85%");
-Eq(450f, R.Total(1000f, 0f, R.IsOverload(95f, R.TierTwo, R.RedLinePercent), R.OverloadMult), "an Overload pays x1.5");
-Eq(300f, R.Total(1000f, 0f, R.IsOverload(95f, R.TierOne, R.RedLinePercent), R.OverloadMult), "...but not before Plantera");
-Eq(525f, R.Total(1000f, 0f, true, R.OverloadCoilMult), "Overload Coil: x1.75");
-Eq(630f, R.Total(1000f, 0.2f, true, R.OverloadCoilMult), "the gear's power and the Overload multiply");
+Eq(300f, R.Total(1000f, 0f, R.IsOverload(95f, R.TierTwo, R.RedLinePercent), R.OverloadMult), "an Overload pays x1.5");
+Eq(200f, R.Total(1000f, 0f, R.IsOverload(95f, R.TierOne, R.RedLinePercent), R.OverloadMult), "...but not before Plantera");
+Eq(350f, R.Total(1000f, 0f, true, R.OverloadCoilMult), "Overload Coil: x1.75");
+Eq(420f, R.Total(1000f, 0.2f, true, R.OverloadCoilMult), "the gear's power and the Overload multiply");
 Eq(1.5f, R.OverloadMult, "the Overload is x1.5");
 True(R.RedLinePercent > R.CriticalPercent, "the red line sits above the critical zone");
 
@@ -87,6 +100,19 @@ Eq(50, R.PerStrike(300f, 60), "300 over six strikes: 50 each");
 Eq(1, R.PerStrike(1f, 60), "a strike is never zero");
 True(R.RayTicks % R.HitTicks == 0 && R.PerfectedRayTicks % R.HitTicks == 0, "the strikes divide the ray evenly (the whole total lands)");
 True(!R.Sweeps(R.TierTwo) && R.Sweeps(R.TierThree), "the ray follows the cursor from the Moon Lord");
+
+// --- STEP 6 (tools/sim_energy_discharge.ps1): a longer ray strikes more; one heat rule -----------
+Eq(0.20f, R.Share, "the Discharge pays a fifth of what the heat stored (0.30 while the ray stopped the guns)");
+Eq(50, R.PerStrike(300f), "a strike is a sixth of the pay, cut from the base ray");
+Eq(300, R.RayPays(300f, R.RayTicksFor(R.TierOne, 1f)), "a one-second ray pays the total");
+Eq(450, R.RayPays(300f, R.RayTicksFor(R.TierThree, 1f)), "the Moon Lord's ray, half again as long, pays half again as much");
+Eq(400, R.RayPays(300f, R.RayTicksFor(R.TierOne, R.LongExposureLength)), "Long Exposure (and the Laser Rifle): a third more");
+Eq(30, R.VentDelayTicks, "the heat waits half a second after a shot, so a slow gun keeps its heat between shots");
+True(R.VentDelayTicks >= 30, "...longer than the slow guns' 30 ticks (the Railgun Mk II)");
+Eq(5f, R.FillSeconds, "every energy gun fills its heat in five seconds of fire");
+Eq(10f, R.HeatFor(30), "a 30-tick gun: 10 heat a shot");
+Eq(10f / 3f, R.HeatFor(10), "a 10-tick gun: 3.33");
+Eq(100f, R.HeatFor(6) * 50f, "fifty shots of a 6-tick gun (five seconds) fill it");
 
 // --- HOLDING the heat gives little: fire rate only (D-018) ---------------------------------------
 Eq(0f, R.FireRateBonus(39f, R.HotPercent), "below the hot zone: nothing");
@@ -140,6 +166,14 @@ Eq(0.40f, R.ReleaseFor(R.TierThree, true), "after the Moon Lord it never locked:
 Eq(0.30f, R.ReleaseFor(R.TierOne, false), "without the node: the same as before");
 Eq(30, R.BurnFor(false), "an overheat burns 30");
 Eq(20, R.BurnFor(true), "Refractory Lining: 20");
+// The gear (step 4): Refractory Plating and a Coolant Draught halve the burn; it never reaches 0
+// by their hand, and nothing makes it hurt more.
+Eq(15, R.BurnFor(false, 0.5f), "Refractory Plating: 15");
+Eq(10, R.BurnFor(true, 0.5f), "...10 with Refractory Lining");
+Eq(8, R.BurnFor(false, 0.25f), "the Plating and a Coolant Draught: 7.5, rounded to 8");
+Eq(5, R.BurnFor(true, 0.25f), "...5 with the Lining too: never free");
+Eq(30, R.BurnFor(false, 2f), "a multiplier above 1 is clamped: gear never makes it hurt more");
+Eq(R.BurnFor(false), R.BurnFor(false, 1f), "the one-argument form is the gearless one");
 
 // --- THE ARMOUR (step 3): what the sets move, and the floors ------------------------------------
 Eq(20f, R.ReadyFor(R.ReadyPercent, 10f), "Coilwright: ready from 20%");

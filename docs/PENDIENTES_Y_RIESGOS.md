@@ -55,13 +55,23 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción"). OJO: desde el
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
-- **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). **En curso: el Energy
-  Gunner** (D-051, diseñado con el dueño el 2026-12-05; pasos 1 a 3 de 7 programados).
-- **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05). Mirar: que el rayo
-  salga recto de la mano y se pare en las paredes; que la cifra de la barra coincida con el daño
-  (6 golpes iguales a un enemigo quieto, menos su defensa); que las armas no disparen mientras
-  dura; la Sobrecarga y su línea ardiendo tras Plantera; el barrido con el cursor tras el Moon
-  Lord; y en multijugador, que el otro jugador vea el rayo y su giro.
+- **P2 · Las 9 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
+  2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente se elige con el dueño.
+- **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05; números del paso 6).
+  Mirar: que el rayo salga recto de la mano y se pare en las paredes; que la cifra de la barra
+  coincida con el daño (6 golpes iguales a un enemigo quieto, menos su defensa; 8 con la Laser
+  Rifle o Long Exposure, 9 tras el Moon Lord); que las armas SIGAN disparando mientras sale el rayo
+  (paso 6) y que eso se vea bien; la Sobrecarga y su línea ardiendo tras Plantera; el barrido con
+  el cursor tras el Moon Lord; y en multijugador, que el otro jugador vea el rayo y su giro.
+- **P1 · El ajuste del paso 6 espera el visto bueno del dueño** (2026-12-05, D-051): las armas ya no
+  se paran durante el rayo, el calor espera medio segundo, todas se llenan en 5 s, un rayo largo
+  golpea más veces y la Descarga paga el 20 %. Sale de la simulación, no de jugar. Mirar el ritmo:
+  una Descarga cada 4-5 s de fuego seguido; si se siente lento o rápido, se cambia
+  `EnergyDischargeRules.FillSeconds` (y el calor de las armas con él; la prueba de DPS lo vigila).
+- **P2 · Nunca descargar cuesta la mitad del daño antes del Moon Lord** (paso 6): quien no use la Q
+  se sobrecalienta y espera. Es a propósito (la Q es la subclase, y la Energy Sidearm avisa con
+  "READY"), pero un jugador nuevo puede sentir el arma floja. Tras el Moon Lord, sobrecalentarse
+  ya no bloquea: "nunca descargar" iguala al arma, pagando 150-170 de vida por minuto en quemaduras.
 - **P1 · La rama Energy, sin jugar** (paso 2, 2026-12-05). Mirar: que una partida con nodos
   viejos los pierda y recupere sus puntos al cargar; que las marcas de la barra se muevan con
   Capacitor (25 %) y Red Zone (85 %); MELTDOWN al llegar al 100 % (rayo solo, Sobrecarga, sin
@@ -79,11 +89,30 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   con el Fusion Exo la roja al 80 %; y que el bono no haga nada si no eres Energy Gunner.
 - **P3 · Reactor Suit, material difícil:** pide 30 Plasma Cores, que tras los mecánicos solo
   sueltan las Meteor Heads (1 de cada 15); los marcianos (1 de cada 4) llegan después de Golem.
-  Ya era así antes del paso 3. Mirarlo con la economía de materiales del arsenal (paso 5).
-- **P2 · Energy Gunner, textos del calor viejo** hasta su paso: ~~el bono del Reactor Suit~~
-  (resuelto en el paso 3); Coolant Rig, Heat Sink Array, Refractory Plating, el tónico
-  Coolant Draught (anula el daño del sobrecalentamiento: con la Descarga eso deja llenar al 100 %
-  gratis; paso 4) y los tooltips del Pulse Accelerator, el Singularity Rifle y otros (paso 5).
+  Ya era así antes del paso 3. El paso 5 no tocó las recetas: sigue abierto.
+- ~~**P2 · Energy Gunner, textos del calor viejo**~~ **RESUELTO (pasos 3 a 5, 2026-12-05):** el
+  Reactor Suit (paso 3); los accesorios y el tónico Coolant Draught, que ya no anula el daño del
+  sobrecalentamiento, solo lo parte a la mitad (paso 4); las 22 armas de energía (paso 5;
+  `EnergySignaturesSourceSmokeTest` rechaza las frases viejas).
+- **P1 · Los accesorios del Energy Gunner, sin jugar** (paso 4, 2026-12-05). Mirar: que el juego
+  no deje llevar juntas las piezas de la familia (Rig con Array, Condenser con sus partes,
+  Reactor Covenant con Eternal Sight o los otros covenants); que el sobrecalentamiento queme 15
+  con la Plating y 8 con Plating + tónico; que con el Array lo guardado se enfríe más despacio; y
+  la cifra "DISCHARGE" de la barra subiendo con el Condenser (+15 %) y el Covenant (+45 %).
+- **P1 · Las 21 firmas y la Energy Sidearm, sin jugar** (paso 5, 2026-12-05). Mirar, arma por
+  arma, que la firma se note (lista en `energy-gunner-discharge.md`, sección 7). Lo más dudoso:
+  - **La gravedad** (Neutron Launcher, pozo del Singularity Rifle): que el tirón se sienta (no
+    tira de lo que está detrás de una pared); que nunca mueva a un jefe; en multijugador lo hace el
+    servidor (los otros clientes lo ven con el `netUpdate` cada 10 ticks: puede verse a saltos).
+  - **Las cargas del Ion Rifle** las cuenta cada dueño en su copia del NPC: dos Energy Gunners
+    sobre el mismo enemigo no suman sus cargas (cada uno ve las suyas). Aceptable de momento.
+  - **La Beam Pistol** da +1 de calor y su daño por cada enemigo que atraviesa: en una multitud
+    puede llenar la barra muy rápido. Ver si hay que bajar el +1.
+  - **El aviso de la Sidearm** ("READY" y un sonido) debe sonar una vez al cruzar la marca dorada,
+    no en cada disparo.
+  - **Los daños se movieron mucho** para entrar en la ventana 0,85x-1x (Antimatter 150 → 254,
+    Singularity 200 → 362, Stellar 260 → 443; Hyper Beam 60 → 34, Pulse Accelerator 42 → 25,
+    Nova 120 → 81). Una partida en curso los nota al instante.
 - **P3 · Energy Gunner, el cuerpo solo lo ve el dueño:** el calor no viaja por red, así que el
   vapor y las chispas del arma no se ven en la copia de otro jugador (el rayo sí). Si se quiere,
   sincronizar el porcentaje de calor con `SendClientChanges`.
@@ -95,13 +124,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - ~~**P2 · Arsenal de energía sin prueba de DPS**~~ **RESUELTO (2026-12-05):**
   `tests/EnergyDpsSourceSmokeTest.ps1`, con el tope de D-025 (1,7x la vanilla de su etapa, según
   la receta). Solo el Hyper Beam pasaba (1,89x el Megashark): bajó de 70 a 60 de daño (1,62x).
-  Para la pasada del Energy Gunner:
-  - Los comentarios y los textos dicen "Post-Plantera" o "Post-Golem", pero las recetas de
-    clorofita se hacen antes de Plantera (Photon Blaster, Hyper Beam, Pulse Accelerator, Quantum
-    Rifle, Arc Cannon). La prueba mide por la receta.
-  - Las armas lentas que perforan quedan muy flojas contra un solo enemigo: Stellar Railgun 0,36x,
-    Singularity Rifle 0,48x, Antimatter Cannon 0,55x.
-  - Cuando se termine la subclase, la prueba debe pasar a la ventana del Gunslinger (0,85x a 1x).
+  ~~Para la pasada del Energy Gunner~~ **HECHO en el paso 5 (2026-12-05):** los textos dicen la
+  etapa de su receta; las armas lentas que perforan subieron; la prueba pasó a la ventana del
+  Gunslinger (0,85x a 1x) y todas quedan entre 0,92x y 1,00x.
 - ~~**P2 · Arte:** la Training Pistol conserva el dibujo genérico de septiembre~~ **RESUELTO
   (2026-12-05):** redibujada con las armas del Gunslinger (`gen_items.ps1`, 18x11 de arte como la
   Flintlock). Además, el juego NO mostraba su dibujo: tomaba prestada el Alma del Ranger.

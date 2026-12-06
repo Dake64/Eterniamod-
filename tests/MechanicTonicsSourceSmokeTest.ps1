@@ -26,7 +26,7 @@ if ($applier -notmatch "HasBuff") {
 # --- Each tonic exists, extends the marker base, feeds the RIGHT hook the RIGHT way ---
 
 $tonics = @{
-    "CoolantDraught"    = @("AccCoolRateMult\s*\+=", "AccHeatPerShotMult\s*\*=")
+    "CoolantDraught"    = @("AccCoolRateMult\s*\+=", "AccHeatPerShotMult\s*\*=", "AccBurnMult\s*\*=")
     "AdrenalineDraught" = @("AccEffectMult\s*\+=", "AccScarMult\s*\*=")
     "FocusDraught"      = @("AccFocusRegenMult\s*\+=", "AccFocusLossMult\s*\*=")
     "WarcryDraught"     = @("AccBonusMaxCombo\s*\+=", "AccBonusComboDuration\s*\+=")

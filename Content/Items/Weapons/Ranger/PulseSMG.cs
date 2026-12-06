@@ -1,18 +1,25 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Players;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Start of Hardmode. The fastest-firing early energy weapon. Tiny heat per shot, but it
-    // fires so fast it still climbs -- pure sustained fire.
+    // Start of Hardmode. The fastest early energy gun. Its signature, COLD BURST: after a second
+    // of fire without a pause, every shot heats half -- hold the trigger and it stores a big
+    // Discharge before the red.
     public class PulseSMG : EnergyWeapon
     {
-        public override float HeatPerShot => 3f;
+        public override float HeatPerShot => 2f;
+
+        public override float HeatThisShot(Player player) =>
+            EnergySignatureRules.PulseHeat(HeatPerShot, player.GetModPlayer<EnergyShooterPlayer>().FiringTicks);
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(20, 6, ItemRarityID.LightRed, shootSpeed: 14f, knockBack: 1.5f);
+            SetEnergyDefaults(26, 6, ItemRarityID.LightRed, shootSpeed: 14f, knockBack: 1.5f);
 
         public override void AddRecipes()
         {

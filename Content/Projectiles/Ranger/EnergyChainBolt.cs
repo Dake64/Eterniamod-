@@ -60,6 +60,8 @@ namespace Eternia.Content.Projectiles.Ranger
                 d.noGravity = true;
             }
 
+            EnergyBoltSignatures.AI(Projectile);
+
             Lighting.AddLight(Projectile.Center, 0.2f, 0.4f, 0.6f);
 
             // Two updates a tick (extraUpdates): new arcs every three ticks.
@@ -68,7 +70,7 @@ namespace Eternia.Content.Projectiles.Ranger
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(150, 220, 255, 150);
+            return EnergyBoltSignatures.Tint(Projectile) ?? new Color(150, 220, 255, 150);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -76,6 +78,10 @@ namespace Eternia.Content.Projectiles.Ranger
             ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.45f, headFirst: true);
             return false;
         }
+
+        // Its signature (EnergySignatureRules), on the owner's client.
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) =>
+            EnergyBoltSignatures.ModifyHit(Projectile, target, ref modifiers);
 
         // A spit of sparks where it ends (every client; nothing on a server).
         public override void OnKill(int timeLeft)
@@ -85,6 +91,8 @@ namespace Eternia.Content.Projectiles.Ranger
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            EnergyBoltSignatures.OnHit(Projectile, target, hit, damageDone);
+
             if (Projectile.owner != Main.myPlayer || Projectile.ai[0] <= 0f)
             {
                 return;
@@ -126,7 +134,10 @@ namespace Eternia.Content.Projectiles.Ranger
                 Projectile.type,
                 System.Math.Max(1, (int)(Projectile.damage * 0.75f)),
                 Projectile.knockBack,
-                Projectile.owner);
+                Projectile.owner,
+                0f,
+                Projectile.ai[1],
+                Projectile.ai[2]);
 
             Main.projectile[p].ai[0] = Projectile.ai[0] - 1f;
         }

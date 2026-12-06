@@ -70,6 +70,17 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* el calor de antes era un termostato (quedarse en 70-99 % siempre); ahora cada ciclo
   es una decisión: descargar ya o arriesgarse a llegar a la línea roja. Elegido por el dueño en
   cuatro rondas de `/grill-me` ("si a todo", "siii esta bien").
+  **Ajuste del paso 6 (2026-12-05, por simulación, `tools/sim_energy_discharge.ps1`; sin jugar,
+  pendiente del visto bueno del dueño):** tal como quedó en los pasos 1 a 5, descargar bien rendía
+  MENOS que el arma sola (de -5 % a -58 %). Cambios: (1) las armas **siguen disparando mientras
+  sale el rayo** (el coste de la Descarga es el calor, la regla 3; esperar castigaba dos veces a las
+  armas rápidas); (2) **todas las armas se llenan en 5 s de fuego** (su calor por disparo sale de su
+  velocidad; la Railgun Mk II y la Fusion Rifle, un 30 % más); (3) el calor **espera medio segundo**
+  antes de enfriarse (antes 8 ticks: las armas lentas se enfriaban entre disparo y disparo);
+  (4) **un rayo más largo golpea más veces** (el del Moon Lord paga +50 %; Long Exposure y la Laser
+  Rifle, +33 %); (5) la Descarga paga **un 20 %** de lo guardado (antes 30 %); los dos rayos del
+  Reactor Cannon, la mitad cada uno. Resultado: +14-22 % en el Muro, +38 % tras Plantera, +57 % en
+  la pelea del Moon Lord y +77-121 % después, como el Gunslinger y el Archer.
 
 ## Progresión y balance
 

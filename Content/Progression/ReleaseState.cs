@@ -40,6 +40,12 @@ namespace Eternia.Content.Progression
     // keystone, an armour ladder, a fusing accessory family, its guns balanced against vanilla's, and
     // the Dead Eye shot balanced in simulated fights (tools/sim_gunslinger_weakpoints.ps1). Unplayed,
     // like the others: the players say what still needs fixing.
+    // 2026-12-05: the Energy Gunner joins, the third Ranger -- its heat was a thermostat; rebuilt on
+    // the owner's design (D-051, four rounds of /grill-me, then "haz todo el energy gunner"): the heat
+    // is SPENT -- every shot stores its damage, the DISCHARGE on the key lets it all out as a ray, the
+    // red line from Plantera; its branch written to the MELTDOWN keystone, an armour ladder, a fusing
+    // accessory family, 21 weapons with signatures balanced against vanilla's, and the Discharge
+    // balanced in simulated fights (tools/sim_energy_discharge.ps1). Unplayed, like the others.
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -51,7 +57,8 @@ namespace Eternia.Content.Progression
             "Cursed Mage",
             "Elementalist",
             "Archer",
-            "Gunslinger"
+            "Gunslinger",
+            "Energy Gunner"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

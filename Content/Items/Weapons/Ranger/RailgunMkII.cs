@@ -1,21 +1,33 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-mechs. Slow, brutal precision shots that pierce and fly fast. Each pull spikes the
-    // heat hard -- the trigger-discipline weapon.
+    // Start of Hardmode (adamantite). A slow, piercing slug. Its signature, DEAD WEIGHT: it runs
+    // hot (13 heat a shot, 30% over the 5-second rule), and fired at 60% heat or more its slug
+    // knocks back twice as hard and pierces twice as many.
     public class RailgunMkII : EnergyWeapon
     {
-        public override float HeatPerShot => 8f;
+        public override float HeatPerShot => 13f;
+
+        protected override void ModifyBolt(Projectile bolt, float heatPercent)
+        {
+            if (heatPercent >= EnergySignatureRules.RailgunHeavyFrom)
+            {
+                bolt.penetrate *= EnergySignatureRules.RailgunHeavyMult;
+                bolt.knockBack *= EnergySignatureRules.RailgunHeavyMult;
+            }
+        }
 
         protected override int Pierce => 4;
         protected override float ProjScale => 1.4f;
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(95, 30, ItemRarityID.LightPurple, shootSpeed: 19f, knockBack: 6f);
+            SetEnergyDefaults(130, 30, ItemRarityID.LightPurple, shootSpeed: 19f, knockBack: 6f);
 
         public override void AddRecipes()
         {

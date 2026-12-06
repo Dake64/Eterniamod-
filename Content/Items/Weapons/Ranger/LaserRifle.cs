@@ -2,17 +2,21 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Start of Hardmode. Your first energy weapon: steady straight bolts, low heat -- the gun
-    // to learn the Temperature mechanic on.
+    // Start of Hardmode. Your first energy weapon: steady straight bolts, low heat. Its
+    // signature, STEADY LINE: its heat never changes from shot to shot, and a Discharge fired
+    // while holding it lasts a third longer.
     public class LaserRifle : EnergyWeapon
     {
-        public override float HeatPerShot => 4f;
+        public override float HeatPerShot => 3.3f;
+
+        public override float DischargeLengthMult => EnergySignatureRules.LaserRifleRayLength;
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(30, 10, ItemRarityID.LightRed, shootSpeed: 13f);
+            SetEnergyDefaults(43, 10, ItemRarityID.LightRed, shootSpeed: 13f);
 
         public override void AddRecipes()
         {

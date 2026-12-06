@@ -1,16 +1,20 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-Golem. Launches large guided neutron bolts that hunt down targets. Heavy hitter,
-    // heavy heat.
+    // Post-Plantera. A heavy seeking orb. Its signature, GRAVITY: as it flies, it pulls the foes
+    // within ten tiles of it a little (never a boss).
     public class NeutronLauncher : EnergyWeapon
     {
-        public override float HeatPerShot => 13f;
+        public override float HeatPerShot => 6f;
+
+        protected override int SignatureFor(Player player, float heatPercent) => EnergySignatureRules.Gravity;
 
         protected override float ProjScale => 1.4f;
 
@@ -18,7 +22,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
             ModContent.ProjectileType<EnergyHomingBolt>();
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(110, 18, ItemRarityID.Cyan, shootSpeed: 12f, knockBack: 4f);
+            SetEnergyDefaults(121, 18, ItemRarityID.Cyan, shootSpeed: 12f, knockBack: 4f);
 
         public override void AddRecipes()
         {

@@ -1,16 +1,20 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-mechs. Fires guided ion bolts that curve into the nearest enemy -- forgiving aim,
-    // great against erratic targets.
+    // Post-mechs. Seeking ion bolts. Its signature, ION CHARGE: every hit charges the foe, and
+    // your energy bolts strike it 3% harder a charge (five at most, 4 s after the last).
     public class IonRifle : EnergyWeapon
     {
-        public override float HeatPerShot => 6f;
+        public override float HeatPerShot => 4f;
+
+        protected override int SignatureFor(Player player, float heatPercent) => EnergySignatureRules.IonCharge;
 
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<EnergyHomingBolt>();

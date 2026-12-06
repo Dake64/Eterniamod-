@@ -150,5 +150,22 @@ Seg $g 3.6 3.6 6 3.6 0.9 'shine'; Seg $g 3.6 3.6 3.6 6 0.9 'shine'; Px $g 12.4 1
 $bmp = Finish $g @{ ice=(Tone '9ADCF8' 0.25 0.3); shadow=(Tone '3A6A8A' 0.2 0.2); shine='FFFFFF' } '10283A' @('shine')
 SavePng $bmp (Join-Path $buffs "ElementalFrozen.png"); $made += @{N='ElementalFrozen';B=$bmp;F=1}
 
+# ---- Two Energy Gunner signatures on an NPC (D-051, step 5, 2026-12-05). ELECTRIFIED (the Arc
+# Cannon: 8 defense off): a steel plate cracked by a yellow lightning bolt. ION CHARGE (the Ion
+# Rifle): a dark disc ringed in cyan, five charge dots round a white ion.
+$g = NewGrid 16 16
+Poly $g @(2,2.5,14,2.5,14,9,8,14.6,2,9) 'plate'
+Poly $g @(9.6,1.2,5,8.4,7.8,8.4,6,14.8,11.4,6.6,8.6,6.6,10.6,1.2) 'bolt'
+Seg $g 3.4 4 5.4 4 0.8 'shine'
+$bmp = Finish $g @{ plate=(Tone '7A8290' 0.25 0.3); bolt=(Tone 'FFE85A' 0.2 0.2); shine='E8EEF4' } '262A32' @('bolt','shine')
+SavePng $bmp (Join-Path $buffs "Electrified.png"); $made += @{N='Electrified';B=$bmp;F=1}
+
+$g = NewGrid 16 16
+Ellipse $g 8 8 7.4 7.4 'ring'; Ellipse $g 8 8 5.8 5.8 'disc'
+for ($i=0;$i -lt 5;$i++) { $a=-[Math]::PI/2+$i*2*[Math]::PI/5; Px $g (8+4*[Math]::Cos($a)) (8+4*[Math]::Sin($a)) 'charge' }
+Ellipse $g 8 8 1.6 1.6 'core'
+$bmp = Finish $g @{ ring=(Tone '40C8E8' 0.25 0.3); disc=(Tone '102838' 0.2 0.3); charge='A0F4FF'; core='FFFFFF' } '06141C' @('charge','core')
+SavePng $bmp (Join-Path $buffs "IonCharge.png"); $made += @{N='IonCharge';B=$bmp;F=1}
+
 Montage $made (Join-Path $env:TEMP "eternia_buffs_preview.png") 4 6
 Write-Host ("{0} buff icons (preview: {1}\eternia_buffs_preview.png)" -f $made.Count,$env:TEMP)

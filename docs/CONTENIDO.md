@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**453 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**455 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -123,11 +123,11 @@ abre ese archivo para saber cuál de las dos.
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| `AntimatterCannon` | Antimatter Cannon | EnergyWeapon | 150 | 13 |  | Red | 12 LunarBar, 15 FragmentVortex, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
-| `ArcCannon` | Arc Cannon | EnergyWeapon | 60 | 14 |  | Lime | 14 ChlorophyteBar, 8 PlasmaCore, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `AntimatterCannon` | Antimatter Cannon | EnergyWeapon | 254 | 13 |  | Red | 12 LunarBar, 15 FragmentVortex, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `ArcCannon` | Arc Cannon | EnergyWeapon | 69 | 14 |  | Lime | 14 ChlorophyteBar, 8 PlasmaCore, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `Autoloader` | Autoloader | GunnerGun | 12 | 40 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `BeamPistol` | Beam Pistol | EnergyWeapon | 34 | 12 |  | LightRed | 10 EterniaMythril (grupo), 4 PlasmaCore, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `CelestialBeam` | Celestial Beam | EnergyWeapon | 120 | 6 |  | Red | 14 LunarBar, 18 FragmentNebula, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `BeamPistol` | Beam Pistol | EnergyWeapon | 52 | 12 |  | LightRed | 10 EterniaMythril (grupo), 4 PlasmaCore, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `CelestialBeam` | Celestial Beam | EnergyWeapon | 94 | 6 |  | Red | 14 LunarBar, 18 FragmentNebula, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `CelestialHorizon` | Celestial Horizon | ArcherBow | 144 | 14 |  | Cyan | 6 FragmentSolar, 6 FragmentVortex, 6 FragmentNebula, 6 FragmentStardust @ LunarCraftingStation | Receta | hecho |
 | `Chatterbox` | Chatterbox | GunnerGun | 9 | 45 |  | Green | 12 EterniaGold (grupo), 1 IllegalGunParts @ Anvils | Receta | hecho |
 | `ChlorophyteAutogun` | Chlorophyte Autogun | GunnerGun | 86 | 20 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
@@ -139,46 +139,46 @@ abre ese archivo para saber cuál de las dos.
 | `EclipseRecurve` | Eclipse Recurve | ArcherBow | 145 | 13 |  | Yellow |  | drop Mothron (ArcherObtentionGlobalNPC) 1/5 | hecho |
 | `ElectromagneticRifle` | Electromagnetic Rifle | ModItem | 24 | 26 |  | Green | 12 EnergeticFragment, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
 | `EternalHorizon` | Eternal Horizon | ArcherBow | 147 | 14 |  | Red | 16 LunarBar, 10 FragmentSolar, 10 FragmentStardust @ LunarCraftingStation | Receta | hecho |
-| `EterniaReactorCannon` | Eternia Reactor Cannon | EnergyWeapon | 180 | 12 |  | Purple | 18 LunarBar, 20 FragmentStardust, 15 AncientBattery @ LunarCraftingStation | Receta; drop MoonLordCore (EnergyDropsGlobalNPC) 1/9 | hecho |
+| `EterniaReactorCannon` | Eternia Reactor Cannon | EnergyWeapon | 117 | 12 |  | Purple | 18 LunarBar, 20 FragmentStardust, 15 AncientBattery @ LunarCraftingStation | Receta; drop MoonLordCore (EnergyDropsGlobalNPC) 1/9 | hecho |
 | `ExperimentalPhotonRifle` | Experimental Photon Rifle | ModItem | 26 | 15 |  | LightRed | 14 EnergyCrystal, 5 PlasmaCore @ Anvils | Receta | hecho |
 | `ExperimentalPlasmaShotgun` | Experimental Plasma Shotgun | ModItem | 10 | 34 |  | Orange | 15 EnergeticFragment, 6 PlasmaCore, 10 EnergyCrystal @ Anvils | Receta | hecho |
 | `FalconBow` | Falcon Bow | ArcherBow | 10 | 24 |  | Green | 8 EterniaEvilBar (grupo), 10 Wood @ Anvils | Receta | hecho |
 | `Frostpiercer` | Frostpiercer | ArcherBow | 32 | 16 |  | Pink |  | drop IceMimic (ArcherObtentionGlobalNPC) 1/3 | hecho |
 | `FrostSweeper` | Frost Sweeper | GunnerGun | 18 | 36 |  | Lime | 10 HallowedBar, 8 SoulofMight, 30 IceBlock @ MythrilAnvil | Receta | hecho |
-| `FusionRifle` | Fusion Rifle | EnergyWeapon | 90 | 11 |  | Yellow | 14 SpectreBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `FusionRifle` | Fusion Rifle | EnergyWeapon | 60 | 11 |  | Yellow | 14 SpectreBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `HellfireRepeater` | Hellfire Repeater | GunnerGun | 58 | 26 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `HuntersBranch` | Hunter's Branch | ArcherBow | 5 | 23 |  | White | 12 Wood, 4 Gel @ WorkBenches | Receta | hecho |
-| `HyperBeam` | Hyper Beam | EnergyWeapon | 60 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HyperBeam` | Hyper Beam | EnergyWeapon | 34 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `IonRifle` | Ion Rifle | EnergyWeapon | 55 | 12 |  | LightPurple | 12 HallowedBar, 6 PlasmaCore, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `JungleStinger` | Jungle Stinger | ArcherBow | 8 | 22 |  | Orange | 8 Stinger, 6 JungleSpores, 3 Vine @ Anvils | Receta | hecho |
-| `LaserRifle` | Laser Rifle | EnergyWeapon | 30 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `LaserRifle` | Laser Rifle | EnergyWeapon | 43 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `MoltenLongbow` | Molten Longbow | ArcherBow | 24 | 20 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `MythrilPrecisionBow` | Mythril Precision Bow | ArcherBow | 25 | 16 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `MythrilRipper` | Mythril Ripper | GunnerGun | 40 | 12 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `NeutronLauncher` | Neutron Launcher | EnergyWeapon | 110 | 18 |  | Cyan | 12 SpectreBar, 8 AncientBattery, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
-| `NovaCannon` | Nova Cannon | EnergyWeapon | 120 | 16 |  | Yellow | 12 SpectreBar, 12 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `NeutronLauncher` | Neutron Launcher | EnergyWeapon | 121 | 18 |  | Cyan | 12 SpectreBar, 8 AncientBattery, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `NovaCannon` | Nova Cannon | EnergyWeapon | 81 | 16 |  | Yellow | 12 SpectreBar, 12 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `NullsteelRepeater` | Nullsteel Repeater | ModItem | 46 | 18 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
-| `PhotonBlaster` | Photon Blaster | EnergyWeapon | 78 | 11 |  | Lime | 14 ChlorophyteBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta; drop MartianSaucerCore (EnergyDropsGlobalNPC) 1/4 | hecho |
-| `PlasmaCarbine` | Plasma Carbine | EnergyWeapon | 24 | 7 |  | LightRed | 8 EterniaMythril (grupo), 12 EnergyCrystal @ MythrilAnvil | Receta | hecho |
-| `PlasmaShotgun` | Plasma Shotgun | EnergyWeapon | 22 | 26 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 PlasmaCore, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
-| `PulseAccelerator` | Pulse Accelerator | EnergyWeapon | 42 | 6 |  | Lime | 12 ChlorophyteBar, 16 EnergyCrystal, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `PhotonBlaster` | Photon Blaster | EnergyWeapon | 54 | 11 |  | Lime | 14 ChlorophyteBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta; drop MartianSaucerCore (EnergyDropsGlobalNPC) 1/4 | hecho |
+| `PlasmaCarbine` | Plasma Carbine | EnergyWeapon | 30 | 7 |  | LightRed | 8 EterniaMythril (grupo), 12 EnergyCrystal @ MythrilAnvil | Receta | hecho |
+| `PlasmaShotgun` | Plasma Shotgun | EnergyWeapon | 21 | 26 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 PlasmaCore, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `PulseAccelerator` | Pulse Accelerator | EnergyWeapon | 25 | 6 |  | Lime | 12 ChlorophyteBar, 16 EnergyCrystal, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `PulseLauncher` | Pulse Launcher | ModItem | 19 | 25 |  | Orange | 12 EnergeticFragment, 8 EnergyCrystal, 3 PlasmaCore @ Anvils | Receta | hecho |
-| `PulseSMG` | Pulse SMG | EnergyWeapon | 20 | 6 |  | LightRed | 8 EterniaMythril (grupo), 14 EnergyCrystal @ MythrilAnvil | Receta | hecho |
-| `QuantumRifle` | Quantum Rifle | EnergyWeapon | 70 | 12 |  | Yellow | 16 ChlorophyteBar, 10 PlasmaCore, 4 AncientBattery @ MythrilAnvil | Receta | hecho |
-| `RailgunMkII` | Railgun Mk II | EnergyWeapon | 95 | 30 |  | LightPurple | 14 EterniaAdamantite (grupo), 8 PlasmaCore, 3 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `PulseSMG` | Pulse SMG | EnergyWeapon | 26 | 6 |  | LightRed | 8 EterniaMythril (grupo), 14 EnergyCrystal @ MythrilAnvil | Receta | hecho |
+| `QuantumRifle` | Quantum Rifle | EnergyWeapon | 49 | 12 |  | Yellow | 16 ChlorophyteBar, 10 PlasmaCore, 4 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `RailgunMkII` | Railgun Mk II | EnergyWeapon | 130 | 30 |  | LightPurple | 14 EterniaAdamantite (grupo), 8 PlasmaCore, 3 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `RailgunPrototype` | Railgun Prototype | ModItem | 55 | 42 |  | LightRed | 8 PlasmaCore, 12 EnergyCrystal, 12 DamagedCircuit @ Anvils | Receta | hecho |
 | `RattlerSMG` | Rattler SMG | GunnerGun | 5 | 8 |  | Blue | 14 IronBar (grupo), 10 Gel @ Anvils | Receta | hecho |
 | `ReveniteLongbow` | Revenite Longbow | ModItem | 19 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `ScrapPistol` | Scrap Pistol | GunnerGun | 7 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta | hecho |
 | `SingularityBarrage` | Singularity Barrage | GunnerGun | 50 | 4 |  | Red | 18 LunarBar, 14 FragmentVortex @ LunarCraftingStation | Receta | hecho |
-| `SingularityRifle` | Singularity Rifle | EnergyWeapon | 200 | 20 |  | Red | 14 LunarBar, 18 FragmentVortex, 10 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `SingularityRifle` | Singularity Rifle | EnergyWeapon | 362 | 20 |  | Red | 14 LunarBar, 18 FragmentVortex, 10 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `SparkCarbine` | Spark Carbine | ModItem | 10 | 12 |  | Blue | 8 EnergeticFragment, 6 DamagedCircuit, 8 IronBar (grupo) @ Anvils | Receta | hecho |
 | `SpectralShredder` | Spectral Shredder | GunnerGun | 145 | 24 |  | Yellow | 14 SpectreBar @ MythrilAnvil | Receta | hecho |
-| `StellarRailgun` | Stellar Railgun | EnergyWeapon | 260 | 34 |  | Purple | 18 LunarBar, 20 FragmentSolar, 12 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `StellarRailgun` | Stellar Railgun | EnergyWeapon | 443 | 34 |  | Purple | 18 LunarBar, 20 FragmentSolar, 12 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `StormMinigun` | Storm Minigun | GunnerGun | 24 | 4 |  | Yellow |  | vía GunnerObtentionGlobalNPC | hecho |
 | `Suppressor` | Suppressor | GunnerGun | 56 | 14 |  | Pink | 10 HallowedBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `TempleJudgement` | Temple Judgement | ArcherBow | 174 | 15 |  | Lime |  | drop Golem (ArcherObtentionGlobalNPC) 1/3 | hecho |
-| `TeslaCannon` | Tesla Cannon | EnergyWeapon | 40 | 9 |  | LightPurple | 12 HallowedBar, 14 EnergyCrystal, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `TeslaCannon` | Tesla Cannon | EnergyWeapon | 44 | 9 |  | LightPurple | 12 HallowedBar, 14 EnergyCrystal, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `TeslaRepeater` | Tesla Repeater | ModItem | 14 | 10 |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 4 EnergyCrystal @ Anvils | Receta | hecho |
 | `TrainingBow` | Training Bow | ModItem | 9 | 27 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
 | `TwinDerringer` | Twin Derringer | GunnerGun | 7 | 24 |  | Blue | 10 EterniaSilver (grupo) @ Anvils | Receta | hecho |
@@ -402,13 +402,14 @@ abre ese archivo para saber cuál de las dos.
 | `DakesSovereignGreaves` | Dake's Sovereign Greaves | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 | `DakesSovereignMantle` | Dake's Sovereign Mantle | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 
-## Accesorios (63)
+## Accesorios (65)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
 | `AdamantCovenant` | Adamant Covenant | WarriorAccessory |  |  |  | Purple | 1 Wardstone, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
 | `AegisCore` | Aegis Core | WarriorAccessory |  |  |  | Pink | 1 BulwarkCharm, 1 WarriorEmblem, 12 HallowedBar @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
 | `AlphasFang` | Alpha's Fang | SummonerAccessory |  |  |  | Green | 10 Leather, 6 Stinger, 3 Vine @ Anvils | Receta | hecho |
+| `ArcCondenser` | Arc Condenser | RangerAccessory |  |  |  | Lime | 1 HeatSinkArray, 1 RefractoryPlating, 10 ShroomiteBar @ MythrilAnvil | Receta; vía ReactorFamily | hecho |
 | `AttunementCharm` | Attunement Charm | MageAccessory |  |  |  | Green | 1 BandofStarpower, 10 FallenStar @ Anvils (+1 receta(s) más) | Receta; vía ElementFamily | hecho |
 | `BeastlordsCollar` | Beastlord's Collar | SummonerAccessory |  |  |  | Pink | 1 AlphasFang, 1 SummonerEmblem, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `BlightedHeart` | Blighted Heart | MageAccessory |  |  |  | Yellow | 1 CursedTalisman, 1 PhilosophersStone, 12 SoulofFright @ MythrilAnvil | Receta; vía HexFamily | hecho |
@@ -420,25 +421,25 @@ abre ese archivo para saber cuál de las dos.
 | `CapacitorBank` | Capacitor Bank | SummonerAccessory |  |  |  | Green | 8 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
 | `ChainBreaker` | Chain Breaker | WarriorAccessory |  |  |  | Pink | 1 BrawlersWraps, 1 WarriorEmblem, 10 HallowedBar @ MythrilAnvil | Receta; vía ComboFamily | hecho |
 | `CommandersSigil` | Commander's Sigil | SummonerAccessory |  |  |  | Green | 1 Shackle, 25 Bone, 8 EterniaSilver (grupo) @ Anvils | Receta | hecho |
-| `CoolantRig` | Coolant Rig | RangerAccessory |  |  |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 1 Shackle @ Anvils | Receta | hecho |
+| `CoolantRig` | Coolant Rig | RangerAccessory |  |  |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 1 Shackle @ Anvils | Receta; vía ReactorFamily | hecho |
 | `CrimsonChalice` | Crimson Chalice | WarriorAccessory |  |  |  | Yellow | 1 BloodletterBand, 1 CrossNecklace, 8 SoulofFright @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
 | `CrimsonReliquary` | Crimson Reliquary | WarriorAccessory |  |  |  | Yellow | 1 HemophageSigil, 1 CrimsonChalice, 8 SoulofSight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
 | `CursedTalisman` | Cursed Talisman | MageAccessory |  |  |  | Green | 1 Shackle, 8 EterniaEvilBar (grupo), 6 RottenChunk @ Anvils (+1 receta(s) más) | Receta; vía HexFamily | hecho |
 | `DeadEyeRegulator` | Dead Eye Regulator | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 8 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
-| `DuelCovenant` | Covenant of the Duel | RangerAccessory |  |  |  | Purple | 1 QuickdrawHolster, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily | hecho |
+| `DuelCovenant` | Covenant of the Duel | RangerAccessory |  |  |  | Purple | 1 QuickdrawHolster, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía ReactorFamily | hecho |
 | `ElementalNexus` | Elemental Nexus | MageAccessory |  |  |  | Lime | 1 ElementalPrism, 1 PrimalConvergence, 10 Ectoplasm @ MythrilAnvil | Receta; vía ElementFamily | hecho |
 | `ElementalPrism` | Elemental Prism | MageAccessory |  |  |  | Pink | 1 AttunementCharm, 1 SorcererEmblem, 10 SoulofLight @ MythrilAnvil | Receta; vía ElementFamily | hecho |
 | `EndlessRhythm` | Endless Rhythm | WarriorAccessory |  |  |  | Yellow | 1 BrawlersWraps, 1 PowerGlove, 8 SoulofMight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
 | `EternalBulwark` | Eternal Bulwark | WarriorAccessory |  |  |  | Red | 1 SoulOfSteel, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
 | `EternalCrown` | Eternal Crown | SummonerAccessory |  |  |  | Red | 1 SoulOfThePack, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta | hecho |
 | `EternalGrimoire` | Eternal Grimoire | MageAccessory |  |  |  | Red | 1 SoulOfEmber, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily; vía WellFamily | hecho |
-| `EternalSight` | Eternal Sight | RangerAccessory |  |  |  | Red | 1 SoulOfTheHunt, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily | hecho |
+| `EternalSight` | Eternal Sight | RangerAccessory |  |  |  | Red | 1 SoulOfTheHunt, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily; vía ReactorFamily | hecho |
 | `FalconEye` | Falcon Eye | RangerAccessory |  |  |  | Pink | 1 HuntersLens, 1 MagicQuiver, 1 RangerEmblem @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `FusionCapacitor` | Fusion Capacitor | SummonerAccessory |  |  |  | Pink | 1 CapacitorBank, 1 SummonerEmblem, 10 AncientBattery @ MythrilAnvil | Receta | hecho |
-| `HeatSinkArray` | Heat Sink Array | RangerAccessory |  |  |  | Pink | 1 CoolantRig, 1 RangerEmblem, 8 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `HeatSinkArray` | Heat Sink Array | RangerAccessory |  |  |  | Pink | 1 CoolantRig, 1 RangerEmblem, 8 AncientBattery @ MythrilAnvil | Receta; vía ReactorFamily | hecho |
 | `HemophageSigil` | Hemophage Sigil | WarriorAccessory |  |  |  | Pink | 1 BloodletterBand, 1 WarriorEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
 | `HotStreakRig` | Hot Streak Rig | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 1 RangerEmblem, 8 SoulofMight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
-| `HuntCovenant` | Covenant of the Hunt | RangerAccessory |  |  |  | Purple | 1 HuntmastersScope, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily | hecho |
+| `HuntCovenant` | Covenant of the Hunt | RangerAccessory |  |  |  | Purple | 1 HuntmastersScope, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily; vía ReactorFamily | hecho |
 | `HuntersLens` | Hunter's Lens | RangerAccessory |  |  |  | Green | 1 Aglet, 8 Leather, 10 Feather @ Anvils | Receta; vía HuntFamily | hecho |
 | `HuntmastersScope` | Huntmaster's Scope | RangerAccessory |  |  |  | Lime | 1 FalconEye, 1 SteadyNerve, 10 ShroomiteBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `InfinityLoop` | Infinity Loop | MageAccessory |  |  |  | Lime | 1 SiphonRing, 1 OverloadCore, 10 Ectoplasm @ MythrilAnvil | Receta; vía WellFamily | hecho |
@@ -453,8 +454,9 @@ abre ese archivo para saber cuál de las dos.
 | `PrimordialCovenant` | Primordial Covenant | MageAccessory |  |  |  | Purple | 1 ElementalNexus, 1 EternalGrimoire, 8 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily | hecho |
 | `QuickdrawHolster` | Quickdraw Holster | RangerAccessory |  |  |  | Lime | 1 HotStreakRig, 1 DeadEyeRegulator, 10 ShroomiteBar @ MythrilAnvil | Receta; vía DuelFamily | hecho |
 | `ReactivePlating` | Reactive Plating | SummonerAccessory |  |  |  | Yellow | 1 CapacitorBank, 1 ObsidianShield, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `ReactorCovenant` | Covenant of the Reactor | RangerAccessory |  |  |  | Purple | 1 ArcCondenser, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía ReactorFamily | hecho |
 | `RecoilDamper` | Recoil Damper | RangerAccessory |  |  |  | Green | 1 Shackle, 12 IronBar (grupo), 6 Leather @ Anvils | Receta; vía DuelFamily | hecho |
-| `RefractoryPlating` | Refractory Plating | RangerAccessory |  |  |  | Yellow | 1 CoolantRig, 1 ObsidianShield, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `RefractoryPlating` | Refractory Plating | RangerAccessory |  |  |  | Pink | 1 CoolantRig, 1 ObsidianShield, 6 HallowedBar @ MythrilAnvil | Receta; vía ReactorFamily | hecho |
 | `ResonatingWard` | Resonating Ward | WarriorAccessory |  |  |  | Yellow | 1 BulwarkCharm, 1 ObsidianShield, 10 SoulofMight @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
 | `RuinCovenant` | Covenant of Ruin | MageAccessory |  |  |  | Purple | 1 Ruinstone, 1 EternalGrimoire, 8 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily | hecho |
 | `Ruinstone` | Ruinstone | MageAccessory |  |  |  | Lime | 1 PactSeal, 1 BlightedHeart, 10 Ectoplasm @ MythrilAnvil | Receta; vía HexFamily | hecho |

@@ -1,21 +1,28 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-Moon Lord. A relentless celestial beam: extremely fast, deeply piercing bolts that
-    // read as one continuous ray. Sustained annihilation.
+    // Post-Moon Lord. A celestial beam that pierces ten. Its signature, STARFALL: every eighth
+    // shot calls a star down on the foe it strikes, twice the shot.
     public class CelestialBeam : EnergyWeapon
     {
-        public override float HeatPerShot => 16f;
+        public override float HeatPerShot => 2f;
+
+        private int shots;
+
+        protected override int SignatureFor(Player player, float heatPercent) =>
+            EnergySignatureRules.EveryNth(++shots, EnergySignatureRules.StarEvery) ? EnergySignatureRules.StarCaller : EnergySignatureRules.None;
 
         protected override int Pierce => 10;
         protected override float ProjScale => 1.4f;
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(120, 6, ItemRarityID.Red, shootSpeed: 22f, knockBack: 1.5f);
+            SetEnergyDefaults(94, 6, ItemRarityID.Red, shootSpeed: 22f, knockBack: 1.5f);
 
         public override void AddRecipes()
         {

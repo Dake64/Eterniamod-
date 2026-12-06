@@ -7,8 +7,9 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. Energy weapons run 15% cooler -- you can ride the hot zone a little longer
-    // before the reactor bites back.
+    // Pre-Hardmode, the root of the reactor family (ReactorFamily, D-051): energy shots heat 10%
+    // less, so more of them -- and more stored damage -- fit before the red. The Discharge only opens
+    // at the Wall, so the rig also gives a plain +4% ranged crit, to be worth a slot before it.
     public class CoolantRig : RangerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/CoolantRig";
@@ -18,8 +19,15 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<EnergyShooterPlayer>().AccHeatPerShotMult *= 0.85f;
+            var energy = player.GetModPlayer<EnergyShooterPlayer>();
+
+            // The rig's own
+            energy.AccHeatPerShotMult *= 0.90f;
+            player.GetCritChance(DamageClass.Ranged) += 4f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            ReactorFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

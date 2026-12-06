@@ -329,6 +329,15 @@ $sprites = @(
  @{ n='CurseBolt_Shard'; dir=$proj; w=4; h=7; outline='1E0838'; noRim=@('glint')
     draw={ param($g) Poly $g @(2,0.2,3.8,3.5,2,6.8,0.2,3.5) 'shard'; Px $g 1.4 2.6 'glint' }
     pal=@{ shard=(Tone '9050E0' 0.3 0.3); glint='F4E0FF' } },
+ # THE SINGULARITY WELL (2026-12-05, D-051 step 5): what the Singularity Rifle's fifth shot opens --
+ # a dark heart in a violet swirl, three arms curling into it. Tinted near-white by its own
+ # GetAlpha; it spins by its rotation, and the four frames tighten the arms so it seems to draw in.
+ @{ n='SingularityWell'; dir=(Join-Path $proj 'Ranger'); w=15; h=15; frames=4; outline='1A0A2E'; noRim=@('arm','glow')
+    draw={ param($g,$s,$f) $t=@(0,0.35,0.7,0.35)[$f]
+      Ellipse $g 7.5 7.5 7 7 'haze'
+      for ($k=0;$k -lt 3;$k++) { for ($j=0;$j -lt 9;$j++) { $a=$k*2*[Math]::PI/3 + $j*0.32 + $t; $r=6.4-$j*0.55; Px $g (7.5+$r*[Math]::Cos($a)) (7.5+$r*[Math]::Sin($a)) 'arm' } }
+      Ellipse $g 7.5 7.5 2.4 2.4 'heart'; Ellipse $g 7.5 7.5 1.2 1.2 'glow' }
+    pal=@{ haze=(Tone 'B8A0E8' 0.25 0.3); arm='F0E8FF'; heart=(Tone '2A1A48' 0.2 0.2); glow='E0D0FF' } },
  @{ n='CurseBolt_Collapse'; dir=$proj; w=11; h=11; outline='14062A'; noRim=@('core','ring2')
     draw={ param($g) Ellipse $g 5.5 5.5 5.2 5.2 'ring1'; Ellipse $g 5.5 5.5 4.1 4.1 ''; Ellipse $g 5.5 5.5 3.1 3.1 'ring2'; Ellipse $g 5.5 5.5 2.1 2.1 ''; Ellipse $g 5.5 5.5 1.2 1.2 'core' }
     pal=@{ ring1=(Tone '7A48D0' 0.25 0.3); ring2=(Tone 'B088FF' 0.2 0.25); core='FFFFFF' } },

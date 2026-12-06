@@ -5,6 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
@@ -16,14 +17,30 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // mechanic, so the pre-Hardmode prototypes (plain guns) stay out.
     //
     // Subclasses tune behaviour through the knobs below instead of each rewriting Shoot:
-    //   HeatPerShot     -- heat per shot (distinct per weapon; that is the whole point)
+    //   HeatPerShot     -- heat per shot: its use time over EnergyDischargeRules.FillSeconds (step 6:
+    //                      every gun fills in 5 s of fire; a signature may run hot)
     //   EnergyProjectile-- which bolt to fire (straight / plasma / chain / homing)
     //   Pierce, ShotCount, SpreadDegrees, ProjScale -- shape the volley
+    //   SignatureFor    -- the signature the shot's bolts carry (ai[1]; EnergySignatureRules)
+    //   JumpsFor        -- a chain bolt's leaps (ai[0]; 0 lets the bolt pick its own)
+    //   ModifyBolt      -- touch each bolt as it leaves, knowing the heat it was fired at
+    // Every bolt carries the heat it was fired at, in percent, in ai[2].
     public abstract class EnergyWeapon : ModItem, IEnergyWeapon
     {
         public virtual float HeatPerShot => 6f;
 
         public int BoltsPerShot => ShotCount;
+
+        // IEnergyWeapon's signature knobs (EnergySignatureRules); the defaults bend nothing.
+        public virtual float HeatThisShot(Player player) => HeatPerShot;
+
+        public virtual float DischargeLengthMult => 1f;
+
+        public virtual bool DischargeSweeps => false;
+
+        public virtual int DischargeRays => 1;
+
+        public virtual bool PingsWhenReady => false;
 
         protected virtual int Pierce => 1;
         protected virtual int ShotCount => 1;
@@ -32,6 +49,14 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected virtual int EnergyProjectile =>
             ModContent.ProjectileType<EnergyBolt>();
+
+        protected virtual int SignatureFor(Player player, float heatPercent) => 0;
+
+        protected virtual int JumpsFor(float heatPercent) => 0;
+
+        protected virtual void ModifyBolt(Projectile bolt, float heatPercent)
+        {
+        }
 
         protected void SetEnergyDefaults(
             int damage,
@@ -69,6 +94,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             int projType = EnergyProjectile;
 
+            // The heat this shot was fired at (EnergyShooterPlayer has already added the shot's own).
+            float heat = player.GetModPlayer<EnergyShooterPlayer>().HeatPercent;
+            int signature = SignatureFor(player, heat);
+            int jumps = JumpsFor(heat);
+
             for (int i = 0; i < ShotCount; i++)
             {
                 Vector2 v = SpreadDegrees > 0f || ShotCount > 1
@@ -76,17 +106,21 @@ namespace Eternia.Content.Items.Weapons.Ranger
                     : velocity;
 
                 int p = Projectile.NewProjectile(
-                    source, position, v, projType, damage, knockback, player.whoAmI);
+                    source, position, v, projType, damage, knockback, player.whoAmI, jumps, signature, heat);
+
+                Projectile bolt = Main.projectile[p];
 
                 if (Pierce != 1)
                 {
-                    Main.projectile[p].penetrate = Pierce;
+                    bolt.penetrate = Pierce;
                 }
 
                 if (ProjScale != 1f)
                 {
-                    Main.projectile[p].scale *= ProjScale;
+                    bolt.scale *= ProjScale;
                 }
+
+                ModifyBolt(bolt, heat);
             }
 
             return false;

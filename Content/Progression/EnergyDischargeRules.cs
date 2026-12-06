@@ -31,14 +31,25 @@ namespace Eternia.Content.Progression
         public const float CriticalPercent = 70f;     // ...and the critical zone here
         public const float HotFireRate = 0.05f;       // holding heat gives LITTLE: fire rate only,
         public const float CriticalFireRate = 0.10f;  // the damage is in the Discharge (D-018)
-        public const int VentDelayTicks = 8;          // the heat waits this long after a shot...
+        public const int VentDelayTicks = 30;         // the heat waits half a second after a shot (step 6: 8 let
+                                                      // a slow gun cool between its own shots)...
         public const float VentPerTick = 0.55f;       // ...then falls this much a tick
+
+        // Every energy weapon fills its heat from 0 to 100 in this many seconds of fire, before gear
+        // and nodes (step 6, tools/sim_energy_discharge.ps1): its heat a shot is its use time over
+        // this. The hot-running ones (the Railgun Mk II, the Fusion Rifle) are 30% over it; the
+        // Pulse SMG's cold burst halves it after a second (EnergyDpsSourceSmokeTest checks them all).
+        public const float FillSeconds = 5f;
+
+        public static float HeatFor(int useTime) => useTime * BaseMaxHeat / (60f * FillSeconds);
 
         // --- THE KEY ----------------------------------------------------------------------------
         public const float ReadyPercent = 30f;        // the Discharge needs this much heat
-        public const float Share = 0.30f;             // it pays back this share of what the heat stored
+        public const float Share = 0.20f;             // it pays back this share of what the heat stored
+                                                      // (step 6: 0.30 while the ray also stopped your guns)
         public const int RayTicks = 60;               // the ray lasts a second...
-        public const int PerfectedRayTicks = 90;      // ...a second and a half from the Moon Lord
+        public const int PerfectedRayTicks = 90;      // ...a second and a half from the Moon Lord (and a
+                                                      // longer ray strikes more times: PerStrike)
         public const int HitTicks = 10;               // and strikes each foe every 10 ticks
         public const float RayLength = 800f;          // fifty tiles
         public const float RayWidth = 22f;            // the ray's hitbox, across
@@ -106,8 +117,13 @@ namespace Eternia.Content.Progression
             return 1f - (1f - ReleaseAt(tier)) * EmergencyVentShare;
         }
 
-        public static int BurnFor(bool refractoryLining) =>
-            (int)Math.Round(OverheatBurn * (refractoryLining ? RefractoryLiningBurn : 1f));
+        public static int BurnFor(bool refractoryLining) => BurnFor(refractoryLining, 1f);
+
+        // burnMult: the gear that softens the overheat (Refractory Plating x0.5, a Coolant Draught
+        // x0.5). Clamped to [0, 1]: gear never makes it hurt more, and nothing should reach 0 by
+        // design -- a free overheat would make filling to 100% the only play.
+        public static int BurnFor(bool refractoryLining, float burnMult) =>
+            (int)Math.Round(OverheatBurn * (refractoryLining ? RefractoryLiningBurn : 1f) * Math.Clamp(burnMult, 0f, 1f));
 
         // The fire-rate bonus for holding heat (hot zone from HotPercent, or earlier with a node).
         public static float FireRateBonus(float heatPercent, float hotFrom)
@@ -148,6 +164,14 @@ namespace Eternia.Content.Progression
         // One strike of the ray, so a foe that stays in it the whole time takes the whole total.
         public static int PerStrike(float total, int rayTicks) =>
             Math.Max(1, (int)Math.Round(total / StrikesIn(rayTicks)));
+
+        // Step 6 (tools/sim_energy_discharge.ps1): a strike is always cut from the BASE ray, so a
+        // longer one -- the Moon Lord's, Long Exposure, the Laser Rifle's -- strikes more times and
+        // pays for its length (cut from its own length, the same total over more time was a loss).
+        public static int PerStrike(float total) => PerStrike(total, RayTicks);
+
+        // What a ray of this length pays a foe that stays in it (the bar's figure, exact: no crit).
+        public static int RayPays(float total, int rayTicks) => PerStrike(total) * StrikesIn(rayTicks);
 
         // From the Moon Lord the ray follows the cursor.
         public static bool Sweeps(int tier) => tier >= TierThree;

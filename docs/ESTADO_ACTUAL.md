@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-05**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-06**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -11,17 +11,18 @@
   - Se armó desde `4d02c49` + la preparación que después quedó en el commit `4647150` (las
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
-  los arreglos pequeños tras la 0.9 y llevará el Energy Gunner. CHANGELOG en las dos
-  descripciones y `changelog.txt` (Workshop: 7306 de 7900). Se vuelve a fechar al publicarla.
+  los arreglos pequeños tras la 0.9 y el Energy Gunner TERMINADO (sin jugar). CHANGELOG en las
+  dos descripciones y `changelog.txt` (Workshop: 7587 de 7900). Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
 
-## Qué funciona (comprobado 2026-12-04)
+## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 184 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
-- **8 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
-  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer y Gunslinger. Cada una tiene
+- **Las 189 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **9 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
+  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger y Energy Gunner
+  (este último, en la 0.10 sin publicar y sin jugar). Cada una tiene
   mecánica, habilidad en la Q, rama completa del árbol, escalera de armaduras, familia de
   accesorios y arsenal balanceado contra vanilla.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
@@ -47,10 +48,10 @@
   humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
   colores de siempre.
 
-## A medias (10 subclases)
+## A medias (9 subclases)
 
-- **Se ven en el árbol, pero aún cambian:** Energy Gunner, Necromancer, Beast Tamer, Advanced
-  Summoner, Tech Summoner.
+- **Se ven en el árbol, pero aún cambian:** Necromancer, Beast Tamer, Advanced Summoner, Tech
+  Summoner.
 - **Ocultas en el árbol** (su rama no se muestra): Berserker, Stunner, Yoyo Master, Arcane Bard,
   Virtuoso.
 - El juego avisa en cada una que "todavía se está construyendo".
@@ -73,9 +74,17 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 2. ~~Guardar en git la preparación de la 0.9~~ **HECHO (2026-12-05):** commit `4647150` y push.
 3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
    (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
-4. **En curso: el Energy Gunner** (D-051, `docs/energy-gunner-discharge.md`). Diseño cerrado;
-   pasos 1 (la mecánica, `a3fde47`), 2 (el árbol, `0796e3b`) y 3 (las armaduras) de 7
-   programados y sin jugar. Siguiente: el paso 4, los accesorios.
+4. **El Energy Gunner, TERMINADO en el código** (D-051, `docs/energy-gunner-discharge.md`): los
+   7 pasos programados (1 `a3fde47`, 2 `0796e3b`, 3 `fde1d1f`; 4 a 7 sin commit todavía).
+   **Nada se ha jugado.** Siguiente:
+   - que el dueño diga si acepta el **ajuste del paso 6** (las armas disparan durante el rayo,
+     todas se llenan en 5 s, la Descarga paga el 20 %; D-051 y `PENDIENTES_Y_RIESGOS.md`);
+   - que lo juegue con los pasos que se le dieron en la conversación (la Descarga, la barra, las
+     firmas, los accesorios, la Sidearm, la Sobrecarga tras Plantera);
+   - publicar la guía en #guides solo cuando él lo diga (`.\tools\discord.ps1 guides -Yes`; el
+     ensayo ya se hizo).
+5. **Antes de la 0.10:** decidir con el dueño la siguiente subclase (quedan 9 a medias) o publicar
+   la 0.10 tal cual. Una versión se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -220,5 +229,24 @@ Detalle en `change-log.md`.
   el **Reactor Suit** con bono nuevo (la Descarga) y el **Fusion Exo** (nuevo, tras Golem: la
   línea roja). Bonos y recetas en la sección 5 del diseño. Dibujos nuevos desde
   `tools/gen_armor.ps1` (42 sets). **Compila y pasan las 187 pruebas, pero no se ha jugado.**
-- **Siguiente:** que el dueño pruebe la Descarga, el árbol y las armaduras en el juego (pasos en
-  la conversación) y el paso 4, los accesorios.
+- Paso 3 guardado en git: `fde1d1f` (sin push).
+
+## Esta sesión (2026-12-05 y 06): "haz todo el energy gynner" -- pasos 4 a 7
+
+Detalle en `change-log.md` y en la lista de pasos del diseño.
+
+- **Paso 4, los accesorios:** la familia del reactor se funde hasta el **Reactor Covenant**
+  (con el Eternal Sight); **Arc Condenser** y **Reactor Covenant** nuevos. Nada cancela ya un
+  sobrecalentamiento: la Plating y el tónico dividen su quemadura a la mitad.
+- **Paso 5, las firmas:** cada una de las 21 armas tiene la suya, y la **Energy Sidearm** es ya un
+  arma de energía que suena "READY". Daños a 0,92x-1x de vanilla (cambios grandes: Hyper Beam
+  70 → 34, Stellar Railgun 260 → 443). Dos debuffs y un proyectil nuevos.
+- **Paso 6, la simulación** (`tools/sim_energy_discharge.ps1`): con los números de antes,
+  descargar rendía MENOS que el arma sola. Se cambiaron cinco reglas (ver D-051, "Ajuste del
+  paso 6"); ahora la Descarga da de +14-22 % en el Muro a +77-121 % tras el Moon Lord.
+  **Espera el visto bueno del dueño.**
+- **Paso 7:** la guía en español y en inglés, el README, `ReleaseState` (9 terminadas), STATE OF
+  THE MOD y CHANGELOG 0.10 en los tres textos. Ensayo de Discord `guides` hecho; **no se publicó
+  nada.**
+- **Estado:** compila; **189/189 pruebas. Nada se ha visto en el juego.** Sin commit (los pasos 4
+  a 7 comparten archivos, así que irían juntos); `en-US.hjson` solo con nuestras líneas.

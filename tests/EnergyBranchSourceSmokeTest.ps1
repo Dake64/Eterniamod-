@@ -79,19 +79,19 @@ $cards = @(
     @{ Node = "Focused Lens"; Card = 'the Discharge''s ray is a third wider'
        Code = @(@($player, 'HasEnergy\("Focused Lens"\) \? EnergyDischarge\.WideFlag'), @($ray, '\(Flags & WideFlag\) != 0 \? EnergyDischargeRules\.FocusedLensWidth'), @($ray, 'RayWidth \* WidthMult')) },
     @{ Node = "Thermal Feedback"; Card = 'your shots heat 15% more'
-       Code = @(@($player, 'HasEnergy\("Thermal Feedback"\) \? EnergyDischargeRules\.ThermalFeedbackHeat'), @($player, 'energy\.HeatPerShot \* heatMult')) },
+       Code = @(@($player, 'HasEnergy\("Thermal Feedback"\) \? EnergyDischargeRules\.ThermalFeedbackHeat'), @($player, 'energy\.HeatThisShot\(Player\) \* heatMult')) },
     @{ Node = "Overclock"; Card = 'the heat quickens your fire from 30%, not 40%'
        Code = @(@($player, 'HasEnergy\("Overclock"\) \? EnergyDischargeRules\.OverclockHotPercent'), @($player, 'FireRateBonus\(HeatPercent, hotFrom\)')) },
     @{ Node = "Refractory Lining"; Card = 'an overheat burns you a third less'
-       Code = @(@($player, 'refractoryLining = on && HasEnergy\("Refractory Lining"\)'), @($player, 'EnergyDischargeRules\.BurnFor\(refractoryLining\)')) },
+       Code = @(@($player, 'refractoryLining = on && HasEnergy\("Refractory Lining"\)'), @($player, 'EnergyDischargeRules\.BurnFor\(refractoryLining, AccBurnMult\)')) },
     @{ Node = "Expanded Core"; Card = '+20 max heat'
        Code = @(@($player, 'HasEnergy\("Expanded Core"\) \? EnergyDischargeRules\.ExpandedCoreHeat'), @($player, 'MaxHeat => EnergyDischargeRules\.BaseMaxHeat \+ maxHeatBonus')) },
     @{ Node = "Scorch"; Card = 'the Discharge sets what it hits on fire for 4 seconds'
        Code = @(@($player, 'HasEnergy\("Scorch"\) \? EnergyDischarge\.FireFlag'), @($ray, 'if \(Fire\)\s*\{\s*target\.AddBuff\(BuffID\.OnFire, EnergyDischargeRules\.ScorchBurnTicks\);')) },
     @{ Node = "Afterglow"; Card = 'a Discharge leaves your heat at 15%, not 0'
        Code = @(@($player, 'afterglow = on && HasEnergy\("Afterglow"\)'), @($player, 'Heat = afterglow \? MaxHeat \* EnergyDischargeRules\.AfterglowPercent / 100f : 0f;')) },
-    @{ Node = "Long Exposure"; Card = 'the Discharge''s ray lasts a third longer'
-       Code = @(@($player, 'HasEnergy\("Long Exposure"\) \? EnergyDischargeRules\.LongExposureLength'), @($player, 'EnergyDischargeRules\.RayTicksFor\(tier, rayLengthMult\)')) },
+    @{ Node = "Long Exposure"; Card = 'the Discharge''s ray lasts a third longer, and strikes a third more'
+       Code = @(@($player, 'HasEnergy\("Long Exposure"\) \? EnergyDischargeRules\.LongExposureLength'), @($player, 'float lengthMult = rayLengthMult \* \(held\?\.DischargeLengthMult \?\? 1f\);'), @($player, 'EnergyDischargeRules\.RayTicksFor\(tier, lengthMult\)')) },
     @{ Node = "Chain Reaction"; Card = 'every foe the Discharge kills gives you back 10% heat'
        Code = @(@($player, 'chainReaction = on && HasEnergy\("Chain Reaction"\)'), @($player, 'Heat \+ MaxHeat \* EnergyDischargeRules\.ChainReactionHeat'), @($ray, 'if \(target\.life <= 0\)\s*\{[^}]*OnDischargeKill\(\);')) },
     @{ Node = "Red Zone"; Card = 'the red line starts at 85%, not 90% (from Plantera)'

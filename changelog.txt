@@ -1,14 +1,22 @@
-0.10 -- every promotion weapon shows its own picture, and energy weapons checked against vanilla
+0.10 -- the Energy Gunner is finished, and every promotion weapon shows its own picture
 
+- THE ENERGY GUNNER IS FINISHED (nine subclasses ready), rebuilt and balanced in simulated
+  fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
+  its damage in the heat, and the skill key's DISCHARGE lets it all out as a ray that pierces
+  every foe in its line -- no cooldown, the heat is the cost. Hold it to 100% and you overheat.
+  After Plantera, THE RED LINE: a Discharge from 90% is an OVERLOAD (x1.5, its line burns); after
+  the Moon Lord the ray lasts longer and follows your cursor.
+- The Energy branch, nineteen nodes and MELTDOWN (the old nodes give their points back); three
+  armours (COILWRIGHT, the REACTOR SUIT reworked, FUSION EXO); the reactor accessories fuse up to
+  the COVENANT OF THE REACTOR; the Energy Sidearm is an energy weapon that pings READY.
+- 21 ENERGY WEAPONS, each with a signature, balanced to 0.92x-1x the vanilla gun of their stage
+  (the Hyper Beam 70 -> 34, the Stellar Railgun 260 -> 443; every number in the mod's page).
 - EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE, in the hotbar and in your hand: the
   Training Pistol, the Longbow, the Resonant Crossbow and the Energy Sidearm showed the Ranger
   Soul, the Impact Mace a shield, the Rage Cleaver and the Practice Yoyo the Fighter's gauntlet,
   the Arcane Focus a staff. Each shows its own drawing now.
 - The TRAINING PISTOL, the Gunslinger's first gun, is redrawn with the rest of its guns: a
   service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
-- ENERGY WEAPONS CHECKED AGAINST VANILLA, like bows, guns, magic and swords before them: no weapon
-  may pass 1.7x the damage per second of the vanilla gun its recipe reaches. The Hyper Beam, made
-  of chlorophyte (before Plantera), fired 1.89x the Megashark: 70 -> 60 damage (1.62x).
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
   Gunslinger's. A save that bought it keeps it under the new name.
 

@@ -54,6 +54,8 @@ namespace Eternia.Content.Projectiles.Ranger
                 Main.dust[d].noGravity = true;
             }
 
+            EnergyBoltSignatures.AI(Projectile);
+
             Lighting.AddLight(Projectile.Center, 0.2f, 0.5f, 0.6f);
 
             // Two updates a tick (extraUpdates): a new frame every three ticks.
@@ -62,7 +64,7 @@ namespace Eternia.Content.Projectiles.Ranger
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(120, 220, 255, 160);
+            return EnergyBoltSignatures.Tint(Projectile) ?? new Color(120, 220, 255, 160);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -70,6 +72,13 @@ namespace Eternia.Content.Projectiles.Ranger
             ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.45f, headFirst: true);
             return false;
         }
+
+        // Its signature (EnergySignatureRules), on the owner's client.
+        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) =>
+            EnergyBoltSignatures.ModifyHit(Projectile, target, ref modifiers);
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) =>
+            EnergyBoltSignatures.OnHit(Projectile, target, hit, damageDone);
 
         // A spit of sparks where it ends (every client; nothing on a server).
         public override void OnKill(int timeLeft)

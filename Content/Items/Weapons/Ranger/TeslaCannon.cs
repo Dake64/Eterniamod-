@@ -2,21 +2,24 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-mechs. Chain-lightning cannon: each bolt arcs to nearby enemies. Fast, low heat --
-    // superb crowd clear.
+    // Post-mechs. Chain-lightning cannon: each bolt arcs to two nearby foes. Its signature,
+    // EXTRA ARC: fired at 70% heat or more, it leaps to one more.
     public class TeslaCannon : EnergyWeapon
     {
-        public override float HeatPerShot => 5f;
+        public override float HeatPerShot => 3f;
+
+        protected override int JumpsFor(float heatPercent) => EnergySignatureRules.TeslaJumpsAt(heatPercent);
 
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<EnergyChainBolt>();
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(40, 9, ItemRarityID.LightPurple, shootSpeed: 13f, knockBack: 2f);
+            SetEnergyDefaults(44, 9, ItemRarityID.LightPurple, shootSpeed: 13f, knockBack: 2f);
 
         public override void AddRecipes()
         {

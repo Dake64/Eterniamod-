@@ -56,8 +56,10 @@ foreach ($acc in $accessories) {
 $mechanicHooks = @{
     # Ranger
     "CoolantRig"         = "AccHeatPerShotMult"
-    "HeatSinkArray"      = "AccCoolRateMult"
-    "RefractoryPlating"  = "AccOverheatShield"
+    "HeatSinkArray"      = "AccStoreKeep"
+    "RefractoryPlating"  = "AccBurnMult"
+    "ArcCondenser"       = "AccDischargePower"
+    "ReactorCovenant"    = "AccDischargePower"
     "HuntersLens"        = "AccFocusRegenMult"
     "FalconEye"          = "AccPerfectDamage"
     "SteadyNerve"        = "AccFocusLossMult"
@@ -117,7 +119,7 @@ foreach ($acc in $mechanicHooks.Keys) {
 # (If they were not reset, an accessory's effect would stack up forever.)
 
 $playerHooks = @{
-    "EnergyShooterPlayer"    = @("AccHeatPerShotMult", "AccCoolRateMult", "AccOverheatShield")
+    "EnergyShooterPlayer"    = @("AccHeatPerShotMult", "AccCoolRateMult", "AccBurnMult", "AccDischargePower", "AccReadyDrop", "AccStoreKeep", "AccRedLineDrop", "AccOverloadBonus")
     "ArcherPlayer"           = @("AccFocusRegenMult", "AccPerfectDamage", "AccFocusLossMult", "AccEyeBonusTicks", "AccPreyBonus", "AccPreyFocusMult", "AccEyeRestCut", "AccEyeKeep")
     "GunslingerPlayer"       = @("AccEffectMult", "AccEffectBonusTicks", "AccScarMult", "AccRestCut", "AccRadiusMult", "AccShatterBonus", "AccCrippleBonus", "AccExposeBonus", "AccCalledDamage", "AccCalledMult")
     "BeastTamerPlayer"       = @("AccFerocityGainMult", "AccFerocityDecayMult", "AccFrenzyDamage")

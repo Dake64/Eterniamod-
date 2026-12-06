@@ -1241,7 +1241,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Long Exposure",
-        "+5% ranged damage - Energy Gunner: the Discharge's ray lasts a third longer",
+        "+5% ranged damage - Energy Gunner: the Discharge's ray lasts a third longer, and strikes a third more",
         4,
         "Energy",
         11,

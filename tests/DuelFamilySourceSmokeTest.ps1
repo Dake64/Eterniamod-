@@ -62,7 +62,7 @@ if ($sight -notmatch 'gunslinger\.AccRadiusMult \+= 0\.15f;' -or $sight -notmatc
 foreach ($pin in @(
     'gunslinger\.AccRadiusMult \+= 0\.30f;', 'gunslinger\.AccScarMult \*= 0\.80f;', 'gunslinger\.AccRestCut \+= 120;', 'gunslinger\.AccEffectMult \+= 0\.25f;',
     'player\.GetAttackSpeed\(DamageClass\.Ranged\) \+= 0\.05f;', 'player\.GetDamage\(DamageClass\.Ranged\) \+= 0\.20f;', 'player\.GetCritChance\(DamageClass\.Ranged\) \+= 14f;',
-    'energy\.AccHeatPerShotMult \*= 0\.85f;', 'energy\.AccCoolRateMult \*= 1\.30f;', 'archer\.AccFocusRegenMult \*= 1\.30f;', 'archer\.AccPerfectDamage \+= 0\.15f;',
+    'energy\.AccHeatPerShotMult \*= 0\.85f;', 'energy\.AccDischargePower \+= 0\.10f;', 'archer\.AccFocusRegenMult \*= 1\.30f;', 'archer\.AccPerfectDamage \+= 0\.15f;',
     "// The covenant's own\s*gunslinger\.AccCalledDamage \+= 0\.20f;")) {
     if ($coven -notmatch $pin) { throw "The Covenant of the Duel must carry '$pin' (the sum of its parts and the Sight's gifts, plus its own)." }
 }

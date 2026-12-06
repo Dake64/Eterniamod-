@@ -261,7 +261,7 @@ namespace Eternia.Content.Systems
 
                 // RANGER
                 "Energy Gunner" => final
-                    ? $"THE REACTOR NEVER SEIZES: an overheat no longer locks your weapon -- it vents to 40% and you keep firing (it still burns). The Discharge lasts half again as long and FOLLOWS YOUR CURSOR, and it pays {power}% more."
+                    ? $"THE REACTOR NEVER SEIZES: an overheat no longer locks your weapon -- it vents to 40% and you keep firing (it still burns). The Discharge lasts half again as long -- half again the strikes -- and FOLLOWS YOUR CURSOR, and it pays {power}% more."
                     : $"THE RED LINE: a Discharge at 90% heat or more is an OVERLOAD -- half again as strong, and its line keeps burning. An overheat now frees your weapon at 60%, and the Discharge pays {power}% more.",
                 "Archer" => $"Your HAWK'S EYE lasts {window} longer and its Perfect Shots hit {power}% harder; Concentration charges {gain}% faster and drops {slower}% slower.",
                 "Gunslinger" => final

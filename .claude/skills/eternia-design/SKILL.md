@@ -12,14 +12,15 @@ Lo que es el mod, qué entra y qué no: `docs/PROYECTO.md`. Lo que está hecho y
 
 - **La idea es del dueño.** Una subclase o mecánica nueva se pasa primero por `/grill-me` (está
   instalada) hasta que el dueño la tenga clara. No se programa una idea a medio definir.
-- **Prioridad del dueño:** primero terminar las 10 subclases a medias, luego el balance, luego el
-  arte (`PROYECTO.md`, decisión 7). La siguiente recomendada es **Energy Gunner** (falta su sí).
+- **Prioridad del dueño:** primero terminar las subclases a medias (eran 10; quedan 9 desde el Energy
+  Gunner, 2026-12-05), luego el balance, luego el arte (`PROYECTO.md`, decisión 7). La siguiente se
+  elige con el dueño (lista en `ESTADO_ACTUAL.md`).
 - Leer la guía de una subclase terminada parecida (`docs/<subclase>-guide.md`) para copiar la
   forma, no el contenido.
 
 ## 2. Qué hace "terminada" a una subclase
 
-Las 8 terminadas tienen todo esto (y solo entonces entran en
+Las 9 terminadas tienen todo esto (y solo entonces entran en
 `ReleaseState.FinishedSubclasses`, D-039, la única lista):
 
 1. **Mecánica propia**, no "+10 % de daño" (D-010), con su barra de recurso si la usa (las barras

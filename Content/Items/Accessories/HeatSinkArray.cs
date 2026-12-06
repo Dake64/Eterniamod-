@@ -7,8 +7,9 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Vents 60% faster and burns 20% less heat per shot -- built for a gunner who
-    // wants to LIVE in the critical zone.
+    // Hardmode: the Coolant Rig built out into a heat sink (ReactorFamily, D-051). What the rig gave,
+    // and its own: as the heat cools, what it stored cools a quarter slower -- a pause between fights
+    // costs the Discharge less -- and +6% ranged crit. Refuses the rig it was forged from.
     public class HeatSinkArray : RangerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/HeatSinkArray";
@@ -20,11 +21,17 @@ namespace Eternia.Content.Items.Accessories
         {
             var energy = player.GetModPlayer<EnergyShooterPlayer>();
 
-            energy.AccHeatPerShotMult *= 0.80f;
-            energy.AccCoolRateMult *= 1.60f;
+            // The rig's share
+            energy.AccHeatPerShotMult *= 0.90f;
+            player.GetCritChance(DamageClass.Ranged) += 4f;
 
+            // The array's own
+            energy.AccStoreKeep += 0.25f;
             player.GetCritChance(DamageClass.Ranged) += 6f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            ReactorFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

@@ -1,16 +1,20 @@
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-Golem. Fires a huge plasma nova that detonates on impact. Massive area damage and a
-    // lot of heat per shot.
+    // Post-Plantera. A plasma cannon whose blast strikes everything near the hit. Its signature,
+    // NOVA: the blast strikes the target too, for a third.
     public class NovaCannon : EnergyWeapon
     {
-        public override float HeatPerShot => 14f;
+        public override float HeatPerShot => 5.3f;
+
+        protected override int SignatureFor(Player player, float heatPercent) => EnergySignatureRules.Nova;
 
         protected override float ProjScale => 1.5f;
 
@@ -18,7 +22,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
             ModContent.ProjectileType<EnergyPlasmaBolt>();
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(120, 16, ItemRarityID.Yellow, shootSpeed: 13f, knockBack: 4f);
+            SetEnergyDefaults(81, 16, ItemRarityID.Yellow, shootSpeed: 13f, knockBack: 4f);
 
         public override void AddRecipes()
         {

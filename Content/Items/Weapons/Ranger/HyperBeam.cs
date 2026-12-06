@@ -5,22 +5,19 @@ using Eternia.Content.Items.Materials;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    // Post-Golem. A near-continuous beam: very fast, deeply piercing bolts that read as a
-    // sustained ray. Great sweeping damage.
-    //
-    // 70 -> 60 (2026-12-05): its recipe is CHLOROPHYTE, so it is held before Plantera, beside the
-    // Megashark -- and at 70 it fired 1.89x the Megashark's damage per second (D-025 caps a weapon
-    // at 1.7x; tests/EnergyDpsSourceSmokeTest.ps1). At 60 it is 1.62x. The "Post-Golem" above and
-    // in the tooltip is what it was meant to be; the Energy Gunner's pass decides recipe or text.
+    // Post-mechs. A fast beam that pierces six. Its signature, HELD BEAM: a Discharge fired while
+    // holding it follows the cursor already, before the Moon Lord teaches every ray to.
     public class HyperBeam : EnergyWeapon
     {
-        public override float HeatPerShot => 11f;
+        public override float HeatPerShot => 2.3f;
+
+        public override bool DischargeSweeps => true;
 
         protected override int Pierce => 6;
         protected override float ProjScale => 1.3f;
 
         public override void SetDefaults() =>
-            SetEnergyDefaults(60, 7, ItemRarityID.Yellow, shootSpeed: 20f, knockBack: 1.5f);
+            SetEnergyDefaults(34, 7, ItemRarityID.Yellow, shootSpeed: 20f, knockBack: 1.5f);
 
         public override void AddRecipes()
         {

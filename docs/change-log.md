@@ -17,6 +17,45 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Energy Gunner, pasos 4 a 7: accesorios, firmas, simulación y TERMINADO
+
+- Objetivo: terminar el Energy Gunner ("haz todo el energy gynner"): los pasos 4 a 7 del diseño
+  (`docs/energy-gunner-discharge.md`, secciones 6 a 8 y la lista de pasos).
+- Archivos principales:
+  - Paso 4: `Content/Items/ReactorFamily.cs`, `ArcCondenser.cs` y `ReactorCovenant.cs` (nuevos,
+    con sus PNG); `CoolantRig`, `HeatSinkArray`, `RefractoryPlating`, `EternalSight`,
+    `HuntCovenant`, `DuelCovenant` y `MechanicTonicPlayer` (el tónico); `tools/gen_items.ps1`.
+  - Paso 5: `EnergySignatureRules.cs`, `EnergyBoltSignatures.cs`, `EnergySignatureGlobalNPC.cs`,
+    los buffs `Electrified` e `IonCharge` y el proyectil `SingularityWell` (nuevos, con sus PNG);
+    `IEnergyWeapon`, `EnergyWeapon`, las 21 armas, la Energy Sidearm y los 4 disparos de energía;
+    `tools/gen_bolts.ps1` y `gen_buffs.ps1`.
+  - Paso 6: `tools/sim_energy_discharge.ps1` (nuevo), `EnergyDischargeRules.cs`,
+    `EnergyShooterPlayer.cs`, el calor de las 22 armas, `PassiveRegistry.cs` (Long Exposure) y
+    `AwakeningCeremony.cs` (el anuncio del Moon Lord).
+  - Paso 7: `docs/energy-gunner-guide.md` y `docs/en/energy-gunner-guide.md` (nuevas),
+    `ReleaseState.cs`, `README.md`, las dos descripciones, `changelog.txt`, `tools/discord.ps1`.
+  - Textos: `en-US.hjson` (solo nuestras líneas; tModLoader añade otras que no van al commit).
+- Cambios:
+  - **Accesorios:** la familia del reactor se funde (Coolant Rig → Heat Sink Array y Refractory
+    Plating → Arc Condenser → Reactor Covenant con el Eternal Sight). Nada cancela ya un
+    sobrecalentamiento: la Plating y el tónico Coolant Draught dividen su quemadura a la mitad.
+  - **Firmas:** cada una de las 21 armas hace algo suyo (tabla en la guía, sección 10); la Energy
+    Sidearm es un arma de energía que suena "READY". Daños a la ventana 0,92x-1x de vanilla (lista
+    vieja → nueva en el diseño, paso 5).
+  - **Simulación (D-051, ajuste del paso 6):** tal como estaba, descargar bien rendía menos que el
+    arma sola. Ahora: las armas siguen disparando durante el rayo, todas se llenan en 5 s, el calor
+    espera medio segundo antes de enfriarse, un rayo más largo golpea más veces y la Descarga paga
+    el 20 %. Resultado: de +14-22 % en el Muro a +77-121 % tras el Moon Lord (Gunslinger y Archer,
+    en el mismo rango). No descargar nunca cuesta cerca de la mitad del daño antes del Moon Lord.
+  - **Terminado:** guía en los dos idiomas, `ReleaseState` (9 subclases terminadas), STATE OF THE
+    MOD y CHANGELOG 0.10 en los tres textos; la línea vieja del Hyper Beam (70 → 60) se fundió en
+    la del Energy Gunner (70 → 34).
+- Verificacion: compila; 189/189 pruebas (nuevas `ReactorFamilySourceSmokeTest` y
+  `EnergySignaturesSourceSmokeTest`; al día otras nueve). Ensayo de Discord `guides` sin `-Yes`: la
+  guía nueva saldría como un post de 19 mensajes; no se publicó nada. **No se ha jugado.**
+- Pendientes/riesgos: `PENDIENTES_Y_RIESGOS.md` (los P1 de la Descarga, los accesorios, las
+  firmas y el ajuste del paso 6, que espera el visto bueno del dueño).
+
 ## 2026-12-05 - Energy Gunner, paso 3: la escalera de armaduras
 
 - Objetivo: el paso 3 del diseño (`docs/energy-gunner-discharge.md`, sección 5).
