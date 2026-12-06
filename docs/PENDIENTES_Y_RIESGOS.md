@@ -57,7 +57,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
 - **P2 · Las 9 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
   2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente, elegida por el dueño el
-  2026-12-06: el **Advanced Summoner** (D-052, `docs/advanced-summoner-ascension.md`), pasos 1 a 3 hechos.
+  2026-12-06: el **Advanced Summoner** (D-052, `docs/advanced-summoner-ascension.md`), pasos 1 a 4 hechos.
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 10 s con todos los
   huecos llenos y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
@@ -66,11 +66,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   centinelas o gusanos como el Stardust Dragon); que las del mod crezcan sin salirse de su sitio;
   REST 10 s; los escalones de Plantera (2 ecos, 7 s) y Moon Lord (8 s y las ráfagas finales); y en
   multijugador, que el otro jugador vea el brillo.
-- **P2 · Advanced Summoner, textos viejos hasta su paso:** ~~los nodos de la rama Fusion~~
-  (hechos en el paso 2, 2026-12-06) y ~~el set Legion Regalia~~ (paso 3, 2026-12-06); quedan
-  el Commander's Sigil, el Legion Standard, el Overclock Governor y la Eternal Crown (paso 4),
-  que aún hablan del Overclock o del bono Legión. Los efectos ya son los nuevos
-  (`docs/advanced-summoner-ascension.md`, sección 9).
+- ~~**P2 · Advanced Summoner, textos viejos hasta su paso**~~ **RESUELTO (2026-12-06):** la rama
+  (paso 2), el set Legion Regalia (paso 3) y los accesorios (paso 4) ya dicen lo que hacen.
 - **P1 · La rama Fusion, sin jugar** (paso 2, 2026-12-06). Mirar: que una partida con los nodos
   viejos recupere sus puntos al cargar; que los 4 huecos salgan en ARMY solo siendo Advanced
   Summoner (con otra subclase del Invocador, no); "x2.5" con Herald's Mark; que el eco salte a 3
@@ -87,6 +84,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   vez de 6 (escalón I) y los ecos pegan más; Ascendant: +2 en ARMY y que en la Ascensión se note
   la defensa ignorada contra enemigos duros. Y el arte: el gorro del Herald (que la cola por la
   nuca y el pelo se vean bien al andar) y los rayos de la corona del Ascendant en cada fotograma.
+- **P1 · Los accesorios del Advanced Summoner, sin jugar** (paso 4, 2026-12-06). Mirar: que las
+  recetas salgan (el Legion Standard ya no pide el Summoner Emblem; el Warlord's Banner tras
+  Plantera; el Covenant of the Host en el Manipulador Antiguo); que una pieza no se pueda poner
+  junto a otra que la contiene (el Sigil con el Standard, la Eternal Crown con el Covenant), en los
+  dos órdenes; que el Overclock Governor de una partida vieja salga como Herald's Horn; el
+  descanso de la Q 2 s más corto con el Banner (REST); los huecos en ARMY; y que la barra no se
+  llene demasiado rápido con todo puesto (el paso 6 lo mide).
 - **P3 · Beast, "Alpha Beast" dice "+10% summon knockback" pero da +100 %** (`GetKnockback += 1f`
   suma un 100 %). Visto el 2026-12-06 al escribir Deep Echo (que sí da su +25 %). Se arregla
   cuando se rehaga el Beast Tamer.

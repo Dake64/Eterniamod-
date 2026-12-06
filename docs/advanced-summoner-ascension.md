@@ -229,3 +229,35 @@ Las piezas dan huecos y daño de invocación a cualquier Invocador; el bono de s
   `SubclassArmorSourceSmokeTest` (la puerta `IsActiveAdvancedSummoner` y la escalera de 3 sets),
   `ArmorSpriteQualitySourceSmokeTest` (44 sets, 132 iconos) y `AdvancedSummonerSourceSmokeTest`
   (los dos ganchos). Compila; 191/191. **Sin jugar.**
+
+### Paso 4, los accesorios (2026-12-06)
+
+Una sola familia (`Content/Items/HostFamily.cs`), como la del Energy Gunner: cada pieza combinada
+da lo de sus partes en un solo hueco (el Sigil cuenta una vez), añade lo suyo y no se puede llevar
+junto a lo que absorbió.
+
+| Pieza | Etapa y receta | Para cualquier Invocador | Para el Advanced Summoner |
+|---|---|---|---|
+| **Commander's Sigil** | Antes del Muro (grillete, huesos, plata) | +5 % de daño | la barra un 30 % más rápida |
+| **Legion Standard** | Sigil + Necromantic Scroll + 8 Almas de Noche | +1 hueco, +5 % | lo del Sigil y el eco un 10 % más |
+| **Herald's Horn** (antes Overclock Governor) | Sigil + Papyrus Scarab + 10 Almas de Vista | +1 hueco, +5 % | lo del Sigil y la Ascensión 1 s más |
+| **Warlord's Banner** (nuevo) | Standard + Horn + 10 de Ectoplasma (tras Plantera) | +2 huecos, +5 % | todo lo anterior y la Q descansa 2 s menos (nunca menos de 3 s) |
+| **Eternal Crown** | igual que antes | +14 %, +2 huecos | la barra un 30 % más rápida y el eco un 5 % más (y lo suyo para el Beast Tamer y el Tech Summoner) |
+| **Covenant of the Host** (nuevo) | Banner + Eternal Crown + 8 barras lunares | +19 %, +4 huecos | todo lo anterior (la barra un 69 % más rápida, el eco un 15 % más) y la Ascensión pega un 10 % más |
+
+- **Cambios en las piezas viejas:** el Legion Standard daba la barra +40 % y el eco +10 %; ahora
+  lleva lo del Sigil (+30 % y +5 % de daño). Su receta ya no pide el Summoner Emblem (que es suerte
+  en el Muro); pide 8 Almas de Noche. El Herald's Horn ya no da velocidad de látigo; da lo del
+  Sigil y +1 hueco. La clase interna sigue siendo `OverclockGovernor`: las partidas que lo tienen
+  lo conservan, solo cambia su nombre en el juego.
+- **Ganchos nuevos** en `AdvancedSummonerPlayer`: `AccRestCutTicks` (el descanso, con el mínimo
+  de `AscensionRules.RestFor(shortVigil, cut)`) y `AccAscensionDamage` (solo en la Ascensión).
+- **El arte** sale de `tools/gen_items.ps1`, con tres formas nuevas: `horn` (un cuerno de latón
+  con el banderín azul del heraldo), `warbanner` (un estandarte carmesí colgado de una cruceta,
+  con dos espadas cruzadas) y `hostseal` (un sello de oro con rayos de luz y una corona sobre
+  marfil). El revisor solo avisa de "contorno claro": los rayos brillan a propósito y la tela del
+  estandarte es más oscura que su borde (74 %).
+- **Pruebas:** nueva `HostFamilySourceSmokeTest` (las sumas, las recetas, que se rechacen en los
+  dos sentidos, los dibujos y los textos); al día `AccessorySourceSmokeTest`,
+  `AscensionRulesSmokeTest` (el descanso recortado y su mínimo), `AdvancedSummonerSourceSmokeTest`
+  y `FusionBranchSourceSmokeTest`. Compila; 192/192. **Sin jugar.**

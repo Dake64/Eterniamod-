@@ -2287,17 +2287,45 @@ Mods: {
 
 			CommandersSigil: {
 				DisplayName: Commander's Sigil
-				Tooltip: Command charges 30% faster. Overclock comes around sooner.
+				Tooltip:
+					'''
+					+5% summon damage
+					Advanced Summoner: Command fills 30% faster
+					'''
 			}
 
 			LegionStandard: {
 				DisplayName: Legion Standard
-				Tooltip: A full roster is worth far more, and Command charges 40% faster. +1 minion.
+				Tooltip:
+					'''
+					The Commander's Sigil, raised on a standard.
+					+1 minion and +5% summon damage
+					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 10% more of the hit
+					Will not be worn beside the Commander's Sigil
+					'''
 			}
 
 			OverclockGovernor: {
-				DisplayName: Overclock Governor
-				Tooltip: Overclock -- the window where you exceed your minion cap -- runs 5 seconds longer.
+				DisplayName: Herald's Horn
+				Tooltip:
+					'''
+					The Commander's Sigil, hung on a herald's horn.
+					+1 minion and +5% summon damage
+					Advanced Summoner: Command fills 30% faster, and the Ascension lasts 1 second longer
+					Will not be worn beside the Commander's Sigil
+					'''
+			}
+
+			WarlordsBanner: {
+				DisplayName: Warlord's Banner
+				Tooltip:
+					'''
+					The Legion Standard and the Herald's Horn, borne as one banner.
+					+2 minions and +5% summon damage
+					Advanced Summoner: Command fills 30% faster; the Ascension lasts 1 second longer and its echoes carry 10% more of the hit
+					After the Ascension, the key rests 2 seconds less
+					Will not be worn beside the pieces it was forged from
+					'''
 			}
 
 			EternalBulwark: {
@@ -2390,8 +2418,23 @@ Mods: {
 				DisplayName: Eternal Crown
 				Tooltip:
 					'''
-					The Summoner's capstone. Drives all three Summoner mechanics at once --
-					Ferocity, the Power Core, and Command. +2 minions.
+					The Summoner's capstone: +14% summon damage and +2 minions
+					Beast Tamer: the pack's fury builds 30% faster, and Primal Roar grants a further 12% summon damage
+					Tech Summoner: the Power Core charges 30% faster, and the Overdrive shield hardens by 10
+					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit
+					Will not be worn beside the Covenant of the Host
+					'''
+			}
+
+			HostCovenant: {
+				DisplayName: Covenant of the Host
+				Tooltip:
+					'''
+					The whole host and the Eternal Crown, bound in one covenant.
+					+19% summon damage and +4 minions
+					Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less
+					And the Crown's gifts: for the Beast Tamer, the fury 30% faster and Primal Roar 12% more; for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder
+					Will not be worn beside the pieces it was forged from
 					'''
 			}
 

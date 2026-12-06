@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Advanced Summoner, paso 4: la familia del Host, seis accesorios (D-052)
+
+- Objetivo: los accesorios del Advanced Summoner como una sola familia (sección 5 del diseño):
+  Commander's Sigil -> Legion Standard + Herald's Horn -> Warlord's Banner -> Covenant of the Host.
+- Archivos principales: `Content/Items/HostFamily.cs` (nuevo), `CommandersSigil.cs`,
+  `LegionStandard.cs`, `OverclockGovernor.cs` (Herald's Horn), `EternalCrown.cs`,
+  `WarlordsBanner.cs` y `HostCovenant.cs` (nuevos), `AdvancedSummonerPlayer.cs` (ganchos
+  `AccRestCutTicks` y `AccAscensionDamage`), `AscensionRules.cs` (`BannerRestCutTicks`,
+  `MinRestTicks`, `RestFor(shortVigil, cut)`), `tools/gen_items.ps1` (formas `horn`, `warbanner`,
+  `hostseal`), `en-US.hjson` (6 textos); prueba nueva `HostFamilySourceSmokeTest.ps1`.
+- Cambios:
+  - Cada pieza combinada da lo de sus partes en un hueco (el Sigil una vez), añade lo suyo y no
+    se pone junto a lo que absorbió, en los dos sentidos.
+  - **Legion Standard:** lo del Sigil, +1 hueco y el eco +10 % (antes la barra +40 %); su receta
+    cambia el Summoner Emblem por 8 Almas de Noche.
+  - **Herald's Horn** (el Overclock Governor con otro nombre; misma clase): lo del Sigil, +1 hueco
+    y la Ascensión +1 s (antes +1 s y +8 % de látigo).
+  - **Warlord's Banner** (nuevo, tras Plantera): los dos en un hueco, y la Q descansa 2 s menos
+    (nunca menos de 3 s).
+  - **Covenant of the Host** (nuevo, tras el Señor de la Luna): el Banner y la Eternal Crown en un
+    hueco, y la Ascensión pega un 10 % más. La Crown dice ya lo que da a cada subclase.
+- Verificacion: compila sin errores; 192/192 pruebas (una nueva; cuatro al día). `sprite_check`:
+  solo "contorno claro" (los rayos del sello brillan; la tela del estandarte, 74 %). **Sin jugar.**
+- Pendientes/riesgos: P1 de los accesorios sin jugar; con todo puesto la barra se llena un 69 %
+  más rápido y la Q descansa menos: el paso 6 (la simulación) dirá si la Ascensión dura demasiado.
+
 ## 2026-12-06 - Advanced Summoner, paso 3: las armaduras Herald, Legion Regalia y Ascendant (D-052)
 
 - Objetivo: la escalera de armaduras del Advanced Summoner (sección 4 del diseño): una por cada

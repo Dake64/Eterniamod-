@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**461 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**463 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -408,7 +408,7 @@ abre ese archivo para saber cuál de las dos.
 | `DakesSovereignGreaves` | Dake's Sovereign Greaves | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 | `DakesSovereignMantle` | Dake's Sovereign Mantle | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 
-## Accesorios (65)
+## Accesorios (67)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,7 +426,7 @@ abre ese archivo para saber cuál de las dos.
 | `BulwarkCharm` | Bulwark Charm | WarriorAccessory |  |  |  | Green | 1 Shackle, 14 IronBar (grupo) @ Anvils | Receta; vía ShieldFamily | hecho |
 | `CapacitorBank` | Capacitor Bank | SummonerAccessory |  |  |  | Green | 8 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
 | `ChainBreaker` | Chain Breaker | WarriorAccessory |  |  |  | Pink | 1 BrawlersWraps, 1 WarriorEmblem, 10 HallowedBar @ MythrilAnvil | Receta; vía ComboFamily | hecho |
-| `CommandersSigil` | Commander's Sigil | SummonerAccessory |  |  |  | Green | 1 Shackle, 25 Bone, 8 EterniaSilver (grupo) @ Anvils | Receta | hecho |
+| `CommandersSigil` | Commander's Sigil | SummonerAccessory |  |  |  | Green | 1 Shackle, 25 Bone, 8 EterniaSilver (grupo) @ Anvils | Receta; vía HostFamily | hecho |
 | `CoolantRig` | Coolant Rig | RangerAccessory |  |  |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 1 Shackle @ Anvils | Receta; vía ReactorFamily | hecho |
 | `CrimsonChalice` | Crimson Chalice | WarriorAccessory |  |  |  | Yellow | 1 BloodletterBand, 1 CrossNecklace, 8 SoulofFright @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
 | `CrimsonReliquary` | Crimson Reliquary | WarriorAccessory |  |  |  | Yellow | 1 HemophageSigil, 1 CrimsonChalice, 8 SoulofSight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
@@ -437,22 +437,23 @@ abre ese archivo para saber cuál de las dos.
 | `ElementalPrism` | Elemental Prism | MageAccessory |  |  |  | Pink | 1 AttunementCharm, 1 SorcererEmblem, 10 SoulofLight @ MythrilAnvil | Receta; vía ElementFamily | hecho |
 | `EndlessRhythm` | Endless Rhythm | WarriorAccessory |  |  |  | Yellow | 1 BrawlersWraps, 1 PowerGlove, 8 SoulofMight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
 | `EternalBulwark` | Eternal Bulwark | WarriorAccessory |  |  |  | Red | 1 SoulOfSteel, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
-| `EternalCrown` | Eternal Crown | SummonerAccessory |  |  |  | Red | 1 SoulOfThePack, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta | hecho |
+| `EternalCrown` | Eternal Crown | SummonerAccessory |  |  |  | Red | 1 SoulOfThePack, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía HostFamily | hecho |
 | `EternalGrimoire` | Eternal Grimoire | MageAccessory |  |  |  | Red | 1 SoulOfEmber, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía ElementFamily; vía HexFamily; vía WellFamily | hecho |
 | `EternalSight` | Eternal Sight | RangerAccessory |  |  |  | Red | 1 SoulOfTheHunt, 1 AvengerEmblem, 12 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily; vía ReactorFamily | hecho |
 | `FalconEye` | Falcon Eye | RangerAccessory |  |  |  | Pink | 1 HuntersLens, 1 MagicQuiver, 1 RangerEmblem @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `FusionCapacitor` | Fusion Capacitor | SummonerAccessory |  |  |  | Pink | 1 CapacitorBank, 1 SummonerEmblem, 10 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `HeatSinkArray` | Heat Sink Array | RangerAccessory |  |  |  | Pink | 1 CoolantRig, 1 RangerEmblem, 8 AncientBattery @ MythrilAnvil | Receta; vía ReactorFamily | hecho |
 | `HemophageSigil` | Hemophage Sigil | WarriorAccessory |  |  |  | Pink | 1 BloodletterBand, 1 WarriorEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
+| `HostCovenant` | Covenant of the Host | SummonerAccessory |  |  |  | Purple | 1 WarlordsBanner, 1 EternalCrown, 8 LunarBar @ LunarCraftingStation | Receta; vía HostFamily | hecho |
 | `HotStreakRig` | Hot Streak Rig | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 1 RangerEmblem, 8 SoulofMight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
 | `HuntCovenant` | Covenant of the Hunt | RangerAccessory |  |  |  | Purple | 1 HuntmastersScope, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía HuntFamily; vía ReactorFamily | hecho |
 | `HuntersLens` | Hunter's Lens | RangerAccessory |  |  |  | Green | 1 Aglet, 8 Leather, 10 Feather @ Anvils | Receta; vía HuntFamily | hecho |
 | `HuntmastersScope` | Huntmaster's Scope | RangerAccessory |  |  |  | Lime | 1 FalconEye, 1 SteadyNerve, 10 ShroomiteBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `InfinityLoop` | Infinity Loop | MageAccessory |  |  |  | Lime | 1 SiphonRing, 1 OverloadCore, 10 Ectoplasm @ MythrilAnvil | Receta; vía WellFamily | hecho |
 | `IronCovenant` | Iron Covenant | WarriorAccessory |  |  |  | Purple | 1 UnbrokenWraps, 1 EternalBulwark, 8 LunarBar @ LunarCraftingStation | Receta; vía ComboFamily; vía CrimsonTrailFamily; vía ShieldFamily | hecho |
-| `LegionStandard` | Legion Standard | SummonerAccessory |  |  |  | Pink | 1 CommandersSigil, 1 SummonerEmblem, 1 NecromanticScroll @ MythrilAnvil | Receta | hecho |
+| `LegionStandard` | Legion Standard | SummonerAccessory |  |  |  | Pink | 1 CommandersSigil, 1 NecromanticScroll, 8 SoulofNight @ MythrilAnvil | Receta; vía HostFamily | hecho |
 | `LichsSigil` | Lich's Sigil | MageAccessory |  |  |  | Yellow | 1 BonePhylactery, 1 ManaFlower, 15 Ectoplasm @ MythrilAnvil | Receta | hecho |
-| `OverclockGovernor` | Overclock Governor | SummonerAccessory |  |  |  | Yellow | 1 CommandersSigil, 1 PapyrusScarab, 10 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `OverclockGovernor` | Herald's Horn | SummonerAccessory |  |  |  | Yellow | 1 CommandersSigil, 1 PapyrusScarab, 10 SoulofSight @ MythrilAnvil | Receta; vía HostFamily | hecho |
 | `OverloadCore` | Overload Core | MageAccessory |  |  |  | LightRed | 1 StarwellCharm, 1 SorcererEmblem, 10 SoulofNight @ MythrilAnvil | Receta; vía WellFamily | hecho |
 | `PactSeal` | Pact Seal | MageAccessory |  |  |  | Pink | 1 CursedTalisman, 1 SorcererEmblem, 12 SoulofNight @ MythrilAnvil | Receta; vía HexFamily | hecho |
 | `PrimalConvergence` | Primal Convergence | MageAccessory |  |  |  | Yellow | 1 AttunementCharm, 1 ManaFlower, 10 SoulofSight @ MythrilAnvil | Receta; vía ElementFamily | hecho |
@@ -477,6 +478,7 @@ abre ese archivo para saber cuál de las dos.
 | `SteadyNerve` | Steady Nerve | RangerAccessory |  |  |  | Pink | 1 HuntersLens, 1 CrossNecklace, 8 HallowedBar @ MythrilAnvil | Receta; vía HuntFamily | hecho |
 | `UnbrokenWraps` | Unbroken Wraps | WarriorAccessory |  |  |  | Yellow | 1 ChainBreaker, 1 EndlessRhythm, 8 SoulofSight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
 | `Wardstone` | Wardstone | WarriorAccessory |  |  |  | Lime | 1 AegisCore, 1 ResonatingWard, 10 ChlorophyteBar @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
+| `WarlordsBanner` | Warlord's Banner | SummonerAccessory |  |  |  | Lime | 1 LegionStandard, 1 OverclockGovernor, 10 Ectoplasm @ MythrilAnvil | Receta; vía HostFamily | hecho |
 
 ## Accesorios -- maldiciones (2)
 

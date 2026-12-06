@@ -19,7 +19,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 191 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 192 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
 - **9 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger y Energy Gunner
   (este último, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -86,11 +86,12 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 5. **El Advanced Summoner, en marcha** (el dueño lo eligió el 2026-12-06; D-052,
    `docs/advanced-summoner-ascension.md`): la versión mejorada del Invocador, con más huecos y la
    **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Pasos 1 (la mecánica, `b50910b`),
-   2 (la rama, 19 nodos y ETERNAL HOST, `3bf79d3`) y 3 (las armaduras Herald, Legion Regalia y
-   Ascendant) programados; sin jugar.** Siguiente:
+   2 (la rama, 19 nodos y ETERNAL HOST, `3bf79d3`), 3 (las armaduras, `036ac24`) y 4 (los
+   accesorios: la familia del Host) programados; sin jugar.** Siguiente:
    - que el dueño lo pruebe con los pasos que se le dieron en la conversación;
-   - **paso 4, los accesorios:** Commander's Sigil -> Legion Standard + Herald's Horn -> Warlord's
-     Banner -> Covenant of the Host (con la Eternal Crown).
+   - **paso 5, los bastones:** un 7.º tras Plantera, una firma por bastón (ENSEÑAR LA LISTA AL
+     DUEÑO ANTES de programar), balance por hueco a 0,85-1x de vanilla, una prueba nueva de DPS
+     de invocaciones, y el Fusion Whip dice "ASCEND".
 6. **Antes de la 0.10:** terminar el Advanced Summoner o publicar la 0.10 sin él (lo decide el
    dueño). Una versión se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
@@ -260,7 +261,7 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
   sí del dueño ("si haz el commit"): `e7723d2`, un solo commit para los pasos 4 a 7 (comparten
   archivos); `en-US.hjson` solo con nuestras líneas. Sin push.
 
-## Esta sesión (2026-12-06): el Advanced Summoner, diseño y pasos 1 a 3
+## Esta sesión (2026-12-06): el Advanced Summoner, diseño y pasos 1 a 4
 
 - El dueño eligió seguir con las subclases del Invocador, empezando por el **Advanced Summoner**:
   "la version mejorada de la clase invocador", con más huecos en su árbol y una habilidad que
@@ -291,3 +292,12 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
   cualquier Invocador; el bono de set, solo al Advanced Summoner. Arte nuevo desde
   `tools/gen_armor.ps1` (dos cascos nuevos: el gorro del heraldo y la corona de rayos). Cuatro
   pruebas al día. **Compila; 191/191. Sin jugar.**
+- Paso 3 guardado en git con el sí del dueño ("si haz elk commit y continua"): `036ac24` (sin push).
+- **Paso 4 (los accesorios) programado** (tabla en la sección 9 del diseño): una sola familia,
+  **Commander's Sigil -> Legion Standard + Herald's Horn -> Warlord's Banner -> Covenant of the
+  Host** (con la Eternal Crown). Cada pieza combinada da lo de sus partes en un hueco y no se pone
+  junto a ellas. Nuevos: el **Warlord's Banner** (la Q descansa 2 s menos) y el **Covenant of the
+  Host** (la Ascensión pega un 10 % más). El Overclock Governor se llama ahora **Herald's Horn**
+  (misma clase: las partidas lo conservan). El Legion Standard ya no pide el Summoner Emblem.
+  Tres dibujos nuevos (cuerno, estandarte, sello). Prueba nueva `HostFamilySourceSmokeTest`.
+  **Compila; 192/192. Sin jugar.** Ya no quedan textos viejos del Advanced Summoner.

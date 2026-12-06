@@ -78,6 +78,8 @@ $mechanicHooks = @{
     "CommandersSigil"    = "AccCommandRateMult"
     "LegionStandard"     = "AccEchoShare"
     "OverclockGovernor"  = "AccAscensionBonusTicks"
+    "WarlordsBanner"     = "AccRestCutTicks"
+    "HostCovenant"       = "AccAscensionDamage"
     # Warrior
     "BrawlersWraps"      = "AccBonusMaxCombo"
     "ChainBreaker"       = "AccBonusMaxCombo"
@@ -124,7 +126,7 @@ $playerHooks = @{
     "GunslingerPlayer"       = @("AccEffectMult", "AccEffectBonusTicks", "AccScarMult", "AccRestCut", "AccRadiusMult", "AccShatterBonus", "AccCrippleBonus", "AccExposeBonus", "AccCalledDamage", "AccCalledMult")
     "BeastTamerPlayer"       = @("AccFerocityGainMult", "AccFerocityDecayMult", "AccFrenzyDamage")
     "TechSummonerPlayer"     = @("AccCoreRateMult", "AccOverdriveDefense", "AccOverdriveBonusTicks")
-    "AdvancedSummonerPlayer" = @("AccCommandRateMult", "AccEchoShare", "AccAscensionBonusTicks")
+    "AdvancedSummonerPlayer" = @("AccCommandRateMult", "AccEchoShare", "AccAscensionBonusTicks", "AccMarkedBonus", "AccAscensionArmorPen", "AccRestCutTicks", "AccAscensionDamage")
     "FighterPlayer"          = @("AccBonusMaxCombo", "AccBonusComboDuration", "AccHurtComboKeep")
     "FighterSkillPlayer"     = @("AccRemateDamageMult", "AccRemateRefundFraction", "AccRemateRadiusBonus")
     "CrimsonTrailPlayer"     = @("AccTrailGainMult")

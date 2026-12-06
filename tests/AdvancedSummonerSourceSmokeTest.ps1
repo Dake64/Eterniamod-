@@ -17,7 +17,8 @@ $player = Read-File "Content\Players\AdvancedSummonerPlayer.cs"
 
 foreach ($member in @("public float Command", "const float MaxCommand", "public int AscensionTicks", "IsActiveAdvancedSummoner",
                       "public float AccCommandRateMult", "public float AccEchoShare", "public int AccAscensionBonusTicks",
-                      "public float AccMarkedBonus", "public int AccAscensionArmorPen")) {
+                      "public float AccMarkedBonus", "public int AccAscensionArmorPen",
+                      "public int AccRestCutTicks", "public float AccAscensionDamage")) {
     if ($player -notmatch [regex]::Escape($member)) {
         throw "AdvancedSummonerPlayer should expose '$member'."
     }
@@ -31,7 +32,13 @@ foreach ($pin in @('AccMarkedBonus = 0f;', 'AccAscensionArmorPen = 0;',
                    'GetArmorPenetration\(DamageClass\.Summon\) \+= AccAscensionArmorPen')) {
     if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's armour hooks are not wired (missing: $pin)." }
 }
-$ascendedBlock = [regex]::Match($player, 'if \(Ascended\)\s*\{\s*Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\);[^}]*\}').Value
+# The accessory hooks (step 4): the Warlord's Banner shortens the rest, the Covenant of the Host
+# adds to the Ascension's damage -- both reset every frame.
+foreach ($pin in @('AccRestCutTicks = 0;', 'AccAscensionDamage = 0f;',
+                   'AscensionRules\.AscensionBonusFor\(exaltation\) \+ AccAscensionDamage;')) {
+    if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's accessory hooks are not wired (missing: $pin)." }
+}
+$ascendedBlock = [regex]::Match($player, 'if \(Ascended\)\s*\{\s*Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\)[^;]*;[^}]*\}').Value
 if ($ascendedBlock -notmatch 'AccAscensionArmorPen') { throw "The Ascendant's armour penetration must apply only while ascended." }
 
 # Gone: the Overclock and the LEGION bonus (damage for a full roster, D-019 -- the slots pay it).
@@ -57,8 +64,8 @@ foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.m
 # The key: a full bar opens the Ascension for the tier's length, then the key rests.
 foreach ($pin in @('AscensionRules\.Ready\(Command\)',
                    'AscensionRules\.DurationFor\(MechanicTier\.Current\(\)\)',
-                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestFor\(shortVigil\)\);',
-                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\);',
+                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestFor\(shortVigil, AccRestCutTicks\)\);',
+                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\) \+ AccAscensionDamage;',
                    'AscensionRules\.EchoDamage\(hit\.SourceDamage, extra\)',
                    'AscensionRules\.EchoesFor\(tier, others, choir\)',
                    'AscensionRules\.NovaAtEnd\(tier, firstLight\)',

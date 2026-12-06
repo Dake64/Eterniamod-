@@ -5,7 +5,8 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord. The Summoner's capstone -- it drives all three Summoner mechanics at once
-    // (Ferocity, the Power Core, Command/Legion).
+    // (Ferocity, the Power Core, Command). The Covenant of the Host carries it (HostFamily, D-052),
+    // so the two refuse each other.
     public class EternalCrown : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/EternalCrown";
@@ -33,6 +34,9 @@ namespace Eternia.Content.Items.Accessories
             player.GetDamage(DamageClass.Summon) += 0.14f;
             player.maxMinions += 2;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            HostFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

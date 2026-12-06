@@ -73,6 +73,8 @@ namespace Eternia.Content.Players
         public int AccAscensionBonusTicks;   // the Ascension lasts this much longer
         public float AccMarkedBonus;         // added to the marked foe's fill (x2; the Herald set)
         public int AccAscensionArmorPen;     // in the Ascension the summons ignore this much more defense (the Ascendant set)
+        public int AccRestCutTicks;          // the key rests this much less (the Warlord's Banner)
+        public float AccAscensionDamage;     // added to the Ascension's summon damage (the Covenant of the Host)
 
         // --- The Fusion branch, read every frame (ApplyBranch; the numbers are AscensionRules') ---
         private float rateMult = 1f;                         // Rallying Cry
@@ -103,6 +105,8 @@ namespace Eternia.Content.Players
             AccAscensionBonusTicks = 0;
             AccMarkedBonus = 0f;
             AccAscensionArmorPen = 0;
+            AccRestCutTicks = 0;
+            AccAscensionDamage = 0f;
         }
 
         // THE FUSION BRANCH: each node's turn of the bar or the Ascension (their plain Summoner share
@@ -248,7 +252,7 @@ namespace Eternia.Content.Players
 
             if (Ascended)
             {
-                Player.GetDamage(DamageClass.Summon) += AscensionRules.AscensionBonusFor(exaltation);
+                Player.GetDamage(DamageClass.Summon) += AscensionRules.AscensionBonusFor(exaltation) + AccAscensionDamage;
                 Player.GetArmorPenetration(DamageClass.Summon) += AccAscensionArmorPen;   // the Ascendant set
             }
             else if (gloryTicks > 0)
@@ -538,7 +542,7 @@ namespace Eternia.Content.Players
             Command = 0f;
             hostAdded = 0;
             gloryTicks = 0;
-            skill.SetCooldown(ticks + AscensionRules.RestFor(shortVigil));
+            skill.SetCooldown(ticks + AscensionRules.RestFor(shortVigil, AccRestCutTicks));
             Begin(ticks);
 
             if (Main.netMode == NetmodeID.MultiplayerClient)

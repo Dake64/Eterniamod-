@@ -99,7 +99,7 @@ $cards = @(
     @{ Node = "Gathering Host"; Card = '+1 minion slot'
        Code = @(,@($player, 'HasFusion\("Gathering Host"\) \? 1 : 0')) },
     @{ Node = "Short Vigil"; Card = 'the key rests 7 seconds after the Ascension, not 10'
-       Code = @(@($player, 'shortVigil = on && HasFusion\("Short Vigil"\)'), @($player, 'AscensionRules\.RestFor\(shortVigil\)')) },
+       Code = @(@($player, 'shortVigil = on && HasFusion\("Short Vigil"\)'), @($player, 'AscensionRules\.RestFor\(shortVigil[,)]')) },
     @{ Node = "Exaltation"; Card = 'in the Ascension your summons hit 30% harder, not 20%'
        Code = @(@($player, 'exaltation = on && HasFusion\("Exaltation"\)'), @($player, 'AscensionRules\.AscensionBonusFor\(exaltation\)')) },
     @{ Node = "Fading Glory"; Card = 'for 3 seconds after the Ascension your summons still hit 10% harder'

@@ -134,6 +134,13 @@ Eq(640, R.EchoReachFor(true), "Far Echo: 40 tiles");
 Eq(400, R.EchoReachFor(false), "...25 without it");
 Eq(420, R.RestFor(true), "Short Vigil: the key rests 7 seconds");
 Eq(600, R.RestFor(false), "...10 without it");
+// The accessories (step 4): the Warlord's Banner cuts the rest by 2 s, never under 3 s.
+Eq(120, R.BannerRestCutTicks, "the Banner: the key rests 2 seconds less");
+Eq(480, R.RestFor(false, R.BannerRestCutTicks), "...8 s instead of 10");
+Eq(300, R.RestFor(true, R.BannerRestCutTicks), "...5 s with Short Vigil");
+Eq(600, R.RestFor(false, 0), "no gear: the rest stays whole");
+Eq(600, R.RestFor(false, -60), "a negative cut never lengthens it");
+Eq(180, R.RestFor(true, 10000), "never under 3 seconds, whatever the gear cuts");
 Eq(0.30f, R.AscensionBonusFor(true), "Exaltation: +30%");
 Eq(0.20f, R.AscensionBonusFor(false), "...+20% without it");
 Eq(180, R.FadingGloryTicks, "Fading Glory: 3 seconds...");

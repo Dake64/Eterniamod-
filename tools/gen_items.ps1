@@ -50,6 +50,8 @@ $materials = [ordered]@{
   'FalconEye'=@('8A6A40','FFB040','3A2A14'); 'Huntmaster'=@('B08A40','FFB040','5A4018'); 'HuntCovenant'=@('3A2A14','FFB040','8A6A40');
   # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
   'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12'); 'ReactorCovenant'=@('6A7080','FF8030','1C2028');
+  # the host family (2026-12-06, D-052): the herald's blue on a brass horn, the war banner's crimson, the covenant's ivory and light
+  'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
   'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
@@ -573,6 +575,43 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
       Px $g $cx $cy 'white'; Px $g ($cx-1) ($cy-1) 'white'                                    # its white heart
       foreach ($a in 0,90,180,270) { $r=[Math]::PI*$a/180; Px $g ($cx+$w*0.4*[Math]::Cos($r)) ($cy+$w*0.4*[Math]::Sin($r)) 'light' }   # studs on the seal
     }
+    'horn' {
+      # THE HERALD'S HORN (the host family, D-052; the OverclockGovernor class): a brass horn lying
+      # across, the mouthpiece low on the left, the bell flaring up on the right, and the
+      # herald's blue pennant hanging from the tube, the host's gold badge on it.
+      # (Drawn thick: the outline takes a pixel off every edge, and a thin tube and bell vanished.)
+      Poly $g @(3,7.5,10,6,10,15.5,6.5,12.8,3,15.5) 'm'                                    # the pennant, swallowtailed
+      Ellipse $g 6.5 10.6 1.7 1.7 'a'                                                    # the badge
+      Seg $g 0.8 8.6 9.4 5.4 2.2 'gold'                                                    # the tube
+      Poly $g @(8.4,3.6,13.8,0,13.8,10,8.4,7.8) 'gold'                                       # the bell, flaring
+      Px $g 0.4 8.8 'steel'                                                                # the mouthpiece
+      Px $g 11 3.6 'white'; Px $g 5 6.8 'white'                                          # glints on the brass
+    }
+    'warbanner' {
+      # THE WARLORD'S BANNER (the host family's combined tier, D-052): the Standard and the Horn borne
+      # as one -- a pole with a gold finial, a crossbar, and a crimson banner hanging from it,
+      # swallowtailed, two gold swords crossed on it and a gold hem along its top.
+      Seg $g 2 ($h-0.5) 2 1.5 1.4 'wood'                                                      # the pole
+      Ellipse $g 2 1.2 1.2 1.2 'gold'                                                         # its finial
+      Seg $g 1.5 2.6 ($w-1.5) 2.6 1 'gold'                                                    # the crossbar
+      Poly $g @(3.4,3.2,($w-2),3.2,($w-2),($h-2),(($w+1.4)/2),($h-5),3.4,($h-2)) 'm'           # the banner, swallowtailed
+      Seg $g 3.6 4 ($w-2.2) 4 0.6 'g'                                                         # its hem
+      Seg $g 5.4 6 10.4 11 0.6 'a'; Seg $g 10.4 6 5.4 11 0.6 'a'                              # the crossed swords
+      Seg $g 4.8 10.4 6 11.6 0.5 'gold'; Seg $g 11 10.4 9.8 11.6 0.5 'gold'                   # their hilts
+    }
+    'hostseal' {
+      # THE COVENANT OF THE HOST (D-052): a gold seal ringed with rays of light, an ivory field, and
+      # a gold crown on it -- the whole host and the Eternal Crown, sworn on one seal; the light of
+      # the Ascendant's crown.
+      foreach ($a in 0,45,90,135,180,225,270,315) {                                           # the rays, the straight ones longer
+        $r=[Math]::PI*$a/180; $len = if ($a % 90 -eq 0) { $w*0.5 } else { $w*0.48 }
+        Seg $g ($cx+$w*0.28*[Math]::Cos($r)) ($cy+$w*0.28*[Math]::Sin($r)) ($cx+$len*[Math]::Cos($r)) ($cy+$len*[Math]::Sin($r)) 1.2 'a'
+      }
+      Ellipse $g $cx $cy ($w*0.32) ($w*0.32) 'gold'                                           # the seal
+      Ellipse $g $cx $cy ($w*0.23) ($w*0.23) 'm'                                              # the ivory field
+      Poly $g @(($cx-2.4),($cy+1.6),($cx+2.4),($cy+1.6),($cx+2.4),($cy-1.4),($cx+1.2),($cy-0.2),$cx,($cy-2.2),($cx-1.2),($cy-0.2),($cx-2.4),($cy-1.4)) 'gold'   # the crown
+      Px $g $cx ($cy+0.6) 'a'                                                                 # its stone
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -706,6 +745,9 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'DuelCovenant') { $k='medal' }           # the duel's covenant: the star of the law struck in gold on crimson
       elseif ($n -match 'ArcCondenser') { $k='condenser' }       # the Heat Sink and the Plating wound into one capacitor: a steel can, copper coil, an arc between its terminals
       elseif ($n -match 'ReactorCovenant') { $k='reactorseal' }  # the reactor's covenant: a gold seal round a burning core in a vented housing
+      elseif ($n -match 'OverclockGovernor') { $k='horn' }      # the Herald's Horn (the class kept its old name): a brass horn, the herald's blue pennant hanging from it
+      elseif ($n -match 'WarlordsBanner') { $k='warbanner' }    # the Standard and the Horn borne as one: a crossbar banner, swallowtailed, two swords crossed on it
+      elseif ($n -match 'HostCovenant') { $k='hostseal' }       # the host's covenant: a gold seal ringed with rays of light round a crown on ivory
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }

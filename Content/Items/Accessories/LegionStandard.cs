@@ -6,9 +6,10 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. It made a FULL roster worth more (the Legion bonus, gone with D-052); now the
-    // Ascension's echoes carry 10% more of the hit, and Command fills 40% faster. Pairs with the
-    // half-slot legion, which fills the roster fast.
+    // Hardmode: the Commander's Sigil raised on a standard with the Necromantic Scroll (HostFamily,
+    // D-052). What the sigil gave, the scroll's slot, and its own: the Ascension's echoes carry 10%
+    // more of the hit. Refuses the sigil it was forged from. (Until D-052 it made a FULL roster worth
+    // more -- the Legion bonus, gone with the Overclock.)
     public class LegionStandard : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/LegionStandard";
@@ -18,20 +19,26 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            var legion = player.GetModPlayer<AdvancedSummonerPlayer>();
+            var host = player.GetModPlayer<AdvancedSummonerPlayer>();
 
-            legion.AccCommandRateMult *= 1.40f;
-            legion.AccEchoShare += 0.10f;
+            // The sigil's share
+            host.AccCommandRateMult *= 1.30f;
+            player.GetDamage(DamageClass.Summon) += 0.05f;
 
+            // The standard's own
             player.maxMinions += 1;
+            host.AccEchoShare += 0.10f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            HostFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {
             CreateRecipe()
                 .AddIngredient<CommandersSigil>(1)
-                .AddIngredient(ItemID.SummonerEmblem, 1)
                 .AddIngredient(ItemID.NecromanticScroll, 1)
+                .AddIngredient(ItemID.SoulofNight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

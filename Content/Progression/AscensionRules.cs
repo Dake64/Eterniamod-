@@ -77,6 +77,11 @@ namespace Eternia.Content.Progression
         public const int EternalHostMaxTicks = 180;
         public const float EternalHostCommand = 25f;
 
+        // THE ACCESSORIES (step 4): the Warlord's Banner (and the Covenant of the Host that carries it)
+        // cuts the key's rest by two seconds; the rest never drops under three.
+        public const int BannerRestCutTicks = 120;
+        public const int MinRestTicks = 180;
+
         // How much a tick of fighting fills: a full army (every slot filled) fills the bar in
         // FullArmySeconds; a half-filled one in twice that; the marked foe doubles it; gear and
         // nodes multiply it. Nothing fills while the army is not fighting.
@@ -131,6 +136,8 @@ namespace Eternia.Content.Progression
         public static float AscensionBonusFor(bool exaltation) => exaltation ? ExaltationBonus : DamageBonus;
 
         public static int RestFor(bool shortVigil) => shortVigil ? ShortVigilRestTicks : RestTicks;
+
+        public static int RestFor(bool shortVigil, int cutTicks) => Math.Max(MinRestTicks, RestFor(shortVigil) - Math.Max(0, cutTicks));
 
         // From the Moon Lord, as the Ascension ends every summon bursts upon the nearest foe (First
         // Light: at every tier, at half strength before the Moon Lord).
