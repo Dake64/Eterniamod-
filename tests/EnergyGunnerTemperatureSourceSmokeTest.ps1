@@ -104,10 +104,39 @@ if ($ray -notmatch "if \(Main\.dedServ\)\s*\{\s*return;") { throw "The ray's eff
 foreach ($need in @("energyPlayer\.ReadyPercent", "energyPlayer\.RedLine", "NextDischarge", "AtRedLine", "DischargeReady", "DrawMark\(")) {
     if ($hud -notmatch $need) { throw "The heat bar should show the Discharge ($need missing)." }
 }
-if ($player -notmatch "public float ReadyPercent = EnergyDischargeRules\.ReadyPercent;" -or
-    $player -notmatch "public float RedLine = EnergyDischargeRules\.RedLinePercent;") {
+if ($player -notmatch "private float readyBase = EnergyDischargeRules\.ReadyPercent;" -or
+    $player -notmatch "private float redLineBase = EnergyDischargeRules\.RedLinePercent;") {
     throw "Without the nodes, the marks should sit at the rules' 30% and 90%."
 }
+# ...less what the armour takes off, never past the rules' floors (step 3).
+if ($player -notmatch "public float ReadyPercent => EnergyDischargeRules\.ReadyFor\(readyBase, AccReadyDrop\);" -or
+    $player -notmatch "public float RedLine => EnergyDischargeRules\.RedLineFor\(redLineBase, AccRedLineDrop\);") {
+    throw "The marks should move with the armour (Coilwright, the Fusion Exo), through the rules' floors."
+}
+
+# --- The armour ladder (step 3): the cycle, the Discharge, the red line ------------------------
+# Each set's bonus is the Energy Gunner's only (it gates), rides the player's Acc* hooks, and says
+# on its card what the hooks do.
+$armorDir = "Content\Items\Armor"
+$ladder = @(
+    @{ Set = "CoilwrightSet"; Card = 'The Discharge is ready with 10% less heat, and as your heat cools, what it stored cools half as fast'
+       Code = @('energy\.AccReadyDrop \+= 10f;', 'energy\.AccStoreKeep \+= 0\.5f;') },
+    @{ Set = "ReactorSuitSet"; Card = 'Your energy shots heat 15% less, so more of them fit in the heat, and the Discharge pays 20% more'
+       Code = @('energy\.AccHeatPerShotMult \*= 0\.85f;', 'energy\.AccDischargePower \+= 0\.20f;') },
+    @{ Set = "FusionExoSet"; Card = 'The red line starts 10% lower, and an OVERLOAD multiplies by 0.25 more'
+       Code = @('energy\.AccRedLineDrop \+= 10f;', 'energy\.AccOverloadBonus \+= 0\.25f;') })
+foreach ($rung in $ladder) {
+    $src = Read-Src "$armorDir\$($rung.Set).cs"
+    if ($src -notmatch [regex]::Escape("`"$($rung.Card)`"")) { throw "$($rung.Set)'s card no longer says '$($rung.Card)'." }
+    if ($src -notmatch 'if \(!energy\.IsActiveEnergyGunner\(\)\)\s*\{\s*return;') { throw "$($rung.Set)'s bonus is the Energy Gunner's only: it must gate." }
+    foreach ($c in $rung.Code) { if ($src -notmatch $c) { throw "$($rung.Set) promises '$($rung.Card)' but does not set it ($c)." } }
+}
+# The player reads every hook the ladder writes, and resets it every frame.
+foreach ($hook in @("AccReadyDrop", "AccStoreKeep", "AccRedLineDrop", "AccOverloadBonus")) {
+    if ($player -notmatch "$hook = 0f;") { throw "EnergyShooterPlayer should reset $hook every frame." }
+}
+if (([regex]::Matches($player, 'StoredAfterCooling\(StoredDamage, before, Heat, AccStoreKeep\)')).Count -ne 2) { throw "Both coolings (the vent and the Moon Lord's overheat) should keep what Coilwright holds." }
+if ($player -notmatch 'private float overloadMult => coilMult \+ AccOverloadBonus;') { throw "The Fusion Exo's Overload bonus should add to what an Overload multiplies by." }
 
 # --- The old tree is gone (step 2 rebuilt the branch: tests/EnergyBranchSourceSmokeTest.ps1) ------
 

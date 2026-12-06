@@ -17,6 +17,33 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-05 - Energy Gunner, paso 3: la escalera de armaduras
+
+- Objetivo: el paso 3 del diseño (`docs/energy-gunner-discharge.md`, sección 5).
+- Archivos principales: `Content/Items/Armor/CoilwrightSet.cs` y `FusionExoSet.cs` (nuevos) con
+  sus 12 PNG, `ReactorSuitSet.cs`, `tools/gen_armor.ps1` (cascos `goggles` y `fusionhelm`, peto
+  `coilrig`; 42 sets), `EnergyShooterPlayer.cs`, `EnergyDischargeRules.cs`, `en-US.hjson` (los
+  textos de las 6 piezas y el de las grebas del Reactor), `docs/CONTENIDO.md`, `docs/armor-reference`.
+- Cambios:
+  - **Coilwright** (inicio de hardmode, el ciclo): la Descarga lista con 10 % menos de calor, y lo
+    guardado se enfría la mitad de rápido al enfriarse el calor.
+  - **Reactor Suit** (tras los mecánicos, la Descarga): disparos un 15 % más fríos y la Descarga
+    paga un 20 % más (antes: 25 % más fríos y ventilar un 60 % más rápido, para "vivir en la zona
+    crítica"). Ahora el bono va solo para el Energy Gunner. Baja de Yellow a Lime (peto 16 → 15,
+    grebas +10 % → +6 % de velocidad), como sus pares.
+  - **Fusion Exo** (tras Golem, la línea roja): empieza 10 % más abajo y la Sobrecarga multiplica
+    0,25 más.
+  - Ganchos nuevos `AccReadyDrop`, `AccStoreKeep`, `AccRedLineDrop`, `AccOverloadBonus`; los
+    umbrales del jugador (`ReadyPercent`, `RedLine`) se calculan con los pisos de las reglas
+    (`ReadyFor`, `RedLineFor`: nunca por debajo del 10 % ni de la zona crítica).
+- Verificacion: compila; 187/187 pruebas (al día `ArmorSourceSmokeTest`,
+  `SubclassArmorSourceSmokeTest` con la escalera del Energy Gunner, `ArmorSpriteQualitySourceSmokeTest`
+  con 126 iconos, `EnergyGunnerTemperatureSourceSmokeTest` con la escalera carta por carta,
+  `EnergyDischargeRulesSmokeTest` con los pisos). `tools/sprite_check.ps1`: los 6 iconos sin avisos
+  contra Adamantita y Shroomite. No se ha jugado.
+- Pendientes/riesgos: `PENDIENTES_Y_RIESGOS.md` (las armaduras sin jugar; los Plasma Cores del
+  Reactor Suit, difíciles antes de los marcianos).
+
 ## 2026-12-05 - Energy Gunner, paso 2: la rama Energy (19 nodos + MELTDOWN)
 
 - Objetivo: el paso 2 del diseño (`docs/energy-gunner-discharge.md`, sección 4).

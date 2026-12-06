@@ -7,9 +7,16 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ENERGY GUNNER (Temperature).
-    // Set bonus: energy weapons run 25% cooler and vent 60% faster -- the whole set exists to let
-    // you PARK in the 70-99% critical zone instead of just visiting it.
+    // HARDMODE, AFTER THE MECHANICAL BOSSES -- ENERGY GUNNER (the Discharge), the middle rung of the
+    // ladder. Coilwright teaches the CYCLE; the Reactor Suit feeds the DISCHARGE itself: your shots
+    // heat less, so more of them -- and more of their damage -- fit in the heat before it is full,
+    // and the Discharge pays more for what it holds. The Fusion Exo is the RED LINE after it. The
+    // Gunslinger Rig's place in the Gunslinger's ladder, and its bar: Chlorophyte.
+    //
+    // Until 2026-12-05 (D-051) it was the Energy Gunner's only set, and its bonus served the old
+    // thermostat: "run 25% cooler and vent 60% faster -- live in the critical zone". The zone gives
+    // fire rate only now, and venting faster throws away what the heat stored, so the bonus became
+    // the Discharge's. Its pieces came down from Yellow to the middle rung's Lime and numbers.
     [AutoloadEquip(EquipType.Head)]
     public class ReactorSuitHelm : RangerArmor
     {
@@ -17,7 +24,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);
             Item.headSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head);
         }
 
@@ -31,11 +38,17 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "Energy weapons run 25% cooler and vent 60% faster. Live in the critical zone.";
+                "Your energy shots heat 15% less, so more of them fit in the heat, and the Discharge pays 20% more";
 
             var energy = player.GetModPlayer<EnergyShooterPlayer>();
-            energy.AccHeatPerShotMult *= 0.75f;
-            energy.AccCoolRateMult *= 1.60f;
+
+            if (!energy.IsActiveEnergyGunner())
+            {
+                return;
+            }
+
+            energy.AccHeatPerShotMult *= 0.85f;
+            energy.AccDischargePower += 0.20f;
         }
 
         public override void AddRecipes() =>
@@ -54,7 +67,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 16, rare: ItemRarityID.Yellow, valueSilver: 320);
+            SetArmorDefaults(defense: 15, rare: ItemRarityID.Lime, valueSilver: 300);
             Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
@@ -77,13 +90,15 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 12, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 12, rare: ItemRarityID.Lime, valueSilver: 240);
             Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
+        // +6% ranged speed (it was +10%: with the visor's +10 crit the set stood above the Gunslinger
+        // Rig and the Hawkeye Garb, its rung's peers).
         public override void UpdateEquip(Player player)
         {
-            player.GetAttackSpeed(DamageClass.Ranged) += 0.10f;
+            player.GetAttackSpeed(DamageClass.Ranged) += 0.06f;
             player.moveSpeed += 0.08f;
         }
 

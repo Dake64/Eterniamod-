@@ -54,9 +54,9 @@ namespace Eternia.Content.Players
         private bool wasAtRedLine;
 
         // --- The branch, read every frame (ApplyBranch) ------------------------------------------
-        public float ReadyPercent = EnergyDischargeRules.ReadyPercent;   // Capacitor: 25
-        public float RedLine = EnergyDischargeRules.RedLinePercent;      // Red Zone: 85
-        private float overloadMult = EnergyDischargeRules.OverloadMult;  // Overload Coil: x1.75
+        private float readyBase = EnergyDischargeRules.ReadyPercent;      // Capacitor: 25
+        private float redLineBase = EnergyDischargeRules.RedLinePercent;  // Red Zone: 85
+        private float coilMult = EnergyDischargeRules.OverloadMult;       // Overload Coil: x1.75
         private float hotFrom = EnergyDischargeRules.HotPercent;         // Overclock: 30
         private int ventDelay = EnergyDischargeRules.VentDelayTicks;     // Heat Sink: +60
         private float heatMult = 1f;                                     // Thermal Feedback: x1.15
@@ -71,6 +71,15 @@ namespace Eternia.Content.Players
         private bool pressureValve;
         private bool twinCoils;
         private bool meltdown;
+
+        // Where the Discharge is ready and where the red line starts: the branch's, less what the
+        // armour takes off (Coilwright, the Fusion Exo), never past the rules' floors.
+        public float ReadyPercent => EnergyDischargeRules.ReadyFor(readyBase, AccReadyDrop);
+
+        public float RedLine => EnergyDischargeRules.RedLineFor(redLineBase, AccRedLineDrop);
+
+        // What an Overload multiplies by: x1.5, Overload Coil's x1.75, plus the Fusion Exo's.
+        private float overloadMult => coilMult + AccOverloadBonus;
 
         public float MaxHeat => EnergyDischargeRules.BaseMaxHeat + maxHeatBonus;
 
@@ -102,6 +111,10 @@ namespace Eternia.Content.Players
         public float AccCoolRateMult = 1f;
         public bool AccOverheatShield;
         public float AccDischargePower;   // the Discharge pays this much more (+0.10 = +10%)
+        public float AccReadyDrop;        // the Discharge is ready this many points of heat sooner (Coilwright: 10)
+        public float AccStoreKeep;        // as the heat cools, this share of what it would lose stays stored (Coilwright: 0.5)
+        public float AccRedLineDrop;      // the red line starts this many points lower (Fusion Exo: 10)
+        public float AccOverloadBonus;    // added to what an Overload multiplies by (Fusion Exo: +0.25)
 
         public override void ResetEffects()
         {
@@ -109,6 +122,10 @@ namespace Eternia.Content.Players
             AccCoolRateMult = 1f;
             AccOverheatShield = false;
             AccDischargePower = 0f;
+            AccReadyDrop = 0f;
+            AccStoreKeep = 0f;
+            AccRedLineDrop = 0f;
+            AccOverloadBonus = 0f;
         }
 
         public override void PostUpdateEquips()
@@ -123,7 +140,7 @@ namespace Eternia.Content.Players
             bool on = IsActiveEnergyGunner();
 
             ventDelay = EnergyDischargeRules.VentDelayTicks + (on && HasEnergy("Heat Sink") ? EnergyDischargeRules.HeatSinkDelayTicks : 0);
-            ReadyPercent = on && HasEnergy("Capacitor") ? EnergyDischargeRules.CapacitorReadyPercent : EnergyDischargeRules.ReadyPercent;
+            readyBase = on && HasEnergy("Capacitor") ? EnergyDischargeRules.CapacitorReadyPercent : EnergyDischargeRules.ReadyPercent;
             heatMult = on && HasEnergy("Thermal Feedback") ? EnergyDischargeRules.ThermalFeedbackHeat : 1f;
             hotFrom = on && HasEnergy("Overclock") ? EnergyDischargeRules.OverclockHotPercent : EnergyDischargeRules.HotPercent;
             refractoryLining = on && HasEnergy("Refractory Lining");
@@ -131,9 +148,9 @@ namespace Eternia.Content.Players
             afterglow = on && HasEnergy("Afterglow");
             rayLengthMult = on && HasEnergy("Long Exposure") ? EnergyDischargeRules.LongExposureLength : 1f;
             chainReaction = on && HasEnergy("Chain Reaction");
-            RedLine = on && HasEnergy("Red Zone") ? EnergyDischargeRules.RedZonePercent : EnergyDischargeRules.RedLinePercent;
+            redLineBase = on && HasEnergy("Red Zone") ? EnergyDischargeRules.RedZonePercent : EnergyDischargeRules.RedLinePercent;
             emergencyVent = on && HasEnergy("Emergency Vent");
-            overloadMult = on && HasEnergy("Overload Coil") ? EnergyDischargeRules.OverloadCoilMult : EnergyDischargeRules.OverloadMult;
+            coilMult = on && HasEnergy("Overload Coil") ? EnergyDischargeRules.OverloadCoilMult : EnergyDischargeRules.OverloadMult;
             lingeringCharge = on && HasEnergy("Lingering Charge");
             pressureValve = on && HasEnergy("Pressure Valve");
             twinCoils = on && HasEnergy("Twin Coils");
@@ -186,7 +203,7 @@ namespace Eternia.Content.Players
                     Heat = 0f;
                 }
 
-                StoredDamage = EnergyDischargeRules.StoredAfterCooling(StoredDamage, before, Heat);
+                StoredDamage = EnergyDischargeRules.StoredAfterCooling(StoredDamage, before, Heat, AccStoreKeep);
             }
 
             // An overheated weapon stays locked until it cools -- but the engine learns to VENT
@@ -205,7 +222,7 @@ namespace Eternia.Content.Players
                 {
                     float before = Heat;
                     Heat = release;
-                    StoredDamage = EnergyDischargeRules.StoredAfterCooling(StoredDamage, before, Heat);
+                    StoredDamage = EnergyDischargeRules.StoredAfterCooling(StoredDamage, before, Heat, AccStoreKeep);
                     Overheated = false;
                 }
                 else if (Heat <= release)

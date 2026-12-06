@@ -2592,7 +2592,37 @@ Mods: {
 
 			ReactorSuitGreaves: {
 				DisplayName: Reactor Greaves
-				Tooltip: +10% ranged speed and +8% movement speed
+				Tooltip: +6% ranged speed and +8% movement speed
+			}
+
+			CoilwrightGoggles: {
+				DisplayName: Coilwright Goggles
+				Tooltip: +6% ranged damage and +4% ranged critical strike chance
+			}
+
+			CoilwrightHarness: {
+				DisplayName: Coilwright Harness
+				Tooltip: +8% ranged damage and +4% ranged critical strike chance
+			}
+
+			CoilwrightBoots: {
+				DisplayName: Coilwright Boots
+				Tooltip: +4% ranged critical strike chance and +8% movement speed
+			}
+
+			FusionExoHelm: {
+				DisplayName: Fusion Exo Helm
+				Tooltip: +12% ranged damage and +6% ranged critical strike chance
+			}
+
+			FusionExoPlate: {
+				DisplayName: Fusion Exo Plate
+				Tooltip: +14% ranged damage and +4% ranged critical strike chance
+			}
+
+			FusionExoGreaves: {
+				DisplayName: Fusion Exo Greaves
+				Tooltip: +8% ranged critical strike chance and +10% movement speed
 			}
 
 			HawkeyeGarbHood: {

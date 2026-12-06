@@ -81,11 +81,17 @@ que dice.
 
 ## 5. Armaduras (tres sets de hardmode)
 
-| Etapa | Set | Idea del dibujo | Bono (a afinar en el paso 3) |
+| Etapa | Set | Idea del dibujo | Bono del set (solo si eres Energy Gunner) |
 |---|---|---|---|
-| Inicio de hardmode | **Coilwright** (nuevo) | gafas, bobinas de cobre en los hombros, cristales de energía | algo que ayude a aprender el ciclo de calor |
-| Tras los mecánicos | **Reactor Suit** (existe) | el de ahora | potencia la Descarga |
-| Tras Golem | **Fusion Exo** (nuevo) | casco cerrado con visor, placas, materiales marcianos | ensancha la línea roja |
+| Inicio de hardmode | **Coilwright** (nuevo) | gorra de cuero con gafas de cobre y lente cian, bobinas de cobre en los hombros, cristal de energía en el pecho | **El ciclo:** la Descarga está lista con 10 % menos de calor (20 %; 15 % con Capacitor), y al enfriarse el calor, lo guardado se enfría la mitad de rápido |
+| Tras los mecánicos | **Reactor Suit** (existe) | el de ahora | **La Descarga:** tus disparos calientan un 15 % menos (caben más en el calor) y la Descarga paga un 20 % más |
+| Tras Golem | **Fusion Exo** (nuevo) | casco blanco cerrado con un visor ancho naranja, hombreras de placas | **La línea roja:** empieza 10 % más abajo (80 %; 75 % con Red Zone) y la Sobrecarga multiplica 0,25 más (x1,75; x2 con Overload Coil) |
+
+Las piezas dan lo mismo que las de su escalón en las otras escaleras de Ranger: el Coilwright
+como el Duelist y el Stalker, el Reactor Suit como el Gunslinger Rig y el Hawkeye Garb, y el
+Fusion Exo como el Marshal y el Sunhawk (su peto da +4 % de crítico en vez de ahorrar munición,
+porque las armas de energía no gastan). Pisos que nada puede cruzar: la Descarga nunca está lista
+por debajo del 10 % y la línea roja nunca baja de la zona crítica (70 %).
 
 ## 6. Accesorios (la familia del reactor)
 
@@ -171,7 +177,17 @@ descargar" con "descargar bien". Meta, la del Gunslinger: cerca de +10-20 % en e
    - Pruebas: `EnergyBranchSourceSmokeTest.ps1` (nueva); se pusieron al día
      `EnergyDischargeRulesSmokeTest`, `EnergyGunnerTemperatureSourceSmokeTest`,
      `PassiveRuntimeEffectsSourceSmokeTest` y `PassiveTreeDepthSourceSmokeTest` (Ranger: 65 nodos).
-3. Las tres armaduras.
+3. Las tres armaduras (sección 5). **Programado el 2026-12-05 (compila y pasan las pruebas; sin
+   jugar).** Cómo quedó:
+   - `CoilwrightSet.cs` y `FusionExoSet.cs` (nuevos) y `ReactorSuitSet.cs` (bono nuevo; pasa de
+     Yellow a Lime, peto 16 → 15 de defensa, grebas +10 % → +6 % de velocidad, para quedar como
+     sus pares del mismo escalón).
+   - Recetas: Coilwright = barras de Adamantita/Titanio + Energy Crystal + Soul of Light; Fusion
+     Exo = Shroomite + Nullsteel + Plasma Core (de los marcianos); el Reactor Suit no cambia.
+   - Cuatro ganchos nuevos en `EnergyShooterPlayer` (`AccReadyDrop`, `AccStoreKeep`,
+     `AccRedLineDrop`, `AccOverloadBonus`); los pisos están en `EnergyDischargeRules`.
+   - Los dibujos salen de `tools/gen_armor.ps1`: dos cascos nuevos (`goggles`, `fusionhelm`) y un
+     peto nuevo (`coilrig`). El revisor no da avisos.
 4. La familia de accesorios.
 5. Las 21 firmas, la Energy Sidearm y la ventana de daño.
 6. La simulación y los números finales.

@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 40 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 42 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -31,9 +31,9 @@ Initialize-VanillaMasks $repoRoot
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
 #                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown huntercap hawkhelm
-#                tricorne marshalhat
+#                tricorne marshalhat goggles fusionhelm
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
-#                 tatters cape rig duster
+#                 tatters cape rig duster coilrig
 # legs families:  tassets spurred wraps techgreaves robehem
 $sets = @(
  @{n='Soulstone';    hc='SoulstoneHelm';    cc='SoulstoneChest';    lc='SoulstoneGreaves';    helm='greathelm';  hopt='crest';   chest='pauldronplate'; legs='tassets';     m='9AA0AA';k='6E7480';b='4A3A2A';s='3A3E48';h='C8D0DA';a='B8A24A';o='191C22'},
@@ -75,6 +75,8 @@ $sets = @(
  @{n='GunslingerRig';hc='GunslingerRigHelm';cc='GunslingerRigChest';lc='GunslingerRigGreaves';helm='brimhat';    hopt='';        chest='duster';        legs='spurred';     m='4A4038';k='302820';b='A07A30';s='161210';h='847264';a='FF9030';o='0C0A08'},
  @{n='Marshal';      hc='MarshalHat';       cc='MarshalDuster';     lc='MarshalSpurs';        helm='marshalhat'; hopt='';        chest='cape';   ctorso='rig';    legs='spurred';     m='D8CDB0';k='A89A78';b='C89A30';s='3A3020';h='F4ECD8';a='FFD050';o='1A140A'},
  @{n='ReactorSuit';  hc='ReactorSuitHelm';  cc='ReactorSuitChest';  lc='ReactorSuitGreaves';  helm='optic';      hopt='antenna'; chest='corearmor';     legs='techgreaves'; m='2A4A5A';k='183038';b='7A8A94';s='0A1618';h='5A98B0';a='50FFC8';o='040C10'},
+ @{n='Coilwright';   hc='CoilwrightGoggles';cc='CoilwrightHarness'; lc='CoilwrightBoots';     helm='goggles';    hopt='';        chest='coilrig';       legs='wraps';       m='6A4A30';k='44301C';b='C87038';s='1E140A';h='9A7450';a='48D8F0';o='100A04'},
+ @{n='FusionExo';    hc='FusionExoHelm';    cc='FusionExoPlate';    lc='FusionExoGreaves';    helm='fusionhelm'; hopt='';        chest='pauldronplate'; legs='tassets';     m='C8CCD6';k='8E94A2';b='4A505C';s='2A2E36';h='F0F2F8';a='FF7030';o='16181E'},
 
  @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
  @{n='Alphahide';    hc='AlphahideHood';    cc='AlphahideChest';    lc='AlphahideGreaves';    helm='beastskull'; hopt='tusks';   chest='chitin';        legs='wraps';       m='6A4030';k='44281C';b='BCAC88';s='1E120C';h='A0704E';a='E8B040';o='100A06'},
@@ -301,6 +303,33 @@ function DrawHelm($g,$fam,$opt,$dy){
       if ($opt -eq 'antenna') { Fill $g 6 (2+$dy) 6 (4+$dy) 'K'; Put $g 6 (1+$dy) 'A' }
       if ($opt -eq 'visor')   { Fill $g 10 (8+$dy) 15 (8+$dy) 'A'; Fill $g 11 (12+$dy) 14 (12+$dy) 'K' }
     }
+    'goggles' {
+      # THE COILWRIGHT'S GOGGLES (Coilwright, the Energy Gunner's first rung, 2026-12-05): a
+      # tinkerer's leather cap snug to the brow, an ear flap down the back, and big copper-rimmed
+      # goggles strapped over the eyes, their lens lit with the class's cyan. Not the Reactor's
+      # closed optic (a helm), not a hat: the workshop.
+      $m=NewMask; Rows $m @(@(3,8,12),@(4,6,14),@(5,5,15),@(6,5,15),@(7,5,14)) $dy
+      Rows $m @(@(8,5,7),@(9,5,7),@(10,5,6)) $dy                                              # the ear flap down the back
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Line $g @(@(8,3),@(9,4),@(10,5),@(10,6)) 'K' $dy                                          # the cap's seam, crown to brow
+      Put $g 6 (10+$dy) 'B'                                                                    # the flap's copper snap
+      Fill $g 6 (9+$dy) 10 (9+$dy) 'K'                                                         # the strap round the head
+      Fill $g 11 (8+$dy) 15 (11+$dy) 'B'; Put $g 11 (8+$dy) 'B1'; Put $g 15 (11+$dy) 'B0'; Put $g 11 (11+$dy) 'B0'   # the copper rim
+      Fill $g 12 (9+$dy) 14 (10+$dy) 'A'; Put $g 12 (9+$dy) 'A1'; Put $g 14 (10+$dy) 'A0'         # the lens, lit
+      Put $g 16 (9+$dy) 'K'; Put $g 16 (10+$dy) 'K'                                             # the rim's edge, forward
+    }
+    'fusionhelm' {
+      # THE FUSION EXO'S HELM (Fusion Exo, the Energy Gunner's last rung, 2026-12-05): a closed white
+      # helm with one wide visor burning fusion-orange across the face and round the side, a dark
+      # frame above and below it, a steel cell over the ear, and a low ridge down the crown. Not the
+      # Reactor's round optic: the visor is a band, the shell is pale.
+      $m=NewMask; Rows $m $shellRows $dy; Rows $m @(@(4,8,12)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 9 (8+$dy) 15 (8+$dy) 'S'; Fill $g 10 (11+$dy) 15 (11+$dy) 'S'                      # the visor's frame
+      Fill $g 9 (9+$dy) 15 (10+$dy) 'A'; Put $g 9 (9+$dy) 'A0'; Put $g 9 (10+$dy) 'A0'; Put $g 14 (9+$dy) 'A1'; Put $g 15 (9+$dy) 'A1'   # the visor band, hottest at the front
+      Fill $g 6 (10+$dy) 7 (12+$dy) 'B'; Put $g 6 (10+$dy) 'B1'; Put $g 7 (11+$dy) 'A'              # the cell over the ear, lit
+      Line $g @(@(8,4),@(9,4),@(10,4),@(11,4),@(12,4)) 'B' $dy; Put $g 10 (4+$dy) 'B1'                # the ridge down the crown
+      Put $g 12 (13+$dy) 'S'; Put $g 14 (13+$dy) 'S'                                            # the chin vents
+    }
     'tricorne' {
       # THE DUELIST'S TRICORNE (Duelist, the Gunslinger's first rung, 2026-10-07): a low crown and a
       # brim cocked up into a point at the front and one at the back, laced in silver along its
@@ -369,6 +398,8 @@ function DrawTorsoFamily($g,$m,$fam,$sd){
     'tatters'       { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; foreach ($x in @(6,8,10,12,14)) { if ($m[$x,$bottom]) { Put $g $x ($bottom+1) 'K'; if ($x -eq 10) { Put $g $x ($bottom+2) 'O' } } } }
     'rig'           { PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'; Line $g @(@(7,($top+1)),@(8,($top+2)),@(9,($top+3)),@(10,($top+4)),@(11,($top+5)),@(12,($top+6))) 'K'; Fill $g 8 ($bottom-1) 9 ($bottom-1) 'K'; Put $g 8 ($bottom-2) 'H'; Put $g 12 ($bottom-1) 'K' }
     'duster'        { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Put $g 12 ($top+1) 'H'; Put $g 13 ($top+2) 'H'; Put $g 12 ($top+2) 'H'; for ($x=6;$x -le 9;$x++){ if ($m[$x,$bottom]) { Put $g $x ($bottom+1) 'M'; Put $g $x ($bottom+2) 'K' } }; Put $g 6 ($bottom+2) 'O'; Put $g 9 ($bottom+2) 'O' }
+    # the Coilwright's harness (2026-12-05): leather, a copper strap across it, an energy crystal at the chest, a belt
+    'coilrig'       { PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Line $g @(@(7,($top+1)),@(8,($top+2)),@(9,($top+3)),@(10,($top+4)),@(11,($top+5)),@(12,($top+6))) 'B'; Fill $g 11 ($top+1) 12 ($top+2) 'A'; Put $g 11 ($top+1) 'A1'; Put $g 12 ($top+2) 'A0'; for ($x=0;$x -lt 20;$x++){ if ($m[$x,($bottom-1)] -and (Get $g $x ($bottom-1)) -ne 'O') { Put $g $x ($bottom-1) 'K' } }; Put $g 10 ($bottom-1) 'B1' }
   }
 }
 
@@ -384,6 +415,8 @@ function DrawShoulder($g,$fam,$sd){
     'aegis'         { Rows $m @(@(11,4,8),@(12,3,8),@(13,3,8),@(14,3,8),@(15,4,7)) 0; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'; Fill $g 4 12 7 12 'H'; Put $g 5 13 'A' }
     'mantle'        { Rows $m @(@(12,4,8),@(13,4,8)) 0; PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W' }
     'rig'           { Rows $m @(@(12,4,8),@(13,4,8)) 0; PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'; Put $g 6 12 'K' }
+    # the Coilwright's shoulder: a copper coil, its windings in shade, a spark of the crystal on top
+    'coilrig'       { Rows $m @(@(12,4,8),@(13,3,8),@(14,3,8),@(15,4,8)) 0; PaintPlate $g $m 'B' 'B1' 'B0' 'O' 'S' 'W'; foreach ($yy in @(13,15)) { for ($x=3;$x -le 8;$x++){ if ($m[$x,$yy] -and (Get $g $x $yy) -ne 'O') { Put $g $x $yy 'B0' } } }; Put $g 6 11 'A'; Put $g 6 10 'A1' }
     default         { }                                                             # robes carry nothing on the shoulder
   }
 }

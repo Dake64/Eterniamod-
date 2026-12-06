@@ -56,7 +56,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -127,7 +127,12 @@ foreach ($ladder in @(
     # The Gunslinger's (2026-10-07): the Duelist (a tricorne, a crimson coat with tails), the
     # Gunslinger Rig (the brim hat and the duster), the Marshal (a tall pale hat with the star, a
     # bone-white duster over a gold harness). The sight, the rhythm, the called shot.
-    @{ Sub = "Gunslinger"; Sets = @("Duelist", "GunslingerRig", "Marshal") })) {
+    @{ Sub = "Gunslinger"; Sets = @("Duelist", "GunslingerRig", "Marshal") },
+    # The Energy Gunner's (2026-12-05, step 3 of D-051): Coilwright (a leather cap with copper
+    # goggles, copper coils on the shoulders), the Reactor Suit (the round optic with its antenna),
+    # the Fusion Exo (a closed white helm with one wide orange visor, plates). The cycle, the
+    # Discharge, the red line.
+    @{ Sub = "Energy Gunner"; Sets = @("Coilwright", "ReactorSuit", "FusionExo") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {

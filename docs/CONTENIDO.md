@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**447 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**453 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -263,7 +263,7 @@ abre ese archivo para saber cuál de las dos.
 | `SoulforgedGreatsaber` | Soulforged Greatsaber | ModItem | 70 | 20 |  | Lime | 1 SoulforgedSabre, 8 RefinedPrototypeCore @ MythrilAnvil | Receta; vía Prototype02 | hecho |
 | `SoulforgedSabre` | Soulforged Sabre | ModItem | 30 | 20 |  | LightRed | 10 PrototypeCore @ Anvils | Receta; vía Prototype01 | hecho |
 
-## Armaduras (una fila por pieza) (120)
+## Armaduras (una fila por pieza) (126)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -291,6 +291,9 @@ abre ese archivo para saber cuál de las dos.
 | `CarnifexGreaves` | Carnifex Greaves | WarriorArmor |  |  | 21 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `CarnifexHood` | Carnifex Hood | WarriorArmor |  |  | 22 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `CarnifexPlate` | Carnifex Plate | WarriorArmor |  |  | 29 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `CoilwrightBoots` | Coilwright Boots | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 5 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `CoilwrightGoggles` | Coilwright Goggles | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 4 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `CoilwrightHarness` | Coilwright Harness | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 6 EnergyCrystal, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `DuelistBoots` | Duelist's Boots | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `DuelistCoat` | Duelist's Coat | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `DuelistTricorne` | Duelist's Tricorne | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
@@ -303,6 +306,9 @@ abre ese archivo para saber cuál de las dos.
 | `ExoframeChest` | Engineer's Exoframe | SummonerArmor |  |  | 16 | Yellow | 16 ChlorophyteBar, 5 DroneChassis, 5 ServoCore @ MythrilAnvil | Receta | hecho |
 | `ExoframeGreaves` | Exoframe Greaves | SummonerArmor |  |  | 12 | Yellow | 12 ChlorophyteBar, 4 ServoCore, 4 CommandChip @ MythrilAnvil | Receta | hecho |
 | `ExoframeHelm` | Exoframe Visor | SummonerArmor |  |  | 12 | Yellow | 10 ChlorophyteBar, 3 DroneChassis, 3 CommandChip @ MythrilAnvil | Receta | hecho |
+| `FusionExoGreaves` | Fusion Exo Greaves | RangerArmor |  |  | 13 | Cyan | 10 ShroomiteBar, 10 NullsteelBar, 5 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `FusionExoHelm` | Fusion Exo Helm | RangerArmor |  |  | 13 | Cyan | 8 ShroomiteBar, 8 NullsteelBar, 4 PlasmaCore @ MythrilAnvil | Receta | hecho |
+| `FusionExoPlate` | Fusion Exo Plate | RangerArmor |  |  | 17 | Cyan | 12 ShroomiteBar, 12 NullsteelBar, 6 PlasmaCore @ MythrilAnvil | Receta | hecho |
 | `GorewroughtChest` | Gorewrought Chestplate | WarriorArmor |  |  | 21 | Lime | 18 HallowedBar, 10 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `GorewroughtGreaves` | Gorewrought Greaves | WarriorArmor |  |  | 16 | Lime | 14 HallowedBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `GorewroughtHelm` | Gorewrought Helm | WarriorArmor |  |  | 16 | Lime | 12 HallowedBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
@@ -354,9 +360,9 @@ abre ese archivo para saber cuál de las dos.
 | `RampartChest` | Rampart Plate | WarriorArmor |  |  | 32 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `RampartGreaves` | Rampart Greaves | WarriorArmor |  |  | 23 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `RampartHelm` | Rampart Helm | WarriorArmor |  |  | 24 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofMight @ MythrilAnvil | Receta | hecho |
-| `ReactorSuitChest` | Reactor Suit | RangerArmor |  |  | 16 | Yellow | 16 ChlorophyteBar, 12 PlasmaCore, 8 AncientBattery @ MythrilAnvil | Receta | hecho |
-| `ReactorSuitGreaves` | Reactor Greaves | RangerArmor |  |  | 12 | Yellow | 12 ChlorophyteBar, 10 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
-| `ReactorSuitHelm` | Reactor Visor | RangerArmor |  |  | 12 | Yellow | 10 ChlorophyteBar, 8 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitChest` | Reactor Suit | RangerArmor |  |  | 15 | Lime | 16 ChlorophyteBar, 12 PlasmaCore, 8 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitGreaves` | Reactor Greaves | RangerArmor |  |  | 12 | Lime | 12 ChlorophyteBar, 10 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
+| `ReactorSuitHelm` | Reactor Visor | RangerArmor |  |  | 12 | Lime | 10 ChlorophyteBar, 8 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `ReveniteChest` | Revenite Mail | SoulMetalArmor |  |  | 8 | Green | 20 ReveniteBar @ Anvils | Receta | hecho |
 | `ReveniteGreaves` | Revenite Greaves | SoulMetalArmor |  |  | 7 | Green | 16 ReveniteBar @ Anvils | Receta | hecho |
 | `ReveniteHelm` | Revenite Helm | SoulMetalArmor |  |  | 7 | Green | 12 ReveniteBar @ Anvils | Receta | hecho |

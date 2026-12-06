@@ -82,6 +82,18 @@ namespace Eternia.Content.Progression
         public const float TwinCoilsShare = 0.40f;         // Twin Coils: a second, thin ray at another foe, 40% of a strike
         public const float TwinCoilsMinAngle = 0.17f;      // ...one at least ten degrees off the first ray
 
+        // --- THE ARMOUR (step 3: Coilwright, the Reactor Suit, the Fusion Exo) -------------------
+        // The sets ride EnergyShooterPlayer's Acc* hooks; these are the floors no stack of gear and
+        // nodes can push past.
+        public const float ReadyFloorPercent = 10f;        // the Discharge is never ready below 10% heat
+        // (and the red line never drops into the critical zone: its floor is CriticalPercent)
+
+        public static float ReadyFor(float basePercent, float drop) =>
+            Math.Max(ReadyFloorPercent, basePercent - Math.Max(0f, drop));
+
+        public static float RedLineFor(float basePercent, float drop) =>
+            Math.Max(CriticalPercent, basePercent - Math.Max(0f, drop));
+
         // An overheat frees the weapon at this share of the ceiling (Emergency Vent: 25% sooner,
         // counted from the top). From the Moon Lord it never locks, so the vent stays at 40%.
         public static float ReleaseFor(int tier, bool emergencyVent)
@@ -148,14 +160,22 @@ namespace Eternia.Content.Progression
 
         // The heat cools, and what it stored cools with it, in the same proportion: the Discharge
         // pays for the heat you still HAVE, not for every shot you ever fired.
-        public static float StoredAfterCooling(float stored, float heatBefore, float heatAfter)
+        public static float StoredAfterCooling(float stored, float heatBefore, float heatAfter) =>
+            StoredAfterCooling(stored, heatBefore, heatAfter, 0f);
+
+        // ...unless the gear holds some of it (Coilwright: keep 0.5, it cools half as fast). Cold,
+        // it holds nothing all the same.
+        public static float StoredAfterCooling(float stored, float heatBefore, float heatAfter, float keep)
         {
             if (heatBefore <= 0f || heatAfter <= 0f)
             {
                 return 0f;
             }
 
-            return stored * Math.Min(1f, heatAfter / heatBefore);
+            float ratio = Math.Min(1f, heatAfter / heatBefore);
+            float held = Math.Clamp(keep, 0f, 0.9f);
+
+            return stored * (1f - (1f - ratio) * (1f - held));
         }
     }
 }

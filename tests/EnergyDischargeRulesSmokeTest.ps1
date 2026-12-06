@@ -141,6 +141,19 @@ Eq(0.30f, R.ReleaseFor(R.TierOne, false), "without the node: the same as before"
 Eq(30, R.BurnFor(false), "an overheat burns 30");
 Eq(20, R.BurnFor(true), "Refractory Lining: 20");
 
+// --- THE ARMOUR (step 3): what the sets move, and the floors ------------------------------------
+Eq(20f, R.ReadyFor(R.ReadyPercent, 10f), "Coilwright: ready from 20%");
+Eq(15f, R.ReadyFor(R.CapacitorReadyPercent, 10f), "...15% with Capacitor");
+Eq(10f, R.ReadyFor(R.ReadyPercent, 90f), "never below the 10% floor");
+Eq(30f, R.ReadyFor(R.ReadyPercent, -5f), "a negative drop never raises it");
+Eq(80f, R.RedLineFor(R.RedLinePercent, 10f), "the Fusion Exo: the red line from 80%");
+Eq(75f, R.RedLineFor(R.RedZonePercent, 10f), "...75% with Red Zone");
+Eq(R.CriticalPercent, R.RedLineFor(R.RedLinePercent, 50f), "the red line never drops into the critical zone");
+Eq(750f, R.StoredAfterCooling(1000f, 80f, 40f, 0.5f), "Coilwright: half the heat gone, a quarter of the store gone");
+Eq(500f, R.StoredAfterCooling(1000f, 80f, 40f, 0f), "without it: half");
+Eq(0f, R.StoredAfterCooling(1000f, 80f, 0f, 0.5f), "cold, it holds nothing all the same");
+Eq(950f, R.StoredAfterCooling(1000f, 80f, 40f, 5f), "the keep is capped at 90% (it can never hold all of it)");
+
 Console.WriteLine("Discharge rules OK.");
 '@ | Set-Content -Path (Join-Path $tempRoot "Program.cs") -Encoding UTF8
 

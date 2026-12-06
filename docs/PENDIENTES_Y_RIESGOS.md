@@ -56,7 +56,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
 - **P2 · Las 10 subclases a medias** (lista en `ESTADO_ACTUAL.md`). **En curso: el Energy
-  Gunner** (D-051, diseñado con el dueño el 2026-12-05; pasos 1 y 2 de 7 programados).
+  Gunner** (D-051, diseñado con el dueño el 2026-12-05; pasos 1 a 3 de 7 programados).
 - **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05). Mirar: que el rayo
   salga recto de la mano y se pare en las paredes; que la cifra de la barra coincida con el daño
   (6 golpes iguales a un enemigo quieto, menos su defensa); que las armas no disparen mientras
@@ -73,8 +73,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   tiene Long Burn (Infinity) se queda con el Overcharge de Infinity (cuesta 6) sin pagar la
   diferencia: la lista de nodos no distingue de qué rama era. Caso raro (necesita las dos ramas
   en la misma partida); se deja así.
-- **P2 · Energy Gunner, textos del calor viejo** hasta su paso: el bono del Reactor Suit ("Live
-  in the critical zone", paso 3); Coolant Rig, Heat Sink Array, Refractory Plating, el tónico
+- **P1 · Las armaduras del Energy Gunner, sin jugar** (paso 3, 2026-12-05). Mirar: cómo se ven
+  puestas el Coilwright y el Fusion Exo (de pie, andando, saltando; la lente de las gafas y el
+  visor no deben parpadear), sus iconos a 1x; que con el Coilwright la marca dorada baje al 20 % y
+  con el Fusion Exo la roja al 80 %; y que el bono no haga nada si no eres Energy Gunner.
+- **P3 · Reactor Suit, material difícil:** pide 30 Plasma Cores, que tras los mecánicos solo
+  sueltan las Meteor Heads (1 de cada 15); los marcianos (1 de cada 4) llegan después de Golem.
+  Ya era así antes del paso 3. Mirarlo con la economía de materiales del arsenal (paso 5).
+- **P2 · Energy Gunner, textos del calor viejo** hasta su paso: ~~el bono del Reactor Suit~~
+  (resuelto en el paso 3); Coolant Rig, Heat Sink Array, Refractory Plating, el tónico
   Coolant Draught (anula el daño del sobrecalentamiento: con la Descarga eso deja llenar al 100 %
   gratis; paso 4) y los tooltips del Pulse Accelerator, el Singularity Rifle y otros (paso 5).
 - **P3 · Energy Gunner, el cuerpo solo lo ve el dueño:** el calor no viaja por red, así que el
