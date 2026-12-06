@@ -1,5 +1,6 @@
 using Terraria;
 using Terraria.ModLoader;
+using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 
 namespace Eternia.Content.Players
@@ -245,7 +246,8 @@ namespace Eternia.Content.Players
 
             else if (IsActiveSubclass(SoulId.Summoner, "Advanced Summoner"))
             {
-                Player.maxMinions += 2;
+                // One slot of its own (D-052; it was two): the other four are its branch's.
+                Player.maxMinions += AscensionRules.PromotionSlots;
 
                 Player.GetAttackSpeed(DamageClass.Summon)
                     += 0.10f;

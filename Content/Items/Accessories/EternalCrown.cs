@@ -28,7 +28,7 @@ namespace Eternia.Content.Items.Accessories
             // Advanced Summoner
             var legion = player.GetModPlayer<Players.AdvancedSummonerPlayer>();
             legion.AccCommandRateMult *= 1.30f;
-            legion.AccLegionScaleBonus += 0.06f;
+            legion.AccEchoShare += 0.05f; // the echoes carry 5% more of the hit (D-052)
 
             player.GetDamage(DamageClass.Summon) += 0.14f;
             player.maxMinions += 2;

@@ -129,7 +129,7 @@ $setMechanics = @{
     "MarshalSet"       = "AccCalledDamage"         # Gunslinger -- the called shot
     "AlphahideSet"     = "AccFerocityGainMult"     # Beast Tamer -- Ferocity
     "ExoframeSet"      = "AccCoreRateMult"         # Tech Summoner -- Power Core
-    "LegionRegaliaSet" = "AccLegionScaleBonus"     # Advanced Summoner -- Legion
+    "LegionRegaliaSet" = "AccEchoShare"            # Advanced Summoner -- the Ascension (D-052; step 3 reworks it)
 }
 
 foreach ($setName in $setMechanics.Keys) {

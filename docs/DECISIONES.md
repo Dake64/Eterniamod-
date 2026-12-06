@@ -81,6 +81,26 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Rifle, +33 %); (5) la Descarga paga **un 20 %** de lo guardado (antes 30 %); los dos rayos del
   Reactor Cannon, la mitad cada uno. Resultado: +14-22 % en el Muro, +38 % tras Plantera, +57 % en
   la pelea del Moon Lord y +77-121 % después, como el Gunslinger y el Archer.
+- **D-052** · 2026-12-06 · El Advanced Summoner es **el Invocador mejorado**: más huecos de
+  invocación y una Q que **mejora sus invocaciones**. Sirve con todas las invocaciones (vanilla y
+  del mod); sus 6 bastones (que se funden unos de otros, medio hueco cada criatura) son su
+  arsenal propio. **+1 hueco** al ascender y **+4** en su rama (nodos 3, 8, 13 y 18), solo para
+  él. La Q es la **ASCENSIÓN**: 6 s en que tus invocaciones se ven más grandes y brillan, pegan un
+  20 % más y cada golpe lanza un **eco** (30 % del golpe) que salta a otro enemigo, o al mismo si
+  está solo. Escalones: Plantera = 7 s y el eco salta a 2 enemigos; Moon Lord = 8 s y al terminar
+  cada invocación lanza una explosión final. La barra **Command** se llena con los golpes de tus
+  invocaciones (unos 10 s con el ejército completo; más lento con menos), el doble sobre el
+  enemigo marcado; se vacía despacio fuera de combate; tras la Ascensión, 10 s de descanso sin
+  llenarse. Se van el Overclock y el bono Legión (repetía lo de los huecos, D-019); se queda la
+  Sinergia de enjambre en sus bastones. Keystone **ETERNAL HOST**. Equipo: Herald / Legion
+  Regalia / Ascendant; Commander's Sigil → Legion Standard + Herald's Horn → Warlord's Banner →
+  Covenant of the Host (con el Eternal Crown); un 7.º bastón tras Plantera; el Fusion Whip dice
+  "ASCEND". Se queda el nombre. Diseño completo: `docs/advanced-summoner-ascension.md`.
+  *Por qué:* el dueño lo quiere como "la versión mejorada de la clase invocador, que en su árbol
+  te dé más slots de invocación, y que su habilidad tenga que ver con que mejore sus
+  invocaciones"; la Q de antes (Overclock) era, como las de las otras dos subclases del
+  Invocador, solo "un rato de más daño" (D-016). Elegido en tres rondas de `/grill-me` ("si a
+  todo" las tres veces).
 
 ## Progresión y balance
 

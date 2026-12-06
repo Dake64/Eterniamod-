@@ -6,7 +6,7 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. Command charges 30% faster -- Overclock comes around sooner.
+    // Pre-Hardmode. Command fills 30% faster -- the Ascension comes around sooner.
     public class CommandersSigil : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/CommandersSigil";

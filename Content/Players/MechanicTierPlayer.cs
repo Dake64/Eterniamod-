@@ -81,10 +81,10 @@ namespace Eternia.Content.Players
             beast.AccFerocityDecayMult *= slower;
             beast.AccFrenzyDamage += power;
 
-            var advanced = Player.GetModPlayer<AdvancedSummonerPlayer>();
-            advanced.AccCommandRateMult += gain;
-            advanced.AccLegionScaleBonus += 0.05f * steps;
-            advanced.AccOverclockBonusTicks += window;
+            // The Advanced Summoner's tiers are its rules (AscensionRules, D-052): the Ascension lasts
+            // seven seconds and its echo leaps to two foes from Plantera, eight seconds and a last
+            // burst from the Moon Lord. Until 2026-12-06 Command built faster, a full roster paid
+            // more and the Overclock ran longer here.
 
             var tech = Player.GetModPlayer<TechSummonerPlayer>();
             tech.AccCoreRateMult += gain;

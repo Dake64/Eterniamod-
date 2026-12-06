@@ -10,6 +10,11 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.UI
 {
+    // The Advanced Summoner's bar over its head (D-052): COMMAND filling while the summons fight --
+    // brighter and marked x2 while they hit the foe you marked -- then, full, READY; during the
+    // ASCENSION it runs down in the subclass's violet with the seconds left; after it, REST and the
+    // seconds until the bar may fill again. Under it, the ARMY: the slots filled out of the cap, the
+    // thing that makes the bar fill faster.
     public class AdvancedSummonerUI : ModSystem
     {
         public override void ModifyInterfaceLayers(
@@ -54,46 +59,62 @@ namespace Eternia.Content.UI
 
             drawPos = EterniaUI.ClampWorldAnchored(drawPos, -2, -44, 124, 68);
 
-            bool overclock = summoner.OverclockTimer > 0;
+            int rest = player.GetModPlayer<SkillPlayer>().SkillCooldown;
+            bool ascended = summoner.Ascended;
+            bool resting = !ascended && rest > 0;
+            float percent = summoner.Command / AdvancedSummonerPlayer.MaxCommand;
+            bool ready = !ascended && !resting && percent >= 1f;
 
-            // Command bar.
-            Rectangle backRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, 120, 12);
-
+            Rectangle backRect = new Rectangle((int)drawPos.X, (int)drawPos.Y, 120, 12);
             spriteBatch.Draw(texture, backRect, EterniaUI.PanelSurface * 0.86f);
 
-            float percent = summoner.Command / AdvancedSummonerPlayer.MaxCommand;
+            float fill;
+            Color fillColor;
+            string title;
+            Color titleColor = Color.White;
 
-            Color fillColor =
-                overclock ? new Color(220, 150, 255) :
-                percent >= 1f ? Color.MediumPurple :
-                Color.SlateBlue;
+            if (ascended)
+            {
+                fill = summoner.AscensionDuration <= 0 ? 0f : summoner.AscensionTicks / (float)summoner.AscensionDuration;
+                float pulse = 0.85f + 0.15f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 8f);
+                fillColor = AdvancedSummonerPlayer.AscensionColor * pulse;
+                title = $"ASCENSION {summoner.AscensionTicks / 60f:0.0}s";
+                titleColor = AdvancedSummonerPlayer.AscensionColor;
+            }
+            else if (resting)
+            {
+                fill = 0f;
+                fillColor = Color.Gray;
+                title = $"REST {rest / 60f:0.0}s";
+                titleColor = Color.LightGray;
+            }
+            else
+            {
+                fill = percent;
+                fillColor = ready ? new Color(225, 180, 255) : summoner.OnMarked ? new Color(170, 120, 240) : Color.SlateBlue;
 
-            Rectangle fillRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, (int)(120 * percent), 12);
+                var keys = EterniaKeybinds.SkillKey?.GetAssignedKeys();
+                bool unbound = keys == null || keys.Count == 0;
 
+                title = ready
+                    ? (unbound ? "COMMAND - READY (SET KEY)" : "COMMAND - READY")
+                    : $"COMMAND {(int)(percent * 100f)}%" + (summoner.Fighting && summoner.OnMarked ? "  x2" : "");
+                titleColor = ready ? new Color(225, 180, 255) : Color.White;
+            }
+
+            Rectangle fillRect = new Rectangle((int)drawPos.X, (int)drawPos.Y, (int)(120 * MathHelper.Clamp(fill, 0f, 1f)), 12);
             spriteBatch.Draw(texture, fillRect, fillColor);
 
-            EterniaUI.DrawBorder(spriteBatch, backRect, Color.Silver * 0.55f);
+            EterniaUI.DrawBorder(spriteBatch, backRect, ready ? new Color(225, 180, 255) : Color.Silver * 0.55f);
 
-            // Title / state.
-            EterniaUI.DrawText(
-                spriteBatch,
-                overclock
-                    ? "OVERCLOCK"
-                    : percent >= 1f
-                        ? "COMMAND - READY"
-                        : $"COMMAND {(int)(percent * 100f)}%",
-                drawPos + new Vector2(8, -20),
-                overclock ? new Color(220, 150, 255) : Color.White,
-                0.7f);
+            EterniaUI.DrawText(spriteBatch, title, drawPos + new Vector2(8, -20), titleColor, 0.7f);
 
-            // LEGION: how full the roster is -- the whole gameplan.
+            // The ARMY: how many slots are filled out of the cap -- a fuller army fills Command faster.
             int cap = player.maxMinions <= 0 ? 1 : player.maxMinions;
 
             EterniaUI.DrawText(
                 spriteBatch,
-                $"LEGION {player.slotsMinions:0.#}/{cap}",
+                $"ARMY {player.slotsMinions:0.#}/{cap}",
                 drawPos + new Vector2(8, 16),
                 Color.MediumPurple,
                 0.62f);

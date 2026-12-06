@@ -45,14 +45,14 @@ if ($beast -notmatch "IsActiveBeastTamer" -or
     throw "BeastTamerPlayer should build Ferocity from minion hits and spend it on a Primal Roar frenzy."
 }
 
-# --- Advanced Summoner: roster-fill synergy + Overclock (+cap) window ----------
+# --- Advanced Summoner: Command from the army's hits -> the ASCENSION (D-052) ---
 $adv = Load "AdvancedSummonerPlayer.cs"
 if ($adv -notmatch "IsActiveAdvancedSummoner" -or
     $adv -notmatch "Command" -or
-    $adv -notmatch "Overclock" -or
-    $adv -notmatch "maxMinions" -or
+    $adv -notmatch "AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.maxMinions" -or
+    $adv -notmatch "private void Echo\(" -or
     $adv -notmatch "SkillKey") {
-    throw "AdvancedSummonerPlayer should scale with roster fill and spend Command on an Overclock (+minion cap) window."
+    throw "AdvancedSummonerPlayer should fill Command from its army's hits (by slots filled) and spend it on the Ascension and its echo."
 }
 
 # --- Tech Summoner: Power Core battery -> Overdrive Protocol (dmg + shield) -----

@@ -69,7 +69,12 @@ namespace ETERNIA
         // foe, the point, the verb, its ticks and strength, the scar and the flags, so the server runs
         // the freeze and the cut shots and every client deals the shattered and exposed damage.
         // WeakPointGlobalNPC.
-        WeakPoint
+        WeakPoint,
+
+        // The Advanced Summoner opened an ASCENSION (client -> server -> every other client): its
+        // ticks, so the summons glow and the light shows on every screen; the echoes are the
+        // owner's projectiles, already synced. AdvancedSummonerPlayer (D-052).
+        Ascension
     }
 
     public class ETERNIA : Mod
@@ -303,6 +308,31 @@ namespace ETERNIA
                     if (Main.netMode == NetmodeID.Server)
                     {
                         InfinityMagePlayer.SendOverload(this, who, duration, ignoreClient: whoAmI);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.Ascension:
+                {
+                    int who = reader.ReadByte();
+                    int ticks = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        who = whoAmI;
+                    }
+
+                    if (who < 0 || who >= Main.maxPlayers || !Main.player[who].active)
+                    {
+                        break;
+                    }
+
+                    Main.player[who].GetModPlayer<AdvancedSummonerPlayer>().ReceiveAscension(ticks);
+
+                    if (Main.netMode == NetmodeID.Server)
+                    {
+                        AdvancedSummonerPlayer.SendAscension(this, who, ticks, ignoreClient: whoAmI);
                     }
 
                     break;

@@ -19,7 +19,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 189 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 190 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
 - **9 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger y Energy Gunner
   (este último, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -75,7 +75,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 3. **Jugar la 0.9** con `docs/PRUEBA_0.9.md` (pruebas 2 a 7) y vigilar #bug-reports
    (`.\tools\discord.ps1 reports`). Lo que salga se arregla en la siguiente versión.
 4. **El Energy Gunner, TERMINADO en el código** (D-051, `docs/energy-gunner-discharge.md`): los
-   7 pasos programados (1 `a3fde47`, 2 `0796e3b`, 3 `fde1d1f`; 4 a 7 sin commit todavía).
+   7 pasos programados y guardados en git (1 `a3fde47`, 2 `0796e3b`, 3 `fde1d1f`, 4 a 7 `e7723d2`; sin push).
    **Nada se ha jugado.** Siguiente:
    - que el dueño diga si acepta el **ajuste del paso 6** (las armas disparan durante el rayo,
      todas se llenan en 5 s, la Descarga paga el 20 %; D-051 y `PENDIENTES_Y_RIESGOS.md`);
@@ -83,8 +83,14 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      firmas, los accesorios, la Sidearm, la Sobrecarga tras Plantera);
    - publicar la guía en #guides solo cuando él lo diga (`.\tools\discord.ps1 guides -Yes`; el
      ensayo ya se hizo).
-5. **Antes de la 0.10:** decidir con el dueño la siguiente subclase (quedan 9 a medias) o publicar
-   la 0.10 tal cual. Una versión se cierra con el `.tmod` subido.
+5. **El Advanced Summoner, en marcha** (el dueño lo eligió el 2026-12-06; D-052,
+   `docs/advanced-summoner-ascension.md`): la versión mejorada del Invocador, con más huecos y la
+   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Paso 1 (la mecánica) programado;
+   sin jugar.** Siguiente:
+   - que el dueño lo pruebe con los pasos que se le dieron en la conversación (paso 1 ya en git);
+   - **paso 2, la rama:** enseñarle antes la lista de los 19 nodos y ETERNAL HOST.
+6. **Antes de la 0.10:** terminar el Advanced Summoner o publicar la 0.10 sin él (lo decide el
+   dueño). Una versión se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -248,5 +254,25 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
 - **Paso 7:** la guía en español y en inglés, el README, `ReleaseState` (9 terminadas), STATE OF
   THE MOD y CHANGELOG 0.10 en los tres textos. Ensayo de Discord `guides` hecho; **no se publicó
   nada.**
-- **Estado:** compila; **189/189 pruebas. Nada se ha visto en el juego.** Sin commit (los pasos 4
-  a 7 comparten archivos, así que irían juntos); `en-US.hjson` solo con nuestras líneas.
+- **Estado:** compila; **189/189 pruebas. Nada se ha visto en el juego.** Guardado en git con el
+  sí del dueño ("si haz el commit"): `e7723d2`, un solo commit para los pasos 4 a 7 (comparten
+  archivos); `en-US.hjson` solo con nuestras líneas. Sin push.
+
+## Esta sesión (2026-12-06): el Advanced Summoner, diseño y paso 1
+
+- El dueño eligió seguir con las subclases del Invocador, empezando por el **Advanced Summoner**:
+  "la version mejorada de la clase invocador", con más huecos en su árbol y una habilidad que
+  mejore sus invocaciones. Diseñado en tres rondas ("si a todo" cada vez): **D-052** y
+  `docs/advanced-summoner-ascension.md`.
+- **Paso 1 (la mecánica) programado** (detalle en la sección 9 del diseño):
+  - la barra **Command** se llena mientras las invocaciones golpean (por huecos llenos; x2 sobre
+    el enemigo marcado) y baja despacio al parar;
+  - la Q es la **Ascensión**: 6 s de brillo, +20 % de daño y un **eco** del 30 % de cada golpe
+    a otro enemigo; luego descansa 10 s;
+  - Plantera: 7 s y el eco salta a 2; Moon Lord: 8 s y una ráfaga de cada invocación al acabar;
+  - +1 hueco al ascender (antes +2); se van el Overclock y el bono Legión;
+  - funciona con TODAS las invocaciones, también las de vanilla; viaja por red (brillo).
+- **Quedan con textos viejos** hasta su paso: los nodos de la rama (paso 2), las armaduras
+  (paso 3) y los accesorios (paso 4). En `PENDIENTES_Y_RIESGOS.md`.
+- **Estado:** compila; **190/190 pruebas. Nada se ha visto en el juego.** Guardado en git con el sí del
+  dueño ("si haz el commit"); `en-US.hjson` solo con nuestra línea. Sin push.

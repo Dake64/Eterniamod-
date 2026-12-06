@@ -56,7 +56,20 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
 - **P2 · Las 9 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
-  2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente se elige con el dueño.
+  2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente, elegida por el dueño el
+  2026-12-06: el **Advanced Summoner** (D-052, `docs/advanced-summoner-ascension.md`), paso 1 hecho.
+- **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
+  barra suba solo mientras las invocaciones golpean (no con el látigo), unos 10 s con todos los
+  huecos llenos y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
+  eco salte a otro enemigo (o al mismo si está solo) y que no se dispare de más con invocaciones
+  muy rápidas; el brillo detrás de las invocaciones de vanilla (que no tape ni se vea raro en
+  centinelas o gusanos como el Stardust Dragon); que las del mod crezcan sin salirse de su sitio;
+  REST 10 s; los escalones de Plantera (2 ecos, 7 s) y Moon Lord (8 s y las ráfagas finales); y en
+  multijugador, que el otro jugador vea el brillo.
+- **P2 · Advanced Summoner, textos viejos hasta su paso:** los nodos de la rama Fusion (paso 2),
+  el set Legion Regalia en su tooltip de pieza (paso 3), y el Commander's Sigil, el Legion
+  Standard, el Overclock Governor y la Eternal Crown (paso 4) aún hablan del Overclock o del bono
+  Legión. Los efectos ya son los nuevos (`docs/advanced-summoner-ascension.md`, sección 9).
 - **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05; números del paso 6).
   Mirar: que el rayo salga recto de la mano y se pare en las paredes; que la cifra de la barra
   coincida con el daño (6 golpes iguales a un enemigo quieto, menos su defensa; 8 con la Laser

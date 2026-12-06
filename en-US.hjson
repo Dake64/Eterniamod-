@@ -3062,6 +3062,7 @@ Mods: {
 			WeakPointBurst.DisplayName: Weak Point Burst
 			EnergyDischarge.DisplayName: Discharge
 			SingularityWell.DisplayName: Singularity Well
+			AscensionEcho.DisplayName: Ascension Echo
 		}
 
 		DamageClasses: {

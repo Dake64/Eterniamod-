@@ -6,8 +6,9 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Makes a FULL roster worth far more: the Legion bonus scales up by a further 10%,
-    // and Command charges 40% faster. Pairs with the half-slot legion, which fills fast.
+    // Hardmode. It made a FULL roster worth more (the Legion bonus, gone with D-052); now the
+    // Ascension's echoes carry 10% more of the hit, and Command fills 40% faster. Pairs with the
+    // half-slot legion, which fills the roster fast.
     public class LegionStandard : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/LegionStandard";
@@ -20,7 +21,7 @@ namespace Eternia.Content.Items.Accessories
             var legion = player.GetModPlayer<AdvancedSummonerPlayer>();
 
             legion.AccCommandRateMult *= 1.40f;
-            legion.AccLegionScaleBonus += 0.10f;
+            legion.AccEchoShare += 0.10f;
 
             player.maxMinions += 1;
         }

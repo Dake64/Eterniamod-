@@ -8,34 +8,83 @@ function Read-File($rel) {
     return Get-Content -Raw $p
 }
 
-# --- LEGION / COMMAND / OVERCLOCK + Fusion passive shaping --------------------
+# --- THE ASCENSION (D-052, 2026-12-06; docs/advanced-summoner-ascension.md) ---------------------
+# The owner: the Advanced Summoner is "la version mejorada de la clase invocador", more slots and a
+# skill "que mejore sus invocaciones". The numbers live in AscensionRules (AscensionRulesSmokeTest);
+# here, that the player, the echo, the glow, the packet and the texts are wired to them.
 
 $player = Read-File "Content\Players\AdvancedSummonerPlayer.cs"
 
-foreach ($member in @("public float Command", "const float MaxCommand", "int OverclockTimer", "IsActiveAdvancedSummoner")) {
+foreach ($member in @("public float Command", "const float MaxCommand", "public int AscensionTicks", "IsActiveAdvancedSummoner",
+                      "public float AccCommandRateMult", "public float AccEchoShare", "public int AccAscensionBonusTicks")) {
     if ($player -notmatch [regex]::Escape($member)) {
         throw "AdvancedSummonerPlayer should expose '$member'."
     }
 }
 
-# LEGION: damage scales with how full the roster is.
-if ($player -notmatch "slotsMinions\s*/\s*cap") {
-    throw "LEGION should scale summon damage with how full the minion roster is."
+# Gone: the Overclock and the LEGION bonus (damage for a full roster, D-019 -- the slots pay it).
+foreach ($gone in @('OverclockTimer', 'slotsMinions\s*/\s*cap', 'Player\.maxMinions\s*\+=', 'Living Swarm')) {
+    if ($player -match $gone) { throw "AdvancedSummonerPlayer still carries the old Overclock/Legion ('$gone'): the Ascension replaced them." }
 }
 
-# OVERCLOCK raises the cap.
-if ($player -notmatch "OVERCLOCK" -or $player -notmatch "Player\.maxMinions\s*\+=") {
-    throw "Overclock should temporarily raise the minion cap."
+# Command fills from the army's HITS -- in proportion to the slots filled, x2 on the marked foe --
+# never from a whip's hit (the whip marks), and not while the key rests.
+foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.maxMinions, true, OnMarked, rate\)',
+                   'fightingTicks = AscensionRules\.FightingTicks;',
+                   'target\.whoAmI == Player\.MinionAttackTargetNPC',
+                   'ProjectileID\.Sets\.IsAWhip\[proj\.type\]',
+                   'if \(!Player\.GetModPlayer<SkillPlayer>\(\)\.CanUseSkill\(\)\)',
+                   'Command -= AscensionRules\.CalmDrainPerTick;')) {
+    if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's Command must fill as D-052 says (missing: $pin)." }
 }
 
-foreach ($node in @("Perfect Fusion", "Ultimate Fusion", "Synchronized Assault", "Transcendent Fusion", "Overdrive", "Singularity")) {
-    if ($player -notmatch "HasFusion\(`"$node`"\)") {
-        throw "Fusion node '$node' should shape the Legion/Overclock mechanic."
-    }
+# The key: a full bar opens the Ascension for the tier's length, then the key rests.
+foreach ($pin in @('AscensionRules\.Ready\(Command\)',
+                   'AscensionRules\.DurationFor\(MechanicTier\.Current\(\)\)',
+                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestTicks\);',
+                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.DamageBonus;',
+                   'AscensionRules\.EchoDamage\(hit\.SourceDamage, extra\)',
+                   'AscensionRules\.EchoesFor\(tier, others\)',
+                   'AscensionRules\.NovaAtEnd\(MechanicTier\.Current\(\)\)',
+                   'SendAscension\(Mod, Player\.whoAmI, ticks, ignoreClient: -1\)')) {
+    if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's Ascension must follow AscensionRules (missing: $pin)." }
 }
 
-if ($player -notmatch "HasKeystone\(`"Living Swarm`"\)") {
-    throw "The Living Swarm keystone should pay off past a full roster."
+# The echo strikes by itself from the owner's client and never echoes again.
+$echo = Read-File "Content\Projectiles\Summoner\AscensionEcho.cs"
+foreach ($pin in @('Projectile\.friendly = false;', 'Projectile\.owner == Main\.myPlayer', 'SimpleStrikeNPC\(Projectile\.damage', 'ProjectileFx\.Draw')) {
+    if ($echo -notmatch $pin) { throw "AscensionEcho must strike by itself, once, from the owner's client (missing: $pin)." }
+}
+if (-not (Test-Path (Join-Path $repoRoot "Content\Projectiles\Summoner\AscensionEcho.png"))) { throw "AscensionEcho needs its sprite (tools\gen_bolts.ps1)." }
+$bolts = Read-File "tools\gen_bolts.ps1"
+if ($bolts -notmatch "n='AscensionEcho'") { throw "AscensionEcho's sprite must come from tools\gen_bolts.ps1." }
+
+# Every summon glows (vanilla's too); the mod's own also grow.
+$glow = Read-File "Content\Globals\AscensionGlobalProjectile.cs"
+foreach ($pin in @('lateInstantiation && entity\.minion', 'GetModPlayer<AdvancedSummonerPlayer>\(\)\.Ascended', 'AscensionRules\.GrownScale', 'ParticleSystem\.GlowTexture')) {
+    if ($glow -notmatch $pin) { throw "AscensionGlobalProjectile must make every ascended summon glow (missing: $pin)." }
+}
+
+# The Ascension travels to every client.
+$mod = Read-File "ETERNIA.cs"
+if ($mod -notmatch 'case EterniaMessageType\.Ascension:' -or $mod -notmatch 'ReceiveAscension\(ticks\)') {
+    throw "ETERNIA.HandlePacket must relay the Ascension so the summons glow on every screen."
+}
+
+# One slot of its own at promotion (the branch adds four in step 2); the tiers are the rules'.
+$effects = Read-File "Content\Players\SubclassEffectsPlayer.cs"
+if ($effects -notmatch 'Player\.maxMinions \+= AscensionRules\.PromotionSlots;') { throw "The Advanced Summoner's own extra slot must be AscensionRules.PromotionSlots." }
+$tiers = Read-File "Content\Players\MechanicTierPlayer.cs"
+if ($tiers -match 'AdvancedSummonerPlayer') { throw "MechanicTierPlayer no longer feeds the Advanced Summoner: its tiers are AscensionRules'." }
+
+# The texts say it.
+$ceremony = Read-File "Content\Systems\AwakeningCeremony.cs"
+foreach ($pin in @('"Advanced Summoner" => \("THE ASCENSION"', 'THE ECHO SPLITS', 'THE LAST LIGHT')) {
+    if ($ceremony -notmatch $pin) { throw "The Awakening must announce the Ascension and its tiers (missing: $pin)." }
+}
+$hud = Read-File "Content\UI\AdvancedSummonerUI.cs"
+foreach ($pin in @('ASCENSION', 'REST', 'COMMAND - READY', 'ARMY')) {
+    if ($hud -notmatch $pin) { throw "The Advanced Summoner's bar must show '$pin'." }
 }
 
 # --- Legion minions: half-slot swarm -----------------------------------------

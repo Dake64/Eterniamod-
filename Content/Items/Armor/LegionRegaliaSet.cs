@@ -33,11 +33,11 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "+2 minions, a full roster is worth far more, and Command charges 50% faster";
+                "+2 minions, your Ascension's echoes hit harder, and Command fills 50% faster";
 
             var legion = player.GetModPlayer<AdvancedSummonerPlayer>();
             legion.AccCommandRateMult *= 1.50f;
-            legion.AccLegionScaleBonus += 0.12f;
+            legion.AccEchoShare += 0.10f; // the LEGION bonus went with D-052; step 3 reworks the set
 
             player.maxMinions += 2;
         }

@@ -192,10 +192,10 @@ namespace Eternia.Content.Systems
                     "The pack feeds on your fury. Let it roar.",
                     "Your pack's kills feed Ferocity; press {KEY} to roar and send them into a frenzy.",
                     new Color(255, 150, 40)),
-                "Advanced Summoner" => ("LEGION",
-                    "A full roster is a stronger roster. Fill the field.",
-                    "A fuller roster builds Command; press {KEY} to overclock the whole legion at once.",
-                    new Color(200, 120, 255)),
+                "Advanced Summoner" => ("THE ASCENSION",
+                    "The Summoner, perfected. Raise them higher.",
+                    "You command one more summon, and your branch adds four more. While your summons fight they build COMMAND -- faster the more slots you fill, twice as fast on the foe you mark. Full, press {KEY} and for six seconds every summon ASCENDS: it glows, hits 20% harder, and every hit throws an ECHO at another foe.",
+                    new Color(200, 140, 255)),
                 "Tech Summoner" => ("THE POWER CORE",
                     "Charge the core. Then let it overdrive.",
                     "Your drones charge the Power Core; press {KEY} to spend it on an overdrive burst.",
@@ -270,7 +270,9 @@ namespace Eternia.Content.Systems
 
                 // SUMMONER
                 "Beast Tamer" => $"Ferocity builds {gain}% faster, fades {slower}% slower, and the frenzy hits {power}% harder.",
-                "Advanced Summoner" => $"Command charges {gain}% faster, a full roster is worth {5 * steps}% more, and Overclock lasts {window} longer.",
+                "Advanced Summoner" => final
+                    ? "THE LAST LIGHT: the Ascension lasts eight seconds, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own."
+                    : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, and the Ascension lasts seven seconds.",
                 "Tech Summoner" => $"The Power Core charges {gain}% faster, Overdrive lasts {window} longer and its shield hardens by {8 * steps}.",
 
                 _ => null,

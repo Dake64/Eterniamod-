@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Advanced Summoner, paso 1: la Ascensión (D-052)
+
+- Objetivo: el Advanced Summoner como "la version mejorada de la clase invocador" (el dueño):
+  más huecos y una Q que mejora sus invocaciones. Diseño en `docs/advanced-summoner-ascension.md`
+  (D-052); este es el paso 1 de 7, la mecánica.
+- Archivos principales:
+  - Nuevos: `Content/Progression/AscensionRules.cs`, `Content/Projectiles/Summoner/AscensionEcho.cs`
+    (+ PNG desde `tools/gen_bolts.ps1`), `Content/Globals/AscensionGlobalProjectile.cs`,
+    `tests/AscensionRulesSmokeTest.ps1`, `docs/advanced-summoner-ascension.md`.
+  - Reescritos: `Content/Players/AdvancedSummonerPlayer.cs`, `Content/UI/AdvancedSummonerUI.cs`.
+  - Tocados: `ETERNIA.cs` (mensaje `Ascension`), `SubclassEffectsPlayer.cs` (+1 hueco),
+    `MechanicTierPlayer.cs`, `AwakeningCeremony.cs`, `SoulUI.cs`, el set Legion Regalia y cinco
+    accesorios (los ganchos nuevos), `en-US.hjson` (solo el nombre del eco).
+- Cambios:
+  - **Command** se llena mientras las invocaciones golpean: 10 s con todos los huecos llenos, en
+    proporción con menos, x2 sobre el enemigo marcado; nunca con el látigo; baja en 20 s tras 3 s
+    sin golpes; no sube durante el descanso.
+  - **La Ascensión** (Q con la barra llena): 6 s; las invocaciones brillan (todas, también las de
+    vanilla) y las del mod crecen un 25 %; +20 % de daño de invocación; cada golpe lanza un **eco**
+    del 30 % al enemigo más cercano (o al mismo si está solo), uno por invocación cada 10 ticks.
+    Luego la Q descansa 10 s.
+  - **Escalones:** Plantera, 7 s y el eco salta a 2 enemigos; Moon Lord, 8 s y al acabar cada
+    invocación (máximo 12) suelta una ráfaga con su daño completo.
+  - +1 hueco al ascender (antes +2). Se quitaron el Overclock y el bono Legión.
+  - Multijugador: el inicio viaja a los demás (el servidor lo reenvía) para que vean el brillo; los
+    golpes y los ecos los decide el dueño.
+- Verificacion: compila sin errores; 190/190 pruebas (una nueva; cuatro al día). Revisor de
+  sprites: el eco solo avisa de tamaño porque mide la hoja de 4 fotogramas entera. **Sin jugar.**
+- Pendientes/riesgos: los textos de la rama, las armaduras y los accesorios siguen viejos hasta
+  los pasos 2 a 4; ver `PENDIENTES_Y_RIESGOS.md` (P1 de la Ascensión sin jugar).
+
 ## 2026-12-05 - Energy Gunner, pasos 4 a 7: accesorios, firmas, simulación y TERMINADO
 
 - Objetivo: terminar el Energy Gunner ("haz todo el energy gynner"): los pasos 4 a 7 del diseño

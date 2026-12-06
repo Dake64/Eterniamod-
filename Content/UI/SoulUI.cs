@@ -872,7 +872,7 @@ namespace Eternia.Content.UI
 
             private static string SubclassMinions(string sub) => sub switch
             {
-                "Beast Tamer" => "+1", "Advanced Summoner" => "+2", _ => "+0",
+                "Beast Tamer" => "+1", "Advanced Summoner" => "+1", _ => "+0",
             };
 
             private static float MilestoneDamage(string sub, int m) => m * (sub switch
@@ -1046,7 +1046,7 @@ namespace Eternia.Content.UI
                 "Arcane Bard" => "Keep the Crescendo momentum going",
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",
                 "Beast Tamer" => "Ferocity into a Primal Roar frenzy",
-                "Advanced Summoner" => "Fill the roster, then Overclock the cap",
+                "Advanced Summoner" => "The Summoner improved: more slots, and the Ascension",
                 "Tech Summoner" => "Charge a Power Core for Overdrive",
                 _ => "-"
             };

@@ -10,7 +10,7 @@ using Eternia.Content.Buffs;
 namespace Eternia.Content.Items.Weapons.Summoner
 {
     // Base for every legion staff. Legion minions cost half a slot, so these fill a roster fast --
-    // exactly what the Advanced Summoner's LEGION bonus (and Overclock) want.
+    // and the Advanced Summoner's Command fills fastest with every slot filled (D-052).
     //
     // OBTENTION: the Advanced Summoner neither tames (Beast Tamer) nor assembles parts (Tech
     // Summoner) -- it FUSES its own summons. Only the Wisp Lantern is crafted from raw materials;
