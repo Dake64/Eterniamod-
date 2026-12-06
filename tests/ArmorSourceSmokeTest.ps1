@@ -57,7 +57,9 @@ $sets = @{
     "MarshalSet"        = @("MarshalHat", "MarshalDuster", "MarshalSpurs")
     "AlphahideSet"      = @("AlphahideHood", "AlphahideChest", "AlphahideGreaves")
     "ExoframeSet"       = @("ExoframeHelm", "ExoframeChest", "ExoframeGreaves")
+    "HeraldSet"         = @("HeraldCap", "HeraldMantle", "HeraldBoots")
     "LegionRegaliaSet"  = @("LegionRegaliaHood", "LegionRegaliaChest", "LegionRegaliaLeggings")
+    "AscendantSet"      = @("AscendantCrown", "AscendantRobe", "AscendantLeggings")
 }
 
 foreach ($setName in $sets.Keys) {
@@ -129,7 +131,9 @@ $setMechanics = @{
     "MarshalSet"       = "AccCalledDamage"         # Gunslinger -- the called shot
     "AlphahideSet"     = "AccFerocityGainMult"     # Beast Tamer -- Ferocity
     "ExoframeSet"      = "AccCoreRateMult"         # Tech Summoner -- Power Core
-    "LegionRegaliaSet" = "AccEchoShare"            # Advanced Summoner -- the Ascension (D-052; step 3 reworks it)
+    "HeraldSet"        = "AccMarkedBonus"          # Advanced Summoner -- the bar (D-052, step 3)
+    "LegionRegaliaSet" = "AccAscensionBonusTicks"  # Advanced Summoner -- the Ascension
+    "AscendantSet"     = "AccAscensionArmorPen"    # Advanced Summoner -- the army
 }
 
 foreach ($setName in $setMechanics.Keys) {

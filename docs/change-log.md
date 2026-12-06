@@ -17,6 +17,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Advanced Summoner, paso 3: las armaduras Herald, Legion Regalia y Ascendant (D-052)
+
+- Objetivo: la escalera de armaduras del Advanced Summoner (sección 4 del diseño): una por cada
+  parte de su mecánica, la barra, la Ascensión y el ejército.
+- Archivos principales: `HeraldSet.cs` y `AscendantSet.cs` (nuevos), `LegionRegaliaSet.cs`,
+  `AdvancedSummonerPlayer.cs` (ganchos `AccMarkedBonus` y `AccAscensionArmorPen`),
+  `tools/gen_armor.ps1` (2 filas y 2 cascos nuevos, `heraldcap` y `sunburst`), 12 PNG en
+  `Content/Items/Armor` y 6 en `docs/armor-reference`, `en-US.hjson` (6 piezas).
+- Cambios:
+  - **Herald** (inicio de hardmode; adamantita/titanio, seda, Almas de Luz; 6/9/7 de defensa):
+    piezas +2 huecos, +14 % de daño de invocación, +6 % de látigo; bono: la barra un 25 % más
+    rápida y el enemigo marcado la llena una vez más (x3; x3,5 con Herald's Mark).
+  - **Legion Regalia** (rehecho): las piezas igual; el bono ahora es la Ascensión 1 s más y el eco
+    un 10 % más. Antes daba +2 huecos a cualquier Invocador y la barra +50 %.
+  - **Ascendant** (tras Golem; Caparazón de escarabajo, Nullsteel, Almas de Vista; 11/15/11):
+    piezas +2 huecos y +34 % de daño; bono: +2 huecos y 10 de defensa ignorada en la Ascensión.
+  - Los tres bonos de set solo funcionan siendo Advanced Summoner.
+- Verificacion: compila sin errores; 191/191 pruebas (cuatro al día: armaduras, escaleras,
+  calidad de sprites a 44 sets y la del Advanced Summoner). `sprite_check`: solo avisos conocidos.
+  **Sin jugar.**
+- Pendientes/riesgos: P1 de las armaduras sin jugar; quedan los textos viejos de los accesorios
+  (paso 4).
+
 ## 2026-12-06 - Advanced Summoner, paso 2: la rama Fusion, 19 nodos y ETERNAL HOST (D-052)
 
 - Objetivo: la rama del Advanced Summoner escrita hasta el keystone, con la lista que aprobó el

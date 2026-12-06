@@ -6,9 +6,14 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- ADVANCED SUMMONER (Legion / Command).
-    // Set bonus: +2 minions (and the legion costs HALF a slot each, so that is really +4 bodies),
-    // a full roster is worth more, and Command charges faster. Everything this class wants.
+    // AFTER THE MECHANICAL BOSSES -- ADVANCED SUMMONER (the Ascension), the middle rung of the ladder
+    // (reworked 2026-12-06, step 3 of D-052). The Herald fills the bar; the Legion Regalia deepens
+    // what the bar buys: the Ascension lasts a second longer, and its echoes carry 10% more of the
+    // hit. (Until D-052 the set gave +2 minions to anyone and Command 50% faster; the slots are the
+    // Ascendant's now, and the filling the Herald's.)
+    //
+    // Inert for any other class -- the pieces' own bonuses are plain Summoner power (slots and summon
+    // damage), as every ladder's are; only the set bonus is the subclass's, and it gates on being one.
     [AutoloadEquip(EquipType.Head)]
     public class LegionRegaliaHood : SummonerArmor
     {
@@ -33,13 +38,17 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "+2 minions, your Ascension's echoes hit harder, and Command fills 50% faster";
+                "Your Ascension lasts 1 second longer, and its echoes carry 10% more of the hit";
 
             var legion = player.GetModPlayer<AdvancedSummonerPlayer>();
-            legion.AccCommandRateMult *= 1.50f;
-            legion.AccEchoShare += 0.10f; // the LEGION bonus went with D-052; step 3 reworks the set
 
-            player.maxMinions += 2;
+            if (!legion.IsActiveAdvancedSummoner())
+            {
+                return;
+            }
+
+            legion.AccAscensionBonusTicks += 60;
+            legion.AccEchoShare += 0.10f;
         }
 
         public override void AddRecipes() =>

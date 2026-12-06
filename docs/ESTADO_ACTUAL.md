@@ -85,10 +85,12 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      ensayo ya se hizo).
 5. **El Advanced Summoner, en marcha** (el dueño lo eligió el 2026-12-06; D-052,
    `docs/advanced-summoner-ascension.md`): la versión mejorada del Invocador, con más huecos y la
-   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Pasos 1 (la mecánica, `b50910b`)
-   y 2 (la rama, 19 nodos y ETERNAL HOST) programados; sin jugar.** Siguiente:
+   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Pasos 1 (la mecánica, `b50910b`),
+   2 (la rama, 19 nodos y ETERNAL HOST, `3bf79d3`) y 3 (las armaduras Herald, Legion Regalia y
+   Ascendant) programados; sin jugar.** Siguiente:
    - que el dueño lo pruebe con los pasos que se le dieron en la conversación;
-   - **paso 3, las armaduras:** Herald (nueva), Legion Regalia (rehecha) y Ascendant (nueva).
+   - **paso 4, los accesorios:** Commander's Sigil -> Legion Standard + Herald's Horn -> Warlord's
+     Banner -> Covenant of the Host (con la Eternal Crown).
 6. **Antes de la 0.10:** terminar el Advanced Summoner o publicar la 0.10 sin él (lo decide el
    dueño). Una versión se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
@@ -258,7 +260,7 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
   sí del dueño ("si haz el commit"): `e7723d2`, un solo commit para los pasos 4 a 7 (comparten
   archivos); `en-US.hjson` solo con nuestras líneas. Sin push.
 
-## Esta sesión (2026-12-06): el Advanced Summoner, diseño y paso 1
+## Esta sesión (2026-12-06): el Advanced Summoner, diseño y pasos 1 a 3
 
 - El dueño eligió seguir con las subclases del Invocador, empezando por el **Advanced Summoner**:
   "la version mejorada de la clase invocador", con más huecos en su árbol y una habilidad que
@@ -281,3 +283,11 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
   cualquier Invocador y cambia la barra o la Ascensión del Advanced Summoner; sus 4 huecos (nodos
   3, 8, 13 y 18) son solo suyos. Los 8 nodos viejos y Living Swarm devuelven sus puntos. Prueba
   nueva `FusionBranchSourceSmokeTest`; cuatro al día. **Compila; 191/191. Sin jugar.**
+- Paso 2 guardado en git con el sí del dueño ("si haz el commit y continua"): `3bf79d3` (sin push).
+- **Paso 3 (las armaduras) programado** (tabla en la sección 9 del diseño): **Herald** (nuevo, al
+  empezar el hardmode: la barra un 25 % más rápida y el marcado x3), **Legion Regalia** (rehecho:
+  la Ascensión 1 s más y el eco un 10 % más; ya no da +2 huecos a cualquiera) y **Ascendant**
+  (nuevo, tras Golem: +2 huecos y 10 de defensa ignorada en la Ascensión). Las piezas sirven a
+  cualquier Invocador; el bono de set, solo al Advanced Summoner. Arte nuevo desde
+  `tools/gen_armor.ps1` (dos cascos nuevos: el gorro del heraldo y la corona de rayos). Cuatro
+  pruebas al día. **Compila; 191/191. Sin jugar.**

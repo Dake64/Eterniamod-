@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 42 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 44 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -31,7 +31,7 @@ Initialize-VanillaMasks $repoRoot
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
 #                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown huntercap hawkhelm
-#                tricorne marshalhat goggles fusionhelm
+#                tricorne marshalhat goggles fusionhelm heraldcap sunburst
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster coilrig
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -80,7 +80,9 @@ $sets = @(
 
  @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
  @{n='Alphahide';    hc='AlphahideHood';    cc='AlphahideChest';    lc='AlphahideGreaves';    helm='beastskull'; hopt='tusks';   chest='chitin';        legs='wraps';       m='6A4030';k='44281C';b='BCAC88';s='1E120C';h='A0704E';a='E8B040';o='100A06'},
+ @{n='Herald';       hc='HeraldCap';        cc='HeraldMantle';      lc='HeraldBoots';         helm='heraldcap';  hopt='';        chest='mantle';        legs='wraps';       m='2E4A86';k='1C2E5A';b='D8C8A0';s='0C1630';h='5A7AC0';a='F0D060';o='080E1E'},
  @{n='LegionRegalia';hc='LegionRegaliaHood';cc='LegionRegaliaChest';lc='LegionRegaliaLeggings';helm='ritualmask';hopt='';        chest='cape';   ctorso='robe';   legs='robehem';     m='4A2A6A';k='2E1844';b='A88C40';s='140A1E';h='8A5EB0';a='F0C040';o='0A0612'},
+ @{n='Ascendant';    hc='AscendantCrown';   cc='AscendantRobe';     lc='AscendantLeggings';   helm='sunburst';   hopt='';        chest='robeflow';      legs='robehem';     m='E8E0D0';k='B0A48A';b='D0A040';s='4A4030';h='FFFFFF';a='FFE890';o='1E1A12'},
  @{n='Exoframe';     hc='ExoframeHelm';     cc='ExoframeChest';     lc='ExoframeGreaves';     helm='optic';      hopt='visor';   chest='chitin';        legs='techgreaves'; m='2A5A54';k='183A36';b='A8B49C';s='0A1A18';h='60A89E';a='A0FF60';o='041210'}
 )
 
@@ -377,6 +379,35 @@ function DrawHelm($g,$fam,$opt,$dy){
       Line $g @(@(5,4),@(6,3),@(7,3),@(8,2),@(9,2),@(10,2),@(11,3),@(12,3),@(13,4),@(14,4),@(15,5),@(4,7)) 'A0' $dy   # the halo: one unbroken arc (seven separate dots, four of them floating, read as dust at 1x; 2026-12-05)
       Put $g 6 (2+$dy) 'A1'; Put $g 9 (1+$dy) 'A1'; Put $g 12 (2+$dy) 'A1'                # and its spikes, standing on it
     }
+    'heraldcap' {
+      # THE HERALD'S CAP (Herald, the Advanced Summoner's first rung, 2026-12-06): a soft blue crown
+      # puffed forward over a padded parchment roll, a long cloth tail hanging off its back down the
+      # nape, and the host's gold badge on the roll at the front. Not a hood (no shadowed face), not
+      # a brim: the one who announces the host.
+      # One mask for crown, roll and tail, so the outline runs round the whole cap (a two-row roll
+      # painted on its own was all outline: the cap read as a black blob, 2026-12-06).
+      $m=NewMask; Rows $m @(@(1,8,12),@(2,7,14),@(3,6,15),@(4,6,15),@(5,5,16),@(6,5,16),@(7,5,16)) $dy
+      Rows $m @(@(4,4,5),@(5,3,4),@(6,3,4),@(7,3,4),@(8,3,4),@(9,3,3),@(10,2,3),@(11,2,3),@(12,2,2)) $dy   # the tail down the nape
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 6 (5+$dy) 15 (5+$dy) 'B1'; Fill $g 6 (6+$dy) 15 (6+$dy) 'B'                        # the padded roll, lit on top
+      Put $g 6 (6+$dy) 'B0'; Put $g 9 (6+$dy) 'B0'; Put $g 12 (6+$dy) 'B0'                      # its quilting
+      Fill $g 14 (5+$dy) 15 (6+$dy) 'A'; Put $g 14 (5+$dy) 'A1'; Put $g 15 (6+$dy) 'A0'          # the badge at the front
+    }
+    'sunburst' {
+      # THE ASCENDANT'S CROWN (Ascendant, the Advanced Summoner's last rung, 2026-12-06): an ivory cap
+      # under a gold band, and rays of light standing round it like a sunburst -- the middle one the
+      # tallest, the outer ones leaning out -- with a white stone at the front. Not the Mage's diadem
+      # (a band and a peak), not the Elementalist's four crystals: the crown the host gives.
+      $m=NewMask; Rows $m @(@(3,7,13),@(4,6,14),@(5,6,14)) $dy; PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'   # the cap (three rows, so the ivory shows inside its outline)
+      Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 6 (6+$dy) 'B0'; Put $g 14 (6+$dy) 'B1'          # the band...
+      Fill $g 6 (7+$dy) 14 (7+$dy) 'B0'                                                        # ...its lower rim, in shade
+      Put $g 12 (6+$dy) 'A'; Put $g 13 (6+$dy) 'W'                                              # the stone at the front
+      Line $g @(@(10,3),@(10,2),@(10,1)) 'A' $dy; Put $g 10 (0+$dy) 'A1'                         # the middle ray, tallest
+      Line $g @(@(8,3),@(8,2)) 'A' $dy; Put $g 8 (1+$dy) 'A1'                                    # the inner rays
+      Line $g @(@(12,3),@(12,2)) 'A' $dy; Put $g 12 (1+$dy) 'A1'
+      Line $g @(@(6,4),@(5,3)) 'A' $dy; Put $g 4 (2+$dy) 'A1'                                    # the outer rays lean out
+      Line $g @(@(14,4),@(15,3)) 'A' $dy; Put $g 16 (2+$dy) 'A1'
+    }
   }
 }
 
@@ -532,7 +563,7 @@ foreach ($sd in $sets) {
   Write-Host ("  {0}" -f $sd.n)
 }
 
-# ---- preview montage: all 29 worn, over the player's own skin, at 3x ----------------------
+# ---- preview montage: all the sets worn, over the player's own skin, at 3x ----------------------
 $skinFrame = New-Object System.Drawing.Bitmap 40,56
 foreach ($part in @($script:torsoSkin,$script:legSkin,$script:headSkin)) { for ($y=0;$y -lt 56;$y++){ for ($x=0;$x -lt 40;$x++){ $a=(AlphaAt $part $x $y); if ($a -gt 8) { $i=(($y*$part.W)+$x)*4; $skinFrame.SetPixel($x,$y,[System.Drawing.Color]::FromArgb(255,$part.D[$i],$part.D[$i+1],$part.D[$i+2])) } } } }
 $cell=196; $cols=7; $rows=[Math]::Ceiling($previews.Count/$cols)

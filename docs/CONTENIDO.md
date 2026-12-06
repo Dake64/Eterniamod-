@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**455 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**461 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -263,7 +263,7 @@ abre ese archivo para saber cuál de las dos.
 | `SoulforgedGreatsaber` | Soulforged Greatsaber | ModItem | 70 | 20 |  | Lime | 1 SoulforgedSabre, 8 RefinedPrototypeCore @ MythrilAnvil | Receta; vía Prototype02 | hecho |
 | `SoulforgedSabre` | Soulforged Sabre | ModItem | 30 | 20 |  | LightRed | 10 PrototypeCore @ Anvils | Receta; vía Prototype01 | hecho |
 
-## Armaduras (una fila por pieza) (126)
+## Armaduras (una fila por pieza) (132)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -279,6 +279,9 @@ abre ese archivo para saber cuál de las dos.
 | `AnimiteChest` | Animite Mail | SoulMetalArmor |  |  | 6 | Blue | 16 AnimiteBar @ Anvils | Receta | hecho |
 | `AnimiteGreaves` | Animite Greaves | SoulMetalArmor |  |  | 5 | Blue | 13 AnimiteBar @ Anvils | Receta | hecho |
 | `AnimiteHelm` | Animite Helm | SoulMetalArmor |  |  | 5 | Blue | 10 AnimiteBar @ Anvils | Receta | hecho |
+| `AscendantCrown` | Ascendant Crown | SummonerArmor |  |  | 11 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `AscendantLeggings` | Ascendant Leggings | SummonerArmor |  |  | 11 | Cyan | 6 BeetleHusk, 10 NullsteelBar, 6 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `AscendantRobe` | Ascendant Robe | SummonerArmor |  |  | 15 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `AttunerLeggings` | Attuner's Leggings | MageArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `AttunerMantle` | Attuner's Mantle | MageArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `AttunerWrap` | Attuner's Wrap | MageArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
@@ -321,6 +324,9 @@ abre ese archivo para saber cuál de las dos.
 | `HemocarnageChest` | Hemocarnage Chestplate | WarriorArmor |  |  | 17 | LightPurple | 18 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `HemocarnageGreaves` | Hemocarnage Greaves | WarriorArmor |  |  | 13 | LightPurple | 14 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `HemocarnageHelm` | Hemocarnage Helm | WarriorArmor |  |  | 13 | LightPurple | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `HeraldBoots` | Herald Boots | SummonerArmor |  |  | 7 | Pink | 12 EterniaAdamantite (grupo), 10 Silk, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `HeraldCap` | Herald Cap | SummonerArmor |  |  | 6 | Pink | 10 EterniaAdamantite (grupo), 8 Silk, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `HeraldMantle` | Herald Mantle | SummonerArmor |  |  | 9 | Pink | 14 EterniaAdamantite (grupo), 12 Silk, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `HexbinderHat` | Hexbinder Hat | MageArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `HexbinderLeggings` | Hexbinder Leggings | MageArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `HexbinderRobe` | Hexbinder Robe | MageArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofNight @ MythrilAnvil | Receta | hecho |

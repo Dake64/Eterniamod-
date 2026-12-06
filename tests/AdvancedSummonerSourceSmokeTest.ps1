@@ -16,11 +16,23 @@ function Read-File($rel) {
 $player = Read-File "Content\Players\AdvancedSummonerPlayer.cs"
 
 foreach ($member in @("public float Command", "const float MaxCommand", "public int AscensionTicks", "IsActiveAdvancedSummoner",
-                      "public float AccCommandRateMult", "public float AccEchoShare", "public int AccAscensionBonusTicks")) {
+                      "public float AccCommandRateMult", "public float AccEchoShare", "public int AccAscensionBonusTicks",
+                      "public float AccMarkedBonus", "public int AccAscensionArmorPen")) {
     if ($player -notmatch [regex]::Escape($member)) {
         throw "AdvancedSummonerPlayer should expose '$member'."
     }
 }
+
+# The armour hooks (step 3 of D-052): reset every frame, and read where their set bonus says --
+# the Herald's adds to the marked foe's fill (on top of Herald's Mark), the Ascendant's armour
+# penetration only while ascended.
+foreach ($pin in @('AccMarkedBonus = 0f;', 'AccAscensionArmorPen = 0;',
+                   '\+ \(on \? AccMarkedBonus : 0f\)',
+                   'GetArmorPenetration\(DamageClass\.Summon\) \+= AccAscensionArmorPen')) {
+    if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's armour hooks are not wired (missing: $pin)." }
+}
+$ascendedBlock = [regex]::Match($player, 'if \(Ascended\)\s*\{\s*Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\);[^}]*\}').Value
+if ($ascendedBlock -notmatch 'AccAscensionArmorPen') { throw "The Ascendant's armour penetration must apply only while ascended." }
 
 # Gone: the Overclock and the LEGION bonus (damage for a full roster, D-019 -- the slots pay it).
 foreach ($gone in @('OverclockTimer', 'slotsMinions\s*/\s*cap', 'Player\.maxMinions \+= 2', 'Living Swarm', 'HasFusion\("(Perfect|Ultimate|Transcendent) Fusion"\)', 'HasFusion\("Overdrive"\)')) {

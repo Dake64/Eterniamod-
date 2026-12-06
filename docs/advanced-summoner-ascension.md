@@ -202,3 +202,30 @@ etapa, contra la misma invocación sin la Q. Ajusta las cifras de las secciones 
   keystone y los reembolsos); al día `AscensionRulesSmokeTest`, `AdvancedSummonerSourceSmokeTest`,
   `PassiveRuntimeEffectsSourceSmokeTest` y `PassiveTreeDepthSourceSmokeTest` (Invocador: 35 nodos).
   Compila; 191/191. **Sin jugar.**
+
+### Paso 3, las armaduras (2026-12-06)
+
+Las piezas dan huecos y daño de invocación a cualquier Invocador; el bono de set mira primero
+`IsActiveAdvancedSummoner()` y, si no lo eres, no hace nada (como las escaleras del Energy Gunner).
+
+| Set | Etapa y receta | Defensa | Piezas | Bono de set |
+|---|---|---|---|---|
+| **Herald** (nuevo, rosa) | adamantita/titanio + seda + Almas de Luz | 6 / 9 / 7 | +1 hueco +6 %; +1 hueco +8 %; +6 % velocidad de látigo y +8 % de movimiento | la barra se llena un 25 % más rápido, y el marcado la llena **una vez más** (x3 en vez de x2; con Herald's Mark, x3,5) |
+| **Legion Regalia** (rehecho) | clorofita + Almas de Luz (igual que antes) | 10 / 14 / 10 | sin cambios: +1 hueco +8 %; +1 hueco +14 %; +10 % látigo y +8 % movimiento | la Ascensión dura **1 s más** y el eco lleva un **10 % más** del golpe. Ya no da +2 huecos a cualquiera ni la barra +50 % |
+| **Ascendant** (nuevo, cian) | Caparazones de escarabajo (Golem) + Nullsteel + Almas de Vista | 11 / 15 / 11 | +1 hueco +12 %; +1 hueco +14 %; +8 % daño y +10 % movimiento | **+2 huecos**, y en la Ascensión las invocaciones ignoran **10 de defensa** más |
+
+- **Ganchos nuevos** en `AdvancedSummonerPlayer`: `AccMarkedBonus` (se suma al multiplicador del
+  marcado, encima de Herald's Mark; la barra muestra el total) y `AccAscensionArmorPen` (solo
+  mientras dura la Ascensión). Se reinician en cada fotograma, como los demás.
+- **El arte** sale de `tools/gen_armor.ps1`, con dos formas de casco nuevas: `heraldcap` (gorro
+  azul con un rollo color pergamino, una cola de tela por la nuca y la insignia dorada) y
+  `sunburst` (gorro marfil con banda de oro y rayos de luz alrededor). Herald: capa (`mantle`) y
+  botas vendadas (`wraps`); Ascendant: túnica (`robeflow`) y bajo de túnica (`robehem`). Las
+  escaleras se distinguen en las tres piezas y en el color (azul real, violeta, marfil).
+- **El revisor** (`sprite_check`): sin avisos de verdad; la corona da "contorno claro" porque sus
+  rayos brillan (como el halo de Legion), y los petos dan el aviso de tamaño que dan todos los del
+  mod.
+- **Pruebas:** al día `ArmorSourceSmokeTest` (los 2 sets y el gancho de cada uno),
+  `SubclassArmorSourceSmokeTest` (la puerta `IsActiveAdvancedSummoner` y la escalera de 3 sets),
+  `ArmorSpriteQualitySourceSmokeTest` (44 sets, 132 iconos) y `AdvancedSummonerSourceSmokeTest`
+  (los dos ganchos). Compila; 191/191. **Sin jugar.**

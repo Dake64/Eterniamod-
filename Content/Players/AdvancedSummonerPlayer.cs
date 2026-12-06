@@ -71,6 +71,8 @@ namespace Eternia.Content.Players
         public float AccCommandRateMult = 1f;
         public float AccEchoShare;           // added to the echo's 30%
         public int AccAscensionBonusTicks;   // the Ascension lasts this much longer
+        public float AccMarkedBonus;         // added to the marked foe's fill (x2; the Herald set)
+        public int AccAscensionArmorPen;     // in the Ascension the summons ignore this much more defense (the Ascendant set)
 
         // --- The Fusion branch, read every frame (ApplyBranch; the numbers are AscensionRules') ---
         private float rateMult = 1f;                         // Rallying Cry
@@ -99,6 +101,8 @@ namespace Eternia.Content.Players
             AccCommandRateMult = 1f;
             AccEchoShare = 0f;
             AccAscensionBonusTicks = 0;
+            AccMarkedBonus = 0f;
+            AccAscensionArmorPen = 0;
         }
 
         // THE FUSION BRANCH: each node's turn of the bar or the Ascension (their plain Summoner share
@@ -108,7 +112,8 @@ namespace Eternia.Content.Players
             bool on = IsActiveAdvancedSummoner();
 
             rateMult = on && HasFusion("Rallying Cry") ? AscensionRules.RallyingCryRate : 1f;
-            markedMult = on && HasFusion("Herald's Mark") ? AscensionRules.HeraldsMarkMult : AscensionRules.MarkedMult;
+            markedMult = (on && HasFusion("Herald's Mark") ? AscensionRules.HeraldsMarkMult : AscensionRules.MarkedMult)
+                + (on ? AccMarkedBonus : 0f);   // the Herald set adds on top of the node (UpdateArmorSet runs before this)
             branchSlots = !on ? 0 : AscensionRules.BranchSlot *
                 ((HasFusion("Swelling Ranks") ? 1 : 0) + (HasFusion("Gathering Host") ? 1 : 0) +
                  (HasFusion("Rising Host") ? 1 : 0) + (HasFusion("Countless Host") ? 1 : 0));
@@ -244,6 +249,7 @@ namespace Eternia.Content.Players
             if (Ascended)
             {
                 Player.GetDamage(DamageClass.Summon) += AscensionRules.AscensionBonusFor(exaltation);
+                Player.GetArmorPenetration(DamageClass.Summon) += AccAscensionArmorPen;   // the Ascendant set
             }
             else if (gloryTicks > 0)
             {

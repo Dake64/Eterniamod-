@@ -2871,6 +2871,21 @@ Mods: {
 				Tooltip: +4 defense and +8% movement speed
 			}
 
+			HeraldCap: {
+				DisplayName: Herald Cap
+				Tooltip: +1 minion and +6% summon damage
+			}
+
+			HeraldMantle: {
+				DisplayName: Herald Mantle
+				Tooltip: +1 minion and +8% summon damage
+			}
+
+			HeraldBoots: {
+				DisplayName: Herald Boots
+				Tooltip: +6% summon speed and +8% movement speed
+			}
+
 			LegionRegaliaHood: {
 				DisplayName: Legion Crown
 				Tooltip: +1 minion and +8% summon damage
@@ -2884,6 +2899,21 @@ Mods: {
 			LegionRegaliaLeggings: {
 				DisplayName: Legion Leggings
 				Tooltip: +10% summon speed and +8% movement speed
+			}
+
+			AscendantCrown: {
+				DisplayName: Ascendant Crown
+				Tooltip: +1 minion and +12% summon damage
+			}
+
+			AscendantRobe: {
+				DisplayName: Ascendant Robe
+				Tooltip: +1 minion and +14% summon damage
+			}
+
+			AscendantLeggings: {
+				DisplayName: Ascendant Leggings
+				Tooltip: +8% summon damage and +10% movement speed
 			}
 
 			EverflowRobe: {

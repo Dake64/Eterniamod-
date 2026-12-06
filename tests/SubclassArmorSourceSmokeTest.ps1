@@ -56,7 +56,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner", "IsActiveAdvancedSummoner")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -132,7 +132,12 @@ foreach ($ladder in @(
     # goggles, copper coils on the shoulders), the Reactor Suit (the round optic with its antenna),
     # the Fusion Exo (a closed white helm with one wide orange visor, plates). The cycle, the
     # Discharge, the red line.
-    @{ Sub = "Energy Gunner"; Sets = @("Coilwright", "ReactorSuit", "FusionExo") })) {
+    @{ Sub = "Energy Gunner"; Sets = @("Coilwright", "ReactorSuit", "FusionExo") },
+    # The Advanced Summoner's (2026-12-06, step 3 of D-052): the Herald (a soft royal-blue cap with a
+    # parchment roll and a cloth tail, a mantle), the Legion Regalia (the gold ritual mask under a
+    # halo, a violet cape), the Ascendant (an ivory cap crowned with rays of light, an ivory robe).
+    # The bar, the Ascension, the army.
+    @{ Sub = "Advanced Summoner"; Sets = @("Herald", "LegionRegalia", "Ascendant") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
