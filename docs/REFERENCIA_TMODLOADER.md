@@ -85,8 +85,13 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
 
 - El juego corre la 1.4.4.9, pero la wiki (terraria.wiki.gg) ya muestra la 1.4.5: sus cifras
   pueden no coincidir. Fuente fiable: el propio `tModLoader.dll` (`Item.SetDefaults`).
-- Las herramientas que lo leían (`ilitems`, `ilstore`) vivían en una carpeta temporal que ya se
-  borró. Si hacen falta, rehacerlas y guardarlas en `tools/`.
+- Lector (2026-12-06; sustituye a `ilitems`/`ilstore`, que se perdieron): `tools/xnbdump`.
+  `--itemstats <ItemID...>` y `--projstats <ProjectileID...>` dan la constante que el
+  `SetDefaults` de vanilla escribe en cada campo, sin ejecutar nada; `--il <Tipo> <Método>`
+  muestra el código de un método con nombres (fuente de las cadencias de las invocaciones).
+- Un enemigo solo reacciona a los efectos que `NPC.UpdateNPC_BuffSetFlags` convierte en una marca
+  (28 en la 1.4.4.9; la lista está en `tests/NpcDebuffSourceSmokeTest.ps1`). Slow, Chilled,
+  Frozen, Electrified y Bleeding son de jugador: en un enemigo no hacen nada. Usar los del mod.
 
 ## Patrones del proyecto que ya funcionan
 

@@ -29,9 +29,10 @@ equipo van encima, así que cada pieza se mide contra la vanilla de su misma eta
 - **Del `tModLoader.dll` instalado (Terraria 1.4.4.9), nunca de la wiki:** terraria.wiki.gg ya
   muestra la 1.4.5 y sus cifras pueden no coincidir.
 - ID de un ítem: `dotnet run --project tools\xnbdump -- --itemid FlintlockPistol`.
-- Daño, tiempo de uso, etc.: las herramientas `ilitems`/`ilstore` se perdieron (P3 en
-  `PENDIENTES_Y_RIESGOS.md`). Si hacen falta, **proponer** rehacerlas en `tools/` antes de
-  balancear a ojo. Cómo leer vanilla: skill `eternia-vanilla-research`.
+- Daño, tiempo de uso, etc.: `dotnet run --project tools\xnbdump -- --itemstats ImpStaff RavenStaff`
+  (lo que escribe el `SetDefaults` de vanilla; `--projstats` para proyectiles e invocaciones).
+  Lo que vive en la IA (cada cuánto dispara una invocación): `--il Terraria.Projectile AI_062`
+  muestra el código del método. Cómo leer vanilla: skill `eternia-vanilla-research`.
 - Cada cifra de vanilla que se use se escribe en el comentario de la prueba con su fuente
   (como hace `tests/BowDpsSourceSmokeTest.ps1`).
 

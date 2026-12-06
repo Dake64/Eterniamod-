@@ -27,6 +27,44 @@ if (args.Length > 0 && args[0] == "--itemid")
     }
     return;
 }
+// "--itemstats ImpStaff Raven..." / "--projstats FlyingImp Raven..." print the constants that vanilla's
+// own SetDefaults code writes into each field of that item or projectile, read straight from the IL of
+// Item.SetDefaults* / Projectile.SetDefaults* in the installed tModLoader.dll (Terraria 1.4.4.9).
+// Nothing is run: the methods are decoded, not called. A field set from a call (value = sellPrice(..))
+// shows as "?". This replaces the lost ilitems/ilstore tools that the balance tests cite. (2026-12-06)
+if (args.Length > 0 && (args[0] == "--itemstats" || args[0] == "--projstats" || args[0] == "--il"))
+{
+    AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
+    {
+        string file = new AssemblyName(e.Name).Name + ".dll";
+        string hit = Directory.GetFiles(Path.Combine(tml, "Libraries"), file, SearchOption.AllDirectories).FirstOrDefault();
+        return hit == null ? null : Assembly.LoadFrom(hit);
+    };
+    bool proj = args[0] == "--projstats";
+    var game = Assembly.LoadFrom(Path.Combine(tml, "tModLoader.dll"));
+    if (args[0] == "--il") // --il Terraria.Projectile AI_062 : the method's IL, named
+    {
+        IlStats.Dump(game.GetType(args[1]) ?? throw new InvalidOperationException(args[1] + " not found"), args[2]);
+        return;
+    }
+    var owner = game.GetType(proj ? "Terraria.Projectile" : "Terraria.Item");
+    var idType = game.GetType(proj ? "Terraria.ID.ProjectileID" : "Terraria.ID.ItemID");
+    var wanted = new List<(string Name, int Id)>();
+    foreach (string name in args.Skip(1))
+    {
+        var field = idType.GetField(name, BindingFlags.Public | BindingFlags.Static | BindingFlags.IgnoreCase);
+        if (field != null && field.IsLiteral) wanted.Add((field.Name, Convert.ToInt32(field.GetRawConstantValue())));
+        else if (int.TryParse(name, out int raw)) wanted.Add((name, raw));
+        else Console.WriteLine($"{name} ?");
+    }
+    var stats = IlStats.Scan(owner);
+    foreach (var (name, id) in wanted)
+    {
+        if (!stats.TryGetValue(id, out var fields)) { Console.WriteLine($"{name} ({id}): no SetDefaults block found"); continue; }
+        Console.WriteLine($"{name} ({id}): " + string.Join(", ", fields.Select(kv => $"{kv.Key}={kv.Value}")));
+    }
+    return;
+}
 string fnaPath = Directory.GetFiles(Path.Combine(tml, "Libraries", "FNA"), "FNA.dll", SearchOption.AllDirectories).FirstOrDefault()
     ?? throw new FileNotFoundException("FNA.dll not found under " + tml + "; set TMODLOADER_DIR");
 var fna = Assembly.LoadFrom(fnaPath);

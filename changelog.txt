@@ -19,6 +19,8 @@
   service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
   Gunslinger's. A save that bought it keeps it under the new name.
+- The GLACIAL SHIELD's aura really slows foes now. Its slow was a player-only effect, which an
+  enemy ignores: the icon showed over the foe and nothing happened.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

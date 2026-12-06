@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
+using Eternia.Content.Globals;
 using Eternia.Content.NPCs;
 
 namespace Eternia.Content.Items.Weapons.Guardian
@@ -13,6 +14,8 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // on the same foe FREEZES it in place (ShieldMarksNPC.Chill; bosses for a fraction).
     public class GlacialShield : ShieldWeapon
     {
+        public const int ChillTicks = 120;
+
         public override int AuraPulseInterval => 18;
         public override float AuraRadius => 162f;
         public override Color AuraColor => new Color(150, 210, 255);
@@ -28,7 +31,10 @@ namespace Eternia.Content.Items.Weapons.Guardian
 
         public override void OnAuraHit(Player owner, NPC target)
         {
-            target.AddBuff(BuffID.Slow, 120);     // 2s slow
+            // The slow is the mod's own chill (lesser foes move 40% less, bosses 15%, 2 s). Until
+            // 2026-12-06 it was vanilla's Slow, a PLAYER debuff: an NPC has no slow of its own, so
+            // it did nothing (NpcDebuffSourceSmokeTest).
+            ElementalStatusGlobalNPC.Chill(target, deep: false, ChillTicks);
             target.AddBuff(BuffID.Frostburn, 120);
 
             var marks = target.GetGlobalNPC<ShieldMarksNPC>();

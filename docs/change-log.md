@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Glacial Shield: su frenado no hacía nada; prueba de efectos en enemigos
+
+- Objetivo: que el Glacial Shield frene de verdad (D-043) y que una prueba vigile el fallo en
+  todo el mod.
+- Archivos principales: `Content/Items/Weapons/Guardian/GlacialShield.cs`, prueba nueva
+  `tests/NpcDebuffSourceSmokeTest.ps1`, `tools/xnbdump` (`IlStats.cs` nuevo; `Program.cs` con
+  `--itemstats`, `--projstats` e `--il`), CHANGELOG de `description.txt`,
+  `description_workshop.txt` y `changelog.txt`.
+- Cambios:
+  - El aura del Glacial Shield ponía `BuffID.Slow`, un efecto de JUGADOR: un enemigo no tiene
+    frenado propio, así que solo salía el icono. Ahora usa el frío del Elementalist
+    (`ElementalStatusGlobalNPC.Chill`: 40 % menos de movimiento, 15 % a los jefes, 2 s).
+  - Del `tModLoader.dll` (1.4.4.9) salen los 28 efectos de vanilla a los que reacciona un enemigo
+    (`NPC.UpdateNPC_BuffSetFlags`). La prueba nueva busca cada efecto de vanilla que el mod pone
+    a un enemigo y falla si no está en esa lista. Quedan 16 casos (Archer, Virtuoso, Beast Tamer,
+    Tech Summoner y dos del Advanced Summoner) en su lista de pendientes, a la espera del dueño.
+  - El lector de números de vanilla, rehecho (se había perdido): `--itemstats` y `--projstats`
+    dan lo que escribe el `SetDefaults` de vanilla; `--il` muestra el código de un método.
+- Verificacion: compila sin errores; 193/193 pruebas. La prueba nueva falla si se vuelve a poner
+  `BuffID.Slow` en el escudo (comprobado). **Sin jugar.**
+- Pendientes/riesgos: los 16 casos (P1 en `PENDIENTES_Y_RIESGOS.md`).
+
 ## 2026-12-06 - Advanced Summoner, paso 4: la familia del Host, seis accesorios (D-052)
 
 - Objetivo: los accesorios del Advanced Summoner como una sola familia (sección 5 del diseño):
