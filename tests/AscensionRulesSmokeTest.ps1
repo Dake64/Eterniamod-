@@ -119,6 +119,48 @@ Eq(40, R.NovaDamage(40), "a full hit of that summon");
 Eq(1, R.NovaDamage(0), "a burst is never zero");
 True(R.MaxNovas >= 6 && R.MaxNovas <= 16, "a dozen bursts at most");
 
+// --- THE FUSION BRANCH (step 2): what its cards quote ------------------------------------------
+Near(522, TicksToFill(5f, 5f, false, R.RallyingCryRate), "Rallying Cry: 15% faster (ten seconds become about 8.7)");
+Near(240, (int)Math.Round(R.MaxCommand / R.FillPerTick(5f, 5f, true, true, 1f, R.HeraldsMarkMult)), "Herald's Mark: the marked foe x2.5 (four seconds)");
+Eq(R.FillPerTick(5f, 5f, true, true, 1f), R.FillPerTick(5f, 5f, true, true, 1f, R.MarkedMult), "the short form is the x2 one");
+Eq(R.FillPerTick(5f, 5f, true, false, 1f), R.FillPerTick(5f, 5f, true, true, 1f, 0.5f), "a mark never fills slower than no mark");
+Eq(1, R.BranchSlot, "each Host node: one slot");
+Eq(0.10f, R.JudgmentBonus, "Judgment: 10% more on the marked foe");
+Eq(60, R.BrightHaloTicks, "Bright Halo: a second longer");
+Eq(0.40f, R.EchoShare + R.EchoBaseExtra(true), "Deep Echo: 40%");
+Eq(0f, R.EchoBaseExtra(false), "without it: the 30%");
+Eq(40, R.EchoDamage(100, R.EchoBaseExtra(true)), "Deep Echo: a 100 hit echoes 40");
+Eq(640, R.EchoReachFor(true), "Far Echo: 40 tiles");
+Eq(400, R.EchoReachFor(false), "...25 without it");
+Eq(420, R.RestFor(true), "Short Vigil: the key rests 7 seconds");
+Eq(600, R.RestFor(false), "...10 without it");
+Eq(0.30f, R.AscensionBonusFor(true), "Exaltation: +30%");
+Eq(0.20f, R.AscensionBonusFor(false), "...+20% without it");
+Eq(180, R.FadingGloryTicks, "Fading Glory: 3 seconds...");
+Eq(0.10f, R.FadingGloryBonus, "...10% harder");
+Eq(2, R.EchoTargetsFor(R.TierOne, true), "Choir of Echoes: two foes from the Awakening");
+Eq(3, R.EchoTargetsFor(R.TierTwo, true), "...three from Plantera");
+Eq(3, R.EchoesFor(R.TierThree, 5, true), "a crowd from Plantera with the Choir: three echoes");
+Eq(1, R.EchoesFor(R.TierThree, 0, true), "a lone foe: still one");
+True(R.EchoTargetsFor(R.TierThree, true) <= R.MaxEchoTargets, "the search keeps every foe an echo can leap to");
+Eq(5, R.EchoCooldownFor(true), "Endless Chorus: twice as often");
+Eq(10, R.EchoCooldownFor(false), "...every 10 ticks without it");
+True(!R.NovaAtEnd(R.TierOne, false) && R.NovaAtEnd(R.TierOne, true), "First Light: the Last Light at the Awakening");
+Eq(0.5f, R.NovaShareFor(R.TierOne, true), "...at half strength");
+Eq(0.5f, R.NovaShareFor(R.TierTwo, true), "...after Plantera too");
+Eq(1f, R.NovaShareFor(R.TierThree, true), "...whole from the Moon Lord");
+Eq(1f, R.NovaShareFor(R.TierThree, false), "the Moon Lord's own Last Light is whole");
+Eq(0f, R.NovaShareFor(R.TierTwo, false), "no Last Light before the Moon Lord without First Light");
+Eq(20, R.NovaDamage(40, 0.5f), "a half burst of a 40 summon: 20");
+
+// --- ETERNAL HOST: half a second a kill, three seconds at most, a quarter of a bar ------------------
+Eq(30, R.HostExtension(0), "a kill: half a second");
+Eq(30, R.HostExtension(150), "the sixth kill: the last half second");
+Eq(0, R.HostExtension(180), "three seconds more at most");
+Eq(10, R.HostExtension(170), "it never passes the cap");
+Eq(25f, R.EternalHostCommand, "it ends leaving Command at a quarter");
+True(R.EternalHostCommand < R.MaxCommand, "...never ready at once");
+
 Console.WriteLine("Ascension rules OK.");
 '@ | Set-Content -Path (Join-Path $tempRoot "Program.cs") -Encoding UTF8
 

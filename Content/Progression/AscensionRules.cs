@@ -54,10 +54,37 @@ namespace Eternia.Content.Progression
         public const float GrownScale = 1.25f;           // the mod's own summons grow this much
         public const int RestTicks = 600;                // then the key rests 10 s
 
+        // --- THE FUSION BRANCH (step 2): the numbers its cards quote ---------------------------------
+        // Each node gives any Summoner a plain bonus (EterniaStatsPlayer) and the Advanced Summoner
+        // one turn of the bar or the Ascension (AdvancedSummonerPlayer.ApplyBranch reads them by name).
+        public const float RallyingCryRate = 1.15f;            // 1  Command fills 15% faster
+        public const float HeraldsMarkMult = 2.5f;             // 2  the marked foe x2.5, not x2
+        public const int BranchSlot = 1;                       // 3, 8, 13, 18: +1 slot each
+        public const float JudgmentBonus = 0.10f;              // 4  the marked foe takes 10% more in the Ascension
+        public const int BrightHaloTicks = 60;                 // 5  the Ascension lasts 1 s longer
+        public const float DeepEchoShare = 0.40f;              // 6  an echo carries 40%, not 30%
+        public const int FarEchoReach = 640;                   // 7  an echo leaps 40 tiles, not 25
+        public const int ShortVigilRestTicks = 420;            // 9  the key rests 7 s, not 10
+        public const float ExaltationBonus = 0.30f;            // 10 the Ascension's summons +30%, not +20%
+        public const int FadingGloryTicks = 180;               // 11 3 s after the Ascension...
+        public const float FadingGloryBonus = 0.10f;           //    ...still +10%
+        public const int EndlessChorusCooldownTicks = 5;       // 17 a summon echoes twice as often
+        public const float FirstLightShare = 0.5f;             // 19 the Last Light before the Moon Lord, at half
+
+        // KEYSTONE - ETERNAL HOST: every foe the summons kill in the Ascension prolongs it half a
+        // second, three seconds more at most; when it ends Command is left at a quarter.
+        public const int EternalHostKillTicks = 30;
+        public const int EternalHostMaxTicks = 180;
+        public const float EternalHostCommand = 25f;
+
         // How much a tick of fighting fills: a full army (every slot filled) fills the bar in
         // FullArmySeconds; a half-filled one in twice that; the marked foe doubles it; gear and
         // nodes multiply it. Nothing fills while the army is not fighting.
-        public static float FillPerTick(float slotsUsed, float maxSlots, bool fighting, bool marked, float rateMult)
+        public static float FillPerTick(float slotsUsed, float maxSlots, bool fighting, bool marked, float rateMult) =>
+            FillPerTick(slotsUsed, maxSlots, fighting, marked, rateMult, MarkedMult);
+
+        // ...with the marked foe's own multiplier (Herald's Mark x2.5; the Herald set raises it).
+        public static float FillPerTick(float slotsUsed, float maxSlots, bool fighting, bool marked, float rateMult, float markedMult)
         {
             if (!fighting || slotsUsed <= 0f)
             {
@@ -67,7 +94,7 @@ namespace Eternia.Content.Progression
             float army = maxSlots <= 0f ? 1f : Math.Clamp(slotsUsed / maxSlots, 0f, 1f);
             float perTick = MaxCommand / (60f * FullArmySeconds) * army * Math.Max(0f, rateMult);
 
-            return marked ? perTick * MarkedMult : perTick;
+            return marked ? perTick * Math.Max(1f, markedMult) : perTick;
         }
 
         public static bool Ready(float command) => command >= MaxCommand;
@@ -75,20 +102,51 @@ namespace Eternia.Content.Progression
         public static int DurationFor(int tier) =>
             tier >= TierThree ? PerfectedAscensionTicks : tier >= TierTwo ? DeepenedAscensionTicks : AscensionTicks;
 
-        // How many foes an echo leaps to: one, two from Plantera.
+        // How many foes an echo leaps to: one, two from Plantera (Choir of Echoes: one more).
         public static int EchoTargetsFor(int tier) => tier >= TierTwo ? 2 : 1;
+
+        public static int EchoTargetsFor(int tier, bool choir) => EchoTargetsFor(tier) + (choir ? 1 : 0);
+
+        // The most foes an echo can ever leap to (the search keeps this many).
+        public const int MaxEchoTargets = 3;
 
         // The echoes a hit throws when it finds `others` foes near the one it struck: one per foe
         // found, up to the tier's count, and one at the struck foe itself when it stands alone -- so a
         // lone boss takes one echo a hit at every tier, and a crowd takes more.
-        public static int EchoesFor(int tier, int others) => others <= 0 ? 1 : Math.Min(others, EchoTargetsFor(tier));
+        public static int EchoesFor(int tier, int others) => EchoesFor(tier, others, false);
+
+        public static int EchoesFor(int tier, int others, bool choir) =>
+            others <= 0 ? 1 : Math.Min(others, Math.Min(MaxEchoTargets, EchoTargetsFor(tier, choir)));
 
         public static int EchoDamage(int sourceDamage, float extraShare) =>
             Math.Max(1, (int)Math.Round(sourceDamage * (EchoShare + extraShare)));
 
-        // From the Moon Lord, as the Ascension ends every summon bursts upon the nearest foe.
+        // The echo's own share: 30%, 40% with Deep Echo (gear adds on top, EchoDamage's extraShare).
+        public static float EchoBaseExtra(bool deepEcho) => deepEcho ? DeepEchoShare - EchoShare : 0f;
+
+        public static int EchoReachFor(bool farEcho) => farEcho ? FarEchoReach : EchoReach;
+
+        public static int EchoCooldownFor(bool endlessChorus) => endlessChorus ? EndlessChorusCooldownTicks : EchoCooldownTicks;
+
+        public static float AscensionBonusFor(bool exaltation) => exaltation ? ExaltationBonus : DamageBonus;
+
+        public static int RestFor(bool shortVigil) => shortVigil ? ShortVigilRestTicks : RestTicks;
+
+        // From the Moon Lord, as the Ascension ends every summon bursts upon the nearest foe (First
+        // Light: at every tier, at half strength before the Moon Lord).
         public static bool NovaAtEnd(int tier) => tier >= TierThree;
 
-        public static int NovaDamage(int summonDamage) => Math.Max(1, (int)Math.Round(summonDamage * NovaShare));
+        public static bool NovaAtEnd(int tier, bool firstLight) => firstLight || NovaAtEnd(tier);
+
+        public static float NovaShareFor(int tier, bool firstLight) =>
+            NovaAtEnd(tier) ? NovaShare : firstLight ? NovaShare * FirstLightShare : 0f;
+
+        public static int NovaDamage(int summonDamage) => NovaDamage(summonDamage, NovaShare);
+
+        public static int NovaDamage(int summonDamage, float share) => Math.Max(1, (int)Math.Round(summonDamage * share));
+
+        // ETERNAL HOST: what a kill adds to the Ascension, given what the kills already added.
+        public static int HostExtension(int alreadyAdded) =>
+            Math.Max(0, Math.Min(EternalHostKillTicks, EternalHostMaxTicks - alreadyAdded));
     }
 }

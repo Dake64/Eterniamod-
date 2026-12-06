@@ -1,3 +1,5 @@
+using System;
+
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -8,6 +10,7 @@ using Terraria.ModLoader;
 
 using ETERNIA;
 using Eternia.Content.Particles;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Souls;
@@ -23,9 +26,12 @@ namespace Eternia.Content.Players
     //   (AscensionGlobalProjectile), hit 20% harder, and every hit throws an ECHO (AscensionEcho) at
     //   the nearest other foe. From Plantera the echo leaps to two foes; from the Moon Lord, as it
     //   ends, every summon bursts upon the nearest foe. Then the key rests and the bar stays empty.
+    // The Fusion branch (step 2) turns all of it, node by node (ApplyBranch), and adds its four
+    // slots; its summit, ETERNAL HOST, lets kills prolong the Ascension.
     // It replaced the OVERCLOCK (+2 slots and whip speed for five seconds) and the LEGION bonus
     // (damage for a full roster). Hits are the owner's: the echoes are its projectiles, the
-    // Ascension's start travels to every client so the summons glow on every screen.
+    // Ascension's start (and what kills add to it) travels to every client so the summons glow on
+    // every screen.
     public class AdvancedSummonerPlayer : ModPlayer
     {
         public float Command;
@@ -38,27 +44,88 @@ namespace Eternia.Content.Players
 
         public bool Ascended => AscensionTicks > 0;
 
-        // What the HUD shows: the army is fighting, and on the marked foe.
+        // What the HUD shows: the army is fighting, and on the marked foe (and how much that pays).
         public bool Fighting => fightingTicks > 0;
         public bool OnMarked => markedTicks > 0;
+        public float MarkedMult => markedMult;
+
+        // Fading Glory: the seconds after the Ascension in which the summons still hit harder.
+        public int GloryTicks => gloryTicks;
 
         private int fightingTicks;
         private int markedTicks;
         private int calmTicks;
+        private int gloryTicks;
+
+        // ETERNAL HOST: what the kills already added to this Ascension.
+        private int hostAdded;
 
         // One echo per summon every few ticks, at most: what each projectile slot last echoed.
         private readonly uint[] lastEcho = new uint[Main.maxProjectiles + 1];
+
+        // The nearest foes an echo found (nearest first), with their squared distances.
+        private readonly int[] echoTargets = new int[AscensionRules.MaxEchoTargets];
+        private readonly float[] echoDistances = new float[AscensionRules.MaxEchoTargets];
 
         // --- Gear, armour and tonic hooks (reset every frame; they re-apply them) -------------
         public float AccCommandRateMult = 1f;
         public float AccEchoShare;           // added to the echo's 30%
         public int AccAscensionBonusTicks;   // the Ascension lasts this much longer
 
+        // --- The Fusion branch, read every frame (ApplyBranch; the numbers are AscensionRules') ---
+        private float rateMult = 1f;                         // Rallying Cry
+        private float markedMult = AscensionRules.MarkedMult; // Herald's Mark
+        private int branchSlots;                             // the four Host nodes
+        private bool judgment;
+        private int haloTicks;                               // Bright Halo
+        private bool deepEcho;
+        private bool farEcho;
+        private bool shortVigil;
+        private bool exaltation;
+        private bool fadingGlory;
+        private bool ripplingEcho;
+        private bool echoingLash;
+        private bool unbrokenCommand;
+        private bool choir;
+        private bool endlessChorus;
+        private bool firstLight;
+        private bool eternalHost;
+
+        // The Fusion keystone's name, from the registry (so the tree and the effect never disagree).
+        private static readonly string EternalHostNode = PassiveRegistry.KeystoneName("Fusion");
+
         public override void ResetEffects()
         {
             AccCommandRateMult = 1f;
             AccEchoShare = 0f;
             AccAscensionBonusTicks = 0;
+        }
+
+        // THE FUSION BRANCH: each node's turn of the bar or the Ascension (their plain Summoner share
+        // is in EterniaStatsPlayer; their numbers in AscensionRules).
+        private void ApplyBranch()
+        {
+            bool on = IsActiveAdvancedSummoner();
+
+            rateMult = on && HasFusion("Rallying Cry") ? AscensionRules.RallyingCryRate : 1f;
+            markedMult = on && HasFusion("Herald's Mark") ? AscensionRules.HeraldsMarkMult : AscensionRules.MarkedMult;
+            branchSlots = !on ? 0 : AscensionRules.BranchSlot *
+                ((HasFusion("Swelling Ranks") ? 1 : 0) + (HasFusion("Gathering Host") ? 1 : 0) +
+                 (HasFusion("Rising Host") ? 1 : 0) + (HasFusion("Countless Host") ? 1 : 0));
+            judgment = on && HasFusion("Judgment");
+            haloTicks = on && HasFusion("Bright Halo") ? AscensionRules.BrightHaloTicks : 0;
+            deepEcho = on && HasFusion("Deep Echo");
+            farEcho = on && HasFusion("Far Echo");
+            shortVigil = on && HasFusion("Short Vigil");
+            exaltation = on && HasFusion("Exaltation");
+            fadingGlory = on && HasFusion("Fading Glory");
+            ripplingEcho = on && HasFusion("Rippling Echo");
+            echoingLash = on && HasFusion("Echoing Lash");
+            unbrokenCommand = on && HasFusion("Unbroken Command");
+            choir = on && HasFusion("Choir of Echoes");
+            endlessChorus = on && HasFusion("Endless Chorus");
+            firstLight = on && HasFusion("First Light");
+            eternalHost = on && HasFusion(EternalHostNode);
         }
 
         public override void PostUpdate()
@@ -76,6 +143,7 @@ namespace Eternia.Content.Players
                 AscensionTicks = 0;
                 fightingTicks = 0;
                 markedTicks = 0;
+                gloryTicks = 0;
                 return;
             }
 
@@ -89,14 +157,19 @@ namespace Eternia.Content.Players
                 markedTicks--;
             }
 
+            if (gloryTicks > 0)
+            {
+                gloryTicks--;
+            }
+
             if (Ascended)
             {
                 AscensionTicks--;
                 AscendedTick();
 
-                if (AscensionTicks == 0 && AscensionRules.NovaAtEnd(MechanicTier.Current()))
+                if (AscensionTicks == 0)
                 {
-                    LastLight();
+                    EndAscension();
                 }
 
                 return;
@@ -112,17 +185,17 @@ namespace Eternia.Content.Players
             {
                 calmTicks = 0;
 
-                // Perfect Fusion (until the branch is rewritten, step 2): Command fills faster.
-                float rate = AccCommandRateMult * (HasFusion("Perfect Fusion") ? 1.5f : 1f);
+                float rate = AccCommandRateMult * rateMult;
 
-                Command += AscensionRules.FillPerTick(Player.slotsMinions, Player.maxMinions, true, OnMarked, rate);
+                Command += AscensionRules.FillPerTick(Player.slotsMinions, Player.maxMinions, true, OnMarked, rate, markedMult);
 
                 if (Command > MaxCommand)
                 {
                     Command = MaxCommand;
                 }
             }
-            else if (Command > 0f && ++calmTicks > AscensionRules.CalmDelayTicks)
+            // Unbroken Command: the bar no longer drains when the fighting stops.
+            else if (!unbrokenCommand && Command > 0f && ++calmTicks > AscensionRules.CalmDelayTicks)
             {
                 Command -= AscensionRules.CalmDrainPerTick;
 
@@ -133,19 +206,48 @@ namespace Eternia.Content.Players
             }
         }
 
+        // As the Ascension ends: the Last Light (from the Moon Lord; First Light: at every tier, at
+        // half before it), Fading Glory's afterglow, and ETERNAL HOST's quarter of a bar.
+        private void EndAscension()
+        {
+            int tier = MechanicTier.Current();
+
+            if (AscensionRules.NovaAtEnd(tier, firstLight))
+            {
+                LastLight(AscensionRules.NovaShareFor(tier, firstLight));
+            }
+
+            if (fadingGlory)
+            {
+                gloryTicks = AscensionRules.FadingGloryTicks;
+            }
+
+            if (eternalHost)
+            {
+                Command = AscensionRules.EternalHostCommand;
+            }
+        }
+
         public override void PostUpdateEquips()
         {
-            if (!IsActiveAdvancedSummoner() || !Ascended)
+            ApplyBranch();
+
+            if (!IsActiveAdvancedSummoner())
             {
                 return;
             }
 
-            Player.GetDamage(DamageClass.Summon) += AscensionRules.DamageBonus;
+            // Swelling Ranks, Gathering Host, Rising Host and Countless Host: the subclass's own four
+            // slots (its promotion gives the fifth, SubclassEffectsPlayer).
+            Player.maxMinions += branchSlots;
 
-            // Transcendent Fusion (until step 2): the Ascension hits harder still.
-            if (HasFusion("Transcendent Fusion"))
+            if (Ascended)
             {
-                Player.GetDamage(DamageClass.Summon) += 0.20f;
+                Player.GetDamage(DamageClass.Summon) += AscensionRules.AscensionBonusFor(exaltation);
+            }
+            else if (gloryTicks > 0)
+            {
+                Player.GetDamage(DamageClass.Summon) += AscensionRules.FadingGloryBonus;
             }
         }
 
@@ -163,16 +265,45 @@ namespace Eternia.Content.Players
                 proj.DamageType.CountsAsClass(DamageClass.Summon);
         }
 
+        private bool IsMarked(NPC target) =>
+            Player.HasMinionAttackTargetNPC && target.whoAmI == Player.MinionAttackTargetNPC;
+
+        // Judgment: in the Ascension, the foe you marked takes 10% more from your summons.
+        public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (judgment && Ascended && Player.whoAmI == Main.myPlayer && IsSummonHit(proj) && IsMarked(target))
+            {
+                modifiers.SourceDamage *= 1f + AscensionRules.JudgmentBonus;
+            }
+        }
+
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (Player.whoAmI != Main.myPlayer || !IsActiveAdvancedSummoner() || !IsSummonHit(proj))
+            if (Player.whoAmI != Main.myPlayer || !IsActiveAdvancedSummoner())
+            {
+                return;
+            }
+
+            // Echoing Lash: in the Ascension the whip's hits echo too (they never fill Command: the
+            // whip marks).
+            if (ProjectileID.Sets.IsAWhip[proj.type])
+            {
+                if (Ascended && echoingLash)
+                {
+                    Echo(proj, target, hit);
+                }
+
+                return;
+            }
+
+            if (!IsSummonHit(proj))
             {
                 return;
             }
 
             fightingTicks = AscensionRules.FightingTicks;
 
-            if (Player.HasMinionAttackTargetNPC && target.whoAmI == Player.MinionAttackTargetNPC)
+            if (IsMarked(target))
             {
                 markedTicks = AscensionRules.FightingTicks;
             }
@@ -180,16 +311,18 @@ namespace Eternia.Content.Players
             if (Ascended)
             {
                 Echo(proj, target, hit);
+                OnAscensionKill(target);
             }
         }
 
-        // THE ECHO: a third of the hit leaps to the nearest foes around the one struck (one, two from
-        // Plantera), or strikes the struck foe again when it stands alone.
+        // THE ECHO: 30% of the hit leaps to the nearest foes around the one struck (one, two from
+        // Plantera, one more with Choir of Echoes), or strikes the struck foe again when it stands
+        // alone.
         private void Echo(Projectile proj, NPC target, NPC.HitInfo hit)
         {
             uint now = Main.GameUpdateCount;
 
-            if (now - lastEcho[proj.whoAmI] < AscensionRules.EchoCooldownTicks)
+            if (now - lastEcho[proj.whoAmI] < AscensionRules.EchoCooldownFor(endlessChorus))
             {
                 return;
             }
@@ -197,69 +330,142 @@ namespace Eternia.Content.Players
             lastEcho[proj.whoAmI] = now;
 
             int tier = MechanicTier.Current();
-            float extra = AccEchoShare + (HasFusion("Ultimate Fusion") ? 0.10f : 0f);
+            float extra = AscensionRules.EchoBaseExtra(deepEcho) + AccEchoShare;
             int damage = AscensionRules.EchoDamage(hit.SourceDamage, extra);
+            int flags = ripplingEcho ? AscensionEcho.RippleFlag : 0;
 
-            int first = -1;
-            int second = -1;
-            float firstDist = AscensionRules.EchoReach * AscensionRules.EchoReach;
-            float secondDist = firstDist;
+            int others = FindNearest(target.Center, target.whoAmI, AscensionRules.EchoReachFor(farEcho));
+            int echoes = AscensionRules.EchoesFor(tier, others, choir);
+
+            if (others == 0)
+            {
+                if (target.active && target.life > 0)
+                {
+                    SpawnEcho(target.Center, target.whoAmI, damage, flags);
+                }
+
+                return;
+            }
+
+            for (int i = 0; i < echoes; i++)
+            {
+                SpawnEcho(target.Center, echoTargets[i], damage, flags);
+            }
+        }
+
+        // The foes nearest `from` within `reach` (never `except`), nearest first, into echoTargets;
+        // returns how many it found (at most AscensionRules.MaxEchoTargets).
+        private int FindNearest(Vector2 from, int except, float reach)
+        {
+            int count = 0;
+            float reachSq = reach * reach;
 
             for (int i = 0; i < Main.maxNPCs; i++)
             {
                 NPC npc = Main.npc[i];
 
-                if (i == target.whoAmI || !npc.CanBeChasedBy())
+                if (i == except || !npc.CanBeChasedBy())
                 {
                     continue;
                 }
 
-                float d = Vector2.DistanceSquared(npc.Center, target.Center);
+                float d = Vector2.DistanceSquared(npc.Center, from);
 
-                if (d < firstDist)
+                if (d >= reachSq)
                 {
-                    second = first;
-                    secondDist = firstDist;
-                    first = i;
-                    firstDist = d;
+                    continue;
                 }
-                else if (d < secondDist)
+
+                int pos;
+
+                if (count < echoTargets.Length)
                 {
-                    second = i;
-                    secondDist = d;
+                    pos = count++;
                 }
+                else if (d < echoDistances[count - 1])
+                {
+                    pos = count - 1;
+                }
+                else
+                {
+                    continue;
+                }
+
+                while (pos > 0 && echoDistances[pos - 1] > d)
+                {
+                    echoTargets[pos] = echoTargets[pos - 1];
+                    echoDistances[pos] = echoDistances[pos - 1];
+                    pos--;
+                }
+
+                echoTargets[pos] = i;
+                echoDistances[pos] = d;
             }
 
-            int others = (first >= 0 ? 1 : 0) + (second >= 0 ? 1 : 0);
-            int echoes = AscensionRules.EchoesFor(tier, others);
-
-            if (others == 0)
-            {
-                SpawnEcho(target.Center, target.whoAmI, damage, nova: false);
-                return;
-            }
-
-            SpawnEcho(target.Center, first, damage, nova: false);
-
-            if (echoes > 1 && second >= 0)
-            {
-                SpawnEcho(target.Center, second, damage, nova: false);
-            }
+            return count;
         }
 
-        private void SpawnEcho(Vector2 from, int targetIndex, int damage, bool nova)
+        private void SpawnEcho(Vector2 from, int targetIndex, int damage, int flags)
         {
+            bool nova = (flags & AscensionEcho.NovaFlag) != 0;
             Vector2 kick = Main.rand.NextVector2CircularEdge(1f, 1f) * (nova ? 4f : 6f);
 
             Projectile.NewProjectile(
                 Player.GetSource_Misc("Ascension"), from, kick,
                 ModContent.ProjectileType<AscensionEcho>(), damage, 0f, Player.whoAmI,
-                targetIndex, nova ? 1f : 0f);
+                targetIndex, flags);
         }
 
-        // THE LAST LIGHT (from the Moon Lord): as the Ascension ends, every summon bursts upon the
-        // foe nearest it -- a full hit of that summon each, a dozen at most.
-        private void LastLight()
+        // An echo of this player's killed its foe (AscensionEcho, on the owner's client).
+        public void OnEchoKill(NPC dead, int damage, bool ripple)
+        {
+            if (Player.whoAmI != Main.myPlayer)
+            {
+                return;
+            }
+
+            OnAscensionKill(dead);
+
+            // Rippling Echo: an echo that kills leaps once more (the leap itself does not ripple).
+            if (ripple && FindNearest(dead.Center, dead.whoAmI, AscensionRules.EchoReachFor(farEcho)) > 0)
+            {
+                SpawnEcho(dead.Center, echoTargets[0], damage, 0);
+            }
+        }
+
+        // ETERNAL HOST: every foe the summons kill during the Ascension prolongs it half a second,
+        // three seconds more at most; the rest still comes after it, whole.
+        private void OnAscensionKill(NPC target)
+        {
+            if (!eternalHost || !Ascended || target.life > 0 || target.friendly || target.lifeMax <= 5)
+            {
+                return;
+            }
+
+            int add = AscensionRules.HostExtension(hostAdded);
+
+            if (add <= 0)
+            {
+                return;
+            }
+
+            hostAdded += add;
+            AscensionTicks += add;
+            AscensionDuration += add;
+
+            var skill = Player.GetModPlayer<SkillPlayer>();
+            skill.SetCooldown(skill.SkillCooldown + add);
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                SendAscension(Mod, Player.whoAmI, AscensionTicks, ignoreClient: -1);
+            }
+        }
+
+        // THE LAST LIGHT (from the Moon Lord; with First Light at every tier, at half before it): as
+        // the Ascension ends, every summon bursts upon the foe nearest it -- `share` of that summon's
+        // hit each, a dozen at most.
+        private void LastLight(float share)
         {
             int bursts = 0;
             float reachSq = AscensionRules.NovaReach * AscensionRules.NovaReach;
@@ -299,7 +505,7 @@ namespace Eternia.Content.Players
                     continue;
                 }
 
-                SpawnEcho(summon.Center, nearest, AscensionRules.NovaDamage(summon.damage), nova: true);
+                SpawnEcho(summon.Center, nearest, AscensionRules.NovaDamage(summon.damage, share), AscensionEcho.NovaFlag);
                 bursts++;
             }
         }
@@ -318,13 +524,15 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Overdrive (until step 2): the Ascension lasts three seconds longer.
+            // Bright Halo and the gear make it last longer.
             int ticks = AscensionRules.DurationFor(MechanicTier.Current())
                 + AccAscensionBonusTicks
-                + (HasFusion("Overdrive") ? 180 : 0);
+                + haloTicks;
 
             Command = 0f;
-            skill.SetCooldown(ticks + AscensionRules.RestTicks);
+            hostAdded = 0;
+            gloryTicks = 0;
+            skill.SetCooldown(ticks + AscensionRules.RestFor(shortVigil));
             Begin(ticks);
 
             if (Main.netMode == NetmodeID.MultiplayerClient)
@@ -389,10 +597,19 @@ namespace Eternia.Content.Players
             packet.Send(-1, ignoreClient);
         }
 
+        // Another player's Ascension: it starts (with its fanfare), or -- already running -- it was
+        // prolonged by ETERNAL HOST and only its time changes.
         public void ReceiveAscension(int ticks)
         {
             if (Player.whoAmI == Main.myPlayer || ticks <= 0)
             {
+                return;
+            }
+
+            if (Ascended)
+            {
+                AscensionTicks = ticks;
+                AscensionDuration = Math.Max(AscensionDuration, ticks);
                 return;
             }
 

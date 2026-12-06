@@ -142,8 +142,10 @@ namespace Eternia.Content.Players
                     Player.maxMinions -= 1;
                     break;
                 case "Fusion":
-                    Player.maxMinions += 2;
-                    Player.GetDamage(DamageClass.Summon) -= 0.15f;
+                    // ETERNAL HOST is held by AdvancedSummonerPlayer: kills during the Ascension
+                    // prolong it, and it ends leaving Command at a quarter. It was LIVING SWARM until
+                    // 2026-12-06: +2 minions for -15% summon damage, and nothing in it touched the
+                    // Ascension.
                     break;
                 case "Tech":
                     Player.GetCritChance(DamageClass.Summon) += 30f;

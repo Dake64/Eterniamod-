@@ -19,7 +19,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 190 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 191 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
 - **9 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger y Energy Gunner
   (este último, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -85,10 +85,10 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      ensayo ya se hizo).
 5. **El Advanced Summoner, en marcha** (el dueño lo eligió el 2026-12-06; D-052,
    `docs/advanced-summoner-ascension.md`): la versión mejorada del Invocador, con más huecos y la
-   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Paso 1 (la mecánica) programado;
-   sin jugar.** Siguiente:
-   - que el dueño lo pruebe con los pasos que se le dieron en la conversación (paso 1 ya en git);
-   - **paso 2, la rama:** enseñarle antes la lista de los 19 nodos y ETERNAL HOST.
+   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Pasos 1 (la mecánica, `b50910b`)
+   y 2 (la rama, 19 nodos y ETERNAL HOST) programados; sin jugar.** Siguiente:
+   - que el dueño lo pruebe con los pasos que se le dieron en la conversación;
+   - **paso 3, las armaduras:** Herald (nueva), Legion Regalia (rehecha) y Ascendant (nueva).
 6. **Antes de la 0.10:** terminar el Advanced Summoner o publicar la 0.10 sin él (lo decide el
    dueño). Una versión se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
@@ -275,4 +275,9 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
 - **Quedan con textos viejos** hasta su paso: los nodos de la rama (paso 2), las armaduras
   (paso 3) y los accesorios (paso 4). En `PENDIENTES_Y_RIESGOS.md`.
 - **Estado:** compila; **190/190 pruebas. Nada se ha visto en el juego.** Guardado en git con el sí del
-  dueño ("si haz el commit"); `en-US.hjson` solo con nuestra línea. Sin push.
+  dueño ("si haz el commit"): `b50910b`; `en-US.hjson` solo con nuestra línea. Sin push.
+- **Paso 2 (la rama) programado**, con la lista aprobada por el dueño ("si a todo"): la rama
+  Fusion son 19 nodos y **ETERNAL HOST** (tabla en la sección 3 del diseño). Cada nodo da algo a
+  cualquier Invocador y cambia la barra o la Ascensión del Advanced Summoner; sus 4 huecos (nodos
+  3, 8, 13 y 18) son solo suyos. Los 8 nodos viejos y Living Swarm devuelven sus puntos. Prueba
+  nueva `FusionBranchSourceSmokeTest`; cuatro al día. **Compila; 191/191. Sin jugar.**

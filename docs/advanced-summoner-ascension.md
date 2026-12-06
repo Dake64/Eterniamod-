@@ -50,8 +50,36 @@ demás subclases (+15-20 % al empezar hardmode, cerca de +100 % tras el Moon Lor
 ## 3. La rama Fusion (paso 2)
 
 - **19 nodos y el keystone.** Los huecos en los nodos 3, 8, 13 y 18. Cada nodo da algo a
-  cualquier Invocador (daño de invocación, crítico, velocidad de látigo…) y cambia la Ascensión o
-  la barra del Advanced Summoner. La lista completa se enseña al dueño antes de programarla.
+  cualquier Invocador (daño de invocación, velocidad o alcance de látigo…; nada de crítico: las
+  invocaciones no hacen críticos) y cambia la Ascensión o la barra del Advanced Summoner. Lista
+  aprobada por el dueño el 2026-12-06 ("si a todo"):
+
+| # | Nodo | Coste | Cualquier Invocador | Advanced Summoner |
+|---|---|---|---|---|
+| 1 | Rallying Cry | 1 | +4 % daño de invocación | la barra se llena un 15 % más rápido |
+| 2 | Herald's Mark | 1 | +6 % velocidad de látigo | el enemigo marcado la llena ×2,5 (antes ×2) |
+| 3 | Swelling Ranks | 2 | +4 % daño de invocación | **+1 hueco** |
+| 4 | Judgment | 2 | +10 % alcance de látigo | en la Ascensión, +10 % al enemigo marcado |
+| 5 | Bright Halo | 3 | +5 % daño de invocación | la Ascensión dura 1 s más |
+| 6 | Deep Echo | 3 | +25 % empuje de invocación | el eco lleva el 40 % (antes 30 %) |
+| 7 | Far Echo | 3 | +1 hueco de centinela | el eco salta 40 bloques (antes 25) |
+| 8 | Gathering Host | 4 | +4 % daño de invocación | **+1 hueco** |
+| 9 | Short Vigil | 4 | +20 de vida | la Q descansa 7 s (antes 10) |
+| 10 | Exaltation | 4 | +5 % daño de invocación | la Ascensión da +30 % (antes +20 %) |
+| 11 | Fading Glory | 5 | +6 % velocidad de látigo | 3 s después, todavía +10 % de daño |
+| 12 | Rippling Echo | 5 | +5 penetración de armadura de invocación | un eco que mata salta otra vez |
+| 13 | Rising Host | 5 | +4 % daño de invocación | **+1 hueco** |
+| 14 | Echoing Lash | 6 | +6 de defensa | en la Ascensión, el látigo también lanza ecos |
+| 15 | Unbroken Command | 6 | +5 % daño de invocación | la barra ya no baja fuera de combate |
+| 16 | Choir of Echoes | 6 | +20 de vida | el eco salta a uno más (2 desde el Despertar, 3 tras Plantera) |
+| 17 | Endless Chorus | 7 | +5 % daño de invocación | cada invocación lanza ecos el doble de seguido |
+| 18 | Countless Host | 7 | +4 % daño de invocación | **+1 hueco** |
+| 19 | First Light | 7 | +20 de vida | la Última Luz en todos los escalones; antes del Moon Lord, a media fuerza |
+| ★ | ETERNAL HOST | 8 | (ninguno) | cada muerte en la Ascensión la alarga 0,5 s (hasta +3 s); al acabar, la barra queda al 25 % |
+
+  Con la rama entera, cualquier Invocador gana +40 % de daño de invocación, +12 % de velocidad y
+  +10 % de alcance de látigo, +1 hueco de centinela, +60 de vida, +6 de defensa, +5 de
+  penetración y +25 % de empuje. Los huecos de invocación son solo del Advanced Summoner.
 - **Keystone ETERNAL HOST:** cada enemigo que tus invocaciones matan durante la Ascensión la
   alarga medio segundo (hasta +3 s), y al terminar deja la barra a un cuarto.
 - Los 8 nodos viejos (Fusion Mind, Perfect Fusion, Ultimate Fusion, Synchronized Assault,
@@ -149,3 +177,28 @@ etapa, contra la misma invocación sin la Q. Ajusta las cifras de las secciones 
 - **Pruebas:** `AscensionRulesSmokeTest` (nueva) y, al día, `AdvancedSummonerSourceSmokeTest`,
   `SubclassMechanicsSourceSmokeTest`, `AccessorySourceSmokeTest` y `ArmorSourceSmokeTest`.
   Compila; 190/190. **Sin jugar.**
+
+### Paso 2, la rama (2026-12-06)
+
+- **El árbol** (`PassiveRegistry.cs`): los 19 nodos de la sección 3, en una sola cadena, con los
+  costes de las demás ramas escritas (1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7); el
+  keystone **ETERNAL HOST** cuesta 8. Los 8 nodos viejos, sus 11 nodos de relleno y Living Swarm
+  se retiran (`RetiredPassives`): una partida que los tenga recupera sus puntos al cargar.
+- **Lo de cualquier Invocador** está en `EterniaStatsPlayer.cs`; **lo del Advanced Summoner**, en
+  `AdvancedSummonerPlayer.ApplyBranch`, que lee cada nodo por su nombre. Las cifras, en
+  `AscensionRules` (sección "THE FUSION BRANCH").
+- **Detalles:**
+  - el eco busca ya hasta 3 enemigos (Choir of Echoes), los más cercanos primero, sin crear basura;
+  - el eco lleva banderas: ráfaga final (`NovaFlag`) y "salta otra vez si mata" (`RippleFlag`);
+    cuando mata, se lo dice al dueño (`OnEchoKill`);
+  - **ETERNAL HOST** cuenta las muertes por golpe de invocación y por eco (no por látigo); alarga
+    también el descanso para que siga entero después, y manda el tiempo nuevo a los demás
+    jugadores (su copia solo cambia el tiempo, sin repetir el anuncio);
+  - la barra muestra el multiplicador real del marcado ("x2.5" con Herald's Mark), "GLORY"
+    mientras dura Fading Glory, y en el descanso el 25 % que deja ETERNAL HOST;
+  - se quitaron los "puentes" del paso 1 (Perfect Fusion, Transcendent Fusion, Ultimate Fusion y
+    Overdrive).
+- **Pruebas:** `FusionBranchSourceSmokeTest` (nueva: cada tarjeta contra su código, las cifras, el
+  keystone y los reembolsos); al día `AscensionRulesSmokeTest`, `AdvancedSummonerSourceSmokeTest`,
+  `PassiveRuntimeEffectsSourceSmokeTest` y `PassiveTreeDepthSourceSmokeTest` (Invocador: 35 nodos).
+  Compila; 191/191. **Sin jugar.**

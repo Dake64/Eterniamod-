@@ -52,9 +52,11 @@ $expectedPassives = @(
     "Wild Bond",
     "Alpha Beast",
     "Primal Instinct",
-    "Fusion Mind",
-    "Perfect Fusion",
-    "Ultimate Fusion",
+    # (The old Fusion nodes -- Fusion Mind, Perfect Fusion, Ultimate Fusion -- were retired on
+    #  2026-12-06 with the Ascension's branch; FusionBranchSourceSmokeTest pins the new 19.)
+    "Rallying Cry",
+    "Exaltation",
+    "First Light",
     "Tech Protocol",
     "Combat AI",
     "War Machine",

@@ -83,9 +83,10 @@ namespace Eternia.Content.UI
             }
             else if (resting)
             {
-                fill = 0f;
+                // Empty, or a quarter with ETERNAL HOST; Fading Glory still burns for a moment.
+                fill = percent;
                 fillColor = Color.Gray;
-                title = $"REST {rest / 60f:0.0}s";
+                title = $"REST {rest / 60f:0.0}s" + (summoner.GloryTicks > 0 ? "  GLORY" : "");
                 titleColor = Color.LightGray;
             }
             else
@@ -98,7 +99,7 @@ namespace Eternia.Content.UI
 
                 title = ready
                     ? (unbound ? "COMMAND - READY (SET KEY)" : "COMMAND - READY")
-                    : $"COMMAND {(int)(percent * 100f)}%" + (summoner.Fighting && summoner.OnMarked ? "  x2" : "");
+                    : $"COMMAND {(int)(percent * 100f)}%" + (summoner.Fighting && summoner.OnMarked ? "  x" + summoner.MarkedMult.ToString("0.#") : "");
                 titleColor = ready ? new Color(225, 180, 255) : Color.White;
             }
 

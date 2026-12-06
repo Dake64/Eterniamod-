@@ -37,7 +37,8 @@ $newNodes = @(
     "Harmonic Field", "Celestial Symphony",
     # Summoner
     "Pack Leader", "Savage Alpha",
-    "Synchronized Assault", "Transcendent Fusion",
+    # (Synchronized Assault / Transcendent Fusion were the Fusion branch's; it was written to the
+    #  keystone on 2026-12-06 and its nodes are pinned by FusionBranchSourceSmokeTest.)
     "Overclocked Core", "Autonomous Legion",
     "Soul Harvest", "Legion of the Dead"
 )
@@ -97,8 +98,10 @@ $expectedCounts = @{
     #        Infinity Mage pass on 2026-09-23) + Arcane(8)
     #        + Shadow(8, the Necromancer's route, moved from the Summoner on 2026-09-19) = 73.
     "List<PassiveNode> MagePassives"     = 73
-    # Summoner = Beast(8) + Fusion(8) + Tech(8) = 24 (Shadow left with the Necromancer).
-    "List<PassiveNode> SummonerPassives" = 24
+    # Summoner = Beast(8) + Fusion(19, written to the keystone in the Advanced Summoner pass on
+    #            2026-12-06: the Ascension's nineteen nodes replaced the old eight) + Tech(8) = 35
+    #            (Shadow left with the Necromancer).
+    "List<PassiveNode> SummonerPassives" = 35
 }
 
 foreach ($marker in $expectedCounts.Keys) {

@@ -2732,11 +2732,18 @@ new List<PassiveNode>()
         910
     ),
 
-    // FUSION
+    // FUSION -- THE ASCENSION (2026-12-06, the Advanced Summoner pass, D-052). The branch is written
+    // to the keystone: it was eight nodes about the old Overclock and the Legion bonus (two of them
+    // a minion slot for any Summoner), eleven generated path nodes and LIVING SWARM, a flat trade (+2
+    // minions, -15% summon damage). All of them are retired and hand their points back
+    // (RetiredPassives). Each node gives a plain Summoner bonus (EterniaStatsPlayer) AND, for the
+    // Advanced Summoner, one turn of the bar or the Ascension (AdvancedSummonerPlayer.ApplyBranch
+    // reads them by name; the numbers are AscensionRules'). Its four minion slots (nodes 3, 8, 13
+    // and 18) are the Advanced Summoner's only (D-052).
 
     new PassiveNode(
-        "Fusion Mind",
-        "+1 summon capacity",
+        "Rallying Cry",
+        "+4% summon damage - Advanced Summoner: Command fills 15% faster",
         1,
         "Fusion",
         3,
@@ -2746,80 +2753,201 @@ new List<PassiveNode>()
     ),
 
     new PassiveNode(
-        "Perfect Fusion",
-        "Command charges 50% faster. +10% summon attack speed.",
+        "Herald's Mark",
+        "+6% whip speed - Advanced Summoner: the foe you mark fills Command x2.5, not x2",
         1,
         "Fusion",
         4,
-        "Fusion Mind",
+        "Rallying Cry",
         320,
         250
     ),
 
     new PassiveNode(
-        "Ultimate Fusion",
-        "A full roster (Legion) is worth far more damage. +15% fusion power.",
+        "Swelling Ranks",
+        "+4% summon damage - Advanced Summoner: +1 minion slot",
         2,
         "Fusion",
         5,
-        "Perfect Fusion",
+        "Herald's Mark",
         320,
         360
     ),
 
     new PassiveNode(
-        "Synchronized Assault",
-        "Overclock grants far more summon attack speed. +8% summon speed.",
+        "Judgment",
+        "+10% whip range - Advanced Summoner: during the Ascension your summons hit the foe you mark 10% harder",
         2,
         "Fusion",
         6,
-        "Ultimate Fusion",
+        "Swelling Ranks",
         320,
         470
     ),
 
     new PassiveNode(
-        "Transcendent Fusion",
-        "Overclock also grants +20% summon damage. +12% summon damage.",
+        "Bright Halo",
+        "+5% summon damage - Advanced Summoner: the Ascension lasts 1 second longer",
         3,
         "Fusion",
         7,
-        "Synchronized Assault",
+        "Judgment",
         320,
         580
     ),
 
     new PassiveNode(
-        "Hive Mind",
-        "+1 minion capacity",
+        "Deep Echo",
+        "+25% summon knockback - Advanced Summoner: an echo carries 40% of the hit, not 30%",
         3,
         "Fusion",
         8,
-        "Transcendent Fusion",
+        "Bright Halo",
         320,
         690
     ),
 
     new PassiveNode(
-        "Overdrive",
-        "The Overclock window lasts 3 seconds longer. +8% summon attack speed.",
+        "Far Echo",
+        "+1 sentry slot - Advanced Summoner: an echo leaps up to 40 tiles, not 25",
         3,
         "Fusion",
         9,
-        "Hive Mind",
+        "Deep Echo",
         320,
         800
     ),
 
     new PassiveNode(
-        "Singularity",
-        "Overclock raises the minion cap by 4 instead of 2. +10% summon damage.",
+        "Gathering Host",
+        "+4% summon damage - Advanced Summoner: +1 minion slot",
         4,
         "Fusion",
         10,
-        "Overdrive",
+        "Far Echo",
         320,
         910
+    ),
+
+    new PassiveNode(
+        "Short Vigil",
+        "+20 max life - Advanced Summoner: the key rests 7 seconds after the Ascension, not 10",
+        4,
+        "Fusion",
+        10,
+        "Gathering Host",
+        320,
+        1020
+    ),
+
+    new PassiveNode(
+        "Exaltation",
+        "+5% summon damage - Advanced Summoner: in the Ascension your summons hit 30% harder, not 20%",
+        4,
+        "Fusion",
+        11,
+        "Short Vigil",
+        320,
+        1130
+    ),
+
+    new PassiveNode(
+        "Fading Glory",
+        "+6% whip speed - Advanced Summoner: for 3 seconds after the Ascension your summons still hit 10% harder",
+        5,
+        "Fusion",
+        11,
+        "Exaltation",
+        320,
+        1240
+    ),
+
+    new PassiveNode(
+        "Rippling Echo",
+        "+5 summon armor penetration - Advanced Summoner: an echo that kills leaps once more",
+        5,
+        "Fusion",
+        12,
+        "Fading Glory",
+        320,
+        1350
+    ),
+
+    new PassiveNode(
+        "Rising Host",
+        "+4% summon damage - Advanced Summoner: +1 minion slot",
+        5,
+        "Fusion",
+        12,
+        "Rippling Echo",
+        320,
+        1460
+    ),
+
+    new PassiveNode(
+        "Echoing Lash",
+        "+6 defense - Advanced Summoner: during the Ascension your whip's hits throw echoes too",
+        6,
+        "Fusion",
+        13,
+        "Rising Host",
+        320,
+        1570
+    ),
+
+    new PassiveNode(
+        "Unbroken Command",
+        "+5% summon damage - Advanced Summoner: Command no longer drains when the fighting stops",
+        6,
+        "Fusion",
+        13,
+        "Echoing Lash",
+        320,
+        1680
+    ),
+
+    new PassiveNode(
+        "Choir of Echoes",
+        "+20 max life - Advanced Summoner: an echo leaps to one more foe (two from the Awakening, three from Plantera)",
+        6,
+        "Fusion",
+        14,
+        "Unbroken Command",
+        320,
+        1790
+    ),
+
+    new PassiveNode(
+        "Endless Chorus",
+        "+5% summon damage - Advanced Summoner: each summon throws echoes twice as often",
+        7,
+        "Fusion",
+        14,
+        "Choir of Echoes",
+        320,
+        1900
+    ),
+
+    new PassiveNode(
+        "Countless Host",
+        "+4% summon damage - Advanced Summoner: +1 minion slot",
+        7,
+        "Fusion",
+        15,
+        "Endless Chorus",
+        320,
+        2010
+    ),
+
+    new PassiveNode(
+        "First Light",
+        "+20 max life - Advanced Summoner: the Ascension ends in the Last Light at every tier -- at half strength before the Moon Lord",
+        7,
+        "Fusion",
+        15,
+        "Countless Host",
+        320,
+        2120
     ),
 
     // TECH
@@ -2970,6 +3098,19 @@ new List<PassiveNode>()
                 ["Particle Beam"] = 3,
                 ["Reactor Core"] = 4,
                 ["Overcharged Core"] = 5,
+                // The Advanced Summoner pass (2026-12-06, D-052): the Fusion branch was eight nodes
+                // about the old Overclock and the Legion bonus and LIVING SWARM, a flat trade (+2
+                // minions, -15% summon damage) bought at 5 behind eleven generated path nodes. The
+                // branch is written to the end now around the Ascension; its summit is ETERNAL HOST.
+                ["Fusion Mind"] = 1,
+                ["Perfect Fusion"] = 1,
+                ["Ultimate Fusion"] = 2,
+                ["Synchronized Assault"] = 2,
+                ["Transcendent Fusion"] = 3,
+                ["Hive Mind"] = 3,
+                ["Overdrive"] = 3,
+                ["Singularity"] = 4,
+                ["Living Swarm"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -3241,7 +3382,7 @@ new List<PassiveNode>()
                 "Infinity" => "Perpetuum",
                 "Arcane" => "Ley Conduit",
                 "Beast" => "Apex Alpha",
-                "Fusion" => "Living Swarm",
+                "Fusion" => "Eternal Host",
                 "Tech" => "Combat Protocol",
                 "Shadow" => "Lichdom",
                 _ => affinity + " Keystone"
@@ -3294,7 +3435,10 @@ new List<PassiveNode>()
                 "Infinity" => "KEYSTONE - PERPETUUM: every spell of your arsenal cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
                 "Beast" => "KEYSTONE: +30% summon damage, but -1 minion.",
-                "Fusion" => "KEYSTONE: +2 minions, but -15% summon damage.",
+                // It was LIVING SWARM until 2026-12-06: +2 minions for -15% summon damage, a flat
+                // trade any Summoner could buy, and nothing in it touched the Ascension. Held by
+                // AdvancedSummonerPlayer now.
+                "Fusion" => "KEYSTONE - ETERNAL HOST: every foe your summons kill during the Ascension prolongs it half a second (3 s more at most), and when it ends Command is left at a quarter.",
                 "Tech" => "KEYSTONE: +30% summon crit, but -12% summon attack speed.",
                 "Shadow" => "KEYSTONE: +30% summon damage, but -40 max life.",
                 _ => "KEYSTONE"

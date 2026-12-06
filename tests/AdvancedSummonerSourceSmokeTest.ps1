@@ -23,13 +23,17 @@ foreach ($member in @("public float Command", "const float MaxCommand", "public 
 }
 
 # Gone: the Overclock and the LEGION bonus (damage for a full roster, D-019 -- the slots pay it).
-foreach ($gone in @('OverclockTimer', 'slotsMinions\s*/\s*cap', 'Player\.maxMinions\s*\+=', 'Living Swarm')) {
-    if ($player -match $gone) { throw "AdvancedSummonerPlayer still carries the old Overclock/Legion ('$gone'): the Ascension replaced them." }
+foreach ($gone in @('OverclockTimer', 'slotsMinions\s*/\s*cap', 'Player\.maxMinions \+= 2', 'Living Swarm', 'HasFusion\("(Perfect|Ultimate|Transcendent) Fusion"\)', 'HasFusion\("Overdrive"\)')) {
+    if ($player -match $gone) { throw "AdvancedSummonerPlayer still carries the old Overclock/Legion or its nodes ('$gone'): the Ascension and its branch replaced them." }
+}
+# Its only slots of its own: the branch's four Host nodes (FusionBranchSourceSmokeTest).
+if (([regex]::Matches($player, 'Player\.maxMinions \+=')).Count -ne 1 -or $player -notmatch 'Player\.maxMinions \+= branchSlots;') {
+    throw "AdvancedSummonerPlayer adds slots only through the branch's Host nodes (branchSlots)."
 }
 
 # Command fills from the army's HITS -- in proportion to the slots filled, x2 on the marked foe --
 # never from a whip's hit (the whip marks), and not while the key rests.
-foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.maxMinions, true, OnMarked, rate\)',
+foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.maxMinions, true, OnMarked, rate, markedMult\)',
                    'fightingTicks = AscensionRules\.FightingTicks;',
                    'target\.whoAmI == Player\.MinionAttackTargetNPC',
                    'ProjectileID\.Sets\.IsAWhip\[proj\.type\]',
@@ -41,11 +45,11 @@ foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.m
 # The key: a full bar opens the Ascension for the tier's length, then the key rests.
 foreach ($pin in @('AscensionRules\.Ready\(Command\)',
                    'AscensionRules\.DurationFor\(MechanicTier\.Current\(\)\)',
-                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestTicks\);',
-                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.DamageBonus;',
+                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestFor\(shortVigil\)\);',
+                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\);',
                    'AscensionRules\.EchoDamage\(hit\.SourceDamage, extra\)',
-                   'AscensionRules\.EchoesFor\(tier, others\)',
-                   'AscensionRules\.NovaAtEnd\(MechanicTier\.Current\(\)\)',
+                   'AscensionRules\.EchoesFor\(tier, others, choir\)',
+                   'AscensionRules\.NovaAtEnd\(tier, firstLight\)',
                    'SendAscension\(Mod, Player\.whoAmI, ticks, ignoreClient: -1\)')) {
     if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's Ascension must follow AscensionRules (missing: $pin)." }
 }

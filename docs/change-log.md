@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Advanced Summoner, paso 2: la rama Fusion, 19 nodos y ETERNAL HOST (D-052)
+
+- Objetivo: la rama del Advanced Summoner escrita hasta el keystone, con la lista que aprobó el
+  dueño ("si a todo"): `docs/advanced-summoner-ascension.md`, sección 3.
+- Archivos principales: `PassiveRegistry.cs` (19 nodos, keystone, retirados),
+  `EterniaStatsPlayer.cs` (lo de cualquier Invocador), `AdvancedSummonerPlayer.cs` (ApplyBranch,
+  ETERNAL HOST, eco a 3, Judgment), `AscensionEcho.cs` (banderas y muertes), `AscensionRules.cs`,
+  `KeystonePlayer.cs`, `AdvancedSummonerUI.cs`; prueba nueva `FusionBranchSourceSmokeTest.ps1`.
+- Cambios:
+  - **Los 19 nodos:** cada uno da a cualquier Invocador daño de invocación, velocidad o alcance de
+    látigo, un hueco de centinela, vida, defensa, penetración o empuje (nada de crítico), y al
+    Advanced Summoner un giro de la barra o de la Ascensión. Sus 4 huecos (nodos 3, 8, 13 y 18)
+    son solo suyos: antes, dos nodos daban un hueco a cualquier Invocador.
+  - **ETERNAL HOST** (8 puntos): cada enemigo que las invocaciones o sus ecos matan en la
+    Ascensión la alarga 0,5 s (hasta +3 s); el descanso sigue entero después; al acabar, la barra
+    queda al 25 %. Sustituye a Living Swarm (+2 huecos, -15 % de daño).
+  - **Retirados con reembolso:** Fusion Mind, Perfect Fusion, Ultimate Fusion, Synchronized
+    Assault, Transcendent Fusion, Hive Mind, Overdrive, Singularity, Living Swarm y los nodos de
+    relleno "Fusion …".
+  - La barra muestra el multiplicador real del marcado, "GLORY" y el 25 % durante el descanso.
+- Verificacion: compila sin errores; 191/191 pruebas (una nueva; cuatro al día). **Sin jugar.**
+- Pendientes/riesgos: P1 de la rama sin jugar; se vio que "Alpha Beast" (rama Beast) promete
+  +10 % de empuje y da +100 % (P3, para cuando se rehaga el Beast Tamer).
+
 ## 2026-12-06 - Advanced Summoner, paso 1: la Ascensión (D-052)
 
 - Objetivo: el Advanced Summoner como "la version mejorada de la clase invocador" (el dueño):

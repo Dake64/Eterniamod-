@@ -66,10 +66,22 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   centinelas o gusanos como el Stardust Dragon); que las del mod crezcan sin salirse de su sitio;
   REST 10 s; los escalones de Plantera (2 ecos, 7 s) y Moon Lord (8 s y las ráfagas finales); y en
   multijugador, que el otro jugador vea el brillo.
-- **P2 · Advanced Summoner, textos viejos hasta su paso:** los nodos de la rama Fusion (paso 2),
-  el set Legion Regalia en su tooltip de pieza (paso 3), y el Commander's Sigil, el Legion
-  Standard, el Overclock Governor y la Eternal Crown (paso 4) aún hablan del Overclock o del bono
-  Legión. Los efectos ya son los nuevos (`docs/advanced-summoner-ascension.md`, sección 9).
+- **P2 · Advanced Summoner, textos viejos hasta su paso:** ~~los nodos de la rama Fusion~~
+  (hechos en el paso 2, 2026-12-06); quedan el set Legion Regalia en su tooltip de pieza (paso 3),
+  y el Commander's Sigil, el Legion Standard, el Overclock Governor y la Eternal Crown (paso 4),
+  que aún hablan del Overclock o del bono Legión. Los efectos ya son los nuevos
+  (`docs/advanced-summoner-ascension.md`, sección 9).
+- **P1 · La rama Fusion, sin jugar** (paso 2, 2026-12-06). Mirar: que una partida con los nodos
+  viejos recupere sus puntos al cargar; que los 4 huecos salgan en ARMY solo siendo Advanced
+  Summoner (con otra subclase del Invocador, no); "x2.5" con Herald's Mark; que el eco salte a 3
+  con Choir of Echoes tras Plantera y que Endless Chorus no llene la pantalla de ecos; Rippling
+  Echo (un eco que mata salta otra vez, una sola vez); Echoing Lash con el látigo; "GLORY" tras la
+  Ascensión con Fading Glory; First Light antes del Moon Lord; ETERNAL HOST (la barra cuenta más
+  segundos al matar, como mucho +3 s, el descanso sigue entero y al acabar la barra queda al 25 %);
+  y en multijugador, que el otro jugador vea el brillo durante los segundos de más.
+- **P3 · Beast, "Alpha Beast" dice "+10% summon knockback" pero da +100 %** (`GetKnockback += 1f`
+  suma un 100 %). Visto el 2026-12-06 al escribir Deep Echo (que sí da su +25 %). Se arregla
+  cuando se rehaga el Beast Tamer.
 - **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05; números del paso 6).
   Mirar: que el rayo salga recto de la mano y se pare en las paredes; que la cifra de la barra
   coincida con el daño (6 golpes iguales a un enemigo quieto, menos su defensa; 8 con la Laser

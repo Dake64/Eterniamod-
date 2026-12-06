@@ -11,19 +11,27 @@ namespace Eternia.Content.Projectiles.Summoner
 {
     // THE ECHO of an ascended summon's hit (D-052; AdvancedSummonerPlayer.Echo): a spectral copy that
     // leaps from the foe struck to the foe in ai[0] -- another one nearby, or the same one when it
-    // stands alone -- and strikes it for what it carries (Projectile.damage: a third of the hit).
-    // With ai[1] = 1 it is THE LAST LIGHT instead (from the Moon Lord): the burst every summon throws
-    // at the nearest foe as the Ascension ends, bigger, a full hit of that summon.
+    // stands alone -- and strikes it for what it carries (Projectile.damage: 30% of the hit).
+    // ai[1] carries flags: NovaFlag makes it THE LAST LIGHT instead (from the Moon Lord): the burst
+    // every summon throws at the nearest foe as the Ascension ends, bigger, a full hit of that summon;
+    // RippleFlag (Rippling Echo) lets it leap once more when it kills.
     //
     // It never touches anything by itself (friendly is off): the owner's client strikes once it
     // arrives (SimpleStrikeNPC syncs), so the strike comes through defense like any hit and never
-    // comes back to AdvancedSummonerPlayer as a summon's hit -- no echo of an echo. Its wisp comes
-    // from tools/gen_bolts.ps1.
+    // comes back to AdvancedSummonerPlayer as a summon's hit -- no echo of an echo. A kill is told
+    // to the owner (OnEchoKill: ETERNAL HOST, Rippling Echo). Its wisp comes from tools/gen_bolts.ps1.
     public class AscensionEcho : ModProjectile
     {
+        public const int NovaFlag = 1;
+        public const int RippleFlag = 2;
+
         private const int Life = 45;
 
-        private bool Nova => Projectile.ai[1] >= 1f;
+        private int Flags => (int)Projectile.ai[1];
+
+        private bool Nova => (Flags & NovaFlag) != 0;
+
+        private bool Ripple => (Flags & RippleFlag) != 0;
 
         public override void SetStaticDefaults()
         {
@@ -80,6 +88,11 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 int direction = target.Center.X < Projectile.Center.X ? -1 : 1;
                 target.SimpleStrikeNPC(Projectile.damage, direction, false, 0f, DamageClass.Summon);
+
+                if (target.life <= 0)
+                {
+                    Main.player[Projectile.owner].GetModPlayer<AdvancedSummonerPlayer>().OnEchoKill(target, Projectile.damage, Ripple);
+                }
             }
 
             if (!Main.dedServ)

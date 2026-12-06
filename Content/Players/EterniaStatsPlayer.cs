@@ -1030,6 +1030,106 @@ namespace Eternia.Content.Players
             // SUMMONER PASSIVES
             // =====================================================
 
+            // The Fusion branch (2026-12-06, the Advanced Summoner pass, D-052): the plain Summoner
+            // share of each node ("whip speed" is summon attack speed: in tModLoader only whips use
+            // it). Their other half -- the turn of the bar or the Ascension each one gives the
+            // Advanced Summoner, and its four minion slots -- is read by name in
+            // AdvancedSummonerPlayer.ApplyBranch. (The old eight nodes are retired.)
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Rallying Cry"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Herald's Mark"))
+            {
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Swelling Ranks"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Judgment"))
+            {
+                Player.whipRangeMultiplier += 0.10f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Bright Halo"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Deep Echo"))
+            {
+                Player.GetKnockback(DamageClass.Summon) += 0.25f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Far Echo"))
+            {
+                Player.maxTurrets += 1;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Gathering Host"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Short Vigil"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Exaltation"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Fading Glory"))
+            {
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Rippling Echo"))
+            {
+                Player.GetArmorPenetration(DamageClass.Summon) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Rising Host"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Echoing Lash"))
+            {
+                Player.statDefense += 6;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Unbroken Command"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Choir of Echoes"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Endless Chorus"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Countless Host"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "First Light"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
             if (HasActivePassive(soulPlayer.ActiveSoul, "Wild Bond"))
             {
                 Player.GetDamage(DamageClass.Summon) += 0.05f;
@@ -1041,21 +1141,6 @@ namespace Eternia.Content.Players
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Primal Instinct"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.15f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Fusion Mind"))
-            {
-                Player.maxMinions += 1;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Perfect Fusion"))
-            {
-                Player.GetAttackSpeed(DamageClass.Summon) += 0.10f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Ultimate Fusion"))
             {
                 Player.GetDamage(DamageClass.Summon) += 0.15f;
             }
@@ -1100,16 +1185,6 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Summon) += 0.10f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Synchronized Assault"))
-            {
-                Player.GetAttackSpeed(DamageClass.Summon) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Transcendent Fusion"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.12f;
-            }
-
             if (HasActivePassive(soulPlayer.ActiveSoul, "Overclocked Core"))
             {
                 Player.GetCritChance(DamageClass.Summon) += 10f;
@@ -1143,21 +1218,6 @@ namespace Eternia.Content.Players
             if (HasActivePassive(soulPlayer.ActiveSoul, "Apex Predator"))
             {
                 Player.maxMinions += 1;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Hive Mind"))
-            {
-                Player.maxMinions += 1;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Overdrive"))
-            {
-                Player.GetAttackSpeed(DamageClass.Summon) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Singularity"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.10f;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Targeting Array"))
