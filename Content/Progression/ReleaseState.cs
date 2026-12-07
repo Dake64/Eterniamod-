@@ -46,6 +46,13 @@ namespace Eternia.Content.Progression
     // red line from Plantera; its branch written to the MELTDOWN keystone, an armour ladder, a fusing
     // accessory family, 21 weapons with signatures balanced against vanilla's, and the Discharge
     // balanced in simulated fights (tools/sim_energy_discharge.ps1). Unplayed, like the others.
+    // 2026-12-06: the Advanced Summoner joins, the first Summoner -- it had an Overclock and staves
+    // that hit two to four times vanilla's; rebuilt on the owner's design (D-052, "el Invocador
+    // mejorado"): the COMMAND bar its summons fill, the ASCENSION on the key with its echoes, the
+    // most summon slots of anyone; its Fusion branch written to the ETERNAL HOST keystone, an armour
+    // ladder, the Host accessory family, seven legion staves with signatures balanced against
+    // vanilla's summons, and the Ascension balanced in simulated fights
+    // (tools/sim_advanced_ascension.ps1). Unplayed, like the others.
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -58,7 +65,8 @@ namespace Eternia.Content.Progression
             "Elementalist",
             "Archer",
             "Gunslinger",
-            "Energy Gunner"
+            "Energy Gunner",
+            "Advanced Summoner"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

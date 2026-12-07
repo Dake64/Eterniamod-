@@ -8,7 +8,7 @@ mecánica, su arsenal y su forma de ganar poder.
 *In English: [first steps and progression](docs/progression-guide.md), [Swordsman](docs/en/swordsman-guide.md),
 [Fighter](docs/en/fighter-guide.md), [Guardian](docs/en/guardian-guide.md),
 [Infinity Mage](docs/en/infinity-mage-guide.md), [Cursed Mage](docs/en/cursed-mage-guide.md),
-[Elementalist](docs/en/elementalist-guide.md), [Archer](docs/en/archer-guide.md), [Gunslinger](docs/en/gunslinger-guide.md) and [Energy Gunner](docs/en/energy-gunner-guide.md) — also posted in the Discord's #guides channel.
+[Elementalist](docs/en/elementalist-guide.md), [Archer](docs/en/archer-guide.md), [Gunslinger](docs/en/gunslinger-guide.md), [Energy Gunner](docs/en/energy-gunner-guide.md) and [Advanced Summoner](docs/en/advanced-summoner-guide.md) — also posted in the Discord's #guides channel.
 The guides below are the Spanish originals.*
 
 ## Estado (0.9)
@@ -53,8 +53,9 @@ The guides below are the Spanish originals.*
 | [Arquero](docs/archer-guide.md) | La séptima subclase terminada, la primera del Ranger (llega en la 0.8): la presa y el Ojo de Halcón, la Concentración, LEGEND OF THE HUNT, los 16 arcos y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Gunslinger](docs/gunslinger-guide.md) | La octava subclase terminada, la segunda del Ranger (llega en la 0.9): los puntos débiles y sus verbos, las ventanas y el COUNTERSHOT, el Dead Eye, las familias de armas, NO BLIND SPOT, las 15 armas y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Energy Gunner](docs/energy-gunner-guide.md) | La novena subclase terminada, la tercera del Ranger (llega en la 0.10): el calor que se gasta, la Descarga y su rayo, la línea roja y la Sobrecarga, MELTDOWN, las 21 armas de energía y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
+| [Advanced Summoner](docs/advanced-summoner-guide.md) | La décima subclase terminada, la primera del Invocador (llega en la 0.10): la barra COMMAND, la Ascensión y sus ecos, los tres niveles y la Última Luz, ETERNAL HOST, los 7 bastones de la legión y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 
-Las ocho de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las diez de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo

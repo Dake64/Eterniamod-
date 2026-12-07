@@ -22,6 +22,15 @@ namespace Eternia.Content.Progression
     // echo leaps to two foes (II); from the Moon Lord eight, and as it ends every summon bursts upon
     // the nearest foe (III). It replaced the Overclock (a window of +2 slots and whip speed) and the
     // LEGION bonus (damage for a full roster, which the extra slots already pay). docs/advanced-summoner-ascension.md.
+    //
+    // STEP 6 (2026-12-06, tools/sim_advanced_ascension.ps1): with the gear and the nodes the bar
+    // filled in one or two seconds and the Ascension was up 41-60% of every fight from the start of
+    // Hardmode, while its +20% -- added to every other summon bonus -- thinned to +17% after the Moon
+    // Lord. Played well on a marked boss it gave +24/+56/+61/+56/+59% from the Wall to after the Moon
+    // Lord; the siblings give about +15/+25/+40/+60/+100%. Now the bar takes 20 s of a full army (10
+    // on the marked foe), the Ascension MULTIPLIES summon damage (x1.2, x1.3 from the Moon Lord), the
+    // echo is 20% of the hit (40% from the Moon Lord) and the key rests 15/12/10 s by tier:
+    // +17/+44/+52/+51/+98%.
     public static class AscensionRules
     {
         // MechanicTier's steps, mirrored (this file cannot read the world; the test pins them).
@@ -34,7 +43,7 @@ namespace Eternia.Content.Progression
 
         // --- COMMAND -----------------------------------------------------------------------------
         public const float MaxCommand = 100f;
-        public const float FullArmySeconds = 10f;  // a full army, fighting, fills it in this long
+        public const float FullArmySeconds = 20f;  // a full army, fighting, fills it in this long (10 before step 6)
         public const int FightingTicks = 60;       // a summon hit within this long = "fighting"
         public const float MarkedMult = 2f;        // ...on the foe you marked, twice as fast
         public const int CalmDelayTicks = 180;     // three seconds without a hit...
@@ -44,15 +53,19 @@ namespace Eternia.Content.Progression
         public const int AscensionTicks = 360;           // 6 s (I)
         public const int DeepenedAscensionTicks = 420;   // 7 s (II, Plantera)
         public const int PerfectedAscensionTicks = 480;  // 8 s (III, the Moon Lord)
-        public const float DamageBonus = 0.20f;          // the summons hit 20% harder
-        public const float EchoShare = 0.30f;            // an echo carries 30% of the hit
+        public const float DamageBonus = 0.20f;          // the summons hit 20% harder (x1.2, multiplied)
+        public const float PerfectedDamageBonus = 0.30f; // ...30% from the Moon Lord (III)
+        public const float EchoShare = 0.20f;            // an echo carries 20% of the hit (30% before step 6)
+        public const float PerfectedEchoShare = 0.40f;   // ...40% from the Moon Lord (III)
         public const int EchoReach = 400;                // it leaps to a foe within 25 tiles
         public const int EchoCooldownTicks = 10;         // one echo per summon every 10 ticks, at most
         public const float NovaShare = 1f;               // the last burst: a full hit of that summon
         public const int NovaReach = 640;                // at a foe within 40 tiles
         public const int MaxNovas = 12;                  // at most this many bursts
         public const float GrownScale = 1.25f;           // the mod's own summons grow this much
-        public const int RestTicks = 600;                // then the key rests 10 s
+        public const int RestTicks = 900;                // then the key rests 15 s (I; 10 s before step 6)
+        public const int DeepenedRestTicks = 720;        // 12 s from Plantera (II)
+        public const int PerfectedRestTicks = 600;       // 10 s from the Moon Lord (III)
 
         // --- THE FUSION BRANCH (step 2): the numbers its cards quote ---------------------------------
         // Each node gives any Summoner a plain bonus (EterniaStatsPlayer) and the Advanced Summoner
@@ -62,10 +75,10 @@ namespace Eternia.Content.Progression
         public const int BranchSlot = 1;                       // 3, 8, 13, 18: +1 slot each
         public const float JudgmentBonus = 0.10f;              // 4  the marked foe takes 10% more in the Ascension
         public const int BrightHaloTicks = 60;                 // 5  the Ascension lasts 1 s longer
-        public const float DeepEchoShare = 0.40f;              // 6  an echo carries 40%, not 30%
+        public const float DeepEchoExtra = 0.10f;              // 6  an echo carries 10% more of the hit
         public const int FarEchoReach = 640;                   // 7  an echo leaps 40 tiles, not 25
-        public const int ShortVigilRestTicks = 420;            // 9  the key rests 7 s, not 10
-        public const float ExaltationBonus = 0.30f;            // 10 the Ascension's summons +30%, not +20%
+        public const int ShortVigilCutTicks = 180;             // 9  the key rests 3 s less
+        public const float ExaltationExtra = 0.10f;            // 10 the Ascension's summons hit 10% harder still
         public const int FadingGloryTicks = 180;               // 11 3 s after the Ascension...
         public const float FadingGloryBonus = 0.10f;           //    ...still +10%
         public const int EndlessChorusCooldownTicks = 5;       // 17 a summon echoes twice as often
@@ -78,7 +91,7 @@ namespace Eternia.Content.Progression
         public const float EternalHostCommand = 25f;
 
         // THE ACCESSORIES (step 4): the Warlord's Banner (and the Covenant of the Host that carries it)
-        // cuts the key's rest by two seconds; the rest never drops under three.
+        // cuts the key's rest by two seconds; the rest never drops under three (RestFor).
         public const int BannerRestCutTicks = 120;
         public const int MinRestTicks = 180;
 
@@ -123,21 +136,33 @@ namespace Eternia.Content.Progression
         public static int EchoesFor(int tier, int others, bool choir) =>
             others <= 0 ? 1 : Math.Min(others, Math.Min(MaxEchoTargets, EchoTargetsFor(tier, choir)));
 
-        public static int EchoDamage(int sourceDamage, float extraShare) =>
-            Math.Max(1, (int)Math.Round(sourceDamage * (EchoShare + extraShare)));
+        // The echo's share of the hit: 20%, 40% from the Moon Lord.
+        public static float EchoShareFor(int tier) => tier >= TierThree ? PerfectedEchoShare : EchoShare;
 
-        // The echo's own share: 30%, 40% with Deep Echo (gear adds on top, EchoDamage's extraShare).
-        public static float EchoBaseExtra(bool deepEcho) => deepEcho ? DeepEchoShare - EchoShare : 0f;
+        public static int EchoDamage(int sourceDamage, int tier, float extraShare) =>
+            Math.Max(1, (int)Math.Round(sourceDamage * (EchoShareFor(tier) + extraShare)));
+
+        // Deep Echo's 10% more (the gear adds on top, EchoDamage's extraShare).
+        public static float EchoBaseExtra(bool deepEcho) => deepEcho ? DeepEchoExtra : 0f;
 
         public static int EchoReachFor(bool farEcho) => farEcho ? FarEchoReach : EchoReach;
 
         public static int EchoCooldownFor(bool endlessChorus) => endlessChorus ? EndlessChorusCooldownTicks : EchoCooldownTicks;
 
-        public static float AscensionBonusFor(bool exaltation) => exaltation ? ExaltationBonus : DamageBonus;
+        // How much harder the Ascension's summons hit -- a MULTIPLIER on summon damage (it was added
+        // to the other bonuses, and thinned as they grew): 20%, 30% from the Moon Lord, Exaltation 10%
+        // more (the Covenant of the Host adds its own on top, AdvancedSummonerPlayer).
+        public static float AscensionBonusFor(int tier, bool exaltation) =>
+            (tier >= TierThree ? PerfectedDamageBonus : DamageBonus) + (exaltation ? ExaltationExtra : 0f);
 
-        public static int RestFor(bool shortVigil) => shortVigil ? ShortVigilRestTicks : RestTicks;
+        // The key's rest after the Ascension: 15 s, 12 from Plantera, 10 from the Moon Lord; Short
+        // Vigil 3 s less, the gear's cut on top; never under 3 s.
+        public static int RestFor(int tier, bool shortVigil) =>
+            (tier >= TierThree ? PerfectedRestTicks : tier >= TierTwo ? DeepenedRestTicks : RestTicks)
+            - (shortVigil ? ShortVigilCutTicks : 0);
 
-        public static int RestFor(bool shortVigil, int cutTicks) => Math.Max(MinRestTicks, RestFor(shortVigil) - Math.Max(0, cutTicks));
+        public static int RestFor(int tier, bool shortVigil, int cutTicks) =>
+            Math.Max(MinRestTicks, RestFor(tier, shortVigil) - Math.Max(0, cutTicks));
 
         // From the Moon Lord, as the Ascension ends every summon bursts upon the nearest foe (First
         // Light: at every tier, at half strength before the Moon Lord).

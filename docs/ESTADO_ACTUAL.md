@@ -11,24 +11,26 @@
   - Se armó desde `4d02c49` + la preparación que después quedó en el commit `4647150` (las
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
-  los arreglos pequeños tras la 0.9 y el Energy Gunner TERMINADO (sin jugar). CHANGELOG en las
-  dos descripciones y `changelog.txt` (Workshop: 7587 de 7900). Se vuelve a fechar al publicarla.
+  los arreglos pequeños tras la 0.9, 17 efectos que no hacían nada a los enemigos, y el Energy
+  Gunner y el Advanced Summoner TERMINADOS (sin jugar). CHANGELOG en las dos descripciones y
+  `changelog.txt` (Workshop: 7855 de 7900; las versiones viejas ya no repiten "Full notes...").
+  Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
 
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 192 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
-- **9 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
-  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger y Energy Gunner
-  (este último, en la 0.10 sin publicar y sin jugar). Cada una tiene
+- **Las 194 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **10 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
+  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner
+  y Advanced Summoner (estas dos, en la 0.10 sin publicar y sin jugar). Cada una tiene
   mecánica, habilidad en la Q, rama completa del árbol, escalera de armaduras, familia de
   accesorios y arsenal balanceado contra vanilla.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
-- **Contenido:** 447 objetos y 3 NPC/jefes (tabla completa en `CONTENIDO.md`).
+- **Contenido:** 464 objetos y 3 NPC/jefes (tabla completa en `CONTENIDO.md`).
 
 ## Publicado en la 0.9 pero SIN probar dentro del juego
 
@@ -48,10 +50,9 @@
   humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
   colores de siempre.
 
-## A medias (9 subclases)
+## A medias (8 subclases)
 
-- **Se ven en el árbol, pero aún cambian:** Necromancer, Beast Tamer, Advanced Summoner, Tech
-  Summoner.
+- **Se ven en el árbol, pero aún cambian:** Necromancer, Beast Tamer, Tech Summoner.
 - **Ocultas en el árbol** (su rama no se muestra): Berserker, Stunner, Yoyo Master, Arcane Bard,
   Virtuoso.
 - El juego avisa en cada una que "todavía se está construyendo".
@@ -83,17 +84,21 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      firmas, los accesorios, la Sidearm, la Sobrecarga tras Plantera);
    - publicar la guía en #guides solo cuando él lo diga (`.\tools\discord.ps1 guides -Yes`; el
      ensayo ya se hizo).
-5. **El Advanced Summoner, en marcha** (el dueño lo eligió el 2026-12-06; D-052,
-   `docs/advanced-summoner-ascension.md`): la versión mejorada del Invocador, con más huecos y la
-   **Ascensión** en la Q. Siete pasos, como el Energy Gunner. **Pasos 1 (la mecánica, `b50910b`),
-   2 (la rama, 19 nodos y ETERNAL HOST, `3bf79d3`), 3 (las armaduras, `036ac24`) y 4 (los
-   accesorios: la familia del Host) programados; sin jugar.** Siguiente:
-   - que el dueño lo pruebe con los pasos que se le dieron en la conversación;
-   - **paso 5, los bastones:** un 7.º tras Plantera, una firma por bastón (ENSEÑAR LA LISTA AL
-     DUEÑO ANTES de programar), balance por hueco a 0,85-1x de vanilla, una prueba nueva de DPS
-     de invocaciones, y el Fusion Whip dice "ASCEND".
-6. **Antes de la 0.10:** terminar el Advanced Summoner o publicar la 0.10 sin él (lo decide el
-   dueño). Una versión se cierra con el `.tmod` subido.
+5. **El Advanced Summoner, TERMINADO en el código** (D-052, `docs/advanced-summoner-ascension.md`):
+   los 7 pasos programados. En git: 1 `b50910b`, 2 `3bf79d3`, 3 `036ac24`, 4 `70c763f`; **los
+   pasos 5, 6 y 7 y los 16 efectos arreglados esperan el sí del dueño para el commit.** **Nada se
+   ha jugado.** Siguiente:
+   - el commit (propuesta: uno para los 16 efectos y otro para los pasos 5 a 7; `en-US.hjson` solo
+     con nuestras líneas, nunca las que añade tModLoader);
+   - que el dueño acepte o cambie el **ajuste del paso 6** (barra de 20 s, la Ascensión multiplica,
+     eco del 20 %/40 %, descanso 15/12/10 s) y las dos decisiones abiertas en
+     `PENDIENTES_Y_RIESGOS.md` (el +44 % tras los mecánicos; el Flinx, la rana y la araña de
+     vanilla, que comparten un reloj de golpe);
+   - jugarlo (los pasos para probar se dieron en la conversación);
+   - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
+6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
+   con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
+   se cierra con el `.tmod` subido.
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -301,3 +306,26 @@ Detalle en `change-log.md` y en la lista de pasos del diseño.
   (misma clase: las partidas lo conservan). El Legion Standard ya no pide el Summoner Emblem.
   Tres dibujos nuevos (cuerno, estandarte, sello). Prueba nueva `HostFamilySourceSmokeTest`.
   **Compila; 192/192. Sin jugar.** Ya no quedan textos viejos del Advanced Summoner.
+- Paso 4 guardado en git: `70c763f` (sin push).
+
+## Esta sesión (2026-12-06, tarde): el Glacial Shield, 16 efectos y los pasos 5 a 7
+
+Detalle en `change-log.md` y en la sección 9 del diseño.
+
+- **El Glacial Shield frena de verdad** y una prueba nueva (`NpcDebuffSourceSmokeTest`) falla si
+  un efecto solo de jugador se pone a un enemigo. Guardado: `1ed7f0a` (sin push).
+- **Los otros 16 efectos** que no hacían nada a los enemigos ya funcionan (el dueño dijo que sí):
+  frenos, congelación, la herida de las bestias, el electrificado. **Sin commit todavía.**
+- **Paso 5, los bastones** (propuesta aceptada: "si continua"): las criaturas de la legión rodean y
+  **embisten** (solo pegan en la embestida), +5 % por cada otra viva hasta +30 %, a 0,90-0,95x por
+  hueco de la invocación vanilla de su etapa (antes 2,3x-4x). Siete firmas; el 7.º bastón, el
+  **Phantom Reliquary** (tras Plantera), y el Singularity Core se funde de él. El Fusion Whip
+  suena y dice "ASCEND". Prueba nueva `SummonDpsSourceSmokeTest`.
+- **Paso 6, la simulación** (`tools/sim_advanced_ascension.ps1`): la barra se llenaba en 1-2 s y
+  la Ascensión se diluía. Ahora: barra de 20 s, la Ascensión multiplica (x1,2; x1,3 tras el Moon
+  Lord), eco del 20 % (40 %), descanso 15/12/10 s. Resultado: +17 % al inicio de hardmode, +44 %
+  tras los mecánicos, +52 % tras Plantera, +98 % tras el Moon Lord.
+- **Paso 7:** la guía en español y en inglés, `ReleaseState` (10 terminadas), README, la lista de
+  guías del bot (sin publicar), STATE OF THE MOD y CHANGELOG 0.10 en los tres textos.
+- **Estado:** compila; **194/194 pruebas. Nada se ha visto en el juego.** Los 16 efectos y los
+  pasos 5 a 7 esperan el sí del dueño para el commit.

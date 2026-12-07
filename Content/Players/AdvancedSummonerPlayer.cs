@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using ETERNIA;
+using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Particles;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
@@ -20,12 +21,13 @@ namespace Eternia.Content.Players
     // The Advanced Summoner: THE SUMMONER IMPROVED (D-052, 2026-12-06; docs/advanced-summoner-ascension.md).
     // More slots than any other Summoner, and a skill that improves its summons -- every summon,
     // vanilla's too:
-    //   COMMAND fills while your summons hit (AscensionRules.FillPerTick: ten seconds with every slot
-    //   filled, twice as fast on the foe you marked with the whip or the staff), and drains slowly
-    //   once they stop. Full, the class Skill key opens the ASCENSION: your summons grow and glow
-    //   (AscensionGlobalProjectile), hit 20% harder, and every hit throws an ECHO (AscensionEcho) at
-    //   the nearest other foe. From Plantera the echo leaps to two foes; from the Moon Lord, as it
-    //   ends, every summon bursts upon the nearest foe. Then the key rests and the bar stays empty.
+    //   COMMAND fills while your summons hit (AscensionRules.FillPerTick: twenty seconds with every
+    //   slot filled, twice as fast on the foe you marked with the whip or the staff), and drains
+    //   slowly once they stop. Full, the class Skill key opens the ASCENSION: your summons grow and
+    //   glow (AscensionGlobalProjectile), hit 20% harder (x1.2; x1.3 from the Moon Lord), and every
+    //   hit throws an ECHO (AscensionEcho) at the nearest other foe. From Plantera the echo leaps to
+    //   two foes; from the Moon Lord it carries twice as much and, as the Ascension ends, every summon
+    //   bursts upon the nearest foe. Then the key rests (15/12/10 s by tier) and the bar stays empty.
     // The Fusion branch (step 2) turns all of it, node by node (ApplyBranch), and adds its four
     // slots; its summit, ETERNAL HOST, lets kills prolong the Ascension.
     // It replaced the OVERCLOCK (+2 slots and whip speed for five seconds) and the LEGION bonus
@@ -90,6 +92,7 @@ namespace Eternia.Content.Players
         private bool ripplingEcho;
         private bool echoingLash;
         private bool unbrokenCommand;
+        private bool ascendCalled; // the Fusion Whip has called this full bar (CallAscend)
         private bool choir;
         private bool endlessChorus;
         private bool firstLight;
@@ -213,6 +216,29 @@ namespace Eternia.Content.Players
                     Command = 0f;
                 }
             }
+
+            CallAscend();
+        }
+
+        // The Fusion Whip -- the promotion's own whip -- calls "ASCEND" with a chime once each time
+        // the bar is full, while it is in hand (D-052, step 5); the other whips stay quiet. Owner
+        // only: PostUpdate returns early for a remote copy.
+        private void CallAscend()
+        {
+            if (!AscensionRules.Ready(Command))
+            {
+                ascendCalled = false;
+                return;
+            }
+
+            if (ascendCalled || Player.HeldItem.ModItem is not FusionWhip)
+            {
+                return;
+            }
+
+            ascendCalled = true;
+            SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.25f, Volume = 0.8f }, Player.Center);
+            CombatText.NewText(Player.Hitbox, AscensionColor, "ASCEND", true);
         }
 
         // As the Ascension ends: the Last Light (from the Moon Lord; First Light: at every tier, at
@@ -252,7 +278,8 @@ namespace Eternia.Content.Players
 
             if (Ascended)
             {
-                Player.GetDamage(DamageClass.Summon) += AscensionRules.AscensionBonusFor(exaltation) + AccAscensionDamage;
+                // A multiplier, not one more additive bonus: it must not thin as the gear grows (step 6).
+                Player.GetDamage(DamageClass.Summon) *= 1f + AscensionRules.AscensionBonusFor(MechanicTier.Current(), exaltation) + AccAscensionDamage;
                 Player.GetArmorPenetration(DamageClass.Summon) += AccAscensionArmorPen;   // the Ascendant set
             }
             else if (gloryTicks > 0)
@@ -341,7 +368,7 @@ namespace Eternia.Content.Players
 
             int tier = MechanicTier.Current();
             float extra = AscensionRules.EchoBaseExtra(deepEcho) + AccEchoShare;
-            int damage = AscensionRules.EchoDamage(hit.SourceDamage, extra);
+            int damage = AscensionRules.EchoDamage(hit.SourceDamage, tier, extra);
             int flags = ripplingEcho ? AscensionEcho.RippleFlag : 0;
 
             int others = FindNearest(target.Center, target.whoAmI, AscensionRules.EchoReachFor(farEcho));
@@ -542,7 +569,7 @@ namespace Eternia.Content.Players
             Command = 0f;
             hostAdded = 0;
             gloryTicks = 0;
-            skill.SetCooldown(ticks + AscensionRules.RestFor(shortVigil, AccRestCutTicks));
+            skill.SetCooldown(ticks + AscensionRules.RestFor(MechanicTier.Current(), shortVigil, AccRestCutTicks));
             Begin(ticks);
 
             if (Main.netMode == NetmodeID.MultiplayerClient)

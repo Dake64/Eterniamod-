@@ -241,7 +241,8 @@ $Guides = @(
     @{ File = 'docs/en/elementalist-guide.md';  Title = 'Elementalist guide';                      Tags = @('Mage') },
     @{ File = 'docs/en/archer-guide.md';        Title = 'Archer guide';                            Tags = @('Ranger') },
     @{ File = 'docs/en/gunslinger-guide.md';    Title = 'Gunslinger guide';                        Tags = @('Ranger') },
-    @{ File = 'docs/en/energy-gunner-guide.md'; Title = 'Energy Gunner guide';                     Tags = @('Ranger') }
+    @{ File = 'docs/en/energy-gunner-guide.md'; Title = 'Energy Gunner guide';                     Tags = @('Ranger') },
+    @{ File = 'docs/en/advanced-summoner-guide.md'; Title = 'Advanced Summoner guide';             Tags = @('Summoner') }
 )
 
 # A text as Discord keeps it: one kind of line break, nothing around it (to compare, not to send).

@@ -92,16 +92,16 @@ $cards = @(
        Code = @(@($player, 'judgment = on && HasFusion\("Judgment"\)'), @($player, 'if \(judgment && Ascended && Player\.whoAmI == Main\.myPlayer && IsSummonHit\(proj\) && IsMarked\(target\)\)\s*\{\s*modifiers\.SourceDamage \*= 1f \+ AscensionRules\.JudgmentBonus;')) },
     @{ Node = "Bright Halo"; Card = 'the Ascension lasts 1 second longer'
        Code = @(@($player, 'HasFusion\("Bright Halo"\) \? AscensionRules\.BrightHaloTicks : 0'), @($player, '\+ AccAscensionBonusTicks\s*\+ haloTicks;')) },
-    @{ Node = "Deep Echo"; Card = 'an echo carries 40% of the hit, not 30%'
+    @{ Node = "Deep Echo"; Card = 'an echo carries 10% more of the hit'
        Code = @(@($player, 'deepEcho = on && HasFusion\("Deep Echo"\)'), @($player, 'float extra = AscensionRules\.EchoBaseExtra\(deepEcho\) \+ AccEchoShare;')) },
     @{ Node = "Far Echo"; Card = 'an echo leaps up to 40 tiles, not 25'
        Code = @(@($player, 'farEcho = on && HasFusion\("Far Echo"\)'), @($player, 'FindNearest\(target\.Center, target\.whoAmI, AscensionRules\.EchoReachFor\(farEcho\)\)')) },
     @{ Node = "Gathering Host"; Card = '+1 minion slot'
        Code = @(,@($player, 'HasFusion\("Gathering Host"\) \? 1 : 0')) },
-    @{ Node = "Short Vigil"; Card = 'the key rests 7 seconds after the Ascension, not 10'
-       Code = @(@($player, 'shortVigil = on && HasFusion\("Short Vigil"\)'), @($player, 'AscensionRules\.RestFor\(shortVigil[,)]')) },
-    @{ Node = "Exaltation"; Card = 'in the Ascension your summons hit 30% harder, not 20%'
-       Code = @(@($player, 'exaltation = on && HasFusion\("Exaltation"\)'), @($player, 'AscensionRules\.AscensionBonusFor\(exaltation\)')) },
+    @{ Node = "Short Vigil"; Card = 'the key rests 3 seconds less after the Ascension'
+       Code = @(@($player, 'shortVigil = on && HasFusion\("Short Vigil"\)'), @($player, 'AscensionRules\.RestFor\(MechanicTier\.Current\(\), shortVigil[,)]')) },
+    @{ Node = "Exaltation"; Card = 'in the Ascension your summons hit 10% harder still'
+       Code = @(@($player, 'exaltation = on && HasFusion\("Exaltation"\)'), @($player, 'AscensionRules\.AscensionBonusFor\(MechanicTier\.Current\(\), exaltation\)')) },
     @{ Node = "Fading Glory"; Card = 'for 3 seconds after the Ascension your summons still hit 10% harder'
        Code = @(@($player, 'fadingGlory = on && HasFusion\("Fading Glory"\)'), @($player, 'if \(fadingGlory\)\s*\{\s*gloryTicks = AscensionRules\.FadingGloryTicks;'),
                 @($player, 'else if \(gloryTicks > 0\)\s*\{\s*Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.FadingGloryBonus;'), @($hud, 'GLORY')) },
@@ -135,8 +135,8 @@ if ($cards.Count -ne $expected.Count) { throw "Every Fusion node needs its card 
 # --- The numbers the cards quote ------------------------------------------------------------------
 $promised = @{
     RallyingCryRate = 1.15; HeraldsMarkMult = 2.5; MarkedMult = 2; BranchSlot = 1; JudgmentBonus = 0.10; BrightHaloTicks = 60
-    DeepEchoShare = 0.40; EchoShare = 0.30; FarEchoReach = 640; EchoReach = 400; ShortVigilRestTicks = 420; RestTicks = 600
-    ExaltationBonus = 0.30; DamageBonus = 0.20; FadingGloryTicks = 180; FadingGloryBonus = 0.10; EndlessChorusCooldownTicks = 5
+    DeepEchoExtra = 0.10; FarEchoReach = 640; EchoReach = 400; ShortVigilCutTicks = 180
+    ExaltationExtra = 0.10; FadingGloryTicks = 180; FadingGloryBonus = 0.10; EndlessChorusCooldownTicks = 5
     EchoCooldownTicks = 10; FirstLightShare = 0.5; EternalHostKillTicks = 30; EternalHostMaxTicks = 180; EternalHostCommand = 25 }
 foreach ($k in $promised.Keys) {
     $m = [regex]::Match($rules, "public const (?:float|int) $k = ([0-9.]+)f?;")

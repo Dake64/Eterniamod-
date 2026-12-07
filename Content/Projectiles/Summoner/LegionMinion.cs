@@ -12,19 +12,40 @@ namespace Eternia.Content.Projectiles.Summoner
     // Base for every Advanced Summoner legion minion. Two things make the legion a legion:
     //   1) each one costs only HALF a minion slot, so you field twice the bodies, and
     //   2) SWARM SYNERGY -- every legion minion hits harder for each other one alive.
-    // Together they turn "fill the roster" (the LEGION mechanic) into the whole gameplan.
+    //
+    // THE LUNGE (D-052, step 5, 2026-12-06): a legionnaire circles its foe and lunges THROUGH it
+    // once every AttackInterval ticks; it only harms while lunging, and its hit cooldown is the
+    // interval, so one lunge strikes a foe once. Until then it sat on the foe striking four times
+    // a second, two to a slot: 2.4x to 2.7x the vanilla summon of its stage, per slot, and four
+    // times with the whole army. Now each strikes about as hard as the vanilla summon of its
+    // stage, half as often, so a slot -- two of them, the synergy at its cap -- deals 0.85x to 1x
+    // that summon (SummonDpsSourceSmokeTest). The signatures are each minion's own.
     public abstract class LegionMinion : ModProjectile
     {
-        // Damage bonus per OTHER legion minion alive, and its ceiling.
-        private const float SwarmBonusPer = 0.06f;
-        private const float SwarmBonusCap = 0.60f;
+        // Damage bonus per OTHER legion minion alive, and its ceiling (6% and 60% until step 5).
+        public const float SwarmBonusPer = 0.05f;
+        public const float SwarmBonusCap = 0.30f;
 
         public virtual float MoveSpeed => 10f;
         public virtual float Inertia => 11f;
 
+        // Ticks between two lunges; also the hit cooldown, so a lunge strikes a foe once.
+        public abstract int AttackInterval { get; }
+
+        // How fast and how long the lunge flies (and harms): it starts HoverDistance from the foe
+        // and carries on past it.
+        public virtual float LungeSpeed => 16f;
+        public virtual int LungeTicks => 12;
+        public virtual float HoverDistance => 70f;
+
         // Every legionnaire has its own sheet beside its class (tools/gen_summons.ps1): four
         // frames of a hover -- the body floats, tails and glows flicker -- facing right.
         public const int Frames = 4;
+
+        private int attackTimer = -1;
+        private int lungeLeft;
+
+        public bool Lunging => lungeLeft > 0;
 
         public override void SetStaticDefaults()
         {
@@ -47,10 +68,13 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 15;
+            Projectile.localNPCHitCooldown = AttackInterval;
         }
 
         public override bool MinionContactDamage() => true;
+
+        // Only the lunge harms; between lunges the legionnaire circles its foe.
+        public override bool? CanDamage() => lungeLeft > 0 ? null : false;
 
         public override void AI()
         {
@@ -72,11 +96,54 @@ namespace Eternia.Content.Projectiles.Summoner
             // Report in: keeps the shared buff alive and feeds the swarm tally.
             legion.ReportLegionMinion();
 
+            // A fresh legionnaire starts part-way through its count, so a swarm lunges in turn,
+            // not all at once.
+            if (attackTimer < 0)
+            {
+                attackTimer = Projectile.identity * 7 % AttackInterval;
+            }
+
+            // The count runs through the lunge too, so a lunge comes every AttackInterval ticks.
+            if (attackTimer < AttackInterval)
+            {
+                attackTimer++;
+            }
+
             NPC target = FindTarget(player);
 
-            if (target != null)
+            if (lungeLeft > 0)
             {
-                Chase(target.Center, MoveSpeed * 1.2f);
+                // The lunge flies straight on, through the foe and past it.
+                if (--lungeLeft == 0)
+                {
+                    Projectile.velocity *= 0.35f;
+                }
+            }
+            else if (target != null)
+            {
+                // Circle the foe, each at its own place on the ring, so the swarm surrounds it.
+                float angle = Projectile.identity * 2.4f + Main.GameUpdateCount * 0.02f;
+                Vector2 post = target.Center + angle.ToRotationVector2() * HoverDistance;
+                Chase(post, MoveSpeed * 1.2f);
+
+                float distance = Vector2.Distance(Projectile.Center, target.Center);
+
+                if (attackTimer >= AttackInterval && distance < HoverDistance + 160f)
+                {
+                    // Lead a moving foe a little, then fly through where it will be.
+                    Vector2 aim = target.Center + target.velocity * MathHelper.Clamp(distance / LungeSpeed, 0f, 20f);
+
+                    attackTimer = 0;
+                    lungeLeft = LungeTicks;
+                    Projectile.velocity = (aim - Projectile.Center).SafeNormalize(Vector2.UnitX) * LungeSpeed;
+
+                    if (Projectile.owner == Main.myPlayer)
+                    {
+                        Projectile.netUpdate = true;
+                    }
+
+                    OnLunge(target);
+                }
             }
             else
             {
@@ -96,6 +163,18 @@ namespace Eternia.Content.Projectiles.Summoner
                 Projectile.frameCounter = 0;
                 Projectile.frame = (Projectile.frame + 1) % Frames;
             }
+
+            LegionAI(target);
+        }
+
+        // A lunge begins (every client sees it: the AI runs on each).
+        protected virtual void OnLunge(NPC target)
+        {
+        }
+
+        // Each minion's own per-tick touch (dust, light), after the movement.
+        protected virtual void LegionAI(NPC target)
+        {
         }
 
         // SWARM SYNERGY: the bigger the legion, the harder every member hits.

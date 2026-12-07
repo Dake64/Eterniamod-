@@ -96,6 +96,12 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Regalia / Ascendant; Commander's Sigil → Legion Standard + Herald's Horn → Warlord's Banner →
   Covenant of the Host (con el Eternal Crown); un 7.º bastón tras Plantera; el Fusion Whip dice
   "ASCEND". Se queda el nombre. Diseño completo: `docs/advanced-summoner-ascension.md`.
+  **Ajustes de los pasos 5 y 6 (2026-12-06):** los bastones son 7 (el Phantom Reliquary tras
+  Plantera) y golpean como la invocación vanilla de su etapa (0,85-1x por hueco, Sinergia +5 % hasta
+  +30 %); tras la simulación (`tools/sim_advanced_ascension.ps1`), la barra tarda **20 s** con el
+  ejército completo (10 s sobre el marcado), la Ascensión **multiplica** el daño de invocación (x1,2;
+  x1,3 tras el Moon Lord), el eco lleva el **20 %** (40 % tras el Moon Lord) y el descanso es de
+  **15 / 12 / 10 s** por escalón.
   *Por qué:* el dueño lo quiere como "la versión mejorada de la clase invocador, que en su árbol
   te dé más slots de invocación, y que su habilidad tenga que ver con que mejore sus
   invocaciones"; la Q de antes (Overclock) era, como las de las otras dos subclases del

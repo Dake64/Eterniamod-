@@ -51,7 +51,7 @@ $materials = [ordered]@{
   # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
   'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12'); 'ReactorCovenant'=@('6A7080','FF8030','1C2028');
   # the host family (2026-12-06, D-052): the herald's blue on a brass horn, the war banner's crimson, the covenant's ivory and light
-  'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030');
+  'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030'); 'PhantomReliquary'=@('6A8AB0','D8F4FF','24344A');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
   'Chatterbox'=@('B08A30','FFE080','5A4410'); 'Autoloader'=@('A03040','FF8090','4A1018'); 'Suppressor'=@('3A3A42','FFD060','1A1A20'); 'Rattler'=@('5A6A8A','80C8FF','2A3448');
@@ -391,6 +391,7 @@ function Shp-Banner($g,$n,$w,$h){
   Seg $g ($w*0.25) ($h-1.5) ($w*0.25) 1.5 1.4 'wood'; Px $g ($w*0.25) 1 'gold'
   if ($n -match 'Lantern') { Box $g ($w*0.35) 3 ($w*0.85) ($h*0.7) 'steel'; Box $g ($w*0.42) 4.5 ($w*0.78) ($h*0.62) 'a'; Seg $g ($w*0.35) 3 ($w*0.25) 2 0.8 'steel' }
   elseif ($n -match 'Core|Matrix|Beacon') { Ellipse $g ($w*0.6) ($h*0.35) ($w*0.3) ($w*0.3) 'm'; Ellipse $g ($w*0.6) ($h*0.35) ($w*0.15) ($w*0.15) 'a'; Seg $g ($w*0.25) ($h*0.35) ($w*0.3) ($h*0.35) 1 'steel'; $yb = $h*0.35+$w*0.3+1; Seg $g ($w*0.25) $yb ($w*0.6+3) $yb 0.9 'steel'; foreach ($k in 0,1,2) { Px $g ($w*0.6-3+$k*3) ($yb+1) 'a' } }   # the lights hang from a crossbar (two floated, 2026-12-04)
+  elseif ($n -match 'Reliquary') { Poly $g @(($w*0.6),0.3,($w*0.75),3.8,($w*0.45),3.8) 'steel'; Box $g ($w*0.38) 4 ($w*0.87) ($h*0.63) 'm'; Seg $g ($w*0.38) 4.2 ($w*0.87) 4.2 0.9 'gold'; Seg $g ($w*0.38) ($h*0.61) ($w*0.87) ($h*0.61) 0.9 'gold'; Box $g ($w*0.48) 5.6 ($w*0.77) ($h*0.55) 'a'; Px $g ($w*0.62) 7.6 'white'; Seg $g ($w*0.38) 5 ($w*0.25) 4.6 0.9 'gold' }   # the Phantom Reliquary (2026-12-06): a gold-bound casket hung from the pole, the phantom glowing in its window, a lance-head crowning it
   else { Poly $g @(($w*0.3),2,($w-1.5),2,($w-2.5),($h*0.5),($w-1.5),($h*0.7),($w*0.3),($h*0.7)) 'm'; Seg $g ($w*0.45) 4 ($w*0.45) ($h*0.6) 0.8 'a'; Px $g ($w*0.7) ($h*0.3) 'a' }
 }
 function Shp-DroneKit($g,$n,$w,$h){

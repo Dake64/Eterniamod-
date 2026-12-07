@@ -87,7 +87,7 @@ foreach ($member in @(@{ N = "CommandersSigil"; S = $sigil }, @{ N = "LegionStan
 # --- The player reads every hook the family pulls ---------------------------------------------------
 foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.maxMinions, true, OnMarked, rate, markedMult\)', 'float rate = AccCommandRateMult \* rateMult;',
                    'AscensionRules\.EchoBaseExtra\(deepEcho\) \+ AccEchoShare', '\+ AccAscensionBonusTicks',
-                   'AscensionRules\.RestFor\(shortVigil, AccRestCutTicks\)', 'AscensionRules\.AscensionBonusFor\(exaltation\) \+ AccAscensionDamage')) {
+                   'AscensionRules\.RestFor\(MechanicTier\.Current\(\), shortVigil, AccRestCutTicks\)', 'AscensionRules\.AscensionBonusFor\(MechanicTier\.Current\(\), exaltation\) \+ AccAscensionDamage')) {
     if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer must read every hook the family pulls ('$pin')." }
 }
 

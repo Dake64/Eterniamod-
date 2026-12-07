@@ -1,6 +1,6 @@
-0.10 -- the Energy Gunner is finished, and every promotion weapon shows its own picture
+0.10 -- the Energy Gunner and the Advanced Summoner are finished, and every promotion weapon shows its own picture
 
-- THE ENERGY GUNNER IS FINISHED (nine subclasses ready), rebuilt and balanced in simulated
+- THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
   fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
   its damage in the heat, and the skill key's DISCHARGE lets it all out as a ray that pierces
   every foe in its line -- no cooldown, the heat is the cost. Hold it to 100% and you overheat.
@@ -11,6 +11,18 @@
   the COVENANT OF THE REACTOR; the Energy Sidearm is an energy weapon that pings READY.
 - 21 ENERGY WEAPONS, each with a signature, balanced to 0.92x-1x the vanilla gun of their stage
   (the Hyper Beam 70 -> 34, the Stellar Railgun 260 -> 443; every number in the mod's page).
+- THE ADVANCED SUMMONER IS FINISHED (ten subclasses ready), rebuilt as the Summoner improved:
+  the most summon slots of anyone. Your summons -- vanilla's too -- fill a COMMAND bar, twice as
+  fast on the foe you mark; at a full bar the skill key's ASCENSION makes them shine and hit 20%
+  harder for 6 s, and every hit throws an ECHO at another foe. After Plantera the echo leaps to
+  two; after the Moon Lord, THE LAST LIGHT: as it ends, every summon bursts upon a foe.
+- The Fusion branch, nineteen nodes and ETERNAL HOST (the old nodes give their points back);
+  three armours (HERALD, LEGION REGALIA reworked, ASCENDANT); the Host accessories fuse up to the
+  COVENANT OF THE HOST (the Overclock Governor is now the HERALD'S HORN); the Fusion Whip calls
+  ASCEND when the bar is full.
+- SEVEN LEGION STAVES, each creature half a slot, striking in lunges with a signature, balanced
+  to 0.90x-0.95x the vanilla summon of their stage (they hit 2.3x-4x); the new PHANTOM RELIQUARY
+  after Plantera (every number in the mod's page).
 - EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE, in the hotbar and in your hand: the
   Training Pistol, the Longbow, the Resonant Crossbow and the Energy Sidearm showed the Ranger
   Soul, the Impact Mace a shield, the Rage Cleaver and the Practice Yoyo the Fighter's gauntlet,

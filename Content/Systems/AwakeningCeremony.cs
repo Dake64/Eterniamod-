@@ -194,7 +194,7 @@ namespace Eternia.Content.Systems
                     new Color(255, 150, 40)),
                 "Advanced Summoner" => ("THE ASCENSION",
                     "The Summoner, perfected. Raise them higher.",
-                    "You command one more summon, and your branch adds four more. While your summons fight they build COMMAND -- faster the more slots you fill, twice as fast on the foe you mark. Full, press {KEY} and for six seconds every summon ASCENDS: it glows, hits 20% harder, and every hit throws an ECHO at another foe.",
+                    "You command one more summon, and your branch adds four more. While your summons fight they build COMMAND -- faster the more slots you fill, twice as fast on the foe you mark. Full, press {KEY} and for six seconds every summon ASCENDS: it glows, hits 20% harder, and every hit throws an ECHO at another foe. Then the key rests fifteen seconds.",
                     new Color(200, 140, 255)),
                 "Tech Summoner" => ("THE POWER CORE",
                     "Charge the core. Then let it overdrive.",
@@ -271,8 +271,8 @@ namespace Eternia.Content.Systems
                 // SUMMONER
                 "Beast Tamer" => $"Ferocity builds {gain}% faster, fades {slower}% slower, and the frenzy hits {power}% harder.",
                 "Advanced Summoner" => final
-                    ? "THE LAST LIGHT: the Ascension lasts eight seconds, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own."
-                    : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, and the Ascension lasts seven seconds.",
+                    ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
+                    : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",
                 "Tech Summoner" => $"The Power Core charges {gain}% faster, Overdrive lasts {window} longer and its shield hardens by {8 * steps}.",
 
                 _ => null,

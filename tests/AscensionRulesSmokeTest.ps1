@@ -22,6 +22,32 @@ foreach ($pair in @(@("TierOne", "Awakened"), @("TierTwo", "Deepened"), @("TierT
     if ($mine -eq "" -or $mine -ne $theirs) { throw "AscensionRules.$($pair[0]) ($mine) must equal MechanicTier.$($pair[1]) ($theirs)." }
 }
 
+# The simulation's "now" line is the code's (step 6, tools\sim_advanced_ascension.ps1): if one moves,
+# the other must, or the sim balances a game that does not exist.
+function RuleConst($name) {
+    $m = [regex]::Match($rules, "public const (?:int|float) $name = ([0-9.]+)f?;")
+    if (-not $m.Success) { throw "AscensionRules has no constant $name." }
+    [double]$m.Groups[1].Value
+}
+$sim = Get-Content -Raw (Join-Path $repoRoot "tools\sim_advanced_ascension.ps1")
+$now = [regex]::Match($sim, '"now"\s*=\s*@\{([^\n]*)\}').Groups[1].Value
+$expected = [ordered]@{
+    'Durations'       = @((RuleConst "AscensionTicks"), (RuleConst "DeepenedAscensionTicks"), (RuleConst "PerfectedAscensionTicks"))
+    'DamageBonus'     = @((RuleConst "DamageBonus"), (RuleConst "DamageBonus"), (RuleConst "PerfectedDamageBonus"))
+    'EchoShare'       = @((RuleConst "EchoShare"), (RuleConst "EchoShare"), (RuleConst "PerfectedEchoShare"))
+    'RestTicks'       = @((RuleConst "RestTicks"), (RuleConst "DeepenedRestTicks"), (RuleConst "PerfectedRestTicks"))
+    'FullArmySeconds' = @(,(RuleConst "FullArmySeconds"))
+}
+foreach ($key in $expected.Keys) {
+    $m = [regex]::Match($now, "$key = @?\(?([0-9., ]+)\)?;?")
+    if (-not $m.Success) { throw "The simulation's ""now"" line has no $key." }
+    $simValues = @($m.Groups[1].Value -split ',' | ForEach-Object { [double]$_.Trim() })
+    if (($simValues -join '/') -ne ($expected[$key] -join '/')) {
+        throw "tools\sim_advanced_ascension.ps1 ""now"" says $key = $($simValues -join '/'), the code $($expected[$key] -join '/')."
+    }
+}
+if ($now -notmatch 'Multiply = \$true') { throw "The simulation's ""now"" line must multiply the Ascension's damage, as the code does." }
+
 $tempRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("eternia-ascension-test-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tempRoot | Out-Null
 
@@ -72,10 +98,12 @@ static int TicksToFill(float used, float max, bool marked, float rate)
 Eq(1, R.PromotionSlots, "the promotion gives one slot (it was two)");
 
 // --- COMMAND: it fills while the army hits, by the slots it fills -----------------------------
-Near(600, TicksToFill(5f, 5f, false, 1f), "a full army fills the bar in ten seconds");
-Near(1200, TicksToFill(2f, 4f, false, 1f), "half the slots: twenty seconds");
-Near(300, TicksToFill(5f, 5f, true, 1f), "on the marked foe: twice as fast");
-Near(400, TicksToFill(5f, 5f, false, 1.5f), "+50% rate: two thirds of the time");
+// (Step 6, tools/sim_advanced_ascension.ps1: twenty seconds, not ten -- with the gear and the mark
+// the bar filled in one or two, and only the rest held the Ascension back.)
+Near(1200, TicksToFill(5f, 5f, false, 1f), "a full army fills the bar in twenty seconds");
+Near(2400, TicksToFill(2f, 4f, false, 1f), "half the slots: forty seconds");
+Near(600, TicksToFill(5f, 5f, true, 1f), "on the marked foe: twice as fast (ten seconds)");
+Near(800, TicksToFill(5f, 5f, false, 1.5f), "+50% rate: two thirds of the time");
 Eq(0f, R.FillPerTick(5f, 5f, false, true, 1f), "not fighting: nothing");
 Eq(0f, R.FillPerTick(0f, 5f, true, true, 1f), "no army: nothing");
 Eq(0f, R.FillPerTick(5f, 5f, true, false, -1f), "a negative rate never empties it");
@@ -93,15 +121,24 @@ Eq(360, R.DurationFor(R.TierOne), "six seconds at the Awakening");
 Eq(420, R.DurationFor(R.TierTwo), "seven from Plantera");
 Eq(480, R.DurationFor(R.TierThree), "eight from the Moon Lord");
 Eq(360, R.DurationFor(0), "a world without the tier still gets the base");
-Eq(0.20f, R.DamageBonus, "the summons hit 20% harder");
-Eq(600, R.RestTicks, "then the key rests ten seconds");
+Eq(0.20f, R.AscensionBonusFor(R.TierOne, false), "the summons hit 20% harder (a multiplier: AdvancedSummonerSourceSmokeTest)");
+Eq(0.20f, R.AscensionBonusFor(R.TierTwo, false), "...still 20% from Plantera");
+Eq(0.30f, R.AscensionBonusFor(R.TierThree, false), "...30% from the Moon Lord");
+Eq(900, R.RestFor(R.TierOne, false), "then the key rests fifteen seconds");
+Eq(720, R.RestFor(R.TierTwo, false), "...twelve from Plantera");
+Eq(600, R.RestFor(R.TierThree, false), "...ten from the Moon Lord");
+Eq(900, R.RestFor(0, false), "a world without the tier rests the longest");
 True(R.GrownScale > 1f && R.GrownScale <= 1.5f, "the summons grow, not balloon");
 
-// --- THE ECHO: 30% of the hit, to one foe, two from Plantera; a lone foe takes it itself ---------
-Eq(0.30f, R.EchoShare, "an echo carries 30%");
-Eq(30, R.EchoDamage(100, 0f), "100 hit: a 30 echo");
-Eq(40, R.EchoDamage(100, 0.10f), "+10% from the gear: 40");
-Eq(1, R.EchoDamage(1, 0f), "an echo is never zero");
+// --- THE ECHO: 20% of the hit (40% from the Moon Lord), to one foe, two from Plantera; a lone foe
+// takes it itself -------------------------------------------------------------------------------------
+Eq(0.20f, R.EchoShareFor(R.TierOne), "an echo carries 20%");
+Eq(0.20f, R.EchoShareFor(R.TierTwo), "...20% from Plantera");
+Eq(0.40f, R.EchoShareFor(R.TierThree), "...twice as much from the Moon Lord");
+Eq(20, R.EchoDamage(100, R.TierOne, 0f), "100 hit: a 20 echo");
+Eq(30, R.EchoDamage(100, R.TierOne, 0.10f), "+10% from the gear: 30");
+Eq(40, R.EchoDamage(100, R.TierThree, 0f), "from the Moon Lord: 40");
+Eq(1, R.EchoDamage(1, R.TierOne, 0f), "an echo is never zero");
 Eq(1, R.EchoTargetsFor(R.TierOne), "one foe at the Awakening");
 Eq(2, R.EchoTargetsFor(R.TierTwo), "two from Plantera");
 Eq(2, R.EchoTargetsFor(R.TierThree), "still two from the Moon Lord");
@@ -120,29 +157,31 @@ Eq(1, R.NovaDamage(0), "a burst is never zero");
 True(R.MaxNovas >= 6 && R.MaxNovas <= 16, "a dozen bursts at most");
 
 // --- THE FUSION BRANCH (step 2): what its cards quote ------------------------------------------
-Near(522, TicksToFill(5f, 5f, false, R.RallyingCryRate), "Rallying Cry: 15% faster (ten seconds become about 8.7)");
-Near(240, (int)Math.Round(R.MaxCommand / R.FillPerTick(5f, 5f, true, true, 1f, R.HeraldsMarkMult)), "Herald's Mark: the marked foe x2.5 (four seconds)");
+Near(1043, TicksToFill(5f, 5f, false, R.RallyingCryRate), "Rallying Cry: 15% faster (twenty seconds become about 17.4)");
+Near(480, (int)Math.Round(R.MaxCommand / R.FillPerTick(5f, 5f, true, true, 1f, R.HeraldsMarkMult)), "Herald's Mark: the marked foe x2.5 (eight seconds)");
 Eq(R.FillPerTick(5f, 5f, true, true, 1f), R.FillPerTick(5f, 5f, true, true, 1f, R.MarkedMult), "the short form is the x2 one");
 Eq(R.FillPerTick(5f, 5f, true, false, 1f), R.FillPerTick(5f, 5f, true, true, 1f, 0.5f), "a mark never fills slower than no mark");
 Eq(1, R.BranchSlot, "each Host node: one slot");
 Eq(0.10f, R.JudgmentBonus, "Judgment: 10% more on the marked foe");
 Eq(60, R.BrightHaloTicks, "Bright Halo: a second longer");
-Eq(0.40f, R.EchoShare + R.EchoBaseExtra(true), "Deep Echo: 40%");
-Eq(0f, R.EchoBaseExtra(false), "without it: the 30%");
-Eq(40, R.EchoDamage(100, R.EchoBaseExtra(true)), "Deep Echo: a 100 hit echoes 40");
+Eq(0.10f, R.EchoBaseExtra(true), "Deep Echo: 10% more of the hit");
+Eq(0f, R.EchoBaseExtra(false), "without it: the tier's own");
+Eq(30, R.EchoDamage(100, R.TierOne, R.EchoBaseExtra(true)), "Deep Echo: a 100 hit echoes 30");
+Eq(50, R.EchoDamage(100, R.TierThree, R.EchoBaseExtra(true)), "...50 from the Moon Lord");
 Eq(640, R.EchoReachFor(true), "Far Echo: 40 tiles");
 Eq(400, R.EchoReachFor(false), "...25 without it");
-Eq(420, R.RestFor(true), "Short Vigil: the key rests 7 seconds");
-Eq(600, R.RestFor(false), "...10 without it");
+Eq(720, R.RestFor(R.TierOne, true), "Short Vigil: the key rests 3 seconds less (12 s)");
+Eq(420, R.RestFor(R.TierThree, true), "...7 s from the Moon Lord");
 // The accessories (step 4): the Warlord's Banner cuts the rest by 2 s, never under 3 s.
 Eq(120, R.BannerRestCutTicks, "the Banner: the key rests 2 seconds less");
-Eq(480, R.RestFor(false, R.BannerRestCutTicks), "...8 s instead of 10");
-Eq(300, R.RestFor(true, R.BannerRestCutTicks), "...5 s with Short Vigil");
-Eq(600, R.RestFor(false, 0), "no gear: the rest stays whole");
-Eq(600, R.RestFor(false, -60), "a negative cut never lengthens it");
-Eq(180, R.RestFor(true, 10000), "never under 3 seconds, whatever the gear cuts");
-Eq(0.30f, R.AscensionBonusFor(true), "Exaltation: +30%");
-Eq(0.20f, R.AscensionBonusFor(false), "...+20% without it");
+Eq(780, R.RestFor(R.TierOne, false, R.BannerRestCutTicks), "...13 s instead of 15");
+Eq(600, R.RestFor(R.TierOne, true, R.BannerRestCutTicks), "...10 s with Short Vigil");
+Eq(300, R.RestFor(R.TierThree, true, R.BannerRestCutTicks), "...5 s from the Moon Lord with both");
+Eq(900, R.RestFor(R.TierOne, false, 0), "no gear: the rest stays whole");
+Eq(900, R.RestFor(R.TierOne, false, -60), "a negative cut never lengthens it");
+Eq(180, R.RestFor(R.TierThree, true, 10000), "never under 3 seconds, whatever the gear cuts");
+Eq(0.30f, R.AscensionBonusFor(R.TierOne, true), "Exaltation: 10% more (+30%)");
+Eq(0.40f, R.AscensionBonusFor(R.TierThree, true), "...+40% from the Moon Lord");
 Eq(180, R.FadingGloryTicks, "Fading Glory: 3 seconds...");
 Eq(0.10f, R.FadingGloryBonus, "...10% harder");
 Eq(2, R.EchoTargetsFor(R.TierOne, true), "Choir of Echoes: two foes from the Awakening");

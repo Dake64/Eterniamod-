@@ -2798,7 +2798,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Deep Echo",
-        "+25% summon knockback - Advanced Summoner: an echo carries 40% of the hit, not 30%",
+        "+25% summon knockback - Advanced Summoner: an echo carries 10% more of the hit",
         3,
         "Fusion",
         8,
@@ -2831,7 +2831,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Short Vigil",
-        "+20 max life - Advanced Summoner: the key rests 7 seconds after the Ascension, not 10",
+        "+20 max life - Advanced Summoner: the key rests 3 seconds less after the Ascension",
         4,
         "Fusion",
         10,
@@ -2842,7 +2842,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Exaltation",
-        "+5% summon damage - Advanced Summoner: in the Ascension your summons hit 30% harder, not 20%",
+        "+5% summon damage - Advanced Summoner: in the Ascension your summons hit 10% harder still",
         4,
         "Fusion",
         11,

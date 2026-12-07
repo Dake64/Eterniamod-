@@ -17,6 +17,87 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Advanced Summoner, paso 7: la guía, TERMINADO (D-052)
+
+- Objetivo: cerrar el Advanced Summoner como subclase terminada (la décima, la primera del
+  Invocador): guía, lista de terminadas, textos para jugadores.
+- Archivos principales: nuevas `docs/advanced-summoner-guide.md` y `docs/en/advanced-summoner-guide.md`;
+  `Content/Progression/ReleaseState.cs`, `description.txt`, `description_workshop.txt`,
+  `changelog.txt`, `README.md`, `tools/discord.ps1` (solo la lista de guías),
+  `tests/ModMetadataSourceSmokeTest.ps1`, `.claude/skills/eternia-design/SKILL.md`.
+- Cambios:
+  - La guía, en español y en inglés, con las 14 secciones de las demás (la barra COMMAND, la
+    Ascensión, los 3 niveles, los 19 nodos y ETERNAL HOST, armaduras, la familia del Host, los 7
+    bastones y los látigos, el bucle, errores y jefe a jefe). Todas las cifras, del código tras el
+    paso 6.
+  - `ReleaseState.FinishedSubclasses` suma "Advanced Summoner": diez terminadas; el Eterno ya no
+    avisa a quien va hacia él.
+  - STATE OF THE MOD (TEN, READY e IN PROGRESS) y el CHANGELOG de la 0.10 en las dos descripciones y
+    en `changelog.txt`. Para no pasar de 7900 caracteres en el Workshop (quedó en 7855), las
+    versiones viejas pierden su "Full notes in the mod's in-game page." (una sola línea al final lo
+    dice para todas) y las líneas del Energy Gunner y del Guardián (0.4) se acortan.
+  - La guía entra en la lista de `#guides` del bot. **Nada publicado** (simulación hasta que el
+    dueño diga que sí).
+- Verificacion: compila; 194/194. **Sin jugar.**
+- Pendientes/riesgos: publicar la guía en `#guides` (con la del Energy Gunner) cuando salga la 0.10;
+  todo el Advanced Summoner sin jugar (P1 en `PENDIENTES_Y_RIESGOS.md`).
+
+## 2026-12-06 - Advanced Summoner, paso 6: la simulación y el ajuste de la Ascensión (D-052)
+
+- Objetivo: medir lo que vale la Q (la Ascensión) contra el mismo ejército sin pulsarla y dejarla a
+  la par de las hermanas (+15-20 % al inicio de hardmode, cerca de +100 % tras el Moon Lord).
+- Archivos principales: nuevo `tools/sim_advanced_ascension.ps1`; `Content/Progression/AscensionRules.cs`,
+  `Content/Players/AdvancedSummonerPlayer.cs`, `Content/Passives/PassiveRegistry.cs` (3 textos),
+  `Content/Systems/AwakeningCeremony.cs`; pruebas `AscensionRulesSmokeTest`,
+  `AdvancedSummonerSourceSmokeTest`, `FusionBranchSourceSmokeTest`, `HostFamilySourceSmokeTest`;
+  `docs/DECISIONES.md` (D-052), `.claude/skills/eternia-balance/SKILL.md`.
+- Cambios:
+  - El fallo medido: con el equipo y la marca la barra se llenaba en 1-2 s y la Ascensión estaba
+    activa el 41-60 % de cada pelea; su +20 % sumado se diluía (+17 % real al final).
+    +24/+56/+61/+56/+59 % del Muro a tras el Moon Lord.
+  - Ahora: barra de 20 s (10 sobre el marcado); la Ascensión MULTIPLICA el daño de invocación
+    (x1,2; x1,3 tras el Moon Lord); eco del 20 % (40 % tras el Moon Lord); descanso 15/12/10 s.
+    Resultado: +17/+44/+52/+51/+98 %. Sin marcar: +9/+28/+32/+31/+62 %.
+  - Deep Echo, Short Vigil y Exaltation dicen cuánto suman (+10 % del golpe, 3 s menos, un 10 %
+    más) en lugar de una cifra absoluta. La ceremonia de los escalones dice el descanso nuevo.
+  - La prueba de las reglas comprueba que la línea "now" de la simulación coincide con el código.
+- Verificacion: compila; 194/194. **Sin jugar.**
+- Pendientes/riesgos: tras los mecánicos queda en +44 % (hermanas +16-30 %) por los nodos del
+  medio de la rama y tres piezas de Ascensión juntas: decisión del dueño en `PENDIENTES_Y_RIESGOS.md`.
+
+## 2026-12-06 - Advanced Summoner, paso 5: siete bastones con embestida y firma (D-052)
+
+- Objetivo: que los bastones de la legión peguen como la invocación vanilla de su etapa (0,85-1x
+  por hueco) y que cada criatura se distinga por una firma, no por un número mayor; un 7.º bastón
+  tras Plantera; el "ASCEND" del Fusion Whip. Propuesta P1-P5 aceptada por el dueño ("si continua").
+- Archivos principales: `Content/Projectiles/Summoner/LegionMinion.cs` (reescrito) y sus seis
+  criaturas; nuevos `PhantomLancerMinion.cs` y `Content/Items/Weapons/Summoner/PhantomReliquary.cs`
+  (con sus `.png`, de `tools/gen_summons.ps1` y `tools/gen_items.ps1`); los seis bastones;
+  `AdvancedSummonerPlayer.cs` (`CallAscend`); `en-US.hjson`; prueba nueva
+  `SummonDpsSourceSmokeTest`; `AdvancedSummonerSourceSmokeTest` al día.
+- Cambios:
+  - El fallo medido: contacto cada 15 ticks con todo el daño = 2,3x-2,6x vanilla por hueco
+    (3,7x-4,1x con la Sinergia de entonces, +6 % hasta +60 %).
+  - La EMBESTIDA: cada criatura rodea a su enemigo y se lanza contra el punto donde va a estar,
+    con su propio reloj (`AttackInterval`, escalonado por `identity`); solo daña durante la
+    embestida (`CanDamage`). Sinergia: +5 % por cada otra criatura viva, hasta +30 %.
+  - Daños: Wisp 8→5, Spirit 14→10, Construct 21→14, Fusion 32→26, Sentinel 42→28,
+    Singularity 58→72; Phantom Reliquary 60. Todos entre 0,90x y 0,95x (tabla en
+    `docs/advanced-summoner-ascension.md`, sección 9).
+  - Firmas: SPARK (On Fire!), VANGUARD (primer golpe a un enemigo nuevo x2), BALLAST (el frío del
+    mod), ARMORBREAKER (25 % de la defensa), DISCHARGE (Electrified, -8 de defensa), LANCE (carga
+    larga desde más lejos, atraviesa una fila), VOID (50 % de la defensa y Shadowflame).
+  - Recetas: Phantom Reliquary = Sentinel Beacon + Fusion Matrix + 10 Spectre Bar (Yunque de
+    Mythril); Singularity Core = Phantom Reliquary + Sentinel Beacon + 12 barras lunares + 8
+    fragmentos de Nebulosa.
+  - Fusion Whip: suena y dice "ASCEND" una vez por barra llena con él en la mano; su texto vacío,
+    escrito. Textos de los siete bastones con su firma.
+- Verificacion: compila; 194/194 pruebas. `sprite_check`: el icono, limpio; el lancero, los mismos
+  avisos que Arc Sentinel (estilo de las invocaciones del mod). **Sin jugar.**
+- Pendientes/riesgos: el par del Singularity Core es provisional (1,2x Raven Staff); el Flinx, la
+  Vampire Frog y la Spider de vanilla comparten un reloj de golpe por tipo, así que con el ejército
+  completo contra un jefe la legión les saca ventaja (P2 en `PENDIENTES_Y_RIESGOS.md`).
+
 ## 2026-12-06 - Los 16 efectos de jugador puestos a enemigos, arreglados
 
 - Objetivo: que cada efecto que un arma promete sobre un enemigo funcione (D-043); el dueño dijo

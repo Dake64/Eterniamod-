@@ -750,7 +750,11 @@ Mods: {
 
 			FusionWhip: {
 				DisplayName: Fusion Whip
-				Tooltip: ""
+				Tooltip:
+					'''
+					The Advanced Summoner's first whip. Your summons strike its target for 12 more damage.
+					In hand, it chimes and calls ASCEND when your Command is full: press the Class Skill.
+					'''
 			}
 
 			ImpactMace: {
@@ -1772,36 +1776,62 @@ Mods: {
 					'''
 					The seed of the legion -- the only one crafted from raw materials.
 					Everything stronger is FUSED from staves you own, which are consumed.
-					Legion minions cost half a slot, and each hits harder per other one alive.
+					Legion minions cost half a slot and strike in lunges; each hits 5% harder
+					per other one alive, up to 30%. SPARK: the Wisp sets foes on fire.
 					'''
 			}
 
 			SpiritBanner: {
 				DisplayName: Spirit Banner
-				Tooltip: FUSION: two Wisps become one Spirit Soldier.
+				Tooltip:
+					'''
+					FUSION: two Wisps become one Spirit Soldier.
+					VANGUARD: its first strike on a foe it has not fought hits twice as hard.
+					'''
 			}
 
 			ConstructCore: {
 				DisplayName: Construct Core
-				Tooltip: FUSION: Soldier + Wisp, forged into matter. Its blows slow foes.
+				Tooltip:
+					'''
+					FUSION: Soldier + Wisp, forged into matter.
+					BALLAST: its blows slow foes for 2 seconds (bosses barely).
+					'''
 			}
 
 			FusionMatrix: {
 				DisplayName: Fusion Matrix
-				Tooltip: FUSION: Construct + Soldier collapse into a golem that shatters armor.
+				Tooltip:
+					'''
+					FUSION: Construct + Soldier collapse into a golem.
+					ARMORBREAKER: its blows ignore 25% of a foe's defense.
+					'''
 			}
 
 			SentinelBeacon: {
 				DisplayName: Sentinel Beacon
-				Tooltip: FUSION: Golem + Construct, refined into arc energy. It electrifies.
+				Tooltip:
+					'''
+					FUSION: Golem + Construct, refined into arc energy.
+					DISCHARGE: electrifies foes, taking 8 defense off every hit for 4 seconds.
+					'''
+			}
+
+			PhantomReliquary: {
+				DisplayName: Phantom Reliquary
+				Tooltip:
+					'''
+					FUSION: Sentinel + Golem, bound to a spectre.
+					LANCE: the Phantom Lancer waits farther out and charges through a whole line of foes.
+					'''
 			}
 
 			SingularityCore: {
 				DisplayName: Singularity Core
 				Tooltip:
 					'''
-					THE FINAL FUSION: Sentinel + Golem collapse into a Singularity Wraith
-					that halves defenses. A field full of them is the whole fantasy.
+					THE FINAL FUSION: Lancer + Sentinel collapse into a Singularity Wraith.
+					VOID: its blows ignore half a foe's defense and burn with shadowflame.
 					'''
 			}
 
@@ -3097,6 +3127,7 @@ Mods: {
 			ArcaneConstructMinion.DisplayName: Arcane Construct
 			FusionGolemMinion.DisplayName: Fusion Golem
 			ArcSentinelMinion.DisplayName: Arc Sentinel
+			PhantomLancerMinion.DisplayName: Phantom Lancer
 			SingularityWraithMinion.DisplayName: Singularity Wraith
 			DroneLaser.DisplayName: Drone Laser
 			ScoutDrone.DisplayName: Scout Drone

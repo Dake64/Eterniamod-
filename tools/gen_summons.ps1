@@ -203,6 +203,22 @@ $creatures = @(
       $a=@(@(2,1,4,3),@(11,0.6,9.4,2.6),@(1.4,3,3.6,4.2),@(12.6,2,10.6,3.6))[$f]
       Seg $g $a[0] ($a[1]+$bob) $a[2] ($a[3]+$bob) 0.9 'arc'
       Px $g 7.5 (1.4+$bob+($f % 2)*0.6) 'arc'; Px $g (4+$f) (0.8+$bob) 'arc' } },
+ # The Phantom Lancer (D-052 step 5, 2026-12-06): a spectral knight trailing a ghost's tail, its
+ # lance couched and pointing ahead -- the head glows, the tail streams.
+ @{ n='PhantomLancerMinion'; dir=$summ; w=21; h=17; outline='16223A'
+    pal=@{ body=(Tone '7A9AD0' 0.3 0.3); metal=(Tone 'B0C4DC'); dark='14203A'; eye='E0FFFF'; lance=@('C8F0FF','F0FFFF','C8F0FF','A0E0FF') }; noRim=@('lance')
+    draw={ param($g,$f)
+      $bob=$hover[$f]*0.5; $wig=@(0,1,0,-1)[$f]
+      # the ghost's tail streaming back, then the torso, the pauldron and the helm
+      Poly $g @(4.5,(9+$bob),10,(9+$bob),(8+$wig),(15.6+$bob),5.6,(13+$bob),(1.6-$wig),(15.8+$bob)) 'body'
+      Poly $g @(4,(4.4+$bob),11.2,(4.4+$bob),10.4,(10.2+$bob),4.6,(10.2+$bob)) 'body'
+      Ellipse $g 10.4 (5.6+$bob) 2 1.7 'metal'
+      Ellipse $g 7.6 (2.8+$bob) 3.2 2.7 'metal'
+      Box $g 7.8 (2.4+$bob) 10.4 (3.2+$bob) 'dark'
+      Px $g 9.2 (2.8+$bob) 'eye'
+      # the lance, couched: the shaft, then its glowing head
+      Seg $g 2.6 (9+$bob) 16.4 (6.6+$bob) 1.5 'metal'
+      Poly $g @(15.6,(5+$bob),20.6,(6.2+$bob),15.6,(8+$bob)) 'lance' } },
  @{ n='SingularityWraithMinion'; dir=$summ; w=19; h=19; outline='0A0814'
     pal=@{ cloak=(Tone '2A2240' 0.28 0.4); trim='8040C0'; void='080610'; eye='FF60FF'; halo=@('9050E0','B080FF','9050E0','7030C0'); core='FFFFFF' }; noRim=@('halo','core')
     draw={ param($g,$f)

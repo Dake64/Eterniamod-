@@ -18,34 +18,41 @@ Diseñado con el dueño en tres rondas de `/grill-me` ("si a todo" las tres vece
 
 ## 1. Las reglas
 
-1. **Sirve con todas las invocaciones**, de vanilla y del mod. Sus 6 bastones (Wisp Lantern →
-   Spirit Banner → Construct Core → Fusion Matrix → Sentinel Beacon → Singularity Core) son su
+1. **Sirve con todas las invocaciones**, de vanilla y del mod. Sus 7 bastones (Wisp Lantern →
+   Spirit Banner → Construct Core → Fusion Matrix → Sentinel Beacon → Phantom Reliquary →
+   Singularity Core) son su
    arsenal propio: se fabrican fundiendo los anteriores y cada criatura ocupa medio hueco (D-014:
    el Beast Tamer doma, el Tech Summoner arma drones, el Advanced Summoner funde).
 2. **Más huecos:** +1 al ascender (su estado de subclase; antes +2) y +4 en su rama (nodos 3, 8,
    13 y 18), solo para él.
 3. **La barra Command** se llena **mientras tus invocaciones golpean**: con el ejército completo
-   (todos los huecos llenos) tarda unos **10 s** de pelea; con menos, más (va en proporción a los
-   huecos llenos). Si golpean al **enemigo marcado** (con el látigo o con el clic derecho del
-   bastón), se llena el **doble** de rápido. Tras 3 s sin golpes se vacía despacio.
+   (todos los huecos llenos) tarda unos **20 s** de pelea (10 s hasta el paso 6); con menos, más
+   (va en proporción a los huecos llenos). Si golpean al **enemigo marcado** (con el látigo o con
+   el clic derecho del bastón), se llena el **doble** de rápido. Tras 3 s sin golpes se vacía
+   despacio.
 4. **La Q es la ASCENSIÓN** (con la barra llena): **6 s** en que tus invocaciones se ven más
-   grandes y brillan, pegan un **20 %** más y cada golpe suyo lanza un **ECO**: una copia
-   fantasma del golpe, con el **30 %** de su daño, que salta al enemigo más cercano que no sea el
-   golpeado; si no hay otro cerca, golpea al mismo. Al usarla, la barra vuelve a 0.
-5. **El descanso:** tras la Ascensión, la Q descansa **10 s**, y la barra no se llena mientras.
+   grandes y brillan, pegan un **20 %** más (desde el paso 6 **multiplica** el daño de invocación:
+   antes se sumaba a los demás bonos y se diluía) y cada golpe suyo lanza un **ECO**: una copia
+   fantasma del golpe, con el **20 %** de su daño (30 % hasta el paso 6), que salta al enemigo más
+   cercano que no sea el golpeado; si no hay otro cerca, golpea al mismo. Al usarla, la barra
+   vuelve a 0.
+5. **El descanso:** tras la Ascensión, la Q descansa **15 s** (12 tras Plantera, 10 tras el Moon
+   Lord; hasta el paso 6, 10 s siempre), y la barra no se llena mientras.
 6. **Se van** el Overclock y el bono Legión (repetía lo que dan los huecos, D-019). **Se queda**
-   la Sinergia de enjambre en sus bastones (se ajusta en el paso 5: hoy llega a +60 %).
+   la Sinergia de enjambre en sus bastones (desde el paso 5: +5 % por cada otra criatura viva,
+   hasta +30 %; antes +6 % hasta +60 %).
 
 ## 2. Los escalones (crecen con el mundo)
 
 | Escalón | Cuándo | Qué cambia |
 |---|---|---|
-| **I** | Al despertar (el Muro) | La Ascensión: 6 s, +20 %, un eco del 30 % |
-| **II** | Muere **Plantera** | Dura **7 s** y el eco **salta a 2 enemigos** (en un enemigo solo, uno) |
-| **III** | Muere el **Moon Lord** | Dura **8 s**, y **al terminar** cada invocación lanza una explosión final contra el enemigo más cercano |
+| **I** | Al despertar (el Muro) | La Ascensión: 6 s, x1,2, un eco del 20 %; la Q descansa 15 s |
+| **II** | Muere **Plantera** | Dura **7 s**, el eco **salta a 2 enemigos** (en un enemigo solo, uno) y la Q descansa **12 s** |
+| **III** | Muere el **Moon Lord** | Dura **8 s**, **x1,3**, el eco lleva el **40 %**, la Q descansa **10 s**, y **al terminar** cada invocación lanza una explosión final contra el enemigo más cercano |
 
-Las cifras son de partida: la simulación (paso 6) las ajusta para que quede a la par de las
-demás subclases (+15-20 % al empezar hardmode, cerca de +100 % tras el Moon Lord).
+Las cifras de partida (6/7/8 s, +20 %, eco del 30 %, 10 s de descanso) las ajustó la simulación
+del paso 6 para que quede a la par de las demás subclases (+15-20 % al empezar hardmode, cerca de
++100 % tras el Moon Lord); ver la sección 9.
 
 ## 3. La rama Fusion (paso 2)
 
@@ -61,11 +68,11 @@ demás subclases (+15-20 % al empezar hardmode, cerca de +100 % tras el Moon Lor
 | 3 | Swelling Ranks | 2 | +4 % daño de invocación | **+1 hueco** |
 | 4 | Judgment | 2 | +10 % alcance de látigo | en la Ascensión, +10 % al enemigo marcado |
 | 5 | Bright Halo | 3 | +5 % daño de invocación | la Ascensión dura 1 s más |
-| 6 | Deep Echo | 3 | +25 % empuje de invocación | el eco lleva el 40 % (antes 30 %) |
+| 6 | Deep Echo | 3 | +25 % empuje de invocación | el eco lleva un 10 % más del golpe (paso 6; antes "el 40 %, no el 30 %") |
 | 7 | Far Echo | 3 | +1 hueco de centinela | el eco salta 40 bloques (antes 25) |
 | 8 | Gathering Host | 4 | +4 % daño de invocación | **+1 hueco** |
-| 9 | Short Vigil | 4 | +20 de vida | la Q descansa 7 s (antes 10) |
-| 10 | Exaltation | 4 | +5 % daño de invocación | la Ascensión da +30 % (antes +20 %) |
+| 9 | Short Vigil | 4 | +20 de vida | la Q descansa 3 s menos (paso 6; antes "7 s, no 10") |
+| 10 | Exaltation | 4 | +5 % daño de invocación | la Ascensión pega un 10 % más (paso 6; antes "+30 %, no +20 %") |
 | 11 | Fading Glory | 5 | +6 % velocidad de látigo | 3 s después, todavía +10 % de daño |
 | 12 | Rippling Echo | 5 | +5 penetración de armadura de invocación | un eco que mata salta otra vez |
 | 13 | Rising Host | 5 | +4 % daño de invocación | **+1 hueco** |
@@ -261,3 +268,126 @@ junto a lo que absorbió.
   dos sentidos, los dibujos y los textos); al día `AccessorySourceSmokeTest`,
   `AscensionRulesSmokeTest` (el descanso recortado y su mínimo), `AdvancedSummonerSourceSmokeTest`
   y `FusionBranchSourceSmokeTest`. Compila; 192/192. **Sin jugar.**
+
+### Paso 5, los bastones (2026-12-06)
+
+**El fallo medido:** cada criatura hacía daño por contacto cada 15 ticks con todo el daño del
+bastón. Por hueco (dos criaturas, porque cada una ocupa medio), del Wisp Lantern al Sentinel
+Beacon iban de **2,3x a 2,6x** la invocación vanilla de su etapa, y de **3,7x a 4,1x** con la
+Sinergia en su tope de entonces (+60 %).
+
+**La embestida** (`LegionMinion`): la criatura da vueltas alrededor de su enemigo y, con su propio
+reloj (`AttackInterval`), se lanza contra el punto donde va a estar. Solo hace daño durante la
+embestida (`CanDamage`) y cada enemigo recibe un golpe por embestida. Los relojes se escalonan
+(`identity`) para que no se lancen todas a la vez. La Sinergia baja a **+5 % por cada otra
+criatura viva, hasta +30 %** (siete criaturas).
+
+| Bastón | Daño | Golpe cada | Por hueco | Par vanilla (1.4.4.9) | Veces |
+|---|---|---|---|---|---|
+| Wisp Lantern | 5 (antes 8) | 30 ticks | 26 | Finch Staff, 7 cada 15 = 28 | 0,93 |
+| Spirit Banner | 10 (14) | 36 | 43,3 | Flinx Staff, 8 cada 10 = 48 | 0,90 |
+| Construct Core | 14 (21) | 36 | 60,7 | Vampire Frog Staff, 11 cada 10 = 66 | 0,92 |
+| Fusion Matrix | 26 (32) | 42 | 96,6 | Spider Staff, 26 cada 15 = 104 | 0,93 |
+| Sentinel Beacon | 28 (42) | 36 | 121,3 | Pirate Staff, 40 cada 18 = 133,3 | 0,91 |
+| **Phantom Reliquary** (nuevo) | 60 | 30 | 312 | Raven Staff, 55 cada 10 = 330 | 0,95 |
+| Singularity Core | 72 (58) | 30 | 374,4 | **provisional:** 1,2 x Raven = 396 | 0,95 |
+
+"Por hueco" = daño x golpes por segundo x 1,3 (la Sinergia en su tope) x 2 criaturas.
+
+**Las siete firmas** (ninguna suma daño a un solo enemigo, salvo la Vanguardia una vez por pelea):
+
+| Criatura | Firma | Qué hace |
+|---|---|---|
+| Wisp | SPARK | prende fuego (On Fire!, 2 s) |
+| Spirit Soldier | VANGUARD | su primer golpe a un enemigo que no ha golpeado hace poco (recuerda 8) pega el doble |
+| Arcane Construct | BALLAST | ralentiza de verdad 2 s (el frío del mod: 40 % menos de movimiento, 15 % en jefes) |
+| Fusion Golem | ARMORBREAKER | ignora el 25 % de la defensa; suelta chispas |
+| Arc Sentinel | DISCHARGE | el Electrified del mod: -8 de defensa en cada golpe durante 4 s |
+| Phantom Lancer (nuevo) | LANCE | espera más lejos (150) y su embestida es larga (20 ticks a 22): atraviesa una fila |
+| Singularity Wraith | VOID | ignora el 50 % de la defensa y quema con Shadowflame 3 s |
+
+- **El 7.º bastón, Phantom Reliquary:** Sentinel Beacon + Fusion Matrix + 10 Spectre Bar en el
+  Yunque de Mythril (tras Plantera). El **Singularity Core** se funde ahora de Phantom Reliquary +
+  Sentinel Beacon (+ 12 barras lunares y 8 fragmentos de Nebulosa).
+- **El Fusion Whip** suena (`Item29`) y dice **"ASCEND"** una vez cuando la barra se llena con él
+  en la mano (`CallAscend`); su texto, antes vacío, ya lo explica.
+- **Arte:** el icono del relicario sale de `gen_items.ps1` (forma nueva `Reliquary` en
+  `Shp-Banner`: punta de lanza de acero, cofre con ventana que brilla y bandas de oro); la criatura,
+  de `gen_summons.ps1` (un lancero con casco, hombrera y lanza que brilla). El revisor: el icono
+  pasa limpio; la criatura tiene los mismos avisos que Arc Sentinel (más colores y más pequeña que
+  el cuervo de vanilla), que es el estilo de todas las invocaciones del mod.
+- **Pruebas:** nueva `SummonDpsSourceSmokeTest` (los 7 bastones entre 0,85x y 1x; lee los números
+  del código y cita la fuente de los de vanilla); `AdvancedSummonerSourceSmokeTest` al día (el 7.º
+  bastón, las fusiones, la embestida, las siete firmas y el "ASCEND"). Compila; 194/194.
+  **Sin jugar.**
+- **Ojo (para medir en el juego):** el Flinx, la Vampire Frog y la Spider de vanilla comparten un
+  solo reloj de golpe por tipo sobre cada enemigo (`usesIDStaticNPCImmunity`): un ejército entero
+  de ellos pega a un jefe tan seguido como uno solo. Por hueco se miden como uno (su mejor caso);
+  contra un jefe solo y con el ejército completo, la legión les saca ventaja. El par del Singularity
+  Core es provisional. Las dos cosas, al DPS Meter (`PENDIENTES_Y_RIESGOS.md`).
+
+### Paso 6, la simulación (2026-12-06)
+
+`tools/sim_advanced_ascension.ps1`: el ejército del Advanced Summoner contra un jefe, tick a tick,
+con los huecos llenos del bastón de su etapa y el jefe marcado. Compara "never" (el mismo ejército
+y el mismo equipo sin pulsar la Q) con "well" (la pulsa en cuanto la barra se llena). Los equipos
+son estimaciones de lo típico en cada etapa (como en las demás simulaciones).
+
+**El fallo medido ("before", como lo dejaron los pasos 1 a 5):** con el equipo y la marca, la barra
+se llenaba en 1-2 s, así que solo el descanso de 10 s frenaba la Ascensión: estaba activa el
+41-60 % de cada pelea desde el inicio de hardmode. Y su +20 % se sumaba a los demás bonos de
+invocación, así que se diluía al crecer (+17 % real al lado del equipo final). Resultado: demasiado
+pronto y poco al final.
+
+| Etapa (equipo) | Antes | Ahora | Hermanas (Gunslinger / Archer / Energy) |
+|---|---|---|---|
+| Inicio de hardmode (Fusion Matrix, Herald + Standard) | +24 % | **+17 %** | +11 / +16 / +14-22 % |
+| Tras los mecánicos (Sentinel Beacon, Regalia + Standard + Horn) | +56 % | **+44 %** | +16 / +30 / +20-28 % |
+| Tras Plantera (Phantom Reliquary, Regalia + Banner) | +61 % | **+52 %** | +44 / +33 / +38 % |
+| Pelea del Moon Lord (Phantom Reliquary, Ascendant + Banner + Crown) | +56 % | **+51 %** | +50 / +79 / +57 % |
+| Tras el Moon Lord (Singularity Core, Ascendant + Covenant) | +59 % | **+98 %** | +94 / +114 / +77-121 % |
+
+**Lo que cambió** (cifras de las secciones 1 y 2, que este paso ajusta):
+- La barra tarda **20 s** con el ejército completo (10 s sobre el marcado): llenarla vuelve a ser
+  parte del ciclo.
+- La Ascensión **multiplica** el daño de invocación (`GetDamage(Summon) *=`, confirmado en
+  `tModLoader.xml`): x1,2; **x1,3** tras el Moon Lord.
+- El eco lleva el **20 %** del golpe (**40 %** tras el Moon Lord).
+- La Q descansa **15 s**, **12** tras Plantera y **10** tras el Moon Lord.
+- Los nodos que citaban cifras de base dicen ahora cuánto suman: Deep Echo "+10 % del golpe",
+  Short Vigil "3 s menos", Exaltation "un 10 % más". La ceremonia del escalón II y III dice el
+  nuevo descanso.
+
+**Marcar al jefe vale el doble que antes:** sin marcarlo, +9/+28/+32/+31/+62 % (antes
++13/+37/+38/+35/+40 %).
+
+**Queda alto tras los mecánicos (+44 %):** ahí se juntan, en el escalón I, los nodos del medio de
+la rama (Exaltation, Deep Echo, Short Vigil: 5-7 puntos cada uno) y tres piezas que alargan o
+refuerzan la Ascensión (Legion Regalia, Standard y Horn); con solo los primeros nodos sería +27 %.
+Bajar eso es tocar los nodos o el equipo, que el dueño aprobó en los pasos 2 y 4: queda como
+decisión suya (`PENDIENTES_Y_RIESGOS.md`).
+
+**No se simula:** las multitudes (allí el eco salta a otros, ETERNAL HOST se alarga con las
+muertes y la Ascensión vale más), el látigo y su marca de daño, los críticos.
+
+- **Código:** `AscensionRules` (`FullArmySeconds` 20, `PerfectedDamageBonus`, `PerfectedEchoShare`,
+  `DeepenedRestTicks`, `PerfectedRestTicks`; `DeepEchoExtra`, `ShortVigilCutTicks` y
+  `ExaltationExtra` en lugar de las cifras absolutas; `EchoShareFor`, `EchoDamage`,
+  `AscensionBonusFor` y `RestFor` reciben el escalón); `AdvancedSummonerPlayer` (el `*=`, el
+  escalón al eco y al descanso); `PassiveRegistry` (tres textos); `AwakeningCeremony` (el
+  descanso en los textos de los escalones).
+- **Pruebas:** `AscensionRulesSmokeTest` (las cifras nuevas, y que la línea "now" de la
+  simulación diga lo mismo que el código), `AdvancedSummonerSourceSmokeTest`,
+  `FusionBranchSourceSmokeTest` y `HostFamilySourceSmokeTest` al día. Compila; 194/194. **Sin
+  jugar.**
+
+### Paso 7, la guía y TERMINADO (2026-12-06)
+
+- **La guía:** `docs/advanced-summoner-guide.md` y su traducción `docs/en/advanced-summoner-guide.md`,
+  con las 14 secciones de las demás guías y las cifras del código tras el paso 6.
+- **Terminado:** `ReleaseState.FinishedSubclasses` suma "Advanced Summoner" (diez terminadas, la
+  primera del Invocador). El Eterno ya no avisa a quien se inclina hacia él.
+- **Textos para jugadores:** STATE OF THE MOD y el CHANGELOG de la 0.10 en `description.txt`,
+  `description_workshop.txt` (7855 de 7900 caracteres) y `changelog.txt`; el README y la lista de
+  guías del bot (`tools/discord.ps1`, sin publicar nada).
+- Compila; 194/194. **Sin jugar.**

@@ -69,16 +69,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   herida abierta). `tests/NpcDebuffSourceSmokeTest.ps1` falla si vuelve a aparecer uno. Mirar en
   el juego: que cada uno se note (azul y lento, congelado, chispas de sangre, menos defensa), y la
   herida de bestia con dos jugadores (un Guerrero y un Beast Tamer sobre el mismo enemigo).
-- **P2 · Las 9 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
-  2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente, elegida por el dueño el
-  2026-12-06: el **Advanced Summoner** (D-052, `docs/advanced-summoner-ascension.md`), pasos 1 a 4 hechos.
+- **P2 · Las 8 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
+  2026-12-05 (D-051) y el **Advanced Summoner** el 2026-12-06 (D-052, los 7 pasos programados,
+  `docs/advanced-summoner-ascension.md`); los dos sin jugar. La siguiente la elige el dueño.
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
-  barra suba solo mientras las invocaciones golpean (no con el látigo), unos 10 s con todos los
-  huecos llenos y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
+  barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
+  huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
   eco salte a otro enemigo (o al mismo si está solo) y que no se dispare de más con invocaciones
   muy rápidas; el brillo detrás de las invocaciones de vanilla (que no tape ni se vea raro en
   centinelas o gusanos como el Stardust Dragon); que las del mod crezcan sin salirse de su sitio;
-  REST 10 s; los escalones de Plantera (2 ecos, 7 s) y Moon Lord (8 s y las ráfagas finales); y en
+  REST 15 s (12 tras Plantera, 10 tras el Moon Lord); los escalones de Plantera (2 ecos, 7 s) y
+  Moon Lord (8 s, x1,3, eco del 40 % y las ráfagas finales); y en
   multijugador, que el otro jugador vea el brillo.
 - ~~**P2 · Advanced Summoner, textos viejos hasta su paso**~~ **RESUELTO (2026-12-06):** la rama
   (paso 2), el set Legion Regalia (paso 3) y los accesorios (paso 4) ya dicen lo que hacen.
@@ -104,7 +105,29 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   junto a otra que la contiene (el Sigil con el Standard, la Eternal Crown con el Covenant), en los
   dos órdenes; que el Overclock Governor de una partida vieja salga como Herald's Horn; el
   descanso de la Q 2 s más corto con el Banner (REST); los huecos en ARMY; y que la barra no se
-  llene demasiado rápido con todo puesto (el paso 6 lo mide).
+  llene demasiado rápido con todo puesto (el paso 6 lo midió: se llenaba en 1-2 s; con la barra de
+  20 s tarda 3-5 s con todo puesto y el jefe marcado).
+- **P1 · El ajuste del paso 6 de la Ascensión, sin jugar** (2026-12-06,
+  `tools/sim_advanced_ascension.ps1`). Mirar: que la Ascensión se sienta más rara pero más fuerte
+  (un ciclo de unos 20-25 s), que marcar al jefe se note en la barra, y que tras el Moon Lord pegue
+  de verdad (x1,3, eco del 40 %). Con el DPS Meter: la misma pelea pulsando la Q y sin pulsarla; la
+  simulación espera +17 % al inicio de hardmode y cerca del doble tras el Moon Lord.
+- **P1 · Los 7 bastones del Advanced Summoner, sin jugar** (paso 5, 2026-12-06). Mirar: que las
+  criaturas den vueltas alrededor del enemigo y se lancen contra él por turnos (no todas a la vez),
+  sin quedarse pegadas ni temblar; que entre embestida y embestida no hagan daño; cada firma (el
+  fuego del Wisp, el doble del Spirit Soldier al cambiar de enemigo, el enemigo lento del Construct,
+  las chispas del Golem, el Electrified del Sentinel, la carga larga del Phantom Lancer a través de
+  una fila, la Shadowflame del Wraith); las recetas (el Phantom Reliquary tras Plantera; el
+  Singularity Core ahora pide el Reliquary); el "ASCEND" del Fusion Whip una sola vez por barra
+  llena; y el arte del relicario y del lancero. **Con el DPS Meter**, en su etapa: un bastón con
+  siete criaturas vivas contra la invocación vanilla de la tabla (`SummonDpsSourceSmokeTest`) con
+  los mismos huecos.
+- **P2 · Dos números de los bastones por medir en el juego** (paso 5, 2026-12-06). (1) El par del
+  Singularity Core es **provisional** (1,2 veces el Raven Staff): medir el Stardust Dragon y el
+  Stardust Cell con el DPS Meter y fijarlo. (2) El Flinx, la Vampire Frog y la Spider de vanilla
+  comparten **un solo reloj de golpe por tipo** sobre cada enemigo (`usesIDStaticNPCImmunity`, leído
+  del `tModLoader.dll`): con el ejército completo contra un jefe solo, la legión les saca ventaja,
+  aunque por hueco empaten. Decidir con el dueño si se mide así o se deja.
 - **P3 · Beast, "Alpha Beast" dice "+10% summon knockback" pero da +100 %** (`GetKnockback += 1f`
   suma un 100 %). Visto el 2026-12-06 al escribir Deep Echo (que sí da su +25 %). Se arregla
   cuando se rehaga el Beast Tamer.
@@ -236,6 +259,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 - ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.
 - ~~**Efectos de jugador puestos a enemigos:** ¿se arreglan los 16 que quedan?~~ **SÍ (2026-12-06):** arreglados.
+- **Advanced Summoner tras los mecánicos (+44 %):** la simulación del paso 6 deja la Ascensión a
+  la par de las hermanas en todas las etapas menos esa (Gunslinger +16 %, Archer +30 %, Energy
+  +20-28 %). Lo que la sube son los nodos del medio de la rama (Exaltation, Deep Echo, Short
+  Vigil: 5-7 puntos cada uno) y tres piezas de Ascensión a la vez (Legion Regalia, Standard y
+  Horn); con solo los primeros nodos sería +27 %. ¿Se deja (la rama paga, D-017) o se bajan esos
+  nodos o piezas? (`docs/advanced-summoner-ascension.md`, sección 9, paso 6.)
+- **Advanced Summoner, el Flinx, la Vampire Frog y la Spider de vanilla** comparten un reloj de
+  golpe por tipo: con el ejército completo contra un jefe, la legión les saca ventaja aunque por
+  hueco empaten (P2 de arriba). ¿Se mide así o se deja?
 - **Puntos por nivel:** ¿se ajustan a lo que dicen las simulaciones?
 - **Armas de puño:** ¿pasada de balance contra vanilla?
 - **Keystones:** ¿el +25 se queda?

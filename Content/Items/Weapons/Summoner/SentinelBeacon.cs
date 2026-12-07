@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int MinionType => ModContent.ProjectileType<ArcSentinelMinion>();
 
         public override void SetDefaults() =>
-            SetStaffDefaults(42, 30, ItemRarityID.Pink, mana: 14);
+            SetStaffDefaults(28, 30, ItemRarityID.Pink, mana: 14);
 
         public override void AddRecipes()
         {

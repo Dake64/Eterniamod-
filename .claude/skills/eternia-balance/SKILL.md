@@ -40,14 +40,14 @@ equipo van encima, así que cada pieza se mide contra la vanilla de su misma eta
 
 | Qué | Dónde |
 |---|---|
-| DPS de arcos, armas de fuego, magia y espadas | `tests/BowDpsSourceSmokeTest.ps1`, `GunDps…`, `MagicDps…`, `SwordDps…` |
-| Mecánicas con ventanas, cargas o probabilidades | simulaciones `tools/sim_*.ps1` (archer_hunt, cursed_burst, elemental_infusion, fighter_gates, gunslinger_weakpoints) |
+| DPS de arcos, armas de fuego, de energía, magia, espadas e invocaciones | `tests/BowDpsSourceSmokeTest.ps1`, `GunDps…`, `EnergyDps…`, `MagicDps…`, `SwordDps…`, `SummonDps…` (por hueco: los bastones de la legión) |
+| Mecánicas con ventanas, cargas o probabilidades | simulaciones `tools/sim_*.ps1` (advanced_ascension, archer_hunt, cursed_burst, elemental_infusion, energy_discharge, fighter_gates, gunslinger_weakpoints) |
 | Lo que ve el jugador | `StatCatalog` y los tooltips (deben decir lo mismo, D-040, D-012) |
 
 - La fórmula de DPS sobre **un** enemigo: (daño del arma + munición) x golpes que da un disparo a
   ese enemigo x disparos por segundo. Lo que suma una firma del arma sobre ese mismo enemigo
   cuenta; lo que da a un grupo (explosiones, perforación, estados) no.
-- **Falta:** el arsenal de energía no tiene prueba de DPS (P2). Si se toca, escribirla primero.
+- Un arsenal sin prueba de DPS se mide antes de tocarlo: se escribe su prueba primero (así nacieron `EnergyDps` y `SummonDps`).
 
 ## 4. Flujo de trabajo
 

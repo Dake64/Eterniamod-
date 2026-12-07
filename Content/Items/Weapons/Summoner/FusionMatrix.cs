@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int MinionType => ModContent.ProjectileType<FusionGolemMinion>();
 
         public override void SetDefaults() =>
-            SetStaffDefaults(32, 32, ItemRarityID.LightPurple, mana: 12);
+            SetStaffDefaults(26, 32, ItemRarityID.LightPurple, mana: 12);
 
         public override void AddRecipes()
         {

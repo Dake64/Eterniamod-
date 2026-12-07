@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int MinionType => ModContent.ProjectileType<ArcaneConstructMinion>();
 
         public override void SetDefaults() =>
-            SetStaffDefaults(21, 32, ItemRarityID.LightRed, mana: 12);
+            SetStaffDefaults(14, 32, ItemRarityID.LightRed, mana: 12);
 
         public override void AddRecipes()
         {

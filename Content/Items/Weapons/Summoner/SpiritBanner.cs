@@ -11,7 +11,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int MinionType => ModContent.ProjectileType<SpiritSoldierMinion>();
 
         public override void SetDefaults() =>
-            SetStaffDefaults(14, 32, ItemRarityID.Blue);
+            SetStaffDefaults(10, 32, ItemRarityID.Blue);
 
         public override void AddRecipes()
         {

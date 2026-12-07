@@ -35,10 +35,10 @@ foreach ($pin in @('AccMarkedBonus = 0f;', 'AccAscensionArmorPen = 0;',
 # The accessory hooks (step 4): the Warlord's Banner shortens the rest, the Covenant of the Host
 # adds to the Ascension's damage -- both reset every frame.
 foreach ($pin in @('AccRestCutTicks = 0;', 'AccAscensionDamage = 0f;',
-                   'AscensionRules\.AscensionBonusFor\(exaltation\) \+ AccAscensionDamage;')) {
+                   'AscensionRules\.AscensionBonusFor\(MechanicTier\.Current\(\), exaltation\) \+ AccAscensionDamage;')) {
     if ($player -notmatch $pin) { throw "AdvancedSummonerPlayer's accessory hooks are not wired (missing: $pin)." }
 }
-$ascendedBlock = [regex]::Match($player, 'if \(Ascended\)\s*\{\s*Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\)[^;]*;[^}]*\}').Value
+$ascendedBlock = [regex]::Match($player, 'if \(Ascended\)\s*\{\s*(//[^\n]*\n\s*)?Player\.GetDamage\(DamageClass\.Summon\) \*= 1f \+ AscensionRules\.AscensionBonusFor\(MechanicTier\.Current\(\), exaltation\)[^;]*;[^}]*\}').Value
 if ($ascendedBlock -notmatch 'AccAscensionArmorPen') { throw "The Ascendant's armour penetration must apply only while ascended." }
 
 # Gone: the Overclock and the LEGION bonus (damage for a full roster, D-019 -- the slots pay it).
@@ -64,9 +64,10 @@ foreach ($pin in @('AscensionRules\.FillPerTick\(Player\.slotsMinions, Player\.m
 # The key: a full bar opens the Ascension for the tier's length, then the key rests.
 foreach ($pin in @('AscensionRules\.Ready\(Command\)',
                    'AscensionRules\.DurationFor\(MechanicTier\.Current\(\)\)',
-                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestFor\(shortVigil, AccRestCutTicks\)\);',
-                   'Player\.GetDamage\(DamageClass\.Summon\) \+= AscensionRules\.AscensionBonusFor\(exaltation\) \+ AccAscensionDamage;',
-                   'AscensionRules\.EchoDamage\(hit\.SourceDamage, extra\)',
+                   'skill\.SetCooldown\(ticks \+ AscensionRules\.RestFor\(MechanicTier\.Current\(\), shortVigil, AccRestCutTicks\)\);',
+                   # A MULTIPLIER (step 6): an additive +20% thinned to +17% beside the late gear.
+                   'Player\.GetDamage\(DamageClass\.Summon\) \*= 1f \+ AscensionRules\.AscensionBonusFor\(MechanicTier\.Current\(\), exaltation\) \+ AccAscensionDamage;',
+                   'AscensionRules\.EchoDamage\(hit\.SourceDamage, tier, extra\)',
                    'AscensionRules\.EchoesFor\(tier, others, choir\)',
                    'AscensionRules\.NovaAtEnd\(tier, firstLight\)',
                    'SendAscension\(Mod, Player\.whoAmI, ticks, ignoreClient: -1\)')) {
@@ -142,7 +143,8 @@ if ($buff -notmatch "class LegionMinionBuff\s*:\s*ModBuff") {
 $staves = @{
     "WispLantern" = "WispMinion"; "SpiritBanner" = "SpiritSoldierMinion";
     "ConstructCore" = "ArcaneConstructMinion"; "FusionMatrix" = "FusionGolemMinion";
-    "SentinelBeacon" = "ArcSentinelMinion"; "SingularityCore" = "SingularityWraithMinion"
+    "SentinelBeacon" = "ArcSentinelMinion"; "PhantomReliquary" = "PhantomLancerMinion";
+    "SingularityCore" = "SingularityWraithMinion"
 }
 
 foreach ($staff in $staves.Keys) {
@@ -161,7 +163,7 @@ foreach ($staff in $staves.Keys) {
 
 # The Wisp Lantern is the SEED: the only one crafted from raw materials.
 $wisp = Read-File "Content\Items\Weapons\Summoner\WispLantern.cs"
-if ($wisp -match "AddIngredient<(SpiritBanner|ConstructCore|FusionMatrix|SentinelBeacon|SingularityCore)>") {
+if ($wisp -match "AddIngredient<(SpiritBanner|ConstructCore|FusionMatrix|SentinelBeacon|PhantomReliquary|SingularityCore)>") {
     throw "WispLantern is the seed -- it must NOT be fused from other staves."
 }
 if ($wisp -notmatch "AddRecipes") {
@@ -174,7 +176,8 @@ $fusions = @{
     "ConstructCore"  = @("SpiritBanner", "WispLantern")
     "FusionMatrix"   = @("ConstructCore", "SpiritBanner")
     "SentinelBeacon" = @("FusionMatrix", "ConstructCore")
-    "SingularityCore" = @("SentinelBeacon", "FusionMatrix")
+    "PhantomReliquary" = @("SentinelBeacon", "FusionMatrix")
+    "SingularityCore" = @("PhantomReliquary", "SentinelBeacon")
 }
 
 foreach ($staff in $fusions.Keys) {
@@ -185,6 +188,45 @@ foreach ($staff in $fusions.Keys) {
             throw "$staff should be FUSED from a $input (the Advanced Summoner fuses its own summons)."
         }
     }
+}
+
+# --- The LUNGE and the seven signatures (D-052, step 5) -------------------------
+# Every legionnaire circles its foe and strikes in a lunge on its own clock; it does no contact
+# damage between lunges (that made them 2.4-2.7x vanilla per slot). Each one has ONE signature
+# that sets it apart -- not a bigger number on one foe (SummonDpsSourceSmokeTest weighs that).
+
+if ($minionBase -notmatch "abstract int AttackInterval" -or
+    $minionBase -notmatch "CanDamage\(\)\s*=>\s*lungeLeft\s*>\s*0\s*\?\s*null\s*:\s*false" -or
+    $minionBase -notmatch "localNPCHitCooldown\s*=\s*AttackInterval") {
+    throw "LegionMinion should strike only in a lunge, once per AttackInterval per foe."
+}
+
+$signatures = [ordered]@{
+    "WispMinion"              = @("BuffID\.OnFire", "SPARK: sets foes on fire")
+    "SpiritSoldierMinion"     = @("VanguardMult", "VANGUARD: first strike on a new foe hits twice as hard")
+    "ArcaneConstructMinion"   = @("ElementalStatusGlobalNPC\.Chill\(", "BALLAST: a real slow (the mod's chill)")
+    "FusionGolemMinion"       = @("DefenseEffectiveness\s*\*=\s*DefenseKept", "ARMORBREAKER: ignores part of the defense")
+    "ArcSentinelMinion"       = @("BuffType<Electrified>", "DISCHARGE: the mod's Electrified (-8 defense)")
+    "PhantomLancerMinion"     = @("HoverDistance\s*=>", "LANCE: a long charge from farther out")
+    "SingularityWraithMinion" = @("BuffID\.ShadowFlame", "VOID: Shadowflame on top of halving defense")
+}
+
+foreach ($minion in $signatures.Keys) {
+    $src = Read-File "Content\Projectiles\Summoner\$minion.cs"
+    if ($src -notmatch $signatures[$minion][0]) {
+        throw "$minion lost its signature -- $($signatures[$minion][1])."
+    }
+}
+
+$lancer = Read-File "Content\Projectiles\Summoner\PhantomLancerMinion.cs"
+if ($lancer -notmatch "LungeTicks\s*=>\s*(\d+)" -or [int]$Matches[1] -le 12) {
+    throw "PhantomLancerMinion's charge should last longer than a normal lunge (12 ticks)."
+}
+
+# P5: the Fusion Whip tells you when the Command bar is full.
+$summoner = Read-File "Content\Players\AdvancedSummonerPlayer.cs"
+if ($summoner -notmatch "CallAscend" -or $summoner -notmatch '"ASCEND"' -or $summoner -notmatch "FusionWhip") {
+    throw "AdvancedSummonerPlayer should call ""ASCEND"" once when the bar fills with the Fusion Whip in hand."
 }
 
 # --- Hardmode Fusion whips ---------------------------------------------------

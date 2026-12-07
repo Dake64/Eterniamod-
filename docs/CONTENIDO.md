@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**463 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**464 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -188,7 +188,7 @@ abre ese archivo para saber cuál de las dos.
 | `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
 | `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |
 
-## Armas -- Invocador (45)
+## Armas -- Invocador (46)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -200,11 +200,11 @@ abre ese archivo para saber cuál de las dos.
 | `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  | vía BeastTameRegistry | hecho |
 | `CircuitLash` | Circuit Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
 | `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
-| `ConstructCore` | Construct Core | LegionStaff | 21 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
+| `ConstructCore` | Construct Core | LegionStaff | 14 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
 | `DeadKingGrimoire` | Dead King's Grimoire | SpecializedGrimoire | 60 |  |  | Yellow | 1 Book, 10 HallowedBar, 8 SoulofFright, 8 SoulofMight, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `FeralLash` | Feral Lash | SummonerWhip | 68 | 24 |  | Pink | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `FusionLash` | Fusion Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `FusionMatrix` | Fusion Matrix | LegionStaff | 32 | 32 |  | LightPurple | 1 ConstructCore, 1 SpiritBanner, 10 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `FusionMatrix` | Fusion Matrix | LegionStaff | 26 | 32 |  | LightPurple | 1 ConstructCore, 1 SpiritBanner, 10 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `GrimoireOfDeath` | Grimoire of Death | SpecializedGrimoire | 26 |  |  | LightRed | 1 Book, 15 Bone @ WorkBenches | Receta | hecho |
 | `LeatherLash` | Leather Lash | SummonerWhip | 15 | 28 |  | Blue | 8 Leather, 6 IronBar (grupo) @ Anvils | Receta | hecho |
 | `LegionLash` | Legion Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
@@ -213,6 +213,7 @@ abre ese archivo para saber cuál de las dos.
 | `NullsteelLash` | Nullsteel Lash | ModItem | 40 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
 | `OmegaDroneKit` | Omega Drone Kit | DroneKit | 64 | 30 |  | Red | 6 DroneChassis, 5 ServoCore, 5 CommandChip, 15 AncientBattery, 10 LunarBar @ LunarCraftingStation | Receta | hecho |
 | `OmegaLash` | Omega Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `PhantomReliquary` | Phantom Reliquary | LegionStaff | 60 | 30 |  | Yellow | 1 SentinelBeacon, 1 FusionMatrix, 10 SpectreBar @ MythrilAnvil | Receta | hecho |
 | `PlagueGrimoire` | Plague Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 8 CursedFlame @ MythrilAnvil (+1 receta(s) más) | Receta | hecho |
 | `PlasmaDroneKit` | Plasma Drone Kit | DroneKit | 30 | 30 |  | LightPurple | 3 DroneChassis, 3 ServoCore, 2 CommandChip, 8 PlasmaCore, 8 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
 | `RailDroneKit` | Rail Drone Kit | DroneKit | 48 | 30 |  | Pink | 4 DroneChassis, 3 ServoCore, 3 CommandChip, 6 AncientBattery, 10 HallowedBar @ MythrilAnvil | Receta | hecho |
@@ -223,9 +224,9 @@ abre ese archivo para saber cuál de las dos.
 | `SacrificeGrimoire` | Grimoire of Sacrifice | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 1 LifeCrystal @ WorkBenches | Receta | hecho |
 | `SavageLash` | Savage Lash | SummonerWhip | 84 | 22 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
 | `ScoutDroneKit` | Scout Drone Kit | DroneKit | 10 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
-| `SentinelBeacon` | Sentinel Beacon | LegionStaff | 42 | 30 |  | Pink | 1 FusionMatrix, 1 ConstructCore, 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
-| `SingularityCore` | Singularity Core | LegionStaff | 58 | 32 |  | Red | 1 SentinelBeacon, 1 FusionMatrix, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
-| `SpiritBanner` | Spirit Banner | LegionStaff | 14 | 32 |  | Blue | 2 WispLantern, 15 Bone @ Anvils | Receta | hecho |
+| `SentinelBeacon` | Sentinel Beacon | LegionStaff | 28 | 30 |  | Pink | 1 FusionMatrix, 1 ConstructCore, 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `SingularityCore` | Singularity Core | LegionStaff | 72 | 32 |  | Red | 1 PhantomReliquary, 1 SentinelBeacon, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `SpiritBanner` | Spirit Banner | LegionStaff | 10 | 32 |  | Blue | 2 WispLantern, 15 Bone @ Anvils | Receta | hecho |
 | `SwarmGrimoire` | Swarm Grimoire | SpecializedGrimoire | 46 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `TeslaDroneKit` | Tesla Drone Kit | DroneKit | 19 | 30 |  | Orange | 2 DroneChassis, 2 ServoCore, 2 CommandChip, 4 PlasmaCore @ Anvils | Receta | hecho |
 | `ThornLash` | Thorn Lash | SummonerWhip | 23 | 26 |  | Orange | 8 Stinger, 4 Vine, 6 JungleSpores @ Anvils | Receta | hecho |
@@ -234,7 +235,7 @@ abre ese archivo para saber cuál de las dos.
 | `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  | vía BeastTameRegistry | hecho |
 | `VoidGrimoire` | Void Grimoire | SpecializedGrimoire | 54 |  |  | Lime | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `WarGrimoire` | War Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 8 RottenChunk @ WorkBenches (+1 receta(s) más) | Receta | hecho |
-| `WispLantern` | Wisp Lantern | LegionStaff | 8 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
+| `WispLantern` | Wisp Lantern | LegionStaff | 5 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
 | `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  | vía BeastTameRegistry | hecho |
 | `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  | vía BeastTameRegistry | hecho |
 

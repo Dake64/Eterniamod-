@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int MinionType => ModContent.ProjectileType<WispMinion>();
 
         public override void SetDefaults() =>
-            SetStaffDefaults(8, 30, ItemRarityID.White);
+            SetStaffDefaults(5, 30, ItemRarityID.White);
 
         public override void AddRecipes()
         {
