@@ -1,15 +1,17 @@
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_summons.ps1 -- sprites for the 23 minions: the Beast Tamer's pack (6), the Advanced
-# Summoner's legion (6), the Tech Summoner's drones (6) and the Necromancer's undead (5).
+# tools/gen_summons.ps1 -- sprites for the 18 minions: the Advanced Summoner's legion (7), the
+# Tech Summoner's drones (6) and the Necromancer's undead (5). The Beast Tamer's old pack (a
+# wolf, a boar, a bear, a sabertooth, a raptor and a wyvern) was deleted on 2026-12-07 (D-053):
+# its tamed creatures draw their own vanilla sprite at runtime (TamedCreatureMinion).
 #
 # Until now every one of them was drawn with a placeholder (the Summoner Soul icon, or one
 # shared skeleton), so a wolf, a golem and a drone were the same blob in play. Each family
 # has its own silhouette language, each member its own body and palette, and every sheet is
-# 4 frames stacked (Main.projFrames = 4): a run cycle for the pack, a flap for the wyvern, a
-# hover/flicker for spirits, a rotor blur and blinking lights for drones, a shamble for the
-# undead. All facing RIGHT (spriteDirection flips them), at Terraria's 2x2 pixel scale.
+# 4 frames stacked (Main.projFrames = 4): a hover/flicker for spirits, a rotor blur and
+# blinking lights for drones, a shamble for the undead. All facing RIGHT (spriteDirection flips
+# them), at Terraria's 2x2 pixel scale.
 # Measured off decoded vanilla minions for size only: 28-56 texture px a side, 3-8 frames.
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_summons.ps1
@@ -19,129 +21,9 @@ $summ = Join-Path $repoRoot "Content\Projectiles\Summoner"
 $necro = Join-Path $repoRoot "Content\Projectiles\Necromancer"
 
 # ---- shared motion tables (4 frames) -----------------------------------------------------
-$runF = @(3,1,-3,-1)      # front feet: forward, gathering, back, gathering
-$runB = @(-3,-1,3,-1)     # back feet, the opposite phase
-$bobT = @(0,-1,-1,0)      # the body lifts while the legs gather
 $hover = @(0,-1,0,1)      # a slow float
 
-# A four-legged runner. $s: body/head/legs/tail/ears spec; $f: frame. Far legs first (dark),
-# then tail and body, then near legs, then the head, so everything overlaps the vanilla way.
-function Quadruped($g,$f,$s){
-  $bob = $bobT[$f]
-  $fdx = $runF[$f]; $bdx = $runB[$f]
-  $lt = $s.legTop + $bob; $len = $s.legLen; $th = $s.legTh
-  $lift = 0.6
-  # far legs (the other side of the body), slightly behind and darker
-  Seg $g ($s.shoulder+1.5) $lt ($s.shoulder+1.5-$fdx*0.8) ($lt+$len-[Math]::Abs($fdx)*$lift) $th 'far'
-  Seg $g ($s.hip+1.5) $lt ($s.hip+1.5-$bdx*0.8) ($lt+$len-[Math]::Abs($bdx)*$lift) $th 'far'
-  if ($s.tail) { $t=$s.tail; Seg $g $t[0] ($t[1]+$bob) $t[2] ($t[3]+$bob+$s.tailBob*(($f % 2)*2-1)) $t[4] 'body' }
-  if ($s.tailTuft) { $t=$s.tailTuft; Ellipse $g $t[0] ($t[1]+$bob+$s.tailBob*(($f % 2)*2-1)) $t[2] $t[3] 'belly' }
-  $b=$s.body; Ellipse $g $b[0] ($b[1]+$bob) $b[2] $b[3] 'body'
-  if ($s.chest) { $c=$s.chest; Ellipse $g $c[0] ($c[1]+$bob) $c[2] $c[3] 'body' }
-  if ($s.belly) { $c=$s.belly; Ellipse $g $c[0] ($c[1]+$bob) $c[2] $c[3] 'belly' }
-  if ($s.mane) { Poly $g ($s.mane | ForEach-Object -Begin {$i=0} -Process { if ($i % 2 -eq 1) { $_+$bob } else { $_ }; $i++ }) 'dark' }
-  # near legs
-  Seg $g $s.shoulder $lt ($s.shoulder+$fdx) ($lt+$len-[Math]::Abs($fdx)*$lift) $th 'body'
-  Seg $g $s.hip $lt ($s.hip+$bdx) ($lt+$len-[Math]::Abs($bdx)*$lift) $th 'body'
-  if ($s.paws) { Px $g ($s.shoulder+$fdx+0.5) ($lt+$len-[Math]::Abs($fdx)*$lift+0.4) 'dark'; Px $g ($s.hip+$bdx+0.5) ($lt+$len-[Math]::Abs($bdx)*$lift+0.4) 'dark' }
-  # head
-  foreach ($e in $s.earsBack) { Poly $g ($e | ForEach-Object -Begin {$i=0} -Process { if ($i % 2 -eq 1) { $_+$bob } else { $_ }; $i++ }) 'far' }
-  $hd=$s.head; Ellipse $g $hd[0] ($hd[1]+$bob) $hd[2] $hd[3] 'body'
-  if ($s.muzzle) { $m=$s.muzzle; Ellipse $g $m[0] ($m[1]+$bob) $m[2] $m[3] $s.muzzleKey }
-  foreach ($e in $s.ears) { Poly $g ($e | ForEach-Object -Begin {$i=0} -Process { if ($i % 2 -eq 1) { $_+$bob } else { $_ }; $i++ }) 'body' }
-  if ($s.earsInner) { foreach ($p in $s.earsInner) { Px $g $p[0] ($p[1]+$bob) 'belly' } }
-  if ($s.nose) { Px $g $s.nose[0] ($s.nose[1]+$bob) 'dark' }
-  if ($s.mouth) { $m=$s.mouth; Seg $g $m[0] ($m[1]+$bob) $m[2] ($m[3]+$bob) 0.8 'dark' }
-  Px $g $s.eye[0] ($s.eye[1]+$bob) 'eye'
-  if ($s.extra) { & $s.extra $g $f $bob }
-}
-
 $creatures = @(
- # ============================== THE PACK (Beast Tamer) ==================================
- @{ n='WolfMinion'; dir=$summ; w=22; h=16; outline='161A22'
-    pal=@{ body=(Tone '6E7A8A'); far=(Tone '4A5462' 0.2 0.3); belly=(Tone 'B0B8C2' 0.3 0.25); dark='2A2E36'; eye='F0B030' }
-    draw={ param($g,$f) Quadruped $g $f @{
-      body=@(10.5,8,6.5,3.2); chest=@(14.5,8.4,3,3); belly=@(10.5,9.6,4.8,1.4)
-      head=@(17.5,5.6,3,2.6); muzzle=@(20.2,6.4,1.9,1.3); muzzleKey='belly'; nose=@(21.5,6); mouth=@(19.5,7.4,21,7.4)
-      ears=@(,@(16,4,17.2,0.6,18.4,3.6)); earsBack=@(,@(18.2,3.6,19.2,1.4,20,3.8)); earsInner=@(,@(17.2,2.6))
-      eye=@(18.6,5); shoulder=14.5; hip=7; legTop=9.5; legLen=5.5; legTh=1.6; paws=$true
-      tail=@(4.5,7.2,1.6,4.2,2.0); tailBob=0.6; tailTuft=@(1.8,4.0,1.6,1.3) } } },
- @{ n='BoarMinion'; dir=$summ; w=24; h=17; outline='1E1410'
-    pal=@{ body=(Tone '7A4A32'); far=(Tone '52301E' 0.2 0.3); belly=(Tone 'C89078' 0.3 0.25); dark='2E1A12'; eye='E04040'; tusk='F4ECD4' }
-    draw={ param($g,$f) Quadruped $g $f @{
-      body=@(11,9.2,7.8,4.4); chest=@(16,9.6,4,4.2); belly=@(11,11.4,5.5,1.6)
-      head=@(18.8,8.2,3.8,3.4); muzzle=@(22,9.2,1.7,1.3); muzzleKey='belly'; nose=@(23,9); mouth=@(21,10.4,22.4,10.4)
-      ears=@(,@(16.6,5.4,17.6,3.2,18.8,5.6)); earsBack=@(); earsInner=@()
-      mane=@(5,5.6,7,4.4,8.5,5.4,10,4.2,11.5,5.2,13,4.2,14.5,5.4,16,4.6,17,5.8,14,6.4,8,6.4)
-      eye=@(19.8,7.4); shoulder=15.5; hip=8; legTop=12; legLen=4.4; legTh=1.8; paws=$true
-      tail=@(3.6,7.4,1.4,5.2,1.0); tailBob=0.5
-      extra={ param($g,$f,$bob) Seg $g 20.6 (10.4+$bob) 20.2 (12.2+$bob) 1.0 'tusk'; Seg $g 22.2 (10.6+$bob) 22.8 (12+$bob) 0.9 'tusk' } } } },
- @{ n='BearMinion'; dir=$summ; w=26; h=23; outline='16100A'
-    pal=@{ body=(Tone '5A3A24'); far=(Tone '3E2818' 0.2 0.3); belly=(Tone 'A08058' 0.3 0.25); dark='1E140C'; eye='F0C040'; tusk='EAE2D2' }
-    draw={ param($g,$f) Quadruped $g $f @{
-      body=@(12,12.5,8.4,6.2); chest=@(18,12.6,4.6,5.6); belly=@(12,15.4,5.5,2.2)
-      head=@(20,7.2,4.2,3.6); muzzle=@(23.2,8.4,2.1,1.6); muzzleKey='belly'; nose=@(24.6,8); mouth=@(22.4,9.6,24,9.6)
-      ears=@(@(16.6,5.2,17.2,3,18.8,4.4),@(20.6,4.2,22,2.8,22.8,4.8)); earsBack=@(); earsInner=@(@(17.4,4),@(21.6,3.8))
-      eye=@(21.2,6.4); shoulder=17.5; hip=8.5; legTop=16; legLen=6.2; legTh=3; paws=$false
-      # the claws, only under a paw that is down: on the frame where the legs lift they hung in the air (2026-12-05)
-      extra={ param($g,$f,$bob) $fdx=$runF[$f]; $bdx=$runB[$f]; foreach ($p in @(@((17.5+$fdx),22.2),@((8.5+$bdx),22.2))) { foreach ($dx in -1,1) { $cx=[int][Math]::Floor($p[0]+$dx); if ((At $g $cx 21) -ne '') { Px $g $cx $p[1] 'tusk' } } } } } } },
- @{ n='SabertoothMinion'; dir=$summ; w=25; h=17; outline='2A1A0A'
-    pal=@{ body=(Tone 'C08A46'); far=(Tone '8A6030' 0.2 0.3); belly=(Tone 'DCB878' 0.25 0.2); dark='4A2E14'; eye='60E060'; tusk='FFFFFF' }
-    draw={ param($g,$f) Quadruped $g $f @{
-      body=@(11,9,7.4,3.6); chest=@(15.5,9.2,3.4,3.4); belly=@(12,11.2,4,0.9)
-      head=@(18.8,6.4,3.6,3); muzzle=@(21.6,7.6,1.9,1.4); muzzleKey='belly'; nose=@(23,7.2); mouth=@(20.6,8.8,22.4,8.8)
-      ears=@(,@(16.4,4.6,17.4,2.4,18.6,4.6)); earsBack=@(,@(19,4.4,20,2.8,20.8,4.8)); earsInner=@(,@(17.4,4))
-      eye=@(19.8,5.8); shoulder=15.5; hip=7.5; legTop=10.5; legLen=5.5; legTh=1.8; paws=$true
-      tail=@(4,8,0.8,3.2,1.4); tailBob=0.8
-      extra={ param($g,$f,$bob) Seg $g 20.8 (9+$bob) 20.6 (12+$bob) 1.0 'tusk'; Seg $g 22.4 (9+$bob) 22.6 (11.6+$bob) 1.0 'tusk'
-        foreach ($p in @(@(8,9.6),@(11.5,10.2),@(14.5,9.4))) { Px $g $p[0] ($p[1]+$bob) 'dark' } } } } },
- @{ n='RaptorMinion'; dir=$summ; w=24; h=19; outline='0E1A0C'
-    pal=@{ body=(Tone '4E8A3E'); far=(Tone '32602A' 0.2 0.3); belly=(Tone 'C8C890' 0.3 0.25); dark='1C3418'; eye='F0E040'; tusk='FFFFFF' }
-    draw={ param($g,$f)
-      $bob=$bobT[$f]; $fdx=$runF[$f]; $bdx=$runB[$f]
-      # far leg: thigh then shin, one phase behind the near leg
-      Seg $g 12 (11.5+$bob) (13.2-$bdx*0.5) (14.4+$bob) 2.2 'far'; Seg $g (13.2-$bdx*0.5) (14.4+$bob) (12.6-$bdx) (18+$bob-[Math]::Abs($bdx)*0.3) 1.4 'far'
-      # tail, body, neck, head
-      Poly $g @(6,(8+$bob),6.5,(11+$bob),0.5,(9.6+$bob-$fdx*0.15),0.2,(8.4+$bob-$fdx*0.15)) 'body'
-      Ellipse $g 11 (9.6+$bob) 6 3.1 'body'
-      Ellipse $g 11.4 (11.2+$bob) 4 1.4 'belly'
-      Seg $g 15.4 (8.4+$bob) 17.8 (4+$bob) 2.6 'body'
-      Ellipse $g 19.2 (3.4+$bob) 3.6 1.9 'body'
-      Poly $g @(19,(4.4+$bob),23,(4.2+$bob),22,(6+$bob),19.6,(5.6+$bob)) 'belly'   # jaw
-      Px $g 21.4 (5.4+$bob) 'tusk'; Px $g 20.2 (5.6+$bob) 'tusk'
-      Px $g 20 (3+$bob) 'eye'
-      # near leg with a knee, foot claws
-      Seg $g 10 (11.5+$bob) (11.4+$fdx*0.5) (14.6+$bob) 2.4 'body'; Seg $g (11.4+$fdx*0.5) (14.6+$bob) (11+$fdx) (18.2+$bob-[Math]::Abs($fdx)*0.3) 1.5 'body'
-      Px $g (11.6+$fdx) (18.3+$bob-[Math]::Abs($fdx)*0.3) 'tusk'
-      # small arms
-      Seg $g 14.6 (9.6+$bob) (16.4+$fdx*0.2) (11.2+$bob) 1.1 'body'
-      # stripes down the back
-      foreach ($x in @(8,10.5,13)) { Seg $g $x (7+$bob) ($x+0.6) (8.6+$bob) 0.9 'dark' } } },
- @{ n='WyvernMinion'; dir=$summ; w=28; h=22; outline='120E24'
-    pal=@{ body=(Tone '4A3A8A'); far=(Tone '30265A' 0.2 0.3); belly=(Tone '8A7AC0' 0.3 0.25); wing=(Tone 'A02A4A' 0.28 0.35); dark='1A1030'; eye='F0F060'; tusk='E8E0D0' }
-    draw={ param($g,$f)
-      $bob=$hover[$f]*0.5
-      $wy=@(0.5,4,8.5,4)[$f]                 # wing tip: up, mid, down, mid
-      # far wing (behind the body)
-      Poly $g @(15,(9+$bob),9,($wy+$bob),4.5,($wy+2.5+$bob),9.5,(8.5+$bob),13,(10+$bob)) 'far'
-      # tail and body
-      Seg $g 7 (12+$bob) 1.2 (15.5+$bob+$hover[$f]*0.4) 1.8 'body'
-      Poly $g @(1.6,(14+$bob),0,(12.6+$bob),0.2,(17.6+$bob)) 'wing'
-      Ellipse $g 13 (12.2+$bob) 7.2 3.6 'body'
-      Ellipse $g 13.4 (13.8+$bob) 5 1.5 'belly'
-      # legs tucked
-      Seg $g 10 (15+$bob) 9.2 (17.6+$bob) 1.4 'far'; Seg $g 15 (15+$bob) 15.6 (17.8+$bob) 1.4 'body'
-      # neck and head
-      Seg $g 18.4 (10.6+$bob) 22.4 (5.4+$bob) 3 'body'
-      Ellipse $g 23.6 (4.4+$bob) 3.4 2.2 'body'
-      Poly $g @(24,(5.2+$bob),27.6,(5.4+$bob),26.4,(6.6+$bob),23.6,(6.4+$bob)) 'belly'
-      Seg $g 22.4 (2.8+$bob) 20.6 (0.6+$bob) 1.2 'tusk'; Seg $g 24 (2.4+$bob) 23.2 (0.4+$bob) 1.0 'tusk'
-      Px $g 24.4 (3.6+$bob) 'eye'; Px $g 26.2 (5.8+$bob) 'tusk'
-      # near wing: membrane and its leading bone
-      Poly $g @(13,(9.4+$bob),8,($wy+1+$bob),3,($wy+4+$bob),8.5,(9.4+$bob),11.5,(10.6+$bob)) 'wing'
-      Seg $g 13.4 (9.4+$bob) 4.2 ($wy+2.2+$bob) 1.5 'body'
-      Seg $g 8.4 ($wy+1.6+$bob) 6 (7.4+$bob) 0.9 'dark' } },
-
  # ============================== THE LEGION (Advanced Summoner) =========================
  @{ n='WispMinion'; dir=$summ; w=11; h=12; outline='5A2A9A'
     pal=@{ flame=(Tone 'B070FF' 0.3 0.3); core='F0E0FF'; eye='FFFFFF' }; noRim=@('core')

@@ -1,0 +1,517 @@
+using System;
+using System.IO;
+
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ID;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+
+using ETERNIA;
+using Eternia.Content.Players;
+using Eternia.Content.Souls;
+using Eternia.Content.Taming;
+using Eternia.Content.UI;
+
+namespace Eternia.Content.Globals
+{
+    // A creature being tamed (D-053, docs/beast-tamer-taming.md section 1, rule 3). A whip strike
+    // from a Summoner who carries its food leaves a weakened creature SUBDUED: it falls, stops
+    // fighting and cannot die, and a taming bar appears under it. Its tamer feeds it (with the
+    // food in hand, click it: BeastTamingPlayer) and each meal is digested into the bar. Every hit
+    // it takes costs bar and quality. Full bar: it leaves without loot and joins the tamer's
+    // Stable. If the time runs out, or its tamer leaves, it wakes and fights again. No luck.
+    //
+    // Multiplayer (D-037): the SERVER writes all of this. The tamer's client asks with a packet
+    // (TameSubdue, TameFeed); the state rides SendExtraAI; the server tells the tamer the result
+    // (TameResult). Every client runs the same fall and digestion between syncs.
+    public class TamingGlobalNPC : GlobalNPC
+    {
+        public override bool InstancePerEntity => true;
+
+        public override bool AppliesToEntity(NPC entity, bool lateInstantiation) =>
+            lateInstantiation && TameSpeciesRegistry.IndexOfType(entity.type) >= 0;
+
+        public bool Subdued;
+        public int Tamer = -1;
+        public int Timer;
+
+        // The taming bar (0-1) and what has been eaten but not yet digested into it.
+        public float Progress;
+        public float Pending;
+
+        // 100 = never hit while down. Half of it becomes the tame's quality.
+        public int Clean = 100;
+        public bool PerfectMeal;
+
+        public static TamingGlobalNPC Of(NPC npc) =>
+            npc.active && npc.TryGetGlobalNPC(out TamingGlobalNPC taming) ? taming : null;
+
+        // The subdued creature of this player under the cursor, in reach, that eats this item.
+        public static NPC FindFeedTarget(Player player, int itemType)
+        {
+            Point mouse = Main.MouseWorld.ToPoint();
+            float range = TamingRules.FeedRange * TamingRules.FeedRange;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+                TamingGlobalNPC taming = Of(npc);
+
+                if (taming == null || !taming.Subdued || taming.Tamer != player.whoAmI ||
+                    Vector2.DistanceSquared(player.Center, npc.Center) > range)
+                {
+                    continue;
+                }
+
+                Rectangle box = npc.Hitbox;
+                box.Inflate(TamingRules.FeedReach, TamingRules.FeedReach);
+
+                TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+
+                if (box.Contains(mouse) && species != null && TameFood.Accepts(species.Diet, itemType))
+                {
+                    return npc;
+                }
+            }
+
+            return null;
+        }
+
+        // --- Who can subdue -------------------------------------------------------------------
+
+        // Any Summoner tames the creatures from before the Wall; the hardmode mythic ones are the
+        // Beast Tamer's (D-014, D-053 rule 4).
+        public static bool CanTame(Player player, TameSpecies species)
+        {
+            var soul = player.GetModPlayer<EterniaPlayer>();
+
+            if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner)
+            {
+                return false;
+            }
+
+            return !species.TamerOnly || player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer();
+        }
+
+        // Would this strike of the local player's subdue it? A whip, a Summoner, its food in the
+        // bag and room in the Stable. Carrying the food is the intent: a Summoner who only wants
+        // to kill bats keeps killing them.
+        private bool StrikeCanSubdue(NPC npc, Projectile projectile, out TameSpecies species)
+        {
+            species = null;
+
+            if (Subdued || projectile.owner != Main.myPlayer ||
+                !ProjectileID.Sets.IsAWhip[projectile.type])
+            {
+                return false;
+            }
+
+            Player player = Main.player[projectile.owner];
+            species = TameSpeciesRegistry.ByType(npc.type);
+
+            return species != null && CanTame(player, species);
+        }
+
+        public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
+        {
+            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species))
+            {
+                return;
+            }
+
+            Player player = Main.player[projectile.owner];
+
+            // The subduing strike never kills: it leaves the creature at 1 life at least, so a
+            // tiny bat can be taken with one lash.
+            if (TameFood.Carries(player, species.Diet) &&
+                !player.GetModPlayer<BeastTamingPlayer>().StableFull)
+            {
+                modifiers.SetMaxDamage(Math.Max(1, npc.life - 1));
+            }
+        }
+
+        public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
+        {
+            if (!StrikeCanSubdue(npc, projectile, out TameSpecies species) || npc.life <= 0)
+            {
+                return;
+            }
+
+            Player player = Main.player[projectile.owner];
+            var taming = player.GetModPlayer<BeastTamingPlayer>();
+            bool weak = npc.life <= npc.lifeMax * TamingRules.SubdueLife;
+            bool fed = TameFood.Carries(player, species.Diet);
+
+            if (!fed)
+            {
+                // Only teach the diet when it was weak enough: a Summoner farming bats without
+                // food is not told about taming on every lash.
+                if (weak)
+                {
+                    taming.Hint(npc, $"bring {TameFood.DietName(species.Diet)} to tame it");
+                }
+
+                return;
+            }
+
+            if (!weak)
+            {
+                taming.Hint(npc, "weaken it to tame!");
+                return;
+            }
+
+            if (taming.StableFull)
+            {
+                taming.Hint(npc, "your stable is full");
+                return;
+            }
+
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                StartSubdue(npc, player.whoAmI);
+            }
+            else
+            {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)EterniaMessageType.TameSubdue);
+                packet.Write((short)npc.whoAmI);
+                packet.Send();
+            }
+        }
+
+        // --- What the server (or singleplayer) decides -----------------------------------------
+
+        public static void StartSubdue(NPC npc, int tamer)
+        {
+            TamingGlobalNPC taming = Of(npc);
+
+            if (taming == null || taming.Subdued || npc.life <= 0)
+            {
+                return;
+            }
+
+            taming.Subdued = true;
+            taming.Tamer = tamer;
+            taming.Timer = TamingRules.SubdueTicks;
+            taming.Progress = 0f;
+            taming.Pending = 0f;
+            taming.Clean = 100;
+            taming.PerfectMeal = false;
+            npc.netUpdate = true;
+
+            if (!Main.dedServ)
+            {
+                OnSubduedVisual(npc);
+            }
+        }
+
+        // A meal from the tamer. False when it does not eat that, or is not theirs.
+        public static bool Feed(NPC npc, int player, int itemType)
+        {
+            TamingGlobalNPC taming = Of(npc);
+            TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+
+            if (taming == null || species == null || !taming.Subdued || taming.Tamer != player ||
+                !TameFood.Accepts(species.Diet, itemType, out bool perfect))
+            {
+                return false;
+            }
+
+            float room = 1f - taming.Progress;
+
+            if (perfect)
+            {
+                taming.PerfectMeal = true;
+                taming.Pending = room;
+            }
+            else
+            {
+                taming.Pending = Math.Min(taming.Pending + 1f / species.FoodNeeded, room);
+            }
+
+            npc.netUpdate = true;
+            return true;
+        }
+
+        private void Wake(NPC npc)
+        {
+            Subdued = false;
+            Tamer = -1;
+            Progress = 0f;
+            Pending = 0f;
+            RestoreBody(npc);
+            npc.netUpdate = true;
+
+            if (!Main.dedServ)
+            {
+                CombatText.NewText(npc.Hitbox, new Color(230, 120, 90), "it woke up!");
+            }
+        }
+
+        // Full bar: the creature leaves the fight WITHOUT loot and joins its tamer's Stable.
+        private void Complete(NPC npc)
+        {
+            int speciesIndex = TameSpeciesRegistry.IndexOfType(npc.type);
+            TameSpecies species = TameSpeciesRegistry.Get(speciesIndex);
+            int tamer = Tamer;
+
+            Subdued = false;
+
+            if (species == null || tamer < 0 || tamer >= Main.maxPlayers)
+            {
+                return;
+            }
+
+            EterniaGlobalNPC.EnemyRarity rarity =
+                npc.TryGetGlobalNPC(out EterniaGlobalNPC eternia) ? eternia.rarity : EterniaGlobalNPC.EnemyRarity.Common;
+
+            int quality = TamingRules.Quality(Clean, PerfectMeal, rarity);
+            int look = species.LookFor(npc);
+            Vector2 where = npc.Center;
+
+            npc.life = 0;
+            npc.active = false;
+
+            if (Main.netMode == NetmodeID.Server)
+            {
+                NetMessage.SendData(MessageID.SyncNPC, number: npc.whoAmI);
+
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)EterniaMessageType.TameResult);
+                packet.Write((byte)speciesIndex);
+                packet.Write(look);
+                packet.Write((byte)quality);
+                packet.WriteVector2(where);
+                packet.Send(toClient: tamer);
+            }
+            else
+            {
+                Main.player[tamer].GetModPlayer<BeastTamingPlayer>()
+                    .ReceiveTame(speciesIndex, look, quality, where);
+            }
+        }
+
+        // --- While it is down -----------------------------------------------------------------
+
+        public override bool PreAI(NPC npc)
+        {
+            if (!Subdued)
+            {
+                return true;
+            }
+
+            // It falls and lies still: no AI, gravity, no flying through walls.
+            npc.noGravity = false;
+            npc.noTileCollide = false;
+
+            // No minion goes for it (yours would cost the bar); a whip still reaches it.
+            npc.chaseable = false;
+            npc.velocity.X *= 0.9f;
+            npc.rotation *= 0.9f;
+
+            if (Timer > 0)
+            {
+                Timer--;
+            }
+
+            if (Pending > 0f)
+            {
+                TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+                float rate = PerfectMeal || species == null
+                    ? 1f / TamingRules.MealTicks
+                    : 1f / (species.FoodNeeded * TamingRules.MealTicks);
+                float step = Math.Min(Pending, rate);
+
+                Progress += step;
+                Pending -= step;
+            }
+
+            if (Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                if (Progress >= 0.999f)
+                {
+                    Complete(npc);
+                    return false;
+                }
+
+                bool tamerGone = Tamer < 0 || Tamer >= Main.maxPlayers ||
+                    !Main.player[Tamer].active || Main.player[Tamer].dead;
+
+                if (Timer <= 0 || tamerGone)
+                {
+                    Wake(npc);
+                    return false;
+                }
+
+                // Keep the other screens' bars honest while it digests.
+                if (Pending > 0f && Timer % 30 == 0)
+                {
+                    npc.netUpdate = true;
+                }
+            }
+
+            if (!Main.dedServ && Timer % 45 == 0)
+            {
+                Dust dust = Dust.NewDustPerfect(
+                    npc.Top + new Vector2(Main.rand.NextFloat(-8f, 8f), -4f), DustID.GoldFlame,
+                    new Vector2(0f, -0.8f), 120, default, 0.9f);
+                dust.noGravity = true;
+            }
+
+            return false;
+        }
+
+        // Back to how the game made it (the AI it skipped while down set these every tick, and
+        // some never do: a bat's gravity is only switched off in its defaults).
+        private static void RestoreBody(NPC npc)
+        {
+            if (ContentSamples.NpcsByNetId.TryGetValue(npc.netID, out NPC sample))
+            {
+                npc.noGravity = sample.noGravity;
+                npc.noTileCollide = sample.noTileCollide;
+                npc.chaseable = sample.chaseable;
+            }
+        }
+
+        private static void OnSubduedVisual(NPC npc)
+        {
+            CombatText.NewText(npc.Hitbox, new Color(255, 200, 90), "SUBDUED");
+
+            for (int i = 0; i < 14; i++)
+            {
+                Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.GoldFlame, 0f, -1.5f, 100, default, 1.2f);
+                dust.noGravity = true;
+            }
+        }
+
+        public override bool CanHitPlayer(NPC npc, Player target, ref int cooldownSlot) => !Subdued;
+
+        public override bool CanHitNPC(NPC npc, NPC target) => !Subdued;
+
+        // Down, it cannot die: it is yours to tame or to leave.
+        public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
+        {
+            if (Subdued)
+            {
+                modifiers.SetMaxDamage(Math.Max(1, npc.life - 1));
+            }
+        }
+
+        public override bool CheckDead(NPC npc)
+        {
+            if (Subdued)
+            {
+                npc.life = 1;
+                return false;
+            }
+
+            return true;
+        }
+
+        // Every hit while it is down costs the bar and the quality (rule 3).
+        public override void HitEffect(NPC npc, NPC.HitInfo hit)
+        {
+            if (!Subdued || Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            Progress = Math.Max(0f, Progress - TamingRules.HitBarLoss);
+            Clean = Math.Max(0, Clean - TamingRules.HitCleanLoss);
+            npc.netUpdate = true;
+        }
+
+        // --- Sync -----------------------------------------------------------------------------
+
+        public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter)
+        {
+            bitWriter.WriteBit(Subdued);
+
+            if (Subdued)
+            {
+                bitWriter.WriteBit(PerfectMeal);
+                binaryWriter.Write((byte)Tamer);
+                binaryWriter.Write((short)Timer);
+                binaryWriter.Write(Progress);
+                binaryWriter.Write(Pending);
+                binaryWriter.Write((byte)Clean);
+            }
+        }
+
+        public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader)
+        {
+            bool was = Subdued;
+
+            Subdued = bitReader.ReadBit();
+
+            if (Subdued)
+            {
+                PerfectMeal = bitReader.ReadBit();
+                Tamer = binaryReader.ReadByte();
+                Timer = binaryReader.ReadInt16();
+                Progress = binaryReader.ReadSingle();
+                Pending = binaryReader.ReadSingle();
+                Clean = binaryReader.ReadByte();
+
+                if (!was)
+                {
+                    OnSubduedVisual(npc);
+                }
+            }
+            else if (was)
+            {
+                Tamer = -1;
+                Progress = 0f;
+                Pending = 0f;
+                RestoreBody(npc);
+
+                if (npc.active && npc.life > 0)
+                {
+                    CombatText.NewText(npc.Hitbox, new Color(230, 120, 90), "it woke up!");
+                }
+            }
+        }
+
+        // --- The bar under it -------------------------------------------------------------------
+
+        public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (!Subdued || !npc.active)
+            {
+                return;
+            }
+
+            // Under the creature: the rarity badge sits above it.
+            const int width = 64;
+            const int height = 12;
+            Vector2 anchor = npc.Bottom - screenPos + new Vector2(0f, 10f);
+            var bar = new Rectangle((int)anchor.X - width / 2, (int)anchor.Y, width, height);
+
+            Color accent = PerfectMeal ? new Color(255, 215, 90) : new Color(120, 220, 120);
+            EterniaUI.DrawProgressBar(spriteBatch, bar, Progress, accent, "");
+
+            // The time left before it wakes, a thin line beneath.
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            int left = (int)(width * Math.Clamp(Timer / (float)TamingRules.SubdueTicks, 0f, 1f));
+            spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, width, 2), Color.Black * 0.6f);
+            spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, left, 2), new Color(230, 120, 90));
+
+            // The tamer is told what it eats until the first meal.
+            if (Tamer == Main.myPlayer && Progress <= 0f && Pending <= 0f)
+            {
+                TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+
+                if (species != null)
+                {
+                    string text = $"feed: {TameFood.DietName(species.Diet)}";
+                    Vector2 size = FontAssets.MouseText.Value.MeasureString(text) * 0.62f;
+                    EterniaUI.DrawText(spriteBatch, text, new Vector2(anchor.X - size.X / 2f, bar.Bottom + 6), Color.White, 0.62f);
+                }
+            }
+        }
+    }
+}

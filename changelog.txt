@@ -1,4 +1,4 @@
-0.10 -- the Energy Gunner and the Advanced Summoner are finished, and every promotion weapon shows its own picture
+0.10 -- the Energy Gunner and the Advanced Summoner are finished, the Beast Tamer learns to tame, and every promotion weapon shows its own picture
 
 - THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
   fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
@@ -31,13 +31,22 @@
   service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
   Gunslinger's. A save that bought it keeps it under the new name.
-- SEVENTEEN EFFECTS THAT DID NOTHING TO FOES NOW WORK. They were player-only effects, which an
+- TWELVE EFFECTS THAT DID NOTHING TO FOES NOW WORK. They were player-only effects, which an
   enemy ignores: the icon showed over the foe and nothing happened. The Glacial Shield's aura and
   the Virtuoso's Re-Mi-Re slow; the Frostpiercer chills, and its Perfect Shot freezes; the Beast
-  Tamer's bear and boar slow, and its raptor, sabertooth, wyvern and three whips open a real
-  wound (6 damage a second); the Tech Summoner's Tesla and Omega drones and the Omega whip
+  Tamer's Bloodfang, Feral and Savage whips open a real wound (6 damage a second); the Tech Summoner's Tesla and Omega drones and the Omega whip
   electrify (8 defense off for every hit); the Advanced Summoner's Construct slows and its
   Sentinel electrifies.
+- THE BEAST TAMER LEARNS TO TAME, its first step (the subclass is still unfinished). Any
+  Summoner can tame fifteen kinds of creature before the Wall of Flesh: slimes, demon eyes, four
+  kinds of bat, wall creepers, antlion chargers, vultures, snow flinxes, hornets, sharks, crabs,
+  eaters of souls and crimeras. Carry the food it eats (meat, fruit, insects or fish), bring it
+  under 20% of its life and lash it with a whip: it lies SUBDUED for 30 s, harmless. Click it with
+  its food in hand to feed it; a gold critter, a Golden Carp or a Golden Delight fills it at once.
+- Tamed, it joins your STABLE with a QUALITY from 0 to 100 (a clean taming, a perfect meal, a
+  rarer creature) and fights as itself, with its own picture. The TAMER'S WHISTLE calls them, as
+  many as your minion slots hold. The six old beasts went back to the wild: their totems are
+  keepsakes now.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

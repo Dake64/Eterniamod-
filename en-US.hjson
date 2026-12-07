@@ -24,7 +24,7 @@ Mods: {
 
 			BeastMinionBuff: {
 				DisplayName: Beast Pack
-				Description: A beast fights at your side.
+				Description: Your tamed creatures fight at your side.
 			}
 
 			DroneMinionBuff: {
@@ -1627,8 +1627,8 @@ Mods: {
 				DisplayName: Wolf Fang Totem
 				Tooltip:
 					'''
-					Summons a swift wolf to hunt at your side.
-					Earned by taming a Wolf.
+					A keepsake of the old pack: the wolf went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
 					'''
 			}
 
@@ -1636,8 +1636,8 @@ Mods: {
 				DisplayName: Boarhide Totem
 				Tooltip:
 					'''
-					Summons a bulky boar that bodyslams and slows foes.
-					Earned by taming a Granite Golem.
+					A keepsake of the old pack: the boar went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
 					'''
 			}
 
@@ -1645,8 +1645,8 @@ Mods: {
 				DisplayName: Raptor Talon
 				Tooltip:
 					'''
-					Summons a blistering raptor whose bites make foes bleed.
-					Earned by taming a Giant Flying Fox.
+					A keepsake of the old pack: the raptor went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
 					'''
 			}
 
@@ -1654,8 +1654,8 @@ Mods: {
 				DisplayName: Ursine Totem
 				Tooltip:
 					'''
-					Summons a hulking bear bruiser.
-					Earned by taming a Unicorn.
+					A keepsake of the old pack: the bear went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
 					'''
 			}
 
@@ -1663,8 +1663,8 @@ Mods: {
 				DisplayName: Sabertooth Fang
 				Tooltip:
 					'''
-					Summons a savage sabertooth: bleeding bites that feed you life.
-					Earned by taming a Werewolf.
+					A keepsake of the old pack: the sabertooth went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
 					'''
 			}
 
@@ -1672,8 +1672,18 @@ Mods: {
 				DisplayName: Wyrmcaller
 				Tooltip:
 					'''
-					The apex staff. Summons a soaring wyvern -- speed and deep bleeds.
-					Earned by taming a Wyvern.
+					A keepsake of the old pack: the wyvern went back to the wild.
+					It summons nothing now. Tame creatures and call them with the Tamer's Whistle.
+					'''
+			}
+
+			TamerWhistle: {
+				DisplayName: Tamer's Whistle
+				Tooltip:
+					'''
+					Calls your tamed creatures, newest first, as many as your minion slots hold
+					Small creatures take half a slot; large ones, two
+					To tame: weaken a creature, carry its food, lash it with a whip, then click it with the food in hand
 					'''
 			}
 
@@ -3145,12 +3155,7 @@ Mods: {
 			FusionWhipProjectile.DisplayName: Fusion Whip Projectile
 			TechWhipProjectile.DisplayName: Tech Whip Projectile
 			TrainingWhipProjectile.DisplayName: Training Whip Projectile
-			WolfMinion.DisplayName: Wolf
-			BoarMinion.DisplayName: Boar
-			RaptorMinion.DisplayName: Raptor
-			BearMinion.DisplayName: Bear
-			SabertoothMinion.DisplayName: Sabertooth
-			WyvernMinion.DisplayName: Wyvern
+			TamedCreatureMinion.DisplayName: Tamed Creature
 			EnergyChainBolt.DisplayName: Energy Chain Bolt
 			EnergyHomingBolt.DisplayName: Energy Homing Bolt
 			EnergyPlasmaBolt.DisplayName: Energy Plasma Bolt

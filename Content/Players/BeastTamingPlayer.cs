@@ -1,53 +1,106 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 using ETERNIA;
-using Eternia.Content.Souls;
+using Eternia.Content.Buffs;
+using Eternia.Content.Globals;
+using Eternia.Content.Items.Weapons.Summoner;
+using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Taming;
 
 namespace Eternia.Content.Players
 {
-    // The Beast Tamer earns its pack by TAMING, not crafting. Weaken a tameable creature to low
-    // health, then strike it with a whip: there is a chance to tame it, which permanently unlocks
-    // that beast (and hands you its summoning staff). Works for any Summoner, so a future Beast
-    // Tamer can start collecting before promotion.
+    // The tamer's side of taming (D-053, docs/beast-tamer-taming.md). The creature's side (the
+    // subdued state, the bar, the hits) is TamingGlobalNPC. Here: the Stable (every creature you
+    // tamed, saved with the player), feeding (with its food in hand, click your subdued creature)
+    // and the arrival of a fresh tame. Any Summoner tames the creatures from before the Wall.
+    //
+    // Until 2026-12-07 a whip strike on a weakened creature had a 30-90% CHANCE to tame one of six
+    // beasts drawn by the mod and handed you a staff. That list ("TamedBeasts") is not loaded any
+    // more: those beasts went back to the wild and the player is told once.
     public class BeastTamingPlayer : ModPlayer
     {
-        // Below this fraction of max health, a creature can be tamed instead of killed.
-        private const float TameHealthThreshold = 0.15f;
+        public List<TamedCreature> Stable = new List<TamedCreature>();
 
-        // Chance when barely under the threshold ... when nearly dead. Weakening a creature
-        // more makes it far likelier to tame, so precise play is rewarded.
-        private const float MinTameChance = 0.30f;
-        private const float MaxTameChance = 0.90f;
-
-        public List<string> TamedBeasts = new List<string>();
-
+        private int nextId = 1;
         private int hintCooldown;
+        private bool oldBeastsReleased;
 
-        public bool IsTamed(string id) => TamedBeasts.Contains(id);
+        public bool StableFull => Stable.Count >= TamingRules.MaxStable;
 
-        public int TamedCount => TamedBeasts.Count;
+        public int StableCount => Stable.Count;
 
-        public int TameableCount => BeastTameRegistry.Entries.Length;
+        public TamedCreature FindCreature(int id)
+        {
+            foreach (TamedCreature creature in Stable)
+            {
+                if (creature.Id == id)
+                {
+                    return creature;
+                }
+            }
+
+            return null;
+        }
 
         public override void SaveData(TagCompound tag)
         {
-            tag["TamedBeasts"] = TamedBeasts;
+            var list = new List<TagCompound>();
+
+            foreach (TamedCreature creature in Stable)
+            {
+                list.Add(creature.Save());
+            }
+
+            tag["Stable"] = list;
+            tag["StableNextId"] = nextId;
         }
 
         public override void LoadData(TagCompound tag)
         {
-            if (tag.ContainsKey("TamedBeasts"))
+            Stable = new List<TamedCreature>();
+
+            if (tag.ContainsKey("Stable"))
             {
-                TamedBeasts = tag.GetList<string>("TamedBeasts").ToList();
+                foreach (TagCompound entry in tag.GetList<TagCompound>("Stable"))
+                {
+                    TamedCreature creature = TamedCreature.Load(entry);
+
+                    if (creature != null)
+                    {
+                        Stable.Add(creature);
+                        nextId = System.Math.Max(nextId, creature.Id + 1);
+                    }
+                }
+            }
+
+            if (tag.ContainsKey("StableNextId"))
+            {
+                nextId = System.Math.Max(nextId, tag.GetInt("StableNextId"));
+            }
+
+            // The old six beasts (before 2026-12-07). Not kept: the player is told once.
+            oldBeastsReleased =
+                tag.ContainsKey("TamedBeasts") && tag.GetList<string>("TamedBeasts").Count > 0;
+        }
+
+        public override void OnEnterWorld()
+        {
+            if (oldBeastsReleased)
+            {
+                oldBeastsReleased = false;
+                Main.NewText(
+                    "Your old beasts went back to the wild. Tame creatures now: weaken one, carry its " +
+                    "food, lash it with a whip and feed it.", new Color(255, 190, 110));
             }
         }
 
@@ -59,131 +112,214 @@ namespace Eternia.Content.Players
             }
         }
 
-        public override void OnHitNPCWithProj(
-            Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        // A floating word over a creature, for the local player only, at most every 2 seconds.
+        public void Hint(NPC npc, string text) => Hint(npc.Hitbox, text);
+
+        public void Hint(Rectangle where, string text)
+        {
+            if (Player.whoAmI != Main.myPlayer || hintCooldown > 0)
+            {
+                return;
+            }
+
+            CombatText.NewText(where, new Color(220, 210, 140), text);
+            hintCooldown = 120;
+        }
+
+        // --- Feeding ------------------------------------------------------------------------------
+
+        // With its food in hand, click your subdued creature. Input runs before the item is used,
+        // so the meal is spent here and TamingFoodGlobalItem stops the fruit being eaten or the
+        // bunny being released.
+        public override void ProcessTriggers(TriggersSet triggersSet)
+        {
+            if (!Main.mouseLeft || !Main.mouseLeftRelease || Player.mouseInterface ||
+                Player.lastMouseInterface)
+            {
+                return;
+            }
+
+            Item held = Player.HeldItem;
+
+            if (held == null || held.IsAir || !TameFood.IsFood(held.type))
+            {
+                return;
+            }
+
+            NPC target = TamingGlobalNPC.FindFeedTarget(Player, held.type);
+
+            if (target == null)
+            {
+                return;
+            }
+
+            int itemType = held.type;
+
+            held.stack--;
+
+            if (held.stack <= 0)
+            {
+                held.TurnToAir();
+            }
+
+            SoundEngine.PlaySound(SoundID.Item2, target.Center);
+            CombatText.NewText(target.Hitbox, new Color(150, 230, 120), "+meal");
+
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                TamingGlobalNPC.Feed(target, Player.whoAmI, itemType);
+            }
+            else
+            {
+                ModPacket packet = Mod.GetPacket();
+                packet.Write((byte)EterniaMessageType.TameFeed);
+                packet.Write((short)target.whoAmI);
+                packet.Write(itemType);
+                packet.Send();
+            }
+        }
+
+        // --- Calling the pack (the Tamer's Whistle) ---------------------------------------------
+
+        // Sends home the creatures out and calls the Stable, newest first, as many as the minion
+        // slots left by your other summons hold. The Stable (step 2) will let you choose.
+        public void CallPack(IEntitySource source)
         {
             if (Player.whoAmI != Main.myPlayer)
             {
                 return;
             }
 
-            var soul = Player.GetModPlayer<EterniaPlayer>();
+            int type = ModContent.ProjectileType<TamedCreatureMinion>();
+            float used = 0f;
 
-            // Any Summoner can tame; only a whip strike counts.
-            if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner ||
-                !ProjectileID.Sets.IsAWhip[proj.type])
+            for (int i = 0; i < Main.maxProjectiles; i++)
             {
-                return;
-            }
+                Projectile projectile = Main.projectile[i];
 
-            if (!target.active || target.life <= 0)
-            {
-                return;
-            }
-
-            BeastTameEntry entry = BeastTameRegistry.ByNPC(target.type);
-
-            if (entry == null)
-            {
-                return; // not a tameable creature
-            }
-
-            // Too healthy to tame yet -- teach the player to weaken it first.
-            if (target.life > target.lifeMax * TameHealthThreshold)
-            {
-                if (hintCooldown <= 0)
+                if (!projectile.active || projectile.owner != Player.whoAmI || !projectile.minion)
                 {
-                    CombatText.NewText(
-                        target.Hitbox, new Color(200, 200, 120), "weaken it to tame!");
-                    hintCooldown = 90;
+                    continue;
                 }
 
-                return;
+                if (projectile.type == type)
+                {
+                    projectile.Kill();
+                }
+                else
+                {
+                    used += projectile.minionSlots;
+                }
             }
 
-            // The weaker the creature, the likelier the tame.
-            float lowness = MathHelper.Clamp(
-                1f - (target.life / (float)target.lifeMax) / TameHealthThreshold, 0f, 1f);
-            float chance = MathHelper.Lerp(MinTameChance, MaxTameChance, lowness);
+            float free = Player.maxMinions - used;
+            int called = 0;
 
-            // Wild Bond: a natural bond -- easier to tame.
-            if (HasBeast("Wild Bond"))
+            for (int i = Stable.Count - 1; i >= 0; i--)
             {
-                chance += 0.15f;
+                TamedCreature creature = Stable[i];
+                TameSpecies species = creature.Entry;
+
+                if (species.Slots > free + 0.01f)
+                {
+                    continue;
+                }
+
+                free -= species.Slots;
+
+                int damage = TamingRules.CreatureDamage(species, creature.Quality);
+                Projectile minion = Projectile.NewProjectileDirect(
+                    source, Player.Center, new Vector2(Player.direction * 2f, -3f), type, damage,
+                    species.Knockback, Player.whoAmI,
+                    TamedCreatureMinion.Pack(creature.SpeciesIndex, creature.Look), creature.Id);
+
+                minion.originalDamage = damage;
+                called++;
             }
 
-            if (Main.rand.NextFloat() > chance)
+            if (called > 0)
             {
-                CombatText.NewText(target.Hitbox, Color.Gray, "resisted!");
-                return;
-            }
-
-            TameBeast(entry, target);
-        }
-
-        private bool HasBeast(string node)
-        {
-            var soul = Player.GetModPlayer<EterniaPlayer>();
-            var stats = Player.GetModPlayer<EterniaStatsPlayer>();
-
-            return stats.HasActivePassive(soul.ActiveSoul, node);
-        }
-
-        private void TameBeast(BeastTameEntry entry, NPC target)
-        {
-            bool newlyTamed = !TamedBeasts.Contains(entry.Id);
-
-            if (newlyTamed)
-            {
-                TamedBeasts.Add(entry.Id);
-            }
-
-            // Hand over its staff if you do not already carry one.
-            int staffType = entry.StaffType();
-
-            if (!Player.HasItem(staffType))
-            {
-                Player.QuickSpawnItem(
-                    Player.GetSource_Misc("BeastTame"), staffType);
-            }
-
-            // The creature joins you: it vanishes in a burst rather than dropping loot.
-            for (int i = 0; i < 26; i++)
-            {
-                Dust.NewDust(
-                    target.position, target.width, target.height, DustID.GoldFlame,
-                    0f, 0f, 100, default, 1.4f);
-            }
-
-            // Only the server may remove an NPC. In singleplayer, despawn directly; in multiplayer,
-            // ask the server to (otherwise the client's local despawn desyncs and the creature
-            // comes back -- which also lets it be tamed over and over).
-            if (Main.netMode == NetmodeID.SinglePlayer)
-            {
-                target.life = 0;
-                target.active = false;
-                target.netUpdate = true;
+                Player.AddBuff(ModContent.BuffType<BeastMinionBuff>(), 2);
             }
             else
             {
-                ModPacket packet = Mod.GetPacket();
-                packet.Write((byte)EterniaMessageType.TameDespawn);
-                packet.Write(target.whoAmI);
-                packet.Send();
+                Hint(Player.Hitbox, "no free minion slots");
+            }
+        }
+
+        // --- A fresh tame -----------------------------------------------------------------------
+
+        // The server (or singleplayer) says the bar filled. Only the tamer's own client keeps a
+        // Stable, so only it adds the creature.
+        public void ReceiveTame(int speciesIndex, int look, int quality, Vector2 where)
+        {
+            TameSpecies species = TameSpeciesRegistry.Get(speciesIndex);
+
+            if (Player.whoAmI != Main.myPlayer || species == null)
+            {
+                return;
             }
 
-            CombatText.NewText(
-                Player.Hitbox,
-                new Color(255, 170, 60),
-                newlyTamed ? $"{entry.DisplayName} tamed!" : $"{entry.DisplayName} recalled!");
+            bool firstOfKind = true;
 
-            // A fresh tame stokes the pack's Ferocity.
+            foreach (TamedCreature owned in Stable)
+            {
+                if (owned.SpeciesIndex == speciesIndex)
+                {
+                    firstOfKind = false;
+                    break;
+                }
+            }
+
+            if (!ContentSamples.NpcsByNetId.ContainsKey(look))
+            {
+                look = species.DefaultLook;
+            }
+
+            var creature = new TamedCreature
+            {
+                Id = nextId++,
+                Species = species.Id,
+                SpeciesIndex = speciesIndex,
+                Look = look,
+                Name = species.DisplayName,
+                Quality = quality
+            };
+
+            if (!StableFull)
+            {
+                Stable.Add(creature);
+            }
+
+            // The whistle that calls them, once.
+            int whistle = ModContent.ItemType<TamerWhistle>();
+
+            if (!Player.HasItem(whistle))
+            {
+                Player.QuickSpawnItem(Player.GetSource_Misc("Taming"), whistle);
+            }
+
+            for (int i = 0; i < 26; i++)
+            {
+                Dust dust = Dust.NewDustDirect(where - new Vector2(16f), 32, 32, DustID.GoldFlame, 0f, -1f, 100, default, 1.4f);
+                dust.noGravity = true;
+            }
+
+            SoundEngine.PlaySound(SoundID.Item4 with { Pitch = 0.3f }, where);
+
+            string grade = TamingRules.Grade(quality);
+
+            CombatText.NewText(Player.Hitbox, new Color(255, 170, 60), $"{species.DisplayName} tamed!", true);
+            Main.NewText(
+                $"{species.DisplayName} joined your stable: quality {quality} ({grade}).",
+                new Color(255, 200, 120));
+
+            // A new kind stokes a Beast Tamer's Ferocity.
             var tamer = Player.GetModPlayer<BeastTamerPlayer>();
 
-            if (newlyTamed && tamer.IsActiveBeastTamer())
+            if (firstOfKind && tamer.IsActiveBeastTamer())
             {
-                tamer.Ferocity = System.Math.Min(
-                    BeastTamerPlayer.MaxFerocity, tamer.Ferocity + 25f);
+                tamer.Ferocity = System.Math.Min(BeastTamerPlayer.MaxFerocity, tamer.Ferocity + 25f);
             }
         }
     }

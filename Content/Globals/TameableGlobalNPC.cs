@@ -4,16 +4,17 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-using Eternia.Content.Players;
-using Eternia.Content.Souls;
 using Eternia.Content.Taming;
 
 namespace Eternia.Content.Globals
 {
-    // Makes a tameable creature sparkle once it is weak enough to tame, so a Summoner sees at a
-    // glance "whip this now". Purely a client-side visual cue.
+    // Makes a tameable creature sparkle once it is weak enough to subdue (D-053), so a Summoner sees
+    // at a glance "lash this now". Purely a client-side visual cue; a subdued one has its own bar.
     public class TameableGlobalNPC : GlobalNPC
     {
+        public override bool AppliesToEntity(NPC entity, bool lateInstantiation) =>
+            lateInstantiation && TameSpeciesRegistry.IndexOfType(entity.type) >= 0;
+
         public override void AI(NPC npc)
         {
             if (Main.dedServ)
@@ -28,25 +29,23 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            var soul = player.GetModPlayer<EterniaPlayer>();
+            TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
 
-            if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner)
+            if (species == null || !TamingGlobalNPC.CanTame(player, species))
             {
                 return;
             }
 
-            if (BeastTameRegistry.ByNPC(npc.type) == null)
+            TamingGlobalNPC taming = TamingGlobalNPC.Of(npc);
+
+            // Only once weakened into the taming window, not yet down, and near the player.
+            if (taming == null || taming.Subdued || npc.life <= 0 ||
+                npc.life > npc.lifeMax * TamingRules.SubdueLife)
             {
                 return;
             }
 
-            // Only once weakened into the taming window, and only near the player.
-            if (npc.life <= 0 || npc.life > npc.lifeMax * 0.15f)
-            {
-                return;
-            }
-
-            if (Vector2.Distance(player.Center, npc.Center) > 1000f)
+            if (Vector2.DistanceSquared(player.Center, npc.Center) > 1000f * 1000f)
             {
                 return;
             }

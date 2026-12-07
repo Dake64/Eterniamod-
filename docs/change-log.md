@@ -17,6 +17,46 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-07 - Beast Tamer, paso 1: domar y llamar (D-053)
+
+- Objetivo: el primer paso del Beast Tamer rehecho: conseguir las invocaciones DOMÁNDOLAS (la idea
+  del dueño, "tipo ARK"). Diseño en `docs/beast-tamer-taming.md`; detalle en su sección 12.
+- Archivos principales: nuevos `Content/Taming/` (`TameFamily`, `TameDiet`, `TameRotation`,
+  `TameSpecies`, `TameSpeciesRegistry`, `TameFood`, `TamingRules`, `TamedCreature`),
+  `Content/Globals/TamingGlobalNPC.cs`, `Content/Globals/TamingFoodGlobalItem.cs`,
+  `Content/Projectiles/Summoner/TamedCreatureMinion.cs`,
+  `Content/Items/Weapons/Summoner/TamerWhistle.cs` (+ PNG de `tools/gen_items.ps1`). Reescritos:
+  `Content/Players/BeastTamingPlayer.cs`, `Content/Globals/TameableGlobalNPC.cs`,
+  `Content/Items/Weapons/Summoner/BeastStaff.cs`. Tocados: `ETERNIA.cs` (paquetes),
+  `Content/UI/BeastTamerUI.cs`, `Content/Globals/AscensionGlobalProjectile.cs`, `en-US.hjson`,
+  `tests/BeastTamingSourceSmokeTest.ps1`, `tests/BeastTamerSourceSmokeTest.ps1`,
+  `tests/SummonSpriteSourceSmokeTest.ps1`, `tests/DefaultAssetCoverageSourceSmokeTest.ps1`,
+  `tests/MultiplayerBleedSourceSmokeTest.ps1`, los 6 tótems.
+- Cambios:
+  - 15 especies de antes del Muro, cualquier Invocador. El latigazo de un Invocador que lleva su
+    comida la RINDE en el 20 % o menos sin matarla: cae, no pelea, no muere, ninguna invocación la
+    ataca, barra de domado y 30 s. Con su comida en la mano, clic sobre ella: la barra sube. Cada
+    golpe quita barra y calidad. Calidad = limpieza + comida perfecta + rareza del mod.
+  - La criatura domada se dibuja con el sprite de vanilla de la que domaste y se mueve por familia
+    (camina, vuela, dispara, nada); ½, 1 o 2 huecos. El Silbato del Domador llama a las más nuevas.
+  - Red: `TameSubdue`, `TameFeed` (cliente -> servidor) y `TameResult` (servidor -> domador);
+    `TameDespawn` se quitó. El estado de la criatura viaja en `SendExtraAI`.
+  - Lo viejo: la lista de 6 bestias no se carga (aviso único); los 6 bastones son recuerdos.
+  - Con el sí del dueño ("si haz el 2 y el 3"): la regla de LLEVAR su comida se queda, y se
+    BORRARON las 6 bestias viejas (`WolfMinion`, `BoarMinion`, `RaptorMinion`, `BearMinion`,
+    `SabertoothMinion`, `WyvernMinion`, con sus PNG), su base `BeastMinion.cs`, el registro viejo
+    `Content/Taming/BeastTameRegistry.cs`, sus 6 nombres en `en-US.hjson` y su parte de
+    `tools/gen_summons.ps1` (el dibujo de cuatro patas y sus tablas; las otras 18 fichas salen
+    idénticas). Los 6 tótems ya no apuntan a ninguna invocación (`MinionType` fuera).
+  - CHANGELOG de 0.10 (`description.txt`, `description_workshop.txt`, `changelog.txt`): entrada
+    del domado; la línea de los efectos arreglados pasa de 17 a 12 (las cinco bestias ya no
+    existen). Workshop: 7892 de 7900 caracteres.
+- Verificacion: compila sin avisos; 194/194 pruebas; `.tmod` 0.10 armado con el juego cerrado.
+  **Nada se ha jugado** (ni en un jugador ni en multijugador).
+- Pendientes/riesgos: los cuadros de animación de algunas especies se ven en el juego; el
+  multijugador nunca se probó. Siguiente: el paso 2 (el Establo).
+
+
 ## 2026-12-06 - Advanced Summoner, paso 7: la guía, TERMINADO (D-052)
 
 - Objetivo: cerrar el Advanced Summoner como subclase terminada (la décima, la primera del

@@ -71,7 +71,18 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   herida de bestia con dos jugadores (un Guerrero y un Beast Tamer sobre el mismo enemigo).
 - **P2 · Las 8 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
   2026-12-05 (D-051) y el **Advanced Summoner** el 2026-12-06 (D-052, los 7 pasos programados,
-  `docs/advanced-summoner-ascension.md`); los dos sin jugar. La siguiente la elige el dueño.
+  `docs/advanced-summoner-ascension.md`); los dos sin jugar. La siguiente, elegida por el dueño el
+  2026-12-07: el **Beast Tamer**, DISEÑADO (D-053, `docs/beast-tamer-taming.md`: domar al estilo
+  que pidió, vida y desmayo, PRIMAL FORM): 10 pasos y una fase 2 (las bestias
+  imponentes). Es la subclase más grande del mod. **Paso 1 programado el 2026-12-07** (domar y llamar).
+- **P1 · El domado (Beast Tamer, paso 1), sin jugar** (2026-12-07). Mirar: que el latigazo con su
+  comida en la bolsa rinda a la criatura en el 20 % sin matarla; que caiga, no pegue ni muera, y que
+  tus invocaciones no la ataquen; la barra, la línea del tiempo y "feed: …"; que el clic con la
+  comida la gaste (y no te la comas ni sueltes el conejo); la calidad en el chat; el silbato con la
+  primera doma; las 15 especies dibujadas bien (cuadros de animación del Snow Flinx, el Antlion
+  Charger y el buitre, sobre todo), que miren hacia donde van y que las que caminan no se atasquen;
+  el tiburón en el agua y fuera; el aviso de las partidas viejas y los bastones como recuerdo.
+  **En multijugador nunca se ha probado** (rendir, dar de comer y domar pasan por el servidor).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
@@ -268,6 +279,12 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - **Advanced Summoner, el Flinx, la Vampire Frog y la Spider de vanilla** comparten un reloj de
   golpe por tipo: con el ejército completo contra un jefe, la legión les saca ventaja aunque por
   hueco empaten (P2 de arriba). ¿Se mide así o se deja?
+- ~~**Domado:** ¿hace falta LLEVAR su comida para rendir a una criatura?~~ **SÍ (2026-12-07):** se queda (D-053).
+- ~~**Domado:** ¿se borran los archivos del sistema viejo?~~ **SÍ (2026-12-07):** borrados las 6
+  bestias, su base, sus PNG, su parte de `gen_summons.ps1` y `BeastTameRegistry.cs`; los 6 bastones
+  quedan como recuerdo.
+- **¿Publicar la 0.10 antes de empezar el Beast Tamer?** Ya lleva dos subclases terminadas (Energy
+  Gunner y Advanced Summoner) y 12 efectos arreglados; el Beast Tamer es largo (10 pasos).
 - **Puntos por nivel:** ¿se ajustan a lo que dicen las simulaciones?
 - **Armas de puño:** ¿pasada de balance contra vanilla?
 - **Keystones:** ¿el +25 se queda?

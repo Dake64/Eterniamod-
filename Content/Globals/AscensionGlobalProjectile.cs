@@ -13,7 +13,7 @@ namespace Eternia.Content.Globals
 {
     // What the ASCENSION looks like on the summons themselves (D-052): while their owner is ascended,
     // every minion -- vanilla's too -- glows in the subclass's violet, a soft halo drawn behind it.
-    // The mod's own summons (the legion, the pack, the drones) also GROW a quarter: their AI never
+    // The mod's own summons (the legion, the tamed creatures, the drones) also GROW a quarter: their AI never
     // reads their scale, so the drawing is all it changes. Vanilla's are left their size -- some of
     // their AIs and drawings do read it, and a glow is safe on all of them.
     //
@@ -37,7 +37,7 @@ namespace Eternia.Content.Globals
         }
 
         private static bool IsOwnSummon(Projectile projectile) =>
-            projectile.ModProjectile is LegionMinion || projectile.ModProjectile is BeastMinion ||
+            projectile.ModProjectile is LegionMinion || projectile.ModProjectile is TamedCreatureMinion ||
             projectile.ModProjectile is DroneMinion;
 
         public override void PostAI(Projectile projectile)

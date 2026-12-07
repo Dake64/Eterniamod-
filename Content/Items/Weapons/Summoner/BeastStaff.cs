@@ -1,60 +1,22 @@
-﻿using Microsoft.Xna.Framework;
-
-using Terraria;
-using Terraria.DataStructures;
-using Terraria.ID;
+﻿using Terraria;
 using Terraria.ModLoader;
-
-using Eternia.Content.Buffs;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
-    // Base for every beast-summoning staff. Summons its pack member and refreshes the shared
-    // BeastMinionBuff. Usable by any Summoner; the Beast Tamer's Ferocity is what makes the pack
-    // truly savage.
+    // The six staves of the old pack (wolf, boar, raptor, bear, sabertooth, wyvern), from before the
+    // Beast Tamer was rebuilt around taming (D-053, 2026-12-07). Those beasts went back to the
+    // wild: a staff an old save still carries is a KEEPSAKE now -- it summons nothing and it sells
+    // for what it always did. Every summon now comes from taming (TamingGlobalNPC) and is called
+    // with the Tamer's Whistle. The beasts themselves (their minions, base and sprites) were
+    // deleted on 2026-12-07 with the owner's OK; only the staves stay, so old saves keep them.
     public abstract class BeastStaff : ModItem
     {
-        // The beast this staff summons.
-        protected abstract int MinionType { get; }
-
         protected void SetStaffDefaults(int damage, int useTime, int rare, int mana = 10)
         {
             Item.width = 38;
             Item.height = 38;
-            Item.damage = damage;
-            Item.DamageType = DamageClass.Summon;
-            Item.mana = mana;
-            Item.useTime = useTime;
-            Item.useAnimation = useTime;
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.noMelee = true;
-            Item.knockBack = 3f;
-            Item.value = Item.sellPrice(silver: damage);
             Item.rare = rare;
-            Item.UseSound = SoundID.Item44;
-            Item.autoReuse = true;
-            Item.shoot = MinionType;
-            Item.shootSpeed = 10f;
-        }
-
-        // Summon weapons should not consume the shot as an item.
-        public override bool Shoot(
-            Player player,
-            EntitySource_ItemUse_WithAmmo source,
-            Vector2 position,
-            Vector2 velocity,
-            int type,
-            int damage,
-            float knockback)
-        {
-            player.AddBuff(ModContent.BuffType<BeastMinionBuff>(), 2);
-
-            Projectile proj = Projectile.NewProjectileDirect(
-                source, position, velocity, type, damage, knockback, player.whoAmI);
-
-            proj.originalDamage = damage;
-
-            return false;
+            Item.value = Item.sellPrice(silver: damage);
         }
     }
 }

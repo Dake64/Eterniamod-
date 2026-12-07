@@ -45,14 +45,13 @@ function Frame-Signature($bmp, $y0, $h) {
     return $sb.ToString()
 }
 
-$pack   = @('WolfMinion','BoarMinion','BearMinion','RaptorMinion','SabertoothMinion','WyvernMinion')
 $legion = @('WispMinion','SpiritSoldierMinion','ArcaneConstructMinion','FusionGolemMinion','ArcSentinelMinion','SingularityWraithMinion')
 $fleet  = @('ScoutDrone','RepeaterDrone','TeslaDrone','RailDrone','PlasmaDrone','OmegaDrone')
 $raised = @('SkeletonMinion','ZombieMinion','DemonEyeMinion','EyeSpiritMinion','GuardianSlimeMinion')
 
 # --- every minion: own sheet, 4 frames of vanilla size, 2x2, animated ------------------
 $minions = @()
-foreach ($n in $pack + $legion + $fleet) { $minions += @{ N = $n; Dir = $summ } }
+foreach ($n in $legion + $fleet) { $minions += @{ N = $n; Dir = $summ } }
 foreach ($n in $raised) { $minions += @{ N = $n; Dir = $necro } }
 foreach ($m in $minions) {
     $png = Join-Path $m.Dir ($m.N + ".png")
@@ -77,9 +76,16 @@ foreach ($m in $minions) {
     } finally { $bmp.Dispose() }
 }
 
+# --- the Beast Tamer's old pack is gone (D-053, 2026-12-07): its tamed creatures draw their own
+# vanilla sprite at runtime (TamedCreatureMinion), so the generator must not bring the six back.
+$gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_summons.ps1")
+foreach ($n in @('WolfMinion','BoarMinion','BearMinion','RaptorMinion','SabertoothMinion','WyvernMinion')) {
+    if ($gen -match "n='$n'") { throw "tools/gen_summons.ps1 still draws $n; the old pack was deleted (D-053)." }
+    if (Test-Path (Join-Path $summ ($n + ".png"))) { throw "$n.png is left over from the old pack (D-053)." }
+}
+
 # --- the family bases declare and advance the frames; drones stopped spinning ------------
 foreach ($pair in @(
-    @{ File = (Join-Path $summ "BeastMinion.cs");       Name = "BeastMinion" },
     @{ File = (Join-Path $summ "LegionMinion.cs");      Name = "LegionMinion" },
     @{ File = (Join-Path $summ "DroneMinion.cs");       Name = "DroneMinion" },
     @{ File = (Join-Path $necro "BaseNecroMinion.cs");  Name = "BaseNecroMinion" })) {

@@ -89,12 +89,12 @@ namespace Eternia.Content.UI
                 frenzy ? new Color(255, 150, 40) : Color.White,
                 0.7f);
 
-            // Tamed-pack progress.
+            // The Stable: every creature you have tamed (D-053).
             var taming = player.GetModPlayer<BeastTamingPlayer>();
 
             EterniaUI.DrawText(
                 spriteBatch,
-                $"PACK {taming.TamedCount}/{taming.TameableCount}",
+                $"STABLE {taming.StableCount}",
                 drawPos + new Vector2(8, 16),
                 Color.SandyBrown,
                 0.62f);

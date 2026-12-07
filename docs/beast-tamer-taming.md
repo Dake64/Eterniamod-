@@ -1,0 +1,306 @@
+# Beast Tamer: el domado (diseño, 2026-12-07)
+
+Diseñado con el dueño en cuatro rondas de `/grill-me` (2026-12-06 y 07). Decisión: **D-053**.
+La idea es suya: "que el beast tamer tenga que tamear sus invocaciones ... y haya ciertos
+animales o enemigos que se puedan tamear, tipo ARK". Se inspira en esa idea (domar criaturas
+reales, con comida, calidad y niveles), en las bestias de los juegos de cazar monstruos y en las
+transformaciones temporales de los juegos de criaturas, pero **todo es propio**: nombres, diseños
+y dibujos del mod, nada copiado de esos juegos.
+
+## 0. Por qué se rehace
+
+- **Antes:** cualquier Invocador domaba 6 bestias dibujadas por el mod, de orígenes raros (del
+  Unicornio salía un oso, del Golem de Granito un jabalí), con un látigo y entre un 30 y un 90 % de
+  suerte; te daban un bastón genérico. La Ferocidad se llenaba al golpear (como la barra del
+  Advanced Summoner) y daba daño pasivo; la Q, el **Rugido Primal**, era "+30 % de daño 6 s", lo
+  mismo que la Q vieja de las otras dos subclases del Invocador (contra D-016).
+- **Promesas que no hacían nada:** Bloodhound daba "+% de crítico de invocación" (las invocaciones
+  nunca hacen crítico); Alpha Beast decía +10 % de empuje y daba +100 % (P3).
+- **Ahora:** el Beast Tamer **consigue todas sus invocaciones domándolas**. Lo que domas es lo que
+  obtienes, cada criatura tiene vida, calidad, nivel y nombre, y la Q las **transforma**.
+
+## 1. Las reglas
+
+1. **Lo que domas es lo que obtienes.** Al domar un murciélago te sigue **ese murciélago**, con el
+   dibujo del juego (`TextureAssets.Npc`, como ya hace el brillo de las rarezas: nada de Re-Logic
+   entra al repo) y la forma de moverse de su familia. Las criaturas nuevas del mod, con su dibujo
+   de `tools/`.
+2. **Antes del Muro** se doman animales y enemigos normales. **En hardmode**, criaturas
+   **mitológicas**: las de vanilla que ya lo parecen y cinco nuevas del mod.
+3. **Cómo se doma:** debilitas a la criatura (menos del 20 % de vida) y le das con el **látigo**:
+   queda **RENDIDA** (cae, deja de pelear y le sale una **barra de domado**). Le das **su comida**
+   (usarla cerca de ella) y la barra sube unos segundos; las fuertes piden más comida. Si alguien
+   la golpea mientras (tú o un enemigo), la barra baja y la doma sale peor. Si tardas demasiado,
+   se levanta y vuelve a pelear. **Sin suerte:** protegida hasta llenar la barra, es tuya.
+4. **Quién doma:** cualquier Invocador doma las criaturas de antes del Muro (empieza la colección
+   antes de promover). Las de hardmode, las más difíciles y **subir de nivel**, solo el Beast Tamer
+   (D-014: cada subclase del Invocador consigue sus invocaciones a su manera).
+5. **Calidad y niveles:** una criatura es mejor si era **rara** (las rarezas del mod: Rare,
+   Legendary, Mythic…) y si la domaste **sin que la golpearan**. Después **sube de nivel peleando**
+   contigo. Pero cada especie tiene un **techo según su etapa**: un murciélago nunca pegará como un
+   grifo, así que se sigue domando lo nuevo cuando avanza el mundo (y se respeta D-025).
+6. **El Establo:** una pestaña nueva del menú (P) con todas tus criaturas: nombre (el que elijas),
+   nivel, calidad, vida y estado. Un solo objeto, el **silbato**, llama a las que elijas; cada una
+   ocupa huecos según su tamaño (pequeña ½, normal 1, grande 2). Ahí eliges tu **líder**.
+7. **Tienen vida.** Los enemigos (al tocarlas y con sus disparos) les quitan vida, con la defensa
+   de la criatura original y un instante de invulnerabilidad tras cada golpe. A 0 quedan
+   **DESMAYADAS**: se van del combate y **no se pueden llamar hasta curarlas**. Nunca se pierden
+   para siempre. **Ese es el castigo:** usarlas cuesta.
+8. **Solo dos curas** (el dueño: "que solo aplique el 2 y el 3"):
+   - los **látigos de domador**, una familia propia: **curan a tus criaturas al pasar por encima**
+     y golpean a los enemigos, pero menos. El primero es el de promover; dos más en hardmode. Los
+     látigos de combate (Bloodfang, Feral, Savage, Alpha's) **no curan**: abren la herida de
+     bestia. En plena pelea eliges qué látigo llevas;
+   - **su comida**, dada desde el Establo: revive a una desmayada y cura a todas.
+   - Nada más: una criatura herida sigue herida después de la pelea.
+9. **La Ferocidad se llena con la sangre:** cada segundo que un enemigo sangra por tu manada (cada
+   golpe de una criatura domada abre o ahonda la **herida de bestia**, `BleedGlobalNPC`) y cada
+   presa que cae ante ella. Golpear no la llena: eso es la barra del Advanced Summoner. Guardarla
+   no da nada; gastarla, sí (D-018).
+10. **La Q es PRIMAL FORM** (el nombre lo eligió el dueño): con la Ferocidad llena, **tu líder se
+    transforma** unos **12 s**: crece, se rodea de un **aura de su color**, ojos que brillan, estela
+    y partículas; gana **vida, daño y velocidad** y un **ataque especial** propio. Transformarse
+    **no cura**; si se desmaya, la forma acaba. Luego la Q descansa.
+
+## 2. Los escalones (crecen con el mundo)
+
+| Escalón | Cuándo | PRIMAL FORM |
+|---|---|---|
+| **AWAKENED** | al despertar (el Muro) | tu líder, 12 s |
+| **DEEPENED** | al morir **Plantera** | **dos** criaturas (la líder y la de más nivel), más tiempo |
+| **PERFECTED** | al morir **Moon Lord** | **toda la manada**, más tiempo |
+
+Duraciones, cifras y descanso: los fija la simulación (paso 9).
+
+## 3. Qué se doma
+
+### Antes del Muro (cualquier Invocador)
+
+| Etapa | Criatura | Familia | Come | Lo suyo |
+|---|---|---|---|---|
+| Superficie | Slime | camina (salta) | fruta | aplasta al caer |
+| Superficie | Demon Eye | vuela | carne | embiste |
+| Cuevas | Cave Bat | vuela | insectos | rapidísimo |
+| Cuevas | Wall Creeper | camina | insectos | envenena |
+| Desierto | Antlion Charger | camina | insectos | carga |
+| Desierto | Vulture | vuela | carne | da vueltas y cae en picado |
+| Nieve | Snow Flinx | camina | fruta o setas | rueda |
+| Nieve | Ice Bat | vuela | insectos | enfría (el frío del mod) |
+| Jungla | Hornet | dispara | fruta | aguijones que envenenan |
+| Jungla | Jungle Bat | vuela | insectos | rápido |
+| Océano | Shark | nada | pescado | más fuerte en el agua |
+| Océano | Crab | camina | pescado | aguanta mucho |
+| Corrupción | Eater of Souls | vuela | carne | |
+| Carmesí | Crimera | vuela | carne | |
+| Inframundo | Hellbat | vuela | insectos (Lavafly) | quema |
+
+### Hardmode (solo el Beast Tamer)
+
+| Etapa | Criatura | De dónde | Lo suyo |
+|---|---|---|---|
+| Inicio | Unicornio | vanilla, el Hallow | carga |
+| Inicio | Pigron | vanilla, cuevas de hielo | vuela, muerde |
+| Inicio | Basilisco | vanilla, el desierto | carga |
+| Inicio | **Grifo** | **nuevo**, el cielo del Hallow | cae en picado |
+| Tras los mecánicos | **Mantícora** | **nueva**, el desierto | su cola dispara púas |
+| Tras los mecánicos | **Fénix** | **nuevo**, el Inframundo | quema; renace una vez (se desmaya más tarde) |
+| Tras Plantera | **Hidra** | **nueva**, la jungla; mini-jefe, la doma más difícil | tres cabezas que escupen |
+| Tras Moon Lord | **Dragón estelar** | **nuevo**, el espacio | aliento de estrellas |
+
+- **El Wyvern** (vanilla) es un gusano por segmentos: como invocación es mucho más trabajo (como el
+  Stardust Dragon). Va al final de la fase 1 si da tiempo, o a la fase 2.
+- **Los jefes, nunca.** Las criaturas nuevas aparecen para todos los jugadores; quien no doma las
+  caza y suelta sus materiales.
+
+### Lo que comen
+
+| Dieta | Comida (todo existe en 1.4.4.9) |
+|---|---|
+| Carne | bichos atrapados con red (Bunny, Bird, Squirrel, Frog) o pescado (Bass…) |
+| Fruta / setas | Apple, Banana… o Mushroom, Glowing Mushroom |
+| Insectos | cebo: Worm, Firefly, Grasshopper, Enchanted Nightcrawler, Lavafly |
+| Pescado | Bass y los demás peces |
+| Mitológicas | un **manjar** propio de cada una, hecho con materiales de hardmode |
+
+La mejor comida doma más rápido y con más calidad: un **bicho dorado** (Gold Bunny, Gold Worm…) da
+una doma perfecta.
+
+## 4. Las criaturas mitológicas nuevas (fase 1)
+
+Cada una: un NPC salvaje que aparece en su bioma y etapa, su dibujo (con `tools/`, a 2x2), su
+forma de pelear salvaje, su domado, su manjar, y como criatura domada **su propio dibujo y ataque
+en PRIMAL FORM** (las demás especies comparten una transformación por familia, regla 10).
+
+- **Grifo** — águila y león; el cielo del Hallow al empezar el hardmode. Cae en picado.
+- **Mantícora** — león con cola de escorpión; el desierto tras los mecánicos. Dispara púas.
+- **Fénix** — ave de fuego; el Inframundo tras los mecánicos. Quema y renace una vez.
+- **Hidra** — serpiente de tres cabezas; la jungla tras Plantera. Mini-jefe: la doma más difícil.
+- **Dragón estelar** — el espacio tras el Moon Lord. Aliento de estrellas.
+
+## 5. Las bestias imponentes (fase 2)
+
+Enormes, como mini-jefes: rugen, **avisan sus ataques** (un brillo, un gesto, un círculo en el
+suelo) y tienen varios. Raras en su bioma, en hardmode, con su entrada en el **Códice**. Son las
+domas más difíciles: al debilitarlas **huyen cojeando a su guarida y se duermen**; se doman
+dormidas (si se despiertan, vuelven a pelear). Nombres y diseños propios (el dueño: "tú
+invéntalas"):
+
+| Bestia | Dónde y cuándo | Cómo es | Sus ataques |
+|---|---|---|---|
+| **Ashfang Wyvern** | el Inframundo, al empezar el hardmode | wyvern de escamas negras con grietas de brasa y alas de membrana encendida | aliento de fuego en línea (antes le brilla la garganta), picado con latigazo de cola, aterriza y gira, rugido que empuja |
+| **Rimeback Behemoth** | la nieve, tras los mecánicos | bestia de cuatro patas, enorme, con placas de hielo en el lomo | carga, golpe al suelo que levanta una fila de picos de hielo, aliento helado; su coraza de hielo se rompe y entonces recibe más daño |
+| **Stormhorn Tyrant** | la jungla, tras Plantera | reptil enorme con un cuerno que atrae los rayos | carga con el cuerno, rayos que caen donde antes marca un círculo, coletazo que barre, se carga (brilla) y suelta una onda eléctrica |
+
+Domadas son las criaturas más fuertes de su etapa y ocupan más huecos. Cada una cuesta casi lo
+mismo que un jefe: van **después** de terminar el Beast Tamer, una por paso.
+
+## 6. Lo que se va
+
+- La Ferocidad que se llena al golpear y su daño pasivo; el **Rugido Primal**.
+- Las 6 bestias dibujadas por el mod (lobo, jabalí, raptor, oso, dientes de sable, wyvern) y sus
+  bastones. Partidas viejas: se decide en el paso 1 (propuesta: los bastones quedan como trofeo
+  vendible que dice que esa bestia se fue, y la lista vieja de domadas se vacía).
+- Los nodos de la rama Beast y la keystone Apex Alpha, con reembolso (`RetiredPassives`), como en
+  las otras ramas rehechas.
+- En las dos subclases (también el Tech Summoner, cuando le toque): el crítico de invocación y la
+  "velocidad de invocación" que solo acelera los látigos. El hito "summon crit" del Tech Summoner.
+
+## 7. Equipo y rama (se proponen en su paso, antes de programarlos)
+
+- **La rama:** 19 nodos y una keystone nueva; cada nodo da algo a cualquier Invocador y un giro
+  del domado, la vida, la curación o PRIMAL FORM al Beast Tamer (D-017, D-019).
+- **Armaduras:** tres, una por parte del oficio (Alphahide se rehace; dos nuevas).
+- **Accesorios:** una familia que se funde (Alpha's Fang, Beastlord's Collar y Primal Totem se
+  rehacen dentro de ella, con la Eternal Crown al final), D-032.
+- **Látigos:** los de domador (curan) y los de combate (herida de bestia), cada uno en su etapa.
+
+## 8. Balance
+
+- Cada especie, con calidad y nivel normales, pega por hueco entre **0,85 y 1 vez** la invocación
+  vanilla de su etapa (como los bastones del Advanced Summoner, `SummonDpsSourceSmokeTest`).
+- La calidad y el nivel suman encima, con tope (cifras provisionales: hasta +15 % cada una); la
+  simulación lo fija. Cada especie tiene su techo de etapa.
+- La vida de las criaturas y lo que cuesta curarlas se mide en la simulación: que una pelea de jefe
+  pida curar, pero que no se desmayen todas en diez segundos.
+
+## 9. Multijugador
+
+- El estado de un NPC lo escribe el servidor (D-037): **RENDIDA**, la barra de domado y la
+  calidad viven en el NPC y las cambia el servidor; el cliente que da la comida manda un paquete.
+- La criatura domada es del jugador: **su dueño decide** sus golpes, su vida y su desmayo (D-038);
+  los demás ven el dibujo y la transformación (paquete como el de la Ascensión).
+- El Establo se guarda con el jugador (`SaveData`), como hoy la lista de domadas.
+
+## 10. Riesgos técnicos
+
+- **Dibujar criaturas de vanilla como invocación:** cada hoja de vanilla tiene sus cuadros
+  (`Main.npcFrameCount`, `Main.LoadNPC`); algunas se ordenan raro. Se prueba especie por especie
+  en el paso 1 y se quita la que no se vea bien.
+- **La vida de una invocación** no existe en Terraria: cada criatura comprueba cada tick si la toca
+  un enemigo o un disparo hostil (primero lo barato: la caja), sin crear basura.
+- **El agua:** el Shark fuera del agua nada por el aire, más lento; en el agua, más fuerte.
+- **El tamaño del trabajo:** es la subclase más grande del mod. Por eso va en fases y pasos.
+
+## 11. Los pasos
+
+**Fase 1, el Beast Tamer terminado:**
+
+1. **Domar y llamar:** el registro de especies (las 15 de antes del Muro), rendir, la barra, la
+   comida y la calidad; la criatura domada como invocación con su dibujo real y la IA de su
+   familia; el silbato; guardado y partidas viejas.
+2. **El Establo:** la pestaña del menú, nombres, líder, nivel y experiencia, calidad.
+3. **Vida, desmayo y curación:** los golpes de los enemigos, el desmayo, los látigos de domador
+   (el de promover y dos más) y revivir con comida.
+4. **La Ferocidad y PRIMAL FORM:** la sangre, la Q, los escalones, los ataques por familia, la
+   barra sobre tu cabeza.
+5. **Hardmode:** las 4 de vanilla y las 5 mitológicas nuevas (NPC salvaje, dibujo, domado, manjar
+   y su forma primigenia propia).
+6. **La rama** (la lista se enseña al dueño antes).
+7. **Armaduras y accesorios** (propuesta antes).
+8. **Balance** de especies contra vanilla (prueba nueva) y los látigos de combate.
+9. **La simulación** y el ajuste de cifras.
+10. **La guía** (español e inglés), los textos, y marcarla terminada (`ReleaseState`).
+
+**Fase 2:** las tres bestias imponentes, una por paso.
+
+## 12. Lo que se programó
+
+### Paso 1: domar y llamar (2026-12-07, sin jugar)
+
+- **Las especies** (`Content/Taming/TameSpeciesRegistry.cs`): las 15 de la tabla de la sección 3,
+  cada una con su familia, dieta, huecos, daño base, comidas necesarias, velocidad y sus cuadros
+  de animación, leídos de los dibujos de vanilla 1.4.4.9 (`tools/xnbdump`): los murciélagos
+  aletean en los cuadros 0-3, el buitre vuela en 1-5, la araña camina en 0-4, el flinx en 0-11.
+  El orden de la lista solo crece (el índice viaja en la invocación).
+
+  | Especie | Familia | Come | Huecos | Daño | Comidas | Lo suyo (ya hecho) |
+  |---|---|---|---|---|---|---|
+  | Slime | camina (salta) | fruta o setas | ½ | 5 | 2 | conserva su color |
+  | Demon Eye | vuela | carne | ½ | 6 | 2 | gira hacia donde va |
+  | Cave Bat | vuela | insectos | ½ | 5 | 2 | rápido, revolotea |
+  | Wall Creeper | camina | insectos | 1 | 10 | 3 | envenena 3 s |
+  | Antlion Charger | camina | insectos | 1 | 11 | 3 | |
+  | Vulture | vuela | carne | 1 | 10 | 3 | |
+  | Snow Flinx | camina | fruta o setas | ½ | 5 | 2 | |
+  | Ice Bat | vuela | insectos | ½ | 6 | 2 | enfría (el frío del mod) |
+  | Hornet | dispara | fruta o setas | 1 | 9 | 3 | aguijones de vanilla |
+  | Jungle Bat | vuela | insectos | ½ | 7 | 2 | |
+  | Shark | nada | pescado | 2 | 22 | 4 | +25 % en el agua; fuera, más lento |
+  | Crab | camina | pescado | 1 | 9 | 3 | |
+  | Eater of Souls | vuela | carne | 1 | 12 | 3 | |
+  | Crimera | vuela | carne | 1 | 12 | 3 | |
+  | Hellbat | vuela | insectos | ½ | 9 | 2 | quema 3 s |
+
+  Las cifras son provisionales (el paso 8 las mide contra vanilla). Los ataques propios de la
+  tabla de la sección 3 que faltan (cargas, picados, aplastar al caer) llegan con PRIMAL FORM
+  (paso 4) y el balance (paso 8).
+- **La comida** (`TameFood.cs`): carne = bichos atrapados (Bunny, Bird, Blue Jay, Cardinal,
+  Squirrel, Frog, Mouse, Penguin, Duck) o pescado; fruta o setas = las 15 frutas de antes del
+  Muro, Mushroom y Glowing Mushroom; insectos = 14 cebos (Worm, Firefly, Grasshopper, Lavafly…);
+  pescado = 21 peces. **Comida perfecta:** los bichos dorados, el Golden Delight y la Golden Carp
+  (llenan la barra solos, en 1,5 s, y suman calidad).
+- **Una regla nueva del paso 1 (aprobada por el dueño el 2026-12-07): hay que LLEVAR su comida.** Si el
+  Invocador no lleva en la bolsa nada que la criatura coma, el latigazo es un golpe normal (puede
+  matarla) y, si estaba débil, sale un aviso: "bring insects to tame it". Así quien solo quiere
+  matar murciélagos no los rinde sin querer, y quien la rinde ya tiene con qué darle de comer.
+- **Rendir** (`Content/Globals/TamingGlobalNPC.cs`): el latigazo que la deja en el 20 % o menos la
+  RINDE y nunca la mata (deja al menos 1 de vida; un murciélago diminuto cae de un latigazo). Rendida:
+  no tiene IA, cae al suelo, no hace daño, no puede morir (cada golpe la deja en 1 como mínimo),
+  ninguna invocación la persigue (`chaseable`), brilla en dorado y tiene debajo la **barra** (verde;
+  dorada si comió algo perfecto), la **línea del tiempo** (30 s) y, para su domador, "feed: insects"
+  hasta la primera comida. Cada golpe le quita un 10 % de barra y 20 de limpieza. Se levanta si se
+  acaba el tiempo o su domador se va o muere.
+- **Dar de comer** (`BeastTamingPlayer.ProcessTriggers`): con su comida en la mano, clic sobre ella
+  (a 15 bloques como mucho). Se gasta una; cada comida normal llena 1/N de la barra en 1,5 s.
+  `TamingFoodGlobalItem` impide que la fruta se coma o el conejo se suelte en ese clic.
+- **La calidad** (`TamingRules.cs`, 0-100): la mitad de la limpieza (100 si nadie la golpeó), +20
+  si comió algo perfecto, y su rareza del mod (Uncommon +5, Rare +10, SuperRare +20, Legendary +30,
+  Mythic +40, Ancient +45, Nightmare +50). Nota: Crude, Fair, Good, Fine o Perfect. Da hasta +15 %
+  de daño (calidad 100). Cifras provisionales (paso 9).
+- **Domada:** la criatura se va sin soltar nada, el servidor avisa solo a su domador
+  (`TameResult`) y entra en su Establo (se guarda con el jugador, hasta 60). La primera vez llega el
+  **Silbato del Domador**. Un Beast Tamer gana 25 de Ferocidad con cada especie nueva (lo de antes;
+  la Ferocidad se rehace en el paso 4).
+- **La invocación** (`Content/Projectiles/Summoner/TamedCreatureMinion.cs`): se dibuja con el
+  sprite de vanilla de la criatura exacta que domaste (`TextureAssets.Npc`, `Main.npcFrameCount`;
+  un slime verde sigue verde, un ojo búho sigue búho). Su caja es la de esa criatura. Por familia:
+  - **camina:** gravedad, sube escalones, salta paredes y a la presa que tiene encima; el slime
+    solo se mueve saltando; si se queda atrás o atascada, **vuela hasta ti** y aterriza a tu lado;
+  - **vuela:** como las bestias de antes (persigue con inercia); los murciélagos revolotean;
+  - **dispara:** el avispón se queda a 150 px de su presa y le lanza aguijones de vanilla;
+  - **nada:** el tiburón vuela por el aire más lento (60 %) y pega +25 % dentro del agua.
+  - Comparte el buff de la manada (`BeastMinionBuff`) y crece con la Ascensión del Advanced Summoner.
+- **El Silbato del Domador** (`TamerWhistle`, dibujo de `tools/gen_items.ps1`: un silbato de asta
+  con banda dorada y borla): solo responde a un Invocador. Manda a casa a las que estén fuera y
+  llama a las más nuevas que quepan en los huecos libres. Se fabrica con 8 de madera en la mesa
+  de trabajo. Elegir quién sale llega con el Establo (paso 2).
+- **Partidas viejas:** la lista de las 6 bestias no se carga; al entrar al mundo se avisa una vez
+  ("Your old beasts went back to the wild…"). Los 6 bastones son **recuerdos**: no invocan, no hacen
+  daño, se venden por lo mismo y su texto lo dice. Las 6 bestias viejas (sus minions, su base
+  `BeastMinion.cs`, sus PNG y su parte de `gen_summons.ps1`) y el registro viejo
+  `BeastTameRegistry.cs` se **borraron** el 2026-12-07 con el sí del dueño; los bastones quedan.
+- **Red:** el servidor escribe el estado (`SendExtraAI`); `TameSubdue` y `TameFeed` van del cliente
+  al servidor, que usa al remitente como domador; `TameResult` va solo al domador. `TameDespawn` se
+  quitó.
+- **Pruebas:** `BeastTamingSourceSmokeTest` reescrita (el sistema nuevo entero);
+  `BeastTamerSourceSmokeTest`, los bastones como recuerdos.

@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-06**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-07**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -85,11 +85,8 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - publicar la guía en #guides solo cuando él lo diga (`.\tools\discord.ps1 guides -Yes`; el
      ensayo ya se hizo).
 5. **El Advanced Summoner, TERMINADO en el código** (D-052, `docs/advanced-summoner-ascension.md`):
-   los 7 pasos programados. En git: 1 `b50910b`, 2 `3bf79d3`, 3 `036ac24`, 4 `70c763f`; **los
-   pasos 5, 6 y 7 y los 16 efectos arreglados esperan el sí del dueño para el commit.** **Nada se
-   ha jugado.** Siguiente:
-   - el commit (propuesta: uno para los 16 efectos y otro para los pasos 5 a 7; `en-US.hjson` solo
-     con nuestras líneas, nunca las que añade tModLoader);
+   los 7 pasos programados y guardados en git: 1 `b50910b`, 2 `3bf79d3`, 3 `036ac24`, 4 `70c763f`,
+   5 a 7 `2c98078` (los 16 efectos, aparte: `93e26bb`; sin push). **Nada se ha jugado.** Siguiente:
    - que el dueño acepte o cambie el **ajuste del paso 6** (barra de 20 s, la Ascensión multiplica,
      eco del 20 %/40 %, descanso 15/12/10 s) y las dos decisiones abiertas en
      `PENDIENTES_Y_RIESGOS.md` (el +44 % tras los mecánicos; el Flinx, la rana y la araña de
@@ -98,7 +95,20 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
 6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
    con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
-   se cierra con el `.tmod` subido.
+   se cierra con el `.tmod` subido. **Pregunta abierta:** ¿se publica antes de empezar el Beast Tamer?
+7. **El Beast Tamer, en marcha** (el dueño lo eligió el 2026-12-07; D-053,
+   `docs/beast-tamer-taming.md`): consigue todas sus invocaciones **domándolas** (la idea del
+   dueño, "tipo ARK"), tienen vida y se desmayan, se curan solo con los látigos de domador o con
+   comida, y la Q es **PRIMAL FORM** (la líder se transforma).
+   - **Paso 1 (domar y llamar) PROGRAMADO el 2026-12-07, sin commit y sin jugar:** las 15 especies
+     de antes del Muro, rendir con el látigo, la barra y la comida, la calidad, la criatura con su
+     dibujo real, el Silbato del Domador y las partidas viejas. Compila, 194/194 pruebas, `.tmod`
+     armado. Detalle: sección 12 del documento de diseño.
+   - La regla de "llevar su comida" quedó aprobada y los archivos viejos se borraron (el dueño,
+     2026-12-07).
+   - Siguiente: que el dueño lo juegue (pasos en la conversación) y diga si guarda el commit.
+     Después, el **paso 2** (el Establo).
+
 ## Esta sesión (2026-12-04)
 
 - Se instaló la skill **grill-me** (en `C:\Users\USUARIO\.claude\skills\`). rtk y caveman no se
@@ -315,7 +325,7 @@ Detalle en `change-log.md` y en la sección 9 del diseño.
 - **El Glacial Shield frena de verdad** y una prueba nueva (`NpcDebuffSourceSmokeTest`) falla si
   un efecto solo de jugador se pone a un enemigo. Guardado: `1ed7f0a` (sin push).
 - **Los otros 16 efectos** que no hacían nada a los enemigos ya funcionan (el dueño dijo que sí):
-  frenos, congelación, la herida de las bestias, el electrificado. **Sin commit todavía.**
+  frenos, congelación, la herida de las bestias, el electrificado. Guardado: `93e26bb` (sin push).
 - **Paso 5, los bastones** (propuesta aceptada: "si continua"): las criaturas de la legión rodean y
   **embisten** (solo pegan en la embestida), +5 % por cada otra viva hasta +30 %, a 0,90-0,95x por
   hueco de la invocación vanilla de su etapa (antes 2,3x-4x). Siete firmas; el 7.º bastón, el
@@ -327,5 +337,46 @@ Detalle en `change-log.md` y en la sección 9 del diseño.
   tras los mecánicos, +52 % tras Plantera, +98 % tras el Moon Lord.
 - **Paso 7:** la guía en español y en inglés, `ReleaseState` (10 terminadas), README, la lista de
   guías del bot (sin publicar), STATE OF THE MOD y CHANGELOG 0.10 en los tres textos.
-- **Estado:** compila; **194/194 pruebas. Nada se ha visto en el juego.** Los 16 efectos y los
-  pasos 5 a 7 esperan el sí del dueño para el commit.
+- **Estado:** compila; **194/194 pruebas. Nada se ha visto en el juego.** Guardado en git con el
+  sí del dueño ("si haz los commits y continua"): `93e26bb` (los 16 efectos) y `2c98078` (pasos 5
+  a 7); cada uno se compiló y probó por separado antes de guardarlo. `en-US.hjson` solo con
+  nuestras líneas. Sin push.
+
+## Esta sesión (2026-12-07): el Beast Tamer, diseñado
+
+- Commits de lo anterior con el sí del dueño: `93e26bb` y `2c98078` (ver arriba).
+- Se revisó cómo estaban el Beast Tamer y el Tech Summoner (Q de "más daño", críticos de
+  invocación que no existen, 8 nodos, un set, sin guía). El dueño eligió el Beast Tamer y su
+  idea: domar como en ARK. Cuatro rondas de `/grill-me`: **D-053** y `docs/beast-tamer-taming.md`.
+  Las tres bestias imponentes las inventé yo (el dueño: "tú invéntalas"); la Q se llama PRIMAL
+  FORM (eligió él). Nada programado todavía.
+
+### El paso 1 del Beast Tamer: domar y llamar (2026-12-07)
+
+El dueño: "empieza el paso 1". Programado en pasos pequeños, compilando cada uno:
+
+- **Datos** (`Content/Taming/`): las 15 especies (`TameSpeciesRegistry`), sus 4 dietas
+  (`TameFood`: carne, fruta o setas, insectos, pescado; los bichos dorados, el Golden Delight y la
+  Golden Carp son comida perfecta), las reglas (`TamingRules`) y el registro de cada criatura
+  (`TamedCreature`). Los cuadros de animación se leyeron de los dibujos de vanilla.
+- **Rendir** (`TamingGlobalNPC`): el latigazo de un Invocador que lleva su comida deja a la
+  criatura RENDIDA por debajo del 20 % (el golpe nunca la mata). Cae, no pelea, no muere, ninguna
+  invocación la ataca, y sale la barra; cada golpe le quita barra y calidad; a los 30 s se levanta.
+  El servidor decide todo (paquetes `TameSubdue`, `TameFeed`, `TameResult`; `TameDespawn` se fue).
+- **Dar de comer** (`BeastTamingPlayer`): con su comida en la mano, clic sobre ella; la comida no se
+  come ni se suelta (`TamingFoodGlobalItem`).
+- **La invocación** (`TamedCreatureMinion`): se dibuja con el sprite de vanilla de la criatura que
+  domaste (un slime verde sigue verde) y se mueve según su familia: camina y salta, vuela, dispara
+  (el avispón) o nada (el tiburón, más fuerte en el agua). Ocupa ½, 1 o 2 huecos.
+- **El Silbato del Domador** (`TamerWhistle`, sprite de `gen_items.ps1`): llega con la primera
+  doma; llama a las más nuevas que quepan en tus huecos. Se fabrica con 8 de madera.
+- **Lo viejo:** los 6 bastones son recuerdos (no invocan, se venden); la lista vieja no se carga y
+  el jugador recibe un aviso una vez. Con el sí del dueño se **borraron** las 6 bestias viejas
+  (sus minions, su base `BeastMinion`, sus PNG y su parte de `gen_summons.ps1`) y el registro
+  viejo `BeastTameRegistry`; los tótems ya no apuntan a nada. La regla de llevar su comida, aprobada.
+- Pruebas: `BeastTamingSourceSmokeTest` reescrita para el sistema nuevo; `BeastTamerSourceSmokeTest`,
+  `SummonSpriteSourceSmokeTest`, `DefaultAssetCoverageSourceSmokeTest` y
+  `MultiplayerBleedSourceSmokeTest` al día (y vigilan que las bestias viejas no vuelvan). Compila sin avisos, 194/194, `.tmod` 0.10 armado. **Nada se ha jugado.**
+- CHANGELOG de 0.10 (las dos descripciones y `changelog.txt`): entrada del domado; la línea de
+  los efectos que no hacían nada pasa de 17 a 12 (las cinco bestias viejas ya no se invocan).
+  El Workshop queda en 7892 de 7900 caracteres (se acortaron líneas de 0.2, 0.5, 0.6 y 0.8).

@@ -112,7 +112,7 @@ $beastEntry = [regex]::Match($global, "private static void OpenBeastWoundOn\(.*?
 if ($beastEntry -notmatch 'Apply\(target, owner, durationTicks, BeastBleedDamage, beast: true\);' -or $beastEntry -notmatch 'if \(Main\.netMode == NetmodeID\.MultiplayerClient\)\s*\{\s*SendApply\(') {
     throw "OpenBeastWound must open the wound locally and, online, send it to the server."
 }
-foreach ($beast in @('RaptorMinion', 'SabertoothMinion', 'WyvernMinion', 'BloodfangWhipProjectile', 'FeralWhipProjectile', 'SavageWhipProjectile')) {
+foreach ($beast in @('BloodfangWhipProjectile', 'FeralWhipProjectile', 'SavageWhipProjectile')) {
     $src = Read-File (Join-Path $repoRoot "Content\Projectiles\Summoner\$beast.cs")
     if ($src -notmatch 'if \(Projectile\.owner == Main\.myPlayer\)\s*\{\s*BleedGlobalNPC\.OpenBeastWound\(Mod, target, Projectile\.owner, \d+\);') {
         throw "$beast must open a beast wound from its owner's client only (BleedGlobalNPC.OpenBeastWound)."

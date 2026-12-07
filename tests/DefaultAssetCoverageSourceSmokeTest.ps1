@@ -12,7 +12,6 @@ $assetBearingBases = @(
     "BaseNecroMinion",
     "EterniaPotionBuff",
     "MechanicTonicBuff",
-    "BeastMinion",
     "LegionMinion",
     "DroneMinion",
     "BaseEterniaWhipProjectile"

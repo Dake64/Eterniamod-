@@ -1,15 +1,11 @@
 using Terraria.ID;
-using Terraria.ModLoader;
-
-using Eternia.Content.Projectiles.Summoner;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
-    // Summons a savage sabertooth: bleeding bites that feed a little life back. Tamed from a Werewolf.
+    // A keepsake of the old pack (D-053): the sabertooth went back to the wild, and this staff summons
+    // nothing. Every summon comes from taming now (TamingGlobalNPC, the Tamer's Whistle).
     public class SabertoothFang : BeastStaff
     {
-        protected override int MinionType => ModContent.ProjectileType<SabertoothMinion>();
-
         public override void SetDefaults() =>
             SetStaffDefaults(48, 30, ItemRarityID.Lime, mana: 14);
     }

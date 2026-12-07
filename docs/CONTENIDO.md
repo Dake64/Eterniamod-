@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**464 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**465 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -188,7 +188,7 @@ abre ese archivo para saber cuál de las dos.
 | `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
 | `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |
 
-## Armas -- Invocador (46)
+## Armas -- Invocador (47)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -197,7 +197,7 @@ abre ese archivo para saber cuál de las dos.
 | `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta | hecho |
 | `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
-| `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  | vía BeastTameRegistry | hecho |
+| `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  |  | hecho |
 | `CircuitLash` | Circuit Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
 | `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
 | `ConstructCore` | Construct Core | LegionStaff | 14 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
@@ -217,10 +217,10 @@ abre ese archivo para saber cuál de las dos.
 | `PlagueGrimoire` | Plague Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 8 CursedFlame @ MythrilAnvil (+1 receta(s) más) | Receta | hecho |
 | `PlasmaDroneKit` | Plasma Drone Kit | DroneKit | 30 | 30 |  | LightPurple | 3 DroneChassis, 3 ServoCore, 2 CommandChip, 8 PlasmaCore, 8 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
 | `RailDroneKit` | Rail Drone Kit | DroneKit | 48 | 30 |  | Pink | 4 DroneChassis, 3 ServoCore, 3 CommandChip, 6 AncientBattery, 10 HallowedBar @ MythrilAnvil | Receta | hecho |
-| `RaptorTalon` | Raptor Talon | BeastStaff | 18 | 30 |  | Orange |  | vía BeastTameRegistry | hecho |
+| `RaptorTalon` | Raptor Talon | BeastStaff | 18 | 30 |  | Orange |  |  | hecho |
 | `RepeaterDroneKit` | Repeater Drone Kit | DroneKit | 13 | 30 |  | Green | 2 DroneChassis, 2 ServoCore, 1 CommandChip, 15 EnergeticFragment @ Anvils | Receta | hecho |
 | `ReveniteLash` | Revenite Lash | ModItem | 16 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
-| `SabertoothFang` | Sabertooth Fang | BeastStaff | 48 | 30 |  | Lime |  | vía BeastTameRegistry | hecho |
+| `SabertoothFang` | Sabertooth Fang | BeastStaff | 48 | 30 |  | Lime |  |  | hecho |
 | `SacrificeGrimoire` | Grimoire of Sacrifice | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 1 LifeCrystal @ WorkBenches | Receta | hecho |
 | `SavageLash` | Savage Lash | SummonerWhip | 84 | 22 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
 | `ScoutDroneKit` | Scout Drone Kit | DroneKit | 10 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
@@ -228,16 +228,17 @@ abre ese archivo para saber cuál de las dos.
 | `SingularityCore` | Singularity Core | LegionStaff | 72 | 32 |  | Red | 1 PhantomReliquary, 1 SentinelBeacon, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `SpiritBanner` | Spirit Banner | LegionStaff | 10 | 32 |  | Blue | 2 WispLantern, 15 Bone @ Anvils | Receta | hecho |
 | `SwarmGrimoire` | Swarm Grimoire | SpecializedGrimoire | 46 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `TamerWhistle` | Tamer's Whistle | ModItem |  | 30 |  | Blue | 8 Wood (grupo) @ WorkBenches | Receta; vía BeastTamingPlayer | hecho |
 | `TeslaDroneKit` | Tesla Drone Kit | DroneKit | 19 | 30 |  | Orange | 2 DroneChassis, 2 ServoCore, 2 CommandChip, 4 PlasmaCore @ Anvils | Receta | hecho |
 | `ThornLash` | Thorn Lash | SummonerWhip | 23 | 26 |  | Orange | 8 Stinger, 4 Vine, 6 JungleSpores @ Anvils | Receta | hecho |
 | `TitanGrimoire` | Titan Grimoire | SpecializedGrimoire | 56 |  |  | LightRed | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `TrainingWhip` | Training Whip | ModItem | 8 | 28 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
-| `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  | vía BeastTameRegistry | hecho |
+| `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  |  | hecho |
 | `VoidGrimoire` | Void Grimoire | SpecializedGrimoire | 54 |  |  | Lime | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `WarGrimoire` | War Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 8 RottenChunk @ WorkBenches (+1 receta(s) más) | Receta | hecho |
 | `WispLantern` | Wisp Lantern | LegionStaff | 5 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
-| `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  | vía BeastTameRegistry | hecho |
-| `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  | vía BeastTameRegistry | hecho |
+| `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  |  | hecho |
+| `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  |  | hecho |
 
 ## Armas de promoción (la que da cada subclase) (13)
 

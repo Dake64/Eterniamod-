@@ -1,15 +1,11 @@
 using Terraria.ID;
-using Terraria.ModLoader;
-
-using Eternia.Content.Projectiles.Summoner;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
-    // Hardmode. Summons a hulking bear bruiser. Obtained by TAMING a Unicorn.
+    // A keepsake of the old pack (D-053): the bear went back to the wild, and this staff summons
+    // nothing. Every summon comes from taming now (TamingGlobalNPC, the Tamer's Whistle).
     public class UrsineTotem : BeastStaff
     {
-        protected override int MinionType => ModContent.ProjectileType<BearMinion>();
-
         public override void SetDefaults() =>
             SetStaffDefaults(38, 34, ItemRarityID.Pink, mana: 12);
     }

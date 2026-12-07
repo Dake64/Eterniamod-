@@ -107,6 +107,30 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   invocaciones"; la Q de antes (Overclock) era, como las de las otras dos subclases del
   Invocador, solo "un rato de más daño" (D-016). Elegido en tres rondas de `/grill-me` ("si a
   todo" las tres veces).
+- **D-053** · 2026-12-07 · El Beast Tamer **consigue todas sus invocaciones domándolas**, con la
+  idea del dueño ("tipo ARK"): lo que domas es lo que obtienes (la criatura real, con el dibujo
+  del juego). Antes del Muro se doman animales y enemigos (unas 15 especies; cualquier
+  Invocador); en hardmode, criaturas mitológicas (4 de vanilla y 5 nuevas: Grifo, Mantícora,
+  Fénix, Hidra, Dragón estelar; solo el Beast Tamer). Se doma debilitando (menos del 20 %) y con
+  el látigo: queda **RENDIDA**, y su **comida** llena una barra; los golpes la bajan y empeoran la
+  doma. Calidad (rareza del mod + doma limpia) y niveles, con techo por etapa. El **Establo**
+  (pestaña del menú) y un silbato para llamarlas. **Tienen vida:** a 0 se **desmayan** y no se
+  pueden llamar hasta curarlas, solo con los **látigos de domador** (una familia propia) o con su
+  comida. La Ferocidad se llena con **la sangre** (la herida de bestia) y las presas; la Q es
+  **PRIMAL FORM**: la líder se transforma (más grande, aura, más vida, daño y velocidad, un ataque
+  propio); tras Plantera, dos; tras Moon Lord, toda la manada. Fase 2: tres **bestias
+  imponentes** (Ashfang Wyvern, Rimeback Behemoth, Stormhorn Tyrant) que huyen a dormir y se
+  doman dormidas. Todo con nombres y diseños propios. Diseño: `docs/beast-tamer-taming.md`.
+  **Para rendirla hay que LLEVAR su comida** (sin nada que coma en la bolsa, el latigazo es un
+  golpe normal y avisa de qué come): el latigazo es a propósito y nadie rinde murciélagos sin
+  querer. **El sistema viejo se borró** (las 6 bestias, su base `BeastMinion`, sus dibujos y el
+  registro viejo); los 6 bastones quedan como recuerdo porque una partida vieja los lleva.
+  *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
+  "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
+  mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques
+  diferentes"; "bestias que imponen respeto". Las bestias las inventa Claude ("tú invéntalas");
+  el nombre PRIMAL FORM lo eligió él. Cuatro rondas de `/grill-me`. La regla de la comida y el
+  borrado, aprobados por el dueño el 2026-12-07 ("si haz el 2 y el 3").
 
 ## Progresión y balance
 

@@ -51,6 +51,8 @@ $materials = [ordered]@{
   # the duel family (2026-10-07): the holster's leather and brass, the covenant's crimson and gold
   'Quickdraw'=@('6A4024','E0B050','2A180C'); 'DuelCovenant'=@('7A1A2A','FFD050','3A0A12'); 'ReactorCovenant'=@('6A7080','FF8030','1C2028');
   # the host family (2026-12-06, D-052): the herald's blue on a brass horn, the war banner's crimson, the covenant's ivory and light
+  # the Tamer's Whistle (2026-12-07, D-053): carved antler, a gold band, the grip a dark horn
+  'TamerWhistle'=@('D8C8A0','F0C050','6A4A28');
   'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030'); 'PhantomReliquary'=@('6A8AB0','D8F4FF','24344A');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
@@ -387,6 +389,20 @@ function Shp-Totem($g,$n,$w,$h){
   foreach ($y in @(($h*0.5),($h*0.65),($h*0.8))) { Seg $g ($w*0.46-($y-$h*0.5)*0.4) $y ($w*0.54-($y-$h*0.5)*0.4) $y 0.8 'a' }
   Px $g ($w*0.3) ($h-1.5) 'g'
 }
+function Shp-Whistle($g,$n,$w,$h){
+  # THE TAMER'S WHISTLE (2026-12-07, D-053): a carved antler whistle lying across, a dark horn
+  # mouthpiece on the left, the sound hole cut in its top, a gold band near the rounded closed end
+  # and a leather tassel hanging from it. Thick and short, so it reads at 1x in the hotbar (a thin
+  # cord looping under it broke into loose pixels under the outline, 2026-12-07).
+  Seg $g 3 5.5 ($w-4) 5.5 4.2 'm'                         # the body
+  Ellipse $g ($w-3.6) 5.5 2.6 2.6 'm'                     # its rounded closed end
+  Poly $g @(0.3,4.2,3.6,3.6,3.6,7.4,0.3,6.8) 'g'          # the mouthpiece, dark horn
+  Box $g 5.5 3.4 7 4.2 'dark'                             # the sound hole
+  Seg $g 4.2 4.4 9.5 4.4 0.6 'light'                      # the light along its top
+  Seg $g ($w-6) 3 ($w-6) 8 1.3 'a'                        # the gold band
+  Seg $g ($w-3) 8 ($w-2.4) ($h-0.8) 1.3 'leather'         # the tassel
+  Px $g 8 4.4 'white'                                     # a glint
+}
 function Shp-Banner($g,$n,$w,$h){
   Seg $g ($w*0.25) ($h-1.5) ($w*0.25) 1.5 1.4 'wood'; Px $g ($w*0.25) 1 'gold'
   if ($n -match 'Lantern') { Box $g ($w*0.35) 3 ($w*0.85) ($h*0.7) 'steel'; Box $g ($w*0.42) 4.5 ($w*0.78) ($h*0.62) 'a'; Seg $g ($w*0.35) 3 ($w*0.25) 2 0.8 'steel' }
@@ -704,6 +720,7 @@ function ShapeFor($name,$base,$folder){
     'Summoner' {
       if ($base -eq 'SummonerWhip' -or $n -match 'Lash|Whip') { return @{ s='whip'; w=20; h=20 } }
       if ($base -eq 'SpecializedGrimoire' -or $n -match 'Grimoire|Book') { return @{ s='book'; w=12; h=14 } }
+      if ($n -match 'Whistle') { return @{ s='whistle'; w=16; h=12 } }   # the Tamer's Whistle (D-053)
       if ($base -eq 'BeastStaff') { return @{ s='totem'; w=10; h=20 } }
       if ($base -eq 'LegionStaff') { return @{ s='banner'; w=12; h=20 } }
       if ($base -eq 'DroneKit') { return @{ s='dronekit'; w=14; h=12 } }
@@ -814,6 +831,7 @@ function Draw-Shape($g,$spec,$n){
     'whip'     { Shp-WhipCoil $g $n $w $h }
     'book'     { Shp-Book $g $n $w $h }
     'totem'    { Shp-Totem $g $n $w $h }
+    'whistle'  { Shp-Whistle $g $n $w $h }
     'banner'   { Shp-Banner $g $n $w $h }
     'dronekit' { Shp-DroneKit $g $n $w $h }
     'staff'    { Shp-Staff $g $n $w $h $spec.k }

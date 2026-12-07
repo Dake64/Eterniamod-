@@ -13,7 +13,7 @@ Eighteen subclasses, each with its own mechanic and arsenal:
   (Reserved Life), Arcane Bard (the Refrain).
 - Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunslinger (the weak points),
   Virtuoso (the Volley).
-- Summoner: Beast Tamer (Ferocity), Advanced Summoner (the Ascension), Tech Summoner (the Power Core).
+- Summoner: Beast Tamer (taming), Advanced Summoner (the Ascension), Tech Summoner (the Power Core).
 
 More than progression:
 - The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
@@ -82,33 +82,34 @@ STATE OF THE MOD (0.10) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.10 (2026-12-06)
+0.10 (2026-12-07)
 - The ADVANCED SUMMONER finished (ten subclasses ready): the most slots of anyone; your summons
   fill a COMMAND bar and the skill key's ASCENSION makes them hit harder and ECHO every blow;
-  nineteen nodes and ETERNAL HOST; three armours; the Host accessories fuse; seven legion staves,
-  a signature each, at 0.90x-0.95x vanilla's.
+  nineteen nodes and ETERNAL HOST; three armours; the Host accessories fuse; seven legion staves at
+  0.90x-0.95x vanilla's.
 - The ENERGY GUNNER finished: the heat is SPENT -- every shot stores its damage and the skill
   key's DISCHARGE fires it as a ray; the red line from Plantera; nineteen nodes and MELTDOWN;
-  three armours; the reactor accessories fuse; 21 energy weapons, a signature each, at 0.92x-1x.
-- Eight promotion weapons showed another item's picture: each shows its own now, and the
-  Training Pistol is redrawn as a service revolver.
+  three armours; the reactor accessories fuse; 21 energy weapons at 0.92x-1x.
+- Eight promotion weapons show their own picture now; the Training Pistol is a service revolver.
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING (saves keep it).
-- 17 effects that did nothing to foes now work: slows, freezes, shocks and the beasts' bleeds.
+- 12 effects that did nothing to foes now work: slows, freezes, shocks, bleeds.
+- TAMING, the Beast Tamer's first step: lash a weakened creature with its food in your bag and
+  it lies SUBDUED; feed it and it joins your stable, drawn as itself. Fifteen kinds, any
+  Summoner; the TAMER'S WHISTLE calls them. The old six beasts went back to the wild.
 0.9 (2026-12-05)
 - The GUNSLINGER finished (weak points, Dead Eye), LEVEL CAPS (LIMIT BROKEN), the Awakening at
   level 20, the Eternal redrawn formless.
 0.8 (2026-10-07)
 - The ELEMENTALIST and the ARCHER finished (seven subclasses ready): one element and its
-  infusion; the hunt; the Fighter's gates balanced; the homepage button opens the Discord.
+  infusion; the hunt; the Fighter's gates balanced.
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon.
 0.6 (2026-09-30)
-- The mod's texts back (they never loaded in 0.5), the INFINITY MAGE finished, the Cursed Mage's
-  and the Elementalist's whole passes, English guides, mage weapon balance.
+- The mod's texts back, the INFINITY MAGE finished, Cursed Mage and Elementalist passes,
+  English guides, mage weapon balance.
 0.5 (2026-09-23)
-- The Mage's passive tree fixed and in four routes, the GUARDIAN finished, the INFINITY MAGE
-  playable.
+- The Mage's passive tree in four routes, the GUARDIAN finished, the INFINITY MAGE playable.
 0.4 (2026-09-18)
 - The GUARDIAN's pass (GUARD, the BASTION, thirteen signature shields), BY RARITY, YOUR FIGHT,
   multiplayer sync, Boss Checklist.
@@ -116,8 +117,7 @@ CHANGELOG
 - The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel, the
   Soul page as a character sheet.
 0.2 (2026-09-16)
-- First Steps, thirteen signature fists, the EXP bar clear of the inventory, the Eternal's
-  warning about unfinished subclasses.
+- First Steps, thirteen signature fists, the Eternal's warning about unfinished subclasses.
 0.1
 - First public build.
 Full notes for every version are in the mod's in-game page.

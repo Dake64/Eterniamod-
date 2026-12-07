@@ -1,4 +1,5 @@
 using System.IO;
+using Eternia.Content.Globals;
 using Eternia.Content.NPCs;
 using Eternia.Content.Players;
 using Eternia.Content.Systems;
@@ -13,7 +14,6 @@ namespace ETERNIA
     public enum EterniaMessageType : byte
     {
         AddExperience,
-        TameDespawn,
 
         // A Warrior opened a wound (client -> server), or the server relays one it accepted
         // (server -> every other client). See BleedGlobalNPC for why the wound has to travel.
@@ -74,7 +74,19 @@ namespace ETERNIA
         // The Advanced Summoner opened an ASCENSION (client -> server -> every other client): its
         // ticks, so the summons glow and the light shows on every screen; the echoes are the
         // owner's projectiles, already synced. AdvancedSummonerPlayer (D-052).
-        Ascension
+        Ascension,
+
+        // Taming (D-053, TamingGlobalNPC). A Summoner's whip subdued a weakened creature (client ->
+        // server): the server checks it and writes the SUBDUED state, which rides SendExtraAI.
+        TameSubdue,
+
+        // The tamer fed its subdued creature (client -> server): the npc and the item. The client
+        // already spent the item; the server checks the creature eats it and fills the bar.
+        TameFeed,
+
+        // The bar filled (server -> the tamer only): the species, its look, the quality and where it
+        // stood. The tamer's client adds it to its Stable (BeastTamingPlayer.ReceiveTame).
+        TameResult
     }
 
     public class ETERNIA : Mod
@@ -107,25 +119,55 @@ namespace ETERNIA
 
                     break;
 
-                case EterniaMessageType.TameDespawn:
-                    int npcIndex = reader.ReadInt32();
+                case EterniaMessageType.TameSubdue:
+                {
+                    int npcIndex = reader.ReadInt16();
 
-                    // A client tamed a creature; only the server may remove an NPC. Despawn it
-                    // WITHOUT running loot (a tamed beast joins you, it does not drop), then sync.
-                    if (Main.netMode == NetmodeID.Server &&
-                        npcIndex >= 0 && npcIndex < Main.maxNPCs)
+                    // Only the server writes an NPC's state; the sender is the tamer, whatever it
+                    // claims. The whip's damage arrived first (same connection, in order), so a
+                    // creature still above the line was not weakened enough: refused.
+                    if (Main.netMode == NetmodeID.Server && npcIndex >= 0 && npcIndex < Main.maxNPCs)
                     {
                         NPC npc = Main.npc[npcIndex];
 
-                        if (npc.active)
+                        if (npc.active && npc.life > 0 &&
+                            npc.life <= npc.lifeMax * Eternia.Content.Taming.TamingRules.SubdueLife + 1)
                         {
-                            npc.life = 0;
-                            npc.active = false;
-                            NetMessage.SendData(MessageID.SyncNPC, number: npcIndex);
+                            TamingGlobalNPC.StartSubdue(npc, whoAmI);
                         }
                     }
 
                     break;
+                }
+
+                case EterniaMessageType.TameFeed:
+                {
+                    int npcIndex = reader.ReadInt16();
+                    int itemType = reader.ReadInt32();
+
+                    if (Main.netMode == NetmodeID.Server && npcIndex >= 0 && npcIndex < Main.maxNPCs)
+                    {
+                        TamingGlobalNPC.Feed(Main.npc[npcIndex], whoAmI, itemType);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.TameResult:
+                {
+                    int species = reader.ReadByte();
+                    int look = reader.ReadInt32();
+                    int quality = reader.ReadByte();
+                    Vector2 where = reader.ReadVector2();
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        Main.LocalPlayer.GetModPlayer<BeastTamingPlayer>()
+                            .ReceiveTame(species, look, quality, where);
+                    }
+
+                    break;
+                }
 
                 case EterniaMessageType.ApplyBleed:
                 {
