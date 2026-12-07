@@ -133,6 +133,7 @@ namespace ETERNIA
                     int owner = reader.ReadByte();
                     int duration = reader.ReadInt32();
                     int damagePerTick = reader.ReadInt32();
+                    bool beast = reader.ReadBoolean(); // a beast wound (BleedGlobalNPC.BeastWound)
 
                     if (target < 0 || target >= Main.maxNPCs || !Main.npc[target].active)
                     {
@@ -154,7 +155,13 @@ namespace ETERNIA
                     duration = System.Math.Clamp(duration, 1, 60 * 60);
                     damagePerTick = System.Math.Clamp(damagePerTick, 1, 500);
 
-                    BleedGlobalNPC.Apply(Main.npc[target], owner, duration, damagePerTick);
+                    // A beast wound's damage is fixed: the server sets it, a client cannot claim more.
+                    if (beast)
+                    {
+                        damagePerTick = BleedGlobalNPC.BeastBleedDamage;
+                    }
+
+                    BleedGlobalNPC.Apply(Main.npc[target], owner, duration, damagePerTick, beast);
 
                     // Relay to everyone else so their copies of the wound (owner, timer) match
                     // -- "only YOUR wounds pay you" is decided on each client from these.
@@ -162,7 +169,7 @@ namespace ETERNIA
                     {
                         BleedGlobalNPC.SendApply(
                             this, Main.npc[target], owner, duration, damagePerTick,
-                            ignoreClient: whoAmI);
+                            ignoreClient: whoAmI, beast: beast);
                     }
 
                     break;

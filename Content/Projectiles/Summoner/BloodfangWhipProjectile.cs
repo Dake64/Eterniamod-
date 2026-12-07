@@ -3,6 +3,8 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
+using Eternia.Content.NPCs;
+
 namespace Eternia.Content.Projectiles.Summoner
 {
     // Evil-biome whip. Tears wounds open -- tagged foes bleed.
@@ -20,7 +22,12 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             base.OnHitNPC(target, hit, damageDone);
 
-            target.AddBuff(BuffID.Bleeding, 300);
+            // A real wound (BleedGlobalNPC.OpenBeastWound, 6 a second): until 2026-12-06 this was
+            // vanilla's Bleeding, a PLAYER debuff -- on a foe the icon showed and nothing bled.
+            if (Projectile.owner == Main.myPlayer)
+            {
+                BleedGlobalNPC.OpenBeastWound(Mod, target, Projectile.owner, 300);
+            }
         }
     }
 }

@@ -1,5 +1,7 @@
 using Terraria;
-using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Buffs;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -14,7 +16,9 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             if (shot.ModProjectile is DroneLaser laser)
             {
-                laser.DebuffType = BuffID.Electrified;
+                // The mod's Electrified (8 defense off): vanilla's is a PLAYER debuff and did
+                // nothing to a foe until 2026-12-06.
+                laser.DebuffType = ModContent.BuffType<Electrified>();
                 laser.DebuffTime = 120;
             }
         }

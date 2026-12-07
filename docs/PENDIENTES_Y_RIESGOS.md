@@ -55,19 +55,20 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   al actualizar. El dueño la pega a mano en Steam ("Editar título y descripción"). OJO: desde el
   2026-12-05 el archivo ya dice 0.10 (sin publicar); el texto de la 0.9 se copia con
   `git show 4647150:description_workshop.txt | Set-Clipboard` (es solo ASCII, no se estropea).
-- **P1 · Efectos de jugador puestos a enemigos (2026-12-06):** un enemigo solo reacciona a 28 de
-  los efectos de vanilla (los que `NPC.UpdateNPC_BuffSetFlags` convierte en una marca, leído del
-  `tModLoader.dll` 1.4.4.9). Slow, Chilled, Frozen, Electrified y Bleeding son de JUGADOR: puestos a
-  un enemigo, sale el icono encima y no pasa nada. **El Glacial Shield, ARREGLADO** (su frenado
-  es ahora el frío del Elementalist, `ElementalChill`: 40 % menos de movimiento, 15 % a los jefes,
-  2 s). Quedan **16**, que la prueba `tests/NpcDebuffSourceSmokeTest.ps1` tiene en su lista de
-  pendientes (falla si aparece uno nuevo): el Frostpiercer (Chilled y Frozen; Archer), la
-  habilidad del Virtuoso (Slow), el Construct y el Sentinel del Advanced Summoner (van en el paso
-  5), el oso y el jabalí del Beast Tamer (Slow) y su sangrado (Bleeding: Raptor, Sabertooth,
-  Wyvern y los látigos Bloodfang, Feral y Savage), y el Tech Summoner (Electrified: drones Tesla
-  y Omega y el látigo Omega). Arreglo propuesto, cada uno con lo que ya tiene el mod: frío →
-  `ElementalChill` / `ElementalFrozen`; Electrified → el `Electrified` del mod (-8 de defensa);
-  Bleeding → el `BleedDebuff` del mod. Espera el visto bueno del dueño.
+- **P1 · Efectos de jugador puestos a enemigos: los 17, ARREGLADOS (2026-12-06), sin jugar.** Un
+  enemigo solo reacciona a 28 de los efectos de vanilla (los que `NPC.UpdateNPC_BuffSetFlags`
+  convierte en una marca, leído del `tModLoader.dll` 1.4.4.9). Slow, Chilled, Frozen, Electrified
+  y Bleeding son de JUGADOR: puestos a un enemigo, salía el icono y no pasaba nada. Ahora:
+  frenados → el frío del mod (`ElementalStatusGlobalNPC.Chill`: 40 % menos de movimiento, 15 % a
+  los jefes) en el Glacial Shield, el Re-Mi-Re del Virtuoso, el oso y el jabalí del Beast Tamer y
+  el Construct; el Frostpiercer enfría y su Perfect Shot congela (`Freeze`); las descargas → el
+  `Electrified` del mod (-8 de defensa contra todos los golpes) en los drones Tesla y Omega, el
+  látigo Omega y el Sentinel; el sangrado de las bestias (Raptor, Sabertooth, Wyvern y los látigos
+  Bloodfang, Feral y Savage) → una **herida de bestia** del mod (`BleedGlobalNPC.OpenBeastWound`,
+  6 de daño por segundo, viaja en el mismo paquete que la del Guerrero y nunca le quita su
+  herida abierta). `tests/NpcDebuffSourceSmokeTest.ps1` falla si vuelve a aparecer uno. Mirar en
+  el juego: que cada uno se note (azul y lento, congelado, chispas de sangre, menos defensa), y la
+  herida de bestia con dos jugadores (un Guerrero y un Beast Tamer sobre el mismo enemigo).
 - **P2 · Las 9 subclases a medias** (lista en `ESTADO_ACTUAL.md`). El Energy Gunner se terminó el
   2026-12-05 (D-051, los 7 pasos programados; sin jugar). La siguiente, elegida por el dueño el
   2026-12-06: el **Advanced Summoner** (D-052, `docs/advanced-summoner-ascension.md`), pasos 1 a 4 hechos.
@@ -234,7 +235,7 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 ## Decisiones que esperan al dueño
 
 - ~~¿Le entramos al **Energy Gunner** como siguiente subclase?~~ **SÍ (2026-12-05):** D-051.
-- **Efectos de jugador puestos a enemigos:** ¿se arreglan los 16 que quedan (ver "Por hacer")?
+- ~~**Efectos de jugador puestos a enemigos:** ¿se arreglan los 16 que quedan?~~ **SÍ (2026-12-06):** arreglados.
 - **Puntos por nivel:** ¿se ajustan a lo que dicen las simulaciones?
 - **Armas de puño:** ¿pasada de balance contra vanilla?
 - **Keystones:** ¿el +25 se queda?

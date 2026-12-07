@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-06 - Los 16 efectos de jugador puestos a enemigos, arreglados
+
+- Objetivo: que cada efecto que un arma promete sobre un enemigo funcione (D-043); el dueño dijo
+  que sí a arreglar los 16 que encontró `NpcDebuffSourceSmokeTest`.
+- Archivos principales: `Frostpiercer.cs`, `VirtuosoPlayer.cs`; en `Content/Projectiles/Summoner`:
+  `BearMinion`, `BoarMinion`, `ArcaneConstructMinion`, `ArcSentinelMinion`, `TeslaDrone`,
+  `OmegaDrone`, `OmegaWhipProjectile`, `RaptorMinion`, `SabertoothMinion`, `WyvernMinion`,
+  `BloodfangWhipProjectile`, `FeralWhipProjectile`, `SavageWhipProjectile`;
+  `Content/NPCs/BleedGlobalNPC.cs` y `ETERNIA.cs` (la herida de bestia); pruebas
+  `NpcDebuffSourceSmokeTest` (lista de pendientes vacía), `MultiplayerBleedSourceSmokeTest`
+  (sección 3b) y `ArcherArsenalSourceSmokeTest` (la congelación del Frostpiercer).
+- Cambios:
+  - Frenados (Slow) → el frío del mod (`ElementalStatusGlobalNPC.Chill`); el Frostpiercer
+    (Chilled, Frozen) → `Chill` y `Freeze`.
+  - Electrified de vanilla → el `Electrified` del mod (-8 de defensa, el del Energy Gunner).
+  - Bleeding de vanilla → **herida de bestia**: el sangrado del mod solo corría si su dueño era un
+    Guerrero activo, así que se añadió `BeastWound` a `BleedGlobalNPC`: corre sea cual sea la
+    clase del dueño, a un daño fijo (`BeastBleedDamage` = la herida del Guerrero sin afinidad, 6
+    por segundo), viaja en el paquete `ApplyBleed` (un `bool` más; el servidor pone el daño él
+    mismo) y nunca sustituye la herida abierta de un Guerrero. Cada bestia la abre solo desde el
+    cliente de su dueño (`OpenBeastWound`), también en el segmento que lleva la vida de un gusano.
+- Verificacion: compila sin errores; 193/193 pruebas. **Sin jugar**, ni en uno ni en dos jugadores.
+- Pendientes/riesgos: P1 en `PENDIENTES_Y_RIESGOS.md`. Las bestias pegan más que antes (antes su
+  sangrado no hacía nada): el balance del Beast Tamer no se ha medido contra vanilla.
+
 ## 2026-12-06 - Glacial Shield: su frenado no hacía nada; prueba de efectos en enemigos
 
 - Objetivo: que el Glacial Shield frene de verdad (D-043) y que una prueba vigile el fallo en

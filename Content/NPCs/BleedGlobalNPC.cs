@@ -61,6 +61,13 @@ namespace Eternia.Content.NPCs
         // server can tick a remote player's wound without knowing their passive tree.
         public int BleedDamage;
 
+        // A BEAST wound (2026-12-06): opened by the Beast Tamer's beasts and whips, not by a
+        // Warrior, so it ticks whatever the owner's class (TryGetActiveWarriorOwner) at a fixed
+        // BeastBleedDamage -- a Warrior's wound with no Bleed affinity. Until then they put
+        // vanilla's Bleeding on the foe: a PLAYER debuff, so the icon showed and nothing bled.
+        public bool BeastWound;
+        public static readonly int BeastBleedDamage = GetBleedDamage(0);
+
         // Crimson Requiem's mark stacks and how long since the last one was laid. When the stacks
         // reach the threshold the blade detonates them (SwordIdentityGlobalItem); if the Swordsman
         // stops pressing, the marks fade so the requiem has to be actively "sung".
@@ -80,9 +87,20 @@ namespace Eternia.Content.NPCs
         //   * multiplayer client: AddBuff is QUIET -- applied locally for instant feedback,
         //     never sent, because the ApplyBleed packet is what asks the server to apply it
         //     (a vanilla AddNPCBuff request would be refused by the server's immunity table).
-        public static void Apply(NPC target, int owner, int durationTicks, int damagePerTick)
+        public static void Apply(NPC target, int owner, int durationTicks, int damagePerTick, bool beast = false)
         {
             if (target == null || !target.active)
+            {
+                return;
+            }
+
+            var bleed =
+                target.GetGlobalNPC<BleedGlobalNPC>();
+
+            // A beast wound never takes over a Warrior's wound that is still open: it would swap
+            // a class-gated, affinity-grown wound for the beasts' fixed one (online, a Warrior
+            // and a Beast Tamer on the same foe). A Warrior's wound does replace a beast one.
+            if (beast && bleed.BleedTimer > 0 && !bleed.BeastWound)
             {
                 return;
             }
@@ -100,19 +118,17 @@ namespace Eternia.Content.NPCs
                 durationTicks,
                 quiet: Main.netMode == NetmodeID.MultiplayerClient);
 
-            var bleed =
-                target.GetGlobalNPC<BleedGlobalNPC>();
-
             bleed.BleedTimer = durationTicks;
             bleed.BleedOwner = owner;
             bleed.BleedDamage = damagePerTick;
+            bleed.BeastWound = beast;
         }
 
         // The striking client tells the server (or the server tells the other clients) about a
         // wound. toClient / ignoreClient follow ModPacket.Send's contract.
         public static void SendApply(
             Mod mod, NPC target, int owner, int durationTicks, int damagePerTick,
-            int toClient = -1, int ignoreClient = -1)
+            int toClient = -1, int ignoreClient = -1, bool beast = false)
         {
             ModPacket packet = mod.GetPacket();
             packet.Write((byte)EterniaMessageType.ApplyBleed);
@@ -120,7 +136,35 @@ namespace Eternia.Content.NPCs
             packet.Write((byte)owner);
             packet.Write(durationTicks);
             packet.Write(damagePerTick);
+            packet.Write(beast);
             packet.Send(toClient, ignoreClient);
+        }
+
+        // The beasts' one entry point (the Beast Tamer's beasts and whips): opens a beast wound
+        // on the foe -- and on the segment that owns a worm's health, as a Warrior's wound does --
+        // locally for instant feedback and, online, on the server. Call it from the striking
+        // client's hit hook only; a remote copy of a beast never decides.
+        public static void OpenBeastWound(Mod mod, NPC target, int owner, int durationTicks)
+        {
+            OpenBeastWoundOn(mod, target, owner, durationTicks);
+
+            if (target.realLife >= 0 &&
+                target.realLife < Main.maxNPCs &&
+                target.realLife != target.whoAmI &&
+                Main.npc[target.realLife].active)
+            {
+                OpenBeastWoundOn(mod, Main.npc[target.realLife], owner, durationTicks);
+            }
+        }
+
+        private static void OpenBeastWoundOn(Mod mod, NPC target, int owner, int durationTicks)
+        {
+            Apply(target, owner, durationTicks, BeastBleedDamage, beast: true);
+
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                SendApply(mod, target, owner, durationTicks, BeastBleedDamage, beast: true);
+            }
         }
 
         public override void ResetEffects(NPC npc)
@@ -133,6 +177,7 @@ namespace Eternia.Content.NPCs
             {
                 BleedOwner = -1;
                 BleedDamage = 0;
+                BeastWound = false;
             }
 
             if (DeathmarkTimer > 0)
@@ -172,6 +217,7 @@ namespace Eternia.Content.NPCs
                 BleedTimer = 0;
                 BleedOwner = -1;
                 BleedDamage = 0;
+                BeastWound = false;
                 return;
             }
 
@@ -232,6 +278,12 @@ namespace Eternia.Content.NPCs
             if (owner == null || !owner.active)
             {
                 return false;
+            }
+
+            // A beast wound is the beasts', not a Warrior's: it bleeds whatever its owner's class.
+            if (BeastWound)
+            {
+                return true;
             }
 
             // The server only ever receives a wound from the ApplyBleed packet, which a client

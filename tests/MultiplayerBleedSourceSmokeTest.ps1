@@ -22,7 +22,7 @@ $necro  = Read-File (Join-Path $repoRoot "Content\Globals\NecromancerKillGlobalN
 
 # --- 1. ONE way to open a wound, on every side --------------------------------------------
 
-if ($global -notmatch 'public static void Apply\(NPC target, int owner, int durationTicks, int damagePerTick\)') {
+if ($global -notmatch 'public static void Apply\(NPC target, int owner, int durationTicks, int damagePerTick, bool beast = false\)') {
     throw "BleedGlobalNPC needs a single Apply(target, owner, duration, damage) entry point shared by the client and the packet handler."
 }
 $apply = [regex]::Match($global, "public static void Apply\(.*?\n        \}", 'Singleline').Value
@@ -76,7 +76,7 @@ if ([string]::IsNullOrEmpty($handler)) { throw "HandlePacket needs an ApplyBleed
 if ($handler -notmatch 'if \(Main\.netMode == NetmodeID\.Server\)\s*\{\s*owner = whoAmI;') {
     throw "The server must take the SENDER as the wound's owner, never the owner a client claims."
 }
-if ($handler -notmatch 'BleedGlobalNPC\.Apply\(Main\.npc\[target\], owner, duration, damagePerTick\);') {
+if ($handler -notmatch 'BleedGlobalNPC\.Apply\(Main\.npc\[target\], owner, duration, damagePerTick, beast\);') {
     throw "The ApplyBleed handler must open the wound through BleedGlobalNPC.Apply."
 }
 if ($handler -notmatch 'ignoreClient: whoAmI') {
@@ -84,6 +84,39 @@ if ($handler -notmatch 'ignoreClient: whoAmI') {
 }
 if ($handler -notmatch 'System\.Math\.Clamp\(duration' -or $handler -notmatch 'System\.Math\.Clamp\(damagePerTick') {
     throw "The server should clamp what a client sends (duration, damage)."
+}
+
+# --- 3b. The BEAST wound (2026-12-06) -------------------------------------------------------
+# The Beast Tamer's beasts and whips put vanilla's Bleeding on foes -- a PLAYER debuff, so nothing
+# bled. They now open the mod's wound as a BEAST wound: it ticks whatever the owner's class, at a
+# fixed damage the server sets itself, travels in the same packet, and never takes over a
+# Warrior's open wound.
+
+if ($global -notmatch 'public bool BeastWound;' -or $global -notmatch 'public static readonly int BeastBleedDamage = GetBleedDamage\(0\);') {
+    throw "BleedGlobalNPC needs the BeastWound flag and a fixed BeastBleedDamage (a Warrior's wound with no affinity)."
+}
+if ($apply -notmatch 'if \(beast && bleed\.BleedTimer > 0 && !bleed\.BeastWound\)\s*\{\s*return;' -or $apply -notmatch 'bleed\.BeastWound = beast;') {
+    throw "Apply must mark a beast wound, and a beast wound must never replace a Warrior's open one."
+}
+if ($global -notmatch 'if \(BeastWound\)\s*\{\s*return true;') {
+    throw "A beast wound must bleed whatever its owner's class (TryGetActiveWarriorOwner)."
+}
+$send = [regex]::Match($global, "public static void SendApply\(.*?\n        \}", 'Singleline').Value
+if ($send -notmatch 'bool beast = false' -or $send -notmatch 'packet\.Write\(beast\);') {
+    throw "SendApply must carry the beast flag in the packet."
+}
+if ($handler -notmatch 'bool beast = reader\.ReadBoolean\(\);' -or $handler -notmatch 'if \(beast\)\s*\{\s*damagePerTick = BleedGlobalNPC\.BeastBleedDamage;' -or $handler -notmatch 'beast: beast\)') {
+    throw "The ApplyBleed handler must read the beast flag, set a beast wound's damage itself, and relay the flag."
+}
+$beastEntry = [regex]::Match($global, "private static void OpenBeastWoundOn\(.*?\n        \}", 'Singleline').Value
+if ($beastEntry -notmatch 'Apply\(target, owner, durationTicks, BeastBleedDamage, beast: true\);' -or $beastEntry -notmatch 'if \(Main\.netMode == NetmodeID\.MultiplayerClient\)\s*\{\s*SendApply\(') {
+    throw "OpenBeastWound must open the wound locally and, online, send it to the server."
+}
+foreach ($beast in @('RaptorMinion', 'SabertoothMinion', 'WyvernMinion', 'BloodfangWhipProjectile', 'FeralWhipProjectile', 'SavageWhipProjectile')) {
+    $src = Read-File (Join-Path $repoRoot "Content\Projectiles\Summoner\$beast.cs")
+    if ($src -notmatch 'if \(Projectile\.owner == Main\.myPlayer\)\s*\{\s*BleedGlobalNPC\.OpenBeastWound\(Mod, target, Projectile\.owner, \d+\);') {
+        throw "$beast must open a beast wound from its owner's client only (BleedGlobalNPC.OpenBeastWound)."
+    }
 }
 
 # --- 4. Server-side OnKill credits reach the players ----------------------------------------

@@ -93,8 +93,10 @@ if ($bowSrc["MythrilPrecisionBow"] -notmatch "perfect" -or $bowSrc["MythrilPreci
     throw "MythrilPrecisionBow Perfect Shots should ignore defense."
 }
 
-if ($bowSrc["Frostpiercer"] -notmatch "BuffID\.Frozen") {
-    throw "Frostpiercer Perfect Shots should freeze normal enemies."
+# The mod's freeze: vanilla's Frozen is a PLAYER debuff and did nothing to a foe until 2026-12-06
+# (NpcDebuffSourceSmokeTest).
+if ($bowSrc["Frostpiercer"] -notmatch "perfect && !target\.boss" -or $bowSrc["Frostpiercer"] -notmatch "ElementalStatusGlobalNPC\.Freeze\(target") {
+    throw "Frostpiercer Perfect Shots should freeze normal enemies (ElementalStatusGlobalNPC.Freeze)."
 }
 
 if ($bowSrc["ChlorophyteSniperBow"] -notmatch "UpdateArrow") {

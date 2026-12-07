@@ -19,8 +19,13 @@
   service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
   Gunslinger's. A save that bought it keeps it under the new name.
-- The GLACIAL SHIELD's aura really slows foes now. Its slow was a player-only effect, which an
-  enemy ignores: the icon showed over the foe and nothing happened.
+- SEVENTEEN EFFECTS THAT DID NOTHING TO FOES NOW WORK. They were player-only effects, which an
+  enemy ignores: the icon showed over the foe and nothing happened. The Glacial Shield's aura and
+  the Virtuoso's Re-Mi-Re slow; the Frostpiercer chills, and its Perfect Shot freezes; the Beast
+  Tamer's bear and boar slow, and its raptor, sabertooth, wyvern and three whips open a real
+  wound (6 damage a second); the Tech Summoner's Tesla and Omega drones and the Omega whip
+  electrify (8 defense off for every hit); the Advanced Summoner's Construct slows and its
+  Sentinel electrifies.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

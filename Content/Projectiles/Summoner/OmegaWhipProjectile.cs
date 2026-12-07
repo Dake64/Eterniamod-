@@ -1,7 +1,9 @@
 using Microsoft.Xna.Framework;
 
 using Terraria;
-using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Buffs;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -22,7 +24,9 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             base.OnHitNPC(target, hit, damageDone);
 
-            target.AddBuff(BuffID.Electrified, 240);
+            // The mod's Electrified: 8 defense off, against every hit (EnergySignatureGlobalNPC). Until
+            // 2026-12-06 it was vanilla's, a PLAYER debuff that did nothing to a foe.
+            target.AddBuff(ModContent.BuffType<Electrified>(), 240);
         }
     }
 }

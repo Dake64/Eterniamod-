@@ -20,31 +20,11 @@ $npcReacts = @(
     'BloodButcherer', 'Shimmer'
 )
 
-# Known uses still waiting for the owner's word (docs/PENDIENTES_Y_RIESGOS.md, "Efectos de jugador
-# puestos a enemigos"). Each leaves this list when it is fixed; a listed one that is already gone
-# fails the test, so the list never goes stale.
+# Known uses waiting for a fix, if one ever has to wait (the sixteen found on 2026-12-06 were all
+# fixed that day: the cold is the mod's chill and freeze, the shocks its Electrified, the beasts'
+# bleeding a BEAST wound -- BleedGlobalNPC.OpenBeastWound). A listed one that is already gone fails
+# the test, so the list never goes stale.
 $pending = @(
-    # Archer: the Frostpiercer's chill and its Perfect Shot freeze
-    'Content\Items\Weapons\Ranger\Frostpiercer.cs:Chilled'
-    'Content\Items\Weapons\Ranger\Frostpiercer.cs:Frozen'
-    # Virtuoso: the slow of its skill (it confuses too, and that works)
-    'Content\Players\VirtuosoPlayer.cs:Slow'
-    # Advanced Summoner: the Construct's slow, the Sentinel's shock (step 5 of D-052)
-    'Content\Projectiles\Summoner\ArcaneConstructMinion.cs:Slow'
-    'Content\Projectiles\Summoner\ArcSentinelMinion.cs:Electrified'
-    # Beast Tamer: the bear's and the boar's slow, the bleeding of three beasts and three whips
-    'Content\Projectiles\Summoner\BearMinion.cs:Slow'
-    'Content\Projectiles\Summoner\BoarMinion.cs:Slow'
-    'Content\Projectiles\Summoner\RaptorMinion.cs:Bleeding'
-    'Content\Projectiles\Summoner\SabertoothMinion.cs:Bleeding'
-    'Content\Projectiles\Summoner\WyvernMinion.cs:Bleeding'
-    'Content\Projectiles\Summoner\BloodfangWhipProjectile.cs:Bleeding'
-    'Content\Projectiles\Summoner\FeralWhipProjectile.cs:Bleeding'
-    'Content\Projectiles\Summoner\SavageWhipProjectile.cs:Bleeding'
-    # Tech Summoner: the Tesla and Omega drones' lasers, and the Omega whip
-    'Content\Projectiles\Summoner\TeslaDrone.cs:Electrified'
-    'Content\Projectiles\Summoner\OmegaDrone.cs:Electrified'
-    'Content\Projectiles\Summoner\OmegaWhipProjectile.cs:Electrified'
 )
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -95,4 +75,4 @@ if ($stale.Count -gt 0) {
     throw ("Fixed, so take it off the pending list: " + ($stale -join ', '))
 }
 
-Write-Host "NPC debuff source smoke test passed ($checked vanilla debuffs on enemies checked; $($pending.Count) pending the owner's word)."
+Write-Host "NPC debuff source smoke test passed ($checked vanilla debuffs on enemies checked; $($pending.Count) pending)."

@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Globals;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 
@@ -268,10 +269,9 @@ namespace Eternia.Content.Players
                             300
                         );
 
-                        npc.AddBuff(
-                            BuffID.Slow,
-                            300
-                        );
+                        // The mod's own chill (40% less movement, bosses 15%): until 2026-12-06
+                        // this was vanilla's Slow, a PLAYER debuff that did nothing to a foe.
+                        ElementalStatusGlobalNPC.Chill(npc, deep: false, 300);
                     }
                 }
 
