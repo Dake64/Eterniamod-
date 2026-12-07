@@ -162,4 +162,73 @@ foreach ($staff in "WolfFangTotem", "BoarhideTotem", "RaptorTalon", "UrsineTotem
     if ($src -match "AddRecipes") { throw "$staff is a keepsake of the old pack: it is never crafted." }
 }
 
+# --- Step 2: the Stable -----------------------------------------------------------------------------
+# A page of the Eternia menu (P) with every creature: its name (typed), its quality, its level and
+# experience, its damage, IN PACK / RESTING, the LEADER and RELEASE. The whistle calls the pack,
+# the leader first. A creature levels up from the damage it deals, only at a Beast Tamer's side.
+
+$creature = Read-File "Content\Taming\TamedCreature.cs"
+if ($creature -notmatch '\["InPack"\] = InPack' -or $creature -notmatch '!tag\.ContainsKey\("InPack"\) \|\| tag\.GetBool\("InPack"\)') {
+    throw "TamedCreature must save InPack, and a creature saved before step 2 is in the pack."
+}
+if ($creature -notmatch 'Math\.Clamp\(creature\.Level, 1, entry\.MaxLevel\)') {
+    throw "A loaded creature's level must stay within its species' ceiling."
+}
+
+$speciesSrc = Read-File "Content\Taming\TameSpecies.cs"
+if ($speciesSrc -notmatch 'public int MaxLevel = 10;') {
+    throw "The creatures from before the Wall stop at level 10 (D-053 rule 5: a ceiling for each stage)."
+}
+
+$rules = Read-File "Content\Taming\TamingRules.cs"
+foreach ($req in 'ExperienceToNext\(int level\) => 100 \* level \* level', 'DamagePerLevel = 0\.03f',
+                 'CreatureDamage\(TameSpecies species, int quality, int level\)', 'MaxNameLength = 16') {
+    if ($rules -notmatch $req) { throw "TamingRules is missing '$req' (the Stable's numbers live there, D-040)." }
+}
+
+$tamingPlayer = Read-File "Content\Players\BeastTamingPlayer.cs"
+if ($tamingPlayer -notmatch 'tag\["StableLeader"\] = LeaderId') { throw "The leader must be saved with the Stable." }
+if ($tamingPlayer -notmatch '(?s)if \(leader != null && leader\.InPack\).*?TryCall\(source, leader' -or
+    $tamingPlayer -notmatch 'if \(!creature\.InPack \|\| creature == leader\)') {
+    throw "The whistle must call the leader first, then the rest of the pack -- never a resting creature."
+}
+$gain = [regex]::Match($tamingPlayer, '(?s)public void GainExperience\(.*?\n        \}').Value
+if ($gain -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $gain -notmatch 'IsActiveBeastTamer\(\)' -or
+    $gain -notmatch 'species\.MaxLevel' -or $gain -notmatch 'minion\.originalDamage = creature\.Damage') {
+    throw "GainExperience: its owner's client only, a Beast Tamer only, up to the ceiling, and the minion hits harder at once."
+}
+if ($tamingPlayer -notmatch 'public void Release\(TamedCreature creature\)' -or $tamingPlayer -notmatch 'SendHome\(creature\.Id\)') {
+    throw "Releasing a creature sends its minion home."
+}
+
+$minionSrc = Read-File "Content\Projectiles\Summoner\TamedCreatureMinion.cs"
+$struck = [regex]::Match($minionSrc, '(?s)public static void CreatureStruck\(.*?\n        \}').Value
+foreach ($req in 'owner == Main\.myPlayer', 'NPCID\.TargetDummy', 'SpawnedFromStatue', 'GainExperience') {
+    if ($struck -notmatch $req) { throw "CreatureStruck is missing '$req': no experience from dummies or statues, only on the owner's client." }
+}
+
+$shot = Read-File "Content\Globals\TamedShotGlobalProjectile.cs"
+if ($shot -notmatch 'ProjectileID\.HornetStinger' -or $shot -notmatch 'EntitySource_Parent' -or $shot -notmatch 'TamedCreatureMinion\.CreatureStruck') {
+    throw "The Hornet's stingers must remember their creature: they poison and teach it as its body's blows do."
+}
+
+$stableUi = Read-File "Content\UI\StableUI.cs"
+foreach ($req in 'PlayerInput\.WritingText = true', 'Main\.GetInputText\(editText\)', 'Main\.CurrentInputTextTakerOverride = null',
+                 'LockVanillaMouseScroll', 'SURE\? CLICK AGAIN', 'EterniaUI\.GuardedDraw\("Stable UI"') {
+    if ($stableUi -notmatch $req) { throw "StableUI is missing '$req'." }
+}
+if ($stableUi -match 'Accent\s*=\s*new Color\(') { throw "The Stable's chrome wears EterniaUI.Brand." }
+
+$ui = Read-File "Content\UI\EterniaUI.cs"
+if ($ui -notmatch '(?s)enum MajorPanel.*?Stable' -or $ui -notmatch 'StableUI\.Visible;' -or $ui -notmatch 'panel != MajorPanel\.Stable') {
+    throw "The Stable must be one of the menu's major panels (one open at a time)."
+}
+$hub = Read-File "Content\UI\EterniaHubUI.cs"
+if ($hub -notmatch '"STABLE"' -or $hub -notmatch 'StableUI\.OpenPanel\(\)') { throw "The menu needs its STABLE tab." }
+
+$whistle2 = Read-File "Content\Items\Weapons\Summoner\TamerWhistle.cs"
+if ($whistle2 -notmatch 'AltFunctionUse\(Player player\) => true' -or $whistle2 -notmatch 'MajorPanel\.Stable') {
+    throw "Right-clicking the whistle opens the Stable."
+}
+
 Write-Host "Beast taming source smoke test passed."

@@ -23,6 +23,9 @@ namespace Eternia.Content.Taming
         public int Level = 1;
         public int Experience;
 
+        // In the PACK: the whistle calls it (step 2: chosen in the Stable).
+        public bool InPack = true;
+
         public TagCompound Save() => new TagCompound
         {
             ["Id"] = Id,
@@ -31,7 +34,8 @@ namespace Eternia.Content.Taming
             ["Name"] = Name ?? "",
             ["Quality"] = Quality,
             ["Level"] = Level,
-            ["Experience"] = Experience
+            ["Experience"] = Experience,
+            ["InPack"] = InPack
         };
 
         // Null when the species no longer exists (it is then left out of the Stable).
@@ -54,10 +58,15 @@ namespace Eternia.Content.Taming
                 Name = tag.GetString("Name"),
                 Quality = tag.GetInt("Quality"),
                 Level = tag.ContainsKey("Level") ? tag.GetInt("Level") : 1,
-                Experience = tag.GetInt("Experience")
+                Experience = tag.GetInt("Experience"),
+                // Saved since step 2; a creature tamed before it is in the pack.
+                InPack = !tag.ContainsKey("InPack") || tag.GetBool("InPack")
             };
 
             TameSpecies entry = TameSpeciesRegistry.All[index];
+
+            creature.Level = System.Math.Clamp(creature.Level, 1, entry.MaxLevel);
+            creature.Experience = System.Math.Max(0, creature.Experience);
 
             if (string.IsNullOrEmpty(creature.Name))
             {
@@ -74,5 +83,8 @@ namespace Eternia.Content.Taming
         }
 
         public TameSpecies Entry => TameSpeciesRegistry.All[SpeciesIndex];
+
+        // What it hits for (before your summon damage): its species, its quality, its level.
+        public int Damage => TamingRules.CreatureDamage(Entry, Quality, Level);
     }
 }

@@ -52,6 +52,152 @@ namespace Eternia.Content.Players
             return null;
         }
 
+        // --- The Stable (step 2): the pack, its leader, names, releasing ------------------------
+
+        // The LEADER answers the whistle first (and, in step 4, takes the PRIMAL FORM). 0 = none.
+        public int LeaderId;
+
+        public TamedCreature Leader => LeaderId > 0 ? FindCreature(LeaderId) : null;
+
+        // The minion slots the whole pack would fill.
+        public float PackSlots
+        {
+            get
+            {
+                float slots = 0f;
+
+                foreach (TamedCreature creature in Stable)
+                {
+                    if (creature.InPack)
+                    {
+                        slots += creature.Entry.Slots;
+                    }
+                }
+
+                return slots;
+            }
+        }
+
+        // The leader is always in the pack.
+        public void SetLeader(TamedCreature creature)
+        {
+            LeaderId = creature.Id;
+            creature.InPack = true;
+        }
+
+        // Out of the pack, out of the lead. The change is felt at the next whistle.
+        public void TogglePack(TamedCreature creature)
+        {
+            creature.InPack = !creature.InPack;
+
+            if (!creature.InPack && creature.Id == LeaderId)
+            {
+                LeaderId = 0;
+            }
+        }
+
+        public void Rename(TamedCreature creature, string name)
+        {
+            name = (name ?? "").Replace("\n", "").Trim();
+
+            if (name.Length > TamingRules.MaxNameLength)
+            {
+                name = name.Substring(0, TamingRules.MaxNameLength).Trim();
+            }
+
+            creature.Name = name.Length > 0 ? name : creature.Entry.DisplayName;
+        }
+
+        // Back to the wild, for good: the Stable holds TamingRules.MaxStable.
+        public void Release(TamedCreature creature)
+        {
+            Stable.Remove(creature);
+
+            if (creature.Id == LeaderId)
+            {
+                LeaderId = 0;
+            }
+
+            SendHome(creature.Id);
+        }
+
+        // Its minion, if it is out, leaves.
+        private void SendHome(int creatureId)
+        {
+            FindMinion(creatureId)?.Kill();
+        }
+
+        // The creature's minion, if it is out.
+        public Projectile FindMinion(int creatureId)
+        {
+            int type = ModContent.ProjectileType<TamedCreatureMinion>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == Player.whoAmI && projectile.type == type &&
+                    (int)projectile.ai[1] == creatureId)
+                {
+                    return projectile;
+                }
+            }
+
+            return null;
+        }
+
+        // LEVELS (D-053 rule 5): every point of damage a creature deals at a Beast Tamer's side is
+        // a point of experience, up to its species' ceiling. Its owner's client keeps the Stable,
+        // so only it counts; the minion's damage is raised on the spot.
+        public void GainExperience(TamedCreature creature, int amount)
+        {
+            TameSpecies species = creature.Entry;
+
+            if (Player.whoAmI != Main.myPlayer || amount <= 0 || creature.Level >= species.MaxLevel ||
+                !Player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer())
+            {
+                return;
+            }
+
+            creature.Experience += amount;
+            bool grew = false;
+
+            while (creature.Level < species.MaxLevel &&
+                creature.Experience >= TamingRules.ExperienceToNext(creature.Level))
+            {
+                creature.Experience -= TamingRules.ExperienceToNext(creature.Level);
+                creature.Level++;
+                grew = true;
+            }
+
+            if (creature.Level >= species.MaxLevel)
+            {
+                creature.Experience = 0;
+            }
+
+            if (!grew)
+            {
+                return;
+            }
+
+            Projectile minion = FindMinion(creature.Id);
+            Rectangle where = minion != null ? minion.Hitbox : Player.Hitbox;
+
+            if (minion != null)
+            {
+                minion.originalDamage = creature.Damage;
+            }
+
+            CombatText.NewText(where, new Color(255, 214, 90), $"{creature.Name}: level {creature.Level}!", true);
+            SoundEngine.PlaySound(SoundID.Item4 with { Pitch = 0.6f, Volume = 0.6f }, where.Center.ToVector2());
+
+            for (int i = 0; i < 16; i++)
+            {
+                Dust dust = Dust.NewDustDirect(where.TopLeft(), where.Width, where.Height, DustID.GoldFlame, 0f, -2f, 100, default, 1.2f);
+                dust.noGravity = true;
+            }
+        }
+
         public override void SaveData(TagCompound tag)
         {
             var list = new List<TagCompound>();
@@ -63,6 +209,7 @@ namespace Eternia.Content.Players
 
             tag["Stable"] = list;
             tag["StableNextId"] = nextId;
+            tag["StableLeader"] = LeaderId;
         }
 
         public override void LoadData(TagCompound tag)
@@ -86,6 +233,14 @@ namespace Eternia.Content.Players
             if (tag.ContainsKey("StableNextId"))
             {
                 nextId = System.Math.Max(nextId, tag.GetInt("StableNextId"));
+            }
+
+            // A leader released or lost with its species is no leader.
+            LeaderId = tag.ContainsKey("StableLeader") ? tag.GetInt("StableLeader") : 0;
+
+            if (Leader == null)
+            {
+                LeaderId = 0;
             }
 
             // The old six beasts (before 2026-12-07). Not kept: the player is told once.
@@ -181,8 +336,9 @@ namespace Eternia.Content.Players
 
         // --- Calling the pack (the Tamer's Whistle) ---------------------------------------------
 
-        // Sends home the creatures out and calls the Stable, newest first, as many as the minion
-        // slots left by your other summons hold. The Stable (step 2) will let you choose.
+        // Sends home the creatures out and calls your PACK (chosen in the Stable, step 2): the
+        // leader first, then the rest newest first, as many as the minion slots left by your
+        // other summons hold.
         public void CallPack(IEntitySource source)
         {
             if (Player.whoAmI != Main.myPlayer)
@@ -214,27 +370,34 @@ namespace Eternia.Content.Players
 
             float free = Player.maxMinions - used;
             int called = 0;
+            bool anyInPack = false;
+            TamedCreature leader = Leader;
+
+            if (leader != null && leader.InPack)
+            {
+                anyInPack = true;
+
+                if (TryCall(source, leader, ref free))
+                {
+                    called++;
+                }
+            }
 
             for (int i = Stable.Count - 1; i >= 0; i--)
             {
                 TamedCreature creature = Stable[i];
-                TameSpecies species = creature.Entry;
 
-                if (species.Slots > free + 0.01f)
+                if (!creature.InPack || creature == leader)
                 {
                     continue;
                 }
 
-                free -= species.Slots;
+                anyInPack = true;
 
-                int damage = TamingRules.CreatureDamage(species, creature.Quality);
-                Projectile minion = Projectile.NewProjectileDirect(
-                    source, Player.Center, new Vector2(Player.direction * 2f, -3f), type, damage,
-                    species.Knockback, Player.whoAmI,
-                    TamedCreatureMinion.Pack(creature.SpeciesIndex, creature.Look), creature.Id);
-
-                minion.originalDamage = damage;
-                called++;
+                if (TryCall(source, creature, ref free))
+                {
+                    called++;
+                }
             }
 
             if (called > 0)
@@ -243,8 +406,29 @@ namespace Eternia.Content.Players
             }
             else
             {
-                Hint(Player.Hitbox, "no free minion slots");
+                Hint(Player.Hitbox, anyInPack ? "no free minion slots" : "choose your pack in the Stable");
             }
+        }
+
+        private bool TryCall(IEntitySource source, TamedCreature creature, ref float free)
+        {
+            TameSpecies species = creature.Entry;
+
+            if (species.Slots > free + 0.01f)
+            {
+                return false;
+            }
+
+            free -= species.Slots;
+
+            int damage = creature.Damage;
+            Projectile minion = Projectile.NewProjectileDirect(
+                source, Player.Center, new Vector2(Player.direction * 2f, -3f),
+                ModContent.ProjectileType<TamedCreatureMinion>(), damage, species.Knockback, Player.whoAmI,
+                TamedCreatureMinion.Pack(creature.SpeciesIndex, creature.Look), creature.Id);
+
+            minion.originalDamage = damage;
+            return true;
         }
 
         // --- A fresh tame -----------------------------------------------------------------------
@@ -283,12 +467,20 @@ namespace Eternia.Content.Players
                 SpeciesIndex = speciesIndex,
                 Look = look,
                 Name = species.DisplayName,
-                Quality = quality
+                Quality = quality,
+                // It joins the pack while the pack still fits your minion slots.
+                InPack = PackSlots + species.Slots <= Player.maxMinions + 0.01f
             };
 
             if (!StableFull)
             {
                 Stable.Add(creature);
+
+                // Your first creature leads until you choose another.
+                if (Leader == null)
+                {
+                    SetLeader(creature);
+                }
             }
 
             // The whistle that calls them, once.
@@ -311,7 +503,8 @@ namespace Eternia.Content.Players
 
             CombatText.NewText(Player.Hitbox, new Color(255, 170, 60), $"{species.DisplayName} tamed!", true);
             Main.NewText(
-                $"{species.DisplayName} joined your stable: quality {quality} ({grade}).",
+                $"{species.DisplayName} joined your stable: quality {quality} ({grade})" +
+                (creature.InPack ? ", in your pack." : ". Your pack is full: choose it in the Stable (P)."),
                 new Color(255, 200, 120));
 
             // A new kind stokes a Beast Tamer's Ferocity.

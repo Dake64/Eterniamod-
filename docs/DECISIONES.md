@@ -125,6 +125,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   golpe normal y avisa de qué come): el latigazo es a propósito y nadie rinde murciélagos sin
   querer. **El sistema viejo se borró** (las 6 bestias, su base `BeastMinion`, sus dibujos y el
   registro viejo); los 6 bastones quedan como recuerdo porque una partida vieja los lleva.
+  **El Establo** (paso 2) deja elegir el grupo y su líder, poner nombres y **soltar** una criatura
+  (dos clics; el Establo tiene tope de 60). Los niveles solo crecen al lado de un Beast Tamer.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

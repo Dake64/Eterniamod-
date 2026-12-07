@@ -4,13 +4,15 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
+using Eternia.Content.UI;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
     // THE TAMER'S WHISTLE (D-053): one item calls your tamed creatures, every summon the taming
-    // gives you. Blowing it sends home the ones out and calls your Stable, newest first, as many
-    // as your minion slots hold (small 0.5, normal 1, large 2). Handed over with your first tame;
-    // a spare is carved from wood. The Stable (step 2) will let you choose who answers.
+    // gives you. Blowing it sends home the ones out and calls your PACK -- the leader first, then
+    // the rest newest first -- as many as your minion slots hold (small 0.5, normal 1, large 2).
+    // Right-click opens the Stable (step 2), where the pack and its leader are chosen. Handed over
+    // with your first tame; a spare is carved from wood.
     public class TamerWhistle : ModItem
     {
         public override void SetDefaults()
@@ -26,9 +28,21 @@ namespace Eternia.Content.Items.Weapons.Summoner
             Item.UseSound = SoundID.Item44 with { Pitch = 0.5f };
         }
 
-        // A Summoner's call. Anyone else blows it and nothing answers.
+        public override bool AltFunctionUse(Player player) => true;
+
+        // A Summoner's call. Anyone else blows it and nothing answers. Right-click: the Stable.
         public override bool CanUseItem(Player player)
         {
+            if (player.altFunctionUse == 2)
+            {
+                if (player.whoAmI == Main.myPlayer && StableUI.Available(player))
+                {
+                    EterniaHubUI.Open(EterniaUI.MajorPanel.Stable);
+                }
+
+                return false;
+            }
+
             var soul = player.GetModPlayer<EterniaPlayer>();
 
             if (!soul.HasClassSoulNow || soul.ActiveSoul != SoulId.Summoner)

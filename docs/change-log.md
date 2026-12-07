@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-07 - Beast Tamer, paso 2: el Establo (D-053)
+
+- Objetivo: el paso 2 del Beast Tamer rehecho: el Establo (nombres, grupo, líder, nivel y
+  experiencia, calidad). El dueño: "si continua". Detalle en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: nuevos `Content/UI/StableUI.cs` y `Content/Globals/TamedShotGlobalProjectile.cs`.
+  Tocados: `Content/Taming/TamedCreature.cs`, `TameSpecies.cs`, `TamingRules.cs`,
+  `Content/Players/BeastTamingPlayer.cs`, `Content/Projectiles/Summoner/TamedCreatureMinion.cs`,
+  `Content/Items/Weapons/Summoner/TamerWhistle.cs`, `Content/UI/EterniaUI.cs`,
+  `Content/UI/EterniaHubUI.cs`, `en-US.hjson` (el texto del silbato),
+  `tests/BeastTamingSourceSmokeTest.ps1`.
+- Cambios:
+  - La pestaña STABLE del menú (P), solo para un Invocador o quien guarda criaturas, y el clic
+    derecho del silbato: una fila por criatura con retrato, nombre que se escribe (16 letras),
+    calidad y nota, nivel con barra de experiencia, daño, IN PACK / RESTING, LEAD y RELEASE (dos
+    clics). Escribir copia el buscador de vanilla (`PlayerInput.WritingText`,
+    `Main.CurrentInputTextTakerOverride`, que `StopTyping` limpia siempre).
+  - El silbato llama al grupo: el líder primero; las que descansan no salen. Una criatura nueva
+    entra al grupo si cabe; la primera es el líder.
+  - Niveles: cada punto de daño es un punto de experiencia, solo al lado de un Beast Tamer y en el
+    cliente de su dueño (ni muñecos, ni bichos, ni estatuas). 100 x L x L por nivel, techo 10 antes
+    del Muro, +3 % de daño por nivel. Provisional (paso 9).
+  - Arreglo del paso 1: los aguijones del avispón recuerdan quién los disparó: envenenan (antes no)
+    y dan experiencia.
+- Verificacion: compila sin avisos; 194/194 pruebas. **Nada se ha jugado.**
+- Pendientes/riesgos: el botón RELEASE (añadido por Claude) se queda: el dueño, "haz lo más
+  conveniente". Escribir un nombre sin mover al personaje ni abrir el chat se prueba en el juego. Siguiente: el paso 3 (vida,
+  desmayo y curación).
+
+
 ## 2026-12-07 - Beast Tamer, paso 1: domar y llamar (D-053)
 
 - Objetivo: el primer paso del Beast Tamer rehecho: conseguir las invocaciones DOMÁNDOLAS (la idea

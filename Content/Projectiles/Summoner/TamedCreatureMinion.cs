@@ -31,7 +31,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public static float Pack(int speciesIndex, int look) => (look + LookBias) * 64 + speciesIndex;
 
-        private int SpeciesIndex => (int)Projectile.ai[0] % 64;
+        public int SpeciesIndex => (int)Projectile.ai[0] % 64;
 
         private int Look => (int)Projectile.ai[0] / 64 - LookBias;
 
@@ -402,10 +402,14 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            TameSpecies species = Species;
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) =>
+            CreatureStruck(Projectile.owner, CreatureId, Species, target, damageDone);
 
+        // What a creature's blow does, with its body or with a shot (TamedShotGlobalProjectile):
+        // its species' wound or chill, and -- on its owner's client -- experience (step 2). A
+        // dummy, a critter or a statue's spawn teaches it nothing.
+        public static void CreatureStruck(int owner, int creatureId, TameSpecies species, NPC target, int damageDone)
+        {
             if (species == null)
             {
                 return;
@@ -419,6 +423,18 @@ namespace Eternia.Content.Projectiles.Summoner
             if (species.Chills)
             {
                 ElementalStatusGlobalNPC.Chill(target, deep: false, 120);
+            }
+
+            if (owner == Main.myPlayer && !target.immortal && !target.friendly &&
+                target.lifeMax > 5 && target.type != NPCID.TargetDummy && !target.SpawnedFromStatue)
+            {
+                var taming = Main.player[owner].GetModPlayer<BeastTamingPlayer>();
+                TamedCreature creature = taming.FindCreature(creatureId);
+
+                if (creature != null)
+                {
+                    taming.GainExperience(creature, Math.Min(damageDone, target.lifeMax));
+                }
             }
         }
 

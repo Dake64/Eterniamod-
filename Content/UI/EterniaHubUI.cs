@@ -39,6 +39,12 @@ namespace Eternia.Content.UI
 
         public static void Open(EterniaUI.MajorPanel page)
         {
+            // The Stable is only a page for a Summoner or a player who keeps creatures.
+            if (page == EterniaUI.MajorPanel.Stable && !StableUI.Available(Main.LocalPlayer))
+            {
+                page = EterniaUI.MajorPanel.Stats;
+            }
+
             lastPage = page;
 
             // Every panel owns its own opening: the Soul page has to push a UIState or it
@@ -57,6 +63,9 @@ namespace Eternia.Content.UI
                     break;
                 case EterniaUI.MajorPanel.Bosses:
                     BossLogUI.OpenPanel();
+                    break;
+                case EterniaUI.MajorPanel.Stable:
+                    StableUI.OpenPanel();
                     break;
             }
         }
@@ -131,19 +140,25 @@ namespace Eternia.Content.UI
             // is the one element present on every page, which makes it the thing that says
             // "this is Eternia" -- if it changed hue per tab it would be the least consistent
             // part of the most consistent surface.
+            // The STABLE (D-053, step 2) is a fifth tab for a Summoner or anyone who keeps creatures.
+            bool stable = StableUI.Available(Main.LocalPlayer);
+
             (EterniaUI.MajorPanel page, string label, bool open)[] tabs =
             {
                 (EterniaUI.MajorPanel.Soul, "SOUL", SoulUISystem.Visible),
                 (EterniaUI.MajorPanel.Stats, "STATS", StatsUI.Visible),
                 (EterniaUI.MajorPanel.Passive, "PASSIVES", PassiveUI.Visible),
-                (EterniaUI.MajorPanel.Bosses, "CODEX", BossLogUI.Visible)
+                (EterniaUI.MajorPanel.Bosses, "CODEX", BossLogUI.Visible),
+                (EterniaUI.MajorPanel.Stable, "STABLE", StableUI.Visible)
             };
 
+            int tabCount = stable ? tabs.Length : tabs.Length - 1;
+
             const int gap = 6;
-            int tabW = (bar.Width - gap * (tabs.Length - 1)) / tabs.Length;
+            int tabW = (bar.Width - gap * (tabCount - 1)) / tabCount;
 
 
-            for (int i = 0; i < tabs.Length; i++)
+            for (int i = 0; i < tabCount; i++)
             {
                 var rect = new Rectangle(
                     bar.X + i * (tabW + gap), bar.Y, tabW, bar.Height);

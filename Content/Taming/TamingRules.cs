@@ -64,8 +64,24 @@ namespace Eternia.Content.Taming
         // Quality 100 = +15% damage (D-053 section 8: "hasta +15 %").
         public const float DamagePerQuality = 0.0015f;
 
-        public static int CreatureDamage(TameSpecies species, int quality) =>
-            (int)Math.Round(species.BaseDamage * (1f + quality * DamagePerQuality));
+        // Every level past the first: +3% damage (a creature from before the Wall, at its
+        // ceiling of 10, +27%). Added to the quality's share, not multiplied.
+        public const float DamagePerLevel = 0.03f;
+
+        public static float DamageBonus(int quality, int level) =>
+            quality * DamagePerQuality + (Math.Max(1, level) - 1) * DamagePerLevel;
+
+        public static int CreatureDamage(TameSpecies species, int quality, int level) =>
+            (int)Math.Round(species.BaseDamage * (1f + DamageBonus(quality, level)));
+
+        // LEVELS (D-053 rule 5, step 2): a creature grows by fighting -- every point of damage
+        // it deals is a point of experience -- but only at a Beast Tamer's side. From level L to
+        // L+1 it needs 100 x L x L: a creature from before the Wall reaches its 10 after 28,500
+        // damage. Provisional, as the rest (step 9).
+        public static int ExperienceToNext(int level) => 100 * level * level;
+
+        // The name you give it, at most this long.
+        public const int MaxNameLength = 16;
 
         public static string Grade(int quality) =>
             quality >= 90 ? "Perfect"

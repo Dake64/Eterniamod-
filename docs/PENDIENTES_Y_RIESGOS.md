@@ -83,6 +83,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   Charger y el buitre, sobre todo), que miren hacia donde van y que las que caminan no se atasquen;
   el tiburón en el agua y fuera; el aviso de las partidas viejas y los bastones como recuerdo.
   **En multijugador nunca se ha probado** (rendir, dar de comer y domar pasan por el servidor).
+- **P1 · El Establo (Beast Tamer, paso 2), sin jugar** (2026-12-07). Mirar: la pestaña STABLE (solo
+  para un Invocador o quien guarda criaturas) y el clic derecho del silbato; que nada se salga ni se
+  tape con otra escala de interfaz o una ventana pequeña; **escribir un nombre**: que no mueva al
+  personaje ni abra el menú (P) o la Q, que Enter guarde sin abrir el chat, que Esc cancele, que
+  después el chat se abra normal con Enter; la rueda baja la lista sin cambiar el objeto de la
+  barra rápida; IN PACK / RESTING, LEAD y RELEASE (dos clics; si estaba fuera, se va); el silbato
+  llama al líder primero y no saca a las que descansan; una criatura nueva entra al grupo si cabe;
+  un Beast Tamer ve subir el nivel ("Name: level N!") y su daño; antes de promover no sube; el
+  veneno del avispón. Los retratos de las 15 especies (cuadro quieto) bien centrados.
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
@@ -280,6 +289,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   golpe por tipo: con el ejército completo contra un jefe, la legión les saca ventaja aunque por
   hueco empaten (P2 de arriba). ¿Se mide así o se deja?
 - ~~**Domado:** ¿hace falta LLEVAR su comida para rendir a una criatura?~~ **SÍ (2026-12-07):** se queda (D-053).
+- ~~**Establo:** ¿se queda el botón RELEASE?~~ **SÍ (2026-12-07):** el dueño dejó la decisión a Claude
+  ("haz lo más conveniente"); se queda, con dos clics, porque el Establo tiene tope (60).
+- **Establo: las cifras de los niveles** (+3 % por nivel, 100 x L x L de experiencia, techo 10 antes
+  del Muro) son provisionales hasta la simulación (paso 9).
 - ~~**Domado:** ¿se borran los archivos del sistema viejo?~~ **SÍ (2026-12-07):** borrados las 6
   bestias, su base, sus PNG, su parte de `gen_summons.ps1` y `BeastTameRegistry.cs`; los 6 bastones
   quedan como recuerdo.

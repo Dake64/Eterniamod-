@@ -15,7 +15,8 @@ namespace Eternia.Content.UI
             Soul,
             Stats,
             Passive,
-            Bosses
+            Bosses,
+            Stable
         }
 
         // ETERNIA'S IDENTITY LIVES HERE.
@@ -268,7 +269,8 @@ namespace Eternia.Content.UI
             return SoulUISystem.Visible ||
                 StatsUI.Visible ||
                 PassiveUI.Visible ||
-                BossLogUI.Visible;
+                BossLogUI.Visible ||
+                StableUI.Visible;
         }
 
         // "The player exists and is in the world." The major panels gate themselves on this,
@@ -430,6 +432,7 @@ namespace Eternia.Content.UI
             StatsUI.Visible = false;
             PassiveUI.Visible = false;
             BossLogUI.Visible = false;
+            StableUI.Visible = false;
         }
 
         public static void CloseMajorPanelsExcept(
@@ -453,6 +456,11 @@ namespace Eternia.Content.UI
             if (panel != MajorPanel.Bosses)
             {
                 BossLogUI.Visible = false;
+            }
+
+            if (panel != MajorPanel.Stable)
+            {
+                StableUI.Visible = false;
             }
         }
 

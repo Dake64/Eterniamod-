@@ -11,9 +11,10 @@
   - Se armó desde `4d02c49` + la preparación que después quedó en el commit `4647150` (las
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
-  los arreglos pequeños tras la 0.9, 17 efectos que no hacían nada a los enemigos, y el Energy
-  Gunner y el Advanced Summoner TERMINADOS (sin jugar). CHANGELOG en las dos descripciones y
-  `changelog.txt` (Workshop: 7855 de 7900; las versiones viejas ya no repiten "Full notes...").
+  los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
+  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 y 2 del Beast Tamer (domar y
+  el Establo; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7851 de
+  7900; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
@@ -100,14 +101,20 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    `docs/beast-tamer-taming.md`): consigue todas sus invocaciones **domándolas** (la idea del
    dueño, "tipo ARK"), tienen vida y se desmayan, se curan solo con los látigos de domador o con
    comida, y la Q es **PRIMAL FORM** (la líder se transforma).
-   - **Paso 1 (domar y llamar) PROGRAMADO el 2026-12-07, sin commit y sin jugar:** las 15 especies
+   - **Paso 1 (domar y llamar) PROGRAMADO el 2026-12-07, en el commit `60cc684`, sin jugar:** las 15 especies
      de antes del Muro, rendir con el látigo, la barra y la comida, la calidad, la criatura con su
      dibujo real, el Silbato del Domador y las partidas viejas. Compila, 194/194 pruebas, `.tmod`
      armado. Detalle: sección 12 del documento de diseño.
    - La regla de "llevar su comida" quedó aprobada y los archivos viejos se borraron (el dueño,
      2026-12-07).
-   - Siguiente: que el dueño lo juegue (pasos en la conversación) y diga si guarda el commit.
-     Después, el **paso 2** (el Establo).
+   - **Paso 2 (el Establo) PROGRAMADO el 2026-12-07, con commit, sin jugar:** la pestaña STABLE
+     del menú (nombres, grupo, líder, nivel y experiencia, calidad, soltar), el silbato llama al
+     grupo con el líder primero, y los niveles solo al lado de un Beast Tamer. Arregla el veneno
+     del avispón, que nunca llegaba. Compila, 194/194. Detalle: sección 12 del diseño.
+   - El botón RELEASE se queda y el paso 2 se guardó en un commit (el dueño: "haz lo más
+     conveniente").
+   - Siguiente: **que el dueño juegue los pasos 1 y 2** antes del paso 3 (vida, desmayo y
+     curación), que pone a pelear y a recibir golpes a estas mismas criaturas.
 
 ## Esta sesión (2026-12-04)
 
@@ -380,3 +387,25 @@ El dueño: "empieza el paso 1". Programado en pasos pequeños, compilando cada u
 - CHANGELOG de 0.10 (las dos descripciones y `changelog.txt`): entrada del domado; la línea de
   los efectos que no hacían nada pasa de 17 a 12 (las cinco bestias viejas ya no se invocan).
   El Workshop queda en 7892 de 7900 caracteres (se acortaron líneas de 0.2, 0.5, 0.6 y 0.8).
+- Commit `60cc684` con el sí del dueño ("si continua"); sin push.
+
+### El paso 2 del Beast Tamer: el Establo (2026-12-07)
+
+El dueño: "si continua". Programado en cuatro partes, compilando cada una:
+
+- **Datos:** cada criatura guarda si está en el grupo (`InPack`); el jugador guarda su líder
+  (`StableLeader`). Reglas en `TamingRules`: +3 % de daño por nivel, 100 x L x L de experiencia
+  para pasar del nivel L, techo 10 para las de antes del Muro (`TameSpecies.MaxLevel`).
+- **Experiencia:** cada golpe de una criatura (con el cuerpo o con un disparo) suma su daño, solo
+  en el cliente de su dueño y solo si es Beast Tamer; ni muñecos, ni bichos, ni estatuas. Al subir:
+  texto, sonido y su daño sube al momento.
+- **El avispón:** sus aguijones ahora recuerdan quién los disparó
+  (`TamedShotGlobalProjectile`): envenenan (en el paso 1 no lo hacían) y dan experiencia.
+- **La página** (`StableUI`): pestaña STABLE (solo para un Invocador o quien guarda criaturas) y
+  clic derecho en el silbato. Filas con retrato, nombre que se escribe, calidad, nivel con barra,
+  daño, IN PACK / RESTING, LEAD y RELEASE (dos clics). El marco usa el violeta del mod (lo exige
+  `UIIdentityPaletteSourceSmokeTest`).
+- **El silbato** llama al grupo: el líder primero; las que descansan no salen.
+- Pruebas: `BeastTamingSourceSmokeTest`, sección "Step 2: the Stable". Compila sin avisos, 194/194.
+  **Nada se ha jugado.** El botón RELEASE (añadido por Claude) se queda: el dueño dejó la decisión
+  a Claude ("haz lo más conveniente"), y el paso 2 se guardó en un commit, sin push.

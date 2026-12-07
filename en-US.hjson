@@ -1681,7 +1681,8 @@ Mods: {
 				DisplayName: Tamer's Whistle
 				Tooltip:
 					'''
-					Calls your tamed creatures, newest first, as many as your minion slots hold
+					Calls your pack, the leader first, as many as your minion slots hold
+					Right-click: the Stable, where you choose the pack, its leader and their names
 					Small creatures take half a slot; large ones, two
 					To tame: weaken a creature, carry its food, lash it with a whip, then click it with the food in hand
 					'''

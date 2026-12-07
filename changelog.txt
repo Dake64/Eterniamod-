@@ -44,9 +44,12 @@
   under 20% of its life and lash it with a whip: it lies SUBDUED for 30 s, harmless. Click it with
   its food in hand to feed it; a gold critter, a Golden Carp or a Golden Delight fills it at once.
 - Tamed, it joins your STABLE with a QUALITY from 0 to 100 (a clean taming, a perfect meal, a
-  rarer creature) and fights as itself, with its own picture. The TAMER'S WHISTLE calls them, as
-  many as your minion slots hold. The six old beasts went back to the wild: their totems are
-  keepsakes now.
+  rarer creature) and fights as itself, with its own picture. The TAMER'S WHISTLE calls your
+  pack, the leader first. The six old beasts went back to the wild: their totems are keepsakes.
+- THE STABLE: a page of the Eternia menu (P, or right-click the whistle) with every creature --
+  its name (click to type another), quality, level and damage -- and IN PACK or RESTING, LEAD and
+  RELEASE (click twice). At a Beast Tamer's side a creature gains a level from the damage it
+  deals: +3% damage each, up to level 10 before the Wall. The Hornet's stingers poison now.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

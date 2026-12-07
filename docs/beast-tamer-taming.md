@@ -304,3 +304,46 @@ mismo que un jefe: van **después** de terminar el Beast Tamer, una por paso.
   quitó.
 - **Pruebas:** `BeastTamingSourceSmokeTest` reescrita (el sistema nuevo entero);
   `BeastTamerSourceSmokeTest`, los bastones como recuerdos.
+
+### Paso 2: el Establo (2026-12-07, sin jugar)
+
+El dueño: "si continua" (tras el commit del paso 1, `60cc684`).
+
+- **La página** (`Content/UI/StableUI.cs`): una quinta pestaña del menú (P), **STABLE**, que solo
+  sale para un Invocador o para quien aún guarda criaturas. También se abre con **clic derecho en
+  el silbato**. Una fila por criatura, la más nueva arriba, con la rueda para bajar:
+  - su **retrato** (el dibujo de vanilla de la criatura exacta, quieto);
+  - su **nombre**: clic para escribir otro (hasta 16 letras; Enter guarda, Esc cancela, un clic
+    fuera guarda), su especie y sus huecos;
+  - su **calidad** y su nota (Crude, Fair, Good, Fine, Perfect), con lo que da al pasar el ratón;
+  - su **nivel** (de su techo) y una barra de **experiencia**;
+  - su **daño** (antes de los bonos de invocación del jugador);
+  - **IN PACK / RESTING** (si el silbato la llama), **LEAD** (el líder) y **RELEASE** (soltarla
+    para siempre; pide dos clics).
+  - Arriba: CREATURES n/60, PACK (huecos del grupo contra los tuyos; en rojo si no caben) y LEADER.
+- **El silbato** llama al **grupo**: primero el líder, luego las demás del grupo de la más nueva a
+  la más vieja, las que quepan. Una criatura que descansa no sale. Sin nadie en el grupo, avisa
+  "choose your pack in the Stable".
+- **Una criatura nueva** entra al grupo si todavía cabe en tus huecos; si no, descansa (el chat lo
+  dice). **La primera** que domas es el líder hasta que elijas otro. El líder siempre está en el
+  grupo; sacarlo del grupo le quita el mando.
+- **Niveles** (regla 5): cada punto de daño que hace una criatura es un punto de experiencia,
+  **solo al lado de un Beast Tamer** (antes de promover no crecen; la página lo dice). Los muñecos,
+  los bichos y lo que sale de estatuas no cuentan. Del nivel L al L+1 hacen falta 100 x L x L; las
+  15 de antes del Muro paran en el **10** (28.500 de daño). Cada nivel: **+3 % de daño** (sumado a
+  la calidad: calidad 100 y nivel 10 = +42 %). Al subir: "Name: level N!", un sonido y su daño sube
+  al momento. Cifras provisionales (paso 9).
+- **Arreglo del paso 1:** el avispón dispara aguijones de vanilla y no golpea con el cuerpo, así que
+  su **veneno nunca llegaba**. Ahora cada aguijón recuerda quién lo disparó
+  (`Content/Globals/TamedShotGlobalProjectile.cs`) y hace lo mismo que el golpe de la criatura
+  (`TamedCreatureMinion.CreatureStruck`): veneno y experiencia.
+- **Escribir el nombre** copia el buscador de vanilla (`UISearchBar`, leído del `tModLoader.dll`):
+  mientras escribes, `PlayerInput.WritingText` bloquea las teclas del juego (moverse, P, Q) y
+  `Main.CurrentInputTextTakerOverride` impide que Enter abra el chat. El juego no limpia ese segundo
+  valor solo: `StableUI.StopTyping` lo limpia siempre.
+- **Guardado:** cada criatura guarda `InPack` (las del paso 1 entran al grupo) y el jugador guarda
+  `StableLeader`. Nada viaja por la red: el Establo es solo de su dueño.
+- **Añadido por Claude:** el botón **RELEASE**. El diseño no lo pedía, pero el Establo tiene tope
+  (60) y sin soltar se llena. Se queda: el dueño dejó la decisión a Claude ("haz lo más
+  conveniente").
+- **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 2: the Stable".

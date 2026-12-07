@@ -36,6 +36,10 @@ namespace Eternia.Content.Taming
         // Hardmode mythic creatures (step 5): only the Beast Tamer can tame them.
         public bool TamerOnly;
 
+        // Its ceiling for its stage (D-053 rule 5): a bat never hits like a griffin, so the world
+        // moving on means taming what is new. The creatures from before the Wall stop at 10.
+        public int MaxLevel = 10;
+
         // Top speed (a walker's run speed) and, for flyers, how heavily it turns.
         public float Speed = 9f;
         public float Inertia = 12f;
