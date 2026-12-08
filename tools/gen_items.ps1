@@ -53,6 +53,8 @@ $materials = [ordered]@{
   # the host family (2026-12-06, D-052): the herald's blue on a brass horn, the war banner's crimson, the covenant's ivory and light
   # the Tamer's Whistle (2026-12-07, D-053): carved antler, a gold band, the grip a dark horn
   'TamerWhistle'=@('D8C8A0','F0C050','6A4A28');
+  # the Wildmend Lash (2026-12-07, D-053 step 3): a living green vine with pink buds that heal, a wooden grip
+  'Wildmend'=@('3E9E4E','F4A6C0','5A3A1E');
   'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030'); 'PhantomReliquary'=@('6A8AB0','D8F4FF','24344A');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
@@ -331,7 +333,7 @@ function Shp-WhipCoil($g,$n,$w,$h){
   # The path and the marks along it live in sprite-kit.ps1 (gen_whips.ps1 draws the same coil).
   $sx = $w/20.0; $sy = $h/20.0
   $pts = WhipCoilPath $sx $sy
-  $fam = if ($n -match 'Thorn|Revenite') { 'thorn' } elseif ($n -match 'Circuit|Fusion|Legion|Omega|Tech') { 'tech' } elseif ($n -match 'Beast|Feral|Savage|Alpha|Bloodfang') { 'beast' } elseif ($n -match 'Molten') { 'fire' } else { 'plain' }
+  $fam = if ($n -match 'Thorn|Revenite|Wildmend') { 'thorn' } elseif ($n -match 'Circuit|Fusion|Legion|Omega|Tech') { 'tech' } elseif ($n -match 'Beast|Feral|Savage|Alpha|Bloodfang') { 'beast' } elseif ($n -match 'Molten') { 'fire' } else { 'plain' }
   $grip = if ($fam -eq 'tech') { 'steel' } else { 'leather' }
   # the handle and its pommel
   Seg $g (2.2*$sx) (17.8*$sy) (6.0*$sx) (14.0*$sy) 2.8 $grip

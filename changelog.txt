@@ -50,6 +50,11 @@
   its name (click to type another), quality, level and damage -- and IN PACK or RESTING, LEAD and
   RELEASE (click twice). At a Beast Tamer's side a creature gains a level from the damage it
   deals: +3% damage each, up to level 10 before the Wall. The Hornet's stingers poison now.
+- LIFE AND FAINTING: a creature's life is a share of yours by its size (40%, 70% or 120%, +3% a
+  level). Enemies' bodies and shots hurt it; at 0 it FAINTS and won't answer the whistle until it
+  eats. Only two cures: the TAMER WHIPS heal every creature the lash passes over (Beast Whip 6%,
+  Beastcaller Whip 8%, and the new WILDMEND LASH after Plantera, 10%), and FEED in the Stable
+  spends one meal of its food to make it whole and stand it up. Nothing else heals them.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

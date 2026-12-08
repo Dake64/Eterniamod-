@@ -92,6 +92,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   llama al líder primero y no saca a las que descansan; una criatura nueva entra al grupo si cabe;
   un Beast Tamer ve subir el nivel ("Name: level N!") y su daño; antes de promover no sube; el
   veneno del avispón. Los retratos de las 15 especies (cuadro quieto) bien centrados.
+- **P1 · La vida y el desmayo (Beast Tamer, paso 3), sin jugar** (2026-12-07). Mirar: que los
+  enemigos (cuerpo y disparos) les quiten vida y salga el número; la barrita bajo una criatura
+  herida (y que la vea el otro jugador en multijugador); que no reciba golpes seguidos (40 ticks);
+  que una criatura rendida no la hiera; a 0: humo, "Name fainted!", la línea del chat y que se vaya;
+  que el silbato no la llame y avise; que el latigazo del Beast Whip, el Beastcaller o la Wildmend
+  Lash la cure al pasar por encima (+N verde, una vez por latigazo) y que los látigos de pelea no;
+  que otro Invocador no cure con ellos; FEED en el Establo (gasta la comida normal antes que un
+  bicho dorado; NO FOOD sin comida; levanta a la desmayada); la página de 840 de ancho con otra
+  escala de interfaz; el tooltip de los látigos con su %. **Riesgos:** las cifras de vida y
+  curación son provisionales (paso 9); un rayo largo (láser de jefe) usa `Projectile.Colliding`,
+  sin probar; si muchos disparos hostiles llenan la pantalla, mirar los FPS con 10 criaturas fuera.
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el

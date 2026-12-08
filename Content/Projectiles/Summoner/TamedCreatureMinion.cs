@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -25,6 +26,8 @@ namespace Eternia.Content.Projectiles.Summoner
     //   Swimmer - fast and 25% stronger in water, slower out of it (the Shark).
     // ai[0] carries the species and the look (every client draws it), ai[1] the creature's id in
     // its owner's Stable, ai[2] a walker's mode. Its slots come from its size: 0.5, 1 or 2.
+    // It has LIFE (step 3): enemies' bodies and shots hurt it, on its owner's client, which keeps
+    // the Stable (D-038); at 0 it faints and leaves. Tamer whips heal it; food revives it.
     public class TamedCreatureMinion : ModProjectile
     {
         private const int LookBias = 1000;
@@ -51,6 +54,12 @@ namespace Eternia.Content.Projectiles.Summoner
         private int stuckTimer;
         private int shootTimer;
         private bool fallThrough;
+
+        // LIFE (step 3). Its owner's Stable keeps the truth; the minion carries a copy of the share
+        // left (1 = whole) so every client can draw its bar (SendExtraAI). hurtTimer: the moment
+        // after a blow when it cannot be hurt again (owner only).
+        private float health = 1f;
+        private int hurtTimer;
 
         public override string Texture => "Terraria/Images/NPC_" + NPCID.BlueSlime;
 
@@ -98,6 +107,11 @@ namespace Eternia.Content.Projectiles.Summoner
                 player.GetModPlayer<BeastMinionPlayer>().BeastMinionActive = true;
             }
 
+            if (Projectile.owner == Main.myPlayer && !Vitals(player))
+            {
+                return;
+            }
+
             Projectile.minionSlots = species.Slots;
             ApplyBody();
 
@@ -125,6 +139,121 @@ namespace Eternia.Content.Projectiles.Summoner
 
             Turn(species, target);
             Animate(species, landed);
+
+            // Last: a blow can make it faint, and a fainted creature leaves (Kill).
+            if (Projectile.owner == Main.myPlayer)
+            {
+                TakeBlows(player);
+            }
+        }
+
+        // --- Its life (step 3) -------------------------------------------------------------------
+
+        // Its owner's client: a creature released, or fainted, is not out. Its life share is copied
+        // onto the minion (and sent) whenever it changes: a blow, a lash, a meal.
+        private bool Vitals(Player player)
+        {
+            TamedCreature creature = player.GetModPlayer<BeastTamingPlayer>().FindCreature(CreatureId);
+
+            if (creature == null || creature.Fainted)
+            {
+                Projectile.Kill();
+                return false;
+            }
+
+            if (Math.Abs(creature.Health - health) > 0.001f)
+            {
+                health = creature.Health;
+                Projectile.netUpdate = true;
+            }
+
+            return true;
+        }
+
+        private void TakeBlows(Player player)
+        {
+            if (hurtTimer > 0)
+            {
+                hurtTimer--;
+                return;
+            }
+
+            int damage = IncomingBlow();
+
+            if (damage <= 0)
+            {
+                return;
+            }
+
+            hurtTimer = TamingRules.HurtImmuneTicks;
+
+            var taming = player.GetModPlayer<BeastTamingPlayer>();
+            TamedCreature creature = taming.FindCreature(CreatureId);
+
+            if (creature != null)
+            {
+                taming.Wound(creature, Projectile, damage);
+            }
+        }
+
+        // The heaviest blow touching it this tick (0 = none): an enemy's body, as it hurts a
+        // player, or a hostile shot, at twice its damage as the game counts it on a player. The
+        // defence is the creature's own, off the NPC it was tamed from. A subdued creature (being
+        // tamed) hurts no one.
+        private int IncomingBlow()
+        {
+            Rectangle box = Projectile.Hitbox;
+            int defense = ContentSamples.NpcsByNetId.TryGetValue(Look, out NPC sample) ? sample.defense : 0;
+            int worst = 0;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.active || npc.friendly || npc.damage <= 0 || !npc.Hitbox.Intersects(box))
+                {
+                    continue;
+                }
+
+                if (npc.TryGetGlobalNPC(out TamingGlobalNPC taming) && taming.Subdued)
+                {
+                    continue;
+                }
+
+                worst = Math.Max(worst, TamingRules.BlowDamage(npc.damage, defense));
+            }
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile shot = Main.projectile[i];
+
+                if (!shot.active || !shot.hostile || shot.damage <= 0 || !shot.Colliding(shot.Hitbox, box))
+                {
+                    continue;
+                }
+
+                worst = Math.Max(worst, TamingRules.BlowDamage(shot.damage * TamingRules.HostileShotMultiplier, defense));
+            }
+
+            return worst;
+        }
+
+        public override void SendExtraAI(BinaryWriter writer) =>
+            writer.Write((byte)Math.Round(Math.Clamp(health, 0f, 1f) * 255f));
+
+        public override void ReceiveExtraAI(BinaryReader reader) =>
+            health = reader.ReadByte() / 255f;
+
+        // A small bar under it while it is hurt, the game's own (as enemies wear).
+        public override void PostDraw(Color lightColor)
+        {
+            if (health <= 0f || health >= 0.999f)
+            {
+                return;
+            }
+
+            Main.instance.DrawHealthBar(Projectile.Center.X, Projectile.Bottom.Y + Projectile.gfxOffY,
+                (int)Math.Ceiling(health * 100f), 100, 0.9f, 0.85f);
         }
 
         // Its hitbox is the creature's own (read off the game's sample of that NPC), once.

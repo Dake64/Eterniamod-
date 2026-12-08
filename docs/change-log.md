@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-07 - Beast Tamer, paso 3: vida, desmayo y curación (D-053)
+
+- Objetivo: el paso 3 del Beast Tamer: sus criaturas reciben golpes, se desmayan a 0 y solo se curan
+  con los látigos de domador o con su comida. El dueño eligió terminar el Beast Tamer antes de otra
+  subclase y aprobó la propuesta ("si a todo"). Detalle en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: nuevos `Content/Items/Weapons/Summoner/WildmendLash.cs` (+ `.png`) y
+  `Content/Projectiles/Summoner/WildmendWhipProjectile.cs` (+ `.png`). Tocados:
+  `Content/Taming/TamingRules.cs`, `TamedCreature.cs`, `Content/Players/BeastTamingPlayer.cs`,
+  `Content/Projectiles/Summoner/TamedCreatureMinion.cs`, `BaseEterniaWhipProjectile.cs`,
+  `Content/Items/Weapons/Promotion/BeastWhip.cs`, `Content/Items/Weapons/Summoner/BeastcallerWhip.cs`,
+  `Content/UI/StableUI.cs`, `en-US.hjson`, `tools/gen_whips.ps1`, `tools/gen_items.ps1`, los dos
+  tests del Beast Tamer, los CHANGELOG.
+- Cambios:
+  - Vida = vida máxima del dueño x 40/70/120 % por tamaño, +3 % por nivel; guardada como fracción
+    (`Health`, `Fainted`; las partidas viejas cargan enteras).
+  - Golpes en el cliente del dueño: cuerpos de enemigos (su daño) y disparos hostiles (el doble, como
+    `Projectile.Damage` con un jugador), menos la mitad de la defensa de la criatura original; 40
+    ticks de gracia; nunca una criatura rendida. La vida viaja en `SendExtraAI` y todos dibujan la
+    barra de vanilla (`Main.DrawHealthBar`).
+  - Desmayo: humo, "Name fainted!", línea de chat, el minion se va; el silbato la deja y avisa.
+  - Látigos de domador: el látigo lee cuánto cura del objeto que lo lanzó (`OnSpawn`,
+    `EntitySource_ItemUse` -> `TamingRules.WhipHeal`) y en `PostAI` cura a cada criatura propia que
+    cruza, una vez por latigazo. Beast Whip 6 %, Beastcaller 8 %, Wildmend Lash 10 % (nueva: tras
+    Plantera, 14 de clorofita + 2 Life Fruit, 66 de daño). Tooltips con `WithFormatArgs` (D-040).
+  - Establo: 840 de ancho, columna LIFE (barra o FAINTED) y FEED (una comida, la normal antes que la
+    perfecta; levanta a la desmayada), retrato apagado, aviso arriba.
+- Verificación: compila sin avisos nuevos; 194/194 pruebas; solo cambiaron los dos PNG nuevos al
+  regenerar; `sprite_check` sin avisos en el icono y la hoja. No se jugó.
+- Pendientes/riesgos: probar en un jugador y en multijugador (lista P1 en `PENDIENTES_Y_RIESGOS.md`);
+  cifras provisionales (paso 9); rayos largos de jefe sin probar; FPS con muchos disparos hostiles.
+
 ## 2026-12-07 - Beast Tamer, paso 2: el Establo (D-053)
 
 - Objetivo: el paso 2 del Beast Tamer rehecho: el Establo (nombres, grupo, líder, nivel y

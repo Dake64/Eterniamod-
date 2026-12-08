@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**465 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**466 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -188,13 +188,13 @@ abre ese archivo para saber cuál de las dos.
 | `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
 | `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |
 
-## Armas -- Invocador (47)
+## Armas -- Invocador (48)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
 | `AlphasLash` | Alpha's Lash | SummonerWhip | 110 | 20 |  | Red | 12 LunarBar, 6 FragmentSolar @ LunarCraftingStation | Receta | hecho |
 | `ArcaneGrimoire` | Arcane Grimoire | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 8 FallenStar @ WorkBenches | Receta | hecho |
-| `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta | hecho |
+| `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta; vía TamingRules | hecho |
 | `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
 | `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  |  | hecho |
@@ -236,6 +236,7 @@ abre ese archivo para saber cuál de las dos.
 | `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  |  | hecho |
 | `VoidGrimoire` | Void Grimoire | SpecializedGrimoire | 54 |  |  | Lime | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `WarGrimoire` | War Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 8 RottenChunk @ WorkBenches (+1 receta(s) más) | Receta | hecho |
+| `WildmendLash` | Wildmend Lash | SummonerWhip | 66 | 24 |  | Lime | 14 ChlorophyteBar, 2 LifeFruit @ MythrilAnvil | Receta; vía TamingRules | hecho |
 | `WispLantern` | Wisp Lantern | LegionStaff | 5 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
 | `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  |  | hecho |
 | `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  |  | hecho |
@@ -245,7 +246,7 @@ abre ese archivo para saber cuál de las dos.
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
 | `ArcaneFocus` | Arcane Focus | SubclassLockedItem | 30 | 22 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `BeastWhip` | Beast Whip | SubclassLockedItem | 30 | 26 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `BeastWhip` | Beast Whip | SubclassLockedItem | 30 | 26 |  | LightRed |  | vía PromotionRewardPlayer; vía TamingRules | hecho |
 | `BloodletterBlade` | Bloodletter Blade | SubclassLockedItem | 30 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `EnergySidearm` | Energy Sidearm | SubclassLockedItem | 32 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `FusionWhip` | Fusion Whip | SubclassLockedItem | 26 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |

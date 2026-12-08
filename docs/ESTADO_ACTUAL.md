@@ -12,9 +12,10 @@
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
-  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 y 2 del Beast Tamer (domar y
-  el Establo; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7851 de
-  7900; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
+  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 a 3 del Beast Tamer (domar,
+  el Establo y la vida con el desmayo; sin jugar). CHANGELOG en las dos descripciones y
+  `changelog.txt` (Workshop: 7892 de 7900, casi lleno: el próximo paso tendrá que recortar
+  líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
@@ -111,10 +112,17 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      del menú (nombres, grupo, líder, nivel y experiencia, calidad, soltar), el silbato llama al
      grupo con el líder primero, y los niveles solo al lado de un Beast Tamer. Arregla el veneno
      del avispón, que nunca llegaba. Compila, 194/194. Detalle: sección 12 del diseño.
-   - El botón RELEASE se queda y el paso 2 se guardó en un commit (el dueño: "haz lo más
+   - El botón RELEASE se queda y el paso 2 se guardó en un commit (`16853cd`; el dueño: "haz lo más
      conveniente").
-   - Siguiente: **que el dueño juegue los pasos 1 y 2** antes del paso 3 (vida, desmayo y
-     curación), que pone a pelear y a recibir golpes a estas mismas criaturas.
+   - **Paso 3 (vida, desmayo y curación) PROGRAMADO el 2026-12-07, guardado en git (el dueño: "si a
+     todo", 2026-12-08), sin jugar:** el
+     dueño eligió seguir con el Beast Tamer antes que otra subclase y aprobó la propuesta entera
+     ("si a todo"). La vida sale de tu vida máxima por tamaño; los enemigos la hieren; a 0 se
+     desmaya; los látigos de domador curan (Beast Whip 6 %, Beastcaller 8 %, la nueva **Wildmend
+     Lash** tras Plantera 10 %) y FEED en el Establo la levanta. Compila, 194/194.
+   - Siguiente: **que el dueño juegue los pasos 1 a 3** (los pasos para probar se dieron en la
+     conversación). Después, el **paso 4: la Ferocidad y PRIMAL FORM** (la Q; propuesta aprobada
+     el 2026-12-08, "si a todo").
 
 ## Esta sesión (2026-12-04)
 
@@ -409,3 +417,24 @@ El dueño: "si continua". Programado en cuatro partes, compilando cada una:
 - Pruebas: `BeastTamingSourceSmokeTest`, sección "Step 2: the Stable". Compila sin avisos, 194/194.
   **Nada se ha jugado.** El botón RELEASE (añadido por Claude) se queda: el dueño dejó la decisión
   a Claude ("haz lo más conveniente"), y el paso 2 se guardó en un commit, sin push.
+
+### El paso 3 del Beast Tamer: vida, desmayo y curación (2026-12-07)
+
+El dueño: "sigamos con la siguiente subclase". Claude corrigió un error suyo (había dicho que
+quedaban "tres pasos"; son 10 y van 2) y el dueño eligió **terminar el Beast Tamer primero**. Luego
+aprobó la propuesta del paso 3 entera ("si a todo"). Detalle: sección 12 del diseño.
+
+- **Vida:** tu vida máxima por tamaño (40/70/120 %, +3 % por nivel), guardada como fracción.
+- **Golpes:** cuerpos de enemigos y disparos hostiles (estos al doble, como al jugador), con la
+  defensa de la criatura original y 40 ticks de gracia; los decide el cliente del dueño.
+- **Desmayo:** humo, "Name fainted!", una línea en el chat; el silbato no la llama hasta que coma.
+- **Látigos de domador:** Beast Whip 6 %, Beastcaller Whip 8 % y la **Wildmend Lash** nueva (tras
+  Plantera, clorofita y 2 Life Fruit, 66 de daño), 10 %; una vez por latigazo. Dibujos nuevos de
+  `gen_whips.ps1` y `gen_items.ps1` (solo cambiaron los dos PNG nuevos).
+- **FEED** en el Establo (ahora de 840 de ancho, con la columna LIFE): una comida la deja entera y
+  la levanta si estaba desmayada; gasta primero la comida normal.
+- Textos: tooltips de los tres látigos (el % sale de `TamingRules`), el silbato, los CHANGELOG
+  (Workshop 7892 de 7900).
+- Pruebas: `BeastTamingSourceSmokeTest` sección "Step 3"; compila sin avisos, 194/194. **Nada se ha
+  jugado, ni en un jugador ni en multijugador.** Guardado en git con el sí del dueño ("si a todo",
+  2026-12-08), sin push.

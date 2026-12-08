@@ -4,7 +4,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
+using Eternia.Content.Taming;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -32,6 +34,87 @@ namespace Eternia.Content.Projectiles.Summoner
         protected abstract int TagDamage { get; }
 
         protected virtual string RequiredSubclass => null;
+
+        // THE TAMER WHIPS (D-053 step 3): the item that swung it says how much the lash heals
+        // (TamingRules.WhipHeal; 0 for every combat whip). On its owner's client -- who keeps the
+        // Stable -- every creature of theirs the lash passes over is healed, once a swing.
+        private float tamerHeal;
+        private List<int> healedCreatures;
+        private static readonly List<Vector2> LashPoints = new List<Vector2>();
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            if (source is EntitySource_ItemUse use && use.Item != null)
+            {
+                tamerHeal = TamingRules.WhipHeal(use.Item.type);
+            }
+        }
+
+        public override void PostAI()
+        {
+            if (tamerHeal > 0f && Projectile.owner == Main.myPlayer && OwnerCanUseProjectile())
+            {
+                HealCreatures();
+            }
+        }
+
+        private void HealCreatures()
+        {
+            LashPoints.Clear();
+            Projectile.FillWhipControlPoints(Projectile, LashPoints);
+
+            if (LashPoints.Count < 2)
+            {
+                return;
+            }
+
+            var taming = Main.player[Projectile.owner].GetModPlayer<BeastTamingPlayer>();
+            int type = ModContent.ProjectileType<TamedCreatureMinion>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile minion = Main.projectile[i];
+
+                if (!minion.active || minion.owner != Projectile.owner || minion.type != type)
+                {
+                    continue;
+                }
+
+                int id = (int)minion.ai[1];
+
+                if ((healedCreatures != null && healedCreatures.Contains(id)) || !LashTouches(minion.Hitbox))
+                {
+                    continue;
+                }
+
+                TamedCreature creature = taming.FindCreature(id);
+
+                if (creature == null || creature.Fainted || !creature.Wounded)
+                {
+                    continue;
+                }
+
+                taming.Heal(creature, tamerHeal, minion);
+                (healedCreatures ??= new List<int>()).Add(id);
+            }
+        }
+
+        // Does the lash, as it is this tick, cross this box? (Its points are about as far apart
+        // as a segment is long; the box grows by half of one so none slips between two.)
+        private static bool LashTouches(Rectangle box)
+        {
+            box.Inflate(8, 8);
+
+            foreach (Vector2 point in LashPoints)
+            {
+                if (box.Contains((int)point.X, (int)point.Y))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         public override void SetStaticDefaults()
         {

@@ -127,6 +127,11 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   registro viejo); los 6 bastones quedan como recuerdo porque una partida vieja los lleva.
   **El Establo** (paso 2) deja elegir el grupo y su líder, poner nombres y **soltar** una criatura
   (dos clics; el Establo tiene tope de 60). Los niveles solo crecen al lado de un Beast Tamer.
+  **La vida** (paso 3, aprobado "si a todo") sale de la vida máxima del jugador por tamaño (40/70/120
+  %, +3 % por nivel); los **látigos de domador** son tres: el Beast Whip (promover), el Beastcaller
+  Whip (primero de hardmode) y la **Wildmend Lash** nueva (tras Plantera); curan al pasar por encima
+  y solo son del Beast Tamer; **FEED** en el Establo gasta una comida, la deja entera y la levanta.
+  La vida y el desmayo valen para cualquier Invocador.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

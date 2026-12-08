@@ -21,8 +21,9 @@ namespace Eternia.Content.Players
 {
     // The tamer's side of taming (D-053, docs/beast-tamer-taming.md). The creature's side (the
     // subdued state, the bar, the hits) is TamingGlobalNPC. Here: the Stable (every creature you
-    // tamed, saved with the player), feeding (with its food in hand, click your subdued creature)
-    // and the arrival of a fresh tame. Any Summoner tames the creatures from before the Wall.
+    // tamed, saved with the player), feeding (with its food in hand, click your subdued creature),
+    // the arrival of a fresh tame, and (step 3) a creature's wounds, fainting and cures -- a tamer
+    // whip's lash and FEED in the Stable. Any Summoner tames the creatures from before the Wall.
     //
     // Until 2026-12-07 a whip strike on a weakened creature had a 30-90% CHANCE to tame one of six
     // beasts drawn by the mod and handed you a staff. That list ("TamedBeasts") is not loaded any
@@ -198,6 +199,136 @@ namespace Eternia.Content.Players
             }
         }
 
+        // --- Life, fainting and healing (step 3) ------------------------------------------------
+
+        // A blow its minion took (TamedCreatureMinion decides them on this, the owner's, client).
+        // At 0 it FAINTS: it leaves the fight and will not answer the whistle until it eats.
+        public void Wound(TamedCreature creature, Projectile minion, int damage)
+        {
+            if (Player.whoAmI != Main.myPlayer || creature.Fainted || damage <= 0)
+            {
+                return;
+            }
+
+            int maxLife = creature.MaxLife(Player);
+            creature.Health -= damage / (float)maxLife;
+
+            CombatText.NewText(minion.Hitbox, CombatText.DamagedFriendly, damage);
+            SoundEngine.PlaySound(SoundID.NPCHit1 with { Volume = 0.45f, Pitch = 0.15f }, minion.Center);
+
+            if (creature.Health <= 0f)
+            {
+                Faint(creature, minion);
+            }
+        }
+
+        private void Faint(TamedCreature creature, Projectile minion)
+        {
+            creature.Health = 0f;
+            creature.Fainted = true;
+
+            Vector2 where = minion.Center;
+
+            for (int i = 0; i < 18; i++)
+            {
+                Dust dust = Dust.NewDustDirect(minion.position, minion.width, minion.height, DustID.Smoke, 0f, -1.2f, 100, default, 1.3f);
+                dust.velocity *= 0.6f;
+            }
+
+            SoundEngine.PlaySound(SoundID.NPCDeath1 with { Volume = 0.5f, Pitch = 0.25f }, where);
+            CombatText.NewText(minion.Hitbox, new Color(255, 110, 90), $"{creature.Name} fainted!", true);
+            Main.NewText($"{creature.Name} fainted. Feed it its food in the Stable (P) to bring it back.",
+                new Color(255, 140, 110));
+
+            minion.Kill();
+        }
+
+        // A tamer whip's lash (BaseEterniaWhipProjectile): a share of its life back, up to whole.
+        public void Heal(TamedCreature creature, float share, Projectile minion)
+        {
+            if (Player.whoAmI != Main.myPlayer || creature.Fainted || share <= 0f)
+            {
+                return;
+            }
+
+            int before = creature.Life(Player);
+            creature.Health = System.Math.Min(1f, creature.Health + share);
+            int healed = creature.Life(Player) - before;
+
+            if (healed > 0)
+            {
+                CombatText.NewText(minion.Hitbox, CombatText.HealLife, healed);
+            }
+
+            for (int i = 0; i < 6; i++)
+            {
+                Dust dust = Dust.NewDustDirect(minion.position, minion.width, minion.height, DustID.GreenFairy, 0f, -1.5f, 120, default, 0.9f);
+                dust.noGravity = true;
+            }
+        }
+
+        // FEED, in the Stable: one meal of its diet from your bag makes it whole and, if it had
+        // fainted, stands it up. Plain food goes first: a gold critter is kept for taming.
+        public bool Feed(TamedCreature creature)
+        {
+            if (Player.whoAmI != Main.myPlayer || !creature.Wounded)
+            {
+                return false;
+            }
+
+            int slot = FindMeal(creature.Entry.Diet);
+
+            if (slot < 0)
+            {
+                return false;
+            }
+
+            Item meal = Player.inventory[slot];
+            meal.stack--;
+
+            if (meal.stack <= 0)
+            {
+                meal.TurnToAir();
+            }
+
+            bool revived = creature.Fainted;
+            creature.Fainted = false;
+            creature.Health = 1f;
+
+            SoundEngine.PlaySound(SoundID.Item2);
+            CombatText.NewText(Player.Hitbox, CombatText.HealLife, revived ? $"{creature.Name} is back!" : $"{creature.Name} healed");
+
+            return true;
+        }
+
+        // The inventory slot of a meal for this diet: plain food first, then a perfect one. -1: none.
+        public int FindMeal(TameDiet diet)
+        {
+            int perfectSlot = -1;
+
+            for (int i = 0; i < 58; i++)
+            {
+                Item item = Player.inventory[i];
+
+                if (item.IsAir || !TameFood.Accepts(diet, item.type, out bool perfect))
+                {
+                    continue;
+                }
+
+                if (!perfect)
+                {
+                    return i;
+                }
+
+                if (perfectSlot < 0)
+                {
+                    perfectSlot = i;
+                }
+            }
+
+            return perfectSlot;
+        }
+
         public override void SaveData(TagCompound tag)
         {
             var list = new List<TagCompound>();
@@ -370,14 +501,20 @@ namespace Eternia.Content.Players
 
             float free = Player.maxMinions - used;
             int called = 0;
+            int fainted = 0;
             bool anyInPack = false;
             TamedCreature leader = Leader;
 
+            // A fainted creature stays in the Stable until it eats (step 3).
             if (leader != null && leader.InPack)
             {
                 anyInPack = true;
 
-                if (TryCall(source, leader, ref free))
+                if (leader.Fainted)
+                {
+                    fainted++;
+                }
+                else if (TryCall(source, leader, ref free))
                 {
                     called++;
                 }
@@ -394,7 +531,11 @@ namespace Eternia.Content.Players
 
                 anyInPack = true;
 
-                if (TryCall(source, creature, ref free))
+                if (creature.Fainted)
+                {
+                    fainted++;
+                }
+                else if (TryCall(source, creature, ref free))
                 {
                     called++;
                 }
@@ -404,9 +545,13 @@ namespace Eternia.Content.Players
             {
                 Player.AddBuff(ModContent.BuffType<BeastMinionBuff>(), 2);
             }
-            else
+
+            if (called == 0 || fainted > 0)
             {
-                Hint(Player.Hitbox, anyInPack ? "no free minion slots" : "choose your pack in the Stable");
+                Hint(Player.Hitbox,
+                    !anyInPack ? "choose your pack in the Stable"
+                    : fainted > 0 ? (fainted == 1 ? "1 fainted: feed it in the Stable" : $"{fainted} fainted: feed them in the Stable")
+                    : "no free minion slots");
             }
         }
 

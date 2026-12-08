@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_whips.ps1 -- the 13 whip projectile sheets and the three promotion whips' icons.
+# tools/gen_whips.ps1 -- the 14 whip projectile sheets and the three promotion whips' icons.
 #
 # The whips were drawn as a plain coloured line (MagicPixel) between the control points.
 # Measured off the vanilla whip projectiles (Projectile_847/848/912-914 decoded from XNB):
@@ -21,7 +21,7 @@ $promo = Join-Path $repoRoot "Content\Items\Weapons\Promotion"
 
 # lash: rope (twisted), leather (braid), vine (leafy), sinew (fleshy), chain (links), hide (fur
 # tufts), plates (bone plates), energy (glowing beads), cable (banded with lights)
-# tip: knot, popper, thorn, fang, spike, claw, tooth, jaw, crystal, blade, node, emitter
+# tip: knot, popper, thorn, fang, spike, claw, tooth, jaw, crystal, blade, node, emitter, bloom
 # grip: wood, leather, bone, metal, rune, tech, skull
 $whips = @(
  @{ n='TrainingWhipProjectile'; lash='rope';    tip='knot';    grip='wood';    lc='9070B8'; hc='8A6A48'; ac='C0A0E8'; outline='2A1E3A' },
@@ -36,7 +36,9 @@ $whips = @(
  @{ n='FusionWhipProjectile';   lash='energy';  tip='crystal'; grip='rune';    lc='8AA0D0'; hc='4A5A80'; ac='E0F0FF'; outline='16203A' },
  @{ n='LegionWhipProjectile';   lash='energy';  tip='blade';   grip='rune';    lc='B090FF'; hc='4A3A80'; ac='F0E0FF'; outline='1E1440' },
  @{ n='TechWhipProjectile';     lash='cable';   tip='node';    grip='tech';    lc='5A6470'; hc='3A424C'; ac='40E0FF'; outline='121820' },
- @{ n='OmegaWhipProjectile';    lash='cable';   tip='emitter'; grip='tech';    lc='2E2E38'; hc='E0B040'; ac='78E6FF'; outline='0E0E14' }
+ @{ n='OmegaWhipProjectile';    lash='cable';   tip='emitter'; grip='tech';    lc='2E2E38'; hc='E0B040'; ac='78E6FF'; outline='0E0E14' },
+ # the Wildmend Lash (2026-12-07, D-053 step 3): the tamer whip that heals -- a living vine, a pink bloom at the end
+ @{ n='WildmendWhipProjectile'; lash='vine';    tip='bloom';   grip='wood';    lc='3E9E4E'; hc='6A4A2A'; ac='F4A6C0'; outline='102A14' }
 )
 
 function WhipPal($d){
@@ -87,6 +89,7 @@ function DrawTip($g,$d){
     'crystal' { Poly $g @(5.5,3.6,8.2,7.4,5.5,13.6,2.8,7.4) 'lash'; Poly $g @(5.5,5.4,6.8,7.4,5.5,11,4.2,7.4) 'glow' }
     'blade'   { Poly $g @(3.6,4,7.4,4,6.6,6,7.2,13.6,5.5,12,3.8,13.6,4.4,6) 'lash'; Seg $g 5.5 6 5.5 12.4 0.7 'glow' }
     'node'    { Box $g 3.6 4 7.4 7.4 'grip'; Ellipse $g 5.5 9.6 2.6 2.6 'lash'; Ellipse $g 5.5 9.6 1.3 1.3 'glow'; Px $g 3 12 'glow'; Px $g 7 12 'glow'; Px $g 5 12 'glow'; Px $g 5 13 'glow' }   # three prongs touching the node (two floated)
+    'bloom'   { Ellipse $g 5.5 5 1.5 1.2 'leaf'; foreach ($c in @(@(5.5,6.8),@(3.6,8.2),@(7.4,8.2),@(4.3,10.5),@(6.7,10.5))) { Ellipse $g $c[0] $c[1] 1.5 1.5 'acc' }; Px $g 5.5 8.8 'white' }   # five petals round a white heart, on a green sepal
     'emitter' { Box $g 3.2 4 7.8 6.4 'grip'; Poly $g @(3.2,6.4,7.8,6.4,6.8,10.4,4.2,10.4) 'grip'; Ellipse $g 5.5 9.4 1.6 1.6 'glow'; Seg $g 5.5 10.4 5.5 13.6 1.4 'glow'; Px $g 3 8 'acc'; Px $g 8 8 'acc' }
   }
 }

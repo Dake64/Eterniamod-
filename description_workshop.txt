@@ -93,9 +93,9 @@ CHANGELOG
 - The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING (saves keep it).
 - 12 effects that did nothing to foes now work: slows, freezes, shocks, bleeds.
 - TAMING, the Beast Tamer's first steps: lash a weakened creature with its food in your bag and
-  it lies SUBDUED; feed it and it joins your STABLE (a menu page: names, pack, leader, levels),
-  drawn as itself. Fifteen kinds, any Summoner; the TAMER'S WHISTLE calls the pack. The old six
-  beasts went back to the wild.
+  it lies SUBDUED; feed it and it joins your STABLE (names, pack, leader, levels), drawn as
+  itself. Fifteen kinds, any Summoner; the TAMER'S WHISTLE calls the pack. Creatures FAINT:
+  tamer whips heal them, food revives. The old six beasts went back to the wild.
 0.9 (2026-12-05)
 - The GUNSLINGER finished (weak points, Dead Eye), LEVEL CAPS (LIMIT BROKEN), the Awakening at
   level 20, the Eternal redrawn formless.

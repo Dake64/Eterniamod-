@@ -125,7 +125,8 @@ foreach ($whip in $preHardmodeWhips.Keys) {
 # Hardmode whips are Beast Tamer gear.
 $hardmodeWhips = @{
     "BeastcallerWhip" = "BeastWhipProjectile"; "FeralLash" = "FeralWhipProjectile";
-    "SavageLash" = "SavageWhipProjectile"; "AlphasLash" = "AlphaWhipProjectile"
+    "SavageLash" = "SavageWhipProjectile"; "AlphasLash" = "AlphaWhipProjectile";
+    "WildmendLash" = "WildmendWhipProjectile"
 }
 foreach ($whip in $hardmodeWhips.Keys) {
     $item = Read-File "Content\Items\Weapons\Summoner\$whip.cs"

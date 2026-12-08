@@ -1,6 +1,10 @@
 using System;
 
+using Terraria.ModLoader;
+
 using Eternia.Content.Globals;
+using Eternia.Content.Items.Weapons.Promotion;
+using Eternia.Content.Items.Weapons.Summoner;
 
 namespace Eternia.Content.Taming
 {
@@ -82,6 +86,63 @@ namespace Eternia.Content.Taming
 
         // The name you give it, at most this long.
         public const int MaxNameLength = 16;
+
+        // LIFE (D-053 rule 7, step 3). A creature's life is a share of YOUR maximum life by its
+        // size -- small 40%, normal 70%, large 120% -- and +3% for every level past the first. It
+        // grows with you; what leaves an old creature behind is its ceiling of damage, not its life.
+        // Provisional, as the rest (step 9).
+        public const float SmallLifeShare = 0.40f;
+        public const float NormalLifeShare = 0.70f;
+        public const float LargeLifeShare = 1.20f;
+        public const float LifePerLevel = 0.03f;
+
+        public static float SizeLifeShare(float slots) =>
+            slots < 1f ? SmallLifeShare : slots > 1f ? LargeLifeShare : NormalLifeShare;
+
+        public static int MaxLife(TameSpecies species, int level, int ownerLifeMax) =>
+            Math.Max(1, (int)Math.Round(
+                ownerLifeMax * SizeLifeShare(species.Slots) * (1f + (Math.Max(1, level) - 1) * LifePerLevel)));
+
+        // After a blow it cannot be hurt again for this long (the player's own 40 ticks).
+        public const int HurtImmuneTicks = 40;
+
+        // What a blow costs it, the game's own sums (Projectile.Damage, read off tModLoader.dll): a
+        // hostile shot hits for twice its damage, a body for its damage; the defence of the
+        // creature it was takes half its value off, as it does for an NPC.
+        public const int HostileShotMultiplier = 2;
+
+        public static int BlowDamage(int damage, int defense) => Math.Max(1, damage - defense / 2);
+
+        // THE TAMER WHIPS (D-053 rule 8): the lash heals every creature of yours it passes over, once
+        // a swing, by a share of its life. They hit foes softer than the combat whips (Bloodfang,
+        // Feral, Savage, Alpha's), which heal nothing. A fainted creature is not out: only its food
+        // brings it back (FEED, in the Stable).
+        public const float BeastWhipHeal = 0.06f;
+        public const float BeastcallerHeal = 0.08f;
+        public const float WildmendHeal = 0.10f;
+
+        public static float WhipHeal(int itemType)
+        {
+            if (itemType == ModContent.ItemType<BeastWhip>())
+            {
+                return BeastWhipHeal;
+            }
+
+            if (itemType == ModContent.ItemType<BeastcallerWhip>())
+            {
+                return BeastcallerHeal;
+            }
+
+            if (itemType == ModContent.ItemType<WildmendLash>())
+            {
+                return WildmendHeal;
+            }
+
+            return 0f;
+        }
+
+        // "6": a whip's heal as its tooltip prints it ("{0}% of their life").
+        public static int WhipHealPercent(int itemType) => (int)Math.Round(WhipHeal(itemType) * 100f);
 
         public static string Grade(int quality) =>
             quality >= 90 ? "Perfect"

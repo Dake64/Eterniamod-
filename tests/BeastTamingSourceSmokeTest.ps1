@@ -231,4 +231,97 @@ if ($whistle2 -notmatch 'AltFunctionUse\(Player player\) => true' -or $whistle2 
     throw "Right-clicking the whistle opens the Stable."
 }
 
+# --- Step 3: life, fainting and healing -------------------------------------------------------------
+# Enemies' bodies and shots hurt a creature (its owner's client decides, D-038); at 0 it FAINTS,
+# leaves and won't answer the whistle until it eats. Only two cures (the owner: "que solo aplique
+# el 2 y el 3"): the TAMER whips (Beast Whip, Beastcaller, Wildmend) heal what the lash passes
+# over, and FEED in the Stable spends one meal to make it whole and stand it up. Its life is a share
+# of the owner's maximum life by size (40/70/120%), +3% a level. It never heals by itself.
+
+if ($creature -notmatch '\["Health"\] = Health' -or $creature -notmatch '\["Fainted"\] = Fainted' -or
+    $creature -notmatch 'tag\.ContainsKey\("Health"\) \? tag\.GetFloat\("Health"\) : 1f') {
+    throw "TamedCreature must save its life and fainting, and a creature saved before step 3 is whole."
+}
+if ($creature -notmatch 'TamingRules\.MaxLife\(Entry, Level, owner\.statLifeMax2\)') {
+    throw "A creature's maximum life follows its owner's (TamingRules.MaxLife)."
+}
+
+foreach ($req in 'SmallLifeShare = 0\.40f', 'NormalLifeShare = 0\.70f', 'LargeLifeShare = 1\.20f', 'LifePerLevel = 0\.03f',
+                 'HurtImmuneTicks = 40', 'HostileShotMultiplier = 2', 'BlowDamage\(int damage, int defense\) => Math\.Max\(1, damage - defense / 2\)',
+                 'BeastWhipHeal = 0\.06f', 'BeastcallerHeal = 0\.08f', 'WildmendHeal = 0\.10f',
+                 'ModContent\.ItemType<BeastWhip>\(\)', 'ModContent\.ItemType<BeastcallerWhip>\(\)', 'ModContent\.ItemType<WildmendLash>\(\)') {
+    if ($rules -notmatch $req) { throw "TamingRules is missing '$req' (the life and the tamer whips' numbers live there, D-040)." }
+}
+
+# The blows: owner only, the last thing in AI (a faint kills the minion), a moment of grace after each.
+if ($minionSrc -notmatch '(?s)if \(Projectile\.owner == Main\.myPlayer\)\s*\{\s*TakeBlows\(player\);\s*\}\s*\}') {
+    throw "TamedCreatureMinion must take its blows on its owner's client, last in AI."
+}
+$blow = [regex]::Match($minionSrc, '(?s)private int IncomingBlow\(\).*?\n        \}').Value
+foreach ($req in 'npc\.friendly', 'npc\.damage <= 0', 'Subdued', 'shot\.hostile', 'shot\.Colliding\(shot\.Hitbox, box\)',
+                 'TamingRules\.HostileShotMultiplier', 'sample\.defense') {
+    if ($blow -notmatch $req) { throw "IncomingBlow is missing '$req': enemies' bodies and hostile shots, the creature's own defence, never a subdued creature." }
+}
+if ($minionSrc -notmatch 'hurtTimer = TamingRules\.HurtImmuneTicks') { throw "After a blow the creature can't be hurt again for a moment." }
+$vitals = [regex]::Match($minionSrc, '(?s)private bool Vitals\(Player player\).*?\n        \}').Value
+if ($vitals -notmatch 'creature == null \|\| creature\.Fainted' -or $vitals -notmatch 'Projectile\.Kill\(\)' -or $vitals -notmatch 'Projectile\.netUpdate = true') {
+    throw "A released or fainted creature is not out; its life is copied to the minion (and sent) when it changes."
+}
+if ($minionSrc -notmatch 'override void SendExtraAI' -or $minionSrc -notmatch 'override void ReceiveExtraAI' -or
+    $minionSrc -notmatch 'Main\.instance\.DrawHealthBar\(') {
+    throw "Every client draws a hurt creature's bar (the game's own), from the life its owner sends."
+}
+
+$wound = [regex]::Match($tamingPlayer, '(?s)public void Wound\(.*?\n        \}').Value
+if ($wound -notmatch 'Player\.whoAmI != Main\.myPlayer' -or $wound -notmatch 'Faint\(creature, minion\)') {
+    throw "Wound: its owner's client only, and at 0 it faints."
+}
+$faint = [regex]::Match($tamingPlayer, '(?s)private void Faint\(.*?\n        \}').Value
+if ($faint -notmatch 'creature\.Fainted = true' -or $faint -notmatch 'fainted!' -or $faint -notmatch 'minion\.Kill\(\)') {
+    throw "Fainting: the creature is marked, the player is told ('Name fainted!') and it leaves."
+}
+$feed = [regex]::Match($tamingPlayer, '(?s)public bool Feed\(TamedCreature creature\).*?\n        \}').Value
+if ($feed -notmatch 'FindMeal\(creature\.Entry\.Diet\)' -or $feed -notmatch 'meal\.stack--' -or
+    $feed -notmatch 'creature\.Fainted = false' -or $feed -notmatch 'creature\.Health = 1f') {
+    throw "FEED spends one meal of its diet and makes it whole, standing it up if it had fainted."
+}
+$meal = [regex]::Match($tamingPlayer, '(?s)public int FindMeal\(TameDiet diet\).*?\n        \}').Value
+if ($meal -notmatch 'if \(!perfect\)') { throw "FEED spends plain food first: a gold critter is kept for taming." }
+if ($tamingPlayer -notmatch '(?s)if \(leader\.Fainted\).*?fainted\+\+' -or $tamingPlayer -notmatch 'feed it in the Stable') {
+    throw "The whistle leaves a fainted creature in the Stable and says so."
+}
+
+# The tamer whips: the item that swung the lash says how much it heals; the owner's client heals.
+$whipBase = Read-File "Content\Projectiles\Summoner\BaseEterniaWhipProjectile.cs"
+foreach ($req in 'EntitySource_ItemUse use', 'TamingRules\.WhipHeal\(use\.Item\.type\)', 'Projectile\.owner == Main\.myPlayer && OwnerCanUseProjectile\(\)',
+                 'healedCreatures', 'creature\.Fainted \|\| !creature\.Wounded', 'taming\.Heal\(creature, tamerHeal, minion\)') {
+    if ($whipBase -notmatch $req) { throw "BaseEterniaWhipProjectile is missing '$req': a tamer whip heals each creature once a swing, never a fainted one." }
+}
+foreach ($whip in @(@("Content\Items\Weapons\Promotion\BeastWhip.cs", "BeastWhip"),
+                    @("Content\Items\Weapons\Summoner\BeastcallerWhip.cs", "BeastcallerWhip"),
+                    @("Content\Items\Weapons\Summoner\WildmendLash.cs", "WildmendLash"))) {
+    $src = Read-File $whip[0]
+    if ($src -notmatch 'base\.Tooltip\.WithFormatArgs\(TamingRules\.WhipHealPercent\(Type\)\)') {
+        throw "$($whip[1])'s tooltip must read its heal from TamingRules (D-040)."
+    }
+}
+$wild = Read-File "Content\Items\Weapons\Summoner\WildmendLash.cs"
+if ($wild -notmatch 'ItemID\.ChlorophyteBar, 14' -or $wild -notmatch 'ItemID\.LifeFruit, 2' -or $wild -notmatch 'ItemRarityID\.Lime') {
+    throw "The Wildmend Lash comes after Plantera: chlorophyte and two Life Fruit."
+}
+$savageDamage = [int]([regex]::Match((Read-File "Content\Items\Weapons\Summoner\SavageLash.cs"), 'SetWhipDefaults\((\d+)').Groups[1].Value)
+$wildDamage = [int]([regex]::Match($wild, 'SetWhipDefaults\((\d+)').Groups[1].Value)
+if ($wildDamage -ge $savageDamage) { throw "A tamer whip hits softer than the combat whip of its stage (Wildmend $wildDamage, Savage $savageDamage)." }
+
+$hjson = Read-File "en-US.hjson"
+if (([regex]::Matches($hjson, 'heals your creatures it passes over, \{0\}% of their life')).Count -lt 3) {
+    throw "The three tamer whips' tooltips must carry the {0}% their heal fills in."
+}
+
+# The Stable: the life bar or FAINTED, and FEED under it.
+foreach ($req in 'private static void DrawLife\(', '"FAINTED"', 'taming\.Feed\(creature\)', 'taming\.FindMeal\(species\.Diet\)',
+                 'GetCenteredPanel\(840') {
+    if ($stableUi -notmatch $req) { throw "StableUI is missing '$req' (step 3: the creature's life and FEED)." }
+}
+
 Write-Host "Beast taming source smoke test passed."

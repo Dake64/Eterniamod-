@@ -730,7 +730,11 @@ Mods: {
 
 			BeastWhip: {
 				DisplayName: Beast Whip
-				Tooltip: ""
+				Tooltip:
+					'''
+					A tamer whip: the lash heals your creatures it passes over, {0}% of their life
+					Hits foes softer than a combat whip
+					'''
 			}
 
 			BloodletterBlade: {
@@ -1684,6 +1688,7 @@ Mods: {
 					Calls your pack, the leader first, as many as your minion slots hold
 					Right-click: the Stable, where you choose the pack, its leader and their names
 					Small creatures take half a slot; large ones, two
+					A fainted creature stays in the Stable until you feed it there
 					To tame: weaken a creature, carry its food, lash it with a whip, then click it with the food in hand
 					'''
 			}
@@ -1710,7 +1715,11 @@ Mods: {
 
 			BeastcallerWhip: {
 				DisplayName: Beastcaller Whip
-				Tooltip: Your first Hardmode whip. Tags foes and points your beasts at the target.
+				Tooltip:
+					'''
+					Your first Hardmode whip. Tags foes and points your creatures at the target
+					A tamer whip: the lash heals your creatures it passes over, {0}% of their life
+					'''
 			}
 
 			FeralLash: {
@@ -1721,6 +1730,15 @@ Mods: {
 			SavageLash: {
 				DisplayName: Savage Lash
 				Tooltip: Long reach and a brutal tag. Bleeds and poisons.
+			}
+
+			WildmendLash: {
+				DisplayName: Wildmend Lash
+				Tooltip:
+					'''
+					A tamer whip: the lash heals your creatures it passes over, {0}% of their life
+					A living vine: a light tag, softer than the Savage Lash
+					'''
 			}
 
 			AlphasLash: {
@@ -3156,6 +3174,7 @@ Mods: {
 			FusionWhipProjectile.DisplayName: Fusion Whip Projectile
 			TechWhipProjectile.DisplayName: Tech Whip Projectile
 			TrainingWhipProjectile.DisplayName: Training Whip Projectile
+			WildmendWhipProjectile.DisplayName: Wildmend Whip Projectile
 			TamedCreatureMinion.DisplayName: Tamed Creature
 			EnergyChainBolt.DisplayName: Energy Chain Bolt
 			EnergyHomingBolt.DisplayName: Energy Homing Bolt

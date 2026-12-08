@@ -20,10 +20,11 @@ namespace Eternia.Content.UI
 {
     // THE STABLE (D-053, step 2): a page of the Eternia menu (P) with every creature you tamed,
     // newest first. Each row: the creature drawn as itself, its name (click it to type a new one),
-    // its species and slots, its quality, its level and experience, its damage, and three
-    // buttons -- IN PACK / RESTING (does the whistle call it?), LEAD (the leader answers the
-    // whistle first and is always in the pack) and RELEASE (back to the wild, for good: it asks
-    // twice). Everything here is the local player's own Stable: nothing is sent over the network.
+    // its species and slots, its quality, its level and experience, its LIFE (step 3: a bar, or
+    // FAINTED, and FEED under it), its damage, and three buttons -- IN PACK / RESTING (does the
+    // whistle call it?), LEAD (the leader answers the whistle first and is always in the pack) and
+    // RELEASE (back to the wild, for good: it asks twice). Everything here is the local player's
+    // own Stable: nothing is sent over the network.
     //
     // Typing a name follows vanilla's search bar (UISearchBar, read off tModLoader.dll): while a
     // name is being typed, PlayerInput.WritingText is set every frame, which makes the next
@@ -39,6 +40,7 @@ namespace Eternia.Content.UI
         private static Color Accent => EterniaUI.Brand;
         private static readonly Color PackGreen = new Color(90, 170, 90);
         private static readonly Color RestGrey = new Color(92, 88, 112);
+        private static readonly Color FaintRed = new Color(220, 80, 70);
 
         private const int RowHeight = 60;
         private const int RowGap = 6;
@@ -72,8 +74,9 @@ namespace Eternia.Content.UI
                 EterniaUI.MajorPanel.Stable);
         }
 
+        // 840 wide since step 3 (the LIFE column and FEED); the Soul page is 760, the hub 1120.
         public static Rectangle GetPanelRect() =>
-            EterniaUI.GetCenteredPanel(720, EterniaUI.HubPageHeight, 32);
+            EterniaUI.GetCenteredPanel(840, EterniaUI.HubPageHeight, 32);
 
         public override void Unload()
         {
@@ -271,12 +274,25 @@ namespace Eternia.Content.UI
 
             y += 34;
 
-            string hint = over
+            int fainted = 0;
+
+            foreach (TamedCreature creature in taming.Stable)
+            {
+                if (creature.Fainted)
+                {
+                    fainted++;
+                }
+            }
+
+            string hint = fainted > 0
+                ? (fainted == 1 ? "1 creature has" : $"{fainted} creatures have") +
+                    " fainted: they won't answer the whistle until you FEED them their food."
+                : over
                 ? "Your pack needs more slots than you have: the whistle calls the leader, then the newest that fit."
                 : "Click a name to rename it. The whistle calls your leader first, then the rest of the pack.";
 
             EterniaUI.DrawTrimmedText(spriteBatch, hint, new Vector2(x + 2, y), width - 4,
-                over ? new Color(255, 150, 130) : EterniaUI.MutedText, 0.6f);
+                fainted > 0 || over ? new Color(255, 150, 130) : EterniaUI.MutedText, 0.6f);
 
             y += 20;
 
@@ -367,12 +383,14 @@ namespace Eternia.Content.UI
             DrawPortrait(spriteBatch, creature, new Rectangle(row.X + 10, row.Y + 6, 48, 48));
 
             int nameX = row.X + 66;
-            int nameW = (int)(row.Width * 0.24f);
+            int nameW = (int)(row.Width * 0.19f);
             int qualX = nameX + nameW + 8;
-            int qualW = (int)(row.Width * 0.12f);
+            int qualW = (int)(row.Width * 0.10f);
             int levX = qualX + qualW + 8;
-            int levW = (int)(row.Width * 0.19f);
-            int dmgX = levX + levW + 10;
+            int levW = (int)(row.Width * 0.15f);
+            int lifeX = levX + levW + 10;
+            int lifeW = (int)(row.Width * 0.15f);
+            int dmgX = lifeX + lifeW + 10;
             int buttonsX = row.Right - 8 - ButtonsWidth;
             int dmgW = Math.Max(20, buttonsX - 8 - dmgX);
 
@@ -455,6 +473,9 @@ namespace Eternia.Content.UI
                 }, Accent);
             }
 
+            // Life (step 3): the bar, and FEED under it.
+            DrawLife(spriteBatch, creature, taming, new Rectangle(lifeX, row.Y, lifeW, row.Height), mouse);
+
             // Damage.
             EterniaUI.DrawTrimmedText(spriteBatch, "DAMAGE", new Vector2(dmgX, row.Y + 11), dmgW,
                 EterniaUI.MutedText, 0.54f);
@@ -535,7 +556,73 @@ namespace Eternia.Content.UI
             return releaseConfirmed;
         }
 
-        // The creature as the game draws it: the sheet of the very NPC you tamed, still.
+        // Its life against its maximum (a share of yours, by its size and level), or FAINTED in
+        // red; under it FEED, which spends one meal of its diet from your bag to make it whole
+        // and stand it up. The numbers come from TamingRules (D-040).
+        private static void DrawLife(SpriteBatch spriteBatch, TamedCreature creature, BeastTamingPlayer taming,
+            Rectangle column, Point mouse)
+        {
+            Player player = Main.LocalPlayer;
+            TameSpecies species = creature.Entry;
+            int maxLife = creature.MaxLife(player);
+            int life = creature.Life(player);
+            var bar = new Rectangle(column.X, column.Y + 7, column.Width, 20);
+
+            if (creature.Fainted)
+            {
+                EterniaUI.DrawProgressBar(spriteBatch, bar, 0f, FaintRed, "");
+                EterniaUI.DrawCenteredText(spriteBatch, "FAINTED", bar, FaintRed, 0.6f);
+            }
+            else
+            {
+                Color fill = creature.Health > 0.5f ? PackGreen
+                    : creature.Health > 0.25f ? new Color(220, 190, 70)
+                    : FaintRed;
+
+                EterniaUI.DrawProgressBar(spriteBatch, bar, creature.Health, fill, $"{life}/{maxLife}");
+            }
+
+            if (bar.Contains(mouse))
+            {
+                EterniaUI.QueueTooltip(creature.Fainted ? "Fainted" : $"Life {life} of {maxLife}", new[]
+                {
+                    $"{Percent(TamingRules.SizeLifeShare(species.Slots))} of your maximum life ({SlotWord(species.Slots)}), " +
+                        $"+{Percent(TamingRules.LifePerLevel)} for every level past the first.",
+                    "Enemies' bodies and shots hurt it. At 0 it faints, leaves the fight and won't answer " +
+                        "the whistle until it eats.",
+                    $"Tamer whips heal it as the lash passes over it (Beast Whip {Percent(TamingRules.BeastWhipHeal)}, " +
+                        $"Beastcaller {Percent(TamingRules.BeastcallerHeal)}, Wildmend {Percent(TamingRules.WildmendHeal)}): " +
+                        "a Beast Tamer's. Food always does. It never heals by itself."
+                }, creature.Fainted ? FaintRed : Accent);
+            }
+
+            bool hasMeal = taming.FindMeal(species.Diet) >= 0;
+            bool canFeed = creature.Wounded && hasMeal;
+            var feed = new Rectangle(column.X, column.Y + 32, column.Width, 22);
+            string label = !creature.Wounded ? "WHOLE" : hasMeal ? "FEED" : "NO FOOD";
+
+            if (EterniaUI.DrawButton(spriteBatch, feed, label, creature.Fainted ? FaintRed : PackGreen, enabled: canFeed))
+            {
+                taming.Feed(creature);
+            }
+
+            if (feed.Contains(mouse))
+            {
+                string diet = TameFood.DietName(species.Diet);
+
+                EterniaUI.QueueTooltip("Feed it", new[]
+                {
+                    !creature.Wounded ? "It is whole: nothing to heal."
+                        : hasMeal ? $"One meal of {diet} from your bag: whole again" +
+                            (creature.Fainted ? ", and back on its feet. Blow the whistle to call it." : ".")
+                        : $"It eats {diet}: carry some to feed it.",
+                    "Plain food goes first; a gold critter or a perfect meal is kept for taming."
+                }, PackGreen);
+            }
+        }
+
+        // The creature as the game draws it: the sheet of the very NPC you tamed, still (and
+        // dimmed while it lies fainted).
         private static void DrawPortrait(SpriteBatch spriteBatch, TamedCreature creature, Rectangle box)
         {
             if (!ContentSamples.NpcsByNetId.TryGetValue(creature.Look, out NPC sample))
@@ -560,6 +647,11 @@ namespace Eternia.Content.UI
             if (species.Translucent)
             {
                 color = new Color(sample.color.R, sample.color.G, sample.color.B) * 0.9f;
+            }
+
+            if (creature.Fainted)
+            {
+                color = Color.Lerp(color, new Color(70, 70, 80), 0.6f) * 0.7f;
             }
 
             spriteBatch.Draw(texture, box.Center.ToVector2(), source, color, 0f,

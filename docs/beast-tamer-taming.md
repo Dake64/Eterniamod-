@@ -347,3 +347,45 @@ El dueño: "si continua" (tras el commit del paso 1, `60cc684`).
   (60) y sin soltar se llena. Se queda: el dueño dejó la decisión a Claude ("haz lo más
   conveniente").
 - **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 2: the Stable".
+
+### Paso 3: vida, desmayo y curación (2026-12-07, sin jugar)
+
+El dueño aprobó la propuesta entera ("si a todo"): los tres látigos de domador, la vida según tu
+vida máxima, FEED en el Establo, la vida para todos los Invocadores y la barrita bajo la criatura.
+
+- **La vida** (regla 7): sale de **tu vida máxima** según su tamaño: pequeña **40 %**, normal
+  **70 %**, grande **120 %**, y **+3 % por nivel** pasado el primero (`TamingRules.MaxLife`). Crece
+  contigo; lo que deja atrás a una criatura vieja es su techo de daño. Se guarda como una fracción
+  (1 = entera), así que si tu vida máxima cambia, la herida guarda su proporción.
+- **Los golpes:** el cuerpo de un enemigo la hiere con su daño, y un disparo hostil con el **doble**
+  del suyo (así lo cuenta el juego con un jugador: `Projectile.Damage`, leído del `tModLoader.dll`).
+  La **defensa** es la de la criatura original y quita la mitad de su valor. Tras cada golpe, 40
+  ticks sin poder herirla (lo mismo que un jugador). Una criatura rendida (en plena doma) no hiere.
+  Lo decide el cliente de su dueño (D-038), que guarda el Establo; la vida viaja en el propio minion
+  (`SendExtraAI`) para que todos dibujen su barra.
+- **El desmayo:** a 0 cae entre humo, un aviso "Name fainted!" y una línea en el chat que dice cómo
+  traerla de vuelta. Se va del combate y **el silbato no la llama** hasta que coma (avisa "1 fainted:
+  feed it in the Stable"). El líder desmayado sigue siendo el líder.
+- **Los látigos de domador** (regla 8): curan a cada criatura tuya por la que pasa el latigazo,
+  **una vez por latigazo**, una parte de su vida, y a los enemigos les pegan menos que el látigo de
+  pelea de su etapa:
+  - **Beast Whip** (el de promover, 30 de daño): **6 %**;
+  - **Beastcaller Whip** (el primero de hardmode, mithril, 52): **8 %**. Era igual al Beast Whip
+    con más daño; ahora es el segundo látigo de domador;
+  - **Wildmend Lash** (**nuevo**, después de Plantera: 14 barras de clorofita y 2 Life Fruit en el
+    yunque de mithril; 66 de daño, menos que los 84 de la Savage Lash): **10 %**. Una enredadera viva
+    con una flor rosa en la punta (`gen_whips.ps1`, punta nueva `bloom`; su icono, `gen_items.ps1`).
+  - Cada látigo sabe cuánto cura por el objeto que lo lanzó (`OnSpawn`, `EntitySource_ItemUse`). El
+    tooltip lee el número de `TamingRules` (`WithFormatArgs`, D-040). Los látigos de pelea no curan.
+  - Los de hardmode y el Beast Whip son del Beast Tamer: otro Invocador solo cura con comida.
+- **FEED** (en el Establo, bajo la barra de vida): gasta **una comida** de su dieta de tu bolsa, la
+  deja **entera** y, si estaba desmayada, la **levanta** (luego hay que tocar el silbato). Primero
+  gasta la comida normal; un bicho dorado o una comida perfecta se guardan para domar. Sin su comida,
+  el botón dice NO FOOD y el tooltip dice qué come.
+- **El Establo** se ensancha de 720 a 840 (la página del Alma mide 760): una columna **LIFE** con su
+  barra (verde, amarilla, roja) o **FAINTED** en rojo, el retrato apagado si está desmayada y un aviso
+  arriba cuando alguna lo está.
+- **Nada más cura:** ni descansar ni el tiempo. Una criatura herida sigue herida.
+- Cifras provisionales: las fija la simulación (paso 9).
+- **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 3: life, fainting and healing";
+  `BeastTamerSourceSmokeTest`, la Wildmend Lash entre los látigos de hardmode.
