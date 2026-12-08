@@ -189,8 +189,8 @@ namespace Eternia.Content.Systems
 
                 // SUMMONER
                 "Beast Tamer" => ("FEROCITY",
-                    "The pack feeds on your fury. Let it roar.",
-                    "Your pack's kills feed Ferocity; press {KEY} to roar and send them into a frenzy.",
+                    "Blood wakes the beast. Let it out.",
+                    "Your creatures' bites and your tamer whips make foes bleed, and their blood fills Ferocity; full, press {KEY} and your creature takes its PRIMAL FORM.",
                     new Color(255, 150, 40)),
                 "Advanced Summoner" => ("THE ASCENSION",
                     "The Summoner, perfected. Raise them higher.",
@@ -269,7 +269,9 @@ namespace Eternia.Content.Systems
                     : $"WEAK POINT II: foes show more points -- heads that EXPOSE them, points hidden under others -- and a rifle's bullet does every point it lines up. Dead Eye rests eight seconds, your verbs last {window} longer and your points scar {slower}% shorter.",
 
                 // SUMMONER
-                "Beast Tamer" => $"Ferocity builds {gain}% faster, fades {slower}% slower, and the frenzy hits {power}% harder.",
+                "Beast Tamer" => final
+                    ? $"THE WHOLE PACK TURNS: every creature you have out takes the PRIMAL FORM, for 16 seconds, and it rests only 10. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder."
+                    : $"TWO BEASTS TURN: your two strongest creatures out take the PRIMAL FORM together, for 14 seconds, and it rests 12, not 15. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder.",
                 "Advanced Summoner" => final
                     ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
                     : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",

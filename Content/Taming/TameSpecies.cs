@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+
 using Terraria;
 
 namespace Eternia.Content.Taming
@@ -64,6 +66,10 @@ namespace Eternia.Content.Taming
         public int HitBuff;
         public int HitBuffTicks;
         public bool Chills;
+
+        // The PRIMAL FORM's colour (step 4): its glowing outline, the tint and the aura. A slime
+        // glows in its own colour instead (the sample's, as it is drawn).
+        public Color AuraColor = new Color(255, 150, 40);
 
         public bool IsSource(int npcType)
         {

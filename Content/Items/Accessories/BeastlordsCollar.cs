@@ -6,8 +6,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Ferocity builds 55% faster and lingers far longer -- the pack essentially never
-    // calms down, so Primal Roar is always close.
+    // Hardmode. Ferocity fills 55% faster and drains half as fast -- the pack essentially never
+    // calms down, so the PRIMAL FORM is always close.
     public class BeastlordsCollar : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/BeastlordsCollar";

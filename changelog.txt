@@ -1,4 +1,4 @@
-0.10 -- the Energy Gunner and the Advanced Summoner are finished, the Beast Tamer learns to tame, and every promotion weapon shows its own picture
+0.10 -- the Energy Gunner and the Advanced Summoner are finished, the Beast Tamer learns to tame and to turn PRIMAL, and every promotion weapon shows its own picture
 
 - THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
   fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
@@ -55,6 +55,12 @@
   eats. Only two cures: the TAMER WHIPS heal every creature the lash passes over (Beast Whip 6%,
   Beastcaller Whip 8%, and the new WILDMEND LASH after Plantera, 10%), and FEED in the Stable
   spends one meal of its food to make it whole and stand it up. Nothing else heals them.
+- FEROCITY IS BLOOD, and the skill key is the PRIMAL FORM: your creatures' bites open a wound;
+  Ferocity fills while foes bleed from it (4 a second each, up to three) and when prey dies
+  bleeding, and drains without blood. Full, your leader (or your strongest creature out) turns
+  PRIMAL for 12 s: bigger, 60% stronger, 40% faster, tougher, glowing in its colour, with its
+  family's attack -- a POUNCE, a SWOOP, a VOLLEY of stingers or a FRENZY. Two turn after
+  Plantera, all after the Moon Lord. It replaces the Primal Roar.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

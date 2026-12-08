@@ -1045,7 +1045,7 @@ namespace Eternia.Content.UI
                 "Infinity Mage" => "The Mage perfected: the well, and the Overload it opens",
                 "Arcane Bard" => "Keep the Crescendo momentum going",
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",
-                "Beast Tamer" => "Ferocity into a Primal Roar frenzy",
+                "Beast Tamer" => "Tame creatures; their blood turns one PRIMAL",
                 "Advanced Summoner" => "The Summoner improved: more slots, and the Ascension",
                 "Tech Summoner" => "Charge a Power Core for Overdrive",
                 _ => "-"

@@ -17,6 +17,30 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-08 - Beast Tamer, paso 4: la Ferocidad y PRIMAL FORM (D-053)
+
+- Objetivo: el paso 4 del Beast Tamer: la Ferocidad se llena con sangre y la Q (PRIMAL FORM)
+  transforma a sus criaturas. El dueño aprobó las seis preguntas ("si a todo") y pidió que la forma
+  cambie el aspecto. Detalle en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: nuevos `Content/Taming/PrimalFormRules.cs` (las cifras) y
+  `Content/Projectiles/Summoner/PrimalPounceWave.cs` (la onda del POUNCE). Reescrito
+  `Content/Players/BeastTamerPlayer.cs`. Tocados: `TamedCreatureMinion.cs`, `BleedGlobalNPC.cs`
+  (`OnKill`: la presa), `ETERNIA.cs` (paquete `BeastPrey`), `TameSpecies.cs` y
+  `TameSpeciesRegistry.cs` (`AuraColor`), `BeastTamingPlayer.cs` (sin los +25),
+  `Content/UI/BeastTamerUI.cs` (la barra única) y `SubclassResourceUI.cs` (ya no dibuja al Beast
+  Tamer), `AwakeningCeremony.cs`, `SoulUI.cs`, `PassiveRegistry.cs`, `AlphahideSet.cs`, los
+  comentarios de `PrimalTotem.cs` y `BeastlordsCollar.cs`, `en-US.hjson`, los tres CHANGELOG y cuatro
+  pruebas.
+- Cambios: la herida de bestia en cada mordida (3 s, +1,5 s, hasta 8 s); la barra +4/s por enemigo
+  que sangra (hasta 3) y +10 por presa; sin sangre, a los 5 s se vacía en 30 s. La Q: la líder o la
+  de más nivel fuera (dos tras Plantera, todas tras Moon Lord), 12/14/16 s, descanso 15/12/10 s.
+  La forma: x1,5 tamaño, x1,6 daño, x1,4 velocidad, x1,5 aguante; POUNCE, SWOOP, VOLLEY, FRENZY;
+  contorno que late, tinte, estela, aura y el estallido al transformarse; viaja en `SendExtraAI`.
+  Los ganchos del equipo y la rama se conservan con sus nombres; "la forma pega más" multiplica.
+- Verificacion: compila sin avisos; 194/194 pruebas. Sin jugar.
+- Pendientes/riesgos: P1 en `PENDIENTES_Y_RIESGOS.md` (qué mirar, multijugador, caminante que crece
+  junto a una pared, SWOOP/POUNCE a saltos en otra pantalla). Workshop 7887 de 7900.
+
 ## 2026-12-07 - Beast Tamer, paso 3: vida, desmayo y curación (D-053)
 
 - Objetivo: el paso 3 del Beast Tamer: sus criaturas reciben golpes, se desmayan a 0 y solo se curan

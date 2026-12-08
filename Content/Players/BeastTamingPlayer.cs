@@ -589,17 +589,6 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            bool firstOfKind = true;
-
-            foreach (TamedCreature owned in Stable)
-            {
-                if (owned.SpeciesIndex == speciesIndex)
-                {
-                    firstOfKind = false;
-                    break;
-                }
-            }
-
             if (!ContentSamples.NpcsByNetId.ContainsKey(look))
             {
                 look = species.DefaultLook;
@@ -652,13 +641,7 @@ namespace Eternia.Content.Players
                 (creature.InPack ? ", in your pack." : ". Your pack is full: choose it in the Stable (P)."),
                 new Color(255, 200, 120));
 
-            // A new kind stokes a Beast Tamer's Ferocity.
-            var tamer = Player.GetModPlayer<BeastTamerPlayer>();
-
-            if (firstOfKind && tamer.IsActiveBeastTamer())
-            {
-                tamer.Ferocity = System.Math.Min(BeastTamerPlayer.MaxFerocity, tamer.Ferocity + 25f);
-            }
+            // Until step 4 (2026-12-08) a new kind gave a Beast Tamer +25 Ferocity: Ferocity is blood now.
         }
     }
 }

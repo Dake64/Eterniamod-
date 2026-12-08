@@ -1,8 +1,6 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -10,8 +8,21 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.UI
 {
+    // The Beast Tamer's bar over the player (D-053 step 4), on the local client only: FEROCITY as
+    // it fills with blood; PRIMAL FORM, pulsing, when it is full and the Class Skill key will turn
+    // your creature (or the time the form still has to rest); and while the form lasts, how much of
+    // it is left, in seconds. It is the shared floating gauge (EterniaUI.DrawFloatingResourceBar),
+    // which never prints the key -- players rebind it.
+    //
+    // Until 2026-12-08 this drew a second Ferocity bar, plus "STABLE n", over the generic one
+    // SubclassResourceUI drew for the Beast Tamer: two bars on top of each other. The Beast Tamer
+    // is drawn here alone now (as the Infinity Mage is in InfinityOverflowUI), and the Stable has
+    // its own page (P).
     public class BeastTamerUI : ModSystem
     {
+        private static readonly Color FerocityColor = new Color(255, 150, 40);
+        private static readonly Color FormColor = new Color(255, 90, 30);
+
         public override void ModifyInterfaceLayers(
             System.Collections.Generic.List<GameInterfaceLayer> layers)
         {
@@ -46,58 +57,36 @@ namespace Eternia.Content.UI
                 return true;
             }
 
-            SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = TextureAssets.MagicPixel.Value;
+            if (beast.InForm)
+            {
+                int left = (beast.FormTimer + 59) / 60;
 
-            Vector2 drawPos =
-                player.Top - Main.screenPosition + new Vector2(-60, -40);
+                EterniaUI.DrawFloatingResourceBar(
+                    Main.spriteBatch, player, "PRIMAL FORM",
+                    beast.FormTimer, System.Math.Max(1, beast.FormDuration), FormColor,
+                    ready: true, warning: $"{left}s", alwaysShow: true);
 
-            drawPos = EterniaUI.ClampWorldAnchored(drawPos, -2, -44, 124, 68);
+                return true;
+            }
 
-            bool frenzy = beast.FrenzyTimer > 0;
+            int ferocity = (int)beast.Ferocity;
+            int max = (int)BeastTamerPlayer.MaxFerocity;
+            bool full = ferocity >= max;
+            var skill = player.GetModPlayer<SkillPlayer>();
 
-            // Bar background.
-            Rectangle backRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, 120, 12);
+            if (full && !skill.CanUseSkill())
+            {
+                // Full, but the form is still resting.
+                EterniaUI.DrawFloatingResourceBar(
+                    Main.spriteBatch, player, "FEROCITY", ferocity, max, FerocityColor,
+                    ready: false, warning: $"rest {(skill.SkillCooldown + 59) / 60}s", alwaysShow: true);
 
-            spriteBatch.Draw(texture, backRect, EterniaUI.PanelSurface * 0.86f);
+                return true;
+            }
 
-            // Fill.
-            float percent = beast.Ferocity / BeastTamerPlayer.MaxFerocity;
-
-            Color fillColor =
-                frenzy ? new Color(255, 90, 30) :
-                percent >= 1f ? Color.OrangeRed :
-                Color.SandyBrown;
-
-            Rectangle fillRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, (int)(120 * percent), 12);
-
-            spriteBatch.Draw(texture, fillRect, fillColor);
-
-            EterniaUI.DrawBorder(spriteBatch, backRect, Color.Silver * 0.55f);
-
-            // Title / state.
-            EterniaUI.DrawText(
-                spriteBatch,
-                frenzy
-                    ? "PRIMAL ROAR"
-                    : percent >= 1f
-                        ? "FEROCITY - READY"
-                        : $"FEROCITY {(int)(percent * 100f)}%",
-                drawPos + new Vector2(8, -20),
-                frenzy ? new Color(255, 150, 40) : Color.White,
-                0.7f);
-
-            // The Stable: every creature you have tamed (D-053).
-            var taming = player.GetModPlayer<BeastTamingPlayer>();
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                $"STABLE {taming.StableCount}",
-                drawPos + new Vector2(8, 16),
-                Color.SandyBrown,
-                0.62f);
+            EterniaUI.DrawFloatingResourceBar(
+                Main.spriteBatch, player, full ? "PRIMAL FORM" : "FEROCITY", ferocity, max, FerocityColor,
+                ready: full, warning: full ? "READY" : null, alwaysShow: true);
 
             return true;
         }

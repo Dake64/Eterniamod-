@@ -7,7 +7,7 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Armor
 {
     // HARDMODE -- BEAST TAMER (Ferocity).
-    // Set bonus: Ferocity builds 60% faster AND Primal Roar hits 20% harder -- the pack reaches
+    // Set bonus: Ferocity fills 60% faster AND the PRIMAL FORM hits 20% harder -- the pack reaches
     // its fury sooner and that fury means more.
     [AutoloadEquip(EquipType.Head)]
     public class AlphahideHood : SummonerArmor
@@ -33,7 +33,7 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "Ferocity builds 60% faster, and Primal Roar grants a further +20% summon damage";
+                "Ferocity fills 60% faster, and the Primal Form hits 20% harder";
 
             var tamer = player.GetModPlayer<BeastTamerPlayer>();
             tamer.AccFerocityGainMult *= 1.60f;

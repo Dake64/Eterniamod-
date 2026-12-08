@@ -132,6 +132,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Whip (primero de hardmode) y la **Wildmend Lash** nueva (tras Plantera); curan al pasar por encima
   y solo son del Beast Tamer; **FEED** en el Establo gasta una comida, la deja entera y la levanta.
   La vida y el desmayo valen para cualquier Invocador.
+  **La Ferocidad y PRIMAL FORM** (paso 4, 2026-12-08, aprobado "si a todo"; el dueño pidió además
+  que la forma **cambie el aspecto**): las mordidas de un Beast Tamer abren la herida de bestia; la
+  barra sube 4/s por enemigo que sangra por ti (hasta 3) y 10 por presa que muere sangrando, y se
+  vacía sin sangre. La Q transforma a la líder (o la de más nivel fuera) 12/14/16 s: x1,5 tamaño,
+  x1,6 daño, x1,4 velocidad, x1,5 aguante y el ataque de su familia (POUNCE, SWOOP, VOLLEY, FRENZY);
+  brilla en el color de su especie. Se quitaron el Rugido Primal, el daño por tener Ferocidad y los
+  +25 por especie nueva. Cifras en `PrimalFormRules`, provisionales.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

@@ -279,8 +279,8 @@ mismo que un jefe: van **después** de terminar el Beast Tamer, una por paso.
   de daño (calidad 100). Cifras provisionales (paso 9).
 - **Domada:** la criatura se va sin soltar nada, el servidor avisa solo a su domador
   (`TameResult`) y entra en su Establo (se guarda con el jugador, hasta 60). La primera vez llega el
-  **Silbato del Domador**. Un Beast Tamer gana 25 de Ferocidad con cada especie nueva (lo de antes;
-  la Ferocidad se rehace en el paso 4).
+  **Silbato del Domador**. Un Beast Tamer ganaba 25 de Ferocidad con cada especie nueva (lo de antes;
+  se quitó en el paso 4: la Ferocidad es sangre).
 - **La invocación** (`Content/Projectiles/Summoner/TamedCreatureMinion.cs`): se dibuja con el
   sprite de vanilla de la criatura exacta que domaste (`TextureAssets.Npc`, `Main.npcFrameCount`;
   un slime verde sigue verde, un ojo búho sigue búho). Su caja es la de esa criatura. Por familia:
@@ -389,3 +389,62 @@ vida máxima, FEED en el Establo, la vida para todos los Invocadores y la barrit
 - Cifras provisionales: las fija la simulación (paso 9).
 - **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 3: life, fainting and healing";
   `BeastTamerSourceSmokeTest`, la Wildmend Lash entre los látigos de hardmode.
+
+### Paso 4: la Ferocidad y PRIMAL FORM (2026-12-08, sin jugar)
+
+El dueño aprobó las seis preguntas ("si a todo") y pidió que **la forma primal también cambie el
+aspecto** de la criatura. Las cifras viven en `Content/Taming/PrimalFormRules.cs` (D-040) y son
+provisionales: las fija la simulación (paso 9).
+
+- **La herida de bestia** (regla 9): cada golpe de una criatura de un **Beast Tamer** (su cuerpo, su
+  aguijón o su onda) abre la herida (`BleedGlobalNPC`, 6 por segundo) por **3 s**, o la ahonda
+  **+1,5 s** hasta **8 s** si ya sangra por ti. Los látigos de pelea del Beast Tamer ya abrían la
+  misma herida. La de un Warrior no se pisa. Otros Invocadores con criaturas no abren herida.
+- **La Ferocidad se llena con sangre:** **+4 por segundo por cada enemigo que sangra por TU herida**
+  (hasta 3 a la vez: 12 por segundo) y **+10 por cada presa que muere sangrando** (la muerte pasa en
+  el servidor, que avisa solo a su domador con el paquete nuevo `BeastPrey`). Sin sangre, espera
+  **5 s** y luego se vacía: de llena a vacía en **30 s**. Golpear ya no la llena, y tenerla ya no da
+  daño (se quitaron el daño pasivo, el suelo de la mitad en PERFECTED y los +25 por especie nueva).
+  Durante la forma no se llena.
+- **La Q (PRIMAL FORM):** con la barra llena, transforma a **tu líder** si está fuera, o si no a
+  **la de más nivel** fuera. Con DEEPENED (Plantera), **dos**; con PERFECTED (Moon Lord), **todas las
+  que tengas fuera**. Si no hay ninguna fuera, la Ferocidad **no se gasta** y un aviso dice que
+  toques el silbato. Dura **12 / 14 / 16 s** según el escalón y luego la Q descansa **15 / 12 / 10 s**.
+  Si la transformada se desmaya o vuelve al Establo, la forma acaba.
+- **Lo que gana:** tamaño **x1,5** (su caja de golpe también, si cabe: pegada a una pared no crece
+  hasta tener sitio), daño **x1,6**, velocidad **x1,4** y aguante **x1,5** (los golpes que recibe se
+  dividen). Transformarse no cura.
+- **Su ataque por familia** (todos abren la herida):
+  - **POUNCE** (las que caminan: Slime, Wall Creeper, Antlion Charger, Snow Flinx, Crab): en el suelo
+    cerca de su presa, cada 50 ticks salta hacia ella y **al caer suelta una onda** (proyectil nuevo
+    `PrimalPounceWave`, 72 px de radio, golpea una vez a cada enemigo con el daño de la forma).
+  - **SWOOP** (las que vuelan: Demon Eye, los murciélagos, Hellbat, Vulture, Eater of Souls, Crimera):
+    cada 70 ticks, si su presa está a menos de 420 px, se lanza **en línea recta** a 2,2 veces su
+    velocidad durante 18 ticks, atravesándola.
+  - **VOLLEY** (el Hornet): cada disparo es un **abanico de 5 aguijones**, cada uno con el daño de la
+    forma.
+  - **FRENZY** (el Shark): muerde **el doble de seguido** y sus heridas duran **el doble**.
+- **El aspecto** (lo pidió el dueño): crece, lleva un **contorno brillante que late** del color de su
+  especie (el dibujo pintado cuatro veces, desplazado, sin luz), su color **se tiñe** hacia ese tono,
+  deja una **estela de imágenes**, suelta **motas** de su color y da **luz**. Al transformarse: un
+  rugido, un destello, un anillo, chispas y el texto **"PRIMAL FORM!"**; al acabar, una nube. Cada
+  especie tiene su color (`TameSpecies.AuraColor`); el Slime brilla con el suyo propio. Todo lo ven
+  todos: el tiempo de forma viaja con la criatura (`SendExtraAI`).
+- **Lo viejo se reparte así:** Wild Bond → se llena un 50 % más rápido; Feral Roar → se vacía un 40 %
+  más lento; Savage Alpha → la forma dura 3 s más; Primal Instinct y la keystone Apex Alpha → la
+  forma pega un 20 % más cada uno; Alpha Beast → la forma empuja el doble (+3 en vez de +1,5);
+  Bloodhound se queda solo con su crítico. Los accesorios, la armadura Alphahide, el tónico y los
+  escalones siguen usando los mismos ganchos: llenar más rápido, vaciar más lento y "la forma pega
+  X % más" (ahora se **multiplica** sobre el x1,6, así que "+25 %" es un 25 % del golpe de la forma).
+  Los números de ese equipo se revisan en el paso 7.
+- **La barra:** una sola barra sobre tu cabeza (`BeastTamerUI`): **FEROCITY** mientras se llena;
+  **PRIMAL FORM** con **READY** latiendo cuando está llena; "rest Ns" si la Q aún descansa; y durante la
+  forma, el tiempo que queda en segundos. **No escribe la tecla** (lo prohíbe la regla de las barras:
+  los jugadores la cambian). Antes salían **dos** barras de Ferocidad encimadas (la vieja de
+  `BeastTamerUI` con "STABLE n" y la genérica de `SubclassResourceUI`); ahora solo esta.
+- **Textos:** la ceremonia del Despertar (la línea del Beast Tamer y sus dos lecciones de escalón),
+  la página del Alma, los nodos de la rama Beast, la keystone, el bono de Alphahide y los tooltips de
+  Beastlord's Collar, Primal Totem, Eternal Crown y Covenant of the Host.
+- **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 4: Ferocity and the PRIMAL FORM";
+  `BeastTamerSourceSmokeTest`, `SubclassMechanicsSourceSmokeTest` y `SubclassResourceUISourceSmokeTest`
+  ya no fijan el Rugido Primal.

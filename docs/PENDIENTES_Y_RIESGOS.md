@@ -103,6 +103,21 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   escala de interfaz; el tooltip de los látigos con su %. **Riesgos:** las cifras de vida y
   curación son provisionales (paso 9); un rayo largo (láser de jefe) usa `Projectile.Colliding`,
   sin probar; si muchos disparos hostiles llenan la pantalla, mirar los FPS con 10 criaturas fuera.
+- **P1 · La Ferocidad y PRIMAL FORM (Beast Tamer, paso 4), sin jugar** (2026-12-08). Mirar: que
+  las mordidas hagan sangrar (gotas rojas) y la barra FEROCITY suba solo mientras sangran (más
+  rápido con 2 o 3 enemigos), que una presa que muere sangrando dé un salto de 10, que a los 5 s
+  sin sangre baje; llena, que diga PRIMAL FORM / READY; la Q sin criaturas fuera avisa y no gasta
+  nada; con criaturas: rugido, destello, "PRIMAL FORM!", la criatura crece, brilla en su color,
+  deja estela, y la barra cuenta los segundos; luego "rest Ns". Cada familia: un caminante salta y
+  cae con onda (polvo y anillo), un volador se lanza en línea recta, el avispón dispara 5
+  aguijones en abanico, el tiburón muerde más seguido. Que el desmayo acabe la forma. Que solo salga
+  UNA barra. En multijugador: que el otro jugador vea la forma (tamaño, brillo, estela) y que las
+  presas que mueren en el servidor sí llenen la barra. **Riesgos:** las cifras son provisionales
+  (pasos 8 y 9); un caminante que crece pegado a una pared no crece hasta tener sitio (se dibuja
+  grande igual); el SWOOP y el POUNCE los calcula cada cliente y el del dueño corrige la posición,
+  así que en otra pantalla pueden verse un poco a saltos; los números del equipo del Beast Tamer
+  (que ahora multiplican la forma) se revisan en el paso 7. La propuesta decía "PRIMAL FORM [Q]",
+  pero la barra no escribe la tecla (regla de las barras: el jugador la cambia).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el

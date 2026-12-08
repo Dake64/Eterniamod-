@@ -8,34 +8,43 @@ function Read-File($rel) {
     return Get-Content -Raw $p
 }
 
-# --- Ferocity mechanic + passive shaping -------------------------------------
+# --- Ferocity and the PRIMAL FORM (D-053 step 4) ------------------------------
+# Ferocity is BLOOD: it fills while foes bleed from the beasts' wound and when a prey dies
+# bleeding, and the Class Skill key turns a creature PRIMAL. Until 2026-12-08 any summon hit built
+# it and it was spent on PRIMAL ROAR, +30% summon damage for every minion. The full step-4 checks
+# are in BeastTamingSourceSmokeTest.
 
 $player = Read-File "Content\Players\BeastTamerPlayer.cs"
 
-foreach ($member in @("public float Ferocity", "const float MaxFerocity", "int FrenzyTimer", "IsActiveBeastTamer")) {
+foreach ($member in @("public float Ferocity", "const float MaxFerocity", "public int FormTimer", "IsActiveBeastTamer")) {
     if ($player -notmatch [regex]::Escape($member)) {
         throw "BeastTamerPlayer should expose '$member'."
     }
 }
 
-# Only the pack builds Ferocity; a full bar unleashes Primal Roar.
-if ($player -notmatch "proj\.minion" -or $player -notmatch "Ferocity\s*\+=") {
-    throw "Only minions/summon projectiles should build Ferocity."
+# Blood fills it: foes bleeding from YOUR beast wound, and prey.
+if ($player -notmatch "CountBleeding\(\)" -or $player -notmatch "bleed\.BeastWound" -or $player -notmatch "FeedOnPrey") {
+    throw "Ferocity should fill from foes bleeding from the beasts' wound and from prey."
 }
 
-if ($player -notmatch "PRIMAL ROAR" -or $player -notmatch "FrenzyTimer\s*=") {
-    throw "A full Ferocity bar should unleash Primal Roar."
+# The old Primal Roar is gone.
+if ($player -match "proj\.minion" -or $player -match "`"PRIMAL ROAR!`"" -or $player -match "FrenzyTimer") {
+    throw "The old Primal Roar (any summon hit, +30% summon damage) was replaced by the PRIMAL FORM (step 4)."
 }
 
-# Beast branch shapes the mechanic.
-foreach ($node in @("Wild Bond", "Feral Roar", "Primal Instinct", "Savage Alpha", "Alpha Beast", "Bloodhound")) {
+if ($player -notmatch "SkillKey" -or $player -notmatch "BeginPrimal\(duration\)") {
+    throw "A full Ferocity bar should turn a creature PRIMAL on the Class Skill key."
+}
+
+# Beast branch shapes the mechanic (Bloodhound keeps only its plain crit since step 4).
+foreach ($node in @("Wild Bond", "Feral Roar", "Primal Instinct", "Savage Alpha", "Alpha Beast")) {
     if ($player -notmatch "HasBeast\(`"$node`"\)") {
         throw "Beast node '$node' should shape the Ferocity mechanic in BeastTamerPlayer."
     }
 }
 
 if ($player -notmatch "HasKeystone\(`"Apex Alpha`"\)") {
-    throw "The Apex Alpha keystone should empower the frenzy."
+    throw "The Apex Alpha keystone should empower the PRIMAL FORM."
 }
 
 # --- Minion infrastructure (shared buff pattern) -----------------------------

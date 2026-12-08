@@ -86,7 +86,11 @@ namespace ETERNIA
 
         // The bar filled (server -> the tamer only): the species, its look, the quality and where it
         // stood. The tamer's client adds it to its Stable (BeastTamingPlayer.ReceiveTame).
-        TameResult
+        TameResult,
+
+        // A prey died bleeding from a Beast Tamer's wound (server -> that tamer only): where it
+        // fell. The tamer's client feeds its Ferocity (BeastTamerPlayer.PreyFell, D-053 step 4).
+        BeastPrey
     }
 
     public class ETERNIA : Mod
@@ -164,6 +168,18 @@ namespace ETERNIA
                     {
                         Main.LocalPlayer.GetModPlayer<BeastTamingPlayer>()
                             .ReceiveTame(species, look, quality, where);
+                    }
+
+                    break;
+                }
+
+                case EterniaMessageType.BeastPrey:
+                {
+                    Vector2 fell = reader.ReadVector2();
+
+                    if (Main.netMode == NetmodeID.MultiplayerClient)
+                    {
+                        Main.LocalPlayer.GetModPlayer<BeastTamerPlayer>().FeedOnPrey(fell);
                     }
 
                     break;

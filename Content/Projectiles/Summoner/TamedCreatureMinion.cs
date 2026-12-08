@@ -5,12 +5,15 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 using Eternia.Content.Globals;
+using Eternia.Content.NPCs;
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Taming;
 
@@ -28,6 +31,11 @@ namespace Eternia.Content.Projectiles.Summoner
     // its owner's Stable, ai[2] a walker's mode. Its slots come from its size: 0.5, 1 or 2.
     // It has LIFE (step 3): enemies' bodies and shots hurt it, on its owner's client, which keeps
     // the Stable (D-038); at 0 it faints and leaves. Tamer whips heal it; food revives it.
+    // PRIMAL FORM (step 4): the Beast Tamer's Class Skill turns it (BeastTamerPlayer). For a while
+    // it is bigger, hits harder, runs faster, takes blows better and attacks the way its family
+    // does: walkers POUNCE (a leap that lands in a shockwave, PrimalPounceWave), flyers SWOOP (a
+    // straight dash through its prey), the Hornet fires a VOLLEY, the Shark bites in a FRENZY.
+    // Its bites open the beast wound that fills Ferocity (CreatureStruck).
     public class TamedCreatureMinion : ModProjectile
     {
         private const int LookBias = 1000;
@@ -61,6 +69,23 @@ namespace Eternia.Content.Projectiles.Summoner
         private float health = 1f;
         private int hurtTimer;
 
+        // PRIMAL FORM (step 4): ticks left, set by the owner (BeginPrimal, from BeastTamerPlayer) and sent
+        // with ExtraAI, so every client draws it. The rest is each client's own: when it turned (for
+        // the burst), the family attack's clock, a swoop in flight, a pounce in the air, and the
+        // body it had before it grew.
+        public int PrimalTicks;
+        private bool wasPrimal;
+        private int attackTimer;
+        private int swoopTimer;
+        private bool pouncing;
+        private int baseWidth;
+        private int baseHeight;
+
+        public bool Primal => PrimalTicks > 0;
+
+        // How much faster it moves: the form's pace, or its own.
+        private float Pace => Primal ? PrimalFormRules.SpeedMult : 1f;
+
         public override string Texture => "Terraria/Images/NPC_" + NPCID.BlueSlime;
 
         public override void SetStaticDefaults()
@@ -69,6 +94,10 @@ namespace Eternia.Content.Projectiles.Summoner
             Main.projPet[Type] = true;
             ProjectileID.Sets.MinionSacrificable[Type] = true;
             ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+
+            // The afterimages of the PRIMAL FORM.
+            ProjectileID.Sets.TrailCacheLength[Type] = 8;
+            ProjectileID.Sets.TrailingMode[Type] = 2;
         }
 
         public override void SetDefaults()
@@ -114,6 +143,13 @@ namespace Eternia.Content.Projectiles.Summoner
 
             Projectile.minionSlots = species.Slots;
             ApplyBody();
+
+            if (PrimalTicks > 0)
+            {
+                PrimalTicks--;
+            }
+
+            UpdateForm(species);
 
             bool landed = Projectile.localAI[1] == 1f;
             bool blocked = Projectile.localAI[2] == 1f;
@@ -187,6 +223,12 @@ namespace Eternia.Content.Projectiles.Summoner
 
             hurtTimer = TamingRules.HurtImmuneTicks;
 
+            // The PRIMAL FORM is tougher: the blow is divided.
+            if (Primal)
+            {
+                damage = Math.Max(1, (int)Math.Ceiling(damage / PrimalFormRules.LifeMult));
+            }
+
             var taming = player.GetModPlayer<BeastTamingPlayer>();
             TamedCreature creature = taming.FindCreature(CreatureId);
 
@@ -238,11 +280,18 @@ namespace Eternia.Content.Projectiles.Summoner
             return worst;
         }
 
-        public override void SendExtraAI(BinaryWriter writer) =>
+        // Its life share and the ticks left of its PRIMAL FORM.
+        public override void SendExtraAI(BinaryWriter writer)
+        {
             writer.Write((byte)Math.Round(Math.Clamp(health, 0f, 1f) * 255f));
+            writer.Write((ushort)Math.Clamp(PrimalTicks, 0, ushort.MaxValue));
+        }
 
-        public override void ReceiveExtraAI(BinaryReader reader) =>
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
             health = reader.ReadByte() / 255f;
+            PrimalTicks = reader.ReadUInt16();
+        }
 
         // A small bar under it while it is hurt, the game's own (as enemies wear).
         public override void PostDraw(Color lightColor)
@@ -274,7 +323,115 @@ namespace Eternia.Content.Projectiles.Summoner
                 Projectile.Center = center;
             }
 
+            baseWidth = Projectile.width;
+            baseHeight = Projectile.height;
             Projectile.frame = Species.AnimStart;
+        }
+
+        // --- The PRIMAL FORM (step 4) -------------------------------------------------------------
+
+        // The owner turns it (BeastTamerPlayer, on the Class Skill key); the ticks ride ExtraAI.
+        public void BeginPrimal(int ticks)
+        {
+            PrimalTicks = ticks;
+            attackTimer = 0;
+            Projectile.netUpdate = true;
+        }
+
+        // Every client: the body grows or shrinks back (on its feet if it walks), the Shark bites
+        // faster, and the moment it turns and the moment it ends are seen and heard.
+        private void UpdateForm(TameSpecies species)
+        {
+            bool primal = Primal;
+            float scale = primal ? PrimalFormRules.Scale : 1f;
+            int width = (int)(baseWidth * scale);
+            int height = (int)(baseHeight * scale);
+
+            Projectile.scale = scale;
+
+            if (baseWidth > 0 && (width != Projectile.width || height != Projectile.height))
+            {
+                bool onFeet = species.Family == TameFamily.Walker && !FlyingHome;
+                Vector2 anchor = onFeet ? Projectile.Bottom : Projectile.Center;
+                int oldWidth = Projectile.width;
+                int oldHeight = Projectile.height;
+
+                Projectile.width = width;
+                Projectile.height = height;
+
+                if (onFeet)
+                {
+                    Projectile.Bottom = anchor;
+
+                    // A walker only grows where there is room: grown into a wall it would stick.
+                    // It tries again next tick (it is drawn big either way).
+                    if (width > oldWidth &&
+                        Collision.SolidCollision(Projectile.position, Projectile.width, Projectile.height - 2))
+                    {
+                        Projectile.width = oldWidth;
+                        Projectile.height = oldHeight;
+                        Projectile.Bottom = anchor;
+                    }
+                }
+                else
+                {
+                    Projectile.Center = anchor;
+                }
+            }
+
+            Projectile.localNPCHitCooldown = primal && species.Family == TameFamily.Swimmer
+                ? PrimalFormRules.FrenzyHitCooldown
+                : 20;
+
+            if (!primal)
+            {
+                swoopTimer = 0;
+                pouncing = false;
+            }
+
+            if (!Main.dedServ)
+            {
+                Color aura = AuraOf(species);
+
+                if (primal && !wasPrimal)
+                {
+                    // It turns: a roar, a flash in its colour, sparks, and the word.
+                    SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.6f, Pitch = 0.2f }, Projectile.Center);
+                    ParticleBursts.Flash(Projectile.Center, aura, 1, 4, 14);
+                    ParticleBursts.Ring(Projectile.Center, aura, 6f, 70f, 22, 2);
+                    ParticleBursts.Sparks(Projectile.Center, aura, 14, 6f, 22);
+                    CombatText.NewText(Projectile.Hitbox, aura, "PRIMAL FORM!", true);
+                }
+                else if (!primal && wasPrimal)
+                {
+                    ParticleBursts.Puff(Projectile.Center, aura, 8, 40);
+                }
+
+                if (primal)
+                {
+                    // Its aura: embers of its colour rising off it, and its light.
+                    if (Main.rand.NextBool(3))
+                    {
+                        ParticleBursts.Motes(Projectile.Center, aura, 1, Projectile.width * 0.5f, 30);
+                    }
+
+                    Lighting.AddLight(Projectile.Center, aura.ToVector3() * 0.5f);
+                }
+            }
+
+            wasPrimal = primal;
+        }
+
+        // Its colour in the form: a slime glows in its own colour, the rest in their species'.
+        private Color AuraOf(TameSpecies species)
+        {
+            if (species.Translucent && ContentSamples.NpcsByNetId.TryGetValue(Look, out NPC sample) &&
+                sample.color != Color.Transparent)
+            {
+                return new Color(sample.color.R, sample.color.G, sample.color.B);
+            }
+
+            return species.AuraColor;
         }
 
         // --- Moving -------------------------------------------------------------------------------
@@ -283,12 +440,45 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             Projectile.tileCollide = false;
 
-            float speed = species.Speed;
+            float speed = species.Speed * Pace;
 
             // The shark swims through the air when it must, slower.
             if (species.Family == TameFamily.Swimmer && !InWater())
             {
                 speed *= 0.6f;
+            }
+
+            // SWOOP (a flyer in its PRIMAL FORM): every so often it stops circling and dashes
+            // straight through its prey, and on, for a moment; nothing steers it while it does.
+            if (swoopTimer > 0)
+            {
+                swoopTimer--;
+
+                if (!Main.dedServ)
+                {
+                    Dust trail = Dust.NewDustPerfect(Projectile.Center, DustID.Blood, -Projectile.velocity * 0.2f, 0, default, 1.2f);
+                    trail.noGravity = true;
+                }
+
+                return;
+            }
+
+            if (Primal && species.Family == TameFamily.Flyer && target != null &&
+                ++attackTimer >= PrimalFormRules.SwoopTicks &&
+                Vector2.DistanceSquared(Projectile.Center, target.Center) < 420f * 420f)
+            {
+                attackTimer = 0;
+                swoopTimer = PrimalFormRules.SwoopDashTicks;
+                Projectile.velocity = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) *
+                    species.Speed * PrimalFormRules.SwoopSpeed;
+
+                if (Projectile.owner == Main.myPlayer)
+                {
+                    Projectile.netUpdate = true;
+                }
+
+                SoundEngine.PlaySound(SoundID.Item1 with { Volume = 0.6f, Pitch = -0.3f }, Projectile.Center);
+                return;
             }
 
             if (target != null)
@@ -313,7 +503,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             if (target == null)
             {
-                IdleInAir(player, species.Speed, species.Inertia);
+                IdleInAir(player, species.Speed * Pace, species.Inertia);
                 shootTimer = 0;
                 return;
             }
@@ -322,20 +512,43 @@ namespace Eternia.Content.Projectiles.Summoner
             Vector2 away = (Projectile.Center - target.Center).SafeNormalize(-Vector2.UnitY);
             Vector2 spot = target.Center + away * 150f + new Vector2(0f, -40f);
 
-            Steer(spot, species.Speed, species.Inertia);
+            Steer(spot, species.Speed * Pace, species.Inertia);
 
             if (Projectile.owner == Main.myPlayer && ++shootTimer >= 45 &&
                 Collision.CanHitLine(Projectile.Center, 1, 1, target.Center, 1, 1))
             {
                 shootTimer = 0;
 
-                Vector2 velocity = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 11f;
-                Projectile sting = Projectile.NewProjectileDirect(
-                    Projectile.GetSource_FromThis(), Projectile.Center, velocity, ProjectileID.HornetStinger,
-                    Projectile.damage, Projectile.knockBack, Projectile.owner);
+                Vector2 aim = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 11f;
 
-                sting.DamageType = DamageClass.Summon;
+                // VOLLEY (the PRIMAL FORM): a fan of stingers, each one carrying the form's strength.
+                if (Primal)
+                {
+                    int damage = (int)(Projectile.damage * player.GetModPlayer<BeastTamerPlayer>().FormDamage);
+
+                    for (int i = 0; i < PrimalFormRules.VolleyShots; i++)
+                    {
+                        float turn = MathHelper.Lerp(-PrimalFormRules.VolleySpread, PrimalFormRules.VolleySpread,
+                            i / (float)(PrimalFormRules.VolleyShots - 1));
+                        Sting(aim.RotatedBy(turn), damage);
+                    }
+
+                    SoundEngine.PlaySound(SoundID.Item17 with { Volume = 0.7f }, Projectile.Center);
+                }
+                else
+                {
+                    Sting(aim, Projectile.damage);
+                }
             }
+        }
+
+        private void Sting(Vector2 velocity, int damage)
+        {
+            Projectile sting = Projectile.NewProjectileDirect(
+                Projectile.GetSource_FromThis(), Projectile.Center, velocity, ProjectileID.HornetStinger,
+                damage, Projectile.knockBack, Projectile.owner);
+
+            sting.DamageType = DamageClass.Summon;
         }
 
         private void WalkerAI(Player player, TameSpecies species, NPC target, bool landed, bool blocked)
@@ -347,6 +560,7 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 FlyingHome = true;
                 stuckTimer = 0;
+                pouncing = false;
                 Projectile.netUpdate = true;
             }
 
@@ -385,7 +599,33 @@ namespace Eternia.Content.Projectiles.Summoner
             float goalBottom = target != null ? target.Bottom.Y : player.Bottom.Y;
             fallThrough = goalBottom > Projectile.Bottom.Y + 16f;
 
-            if (species.Hops)
+            float speed = species.Speed * Pace;
+
+            // POUNCE (a walker in its PRIMAL FORM): it lands from its leap in a shockwave...
+            if (landed && pouncing)
+            {
+                pouncing = false;
+                Land(player);
+            }
+
+            // ...and, on the ground near its prey, it leaps at it every so often.
+            if (Primal && target != null && landed && Math.Abs(dx) < 260f &&
+                ++attackTimer >= PrimalFormRules.PounceTicks)
+            {
+                attackTimer = 0;
+                pouncing = true;
+                hopTimer = 0;
+                Projectile.velocity.Y = -9.5f;
+                Projectile.velocity.X = MathHelper.Clamp(dx / 22f, -speed * 1.6f, speed * 1.6f);
+
+                if (Projectile.owner == Main.myPlayer)
+                {
+                    Projectile.netUpdate = true;
+                }
+
+                SoundEngine.PlaySound(SoundID.Item1 with { Volume = 0.5f, Pitch = -0.5f }, Projectile.Center);
+            }
+            else if (species.Hops)
             {
                 // A slime only moves by hopping: it waits on the ground, then springs.
                 if (landed)
@@ -396,7 +636,7 @@ namespace Eternia.Content.Projectiles.Summoner
                     {
                         hopTimer = 0;
                         Projectile.velocity.Y = target != null ? -7.5f : -5.5f;
-                        Projectile.velocity.X = Math.Sign(dx) * species.Speed;
+                        Projectile.velocity.X = Math.Sign(dx) * speed;
                     }
                 }
             }
@@ -404,7 +644,7 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 if (Math.Abs(dx) > 20f)
                 {
-                    float want = Math.Sign(dx) * species.Speed;
+                    float want = Math.Sign(dx) * speed;
                     Projectile.velocity.X += Math.Clamp(want - Projectile.velocity.X, -0.35f, 0.35f);
                 }
                 else
@@ -428,6 +668,22 @@ namespace Eternia.Content.Projectiles.Summoner
             stuckTimer = target == null && Math.Abs(dx) > 100f && Math.Abs(Projectile.velocity.X) < 0.5f && landed
                 ? stuckTimer + 1
                 : 0;
+        }
+
+        // The end of a POUNCE: its owner's client makes the shockwave (a projectile, so every client
+        // sees its ring and the hits are decided where they should be).
+        private void Land(Player player)
+        {
+            if (Projectile.owner != Main.myPlayer)
+            {
+                return;
+            }
+
+            int damage = (int)(Projectile.damage * player.GetModPlayer<BeastTamerPlayer>().FormDamage);
+
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom - new Vector2(0f, 8f),
+                Vector2.Zero, ModContent.ProjectileType<PrimalPounceWave>(), damage, Projectile.knockBack + 3f,
+                Projectile.owner, SpeciesIndex, CreatureId, PrimalFormRules.PounceRadius);
         }
 
         private bool InWater() =>
@@ -529,19 +785,36 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 modifiers.SourceDamage *= 1.25f;
             }
+
+            // The PRIMAL FORM hits harder and knocks its prey back (BeastTamerPlayer.FormDamage).
+            if (Primal)
+            {
+                var tamer = Main.player[Projectile.owner].GetModPlayer<BeastTamerPlayer>();
+                modifiers.SourceDamage *= tamer.FormDamage;
+                modifiers.Knockback.Flat += tamer.FormKnockback;
+            }
         }
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) =>
-            CreatureStruck(Projectile.owner, CreatureId, Species, target, damageDone);
+            CreatureStruck(Projectile.owner, CreatureId, Species, target, damageDone,
+                frenzy: Primal && Species?.Family == TameFamily.Swimmer);
 
-        // What a creature's blow does, with its body or with a shot (TamedShotGlobalProjectile):
-        // its species' wound or chill, and -- on its owner's client -- experience (step 2). A
-        // dummy, a critter or a statue's spawn teaches it nothing.
-        public static void CreatureStruck(int owner, int creatureId, TameSpecies species, NPC target, int damageDone)
+        // What a creature's blow does, with its body or with a shot (TamedShotGlobalProjectile) or
+        // its shockwave (PrimalPounceWave): its species' wound or chill, and -- on its owner's
+        // client -- experience (step 2) and, for a Beast Tamer, the BEAST WOUND that fills Ferocity
+        // (step 4). A dummy, a critter or a statue's spawn teaches it nothing.
+        public static void CreatureStruck(int owner, int creatureId, TameSpecies species, NPC target, int damageDone,
+            bool frenzy = false)
         {
             if (species == null)
             {
                 return;
+            }
+
+            if (owner == Main.myPlayer && !target.friendly &&
+                Main.player[owner].GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer())
+            {
+                Bite(owner, target, frenzy);
             }
 
             if (species.HitBuff > 0)
@@ -564,6 +837,30 @@ namespace Eternia.Content.Projectiles.Summoner
                 {
                     taming.GainExperience(creature, Math.Min(damageDone, target.lifeMax));
                 }
+            }
+        }
+
+        // A Beast Tamer's creature BITES: its blow opens the beast wound (BleedGlobalNPC, 6 a
+        // second), or deepens the one its prey already bleeds from you, up to a ceiling. A FRENZY
+        // (the Shark in its form) cuts twice as deep. Called on the owner's client only; the wound
+        // reaches the server through OpenBeastWound. Nothing is sent when it is already as deep as
+        // it gets.
+        private static void Bite(int owner, NPC target, bool frenzy)
+        {
+            NPC body = target.realLife >= 0 && target.realLife < Main.maxNPCs && Main.npc[target.realLife].active
+                ? Main.npc[target.realLife]
+                : target;
+
+            var bleed = body.GetGlobalNPC<BleedGlobalNPC>();
+            int depth = frenzy ? PrimalFormRules.FrenzyWoundMult : 1;
+            int open = bleed.BleedTimer > 0 && bleed.BeastWound && bleed.BleedOwner == owner ? bleed.BleedTimer : 0;
+            int ticks = open > 0
+                ? Math.Min(open + PrimalFormRules.WoundStepTicks * depth, PrimalFormRules.WoundMaxTicks * depth)
+                : PrimalFormRules.WoundTicks * depth;
+
+            if (ticks > open)
+            {
+                BleedGlobalNPC.OpenBeastWound(ModContent.GetInstance<ETERNIA.ETERNIA>(), target, owner, ticks);
             }
         }
 
@@ -667,18 +964,65 @@ namespace Eternia.Content.Projectiles.Summoner
                 color = new Color(lightColor.R * tint.R / 255, lightColor.G * tint.G / 255, lightColor.B * tint.B / 255) * 0.85f;
             }
 
+            float scale = Projectile.scale;
+
             // Walkers stand on their feet (the sheet's bottom on the hitbox's, as the game draws
             // NPCs); everything else is centred, so it turns about its middle.
             Vector2 position = species.Family == TameFamily.Walker && !FlyingHome
-                ? new Vector2(Projectile.Center.X, Projectile.Bottom.Y + 4f + Projectile.gfxOffY - frameHeight / 2f)
+                ? new Vector2(Projectile.Center.X, Projectile.Bottom.Y + (4f - frameHeight / 2f) * scale + Projectile.gfxOffY)
                 : Projectile.Center;
 
             SpriteEffects effects = Projectile.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+            Vector2 origin = new Vector2(texture.Width / 2f, frameHeight / 2f);
+
+            if (Primal)
+            {
+                DrawPrimal(texture, source, origin, position, effects, scale, AuraOf(species), ref color);
+            }
 
             Main.EntitySpriteDraw(texture, position - Main.screenPosition, source, color, Projectile.rotation,
-                new Vector2(texture.Width / 2f, frameHeight / 2f), Projectile.scale, effects, 0);
+                origin, scale, effects, 0);
 
             return false;
+        }
+
+        // The PRIMAL FORM's look (step 4), under the creature itself: afterimages along its trail,
+        // a pulsing outline in its colour (the sheet drawn four times, nudged, unlit and additive),
+        // and the creature's own colour pulled toward it.
+        private void DrawPrimal(Texture2D texture, Rectangle source, Vector2 origin, Vector2 position,
+            SpriteEffects effects, float scale, Color aura, ref Color color)
+        {
+            Color glow = new Color(aura.R, aura.G, aura.B, 0);
+            float pulse = 0.5f + 0.5f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 6f + Projectile.identity);
+            Vector2 offset = position - Projectile.Center;
+            int trail = ProjectileID.Sets.TrailCacheLength[Type];
+
+            for (int i = trail - 1; i >= 1; i--)
+            {
+                if (Projectile.oldPos[i] == Vector2.Zero)
+                {
+                    continue;
+                }
+
+                Vector2 at = Projectile.oldPos[i] + Projectile.Size / 2f + offset;
+                float fade = 0.35f * (1f - i / (float)trail);
+
+                Main.EntitySpriteDraw(texture, at - Main.screenPosition, source, glow * fade, Projectile.oldRot[i],
+                    origin, scale, effects, 0);
+            }
+
+            float reach = 2f * scale;
+            Color outline = glow * (0.45f + 0.35f * pulse);
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 nudge = new Vector2(i < 2 ? (i == 0 ? reach : -reach) : 0f, i >= 2 ? (i == 2 ? reach : -reach) : 0f);
+
+                Main.EntitySpriteDraw(texture, position + nudge - Main.screenPosition, source, outline, Projectile.rotation,
+                    origin, scale, effects, 0);
+            }
+
+            color = Color.Lerp(color, aura, 0.3f + 0.1f * pulse);
         }
     }
 }

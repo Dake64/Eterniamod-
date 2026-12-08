@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-07**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-08**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -12,10 +12,10 @@
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
-  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 a 3 del Beast Tamer (domar,
-  el Establo y la vida con el desmayo; sin jugar). CHANGELOG en las dos descripciones y
-  `changelog.txt` (Workshop: 7892 de 7900, casi lleno: el próximo paso tendrá que recortar
-  líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
+  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 a 4 del Beast Tamer (domar,
+  el Establo, la vida con el desmayo, y la Ferocidad con PRIMAL FORM; sin jugar). CHANGELOG en las
+  dos descripciones y `changelog.txt` (Workshop: 7887 de 7900, casi lleno: cada paso nuevo tiene que
+  recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
@@ -120,9 +120,16 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      ("si a todo"). La vida sale de tu vida máxima por tamaño; los enemigos la hieren; a 0 se
      desmaya; los látigos de domador curan (Beast Whip 6 %, Beastcaller 8 %, la nueva **Wildmend
      Lash** tras Plantera 10 %) y FEED en el Establo la levanta. Compila, 194/194.
-   - Siguiente: **que el dueño juegue los pasos 1 a 3** (los pasos para probar se dieron en la
-     conversación). Después, el **paso 4: la Ferocidad y PRIMAL FORM** (la Q; propuesta aprobada
-     el 2026-12-08, "si a todo").
+   - **Paso 4 (la Ferocidad y PRIMAL FORM) PROGRAMADO el 2026-12-08, sin jugar, SIN commit
+     (falta el sí del dueño):** la Ferocidad se llena con la sangre de la herida de bestia que abren
+     las mordidas y con cada presa que muere sangrando; llena, la Q transforma a la líder (dos tras
+     Plantera, todas tras Moon Lord): más grande, más fuerte, más rápida, más dura, con el ataque
+     de su familia (POUNCE, SWOOP, VOLLEY, FRENZY) y **un aspecto nuevo** (contorno que brilla en su
+     color, tinte, estela, aura; lo pidió el dueño). Una sola barra sobre la cabeza. Compila,
+     194/194. Detalle: sección 12 del diseño.
+   - Siguiente: **que el dueño juegue los pasos 1 a 4** (los pasos para probar se dieron en la
+     conversación) y, si le gusta, el **paso 5: las criaturas de hardmode** (las 4 de vanilla y las
+     5 mitológicas nuevas, con su forma primal propia).
 
 ## Esta sesión (2026-12-04)
 
@@ -438,3 +445,31 @@ aprobó la propuesta del paso 3 entera ("si a todo"). Detalle: sección 12 del d
 - Pruebas: `BeastTamingSourceSmokeTest` sección "Step 3"; compila sin avisos, 194/194. **Nada se ha
   jugado, ni en un jugador ni en multijugador.** Guardado en git con el sí del dueño ("si a todo",
   2026-12-08), sin push.
+
+### El paso 4 del Beast Tamer: la Ferocidad y PRIMAL FORM (2026-12-08)
+
+El dueño aprobó las seis preguntas ("me gusta que la primal form tambien cambie el aspecto y si a
+todo") y el commit del paso 3 (`98aa2f5`). Detalle: sección 12 del diseño.
+
+- **La sangre:** cada golpe de una criatura de un Beast Tamer abre la herida de bestia (3 s, +1,5 s
+  por mordida, hasta 8 s). La Ferocidad sube 4 por segundo por enemigo que sangra por ti (hasta 3)
+  y 10 por presa que muere sangrando (paquete nuevo `BeastPrey`, del servidor al domador). Sin
+  sangre, a los 5 s se vacía en 30 s. Se quitaron el daño pasivo, el suelo de PERFECTED y los +25
+  por especie nueva.
+- **La Q:** transforma a la líder (o a la de más nivel fuera); dos tras Plantera, todas tras Moon
+  Lord. 12/14/16 s y descanso 15/12/10 s. Sin criaturas fuera no se gasta. Acaba si se desmaya.
+- **La forma:** x1,5 de tamaño, x1,6 de daño, x1,4 de velocidad, x1,5 de aguante. POUNCE con onda
+  al caer (proyectil nuevo `PrimalPounceWave`), SWOOP en línea recta, VOLLEY de 5 aguijones, FRENZY
+  del tiburón (muerde el doble de seguido, heridas el doble de largas).
+- **El aspecto:** contorno que late en el color de su especie (`TameSpecies.AuraColor`, nuevo), tinte,
+  estela de imágenes, motas, luz; al transformarse rugido, destello y "PRIMAL FORM!".
+- **La barra:** una sola, sobre la cabeza (`BeastTamerUI`); antes salían dos encimadas. No escribe la
+  tecla (la regla de las barras lo prohíbe), aunque la propuesta decía "PRIMAL FORM [Q]".
+- **Lo viejo:** los nodos de la rama, la keystone, la armadura Alphahide, los accesorios, el tónico y
+  los escalones siguen sirviendo (llenar, vaciar, "la forma pega más", que ahora multiplica). Sus
+  textos dicen lo nuevo; sus números se revisan en el paso 7.
+- Textos: ceremonia, página del Alma, rama, keystone, tooltips y CHANGELOG (Workshop 7887 de 7900:
+  se acortaron tres líneas viejas).
+- Pruebas: `BeastTamingSourceSmokeTest` sección "Step 4"; tres pruebas viejas ya no fijan el Rugido
+  Primal. Compila sin avisos, 194/194. **Nada se ha jugado, ni en un jugador ni en multijugador.**
+  Sin commit: falta preguntar al dueño.

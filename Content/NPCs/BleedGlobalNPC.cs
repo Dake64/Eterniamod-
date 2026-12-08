@@ -205,6 +205,18 @@ namespace Eternia.Content.NPCs
             }
         }
 
+        // A prey that dies bleeding from a beast wound feeds its tamer's Ferocity (D-053 step 4).
+        // OnKill runs where NPCs die: singleplayer or the server, which tells the tamer's client.
+        // A critter, a statue's spawn or a town NPC is no prey.
+        public override void OnKill(NPC npc)
+        {
+            if (BleedTimer > 0 && BeastWound && BleedOwner >= 0 &&
+                !npc.friendly && npc.lifeMax > 5 && !npc.SpawnedFromStatue)
+            {
+                BeastTamerPlayer.PreyFell(npc, BleedOwner);
+            }
+        }
+
         public override void UpdateLifeRegen(NPC npc, ref int damage)
         {
             if (BleedTimer <= 0)

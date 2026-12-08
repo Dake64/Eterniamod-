@@ -35,14 +35,15 @@ if ($bard -notmatch "IsActiveArcaneBard" -or
     throw "ArcaneBardPlayer should build and decay Crescendo momentum that scales magic power and speed."
 }
 
-# --- Beast Tamer: minion hits build Ferocity -> Primal Roar frenzy -------------
+# --- Beast Tamer: blood fills Ferocity -> the PRIMAL FORM (D-053 step 4) ---------
+# Until 2026-12-08 minion hits built Ferocity for a Primal Roar frenzy.
 $beast = Load "BeastTamerPlayer.cs"
 if ($beast -notmatch "IsActiveBeastTamer" -or
     $beast -notmatch "Ferocity" -or
-    $beast -notmatch "Frenzy" -or
-    $beast -notmatch "DamageClass\.Summon" -or
+    $beast -notmatch "BeastWound" -or
+    $beast -notmatch "BeginPrimal" -or
     $beast -notmatch "SkillKey") {
-    throw "BeastTamerPlayer should build Ferocity from minion hits and spend it on a Primal Roar frenzy."
+    throw "BeastTamerPlayer should fill Ferocity with blood and spend it on the PRIMAL FORM."
 }
 
 # --- Advanced Summoner: Command from the army's hits -> the ASCENSION (D-052) ---

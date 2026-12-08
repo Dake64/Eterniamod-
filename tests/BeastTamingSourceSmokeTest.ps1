@@ -324,4 +324,66 @@ foreach ($req in 'private static void DrawLife\(', '"FAINTED"', 'taming\.Feed\(c
     if ($stableUi -notmatch $req) { throw "StableUI is missing '$req' (step 3: the creature's life and FEED)." }
 }
 
+# --- Step 4: Ferocity and the PRIMAL FORM ---------------------------------------------------------
+# Ferocity is BLOOD: a Beast Tamer's creatures' bites (and the tamer whips) open a beast wound; the
+# bar fills 4 a second per foe bleeding from YOUR wound (up to 3) and +10 per prey that dies
+# bleeding, and drains after 5 seconds without blood. Full, the Class Skill key turns the leader (or
+# the strongest out) PRIMAL -- two after Plantera, all after the Moon Lord -- bigger, stronger,
+# faster, tougher, with its family's attack, and the owner asked that it CHANGE ITS LOOK.
+
+$form = Read-File "Content\Taming\PrimalFormRules.cs"
+foreach ($req in 'FillPerBleeding = 4f', 'BleedingCounted = 3', 'FillPerPrey = 10f', 'CalmTicks = 5 \* 60', 'DrainSeconds = 30f',
+                 'Scale = 1\.5f', 'DamageMult = 1\.6f', 'SpeedMult = 1\.4f', 'LifeMult = 1\.5f',
+                 '16 \* 60 :', '14 \* 60 :', '12 \* 60;', '10 \* 60 :', '12 \* 60 :', '15 \* 60;',
+                 'MechanicTier\.Perfected \? int\.MaxValue', 'MechanicTier\.Deepened \? 2') {
+    if ($form -notmatch $req) { throw "PrimalFormRules is missing '$req' (the approved step-4 numbers)." }
+}
+
+$tamer = Read-File "Content\Players\BeastTamerPlayer.cs"
+foreach ($req in 'bleed\.BeastWound && bleed\.BleedOwner == Player\.whoAmI', 'Player\.whoAmI != Main\.myPlayer',
+                 'if \(FormTimer > 0\)[\s\S]*?return;', 'EterniaMessageType\.BeastPrey', 'packet\.Send\(owner\)',
+                 'chosen\.Count == 0', 'skill\.SetCooldown\(duration \+ PrimalFormRules\.RestTicks\(tier\)\)',
+                 'creature\.CreatureId == taming\.LeaderId', 'AnyPrimalOut\(\)') {
+    if ($tamer -notmatch $req) { throw "BeastTamerPlayer is missing '$req' (step 4: blood fills Ferocity, the key turns a creature)." }
+}
+$bleedNpc = Read-File "Content\NPCs\BleedGlobalNPC.cs"
+if ($bleedNpc -notmatch '(?s)public override void OnKill\(NPC npc\).*?BeastWound.*?BeastTamerPlayer\.PreyFell\(npc, BleedOwner\)') {
+    throw "A prey dying with a beast wound open must feed its tamer (BleedGlobalNPC.OnKill)."
+}
+if ($mod -notmatch '(?s)case EterniaMessageType\.BeastPrey:.*?FeedOnPrey') { throw "The BeastPrey packet feeds the tamer's Ferocity." }
+
+# Taming a new kind no longer stokes Ferocity (+25 until step 4).
+if ($player -match 'firstOfKind' -or $player -match 'Ferocity \+ 25f') { throw "Ferocity is blood now: a new kind gives none." }
+
+# The creature: the form rides ExtraAI, its bites open the wound, it grows, it is tougher, and each
+# family has its verb.
+$minion = Read-File "Content\Projectiles\Summoner\TamedCreatureMinion.cs"
+foreach ($req in 'writer\.Write\(\(ushort\)', 'PrimalTicks = reader\.ReadUInt16\(\)', 'public void BeginPrimal\(int ticks\)',
+                 'private static void Bite\(int owner, NPC target, bool frenzy\)', 'BleedGlobalNPC\.OpenBeastWound\(',
+                 'GetModPlayer<BeastTamerPlayer>\(\)\.IsActiveBeastTamer\(\)', 'damage / PrimalFormRules\.LifeMult',
+                 'modifiers\.SourceDamage \*= tamer\.FormDamage', 'species\.Speed \* Pace',
+                 'PrimalFormRules\.SwoopTicks', 'PrimalFormRules\.VolleyShots', 'PrimalFormRules\.PounceTicks',
+                 'ModContent\.ProjectileType<PrimalPounceWave>\(\)', 'PrimalFormRules\.FrenzyHitCooldown',
+                 'frenzy: Primal && Species\?\.Family == TameFamily\.Swimmer') {
+    if ($minion -notmatch $req) { throw "TamedCreatureMinion is missing '$req' (step 4: the PRIMAL FORM)." }
+}
+
+# Its look (the owner: "que la primal form tambien cambie el aspecto"): afterimages, a glowing outline
+# and a tint in its species' colour, a bigger body, an aura, and a burst when it turns.
+foreach ($req in 'TrailCacheLength\[Type\] = 8', 'private void DrawPrimal\(', 'Projectile\.oldPos\[i\]',
+                 'new Color\(aura\.R, aura\.G, aura\.B, 0\)', 'Color\.Lerp\(color, aura,', 'Projectile\.scale = scale',
+                 '"PRIMAL FORM!"', 'ParticleBursts\.Flash', 'Lighting\.AddLight') {
+    if ($minion -notmatch $req) { throw "TamedCreatureMinion is missing '$req' (step 4: the form must change its look)." }
+}
+if ($species -notmatch 'public Color AuraColor') { throw "Each species has its PRIMAL FORM colour (TameSpecies.AuraColor)." }
+$registry = Read-File "Content\Taming\TameSpeciesRegistry.cs"
+if (([regex]::Matches($registry, 'AuraColor = new Color\(')).Count -ne ([regex]::Matches($registry, 'new TameSpecies\b')).Count) {
+    throw "Every species in the registry needs its own AuraColor."
+}
+
+$wave = Read-File "Content\Projectiles\Summoner\PrimalPounceWave.cs"
+if ($wave -notmatch 'TamedCreatureMinion\.CreatureStruck\(' -or $wave -notmatch 'localNPCHitCooldown = -1' -or $wave -notmatch 'DamageClass\.Summon') {
+    throw "The POUNCE's shockwave hits each foe once as the creature's own blow."
+}
+
 Write-Host "Beast taming source smoke test passed."

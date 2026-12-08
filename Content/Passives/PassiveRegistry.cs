@@ -2646,7 +2646,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Wild Bond",
-        "Ferocity builds faster on every pack hit. +5% summon damage.",
+        "Ferocity fills 50% faster. +5% summon damage.",
         1,
         "Beast",
         3,
@@ -2657,7 +2657,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Alpha Beast",
-        "Primal Roar knocks foes back harder. +10% summon knockback.",
+        "The Primal Form knocks foes back twice as hard. +10% summon knockback.",
         1,
         "Beast",
         4,
@@ -2668,7 +2668,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Primal Instinct",
-        "Ferocity grants more summon damage. +15% beast damage.",
+        "The Primal Form hits 20% harder. +15% beast damage.",
         2,
         "Beast",
         5,
@@ -2690,7 +2690,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Savage Alpha",
-        "Primal Roar frenzy lasts longer. +10% summon damage.",
+        "The Primal Form lasts 3 seconds longer. +10% summon damage.",
         3,
         "Beast",
         7,
@@ -2701,7 +2701,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Feral Roar",
-        "Ferocity fades more slowly. +8% summon damage.",
+        "Ferocity drains 40% slower. +8% summon damage.",
         3,
         "Beast",
         8,
@@ -2712,7 +2712,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Bloodhound",
-        "The frenzied pack lands crits (+15% during Primal Roar). +8% summon crit.",
+        "The pack smells blood. +8% summon crit.",
         3,
         "Beast",
         9,
@@ -3434,7 +3434,7 @@ new List<PassiveNode>()
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.
                 "Infinity" => "KEYSTONE - PERPETUUM: every spell of your arsenal cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
-                "Beast" => "KEYSTONE: +30% summon damage, but -1 minion.",
+                "Beast" => "KEYSTONE: +30% summon damage, but -1 minion. The Primal Form hits 20% harder.",
                 // It was LIVING SWARM until 2026-12-06: +2 minions for -15% summon damage, a flat
                 // trade any Summoner could buy, and nothing in it touched the Ascension. Held by
                 // AdvancedSummonerPlayer now.

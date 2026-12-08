@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 
+using Microsoft.Xna.Framework;
+
 using Terraria.ID;
 
 namespace Eternia.Content.Taming
@@ -20,7 +22,7 @@ namespace Eternia.Content.Taming
             // --- The surface ---
             new TameSpecies
             {
-                Id = "Slime", DisplayName = "Slime",
+                Id = "Slime", DisplayName = "Slime", AuraColor = new Color(120, 200, 255),
                 SourceNPCs = new int[] { NPCID.BlueSlime },
                 Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 0.5f,
                 BaseDamage = 5, Knockback = 3f, FoodNeeded = 2, Speed = 4.5f, Hops = true,
@@ -29,7 +31,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "DemonEye", DisplayName = "Demon Eye",
+                Id = "DemonEye", DisplayName = "Demon Eye", AuraColor = new Color(230, 60, 60),
                 SourceNPCs = new int[]
                 {
                     NPCID.DemonEye, NPCID.CataractEye, NPCID.SleepyEye, NPCID.DialatedEye,
@@ -43,7 +45,7 @@ namespace Eternia.Content.Taming
             // --- The caves ---
             new TameSpecies
             {
-                Id = "CaveBat", DisplayName = "Cave Bat",
+                Id = "CaveBat", DisplayName = "Cave Bat", AuraColor = new Color(190, 150, 255),
                 SourceNPCs = new int[] { NPCID.CaveBat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
                 BaseDamage = 5, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
@@ -51,7 +53,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "WallCreeper", DisplayName = "Wall Creeper",
+                Id = "WallCreeper", DisplayName = "Wall Creeper", AuraColor = new Color(150, 220, 80),
                 SourceNPCs = new int[] { NPCID.WallCreeper, NPCID.WallCreeperWall },
                 LookOverride = NPCID.WallCreeper,
                 Family = TameFamily.Walker, Diet = TameDiet.Insects, Slots = 1f,
@@ -63,7 +65,7 @@ namespace Eternia.Content.Taming
             // --- The desert ---
             new TameSpecies
             {
-                Id = "AntlionCharger", DisplayName = "Antlion Charger",
+                Id = "AntlionCharger", DisplayName = "Antlion Charger", AuraColor = new Color(240, 200, 90),
                 SourceNPCs = new int[] { NPCID.WalkingAntlion },
                 Family = TameFamily.Walker, Diet = TameDiet.Insects, Slots = 1f,
                 BaseDamage = 11, Knockback = 4f, FoodNeeded = 3, Speed = 7f,
@@ -71,7 +73,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "Vulture", DisplayName = "Vulture",
+                Id = "Vulture", DisplayName = "Vulture", AuraColor = new Color(235, 170, 90),
                 SourceNPCs = new int[] { NPCID.Vulture },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
                 BaseDamage = 10, FoodNeeded = 3, Speed = 9f, Inertia = 14f,
@@ -81,7 +83,7 @@ namespace Eternia.Content.Taming
             // --- The snow ---
             new TameSpecies
             {
-                Id = "SnowFlinx", DisplayName = "Snow Flinx",
+                Id = "SnowFlinx", DisplayName = "Snow Flinx", AuraColor = new Color(210, 240, 255),
                 SourceNPCs = new int[] { NPCID.SnowFlinx },
                 Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 0.5f,
                 BaseDamage = 5, Knockback = 3f, FoodNeeded = 2, Speed = 5f,
@@ -89,7 +91,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "IceBat", DisplayName = "Ice Bat",
+                Id = "IceBat", DisplayName = "Ice Bat", AuraColor = new Color(120, 210, 255),
                 SourceNPCs = new int[] { NPCID.IceBat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
                 BaseDamage = 6, Knockback = 1f, FoodNeeded = 2, Speed = 10f, Inertia = 10f,
@@ -100,7 +102,7 @@ namespace Eternia.Content.Taming
             // --- The jungle ---
             new TameSpecies
             {
-                Id = "Hornet", DisplayName = "Hornet",
+                Id = "Hornet", DisplayName = "Hornet", AuraColor = new Color(255, 215, 60),
                 SourceNPCs = new int[]
                 {
                     NPCID.Hornet, NPCID.HornetFatty, NPCID.HornetHoney, NPCID.HornetLeafy,
@@ -113,7 +115,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "JungleBat", DisplayName = "Jungle Bat",
+                Id = "JungleBat", DisplayName = "Jungle Bat", AuraColor = new Color(120, 230, 120),
                 SourceNPCs = new int[] { NPCID.JungleBat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
                 BaseDamage = 7, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
@@ -123,7 +125,7 @@ namespace Eternia.Content.Taming
             // --- The ocean ---
             new TameSpecies
             {
-                Id = "Shark", DisplayName = "Shark",
+                Id = "Shark", DisplayName = "Shark", AuraColor = new Color(90, 160, 255),
                 SourceNPCs = new int[] { NPCID.Shark },
                 Family = TameFamily.Swimmer, Diet = TameDiet.Fish, Slots = 2f,
                 BaseDamage = 22, Knockback = 5f, FoodNeeded = 4, Speed = 11f, Inertia = 16f,
@@ -131,7 +133,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "Crab", DisplayName = "Crab",
+                Id = "Crab", DisplayName = "Crab", AuraColor = new Color(255, 120, 85),
                 SourceNPCs = new int[] { NPCID.Crab },
                 Family = TameFamily.Walker, Diet = TameDiet.Fish, Slots = 1f,
                 BaseDamage = 9, Knockback = 4f, FoodNeeded = 3, Speed = 5f,
@@ -141,7 +143,7 @@ namespace Eternia.Content.Taming
             // --- The evil biomes ---
             new TameSpecies
             {
-                Id = "EaterOfSouls", DisplayName = "Eater of Souls",
+                Id = "EaterOfSouls", DisplayName = "Eater of Souls", AuraColor = new Color(175, 115, 255),
                 SourceNPCs = new int[] { NPCID.EaterofSouls },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
                 BaseDamage = 12, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
@@ -149,7 +151,7 @@ namespace Eternia.Content.Taming
             },
             new TameSpecies
             {
-                Id = "Crimera", DisplayName = "Crimera",
+                Id = "Crimera", DisplayName = "Crimera", AuraColor = new Color(255, 70, 85),
                 SourceNPCs = new int[] { NPCID.Crimera },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
                 BaseDamage = 12, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
@@ -159,7 +161,7 @@ namespace Eternia.Content.Taming
             // --- The Underworld ---
             new TameSpecies
             {
-                Id = "Hellbat", DisplayName = "Hellbat",
+                Id = "Hellbat", DisplayName = "Hellbat", AuraColor = new Color(255, 125, 30),
                 SourceNPCs = new int[] { NPCID.Hellbat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
                 BaseDamage = 9, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,

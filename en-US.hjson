@@ -2321,12 +2321,12 @@ Mods: {
 
 			BeastlordsCollar: {
 				DisplayName: Beastlord's Collar
-				Tooltip: Ferocity builds 55% faster and lingers far longer. Primal Roar is always close.
+				Tooltip: Ferocity fills 55% faster and drains half as fast. The Primal Form is always close.
 			}
 
 			PrimalTotem: {
 				DisplayName: Primal Totem
-				Tooltip: Primal Roar grants a further +25% summon damage. The burst build.
+				Tooltip: The Primal Form hits 25% harder. The burst build.
 			}
 
 			CapacitorBank: {
@@ -2478,7 +2478,7 @@ Mods: {
 				Tooltip:
 					'''
 					The Summoner's capstone: +14% summon damage and +2 minions
-					Beast Tamer: the pack's fury builds 30% faster, and Primal Roar grants a further 12% summon damage
+					Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder
 					Tech Summoner: the Power Core charges 30% faster, and the Overdrive shield hardens by 10
 					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit
 					Will not be worn beside the Covenant of the Host
@@ -2492,7 +2492,7 @@ Mods: {
 					The whole host and the Eternal Crown, bound in one covenant.
 					+19% summon damage and +4 minions
 					Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less
-					And the Crown's gifts: for the Beast Tamer, the fury 30% faster and Primal Roar 12% more; for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder
+					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder
 					Will not be worn beside the pieces it was forged from
 					'''
 			}
@@ -3176,6 +3176,7 @@ Mods: {
 			TrainingWhipProjectile.DisplayName: Training Whip Projectile
 			WildmendWhipProjectile.DisplayName: Wildmend Whip Projectile
 			TamedCreatureMinion.DisplayName: Tamed Creature
+			PrimalPounceWave.DisplayName: Primal Pounce Wave
 			EnergyChainBolt.DisplayName: Energy Chain Bolt
 			EnergyHomingBolt.DisplayName: Energy Homing Bolt
 			EnergyPlasmaBolt.DisplayName: Energy Plasma Bolt

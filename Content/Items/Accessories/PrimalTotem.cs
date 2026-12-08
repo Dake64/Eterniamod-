@@ -6,8 +6,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Does nothing for building Ferocity -- it makes the PAYOFF enormous: Primal Roar
-    // grants a further +25% summon damage. The burst build.
+    // Hardmode. Does nothing for building Ferocity -- it makes the PAYOFF enormous: the PRIMAL FORM
+    // hits 25% harder (BeastTamerPlayer.FormDamage). The burst build.
     public class PrimalTotem : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/PrimalTotem";
