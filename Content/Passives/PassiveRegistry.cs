@@ -2644,9 +2644,19 @@ new List<PassiveNode>()
     // BEAST
     // =================================================
 
+    // BEAST -- THE PACK (2026-12-08, the Beast Tamer pass, step 6 of D-053). The branch is written to
+    // the keystone: it was eight nodes about the old Ferocity (two of them a minion slot for any
+    // Summoner, one a crit summons never land), eleven generated path nodes and APEX ALPHA, a flat
+    // trade (+30% summon damage, -1 minion). All of them are retired and hand their points back
+    // (RetiredPassives). Each node gives a plain Summoner bonus (EterniaStatsPlayer) AND, for the
+    // Beast Tamer, one turn of taming, its creatures' life, their healing, Ferocity or the PRIMAL
+    // FORM (BeastTamerPlayer.ApplyBranch reads them by name; the numbers are PrimalFormRules' and
+    // TamingRules'). Its four minion slots (nodes 3, 8, 13 and 18) are the Beast Tamer's only, as
+    // the Fusion branch's are the Advanced Summoner's.
+
     new PassiveNode(
-        "Wild Bond",
-        "Ferocity fills 50% faster. +5% summon damage.",
+        "Scent of Blood",
+        "+4% summon damage - Beast Tamer: Ferocity fills 25% faster",
         1,
         "Beast",
         3,
@@ -2656,80 +2666,201 @@ new List<PassiveNode>()
     ),
 
     new PassiveNode(
-        "Alpha Beast",
-        "The Primal Form knocks foes back twice as hard. +10% summon knockback.",
+        "Gentle Hand",
+        "+6% whip speed - Beast Tamer: a creature can be subdued at 30% of its life, not 20%",
         1,
         "Beast",
         4,
-        "Wild Bond",
+        "Scent of Blood",
         40,
         250
     ),
 
     new PassiveNode(
-        "Primal Instinct",
-        "The Primal Form hits 20% harder. +15% beast damage.",
+        "Growing Pack",
+        "+4% summon damage - Beast Tamer: +1 minion slot",
         2,
         "Beast",
         5,
-        "Alpha Beast",
+        "Gentle Hand",
         40,
         360
     ),
 
     new PassiveNode(
-        "Pack Leader",
-        "+1 minion capacity",
+        "Mending Lash",
+        "+10% whip range - Beast Tamer: your tamer whips heal half again as much",
         2,
         "Beast",
         6,
-        "Primal Instinct",
+        "Growing Pack",
         40,
         470
     ),
 
     new PassiveNode(
-        "Savage Alpha",
-        "The Primal Form lasts 3 seconds longer. +10% summon damage.",
+        "Thick Hide",
+        "+5% summon damage - Beast Tamer: your creatures have 15% more life",
         3,
         "Beast",
         7,
-        "Pack Leader",
+        "Mending Lash",
         40,
         580
     ),
 
     new PassiveNode(
-        "Feral Roar",
-        "Ferocity drains 40% slower. +8% summon damage.",
+        "Primal Might",
+        "+25% summon knockback - Beast Tamer: the PRIMAL FORM hits 15% harder and knocks foes back twice as hard",
         3,
         "Beast",
         8,
-        "Savage Alpha",
+        "Thick Hide",
         40,
         690
     ),
 
     new PassiveNode(
-        "Bloodhound",
-        "The pack smells blood. +8% summon crit.",
+        "Patient Hunter",
+        "+1 sentry slot - Beast Tamer: a subdued creature stays down 45 seconds, not 30, and eats twice as fast",
         3,
         "Beast",
         9,
-        "Feral Roar",
+        "Primal Might",
         40,
         800
     ),
 
     new PassiveNode(
-        "Apex Predator",
-        "+1 minion capacity",
+        "Den of Many",
+        "+4% summon damage - Beast Tamer: +1 minion slot",
         4,
         "Beast",
         10,
-        "Bloodhound",
+        "Patient Hunter",
         40,
         910
+    ),
+
+    new PassiveNode(
+        "Lingering Rage",
+        "+20 max life - Beast Tamer: Ferocity waits 10 seconds before it drains, not 5, and drains 40% slower",
+        4,
+        "Beast",
+        10,
+        "Den of Many",
+        40,
+        1020
+    ),
+
+    new PassiveNode(
+        "Feast of Prey",
+        "+5% summon damage - Beast Tamer: a prey that dies bleeding gives 15 Ferocity, not 10",
+        4,
+        "Beast",
+        11,
+        "Lingering Rage",
+        40,
+        1130
+    ),
+
+    new PassiveNode(
+        "Long Hunt",
+        "+6% whip speed - Beast Tamer: the PRIMAL FORM lasts 3 seconds longer",
+        5,
+        "Beast",
+        11,
+        "Feast of Prey",
+        40,
+        1240
+    ),
+
+    new PassiveNode(
+        "Deep Wounds",
+        "+5 summon armor penetration - Beast Tamer: Ferocity counts four bleeding foes at once, not three",
+        5,
+        "Beast",
+        12,
+        "Long Hunt",
+        40,
+        1350
+    ),
+
+    new PassiveNode(
+        "Great Pack",
+        "+4% summon damage - Beast Tamer: +1 minion slot",
+        5,
+        "Beast",
+        12,
+        "Deep Wounds",
+        40,
+        1460
+    ),
+
+    new PassiveNode(
+        "Will to Live",
+        "+6 defense - Beast Tamer: once each call, the blow that would make a creature faint leaves it at 1 life",
+        6,
+        "Beast",
+        13,
+        "Great Pack",
+        40,
+        1570
+    ),
+
+    new PassiveNode(
+        "Ironhide Form",
+        "+5% summon damage - Beast Tamer: the PRIMAL FORM takes half of every blow, not two thirds",
+        6,
+        "Beast",
+        13,
+        "Will to Live",
+        40,
+        1680
+    ),
+
+    new PassiveNode(
+        "Seasoned Pack",
+        "+20 max life - Beast Tamer: your creatures gain experience 50% faster",
+        6,
+        "Beast",
+        14,
+        "Ironhide Form",
+        40,
+        1790
+    ),
+
+    new PassiveNode(
+        "Swift Return",
+        "+5% summon damage - Beast Tamer: the key rests 4 seconds less after the PRIMAL FORM",
+        7,
+        "Beast",
+        14,
+        "Seasoned Pack",
+        40,
+        1900
+    ),
+
+    new PassiveNode(
+        "Boundless Pack",
+        "+4% summon damage - Beast Tamer: +1 minion slot",
+        7,
+        "Beast",
+        15,
+        "Swift Return",
+        40,
+        2010
+    ),
+
+    new PassiveNode(
+        "Alpha's Call",
+        "+20 max life - Beast Tamer: the PRIMAL FORM turns one more creature (two before Plantera, three before the Moon Lord)",
+        7,
+        "Beast",
+        15,
+        "Boundless Pack",
+        40,
+        2120
     ),
 
     // FUSION -- THE ASCENSION (2026-12-06, the Advanced Summoner pass, D-052). The branch is written
@@ -3111,6 +3242,20 @@ new List<PassiveNode>()
                 ["Overdrive"] = 3,
                 ["Singularity"] = 4,
                 ["Living Swarm"] = 5,
+                // The Beast Tamer pass (2026-12-08, D-053 step 6): the Beast branch was eight nodes about
+                // the old Ferocity (Pack Leader and Apex Predator a minion slot for any Summoner, Bloodhound a
+                // crit summons never land) and APEX ALPHA, a flat trade (+30% summon damage, -1 minion) bought
+                // at 5 behind eleven generated path nodes. The branch is written to the end now around taming
+                // and the PRIMAL FORM; its summit is the WILD HUNT.
+                ["Wild Bond"] = 1,
+                ["Alpha Beast"] = 1,
+                ["Primal Instinct"] = 2,
+                ["Pack Leader"] = 2,
+                ["Savage Alpha"] = 3,
+                ["Feral Roar"] = 3,
+                ["Bloodhound"] = 3,
+                ["Apex Predator"] = 4,
+                ["Apex Alpha"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -3381,7 +3526,7 @@ new List<PassiveNode>()
                 "Curse" => "Pact of Ruin",
                 "Infinity" => "Perpetuum",
                 "Arcane" => "Ley Conduit",
-                "Beast" => "Apex Alpha",
+                "Beast" => "Wild Hunt",
                 "Fusion" => "Eternal Host",
                 "Tech" => "Combat Protocol",
                 "Shadow" => "Lichdom",
@@ -3434,7 +3579,9 @@ new List<PassiveNode>()
                 // harder" fought the mechanic it sat on. Held by InfinityMagePlayer now.
                 "Infinity" => "KEYSTONE - PERPETUUM: every spell of your arsenal cast during the Arcane Overload prolongs it (up to 3 s more), and when it ends the well refills to half.",
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
-                "Beast" => "KEYSTONE: +30% summon damage, but -1 minion. The Primal Form hits 20% harder.",
+                // It was APEX ALPHA until 2026-12-08: +30% summon damage for -1 minion, a flat trade any
+                // Summoner could buy, and the Primal Form hit 20% harder. Held by BeastTamerPlayer now.
+                "Beast" => "KEYSTONE - WILD HUNT: during the PRIMAL FORM the prey that die bleeding still feed Ferocity, and if the bar is full when the form ends, the hunt goes on: the form begins again at once, without resting.",
                 // It was LIVING SWARM until 2026-12-06: +2 minions for -15% summon damage, a flat
                 // trade any Summoner could buy, and nothing in it touched the Ascension. Held by
                 // AdvancedSummonerPlayer now.

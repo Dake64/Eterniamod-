@@ -74,5 +74,50 @@ namespace Eternia.Content.Taming
             tier >= MechanicTier.Perfected ? int.MaxValue :
             tier >= MechanicTier.Deepened ? 2 :
             1;
+
+        // What a transformed creature's blows add to their knockback.
+        public const float FormKnockback = 1.5f;
+
+        // THE BEAST BRANCH (D-053 step 6): what its nodes turn of the bar and the form for the Beast
+        // Tamer (BeastTamerPlayer.ApplyBranch reads them every frame; the cards quote these numbers,
+        // and BeastBranchSourceSmokeTest pins them).
+
+        // Scent of Blood: Ferocity fills 25% faster.
+        public const float ScentOfBloodFill = 1.25f;
+
+        // Primal Might: the form hits 15% harder and knocks foes back twice as hard.
+        public const float PrimalMightDamage = 0.15f;
+        public const float PrimalMightKnockback = 3f;
+
+        // Lingering Rage: Ferocity waits 10 seconds before it drains, not 5, and drains 40% slower.
+        public const int LingeringCalmTicks = 10 * 60;
+        public const float LingeringDrainMult = 0.6f;
+
+        // Feast of Prey: a prey that dies bleeding gives 15 Ferocity, not 10.
+        public const float FeastFillPerPrey = 15f;
+
+        // Long Hunt: the form lasts 3 seconds longer.
+        public const int LongHuntTicks = 180;
+
+        // Deep Wounds: four bleeding foes count at once, not three.
+        public const int DeepWoundsCounted = 4;
+
+        // Ironhide Form: the form takes half of every blow, not two thirds.
+        public const float IronhideLifeMult = 2f;
+
+        // Swift Return: the key rests 4 seconds less after the form.
+        public const int SwiftReturnCutTicks = 240;
+
+        // Growing Pack, Den of Many, Great Pack and Boundless Pack: a minion slot each (the Beast
+        // Tamer's only; its promotion gives the fifth).
+        public const int BranchSlot = 1;
+
+        // Alpha's Call: one more creature turns (two before Plantera, three before the Moon Lord;
+        // after it every creature out turns anyway).
+        public static int TransformedFor(int tier, bool alphasCall)
+        {
+            int count = Transformed(tier);
+            return alphasCall && count != int.MaxValue ? count + 1 : count;
+        }
     }
 }

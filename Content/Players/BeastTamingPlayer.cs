@@ -160,7 +160,8 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            creature.Experience += amount;
+            // Seasoned Pack (the Beast branch): half again as much.
+            creature.Experience += (int)System.Math.Round(amount * Player.GetModPlayer<BeastTamerPlayer>().ExperienceMult);
             bool grew = false;
 
             while (creature.Level < species.MaxLevel &&

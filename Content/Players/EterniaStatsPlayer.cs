@@ -1130,19 +1130,103 @@ namespace Eternia.Content.Players
                 Player.statLifeMax2 += 20;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Wild Bond"))
+            // The Beast branch (2026-12-08, the Beast Tamer pass, D-053 step 6): the plain Summoner share
+            // of each node. Their other half -- the turn of taming, life, healing, Ferocity or the PRIMAL
+            // FORM each one gives the Beast Tamer, and its four minion slots -- is read by name in
+            // BeastTamerPlayer.ApplyBranch. (The old eight nodes are retired.)
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Scent of Blood"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Gentle Hand"))
+            {
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Growing Pack"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Mending Lash"))
+            {
+                Player.whipRangeMultiplier += 0.10f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Thick Hide"))
             {
                 Player.GetDamage(DamageClass.Summon) += 0.05f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Alpha Beast"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Primal Might"))
             {
-                Player.GetKnockback(DamageClass.Summon) += 1f;
+                Player.GetKnockback(DamageClass.Summon) += 0.25f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Primal Instinct"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Patient Hunter"))
             {
-                Player.GetDamage(DamageClass.Summon) += 0.15f;
+                Player.maxTurrets += 1;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Den of Many"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Lingering Rage"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Feast of Prey"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Long Hunt"))
+            {
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Deep Wounds"))
+            {
+                Player.GetArmorPenetration(DamageClass.Summon) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Great Pack"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Will to Live"))
+            {
+                Player.statDefense += 6;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Ironhide Form"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Seasoned Pack"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Swift Return"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Boundless Pack"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Alpha's Call"))
+            {
+                Player.statLifeMax2 += 20;
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Tech Protocol"))
@@ -1175,16 +1259,6 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Summon) += 0.15f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Pack Leader"))
-            {
-                Player.maxMinions += 1;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Savage Alpha"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.10f;
-            }
-
             if (HasActivePassive(soulPlayer.ActiveSoul, "Overclocked Core"))
             {
                 Player.GetCritChance(DamageClass.Summon) += 10f;
@@ -1201,21 +1275,6 @@ namespace Eternia.Content.Players
             }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Legion of the Dead"))
-            {
-                Player.maxMinions += 1;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Feral Roar"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.08f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Bloodhound"))
-            {
-                Player.GetCritChance(DamageClass.Summon) += 8f;
-            }
-
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Apex Predator"))
             {
                 Player.maxMinions += 1;
             }

@@ -13,8 +13,8 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
   Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
-  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM y las criaturas de hardmode; sin
-  jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7875 de 7900, casi lleno: cada paso nuevo tiene que
+  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode y la rama;
+  sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7883 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -132,7 +132,12 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      Beast Tamer doma el Unicornio, el Pigron y el Basilisco y las cinco nuevas (Grifo, Mantícora,
      Fénix, Hidra, Dragón estelar), cada una con su IA salvaje, su material, su manjar y su forma
      primal propia (otro dibujo y otro ataque). La Wyvern, a la fase 2. Compila, 194/194.
-   - Siguiente: los **pasos 6 a 10** (la rama, el equipo, el balance, la simulación y la guía), que
+   - **Paso 6 (la rama Beast) PROGRAMADO el 2026-12-08, sin jugar, con commit:** 19 nodos (cada uno
+     un bono para cualquier Invocador y un giro del domado, la vida, la curación, la Ferocidad o la
+     forma para el Beast Tamer; cuatro huecos suyos) y la keystone **WILD HUNT** (las presas de la
+     forma llenan la barra; llena al acabar, la forma vuelve a empezar). Los 8 nodos viejos y Apex
+     Alpha devuelven sus puntos. Compila, 195/195. Diseño (lo decidió Claude): sección 12.
+   - Siguiente: los **pasos 7 a 10** (el equipo, el balance, la simulación y la guía), que
      Claude diseña y programa seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
 
 ## Esta sesión (2026-12-04)
@@ -495,3 +500,20 @@ del diseño.
   (Workshop 7875 de 7900: se juntaron dos líneas y se quitaron otras dos).
 - Pruebas: `BeastTamingSourceSmokeTest` sección "Step 5". Compila sin avisos, 194/194, `.tmod`
   armado (852 archivos). **Nada se ha jugado.**
+
+### El paso 6 del Beast Tamer: la rama Beast (2026-12-08)
+
+El diseño lo decidió Claude (el dueño: "Decide tú"); tabla completa en la sección 12 del diseño
+(`docs/beast-tamer-taming.md`) y en D-053.
+
+- **19 nodos** en una cadena (costes 1-7, niveles 3-15), como Fusion: cada uno da un bono simple a
+  cualquier Invocador (los mismos totales que Fusion) y un giro al Beast Tamer: domar (Gentle Hand,
+  Patient Hunter), vida (Thick Hide, Will to Live), curar (Mending Lash), experiencia (Seasoned
+  Pack), Ferocidad (Scent of Blood, Lingering Rage, Feast of Prey, Deep Wounds) y la forma (Primal
+  Might, Long Hunt, Ironhide Form, Swift Return, Alpha's Call). Cuatro huecos, solo del Beast Tamer.
+- **WILD HUNT** (keystone): durante la forma las presas siguen llenando la Ferocidad; si está llena
+  al acabar, la forma empieza otra vez sin descanso ("THE HUNT GOES ON!"; la barra dice "hunt N%").
+- Retirados con reembolso: los 8 nodos viejos y Apex Alpha. El servidor recibe Gentle Hand y Patient
+  Hunter en el paquete del latigazo (no conoce las pasivas).
+- Pruebas: nueva `BeastBranchSourceSmokeTest`; cuatro ajustadas. Compila sin avisos, 195/195.
+  **Nada se ha jugado.**

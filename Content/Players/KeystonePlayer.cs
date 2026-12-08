@@ -138,8 +138,10 @@ namespace Eternia.Content.Players
                     break;
 
                 case "Beast":
-                    Player.GetDamage(DamageClass.Summon) += 0.30f;
-                    Player.maxMinions -= 1;
+                    // THE WILD HUNT is held by BeastTamerPlayer: during the PRIMAL FORM the prey that die
+                    // bleeding still feed Ferocity, and a full bar as it ends turns the pack again at
+                    // once. It was APEX ALPHA until 2026-12-08: +30% summon damage for -1 minion, and
+                    // nothing in it touched the taming.
                     break;
                 case "Fusion":
                     // ETERNAL HOST is held by AdvancedSummonerPlayer: kills during the Ascension

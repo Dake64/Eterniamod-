@@ -157,6 +157,20 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   estelar un cono de 7 estrellas. **Techo de nivel por etapa:** 10 antes del Muro, 15 al empezar
   hardmode, 20 tras los mecánicos, 25 tras Plantera, 30 tras Moon Lord. Daños y vidas,
   provisionales (pasos 8 y 9). Arte: `tools/gen_mythics.ps1`.
+  **La rama Beast** (paso 6, 2026-12-08; el dueño: "Decide tú"): se escribe entera, como la de
+  Fusion (D-052): **19 nodos** en una cadena (costes 1-7, niveles 3-15) y la keystone **WILD HUNT**.
+  Cada nodo da un bono simple a **cualquier Invocador** y un giro al **Beast Tamer** en el domado
+  (Gentle Hand: rendir al 30 %; Patient Hunter: 45 s rendida y come el doble de rápido), la vida
+  (Thick Hide +15 %; Will to Live: una vez por llamada aguanta a 1 de vida), la curación (Mending
+  Lash: los látigos de domador curan x1,5), la experiencia (Seasoned Pack x1,5), la Ferocidad (Scent
+  of Blood, Lingering Rage, Feast of Prey, Deep Wounds) o PRIMAL FORM (Primal Might, Long Hunt,
+  Ironhide Form, Swift Return, Alpha's Call: una criatura más se transforma). Sus **cuatro huecos
+  de invocación** (nodos 3, 8, 13 y 18) son solo del Beast Tamer, como los de Fusion son del
+  Advanced Summoner; los bonos simples suman lo mismo que los de Fusion. **WILD HUNT:** durante la
+  forma las presas que mueren sangrando siguen llenando la Ferocidad y, si la barra está llena
+  cuando acaba, la forma **empieza otra vez** sin descanso. Se retiran con reembolso los 8 nodos
+  viejos y APEX ALPHA (+30 % de daño, -1 invocación: un trueque plano). Ninguna cura nueva: la
+  regla 8 (solo látigos y comida) sigue. Cifras en `PrimalFormRules` y `TamingRules`.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

@@ -137,6 +137,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   salto se vea raro; las probabilidades de aparición, las vidas y los daños son provisionales
   (pasos 8 y 9); el sonido de los disparos salvajes en multijugador solo suena en el servidor (no
   se oye: se ve el disparo).
+- **P1 · La rama Beast (Beast Tamer, paso 6), sin jugar** (2026-12-08). Mirar: que una partida
+  con nodos viejos de la rama Beast (Wild Bond... Apex Alpha) los pierda y recupere sus puntos al
+  cargar; que cada nodo nuevo diga y haga lo suyo (el bono simple con cualquier Invocador; el giro,
+  solo como Beast Tamer): Gentle Hand rinde al 30 % (también en multijugador: el servidor recibe
+  la línea en el paquete), Patient Hunter (la raya bajo la barra dura 45 s), los cuatro huecos,
+  Will to Live ("holds on!" una vez por llamada), Alpha's Call (dos transformadas antes de
+  Plantera) y la keystone WILD HUNT (la barra dice "hunt N%" durante la forma; llena al acabar:
+  "THE HUNT GOES ON!" y la forma vuelve a empezar). **Riesgo:** WILD HUNT puede encadenar formas
+  sin fin en eventos con muchos enemigos (necesita 7 a 10 presas por forma); lo mide la
+  simulación (paso 9).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el
@@ -193,9 +203,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   comparten **un solo reloj de golpe por tipo** sobre cada enemigo (`usesIDStaticNPCImmunity`, leído
   del `tModLoader.dll`): con el ejército completo contra un jefe solo, la legión les saca ventaja,
   aunque por hueco empaten. Decidir con el dueño si se mide así o se deja.
-- **P3 · Beast, "Alpha Beast" dice "+10% summon knockback" pero da +100 %** (`GetKnockback += 1f`
-  suma un 100 %). Visto el 2026-12-06 al escribir Deep Echo (que sí da su +25 %). Se arregla
-  cuando se rehaga el Beast Tamer.
+- ~~**P3 · Beast, "Alpha Beast" dice "+10% summon knockback" pero da +100 %**~~ **RESUELTO
+  (2026-12-08):** la rama Beast se escribió entera (paso 6 del Beast Tamer, D-053): Alpha Beast se
+  retiró con reembolso, y el nodo nuevo de empuje (Primal Might) da el +25 % que dice;
+  `BeastBranchSourceSmokeTest` comprueba cada tarjeta contra el código.
 - **P1 · La Descarga del Energy Gunner, sin jugar** (paso 1, 2026-12-05; números del paso 6).
   Mirar: que el rayo salga recto de la mano y se pare en las paredes; que la cifra de la barra
   coincida con el daño (6 golpes iguales a un enemigo quieto, menos su defensa; 8 con la Laser

@@ -47,6 +47,10 @@ namespace Eternia.Content.Globals
         public int Clean = 100;
         public bool PerfectMeal;
 
+        // Patient Hunter (the Beast branch, step 6): its tamer's node, told to the server with the
+        // strike. It stays down longer and eats twice as fast.
+        public bool Patient;
+
         public static TamingGlobalNPC Of(NPC npc) =>
             npc.active && npc.TryGetGlobalNPC(out TamingGlobalNPC taming) ? taming : null;
 
@@ -143,7 +147,8 @@ namespace Eternia.Content.Globals
 
             Player player = Main.player[projectile.owner];
             var taming = player.GetModPlayer<BeastTamingPlayer>();
-            bool weak = npc.life <= npc.lifeMax * TamingRules.SubdueLife;
+            var tamer = player.GetModPlayer<BeastTamerPlayer>();
+            bool weak = npc.life <= npc.lifeMax * tamer.SubdueLife;
             bool fed = TameFood.Carries(player, species.Diet);
 
             if (!fed)
@@ -172,20 +177,23 @@ namespace Eternia.Content.Globals
 
             if (Main.netMode == NetmodeID.SinglePlayer)
             {
-                StartSubdue(npc, player.whoAmI);
+                StartSubdue(npc, player.whoAmI, tamer.PatientHunter);
             }
             else
             {
                 ModPacket packet = Mod.GetPacket();
                 packet.Write((byte)EterniaMessageType.TameSubdue);
                 packet.Write((short)npc.whoAmI);
+                // The Beast branch's two taming nodes: the server holds no passives (Gentle Hand, Patient
+                // Hunter).
+                packet.Write((byte)((tamer.SubdueLife > TamingRules.SubdueLife ? 1 : 0) | (tamer.PatientHunter ? 2 : 0)));
                 packet.Send();
             }
         }
 
         // --- What the server (or singleplayer) decides -----------------------------------------
 
-        public static void StartSubdue(NPC npc, int tamer)
+        public static void StartSubdue(NPC npc, int tamer, bool patient)
         {
             TamingGlobalNPC taming = Of(npc);
 
@@ -196,7 +204,8 @@ namespace Eternia.Content.Globals
 
             taming.Subdued = true;
             taming.Tamer = tamer;
-            taming.Timer = TamingRules.SubdueTicks;
+            taming.Patient = patient;
+            taming.Timer = TamingRules.SubdueTicksFor(patient);
             taming.Progress = 0f;
             taming.Pending = 0f;
             taming.Clean = 100;
@@ -324,6 +333,13 @@ namespace Eternia.Content.Globals
                 float rate = PerfectMeal || species == null
                     ? 1f / TamingRules.MealTicks
                     : 1f / (species.FoodNeeded * TamingRules.MealTicks);
+
+                // Patient Hunter: it eats twice as fast.
+                if (Patient)
+                {
+                    rate *= TamingRules.PatientMealSpeed;
+                }
+
                 float step = Math.Min(Pending, rate);
 
                 Progress += step;
@@ -434,6 +450,7 @@ namespace Eternia.Content.Globals
             if (Subdued)
             {
                 bitWriter.WriteBit(PerfectMeal);
+                bitWriter.WriteBit(Patient);
                 binaryWriter.Write((byte)Tamer);
                 binaryWriter.Write((short)Timer);
                 binaryWriter.Write(Progress);
@@ -451,6 +468,7 @@ namespace Eternia.Content.Globals
             if (Subdued)
             {
                 PerfectMeal = bitReader.ReadBit();
+                Patient = bitReader.ReadBit();
                 Tamer = binaryReader.ReadByte();
                 Timer = binaryReader.ReadInt16();
                 Progress = binaryReader.ReadSingle();
@@ -496,7 +514,7 @@ namespace Eternia.Content.Globals
 
             // The time left before it wakes, a thin line beneath.
             Texture2D pixel = TextureAssets.MagicPixel.Value;
-            int left = (int)(width * Math.Clamp(Timer / (float)TamingRules.SubdueTicks, 0f, 1f));
+            int left = (int)(width * Math.Clamp(Timer / (float)TamingRules.SubdueTicksFor(Patient), 0f, 1f));
             spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, width, 2), Color.Black * 0.6f);
             spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, left, 2), new Color(230, 120, 90));
 

@@ -36,15 +36,16 @@ if ($player -notmatch "SkillKey" -or $player -notmatch "BeginPrimal\(duration\)"
     throw "A full Ferocity bar should turn a creature PRIMAL on the Class Skill key."
 }
 
-# Beast branch shapes the mechanic (Bloodhound keeps only its plain crit since step 4).
-foreach ($node in @("Wild Bond", "Feral Roar", "Primal Instinct", "Savage Alpha", "Alpha Beast")) {
-    if ($player -notmatch "HasBeast\(`"$node`"\)") {
+# The Beast branch shapes the mechanic (step 6: its nineteen nodes and the WILD HUNT are pinned by
+# BeastBranchSourceSmokeTest).
+foreach ($node in @("Scent of Blood", "Lingering Rage", "Primal Might", "Long Hunt", "Alpha's Call")) {
+    if ($player -notmatch ("HasBeast\(`"" + [regex]::Escape($node) + "`"\)")) {
         throw "Beast node '$node' should shape the Ferocity mechanic in BeastTamerPlayer."
     }
 }
 
-if ($player -notmatch "HasKeystone\(`"Apex Alpha`"\)") {
-    throw "The Apex Alpha keystone should empower the PRIMAL FORM."
+if ($player -notmatch "HasBeast\(WildHuntNode\)") {
+    throw "The WILD HUNT keystone should be read by BeastTamerPlayer."
 }
 
 # --- Minion infrastructure (shared buff pattern) -----------------------------

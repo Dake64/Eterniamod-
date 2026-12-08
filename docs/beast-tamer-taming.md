@@ -504,3 +504,51 @@ cifras son provisionales (pasos 8 y 9).
 - **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 5: hardmode"; la regla vieja "nadie
   es TamerOnly" pasa a "exactamente las ocho de hardmode". La tabla de contenido ya cuenta las
   criaturas nuevas (`gen_content_table.ps1` conoce `MythicCreature` y la carpeta `Taming`).
+
+### Paso 6: la rama Beast (2026-12-08, sin jugar)
+
+El dueño dejó el diseño en mis manos ("Decide tú"). Se escribe entera, como la de Fusion (D-052):
+**19 nodos** en una sola cadena (x=40; costes 1,1,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7; niveles 3 a
+15) y la keystone **WILD HUNT** (coste 8). Cada tarjeta dice "+bono simple - Beast Tamer: giro".
+El bono simple es para **cualquier Invocador** (`EterniaStatsPlayer`) y suma lo mismo que el de
+Fusion (+40 % de daño de invocación, +12 % de velocidad de látigo, +10 % de alcance, +25 % de
+empuje, +1 torreta, +5 de penetración, +6 de defensa, +60 de vida). El giro es solo del **Beast
+Tamer** (`BeastTamerPlayer.ApplyBranch`, cada frame):
+
+| # | Nodo | Bono simple | Giro del Beast Tamer |
+|---|---|---|---|
+| 1 | Scent of Blood | +4 % daño | la Ferocidad se llena un 25 % más rápido |
+| 2 | Gentle Hand | +6 % vel. látigo | se rinde al 30 % de vida, no al 20 % |
+| 3 | Growing Pack | +4 % daño | +1 hueco |
+| 4 | Mending Lash | +10 % alcance | los látigos de domador curan x1,5 |
+| 5 | Thick Hide | +5 % daño | las criaturas tienen un 15 % más de vida |
+| 6 | Primal Might | +25 % empuje | la forma pega un 15 % más y empuja el doble |
+| 7 | Patient Hunter | +1 torreta | rendida 45 s, no 30, y come el doble de rápido |
+| 8 | Den of Many | +4 % daño | +1 hueco |
+| 9 | Lingering Rage | +20 vida | la Ferocidad espera 10 s antes de bajar, y baja un 40 % más lento |
+| 10 | Feast of Prey | +5 % daño | una presa que muere sangrando da 15, no 10 |
+| 11 | Long Hunt | +6 % vel. látigo | la forma dura 3 s más |
+| 12 | Deep Wounds | +5 penetración | cuentan 4 enemigos sangrando a la vez, no 3 |
+| 13 | Great Pack | +4 % daño | +1 hueco |
+| 14 | Will to Live | +6 defensa | una vez por llamada, el golpe que la desmayaría la deja a 1 de vida |
+| 15 | Ironhide Form | +5 % daño | la forma recibe la mitad de cada golpe, no dos tercios |
+| 16 | Seasoned Pack | +20 vida | las criaturas ganan experiencia un 50 % más rápido |
+| 17 | Swift Return | +5 % daño | la Q descansa 4 s menos tras la forma |
+| 18 | Boundless Pack | +4 % daño | +1 hueco |
+| 19 | Alpha's Call | +20 vida | se transforma una criatura más (dos antes de Plantera, tres antes de Moon Lord) |
+| K | **WILD HUNT** | (nada plano) | durante la forma las presas siguen llenando la Ferocidad; si está llena al acabar, la forma empieza otra vez sin descanso |
+
+- **Huecos:** los cuatro (nodos 3, 8, 13, 18) son solo del Beast Tamer, como los de Fusion son del
+  Advanced Summoner; con el de promover, cinco. Ya ningún nodo da huecos a cualquier Invocador.
+- **Sin curas nuevas:** la regla 8 sigue (solo los látigos de domador y la comida); Mending Lash
+  mejora la primera, y Will to Live no cura: aguanta.
+- **Multijugador:** el servidor no conoce las pasivas. El latigazo que rinde manda en su paquete
+  dos bits (Gentle Hand y Patient Hunter); el servidor comprueba la línea que le dicen y guarda
+  `Patient` en el NPC (viaja en `SendExtraAI`, así todos ven la raya de tiempo larga).
+- **WILD HUNT:** si la forma acaba porque la transformada se desmayó o volvió al Establo, no se
+  repite. La barra dice "hunt N%" durante la forma. Al empezar otra vez: "THE HUNT GOES ON!".
+- **Retirados con reembolso** (`RetiredPassives`): Wild Bond 1, Alpha Beast 1, Primal Instinct 2,
+  Pack Leader 2, Savage Alpha 3, Feral Roar 3, Bloodhound 3, Apex Predator 4 y Apex Alpha 5; los 11
+  nodos generados viejos ("Beast ...") se devuelven solos (1 punto cada uno).
+- **Pruebas:** `BeastBranchSourceSmokeTest` (nueva) comprueba cada tarjeta contra su código, las
+  cifras de las reglas, la keystone y los reembolsos.

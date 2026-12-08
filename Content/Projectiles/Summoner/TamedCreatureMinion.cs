@@ -90,6 +90,9 @@ namespace Eternia.Content.Projectiles.Summoner
         private int shotClock;
         private bool reborn;
 
+        // Step 6: whether Will to Live (the Beast branch) has held it up this call.
+        private bool heldOn;
+
         public bool Primal => PrimalTicks > 0;
 
         // How much faster it moves: the form's pace, or its own.
@@ -234,10 +237,12 @@ namespace Eternia.Content.Projectiles.Summoner
 
             hurtTimer = TamingRules.HurtImmuneTicks;
 
-            // The PRIMAL FORM is tougher: the blow is divided.
+            // The PRIMAL FORM is tougher: the blow is divided (by more with Ironhide Form).
+            var tamer = player.GetModPlayer<BeastTamerPlayer>();
+
             if (Primal)
             {
-                damage = Math.Max(1, (int)Math.Ceiling(damage / PrimalFormRules.LifeMult));
+                damage = Math.Max(1, (int)Math.Ceiling(damage / tamer.FormLifeMult));
             }
 
             var taming = player.GetModPlayer<BeastTamingPlayer>();
@@ -257,6 +262,19 @@ namespace Eternia.Content.Projectiles.Summoner
                 health = creature.Health;
                 Projectile.netUpdate = true;
                 Rebirth();
+                return;
+            }
+
+            // Will to Live (the Beast branch): once each call, the blow that would make it faint leaves it
+            // at 1 life instead.
+            if (tamer.WillToLive && !heldOn && damage >= creature.Life(player))
+            {
+                heldOn = true;
+                creature.Health = Math.Min(creature.Health, 1f / creature.MaxLife(player));
+                health = creature.Health;
+                Projectile.netUpdate = true;
+                CombatText.NewText(Projectile.Hitbox, new Color(255, 120, 90), $"{creature.Name} holds on!", true);
+                SoundEngine.PlaySound(SoundID.NPCHit1 with { Volume = 0.5f, Pitch = -0.3f }, Projectile.Center);
                 return;
             }
 

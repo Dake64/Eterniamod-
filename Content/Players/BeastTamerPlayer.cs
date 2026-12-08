@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 
 using ETERNIA;
 using Eternia.Content.NPCs;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Souls;
@@ -55,6 +56,29 @@ namespace Eternia.Content.Players
 
         public bool InForm => FormTimer > 0;
 
+        // --- The Beast branch, read every frame (ApplyBranch; the numbers are PrimalFormRules' and
+        // TamingRules') ---
+        private bool scentOfBlood;
+        private bool gentleHand;
+        private int branchSlots;      // the four Pack nodes
+        private bool mendingLash;
+        private bool thickHide;
+        private bool primalMight;
+        private bool patientHunter;
+        private bool lingeringRage;
+        private bool feastOfPrey;
+        private bool longHunt;
+        private bool deepWounds;
+        private bool willToLive;
+        private bool ironhideForm;
+        private bool seasonedPack;
+        private bool swiftReturn;
+        private bool alphasCall;
+        private bool wildHunt;
+
+        // The Beast keystone's name, from the registry (so the tree and the effect never disagree).
+        private static readonly string WildHuntNode = PassiveRegistry.KeystoneName("Beast");
+
         public override void ResetEffects()
         {
             AccFerocityGainMult = 1f;
@@ -62,23 +86,92 @@ namespace Eternia.Content.Players
             AccFrenzyDamage = 0f;
         }
 
-        // Wild Bond: the blood fills it half again as fast.
-        private float GainMult => AccFerocityGainMult * (HasBeast("Wild Bond") ? 1.5f : 1f);
+        // THE BEAST BRANCH: each node's turn of taming, life, healing, the bar or the form (their
+        // plain Summoner share is in EterniaStatsPlayer; their numbers in PrimalFormRules and
+        // TamingRules). Read on every client, but only the owner's holds the passives: a remote copy
+        // reads them all off, and it decides nothing.
+        private void ApplyBranch()
+        {
+            bool on = IsActiveBeastTamer();
 
-        // Feral Roar: it drains 40% slower.
-        private float DrainMult => AccFerocityDecayMult * (HasBeast("Feral Roar") ? 0.6f : 1f);
+            scentOfBlood = on && HasBeast("Scent of Blood");
+            gentleHand = on && HasBeast("Gentle Hand");
+            branchSlots = !on ? 0 : PrimalFormRules.BranchSlot *
+                ((HasBeast("Growing Pack") ? 1 : 0) + (HasBeast("Den of Many") ? 1 : 0) +
+                 (HasBeast("Great Pack") ? 1 : 0) + (HasBeast("Boundless Pack") ? 1 : 0));
+            mendingLash = on && HasBeast("Mending Lash");
+            thickHide = on && HasBeast("Thick Hide");
+            primalMight = on && HasBeast("Primal Might");
+            patientHunter = on && HasBeast("Patient Hunter");
+            lingeringRage = on && HasBeast("Lingering Rage");
+            feastOfPrey = on && HasBeast("Feast of Prey");
+            longHunt = on && HasBeast("Long Hunt");
+            deepWounds = on && HasBeast("Deep Wounds");
+            willToLive = on && HasBeast("Will to Live");
+            ironhideForm = on && HasBeast("Ironhide Form");
+            seasonedPack = on && HasBeast("Seasoned Pack");
+            swiftReturn = on && HasBeast("Swift Return");
+            alphasCall = on && HasBeast("Alpha's Call");
+            wildHunt = on && HasBeast(WildHuntNode);
+        }
+
+        public override void PostUpdateEquips()
+        {
+            ApplyBranch();
+
+            // Growing Pack, Den of Many, Great Pack and Boundless Pack: the subclass's own four
+            // slots (its promotion gives the fifth, SubclassEffectsPlayer).
+            Player.maxMinions += branchSlots;
+        }
+
+        // --- What the branch turns, for the classes that need it -------------------------------
+
+        // Gentle Hand: the life line under which your whip subdues.
+        public float SubdueLife => TamingRules.SubdueLifeFor(gentleHand);
+
+        // Patient Hunter: what you subdue stays down longer and eats faster (the server is told).
+        public bool PatientHunter => patientHunter;
+
+        // Mending Lash: the tamer whips' heal is multiplied by this.
+        public float WhipHealMult => mendingLash ? TamingRules.MendingLashMult : 1f;
+
+        // Thick Hide: your creatures' life is multiplied by this.
+        public float CreatureLifeMult => thickHide ? 1f + TamingRules.ThickHideLife : 1f;
+
+        // Will to Live: once each call, the blow that would make a creature faint leaves it at 1 life.
+        public bool WillToLive => willToLive;
+
+        // Ironhide Form: the blows a transformed creature takes are divided by this.
+        public float FormLifeMult => ironhideForm ? PrimalFormRules.IronhideLifeMult : PrimalFormRules.LifeMult;
+
+        // Seasoned Pack: the experience your creatures earn is multiplied by this.
+        public float ExperienceMult => seasonedPack ? TamingRules.SeasonedPackExperience : 1f;
+
+        // Scent of Blood: the blood fills it a quarter faster.
+        private float GainMult => AccFerocityGainMult * (scentOfBlood ? PrimalFormRules.ScentOfBloodFill : 1f);
+
+        // Lingering Rage: it drains 40% slower...
+        private float DrainMult => AccFerocityDecayMult * (lingeringRage ? PrimalFormRules.LingeringDrainMult : 1f);
+
+        // ...and waits twice as long before it does.
+        private int CalmTicks => lingeringRage ? PrimalFormRules.LingeringCalmTicks : PrimalFormRules.CalmTicks;
+
+        // Deep Wounds: four bleeding foes count, not three.
+        private int BleedingCounted => deepWounds ? PrimalFormRules.DeepWoundsCounted : PrimalFormRules.BleedingCounted;
+
+        // Feast of Prey: a prey that dies bleeding gives 15, not 10.
+        private float FillPerPrey => feastOfPrey ? PrimalFormRules.FeastFillPerPrey : PrimalFormRules.FillPerPrey;
 
         // What a transformed creature's blows are multiplied by: the form's own, times its bonuses --
-        // Primal Instinct, the Apex Alpha keystone, the gear and the world's tier (AccFrenzyDamage) --
-        // so "the form hits 25% harder" on a card is 25% of the form's blow.
+        // Primal Might, the gear and the world's tier (AccFrenzyDamage) -- so "the form hits 25%
+        // harder" on a card is 25% of the form's blow.
         public float FormDamage =>
             PrimalFormRules.DamageMult * (1f +
             AccFrenzyDamage +
-            (HasBeast("Primal Instinct") ? 0.20f : 0f) +
-            (HasKeystone("Apex Alpha") ? 0.20f : 0f));
+            (primalMight ? PrimalFormRules.PrimalMightDamage : 0f));
 
-        // Knockback a transformed creature adds to its blows; Alpha Beast doubles it.
-        public float FormKnockback => HasBeast("Alpha Beast") ? 3f : 1.5f;
+        // Knockback a transformed creature adds to its blows; Primal Might doubles it.
+        public float FormKnockback => primalMight ? PrimalFormRules.PrimalMightKnockback : PrimalFormRules.FormKnockback;
 
         public override void PostUpdate()
         {
@@ -97,7 +190,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // The form burns; it does not fill.
+            // The form burns; it does not fill (only the WILD HUNT's prey feed it, FeedOnPrey).
             if (FormTimer > 0)
             {
                 FormTimer--;
@@ -105,6 +198,12 @@ namespace Eternia.Content.Players
                 if (!AnyPrimalOut())
                 {
                     FormTimer = 0;
+                }
+                else if (FormTimer == 0 && wildHunt && Ferocity >= MaxFerocity)
+                {
+                    // THE WILD HUNT: a bar filled by the prey of this form turns the pack again at
+                    // once, without the rest.
+                    HuntGoesOn();
                 }
 
                 return;
@@ -117,7 +216,7 @@ namespace Eternia.Content.Players
                 calmTimer = 0;
                 Ferocity += PrimalFormRules.FillPerBleeding * bleeding / 60f * GainMult;
             }
-            else if (++calmTimer > PrimalFormRules.CalmTicks)
+            else if (++calmTimer > CalmTicks)
             {
                 Ferocity -= MaxFerocity / (PrimalFormRules.DrainSeconds * 60f) * DrainMult;
             }
@@ -129,8 +228,9 @@ namespace Eternia.Content.Players
         private int CountBleeding()
         {
             int count = 0;
+            int counted = BleedingCounted;
 
-            for (int i = 0; i < Main.maxNPCs && count < PrimalFormRules.BleedingCounted; i++)
+            for (int i = 0; i < Main.maxNPCs && count < counted; i++)
             {
                 NPC npc = Main.npc[i];
 
@@ -176,12 +276,13 @@ namespace Eternia.Content.Players
 
         public void FeedOnPrey(Vector2 where)
         {
-            if (!IsActiveBeastTamer() || InForm)
+            // During the form the bar waits -- unless the WILD HUNT is yours: then its prey feed it.
+            if (!IsActiveBeastTamer() || (InForm && !wildHunt))
             {
                 return;
             }
 
-            Ferocity = System.Math.Min(MaxFerocity, Ferocity + PrimalFormRules.FillPerPrey * GainMult);
+            Ferocity = System.Math.Min(MaxFerocity, Ferocity + FillPerPrey * GainMult);
             calmTimer = 0;
 
             for (int i = 0; i < 8; i++)
@@ -205,30 +306,56 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            int tier = MechanicTier.Current();
-            List<TamedCreatureMinion> chosen = ChooseForm(PrimalFormRules.Transformed(tier));
-
             // Nothing to turn: the Ferocity is kept.
-            if (chosen.Count == 0)
+            if (!BeginForm(skill))
             {
                 Player.GetModPlayer<BeastTamingPlayer>().Hint(Player.Hitbox,
                     "No creature is out: call your pack (Tamer's Whistle) first");
-                return;
+            }
+        }
+
+        // Turns the chosen creatures and spends the bar. False (and nothing spent) when none is out.
+        private bool BeginForm(SkillPlayer skill)
+        {
+            int tier = MechanicTier.Current();
+
+            // Alpha's Call: one more creature turns.
+            List<TamedCreatureMinion> chosen = ChooseForm(PrimalFormRules.TransformedFor(tier, alphasCall));
+
+            if (chosen.Count == 0)
+            {
+                return false;
             }
 
-            // Savage Alpha: the form lasts three seconds longer.
-            int duration = PrimalFormRules.DurationTicks(tier) + (HasBeast("Savage Alpha") ? 180 : 0);
+            // Long Hunt: the form lasts three seconds longer. Swift Return: the key rests four less.
+            int duration = PrimalFormRules.DurationTicks(tier) + (longHunt ? PrimalFormRules.LongHuntTicks : 0);
+            int rest = PrimalFormRules.RestTicks(tier) - (swiftReturn ? PrimalFormRules.SwiftReturnCutTicks : 0);
 
             FormTimer = duration;
             FormDuration = duration;
             Ferocity = 0f;
             calmTimer = 0;
-            skill.SetCooldown(duration + PrimalFormRules.RestTicks(tier));
+            skill.SetCooldown(duration + rest);
 
             foreach (TamedCreatureMinion creature in chosen)
             {
                 creature.BeginPrimal(duration);
             }
+
+            return true;
+        }
+
+        // THE WILD HUNT (the Beast keystone): the form ended with a bar its prey filled, so it
+        // begins again at once -- the key's rest starts over after the new form.
+        private void HuntGoesOn()
+        {
+            if (!BeginForm(Player.GetModPlayer<SkillPlayer>()))
+            {
+                return;
+            }
+
+            CombatText.NewText(Player.Hitbox, new Color(255, 90, 70), "THE HUNT GOES ON!", true);
+            SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.6f, Pitch = 0.3f }, Player.Center);
         }
 
         // Who turns: the leader first if it is out, then the highest level out.
@@ -287,12 +414,6 @@ namespace Eternia.Content.Players
             var stats = Player.GetModPlayer<EterniaStatsPlayer>();
 
             return stats.HasActivePassive(soul.ActiveSoul, node);
-        }
-
-        private bool HasKeystone(string keystone)
-        {
-            return Player.GetModPlayer<EterniaStatsPlayer>()
-                .UnlockedPassives.Contains(keystone);
         }
 
         public bool IsActiveBeastTamer()

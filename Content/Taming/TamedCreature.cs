@@ -2,6 +2,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader.IO;
 
+using Eternia.Content.Players;
+
 namespace Eternia.Content.Taming
 {
     // One creature in your Stable (D-053). Saved with the player (BeastTamingPlayer). The fields
@@ -105,8 +107,10 @@ namespace Eternia.Content.Taming
         // What it hits for (before your summon damage): its species, its quality, its level.
         public int Damage => TamingRules.CreatureDamage(Entry, Quality, Level);
 
-        // Its life against its owner's: the maximum, and what is left (a sliver shows as 1).
-        public int MaxLife(Player owner) => TamingRules.MaxLife(Entry, Level, owner.statLifeMax2);
+        // Its life against its owner's: the maximum (Thick Hide, the Beast branch, adds to it), and
+        // what is left (a sliver shows as 1).
+        public int MaxLife(Player owner) =>
+            TamingRules.MaxLife(Entry, Level, owner.statLifeMax2, owner.GetModPlayer<BeastTamerPlayer>().CreatureLifeMult);
 
         public int Life(Player owner) => Fainted ? 0 : (int)System.Math.Ceiling(Health * MaxLife(owner));
 

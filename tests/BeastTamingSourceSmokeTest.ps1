@@ -95,7 +95,7 @@ foreach ($m in "TameSubdue", "TameFeed", "TameResult") {
     if ($mod -notmatch "case EterniaMessageType\.$m") { throw "ETERNIA.HandlePacket should handle $m." }
 }
 if ($mod -match "TameDespawn") { throw "TameDespawn (the old instant tame) is gone." }
-if ($mod -notmatch "(?s)case EterniaMessageType\.TameSubdue:.*?NetmodeID\.Server.*?StartSubdue\(npc, whoAmI\)") {
+if ($mod -notmatch "(?s)case EterniaMessageType\.TameSubdue:.*?NetmodeID\.Server.*?StartSubdue\(npc, whoAmI, \(branch & 2\) != 0\)") {
     throw "Only the server subdues, and the tamer is the sender, whatever it claims."
 }
 
@@ -145,7 +145,7 @@ foreach ($ai in "WalkerAI", "FlyerAI", "ShooterAI") {
 # --- A weakened tameable creature sparkles ----------------------------------------------------
 
 $sparkle = Read-File "Content\Globals\TameableGlobalNPC.cs"
-if ($sparkle -notmatch "TameSpeciesRegistry" -or $sparkle -notmatch "TamingRules\.SubdueLife" -or $sparkle -notmatch "Dust\.NewDustDirect") {
+if ($sparkle -notmatch "TameSpeciesRegistry" -or $sparkle -notmatch "BeastTamerPlayer>\(\)\.SubdueLife" -or $sparkle -notmatch "Dust\.NewDustDirect") {
     throw "A tameable creature at low life should sparkle so the Summoner notices it."
 }
 
@@ -244,7 +244,7 @@ if ($creature -notmatch '\["Health"\] = Health' -or $creature -notmatch '\["Fain
     $creature -notmatch 'tag\.ContainsKey\("Health"\) \? tag\.GetFloat\("Health"\) : 1f') {
     throw "TamedCreature must save its life and fainting, and a creature saved before step 3 is whole."
 }
-if ($creature -notmatch 'TamingRules\.MaxLife\(Entry, Level, owner\.statLifeMax2\)') {
+if ($creature -notmatch 'TamingRules\.MaxLife\(Entry, Level, owner\.statLifeMax2[,)]') {
     throw "A creature's maximum life follows its owner's (TamingRules.MaxLife)."
 }
 
@@ -344,7 +344,7 @@ foreach ($req in 'FillPerBleeding = 4f', 'BleedingCounted = 3', 'FillPerPrey = 1
 $tamer = Read-File "Content\Players\BeastTamerPlayer.cs"
 foreach ($req in 'bleed\.BeastWound && bleed\.BleedOwner == Player\.whoAmI', 'Player\.whoAmI != Main\.myPlayer',
                  'if \(FormTimer > 0\)[\s\S]*?return;', 'EterniaMessageType\.BeastPrey', 'packet\.Send\(owner\)',
-                 'chosen\.Count == 0', 'skill\.SetCooldown\(duration \+ PrimalFormRules\.RestTicks\(tier\)\)',
+                 'chosen\.Count == 0', 'int rest = PrimalFormRules\.RestTicks\(tier\)', 'skill\.SetCooldown\(duration \+ rest\)',
                  'creature\.CreatureId == taming\.LeaderId', 'AnyPrimalOut\(\)') {
     if ($tamer -notmatch $req) { throw "BeastTamerPlayer is missing '$req' (step 4: blood fills Ferocity, the key turns a creature)." }
 }
@@ -362,7 +362,7 @@ if ($player -match 'firstOfKind' -or $player -match 'Ferocity \+ 25f') { throw "
 $minion = Read-File "Content\Projectiles\Summoner\TamedCreatureMinion.cs"
 foreach ($req in 'writer\.Write\(\(ushort\)', 'PrimalTicks = reader\.ReadUInt16\(\)', 'public void BeginPrimal\(int ticks\)',
                  'private static void Bite\(int owner, NPC target, bool frenzy\)', 'BleedGlobalNPC\.OpenBeastWound\(',
-                 'GetModPlayer<BeastTamerPlayer>\(\)\.IsActiveBeastTamer\(\)', 'damage / PrimalFormRules\.LifeMult',
+                 'GetModPlayer<BeastTamerPlayer>\(\)\.IsActiveBeastTamer\(\)', 'damage / tamer\.FormLifeMult',
                  'modifiers\.SourceDamage \*= tamer\.FormDamage', 'species\.Speed \* Pace',
                  'PrimalFormRules\.SwoopTicks', 'PrimalFormRules\.VolleyShots', 'PrimalFormRules\.PounceTicks',
                  'ModContent\.ProjectileType<PrimalPounceWave>\(\)', 'PrimalFormRules\.FrenzyHitCooldown',

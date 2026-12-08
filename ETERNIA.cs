@@ -127,6 +127,10 @@ namespace ETERNIA
                 {
                     int npcIndex = reader.ReadInt16();
 
+                    // The tamer's Beast branch: 1 = Gentle Hand (the line is 30%, not 20%), 2 = Patient Hunter.
+                    int branch = reader.ReadByte();
+                    bool gentleHand = (branch & 1) != 0;
+
                     // Only the server writes an NPC's state; the sender is the tamer, whatever it
                     // claims. The whip's damage arrived first (same connection, in order), so a
                     // creature still above the line was not weakened enough: refused.
@@ -135,9 +139,9 @@ namespace ETERNIA
                         NPC npc = Main.npc[npcIndex];
 
                         if (npc.active && npc.life > 0 &&
-                            npc.life <= npc.lifeMax * Eternia.Content.Taming.TamingRules.SubdueLife + 1)
+                            npc.life <= npc.lifeMax * Eternia.Content.Taming.TamingRules.SubdueLifeFor(gentleHand) + 1)
                         {
-                            TamingGlobalNPC.StartSubdue(npc, whoAmI);
+                            TamingGlobalNPC.StartSubdue(npc, whoAmI, (branch & 2) != 0);
                         }
                     }
 

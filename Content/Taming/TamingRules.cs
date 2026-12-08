@@ -99,9 +99,10 @@ namespace Eternia.Content.Taming
         public static float SizeLifeShare(float slots) =>
             slots < 1f ? SmallLifeShare : slots > 1f ? LargeLifeShare : NormalLifeShare;
 
-        public static int MaxLife(TameSpecies species, int level, int ownerLifeMax) =>
+        // lifeMult: the Beast branch's Thick Hide (1 without it).
+        public static int MaxLife(TameSpecies species, int level, int ownerLifeMax, float lifeMult = 1f) =>
             Math.Max(1, (int)Math.Round(
-                ownerLifeMax * SizeLifeShare(species.Slots) * (1f + (Math.Max(1, level) - 1) * LifePerLevel)));
+                ownerLifeMax * SizeLifeShare(species.Slots) * (1f + (Math.Max(1, level) - 1) * LifePerLevel) * lifeMult));
 
         // After a blow it cannot be hurt again for this long (the player's own 40 ticks).
         public const int HurtImmuneTicks = 40;
@@ -147,6 +148,30 @@ namespace Eternia.Content.Taming
 
         // "6": a whip's heal as its tooltip prints it ("{0}% of their life").
         public static int WhipHealPercent(int itemType) => (int)Math.Round(WhipHeal(itemType) * 100f);
+
+        // THE BEAST BRANCH (D-053 step 6): what its nodes turn of taming, life and healing for the
+        // Beast Tamer (BeastTamerPlayer.ApplyBranch reads them every frame; the cards quote these
+        // numbers, and BeastBranchSourceSmokeTest pins them).
+
+        // Gentle Hand: a creature can be subdued at 30% of its life, not 20%.
+        public const float GentleHandSubdueLife = 0.30f;
+
+        public static float SubdueLifeFor(bool gentleHand) => gentleHand ? GentleHandSubdueLife : SubdueLife;
+
+        // Patient Hunter: a subdued creature stays down 45 seconds, not 30, and eats twice as fast.
+        public const int PatientSubdueTicks = 45 * 60;
+        public const float PatientMealSpeed = 2f;
+
+        public static int SubdueTicksFor(bool patient) => patient ? PatientSubdueTicks : SubdueTicks;
+
+        // Mending Lash: the tamer whips heal half again as much.
+        public const float MendingLashMult = 1.5f;
+
+        // Thick Hide: your creatures have 15% more life.
+        public const float ThickHideLife = 0.15f;
+
+        // Seasoned Pack: your creatures gain experience 50% faster.
+        public const float SeasonedPackExperience = 1.5f;
 
         public static string Grade(int quality) =>
             quality >= 90 ? "Perfect"

@@ -49,9 +49,11 @@ $expectedPassives = @(
     "Arcane Melody",
     "Mystic Chorus",
     "Grand Orchestra",
-    "Wild Bond",
-    "Alpha Beast",
-    "Primal Instinct",
+    # (The old Beast nodes -- Wild Bond, Alpha Beast, Primal Instinct -- were retired on 2026-12-08
+    #  with the Beast Tamer's branch; BeastBranchSourceSmokeTest pins the new 19.)
+    "Scent of Blood",
+    "Thick Hide",
+    "Alpha's Call",
     # (The old Fusion nodes -- Fusion Mind, Perfect Fusion, Ultimate Fusion -- were retired on
     #  2026-12-06 with the Ascension's branch; FusionBranchSourceSmokeTest pins the new 19.)
     "Rallying Cry",

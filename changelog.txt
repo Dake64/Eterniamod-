@@ -68,6 +68,12 @@
   Plantera; a three-headed mini-boss) and the STAR DRAGON (space after the Moon Lord; star
   breath). Each eats only its own DELICACY, cooked at a Cooking Pot. Tamed, they shoot, change
   their look in the Primal Form and attack their own way. Level ceilings: 15, 20, 25, 30 by stage.
+- THE BEAST BRANCH is written to its keystone: nineteen nodes, each a Summoner bonus and a turn of
+  the taming, the creatures' life, their healing, Ferocity or the Primal Form (Gentle Hand subdues
+  at 30%, Thick Hide, Mending Lash, Will to Live, Long Hunt, Alpha's Call turns one more...; four
+  give the Beast Tamer a slot), and the WILD HUNT: the prey of a Primal Form still feed Ferocity,
+  and a full bar as it ends turns your pack again at once. The eight old nodes and Apex Alpha give
+  their points back.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

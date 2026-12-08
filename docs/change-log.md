@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-08 - Beast Tamer, paso 6: la rama Beast (D-053)
+
+- Objetivo: el paso 6 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo";
+  el diseño, "Decide tú"). Detalle y tabla de nodos en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: `PassiveRegistry.cs` (19 nodos Beast nuevos; la keystone WILD HUNT; 9
+  nombres a `RetiredPassives`), `EterniaStatsPlayer.cs` (el bono simple de cada nodo; fuera los 8
+  viejos), `KeystonePlayer.cs` (el caso "Beast" ya no da nada plano), `BeastTamerPlayer.cs`
+  (`ApplyBranch` en `PostUpdateEquips`, los cuatro huecos, `BeginForm` y `HuntGoesOn`),
+  `PrimalFormRules.cs` y `TamingRules.cs` (las cifras de la rama), `TamingGlobalNPC.cs`,
+  `TameableGlobalNPC.cs` y `ETERNIA.cs` (la línea de rendir y `Patient`, con dos bits en el
+  paquete `TameSubdue`), `TamedCreature.cs` (vida x Thick Hide), `TamedCreatureMinion.cs`
+  (Ironhide Form, Will to Live), `BaseEterniaWhipProjectile.cs` (Mending Lash),
+  `BeastTamingPlayer.cs` (Seasoned Pack), `BeastTamerUI.cs` ("hunt N%" durante la forma).
+- Cambios: cada nodo da un bono simple a cualquier Invocador (los mismos totales que Fusion) y un
+  giro al Beast Tamer en el domado, la vida, la curación, la Ferocidad o la forma; los cuatro
+  huecos son solo suyos. WILD HUNT: las presas de la forma llenan la barra y, llena al acabar, la
+  forma empieza otra vez sin descanso. Se retiran con reembolso Wild Bond, Alpha Beast, Primal
+  Instinct, Pack Leader, Savage Alpha, Feral Roar, Bloodhound, Apex Predator y Apex Alpha.
+- Verificacion: compila sin errores; prueba nueva `BeastBranchSourceSmokeTest` (cada tarjeta
+  contra su código, cifras, keystone, reembolsos); ajustadas `BeastTamerSourceSmokeTest`,
+  `BeastTamingSourceSmokeTest`, `PassiveRuntimeEffectsSourceSmokeTest` y
+  `PassiveTreeDepthSourceSmokeTest` (Summoner 35 -> 46 nodos). Sin jugar.
+- Pendientes/riesgos: P1 nuevo en `PENDIENTES_Y_RIESGOS.md`; WILD HUNT puede encadenar formas en
+  eventos (lo mide la simulación, paso 9). Resuelto el P3 de "Alpha Beast".
+
 ## 2026-12-08 - Beast Tamer, paso 5: las criaturas de hardmode (D-053)
 
 - Objetivo: el paso 5 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo";

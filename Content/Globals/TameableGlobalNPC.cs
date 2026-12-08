@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Players;
 using Eternia.Content.Taming;
 
 namespace Eternia.Content.Globals
@@ -40,7 +41,7 @@ namespace Eternia.Content.Globals
 
             // Only once weakened into the taming window, not yet down, and near the player.
             if (taming == null || taming.Subdued || npc.life <= 0 ||
-                npc.life > npc.lifeMax * TamingRules.SubdueLife)
+                npc.life > npc.lifeMax * player.GetModPlayer<BeastTamerPlayer>().SubdueLife)
             {
                 return;
             }

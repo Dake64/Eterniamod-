@@ -46,7 +46,9 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             if (source is EntitySource_ItemUse use && use.Item != null)
             {
-                tamerHeal = TamingRules.WhipHeal(use.Item.type);
+                // Mending Lash (the Beast branch): half again as much.
+                tamerHeal = TamingRules.WhipHeal(use.Item.type) *
+                    Main.player[Projectile.owner].GetModPlayer<BeastTamerPlayer>().WhipHealMult;
             }
         }
 
