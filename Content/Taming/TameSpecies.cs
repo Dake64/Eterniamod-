@@ -71,6 +71,36 @@ namespace Eternia.Content.Taming
         // glows in its own colour instead (the sample's, as it is drawn).
         public Color AuraColor = new Color(255, 150, 40);
 
+        // --- Hardmode (step 5) ---
+
+        // A creature that SHOOTS as it fights, whatever its family (the Manticore's spikes, the
+        // Hydra's venom, the Star Dragon's breath; the Hornet is a Shooter and keeps its own
+        // stingers). 0 = it only bites. A shot carries ShotDamage of the creature's damage.
+        public int Shot;
+        public int ShotTicks = 60;
+        public float ShotSpeed = 11f;
+        public float ShotDamage = 0.5f;
+
+        // A lobbed shot (the Hydra's venom falls): this much is added upward to its aim.
+        public float ShotLift;
+
+        // In its PRIMAL FORM a shooting creature fires a fan of PrimalShots across PrimalSpread
+        // radians (a full turn or more = a ring all round it), every PrimalShotTicks.
+        public int PrimalShots = 1;
+        public float PrimalSpread;
+        public int PrimalShotTicks = 40;
+
+        // The Griffin: its PRIMAL swoop ends in a SKYFALL, a shockwave where it strikes.
+        public bool Skyfall;
+
+        // The Phoenix: the first blow that would make it faint, each time it is called, burns it
+        // up and it is REBORN with part of its life instead (TamingRules.RebornLife).
+        public bool Reborn;
+
+        // The mythic creatures of the mod change LOOK in their PRIMAL FORM: their sheet holds a
+        // second set of frames this far down (0 = none: the vanilla ones only glow).
+        public int PrimalLook;
+
         public bool IsSource(int npcType)
         {
             foreach (int source in SourceNPCs)

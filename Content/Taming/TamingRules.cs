@@ -113,6 +113,10 @@ namespace Eternia.Content.Taming
 
         public static int BlowDamage(int damage, int defense) => Math.Max(1, damage - defense / 2);
 
+        // The Phoenix (step 5): once per call, the blow that would make it faint burns it up and
+        // it is reborn with this share of its life (the wild one comes back with the same share).
+        public const float RebornLife = 0.5f;
+
         // THE TAMER WHIPS (D-053 rule 8): the lash heals every creature of yours it passes over, once
         // a swing, by a share of its life. They hit foes softer than the combat whips (Bloodfang,
         // Feral, Savage, Alpha's), which heal nothing. A fainted creature is not out: only its food

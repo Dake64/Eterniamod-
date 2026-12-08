@@ -3,21 +3,33 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.NPCs.Mythic;
+using Eternia.Content.Projectiles.Mythic;
 
 namespace Eternia.Content.Taming
 {
     // Every creature that can be tamed (D-053, docs/beast-tamer-taming.md section 3). Before the
-    // Wall: fifteen animals and enemies, one or two per biome, that any Summoner can tame. The
-    // hardmode mythic creatures (Beast Tamer only) are step 5.
+    // Wall: fifteen animals and enemies, one or two per biome, that any Summoner can tame. In
+    // hardmode (step 5), only the Beast Tamer: three of vanilla's that already look mythic
+    // (Unicorn, Pigron, Basilisk) and the mod's five mythic creatures (Content/NPCs/Mythic).
+    // Each stage has its ceiling (MaxLevel): 10 before the Wall, 15 early hardmode, 20 after the
+    // mechanical bosses, 25 after Plantera, 30 after the Moon Lord.
     //
     // The animation rows were read off the vanilla 1.4.4.9 sheets (decoded with tools/xnbdump):
     // bats flap on frames 0-3 (frame 4 is the hanging one), the Vulture flies on 1-5 (0 is
     // perched), the Wall Creeper walks on 0-4. Damage is per creature before quality and level;
     // per slot it sits near the vanilla summon of its stage (the balance step fixes it, D-053 s8).
     // The INDEX of a species travels in a minion's ai[0]: only ever append, never reorder.
+    // The list is built on first use, once the game knows the mod's own NPC and shot types.
     public static class TameSpeciesRegistry
     {
-        public static readonly TameSpecies[] All =
+        private static TameSpecies[] all;
+
+        public static TameSpecies[] All => all ??= Build();
+
+        private static TameSpecies[] Build() => new[]
         {
             // --- The surface ---
             new TameSpecies
@@ -167,6 +179,97 @@ namespace Eternia.Content.Taming
                 BaseDamage = 9, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 4, Rotation = TameRotation.Tilt,
                 HitBuff = BuffID.OnFire, HitBuffTicks = 180
+            },
+
+            // ================= HARDMODE: the Beast Tamer's alone (step 5) =================
+            // Vanilla's sheets, read off 1.4.4.9: the Unicorn stands on frame 0, trots on 1-8 and
+            // gallops on 9-15; the Pigron flaps and snaps on 0-13; the Basilisk walks on 0-7.
+
+            // --- Early hardmode ---
+            new TameSpecies
+            {
+                Id = "Unicorn", DisplayName = "Unicorn", AuraColor = new Color(255, 140, 220),
+                SourceNPCs = new int[] { NPCID.Unicorn }, TamerOnly = true, MaxLevel = 15,
+                Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 1f,
+                BaseDamage = 28, Knockback = 6f, FoodNeeded = 4, Speed = 9f,
+                AnimStart = 9, AnimFrames = 7, AnimTicks = 4, IdleFrame = 0, AirFrame = 10
+            },
+            new TameSpecies
+            {
+                Id = "Pigron", DisplayName = "Pigron", AuraColor = new Color(200, 120, 255),
+                SourceNPCs = new int[] { NPCID.PigronCorruption, NPCID.PigronCrimson, NPCID.PigronHallow },
+                TamerOnly = true, MaxLevel = 15,
+                Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
+                BaseDamage = 26, Knockback = 3f, FoodNeeded = 4, Speed = 10f, Inertia = 14f,
+                AnimStart = 0, AnimFrames = 14, AnimTicks = 4, Rotation = TameRotation.Tilt
+            },
+            new TameSpecies
+            {
+                Id = "Basilisk", DisplayName = "Basilisk", AuraColor = new Color(235, 195, 100),
+                SourceNPCs = new int[] { NPCID.DesertBeast }, TamerOnly = true, MaxLevel = 15,
+                Family = TameFamily.Walker, Diet = TameDiet.Meat, Slots = 1f,
+                BaseDamage = 30, Knockback = 5f, FoodNeeded = 4, Speed = 7f,
+                AnimStart = 0, AnimFrames = 8, AnimTicks = 4, IdleFrame = 0
+            },
+
+            // The mod's mythic creatures: four frames to move, four more for the PRIMAL look.
+            new TameSpecies
+            {
+                Id = "Griffin", DisplayName = "Griffin", AuraColor = new Color(255, 210, 90),
+                SourceNPCs = new int[] { ModContent.NPCType<Griffin>() }, TamerOnly = true, MaxLevel = 15,
+                Family = TameFamily.Flyer, Diet = TameDiet.GriffinDelicacy, Slots = 1f,
+                BaseDamage = 30, Knockback = 4f, FoodNeeded = 4, Speed = 12f, Inertia = 12f,
+                AnimStart = 0, AnimFrames = 4, AnimTicks = 5, Rotation = TameRotation.Tilt,
+                Skyfall = true, PrimalLook = 4
+            },
+
+            // --- After the mechanical bosses ---
+            new TameSpecies
+            {
+                Id = "Manticore", DisplayName = "Manticore", AuraColor = new Color(255, 110, 60),
+                SourceNPCs = new int[] { ModContent.NPCType<Manticore>() }, TamerOnly = true, MaxLevel = 20,
+                Family = TameFamily.Walker, Diet = TameDiet.ManticoreDelicacy, Slots = 1f,
+                BaseDamage = 40, Knockback = 5f, FoodNeeded = 5, Speed = 8f,
+                AnimStart = 0, AnimFrames = 4, AnimTicks = 6, IdleFrame = 0,
+                HitBuff = BuffID.Poisoned, HitBuffTicks = 300,
+                Shot = ModContent.ProjectileType<ManticoreSpike>(), ShotTicks = 70, ShotSpeed = 13f,
+                PrimalShots = 5, PrimalSpread = 0.6f, PrimalShotTicks = 40, PrimalLook = 4
+            },
+            new TameSpecies
+            {
+                Id = "Phoenix", DisplayName = "Phoenix", AuraColor = new Color(255, 140, 40),
+                SourceNPCs = new int[] { ModContent.NPCType<Phoenix>() }, TamerOnly = true, MaxLevel = 20,
+                Family = TameFamily.Flyer, Diet = TameDiet.PhoenixDelicacy, Slots = 1f,
+                BaseDamage = 38, Knockback = 3f, FoodNeeded = 5, Speed = 11f, Inertia = 13f,
+                AnimStart = 0, AnimFrames = 4, AnimTicks = 5, Rotation = TameRotation.Tilt,
+                HitBuff = BuffID.OnFire3, HitBuffTicks = 240, Reborn = true,
+                Shot = ModContent.ProjectileType<PhoenixFlame>(), ShotTicks = 0, ShotSpeed = 9f,
+                PrimalShots = 8, PrimalSpread = MathHelper.TwoPi, PrimalShotTicks = 60, PrimalLook = 4
+            },
+
+            // --- After Plantera ---
+            new TameSpecies
+            {
+                Id = "Hydra", DisplayName = "Hydra", AuraColor = new Color(110, 235, 120),
+                SourceNPCs = new int[] { ModContent.NPCType<Hydra>() }, TamerOnly = true, MaxLevel = 25,
+                Family = TameFamily.Walker, Diet = TameDiet.HydraDelicacy, Slots = 2f,
+                BaseDamage = 90, Knockback = 6f, FoodNeeded = 6, Speed = 6f,
+                AnimStart = 0, AnimFrames = 4, AnimTicks = 8, IdleFrame = 0,
+                HitBuff = BuffID.Venom, HitBuffTicks = 240,
+                Shot = ModContent.ProjectileType<HydraVenom>(), ShotTicks = 50, ShotSpeed = 11f, ShotLift = 2.5f,
+                PrimalShots = 3, PrimalSpread = 0.35f, PrimalShotTicks = 30, PrimalLook = 4
+            },
+
+            // --- After the Moon Lord ---
+            new TameSpecies
+            {
+                Id = "StarDragon", DisplayName = "Star Dragon", AuraColor = new Color(140, 200, 255),
+                SourceNPCs = new int[] { ModContent.NPCType<StarDragon>() }, TamerOnly = true, MaxLevel = 30,
+                Family = TameFamily.Flyer, Diet = TameDiet.StarDragonDelicacy, Slots = 2f,
+                BaseDamage = 150, Knockback = 4f, FoodNeeded = 6, Speed = 13f, Inertia = 14f,
+                AnimStart = 0, AnimFrames = 4, AnimTicks = 6, Rotation = TameRotation.Tilt,
+                Shot = ModContent.ProjectileType<StarBreath>(), ShotTicks = 60, ShotSpeed = 14f,
+                PrimalShots = 7, PrimalSpread = 0.5f, PrimalShotTicks = 45, PrimalLook = 4
             }
         };
 

@@ -12,9 +12,9 @@
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
-  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos 1 a 4 del Beast Tamer (domar,
-  el Establo, la vida con el desmayo, y la Ferocidad con PRIMAL FORM; sin jugar). CHANGELOG en las
-  dos descripciones y `changelog.txt` (Workshop: 7887 de 7900, casi lleno: cada paso nuevo tiene que
+  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
+  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM y las criaturas de hardmode; sin
+  jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7875 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -32,7 +32,7 @@
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
-- **Contenido:** 464 objetos y 3 NPC/jefes (tabla completa en `CONTENIDO.md`).
+- **Contenido:** 476 objetos y 8 NPC/jefes (tabla completa en `CONTENIDO.md`; al 2026-12-08).
 
 ## Publicado en la 0.9 pero SIN probar dentro del juego
 
@@ -120,16 +120,20 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      ("si a todo"). La vida sale de tu vida máxima por tamaño; los enemigos la hieren; a 0 se
      desmaya; los látigos de domador curan (Beast Whip 6 %, Beastcaller 8 %, la nueva **Wildmend
      Lash** tras Plantera 10 %) y FEED en el Establo la levanta. Compila, 194/194.
-   - **Paso 4 (la Ferocidad y PRIMAL FORM) PROGRAMADO el 2026-12-08, sin jugar, SIN commit
-     (falta el sí del dueño):** la Ferocidad se llena con la sangre de la herida de bestia que abren
+   - **Paso 4 (la Ferocidad y PRIMAL FORM) PROGRAMADO el 2026-12-08, sin jugar, guardado en git
+     (`18b206b`, el dueño: "si hazlo"; sin push):** la Ferocidad se llena con la sangre de la herida de bestia que abren
      las mordidas y con cada presa que muere sangrando; llena, la Q transforma a la líder (dos tras
      Plantera, todas tras Moon Lord): más grande, más fuerte, más rápida, más dura, con el ataque
      de su familia (POUNCE, SWOOP, VOLLEY, FRENZY) y **un aspecto nuevo** (contorno que brilla en su
      color, tinte, estela, aura; lo pidió el dueño). Una sola barra sobre la cabeza. Compila,
      194/194. Detalle: sección 12 del diseño.
-   - Siguiente: **que el dueño juegue los pasos 1 a 4** (los pasos para probar se dieron en la
-     conversación) y, si le gusta, el **paso 5: las criaturas de hardmode** (las 4 de vanilla y las
-     5 mitológicas nuevas, con su forma primal propia).
+   - **Paso 5 (las criaturas de hardmode) PROGRAMADO el 2026-12-08, sin jugar, con commit** (el
+     dueño: "haz todo el beast tamer ya luego lo pruebo", un commit por paso, sin push): solo el
+     Beast Tamer doma el Unicornio, el Pigron y el Basilisco y las cinco nuevas (Grifo, Mantícora,
+     Fénix, Hidra, Dragón estelar), cada una con su IA salvaje, su material, su manjar y su forma
+     primal propia (otro dibujo y otro ataque). La Wyvern, a la fase 2. Compila, 194/194.
+   - Siguiente: los **pasos 6 a 10** (la rama, el equipo, el balance, la simulación y la guía), que
+     Claude diseña y programa seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
 
 ## Esta sesión (2026-12-04)
 
@@ -472,4 +476,22 @@ todo") y el commit del paso 3 (`98aa2f5`). Detalle: sección 12 del diseño.
   se acortaron tres líneas viejas).
 - Pruebas: `BeastTamingSourceSmokeTest` sección "Step 4"; tres pruebas viejas ya no fijan el Rugido
   Primal. Compila sin avisos, 194/194. **Nada se ha jugado, ni en un jugador ni en multijugador.**
-  Sin commit: falta preguntar al dueño.
+  Guardado en git con el sí del dueño ("si hazlo"): `18b206b`, sin push.
+
+### El paso 5 del Beast Tamer: las criaturas de hardmode (2026-12-08)
+
+El dueño: "haz todo el beast tamer ya luego lo pruebo"; un commit por paso sin preguntar, sin
+push; la rama y el equipo los decide Claude; la Wyvern de vanilla a la fase 2. Detalle: sección 12
+del diseño.
+
+- **Solo el Beast Tamer** doma en hardmode: Unicornio, Pigron y Basilisco (vanilla) y cinco
+  criaturas nuevas que aparecen para todos: **Grifo** (Hallow), **Mantícora** (desierto tras un
+  mecánico), **Fénix** (Inframundo tras un mecánico; renace una vez), **Hidra** (jungla tras
+  Plantera; mini-jefe) y **Dragón estelar** (espacio tras Moon Lord). Cada una suelta su material
+  y come solo su **manjar** (olla). Techo de nivel por etapa: 15, 20, 25, 30.
+- **Domadas** disparan (púas, llamas, veneno, estrellas), cambian de dibujo en PRIMAL FORM y atacan
+  a su manera (SKYFALL, abanicos, anillo, cono); el Fénix renace una vez por llamada.
+- Arte nuevo con `tools/gen_mythics.ps1` (5 hojas, 4 disparos, 10 objetos). Textos y CHANGELOG
+  (Workshop 7875 de 7900: se juntaron dos líneas y se quitaron otras dos).
+- Pruebas: `BeastTamingSourceSmokeTest` sección "Step 5". Compila sin avisos, 194/194, `.tmod`
+  armado (852 archivos). **Nada se ha jugado.**

@@ -163,7 +163,7 @@ foreach ($f in ($files | Where-Object { $_.Path -match '\\NPCs\\' })) {
   $m = [regex]::Match($t, "class $n\s*:\s*(\w+)")
   if (-not $m.Success -or $t -match "abstract class $n\b") { continue }
   $base = $m.Groups[1].Value
-  if ($base -ne 'ModNPC' -and $base -ne 'PrototypeBoss') { continue }
+  if ($base -ne 'ModNPC' -and $base -ne 'PrototypeBoss' -and $base -ne 'MythicCreature') { continue }
   # a Prototype that does not override a number keeps PrototypeBoss's (protected virtual int BaseLife => ...)
   $parentText = ($files | Where-Object { $_.Name -eq $base } | Select-Object -First 1).Text
   function Num($a, $b) {
@@ -187,6 +187,7 @@ $titles = [ordered]@{
   'Armor' = 'Armaduras (una fila por pieza)'; 'Armor\Developer' = 'Armadura de desarrollador'
   'Accessories' = 'Accesorios'; 'Accessories\Curses' = 'Accesorios -- maldiciones'
   'Consumables' = 'Consumibles'; 'Materials' = 'Materiales'; 'Souls' = 'Almas'; 'Bosses' = 'Invocadores de jefe'; 'Placeable' = 'Colocables'
+  'Taming' = 'Domado (lo que sueltan las criaturas míticas y sus manjares)'
 }
 $sb = New-Object System.Text.StringBuilder
 $total = 0; foreach ($k in $rows.Keys) { $total += $rows[$k].Count }

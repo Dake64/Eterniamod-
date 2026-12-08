@@ -118,6 +118,25 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   así que en otra pantalla pueden verse un poco a saltos; los números del equipo del Beast Tamer
   (que ahora multiplican la forma) se revisan en el paso 7. La propuesta decía "PRIMAL FORM [Q]",
   pero la barra no escribe la tecla (regla de las barras: el jugador la cambia).
+- **P1 · Las criaturas de hardmode (Beast Tamer, paso 5), sin jugar** (2026-12-08). Mirar: con un
+  Beast Tamer en hardmode, que el Unicornio, el Pigron (los tres colores) y el Basilisco se rindan
+  llevando su comida y se vean bien como invocación (el Unicornio galopa; cuadros leídos de vanilla);
+  que otro Invocador NO pueda rendirlos. Las cinco nuevas: que aparezcan donde y cuando dicen
+  (Grifo: Hallow, más en el cielo; Mantícora: desierto tras un mecánico; Fénix: Inframundo tras
+  un mecánico; Hidra: jungla tras Plantera, rara, una sola; Dragón estelar: espacio tras Moon Lord,
+  una sola), que su IA se vea bien (el Grifo da vueltas y se lanza; la Mantícora carga y dispara 3
+  púas; el Fénix flota, lanza llamas y renace con "REBORN!"; la Hidra camina y escupe de sus tres
+  cabezas; el Dragón da vueltas y echa estrellas), que sus disparos hieran al jugador y a las
+  criaturas domadas, que suelten su material, que el manjar se cocine en la olla y que solo ese
+  manjar las alimente ("bring a Griffin's Delicacy"). Domadas: que disparen (la Mantícora, la
+  Hidra, el Dragón; el Fénix solo en la forma), que en PRIMAL FORM cambien de dibujo y hagan lo
+  suyo (SKYFALL, abanicos, anillo, cono) y que el Fénix renazca una vez por llamada. En
+  multijugador: que los disparos salvajes salgan del servidor y los vean todos. **Riesgos:** el
+  arte es una primera pasada (`tools/gen_mythics.ps1`); la Mantícora usa la IA del Unicornio y la
+  Hidra la de caminar de vanilla (`aiStyle` 26 y 3) con una hoja propia: puede que alguna pose o
+  salto se vea raro; las probabilidades de aparición, las vidas y los daños son provisionales
+  (pasos 8 y 9); el sonido de los disparos salvajes en multijugador solo suena en el servidor (no
+  se oye: se ve el disparo).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el

@@ -1741,6 +1741,76 @@ Mods: {
 					'''
 			}
 
+			GriffinFeather: {
+				DisplayName: Griffin Feather
+				Tooltip: Dropped by the Griffin, in the sky over the Hallow.
+			}
+
+			ManticoreSpine: {
+				DisplayName: Manticore Spine
+				Tooltip: Dropped by the Manticore, in the desert once a mechanical boss has fallen.
+			}
+
+			PhoenixEmber: {
+				DisplayName: Phoenix Ember
+				Tooltip: Dropped by the Phoenix, in the Underworld once a mechanical boss has fallen.
+			}
+
+			HydraScale: {
+				DisplayName: Hydra Scale
+				Tooltip: Dropped by the Hydra, deep in the jungle once Plantera has fallen.
+			}
+
+			StarDragonScale: {
+				DisplayName: Star Dragon Scale
+				Tooltip: Dropped by the Star Dragon, in space once the Moon Lord has fallen.
+			}
+
+			GriffinDelicacy: {
+				DisplayName: Griffin's Delicacy
+				Tooltip:
+					'''
+					The only food a Griffin takes
+					A Beast Tamer feeds it to a subdued Griffin to tame it, or revives one from the Stable
+					'''
+			}
+
+			ManticoreDelicacy: {
+				DisplayName: Manticore's Delicacy
+				Tooltip:
+					'''
+					The only food a Manticore takes
+					A Beast Tamer feeds it to a subdued Manticore to tame it, or revives one from the Stable
+					'''
+			}
+
+			PhoenixDelicacy: {
+				DisplayName: Phoenix's Delicacy
+				Tooltip:
+					'''
+					The only food a Phoenix takes
+					A Beast Tamer feeds it to a subdued Phoenix to tame it, or revives one from the Stable
+					'''
+			}
+
+			HydraDelicacy: {
+				DisplayName: Hydra's Delicacy
+				Tooltip:
+					'''
+					The only food a Hydra takes
+					A Beast Tamer feeds it to a subdued Hydra to tame it, or revives one from the Stable
+					'''
+			}
+
+			StarDragonDelicacy: {
+				DisplayName: Star Dragon's Delicacy
+				Tooltip:
+					'''
+					The only food a Star Dragon takes
+					A Beast Tamer feeds it to a subdued Star Dragon to tame it, or revives one from the Stable
+					'''
+			}
+
 			AlphasLash: {
 				DisplayName: Alpha's Lash
 				Tooltip: The endgame whip. Enormous reach and a crushing tag that turns the pack rabid.
@@ -3106,6 +3176,11 @@ Mods: {
 		NPCs: {
 			Prototype01.DisplayName: Prototype-01
 			Prototype02.DisplayName: Prototype-02
+			Griffin.DisplayName: Griffin
+			Manticore.DisplayName: Manticore
+			Phoenix.DisplayName: Phoenix
+			Hydra.DisplayName: Hydra
+			StarDragon.DisplayName: Star Dragon
 
 			EternalNPC: {
 				DisplayName: Eternal
@@ -3177,6 +3252,10 @@ Mods: {
 			WildmendWhipProjectile.DisplayName: Wildmend Whip Projectile
 			TamedCreatureMinion.DisplayName: Tamed Creature
 			PrimalPounceWave.DisplayName: Primal Pounce Wave
+			ManticoreSpike.DisplayName: Manticore Spike
+			PhoenixFlame.DisplayName: Phoenix Flame
+			HydraVenom.DisplayName: Hydra Venom
+			StarBreath.DisplayName: Star Breath
 			EnergyChainBolt.DisplayName: Energy Chain Bolt
 			EnergyHomingBolt.DisplayName: Energy Homing Bolt
 			EnergyPlasmaBolt.DisplayName: Energy Plasma Bolt

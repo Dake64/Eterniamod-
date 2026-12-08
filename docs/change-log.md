@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-08 - Beast Tamer, paso 5: las criaturas de hardmode (D-053)
+
+- Objetivo: el paso 5 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo";
+  la Wyvern a la fase 2). Detalle en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: nuevos `Content/NPCs/Mythic/` (base `MythicCreature` y Griffin, Manticore,
+  Phoenix, Hydra, StarDragon), `Content/Projectiles/Mythic/` (base `MythicShot` y ManticoreSpike,
+  PhoenixFlame, HydraVenom, StarBreath), `Content/Items/Taming/` (bases `MythicMaterial` y
+  `MythicDelicacy`, cinco materiales y cinco manjares) y `tools/gen_mythics.ps1` (todo su arte).
+  Tocados: `TameSpeciesRegistry.cs` (perezoso; ocho especies nuevas), `TameSpecies.cs` (disparos,
+  SKYFALL, renacer, aspecto primal), `TameDiet.cs` y `TameFood.cs` (los manjares),
+  `TamingRules.cs` (`RebornLife`), `PrimalFormRules.cs` (`SkyfallRadius`),
+  `TamedCreatureMinion.cs` (disparos, SKYFALL, renacer, cuadros primales, `LoadNPC` solo para
+  vanilla), `tools/gen_content_table.ps1`, `en-US.hjson`.
+- Verificacion: compila sin avisos; 194/194 pruebas; `.tmod` armado (852 archivos). Nada jugado.
+- Pendientes/riesgos: ver `PENDIENTES_Y_RIESGOS.md` (P1 paso 5): arte de primera pasada, la IA de
+  vanilla con hojas propias, cifras provisionales.
+
 ## 2026-12-08 - Beast Tamer, paso 4: la Ferocidad y PRIMAL FORM (D-053)
 
 - Objetivo: el paso 4 del Beast Tamer: la Ferocidad se llena con sangre y la Q (PRIMAL FORM)

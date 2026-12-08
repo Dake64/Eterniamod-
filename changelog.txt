@@ -61,6 +61,13 @@
   PRIMAL for 12 s: bigger, 60% stronger, 40% faster, tougher, glowing in its colour, with its
   family's attack -- a POUNCE, a SWOOP, a VOLLEY of stingers or a FRENZY. Two turn after
   Plantera, all after the Moon Lord. It replaces the Primal Roar.
+- HARDMODE CREATURES, for the Beast Tamer alone: the Unicorn, the Pigron, the Basilisk and five
+  mythic creatures new to the world, each with its own drop -- the GRIFFIN (the Hallow's sky; it
+  dives), the MANTICORE (the desert after a mechanical boss; poisoned tail spikes), the PHOENIX
+  (the Underworld after a mechanical boss; reborn once when it dies), the HYDRA (the jungle after
+  Plantera; a three-headed mini-boss) and the STAR DRAGON (space after the Moon Lord; star
+  breath). Each eats only its own DELICACY, cooked at a Cooking Pot. Tamed, they shoot, change
+  their look in the Primal Form and attack their own way. Level ceilings: 15, 20, 25, 30 by stage.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

@@ -2,12 +2,17 @@ using System.Collections.Generic;
 
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Items.Taming;
 
 namespace Eternia.Content.Taming
 {
     // What each diet eats (D-053, docs/beast-tamer-taming.md "Lo que comen"). Every item exists
     // in 1.4.4.9 (ids checked with tools/xnbdump --itemid). A PERFECT meal (a gold critter, a
     // Golden Delight, a Golden Carp) fills the taming bar alone and makes a better tame.
+    // The five mythic creatures of the mod (step 5) eat only their own DELICACY, cooked from
+    // hardmode materials (Content/Items/Taming); a delicacy is never a perfect meal.
     public static class TameFood
     {
         private static readonly int[] Critters =
@@ -81,6 +86,21 @@ namespace Eternia.Content.Taming
                 case TameDiet.Fish:
                     perfect = Contains(PerfectFish, itemType);
                     return perfect || Contains(Fish, itemType);
+
+                case TameDiet.GriffinDelicacy:
+                    return itemType == ModContent.ItemType<GriffinDelicacy>();
+
+                case TameDiet.ManticoreDelicacy:
+                    return itemType == ModContent.ItemType<ManticoreDelicacy>();
+
+                case TameDiet.PhoenixDelicacy:
+                    return itemType == ModContent.ItemType<PhoenixDelicacy>();
+
+                case TameDiet.HydraDelicacy:
+                    return itemType == ModContent.ItemType<HydraDelicacy>();
+
+                case TameDiet.StarDragonDelicacy:
+                    return itemType == ModContent.ItemType<StarDragonDelicacy>();
             }
 
             return false;
@@ -104,6 +124,12 @@ namespace Eternia.Content.Taming
                 {
                     all.UnionWith(list);
                 }
+
+                all.Add(ModContent.ItemType<GriffinDelicacy>());
+                all.Add(ModContent.ItemType<ManticoreDelicacy>());
+                all.Add(ModContent.ItemType<PhoenixDelicacy>());
+                all.Add(ModContent.ItemType<HydraDelicacy>());
+                all.Add(ModContent.ItemType<StarDragonDelicacy>());
 
                 anyFood = all;
             }
@@ -138,6 +164,16 @@ namespace Eternia.Content.Taming
                     return "fruit or mushrooms";
                 case TameDiet.Insects:
                     return "insects";
+                case TameDiet.GriffinDelicacy:
+                    return "a Griffin's Delicacy";
+                case TameDiet.ManticoreDelicacy:
+                    return "a Manticore's Delicacy";
+                case TameDiet.PhoenixDelicacy:
+                    return "a Phoenix's Delicacy";
+                case TameDiet.HydraDelicacy:
+                    return "a Hydra's Delicacy";
+                case TameDiet.StarDragonDelicacy:
+                    return "a Star Dragon's Delicacy";
                 default:
                     return "fish";
             }

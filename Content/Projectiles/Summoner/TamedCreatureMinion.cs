@@ -15,6 +15,7 @@ using Eternia.Content.Globals;
 using Eternia.Content.NPCs;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Mythic;
 using Eternia.Content.Taming;
 
 namespace Eternia.Content.Projectiles.Summoner
@@ -36,6 +37,10 @@ namespace Eternia.Content.Projectiles.Summoner
     // does: walkers POUNCE (a leap that lands in a shockwave, PrimalPounceWave), flyers SWOOP (a
     // straight dash through its prey), the Hornet fires a VOLLEY, the Shark bites in a FRENZY.
     // Its bites open the beast wound that fills Ferocity (CreatureStruck).
+    // HARDMODE (step 5): a mythic creature may also SHOOT as it fights (its species' Shot: the
+    // Manticore's spikes, the Phoenix's flames, the Hydra's venom, the Star Dragon's breath), a
+    // fan of them in its PRIMAL FORM; the Griffin's swoop ends in a SKYFALL; the Phoenix is REBORN
+    // once per call; and the mod's own creatures change LOOK in their form (TameSpecies.PrimalLook).
     public class TamedCreatureMinion : ModProjectile
     {
         private const int LookBias = 1000;
@@ -80,6 +85,10 @@ namespace Eternia.Content.Projectiles.Summoner
         private bool pouncing;
         private int baseWidth;
         private int baseHeight;
+
+        // Step 5: the clock of its own shots, and whether the Phoenix has been reborn this call.
+        private int shotClock;
+        private bool reborn;
 
         public bool Primal => PrimalTicks > 0;
 
@@ -173,6 +182,8 @@ namespace Eternia.Content.Projectiles.Summoner
                     break;
             }
 
+            CreatureShots(player, species, target);
+
             Turn(species, target);
             Animate(species, landed);
 
@@ -232,10 +243,36 @@ namespace Eternia.Content.Projectiles.Summoner
             var taming = player.GetModPlayer<BeastTamingPlayer>();
             TamedCreature creature = taming.FindCreature(CreatureId);
 
-            if (creature != null)
+            if (creature == null)
             {
-                taming.Wound(creature, Projectile, damage);
+                return;
             }
+
+            // The Phoenix (step 5): the first blow that would make it faint, each call, burns it up
+            // and it is reborn with part of its life instead.
+            if (Species is { Reborn: true } && !reborn && damage >= creature.Life(player))
+            {
+                reborn = true;
+                creature.Health = TamingRules.RebornLife;
+                health = creature.Health;
+                Projectile.netUpdate = true;
+                Rebirth();
+                return;
+            }
+
+            taming.Wound(creature, Projectile, damage);
+        }
+
+        // The Phoenix's rebirth, as its owner sees it (the life it gets back rides ExtraAI).
+        private void Rebirth()
+        {
+            Color fire = new Color(255, 150, 50);
+
+            SoundEngine.PlaySound(SoundID.Item74 with { Volume = 0.7f }, Projectile.Center);
+            ParticleBursts.Flash(Projectile.Center, fire, 1, 4, 14);
+            ParticleBursts.Ring(Projectile.Center, fire, 6f, 70f, 22, 2);
+            ParticleBursts.Sparks(Projectile.Center, new Color(255, 210, 100), 16, 6f, 22);
+            CombatText.NewText(Projectile.Hitbox, fire, "REBORN!", true);
         }
 
         // The heaviest blow touching it this tick (0 = none): an enemy's body, as it hurts a
@@ -460,6 +497,12 @@ namespace Eternia.Content.Projectiles.Summoner
                     trail.noGravity = true;
                 }
 
+                // The Griffin's SKYFALL (step 5): its swoop ends in a shockwave where it strikes.
+                if (swoopTimer == 0 && species.Skyfall)
+                {
+                    Shockwave(player, Projectile.Center, PrimalFormRules.SkyfallRadius);
+                }
+
                 return;
             }
 
@@ -551,6 +594,55 @@ namespace Eternia.Content.Projectiles.Summoner
             sting.DamageType = DamageClass.Summon;
         }
 
+        // A mythic creature's own shots (step 5), fired by its owner: one every ShotTicks (none, if it
+        // has no plain shot), and in its PRIMAL FORM a fan of PrimalShots every PrimalShotTicks, each
+        // with the form's strength -- a ring all round it when the fan goes the whole way round. A
+        // shot carries ShotDamage of the creature's damage; its hits do what its bite does.
+        private void CreatureShots(Player player, TameSpecies species, NPC target)
+        {
+            if (species.Shot <= 0 || species.Family == TameFamily.Shooter || Projectile.owner != Main.myPlayer)
+            {
+                return;
+            }
+
+            int every = Primal ? species.PrimalShotTicks : species.ShotTicks;
+
+            if (target == null || every <= 0)
+            {
+                shotClock = 0;
+                return;
+            }
+
+            if (++shotClock < every ||
+                Vector2.DistanceSquared(Projectile.Center, target.Center) > 560f * 560f ||
+                !Collision.CanHitLine(Projectile.Center, 1, 1, target.Center, 1, 1))
+            {
+                return;
+            }
+
+            shotClock = 0;
+
+            Vector2 aim = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * species.ShotSpeed;
+            aim.Y -= species.ShotLift;
+
+            float strength = species.ShotDamage * (Primal ? player.GetModPlayer<BeastTamerPlayer>().FormDamage : 1f);
+            int damage = Math.Max(1, (int)(Projectile.damage * strength));
+            int count = Primal ? Math.Max(1, species.PrimalShots) : 1;
+            bool ring = species.PrimalSpread >= MathHelper.TwoPi - 0.01f;
+
+            for (int i = 0; i < count; i++)
+            {
+                float turn = count == 1 ? 0f
+                    : ring ? MathHelper.TwoPi * i / count
+                    : MathHelper.Lerp(-species.PrimalSpread / 2f, species.PrimalSpread / 2f, i / (float)(count - 1));
+
+                MythicShot.Fire(Projectile.GetSource_FromThis(), Projectile.Center, aim.RotatedBy(turn), species.Shot,
+                    damage, Projectile.knockBack * 0.5f, wild: false);
+            }
+
+            SoundEngine.PlaySound((count > 1 ? SoundID.Item45 : SoundID.Item17) with { Volume = 0.6f }, Projectile.Center);
+        }
+
         private void WalkerAI(Player player, TameSpecies species, NPC target, bool landed, bool blocked)
         {
             float toPlayer = Vector2.Distance(Projectile.Center, player.Center);
@@ -605,7 +697,7 @@ namespace Eternia.Content.Projectiles.Summoner
             if (landed && pouncing)
             {
                 pouncing = false;
-                Land(player);
+                Shockwave(player, Projectile.Bottom - new Vector2(0f, 8f), PrimalFormRules.PounceRadius);
             }
 
             // ...and, on the ground near its prey, it leaps at it every so often.
@@ -670,9 +762,9 @@ namespace Eternia.Content.Projectiles.Summoner
                 : 0;
         }
 
-        // The end of a POUNCE: its owner's client makes the shockwave (a projectile, so every client
-        // sees its ring and the hits are decided where they should be).
-        private void Land(Player player)
+        // The end of a POUNCE (or of the Griffin's SKYFALL): its owner's client makes the shockwave (a
+        // projectile, so every client sees its ring and the hits are decided where they should be).
+        private void Shockwave(Player player, Vector2 at, float radius)
         {
             if (Projectile.owner != Main.myPlayer)
             {
@@ -681,9 +773,9 @@ namespace Eternia.Content.Projectiles.Summoner
 
             int damage = (int)(Projectile.damage * player.GetModPlayer<BeastTamerPlayer>().FormDamage);
 
-            Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Bottom - new Vector2(0f, 8f),
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), at,
                 Vector2.Zero, ModContent.ProjectileType<PrimalPounceWave>(), damage, Projectile.knockBack + 3f,
-                Projectile.owner, SpeciesIndex, CreatureId, PrimalFormRules.PounceRadius);
+                Projectile.owner, SpeciesIndex, CreatureId, radius);
         }
 
         private bool InWater() =>
@@ -947,12 +1039,18 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             int npcType = sample.type;
-            Main.instance.LoadNPC(npcType);
+
+            // A vanilla sheet is loaded on demand; the mod's own creatures are loaded with the mod.
+            if (npcType < NPCID.Count)
+            {
+                Main.instance.LoadNPC(npcType);
+            }
 
             Texture2D texture = TextureAssets.Npc[npcType].Value;
             int frames = Math.Max(1, Main.npcFrameCount[npcType]);
             int frameHeight = texture.Height / frames;
-            int frame = Math.Clamp(Projectile.frame, 0, frames - 1);
+            // The mod's mythic creatures change look in their PRIMAL FORM: the second set of frames.
+            int frame = Math.Clamp(Projectile.frame + (Primal ? species.PrimalLook : 0), 0, frames - 1);
             var source = new Rectangle(0, frame * frameHeight, texture.Width, frameHeight);
 
             Color color = lightColor;

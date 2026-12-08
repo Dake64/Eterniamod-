@@ -448,3 +448,59 @@ provisionales: las fija la simulación (paso 9).
 - **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 4: Ferocity and the PRIMAL FORM";
   `BeastTamerSourceSmokeTest`, `SubclassMechanicsSourceSmokeTest` y `SubclassResourceUISourceSmokeTest`
   ya no fijan el Rugido Primal.
+
+### Paso 5: las criaturas de hardmode (2026-12-08, sin jugar)
+
+El dueño: "haz todo el beast tamer ya luego lo pruebo"; la Wyvern de vanilla, a la fase 2. Las
+cifras son provisionales (pasos 8 y 9).
+
+- **Solo el Beast Tamer** doma en hardmode (`TamerOnly`). El registro se arma al primer uso (ya
+  conoce los NPC y disparos del mod) y solo crece: las ocho van detrás del Hellbat.
+
+  | Especie | De dónde | Familia | Come | Huecos | Daño | Comidas | Techo | Lo suyo |
+  |---|---|---|---|---|---|---|---|---|
+  | Unicornio | vanilla, Hallow | camina | fruta | 1 | 28 | 4 | 15 | galopa (cuadros 9-15) |
+  | Pigron | vanilla, cuevas de hielo (3 colores) | vuela | carne | 1 | 26 | 4 | 15 | |
+  | Basilisco | vanilla, desierto | camina | carne | 1 | 30 | 4 | 15 | |
+  | **Grifo** | nuevo, cielo del Hallow, al empezar hardmode | vuela | su manjar | 1 | 30 | 4 | 15 | forma: SKYFALL |
+  | **Mantícora** | nueva, desierto, tras un mecánico | camina | su manjar | 1 | 40 | 5 | 20 | púas; forma: 5 en abanico; envenena |
+  | **Fénix** | nuevo, Inframundo, tras un mecánico | vuela | su manjar | 1 | 38 | 5 | 20 | quema (Hellfire); renace; forma: anillo de 8 llamas |
+  | **Hidra** | nueva, jungla, tras Plantera; mini-jefe | camina | su manjar | 2 | 90 | 6 | 25 | veneno (Venom); escupe; forma: 3 cabezas |
+  | **Dragón estelar** | nuevo, espacio, tras Moon Lord | vuela | su manjar | 2 | 150 | 6 | 30 | estrellas; forma: cono de 7 |
+
+- **Las criaturas salvajes** (`Content/NPCs/Mythic`, base `MythicCreature`): aparecen para todos
+  (`SpawnChance` por bioma y etapa; la Hidra y el Dragón, una a la vez) y sueltan su material
+  (`Content/Items/Taming`: Griffin Feather, Manticore Spine, Phoenix Ember, Hydra Scale, Star
+  Dragon Scale; el paso 7 hará equipo con ellos). Ninguna es jefe.
+
+  | Criatura | Vida | Defensa | Daño | Cómo pelea |
+  |---|---|---|---|---|
+  | Grifo | 700 | 20 | 55 | da vueltas en lo alto a un lado, se lanza en picado, sube por el otro |
+  | Mantícora | 1800 | 32 | 75 | la IA del Unicornio (carga) y cada 2,5 s tres púas envenenadas |
+  | Fénix | 1500 | 26 | 70 | flota a un lado, tres llamas cada 100 ticks; la primera muerte renace con la mitad ("REBORN!") |
+  | Hidra | 7000 | 40 | 95 | camina (IA de vanilla) y cada 1,5 s sus tres cabezas escupen veneno en arco |
+  | Dragón estelar | 14000 | 60 | 150 | da vueltas amplias; luego se para y echa un chorro de estrellas |
+
+  El servidor decide (estados, disparos); `NPC.ai` viaja con el NPC. Un disparo hostil lleva la
+  mitad de lo que quita (vanilla lo dobla contra un jugador: `GetAttackDamage_ForProjectiles`).
+- **Los disparos** (`Content/Projectiles/Mythic`, base `MythicShot`): uno por criatura, el mismo
+  para la salvaje (`ai[0] = 1`: hostil) y la domada (`ai[0] = 0`: amigo, daño de invocación, "minion
+  shot"; recuerda qué criatura lo disparó y su golpe hace lo de su mordida: veneno o fuego,
+  experiencia y la herida de bestia).
+- **Los manjares** (`MythicDelicacy`, en la olla, `TileID.CookingPots`): Griffin's (pescado
+  cocinado, 6 polvo de hada, 2 almas de vuelo), Manticore's (pescado, 4 mandíbulas de hormiga león,
+  alma de poder), Phoenix's (3 Fireblossom, 2 barras de piedra infernal, alma de terror), Hydra's
+  (2 pescados, 2 barras de clorofita, 5 esporas), Star Dragon's (pescado, 5 estrellas caídas, 2
+  barras de luminita). Ninguno es comida perfecta. `TameDiet` tiene un valor por manjar.
+- **La domada** (`TamedCreatureMinion`): dispara su `Shot` cada `ShotTicks` (el Fénix, solo en la
+  forma) con la mitad de su daño; en PRIMAL FORM, un abanico (`PrimalShots`, `PrimalSpread`; una
+  vuelta entera = anillo) con la fuerza de la forma; el picado del Grifo acaba en **SKYFALL** (onda
+  de 96 px); el Fénix **renace una vez por llamada** (`TamingRules.RebornLife`, 50 %); las cinco
+  nuevas **cambian de dibujo** en la forma (`PrimalLook = 4`: los cuadros 4-7 de su hoja). Las de
+  vanilla solo brillan, como las de antes del Muro.
+- **El arte** (`tools/gen_mythics.ps1`, nuevo): las cinco hojas mirando a la izquierda (4 cuadros
+  de moverse y 4 de la forma, con ojos que brillan, melena en llamas, corazón blanco, crestas rojas,
+  una luz cian por la espalda), los cuatro disparos y los diez objetos.
+- **Pruebas:** `BeastTamingSourceSmokeTest`, nueva sección "Step 5: hardmode"; la regla vieja "nadie
+  es TamerOnly" pasa a "exactamente las ocho de hardmode". La tabla de contenido ya cuenta las
+  criaturas nuevas (`gen_content_table.ps1` conoce `MythicCreature` y la carpeta `Taming`).

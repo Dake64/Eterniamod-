@@ -25,8 +25,10 @@ foreach ($id in "Slime", "DemonEye", "CaveBat", "WallCreeper", "AntlionCharger",
     }
 }
 
-if ($registry -match "TamerOnly = true") {
-    throw "The creatures from before the Wall are tamed by any Summoner (D-053 rule 4): none is TamerOnly."
+# Before the Wall, any Summoner (rule 4); in hardmode (step 5), only the Beast Tamer: the count of
+# TamerOnly entries is exactly the eight hardmode creatures.
+if (([regex]::Matches($registry, "TamerOnly = true")).Count -ne 8) {
+    throw "The eight hardmode creatures (and only they) are the Beast Tamer's alone (D-053 rule 4): TamerOnly."
 }
 
 if ($registry -notmatch "IndexOfType\(" -or $registry -notmatch "only ever append") {
@@ -384,6 +386,66 @@ if (([regex]::Matches($registry, 'AuraColor = new Color\(')).Count -ne ([regex]:
 $wave = Read-File "Content\Projectiles\Summoner\PrimalPounceWave.cs"
 if ($wave -notmatch 'TamedCreatureMinion\.CreatureStruck\(' -or $wave -notmatch 'localNPCHitCooldown = -1' -or $wave -notmatch 'DamageClass\.Summon') {
     throw "The POUNCE's shockwave hits each foe once as the creature's own blow."
+}
+
+# --- Step 5: hardmode (2026-12-08) ----------------------------------------------------------------
+# Only the Beast Tamer tames in hardmode: three vanilla creatures that already look mythic (Unicorn,
+# Pigron, Basilisk) and the mod's five mythic ones, each a wild NPC with its own AI, spawn rules,
+# drop, DELICACY (its only food), art from tools/gen_mythics.ps1, and a PRIMAL look and attack of
+# its own. The Wyvern waits for phase 2. No boss is ever tamed.
+
+foreach ($id in "Unicorn", "Pigron", "Basilisk", "Griffin", "Manticore", "Phoenix", "Hydra", "StarDragon") {
+    if ($registry -notmatch "Id = `"$id`"") { throw "TameSpeciesRegistry should list the hardmode '$id' (step 5)." }
+}
+foreach ($req in 'NPCID\.Unicorn', 'NPCID\.PigronCorruption, NPCID\.PigronCrimson, NPCID\.PigronHallow', 'NPCID\.DesertBeast',
+                 'MaxLevel = 15', 'MaxLevel = 20', 'MaxLevel = 25', 'MaxLevel = 30', 'Skyfall = true', 'Reborn = true',
+                 'PrimalSpread = MathHelper\.TwoPi', 'public static TameSpecies\[\] All => all \?\?= Build\(\);') {
+    if ($registry -notmatch $req) { throw "TameSpeciesRegistry is missing '$req' (step 5)." }
+}
+if ($registry -match 'Wyvern') { throw "The Wyvern is phase 2 (the owner, 2026-12-08)." }
+# The list only grows: the 15 from before the Wall keep their places, the eight come after them.
+if ($registry.IndexOf('Id = "Hellbat"') -gt $registry.IndexOf('Id = "Unicorn"')) { throw "Hardmode species are appended after the Hellbat (the index rides ai[0])." }
+
+$mythics = @{ Griffin = 'GriffinFeather'; Manticore = 'ManticoreSpine'; Phoenix = 'PhoenixEmber'; Hydra = 'HydraScale'; StarDragon = 'StarDragonScale' }
+foreach ($name in $mythics.Keys) {
+    $npc = Read-File "Content\NPCs\Mythic\$name.cs"
+    if ($npc -notmatch "class $name : MythicCreature" -or $npc -notmatch 'public override float SpawnChance\(NPCSpawnInfo spawnInfo\)' -or
+        $npc -notmatch "ModContent\.ItemType<$($mythics[$name])>\(\)") {
+        throw "$name is a wild mythic creature with spawn rules and its own drop."
+    }
+    if ($npc -match 'NPC\.boss = true') { throw "$name is never a boss: bosses are never tamed." }
+    foreach ($png in "Content\NPCs\Mythic\$name.png", "Content\Items\Taming\$($mythics[$name]).png", "Content\Items\Taming\$($name)Delicacy.png") {
+        if (-not (Test-Path (Join-Path $repoRoot $png))) { throw "Missing $png (tools/gen_mythics.ps1)." }
+    }
+    $delicacy = Read-File "Content\Items\Taming\$($name)Delicacy.cs"
+    if ($delicacy -notmatch "class $($name)Delicacy : MythicDelicacy" -or $delicacy -notmatch 'AddTile\(TileID\.CookingPots\)') { throw "$name's delicacy is cooked at a Cooking Pot." }
+    if ($food -notmatch "case TameDiet\.$($name)Delicacy:" -or $food -notmatch "ModContent\.ItemType<$($name)Delicacy>\(\)") { throw "TameFood should feed the $name its delicacy." }
+}
+foreach ($req in 'SpawnChance', 'downedMechBossAny', 'downedPlantBoss', 'downedMoonlord') {
+    $all = (Get-ChildItem (Join-Path $repoRoot "Content\NPCs\Mythic") -Filter *.cs | % { Get-Content -Raw $_.FullName }) -join "`n"
+    if ($all -notmatch $req) { throw "The mythic creatures appear by stage: '$req' is missing." }
+}
+$base = Read-File "Content\NPCs\Mythic\MythicCreature.cs"
+if ($base -notmatch 'Main\.npcFrameCount\[Type\] = MoveFrames \* 2' -or $base -notmatch 'GetAttackDamage_ForProjectiles' -or $base -notmatch 'if \(!Server\)') {
+    throw "A mythic sheet holds its PRIMAL look under its moves, and only the server fires the wild shots."
+}
+$phoenix = Read-File "Content\NPCs\Mythic\Phoenix.cs"
+if ($phoenix -notmatch 'public override bool CheckDead\(\)' -or $phoenix -notmatch 'TamingRules\.RebornLife') { throw "The wild Phoenix is reborn once." }
+
+$shot = Read-File "Content\Projectiles\Mythic\MythicShot.cs"
+foreach ($req in 'public bool Wild => Projectile\.ai\[0\] == 1f', 'Projectile\.hostile = true', 'ProjectileID\.Sets\.MinionShot\[Type\] = true',
+                 'TamedCreatureMinion\.CreatureStruck\(', 'parent\.Entity is Projectile shooter') {
+    if ($shot -notmatch $req) { throw "MythicShot is missing '$req' (one shot for the wild and the tamed creature)." }
+}
+foreach ($req in 'private void CreatureShots\(', 'species\.PrimalShots', 'MythicShot\.Fire\(', 'wild: false',
+                 'species\.Skyfall', 'PrimalFormRules\.SkyfallRadius', 'Species is \{ Reborn: true \}', 'TamingRules\.RebornLife',
+                 'Primal \? species\.PrimalLook : 0', 'if \(npcType < NPCID\.Count\)') {
+    if ($minion -notmatch $req) { throw "TamedCreatureMinion is missing '$req' (step 5: the mythic creatures fight their own way)." }
+}
+
+$gen = Read-File "tools\gen_mythics.ps1"
+foreach ($n in "Griffin", "Manticore", "Phoenix", "Hydra", "StarDragon", "ManticoreSpike", "PhoenixFlame", "HydraVenom", "StarBreath") {
+    if ($gen -notmatch "n='$n'") { throw "tools/gen_mythics.ps1 should draw $n." }
 }
 
 Write-Host "Beast taming source smoke test passed."

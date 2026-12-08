@@ -49,6 +49,9 @@ namespace Eternia.Content.Taming
         public const int PounceTicks = 50;
         public const int PounceRadius = 72;
 
+        // The Griffin's SKYFALL (step 5): its swoop ends in a wider shockwave.
+        public const int SkyfallRadius = 96;
+
         // SWOOP (flyers): how often it dashes, for how long, and how fast.
         public const int SwoopTicks = 70;
         public const int SwoopDashTicks = 18;

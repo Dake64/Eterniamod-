@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**466 objetos y 3 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**476 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -566,10 +566,30 @@ abre ese archivo para saber cuál de las dos.
 | `SoulstoneOre` | Soulstone | EterniaOreItem |  |  |  |  |  | vía SoulstoneOreTile | hecho |
 | `WraithiteOre` | Wraithite | EterniaOreItem |  |  |  |  |  | vía WraithiteOreTile | hecho |
 
-## NPCs y jefes (3)
+## Domado (lo que sueltan las criaturas míticas y sus manjares) (10)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `GriffinDelicacy` | Griffin's Delicacy | MythicDelicacy |  |  |  | LightRed | 1 CookedFish, 6 PixieDust, 2 SoulofFlight @ CookingPots | Receta; vía TameFood | hecho |
+| `GriffinFeather` | Griffin Feather | MythicMaterial |  |  |  | LightRed |  | vía Griffin | hecho |
+| `HydraDelicacy` | Hydra's Delicacy | MythicDelicacy |  |  |  | Lime | 2 CookedFish, 2 ChlorophyteBar, 5 JungleSpores @ CookingPots | Receta; vía TameFood | hecho |
+| `HydraScale` | Hydra Scale | MythicMaterial |  |  |  | Lime |  | vía Hydra | hecho |
+| `ManticoreDelicacy` | Manticore's Delicacy | MythicDelicacy |  |  |  | Pink | 1 CookedFish, 4 AntlionMandible, 1 SoulofMight @ CookingPots | Receta; vía TameFood | hecho |
+| `ManticoreSpine` | Manticore Spine | MythicMaterial |  |  |  | Pink |  | vía Manticore | hecho |
+| `PhoenixDelicacy` | Phoenix's Delicacy | MythicDelicacy |  |  |  | Pink | 3 Fireblossom, 2 HellstoneBar, 1 SoulofFright @ CookingPots | Receta; vía TameFood | hecho |
+| `PhoenixEmber` | Phoenix Ember | MythicMaterial |  |  |  | Pink |  | vía Phoenix | hecho |
+| `StarDragonDelicacy` | Star Dragon's Delicacy | MythicDelicacy |  |  |  | Red | 1 CookedFish, 5 FallenStar, 2 LunarBar @ CookingPots | Receta; vía TameFood | hecho |
+| `StarDragonScale` | Star Dragon Scale | MythicMaterial |  |  |  | Red |  | vía StarDragon | hecho |
+
+## NPCs y jefes (8)
 
 | Clase (código) | Nombre visible | Tipo | Vida | Daño | Defensa | Cómo aparece | Estado |
 |---|---|---|---|---|---|---|---|
 | `EternalNPC` | Eternal | NPC del pueblo | 250 | 10 | 30 |  | hecho |
+| `Griffin` | Griffin | NPC | 700 | 55 | 20 | vía TameSpeciesRegistry | hecho |
+| `Hydra` | Hydra | NPC | 7000 | 95 | 40 | vía TameSpeciesRegistry | hecho |
+| `Manticore` | Manticore | NPC | 1800 | 75 | 32 | vía TameSpeciesRegistry | hecho |
+| `Phoenix` | Phoenix | NPC | 1500 | 70 | 26 | vía TameSpeciesRegistry | hecho |
 | `Prototype01` | Prototype-01 | Jefe | 6000 | 34 | 20 | vía CorruptedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |
 | `Prototype02` | Prototype-02 | Jefe | 24000 | 70 | 34 | vía AwakenedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |
+| `StarDragon` | Star Dragon | NPC | 14000 | 150 | 60 | vía TameSpeciesRegistry | hecho |

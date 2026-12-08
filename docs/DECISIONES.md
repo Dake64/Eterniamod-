@@ -139,6 +139,24 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   x1,6 daño, x1,4 velocidad, x1,5 aguante y el ataque de su familia (POUNCE, SWOOP, VOLLEY, FRENZY);
   brilla en el color de su especie. Se quitaron el Rugido Primal, el daño por tener Ferocidad y los
   +25 por especie nueva. Cifras en `PrimalFormRules`, provisionales.
+  **Hardmode** (paso 5, 2026-12-08; el dueño: "haz todo el beast tamer ya luego lo pruebo" y la
+  Wyvern de vanilla a la fase 2): solo el Beast Tamer doma el **Unicornio, el Pigron y el
+  Basilisco** (vanilla; comen lo de su dieta: fruta, carne, carne, cuatro comidas) y las **cinco
+  criaturas nuevas**, que aparecen para todos y sueltan un material (pluma, espina, ascua, dos
+  escamas; servirán al equipo del paso 7): **Grifo** (cielo del Hallow, al empezar hardmode; cae en
+  picado), **Mantícora** (desierto, tras un mecánico; carga como el Unicornio y dispara púas
+  envenenadas), **Fénix** (Inframundo, tras un mecánico; llamas, y renace una vez con la mitad de
+  la vida), **Hidra** (jungla, tras Plantera; mini-jefe de 7000 de vida, una a la vez, tres cabezas
+  que escupen veneno; la doma más difícil: seis manjares) y **Dragón estelar** (el espacio, tras
+  Moon Lord; una a la vez; aliento de estrellas). Cada una come solo **su manjar**, que se cocina
+  en la olla con materiales de su etapa (cualquiera lo cocina; solo el Beast Tamer doma con él).
+  Domadas: disparan mientras pelean (`TameSpecies.Shot`; el Fénix solo en la forma), en PRIMAL
+  FORM **cambian de dibujo** (la hoja trae 4 cuadros más, encendidos) y atacan a su manera: el
+  picado del Grifo acaba en **SKYFALL** (una onda), la Mantícora y la Hidra disparan un abanico
+  (5 púas, 3 cabezas), el Fénix un anillo de 8 llamas y **renace una vez por llamada**, el Dragón
+  estelar un cono de 7 estrellas. **Techo de nivel por etapa:** 10 antes del Muro, 15 al empezar
+  hardmode, 20 tras los mecánicos, 25 tras Plantera, 30 tras Moon Lord. Daños y vidas,
+  provisionales (pasos 8 y 9). Arte: `tools/gen_mythics.ps1`.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques
