@@ -102,7 +102,7 @@ foreach ($token in @("public int DockTicks", "public int RebootTicks", "public v
                      "AssembleRules.ArmOffset", "public override bool OnTileCollide(Vector2 oldVelocity) => false")) {
     if ($dock -notmatch [regex]::Escape($token)) { throw "DroneMinion should dock, aim its arm and reboot ('$token')." }
 }
-foreach ($kind in @("Scout", "Repeater", "Tesla", "Plasma", "Rail", "Omega")) {
+foreach ($kind in @("Scout", "Repeater", "Tesla", "Plasma", "Rail", "Missile", "Omega")) {
     $dsrc = Read-File "Content\Projectiles\Summoner\${kind}Drone.cs"
     if ($dsrc -notmatch "public override SuitKind Suit => SuitKind\.$kind;") { throw "${kind}Drone should build the $kind suit." }
 }
@@ -114,14 +114,15 @@ if ($kinds -notmatch "Scout = 1" -or $kinds -notmatch "Missile = 6" -or $kinds -
 }
 
 $weapon = Read-File "Content\Tech\SuitWeapon.cs"
-foreach ($token in @("case SuitKind.Repeater:", "case SuitKind.Tesla:", "case SuitKind.Plasma:", "case SuitKind.Omega:",
+foreach ($token in @("case SuitKind.Repeater:", "case SuitKind.Tesla:", "case SuitKind.Plasma:", "case SuitKind.Omega:", "case SuitKind.Missile:",
+                     "ProjectileType<DroneMissile>()", "AssembleRules.MissileSalvo", "AssembleRules.MissileRetortKnockback",
                      "ProjectileType<SuitBolt>()", "ProjectileType<TeslaArc>()", "ProjectileType<PlasmaOrb>()", "ProjectileType<RailBeam>()",
                      "AssembleRules.RailChargeTicks", "AssembleRules.RepeaterSpinUpTicks", "AssembleRules.SuitPower", "drone.DamagePerSecond(player)",
                      "public static void Retort(")) {
     if ($weapon -notmatch [regex]::Escape($token)) { throw "SuitWeapon should fire each suit its own way, with the fleet's power ('$token')." }
 }
 
-foreach ($p in @("SuitBolt", "TeslaArc", "PlasmaOrb", "RailBeam")) {
+foreach ($p in @("SuitBolt", "TeslaArc", "PlasmaOrb", "RailBeam", "DroneMissile")) {
     $src = Read-File "Content\Projectiles\Summoner\$p.cs"
     if ($src -notmatch "class $p\s*:\s*ModProjectile" -or $src -notmatch "DamageClass\.Summon" -or $src -notmatch "ProjectileID\.Sets\.MinionShot\[Type\] = true") {
         throw "$p should be a summon shot (summon damage, a minion shot: the whip's tag counts)."
@@ -131,6 +132,22 @@ if ((Read-File "Content\Projectiles\Summoner\TeslaArc.cs") -notmatch "BuffType<E
     (Read-File "Content\Projectiles\Summoner\PlasmaOrb.cs") -notmatch "BuffID\.OnFire" -or
     (Read-File "Content\Projectiles\Summoner\PlasmaOrb.cs") -notmatch "Projectile\.Resize\(AssembleRules\.PlasmaBlast") {
     throw "The Tesla's arc electrifies and the Plasma's ball bursts and burns."
+}
+
+# --- The Missile Drone (step 3): after Plantera, missiles that seek and burst -----------------
+$missile = Read-File "Content\Projectiles\Summoner\DroneMissile.cs"
+foreach ($token in @("npc.CanBeChasedBy(Projectile)", "AssembleRules.MissileTurn", "Projectile.Resize(", "AssembleRules.MissileRetortBlast",
+                     "modifiers.HitDirectionOverride")) {
+    if ($missile -notmatch [regex]::Escape($token)) { throw "DroneMissile should seek, burst and throw what it catches away ('$token')." }
+}
+if ((Read-File "Content\Projectiles\Summoner\MissileDrone.cs") -notmatch "ShotType => ModContent\.ProjectileType<DroneMissile>\(\)") {
+    throw "MissileDrone should fire missiles, not the drones' bolt."
+}
+if ((Read-File "Content\Items\Weapons\Summoner\MissileDroneKit.cs") -notmatch "ItemID\.Ectoplasm") {
+    throw "MissileDroneKit should need Ectoplasm: it comes after Plantera."
+}
+if ($player -notmatch [regex]::Escape("proj.type == ModContent.ProjectileType<DroneMissile>() && proj.ai[0] == 0f")) {
+    throw "The Missile Drone's missiles should knock scrap off what they hit, like the drones' bolts (the suit's do not)."
 }
 
 foreach ($token in @("AssembleRules.MoveBonus(Suit)", "AssembleRules.ScoutJumpBoost", "AssembleRules.PlateBonus(Suit)",
@@ -183,7 +200,7 @@ foreach ($c in $components) {
 $kits = @{
     "ScoutDroneKit" = "ScoutDrone"; "RepeaterDroneKit" = "RepeaterDrone";
     "TeslaDroneKit" = "TeslaDrone"; "PlasmaDroneKit" = "PlasmaDrone";
-    "RailDroneKit" = "RailDrone"; "OmegaDroneKit" = "OmegaDrone"
+    "RailDroneKit" = "RailDrone"; "MissileDroneKit" = "MissileDrone"; "OmegaDroneKit" = "OmegaDrone"
 }
 
 foreach ($kit in $kits.Keys) {

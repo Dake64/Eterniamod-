@@ -172,6 +172,18 @@ $creatures = @(
       Ellipse $g 12.4 (8.4+$bob) 2.8 2.6 'plasma'
       Ellipse $g 12.6 (8.4+$bob) 1.3 1.2 'hot'
       Px $g 4 (7.6+$bob) 'led'; Px $g 6 (7.6+$bob) 'led' } },
+ @{ n='MissileDrone'; dir=$summ; w=19; h=15; outline='181C12'   # post-Plantera (D-054, step 3): a launcher pod of two missiles under an olive hull
+    pal=@{ hull=(Tone '5E6A4C'); dark='252A1C'; rotor='A0A898'; rack=(Tone '4A5238'); missile=(Tone 'C8CCB8' 0.25 0.3); tip='F05A30'; led=@('FF6A30','FFB080','FF6A30','C03A18'); flame=@('','FFD060','','FFD060') }; noRim=@('rotor','led','flame','tip')
+    draw={ param($g,$f)
+      $bob=$hover[$f]*0.5; $spin=@(0,1,2,1)[$f]
+      Seg $g 7.5 (2.6+$bob) 7.5 (4.4+$bob) 1.0 'dark'
+      Seg $g (2.4+$spin*0.6) (2.2+$bob) (12.6-$spin*0.6) (2.2+$bob) 1.0 'rotor'
+      Ellipse $g 7.5 (7.2+$bob) 5 2.6 'hull'
+      Box $g 4 (9.6+$bob) 11 (10.6+$bob) 'rack'
+      Box $g 3 (11+$bob) 14 (12.6+$bob) 'missile'; Px $g 15 (11.4+$bob) 'tip'; Px $g 15 (12.2+$bob) 'tip'; Px $g 16 (11.8+$bob) 'tip'
+      Seg $g 3.4 (11+$bob) 3.4 (12.6+$bob) 0.8 'rack'; Seg $g 8 (11+$bob) 8 (12.6+$bob) 0.8 'rack'
+      if ($f % 2 -eq 1) { Px $g 2.2 (11.8+$bob) 'flame' }
+      Px $g 10 (6.6+$bob) 'led' } },
  @{ n='OmegaDrone'; dir=$summ; w=20; h=18; outline='0E0E14'
     pal=@{ hull=(Tone '2E2E38' 0.3 0.4); gold=(Tone 'E0B040'); dark='141418'; rotor='C0C0C8'; led=@('60F0FF','B0FFFF','60F0FF','2090B0'); flash=@('FFFFFF','','FFFFFF','') }; noRim=@('rotor','led','flash')
     draw={ param($g,$f)
@@ -288,7 +300,9 @@ Write-Host ("  {0,-24} {1}x{2}" -f 'DroneLaser',$bolt.Width,$bolt.Height)
 #              pointing UP like the drones' bolt (it turns by velocity + PiOver2);
 #   TeslaArc   the Tesla gauntlet's arc: a jagged spark, a new zigzag every frame;
 #   PlasmaOrb  the Plasma cannon's ball: a magenta shell whose hot core swells and shrinks;
-#   RailBeam   the Rail arm's beam: a long needle pointing UP, its core running the length of it.
+#   RailBeam   the Rail arm's beam: a long needle pointing UP, its core running the length of it;
+#   DroneMissile  the Missile Drone's (and the Missile suit's) rocket pointing UP: an orange nose,
+#              an olive body with a band, two fins, its flame flickering. Its own colours (not tinted).
 function Save-Shot($name, $frames) {
   $sheet = Stack $frames
   SavePng $sheet (Join-Path $summ "$name.png")
@@ -337,6 +351,20 @@ for ($f=0;$f -lt 4;$f++) {
   $frames += ,(Finish $g @{ edge='B8D0FF'; core='FFFFFF' } '4A68C8' @('core'))
 }
 Save-Shot 'RailBeam' $frames
+
+$frames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 8 15
+  $fl = @(0,1.2,0.5,1.6)[$f]
+  Poly $g @(4,0,6.2,3.4,1.8,3.4) 'tip'
+  Box $g 2 3.2 6 9.6 'body'
+  Seg $g 2.2 6 5.8 6 0.9 'band'
+  Poly $g @(2,7,0.2,11,2,10.2) 'fin'; Poly $g @(6,7,7.8,11,6,10.2) 'fin'
+  Box $g 3 9.6 5 10.6 'dark'
+  Poly $g @(2.8,10.8,5.2,10.8,4,(12.6+$fl)) 'flame'; Px $g 4 11.2 'hot'
+  $frames += ,(Finish $g @{ tip='F05A30'; body=(Tone 'C8CCB8' 0.25 0.3); band='5E6A4C'; fin=(Tone '6E7A58'); dark='2A2E24'; flame='FFB040'; hot='FFF0A0' } '20241A' @('flame','hot','tip'))
+}
+Save-Shot 'DroneMissile' $frames
 
 # ---- the Tech Summoner's SCRAP (D-054, 2026-12-09): the pieces the drones' shots knock off what
 # they hit, lying on the ground for their engineer alone to pick up (Content\Tech\ScrapSystem). Three

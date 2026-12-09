@@ -70,6 +70,9 @@ namespace Eternia.Content.Tech
         // turn), aiming at the cursor, and where the suit's weapon fires from.
         public static readonly Vector2 ArmOffset = new Vector2(13f, -4f);
 
+        // The shoulder: the drone in body slot 2 sits here, and the Missile suit's salvo leaves from it.
+        public static readonly Vector2 ShoulderOffset = new Vector2(9f, -14f);
+
         // --- The suit's weapon (step 2) ----------------------------------------------------------
         //
         // The weapon is the suit's, but its power is the whole fleet's: the damage a second the docked
@@ -85,6 +88,7 @@ namespace Eternia.Content.Tech
             SuitKind.Tesla => 24,
             SuitKind.Plasma => 36,
             SuitKind.Rail => RailChargeTicks,
+            SuitKind.Missile => MissileCadence,
             SuitKind.Omega => 30,
             _ => 12,
         };
@@ -97,6 +101,8 @@ namespace Eternia.Content.Tech
             SuitKind.Rail => RailChargeTicks / 60f * 1.15f,
             // A burst of OmegaBurst shots shares the cadence.
             SuitKind.Omega => 30f / 60f / OmegaBurst,
+            // A salvo of MissileSalvo missiles shares the cadence.
+            SuitKind.Missile => MissileCadence / 60f / MissileSalvo,
             _ => Cadence(kind) / 60f,
         };
 
@@ -119,6 +125,20 @@ namespace Eternia.Content.Tech
 
         // The Plasma's ball bursts this wide (pixels across) and sets what it catches ablaze.
         public const int PlasmaBlast = 120;
+
+        // The Missile (step 3): the suit's shoulder fires a fan of MissileSalvo missiles every
+        // MissileCadence ticks. A missile seeks the nearest foe within MissileSeekRange, turning
+        // MissileTurn of the way a tick and speeding up to MissileTopSpeed, and bursts this wide
+        // (pixels across): a drone's small, the suit's bigger. Every blast throws what it catches
+        // away from its heart.
+        public const int MissileCadence = 45;
+        public const int MissileSalvo = 3;
+        public const float MissileFan = 0.35f;
+        public const float MissileSeekRange = 480f;
+        public const float MissileTurn = 0.12f;
+        public const float MissileTopSpeed = 15f;
+        public const int DroneMissileBlast = 64;
+        public const int MissileBlast = 96;
 
         // --- The suit's armour (step 2) -------------------------------------------------------------
 
@@ -150,6 +170,11 @@ namespace Eternia.Content.Tech
         // at most once every RetortTicks.
         public const float RetortShare = 0.75f;
         public const int RetortTicks = 30;
+
+        // The Missile's plates burst when struck: a blast this wide around you that throws everything
+        // in it away, hard.
+        public const int MissileRetortBlast = 220;
+        public const float MissileRetortKnockback = 11f;
 
         // The glow a docked drone wears, and its suit's colour.
         public static Color SuitColor(SuitKind kind) => kind switch

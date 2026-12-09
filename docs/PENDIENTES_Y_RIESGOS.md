@@ -182,7 +182,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   **En multijugador nunca se ha probado** (el otro jugador debe ver los drones pegados, y no la
   chatarra). Riesgo: si el dueño cambia de arma en medio del traje o abre el inventario, que nada
   se dispare sin querer.
-- **P1 · Los seis trajes (Tech Summoner, paso 2), sin jugar** (2026-12-09). Mirar, traje por traje (con
+- **P1 · Los siete trajes (Tech Summoner, pasos 2 y 3), sin jugar** (2026-12-09). El MISSILE
+  (paso 3): fabricar el kit tras Plantera; que el dron dispare misiles que buscan y explotan y
+  empujan hacia fuera; con su traje, el abanico de tres desde el hombro, y que al golpearte con el
+  cuerpo un enemigo las placas estallen y alejen a todo lo de alrededor. Mirar, traje por traje (con
   varios drones del mismo tipo fuera; el traje es el del tipo que más tienes): que el arma salga
   del brazo hacia el cursor y el dron del brazo apunte; el Scout tuerce un poco; la minigun acelera
   al mantener y frena al soltar; el arco Tesla salta y electrifica; la bola de plasma estalla al

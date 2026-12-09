@@ -19,6 +19,10 @@ namespace Eternia.Content.Projectiles.Summoner
     {
         private bool Bursting => Projectile.ai[1] >= 2f;
 
+        // The burst's flash and sound, once on every client (the owner bursts it; the others learn it
+        // from ai[1]).
+        private bool shown;
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -49,6 +53,11 @@ namespace Eternia.Content.Projectiles.Summoner
 
             if (Bursting)
             {
+                if (!shown)
+                {
+                    Show();
+                }
+
                 return;
             }
 
@@ -71,7 +80,12 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.tileCollide = false;
             Projectile.Resize(AssembleRules.PlasmaBlast, AssembleRules.PlasmaBlast);
             Projectile.timeLeft = 3;
+            Show();
+        }
 
+        private void Show()
+        {
+            shown = true;
             SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.6f, Pitch = 0.3f }, Projectile.Center);
             ParticleBursts.Flash(Projectile.Center, AssembleRules.SuitColor(SuitKind.Plasma), 2, 6, 14);
             ParticleBursts.Sparks(Projectile.Center, new Color(255, 150, 90), 10, 4f, 18);

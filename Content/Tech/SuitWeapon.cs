@@ -21,6 +21,7 @@ namespace Eternia.Content.Tech
     //   Tesla     a gauntlet: an arc that leaps between four foes and electrifies them;
     //   Plasma    a cannon: slow balls that burst and set what they catch on fire;
     //   Rail      a railgun arm: hold and it charges, full it fires a beam through the whole line;
+    //   Missile   a shoulder launcher: a fan of three missiles that seek and burst;
     //   Omega     a matrix: bursts of three shots that pierce and electrify.
     // Its power is the whole fleet's (AssembleRules.SuitPower): every drone stuck to you counts.
     // Everything here runs on the suit's owner's client; its shots are ordinary projectiles.
@@ -29,6 +30,10 @@ namespace Eternia.Content.Tech
         // Where the arm is: the drone in body slot 0 sits here, and the shots leave from it.
         public static Vector2 Muzzle(Player player) =>
             player.MountedCenter + new Vector2(AssembleRules.ArmOffset.X * player.direction, AssembleRules.ArmOffset.Y + player.gfxOffY);
+
+        // Where the shoulder is: the Missile's salvo leaves from it.
+        public static Vector2 Shoulder(Player player) =>
+            player.MountedCenter + new Vector2(AssembleRules.ShoulderOffset.X * player.direction, AssembleRules.ShoulderOffset.Y + player.gfxOffY);
 
         public static void Update(Player player, TechSummonerPlayer tech)
         {
@@ -101,6 +106,10 @@ namespace Eternia.Content.Tech
                     tech.BurstGap = 1;
                     break;
 
+                case SuitKind.Missile:
+                    Salvo(player, tech);
+                    break;
+
                 default:
                     Shoot(player, tech, SuitKind.Scout, ModContent.ProjectileType<SuitBolt>(), 14f, 0f);
                     SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, player.Center);
@@ -136,6 +145,25 @@ namespace Eternia.Content.Tech
             Shoot(player, tech, SuitKind.Rail, ModContent.ProjectileType<RailBeam>(), 16f, 0f);
             SoundEngine.PlaySound(SoundID.Item72 with { Volume = 0.8f }, player.Center);
             ParticleBursts.Flash(muzzle, AssembleRules.SuitColor(SuitKind.Rail), 1, 4, 12);
+        }
+
+        // The Missile's shoulder launcher: a fan of missiles toward the cursor, each seeking its own foe.
+        private static void Salvo(Player player, TechSummonerPlayer tech)
+        {
+            Vector2 from = Shoulder(player);
+            Vector2 aim = (Main.MouseWorld - from).SafeNormalize(Vector2.UnitX * player.direction);
+            int damage = ShotDamage(player, tech, SuitKind.Missile);
+            float knockback = FleetKnockback(player);
+
+            for (int i = 0; i < AssembleRules.MissileSalvo; i++)
+            {
+                float turn = (i - (AssembleRules.MissileSalvo - 1) / 2f) * AssembleRules.MissileFan;
+                Projectile.NewProjectile(player.GetSource_FromThis(), from, aim.RotatedBy(turn) * 8f,
+                    ModContent.ProjectileType<DroneMissile>(), damage, knockback, player.whoAmI, (int)SuitKind.Missile);
+            }
+
+            SoundEngine.PlaySound(SoundID.Item61 with { Volume = 0.6f }, player.Center);
+            ParticleBursts.Puff(from, new Color(120, 120, 120), 4, 30);
         }
 
         private static void Shoot(Player player, TechSummonerPlayer tech, SuitKind kind, int type, float speed, float spread)
@@ -187,7 +215,8 @@ namespace Eternia.Content.Tech
             return 2f;
         }
 
-        // What strikes you answers to the plates: the Tesla's shock it, the Plasma's burn it.
+        // What strikes you answers to the plates: the Tesla's shock it, the Plasma's burn it, the
+        // Missile's burst around you and throw everything near you away.
         public static void Retort(Player player, TechSummonerPlayer tech, int npcIndex)
         {
             if (tech.RetortCooldown > 0 || npcIndex < 0 || npcIndex >= Main.maxNPCs)
@@ -214,6 +243,13 @@ namespace Eternia.Content.Tech
                 int damage = (int)(ShotDamage(player, tech, SuitKind.Plasma) * AssembleRules.RetortShare);
                 Projectile.NewProjectile(player.GetSource_FromThis(), attacker.Center, Vector2.Zero,
                     ModContent.ProjectileType<PlasmaOrb>(), Math.Max(1, damage), 2f, player.whoAmI, 0f, 1f);
+            }
+            else if (tech.Suit == SuitKind.Missile)
+            {
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Missile) * AssembleRules.RetortShare);
+                Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero,
+                    ModContent.ProjectileType<DroneMissile>(), Math.Max(1, damage), AssembleRules.MissileRetortKnockback,
+                    player.whoAmI, (int)SuitKind.Missile, 1f);
             }
             else
             {

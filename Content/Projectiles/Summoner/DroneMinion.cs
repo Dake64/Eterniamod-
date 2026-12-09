@@ -51,7 +51,7 @@ namespace Eternia.Content.Projectiles.Summoner
         // the legs and over the head.
         private static readonly Vector2[] BodySlots =
         {
-            AssembleRules.ArmOffset, new Vector2(-10f, -12f), new Vector2(9f, -14f), new Vector2(-12f, 4f),
+            AssembleRules.ArmOffset, new Vector2(-10f, -12f), AssembleRules.ShoulderOffset, new Vector2(-12f, 4f),
             new Vector2(0f, -2f), new Vector2(-6f, 16f), new Vector2(6f, 16f), new Vector2(0f, -24f),
         };
 

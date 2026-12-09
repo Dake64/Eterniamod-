@@ -118,6 +118,9 @@
   whole line; the heaviest plates (half again as thick), 15% slower. OMEGA: bursts of three shots
   that pierce and electrify; plates 30% thicker, 15% faster. The drones sit on your body with a
   glow of their colour, and the one on your arm aims with you.
+- The MISSILE DRONE, after Plantera (Chlorophyte and Ectoplasm): missiles that seek the nearest
+  foe and burst, throwing back what they catch. Its suit is a SHOULDER LAUNCHER, a fan of three
+  seeking missiles; its plates burst when something strikes you, throwing back all around you.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

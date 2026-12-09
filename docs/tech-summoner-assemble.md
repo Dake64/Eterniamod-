@@ -208,3 +208,27 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   `ProjectileSpriteSourceSmokeTest` (los dardos, en su lista de dardos).
 - **Pruebas:** `TechSummonerSourceSmokeTest` vigila los tipos, las armas, los proyectiles (daño de
   invocación y `MinionShot`) y los regalos de cada armadura. 197/197.
+
+### Paso 3 — El Missile Drone (2026-12-09)
+
+- **El kit:** `MissileDroneKit` (54 de daño, rareza Lime, 15 de maná). Receta: 5 chasis, 4 servos,
+  4 chips, 10 baterías, 8 lingotes de clorofita y **6 de ectoplasma** (lo que lo deja tras
+  Plantera), en el yunque de mithril.
+- **El dron:** `MissileDrone`, un misil cada 52 ticks (unos 62 de daño por segundo a un solo
+  enemigo, más la explosión: entre el Rail, 46, y el Omega, 160; lo ajusta el paso 8).
+- **El misil:** `DroneMissile`. Sale lento y acelera hasta 15; busca al enemigo más cercano a 480 px
+  (`CanBeChasedBy`), girando un 12 % por tick. Explota al tocar a un enemigo o una pared, o al
+  acabar su vuelo: 64 px el del dron, 96 el del traje. **Toda explosión empuja hacia fuera**
+  (`HitDirectionOverride`: lejos del centro, venga de donde venga el misil). Sus misiles sueltan
+  chatarra como los rayos de los drones (los del traje no).
+- **El traje:** lanzamisiles de **hombro** (sale del sitio 2 del cuerpo,
+  `AssembleRules.ShoulderOffset`): un abanico de 3 misiles cada 45 ticks que buscan cada uno su
+  enemigo. **Su armadura:** cuando algo te golpea con su cuerpo, las placas estallan a tu
+  alrededor (220 px) con el 75 % de un misil y **empujan lejos** a todo lo que te rodea (empuje 11);
+  como las demás respuestas, como mucho cada 30 ticks.
+- **Multijugador:** la explosión de un misil (y la de la bola de plasma) se ve también en la
+  pantalla de los demás: el que no la causó la descubre por `ai[1]` y la dibuja con su tamaño.
+- **Arte:** `gen_summons.ps1` dibuja el dron (casco oliva, un portamisiles con dos misiles de punta
+  naranja) y el cohete (nariz naranja, cuerpo con banda, aletas y llama de 4 cuadros);
+  `gen_items.ps1`, el icono del kit (paleta "Missile"). El revisor no da avisos.
+- **Textos:** el kit, el dron y el misil en `en-US.hjson`.

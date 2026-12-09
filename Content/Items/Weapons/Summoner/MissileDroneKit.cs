@@ -1,0 +1,31 @@
+using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Items.Materials;
+using Eternia.Content.Projectiles.Summoner;
+
+namespace Eternia.Content.Items.Weapons.Summoner
+{
+    // Post-Plantera assembly (D-054, step 3): a launcher platform whose missiles seek and burst. The
+    // Ectoplasm keeps it behind Plantera, between the Rail and the Omega.
+    public class MissileDroneKit : DroneKit
+    {
+        protected override int DroneType => ModContent.ProjectileType<MissileDrone>();
+
+        public override void SetDefaults() =>
+            SetKitDefaults(54, 30, ItemRarityID.Lime, mana: 15);
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<DroneChassis>(5)
+                .AddIngredient<ServoCore>(4)
+                .AddIngredient<CommandChip>(4)
+                .AddIngredient<AncientBattery>(10)
+                .AddIngredient(ItemID.ChlorophyteBar, 8)
+                .AddIngredient(ItemID.Ectoplasm, 6)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
+        }
+    }
+}

@@ -79,12 +79,13 @@ STATE OF THE MOD (0.10) -- what works, honestly
   through a full two-client test.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
   and its shop, the Boss Codex and both Prototype bosses are playtested and work.
-- Every sprite is the mod's own. Saves are versioned and migrate across updates. With Boss
+- Every sprite is the mod's own. Saves migrate across updates. With Boss
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
 0.10 (2026-12-07)
-- The TECH SUMMONER rebuilding: drones drop SCRAP; full, ASSEMBLE wears them as a suit.
+- The TECH SUMMONER rebuilding: drones drop SCRAP; ASSEMBLE wears them, a suit per kind;
+  a MISSILE DRONE.
 - The BEAST TAMER finished (eleven subclasses ready): lash a weakened creature with its food in
   your bag and it lies SUBDUED; feed it and it joins your STABLE (names, levels, life). 23 kinds,
   five of them new mythic beasts (GRIFFIN, MANTICORE, PHOENIX, HYDRA, STAR DRAGON). Tamer whips

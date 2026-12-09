@@ -1860,6 +1860,11 @@ Mods: {
 				Tooltip: A long-range sniper platform. Its railshots pierce a whole line.
 			}
 
+			MissileDroneKit: {
+				DisplayName: Missile Drone Kit
+				Tooltip: A launcher platform. Its missiles seek the nearest foe and burst, throwing back what they catch.
+			}
+
 			OmegaDroneKit: {
 				DisplayName: Omega Drone Kit
 				Tooltip:
@@ -3306,6 +3311,8 @@ Mods: {
 			TeslaDrone.DisplayName: Tesla Drone
 			PlasmaDrone.DisplayName: Plasma Drone
 			RailDrone.DisplayName: Rail Drone
+			MissileDrone.DisplayName: Missile Drone
+			DroneMissile.DisplayName: Drone Missile
 			OmegaDrone.DisplayName: Omega Drone
 			LeatherWhipProjectile.DisplayName: Leather Whip Projectile
 			ThornWhipProjectile.DisplayName: Thorn Whip Projectile

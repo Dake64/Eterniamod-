@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**484 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**485 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -188,7 +188,7 @@ abre ese archivo para saber cuál de las dos.
 | `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
 | `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |
 
-## Armas -- Invocador (48)
+## Armas -- Invocador (49)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -209,6 +209,7 @@ abre ese archivo para saber cuál de las dos.
 | `LeatherLash` | Leather Lash | SummonerWhip | 15 | 28 |  | Blue | 8 Leather, 6 IronBar (grupo) @ Anvils | Receta | hecho |
 | `LegionLash` | Legion Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `LichGrimoire` | Lich Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `MissileDroneKit` | Missile Drone Kit | DroneKit | 54 | 30 |  | Lime | 5 DroneChassis, 4 ServoCore, 4 CommandChip, 10 AncientBattery, 8 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
 | `MoltenLash` | Molten Lash | SummonerWhip | 40 | 24 |  | LightRed | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `NullsteelLash` | Nullsteel Lash | ModItem | 40 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
 | `OmegaDroneKit` | Omega Drone Kit | DroneKit | 64 | 30 |  | Red | 6 DroneChassis, 5 ServoCore, 5 CommandChip, 15 AncientBattery, 10 LunarBar @ LunarCraftingStation | Receta | hecho |

@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Tech Summoner, paso 3: el Missile Drone (D-054)
+
+- Objetivo: el séptimo dron, tras Plantera, y su traje.
+- Archivos principales: `Content/Items/Weapons/Summoner/MissileDroneKit.cs`,
+  `Content/Projectiles/Summoner/MissileDrone.cs` y `DroneMissile.cs` (nuevos, con su `.png`),
+  `AssembleRules.cs`, `SuitWeapon.cs`, `TechSummonerPlayer.cs`, `DroneMinion.cs`, `PlasmaOrb.cs`,
+  `tools/gen_summons.ps1`, `tools/gen_items.ps1`, `en-US.hjson` y tres pruebas.
+- Cambios: el kit (clorofita y ectoplasma); misiles que buscan, aceleran y explotan empujando hacia
+  fuera; el traje lanza un abanico de tres desde el hombro y sus placas estallan al recibir un golpe
+  de cuerpo; las explosiones del misil y de la bola de plasma se ven en todos los clientes.
+  Detalle: `docs/tech-summoner-assemble.md` §9, paso 3.
+- Verificacion: compila sin avisos nuevos; 197/197 pruebas; el revisor de sprites sin avisos. No se
+  probó dentro del juego.
+- Pendientes/riesgos: el daño exacto (paso 8 y la simulación del paso 9); multijugador sin probar.
+
 ## 2026-12-09 - Tech Summoner, paso 2: los siete trajes (D-054)
 
 - Objetivo: que cada tipo de dron dé su traje, con su arma y su armadura (seis ya; el Missile, en

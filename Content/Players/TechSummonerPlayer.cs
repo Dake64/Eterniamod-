@@ -25,7 +25,8 @@ namespace Eternia.Content.Players
     // fires its weapon at the cursor (SuitWeapon: each suit fires its own way, with the whole
     // fleet's power); what you held waits. Each suit's armour has a gift of its own: the Scout's is
     // light and quick, the Repeater's still gathers scrap, the Tesla's shocks and the Plasma's burns
-    // whoever strikes you, the Rail's is heavy, the Omega's thick and quick. It ends when its time runs out, when the
+    // whoever strikes you, the Rail's is heavy, the Missile's bursts and throws back all around you,
+    // the Omega's thick and quick. It ends when its time runs out, when the
     // plates break (the drones fall, sparking, and reboot) or on the key again. Then the key rests.
     //
     // Until 2026-12-09 the bar was a POWER CORE that charged by itself and, full, gave damage and
@@ -436,6 +437,7 @@ namespace Eternia.Content.Players
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
             bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() ||
+                (proj.type == ModContent.ProjectileType<DroneMissile>() && proj.ai[0] == 0f) ||
                 (Suited && Suit == SuitKind.Repeater && proj.type == ModContent.ProjectileType<SuitBolt>());
 
             if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || !scrapShot ||

@@ -46,7 +46,7 @@ function Frame-Signature($bmp, $y0, $h) {
 }
 
 $legion = @('WispMinion','SpiritSoldierMinion','ArcaneConstructMinion','FusionGolemMinion','ArcSentinelMinion','SingularityWraithMinion')
-$fleet  = @('ScoutDrone','RepeaterDrone','TeslaDrone','RailDrone','PlasmaDrone','OmegaDrone')
+$fleet  = @('ScoutDrone','RepeaterDrone','TeslaDrone','RailDrone','PlasmaDrone','MissileDrone','OmegaDrone')
 $raised = @('SkeletonMinion','ZombieMinion','DemonEyeMinion','EyeSpiritMinion','GuardianSlimeMinion')
 
 # --- every minion: own sheet, 4 frames of vanilla size, 2x2, animated ------------------
