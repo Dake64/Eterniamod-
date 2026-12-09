@@ -697,3 +697,22 @@ POUNCE (48 ticks); que una criatura toca al jefe todo el rato (en el juego, meno
 embiste); la mitad de los latigazos pasan por encima de una criatura; tu vida, 500; Expert duplica el
 golpe de un cuerpo (regla del modo de juego, no releída del DLL). El golpe de los jefes de vanilla
 sale de `tools/xnbdump --npcstats` (opción nueva).
+
+### Paso 10: la guía y terminada (2026-12-09, sin jugar)
+
+- **La guía** `docs/beast-tamer-guide.md` y su traducción `docs/en/beast-tamer-guide.md` (18
+  secciones, 98 filas de tabla cada una): domar, el Establo, la vida, la Ferocidad, PRIMAL FORM, los
+  tres escalones, las 23 criaturas, la rama, las armaduras, la familia de la Manada, los látigos, el
+  bucle, los errores comunes y la progresión jefe a jefe. Cada cifra se comprobó en el código al
+  escribirla. Enlazadas en el `README.md` y en `ModMetadataSourceSmokeTest`.
+- **Terminada:** "Beast Tamer" entra en `ReleaseState.FinishedSubclasses` (once subclases). Las
+  descripciones lo pasan a READY (y lo sacan de IN PROGRESS) y su CHANGELOG dice "eleven subclasses
+  ready"; `ReleaseStateSourceSmokeTest` ya cuenta hasta TWELVE.
+- **Arreglos que salieron al escribir la guía:**
+  - El **Alpha's Lash** (el último látigo de combate) no abría la herida de bestia, aunque el diseño
+    dice que los látigos de combate la abren. Ahora la abre con su duración más larga (8 s,
+    `PrimalFormRules.WoundMaxTicks`), como el Bloodfang (5 s), el Feral (6 s) y el Savage (7 s).
+  - La ceremonia del Despertar decía "your tamer whips make foes bleed": son los **de combate**
+    (los de domador curan y no abren herida). Corregido ahí y en dos comentarios.
+- **Para el anuncio:** la guía inglesa espera el sí del dueño para publicarse en #guides
+  (`tools/discord.ps1`).

@@ -11,10 +11,9 @@
   - Se armó desde `4d02c49` + la preparación que después quedó en el commit `4647150` (las
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
-  los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
-  Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
-  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode, la rama, el
-  equipo, el balance y la simulación; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7898 de 7900, casi lleno: cada paso nuevo tiene que
+  los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, y el Energy
+  Gunner, el Advanced Summoner y el Beast Tamer TERMINADOS (sin jugar). CHANGELOG en las dos
+  descripciones y `changelog.txt` (Workshop: 7897 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -24,9 +23,9 @@
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
 - **Las 197 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
-- **10 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
-  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner
-  y Advanced Summoner (estas dos, en la 0.10 sin publicar y sin jugar). Cada una tiene
+- **11 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
+  Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner,
+  Advanced Summoner y Beast Tamer (estas tres, en la 0.10 sin publicar y sin jugar). Cada una tiene
   mecánica, habilidad en la Q, rama completa del árbol, escalera de armaduras, familia de
   accesorios y arsenal balanceado contra vanilla.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
@@ -52,9 +51,9 @@
   humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
   colores de siempre.
 
-## A medias (8 subclases)
+## A medias (7 subclases)
 
-- **Se ven en el árbol, pero aún cambian:** Necromancer, Beast Tamer, Tech Summoner.
+- **Se ven en el árbol, pero aún cambian:** Necromancer, Tech Summoner.
 - **Ocultas en el árbol** (su rama no se muestra): Berserker, Stunner, Yoyo Master, Arcane Bard,
   Virtuoso.
 - El juego avisa en cada una que "todavía se está construyendo".
@@ -97,8 +96,8 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
 6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
    con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
-   se cierra con el `.tmod` subido. **Pregunta abierta:** ¿se publica antes de empezar el Beast Tamer?
-7. **El Beast Tamer, en marcha** (el dueño lo eligió el 2026-12-07; D-053,
+   se cierra con el `.tmod` subido. Ya lleva tres subclases nuevas sin jugar: conviene jugarlas antes.
+7. **El Beast Tamer, TERMINADO en el código** (el dueño lo eligió el 2026-12-07; D-053,
    `docs/beast-tamer-taming.md`): consigue todas sus invocaciones **domándolas** (la idea del
    dueño, "tipo ARK"), tienen vida y se desmayan, se curan solo con los látigos de domador o con
    comida, y la Q es **PRIMAL FORM** (la líder se transforma).
@@ -152,8 +151,14 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      +9/+13/+67/+67/+291 %): la forma pega x2,5 / x1,8 / x1,1 según cuántas se transforman, el abanico
      primal dispara tiros normales, la WILD HUNT se repite una sola vez y una criatura no recibe otro
      golpe durante 1 s. Compila, 197/197.
-   - Siguiente: el **paso 10** (la guía en español e inglés, los textos y marcarla terminada en
-     `ReleaseState`); luego el dueño lo juega todo.
+   - **Paso 10 (la guía y terminada) PROGRAMADO el 2026-12-09, sin jugar, con commit:** la guía
+     `docs/beast-tamer-guide.md` y su traducción en `docs/en/`, el Beast Tamer en
+     `ReleaseState` (once subclases), READY en las dos descripciones. Al escribirla salieron dos
+     arreglos: el Alpha's Lash no abría la herida de bestia (ahora sí, 8 s) y el Despertar decía
+     que la abren los látigos de domador (son los de combate). Compila, 197/197.
+   - **Siguiente:** que el dueño lo juegue entero (los pasos se dieron en la conversación del
+     2026-12-09); que diga si acepta los ajustes de los pasos 6 a 9 (los decidió Claude) y el P2 de
+     los látigos de antes del Muro; publicar la guía en #guides solo cuando él lo diga.
 
 ## Esta sesión (2026-12-04)
 

@@ -53,6 +53,14 @@ namespace Eternia.Content.Progression
     // ladder, the Host accessory family, seven legion staves with signatures balanced against
     // vanilla's summons, and the Ascension balanced in simulated fights
     // (tools/sim_advanced_ascension.ps1). Unplayed, like the others.
+    // 2026-12-09: the Beast Tamer joins, the second Summoner -- it had six fixed beasts on staves and
+    // a Primal Roar; rebuilt on the owner's design (D-053, "what you tame is what you get"): any
+    // creature subdued with the whip and fed is THAT creature, kept in the Stable with its name,
+    // level, quality and life; Ferocity is blood, spent on the PRIMAL FORM that turns the leader (two
+    // after Plantera, the pack after the Moon Lord); its Beast branch written to the WILD HUNT
+    // keystone, an armour ladder, the Pack accessory family, 23 species and the whips balanced
+    // against vanilla's (tests/BeastDpsSourceSmokeTest.ps1), and the form balanced in simulated
+    // fights (tools/sim_beast_primal.ps1). Unplayed, like the others.
     public static class ReleaseState
     {
         public static readonly HashSet<string> FinishedSubclasses = new HashSet<string>
@@ -66,7 +74,8 @@ namespace Eternia.Content.Progression
             "Archer",
             "Gunslinger",
             "Energy Gunner",
-            "Advanced Summoner"
+            "Advanced Summoner",
+            "Beast Tamer"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

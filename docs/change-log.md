@@ -17,6 +17,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Beast Tamer, paso 10: la guía y terminada (D-053)
+
+- Objetivo: cerrar el Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").
+- Archivos principales: `docs/beast-tamer-guide.md` y `docs/en/beast-tamer-guide.md` (nuevos),
+  `Content/Progression/ReleaseState.cs`, `Content/Projectiles/Summoner/AlphaWhipProjectile.cs`,
+  `Content/Systems/AwakeningCeremony.cs`, `README.md`, las dos descripciones y `changelog.txt`.
+- Cambios:
+  - La guía en español y en inglés (18 secciones y 98 filas de tabla cada una), con cada cifra
+    comprobada en el código. Enlazadas en el README y en `ModMetadataSourceSmokeTest`.
+  - "Beast Tamer" en `ReleaseState.FinishedSubclasses`: once subclases terminadas. READY en las
+    dos descripciones (y fuera de IN PROGRESS); `ReleaseStateSourceSmokeTest` cuenta hasta TWELVE.
+  - El Alpha's Lash abre la herida de bestia (8 s, `PrimalFormRules.WoundMaxTicks`): era el único
+    látigo de combate que no la abría. Su tooltip lo dice.
+  - El Despertar decía "your tamer whips make foes bleed": son los de combate. Corregido, y dos
+    comentarios (`BeastTamerPlayer`, `PrimalFormRules`).
+- Verificacion: compila; 197/197 pruebas. Workshop: 7897 de 7900 caracteres. Nada jugado.
+- Pendientes/riesgos: P1 "El Beast Tamer terminado (paso 10)"; la guía inglesa espera el sí del
+  dueño para #guides.
+
 ## 2026-12-09 - Beast Tamer, paso 9: la simulación (D-053)
 
 - Objetivo: el paso 9 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").

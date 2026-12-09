@@ -20,7 +20,7 @@ namespace Eternia.Content.Players
 {
     // Beast Tamer signature (D-053 step 4): FEROCITY and the PRIMAL FORM.
     //
-    // Ferocity is BLOOD. Your creatures' bites (TamedCreatureMinion.CreatureStruck) and the tamer
+    // Ferocity is BLOOD. Your creatures' bites (TamedCreatureMinion.CreatureStruck) and the combat
     // whips open a beast wound (BleedGlobalNPC); while foes bleed from YOUR wound the bar fills,
     // and a prey that dies bleeding feeds it in one gulp (BleedGlobalNPC.OnKill -> PreyFell).
     // Without blood it waits, then drains. Full, the Class Skill key turns your leader (or the

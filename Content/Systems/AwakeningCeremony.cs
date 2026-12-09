@@ -191,7 +191,7 @@ namespace Eternia.Content.Systems
                 // SUMMONER
                 "Beast Tamer" => ("FEROCITY",
                     "Blood wakes the beast. Let it out.",
-                    "Your creatures' bites and your tamer whips make foes bleed, and their blood fills Ferocity; full, press {KEY} and your leader takes its PRIMAL FORM: " +
+                    "Your creatures' bites and your combat whips make foes bleed, and their blood fills Ferocity; full, press {KEY} and your leader takes its PRIMAL FORM: " +
                         PrimalFormRules.AwakenedDamageMult.ToString("0.#") + " times its damage.",
                     new Color(255, 150, 40)),
                 "Advanced Summoner" => ("THE ASCENSION",

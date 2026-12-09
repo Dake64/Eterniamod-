@@ -193,6 +193,9 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   **cuantas menos criaturas se transforman, más fuerte cada una** (la líder x2,5; dos, x1,8; toda la
   manada, x1,1); el abanico primal dispara tiros normales; la **WILD HUNT sigue una sola vez**; y una
   criatura no recibe otro golpe durante **1 s** tras uno (aguanta 12-22 s pegada al jefe de su etapa).
+  **Terminado** (paso 10, 2026-12-09): la guía en español e inglés, y el Beast Tamer en
+  `ReleaseState` (once subclases). Los látigos de combate (Bloodfang, Feral, Savage y Alpha's) abren
+  la herida de bestia, 5 a 8 s; los de domador curan y no la abren.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

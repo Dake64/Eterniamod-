@@ -168,6 +168,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   seguida); cuánto aguantan las criaturas contra un jefe (1 s sin recibir golpes tras cada uno) y si
   el látigo de domador alcanza en Expert. La simulación SUPONE cuántos tiros de un abanico dan a un
   jefe y que la criatura lo toca todo el rato: el juego lo dirá.
+- **P1 · El Beast Tamer terminado (paso 10), sin jugar** (2026-12-09). Mirar: que el Alpha's Lash
+  haga sangrar (el número de la herida sobre el enemigo y la Ferocidad que sube); que el Despertar
+  diga "your combat whips make foes bleed"; que el Eterno ya no avise de que el Beast Tamer "se
+  está construyendo"; y que la guía (`docs/beast-tamer-guide.md`) diga lo que pasa en el juego.
 - **P3 · La WILD HUNT no hace nada contra un jefe solo** (2026-12-09, visto en la simulación): durante
   la forma no muere ninguna presa, así que no se repite. Es la keystone de las multitudes y de los
   jefes con esbirros. Si el dueño quiere que también pese contra un jefe solo, hay que darle otro
@@ -382,8 +386,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 - ~~**Domado:** ¿se borran los archivos del sistema viejo?~~ **SÍ (2026-12-07):** borrados las 6
   bestias, su base, sus PNG, su parte de `gen_summons.ps1` y `BeastTameRegistry.cs`; los 6 bastones
   quedan como recuerdo.
-- **¿Publicar la 0.10 antes de empezar el Beast Tamer?** Ya lleva dos subclases terminadas (Energy
-  Gunner y Advanced Summoner) y 12 efectos arreglados; el Beast Tamer es largo (10 pasos).
+- **¿Cuándo se publica la 0.10?** Ya lleva tres subclases terminadas (Energy Gunner, Advanced
+  Summoner y Beast Tamer, 2026-12-09) y 12 efectos arreglados, nada jugado todavía.
 - **Puntos por nivel:** ¿se ajustan a lo que dicen las simulaciones?
 - **Armas de puño:** ¿pasada de balance contra vanilla?
 - **Keystones:** ¿el +25 se queda?

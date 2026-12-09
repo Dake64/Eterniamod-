@@ -1,4 +1,4 @@
-0.10 -- the Energy Gunner and the Advanced Summoner are finished, the Beast Tamer learns to tame and to turn PRIMAL, and every promotion weapon shows its own picture
+0.10 -- the Energy Gunner, the Advanced Summoner and the Beast Tamer are finished, and every promotion weapon shows its own picture
 
 - THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
   fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
@@ -11,7 +11,7 @@
   the COVENANT OF THE REACTOR; the Energy Sidearm is an energy weapon that pings READY.
 - 21 ENERGY WEAPONS, each with a signature, balanced to 0.92x-1x the vanilla gun of their stage
   (the Hyper Beam 70 -> 34, the Stellar Railgun 260 -> 443; every number in the mod's page).
-- THE ADVANCED SUMMONER IS FINISHED (ten subclasses ready), rebuilt as the Summoner improved:
+- THE ADVANCED SUMMONER IS FINISHED, rebuilt as the Summoner improved:
   the most summon slots of anyone. Your summons -- vanilla's too -- fill a COMMAND bar, twice as
   fast on the foe you mark; at a full bar the skill key's ASCENSION makes them shine and hit 20%
   harder for 6 s, and every hit throws an ECHO at another foe. After Plantera the echo leaps to
@@ -37,7 +37,8 @@
   Tamer's Bloodfang, Feral and Savage whips open a real wound (6 damage a second); the Tech Summoner's Tesla and Omega drones and the Omega whip
   electrify (8 defense off for every hit); the Advanced Summoner's Construct slows and its
   Sentinel electrifies.
-- THE BEAST TAMER LEARNS TO TAME, its first step (the subclass is still unfinished). Any
+- THE BEAST TAMER IS FINISHED (eleven subclasses ready), rebuilt on TAMING: what you tame is
+  what you get. Any
   Summoner can tame fifteen kinds of creature before the Wall of Flesh: slimes, demon eyes, four
   kinds of bat, wall creepers, antlion chargers, vultures, snow flinxes, hornets, sharks, crabs,
   eaters of souls and crimeras. Carry the food it eats (meat, fruit, insects or fish), bring it
@@ -94,6 +95,9 @@
   shots: the fan is the form's gift. THE WILD HUNT goes on once: the second form ends with the rest.
   A creature cannot be hurt again for a second after a blow (it was two thirds): pressed against a
   boss, your pack lasts half as long again.
+- The ALPHA'S LASH, the Beast Tamer's last combat whip, now opens the beast wound like the
+  Bloodfang, the Feral and the Savage -- the deepest, 8 s; it opened none. The Awakening said the
+  tamer whips make foes bleed: it is the combat whips that do.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

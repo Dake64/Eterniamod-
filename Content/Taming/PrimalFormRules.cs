@@ -7,7 +7,7 @@ namespace Eternia.Content.Taming
     // simulation (step 9, toolssim_beast_primal.ps1) weighed them against the siblings.
     //
     // Ferocity is BLOOD: it fills while foes bleed from your beasts' wound (your creatures' bites
-    // and the tamer whips open it), and when prey dies bleeding. Without blood it drains. Full,
+    // and the combat whips open it), and when prey dies bleeding. Without blood it drains. Full,
     // the Class Skill key turns your creature(s) PRIMAL for a while: bigger, stronger, faster,
     // tougher, and with their family's own attack.
     public static class PrimalFormRules
