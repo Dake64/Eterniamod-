@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Beast Tamer, paso 9: la simulación (D-053)
+
+- Objetivo: el paso 9 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").
+  Tablas en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: `tools/sim_beast_primal.ps1` (nuevo), `tools/xnbdump/Program.cs` (opción
+  `--npcstats`), `PrimalFormRules.cs` (fuerza por escalón, `WildHuntChains`), `TamingRules.cs`
+  (`HurtImmuneTicks` 60), `BeastTamerPlayer.cs`, `TamedCreatureMinion.cs` (los abanicos),
+  `BeastTamerUI.cs`, `PassiveRegistry.cs` (la tarjeta de la WILD HUNT), `AwakeningCeremony.cs`.
+- Cambios: la forma x2,5 / x1,8 / x1,1 según el escalón (era x1,6 siempre); el abanico primal dispara
+  tiros normales; la WILD HUNT se repite una sola vez; una criatura no recibe otro golpe durante 1 s.
+  La Q contra un jefe: +20/+16/+51/+49/+111 % (antes +9/+13/+67/+67/+291 %).
+- Verificacion: compila sin errores; ajustadas `BeastTamingSourceSmokeTest` y
+  `BeastBranchSourceSmokeTest`. Sin jugar.
+- Pendientes/riesgos: P1 nuevo (jugar la simulación), P3 nuevo (la WILD HUNT no hace nada contra un
+  jefe solo).
+
 ## 2026-12-08 - Beast Tamer, paso 8: el balance contra vanilla (D-053)
 
 - Objetivo: el paso 8 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").

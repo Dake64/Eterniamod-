@@ -11,6 +11,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Taming;
 using Eternia.Content.UI;
 
 namespace Eternia.Content.Systems
@@ -190,7 +191,8 @@ namespace Eternia.Content.Systems
                 // SUMMONER
                 "Beast Tamer" => ("FEROCITY",
                     "Blood wakes the beast. Let it out.",
-                    "Your creatures' bites and your tamer whips make foes bleed, and their blood fills Ferocity; full, press {KEY} and your creature takes its PRIMAL FORM.",
+                    "Your creatures' bites and your tamer whips make foes bleed, and their blood fills Ferocity; full, press {KEY} and your leader takes its PRIMAL FORM: " +
+                        PrimalFormRules.AwakenedDamageMult.ToString("0.#") + " times its damage.",
                     new Color(255, 150, 40)),
                 "Advanced Summoner" => ("THE ASCENSION",
                     "The Summoner, perfected. Raise them higher.",
@@ -270,8 +272,8 @@ namespace Eternia.Content.Systems
 
                 // SUMMONER
                 "Beast Tamer" => final
-                    ? $"THE WHOLE PACK TURNS: every creature you have out takes the PRIMAL FORM, for 16 seconds, and it rests only 10. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder."
-                    : $"TWO BEASTS TURN: your two strongest creatures out take the PRIMAL FORM together, for 14 seconds, and it rests 12, not 15. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder.",
+                    ? $"THE WHOLE PACK TURNS: every creature you have out takes the PRIMAL FORM -- {PrimalFormRules.PerfectedDamageMult:0.#} times its damage -- for 16 seconds, and it rests only 10. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder."
+                    : $"TWO BEASTS TURN: your two strongest creatures out take the PRIMAL FORM together -- {PrimalFormRules.DeepenedDamageMult:0.#} times their damage -- for 14 seconds, and it rests 12, not 15. Ferocity fills {gain}% faster, drains {slower}% slower, and the form hits {power}% harder.",
                 "Advanced Summoner" => final
                     ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
                     : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",

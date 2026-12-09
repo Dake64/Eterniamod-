@@ -140,7 +140,7 @@ namespace Eternia.Content.Players
                 case "Beast":
                     // THE WILD HUNT is held by BeastTamerPlayer: during the PRIMAL FORM the prey that die
                     // bleeding still feed Ferocity, and a full bar as it ends turns the pack again at
-                    // once. It was APEX ALPHA until 2026-12-08: +30% summon damage for -1 minion, and
+                    // once -- one time (PrimalFormRules.WildHuntChains). It was APEX ALPHA until 2026-12-08: +30% summon damage for -1 minion, and
                     // nothing in it touched the taming.
                     break;
                 case "Fusion":

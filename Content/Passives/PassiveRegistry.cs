@@ -3581,7 +3581,7 @@ new List<PassiveNode>()
                 "Arcane" => "KEYSTONE: +8 mana regen, but -40 max mana.",
                 // It was APEX ALPHA until 2026-12-08: +30% summon damage for -1 minion, a flat trade any
                 // Summoner could buy, and the Primal Form hit 20% harder. Held by BeastTamerPlayer now.
-                "Beast" => "KEYSTONE - WILD HUNT: during the PRIMAL FORM the prey that die bleeding still feed Ferocity, and if the bar is full when the form ends, the hunt goes on: the form begins again at once, without resting.",
+                "Beast" => "KEYSTONE - WILD HUNT: during the PRIMAL FORM the prey that die bleeding still feed Ferocity, and if the bar is full when the form ends, the hunt goes on: the form begins again at once, without resting (once; the second form ends with the rest).",
                 // It was LIVING SWARM until 2026-12-06: +2 minions for -15% summon damage, a flat
                 // trade any Summoner could buy, and nothing in it touched the Ascension. Held by
                 // AdvancedSummonerPlayer now.

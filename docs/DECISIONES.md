@@ -188,6 +188,11 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   hasta el techo de su especie; antes, +3 % por nivel sin tope). Los látigos de combate del Beast
   Tamer van a 0,85-1x del látigo vanilla de su etapa y los de domador a 0,70-0,85x; el Savage y el
   Wildmend piden ectoplasma para ser de verdad de tras Plantera. `tests/BeastDpsSourceSmokeTest.ps1`.
+  **La simulación** (paso 9, 2026-12-09, `tools/sim_beast_primal.ps1`): la Q vale contra un jefe
+  +20/+16/+51/+49/+111 % (antes +9/+13/+67/+67/+291 %), a la par de las demás subclases. Para eso,
+  **cuantas menos criaturas se transforman, más fuerte cada una** (la líder x2,5; dos, x1,8; toda la
+  manada, x1,1); el abanico primal dispara tiros normales; la **WILD HUNT sigue una sola vez**; y una
+  criatura no recibe otro golpe durante **1 s** tras uno (aguanta 12-22 s pegada al jefe de su etapa).
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

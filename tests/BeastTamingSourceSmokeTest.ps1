@@ -249,7 +249,7 @@ if ($creature -notmatch 'TamingRules\.MaxLife\(Entry, Level, owner\.statLifeMax2
 }
 
 foreach ($req in 'SmallLifeShare = 0\.40f', 'NormalLifeShare = 0\.70f', 'LargeLifeShare = 1\.20f', 'LifePerLevel = 0\.03f',
-                 'HurtImmuneTicks = 40', 'HostileShotMultiplier = 2', 'BlowDamage\(int damage, int defense\) => Math\.Max\(1, damage - defense / 2\)',
+                 'HurtImmuneTicks = 60', 'HostileShotMultiplier = 2', 'BlowDamage\(int damage, int defense\) => Math\.Max\(1, damage - defense / 2\)',
                  'BeastWhipHeal = 0\.06f', 'BeastcallerHeal = 0\.08f', 'WildmendHeal = 0\.10f',
                  'ModContent\.ItemType<BeastWhip>\(\)', 'ModContent\.ItemType<BeastcallerWhip>\(\)', 'ModContent\.ItemType<WildmendLash>\(\)') {
     if ($rules -notmatch $req) { throw "TamingRules is missing '$req' (the life and the tamer whips' numbers live there, D-040)." }
@@ -335,10 +335,26 @@ foreach ($req in 'private static void DrawLife\(', '"FAINTED"', 'taming\.Feed\(c
 
 $form = Read-File "Content\Taming\PrimalFormRules.cs"
 foreach ($req in 'FillPerBleeding = 4f', 'BleedingCounted = 3', 'FillPerPrey = 10f', 'CalmTicks = 5 \* 60', 'DrainSeconds = 30f',
-                 'Scale = 1\.5f', 'DamageMult = 1\.6f', 'SpeedMult = 1\.4f', 'LifeMult = 1\.5f',
+                 'Scale = 1\.5f', 'SpeedMult = 1\.4f', 'LifeMult = 1\.5f',
+                 # Step 9 (tools\sim_beast_primal.ps1): the fewer turn, the stronger each (it was x1.6 at every tier).
+                 'AwakenedDamageMult = 2\.5f', 'DeepenedDamageMult = 1\.8f', 'PerfectedDamageMult = 1\.1f',
+                 'tier >= MechanicTier\.Perfected \? PerfectedDamageMult :\s*tier >= MechanicTier\.Deepened \? DeepenedDamageMult :\s*AwakenedDamageMult;',
                  '16 \* 60 :', '14 \* 60 :', '12 \* 60;', '10 \* 60 :', '12 \* 60 :', '15 \* 60;',
                  'MechanicTier\.Perfected \? int\.MaxValue', 'MechanicTier\.Deepened \? 2') {
-    if ($form -notmatch $req) { throw "PrimalFormRules is missing '$req' (the approved step-4 numbers)." }
+    if ($form -notmatch $req) { throw "PrimalFormRules is missing '$req' (the approved step-4 numbers, the step-9 strength)." }
+}
+if ($form -match 'const float DamageMult =') { throw "The form's strength is by tier now (PrimalFormRules.DamageMult(tier)), not one number." }
+
+# Step 9: a PRIMAL fan's every shot is a plain one -- the fan is the form's gift, the body hits with its
+# strength (fans of form-strength shots made a primal Hydra worth four of itself).
+$minionFan = Read-File "Content\Projectiles\Summoner\TamedCreatureMinion.cs"
+if ($minionFan -notmatch 'int damage = Math\.Max\(1, \(int\)\(Projectile\.damage \* species\.ShotDamage\)\);' -or
+    $minionFan -match 'ShotDamage \* \(Primal \?' -or
+    $minionFan -notmatch 'if \(Primal\)\s*\{\s*int damage = Projectile\.damage;\s*for \(int i = 0; i < PrimalFormRules\.VolleyShots') {
+    throw "A primal fan (a mythic creature's shots, the Hornet's VOLLEY) fires plain shots: the form's strength is the body's."
+}
+if ((Read-File "Content\Players\BeastTamerPlayer.cs") -notmatch 'PrimalFormRules\.DamageMult\(MechanicTier\.Current\(\)\) \* \(1f \+') {
+    throw "The form's strength follows the world's tier (FormDamage)."
 }
 
 $tamer = Read-File "Content\Players\BeastTamerPlayer.cs"

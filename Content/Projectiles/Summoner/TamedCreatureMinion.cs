@@ -582,10 +582,11 @@ namespace Eternia.Content.Projectiles.Summoner
 
                 Vector2 aim = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * 11f;
 
-                // VOLLEY (the PRIMAL FORM): a fan of stingers, each one carrying the form's strength.
+                // VOLLEY (the PRIMAL FORM): a fan of stingers, each one a plain sting -- the fan is the
+                // form's gift (step 9: a fan of form-strength shots made a shooter worth twice a biter).
                 if (Primal)
                 {
-                    int damage = (int)(Projectile.damage * player.GetModPlayer<BeastTamerPlayer>().FormDamage);
+                    int damage = Projectile.damage;
 
                     for (int i = 0; i < PrimalFormRules.VolleyShots; i++)
                     {
@@ -613,9 +614,11 @@ namespace Eternia.Content.Projectiles.Summoner
         }
 
         // A mythic creature's own shots (step 5), fired by its owner: one every ShotTicks (none, if it
-        // has no plain shot), and in its PRIMAL FORM a fan of PrimalShots every PrimalShotTicks, each
-        // with the form's strength -- a ring all round it when the fan goes the whole way round. A
-        // shot carries ShotDamage of the creature's damage; its hits do what its bite does.
+        // has no plain shot), and in its PRIMAL FORM a fan of PrimalShots every PrimalShotTicks -- a
+        // ring all round it when the fan goes the whole way round. A shot carries ShotDamage of the
+        // creature's damage, in the form too: the fan is the form's gift, and its body hits with the
+        // form's strength (step 9: fans of form-strength shots made a primal Hydra worth four of
+        // itself, a primal Star Dragon six). Its hits do what its bite does.
         private void CreatureShots(Player player, TameSpecies species, NPC target)
         {
             if (species.Shot <= 0 || species.Family == TameFamily.Shooter || Projectile.owner != Main.myPlayer)
@@ -643,8 +646,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Vector2 aim = (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * species.ShotSpeed;
             aim.Y -= species.ShotLift;
 
-            float strength = species.ShotDamage * (Primal ? player.GetModPlayer<BeastTamerPlayer>().FormDamage : 1f);
-            int damage = Math.Max(1, (int)(Projectile.damage * strength));
+            int damage = Math.Max(1, (int)(Projectile.damage * species.ShotDamage));
             int count = Primal ? Math.Max(1, species.PrimalShots) : 1;
             bool ring = species.PrimalSpread >= MathHelper.TwoPi - 0.01f;
 

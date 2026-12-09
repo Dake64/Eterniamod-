@@ -32,7 +32,7 @@ if (args.Length > 0 && args[0] == "--itemid")
 // Item.SetDefaults* / Projectile.SetDefaults* in the installed tModLoader.dll (Terraria 1.4.4.9).
 // Nothing is run: the methods are decoded, not called. A field set from a call (value = sellPrice(..))
 // shows as "?". This replaces the lost ilitems/ilstore tools that the balance tests cite. (2026-12-06)
-if (args.Length > 0 && (args[0] == "--itemstats" || args[0] == "--projstats" || args[0] == "--il"))
+if (args.Length > 0 && (args[0] == "--itemstats" || args[0] == "--projstats" || args[0] == "--npcstats" || args[0] == "--il"))
 {
     AppDomain.CurrentDomain.AssemblyResolve += (_, e) =>
     {
@@ -41,14 +41,15 @@ if (args.Length > 0 && (args[0] == "--itemstats" || args[0] == "--projstats" || 
         return hit == null ? null : Assembly.LoadFrom(hit);
     };
     bool proj = args[0] == "--projstats";
+    bool npc = args[0] == "--npcstats"; // (2026-12-09) the same, for NPC.SetDefaults: a boss's damage, life, defense
     var game = Assembly.LoadFrom(Path.Combine(tml, "tModLoader.dll"));
     if (args[0] == "--il") // --il Terraria.Projectile AI_062 : the method's IL, named
     {
         IlStats.Dump(game.GetType(args[1]) ?? throw new InvalidOperationException(args[1] + " not found"), args[2]);
         return;
     }
-    var owner = game.GetType(proj ? "Terraria.Projectile" : "Terraria.Item");
-    var idType = game.GetType(proj ? "Terraria.ID.ProjectileID" : "Terraria.ID.ItemID");
+    var owner = game.GetType(npc ? "Terraria.NPC" : proj ? "Terraria.Projectile" : "Terraria.Item");
+    var idType = game.GetType(npc ? "Terraria.ID.NPCID" : proj ? "Terraria.ID.ProjectileID" : "Terraria.ID.ItemID");
     var wanted = new List<(string Name, int Id)>();
     foreach (string name in args.Skip(1))
     {

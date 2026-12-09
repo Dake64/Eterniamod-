@@ -62,8 +62,9 @@ namespace Eternia.Content.UI
                 int left = (beast.FormTimer + 59) / 60;
 
                 // THE WILD HUNT (the Beast keystone): the prey of the form fill the bar again; full as
-                // it ends, the form begins again. How far the hunt has come rides beside the time.
-                int hunt = (int)(beast.Ferocity * 100f / BeastTamerPlayer.MaxFerocity);
+                // it ends, the form begins again -- once. How far the hunt has come rides beside the
+                // time, while it can still go on.
+                int hunt = beast.HuntMayGoOn ? (int)(beast.Ferocity * 100f / BeastTamerPlayer.MaxFerocity) : 0;
                 string warning = hunt > 0 ? $"{left}s  hunt {hunt}%" : $"{left}s";
 
                 EterniaUI.DrawFloatingResourceBar(

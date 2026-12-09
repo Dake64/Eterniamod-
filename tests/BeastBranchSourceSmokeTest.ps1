@@ -182,14 +182,19 @@ foreach ($k in $promisedTaming.Keys) {
 
 # --- THE WILD HUNT: the summit is the form's, not a flat trade ------------------------------------
 Need $registry '"Beast" => "Wild Hunt",' "The Beast keystone is the WILD HUNT (APEX ALPHA was a flat trade that touched nothing of the taming)."
-if ($registry -notmatch [regex]::Escape('"Beast" => "KEYSTONE - WILD HUNT: during the PRIMAL FORM the prey that die bleeding still feed Ferocity, and if the bar is full when the form ends, the hunt goes on: the form begins again at once, without resting.",')) {
+if ($registry -notmatch [regex]::Escape('"Beast" => "KEYSTONE - WILD HUNT: during the PRIMAL FORM the prey that die bleeding still feed Ferocity, and if the bar is full when the form ends, the hunt goes on: the form begins again at once, without resting (once; the second form ends with the rest).",')) {
     throw "The keystone's card must say what the WILD HUNT does."
 }
 if ($keystones -match 'case "Beast":\s*Player\.') { throw "The WILD HUNT is held by BeastTamerPlayer, not a flat always-on stat in KeystonePlayer." }
 Need $player 'WildHuntNode = PassiveRegistry\.KeystoneName\("Beast"\);' "The WILD HUNT is read by the registry's own name (the tree and the effect never disagree)."
 Need $player 'wildHunt = on && HasBeast\(WildHuntNode\);' "The WILD HUNT is the Beast Tamer's."
 Need $player 'if \(!IsActiveBeastTamer\(\) \|\| \(InForm && !wildHunt\)\)' "During the form only the WILD HUNT lets the prey feed the bar."
-Need $player 'else if \(FormTimer == 0 && wildHunt && Ferocity >= MaxFerocity\)\s*\{[^}]*HuntGoesOn\(\);' "A full bar as the form ends turns the pack again."
+Need $player 'else if \(FormTimer == 0 && wildHunt && Ferocity >= MaxFerocity && huntChains < PrimalFormRules\.WildHuntChains\)\s*\{[^}]*HuntGoesOn\(\);' "A full bar as the form ends turns the pack again -- while the hunt may still go on."
+# Step 9 (tools\sim_beast_primal.ps1): unbounded, prey dying around kept the pack PRIMAL 98% of the time.
+Need $primal 'public const int WildHuntChains = 1;' "The WILD HUNT goes on once: the second form ends with the rest."
+Need $player 'huntChains = 0;\s*if \(!BeginForm\(skill\)\)' "The key's form starts the hunt's count over."
+Need $player 'return;\s*\}\s*huntChains\+\+;' "Every time the hunt goes on, it counts."
+Need $hud 'beast\.HuntMayGoOn \?' "The bar shows the hunt only while it can still go on."
 Need $player 'if \(!AnyPrimalOut\(\)\)\s*\{\s*FormTimer = 0;\s*\}\s*else if' "A form that ended because no transformed creature is out does not start again."
 Need $player 'private void HuntGoesOn\(\)\s*\{\s*if \(!BeginForm\(Player\.GetModPlayer<SkillPlayer>\(\)\)\)' "The hunt goes on through the same BeginForm the key uses (the rest starts over after it)."
 Need $player '"THE HUNT GOES ON!"' "The player is told the hunt goes on."

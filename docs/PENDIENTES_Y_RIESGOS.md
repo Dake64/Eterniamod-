@@ -162,6 +162,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   damage (+15 % at level N...)"); el Beastcaller y el Feral pegan menos; el Savage y el Wildmend
   ahora piden ectoplasma. Las parejas de tras Moon Lord (1,2 x Raven; el Kaleidoscope para el
   látigo) son provisionales, como las del Advanced Summoner.
+- **P1 · La simulación del Beast Tamer (paso 9), sin jugar** (2026-12-09). Mirar: que la líder sola
+  en su forma (x2,5) se note sin romper el inicio de hardmode; que la manada entera tras Moon Lord no
+  barra a los jefes; que la WILD HUNT se repita una vez y no más ("THE HUNT GOES ON!" una sola vez
+  seguida); cuánto aguantan las criaturas contra un jefe (1 s sin recibir golpes tras cada uno) y si
+  el látigo de domador alcanza en Expert. La simulación SUPONE cuántos tiros de un abanico dan a un
+  jefe y que la criatura lo toca todo el rato: el juego lo dirá.
+- **P3 · La WILD HUNT no hace nada contra un jefe solo** (2026-12-09, visto en la simulación): durante
+  la forma no muere ninguna presa, así que no se repite. Es la keystone de las multitudes y de los
+  jefes con esbirros. Si el dueño quiere que también pese contra un jefe solo, hay que darle otro
+  giro (no se tocó).
 - **P2 · Los látigos de antes del Muro pegan de más** (2026-12-08, visto al medir el paso 8). Son de
   cualquier Invocador: Leather Lash 1,15x el Leather Whip, Thorn Lash 1,47x el Snapthorn, Bloodfang
   1,38x el Spinal Tap y Molten Lash 1,35x el Firecracker (daño x golpes por segundo, vanilla

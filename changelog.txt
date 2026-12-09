@@ -87,6 +87,13 @@
   LEVEL now adds up to +15% at its species' ceiling (it was +3% every level), like its QUALITY. The
   Beastcaller Whip (32) and the Feral Lash (45) hit softer; the Savage Lash (80) and the Wildmend
   Lash now need Ectoplasm: they are post-Plantera whips at last.
+- THE PRIMAL FORM, SIMULATED: the fewer creatures turn, the stronger each -- your leader alone hits
+  x2.5 (it was x1.6), the two of Plantera x1.8 each, the whole pack of the Moon Lord x1.1 each (the
+  gear's "the form hits X% harder" still multiplies it). A primal fan -- the Manticore's spikes, the
+  Phoenix's ring, the Hydra's venom, the Star Dragon's breath, the Hornet's volley -- fires plain
+  shots: the fan is the form's gift. THE WILD HUNT goes on once: the second form ends with the rest.
+  A creature cannot be hurt again for a second after a blow (it was two thirds): pressed against a
+  boss, your pack lasts half as long again.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

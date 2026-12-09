@@ -649,3 +649,51 @@ Kaleidoscope 360 como pareja provisional tras Moon Lord). Los de **combate** (ab
 - **No se tocaron** los látigos de antes del Muro, que son de cualquier Invocador (Leather 1,15x,
   Thorn 1,47x, Bloodfang 1,38x, Molten 1,35x de su pareja): están bajo el 1,7 de D-025 pero por
   encima de la ventana; queda para el dueño (`PENDIENTES_Y_RIESGOS.md`).
+
+### Paso 9: la simulación (2026-12-09, sin jugar)
+
+`tools/sim_beast_primal.ps1` pone la manada contra un jefe, tick a tick (60 por segundo), con las
+reglas leídas del código: los golpes de cada criatura con su reloj, la herida que llena la
+Ferocidad, la Q en cuanto la barra está llena, la forma con su ataque de familia y el descanso. Mide
+**cuánto vale la Q**: el mismo equipo pulsándola o sin pulsarla nunca, en cinco etapas, igual que
+las simulaciones de las demás subclases (Advanced Summoner +17/+44/+52/+51/+98 %, Gunslinger
++11/+16/+44/+50/+94 %, Archer +16/+30/+33/+79/+114 %).
+
+| Etapa (la manada) | Antes | Ahora |
+|---|---|---|
+| Inicio de hardmode (7 huecos, Grifo líder) | +9 % | **+20 %** |
+| Tras los mecánicos (9, Mantícora líder) | +13 % | **+16 %** |
+| Tras Plantera (5 Hidras, se transforman dos) | +67 % | **+51 %** |
+| Contra Moon Lord (6 Hidras y una Mantícora) | +67 % | **+49 %** |
+| Tras Moon Lord (7 Dragones estelares y una Mantícora, todos) | +291 % | **+111 %** |
+
+**Qué fallaba:** la forma era x1,6 en todos los escalones. Con una sola criatura de siete o nueve,
+apenas se notaba; con toda la manada y el equipo encima ("la forma pega X % más"), casi
+cuadruplicaba. Y el abanico primal de las criaturas mitológicas disparaba cada tiro con la fuerza de
+la forma: una Hidra primal valía cuatro Hidras, un Dragón estelar seis.
+
+**Lo que cambió:**
+
+- **Cuantas menos se transforman, más fuerte cada una:** la líder sola **x2,5**; las dos de Plantera
+  **x1,8** cada una; toda la manada de Moon Lord **x1,1** cada una (`PrimalFormRules.DamageMult(tier)`).
+  El equipo y los escalones siguen multiplicando encima.
+- **El abanico primal dispara tiros normales** (la Mantícora, el Fénix, la Hidra, el Dragón estelar y
+  la VOLLEY del Avispón): el abanico es el regalo de la forma; su cuerpo lleva la fuerza.
+- **La WILD HUNT sigue una sola vez** (`WildHuntChains = 1`): la segunda forma acaba con su descanso.
+  Sin tope, en una pelea con presas muriendo alrededor la manada quedaba primal el **98-99 %** del
+  tiempo; ahora el **88-89 %** (sin la keystone, 78-79 %). Contra un jefe solo no hace nada: durante
+  la forma no muere ninguna presa. Es la keystone de las multitudes y de los jefes con esbirros.
+- **Primeval + Covenant + Long Hunt** (la pregunta del paso 7): la forma dura 23 s y la Q descansa 5;
+  con un jefe solo, la manada está primal el 68 % de la pelea. Con el resto ajustado, entra (+111 %).
+- **La vida:** pegada todo el rato al jefe de su etapa, la líder se desmayaba en **8-15 s** (3-6 s en
+  Expert), y el látigo de domador apenas alcanzaba. Ahora, tras un golpe, una criatura no puede
+  recibir otro durante **1 s** (era 40 ticks, como el jugador; pero el jugador esquiva y la criatura
+  pelea pegada): aguanta **12-22 s** (5-9 s en Expert) y el látigo de domador cura más de lo que
+  recibe en clásico (en Expert, en tres de las cuatro etapas medidas).
+
+**Lo que la simulación supone** (lo ve mejor el juego): cuántos tiros de un abanico dan a un jefe
+(3 de 5 de la Mantícora, 2 del anillo del Fénix, los 3 de la Hidra, 5 de 7 del Dragón); el salto del
+POUNCE (48 ticks); que una criatura toca al jefe todo el rato (en el juego, menos: un jefe vuela y
+embiste); la mitad de los latigazos pasan por encima de una criatura; tu vida, 500; Expert duplica el
+golpe de un cuerpo (regla del modo de juego, no releída del DLL). El golpe de los jefes de vanilla
+sale de `tools/xnbdump --npcstats` (opción nueva).

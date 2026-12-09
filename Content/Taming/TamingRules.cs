@@ -117,8 +117,11 @@ namespace Eternia.Content.Taming
             Math.Max(1, (int)Math.Round(
                 ownerLifeMax * SizeLifeShare(species.Slots) * (1f + (Math.Max(1, level) - 1) * LifePerLevel) * lifeMult));
 
-        // After a blow it cannot be hurt again for this long (the player's own 40 ticks).
-        public const int HurtImmuneTicks = 40;
+        // After a blow it cannot be hurt again for this long: a second. A player has 40 ticks, but a
+        // player dodges; a creature fights pressed against its foe. With 40, a leader that kept
+        // touching the boss of its stage fainted in 8-15 s (3-6 s in Expert), the tamer whip hardly
+        // keeping up (step 9, toolssim_beast_primal.ps1).
+        public const int HurtImmuneTicks = 60;
 
         // What a blow costs it, the game's own sums (Projectile.Damage, read off tModLoader.dll): a
         // hostile shot hits for twice its damage, a body for its damage; the defence of the

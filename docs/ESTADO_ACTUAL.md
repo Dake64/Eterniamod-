@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-08**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-09**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -14,7 +14,7 @@
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
   Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
   Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode, la rama, el
-  equipo y el balance; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7889 de 7900, casi lleno: cada paso nuevo tiene que
+  equipo, el balance y la simulación; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7898 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -147,8 +147,13 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      calidad y el nivel suman +15 % cada uno como tope; los látigos del Beast Tamer en su ventana (el
      Savage y el Wildmend piden ectoplasma). Los látigos de antes del Muro pegan de más: lo decide
      el dueño (P2). Compila, 197/197.
-   - Siguiente: los **pasos 9 y 10** (la simulación y la guía), que Claude diseña y programa
-     seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
+   - **Paso 9 (la simulación) PROGRAMADO el 2026-12-09, sin jugar, con commit:**
+     `tools/sim_beast_primal.ps1`. La Q contra un jefe vale +20/+16/+51/+49/+111 % (era
+     +9/+13/+67/+67/+291 %): la forma pega x2,5 / x1,8 / x1,1 según cuántas se transforman, el abanico
+     primal dispara tiros normales, la WILD HUNT se repite una sola vez y una criatura no recibe otro
+     golpe durante 1 s. Compila, 197/197.
+   - Siguiente: el **paso 10** (la guía en español e inglés, los textos y marcarla terminada en
+     `ReleaseState`); luego el dueño lo juega todo.
 
 ## Esta sesión (2026-12-04)
 

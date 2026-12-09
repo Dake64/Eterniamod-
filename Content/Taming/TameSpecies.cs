@@ -85,7 +85,8 @@ namespace Eternia.Content.Taming
         public float ShotLift;
 
         // In its PRIMAL FORM a shooting creature fires a fan of PrimalShots across PrimalSpread
-        // radians (a full turn or more = a ring all round it), every PrimalShotTicks.
+        // radians (a full turn or more = a ring all round it), every PrimalShotTicks -- each shot a
+        // plain one (ShotDamage of its damage; step 9).
         public int PrimalShots = 1;
         public float PrimalSpread;
         public int PrimalShotTicks = 40;

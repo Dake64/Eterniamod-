@@ -47,6 +47,9 @@ namespace Eternia.Content.Players
         // Ticks since a foe last bled from your wound.
         private int calmTimer;
 
+        // How many times THE WILD HUNT has turned the pack again since the key did (step 9: once).
+        private int huntChains;
+
         // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
         // Gain: Ferocity fills faster. Decay: it drains slower (a multiplier under 1). Frenzy
         // damage: the PRIMAL FORM hits harder (added to its damage multiplier).
@@ -63,6 +66,9 @@ namespace Eternia.Content.Players
         public int AccRestCutTicks;      // the key rests this much less after it (the Wildheart Mantle)
 
         public bool InForm => FormTimer > 0;
+
+        // THE WILD HUNT can still turn the pack again when this form ends (the bar shows the hunt).
+        public bool HuntMayGoOn => wildHunt && huntChains < PrimalFormRules.WildHuntChains;
 
         // --- The Beast branch, read every frame (ApplyBranch; the numbers are PrimalFormRules' and
         // TamingRules') ---
@@ -178,11 +184,11 @@ namespace Eternia.Content.Players
         // Feast of Prey: a prey that dies bleeding gives 15, not 10.
         private float FillPerPrey => (feastOfPrey ? PrimalFormRules.FeastFillPerPrey : PrimalFormRules.FillPerPrey) + (active ? AccPreyFill : 0f);
 
-        // What a transformed creature's blows are multiplied by: the form's own, times its bonuses --
-        // Primal Might, the gear and the world's tier (AccFrenzyDamage) -- so "the form hits 25%
-        // harder" on a card is 25% of the form's blow.
+        // What a transformed creature's blows are multiplied by: the form's own -- by the world's tier,
+        // the fewer turn the stronger (step 9) -- times its bonuses: Primal Might, the gear and the
+        // world's tier (AccFrenzyDamage), so "the form hits 25% harder" on a card is 25% of the form's blow.
         public float FormDamage =>
-            PrimalFormRules.DamageMult * (1f +
+            PrimalFormRules.DamageMult(MechanicTier.Current()) * (1f +
             AccFrenzyDamage +
             (primalMight ? PrimalFormRules.PrimalMightDamage : 0f));
 
@@ -215,10 +221,10 @@ namespace Eternia.Content.Players
                 {
                     FormTimer = 0;
                 }
-                else if (FormTimer == 0 && wildHunt && Ferocity >= MaxFerocity)
+                else if (FormTimer == 0 && wildHunt && Ferocity >= MaxFerocity && huntChains < PrimalFormRules.WildHuntChains)
                 {
                     // THE WILD HUNT: a bar filled by the prey of this form turns the pack again at
-                    // once, without the rest.
+                    // once, without the rest -- once (step 9): the second form ends with the rest.
                     HuntGoesOn();
                 }
 
@@ -322,7 +328,10 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            // Nothing to turn: the Ferocity is kept.
+            // Nothing to turn: the Ferocity is kept. A form the key begins may go on once more (THE
+            // WILD HUNT counts from here).
+            huntChains = 0;
+
             if (!BeginForm(skill))
             {
                 Player.GetModPlayer<BeastTamingPlayer>().Hint(Player.Hitbox,
@@ -373,6 +382,7 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            huntChains++;
             CombatText.NewText(Player.Hitbox, new Color(255, 90, 70), "THE HUNT GOES ON!", true);
             SoundEngine.PlaySound(SoundID.Roar with { Volume = 0.6f, Pitch = 0.3f }, Player.Center);
         }

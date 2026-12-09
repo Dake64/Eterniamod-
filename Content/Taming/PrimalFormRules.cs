@@ -3,8 +3,8 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Taming
 {
     // The numbers of FEROCITY and the PRIMAL FORM (D-053 step 4, docs/beast-tamer-taming.md).
-    // One place, so the bar, the tooltips and the guide read the same values (D-040). They are
-    // provisional: the balance step (8) and the simulation (9) fix them.
+    // One place, so the bar, the tooltips and the guide read the same values (D-040). The
+    // simulation (step 9, toolssim_beast_primal.ps1) weighed them against the siblings.
     //
     // Ferocity is BLOOD: it fills while foes bleed from your beasts' wound (your creatures' bites
     // and the tamer whips open it), and when prey dies bleeding. Without blood it drains. Full,
@@ -33,7 +33,6 @@ namespace Eternia.Content.Taming
 
         // The form. Damage and life are multipliers; the life one divides the blows it takes.
         public const float Scale = 1.5f;
-        public const float DamageMult = 1.6f;
         public const float SpeedMult = 1.4f;
         public const float LifeMult = 1.5f;
 
@@ -56,6 +55,21 @@ namespace Eternia.Content.Taming
         public const int SwoopTicks = 70;
         public const int SwoopDashTicks = 18;
         public const float SwoopSpeed = 2.2f;
+
+        // THE FORM'S STRENGTH, by the world's tier (step 9): the fewer creatures turn, the stronger
+        // each -- the leader alone hits x2.5; the two of Plantera x1.8 each; the whole pack of the
+        // Moon Lord x1.1 each. The gear and the tiers' "the form hits X% harder" multiply it. Until
+        // 2026-12-09 it was x1.6 at every tier, and against a boss the key was worth +9% early in
+        // hardmode and +291% after the Moon Lord (the siblings: +11-17% and +94-114%); now +20% and
+        // +111% (toolssim_beast_primal.ps1).
+        public const float AwakenedDamageMult = 2.5f;
+        public const float DeepenedDamageMult = 1.8f;
+        public const float PerfectedDamageMult = 1.1f;
+
+        public static float DamageMult(int tier) =>
+            tier >= MechanicTier.Perfected ? PerfectedDamageMult :
+            tier >= MechanicTier.Deepened ? DeepenedDamageMult :
+            AwakenedDamageMult;
 
         // How long the form lasts and how long it rests after, by the world's tier.
         public static int DurationTicks(int tier) =>
@@ -95,6 +109,11 @@ namespace Eternia.Content.Taming
 
         // Feast of Prey: a prey that dies bleeding gives 15 Ferocity, not 10.
         public const float FeastFillPerPrey = 15f;
+
+        // THE WILD HUNT goes on ONCE (step 9): a form its prey refilled begins again at once, but the
+        // second one ends with the rest. Unbounded, a fight with prey dying around kept the pack PRIMAL
+        // 98% of the time (the simulation); once, 88% -- and 79% without the keystone.
+        public const int WildHuntChains = 1;
 
         // Long Hunt: the form lasts 3 seconds longer.
         public const int LongHuntTicks = 180;
