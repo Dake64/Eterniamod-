@@ -282,6 +282,62 @@ $bolt = Stack $boltFrames
 SavePng $bolt (Join-Path $summ "DroneLaser.png")
 Write-Host ("  {0,-24} {1}x{2}" -f 'DroneLaser',$bolt.Width,$bolt.Height)
 
+# ---- the ASSEMBLE suits' shots (D-054, 2026-12-09), four frames each, near-white where the code
+# tints them with the suit's colour:
+#   SuitBolt   the Scout's, Repeater's and Omega's arm shot: a round head and a tapering tail, a dart
+#              pointing UP like the drones' bolt (it turns by velocity + PiOver2);
+#   TeslaArc   the Tesla gauntlet's arc: a jagged spark, a new zigzag every frame;
+#   PlasmaOrb  the Plasma cannon's ball: a magenta shell whose hot core swells and shrinks;
+#   RailBeam   the Rail arm's beam: a long needle pointing UP, its core running the length of it.
+function Save-Shot($name, $frames) {
+  $sheet = Stack $frames
+  SavePng $sheet (Join-Path $summ "$name.png")
+  Write-Host ("  {0,-24} {1}x{2}" -f $name,$sheet.Width,$sheet.Height)
+}
+
+$frames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 6 10
+  $flick = @(0,0.8,0.2,1.2)[$f]; $pulse = @(0,0.4,0.1,0.5)[$f]
+  Ellipse $g 3 3 2.6 2.8 'edge'
+  Poly $g @(0.3,3.2,5.7,3.2,4.3,(9.9-$flick),1.7,(9.9-$flick)) 'edge'
+  Ellipse $g 3 2.8 (1.1+$pulse) (1.3+$pulse) 'core'
+  $frames += ,(Finish $g @{ edge='E8F4FF'; core='FFFFFF' } 'A8C0D0' @('core'))
+}
+Save-Shot 'SuitBolt' $frames
+
+$zig = @( @(0.6,0.6,4,3,2,4.6,7.4,7.4), @(7.4,0.6,3.6,3.4,6,4.8,0.6,7.4), @(0.6,4,3.2,1.6,4.8,6.4,7.4,3.2), @(4,0.4,2.2,3.6,5.8,4.4,3.6,7.6) )
+$frames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 8 8
+  $p = $zig[$f]
+  Seg $g $p[0] $p[1] $p[2] $p[3] 1.5 'bolt'; Seg $g $p[2] $p[3] $p[4] $p[5] 1.5 'bolt'; Seg $g $p[4] $p[5] $p[6] $p[7] 1.5 'bolt'
+  Px $g $p[2] $p[3] 'core'; Px $g $p[4] $p[5] 'core'
+  $frames += ,(Finish $g @{ bolt='C8F4FF'; core='FFFFFF' } '3AA0C8' @('core'))
+}
+Save-Shot 'TeslaArc' $frames
+
+$frames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 12 12
+  $pulse = @(0,0.4,0.8,0.4)[$f]
+  Ellipse $g 6 6 5.3 5.3 'shell'
+  Ellipse $g 6 6 (1.9+$pulse) (1.9+$pulse) 'hot'
+  Px $g 4 4 'core'; Px $g 5 3.6 'core'
+  $frames += ,(Finish $g @{ shell=(Tone 'F070C0' 0.3 0.3); hot='FFB8E4'; core='FFFFFF' } '7A1E58' @('hot','core'))
+}
+Save-Shot 'PlasmaOrb' $frames
+
+$frames = @()
+for ($f=0;$f -lt 4;$f++) {
+  $g = NewGrid 4 16
+  $tail = @(15.8,14.8,15.8,14.2)[$f]
+  Poly $g @(2,0,3.8,3,3.4,$tail,0.6,$tail,0.2,3) 'edge'
+  Seg $g 2 1.2 2 ($tail-1.4) 0.9 'core'
+  $frames += ,(Finish $g @{ edge='B8D0FF'; core='FFFFFF' } '4A68C8' @('core'))
+}
+Save-Shot 'RailBeam' $frames
+
 # ---- the Tech Summoner's SCRAP (D-054, 2026-12-09): the pieces the drones' shots knock off what
 # they hit, lying on the ground for their engineer alone to pick up (Content\Tech\ScrapSystem). Three
 # frames stacked, one piece each, picked at random as it falls: a bolt, a gear, a bent plate. Small

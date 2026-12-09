@@ -1,5 +1,7 @@
 using System;
 
+using Microsoft.Xna.Framework;
+
 using Eternia.Content.Progression;
 
 namespace Eternia.Content.Tech
@@ -60,12 +62,106 @@ namespace Eternia.Content.Tech
         public const int RebootTicks = 5 * 60;
 
         // How fast a drone flies home to its place on your body (pixels a tick) and how close counts
-        // as "stuck" (until then it is still on its way, and does not fire).
+        // as "stuck".
         public const float DockSpeed = 22f;
         public const float DockSnap = 18f;
 
-        // A docked drone fires its own shot at the cursor, this much faster than it does alone: the
-        // suit's weapon until each drone gets its own (step 2).
-        public const float SuitFireRate = 1.5f;
+        // The arm: where the first drone of the suit's kind sits (facing right; mirrored when you
+        // turn), aiming at the cursor, and where the suit's weapon fires from.
+        public static readonly Vector2 ArmOffset = new Vector2(13f, -4f);
+
+        // --- The suit's weapon (step 2) ----------------------------------------------------------
+        //
+        // The weapon is the suit's, but its power is the whole fleet's: the damage a second the docked
+        // drones would deal on their own, times SuitPower, poured into the weapon you aim. So every
+        // drone stuck to you counts, whatever its kind. A shot carries the share of that second it
+        // stands for: ShotSeconds is the seconds of fleet fire in one shot, and the cadence (ticks
+        // between shots) keeps the sum honest -- a Scout bolt every 12 ticks carries 12/60.
+        public const float SuitPower = 1.5f;
+
+        public static int Cadence(SuitKind kind) => kind switch
+        {
+            SuitKind.Repeater => RepeaterSlowTicks,
+            SuitKind.Tesla => 24,
+            SuitKind.Plasma => 36,
+            SuitKind.Rail => RailChargeTicks,
+            SuitKind.Omega => 30,
+            _ => 12,
+        };
+
+        public static float ShotSeconds(SuitKind kind) => kind switch
+        {
+            // Spun up it fires every RepeaterFastTicks; its bullets are paid as if every 5.
+            SuitKind.Repeater => 5f / 60f,
+            // The charge is a risk (you stand and wait): the beam pays 15% more, and pierces all.
+            SuitKind.Rail => RailChargeTicks / 60f * 1.15f,
+            // A burst of OmegaBurst shots shares the cadence.
+            SuitKind.Omega => 30f / 60f / OmegaBurst,
+            _ => Cadence(kind) / 60f,
+        };
+
+        // The Repeater spins up while you hold the click: from one bullet every 12 ticks to one every
+        // 4, over a second and a half; let go and it spins down.
+        public const int RepeaterSlowTicks = 12;
+        public const int RepeaterFastTicks = 4;
+        public const int RepeaterSpinUpTicks = 90;
+
+        // The Rail charges while you hold the click and fires itself when full.
+        public const int RailChargeTicks = 50;
+
+        // The Omega fires bursts of three, four ticks apart.
+        public const int OmegaBurst = 3;
+        public const int OmegaBurstGap = 4;
+
+        // The Tesla's arc leaps from foe to foe, up to this many, within this reach of the last.
+        public const int TeslaArcHits = 4;
+        public const float TeslaArcReach = 320f;
+
+        // The Plasma's ball bursts this wide (pixels across) and sets what it catches ablaze.
+        public const int PlasmaBlast = 120;
+
+        // --- The suit's armour (step 2) -------------------------------------------------------------
+
+        // Each kind's plates: a share thicker (or thinner) than the base.
+        public static float PlateBonus(SuitKind kind) => kind switch
+        {
+            SuitKind.Scout => -0.20f,
+            SuitKind.Rail => 0.50f,
+            SuitKind.Omega => 0.30f,
+            _ => 0f,
+        };
+
+        // Each kind's legs: move speed (and the Scout's jump).
+        public static float MoveBonus(SuitKind kind) => kind switch
+        {
+            SuitKind.Scout => 0.25f,
+            SuitKind.Rail => -0.15f,
+            SuitKind.Omega => 0.15f,
+            _ => 0f,
+        };
+
+        public const float ScoutJumpBoost = 1.5f;
+
+        // The Repeater reloads on the move: in its suit the scrap still falls, and each piece fills
+        // half again as much.
+        public const float RepeaterScrapMult = 1.5f;
+
+        // The Tesla shocks what strikes you, the Plasma burns it: a hit that share of a weapon shot,
+        // at most once every RetortTicks.
+        public const float RetortShare = 0.75f;
+        public const int RetortTicks = 30;
+
+        // The glow a docked drone wears, and its suit's colour.
+        public static Color SuitColor(SuitKind kind) => kind switch
+        {
+            SuitKind.Scout => new Color(190, 230, 255),
+            SuitKind.Repeater => new Color(255, 170, 70),
+            SuitKind.Tesla => new Color(110, 220, 255),
+            SuitKind.Plasma => new Color(255, 110, 200),
+            SuitKind.Rail => new Color(150, 180, 255),
+            SuitKind.Missile => new Color(255, 120, 80),
+            SuitKind.Omega => new Color(200, 140, 255),
+            _ => Color.White,
+        };
     }
 }

@@ -1,0 +1,226 @@
+using System;
+
+using Microsoft.Xna.Framework;
+
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Particles;
+using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Summoner;
+
+namespace Eternia.Content.Tech
+{
+    // The ASSEMBLE suit's weapon (D-054, step 2): your click fires it at the cursor, from the drone on
+    // your arm. Each suit fires its own way --
+    //   Scout     an arm blaster: steady bolts that bend a little toward the nearest foe;
+    //   Repeater  an arm minigun: it spins up while you hold, from a bullet every 12 ticks to one
+    //             every 4;
+    //   Tesla     a gauntlet: an arc that leaps between four foes and electrifies them;
+    //   Plasma    a cannon: slow balls that burst and set what they catch on fire;
+    //   Rail      a railgun arm: hold and it charges, full it fires a beam through the whole line;
+    //   Omega     a matrix: bursts of three shots that pierce and electrify.
+    // Its power is the whole fleet's (AssembleRules.SuitPower): every drone stuck to you counts.
+    // Everything here runs on the suit's owner's client; its shots are ordinary projectiles.
+    public static class SuitWeapon
+    {
+        // Where the arm is: the drone in body slot 0 sits here, and the shots leave from it.
+        public static Vector2 Muzzle(Player player) =>
+            player.MountedCenter + new Vector2(AssembleRules.ArmOffset.X * player.direction, AssembleRules.ArmOffset.Y + player.gfxOffY);
+
+        public static void Update(Player player, TechSummonerPlayer tech)
+        {
+            SuitKind kind = tech.Suit;
+
+            if (tech.WeaponTimer > 0)
+            {
+                tech.WeaponTimer--;
+            }
+
+            if (tech.RetortCooldown > 0)
+            {
+                tech.RetortCooldown--;
+            }
+
+            if (kind == SuitKind.Repeater)
+            {
+                tech.Spin = tech.SuitFiring
+                    ? Math.Min(AssembleRules.RepeaterSpinUpTicks, tech.Spin + 1)
+                    : Math.Max(0, tech.Spin - 3);
+            }
+
+            if (kind == SuitKind.Rail)
+            {
+                Charge(player, tech);
+                return;
+            }
+
+            if (tech.SuitFiring && tech.WeaponTimer <= 0)
+            {
+                Trigger(player, tech, kind);
+            }
+
+            // The Omega's burst runs on by itself once begun.
+            if (tech.BurstLeft > 0 && --tech.BurstGap <= 0)
+            {
+                tech.BurstLeft--;
+                tech.BurstGap = AssembleRules.OmegaBurstGap;
+                Shoot(player, tech, SuitKind.Omega, ModContent.ProjectileType<SuitBolt>(), 18f, 0.03f);
+                SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.45f, Pitch = 0.4f }, player.Center);
+            }
+        }
+
+        private static void Trigger(Player player, TechSummonerPlayer tech, SuitKind kind)
+        {
+            tech.WeaponTimer = kind == SuitKind.Repeater
+                ? (int)MathHelper.Lerp(AssembleRules.RepeaterSlowTicks, AssembleRules.RepeaterFastTicks,
+                    tech.Spin / (float)AssembleRules.RepeaterSpinUpTicks)
+                : AssembleRules.Cadence(kind);
+
+            switch (kind)
+            {
+                case SuitKind.Repeater:
+                    Shoot(player, tech, kind, ModContent.ProjectileType<SuitBolt>(), 16f, 0.06f);
+                    SoundEngine.PlaySound(SoundID.Item11 with { Volume = 0.35f, Pitch = 0.2f }, player.Center);
+                    break;
+
+                case SuitKind.Tesla:
+                    Shoot(player, tech, kind, ModContent.ProjectileType<TeslaArc>(), 10f, 0f);
+                    SoundEngine.PlaySound(SoundID.Item93 with { Volume = 0.6f }, player.Center);
+                    break;
+
+                case SuitKind.Plasma:
+                    Shoot(player, tech, kind, ModContent.ProjectileType<PlasmaOrb>(), 7f, 0f);
+                    SoundEngine.PlaySound(SoundID.Item91 with { Volume = 0.6f, Pitch = -0.3f }, player.Center);
+                    break;
+
+                case SuitKind.Omega:
+                    tech.BurstLeft = AssembleRules.OmegaBurst;
+                    tech.BurstGap = 1;
+                    break;
+
+                default:
+                    Shoot(player, tech, SuitKind.Scout, ModContent.ProjectileType<SuitBolt>(), 14f, 0f);
+                    SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.5f }, player.Center);
+                    break;
+            }
+        }
+
+        // The Rail charges while you hold, sparks gathering on the arm; full, it fires by itself.
+        private static void Charge(Player player, TechSummonerPlayer tech)
+        {
+            if (!tech.SuitFiring)
+            {
+                tech.Charge = Math.Max(0, tech.Charge - 2);
+                return;
+            }
+
+            tech.Charge++;
+            Vector2 muzzle = Muzzle(player);
+
+            if (Main.rand.NextBool(2))
+            {
+                Vector2 from = muzzle + Main.rand.NextVector2CircularEdge(24f, 24f);
+                Dust dust = Dust.NewDustPerfect(from, DustID.Electric, (muzzle - from) * 0.12f, 100, default, 0.7f);
+                dust.noGravity = true;
+            }
+
+            if (tech.Charge < AssembleRules.RailChargeTicks)
+            {
+                return;
+            }
+
+            tech.Charge = 0;
+            Shoot(player, tech, SuitKind.Rail, ModContent.ProjectileType<RailBeam>(), 16f, 0f);
+            SoundEngine.PlaySound(SoundID.Item72 with { Volume = 0.8f }, player.Center);
+            ParticleBursts.Flash(muzzle, AssembleRules.SuitColor(SuitKind.Rail), 1, 4, 12);
+        }
+
+        private static void Shoot(Player player, TechSummonerPlayer tech, SuitKind kind, int type, float speed, float spread)
+        {
+            Vector2 muzzle = Muzzle(player);
+            Vector2 aim = (Main.MouseWorld - muzzle).SafeNormalize(Vector2.UnitX * player.direction);
+
+            if (spread > 0f)
+            {
+                aim = aim.RotatedByRandom(spread);
+            }
+
+            Projectile.NewProjectile(player.GetSource_FromThis(), muzzle, aim * speed, type,
+                ShotDamage(player, tech, kind), FleetKnockback(player), player.whoAmI, (int)kind);
+        }
+
+        // A shot's damage: the docked fleet's damage a second, times the suit's power and its bonuses,
+        // times the share of a second the shot stands for.
+        public static int ShotDamage(Player player, TechSummonerPlayer tech, SuitKind kind)
+        {
+            float fleet = 0f;
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == player.whoAmI &&
+                    projectile.ModProjectile is DroneMinion drone && drone.DockTicks > 0 && drone.RebootTicks <= 0)
+                {
+                    fleet += drone.DamagePerSecond(player);
+                }
+            }
+
+            return Math.Max(1, (int)Math.Round(fleet * AssembleRules.SuitPower * tech.SuitDamageMult * AssembleRules.ShotSeconds(kind)));
+        }
+
+        private static float FleetKnockback(Player player)
+        {
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == player.whoAmI && projectile.ModProjectile is DroneMinion)
+                {
+                    return projectile.knockBack;
+                }
+            }
+
+            return 2f;
+        }
+
+        // What strikes you answers to the plates: the Tesla's shock it, the Plasma's burn it.
+        public static void Retort(Player player, TechSummonerPlayer tech, int npcIndex)
+        {
+            if (tech.RetortCooldown > 0 || npcIndex < 0 || npcIndex >= Main.maxNPCs)
+            {
+                return;
+            }
+
+            NPC attacker = Main.npc[npcIndex];
+
+            if (!attacker.active || attacker.friendly || attacker.dontTakeDamage)
+            {
+                return;
+            }
+
+            if (tech.Suit == SuitKind.Tesla)
+            {
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Tesla) * AssembleRules.RetortShare);
+                Vector2 toward = (attacker.Center - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
+                Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, toward * 10f,
+                    ModContent.ProjectileType<TeslaArc>(), Math.Max(1, damage), 2f, player.whoAmI);
+            }
+            else if (tech.Suit == SuitKind.Plasma)
+            {
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Plasma) * AssembleRules.RetortShare);
+                Projectile.NewProjectile(player.GetSource_FromThis(), attacker.Center, Vector2.Zero,
+                    ModContent.ProjectileType<PlasmaOrb>(), Math.Max(1, damage), 2f, player.whoAmI, 0f, 1f);
+            }
+            else
+            {
+                return;
+            }
+
+            tech.RetortCooldown = AssembleRules.RetortTicks;
+        }
+    }
+}

@@ -5,12 +5,13 @@ using Terraria.ModLoader;
 using Terraria.UI;
 
 using Eternia.Content.Players;
+using Eternia.Content.Tech;
 
 namespace Eternia.Content.UI
 {
     // The Tech Summoner's bar (D-054): SCRAP as it fills; full, ASSEMBLE READY (or the rest left);
-    // in the suit, its PLATES and the seconds left. Until 2026-12-09 it showed the Power Core, and
-    // SubclassResourceUI drew a second one on top of it.
+    // in the suit, its PLATES, which suit it is and the seconds left (and the Rail's charge). Until
+    // 2026-12-09 it showed the Power Core, and SubclassResourceUI drew a second one on top of it.
     public class TechSummonerUI : ModSystem
     {
         private static readonly Color ScrapColor = new Color(120, 220, 255);
@@ -53,11 +54,14 @@ namespace Eternia.Content.UI
             if (tech.Suited)
             {
                 int left = (tech.SuitTimer + 59) / 60;
+                string state = tech.Suit == SuitKind.Rail && tech.Charge > 0
+                    ? $"{tech.Suit} {left}s  charge {tech.Charge * 100 / AssembleRules.RailChargeTicks}%"
+                    : $"{tech.Suit} {left}s";
 
                 EterniaUI.DrawFloatingResourceBar(
                     Main.spriteBatch, player, "PLATES",
                     tech.Plates, System.Math.Max(1, tech.MaxPlates), PlateColor,
-                    ready: true, warning: $"{left}s", alwaysShow: true);
+                    ready: true, warning: state, alwaysShow: true);
 
                 return true;
             }

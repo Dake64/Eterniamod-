@@ -37,8 +37,8 @@ if ($player -match "PowerCore|OverdriveTimer|statDefense") {
 if ($player -notmatch "public override void OnHitNPCWithProj" -or
     $player -notmatch "ProjectileType<DroneLaser>\(\)" -or
     $player -notmatch "ScrapSystem\.Drop\(" -or
-    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && !Suited") {
-    throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit."
+    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && \(!Suited \|\| Suit == SuitKind\.Repeater\)") {
+    throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit (or in the Repeater's)."
 }
 
 # The scrap is the engineer's alone: it lives on their client and never travels the network.
@@ -97,13 +97,45 @@ foreach ($node in @("Tech Protocol", "War Machine", "Overclocked Core", "Nanoswa
 # The drones carry the suit to every client and fire at the cursor while docked.
 $dock = Read-File "Content\Projectiles\Summoner\DroneMinion.cs"
 foreach ($token in @("public int DockTicks", "public int RebootTicks", "public void BeginDock(", "public void EndDock(",
-                     "public override void SendExtraAI", "public override void ReceiveExtraAI", "tech.SuitFiring", "Main.MouseWorld",
-                     "public virtual int SuitRank", "public override bool OnTileCollide(Vector2 oldVelocity) => false")) {
-    if ($dock -notmatch [regex]::Escape($token)) { throw "DroneMinion should dock, fire at the cursor and reboot ('$token')." }
+                     "public override void SendExtraAI", "public override void ReceiveExtraAI", "SuitFiring", "Main.MouseWorld",
+                     "public virtual SuitKind Suit => SuitKind.None", "public float DamagePerSecond(Player player)",
+                     "AssembleRules.ArmOffset", "public override bool OnTileCollide(Vector2 oldVelocity) => false")) {
+    if ($dock -notmatch [regex]::Escape($token)) { throw "DroneMinion should dock, aim its arm and reboot ('$token')." }
 }
-foreach ($d in @("ScoutDrone", "RepeaterDrone", "TeslaDrone", "PlasmaDrone", "RailDrone", "OmegaDrone")) {
-    $dsrc = Read-File "Content\Projectiles\Summoner\$d.cs"
-    if ($dsrc -notmatch "public override int SuitRank => \d") { throw "$d should rank its suit (a tie goes to the more advanced drone)." }
+foreach ($kind in @("Scout", "Repeater", "Tesla", "Plasma", "Rail", "Omega")) {
+    $dsrc = Read-File "Content\Projectiles\Summoner\${kind}Drone.cs"
+    if ($dsrc -notmatch "public override SuitKind Suit => SuitKind\.$kind;") { throw "${kind}Drone should build the $kind suit." }
+}
+
+# --- The seven suits (step 2): each its weapon and its armour's gift -----------------------
+$kinds = Read-File "Content\Tech\SuitKind.cs"
+if ($kinds -notmatch "Scout = 1" -or $kinds -notmatch "Missile = 6" -or $kinds -notmatch "Omega = 7") {
+    throw "SuitKind should list the seven suits in the world's order (the number is the tie-break rank)."
+}
+
+$weapon = Read-File "Content\Tech\SuitWeapon.cs"
+foreach ($token in @("case SuitKind.Repeater:", "case SuitKind.Tesla:", "case SuitKind.Plasma:", "case SuitKind.Omega:",
+                     "ProjectileType<SuitBolt>()", "ProjectileType<TeslaArc>()", "ProjectileType<PlasmaOrb>()", "ProjectileType<RailBeam>()",
+                     "AssembleRules.RailChargeTicks", "AssembleRules.RepeaterSpinUpTicks", "AssembleRules.SuitPower", "drone.DamagePerSecond(player)",
+                     "public static void Retort(")) {
+    if ($weapon -notmatch [regex]::Escape($token)) { throw "SuitWeapon should fire each suit its own way, with the fleet's power ('$token')." }
+}
+
+foreach ($p in @("SuitBolt", "TeslaArc", "PlasmaOrb", "RailBeam")) {
+    $src = Read-File "Content\Projectiles\Summoner\$p.cs"
+    if ($src -notmatch "class $p\s*:\s*ModProjectile" -or $src -notmatch "DamageClass\.Summon" -or $src -notmatch "ProjectileID\.Sets\.MinionShot\[Type\] = true") {
+        throw "$p should be a summon shot (summon damage, a minion shot: the whip's tag counts)."
+    }
+}
+if ((Read-File "Content\Projectiles\Summoner\TeslaArc.cs") -notmatch "BuffType<Electrified>" -or
+    (Read-File "Content\Projectiles\Summoner\PlasmaOrb.cs") -notmatch "BuffID\.OnFire" -or
+    (Read-File "Content\Projectiles\Summoner\PlasmaOrb.cs") -notmatch "Projectile\.Resize\(AssembleRules\.PlasmaBlast") {
+    throw "The Tesla's arc electrifies and the Plasma's ball bursts and burns."
+}
+
+foreach ($token in @("AssembleRules.MoveBonus(Suit)", "AssembleRules.ScoutJumpBoost", "AssembleRules.PlateBonus(Suit)",
+                     "AssembleRules.RepeaterScrapMult", "SuitWeapon.Retort(", "public override void ModifyHitByNPC", "SuitWeapon.Update(Player, this)")) {
+    if ($player -notmatch [regex]::Escape($token)) { throw "Each suit's armour should give its own gift ('$token')." }
 }
 
 # --- Drones are RANGED minions (they shoot; they do not ram) -----------------

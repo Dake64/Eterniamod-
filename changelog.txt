@@ -107,6 +107,17 @@
   takes the suit off; if the plates break, the drones fall, sparking, and reboot for 5 s. Then the
   key rests 15 s. After Plantera the suit holds 12 s and rests 12, after the Moon Lord 14 and 10.
   The gear that fed the Power Core feeds the scrap, the suit and its plates now.
+- THE SEVEN SUITS, the Tech Summoner's second step: each kind of drone builds its own suit, with
+  its own weapon and armour. The weapon carries the whole fleet's power (the damage a second of
+  every drone stuck to you, half again), so every drone counts. SCOUT: an arm blaster, five bolts a
+  second that bend toward foes; light armour (plates 20% thinner, 25% faster, higher jumps).
+  REPEATER: a minigun that spins up from 5 to 15 bullets a second; in its suit the scrap still
+  falls, half again per piece. TESLA: an arc that leaps between four foes and electrifies; its
+  plates shock whatever strikes you. PLASMA: slow balls that burst 7 tiles across and burn; its
+  plates burn whatever strikes you. RAIL: hold to charge (under a second), then a beam through the
+  whole line; the heaviest plates (half again as thick), 15% slower. OMEGA: bursts of three shots
+  that pierce and electrify; plates 30% thicker, 15% faster. The drones sit on your body with a
+  glow of their colour, and the one on your arm aims with you.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

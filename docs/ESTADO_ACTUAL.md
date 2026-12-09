@@ -13,7 +13,7 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, y el Energy
   Gunner, el Advanced Summoner y el Beast Tamer TERMINADOS (sin jugar), y el Tech Summoner a medio
-  rehacer (paso 1 de 10). CHANGELOG en las dos
+  rehacer (pasos 1 y 2 de 10). CHANGELOG en las dos
   descripciones y `changelog.txt` (Workshop: 7894 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
@@ -168,7 +168,10 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - **Paso 1 hecho (2026-12-09, sin jugar):** la chatarra (solo la ve y la recoge su dueño), la Q
      que pega los drones, las placas, el clic que dispara, soltar, el descanso y el reinicio de 5 s.
      Se fueron el Power Core y el Overdrive; su equipo, el tónico y los nodos viejos ya alimentan
-     la chatarra y el traje. **Siguiente: el paso 2**, los siete trajes (arma y armadura de cada dron).
+     la chatarra y el traje.
+   - **Paso 2 hecho (2026-12-09, sin jugar):** seis trajes con su arma y su armadura (Scout,
+     Repeater, Tesla, Plasma, Rail, Omega); el arma lleva la fuerza de toda la flota pegada.
+     **Siguiente: el paso 3**, el Missile Drone (kit, dron, arte y su traje).
 
 ## Esta sesión (2026-12-04)
 

@@ -3,13 +3,15 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 
+using Eternia.Content.Tech;
+
 namespace Eternia.Content.Projectiles.Summoner
 {
     // The engineer's masterpiece. Relentless fire, long reach, piercing bolts -- a full fleet of
     // these is the Tech Summoner's endgame.
     public class OmegaDrone : DroneMinion
     {
-        public override int SuitRank => 7;
+        public override SuitKind Suit => SuitKind.Omega;
         public override int ShotCooldown => 24;
         public override float ShotSpeed => 16f;
         public override float Range => 780f;

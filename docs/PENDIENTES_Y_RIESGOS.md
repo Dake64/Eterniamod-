@@ -182,6 +182,20 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   **En multijugador nunca se ha probado** (el otro jugador debe ver los drones pegados, y no la
   chatarra). Riesgo: si el dueño cambia de arma en medio del traje o abre el inventario, que nada
   se dispare sin querer.
+- **P1 · Los seis trajes (Tech Summoner, paso 2), sin jugar** (2026-12-09). Mirar, traje por traje (con
+  varios drones del mismo tipo fuera; el traje es el del tipo que más tienes): que el arma salga
+  del brazo hacia el cursor y el dron del brazo apunte; el Scout tuerce un poco; la minigun acelera
+  al mantener y frena al soltar; el arco Tesla salta y electrifica; la bola de plasma estalla al
+  tocar, en pared o al segundo y quema; el Rail carga (la barra dice "charge N%") y el rayo
+  atraviesa la fila sin pasar paredes; el Omega dispara ráfagas de tres. La armadura: el Scout corre
+  y salta más, el Rail va más lento; con el Tesla o el Plasma, que el que te golpea reciba la
+  descarga o el estallido; con el Repeater, que la chatarra siga cayendo. Que el daño no se dispare
+  ni se quede corto (lo fija la simulación del paso 9). En multijugador: el brillo y los drones
+  pegados en el otro jugador.
+- **P3 · Los disparos de los drones no son "disparos de esbirro"** (visto 2026-12-09, paso 2):
+  `DroneLaser` no tiene `ProjectileID.Sets.MinionShot`, así que la marca de un látigo VANILLA no
+  les suma (los del traje sí la tienen). Los látigos del mod no marcan: su "TagDamage" solo suma a
+  su propio latigazo. Decidirlo en el paso 8 (el balance de los látigos).
 - **P3 · La WILD HUNT no hace nada contra un jefe solo** (2026-12-09, visto en la simulación): durante
   la forma no muere ninguna presa, así que no se repite. Es la keystone de las multitudes y de los
   jefes con esbirros. Si el dueño quiere que también pese contra un jefe solo, hay que darle otro

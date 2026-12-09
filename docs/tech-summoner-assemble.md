@@ -172,3 +172,39 @@ decidió y da los pasos para probarlo.
 - **Pruebas:** `TechSummonerSourceSmokeTest` reescrita (las reglas, la chatarra local, la Q, las
   placas, soltar, el clic, los drones pegados) y las que vigilaban el Power Core apuntan a los
   ganchos nuevos. 197/197.
+
+### Paso 2 — Los siete trajes (2026-12-09)
+
+Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo tiene, rango 6).
+
+- **El arma, en un solo sitio:** `Content/Tech/SuitWeapon.cs`. Dispara desde el brazo (el dron
+  del sitio 0, que es siempre uno del tipo del traje) hacia el cursor. **Su fuerza es la de toda
+  la flota:** el daño por segundo de cada dron pegado (lo que haría solo), por `SuitPower` (1,5) y
+  por los bonos del traje; cada disparo lleva la parte de segundo que le toca (`ShotSeconds`). Así
+  cuentan todos los drones, sean del tipo que sean. Los drones pegados ya no disparan solos.
+- **Las armas** (cadencia en ticks, de `AssembleRules`):
+
+  | Traje | Arma | Cómo |
+  |---|---|---|
+  | Scout | bláster (`SuitBolt`) | cada 12; tuerce un poco hacia el enemigo más cercano por delante |
+  | Repeater | minigun (`SuitBolt`) | gira mientras mantienes: de cada 12 a cada 4 en 1,5 s; se paga como si fuera cada 5 |
+  | Tesla | guantelete (`TeslaArc`) | cada 24; salta a 4 enemigos (a 320 px del último) y electrifica (-8 defensa) |
+  | Plasma | cañón (`PlasmaOrb`) | cada 36; bola lenta que estalla (120 px) al tocar, en pared o al segundo; quema 3 s |
+  | Rail | brazo railgun (`RailBeam`) | mantienes 50 ticks y dispara solo; atraviesa toda la fila; paga +15 % |
+  | Omega | matriz (`SuitBolt`) | ráfagas de 3 cada 30 (4 ticks entre tiros); cada tiro atraviesa 3 y electrifica |
+
+- **La armadura de cada traje:** Scout ligera (placas -20 %, +25 % de velocidad, salto +1,5);
+  Repeater recoge chatarra dentro del traje (solo de sus balas) y cada pieza da 1,5 veces; Tesla
+  descarga y Plasma quema **al que te golpea con su cuerpo** (`ModifyHitByNPC` guarda quién; el
+  arco o un estallido con el 75 % de un disparo, como mucho cada 30 ticks, tanto si el golpe lo
+  paran las placas como si pasa); Rail placas +50 % y -15 % de velocidad; Omega placas +30 % y
+  +15 % de velocidad. Las placas nunca bajan del 20 % de lo normal.
+- **El dibujo:** cada dron pegado lleva detrás un brillo de su color (`AssembleRules.SuitColor`);
+  el del brazo apunta al cursor mientras disparas (solo lo ve su dueño; los demás lo ven de
+  frente). La barra dice el traje y los segundos, y con el Rail lo que lleva de carga. Al
+  ponértelo sale "ASSEMBLE: TESLA!" (o el que sea).
+- **Arte:** cuatro hojas nuevas de 4 cuadros en `tools/gen_summons.ps1` (`SuitBolt`, `TeslaArc`,
+  `PlasmaOrb`, `RailBeam`), casi blancas donde el código las tiñe; entran en
+  `ProjectileSpriteSourceSmokeTest` (los dardos, en su lista de dardos).
+- **Pruebas:** `TechSummonerSourceSmokeTest` vigila los tipos, las armas, los proyectiles (daño de
+  invocación y `MinionShot`) y los regalos de cada armadura. 197/197.

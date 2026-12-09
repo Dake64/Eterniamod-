@@ -3,12 +3,14 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 
+using Eternia.Content.Tech;
+
 namespace Eternia.Content.Projectiles.Summoner
 {
     // The best pre-Hardmode build. Its bolts electrify what they hit.
     public class TeslaDrone : DroneMinion
     {
-        public override int SuitRank => 3;
+        public override SuitKind Suit => SuitKind.Tesla;
         public override int ShotCooldown => 38;
         public override float ShotSpeed => 12f;
         public override float Range => 640f;

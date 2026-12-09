@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Tech Summoner, paso 2: los siete trajes (D-054)
+
+- Objetivo: que cada tipo de dron dé su traje, con su arma y su armadura (seis ya; el Missile, en
+  el paso 3).
+- Archivos principales: `Content/Tech/SuitKind.cs` y `SuitWeapon.cs` (nuevos), `AssembleRules.cs`,
+  `Content/Projectiles/Summoner/SuitBolt.cs`, `TeslaArc.cs`, `PlasmaOrb.cs` y `RailBeam.cs` (nuevos,
+  con su `.png`), `DroneMinion.cs` y los seis drones, `TechSummonerPlayer.cs`, `TechSummonerUI.cs`,
+  `tools/gen_summons.ps1` y dos pruebas.
+- Cambios: el arma del traje se dispara desde el brazo con la fuerza de toda la flota pegada
+  (×1,5); seis armas distintas; la armadura de cada traje (velocidad, salto, grosor de placas,
+  chatarra dentro del traje, descarga o quemadura al que te golpea); un brillo del color de cada
+  dron; el dron del brazo apunta. Detalle: `docs/tech-summoner-assemble.md` §9, paso 2.
+- Verificacion: compila sin avisos nuevos; 197/197 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: el daño exacto lo fija la simulación (paso 9); `DroneLaser` sin `MinionShot`
+  (P3, paso 8); multijugador sin probar.
+
 ## 2026-12-09 - Tech Summoner, paso 1: la chatarra y ASSEMBLE (D-054)
 
 - Objetivo: el primer paso del Tech Summoner nuevo (el dueño: "me gustaria que la Q hiciera que

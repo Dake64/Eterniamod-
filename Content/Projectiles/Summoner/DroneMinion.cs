@@ -2,6 +2,7 @@ using System;
 using System.IO;
 
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
 using Terraria.Audio;
@@ -9,6 +10,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Tech;
 
@@ -30,9 +32,9 @@ namespace Eternia.Content.Projectiles.Summoner
 
         protected virtual int ShotType => ModContent.ProjectileType<DroneLaser>();
 
-        // How advanced the drone is: on ASSEMBLE, a tie between the drones you have most of goes to
-        // the higher rank.
-        public virtual int SuitRank => 0;
+        // The suit this drone builds on ASSEMBLE (its number is its rank: a tie between the kinds you
+        // have most of goes to the more advanced).
+        public virtual SuitKind Suit => SuitKind.None;
 
         // Ticks left stuck to the engineer's body (0 = free), its place there, and ticks left of the
         // reboot after the plates broke. The engineer's client sets them (TechSummonerPlayer) and
@@ -44,13 +46,18 @@ namespace Eternia.Content.Projectiles.Summoner
         // On its place on the body (each client finds out for itself).
         private bool attached;
 
-        // Where each drone sits on the body, facing right (mirrored when the engineer turns): the
-        // shoulders, the hips, the chest, the legs.
+        // Where each drone sits on the body, facing right (mirrored when the engineer turns): the arm
+        // first (the suit's weapon, AssembleRules.ArmOffset), then the shoulders, the hips, the chest,
+        // the legs and over the head.
         private static readonly Vector2[] BodySlots =
         {
-            new Vector2(-10f, -12f), new Vector2(10f, -12f), new Vector2(-12f, 4f), new Vector2(12f, 4f),
-            new Vector2(0f, -2f), new Vector2(-6f, 16f), new Vector2(6f, 16f), new Vector2(0f, -22f),
+            AssembleRules.ArmOffset, new Vector2(-10f, -12f), new Vector2(9f, -14f), new Vector2(-12f, 4f),
+            new Vector2(0f, -2f), new Vector2(-6f, 16f), new Vector2(6f, 16f), new Vector2(0f, -24f),
         };
+
+        // What this drone deals a second on its own: the suit's weapon pours the docked fleet's sum
+        // into your aim (SuitWeapon).
+        public float DamagePerSecond(Player player) => Projectile.damage * 60f / Math.Max(1, EffectiveCooldown(player));
 
         // The suit goes on: fly to the body and stick there.
         public void BeginDock(int ticks, int slot)
@@ -192,8 +199,8 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        // Stuck to the suit: fly to its place on the body, then ride it; on the engineer's click,
-        // fire at the cursor (faster than alone, and the suit's own bonus on top).
+        // Stuck to the suit: fly to its place on the body, then ride it. It fights no more on its own:
+        // its power goes into the suit's weapon (SuitWeapon). The arm drone aims where you aim.
         private void Docked(Player player)
         {
             DockTicks--;
@@ -222,39 +229,29 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.rotation = 0f;
             Projectile.spriteDirection = player.direction;
 
-            int cooldown = Math.Max(4, (int)(EffectiveCooldown(player) / AssembleRules.SuitFireRate));
-
-            if (Projectile.ai[0] < cooldown)
+            // The arm turns to the cursor while you fire (only its owner knows where that is).
+            if (DockSlot == 0 && Main.myPlayer == Projectile.owner && player.GetModPlayer<TechSummonerPlayer>().SuitFiring)
             {
-                Projectile.ai[0]++;
+                float aim = (Main.MouseWorld - Projectile.Center).ToRotation();
+                Projectile.rotation = player.direction == 1 ? aim : aim - MathHelper.Pi;
             }
 
-            if (Main.myPlayer != Projectile.owner)
+            Lighting.AddLight(Projectile.Center, AssembleRules.SuitColor(Suit).ToVector3() * 0.25f);
+        }
+
+        // Docked, a drone wears a glow of its own colour behind it.
+        public override bool PreDraw(ref Color lightColor)
+        {
+            if (DockTicks > 0 && attached && ParticleSystem.GlowTexture != null)
             {
-                return;
+                Texture2D glow = ParticleSystem.GlowTexture.Value;
+                Color color = AssembleRules.SuitColor(Suit) with { A = 0 };
+
+                Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, null, color * 0.55f, 0f,
+                    glow.Size() / 2f, 1.3f, SpriteEffects.None, 0);
             }
 
-            var tech = player.GetModPlayer<TechSummonerPlayer>();
-
-            if (!tech.SuitFiring || Projectile.ai[0] < cooldown)
-            {
-                return;
-            }
-
-            Projectile.ai[0] = 0f;
-
-            Vector2 aim = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.UnitX * player.direction) * ShotSpeed;
-
-            Projectile shot = Projectile.NewProjectileDirect(
-                Projectile.GetSource_FromAI(),
-                Projectile.Center,
-                aim,
-                ShotType,
-                (int)(Projectile.damage * tech.SuitDamageMult),
-                Projectile.knockBack,
-                Projectile.owner);
-
-            ConfigureShot(shot);
+            return true;
         }
 
         // The plates broke: the drone drops, sparking, and lies dead a while.

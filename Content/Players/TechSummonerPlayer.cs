@@ -22,7 +22,10 @@ namespace Eternia.Content.Players
     // (ScrapSystem, on your own client). Full, the Class Skill key ASSEMBLES: your drones fly to you
     // and stick to your body -- a suit, the one of the drone you have most of out. While it holds,
     // its PLATES take the blows before you (thicker with every drone stuck to you) and your click
-    // fires its weapon at the cursor; what you held waits. It ends when its time runs out, when the
+    // fires its weapon at the cursor (SuitWeapon: each suit fires its own way, with the whole
+    // fleet's power); what you held waits. Each suit's armour has a gift of its own: the Scout's is
+    // light and quick, the Repeater's still gathers scrap, the Tesla's shocks and the Plasma's burns
+    // whoever strikes you, the Rail's is heavy, the Omega's thick and quick. It ends when its time runs out, when the
     // plates break (the drones fall, sparking, and reboot) or on the key again. Then the key rests.
     //
     // Until 2026-12-09 the bar was a POWER CORE that charged by itself and, full, gave damage and
@@ -46,16 +49,29 @@ namespace Eternia.Content.Players
         public int Plates;
         public int MaxPlates;
 
-        // The drone whose suit you wear (its projectile type).
-        public int SuitDroneType = -1;
+        // The suit you wear: the kind of drone you had most of out.
+        public SuitKind Suit;
+
+        // The suit's weapon (SuitWeapon): ticks to the next shot, the Repeater's spin, the Rail's
+        // charge, the Omega's burst, and the rest of the plates' answer to a blow.
+        public int WeaponTimer;
+        public int Spin;
+        public int Charge;
+        public int BurstLeft;
+        public int BurstGap;
+        public int RetortCooldown;
+
+        // The foe whose body is striking you this hit (ModifyHitByNPC), for the plates' answer.
+        private int lastAttacker = -1;
 
         // Your click this tick, while suited: the docked drones fire at the cursor (DroneMinion).
         public bool SuitFiring;
 
         public bool Suited => SuitTimer > 0;
 
-        // Scrap is picked up by an active Tech Summoner who is not wearing the suit.
-        public bool CanCollectScrap => IsActiveTechSummoner() && !Suited;
+        // Scrap is picked up by an active Tech Summoner who is not wearing the suit -- or who wears
+        // the Repeater's, which reloads on the move.
+        public bool CanCollectScrap => IsActiveTechSummoner() && (!Suited || Suit == SuitKind.Repeater);
 
         // What the key rests once the suit comes off (set when it goes on).
         private int restTicks;
@@ -97,6 +113,23 @@ namespace Eternia.Content.Players
             1f + AccSuitDamage +
             (HasTech("War Machine") ? 0.20f : 0f) +
             (HasTech("Nanoswarm") ? 0.25f : 0f);
+
+        // Each suit's armour moves you its own way: the Scout's light (faster, higher jumps), the Rail's
+        // heavy (slower), the Omega's quick.
+        public override void PostUpdateEquips()
+        {
+            if (!Suited)
+            {
+                return;
+            }
+
+            Player.moveSpeed += AssembleRules.MoveBonus(Suit);
+
+            if (Suit == SuitKind.Scout)
+            {
+                Player.jumpSpeedBoost += AssembleRules.ScoutJumpBoost;
+            }
+        }
 
         public override void PostUpdate()
         {
@@ -144,6 +177,8 @@ namespace Eternia.Content.Players
             {
                 Player.ChangeDir(Main.MouseWorld.X >= Player.Center.X ? 1 : -1);
             }
+
+            SuitWeapon.Update(Player, this);
 
             if (SuitTimer <= 0 || !AnyDocked())
             {
@@ -210,8 +245,10 @@ namespace Eternia.Content.Players
 
             int tier = MechanicTier.Current();
 
-            // The suit is the drone you have most of; a tie goes to the more advanced.
-            SuitDroneType = ChooseSuit(drones);
+            // The suit is the drone you have most of; a tie goes to the more advanced. Its drones go on
+            // first, so the arm (body slot 0) is one of them.
+            Suit = ChooseSuit(drones);
+            drones.Sort((a, b) => (b.Suit == Suit).CompareTo(a.Suit == Suit));
 
             // Overclocked Core (an old node, until step 5): the suit holds three seconds longer.
             int duration = AssembleRules.DurationTicks(tier) + (HasTech("Overclocked Core") ? 180 : 0) + AccSuitBonusTicks;
@@ -219,11 +256,17 @@ namespace Eternia.Content.Players
 
             SuitTimer = duration;
             SuitDuration = duration;
-            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, 1f + AccPlateBonus);
+            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2,
+                Math.Max(0.2f, 1f + AccPlateBonus + AssembleRules.PlateBonus(Suit)));
             Plates = MaxPlates;
             Scrap = 0f;
             platesBroke = false;
             platesTakeWhole = false;
+            WeaponTimer = 0;
+            Spin = 0;
+            Charge = 0;
+            BurstLeft = 0;
+            RetortCooldown = 0;
             skill.SetCooldown(duration + restTicks);
 
             for (int i = 0; i < drones.Count; i++)
@@ -231,7 +274,7 @@ namespace Eternia.Content.Players
                 drones[i].BeginDock(duration, i);
             }
 
-            CombatText.NewText(Player.Hitbox, new Color(120, 220, 255), "ASSEMBLE!", true);
+            CombatText.NewText(Player.Hitbox, AssembleRules.SuitColor(Suit), $"ASSEMBLE: {Suit.ToString().ToUpperInvariant()}!", true);
             SoundEngine.PlaySound(SoundID.Item92, Player.Center);
             SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.3f }, Player.Center);
 
@@ -256,6 +299,8 @@ namespace Eternia.Content.Players
             SuitTimer = 0;
             Plates = 0;
             SuitFiring = false;
+            BurstLeft = 0;
+            Charge = 0;
             Player.GetModPlayer<SkillPlayer>().SetCooldown(restTicks);
 
             foreach (DroneMinion drone in DockedDrones())
@@ -279,6 +324,16 @@ namespace Eternia.Content.Players
         // A blow the plates cannot take whole goes partly through them, and they break; a blow they
         // can take whole is dodged (ConsumableDodge), so you lose nothing (the game always takes at
         // least 1 from a hit that lands).
+        public override void ModifyHitByNPC(NPC npc, ref Player.HurtModifiers modifiers)
+        {
+            lastAttacker = npc.whoAmI;
+        }
+
+        public override void ModifyHitByProjectile(Projectile proj, ref Player.HurtModifiers modifiers)
+        {
+            lastAttacker = -1;
+        }
+
         public override void ModifyHurt(ref Player.HurtModifiers modifiers)
         {
             // A free dodge (a Black Belt) after the last hit left these set: start clean.
@@ -306,9 +361,17 @@ namespace Eternia.Content.Players
             info.Damage = Math.Max(1, info.Damage - Plates);
         }
 
-        // The blow that went through the plates landed: they are gone.
+        // The blow that went through the plates landed: they are gone. (And the Tesla's or the Plasma's
+        // plates answer whoever struck.)
         public override void OnHurt(Player.HurtInfo info)
         {
+            if (Player.whoAmI == Main.myPlayer && Suited)
+            {
+                SuitWeapon.Retort(Player, this, lastAttacker);
+            }
+
+            lastAttacker = -1;
+
             if (!platesGiveWay)
             {
                 return;
@@ -328,6 +391,9 @@ namespace Eternia.Content.Players
 
             platesTakeWhole = false;
             Plates -= info.Damage;
+
+            SuitWeapon.Retort(Player, this, lastAttacker);
+            lastAttacker = -1;
 
             Player.AddImmuneTime(info.CooldownCounter, Player.longInvince ? 80 : 40);
 
@@ -369,7 +435,10 @@ namespace Eternia.Content.Players
         // the drones on you are your weapon, not your scavengers.
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || proj.type != ModContent.ProjectileType<DroneLaser>() ||
+            bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() ||
+                (Suited && Suit == SuitKind.Repeater && proj.type == ModContent.ProjectileType<SuitBolt>());
+
+            if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || !scrapShot ||
                 target.friendly || target.lifeMax <= 5 || target.SpawnedFromStatue || target.type == NPCID.TargetDummy)
             {
                 return;
@@ -388,7 +457,8 @@ namespace Eternia.Content.Players
         // much.
         public void CollectScrap()
         {
-            float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (HasTech("Tech Protocol") ? 1.5f : 1f);
+            float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (HasTech("Tech Protocol") ? 1.5f : 1f) *
+                (Suited && Suit == SuitKind.Repeater ? AssembleRules.RepeaterScrapMult : 1f);
             bool wasFull = Scrap >= MaxScrap;
 
             Scrap = Math.Min(MaxScrap, Scrap + gain);
@@ -443,26 +513,24 @@ namespace Eternia.Content.Players
             return false;
         }
 
-        private static int ChooseSuit(List<DroneMinion> drones)
+        private static SuitKind ChooseSuit(List<DroneMinion> drones)
         {
-            var counts = new Dictionary<int, int>();
-            var ranks = new Dictionary<int, int>();
+            var counts = new Dictionary<SuitKind, int>();
 
             foreach (DroneMinion drone in drones)
             {
-                int type = drone.Projectile.type;
-                counts[type] = counts.TryGetValue(type, out int n) ? n + 1 : 1;
-                ranks[type] = drone.SuitRank;
+                counts[drone.Suit] = counts.TryGetValue(drone.Suit, out int n) ? n + 1 : 1;
             }
 
-            int best = -1;
+            SuitKind best = SuitKind.None;
+            int bestCount = 0;
 
-            foreach (int type in counts.Keys)
+            foreach (var pair in counts)
             {
-                if (best < 0 || counts[type] > counts[best] ||
-                    (counts[type] == counts[best] && ranks[type] > ranks[best]))
+                if (pair.Value > bestCount || (pair.Value == bestCount && pair.Key > best))
                 {
-                    best = type;
+                    best = pair.Key;
+                    bestCount = pair.Value;
                 }
             }
 
