@@ -70,8 +70,10 @@ $mechanicHooks = @{
     "DeadEyeRegulator"   = "AccRestCut"
     # Summoner
     "AlphasFang"         = "AccFerocityGainMult"
-    "BeastlordsCollar"   = "AccFerocityDecayMult"
+    "BeastlordsCollar"   = "AccCreatureLife"
     "PrimalTotem"        = "AccFrenzyDamage"
+    "WildheartMantle"    = "AccRestCutTicks"
+    "WildCovenant"       = "AccFormBonusTicks"
     "CapacitorBank"      = "AccCoreRateMult"
     "FusionCapacitor"    = "AccOverdriveBonusTicks"
     "ReactivePlating"    = "AccOverdriveDefense"

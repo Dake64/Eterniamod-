@@ -56,7 +56,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner", "IsActiveAdvancedSummoner")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner", "IsActiveAdvancedSummoner", "IsActiveBeastTamer")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -137,7 +137,11 @@ foreach ($ladder in @(
     # parchment roll and a cloth tail, a mantle), the Legion Regalia (the gold ritual mask under a
     # halo, a violet cape), the Ascendant (an ivory cap crowned with rays of light, an ivory robe).
     # The bar, the Ascension, the army.
-    @{ Sub = "Advanced Summoner"; Sets = @("Herald", "LegionRegalia", "Ascendant") })) {
+    @{ Sub = "Advanced Summoner"; Sets = @("Herald", "LegionRegalia", "Ascendant") },
+    # The Beast Tamer's (2026-12-08, step 7 of D-053): the Wildstalker (a wolf-pelt hood with its ears
+    # still on, a ragged coat, olive), the Alphahide (the tusked beast skull, hide, brown), the Primeval
+    # (the skull crowned with antlers, its socket lit green, jade plate). The blood, the pack, the form.
+    @{ Sub = "Beast Tamer"; Sets = @("Wildstalker", "Alphahide", "Primeval") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -336,6 +340,41 @@ if ($gen -notmatch "@\{n='Sunhawk';[^\n]*helm='hawkhelm';" -or $gen -notmatch " 
 foreach ($cape in @("HawkeyeGarbChest", "SunhawkCuirass")) {
     if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($cape)_Back.png"))) { throw "$cape wears a cloak: its _Back sheet is missing; run tools\gen_armor.ps1." }
 }
+
+# The Beast Tamer's ladder (2026-12-08, step 7 of D-053): each rung reaches a DIFFERENT part of
+# the loop, gated on being the subclass. The Wildstalker is the BLOOD (Ferocity faster, and more
+# for every prey that dies bleeding), the Alphahide the PACK (the creatures' life, the tamer whips'
+# heal), the Primeval the FORM (two more creatures out, the form harder and longer). The Alphahide
+# was the only rung until then: Ferocity and the form, any Summoner's, from Spooky Wood.
+$wild = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\WildstalkerSet.cs")
+$alpha = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\AlphahideSet.cs")
+$prime = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\PrimevalSet.cs")
+foreach ($piece in @(@{ Src = $wild; Name = "WildstalkerHood" }, @{ Src = $wild; Name = "WildstalkerCoat" }, @{ Src = $wild; Name = "WildstalkerBoots" },
+                     @{ Src = $alpha; Name = "AlphahideHood" }, @{ Src = $alpha; Name = "AlphahideChest" }, @{ Src = $alpha; Name = "AlphahideGreaves" },
+                     @{ Src = $prime; Name = "PrimevalSkull" }, @{ Src = $prime; Name = "PrimevalPlate" }, @{ Src = $prime; Name = "PrimevalGreaves" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*SummonerArmor") { throw "The Beast Tamer's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Wildstalker"; Src = $wild }, @{ Name = "Alphahide"; Src = $alpha }, @{ Name = "Primeval"; Src = $prime })) {
+    if ($set.Src -notmatch 'if \(!tamer\.IsActiveBeastTamer\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Beast Tamer before it touches the hunt." }
+}
+if ($wild -notmatch 'tamer\.AccFerocityGainMult \*= 1\.25f;' -or $wild -notmatch 'tamer\.AccPreyFill \+= 5f;' -or
+    $wild -notmatch 'player\.setBonus = "Ferocity fills 25% faster, and every prey that dies bleeding gives 5 more";') {
+    throw "The Wildstalker is the blood: Ferocity 25% faster, and 5 more for every prey that dies bleeding."
+}
+if ($alpha -notmatch 'tamer\.AccCreatureLife \+= 0\.20f;' -or $alpha -notmatch 'tamer\.AccWhipHeal \+= 0\.30f;' -or $alpha -match 'AccFerocityGainMult|AccFrenzyDamage' -or
+    $alpha -notmatch 'player\.setBonus = "Your creatures have 20% more life, and your tamer whips heal 30% more";') {
+    throw "The Alphahide is the pack: the creatures' life +20% and the tamer whips' heal +30% (Ferocity is the Wildstalker's, the form the Primeval's)."
+}
+if ($prime -notmatch 'player\.maxMinions \+= 2;' -or $prime -notmatch 'tamer\.AccFrenzyDamage \+= 0\.20f;' -or $prime -notmatch 'tamer\.AccFormBonusTicks \+= 120;' -or
+    $prime -notmatch 'player\.setBonus = "\+2 minion slots, and the Primal Form hits 20% harder and lasts 2 seconds longer";') {
+    throw "The Primeval is the form: two more slots, the PRIMAL FORM 20% harder and 2 seconds longer."
+}
+if ([regex]::Matches($wild, 'AddIngredient<GriffinFeather>\(\d+\)').Count -ne 3 -or [regex]::Matches($wild, 'AddIngredient\(ItemID\.SoulofNight, \d+\)').Count -ne 3) { throw "The Wildstalker is sewn early in hardmode: leather, Souls of Night and griffin feathers." }
+if ([regex]::Matches($alpha, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Count -ne 3 -or [regex]::Matches($alpha, 'AddIngredient<ManticoreSpine>\(\d+\)').Count -ne 3) { throw "The Alphahide comes after the mechanical bosses: chlorophyte and manticore spines (no more Spooky Wood)." }
+if ([regex]::Matches($prime, 'AddIngredient\(ItemID\.BeetleHusk, \d+\)').Count -ne 3 -or [regex]::Matches($prime, 'AddIngredient<HydraScale>\(\d+\)').Count -ne 3) { throw "The Primeval comes after Golem: Beetle Husks and hydra scales." }
+if ($gen -notmatch "@\{n='Wildstalker';[^\n]*helm='deephood';\s*hopt='ears';" -or $gen -notmatch "'ears'\s+\{ Rows \`$m") { throw "The Wildstalker wears a hood with the wolf's ears still on (a deephood option that changes the silhouette)." }
+if ($gen -notmatch "@\{n='Primeval';[^\n]*helm='beastskull';\s*hopt='antlers';" -or $gen -notmatch "opt -eq 'antlers'") { throw "The Primeval wears the beast skull crowned with antlers." }
 
 Write-Host "Subclass armor source smoke test passed."
 

@@ -147,6 +147,15 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   "THE HUNT GOES ON!" y la forma vuelve a empezar). **Riesgo:** WILD HUNT puede encadenar formas
   sin fin en eventos con muchos enemigos (necesita 7 a 10 presas por forma); lo mide la
   simulación (paso 9).
+- **P1 · El equipo del Beast Tamer (paso 7), sin jugar** (2026-12-08). Mirar: los tres sets
+  (Wildstalker, Alphahide, Primeval) puestos en el jugador (orejas de lobo; cráneo con cornamenta)
+  y sus bonos solo como Beast Tamer (con otra subclase, el texto sale pero no hace nada); que el
+  Alphahide viejo de un inventario siga siendo el mismo objeto (mismo nombre de clase) con su
+  receta nueva; la familia: que una pieza no se pueda poner junto a lo que lleva dentro (Collar con
+  Colmillo, Manto con Collar o Totem, Covenant of the Wild con la Corona o con el Covenant of the
+  Host); que la Q descanse menos con el Manto pero nunca menos de 5 s. **Riesgo:** el Primeval y el
+  Covenant juntos dan +4 s de forma, y con Long Hunt +3 s más; con WILD HUNT puede pesar. Lo mide la
+  simulación (paso 9).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el

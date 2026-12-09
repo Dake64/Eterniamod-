@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 44 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 46 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -79,7 +79,9 @@ $sets = @(
  @{n='FusionExo';    hc='FusionExoHelm';    cc='FusionExoPlate';    lc='FusionExoGreaves';    helm='fusionhelm'; hopt='';        chest='pauldronplate'; legs='tassets';     m='C8CCD6';k='8E94A2';b='4A505C';s='2A2E36';h='F0F2F8';a='FF7030';o='16181E'},
 
  @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
+ @{n='Wildstalker';  hc='WildstalkerHood';  cc='WildstalkerCoat';   lc='WildstalkerBoots';    helm='deephood';   hopt='ears';    chest='tatters';       legs='spurred';     m='4E5A3A';k='323A24';b='8A8A84';s='141A0E';h='7E8A5C';a='D04A2A';o='0A0E06'},   # the Beast Tamer's first rung (2026-12-08): a wolf pelt worn as a hood, its ears still on, red eyes in the shadow
  @{n='Alphahide';    hc='AlphahideHood';    cc='AlphahideChest';    lc='AlphahideGreaves';    helm='beastskull'; hopt='tusks';   chest='chitin';        legs='wraps';       m='6A4030';k='44281C';b='BCAC88';s='1E120C';h='A0704E';a='E8B040';o='100A06'},
+ @{n='Primeval';     hc='PrimevalSkull';    cc='PrimevalPlate';     lc='PrimevalGreaves';     helm='beastskull'; hopt='antlers'; chest='pauldronplate'; legs='tassets';     m='2E6A5A';k='1A4238';b='D8C890';s='0A1E18';h='5AA890';a='60F0B0';o='06120E'},   # the Beast Tamer's last rung (2026-12-08): the skull crowned with antlers, its socket lit green, jade plate
  @{n='Herald';       hc='HeraldCap';        cc='HeraldMantle';      lc='HeraldBoots';         helm='heraldcap';  hopt='';        chest='mantle';        legs='wraps';       m='2E4A86';k='1C2E5A';b='D8C8A0';s='0C1630';h='5A7AC0';a='F0D060';o='080E1E'},
  @{n='LegionRegalia';hc='LegionRegaliaHood';cc='LegionRegaliaChest';lc='LegionRegaliaLeggings';helm='ritualmask';hopt='';        chest='cape';   ctorso='robe';   legs='robehem';     m='4A2A6A';k='2E1844';b='A88C40';s='140A1E';h='8A5EB0';a='F0C040';o='0A0612'},
  @{n='Ascendant';    hc='AscendantCrown';   cc='AscendantRobe';     lc='AscendantLeggings';   helm='sunburst';   hopt='';        chest='robeflow';      legs='robehem';     m='E8E0D0';k='B0A48A';b='D0A040';s='4A4030';h='FFFFFF';a='FFE890';o='1E1A12'},
@@ -167,6 +169,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'tatty' { Rows $m @(@(15,2,2),@(16,3,3)) $dy; ClearBox $m 3 (13+$dy) 3 (13+$dy); ClearBox $m 4 (11+$dy) 4 (11+$dy) }   # torn, holes in it
         'crownpeak' { Rows $m @(@(3,8,12),@(2,9,11),@(1,10,10)) $dy }
         'veil'  { Rows $m @(@(3,8,11),@(2,9,10),@(15,11,15),@(16,12,14)) $dy }                    # a low point, and a veil hanging past the chin
+        'ears'  { Rows $m @(@(3,6,8),@(2,6,7),@(1,6,6),@(3,10,12),@(2,11,12),@(1,12,12)) $dy }   # a wolf's pelt, its two ears still standing on the crown (Wildstalker)
       }
       PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
       Fill $g 11 (9+$dy) 14 (13+$dy) 'F'; Fill $g 15 (10+$dy) 15 (12+$dy) 'F'      # the face is shadow
@@ -176,6 +179,7 @@ function DrawHelm($g,$fam,$opt,$dy){
         'lens'      { Put $g 13 (10+$dy) 'A'; Put $g 14 (10+$dy) 'A'; Put $g 14 (9+$dy) 'A0'; Put $g 13 (10+$dy) 'W'; Put $g 16 (10+$dy) 'A0'; Put $g 16 (9+$dy) 'A' }   # the monocle's rim stands off the face
         'crownpeak' { Fill $g 6 (6+$dy) 14 (6+$dy) 'B'; Put $g 10 (6+$dy) 'B1' }                # a bone circlet round the cowl
         'tatty'     { Put $g 4 (11+$dy) 'F' }
+        'ears'      { Put $g 7 (3+$dy) 'B'; Put $g 11 (3+$dy) 'B'; Put $g 12 (10+$dy) 'A1' }    # the pale inside of the ears, and one eye catching the light
         'veil'      {
           # THE RITUALIST'S VEIL (the Cursed Mage's pre-hardmode rung, 2026-09-30): only the eyes
           # show -- the cloth drops over the mouth and hangs past the chin, a bone-bead hem at
@@ -370,6 +374,13 @@ function DrawHelm($g,$fam,$opt,$dy){
       Fill $g 13 (12+$dy) 15 (13+$dy) 'B'; Put $g 15 (12+$dy) 'B1'                 # the jaw
       if ($opt -eq 'horn')  { Line $g @(@(6,3),@(5,2),@(4,1)) 'B' $dy; Put $g 4 (0+$dy) 'B1' }
       if ($opt -eq 'tusks') { Put $g 16 (11+$dy) 'B1'; Put $g 16 (10+$dy) 'B'; Put $g 16 (13+$dy) 'B1' }
+      if ($opt -eq 'antlers') {
+        # THE PRIMEVAL (the Beast Tamer's last rung, 2026-12-08): the skull crowned with two antlers
+        # that branch back and forward, and a green fire lit in its socket -- older than the alpha.
+        Line $g @(@(7,3),@(6,2),@(5,2),@(4,2),@(3,1)) 'B' $dy; Put $g 5 (1+$dy) 'B1'; Put $g 3 (1+$dy) 'B1'; Put $g 7 (3+$dy) 'B0'
+        Line $g @(@(12,3),@(13,2),@(14,2),@(15,2),@(16,1)) 'B' $dy; Put $g 14 (1+$dy) 'B1'; Put $g 16 (1+$dy) 'B1'; Put $g 12 (3+$dy) 'B0'
+        Put $g 12 (7+$dy) 'A'; Put $g 13 (7+$dy) 'A1'; Put $g 12 (8+$dy) 'A0'
+      }
     }
     'ritualmask' {
       $m=NewMask; Rows $m @(@(5,6,10),@(6,5,10),@(7,5,10),@(8,5,10),@(9,5,10),@(10,5,10),@(11,5,10),@(12,5,10),@(13,6,10)) $dy

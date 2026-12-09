@@ -552,3 +552,49 @@ Tamer** (`BeastTamerPlayer.ApplyBranch`, cada frame):
   nodos generados viejos ("Beast ...") se devuelven solos (1 punto cada uno).
 - **Pruebas:** `BeastBranchSourceSmokeTest` (nueva) comprueba cada tarjeta contra su código, las
   cifras de las reglas, la keystone y los reembolsos.
+
+### Paso 7: armaduras y accesorios (2026-12-08, sin jugar)
+
+También en mis manos ("Decide tú"). Como las demás escaleras: las **piezas** dan poder de
+Invocador a cualquiera (huecos y daño); solo el **bono de set** es del Beast Tamer y se corta si no
+lo eres (`if (!tamer.IsActiveBeastTamer()) return;`). Cada set toca **una parte distinta** del
+oficio:
+
+| Set | Etapa (material) | Piezas | Bono de set (solo Beast Tamer) |
+|---|---|---|---|
+| **Wildstalker** (nuevo) | inicio de hardmode (cuero, Almas de la Noche, plumas de grifo) | def 6/9/7; +1 hueco +6 %, +1 hueco +8 %, +6 % vel. látigo +8 % mov. | **la sangre:** la Ferocidad se llena un 25 % más rápido, y cada presa que muere sangrando da 5 más |
+| **Alphahide** (rehecho) | tras los mecánicos (clorofita, púas de mantícora) | def 10/14/10; +1 +8 %, +1 +14 %, +10 % vel. látigo +8 % mov. | **la manada:** tus criaturas tienen un 20 % más de vida, y tus látigos de domador curan un 30 % más |
+| **Primeval** (nuevo) | tras Golem (caparazón de escarabajo, escamas de hidra, Almas de Poder) | def 11/15/11; +1 +12 %, +1 +14 %, +8 % daño +10 % mov. | **la forma:** +2 huecos, y PRIMAL FORM pega un 20 % más y dura 2 s más |
+
+- El Alphahide de antes daba Ferocidad y forma a **cualquier** Invocador y se hacía con Madera
+  Tenebrosa (de la Luna Calabaza, después de Plantera) en el escalón de los mecánicos.
+- **Arte** (`gen_armor.ps1`): el Wildstalker es una capucha de piel de lobo con las **orejas** aún
+  puestas (opción nueva `ears` de `deephood`), oliva, ojos rojos; el Primeval es el cráneo de bestia
+  con **cornamenta** y la cuenca encendida en verde (opción nueva `antlers` de `beastskull`), jade.
+
+**La familia de accesorios** (D-032; `Content/Items/PackFamily.cs`), espejo de la del Host:
+
+```
+Alpha's Fang -+- Beastlord's Collar -+
+              +- Primal Totem -------+- Wildheart Mantle -+
+Eternal Crown ------------------------------------------+- Covenant of the Wild
+```
+
+| Pieza | Etapa | Lo suyo | Lleva |
+|---|---|---|---|
+| Alpha's Fang | antes del Muro | la Ferocidad un 30 % más rápido, +5 % daño | — |
+| Beastlord's Collar | hardmode (Emblema de Invocador) | +1 hueco, las criaturas +10 % de vida | el Colmillo |
+| Primal Totem | hardmode (plumas de grifo) | +1 hueco, la forma pega un 10 % más | el Colmillo |
+| Wildheart Mantle | tras Plantera (ectoplasma) | la Q descansa 2 s menos tras la forma | Collar + Totem (el Colmillo una vez) |
+| Covenant of the Wild | Manipulador Antiguo (escamas del Dragón Estelar) | la forma dura 2 s más | el Manto + la Eternal Crown |
+
+- Cada combinada da lo de sus partes en un solo hueco y no se pone junto a ellas. Los dos
+  pactos (Host y Wild) llevan la Corona, así que **no se ponen juntos**; la Corona tampoco con
+  ninguno de los dos.
+- **Suelo de descanso:** por mucho que se recorte (Swift Return, el Manto), la Q descansa al menos
+  5 s tras la forma (`PrimalFormRules.MinRestTicks`).
+- Antes eran tres piezas sueltas sobre la misma barra (Colmillo 30 %, Collar 55 % y la mitad de
+  bajada, Totem 25 % más fuerte). La bajada lenta ya es de Lingering Rage (D-019).
+- **Pruebas:** `PackFamilySourceSmokeTest` (nueva); `ArmorSourceSmokeTest`,
+  `SubclassArmorSourceSmokeTest` (escalera, puertas, bonos y recetas), `AccessorySourceSmokeTest` y
+  `ArmorSpriteQualitySourceSmokeTest` (46 sets, 138 iconos) puestas al día.

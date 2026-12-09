@@ -55,6 +55,9 @@ $materials = [ordered]@{
   'TamerWhistle'=@('D8C8A0','F0C050','6A4A28');
   # the Wildmend Lash (2026-12-07, D-053 step 3): a living green vine with pink buds that heal, a wooden grip
   'Wildmend'=@('3E9E4E','F4A6C0','5A3A1E');
+  # the pack family (2026-12-08, D-053 step 7): the mantle a wolf's grey-brown pelt with amber eyes,
+  # the covenant a forest-green field torn by blood-red claws
+  'Wildheart'=@('7A6A54','FF8030','3A2E20'); 'WildCovenant'=@('2E5A3A','FF5A3A','10281A');
   'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030'); 'PhantomReliquary'=@('6A8AB0','D8F4FF','24344A');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
@@ -631,6 +634,26 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
       Poly $g @(($cx-2.4),($cy+1.6),($cx+2.4),($cy+1.6),($cx+2.4),($cy-1.4),($cx+1.2),($cy-0.2),$cx,($cy-2.2),($cx-1.2),($cy-0.2),($cx-2.4),($cy-1.4)) 'gold'   # the crown
       Px $g $cx ($cy+0.6) 'a'                                                                 # its stone
     }
+    'pelt' {
+      # THE WILDHEART MANTLE (the pack family's combined tier, D-053): the Collar and the Totem worn
+      # as one -- a wolf's pelt thrown over the shoulders, its head at the top with both ears up and
+      # its eyes lit, the fur hanging to a ragged hem, and the Alpha's Fang as the clasp at the throat.
+      Poly $g @(2.5,5.5,($w-3.5),5.5,($w-1),($h-2.5),($w-3.5),($h-4),($cx+1.5),($h-1.5),$cx,($h-3.5),($cx-1.5),($h-1.5),3.5,($h-4),1,($h-2.5)) 'm'   # the pelt, a ragged hem
+      foreach ($x in @(4.5,($w-5.5))) { Seg $g $x 8 $x ($h-4.5) 0.6 'g' }                    # the fur's dark streaks
+      Poly $g @(($cx-3.4),3.2,($cx-2.6),0.4,($cx-1),2.2) 'm'; Poly $g @(($cx+1),2.2,($cx+2.6),0.4,($cx+3.4),3.2) 'm'   # the ears
+      Ellipse $g $cx 4.2 3.4 2.6 'm'                                                          # the head
+      Ellipse $g $cx 5.8 1.4 1.1 'g'                                                          # the muzzle
+      Px $g ($cx-1.6) 3.8 'a'; Px $g ($cx+1.4) 3.8 'a'                                        # the eyes, lit
+      Poly $g @(($cx-1.2),7.4,($cx+1.2),7.4,$cx,10.2) 'bone'                                  # the fang clasp
+    }
+    'wildseal' {
+      # THE COVENANT OF THE WILD (D-053): a gold seal round a forest-green field, three claw marks
+      # torn across it, blood-red, and three fangs hanging below: the whole pack and the Eternal
+      # Crown, sworn on one seal.
+      foreach ($dx in @(-3,0,3)) { Poly $g @(($cx+$dx-1.1),10.8,($cx+$dx+1.1),10.8,($cx+$dx),(15.4-[Math]::Abs($dx)*0.3)) 'bone' }   # the fangs
+      Ellipse $g $cx 6.5 5.6 5.6 'gold'; Ellipse $g $cx 6.5 4 4 'm'                           # the seal
+      foreach ($k in @(-1,0,1)) { Seg $g ($cx+1.2+$k*1.8) 4 ($cx-1.2+$k*1.8) 9 0.6 'a' }     # the claw marks
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -768,6 +791,8 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'OverclockGovernor') { $k='horn' }      # the Herald's Horn (the class kept its old name): a brass horn, the herald's blue pennant hanging from it
       elseif ($n -match 'WarlordsBanner') { $k='warbanner' }    # the Standard and the Horn borne as one: a crossbar banner, swallowtailed, two swords crossed on it
       elseif ($n -match 'HostCovenant') { $k='hostseal' }       # the host's covenant: a gold seal ringed with rays of light round a crown on ivory
+      elseif ($n -match 'WildheartMantle') { $k='pelt' }        # the Collar and the Totem worn as one: a wolf's pelt over the shoulders, the Fang its clasp
+      elseif ($n -match 'WildCovenant') { $k='wildseal' }       # the pack's covenant: a gold seal, three claw marks torn across green, three fangs hanging
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }

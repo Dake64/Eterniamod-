@@ -171,6 +171,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   cuando acaba, la forma **empieza otra vez** sin descanso. Se retiran con reembolso los 8 nodos
   viejos y APEX ALPHA (+30 % de daño, -1 invocación: un trueque plano). Ninguna cura nueva: la
   regla 8 (solo látigos y comida) sigue. Cifras en `PrimalFormRules` y `TamingRules`.
+  **El equipo** (paso 7, 2026-12-08; "Decide tú"): una **escalera de tres sets**, cada uno sobre una
+  parte distinta del oficio y con su bono cortado si no eres Beast Tamer: **Wildstalker** (inicio de
+  hardmode, la sangre: Ferocidad +25 % y +5 por presa que muere sangrando), **Alphahide** (rehecho,
+  tras los mecánicos y de clorofita, la manada: +20 % de vida a las criaturas y +30 % de curación de
+  los látigos de domador) y **Primeval** (tras Golem, la forma: +2 huecos, la forma +20 % y 2 s
+  más). Y una **familia de accesorios que se funde** (D-032, `PackFamily`): Alpha's Fang (la
+  Ferocidad) se funde en el Beastlord's Collar (la vida) y el Primal Totem (la forma); los dos, en el
+  Wildheart Mantle (la Q descansa 2 s menos); el Manto y la Eternal Crown, en el **Covenant of the
+  Wild** (la forma 2 s más). Los dos pactos comparten la Corona y no se ponen juntos. La Q nunca
+  descansa menos de 5 s tras la forma, por mucho equipo que se lleve.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

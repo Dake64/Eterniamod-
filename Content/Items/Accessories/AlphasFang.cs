@@ -6,7 +6,9 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. The pack whips itself into a fury 30% faster.
+    // Pre-Hardmode: the root of the PACK family (PackFamily, D-053, step 7) -- the BLOOD. Ferocity
+    // fills 30% faster for a Beast Tamer, +5% summon damage for any Summoner. The Beastlord's Collar
+    // and the Primal Totem are both forged from it.
     public class AlphasFang : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/AlphasFang";
@@ -16,10 +18,15 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<BeastTamerPlayer>().AccFerocityGainMult *= 1.30f;
+            var tamer = player.GetModPlayer<BeastTamerPlayer>();
 
+            // The fang's own
+            tamer.AccFerocityGainMult *= 1.30f;
             player.GetDamage(DamageClass.Summon) += 0.05f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            PackFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

@@ -2386,17 +2386,54 @@ Mods: {
 
 			AlphasFang: {
 				DisplayName: Alpha's Fang
-				Tooltip: The pack whips itself into a fury 30% faster.
+				Tooltip:
+					'''
+					+5% summon damage
+					Beast Tamer: Ferocity fills 30% faster
+					'''
 			}
 
 			BeastlordsCollar: {
 				DisplayName: Beastlord's Collar
-				Tooltip: Ferocity fills 55% faster and drains half as fast. The Primal Form is always close.
+				Tooltip:
+					'''
+					+5% summon damage and +1 minion
+					Beast Tamer: Ferocity fills 30% faster, and your creatures have 10% more life
+					Will not be worn beside the Alpha's Fang
+					'''
 			}
 
 			PrimalTotem: {
 				DisplayName: Primal Totem
-				Tooltip: The Primal Form hits 25% harder. The burst build.
+				Tooltip:
+					'''
+					+5% summon damage and +1 minion
+					Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 10% harder
+					Will not be worn beside the Alpha's Fang
+					'''
+			}
+
+			WildheartMantle: {
+				DisplayName: Wildheart Mantle
+				Tooltip:
+					'''
+					The Collar and the Totem, worn as one.
+					+5% summon damage and +2 minions
+					Beast Tamer: Ferocity fills 30% faster; your creatures have 10% more life; the Primal Form hits 10% harder, and after it the key rests 2 seconds less
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			WildCovenant: {
+				DisplayName: Covenant of the Wild
+				Tooltip:
+					'''
+					The whole pack and the Eternal Crown, bound in one covenant.
+					+19% summon damage and +4 minions
+					Beast Tamer: Ferocity fills 69% faster; your creatures have 10% more life; the Primal Form hits 22% harder and lasts 2 seconds longer, and after it the key rests 2 seconds less
+					And the Crown's gifts: for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder; for the Advanced Summoner, Command 30% faster and the Ascension's echoes 5% more of the hit
+					Will not be worn beside the pieces it was forged from, or the Covenant of the Host
+					'''
 			}
 
 			CapacitorBank: {
@@ -2551,7 +2588,7 @@ Mods: {
 					Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder
 					Tech Summoner: the Power Core charges 30% faster, and the Overdrive shield hardens by 10
 					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit
-					Will not be worn beside the Covenant of the Host
+					Will not be worn beside the Covenant of the Host or the Covenant of the Wild
 					'''
 			}
 
@@ -2563,7 +2600,7 @@ Mods: {
 					+19% summon damage and +4 minions
 					Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less
 					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder
-					Will not be worn beside the pieces it was forged from
+					Will not be worn beside the pieces it was forged from, or the Covenant of the Wild
 					'''
 			}
 
@@ -3013,6 +3050,21 @@ Mods: {
 				Tooltip: +8% ranged critical strike chance and +10% movement speed
 			}
 
+			WildstalkerHood: {
+				DisplayName: Wildstalker Hood
+				Tooltip: +1 minion and +6% summon damage
+			}
+
+			WildstalkerCoat: {
+				DisplayName: Wildstalker Coat
+				Tooltip: +1 minion and +8% summon damage
+			}
+
+			WildstalkerBoots: {
+				DisplayName: Wildstalker Boots
+				Tooltip: +6% whip speed and +8% movement speed
+			}
+
 			AlphahideHood: {
 				DisplayName: Alphahide Hood
 				Tooltip: +1 minion and +8% summon damage
@@ -3025,7 +3077,22 @@ Mods: {
 
 			AlphahideGreaves: {
 				DisplayName: Alphahide Greaves
-				Tooltip: +10% whip speed and +10% movement speed
+				Tooltip: +10% whip speed and +8% movement speed
+			}
+
+			PrimevalSkull: {
+				DisplayName: Primeval Skull
+				Tooltip: +1 minion and +12% summon damage
+			}
+
+			PrimevalPlate: {
+				DisplayName: Primeval Plate
+				Tooltip: +1 minion and +14% summon damage
+			}
+
+			PrimevalGreaves: {
+				DisplayName: Primeval Greaves
+				Tooltip: +8% summon damage and +10% movement speed
 			}
 
 			ExoframeHelm: {

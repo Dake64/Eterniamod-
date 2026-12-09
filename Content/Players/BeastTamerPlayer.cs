@@ -54,6 +54,14 @@ namespace Eternia.Content.Players
         public float AccFerocityDecayMult = 1f;
         public float AccFrenzyDamage;
 
+        // --- Armour and accessory hooks of the Beast Tamer's gear (step 7; reset every frame). They
+        // count only for an active Beast Tamer: the pieces are Summoner gear, the turn is the subclass's.
+        public float AccPreyFill;        // a prey that dies bleeding gives this much more Ferocity (Wildstalker)
+        public float AccCreatureLife;    // added to your creatures' life multiplier (Alphahide, the Collar)
+        public float AccWhipHeal;        // added to the tamer whips' heal multiplier (Alphahide)
+        public int AccFormBonusTicks;    // the PRIMAL FORM lasts this much longer (Primeval, the Covenant)
+        public int AccRestCutTicks;      // the key rests this much less after it (the Wildheart Mantle)
+
         public bool InForm => FormTimer > 0;
 
         // --- The Beast branch, read every frame (ApplyBranch; the numbers are PrimalFormRules' and
@@ -75,6 +83,7 @@ namespace Eternia.Content.Players
         private bool swiftReturn;
         private bool alphasCall;
         private bool wildHunt;
+        private bool active;          // an active Beast Tamer this frame (the gear's gate)
 
         // The Beast keystone's name, from the registry (so the tree and the effect never disagree).
         private static readonly string WildHuntNode = PassiveRegistry.KeystoneName("Beast");
@@ -84,6 +93,11 @@ namespace Eternia.Content.Players
             AccFerocityGainMult = 1f;
             AccFerocityDecayMult = 1f;
             AccFrenzyDamage = 0f;
+            AccPreyFill = 0f;
+            AccCreatureLife = 0f;
+            AccWhipHeal = 0f;
+            AccFormBonusTicks = 0;
+            AccRestCutTicks = 0;
         }
 
         // THE BEAST BRANCH: each node's turn of taming, life, healing, the bar or the form (their
@@ -94,6 +108,7 @@ namespace Eternia.Content.Players
         {
             bool on = IsActiveBeastTamer();
 
+            active = on;
             scentOfBlood = on && HasBeast("Scent of Blood");
             gentleHand = on && HasBeast("Gentle Hand");
             branchSlots = !on ? 0 : PrimalFormRules.BranchSlot *
@@ -132,11 +147,12 @@ namespace Eternia.Content.Players
         // Patient Hunter: what you subdue stays down longer and eats faster (the server is told).
         public bool PatientHunter => patientHunter;
 
-        // Mending Lash: the tamer whips' heal is multiplied by this.
-        public float WhipHealMult => mendingLash ? TamingRules.MendingLashMult : 1f;
+        // Mending Lash (and the Alphahide set): the tamer whips' heal is multiplied by this.
+        public float WhipHealMult => (mendingLash ? TamingRules.MendingLashMult : 1f) + (active ? AccWhipHeal : 0f);
 
-        // Thick Hide: your creatures' life is multiplied by this.
-        public float CreatureLifeMult => thickHide ? 1f + TamingRules.ThickHideLife : 1f;
+        // Thick Hide (and the Alphahide set, the Beastlord's Collar): your creatures' life is
+        // multiplied by this.
+        public float CreatureLifeMult => (thickHide ? 1f + TamingRules.ThickHideLife : 1f) + (active ? AccCreatureLife : 0f);
 
         // Will to Live: once each call, the blow that would make a creature faint leaves it at 1 life.
         public bool WillToLive => willToLive;
@@ -160,7 +176,7 @@ namespace Eternia.Content.Players
         private int BleedingCounted => deepWounds ? PrimalFormRules.DeepWoundsCounted : PrimalFormRules.BleedingCounted;
 
         // Feast of Prey: a prey that dies bleeding gives 15, not 10.
-        private float FillPerPrey => feastOfPrey ? PrimalFormRules.FeastFillPerPrey : PrimalFormRules.FillPerPrey;
+        private float FillPerPrey => (feastOfPrey ? PrimalFormRules.FeastFillPerPrey : PrimalFormRules.FillPerPrey) + (active ? AccPreyFill : 0f);
 
         // What a transformed creature's blows are multiplied by: the form's own, times its bonuses --
         // Primal Might, the gear and the world's tier (AccFrenzyDamage) -- so "the form hits 25%
@@ -328,8 +344,11 @@ namespace Eternia.Content.Players
             }
 
             // Long Hunt: the form lasts three seconds longer. Swift Return: the key rests four less.
-            int duration = PrimalFormRules.DurationTicks(tier) + (longHunt ? PrimalFormRules.LongHuntTicks : 0);
-            int rest = PrimalFormRules.RestTicks(tier) - (swiftReturn ? PrimalFormRules.SwiftReturnCutTicks : 0);
+            // The gear: Primeval and the Covenant lengthen the form; the Wildheart Mantle shortens the
+            // rest (never under PrimalFormRules.MinRestTicks).
+            int duration = PrimalFormRules.DurationTicks(tier) + (longHunt ? PrimalFormRules.LongHuntTicks : 0) + AccFormBonusTicks;
+            int rest = PrimalFormRules.RestTicks(tier) - (swiftReturn ? PrimalFormRules.SwiftReturnCutTicks : 0) - AccRestCutTicks;
+            rest = System.Math.Max(PrimalFormRules.MinRestTicks, rest);
 
             FormTimer = duration;
             FormDuration = duration;

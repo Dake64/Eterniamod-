@@ -6,7 +6,7 @@ namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord. The Summoner's capstone -- it drives all three Summoner mechanics at once
     // (Ferocity, the Power Core, Command). The Covenant of the Host carries it (HostFamily, D-052),
-    // so the two refuse each other.
+    // and so does the Covenant of the Wild (PackFamily, D-053): the Crown refuses both.
     public class EternalCrown : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/EternalCrown";
@@ -36,7 +36,7 @@ namespace Eternia.Content.Items.Accessories
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
-            HostFamily.CanEquipTogether(equippedItem, incomingItem);
+            HostFamily.CanEquipTogether(equippedItem, incomingItem) && PackFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

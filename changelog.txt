@@ -74,6 +74,13 @@
   give the Beast Tamer a slot), and the WILD HUNT: the prey of a Primal Form still feed Ferocity,
   and a full bar as it ends turns your pack again at once. The eight old nodes and Apex Alpha give
   their points back.
+- THE BEAST TAMER'S GEAR: three armours, each for one part of the hunt (their set bonus only for a
+  Beast Tamer) -- the WILDSTALKER (early hardmode; Ferocity 25% faster and 5 more per bleeding
+  prey), the ALPHAHIDE remade (after the mechanical bosses, from chlorophyte; your creatures +20%
+  life, tamer whips heal 30% more) and the PRIMEVAL (after Golem; +2 slots, the Primal Form 20%
+  harder and 2 s longer). The pack accessories fuse: the Alpha's Fang into the Beastlord's Collar
+  (creature life) and the Primal Totem (the form), both into the WILDHEART MANTLE (the key rests 2 s
+  less), and the Mantle with the Eternal Crown into the COVENANT OF THE WILD (the form 2 s longer).
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

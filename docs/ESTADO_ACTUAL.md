@@ -13,8 +13,8 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
   Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
-  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode y la rama;
-  sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7883 de 7900, casi lleno: cada paso nuevo tiene que
+  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode, la rama y el
+  equipo; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7883 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -23,7 +23,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 194 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 196 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
 - **10 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner
   y Advanced Summoner (estas dos, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -32,7 +32,7 @@
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
-- **Contenido:** 476 objetos y 8 NPC/jefes (tabla completa en `CONTENIDO.md`; al 2026-12-08).
+- **Contenido:** 484 objetos y 8 NPC/jefes (tabla completa en `CONTENIDO.md`; al 2026-12-08).
 
 ## Publicado en la 0.9 pero SIN probar dentro del juego
 
@@ -137,8 +137,13 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      forma para el Beast Tamer; cuatro huecos suyos) y la keystone **WILD HUNT** (las presas de la
      forma llenan la barra; llena al acabar, la forma vuelve a empezar). Los 8 nodos viejos y Apex
      Alpha devuelven sus puntos. Compila, 195/195. Diseño (lo decidió Claude): sección 12.
-   - Siguiente: los **pasos 7 a 10** (el equipo, el balance, la simulación y la guía), que
-     Claude diseña y programa seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
+   - **Paso 7 (el equipo) PROGRAMADO el 2026-12-08, sin jugar, con commit:** tres sets, uno por
+     parte del oficio (Wildstalker la sangre, Alphahide rehecho la manada, Primeval la forma; bono
+     solo para el Beast Tamer) y la familia que se funde (Fang → Collar/Totem → Wildheart Mantle →
+     con la Corona, Covenant of the Wild). Arte nuevo: orejas de lobo y cornamenta. Compila,
+     196/196. Diseño (lo decidió Claude): sección 12.
+   - Siguiente: los **pasos 8 a 10** (el balance, la simulación y la guía), que Claude diseña y
+     programa seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
 
 ## Esta sesión (2026-12-04)
 

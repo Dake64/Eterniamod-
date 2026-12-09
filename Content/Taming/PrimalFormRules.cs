@@ -108,6 +108,11 @@ namespace Eternia.Content.Taming
         // Swift Return: the key rests 4 seconds less after the form.
         public const int SwiftReturnCutTicks = 240;
 
+        // THE GEAR (step 7): the Wildheart Mantle cuts the rest by 2 seconds; with Swift Return the
+        // rest never drops under 5 seconds.
+        public const int MantleRestCutTicks = 120;
+        public const int MinRestTicks = 5 * 60;
+
         // Growing Pack, Den of Many, Great Pack and Boundless Pack: a minion slot each (the Beast
         // Tamer's only; its promotion gives the fifth).
         public const int BranchSlot = 1;

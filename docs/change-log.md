@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-08 - Beast Tamer, paso 7: armaduras y accesorios (D-053)
+
+- Objetivo: el paso 7 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo"; el
+  diseño, "Decide tú"). Detalle y tablas en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: `WildstalkerSet.cs` y `PrimevalSet.cs` (nuevos), `AlphahideSet.cs`
+  (rehecho: clorofita y púas de mantícora; bono solo del Beast Tamer), `PackFamily.cs` (nuevo: quién
+  absorbe a quién), `AlphasFang.cs`, `BeastlordsCollar.cs`, `PrimalTotem.cs` (rehechos),
+  `WildheartMantle.cs` y `WildCovenant.cs` (nuevos), `EternalCrown.cs` y `HostCovenant.cs` (también
+  consultan `PackFamily`), `BeastTamerPlayer.cs` (ganchos `AccPreyFill`, `AccCreatureLife`,
+  `AccWhipHeal`, `AccFormBonusTicks`, `AccRestCutTicks`), `PrimalFormRules.cs` (`MantleRestCutTicks`,
+  `MinRestTicks`), `tools/gen_armor.ps1` (dos sets; opciones `ears` y `antlers`),
+  `tools/gen_items.ps1` (formas `pelt` y `wildseal`), `en-US.hjson`.
+- Cambios: tres sets, uno por parte del oficio (Wildstalker la sangre, Alphahide la manada,
+  Primeval la forma); la familia se funde (Fang -> Collar/Totem -> Wildheart Mantle -> con la
+  Corona, Covenant of the Wild). Los dos pactos no se ponen juntos. La Q descansa al menos 5 s.
+- Verificacion: compila sin errores; prueba nueva `PackFamilySourceSmokeTest`; ajustadas
+  `ArmorSourceSmokeTest`, `SubclassArmorSourceSmokeTest`, `AccessorySourceSmokeTest` y
+  `ArmorSpriteQualitySourceSmokeTest` (46 sets, 138 iconos). Iconos nuevos sin avisos del revisor.
+  Sin jugar.
+- Pendientes/riesgos: P1 nuevo en `PENDIENTES_Y_RIESGOS.md` (el Primeval y el Covenant alargan la
+  forma 4 s; con WILD HUNT lo mide la simulación, paso 9).
+
 ## 2026-12-08 - Beast Tamer, paso 6: la rama Beast (D-053)
 
 - Objetivo: el paso 6 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo";

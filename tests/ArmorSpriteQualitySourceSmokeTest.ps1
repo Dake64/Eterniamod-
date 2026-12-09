@@ -28,7 +28,7 @@ $MIN_MEDIAN_FAMILIES = 2
 $MAX_SATURATION = 90
 
 $icons = Get-ChildItem -Path $armorDir -Filter "*.png" | Where-Object { $_.Name -notmatch '_(Head|Body|Legs|Back)\.png$' }
-if ($icons.Count -ne 132) { throw "Expected 132 armour icons (44 sets x 3 pieces; the Herald and the Ascendant joined on 2026-12-06); found $($icons.Count)." }
+if ($icons.Count -ne 138) { throw "Expected 138 armour icons (46 sets x 3 pieces; the Wildstalker and the Primeval joined on 2026-12-08); found $($icons.Count)." }
 
 $allTones = New-Object System.Collections.ArrayList
 $allFamilies = New-Object System.Collections.ArrayList
@@ -77,15 +77,15 @@ foreach ($icon in $icons) {
 }
 
 $sortedTones = @($allTones | Sort-Object); $medianTones = $sortedTones[[int]($sortedTones.Count / 2)]
-if ($medianTones -lt $MIN_MEDIAN_TONES) { throw "Median tones across the 132 icons is $medianTones, under $MIN_MEDIAN_TONES -- the plates have gone flat." }
+if ($medianTones -lt $MIN_MEDIAN_TONES) { throw "Median tones across the 138 icons is $medianTones, under $MIN_MEDIAN_TONES -- the plates have gone flat." }
 $sortedFamilies = @($allFamilies | Sort-Object); $medianFamilies = $sortedFamilies[[int]($sortedFamilies.Count / 2)]
-if ($medianFamilies -lt $MIN_MEDIAN_FAMILIES) { throw "Median hue families across the 132 icons is $medianFamilies, under $MIN_MEDIAN_FAMILIES -- one ramp per set again." }
+if ($medianFamilies -lt $MIN_MEDIAN_FAMILIES) { throw "Median hue families across the 138 icons is $medianFamilies, under $MIN_MEDIAN_FAMILIES -- one ramp per set again." }
 
 # --- No two sets are one set in two palettes -------------------------------------------
 # Compared on alpha masks (helm + chest), which ignore colour entirely.
 
 $setNames = Get-ChildItem -Path $armorDir -Filter "*Set.cs" | ForEach-Object { $_.BaseName -replace 'Set$', '' }
-if ($setNames.Count -ne 44) { throw "Expected 44 armour sets; found $($setNames.Count)." }
+if ($setNames.Count -ne 46) { throw "Expected 46 armour sets; found $($setNames.Count)." }
 
 $silhouettes = @{}
 foreach ($set in $setNames) {
@@ -99,6 +99,6 @@ foreach ($set in $setNames) {
 # docs/armor-reference is a mirror of the shipped icons, so the design doc never shows stale art.
 $refDir = Join-Path $repoRoot "docs\armor-reference"
 $refCount = (Get-ChildItem -Path $refDir -Filter "*.png" -ErrorAction SilentlyContinue).Count
-if ($refCount -ne 132) { throw "docs\armor-reference holds $refCount icons, not 132; run tools\gen_armor.ps1 so the docs match what ships." }
+if ($refCount -ne 138) { throw "docs\armor-reference holds $refCount icons, not 138; run tools\gen_armor.ps1 so the docs match what ships." }
 
-Write-Host "Armor sprite quality smoke test passed (132 icons at 2x2; median $medianTones tones, $medianFamilies hue families; 44 distinct silhouettes)."
+Write-Host "Armor sprite quality smoke test passed (138 icons at 2x2; median $medianTones tones, $medianFamilies hue families; 46 distinct silhouettes)."

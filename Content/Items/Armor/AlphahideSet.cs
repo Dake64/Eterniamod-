@@ -2,13 +2,21 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Taming;
 using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- BEAST TAMER (Ferocity).
-    // Set bonus: Ferocity fills 60% faster AND the PRIMAL FORM hits 20% harder -- the pack reaches
-    // its fury sooner and that fury means more.
+    // AFTER THE MECHANICAL BOSSES -- BEAST TAMER (the bond), the middle rung of the ladder (reworked
+    // 2026-12-08, step 7 of D-053): chlorophyte and manticore spines from the desert. The Wildstalker
+    // fills the bar and the Primeval deepens the form; the Alphahide keeps the pack standing -- your
+    // creatures have 20% more life, and your tamer whips heal 30% more.
+    //
+    // Until 2026-12-08 it was "Ferocity 60% faster and the Primal Form 20% harder", any Summoner's,
+    // from Spooky Wood (a Pumpkin Moon wood, after Plantera) at the mechanical bosses' rung.
+    //
+    // Inert for any other class -- the pieces' own bonuses are plain Summoner power (slots and summon
+    // damage), as every ladder's are; only the set bonus is the subclass's, and it gates on being one.
     [AutoloadEquip(EquipType.Head)]
     public class AlphahideHood : SummonerArmor
     {
@@ -16,7 +24,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 270);
             Item.headSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Head);
         }
 
@@ -32,18 +40,23 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus =
-                "Ferocity fills 60% faster, and the Primal Form hits 20% harder";
+            player.setBonus = "Your creatures have 20% more life, and your tamer whips heal 30% more";
 
             var tamer = player.GetModPlayer<BeastTamerPlayer>();
-            tamer.AccFerocityGainMult *= 1.60f;
-            tamer.AccFrenzyDamage += 0.20f;
+
+            if (!tamer.IsActiveBeastTamer())
+            {
+                return;
+            }
+
+            tamer.AccCreatureLife += 0.20f;
+            tamer.AccWhipHeal += 0.30f;
         }
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpookyWood, 100)
-                .AddIngredient(ItemID.Leather, 10)
+                .AddIngredient(ItemID.ChlorophyteBar, 10)
+                .AddIngredient<ManticoreSpine>(2)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }
@@ -55,7 +68,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 13, rare: ItemRarityID.Yellow, valueSilver: 320);
+            SetArmorDefaults(defense: 14, rare: ItemRarityID.Yellow, valueSilver: 330);
             Item.bodySlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Body);
         }
 
@@ -67,8 +80,8 @@ namespace Eternia.Content.Items.Armor
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpookyWood, 150)
-                .AddIngredient(ItemID.Leather, 15)
+                .AddIngredient(ItemID.ChlorophyteBar, 16)
+                .AddIngredient<ManticoreSpine>(3)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }
@@ -80,20 +93,20 @@ namespace Eternia.Content.Items.Armor
 
         public override void SetDefaults()
         {
-            SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 260);
+            SetArmorDefaults(defense: 10, rare: ItemRarityID.Yellow, valueSilver: 270);
             Item.legSlot = EquipLoader.GetEquipSlot(Mod, Name, EquipType.Legs);
         }
 
         public override void UpdateEquip(Player player)
         {
-            player.GetDamage(DamageClass.SummonMeleeSpeed) += 0.10f;
-            player.moveSpeed += 0.10f;
+            player.GetAttackSpeed(DamageClass.Summon) += 0.10f;
+            player.moveSpeed += 0.08f;
         }
 
         public override void AddRecipes() =>
             CreateRecipe()
-                .AddIngredient(ItemID.SpookyWood, 120)
-                .AddIngredient(ItemID.Leather, 12)
+                .AddIngredient(ItemID.ChlorophyteBar, 12)
+                .AddIngredient<ManticoreSpine>(2)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
     }
