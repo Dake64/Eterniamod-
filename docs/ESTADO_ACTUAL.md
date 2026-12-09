@@ -94,7 +94,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      vanilla, que comparten un reloj de golpe);
    - jugarlo (los pasos para probar se dieron en la conversación);
    - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
-6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
+6. **Publicar la 0.10** cuando el dueño lo diga (después del Tech Summoner): armar el `.tmod` con el juego cerrado, revisarlo
    con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
    se cierra con el `.tmod` subido. Ya lleva tres subclases nuevas sin jugar: conviene jugarlas antes.
 7. **El Beast Tamer, TERMINADO en el código** (el dueño lo eligió el 2026-12-07; D-053,
@@ -159,6 +159,11 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - **Siguiente:** que el dueño lo juegue entero (los pasos se dieron en la conversación del
      2026-12-09); que diga si acepta los ajustes de los pasos 6 a 9 (los decidió Claude) y el P2 de
      los látigos de antes del Muro; publicar la guía en #guides solo cuando él lo diga.
+
+8. **El Tech Summoner, en marcha** (el dueño, 2026-12-09: "falta la otra subclase de invocador";
+   entra en la 0.10; D-054, `docs/tech-summoner-assemble.md`): la Q **ASSEMBLE** te pega los drones
+   al cuerpo y te da una armadura (placas) y un arma que disparas tú, distintas según el dron; la
+   barra es de chatarra que recoges. 10 pasos, un commit por paso sin preguntar (sin push).
 
 ## Esta sesión (2026-12-04)
 

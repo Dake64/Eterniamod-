@@ -202,6 +202,21 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   diferentes"; "bestias que imponen respeto". Las bestias las inventa Claude ("tú invéntalas");
   el nombre PRIMAL FORM lo eligió él. Cuatro rondas de `/grill-me`. La regla de la comida y el
   borrado, aprobados por el dueño el 2026-12-07 ("si haz el 2 y el 3").
+- **D-054** · 2026-12-09 · El Tech Summoner **se pone sus drones**: la Q es **ASSEMBLE**, que
+  pega tus drones a tu cuerpo y te da **una armadura y un arma especial, distintas según el
+  dron** (el traje es el del tipo que más tienes fuera). El arma la disparas tú con el clic;
+  la armadura son **placas** que reciben los golpes antes que tú (más gruesas con más drones); si
+  se rompen, los drones caen y tardan 5 s en reiniciarse. La Q otra vez suelta el traje. La barra
+  es de **CHATARRA**: los golpes de tus drones arrancan piezas a los enemigos y las recoges
+  pasando por encima (solo tuyas). Escalones: tras Plantera el segundo tipo se suma como torreta
+  en el hombro; tras Moon Lord, todos los tipos. Los drones se siguen fabricando (D-014) y entra
+  uno nuevo tras Plantera, el **Missile Drone**. Se van el Power Core y el Overdrive Protocol. Rama
+  de 19 nodos con keystone, tres armaduras y una familia de accesorios, como las demás. Entra en
+  la 0.10. Detalle: `docs/tech-summoner-assemble.md`.
+  *Por qué:* el dueño: "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
+  den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación";
+  el resto de su propuesta, "si a todo" (tres rondas de `/grill-me`). La Q de antes era "un rato
+  de más daño" (D-010, D-016) y se pisaba con la Ascensión (D-052).
 
 ## Progresión y balance
 

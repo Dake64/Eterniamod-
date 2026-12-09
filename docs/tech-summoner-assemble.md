@@ -1,0 +1,130 @@
+# Tech Summoner: ASSEMBLE (diseño, 2026-12-09)
+
+Diseñado con el dueño en tres rondas de `/grill-me` ("si a todo" en la segunda y la tercera; la Q
+es idea suya). Decisión: **D-054**. Entra en la 0.10 (sin publicar): con él, el Invocador sale
+completo.
+
+## 0. Por qué se rehace
+
+- **Antes:** el **Power Core** se cargaba solo con el tiempo (más rápido con drones fuera) y,
+  cargado, ya daba daño y defensa sin hacer nada. La Q era el **OVERDRIVE PROTOCOL**: 5 s de +25 %
+  de daño de invocación y +15 de defensa. Es "un rato de más daño" (D-010, D-016) y se pisa con la
+  Ascensión del Advanced Summoner, que también hace pegar más a las invocaciones.
+- Cuatro nodos de su rama daban "crítico de invocación", que las invocaciones no usan: no hacían
+  nada (D-012). Tenía 11 nodos, un set (Exoframe) y dos accesorios; su arsenal no se midió contra
+  vanilla.
+- **La idea del dueño:** "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
+  den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación".
+
+## 1. Las reglas
+
+1. **Los drones se FABRICAN** (D-014, se queda): forjas las piezas (Drone Chassis, Servo Core,
+   Command Chip) con la chatarra tech del mundo y montas cada dron. Siete kits: los seis de hoy y
+   uno nuevo tras Plantera (regla 9). Ninguno se encuentra.
+2. **La barra es de CHATARRA (SCRAP).** Cuando tus drones dañan o destruyen enemigos, les arrancan
+   **piezas** que caen al suelo. Las recoges **pasando por encima** y cada una llena la barra. Una
+   presa que muere suelta más. Las piezas son **solo tuyas** (en multijugador cada uno ve y recoge
+   las suyas) y desaparecen a los pocos segundos. Sin combate, la barra no baja: la chatarra es
+   tuya, pero no se llena sola.
+3. **La Q es ASSEMBLE** (con la barra llena y al menos un dron fuera): tus drones **vuelan hasta ti
+   y se te pegan al cuerpo** (hombros, espalda, brazo). Mientras dura el traje, no pelean solos:
+   **eres tú** el que pelea.
+4. **El traje es el del tipo de dron que más tienes fuera** (empate: el más avanzado). Cada tipo da
+   **su arma** y **lo propio de su armadura** (sección 2).
+5. **El arma la disparas tú:** con el traje puesto, tu clic dispara el arma del traje hacia el
+   cursor; lo que tenías en la mano queda guardado hasta que el traje se suelta. Es daño de
+   invocación.
+6. **Las placas:** el traje tiene una **barra de placas** que recibe los golpes antes que tú.
+   Cuantos más drones lleves pegados, más gruesa. Si se rompe, los drones **caen al suelo echando
+   chispas** y tardan **5 s en reiniciarse** antes de volver a pelear (el castigo, como el desmayo
+   del Beast Tamer).
+7. **Soltarlo:** el traje acaba al acabarse su tiempo, al romperse las placas o **pulsando la Q otra
+   vez** (los drones se sueltan y vuelven a pelear). Después, la Q **descansa** y la barra empieza
+   en 0.
+8. **El dibujo:** los propios drones se ven pegados a tu cuerpo, con un brillo de su color, y el
+   arma en tu brazo. Cada tipo se ve distinto porque son sus drones.
+9. **Un dron nuevo:** el **Missile Drone**, tras Plantera (entre el Rail y el Omega): misiles que
+   persiguen al enemigo.
+
+## 2. Los siete trajes
+
+| Dron | Etapa | Arma del traje | Lo propio de su armadura |
+|---|---|---|---|
+| **Scout** | inicio | **bláster de brazo**: tiros firmes que buscan un poco | ligera: corres y saltas más |
+| **Repeater** | antes del Muro | **minigun de brazo**: una lluvia de balas que acelera | se recarga rápido: más chatarra por pieza |
+| **Tesla** | lo mejor antes del Muro | **guantelete Tesla**: un rayo que salta entre 4 enemigos y los electrocuta | quien te golpea recibe una descarga |
+| **Plasma** | inicio de hardmode | **cañón de plasma**: bolas lentas que explotan y queman | placas al rojo: queman al que te toca |
+| **Rail** | tras los mecánicos | **brazo railgun**: cargas y disparas un rayo que atraviesa toda la fila | la más pesada: placas más gruesas, vas más lento |
+| **Missile** (nuevo) | tras Plantera | **lanzamisiles de hombro**: una salva de misiles que buscan | sus explosiones empujan a los que te rodean |
+| **Omega** | tras Moon Lord | **matriz Omega**: hombreras y brazo, una ráfaga que atraviesa y electrocuta | la completa: placas gruesas y más velocidad |
+
+## 3. Los escalones (crecen con el mundo)
+
+| Escalón | Cuándo | Qué cambia |
+|---|---|---|
+| **I** | Al despertar (el Muro) | El traje del tipo que más tienes |
+| **II** | Muere **Plantera** | El **segundo** tipo que más tienes se suma como **torreta en el hombro** que dispara sola; el traje dura más y la Q descansa menos |
+| **III** | Muere el **Moon Lord** | **Todos** los tipos que tienes fuera se suman, cada uno con su torreta y lo propio de su armadura |
+
+## 4. Lo demás (decidido por Claude, el dueño: "si a todo")
+
+- La Q no hace nada sin drones fuera (la barra no se gasta; un aviso dice que despliegues uno).
+- Tu látigo sigue igual fuera del traje (marca y da su bono a los drones).
+- **Se van** el Power Core, su daño y defensa por estar cargado, y el OVERDRIVE PROTOCOL. Lo que
+  colgaba de ellos (el tónico Overdrive Draught, la Eternal Crown, los pactos, los escalones) pasa
+  a la chatarra y al traje.
+- Duración, descanso, grosor de las placas, chatarra por pieza y daño de las armas: los fija la
+  simulación (paso 9). **Cifras de partida:** el traje dura 10 / 12 / 14 s según el escalón y la
+  Q descansa 15 / 12 / 10 s; las placas, un 10 % de tu vida máxima por dron pegado; la barra se
+  llena con unas 20 piezas.
+
+## 5. Multijugador
+
+- La barra y las piezas viven en el cliente de su dueño (nada viaja: son solo suyas).
+- **El traje lo ven todos:** el estado (tipo, tiempo) viaja con cada dron, como la forma del Beast
+  Tamer viaja con la criatura; las balas del arma son proyectiles normales (el juego las envía).
+- Las placas las decide el cliente del dueño, que es el que recibe los golpes (D-038).
+
+## 6. Equipo y rama (se proponen en su paso)
+
+- **La rama Tech:** 19 nodos y su keystone, como las demás; un bono simple para cualquier
+  Invocador (nada de crítico) y un giro de la chatarra, las placas o el traje para el Tech
+  Summoner; cuatro huecos solo suyos (nodos 3, 8, 13 y 18). Los 11 nodos viejos devuelven sus
+  puntos.
+- **Tres armaduras**, una por parte del oficio, con el bono de set solo para el Tech Summoner (el
+  Exoframe se rehace).
+- **Una familia de accesorios que se funde** (D-032), que con la Eternal Crown acaba en un pacto
+  propio (no se lleva con los otros dos).
+
+## 7. Los pasos
+
+1. **La chatarra y ASSEMBLE:** la barra SCRAP y las piezas, la Q que te pega los drones, las
+   placas, el arma que disparas (al principio, el disparo de su dron), soltarlo, el descanso y el
+   castigo de reinicio. Se van el Power Core y el Overdrive.
+2. **Los siete trajes:** las siete armas, lo propio de cada armadura y el dibujo de los drones
+   pegados a tu cuerpo.
+3. **El Missile Drone:** el kit, el dron y su arte.
+4. **Los escalones:** la torreta del hombro (Plantera), todos los tipos (Moon Lord) y la ceremonia
+   del Despertar.
+5. **La rama Tech:** 19 nodos y la keystone.
+6. **Las armaduras.**
+7. **Los accesorios.**
+8. **El balance contra vanilla:** los drones por hueco, las armas del traje y los látigos.
+9. **La simulación** (`tools/sim_tech_assemble.ps1`).
+10. **La guía** (español e inglés), los textos, y marcarla terminada (`ReleaseState`).
+
+El dueño: un commit por paso sin preguntar cada vez; nunca push. Al final, Claude explica lo que
+decidió y da los pasos para probarlo.
+
+## 8. Riesgos técnicos
+
+- **Bloquear lo que tienes en la mano** mientras llevas el traje y disparar con tu clic: hay que
+  confirmar en el `tModLoader.dll` los ganchos (`ModPlayer.CanUseItem` y la entrada del ratón).
+- **Las placas** absorben el golpe antes que la vida: confirmar cómo se modifica el golpe en
+  1.4.4.9 (`ModifyHurt` y `HurtModifiers`).
+- **Los drones pegados** se dibujan sobre el jugador en los demás clientes: su estado tiene que
+  viajar con el dron.
+
+## 9. Lo que se programó
+
+(Se va llenando paso a paso.)
