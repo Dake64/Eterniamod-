@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-08 - Beast Tamer, paso 8: el balance contra vanilla (D-053)
+
+- Objetivo: el paso 8 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").
+  Tablas de antes y después en `docs/beast-tamer-taming.md`, sección 12.
+- Archivos principales: `TameSpeciesRegistry.cs` (el daño de las 23 especies), `TamingRules.cs`
+  (`LevelDamageCap` y `LevelShare` en vez de +3 % por nivel; `ContactHitCooldown` y `StingTicks`),
+  `TamedCreatureMinion.cs` (lee esos relojes), `StableUI.cs` (el tooltip del nivel),
+  `BeastcallerWhip.cs`, `FeralLash.cs`, `SavageLash.cs` y `WildmendLash.cs`.
+- Cambios: cada especie recién domada, por hueco, a 0,85-1x la invocación vanilla de su etapa
+  (las parejas de las legiones del Advanced Summoner); el nivel suma hasta +15 % en el techo de su
+  especie; el Avispón pica cada 30 ticks; los látigos del Beast Tamer en su ventana (combate 0,85-1x,
+  domador 0,70-0,85x); el Savage y el Wildmend piden ectoplasma.
+- Verificacion: compila sin errores; prueba nueva `BeastDpsSourceSmokeTest` (23 especies y 6
+  látigos); ajustada `BeastTamingSourceSmokeTest`. Sin jugar.
+- Pendientes/riesgos: P1 nuevo (jugar el balance) y P2 nuevo (los látigos de antes del Muro, de
+  cualquier Invocador, a 1,15-1,47x: decide el dueño).
+
 ## 2026-12-08 - Beast Tamer, paso 7: armaduras y accesorios (D-053)
 
 - Objetivo: el paso 7 del Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo"; el

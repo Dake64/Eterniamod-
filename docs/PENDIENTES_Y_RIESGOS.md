@@ -156,6 +156,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   Host); que la Q descanse menos con el Manto pero nunca menos de 5 s. **Riesgo:** el Primeval y el
   Covenant juntos dan +4 s de forma, y con Long Hunt +3 s más; con WILD HUNT puede pesar. Lo mide la
   simulación (paso 9).
+- **P1 · El balance del Beast Tamer (paso 8), sin jugar** (2026-12-08). Mirar: cada criatura contra
+  enemigos de su etapa (las de superficie bajaron a 4 de daño; la Hidra subió de 90 a 170 y el
+  Dragón estelar de 150 a 210); el Avispón pica más seguido; el tooltip de nivel del Establo ("+X %
+  damage (+15 % at level N...)"); el Beastcaller y el Feral pegan menos; el Savage y el Wildmend
+  ahora piden ectoplasma. Las parejas de tras Moon Lord (1,2 x Raven; el Kaleidoscope para el
+  látigo) son provisionales, como las del Advanced Summoner.
+- **P2 · Los látigos de antes del Muro pegan de más** (2026-12-08, visto al medir el paso 8). Son de
+  cualquier Invocador: Leather Lash 1,15x el Leather Whip, Thorn Lash 1,47x el Snapthorn, Bloodfang
+  1,38x el Spinal Tap y Molten Lash 1,35x el Firecracker (daño x golpes por segundo, vanilla
+  1.4.4.9). Bajo el tope de 1,7x (D-025), pero por encima de la ventana 0,85-1x de las demás armas.
+  **Decide el dueño** si se bajan (no se tocaron).
 - **P1 · La Ascensión del Advanced Summoner, sin jugar** (paso 1, 2026-12-06). Mirar: que la
   barra suba solo mientras las invocaciones golpean (no con el látigo), unos 20 s con todos los
   huecos llenos (paso 6) y el doble de rápido sobre el enemigo marcado; que baje despacio al parar; que el

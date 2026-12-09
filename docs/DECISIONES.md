@@ -181,6 +181,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Wildheart Mantle (la Q descansa 2 s menos); el Manto y la Eternal Crown, en el **Covenant of the
   Wild** (la forma 2 s más). Los dos pactos comparten la Corona y no se ponen juntos. La Q nunca
   descansa menos de 5 s tras la forma, por mucho equipo que se lleve.
+  **El balance** (paso 8, 2026-12-08): cada especie recién domada pega **por hueco entre 0,85 y 1
+  vez** la invocación vanilla de su etapa, con las mismas parejas que las legiones del Advanced
+  Summoner (Finch, Flinx, Vampire Frog, Spider, Pirate, Raven; tras Moon Lord, 1,2 x Raven,
+  provisional); la calidad y el **nivel** suman **+15 % cada uno** como tope (el nivel lo reparte
+  hasta el techo de su especie; antes, +3 % por nivel sin tope). Los látigos de combate del Beast
+  Tamer van a 0,85-1x del látigo vanilla de su etapa y los de domador a 0,70-0,85x; el Savage y el
+  Wildmend piden ectoplasma para ser de verdad de tras Plantera. `tests/BeastDpsSourceSmokeTest.ps1`.
   *Por qué:* el dueño: "que el beast tamer tenga que tamear sus invocaciones ... tipo ARK";
   "que las invocaciones también recibieran daño ... para que se sienta un castigo usarlas"; "una
   mecánica como de megaevolución ... que mejore su aspecto y estadísticas y tengan ataques

@@ -95,7 +95,7 @@ CHANGELOG
   any Summoner; hardmode adds eight for the Beast Tamer, five of them new mythic beasts (GRIFFIN,
   MANTICORE, PHOENIX, HYDRA, STAR DRAGON). Creatures FAINT: tamer whips heal, food revives. Blood
   fills FEROCITY; the skill key's PRIMAL FORM turns your creature. Nineteen nodes, WILD HUNT;
-  three armours; the pack accessories fuse.
+  three armours; the pack accessories fuse; creatures and whips weighed against vanilla.
 0.9 (2026-12-05)
 - The GUNSLINGER finished (weak points, Dead Eye), LEVEL CAPS (LIMIT BROKEN), the Awakening at
   level 20, the Eternal redrawn formless.

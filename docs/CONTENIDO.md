@@ -194,7 +194,7 @@ abre ese archivo para saber cuál de las dos.
 |---|---|---|---|---|---|---|---|---|---|
 | `AlphasLash` | Alpha's Lash | SummonerWhip | 110 | 20 |  | Red | 12 LunarBar, 6 FragmentSolar @ LunarCraftingStation | Receta | hecho |
 | `ArcaneGrimoire` | Arcane Grimoire | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 8 FallenStar @ WorkBenches | Receta | hecho |
-| `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta; vía TamingRules | hecho |
+| `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 32 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta; vía TamingRules | hecho |
 | `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
 | `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  |  | hecho |
@@ -202,7 +202,7 @@ abre ese archivo para saber cuál de las dos.
 | `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
 | `ConstructCore` | Construct Core | LegionStaff | 14 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
 | `DeadKingGrimoire` | Dead King's Grimoire | SpecializedGrimoire | 60 |  |  | Yellow | 1 Book, 10 HallowedBar, 8 SoulofFright, 8 SoulofMight, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
-| `FeralLash` | Feral Lash | SummonerWhip | 68 | 24 |  | Pink | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
+| `FeralLash` | Feral Lash | SummonerWhip | 45 | 24 |  | Pink | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `FusionLash` | Fusion Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `FusionMatrix` | Fusion Matrix | LegionStaff | 26 | 32 |  | LightPurple | 1 ConstructCore, 1 SpiritBanner, 10 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `GrimoireOfDeath` | Grimoire of Death | SpecializedGrimoire | 26 |  |  | LightRed | 1 Book, 15 Bone @ WorkBenches | Receta | hecho |
@@ -222,7 +222,7 @@ abre ese archivo para saber cuál de las dos.
 | `ReveniteLash` | Revenite Lash | ModItem | 16 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `SabertoothFang` | Sabertooth Fang | BeastStaff | 48 | 30 |  | Lime |  |  | hecho |
 | `SacrificeGrimoire` | Grimoire of Sacrifice | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 1 LifeCrystal @ WorkBenches | Receta | hecho |
-| `SavageLash` | Savage Lash | SummonerWhip | 84 | 22 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
+| `SavageLash` | Savage Lash | SummonerWhip | 80 | 22 |  | Lime | 16 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
 | `ScoutDroneKit` | Scout Drone Kit | DroneKit | 10 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
 | `SentinelBeacon` | Sentinel Beacon | LegionStaff | 28 | 30 |  | Pink | 1 FusionMatrix, 1 ConstructCore, 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `SingularityCore` | Singularity Core | LegionStaff | 72 | 32 |  | Red | 1 PhantomReliquary, 1 SentinelBeacon, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
@@ -236,7 +236,7 @@ abre ese archivo para saber cuál de las dos.
 | `UrsineTotem` | Ursine Totem | BeastStaff | 38 | 34 |  | Pink |  |  | hecho |
 | `VoidGrimoire` | Void Grimoire | SpecializedGrimoire | 54 |  |  | Lime | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `WarGrimoire` | War Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 8 RottenChunk @ WorkBenches (+1 receta(s) más) | Receta | hecho |
-| `WildmendLash` | Wildmend Lash | SummonerWhip | 66 | 24 |  | Lime | 14 ChlorophyteBar, 2 LifeFruit @ MythrilAnvil | Receta; vía TamingRules | hecho |
+| `WildmendLash` | Wildmend Lash | SummonerWhip | 66 | 24 |  | Lime | 14 ChlorophyteBar, 2 LifeFruit, 4 Ectoplasm @ MythrilAnvil | Receta; vía TamingRules | hecho |
 | `WispLantern` | Wisp Lantern | LegionStaff | 5 | 30 |  | White | 12 Wood, 6 Torch @ WorkBenches | Receta | hecho |
 | `WolfFangTotem` | Wolf Fang Totem | BeastStaff | 28 | 32 |  | LightPurple |  |  | hecho |
 | `Wyrmcaller` | Wyrmcaller | BeastStaff | 62 | 32 |  | Red |  |  | hecho |

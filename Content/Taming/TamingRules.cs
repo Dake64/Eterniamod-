@@ -68,15 +68,28 @@ namespace Eternia.Content.Taming
         // Quality 100 = +15% damage (D-053 section 8: "hasta +15 %").
         public const float DamagePerQuality = 0.0015f;
 
-        // Every level past the first: +3% damage (a creature from before the Wall, at its
-        // ceiling of 10, +27%). Added to the quality's share, not multiplied.
-        public const float DamagePerLevel = 0.03f;
+        // LEVELS (step 8, D-053 section 8: "hasta +15 %"): a creature at its species' ceiling hits
+        // 15% harder, spread evenly over the levels between -- a bat reaches it at 10, a Star Dragon
+        // at 30. Added to the quality's share, not multiplied: a perfect creature at its ceiling,
+        // +30%. Until 2026-12-08 every level gave +3%, so a Star Dragon at its 30 hit 87% harder and
+        // the base numbers could not be weighed against vanilla.
+        public const float LevelDamageCap = 0.15f;
 
-        public static float DamageBonus(int quality, int level) =>
-            quality * DamagePerQuality + (Math.Max(1, level) - 1) * DamagePerLevel;
+        public static float LevelShare(int level, int maxLevel) =>
+            maxLevel <= 1 ? 0f : LevelDamageCap * (Math.Clamp(level, 1, maxLevel) - 1) / (maxLevel - 1);
+
+        public static float DamageBonus(int quality, int level, int maxLevel) =>
+            quality * DamagePerQuality + LevelShare(level, maxLevel);
 
         public static int CreatureDamage(TameSpecies species, int quality, int level) =>
-            (int)Math.Round(species.BaseDamage * (1f + DamageBonus(quality, level)));
+            (int)Math.Round(species.BaseDamage * (1f + DamageBonus(quality, level, species.MaxLevel)));
+
+        // HOW OFTEN A CREATURE STRIKES (step 8; tests/BeastDpsSourceSmokeTest weighs every species
+        // with these): a biter, a flyer or a swimmer touches one foe every ContactHitCooldown ticks
+        // (its own clock: two small ones in a slot both strike), and the Hornet, a Shooter, stings
+        // every StingTicks -- 45 until 2026-12-08, a quarter of the Flinx Staff it stands beside.
+        public const int ContactHitCooldown = 20;
+        public const int StingTicks = 30;
 
         // LEVELS (D-053 rule 5, step 2): a creature grows by fighting -- every point of damage
         // it deals is a point of experience -- but only at a Beast Tamer's side. From level L to

@@ -183,7 +183,7 @@ if ($speciesSrc -notmatch 'public int MaxLevel = 10;') {
 }
 
 $rules = Read-File "Content\Taming\TamingRules.cs"
-foreach ($req in 'ExperienceToNext\(int level\) => 100 \* level \* level', 'DamagePerLevel = 0\.03f',
+foreach ($req in 'ExperienceToNext\(int level\) => 100 \* level \* level', 'LevelDamageCap = 0\.15f',
                  'CreatureDamage\(TameSpecies species, int quality, int level\)', 'MaxNameLength = 16') {
     if ($rules -notmatch $req) { throw "TamingRules is missing '$req' (the Stable's numbers live there, D-040)." }
 }

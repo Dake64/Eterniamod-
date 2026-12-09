@@ -21,6 +21,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
             base.Tooltip.WithFormatArgs(TamingRules.WhipHealPercent(Type));
 
         public override void SetDefaults() =>
+            // Step 8 (tests/BeastDpsSourceSmokeTest.ps1): a tamer whip hits at 0.70x-0.85x the vanilla
+            // whip of its stage -- here the Dark Harvest. The Ectoplasm (2026-12-08) makes it the
+            // post-Plantera whip it always said it was: chlorophyte and Life Fruit come after the
+            // mechanical bosses, where 66 ran 1.40x Durendal.
             SetWhipDefaults(66, 24, ItemRarityID.Lime, knockBack: 3.5f);
 
         public override void AddRecipes()
@@ -28,6 +32,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             CreateRecipe()
                 .AddIngredient(ItemID.ChlorophyteBar, 14)
                 .AddIngredient(ItemID.LifeFruit, 2)
+                .AddIngredient(ItemID.Ectoplasm, 4)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

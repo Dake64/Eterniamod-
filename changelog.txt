@@ -81,6 +81,12 @@
   harder and 2 s longer). The pack accessories fuse: the Alpha's Fang into the Beastlord's Collar
   (creature life) and the Primal Totem (the form), both into the WILDHEART MANTLE (the key rests 2 s
   less), and the Mantle with the Eternal Crown into the COVENANT OF THE WILD (the form 2 s longer).
+- THE BEAST TAMER WEIGHED AGAINST VANILLA: a freshly tamed creature now hits, per minion slot, like
+  the vanilla summon of its stage (0.85x-1x) -- the surface ones a little softer, the cavern ones,
+  the Hornet (it stings more often), the Hydra (170) and the Star Dragon (210) harder. A creature's
+  LEVEL now adds up to +15% at its species' ceiling (it was +3% every level), like its QUALITY. The
+  Beastcaller Whip (32) and the Feral Lash (45) hit softer; the Savage Lash (80) and the Wildmend
+  Lash now need Ectoplasm: they are post-Plantera whips at last.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

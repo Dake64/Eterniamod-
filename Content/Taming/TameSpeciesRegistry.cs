@@ -20,7 +20,11 @@ namespace Eternia.Content.Taming
     // The animation rows were read off the vanilla 1.4.4.9 sheets (decoded with tools/xnbdump):
     // bats flap on frames 0-3 (frame 4 is the hanging one), the Vulture flies on 1-5 (0 is
     // perched), the Wall Creeper walks on 0-4. Damage is per creature before quality and level;
-    // per slot it sits near the vanilla summon of its stage (the balance step fixes it, D-053 s8).
+    // per slot it sits at 0.85x-1x the vanilla summon of its stage, the Advanced Summoner's peers
+    // (step 8, tests/BeastDpsSourceSmokeTest.ps1): the surface the Finch Staff, the caverns and the
+    // biomes the Flinx Staff, the Underworld the Vampire Frog Staff, early hardmode the Spider
+    // Staff, the mechanical bosses the Pirate Staff, Plantera the Raven Staff, the Moon Lord 1.2x
+    // the Raven. Quality and level add up to +15% each on top.
     // The INDEX of a species travels in a minion's ai[0]: only ever append, never reorder.
     // The list is built on first use, once the game knows the mod's own NPC and shot types.
     public static class TameSpeciesRegistry
@@ -37,7 +41,7 @@ namespace Eternia.Content.Taming
                 Id = "Slime", DisplayName = "Slime", AuraColor = new Color(120, 200, 255),
                 SourceNPCs = new int[] { NPCID.BlueSlime },
                 Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 0.5f,
-                BaseDamage = 5, Knockback = 3f, FoodNeeded = 2, Speed = 4.5f, Hops = true,
+                BaseDamage = 4, Knockback = 3f, FoodNeeded = 2, Speed = 4.5f, Hops = true,
                 AnimStart = 0, AnimFrames = 2, AnimTicks = 10, IdleFrame = 0, AirFrame = 1,
                 Translucent = true
             },
@@ -50,7 +54,7 @@ namespace Eternia.Content.Taming
                     NPCID.GreenEye, NPCID.PurpleEye, NPCID.DemonEyeOwl, NPCID.DemonEyeSpaceship
                 },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 0.5f,
-                BaseDamage = 6, FoodNeeded = 2, Speed = 8f, Inertia = 16f,
+                BaseDamage = 4, FoodNeeded = 2, Speed = 8f, Inertia = 16f,
                 AnimStart = 0, AnimFrames = 2, AnimTicks = 8, Rotation = TameRotation.Velocity
             },
 
@@ -60,7 +64,7 @@ namespace Eternia.Content.Taming
                 Id = "CaveBat", DisplayName = "Cave Bat", AuraColor = new Color(190, 150, 255),
                 SourceNPCs = new int[] { NPCID.CaveBat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
-                BaseDamage = 5, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
+                BaseDamage = 4, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 4, Rotation = TameRotation.Tilt
             },
             new TameSpecies
@@ -69,7 +73,7 @@ namespace Eternia.Content.Taming
                 SourceNPCs = new int[] { NPCID.WallCreeper, NPCID.WallCreeperWall },
                 LookOverride = NPCID.WallCreeper,
                 Family = TameFamily.Walker, Diet = TameDiet.Insects, Slots = 1f,
-                BaseDamage = 10, FoodNeeded = 3, Speed = 6f,
+                BaseDamage = 15, FoodNeeded = 3, Speed = 6f,
                 AnimStart = 0, AnimFrames = 5, AnimTicks = 5, IdleFrame = 0,
                 HitBuff = BuffID.Poisoned, HitBuffTicks = 180
             },
@@ -80,7 +84,7 @@ namespace Eternia.Content.Taming
                 Id = "AntlionCharger", DisplayName = "Antlion Charger", AuraColor = new Color(240, 200, 90),
                 SourceNPCs = new int[] { NPCID.WalkingAntlion },
                 Family = TameFamily.Walker, Diet = TameDiet.Insects, Slots = 1f,
-                BaseDamage = 11, Knockback = 4f, FoodNeeded = 3, Speed = 7f,
+                BaseDamage = 15, Knockback = 4f, FoodNeeded = 3, Speed = 7f,
                 AnimStart = 0, AnimFrames = 6, AnimTicks = 4, IdleFrame = 0
             },
             new TameSpecies
@@ -88,7 +92,7 @@ namespace Eternia.Content.Taming
                 Id = "Vulture", DisplayName = "Vulture", AuraColor = new Color(235, 170, 90),
                 SourceNPCs = new int[] { NPCID.Vulture },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
-                BaseDamage = 10, FoodNeeded = 3, Speed = 9f, Inertia = 14f,
+                BaseDamage = 9, FoodNeeded = 3, Speed = 9f, Inertia = 14f,
                 AnimStart = 1, AnimFrames = 5, AnimTicks = 6, Rotation = TameRotation.Tilt
             },
 
@@ -98,7 +102,7 @@ namespace Eternia.Content.Taming
                 Id = "SnowFlinx", DisplayName = "Snow Flinx", AuraColor = new Color(210, 240, 255),
                 SourceNPCs = new int[] { NPCID.SnowFlinx },
                 Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 0.5f,
-                BaseDamage = 5, Knockback = 3f, FoodNeeded = 2, Speed = 5f,
+                BaseDamage = 7, Knockback = 3f, FoodNeeded = 2, Speed = 5f,
                 AnimStart = 0, AnimFrames = 12, AnimTicks = 3, IdleFrame = 0
             },
             new TameSpecies
@@ -106,7 +110,7 @@ namespace Eternia.Content.Taming
                 Id = "IceBat", DisplayName = "Ice Bat", AuraColor = new Color(120, 210, 255),
                 SourceNPCs = new int[] { NPCID.IceBat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
-                BaseDamage = 6, Knockback = 1f, FoodNeeded = 2, Speed = 10f, Inertia = 10f,
+                BaseDamage = 7, Knockback = 1f, FoodNeeded = 2, Speed = 10f, Inertia = 10f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 4, Rotation = TameRotation.Tilt,
                 Chills = true
             },
@@ -121,7 +125,7 @@ namespace Eternia.Content.Taming
                     NPCID.HornetSpikey, NPCID.HornetStingy
                 },
                 Family = TameFamily.Shooter, Diet = TameDiet.Plants, Slots = 1f,
-                BaseDamage = 9, FoodNeeded = 3, Speed = 8f, Inertia = 14f,
+                BaseDamage = 21, FoodNeeded = 3, Speed = 8f, Inertia = 14f,
                 AnimStart = 0, AnimFrames = 3, AnimTicks = 4, Rotation = TameRotation.Tilt,
                 HitBuff = BuffID.Poisoned, HitBuffTicks = 240
             },
@@ -140,7 +144,7 @@ namespace Eternia.Content.Taming
                 Id = "Shark", DisplayName = "Shark", AuraColor = new Color(90, 160, 255),
                 SourceNPCs = new int[] { NPCID.Shark },
                 Family = TameFamily.Swimmer, Diet = TameDiet.Fish, Slots = 2f,
-                BaseDamage = 22, Knockback = 5f, FoodNeeded = 4, Speed = 11f, Inertia = 16f,
+                BaseDamage = 30, Knockback = 5f, FoodNeeded = 4, Speed = 11f, Inertia = 16f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 8, Rotation = TameRotation.Tilt
             },
             new TameSpecies
@@ -158,7 +162,7 @@ namespace Eternia.Content.Taming
                 Id = "EaterOfSouls", DisplayName = "Eater of Souls", AuraColor = new Color(175, 115, 255),
                 SourceNPCs = new int[] { NPCID.EaterofSouls },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
-                BaseDamage = 12, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
+                BaseDamage = 15, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
                 AnimStart = 0, AnimFrames = 2, AnimTicks = 8, Rotation = TameRotation.VelocityDown
             },
             new TameSpecies
@@ -166,7 +170,7 @@ namespace Eternia.Content.Taming
                 Id = "Crimera", DisplayName = "Crimera", AuraColor = new Color(255, 70, 85),
                 SourceNPCs = new int[] { NPCID.Crimera },
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
-                BaseDamage = 12, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
+                BaseDamage = 15, FoodNeeded = 3, Speed = 8f, Inertia = 15f,
                 AnimStart = 0, AnimFrames = 2, AnimTicks = 8, Rotation = TameRotation.VelocityDown
             },
 
@@ -176,7 +180,7 @@ namespace Eternia.Content.Taming
                 Id = "Hellbat", DisplayName = "Hellbat", AuraColor = new Color(255, 125, 30),
                 SourceNPCs = new int[] { NPCID.Hellbat },
                 Family = TameFamily.Flyer, Diet = TameDiet.Insects, Slots = 0.5f,
-                BaseDamage = 9, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
+                BaseDamage = 10, Knockback = 1f, FoodNeeded = 2, Speed = 11f, Inertia = 10f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 4, Rotation = TameRotation.Tilt,
                 HitBuff = BuffID.OnFire, HitBuffTicks = 180
             },
@@ -191,7 +195,7 @@ namespace Eternia.Content.Taming
                 Id = "Unicorn", DisplayName = "Unicorn", AuraColor = new Color(255, 140, 220),
                 SourceNPCs = new int[] { NPCID.Unicorn }, TamerOnly = true, MaxLevel = 15,
                 Family = TameFamily.Walker, Diet = TameDiet.Plants, Slots = 1f,
-                BaseDamage = 28, Knockback = 6f, FoodNeeded = 4, Speed = 9f,
+                BaseDamage = 32, Knockback = 6f, FoodNeeded = 4, Speed = 9f,
                 AnimStart = 9, AnimFrames = 7, AnimTicks = 4, IdleFrame = 0, AirFrame = 10
             },
             new TameSpecies
@@ -200,7 +204,7 @@ namespace Eternia.Content.Taming
                 SourceNPCs = new int[] { NPCID.PigronCorruption, NPCID.PigronCrimson, NPCID.PigronHallow },
                 TamerOnly = true, MaxLevel = 15,
                 Family = TameFamily.Flyer, Diet = TameDiet.Meat, Slots = 1f,
-                BaseDamage = 26, Knockback = 3f, FoodNeeded = 4, Speed = 10f, Inertia = 14f,
+                BaseDamage = 31, Knockback = 3f, FoodNeeded = 4, Speed = 10f, Inertia = 14f,
                 AnimStart = 0, AnimFrames = 14, AnimTicks = 4, Rotation = TameRotation.Tilt
             },
             new TameSpecies
@@ -208,7 +212,7 @@ namespace Eternia.Content.Taming
                 Id = "Basilisk", DisplayName = "Basilisk", AuraColor = new Color(235, 195, 100),
                 SourceNPCs = new int[] { NPCID.DesertBeast }, TamerOnly = true, MaxLevel = 15,
                 Family = TameFamily.Walker, Diet = TameDiet.Meat, Slots = 1f,
-                BaseDamage = 30, Knockback = 5f, FoodNeeded = 4, Speed = 7f,
+                BaseDamage = 33, Knockback = 5f, FoodNeeded = 4, Speed = 7f,
                 AnimStart = 0, AnimFrames = 8, AnimTicks = 4, IdleFrame = 0
             },
 
@@ -218,7 +222,7 @@ namespace Eternia.Content.Taming
                 Id = "Griffin", DisplayName = "Griffin", AuraColor = new Color(255, 210, 90),
                 SourceNPCs = new int[] { ModContent.NPCType<Griffin>() }, TamerOnly = true, MaxLevel = 15,
                 Family = TameFamily.Flyer, Diet = TameDiet.GriffinDelicacy, Slots = 1f,
-                BaseDamage = 30, Knockback = 4f, FoodNeeded = 4, Speed = 12f, Inertia = 12f,
+                BaseDamage = 34, Knockback = 4f, FoodNeeded = 4, Speed = 12f, Inertia = 12f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 5, Rotation = TameRotation.Tilt,
                 Skyfall = true, PrimalLook = 4
             },
@@ -229,7 +233,7 @@ namespace Eternia.Content.Taming
                 Id = "Manticore", DisplayName = "Manticore", AuraColor = new Color(255, 110, 60),
                 SourceNPCs = new int[] { ModContent.NPCType<Manticore>() }, TamerOnly = true, MaxLevel = 20,
                 Family = TameFamily.Walker, Diet = TameDiet.ManticoreDelicacy, Slots = 1f,
-                BaseDamage = 40, Knockback = 5f, FoodNeeded = 5, Speed = 8f,
+                BaseDamage = 36, Knockback = 5f, FoodNeeded = 5, Speed = 8f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 6, IdleFrame = 0,
                 HitBuff = BuffID.Poisoned, HitBuffTicks = 300,
                 Shot = ModContent.ProjectileType<ManticoreSpike>(), ShotTicks = 70, ShotSpeed = 13f,
@@ -240,7 +244,7 @@ namespace Eternia.Content.Taming
                 Id = "Phoenix", DisplayName = "Phoenix", AuraColor = new Color(255, 140, 40),
                 SourceNPCs = new int[] { ModContent.NPCType<Phoenix>() }, TamerOnly = true, MaxLevel = 20,
                 Family = TameFamily.Flyer, Diet = TameDiet.PhoenixDelicacy, Slots = 1f,
-                BaseDamage = 38, Knockback = 3f, FoodNeeded = 5, Speed = 11f, Inertia = 13f,
+                BaseDamage = 40, Knockback = 3f, FoodNeeded = 5, Speed = 11f, Inertia = 13f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 5, Rotation = TameRotation.Tilt,
                 HitBuff = BuffID.OnFire3, HitBuffTicks = 240, Reborn = true,
                 Shot = ModContent.ProjectileType<PhoenixFlame>(), ShotTicks = 0, ShotSpeed = 9f,
@@ -253,7 +257,7 @@ namespace Eternia.Content.Taming
                 Id = "Hydra", DisplayName = "Hydra", AuraColor = new Color(110, 235, 120),
                 SourceNPCs = new int[] { ModContent.NPCType<Hydra>() }, TamerOnly = true, MaxLevel = 25,
                 Family = TameFamily.Walker, Diet = TameDiet.HydraDelicacy, Slots = 2f,
-                BaseDamage = 90, Knockback = 6f, FoodNeeded = 6, Speed = 6f,
+                BaseDamage = 170, Knockback = 6f, FoodNeeded = 6, Speed = 6f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 8, IdleFrame = 0,
                 HitBuff = BuffID.Venom, HitBuffTicks = 240,
                 Shot = ModContent.ProjectileType<HydraVenom>(), ShotTicks = 50, ShotSpeed = 11f, ShotLift = 2.5f,
@@ -266,7 +270,7 @@ namespace Eternia.Content.Taming
                 Id = "StarDragon", DisplayName = "Star Dragon", AuraColor = new Color(140, 200, 255),
                 SourceNPCs = new int[] { ModContent.NPCType<StarDragon>() }, TamerOnly = true, MaxLevel = 30,
                 Family = TameFamily.Flyer, Diet = TameDiet.StarDragonDelicacy, Slots = 2f,
-                BaseDamage = 150, Knockback = 4f, FoodNeeded = 6, Speed = 13f, Inertia = 14f,
+                BaseDamage = 210, Knockback = 4f, FoodNeeded = 6, Speed = 13f, Inertia = 14f,
                 AnimStart = 0, AnimFrames = 4, AnimTicks = 6, Rotation = TameRotation.Tilt,
                 Shot = ModContent.ProjectileType<StarBreath>(), ShotTicks = 60, ShotSpeed = 14f,
                 PrimalShots = 7, PrimalSpread = 0.5f, PrimalShotTicks = 45, PrimalLook = 4

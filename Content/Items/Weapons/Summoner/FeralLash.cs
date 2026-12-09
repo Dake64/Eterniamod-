@@ -12,7 +12,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
             ModContent.ProjectileType<FeralWhipProjectile>();
 
         public override void SetDefaults() =>
-            SetWhipDefaults(68, 24, ItemRarityID.Pink, knockBack: 4f);
+            // Step 8 (tests/BeastDpsSourceSmokeTest.ps1): a combat whip hits at 0.85x-1x the vanilla
+            // whip of its stage -- here Durendal (55 every 28 ticks), the Hallowed Bar's. It was 68,
+            // 1.44x Durendal.
+            SetWhipDefaults(45, 24, ItemRarityID.Pink, knockBack: 4f);
 
         public override void AddRecipes()
         {

@@ -13,8 +13,8 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, el Energy
   Gunner y el Advanced Summoner TERMINADOS (sin jugar) y los pasos del Beast Tamer (domar, el
-  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode, la rama y el
-  equipo; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7883 de 7900, casi lleno: cada paso nuevo tiene que
+  Establo, la vida con el desmayo, la Ferocidad con PRIMAL FORM, las criaturas de hardmode, la rama, el
+  equipo y el balance; sin jugar). CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7889 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
@@ -23,7 +23,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 196 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 197 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
 - **10 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner
   y Advanced Summoner (estas dos, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -142,8 +142,13 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      solo para el Beast Tamer) y la familia que se funde (Fang → Collar/Totem → Wildheart Mantle →
      con la Corona, Covenant of the Wild). Arte nuevo: orejas de lobo y cornamenta. Compila,
      196/196. Diseño (lo decidió Claude): sección 12.
-   - Siguiente: los **pasos 8 a 10** (el balance, la simulación y la guía), que Claude diseña y
-     programa seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
+   - **Paso 8 (el balance) PROGRAMADO el 2026-12-08, sin jugar, con commit:** cada especie pega por
+     hueco 0,85-1x la invocación vanilla de su etapa (prueba nueva `BeastDpsSourceSmokeTest`); la
+     calidad y el nivel suman +15 % cada uno como tope; los látigos del Beast Tamer en su ventana (el
+     Savage y el Wildmend piden ectoplasma). Los látigos de antes del Muro pegan de más: lo decide
+     el dueño (P2). Compila, 197/197.
+   - Siguiente: los **pasos 9 y 10** (la simulación y la guía), que Claude diseña y programa
+     seguidos (el dueño: "decide tú"); luego el dueño lo juega todo.
 
 ## Esta sesión (2026-12-04)
 

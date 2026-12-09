@@ -465,8 +465,8 @@ namespace Eternia.Content.UI
             {
                 EterniaUI.QueueTooltip($"Level {creature.Level} of {species.MaxLevel}", new[]
                 {
-                    $"+{Percent((creature.Level - 1) * TamingRules.DamagePerLevel)} damage " +
-                        $"(+{Percent(TamingRules.DamagePerLevel)} for every level past the first).",
+                    $"+{Percent(TamingRules.LevelShare(creature.Level, species.MaxLevel))} damage " +
+                        $"(+{Percent(TamingRules.LevelDamageCap)} at level {species.MaxLevel}, a little more every level).",
                     "It gains a point of experience for every point of damage it deals at a Beast Tamer's side " +
                         "(not to dummies, critters or statue spawns).",
                     $"Its species stops at level {species.MaxLevel}: what the world brings later grows further."
@@ -487,7 +487,7 @@ namespace Eternia.Content.UI
                 EterniaUI.QueueTooltip($"{creature.Damage} damage", new[]
                 {
                     $"Before your summon bonuses: {species.DisplayName} {species.BaseDamage}, " +
-                        $"+{Percent(TamingRules.DamageBonus(creature.Quality, creature.Level))} from its quality and level."
+                        $"+{Percent(TamingRules.DamageBonus(creature.Quality, creature.Level, species.MaxLevel))} from its quality and level."
                 }, Accent);
             }
 

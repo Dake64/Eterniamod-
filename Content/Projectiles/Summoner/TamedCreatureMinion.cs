@@ -126,7 +126,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.ignoreWater = true;
             Projectile.netImportant = true;
             Projectile.usesLocalNPCImmunity = true;
-            Projectile.localNPCHitCooldown = 20;
+            Projectile.localNPCHitCooldown = TamingRules.ContactHitCooldown;
         }
 
         public override bool MinionContactDamage() => Species?.Family != TameFamily.Shooter;
@@ -436,7 +436,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             Projectile.localNPCHitCooldown = primal && species.Family == TameFamily.Swimmer
                 ? PrimalFormRules.FrenzyHitCooldown
-                : 20;
+                : TamingRules.ContactHitCooldown;
 
             if (!primal)
             {
@@ -575,7 +575,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             Steer(spot, species.Speed * Pace, species.Inertia);
 
-            if (Projectile.owner == Main.myPlayer && ++shootTimer >= 45 &&
+            if (Projectile.owner == Main.myPlayer && ++shootTimer >= TamingRules.StingTicks &&
                 Collision.CanHitLine(Projectile.Center, 1, 1, target.Center, 1, 1))
             {
                 shootTimer = 0;

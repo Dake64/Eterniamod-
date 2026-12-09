@@ -598,3 +598,54 @@ Eternal Crown ------------------------------------------+- Covenant of the Wild
 - **Pruebas:** `PackFamilySourceSmokeTest` (nueva); `ArmorSourceSmokeTest`,
   `SubclassArmorSourceSmokeTest` (escalera, puertas, bonos y recetas), `AccessorySourceSmokeTest` y
   `ArmorSpriteQualitySourceSmokeTest` (46 sets, 138 iconos) puestas al día.
+
+### Paso 8: el balance contra vanilla (2026-12-08, sin jugar)
+
+Se midió todo contra **vanilla 1.4.4.9** (cifras del propio `tModLoader.dll` con `tools/xnbdump`),
+con la prueba nueva `tests/BeastDpsSourceSmokeTest.ps1`.
+
+**Las especies.** Una criatura recién domada (calidad 0, nivel 1), por **hueco** y contra **un**
+enemigo, pega entre **0,85 y 1 vez** la invocación vanilla de su etapa; las mismas parejas que las
+legiones del Advanced Summoner, para que dos Invocadores de la misma etapa pesen igual. Cuenta: su
+daño cada vez que toca (cada 20 ticks, su propio reloj: las dos pequeñas de un hueco pegan las dos)
+o, el Avispón, cada vez que pica; más su disparo normal. No cuentan quemaduras, venenos, frío, la
+herida de bestia ni PRIMAL FORM.
+
+| Etapa (pareja vanilla, DPS por hueco) | Especies: daño antes → ahora (veces la pareja ahora) |
+|---|---|
+| Superficie (Finch Staff, 28) | Slime 5→4, Demon Eye 6→4, Cave Bat 5→4 (0,86); Vulture 10→9, Crab 9 (0,96) |
+| Cuevas y biomas (Flinx Staff, 48) | Wall Creeper 10→15, Antlion Charger 11→15, Eater of Souls y Crimera 12→15 (0,94); Snow Flinx 5→7, Ice Bat 6→7, Jungle Bat 7 (0,88); Hornet 9→21 y pica cada 30 ticks, no 45 (0,88); Shark 22→30 (0,94) |
+| Inframundo (Vampire Frog Staff, 66) | Hellbat 9→10 (0,91) |
+| Inicio de hardmode (Spider Staff, 104) | Unicorn 28→32 (0,92), Pigron 26→31 (0,89), Basilisk 30→33 (0,95), Griffin 30→34 (0,98) |
+| Tras un mecánico (Pirate Staff, 133) | Manticore 40→36 (0,93), Phoenix 38→40 (0,90) |
+| Tras Plantera (Raven Staff, 330) | Hydra 90→170 (0,93) |
+| Tras Moon Lord (1,2 x Raven, 396; provisional) | Star Dragon 150→210 (0,93) |
+
+Antes: la superficie iba a 1,07-1,29x, las de cuevas a 0,63-0,88x, el Avispón a 0,25x, la Hidra a
+0,49x y el Dragón estelar a 0,66x.
+
+**Calidad y nivel, con tope:** calidad 100 = +15 % (igual que antes); el **nivel** ahora reparte
++15 % entre el 1 y el techo de su especie (`TamingRules.LevelShare`): un murciélago lo alcanza a
+nivel 10, el Dragón estelar a nivel 30. Antes era +3 % por nivel (el Dragón a nivel 30, +87 %). Una
+criatura perfecta en su techo: 1,3 veces su pareja como mucho (bajo el 1,7 de D-025). El Establo lo
+explica así en su tooltip.
+
+**Los látigos del Beast Tamer**, daño x golpes por segundo contra el látigo vanilla de su etapa
+(Cool Whip 90 al inicio de hardmode, Durendal 118 tras los mecánicos, Dark Harvest 222 tras Plantera,
+Kaleidoscope 360 como pareja provisional tras Moon Lord). Los de **combate** (abren la herida),
+0,85-1x; los de **domador** (curan), 0,70-0,85x:
+
+| Látigo | Tipo | Antes | Ahora |
+|---|---|---|---|
+| Beast Whip (promover) | domador | 30 / 26 (0,77) | igual |
+| Beastcaller Whip (mithril) | domador | 52 / 26 (1,33) | **32** / 26 (0,82) |
+| Feral Lash (barras sagradas) | combate | 68 / 24 (1,44) | **45** / 24 (0,95) |
+| Savage Lash | combate | 84 / 22, solo clorofita: 1,94x Durendal (pasaba el tope) | **80** / 22 y **6 de ectoplasma**: tras Plantera (0,98) |
+| Wildmend Lash | domador | 66 / 24, sin Plantera: 1,40x Durendal | igual, y **4 de ectoplasma** (0,74) |
+| Alpha's Lash (luminita) | combate | 110 / 20 (0,92) | igual |
+
+- La clorofita y las Frutas de Vida salen tras los mecánicos, no tras Plantera: por eso el
+  ectoplasma (Mazmorra tras Plantera) en los dos látigos que ya se decían "post-Plantera".
+- **No se tocaron** los látigos de antes del Muro, que son de cualquier Invocador (Leather 1,15x,
+  Thorn 1,47x, Bloodfang 1,38x, Molten 1,35x de su pareja): están bajo el 1,7 de D-025 pero por
+  encima de la ventana; queda para el dueño (`PENDIENTES_Y_RIESGOS.md`).
