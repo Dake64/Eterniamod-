@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -7,137 +10,177 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Souls;
+using Eternia.Content.Tech;
 
 namespace Eternia.Content.Players
 {
-    // Tech Summoner signature: POWER CORE. A battery that charges over time (faster
-    // with drones deployed) and passively hardens your plating while it is topped
-    // off - matching the subclass's defensive, engineered feel. At full charge the
-    // class Skill key engages OVERDRIVE PROTOCOL: a window of sharply higher summon
-    // damage plus a defensive shield.
+    // Tech Summoner signature (D-054, docs/tech-summoner-assemble.md): SCRAP and ASSEMBLE.
+    //
+    // Your drones' shots knock SCRAP off what they hit; walk over it and it fills the bar
+    // (ScrapSystem, on your own client). Full, the Class Skill key ASSEMBLES: your drones fly to you
+    // and stick to your body -- a suit, the one of the drone you have most of out. While it holds,
+    // its PLATES take the blows before you (thicker with every drone stuck to you) and your click
+    // fires its weapon at the cursor; what you held waits. It ends when its time runs out, when the
+    // plates break (the drones fall, sparking, and reboot) or on the key again. Then the key rests.
+    //
+    // Until 2026-12-09 the bar was a POWER CORE that charged by itself and, full, gave damage and
+    // defense for doing nothing; the key was the OVERDRIVE PROTOCOL, five seconds of +25% summon
+    // damage and +15 defense -- "a while of more damage", and the Advanced Summoner's Ascension
+    // already makes summons hit harder. The idea of the suit is the owner's.
+    //
+    // The bar, the suit's clock and the plates live on their owner's client; the drones carry the
+    // suit to every other client (DroneMinion's ExtraAI), and the weapon's shots are projectiles.
     public class TechSummonerPlayer : ModPlayer
     {
-        public float PowerCore;
+        public float Scrap;
 
-        public const float MaxPowerCore = 100f;
+        public const float MaxScrap = AssembleRules.MaxScrap;
 
-        public int OverdriveTimer;
+        // Ticks left of the suit (0 = none) and how long it was, for the bar.
+        public int SuitTimer;
+        public int SuitDuration;
 
-        private const int OverdriveDuration = 300; // ~5s
+        // The plates left and what they started at.
+        public int Plates;
+        public int MaxPlates;
 
-        private const int OverdriveCooldown = 660;
+        // The drone whose suit you wear (its projectile type).
+        public int SuitDroneType = -1;
 
-        // --- Accessory hooks (reset every frame; accessories re-apply them) -------------
-        public float AccCoreRateMult = 1f;
-        public int AccOverdriveDefense;
-        public int AccOverdriveBonusTicks;
+        // Your click this tick, while suited: the docked drones fire at the cursor (DroneMinion).
+        public bool SuitFiring;
+
+        public bool Suited => SuitTimer > 0;
+
+        // Scrap is picked up by an active Tech Summoner who is not wearing the suit.
+        public bool CanCollectScrap => IsActiveTechSummoner() && !Suited;
+
+        // What the key rests once the suit comes off (set when it goes on).
+        private int restTicks;
+
+        // A hit the plates take whole: the dodge that follows spends them (ConsumableDodge).
+        private bool platesTakeWhole;
+
+        // A blow bigger than the plates is going through them: they break once it lands (OnHurt), not
+        // if a free dodge (a Black Belt) still saves you from it.
+        private bool platesGiveWay;
+
+        // The plates broke during a hit: the suit comes off after it (not inside the hurt).
+        private bool platesBroke;
+
+        private int hintCooldown;
+
+        // --- Gear hooks (reset every frame; the gear re-applies them) ----------------------------
+        // Scrap: each piece fills more. Plates: thicker (+share). Suit: holds longer (ticks). Rest:
+        // the key rests less (ticks, never under AssembleRules.MinRestTicks). Weapon: the suit's
+        // weapon hits harder (+share).
+        public float AccScrapGainMult = 1f;
+        public float AccPlateBonus;
+        public int AccSuitBonusTicks;
+        public int AccRestCutTicks;
+        public float AccSuitDamage;
 
         public override void ResetEffects()
         {
-            AccCoreRateMult = 1f;
-            AccOverdriveDefense = 0;
-            AccOverdriveBonusTicks = 0;
+            AccScrapGainMult = 1f;
+            AccPlateBonus = 0f;
+            AccSuitBonusTicks = 0;
+            AccRestCutTicks = 0;
+            AccSuitDamage = 0f;
         }
+
+        // What the suit's weapon is multiplied by: the gear and the world's tier, and two old nodes
+        // until the branch is written (step 5): War Machine and Nanoswarm.
+        public float SuitDamageMult =>
+            1f + AccSuitDamage +
+            (HasTech("War Machine") ? 0.20f : 0f) +
+            (HasTech("Nanoswarm") ? 0.25f : 0f);
 
         public override void PostUpdate()
         {
+            if (hintCooldown > 0)
+            {
+                hintCooldown--;
+            }
+
+            if (Player.whoAmI != Main.myPlayer)
+            {
+                return;
+            }
+
             // Cleared here (late), not in ResetEffects, which runs before the Soul re-activates.
             if (!IsActiveTechSummoner())
             {
-                PowerCore = 0f;
-                OverdriveTimer = 0;
+                if (Suited)
+                {
+                    EndSuit(broken: false);
+                }
+
+                Scrap = 0f;
                 return;
             }
 
-            // The core recharges on its own; deployed drones speed it up. It does
-            // not build further while Overdrive is draining it.
-            if (OverdriveTimer <= 0 && PowerCore < MaxPowerCore)
+            if (!Suited)
             {
-                // Tech Protocol: a better power bus -- the core charges faster.
-                float rate = HasTech("Tech Protocol") ? 1.5f : 1f;
-
-                PowerCore += (0.25f + Player.slotsMinions * 0.08f) * rate * AccCoreRateMult;
-
-                if (PowerCore > MaxPowerCore)
-                {
-                    PowerCore = MaxPowerCore;
-                }
+                SuitFiring = false;
+                return;
             }
 
-            if (OverdriveTimer > 0)
+            if (platesBroke)
             {
-                OverdriveTimer--;
+                platesBroke = false;
+                EndSuit(broken: true);
+                return;
+            }
 
-                if (Main.rand.NextBool(2))
-                {
-                    Dust.NewDust(
-                        Player.position,
-                        Player.width,
-                        Player.height,
-                        DustID.Electric);
-                }
+            SuitTimer--;
+
+            // Your click fires the suit's weapon (the item in hand waits: CanUseItem).
+            SuitFiring = Player.controlUseItem && !Player.mouseInterface;
+
+            if (SuitFiring)
+            {
+                Player.ChangeDir(Main.MouseWorld.X >= Player.Center.X ? 1 : -1);
+            }
+
+            if (SuitTimer <= 0 || !AnyDocked())
+            {
+                EndSuit(broken: false);
+                return;
+            }
+
+            if (Main.rand.NextBool(4))
+            {
+                Dust spark = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Electric, 0f, 0f, 100, default, 0.7f);
+                spark.noGravity = true;
             }
         }
 
-        public override void PostUpdateEquips()
+        public override void UpdateDead()
         {
-            if (!IsActiveTechSummoner())
+            if (Player.whoAmI == Main.myPlayer && Suited)
             {
-                return;
-            }
-
-            float percent = PowerCore / MaxPowerCore;
-
-            // A charged core empowers drones and hardens plating.
-            // War Machine: the core pushes far more power to the fleet.
-            float coreScale = HasTech("War Machine") ? 0.20f : 0.12f;
-
-            Player.GetDamage(DamageClass.Summon) += percent * coreScale;
-
-            Player.statDefense += (int)(percent * 6f);
-
-            // OVERDRIVE PROTOCOL: damage spike + shield.
-            if (OverdriveTimer > 0)
-            {
-                // Nanoswarm: a sharper damage spike.
-                Player.GetDamage(DamageClass.Summon) +=
-                    HasTech("Nanoswarm") ? 0.40f : 0.25f;
-
-                // Combat Protocol (keystone): the shield holds far better.
-                Player.statDefense +=
-                    (HasKeystone("Combat Protocol") ? 28 : 15) + AccOverdriveDefense;
-
-                // The protocol keeps escalating:
-                //   DEEPENED  (Plantera)  the drones also swing faster while overdriven.
-                //   PERFECTED (Moon Lord) the damage spike roughly doubles on top of that.
-                int tier = MechanicTier.Current();
-
-                if (tier >= MechanicTier.Deepened)
-                {
-                    Player.GetAttackSpeed(DamageClass.Summon) += 0.20f;
-                }
-
-                if (tier >= MechanicTier.Perfected)
-                {
-                    Player.GetDamage(DamageClass.Summon) += 0.30f;
-                }
+                EndSuit(broken: false);
             }
         }
 
         public override void ProcessTriggers(TriggersSet triggersSet)
         {
-            if (!IsActiveTechSummoner())
+            if (!IsActiveTechSummoner() || !EterniaKeybinds.SkillKey.JustPressed)
             {
                 return;
             }
 
-            if (!EterniaKeybinds.SkillKey.JustPressed)
+            // The key again: the drones come off and fight on.
+            if (Suited)
             {
+                EndSuit(broken: false);
                 return;
             }
 
-            if (PowerCore < MaxPowerCore)
+            if (Scrap < MaxScrap)
             {
                 return;
             }
@@ -149,30 +192,292 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            skill.SetCooldown(OverdriveCooldown);
+            if (!Assemble(skill))
+            {
+                Hint("No drone is out: deploy one first");
+            }
+        }
 
-            PowerCore = 0f;
+        // Your drones stick to you. False (and nothing spent) when none is out.
+        private bool Assemble(SkillPlayer skill)
+        {
+            List<DroneMinion> drones = DronesOut();
 
-            // Overclocked Core: the Overdrive window runs longer.
-            OverdriveTimer = OverdriveDuration
-                + (HasTech("Overclocked Core") ? 180 : 0)
-                + AccOverdriveBonusTicks;
+            if (drones.Count == 0)
+            {
+                return false;
+            }
 
-            SoundEngine.PlaySound(SoundID.Item92, Player.position);
+            int tier = MechanicTier.Current();
 
-            CombatText.NewText(
-                Player.Hitbox,
-                new Color(120, 220, 255),
-                "OVERDRIVE PROTOCOL!");
+            // The suit is the drone you have most of; a tie goes to the more advanced.
+            SuitDroneType = ChooseSuit(drones);
+
+            // Overclocked Core (an old node, until step 5): the suit holds three seconds longer.
+            int duration = AssembleRules.DurationTicks(tier) + (HasTech("Overclocked Core") ? 180 : 0) + AccSuitBonusTicks;
+            restTicks = Math.Max(AssembleRules.MinRestTicks, AssembleRules.RestTicks(tier) - AccRestCutTicks);
+
+            SuitTimer = duration;
+            SuitDuration = duration;
+            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, 1f + AccPlateBonus);
+            Plates = MaxPlates;
+            Scrap = 0f;
+            platesBroke = false;
+            platesTakeWhole = false;
+            skill.SetCooldown(duration + restTicks);
+
+            for (int i = 0; i < drones.Count; i++)
+            {
+                drones[i].BeginDock(duration, i);
+            }
+
+            CombatText.NewText(Player.Hitbox, new Color(120, 220, 255), "ASSEMBLE!", true);
+            SoundEngine.PlaySound(SoundID.Item92, Player.Center);
+            SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.3f }, Player.Center);
 
             for (int i = 0; i < 26; i++)
             {
-                Dust.NewDust(
-                    Player.position,
-                    Player.width,
-                    Player.height,
-                    DustID.Electric);
+                Dust dust = Dust.NewDustDirect(Player.position, Player.width, Player.height, DustID.Electric, 0f, 0f, 100, default, 1.1f);
+                dust.velocity *= 2f;
+                dust.noGravity = true;
             }
+
+            return true;
+        }
+
+        // The suit comes off: on the clock, on the key, or broken -- then the drones fall and reboot.
+        private void EndSuit(bool broken)
+        {
+            if (!Suited && !broken)
+            {
+                return;
+            }
+
+            SuitTimer = 0;
+            Plates = 0;
+            SuitFiring = false;
+            Player.GetModPlayer<SkillPlayer>().SetCooldown(restTicks);
+
+            foreach (DroneMinion drone in DockedDrones())
+            {
+                drone.EndDock(broken ? AssembleRules.RebootTicks : 0);
+            }
+
+            if (broken)
+            {
+                CombatText.NewText(Player.Hitbox, new Color(255, 120, 60), "PLATES BROKEN!", true);
+                SoundEngine.PlaySound(SoundID.Item14 with { Volume = 0.7f }, Player.Center);
+            }
+            else
+            {
+                SoundEngine.PlaySound(SoundID.Item37 with { Pitch = 0.3f, Volume = 0.7f }, Player.Center);
+            }
+        }
+
+        // --- The plates ---------------------------------------------------------------------------
+
+        // A blow the plates cannot take whole goes partly through them, and they break; a blow they
+        // can take whole is dodged (ConsumableDodge), so you lose nothing (the game always takes at
+        // least 1 from a hit that lands).
+        public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+        {
+            // A free dodge (a Black Belt) after the last hit left these set: start clean.
+            platesTakeWhole = false;
+            platesGiveWay = false;
+
+            if (Player.whoAmI != Main.myPlayer || !Suited || Plates <= 0)
+            {
+                return;
+            }
+
+            modifiers.ModifyHurtInfo += ThroughThePlates;
+        }
+
+        private void ThroughThePlates(ref Player.HurtInfo info)
+        {
+            if (Plates >= info.Damage)
+            {
+                platesTakeWhole = true;
+                return;
+            }
+
+            platesTakeWhole = false;
+            platesGiveWay = true;
+            info.Damage = Math.Max(1, info.Damage - Plates);
+        }
+
+        // The blow that went through the plates landed: they are gone.
+        public override void OnHurt(Player.HurtInfo info)
+        {
+            if (!platesGiveWay)
+            {
+                return;
+            }
+
+            platesGiveWay = false;
+            Plates = 0;
+            platesBroke = true;
+        }
+
+        public override bool ConsumableDodge(Player.HurtInfo info)
+        {
+            if (!platesTakeWhole)
+            {
+                return false;
+            }
+
+            platesTakeWhole = false;
+            Plates -= info.Damage;
+
+            Player.AddImmuneTime(info.CooldownCounter, Player.longInvince ? 80 : 40);
+
+            if (info.CooldownCounter == ImmunityCooldownID.General)
+            {
+                Player.immune = true;
+            }
+
+            SoundEngine.PlaySound(SoundID.NPCHit4 with { Volume = 0.6f }, Player.Center);
+            CombatText.NewText(Player.Hitbox, new Color(160, 200, 220), info.Damage.ToString());
+
+            for (int i = 0; i < 6; i++)
+            {
+                Dust.NewDust(Player.position, Player.width, Player.height, DustID.Iron);
+            }
+
+            if (Plates <= 0)
+            {
+                platesBroke = true;
+            }
+
+            return true;
+        }
+
+        // What you held waits while you wear the suit: your click is the suit's weapon.
+        public override bool CanUseItem(Item item)
+        {
+            if (Player.whoAmI != Main.myPlayer || !Suited)
+            {
+                return true;
+            }
+
+            return item.damage <= 0 && !(item.createTile > -1) && !(item.createWall > -1);
+        }
+
+        // --- Scrap --------------------------------------------------------------------------------
+
+        // A drone's shot knocks scrap off what it hits (more when the foe dies). Not while suited:
+        // the drones on you are your weapon, not your scavengers.
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || proj.type != ModContent.ProjectileType<DroneLaser>() ||
+                target.friendly || target.lifeMax <= 5 || target.SpawnedFromStatue || target.type == NPCID.TargetDummy)
+            {
+                return;
+            }
+
+            int pieces = target.life <= 0 ? AssembleRules.PiecesOnKill :
+                Main.rand.NextFloat() < AssembleRules.PieceChance ? 1 : 0;
+
+            if (pieces > 0)
+            {
+                ScrapSystem.Drop(target.Center, pieces);
+            }
+        }
+
+        // A piece picked up (ScrapSystem). Tech Protocol (an old node, until step 5): half again as
+        // much.
+        public void CollectScrap()
+        {
+            float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (HasTech("Tech Protocol") ? 1.5f : 1f);
+            bool wasFull = Scrap >= MaxScrap;
+
+            Scrap = Math.Min(MaxScrap, Scrap + gain);
+
+            if (!wasFull && Scrap >= MaxScrap)
+            {
+                SoundEngine.PlaySound(SoundID.MaxMana with { Pitch = -0.2f }, Player.Center);
+            }
+        }
+
+        // --- The fleet ----------------------------------------------------------------------------
+
+        private List<DroneMinion> DronesOut()
+        {
+            var drones = new List<DroneMinion>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == Player.whoAmI &&
+                    projectile.ModProjectile is DroneMinion drone && drone.RebootTicks <= 0)
+                {
+                    drones.Add(drone);
+                }
+            }
+
+            return drones;
+        }
+
+        private List<DroneMinion> DockedDrones()
+        {
+            List<DroneMinion> drones = DronesOut();
+            drones.RemoveAll(drone => drone.DockTicks <= 0);
+            return drones;
+        }
+
+        // Every tick while suited: is any drone still on you? (No list: this runs 60 times a second.)
+        private bool AnyDocked()
+        {
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == Player.whoAmI &&
+                    projectile.ModProjectile is DroneMinion drone && drone.DockTicks > 0 && drone.RebootTicks <= 0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static int ChooseSuit(List<DroneMinion> drones)
+        {
+            var counts = new Dictionary<int, int>();
+            var ranks = new Dictionary<int, int>();
+
+            foreach (DroneMinion drone in drones)
+            {
+                int type = drone.Projectile.type;
+                counts[type] = counts.TryGetValue(type, out int n) ? n + 1 : 1;
+                ranks[type] = drone.SuitRank;
+            }
+
+            int best = -1;
+
+            foreach (int type in counts.Keys)
+            {
+                if (best < 0 || counts[type] > counts[best] ||
+                    (counts[type] == counts[best] && ranks[type] > ranks[best]))
+                {
+                    best = type;
+                }
+            }
+
+            return best;
+        }
+
+        private void Hint(string text)
+        {
+            if (hintCooldown > 0)
+            {
+                return;
+            }
+
+            CombatText.NewText(Player.Hitbox, new Color(220, 210, 140), text);
+            hintCooldown = 120;
         }
 
         private bool HasTech(string node)
@@ -181,12 +486,6 @@ namespace Eternia.Content.Players
             var stats = Player.GetModPlayer<EterniaStatsPlayer>();
 
             return stats.HasActivePassive(soul.ActiveSoul, node);
-        }
-
-        private bool HasKeystone(string keystone)
-        {
-            return Player.GetModPlayer<EterniaStatsPlayer>()
-                .UnlockedPassives.Contains(keystone);
         }
 
         public bool IsActiveTechSummoner()

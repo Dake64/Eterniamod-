@@ -56,8 +56,8 @@ namespace Eternia.Content.Players
             if (Player.HasBuff(ModContent.BuffType<OverdriveDraughtBuff>()))
             {
                 var t = Player.GetModPlayer<TechSummonerPlayer>();
-                t.AccCoreRateMult += 0.5f;
-                t.AccOverdriveBonusTicks += 180;
+                t.AccScrapGainMult += 0.5f;
+                t.AccSuitBonusTicks += 180;
             }
         }
     }

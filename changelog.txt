@@ -98,6 +98,15 @@
 - The ALPHA'S LASH, the Beast Tamer's last combat whip, now opens the beast wound like the
   Bloodfang, the Feral and the Savage -- the deepest, 8 s; it opened none. The Awakening said the
   tamer whips make foes bleed: it is the combat whips that do.
+- THE TECH SUMMONER IS BEING REBUILT, its first step (the subclass is still unfinished): the Power
+  Core and the Overdrive are gone. Your drones' shots knock SCRAP off what they hit (3 pieces when
+  the foe dies); walk over it to fill the bar -- it is yours alone, and it fades after 8 s. Full,
+  the skill key ASSEMBLES your drones: they fly to you and stick to your body as a suit for 10 s.
+  Its PLATES take the blows before you (10% of your max life for each drone); your click fires the
+  drones' bolts at your cursor, half again as fast, and the item in your hand waits. The key again
+  takes the suit off; if the plates break, the drones fall, sparking, and reboot for 5 s. Then the
+  key rests 15 s. After Plantera the suit holds 12 s and rests 12, after the Moon Lord 14 and 10.
+  The gear that fed the Power Core feeds the scrap, the suit and its plates now.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

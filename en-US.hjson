@@ -104,7 +104,7 @@ Mods: {
 
 			OverdriveDraughtBuff: {
 				DisplayName: Overdrive Draught
-				Description: Tech Summoner: the Power Core charges faster, Overdrive lasts longer.
+				Description: Tech Summoner: scrap fills the bar faster and the suit holds longer.
 			}
 
 			ElementalChill: {
@@ -215,7 +215,7 @@ Mods: {
 
 			OverdriveDraught: {
 				DisplayName: Overdrive Draught
-				Tooltip: Tech Summoner tonic: the Power Core charges faster and Overdrive lasts longer.
+				Tooltip: Tech Summoner tonic: scrap fills the bar faster and the suit holds longer.
 			}
 
 			CorruptedSoulCore: {
@@ -2431,24 +2431,24 @@ Mods: {
 					The whole pack and the Eternal Crown, bound in one covenant.
 					+19% summon damage and +4 minions
 					Beast Tamer: Ferocity fills 69% faster; your creatures have 10% more life; the Primal Form hits 22% harder and lasts 2 seconds longer, and after it the key rests 2 seconds less
-					And the Crown's gifts: for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder; for the Advanced Summoner, Command 30% faster and the Ascension's echoes 5% more of the hit
+					And the Crown's gifts: for the Tech Summoner, scrap 30% faster and the suit's plates 10% thicker; for the Advanced Summoner, Command 30% faster and the Ascension's echoes 5% more of the hit
 					Will not be worn beside the pieces it was forged from, or the Covenant of the Host
 					'''
 			}
 
 			CapacitorBank: {
 				DisplayName: Capacitor Bank
-				Tooltip: The Power Core charges 30% faster. +3 defense.
+				Tooltip: Scrap fills the bar 30% faster. +3 defense.
 			}
 
 			FusionCapacitor: {
 				DisplayName: Fusion Capacitor
-				Tooltip: The core charges 60% faster and Overdrive runs 4 seconds longer.
+				Tooltip: Scrap fills the bar 60% faster and the suit holds 4 seconds longer.
 			}
 
 			ReactivePlating: {
 				DisplayName: Reactive Plating
-				Tooltip: +10 defense, and the Overdrive shield hardens by a further 20.
+				Tooltip: +10 defense, and the suit's plates are 20% thicker.
 			}
 
 			CommandersSigil: {
@@ -2586,7 +2586,7 @@ Mods: {
 					'''
 					The Summoner's capstone: +14% summon damage and +2 minions
 					Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder
-					Tech Summoner: the Power Core charges 30% faster, and the Overdrive shield hardens by 10
+					Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker
 					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit
 					Will not be worn beside the Covenant of the Host or the Covenant of the Wild
 					'''
@@ -2599,7 +2599,7 @@ Mods: {
 					The whole host and the Eternal Crown, bound in one covenant.
 					+19% summon damage and +4 minions
 					Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less
-					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Tech Summoner, the Power Core 30% faster and the Overdrive shield 10 harder
+					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Tech Summoner, scrap 30% faster and the suit's plates 10% thicker
 					Will not be worn beside the pieces it was forged from, or the Covenant of the Wild
 					'''
 			}

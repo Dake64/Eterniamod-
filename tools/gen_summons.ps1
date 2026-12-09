@@ -2,7 +2,7 @@ $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
 # tools/gen_summons.ps1 -- sprites for the 18 minions: the Advanced Summoner's legion (7), the
-# Tech Summoner's drones (6) and the Necromancer's undead (5). The Beast Tamer's old pack (a
+# Tech Summoner's drones (6) and the Necromancer's undead (5); also the drones' bolt and their SCRAP. The Beast Tamer's old pack (a
 # wolf, a boar, a bear, a sabertooth, a raptor and a wyvern) was deleted on 2026-12-07 (D-053):
 # its tamed creatures draw their own vanilla sprite at runtime (TamedCreatureMinion).
 #
@@ -281,3 +281,36 @@ for ($f=0;$f -lt 4;$f++) {
 $bolt = Stack $boltFrames
 SavePng $bolt (Join-Path $summ "DroneLaser.png")
 Write-Host ("  {0,-24} {1}x{2}" -f 'DroneLaser',$bolt.Width,$bolt.Height)
+
+# ---- the Tech Summoner's SCRAP (D-054, 2026-12-09): the pieces the drones' shots knock off what
+# they hit, lying on the ground for their engineer alone to pick up (Content\Tech\ScrapSystem). Three
+# frames stacked, one piece each, picked at random as it falls: a bolt, a gear, a bent plate. Small
+# (9x9 art, 18x18) and plain steel, thick enough that each keeps a lit face inside its outline,
+# with a light glint so they read as metal at a glance.
+$scrapTech = Join-Path $repoRoot "Content\Tech"
+$scrapPal = @{ metal=(Tone 'B4BEC6'); plate=(Tone '94A4B0'); dark='2A3036'; rivet='F0F6FA' }
+$scrapFrames = @()
+foreach ($piece in 0..2) {
+  $g = NewGrid 9 9
+  switch ($piece) {
+    0 { # a bolt: a hexagonal head and a thick shaft, lying aslant
+        Poly $g @(0.4,2,2,0.4,5,0.4,6.6,2,6.6,4.6,5,6.2,2,6.2,0.4,4.6) 'metal'
+        Seg $g 4.6 4.6 8.4 8.4 2.8 'metal'
+        Px $g 3.4 3.2 'dark'
+        Px $g 2 1.6 'rivet' }
+    1 { # a gear: a disc with eight teeth and its hole
+        Ellipse $g 4.5 4.5 3.3 3.3 'metal'
+        Box $g 3.6 0 5.4 8.9 'metal'; Box $g 0 3.6 8.9 5.4 'metal'
+        Seg $g 4.5 4.5 1.2 1.2 1.7 'metal'; Seg $g 4.5 4.5 7.8 1.2 1.7 'metal'
+        Seg $g 4.5 4.5 1.2 7.8 1.7 'metal'; Seg $g 4.5 4.5 7.8 7.8 1.7 'metal'
+        Px $g 4.4 4.4 'dark'
+        Px $g 3 2.6 'rivet' }
+    2 { # a bent plate: a skewed sheet with two rivets
+        Poly $g @(0.4,2.4,7,0.4,8.6,6.2,1.6,8.6) 'plate'
+        Px $g 2.6 3.4 'rivet'; Px $g 6 2.6 'rivet'; Px $g 4.6 6 'dark' }
+  }
+  $scrapFrames += ,(Finish $g $scrapPal '1C2226' @('rivet'))
+}
+$scrap = Stack $scrapFrames
+SavePng $scrap (Join-Path $scrapTech "ScrapPiece.png")
+Write-Host ("  {0,-24} {1}x{2}  (3 pieces of {1}x{3})" -f 'ScrapPiece',$scrap.Width,$scrap.Height,($scrap.Height/3))

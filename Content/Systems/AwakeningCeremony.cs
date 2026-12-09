@@ -11,7 +11,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Progression;
 using Eternia.Content.Taming;
+using Eternia.Content.Tech;
 using Eternia.Content.UI;
 
 namespace Eternia.Content.Systems
@@ -198,9 +200,9 @@ namespace Eternia.Content.Systems
                     "The Summoner, perfected. Raise them higher.",
                     "You command one more summon, and your branch adds four more. While your summons fight they build COMMAND -- faster the more slots you fill, twice as fast on the foe you mark. Full, press {KEY} and for six seconds every summon ASCENDS: it glows, hits 20% harder, and every hit throws an ECHO at another foe. Then the key rests fifteen seconds.",
                     new Color(200, 140, 255)),
-                "Tech Summoner" => ("THE POWER CORE",
-                    "Charge the core. Then let it overdrive.",
-                    "Your drones charge the Power Core; press {KEY} to spend it on an overdrive burst.",
+                "Tech Summoner" => ("ASSEMBLE",
+                    "Build the fleet. Then wear it.",
+                    "Your drones' shots knock SCRAP off what they hit: walk over it to fill the bar. Full, press {KEY} and your drones fly to you and ASSEMBLE into a suit -- its PLATES take the blows before you, and your click fires its weapon. If the plates break, the drones fall and reboot.",
                     new Color(120, 220, 255)),
 
                 _ => ("YOUR PATH", "The Soul has chosen.",
@@ -277,7 +279,9 @@ namespace Eternia.Content.Systems
                 "Advanced Summoner" => final
                     ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
                     : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",
-                "Tech Summoner" => $"The Power Core charges {gain}% faster, Overdrive lasts {window} longer and its shield hardens by {8 * steps}.",
+                "Tech Summoner" => final
+                    ? $"THE SUIT PERFECTED: it holds {AssembleRules.DurationTicks(MechanicTier.Perfected) / 60} seconds and the key rests only {AssembleRules.RestTicks(MechanicTier.Perfected) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder."
+                    : $"THE SUIT HARDENS: it holds {AssembleRules.DurationTicks(MechanicTier.Deepened) / 60} seconds and the key rests {AssembleRules.RestTicks(MechanicTier.Deepened) / 60}, not {AssembleRules.RestTicks(0) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder.",
 
                 _ => null,
             };

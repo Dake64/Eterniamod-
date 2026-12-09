@@ -1,12 +1,13 @@
 $ErrorActionPreference = "Stop"
 
 # The subclasses whose signature mechanic used to have no HUD (Arcane Bard, Advanced Summoner,
-# Tech Summoner, Yoyo Master -- the Infinity Mage until 2026-09-19, when its Overflow became a
-# well that fills, InfinityOverflowUI, and the Beast Tamer until 2026-12-08, when its bar took
-# on the PRIMAL FORM, BeastTamerUI) show a resource bar, like the other subclasses already do.
-# One consolidated ModSystem surfaces the four. This pins that bar to its source, and pins the
-# Infinity Mage and the Beast Tamer OUT of it: two readouts of one resource would sit on top of
-# each other (the Beast Tamer's did until 2026-12-08).
+# Yoyo Master -- the Infinity Mage until 2026-09-19, when its Overflow became a well that fills,
+# InfinityOverflowUI; the Beast Tamer until 2026-12-08, when its bar took on the PRIMAL FORM,
+# BeastTamerUI; and the Tech Summoner until 2026-12-09, when its Power Core became SCRAP and the
+# suit's PLATES, TechSummonerUI) show a resource bar, like the other subclasses already do.
+# One consolidated ModSystem surfaces the three. This pins that bar to its source, and pins the
+# Infinity Mage, the Beast Tamer and the Tech Summoner OUT of it: two readouts of one resource
+# would sit on top of each other (the Beast Tamer's and the Tech Summoner's did).
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $ui = Join-Path $repoRoot "Content\UI\SubclassResourceUI.cs"
@@ -44,7 +45,6 @@ Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {
 foreach ($token in @(
     "IsActiveArcaneBard", "Crescendo",
     "IsActiveAdvancedSummoner", "Command",
-    "IsActiveTechSummoner", "PowerCore",
     "IsActiveYoyoMaster", "precisionStacks")) {
     if ($src -notmatch [regex]::Escape($token)) {
         throw "SubclassResourceUI should surface '$token'."
@@ -64,6 +64,17 @@ $beastUi = Get-Content -Raw (Join-Path $uiRoot "BeastTamerUI.cs")
 foreach ($token in @("IsActiveBeastTamer", "ShouldDrawWorldOverlay", "DrawFloatingResourceBar", "beast.Ferocity", "beast.InForm", '"PRIMAL FORM"')) {
     if ($beastUi -notmatch [regex]::Escape($token)) {
         throw "BeastTamerUI should draw the Beast Tamer's bar ('$token')."
+    }
+}
+
+# The Tech Summoner draws its own bar too (TechSummonerUI: SCRAP, ASSEMBLE READY, the suit's PLATES).
+if ($src -match "IsActiveTechSummoner") {
+    throw "SubclassResourceUI must not draw the Tech Summoner: TechSummonerUI draws its bar (D-054 step 1)."
+}
+$techUi = Get-Content -Raw (Join-Path $uiRoot "TechSummonerUI.cs")
+foreach ($token in @("IsActiveTechSummoner", "ShouldDrawWorldOverlay", "DrawFloatingResourceBar", "tech.Scrap", "tech.Suited", '"PLATES"', '"ASSEMBLE"')) {
+    if ($techUi -notmatch [regex]::Escape($token)) {
+        throw "TechSummonerUI should draw the Tech Summoner's bar ('$token')."
     }
 }
 

@@ -7,7 +7,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. The Power Core charges 30% faster.
+    // Pre-Hardmode. Each piece of SCRAP fills the bar 30% more (it charged the Power Core 30% faster
+    // until 2026-12-09, D-054; the accessory family is reworked in the Tech Summoner's step 7).
     public class CapacitorBank : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/CapacitorBank";
@@ -17,7 +18,7 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<TechSummonerPlayer>().AccCoreRateMult *= 1.30f;
+            player.GetModPlayer<TechSummonerPlayer>().AccScrapGainMult *= 1.30f;
 
             player.statDefense += 3;
         }

@@ -172,6 +172,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   haga sangrar (el número de la herida sobre el enemigo y la Ferocidad que sube); que el Despertar
   diga "your combat whips make foes bleed"; que el Eterno ya no avise de que el Beast Tamer "se
   está construyendo"; y que la guía (`docs/beast-tamer-guide.md`) diga lo que pasa en el juego.
+- **P1 · ASSEMBLE (Tech Summoner, paso 1), sin jugar** (2026-12-09). Mirar: que los disparos de los
+  drones suelten chatarra (y 3 piezas al matar), que caiga, rebote y se pare en el suelo, que vuele
+  hacia ti de cerca y llene la barra (20 piezas); que no salga dentro del traje; con la barra llena
+  y sin drones, el aviso. La Q: que los drones vuelen y se peguen sin temblar al correr, saltar,
+  montar o ir en minecart; que el clic dispare al cursor y la mano no use el arma (ni el pico ni
+  bloques); las placas (un golpe pequeño no quita vida, uno grande pasa con menos fuerza y las
+  rompe), los drones cayendo con chispas 5 s; la Q otra vez lo suelta; el descanso en la barra.
+  **En multijugador nunca se ha probado** (el otro jugador debe ver los drones pegados, y no la
+  chatarra). Riesgo: si el dueño cambia de arma en medio del traje o abre el inventario, que nada
+  se dispare sin querer.
 - **P3 · La WILD HUNT no hace nada contra un jefe solo** (2026-12-09, visto en la simulación): durante
   la forma no muere ninguna presa, así que no se repite. Es la keystone de las multitudes y de los
   jefes con esbirros. Si el dueño quiere que también pese contra un jefe solo, hay que darle otro

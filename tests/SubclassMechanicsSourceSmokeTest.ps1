@@ -56,14 +56,16 @@ if ($adv -notmatch "IsActiveAdvancedSummoner" -or
     throw "AdvancedSummonerPlayer should fill Command from its army's hits (by slots filled) and spend it on the Ascension and its echo."
 }
 
-# --- Tech Summoner: Power Core battery -> Overdrive Protocol (dmg + shield) -----
+# --- Tech Summoner: SCRAP from the drones' hits -> ASSEMBLE, a suit with plates (D-054) -----
+# (A Power Core that charged by itself, spent on an Overdrive of damage and defense, until 2026-12-09.)
 $tech = Load "TechSummonerPlayer.cs"
 if ($tech -notmatch "IsActiveTechSummoner" -or
-    $tech -notmatch "PowerCore" -or
-    $tech -notmatch "Overdrive" -or
-    $tech -notmatch "statDefense" -or
+    $tech -notmatch "public float Scrap" -or
+    $tech -notmatch "ScrapSystem\.Drop" -or
+    $tech -notmatch "ConsumableDodge" -or
+    $tech -notmatch "BeginDock" -or
     $tech -notmatch "SkillKey") {
-    throw "TechSummonerPlayer should charge a Power Core battery and spend it on an Overdrive Protocol (damage + shield) window."
+    throw "TechSummonerPlayer should fill SCRAP from its drones' hits and spend it on ASSEMBLE: the drones stick to you as a suit whose plates take the blows."
 }
 
 Write-Host "Subclass mechanics source smoke test passed."

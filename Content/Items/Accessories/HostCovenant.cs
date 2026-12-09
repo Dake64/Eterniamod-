@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Accessories
     // Everything the Banner gave (the sigil once, +2 minions, stronger echoes, a longer Ascension, a
     // shorter rest), everything the Crown gives (+14% summon damage, +2 minions, Command and the
     // echoes, and its gifts to the other Summoners -- the Beast Tamer's Ferocity, the Tech Summoner's
-    // Power Core -- so it stays a capstone whichever subclass you took), and the covenant's own: the
+    // scrap and plates -- so it stays a capstone whichever subclass you took), and the covenant's own: the
     // Ascension hits 10% harder. Two slots become one. Refuses every piece it absorbs.
     public class HostCovenant : SummonerAccessory
     {
@@ -39,8 +39,8 @@ namespace Eternia.Content.Items.Accessories
             tamer.AccFrenzyDamage += 0.12f;
 
             var tech = player.GetModPlayer<TechSummonerPlayer>();
-            tech.AccCoreRateMult *= 1.30f;
-            tech.AccOverdriveDefense += 10;
+            tech.AccScrapGainMult *= 1.30f;
+            tech.AccPlateBonus += 0.10f;
 
             // ...the Advanced Summoner, and every Summoner
             host.AccCommandRateMult *= 1.30f;

@@ -1047,7 +1047,7 @@ namespace Eternia.Content.UI
                 "Necromancer" => "Reserve life + mana to raise a soul-collected army",
                 "Beast Tamer" => "Tame creatures; their blood turns one PRIMAL",
                 "Advanced Summoner" => "The Summoner improved: more slots, and the Ascension",
-                "Tech Summoner" => "Charge a Power Core for Overdrive",
+                "Tech Summoner" => "Your drones drop scrap; ASSEMBLE them into a suit",
                 _ => "-"
             };
 
@@ -1097,7 +1097,7 @@ namespace Eternia.Content.UI
                     case "Advanced Summoner":
                         return player.GetModPlayer<AdvancedSummonerPlayer>().Command / 100f;
                     case "Tech Summoner":
-                        return player.GetModPlayer<TechSummonerPlayer>().PowerCore / 100f;
+                        return player.GetModPlayer<TechSummonerPlayer>().Scrap / TechSummonerPlayer.MaxScrap;
                     default:
                         return -1f;
                 }
@@ -1188,7 +1188,7 @@ namespace Eternia.Content.UI
                     case "Advanced Summoner":
                         return $"Command {(int)player.GetModPlayer<AdvancedSummonerPlayer>().Command}/100";
                     case "Tech Summoner":
-                        return $"Power Core {(int)player.GetModPlayer<TechSummonerPlayer>().PowerCore}/100";
+                        return $"Scrap {(int)player.GetModPlayer<TechSummonerPlayer>().Scrap}/100";
 
                     default:
                         return "-";

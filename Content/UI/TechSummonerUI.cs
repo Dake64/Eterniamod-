@@ -1,8 +1,6 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
 
@@ -10,8 +8,14 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.UI
 {
+    // The Tech Summoner's bar (D-054): SCRAP as it fills; full, ASSEMBLE READY (or the rest left);
+    // in the suit, its PLATES and the seconds left. Until 2026-12-09 it showed the Power Core, and
+    // SubclassResourceUI drew a second one on top of it.
     public class TechSummonerUI : ModSystem
     {
+        private static readonly Color ScrapColor = new Color(120, 220, 255);
+        private static readonly Color PlateColor = new Color(170, 200, 220);
+
         public override void ModifyInterfaceLayers(
             System.Collections.Generic.List<GameInterfaceLayer> layers)
         {
@@ -46,57 +50,36 @@ namespace Eternia.Content.UI
                 return true;
             }
 
-            SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D texture = TextureAssets.MagicPixel.Value;
+            if (tech.Suited)
+            {
+                int left = (tech.SuitTimer + 59) / 60;
 
-            Vector2 drawPos =
-                player.Top - Main.screenPosition + new Vector2(-60, -40);
+                EterniaUI.DrawFloatingResourceBar(
+                    Main.spriteBatch, player, "PLATES",
+                    tech.Plates, System.Math.Max(1, tech.MaxPlates), PlateColor,
+                    ready: true, warning: $"{left}s", alwaysShow: true);
 
-            drawPos = EterniaUI.ClampWorldAnchored(drawPos, -2, -44, 124, 68);
+                return true;
+            }
 
-            bool overdrive = tech.OverdriveTimer > 0;
+            int scrap = (int)tech.Scrap;
+            int max = (int)TechSummonerPlayer.MaxScrap;
+            bool full = scrap >= max;
+            var skill = player.GetModPlayer<SkillPlayer>();
 
-            // Power Core bar.
-            Rectangle backRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, 120, 12);
+            if (full && !skill.CanUseSkill())
+            {
+                // Full, but the key is still resting.
+                EterniaUI.DrawFloatingResourceBar(
+                    Main.spriteBatch, player, "SCRAP", scrap, max, ScrapColor,
+                    ready: false, warning: $"rest {(skill.SkillCooldown + 59) / 60}s", alwaysShow: true);
 
-            spriteBatch.Draw(texture, backRect, EterniaUI.PanelSurface * 0.86f);
+                return true;
+            }
 
-            float percent = tech.PowerCore / TechSummonerPlayer.MaxPowerCore;
-
-            Color fillColor =
-                overdrive ? new Color(150, 240, 255) :
-                percent >= 1f ? Color.Cyan :
-                Color.SteelBlue;
-
-            Rectangle fillRect =
-                new Rectangle((int)drawPos.X, (int)drawPos.Y, (int)(120 * percent), 12);
-
-            spriteBatch.Draw(texture, fillRect, fillColor);
-
-            EterniaUI.DrawBorder(spriteBatch, backRect, Color.Silver * 0.55f);
-
-            // Title / state.
-            EterniaUI.DrawText(
-                spriteBatch,
-                overdrive
-                    ? "OVERDRIVE"
-                    : percent >= 1f
-                        ? "POWER CORE - READY"
-                        : $"POWER CORE {(int)(percent * 100f)}%",
-                drawPos + new Vector2(8, -20),
-                overdrive ? new Color(150, 240, 255) : Color.White,
-                0.7f);
-
-            // Deployed fleet -- more drones charge the core faster.
-            int cap = player.maxMinions <= 0 ? 1 : player.maxMinions;
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                $"FLEET {player.slotsMinions:0.#}/{cap}",
-                drawPos + new Vector2(8, 16),
-                Color.Cyan,
-                0.62f);
+            EterniaUI.DrawFloatingResourceBar(
+                Main.spriteBatch, player, full ? "ASSEMBLE" : "SCRAP", scrap, max, ScrapColor,
+                ready: full, warning: full ? "READY" : null, alwaysShow: true);
 
             return true;
         }

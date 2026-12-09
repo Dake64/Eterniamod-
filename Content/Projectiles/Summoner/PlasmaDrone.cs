@@ -6,6 +6,7 @@ namespace Eternia.Content.Projectiles.Summoner
     // First Hardmode build. Heavy plasma bolts that set targets ablaze.
     public class PlasmaDrone : DroneMinion
     {
+        public override int SuitRank => 4;
         public override int ShotCooldown => 40;
         public override float ShotSpeed => 13f;
         public override float Range => 680f;

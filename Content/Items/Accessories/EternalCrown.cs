@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 namespace Eternia.Content.Items.Accessories
 {
     // Post-Moon Lord. The Summoner's capstone -- it drives all three Summoner mechanics at once
-    // (Ferocity, the Power Core, Command). The Covenant of the Host carries it (HostFamily, D-052),
+    // (Ferocity, Scrap and the suit, Command). The Covenant of the Host carries it (HostFamily, D-052),
     // and so does the Covenant of the Wild (PackFamily, D-053): the Crown refuses both.
     public class EternalCrown : SummonerAccessory
     {
@@ -23,8 +23,8 @@ namespace Eternia.Content.Items.Accessories
 
             // Tech Summoner
             var tech = player.GetModPlayer<Players.TechSummonerPlayer>();
-            tech.AccCoreRateMult *= 1.30f;
-            tech.AccOverdriveDefense += 10;
+            tech.AccScrapGainMult *= 1.30f;
+            tech.AccPlateBonus += 0.10f;
 
             // Advanced Summoner
             var legion = player.GetModPlayer<Players.AdvancedSummonerPlayer>();

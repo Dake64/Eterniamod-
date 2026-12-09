@@ -12,11 +12,12 @@ using Eternia.Content.Players;
 namespace Eternia.Content.UI
 {
     // Resource bar for the subclasses whose signature mechanic used to have no
-    // HUD (only combat text): Arcane Bard (Crescendo), Advanced Summoner (Command), Tech
-    // Summoner (Power Core) and Yoyo Master (Precision stacks). (The Infinity Mage's Overflow
-    // was one until 2026-09-19: it is a well that fills now, InfinityOverflowUI. The Beast
-    // Tamer's Ferocity was one until 2026-12-08: its bar shows the PRIMAL FORM too, and is drawn
-    // in BeastTamerUI alone -- the two used to sit on top of each other.) One consolidated ModSystem, in the
+    // HUD (only combat text): Arcane Bard (Crescendo), Advanced Summoner (Command) and Yoyo
+    // Master (Precision stacks). (The Infinity Mage's Overflow was one until 2026-09-19: it is a
+    // well that fills now, InfinityOverflowUI. The Beast Tamer's Ferocity was one until
+    // 2026-12-08: its bar shows the PRIMAL FORM too, and is drawn in BeastTamerUI alone -- the two
+    // used to sit on top of each other. The Tech Summoner's Power Core went the same way on
+    // 2026-12-09: its SCRAP bar and the suit's PLATES are drawn in TechSummonerUI alone.) One consolidated ModSystem, in the
     // spirit of BaseClassResourceUI: it shows the active subclass's bar and a
     // technique-ready highlight. The bar never prints the skill key -- players rebind it, and a
     // printed key silently goes stale. Only one is ever active at once, and none of the six
@@ -115,17 +116,6 @@ namespace Eternia.Content.UI
                 value = advanced.Command;
                 max = AdvancedSummonerPlayer.MaxCommand;
                 color = new Color(200, 120, 255);
-                hasTechnique = true;
-                return true;
-            }
-
-            var tech = player.GetModPlayer<TechSummonerPlayer>();
-            if (tech.IsActiveTechSummoner())
-            {
-                label = "POWER CORE";
-                value = tech.PowerCore;
-                max = TechSummonerPlayer.MaxPowerCore;
-                color = new Color(120, 220, 255);
                 hasTechnique = true;
                 return true;
             }

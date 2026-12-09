@@ -7,8 +7,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. The core charges 60% faster AND the Overdrive Protocol runs 4 seconds longer --
-    // the uptime build.
+    // Hardmode. Scrap fills the bar 60% faster AND the suit holds 4 seconds longer -- the uptime
+    // build. (The Power Core and the Overdrive Protocol until 2026-12-09, D-054.)
     public class FusionCapacitor : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/FusionCapacitor";
@@ -20,8 +20,8 @@ namespace Eternia.Content.Items.Accessories
         {
             var tech = player.GetModPlayer<TechSummonerPlayer>();
 
-            tech.AccCoreRateMult *= 1.60f;
-            tech.AccOverdriveBonusTicks += 240; // +4s
+            tech.AccScrapGainMult *= 1.60f;
+            tech.AccSuitBonusTicks += 240; // +4s
         }
 
         public override void AddRecipes()

@@ -128,3 +128,47 @@ decidió y da los pasos para probarlo.
 ## 9. Lo que se programó
 
 (Se va llenando paso a paso.)
+
+### Paso 1 — La chatarra y ASSEMBLE (2026-12-09)
+
+- **Las cifras, en un solo sitio:** `Content/Tech/AssembleRules.cs` (D-040). Barra de 100; cada
+  pieza da 5 (20 piezas la llenan). Un disparo de dron suelta una pieza el 30 % de las veces y 3
+  si el enemigo muere (no los muñecos, los bichos ni los de estatua). Una pieza dura 8 s en el
+  suelo (parpadea el último segundo y medio); a menos de 120 px vuela hacia ti, como los objetos;
+  hay 60 como mucho (se va la más vieja).
+- **La chatarra es tuya:** `Content/Tech/ScrapSystem.cs` la guarda, la mueve (cae, rebota y se
+  para en el suelo) y la dibuja solo en tu cliente; nada viaja por red. Su dibujo:
+  `Content/Tech/ScrapPiece.png` (3 piezas: un tornillo, un engranaje, una placa doblada; de
+  `tools/gen_summons.ps1`). Dentro del traje no sale chatarra ni se recoge.
+- **La Q (ASSEMBLE)** con la barra llena y al menos un dron fuera (si no, avisa "No drone is
+  out: deploy one first" y no gasta nada): cada dron vuela a su sitio del cuerpo (hombros,
+  caderas, pecho, piernas, encima de la cabeza; 8 sitios) y se queda pegado, a 0,7 de tamaño. El
+  traje es el del dron del que tienes más (empate: el más avanzado, `SuitRank`: Scout 1,
+  Repeater 2, Tesla 3, Plasma 4, Rail 5, Omega 7; el 6 queda para el Missile del paso 3). Hoy el
+  traje solo se elige: su arma y su armadura propias llegan en el paso 2.
+- **El traje:** dura 10 s (12 tras Plantera, 14 tras el Moon Lord). Con tu clic, cada dron pegado
+  dispara SU disparo al cursor, 1,5 veces más rápido que suelto, y la mano espera (no se usa
+  ningún arma, ni pico, ni bloque; las pociones sí). Te giras hacia el cursor al disparar.
+- **Las placas:** 10 % de tu vida máxima por cada dron pegado. Un golpe que cabe entero en las
+  placas se esquiva (`ConsumableDodge`: no pierdes vida, te da los frames de inmunidad de
+  siempre y suena a metal); uno más grande pasa con menos fuerza (`ModifyHurtInfo`) y las rompe
+  cuando de verdad te pega (`OnHurt`: si un Cinturón Negro te salva, siguen ahí). Rotas: "PLATES
+  BROKEN!", los drones caen echando chispas y se reinician 5 s (no disparan ni se cuentan para otra Q).
+- **Soltar y descansar:** la Q otra vez te quita el traje. Al acabar (por tiempo, por la Q, por
+  placas o al morir), la Q descansa 15 s (12 tras Plantera, 10 tras el Moon Lord); nunca menos de 5.
+- **La barra** (`TechSummonerUI`, la única: se quitó la de `SubclassResourceUI`, que salía encima):
+  SCRAP; llena, ASSEMBLE READY o el descanso que queda; en el traje, PLATES y los segundos.
+- **Multijugador:** cada dron lleva su estado (pegado, su sitio y el reinicio) en `SendExtraAI`, así
+  que todos ven el traje; la barra, la chatarra, el reloj del traje y las placas viven en el cliente
+  del dueño. Sin probar con dos clientes.
+- **Lo que dependía del Power Core**, ya en la chatarra y el traje (hasta que lleguen sus pasos):
+  Capacitor Bank (chatarra +30 %), Fusion Capacitor (+60 % y el traje 4 s más), Reactive Plating
+  (+10 defensa y placas +20 %), el set Exoframe (+60 % y placas +20 %), la Corona y los dos pactos
+  (+30 % y placas +10 %), el tónico Overdrive Draught (+50 % y 3 s más; el nombre se queda para no
+  romper las partidas guardadas), los escalones de cada jefe (chatarra +20 % por escalón, placas y
+  arma +10 %), y los nodos viejos: Tech Protocol (+50 % por pieza), War Machine (arma +20 %),
+  Overclocked Core (traje 3 s más) y Nanoswarm (arma +25 %). Combat Protocol ya no endurece nada:
+  hace lo que dice su carta. Sus textos, el Despertar y el panel del Alma dicen todo esto.
+- **Pruebas:** `TechSummonerSourceSmokeTest` reescrita (las reglas, la chatarra local, la Q, las
+  placas, soltar, el clic, los drones pegados) y las que vigilaban el Power Core apuntan a los
+  ganchos nuevos. 197/197.

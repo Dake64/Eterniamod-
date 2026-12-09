@@ -3085,7 +3085,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Tech Protocol",
-        "The Power Core charges 50% faster. +5% summon speed.",
+        "Each piece of scrap fills the bar 50% more. +5% summon speed.",
         1,
         "Tech",
         3,
@@ -3107,7 +3107,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "War Machine",
-        "A charged Power Core pushes far more power to the fleet. +15% tech summon damage.",
+        "The suit's weapon hits 20% harder. +15% summon damage.",
         2,
         "Tech",
         5,
@@ -3118,7 +3118,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Overclocked Core",
-        "The Overdrive Protocol runs 3 seconds longer. +10% summon crit.",
+        "The suit holds 3 seconds longer. +10% summon crit.",
         2,
         "Tech",
         6,
@@ -3151,7 +3151,7 @@ new List<PassiveNode>()
 
     new PassiveNode(
         "Nanoswarm",
-        "The Overdrive Protocol spikes damage far harder. +8% summon damage.",
+        "The suit's weapon hits 25% harder. +8% summon damage.",
         3,
         "Tech",
         9,

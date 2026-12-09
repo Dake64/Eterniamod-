@@ -8,7 +8,8 @@ using Eternia.Content.Players;
 namespace Eternia.Content.Items.Accessories
 {
     // Hardmode. Leans all the way into the Tech Summoner's defensive, engineered feel: +10 defense
-    // always, and the Overdrive shield hardens by a further 20.
+    // always, and the suit's plates are 20% thicker (the Overdrive shield hardened by 20 until
+    // 2026-12-09, D-054).
     public class ReactivePlating : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/ReactivePlating";
@@ -20,7 +21,7 @@ namespace Eternia.Content.Items.Accessories
         {
             var tech = player.GetModPlayer<TechSummonerPlayer>();
 
-            tech.AccOverdriveDefense += 20;
+            tech.AccPlateBonus += 0.20f;
 
             player.statDefense += 10;
             player.endurance += 0.04f;

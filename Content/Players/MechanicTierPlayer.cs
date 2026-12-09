@@ -86,10 +86,14 @@ namespace Eternia.Content.Players
             // burst from the Moon Lord. Until 2026-12-06 Command built faster, a full roster paid
             // more and the Overclock ran longer here.
 
+            // The Tech Summoner's suit holds longer and rests less by its rules (AssembleRules, D-054);
+            // here scrap fills faster, the plates grow thicker and the suit's weapon hits harder.
+            // Until 2026-12-09 the Power Core charged faster, the Overdrive ran longer and its shield
+            // hardened here.
             var tech = Player.GetModPlayer<TechSummonerPlayer>();
-            tech.AccCoreRateMult += gain;
-            tech.AccOverdriveBonusTicks += window;
-            tech.AccOverdriveDefense += 8 * steps;
+            tech.AccScrapGainMult += gain;
+            tech.AccPlateBonus += power;
+            tech.AccSuitDamage += power;
         }
     }
 }

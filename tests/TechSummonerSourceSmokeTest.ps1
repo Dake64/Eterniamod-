@@ -8,35 +8,102 @@ function Read-File($rel) {
     return Get-Content -Raw $p
 }
 
-# --- POWER CORE / OVERDRIVE + Tech passive shaping ---------------------------
+# --- SCRAP and ASSEMBLE (D-054, docs/tech-summoner-assemble.md) ------------------
+# Until 2026-12-09 the bar was a POWER CORE that charged by itself, spent on an OVERDRIVE of damage
+# and defense. Now the drones' shots knock SCRAP off what they hit, you pick it up, and full, the key
+# ASSEMBLES: the drones stick to you as a suit whose PLATES take the blows and whose weapon you fire.
+
+$rules = Read-File "Content\Tech\AssembleRules.cs"
+foreach ($member in @("public const float MaxScrap", "public const float ScrapPerPiece", "public static int DurationTicks(int tier)",
+                      "public static int RestTicks(int tier)", "public static int Plates(", "public const int RebootTicks",
+                      "public const int MinRestTicks")) {
+    if ($rules -notmatch [regex]::Escape($member)) { throw "AssembleRules should hold '$member' (the numbers in one place, D-040)." }
+}
 
 $player = Read-File "Content\Players\TechSummonerPlayer.cs"
 
-foreach ($member in @("public float PowerCore", "const float MaxPowerCore", "int OverdriveTimer", "IsActiveTechSummoner")) {
+foreach ($member in @("public float Scrap", "MaxScrap", "public int SuitTimer", "public int Plates", "public int MaxPlates", "IsActiveTechSummoner")) {
     if ($player -notmatch [regex]::Escape($member)) {
         throw "TechSummonerPlayer should expose '$member'."
     }
 }
 
-# The core charges on its own, faster with drones deployed.
-if ($player -notmatch "PowerCore\s*\+=" -or $player -notmatch "slotsMinions") {
-    throw "The Power Core should charge faster with drones deployed."
+# Nothing of the old battery is left.
+if ($player -match "PowerCore|OverdriveTimer|statDefense") {
+    throw "The Power Core and the Overdrive are gone (D-054): the suit's plates are the defense now."
 }
 
-# Overdrive: damage spike + shield.
-if ($player -notmatch "OVERDRIVE" -or $player -notmatch "statDefense") {
-    throw "Overdrive should grant a damage spike and a shield."
+# Scrap comes off what the drones' bolts hit, on the owner's client, and not while suited.
+if ($player -notmatch "public override void OnHitNPCWithProj" -or
+    $player -notmatch "ProjectileType<DroneLaser>\(\)" -or
+    $player -notmatch "ScrapSystem\.Drop\(" -or
+    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && !Suited") {
+    throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit."
 }
 
-# The Tech branch shapes every part of it.
+# The scrap is the engineer's alone: it lives on their client and never travels the network.
+$scrap = Read-File "Content\Tech\ScrapSystem.cs"
+if ($scrap -notmatch "class ScrapSystem\s*:\s*ModSystem" -or
+    $scrap -notmatch "Main\.LocalPlayer" -or
+    $scrap -notmatch "Main\.dedServ" -or
+    $scrap -notmatch "PostDrawTiles" -or
+    $scrap -notmatch "CollectScrap\(\)") {
+    throw "ScrapSystem should keep, move, draw and hand the scrap to the local player only."
+}
+if ($scrap -match "GetPacket|ModPacket|NetMessage") {
+    throw "Scrap is personal (D-054): it must not be sent over the network."
+}
+if (-not (Test-Path (Join-Path $repoRoot "Content\Tech\ScrapPiece.png"))) {
+    throw "The scrap's sheet (Content\Tech\ScrapPiece.png, tools\gen_summons.ps1) is missing."
+}
+
+# ASSEMBLE: a full bar, the key, at least one drone out; the suit of the drone you have most of.
+if ($player -notmatch "EterniaKeybinds\.SkillKey\.JustPressed" -or
+    $player -notmatch "Scrap < MaxScrap" -or
+    $player -notmatch "ChooseSuit\(" -or
+    $player -notmatch "\.BeginDock\(" -or
+    $player -notmatch "No drone is out") {
+    throw "The key should ASSEMBLE the drones out into a suit once the scrap bar is full (and say so when no drone is out)."
+}
+
+# The key again takes the suit off; the rest follows it.
+if ($player -notmatch "if \(Suited\)\s*\{\s*EndSuit\(broken: false\);" -or
+    $player -notmatch "SetCooldown\(duration \+ restTicks\)" -or
+    $player -notmatch "SetCooldown\(restTicks\)") {
+    throw "The key again should release the suit, and the key should rest after the suit, however it ended."
+}
+
+# The plates take the blows before you; broken, the drones fall and reboot.
+if ($player -notmatch "public override bool ConsumableDodge" -or
+    $player -notmatch "modifiers\.ModifyHurtInfo \+= ThroughThePlates" -or
+    $player -notmatch "EndSuit\(broken: true\)" -or
+    $player -notmatch "AssembleRules\.RebootTicks") {
+    throw "The plates should take whole blows (a dodge), let a bigger one through less hard, and when they break the drones reboot."
+}
+
+# Your click is the suit's weapon: what you hold waits.
+if ($player -notmatch "SuitFiring = Player\.controlUseItem && !Player\.mouseInterface" -or
+    $player -notmatch "public override bool CanUseItem") {
+    throw "While suited, the click fires the suit's weapon and the item in hand waits."
+}
+
+# The old Tech nodes still pay, on the new mechanic, until the branch is rewritten (step 5).
 foreach ($node in @("Tech Protocol", "War Machine", "Overclocked Core", "Nanoswarm")) {
     if ($player -notmatch "HasTech\(`"$node`"\)") {
-        throw "Tech node '$node' should shape the Power Core / Overdrive mechanic."
+        throw "Tech node '$node' should shape the scrap or the suit."
     }
 }
 
-if ($player -notmatch "HasKeystone\(`"Combat Protocol`"\)") {
-    throw "The Combat Protocol keystone should harden the Overdrive shield."
+# The drones carry the suit to every client and fire at the cursor while docked.
+$dock = Read-File "Content\Projectiles\Summoner\DroneMinion.cs"
+foreach ($token in @("public int DockTicks", "public int RebootTicks", "public void BeginDock(", "public void EndDock(",
+                     "public override void SendExtraAI", "public override void ReceiveExtraAI", "tech.SuitFiring", "Main.MouseWorld",
+                     "public virtual int SuitRank", "public override bool OnTileCollide(Vector2 oldVelocity) => false")) {
+    if ($dock -notmatch [regex]::Escape($token)) { throw "DroneMinion should dock, fire at the cursor and reboot ('$token')." }
+}
+foreach ($d in @("ScoutDrone", "RepeaterDrone", "TeslaDrone", "PlasmaDrone", "RailDrone", "OmegaDrone")) {
+    $dsrc = Read-File "Content\Projectiles\Summoner\$d.cs"
+    if ($dsrc -notmatch "public override int SuitRank => \d") { throw "$d should rank its suit (a tie goes to the more advanced drone)." }
 }
 
 # --- Drones are RANGED minions (they shoot; they do not ram) -----------------

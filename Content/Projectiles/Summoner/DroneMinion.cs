@@ -1,20 +1,25 @@
 using System;
+using System.IO;
 
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
 using Eternia.Content.Players;
+using Eternia.Content.Tech;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
     // Base for every Tech Summoner drone. Drones are RANGED minions: they hold formation around
-    // the engineer and shoot, rather than body-slamming like the Beast Tamer's pack. Deployed
-    // drones also charge the Power Core faster, so a full fleet feeds the Overdrive Protocol.
-    // Subclasses tune fire rate, shot speed and what they fire.
+    // the engineer and shoot, rather than body-slamming like the Beast Tamer's pack. Their shots
+    // knock SCRAP off what they hit, and on ASSEMBLE (D-054) they fly to the engineer and stick to
+    // the body: DOCKED, they fire at the cursor when the engineer clicks, and when the suit's plates
+    // break they fall, sparking, and REBOOT a while. Subclasses tune fire rate, shot speed and what
+    // they fire.
     public abstract class DroneMinion : ModProjectile
     {
         public virtual int ShotCooldown => 45;
@@ -24,6 +29,71 @@ namespace Eternia.Content.Projectiles.Summoner
         public virtual float Inertia => 14f;
 
         protected virtual int ShotType => ModContent.ProjectileType<DroneLaser>();
+
+        // How advanced the drone is: on ASSEMBLE, a tie between the drones you have most of goes to
+        // the higher rank.
+        public virtual int SuitRank => 0;
+
+        // Ticks left stuck to the engineer's body (0 = free), its place there, and ticks left of the
+        // reboot after the plates broke. The engineer's client sets them (TechSummonerPlayer) and
+        // they travel with the drone (SendExtraAI), so every client draws the suit.
+        public int DockTicks;
+        public int DockSlot;
+        public int RebootTicks;
+
+        // On its place on the body (each client finds out for itself).
+        private bool attached;
+
+        // Where each drone sits on the body, facing right (mirrored when the engineer turns): the
+        // shoulders, the hips, the chest, the legs.
+        private static readonly Vector2[] BodySlots =
+        {
+            new Vector2(-10f, -12f), new Vector2(10f, -12f), new Vector2(-12f, 4f), new Vector2(12f, 4f),
+            new Vector2(0f, -2f), new Vector2(-6f, 16f), new Vector2(6f, 16f), new Vector2(0f, -22f),
+        };
+
+        // The suit goes on: fly to the body and stick there.
+        public void BeginDock(int ticks, int slot)
+        {
+            DockTicks = ticks + 30;
+            DockSlot = slot;
+            RebootTicks = 0;
+            attached = false;
+            Projectile.ai[0] = 1000f;
+            Projectile.netUpdate = true;
+        }
+
+        // The suit comes off; broken, the drone drops and reboots this long.
+        public void EndDock(int rebootTicks)
+        {
+            DockTicks = 0;
+            attached = false;
+            RebootTicks = rebootTicks;
+
+            if (rebootTicks > 0)
+            {
+                Projectile.velocity = new Vector2(Main.rand.NextFloat(-3f, 3f), Main.rand.NextFloat(-4f, -1.5f));
+            }
+
+            Projectile.netUpdate = true;
+        }
+
+        public override void SendExtraAI(BinaryWriter writer)
+        {
+            writer.Write((ushort)Math.Clamp(DockTicks, 0, ushort.MaxValue));
+            writer.Write((ushort)Math.Clamp(RebootTicks, 0, ushort.MaxValue));
+            writer.Write((byte)Math.Clamp(DockSlot, 0, byte.MaxValue));
+        }
+
+        public override void ReceiveExtraAI(BinaryReader reader)
+        {
+            DockTicks = reader.ReadUInt16();
+            RebootTicks = reader.ReadUInt16();
+            DockSlot = reader.ReadByte();
+        }
+
+        // Only a rebooting drone touches the ground, and it never dies of it.
+        public override bool OnTileCollide(Vector2 oldVelocity) => false;
 
         // Every drone has its own sheet beside its class (tools/gen_summons.ps1): four frames
         // with the rotor blur and the running lights cycling, guns to the right. The sprite
@@ -75,6 +145,23 @@ namespace Eternia.Content.Projectiles.Summoner
 
             drones.DroneActive = true;
 
+            Projectile.tileCollide = RebootTicks > 0;
+            Projectile.scale = DockTicks > 0 ? 0.7f : 1f;
+
+            if (RebootTicks > 0)
+            {
+                Reboot();
+                return;
+            }
+
+            if (DockTicks > 0)
+            {
+                Docked(player);
+                Animate();
+                return;
+            }
+
+            attached = false;
             Hover(player);
 
             NPC target = FindTarget(player);
@@ -92,11 +179,102 @@ namespace Eternia.Content.Projectiles.Summoner
             // A hovering airframe banks a little into its motion, no more.
             Projectile.rotation = Projectile.velocity.X * 0.03f;
 
-            // Rotor blur and running lights: a frame every 5 ticks.
+            Animate();
+        }
+
+        // Rotor blur and running lights: a frame every 5 ticks.
+        private void Animate()
+        {
             if (++Projectile.frameCounter >= 5)
             {
                 Projectile.frameCounter = 0;
                 Projectile.frame = (Projectile.frame + 1) % Frames;
+            }
+        }
+
+        // Stuck to the suit: fly to its place on the body, then ride it; on the engineer's click,
+        // fire at the cursor (faster than alone, and the suit's own bonus on top).
+        private void Docked(Player player)
+        {
+            DockTicks--;
+
+            Vector2 offset = BodySlots[DockSlot % BodySlots.Length];
+            offset.X *= player.direction;
+            Vector2 spot = player.MountedCenter + offset + new Vector2(0f, player.gfxOffY);
+
+            if (!attached)
+            {
+                Vector2 toSpot = spot - Projectile.Center;
+
+                if (toSpot.LengthSquared() > AssembleRules.DockSnap * AssembleRules.DockSnap && toSpot.LengthSquared() < 2000f * 2000f)
+                {
+                    Projectile.velocity = toSpot.SafeNormalize(Vector2.Zero) * AssembleRules.DockSpeed;
+                    Projectile.rotation = Projectile.velocity.X * 0.03f;
+                    return;
+                }
+
+                attached = true;
+                SoundEngine.PlaySound(SoundID.Item149 with { Volume = 0.5f, Pitch = 0.3f }, Projectile.Center);
+            }
+
+            Projectile.Center = spot;
+            Projectile.velocity = player.velocity;
+            Projectile.rotation = 0f;
+            Projectile.spriteDirection = player.direction;
+
+            int cooldown = Math.Max(4, (int)(EffectiveCooldown(player) / AssembleRules.SuitFireRate));
+
+            if (Projectile.ai[0] < cooldown)
+            {
+                Projectile.ai[0]++;
+            }
+
+            if (Main.myPlayer != Projectile.owner)
+            {
+                return;
+            }
+
+            var tech = player.GetModPlayer<TechSummonerPlayer>();
+
+            if (!tech.SuitFiring || Projectile.ai[0] < cooldown)
+            {
+                return;
+            }
+
+            Projectile.ai[0] = 0f;
+
+            Vector2 aim = (Main.MouseWorld - Projectile.Center).SafeNormalize(Vector2.UnitX * player.direction) * ShotSpeed;
+
+            Projectile shot = Projectile.NewProjectileDirect(
+                Projectile.GetSource_FromAI(),
+                Projectile.Center,
+                aim,
+                ShotType,
+                (int)(Projectile.damage * tech.SuitDamageMult),
+                Projectile.knockBack,
+                Projectile.owner);
+
+            ConfigureShot(shot);
+        }
+
+        // The plates broke: the drone drops, sparking, and lies dead a while.
+        private void Reboot()
+        {
+            RebootTicks--;
+
+            Projectile.velocity.X *= 0.97f;
+            Projectile.velocity.Y = Math.Min(Projectile.velocity.Y + 0.3f, 10f);
+            Projectile.rotation = MathHelper.Lerp(Projectile.rotation, 0.6f * Projectile.spriteDirection, 0.1f);
+
+            if (Main.rand.NextBool(5))
+            {
+                Dust spark = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Electric, 0f, -1f, 100, default, 0.8f);
+                spark.noGravity = true;
+            }
+
+            if (RebootTicks == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item93 with { Volume = 0.5f, Pitch = 0.4f }, Projectile.Center);
             }
         }
 

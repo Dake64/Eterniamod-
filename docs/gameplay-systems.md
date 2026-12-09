@@ -250,8 +250,10 @@ Las 5 en negrita se agregaron 2026-07-09 (antes eran solo `+stat`):
   full = Primal Roar (~6s +30% invoc + knockback).
 - **Advanced Summoner — Legion/Overclock**: +daño segun `slotsMinions/maxMinions`;
   carga Command; `Q` a full = Overclock (~5s +2 al tope de minions + vel invoc).
-- **Tech Summoner — Power Core**: bateria auto-recarga (mas con drones) + defensa
-  pasiva; `Q` a full = Overdrive Protocol (~5s +25% invoc + 15 defensa).
+- **Tech Summoner — ASSEMBLE** (D-054, desde 2026-12-09; antes, el Power Core y el Overdrive):
+  los disparos de los drones sueltan CHATARRA que solo tú ves y recoges; barra llena + `Q` = los
+  drones se te pegan como traje (placas = escudo de vida, tu clic dispara). Detalle:
+  `docs/tech-summoner-assemble.md`.
 
 `tests/SubclassMechanicsSourceSmokeTest.ps1` fija estas 5 al source.
 

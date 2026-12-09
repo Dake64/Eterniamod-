@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Accessories
     // pack family, and the Summoner capstone with it, on a single slot (PackFamily, D-053, step 7).
     // Everything the Mantle gave (the Fang once, +2 minions, your creatures' life, a harder form, a
     // shorter rest), everything the Crown gives (+14% summon damage, +2 minions, Ferocity and the form,
-    // and its gifts to the other Summoners -- the Tech Summoner's Power Core, the Advanced Summoner's
+    // and its gifts to the other Summoners -- the Tech Summoner's scrap and plates, the Advanced Summoner's
     // Command and echoes -- so it stays a capstone whichever subclass you took), and the covenant's
     // own: the PRIMAL FORM lasts two seconds longer. Two slots become one. Refuses every piece it
     // absorbs, and the Covenant of the Host (both carry the Crown).
@@ -37,8 +37,8 @@ namespace Eternia.Content.Items.Accessories
 
             // The crown's share: the Tech Summoner and the Advanced Summoner...
             var tech = player.GetModPlayer<TechSummonerPlayer>();
-            tech.AccCoreRateMult *= 1.30f;
-            tech.AccOverdriveDefense += 10;
+            tech.AccScrapGainMult *= 1.30f;
+            tech.AccPlateBonus += 0.10f;
 
             var host = player.GetModPlayer<AdvancedSummonerPlayer>();
             host.AccCommandRateMult *= 1.30f;

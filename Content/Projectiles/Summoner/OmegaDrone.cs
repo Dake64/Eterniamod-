@@ -9,6 +9,7 @@ namespace Eternia.Content.Projectiles.Summoner
     // these is the Tech Summoner's endgame.
     public class OmegaDrone : DroneMinion
     {
+        public override int SuitRank => 7;
         public override int ShotCooldown => 24;
         public override float ShotSpeed => 16f;
         public override float Range => 780f;

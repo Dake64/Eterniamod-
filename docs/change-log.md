@@ -17,6 +17,29 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Tech Summoner, paso 1: la chatarra y ASSEMBLE (D-054)
+
+- Objetivo: el primer paso del Tech Summoner nuevo (el dueño: "me gustaria que la Q hiciera que
+  tus robots se peguen a tu cuerpo y te den una armadura y un arma especial"; "si a todo").
+- Archivos principales: `Content/Tech/AssembleRules.cs`, `ScrapPiece.cs` (+ `.png`) y
+  `ScrapSystem.cs` (nuevos), `Content/Players/TechSummonerPlayer.cs` (reescrito),
+  `Content/Projectiles/Summoner/DroneMinion.cs` y los seis drones, `Content/UI/TechSummonerUI.cs`,
+  `SubclassResourceUI.cs`, `SoulUI.cs`, `AwakeningCeremony.cs`, `MechanicTierPlayer.cs`,
+  `MechanicTonicPlayer.cs`, el equipo que alimentaba el Power Core, `PassiveRegistry.cs`,
+  `en-US.hjson`, `tools/gen_summons.ps1` y 9 pruebas.
+- Cambios:
+  - Se van el Power Core (se cargaba solo y, lleno, daba daño y defensa) y el Overdrive Protocol
+    (5 s de +25 % de daño y +15 de defensa).
+  - Los disparos de los drones sueltan CHATARRA local (no viaja por red); la barra se llena al
+    recogerla. Llena, la Q ASSEMBLE pega los drones al cuerpo (8 sitios), con PLACAS (10 % de la
+    vida máxima por dron; esquivan el golpe que cabe, frenan el que no), y el clic dispara los
+    disparos de los drones al cursor 1,5 veces más rápido. Rotas las placas, los drones caen y se
+    reinician 5 s. La Q otra vez lo suelta. Descanso 15/12/10 s y traje 10/12/14 s por escalón.
+  - Detalle completo: `docs/tech-summoner-assemble.md` §9, paso 1.
+- Verificacion: compila sin avisos nuevos; 197/197 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: los siete trajes (paso 2); el Missile Drone (3); los escalones (4); la rama
+  (5); multijugador sin probar.
+
 ## 2026-12-09 - Beast Tamer, paso 10: la guía y terminada (D-053)
 
 - Objetivo: cerrar el Beast Tamer (el dueño: "haz todo el beast tamer ya luego lo pruebo").

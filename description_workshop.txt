@@ -13,7 +13,7 @@ Eighteen subclasses, each with its own mechanic and arsenal:
   (Reserved Life), Arcane Bard (the Refrain).
 - Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunslinger (the weak points),
   Virtuoso (the Volley).
-- Summoner: Beast Tamer (taming), Advanced Summoner (the Ascension), Tech Summoner (the Power Core).
+- Summoner: Beast Tamer (taming), Advanced Summoner (the Ascension), Tech Summoner (ASSEMBLE).
 
 More than progression:
 - The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
@@ -84,6 +84,7 @@ STATE OF THE MOD (0.10) -- what works, honestly
 
 CHANGELOG
 0.10 (2026-12-07)
+- The TECH SUMMONER rebuilding: drones drop SCRAP; full, ASSEMBLE wears them as a suit.
 - The BEAST TAMER finished (eleven subclasses ready): lash a weakened creature with its food in
   your bag and it lies SUBDUED; feed it and it joins your STABLE (names, levels, life). 23 kinds,
   five of them new mythic beasts (GRIFFIN, MANTICORE, PHOENIX, HYDRA, STAR DRAGON). Tamer whips
@@ -107,16 +108,14 @@ CHANGELOG
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon.
 0.6 (2026-09-30)
-- The mod's texts back, the INFINITY MAGE finished, Cursed Mage and Elementalist passes,
-  English guides, mage weapon balance.
+- The mod's texts back, the INFINITY MAGE finished, mage passes, English guides.
 0.5 (2026-09-23)
 - The Mage's passive tree in four routes, the GUARDIAN finished, the INFINITY MAGE playable.
 0.4 (2026-09-18)
 - The GUARDIAN's pass (GUARD, the BASTION, thirteen signature shields), BY RARITY, YOUR FIGHT,
   multiplayer sync, Boss Checklist.
 0.3 (2026-09-17)
-- The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel, the
-  Soul page as a character sheet.
+- The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel.
 0.2 (2026-09-16)
 - First Steps, thirteen signature fists, a warning on unfinished subclasses.
 0.1

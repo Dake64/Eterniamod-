@@ -7,8 +7,8 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Armor
 {
-    // HARDMODE -- TECH SUMMONER (Power Core).
-    // Set bonus: the core charges 60% faster and the Overdrive shield hardens by 20. This is the
+    // HARDMODE -- TECH SUMMONER (ASSEMBLE, D-054; the Power Core until 2026-12-09).
+    // Set bonus: scrap fills the bar 60% faster and the suit's plates are 20% thicker. This is the
     // engineer's set: it leans into the subclass's defensive, always-uptime feel.
     [AutoloadEquip(EquipType.Head)]
     public class ExoframeHelm : SummonerArmor
@@ -34,11 +34,11 @@ namespace Eternia.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus =
-                "The Power Core charges 60% faster, and the Overdrive shield hardens by 20";
+                "Scrap fills the bar 60% faster, and the suit's plates are 20% thicker";
 
             var tech = player.GetModPlayer<TechSummonerPlayer>();
-            tech.AccCoreRateMult *= 1.60f;
-            tech.AccOverdriveDefense += 20;
+            tech.AccScrapGainMult *= 1.60f;
+            tech.AccPlateBonus += 0.20f;
         }
 
         public override void AddRecipes() =>

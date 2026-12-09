@@ -54,8 +54,8 @@ if ($mantle -notmatch ("// The fang's share, once\s*" + $fangShare) -or
 }
 if ($rules -notmatch 'public const int MantleRestCutTicks = 120;') { throw "The mantle cuts the rest by 2 seconds (120 ticks)." }
 # The Crown's share (every Summoner's capstone), copied by the covenant.
-$crownPins = @('tamer\.AccFerocityGainMult \*= 1\.30f;', 'tamer\.AccFrenzyDamage \+= 0\.12f;', 'tech\.AccCoreRateMult \*= 1\.30f;',
-               'tech\.AccOverdriveDefense \+= 10;', '\.AccCommandRateMult \*= 1\.30f;', '\.AccEchoShare \+= 0\.05f;',
+$crownPins = @('tamer\.AccFerocityGainMult \*= 1\.30f;', 'tamer\.AccFrenzyDamage \+= 0\.12f;', 'tech\.AccScrapGainMult \*= 1\.30f;',
+               'tech\.AccPlateBonus \+= 0\.10f;', '\.AccCommandRateMult \*= 1\.30f;', '\.AccEchoShare \+= 0\.05f;',
                'player\.GetDamage\(DamageClass\.Summon\) \+= 0\.14f;', 'player\.maxMinions \+= 2;')
 foreach ($pin in $crownPins) {
     if ($crown -notmatch $pin) { throw "The Eternal Crown changed ('$pin'); the Covenant of the Wild copies its share -- update both." }

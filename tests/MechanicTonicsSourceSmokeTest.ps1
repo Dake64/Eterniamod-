@@ -31,7 +31,7 @@ $tonics = @{
     "FocusDraught"      = @("AccFocusRegenMult\s*\+=", "AccFocusLossMult\s*\*=")
     "WarcryDraught"     = @("AccBonusMaxCombo\s*\+=", "AccBonusComboDuration\s*\+=")
     "BloodlustDraught"  = @("AccFerocityGainMult\s*\+=", "AccFerocityDecayMult\s*\*=")
-    "OverdriveDraught"  = @("AccCoreRateMult\s*\+=", "AccOverdriveBonusTicks\s*\+=")
+    "OverdriveDraught"  = @("AccScrapGainMult\s*\+=", "AccSuitBonusTicks\s*\+=")
 }
 
 foreach ($name in $tonics.Keys) {
