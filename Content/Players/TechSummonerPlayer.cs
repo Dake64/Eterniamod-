@@ -26,7 +26,9 @@ namespace Eternia.Content.Players
     // fleet's power); what you held waits. Each suit's armour has a gift of its own: the Scout's is
     // light and quick, the Repeater's still gathers scrap, the Tesla's shocks and the Plasma's burns
     // whoever strikes you, the Rail's is heavy, the Missile's bursts and throws back all around you,
-    // the Omega's thick and quick. It ends when its time runs out, when the
+    // the Omega's thick and quick. From Plantera your second kind of drone rides the suit as a turret
+    // that fires on its own; from the Moon Lord every kind does, each with its armour's gift (the
+    // tiers, AssembleRules). It ends when its time runs out, when the
     // plates break (the drones fall, sparking, and reboot) or on the key again. Then the key rests.
     //
     // Until 2026-12-09 the bar was a POWER CORE that charged by itself and, full, gave damage and
@@ -62,6 +64,19 @@ namespace Eternia.Content.Players
         public int BurstGap;
         public int RetortCooldown;
 
+        // The tiers: the kinds riding the suit as turrets (a bit for each SuitKind), whether they bring
+        // their armour's gift too (the Moon Lord), how many there are, and each turret's ticks to its
+        // next shot (SuitWeapon).
+        public int TurretMask;
+        public bool TurretGiftsOn;
+        public int TurretCount;
+        public readonly int[] TurretTimer = new int[8];
+
+        public bool HasTurret(SuitKind kind) => (TurretMask & (1 << (int)kind)) != 0;
+
+        // A kind whose armour you wear: the suit's, and from the Moon Lord every turret's.
+        public bool Wears(SuitKind kind) => kind == Suit || (TurretGiftsOn && HasTurret(kind));
+
         // The foe whose body is striking you this hit (ModifyHitByNPC), for the plates' answer.
         private int lastAttacker = -1;
 
@@ -72,7 +87,7 @@ namespace Eternia.Content.Players
 
         // Scrap is picked up by an active Tech Summoner who is not wearing the suit -- or who wears
         // the Repeater's, which reloads on the move.
-        public bool CanCollectScrap => IsActiveTechSummoner() && (!Suited || Suit == SuitKind.Repeater);
+        public bool CanCollectScrap => IsActiveTechSummoner() && (!Suited || Wears(SuitKind.Repeater));
 
         // What the key rests once the suit comes off (set when it goes on).
         private int restTicks;
@@ -116,7 +131,7 @@ namespace Eternia.Content.Players
             (HasTech("Nanoswarm") ? 0.25f : 0f);
 
         // Each suit's armour moves you its own way: the Scout's light (faster, higher jumps), the Rail's
-        // heavy (slower), the Omega's quick.
+        // heavy (slower), the Omega's quick. Every armour you wear adds its own.
         public override void PostUpdateEquips()
         {
             if (!Suited)
@@ -124,12 +139,34 @@ namespace Eternia.Content.Players
                 return;
             }
 
-            Player.moveSpeed += AssembleRules.MoveBonus(Suit);
+            for (int k = (int)SuitKind.Scout; k <= (int)SuitKind.Omega; k++)
+            {
+                if (Wears((SuitKind)k))
+                {
+                    Player.moveSpeed += AssembleRules.MoveBonus((SuitKind)k);
+                }
+            }
 
-            if (Suit == SuitKind.Scout)
+            if (Wears(SuitKind.Scout))
             {
                 Player.jumpSpeedBoost += AssembleRules.ScoutJumpBoost;
             }
+        }
+
+        // The plates' share from every armour you wear (never under a fifth of the base).
+        private float WornPlateMult()
+        {
+            float bonus = AccPlateBonus;
+
+            for (int k = (int)SuitKind.Scout; k <= (int)SuitKind.Omega; k++)
+            {
+                if (Wears((SuitKind)k))
+                {
+                    bonus += AssembleRules.PlateBonus((SuitKind)k);
+                }
+            }
+
+            return Math.Max(0.2f, 1f + bonus);
         }
 
         public override void PostUpdate()
@@ -246,10 +283,22 @@ namespace Eternia.Content.Players
 
             int tier = MechanicTier.Current();
 
-            // The suit is the drone you have most of; a tie goes to the more advanced. Its drones go on
-            // first, so the arm (body slot 0) is one of them.
-            Suit = ChooseSuit(drones);
-            drones.Sort((a, b) => (b.Suit == Suit).CompareTo(a.Suit == Suit));
+            // The suit is the drone you have most of; a tie goes to the more advanced. From Plantera the
+            // next kinds ride it as turrets (the tier says how many). The suit's drones go on first, so
+            // the arm (body slot 0) is one of them; the turrets' next, at the shoulders.
+            List<SuitKind> kinds = RankKinds(drones);
+            Suit = kinds[0];
+            TurretMask = 0;
+            TurretCount = Math.Min(AssembleRules.TurretKinds(tier), kinds.Count - 1);
+            TurretGiftsOn = AssembleRules.TurretGifts(tier);
+
+            for (int i = 1; i <= TurretCount; i++)
+            {
+                TurretMask |= 1 << (int)kinds[i];
+            }
+
+            Array.Clear(TurretTimer, 0, TurretTimer.Length);
+            drones.Sort((a, b) => BodyOrder(a).CompareTo(BodyOrder(b)));
 
             // Overclocked Core (an old node, until step 5): the suit holds three seconds longer.
             int duration = AssembleRules.DurationTicks(tier) + (HasTech("Overclocked Core") ? 180 : 0) + AccSuitBonusTicks;
@@ -257,8 +306,7 @@ namespace Eternia.Content.Players
 
             SuitTimer = duration;
             SuitDuration = duration;
-            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2,
-                Math.Max(0.2f, 1f + AccPlateBonus + AssembleRules.PlateBonus(Suit)));
+            MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, WornPlateMult());
             Plates = MaxPlates;
             Scrap = 0f;
             platesBroke = false;
@@ -275,7 +323,8 @@ namespace Eternia.Content.Players
                 drones[i].BeginDock(duration, i);
             }
 
-            CombatText.NewText(Player.Hitbox, AssembleRules.SuitColor(Suit), $"ASSEMBLE: {Suit.ToString().ToUpperInvariant()}!", true);
+            string turrets = TurretCount > 0 ? $" +{TurretCount}" : "";
+            CombatText.NewText(Player.Hitbox, AssembleRules.SuitColor(Suit), $"ASSEMBLE: {Suit.ToString().ToUpperInvariant()}{turrets}!", true);
             SoundEngine.PlaySound(SoundID.Item92, Player.Center);
             SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.3f }, Player.Center);
 
@@ -302,6 +351,9 @@ namespace Eternia.Content.Players
             SuitFiring = false;
             BurstLeft = 0;
             Charge = 0;
+            TurretMask = 0;
+            TurretCount = 0;
+            TurretGiftsOn = false;
             Player.GetModPlayer<SkillPlayer>().SetCooldown(restTicks);
 
             foreach (DroneMinion drone in DockedDrones())
@@ -438,7 +490,7 @@ namespace Eternia.Content.Players
         {
             bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() ||
                 (proj.type == ModContent.ProjectileType<DroneMissile>() && proj.ai[0] == 0f) ||
-                (Suited && Suit == SuitKind.Repeater && proj.type == ModContent.ProjectileType<SuitBolt>());
+                (Suited && Wears(SuitKind.Repeater) && proj.type == ModContent.ProjectileType<SuitBolt>());
 
             if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || !scrapShot ||
                 target.friendly || target.lifeMax <= 5 || target.SpawnedFromStatue || target.type == NPCID.TargetDummy)
@@ -460,7 +512,7 @@ namespace Eternia.Content.Players
         public void CollectScrap()
         {
             float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (HasTech("Tech Protocol") ? 1.5f : 1f) *
-                (Suited && Suit == SuitKind.Repeater ? AssembleRules.RepeaterScrapMult : 1f);
+                (Suited && Wears(SuitKind.Repeater) ? AssembleRules.RepeaterScrapMult : 1f);
             bool wasFull = Scrap >= MaxScrap;
 
             Scrap = Math.Min(MaxScrap, Scrap + gain);
@@ -515,7 +567,8 @@ namespace Eternia.Content.Players
             return false;
         }
 
-        private static SuitKind ChooseSuit(List<DroneMinion> drones)
+        // The kinds of drone out, most first; a tie goes to the more advanced. Called once, on the key.
+        private static List<SuitKind> RankKinds(List<DroneMinion> drones)
         {
             var counts = new Dictionary<SuitKind, int>();
 
@@ -524,20 +577,14 @@ namespace Eternia.Content.Players
                 counts[drone.Suit] = counts.TryGetValue(drone.Suit, out int n) ? n + 1 : 1;
             }
 
-            SuitKind best = SuitKind.None;
-            int bestCount = 0;
-
-            foreach (var pair in counts)
-            {
-                if (pair.Value > bestCount || (pair.Value == bestCount && pair.Key > best))
-                {
-                    best = pair.Key;
-                    bestCount = pair.Value;
-                }
-            }
-
-            return best;
+            var kinds = new List<SuitKind>(counts.Keys);
+            kinds.Sort((a, b) => counts[a] != counts[b] ? counts[b].CompareTo(counts[a]) : b.CompareTo(a));
+            return kinds;
         }
+
+        // Where a drone goes on the body: the suit's first, then the turrets', then the rest.
+        private int BodyOrder(DroneMinion drone) =>
+            drone.Suit == Suit ? 0 : HasTurret(drone.Suit) ? 1 : 2;
 
         private void Hint(string text)
         {

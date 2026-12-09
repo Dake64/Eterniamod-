@@ -232,3 +232,28 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   naranja) y el cohete (nariz naranja, cuerpo con banda, aletas y llama de 4 cuadros);
   `gen_items.ps1`, el icono del kit (paleta "Missile"). El revisor no da avisos.
 - **Textos:** el kit, el dron y el misil en `en-US.hjson`.
+
+### Paso 4 — Los escalones (2026-12-09)
+
+- **Qué tipos se suman:** al pulsar la Q se ordenan los tipos de dron que tienes fuera (el que más,
+  primero; empate, el más avanzado). El primero es el traje. **Tras Plantera** el segundo se suma
+  como **torreta**; **tras el Moon Lord**, todos los demás (`AssembleRules.TurretKinds`). En el
+  cuerpo van primero los drones del traje (el brazo), luego los de las torretas (los hombros),
+  luego el resto.
+- **La torreta:** dispara sola el arma de su tipo (bláster, minigun, arco Tesla, bola de plasma,
+  rayo Rail, misil u Omega) desde su propio dron, al enemigo más cercano a 640 px **que pueda ver**
+  (`Collision.CanHitLine`); si no hay ninguno, vuelve a mirar en 10 ticks. Su fuerza: la **mitad**
+  (`TurretShare`) del daño por segundo de los drones de su tipo, **encima** del arma del traje (que
+  ya lleva a toda la flota). Cadencia propia (`TurretCadence`): Scout 20, Repeater 8, Tesla 30,
+  Plasma 40, Rail 60, Missile 30, Omega 15 ticks.
+- **Tras el Moon Lord, también su armadura** (`Wears`): las placas suman lo de cada tipo (nunca
+  bajan del 20 %), la velocidad también, el salto del Scout, la chatarra del Repeater, y al
+  golpearte con el cuerpo responden **todas** (Tesla, Plasma y Missile a la vez, con una sola
+  espera de 30 ticks).
+- **Lo que ya había:** el traje dura 10 / 12 / 14 s y la Q descansa 15 / 12 / 10 s; la chatarra
+  llena un 20 / 40 % más rápido, las placas y el arma un 10 / 20 % más (`MechanicTierPlayer`).
+- **Lo que ves:** "ASSEMBLE: TESLA +2!" dice cuántas torretas llevas; la barra también ("Tesla +2
+  12s"); cada torreta destella con su color al disparar.
+- **El Despertar:** el texto dice que el traje es el de tu dron más numeroso, con arma y armadura
+  de cada tipo; Plantera anuncia "THE SHOULDER TURRET" y el Moon Lord "THE FULL ARSENAL" (antes,
+  "THE SUIT HARDENS / PERFECTED").

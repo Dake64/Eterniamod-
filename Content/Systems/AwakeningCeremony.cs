@@ -202,7 +202,7 @@ namespace Eternia.Content.Systems
                     new Color(200, 140, 255)),
                 "Tech Summoner" => ("ASSEMBLE",
                     "Build the fleet. Then wear it.",
-                    "Your drones' shots knock SCRAP off what they hit: walk over it to fill the bar. Full, press {KEY} and your drones fly to you and ASSEMBLE into a suit -- its PLATES take the blows before you, and your click fires its weapon. If the plates break, the drones fall and reboot.",
+                    "Your drones' shots knock SCRAP off what they hit: walk over it to fill the bar. Full, press {KEY} and your drones fly to you and ASSEMBLE into a suit -- the suit of the drone you have most of, each kind its own weapon and armour. Its PLATES take the blows before you, and your click fires its weapon. If the plates break, the drones fall and reboot.",
                     new Color(120, 220, 255)),
 
                 _ => ("YOUR PATH", "The Soul has chosen.",
@@ -280,8 +280,8 @@ namespace Eternia.Content.Systems
                     ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
                     : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",
                 "Tech Summoner" => final
-                    ? $"THE SUIT PERFECTED: it holds {AssembleRules.DurationTicks(MechanicTier.Perfected) / 60} seconds and the key rests only {AssembleRules.RestTicks(MechanicTier.Perfected) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder."
-                    : $"THE SUIT HARDENS: it holds {AssembleRules.DurationTicks(MechanicTier.Deepened) / 60} seconds and the key rests {AssembleRules.RestTicks(MechanicTier.Deepened) / 60}, not {AssembleRules.RestTicks(0) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder.",
+                    ? $"THE FULL ARSENAL: every kind of drone you have out joins the suit, each a turret that fires on its own and each with its armour's gift. It holds {AssembleRules.DurationTicks(MechanicTier.Perfected) / 60} seconds and the key rests only {AssembleRules.RestTicks(MechanicTier.Perfected) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder."
+                    : $"THE SHOULDER TURRET: your second kind of drone rides the suit as a turret that fires on its own at the nearest foe. It holds {AssembleRules.DurationTicks(MechanicTier.Deepened) / 60} seconds and the key rests {AssembleRules.RestTicks(MechanicTier.Deepened) / 60}, not {AssembleRules.RestTicks(0) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder.",
 
                 _ => null,
             };

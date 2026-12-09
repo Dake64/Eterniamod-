@@ -54,9 +54,10 @@ namespace Eternia.Content.UI
             if (tech.Suited)
             {
                 int left = (tech.SuitTimer + 59) / 60;
+                string turrets = tech.TurretCount > 0 ? $" +{tech.TurretCount}" : "";
                 string state = tech.Suit == SuitKind.Rail && tech.Charge > 0
-                    ? $"{tech.Suit} {left}s  charge {tech.Charge * 100 / AssembleRules.RailChargeTicks}%"
-                    : $"{tech.Suit} {left}s";
+                    ? $"{tech.Suit}{turrets} {left}s  charge {tech.Charge * 100 / AssembleRules.RailChargeTicks}%"
+                    : $"{tech.Suit}{turrets} {left}s";
 
                 EterniaUI.DrawFloatingResourceBar(
                     Main.spriteBatch, player, "PLATES",

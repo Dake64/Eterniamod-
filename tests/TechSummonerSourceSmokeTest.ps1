@@ -37,7 +37,7 @@ if ($player -match "PowerCore|OverdriveTimer|statDefense") {
 if ($player -notmatch "public override void OnHitNPCWithProj" -or
     $player -notmatch "ProjectileType<DroneLaser>\(\)" -or
     $player -notmatch "ScrapSystem\.Drop\(" -or
-    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && \(!Suited \|\| Suit == SuitKind\.Repeater\)") {
+    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && \(!Suited \|\| Wears\(SuitKind\.Repeater\)\)") {
     throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit (or in the Repeater's)."
 }
 
@@ -57,10 +57,11 @@ if (-not (Test-Path (Join-Path $repoRoot "Content\Tech\ScrapPiece.png"))) {
     throw "The scrap's sheet (Content\Tech\ScrapPiece.png, tools\gen_summons.ps1) is missing."
 }
 
-# ASSEMBLE: a full bar, the key, at least one drone out; the suit of the drone you have most of.
+# ASSEMBLE: a full bar, the key, at least one drone out; the suit of the drone you have most of
+# (RankKinds: most first, a tie to the more advanced).
 if ($player -notmatch "EterniaKeybinds\.SkillKey\.JustPressed" -or
     $player -notmatch "Scrap < MaxScrap" -or
-    $player -notmatch "ChooseSuit\(" -or
+    $player -notmatch "Suit = kinds\[0\]" -or
     $player -notmatch "\.BeginDock\(" -or
     $player -notmatch "No drone is out") {
     throw "The key should ASSEMBLE the drones out into a suit once the scrap bar is full (and say so when no drone is out)."
@@ -134,6 +135,25 @@ if ((Read-File "Content\Projectiles\Summoner\TeslaArc.cs") -notmatch "BuffType<E
     throw "The Tesla's arc electrifies and the Plasma's ball bursts and burns."
 }
 
+# --- The tiers (step 4): a turret from Plantera, every kind from the Moon Lord ----------------
+$rules = Read-File "Content\Tech\AssembleRules.cs"
+foreach ($token in @("public static int TurretKinds(int tier)", "public static bool TurretGifts(int tier)", "public const float TurretShare",
+                     "public static int TurretCadence(SuitKind kind)")) {
+    if ($rules -notmatch [regex]::Escape($token)) { throw "AssembleRules should hold the tiers' turrets ('$token')." }
+}
+foreach ($token in @("public bool Wears(SuitKind kind)", "AssembleRules.TurretKinds(tier)", "AssembleRules.TurretGifts(tier)",
+                     "Wears(SuitKind.Repeater)", "Wears(SuitKind.Scout)", "WornPlateMult()")) {
+    if ($player -notmatch [regex]::Escape($token)) { throw "The suit should take on its turrets (and, from the Moon Lord, their armour) ('$token')." }
+}
+foreach ($token in @("private static void Turrets(", "Collision.CanHitLine", "AssembleRules.TurretShare", "tech.Wears(SuitKind.Tesla)",
+                     "tech.Wears(SuitKind.Plasma)", "tech.Wears(SuitKind.Missile)")) {
+    if ($weapon -notmatch [regex]::Escape($token)) { throw "The turrets should fire on their own and every worn armour answer a blow ('$token')." }
+}
+$awakening = Read-File "Content\Systems\AwakeningCeremony.cs"
+if ($awakening -notmatch "THE SHOULDER TURRET" -or $awakening -notmatch "THE FULL ARSENAL") {
+    throw "The Awakening's tiers should announce the shoulder turret (Plantera) and the full arsenal (the Moon Lord)."
+}
+
 # --- The Missile Drone (step 3): after Plantera, missiles that seek and burst -----------------
 $missile = Read-File "Content\Projectiles\Summoner\DroneMissile.cs"
 foreach ($token in @("npc.CanBeChasedBy(Projectile)", "AssembleRules.MissileTurn", "Projectile.Resize(", "AssembleRules.MissileRetortBlast",
@@ -150,7 +170,7 @@ if ($player -notmatch [regex]::Escape("proj.type == ModContent.ProjectileType<Dr
     throw "The Missile Drone's missiles should knock scrap off what they hit, like the drones' bolts (the suit's do not)."
 }
 
-foreach ($token in @("AssembleRules.MoveBonus(Suit)", "AssembleRules.ScoutJumpBoost", "AssembleRules.PlateBonus(Suit)",
+foreach ($token in @("AssembleRules.MoveBonus((SuitKind)k)", "AssembleRules.ScoutJumpBoost", "AssembleRules.PlateBonus((SuitKind)k)",
                      "AssembleRules.RepeaterScrapMult", "SuitWeapon.Retort(", "public override void ModifyHitByNPC", "SuitWeapon.Update(Player, this)")) {
     if ($player -notmatch [regex]::Escape($token)) { throw "Each suit's armour should give its own gift ('$token')." }
 }

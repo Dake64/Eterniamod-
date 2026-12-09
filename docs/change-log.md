@@ -17,6 +17,20 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-09 - Tech Summoner, paso 4: los escalones (D-054)
+
+- Objetivo: que el traje crezca con el mundo (Plantera y el Moon Lord).
+- Archivos principales: `Content/Tech/AssembleRules.cs`, `SuitWeapon.cs`,
+  `Content/Players/TechSummonerPlayer.cs`, `Content/UI/TechSummonerUI.cs`,
+  `Content/Systems/AwakeningCeremony.cs` y `tests/TechSummonerSourceSmokeTest.ps1`.
+- Cambios: tras Plantera, el segundo tipo de dron se suma como torreta que dispara sola (la mitad
+  del daño por segundo de sus drones, a lo que ve a 640 px); tras el Moon Lord, todos los tipos, y
+  sus armaduras cuentan (placas, velocidad, salto, chatarra, respuestas a un golpe); el texto
+  flotante y la barra dicen cuántas torretas; el Despertar anuncia "THE SHOULDER TURRET" y "THE
+  FULL ARSENAL". Detalle: `docs/tech-summoner-assemble.md` §9, paso 4.
+- Verificacion: compila sin avisos nuevos; 197/197 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: el daño de las torretas lo fija la simulación (paso 9).
+
 ## 2026-12-09 - Tech Summoner, paso 3: el Missile Drone (D-054)
 
 - Objetivo: el séptimo dron, tras Plantera, y su traje.

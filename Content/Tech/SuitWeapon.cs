@@ -24,6 +24,8 @@ namespace Eternia.Content.Tech
     //   Missile   a shoulder launcher: a fan of three missiles that seek and burst;
     //   Omega     a matrix: bursts of three shots that pierce and electrify.
     // Its power is the whole fleet's (AssembleRules.SuitPower): every drone stuck to you counts.
+    // From Plantera the suit carries TURRETS too (the tiers): each fires its kind's weapon on its own,
+    // from its own drone, at the nearest foe it can see.
     // Everything here runs on the suit's owner's client; its shots are ordinary projectiles.
     public static class SuitWeapon
     {
@@ -59,6 +61,7 @@ namespace Eternia.Content.Tech
             if (kind == SuitKind.Rail)
             {
                 Charge(player, tech);
+                Turrets(player, tech);
                 return;
             }
 
@@ -66,6 +69,8 @@ namespace Eternia.Content.Tech
             {
                 Trigger(player, tech, kind);
             }
+
+            Turrets(player, tech);
 
             // The Omega's burst runs on by itself once begun.
             if (tech.BurstLeft > 0 && --tech.BurstGap <= 0)
@@ -147,6 +152,104 @@ namespace Eternia.Content.Tech
             ParticleBursts.Flash(muzzle, AssembleRules.SuitColor(SuitKind.Rail), 1, 4, 12);
         }
 
+        // The turrets fire on their own: each kind from its first drone on your body, at the nearest foe
+        // within AssembleRules.TurretRange that it can see.
+        private static void Turrets(Player player, TechSummonerPlayer tech)
+        {
+            if (tech.TurretMask == 0)
+            {
+                return;
+            }
+
+            for (int k = (int)SuitKind.Scout; k <= (int)SuitKind.Omega; k++)
+            {
+                SuitKind kind = (SuitKind)k;
+
+                if (!tech.HasTurret(kind) || --tech.TurretTimer[k] > 0)
+                {
+                    continue;
+                }
+
+                DroneMinion drone = FirstDocked(player, kind, out float kindDps);
+                NPC target = drone == null ? null : NearestSeen(drone.Projectile.Center);
+
+                // Nothing to shoot at: look again in a moment.
+                if (target == null)
+                {
+                    tech.TurretTimer[k] = 10;
+                    continue;
+                }
+
+                tech.TurretTimer[k] = AssembleRules.TurretCadence(kind);
+
+                int damage = Math.Max(1, (int)Math.Round(kindDps * AssembleRules.TurretShare * tech.SuitDamageMult *
+                    AssembleRules.TurretCadence(kind) / 60f));
+                Vector2 from = drone.Projectile.Center;
+                Vector2 aim = (target.Center - from).SafeNormalize(Vector2.UnitX * player.direction);
+
+                (int type, float speed) = kind switch
+                {
+                    SuitKind.Tesla => (ModContent.ProjectileType<TeslaArc>(), 10f),
+                    SuitKind.Plasma => (ModContent.ProjectileType<PlasmaOrb>(), 7f),
+                    SuitKind.Rail => (ModContent.ProjectileType<RailBeam>(), 16f),
+                    SuitKind.Missile => (ModContent.ProjectileType<DroneMissile>(), 8f),
+                    _ => (ModContent.ProjectileType<SuitBolt>(), 15f),
+                };
+
+                Projectile.NewProjectile(player.GetSource_FromThis(), from, aim * speed, type, damage,
+                    FleetKnockback(player), player.whoAmI, (int)kind);
+                SoundEngine.PlaySound(SoundID.Item12 with { Volume = 0.25f, Pitch = 0.5f }, from);
+                ParticleBursts.Flash(from, AssembleRules.SuitColor(kind), 1, 2, 8);
+            }
+        }
+
+        // The first docked drone of a kind, and the damage a second of all of that kind docked.
+        private static DroneMinion FirstDocked(Player player, SuitKind kind, out float kindDps)
+        {
+            DroneMinion first = null;
+            kindDps = 0f;
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile projectile = Main.projectile[i];
+
+                if (projectile.active && projectile.owner == player.whoAmI && projectile.ModProjectile is DroneMinion drone &&
+                    drone.Suit == kind && drone.DockTicks > 0 && drone.RebootTicks <= 0)
+                {
+                    first ??= drone;
+                    kindDps += drone.DamagePerSecond(player);
+                }
+            }
+
+            return first;
+        }
+
+        private static NPC NearestSeen(Vector2 from)
+        {
+            NPC best = null;
+            float bestDistance = AssembleRules.TurretRange * AssembleRules.TurretRange;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.CanBeChasedBy())
+                {
+                    continue;
+                }
+
+                float distance = Vector2.DistanceSquared(npc.Center, from);
+
+                if (distance < bestDistance && Collision.CanHitLine(from, 1, 1, npc.position, npc.width, npc.height))
+                {
+                    best = npc;
+                    bestDistance = distance;
+                }
+            }
+
+            return best;
+        }
+
         // The Missile's shoulder launcher: a fan of missiles toward the cursor, each seeking its own foe.
         private static void Salvo(Player player, TechSummonerPlayer tech)
         {
@@ -216,7 +319,8 @@ namespace Eternia.Content.Tech
         }
 
         // What strikes you answers to the plates: the Tesla's shock it, the Plasma's burn it, the
-        // Missile's burst around you and throw everything near you away.
+        // Missile's burst around you and throw everything near you away. From the Moon Lord every
+        // armour you wear answers.
         public static void Retort(Player player, TechSummonerPlayer tech, int npcIndex)
         {
             if (tech.RetortCooldown > 0 || npcIndex < 0 || npcIndex >= Main.maxNPCs)
@@ -231,32 +335,38 @@ namespace Eternia.Content.Tech
                 return;
             }
 
-            if (tech.Suit == SuitKind.Tesla)
+            bool answered = false;
+
+            if (tech.Wears(SuitKind.Tesla))
             {
+                answered = true;
                 int damage = (int)(ShotDamage(player, tech, SuitKind.Tesla) * AssembleRules.RetortShare);
                 Vector2 toward = (attacker.Center - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
                 Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, toward * 10f,
                     ModContent.ProjectileType<TeslaArc>(), Math.Max(1, damage), 2f, player.whoAmI);
             }
-            else if (tech.Suit == SuitKind.Plasma)
+
+            if (tech.Wears(SuitKind.Plasma))
             {
+                answered = true;
                 int damage = (int)(ShotDamage(player, tech, SuitKind.Plasma) * AssembleRules.RetortShare);
                 Projectile.NewProjectile(player.GetSource_FromThis(), attacker.Center, Vector2.Zero,
                     ModContent.ProjectileType<PlasmaOrb>(), Math.Max(1, damage), 2f, player.whoAmI, 0f, 1f);
             }
-            else if (tech.Suit == SuitKind.Missile)
+
+            if (tech.Wears(SuitKind.Missile))
             {
+                answered = true;
                 int damage = (int)(ShotDamage(player, tech, SuitKind.Missile) * AssembleRules.RetortShare);
                 Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero,
                     ModContent.ProjectileType<DroneMissile>(), Math.Max(1, damage), AssembleRules.MissileRetortKnockback,
                     player.whoAmI, (int)SuitKind.Missile, 1f);
             }
-            else
-            {
-                return;
-            }
 
-            tech.RetortCooldown = AssembleRules.RetortTicks;
+            if (answered)
+            {
+                tech.RetortCooldown = AssembleRules.RetortTicks;
+            }
         }
     }
 }

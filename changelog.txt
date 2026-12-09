@@ -121,6 +121,9 @@
 - The MISSILE DRONE, after Plantera (Chlorophyte and Ectoplasm): missiles that seek the nearest
   foe and burst, throwing back what they catch. Its suit is a SHOULDER LAUNCHER, a fan of three
   seeking missiles; its plates burst when something strikes you, throwing back all around you.
+- The suit grows with the world: from Plantera your second kind of drone rides it as a SHOULDER
+  TURRET that fires on its own at the nearest foe; from the Moon Lord EVERY kind you have out
+  joins, each a turret and each with its armour's gift. The Awakening tells you so.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

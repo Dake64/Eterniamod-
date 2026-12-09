@@ -49,6 +49,34 @@ namespace Eternia.Content.Tech
             tier >= MechanicTier.Deepened ? 12 * 60 :
             15 * 60;
 
+        // --- The tiers (step 4) --------------------------------------------------------------------
+        //
+        // From Plantera the SECOND kind of drone you have most of rides the suit as a TURRET that fires
+        // on its own at the nearest foe; from the Moon Lord EVERY kind you have out does, and each brings
+        // its armour's gift as well. A turret fires its kind's weapon from its own drone on your body,
+        // with TurretShare of the damage a second of that kind's docked drones -- on top of the suit's
+        // weapon, which already carries the whole fleet. TurretCadence is its ticks between shots.
+        public static int TurretKinds(int tier) =>
+            tier >= MechanicTier.Perfected ? 7 :
+            tier >= MechanicTier.Deepened ? 1 :
+            0;
+
+        public static bool TurretGifts(int tier) => tier >= MechanicTier.Perfected;
+
+        public const float TurretShare = 0.5f;
+        public const float TurretRange = 640f;
+
+        public static int TurretCadence(SuitKind kind) => kind switch
+        {
+            SuitKind.Repeater => 8,
+            SuitKind.Tesla => 30,
+            SuitKind.Plasma => 40,
+            SuitKind.Rail => 60,
+            SuitKind.Missile => 30,
+            SuitKind.Omega => 15,
+            _ => 20,
+        };
+
         // However much the gear and the tree cut it, the key rests at least this long.
         public const int MinRestTicks = 5 * 60;
 
