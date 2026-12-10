@@ -136,6 +136,12 @@
   longer; its pieces now the middle rung's -- 10/14/10 defense, summon damage and whip speed) and
   the DREADNOUGHT (after Golem, a war machine's head: two more slots, and the suit's weapon and
   its turrets hit 15% harder).
+- THE TECH ACCESSORIES ARE ONE FAMILY that fuses: the Capacitor Bank (the scrap, +5% summon
+  damage) into the Fusion Capacitor (a slot, the suit 2 seconds longer) and the Reactive Plating
+  (a slot, the plates 10% thicker), both into the new ASSEMBLY CORE (after Plantera; the key rests
+  2 seconds less), and the Core with the Eternal Crown into the new COVENANT OF THE MACHINE (the
+  suit's weapon and turrets 10% harder). A combined piece is not worn beside its parts, and the
+  three Summoner covenants share the Crown and refuse each other.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

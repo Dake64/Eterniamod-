@@ -7,8 +7,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Scrap fills the bar 60% faster AND the suit holds 4 seconds longer -- the uptime
-    // build. (The Power Core and the Overdrive Protocol until 2026-12-09, D-054.)
+    // Hardmode: the Capacitor Bank fused into a Summoner's emblem (TechFamily, D-054, step 7) -- the
+    // SUIT. What the Bank gave, a slot, and for a Tech Summoner the suit lasts 2 seconds longer.
+    // Refuses the Bank.
+    //
+    // Until 2026-12-10 it was scrap 60% faster and the suit 4 seconds longer, loose (and, before
+    // ASSEMBLE, the Power Core and the Overdrive Protocol).
     public class FusionCapacitor : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/FusionCapacitor";
@@ -20,9 +24,17 @@ namespace Eternia.Content.Items.Accessories
         {
             var tech = player.GetModPlayer<TechSummonerPlayer>();
 
-            tech.AccScrapGainMult *= 1.60f;
-            tech.AccSuitBonusTicks += 240; // +4s
+            // The bank's share
+            tech.AccScrapGainMult *= 1.30f;
+            player.GetDamage(DamageClass.Summon) += 0.05f;
+
+            // The capacitor's own
+            player.maxMinions += 1;
+            tech.AccSuitBonusTicks += 120;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            TechFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

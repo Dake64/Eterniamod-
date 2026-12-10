@@ -118,8 +118,8 @@ foreach ($name in @("AlphasFang", "BeastlordsCollar", "PrimalTotem", "WildheartM
 foreach ($old in @("drains half as fast", "The burst build", "The pack whips itself into a fury")) {
     if ($hjson -match [regex]::Escape($old)) { throw "A pack text still promises the old family: '$old'." }
 }
-foreach ($new in @("DisplayName: Wildheart Mantle", "DisplayName: Covenant of the Wild", "Ferocity fills 69% faster", "Will not be worn beside the Covenant of the Host or the Covenant of the Wild",
-                   "Will not be worn beside the pieces it was forged from, or the Covenant of the Wild")) {
+foreach ($new in @("DisplayName: Wildheart Mantle", "DisplayName: Covenant of the Wild", "Ferocity fills 69% faster", "Will not be worn beside the Covenants of the Host, the Wild or the Machine",
+                   "Will not be worn beside the pieces it was forged from, or the Covenants of the Wild and the Machine")) {
     if ($hjson -notmatch [regex]::Escape($new)) { throw "The family's texts: '$new' is missing." }
 }
 

@@ -325,3 +325,35 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   cabeza de máquina (`mechhead`). El Exoframe conserva su dibujo.
 - **Pruebas:** la escalera Tech en `SubclassArmorSourceSmokeTest` (bonos, puerta, recetas, cabezas)
   y los recuentos de `ArmorSpriteQualitySourceSmokeTest` (48 sets, 144 iconos).
+
+### Paso 7 — La familia de accesorios (2026-12-10)
+
+- **Una familia que se funde** (D-032, `Content/Items/TechFamily.cs`), el espejo de la del Host y la
+  del Pack:
+
+  ```
+  Capacitor Bank ─┬─ Fusion Capacitor ──┐
+                  └─ Reactive Plating ──┴─ Assembly Core ─┐
+  Eternal Crown ──────────────────────────────────────────┴─ Covenant of the Machine
+  ```
+
+  | Pieza | Etapa | Para cualquier Invocador | Para el Tech Summoner |
+  |---|---|---|---|
+  | Capacitor Bank | antes del Muro | +5 % daño de invocación | chatarra +30 % |
+  | Fusion Capacitor | hardmode (Bank + Emblema de Invocador) | lo del Bank y +1 hueco | lo del Bank y el traje 2 s más |
+  | Reactive Plating | hardmode (Bank + Plasma Core) | lo del Bank y +1 hueco | lo del Bank y placas +10 % |
+  | **Assembly Core** (nuevo) | tras Plantera (los dos + ectoplasma) | +5 % y +2 huecos | todo lo anterior y la Q descansa 2 s menos |
+  | **Covenant of the Machine** (nuevo) | tras Moon Lord (Core + Corona) | +19 % y +4 huecos | chatarra +69 %, traje 2 s más, placas +20 %, Q 2 s menos, y lo propio: arma y torretas +10 % |
+
+- **Lo que cambió:** el Bank perdió su +3 de defensa (ahora +5 % de daño, como la raíz de las otras
+  familias); el Fusion Capacitor daba chatarra +60 % y 4 s más, suelto; la Reactive Plating daba +10
+  de defensa, un 4 % menos de daño recibido y placas +20 %, y se hacía con un Obsidian Shield cuyo
+  efecto no daba (ahora lleva Plasma Cores y Almas de Luz, y baja de Yellow a Pink).
+- **No se llevan juntas** una pieza y lo que contiene (en las dos direcciones), y los **tres pactos
+  de Invocador** (Host, Wild y Machine) comparten la Eternal Crown: ninguno se pone con otro ni con
+  la Corona.
+- **Arte** (`tools/gen_items.ps1`): el Core, un núcleo verde con cuatro brazos de dron y sus rotores
+  (`dronecore`); el pacto, un sello de oro con forma de engranaje y el núcleo en el centro
+  (`machineseal`).
+- **Pruebas:** `tests/TechFamilySourceSmokeTest.ps1` (nueva): las sumas, las recetas, quién rechaza
+  a quién, los textos.

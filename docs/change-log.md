@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 7: la familia de accesorios (D-054)
+
+- Objetivo: los accesorios del Tech Summoner, una sola familia que se funde, con su pacto.
+- Archivos principales: `Content/Items/TechFamily.cs`, `Content/Items/Accessories/AssemblyCore.cs` y
+  `MachineCovenant.cs` (nuevos), `CapacitorBank.cs`, `FusionCapacitor.cs`, `ReactivePlating.cs`,
+  `EternalCrown.cs`, `HostCovenant.cs`, `WildCovenant.cs`, `Content/Tech/AssembleRules.cs`,
+  `tools/gen_items.ps1`, `en-US.hjson`, `tests/TechFamilySourceSmokeTest.ps1` (nueva) y dos pruebas.
+- Cambios: Capacitor Bank → Fusion Capacitor y Reactive Plating → Assembly Core → Covenant of the
+  Machine; los tres pactos de Invocador se rechazan entre sí. Detalle:
+  `docs/tech-summoner-assemble.md` §9, paso 7.
+- Verificacion: compila sin avisos nuevos; 199/199 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: que el rechazo entre pactos funcione en el inventario real.
+
 ## 2026-12-10 - Tech Summoner, paso 6: las tres armaduras (D-054)
 
 - Objetivo: una armadura por parte del oficio, con el bono solo para el Tech Summoner.

@@ -57,7 +57,7 @@ $materials = [ordered]@{
   'Wildmend'=@('3E9E4E','F4A6C0','5A3A1E');
   # the pack family (2026-12-08, D-053 step 7): the mantle a wolf's grey-brown pelt with amber eyes,
   # the covenant a forest-green field torn by blood-red claws
-  'Wildheart'=@('7A6A54','FF8030','3A2E20'); 'WildCovenant'=@('2E5A3A','FF5A3A','10281A');
+  'Wildheart'=@('7A6A54','FF8030','3A2E20'); 'WildCovenant'=@('2E5A3A','FF5A3A','10281A'); 'AssemblyCore'=@('5A6A7A','60FFA0','8A9AAA'); 'MachineCovenant'=@('3C4458','60FFA0','1A1E28');
   'OverclockGovernor'=@('2E4A86','F0D060','0C1630'); 'WarlordsBanner'=@('7A2A2A','FFD060','300C0C'); 'HostCovenant'=@('E8E0D0','FFE890','4A4030'); 'PhantomReliquary'=@('6A8AB0','D8F4FF','24344A');
   # the Gunslinger's guns that name no material (2026-10-07): they fell back to the Ranger's olive,
   # four alike -- the gold scattergun, the adamantite auto-shotgun, the matte silenced pistol, the gel SMG
@@ -654,6 +654,33 @@ function Shp-Accessory($g,$n,$w,$h,$kind){
       Ellipse $g $cx 6.5 5.6 5.6 'gold'; Ellipse $g $cx 6.5 4 4 'm'                           # the seal
       foreach ($k in @(-1,0,1)) { Seg $g ($cx+1.2+$k*1.8) 4 ($cx-1.2+$k*1.8) 9 0.6 'a' }     # the claw marks
     }
+    'dronecore' {
+      # THE ASSEMBLY CORE (the tech family's combined tier, D-054): the Fusion Capacitor and the
+      # Reactive Plating built into one -- a round core lit green at its heart in a steel housing,
+      # four drone arms out to the corners, each ending in its rotor: the drones' own heart.
+      foreach ($a in 45,135,225,315) {
+        $r=[Math]::PI*$a/180; $ex=$cx+$w*0.32*[Math]::Cos($r); $ey=$cy+$h*0.32*[Math]::Sin($r)
+        Seg $g $cx $cy $ex $ey 1.7 'm'                                                        # the arm (thick enough to keep a body inside its outline)
+        $tone = if ($a -eq 225) { 'light' } else { 'g' }                                      # (the rotor up and back catches the light)
+        Ellipse $g $ex $ey 2.8 1.6 $tone                                                      # its rotor
+      }
+      Ellipse $g $cx $cy ($w*0.27) ($w*0.27) 'm'                                              # the housing
+      Ellipse $g $cx $cy ($w*0.14) ($w*0.14) 'a'                                              # the core, lit
+      Px $g $cx $cy 'white'                                                                   # its white heart
+    }
+    'machineseal' {
+      # THE COVENANT OF THE MACHINE (D-054): a gold seal cut as a cog, its eight teeth standing out,
+      # a dark steel field, and the core lit green at its hub: the whole machine and the
+      # Eternal Crown, sworn on one seal.
+      foreach ($a in 0,45,90,135,180,225,270,315) {                                           # the cog's teeth
+        $r=[Math]::PI*$a/180
+        Seg $g ($cx+$w*0.3*[Math]::Cos($r)) ($cy+$w*0.3*[Math]::Sin($r)) ($cx+$w*0.46*[Math]::Cos($r)) ($cy+$w*0.46*[Math]::Sin($r)) 2.2 'gold'
+      }
+      Ellipse $g $cx $cy ($w*0.37) ($w*0.37) 'gold'                                           # the seal
+      Ellipse $g $cx $cy ($w*0.24) ($w*0.24) 'm'                                              # the steel field
+      Ellipse $g $cx $cy ($w*0.12) ($w*0.12) 'a'                                              # the core at its hub
+      Px $g $cx $cy 'white'
+    }
   }
 }
 function Shp-Potion($g,$n,$w,$h,$kind){
@@ -793,6 +820,8 @@ function ShapeFor($name,$base,$folder){
       elseif ($n -match 'HostCovenant') { $k='hostseal' }       # the host's covenant: a gold seal ringed with rays of light round a crown on ivory
       elseif ($n -match 'WildheartMantle') { $k='pelt' }        # the Collar and the Totem worn as one: a wolf's pelt over the shoulders, the Fang its clasp
       elseif ($n -match 'WildCovenant') { $k='wildseal' }       # the pack's covenant: a gold seal, three claw marks torn across green, three fangs hanging
+      elseif ($n -match 'AssemblyCore') { $k='dronecore' }      # the Capacitor and the Plating built into one: a core lit green, four drone arms with their rotors
+      elseif ($n -match 'MachineCovenant') { $k='machineseal' } # the machine's covenant: a gold seal cut as a cog, the core lit at its hub
       elseif ($n -match 'Lens|Eye|Sight|Nerve') { $k='lens' }
       elseif ($n -match 'Wardstone') { $k='prism' }      # the Core and the Ward set into one cut stone, not a third plate
       elseif ($n -match 'Plating|Bulwark|Aegis|Ward') { $k='plate' }

@@ -7,8 +7,12 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Pre-Hardmode. Each piece of SCRAP fills the bar 30% more (it charged the Power Core 30% faster
-    // until 2026-12-09, D-054; the accessory family is reworked in the Tech Summoner's step 7).
+    // Pre-Hardmode: the root of the TECH family (TechFamily, D-054, step 7) -- the SCRAP. Each piece
+    // fills the bar 30% more for a Tech Summoner, +5% summon damage for any Summoner. The Fusion
+    // Capacitor and the Reactive Plating are both forged from it.
+    //
+    // Until 2026-12-10 it was the same scrap and +3 defense (and, before ASSEMBLE, the Power Core
+    // charging 30% faster).
     public class CapacitorBank : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/CapacitorBank";
@@ -18,10 +22,15 @@ namespace Eternia.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<TechSummonerPlayer>().AccScrapGainMult *= 1.30f;
+            var tech = player.GetModPlayer<TechSummonerPlayer>();
 
-            player.statDefense += 3;
+            // The bank's own
+            tech.AccScrapGainMult *= 1.30f;
+            player.GetDamage(DamageClass.Summon) += 0.05f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            TechFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

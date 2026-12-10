@@ -7,32 +7,41 @@ using Eternia.Content.Players;
 
 namespace Eternia.Content.Items.Accessories
 {
-    // Hardmode. Leans all the way into the Tech Summoner's defensive, engineered feel: +10 defense
-    // always, and the suit's plates are 20% thicker (the Overdrive shield hardened by 20 until
-    // 2026-12-09, D-054).
+    // Hardmode: the Capacitor Bank riveted under plates with plasma cores (TechFamily, D-054, step 7)
+    // -- the PLATES. What the Bank gave, a slot, and for a Tech Summoner the suit's plates are 10%
+    // thicker. Refuses the Bank.
+    //
+    // Until 2026-12-10 it was +10 defense, 4% damage reduction and the plates 20% thicker, loose,
+    // forged with an Obsidian Shield it did not carry (and, before ASSEMBLE, the Overdrive shield).
     public class ReactivePlating : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/ReactivePlating";
 
         public override void SetDefaults() =>
-            SetAccessoryDefaults(ItemRarityID.Yellow, 280);
+            SetAccessoryDefaults(ItemRarityID.Pink, 200);
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             var tech = player.GetModPlayer<TechSummonerPlayer>();
 
-            tech.AccPlateBonus += 0.20f;
+            // The bank's share
+            tech.AccScrapGainMult *= 1.30f;
+            player.GetDamage(DamageClass.Summon) += 0.05f;
 
-            player.statDefense += 10;
-            player.endurance += 0.04f;
+            // The plating's own
+            player.maxMinions += 1;
+            tech.AccPlateBonus += 0.10f;
         }
+
+        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
+            TechFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {
             CreateRecipe()
                 .AddIngredient<CapacitorBank>(1)
-                .AddIngredient(ItemID.ObsidianShield, 1)
-                .AddIngredient<PlasmaCore>(10)
+                .AddIngredient<PlasmaCore>(6)
+                .AddIngredient(ItemID.SoulofLight, 8)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();
         }

@@ -2437,23 +2437,60 @@ Mods: {
 					+19% summon damage and +4 minions
 					Beast Tamer: Ferocity fills 69% faster; your creatures have 10% more life; the Primal Form hits 22% harder and lasts 2 seconds longer, and after it the key rests 2 seconds less
 					And the Crown's gifts: for the Tech Summoner, scrap 30% faster and the suit's plates 10% thicker; for the Advanced Summoner, Command 30% faster and the Ascension's echoes 5% more of the hit
-					Will not be worn beside the pieces it was forged from, or the Covenant of the Host
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Host and the Machine
 					'''
 			}
 
 			CapacitorBank: {
 				DisplayName: Capacitor Bank
-				Tooltip: Scrap fills the bar 30% faster. +3 defense.
+				Tooltip:
+					'''
+					+5% summon damage
+					Tech Summoner: scrap fills the bar 30% faster
+					'''
 			}
 
 			FusionCapacitor: {
 				DisplayName: Fusion Capacitor
-				Tooltip: Scrap fills the bar 60% faster and the suit holds 4 seconds longer.
+				Tooltip:
+					'''
+					+5% summon damage and +1 minion
+					Tech Summoner: scrap fills the bar 30% faster, and the suit lasts 2 seconds longer
+					Will not be worn beside the Capacitor Bank
+					'''
 			}
 
 			ReactivePlating: {
 				DisplayName: Reactive Plating
-				Tooltip: +10 defense, and the suit's plates are 20% thicker.
+				Tooltip:
+					'''
+					+5% summon damage and +1 minion
+					Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker
+					Will not be worn beside the Capacitor Bank
+					'''
+			}
+
+			AssemblyCore: {
+				DisplayName: Assembly Core
+				Tooltip:
+					'''
+					The Capacitor and the Plating, built into one.
+					+5% summon damage and +2 minions
+					Tech Summoner: scrap fills the bar 30% faster; the suit lasts 2 seconds longer and its plates are 10% thicker, and after it the key rests 2 seconds less
+					Will not be worn beside the pieces it was forged from
+					'''
+			}
+
+			MachineCovenant: {
+				DisplayName: Covenant of the Machine
+				Tooltip:
+					'''
+					The whole machine and the Eternal Crown, bound in one covenant.
+					+19% summon damage and +4 minions
+					Tech Summoner: scrap fills the bar 69% faster; the suit lasts 2 seconds longer, its plates are 20% thicker and its weapon and turrets hit 10% harder; after it, the key rests 2 seconds less
+					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Advanced Summoner, Command 30% faster and the Ascension's echoes 5% more of the hit
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Host and the Wild
+					'''
 			}
 
 			CommandersSigil: {
@@ -2593,7 +2630,7 @@ Mods: {
 					Beast Tamer: Ferocity fills 30% faster, and the Primal Form hits 12% harder
 					Tech Summoner: scrap fills the bar 30% faster, and the suit's plates are 10% thicker
 					Advanced Summoner: Command fills 30% faster, and the Ascension's echoes carry 5% more of the hit
-					Will not be worn beside the Covenant of the Host or the Covenant of the Wild
+					Will not be worn beside the Covenants of the Host, the Wild or the Machine
 					'''
 			}
 
@@ -2605,7 +2642,7 @@ Mods: {
 					+19% summon damage and +4 minions
 					Advanced Summoner: Command fills 69% faster; the Ascension lasts 1 second longer, its summons hit 10% harder and its echoes carry 15% more of the hit; after it, the key rests 2 seconds less
 					And the Crown's gifts: for the Beast Tamer, Ferocity 30% faster and the Primal Form 12% harder; for the Tech Summoner, scrap 30% faster and the suit's plates 10% thicker
-					Will not be worn beside the pieces it was forged from, or the Covenant of the Wild
+					Will not be worn beside the pieces it was forged from, or the Covenants of the Wild and the Machine
 					'''
 			}
 

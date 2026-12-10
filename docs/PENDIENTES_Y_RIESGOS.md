@@ -193,7 +193,8 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   ver cada efecto (los huecos en la hoja del Alma, las placas más gruesas, "FINAL PLATE!", "THE
   ASSEMBLY GOES ON!" con la keystone y la barra llena al acabar el traje). Las ARMADURAS (paso 6):
   ver puestas las dos nuevas (la máscara de soldador y la cabeza de máquina) caminando y saltando,
-  y que cada bono solo funcione siendo Tech Summoner. Mirar, traje por traje (con
+  y que cada bono solo funcione siendo Tech Summoner. Los ACCESORIOS (paso 7): que una pieza no se
+  ponga junto a las suyas, y que los tres pactos y la Corona se rechacen entre sí. Mirar, traje por traje (con
   varios drones del mismo tipo fuera; el traje es el del tipo que más tienes): que el arma salga
   del brazo hacia el cursor y el dron del brazo apunte; el Scout tuerce un poco; la minigun acelera
   al mantener y frena al soltar; el arco Tesla salta y electrifica; la bola de plasma estalla al

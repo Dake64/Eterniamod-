@@ -15,7 +15,7 @@ namespace Eternia.Content.Items.Accessories
     // and its gifts to the other Summoners -- the Tech Summoner's scrap and plates, the Advanced Summoner's
     // Command and echoes -- so it stays a capstone whichever subclass you took), and the covenant's
     // own: the PRIMAL FORM lasts two seconds longer. Two slots become one. Refuses every piece it
-    // absorbs, and the Covenant of the Host (both carry the Crown).
+    // absorbs, and the Covenants of the Host and the Machine (all three carry the Crown).
     public class WildCovenant : SummonerAccessory
     {
         public override string Texture => "ETERNIA/Content/Items/Accessories/WildCovenant";
@@ -55,7 +55,8 @@ namespace Eternia.Content.Items.Accessories
         }
 
         public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player) =>
-            PackFamily.CanEquipTogether(equippedItem, incomingItem) && HostFamily.CanEquipTogether(equippedItem, incomingItem);
+            PackFamily.CanEquipTogether(equippedItem, incomingItem) && HostFamily.CanEquipTogether(equippedItem, incomingItem) &&
+            TechFamily.CanEquipTogether(equippedItem, incomingItem);
 
         public override void AddRecipes()
         {

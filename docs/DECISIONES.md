@@ -213,6 +213,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   uno nuevo tras Plantera, el **Missile Drone**. Se van el Power Core y el Overdrive Protocol. Rama
   de 19 nodos con keystone, tres armaduras y una familia de accesorios, como las demás. Entra en
   la 0.10. Detalle: `docs/tech-summoner-assemble.md`.
+  **La rama** (paso 5, 2026-12-10): 19 nodos con un bono simple para cualquier Invocador y un giro
+  del traje para el Tech Summoner (cuatro huecos solo suyos) y la keystone **ENDLESS ASSEMBLY** (con
+  la barra llena al acabarse el traje, se vuelve a poner una vez). **Nada de crítico de invocación**
+  (los esbirros no hacen críticos): la afinidad Tech y los milestones dan penetración de armadura.
+  **El equipo** (pasos 6 y 7): tres sets con el bono solo para el Tech Summoner (**Salvager** la
+  chatarra, **Exoframe** rehecho el traje, **Dreadnought** el arsenal) y una familia que se funde
+  (`TechFamily`): Capacitor Bank → Fusion Capacitor y Reactive Plating → Assembly Core → con la
+  Eternal Crown, el **Covenant of the Machine**. **Los tres pactos de Invocador comparten la Corona y
+  ninguno se pone con otro.**
   *Por qué:* el dueño: "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
   den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación";
   el resto de su propuesta, "si a todo" (tres rondas de `/grill-me`). La Q de antes era "un rato

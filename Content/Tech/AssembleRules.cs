@@ -204,6 +204,10 @@ namespace Eternia.Content.Tech
         public const int MissileRetortBlast = 220;
         public const float MissileRetortKnockback = 11f;
 
+        // The Assembly Core (the tech family's combined tier, step 7): after the suit the key rests 2 s
+        // less (never under MinRestTicks).
+        public const int CoreRestCutTicks = 2 * 60;
+
         // --- The Tech branch (step 5) -------------------------------------------------------------
         //
         // What each node gives the Tech Summoner (TechSummonerPlayer.ApplyBranch reads them by name; the
