@@ -49,7 +49,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
             Projectile drone = Projectile.NewProjectileDirect(
                 source, position, velocity, type, damage, knockback, player.whoAmI);
 
-            drone.originalDamage = damage;
+            // The kit's own damage: the drone adds your summon bonuses every tick (a minion's damage is
+            // rebuilt from originalDamage). Setting it to `damage`, which already carries them, counted
+            // every bonus twice (+50% summon damage made a drone hit 2.25x) until 2026-12-10.
+            drone.originalDamage = Item.damage;
 
             return false;
         }

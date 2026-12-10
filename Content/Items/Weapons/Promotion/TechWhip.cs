@@ -16,7 +16,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         {
             Item.width = 40;
             Item.height = 40;
-            Item.damage = 29;
+            Item.damage = 32;
             Item.DamageType = DamageClass.SummonMeleeSpeed;
             Item.useTime = 24;
             Item.useAnimation = 24;

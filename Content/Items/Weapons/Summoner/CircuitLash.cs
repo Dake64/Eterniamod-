@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             ModContent.ProjectileType<TechWhipProjectile>();
 
         public override void SetDefaults() =>
-            SetWhipDefaults(52, 26, ItemRarityID.LightPurple);
+            SetWhipDefaults(37, 26, ItemRarityID.LightPurple);
 
         public override void AddRecipes()
         {

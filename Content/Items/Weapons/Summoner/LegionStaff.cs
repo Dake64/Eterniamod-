@@ -53,7 +53,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
             Projectile proj = Projectile.NewProjectileDirect(
                 source, position, velocity, type, damage, knockback, player.whoAmI);
 
-            proj.originalDamage = damage;
+            // The staff's own damage: the legionnaire adds your summon bonuses every tick (a minion's
+            // damage is rebuilt from originalDamage). Setting it to `damage`, which already carries them,
+            // counted every bonus twice until 2026-12-10.
+            proj.originalDamage = Item.damage;
 
             return false;
         }

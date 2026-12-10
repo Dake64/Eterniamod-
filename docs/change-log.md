@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 8: el balance contra vanilla (D-054)
+
+- Objetivo: los drones, las armas del traje y los látigos tech contra vanilla 1.4.4.9.
+- Archivos principales: los siete `*DroneKit.cs`, `DroneKit.cs`, `LegionStaff.cs`, `DroneLaser.cs`,
+  `TechWhip.cs`, `CircuitLash.cs`, `OmegaLash.cs` y `tests/TechDpsSourceSmokeTest.ps1` (nueva).
+- Cambios: cada dron a 0,90-0,96x la invocación vanilla de su etapa por hueco (antes 0,19-0,63x),
+  solo moviendo el daño; los látigos tech a 0,89-0,95x; arreglado el doble bono de invocación en
+  los drones y en la legión (`originalDamage = Item.damage`); `DroneLaser` es `MinionShot`. Detalle:
+  `docs/tech-summoner-assemble.md`, paso 8.
+- Verificacion: compila sin avisos nuevos; 200/200 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: el Advanced Summoner pega menos con equipo que antes (era el bug); los drones
+  a distancia pueden quedar algo por encima de sus parejas en el juego (DPS Meter).
+
 ## 2026-12-10 - Tech Summoner, paso 7: la familia de accesorios (D-054)
 
 - Objetivo: los accesorios del Tech Summoner, una sola familia que se funde, con su pacto.

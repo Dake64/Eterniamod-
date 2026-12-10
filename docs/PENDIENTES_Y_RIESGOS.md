@@ -204,10 +204,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   descarga o el estallido; con el Repeater, que la chatarra siga cayendo. Que el daño no se dispare
   ni se quede corto (lo fija la simulación del paso 9). En multijugador: el brillo y los drones
   pegados en el otro jugador.
-- **P3 · Los disparos de los drones no son "disparos de esbirro"** (visto 2026-12-09, paso 2):
-  `DroneLaser` no tiene `ProjectileID.Sets.MinionShot`, así que la marca de un látigo VANILLA no
-  les suma (los del traje sí la tienen). Los látigos del mod no marcan: su "TagDamage" solo suma a
-  su propio latigazo. Decidirlo en el paso 8 (el balance de los látigos).
+- **P2 · Los drones y la legión pegaban con los bonos de invocación DOBLES** (arreglado 2026-12-10,
+  paso 8 del Tech Summoner; sin jugar). El kit de dron y el bastón de la legión daban a su esbirro el
+  daño que ya traía los bonos, y el esbirro los sumaba otra vez (con +50 % de daño de invocación, un
+  dron pegaba x2,25). Ahora usan el daño del ítem, como ExampleMod. **El Advanced Summoner nota el
+  cambio:** con equipo, su legión pega menos que antes en el juego (las pruebas de DPS miden sin
+  bonos y no cambian). Mirar con el DPS Meter que los drones y la legión pegan lo que dicen.
+- **P3 · Los drones disparan siempre; las parejas vanilla, no** (2026-12-10, paso 8): un dron se mide
+  contra una invocación vanilla pegando al ritmo máximo que le deja su reloj, que una invocación que
+  embiste casi nunca alcanza. Un dron dispara a distancia sin perder tiempo, así que en el juego puede
+  quedar algo por encima. Lo mismo pasa con la legión y las criaturas. El dueño lo mide con el DPS
+  Meter.
 - **P3 · Queda crítico de invocación falso en la rama Shadow** (visto 2026-12-10, paso 5 del Tech
   Summoner): "Wraith Form" da +8 % de crítico de invocación y los esbirros no hacen críticos. Es del
   Necromancer (subclase a medias); arreglarlo cuando se rehaga su rama.

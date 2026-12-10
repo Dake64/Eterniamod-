@@ -142,6 +142,13 @@
   2 seconds less), and the Core with the Eternal Crown into the new COVENANT OF THE MACHINE (the
   suit's weapon and turrets 10% harder). A combined piece is not worn beside its parts, and the
   three Summoner covenants share the Crown and refuse each other.
+- THE DRONES WERE WEIGHED AGAINST VANILLA: each one now hits, per slot, about as hard as the
+  vanilla summon of its stage (they sat at a fifth to two thirds of it). Each keeps its rhythm;
+  the damage moved: Scout 35, Repeater 20, Tesla 39, Plasma 63, Rail 125, Missile 258, Omega 143.
+  The Tech whips too: Tech Whip 32, Circuit Lash 37 (it was well above its stage), Omega Lash 108.
+- A vanilla whip's tag now counts on the drones' bolts, as on their missiles and the suit's shots.
+- FIX: drone kits and legion staves counted your summon damage bonuses twice (+50% summon damage
+  made a drone or a legionnaire hit 2.25x).
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int DroneType => ModContent.ProjectileType<RepeaterDrone>();
 
         public override void SetDefaults() =>
-            SetKitDefaults(13, 30, ItemRarityID.Green);
+            SetKitDefaults(20, 30, ItemRarityID.Green);
 
         public override void AddRecipes()
         {

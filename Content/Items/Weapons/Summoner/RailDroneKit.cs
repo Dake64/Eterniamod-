@@ -12,7 +12,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int DroneType => ModContent.ProjectileType<RailDrone>();
 
         public override void SetDefaults() =>
-            SetKitDefaults(48, 30, ItemRarityID.Pink, mana: 14);
+            SetKitDefaults(125, 30, ItemRarityID.Pink, mana: 14);
 
         public override void AddRecipes()
         {

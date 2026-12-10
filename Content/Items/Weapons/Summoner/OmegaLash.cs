@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             ModContent.ProjectileType<OmegaWhipProjectile>();
 
         public override void SetDefaults() =>
-            SetWhipDefaults(100, 20, ItemRarityID.Red, knockBack: 5f, shootSpeed: 5f);
+            SetWhipDefaults(108, 20, ItemRarityID.Red, knockBack: 5f, shootSpeed: 5f);
 
         public override void AddRecipes()
         {

@@ -357,3 +357,37 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   (`machineseal`).
 - **Pruebas:** `tests/TechFamilySourceSmokeTest.ps1` (nueva): las sumas, las recetas, quién rechaza
   a quién, los textos.
+
+### Paso 8 — El balance contra vanilla (2026-12-10)
+
+- **Los drones, por hueco y contra un solo enemigo**, frente a la invocación vanilla de su etapa
+  (las parejas de la legión y de las criaturas; su etapa es la de su receta). Cada dron conserva su
+  ritmo de disparo; solo cambia el daño del kit:
+
+  | Dron | Etapa (pareja) | Cada | Daño antes → ahora | Antes | Ahora |
+  |---|---|---|---|---|---|
+  | Scout | Mazmorra (Flinx Staff) | 48 ticks | 10 → 35 | 0,26x | 0,91x |
+  | Repeater | Mazmorra (Flinx Staff) | 26 | 13 → 20 | 0,63x | 0,96x |
+  | Tesla | fin de pre-hardmode (Vampire Frog) | 38 | 19 → 39 | 0,45x | 0,93x |
+  | Plasma | inicio de hardmode (Spider Staff) | 40 | 30 → 63 | 0,43x | 0,91x |
+  | Rail | mecánicos (Pirate Staff) | 62 | 48 → 125 | 0,35x | 0,91x |
+  | Missile | tras Plantera (Raven Staff) | 52 | 54 → 258 | 0,19x | 0,90x |
+  | Omega | tras Moon Lord (1,2 x Raven) | 24 | 64 → 143 | 0,40x | 0,90x |
+
+  Los lentos pegan mucho por disparo (el Rail, francotirador; el Missile, con su explosión): es su
+  forma. No cuentan, como en las otras dos subclases: el Electrified, la quemadura, atravesar a OTROS
+  enemigos, la explosión sobre otros y el nodo Rapid Cycling.
+- **Los látigos tech** (látigos de combate, 0,85-1x del vanilla de su etapa, sin contar su marca
+  plana, que va encima y aun así queda bajo el 1,7x de D-025): Tech Whip 29 → 32 (0,89x el Cool Whip),
+  Circuit Lash 52 → 37 (estaba a 1,33x; ahora 0,95x), Omega Lash 100 → 108 (0,90x el Kaleidoscope).
+- **Dos arreglos que salieron al medir:**
+  - **El doble bono.** El kit de dron (y el bastón de la legión del Advanced Summoner) daba a su
+    esbirro el daño que ya traía los bonos de invocación (`originalDamage = damage`), y el esbirro
+    los suma otra vez cada tick: con +50 % de daño de invocación, un dron pegaba x2,25. Ahora es
+    `Item.damage`, como en ExampleMod y como dice la documentación de tModLoader.
+  - **`MinionShot`.** El láser de los drones (`DroneLaser`) no era "disparo de esbirro", así que la
+    marca de un látigo vanilla no le sumaba. Ahora sí, como los misiles y los disparos del traje.
+- **El traje** sigue sacando su arma del daño por segundo de los drones pegados (x1,5): con los drones
+  más fuertes, el traje también. Cuánto vale la Q sobre una pelea lo mide el paso 9.
+- **Pruebas:** `tests/TechDpsSourceSmokeTest.ps1` (nueva): los siete drones y los tres látigos en su
+  ventana, el daño del ítem en los esbirros (sin el doble bono) y el `MinionShot`.

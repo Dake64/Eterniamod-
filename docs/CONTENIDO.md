@@ -198,7 +198,7 @@ abre ese archivo para saber cuál de las dos.
 | `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
 | `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  |  | hecho |
-| `CircuitLash` | Circuit Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
+| `CircuitLash` | Circuit Lash | SummonerWhip | 37 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
 | `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
 | `ConstructCore` | Construct Core | LegionStaff | 14 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
 | `DeadKingGrimoire` | Dead King's Grimoire | SpecializedGrimoire | 60 |  |  | Yellow | 1 Book, 10 HallowedBar, 8 SoulofFright, 8 SoulofMight, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
@@ -209,28 +209,28 @@ abre ese archivo para saber cuál de las dos.
 | `LeatherLash` | Leather Lash | SummonerWhip | 15 | 28 |  | Blue | 8 Leather, 6 IronBar (grupo) @ Anvils | Receta | hecho |
 | `LegionLash` | Legion Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `LichGrimoire` | Lich Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
-| `MissileDroneKit` | Missile Drone Kit | DroneKit | 54 | 30 |  | Lime | 5 DroneChassis, 4 ServoCore, 4 CommandChip, 10 AncientBattery, 8 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `MissileDroneKit` | Missile Drone Kit | DroneKit | 258 | 30 |  | Lime | 5 DroneChassis, 4 ServoCore, 4 CommandChip, 10 AncientBattery, 8 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
 | `MoltenLash` | Molten Lash | SummonerWhip | 40 | 24 |  | LightRed | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `NullsteelLash` | Nullsteel Lash | ModItem | 40 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
-| `OmegaDroneKit` | Omega Drone Kit | DroneKit | 64 | 30 |  | Red | 6 DroneChassis, 5 ServoCore, 5 CommandChip, 15 AncientBattery, 10 LunarBar @ LunarCraftingStation | Receta | hecho |
-| `OmegaLash` | Omega Lash | SummonerWhip | 100 | 20 |  | Red | 12 LunarBar, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
+| `OmegaDroneKit` | Omega Drone Kit | DroneKit | 143 | 30 |  | Red | 6 DroneChassis, 5 ServoCore, 5 CommandChip, 15 AncientBattery, 10 LunarBar @ LunarCraftingStation | Receta | hecho |
+| `OmegaLash` | Omega Lash | SummonerWhip | 108 | 20 |  | Red | 12 LunarBar, 8 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `PhantomReliquary` | Phantom Reliquary | LegionStaff | 60 | 30 |  | Yellow | 1 SentinelBeacon, 1 FusionMatrix, 10 SpectreBar @ MythrilAnvil | Receta | hecho |
 | `PlagueGrimoire` | Plague Grimoire | SpecializedGrimoire | 50 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 8 CursedFlame @ MythrilAnvil (+1 receta(s) más) | Receta | hecho |
-| `PlasmaDroneKit` | Plasma Drone Kit | DroneKit | 30 | 30 |  | LightPurple | 3 DroneChassis, 3 ServoCore, 2 CommandChip, 8 PlasmaCore, 8 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
-| `RailDroneKit` | Rail Drone Kit | DroneKit | 48 | 30 |  | Pink | 4 DroneChassis, 3 ServoCore, 3 CommandChip, 6 AncientBattery, 10 HallowedBar @ MythrilAnvil | Receta | hecho |
+| `PlasmaDroneKit` | Plasma Drone Kit | DroneKit | 63 | 30 |  | LightPurple | 3 DroneChassis, 3 ServoCore, 2 CommandChip, 8 PlasmaCore, 8 EterniaMythril (grupo) @ MythrilAnvil | Receta | hecho |
+| `RailDroneKit` | Rail Drone Kit | DroneKit | 125 | 30 |  | Pink | 4 DroneChassis, 3 ServoCore, 3 CommandChip, 6 AncientBattery, 10 HallowedBar @ MythrilAnvil | Receta | hecho |
 | `RaptorTalon` | Raptor Talon | BeastStaff | 18 | 30 |  | Orange |  |  | hecho |
-| `RepeaterDroneKit` | Repeater Drone Kit | DroneKit | 13 | 30 |  | Green | 2 DroneChassis, 2 ServoCore, 1 CommandChip, 15 EnergeticFragment @ Anvils | Receta | hecho |
+| `RepeaterDroneKit` | Repeater Drone Kit | DroneKit | 20 | 30 |  | Green | 2 DroneChassis, 2 ServoCore, 1 CommandChip, 15 EnergeticFragment @ Anvils | Receta | hecho |
 | `ReveniteLash` | Revenite Lash | ModItem | 16 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `SabertoothFang` | Sabertooth Fang | BeastStaff | 48 | 30 |  | Lime |  |  | hecho |
 | `SacrificeGrimoire` | Grimoire of Sacrifice | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 1 LifeCrystal @ WorkBenches | Receta | hecho |
 | `SavageLash` | Savage Lash | SummonerWhip | 80 | 22 |  | Lime | 16 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
-| `ScoutDroneKit` | Scout Drone Kit | DroneKit | 10 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
+| `ScoutDroneKit` | Scout Drone Kit | DroneKit | 35 | 30 |  | Blue | 1 DroneChassis, 1 ServoCore, 1 CommandChip @ Anvils | Receta | hecho |
 | `SentinelBeacon` | Sentinel Beacon | LegionStaff | 28 | 30 |  | Pink | 1 FusionMatrix, 1 ConstructCore, 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `SingularityCore` | Singularity Core | LegionStaff | 72 | 32 |  | Red | 1 PhantomReliquary, 1 SentinelBeacon, 12 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `SpiritBanner` | Spirit Banner | LegionStaff | 10 | 32 |  | Blue | 2 WispLantern, 15 Bone @ Anvils | Receta | hecho |
 | `SwarmGrimoire` | Swarm Grimoire | SpecializedGrimoire | 46 |  |  | LightRed | 1 Book, 8 EterniaMythril (grupo), 10 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `TamerWhistle` | Tamer's Whistle | ModItem |  | 30 |  | Blue | 8 Wood (grupo) @ WorkBenches | Receta; vía BeastTamingPlayer | hecho |
-| `TeslaDroneKit` | Tesla Drone Kit | DroneKit | 19 | 30 |  | Orange | 2 DroneChassis, 2 ServoCore, 2 CommandChip, 4 PlasmaCore @ Anvils | Receta | hecho |
+| `TeslaDroneKit` | Tesla Drone Kit | DroneKit | 39 | 30 |  | Orange | 2 DroneChassis, 2 ServoCore, 2 CommandChip, 4 PlasmaCore @ Anvils | Receta | hecho |
 | `ThornLash` | Thorn Lash | SummonerWhip | 23 | 26 |  | Orange | 8 Stinger, 4 Vine, 6 JungleSpores @ Anvils | Receta | hecho |
 | `TitanGrimoire` | Titan Grimoire | SpecializedGrimoire | 56 |  |  | LightRed | 1 Book, 8 EterniaAdamantite (grupo), 10 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `TrainingWhip` | Training Whip | ModItem | 8 | 28 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
@@ -257,7 +257,7 @@ abre ese archivo para saber cuál de las dos.
 | `PracticeYoyo` | Practice Yoyo | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `RageCleaver` | Rage Cleaver | SubclassLockedItem | 58 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `ResonantCrossbow` | Resonant Crossbow | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `TechWhip` | Tech Whip | SubclassLockedItem | 29 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `TechWhip` | Tech Whip | SubclassLockedItem | 32 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `TrainingPistol` | Training Pistol | SubclassLockedItem | 30 | 18 |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
 
 ## Armas de jefe (2)

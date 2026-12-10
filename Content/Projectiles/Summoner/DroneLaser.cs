@@ -8,8 +8,8 @@ using Eternia.Content.Particles;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
-    // The bolt a drone fires. Summon damage, so it rides the Tech Summoner's Power Core bonuses
-    // and the whip tag. Its own slim dart sprite sits beside this file (tools/gen_summons.ps1),
+    // The bolt a drone fires. Summon damage, and a minion's shot (MinionShot, 2026-12-10): a vanilla
+    // whip's tag counts on it, as on the suit's shots and the missiles. Its own slim dart sprite sits beside this file (tools/gen_summons.ps1),
     // drawn pointing up and near-white: the rotation below and GetAlpha do the rest. Four frames
     // of a flickering core and a short trail of fading copies (ProjectileFx, 2026-12-05).
     public class DroneLaser : ModProjectile
@@ -22,6 +22,7 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             Main.projFrames[Type] = 4;
             ProjectileFx.KeepTrail(Type, 5);
+            ProjectileID.Sets.MinionShot[Type] = true;
         }
 
         public override void SetDefaults()

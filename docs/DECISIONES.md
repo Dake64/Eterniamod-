@@ -222,6 +222,12 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   (`TechFamily`): Capacitor Bank → Fusion Capacitor y Reactive Plating → Assembly Core → con la
   Eternal Crown, el **Covenant of the Machine**. **Los tres pactos de Invocador comparten la Corona y
   ninguno se pone con otro.**
+  **El balance** (paso 8, 2026-12-10): cada dron pega **por hueco entre 0,85 y 1 vez** la invocación
+  vanilla de su etapa (las mismas parejas que la legión y las criaturas; el Scout y el Repeater, de
+  la Mazmorra como el Spirit Banner, porque sus piezas piden Damaged Circuit). Cada dron conserva su
+  ritmo; solo se movió el daño. Los látigos tech, a 0,85-1x del látigo vanilla de su etapa. Los
+  disparos de los drones son **disparos de esbirro** (`MinionShot`): la marca de un látigo vanilla
+  les suma. `tests/TechDpsSourceSmokeTest.ps1`.
   *Por qué:* el dueño: "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
   den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación";
   el resto de su propuesta, "si a todo" (tres rondas de `/grill-me`). La Q de antes era "un rato
