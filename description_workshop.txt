@@ -47,7 +47,7 @@ Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
 STATE OF THE MOD (0.10) -- what works, honestly
-- READY: ELEVEN subclasses: three Warrior, three Mage, three Ranger and two Summoner.
+- READY: TWELVE subclasses: three Warrior, three Mage, three Ranger and three Summoner.
   The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
   Moon Lord. The FIGHTER (Combo, the gates):
   thirteen signature fists, the Combo and the five gates it opens, played and shaped live. The
@@ -65,13 +65,15 @@ STATE OF THE MOD (0.10) -- what works, honestly
   it all out as a piercing ray -- just before you burn, past the red line after Plantera. The
   ADVANCED SUMMONER (the Ascension): the most slots of anyone, and a skill that makes every
   summon -- vanilla's too -- hit harder and echo its blows. The BEAST TAMER (taming): what you
-  subdue and feed is yours, levelled in your Stable; its blood fills the PRIMAL FORM. The last
-  seven reworked and balanced in simulated fights -- tell us what still needs fixing. For the finished experience, bind a
+  subdue and feed is yours, levelled in your Stable; its blood fills the PRIMAL FORM.
+  The TECH SUMMONER (ASSEMBLE): the skill key sticks your drones to you as a suit, with plates
+  and each kind's own weapon. The last eight reworked and balanced in simulated fights -- tell us what
+  still needs fixing. For the finished experience, bind a
   Warrior Soul (the Bleed, Combo or Defense branch), a Mage Soul (the Infinity, Curse or
   Elemental branch), a Ranger Soul (the Bow, Gun or Energy branch) or a Summoner Soul (the
-  Fusion or Beast branch).
+  Fusion, Beast or Tech branch).
 - IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
-  Arcane Bard, Virtuoso, Tech Summoner. They load and play, but they are
+  Arcane Bard, Virtuoso. They load and play, but they are
   unfinished and not balance-tested, and they will change; the Eternal tells you when your soul
   leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
@@ -84,9 +86,10 @@ STATE OF THE MOD (0.10) -- what works, honestly
 
 CHANGELOG
 0.10 (2026-12-07)
-- The TECH SUMMONER rebuilding: drones drop SCRAP; ASSEMBLE wears them, a suit per kind;
-  a MISSILE DRONE.
-- The BEAST TAMER finished (eleven subclasses ready): lash a weakened creature with its food in
+- The TECH SUMMONER finished (twelve subclasses ready): drones knock off SCRAP; ASSEMBLE wears
+  them as a suit, a weapon and armour per kind; turrets from Plantera; a MISSILE DRONE; nineteen
+  nodes, ENDLESS ASSEMBLY; three armours; the Machine accessories fuse; drones at 0.90x-0.96x.
+- The BEAST TAMER finished: lash a weakened creature with its food in
   your bag and it lies SUBDUED; feed it and it joins your STABLE (names, levels, life). 23 kinds,
   five of them new mythic beasts (GRIFFIN, MANTICORE, PHOENIX, HYDRA, STAR DRAGON). Tamer whips
   heal, food revives. Blood fills FEROCITY; the PRIMAL FORM turns your leader (x2.5), then two,
@@ -108,17 +111,9 @@ CHANGELOG
 0.7 (2026-10-01)
 - The CURSED MAGE finished (five subclasses ready): Cursed Energy, worn Corruption, the Burst as
   power, the Ritualist, a signature for every curse weapon.
-0.6 (2026-09-30)
-- The mod's texts back, the INFINITY MAGE finished, mage passes, English guides.
-0.5 (2026-09-23)
-- The Mage's passive tree in four routes, the GUARDIAN finished, the INFINITY MAGE playable.
-0.4 (2026-09-18)
-- The GUARDIAN's pass (GUARD, the BASTION, thirteen signature shields), BY RARITY, YOUR FIGHT,
-  multiplayer sync, Boss Checklist.
-0.3 (2026-09-17)
-- The FIGHTER finished (the Remate opens five GATES), three hardmode sets, the stats panel.
-0.2 (2026-09-16)
-- First Steps, thirteen signature fists, a warning on unfinished subclasses.
-0.1
-- First public build.
+0.5-0.6 (2026-09)
+- The GUARDIAN and the INFINITY MAGE finished, the Mage's tree in four routes, the texts back.
+0.1-0.4 (2026-09)
+- First build; First Steps; the FIGHTER finished (five GATES); GUARD and the BASTION; BY RARITY;
+  multiplayer sync; Boss Checklist.
 Full notes: the mod's in-game page.

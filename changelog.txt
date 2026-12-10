@@ -1,4 +1,4 @@
-0.10 -- the Energy Gunner, the Advanced Summoner and the Beast Tamer are finished, and every promotion weapon shows its own picture
+0.10 -- the Energy Gunner, the Advanced Summoner, the Beast Tamer and the Tech Summoner are finished, and every promotion weapon shows its own picture
 
 - THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
   fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
@@ -98,18 +98,18 @@
 - The ALPHA'S LASH, the Beast Tamer's last combat whip, now opens the beast wound like the
   Bloodfang, the Feral and the Savage -- the deepest, 8 s; it opened none. The Awakening said the
   tamer whips make foes bleed: it is the combat whips that do.
-- THE TECH SUMMONER IS BEING REBUILT, its first step (the subclass is still unfinished): the Power
+- THE TECH SUMMONER IS FINISHED (twelve subclasses ready), rebuilt on ASSEMBLE: the Power
   Core and the Overdrive are gone. Your drones' shots knock SCRAP off what they hit (3 pieces when
   the foe dies); walk over it to fill the bar -- it is yours alone, and it fades after 8 s. Full,
   the skill key ASSEMBLES your drones: they fly to you and stick to your body as a suit for 10 s.
   Its PLATES take the blows before you (10% of your max life for each drone); your click fires the
-  drones' bolts at your cursor, half again as fast, and the item in your hand waits. The key again
+  suit's weapon at your cursor, and the item in your hand waits. The key again
   takes the suit off; if the plates break, the drones fall, sparking, and reboot for 5 s. Then the
-  key rests 15 s. After Plantera the suit holds 12 s and rests 12, after the Moon Lord 14 and 10.
+  key rests 15 s.
   The gear that fed the Power Core feeds the scrap, the suit and its plates now.
 - THE SEVEN SUITS, the Tech Summoner's second step: each kind of drone builds its own suit, with
   its own weapon and armour. The weapon carries the whole fleet's power (the damage a second of
-  every drone stuck to you, half again), so every drone counts. SCOUT: an arm blaster, five bolts a
+  every drone stuck to you, 1.1 times; 1.3 from Plantera), so every drone counts. SCOUT: an arm blaster, five bolts a
   second that bend toward foes; light armour (plates 20% thinner, 25% faster, higher jumps).
   REPEATER: a minigun that spins up from 5 to 15 bullets a second; in its suit the scrap still
   falls, half again per piece. TESLA: an arc that leaps between four foes and electrifies; its

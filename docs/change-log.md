@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 10: la guía y terminado (D-054)
+
+- Objetivo: cerrar el Tech Summoner: guía, lista de terminadas y textos para jugadores.
+- Archivos principales: `docs/tech-summoner-guide.md` y `docs/en/tech-summoner-guide.md` (nuevas),
+  `Content/Progression/ReleaseState.cs`, `description.txt`, `description_workshop.txt`,
+  `changelog.txt`, `README.md`, `tools/discord.ps1`.
+- Cambios: doce subclases terminadas (el Invocador completo); READY en las dos descripciones; el
+  Workshop junta 0.1-0.4 y 0.5-0.6 para caber (7846 de 7900); los textos de la 0.10 ya no citan
+  las reglas viejas del traje; las guías del Beast Tamer y del Tech Summoner, en la lista de
+  #guides (sin publicar).
+- Verificacion: compila; 200/200 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: jugarlo entero; publicar las guías en #guides con el sí del dueño.
+
 ## 2026-12-10 - Tech Summoner, paso 9: la simulación (D-054)
 
 - Objetivo: que la Q del Tech Summoner valga contra un jefe lo que las de sus dos hermanas.

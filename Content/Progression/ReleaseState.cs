@@ -75,7 +75,8 @@ namespace Eternia.Content.Progression
             "Gunslinger",
             "Energy Gunner",
             "Advanced Summoner",
-            "Beast Tamer"
+            "Beast Tamer",
+            "Tech Summoner"
         };
 
         // "the Swordsman and the Fighter", built from the set so the note never goes stale.

@@ -55,8 +55,9 @@ The guides below are the Spanish originals.*
 | [Energy Gunner](docs/energy-gunner-guide.md) | La novena subclase terminada, la tercera del Ranger (llega en la 0.10): el calor que se gasta, la Descarga y su rayo, la línea roja y la Sobrecarga, MELTDOWN, las 21 armas de energía y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Advanced Summoner](docs/advanced-summoner-guide.md) | La décima subclase terminada, la primera del Invocador (llega en la 0.10): la barra COMMAND, la Ascensión y sus ecos, los tres niveles y la Última Luz, ETERNAL HOST, los 7 bastones de la legión y sus firmas, armaduras, accesorios, árbol y jefe a jefe |
 | [Beast Tamer](docs/beast-tamer-guide.md) | La undécima subclase terminada, la segunda del Invocador (llega en la 0.10): domar criaturas de verdad, el Establo, su vida y sus curas, la Ferocidad de sangre, PRIMAL FORM, WILD HUNT, las 23 criaturas, los látigos, armaduras, accesorios, árbol y jefe a jefe |
+| [Tech Summoner](docs/tech-summoner-guide.md) | La duodécima subclase terminada, la tercera del Invocador (llega en la 0.10): la chatarra, ASSEMBLE y sus placas, los siete trajes con su arma y su armadura, la torreta y todo el arsenal, ENDLESS ASSEMBLY, los 7 drones, los látigos, armaduras, accesorios, árbol y jefe a jefe |
 
-Las once de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
+Las doce de subclase también están en inglés en [docs/en/](docs/en/): son las que publica el canal
 **#guides** del Discord.
 
 ## Lo primero que debes hacer en un mundo nuevo

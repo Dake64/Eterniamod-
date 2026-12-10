@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-09**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-10**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -12,10 +12,9 @@
     fechas, la guía, los textos de Discord y `tools/gen_poster.ps1`).
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, y el Energy
-  Gunner, el Advanced Summoner y el Beast Tamer TERMINADOS (sin jugar), y el Tech Summoner a medio
-  rehacer (pasos 1 a 9 de 10). CHANGELOG en las dos
-  descripciones y `changelog.txt` (Workshop: 7894 de 7900, casi lleno: cada paso nuevo tiene que
-  recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
+  Gunner, el Advanced Summoner y el Beast Tamer y el Tech Summoner TERMINADOS (sin jugar): con
+  ellos, el Invocador entero. CHANGELOG en las dos descripciones y `changelog.txt` (Workshop: 7846
+  de 7900, casi lleno: las versiones 0.1-0.4 y 0.5-0.6 ya van en una línea cada una; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
 - **Rama de trabajo:** `soul-penalty-english-townnpc`. GitHub al día hasta `4647150` (push del
   2026-12-05, con el sí del dueño). `master` está muy atrás.
@@ -23,16 +22,16 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 197 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
-- **11 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
+- **Las 200 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **12 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner,
-  Advanced Summoner y Beast Tamer (estas tres, en la 0.10 sin publicar y sin jugar). Cada una tiene
+  Advanced Summoner, Beast Tamer y Tech Summoner (estas cuatro, en la 0.10 sin publicar y sin jugar). Cada una tiene
   mecánica, habilidad en la Q, rama completa del árbol, escalera de armaduras, familia de
   accesorios y arsenal balanceado contra vanilla.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
-- **Contenido:** 484 objetos y 8 NPC/jefes (tabla completa en `CONTENIDO.md`; al 2026-12-08).
+- **Contenido:** 493 objetos y 8 NPC/jefes (tabla completa en `CONTENIDO.md`; al 2026-12-10).
 
 ## Publicado en la 0.9 pero SIN probar dentro del juego
 
@@ -52,9 +51,9 @@
   humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
   colores de siempre.
 
-## A medias (7 subclases)
+## A medias (6 subclases)
 
-- **Se ven en el árbol, pero aún cambian:** Necromancer, Tech Summoner.
+- **Se ven en el árbol, pero aún cambian:** Necromancer.
 - **Ocultas en el árbol** (su rama no se muestra): Berserker, Stunner, Yoyo Master, Arcane Bard,
   Virtuoso.
 - El juego avisa en cada una que "todavía se está construyendo".
@@ -95,9 +94,9 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      vanilla, que comparten un reloj de golpe);
    - jugarlo (los pasos para probar se dieron en la conversación);
    - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
-6. **Publicar la 0.10** cuando el dueño lo diga (después del Tech Summoner): armar el `.tmod` con el juego cerrado, revisarlo
+6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
    con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
-   se cierra con el `.tmod` subido. Ya lleva tres subclases nuevas sin jugar: conviene jugarlas antes.
+   se cierra con el `.tmod` subido. Ya lleva cuatro subclases nuevas sin jugar: conviene jugarlas antes.
 7. **El Beast Tamer, TERMINADO en el código** (el dueño lo eligió el 2026-12-07; D-053,
    `docs/beast-tamer-taming.md`): consigue todas sus invocaciones **domándolas** (la idea del
    dueño, "tipo ARK"), tienen vida y se desmayan, se curan solo con los látigos de domador o con
@@ -161,7 +160,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      2026-12-09); que diga si acepta los ajustes de los pasos 6 a 9 (los decidió Claude) y el P2 de
      los látigos de antes del Muro; publicar la guía en #guides solo cuando él lo diga.
 
-8. **El Tech Summoner, en marcha** (el dueño, 2026-12-09: "falta la otra subclase de invocador";
+8. **El Tech Summoner, TERMINADO en el código** (el dueño, 2026-12-09: "falta la otra subclase de invocador";
    entra en la 0.10; D-054, `docs/tech-summoner-assemble.md`): la Q **ASSEMBLE** te pega los drones
    al cuerpo y te da una armadura (placas) y un arma que disparas tú, distintas según el dron; la
    barra es de chatarra que recoges. 10 pasos, un commit por paso sin preguntar (sin push).
@@ -193,8 +192,14 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - **Paso 9 hecho (2026-12-10, sin jugar):** la simulación (`tools/sim_tech_assemble.ps1`): la Q
      valía +41/+57/+70/+95/+174 % y ahora +17/+25/+46/+53/+112 %, junto a sus hermanas. El traje dura
      10 s y descansa 15 s siempre; el arma, x1,1 la flota antes de Plantera y x1,3 desde Plantera;
-     la chatarra, por dron y segundo. **Siguiente: el paso 10**, la guía, `ReleaseState` (doce
-     subclases), los changelogs y la línea del Workshop.
+     la chatarra, por dron y segundo.
+   - **Paso 10 hecho (2026-12-10, sin jugar):** la guía `docs/tech-summoner-guide.md` y su
+     traducción en `docs/en/`, el Tech Summoner en `ReleaseState` (**doce subclases**), READY en las
+     dos descripciones; las guías del Beast Tamer y del Tech Summoner, en la lista de #guides.
+   - **Siguiente:** que el dueño lo juegue (los pasos se dieron en la conversación del 2026-12-10);
+     que diga si acepta lo que decidió Claude (sobre todo las reglas del paso 9 y que el arreglo del
+     doble bono también baja la legión del Advanced Summoner con equipo); publicar las guías en
+     #guides solo cuando él lo diga.
 
 ## Esta sesión (2026-12-04)
 

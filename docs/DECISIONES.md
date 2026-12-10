@@ -235,6 +235,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   chatarra llega **por dron y segundo** (0,14 piezas), no por disparo: un dron lento junta lo mismo
   que uno rápido, y con el equipo de su etapa la barra tarda lo que el descanso. El set Dreadnought
   da +10 % al arma (era +15 %).
+  **Terminado** (paso 10, 2026-12-10): la guía (`docs/tech-summoner-guide.md` y `docs/en/`), el
+  Tech Summoner en `ReleaseState` (doce subclases) y READY en las dos descripciones. Sin jugar.
   *Por qué:* el dueño: "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
   den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación";
   el resto de su propuesta, "si a todo" (tres rondas de `/grill-me`). La Q de antes era "un rato

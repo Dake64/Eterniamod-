@@ -426,3 +426,17 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   la chatarra es una estimación (35 % sin imán; el Targeting Uplink y el set Salvager lo suben).
 - **Pruebas:** `TechSummonerSourceSmokeTest` fija las cifras de la simulación; `SubclassArmor`, el
   10 % del Dreadnought.
+
+### Paso 10 — La guía y terminado (2026-12-10)
+
+- **La guía:** `docs/tech-summoner-guide.md` y su traducción `docs/en/tech-summoner-guide.md`, con
+  la forma de las otras dos del Invocador (qué eres, la barra, la Q, los siete trajes, los niveles,
+  la rama, stats, equipo, drones, el bucle, errores y jefe a jefe). Entra en el README y en la lista
+  de `tools/discord.ps1 guides` (con la del Beast Tamer, que faltaba); publicarla en #guides
+  espera el sí del dueño.
+- **Terminado:** "Tech Summoner" en `ReleaseState.FinishedSubclasses`: **doce subclases**, el
+  Invocador completo. Las dos descripciones lo pasan a READY (y lo sacan de IN PROGRESS); el
+  CHANGELOG lo dice. En el Workshop, para caber en 7900 caracteres, las versiones 0.1-0.4 y 0.5-0.6
+  van en una línea cada una (7846).
+- **Los textos de la 0.10** que contaban reglas de pasos anteriores (el traje 12/14 s, el clic que
+  dispara los rayos de los drones, el arma x1,5) dicen las de ahora.
