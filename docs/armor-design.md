@@ -282,7 +282,9 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 | **Packmaster** | beastskull · cape · wraps | `7A6A4A` | `C0B492` | `C05030` | Cráneo de bestia, pieles y hueso |
 | **Alphahide** | beastskull · chitin · wraps | `6A4030` | `BCAC88` | `E8B040` | Piel del alfa sobre costillar de hueso |
 | **Legion Regalia** | ritualmask · cape · robehem | `4A2A6A` | `A88C40` | `F0C040` | Máscara ritual y capa de mando con oro viejo |
-| **Exoframe** | ritualmask · chitin · techgreaves | `2A5A54` | `A8B49C` | `A0FF60` | Armazón vivo, quitina y hueso. Cima de invocador |
+| **Salvager** | weldmask · rig · wraps | `C89A28` | `5A4636` | `58D0FF` | Máscara de soldador bajada sobre la cara, amarillo de peligro chamuscado, el azul del arco en su visor, sobre un gorro de cuero; arnés de cuero tiznado. Tech Summoner, primer peldaño (Adamantita): la CHATARRA. Desde el 10-12-2026 |
+| **Exoframe** | optic (visor) · chitin · techgreaves | `2A5A54` | `A8B49C` | `A0FF60` | Armazón del ingeniero: óptica con visor verde, placas de quitina. Tech Summoner, segundo peldaño (Clorofita): el TRAJE (rehecho el 10-12-2026; era el único set y daba chatarra y placas a cualquier Invocador) |
+| **Dreadnought** | mechhead · pauldronplate · tassets | `3C4458` | `A8B0BC` | `FF4A3A` | La máquina de guerra: cabeza de caja más ancha que el cráneo, un ojo rojo en una ranura oscura, rejilla de acero por mandíbula, aleta y tubo de escape; hombreras de metal de cañón. Tech Summoner, peldaño definitivo (escarabajo + Nullsteel): el ARSENAL. Desde el 10-12-2026 |
 
 ---
 

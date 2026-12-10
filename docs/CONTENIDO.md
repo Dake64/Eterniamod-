@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**485 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**491 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -267,7 +267,7 @@ abre ese archivo para saber cuál de las dos.
 | `SoulforgedGreatsaber` | Soulforged Greatsaber | ModItem | 70 | 20 |  | Lime | 1 SoulforgedSabre, 8 RefinedPrototypeCore @ MythrilAnvil | Receta; vía Prototype02 | hecho |
 | `SoulforgedSabre` | Soulforged Sabre | ModItem | 30 | 20 |  | LightRed | 10 PrototypeCore @ Anvils | Receta; vía Prototype01 | hecho |
 
-## Armaduras (una fila por pieza) (138)
+## Armaduras (una fila por pieza) (144)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -301,6 +301,9 @@ abre ese archivo para saber cuál de las dos.
 | `CoilwrightBoots` | Coilwright Boots | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 5 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `CoilwrightGoggles` | Coilwright Goggles | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 4 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `CoilwrightHarness` | Coilwright Harness | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 6 EnergyCrystal, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `DreadnoughtChassis` | Dreadnought Chassis | SummonerArmor |  |  | 15 | Cyan | 8 BeetleHusk, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `DreadnoughtGreaves` | Dreadnought Greaves | SummonerArmor |  |  | 11 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `DreadnoughtHelm` | Dreadnought Helm | SummonerArmor |  |  | 11 | Cyan | 6 BeetleHusk, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `DuelistBoots` | Duelist's Boots | RangerArmor |  |  | 8 | Pink | 12 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `DuelistCoat` | Duelist's Coat | RangerArmor |  |  | 11 | Pink | 14 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `DuelistTricorne` | Duelist's Tricorne | RangerArmor |  |  | 8 | Pink | 10 EterniaAdamantite (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
@@ -310,9 +313,9 @@ abre ese archivo para saber cuál de las dos.
 | `EverflowCrown` | Everflow Crown | MageArmor |  |  | 10 | LightPurple | 12 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `EverflowLeggings` | Everflow Leggings | MageArmor |  |  | 10 | LightPurple | 14 HallowedBar, 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `EverflowRobe` | Everflow Robe | MageArmor |  |  | 13 | LightPurple | 18 HallowedBar, 10 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `ExoframeChest` | Engineer's Exoframe | SummonerArmor |  |  | 16 | Yellow | 16 ChlorophyteBar, 5 DroneChassis, 5 ServoCore @ MythrilAnvil | Receta | hecho |
-| `ExoframeGreaves` | Exoframe Greaves | SummonerArmor |  |  | 12 | Yellow | 12 ChlorophyteBar, 4 ServoCore, 4 CommandChip @ MythrilAnvil | Receta | hecho |
-| `ExoframeHelm` | Exoframe Visor | SummonerArmor |  |  | 12 | Yellow | 10 ChlorophyteBar, 3 DroneChassis, 3 CommandChip @ MythrilAnvil | Receta | hecho |
+| `ExoframeChest` | Engineer's Exoframe | SummonerArmor |  |  | 14 | Yellow | 16 ChlorophyteBar, 5 DroneChassis, 5 ServoCore @ MythrilAnvil | Receta | hecho |
+| `ExoframeGreaves` | Exoframe Greaves | SummonerArmor |  |  | 10 | Yellow | 12 ChlorophyteBar, 4 ServoCore, 4 CommandChip @ MythrilAnvil | Receta | hecho |
+| `ExoframeHelm` | Exoframe Visor | SummonerArmor |  |  | 10 | Yellow | 10 ChlorophyteBar, 3 DroneChassis, 3 CommandChip @ MythrilAnvil | Receta | hecho |
 | `FusionExoGreaves` | Fusion Exo Greaves | RangerArmor |  |  | 13 | Cyan | 10 ShroomiteBar, 10 NullsteelBar, 5 PlasmaCore @ MythrilAnvil | Receta | hecho |
 | `FusionExoHelm` | Fusion Exo Helm | RangerArmor |  |  | 13 | Cyan | 8 ShroomiteBar, 8 NullsteelBar, 4 PlasmaCore @ MythrilAnvil | Receta | hecho |
 | `FusionExoPlate` | Fusion Exo Plate | RangerArmor |  |  | 17 | Cyan | 12 ShroomiteBar, 12 NullsteelBar, 6 PlasmaCore @ MythrilAnvil | Receta | hecho |
@@ -385,6 +388,9 @@ abre ese archivo para saber cuál de las dos.
 | `RuinswornHood` | Ruinsworn Hood | MageArmor |  |  | 13 | Cyan | 8 SpectreBar, 8 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `RuinswornLeggings` | Ruinsworn Leggings | MageArmor |  |  | 13 | Cyan | 10 SpectreBar, 10 NullsteelBar, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `RuinswornRobe` | Ruinsworn Robe | MageArmor |  |  | 17 | Cyan | 12 SpectreBar, 12 NullsteelBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
+| `SalvagerBoots` | Salvager's Boots | SummonerArmor |  |  | 7 | Pink | 12 EterniaAdamantite (grupo), 10 DamagedCircuit, 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `SalvagerMask` | Salvager's Mask | SummonerArmor |  |  | 6 | Pink | 10 EterniaAdamantite (grupo), 8 DamagedCircuit, 6 SoulofNight @ MythrilAnvil | Receta | hecho |
+| `SalvagerRig` | Salvager's Rig | SummonerArmor |  |  | 9 | Pink | 14 EterniaAdamantite (grupo), 12 DamagedCircuit, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `SoulstoneChest` | Soulstone Mail | SoulMetalArmor |  |  | 4 | White | 14 SoulstoneBar @ Anvils | Receta | hecho |
 | `SoulstoneGreaves` | Soulstone Greaves | SoulMetalArmor |  |  | 3 | White | 11 SoulstoneBar @ Anvils | Receta | hecho |
 | `SoulstoneHelm` | Soulstone Helm | SoulMetalArmor |  |  | 3 | White | 8 SoulstoneBar @ Anvils | Receta | hecho |

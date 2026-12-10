@@ -3100,9 +3100,24 @@ Mods: {
 				Tooltip: +8% summon damage and +10% movement speed
 			}
 
+			SalvagerMask: {
+				DisplayName: Salvager's Mask
+				Tooltip: +1 minion and +6% summon damage
+			}
+
+			SalvagerRig: {
+				DisplayName: Salvager's Rig
+				Tooltip: +1 minion and +8% summon damage
+			}
+
+			SalvagerBoots: {
+				DisplayName: Salvager's Boots
+				Tooltip: +6% whip speed and +8% movement speed
+			}
+
 			ExoframeHelm: {
 				DisplayName: Exoframe Visor
-				Tooltip: +1 minion and +4 defense
+				Tooltip: +1 minion and +8% summon damage
 			}
 
 			ExoframeChest: {
@@ -3112,7 +3127,22 @@ Mods: {
 
 			ExoframeGreaves: {
 				DisplayName: Exoframe Greaves
-				Tooltip: +4 defense and +8% movement speed
+				Tooltip: +10% whip speed and +8% movement speed
+			}
+
+			DreadnoughtHelm: {
+				DisplayName: Dreadnought Helm
+				Tooltip: +1 minion and +12% summon damage
+			}
+
+			DreadnoughtChassis: {
+				DisplayName: Dreadnought Chassis
+				Tooltip: +1 minion and +14% summon damage
+			}
+
+			DreadnoughtGreaves: {
+				DisplayName: Dreadnought Greaves
+				Tooltip: +8% summon damage and +10% movement speed
 			}
 
 			HeraldCap: {

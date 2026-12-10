@@ -56,7 +56,7 @@ foreach ($set in @(
 
 # A set that reads live state must GATE on being that subclass, or its bonus leaks to anyone
 # wearing it -- which would make it a generic stat block again.
-foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner", "IsActiveAdvancedSummoner", "IsActiveBeastTamer")) {
+foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveElementalist", "IsActiveEnergyGunner", "IsActiveAdvancedSummoner", "IsActiveBeastTamer", "IsActiveTechSummoner")) {
     if ($allArmor -notmatch "$gate\(\)") {
         throw "A state-reading subclass set must gate its bonus behind $gate()."
     }
@@ -141,7 +141,12 @@ foreach ($ladder in @(
     # The Beast Tamer's (2026-12-08, step 7 of D-053): the Wildstalker (a wolf-pelt hood with its ears
     # still on, a ragged coat, olive), the Alphahide (the tusked beast skull, hide, brown), the Primeval
     # (the skull crowned with antlers, its socket lit green, jade plate). The blood, the pack, the form.
-    @{ Sub = "Beast Tamer"; Sets = @("Wildstalker", "Alphahide", "Primeval") })) {
+    @{ Sub = "Beast Tamer"; Sets = @("Wildstalker", "Alphahide", "Primeval") },
+    # The Tech Summoner's (2026-12-10, step 6 of D-054): the Salvager (a welder's mask flipped down,
+    # hazard yellow, over a leather cap; a soot-leather rig), the Exoframe (the round optic with its
+    # visor, teal chitin), the Dreadnought (a war machine's box head with one red eye, gunmetal
+    # pauldrons). The scrap, the suit, the arsenal.
+    @{ Sub = "Tech Summoner"; Sets = @("Salvager", "Exoframe", "Dreadnought") })) {
     $rows = @($ladder.Sets | ForEach-Object { SetRow $_ })
     for ($i = 0; $i -lt $rows.Count; $i++) {
         for ($j = $i + 1; $j -lt $rows.Count; $j++) {
@@ -375,6 +380,45 @@ if ([regex]::Matches($alpha, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Cou
 if ([regex]::Matches($prime, 'AddIngredient\(ItemID\.BeetleHusk, \d+\)').Count -ne 3 -or [regex]::Matches($prime, 'AddIngredient<HydraScale>\(\d+\)').Count -ne 3) { throw "The Primeval comes after Golem: Beetle Husks and hydra scales." }
 if ($gen -notmatch "@\{n='Wildstalker';[^\n]*helm='deephood';\s*hopt='ears';" -or $gen -notmatch "'ears'\s+\{ Rows \`$m") { throw "The Wildstalker wears a hood with the wolf's ears still on (a deephood option that changes the silhouette)." }
 if ($gen -notmatch "@\{n='Primeval';[^\n]*helm='beastskull';\s*hopt='antlers';" -or $gen -notmatch "opt -eq 'antlers'") { throw "The Primeval wears the beast skull crowned with antlers." }
+
+# The Tech Summoner's ladder (2026-12-10, step 6 of D-054): each rung reaches a DIFFERENT part of
+# ASSEMBLE, gated on being the subclass. The Salvager is the SCRAP (the bar fills faster, the
+# pieces fly in from farther), the Exoframe the SUIT (thicker plates, a longer suit), the
+# Dreadnought the ARSENAL (two more drones out, the suit's weapon and turrets harder). The Exoframe
+# was the only rung until then: scrap and plates, any Summoner's.
+$salv = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\SalvagerSet.cs")
+$exo = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\ExoframeSet.cs")
+$dread = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\DreadnoughtSet.cs")
+foreach ($piece in @(@{ Src = $salv; Name = "SalvagerMask" }, @{ Src = $salv; Name = "SalvagerRig" }, @{ Src = $salv; Name = "SalvagerBoots" },
+                     @{ Src = $exo; Name = "ExoframeHelm" }, @{ Src = $exo; Name = "ExoframeChest" }, @{ Src = $exo; Name = "ExoframeGreaves" },
+                     @{ Src = $dread; Name = "DreadnoughtHelm" }, @{ Src = $dread; Name = "DreadnoughtChassis" }, @{ Src = $dread; Name = "DreadnoughtGreaves" })) {
+    if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*SummonerArmor") { throw "The Tech Summoner's ladder is missing $($piece.Name)." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+}
+foreach ($set in @(@{ Name = "Salvager"; Src = $salv }, @{ Name = "Exoframe"; Src = $exo }, @{ Name = "Dreadnought"; Src = $dread })) {
+    if ($set.Src -notmatch 'if \(!tech\.IsActiveTechSummoner\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Tech Summoner before it touches ASSEMBLE." }
+}
+if ($salv -notmatch 'tech\.AccScrapGainMult \*= 1\.25f;' -or $salv -notmatch 'tech\.AccMagnetMult \*= 1\.5f;' -or
+    $salv -notmatch 'player\.setBonus = "Scrap fills the bar 25% faster, and it flies to you from 50% farther";') {
+    throw "The Salvager is the scrap: the bar 25% faster, and the pieces fly in from 50% farther."
+}
+$techPlayer = Get-Content -Raw (Join-Path $repoRoot "Content\Players\TechSummonerPlayer.cs")
+if ($techPlayer -notmatch 'public float MagnetMult => \(targetingUplink \? AssembleRules\.UplinkMagnetMult : 1f\) \* AccMagnetMult;' -or $techPlayer -notmatch 'AccMagnetMult = 1f;') {
+    throw "The Salvager's magnet is read where the scrap flies (TechSummonerPlayer.MagnetMult), and reset every frame."
+}
+if ($exo -notmatch 'tech\.AccPlateBonus \+= 0\.20f;' -or $exo -notmatch 'tech\.AccSuitBonusTicks \+= 120;' -or $exo -match 'AccScrapGainMult' -or
+    $exo -notmatch 'player\.setBonus = "The suit''s plates are 20% thicker, and it lasts 2 seconds longer";') {
+    throw "The Exoframe is the suit: plates 20% thicker and 2 seconds longer (the scrap is the Salvager's)."
+}
+if ($dread -notmatch 'player\.maxMinions \+= 2;' -or $dread -notmatch 'tech\.AccSuitDamage \+= 0\.15f;' -or
+    $dread -notmatch 'player\.setBonus = "\+2 minion slots, and the suit''s weapon and its turrets hit 15% harder";') {
+    throw "The Dreadnought is the arsenal: two more slots, the suit's weapon and turrets 15% harder."
+}
+if ([regex]::Matches($salv, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Count -ne 3 -or [regex]::Matches($salv, 'AddIngredient<DamagedCircuit>\(\d+\)').Count -ne 3) { throw "The Salvager is forged early in hardmode: the first bars the Wall opens and damaged circuits." }
+if ([regex]::Matches($exo, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Count -ne 3) { throw "The Exoframe comes after the mechanical bosses: chlorophyte." }
+if ([regex]::Matches($dread, 'AddIngredient\(ItemID\.BeetleHusk, \d+\)').Count -ne 3 -or [regex]::Matches($dread, 'AddIngredient<NullsteelBar>\(\d+\)').Count -ne 3) { throw "The Dreadnought comes after Golem: Beetle Husks and Nullsteel." }
+if ($gen -notmatch "@\{n='Salvager';[^\n]*helm='weldmask';" -or $gen -notmatch "    'weldmask' \{") { throw "The Salvager wears the welder's mask (a family of its own in the generator)." }
+if ($gen -notmatch "@\{n='Dreadnought';[^\n]*helm='mechhead';" -or $gen -notmatch "    'mechhead' \{") { throw "The Dreadnought wears the machine's head (a family of its own in the generator)." }
 
 Write-Host "Subclass armor source smoke test passed."
 

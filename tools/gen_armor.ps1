@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 46 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the 48 armour sets ON THE PLAYER, at Terraria's pixel scale.
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -31,7 +31,7 @@ Initialize-VanillaMasks $repoRoot
 # NOTE: hashtable keys are case-insensitive in PowerShell -- H (class) and h (highlight) would collide, hence hc/cc/lc.
 # helm families: greathelm crownhelm wingedhelm demonhorn coif deephood (opt ... horns) diadem (opt band, halo) flamecrest
 #                optic brimhat beastskull ritualmask wizardhat witchhat turban elementcrown huntercap hawkhelm
-#                tricorne marshalhat goggles fusionhelm heraldcap sunburst
+#                tricorne marshalhat goggles fusionhelm heraldcap sunburst weldmask mechhead
 # chest families: pauldronplate bracedplate chitin corearmor chainmail aegis robeflow mantle
 #                 tatters cape rig duster coilrig
 # legs families:  tassets spurred wraps techgreaves robehem
@@ -85,7 +85,9 @@ $sets = @(
  @{n='Herald';       hc='HeraldCap';        cc='HeraldMantle';      lc='HeraldBoots';         helm='heraldcap';  hopt='';        chest='mantle';        legs='wraps';       m='2E4A86';k='1C2E5A';b='D8C8A0';s='0C1630';h='5A7AC0';a='F0D060';o='080E1E'},
  @{n='LegionRegalia';hc='LegionRegaliaHood';cc='LegionRegaliaChest';lc='LegionRegaliaLeggings';helm='ritualmask';hopt='';        chest='cape';   ctorso='robe';   legs='robehem';     m='4A2A6A';k='2E1844';b='A88C40';s='140A1E';h='8A5EB0';a='F0C040';o='0A0612'},
  @{n='Ascendant';    hc='AscendantCrown';   cc='AscendantRobe';     lc='AscendantLeggings';   helm='sunburst';   hopt='';        chest='robeflow';      legs='robehem';     m='E8E0D0';k='B0A48A';b='D0A040';s='4A4030';h='FFFFFF';a='FFE890';o='1E1A12'},
- @{n='Exoframe';     hc='ExoframeHelm';     cc='ExoframeChest';     lc='ExoframeGreaves';     helm='optic';      hopt='visor';   chest='chitin';        legs='techgreaves'; m='2A5A54';k='183A36';b='A8B49C';s='0A1A18';h='60A89E';a='A0FF60';o='041210'}
+ @{n='Salvager';     hc='SalvagerMask';     cc='SalvagerRig';       lc='SalvagerBoots';       helm='weldmask';   hopt='';        chest='rig';           legs='wraps';       m='C89A28';k='8A6414';b='5A4636';s='2A1E06';h='F0CC60';a='58D0FF';o='140E04'},   # the Tech Summoner's first rung (2026-12-10): a welder's mask flipped down, hazard yellow and scorched, the arc's blue in its lens, a soot-leather rig
+ @{n='Exoframe';     hc='ExoframeHelm';     cc='ExoframeChest';     lc='ExoframeGreaves';     helm='optic';      hopt='visor';   chest='chitin';        legs='techgreaves'; m='2A5A54';k='183A36';b='A8B49C';s='0A1A18';h='60A89E';a='A0FF60';o='041210'},
+ @{n='Dreadnought';  hc='DreadnoughtHelm';  cc='DreadnoughtChassis';lc='DreadnoughtGreaves';  helm='mechhead';   hopt='';        chest='pauldronplate'; legs='tassets';     m='3C4458';k='262C3C';b='A8B0BC';s='0E1018';h='7480A0';a='FF4A3A';o='080A10'}    # the Tech Summoner's last rung (2026-12-10): a war machine's box head, one red eye in a dark slot, gunmetal plate
 )
 
 # ---- palette: the set's seven seeds become the tones the families paint with ----------------
@@ -418,6 +420,39 @@ function DrawHelm($g,$fam,$opt,$dy){
       Line $g @(@(12,3),@(12,2)) 'A' $dy; Put $g 12 (1+$dy) 'A1'
       Line $g @(@(6,4),@(5,3)) 'A' $dy; Put $g 4 (2+$dy) 'A1'                                    # the outer rays lean out
       Line $g @(@(14,4),@(15,3)) 'A' $dy; Put $g 16 (2+$dy) 'A1'
+    }
+    'weldmask' {
+      # THE SALVAGER'S MASK (Salvager, the Tech Summoner's first rung, 2026-12-10): a welder's mask
+      # flipped down -- a flat shield standing out past the face, its chin jutting forward, one dark
+      # lens across it with the arc's blue caught in it, the hinge bolt at the temple -- over a
+      # leather cap snug to the crown. Not the Coilwright's goggles (a cap and two lenses), not a
+      # closed helm: the scrapyard.
+      $cap=NewMask; Rows $cap @(@(4,7,11),@(5,6,11),@(6,5,11),@(7,5,11),@(8,5,10),@(9,5,10),@(10,5,10),@(11,5,10),@(12,6,10)) $dy   # down over the nape
+      PaintPlate $g $cap 'B' 'B1' 'B0' 'O' 'S' 'W'                                              # the leather cap
+      $m=NewMask; Rows $m @(@(5,12,15),@(6,12,16),@(7,12,16),@(8,11,16),@(9,11,17),@(10,11,17),@(11,11,17),@(12,11,17),@(13,12,17),@(14,13,16)) $dy
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'                                                  # the shield, down over the face
+      Fill $g 13 (9+$dy) 16 (10+$dy) 'S'; Put $g 12 (9+$dy) 'K'; Put $g 12 (10+$dy) 'K'          # the dark lens...
+      Put $g 14 (9+$dy) 'A'; Put $g 15 (9+$dy) 'A1'; Put $g 13 (10+$dy) 'A0'                      # ...the arc's blue caught in it
+      Fill $g 12 (11+$dy) 16 (11+$dy) 'K'                                                       # the lens's frame, under it
+      Put $g 11 (9+$dy) 'B1'; Put $g 11 (10+$dy) 'B0'                                           # the hinge bolt at the temple
+      Put $g 14 (13+$dy) 'K'; Put $g 16 (13+$dy) 'K'                                            # the breathing slots in the chin
+    }
+    'mechhead' {
+      # THE DREADNOUGHT'S HEAD (Dreadnought, the Tech Summoner's last rung, 2026-12-10): a war
+      # machine's head -- a box wider than the skull with a flat top, one red eye burning in a dark
+      # slot across the front, a steel grille for a jaw, a sensor fin on the crown and an exhaust
+      # stub at the back. Not the Reactor's optic (a round lens), not a knight's greathelm (a visor
+      # slit): the machine.
+      $m=NewMask; Rows $m @(@(4,6,15),@(5,5,16),@(6,4,16),@(7,4,16),@(8,4,16),@(9,4,16),@(10,4,16),@(11,4,16),@(12,5,16),@(13,6,16),@(14,7,15)) $dy
+      PaintPlate $g $m 'M' 'H' 'K' 'O' 'S' 'W'
+      Fill $g 10 (7+$dy) 16 (7+$dy) 'H'                                                         # the brow over the slot
+      Fill $g 10 (8+$dy) 16 (9+$dy) 'S'                                                         # the eye slot
+      Put $g 13 (8+$dy) 'A0'; Put $g 14 (8+$dy) 'A'; Put $g 15 (8+$dy) 'A1'; Put $g 14 (9+$dy) 'A0'   # the red eye, burning forward
+      Fill $g 12 (11+$dy) 16 (12+$dy) 'B'; Put $g 12 (11+$dy) 'B1'                              # the steel jaw...
+      Put $g 13 (12+$dy) 'K'; Put $g 15 (12+$dy) 'K'; Put $g 14 (11+$dy) 'B0'                    # ...its grille
+      Fill $g 9 (3+$dy) 12 (3+$dy) 'B'; Put $g 10 (2+$dy) 'B1'; Put $g 12 (3+$dy) 'B0'           # the sensor fin on the crown
+      Put $g 6 (3+$dy) 'B0'; Put $g 6 (2+$dy) 'B'; Put $g 7 (3+$dy) 'K'                         # the exhaust stub at the back, standing on the crown
+      Fill $g 5 (9+$dy) 6 (10+$dy) 'K'; Put $g 5 (9+$dy) 'B0'                                   # the vent over the ear
     }
   }
 }

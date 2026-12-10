@@ -130,6 +130,12 @@
   full bar as the suit runs out puts it on again at once. The old Tech nodes and COMBAT PROTOCOL
   hand their points back. The Tech affinity and the Tech Summoner's milestones give the summons
   ARMOR PENETRATION now, not crit (summons never land a crit).
+- THREE ARMOURS for the Tech Summoner, their set bonus only for one: the SALVAGER (early
+  hardmode, a welder's mask: the bar fills 25% faster and the scrap flies in from 50% farther),
+  the EXOFRAME remade (after the mechanical bosses: the plates 20% thicker and the suit 2 seconds
+  longer; its pieces now the middle rung's -- 10/14/10 defense, summon damage and whip speed) and
+  the DREADNOUGHT (after Golem, a war machine's head: two more slots, and the suit's weapon and
+  its turrets hit 15% harder).
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

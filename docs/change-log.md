@@ -17,6 +17,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 6: las tres armaduras (D-054)
+
+- Objetivo: una armadura por parte del oficio, con el bono solo para el Tech Summoner.
+- Archivos principales: `Content/Items/Armor/SalvagerSet.cs` y `DreadnoughtSet.cs` (nuevos),
+  `ExoframeSet.cs`, `Content/Players/TechSummonerPlayer.cs` (`AccMagnetMult`), `tools/gen_armor.ps1`
+  (cabezas `weldmask` y `mechhead`), sus PNG, `en-US.hjson` y tres pruebas de armaduras.
+- Cambios: Salvager (inicio de hardmode: chatarra +25 % y el imán +50 %), Exoframe rehecho (tras
+  los mecánicos: placas +20 % y el traje 2 s más; piezas del peldaño del medio) y Dreadnought (tras
+  Golem: +2 huecos, arma y torretas +15 %). Detalle: `docs/tech-summoner-assemble.md` §9, paso 6.
+- Verificacion: compila sin avisos nuevos; 198/198 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: ver las dos cabezas nuevas en movimiento.
+
 ## 2026-12-10 - Tech Summoner, paso 5: la rama Tech (D-054)
 
 - Objetivo: la rama del árbol escrita hasta la keystone, alrededor de la chatarra y el traje.

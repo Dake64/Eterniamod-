@@ -141,13 +141,14 @@ namespace Eternia.Content.Players
         public bool RapidCycling => rapidCycling;
         public bool TurretServos => turretServos;
         public float RetortMult => reactiveArmor ? AssembleRules.ReactiveRetortMult : 1f;
-        public float MagnetMult => targetingUplink ? AssembleRules.UplinkMagnetMult : 1f;
+        public float MagnetMult => (targetingUplink ? AssembleRules.UplinkMagnetMult : 1f) * AccMagnetMult;
 
         // --- Gear hooks (reset every frame; the gear re-applies them) ----------------------------
         // Scrap: each piece fills more. Plates: thicker (+share). Suit: holds longer (ticks). Rest:
         // the key rests less (ticks, never under AssembleRules.MinRestTicks). Weapon: the suit's
-        // weapon hits harder (+share).
+        // weapon hits harder (+share). Magnet: scrap flies to you from farther (x, the Salvager set).
         public float AccScrapGainMult = 1f;
+        public float AccMagnetMult = 1f;
         public float AccPlateBonus;
         public int AccSuitBonusTicks;
         public int AccRestCutTicks;
@@ -156,6 +157,7 @@ namespace Eternia.Content.Players
         public override void ResetEffects()
         {
             AccScrapGainMult = 1f;
+            AccMagnetMult = 1f;
             AccPlateBonus = 0f;
             AccSuitBonusTicks = 0;
             AccRestCutTicks = 0;

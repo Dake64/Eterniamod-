@@ -304,3 +304,24 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
 - **Pruebas:** `tests/TechBranchSourceSmokeTest.ps1` (nueva) comprueba cada carta contra el código y
   sus cifras contra `AssembleRules`, la keystone, la devolución y que no quede crítico; las del
   árbol cuentan 57 nodos de Invocador.
+
+### Paso 6 — Las tres armaduras (2026-12-10)
+
+- **Una por parte del oficio**, con el bono de set solo para el Tech Summoner (`IsActiveTechSummoner`);
+  las piezas dan poder de Invocador a cualquiera (huecos, daño, velocidad de látigo), con las cifras
+  de los otros dos Invocadores en cada peldaño.
+
+  | Set | Etapa | Materiales | Bono de set | Piezas (defensa) |
+  |---|---|---|---|---|
+  | **Salvager** | inicio de hardmode (Pink) | Adamantita/Titanio, Damaged Circuit, Almas de la Noche | la barra se llena un 25 % más rápido y la chatarra vuela hacia ti desde un 50 % más lejos | 6 / 9 / 7 |
+  | **Exoframe** (rehecho) | tras los mecánicos (Yellow) | Clorofita y piezas de dron | placas un 20 % más gruesas y el traje dura 2 s más | 10 / 14 / 10 |
+  | **Dreadnought** | tras Golem (Cyan) | Caparazón de escarabajo, Nullsteel, Almas del Miedo | +2 huecos; el arma del traje y sus torretas, un 15 % más fuertes | 11 / 15 / 11 |
+
+- **El Exoframe** era el único set: chatarra +60 % y placas +20 % para cualquier Invocador, con
+  12/16/12 de defensa. La chatarra pasa al Salvager; sus piezas bajan a las del peldaño del medio
+  (Alphahide, Legion Regalia) y el casco da daño en vez de defensa.
+- **Gancho nuevo:** `AccMagnetMult` (el imán de la chatarra; se multiplica con Targeting Uplink).
+- **Arte** (`tools/gen_armor.ps1`, dos cabezas nuevas): la máscara de soldador (`weldmask`) y la
+  cabeza de máquina (`mechhead`). El Exoframe conserva su dibujo.
+- **Pruebas:** la escalera Tech en `SubclassArmorSourceSmokeTest` (bonos, puerta, recetas, cabezas)
+  y los recuentos de `ArmorSpriteQualitySourceSmokeTest` (48 sets, 144 iconos).
