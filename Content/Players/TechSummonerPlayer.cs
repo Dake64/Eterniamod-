@@ -9,6 +9,7 @@ using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Souls;
@@ -28,7 +29,9 @@ namespace Eternia.Content.Players
     // whoever strikes you, the Rail's is heavy, the Missile's bursts and throws back all around you,
     // the Omega's thick and quick. From Plantera your second kind of drone rides the suit as a turret
     // that fires on its own; from the Moon Lord every kind does, each with its armour's gift (the
-    // tiers, AssembleRules). It ends when its time runs out, when the
+    // tiers, AssembleRules). The Tech branch turns the scrap, the plates, the suit, its weapon and its
+    // turrets, and its summit, ENDLESS ASSEMBLY, puts the suit on again when it runs out on a full bar
+    // (ApplyBranch). It ends when its time runs out, when the
     // plates break (the drones fall, sparking, and reboot) or on the key again. Then the key rests.
     //
     // Until 2026-12-09 the bar was a POWER CORE that charged by itself and, full, gave damage and
@@ -86,8 +89,8 @@ namespace Eternia.Content.Players
         public bool Suited => SuitTimer > 0;
 
         // Scrap is picked up by an active Tech Summoner who is not wearing the suit -- or who wears
-        // the Repeater's, which reloads on the move.
-        public bool CanCollectScrap => IsActiveTechSummoner() && (!Suited || Wears(SuitKind.Repeater));
+        // the Repeater's, which reloads on the move, or holds ENDLESS ASSEMBLY.
+        public bool CanCollectScrap => IsActiveTechSummoner() && (!Suited || Wears(SuitKind.Repeater) || endlessAssembly);
 
         // What the key rests once the suit comes off (set when it goes on).
         private int restTicks;
@@ -103,6 +106,42 @@ namespace Eternia.Content.Players
         private bool platesBroke;
 
         private int hintCooldown;
+
+        // --- The Tech branch, read every frame (ApplyBranch; the numbers are AssembleRules') ---------
+        private bool salvageProtocol;
+        private bool targetingUplink;
+        private int branchSlots;      // Spare Chassis, Hangar Bay, Assembly Line, Grand Hangar
+        private bool reinforcedPlating;
+        private bool calibratedArms;
+        private bool extendedFrame;
+        private bool fieldRepairs;
+        private bool quickRelease;
+        private bool turretServos;
+        private bool rapidCycling;
+        private bool reactiveArmor;
+        private bool selfRepair;
+        private bool fullLoad;
+        private bool steadyArms;
+        private bool scrapFurnace;
+        private bool finalPlate;
+        private bool endlessAssembly;
+
+        // The Tech keystone's name, from the registry (so the tree and the effect never disagree).
+        private static readonly string EndlessAssemblyNode = PassiveRegistry.KeystoneName("Tech");
+
+        // This suit: the seconds the Scrap Furnace added, whether the Final Plate was spent, and how
+        // many times ENDLESS ASSEMBLY put the suit back on since the key did.
+        private int furnaceTicks;
+        private bool finalPlateUsed;
+        private bool finalPlateNow;
+        private int assemblyChains;
+
+        // What the branch turns, for the drones, the scrap and the weapon.
+        public bool Uplink => targetingUplink;
+        public bool RapidCycling => rapidCycling;
+        public bool TurretServos => turretServos;
+        public float RetortMult => reactiveArmor ? AssembleRules.ReactiveRetortMult : 1f;
+        public float MagnetMult => targetingUplink ? AssembleRules.UplinkMagnetMult : 1f;
 
         // --- Gear hooks (reset every frame; the gear re-applies them) ----------------------------
         // Scrap: each piece fills more. Plates: thicker (+share). Suit: holds longer (ticks). Rest:
@@ -123,17 +162,51 @@ namespace Eternia.Content.Players
             AccSuitDamage = 0f;
         }
 
-        // What the suit's weapon is multiplied by: the gear and the world's tier, and two old nodes
-        // until the branch is written (step 5): War Machine and Nanoswarm.
+        // What the suit's weapon is multiplied by: the gear and the world's tier, Calibrated Arms, and
+        // Steady Arms while the plates hold over half. (War Machine and Nanoswarm, two old nodes, did
+        // it until 2026-12-10.)
         public float SuitDamageMult =>
             1f + AccSuitDamage +
-            (HasTech("War Machine") ? 0.20f : 0f) +
-            (HasTech("Nanoswarm") ? 0.25f : 0f);
+            (calibratedArms ? AssembleRules.CalibratedDamage : 0f) +
+            (steadyArms && Plates * 2 > MaxPlates ? AssembleRules.SteadyArmsDamage : 0f);
+
+        // THE TECH BRANCH: each node's turn of the scrap, the plates, the suit, its weapon or its
+        // turrets (their plain Summoner share is in EterniaStatsPlayer). Read on every client, but only
+        // the owner's holds the passives: a remote copy reads them all off, and it decides nothing.
+        private void ApplyBranch()
+        {
+            bool on = IsActiveTechSummoner();
+
+            salvageProtocol = on && HasTech("Salvage Protocol");
+            targetingUplink = on && HasTech("Targeting Uplink");
+            branchSlots = !on ? 0 : AssembleRules.BranchSlot *
+                ((HasTech("Spare Chassis") ? 1 : 0) + (HasTech("Hangar Bay") ? 1 : 0) +
+                 (HasTech("Assembly Line") ? 1 : 0) + (HasTech("Grand Hangar") ? 1 : 0));
+            reinforcedPlating = on && HasTech("Reinforced Plating");
+            calibratedArms = on && HasTech("Calibrated Arms");
+            extendedFrame = on && HasTech("Extended Frame");
+            fieldRepairs = on && HasTech("Field Repairs");
+            quickRelease = on && HasTech("Quick Release");
+            turretServos = on && HasTech("Turret Servos");
+            rapidCycling = on && HasTech("Rapid Cycling");
+            reactiveArmor = on && HasTech("Reactive Armor");
+            selfRepair = on && HasTech("Self-Repair");
+            fullLoad = on && HasTech("Full Load");
+            steadyArms = on && HasTech("Steady Arms");
+            scrapFurnace = on && HasTech("Scrap Furnace");
+            finalPlate = on && HasTech("Final Plate");
+            endlessAssembly = on && HasTech(EndlessAssemblyNode);
+        }
 
         // Each suit's armour moves you its own way: the Scout's light (faster, higher jumps), the Rail's
         // heavy (slower), the Omega's quick. Every armour you wear adds its own.
         public override void PostUpdateEquips()
         {
+            ApplyBranch();
+
+            // Spare Chassis, Hangar Bay, Assembly Line and Grand Hangar: the subclass's own four slots.
+            Player.maxMinions += branchSlots;
+
             if (!Suited)
             {
                 return;
@@ -153,10 +226,11 @@ namespace Eternia.Content.Players
             }
         }
 
-        // The plates' share from every armour you wear (never under a fifth of the base).
+        // The plates' share from every armour you wear and Reinforced Plating (never under a fifth of
+        // the base).
         private float WornPlateMult()
         {
-            float bonus = AccPlateBonus;
+            float bonus = AccPlateBonus + (reinforcedPlating ? AssembleRules.ReinforcedPlates : 0f);
 
             for (int k = (int)SuitKind.Scout; k <= (int)SuitKind.Omega; k++)
             {
@@ -218,9 +292,27 @@ namespace Eternia.Content.Players
 
             SuitWeapon.Update(Player, this);
 
+            // Self-Repair: the plates mend a share of their strength every second.
+            if (selfRepair && SuitTimer % 60 == 0 && Plates < MaxPlates)
+            {
+                Plates = Math.Min(MaxPlates, Plates + Math.Max(1, (int)(MaxPlates * AssembleRules.SelfRepairPerSecond)));
+            }
+
             if (SuitTimer <= 0 || !AnyDocked())
             {
+                // ENDLESS ASSEMBLY: run out on the clock with the bar full, and the drones go on again
+                // at once, without resting (AssembleRules.EndlessAssemblyChains times).
+                bool goesOn = SuitTimer <= 0 && endlessAssembly && Scrap >= MaxScrap &&
+                    assemblyChains < AssembleRules.EndlessAssemblyChains;
+
                 EndSuit(broken: false);
+
+                if (goesOn && Assemble(Player.GetModPlayer<SkillPlayer>()))
+                {
+                    assemblyChains++;
+                    CombatText.NewText(Player.Hitbox, AssembleRules.SuitColor(Suit), "THE ASSEMBLY GOES ON!", true);
+                }
+
                 return;
             }
 
@@ -265,6 +357,9 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // The key's suit starts ENDLESS ASSEMBLY's count over.
+            assemblyChains = 0;
+
             if (!Assemble(skill))
             {
                 Hint("No drone is out: deploy one first");
@@ -300,15 +395,22 @@ namespace Eternia.Content.Players
             Array.Clear(TurretTimer, 0, TurretTimer.Length);
             drones.Sort((a, b) => BodyOrder(a).CompareTo(BodyOrder(b)));
 
-            // Overclocked Core (an old node, until step 5): the suit holds three seconds longer.
-            int duration = AssembleRules.DurationTicks(tier) + (HasTech("Overclocked Core") ? 180 : 0) + AccSuitBonusTicks;
-            restTicks = Math.Max(AssembleRules.MinRestTicks, AssembleRules.RestTicks(tier) - AccRestCutTicks);
+            // Extended Frame holds the suit longer; Quick Release rests the key less. (Overclocked Core,
+            // an old node, held it three seconds longer until 2026-12-10.)
+            int duration = AssembleRules.DurationTicks(tier) + (extendedFrame ? AssembleRules.ExtendedFrameTicks : 0) + AccSuitBonusTicks;
+            restTicks = Math.Max(AssembleRules.MinRestTicks, AssembleRules.RestTicks(tier) - AccRestCutTicks -
+                (quickRelease ? AssembleRules.QuickReleaseTicks : 0));
 
             SuitTimer = duration;
             SuitDuration = duration;
             MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, WornPlateMult());
             Plates = MaxPlates;
-            Scrap = 0f;
+
+            // Full Load: a fifth of the bar stays.
+            Scrap = fullLoad ? MaxScrap * AssembleRules.FullLoadScrap : 0f;
+            furnaceTicks = 0;
+            finalPlateUsed = false;
+            finalPlateNow = false;
             platesBroke = false;
             platesTakeWhole = false;
             WeaponTimer = 0;
@@ -356,9 +458,12 @@ namespace Eternia.Content.Players
             TurretGiftsOn = false;
             Player.GetModPlayer<SkillPlayer>().SetCooldown(restTicks);
 
+            // Field Repairs: broken, the drones reboot sooner.
+            int reboot = !broken ? 0 : fieldRepairs ? AssembleRules.FieldRepairRebootTicks : AssembleRules.RebootTicks;
+
             foreach (DroneMinion drone in DockedDrones())
             {
-                drone.EndDock(broken ? AssembleRules.RebootTicks : 0);
+                drone.EndDock(reboot);
             }
 
             if (broken)
@@ -392,6 +497,7 @@ namespace Eternia.Content.Players
             // A free dodge (a Black Belt) after the last hit left these set: start clean.
             platesTakeWhole = false;
             platesGiveWay = false;
+            finalPlateNow = false;
 
             if (Player.whoAmI != Main.myPlayer || !Suited || Plates <= 0)
             {
@@ -406,6 +512,15 @@ namespace Eternia.Content.Players
             if (Plates >= info.Damage)
             {
                 platesTakeWhole = true;
+                return;
+            }
+
+            // The Final Plate: once each suit, the blow that would break them is taken whole, and they
+            // hold at 1.
+            if (finalPlate && !finalPlateUsed)
+            {
+                platesTakeWhole = true;
+                finalPlateNow = true;
                 return;
             }
 
@@ -444,6 +559,14 @@ namespace Eternia.Content.Players
 
             platesTakeWhole = false;
             Plates -= info.Damage;
+
+            if (finalPlateNow)
+            {
+                finalPlateNow = false;
+                finalPlateUsed = true;
+                Plates = 1;
+                CombatText.NewText(Player.Hitbox, new Color(255, 200, 120), "FINAL PLATE!", true);
+            }
 
             SuitWeapon.Retort(Player, this, lastAttacker);
             lastAttacker = -1;
@@ -488,9 +611,26 @@ namespace Eternia.Content.Players
         // the drones on you are your weapon, not your scavengers.
         public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
         {
+            bool suitShot = Suited && IsSuitShot(proj);
+
+            // The Scrap Furnace: a foe the suit's weapon kills holds the suit a second longer.
+            if (Player.whoAmI == Main.myPlayer && suitShot && scrapFurnace && target.life <= 0 && !target.friendly &&
+                furnaceTicks < AssembleRules.FurnaceMaxTicks)
+            {
+                furnaceTicks += AssembleRules.FurnaceTicks;
+                SuitTimer += AssembleRules.FurnaceTicks;
+                SuitDuration += AssembleRules.FurnaceTicks;
+
+                foreach (DroneMinion drone in DockedDrones())
+                {
+                    drone.ExtendDock(AssembleRules.FurnaceTicks);
+                }
+            }
+
             bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() ||
                 (proj.type == ModContent.ProjectileType<DroneMissile>() && proj.ai[0] == 0f) ||
-                (Suited && Wears(SuitKind.Repeater) && proj.type == ModContent.ProjectileType<SuitBolt>());
+                (suitShot && Wears(SuitKind.Repeater) && proj.type == ModContent.ProjectileType<SuitBolt>()) ||
+                (suitShot && endlessAssembly);
 
             if (Player.whoAmI != Main.myPlayer || !CanCollectScrap || !scrapShot ||
                 target.friendly || target.lifeMax <= 5 || target.SpawnedFromStatue || target.type == NPCID.TargetDummy)
@@ -507,11 +647,11 @@ namespace Eternia.Content.Players
             }
         }
 
-        // A piece picked up (ScrapSystem). Tech Protocol (an old node, until step 5): half again as
-        // much.
+        // A piece picked up (ScrapSystem). Salvage Protocol: a quarter more. (Tech Protocol, an old node,
+        // gave half again until 2026-12-10.)
         public void CollectScrap()
         {
-            float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (HasTech("Tech Protocol") ? 1.5f : 1f) *
+            float gain = AssembleRules.ScrapPerPiece * AccScrapGainMult * (salvageProtocol ? 1f + AssembleRules.SalvageScrapBonus : 1f) *
                 (Suited && Wears(SuitKind.Repeater) ? AssembleRules.RepeaterScrapMult : 1f);
             bool wasFull = Scrap >= MaxScrap;
 
@@ -596,6 +736,14 @@ namespace Eternia.Content.Players
             CombatText.NewText(Player.Hitbox, new Color(220, 210, 140), text);
             hintCooldown = 120;
         }
+
+        // A shot of the suit's weapon or of its turrets.
+        private static bool IsSuitShot(Projectile proj) =>
+            proj.type == ModContent.ProjectileType<SuitBolt>() ||
+            proj.type == ModContent.ProjectileType<TeslaArc>() ||
+            proj.type == ModContent.ProjectileType<PlasmaOrb>() ||
+            proj.type == ModContent.ProjectileType<RailBeam>() ||
+            (proj.type == ModContent.ProjectileType<DroneMissile>() && (int)proj.ai[0] == (int)SuitKind.Missile);
 
         private bool HasTech(string node)
         {

@@ -37,8 +37,8 @@ if ($player -match "PowerCore|OverdriveTimer|statDefense") {
 if ($player -notmatch "public override void OnHitNPCWithProj" -or
     $player -notmatch "ProjectileType<DroneLaser>\(\)" -or
     $player -notmatch "ScrapSystem\.Drop\(" -or
-    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && \(!Suited \|\| Wears\(SuitKind\.Repeater\)\)") {
-    throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit (or in the Repeater's)."
+    $player -notmatch "CanCollectScrap => IsActiveTechSummoner\(\) && \(!Suited \|\| Wears\(SuitKind\.Repeater\) \|\| endlessAssembly\)") {
+    throw "The drones' bolts should knock scrap off what they hit (ScrapSystem.Drop), only for an active Tech Summoner out of the suit (or in the Repeater's, or with ENDLESS ASSEMBLY)."
 }
 
 # The scrap is the engineer's alone: it lives on their client and never travels the network.
@@ -88,8 +88,8 @@ if ($player -notmatch "SuitFiring = Player\.controlUseItem && !Player\.mouseInte
     throw "While suited, the click fires the suit's weapon and the item in hand waits."
 }
 
-# The old Tech nodes still pay, on the new mechanic, until the branch is rewritten (step 5).
-foreach ($node in @("Tech Protocol", "War Machine", "Overclocked Core", "Nanoswarm")) {
+# The Tech branch (step 5) turns the scrap and the suit (TechBranchSourceSmokeTest pins all 19).
+foreach ($node in @("Salvage Protocol", "Calibrated Arms", "Extended Frame", "Steady Arms")) {
     if ($player -notmatch "HasTech\(`"$node`"\)") {
         throw "Tech node '$node' should shape the scrap or the suit."
     }
@@ -193,8 +193,8 @@ if ($droneBase -notmatch "ShotCooldown" -or $droneBase -notmatch "ShotType" -or
 }
 
 # Drone passives read at runtime.
-if ($droneBase -notmatch "Combat AI" -or $droneBase -notmatch "Targeting Array") {
-    throw "Combat AI (fire rate) and Targeting Array (range) should shape the drones."
+if ($droneBase -notmatch "RapidCycling" -or $droneBase -notmatch "\.Uplink") {
+    throw "Rapid Cycling (fire rate) and Targeting Uplink (range) should shape the drones."
 }
 
 $laser = Read-File "Content\Projectiles\Summoner\DroneLaser.cs"

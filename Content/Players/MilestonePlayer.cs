@@ -123,7 +123,8 @@ namespace Eternia.Content.Players
                     Player.GetDamage(DamageClass.Summon) += m * 0.02f;
                     break;
                 case "Tech Summoner":
-                    Player.GetCritChance(DamageClass.Summon) += m * 3f;
+                    // Armor penetration, not crit (2026-12-10): summons never land a crit.
+                    Player.GetArmorPenetration(DamageClass.Summon) += m * 2;
                     Player.GetDamage(DamageClass.Summon) += m * 0.02f;
                     break;
                 case "Necromancer":
@@ -161,7 +162,7 @@ namespace Eternia.Content.Players
                 "Arcane Bard" => "magic + mobility",
                 "Beast Tamer" => "summon damage",
                 "Advanced Summoner" => "summon speed",
-                "Tech Summoner" => "summon crit",
+                "Tech Summoner" => "summon armor pen.",
                 "Necromancer" => "magic + the undead",
                 _ => "class power"
             };

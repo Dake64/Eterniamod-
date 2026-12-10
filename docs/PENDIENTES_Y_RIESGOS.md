@@ -188,7 +188,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   cuerpo un enemigo las placas estallen y alejen a todo lo de alrededor. Los ESCALONES (paso 4), con
   `/` o un mundo tras Plantera y tras el Moon Lord y dos o más tipos de dron fuera: "ASSEMBLE: X
   +1!" y una torreta que dispara sola desde su dron (sin atravesar paredes); tras el Moon Lord,
-  "+N", todas las torretas y que se noten sus armaduras (velocidad, placas, respuestas). Mirar, traje por traje (con
+  "+N", todas las torretas y que se noten sus armaduras (velocidad, placas, respuestas). La RAMA
+  (paso 5): que un personaje con nodos Tech viejos recupere sus puntos al cargar; comprar nodos y
+  ver cada efecto (los huecos en la hoja del Alma, las placas más gruesas, "FINAL PLATE!", "THE
+  ASSEMBLY GOES ON!" con la keystone y la barra llena al acabar el traje). Mirar, traje por traje (con
   varios drones del mismo tipo fuera; el traje es el del tipo que más tienes): que el arma salga
   del brazo hacia el cursor y el dron del brazo apunte; el Scout tuerce un poco; la minigun acelera
   al mantener y frena al soltar; el arco Tesla salta y electrifica; la bola de plasma estalla al
@@ -202,6 +205,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   `DroneLaser` no tiene `ProjectileID.Sets.MinionShot`, así que la marca de un látigo VANILLA no
   les suma (los del traje sí la tienen). Los látigos del mod no marcan: su "TagDamage" solo suma a
   su propio latigazo. Decidirlo en el paso 8 (el balance de los látigos).
+- **P3 · Queda crítico de invocación falso en la rama Shadow** (visto 2026-12-10, paso 5 del Tech
+  Summoner): "Wraith Form" da +8 % de crítico de invocación y los esbirros no hacen críticos. Es del
+  Necromancer (subclase a medias); arreglarlo cuando se rehaga su rama.
 - **P3 · La WILD HUNT no hace nada contra un jefe solo** (2026-12-09, visto en la simulación): durante
   la forma no muere ninguna presa, así que no se repite. Es la keystone de las multitudes y de los
   jefes con esbirros. Si el dueño quiere que también pese contra un jefe solo, hay que darle otro

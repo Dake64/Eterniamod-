@@ -80,7 +80,8 @@ namespace Eternia.Content.Tech
             var tech = player.GetModPlayer<TechSummonerPlayer>();
             bool collecting = player.active && !player.dead && tech.CanCollectScrap;
             Rectangle body = player.Hitbox;
-            float magnet = AssembleRules.MagnetRange * AssembleRules.MagnetRange;
+            float reach = AssembleRules.MagnetRange * tech.MagnetMult;
+            float magnet = reach * reach;
 
             for (int i = pieces.Count - 1; i >= 0; i--)
             {

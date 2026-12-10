@@ -13,7 +13,7 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, y el Energy
   Gunner, el Advanced Summoner y el Beast Tamer TERMINADOS (sin jugar), y el Tech Summoner a medio
-  rehacer (pasos 1 a 4 de 10). CHANGELOG en las dos
+  rehacer (pasos 1 a 5 de 10). CHANGELOG en las dos
   descripciones y `changelog.txt` (Workshop: 7894 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
@@ -178,6 +178,9 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      que dispara sola; tras el Moon Lord, todos los tipos, cada uno con su armadura. **Siguiente:
      el paso 5**, la rama Tech (19 nodos y la keystone; devolver los 11 viejos; quitar el falso
      crítico de invocación, también en `MilestonePlayer`).
+   - **Paso 5 hecho (2026-12-10, sin jugar):** la rama Tech, 19 nodos y ENDLESS ASSEMBLY; los nodos
+     viejos devuelven sus puntos; la afinidad y los milestones dan penetración de armadura, no
+     crítico. **Siguiente: el paso 6**, las tres armaduras (rehacer el Exoframe).
 
 ## Esta sesión (2026-12-04)
 

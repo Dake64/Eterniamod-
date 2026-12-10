@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 5: la rama Tech (D-054)
+
+- Objetivo: la rama del árbol escrita hasta la keystone, alrededor de la chatarra y el traje.
+- Archivos principales: `Content/Passives/PassiveRegistry.cs`, `Content/Players/TechSummonerPlayer.cs`,
+  `EterniaStatsPlayer.cs`, `KeystonePlayer.cs`, `MilestonePlayer.cs`, `Content/Tech/AssembleRules.cs`,
+  `SuitWeapon.cs`, `ScrapSystem.cs`, `Content/Projectiles/Summoner/DroneMinion.cs`, `Content/UI/SoulUI.cs`,
+  `tests/TechBranchSourceSmokeTest.ps1` (nueva) y tres pruebas del árbol.
+- Cambios: 19 nodos (bono simple + vuelta al Tech Summoner; cuatro huecos solo suyos) y ENDLESS
+  ASSEMBLY; los 8 nodos viejos y COMBAT PROTOCOL devuelven sus puntos; la afinidad Tech y los
+  milestones del Tech Summoner dan penetración de armadura en vez de un crítico que los esbirros no
+  hacen; la hoja del Alma muestra los milestones de los Invocadores. Detalle:
+  `docs/tech-summoner-assemble.md` §9, paso 5.
+- Verificacion: compila sin avisos nuevos; 198/198 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: el crítico falso de "Wraith Form" (rama Shadow, P3); las cifras, en la
+  simulación (paso 9).
+
 ## 2026-12-09 - Tech Summoner, paso 4: los escalones (D-054)
 
 - Objetivo: que el traje crezca con el mundo (Plantera y el Moon Lord).

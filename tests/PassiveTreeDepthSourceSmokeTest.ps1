@@ -40,7 +40,8 @@ $newNodes = @(
     #  2026-12-08 and its nodes are pinned by BeastBranchSourceSmokeTest.)
     # (Synchronized Assault / Transcendent Fusion were the Fusion branch's; it was written to the
     #  keystone on 2026-12-06 and its nodes are pinned by FusionBranchSourceSmokeTest.)
-    "Overclocked Core", "Autonomous Legion",
+    # (Overclocked Core / Autonomous Legion were the Tech branch's; it was written to the keystone on
+    #  2026-12-10 and its nodes are pinned by TechBranchSourceSmokeTest.)
     "Soul Harvest", "Legion of the Dead"
 )
 
@@ -102,8 +103,10 @@ $expectedCounts = @{
     # Summoner = Beast(19, written to the keystone in the Beast Tamer pass on 2026-12-08: the
     #            PACK's nineteen nodes replaced the old eight) + Fusion(19, written to the keystone in
     #            the Advanced Summoner pass on 2026-12-06: the Ascension's nineteen nodes replaced the
-    #            old eight) + Tech(8) = 46 (Shadow left with the Necromancer).
-    "List<PassiveNode> SummonerPassives" = 46
+    #            old eight) + Tech(19, written to the keystone in the Tech Summoner pass on
+    #            2026-12-10: ASSEMBLE's nineteen nodes replaced the old eight) = 57 (Shadow left with
+    #            the Necromancer).
+    "List<PassiveNode> SummonerPassives" = 57
 }
 
 foreach ($marker in $expectedCounts.Keys) {

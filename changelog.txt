@@ -124,6 +124,12 @@
 - The suit grows with the world: from Plantera your second kind of drone rides it as a SHOULDER
   TURRET that fires on its own at the nearest foe; from the Moon Lord EVERY kind you have out
   joins, each a turret and each with its armour's gift. The Awakening tells you so.
+- THE TECH BRANCH, written to the end: nineteen nodes, each a plain Summoner bonus and a turn of
+  the scrap, the plates, the suit, its weapon or its turrets for the Tech Summoner (four of them
+  its minion slots), and ENDLESS ASSEMBLY at the top: in the suit the scrap still falls, and a
+  full bar as the suit runs out puts it on again at once. The old Tech nodes and COMBAT PROTOCOL
+  hand their points back. The Tech affinity and the Tech Summoner's milestones give the summons
+  ARMOR PENETRATION now, not crit (summons never land a crit).
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

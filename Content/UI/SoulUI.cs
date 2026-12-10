@@ -631,6 +631,7 @@ namespace Eternia.Content.UI
                 {
                     float pen = player.GetTotalArmorPenetration(dc);
                     var parts = new Parts(pen, "");
+                    parts.Add("Affinity mastery", AffinityArmorPen(soul, stats));
                     parts.Add("Subclass", SubclassArmorPen(Subclass));
                     parts.Add("Milestones", MilestoneArmorPen(Subclass, m));
                     offense.Add(new SheetRow("Armor penetration", $"{pen:0}", Color.SandyBrown, -1f, parts.Lines("gear & buffs")));
@@ -816,9 +817,13 @@ namespace Eternia.Content.UI
             {
                 SoulId.Warrior => Cap(s.PrecisionAffinity) * 0.12f,
                 SoulId.Ranger => Cap(s.BowAffinity) * 0.12f,
-                SoulId.Summoner => Cap(s.TechAffinity) * 0.12f,
                 _ => 0f,
             };
+
+            // The Summoner's Tech affinity: armor penetration (EterniaStatsPlayer; it was a crit summons
+            // never land until 2026-12-10).
+            private static float AffinityArmorPen(SoulId soul, EterniaStatsPlayer s) =>
+                soul == SoulId.Summoner ? Cap(s.TechAffinity) / 10 : 0f;
 
             private static float AffinityAttackSpeed(SoulId soul, EterniaStatsPlayer s) => soul switch
             {
@@ -879,7 +884,8 @@ namespace Eternia.Content.UI
             {
                 "Swordsman" => 0.04f, "Fighter" => 0.02f, "Yoyo Master" => 0.02f, "Berserker" => 0.05f,
                 "Stunner" => 0.03f, "Energy Gunner" => 0.03f, "Gunslinger" => 0.02f,
-                "Elementalist" => 0.05f, "Cursed Mage" => 0.04f, "Arcane Bard" => 0.03f, _ => 0f,
+                "Elementalist" => 0.05f, "Cursed Mage" => 0.04f, "Arcane Bard" => 0.03f,
+                "Beast Tamer" => 0.05f, "Advanced Summoner" => 0.02f, "Tech Summoner" => 0.02f, _ => 0f,
             });
 
             private static float MilestoneCrit(string sub, int m) => m * (sub switch
@@ -889,12 +895,12 @@ namespace Eternia.Content.UI
 
             private static float MilestoneAttackSpeed(string sub, int m) => m * (sub switch
             {
-                "Fighter" => 0.03f, "Gunslinger" => 0.04f, _ => 0f,
+                "Fighter" => 0.03f, "Gunslinger" => 0.04f, "Advanced Summoner" => 0.04f, _ => 0f,
             });
 
             private static float MilestoneArmorPen(string sub, int m) => m * (sub switch
             {
-                "Swordsman" => 2f, "Cursed Mage" => 2f, _ => 0f,
+                "Swordsman" => 2f, "Cursed Mage" => 2f, "Tech Summoner" => 2f, _ => 0f,
             });
 
             private static int MilestoneDefense(string sub, int m) => sub == "Guardian" ? m * 3 : 0;

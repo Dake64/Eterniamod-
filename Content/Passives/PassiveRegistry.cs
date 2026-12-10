@@ -3081,11 +3081,19 @@ new List<PassiveNode>()
         2120
     ),
 
-    // TECH
+    // TECH -- ASSEMBLE (2026-12-10, the Tech Summoner pass, step 5 of D-054). The branch is written to the
+    // keystone: it was eight nodes about the old Power Core and the drones (two of them a minion slot for
+    // any Summoner, three a crit summons never land), eleven generated path nodes and COMBAT PROTOCOL, a
+    // flat trade (+30% summon crit, -12% summon attack speed) -- a crit summons never land. All of them
+    // are retired and hand their points back (RetiredPassives). Each node gives a plain Summoner bonus
+    // (EterniaStatsPlayer) AND, for the Tech Summoner, one turn of the scrap, the plates, the suit, its
+    // weapon or its turrets (TechSummonerPlayer.ApplyBranch reads them by name; the numbers are
+    // AssembleRules'). Its four minion slots (nodes 3, 8, 13 and 18) are the Tech Summoner's only, as
+    // the Fusion branch's are the Advanced Summoner's and the Beast branch's the Beast Tamer's.
 
     new PassiveNode(
-        "Tech Protocol",
-        "Each piece of scrap fills the bar 50% more. +5% summon speed.",
+        "Salvage Protocol",
+        "+4% summon damage - Tech Summoner: each piece of scrap fills the bar 25% more",
         1,
         "Tech",
         3,
@@ -3095,80 +3103,201 @@ new List<PassiveNode>()
     ),
 
     new PassiveNode(
-        "Combat AI",
-        "Your drones fire 30% faster. +8% summon crit.",
+        "Targeting Uplink",
+        "+6% whip speed - Tech Summoner: your drones find targets 40% farther out, and scrap flies to you from twice as far",
         1,
         "Tech",
         4,
-        "Tech Protocol",
+        "Salvage Protocol",
         600,
         250
     ),
 
     new PassiveNode(
-        "War Machine",
-        "The suit's weapon hits 20% harder. +15% summon damage.",
+        "Spare Chassis",
+        "+4% summon damage - Tech Summoner: +1 minion slot",
         2,
         "Tech",
         5,
-        "Combat AI",
+        "Targeting Uplink",
         600,
         360
     ),
 
     new PassiveNode(
-        "Overclocked Core",
-        "The suit holds 3 seconds longer. +10% summon crit.",
+        "Reinforced Plating",
+        "+10% whip range - Tech Summoner: the suit's plates are 15% thicker",
         2,
         "Tech",
         6,
-        "War Machine",
+        "Spare Chassis",
         600,
         470
     ),
 
     new PassiveNode(
-        "Autonomous Legion",
-        "+1 minion capacity",
+        "Calibrated Arms",
+        "+5% summon damage - Tech Summoner: the suit's weapon hits 10% harder",
         3,
         "Tech",
         7,
-        "Overclocked Core",
+        "Reinforced Plating",
         600,
         580
     ),
 
     new PassiveNode(
-        "Targeting Array",
-        "Your drones acquire targets 40% farther out. +8% summon crit.",
+        "Extended Frame",
+        "+25% summon knockback - Tech Summoner: the suit holds 2 seconds longer",
         3,
         "Tech",
         8,
-        "Autonomous Legion",
+        "Calibrated Arms",
         600,
         690
     ),
 
     new PassiveNode(
-        "Nanoswarm",
-        "The suit's weapon hits 25% harder. +8% summon damage.",
+        "Field Repairs",
+        "+1 sentry slot - Tech Summoner: when the plates break, your drones reboot in 3 seconds, not 5",
         3,
         "Tech",
         9,
-        "Targeting Array",
+        "Extended Frame",
         600,
         800
     ),
 
     new PassiveNode(
-        "Drone Fleet",
-        "+1 minion capacity",
+        "Hangar Bay",
+        "+4% summon damage - Tech Summoner: +1 minion slot",
         4,
         "Tech",
         10,
-        "Nanoswarm",
+        "Field Repairs",
         600,
         910
+    ),
+
+    new PassiveNode(
+        "Quick Release",
+        "+20 max life - Tech Summoner: the key rests 3 seconds less after the suit",
+        4,
+        "Tech",
+        10,
+        "Hangar Bay",
+        600,
+        1020
+    ),
+
+    new PassiveNode(
+        "Turret Servos",
+        "+5% summon damage - Tech Summoner: your turrets fire 25% faster (from Plantera)",
+        4,
+        "Tech",
+        11,
+        "Quick Release",
+        600,
+        1130
+    ),
+
+    new PassiveNode(
+        "Rapid Cycling",
+        "+6% whip speed - Tech Summoner: your drones fire 15% faster, and the suit's weapon carries it",
+        5,
+        "Tech",
+        11,
+        "Turret Servos",
+        600,
+        1240
+    ),
+
+    new PassiveNode(
+        "Reactive Armor",
+        "+5 summon armor penetration - Tech Summoner: the plates' answer to a blow hits 50% harder",
+        5,
+        "Tech",
+        12,
+        "Rapid Cycling",
+        600,
+        1350
+    ),
+
+    new PassiveNode(
+        "Assembly Line",
+        "+4% summon damage - Tech Summoner: +1 minion slot",
+        5,
+        "Tech",
+        12,
+        "Reactive Armor",
+        600,
+        1460
+    ),
+
+    new PassiveNode(
+        "Self-Repair",
+        "+6 defense - Tech Summoner: the plates mend 1% of their strength every second",
+        6,
+        "Tech",
+        13,
+        "Assembly Line",
+        600,
+        1570
+    ),
+
+    new PassiveNode(
+        "Full Load",
+        "+5% summon damage - Tech Summoner: ASSEMBLE leaves a fifth of the scrap in the bar",
+        6,
+        "Tech",
+        13,
+        "Self-Repair",
+        600,
+        1680
+    ),
+
+    new PassiveNode(
+        "Steady Arms",
+        "+20 max life - Tech Summoner: while the plates hold over half, the suit's weapon hits 15% harder",
+        6,
+        "Tech",
+        14,
+        "Full Load",
+        600,
+        1790
+    ),
+
+    new PassiveNode(
+        "Scrap Furnace",
+        "+5% summon damage - Tech Summoner: every foe the suit's weapon kills holds the suit 1 second longer (6 more at most)",
+        7,
+        "Tech",
+        14,
+        "Steady Arms",
+        600,
+        1900
+    ),
+
+    new PassiveNode(
+        "Grand Hangar",
+        "+4% summon damage - Tech Summoner: +1 minion slot",
+        7,
+        "Tech",
+        15,
+        "Scrap Furnace",
+        600,
+        2010
+    ),
+
+    new PassiveNode(
+        "Final Plate",
+        "+20 max life - Tech Summoner: once each suit, the blow that would break the plates leaves them at 1",
+        7,
+        "Tech",
+        15,
+        "Grand Hangar",
+        600,
+        2120
     ),
 };
 
@@ -3256,6 +3385,21 @@ new List<PassiveNode>()
                 ["Bloodhound"] = 3,
                 ["Apex Predator"] = 4,
                 ["Apex Alpha"] = 5,
+                // The Tech Summoner pass (2026-12-10, D-054 step 5): the Tech branch was eight nodes about
+                // the old Power Core and the drones (Autonomous Legion and Drone Fleet a minion slot for any
+                // Summoner; Combat AI, Overclocked Core and Targeting Array a crit summons never land) and
+                // COMBAT PROTOCOL, a flat trade (+30% summon crit, -12% summon attack speed) bought at 5
+                // behind eleven generated path nodes. The branch is written to the end now around the scrap
+                // and the suit; its summit is ENDLESS ASSEMBLY.
+                ["Tech Protocol"] = 1,
+                ["Combat AI"] = 1,
+                ["War Machine"] = 2,
+                ["Overclocked Core"] = 2,
+                ["Autonomous Legion"] = 3,
+                ["Targeting Array"] = 3,
+                ["Nanoswarm"] = 3,
+                ["Drone Fleet"] = 4,
+                ["Combat Protocol"] = 5,
             };
 
         // A keystone that KEPT its name while its branch was written to the end in front of it: a
@@ -3499,7 +3643,7 @@ new List<PassiveNode>()
                 "Arcane" => "+mana regen",
                 "Beast" => "+summon power",
                 "Fusion" => "+summon speed",
-                "Tech" => "+summon crit",
+                "Tech" => "+summon armor penetration",
                 "Shadow" => "+summon power",
                 _ => "+affinity"
             };
@@ -3528,7 +3672,7 @@ new List<PassiveNode>()
                 "Arcane" => "Ley Conduit",
                 "Beast" => "Wild Hunt",
                 "Fusion" => "Eternal Host",
-                "Tech" => "Combat Protocol",
+                "Tech" => "Endless Assembly",
                 "Shadow" => "Lichdom",
                 _ => affinity + " Keystone"
             };
@@ -3586,7 +3730,10 @@ new List<PassiveNode>()
                 // trade any Summoner could buy, and nothing in it touched the Ascension. Held by
                 // AdvancedSummonerPlayer now.
                 "Fusion" => "KEYSTONE - ETERNAL HOST: every foe your summons kill during the Ascension prolongs it half a second (3 s more at most), and when it ends Command is left at a quarter.",
-                "Tech" => "KEYSTONE: +30% summon crit, but -12% summon attack speed.",
+                // It was COMBAT PROTOCOL until 2026-12-10: +30% summon crit for -12% summon attack speed, a
+                // flat trade any Summoner could buy -- and summons never land a crit. Held by
+                // TechSummonerPlayer now.
+                "Tech" => "KEYSTONE - ENDLESS ASSEMBLY: in the suit the scrap still falls from everything its weapon hits, and if the bar is full when the suit comes off on the clock, your drones ASSEMBLE again at once, without resting (once; the second suit ends with the rest).",
                 "Shadow" => "KEYSTONE: +30% summon damage, but -40 max life.",
                 _ => "KEYSTONE"
             };

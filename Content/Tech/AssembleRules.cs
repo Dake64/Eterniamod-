@@ -204,6 +204,29 @@ namespace Eternia.Content.Tech
         public const int MissileRetortBlast = 220;
         public const float MissileRetortKnockback = 11f;
 
+        // --- The Tech branch (step 5) -------------------------------------------------------------
+        //
+        // What each node gives the Tech Summoner (TechSummonerPlayer.ApplyBranch reads them by name; the
+        // cards in PassiveRegistry quote these numbers, and TechBranchSourceSmokeTest holds them to it).
+        public const float SalvageScrapBonus = 0.25f;      // Salvage Protocol: each piece fills 25% more
+        public const float UplinkRangeMult = 1.4f;         // Targeting Uplink: drones see 40% farther
+        public const float UplinkMagnetMult = 2f;          //   ... and scrap flies from twice as far
+        public const int BranchSlot = 1;                   // Spare Chassis, Hangar Bay, Assembly Line, Grand Hangar
+        public const float ReinforcedPlates = 0.15f;       // Reinforced Plating: plates 15% thicker
+        public const float CalibratedDamage = 0.10f;       // Calibrated Arms: the weapon 10% harder
+        public const int ExtendedFrameTicks = 2 * 60;      // Extended Frame: the suit holds 2 s longer
+        public const int FieldRepairRebootTicks = 3 * 60;  // Field Repairs: reboot in 3 s, not 5
+        public const int QuickReleaseTicks = 3 * 60;       // Quick Release: the key rests 3 s less
+        public const float TurretServosCadence = 0.8f;     // Turret Servos: turrets fire 25% faster
+        public const float RapidCyclingCadence = 0.87f;    // Rapid Cycling: drones fire 15% faster
+        public const float ReactiveRetortMult = 1.5f;      // Reactive Armor: the plates' answer 50% harder
+        public const float SelfRepairPerSecond = 0.01f;    // Self-Repair: plates mend 1% a second
+        public const float FullLoadScrap = 0.2f;           // Full Load: a fifth of the bar stays
+        public const float SteadyArmsDamage = 0.15f;       // Steady Arms: 15% harder over half plates
+        public const int FurnaceTicks = 60;                // Scrap Furnace: a kill holds the suit 1 s more
+        public const int FurnaceMaxTicks = 6 * 60;         //   ... 6 s more at most
+        public const int EndlessAssemblyChains = 1;        // ENDLESS ASSEMBLY: the suit goes on once
+
         // The glow a docked drone wears, and its suit's colour.
         public static Color SuitColor(SuitKind kind) => kind switch
         {

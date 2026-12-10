@@ -150,8 +150,10 @@ namespace Eternia.Content.Players
                     // Ascension.
                     break;
                 case "Tech":
-                    Player.GetCritChance(DamageClass.Summon) += 30f;
-                    Player.GetAttackSpeed(DamageClass.Summon) -= 0.12f;
+                    // ENDLESS ASSEMBLY is held by TechSummonerPlayer: in the suit the scrap still falls
+                    // from what its weapon hits, and a full bar as the suit runs out puts it on again
+                    // at once -- one time. It was COMBAT PROTOCOL until 2026-12-10: +30% summon crit
+                    // for -12% summon attack speed, and summons never land a crit.
                     break;
                 case "Shadow":
                     Player.GetDamage(DamageClass.Summon) += 0.30f;

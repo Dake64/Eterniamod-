@@ -87,7 +87,9 @@ namespace Eternia.Content.Players
             // Summoner
             Player.GetDamage(DamageClass.Summon) += AffinityCap(BeastAffinity) * 0.0018f;
             Player.GetAttackSpeed(DamageClass.Summon) += AffinityCap(FusionAffinity) * 0.0012f;
-            Player.GetCritChance(DamageClass.Summon) += AffinityCap(TechAffinity) * 0.12f;
+            // Tech: armor penetration for the summons (2026-12-10). It was summon CRIT -- and summons
+            // never land a crit.
+            Player.GetArmorPenetration(DamageClass.Summon) += AffinityCap(TechAffinity) / 10;
             Player.GetDamage(DamageClass.Summon) += AffinityCap(ShadowAffinity) * 0.0018f;
         }
 
@@ -1229,20 +1231,107 @@ namespace Eternia.Content.Players
                 Player.statLifeMax2 += 20;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Tech Protocol"))
+            // The Tech branch (2026-12-10, the Tech Summoner pass, D-054 step 5): the plain Summoner share
+            // of each node. Their other half -- the turn of the scrap, the plates, the suit, its weapon or
+            // its turrets each one gives the Tech Summoner, and its four minion slots -- is read by name in
+            // TechSummonerPlayer.ApplyBranch. (The old eight nodes are retired.)
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Salvage Protocol"))
             {
-                Player.GetAttackSpeed(DamageClass.Summon) += 0.05f;
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Combat AI"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Targeting Uplink"))
             {
-                Player.GetCritChance(DamageClass.Summon) += 8f;
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "War Machine"))
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Spare Chassis"))
             {
-                Player.GetDamage(DamageClass.Summon) += 0.15f;
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
             }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Reinforced Plating"))
+            {
+                Player.whipRangeMultiplier += 0.10f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Calibrated Arms"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Extended Frame"))
+            {
+                Player.GetKnockback(DamageClass.Summon) += 0.25f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Field Repairs"))
+            {
+                Player.maxTurrets += 1;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Hangar Bay"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Quick Release"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Turret Servos"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Rapid Cycling"))
+            {
+                Player.GetAttackSpeed(DamageClass.Summon) += 0.06f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Reactive Armor"))
+            {
+                Player.GetArmorPenetration(DamageClass.Summon) += 5;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Assembly Line"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Self-Repair"))
+            {
+                Player.statDefense += 6;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Full Load"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Steady Arms"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Scrap Furnace"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.05f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Grand Hangar"))
+            {
+                Player.GetDamage(DamageClass.Summon) += 0.04f;
+            }
+
+            if (HasActivePassive(soulPlayer.ActiveSoul, "Final Plate"))
+            {
+                Player.statLifeMax2 += 20;
+            }
+
+
+
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Necrotic Pact"))
             {
@@ -1259,15 +1348,7 @@ namespace Eternia.Content.Players
                 Player.GetDamage(DamageClass.Summon) += 0.15f;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Overclocked Core"))
-            {
-                Player.GetCritChance(DamageClass.Summon) += 10f;
-            }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Autonomous Legion"))
-            {
-                Player.maxMinions += 1;
-            }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Soul Harvest"))
             {
@@ -1279,20 +1360,8 @@ namespace Eternia.Content.Players
                 Player.maxMinions += 1;
             }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Targeting Array"))
-            {
-                Player.GetCritChance(DamageClass.Summon) += 8f;
-            }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Nanoswarm"))
-            {
-                Player.GetDamage(DamageClass.Summon) += 0.08f;
-            }
 
-            if (HasActivePassive(soulPlayer.ActiveSoul, "Drone Fleet"))
-            {
-                Player.maxMinions += 1;
-            }
 
             if (HasActivePassive(soulPlayer.ActiveSoul, "Dark Communion"))
             {

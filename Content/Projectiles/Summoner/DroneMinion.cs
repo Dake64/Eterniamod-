@@ -70,6 +70,18 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.netUpdate = true;
         }
 
+        // The suit holds longer (Scrap Furnace): so does the drone's place on your body.
+        public void ExtendDock(int ticks)
+        {
+            if (DockTicks <= 0)
+            {
+                return;
+            }
+
+            DockTicks += ticks;
+            Projectile.netUpdate = true;
+        }
+
         // The suit comes off; broken, the drone drops and reboots this long.
         public void EndDock(int rebootTicks)
         {
@@ -342,25 +354,19 @@ namespace Eternia.Content.Projectiles.Summoner
         // Lets a drone shape the bolt it just fired (pierce, size, ...).
         protected virtual void ConfigureShot(Projectile shot) { }
 
-        // Combat AI: the fleet's targeting software fires faster.
-        private int EffectiveCooldown(Player player)
-        {
-            var soul = player.GetModPlayer<EterniaPlayer>();
-            var stats = player.GetModPlayer<EterniaStatsPlayer>();
-
-            bool combatAI = stats.HasActivePassive(soul.ActiveSoul, "Combat AI");
-
-            return combatAI ? (int)(ShotCooldown * 0.7f) : ShotCooldown;
-        }
+        // Rapid Cycling (the Tech branch): the fleet fires faster. (Combat AI did it, 30%, for any
+        // Summoner, until 2026-12-10.)
+        private int EffectiveCooldown(Player player) =>
+            player.GetModPlayer<TechSummonerPlayer>().RapidCycling
+                ? (int)(ShotCooldown * AssembleRules.RapidCyclingCadence)
+                : ShotCooldown;
 
         private NPC FindTarget(Player player)
         {
-            // Targeting Array: the fleet acquires targets from farther out.
-            var soul = player.GetModPlayer<EterniaPlayer>();
-            var stats = player.GetModPlayer<EterniaStatsPlayer>();
-
-            float range = stats.HasActivePassive(soul.ActiveSoul, "Targeting Array")
-                ? Range * 1.4f
+            // Targeting Uplink (the Tech branch): the fleet acquires targets from farther out. (Targeting
+            // Array did it for any Summoner until 2026-12-10.)
+            float range = player.GetModPlayer<TechSummonerPlayer>().Uplink
+                ? Range * AssembleRules.UplinkRangeMult
                 : Range;
 
             if (player.HasMinionAttackTargetNPC)

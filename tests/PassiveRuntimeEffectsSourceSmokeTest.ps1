@@ -59,9 +59,11 @@ $expectedPassives = @(
     "Rallying Cry",
     "Exaltation",
     "First Light",
-    "Tech Protocol",
-    "Combat AI",
-    "War Machine",
+    # (The old Tech nodes -- Tech Protocol, Combat AI, War Machine -- were retired on 2026-12-10 with
+    #  the Tech Summoner's branch; TechBranchSourceSmokeTest pins the new 19.)
+    "Salvage Protocol",
+    "Steady Arms",
+    "Final Plate",
     "Necrotic Pact",
     "Bone Conduit",
     "Grave Legion"

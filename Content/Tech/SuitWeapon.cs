@@ -180,10 +180,14 @@ namespace Eternia.Content.Tech
                     continue;
                 }
 
-                tech.TurretTimer[k] = AssembleRules.TurretCadence(kind);
+                // Turret Servos (the Tech branch): every turret fires a quarter faster; a shot pays for the
+                // time it stands for.
+                int cadence = Math.Max(1, (int)Math.Round(AssembleRules.TurretCadence(kind) *
+                    (tech.TurretServos ? AssembleRules.TurretServosCadence : 1f)));
+                tech.TurretTimer[k] = cadence;
 
                 int damage = Math.Max(1, (int)Math.Round(kindDps * AssembleRules.TurretShare * tech.SuitDamageMult *
-                    AssembleRules.TurretCadence(kind) / 60f));
+                    cadence / 60f));
                 Vector2 from = drone.Projectile.Center;
                 Vector2 aim = (target.Center - from).SafeNormalize(Vector2.UnitX * player.direction);
 
@@ -340,7 +344,7 @@ namespace Eternia.Content.Tech
             if (tech.Wears(SuitKind.Tesla))
             {
                 answered = true;
-                int damage = (int)(ShotDamage(player, tech, SuitKind.Tesla) * AssembleRules.RetortShare);
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Tesla) * AssembleRules.RetortShare * tech.RetortMult);
                 Vector2 toward = (attacker.Center - player.Center).SafeNormalize(Vector2.UnitX * player.direction);
                 Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, toward * 10f,
                     ModContent.ProjectileType<TeslaArc>(), Math.Max(1, damage), 2f, player.whoAmI);
@@ -349,7 +353,7 @@ namespace Eternia.Content.Tech
             if (tech.Wears(SuitKind.Plasma))
             {
                 answered = true;
-                int damage = (int)(ShotDamage(player, tech, SuitKind.Plasma) * AssembleRules.RetortShare);
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Plasma) * AssembleRules.RetortShare * tech.RetortMult);
                 Projectile.NewProjectile(player.GetSource_FromThis(), attacker.Center, Vector2.Zero,
                     ModContent.ProjectileType<PlasmaOrb>(), Math.Max(1, damage), 2f, player.whoAmI, 0f, 1f);
             }
@@ -357,7 +361,7 @@ namespace Eternia.Content.Tech
             if (tech.Wears(SuitKind.Missile))
             {
                 answered = true;
-                int damage = (int)(ShotDamage(player, tech, SuitKind.Missile) * AssembleRules.RetortShare);
+                int damage = (int)(ShotDamage(player, tech, SuitKind.Missile) * AssembleRules.RetortShare * tech.RetortMult);
                 Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, Vector2.Zero,
                     ModContent.ProjectileType<DroneMissile>(), Math.Max(1, damage), AssembleRules.MissileRetortKnockback,
                     player.whoAmI, (int)SuitKind.Missile, 1f);

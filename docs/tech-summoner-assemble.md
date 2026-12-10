@@ -257,3 +257,50 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
 - **El Despertar:** el texto dice que el traje es el de tu dron más numeroso, con arma y armadura
   de cada tipo; Plantera anuncia "THE SHOULDER TURRET" y el Moon Lord "THE FULL ARSENAL" (antes,
   "THE SUIT HARDENS / PERFECTED").
+
+### Paso 5 — La rama Tech (2026-12-10)
+
+- **Diecinueve nodos y la keystone**, en una cadena, con los costes de las ramas Beast y Fusion
+  (1, 1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7). Cada uno da un bono simple a cualquier
+  Invocador (el mismo molde que las otras dos: daño, velocidad de látigo, alcance, empuje, torreta,
+  vida, penetración, defensa; **nunca crítico ni huecos**) y una vuelta al Tech Summoner. Las
+  cifras, en `AssembleRules` (sección "Tech branch"); los lee `TechSummonerPlayer.ApplyBranch`.
+
+  | # | Nodo | Para el Tech Summoner |
+  |---|---|---|
+  | 1 | Salvage Protocol | cada pieza de chatarra llena un 25 % más |
+  | 2 | Targeting Uplink | los drones ven un 40 % más lejos y la chatarra vuela desde el doble |
+  | 3 | Spare Chassis | +1 hueco de esbirro |
+  | 4 | Reinforced Plating | placas un 15 % más gruesas |
+  | 5 | Calibrated Arms | el arma del traje, un 10 % más fuerte |
+  | 6 | Extended Frame | el traje dura 2 s más |
+  | 7 | Field Repairs | rotas las placas, los drones reinician en 3 s, no 5 |
+  | 8 | Hangar Bay | +1 hueco |
+  | 9 | Quick Release | la Q descansa 3 s menos |
+  | 10 | Turret Servos | las torretas disparan un 25 % más rápido (desde Plantera) |
+  | 11 | Rapid Cycling | los drones disparan un 15 % más rápido (y el arma del traje lo lleva) |
+  | 12 | Reactive Armor | la respuesta de las placas a un golpe, un 50 % más fuerte |
+  | 13 | Assembly Line | +1 hueco |
+  | 14 | Self-Repair | las placas se reparan un 1 % por segundo |
+  | 15 | Full Load | ASSEMBLE deja un quinto de la barra |
+  | 16 | Steady Arms | con las placas por encima de la mitad, el arma un 15 % más fuerte |
+  | 17 | Scrap Furnace | cada enemigo que mata el arma del traje lo alarga 1 s (6 como mucho) |
+  | 18 | Grand Hangar | +1 hueco |
+  | 19 | Final Plate | una vez por traje, el golpe que rompería las placas las deja en 1 |
+  | ★ | **ENDLESS ASSEMBLY** | dentro del traje la chatarra sigue cayendo (también de sus disparos); si la barra está llena cuando el traje se acaba por tiempo, los drones se vuelven a pegar al momento, sin descanso (una vez; el segundo acaba con el descanso) |
+
+- **Los huecos** (nodos 3, 8, 13 y 18) son solo del Tech Summoner, como los de las otras dos ramas.
+- **Lo viejo devuelve sus puntos:** los 8 nodos (Tech Protocol 1, Combat AI 1, War Machine 2,
+  Overclocked Core 2, Autonomous Legion 3, Targeting Array 3, Nanoswarm 3, Drone Fleet 4) y COMBAT
+  PROTOCOL (5) van a `RetiredPassives`; los 11 nodos de relleno ("Tech Adept"…) se devuelven solos
+  (ya no existen). Lo que hacían en el código (Combat AI, Targeting Array en los drones; War Machine,
+  Nanoswarm, Overclocked Core, Tech Protocol en el traje) lo hacen ahora Rapid Cycling, Targeting
+  Uplink, Calibrated Arms, Extended Frame y Salvage Protocol, solo para el Tech Summoner.
+- **El crítico falso:** los esbirros no hacen críticos, así que la afinidad Tech, los milestones del
+  Tech Summoner y COMBAT PROTOCOL daban un número que no hacía nada. Ahora la afinidad da
+  **penetración de armadura** a las invocaciones (hasta 10) y cada milestone +2 (más el 2 % de daño
+  que ya daba). La hoja del Alma lo muestra; también muestra ahora el daño y la velocidad de los
+  milestones de los tres Invocadores (no salían).
+- **Pruebas:** `tests/TechBranchSourceSmokeTest.ps1` (nueva) comprueba cada carta contra el código y
+  sus cifras contra `AssembleRules`, la keystone, la devolución y que no quede crítico; las del
+  árbol cuentan 57 nodos de Invocador.
