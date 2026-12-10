@@ -85,7 +85,7 @@ STATE OF THE MOD (0.10) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.10 (2026-12-07)
+0.10 (2026-12-10)
 - The TECH SUMMONER finished (twelve subclasses ready): drones knock off SCRAP; ASSEMBLE wears
   them as a suit, a weapon and armour per kind; turrets from Plantera; a MISSILE DRONE; nineteen
   nodes, ENDLESS ASSEMBLY; three armours; the Machine accessories fuse; drones at 0.90x-0.96x.

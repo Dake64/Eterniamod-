@@ -1,159 +1,60 @@
-0.10 -- the Energy Gunner, the Advanced Summoner, the Beast Tamer and the Tech Summoner are finished, and every promotion weapon shows its own picture
+0.10 -- four subclasses finished: the Energy Gunner, the Advanced Summoner, the Beast Tamer and the Tech Summoner
 
-- THE ENERGY GUNNER IS FINISHED, rebuilt and balanced in simulated
-  fights. Its heat was a thermostat; now THE HEAT IS SPENT: every shot of an energy weapon stores
-  its damage in the heat, and the skill key's DISCHARGE lets it all out as a ray that pierces
-  every foe in its line -- no cooldown, the heat is the cost. Hold it to 100% and you overheat.
-  After Plantera, THE RED LINE: a Discharge from 90% is an OVERLOAD (x1.5, its line burns); after
-  the Moon Lord the ray lasts longer and follows your cursor.
-- The Energy branch, nineteen nodes and MELTDOWN (the old nodes give their points back); three
-  armours (COILWRIGHT, the REACTOR SUIT reworked, FUSION EXO); the reactor accessories fuse up to
-  the COVENANT OF THE REACTOR; the Energy Sidearm is an energy weapon that pings READY.
-- 21 ENERGY WEAPONS, each with a signature, balanced to 0.92x-1x the vanilla gun of their stage
-  (the Hyper Beam 70 -> 34, the Stellar Railgun 260 -> 443; every number in the mod's page).
-- THE ADVANCED SUMMONER IS FINISHED, rebuilt as the Summoner improved:
-  the most summon slots of anyone. Your summons -- vanilla's too -- fill a COMMAND bar, twice as
-  fast on the foe you mark; at a full bar the skill key's ASCENSION makes them shine and hit 20%
-  harder for 6 s, and every hit throws an ECHO at another foe. After Plantera the echo leaps to
-  two; after the Moon Lord, THE LAST LIGHT: as it ends, every summon bursts upon a foe.
-- The Fusion branch, nineteen nodes and ETERNAL HOST (the old nodes give their points back);
-  three armours (HERALD, LEGION REGALIA reworked, ASCENDANT); the Host accessories fuse up to the
-  COVENANT OF THE HOST (the Overclock Governor is now the HERALD'S HORN); the Fusion Whip calls
-  ASCEND when the bar is full.
-- SEVEN LEGION STAVES, each creature half a slot, striking in lunges with a signature, balanced
-  to 0.90x-0.95x the vanilla summon of their stage (they hit 2.3x-4x); the new PHANTOM RELIQUARY
-  after Plantera (every number in the mod's page).
-- EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE, in the hotbar and in your hand: the
-  Training Pistol, the Longbow, the Resonant Crossbow and the Energy Sidearm showed the Ranger
-  Soul, the Impact Mace a shield, the Rage Cleaver and the Practice Yoyo the Fighter's gauntlet,
-  the Arcane Focus a staff. Each shows its own drawing now.
-- The TRAINING PISTOL, the Gunslinger's first gun, is redrawn with the rest of its guns: a
-  service revolver -- blued steel, a brass sight, a walnut grip -- the size of the Flintlock.
-- The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING -- weak points are the
-  Gunslinger's. A save that bought it keeps it under the new name.
-- TWELVE EFFECTS THAT DID NOTHING TO FOES NOW WORK. They were player-only effects, which an
-  enemy ignores: the icon showed over the foe and nothing happened. The Glacial Shield's aura and
-  the Virtuoso's Re-Mi-Re slow; the Frostpiercer chills, and its Perfect Shot freezes; the Beast
-  Tamer's Bloodfang, Feral and Savage whips open a real wound (6 damage a second); the Tech Summoner's Tesla and Omega drones and the Omega whip
-  electrify (8 defense off for every hit); the Advanced Summoner's Construct slows and its
-  Sentinel electrifies.
-- THE BEAST TAMER IS FINISHED (eleven subclasses ready), rebuilt on TAMING: what you tame is
-  what you get. Any
-  Summoner can tame fifteen kinds of creature before the Wall of Flesh: slimes, demon eyes, four
-  kinds of bat, wall creepers, antlion chargers, vultures, snow flinxes, hornets, sharks, crabs,
-  eaters of souls and crimeras. Carry the food it eats (meat, fruit, insects or fish), bring it
-  under 20% of its life and lash it with a whip: it lies SUBDUED for 30 s, harmless. Click it with
-  its food in hand to feed it; a gold critter, a Golden Carp or a Golden Delight fills it at once.
-- Tamed, it joins your STABLE with a QUALITY from 0 to 100 (a clean taming, a perfect meal, a
-  rarer creature) and fights as itself, with its own picture. The TAMER'S WHISTLE calls your
-  pack, the leader first. The six old beasts went back to the wild: their totems are keepsakes.
-- THE STABLE: a page of the Eternia menu (P, or right-click the whistle) with every creature --
-  its name (click to type another), quality, level and damage -- and IN PACK or RESTING, LEAD and
-  RELEASE (click twice). At a Beast Tamer's side a creature gains a level from the damage it
-  deals: +3% damage each, up to level 10 before the Wall. The Hornet's stingers poison now.
-- LIFE AND FAINTING: a creature's life is a share of yours by its size (40%, 70% or 120%, +3% a
-  level). Enemies' bodies and shots hurt it; at 0 it FAINTS and won't answer the whistle until it
-  eats. Only two cures: the TAMER WHIPS heal every creature the lash passes over (Beast Whip 6%,
-  Beastcaller Whip 8%, and the new WILDMEND LASH after Plantera, 10%), and FEED in the Stable
-  spends one meal of its food to make it whole and stand it up. Nothing else heals them.
-- FEROCITY IS BLOOD, and the skill key is the PRIMAL FORM: your creatures' bites open a wound;
-  Ferocity fills while foes bleed from it (4 a second each, up to three) and when prey dies
-  bleeding, and drains without blood. Full, your leader (or your strongest creature out) turns
-  PRIMAL for 12 s: bigger, 60% stronger, 40% faster, tougher, glowing in its colour, with its
-  family's attack -- a POUNCE, a SWOOP, a VOLLEY of stingers or a FRENZY. Two turn after
-  Plantera, all after the Moon Lord. It replaces the Primal Roar.
-- HARDMODE CREATURES, for the Beast Tamer alone: the Unicorn, the Pigron, the Basilisk and five
-  mythic creatures new to the world, each with its own drop -- the GRIFFIN (the Hallow's sky; it
-  dives), the MANTICORE (the desert after a mechanical boss; poisoned tail spikes), the PHOENIX
-  (the Underworld after a mechanical boss; reborn once when it dies), the HYDRA (the jungle after
-  Plantera; a three-headed mini-boss) and the STAR DRAGON (space after the Moon Lord; star
-  breath). Each eats only its own DELICACY, cooked at a Cooking Pot. Tamed, they shoot, change
-  their look in the Primal Form and attack their own way. Level ceilings: 15, 20, 25, 30 by stage.
-- THE BEAST BRANCH is written to its keystone: nineteen nodes, each a Summoner bonus and a turn of
-  the taming, the creatures' life, their healing, Ferocity or the Primal Form (Gentle Hand subdues
-  at 30%, Thick Hide, Mending Lash, Will to Live, Long Hunt, Alpha's Call turns one more...; four
-  give the Beast Tamer a slot), and the WILD HUNT: the prey of a Primal Form still feed Ferocity,
-  and a full bar as it ends turns your pack again at once. The eight old nodes and Apex Alpha give
-  their points back.
-- THE BEAST TAMER'S GEAR: three armours, each for one part of the hunt (their set bonus only for a
-  Beast Tamer) -- the WILDSTALKER (early hardmode; Ferocity 25% faster and 5 more per bleeding
-  prey), the ALPHAHIDE remade (after the mechanical bosses, from chlorophyte; your creatures +20%
-  life, tamer whips heal 30% more) and the PRIMEVAL (after Golem; +2 slots, the Primal Form 20%
-  harder and 2 s longer). The pack accessories fuse: the Alpha's Fang into the Beastlord's Collar
-  (creature life) and the Primal Totem (the form), both into the WILDHEART MANTLE (the key rests 2 s
-  less), and the Mantle with the Eternal Crown into the COVENANT OF THE WILD (the form 2 s longer).
-- THE BEAST TAMER WEIGHED AGAINST VANILLA: a freshly tamed creature now hits, per minion slot, like
-  the vanilla summon of its stage (0.85x-1x) -- the surface ones a little softer, the cavern ones,
-  the Hornet (it stings more often), the Hydra (170) and the Star Dragon (210) harder. A creature's
-  LEVEL now adds up to +15% at its species' ceiling (it was +3% every level), like its QUALITY. The
-  Beastcaller Whip (32) and the Feral Lash (45) hit softer; the Savage Lash (80) and the Wildmend
-  Lash now need Ectoplasm: they are post-Plantera whips at last.
-- THE PRIMAL FORM, SIMULATED: the fewer creatures turn, the stronger each -- your leader alone hits
-  x2.5 (it was x1.6), the two of Plantera x1.8 each, the whole pack of the Moon Lord x1.1 each (the
-  gear's "the form hits X% harder" still multiplies it). A primal fan -- the Manticore's spikes, the
-  Phoenix's ring, the Hydra's venom, the Star Dragon's breath, the Hornet's volley -- fires plain
-  shots: the fan is the form's gift. THE WILD HUNT goes on once: the second form ends with the rest.
-  A creature cannot be hurt again for a second after a blow (it was two thirds): pressed against a
-  boss, your pack lasts half as long again.
-- The ALPHA'S LASH, the Beast Tamer's last combat whip, now opens the beast wound like the
-  Bloodfang, the Feral and the Savage -- the deepest, 8 s; it opened none. The Awakening said the
-  tamer whips make foes bleed: it is the combat whips that do.
-- THE TECH SUMMONER IS FINISHED (twelve subclasses ready), rebuilt on ASSEMBLE: the Power
-  Core and the Overdrive are gone. Your drones' shots knock SCRAP off what they hit (3 pieces when
-  the foe dies); walk over it to fill the bar -- it is yours alone, and it fades after 8 s. Full,
-  the skill key ASSEMBLES your drones: they fly to you and stick to your body as a suit for 10 s.
-  Its PLATES take the blows before you (10% of your max life for each drone); your click fires the
-  suit's weapon at your cursor, and the item in your hand waits. The key again
-  takes the suit off; if the plates break, the drones fall, sparking, and reboot for 5 s. Then the
-  key rests 15 s.
-  The gear that fed the Power Core feeds the scrap, the suit and its plates now.
-- THE SEVEN SUITS, the Tech Summoner's second step: each kind of drone builds its own suit, with
-  its own weapon and armour. The weapon carries the whole fleet's power (the damage a second of
-  every drone stuck to you, 1.1 times; 1.3 from Plantera), so every drone counts. SCOUT: an arm blaster, five bolts a
-  second that bend toward foes; light armour (plates 20% thinner, 25% faster, higher jumps).
-  REPEATER: a minigun that spins up from 5 to 15 bullets a second; in its suit the scrap still
-  falls, half again per piece. TESLA: an arc that leaps between four foes and electrifies; its
-  plates shock whatever strikes you. PLASMA: slow balls that burst 7 tiles across and burn; its
-  plates burn whatever strikes you. RAIL: hold to charge (under a second), then a beam through the
-  whole line; the heaviest plates (half again as thick), 15% slower. OMEGA: bursts of three shots
-  that pierce and electrify; plates 30% thicker, 15% faster. The drones sit on your body with a
-  glow of their colour, and the one on your arm aims with you.
-- The MISSILE DRONE, after Plantera (Chlorophyte and Ectoplasm): missiles that seek the nearest
-  foe and burst, throwing back what they catch. Its suit is a SHOULDER LAUNCHER, a fan of three
-  seeking missiles; its plates burst when something strikes you, throwing back all around you.
-- The suit grows with the world: from Plantera your second kind of drone rides it as a SHOULDER
-  TURRET that fires on its own at the nearest foe; from the Moon Lord EVERY kind you have out
-  joins, each a turret and each with its armour's gift. The Awakening tells you so.
-- THE TECH BRANCH, written to the end: nineteen nodes, each a plain Summoner bonus and a turn of
-  the scrap, the plates, the suit, its weapon or its turrets for the Tech Summoner (four of them
-  its minion slots), and ENDLESS ASSEMBLY at the top: in the suit the scrap still falls, and a
-  full bar as the suit runs out puts it on again at once. The old Tech nodes and COMBAT PROTOCOL
-  hand their points back. The Tech affinity and the Tech Summoner's milestones give the summons
-  ARMOR PENETRATION now, not crit (summons never land a crit).
-- THREE ARMOURS for the Tech Summoner, their set bonus only for one: the SALVAGER (early
-  hardmode, a welder's mask: the bar fills 25% faster and the scrap flies in from 50% farther),
-  the EXOFRAME remade (after the mechanical bosses: the plates 20% thicker and the suit 2 seconds
-  longer; its pieces now the middle rung's -- 10/14/10 defense, summon damage and whip speed) and
-  the DREADNOUGHT (after Golem, a war machine's head: two more slots, and the suit's weapon and
-  its turrets hit 10% harder).
-- THE TECH ACCESSORIES ARE ONE FAMILY that fuses: the Capacitor Bank (the scrap, +5% summon
-  damage) into the Fusion Capacitor (a slot, the suit 2 seconds longer) and the Reactive Plating
-  (a slot, the plates 10% thicker), both into the new ASSEMBLY CORE (after Plantera; the key rests
-  2 seconds less), and the Core with the Eternal Crown into the new COVENANT OF THE MACHINE (the
-  suit's weapon and turrets 10% harder). A combined piece is not worn beside its parts, and the
-  three Summoner covenants share the Crown and refuse each other.
-- THE DRONES WERE WEIGHED AGAINST VANILLA: each one now hits, per slot, about as hard as the
-  vanilla summon of its stage (they sat at a fifth to two thirds of it). Each keeps its rhythm;
-  the damage moved: Scout 35, Repeater 20, Tesla 39, Plasma 63, Rail 125, Missile 258, Omega 143.
-  The Tech whips too: Tech Whip 32, Circuit Lash 37 (it was well above its stage), Omega Lash 108.
-- A vanilla whip's tag now counts on the drones' bolts, as on their missiles and the suit's shots.
+- TWELVE SUBCLASSES ARE READY: the Ranger and the Summoner are complete. All four new ones were
+  rebuilt and balanced in simulated boss fights, but nobody has played them yet -- tell us how they
+  feel. Their old branch nodes give their points back.
+- THE ENERGY GUNNER: THE HEAT IS SPENT. Every shot of an energy weapon stores its damage in the
+  heat, and the skill key's DISCHARGE lets it all out as a ray that pierces every foe in its line --
+  no cooldown, the heat is the cost; hold it to 100% and you overheat. After Plantera, THE RED
+  LINE: a Discharge from 90% is an OVERLOAD (x1.5, its line burns); after the Moon Lord the ray
+  lasts longer and follows your cursor. The Energy branch and MELTDOWN; three armours (COILWRIGHT,
+  the REACTOR SUIT, FUSION EXO); the reactor accessories fuse up to the COVENANT OF THE REACTOR;
+  21 energy weapons, each with a signature, at 0.92x-1x the vanilla gun of their stage.
+- THE ADVANCED SUMMONER: the most summon slots of anyone. Your summons -- vanilla's too -- fill a
+  COMMAND bar, twice as fast on the foe you mark; full, the skill key's ASCENSION makes them shine
+  and hit 20% harder for 6 s, and every hit throws an ECHO at another foe. After Plantera the echo
+  leaps to two; after the Moon Lord, THE LAST LIGHT: as it ends, every summon bursts upon a foe.
+  The Fusion branch and ETERNAL HOST; three armours (HERALD, LEGION REGALIA, ASCENDANT); the Host
+  accessories fuse up to the COVENANT OF THE HOST (the Overclock Governor is the HERALD'S HORN);
+  seven legion staves, each creature half a slot and lunging with a signature, at 0.90x-0.95x the
+  vanilla summon of their stage (they hit 2.3x-4x), with the new PHANTOM RELIQUARY.
+- THE BEAST TAMER, rebuilt on TAMING: what you tame is what you get. Carry the food a creature
+  eats, bring it under 20% of its life and lash it: it lies SUBDUED. Feed it and it joins your
+  STABLE, a page of the menu (P) with its name, quality and level, your pack and its leader; the
+  TAMER'S WHISTLE calls them. Fifteen kinds before the Wall of Flesh; for the Beast Tamer alone the
+  Unicorn, the Pigron, the Basilisk and five new mythic beasts -- the GRIFFIN, the MANTICORE, the
+  PHOENIX, the HYDRA and the STAR DRAGON -- each eating its own DELICACY. Creatures have life and
+  FAINT; only the tamer whips (the new WILDMEND LASH among them) and a meal heal them. Their bites
+  open a wound, the blood fills FEROCITY, and the skill key's PRIMAL FORM turns your leader (x2.5;
+  two after Plantera, the whole pack after the Moon Lord) with its family's attack. The Beast
+  branch and WILD HUNT; three armours (WILDSTALKER, ALPHAHIDE, PRIMEVAL); the pack accessories
+  fuse up to the COVENANT OF THE WILD; every creature at 0.85x-1x the vanilla summon of its stage.
+  The six old beasts went back to the wild: their totems are keepsakes.
+- THE TECH SUMMONER, rebuilt on ASSEMBLE (the Power Core and the Overdrive are gone). Your drones
+  knock SCRAP off foes; walk over it to fill the bar -- it is yours alone. Full, the skill key
+  ASSEMBLES your drones: they stick to your body as a suit for 10 s, its PLATES take the blows (10%
+  of your max life for each drone) and your click fires the suit's weapon, which carries the whole
+  fleet's fire. Each kind builds its own suit, with its own weapon and armour: the Scout's arm
+  blaster, the Repeater's minigun, the Tesla's arcs, the Plasma's cannon, the Rail's railgun, the
+  new MISSILE DRONE's shoulder launcher, the Omega's matrix. From Plantera your second kind of
+  drone rides along as a SHOULDER TURRET; from the Moon Lord, every kind. If the plates break, the
+  drones fall and reboot for 5 s. The Tech branch and ENDLESS ASSEMBLY; three armours (SALVAGER,
+  EXOFRAME, DREADNOUGHT); the Tech accessories fuse up to the new COVENANT OF THE MACHINE; drones
+  at 0.90x-0.96x the vanilla summon of their stage, and the Tech whips weighed too. The Tech
+  affinity gives your summons armor penetration now, not crit (summons never land a crit).
 - FIX: drone kits and legion staves counted your summon damage bonuses twice (+50% summon damage
   made a drone or a legionnaire hit 2.25x).
-- ASSEMBLE WAS WEIGHED IN SIMULATED BOSS FIGHTS, beside the other two Summoners: the suit holds 10
-  seconds and the key rests 15 at every tier; what grows is its weapon (1.1 times your fleet's fire
-  before Plantera, 1.3 times from it) and its turrets. Scrap comes at a steady rate for every drone,
-  so a slow Rail scavenges as much as a quick Omega; with the stage's gear the bar takes about as
-  long as the rest. The Dreadnought set's suit bonus is 10% (it was 15%).
+- TWELVE EFFECTS THAT DID NOTHING TO FOES NOW WORK (the icon showed and nothing happened): the
+  Glacial Shield's aura and the Virtuoso's Re-Mi-Re slow; the Frostpiercer chills and its Perfect
+  Shot freezes; the Beast Tamer's combat whips (the Alpha's Lash too) open a real wound; the Tesla
+  and Omega drones and the Omega whip electrify; the Construct slows and the Sentinel electrifies.
+  A vanilla whip's tag now counts on the drones' bolts.
+- EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE (the Training Pistol, the Longbow, the
+  Resonant Crossbow, the Energy Sidearm, the Impact Mace, the Rage Cleaver, the Practice Yoyo and
+  the Arcane Focus): each shows its own now, and the Training Pistol is redrawn as a service
+  revolver.
+- The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING (weak points are the
+  Gunslinger's); a save that bought it keeps it.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

@@ -94,7 +94,23 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      vanilla, que comparten un reloj de golpe);
    - jugarlo (los pasos para probar se dieron en la conversación);
    - publicar su guía en #guides con la del Energy Gunner, solo cuando él lo diga.
-6. **Publicar la 0.10** cuando el dueño lo diga: armar el `.tmod` con el juego cerrado, revisarlo
+6. **Publicar la 0.10: EN MARCHA (2026-12-10; el dueño: "ya lo pruebo luego, sube todo al discord para
+   ya lanzarlo").** Hecho: la 0.10 fechada el 2026-12-10; `changelog.txt` condensado a 5238
+   caracteres (tenía 14 313; las notas de la 0.8 y la 0.9 no pasaron de 8000); el `.tmod`
+   armado (`ETERNIA 0.10`, 888 archivos, SHA-256 `3A263215…6911A7`); 200/200 pruebas; los cuatro
+   pósters (`tools/gen_poster.ps1`: energy, advanced, beast, tech), el anuncio
+   (`docs/discord-posts/2026-12-10-0.10-announcement.md`) y el post de #mod-news
+   (`2026-12-10-four-subclasses-finished.md`). **Discord PUBLICADO el 2026-12-10** por orden
+   del dueño ("Todo ahora"), aunque Steam seguía con la 0.9 (última subida: 0.9, 5 dic; el
+   registro de tML no mostraba ninguna publicación): anuncio (mensaje 1580514982716645396),
+   guías (cuatro nuevas, nueve editadas) y #mod-news con los cuatro pósters (1580515402646294578).
+   **0.10 PUBLICADA Y COMPROBADA (2026-12-10, 03:26 hora local):** las notas de Steam dicen
+   "0.10 -- four subclasses finished…"; la copia del Workshop (`2026.10\ETERNIA.tmod`) es
+   `ETERNIA 0.10`, 888 archivos, 1 125 183 bytes, SHA-256 `FBE8626B…8250D822`, IGUAL a
+   `Mods\ETERNIA.tmod`: tModLoader volvió a armar el mod al publicar (por eso no coincide con el
+   `3A263215…` que armé antes; mismos 888 archivos). **Falta solo** pegar a mano
+   `description_workshop.txt` en la página de Steam (sigue la de septiembre). La siguiente
+   versión no tiene número: anunciarla antes de subir `build.txt`. Pasos de siempre: armar el `.tmod` con el juego cerrado, revisarlo
    con `tools\tmod-inspect.ps1`, volver a fechar el CHANGELOG, subirlo y anunciarlo. Una versión
    se cierra con el `.tmod` subido. Ya lleva cuatro subclases nuevas sin jugar: conviene jugarlas antes.
 7. **El Beast Tamer, TERMINADO en el código** (el dueño lo eligió el 2026-12-07; D-053,

@@ -51,6 +51,132 @@ $posters = @{
     )
     FamilyDir = 'Content\Items\Accessories'
   }
+  energy = @{
+    Title = 'THE ENERGY GUNNER'
+    Line  = "The heat is spent in one ray $([char]0x2014) finished, out now in Eternia 0.10"
+    Cards = @(
+      @{ Icon='Content\Items\Weapons\Ranger\PulseSMG.png';       Head='THE HEAT';      Text='Every shot of an energy weapon stores its damage in the heat' }
+      @{ Icon='Content\Items\Weapons\Ranger\HyperBeam.png';      Head='THE DISCHARGE'; Text='Q: the stored heat comes out as a ray through every foe in its line' }
+      @{ Icon='Content\Items\Weapons\Ranger\StellarRailgun.png'; Head='THE RED LINE';  Text='After Plantera a Discharge from 90% is an OVERLOAD, x1.5' }
+    )
+    Sets = @(
+      @{ Stage='EARLY HARDMODE';              Name='COILWRIGHT';   Head='CoilwrightGoggles'; Body='CoilwrightHarness'; Legs='CoilwrightBoots';    Bonus='The Cycle: the Discharge is ready with 10% less heat' }
+      @{ Stage='AFTER THE MECHANICAL BOSSES'; Name='REACTOR SUIT'; Head='ReactorSuitHelm';   Body='ReactorSuitChest';  Legs='ReactorSuitGreaves'; Bonus='The Discharge: shots heat 15% less, the ray pays 20% more' }
+      @{ Stage='AFTER GOLEM';                 Name='FUSION EXO';   Head='FusionExoHelm';     Body='FusionExoPlate';    Legs='FusionExoGreaves';   Bonus='The Red Line: it starts at 80%, and the Overload hits x1.75' }
+    )
+    WeaponsHead = '21 ENERGY WEAPONS, EACH WITH ITS OWN SIGNATURE'
+    Weapons = @(
+      @('PulseSMG','Pulse SMG','COLD BURST'), @('PlasmaCarbine','Plasma Carbine','HOT ROUNDS'),
+      @('LaserRifle','Laser Rifle','STEADY LINE'), @('BeamPistol','Beam Pistol','SPEARHEAD'),
+      @('RailgunMkII','Railgun Mk II','DEAD WEIGHT'), @('PlasmaShotgun','Plasma Shotgun','POINT-BLANK'),
+      @('TeslaCannon','Tesla Cannon','EXTRA ARC'), @('IonRifle','Ion Rifle','ION CHARGE'),
+      @('PhotonBlaster','Photon Blaster','PHOTON PUSH'), @('HyperBeam','Hyper Beam','HELD BEAM'),
+      @('PulseAccelerator','Pulse Accelerator','ACCELERATES'), @('QuantumRifle','Quantum Rifle','QUANTUM LEAP'),
+      @('ArcCannon','Arc Cannon','ELECTRIFIED'), @('FusionRifle','Fusion Rifle','RUNS HOT'),
+      @('NeutronLauncher','Neutron Launcher','GRAVITY'), @('NovaCannon','Nova Cannon','NOVA'),
+      @('CelestialBeam','Celestial Beam','STARFALL'), @('AntimatterCannon','Antimatter Cannon','ANNIHILATION'),
+      @('EterniaReactorCannon','Reactor Cannon','TWIN REACTOR'), @('SingularityRifle','Singularity Rifle','SINGULARITY'),
+      @('StellarRailgun','Stellar Railgun','STELLAR TRAIL')
+    )
+    WeaponDir = 'Content\Items\Weapons\Ranger'
+    FamilyHead = 'THE REACTOR FAMILY FUSES INTO ONE'
+    Family = @(
+      @('CoolantRig','Coolant Rig'), @('HeatSinkArray','Heat Sink Array'), @('RefractoryPlating','Refractory Plating'),
+      @('ArcCondenser','Arc Condenser'), @('EternalSight','Eternal Sight'), @('ReactorCovenant','Covenant of the Reactor')
+    )
+    FamilyDir = 'Content\Items\Accessories'
+  }
+  advanced = @{
+    Title = 'THE ADVANCED SUMMONER'
+    Line  = "The Summoner improved: fill the army, then ASCEND $([char]0x2014) finished, out now in Eternia 0.10"
+    Cards = @(
+      @{ Icon='Content\Items\Weapons\Summoner\SentinelBeacon.png';  Head='THE COMMAND BAR'; Text="Your summons fill it, vanilla's too: twice as fast on the foe you mark" }
+      @{ Icon='Content\Items\Weapons\Promotion\FusionWhip.png';     Head='THE ASCENSION';   Text='Q: for 6 s they shine, hit 20% harder and echo every blow' }
+      @{ Icon='Content\Items\Weapons\Summoner\SingularityCore.png'; Head='THE LAST LIGHT';  Text='After the Moon Lord, as it ends every summon bursts upon a foe' }
+    )
+    Sets = @(
+      @{ Stage='EARLY HARDMODE';              Name='HERALD';         Head='HeraldCap';         Body='HeraldMantle';       Legs='HeraldBoots';          Bonus='The Bar: it fills 25% faster, x3 on the marked foe' }
+      @{ Stage='AFTER THE MECHANICAL BOSSES'; Name='LEGION REGALIA'; Head='LegionRegaliaHood'; Body='LegionRegaliaChest'; Legs='LegionRegaliaLeggings'; Bonus='The Ascension: 1 s longer, its echoes 10% stronger' }
+      @{ Stage='AFTER GOLEM';                 Name='ASCENDANT';      Head='AscendantCrown';    Body='AscendantRobe';      Legs='AscendantLeggings';     Bonus='The Army: +2 slots, and the Ascension ignores 10 more defense' }
+    )
+    WeaponsHead = 'SEVEN LEGION STAVES, EACH CREATURE HALF A SLOT, AND THREE WHIPS'
+    Weapons = @(
+      @('WispLantern','Wisp Lantern','SPARK'), @('SpiritBanner','Spirit Banner','VANGUARD'),
+      @('ConstructCore','Construct Core','BALLAST'), @('FusionMatrix','Fusion Matrix','ARMORBREAKER'),
+      @('SentinelBeacon','Sentinel Beacon','DISCHARGE'), @('PhantomReliquary','Phantom Reliquary','LANCE'),
+      @('SingularityCore','Singularity Core','VOID'), @('Weapons\Promotion\FusionWhip','Fusion Whip','CALLS ASCEND'),
+      @('FusionLash','Fusion Lash','MARKS'), @('LegionLash','Legion Lash','MARKS')
+    )
+    WeaponDir = 'Content\Items\Weapons\Summoner'
+    FamilyHead = 'THE HOST FAMILY FUSES INTO ONE'
+    Family = @(
+      @('CommandersSigil',"Commander's Sigil"), @('LegionStandard','Legion Standard'), @('OverclockGovernor',"Herald's Horn"),
+      @('WarlordsBanner',"Warlord's Banner"), @('EternalCrown','Eternal Crown'), @('HostCovenant','Covenant of the Host')
+    )
+    FamilyDir = 'Content\Items\Accessories'
+  }
+  beast = @{
+    Title = 'THE BEAST TAMER'
+    Line  = "What you tame is what you get $([char]0x2014) finished, out now in Eternia 0.10"
+    Cards = @(
+      @{ Icon='Content\Items\Weapons\Promotion\BeastWhip.png';     Head='TAMING';      Text='Bring a creature under 20%, lash it and feed it: it joins your Stable' }
+      @{ Icon='Content\Items\Weapons\Summoner\BloodfangWhip.png'; Head='FEROCITY';    Text="Your creatures' bites open a wound, and the blood fills the bar" }
+      @{ Icon='Content\Items\Weapons\Summoner\AlphasLash.png';    Head='PRIMAL FORM'; Text="Q: your leader turns primal, x2.5, with its family's own attack" }
+    )
+    Sets = @(
+      @{ Stage='EARLY HARDMODE';              Name='WILDSTALKER'; Head='WildstalkerHood'; Body='WildstalkerCoat'; Legs='WildstalkerBoots'; Bonus='The Blood: Ferocity fills 25% faster' }
+      @{ Stage='AFTER THE MECHANICAL BOSSES'; Name='ALPHAHIDE';   Head='AlphahideHood';   Body='AlphahideChest';  Legs='AlphahideGreaves'; Bonus='The Pack: creatures +20% life, tamer whips heal 30% more' }
+      @{ Stage='AFTER GOLEM';                 Name='PRIMEVAL';    Head='PrimevalSkull';   Body='PrimevalPlate';   Legs='PrimevalGreaves';  Bonus='The Form: +2 slots, the Primal Form 20% harder and 2 s longer' }
+    )
+    WeaponsHead = 'WHIPS THAT HEAL OR WOUND, AND FIVE MYTHIC BEASTS ONLY A BEAST TAMER CAN TAME'
+    FitEach = $true
+    Weapons = @(
+      @('Weapons\Promotion\BeastWhip','Beast Whip','HEALS 6%'), @('BloodfangWhip','Bloodfang Whip','WOUND 5 S'),
+      @('BeastcallerWhip','Beastcaller Whip','HEALS 8%'), @('FeralLash','Feral Lash','WOUND 6 S'),
+      @('SavageLash','Savage Lash','WOUND AND POISON'), @('WildmendLash','Wildmend Lash','HEALS 10%'),
+      @('AlphasLash',"Alpha's Lash",'WOUND 8 S'), @('TamerWhistle',"Tamer's Whistle",'CALLS THE PACK'),
+      @('..\NPCs\Mythic\Griffin','Griffin','DIVES',8), @('..\NPCs\Mythic\Manticore','Manticore','TAIL SPIKES',8),
+      @('..\NPCs\Mythic\Phoenix','Phoenix','REBORN ONCE',8), @('..\NPCs\Mythic\Hydra','Hydra','THREE HEADS',8),
+      @('..\NPCs\Mythic\StarDragon','Star Dragon','STAR BREATH',8)
+    )
+    WeaponDir = 'Content\Items\Weapons\Summoner'
+    FamilyHead = 'THE PACK FAMILY FUSES INTO ONE'
+    Family = @(
+      @('AlphasFang',"Alpha's Fang"), @('BeastlordsCollar',"Beastlord's Collar"), @('PrimalTotem','Primal Totem'),
+      @('WildheartMantle','Wildheart Mantle'), @('EternalCrown','Eternal Crown'), @('WildCovenant','Covenant of the Wild')
+    )
+    FamilyDir = 'Content\Items\Accessories'
+  }
+  tech = @{
+    Title = 'THE TECH SUMMONER'
+    Line  = "Your drones become your armour $([char]0x2014) finished, out now in Eternia 0.10"
+    Cards = @(
+      @{ Icon='Content\Projectiles\Summoner\ScoutDrone.png'; Frames=4; Head='SCRAP';       Text='Your drones knock pieces off foes: walk over them to fill the bar' }
+      @{ Icon='Content\Projectiles\Summoner\TeslaDrone.png'; Frames=4; Head='ASSEMBLE';    Text='Q: your drones stick to you as a suit, with plates and a weapon you fire' }
+      @{ Icon='Content\Projectiles\Summoner\OmegaDrone.png'; Frames=4; Head='THE ARSENAL'; Text='From Plantera a shoulder turret; from the Moon Lord, every kind' }
+    )
+    Sets = @(
+      @{ Stage='EARLY HARDMODE';              Name='SALVAGER';    Head='SalvagerMask';    Body='SalvagerRig';        Legs='SalvagerBoots';      Bonus='The Scrap: the bar fills 25% faster, scrap flies in from farther' }
+      @{ Stage='AFTER THE MECHANICAL BOSSES'; Name='EXOFRAME';    Head='ExoframeHelm';    Body='ExoframeChest';      Legs='ExoframeGreaves';    Bonus='The Suit: plates 20% thicker, the suit 2 s longer' }
+      @{ Stage='AFTER GOLEM';                 Name='DREADNOUGHT'; Head='DreadnoughtHelm'; Body='DreadnoughtChassis'; Legs='DreadnoughtGreaves'; Bonus="The Arsenal: +2 slots, the suit's weapon and turrets 10% harder" }
+    )
+    WeaponsHead = 'SEVEN DRONES, EACH ITS OWN SUIT, AND THREE WHIPS'
+    FitEach = $true
+    Weapons = @(
+      @('..\Projectiles\Summoner\ScoutDrone','Scout Drone','ARM BLASTER',4), @('..\Projectiles\Summoner\RepeaterDrone','Repeater Drone','MINIGUN',4),
+      @('..\Projectiles\Summoner\TeslaDrone','Tesla Drone','TESLA GAUNTLET',4), @('..\Projectiles\Summoner\PlasmaDrone','Plasma Drone','PLASMA CANNON',4),
+      @('..\Projectiles\Summoner\RailDrone','Rail Drone','RAILGUN ARM',4), @('..\Projectiles\Summoner\MissileDrone','Missile Drone','SHOULDER LAUNCHER',4),
+      @('..\Projectiles\Summoner\OmegaDrone','Omega Drone','OMEGA MATRIX',4), @('Weapons\Promotion\TechWhip','Tech Whip','MARKS'),
+      @('CircuitLash','Circuit Lash','MARKS'), @('OmegaLash','Omega Lash','MARKS')
+    )
+    WeaponDir = 'Content\Items\Weapons\Summoner'
+    FamilyHead = 'THE MACHINE FAMILY FUSES INTO ONE'
+    Family = @(
+      @('CapacitorBank','Capacitor Bank'), @('FusionCapacitor','Fusion Capacitor'), @('ReactivePlating','Reactive Plating'),
+      @('AssemblyCore','Assembly Core'), @('EternalCrown','Eternal Crown'), @('MachineCovenant','Covenant of the Machine')
+    )
+    FamilyDir = 'Content\Items\Accessories'
+  }
 }
 if (-not $posters.ContainsKey($Name)) { throw "No poster called '$Name' (have: $($posters.Keys -join ', '))." }
 $P = $posters[$Name]
@@ -92,7 +218,18 @@ function WornFrame($set){
 }
 
 # --- the poster -------------------------------------------------------------------------------
-$W = 1280; $H = 1110
+# More than two rows of weapons (the Energy Gunner's 21) push the family down and the poster longer.
+$extra = [Math]::Max(0, [Math]::Ceiling($P.Weapons.Count / 8) - 2) * 130
+$W = 1280; $H = 1110 + $extra
+# A weapon id with a folder in it ('Weapons\Promotion\TechWhip') lives under Content\Items, not WeaponDir.
+# An icon from a sheet: frame 0 of $frames stacked frames (a drone's 4, a mythic beast's 8).
+function LoadIcon($path, $frames){
+  $b = LoadPng ([IO.Path]::GetFullPath($path))
+  if ($frames -gt 1) { $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$frames))), $b.PixelFormat); $b.Dispose(); return $c }
+  return $b
+}
+function WeaponFrames($wp){ if ($wp.Count -gt 3) { [int]$wp[3] } else { 1 } }
+function WeaponPng($id){ if ($id.Contains('\')) { Join-Path $repoRoot "Content\Items\$id.png" } else { Join-Path $repoRoot (Join-Path $P.WeaponDir "$id.png") } }
 $bmp = New-Object System.Drawing.Bitmap $W,$H
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
@@ -126,7 +263,7 @@ for ($i=0;$i -lt 3;$i++){
   $rp.AddArc($cx,$cy,2*$r,2*$r,180,90); $rp.AddArc($cx+$cw-2*$r,$cy,2*$r,2*$r,270,90); $rp.AddArc($cx+$cw-2*$r,$cy+$ch-2*$r,2*$r,2*$r,0,90); $rp.AddArc($cx,$cy+$ch-2*$r,2*$r,2*$r,90,90); $rp.CloseFigure()
   $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(200,46,39,24))),$rp)
   $g.DrawPath((New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255,118,98,52)),1.2),$rp)
-  $ic = LoadPng (Join-Path $repoRoot $c.Icon); $k = FitK $ic 40 34
+  $ic = LoadIcon (Join-Path $repoRoot $c.Icon) $c.Frames; $k = FitK $ic 40 34
   Pixel $ic ($cx+34-$ic.Width*$k/2) ($cy+$ch/2-$ic.Height*$k/2) $k; $ic.Dispose()
   $g.DrawString($c.Head,(F 12 'Bold'),$goldB,[float]($cx+62),[float]($cy+12))
   $g.DrawString($c.Text,(F 10.5),$soft,(New-Object System.Drawing.RectangleF ([float]($cx+62)),([float]($cy+36)),([float]($cw-74)),48))
@@ -146,25 +283,25 @@ for ($i=0;$i -lt $n;$i++){
 # the weapons
 TextC $P.WeaponsHead (F 12 'Bold') $goldB ($W/2) 640 1200
 $per = 8; $cell = 160
-$wk = ($P.Weapons | % { $ic = LoadPng (Join-Path $repoRoot (Join-Path $P.WeaponDir "$($_[0]).png")); FitK $ic 148 64; $ic.Dispose() } | Measure-Object -Minimum).Minimum   # one scale for all: sizes compare
+$wk = ($P.Weapons | % { $ic = LoadIcon (WeaponPng $_[0]) (WeaponFrames $_); FitK $ic 148 64; $ic.Dispose() } | Measure-Object -Minimum).Minimum   # one scale for all: sizes compare
 for ($i=0;$i -lt $P.Weapons.Count;$i++){
   $row = [Math]::Floor($i/$per); $col = $i % $per
   $inRow = [Math]::Min($per, $P.Weapons.Count - $row*$per)
   $mx = ($W - $inRow*$cell)/2 + $col*$cell + $cell/2; $y = 672 + $row*130
   $wp = $P.Weapons[$i]
   Glow $mx ($y+30) 46 34 70 @(255,190,100)
-  $ic = LoadPng (Join-Path $repoRoot (Join-Path $P.WeaponDir "$($wp[0]).png")); $k = $wk
+  $ic = LoadIcon (WeaponPng $wp[0]) (WeaponFrames $wp); $k = if ($P.FitEach) { [Math]::Min(4, (FitK $ic 148 64)) } else { $wk }
   Pixel $ic ($mx-$ic.Width*$k/2) ($y+30-$ic.Height*$k/2) $k; $ic.Dispose()
   TextC $wp[1] (F 10.5 'Bold') $white $mx ($y+68) $cell
   TextC $wp[2] (F 7.5 'Bold') $goldB $mx ($y+88) $cell
 }
 
 # the family
-TextC $P.FamilyHead (F 12 'Bold') $goldB ($W/2) 940 1200
+TextC $P.FamilyHead (F 12 'Bold') $goldB ($W/2) (940 + $extra) 1200
 $fc = $W / $P.Family.Count
 $fk = ($P.Family | % { $ic = LoadPng (Join-Path $repoRoot (Join-Path $P.FamilyDir "$($_[0]).png")); FitK $ic 72 64; $ic.Dispose() } | Measure-Object -Minimum).Minimum
 for ($i=0;$i -lt $P.Family.Count;$i++){
-  $mx = $fc*$i + $fc/2; $y = 974; $fa = $P.Family[$i]
+  $mx = $fc*$i + $fc/2; $y = 974 + $extra; $fa = $P.Family[$i]
   Glow $mx ($y+30) 46 34 70 @(255,190,100)
   $ic = LoadPng (Join-Path $repoRoot (Join-Path $P.FamilyDir "$($fa[0]).png")); $k = $fk
   Pixel $ic ($mx-$ic.Width*$k/2) ($y+30-$ic.Height*$k/2) $k; $ic.Dispose()
