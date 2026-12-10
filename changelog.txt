@@ -135,7 +135,7 @@
   the EXOFRAME remade (after the mechanical bosses: the plates 20% thicker and the suit 2 seconds
   longer; its pieces now the middle rung's -- 10/14/10 defense, summon damage and whip speed) and
   the DREADNOUGHT (after Golem, a war machine's head: two more slots, and the suit's weapon and
-  its turrets hit 15% harder).
+  its turrets hit 10% harder).
 - THE TECH ACCESSORIES ARE ONE FAMILY that fuses: the Capacitor Bank (the scrap, +5% summon
   damage) into the Fusion Capacitor (a slot, the suit 2 seconds longer) and the Reactive Plating
   (a slot, the plates 10% thicker), both into the new ASSEMBLY CORE (after Plantera; the key rests
@@ -149,6 +149,11 @@
 - A vanilla whip's tag now counts on the drones' bolts, as on their missiles and the suit's shots.
 - FIX: drone kits and legion staves counted your summon damage bonuses twice (+50% summon damage
   made a drone or a legionnaire hit 2.25x).
+- ASSEMBLE WAS WEIGHED IN SIMULATED BOSS FIGHTS, beside the other two Summoners: the suit holds 10
+  seconds and the key rests 15 at every tier; what grows is its weapon (1.1 times your fleet's fire
+  before Plantera, 1.3 times from it) and its turrets. Scrap comes at a steady rate for every drone,
+  so a slow Rail scavenges as much as a quick Omega; with the stage's gear the bar takes about as
+  long as the rest. The Dreadnought set's suit bonus is 10% (it was 15%).
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

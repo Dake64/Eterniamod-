@@ -41,7 +41,7 @@ namespace Eternia.Content.Items.Armor
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = "+2 minion slots, and the suit's weapon and its turrets hit 15% harder";
+            player.setBonus = "+2 minion slots, and the suit's weapon and its turrets hit 10% harder";
 
             var tech = player.GetModPlayer<TechSummonerPlayer>();
 
@@ -51,7 +51,7 @@ namespace Eternia.Content.Items.Armor
             }
 
             player.maxMinions += 2;
-            tech.AccSuitDamage += 0.15f;
+            tech.AccSuitDamage += 0.10f;
         }
 
         public override void AddRecipes() =>

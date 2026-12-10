@@ -38,6 +38,10 @@ namespace Eternia.Content.Projectiles.Summoner
             ProjectileFx.KeepTrail(Type, 6);
         }
 
+        // A drone's missile (ai[0] 0): the chance it knocks a piece of scrap off what it hits, set by the
+        // firing drone (AssembleRules.DronePieceChance). Only the owner's copy reads it.
+        public float PieceChance = AssembleRules.PieceChance;
+
         public override void SetDefaults()
         {
             Projectile.width = 12;

@@ -23,7 +23,8 @@ namespace Eternia.Content.Tech
     //   Rail      a railgun arm: hold and it charges, full it fires a beam through the whole line;
     //   Missile   a shoulder launcher: a fan of three missiles that seek and burst;
     //   Omega     a matrix: bursts of three shots that pierce and electrify.
-    // Its power is the whole fleet's (AssembleRules.SuitPower): every drone stuck to you counts.
+    // Its power is the whole fleet's (AssembleRules.SuitPower, the tier's, held in tech.SuitPower): every
+    // drone stuck to you counts.
     // From Plantera the suit carries TURRETS too (the tiers): each fires its kind's weapon on its own,
     // from its own drone, at the nearest foe it can see.
     // Everything here runs on the suit's owner's client; its shots are ordinary projectiles.
@@ -304,7 +305,7 @@ namespace Eternia.Content.Tech
                 }
             }
 
-            return Math.Max(1, (int)Math.Round(fleet * AssembleRules.SuitPower * tech.SuitDamageMult * AssembleRules.ShotSeconds(kind)));
+            return Math.Max(1, (int)Math.Round(fleet * tech.SuitPower * tech.SuitDamageMult * AssembleRules.ShotSeconds(kind)));
         }
 
         private static float FleetKnockback(Player player)

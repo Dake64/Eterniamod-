@@ -410,9 +410,9 @@ if ($exo -notmatch 'tech\.AccPlateBonus \+= 0\.20f;' -or $exo -notmatch 'tech\.A
     $exo -notmatch 'player\.setBonus = "The suit''s plates are 20% thicker, and it lasts 2 seconds longer";') {
     throw "The Exoframe is the suit: plates 20% thicker and 2 seconds longer (the scrap is the Salvager's)."
 }
-if ($dread -notmatch 'player\.maxMinions \+= 2;' -or $dread -notmatch 'tech\.AccSuitDamage \+= 0\.15f;' -or
-    $dread -notmatch 'player\.setBonus = "\+2 minion slots, and the suit''s weapon and its turrets hit 15% harder";') {
-    throw "The Dreadnought is the arsenal: two more slots, the suit's weapon and turrets 15% harder."
+if ($dread -notmatch 'player\.maxMinions \+= 2;' -or $dread -notmatch 'tech\.AccSuitDamage \+= 0\.10f;' -or
+    $dread -notmatch 'player\.setBonus = "\+2 minion slots, and the suit''s weapon and its turrets hit 10% harder";') {
+    throw "The Dreadnought is the arsenal: two more slots, the suit's weapon and turrets 10% harder (15% until the step 9 simulation)."
 }
 if ([regex]::Matches($salv, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Count -ne 3 -or [regex]::Matches($salv, 'AddIngredient<DamagedCircuit>\(\d+\)').Count -ne 3) { throw "The Salvager is forged early in hardmode: the first bars the Wall opens and damaged circuits." }
 if ([regex]::Matches($exo, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Count -ne 3) { throw "The Exoframe comes after the mechanical bosses: chlorophyte." }

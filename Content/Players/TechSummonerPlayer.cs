@@ -71,6 +71,9 @@ namespace Eternia.Content.Players
         // their armour's gift too (the Moon Lord), how many there are, and each turret's ticks to its
         // next shot (SuitWeapon).
         public int TurretMask;
+
+        // The suit's power, the world's tier's (AssembleRules.SuitPower), set when it goes on.
+        public float SuitPower = 1f;
         public bool TurretGiftsOn;
         public int TurretCount;
         public readonly int[] TurretTimer = new int[8];
@@ -399,12 +402,13 @@ namespace Eternia.Content.Players
 
             // Extended Frame holds the suit longer; Quick Release rests the key less. (Overclocked Core,
             // an old node, held it three seconds longer until 2026-12-10.)
-            int duration = AssembleRules.DurationTicks(tier) + (extendedFrame ? AssembleRules.ExtendedFrameTicks : 0) + AccSuitBonusTicks;
-            restTicks = Math.Max(AssembleRules.MinRestTicks, AssembleRules.RestTicks(tier) - AccRestCutTicks -
+            int duration = AssembleRules.SuitTicks + (extendedFrame ? AssembleRules.ExtendedFrameTicks : 0) + AccSuitBonusTicks;
+            restTicks = Math.Max(AssembleRules.MinRestTicks, AssembleRules.RestTicks - AccRestCutTicks -
                 (quickRelease ? AssembleRules.QuickReleaseTicks : 0));
 
             SuitTimer = duration;
             SuitDuration = duration;
+            SuitPower = AssembleRules.SuitPower(tier);
             MaxPlates = AssembleRules.Plates(drones.Count, Player.statLifeMax2, WornPlateMult());
             Plates = MaxPlates;
 
@@ -640,8 +644,13 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // A drone's shot carries its own chance (AssembleRules.DronePieceChance: the seconds it stands
+            // for); a suit's shot, PieceChance.
+            float chance = proj.ModProjectile is DroneLaser laser ? laser.PieceChance :
+                proj.ModProjectile is DroneMissile missile && proj.ai[0] == 0f ? missile.PieceChance :
+                AssembleRules.PieceChance;
             int pieces = target.life <= 0 ? AssembleRules.PiecesOnKill :
-                Main.rand.NextFloat() < AssembleRules.PieceChance ? 1 : 0;
+                Main.rand.NextFloat() < chance ? 1 : 0;
 
             if (pieces > 0)
             {

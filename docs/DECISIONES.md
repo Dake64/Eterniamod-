@@ -228,6 +228,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   ritmo; solo se movió el daño. Los látigos tech, a 0,85-1x del látigo vanilla de su etapa. Los
   disparos de los drones son **disparos de esbirro** (`MinionShot`): la marca de un látigo vanilla
   les suma. `tests/TechDpsSourceSmokeTest.ps1`.
+  **La simulación** (paso 9, 2026-12-10, `tools/sim_tech_assemble.ps1`): la Q vale contra un jefe
+  +17/+25/+46/+53/+112 % (antes +41/+57/+70/+95/+174 %), a la par de las otras dos. Para eso, **el
+  traje dura 10 s y la tecla descansa 15 s en todos los escalones**; lo que crece es la potencia del
+  arma (**x1,1 la flota antes de Plantera, x1,3 desde Plantera**) y las torretas (0,4 de su tipo). La
+  chatarra llega **por dron y segundo** (0,14 piezas), no por disparo: un dron lento junta lo mismo
+  que uno rápido, y con el equipo de su etapa la barra tarda lo que el descanso. El set Dreadnought
+  da +10 % al arma (era +15 %).
   *Por qué:* el dueño: "me gustaría que la Q hiciera que tus robots se peguen a tu cuerpo y te
   den una armadura y un arma especial, pero me gustaría que sea diferente para cada invocación";
   el resto de su propuesta, "si a todo" (tres rondas de `/grill-me`). La Q de antes era "un rato

@@ -7,7 +7,7 @@ using Eternia.Content.Progression;
 namespace Eternia.Content.Tech
 {
     // The Tech Summoner's numbers (D-054, docs/tech-summoner-assemble.md): SCRAP and ASSEMBLE, in one
-    // place (D-040). Provisional: the simulation (step 9) fixes them.
+    // place (D-040). Weighed against the other two Summoners in tools\sim_tech_assemble.ps1 (step 9).
     //
     // Your drones' shots knock SCRAP off what they hit; you pick it up by walking over it, and a full
     // bar lets the Class Skill key ASSEMBLE: the drones fly to you and stick to your body -- a suit
@@ -22,8 +22,16 @@ namespace Eternia.Content.Tech
         // What one piece puts in the bar: twenty pieces fill it.
         public const float ScrapPerPiece = 5f;
 
-        // The chance that a drone's shot knocks a piece off what it hits, and how many fall when the
-        // foe dies to your fleet.
+        // A drone knocks PiecesPerDroneSecond pieces off what it hits for every second of its fire, so
+        // a slow, heavy drone (the Rail, the Missile) scavenges as much as a quick one: each shot's
+        // chance is that share of the seconds it stands for. (Until step 9 it was 30% a shot, so the
+        // quick drones filled the bar three times faster, and a fleet filled it in two to five
+        // seconds: the scrap never mattered.) PieceChance is a suit's shot's (the Repeater's bullets,
+        // ENDLESS ASSEMBLY), and PiecesOnKill fall when the foe dies to your fleet.
+        public const float PiecesPerDroneSecond = 0.14f;
+
+        public static float DronePieceChance(int shotCooldown) => PiecesPerDroneSecond * shotCooldown / 60f;
+
         public const float PieceChance = 0.30f;
         public const int PiecesOnKill = 3;
 
@@ -38,16 +46,11 @@ namespace Eternia.Content.Tech
 
         // --- The suit ------------------------------------------------------------------------------
 
-        // How long the suit holds and how long the key rests after it, by the world's tier.
-        public static int DurationTicks(int tier) =>
-            tier >= MechanicTier.Perfected ? 14 * 60 :
-            tier >= MechanicTier.Deepened ? 12 * 60 :
-            10 * 60;
-
-        public static int RestTicks(int tier) =>
-            tier >= MechanicTier.Perfected ? 10 * 60 :
-            tier >= MechanicTier.Deepened ? 12 * 60 :
-            15 * 60;
+        // How long the suit holds and how long the key rests after it, at every tier: what grows is
+        // the suit's power and its turrets. (Step 9: they were 10/12/14 s and 15/12/10 s, and with the
+        // gear's seconds the suit was on 70-88% of a fight from Plantera.)
+        public const int SuitTicks = 10 * 60;
+        public const int RestTicks = 15 * 60;
 
         // --- The tiers (step 4) --------------------------------------------------------------------
         //
@@ -56,6 +59,7 @@ namespace Eternia.Content.Tech
         // its armour's gift as well. A turret fires its kind's weapon from its own drone on your body,
         // with TurretShare of the damage a second of that kind's docked drones -- on top of the suit's
         // weapon, which already carries the whole fleet. TurretCadence is its ticks between shots.
+        // (TurretShare was half until step 9.)
         public static int TurretKinds(int tier) =>
             tier >= MechanicTier.Perfected ? 7 :
             tier >= MechanicTier.Deepened ? 1 :
@@ -63,7 +67,7 @@ namespace Eternia.Content.Tech
 
         public static bool TurretGifts(int tier) => tier >= MechanicTier.Perfected;
 
-        public const float TurretShare = 0.5f;
+        public const float TurretShare = 0.4f;
         public const float TurretRange = 640f;
 
         public static int TurretCadence(SuitKind kind) => kind switch
@@ -108,7 +112,9 @@ namespace Eternia.Content.Tech
         // drone stuck to you counts, whatever its kind. A shot carries the share of that second it
         // stands for: ShotSeconds is the seconds of fleet fire in one shot, and the cadence (ticks
         // between shots) keeps the sum honest -- a Scout bolt every 12 ticks carries 12/60.
-        public const float SuitPower = 1.5f;
+        // x1.1 the fleet before Plantera, x1.3 from it (step 9; it was x1.5 at every tier). The gear,
+        // the tree and the world's tier add their "the suit's weapon hits X% harder" on top.
+        public static float SuitPower(int tier) => tier >= MechanicTier.Deepened ? 1.3f : 1.1f;
 
         public static int Cadence(SuitKind kind) => kind switch
         {

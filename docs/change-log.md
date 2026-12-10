@@ -17,6 +17,19 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-10 - Tech Summoner, paso 9: la simulación (D-054)
+
+- Objetivo: que la Q del Tech Summoner valga contra un jefe lo que las de sus dos hermanas.
+- Archivos principales: `tools/sim_tech_assemble.ps1` (nueva), `Content/Tech/AssembleRules.cs`,
+  `TechSummonerPlayer.cs`, `SuitWeapon.cs`, `DroneMinion.cs`, `DroneLaser.cs`, `DroneMissile.cs`,
+  `DreadnoughtSet.cs`, `AwakeningCeremony.cs` y dos pruebas.
+- Cambios: el traje dura 10 s y descansa 15 s en todos los escalones; el arma, x1,1 la flota antes
+  de Plantera y x1,3 desde Plantera; torretas 0,4; la chatarra, 0,14 piezas por dron y segundo; el
+  Dreadnought +10 %. La Q pasa de +41/+57/+70/+95/+174 % a +17/+25/+46/+53/+112 %. Detalle:
+  `docs/tech-summoner-assemble.md`, paso 9.
+- Verificacion: compila sin avisos nuevos; 200/200 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: la simulación no cuenta las placas rotas; cuánto recoges es una estimación.
+
 ## 2026-12-10 - Tech Summoner, paso 8: el balance contra vanilla (D-054)
 
 - Objetivo: los drones, las armas del traje y los látigos tech contra vanilla 1.4.4.9.

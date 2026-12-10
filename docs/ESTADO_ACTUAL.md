@@ -13,7 +13,7 @@
 - **Siguiente versión: 0.10**, abierta el 2026-12-05 con el sí del dueño ("si a todo"). Lleva
   los arreglos pequeños tras la 0.9, 12 efectos que no hacían nada a los enemigos, y el Energy
   Gunner, el Advanced Summoner y el Beast Tamer TERMINADOS (sin jugar), y el Tech Summoner a medio
-  rehacer (pasos 1 a 8 de 10). CHANGELOG en las dos
+  rehacer (pasos 1 a 9 de 10). CHANGELOG en las dos
   descripciones y `changelog.txt` (Workshop: 7894 de 7900, casi lleno: cada paso nuevo tiene que
   recortar líneas viejas; en el Workshop, GUIDES ya no repite el enlace del Discord, que está justo debajo).
   Se vuelve a fechar al publicarla.
@@ -189,7 +189,12 @@ solo se vio que carga sin errores (el `client.log` de la subida).
    - **Paso 8 hecho (2026-12-10, sin jugar):** cada dron, a 0,90-0,96x la invocación vanilla de su
      etapa (antes 0,19-0,63x); los látigos tech, a 0,89-0,95x; arreglado el doble bono de invocación
      de los drones **y de la legión del Advanced Summoner**; el láser de los drones recibe la marca de
-     los látigos vanilla. **Siguiente: el paso 9**, la simulación (`tools/sim_tech_assemble.ps1`).
+     los látigos vanilla.
+   - **Paso 9 hecho (2026-12-10, sin jugar):** la simulación (`tools/sim_tech_assemble.ps1`): la Q
+     valía +41/+57/+70/+95/+174 % y ahora +17/+25/+46/+53/+112 %, junto a sus hermanas. El traje dura
+     10 s y descansa 15 s siempre; el arma, x1,1 la flota antes de Plantera y x1,3 desde Plantera;
+     la chatarra, por dron y segundo. **Siguiente: el paso 10**, la guía, `ReleaseState` (doce
+     subclases), los changelogs y la línea del Workshop.
 
 ## Esta sesión (2026-12-04)
 

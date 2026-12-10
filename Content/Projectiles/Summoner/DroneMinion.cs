@@ -348,6 +348,18 @@ namespace Eternia.Content.Projectiles.Summoner
 
             ConfigureShot(shot);
 
+            // Its share of the scrap: a slow drone's shot stands for more seconds of fire (step 9).
+            float chance = AssembleRules.DronePieceChance(ShotCooldown);
+
+            if (shot.ModProjectile is DroneLaser laser)
+            {
+                laser.PieceChance = chance;
+            }
+            else if (shot.ModProjectile is DroneMissile missile)
+            {
+                missile.PieceChance = chance;
+            }
+
             Projectile.netUpdate = true;
         }
 

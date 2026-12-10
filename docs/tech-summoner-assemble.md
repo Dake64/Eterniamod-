@@ -146,7 +146,7 @@ decidió y da los pasos para probarlo.
   traje es el del dron del que tienes más (empate: el más avanzado, `SuitRank`: Scout 1,
   Repeater 2, Tesla 3, Plasma 4, Rail 5, Omega 7; el 6 queda para el Missile del paso 3). Hoy el
   traje solo se elige: su arma y su armadura propias llegan en el paso 2.
-- **El traje:** dura 10 s (12 tras Plantera, 14 tras el Moon Lord). Con tu clic, cada dron pegado
+- **El traje:** dura 10 s en todos los escalones (paso 9; antes 10 / 12 / 14). Con tu clic, cada dron pegado
   dispara SU disparo al cursor, 1,5 veces más rápido que suelto, y la mano espera (no se usa
   ningún arma, ni pico, ni bloque; las pociones sí). Te giras hacia el cursor al disparar.
 - **Las placas:** 10 % de tu vida máxima por cada dron pegado. Un golpe que cabe entero en las
@@ -155,7 +155,8 @@ decidió y da los pasos para probarlo.
   cuando de verdad te pega (`OnHurt`: si un Cinturón Negro te salva, siguen ahí). Rotas: "PLATES
   BROKEN!", los drones caen echando chispas y se reinician 5 s (no disparan ni se cuentan para otra Q).
 - **Soltar y descansar:** la Q otra vez te quita el traje. Al acabar (por tiempo, por la Q, por
-  placas o al morir), la Q descansa 15 s (12 tras Plantera, 10 tras el Moon Lord); nunca menos de 5.
+  placas o al morir), la Q descansa 15 s en todos los escalones (paso 9; antes 15 / 12 / 10); nunca
+  menos de 5.
 - **La barra** (`TechSummonerUI`, la única: se quitó la de `SubclassResourceUI`, que salía encima):
   SCRAP; llena, ASSEMBLE READY o el descanso que queda; en el traje, PLATES y los segundos.
 - **Multijugador:** cada dron lleva su estado (pegado, su sitio y el reinicio) en `SendExtraAI`, así
@@ -179,7 +180,7 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
 
 - **El arma, en un solo sitio:** `Content/Tech/SuitWeapon.cs`. Dispara desde el brazo (el dron
   del sitio 0, que es siempre uno del tipo del traje) hacia el cursor. **Su fuerza es la de toda
-  la flota:** el daño por segundo de cada dron pegado (lo que haría solo), por `SuitPower` (1,5) y
+  la flota:** el daño por segundo de cada dron pegado (lo que haría solo), por `SuitPower` (x1,1 antes de Plantera y x1,3 desde Plantera; x1,5 hasta el paso 9) y
   por los bonos del traje; cada disparo lleva la parte de segundo que le toca (`ShotSeconds`). Así
   cuentan todos los drones, sean del tipo que sean. Los drones pegados ya no disparan solos.
 - **Las armas** (cadencia en ticks, de `AssembleRules`):
@@ -315,7 +316,7 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   |---|---|---|---|---|
   | **Salvager** | inicio de hardmode (Pink) | Adamantita/Titanio, Damaged Circuit, Almas de la Noche | la barra se llena un 25 % más rápido y la chatarra vuela hacia ti desde un 50 % más lejos | 6 / 9 / 7 |
   | **Exoframe** (rehecho) | tras los mecánicos (Yellow) | Clorofita y piezas de dron | placas un 20 % más gruesas y el traje dura 2 s más | 10 / 14 / 10 |
-  | **Dreadnought** | tras Golem (Cyan) | Caparazón de escarabajo, Nullsteel, Almas del Miedo | +2 huecos; el arma del traje y sus torretas, un 15 % más fuertes | 11 / 15 / 11 |
+  | **Dreadnought** | tras Golem (Cyan) | Caparazón de escarabajo, Nullsteel, Almas del Miedo | +2 huecos; el arma del traje y sus torretas, un 10 % más fuertes (15 % hasta el paso 9) | 11 / 15 / 11 |
 
 - **El Exoframe** era el único set: chatarra +60 % y placas +20 % para cualquier Invocador, con
   12/16/12 de defensa. La chatarra pasa al Salvager; sus piezas bajan a las del peldaño del medio
@@ -391,3 +392,37 @@ Seis programados (el Missile llega con su dron en el paso 3; `SuitKind` ya lo ti
   más fuertes, el traje también. Cuánto vale la Q sobre una pelea lo mide el paso 9.
 - **Pruebas:** `tests/TechDpsSourceSmokeTest.ps1` (nueva): los siete drones y los tres látigos en su
   ventana, el daño del ítem en los esbirros (sin el doble bono) y el `MinionShot`.
+
+### Paso 9 — La simulación (2026-12-10)
+
+- **`tools/sim_tech_assemble.ps1`**, tick a tick contra un jefe solo, con las mismas cinco etapas,
+  huecos, daño de invocación y defensa del jefe que las de las otras dos subclases de Invocador, y
+  los bonos de escalón (`MechanicTierPlayer`: chatarra +0,2 y arma +10 % por escalón). Mide cuánto
+  vale la Q: la misma flota pulsándola en cuanto puede contra nunca pulsarla.
+- **Lo que salió con las reglas de los pasos 1 a 8:** +41 / +57 / +70 / +95 / +174 %, el doble que
+  sus hermanas (Advanced +17 / +44 / +52 / +51 / +98 %, Beast +20 / +16 / +51 / +49 / +111 %). Dos
+  fallos: el traje estaba puesto el 71-88 % de la pelea desde Plantera (el equipo alargaba el traje y
+  recortaba el descanso), y **la barra se llenaba en 1-5 s**: el descanso era el reloj y el equipo de
+  chatarra no servía de nada contra un jefe.
+- **Lo que cambió:**
+
+  | Qué | Antes | Ahora |
+  |---|---|---|
+  | El traje dura | 10 / 12 / 14 s | 10 s siempre |
+  | La Q descansa | 15 / 12 / 10 s | 15 s siempre |
+  | El arma del traje | x1,5 la flota | x1,1 antes de Plantera, x1,3 desde Plantera |
+  | Las torretas | 0,5 de su tipo | 0,4 de su tipo |
+  | La chatarra | un 30 % de cada disparo | 0,14 piezas por dron y segundo (el Rail lento junta lo mismo que el Omega rápido) |
+  | Set Dreadnought | arma y torretas +15 % | +10 % |
+
+  Lo que crece con los escalones es la potencia del arma y las torretas, no el tiempo. Con el equipo
+  de su etapa, la barra tarda 4-11 s, más o menos lo que descansa la tecla: ahora el equipo de
+  chatarra cuenta. Los disparos del traje (las balas del Repeater, ENDLESS ASSEMBLY) siguen con un
+  30 % por disparo.
+- **Resultado:** +17 / +25 / +46 / +53 / +112 %, al lado de sus hermanas.
+- **Fuera de la cuenta** (igual en las dos columnas): tu látigo, el empuje, las quemaduras y el
+  Electrified, lo que da a otros enemigos. Y **las placas**: se cuenta que el traje dura su reloj
+  entero; si un jefe las rompe antes, el traje acaba y los drones se reinician 5 s. Cuánto recoges de
+  la chatarra es una estimación (35 % sin imán; el Targeting Uplink y el set Salvager lo suben).
+- **Pruebas:** `TechSummonerSourceSmokeTest` fija las cifras de la simulación; `SubclassArmor`, el
+  10 % del Dreadnought.

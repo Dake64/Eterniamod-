@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Particles;
+using Eternia.Content.Tech;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -17,6 +18,10 @@ namespace Eternia.Content.Projectiles.Summoner
         // Set by the firing drone (see DroneMinion.ConfigureShot): the debuff this bolt inflicts.
         public int DebuffType = -1;
         public int DebuffTime = 120;
+
+        // Set by the firing drone too: the chance this bolt knocks a piece of scrap off what it hits
+        // (AssembleRules.DronePieceChance). Only the owner's copy reads it (TechSummonerPlayer).
+        public float PieceChance = AssembleRules.PieceChance;
 
         public override void SetStaticDefaults()
         {

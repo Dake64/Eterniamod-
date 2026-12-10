@@ -280,8 +280,8 @@ namespace Eternia.Content.Systems
                     ? "THE LAST LIGHT: the Ascension lasts eight seconds, your summons hit 30% harder in it and its echoes carry twice as much, and as it ends every summon bursts upon the foe nearest it -- a full hit of its own. The key rests ten seconds."
                     : "THE ECHO SPLITS: every hit's echo leaps to two foes instead of one, the Ascension lasts seven seconds, and the key rests twelve seconds, not fifteen.",
                 "Tech Summoner" => final
-                    ? $"THE FULL ARSENAL: every kind of drone you have out joins the suit, each a turret that fires on its own and each with its armour's gift. It holds {AssembleRules.DurationTicks(MechanicTier.Perfected) / 60} seconds and the key rests only {AssembleRules.RestTicks(MechanicTier.Perfected) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder."
-                    : $"THE SHOULDER TURRET: your second kind of drone rides the suit as a turret that fires on its own at the nearest foe. It holds {AssembleRules.DurationTicks(MechanicTier.Deepened) / 60} seconds and the key rests {AssembleRules.RestTicks(MechanicTier.Deepened) / 60}, not {AssembleRules.RestTicks(0) / 60}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder.",
+                    ? $"THE FULL ARSENAL: every kind of drone you have out joins the suit, each a turret that fires on its own and each with its armour's gift. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder."
+                    : $"THE SHOULDER TURRET: your second kind of drone rides the suit as a turret that fires on its own at the nearest foe, and the suit's weapon carries {AssembleRules.SuitPower(MechanicTier.Deepened):0.#} times your fleet's fire, not {AssembleRules.SuitPower(MechanicTier.Awakened):0.#}. Scrap fills {gain}% faster, the plates are {power}% thicker and the suit's weapon hits {power}% harder.",
 
                 _ => null,
             };

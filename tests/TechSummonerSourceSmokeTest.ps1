@@ -14,8 +14,8 @@ function Read-File($rel) {
 # ASSEMBLES: the drones stick to you as a suit whose PLATES take the blows and whose weapon you fire.
 
 $rules = Read-File "Content\Tech\AssembleRules.cs"
-foreach ($member in @("public const float MaxScrap", "public const float ScrapPerPiece", "public static int DurationTicks(int tier)",
-                      "public static int RestTicks(int tier)", "public static int Plates(", "public const int RebootTicks",
+foreach ($member in @("public const float MaxScrap", "public const float ScrapPerPiece", "public const int SuitTicks",
+                      "public const int RestTicks", "public static int Plates(", "public const int RebootTicks",
                       "public const int MinRestTicks")) {
     if ($rules -notmatch [regex]::Escape($member)) { throw "AssembleRules should hold '$member' (the numbers in one place, D-040)." }
 }
@@ -118,7 +118,7 @@ $weapon = Read-File "Content\Tech\SuitWeapon.cs"
 foreach ($token in @("case SuitKind.Repeater:", "case SuitKind.Tesla:", "case SuitKind.Plasma:", "case SuitKind.Omega:", "case SuitKind.Missile:",
                      "ProjectileType<DroneMissile>()", "AssembleRules.MissileSalvo", "AssembleRules.MissileRetortKnockback",
                      "ProjectileType<SuitBolt>()", "ProjectileType<TeslaArc>()", "ProjectileType<PlasmaOrb>()", "ProjectileType<RailBeam>()",
-                     "AssembleRules.RailChargeTicks", "AssembleRules.RepeaterSpinUpTicks", "AssembleRules.SuitPower", "drone.DamagePerSecond(player)",
+                     "AssembleRules.RailChargeTicks", "AssembleRules.RepeaterSpinUpTicks", "tech.SuitPower", "drone.DamagePerSecond(player)",
                      "public static void Retort(")) {
     if ($weapon -notmatch [regex]::Escape($token)) { throw "SuitWeapon should fire each suit its own way, with the fleet's power ('$token')." }
 }
@@ -264,6 +264,33 @@ foreach ($whip in $whips.Keys) {
     if ($proj -notmatch "RequiredSubclass" -or $proj -notmatch "Tech Summoner") {
         throw "$($whips[$whip]) should be Tech Summoner gear."
     }
+}
+
+# --- The simulation (step 9, tools\sim_tech_assemble.ps1, 2026-12-10) ------------------------------------
+# The key was weighed with these against the other two Summoners: +17/+25/+46/+53/+112% (it was
+# +41/+57/+70/+95/+174%). Change one and run the simulation again.
+$rules = Read-File "Content\Tech\AssembleRules.cs"
+foreach ($pin in @('public const int SuitTicks = 10 \* 60;', 'public const int RestTicks = 15 \* 60;',
+                   'SuitPower\(int tier\) => tier >= MechanicTier\.Deepened \? 1\.3f : 1\.1f;', 'public const float TurretShare = 0\.4f;',
+                   'public const float PiecesPerDroneSecond = 0\.14f;',
+                   'DronePieceChance\(int shotCooldown\) => PiecesPerDroneSecond \* shotCooldown / 60f;')) {
+    if ($rules -notmatch $pin) { throw "AssembleRules changed ('$pin'): run tools\sim_tech_assemble.ps1 again and keep the key beside its siblings." }
+}
+# A drone's shot carries its own chance of scrap (the seconds it stands for): a slow drone scavenges as
+# much as a quick one.
+$droneBase = Read-File "Content\Projectiles\Summoner\DroneMinion.cs"
+foreach ($pin in @('float chance = AssembleRules\.DronePieceChance\(ShotCooldown\);', 'laser\.PieceChance = chance;', 'missile\.PieceChance = chance;')) {
+    if ($droneBase -notmatch $pin) { throw "A drone gives its shot its share of the scrap ('$pin')." }
+}
+$player = Read-File "Content\Players\TechSummonerPlayer.cs"
+if ($player -notmatch 'proj\.ModProjectile is DroneLaser laser \? laser\.PieceChance :' -or
+    $player -notmatch 'proj\.ModProjectile is DroneMissile missile && proj\.ai\[0\] == 0f \? missile\.PieceChance :') {
+    throw "The scrap a drone's shot knocks off is the shot's own chance; a suit's shot keeps PieceChance."
+}
+if ($player -notmatch 'SuitPower = AssembleRules\.SuitPower\(tier\);') { throw "The suit takes the tier's power when it goes on." }
+$sim = Read-File "tools\sim_tech_assemble.ps1"
+foreach ($pin in @("'PiecesPerDroneSecond'", "'SuitTicks'", "'RestTicks'", '\$codePower = @', 'DreadnoughtSet\.cs')) {
+    if ($sim -notmatch $pin) { throw "tools\sim_tech_assemble.ps1 reads the game's numbers ('$pin')." }
 }
 
 Write-Host "Tech Summoner source smoke test passed."
