@@ -118,5 +118,8 @@ La silueta se crea en el momento a partir de su propio dibujo y se libera al est
 
 ## Pendiente de decidir (dueño)
 
-- La caja de golpe (92x112, la misma de siempre) cubre el torso, no las alas ni la capa.
+- ~~La caja de golpe cubre solo el torso.~~ **HECHO (2026-12-11, D-058):**
+  - se le puede pegar en 150x350, de la corona al borde de la capa;
+  - las hojas de las alas y el orbe quedan fuera;
+  - hace daño al tocarlo solo en 92x112 alrededor del núcleo, como antes.
 - Idea que sigue abierta para los dos: cadenas o alas que reaccionen a los ataques.

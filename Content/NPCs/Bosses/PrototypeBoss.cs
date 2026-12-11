@@ -44,14 +44,17 @@ namespace Eternia.Content.NPCs.Bosses
     // in NPC.ai[3].
     public abstract class PrototypeBoss : ModNPC, IWeakPointBoss
     {
-        // The socket: the sprite centre plus (0,-6), as a fraction of the half-height.
-        private static readonly WeakSpot[] weakSpots =
-        {
-            new WeakSpot(WeakVerb.Interrupt, 0f, -6f / 56f, 22f, SpotWhen.Always, 1, -1, 0, true),
-            new WeakSpot(WeakVerb.Shatter, 0f, -6f / 56f, 20f, SpotWhen.Wounded, 1, -1, 0, false),
-        };
+        // The socket: the soul, Core + (0,-6), as a fraction of the half-height
+        // (WeakPointProfiles.WorldPosition scales a spot by the hitbox, which is centred on the body).
+        private WeakSpot[] weakSpots;
 
-        public WeakSpot[] WeakSpots => weakSpots;
+        private float SocketY => -(CoreLift + 6f) / (HitboxHeight / 2f);
+
+        public WeakSpot[] WeakSpots => weakSpots ??= new[]
+        {
+            new WeakSpot(WeakVerb.Interrupt, 0f, SocketY, 22f, SpotWhen.Always, 1, -1, 0, true),
+            new WeakSpot(WeakVerb.Shatter, 0f, SocketY, 20f, SpotWhen.Wounded, 1, -1, 0, false),
+        };
 
         // The vent's warning, its bolts and its end (VentTelegraph ticks later than before).
         private const int VentFirstWave = 20 + WeakPointRules.VentTelegraph;
@@ -82,7 +85,7 @@ namespace Eternia.Content.NPCs.Bosses
             BeginReposition();
             NPC.netUpdate = true;
 
-            SoundEngine.PlaySound(SoundID.NPCDeath14 with { Volume = 0.6f, Pitch = 0.6f }, NPC.Center);
+            SoundEngine.PlaySound(SoundID.NPCDeath14 with { Volume = 0.6f, Pitch = 0.6f }, Core);
         }
         // --- Per-version tuning -------------------------------------------------------------
         protected virtual int BaseLife => 6000;
@@ -111,11 +114,27 @@ namespace Eternia.Content.NPCs.Bosses
         // are placed in those units, so they leave the parts of the body the sprite shows.
         protected virtual float ArtScale => 1f;
 
-        // How far above its frame's centre this body's soul sits in the art, beyond the 6 px every
-        // Prototype shares (texture px). The frame is drawn with that point on the NPC's centre, so
-        // the soul always burns at NPC.Center + (0, -6) -- where DrawCore, the weak spots and every
-        // burst expect it -- however high the art puts it.
+        // How far above the middle of its body its core sits in the art, beyond the 6 px every
+        // Prototype shares (texture px). The generator centres each body in its frame and the
+        // frame is drawn centred on NPC.Center, so the hitbox -- always centred on NPC.Center --
+        // covers the body from head to feet. Everything the fight is built round (where it moves
+        // to, aims and shoots from, its light, its bursts, the weak spots, the soul at
+        // Core + (0, -6)) is the CORE. Until 2026-12-11 the frame was drawn with the core on
+        // NPC.Center, and a 92x112 hitbox round it left the legs and the head unhittable.
         protected virtual float CoreLift => 0f;
+
+        public Vector2 Core => NPC.Center + new Vector2(0f, -CoreLift);
+
+        // Its hitbox, what can be struck: the body from head to feet, not its chains or wing tips
+        // (measured on tools/gen_bosses.ps1's sheets; each boss sets its own).
+        protected virtual int HitboxWidth => 120;
+        protected virtual int HitboxHeight => 300;
+
+        // What hurts on contact is smaller: the old box round the core, its chest and hips
+        // (ModifyCollisionData). Brushing a dangling foot or the hem of a cape should not hurt like
+        // ramming its chest, and the fight's contact keeps the reach it was balanced with.
+        private const int ContactWidth = 92;
+        private const int ContactHeight = 112;
 
         // Which colour its shots burn (PrototypeShotColors): it rides in every shot's ai[2].
         protected virtual float ShotColour => PrototypeShotColors.Failed;
@@ -234,8 +253,8 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void SetDefaults()
         {
-            NPC.width = 92;
-            NPC.height = 112;
+            NPC.width = HitboxWidth;
+            NPC.height = HitboxHeight;
             NPC.damage = BaseContactDamage;
             NPC.defense = BaseDefense;
             NPC.lifeMax = BaseLife;
@@ -252,6 +271,14 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         public override void ModifyNPCLoot(NPCLoot npcLoot) => ConfigureLoot(npcLoot);
+
+        // Contact damage comes from the box round its core alone (called on the server and clients).
+        public override bool ModifyCollisionData(Rectangle victimHitbox, ref int immunityCooldownSlot,
+            ref MultipliableFloat damageMultiplier, ref Rectangle npcHitbox)
+        {
+            npcHitbox = new Rectangle((int)Core.X - ContactWidth / 2, (int)Core.Y - ContactHeight / 2, ContactWidth, ContactHeight);
+            return true;
+        }
 
         // The world remembers the kill (OnKill runs on the authority alone): the flag Boss
         // Checklist reads, saved with the world and sent to every client.
@@ -317,11 +344,11 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
-            NPC.spriteDirection = player.Center.X > NPC.Center.X ? 1 : -1;
+            NPC.spriteDirection = player.Center.X > Core.X ? 1 : -1;
             NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.02f, -0.25f, 0.25f);
 
             coreGlow = 0.3f + (1f - LifeFraction) * 0.7f;
-            Lighting.AddLight(NPC.Center, CoreColor.ToVector3() * (0.9f * coreGlow));
+            Lighting.AddLight(Core, CoreColor.ToVector3() * (0.9f * coreGlow));
             SoulFx();
 
             // The Core Vent's window, counted down on every machine; the core flares while it is open.
@@ -395,21 +422,21 @@ namespace Eternia.Content.NPCs.Bosses
             step = 0;
             NPC.netUpdate = true; // phase flip -- resync state for MP clients
 
-            SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
-            SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
+            SoundEngine.PlaySound(SoundID.Roar, Core);
+            SoundEngine.PlaySound(SoundID.Item122, Core);
 
             if (!Main.dedServ)
             {
                 Main.instance.CameraModifiers.Add(
                     new PunchCameraModifier(
-                        NPC.Center, Main.rand.NextVector2Unit(),
+                        Core, Main.rand.NextVector2Unit(),
                         14f, 6f, 22, 1600f, "PrototypePhase"));
             }
 
             // The vessel cracks further open: a flash in the window, a ring of its light thrown out,
             // sparks, and motes rising. Its own particles, in its own colour (they do nothing on a
             // server).
-            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            Vector2 soul = Core + new Vector2(0f, -6f);
             ParticleBursts.Flash(soul, CoreColor, 2, 8, 20);
             ParticleBursts.Ring(soul, CoreColor, 24f, 320f, 30, 3);
             ParticleBursts.Sparks(soul, CoreColor, 40, 12f, 30);
@@ -423,7 +450,7 @@ namespace Eternia.Content.NPCs.Bosses
             if (phase == 3 && Main.netMode != NetmodeID.MultiplayerClient)
             {
                 Projectile.NewProjectile(
-                    NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
+                    NPC.GetSource_FromAI(), Core, Vector2.Zero,
                     ModContent.ProjectileType<PrototypeShockwave>(),
                     ScaledDamage((int)(28 * ProjectileDamageScale)), 0f, Main.myPlayer, 0f, 0f, ShotColour);
             }
@@ -435,7 +462,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             if (actionTimer == 6)
             {
-                SoundEngine.PlaySound(SoundID.Roar, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Roar, Core);
             }
 
             if (actionTimer > 70)
@@ -446,7 +473,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void DoReposition(Player player)
         {
-            float side = NPC.Center.X < player.Center.X ? 1f : -1f;
+            float side = Core.X < player.Center.X ? 1f : -1f;
 
             // Phase 1 keeps more distance and holds it longer between attacks, so the player gets
             // a beat to reposition instead of a machine that never leaves their side.
@@ -524,7 +551,7 @@ namespace Eternia.Content.NPCs.Bosses
                     // Wind up from a stand-off spot beside the player, not by drifting onto
                     // them: the creep toward player.Center meant the machine was already in
                     // your face before the dash even started.
-                    float windSide = NPC.Center.X < player.Center.X ? -1f : 1f;
+                    float windSide = Core.X < player.Center.X ? -1f : 1f;
                     MoveToward(player.Center + new Vector2(windSide * 200f, -70f), 6f, 0.25f);
                     NPC.velocity *= 0.85f;
 
@@ -534,10 +561,10 @@ namespace Eternia.Content.NPCs.Bosses
                     // first swing, which is Duke Fishron territory.
                     if (actionTimer > (phase == 3 ? 10 : phase == 2 ? 16 : 22))
                     {
-                        Vector2 dir = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitX);
+                        Vector2 dir = (player.Center - Core).SafeNormalize(Vector2.UnitX);
                         NPC.velocity = dir * (phase == 3 ? 26f : phase == 2 ? 21f : 18f) * SpeedScale;
                         NPC.netUpdate = true; // sharp velocity change -- sync it for MP clients
-                        SoundEngine.PlaySound(SoundID.Item71, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.Item71, Core);
                         StepTo(1);
                     }
 
@@ -547,7 +574,7 @@ namespace Eternia.Content.NPCs.Bosses
                     if (actionTimer % 5 == 0 && Main.netMode != NetmodeID.MultiplayerClient)
                     {
                         Projectile.NewProjectile(
-                            NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.25f,
+                            NPC.GetSource_FromAI(), Core, NPC.velocity * 0.25f,
                             SlashType,
                             ScaledDamage((int)(22 * ProjectileDamageScale)), 4f, Main.myPlayer, 0f, 0f, ShotColour);
                     }
@@ -586,14 +613,14 @@ namespace Eternia.Content.NPCs.Bosses
             int shots = phase == 3 ? 7 : phase == 2 ? 5 : 3;
             int cadence = phase == 3 ? 16 : 22;
 
-            float side = NPC.Center.X < player.Center.X ? 1f : -1f;
+            float side = Core.X < player.Center.X ? 1f : -1f;
             MoveToward(player.Center + new Vector2(side * 320f, -120f), 7f * SpeedScale, 0.2f);
 
             if (actionTimer % cadence == cadence - 1)
             {
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    Vector2 baseDir = (player.Center - NPC.Center).SafeNormalize(Vector2.UnitY);
+                    Vector2 baseDir = (player.Center - Core).SafeNormalize(Vector2.UnitY);
                     float spread = MathHelper.ToRadians(shots * 4f);
 
                     for (int i = 0; i < shots; i++)
@@ -603,13 +630,13 @@ namespace Eternia.Content.NPCs.Bosses
                         Vector2 vel = baseDir.RotatedBy(angle) * (phase == 3 ? 9f : 7.5f);
 
                         Projectile.NewProjectile(
-                            NPC.GetSource_FromAI(), NPC.Center, vel,
+                            NPC.GetSource_FromAI(), Core, vel,
                             ModContent.ProjectileType<PrototypePlasmaBolt>(),
                             ScaledDamage((int)(20 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                     }
                 }
 
-                SoundEngine.PlaySound(SoundID.Item33, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item33, Core);
                 step++;
 
                 if (step >= volleys)
@@ -626,18 +653,18 @@ namespace Eternia.Content.NPCs.Bosses
                 case 0:
                     Vector2 lineUp =
                         new Vector2(
-                            NPC.Center.X < player.Center.X ? player.Center.X - 480f : player.Center.X + 480f,
+                            Core.X < player.Center.X ? player.Center.X - 480f : player.Center.X + 480f,
                             player.Center.Y);
 
                     MoveToward(lineUp, 15f * SpeedScale, 0.5f);
 
                     if (actionTimer > (phase == 3 ? 22 : 30) ||
-                        (System.Math.Abs(NPC.Center.Y - player.Center.Y) < 30f && actionTimer > 14))
+                        (System.Math.Abs(Core.Y - player.Center.Y) < 30f && actionTimer > 14))
                     {
-                        float dir = player.Center.X > NPC.Center.X ? 1f : -1f;
+                        float dir = player.Center.X > Core.X ? 1f : -1f;
                         NPC.velocity = new Vector2(dir * (phase == 3 ? 33f : phase == 2 ? 27f : 22f) * SpeedScale, 0f);
                         NPC.netUpdate = true; // sharp velocity change -- sync it for MP clients
-                        SoundEngine.PlaySound(SoundID.Item122, NPC.Center);
+                        SoundEngine.PlaySound(SoundID.Item122, Core);
                         StepTo(1);
                     }
 
@@ -649,7 +676,7 @@ namespace Eternia.Content.NPCs.Bosses
                         for (int s = -1; s <= 1; s += 2)
                         {
                             Projectile.NewProjectile(
-                                NPC.GetSource_FromAI(), NPC.Center, new Vector2(0f, s * 5f),
+                                NPC.GetSource_FromAI(), Core, new Vector2(0f, s * 5f),
                                 ModContent.ProjectileType<PrototypePlasmaBolt>(),
                                 ScaledDamage((int)(18 * ProjectileDamageScale)), 1f, Main.myPlayer, 0f, 0f, ShotColour);
                         }
@@ -678,12 +705,12 @@ namespace Eternia.Content.NPCs.Bosses
 
                     Projectile.NewProjectile(
                         NPC.GetSource_FromAI(),
-                        NPC.Center + Main.rand.NextVector2Circular(40f, 40f), vel,
+                        Core + Main.rand.NextVector2Circular(40f, 40f), vel,
                         SeekerType,
                         ScaledDamage((int)(24 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
 
-                SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item92, Core);
                 step++;
             }
 
@@ -703,7 +730,7 @@ namespace Eternia.Content.NPCs.Bosses
             if (actionTimer < throwAt)
             {
                 // Back off to lashing range, beside and above the player, not on top of them.
-                float side = NPC.Center.X < player.Center.X ? -1f : 1f;
+                float side = Core.X < player.Center.X ? -1f : 1f;
                 MoveToward(player.Center + new Vector2(side * 300f, -160f), 7f * SpeedScale, 0.25f);
                 return;
             }
@@ -716,7 +743,7 @@ namespace Eternia.Content.NPCs.Bosses
 
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
-                    float aim = (player.Center - NPC.Center).ToRotation();
+                    float aim = (player.Center - Core).ToRotation();
                     Vector2 shackle = PrototypeChainLash.AnchorOf(NPC, aim);
                     aim = (player.Center - shackle).ToRotation();
 
@@ -731,7 +758,7 @@ namespace Eternia.Content.NPCs.Bosses
                     }
                 }
 
-                SoundEngine.PlaySound(SoundID.Grab with { Pitch = -0.4f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Grab with { Pitch = -0.4f }, Core);
             }
 
             if (actionTimer > throwAt + PrototypeChainLash.Lifetime)
@@ -750,7 +777,7 @@ namespace Eternia.Content.NPCs.Bosses
             {
                 NPC.ai[2] = (int)((VentRing - 1) * WeakPointRules.VentWindowShare((int)NPC.ai[3]));
                 NPC.netUpdate = true;
-                SoundEngine.PlaySound(SoundID.Item13 with { Volume = 0.7f, Pitch = -0.3f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item13 with { Volume = 0.7f, Pitch = -0.3f }, Core);
             }
 
             if (actionTimer == VentFirstWave || actionTimer == VentSecondWave)
@@ -758,12 +785,12 @@ namespace Eternia.Content.NPCs.Bosses
                 if (Main.netMode != NetmodeID.MultiplayerClient)
                 {
                     Projectile.NewProjectile(
-                        NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
+                        NPC.GetSource_FromAI(), Core, Vector2.Zero,
                         ModContent.ProjectileType<PrototypeShockwave>(),
                         ScaledDamage((int)(30 * ProjectileDamageScale)), 0f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
 
-                SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item14, Core);
             }
 
             if (actionTimer == VentRing && Main.netMode != NetmodeID.MultiplayerClient)
@@ -775,7 +802,7 @@ namespace Eternia.Content.NPCs.Bosses
                     Vector2 vel = (MathHelper.TwoPi * i / spokes).ToRotationVector2() * 7f;
 
                     Projectile.NewProjectile(
-                        NPC.GetSource_FromAI(), NPC.Center, vel,
+                        NPC.GetSource_FromAI(), Core, vel,
                         ModContent.ProjectileType<PrototypePlasmaBolt>(),
                         ScaledDamage((int)(22 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
@@ -803,7 +830,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void MoveToward(Vector2 target, float maxSpeed, float accel)
         {
-            Vector2 delta = target - NPC.Center;
+            Vector2 delta = target - Core;
 
             if (delta.Length() > 12f)
             {
@@ -838,7 +865,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             float unit = ArtScale * 2f;
-            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            Vector2 soul = Core + new Vector2(0f, -6f);
 
             if (Main.rand.NextFloat() < 0.35f + 0.4f * coreGlow)
             {
@@ -863,7 +890,7 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
-            Vector2 core = NPC.Center + new Vector2(0f, -6f);
+            Vector2 core = Core + new Vector2(0f, -6f);
             Dust d = Dust.NewDustPerfect(core + Main.rand.NextVector2Circular(14f, 14f), DustID.BlueTorch,
                 Main.rand.NextVector2Circular(2.5f, 2.5f), 60, CoreColor, 1.6f);
             d.noGravity = true;
@@ -877,7 +904,7 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
-            Dust d = Dust.NewDustPerfect(NPC.Center + new Vector2(0f, -6f), DustID.Electric,
+            Dust d = Dust.NewDustPerfect(Core + new Vector2(0f, -6f), DustID.Electric,
                 Main.rand.NextVector2Circular(4f, 4f), 0, default, 1.1f);
             d.noGravity = true;
         }
@@ -896,7 +923,7 @@ namespace Eternia.Content.NPCs.Bosses
             NPC.dontTakeDamage = true;
             NPC.velocity = Vector2.Lerp(NPC.velocity, DeathDrift, 0.1f);
             NPC.rotation *= 0.9f;
-            Lighting.AddLight(NPC.Center, CoreColor.ToVector3() * 1.3f);
+            Lighting.AddLight(Core, CoreColor.ToVector3() * 1.3f);
 
             if (!Main.dedServ)
             {
@@ -971,7 +998,7 @@ namespace Eternia.Content.NPCs.Bosses
             Rectangle src = new Rectangle(0, NPC.frame.Y, body.Width, frameHeight);
 
             const float scale = 1f;
-            Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f - CoreLift);
+            Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f);
             Vector2 pos = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
 
             if (phase == 3)
@@ -1104,7 +1131,7 @@ namespace Eternia.Content.NPCs.Bosses
             Texture2D glow = coreGlowAsset.Value;
 
             Vector2 coreOrigin = new Vector2(glow.Width / 2f, glow.Height / 2f);
-            Vector2 corePos = pos + new Vector2(0f, -6f);
+            Vector2 corePos = pos + new Vector2(0f, -CoreLift - 6f);
 
             for (int i = 0; i < 6; i++)
             {
@@ -1158,11 +1185,11 @@ namespace Eternia.Content.NPCs.Bosses
             // The killing blow: a crack of light as its death begins (the rest is its own).
             if (NPC.life <= 0)
             {
-                Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+                Vector2 soul = Core + new Vector2(0f, -6f);
                 ParticleBursts.Flash(soul, Color.White, 2, 7, 16);
                 ParticleBursts.Ring(soul, CoreColor, 16f, 220f, 26, 2);
                 Main.instance.CameraModifiers.Add(
-                    new PunchCameraModifier(NPC.Center, Main.rand.NextVector2Unit(), 10f, 6f, 18, 1600f, "PrototypeDying"));
+                    new PunchCameraModifier(Core, Main.rand.NextVector2Unit(), 10f, 6f, 18, 1600f, "PrototypeDying"));
             }
         }
 
@@ -1170,7 +1197,7 @@ namespace Eternia.Content.NPCs.Bosses
         // rising away in motes, smoke, flakes and a hard shake -- and then the boss's own ending.
         private void FinalBurst()
         {
-            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            Vector2 soul = Core + new Vector2(0f, -6f);
 
             ParticleBursts.Flash(soul, Color.White, 3, 12, 26);
             ParticleBursts.Ring(soul, CoreColor, 30f, 460f, 44, 3);
@@ -1188,7 +1215,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             Main.instance.CameraModifiers.Add(
                 new PunchCameraModifier(
-                    NPC.Center, Main.rand.NextVector2Unit(),
+                    Core, Main.rand.NextVector2Unit(),
                     20f, 6f, 30, 2000f, "PrototypeDeath"));
 
             DeathBurst(soul);

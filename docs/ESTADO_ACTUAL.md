@@ -273,11 +273,18 @@ solo se vio que carga sin errores (el `client.log` de la subida).
        añicos**.
 
      Es la primera vez que el mod lee los píxeles de una textura (`GetData`): si algo falla al
-     matarlos, mirar `client.log`. Siguiente paso del punto 1: la zona de golpe.
-   - **Falta que decida el dueño:** (1) si la zona de golpe (92x112) crece, porque el cráneo del
-     01 y las alas y la capa del 02 quedan fuera; (2) la propuesta de cadenas o alas que
-     reaccionan; (3) el número de la próxima
-     versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
+     matarlos, mirar `client.log`. Commit `0d3e236`.
+   - **Se le puede pegar en todo el cuerpo** (2026-12-11, D-058; sin commit y sin jugar).
+     - La zona de golpe cubre de la cabeza a los pies: 120x300 el 01 y 150x350 el 02.
+     - Hace daño al tocarlo solo en la caja de siempre, 92x112 alrededor del núcleo
+       (`ModifyCollisionData`).
+     - Para eso, `NPC.Center` es ahora el centro del cuerpo. Toda la pelea (moverse, apuntar,
+       disparar, luces, el alma, los puntos débiles, las cadenas) sale de `Core`, 64 px más
+       arriba.
+     - **El punto 1 está terminado.** Al probarlo, vigilar si la pelea dura menos ahora que se le
+       acierta más.
+   - **Falta que decida el dueño:** (1) la propuesta de cadenas o alas que reaccionan; (2) el
+     número de la próxima versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
      vaya con la versión de `build.txt` (hoy 0.10, ya publicada). Además, `description_workshop.txt`
      está en 7846 de 7900 caracteres. Falta probarlo en el juego y preguntar por el commit.
 

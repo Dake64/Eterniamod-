@@ -63,7 +63,7 @@ $masks = @{}
 foreach ($boss in $bosses) {
     $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
     try {
-        # Bigger than the 92x112 hitbox but inside its canvas: art that touches the edge has
+        # Bigger than the old 92x112 hitbox but inside its canvas: art that touches the edge has
         # been cropped, and on a boss that shows as a limb sliced off mid-swing.
         $minX = [int]::MaxValue; $maxX = -1; $minY = [int]::MaxValue; $maxY = -1
         $sb = New-Object System.Text.StringBuilder
@@ -88,7 +88,7 @@ foreach ($boss in $bosses) {
         $h = $maxY - $minY + 1
 
         if ($w -lt 80 -or $h -lt 100) {
-            throw "$boss.png is only ${w}x${h}; that is smaller than the 92x112 hitbox it has to fill."
+            throw "$boss.png is only ${w}x${h}; that is too small for a boss."
         }
 
         # --- the value structure, which is what makes them frightening -------
@@ -226,6 +226,27 @@ foreach ($boss in $bosses) {
         if ($lit -eq 0 -or $lit -gt $drawn * 0.35) { throw "${boss}_Phase3_Glow.png lights $lit of $drawn pixels; a glow mask is the lights, not the body." }
     } finally { $body.Dispose(); $p3.Dispose(); $p3Glow.Dispose() }
 }
+# The hitbox fits the body (2026-12-11): each boss's HitboxWidth x HitboxHeight, centred on the
+# frame's centre (the point drawn on NPC.Center), must hold most of what is drawn -- the chains,
+# hands, wing blades and the orb may stick out -- and be mostly body, not air.
+foreach ($boss in $bosses) {
+    $src = Get-Content -Raw (Join-Path $bossDir "$boss.cs")
+    if ($src -notmatch 'HitboxWidth => (\d+);') { throw "$boss has no HitboxWidth." }; $bw = [int]$Matches[1]
+    if ($src -notmatch 'HitboxHeight => (\d+);') { throw "$boss has no HitboxHeight." }; $bh = [int]$Matches[1]
+    foreach ($sheet in @("$boss.png", "${boss}_Phase3.png")) {
+        $bmp = Read-Bitmap (Join-Path $bossDir $sheet)
+        try {
+            $fh = $bmp.Height / 4; $x0 = $bmp.Width / 2 - $bw / 2; $y0 = $fh / 2 - $bh / 2
+            $inside = 0; $drawn = 0
+            for ($y = 0; $y -lt $fh; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+                if ($bmp.GetPixel($x, $y).A -gt 0) { $drawn++; if ($x -ge $x0 -and $x -lt $x0 + $bw -and $y -ge $y0 -and $y -lt $y0 + $bh) { $inside++ } }
+            } }
+            if ($inside -lt $drawn * 0.75) { throw "$sheet keeps only $inside of $drawn drawn pixels inside its ${bw}x${bh} hitbox; whole parts of the body cannot be struck." }
+            if ($inside -lt ($bw / 2) * ($bh / 2) * 0.40) { throw "$sheet fills less than 40% of its ${bw}x${bh} hitbox; shots that miss the body would hit." }
+        } finally { $bmp.Dispose() }
+    }
+}
+
 if ($baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3"' -or $baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3_Glow"' -or $baseSrc -notmatch 'BreakApart\(soul\);') {
     throw "PrototypeBoss should draw each boss's phase 3 sheet and break it apart as phase 3 begins."
 }

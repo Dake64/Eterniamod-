@@ -255,6 +255,17 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 - **D-026** · 2026-10-06 · Topes de nivel: cada jefe del Códice sube el tope (del 10 al 100), y
   el Despertar llega a nivel 20. *Por qué:* sugerencia de un jugador (goober); ver
   `change-log.md`.
+- **D-058** · 2026-12-11 · A un jefe de Eternia **se le puede pegar en todo el cuerpo**, pero
+  **solo hace daño al tocarlo en su torso**.
+  - La zona de golpe cubre el cuerpo de la cabeza a los pies. No cubre lo fino ni lo suelto
+    (cadenas, manos, hojas de las alas, el orbe). Medidas: Prototype 01, 120x300; Prototype 02,
+    150x350.
+  - El daño por contacto sigue en la caja de antes: 92x112 alrededor del núcleo.
+
+  *Por qué:* con 92x112 alrededor del núcleo, los disparos atravesaban las piernas y la cabeza.
+  El dueño: "sigue con la zona de golpe". El contacto se queda igual para no cambiar la pelea con
+  la que se ajustó el daño. Consecuencia: ahora se le acierta más, así que sus peleas pueden
+  durar menos (vigilarlo al probarlas).
 
 ## Equipo y arte
 

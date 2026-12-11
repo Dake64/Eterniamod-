@@ -55,6 +55,11 @@ namespace Eternia.Content.NPCs.Bosses
         // the generator lifts the layout 32 art px (64 texture px) to centre the body in its frame.
         protected override float CoreLift => 64f;
 
+        // Its body, measured round NPC.Center on its sheets: skull and flames to feet, -160..148 px
+        // high, shoulders +-58 (the hands reach +-104 but are thin, the chains are not body).
+        protected override int HitboxWidth => 120;
+        protected override int HitboxHeight => 300;
+
         // It has no sword, only its claws: its rush rakes violet claw marks.
         protected override int SlashType => ModContent.ProjectileType<PrototypeClawSlash>();
 
@@ -72,7 +77,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             foreach (float side in new[] { -1f, 1f })
             {
-                Vector2 shackle = NPC.Center + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                Vector2 shackle = Core + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
                 ParticleBursts.Sparks(shackle, iron, 18, 9f, 34);
                 ParticleBursts.Sparks(shackle, CoreColor, 12, 7f, 26);
                 ParticleBursts.Ring(shackle, CoreColor, 8f, 90f, 20, 2);
@@ -84,8 +89,8 @@ namespace Eternia.Content.NPCs.Bosses
                 }
             }
 
-            SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.5f, Volume = 1f }, NPC.Center);
-            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.3f }, NPC.Center);
+            SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.5f, Volume = 1f }, Core);
+            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.3f }, Core);
         }
         // ------------------------------------------------------------------------------
         // ITS DEATH: THE SOUL BURNS ITS WAY OUT. The vessel that could not hold the Eternal's soul
@@ -161,19 +166,19 @@ namespace Eternia.Content.NPCs.Bosses
         // A pixel of the frame, where it stands in the world (the sprite turns to face the player).
         private Vector2 FrameToWorld(int x, int r)
         {
-            Vector2 origin = new Vector2(deathW / 2f, deathFrameH / 2f - CoreLift);
+            Vector2 origin = new Vector2(deathW / 2f, deathFrameH / 2f);
             int sx = NPC.spriteDirection == 1 ? deathW - 2 - x : x;
             return NPC.Center + new Vector2(0f, NPC.gfxOffY) - origin + new Vector2(sx + 1f, r + 1f);
         }
 
         protected override void DeathFx(int t)
         {
-            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            Vector2 soul = Core + new Vector2(0f, -6f);
 
             if (t == 0)
             {
-                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.7f }, NPC.Center);
-                SoundEngine.PlaySound(SoundID.Item74 with { Pitch = -0.5f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.7f }, Core);
+                SoundEngine.PlaySound(SoundID.Item74 with { Pitch = -0.5f }, Core);
             }
 
             // It seizes: spurts of violet fire from its flames.
@@ -186,11 +191,11 @@ namespace Eternia.Content.NPCs.Bosses
             // What is left of its chains drops away.
             if (t == ChainsDrop)
             {
-                SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.3f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.3f }, Core);
 
                 foreach (float side in new[] { -1f, 1f })
                 {
-                    Vector2 shackle = NPC.Center + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                    Vector2 shackle = Core + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
                     ParticleBursts.Sparks(shackle, new Color(122, 108, 148), 10, 5f, 24);
 
                     for (int i = 0; i < 12; i++)
@@ -205,7 +210,7 @@ namespace Eternia.Content.NPCs.Bosses
             {
                 if ((t - BurnStart) % 16 == 0)
                 {
-                    SoundEngine.PlaySound(SoundID.Item20 with { Pitch = Main.rand.NextFloat(-0.4f, -0.1f), Volume = 0.7f }, NPC.Center);
+                    SoundEngine.PlaySound(SoundID.Item20 with { Pitch = Main.rand.NextFloat(-0.4f, -0.1f), Volume = 0.7f }, Core);
                 }
 
                 for (int i = 0; i < 8; i++)
@@ -233,7 +238,7 @@ namespace Eternia.Content.NPCs.Bosses
             // Only its core is left, and its light is drawn back into it before it bursts.
             if (t == BurnEnd)
             {
-                SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.6f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.6f }, Core);
             }
 
             if (t >= BurnEnd)

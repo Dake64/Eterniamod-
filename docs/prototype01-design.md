@@ -213,6 +213,7 @@ encajan con el dibujo:
    - las grietas reparadas con oro;
    - las cadenas convertidas en armadura;
    - otra energía (por ejemplo, dorada).
-2. **La zona de golpe.** Sigue en 92x112 px centrada en el núcleo: cubre del mentón a la cadera.
-   El casco y las piernas quedan fuera.
+2. ~~**La zona de golpe.**~~ **HECHO (2026-12-11, D-058):**
+   - se le puede pegar en 120x300, de la cabeza a los pies;
+   - hace daño al tocarlo solo en la caja de siempre, 92x112 alrededor del núcleo.
 3. **Las propuestas** de los puntos 6, 9 y 10.

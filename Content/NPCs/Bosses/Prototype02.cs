@@ -43,6 +43,11 @@ namespace Eternia.Content.NPCs.Bosses
         protected override float ArtScale => 1.15f;
         protected override float CoreLift => 64f;
 
+        // Its body, measured round NPC.Center on its sheets: crown to the hem of its cape,
+        // -178..182 px high, the cape +-72 (the wing blades reach +-128 but are not body).
+        protected override int HitboxWidth => 150;
+        protected override int HitboxHeight => 350;
+
         // Its shots burn gold, like its core (PrototypeShotColors).
         protected override float ShotColour => PrototypeShotColors.Repaired;
 
@@ -59,7 +64,7 @@ namespace Eternia.Content.NPCs.Bosses
         // Phase 3: its gold CRACKS. Shards of the halo and the crown burst from its head, gold
         // sparks fly from its cracking chest, and the halo's glass-like ring rings out.
         // Where its halo hangs over its head.
-        private Vector2 Halo => NPC.Center + new Vector2(0f, -6f - 25f * ArtScale * 2f);
+        private Vector2 Halo => Core + new Vector2(0f, -6f - 25f * ArtScale * 2f);
 
         protected override void BreakApart(Vector2 soul)
         {
@@ -77,7 +82,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.2f }, halo);
-            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = 0.4f }, NPC.Center);
+            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = 0.4f }, Core);
         }
 
         // ------------------------------------------------------------------------------
@@ -121,19 +126,19 @@ namespace Eternia.Content.NPCs.Bosses
 
         protected override void DeathFx(int t)
         {
-            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            Vector2 soul = Core + new Vector2(0f, -6f);
             float rise = t / (float)DeathTicks;
 
             // The chime that counts it down, a step higher each time.
             if (t % 30 == 0)
             {
-                SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.6f + t / 30 * 0.3f, Volume = 0.8f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.6f + t / 30 * 0.3f, Volume = 0.8f }, Core);
             }
 
             // Sparks break out of its cracks, faster as it fills.
             if (t % System.Math.Max(1, 4 - (int)(rise * 3f)) == 0)
             {
-                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-40f, 40f), Main.rand.NextFloat(-80f, 70f));
+                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-0.4f, 0.4f) * NPC.width, Main.rand.NextFloat(-0.45f, 0.45f) * NPC.height);
                 ParticleBursts.Sparks(at, Gold, 3, 3f + 5f * rise, 16);
             }
 
@@ -229,7 +234,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             for (int i = 0; i < 70; i++)
             {
-                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-40f, 40f), Main.rand.NextFloat(-80f, 80f));
+                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-0.45f, 0.45f) * NPC.width, Main.rand.NextFloat(-0.45f, 0.45f) * NPC.height);
                 Vector2 velocity = (at - soul).SafeNormalize(Vector2.UnitY) * Main.rand.NextFloat(3f, 11f) + new Vector2(0f, -2f);
                 ParticleSystem.Spawn(new PixelParticle(at, velocity, made[Main.rand.Next(made.Length)], Main.rand.Next(50, 85), Main.rand.Next(1, 3))
                 {

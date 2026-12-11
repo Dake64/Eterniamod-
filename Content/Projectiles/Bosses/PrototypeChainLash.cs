@@ -50,11 +50,12 @@ namespace Eternia.Content.Projectiles.Bosses
             Projectile.aiStyle = -1;
         }
 
-        // The shackle it leaves from: the one on the side it lashes toward.
+        // The shackle it leaves from: the one on the side it lashes toward (measured from the core).
         public static Vector2 AnchorOf(NPC boss, float angle)
         {
             float side = System.Math.Cos(angle) >= 0 ? 1f : -1f;
-            return boss.Center + new Vector2(side * Shackle.X, Shackle.Y);
+            Vector2 core = boss.ModNPC is NPCs.Bosses.PrototypeBoss prototype ? prototype.Core : boss.Center;
+            return core + new Vector2(side * Shackle.X, Shackle.Y);
         }
 
         // How far out the chain is this tick: nothing while it warns, then out fast, held, back.

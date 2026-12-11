@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - A los Prototipos se les puede pegar en todo el cuerpo (D-058)
+
+- Objetivo: que los disparos no atraviesen las piernas ni la cabeza (último paso del punto 1).
+- Archivos principales:
+  - `Content/NPCs/Bosses/PrototypeBoss.cs`: `Core`, `HitboxWidth` y `HitboxHeight`,
+    `ModifyCollisionData`, el dibujo centrado y los puntos débiles calculados con `SocketY`;
+  - `Prototype01.cs` y `Prototype02.cs`;
+  - `PrototypeChainLash.cs` (`AnchorOf` desde el núcleo);
+  - `tests/BossPrototypeSourceSmokeTest.ps1` y `tests/BossSpriteSourceSmokeTest.ps1`.
+- Cambios:
+  - Antes la zona de golpe era 92x112 alrededor del núcleo, alto en el pecho.
+  - Ahora `NPC.Center` es el centro del cuerpo y la zona lo cubre de la cabeza a los pies: 120x300
+    el 01 y 150x350 el 02.
+  - Lo que usaba el centro como núcleo pasa a `Core`, así que la pelea se mueve, apunta y dispara
+    igual que antes.
+  - El daño por contacto sigue en 92x112 alrededor del núcleo.
+- Verificacion:
+  - compila y pasan las 200 pruebas;
+  - la zona nueva contiene el 78-94 % del dibujo, y el cuerpo llena el 52-82 % de la zona;
+  - imagen con las tres zonas dibujadas sobre cada jefe;
+  - no se probó dentro del juego.
+
 ## 2026-12-11 - Cada Prototipo muere a su manera
 
 - Objetivo: una muerte propia para cada jefe (el punto 1 de las mejoras).

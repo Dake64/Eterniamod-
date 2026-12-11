@@ -269,4 +269,31 @@ if ($p01 -notmatch 'private int CutRow\(' -or $p01 -notmatch 'body\.GetData\(') 
 if ($p02 -notmatch 'protected override Vector2 DeathDrift' -or $p02 -notmatch 'TextureAssets\.MagicPixel') { throw "Prototype-02 should rise as its rays of light break out." }
 if ($lash -notmatch 'prototype\.Dying') { throw "A chain lash should end when its Prototype begins to die." }
 
+# The hitbox (2026-12-11). It used to be 92x112 round the core, high in the chest, so the legs and
+# most of the head could not be struck. Now NPC.Center is the middle of the body (the frame is
+# drawn centred on it) and the hitbox covers it head to feet; the fight itself -- moving, aiming,
+# shooting, its light and bursts, the soul and the weak spots -- runs from the CORE, CoreLift
+# above. Contact damage keeps the old 92x112 round the core (ModifyCollisionData).
+foreach ($pin in @(
+    'public Vector2 Core => NPC\.Center \+ new Vector2\(0f, -CoreLift\);',
+    'NPC\.width = HitboxWidth;',
+    'NPC\.height = HitboxHeight;',
+    'public override bool ModifyCollisionData\(',
+    'npcHitbox = new Rectangle\(\(int\)Core\.X - ContactWidth / 2, \(int\)Core\.Y - ContactHeight / 2, ContactWidth, ContactHeight\);',
+    'private const int ContactWidth = 92;',
+    'private const int ContactHeight = 112;',
+    'Vector2 origin = new Vector2\(body\.Width / 2f, frameHeight / 2f\);',
+    'Vector2 corePos = pos \+ new Vector2\(0f, -CoreLift - 6f\);',
+    'private float SocketY => -\(CoreLift \+ 6f\) / \(HitboxHeight / 2f\);',
+    'Vector2 delta = target - Core;')) {
+    if ($base -notmatch $pin) { throw "PrototypeBoss lost a piece of its hitbox: $pin" }
+}
+foreach ($src in @(@{N='PrototypeBoss';S=$base}, @{N='Prototype01';S=$p01}, @{N='Prototype02';S=$p02})) {
+    if ($src.S -match 'NPC\.Center \+ new Vector2\(0f, -6f') { throw "$($src.N) puts the soul at NPC.Center + (0,-6); the soul is the core's, Core + (0,-6)." }
+}
+foreach ($boss in @(@{N='Prototype01';S=$p01}, @{N='Prototype02';S=$p02})) {
+    if ($boss.S -notmatch 'protected override int HitboxWidth => \d+;' -or $boss.S -notmatch 'protected override int HitboxHeight => \d+;') { throw "$($boss.N) should size its own hitbox to its body." }
+}
+if ($lash -notmatch 'prototype\.Core') { throw "A chain lash should leave from the shackles round the core, not the middle of the body." }
+
 Write-Host "Boss Prototype source smoke test passed."
