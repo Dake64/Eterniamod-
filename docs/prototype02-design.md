@@ -66,6 +66,15 @@ Hoja de brillo (`Prototype02_Glow.png`) con resplandor, estelas al moverse, núc
 (`CoreColor` 255,205,95), polvo de oro y, al romperse, el oro se apaga hacia bronce
 (`TintBroken` 190,140,110). Golpes y muerte usan el polvo de oro y hueso de siempre.
 
+### Sus ataques (2026-12-11) [hecho, sin jugar]
+
+- **Todo es dorado**: el plasma, la onda del núcleo, sus luces y su polvo
+  (`PrototypeShotColors`).
+- **Tajo de espada dorado** al embestir (`PrototypeEnergySlash`, antes azul hielo).
+- **Hojas de sus alas** en vez de drones: hojas de acero con punta de oro que giran un momento y
+  luego te persiguen (la clase sigue llamándose `PrototypeDrone`; conducta en `PrototypeSeeker`).
+- No tiene el latigazo de cadena: el 02 ya no está encadenado.
+
 ## 7. Comprobado
 
 - `tools\sprite_check.ps1`: 46 colores, contraste 0,74, contorno oscuro 89 %, luz +0,17. Los

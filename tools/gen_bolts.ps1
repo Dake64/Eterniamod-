@@ -146,19 +146,38 @@ $sprites = @(
       foreach ($y in @(13,16,19)) { $dx = $sw*($y-11)/10; Seg $g (4.6+$dx) $y (8.4+$dx) $y 0.8 'rib' } }
     pal=@{ body=(Tone 'E0ECFF' 0.2 0.25); horn=(Tone 'F4F8FF' 0.1 0.2); eye='FFFFFF'; core='FFFFFF'; rib='B8CCF0' } },
  # ---------------- the boss's shots ----------------
- @{ n='PrototypeDrone'; dir=(Join-Path $proj 'Bosses'); w=11; h=11; frames=4; outline='7898C8'; noRim=@('core','blink')
-    draw={ param($g,$s,$f) $cr=@(1.5,2.0,1.5,1.0)[$f]
-      Ellipse $g 5.5 5.5 5.2 2 'ring'; Ellipse $g 5.5 5.5 3.6 3.6 'body'; Ellipse $g 5.5 5.5 $cr $cr 'core'
-      Poly $g @(5.5,0,7,2.2,4,2.2) 'fin'; Poly $g @(0.4,9,2.6,7.4,3,9.6) 'fin'; Poly $g @(10.6,9,8.4,7.4,8,9.6) 'fin'
-      $b=@(@(0.6,5.5),@(5.5,6.8),@(10.4,5.5),@(5.5,4.2))[$f]; Px $g $b[0] $b[1] 'blink' }
-    pal=@{ ring=(Tone 'C0D8FF' 0.2 0.25); body=(Tone 'E4F0FF' 0.2 0.2); core='FFFFFF'; fin=(Tone 'D0E0FF' 0.2 0.25); blink='FFFFFF' } },
- @{ n='PrototypePlasmaBolt'; dir=(Join-Path $proj 'Bosses'); w=8; h=16; frames=4; outline='80B0D0'; noRim=@('core','spark')
+ # What each Prototype throws out to hunt you (PrototypeSeeker, 2026-12-11), in its own colours.
+ # Prototype-02's wing blade (D-057): one of the blades of its wings, dark steel, a gold spine and
+ # tip, a gold collar at the root; a glint runs up it. Points UP (it flies head first).
+ @{ n='PrototypeDrone'; dir=(Join-Path $proj 'Bosses'); w=9; h=20; frames=4; outline='120E14'; noRim=@('glint')
+    draw={ param($g,$s,$f)
+      Poly $g @(4.5,0, 8.2,6, 7.4,14.5, 4.5,17.5, 1.6,14.5, 0.8,6) 'steel'
+      Poly $g @(4.5,0, 7,4.8, 2,4.8) 'gold'
+      Seg $g 4.5 6 4.5 12 1 'gilt'
+      Poly $g @(2.4,15.6, 6.6,15.6, 5.8,19.6, 3.2,19.6) 'gold'
+      $gy=@(13,10,7,4)[$f]; Px $g 3 $gy 'glint'; if ($f -eq 3) { Px $g 4.5 1.5 'glint' } }
+    pal=@{ steel=(Tone '4A4468' 0.34 0.4); gold=(Tone 'C39433' 0.36 0.42); gilt='EBC152'; glint='FFF7DC' } },
+ # Prototype-01's chain (D-056): one link of the chains that held it, in their worn metal;
+ # PrototypeChainLash draws it again and again along the lash, every other one squashed edge-on.
+ @{ n='PrototypeChainLash'; dir=(Join-Path $proj 'Bosses'); w=7; h=10; outline='120E1A'; noRim=@()
+    draw={ param($g) Ellipse $g 3.5 5 3.4 4.9 'link'; Ellipse $g 3.5 5 1.4 2.9 '' }
+    pal=@{ link=(Tone '7A6C94' 0.38 0.45) } },
+ # Prototype-01's soul wisp (D-056): violet soul-fire leaking out of the Failed Vessel, a bright
+ # head and a flickering tail. Points UP (it flies head first, its tail behind it).
+ @{ n='PrototypeSoulWisp'; dir=(Join-Path $proj 'Bosses'); w=11; h=17; frames=4; outline='2A0F46'; noRim=@('hot','core')
+    draw={ param($g,$s,$f) $sw=@(0,0.9,0,-0.9)[$f]; $hr=@(3.6,3.9,3.6,3.3)[$f]; $tl=@(15.5,14.5,16.4,14.8)[$f]
+      Poly $g @(1.6,6.5, 5.5,0.6, 9.4,6.5, (8+$sw),10.5, (5.5+$sw*1.6),$tl, (3+$sw),10.5) 'flame'
+      Ellipse $g 5.5 5.8 $hr $hr 'flame'
+      Poly $g @(3.6,7, 5.5,3, 7.4,7, (5.5+$sw),11.5) 'hot'
+      Ellipse $g 5.5 6 1.6 1.6 'core' }
+    pal=@{ flame=(Tone '8E3CE6' 0.34 0.4); hot='D77BFF'; core='F6ECFF' } },
+ @{ n='PrototypePlasmaBolt'; dir=(Join-Path $proj 'Bosses'); w=8; h=16; frames=4; outline='9C9CA6'; noRim=@('core','spark')
     draw={ param($g,$s,$f) $len=@(15.2,14.0,15.2,13.4)[$f]
       Dart $g 4 0.4 $len 7 'body' 'core'
       if ($f -eq 0 -or $f -eq 2) { Px $g 4 0.6 'spark' } }
-    pal=@{ body=(Tone 'D8F4FF' 0.2 0.2); core='FFFFFF'; spark='FFFFFF' } }, @{ n='PrototypeShockwave'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='80B0D0'; noRim=@()
+    pal=@{ body=(Tone 'ECECF0' 0.2 0.2); core='FFFFFF'; spark='FFFFFF' } }, @{ n='PrototypeShockwave'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='9C9CA6'; noRim=@()
     draw={ param($g) Ellipse $g 2 2 1.9 1.9 'ring' }
-    pal=@{ ring=(Tone 'C0E8FF' 0.2 0.2) } },
+    pal=@{ ring=(Tone 'E2E2E8' 0.2 0.2) } },
 
  # ---------------- curse, elements, the yoyo ----------------
  @{ n='CurseBolt'; dir=$proj; w=8; h=8; outline='C0A0D8'; noRim=@('core')

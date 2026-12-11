@@ -107,7 +107,7 @@ if ($slashCs -notmatch 'float drawScale = Projectile\.scale \* pop') {
 # --- 3 + 4. Pixel art, and no two alike ---------------------------------------------
 
 $signatures = @{}
-$others = @("Guillotine", "SoulSlash", "PrototypeEnergySlash")
+$others = @("Guillotine", "SoulSlash", "PrototypeEnergySlash", "PrototypeClawSlash")
 $allNames = @($styles) + $others
 
 $hueOf = @{}
@@ -178,7 +178,7 @@ foreach ($name in $allNames) {
         # -y for the two Soul arcs (rotation = velocity.ToRotation() + PiOver2).
         $hotX = ($hotXs | Measure-Object -Average).Average
         $hotY = ($hotYs | Measure-Object -Average).Average
-        $up = ($name -eq "SoulSlash" -or $name -eq "PrototypeEnergySlash")
+        $up = ($name -eq "SoulSlash" -or $name -eq "PrototypeEnergySlash" -or $name -eq "PrototypeClawSlash")
         if ($up) {
             if (($hotY - $minY) / [Math]::Max(1, $maxY - $minY) -gt 0.5) {
                 throw "$name.png is not pointed UP (hot pixels sit low), but its code adds PiOver2 to the rotation."
@@ -251,7 +251,8 @@ if ($guillotine -match 'return new Color\(\d+, \d+, \d+\) \* fade') {
 
 foreach ($pair in @(
     @{ File = "Content\Projectiles\Bosses\SoulSlash.cs"; Sprite = "SoulSlash" },
-    @{ File = "Content\Projectiles\Bosses\PrototypeEnergySlash.cs"; Sprite = "PrototypeEnergySlash" })) {
+    @{ File = "Content\Projectiles\Bosses\PrototypeEnergySlash.cs"; Sprite = "PrototypeEnergySlash" },
+    @{ File = "Content\Projectiles\Bosses\PrototypeClawSlash.cs"; Sprite = "PrototypeClawSlash" })) {
     $src = Get-Content -Raw (Join-Path $repoRoot $pair.File)
     if ($src -notmatch ('"ETERNIA/Content/Projectiles/Warrior/Slashes/' + $pair.Sprite + '"')) {
         throw "$($pair.File) should use its own Slashes/$($pair.Sprite) sprite."

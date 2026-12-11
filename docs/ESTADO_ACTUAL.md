@@ -249,6 +249,15 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      y al morir.
    - Compila, 200/200 pruebas, y `BossSpriteSourceSmokeTest` revisa ahora las hojas `_Glow` y los
      efectos. **No se ha visto dentro del juego.**
+   - **Los ataques encajan con cada jefe** (2026-12-11, punto 1 de las mejoras; sin commit y sin
+     jugar). El 01 ataca en violeta: zarpazo de tres garras al embestir, fuegos del alma que te
+     persiguen y un ataque nuevo, el **latigazo de cadena** (línea de aviso y luego la cadena;
+     una, dos o tres según la fase). El 02 ataca en dorado: tajo de espada y hojas de sus alas
+     que te persiguen. Los drones de máquina ya no salen. Clases nuevas en
+     `Content/Projectiles/Bosses`: `PrototypeShotColors`, `PrototypeClawSlash`,
+     `PrototypeSeeker`, `PrototypeSoulWisp` y `PrototypeChainLash`.
+     Siguientes pasos del punto 1: una hoja para la fase 3 (al 01 se le rompen las cadenas; al 02
+     se le agrieta el oro), muertes propias y la zona de golpe.
    - **Falta que decida el dueño:** (1) si la zona de golpe (92x112) crece, porque el cráneo del
      01 y las alas y la capa del 02 quedan fuera; (2) las propuestas: cadenas o alas que
      reaccionan, una hoja para la fase 3 y una muerte que se deshace; (3) el número de la próxima

@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
+using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
 {
@@ -36,6 +37,9 @@ namespace Eternia.Content.NPCs.Bosses
         // 01's layout at 1.15x, lifted the same 32 art px so the body is centred in its frame.
         protected override float ArtScale => 1.15f;
         protected override float CoreLift => 64f;
+
+        // Its shots burn gold, like its core (PrototypeShotColors).
+        protected override float ShotColour => PrototypeShotColors.Repaired;
 
         // Gold dust falls from where the sprite shines: the tips of its wing blades, its halo and
         // the orb in its raised hand (layout units from the core; see tools/gen_bosses.ps1).

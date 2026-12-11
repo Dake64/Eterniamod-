@@ -6,12 +6,13 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Projectiles.Bosses
 {
-    // A thrown energy crescent from the sword module. Short-lived and fast -- it punctuates
-    // Prototype-01's dash-slashes. Fades as it flies.
+    // A thrown crescent from Prototype-02's great sword. Short-lived and fast -- it punctuates
+    // its dash-slashes. Fades as it flies. (Prototype-01 has no sword since D-056: its rush throws
+    // PrototypeClawSlash instead.)
     //
-    // Its own arc: the same ice crescent the Soulforged blades mirror, bigger and colder. Authored
-    // pointing UP because the rotation below adds PiOver2. Colour is in the sprite; GetAlpha keeps
-    // the additive glow and the fade but no longer tints the Swordsman crescent blue.
+    // Its own arc, gold like the Vessel Repaired's core (D-057; ice-blue until 2026-12-11).
+    // Authored pointing UP because the rotation below adds PiOver2. Colour is in the sprite;
+    // GetAlpha keeps the additive glow and the fade.
     public class PrototypeEnergySlash : ModProjectile
     {
         public override string Texture =>
@@ -50,13 +51,13 @@ namespace Eternia.Content.Projectiles.Bosses
             Projectile.velocity *= 0.96f;
             Projectile.alpha += 5;
 
-            Lighting.AddLight(Projectile.Center, 0.5f, 0.7f, 0.9f);
+            Lighting.AddLight(Projectile.Center, 0.9f, 0.7f, 0.25f);
 
             if (Main.rand.NextBool())
             {
                 Dust d = Dust.NewDustPerfect(
                     Projectile.Center,
-                    DustID.IceTorch,
+                    DustID.GoldFlame,
                     Main.rand.NextVector2Circular(1.5f, 1.5f),
                     100,
                     default,

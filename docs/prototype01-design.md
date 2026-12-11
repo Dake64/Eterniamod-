@@ -136,6 +136,25 @@ Los 8 colores del dueño, más el contorno (`#120E1A`):
   y onda.
 - **[propuesta]** Las cadenas que reaccionan (punto 6).
 
+### Sus ataques (2026-12-11) [hecho, sin jugar]
+
+Antes compartía los ataques del 02, que eran de una máquina: espada, drones y todo en azul. Ahora
+encajan con el dibujo:
+
+- **Todo es violeta**: el plasma, la onda del núcleo, sus luces y su polvo
+  (`PrototypeShotColors`, el color viaja en el `ai[2]` del disparo).
+- **Zarpazo** en vez de tajo de espada: al embestir deja tres marcas de garra violetas
+  (`PrototypeClawSlash`).
+- **Fuego del alma** en vez de drones: llamas violetas que se quedan quietas un momento y luego
+  te persiguen (`PrototypeSoulWisp`, misma conducta que antes, `PrototypeSeeker`).
+- **Latigazo de cadena** (nuevo, `PrototypeChainLash`): se aparta unos 300 px y lanza sus
+  cadenas desde el grillete del lado que mira, en línea recta, hasta unos 39 bloques. Primero
+  parpadea una **línea de aviso** (algo más de medio segundo, no hace daño); luego la cadena sale,
+  se queda un momento y solo entonces golpea; al recogerse ya no hace daño. Lanza una cadena en la
+  fase 1, dos en la fase 2 y tres en la fase 3, en abanico. Ocupa en la fase 1 el hueco de la
+  segunda ráfaga, así que sigue siendo un ataque a distancia (el dueño pidió que no se acercara
+  tanto).
+
 ## 10. Daño y muerte
 
 - **[hecho] Cada golpe:** chispas violetas y esquirlas de hueso y hierro.

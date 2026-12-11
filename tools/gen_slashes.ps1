@@ -394,10 +394,15 @@ $made += Render @{ Name='Guillotine'; W=72; H=72; Seed=$seedOf.Wide; Streak='lin
 $made += Render @{ Name='SoulSlash'; W=52; H=52; Seed=[System.Drawing.Color]::FromArgb(255,150,230,255); Up=$true; Cx=26; Cy=34; StreakK=9; Core=3
   In={ param($x,$y) CrescUpIn $x $y 26 30 24 8 20 } }
 
-# PROTOTYPEENERGYSLASH -- the boss's own arc, the one the Soulforged blades mirror. Bigger,
-# colder, the rim darker.
-$made += Render @{ Name='PrototypeEnergySlash'; W=60; H=60; Seed=[System.Drawing.Color]::FromArgb(255,130,190,255); Up=$true; Cx=30; Cy=40; StreakK=11; Core=3
+# PROTOTYPEENERGYSLASH -- Prototype-02's sword arc (D-057): the Vessel Repaired's great sword
+# swings gold, like its core. Big, the rim darker. (Ice-blue until 2026-12-11, the old machine's.)
+$made += Render @{ Name='PrototypeEnergySlash'; W=60; H=60; Seed=[System.Drawing.Color]::FromArgb(255,255,196,84); Up=$true; Cx=30; Cy=40; StreakK=11; Core=3
   In={ param($x,$y) CrescUpIn $x $y 30 34 28 9 23 } }
+
+# PROTOTYPECLAWSLASH -- Prototype-01's rake (D-056, 2026-12-11): the Failed Vessel has no sword,
+# only its claws, so its rush leaves three violet claw marks side by side. Points UP.
+$made += Render @{ Name='PrototypeClawSlash'; W=64; H=68; Seed=[System.Drawing.Color]::FromArgb(255,178,96,255); Up=$true; Cx=32; Cy=60; StreakK=7; Core=2
+  In={ param($x,$y) foreach ($c in @(@(12,38),@(31,32),@(50,38))) { $cx=$c[0]+40; $cy=$c[1]; if ((ArcIn $x $y $cx $cy 40 146 186 1.0 5.4) -or (ArcIn $x $y $cx $cy 40 186 216 5.4 1.2)) { return $true } }; return $false } }
 
 # =============================== preview =========================================
 $cell=100; $cols=6; $rows=[int][Math]::Ceiling($made.Count/$cols)

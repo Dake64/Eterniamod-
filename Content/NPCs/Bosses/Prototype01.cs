@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Consumables;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
+using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
 {
@@ -49,6 +50,15 @@ namespace Eternia.Content.NPCs.Bosses
         // The art follows the owner's picture: a tall figure whose core burns high in the chest, so
         // the generator lifts the layout 32 art px (64 texture px) to centre the body in its frame.
         protected override float CoreLift => 64f;
+
+        // It has no sword, only its claws: its rush rakes violet claw marks.
+        protected override int SlashType => ModContent.ProjectileType<PrototypeClawSlash>();
+
+        // What leaks out of it hunts you: wisps of its soul-fire, not drones.
+        protected override int SeekerType => ModContent.ProjectileType<PrototypeSoulWisp>();
+
+        // It is still chained, and it lashes its chains at you.
+        protected override bool HasChains => true;
         protected override int ChipDust() => Main.rand.NextBool() ? DustID.Bone : DustID.Iron;
         protected override Color DeathSmoke => new Color(48, 36, 66);
 

@@ -93,7 +93,10 @@ if ($p02 -match "SpeedScale => 0\.") {
 # ...and keep its distance in phase 1 (owner, same day: "se acerca demasiado al personaje
 # muchas veces"): half the phase-1 attacks ranged, a wider and longer hover between attacks,
 # and the sword dash winding up from a stand-off spot instead of drifting onto the player.
-if ($base -notmatch 'if \(phase == 1\)\s*\{\s*pool\.Add\(Action\.PlasmaVolley\);' -or
+# The extra ranged attack is the volley, or for chained 01 the chain lash (2026-12-11), which
+# also lashes from a stand-off spot 300 px aside.
+if ($base -notmatch 'if \(phase == 1\)\s*\{\s*pool\.Add\(HasChains \? Action\.ChainLash : Action\.PlasmaVolley\);' -or
+    $base -notmatch 'MoveToward\(player\.Center \+ new Vector2\(side \* 300f, -160f\)' -or
     $base -notmatch 'side \* \(phase == 1 \? 360f : 300f\)' -or
     $base -notmatch 'int hover = phase == 3 \? 26 : phase == 2 \? 36 : 64;' -or
     $base -notmatch 'MoveToward\(player\.Center \+ new Vector2\(windSide \* 200f, -70f\), 6f, 0\.25f\);' -or
@@ -127,11 +130,54 @@ foreach ($drop in @("RefinedPrototypeCore", "SoulAlloy", "SoulforgedGreatsaber")
 
 # --- Projectiles: hostile arsenal + the friendly weapon slash ----------------
 
-foreach ($proj in @("PrototypePlasmaBolt", "PrototypeEnergySlash", "PrototypeDrone", "PrototypeShockwave")) {
+foreach ($proj in @("PrototypePlasmaBolt", "PrototypeEnergySlash", "PrototypeClawSlash", "PrototypeDrone", "PrototypeSoulWisp", "PrototypeChainLash", "PrototypeShockwave")) {
     $p = Read-File "Content\Projectiles\Bosses\$proj.cs"
     if ($p -notmatch "Projectile\.hostile\s*=\s*true") {
         throw "$proj should be a hostile boss projectile."
     }
+}
+
+# Each Prototype fires in its own colour (2026-12-11): 01 violet, 02 gold. The boss writes which
+# one fired into every shot's ai[2], and the shared shots paint themselves from it.
+$base = Read-File "Content\NPCs\Bosses\PrototypeBoss.cs"
+$spawns = ([regex]::Matches($base, 'Projectile\.NewProjectile\(')).Count
+$coloured = ([regex]::Matches($base, 'Main\.myPlayer, [^;]*ShotColour\);')).Count
+if ($spawns -eq 0 -or $coloured -ne $spawns) {
+    throw "PrototypeBoss spawns $spawns shots but only $coloured carry ShotColour in ai2; a shot would burn the wrong boss's colour."
+}
+foreach ($shot in @("PrototypePlasmaBolt", "PrototypeShockwave")) {
+    $p = Read-File "Content\Projectiles\Bosses\$shot.cs"
+    if ($p -notmatch "PrototypeShotColors\.Glow\(Projectile" -or $p -match "DustID\.BlueTorch") {
+        throw "$shot should take its colour from PrototypeShotColors (ai[2]), not the old ice-blue."
+    }
+}
+# The hunters each boss throws (PrototypeSeeker): their own sprites, the boss's light and dust.
+$seeker = Read-File "Content\Projectiles\Bosses\PrototypeSeeker.cs"
+if ($seeker -notmatch "PrototypeShotColors\.Dust\(Projectile" -or $seeker -match "DustID\.BlueTorch") {
+    throw "PrototypeSeeker should burst in its boss's colour (PrototypeShotColors), not the old ice-blue."
+}
+foreach ($hunter in @("PrototypeDrone", "PrototypeSoulWisp")) {
+    if ((Read-File "Content\Projectiles\Bosses\$hunter.cs") -notmatch ": PrototypeSeeker") {
+        throw "$hunter should hunt the way PrototypeSeeker does."
+    }
+}
+if ((Read-File "Content\NPCs\Bosses\Prototype01.cs") -notmatch "SeekerType => ModContent\.ProjectileType<PrototypeSoulWisp>") {
+    throw "Prototype-01 throws wisps of its soul-fire, not drones (SeekerType => PrototypeSoulWisp)."
+}
+# 01 is still chained and lashes its chains (D-056): warned first, harmless until it cracks out.
+if ((Read-File "Content\NPCs\Bosses\Prototype01.cs") -notmatch "HasChains => true") {
+    throw "Prototype-01 is chained: it should lash its chains (HasChains => true)."
+}
+$lash = Read-File "Content\Projectiles\Bosses\PrototypeChainLash.cs"
+if ($lash -notmatch "if \(!Live\)" -or $lash -notmatch "CheckAABBvLineCollision") {
+    throw "PrototypeChainLash should hurt along its line only while it is live, never while it warns."
+}
+if ((Read-File "Content\NPCs\Bosses\Prototype02.cs") -notmatch "ShotColour => PrototypeShotColors\.Repaired") {
+    throw "Prototype-02's shots should burn gold (ShotColour => PrototypeShotColors.Repaired)."
+}
+# 01 has no sword since D-056: its rush rakes claw marks; 02 keeps the sword arc.
+if ((Read-File "Content\NPCs\Bosses\Prototype01.cs") -notmatch "SlashType => ModContent\.ProjectileType<PrototypeClawSlash>") {
+    throw "Prototype-01 has only claws: its rush should leave PrototypeClawSlash."
 }
 
 $slash = Read-File "Content\Projectiles\Bosses\SoulSlash.cs"

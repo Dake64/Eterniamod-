@@ -3400,8 +3400,11 @@ Mods: {
 			EnergyChainBolt.DisplayName: Energy Chain Bolt
 			EnergyHomingBolt.DisplayName: Energy Homing Bolt
 			EnergyPlasmaBolt.DisplayName: Energy Plasma Bolt
-			PrototypeDrone.DisplayName: Prototype Drone
-			PrototypeEnergySlash.DisplayName: Prototype Energy Slash
+			PrototypeChainLash.DisplayName: Vessel's Chain
+			PrototypeClawSlash.DisplayName: Vessel's Claws
+			PrototypeDrone.DisplayName: Wing Blade
+			PrototypeEnergySlash.DisplayName: Gilded Slash
+			PrototypeSoulWisp.DisplayName: Soul Wisp
 			PrototypePlasmaBolt.DisplayName: Prototype Plasma Bolt
 			PrototypeShockwave.DisplayName: Prototype Shockwave
 			SoulSlash.DisplayName: Soul Slash

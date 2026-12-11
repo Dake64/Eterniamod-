@@ -117,6 +117,18 @@ namespace Eternia.Content.NPCs.Bosses
         // burst expect it -- however high the art puts it.
         protected virtual float CoreLift => 0f;
 
+        // Which colour its shots burn (PrototypeShotColors): it rides in every shot's ai[2].
+        protected virtual float ShotColour => PrototypeShotColors.Failed;
+
+        // What its rush leaves behind: 02's sword arcs; 01, which has only claws, overrides it.
+        protected virtual int SlashType => ModContent.ProjectileType<PrototypeEnergySlash>();
+
+        // What it throws out to hunt you (PrototypeSeeker): 02's wing blades; 01 overrides it.
+        protected virtual int SeekerType => ModContent.ProjectileType<PrototypeDrone>();
+
+        // Whether it lashes its chains at you (PrototypeChainLash): only 01 is still chained.
+        protected virtual bool HasChains => false;
+
         // Where one ember leaves the body, in layout units from the soul, and how it drifts: each
         // Prototype sheds its own (01, violet flames rising; 02, gold dust falling).
         protected abstract void EmberSpot(out Vector2 offset, out Vector2 velocity);
@@ -136,7 +148,8 @@ namespace Eternia.Content.NPCs.Bosses
             PlasmaVolley,
             LanceCharge,
             DroneSpawn,
-            CoreVent
+            CoreVent,
+            ChainLash
         }
 
         private Action action = Action.Intro;
@@ -277,6 +290,7 @@ namespace Eternia.Content.NPCs.Bosses
                 case Action.LanceCharge: DoLanceCharge(player); break;
                 case Action.DroneSpawn: DoDroneSpawn(player); break;
                 case Action.CoreVent: DoCoreVent(player); break;
+                case Action.ChainLash: DoChainLash(player); break;
             }
 
             actionTimer++;
@@ -331,7 +345,7 @@ namespace Eternia.Content.NPCs.Bosses
                 Projectile.NewProjectile(
                     NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
                     ModContent.ProjectileType<PrototypeShockwave>(),
-                    ScaledDamage((int)(28 * ProjectileDamageScale)), 0f, Main.myPlayer);
+                    ScaledDamage((int)(28 * ProjectileDamageScale)), 0f, Main.myPlayer, 0f, 0f, ShotColour);
             }
         }
 
@@ -380,9 +394,14 @@ namespace Eternia.Content.NPCs.Bosses
             // the fight was the boss on top of you (the owner: "se acerca demasiado al personaje
             // muchas veces"). A second volley entry makes phase 1 half ranged; phases 2 and 3
             // re-tilt toward the charges on purpose.
+            // 01 is still chained: its second ranged attack is the chain lash, in every phase.
             if (phase == 1)
             {
-                pool.Add(Action.PlasmaVolley);
+                pool.Add(HasChains ? Action.ChainLash : Action.PlasmaVolley);
+            }
+            else if (HasChains)
+            {
+                pool.Add(Action.ChainLash);
             }
 
             if (phase >= 2)
@@ -449,8 +468,8 @@ namespace Eternia.Content.NPCs.Bosses
                     {
                         Projectile.NewProjectile(
                             NPC.GetSource_FromAI(), NPC.Center, NPC.velocity * 0.25f,
-                            ModContent.ProjectileType<PrototypeEnergySlash>(),
-                            ScaledDamage((int)(22 * ProjectileDamageScale)), 4f, Main.myPlayer);
+                            SlashType,
+                            ScaledDamage((int)(22 * ProjectileDamageScale)), 4f, Main.myPlayer, 0f, 0f, ShotColour);
                     }
 
                     if (actionTimer > 16)
@@ -506,7 +525,7 @@ namespace Eternia.Content.NPCs.Bosses
                         Projectile.NewProjectile(
                             NPC.GetSource_FromAI(), NPC.Center, vel,
                             ModContent.ProjectileType<PrototypePlasmaBolt>(),
-                            ScaledDamage((int)(20 * ProjectileDamageScale)), 2f, Main.myPlayer);
+                            ScaledDamage((int)(20 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                     }
                 }
 
@@ -552,7 +571,7 @@ namespace Eternia.Content.NPCs.Bosses
                             Projectile.NewProjectile(
                                 NPC.GetSource_FromAI(), NPC.Center, new Vector2(0f, s * 5f),
                                 ModContent.ProjectileType<PrototypePlasmaBolt>(),
-                                ScaledDamage((int)(18 * ProjectileDamageScale)), 1f, Main.myPlayer);
+                                ScaledDamage((int)(18 * ProjectileDamageScale)), 1f, Main.myPlayer, 0f, 0f, ShotColour);
                         }
                     }
 
@@ -580,8 +599,8 @@ namespace Eternia.Content.NPCs.Bosses
                     Projectile.NewProjectile(
                         NPC.GetSource_FromAI(),
                         NPC.Center + Main.rand.NextVector2Circular(40f, 40f), vel,
-                        ModContent.ProjectileType<PrototypeDrone>(),
-                        ScaledDamage((int)(24 * ProjectileDamageScale)), 2f, Main.myPlayer);
+                        SeekerType,
+                        ScaledDamage((int)(24 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
 
                 SoundEngine.PlaySound(SoundID.Item92, NPC.Center);
@@ -589,6 +608,53 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             if (step >= droneCount && actionTimer % 12 == 0)
+            {
+                BeginReposition();
+            }
+        }
+
+        // The chain lash (01 only): it stands off, then lashes its chains along fixed lines --
+        // one in phase 1, two in phase 2, three in phase 3 -- each warned by a flickering line
+        // first (PrototypeChainLash). It hangs still while they fly, then moves on.
+        private void DoChainLash(Player player)
+        {
+            const int throwAt = 24;
+
+            if (actionTimer < throwAt)
+            {
+                // Back off to lashing range, beside and above the player, not on top of them.
+                float side = NPC.Center.X < player.Center.X ? -1f : 1f;
+                MoveToward(player.Center + new Vector2(side * 300f, -160f), 7f * SpeedScale, 0.25f);
+                return;
+            }
+
+            NPC.velocity *= 0.85f;
+
+            if (actionTimer == throwAt)
+            {
+                int lashes = phase == 3 ? 3 : phase == 2 ? 2 : 1;
+
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    float aim = (player.Center - NPC.Center).ToRotation();
+                    Vector2 shackle = PrototypeChainLash.AnchorOf(NPC, aim);
+                    aim = (player.Center - shackle).ToRotation();
+
+                    for (int i = 0; i < lashes; i++)
+                    {
+                        float spread = lashes == 1 ? 0f : MathHelper.Lerp(-0.32f, 0.32f, i / (float)(lashes - 1));
+
+                        Projectile.NewProjectile(
+                            NPC.GetSource_FromAI(), shackle, Vector2.Zero,
+                            ModContent.ProjectileType<PrototypeChainLash>(),
+                            ScaledDamage((int)(24 * ProjectileDamageScale)), 3f, Main.myPlayer, aim + spread, NPC.whoAmI, ShotColour);
+                    }
+                }
+
+                SoundEngine.PlaySound(SoundID.Grab with { Pitch = -0.4f }, NPC.Center);
+            }
+
+            if (actionTimer > throwAt + PrototypeChainLash.Lifetime)
             {
                 BeginReposition();
             }
@@ -614,7 +680,7 @@ namespace Eternia.Content.NPCs.Bosses
                     Projectile.NewProjectile(
                         NPC.GetSource_FromAI(), NPC.Center, Vector2.Zero,
                         ModContent.ProjectileType<PrototypeShockwave>(),
-                        ScaledDamage((int)(30 * ProjectileDamageScale)), 0f, Main.myPlayer);
+                        ScaledDamage((int)(30 * ProjectileDamageScale)), 0f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
 
                 SoundEngine.PlaySound(SoundID.Item14, NPC.Center);
@@ -631,7 +697,7 @@ namespace Eternia.Content.NPCs.Bosses
                     Projectile.NewProjectile(
                         NPC.GetSource_FromAI(), NPC.Center, vel,
                         ModContent.ProjectileType<PrototypePlasmaBolt>(),
-                        ScaledDamage((int)(22 * ProjectileDamageScale)), 2f, Main.myPlayer);
+                        ScaledDamage((int)(22 * ProjectileDamageScale)), 2f, Main.myPlayer, 0f, 0f, ShotColour);
                 }
             }
 

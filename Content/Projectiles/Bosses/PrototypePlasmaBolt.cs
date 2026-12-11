@@ -8,8 +8,9 @@ using Eternia.Content.Particles;
 
 namespace Eternia.Content.Projectiles.Bosses
 {
-    // The plasma-cannon shot. Fast, glowing, ignores tiles so an arena's terrain never eats it.
-    // Spawned by Prototype-01's cannon and drone modules; damage is set by the boss at spawn.
+    // The plasma shot. Fast, glowing, ignores tiles so an arena's terrain never eats it. Both
+    // Prototypes fire it, each in its own colour (PrototypeShotColors, from ai[2]); damage is set
+    // by the boss at spawn.
     public class PrototypePlasmaBolt : ModProjectile
     {
         // Four frames of a flickering tail (tools/gen_bolts.ps1) and a trail of fading copies
@@ -41,7 +42,7 @@ namespace Eternia.Content.Projectiles.Bosses
                     Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             }
 
-            Lighting.AddLight(Projectile.Center, 0.2f, 0.6f, 0.8f);
+            Lighting.AddLight(Projectile.Center, PrototypeShotColors.Light(Projectile));
 
             ProjectileFx.Animate(Projectile, 4);
 
@@ -49,7 +50,7 @@ namespace Eternia.Content.Projectiles.Bosses
             {
                 Dust d = Dust.NewDustPerfect(
                     Projectile.Center,
-                    DustID.BlueTorch,
+                    PrototypeShotColors.Dust(Projectile),
                     Projectile.velocity * -0.15f,
                     120,
                     default,
@@ -61,7 +62,7 @@ namespace Eternia.Content.Projectiles.Bosses
 
         public override Color? GetAlpha(Color lightColor)
         {
-            return new Color(120, 220, 255, 150);
+            return PrototypeShotColors.Glow(Projectile, 150);
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -72,13 +73,13 @@ namespace Eternia.Content.Projectiles.Bosses
 
         public override void OnKill(int timeLeft)
         {
-            ParticleBursts.Sparks(Projectile.Center, new Color(130, 220, 255), 5, 3f, 14);
+            ParticleBursts.Sparks(Projectile.Center, PrototypeShotColors.Spark(Projectile), 5, 3f, 14);
 
             for (int i = 0; i < 10; i++)
             {
                 Dust d = Dust.NewDustDirect(
                     Projectile.position, Projectile.width, Projectile.height,
-                    DustID.BlueTorch, 0f, 0f, 120, default, 1.2f);
+                    PrototypeShotColors.Dust(Projectile), 0f, 0f, 120, default, 1.2f);
 
                 d.noGravity = true;
                 d.velocity *= 1.8f;

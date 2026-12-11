@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - Los ataques de los Prototipos encajan con sus dibujos
+
+- Objetivo: el punto 1 de las mejoras de los jefes. Los dos usaban los ataques azules de la
+  máquina vieja (espada y drones), aunque el 01 ya no tiene espada.
+- Archivos principales: `Content/NPCs/Bosses/PrototypeBoss.cs`, `Prototype01.cs`,
+  `Prototype02.cs`; en `Content/Projectiles/Bosses`: `PrototypeShotColors.cs`,
+  `PrototypeClawSlash.cs`, `PrototypeSeeker.cs`, `PrototypeSoulWisp.cs` y
+  `PrototypeChainLash.cs` (nuevos); `PrototypeDrone.cs`, `PrototypePlasmaBolt.cs`,
+  `PrototypeShockwave.cs` y `PrototypeEnergySlash.cs`; `tools/gen_bolts.ps1` y
+  `tools/gen_slashes.ps1`; tres pruebas.
+- Cambios: cada disparo lleva en `ai[2]` qué jefe lo lanzó (01 violeta, 02 dorado). El 01 deja
+  zarpazos, lanza fuegos del alma y tiene el latigazo de cadena (aviso de 36 ticks y luego daño en
+  línea). El 02 deja un tajo dorado y lanza hojas de sus alas. Los dibujos del plasma y de la onda
+  pasan a gris claro para teñirse.
+- Verificacion: compila; 200/200 pruebas. No se probó dentro del juego.
+- Pendientes/riesgos: la longitud de la cadena (620 px) y el aviso (36 ticks) están puestos a
+  ojo; mirar en el juego si se esquiva bien.
+
 ## 2026-12-11 - Los Prototipos rediseñados: The Failed Vessel y The Vessel Repaired (D-056, D-057)
 
 - Objetivo: el dueño dijo que los jefes parecían "hechos por un niño". El 01 sigue su documento

@@ -28,7 +28,7 @@ $sprites = @(
     @{ N='FireBoltProjectile'; D='' }, @{ N='IceBoltProjectile'; D='' }, @{ N='LightningBoltProjectile'; D='' }, @{ N='CursedBoltProjectile'; D='' }, @{ N='FighterPunchProjectile'; D='' },
     @{ N='EnergyBolt'; D='Ranger' }, @{ N='EnergyChainBolt'; D='Ranger' }, @{ N='EnergyHomingBolt'; D='Ranger' }, @{ N='EnergyPlasmaBolt'; D='Ranger' },
     @{ N='ConstellationArrow'; D='Ranger' }, @{ N='StarShard'; D='Ranger' }, @{ N='SpectralDragon'; D='Ranger' },
-    @{ N='PrototypeDrone'; D='Bosses' }, @{ N='PrototypePlasmaBolt'; D='Bosses' }, @{ N='PrototypeShockwave'; D='Bosses' },
+    @{ N='PrototypeDrone'; D='Bosses' }, @{ N='PrototypeSoulWisp'; D='Bosses' }, @{ N='PrototypeChainLash'; D='Bosses' }, @{ N='PrototypePlasmaBolt'; D='Bosses' }, @{ N='PrototypeShockwave'; D='Bosses' },
     @{ N='CurseBolt'; D='' }, @{ N='CurseOrb'; D='' }, @{ N='ElementalArsenalBolt'; D='' }, @{ N='PracticeYoyoProjectile'; D='Promotion' },
     @{ N='BoneSpike'; D='Warrior' }, @{ N='ThornSeed'; D='Warrior' }, @{ N='EmberPatch'; D='Warrior' },
     @{ N='OverloadDrop'; D='' }, @{ N='OverloadDropBolt'; D='' }, @{ N='ManaSingularity'; D='' }, @{ N='DroneLaser'; D='Summoner' },

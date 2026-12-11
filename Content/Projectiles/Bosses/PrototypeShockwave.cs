@@ -56,14 +56,14 @@ namespace Eternia.Content.Projectiles.Bosses
             Projectile.width = size;
             Projectile.height = size;
 
-            Lighting.AddLight(center, 0.6f, 0.8f, 1f);
+            Lighting.AddLight(center, PrototypeShotColors.Light(Projectile));
 
             for (int i = 0; i < 3; i++)
             {
                 float angle = Main.rand.NextFloat(MathHelper.TwoPi);
                 Vector2 pos = center + angle.ToRotationVector2() * radius;
 
-                Dust d = Dust.NewDustPerfect(pos, DustID.BlueTorch, Vector2.Zero, 100, default, 1.6f);
+                Dust d = Dust.NewDustPerfect(pos, PrototypeShotColors.Dust(Projectile), Vector2.Zero, 100, default, 1.6f);
                 d.noGravity = true;
                 d.velocity = angle.ToRotationVector2() * 2f;
             }
@@ -87,7 +87,7 @@ namespace Eternia.Content.Projectiles.Bosses
             Texture2D pixel = TextureAssets.MagicPixel.Value;
             float t = 1f - Projectile.timeLeft / (float)Lifetime;
             float radius = MaxRadius * t;
-            Color color = new Color(120, 210, 255) * (1f - t) * 0.9f;
+            Color color = PrototypeShotColors.Glow(Projectile, 255) * (1f - t) * 0.9f;
 
             int segments = 48;
 
