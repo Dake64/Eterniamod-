@@ -1,7 +1,9 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -85,6 +87,250 @@ namespace Eternia.Content.NPCs.Bosses
             SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.5f, Volume = 1f }, NPC.Center);
             SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.3f }, NPC.Center);
         }
+        // ------------------------------------------------------------------------------
+        // ITS DEATH: THE SOUL BURNS ITS WAY OUT. The vessel that could not hold the Eternal's soul
+        // does not shatter -- it is burnt up from inside. It seizes, shaking, its lights stuttering,
+        // and what is left of its chains drops away; then violet fire eats it from the feet up, a
+        // ragged burning edge climbing the body, until only its core hangs in the air, flickering
+        // faster and faster -- and bursts, its soul rising free.
+        protected override int DeathTicks => 150;
+        private const int BurnStart = 40;
+        private const int BurnEnd = 128;
+        private const int ChainsDrop = 28;
+
+        // Its frame's pixels, read once as it starts to die (the frame holds still meanwhile): where
+        // the burning edge has body to burn, and where the embers rise from. Only clients draw.
+        private Color[] deathPixels;
+        private int[] colTop;
+        private int deathW;
+        private int deathFrameH;
+        private int artTop;
+        private int artBottom;
+
+        private void ReadDeathPixels(Texture2D body, Rectangle src)
+        {
+            if (deathPixels != null)
+            {
+                return;
+            }
+
+            deathW = src.Width;
+            deathFrameH = src.Height;
+            deathPixels = new Color[deathW * deathFrameH];
+            body.GetData(0, src, deathPixels, 0, deathPixels.Length);
+
+            // The topmost drawn row of each column of art pixels, and the body's top and bottom.
+            colTop = new int[deathW / 2];
+            artTop = deathFrameH;
+            artBottom = 0;
+
+            for (int c = 0; c < colTop.Length; c++)
+            {
+                colTop[c] = int.MaxValue;
+
+                for (int r = 0; r < deathFrameH; r += 2)
+                {
+                    if (deathPixels[r * deathW + 2 * c].A > 0)
+                    {
+                        colTop[c] = System.Math.Min(colTop[c], r);
+                        artTop = System.Math.Min(artTop, r);
+                        artBottom = System.Math.Max(artBottom, r);
+                    }
+                }
+            }
+        }
+
+        private bool Drawn(int x, int r) =>
+            x >= 0 && x < deathW && r >= 0 && r < deathFrameH && deathPixels[r * deathW + x].A > 0;
+
+        // The burning edge: the row of the frame above which a column of art pixels still stands,
+        // t ticks into its death. It climbs from under its feet to over its head, ragged and
+        // flickering, and stays on the 2x2 grid of the art.
+        private int CutRow(int col, int t)
+        {
+            float burn = MathHelper.Clamp((t - BurnStart) / (float)(BurnEnd - BurnStart), 0f, 1f);
+            float edge = MathHelper.Lerp(artBottom + 30f, artTop - 30f, burn);
+            // Tongues of fire: two waves along the edge, one of them licking upward as it burns,
+            // and a step of grit between neighbouring columns.
+            float jag = 7f * (float)System.Math.Sin(col * 0.37f + 1.3f)
+                + 4f * (float)System.Math.Sin(col * 0.91f + t * 0.12f)
+                + 2f * ((col * 73 + 17) % 5 - 2);
+            return (int)System.Math.Floor((edge + jag) / 2f) * 2;
+        }
+
+        // A pixel of the frame, where it stands in the world (the sprite turns to face the player).
+        private Vector2 FrameToWorld(int x, int r)
+        {
+            Vector2 origin = new Vector2(deathW / 2f, deathFrameH / 2f - CoreLift);
+            int sx = NPC.spriteDirection == 1 ? deathW - 2 - x : x;
+            return NPC.Center + new Vector2(0f, NPC.gfxOffY) - origin + new Vector2(sx + 1f, r + 1f);
+        }
+
+        protected override void DeathFx(int t)
+        {
+            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+
+            if (t == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.7f }, NPC.Center);
+                SoundEngine.PlaySound(SoundID.Item74 with { Pitch = -0.5f }, NPC.Center);
+            }
+
+            // It seizes: spurts of violet fire from its flames.
+            if (t < BurnStart && t % 4 == 0)
+            {
+                EmberSpot(out Vector2 offset, out _);
+                ParticleBursts.Sparks(soul + offset * 2f, CoreColor, 5, 4f, 18);
+            }
+
+            // What is left of its chains drops away.
+            if (t == ChainsDrop)
+            {
+                SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.3f }, NPC.Center);
+
+                foreach (float side in new[] { -1f, 1f })
+                {
+                    Vector2 shackle = NPC.Center + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                    ParticleBursts.Sparks(shackle, new Color(122, 108, 148), 10, 5f, 24);
+
+                    for (int i = 0; i < 12; i++)
+                    {
+                        Dust.NewDustDirect(shackle - new Vector2(14f), 28, 28, DustID.Iron, side * 1.5f, 1f, 0, default, 1.3f);
+                    }
+                }
+            }
+
+            // It burns from the feet up: embers and ash rise off the burning edge.
+            if (t >= BurnStart && t < BurnEnd && deathPixels != null)
+            {
+                if ((t - BurnStart) % 16 == 0)
+                {
+                    SoundEngine.PlaySound(SoundID.Item20 with { Pitch = Main.rand.NextFloat(-0.4f, -0.1f), Volume = 0.7f }, NPC.Center);
+                }
+
+                for (int i = 0; i < 8; i++)
+                {
+                    int c = Main.rand.Next(colTop.Length);
+                    int r = CutRow(c, t) - 2;
+
+                    if (!Drawn(2 * c, r))
+                    {
+                        continue;
+                    }
+
+                    Vector2 at = FrameToWorld(2 * c, r);
+                    Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), -Main.rand.NextFloat(1f, 2.8f));
+                    Color color = Main.rand.NextBool(3) ? new Color(255, 225, 255) : CoreColor;
+                    ParticleSystem.Spawn(new PixelParticle(at, velocity, color, Main.rand.Next(26, 50)) { Drag = 0.96f });
+
+                    if (Main.rand.NextBool(4))
+                    {
+                        ParticleSystem.Spawn(new SmokeParticle(at, velocity * 0.4f, DeathSmoke, Main.rand.Next(40, 70)));
+                    }
+                }
+            }
+
+            // Only its core is left, and its light is drawn back into it before it bursts.
+            if (t == BurnEnd)
+            {
+                SoundEngine.PlaySound(SoundID.Item29 with { Pitch = -0.6f }, NPC.Center);
+            }
+
+            if (t >= BurnEnd)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 at = soul + Main.rand.NextVector2CircularEdge(70f, 70f);
+                    ParticleSystem.Spawn(new PixelParticle(at, (soul - at) * 0.07f, CoreColor, 14) { Drag = 1f });
+                }
+            }
+        }
+
+        protected override void DrawDeath(SpriteBatch spriteBatch, Texture2D body, Texture2D glow, Rectangle src,
+            Vector2 origin, Vector2 pos, Color tint, SpriteEffects fx, int t)
+        {
+            ReadDeathPixels(body, src);
+
+            float seize = MathHelper.Clamp(t / (float)BurnStart, 0f, 1f);
+            float shake = t < BurnEnd ? 1f + 2.5f * seize : 0.5f;
+            pos += Main.rand.NextVector2Circular(shake, shake);
+
+            Color charred = Color.Lerp(tint, new Color(70, 45, 95), 0.55f * seize);
+            float power = (1f + 1.2f * seize) * (Main.rand.NextFloat() < 0.25f * seize ? 0.35f : 1f);
+
+            if (t < BurnStart)
+            {
+                spriteBatch.Draw(body, pos, src, charred, 0f, origin, 1f, fx, 0f);
+                DrawLights(spriteBatch, glow, src, origin, pos, fx, power);
+            }
+            else
+            {
+                // Column by column of art pixels, each standing up to its burning edge, the last
+                // pixels above the edge glowing hot.
+                bool flipped = fx == SpriteEffects.FlipHorizontally;
+                Vector2 topLeft = pos - origin;
+                topLeft = new Vector2((float)System.Math.Floor(topLeft.X), (float)System.Math.Floor(topLeft.Y));
+                Texture2D pixel = TextureAssets.MagicPixel.Value;
+                Rectangle one = new Rectangle(0, 0, 1, 1);
+
+                for (int c = 0; c < colTop.Length; c++)
+                {
+                    int h = System.Math.Min(CutRow(c, t), deathFrameH);
+
+                    if (h <= colTop[c])
+                    {
+                        continue;
+                    }
+
+                    Vector2 at = topLeft + new Vector2(flipped ? deathW - 2 - 2 * c : 2 * c, 0f);
+                    Rectangle strip = new Rectangle(src.X + 2 * c, src.Y, 2, h);
+                    spriteBatch.Draw(body, at, strip, charred);
+                    spriteBatch.Draw(glow, at, strip, Additive(Color.White, 0.7f * power));
+
+                    for (int r = h - 2, k = 0; k < 3; r -= 2, k++)
+                    {
+                        if (Drawn(2 * c, r))
+                        {
+                            Color edge = k == 0 ? Additive(new Color(255, 230, 255), 1f) : Additive(CoreColor, 0.9f - 0.3f * k);
+                            spriteBatch.Draw(pixel, at + new Vector2(0f, r), one, edge, 0f, Vector2.Zero, 2f, SpriteEffects.None, 0f);
+                        }
+                    }
+                }
+            }
+
+            // The core is the last of it: brighter as the body burns, then stuttering faster and
+            // faster until it bursts.
+            float core = 1f + 0.6f * MathHelper.Clamp((t - BurnStart) / (float)(BurnEnd - BurnStart), 0f, 1f);
+
+            if (t >= BurnEnd)
+            {
+                float k = t - BurnEnd;
+                core = 1.2f + 0.8f * (float)System.Math.Sin(k * k * 0.06f);
+            }
+
+            DrawCore(spriteBatch, pos, core);
+        }
+
+        // The burst: its soul rises free in a column of violet light, and ash falls.
+        protected override void DeathBurst(Vector2 soul)
+        {
+            SoundEngine.PlaySound(SoundID.Item74 with { Pitch = -0.2f }, soul);
+
+            for (int i = 0; i < 40; i++)
+            {
+                Vector2 at = soul + Main.rand.NextVector2Circular(10f, 10f);
+                Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.7f, 0.7f), -Main.rand.NextFloat(2f, 7f));
+                Color color = Main.rand.NextBool(3) ? Color.White : CoreColor;
+                ParticleSystem.Spawn(new PixelParticle(at, velocity, color, Main.rand.Next(50, 90)) { Drag = 0.985f });
+            }
+
+            for (int i = 0; i < 16; i++)
+            {
+                Vector2 at = soul + Main.rand.NextVector2Circular(40f, 70f);
+                ParticleSystem.Spawn(new SmokeParticle(at, new Vector2(Main.rand.NextFloat(-0.4f, 0.4f), Main.rand.NextFloat(0.2f, 0.8f)), DeathSmoke, Main.rand.Next(60, 100)));
+            }
+        }
+
         protected override int ChipDust() => Main.rand.NextBool() ? DustID.Bone : DustID.Iron;
         protected override Color DeathSmoke => new Color(48, 36, 66);
 

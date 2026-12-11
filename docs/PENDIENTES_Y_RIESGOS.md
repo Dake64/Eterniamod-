@@ -17,6 +17,14 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   revisar en `roadmap-known-issues.md` (sangrado visible en el otro cliente, Códice en los dos,
   EXP repartida por daño, medidor de daño del jefe). Incluir ahora al Gunslinger y sus puntos
   débiles.
+- **P1 · Los Prototipos rediseñados, sin jugar (2026-12-11):** los dibujos nuevos, sus ataques,
+  la hoja de la fase 3 y sus muertes. Lo más delicado es la muerte:
+  - que el botín, el Códice y el mensaje de jefe vencido lleguen al final, una sola vez;
+  - que en multijugador el jefe muera en todos los clientes a la vez. El cliente lo da por muerto
+    cuando le llega el golpe final del servidor (un `InstantKill`). Se supone que el paquete
+    lleva esa marca, pero no se ha comprobado;
+  - que leer los píxeles del dibujo (`GetData`, la primera vez en el mod) no dé error en
+    `client.log`.
 - **P2 · Subclases publicadas sin jugar:** Cursed Mage, Elementalist y Archer. Esperar reportes
   en el Discord.
 - **P2 · Personaje nuevo:** la lista "FIRST STEPS" bajo la barra de EXP y el mensaje con las

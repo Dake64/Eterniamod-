@@ -137,6 +137,21 @@ namespace Eternia.Content.NPCs.Bosses
         // 02's halo and gold crack (each boss its own; drawn by every client, nothing on a server).
         protected abstract void BreakApart(Vector2 soul);
 
+        // ITS DEATH, its own (2026-12-11). The killing blow does not end it at once: CheckDead holds
+        // it at 1 life and starts the DEATH CLOCK in NPC.ai[1] (synced, and counted on every
+        // machine). For DeathTicks it dies its own way -- DeathFx once for every tick on each
+        // client, DrawDeath in place of its body, DeathBurst at the end -- and then the server (or
+        // single player) strikes the real blow, which drops the loot, marks the kill and reaches
+        // every client like any kill.
+        protected virtual int DeathTicks => 150;
+        protected abstract void DeathFx(int t);
+        protected abstract void DrawDeath(SpriteBatch spriteBatch, Texture2D body, Texture2D glow, Rectangle src,
+            Vector2 origin, Vector2 pos, Color tint, SpriteEffects fx, int t);
+        protected abstract void DeathBurst(Vector2 soul);
+
+        // Where it drifts while it dies (every machine moves it, so it is not left to DeathFx).
+        protected virtual Vector2 DeathDrift => Vector2.Zero;
+
         // What breaks off it when it is hit, and the smoke it dies in.
         protected virtual int ChipDust() => Main.rand.NextBool() ? DustID.GoldCoin : DustID.Bone;
         protected virtual Color DeathSmoke => new Color(70, 60, 50);
@@ -164,6 +179,12 @@ namespace Eternia.Content.NPCs.Bosses
         private int invulnTimer;
         private float coreGlow;
 
+        // The death clock (NPC.ai[1]: 0 alive, then 1 + the ticks it has been dying), the last tick
+        // of it this machine has played, and whether this machine has seen the final burst.
+        public bool Dying => NPC.ai[1] > 0f;
+        private int deathFxTick = -1;
+        private bool deathBurstPlayed;
+
         // Each body sheet is four frames of an idle (tools/gen_bosses.ps1): the vessel hovers, its
         // soul-flame, cloak and chains sway, its floating shards and hands drift out of step, its
         // lights pulse. FindFrame cycles them; phase 3 runs faster.
@@ -187,6 +208,11 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void FindFrame(int frameHeight)
         {
+            if (Dying)
+            {
+                return;
+            }
+
             int ticksPerFrame = phase >= 3 ? 5 : 8;
 
             NPC.frameCounter++;
@@ -231,12 +257,57 @@ namespace Eternia.Content.NPCs.Bosses
         // Checklist reads, saved with the world and sent to every client.
         public override void OnKill() => Systems.EterniaDownedBosses.MarkBeaten(Type);
 
+        // The killing blow starts its death instead of ending it (called on the server and on
+        // clients). It dies for real only once the clock has run out, or -- on a client -- when the
+        // server's final blow arrives (an InstantKill, HitEffect notes it).
+        public override bool CheckDead()
+        {
+            if (NPC.ai[1] > DeathTicks || finalBlowArrived)
+            {
+                return true;
+            }
+
+            if (!Dying)
+            {
+                NPC.ai[1] = 1f;
+                NPC.velocity *= 0.3f;
+
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    NPC.netUpdate = true;
+                }
+            }
+
+            NPC.life = 1;
+            NPC.dontTakeDamage = true;
+            NPC.damage = 0;
+            return false;
+        }
+
+        private bool finalBlowArrived;
+
+        // While it dies, its debuffs stop eating at it (no damage numbers over the death).
+        public override void UpdateLifeRegen(ref int damage)
+        {
+            if (Dying)
+            {
+                NPC.lifeRegen = 0;
+                damage = 0;
+            }
+        }
+
         // ==============================================================================
         // AI
         // ==============================================================================
 
         public override void AI()
         {
+            if (Dying)
+            {
+                DoDeath();
+                return;
+            }
+
             NPC.TargetClosest();
             Player player = Main.player[NPC.target];
 
@@ -811,6 +882,55 @@ namespace Eternia.Content.NPCs.Bosses
             d.noGravity = true;
         }
 
+        // Every tick of its death, on every machine: it stops, it stops hurting, it burns at full
+        // strength; each client plays each tick of the boss's own death once (catching up a tick a
+        // sync skipped), and at the end the server or single player strikes the real blow.
+        private void DoDeath()
+        {
+            int t = (int)NPC.ai[1] - 1;
+            NPC.ai[1] = t + 2;
+
+            phase = 3;
+            coreGlow = 1f;
+            NPC.damage = 0;
+            NPC.dontTakeDamage = true;
+            NPC.velocity = Vector2.Lerp(NPC.velocity, DeathDrift, 0.1f);
+            NPC.rotation *= 0.9f;
+            Lighting.AddLight(NPC.Center, CoreColor.ToVector3() * 1.3f);
+
+            if (!Main.dedServ)
+            {
+                if (t - deathFxTick > 20)
+                {
+                    deathFxTick = t - 1;
+                }
+
+                while (deathFxTick < System.Math.Min(t, DeathTicks - 1))
+                {
+                    deathFxTick++;
+                    DeathFx(deathFxTick);
+                }
+
+                if (t >= DeathTicks && !deathBurstPlayed)
+                {
+                    deathBurstPlayed = true;
+                    FinalBurst();
+                }
+            }
+
+            if (t >= DeathTicks && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                NPC.dontTakeDamage = false;
+                NPC.HitInfo hit = new NPC.HitInfo { Damage = NPC.life, InstantKill = true, HideCombatText = true };
+                NPC.StrikeNPC(hit);
+
+                if (Main.netMode == NetmodeID.Server)
+                {
+                    NetMessage.SendStrikeNPC(NPC, hit);
+                }
+            }
+        }
+
         private void Despawn()
         {
             NPC.velocity.Y -= 0.3f;
@@ -871,6 +991,12 @@ namespace Eternia.Content.NPCs.Bosses
 
             Texture2D glow = broken ? brokenGlowAsset.Value : glowAsset.Value;
 
+            if (Dying)
+            {
+                DrawDeath(spriteBatch, body, glow, src, origin, pos, tint, fx, System.Math.Max(0, (int)NPC.ai[1] - 1));
+                return false;
+            }
+
             DrawAfterimages(spriteBatch, body, glow, src, origin, screenPos, tint, fx, opacity);
 
             spriteBatch.Draw(body, pos, src, tint * opacity, NPC.rotation, origin, scale, fx, 0f);
@@ -892,7 +1018,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         // A colour drawn with no alpha ADDS its light to what is under it (the batch is
         // premultiplied alpha), so the glow brightens the scene instead of painting over it.
-        private static Color Additive(Color color, float strength)
+        protected static Color Additive(Color color, float strength)
         {
             Color c = color * strength;
             c.A = 0;
@@ -940,8 +1066,13 @@ namespace Eternia.Content.NPCs.Bosses
             Vector2 pos, SpriteEffects fx, float opacity)
         {
             float pulse = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-            float power = (0.55f + 0.45f * coreGlow) * pulse * opacity;
+            DrawLights(spriteBatch, glow, src, origin, pos, fx, (0.55f + 0.45f * coreGlow) * pulse * opacity);
+        }
 
+        // Its lights at a given power (1 = the brightest a living Prototype shines), with their bloom.
+        protected void DrawLights(SpriteBatch spriteBatch, Texture2D glow, Rectangle src, Vector2 origin,
+            Vector2 pos, SpriteEffects fx, float power)
+        {
             for (int i = 0; i < 4; i++)
             {
                 Vector2 step = i == 0 ? new Vector2(2f, 0f) : i == 1 ? new Vector2(-2f, 0f) : i == 2 ? new Vector2(0f, 2f) : new Vector2(0f, -2f);
@@ -958,14 +1089,19 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void DrawCore(SpriteBatch spriteBatch, Vector2 pos)
         {
+            float pulse = 0.7f + 0.3f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
+            DrawCore(spriteBatch, pos, coreGlow * pulse);
+        }
+
+        // The Soul at a given strength: 0 is out, 1 the brightest a living Prototype gets (a death
+        // may push it past that).
+        protected void DrawCore(SpriteBatch spriteBatch, Vector2 pos, float intensity)
+        {
             coreGlowAsset ??= ModContent.Request<Texture2D>(
                 "ETERNIA/Content/NPCs/Bosses/PrototypeCore",
                 AssetRequestMode.ImmediateLoad);
 
             Texture2D glow = coreGlowAsset.Value;
-
-            float pulse = 0.7f + 0.3f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 6f);
-            float intensity = coreGlow * pulse;
 
             Vector2 coreOrigin = new Vector2(glow.Width / 2f, glow.Height / 2f);
             Vector2 corePos = pos + new Vector2(0f, -6f);
@@ -985,13 +1121,24 @@ namespace Eternia.Content.NPCs.Bosses
                 0f, coreOrigin, 0.8f + intensity * 0.6f, SpriteEffects.None, 0f);
         }
 
-        // A hit chips the vessel (bronze and porcelain flakes) and lets a few sparks of its Soul out.
-        // Its death breaks it: a flash, two rings of light, a storm of sparks, its Soul rising
-        // away in motes, smoke, flakes and a hard shake. HitEffect runs on every client; the
-        // particles do nothing on a server, and the shake is local.
+        // A hit chips the vessel and lets a few sparks of its Soul out. HitEffect runs on every
+        // machine; the particles do nothing on a server, and the shake is local. The server's final
+        // blow (an InstantKill while it is dying) lets a client's CheckDead end it, and plays the
+        // final burst there if that client's clock had not yet reached it.
         public override void HitEffect(NPC.HitInfo hit)
         {
-            if (Main.dedServ)
+            if (NPC.life <= 0 && Dying && hit.InstantKill)
+            {
+                finalBlowArrived = true;
+
+                if (!Main.dedServ && !deathBurstPlayed)
+                {
+                    deathBurstPlayed = true;
+                    FinalBurst();
+                }
+            }
+
+            if (Main.dedServ || Dying)
             {
                 return;
             }
@@ -1008,29 +1155,43 @@ namespace Eternia.Content.NPCs.Bosses
                 d.noGravity = false;
             }
 
+            // The killing blow: a crack of light as its death begins (the rest is its own).
             if (NPC.life <= 0)
             {
                 Vector2 soul = NPC.Center + new Vector2(0f, -6f);
-
-                ParticleBursts.Flash(soul, Color.White, 3, 12, 26);
-                ParticleBursts.Ring(soul, CoreColor, 30f, 460f, 44, 3);
-                ParticleBursts.Ring(soul, Color.White, 10f, 260f, 30, 2);
-                ParticleBursts.Sparks(soul, CoreColor, 70, 15f, 40);
-                ParticleBursts.Motes(soul, CoreColor, 50, 90f, 80);
-                ParticleBursts.Puff(soul, DeathSmoke, 14, 70);
-
-                for (int i = 0; i < 40; i++)
-                {
-                    Dust d = Dust.NewDustPerfect(
-                        soul, ChipDust(),
-                        Main.rand.NextVector2Circular(9f, 9f), 0, default, 1.4f);
-                }
-
+                ParticleBursts.Flash(soul, Color.White, 2, 7, 16);
+                ParticleBursts.Ring(soul, CoreColor, 16f, 220f, 26, 2);
                 Main.instance.CameraModifiers.Add(
-                    new PunchCameraModifier(
-                        NPC.Center, Main.rand.NextVector2Unit(),
-                        20f, 6f, 30, 2000f, "PrototypeDeath"));
+                    new PunchCameraModifier(NPC.Center, Main.rand.NextVector2Unit(), 10f, 6f, 18, 1600f, "PrototypeDying"));
             }
+        }
+
+        // The end of every Prototype: a flash, two rings of light, a storm of sparks, its Soul
+        // rising away in motes, smoke, flakes and a hard shake -- and then the boss's own ending.
+        private void FinalBurst()
+        {
+            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+
+            ParticleBursts.Flash(soul, Color.White, 3, 12, 26);
+            ParticleBursts.Ring(soul, CoreColor, 30f, 460f, 44, 3);
+            ParticleBursts.Ring(soul, Color.White, 10f, 260f, 30, 2);
+            ParticleBursts.Sparks(soul, CoreColor, 70, 15f, 40);
+            ParticleBursts.Motes(soul, CoreColor, 50, 90f, 80);
+            ParticleBursts.Puff(soul, DeathSmoke, 14, 70);
+
+            for (int i = 0; i < 40; i++)
+            {
+                Dust.NewDustPerfect(
+                    soul, ChipDust(),
+                    Main.rand.NextVector2Circular(9f, 9f), 0, default, 1.4f);
+            }
+
+            Main.instance.CameraModifiers.Add(
+                new PunchCameraModifier(
+                    NPC.Center, Main.rand.NextVector2Unit(),
+                    20f, 6f, 30, 2000f, "PrototypeDeath"));
+
+            DeathBurst(soul);
         }
     }
 }

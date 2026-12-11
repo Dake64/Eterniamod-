@@ -263,10 +263,20 @@ solo se vio que carga sin errores (el `client.log` de la subida).
        partida, la capa rasgada, una hoja menos por ala y el orbe descontrolado.
 
      Al romperse, cada uno suelta su estallido (`BreakApart`). `BossSpriteSourceSmokeTest`
-     revisa las hojas nuevas. Siguientes pasos del punto 1: muertes propias y la zona de golpe.
+     revisa las hojas nuevas (commit `70a7925`).
+   - **Cada uno muere a su manera** (2026-12-11; sin commit y sin jugar). El golpe mortal lo
+     deja con 1 de vida y empieza un reloj de muerte (`NPC.ai[1]`). El servidor da después el
+     golpe final, que suelta el botín.
+     - El 01 convulsiona, suelta las cadenas, **arde de los pies a la cabeza** y su núcleo
+       estalla.
+     - El 02 sube entre **rayos de luz**, se llena de oro hasta quedar blanco y **se hace
+       añicos**.
+
+     Es la primera vez que el mod lee los píxeles de una textura (`GetData`): si algo falla al
+     matarlos, mirar `client.log`. Siguiente paso del punto 1: la zona de golpe.
    - **Falta que decida el dueño:** (1) si la zona de golpe (92x112) crece, porque el cráneo del
-     01 y las alas y la capa del 02 quedan fuera; (2) las propuestas: cadenas o alas que
-     reaccionan y una muerte que se deshace; (3) el número de la próxima
+     01 y las alas y la capa del 02 quedan fuera; (2) la propuesta de cadenas o alas que
+     reaccionan; (3) el número de la próxima
      versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
      vaya con la versión de `build.txt` (hoy 0.10, ya publicada). Además, `description_workshop.txt`
      está en 7846 de 7900 caracteres. Falta probarlo en el juego y preguntar por el commit.

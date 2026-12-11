@@ -92,6 +92,23 @@ Bajo el 35 % de vida se dibuja con su hoja `Prototype02_Phase3.png` (y su `_Glow
 Al empezar la fase 3, del halo saltan esquirlas y polvo de oro con un anillo de luz, del pecho
 salen chispas y suena un cristal al romperse (`Prototype02.BreakApart`).
 
+### Su muerte: LA LUZ LO DESBORDA (2026-12-11) [hecho, sin jugar]
+
+El 01 se quema; el 02, en cambio, **se llena de luz hasta romperse**. El golpe mortal lo deja
+con 1 de vida, sin atacar ni hacer daño, durante 140 ticks (unos 2,3 segundos):
+
+1. Sube despacio y de su núcleo salen **rayos de luz dorada**, uno a uno: de 3 a 12, cada vez
+   más largos, girando despacio. Sus grietas arden más y le saltan chispas.
+2. Un **carillón** suena cada medio segundo, cada vez más agudo.
+3. A los 70 ticks **se le cae el halo**, con esquirlas y un cristal que suena.
+4. Su cuerpo **se llena de oro**: sus colores se apagan bajo una silueta dorada que acaba blanca.
+   La luz se recoge hacia el núcleo.
+5. **Se hace añicos:** el destello de siempre más 70 esquirlas de marfil, oro, carmesí y acero
+   que salen volando y caen, y polvo de oro.
+
+La silueta se crea en el momento a partir de su propio dibujo y se libera al estallar
+(`Prototype02.Silhouette`). Sin ella, la luz sumada sobre la capa carmesí la volvía rosa.
+
 ## 7. Comprobado
 
 - `tools\sprite_check.ps1`: 46 colores, contraste 0,74, contorno oscuro 89 %, luz +0,17. Los
@@ -102,5 +119,4 @@ salen chispas y suena un cristal al romperse (`Prototype02.BreakApart`).
 ## Pendiente de decidir (dueño)
 
 - La caja de golpe (92x112, la misma de siempre) cubre el torso, no las alas ni la capa.
-- Ideas que siguen abiertas para los dos: cadenas o alas que reaccionen a los ataques y una
-  muerte que se deshaga en pedazos.
+- Idea que sigue abierta para los dos: cadenas o alas que reaccionen a los ataques.

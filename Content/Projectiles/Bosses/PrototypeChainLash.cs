@@ -94,7 +94,8 @@ namespace Eternia.Content.Projectiles.Bosses
         {
             NPC boss = Main.npc[(int)Projectile.ai[1]];
 
-            if (!boss.active || boss.ModNPC is not NPCs.Bosses.PrototypeBoss)
+            // Its chain goes with it: gone if the boss is, or once the boss begins to die.
+            if (!boss.active || boss.ModNPC is not NPCs.Bosses.PrototypeBoss prototype || prototype.Dying)
             {
                 Projectile.Kill();
                 return;

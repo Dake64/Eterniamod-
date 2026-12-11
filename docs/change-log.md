@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - Cada Prototipo muere a su manera
+
+- Objetivo: una muerte propia para cada jefe (el punto 1 de las mejoras).
+- Archivos principales: `Content/NPCs/Bosses/PrototypeBoss.cs` (`CheckDead`, el reloj de muerte
+  en `NPC.ai[1]`, `DoDeath`, `FinalBurst`, los ganchos `DeathFx`, `DrawDeath` y `DeathBurst`),
+  `Prototype01.cs`, `Prototype02.cs`, `PrototypeChainLash.cs` y
+  `tests/BossPrototypeSourceSmokeTest.ps1`.
+- Cambios:
+  - El golpe mortal deja al jefe con 1 de vida mientras muere: no ataca, no hace daño, no sangra
+    por los debuffs y sus cadenas desaparecen.
+  - El servidor (o la partida de un jugador) da después el golpe final, enviado a todos.
+  - El 01 arde de los pies a la cabeza (columnas de píxeles cortadas por un borde de fuego) y su
+    núcleo estalla.
+  - El 02 se llena de luz entre rayos dorados y se hace añicos (una silueta blanca hecha de su
+    dibujo, teñida de oro).
+- Verificacion: compila; 200/200 pruebas; vista previa de las dos muertes. No se probó dentro del
+  juego (ni en multijugador).
+
 ## 2026-12-11 - La fase 3 de los Prototipos tiene su propio dibujo
 
 - Objetivo: que el jefe se vea roto al entrar en la fase 3 (el punto 1 de las mejoras).

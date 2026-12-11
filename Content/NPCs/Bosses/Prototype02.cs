@@ -1,7 +1,9 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -56,9 +58,12 @@ namespace Eternia.Content.NPCs.Bosses
 
         // Phase 3: its gold CRACKS. Shards of the halo and the crown burst from its head, gold
         // sparks fly from its cracking chest, and the halo's glass-like ring rings out.
+        // Where its halo hangs over its head.
+        private Vector2 Halo => NPC.Center + new Vector2(0f, -6f - 25f * ArtScale * 2f);
+
         protected override void BreakApart(Vector2 soul)
         {
-            Vector2 halo = NPC.Center + new Vector2(0f, -6f - 25f * ArtScale * 2f);
+            Vector2 halo = Halo;
             Color gold = new Color(255, 205, 95);
 
             ParticleBursts.Sparks(halo, gold, 30, 10f, 36);
@@ -73,6 +78,171 @@ namespace Eternia.Content.NPCs.Bosses
 
             SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.2f }, halo);
             SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = 0.4f }, NPC.Center);
+        }
+
+        // ------------------------------------------------------------------------------
+        // ITS DEATH: THE LIGHT BREAKS OUT OF IT. The vessel that was mended and crowned is not burnt
+        // up like 01 -- it is overfilled. It rises slowly, rays of gold light break out of its core
+        // one by one and lengthen, its cracks blaze, a rising chime counts it down; its halo breaks
+        // off; its whole body fills with light -- and it shatters into shards of ivory, gold,
+        // crimson and steel.
+        protected override int DeathTicks => 140;
+        private const int HaloBreaks = 70;
+        private const int FillStart = 50;
+
+        private static readonly Color Gold = new Color(255, 205, 95);
+
+        protected override Vector2 DeathDrift => new Vector2(0f, -0.4f);
+
+        // Its silhouette in white, made from its frame as it starts to die (the frame holds still):
+        // the light it fills with. Light ADDED over its own colours would only brighten them, and
+        // its crimson cape went pink; over the silhouette every part of it fills with the same gold.
+        // Freed in DeathBurst. Only clients draw.
+        private Texture2D silhouette;
+
+        private Texture2D Silhouette(Texture2D body, Rectangle src)
+        {
+            if (silhouette == null)
+            {
+                Color[] pixels = new Color[src.Width * src.Height];
+                body.GetData(0, src, pixels, 0, pixels.Length);
+
+                for (int i = 0; i < pixels.Length; i++)
+                {
+                    pixels[i] = pixels[i].A > 0 ? Color.White : Color.Transparent;
+                }
+
+                silhouette = new Texture2D(Main.instance.GraphicsDevice, src.Width, src.Height);
+                silhouette.SetData(pixels);
+            }
+
+            return silhouette;
+        }
+
+        protected override void DeathFx(int t)
+        {
+            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            float rise = t / (float)DeathTicks;
+
+            // The chime that counts it down, a step higher each time.
+            if (t % 30 == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item4 with { Pitch = -0.6f + t / 30 * 0.3f, Volume = 0.8f }, NPC.Center);
+            }
+
+            // Sparks break out of its cracks, faster as it fills.
+            if (t % System.Math.Max(1, 4 - (int)(rise * 3f)) == 0)
+            {
+                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-40f, 40f), Main.rand.NextFloat(-80f, 70f));
+                ParticleBursts.Sparks(at, Gold, 3, 3f + 5f * rise, 16);
+            }
+
+            if (Main.rand.NextBool(2))
+            {
+                Vector2 at = soul + Main.rand.NextVector2Circular(60f, 90f);
+                ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.6f)), Color.Lerp(Gold, Color.White, 0.5f), Main.rand.Next(30, 50)) { Drag = 0.98f });
+            }
+
+            // Its halo breaks off.
+            if (t == HaloBreaks)
+            {
+                SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.5f, Volume = 0.7f }, Halo);
+                ParticleBursts.Sparks(Halo, Gold, 26, 8f, 30);
+                ParticleBursts.Ring(Halo, Color.White, 10f, 90f, 18, 2);
+
+                for (int i = 0; i < 12; i++)
+                {
+                    Dust.NewDustDirect(Halo - new Vector2(30f, 10f), 60, 20, DustID.GoldCoin, Main.rand.NextFloat(-3f, 3f), -2f, 0, default, 1.2f);
+                }
+            }
+
+            // The light is drawn into it before it shatters.
+            if (t >= DeathTicks - 20)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    Vector2 at = soul + Main.rand.NextVector2CircularEdge(90f, 90f);
+                    ParticleSystem.Spawn(new PixelParticle(at, (soul - at) * 0.07f, Color.White, 14) { Drag = 1f });
+                }
+            }
+        }
+
+        protected override void DrawDeath(SpriteBatch spriteBatch, Texture2D body, Texture2D glow, Rectangle src,
+            Vector2 origin, Vector2 pos, Color tint, SpriteEffects fx, int t)
+        {
+            float rise = MathHelper.Clamp(t / (float)DeathTicks, 0f, 1f);
+            float fill = MathHelper.Clamp((t - FillStart) / (float)(DeathTicks - FillStart), 0f, 1f);
+            pos += Main.rand.NextVector2Circular(0.5f + 2.5f * rise, 0.5f + 2.5f * rise);
+
+            // Rays of its light break out of the core behind it, one by one, turning slowly and
+            // lengthening: each a dim wide beam, a brighter narrow one, and a white thread.
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle one = new Rectangle(0, 0, 1, 1);
+            Vector2 core = pos + new Vector2(0f, -6f);
+            float rays = 3f + 9f * rise;
+
+            for (int i = 0; i < 12; i++)
+            {
+                float appear = MathHelper.Clamp(rays - i, 0f, 1f);
+
+                if (appear <= 0f)
+                {
+                    break;
+                }
+
+                float angle = i * 2.39996f + t * 0.008f;
+                float length = (70f + 330f * rise) * (0.65f + 0.35f * ((i * 37) % 10) / 10f) * appear;
+                float width = 2f + 5f * rise;
+
+                spriteBatch.Draw(pixel, core, one, Additive(Gold, 0.3f + 0.3f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length, width), SpriteEffects.None, 0f);
+                spriteBatch.Draw(pixel, core, one, Additive(Gold, 0.5f + 0.4f * rise), angle, new Vector2(0f, 0.5f), new Vector2(length * 0.6f, width * 0.5f), SpriteEffects.None, 0f);
+                spriteBatch.Draw(pixel, core, one, Additive(Color.White, 0.8f), angle, new Vector2(0f, 0.5f), new Vector2(length * 0.3f, 2f), SpriteEffects.None, 0f);
+            }
+
+            // Its body, filling with gold light from within until it is more light than vessel, and
+            // white at the very end.
+            // Its own colours fade as the gold takes their place (gold over crimson alone is orange).
+            spriteBatch.Draw(body, pos, src, Color.Lerp(tint, Color.White, fill) * (1f - 0.8f * fill), 0f, origin, 1f, fx, 0f);
+
+            if (fill > 0f)
+            {
+                Texture2D white = Silhouette(body, src);
+                spriteBatch.Draw(white, pos, null, Additive(Gold, 0.95f * fill), 0f, origin, 1f, fx, 0f);
+                spriteBatch.Draw(white, pos, null, Additive(Color.White, 0.6f * fill * fill * fill), 0f, origin, 1f, fx, 0f);
+            }
+
+            DrawLights(spriteBatch, glow, src, origin, pos, fx, 1f + 2.2f * rise);
+            DrawCore(spriteBatch, pos, 1f + 1.6f * rise);
+        }
+
+        // The shatter: shards of every colour it was made of fly out and fall, gold dust with them.
+        protected override void DeathBurst(Vector2 soul)
+        {
+            silhouette?.Dispose();
+            silhouette = null;
+
+            SoundEngine.PlaySound(SoundID.Shatter with { Pitch = -0.2f }, soul);
+            SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.3f }, soul);
+            ParticleBursts.Sparks(soul, Color.White, 40, 13f, 34);
+
+            Color[] made = { new Color(232, 222, 200), new Color(240, 190, 80), new Color(150, 32, 48), new Color(74, 68, 104) };
+
+            for (int i = 0; i < 70; i++)
+            {
+                Vector2 at = NPC.Center + new Vector2(Main.rand.NextFloat(-40f, 40f), Main.rand.NextFloat(-80f, 80f));
+                Vector2 velocity = (at - soul).SafeNormalize(Vector2.UnitY) * Main.rand.NextFloat(3f, 11f) + new Vector2(0f, -2f);
+                ParticleSystem.Spawn(new PixelParticle(at, velocity, made[Main.rand.Next(made.Length)], Main.rand.Next(50, 85), Main.rand.Next(1, 3))
+                {
+                    Glowing = false,
+                    Gravity = 0.25f,
+                    Drag = 0.98f,
+                });
+            }
+
+            for (int i = 0; i < 30; i++)
+            {
+                Dust.NewDustPerfect(soul, DustID.GoldCoin, Main.rand.NextVector2Circular(8f, 8f), 0, default, 1.3f);
+            }
         }
 
         protected override void EmberSpot(out Vector2 offset, out Vector2 velocity)

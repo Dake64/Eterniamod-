@@ -236,4 +236,37 @@ foreach ($item in @("CorruptedSoulCore", "PrototypeCore", "SoulAlloy", "Soulforg
     }
 }
 
+# Their deaths (2026-12-11): each dies its own way, over a death clock, before it really dies.
+# The killing blow must not end it at once (CheckDead holds it at 1 life and starts the clock in
+# NPC.ai[1]); the real blow comes from the server or single player alone, an InstantKill sent to
+# every client (or a client keeps a boss the server has buried); while it dies it neither moves to
+# attack nor hurts, and its chain lashes go with it.
+$base = Read-File "Content\NPCs\Bosses\PrototypeBoss.cs"
+$p01 = Read-File "Content\NPCs\Bosses\Prototype01.cs"
+$p02 = Read-File "Content\NPCs\Bosses\Prototype02.cs"
+$lash = Read-File "Content\Projectiles\Bosses\PrototypeChainLash.cs"
+foreach ($pin in @(
+    'public override bool CheckDead\(\)',
+    'NPC\.ai\[1\] = 1f;',
+    'NPC\.life = 1;',
+    'public bool Dying => NPC\.ai\[1\] > 0f;',
+    'if \(Dying\)\s*\{\s*DoDeath\(\);\s*return;\s*\}\s*NPC\.TargetClosest\(\);',
+    'InstantKill = true',
+    'if \(t >= DeathTicks && Main\.netMode != NetmodeID\.MultiplayerClient\)',
+    'NetMessage\.SendStrikeNPC\(NPC, hit\)',
+    'NPC\.damage = 0;',
+    'DrawDeath\(spriteBatch, body, glow',
+    'public override void UpdateLifeRegen\(ref int damage\)')) {
+    if ($base -notmatch $pin) { throw "PrototypeBoss lost a piece of its death: $pin" }
+}
+if ($base -match 'if \(NPC\.life <= 0\)\s*\{[^}]*ParticleBursts\.Sparks\(soul, CoreColor, 70') { throw "The killing blow plays the final burst again; it belongs at the end of the death (FinalBurst)." }
+foreach ($boss in @(@{N='Prototype01';S=$p01}, @{N='Prototype02';S=$p02})) {
+    foreach ($hook in @('protected override void DeathFx\(int t\)', 'protected override void DrawDeath\(', 'protected override void DeathBurst\(Vector2 soul\)', 'protected override int DeathTicks')) {
+        if ($boss.S -notmatch $hook) { throw "$($boss.N) should die its own way: $hook" }
+    }
+}
+if ($p01 -notmatch 'private int CutRow\(' -or $p01 -notmatch 'body\.GetData\(') { throw "Prototype-01 should burn away from the feet up (CutRow over its own pixels)." }
+if ($p02 -notmatch 'protected override Vector2 DeathDrift' -or $p02 -notmatch 'TextureAssets\.MagicPixel') { throw "Prototype-02 should rise as its rays of light break out." }
+if ($lash -notmatch 'prototype\.Dying') { throw "A chain lash should end when its Prototype begins to die." }
+
 Write-Host "Boss Prototype source smoke test passed."

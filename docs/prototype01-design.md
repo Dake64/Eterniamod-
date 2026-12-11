@@ -171,12 +171,22 @@ encajan con el dibujo:
 
   Al empezar la fase 3, de cada grillete salen eslabones y chispas violetas con un anillo de luz,
   y suena el hierro al romperse (`Prototype01.BreakApart`).
-- **[hecho] Muerte:** destello grande, dos anillos, 70 chispas, motas, humo violeta oscuro, 40
-  esquirlas y un temblor fuerte.
-- **[propuesta] Muerte que se deshace:**
-  - el cuerpo se borra de abajo arriba en 1 o 2 segundos;
-  - el núcleo parpadea cada vez más rápido y se apaga el último;
-  - la muerte real ocurre al final, para no romper el botín ni el multijugador.
+- **[hecho, sin jugar] Muerte: EL ALMA SALE QUEMÁNDOLO (2026-12-11).** El golpe mortal no lo
+  mata en el acto: se queda con 1 de vida, sin moverse ni hacer daño, durante 150 ticks
+  (2,5 segundos):
+  1. **Convulsiona** (ticks 0-40): tiembla, se oscurece, sus luces tartamudean y le salen
+     chorros de fuego violeta. Ruge (Roar grave).
+  2. **Se le caen las cadenas** (tick 28): eslabones y polvo de hierro de los grilletes y el
+     sonido del cerrojo.
+  3. **Arde de los pies a la cabeza** (ticks 40-128): un borde de fuego ondulado sube por el
+     cuerpo y lo borra. El borde brilla y suelta brasas y ceniza.
+  4. **Solo queda el núcleo** (ticks 128-150): parpadea cada vez más rápido mientras su luz se
+     recoge hacia él.
+  5. **Estalla:** el destello y los anillos de siempre, más una columna de luz violeta que sube
+     (el alma libre) y ceniza que cae.
+
+  La muerte real (botín, Códice, mensaje de jefe vencido) llega al final, desde el servidor
+  (`PrototypeBoss.CheckDead` y `DoDeath`; el borde: `Prototype01.CutRow`).
 
 ## 11. Recomendaciones para sprites de Terraria
 
