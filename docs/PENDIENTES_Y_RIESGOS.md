@@ -25,6 +25,19 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     lleva esa marca, pero no se ha comprobado;
   - que leer los píxeles del dibujo (`GetData`, la primera vez en el mod) no dé error en
     `client.log`.
+- **P1 · El botín de los Prototipos, sin jugar (2026-12-11, D-059):**
+  - **Experto:** que caiga una bolsa por jugador y se abra con clic derecho;
+  - **Normal:** que el botín caiga suelto, sin bolsa;
+  - **la máscara:** que tape la cabeza entera y se vea bien al andar y al saltar;
+  - **el trofeo:** que se cuelgue en una pared y, al romperlo, devuelva el trofeo de ese jefe (no
+    el del otro, porque comparten bloque);
+  - **Maestro:** que la reliquia caiga, que la estatua flote sobre el pedestal mirando al lado
+    elegido, y que al colocarla se vea la estatua en la vista previa.
+
+  Es la primera vez que el mod tiene muebles y bloques que dibujan algo encima (`SpecialDraw`).
+- **P2 · Lo que el dueño decide del botín (D-059):**
+  - la música propia de los jefes (hace falta el archivo de audio; hoy suena la de vanilla);
+  - si cada bolsa trae un objeto exclusivo de Experto, como las de vanilla.
 - **P2 · Subclases publicadas sin jugar:** Cursed Mage, Elementalist y Archer. Esperar reportes
   en el Discord.
 - **P2 · Personaje nuevo:** la lista "FIRST STEPS" bajo la barra de EXP y el mensaje con las

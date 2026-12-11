@@ -217,3 +217,6 @@ encajan con el dibujo:
    - se le puede pegar en 120x300, de la cabeza a los pies;
    - hace daño al tocarlo solo en la caja de siempre, 92x112 alrededor del núcleo.
 3. **Las propuestas** de los puntos 6, 9 y 10.
+4. ~~**El botín de jefe.**~~ **HECHO (2026-12-11, D-059):** bolsa del tesoro (saco violeta atado
+   con su cadena), máscara (su cráneo con la corona rota), trofeo (su cabeza en una placa de
+   madera) y reliquia (su cabeza en oro). Dibujos de `tools/gen_bossloot.ps1`.

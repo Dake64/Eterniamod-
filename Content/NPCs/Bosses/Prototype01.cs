@@ -8,6 +8,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Bosses.Loot;
 using Eternia.Content.Items.Consumables;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
@@ -363,15 +364,21 @@ namespace Eternia.Content.NPCs.Bosses
             velocity = new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(0.5f, 1.3f));
         }
 
-        protected override void ConfigureLoot(NPCLoot npcLoot)
-        {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrototypeCore>(), 1, 8, 15));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulAlloy>(), 1, 2, 4));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulforgedSabre>()));
+        public override int BagType => ModContent.ItemType<Prototype01Bag>();
+        public override int MaskType => ModContent.ItemType<Prototype01Mask>();
+        public override int TrophyType => ModContent.ItemType<Prototype01Trophy>();
+        public override int RelicType => ModContent.ItemType<Prototype01Relic>();
 
-            // Every kill drops the module; only the FIRST one a character absorbs does anything
-            // (once per character, see the item). Extra copies are for other players, or coin.
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<PrototypeLearningModule>()));
-        }
+        public override IItemDropRule[] Spoils() => new IItemDropRule[]
+        {
+            ItemDropRule.Common(ModContent.ItemType<PrototypeCore>(), 1, 8, 15),
+            ItemDropRule.Common(ModContent.ItemType<SoulAlloy>(), 1, 2, 4),
+            ItemDropRule.Common(ModContent.ItemType<SoulforgedSabre>()),
+
+            // Every kill drops the module (in Expert, one in every player's bag); only the FIRST
+            // one a character absorbs does anything (once per character, see the item). Extra
+            // copies are for other players, or coin.
+            ItemDropRule.Common(ModContent.ItemType<PrototypeLearningModule>()),
+        };
     }
 }

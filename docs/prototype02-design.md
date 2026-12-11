@@ -122,4 +122,7 @@ La silueta se crea en el momento a partir de su propio dibujo y se libera al est
   - se le puede pegar en 150x350, de la corona al borde de la capa;
   - las hojas de las alas y el orbe quedan fuera;
   - hace daño al tocarlo solo en 92x112 alrededor del núcleo, como antes.
+- ~~El botín de jefe.~~ **HECHO (2026-12-11, D-059):** bolsa del tesoro (saco carmesí atado con
+  un cordón de oro), máscara (su cráneo bajo la corona), trofeo (su cabeza con el halo en una
+  placa de madera) y reliquia (su cabeza y su halo en oro). Dibujos de `tools/gen_bossloot.ps1`.
 - Idea que sigue abierta para los dos: cadenas o alas que reaccionen a los ataques.

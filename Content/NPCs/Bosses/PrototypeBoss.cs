@@ -175,7 +175,19 @@ namespace Eternia.Content.NPCs.Bosses
         protected virtual int ChipDust() => Main.rand.NextBool() ? DustID.GoldCoin : DustID.Bone;
         protected virtual Color DeathSmoke => new Color(70, 60, 50);
 
-        protected abstract void ConfigureLoot(NPCLoot npcLoot);
+        // THE LOOT (2026-12-11, D-059), laid out the way vanilla lays out a boss's (ExampleMod's
+        // MinionBossBody; the Bestiary lists it in this order): outside Expert the spoils fall loose,
+        // with the mask 1 in 7; in Expert and Master a Treasure Bag drops instead, one per player,
+        // holding the same (PrototypeBag asks Spoils() for its own copy). The trophy drops 1 in 10
+        // in every mode, the relic in Master alone. Spoils() makes NEW rules every call: a rule
+        // belongs to one loot table.
+        public const int TrophyChance = 10;
+        public const int MaskChance = 7;
+        public abstract IItemDropRule[] Spoils();
+        public abstract int BagType { get; }
+        public abstract int MaskType { get; }
+        public abstract int TrophyType { get; }
+        public abstract int RelicType { get; }
 
         // --- AI state (server-authoritative; clients derive visuals from life) ---------------
         private enum Action
@@ -270,7 +282,21 @@ namespace Eternia.Content.NPCs.Bosses
             NPC.lavaImmune = true;
         }
 
-        public override void ModifyNPCLoot(NPCLoot npcLoot) => ConfigureLoot(npcLoot);
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            npcLoot.Add(ItemDropRule.Common(TrophyType, TrophyChance));
+
+            LeadingConditionRule classic = new LeadingConditionRule(new Conditions.NotExpert());
+            classic.OnSuccess(ItemDropRule.Common(MaskType, MaskChance));
+            foreach (IItemDropRule rule in Spoils())
+            {
+                classic.OnSuccess(rule);
+            }
+
+            npcLoot.Add(classic);
+            npcLoot.Add(ItemDropRule.BossBag(BagType));
+            npcLoot.Add(ItemDropRule.MasterModeCommonDrop(RelicType));
+        }
 
         // Contact damage comes from the box round its core alone (called on the server and clients).
         public override bool ModifyCollisionData(Rectangle victimHitbox, ref int immunityCooldownSlot,

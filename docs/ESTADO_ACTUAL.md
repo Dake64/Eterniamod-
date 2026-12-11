@@ -66,6 +66,17 @@
 
 ## Siguiente paso concreto
 
+**Ahora (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
+`a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,
+el botín de jefe (D-059), está hecho y sin commit. Ninguno de los dos jefes nuevos se ha jugado.
+Lo siguiente es, por este orden:
+
+1. que el dueño los pruebe en el juego (pasos en `PENDIENTES_Y_RIESGOS.md`, P1);
+2. que el dueño decida la música de los jefes y si cada bolsa trae un objeto exclusivo de Experto;
+3. abrir la 0.11 para el CHANGELOG, que espera el sí del dueño.
+
+Lo de abajo es de la 0.9 y se queda como historia.
+
 **La 0.9 está publicada y anunciada (2026-12-05).** Se subió sin la lista de prueba completa:
 solo se vio que carga sin errores (el `client.log` de la subida).
 
@@ -264,7 +275,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 
      Al romperse, cada uno suelta su estallido (`BreakApart`). `BossSpriteSourceSmokeTest`
      revisa las hojas nuevas (commit `70a7925`).
-   - **Cada uno muere a su manera** (2026-12-11; sin commit y sin jugar). El golpe mortal lo
+   - **Cada uno muere a su manera** (2026-12-11; sin jugar). El golpe mortal lo
      deja con 1 de vida y empieza un reloj de muerte (`NPC.ai[1]`). El servidor da después el
      golpe final, que suelta el botín.
      - El 01 convulsiona, suelta las cadenas, **arde de los pies a la cabeza** y su núcleo
@@ -274,7 +285,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
 
      Es la primera vez que el mod lee los píxeles de una textura (`GetData`): si algo falla al
      matarlos, mirar `client.log`. Commit `0d3e236`.
-   - **Se le puede pegar en todo el cuerpo** (2026-12-11, D-058; sin commit y sin jugar).
+   - **Se le puede pegar en todo el cuerpo** (2026-12-11, D-058; commit `c31e2c6`, sin jugar).
      - La zona de golpe cubre de la cabeza a los pies: 120x300 el 01 y 150x350 el 02.
      - Hace daño al tocarlo solo en la caja de siempre, 92x112 alrededor del núcleo
        (`ModifyCollisionData`).
@@ -283,6 +294,15 @@ solo se vio que carga sin errores (el `client.log` de la subida).
        arriba.
      - **El punto 1 está terminado.** Al probarlo, vigilar si la pelea dura menos ahora que se le
        acierta más.
+   - **Sueltan lo mismo que un jefe de vanilla** (2026-12-11, D-059; sin commit y sin jugar).
+     - Un trofeo, 1 de 10, en todos los modos.
+     - Fuera de Experto, el botín suelto y una máscara (1 de 7).
+     - En Experto y Maestro, una bolsa del tesoro por jugador, con el mismo botín.
+     - En Maestro, la reliquia de oro.
+
+     Código en `Content/Items/Bosses/Loot/` y `Content/Tiles/Furniture/`. Dibujos de
+     `tools/gen_bossloot.ps1`. Prueba nueva: `BossLootSourceSmokeTest` (201 pruebas). **El punto 2
+     está terminado**, salvo la música y el objeto exclusivo de Experto, que decide el dueño.
    - **Falta que decida el dueño:** (1) la propuesta de cadenas o alas que reaccionan; (2) el
      número de la próxima versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
      vaya con la versión de `build.txt` (hoy 0.10, ya publicada). Además, `description_workshop.txt`

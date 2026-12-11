@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**493 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**501 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -597,6 +597,19 @@ abre ese archivo para saber cuál de las dos.
 | `PhoenixEmber` | Phoenix Ember | MythicMaterial |  |  |  | Pink |  | vía Phoenix | hecho |
 | `StarDragonDelicacy` | Star Dragon's Delicacy | MythicDelicacy |  |  |  | Red | 1 CookedFish, 5 FallenStar, 2 LunarBar @ CookingPots | Receta; vía TameFood | hecho |
 | `StarDragonScale` | Star Dragon Scale | MythicMaterial |  |  |  | Red |  | vía StarDragon | hecho |
+
+## Bosses\Loot (8)
+
+| Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
+|---|---|---|---|---|---|---|---|---|---|
+| `Prototype01Bag` | Treasure Bag (Prototype-01) | PrototypeBag |  |  |  |  |  | vía Prototype01 | hecho |
+| `Prototype01Mask` | Prototype-01 Mask | PrototypeMask |  |  |  |  |  | vía Prototype01 | hecho |
+| `Prototype01Relic` | Prototype-01 Relic | PrototypeRelicItem |  |  |  |  |  | vía Prototype01 | hecho |
+| `Prototype01Trophy` | Prototype-01 Trophy | PrototypeTrophyItem |  |  |  |  |  | vía Prototype01 | hecho |
+| `Prototype02Bag` | Treasure Bag (Prototype-02) | PrototypeBag |  |  |  |  |  | vía Prototype02 | hecho |
+| `Prototype02Mask` | Prototype-02 Mask | PrototypeMask |  |  |  |  |  | vía Prototype02 | hecho |
+| `Prototype02Relic` | Prototype-02 Relic | PrototypeRelicItem |  |  |  |  |  | vía Prototype02 | hecho |
+| `Prototype02Trophy` | Prototype-02 Trophy | PrototypeTrophyItem |  |  |  |  |  | vía Prototype02 | hecho |
 
 ## NPCs y jefes (8)
 

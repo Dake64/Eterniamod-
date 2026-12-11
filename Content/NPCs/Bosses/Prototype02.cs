@@ -8,6 +8,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Bosses.Loot;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
 using Eternia.Content.Particles;
@@ -263,11 +264,16 @@ namespace Eternia.Content.NPCs.Bosses
             velocity = new Vector2(Main.rand.NextFloat(-0.25f, 0.25f), Main.rand.NextFloat(0.2f, 0.7f));
         }
 
-        protected override void ConfigureLoot(NPCLoot npcLoot)
+        public override int BagType => ModContent.ItemType<Prototype02Bag>();
+        public override int MaskType => ModContent.ItemType<Prototype02Mask>();
+        public override int TrophyType => ModContent.ItemType<Prototype02Trophy>();
+        public override int RelicType => ModContent.ItemType<Prototype02Relic>();
+
+        public override IItemDropRule[] Spoils() => new IItemDropRule[]
         {
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<RefinedPrototypeCore>(), 1, 10, 18));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulAlloy>(), 1, 4, 7));
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<SoulforgedGreatsaber>()));
-        }
+            ItemDropRule.Common(ModContent.ItemType<RefinedPrototypeCore>(), 1, 10, 18),
+            ItemDropRule.Common(ModContent.ItemType<SoulAlloy>(), 1, 4, 7),
+            ItemDropRule.Common(ModContent.ItemType<SoulforgedGreatsaber>()),
+        };
     }
 }

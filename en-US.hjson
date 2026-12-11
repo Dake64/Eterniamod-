@@ -237,6 +237,46 @@ Mods: {
 				Tooltip: Salvaged from Prototype-02. The material for Hardmode soul-tech gear.
 			}
 
+			Prototype01Bag: {
+				DisplayName: Treasure Bag (Prototype-01)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			Prototype01Mask: {
+				DisplayName: Prototype-01 Mask
+				Tooltip: ""
+			}
+
+			Prototype01Trophy: {
+				DisplayName: Prototype-01 Trophy
+				Tooltip: ""
+			}
+
+			Prototype01Relic: {
+				DisplayName: Prototype-01 Relic
+				Tooltip: ""
+			}
+
+			Prototype02Bag: {
+				DisplayName: Treasure Bag (Prototype-02)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+
+			Prototype02Mask: {
+				DisplayName: Prototype-02 Mask
+				Tooltip: ""
+			}
+
+			Prototype02Trophy: {
+				DisplayName: Prototype-02 Trophy
+				Tooltip: ""
+			}
+
+			Prototype02Relic: {
+				DisplayName: Prototype-02 Relic
+				Tooltip: ""
+			}
+
 			AwakenedSoulCore: {
 				DisplayName: Awakened Soul Core
 				Tooltip:

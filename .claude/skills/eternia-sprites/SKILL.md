@@ -29,6 +29,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
 | Prototipos 01 y 02 | `gen_bosses.ps1` |
+| Su botín: bolsa, máscara (icono y puesta), trofeo y reliquia (iconos y bloques) | `gen_bossloot.ps1` |
 | El Eterno (sin forma y con su paleta de siempre: D-050) | `gen_eternal.ps1` |
 | Iconos de buffs | `gen_buffs.ps1` |
 | Menas, lingotes y sus bloques | `gen_ores.ps1` |

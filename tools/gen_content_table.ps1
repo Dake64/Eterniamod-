@@ -62,11 +62,12 @@ function DisplayName($section, $cls) {
 }
 
 # ---------- which classes are items: ModItem and every abstract base that derives from it ----------
+# (a generic base too: PrototypeBag<TBoss> is an item base, and its bags name it without the <...>)
 $bases = New-Object 'System.Collections.Generic.HashSet[string]'; [void]$bases.Add('ModItem')
 do {
   $grew = $false
   foreach ($f in $files) {
-    foreach ($m in [regex]::Matches($f.Text, "abstract class (\w+)\s*:\s*(\w+)")) {
+    foreach ($m in [regex]::Matches($f.Text, "abstract class (\w+)(?:<[^>]*>)?\s*:\s*(\w+)")) {
       if ($bases.Contains($m.Groups[2].Value) -and $bases.Add($m.Groups[1].Value)) { $grew = $true }
     }
   }

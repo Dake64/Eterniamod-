@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - Los Prototipos sueltan bolsa, máscara, trofeo y reliquia (D-059)
+
+- Objetivo: que los dos jefes suelten lo que suelta un jefe de vanilla (punto 2).
+- Archivos principales:
+  - `Content/NPCs/Bosses/PrototypeBoss.cs`: `ModifyNPCLoot` en el orden de vanilla, `Spoils()` y
+    los cuatro tipos de objeto de cada jefe (`Prototype01.cs` y `Prototype02.cs`);
+  - `Content/Items/Bosses/Loot/`: las bolsas (`PrototypeBag<TBoss>`), las máscaras, los
+    trofeos y las reliquias;
+  - `Content/Tiles/Furniture/`: el trofeo en la pared (3x3, un estilo por jefe) y la reliquia
+    (pedestal 3x4 con la estatua flotando, copiado de la reliquia de ExampleMod);
+  - `tools/gen_bossloot.ps1`: todos los dibujos, a las medidas de vanilla;
+  - `tests/BossLootSourceSmokeTest.ps1` y `en-US.hjson`, con 8 nombres nuevos;
+  - `tools/gen_content_table.ps1`: reconoce una clase base genérica (`PrototypeBag<TBoss>`), para
+    que las bolsas salgan en `docs/CONTENIDO.md`.
+- Cambios:
+  - Antes el botín caía suelto en todos los modos y no había ninguna de las cuatro piezas.
+  - Ahora sale un trofeo (1 de 10) en todos los modos.
+  - Fuera de Experto, el botín cae suelto con la máscara (1 de 7).
+  - En Experto y Maestro sale una bolsa por jugador, con el mismo botín, la máscara y las
+    monedas.
+  - En Maestro sale también la reliquia.
+- Verificación:
+  - compila y pasan las 201 pruebas;
+  - `sprite_check` sin avisos contra la bolsa, la máscara, el trofeo y la reliquia de Skeletron;
+  - no se probó dentro del juego.
+
 ## 2026-12-11 - A los Prototipos se les puede pegar en todo el cuerpo (D-058)
 
 - Objetivo: que los disparos no atraviesen las piernas ni la cabeza (último paso del punto 1).

@@ -349,6 +349,25 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   02 fuera el Failed Vessel ya reconstruido y sellado.
   **Fase 3 (2026-12-11):** bajo el 35 % de vida, **el oro se agrieta**. Las reparaciones se abren
   en grietas de luz, el halo se rompe y la corona pierde una punta. Su energía sigue dorada.
+- **D-059** · 2026-12-11 · Cada Prototipo suelta **lo mismo que un jefe de vanilla**, en el mismo
+  orden:
+  - **trofeo**, 1 de cada 10, en todos los modos;
+  - fuera de Experto, el botín de siempre suelto y la **máscara**, 1 de cada 7;
+  - en Experto y Maestro, una **bolsa del tesoro** por jugador. Trae el mismo botín (la bolsa se
+    lo pide al jefe, así que nunca se separan), la máscara 1 de 7 y las monedas;
+  - en Maestro, la **reliquia**: el jefe en oro, flotando sobre un pedestal.
+
+  Consecuencias:
+  - en Experto, cada jugador recibe su propio módulo de aprendizaje del 01 (va en su bolsa);
+  - el set de desarrollador también puede salir de estas bolsas (1 de 20, como en cualquier
+    bolsa de jefe).
+
+  Lo que **no** entra hasta que lo decida el dueño:
+  - el objeto exclusivo de Experto que trae cada bolsa de vanilla, porque es contenido nuevo;
+  - la música propia, porque hace falta un archivo de audio. Sigue la de jefe de vanilla.
+
+  Los dibujos son de `tools/gen_bossloot.ps1`, a las medidas de vanilla. *Por qué:* el dueño:
+  "haz el punto 2".
 
 ## Técnica
 
