@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,6 +9,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Consumables;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
+using Eternia.Content.Particles;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
@@ -59,6 +61,30 @@ namespace Eternia.Content.NPCs.Bosses
 
         // It is still chained, and it lashes its chains at you.
         protected override bool HasChains => true;
+
+        // Phase 3: its chains SNAP. Links burst from both shackles and from where the four anchors
+        // held it, with a ring of violet from each wrist and the clank of breaking iron.
+        protected override void BreakApart(Vector2 soul)
+        {
+            Color iron = new Color(122, 108, 148);
+
+            foreach (float side in new[] { -1f, 1f })
+            {
+                Vector2 shackle = NPC.Center + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                ParticleBursts.Sparks(shackle, iron, 18, 9f, 34);
+                ParticleBursts.Sparks(shackle, CoreColor, 12, 7f, 26);
+                ParticleBursts.Ring(shackle, CoreColor, 8f, 90f, 20, 2);
+
+                for (int i = 0; i < 10; i++)
+                {
+                    Dust d = Dust.NewDustDirect(shackle - new Vector2(12f), 24, 24, DustID.Iron, side * 4f, -2f, 0, default, 1.3f);
+                    d.velocity += Main.rand.NextVector2Circular(3f, 3f);
+                }
+            }
+
+            SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.5f, Volume = 1f }, NPC.Center);
+            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = -0.3f }, NPC.Center);
+        }
         protected override int ChipDust() => Main.rand.NextBool() ? DustID.Bone : DustID.Iron;
         protected override Color DeathSmoke => new Color(48, 36, 66);
 

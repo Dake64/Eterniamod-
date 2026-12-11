@@ -75,6 +75,23 @@ Hoja de brillo (`Prototype02_Glow.png`) con resplandor, estelas al moverse, núc
   luego te persiguen (la clase sigue llamándose `PrototypeDrone`; conducta en `PrototypeSeeker`).
 - No tiene el latigazo de cadena: el 02 ya no está encadenado.
 
+### Fase 3: EL ORO SE AGRIETA (2026-12-11) [hecho, sin jugar]
+
+Bajo el 35 % de vida se dibuja con su hoja `Prototype02_Phase3.png` (y su `_Glow`):
+
+- las reparaciones de oro se abren de nuevo y dejan salir luz casi blanca, y hay grietas nuevas
+  en el pecho, las hombreras, las piernas y el casco;
+- el halo se rompe por arriba a la izquierda, dos trozos flotan sueltos y pierde la mitad de sus
+  rayos;
+- a la corona se le parte una punta;
+- a la roseta del núcleo le faltan dos garras;
+- le falta una hoja en cada ala (las ha ido lanzando);
+- la capa tiene el borde rasgado y dos desgarros;
+- el orbe se descontrola: es más grande y lo rodean dos anillos.
+
+Al empezar la fase 3, del halo saltan esquirlas y polvo de oro con un anillo de luz, del pecho
+salen chispas y suena un cristal al romperse (`Prototype02.BreakApart`).
+
 ## 7. Comprobado
 
 - `tools\sprite_check.ps1`: 46 colores, contraste 0,74, contorno oscuro 89 %, luz +0,17. Los
@@ -85,5 +102,5 @@ Hoja de brillo (`Prototype02_Glow.png`) con resplandor, estelas al moverse, núc
 ## Pendiente de decidir (dueño)
 
 - La caja de golpe (92x112, la misma de siempre) cubre el torso, no las alas ni la capa.
-- Ideas que siguen abiertas para los dos: cadenas o alas que reaccionen a los ataques, una hoja
-  propia para la fase 3 y una muerte que se deshaga en pedazos.
+- Ideas que siguen abiertas para los dos: cadenas o alas que reaccionen a los ataques y una
+  muerte que se deshaga en pedazos.

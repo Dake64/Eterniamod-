@@ -160,8 +160,17 @@ encajan con el dibujo:
 - **[hecho] Cada golpe:** chispas violetas y esquirlas de hueso y hierro.
 - **[hecho] Al romperse:** el cuerpo se oscurece hacia un violeta amoratado, y el núcleo brilla
   y suelta energía cada vez más.
-- **[propuesta] Vida baja (fase 3):** una hoja aparte con **cadenas rotas** colgando sueltas,
-  grietas nuevas encendidas y más fuego.
+- **[hecho, sin jugar] Fase 3, DESENCADENADO (2026-12-11):** bajo el 35 % de vida se dibuja con
+  su hoja `Prototype01_Phase3.png` (y su `_Glow`):
+  - las cuatro cadenas se han **roto**: ya no hay estrellas de anclaje y de cada grillete cuelgan
+    dos trozos (uno hacia arriba y otro hacia abajo) que se balancean, con la punta rota
+    encendida;
+  - se sueltan también las cadenas de las espinillas y una vuelta de la cadera;
+  - hay grietas nuevas encendidas en el pecho, las hombreras, las piernas y el casco;
+  - el fuego es un 30 % más alto, el ojo crece y la cabeza deja de colgar.
+
+  Al empezar la fase 3, de cada grillete salen eslabones y chispas violetas con un anillo de luz,
+  y suena el hierro al romperse (`Prototype01.BreakApart`).
 - **[hecho] Muerte:** destello grande, dos anillos, 70 chispas, motas, humo violeta oscuro, 40
   esquirlas y un temblor fuerte.
 - **[propuesta] Muerte que se deshace:**

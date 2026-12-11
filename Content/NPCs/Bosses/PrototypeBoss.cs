@@ -133,6 +133,10 @@ namespace Eternia.Content.NPCs.Bosses
         // Prototype sheds its own (01, violet flames rising; 02, gold dust falling).
         protected abstract void EmberSpot(out Vector2 offset, out Vector2 velocity);
 
+        // The moment phase 3 begins, on top of the burst every Prototype throws: 01's chains snap,
+        // 02's halo and gold crack (each boss its own; drawn by every client, nothing on a server).
+        protected abstract void BreakApart(Vector2 soul);
+
         // What breaks off it when it is hit, and the smoke it dies in.
         protected virtual int ChipDust() => Main.rand.NextBool() ? DustID.GoldCoin : DustID.Bone;
         protected virtual Color DeathSmoke => new Color(70, 60, 50);
@@ -339,6 +343,11 @@ namespace Eternia.Content.NPCs.Bosses
             ParticleBursts.Ring(soul, CoreColor, 24f, 320f, 30, 3);
             ParticleBursts.Sparks(soul, CoreColor, 40, 12f, 30);
             ParticleBursts.Motes(soul, Color.White, 20, 50f, 50);
+
+            if (phase == 3 && !Main.dedServ)
+            {
+                BreakApart(soul);
+            }
 
             if (phase == 3 && Main.netMode != NetmodeID.MultiplayerClient)
             {
@@ -821,8 +830,21 @@ namespace Eternia.Content.NPCs.Bosses
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
             // Its own body, drawn 1:1. This used to borrow the GOLEM'S sprite and scale it up,
-            // so both Prototypes were a tinted Golem with a gem on the chest.
-            Texture2D body = TextureAssets.Npc[Type].Value;
+            // so both Prototypes were a tinted Golem with a gem on the chest. In phase 3 it is
+            // drawn from its PHASE 3 sheet (tools/gen_bosses.ps1): 01 unchained, 02's gold cracked.
+            bool broken = phase == 3;
+
+            if (broken)
+            {
+                brokenAsset ??= ModContent.Request<Texture2D>(
+                    "ETERNIA/Content/NPCs/Bosses/" + Name + "_Phase3",
+                    AssetRequestMode.ImmediateLoad);
+                brokenGlowAsset ??= ModContent.Request<Texture2D>(
+                    "ETERNIA/Content/NPCs/Bosses/" + Name + "_Phase3_Glow",
+                    AssetRequestMode.ImmediateLoad);
+            }
+
+            Texture2D body = broken ? brokenAsset.Value : TextureAssets.Npc[Type].Value;
 
             int frames = System.Math.Max(1, Main.npcFrameCount[Type]);
             int frameHeight = body.Height / frames;
@@ -847,7 +869,7 @@ namespace Eternia.Content.NPCs.Bosses
                 "ETERNIA/Content/NPCs/Bosses/" + Name + "_Glow",
                 AssetRequestMode.ImmediateLoad);
 
-            Texture2D glow = glowAsset.Value;
+            Texture2D glow = broken ? brokenGlowAsset.Value : glowAsset.Value;
 
             DrawAfterimages(spriteBatch, body, glow, src, origin, screenPos, tint, fx, opacity);
 
@@ -863,6 +885,10 @@ namespace Eternia.Content.NPCs.Bosses
         // The sheet of its lights alone (tools/gen_bosses.ps1 writes "<name>_Glow" beside the body:
         // the Soul, the eyes and their tears, the halo, the runes, the flame), frame for frame.
         private Asset<Texture2D> glowAsset;
+
+        // Its phase 3 sheet and that sheet's lights, the same size and frames as the first.
+        private Asset<Texture2D> brokenAsset;
+        private Asset<Texture2D> brokenGlowAsset;
 
         // A colour drawn with no alpha ADDS its light to what is under it (the batch is
         // premultiplied alpha), so the glow brightens the scene instead of painting over it.

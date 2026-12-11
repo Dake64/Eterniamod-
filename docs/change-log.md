@@ -17,6 +17,20 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - La fase 3 de los Prototipos tiene su propio dibujo
+
+- Objetivo: que el jefe se vea roto al entrar en la fase 3 (el punto 1 de las mejoras).
+- Archivos principales: `tools/gen_bosses.ps1` (bandera `$script:P3`; cada jefe se dibuja dos
+  veces), `Content/NPCs/Bosses/PrototypeBoss.cs` (cambia de hoja con `phase == 3`, abstracto
+  `BreakApart`), `Prototype01.cs`, `Prototype02.cs`, cuatro PNG nuevos (`_Phase3` y
+  `_Phase3_Glow` de cada uno) y `tests/BossSpriteSourceSmokeTest.ps1`.
+- Cambios: al 01 se le rompen las cadenas (trozos colgando de los grilletes, sin anclas), más
+  grietas, más fuego y la cabeza alta. Al 02 se le abre el oro en grietas de luz, se le rompe el
+  halo, se le parte una punta de la corona, se le rasga la capa, pierde una hoja por ala y el orbe
+  crece. Cada uno tiene su estallido al romperse. Las hojas normales salen idénticas.
+- Verificacion: compila; 200/200 pruebas; `sprite_check` (01 fase 3: 36 colores, contorno 81 %;
+  02 fase 3: 46 colores, contorno 87 %). No se probó dentro del juego.
+
 ## 2026-12-11 - Los ataques de los Prototipos encajan con sus dibujos
 
 - Objetivo: el punto 1 de las mejoras de los jefes. Los dos usaban los ataques azules de la

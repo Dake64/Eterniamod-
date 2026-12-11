@@ -204,9 +204,35 @@ foreach ($boss in $bosses) {
         if ($lit -gt $total * 0.35) { throw "${boss}_Glow.png lights $lit of $total pixels; a glow mask is the lights, not the body." }
     } finally { $body.Dispose(); $glow.Dispose() }
 }
+# Phase 3 (2026-12-11): each boss has a second sheet, <name>_Phase3 and its _Glow, that PreDraw
+# swaps in under 35% life -- 01 with its chains snapped, 02 with its gold cracked open. Same size
+# and frames as the first (or the frame rectangle lands wrong), visibly different from it, still a
+# dark mass with lights, and its glow mask kept to the lights.
+foreach ($boss in $bosses) {
+    $p3Path = Join-Path $bossDir "${boss}_Phase3.png"; $p3GlowPath = Join-Path $bossDir "${boss}_Phase3_Glow.png"
+    if (-not (Test-Path $p3Path) -or -not (Test-Path $p3GlowPath)) { throw "$boss has no ${boss}_Phase3.png and _Phase3_Glow.png; PreDraw requests them in phase 3 (run tools/gen_bosses.ps1)." }
+    $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $p3 = Read-Bitmap $p3Path; $p3Glow = Read-Bitmap $p3GlowPath
+    try {
+        if ($p3.Width -ne $body.Width -or $p3.Height -ne $body.Height -or $p3Glow.Width -ne $body.Width -or $p3Glow.Height -ne $body.Height) { throw "${boss}'s phase 3 sheets are not the size of its body sheet ($($body.Width)x$($body.Height))." }
+        $changed = 0; $drawn = 0; $lum = 0.0; $lit = 0
+        for ($y = 0; $y -lt $p3.Height; $y += 2) { for ($x = 0; $x -lt $p3.Width; $x += 2) {
+            $a = $body.GetPixel($x, $y); $b = $p3.GetPixel($x, $y)
+            if ($a.ToArgb() -ne $b.ToArgb()) { $changed++ }
+            if ($b.A -gt 0) { $drawn++; $lum += 0.299 * $b.R + 0.587 * $b.G + 0.114 * $b.B }
+            if ($p3Glow.GetPixel($x, $y).A -gt 0) { $lit++; if ($b.A -eq 0) { throw "${boss}_Phase3_Glow.png lights a pixel at ($x,$y) where the phase 3 body is empty." } }
+        } }
+        if ($changed -lt $drawn * 0.03) { throw "${boss}_Phase3.png barely differs from $boss.png ($changed of $drawn pixels); phase 3 should read as broken at a glance." }
+        if ($lum / [Math]::Max(1, $drawn) -gt 90) { throw "${boss}_Phase3.png is too bright on average ($([int]($lum / $drawn))); a boss is a dark mass with lights." }
+        if ($lit -eq 0 -or $lit -gt $drawn * 0.35) { throw "${boss}_Phase3_Glow.png lights $lit of $drawn pixels; a glow mask is the lights, not the body." }
+    } finally { $body.Dispose(); $p3.Dispose(); $p3Glow.Dispose() }
+}
+if ($baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3"' -or $baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3_Glow"' -or $baseSrc -notmatch 'BreakApart\(soul\);') {
+    throw "PrototypeBoss should draw each boss's phase 3 sheet and break it apart as phase 3 begins."
+}
+
 if ($baseSrc -notmatch 'NPCID\.Sets\.TrailingMode\[Type\] = 3;' -or $baseSrc -notmatch 'NPCID\.Sets\.TrailCacheLength\[Type\] = TrailLength;') { throw "PrototypeBoss must keep its trail (TrailingMode 3) for the afterimages." }
 foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Glow"', 'SoulFx\(\);')) {
     if ($baseSrc -notmatch $call) { throw "PrototypeBoss lost a boss effect: $call" }
 }
 
-Write-Host "Boss sprite source smoke test passed (2 bodies, 2 glow masks, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
+Write-Host "Boss sprite source smoke test passed (2 bodies, 2 phase 3 bodies, their glow masks, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."

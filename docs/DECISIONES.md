@@ -317,6 +317,9 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   diseño del dueño ("No cambies el concepto principal ni elimines las cadenas, el cráneo roto o
   el núcleo violeta") y, ante una primera versión, "quiero que se parezca a la de la foto". La
   historia (el alma del Eterno) es suya.
+  **Fase 3 (2026-12-11):** bajo el 35 % de vida, las cadenas **se rompen pero no desaparecen**.
+  Cuelgan rotas de los grilletes y ya no tiene las estrellas de anclaje. El cráneo roto y el
+  núcleo siguen igual.
 - **D-057** · 2026-12-11 · El Prototype 02 es **The Vessel Repaired**: el mismo cuerpo del 01
   (D-056), **reconstruido y coronado**. Cambia así:
   - las grietas del 01 están **reparadas con oro**, en los mismos sitios;
@@ -333,6 +336,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   01. Es más grande que el 01 (1,15x). El diseño completo está en `docs/prototype02-design.md`.
   *Por qué:* el dueño: "rediseña el 02 reparado y que se vea más majestuoso", tras aceptar que el
   02 fuera el Failed Vessel ya reconstruido y sellado.
+  **Fase 3 (2026-12-11):** bajo el 35 % de vida, **el oro se agrieta**. Las reparaciones se abren
+  en grietas de luz, el halo se rompe y la corona pierde una punta. Su energía sigue dorada.
 
 ## Técnica
 

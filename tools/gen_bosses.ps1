@@ -178,17 +178,30 @@ function Draw01($layers,$f){
   $sw = @(0,1,0,-1)[$f]                 # the chains sag and the cloth sways
   $hb = @(1,0,-1,0)[$f]                 # the hands and their shackles hang a beat behind
   $hx = @(0,0.5,1,0.5)[$f]              # the head lolls
+  if ($script:P3) { $hx = 0 }           # PHASE 3, UNCHAINED: it holds its head up
   $pulse = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }
   $other = if ($f % 2 -eq 0) { 'glowdim' } else { 'glow' }
 
   # 1. behind everything: the four chains out to their anchors, the cloth behind the arms and
   #    beside the legs
   $back = NewPart
-  ChainCurve $back @(-36,(23+$hb)) @(-58,(17+$sw)) @(-79,6) 6 9 6.4 'chain'
-  ChainCurve $back @(-33,(29+$hb)) @(-40,(70+$sw)) @(-79,75) 6 9 6.4 'chain'
-  ChainCurve $back @(35,(23+$hb)) @(57,(17-$sw)) @(78,6) 6 9 6.4 'chain'
-  ChainCurve $back @(32,(29+$hb)) @(39,(70-$sw)) @(78,75) 6 9 6.4 'chain'
-  Anchor $back (-79) 6 $f; Anchor $back 78 6 (($f+2)%4); Anchor $back (-79) 75 (($f+1)%4); Anchor $back 78 75 (($f+3)%4)
+  if ($script:P3) {
+    # PHASE 3: the chains have SNAPPED. The anchors are gone; torn lengths swing from the
+    # shackles, flung up and hanging down, their broken ends still glowing.
+    ChainCurve $back @(-36,(23+$hb)) @(-46,(13+$sw)) @(-53,(2+$sw*2)) 6 9 6.4 'chain'
+    ChainCurve $back @(-33,(29+$hb)) @(-38,(44+$sw)) @(-36,(60+$sw*2)) 6 9 6.4 'chain'
+    ChainCurve $back @(35,(23+$hb)) @(45,(13-$sw)) @(52,(2-$sw*2)) 6 9 6.4 'chain'
+    ChainCurve $back @(32,(29+$hb)) @(37,(44-$sw)) @(35,(60-$sw*2)) 6 9 6.4 'chain'
+    foreach ($e in @(@(-53,(2+$sw*2)),@(-36,(60+$sw*2)),@(52,(2-$sw*2)),@(35,(60-$sw*2)))) {
+      rPx $back @($e[0],$e[1]) 'sealhot'; rPx $back @(($e[0]+1),($e[1]+1)) 'seal'; rPx $back @(($e[0]-1),($e[1]-1)) 'seal'
+    }
+  } else {
+    ChainCurve $back @(-36,(23+$hb)) @(-58,(17+$sw)) @(-79,6) 6 9 6.4 'chain'
+    ChainCurve $back @(-33,(29+$hb)) @(-40,(70+$sw)) @(-79,75) 6 9 6.4 'chain'
+    ChainCurve $back @(35,(23+$hb)) @(57,(17-$sw)) @(78,6) 6 9 6.4 'chain'
+    ChainCurve $back @(32,(29+$hb)) @(39,(70-$sw)) @(78,75) 6 9 6.4 'chain'
+    Anchor $back (-79) 6 $f; Anchor $back 78 6 (($f+2)%4); Anchor $back (-79) 75 (($f+1)%4); Anchor $back 78 75 (($f+3)%4)
+  }
   rPoly $back @(-16,-6, -12,-4, -13,10, -13,(26+$sw), -15,19, -17,(31+$sw), -18.5,12, -19,2) 'cloth'
   rPoly $back @(16,-6, 12,-4, 13,10, 13,(26-$sw), 15,19, 17,(31-$sw), 18.5,12, 19,2) 'cloth'
   rPoly $back @(-12,30, -7,30, -12,(56+$sw), -15,(50+$sw), -17.5,(58+$sw), -16,40) 'cloth'
@@ -215,13 +228,19 @@ function Draw01($layers,$f){
   rPoly $lp @(16,82, 22,81, 25.5,87.5, 23,94, 18,94) 'bone'
   rPoly $lp @(-20,97, -24,97, -27,111, -22,103) 'bone'
   rPoly $lp @(20,97, 24,97, 29,111, 24,104) 'bone'
+  if ($script:P3) {
+    rSeg $lp @(-9,39,-11,48) 1 'glow'; rSeg $lp @(10,40,12,50) 1 'glowdim'
+    rSeg $lp @(-14,66,-17,75) 1 'glowdim'; rSeg $lp @(17,68,19,77) 1 'glow'
+  }
   [void]$layers.Add($lp)
 
-  # 4. chain wrapped round the shins
-  $coil = NewPart
-  ChainCurve $coil @(-21,67) @(-14.5,72) @(-8,68) 5 6.5 5 'chain'
-  ChainCurve $coil @(12,80) @(18,85) @(25,81) 5 6.5 5 'chain'
-  [void]$layers.Add($coil)
+  # 4. chain wrapped round the shins (snapped off in phase 3)
+  if (-not $script:P3) {
+    $coil = NewPart
+    ChainCurve $coil @(-21,67) @(-14.5,72) @(-8,68) 5 6.5 5 'chain'
+    ChainCurve $coil @(12,80) @(18,85) @(25,81) 5 6.5 5 'chain'
+    [void]$layers.Add($coil)
+  }
 
   # 5. the body: dark armour from the shoulders to the hips, open over the core
   $torso = NewPart
@@ -246,6 +265,11 @@ function Draw01($layers,$f){
   foreach ($d in @(@(-2,-2),@(2,-2),@(-2,2),@(2,2))) { rPx $chest @($d[0],$d[1]) 'glow' }
   rSeg $chest @(0,-5,0,-11) 1 $pulse
   rSeg $chest @(4,3,7.5,6) 1 $other; rSeg $chest @(-4,-3,-7.5,-5.5) 1 'glowdim'
+  if ($script:P3) {
+    rSeg $chest @(-7.5,-5.5,-11,-2) 1 'glow'; rSeg $chest @(7.5,6,11,9) 1 'glow'
+    rSeg $chest @(4,-3,9,-5) 1 $pulse; rSeg $chest @(-4,3,-8,7.5) 1 $other
+    rSeg $chest @(0,12,0,22) 1 'glowdim'; rSeg $chest @(-12,26,-15,30) 1 'glow'; rSeg $chest @(12,26,15,30) 1 'glowdim'
+  }
   [void]$layers.Add($chest)
 
   # 7. the tattered cloth hanging in front, and the chain looped twice round the hips over it
@@ -255,7 +279,7 @@ function Draw01($layers,$f){
   [void]$layers.Add($cloth)
   $belt = NewPart
   ChainCurve $belt @(-14,24) @(0,31) @(14,24) 4.5 5 4 'chain'
-  ChainCurve $belt @(-15,28.5) @(0,36.5) @(15,28.5) 4.5 5 4 'chain'
+  if (-not $script:P3) { ChainCurve $belt @(-15,28.5) @(0,36.5) @(15,28.5) 4.5 5 4 'chain' }
   [void]$layers.Add($belt)
 
   # 8. the long arms (dark, under bone shards, a spike at each elbow) and the jagged pauldrons
@@ -276,6 +300,7 @@ function Draw01($layers,$f){
   rPoly $pa @(8,-8, 14,-11.5, 19,-20, 21.5,-11, 28,-14, 24,-4.5, 29,2, 20,-0.5, 14,-2.5) 'bone'
   rSeg $pa @(-17,-8,-21,-4) 1 'etch'; rSeg $pa @(17,-8,21,-4) 1 'etch'
   rSeg $pa @(-12,-5,-17,-7) 1 $other
+  if ($script:P3) { rSeg $pa @(-19,-15,-23,-8) 1 'glow'; rSeg $pa @(18,-16,22,-8) 1 'glow'; rSeg $pa @(12,-5,17,-7) 1 $pulse }
   [void]$layers.Add($pa)
 
   # 9. the head: two horns swept up and out, a tall cowl of bone round a black face, its crown
@@ -286,7 +311,8 @@ function Draw01($layers,$f){
   rPoly $head @((-9+$hx),-29, (-7+$hx),-35, (-4.5+$hx),-39.5, (-2.5+$hx),-33, (2.5+$hx),-33, (4.5+$hx),-39, (7+$hx),-34.5, (9+$hx),-29, (9+$hx),-22, (6+$hx),-15, (2+$hx),-10.5, (0+$hx),-9.5, (-2+$hx),-10.5, (-6+$hx),-15, (-9+$hx),-22) 'bone'
   rPoly $head @((-5.5+$hx),-27, (5.5+$hx),-27, (5.5+$hx),-21, (3.5+$hx),-15.5, (0+$hx),-12.5, (-3.5+$hx),-15.5, (-5.5+$hx),-21) 'shadow'
   rPoly $head @((-2+$hx),-32.5, (2+$hx),-32.5, (0.8+$hx),-28.5, (-0.8+$hx),-28.5) 'shadow'
-  StarEye $head (0+$hx) (-21) (@(4,5,4,3)[$f])
+  StarEye $head (0+$hx) (-21) ((@(4,5,4,3)[$f]) + $(if ($script:P3) { 1 } else { 0 }))
+  if ($script:P3) { rSeg $head @(-6,-35,-4,-29) 1 'glow'; rSeg $head @(5,-34,7,-28) 1 'glowdim'; rSeg $head @(-8,-24,-6,-17) 1 $other }
   rSeg $head @((-7+$hx),-28,(-5.5+$hx),-24) 1 'etch'; rSeg $head @((7.5+$hx),-27,(8+$hx),-23) 1 'etch'
   rSeg $head @((-0.5+$hx),-30,(-3+$hx),-27.5) 1 $pulse
   [void]$layers.Add($head)
@@ -304,7 +330,8 @@ function Draw01($layers,$f){
   # 11. in front: the flames licking off the whole body, and flecks of energy drifting up
   $fire = NewPart
   $spots = @(@(0,-32,11),@(-4.5,-37,6),@(5,-36.5,7),@(-11,-26,6),@(11,-29,5),@(-20,-17,7),@(21,-18,6),@(-27,-3,5),@(28,-1,5),@(-29,11,4),@(30,13,4),@(-37,21,6),@(37,21,6),@(-17,30,5),@(17,29,5),@(-19,60,6),@(21,70,6),@(-23,83,5),@(25,87,5),@(-11,98,5),@(14,102,5))
-  $i=0; foreach ($s in $spots) { Lick $fire $s[0] $s[1] $s[2] $f $i; $i++ }
+  $grow = if ($script:P3) { 1.3 } else { 1 }
+  $i=0; foreach ($s in $spots) { Lick $fire $s[0] $s[1] ($s[2]*$grow) $f $i; $i++ }
   $flecks = @(@(-8,-42),@(9,-43),@(-18,-31),@(20,-24),@(-31,-18),@(32,-6),@(-36,6),@(37,10),@(-45,30),@(46,34),@(-25,46),@(28,50),@(-29,72),@(31,66),@(-6,106),@(8,92))
   $k=0
   foreach ($p in $flecks) {
@@ -351,22 +378,38 @@ function Draw02($layers,$f){
   $ob = @(0,-0.5,-1,-0.5)[$f]           # the orb floats over the palm
   $pulse = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }
   $other = if ($f % 2 -eq 0) { 'glowdim' } else { 'glow' }
+  # PHASE 3, THE GOLD CRACKS: every mended crack splits open again and its light leaks out
+  # (the gold lines turn to light), the halo breaks, a point of the crown snaps, the cape tears,
+  # a blade is gone from each wing (it has been throwing them) and the orb burns out of hand.
+  $mend = if ($script:P3) { 'hot' } else { 'gilt' }
 
   # 1. the wings: 01's four chains reforged, four blades a side fanning up from its back
   $wings = NewPart
   foreach ($m in 1,-1) {
     $k = 0
     foreach ($bl in @(@(14,48,4.6),@(35,57,5.2),@(56,52,5),@(76,41,4.2))) {
-      WingBlade $wings (-12*$m) (-6) ($bl[0] + @(0,1.5,0,-1.5)[($f+$k)%4]) $bl[1] $m $bl[2]
+      if (-not ($script:P3 -and $k -eq 1)) {
+        WingBlade $wings (-12*$m) (-6) ($bl[0] + @(0,1.5,0,-1.5)[($f+$k)%4]) $bl[1] $m $bl[2]
+      }
       $k++
     }
   }
   [void]$layers.Add($wings)
 
-  # 2. the halo, whole, its twelve rays turning
+  # 2. the halo, whole, its twelve rays turning (phase 3: broken open at the upper left, two
+  #    pieces drifting off, half its rays gone)
   $halo = NewPart
-  rRing $halo @(0,-25,15.5,15.5) 1.8 'halo'
+  if ($script:P3) {
+    rRing $halo @(0,-25,15.5,15.5) 1.8 'halo' @(-168,-92)
+    $dr = @(0,0.5,1,0.5)[$f]
+    rSeg $halo @((-10-$dr),(-43-$dr),(-4-$dr),(-45-$dr)) 2 'halo'
+    rSeg $halo @((-21-$dr),(-35-$dr),(-17.5-$dr),(-40.5-$dr)) 2 'halo'
+    rPx $halo @((-7-$dr),(-44-$dr)) 'hot'
+  } else {
+    rRing $halo @(0,-25,15.5,15.5) 1.8 'halo'
+  }
   for ($i=0;$i -lt 12;$i++){
+    if ($script:P3 -and $i % 2 -eq 1) { continue }
     $a=($i*30+$f*7.5)*[Math]::PI/180; $r1 = if ($i % 2 -eq 0) { 23 } else { 20 }
     rSeg $halo @((17.5*[Math]::Cos($a)),(-25+17.5*[Math]::Sin($a)),($r1*[Math]::Cos($a)),(-25+$r1*[Math]::Sin($a))) 1 'ray'
   }
@@ -375,6 +418,7 @@ function Draw02($layers,$f){
   # 3. the royal cape, crimson, flaring to a hem of gold
   $cape = NewPart
   $hem = @(@((31+$sw),100), @(22,(106+$sw)), @(11,102), @(0,(107+$sw)), @(-11,102), @(-22,(106+$sw)), @((-31+$sw),100))
+  if ($script:P3) { $hem = @(@((31+$sw),93), @(25,(104+$sw)), @(19,96), @(11,103), @(4,95), @(0,(106+$sw)), @(-6,97), @(-13,104), @(-18,95), @(-25,(103+$sw)), @((-31+$sw),94)) }
   $pts = @(-14,-8, 14,-8, 21,18, 27,58)
   foreach ($p in $hem) { $pts += $p[0]; $pts += $p[1] }
   $pts += @(-27,58, -21,18)
@@ -382,7 +426,8 @@ function Draw02($layers,$f){
   rSeg $cape @(-12,22,-17,98) 1 'lining'; rSeg $cape @(12,22,17,98) 1 'lining'; rSeg $cape @(0,40,0,100) 1 'lining'
   # the gold runs one step inside the edge, so the dark outline stays whole outside it
   for ($i=1;$i -lt $hem.Count;$i++){ rSeg $cape @(($hem[$i-1][0]*0.94),($hem[$i-1][1]-2.2),($hem[$i][0]*0.94),($hem[$i][1]-2.2)) 1.2 'gilt' }
-  foreach ($m in 1,-1) { rSeg $cape @((19.4*$m),19,(25.2*$m),58) 1 'gilt'; rSeg $cape @((25.2*$m),58,((29.1*$m)+$sw*0.94),97.8) 1 'gilt' }
+  foreach ($m in 1,-1) { rSeg $cape @((19.4*$m),19,(25.2*$m),58) 1 'gilt'; rSeg $cape @((25.2*$m),58,((29.1*$m)+$sw*0.94),(97.8-$(if ($script:P3) { 6 } else { 0 }))) 1 'gilt' }
+  if ($script:P3) { rPoly $cape @(-25,44, -22.5,51, -24,60, -26.5,52) ''; rPoly $cape @(23.5,72, 26,80, 24.5,89, 22,81) '' }
   [void]$layers.Add($cape)
 
   # 4. the legs (01's), greaves of dark steel, knees and toes of gold, the cracks mended, and gold
@@ -404,7 +449,8 @@ function Draw02($layers,$f){
   rPoly $lp @(16,82, 22,81, 25.5,87.5, 23,94, 18,94) 'bone'
   rPoly $lp @(-20,97, -24,97, -27,111, -22,103) 'gold'
   rPoly $lp @(20,97, 24,97, 29,111, 24,104) 'gold'
-  rSeg $lp @(-9,40,-11,47) 1 'gilt'; rSeg $lp @(-14,67,-16,74) 1 'gilt'; rSeg $lp @(16,69,17,76) 1 'gilt'; rSeg $lp @(19,85,21,90) 1 'gilt'
+  rSeg $lp @(-9,40,-11,47) 1 $mend; rSeg $lp @(-14,67,-16,74) 1 $mend; rSeg $lp @(16,69,17,76) 1 $mend; rSeg $lp @(19,85,21,90) 1 $mend
+  if ($script:P3) { rSeg $lp @(-11,47,-9,53) 1 'glow'; rSeg $lp @(10,40,13,49) 1 'glow'; rSeg $lp @(-17,82,-21,89) 1 'glow' }
   [void]$layers.Add($lp)
   $bands = NewPart
   rSeg $bands @(-17.5,70.5,-8.8,71.5) 2.4 'gold'; rSeg $bands @(13,81.5,21.8,82.5) 2.4 'gold'
@@ -425,12 +471,18 @@ function Draw02($layers,$f){
     rPoly $chest @((-$w),$y, 0,($y+1.5), $w,$y, ($w-1),($y+2.6), 0,($y+4), (1-$w),($y+2.6)) 'bone' }
   rPoly $chest @(-15,24, -9,23, -9.5,33, -16,32, -18.5,28) 'bone'
   rPoly $chest @(15,24, 9,23, 9.5,33, 16,32, 18.5,28) 'bone'
-  rSeg $chest @(-10,-4,-7,0) 1 'gilt'; rSeg $chest @(9,-5,7,1) 1 'gilt'; rSeg $chest @(-10,6,-7,8.5) 1 'gilt'; rSeg $chest @(-14,26,-12,30) 1 'gilt'
+  rSeg $chest @(-10,-4,-7,0) 1 $mend; rSeg $chest @(9,-5,7,1) 1 $mend; rSeg $chest @(-10,6,-7,8.5) 1 $mend; rSeg $chest @(-14,26,-12,30) 1 $mend
   rEll $chest @(0,0,5.4,5.4) 'gold'; rEll $chest @(0,0,3.7,3.7) 'shadow'
-  foreach ($d in @(@(1,1),@(-1,1),@(1,-1),@(-1,-1))) { rSeg $chest @((3.6*$d[0]),(3.6*$d[1]),(6.6*$d[0]),(6.6*$d[1])) 1.8 'gold' }
+  $prongs = if ($script:P3) { @(@(1,1),@(-1,-1)) } else { @(@(1,1),@(-1,1),@(1,-1),@(-1,-1)) }
+  foreach ($d in $prongs) { rSeg $chest @((3.6*$d[0]),(3.6*$d[1]),(6.6*$d[0]),(6.6*$d[1])) 1.8 'gold' }
+  if ($script:P3) {
+    rSeg $chest @(-4,4,-9,9.5) 1 'hot'; rSeg $chest @(4,-4,9,-7) 1 'hot'; rSeg $chest @(-7,0,-12,-1) 1 $pulse
+    rSeg $chest @(9,-7,12,-3) 1 'glow'; rSeg $chest @(-9,9.5,-11.5,7) 1 'glow'
+    rSeg $chest @(0,12,0,21) 1 'glow'; rSeg $chest @(12,26,15,31) 1 'hot'; rSeg $chest @(-15,26,-12,31) 1 'glow'
+  }
   rSeg $chest @(0,-3,0,3) 1 'core'; rSeg $chest @(-3,0,3,0) 1 'core'
   rPoly $chest @(0,-1.8, 1.8,0, 0,1.8, -1.8,0) 'hot'
-  rSeg $chest @(0,-5.5,0,-11) 1 'gilt'
+  rSeg $chest @(0,-5.5,0,-11) 1 $mend
   [void]$layers.Add($chest)
 
   # 6. a gold chain hung under the sealed core, with its pendant
@@ -474,14 +526,15 @@ function Draw02($layers,$f){
   rPoly $ap @(15,-2, 21,-2, 24.5,8.5, 20.5,10.5) 'bone'
   rPoly $ap @(20.5,8, 31.5,4.5, 24.5,15.5) 'gold'
   rPoly $ap @(22.5,14, 28,13, 32,20, 26.5,22) 'bone'
-  rSeg $ap @(-19,1,-22,5) 1 'gilt'; rSeg $ap @(18,1,21,6) 1 'gilt'
+  rSeg $ap @(-19,1,-22,5) 1 $mend; rSeg $ap @(18,1,21,6) 1 $mend
   [void]$layers.Add($ap)
 
   # 10. the pauldrons, 01's jagged shape, rimmed in gold; a high gold gorget
   $pb = NewPart; $pf = NewPart
   GiltPlate $pb $pf @(-8,-8, -14,-11, -18,-19, -20.5,-11, -28.5,-13.5, -24,-5, -29,1.5, -20,-0.5, -14,-2.5) 1.12
   GiltPlate $pb $pf @(8,-8, 14,-11.5, 19,-20, 21.5,-11, 28,-14, 24,-4.5, 29,2, 20,-0.5, 14,-2.5) 1.12
-  rSeg $pf @(-17,-8,-21,-4) 1 'gilt'; rSeg $pf @(17,-8,21,-4) 1 'gilt'
+  rSeg $pf @(-17,-8,-21,-4) 1 $mend; rSeg $pf @(17,-8,21,-4) 1 $mend
+  if ($script:P3) { rSeg $pf @(-21,-4,-24,-9) 1 'hot'; rSeg $pf @(-14,-5,-19,-14) 1 'glow'; rSeg $pf @(21,-4,25,-10) 1 'hot'; rSeg $pf @(14,-6,18,-15) 1 'glow' }
   rPoly $pf @(-7.5,-10.5, 7.5,-10.5, 6,-6.5, 0,-4.5, -6,-6.5) 'gold'; rPx $pf @(0,-7.5) $pulse
   [void]$layers.Add($pb); [void]$layers.Add($pf)
 
@@ -493,11 +546,18 @@ function Draw02($layers,$f){
   rPoly $head @(-14.5,-36, -16.5,-41, -13,-35.5) 'gold'; rPoly $head @(13.5,-36.5, 15.5,-42, 12.5,-36) 'gold'
   rPoly $head @(-9,-29, -6,-33, 6,-33, 9,-29, 9,-22, 6,-15, 2,-10.5, 0,-9.5, -2,-10.5, -6,-15, -9,-22) 'bone'
   rPoly $head @(-5.5,-27, 5.5,-27, 5.5,-21, 3.5,-15.5, 0,-12.5, -3.5,-15.5, -5.5,-21) 'shadow'
-  rSeg $head @(-7,-28,-5.5,-24) 1 'gilt'; rSeg $head @(7.5,-27,8,-23) 1 'gilt'
+  rSeg $head @(-7,-28,-5.5,-24) 1 $mend; rSeg $head @(7.5,-27,8,-23) 1 $mend
+  if ($script:P3) { rSeg $head @(-5.5,-24,-7.5,-18) 1 'glow'; rSeg $head @(8,-23,6,-17) 1 'glow'; rSeg $head @(-3,-31,-6,-29) 1 'hot' }
   StarEye $head 0 (-21) (@(4,5,4,3)[$f])
   [void]$layers.Add($head)
   $crown = NewPart
-  rPoly $crown @(-8.5,-30.5, -9,-37, -6.5,-34, -4,-41.5, -2,-35, 0,-45, 2,-35, 4,-41.5, 6.5,-34, 9,-37, 8.5,-30.5) 'gold'
+  if ($script:P3) {
+    # a point snapped off, its stump glowing
+    rPoly $crown @(-8.5,-30.5, -9,-37, -6.5,-34, -5,-36.5, -3.5,-35.5, -2,-35, 0,-45, 2,-35, 4,-41.5, 6.5,-34, 9,-37, 8.5,-30.5) 'gold'
+    rPx $crown @(-4.5,-36) 'glow'
+  } else {
+    rPoly $crown @(-8.5,-30.5, -9,-37, -6.5,-34, -4,-41.5, -2,-35, 0,-45, 2,-35, 4,-41.5, 6.5,-34, 9,-37, 8.5,-30.5) 'gold'
+  }
   rPx $crown @(0,-38) 'core'; rPx $crown @(-4,-35) $other; rPx $crown @(4,-35) $other
   [void]$layers.Add($crown)
 
@@ -519,11 +579,14 @@ function Draw02($layers,$f){
 
   # 13. in front: the orb of light over the raised palm, and gold dust falling from the wings
   $orb = NewPart
-  rRing $orb @(-34.5,(-18+$ob),7.5,2.4) 1 'ray'
-  rEll $orb @(-34.5,(-18+$ob),4.4,4.4) 'glow'
-  rEll $orb @(-34.5,(-18+$ob),2.6,2.6) 'core'
+  $og = if ($script:P3) { 1.3 } else { 1 }
+  rRing $orb @(-34.5,(-18+$ob),(7.5*$og),(2.4*$og)) 1 'ray'
+  if ($script:P3) { rRing $orb @(-34.5,(-18+$ob),(2.4*$og),(7*$og)) 1 'ray' }
+  rEll $orb @(-34.5,(-18+$ob),(4.4*$og),(4.4*$og)) 'glow'
+  rEll $orb @(-34.5,(-18+$ob),(2.6*$og),(2.6*$og)) 'core'
   rEll $orb @(-35.2,(-18.8+$ob),1.2,1.2) 'hot'
   $mp = @(@(-58,-14),@(-52,-34),@(-36,-44),@(-20,-38),@(58,-14),@(52,-34),@(36,-44),@(20,-38),@(-24,-48),@(25,-49),@(-46,8),@(47,10))
+  if ($script:P3) { $mp += @(@(-12,-46),@(-30,-30),@(31,-28),@(-42,-4),@(44,-2),@(-16,4),@(17,6)) }
   $k=0
   foreach ($p in $mp) {
     $y = $p[1] + (($f + $k) % 4); $key = if ($k % 3 -eq 0) { 'ray' } else { 'glowdim' }
@@ -561,6 +624,11 @@ $Frames = 4
 $made=@()
 foreach ($b in @(@{n='Prototype01'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
                  @{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
+  # Each boss twice: as it starts, and its PHASE 3 sheet (<name>_Phase3 and its _Glow), which
+  # PrototypeBoss.PreDraw swaps in under 35% life: 01 unchained, 02 with its gold cracked open.
+  foreach ($p3 in $false,$true) {
+  $script:P3 = $p3
+  $suffix = if ($p3) { '_Phase3' } else { '' }
   SetT $b.art $b.s
   if ($b.lift) { $script:TY -= $b.lift }
   $Outline = $b.outline
@@ -579,10 +647,12 @@ foreach ($b in @(@{n='Prototype01'; art=172; s=1.0; lift=32; outline='120E1A'; d
     $out[0].Dispose(); $out[1].Dispose()
   }
   $gr.Dispose(); $gg.Dispose()
-  SavePng $sheet (Join-Path $dir ($b.n + ".png")); $made += @{N=$b.n;B=$sheet;F=$Frames}
-  SavePng $glowSheet (Join-Path $dir ($b.n + "_Glow.png")); $made += @{N=($b.n + "_Glow");B=$glowSheet;F=$Frames}
-  Write-Host ("  {0,-18} {1}x{2}  ({3} frames of {4}x{4}, and its glow mask)" -f $b.n,$sheet.Width,$sheet.Height,$Frames,$side)
+  SavePng $sheet (Join-Path $dir ($b.n + $suffix + ".png")); $made += @{N=($b.n + $suffix);B=$sheet;F=$Frames}
+  SavePng $glowSheet (Join-Path $dir ($b.n + $suffix + "_Glow.png")); $made += @{N=($b.n + $suffix + "_Glow");B=$glowSheet;F=$Frames}
+  Write-Host ("  {0,-18} {1}x{2}  ({3} frames of {4}x{4}, and its glow mask)" -f ($b.n + $suffix),$sheet.Width,$sheet.Height,$Frames,$side)
+  }
 }
+$script:P3 = $false
 
 # ---- boss-bar icons: the masks alone at 18x18 art
 # 01: the bone cowl, its horns and broken crown, the black face and its one star of an eye

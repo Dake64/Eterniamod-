@@ -1,11 +1,14 @@
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Items.Weapons.Boss;
+using Eternia.Content.Particles;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
@@ -50,6 +53,27 @@ namespace Eternia.Content.NPCs.Bosses
             new Vector2(0f, -40f), new Vector2(-15f, -25f), new Vector2(15f, -25f), new Vector2(-11f, -36f),
             new Vector2(11f, -36f), new Vector2(-34.5f, -18f), new Vector2(-34.5f, -18f),
         };
+
+        // Phase 3: its gold CRACKS. Shards of the halo and the crown burst from its head, gold
+        // sparks fly from its cracking chest, and the halo's glass-like ring rings out.
+        protected override void BreakApart(Vector2 soul)
+        {
+            Vector2 halo = NPC.Center + new Vector2(0f, -6f - 25f * ArtScale * 2f);
+            Color gold = new Color(255, 205, 95);
+
+            ParticleBursts.Sparks(halo, gold, 30, 10f, 36);
+            ParticleBursts.Ring(halo, gold, 30f, 140f, 22, 2);
+            ParticleBursts.Sparks(soul, new Color(255, 245, 210), 20, 8f, 28);
+
+            for (int i = 0; i < 16; i++)
+            {
+                Dust d = Dust.NewDustDirect(halo - new Vector2(30f), 60, 60, DustID.GoldCoin, 0f, -3f, 0, default, 1.2f);
+                d.velocity += Main.rand.NextVector2Circular(4f, 4f);
+            }
+
+            SoundEngine.PlaySound(SoundID.Shatter with { Pitch = 0.2f }, halo);
+            SoundEngine.PlaySound(SoundID.NPCHit4 with { Pitch = 0.4f }, NPC.Center);
+        }
 
         protected override void EmberSpot(out Vector2 offset, out Vector2 velocity)
         {

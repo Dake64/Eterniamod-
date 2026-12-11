@@ -256,11 +256,17 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      que te persiguen. Los drones de máquina ya no salen. Clases nuevas en
      `Content/Projectiles/Bosses`: `PrototypeShotColors`, `PrototypeClawSlash`,
      `PrototypeSeeker`, `PrototypeSoulWisp` y `PrototypeChainLash`.
-     Siguientes pasos del punto 1: una hoja para la fase 3 (al 01 se le rompen las cadenas; al 02
-     se le agrieta el oro), muertes propias y la zona de golpe.
+   - **La fase 3 tiene su propio dibujo** (2026-12-11; sin commit y sin jugar). Bajo el 35 % de
+     vida, cada jefe usa su hoja `_Phase3` (con su `_Glow`):
+     - el 01, **desencadenado**: cadenas rotas colgando de los grilletes, más grietas y más fuego;
+     - el 02, con **el oro agrietado**: grietas de luz, el halo roto, una punta de la corona
+       partida, la capa rasgada, una hoja menos por ala y el orbe descontrolado.
+
+     Al romperse, cada uno suelta su estallido (`BreakApart`). `BossSpriteSourceSmokeTest`
+     revisa las hojas nuevas. Siguientes pasos del punto 1: muertes propias y la zona de golpe.
    - **Falta que decida el dueño:** (1) si la zona de golpe (92x112) crece, porque el cráneo del
      01 y las alas y la capa del 02 quedan fuera; (2) las propuestas: cadenas o alas que
-     reaccionan, una hoja para la fase 3 y una muerte que se deshace; (3) el número de la próxima
+     reaccionan y una muerte que se deshace; (3) el número de la próxima
      versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
      vaya con la versión de `build.txt` (hoy 0.10, ya publicada). Además, `description_workshop.txt`
      está en 7846 de 7900 caracteres. Falta probarlo en el juego y preguntar por el commit.
