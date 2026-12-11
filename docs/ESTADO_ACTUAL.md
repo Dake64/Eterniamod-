@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-10**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-11**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -216,6 +216,45 @@ solo se vio que carga sin errores (el `client.log` de la subida).
      que diga si acepta lo que decidió Claude (sobre todo las reglas del paso 9 y que el arreglo del
      doble bono también baja la legión del Advanced Summoner con equipo); publicar las guías en
      #guides solo cuando él lo diga.
+9. **Los jefes rediseñados (2026-12-10 y 11): SIN commit y sin jugar.** El pulido de las 4
+   subclases nuevas quedó en pausa (sus hallazgos, en `PENDIENTES_Y_RIESGOS.md`, "Pulido de las 4
+   nuevas") porque el dueño pidió primero mejorar los jefes ("siento que el sprite fue hecho por
+   un niño").
+   - **Prototype 01 = The Failed Vessel** (D-056, `docs/prototype01-design.md`): sale del
+     documento de diseño del dueño y de **su imagen de referencia**. Al ver una primera versión
+     dijo "quiero que se parezca a la de la foto", y se rehízo así.
+     - Cómo es: un prisionero alto de armadura negra y esquirlas de hueso, con un casco roto y un
+       solo ojo en forma de estrella violeta, el núcleo en lo alto del pecho, cuatro cadenas en X
+       hasta estrellas de contención, cadena enrollada, tela violeta, pies en punta y llamas por
+       todo el cuerpo.
+     - Arte: frames de 344 px, un icono nuevo (el casco con la estrella) y una hoja `_Glow`.
+     - Código: `CoreLift` en `PrototypeBoss` (el dibujo sube 64 px para que el núcleo caiga donde
+       lo espera el código), color violeta, chispas que salen de las llamas del sprite, esquirlas
+       de hueso y hierro y humo violeta al morir.
+   - **Prototype 02 = The Vessel Repaired** (D-057, `docs/prototype02-design.md`). El dueño:
+     "rediseña el 02 reparado y que se vea más majestuoso".
+     - Cómo es: el mismo cuerpo del 01, reconstruido. Las grietas están reparadas con oro, lleva
+       una corona de oro bajo un halo entero con rayos que giran, y el ojo es una estrella
+       dorada. El núcleo está sellado en oro y las cadenas son ahora alas de hojas. Lleva una
+       capa carmesí, un orbe de luz en la mano alzada y una espada grande. Su energía es dorada.
+     - Arte: frames de 400 px (escala 1,15, más grande que el 01), un icono nuevo (casco, corona
+       y halo) y una hoja `_Glow`.
+     - Código: `CoreLift` 64, `ArtScale` 1,15, núcleo dorado, polvo de oro que cae de las alas,
+       el halo y el orbe; roto, se oscurece hacia bronce. `EmberSpot` es ahora abstracto: cada
+       Prototipo pone sus propias chispas.
+     - Se quitaron del generador las funciones de la urna que ya nadie usaba (las imágenes salen
+       idénticas).
+   - **Efectos de los dos** (sesión del 2026-12-10): luces que brillan aparte (aditivo y con
+     destello), estela al embestir, chispas del alma, estallidos al cambiar de fase, en cada golpe
+     y al morir.
+   - Compila, 200/200 pruebas, y `BossSpriteSourceSmokeTest` revisa ahora las hojas `_Glow` y los
+     efectos. **No se ha visto dentro del juego.**
+   - **Falta que decida el dueño:** (1) si la zona de golpe (92x112) crece, porque el cráneo del
+     01 y las alas y la capa del 02 quedan fuera; (2) las propuestas: cadenas o alas que
+     reaccionan, una hoja para la fase 3 y una muerte que se deshace; (3) el número de la próxima
+     versión. El CHANGELOG para jugadores espera ese número, porque la prueba ModMetadata exige que
+     vaya con la versión de `build.txt` (hoy 0.10, ya publicada). Además, `description_workshop.txt`
+     está en 7846 de 7900 caracteres. Falta probarlo en el juego y preguntar por el commit.
 
 ## Esta sesión (2026-12-04)
 

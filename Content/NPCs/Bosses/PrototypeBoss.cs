@@ -11,6 +11,7 @@ using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Particles;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Bosses;
 
@@ -98,9 +99,31 @@ namespace Eternia.Content.NPCs.Bosses
         protected virtual int ExtraDrones => 0;
         protected virtual bool VentsInPhase2 => false;
 
-        protected virtual Color TintHealthy => new Color(150, 190, 220);
-        protected virtual Color TintBroken => new Color(120, 60, 70);
+        // The body's colour is in its pixels (tools/gen_bosses.ps1). These tints were for the grey
+        // placeholder; multiplying the painted body by a blue-grey turned it olive. Healthy draws
+        // it as painted; as it breaks it darkens toward each Prototype's own broken colour.
+        protected virtual Color TintHealthy => Color.White;
+        protected virtual Color TintBroken => new Color(205, 120, 105);
         protected virtual Color CoreColor => new Color(120, 220, 255);
+
+        // How big the body is drawn: tools/gen_bosses.ps1 lays each one out in units around its
+        // soul and scales them (01 at 1, 02 by 1.15); one unit is ArtScale * 2 pixels. The embers
+        // are placed in those units, so they leave the parts of the body the sprite shows.
+        protected virtual float ArtScale => 1f;
+
+        // How far above its frame's centre this body's soul sits in the art, beyond the 6 px every
+        // Prototype shares (texture px). The frame is drawn with that point on the NPC's centre, so
+        // the soul always burns at NPC.Center + (0, -6) -- where DrawCore, the weak spots and every
+        // burst expect it -- however high the art puts it.
+        protected virtual float CoreLift => 0f;
+
+        // Where one ember leaves the body, in layout units from the soul, and how it drifts: each
+        // Prototype sheds its own (01, violet flames rising; 02, gold dust falling).
+        protected abstract void EmberSpot(out Vector2 offset, out Vector2 velocity);
+
+        // What breaks off it when it is hit, and the smoke it dies in.
+        protected virtual int ChipDust() => Main.rand.NextBool() ? DustID.GoldCoin : DustID.Bone;
+        protected virtual Color DeathSmoke => new Color(70, 60, 50);
 
         protected abstract void ConfigureLoot(NPCLoot npcLoot);
 
@@ -124,16 +147,25 @@ namespace Eternia.Content.NPCs.Bosses
         private int invulnTimer;
         private float coreGlow;
 
-        // Each body sheet is four frames of an idle (tools/gen_bosses.ps1): the machine hovers,
-        // the socket lamps chase, 01's visor scans and its torn cables swing, 02's vents and
-        // thrusters pulse and its socket rays turn. FindFrame cycles them; phase 3 runs faster.
+        // Each body sheet is four frames of an idle (tools/gen_bosses.ps1): the vessel hovers, its
+        // soul-flame, cloak and chains sway, its floating shards and hands drift out of step, its
+        // lights pulse. FindFrame cycles them; phase 3 runs faster.
         public const int Frames = 4;
+
+        // The afterimages remember this many ticks of position and turn.
+        private const int TrailLength = 8;
 
         public override void SetStaticDefaults()
         {
             Main.npcFrameCount[Type] = Frames;
             NPCID.Sets.BossBestiaryPriority.Add(Type);
             NPCID.Sets.MPAllowedEnemies[Type] = true;
+
+            // TrailingMode 3 stores position and rotation every tick into oldPos/oldRot, which are
+            // TrailCacheLength long (tModLoader.xml, NPCID.Sets). Vanilla draws nothing with them;
+            // DrawAfterimages does.
+            NPCID.Sets.TrailCacheLength[Type] = TrailLength;
+            NPCID.Sets.TrailingMode[Type] = 3;
         }
 
         public override void FindFrame(int frameHeight)
@@ -201,8 +233,8 @@ namespace Eternia.Content.NPCs.Bosses
             NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.02f, -0.25f, 0.25f);
 
             coreGlow = 0.3f + (1f - LifeFraction) * 0.7f;
-            Lighting.AddLight(NPC.Center, 0.3f * coreGlow, 0.6f * coreGlow, 0.9f * coreGlow);
-            AmbientDust();
+            Lighting.AddLight(NPC.Center, CoreColor.ToVector3() * (0.9f * coreGlow));
+            SoulFx();
 
             // The Core Vent's window, counted down on every machine; the core flares while it is open.
             if (NPC.ai[2] > 0f)
@@ -285,14 +317,14 @@ namespace Eternia.Content.NPCs.Bosses
                         14f, 6f, 22, 1600f, "PrototypePhase"));
             }
 
-            for (int i = 0; i < 80; i++)
-            {
-                Dust d = Dust.NewDustPerfect(
-                    NPC.Center, DustID.BlueTorch,
-                    Main.rand.NextVector2Circular(10f, 10f), 100, default, 2f);
-
-                d.noGravity = true;
-            }
+            // The vessel cracks further open: a flash in the window, a ring of its light thrown out,
+            // sparks, and motes rising. Its own particles, in its own colour (they do nothing on a
+            // server).
+            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+            ParticleBursts.Flash(soul, CoreColor, 2, 8, 20);
+            ParticleBursts.Ring(soul, CoreColor, 24f, 320f, 30, 3);
+            ParticleBursts.Sparks(soul, CoreColor, 40, 12f, 30);
+            ParticleBursts.Motes(soul, Color.White, 20, 50f, 50);
 
             if (phase == 3 && Main.netMode != NetmodeID.MultiplayerClient)
             {
@@ -649,19 +681,32 @@ namespace Eternia.Content.NPCs.Bosses
             return (int)(baseDamage * mult);
         }
 
-        private void AmbientDust()
+        // The soul-fire it sheds, every tick on every client: embers leave the body where
+        // EmberSpot says and stay where they were shed (so a charge leaves a wake), and motes leak
+        // up out of the soul -- more of both as it breaks. Visual only.
+        private void SoulFx()
         {
-            if (!Main.rand.NextBool(3))
+            if (Main.dedServ)
             {
                 return;
             }
 
-            Dust d = Dust.NewDustPerfect(
-                NPC.Center + Main.rand.NextVector2Circular(NPC.width * 0.4f, NPC.height * 0.4f),
-                DustID.BlueTorch, new Vector2(0f, -Main.rand.NextFloat(0.5f, 1.5f)),
-                150, default, 0.8f + coreGlow);
+            float unit = ArtScale * 2f;
+            Vector2 soul = NPC.Center + new Vector2(0f, -6f);
 
-            d.noGravity = true;
+            if (Main.rand.NextFloat() < 0.35f + 0.4f * coreGlow)
+            {
+                EmberSpot(out Vector2 offset, out Vector2 velocity);
+                Vector2 at = soul + offset * unit;
+                ParticleSystem.Spawn(new PixelParticle(at, velocity, CoreColor, Main.rand.Next(30, 56)) { Drag = 0.97f });
+            }
+
+            if (Main.rand.NextFloat() < 0.08f + 0.2f * coreGlow)
+            {
+                Vector2 at = soul + Main.rand.NextVector2Circular(6f * unit, 8f * unit);
+                Vector2 velocity = new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(0.5f, 1.3f));
+                ParticleSystem.Spawn(new PixelParticle(at, velocity, Color.Lerp(CoreColor, Color.White, 0.4f), Main.rand.Next(25, 46)) { Drag = 0.98f });
+            }
         }
 
         // The core flares while the vent's window is open -- the warning every class reads.
@@ -704,7 +749,7 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // ==============================================================================
-        // Draw -- placeholder mechanical body + a Soul core that opens up as it breaks
+        // Draw -- the vessel, its afterimages, its glowing lights, and the Soul in its window
         // ==============================================================================
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
@@ -718,7 +763,7 @@ namespace Eternia.Content.NPCs.Bosses
             Rectangle src = new Rectangle(0, NPC.frame.Y, body.Width, frameHeight);
 
             const float scale = 1f;
-            Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f);
+            Vector2 origin = new Vector2(body.Width / 2f, frameHeight / 2f - CoreLift);
             Vector2 pos = NPC.Center - screenPos + new Vector2(0f, NPC.gfxOffY);
 
             if (phase == 3)
@@ -730,12 +775,88 @@ namespace Eternia.Content.NPCs.Bosses
                 NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Color tint = Color.Lerp(TintHealthy, TintBroken, 1f - LifeFraction);
+            float opacity = NPC.Opacity <= 0 ? 1f : NPC.Opacity;
 
-            spriteBatch.Draw(body, pos, src, tint * (NPC.Opacity <= 0 ? 1f : NPC.Opacity), NPC.rotation, origin, scale, fx, 0f);
+            glowAsset ??= ModContent.Request<Texture2D>(
+                "ETERNIA/Content/NPCs/Bosses/" + Name + "_Glow",
+                AssetRequestMode.ImmediateLoad);
+
+            Texture2D glow = glowAsset.Value;
+
+            DrawAfterimages(spriteBatch, body, glow, src, origin, screenPos, tint, fx, opacity);
+
+            spriteBatch.Draw(body, pos, src, tint * opacity, NPC.rotation, origin, scale, fx, 0f);
+
+            DrawGlow(spriteBatch, glow, src, origin, pos, fx, opacity);
 
             DrawCore(spriteBatch, pos);
 
             return false;
+        }
+
+        // The sheet of its lights alone (tools/gen_bosses.ps1 writes "<name>_Glow" beside the body:
+        // the Soul, the eyes and their tears, the halo, the runes, the flame), frame for frame.
+        private Asset<Texture2D> glowAsset;
+
+        // A colour drawn with no alpha ADDS its light to what is under it (the batch is
+        // premultiplied alpha), so the glow brightens the scene instead of painting over it.
+        private static Color Additive(Color color, float strength)
+        {
+            Color c = color * strength;
+            c.A = 0;
+            return c;
+        }
+
+        // Fading copies of the vessel along its last few positions while it charges: its lights
+        // streak in the Soul's colour at every step, and every other step leaves a faint echo of
+        // the body (a copy each tick stacked into blinds). Hovering leaves none.
+        private void DrawAfterimages(SpriteBatch spriteBatch, Texture2D body, Texture2D glow, Rectangle src,
+            Vector2 origin, Vector2 screenPos, Color tint, SpriteEffects fx, float opacity)
+        {
+            float strength = MathHelper.Clamp((NPC.velocity.Length() - 5f) / 9f, 0f, 1f);
+
+            if (strength <= 0f)
+            {
+                return;
+            }
+
+            Vector2 half = NPC.Size / 2f + new Vector2(0f, NPC.gfxOffY);
+
+            for (int i = NPC.oldPos.Length - 1; i >= 1; i--)
+            {
+                if (NPC.oldPos[i] == Vector2.Zero)
+                {
+                    continue;
+                }
+
+                float fade = (1f - i / (float)NPC.oldPos.Length) * strength * opacity;
+                Vector2 at = NPC.oldPos[i] + half - screenPos;
+                float rotation = NPC.oldRot[i];
+
+                if (i % 2 == 0)
+                {
+                    spriteBatch.Draw(body, at, src, tint * (0.28f * fade), rotation, origin, 1f, fx, 0f);
+                }
+
+                spriteBatch.Draw(glow, at, src, Additive(CoreColor, 0.9f * fade), rotation, origin, 1f, fx, 0f);
+            }
+        }
+
+        // The lights over the body: a soft copy one art pixel out each way (the bloom), then the
+        // lights themselves, all pulsing, and brighter as the vessel breaks open.
+        private void DrawGlow(SpriteBatch spriteBatch, Texture2D glow, Rectangle src, Vector2 origin,
+            Vector2 pos, SpriteEffects fx, float opacity)
+        {
+            float pulse = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
+            float power = (0.55f + 0.45f * coreGlow) * pulse * opacity;
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 step = i == 0 ? new Vector2(2f, 0f) : i == 1 ? new Vector2(-2f, 0f) : i == 2 ? new Vector2(0f, 2f) : new Vector2(0f, -2f);
+                spriteBatch.Draw(glow, pos + step, src, Additive(Color.White, 0.25f * power), NPC.rotation, origin, 1f, fx, 0f);
+            }
+
+            spriteBatch.Draw(glow, pos, src, Additive(Color.White, 0.7f * power), NPC.rotation, origin, 1f, fx, 0f);
         }
 
         // The Soul burning in the chest cavity. Its own sprite now: this used to reuse
@@ -772,29 +893,51 @@ namespace Eternia.Content.NPCs.Bosses
                 0f, coreOrigin, 0.8f + intensity * 0.6f, SpriteEffects.None, 0f);
         }
 
+        // A hit chips the vessel (bronze and porcelain flakes) and lets a few sparks of its Soul out.
+        // Its death breaks it: a flash, two rings of light, a storm of sparks, its Soul rising
+        // away in motes, smoke, flakes and a hard shake. HitEffect runs on every client; the
+        // particles do nothing on a server, and the shake is local.
         public override void HitEffect(NPC.HitInfo hit)
         {
-            for (int i = 0; i < 6; i++)
+            if (Main.dedServ)
             {
-                Dust d = Dust.NewDustDirect(
-                    NPC.position, NPC.width, NPC.height,
-                    Main.rand.NextBool() ? DustID.BlueTorch : DustID.Iron,
-                    hit.HitDirection, -1f, 100, default, 1.2f);
-
-                d.noGravity = Main.rand.NextBool();
+                return;
             }
 
-            if (NPC.life <= 0 && !Main.dedServ)
+            Vector2 hitAt = NPC.Center + Main.rand.NextVector2Circular(NPC.width * 0.4f, NPC.height * 0.4f);
+            ParticleBursts.Sparks(hitAt, CoreColor, 4, 5f, 18);
+
+            for (int i = 0; i < 4; i++)
             {
-                for (int i = 0; i < 60; i++)
+                Dust d = Dust.NewDustDirect(
+                    NPC.position, NPC.width, NPC.height, ChipDust(),
+                    hit.HitDirection * 2f, -1.5f, 0, default, 1f);
+
+                d.noGravity = false;
+            }
+
+            if (NPC.life <= 0)
+            {
+                Vector2 soul = NPC.Center + new Vector2(0f, -6f);
+
+                ParticleBursts.Flash(soul, Color.White, 3, 12, 26);
+                ParticleBursts.Ring(soul, CoreColor, 30f, 460f, 44, 3);
+                ParticleBursts.Ring(soul, Color.White, 10f, 260f, 30, 2);
+                ParticleBursts.Sparks(soul, CoreColor, 70, 15f, 40);
+                ParticleBursts.Motes(soul, CoreColor, 50, 90f, 80);
+                ParticleBursts.Puff(soul, DeathSmoke, 14, 70);
+
+                for (int i = 0; i < 40; i++)
                 {
                     Dust d = Dust.NewDustPerfect(
-                        NPC.Center,
-                        Main.rand.NextBool() ? DustID.BlueTorch : DustID.Smoke,
-                        Main.rand.NextVector2Circular(8f, 8f), 100, default, 2f);
-
-                    d.noGravity = Main.rand.NextBool();
+                        soul, ChipDust(),
+                        Main.rand.NextVector2Circular(9f, 9f), 0, default, 1.4f);
                 }
+
+                Main.instance.CameraModifiers.Add(
+                    new PunchCameraModifier(
+                        NPC.Center, Main.rand.NextVector2Unit(),
+                        20f, 6f, 30, 2000f, "PrototypeDeath"));
             }
         }
     }

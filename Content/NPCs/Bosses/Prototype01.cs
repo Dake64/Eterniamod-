@@ -1,4 +1,8 @@
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Consumables;
@@ -7,10 +11,11 @@ using Eternia.Content.Items.Weapons.Boss;
 
 namespace Eternia.Content.NPCs.Bosses
 {
-    // PROTOTYPE-01. The first Eternia boss (Pre-Hardmode): an ancient civilisation's failed attempt
-    // at a vessel for an artificial Soul. The whole fight lives in PrototypeBoss; this version
-    // keeps the base life and damage, slows the whole machine down, and drops the pre-Hardmode
-    // salvage.
+    // PROTOTYPE-01, THE FAILED VESSEL. The first Eternia boss (Pre-Hardmode): an artificial
+    // vessel built to hold the Eternal's soul, which could not bear it -- its body cracked, its
+    // core went unstable, and it had to be chained (the owner's design document, D-056; the art is
+    // in tools/gen_bosses.ps1). The whole fight lives in PrototypeBoss; this version keeps the
+    // base life and damage, slows the whole machine down, and drops the pre-Hardmode salvage.
     // [AutoloadBossHead] is what makes tModLoader load "<Texture>_Head_Boss" and hand its index to
     // the game. Without it the head is never registered, and the vanilla boss bar refuses to draw
     // for a boss with no head (the owner: "no muestra barra de vida como los demas bosses"); the
@@ -35,6 +40,41 @@ namespace Eternia.Content.NPCs.Bosses
         protected override int BaseContactDamage => 34;
         protected override int Phase3ContactDamage => 48;
         protected override float ProjectileDamageScale => 0.75f;
+
+        // Its colours are the owner's: the bright core D77BFF, the energy 9B43EF. Broken, the bone
+        // and metal sink toward a bruised violet rather than the old bronze's burnt red.
+        protected override Color CoreColor => new Color(215, 123, 255);
+        protected override Color TintBroken => new Color(185, 140, 205);
+
+        // The art follows the owner's picture: a tall figure whose core burns high in the chest, so
+        // the generator lifts the layout 32 art px (64 texture px) to centre the body in its frame.
+        protected override float CoreLift => 64f;
+        protected override int ChipDust() => Main.rand.NextBool() ? DustID.Bone : DustID.Iron;
+        protected override Color DeathSmoke => new Color(48, 36, 66);
+
+        // The violet flames the sprite shows licking off its body (the same spots as the "spots"
+        // list in tools/gen_bosses.ps1, in art pixels from the core): embers rise off them.
+        private static readonly Vector2[] FlameSpots =
+        {
+            new Vector2(0f, -40f), new Vector2(-11f, -30f), new Vector2(11f, -33f),
+            new Vector2(-20f, -22f), new Vector2(21f, -23f), new Vector2(-27f, -6f), new Vector2(28f, -4f),
+            new Vector2(-37f, 17f), new Vector2(37f, 17f), new Vector2(-17f, 26f), new Vector2(17f, 25f),
+            new Vector2(-19f, 55f), new Vector2(21f, 65f), new Vector2(-23f, 79f), new Vector2(25f, 83f),
+            new Vector2(-11f, 94f), new Vector2(14f, 98f),
+        };
+
+        protected override void EmberSpot(out Vector2 offset, out Vector2 velocity)
+        {
+            offset = FlameSpots[Main.rand.Next(FlameSpots.Length)] + Main.rand.NextVector2Circular(2f, 2f);
+
+            // The sprite turns to face the player; the flames turn with it.
+            if (NPC.spriteDirection == 1)
+            {
+                offset.X = -offset.X;
+            }
+
+            velocity = new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(0.5f, 1.3f));
+        }
 
         protected override void ConfigureLoot(NPCLoot npcLoot)
         {

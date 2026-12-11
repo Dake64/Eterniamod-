@@ -1,142 +1,609 @@
-$ErrorActionPreference="Stop"
+﻿$ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_bosses.ps1 -- Prototype-01 and Prototype-02 at Terraria's 2x2 pixel scale.
+# tools/gen_bosses.ps1 -- Prototype-01 and Prototype-02 at Terraria's 2x2 pixel scale (D-056, D-057).
 #
-# The bosses were the last big art still at 1x (160x160 with 160 art pixels a side): next to
-# the 2x player, the 2x minions and the 2x armour they read as a high-resolution render pasted
-# on a low-resolution game. Same designs as before, redrawn at 80x80 art px -> 160x160:
+# THE FAILED VESSEL AND THE VESSEL REPAIRED (2026-12-11). The owner rejected the old pair
+# ("siento que el sprite fue hecho por un niño"), an ancient-machine redraw ("quiero que se vea
+# más fantasioso, así como se ven los del Calamity... que no parezca solo un robot, sino que
+# parezca un recipiente") and then a reliquary urn (D-055, replaced). He then gave a design
+# document and a reference picture for 01 ("quiero que se parezca a la de la foto"), and for 02:
+# "rediseña el 02 reparado y que se vea más majestuoso".
+#   Prototype-01, THE FAILED VESSEL (D-056, docs/prototype01-design.md): a tall chained prisoner
+#     of dark armour under jagged bone, a broken crown, one violet star of an eye, the violet core
+#     high in the chest, four chains in an X to anchors of light, violet flames all over it. Its
+#     header is at Draw01.
+#   Prototype-02, THE VESSEL REPAIRED (D-057, docs/prototype02-design.md): the same body rebuilt
+#     and crowned -- 01's cracks mended with gold, a gold crown under a whole halo, the core sealed
+#     in gold, 01's chains reforged into wings of blades, a crimson cape, an orb of light and a
+#     great sword; its energy gold. Its header is at Draw02.
 #
-#   Prototype-01, the crude first attempt: an asymmetric riveted slab of a torso, a boxy head
-#   with one cyan visor, one working arm ending in a claw and one arm SNAPPED OFF at the elbow
-#   with cables hanging out, two stubby piston legs with mismatched feet, and a round socket
-#   cut into the chest where DrawCore burns the Soul (sprite centre + (0,-6) texture px).
+# Each part is drawn on its OWN grid and finished on its own (its own outline and its own light),
+# then the parts are stacked back to front, so overlapping parts keep a line between them.
+# Everything is drawn in coordinates RELATIVE TO THE SOUL (0,0), and SetT places and scales that
+# layout on the canvas: the Soul sits 3 art px above the frame centre, which is where
+# PrototypeBoss.DrawCore burns its glow (the centre plus (0,-6) texture px) -- plus each boss's
+# 'lift' (both: 32 art px, their cores sit high in the chest), which the code knows as CoreLift.
 #
-#   Prototype-02, the Hardmode rebuild: symmetric, sleeker head with two antennae and a
-#   purple visor, two vent stacks on the shoulders with lit slots, a drone pod on each flank,
-#   two pincer arms, jointed legs on thruster feet, a hexagonal socket with purple rays.
-#
-# Kept from the old test's lessons: a boss is a DARK mass (mean luminance under 90, so it
-# reads as a silhouette against the sky) with a few hot lights in it (peak over 180). The
-# boss-bar icons are the heads alone (18x18 art -> 36x36), and PrototypeCore is a soft
-# stepped glow (16x16 art -> 32x32, alpha in 2x2 blocks) that DrawCore scales and tints.
+# Kept from the old test's lessons: a boss is a DARK mass (mean luminance under 90, so it reads as
+# a silhouette against the sky) with hot lights in it (peak over 180). The boss-bar icons are the
+# heads alone (18x18 art -> 36x36), each body has a <name>_Glow sheet of its lights alone (see
+# Compose), and PrototypeCore is a soft stepped glow (16x16 art -> 32x32, alpha in 2x2 blocks)
+# that DrawCore scales and tints.
+# PowerShell names ignore case: $Y and $y are ONE variable (a loop that used both hung this script
+# for twenty minutes on 2026-12-11).
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_bosses.ps1
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
 $dir = Join-Path $repoRoot "Content\NPCs\Bosses"
+$Outline = '0F0B08'
 
-$steel  = Tone '3A424E' 0.32 0.42
-$steel2 = Tone '2C323C' 0.3 0.4
-$dark   = '161A20'
-$rivet  = '7A8694'
-
-function Rivets($g,$pts){ foreach ($p in $pts) { Px $g $p[0] $p[1] 'rivet' } }
+# ---- the layout transform: relative coordinates (the Soul at 0,0) -> canvas art pixels
+function SetT($art,$s){ $script:Art=$art; $script:TX=$art/2; $script:TY=$art/2-3; $script:TS=$s }
+function tx($x){ $script:TX + $x*$script:TS }
+function ty($y){ $script:TY + $y*$script:TS }
+function NewPart { return ,(NewGrid $script:Art $script:Art) }
+function rPx($g,$p,$k){ Px $g (tx $p[0]) (ty $p[1]) $k }
+function rBox($g,$p,$k){ Box $g (tx $p[0]) (ty $p[1]) (tx $p[2]) (ty $p[3]) $k }
+function rEll($g,$p,$k){ Ellipse $g (tx $p[0]) (ty $p[1]) ($p[2]*$script:TS) ($p[3]*$script:TS) $k }
+function rSeg($g,$p,$th,$k){ $t = if ($th -le 1) { 1 } else { $th*$script:TS }; Seg $g (tx $p[0]) (ty $p[1]) (tx $p[2]) (ty $p[3]) $t $k }
+function rPoly($g,$pts,$k){ $o=New-Object 'double[]' $pts.Count; for ($i=0;$i -lt $pts.Count;$i++){ $o[$i] = if ($i % 2 -eq 0) { tx $pts[$i] } else { ty $pts[$i] } }; Poly $g $o $k }
+# An elliptical ring; $gap = @(fromDeg,toDeg) leaves an arc out (screen angles, -90 = straight up).
+function rRing($g,$p,$th,$k,$gap=$null){
+  $cx=tx $p[0]; $cy=ty $p[1]; $rx=$p[2]*$script:TS; $ry=$p[3]*$script:TS; $t=[Math]::Max(0.5,$th*$script:TS/2)
+  for ($y=[Math]::Floor($cy-$ry-$t-1);$y -le [Math]::Ceiling($cy+$ry+$t+1);$y++){ for ($x=[Math]::Floor($cx-$rx-$t-1);$x -le [Math]::Ceiling($cx+$rx+$t+1);$x++){
+    $dx=$x+0.5-$cx; $dy=$y+0.5-$cy
+    $n=[Math]::Sqrt(($dx/$rx)*($dx/$rx)+($dy/$ry)*($dy/$ry))
+    if ([Math]::Abs($n-1)*(($rx+$ry)/2) -gt $t) { continue }
+    if ($gap) { $a=[Math]::Atan2($dy,$dx)*180/[Math]::PI; if ($a -ge $gap[0] -and $a -le $gap[1]) { continue } }
+    Px $g $x $y $k
+  } }
+}
+# Each part finished alone, then stacked back to front on one frame. Also returns the frame's
+# GLOW MASK: only the lights ($glowKeys) still on top once every part is stacked, in their own
+# colours, the rest transparent. PrototypeBoss.PreDraw adds it over the body, pulsing, with a
+# soft copy a step out each way (the bloom) and along the afterimages.
+function Compose($layers,$pal,$noRim,$glowKeys){
+  $side = $script:Art*2
+  $bmp = New-Object System.Drawing.Bitmap $side,$side
+  $gr = [System.Drawing.Graphics]::FromImage($bmp)
+  foreach ($L in $layers) { $b = Finish $L $pal $Outline $noRim; $gr.DrawImageUnscaled($b,0,0); $b.Dispose() }
+  $gr.Dispose()
+  $W = $script:Art; $top = NewGrid $W $W
+  foreach ($L in $layers) { for ($y=0;$y -lt $W;$y++){ for ($x=0;$x -lt $W;$x++){ $k=$L[$x,$y]; if ($k -ne '') { $top[$x,$y]=$k } } } }
+  $glow = New-Object System.Drawing.Bitmap $side,$side
+  for ($y=0;$y -lt $W;$y++){ for ($x=0;$x -lt $W;$x++){
+    $k=$top[$x,$y]; if (-not ($glowKeys -contains $k)) { continue }
+    $c = C $pal[$k]
+    $glow.SetPixel($x*2,$y*2,$c); $glow.SetPixel($x*2+1,$y*2,$c); $glow.SetPixel($x*2,$y*2+1,$c); $glow.SetPixel($x*2+1,$y*2+1,$c)
+  } }
+  return @($bmp,$glow)
+}
 
 # ============================== PROTOTYPE-01 ==============================
-function Draw01($g,$f){
-  $bob = @(0,1,0,-1)[$f]              # the whole frame hovers; the sheet is drawn with y already shifted
-  $lampOn = $f % 6                      # the socket lamps chase around the rim
-  $sway = @(0,1,0,-1)[$f]              # the torn cables swing
-  # legs: stubby pistons, the right foot a bigger plate than the left (it was never finished)
-  Box $g 24 58 33 70 'steel2'; Box $g 22 70 36 74 'steel'
-  Box $g 46 58 55 68 'steel2'; Box $g 43 68 60 74 'steel'
-  Seg $g 28.5 60 28.5 68 2 'piston'; Seg $g 50.5 60 50.5 66 2 'piston'
-  # torso: a slab, wider at the shoulders, cut rough
-  Poly $g @(16,22,64,20,66,44,60,60,20,60,14,44) 'steel'
-  Poly $g @(20,26,60,25,61,42,57,56,23,56,18,42) 'steel2'
-  # plates and seams
-  Box $g 22 44 58 46 'dark'; Box $g 40 26 41 56 'dark'
-  Rivets $g @(@(23,28),@(30,28),@(50,28),@(57,28),@(23,52),@(57,52),@(23,40),@(57,40))
-  # the core socket: a round cavity with a bright lit rim (DrawCore burns inside it)
-  Ellipse $g 40 37 9.5 9.5 'ring'; Ellipse $g 40 37 7.5 7.5 'cavity'; Ellipse $g 40 37 3.2 3.2 'hot'
-  for ($i=0;$i -lt 6;$i++) { $r=[Math]::PI*$i*60/180; $lampKey = if (($i % 3) -eq ($f % 3)) { 'hot' } else { 'lamp' }; Px $g (40+8.6*[Math]::Cos($r)) (37+8.6*[Math]::Sin($r)) $lampKey }
-  # head: boxy, off-centre, one visor whose light scans across
-  Box $g 30 8 52 22 'steel'; Box $g 33 11 49 20 'steel2'; Box $g 33 14 49 16 'visor'; Px $g (36+$f*3) 15 'hot'
-  Box $g 28 20 54 22 'dark'; Rivets $g @(@(31,9),@(51,9),@(31,21),@(51,21))
-  Seg $g 46 8 49 3 1.6 'steel2'   # one bent antenna
-  # left arm (screen left): whole, heavy, a claw at the end
-  Box $g 4 24 16 34 'steel'; Box $g 5 34 13 52 'steel2'; Box $g 3 52 15 58 'steel'
-  Poly $g @(3,58,8,58,5,68,1,64) 'claw'; Poly $g @(9,58,15,58,14,68,10,64) 'claw'
-  Rivets $g @(@(6,26),@(13,26),@(6,54),@(13,54)); Px $g 9 40 'lamp'
-  # right arm: snapped off at the elbow, cables hanging
-  Box $g 64 24 76 34 'steel'; Box $g 66 34 75 44 'steel2'
-  Poly $g @(66,44,75,44,74,47,70,45,68,48,66,46) 'dark'
-  Seg $g 69 46 (68+$sway) 56 1 'cable'; Seg $g 72 46 (74-$sway) 54 1 'cable2'; if ($f % 2 -eq 0) { Px $g (68+$sway) 57 'spark' } else { Px $g (74-$sway) 55 'spark' }
-  Rivets $g @(@(66,26),@(74,26))
+# THE FAILED VESSEL (2026-12-11, D-056): the owner's design document, then his reference picture
+# ("pero quiero que se parezca a la de la foto"), which this follows. A tall, thin prisoner of
+# dark armour under jagged plates of bone: a tall bone cowl with a broken crown and two swept
+# horns round a black face whose one eye is a violet STAR; the violet core burning high in the
+# chest; tattered violet cloth from the waist and behind the arms; long legs apart, spiked knees,
+# pointed feet; big ringed shackles on both wrists, each with TWO heavy chains -- one up, one
+# down -- out to the edges, where a rune of light holds them (the picture lets them leave its
+# frame; in the game the frame is invisible, so they end on their anchors); more chain wrapped
+# round the hips and the shins; long hooked talons; small violet flames licking off the whole
+# body. The three things it never loses: the CHAINS, the BROKEN SKULL and the VIOLET CORE.
+# Laid out at 1 unit = 1 art pixel (s = 1) with the core at (0,0). The core sits high in the
+# body, so the layout is lifted 32 art px (the 'lift' in the sheet loop) to centre the figure in
+# its frame; Prototype01.CoreLift (64 texture px) tells PreDraw where the core is.
+
+# One flat link: an oval ring lying along (ux,uy), $a long and $b wide (half-sizes, layout units),
+# its hole cut through so the sky shows in it. (PowerShell names ignore case: $cX and $x are two
+# names here on purpose -- $X and $x would be one variable, and the loop would chase its bound.)
+function OvalLink($g,$cx,$cy,$ux,$uy,$a,$b,$key){
+  $px0=tx $cx; $py0=ty $cy; $ra=$a*$script:TS; $rb=$b*$script:TS; $ha=[Math]::Max(0.6,$ra-2); $hb=[Math]::Max(0.5,$rb-2)
+  $r=[Math]::Ceiling([Math]::Max($ra,$rb))+1
+  $y0=[Math]::Floor($py0-$r); $y1=[Math]::Ceiling($py0+$r); $x0=[Math]::Floor($px0-$r); $x1=[Math]::Ceiling($px0+$r)
+  for ($y=$y0;$y -le $y1;$y++){ for ($x=$x0;$x -le $x1;$x++){
+    $dx=$x+0.5-$px0; $dy=$y+0.5-$py0; $p=$dx*$ux+$dy*$uy; $q=-$dx*$uy+$dy*$ux
+    if (($p*$p)/($ra*$ra)+($q*$q)/($rb*$rb) -gt 1) { continue }
+    if (($p*$p)/($ha*$ha)+($q*$q)/($hb*$hb) -le 1) { Px $g $x $y ''; continue }
+    Px $g $x $y $key
+  } }
+}
+# Heavy chain along a curve (p0 -> p2, bending toward p1): flat oval links and edge-on links (a
+# short bar through them) in turn, every $step units; $len and $wid size the flat links.
+function ChainCurve($g,$p0,$p1,$p2,$step,$len,$wid,$key){
+  $pts = New-Object System.Collections.ArrayList
+  for ($i=0;$i -le 120;$i++){ $t=$i/120; $u=1-$t
+    [void]$pts.Add(@(($u*$u*$p0[0]+2*$u*$t*$p1[0]+$t*$t*$p2[0]),($u*$u*$p0[1]+2*$u*$t*$p1[1]+$t*$t*$p2[1]))) }
+  $acc=$step; $n=0
+  for ($i=1;$i -lt $pts.Count;$i++){
+    $dx=$pts[$i][0]-$pts[$i-1][0]; $dy=$pts[$i][1]-$pts[$i-1][1]; $d=[Math]::Sqrt($dx*$dx+$dy*$dy); $acc+=$d
+    if ($acc -lt $step) { continue }
+    $acc=0; if ($d -eq 0) { $d=1 }; $ux=$dx/$d; $uy=$dy/$d; $cx=$pts[$i][0]; $cy=$pts[$i][1]; $h=$len/2
+    if ($n % 2 -eq 0) {
+      OvalLink $g $cx $cy $ux $uy $h ($wid/2) $key
+    } else {
+      $e=$h*0.8
+      rSeg $g @(($cx-$ux*$e),($cy-$uy*$e),($cx+$ux*$e),($cy+$uy*$e)) 3 $key
+    }
+    $n++
+  }
+}
+# Where a big chain ends: a small rune-star holding it, twinkling. Painted flat, not in the glow
+# sheet: the anchor stays where the containment holds it, so it must not streak in the
+# afterimages when the body charges.
+function Anchor($g,$x,$y,$f){
+  $r = @(3,4,3,2)[$f]
+  rSeg $g @($x,($y-$r),$x,($y+$r)) 1 'seal'; rSeg $g @(($x-$r),$y,($x+$r),$y) 1 'seal'
+  foreach ($d in @(@(-1,-1),@(1,-1),@(-1,1),@(1,1))) { rPx $g @(($x+$d[0]),($y+$d[1])) 'seal' }
+  rPx $g @($x,$y) 'sealhot'
+}
+# A heavy ringed shackle round a wrist: a short thick cylinder seen from the front, two dark
+# grooves, and the band between them burning.
+function Manacle($g,$x,$y,$w,$h,$band){
+  $a=$w/2; $b=$h/2
+  rPoly $g @(($x-$a+1),($y-$b), ($x+$a-1),($y-$b), ($x+$a),($y-$b+1.5), ($x+$a),($y+$b-1.5), ($x+$a-1),($y+$b), ($x-$a+1),($y+$b), ($x-$a),($y+$b-1.5), ($x-$a),($y-$b+1.5)) 'metal'
+  rBox $g @(($x-$a+0.5),($y-$b+2),($x+$a-0.5),($y-$b+2)) 'shadow'
+  rBox $g @(($x-$a+0.5),($y+$b-2),($x+$a-0.5),($y+$b-2)) 'shadow'
+  rBox $g @(($x-$a+1),$y,($x+$a-1),$y) $band
+}
+# A long hand of bone hanging from a wrist: the palm, four long fingers that spread and hook
+# their talons back in, and a thumb toward the body. $m = 1 for the left hand, -1 for the right.
+function TalonHand($g,$px,$py,$m){
+  rEll $g @($px,$py,3.6,3.2) 'bone'
+  $fs = @(@(-2.6,1, -7,6, -8.2,12, -6.6,15.5), @(-1,2.2, -3.4,9, -3,15, -1.6,18.5), @(1,2.2, 1.2,9, 2,14.5, 3.4,17), @(2.6,1, 5,6, 6,10.5, 7.4,12.5))
+  foreach ($q in $fs) {
+    $x0=$px+$q[0]*$m; $y0=$py+$q[1]; $x1=$px+$q[2]*$m; $y1=$py+$q[3]; $x2=$px+$q[4]*$m; $y2=$py+$q[5]; $x3=$px+$q[6]*$m; $y3=$py+$q[7]
+    rSeg $g @($x0,$y0,$x1,$y1) 3 'bone'; rSeg $g @($x1,$y1,$x2,$y2) 2.4 'bone'; rSeg $g @($x2,$y2,$x3,$y3) 1 'talon'
+  }
+  rSeg $g @(($px+3*$m),($py-1),($px+6*$m),($py+1)) 2.4 'bone'; rSeg $g @(($px+6*$m),($py+1),($px+7.5*$m),($py+4)) 1 'talon'
+}
+# A little violet flame licking up from (x,y): a dim outer tongue round a bright inner one; it
+# flickers and leans with the frame ($i shifts its beat so the flames do not move together).
+function Lick($g,$x,$y,$h,$f,$i){
+  $hh = $h + @(0,1.5,-1,1)[($f+$i)%4]; $ln = @(0,1,0,-1)[($f+$i)%4]; $w = 1.2 + $h*0.22
+  rPoly $g @(($x-$w),$y, ($x-$w*0.6+$ln*0.3),($y-$hh*0.45), ($x+$ln),($y-$hh), ($x+$w*0.5+$ln*0.5),($y-$hh*0.55), ($x+$w*0.3),($y-$hh*0.32), ($x+$w),$y) 'glowdim'
+  rPoly $g @(($x-$w*0.5),$y, ($x+$ln*0.6),($y-$hh*0.62), ($x+$w*0.5),$y) 'glow'
+}
+# The one eye: a four-pointed star of light in the black face.
+function StarEye($g,$x,$y,$r){
+  rSeg $g @($x,($y-$r),$x,($y+$r)) 1 'glow'; rSeg $g @(($x-$r+1),$y,($x+$r-1),$y) 1 'glow'
+  foreach ($d in @(@(-1,-1),@(1,-1),@(-1,1),@(1,1))) { rPx $g @(($x+$d[0]),($y+$d[1])) 'glowdim' }
+  foreach ($d in @(@(0,-1),@(0,1),@(-1,0),@(1,0))) { rPx $g @(($x+$d[0]),($y+$d[1])) 'core' }
+  rPx $g @($x,$y) 'hot'
+}
+
+function Draw01($layers,$f){
+  $sw = @(0,1,0,-1)[$f]                 # the chains sag and the cloth sways
+  $hb = @(1,0,-1,0)[$f]                 # the hands and their shackles hang a beat behind
+  $hx = @(0,0.5,1,0.5)[$f]              # the head lolls
+  $pulse = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }
+  $other = if ($f % 2 -eq 0) { 'glowdim' } else { 'glow' }
+
+  # 1. behind everything: the four chains out to their anchors, the cloth behind the arms and
+  #    beside the legs
+  $back = NewPart
+  ChainCurve $back @(-36,(23+$hb)) @(-58,(17+$sw)) @(-79,6) 6 9 6.4 'chain'
+  ChainCurve $back @(-33,(29+$hb)) @(-40,(70+$sw)) @(-79,75) 6 9 6.4 'chain'
+  ChainCurve $back @(35,(23+$hb)) @(57,(17-$sw)) @(78,6) 6 9 6.4 'chain'
+  ChainCurve $back @(32,(29+$hb)) @(39,(70-$sw)) @(78,75) 6 9 6.4 'chain'
+  Anchor $back (-79) 6 $f; Anchor $back 78 6 (($f+2)%4); Anchor $back (-79) 75 (($f+1)%4); Anchor $back 78 75 (($f+3)%4)
+  rPoly $back @(-16,-6, -12,-4, -13,10, -13,(26+$sw), -15,19, -17,(31+$sw), -18.5,12, -19,2) 'cloth'
+  rPoly $back @(16,-6, 12,-4, 13,10, 13,(26-$sw), 15,19, 17,(31-$sw), 18.5,12, 19,2) 'cloth'
+  rPoly $back @(-12,30, -7,30, -12,(56+$sw), -15,(50+$sw), -17.5,(58+$sw), -16,40) 'cloth'
+  rPoly $back @(12,30, 7,30, 12,(57-$sw), 15,(51-$sw), 18.5,(59-$sw), 16,40) 'cloth'
+  [void]$layers.Add($back)
+
+  # 2. the legs: long and apart, dark armour ending in pointed feet
+  $legs = NewPart
+  rSeg $legs @(-5,33,-10,57) 10 'armor'; rSeg $legs @(-10,57,-18,93) 8 'armor'
+  rPoly $legs @(-23,91, -14,91, -15,98, -20,105, -27,113, -25,103, -26,97) 'armor'
+  rSeg $legs @(6,33,12,59) 10 'armor'; rSeg $legs @(12,59,20,94) 8 'armor'
+  rPoly $legs @(15,92, 24,92, 26,97, 30,113, 24,105, 19,99) 'armor'
+  [void]$layers.Add($legs)
+
+  # 3. the bone over the legs: thigh plates, spiked knees, shin shards, a spike down each foot
+  $lp = NewPart
+  rPoly $lp @(-6,36, -11,36, -14,50, -11,55, -7,49) 'bone'
+  rPoly $lp @(7,36, 12,36, 15,51, 12,56, 8,50) 'bone'
+  rPoly $lp @(-6,53, -13,52, -20.5,56, -14,62, -7,61) 'bone'
+  rPoly $lp @(8,55, 15,54, 22.5,58, 16,64, 9,63) 'bone'
+  rPoly $lp @(-10,64, -16,63, -19.5,69.5, -17,78, -12,78) 'bone'
+  rPoly $lp @(-14,80, -20,79, -23.5,85.5, -21,92, -16,92) 'bone'
+  rPoly $lp @(12,66, 18,65, 21.5,71.5, 19,80, 14,80) 'bone'
+  rPoly $lp @(16,82, 22,81, 25.5,87.5, 23,94, 18,94) 'bone'
+  rPoly $lp @(-20,97, -24,97, -27,111, -22,103) 'bone'
+  rPoly $lp @(20,97, 24,97, 29,111, 24,104) 'bone'
+  [void]$layers.Add($lp)
+
+  # 4. chain wrapped round the shins
+  $coil = NewPart
+  ChainCurve $coil @(-21,67) @(-14.5,72) @(-8,68) 5 6.5 5 'chain'
+  ChainCurve $coil @(12,80) @(18,85) @(25,81) 5 6.5 5 'chain'
+  [void]$layers.Add($coil)
+
+  # 5. the body: dark armour from the shoulders to the hips, open over the core
+  $torso = NewPart
+  rBox $torso @(-2,-12,2,-7) 'armor'
+  rPoly $torso @(-11,-7, 11,-7, 12.5,2, 9.5,10, 7,14, 6.5,22, 11,23, 14,30, 10.5,36, -10.5,36, -14,30, -11,23, -6.5,22, -7,14, -9.5,10, -12.5,2) 'armor'
+  rEll $torso @(0,0,4.6,4.6) 'shadow'
+  [void]$layers.Add($torso)
+
+  # 6. the bone plates over it, and the core: a star of light in the open chest, with cracks of
+  #    light running out of it (one up the neck to the skull)
+  $chest = NewPart
+  rPoly $chest @(-12,-6, -4,-8, -3,-5, -5.5,1.5, -10,5, -13,1.5) 'bone'
+  rPoly $chest @(12,-6, 4,-8, 3,-5, 5.5,1.5, 10,5, 13,1.5) 'bone'
+  rPoly $chest @(-12,5, -4.5,5.5, -4,8.5, -10.5,10) 'bone'
+  rPoly $chest @(12,5, 4.5,5.5, 4,8.5, 10.5,10) 'bone'
+  foreach ($y in 11,15,19) { $w = if ($y -eq 19) { 4.5 } else { 5.5 }
+    rPoly $chest @((-$w),$y, 0,($y+1.5), $w,$y, ($w-1),($y+2.6), 0,($y+4), (1-$w),($y+2.6)) 'bone' }
+  rPoly $chest @(-15,24, -9,23, -9.5,33, -16,32, -18.5,28) 'bone'
+  rPoly $chest @(15,24, 9,23, 9.5,33, 16,32, 18.5,28) 'bone'
+  rSeg $chest @(0,-4,0,4) 1 'core'; rSeg $chest @(-4,0,4,0) 1 'core'
+  rPoly $chest @(0,-2.6, 2.6,0, 0,2.6, -2.6,0) 'hot'
+  foreach ($d in @(@(-2,-2),@(2,-2),@(-2,2),@(2,2))) { rPx $chest @($d[0],$d[1]) 'glow' }
+  rSeg $chest @(0,-5,0,-11) 1 $pulse
+  rSeg $chest @(4,3,7.5,6) 1 $other; rSeg $chest @(-4,-3,-7.5,-5.5) 1 'glowdim'
+  [void]$layers.Add($chest)
+
+  # 7. the tattered cloth hanging in front, and the chain looped twice round the hips over it
+  $cloth = NewPart
+  rPoly $cloth @(-7,26, 7,26, 8.5,38, 10,52, 11,(62+$sw), 8.5,57, 6.5,(66+$sw), 4,58.5, 1.5,(68+$sw), -1,59, -4,(66-$sw), -6.5,58, -9,(63-$sw), -10.5,54, -8.5,38) 'cloth'
+  rSeg $cloth @(-3,31,-4,56) 1 'fold'; rSeg $cloth @(3.5,31,4.5,55) 1 'fold'
+  [void]$layers.Add($cloth)
+  $belt = NewPart
+  ChainCurve $belt @(-14,24) @(0,31) @(14,24) 4.5 5 4 'chain'
+  ChainCurve $belt @(-15,28.5) @(0,36.5) @(15,28.5) 4.5 5 4 'chain'
+  [void]$layers.Add($belt)
+
+  # 8. the long arms (dark, under bone shards, a spike at each elbow) and the jagged pauldrons
+  $arms = NewPart
+  rSeg $arms @(-16,-4,-23,10) 8 'armor'; rSeg $arms @(-23,10,-29.5,22) 7 'armor'
+  rSeg $arms @(16,-4,22,11) 8 'armor'; rSeg $arms @(22,11,28.5,22) 7 'armor'
+  [void]$layers.Add($arms)
+  $ap = NewPart
+  rPoly $ap @(-15,-2, -21,-2, -25,8, -21,10) 'bone'
+  rPoly $ap @(-21,7, -32,3.5, -25,14) 'bone'
+  rPoly $ap @(-23,13, -28.5,12, -32.5,20, -27,22) 'bone'
+  rPoly $ap @(15,-2, 21,-2, 24.5,8.5, 20.5,10.5) 'bone'
+  rPoly $ap @(20.5,8, 31.5,4.5, 24.5,15.5) 'bone'
+  rPoly $ap @(22.5,14, 28,13, 32,20, 26.5,22) 'bone'
+  [void]$layers.Add($ap)
+  $pa = NewPart
+  rPoly $pa @(-8,-8, -14,-11, -18,-19, -20.5,-11, -28.5,-13.5, -24,-5, -29,1.5, -20,-0.5, -14,-2.5) 'bone'
+  rPoly $pa @(8,-8, 14,-11.5, 19,-20, 21.5,-11, 28,-14, 24,-4.5, 29,2, 20,-0.5, 14,-2.5) 'bone'
+  rSeg $pa @(-17,-8,-21,-4) 1 'etch'; rSeg $pa @(17,-8,21,-4) 1 'etch'
+  rSeg $pa @(-12,-5,-17,-7) 1 $other
+  [void]$layers.Add($pa)
+
+  # 9. the head: two horns swept up and out, a tall cowl of bone round a black face, its crown
+  #    broken open from inside, and the one star of an eye; it lolls a little
+  $head = NewPart
+  rPoly $head @((-5+$hx),-25, (-9+$hx),-31, (-13+$hx),-35, (-16.5+$hx),-41, (-13.5+$hx),-31, (-9.5+$hx),-22) 'bone'
+  rPoly $head @((5+$hx),-26, (9+$hx),-32, (12.5+$hx),-36, (15.5+$hx),-42, (13.5+$hx),-31.5, (9.5+$hx),-22) 'bone'
+  rPoly $head @((-9+$hx),-29, (-7+$hx),-35, (-4.5+$hx),-39.5, (-2.5+$hx),-33, (2.5+$hx),-33, (4.5+$hx),-39, (7+$hx),-34.5, (9+$hx),-29, (9+$hx),-22, (6+$hx),-15, (2+$hx),-10.5, (0+$hx),-9.5, (-2+$hx),-10.5, (-6+$hx),-15, (-9+$hx),-22) 'bone'
+  rPoly $head @((-5.5+$hx),-27, (5.5+$hx),-27, (5.5+$hx),-21, (3.5+$hx),-15.5, (0+$hx),-12.5, (-3.5+$hx),-15.5, (-5.5+$hx),-21) 'shadow'
+  rPoly $head @((-2+$hx),-32.5, (2+$hx),-32.5, (0.8+$hx),-28.5, (-0.8+$hx),-28.5) 'shadow'
+  StarEye $head (0+$hx) (-21) (@(4,5,4,3)[$f])
+  rSeg $head @((-7+$hx),-28,(-5.5+$hx),-24) 1 'etch'; rSeg $head @((7.5+$hx),-27,(8+$hx),-23) 1 'etch'
+  rSeg $head @((-0.5+$hx),-30,(-3+$hx),-27.5) 1 $pulse
+  [void]$layers.Add($head)
+
+  # 10. the hands, and over them the shackles fused round the wrists
+  $hands = NewPart
+  TalonHand $hands (-32) (33+$hb) 1
+  TalonHand $hands 31 (33+$hb) (-1)
+  [void]$layers.Add($hands)
+  $cuffs = NewPart
+  Manacle $cuffs (-31) (25+$hb) 12 9 $pulse
+  Manacle $cuffs 30 (25+$hb) 12 9 $other
+  [void]$layers.Add($cuffs)
+
+  # 11. in front: the flames licking off the whole body, and flecks of energy drifting up
+  $fire = NewPart
+  $spots = @(@(0,-32,11),@(-4.5,-37,6),@(5,-36.5,7),@(-11,-26,6),@(11,-29,5),@(-20,-17,7),@(21,-18,6),@(-27,-3,5),@(28,-1,5),@(-29,11,4),@(30,13,4),@(-37,21,6),@(37,21,6),@(-17,30,5),@(17,29,5),@(-19,60,6),@(21,70,6),@(-23,83,5),@(25,87,5),@(-11,98,5),@(14,102,5))
+  $i=0; foreach ($s in $spots) { Lick $fire $s[0] $s[1] $s[2] $f $i; $i++ }
+  $flecks = @(@(-8,-42),@(9,-43),@(-18,-31),@(20,-24),@(-31,-18),@(32,-6),@(-36,6),@(37,10),@(-45,30),@(46,34),@(-25,46),@(28,50),@(-29,72),@(31,66),@(-6,106),@(8,92))
+  $k=0
+  foreach ($p in $flecks) {
+    $y = $p[1] - (($f + $k) % 4); $key = if ($k % 3 -eq 0) { 'glow' } else { 'glowdim' }
+    rPx $fire @($p[0],$y) $key; rPx $fire @($p[0],($y-1)) $key; $k++
+  }
+  [void]$layers.Add($fire)
 }
 
 # ============================== PROTOTYPE-02 ==============================
-function Draw02($g,$f){
-  $bob = @(0,1,0,-1)[$f]
-  $vent = $f % 2                        # the vent slots pulse in alternation
-  $rayTurn = $f * 15                    # the socket rays turn
-  # legs: jointed, on thruster feet
-  Poly $g @(26,56,34,56,32,66,24,66) 'steel2'; Poly $g @(46,56,54,56,56,66,48,66) 'steel2'
-  Box $g 22 66 36 71 'steel'; Box $g 44 66 58 71 'steel'
-  Box $g 25 71 33 74 'nozzle'; Box $g 47 71 55 74 'nozzle'; $flame = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }; Px $g 29 75 $flame; Px $g 51 75 $flame
-  # vent stacks on the shoulders, slots lit purple
-  Box $g 8 14 20 40 'steel2'; Box $g 60 14 72 40 'steel2'
-  Box $g 7 12 21 15 'steel'; Box $g 59 12 73 15 'steel'
-  $k=0; foreach ($y in @(18,22,26,30,34)) { $key = if (($k % 2) -eq $vent) { 'glow' } else { 'glowdim' }; Box $g 10 $y 18 $y $key; Box $g 62 $y 70 $y $key; $k++ }
-  # torso: angular chest, symmetric
-  Poly $g @(18,22,62,22,64,40,58,58,22,58,16,40) 'steel'
-  Poly $g @(22,26,58,26,60,40,55,55,25,55,20,40) 'steel2'
-  Seg $g 40 26 40 55 1 'dark'; Box $g 24 46 56 47 'dark'
-  Rivets $g @(@(24,28),@(56,28),@(24,52),@(56,52))
-  # the socket: hexagonal, with rays
-  Poly $g @(40,26.5,49,31.5,49,42.5,40,47.5,31,42.5,31,31.5) 'ring'
-  Poly $g @(40,29,46.5,32.5,46.5,41.5,40,45,33.5,41.5,33.5,32.5) 'cavity'
-  foreach ($a in 0,60,120,180,240,300) { $r=[Math]::PI*($a+$rayTurn)/180; Seg $g 40 37 (40+6.5*[Math]::Cos($r)) (37+6.5*[Math]::Sin($r)) 0.8 'ray' }
-  Ellipse $g 40 37 2.6 2.6 'hot'
-  # drone pods on the flanks
-  Ellipse $g 12 48 5.5 6.5 'pod'; Ellipse $g 68 48 5.5 6.5 'pod'; Px $g 12 48 'lamp'; Px $g 68 48 'lamp'
-  # head: sleek, two antennae, purple visor
-  Poly $g @(30,10,50,10,52,22,28,22) 'steel'; Poly $g @(32,12,48,12,50,20,30,20) 'steel2'
-  Box $g 32 15 48 16 'visor'; Px $g 36 15 'hot'; Px $g 44 15 'hot'
-  Seg $g 34 10 30 3 1.4 'steel2'; Seg $g 46 10 50 3 1.4 'steel2'; if ($f % 2 -eq 0) { Px $g 30 2 'glow' } else { Px $g 50 2 'glow' }
-  # pincer arms
-  Box $g 2 26 10 34 'steel'; Box $g 3 34 9 54 'steel2'; Box $g 70 26 78 34 'steel'; Box $g 71 34 77 54 'steel2'
-  Poly $g @(2,54,6,54,4,66,1,60) 'claw'; Poly $g @(7,54,11,54,12,62,8,66) 'claw'
-  Poly $g @(69,54,73,54,72,66,68,62) 'claw'; Poly $g @(74,54,78,54,78.6,60,76,66) 'claw'
-  Rivets $g @(@(4,28),@(8,28),@(72,28),@(76,28))
+# THE VESSEL REPAIRED (2026-12-11, D-057). The owner: "si rediseña el 02 reparado y que se vea mas
+# majestuoso". The same body as Prototype-01, rebuilt and crowned: every crack of 01 mended with
+# gold in the same places; the broken crown replaced by a crown of gold under a whole halo with
+# turning rays; the eye a star of gold; the core SEALED in a gold rosette, a gold chain hung
+# beneath it like an order's collar; the shackles gilded into bracers, a couple of links left
+# hanging from the raised one; and the four chains that held 01 reforged into WINGS -- four blades a side
+# fanning up from its back, dark steel with gold spines and tips. A royal crimson cape with a gold
+# hem falls behind it and a clean tabard with the star hangs in front; it stands upright, one
+# hand raised with an orb of light (it shoots plasma), the other holding a great sword point down.
+# Ivory, gold, crimson and dark steel; its energy is gold, never 01's violet.
+# Laid out on 01's skeleton at 1.15x and lifted the same 32 art px (Prototype02.CoreLift = 64).
+
+# Scale a flat point list about (cx,cy) by k.
+function Grow($pts,$cx,$cy,$k){ $o=New-Object 'double[]' $pts.Count; for ($i=0;$i -lt $pts.Count;$i+=2){ $o[$i]=$cx+($pts[$i]-$cx)*$k; $o[$i+1]=$cy+($pts[$i+1]-$cy)*$k }; return ,$o }
+# A plate of ivory with a rim of gold: the plate grown by $k in gold on the layer behind, the
+# plate itself on the layer in front.
+function GiltPlate($back,$front,$pts,$k){
+  $mx=0; $my=0; $n=$pts.Count/2; for ($i=0;$i -lt $pts.Count;$i+=2){ $mx+=$pts[$i]; $my+=$pts[$i+1] }; $mx/=$n; $my/=$n
+  rPoly $back (Grow $pts $mx $my $k) 'gold'; rPoly $front $pts 'bone'
+}
+# One wing blade from its root at (rx,ry), $len long at $deg above the horizontal, outward ($m = 1
+# to the left, -1 to the right), $w wide: dark steel, a gold spine inlaid, a gold tip.
+function WingBlade($g,$rx,$ry,$deg,$len,$m,$w){
+  $a=$deg*[Math]::PI/180; $dx=-$m*[Math]::Cos($a); $dy=-[Math]::Sin($a); $nx=-$dy; $ny=$dx
+  $ex=$rx+$dx*$len; $ey=$ry+$dy*$len; $mx=$rx+$dx*$len*0.32; $my=$ry+$dy*$len*0.32
+  rPoly $g @(($rx+$nx*1.2),($ry+$ny*1.2), ($mx+$nx*$w),($my+$ny*$w), $ex,$ey, ($mx-$nx*$w),($my-$ny*$w), ($rx-$nx*1.2),($ry-$ny*1.2)) 'wing'
+  $qx=$rx+$dx*$len*0.76; $qy=$ry+$dy*$len*0.76; $qw=$w*0.5
+  rPoly $g @(($qx+$nx*$qw),($qy+$ny*$qw), $ex,$ey, ($qx-$nx*$qw),($qy-$ny*$qw)) 'gold'
+  rSeg $g @(($rx+$dx*3),($ry+$dy*3),$qx,$qy) 1 'gilt'
 }
 
-$pal01 = @{ steel=$steel; steel2=$steel2; dark=$dark; rivet=$rivet; piston=(Tone '6A7280' 0.3 0.3); ring=(Tone '4A5260' 0.35 0.4); cavity='0C1016'; hot='E8FBFF'; lamp='40D8FF'; visor='0A2030'; claw=(Tone '2E3440' 0.3 0.4); cable='C06A20'; cable2='40A0C0'; spark='FFFFFF' }
-$pal02 = @{ steel=$steel; steel2=$steel2; dark=$dark; rivet=$rivet; nozzle=(Tone '2A2E38' 0.3 0.4); glow='B040FF'; glowdim='6A2A9A'; ring=(Tone '4A4260' 0.35 0.4); cavity='0C0A16'; ray='8030D0'; hot='F4E8FF'; pod=(Tone '303646' 0.3 0.4); lamp='C060FF'; visor='1A0A30'; claw=(Tone '2E3440' 0.3 0.4) }
+function Draw02($layers,$f){
+  $sw = @(0,1,0,-1)[$f]                 # the cape sways
+  $ob = @(0,-0.5,-1,-0.5)[$f]           # the orb floats over the palm
+  $pulse = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }
+  $other = if ($f % 2 -eq 0) { 'glowdim' } else { 'glow' }
 
-# Four frames of an idle, stacked (Main.npcFrameCount = 4; PrototypeBoss.FindFrame cycles):
-# the whole machine hovers one art pixel up and down (applied as a row offset when the frames
-# are stacked, so the draw code stays in one coordinate system), the socket lamps chase, 01's
-# visor scans and its torn cables swing and spark, 02's vent slots and thruster pulse, its
-# antenna lamps alternate and its socket rays turn.
+  # 1. the wings: 01's four chains reforged, four blades a side fanning up from its back
+  $wings = NewPart
+  foreach ($m in 1,-1) {
+    $k = 0
+    foreach ($bl in @(@(14,48,4.6),@(35,57,5.2),@(56,52,5),@(76,41,4.2))) {
+      WingBlade $wings (-12*$m) (-6) ($bl[0] + @(0,1.5,0,-1.5)[($f+$k)%4]) $bl[1] $m $bl[2]
+      $k++
+    }
+  }
+  [void]$layers.Add($wings)
+
+  # 2. the halo, whole, its twelve rays turning
+  $halo = NewPart
+  rRing $halo @(0,-25,15.5,15.5) 1.8 'halo'
+  for ($i=0;$i -lt 12;$i++){
+    $a=($i*30+$f*7.5)*[Math]::PI/180; $r1 = if ($i % 2 -eq 0) { 23 } else { 20 }
+    rSeg $halo @((17.5*[Math]::Cos($a)),(-25+17.5*[Math]::Sin($a)),($r1*[Math]::Cos($a)),(-25+$r1*[Math]::Sin($a))) 1 'ray'
+  }
+  [void]$layers.Add($halo)
+
+  # 3. the royal cape, crimson, flaring to a hem of gold
+  $cape = NewPart
+  $hem = @(@((31+$sw),100), @(22,(106+$sw)), @(11,102), @(0,(107+$sw)), @(-11,102), @(-22,(106+$sw)), @((-31+$sw),100))
+  $pts = @(-14,-8, 14,-8, 21,18, 27,58)
+  foreach ($p in $hem) { $pts += $p[0]; $pts += $p[1] }
+  $pts += @(-27,58, -21,18)
+  rPoly $cape $pts 'cloth'
+  rSeg $cape @(-12,22,-17,98) 1 'lining'; rSeg $cape @(12,22,17,98) 1 'lining'; rSeg $cape @(0,40,0,100) 1 'lining'
+  # the gold runs one step inside the edge, so the dark outline stays whole outside it
+  for ($i=1;$i -lt $hem.Count;$i++){ rSeg $cape @(($hem[$i-1][0]*0.94),($hem[$i-1][1]-2.2),($hem[$i][0]*0.94),($hem[$i][1]-2.2)) 1.2 'gilt' }
+  foreach ($m in 1,-1) { rSeg $cape @((19.4*$m),19,(25.2*$m),58) 1 'gilt'; rSeg $cape @((25.2*$m),58,((29.1*$m)+$sw*0.94),97.8) 1 'gilt' }
+  [void]$layers.Add($cape)
+
+  # 4. the legs (01's), greaves of dark steel, knees and toes of gold, the cracks mended, and gold
+  #    bands where 01's chains were wrapped
+  $legs = NewPart
+  rSeg $legs @(-5,33,-10,57) 10 'armor'; rSeg $legs @(-10,57,-18,93) 8 'armor'
+  rPoly $legs @(-23,91, -14,91, -15,98, -20,105, -27,113, -25,103, -26,97) 'armor'
+  rSeg $legs @(6,33,12,59) 10 'armor'; rSeg $legs @(12,59,20,94) 8 'armor'
+  rPoly $legs @(15,92, 24,92, 26,97, 30,113, 24,105, 19,99) 'armor'
+  [void]$layers.Add($legs)
+  $lp = NewPart
+  rPoly $lp @(-6,36, -11,36, -14,50, -11,55, -7,49) 'bone'
+  rPoly $lp @(7,36, 12,36, 15,51, 12,56, 8,50) 'bone'
+  rPoly $lp @(-6,53, -13,52, -20.5,56, -14,62, -7,61) 'gold'
+  rPoly $lp @(8,55, 15,54, 22.5,58, 16,64, 9,63) 'gold'
+  rPoly $lp @(-10,64, -16,63, -19.5,69.5, -17,78, -12,78) 'bone'
+  rPoly $lp @(-14,80, -20,79, -23.5,85.5, -21,92, -16,92) 'bone'
+  rPoly $lp @(12,66, 18,65, 21.5,71.5, 19,80, 14,80) 'bone'
+  rPoly $lp @(16,82, 22,81, 25.5,87.5, 23,94, 18,94) 'bone'
+  rPoly $lp @(-20,97, -24,97, -27,111, -22,103) 'gold'
+  rPoly $lp @(20,97, 24,97, 29,111, 24,104) 'gold'
+  rSeg $lp @(-9,40,-11,47) 1 'gilt'; rSeg $lp @(-14,67,-16,74) 1 'gilt'; rSeg $lp @(16,69,17,76) 1 'gilt'; rSeg $lp @(19,85,21,90) 1 'gilt'
+  [void]$layers.Add($lp)
+  $bands = NewPart
+  rSeg $bands @(-17.5,70.5,-8.8,71.5) 2.4 'gold'; rSeg $bands @(13,81.5,21.8,82.5) 2.4 'gold'
+  [void]$layers.Add($bands)
+
+  # 5. the body (01's) and its plates, the cracks mended with gold, the core sealed in a gold
+  #    rosette, the crack up its neck closed with gold
+  $torso = NewPart
+  rBox $torso @(-2,-12,2,-7) 'armor'
+  rPoly $torso @(-11,-7, 11,-7, 12.5,2, 9.5,10, 7,14, 6.5,22, 11,23, 14,30, 10.5,36, -10.5,36, -14,30, -11,23, -6.5,22, -7,14, -9.5,10, -12.5,2) 'armor'
+  [void]$layers.Add($torso)
+  $chest = NewPart
+  rPoly $chest @(-12,-6, -4,-8, -3,-5, -5.5,1.5, -10,5, -13,1.5) 'bone'
+  rPoly $chest @(12,-6, 4,-8, 3,-5, 5.5,1.5, 10,5, 13,1.5) 'bone'
+  rPoly $chest @(-12,5, -4.5,5.5, -4,8.5, -10.5,10) 'bone'
+  rPoly $chest @(12,5, 4.5,5.5, 4,8.5, 10.5,10) 'bone'
+  foreach ($y in 11,15,19) { $w = if ($y -eq 19) { 4.5 } else { 5.5 }
+    rPoly $chest @((-$w),$y, 0,($y+1.5), $w,$y, ($w-1),($y+2.6), 0,($y+4), (1-$w),($y+2.6)) 'bone' }
+  rPoly $chest @(-15,24, -9,23, -9.5,33, -16,32, -18.5,28) 'bone'
+  rPoly $chest @(15,24, 9,23, 9.5,33, 16,32, 18.5,28) 'bone'
+  rSeg $chest @(-10,-4,-7,0) 1 'gilt'; rSeg $chest @(9,-5,7,1) 1 'gilt'; rSeg $chest @(-10,6,-7,8.5) 1 'gilt'; rSeg $chest @(-14,26,-12,30) 1 'gilt'
+  rEll $chest @(0,0,5.4,5.4) 'gold'; rEll $chest @(0,0,3.7,3.7) 'shadow'
+  foreach ($d in @(@(1,1),@(-1,1),@(1,-1),@(-1,-1))) { rSeg $chest @((3.6*$d[0]),(3.6*$d[1]),(6.6*$d[0]),(6.6*$d[1])) 1.8 'gold' }
+  rSeg $chest @(0,-3,0,3) 1 'core'; rSeg $chest @(-3,0,3,0) 1 'core'
+  rPoly $chest @(0,-1.8, 1.8,0, 0,1.8, -1.8,0) 'hot'
+  rSeg $chest @(0,-5.5,0,-11) 1 'gilt'
+  [void]$layers.Add($chest)
+
+  # 6. a gold chain hung under the sealed core, with its pendant
+  $order = NewPart
+  ChainCurve $order @(-11,-6) @(0,22) @(11,-6) 4.5 6 5 'gold'
+  rPoly $order @(0,6.5, 2.4,9.2, 0,12.5, -2.4,9.2) 'gold'; rPx $order @(0,9.2) $pulse
+  [void]$layers.Add($order)
+
+  # 7. the tabard, clean and pointed, the star of gold on it, and a gold chain for a belt
+  $tab = NewPart
+  rPoly $tab @(-7,26, 7,26, 8.5,40, (9.5+$sw*0.5),58, 0,(67+$sw), (-9.5+$sw*0.5),58, -8.5,40) 'cloth'
+  $edge = @(@(-7,26),@(-8.5,40),@((-9.5+$sw*0.5),58),@(0,(67+$sw)),@((9.5+$sw*0.5),58),@(8.5,40),@(7,26))
+  for ($i=1;$i -lt $edge.Count;$i++){ rSeg $tab @($edge[$i-1][0],$edge[$i-1][1],$edge[$i][0],$edge[$i][1]) 1.2 'gilt' }
+  rSeg $tab @(0,37,0,51) 1 'gilt'; rSeg $tab @(-4.5,44,4.5,44) 1 'gilt'; rPx $tab @(0,44) 'core'
+  foreach ($d in @(@(-1,-1),@(1,-1),@(-1,1),@(1,1))) { rPx $tab @($d[0],(44+$d[1])) 'gilt' }
+  [void]$layers.Add($tab)
+  $belt = NewPart
+  ChainCurve $belt @(-14,24) @(0,31) @(14,24) 4.5 5 4 'gold'
+  rPoly $belt @(-2.6,25.5, 2.6,25.5, 2.6,30.5, -2.6,30.5) 'gold'; rPx $belt @(0,28) $other
+  [void]$layers.Add($belt)
+
+  # 8. the great sword, held point down at its right side
+  $sword = NewPart
+  rSeg $sword @(29.5,19,29.5,35) 2.4 'armor'
+  rPoly $sword @(27,36, 32,36, 32.5,88, 29.5,100, 26.5,88) 'steel'
+  rSeg $sword @(29.5,38.5,29.5,86) 1 'gilt'
+  rPoly $sword @(21,33.5, 38,33.5, 36.5,37, 22.5,37) 'gold'
+  rPoly $sword @(21,33.5, 18.5,30.5, 23,35) 'gold'; rPoly $sword @(38,33.5, 40.5,30.5, 36,35) 'gold'
+  rEll $sword @(29.5,18,2.3,2.3) 'gold'; rPx $sword @(29.5,18) 'core'
+  [void]$layers.Add($sword)
+
+  # 9. the arms: the left raised to hold the orb up, the right down to the sword
+  $arms = NewPart
+  rSeg $arms @(-16,-4,-26,7) 8 'armor'; rSeg $arms @(-26,7,-33,-4) 7 'armor'
+  rSeg $arms @(16,-4,22,11) 8 'armor'; rSeg $arms @(22,11,28.5,22) 7 'armor'
+  [void]$layers.Add($arms)
+  $ap = NewPart
+  rPoly $ap @(-16,-1.5, -21.5,-2.5, -26.5,4.5, -23,8) 'bone'
+  rPoly $ap @(-24,8, -27,15.5, -29.5,7) 'gold'
+  rPoly $ap @(-27.5,3, -30.5,-3.5, -34.5,-2.5, -31,5) 'bone'
+  rPoly $ap @(15,-2, 21,-2, 24.5,8.5, 20.5,10.5) 'bone'
+  rPoly $ap @(20.5,8, 31.5,4.5, 24.5,15.5) 'gold'
+  rPoly $ap @(22.5,14, 28,13, 32,20, 26.5,22) 'bone'
+  rSeg $ap @(-19,1,-22,5) 1 'gilt'; rSeg $ap @(18,1,21,6) 1 'gilt'
+  [void]$layers.Add($ap)
+
+  # 10. the pauldrons, 01's jagged shape, rimmed in gold; a high gold gorget
+  $pb = NewPart; $pf = NewPart
+  GiltPlate $pb $pf @(-8,-8, -14,-11, -18,-19, -20.5,-11, -28.5,-13.5, -24,-5, -29,1.5, -20,-0.5, -14,-2.5) 1.12
+  GiltPlate $pb $pf @(8,-8, 14,-11.5, 19,-20, 21.5,-11, 28,-14, 24,-4.5, 29,2, 20,-0.5, 14,-2.5) 1.12
+  rSeg $pf @(-17,-8,-21,-4) 1 'gilt'; rSeg $pf @(17,-8,21,-4) 1 'gilt'
+  rPoly $pf @(-7.5,-10.5, 7.5,-10.5, 6,-6.5, 0,-4.5, -6,-6.5) 'gold'; rPx $pf @(0,-7.5) $pulse
+  [void]$layers.Add($pb); [void]$layers.Add($pf)
+
+  # 11. the head, upright: 01's cowl made whole, its cracks mended, gold tips on its horns, a
+  #     crown of gold where the crown broke, and the star of its eye now gold
+  $head = NewPart
+  rPoly $head @(-5,-25, -9,-31, -13,-35, -16.5,-41, -13.5,-31, -9.5,-22) 'bone'
+  rPoly $head @(5,-26, 9,-32, 12.5,-36, 15.5,-42, 13.5,-31.5, 9.5,-22) 'bone'
+  rPoly $head @(-14.5,-36, -16.5,-41, -13,-35.5) 'gold'; rPoly $head @(13.5,-36.5, 15.5,-42, 12.5,-36) 'gold'
+  rPoly $head @(-9,-29, -6,-33, 6,-33, 9,-29, 9,-22, 6,-15, 2,-10.5, 0,-9.5, -2,-10.5, -6,-15, -9,-22) 'bone'
+  rPoly $head @(-5.5,-27, 5.5,-27, 5.5,-21, 3.5,-15.5, 0,-12.5, -3.5,-15.5, -5.5,-21) 'shadow'
+  rSeg $head @(-7,-28,-5.5,-24) 1 'gilt'; rSeg $head @(7.5,-27,8,-23) 1 'gilt'
+  StarEye $head 0 (-21) (@(4,5,4,3)[$f])
+  [void]$layers.Add($head)
+  $crown = NewPart
+  rPoly $crown @(-8.5,-30.5, -9,-37, -6.5,-34, -4,-41.5, -2,-35, 0,-45, 2,-35, 4,-41.5, 6.5,-34, 9,-37, 8.5,-30.5) 'gold'
+  rPx $crown @(0,-38) 'core'; rPx $crown @(-4,-35) $other; rPx $crown @(4,-35) $other
+  [void]$layers.Add($crown)
+
+  # 12. the hands -- the left palm up, its fingers curled round the orb; the right closed on the
+  #     grip -- and the bracers that were shackles, a couple of gold links left hanging
+  $hands = NewPart
+  rEll $hands @(-34,-7,3.4,2.6) 'bone'
+  foreach ($q in @(@(-37,-8,-39,-13,-38,-16), @(-35.5,-9,-36.5,-14.5,-35.5,-17), @(-33,-9,-32,-14.5,-33,-17), @(-31,-8,-29.5,-12.5,-30.5,-15))) {
+    rSeg $hands @($q[0],$q[1],$q[2],$q[3]) 2.4 'bone'; rSeg $hands @($q[2],$q[3],$q[4],$q[5]) 1 'talon'
+  }
+  rEll $hands @(29.5,27,3.7,3.3) 'bone'
+  foreach ($y in 25.8,27.8) { rSeg $hands @(26.8,$y,32.2,$y) 1 'etch' }
+  [void]$layers.Add($hands)
+  $cuffs = NewPart
+  Manacle $cuffs (-33) (-2.5) 10 6 $pulse
+  Manacle $cuffs 28.5 22.5 11 7 $other
+  ChainCurve $cuffs @(-37.5,-0.5) @(-39.5,5) @(-38.5,(10+$sw)) 4.5 5.5 4.4 'gold'
+  [void]$layers.Add($cuffs)
+
+  # 13. in front: the orb of light over the raised palm, and gold dust falling from the wings
+  $orb = NewPart
+  rRing $orb @(-34.5,(-18+$ob),7.5,2.4) 1 'ray'
+  rEll $orb @(-34.5,(-18+$ob),4.4,4.4) 'glow'
+  rEll $orb @(-34.5,(-18+$ob),2.6,2.6) 'core'
+  rEll $orb @(-35.2,(-18.8+$ob),1.2,1.2) 'hot'
+  $mp = @(@(-58,-14),@(-52,-34),@(-36,-44),@(-20,-38),@(58,-14),@(52,-34),@(36,-44),@(20,-38),@(-24,-48),@(25,-49),@(-46,8),@(47,10))
+  $k=0
+  foreach ($p in $mp) {
+    $y = $p[1] + (($f + $k) % 4); $key = if ($k % 3 -eq 0) { 'ray' } else { 'glowdim' }
+    rPx $orb @($p[0],$y) $key; rPx $orb @($p[0],($y+1)) $key; $k++
+  }
+  [void]$layers.Add($orb)
+}
+
+# Prototype-01's palette is the owner's (design document, 2026-12-11): deep shadow 171321, dark
+# armour 302442, worn metal 665477, cracked bone A99AB8, energy 9B43EF, bright core D77BFF,
+# corruption 4D174F, highlights E8D9F4. Violet is only the energy: bone, dark metal and light
+# have to carry the contrast. The cloth is the one exception, after the owner's picture: a
+# violet lit toward the energy, its folds sinking into the corruption colour.
+$pal01 = @{
+  bone=(Tone 'A99AB8' 0.34 0.45); armor=(Tone '302442' 0.32 0.4); metal=(Tone '665477' 0.3 0.42)
+  cloth=@{ m='4A2270'; l='6A3A9E'; s='35103F' }; chain=(Tone '665A7E' 0.38 0.45)
+  talon='CFC2DE'; seal='9B43EF'; sealhot='D77BFF'; fold='4D174F'; shadow='171321'; etch='171321'
+  hot='E8D9F4'; core='D77BFF'; glow='9B43EF'; glowdim='5E2A96'; rune='B566FF'
+}
+# Prototype-02's palette (D-057): 01's body restored -- its bone polished to ivory, its armour a
+# dark royal steel -- with gold for every repair, a crimson cape, and gold for its energy.
+$pal02 = @{
+  bone=(Tone 'CBC1B0' 0.3 0.45); armor=(Tone '28223E' 0.34 0.4); metal=(Tone 'C39433' 0.36 0.42); gold=(Tone 'C39433' 0.36 0.42)
+  wing=(Tone '3A3556' 0.3 0.42); steel=(Tone '8C8FA6' 0.4 0.42); cloth=@{ m='7A1F2F'; l='A0343F'; s='4A101C' }
+  talon='EDE3D0'; gilt='EBC152'; lining='4A101C'; shadow='15111E'; etch='15111E'
+  hot='FFF7DC'; core='FFE27E'; glow='FFC640'; glowdim='C8892C'; halo='E9B23E'; ray='FFD86A'
+}
+
+# Four frames of an idle, stacked (Main.npcFrameCount = 4; PrototypeBoss.FindFrame cycles): the
+# whole vessel hovers one art pixel up and down (a row offset when the frames are stacked); the
+# tail, the cloth and the chain sway; the shards and the hands float out of step with the body;
+# 01's broken halo sheds its pieces, its light drips and its last rune flickers; 02's halo rays
+# and Soul rays turn and its runes, seals and eyes pulse.
 $Frames = 4
 $made=@()
-foreach ($b in @(@{n='Prototype01'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','lamp','spark','cable','cable2')}, @{n='Prototype02'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','lamp','glow','glowdim','ray')})) {
-  $sheet = New-Object System.Drawing.Bitmap 160,(160*$Frames)
+foreach ($b in @(@{n='Prototype01'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
+                 @{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
+  SetT $b.art $b.s
+  if ($b.lift) { $script:TY -= $b.lift }
+  $Outline = $b.outline
+  $side = $b.art * 2
+  $sheet = New-Object System.Drawing.Bitmap $side,($side*$Frames)
+  $glowSheet = New-Object System.Drawing.Bitmap $side,($side*$Frames)
   $gr=[System.Drawing.Graphics]::FromImage($sheet); $gr.CompositingMode=[System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+  $gg=[System.Drawing.Graphics]::FromImage($glowSheet); $gg.CompositingMode=[System.Drawing.Drawing2D.CompositingMode]::SourceCopy
   for ($f=0;$f -lt $Frames;$f++){
-    $g = NewGrid 80 80
-    & $b.draw $g $f
-    $frameBmp = Finish $g $b.pal '0E1014' $b.noRim
+    $layers = New-Object System.Collections.ArrayList
+    & $b.draw $layers $f
+    $out = Compose $layers $b.pal $b.noRim $b.glow
     $bob = @(0,1,0,-1)[$f]
-    $gr.DrawImageUnscaled($frameBmp, 0, $f*160 + $bob*2)
-    $frameBmp.Dispose()
+    $gr.DrawImageUnscaled($out[0], 0, $f*$side + $bob*2)
+    $gg.DrawImageUnscaled($out[1], 0, $f*$side + $bob*2)
+    $out[0].Dispose(); $out[1].Dispose()
   }
-  $gr.Dispose()
+  $gr.Dispose(); $gg.Dispose()
   SavePng $sheet (Join-Path $dir ($b.n + ".png")); $made += @{N=$b.n;B=$sheet;F=$Frames}
-  Write-Host ("  {0,-18} {1}x{2}  ({3} frames of 160x160)" -f $b.n,$sheet.Width,$sheet.Height,$Frames)
+  SavePng $glowSheet (Join-Path $dir ($b.n + "_Glow.png")); $made += @{N=($b.n + "_Glow");B=$glowSheet;F=$Frames}
+  Write-Host ("  {0,-18} {1}x{2}  ({3} frames of {4}x{4}, and its glow mask)" -f $b.n,$sheet.Width,$sheet.Height,$Frames,$side)
 }
 
-# ---- boss-bar icons: the heads alone at 18x18 art
+# ---- boss-bar icons: the masks alone at 18x18 art
+# 01: the bone cowl, its horns and broken crown, the black face and its one star of an eye
 $g = NewGrid 18 18
-Box $g 2 4 15 15 'steel'; Box $g 4 6 13 13 'steel2'; Box $g 4 8 13 9 'visor'; Px $g 9 8 'hot'; Box $g 1 14 16 15 'dark'
-Rivets $g @(@(3,5),@(14,5),@(3,13),@(14,13)); Seg $g 12 4 14 1 1.2 'steel2'
-$bmp = Finish $g $pal01 '0E1014' @('hot'); SavePng $bmp (Join-Path $dir "Prototype01_Head_Boss.png"); $made += @{N='Prototype01_Head_Boss';B=$bmp;F=1}
+Poly $g @(5.5,7, 3.5,4, 1.5,1.5, 4.5,3.5, 7,5.5) 'bone'
+Poly $g @(12.5,7, 14.5,4, 16.5,1.5, 13.5,3.5, 11,5.5) 'bone'
+Poly $g @(4,7, 6,3.5, 7.5,1.5, 8.5,4, 9.5,4, 10.5,1.5, 12,3.5, 14,7, 14,11, 12,14, 9,16.5, 6,14, 4,11) 'bone'
+Poly $g @(6,7, 12,7, 12,10.5, 10.5,13, 9,14.5, 7.5,13, 6,10.5) 'shadow'
+Box $g 8 4 9 5 'shadow'; Px $g 8 3 'glow'; Px $g 9 2 'glowdim'
+Px $g 9 7 'glowdim'; Px $g 9 8 'glow'; Px $g 9 9 'hot'; Px $g 9 10 'glow'; Px $g 9 11 'glowdim'; Px $g 8 9 'glow'; Px $g 10 9 'glow'; Px $g 7 9 'glowdim'; Px $g 11 9 'glowdim'
+$bmp = Finish $g $pal01 '120E1A' @('hot','core','glow','glowdim'); SavePng $bmp (Join-Path $dir "Prototype01_Head_Boss.png"); $made += @{N='Prototype01_Head_Boss';B=$bmp;F=1}
+# 02: the same cowl made whole under a gold crown and its halo, the star of its eye gold
 $g = NewGrid 18 18
-Poly $g @(3,5,15,5,16,15,2,15) 'steel'; Poly $g @(5,7,13,7,14,13,4,13) 'steel2'; Box $g 5 9 13 9 'visor'; Px $g 7 9 'hot'; Px $g 11 9 'hot'
-Seg $g 5 5 3 1 1.2 'steel2'; Seg $g 13 5 15 1 1.2 'steel2'; Px $g 3 0 'glow'; Px $g 15 0 'glow'
-$bmp = Finish $g $pal02 '0E1014' @('hot','glow'); SavePng $bmp (Join-Path $dir "Prototype02_Head_Boss.png"); $made += @{N='Prototype02_Head_Boss';B=$bmp;F=1}
+for ($y=0;$y -lt 18;$y++){ for ($x=0;$x -lt 18;$x++){ $d=[Math]::Sqrt(($x+0.5-9)*($x+0.5-9)+($y+0.5-9)*($y+0.5-9)); if ($d -ge 7.3 -and $d -le 8.4) { Px $g $x $y 'halo' } } }
+Poly $g @(5.5,8, 3.5,5.5, 2,3, 4.5,4.5, 7,6.5) 'bone'; Poly $g @(12.5,8, 14.5,5.5, 16,3, 13.5,4.5, 11,6.5) 'bone'
+Poly $g @(4,8, 6,5.5, 12,5.5, 14,8, 14,11.5, 12,14.5, 9,16.5, 6,14.5, 4,11.5) 'bone'
+Poly $g @(5,6.5, 5,2.5, 6.5,4, 8,1.2, 9.5,3.5, 11,1.2, 12.5,4, 14,2.5, 14,6.5) 'gold'; Px $g 9 4 'core'
+Poly $g @(6,8, 12,8, 12,11, 10.5,13.5, 9,15, 7.5,13.5, 6,11) 'shadow'
+Px $g 9 8 'glowdim'; Px $g 9 9 'glow'; Px $g 9 10 'hot'; Px $g 9 11 'glow'; Px $g 9 12 'glowdim'; Px $g 8 10 'glow'; Px $g 10 10 'glow'
+Px $g 6 9 'gilt'; Px $g 6 10 'gilt'
+$bmp = Finish $g $pal02 '120E14' @('hot','core','glow','glowdim','halo','gilt'); SavePng $bmp (Join-Path $dir "Prototype02_Head_Boss.png"); $made += @{N='Prototype02_Head_Boss';B=$bmp;F=1}
 
 # ---- the core glow: a soft white ball, alpha stepping down in rings, every ring 2x2 blocks
 $core = New-Object System.Drawing.Bitmap 32,32

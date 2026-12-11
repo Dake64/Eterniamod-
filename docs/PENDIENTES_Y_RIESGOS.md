@@ -472,3 +472,22 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   nunca se borran mensajes y el token no sale de `%USERPROFILE%\.eternia`.
 - **Multijugador:** lo visual que otros ven de ti (aura del Guardián, funda en la espalda) usa
   datos locales y puede no verse en los demás. No afecta al juego.
+
+## Pulido de las 4 nuevas: revisión de código (2026-12-10, a medias)
+
+El dueño eligió pulir primero los bugs de las cuatro subclases nuevas; las 6 a medias quedan para
+después. Revisados: TechSummonerPlayer, DroneMinion, SuitWeapon, DroneMissile, ScrapSystem,
+EnergyShooterPlayer, AdvancedSummonerPlayer (+ paquete Ascension), AscensionEcho, TamingGlobalNPC
+(+ paquetes Tame*), TamedCreatureMinion (vida, golpes, disparos), BeastTamingPlayer, BeastTamerPlayer.
+Falta: StableUI (a fondo), LegionMinion, EnergyDischarge, OverloadDrop, PlasmaOrb/TeslaArc/RailBeam,
+MythicCreature/MythicShot, las armaduras y accesorios. Hallazgos, SIN arreglar todavía:
+- **P2 · Sobrecalentar da invulnerabilidad** (Energy Gunner, desde julio): `Overheat()` usa
+  `Player.Hurt`, que da ~0,7 s de inmunidad, se puede esquivar (las placas del Tech, un Black Belt)
+  y resta defensa aunque el comentario dice "true damage". Con MELTDOWN pasa a menudo. Propuesta:
+  restar la vida a mano (`statLife`, `KillMe` si llega a 0, sincronizar la vida) sin inmunidad.
+- **P3 · Domar con el Establo lleno:** si dos criaturas se doman a la vez y el Establo se llena,
+  la segunda desaparece y el mensaje dice igual "joined your stable" (`BeastTamingPlayer.ReceiveTame`).
+- **P3 · Visual en multijugador:** la explosión de respuesta de las placas del Missile se ve del
+  tamaño pequeño en las pantallas de los demás (`DroneMissile.AI`, rama `!shown`).
+- **P3 · Comida gastada sin respuesta:** en multijugador la comida se gasta aunque el servidor
+  rechace la comida (la criatura ya despertó).

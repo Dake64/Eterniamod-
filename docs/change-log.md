@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-11 - Los Prototipos rediseñados: The Failed Vessel y The Vessel Repaired (D-056, D-057)
+
+- Objetivo: el dueño dijo que los jefes parecían "hechos por un niño". El 01 sigue su documento
+  de diseño y su foto; el 02 es "el 01 reparado y más majestuoso".
+- Archivos principales: `tools/gen_bosses.ps1`, `Content/NPCs/Bosses/PrototypeBoss.cs`,
+  `Prototype01.cs`, `Prototype02.cs`, sus PNG (cuerpo, `_Glow` y `_Head_Boss`),
+  `tests/BossSpriteSourceSmokeTest.ps1`, `docs/prototype01-design.md` y `docs/prototype02-design.md`.
+- Cambios: el 01 es un prisionero encadenado de hueso y armadura negra con núcleo violeta y
+  llamas; el 02 es ese cuerpo reparado con oro, con corona, halo, alas de hojas, capa carmesí,
+  orbe y espada, y energía dorada. Hojas `_Glow`, estelas, chispas propias de cada uno
+  (`EmberSpot` abstracto) y `CoreLift`, que sube el dibujo para que el núcleo caiga donde lo
+  espera el código. Se quitaron las funciones de la urna (D-055, reemplazada).
+- Verificacion: compila; 200/200 pruebas; `sprite_check` (02: 46 colores, contraste 0,74,
+  contorno oscuro 89 %). No se probó dentro del juego.
+- Pendientes/riesgos: la zona de golpe (92x112) no cubre todo el dibujo; el CHANGELOG para
+  jugadores espera el número de la próxima versión.
+
 ## 2026-12-10 - Tech Summoner, paso 10: la guía y terminado (D-054)
 
 - Objetivo: cerrar el Tech Summoner: guía, lista de terminadas y textos para jugadores.

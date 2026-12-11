@@ -283,6 +283,56 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* el dueño rechazó el mismo día un rediseño humano (capucha dorada, capa, botas,
   guante): "el eternal tiene que ser un ser que no tiene forma y tiene que generar misterio con
   la misma paleta de colores".
+- **D-055** · 2026-12-10 · Los Prototipos son **recipientes de fantasía, no robots**: una urna
+  de bronce con una ventana enrejada donde arde el Alma, una máscara de porcelana con un halo
+  detrás, una capa, y abajo una llama de alma en vez de piernas. Las hombreras (cristales) y las
+  manos **flotan sueltas**, unidas solo por chispas de luz. El **02 es el 01 reconstruido**: el
+  01 está roto (porcelana agrietada, pátina, cadena sobre la ventana, halo partido, un solo
+  ojo, el brazo perdido, luz cian) y el 02 está sellado y reparado con oro en las mismas
+  grietas (corona, tres ojos, halo entero con rayos, espada grande, mano con orbe de plasma,
+  dos ojos centinela, luz violeta) y es más grande (1,15x frente a 1,35x). El cuerpo se dibuja
+  con sus colores, sin tinte encima. *Por qué:* el dueño: "siento que el sprite fue hecho por un
+  niño"; rechazó la versión de máquina antigua del mismo día: "quiero que se vea más fantasioso,
+  así como se ven los del Calamity... que no parezca solo un robot, sino un recipiente".
+  **Reemplazada (2026-12-11):** el 01 lo sustituye D-056 y el 02, D-057. Queda la idea de
+  fondo: el 02 es el 01 reconstruido.
+- **D-056** · 2026-12-11 · El Prototype 01 es **The Failed Vessel**: un recipiente artificial
+  hecho para contener **el alma del Eterno**, que no la soportó (el cuerpo se fracturó, el
+  núcleo quedó inestable y hubo que encadenarlo). **Su aspecto sigue la imagen de referencia del
+  dueño:**
+  - un prisionero alto y delgado de armadura negra con esquirlas de hueso;
+  - un casco alto de hueso con la corona **rota desde dentro** y dos cuernos;
+  - una cara negra con **un solo ojo, una estrella violeta**;
+  - el **núcleo violeta** en lo alto del pecho;
+  - tela violeta rota;
+  - piernas largas con pies en punta;
+  - grilletes en las muñecas, cada uno con **dos cadenas** (una arriba y otra abajo) hasta
+    estrellas de contención;
+  - cadena enrollada en la cadera y en las espinillas;
+  - llamas violetas por todo el cuerpo.
+
+  Paleta del dueño, 8 colores: 171321, 302442, 665477, A99AB8, 9B43EF, D77BFF, 4D174F y E8D9F4.
+  La tela es violeta, como en la foto. **Nunca se quitan las cadenas, el cráneo roto ni el núcleo
+  violeta.** El diseño completo está en `docs/prototype01-design.md`. *Por qué:* el documento de
+  diseño del dueño ("No cambies el concepto principal ni elimines las cadenas, el cráneo roto o
+  el núcleo violeta") y, ante una primera versión, "quiero que se parezca a la de la foto". La
+  historia (el alma del Eterno) es suya.
+- **D-057** · 2026-12-11 · El Prototype 02 es **The Vessel Repaired**: el mismo cuerpo del 01
+  (D-056), **reconstruido y coronado**. Cambia así:
+  - las grietas del 01 están **reparadas con oro**, en los mismos sitios;
+  - una **corona de oro** donde se rompió la del 01, bajo un **halo entero** con rayos que giran;
+  - el ojo es una estrella **dorada**;
+  - el núcleo está **sellado** en una roseta de oro, con una cadena de oro colgada debajo;
+  - los grilletes son **brazaletes de oro** y las cuatro cadenas que sujetaban al 01 son ahora
+    **alas**: cuatro hojas por lado, de acero oscuro con lomo y punta de oro;
+  - una **capa carmesí** con borde de oro y un tabardo con la estrella;
+  - está erguido, con un **orbe de luz** en la mano alzada y una **espada grande** con la punta
+    hacia abajo en la otra.
+
+  Colores: marfil, oro, carmesí y acero oscuro. Su energía es **dorada**, nunca el violeta del
+  01. Es más grande que el 01 (1,15x). El diseño completo está en `docs/prototype02-design.md`.
+  *Por qué:* el dueño: "rediseña el 02 reparado y que se vea más majestuoso", tras aceptar que el
+  02 fuera el Failed Vessel ya reconstruido y sellado.
 
 ## Técnica
 
@@ -339,3 +389,4 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 - 2026-07-06 "Summoner conserva sus 4 rutas": el Nigromante pasó al Mago (D-007).
 - 2026-07-09 "Recursos como buff": descartada el mismo día (D-011).
 - 2026-07-14 "El Gunner es fuego rápido (Momentum)": lo reemplaza D-021.
+- D-055 (2026-12-10) "Los Prototipos son una urna": la reemplazan D-056 (el 01) y D-057 (el 02).

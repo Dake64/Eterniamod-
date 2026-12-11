@@ -185,4 +185,28 @@ if ($icon01 -eq $icon02) {
     throw "Both Prototypes ship the same boss-bar icon."
 }
 
-Write-Host "Boss sprite source smoke test passed (2 bodies, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes)."
+# The boss effects (2026-12-10, owner: "ponle los efectos como calamity"; D-055). Each body has a
+# glow mask beside it (tools/gen_bosses.ps1 writes "<name>_Glow": its lights alone, frame for
+# frame), and PreDraw adds it over the body with a bloom and along the afterimages. A glow sheet
+# of another size would draw the wrong frame's lights on the body; a missing one is a load failure.
+foreach ($boss in $bosses) {
+    $glowPath = Join-Path $bossDir "${boss}_Glow.png"
+    if (-not (Test-Path $glowPath)) { throw "$boss has no ${boss}_Glow.png; PreDraw requests it (run tools/gen_bosses.ps1)." }
+    $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $glow = Read-Bitmap $glowPath
+    try {
+        if ($glow.Width -ne $body.Width -or $glow.Height -ne $body.Height) { throw "${boss}_Glow.png is $($glow.Width)x$($glow.Height) but the body is $($body.Width)x$($body.Height); the lights would land on the wrong frame." }
+        $lit = 0; $total = 0
+        for ($y = 0; $y -lt $glow.Height; $y += 2) { for ($x = 0; $x -lt $glow.Width; $x += 2) {
+            if ($glow.GetPixel($x, $y).A -gt 0) { $lit++; if ($body.GetPixel($x, $y).A -eq 0) { throw "${boss}_Glow.png lights a pixel at ($x,$y) where the body is empty." } }
+            if ($body.GetPixel($x, $y).A -gt 0) { $total++ }
+        } }
+        if ($lit -eq 0) { throw "${boss}_Glow.png is empty; the vessel has nothing to glow." }
+        if ($lit -gt $total * 0.35) { throw "${boss}_Glow.png lights $lit of $total pixels; a glow mask is the lights, not the body." }
+    } finally { $body.Dispose(); $glow.Dispose() }
+}
+if ($baseSrc -notmatch 'NPCID\.Sets\.TrailingMode\[Type\] = 3;' -or $baseSrc -notmatch 'NPCID\.Sets\.TrailCacheLength\[Type\] = TrailLength;') { throw "PrototypeBoss must keep its trail (TrailingMode 3) for the afterimages." }
+foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Glow"', 'SoulFx\(\);')) {
+    if ($baseSrc -notmatch $call) { throw "PrototypeBoss lost a boss effect: $call" }
+}
+
+Write-Host "Boss sprite source smoke test passed (2 bodies, 2 glow masks, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
