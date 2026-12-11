@@ -1,0 +1,67 @@
+$ErrorActionPreference = "Stop"
+
+# D-060 (2026-12-11): every weapon has its own design and moves. Its art is a vertical strip of
+# frames (tools/gen_swords.ps1 and the other weapon scripts, drawn with tools/weapon-kit.ps1), and
+# Content/Systems/WeaponAnimationSystem.cs registers each strip with the game. If the two drift,
+# the game shows the whole strip squashed into one slot, or freezes on a sheet it thinks is one
+# picture. What has to stay true:
+#   - the system registers the animation the way ExampleMod's soul does (RegisterItemAnimation
+#     with DrawAnimationVertical, AnimatesAsSoul so it moves on the ground too), in PostSetupContent;
+#   - every listed weapon has exactly one class and one PNG, the PNG splits into that many frames
+#     of even height (2x2 art), and the frames really differ (it animates);
+#   - every weapon PNG at least three times as tall as it is wide (a strip) is listed -- the
+#     tallest still pictures, the bows and the totems, are exactly twice;
+#   - the ticks per frame stay in a sane range (4-16: faster flickers, slower reads as stuck).
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$sysPath = Join-Path $repoRoot "Content\Systems\WeaponAnimationSystem.cs"
+if (-not (Test-Path $sysPath)) { throw "Content\Systems\WeaponAnimationSystem.cs is missing." }
+$src = Get-Content -Raw $sysPath
+foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void PostSetupContent', 'Main.RegisterItemAnimation(item.Type, new DrawAnimationVertical(ticks, frames))', 'ItemID.Sets.AnimatesAsSoul[item.Type] = true', 'Mod.TryFind(name, out ModItem item)')) {
+    if (-not $src.Contains($needle)) { throw "WeaponAnimationSystem.cs lost: $needle" }
+}
+
+$entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
+if ($entries.Count -lt 21) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords alone are animated." }
+
+Add-Type -AssemblyName System.Drawing
+$weapons = Join-Path $repoRoot "Content\Items\Weapons"
+$listed = @{}
+foreach ($m in $entries) {
+    $name = $m.Groups[1].Value; $frames = [int]$m.Groups[2].Value; $ticks = [int]$m.Groups[3].Value
+    if ($listed.ContainsKey($name)) { throw "$name is listed twice in WeaponAnimationSystem." }
+    $listed[$name] = $true
+    if ($frames -lt 2) { throw "$name lists $frames frame(s); an animation needs at least 2." }
+    if ($ticks -lt 4 -or $ticks -gt 16) { throw "$name shows each frame for $ticks ticks; keep it within 4-16." }
+    $pngs = @(Get-ChildItem $weapons -Recurse -Filter "$name.png")
+    $classes = @(Get-ChildItem $weapons -Recurse -Filter "$name.cs")
+    if ($pngs.Count -ne 1) { throw "$name should have exactly one PNG under Content\Items\Weapons (found $($pngs.Count))." }
+    if ($classes.Count -ne 1) { throw "$name should have exactly one class under Content\Items\Weapons (found $($classes.Count))." }
+    $img = [System.Drawing.Image]::FromFile($pngs[0].FullName); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()
+    try {
+        if ($bmp.Height % $frames -ne 0) { throw "$name.png is $($bmp.Width)x$($bmp.Height): does not split into $frames frames." }
+        $fh = $bmp.Height / $frames
+        if ($fh % 2 -ne 0) { throw "$name.png frames are $fh px tall: odd, so they cannot be 2x2 art." }
+        # The frames must differ: compare each frame with frame 0, a pixel every 2.
+        $differs = $false
+        for ($k = 1; $k -lt $frames -and -not $differs; $k++) {
+            for ($y = 0; $y -lt $fh -and -not $differs; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
+                if ($bmp.GetPixel($x, $y) -ne $bmp.GetPixel($x, $y + $k * $fh)) { $differs = $true; break }
+            } }
+        }
+        if (-not $differs) { throw "$name.png has $frames identical frames: listed as animated, but nothing moves." }
+    } finally { $bmp.Dispose() }
+}
+
+# Every strip is listed.
+foreach ($png in Get-ChildItem $weapons -Recurse -Filter *.png) {
+    $img = [System.Drawing.Image]::FromFile($png.FullName)
+    try { $tall = $img.Height -ge 3 * $img.Width } finally { $img.Dispose() }
+    if ($tall -and -not $listed.ContainsKey($png.BaseName)) { throw "$($png.BaseName).png is a strip of frames but WeaponAnimationSystem does not list it: the game would draw the whole strip as one picture." }
+}
+
+if (-not (Test-Path (Join-Path $repoRoot "tools\weapon-kit.ps1"))) { throw "tools\weapon-kit.ps1 is missing; the weapons could not be regenerated." }
+$gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_swords.ps1")
+if ($gen -notmatch 'weapon-kit\.ps1') { throw "gen_swords.ps1 no longer draws with weapon-kit.ps1." }
+
+Write-Host "Weapon animation source smoke test passed ($($entries.Count) animated weapons, table and strips in step)."

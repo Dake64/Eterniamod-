@@ -22,7 +22,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 200 pruebas automáticas pasan.** Ojo: revisan el código, no el juego.
+- **Las 202 pruebas automáticas pasan** (2026-12-11). Ojo: revisan el código, no el juego.
 - **12 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner,
   Advanced Summoner, Beast Tamer y Tech Summoner (estas cuatro, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -68,12 +68,31 @@
 
 **Ahora (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,
-el botín de jefe (D-059), está hecho y sin commit. Ninguno de los dos jefes nuevos se ha jugado.
+el botín de jefe (D-059), está hecho y guardado (`0e9ea6c`). Ninguno de los dos jefes nuevos se ha jugado.
 Lo siguiente es, por este orden:
 
 1. que el dueño los pruebe en el juego (pasos en `PENDIENTES_Y_RIESGOS.md`, P1);
 2. que el dueño decida la música de los jefes y si cada bolsa trae un objeto exclusivo de Experto;
-3. abrir la 0.11 para el CHANGELOG, que espera el sí del dueño.
+3. abrir la 0.11 para el CHANGELOG: **aprobado** por el dueño el 2026-12-11 (con los jefes y las
+   armas nuevas). Falta hacerlo: subir `build.txt` y escribir el CHANGELOG en las dos
+   descripciones (el Workshop está en 7846 de 7900: hay que compactar) y en `changelog.txt`.
+
+**Las armas, una por una (2026-12-11, D-060).** El dueño pidió revisar todos los sprites de
+armas y sus animaciones: "que se sientan diferente al terraria normal y al calamity", cada una
+con identidad propia y sin "grupos". Aprobó una muestra de 4 espadas ("si me gusta, sigue con
+todas las armas").
+- **Hecho, sin commit y sin jugar:** las **21 espadas** (`tools/gen_swords.ps1` reescrito con
+  `tools/weapon-kit.ps1`), cada una con su diseño y una animación de 4 fotogramas (una gota de
+  sangre que cae, un brillo que sube hasta la punta, el frasco que se llena...). El código:
+  `Content/Systems/WeaponAnimationSystem.cs` (la tabla de armas animadas). Pruebas:
+  `SwordSpriteSourceSmokeTest` mide el fotograma 0 y la nueva `WeaponAnimationSourceSmokeTest`
+  mantiene de acuerdo la tabla y los PNG. Compila; 202/202 pruebas.
+- **Siguiente familia:** armas de fuego y arcos (Ranger, 64 PNG); luego bastones y libros (Magic,
+  40), látigos e invocaciones (Summoner, 49), guanteletes (Fighter, 26), Guardian (13) y
+  promoción (13). Los proyectiles y los impactos, después.
+- Instalada la skill pública **codixel** (`%USERPROFILE%\.claude\skills\codixel`, MIT): solo se
+  usan sus principios de estilo; su flujo de "pedir una imagen de referencia" choca con D-028
+  y manda la `eternia-sprites` (D-049).
 
 Lo de abajo es de la 0.9 y se queda como historia.
 
@@ -294,7 +313,7 @@ solo se vio que carga sin errores (el `client.log` de la subida).
        arriba.
      - **El punto 1 está terminado.** Al probarlo, vigilar si la pelea dura menos ahora que se le
        acierta más.
-   - **Sueltan lo mismo que un jefe de vanilla** (2026-12-11, D-059; sin commit y sin jugar).
+   - **Sueltan lo mismo que un jefe de vanilla** (2026-12-11, D-059; commit `0e9ea6c`, sin jugar).
      - Un trofeo, 1 de 10, en todos los modos.
      - Fuera de Experto, el botín suelto y una máscara (1 de 7).
      - En Experto y Maestro, una bolsa del tesoro por jugador, con el mismo botín.

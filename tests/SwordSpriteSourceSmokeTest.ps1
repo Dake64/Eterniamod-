@@ -68,15 +68,21 @@ if (-not (Test-Path (Join-Path $proj "Slashes"))) {
 # 100% 2x2 blocks. So each sword here is 56-80px square -- a katana is LONG; the
 # first pass at 44-64 read as daggers in the hand --, 2x2-pure, and a horizontal scanline
 # through its middle band crosses at least 8px of blade (the old ones crossed 2-4).
+#
+# D-060 (2026-12-11): each sword is now a vertical strip of square frames (its animation,
+# Content/Systems/WeaponAnimationSystem.cs). The size and the scanline are measured on frame 0;
+# the 2x2 rule on the whole strip.
 Add-Type -AssemblyName System.Drawing
 $swordFiles = @(Get-ChildItem $warrior -Filter *.png) + @(Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Boss") -Filter "Soulforged*.png") + @(Get-ChildItem $promo -Filter "BloodletterBlade.png")
 if ($swordFiles.Count -lt 21) { throw "Expected 21 sword sprites; found $($swordFiles.Count)." }
 foreach ($f in $swordFiles) {
     $img = [System.Drawing.Image]::FromFile($f.FullName); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()
     try {
-        if ($bmp.Width -lt 50 -or $bmp.Width -gt 84 -or $bmp.Height -lt 50 -or $bmp.Height -gt 84) { throw "$($f.BaseName) is $($bmp.Width)x$($bmp.Height); vanilla katanas run 50-80px (Katana 50, Muramasa 64, Breaker Blade 80) and ours 56-80." }
+        $fh = $bmp.Width
+        if ($bmp.Height % $fh -ne 0) { throw "$($f.BaseName) is $($bmp.Width)x$($bmp.Height): not a strip of square frames." }
+        if ($bmp.Width -lt 50 -or $bmp.Width -gt 84) { throw "$($f.BaseName)'s frame is $($bmp.Width)x$fh; vanilla katanas run 50-80px (Katana 50, Muramasa 64, Breaker Blade 80) and ours 56-80." }
         $runs = @()
-        for ($y = [int]($bmp.Height * 0.3); $y -lt [int]($bmp.Height * 0.7); $y++) {
+        for ($y = [int]($fh * 0.3); $y -lt [int]($fh * 0.7); $y++) {
             $run = 0; $best = 0
             for ($x = 0; $x -lt $bmp.Width; $x++) { if ($bmp.GetPixel($x, $y).A -gt 8) { $run++; if ($run -gt $best) { $best = $run } } else { $run = 0 } }
             if ($best -gt 0) { $runs += $best }

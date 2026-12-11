@@ -276,6 +276,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* es la escala de vanilla; a 1x se ve fuera de lugar.
 - **D-029** · 2026-09-10 · La forma de un ítem sale de su clase y su nombre; la paleta, de su
   material. *Por qué:* no mantener tablas a mano por cada ítem.
+  **Para las armas la reemplaza D-060 (2026-12-11).** Sigue valiendo para el resto (accesorios,
+  consumibles, materiales).
 - **D-030** · 2026-09-09 · Un sprite se mide contra arte real y el fallo se nombra antes de
   retocar. *Por qué:* los retoques a ojo no arreglaban nada.
 - **D-031** · 2026-09-17 · Dentro de una escalera de sets, cada set se distingue por su paleta.
@@ -368,6 +370,27 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 
   Los dibujos son de `tools/gen_bossloot.ps1`, a las medidas de vanilla. *Por qué:* el dueño:
   "haz el punto 2".
+- **D-060** · 2026-12-11 · **Cada arma tiene su propio diseño**, sacado de su nombre y de lo que
+  hace su mecánica, y **se mueve**:
+  - nada de "familias": ningún grupo de armas comparte forma ni motivo, ni siquiera uno de
+    Eternia. Antes, cada familia era una sola plantilla recoloreada (D-029);
+  - cada arma tiene una **animación** de unos 4 fotogramas, apilados en vertical en su PNG:
+    brilla o late en la mano, en el inventario y en el suelo (una gota que cae, un brillo que
+    sube, una runa que arde). La registra `Content/Systems/WeaponAnimationSystem.cs`, igual que
+    el alma de ExampleMod (`Main.RegisterItemAnimation` e `ItemID.Sets.AnimatesAsSoul`);
+  - el tamaño sigue cerca del de vanilla;
+  - se dibujan a mano en su script, con `tools/weapon-kit.ps1`: una rejilla en diagonal (a lo
+    largo y a lo ancho del arma), un contorno por fuera que toma el color del material que toca,
+    sombras frías y luces cálidas;
+  - se hace por familias: primero las espadas (`gen_swords.ps1`, 21); después armas de fuego y
+    arcos, bastones y libros, látigos e invocaciones, guanteletes, Guardian y promoción. Los
+    proyectiles y los impactos vienen después.
+
+  `WeaponAnimationSourceSmokeTest` mantiene de acuerdo la tabla y los PNG. *Por qué:* el dueño:
+  "quiero que sea muy visuales, que se sientan diferente al terraria normal y al calamity y que
+  su diseño se sienta unico"; "Quiero q todas las armas se sientan diferentes y tengan una
+  identidad propia y no se sienta como si fuera un grupo de armas". Aprobó la muestra de cuatro
+  espadas: "si me gusta, sigue con todas las armas".
 
 ## Técnica
 
@@ -425,3 +448,5 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
 - 2026-07-09 "Recursos como buff": descartada el mismo día (D-011).
 - 2026-07-14 "El Gunner es fuego rápido (Momentum)": lo reemplaza D-021.
 - D-055 (2026-12-10) "Los Prototipos son una urna": la reemplazan D-056 (el 01) y D-057 (el 02).
+- D-029 (2026-09-10), solo para las armas: "forma por clase y nombre, paleta por material" hacía
+  de cada familia una plantilla recoloreada; la reemplaza D-060.

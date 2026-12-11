@@ -14,14 +14,20 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 - **Las texturas de Re-Logic nunca entran al repo.** Vanilla se decodifica en
   `%TEMP%\eternia_vanilla` con `tools/xnbdump`. La hoja del revisor también va a `%TEMP%`.
 - Decisiones que mandan (`docs/DECISIONES.md`): D-028 escala, D-029 forma por clase y nombre +
-  paleta por material, D-030 medir y nombrar el fallo antes de retocar, D-031 escaleras por paleta.
+  paleta por material (salvo armas), D-030 medir y nombrar el fallo antes de retocar, D-031
+  escaleras por paleta, **D-060 cada arma con su propio diseño y su animación**.
+- **Armas (D-060):** cada una se dibuja a mano desde su nombre y su mecánica, sin plantilla
+  compartida, con `tools/weapon-kit.ps1` (rejilla en diagonal: `a` a lo largo del arma, `b` a lo
+  ancho; `+b` es el filo, `-b` el lomo con la luz). Lleva 4 frames apilados y una línea en la
+  tabla de `Content/Systems/WeaponAnimationSystem.cs`. Ojo: en PowerShell `'R'` y `'r'` son la
+  misma clave de una tabla, y `$W` y `$w` la misma variable.
 
 ## 2. Qué script dibuja qué
 
 | Arte | Script |
 |---|---|
 | Iconos de ítems (armas no espada, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
-| Espadas del Espadachín y sables | `gen_swords.ps1` |
+| Espadas del Espadachín y sables (21, animadas; D-060) | `gen_swords.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |
@@ -82,6 +88,10 @@ La cabecera de cada script explica sus propias reglas: léela antes de tocarlo.
 - Frames apilados en vertical (`Main.projFrames`). Invocaciones: 4 frames mirando a la derecha.
   Látigos: la disposición de vanilla (decision-log, 2026-09-11).
 - Cada frame cumple las mismas reglas; el contorno no debe parpadear entre frames.
+- **Armas animadas (D-060):** la tira va en el PNG del ítem (fotogramas cuadrados) y su línea
+  `(nombre, frames, ticks)` en `WeaponAnimationSystem.cs`. `WeaponAnimationSourceSmokeTest`
+  falla si un PNG de arma es una tira y no está en la tabla, o al revés. Para medir con
+  `sprite_check`, recorta antes el frame 0 a un PNG en `%TEMP%`.
 - **Proyectiles con frames:** en `gen_bolts.ps1`, `frames=N` y `draw={ param($g,$s,$f) ... }`.
   Cambia de un frame a otro con tablas cortas (`@(0,1,0,-1)[$f]`), no con dibujos distintos; el
   frame 0 suele ser el de antes. El código usa `Content/Projectiles/ProjectileFx.cs` (skill
