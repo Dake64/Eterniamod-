@@ -43,6 +43,58 @@ namespace Eternia.Content.Systems
             ("Exsanguinator", 4, 9),         // the barrel fills with blood
             ("SoulforgedSabre", 4, 8),       // the caged Soul pulses, the chain swings
             ("SoulforgedGreatsaber", 4, 8),  // a glint runs the gold seams
+
+            // tools/gen_guns.ps1 -- the Gunslinger
+            ("ScrapPistol", 4, 10),          // the loose wire sways
+            ("TwinDerringer", 4, 7),         // a glint runs each barrel in turn
+            ("RattlerSMG", 4, 8),            // the rattle shakes, venom drips from the fang
+            ("Chatterbox", 4, 6),            // the jaw chatters
+            ("Autoloader", 4, 7),            // the drum turns a shell to the chamber
+            ("MythrilRipper", 4, 8),         // the sight's lens breathes
+            ("Suppressor", 4, 8),            // the laser diode pulses and throws its beam
+            ("HellfireRepeater", 4, 7),      // lava runs the crack, flames lick the barrel
+            ("FrostSweeper", 4, 8),          // the muzzle's cold light glows, frost sparkles
+            ("ChlorophyteAutogun", 4, 9),    // the spore bulb breathes and lets a spore go
+            ("SpectralShredder", 4, 8),      // the soul flickers in its lantern, the cloth waves
+            ("VortexRipper", 4, 6),          // light turns round the four rings
+            ("TwinVortexSMG", 4, 7),         // the two cells light and fire in turn
+            ("StormMinigun", 4, 6),          // lightning crackles round the barrels
+            ("SingularityBarrage", 4, 6),    // the black hole's disc turns
+            ("TrainingPistol", 4, 10),       // the cylinder turns
+
+            // tools/gen_guns.ps1 -- the Ranger's lab prototypes
+            ("CoilPistol", 4, 7),            // current runs coil to coil
+            ("SparkCarbine", 4, 6),          // a spark jumps between the prongs
+            ("ElectromagneticRifle", 4, 7),  // the field wakes magnet by magnet, then all
+            ("ExperimentalPhotonRifle", 4, 6), // photons run the glass tube, the prism's colours turn
+            ("ExperimentalPlasmaShotgun", 4, 7), // the plasma canister bubbles
+            ("PulseLauncher", 4, 8),         // the racked rounds glow in turn
+            ("RailgunPrototype", 4, 8),      // the charge creeps between the open rails
+            ("TeslaRepeater", 4, 6),         // the sphere throws arcs
+            ("UnstablePlasmaCannon", 4, 9),  // the cracked window flickers, plasma drips
+
+            // tools/gen_guns.ps1 -- the Energy Gunner
+            ("BeamPistol", 4, 6),            // the beam runs down the spearhead
+            ("PhotonBlaster", 4, 7),         // light flows down the neck, the bell blazes
+            ("PulseSMG", 4, 5),              // the cooling fan spins
+            ("PlasmaCarbine", 4, 6),         // the heat-sink fins glow one by one
+            ("LaserRifle", 4, 6),            // light runs the ruby rod
+            ("IonRifle", 4, 8),              // the charge lamps fill, an ion circles
+            ("TeslaCannon", 4, 6),           // lightning leaps between the trident's prongs
+            ("ArcCannon", 4, 6),             // an arc climbs the Jacob's ladder
+            ("PlasmaShotgun", 4, 7),         // the five cells light down the row
+            ("FusionRifle", 4, 6),           // the caged core blazes, the barrel end glows
+            ("PulseAccelerator", 4, 5),      // light jumps ring to ring, ever closer
+            ("RailgunMkII", 4, 8),           // heat pulses between the rails
+            ("NovaCannon", 4, 7),            // the sun in the star flares
+            ("HyperBeam", 4, 5),             // the beam crackles down the lance
+            ("NeutronLauncher", 4, 7),       // the orb's light turns, a mote circles it
+            ("QuantumRifle", 4, 8),          // the ghost barrel is, flickers, is not
+            ("SingularityRifle", 4, 6),      // the light round the black hole turns
+            ("StellarRailgun", 4, 9),        // the constellation twinkles star by star
+            ("CelestialBeam", 4, 7),         // a star falls into the halo
+            ("AntimatterCannon", 4, 7),      // the drop turns itself inside out
+            ("EterniaReactorCannon", 4, 7),  // the twin cores pulse, light runs the barrels
         };
 
         public override void PostSetupContent()

@@ -62,7 +62,7 @@ function WOutline($g,$glow){
     $hit = ''; $shadow = $false
     foreach ($d in @(@(1,0,$false),@(0,1,$false),@(-1,0,$true),@(0,-1,$true))) { $nx = $x + $d[0]; $ny = $y + $d[1]
       if ($nx -ge 0 -and $ny -ge 0 -and $nx -lt $w -and $ny -lt $h) { $k = $g[$nx,$ny]
-        if ($k -ne '' -and -not ($glow -contains $k)) { if ($hit -eq '') { $hit = $k }; if ($d[2]) { $shadow = $true } } } }
+        if ($k -ne '' -and -not ($glow -ccontains $k)) { if ($hit -eq '') { $hit = $k }; if ($d[2]) { $shadow = $true } } } }
     if ($hit -ne '') { $o[$x,$y] = $(if ($shadow) { "O!:$hit" } else { "O:$hit" }) }
   } }
   return ,$o
@@ -76,20 +76,37 @@ function WMix($a,$b,$k){ return [System.Drawing.Color]::FromArgb(255,[int][Math]
 # that key exists). One rim per tone tripled the colour count for nothing. $ol remaps a key's
 # rim by hand: a pale highlight on a dark material (knapped obsidian's glassy edge) would
 # otherwise give that material a rim lighter than its body.
-function WRender($g,$pal,$dark,$ol=@{}){
+# $rim: how far a rim sinks toward $dark on the lit side and on the shadow side (the swords use the
+# two; the side-view guns one, since WShade already lights each part's top).
+function WRender($g,$pal,$dark,$ol=@{},$rim=@(0.68,0.80)){
   $w = $g.GetLength(0); $h = $g.GetLength(1); $bmp = New-Object System.Drawing.Bitmap ($w*2),($h*2)
-  $dk = WColor $dark; $cache = @{}
+  # Case-sensitive: 'pL' (a pump's lit top) and 'pl' (plasma) are two colours.
+  $dk = WColor $dark; $cache = New-Object 'System.Collections.Generic.Dictionary[string,System.Drawing.Color]' ([StringComparer]::Ordinal)
   for ($y=0;$y -lt $h;$y++){ for ($x=0;$x -lt $w;$x++){ $k = $g[$x,$y]; if ($k -eq '') { continue }
     if (-not $cache.ContainsKey($k)) {
       if ($k.StartsWith('O:') -or $k.StartsWith('O!:')) {
         $src = $k.Substring($k.IndexOf(':') + 1)
         if ($ol.ContainsKey($src)) { $src = $ol[$src] } else { $base = $src -creplace '(L|D|M|W|Hot|Lit)$', ''; if ($base -ne $src -and $pal.ContainsKey($base)) { $src = $base } }
         if (-not $pal.ContainsKey($src)) { throw "no colour for '$src'" }
-        $cache[$k] = WMix (WColor $pal[$src]) $dk $(if ($k.StartsWith('O!')) { 0.80 } else { 0.68 })
+        $cache[$k] = WMix (WColor $pal[$src]) $dk $(if ($k.StartsWith('O!')) { $rim[1] } else { $rim[0] })
       } else { if (-not $pal.ContainsKey($k)) { throw "no colour for '$k'" }; $cache[$k] = WColor $pal[$k] }
     }
     $c = $cache[$k]; $bmp.SetPixel($x*2,$y*2,$c); $bmp.SetPixel($x*2+1,$y*2,$c); $bmp.SetPixel($x*2,$y*2+1,$c); $bmp.SetPixel($x*2+1,$y*2+1,$c) } }
   return $bmp
+}
+# Near-twin colours become one: two tones $t or less apart on every channel read as one at 2x2 but
+# count as two, and a gun of eight materials made ~35 colours where vanilla's guns use 9-17. Done
+# over every frame of a sheet at once, so a colour maps the same way in each (nothing flickers);
+# the most used colour of a near-identical group stands for the rest.
+function WMerge($frames,$t){
+  $count = @{}
+  foreach ($b in $frames) { for ($y=0;$y -lt $b.Height;$y+=2){ for ($x=0;$x -lt $b.Width;$x+=2){ $c = $b.GetPixel($x,$y); if ($c.A -eq 0) { continue }; $k = $c.ToArgb(); if ($count.ContainsKey($k)) { $count[$k]++ } else { $count[$k] = 1 } } } }
+  $order = @($count.Keys | Sort-Object @{ Expression = { -$count[$_] } }, @{ Expression = { $_ } })
+  $reps = @(); $map = @{}
+  foreach ($k in $order) { $c = [System.Drawing.Color]::FromArgb($k); $hit = $null
+    foreach ($r in $reps) { if ([Math]::Max([Math]::Max([Math]::Abs($c.R - $r.R), [Math]::Abs($c.G - $r.G)), [Math]::Abs($c.B - $r.B)) -le $t) { $hit = $r; break } }
+    if ($hit) { $map[$k] = $hit } else { $reps += $c } }
+  foreach ($b in $frames) { for ($y=0;$y -lt $b.Height;$y++){ for ($x=0;$x -lt $b.Width;$x++){ $c = $b.GetPixel($x,$y); if ($c.A -eq 0) { continue }; $k = $c.ToArgb(); if ($map.ContainsKey($k)) { $b.SetPixel($x,$y,$map[$k]) } } } }
 }
 # Frames stacked top to bottom into one sheet (all the same size).
 function WStack($frames){
@@ -114,3 +131,46 @@ function WPreview($entries,$path,$zoom=3){
   }
   $gr.Dispose(); $o.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $o.Dispose()
 }
+
+# ---- Side-view weapons (guns, bows, staves): drawn in MATERIALS, then shaded ----
+# A side-view weapon lies flat, muzzle or head to the right. It is built from boxes, lines and
+# discs in art coordinates (the grid keeps a $script:WPad border for the outline). Each cell holds
+# a MATERIAL ('steel', 'wood'); WShade turns it into tones by the top light: the top row of every
+# part is lit ('steelL'), its bottom row shaded ('steelD'), the inside plain -- so each part reads
+# as its own lit piece. A '!key' is a fixed tone (a glow, a rivet, a glint) and is not shaded.
+# WTones fills in the L/D tones a palette leaves out, hue-shifted (lights warm, shadows cool).
+$script:WPad = 1
+function WB($g,$x0,$y0,$x1,$y1,$m){ for ($y=$y0;$y -le $y1;$y++){ for ($x=$x0;$x -le $x1;$x++){ WPut $g ($x + $script:WPad) ($y + $script:WPad) $m } } }
+function WP($g,$x,$y,$m){ WPut $g ($x + $script:WPad) ($y + $script:WPad) $m }
+function WL($g,$x0,$y0,$x1,$y1,$m){ WLine $g ($x0 + $script:WPad) ($y0 + $script:WPad) ($x1 + $script:WPad) ($y1 + $script:WPad) $m }
+# A disc or ring of radius r0..r1 round (cx, cy) in art coordinates (pixel centres tested). $m is a
+# material, or a scriptblock (dx, dy, r) -> material ('' leaves the cell alone).
+function WC($g,$cx,$cy,$r0,$r1,$m){
+  $p = $script:WPad
+  for ($y=0;$y -lt $g.GetLength(1);$y++){ for ($x=0;$x -lt $g.GetLength(0);$x++){
+    $dx = $x - $p + 0.5 - $cx; $dy = $y - $p + 0.5 - $cy; $r = [Math]::Sqrt($dx*$dx + $dy*$dy)
+    if ($r -ge $r0 -and $r -le $r1) { $k = $(if ($m -is [scriptblock]) { [string](& $m $dx $dy $r) } else { $m }); if ($k) { $g[$x,$y] = $k } } } }
+}
+function WShade($g){
+  $w = $g.GetLength(0); $h = $g.GetLength(1); $o = $g.Clone()
+  for ($y=0;$y -lt $h;$y++){ for ($x=0;$x -lt $w;$x++){ $m = $g[$x,$y]; if ($m -eq '') { continue }
+    if ($m.StartsWith('!')) { $o[$x,$y] = $m.Substring(1); continue }
+    $up = $(if ($y -gt 0) { $g[$x,($y-1)] } else { '' }); $dn = $(if ($y -lt $h - 1) { $g[$x,($y+1)] } else { '' })
+    if ($up -cne $m) { $o[$x,$y] = $m + 'L' } elseif ($dn -cne $m) { $o[$x,$y] = $m + 'D' } else { $o[$x,$y] = $m }
+  } }
+  return ,$o
+}
+# Palette -> a case-sensitive dictionary with every key's L and D tone ('cL' and 'cl' must not
+# meet: a PowerShell hashtable would treat them as one key).
+function WTones($pal,$lk=0.34,$dk=0.36){
+  $d = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
+  foreach ($k in $pal.Keys) { $d[$k] = $pal[$k] }
+  $warm = WColor 'FFF4E0'; $cool = WColor '1A1834'
+  foreach ($k in @($pal.Keys)) {
+    $c = WColor $pal[$k]
+    if (-not $d.ContainsKey($k + 'L')) { $l = WMix $c $warm $lk; $d[$k + 'L'] = '{0:X2}{1:X2}{2:X2}' -f $l.R, $l.G, $l.B }
+    if (-not $d.ContainsKey($k + 'D')) { $s = WMix $c $cool $dk; $d[$k + 'D'] = '{0:X2}{1:X2}{2:X2}' -f $s.R, $s.G, $s.B }
+  }
+  return ,$d
+}
+function WCopyPal($d){ return ,(New-Object 'System.Collections.Generic.Dictionary[string,string]' ($d, [StringComparer]::Ordinal)) }

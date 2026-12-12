@@ -11,7 +11,10 @@ $ErrorActionPreference = "Stop"
 #     of even height (2x2 art), and the frames really differ (it animates);
 #   - every weapon PNG at least three times as tall as it is wide (a strip) is listed -- the
 #     tallest still pictures, the bows and the totems, are exactly twice;
-#   - the ticks per frame stay in a sane range (4-16: faster flickers, slower reads as stuck).
+#   - the ticks per frame stay in a sane range (4-16: faster flickers, slower reads as stuck);
+#   - the weapon-kit generators (gen_swords.ps1, gen_guns.ps1...) and the table list the same
+#     weapons, and gen_items.ps1 leaves those to them. A gun strip is wider than it is tall, so
+#     only this keeps a gun from being drawn as frames but never registered.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $sysPath = Join-Path $repoRoot "Content\Systems\WeaponAnimationSystem.cs"
@@ -22,7 +25,7 @@ foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void 
 }
 
 $entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
-if ($entries.Count -lt 21) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords alone are animated." }
+if ($entries.Count -lt 67) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords and the 46 firearms alone are animated." }
 
 Add-Type -AssemblyName System.Drawing
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
@@ -61,7 +64,34 @@ foreach ($png in Get-ChildItem $weapons -Recurse -Filter *.png) {
 }
 
 if (-not (Test-Path (Join-Path $repoRoot "tools\weapon-kit.ps1"))) { throw "tools\weapon-kit.ps1 is missing; the weapons could not be regenerated." }
-$gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_swords.ps1")
-if ($gen -notmatch 'weapon-kit\.ps1') { throw "gen_swords.ps1 no longer draws with weapon-kit.ps1." }
+foreach ($g in 'gen_swords.ps1', 'gen_guns.ps1') {
+    $gp = Join-Path $repoRoot "tools\$g"
+    if (-not (Test-Path $gp)) { throw "tools\$g is missing; its weapons could not be regenerated." }
+    if ((Get-Content -Raw $gp) -notmatch '(?m)^\s*\.\s+.*weapon-kit\.ps1') { throw "$g no longer draws with weapon-kit.ps1." }
+}
+
+# The weapon-kit generators and the table name the same weapons: every @{ n='Name' ... } a generator
+# draws is animated (it draws 4 frames), every listed weapon comes from a generator, and where the
+# generator gives the ticks (t=) the table agrees. gen_items.ps1 skips those names, so two scripts
+# never fight over one PNG.
+$drawn = @{}
+foreach ($gp in Get-ChildItem (Join-Path $repoRoot "tools") -Filter 'gen_*.ps1') {
+    $gs = Get-Content -Raw $gp.FullName
+    if ($gs -notmatch '(?m)^\s*\.\s+.*weapon-kit\.ps1') { continue }
+    foreach ($m in [regex]::Matches($gs, "@\{\s*n='(\w+)'([^\r\n]*)")) {
+        $name = $m.Groups[1].Value
+        if ($drawn.ContainsKey($name)) { throw "$name is drawn by both $($drawn[$name]) and $($gp.Name)." }
+        $drawn[$name] = $gp.Name
+        if (-not $listed.ContainsKey($name)) { throw "$($gp.Name) draws $name as a strip of frames, but WeaponAnimationSystem does not list it." }
+        $t = [regex]::Match($m.Groups[2].Value, '\bt=(\d+)')
+        if ($t.Success) {
+            $row = [regex]::Match($src, '\("' + $name + '",\s*\d+,\s*(\d+)\)')
+            if ($row.Groups[1].Value -ne $t.Groups[1].Value) { throw "$name shows each frame for $($row.Groups[1].Value) ticks in WeaponAnimationSystem but t=$($t.Groups[1].Value) in $($gp.Name)." }
+        }
+    }
+}
+foreach ($name in $listed.Keys) { if (-not $drawn.ContainsKey($name)) { throw "WeaponAnimationSystem lists $name, but no weapon-kit generator draws it." } }
+$itemsGen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_items.ps1")
+if (-not $itemsGen.Contains("weapon-kit\.ps1") -or -not $itemsGen.Contains("`$skip += `$m.Groups[1].Value")) { throw "gen_items.ps1 no longer skips the weapons the weapon-kit generators draw: it would overwrite them." }
 
 Write-Host "Weapon animation source smoke test passed ($($entries.Count) animated weapons, table and strips in step)."

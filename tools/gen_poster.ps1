@@ -228,7 +228,11 @@ function LoadIcon($path, $frames){
   if ($frames -gt 1) { $c = $b.Clone((New-Object System.Drawing.Rectangle 0,0,$b.Width,([int]($b.Height/$frames))), $b.PixelFormat); $b.Dispose(); return $c }
   return $b
 }
-function WeaponFrames($wp){ if ($wp.Count -gt 3) { [int]$wp[3] } else { 1 } }
+# D-060: an animated weapon's PNG is a strip of frames, listed in WeaponAnimationSystem.cs;
+# the poster shows its frame 0.
+$animatedWeapons = @{}
+foreach ($m in [regex]::Matches((Get-Content -Raw (Join-Path $repoRoot "Content\Systems\WeaponAnimationSystem.cs")), '\("(\w+)",\s*(\d+),\s*\d+\)')) { $animatedWeapons[$m.Groups[1].Value] = [int]$m.Groups[2].Value }
+function WeaponFrames($wp){ if ($wp.Count -gt 3) { return [int]$wp[3] }; $n = Split-Path $wp[0] -Leaf; if ($animatedWeapons.ContainsKey($n)) { return $animatedWeapons[$n] }; return 1 }
 function WeaponPng($id){ if ($id.Contains('\')) { Join-Path $repoRoot "Content\Items\$id.png" } else { Join-Path $repoRoot (Join-Path $P.WeaponDir "$id.png") } }
 $bmp = New-Object System.Drawing.Bitmap $W,$H
 $g = [System.Drawing.Graphics]::FromImage($bmp)

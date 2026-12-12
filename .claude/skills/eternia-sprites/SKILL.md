@@ -20,14 +20,25 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
   compartida, con `tools/weapon-kit.ps1` (rejilla en diagonal: `a` a lo largo del arma, `b` a lo
   ancho; `+b` es el filo, `-b` el lomo con la luz). Lleva 4 frames apilados y una línea en la
   tabla de `Content/Systems/WeaponAnimationSystem.cs`. Ojo: en PowerShell `'R'` y `'r'` son la
-  misma clave de una tabla, y `$W` y `$w` la misma variable.
+  misma clave de una tabla, y `$W` y `$w` la misma variable; `-contains` y `-eq` tampoco
+  distinguen mayúsculas (usa `-ccontains`, `-ceq`, `-cne`).
+- **Armas de perfil** (pistolas, rifles, cañones; luego arcos y bastones): `gen_guns.ps1` las
+  dibuja por MATERIALES con cajas, líneas y discos (`WB`, `WL`, `WC`); `WShade` aclara la fila de
+  arriba de cada pieza y oscurece la de abajo; `'!clave'` es un tono fijo (brillo, remache).
+  `WTones` crea los tonos claro y oscuro de cada material; `WMerge` une los colores casi gemelos
+  (10 o menos por canal) en los 4 frames a la vez: sin él, un arma de 8 materiales daba ~35
+  colores contra los 9-17 de vanilla.
+- Un generador de armas con kit (`. weapon-kit.ps1` y entradas `@{ n='Nombre' ...}`) se adueña
+  de esos nombres: `gen_items.ps1` se los salta y `WeaponAnimationSourceSmokeTest` exige su
+  línea en la tabla, con los mismos ticks (`t=`).
 
 ## 2. Qué script dibuja qué
 
 | Arte | Script |
 |---|---|
-| Iconos de ítems (armas no espada, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
+| Iconos de ítems (armas sin generador propio, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
 | Espadas del Espadachín y sables (21, animadas; D-060) | `gen_swords.ps1` + `weapon-kit.ps1` |
+| Armas de fuego: Pistolero, prototipos del Ranger, Energy Gunner, Training Pistol (46, animadas) | `gen_guns.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |
@@ -155,6 +166,11 @@ juego. Las hojas de armadura son grandes y lentas: revísalas de una en una.
 - "Poco contraste" en proyectiles de energía: vanilla igual (Projectile_27 Water Bolt 0,19,
   Projectile_114 0,23, láseres Projectile_20/_84 0,43). Los nuestros (0,16-0,32) entran.
   PrototypeCore es una textura de resplandor suave a propósito.
+- "Poco contraste" en armas de fuego contra el Megashark (0,86): es el más brillante de vanilla.
+  Vanilla va de 0,42 (Onyx Blaster, Minishark) a 0,86; Clockwork 0,62, Vortex Beater 0,57,
+  Tactical Shotgun 0,52. Las nuestras (0,49 la Suppressor, negra mate; 0,52-0,80 el resto) entran.
+  Medido el 2026-12-12. Sueltos en Nova Cannon y Celestial Beam: el destello y la estrella que cae.
+  Contorno claro en Photon Blaster: la campana encendida.
 - Las capas `_Glow` y `_Back` (DakesSovereign) son superposiciones: no se miden como un ítem.
 - Cascos con cresta (Aetherium, Titanfist, Wardplate, Sunhawk, Duelist, Rampart): avisos
   marginales; tocar los contornos de `gen_armor` arriesga las 120 referencias. Se dejan.

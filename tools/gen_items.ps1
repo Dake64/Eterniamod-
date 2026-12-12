@@ -742,10 +742,10 @@ function ShapeFor($name,$base,$folder){
   $n=$name
   switch -regex ($folder) {
     'Ranger' {
-      # The Gunslinger's guns (2026-10-07) are drawn one by one (Shp-GunslingerGun). A gun that is not in
-      # its table yet is drawn by its FAMILY -- how it reads the weak points, GunnerGun.Family, read from
-      # the source -- not by its name: the Chatterbox and the Autoloader are shotguns, the Ripper a
-      # revolver, the Shredder and the Autogun rifles.
+      # Since 2026-12-12 every firearm is gen_guns.ps1's (D-060) and skipped above; what follows only
+      # draws a NEW gun until it gets its own design there. The Gunslinger's (2026-10-07) were drawn
+      # one by one (Shp-GunslingerGun); a gun not in that table is drawn by its FAMILY -- how it reads
+      # the weak points, GunnerGun.Family, read from the source -- not by its name.
       if ($base -eq 'GunnerGun' -and $GunslingerGunSizes.ContainsKey($n)) { $sz = $GunslingerGunSizes[$n]; return @{ s='gsgun'; w=$sz[0]; h=$sz[1] } }
       if ($base -eq 'GunnerGun' -and $script:gunFamily) {
         switch ($script:gunFamily) {
@@ -912,6 +912,12 @@ $liquids = @{ WarriorsBrew='C83030'; ArcanistsBrew='6A50E0'; HuntersBrew='3E9A3A
 $soulColours = @{ WarriorSoul=@('B01E2D','FF6A72','3A0808'); RangerSoul=@('3E9A3A','C9E08A','1A3A18'); MageSoul=@('4A50C8','C0C0FF','1E2060'); SummonerSoul=@('D08A28','F0E0C0','5A3A10'); EmptySoul=@('9A9AA4','E0E0E8','4A4A54'); DemonEyeSoul=@('C03040','FF8090','40080E'); EyeOfCthulhuSoul=@('C03040','FFFFFF','40080E'); KingSlimeSoul=@('4080E0','B0D8FF','183060'); ZombieSoul=@('6E8A5A','C0F090','2A3A20'); SoulAscension=@('F0A040','FFF0C0','7A4010'); SoulReforge=@('A060E0','F0E0FF','48207A') }
 
 $skip = @('SubclassLockedItem','SubclassLockHelper','EterniaAccessory','ClassSoulItem','EnemySoul','EterniaConsumable','TechMaterial','DroneComponent','ArcherBow','EnergyWeapon','GunnerGun','IEnergyWeapon','BeastStaff','DroneKit','LegionStaff','SpecializedGrimoire','SummonerWhip','CurseWeapon','ElementalStaff','BloodletterBlade','BeastWhip','FusionWhip','TechWhip')
+# The weapons with their own design (D-060) belong to the generators that dot-source the weapon kit
+# (gen_swords.ps1, gen_guns.ps1...): every @{ n='Name' ... } they list is theirs, not drawn here.
+foreach ($kitGen in (Get-ChildItem $PSScriptRoot -Filter 'gen_*.ps1')) {
+  $kitSrc = Get-Content -Raw $kitGen.FullName
+  if ($kitSrc -match '(?m)^\s*\.\s+.*weapon-kit\.ps1') { foreach ($m in [regex]::Matches($kitSrc, "@\{\s*n='(\w+)'")) { $skip += $m.Groups[1].Value } }
+}
 $folders = @('Weapons\Ranger','Weapons\Summoner','Weapons\Magic','Weapons\Fighter','Weapons\Guardian','Weapons\Promotion','Accessories','Accessories\Curses','Consumables','Materials','Souls','Bosses')
 
 $made=@(); $signatures=@{}; $count=0

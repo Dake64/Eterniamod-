@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada arma con su propio diseño y su animación: espadas y armas de fuego (D-060)
+
+- Objetivo: el dueño pidió que todas las armas "se sientan diferente al terraria normal y al
+  calamity", cada una con identidad propia y sin "grupos". Se hace familia por familia.
+- Archivos principales:
+  - `tools/weapon-kit.ps1` (nuevo): el kit de dibujo de las armas. Tiene la rejilla en diagonal de
+    las espadas y el dibujo de perfil por materiales (`WB`, `WL`, `WC`, `WShade`, `WTones`). Lleva
+    contorno selectivo por fuera, `WMerge` (une colores casi gemelos) y `WStack`/`WPreview`.
+  - `tools/gen_swords.ps1` (reescrito, commit `fb618cd`): 21 espadas.
+  - `tools/gen_guns.ps1` (nuevo): 46 armas de fuego (Pistolero + Training Pistol, 9 prototipos del
+    Ranger, 21 del Energy Gunner).
+  - `Content/Systems/WeaponAnimationSystem.cs` (nuevo): la tabla de armas animadas;
+    `Main.RegisterItemAnimation` + `ItemID.Sets.AnimatesAsSoul`, como el alma de ExampleMod.
+  - `tools/gen_items.ps1`: se salta los nombres que dibuja un generador con el kit.
+  - `tools/gen_poster.ps1`: toma de la tabla cuántos frames tiene cada arma.
+  - `tests/WeaponAnimationSourceSmokeTest.ps1` (nuevo): tabla, PNG y generadores de acuerdo, con
+    los mismos ticks. `SwordSpriteSourceSmokeTest` mide el frame 0.
+- Cambios:
+  - Cada arma tiene 4 frames y algo se mueve en la mano, en el inventario y en el suelo.
+  - Antes, 30 de las 46 armas de fuego eran 4 plantillas recoloreadas.
+  - De paso: `WRender` y `WOutline` confundían mayúsculas (`pL` con `pl`).
+- Verificación:
+  - compila y pasan las 202 pruebas; los generadores son deterministas (dos pasadas, mismos PNG);
+  - `sprite_check` sobre el frame 0 contra su par de vanilla: sin avisos de color; el contraste
+    entra en el rango de vanilla (0,42-0,86);
+  - no se probó dentro del juego.
+- Pendientes/riesgos:
+  - faltan los arcos, la magia, el Invocador, el Fighter, el Guardian y la promoción;
+  - después, los proyectiles y los impactos;
+  - el CHANGELOG para jugadores irá al abrir la 0.11.
+
 ## 2026-12-11 - Los Prototipos sueltan bolsa, máscara, trofeo y reliquia (D-059)
 
 - Objetivo: que los dos jefes suelten lo que suelta un jefe de vanilla (punto 2).

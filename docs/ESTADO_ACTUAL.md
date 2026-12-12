@@ -22,7 +22,7 @@
 ## Qué funciona (comprobado 2026-12-04; cifras al día el 2026-12-06)
 
 - **Compila** con el tModLoader actualizado (2026.10.3.1), sin avisos ni errores.
-- **Las 202 pruebas automáticas pasan** (2026-12-11). Ojo: revisan el código, no el juego.
+- **Las 202 pruebas automáticas pasan** (2026-12-12). Ojo: revisan el código, no el juego.
 - **12 subclases terminadas** (lista oficial en `Content/Progression/ReleaseState.cs`): Swordsman,
   Fighter, Guardian, Infinity Mage, Cursed Mage, Elementalist, Archer, Gunslinger, Energy Gunner,
   Advanced Summoner, Beast Tamer y Tech Summoner (estas cuatro, en la 0.10 sin publicar y sin jugar). Cada una tiene
@@ -81,15 +81,28 @@ Lo siguiente es, por este orden:
 armas y sus animaciones: "que se sientan diferente al terraria normal y al calamity", cada una
 con identidad propia y sin "grupos". Aprobó una muestra de 4 espadas ("si me gusta, sigue con
 todas las armas").
-- **Hecho, sin commit y sin jugar:** las **21 espadas** (`tools/gen_swords.ps1` reescrito con
-  `tools/weapon-kit.ps1`), cada una con su diseño y una animación de 4 fotogramas (una gota de
-  sangre que cae, un brillo que sube hasta la punta, el frasco que se llena...). El código:
-  `Content/Systems/WeaponAnimationSystem.cs` (la tabla de armas animadas). Pruebas:
-  `SwordSpriteSourceSmokeTest` mide el fotograma 0 y la nueva `WeaponAnimationSourceSmokeTest`
-  mantiene de acuerdo la tabla y los PNG. Compila; 202/202 pruebas.
-- **Siguiente familia:** armas de fuego y arcos (Ranger, 64 PNG); luego bastones y libros (Magic,
+- **Hecho y guardado, sin jugar:** las **21 espadas** (`fb618cd`; `tools/gen_swords.ps1`
+  reescrito con `tools/weapon-kit.ps1`), cada una con su diseño y una animación de 4 fotogramas
+  (una gota de sangre que cae, un brillo que sube hasta la punta, el frasco que se llena...). El
+  código: `Content/Systems/WeaponAnimationSystem.cs` (la tabla de armas animadas).
+- **Hecho y guardado, sin jugar (2026-12-12):** las **46 armas de fuego** (`tools/gen_guns.ps1`,
+  nuevo): las 15 del Pistolero y su Training Pistol, los 9 prototipos del Ranger y las 21 del Energy
+  Gunner. Antes 30 eran 4 plantillas recoloreadas (los rifles Laser, Ion y Quantum eran el mismo
+  dibujo). Ahora cada una tiene su diseño y se mueve: el cascabel de la Rattler suena, la mandíbula
+  de la Chatterbox castañetea, el tambor de la Autoloader gira, un agujero negro gira en la
+  Singularity Barrage, la carga avanza entre los rieles abiertos del Railgun Prototype, una
+  estrella cae en el halo de la Celestial Beam... El kit ganó `WB/WL/WC` (dibujo de perfil por
+  materiales), `WShade`, `WTones` y `WMerge` (une colores casi gemelos: de ~35 a 7-26 colores,
+  como vanilla). `gen_items.ps1` se salta lo que dibuja un generador con kit, y
+  `WeaponAnimationSourceSmokeTest` exige que generador y tabla nombren las mismas armas con los
+  mismos ticks. Arreglado de paso: `WRender` confundía `pL` con `pl` (las mayúsculas). Revisor:
+  sin avisos de color; el contraste entra en el rango de vanilla (0,42-0,86). Compila; 202/202.
+- **Siguiente familia:** los arcos (19, con `WB/WL/WC`); luego bastones y libros (Magic,
   40), látigos e invocaciones (Summoner, 49), guanteletes (Fighter, 26), Guardian (13) y
   promoción (13). Los proyectiles y los impactos, después.
+- **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun` y
+  `$GunslingerGunSizes`. ¿Se borran? `Shp-Gun` aún dibuja la Nullsteel Repeater (con la plantilla
+  de rifle) hasta que se hagan los arcos; después quedará sin uso también.
 - Instalada la skill pública **codixel** (`%USERPROFILE%\.claude\skills\codixel`, MIT): solo se
   usan sus principios de estilo; su flujo de "pedir una imagen de referencia" choca con D-028
   y manda la `eternia-sprites` (D-049).
