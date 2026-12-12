@@ -391,6 +391,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   su diseño se sienta unico"; "Quiero q todas las armas se sientan diferentes y tengan una
   identidad propia y no se sienta como si fuera un grupo de armas". Aprobó la muestra de cuatro
   espadas: "si me gusta, sigue con todas las armas".
+- **D-061** · 2026-12-12 · **Los textos para jugadores solo nombran las subclases terminadas**
+  (las de `ReleaseState.FinishedSubclasses`, D-039). Las demás (hoy Berserker, Stunner, Yoyo
+  Master, Necromancer, Arcane Bard y Virtuoso) son para versiones futuras: ni la descripción del
+  mod, ni la del Workshop, ni `changelog.txt` las nombran ni las cuentan ("Twelve subclasses");
+  IN PROGRESS solo dice que vienen más. Cuando una se termina, entra en la lista y en los textos.
+  `ReleaseStateSourceSmokeTest` lo vigila. *Por qué:* el dueño: "quiero que quites las subclases
+  que no están en el juego… no quiero que las muestres porque esas subclases son pa futuro".
 
 ## Técnica
 

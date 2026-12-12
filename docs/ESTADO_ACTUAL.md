@@ -32,6 +32,10 @@
   Advanced Summoner, Beast Tamer y Tech Summoner (estas cuatro, en la 0.10 sin publicar y sin jugar). Cada una tiene
   mecánica, habilidad en la Q, rama completa del árbol, escalera de armaduras, familia de
   accesorios y arsenal balanceado contra vanilla.
+- **Las otras 6 (Berserker, Stunner, Yoyo Master, Necromancer, Arcane Bard, Virtuoso) son para
+  versiones futuras** (D-061, 2026-12-12): las dos descripciones y `changelog.txt`
+  ya no las nombran ni las cuentan (dicen "Twelve subclasses" y que vienen más). OJO: dentro del
+  juego siguen existiendo; un alma que alimente su rama aún asciende a una de ellas en el Muro.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
@@ -157,7 +161,7 @@ todas las armas").
   (`_Punch`) no se tocaron (proyectiles, después). Tabla: 191 armas animadas. Compila; 202/202.
   Revisor (primer fotograma, contra Bladed Glove, Fetid Baghnakhs y Power Glove): sin avisos de
   tamaño, color ni contraste; solo partículas sueltas (esporas, motas), estilo conocido.
-- **Hecho y guardado, sin jugar (2026-12-12):** los **13 escudos del Guardian**
+- **Hecho y guardado (`c1250aa`), sin jugar (2026-12-12):** los **13 escudos del Guardian**
   (`tools/gen_shields.ps1`, nuevo). Ya tenían 13 siluetas desde septiembre, pero medían 8x11 píxeles
   de arte (los de vanilla, 14-15 x 14-19), con sombreado de almohada y quietos. Ahora, las mismas
   13 formas al tamaño de vanilla y dibujadas como vanilla dibuja un escudo de frente (borde de

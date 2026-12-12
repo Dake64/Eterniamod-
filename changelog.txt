@@ -45,7 +45,7 @@
 - FIX: drone kits and legion staves counted your summon damage bonuses twice (+50% summon damage
   made a drone or a legionnaire hit 2.25x).
 - TWELVE EFFECTS THAT DID NOTHING TO FOES NOW WORK (the icon showed and nothing happened): the
-  Glacial Shield's aura and the Virtuoso's Re-Mi-Re slow; the Frostpiercer chills and its Perfect
+  Glacial Shield's aura slows; the Frostpiercer chills and its Perfect
   Shot freezes; the Beast Tamer's combat whips (the Alpha's Lash too) open a real wound; the Tesla
   and Omega drones and the Omega whip electrify; the Construct slows and the Sentinel electrifies.
   A vanilla whip's tag now counts on the drones' bolts.
@@ -53,8 +53,6 @@
   Resonant Crossbow, the Energy Sidearm, the Impact Mace, the Rage Cleaver, the Practice Yoyo and
   the Arcane Focus): each shows its own now, and the Training Pistol is redrawn as a service
   revolver.
-- The Yoyo Master's "Weakpoint Detection" node is now TAUT STRING (weak points are the
-  Gunslinger's); a save that bought it keeps it.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

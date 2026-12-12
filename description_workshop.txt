@@ -6,13 +6,10 @@ Core loop:
 - Spend stat points and passive points to shape your build.
 - After the Wall of Flesh, your dominant passive affinity decides your promotion.
 
-Eighteen subclasses, each with its own mechanic and arsenal:
-- Warrior: Swordsman (Crimson Trail), Fighter (Combo), Guardian (the Aura), Berserker (Rage),
-  Stunner (Impact), Yoyo Master (the String).
-- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Infinity Mage (Overflow), Necromancer
-  (Reserved Life), Arcane Bard (the Refrain).
-- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunslinger (the weak points),
-  Virtuoso (the Volley).
+Twelve subclasses, each with its own mechanic and arsenal:
+- Warrior: Swordsman (Crimson Trail), Fighter (Combo), Guardian (the Aura).
+- Mage: Elementalist (Affinity), Cursed Mage (Corruption), Infinity Mage (Overflow).
+- Ranger: Energy Gunner (Temperature), Archer (Concentration), Gunslinger (the weak points).
 - Summoner: Beast Tamer (taming), Advanced Summoner (the Ascension), Tech Summoner (ASSEMBLE).
 
 More than progression:
@@ -72,10 +69,8 @@ STATE OF THE MOD (0.10) -- what works, honestly
   Warrior Soul (the Bleed, Combo or Defense branch), a Mage Soul (the Infinity, Curse or
   Elemental branch), a Ranger Soul (the Bow, Gun or Energy branch) or a Summoner Soul (the
   Fusion, Beast or Tech branch).
-- IN PROGRESS: every other subclass -- Berserker, Stunner, Yoyo Master, Necromancer,
-  Arcane Bard, Virtuoso. They load and play, but they are
-  unfinished and not balance-tested, and they will change; the Eternal tells you when your soul
-  leans toward one.
+- IN PROGRESS: more subclasses, for future versions. They are unfinished and not balance-tested,
+  and the Eternal tells you when your soul leans toward one.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
