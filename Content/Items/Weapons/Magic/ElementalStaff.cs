@@ -52,9 +52,14 @@ namespace Eternia.Content.Items.Weapons.Magic
         private int cycle = -1;
         private int casts;
 
+        // Held as a staff: the game turns the sprite 45 degrees to aim, so a staff drawn on the
+        // diagonal points at the cursor. A tome is not one (2026-12-12, D-060): its sprite is
+        // vanilla's diamond and is held as drawn, like the Water Bolt.
+        protected virtual bool HeldAsStaff => true;
+
         public override void SetStaticDefaults()
         {
-            Item.staff[Type] = true;
+            Item.staff[Type] = HeldAsStaff;
         }
 
         protected void SetElementalDefaults(

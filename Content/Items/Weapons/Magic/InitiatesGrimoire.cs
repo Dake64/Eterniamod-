@@ -13,6 +13,7 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int EnergyCost => 3;
         protected override int RefundOnHit => 2;
         public override int Signature => CurseSignatures.Hex;
+        protected override bool HeldAsStaff => false; // a tome, held as drawn (D-060)
 
         public override void SetDefaults() =>
             SetCurseDefaults(10, 22, ItemRarityID.White);

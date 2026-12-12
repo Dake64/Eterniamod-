@@ -13,6 +13,8 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Hellfire;
 
+        protected override bool HeldAsStaff => false; // a tome, held as drawn (D-060)
+
         public override void SetDefaults() =>
             SetElementalDefaults(46, 28, 9, ItemRarityID.Orange);
 

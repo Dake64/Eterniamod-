@@ -28,73 +28,8 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 $magic = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 $mages = @()
 
-# ---- helpers (art coordinates; WP adds the outline pad). Parameter names carry a prefix because a
-# design's scriptblock runs inside them and would see their variables (PowerShell scopes by call).
-
-# A shaft on the 45-degree diagonal from its butt (x0, y0), $len steps up-right, $th 1 or 2 wide:
-# the upper-left pixel lit ('mL'), the lower-right one shaded ('mD'); one pixel wide, plain.
-function MShaft($g, $msX, $msY, $msLen, $msTh, $msM) {
-  for ($msI = 0; $msI -lt $msLen; $msI++) {
-    if ($msTh -eq 1) { WP $g ($msX + $msI) ($msY - $msI) ('!' + $msM) }
-    else { WP $g ($msX + $msI) ($msY - $msI) ('!' + $msM + 'L'); WP $g ($msX + $msI + 1) ($msY - $msI) ('!' + $msM + 'D') }
-  }
-}
-# A staff: the shaft, with a band of $band at each step in $bands.
-function MStaff($g, $mtX, $mtY, $mtLen, $mtM, $mtBand, $mtBands) {
-  MShaft $g $mtX $mtY $mtLen 2 $mtM
-  foreach ($mtK in $mtBands) { MShaft $g ($mtX + $mtK) ($mtY - $mtK) 1 2 $mtBand }
-}
-# A diamond round pixel (cx, cy): u = dx - dy runs along the up-right edges, v = dx + dy along the
-# down-right ones; inside when |u| <= A and |v| <= B. $fn: a key, or a scriptblock (u, v) -> key.
-function MDia($g, $mdCx, $mdCy, $mdA, $mdB, $mdFn) {
-  $mdR = $mdA + $mdB
-  for ($mdY = -$mdR; $mdY -le $mdR; $mdY++) { for ($mdX = -$mdR; $mdX -le $mdR; $mdX++) {
-    $mdU = $mdX - $mdY; $mdV = $mdX + $mdY
-    if ([Math]::Abs($mdU) -le $mdA -and [Math]::Abs($mdV) -le $mdB) {
-      $mdK = $(if ($mdFn -is [scriptblock]) { [string](& $mdFn $mdU $mdV) } else { $mdFn })
-      if ($mdK) { WP $g ($mdCx + $mdX) ($mdCy + $mdY) $mdK }
-    }
-  } }
-}
-# A closed tome as vanilla draws one: the diamond cover over the page block (paper, then its
-# shadow, showing as two rows along the lower edges) over the back cover. The cover's outer
-# lattice line is its trim (one pixel, a 45-degree step like vanilla's): lit on the upper-left
-# edge, shaded on the lower-right one. (Two lines of trim left the cover a small diamond in a
-# frame, 2026-12-12.)
-function MBook($g, $mbCx, $mbCy, $mbA, $mbB, $mbCover, $mbTrim) {
-  MDia $g $mbCx ($mbCy + 3) $mbA $mbB ('!' + $mbCover + 'D')
-  MDia $g $mbCx ($mbCy + 2) $mbA $mbB '!pgS'
-  MDia $g $mbCx ($mbCy + 1) $mbA $mbB '!pg'
-  MDia $g $mbCx $mbCy $mbA $mbB { param($u, $v) if ($v -le -$mbB) { '!' + $mbTrim + 'L' } elseif ($v -ge $mbB) { '!' + $mbTrim + 'D' } elseif ([Math]::Abs($u) -ge $mbA) { '!' + $mbTrim } else { '!' + $mbCover } }
-}
-# A pointed shard (a long rhombus) round (cx, cy) along the 45-degree axis: |u|/A + |v|/B <= 1,
-# its upper-left face lit, its lower-right face shaded.
-function MShard($g, $msCx, $msCy, $msA, $msB, $msM) {
-  MDia $g $msCx $msCy $msA $msB { param($u, $v) if ([Math]::Abs($u) / $msA + [Math]::Abs($v) / $msB -gt 1.0001) { '' } elseif ($v -lt 0) { '!' + $msM + 'L' } elseif ($v -gt 0) { '!' + $msM + 'D' } else { '!' + $msM } }
-}
-# Claws gripping an orb: one short tine per angle, from radius r0 out to r1.
-function MClaws($g, $mwCx, $mwCy, $mwR0, $mwR1, $mwAngles, $mwK) {
-  foreach ($mwA in $mwAngles) { $mwP = MAt $mwCx $mwCy $mwR0 $mwA; $mwQ = MAt $mwCx $mwCy $mwR1 $mwA; WL $g $mwP[0] $mwP[1] $mwQ[0] $mwQ[1] $mwK }
-}
-# A cut gem or a glass ball: a disc lit on its upper-left, shaded round its lower-right rim.
-function MGem($g, $mgCx, $mgCy, $mgR, $mgM) {
-  WC $g $mgCx $mgCy 0 $mgR { param($dx, $dy, $r) if (($dx + $dy) -gt 0.35 * $mgR -and $r -gt $mgR - 1.1) { '!' + $mgM + 'D' } elseif (($dx + $dy) -lt -0.5 * $mgR) { '!' + $mgM + 'L' } else { '!' + $mgM } }
-}
-# Rows of characters from (x0, y0); '.' leaves the pixel alone. $map: char -> key (a PowerShell
-# hashtable: 'a' and 'A' are one key).
-function MStamp($g, $mpX, $mpY, $mpRows, $mpMap) {
-  for ($mpR = 0; $mpR -lt $mpRows.Count; $mpR++) { $mpRow = $mpRows[$mpR]; for ($mpC = 0; $mpC -lt $mpRow.Length; $mpC++) { $mpCh = [string]$mpRow[$mpC]; if ($mpCh -ne '.') { WP $g ($mpX + $mpC) ($mpY + $mpR) $mpMap[$mpCh] } } }
-}
-# The pixel at radius r, angle a (radians; y grows down) from the point (cx, cy).
-function MAt($maCx, $maCy, $maR, $maA) { return @([int][Math]::Floor($maCx + $maR * [Math]::Cos($maA)), [int][Math]::Floor($maCy + $maR * [Math]::Sin($maA))) }
-function MPol($g, $mlCx, $mlCy, $mlR, $mlA, $mlK) { $mlP = MAt $mlCx $mlCy $mlR $mlA; WP $g $mlP[0] $mlP[1] $mlK }
-# The part of a ring r0..r1 round (cx, cy) whose angle lies between a0 and a1 (radians, y down:
-# 0 = right, pi/2 = down, pi = left; a0 < a1, both may pass 2*pi). $k: a key, or a scriptblock
-# (dx, dy, r) -> key, as WC's.
-function MArc($g, $mcCx, $mcCy, $mcR0, $mcR1, $mcA0, $mcA1, $mcK) {
-  WC $g $mcCx $mcCy $mcR0 $mcR1 { param($dx, $dy, $r) $an = [Math]::Atan2($dy, $dx); while ($an -lt $mcA0) { $an += 2 * [Math]::PI }
-    if ($an -gt $mcA1) { '' } elseif ($mcK -is [scriptblock]) { & $mcK $dx $dy $r } else { $mcK } }
-}
+# ---- helpers: MShaft, MStaff, MDia, MBook, MShard, MClaws, MGem, MStamp, MAt, MPol and MArc live in
+# weapon-kit.ps1 (the Summoner's weapons use them too).
 
 # ================================ THE CURSED MAGE ================================
 

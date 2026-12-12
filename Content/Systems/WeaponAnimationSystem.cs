@@ -161,6 +161,58 @@ namespace Eternia.Content.Systems
             ("HeartOfGaia", 4, 8),           // the world turns, clouds drift over it
             ("ReveniteScepter", 4, 8),       // the red crystal pulses
             ("NullsteelScepter", 4, 8),      // the void swells and draws in
+
+            // tools/gen_summon_items.ps1 -- the Summoner's: whips, grimoires, drone kits, legion standards,
+            // the old pack's keepsakes and the Tamer's Whistle
+            ("TrainingWhip", 4, 9),            // the rope sways, its knot swinging
+            ("LeatherLash", 4, 8),             // the coil sways, the popper flicks
+            ("ThornLash", 4, 8),               // a wave runs down the vine, its leaves stir
+            ("BloodfangWhip", 4, 8),           // the sinew sways, a drop falls off the fang
+            ("MoltenLash", 4, 7),              // heat runs down the looped chain
+            ("ReveniteLash", 4, 8),            // its red stones wake one by one
+            ("NullsteelLash", 4, 7),           // a light runs down the void beads
+            ("BeastcallerWhip", 4, 9),         // the hide sways, its fur stirs
+            ("FeralLash", 4, 8),               // the striped lash sways in its curl
+            ("SavageLash", 4, 7),              // the jaw snaps shut and opens, poison drips
+            ("AlphasLash", 4, 6),              // sunfire flares round the claw
+            ("FusionLash", 4, 6),              // beads of light pulse down the lash
+            ("LegionLash", 4, 7),              // a glint runs up the blade
+            ("CircuitLash", 4, 6),             // cyan light runs down the cable to the node
+            ("OmegaLash", 4, 5),               // light races down the cable, the prongs arc
+            ("WildmendLash", 4, 9),            // the bloom opens and closes
+            ("GrimoireOfDeath", 4, 8),         // a soul rises off the skull
+            ("BeginnerNecromancyBook", 4, 10), // a little skull bobs up out of the gutter
+            ("ArcaneGrimoire", 4, 8),          // a mote runs round the floating runes
+            ("CommanderGrimoire", 4, 9),       // the quill sways
+            ("DeadKingGrimoire", 4, 9),        // the crown floats, its jewel catches the light
+            ("LichGrimoire", 4, 8),            // drops of life are drawn up into the phylactery
+            ("PlagueGrimoire", 4, 6),          // flies circle the book
+            ("SacrificeGrimoire", 4, 8),       // blood runs off the pierced heart
+            ("SwarmGrimoire", 4, 6),           // tiny bats wheel over the pages
+            ("TitanGrimoire", 4, 9),           // the skull's jaw drops and shuts
+            ("VoidGrimoire", 4, 7),            // the eye looks about, shadowflame licks
+            ("WarGrimoire", 4, 8),             // a glint runs up the blade
+            ("ScoutDroneKit", 4, 5),           // rotors spin, the camera blinks
+            ("RepeaterDroneKit", 4, 4),        // rotors spin, the barrels flash by turns
+            ("TeslaDroneKit", 4, 5),           // rotors spin, a spark jumps the prongs
+            ("PlasmaDroneKit", 4, 6),          // rotors spin, the core heats, the cannon fires
+            ("RailDroneKit", 4, 5),            // rotors spin, a charge slides down the rails
+            ("MissileDroneKit", 4, 6),         // rotors spin, a missile launches
+            ("OmegaDroneKit", 4, 5),           // rotors spin, the cannon's core charges
+            ("WispLantern", 4, 9),             // the lantern sways, the wisp flickers
+            ("SpiritBanner", 4, 8),            // the ghost banner ripples
+            ("ConstructCore", 4, 9),           // the cube floats, its rune pulses
+            ("FusionMatrix", 4, 6),            // two cores circle each other
+            ("SentinelBeacon", 4, 5),          // sparks jump off the lamp
+            ("PhantomReliquary", 4, 7),        // the phantom lance hovers and flickers
+            ("SingularityCore", 4, 6),         // the black sun's rays flicker, a point runs round its rim
+            ("WolfFangTotem", 4, 12),          // the eyes glow faintly
+            ("BoarhideTotem", 4, 12),          // the eyes glow faintly
+            ("RaptorTalon", 4, 12),            // the amber stone glows faintly
+            ("UrsineTotem", 4, 12),            // the eyes glow faintly
+            ("SabertoothFang", 4, 12),         // the eyes glow faintly
+            ("Wyrmcaller", 4, 12),             // the eyes glow faintly
+            ("TamerWhistle", 4, 8),            // a note rises from the window
         };
 
         public override void PostSetupContent()

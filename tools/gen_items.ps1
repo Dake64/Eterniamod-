@@ -771,6 +771,8 @@ function ShapeFor($name,$base,$folder){
       return @{ s='gun'; k='rifle'; w=22; h=9 }
     }
     'Summoner' {
+      # Since 2026-12-12 every Summoner weapon (whips, grimoires, drone kits, standards, totems, the
+      # Whistle) is gen_summon_items.ps1's (D-060) and skipped above; this only draws a NEW one.
       if ($base -eq 'SummonerWhip' -or $n -match 'Lash|Whip') { return @{ s='whip'; w=20; h=20 } }
       if ($base -eq 'SpecializedGrimoire' -or $n -match 'Grimoire|Book') { return @{ s='book'; w=12; h=14 } }
       if ($n -match 'Whistle') { return @{ s='whistle'; w=16; h=12 } }   # the Tamer's Whistle (D-053)

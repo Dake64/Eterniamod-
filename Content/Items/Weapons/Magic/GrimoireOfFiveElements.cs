@@ -14,6 +14,8 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Fourfold;
 
+        protected override bool HeldAsStaff => false; // a tome, held as drawn (D-060)
+
         public override void SetDefaults() =>
             SetElementalDefaults(95, 22, 14, ItemRarityID.Cyan);
 

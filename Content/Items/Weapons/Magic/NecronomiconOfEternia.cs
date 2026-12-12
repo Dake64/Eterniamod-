@@ -14,6 +14,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     {
         public override int EnergyCost => 18;
         public override int Signature => CurseSignatures.Necro;
+        protected override bool HeldAsStaff => false; // a tome, held as drawn (D-060)
         public override float BurstMultiplier => 1.15f;
 
         protected override float CorruptionDamageMultiplier(int corruption) =>

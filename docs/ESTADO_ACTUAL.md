@@ -119,13 +119,31 @@ todas las armas").
   fénix bate las alas, el mundo gira dentro del Heart of Gaia...). Tabla: 129 armas animadas.
   Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni color; los únicos avisos
   son brillos sin contorno y chispas sueltas (estilo conocido).
-- **Duda para el dueño (no tocada):** el Cursed Mage y el Elementalist marcan TODAS sus armas
-  como bastón (`Item.staff`), también los tomos: en la mano el juego gira el rombo 45° y el libro
-  sale como un cuadrado inclinado. Los tomos de vanilla no son bastón. Arreglo posible: en los 9
-  tomos de esas dos clases, `Item.staff[Type] = false`. Solo cambia cómo se ve en la mano.
-- **Siguiente familia:** látigos e invocaciones (Summoner, 49), guanteletes (Fighter, 26),
-  Guardian (13) y lo que queda de promoción (ArcaneFocus, ImpactMace, InfinityTome, PracticeYoyo,
-  RageCleaver). Los proyectiles y los impactos, después.
+- **Hecho, SIN GUARDAR, sin jugar (2026-12-12):** los **9 tomos** del Cursed Mage y del
+  Elementalist ya no se empuñan como bastón (el dueño: "arregla los libros"): `CurseWeapon` y
+  `ElementalStaff` tienen `HeldAsStaff` (true por defecto) y cada tomo lo pone en false, así el
+  juego no gira 45° su rombo en la mano (como el Water Bolt). Los bastones siguen igual.
+- **Hecho, SIN GUARDAR, sin jugar (2026-12-12):** las **49 armas del Invocador**
+  (`tools/gen_summon_items.ps1`, nuevo; los ayudantes `MShaft`, `MBook`, `MDia`... pasaron de
+  `gen_magic.ps1` a `weapon-kit.ps1`, con los mismos PNG de magia). Antes eran 5 plantillas (un
+  mismo látigo con gancho recoloreado 16 veces, un libro de pie con cara, una caja gris). Ahora:
+  - **16 látigos** en diagonal como los de vanilla, cada uno con SU forma (8 curvas y sus 8
+    espejos) y el aspecto de su proyectil; una onda recorre la tralla y la punta hace algo (cae una
+    gota del colmillo del Bloodfang, la mandíbula del Savage se cierra, la flor del Wildmend se abre).
+  - **12 grimorios** ABIERTOS (se usan en alto): algo sale de las páginas (un alma, una calavera
+    pequeña, un círculo de runas, la corona del Rey Muerto, gotas de vida hacia la filacteria,
+    moscas, sangre del corazón apuñalado, murciélagos, el ojo del Vacío, dos espadas cruzadas).
+  - **7 kits de dron** vistos desde arriba (cuatro rotores que giran; de lado parecían mesas), cada
+    uno con su cuerpo y su arma.
+  - **7 estandartes de la legión** de pie (farol con fuego fatuo, estandarte fantasma, cubo de
+    piedra que flota, rombo con dos núcleos, faro con chispas, relicario con lanza, sol negro).
+  - **6 recuerdos de la manada** (cabezas talladas y la garra del raptor) y el **silbato**.
+  Tabla: 178 armas animadas. Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni
+  color; quedan "contorno claro" en lo que brilla (Legion Lash, Void Grimoire) y un murciélago
+  suelto del Swarm Grimoire (partícula), estilo conocido.
+- **Siguiente familia:** guanteletes (Fighter, 26), Guardian (13) y lo que queda de promoción
+  (ArcaneFocus, ImpactMace, InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los
+  impactos, después.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?

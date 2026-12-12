@@ -1,4 +1,4 @@
-﻿# Change log de desarrollo
+# Change log de desarrollo
 
 Este archivo es para continuidad entre IAs. Registrar aqui cambios no triviales
 que quedan en el worktree. Cada cambio VISIBLE para el jugador va ademas al CHANGELOG de
@@ -17,6 +17,60 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada arma del Invocador con su propio diseño y su animación (D-060); los tomos, en la mano como libro
+
+- Objetivo: la quinta familia de D-060 (el dueño: "arregla los libros y sigue con el summoner").
+- Archivos principales:
+  - `tools/gen_summon_items.ps1` (nuevo): 49 armas: 16 látigos (los 14 de las subclases, Revenite
+    y Nullsteel, y el Training Whip), 12 grimorios (los 11 del Necromancer y el Beginner
+    Necromancy Book), 7 kits de dron, 7 estandartes de la legión, los 6 recuerdos de la manada
+    (D-053) y el Tamer's Whistle. Ayudantes propios: `SPath`/`SDraw`/`SGrip` (la tralla como curva
+    con su onda), `SMir` (la misma curva en espejo), `GOpen` (libro abierto de frente), `DQuad`
+    (dron visto desde arriba) y `LPole`.
+  - `tools/weapon-kit.ps1`: recibe los ayudantes `MShaft`, `MStaff`, `MDia`, `MBook`, `MShard`,
+    `MClaws`, `MGem`, `MStamp`, `MAt`, `MPol` y `MArc` (antes en `gen_magic.ps1`; la magia sale
+    con los mismos PNG).
+  - `Content/Systems/WeaponAnimationSystem.cs`: 49 líneas nuevas (178 armas animadas).
+  - `tests/WeaponAnimationSourceSmokeTest.ps1`: exige `gen_summon_items.ps1` y al menos 178 armas;
+    los tótems ya no son la excepción "quieta".
+  - `tools/gen_items.ps1`: comentario (el Invocador ya no es suyo; 143 iconos).
+  - `Content/Items/Weapons/Magic/CurseWeapon.cs` y `ElementalStaff.cs`: `HeldAsStaff`; los 9 tomos
+    (Initiate's Grimoire, Forbidden Tome, Abyssal Codex, Grimoire of Sin, Tome of the Abyss, Book
+    of Collapse, Necronomicon, Magma Tome, Grimoire of the Four Elements) lo ponen en false.
+- Cambios:
+  - Látigos: antes uno con gancho recoloreado 16 veces. Ahora van en diagonal como los de vanilla,
+    cada uno con su forma (ninguna repetida: 8 curvas y sus espejos) y con el aspecto de su
+    proyectil (cuerda, cuero trenzado, enredadera, tendón, cadena, piel, placas, energía, cable).
+  - Grimorios: se usan en alto, así que van abiertos y de frente, y algo sale de las páginas.
+  - Drones: vistos desde arriba, cuatro rotores en X que giran (las dos diagonales al revés).
+  - Tomos de magia: ya no son bastón; el juego no gira su rombo 45° en la mano.
+- Fallos encontrados y arreglados (D-030):
+  - Látigos con la misma curva (cuatro con la S, tres con el arco) → una forma cada uno.
+  - El Leather Lash enrollado sobre sí mismo era un nudo; el Molten y el Omega con lazo, una maraña;
+    el Feral con la punta en espiral, una cuchara → solo el primer tercio va grueso y el lazo es ancho.
+  - Rayas de un píxel en la cuerda, la trenza, las placas y el cable (ruido 52-68 %, vanilla
+    17-24 %) → tramos de dos píxeles (13-32 %).
+  - Mano esquelética del Beginner = un tenedor → una calavera pequeña que asoma.
+  - Las gotas del Lich, simétricas sobre las páginas, eran ojos → suben desfasadas.
+  - Moscas y murciélagos de un píxel con contorno eran cruces → sin contorno y con alas claras.
+  - Corazón del Sacrifice partido en "Y" por el cuchillo en diagonal → daga vertical en la muesca.
+  - Puntos del Swarm = dados; espadas planas del War = libro tachado; losa del Titan = banco.
+  - Pupila de rendija del Void = pajarita → ojo pálido, iris y pupila.
+  - Drones de lado (dos mástiles y una pala) = mesas → desde arriba.
+  - Construct Core: raqueta, luego un búho (los puntos de runa eran ojos) → cubo con una veta.
+  - Fusion Matrix: aro en un palo = lupa (el mismo fallo de los orbes) → rombo de piedra.
+  - Sentinel Beacon: portería → farol con jaula. Phantom Reliquary: visera → capilla alta.
+  - Singularity Core: sombrero, luego diana cuadrada → disco grande con borde y rayos.
+  - Raptor Talon: brócoli, luego girasol → la garra en hoz del raptor.
+  - Silbato: con cordón era un ratón; con anilla, una nariz → el silbato solo.
+  - Wisp Lantern con poco contraste (0,31 contra 0,60) → el cristal iluminado (0,70).
+- Verificación: dos pasadas del generador dan los mismos PNG; `gen_items` no cambió ningún otro
+  PNG; compila; 202/202. `sprite_check` sobre el primer fotograma contra Leather Whip y
+  Firecracker (látigos), Spell Tome (grimorios), Optic Staff (drones), Imp Staff (estandartes) y
+  Slime Staff (tótems): sin avisos de tamaño ni de color; quedan "contorno claro" en lo que brilla
+  (Legion Lash, Void Grimoire) y un murciélago suelto del Swarm (partícula).
+- Pendientes/riesgos: nada probado en el juego. Los látigos se ven en el inventario y en la mano
+  solo un instante (`noUseGraphic`: al usarlos se ve el proyectil de `gen_whips.ps1`).
 ## 2026-12-12 - Cada arma mágica con su propio diseño y su animación (D-060)
 
 - Objetivo: la cuarta familia de D-060, después de las espadas, las armas de fuego y los arcos.
