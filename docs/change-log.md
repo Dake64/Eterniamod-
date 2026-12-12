@@ -17,6 +17,46 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada escudo del Guardian, al tamaño de vanilla y con su animación (D-060)
+
+- Objetivo: la séptima familia de D-060 (el dueño: "sigue con el guardian").
+- Archivos principales:
+  - `tools/gen_shields.ps1` (nuevo): los 13 escudos. Ayudantes propios: `HFill` (rellena una forma
+    y dice a cada píxel cuán lejos está del borde y de qué lado: arriba-izquierda o abajo-derecha),
+    `HRim` (borde con luz y sombra, bisel y cara) y `HHeater` (el ancho de un escudo de punta).
+  - `Content/Systems/WeaponAnimationSystem.cs`: 13 líneas nuevas (204 armas animadas).
+  - `tests/WeaponAnimationSourceSmokeTest.ps1`: exige `gen_shields.ps1` y al menos 204 armas.
+  - `tools/gen_items.ps1`: comentario (los escudos ya no son suyos; 117 iconos).
+- Cambios: las 13 siluetas del 2026-09-18 se quedan (rodela, escudo de punta, cometa, placa
+  dentada, cresta de llamas, disco solar, pavés de tablas, baluarte con barra, escudo alado, eclipse,
+  muro de escarabajo, hexágono de cristal, disco con cuatro puntas), pero al tamaño de vanilla (antes
+  8x11 de arte; ahora 14-20) y dibujadas de frente como las de vanilla: borde de metal con luz
+  arriba a la izquierda, bisel, cara y emblema. Cada uno se mueve con su firma (SPLINTERS: sale una
+  astilla; TEMPER: el remache pasa por los colores del templado, paja, bronce, morado y azul; FROST:
+  brilla la escarcha; ROT: el ojo mira y parpadea; ERUPTION: llamas y una brasa; SANCTUARY: giran los
+  rayos; DISCIPLINE: se encienden los galones; RESONANCE: anillos desde el remache; RADIANCE: titila
+  la estrella; ECLIPSE: el anillo de diamante corre por la media luna; PLAGUE: sube veneno por el
+  lomo; LUNAR TIDE: respira el cristal; AEGIS: el corazón pasa por los cuatro fragmentos).
+- Fallos encontrados y arreglados (D-030):
+  - La cometa del Glacial salía rectángulo: ``[Math]::Max(0, x)`` en PowerShell usa la versión
+    entera y redondea x → ``[Math]::Max(0.0, x)`` (apuntado en el script y en la skill de sprites).
+  - Iron: los cuatro cuartos oscuros entre las bandas, con remaches, eran ventanas o los ojos de una
+    máscara → borde de 1 píxel, sin remaches en los cuartos.
+  - Training: los galones se tocaban y hacían una escalera → separados.
+  - Mythril: la barra de arriba mucho más ancha que el cuerpo, una copa de trofeo → un píxel más
+    ancha y la punta más abajo.
+  - Hallowed: alas hacia arriba sobre un triángulo, una calavera de vaca con cuernos → lados rectos
+    más largos y alas abiertas a los lados.
+  - Plaguebringer: dos rayas verticales y el lomo, una puerta doble → óvalo de caparazón con un
+    brillo en cada mitad.
+  - Revisor: "contorno claro" en el Corrupt (espinas y borde claros) → contorno más oscuro.
+- Verificación: generador determinista (0 diferencias); `gen_items` no cambió ningún otro PNG;
+  compila; 202/202. Revisor (primer fotograma contra Cobalt, Paladin's y Ankh Shield): sin avisos de
+  tamaño (los mayores, 133 %), color ni contraste; queda "contorno claro" en el Ember (sus llamas
+  brillan sin contorno: estilo conocido).
+- Pendientes/riesgos: sin probar en el juego (en la mano al levantar el escudo, en la barra a 1x,
+  tirado en el suelo).
+
 ## 2026-12-12 - Cada puño del Fighter con su propio diseño y su animación (D-060)
 
 - Objetivo: la sexta familia de D-060 (el dueño: "sigue con el fighter").

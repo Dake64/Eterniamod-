@@ -228,6 +228,21 @@ namespace Eternia.Content.Systems
             ("PlaguebringerFists", 4, 8),      // venom drips from the horn
             ("LuminiteKnuckles", 4, 6),        // motes of light fall into the fist
             ("EternalFury", 4, 6),             // the four fragments wake in turn, shadowflame flickers
+
+            // tools/gen_shields.ps1 -- the Guardian's shields, face on, each moving with its signature
+            ("WoodenShield", 4, 9),            // a splinter flies off the buckler's edge
+            ("IronShield", 4, 10),             // the stud runs through the temper colours
+            ("GlacialShield", 4, 8),           // frost glints round the ice crest
+            ("CorruptShield", 4, 10),          // the eye looks about and blinks
+            ("EmberShield", 4, 6),             // flame licks off the crest, an ember rises
+            ("HolyShield", 4, 8),              // the rays of light turn
+            ("TrainingShield", 4, 9),          // the chevrons light one by one
+            ("MythrilBulwark", 4, 7),          // rings of resonance spread from the boss
+            ("HallowedBulwark", 4, 8),         // the star twinkles
+            ("NightfallBarrier", 4, 8),        // the diamond ring runs along the crescent
+            ("PlaguebringerWall", 4, 8),       // venom bubbles up the spine
+            ("LuminiteBarrier", 4, 10),        // the moon crystal breathes
+            ("EternalAegis", 4, 8),            // the heart turns through the four fragments
         };
 
         public override void PostSetupContent()

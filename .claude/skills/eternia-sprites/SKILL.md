@@ -53,6 +53,10 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
   nudillo (2 píxeles) con luz; el pulgar encima (`FFist` + la piel de cada arma). En diagonal, como
   las garras de vanilla, no se ve ningún dedo: parecen botellas. La silueta la cambia lo que
   sobresale (barra, garras, ala, halo, cuerno...), no el color.
+- **Escudos del Guardian** (`gen_shields.ps1`): de frente, como los de vanilla: borde de metal de
+  1-2 píxeles (luz arriba a la izquierda), un bisel de la cara y el emblema (`HFill` + `HRim`). Cada
+  uno conserva su silueta de septiembre. Trampa de PowerShell: `[Math]::Max(0.0, x)`, nunca
+  `[Math]::Max(0, x)` (con un 0 entero redondea x: la cometa salió rectángulo).
 - Un generador de armas con kit (`. weapon-kit.ps1` y entradas `@{ n='Nombre' ...}`) se adueña
   de esos nombres: `gen_items.ps1` se los salta y `WeaponAnimationSourceSmokeTest` exige su
   línea en la tabla, con los mismos ticks (`t=`).
@@ -68,6 +72,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Magia: Cursed Mage, Infinity Mage, Elementalist, Apprentice Wand y los cetros de mena (40, animadas) | `gen_magic.ps1` + `weapon-kit.ps1` |
 | Invocador: látigos, grimorios, kits de dron, estandartes, recuerdos de la manada y el silbato (49, animadas) | `gen_summon_items.ps1` + `weapon-kit.ps1` |
 | Puños del Fighter (13, animados; sus puñetazos son de `gen_punches.ps1`) | `gen_fists.ps1` + `weapon-kit.ps1` |
+| Escudos del Guardian (13, animados) | `gen_shields.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

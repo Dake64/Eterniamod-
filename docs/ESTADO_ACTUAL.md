@@ -141,7 +141,7 @@ todas las armas").
   Tabla: 178 armas animadas. Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni
   color; quedan "contorno claro" en lo que brilla (Legion Lash, Void Grimoire) y un murciélago
   suelto del Swarm Grimoire (partícula), estilo conocido.
-- **Hecho y guardado, sin jugar (2026-12-12):** los **13 puños del Fighter**
+- **Hecho y guardado (`94da274`), sin jugar (2026-12-12):** los **13 puños del Fighter**
   (`tools/gen_fists.ps1`, nuevo). Antes eran un mismo guante de pie, dedos arriba, recoloreado 13
   veces. Ahora cada uno es un PUÑO que golpea a la derecha, de lado (como el emoji): el puño de la
   izquierda, el dorso, y delante los cuatro dedos doblados uno sobre otro, el pulgar arriba. Se usa
@@ -157,9 +157,22 @@ todas las armas").
   (`_Punch`) no se tocaron (proyectiles, después). Tabla: 191 armas animadas. Compila; 202/202.
   Revisor (primer fotograma, contra Bladed Glove, Fetid Baghnakhs y Power Glove): sin avisos de
   tamaño, color ni contraste; solo partículas sueltas (esporas, motas), estilo conocido.
-- **Siguiente familia:** Guardian (13) y lo que queda de promoción (ArcaneFocus, ImpactMace,
-  InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los impactos (también los puñetazos
-  del Fighter), después.
+- **Hecho y guardado, sin jugar (2026-12-12):** los **13 escudos del Guardian**
+  (`tools/gen_shields.ps1`, nuevo). Ya tenían 13 siluetas desde septiembre, pero medían 8x11 píxeles
+  de arte (los de vanilla, 14-15 x 14-19), con sombreado de almohada y quietos. Ahora, las mismas
+  13 formas al tamaño de vanilla y dibujadas como vanilla dibuja un escudo de frente (borde de
+  metal con luz arriba a la izquierda, bisel, cara y emblema), y cada uno se mueve con su firma:
+  sale una astilla de la rodela, el remache del de hierro pasa por los colores del templado, brilla
+  la escarcha en la cresta de hielo, el ojo del Corrupto mira y parpadea, llamas en la cresta del
+  Ember, giran los rayos del sol del Holy, se encienden uno a uno los galones del de entrenamiento,
+  salen anillos del Mythril, titila la estrella del alado, corre el anillo de diamante por la media
+  luna del Nightfall, sube veneno por el lomo del escarabajo, respira el cristal lunar y el corazón
+  del Aegis pasa por los cuatro fragmentos. Tabla: 204 armas animadas. Compila; 202/202. Revisor
+  (primer fotograma, contra Cobalt, Paladin's y Ankh Shield): sin avisos de tamaño, color ni
+  contraste; queda "contorno claro" en el Ember (sus llamas brillan: estilo conocido).
+- **Siguiente familia:** lo que queda de promoción (ArcaneFocus, ImpactMace, InfinityTome,
+  PracticeYoyo, RageCleaver). Los proyectiles y los impactos (también los puñetazos del Fighter),
+  después.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?

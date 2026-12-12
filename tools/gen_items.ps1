@@ -796,7 +796,11 @@ function ShapeFor($name,$base,$folder){
       # NEW one. (The punches, <Fist>_Punch.png, are gen_punches.ps1's.)
       return @{ s='gauntlet'; w=13; h=13 }
     }
-    'Guardian' { return @{ s='shield'; w=12; h=15 } }
+    'Guardian' {
+      # Since 2026-12-12 every shield is gen_shields.ps1's (D-060: the same thirteen silhouettes, at
+      # vanilla's size, animated) and skipped above; this only draws a NEW one.
+      return @{ s='shield'; w=12; h=15 }
+    }
     'Promotion' {
       if ($GunslingerGunSizes.ContainsKey($n)) { $sz = $GunslingerGunSizes[$n]; return @{ s='gsgun'; w=$sz[0]; h=$sz[1] } }
       if ($n -match 'Yoyo') { return @{ s='yoyo'; w=10; h=10 } }
