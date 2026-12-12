@@ -33,6 +33,14 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
   ensancha cada fila según la pendiente (`BowSpan`): con 2 píxeles fijos por fila, lo inclinado
   salía en escalera. `BowTone` pone el lado de la cuerda claro y el de fuera oscuro. La cuerda va
   del color del material, nunca blanca (todas iguales confundían los arcos entre sí).
+- **Magia** (`gen_magic.ps1`): bastones, cetros y varitas en diagonal (empuñadura abajo a la
+  izquierda, cabeza arriba a la derecha: el juego los gira al apuntar), con `MShaft` de 2 píxeles
+  (el de arriba claro, el de abajo oscuro). Los tomos son un rombo como los de vanilla (`MBook`:
+  tapa con borde de UNA línea, debajo las páginas y la contratapa). Orbes con garras SUELTAS
+  (`MClaws`): un aro seguido parecía una sartén o una lupa. Los dos cetros que no son bastón
+  (Revenite, Nullsteel) van tumbados, como el Aqua Scepter. Nada de molinetes de brazos en las
+  tapas (el de Book of Collapse parecía una esvástica) y nada de rombos de 1 píxel separados por
+  1 píxel (se leen como tablero de ajedrez).
 - Un generador de armas con kit (`. weapon-kit.ps1` y entradas `@{ n='Nombre' ...}`) se adueña
   de esos nombres: `gen_items.ps1` se los salta y `WeaponAnimationSourceSmokeTest` exige su
   línea en la tabla, con los mismos ticks (`t=`).
@@ -45,6 +53,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Espadas del Espadachín y sables (21, animadas; D-060) | `gen_swords.ps1` + `weapon-kit.ps1` |
 | Armas de fuego: Pistolero, prototipos del Ranger, Energy Gunner, Training Pistol, Energy Sidearm (47, animadas) | `gen_guns.ps1` + `weapon-kit.ps1` |
 | Arcos y ballestas: Archer, Ranger, Longbow y Resonant Crossbow de promoción (21, animados) | `gen_bows.ps1` + `weapon-kit.ps1` |
+| Magia: Cursed Mage, Infinity Mage, Elementalist, Apprentice Wand y los cetros de mena (40, animadas) | `gen_magic.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

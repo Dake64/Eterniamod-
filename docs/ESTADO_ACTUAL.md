@@ -109,9 +109,23 @@ todas las armas").
   un carámbano crece y se rompe en el Frostpiercer...). También la **Energy Sidearm** pasó a
   `gen_guns` (47 armas de fuego). Tabla: 89 armas animadas. Compila; 202/202. Revisor: sin
   avisos de color; tamaños entre 104 % y 133 % de su par de vanilla.
-- **Siguiente familia:** bastones y libros (Magic, 40); luego látigos e invocaciones (Summoner,
-  49), guanteletes (Fighter, 26), Guardian (13) y lo que queda de promoción (ArcaneFocus,
-  ImpactMace, InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los impactos, después.
+- **Hecho y guardado, sin jugar (2026-12-12):** las **40 armas mágicas** (`tools/gen_magic.ps1`,
+  nuevo): las 13 del Cursed Mage, las 8 del Infinity Mage y la Apprentice Wand, las 16 del
+  Elementalist y los cetros de Revenite y Nullsteel. Antes eran 5 plantillas (un palo de 1 píxel
+  con un punto, un libro de pie con un símbolo). Ahora los bastones, cetros y varitas van en
+  diagonal como los de vanilla; los tomos son un rombo con tapa, páginas y contratapa; y cada uno
+  se mueve (una araña baja del Initiate's Grimoire, la corona del sol negro gira en el Eclipse
+  Staff, el ojo del Doom Orb mira alrededor, la arena cae en el reloj del Sceptre of the End, el
+  fénix bate las alas, el mundo gira dentro del Heart of Gaia...). Tabla: 129 armas animadas.
+  Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni color; los únicos avisos
+  son brillos sin contorno y chispas sueltas (estilo conocido).
+- **Duda para el dueño (no tocada):** el Cursed Mage y el Elementalist marcan TODAS sus armas
+  como bastón (`Item.staff`), también los tomos: en la mano el juego gira el rombo 45° y el libro
+  sale como un cuadrado inclinado. Los tomos de vanilla no son bastón. Arreglo posible: en los 9
+  tomos de esas dos clases, `Item.staff[Type] = false`. Solo cambia cómo se ve en la mano.
+- **Siguiente familia:** látigos e invocaciones (Summoner, 49), guanteletes (Fighter, 26),
+  Guardian (13) y lo que queda de promoción (ArcaneFocus, ImpactMace, InfinityTome, PracticeYoyo,
+  RageCleaver). Los proyectiles y los impactos, después.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?

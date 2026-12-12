@@ -17,6 +17,58 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada arma mágica con su propio diseño y su animación (D-060)
+
+- Objetivo: la cuarta familia de D-060, después de las espadas, las armas de fuego y los arcos.
+- Archivos principales:
+  - `tools/gen_magic.ps1` (nuevo): 40 armas mágicas: las 13 del Cursed Mage (con su tomo de
+    promoción), las 8 del Infinity Mage y la Apprentice Wand, las 16 del Elementalist (con su bastón
+    de promoción) y los cetros de Revenite y Nullsteel. Dibuja con `weapon-kit.ps1` y añade `MShaft`
+    y `MStaff` (asta diagonal de 2 píxeles), `MDia` (rombos sobre la diagonal), `MBook` (el tomo de
+    vanilla: tapa en rombo, páginas y contratapa), `MShard` (esquirla en punta), `MGem`, `MArc`,
+    `MClaws` y `MStamp`.
+  - `Content/Systems/WeaponAnimationSystem.cs`: 40 líneas nuevas (129 armas animadas).
+  - `tests/WeaponAnimationSourceSmokeTest.ps1`: exige `gen_magic.ps1` y al menos 129 armas.
+  - `tools/gen_items.ps1`: comentario (la magia ya no es suya; la salta sola: 192 iconos).
+  - `.claude/skills/eternia-sprites/SKILL.md`: reglas de la magia y fila en la tabla.
+- Cambios:
+  - Antes eran 5 plantillas recoloreadas: un palo de 1 píxel con una gema diminuta, un libro de pie
+    con un símbolo, un orbe sobre una peana. Ahora, como en vanilla, bastones, cetros y varitas van
+    en diagonal (el juego los gira al apuntar), los tomos son un rombo y los dos cetros que se
+    empuñan como pistola (Revenite, Nullsteel) van tumbados, como el Aqua Scepter. Lo que se mueve,
+    entre otros: una araña que baja del Initiate's Grimoire, la llama de sombra del Cursed Apprentice
+    Tome, la corona del sol negro del Eclipse Staff, el limo que gotea del Forbidden Tome encadenado,
+    la cadena del Grimoire of Sin, la grieta que se abre en el Tome of the Abyss, el ojo del Doom
+    Orb, anillos que se cierran en el Book of Collapse, la arena del reloj del Sceptre of the End,
+    un espectro que sale del Necronomicon, la taza que rebosa en el Wellspring Tome, la luz que
+    recorre el infinito del Codex of the Infinite, una chispa que salta en el Spark Rod, el núcleo
+    que flota en el Granite Core, la nube del Gale Scepter, el fénix que bate las alas, el tornado
+    del Hurricane Staff, cuatro cometas alrededor del Cataclysm Staff y el mundo que gira en el
+    Heart of Gaia.
+- Fallos encontrados y arreglados (D-030):
+  - Los tomos llevaban dos líneas de borde: la tapa era un rombo pequeño dentro de un marco → una.
+  - El remolino de tres brazos del Book of Collapse parecía una esvástica → anillos que se cierran.
+  - El aro de garra seguido hacía que el Doom Orb pareciera una sartén y el Storm Orb una lupa →
+    tres garras sueltas.
+  - El reloj de arena era un rectángulo (una pila) → tapas, postes y cintura de 1 píxel.
+  - Rombos de 1 píxel separados por 1 se leían como tablero de ajedrez (Recursion Scepter y los
+    anillos del Book of Collapse) → rombos rellenos y un solo anillo por fotograma.
+  - El Glacial Scepter parecía un martillo; el Seismic Scepter un hueso → esquirlas en punta.
+  - Las tres plumas del Gale Scepter parecían un tridente → una nube.
+  - El fénix y el tornado flotaban separados del bastón → percha y punta apoyadas en el asta.
+  - El Nullsteel Scepter parecía una linterna → dos dientes pesados que sujetan el vacío.
+  - El destello del aro exterior del Recursion Scepter quitaba el contorno en un fotograma (el
+    contorno parpadeaba) → el destello va por la paleta del fotograma.
+  - Poco contraste en Heart of Gaia, Revenite y Nullsteel → nubes, brillos y luces reales.
+- Verificación: dos pasadas del generador dan los mismos PNG; `gen_items` no cambió ningún otro
+  PNG; compila; 202/202. `sprite_check` sobre el primer fotograma, contra Water Bolt (tomos), Wand
+  of Sparking (varitas), Amethyst y Spectre Staff (bastones), Bat Scepter (cetros), Magic Missile
+  (orbes con asta), Nebula Arcanum (Boundless Orb) y Aqua Scepter (los tumbados): sin avisos de
+  tamaño ni de color; solo "contorno claro" en lo que brilla y chispas sueltas (estilo conocido).
+- Pendientes/riesgos: nada probado en el juego. El Cursed Mage y el Elementalist marcan todas sus
+  armas como bastón, también los tomos: en la mano el rombo sale girado 45°. Preguntar al dueño si
+  sus 9 tomos pasan a `Item.staff = false` (como los de vanilla).
+
 ## 2026-12-12 - Cada arco con su propio diseño y su animación (D-060)
 
 - Objetivo: la tercera familia de D-060, después de las espadas y las armas de fuego.

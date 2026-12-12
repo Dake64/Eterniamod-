@@ -119,6 +119,48 @@ namespace Eternia.Content.Systems
             ("NullsteelRepeater", 4, 8),     // a bolt slides into the groove, the void burns
             ("Longbow", 4, 10),              // the string hums
             ("ResonantCrossbow", 4, 8),      // the tuning fork rings, a note rises
+
+            // tools/gen_magic.ps1 -- the Cursed Mage's, the Infinity Mage's, the Elementalist's, the Mage's
+            ("InitiatesGrimoire", 4, 10),    // a spider lowers itself from the cover
+            ("CursedApprenticeTome", 4, 7),  // the shadowflame on the cover flickers
+            ("VoidRod", 4, 8),               // motes spiral into the hole at its tip
+            ("EclipseStaff", 4, 7),          // the black sun's corona turns
+            ("ForbiddenTome", 4, 8),         // ooze seeps past the lock and drips
+            ("AbyssalCodex", 4, 8),          // the skull's sockets burn brighter
+            ("CursedStaff", 4, 6),           // the cursed flame flickers in its brazier
+            ("GrimoireOfSin", 4, 9),         // the chain swings
+            ("TomeOfTheAbyss", 4, 8),        // the rift opens, throws its shards, closes
+            ("DoomOrb", 4, 9),               // the eye in the orb looks round
+            ("BookOfCollapse", 4, 7),        // rings close in and flash at the centre
+            ("ScepterOfTheEnd", 4, 9),       // the sand runs through the hourglass
+            ("NecronomiconOfEternia", 4, 8), // a specter rises off the pages, the eyes kindle
+            ("ApprenticeWand", 4, 9),        // the crystal fills with charge and flashes
+            ("ManaSpark", 4, 8),             // a mote of mana circles the star
+            ("StarlitWand", 4, 8),           // a star falls into the sapphire, it glints
+            ("WellspringTome", 4, 9),        // the cup fills, brims and spills
+            ("ArcaneSiphon", 4, 7),          // a light mote and a dark one are drunk in
+            ("RecursionScepter", 4, 8),      // the light falls inward, diamond by diamond
+            ("Loopstaff", 4, 6),             // a spark runs round the loop
+            ("BoundlessOrb", 4, 8),          // the ring of light turns round the hole
+            ("CodexOfTheInfinite", 4, 6),    // a light runs round the infinity
+            ("EmberSpark", 4, 8),            // the ember glows, cinders rise
+            ("SparkRod", 4, 6),              // a spark leaps the striker's gap
+            ("BorealStaff", 4, 8),           // a glint runs up the icicle
+            ("GraniteCore", 4, 9),           // the core bobs, its veins pulse
+            ("GaleScepter", 4, 7),           // a gust curls round the cloud
+            ("MagmaTome", 4, 7),             // the cracks breathe, the flame glyph burns
+            ("ElementalSageScepter", 4, 9),  // the light passes from gem to gem
+            ("ElementalApprenticeStaff", 4, 8), // the prism takes each element's colour
+            ("PhoenixStaff", 4, 6),          // the phoenix beats its wings
+            ("GlacialScepter", 4, 8),        // a glint sweeps the ice
+            ("StormOrb", 4, 6),              // lightning forks through the cloud
+            ("HurricaneStaff", 4, 5),        // the funnel's bands roll, debris circles
+            ("SeismicScepter", 4, 8),        // the crack glows, the stones hover
+            ("GrimoireOfFiveElements", 4, 8), // each element's quarter lights in turn
+            ("CataclysmStaff", 4, 6),        // four comets wheel round the nebula
+            ("HeartOfGaia", 4, 8),           // the world turns, clouds drift over it
+            ("ReveniteScepter", 4, 8),       // the red crystal pulses
+            ("NullsteelScepter", 4, 8),      // the void swells and draws in
         };
 
         public override void PostSetupContent()

@@ -780,6 +780,8 @@ function ShapeFor($name,$base,$folder){
       return @{ s='totem'; w=10; h=20 }
     }
     'Magic' {
+      # Since 2026-12-12 every magic weapon is gen_magic.ps1's (D-060) and skipped above; this only
+      # draws a NEW one.
       if ($n -match 'Tome|Codex|Book|Grimoire|Necronomicon') { return @{ s='book'; w=12; h=14 } }
       if ($n -match 'Orb') { return @{ s='staff'; k='orb'; w=12; h=14 } }
       if ($n -match 'Wand') { return @{ s='staff'; k='wand'; w=12; h=12 } }
