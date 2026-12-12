@@ -213,6 +213,21 @@ namespace Eternia.Content.Systems
             ("SabertoothFang", 4, 12),         // the eyes glow faintly
             ("Wyrmcaller", 4, 12),             // the eyes glow faintly
             ("TamerWhistle", 4, 8),            // a note rises from the window
+
+            // tools/gen_fists.ps1 -- the Fighter's fists, each a fist punching right, knuckles first
+            ("PaddedFists", 4, 9),             // the wrap's loose end flutters behind
+            ("IronKnuckles", 4, 7),            // a glint runs down the knuckle-duster
+            ("ProspectorsGauntlets", 4, 8),    // a coin flips over the knuckles
+            ("ThornfistGauntlets", 4, 8),      // spores drift off the knuckles
+            ("MoltenKnuckles", 4, 6),          // the lava pulses, flame licks off the knuckles
+            ("BloodfeastGauntlets", 4, 8),     // the vein pulses, blood drips off a talon
+            ("TrainingGauntlet", 4, 8),        // the little wing on the cuff beats
+            ("MythrilBrawlers", 4, 8),         // the middle ice shard grows
+            ("HallowedKnuckles", 4, 7),        // a light runs round the halo
+            ("NightfallGauntlets", 4, 8),      // a glint runs along the crescent, ichor drips
+            ("PlaguebringerFists", 4, 8),      // venom drips from the horn
+            ("LuminiteKnuckles", 4, 6),        // motes of light fall into the fist
+            ("EternalFury", 4, 6),             // the four fragments wake in turn, shadowflame flickers
         };
 
         public override void PostSetupContent()

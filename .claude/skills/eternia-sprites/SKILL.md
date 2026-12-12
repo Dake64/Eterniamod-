@@ -48,6 +48,11 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
   alto: abiertos y de frente (`GOpen`), algo saliendo de las páginas. Los drones, desde arriba
   (`DQuad`: de lado, dos mástiles con pala parecían mesas). Un aro en un palo se lee como lupa;
   un disco de 4 píxeles es un cuadrado: los discos que importan, de 6 o más.
+- **Puños del Fighter** (`gen_fists.ps1`): de lado, golpeando a la derecha (se usan con Shoot):
+  puño de la ropa, dorso y cuatro dedos apilados, cada uno un rollo sobre su pliegue oscuro, con el
+  nudillo (2 píxeles) con luz; el pulgar encima (`FFist` + la piel de cada arma). En diagonal, como
+  las garras de vanilla, no se ve ningún dedo: parecen botellas. La silueta la cambia lo que
+  sobresale (barra, garras, ala, halo, cuerno...), no el color.
 - Un generador de armas con kit (`. weapon-kit.ps1` y entradas `@{ n='Nombre' ...}`) se adueña
   de esos nombres: `gen_items.ps1` se los salta y `WeaponAnimationSourceSmokeTest` exige su
   línea en la tabla, con los mismos ticks (`t=`).
@@ -62,6 +67,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Arcos y ballestas: Archer, Ranger, Longbow y Resonant Crossbow de promoción (21, animados) | `gen_bows.ps1` + `weapon-kit.ps1` |
 | Magia: Cursed Mage, Infinity Mage, Elementalist, Apprentice Wand y los cetros de mena (40, animadas) | `gen_magic.ps1` + `weapon-kit.ps1` |
 | Invocador: látigos, grimorios, kits de dron, estandartes, recuerdos de la manada y el silbato (49, animadas) | `gen_summon_items.ps1` + `weapon-kit.ps1` |
+| Puños del Fighter (13, animados; sus puñetazos son de `gen_punches.ps1`) | `gen_fists.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

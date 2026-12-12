@@ -791,7 +791,11 @@ function ShapeFor($name,$base,$folder){
       if ($n -match 'Scepter|Sceptre') { return @{ s='staff'; k='sceptre'; w=14; h=16 } }
       return @{ s='staff'; k='staff'; w=14; h=20 }
     }
-    'Fighter' { return @{ s='gauntlet'; w=13; h=13 } }
+    'Fighter' {
+      # Since 2026-12-12 every fist is gen_fists.ps1's (D-060) and skipped above; this only draws a
+      # NEW one. (The punches, <Fist>_Punch.png, are gen_punches.ps1's.)
+      return @{ s='gauntlet'; w=13; h=13 }
+    }
     'Guardian' { return @{ s='shield'; w=12; h=15 } }
     'Promotion' {
       if ($GunslingerGunSizes.ContainsKey($n)) { $sz = $GunslingerGunSizes[$n]; return @{ s='gsgun'; w=$sz[0]; h=$sz[1] } }

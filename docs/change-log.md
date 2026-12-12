@@ -17,6 +17,56 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada puño del Fighter con su propio diseño y su animación (D-060)
+
+- Objetivo: la sexta familia de D-060 (el dueño: "sigue con el fighter").
+- Archivos principales:
+  - `tools/gen_fists.ps1` (nuevo): los 13 puños. Ayudantes propios: `FFist` (el puño a partir de
+    unos pocos números: ancho y vuelo del puño, muñeca, dorso, el largo de cada dedo, el pulgar) que
+    pide el color de cada píxel a la "piel" de cada arma; `FDef` (la piel lisa de un material).
+  - `Content/Systems/WeaponAnimationSystem.cs`: 13 líneas nuevas (191 armas animadas).
+  - `tests/WeaponAnimationSourceSmokeTest.ps1`: exige `gen_fists.ps1` y al menos 191 armas.
+  - `tools/gen_items.ps1`: comentario (los puños ya no son suyos; 130 iconos).
+- Cambios: antes, un mismo guante de pie (dedos arriba) recoloreado 13 veces. Ahora cada uno es un
+  puño que golpea a la derecha, de lado: el puño de la ropa a la izquierda, el dorso, y delante los
+  cuatro dedos doblados uno sobre otro (cada dedo, un rollo con su pliegue oscuro y el nudillo con
+  luz), el pulgar encima. Se usan con `useStyle` Shoot: el juego lo sostiene recto hacia el cursor.
+  Cada uno con su silueta y su movimiento: Padded (vendas, la punta suelta ondea), Iron (manopla de
+  hierro con anillos, un brillo baja), Prospector's (puño ancho, correa con hebilla de oro, una
+  moneda gira), Thornfist (enredadera con espinas, esporas), Molten (roca, lava que late en los
+  nudillos y en una grieta, llamas), Bloodfeast (mano abierta con tres garras de hueso abiertas en
+  abanico, una vena que late, sangre), Training (guante de boxeo, un ala que aletea), Mythril
+  (placas, un fragmento de hielo que crece), Hallowed (nudillos de oro, un halo con una luz que lo
+  recorre), Nightfall (media luna de oro delante del puño, un brillo y una gota de icor),
+  Plaguebringer (caparazón y cuerno de escarabajo, veneno), Luminite (cristales en el dorso, motas
+  que caen hacia el puño), Eternal Fury (oro, los cuatro fragmentos en cruz que despiertan por turnos,
+  llamas de sombra). Los colores siguen la tabla de `gen_punches.ps1`, así puño y puñetazo casan.
+- Fallos encontrados y arreglados (D-030):
+  - Primer borrador en diagonal (como las garras de vanilla): 13 botellas, sin dedos ni nudillos →
+    de lado, dedos apilados.
+  - Siete con la misma silueta → cada uno con algo que sobresale (barra, moneda, espinas, llamas,
+    garras, ala, hielo, halo, media luna, cuerno, cristales, puño en trompeta).
+  - Las vendas del Padded en diagonal cada 3 píxeles hacían un tablero de ajedrez (parecía un saco
+    de punto) → anillos en la muñeca y una sola vuelta en diagonal.
+  - La placa de oro del Prospector's parecía la ventana de un farol → correa con hebilla cerrada.
+  - La lava en todos los pliegues del Molten lo volvía un barril a rayas → solo junto a los nudillos.
+  - Las garras rectas y paralelas del Bloodfeast parecían papas fritas, la vena recta una raya →
+    garras en abanico y una vena que se ramifica.
+  - Las juntas en los dedos del Mythril dibujaban letras "E" → sin juntas en los dedos.
+  - Las facetas en zigzag del Luminite eran ruido → una faceta y cristales que salen del dorso.
+  - Las gemas del Eternal Fury en columna eran una escalera de colores → en cruz.
+  - El cuerno del Plaguebringer era un lápiz clavado en una caja y el caparazón se perdía en el puño
+    oscuro → cuerno curvo y grueso en la raíz; el puño verde, el caparazón oscuro.
+  - Revisor: poco contraste en Molten, Plaguebringer, Prospector's y Padded (los brillos eran
+    pocos píxeles) → tonos de luz más claros y contorno más oscuro; "contorno claro" en Nightfall
+    (el cuerpo tan oscuro como el contorno del oro) → violeta un poco más claro.
+- Verificación: generador determinista (2 pasadas, 0 diferencias); `gen_items` no cambió ningún
+  otro PNG; los `_Punch` intactos; compila; 202/202. Revisor (primer fotograma contra Bladed Glove,
+  Fetid Baghnakhs y Power Glove): sin avisos de tamaño, color ni contraste; quedan 1-2 píxeles
+  sueltos en Luminite y Thornfist (motas y esporas: partículas, estilo conocido).
+- Pendientes/riesgos: sin probar en el juego (en la mano al golpear, en la barra a 1x, tirado en el
+  suelo). Los puñetazos (`_Punch`) quedan para la pasada de proyectiles.
+
 ## 2026-12-12 - Cada arma del Invocador con su propio diseño y su animación (D-060); los tomos, en la mano como libro
 
 - Objetivo: la quinta familia de D-060 (el dueño: "arregla los libros y sigue con el summoner").

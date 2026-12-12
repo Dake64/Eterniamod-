@@ -119,11 +119,11 @@ todas las armas").
   fénix bate las alas, el mundo gira dentro del Heart of Gaia...). Tabla: 129 armas animadas.
   Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni color; los únicos avisos
   son brillos sin contorno y chispas sueltas (estilo conocido).
-- **Hecho, SIN GUARDAR, sin jugar (2026-12-12):** los **9 tomos** del Cursed Mage y del
+- **Hecho y guardado (`ceb4866`), sin jugar (2026-12-12):** los **9 tomos** del Cursed Mage y del
   Elementalist ya no se empuñan como bastón (el dueño: "arregla los libros"): `CurseWeapon` y
   `ElementalStaff` tienen `HeldAsStaff` (true por defecto) y cada tomo lo pone en false, así el
   juego no gira 45° su rombo en la mano (como el Water Bolt). Los bastones siguen igual.
-- **Hecho, SIN GUARDAR, sin jugar (2026-12-12):** las **49 armas del Invocador**
+- **Hecho y guardado (`ceb4866`), sin jugar (2026-12-12):** las **49 armas del Invocador**
   (`tools/gen_summon_items.ps1`, nuevo; los ayudantes `MShaft`, `MBook`, `MDia`... pasaron de
   `gen_magic.ps1` a `weapon-kit.ps1`, con los mismos PNG de magia). Antes eran 5 plantillas (un
   mismo látigo con gancho recoloreado 16 veces, un libro de pie con cara, una caja gris). Ahora:
@@ -141,9 +141,25 @@ todas las armas").
   Tabla: 178 armas animadas. Compila; 202/202. Revisor (primer fotograma): sin avisos de tamaño ni
   color; quedan "contorno claro" en lo que brilla (Legion Lash, Void Grimoire) y un murciélago
   suelto del Swarm Grimoire (partícula), estilo conocido.
-- **Siguiente familia:** guanteletes (Fighter, 26), Guardian (13) y lo que queda de promoción
-  (ArcaneFocus, ImpactMace, InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los
-  impactos, después.
+- **Hecho y guardado, sin jugar (2026-12-12):** los **13 puños del Fighter**
+  (`tools/gen_fists.ps1`, nuevo). Antes eran un mismo guante de pie, dedos arriba, recoloreado 13
+  veces. Ahora cada uno es un PUÑO que golpea a la derecha, de lado (como el emoji): el puño de la
+  izquierda, el dorso, y delante los cuatro dedos doblados uno sobre otro, el pulgar arriba. Se usa
+  como una pistola (`useStyle` Shoot), así que el juego lo sostiene recto y lo gira hacia el
+  cursor: los nudillos van delante. Cada uno con su forma y algo que se mueve: vendas con la punta
+  suelta al viento, una manopla de hierro con un brillo que baja, un guante de minero con hebilla de
+  oro y una moneda que gira, enredaderas con espinas y esporas, roca con lava que late y llamas, tres
+  garras de hueso con una vena y sangre, un guante de boxeo con un ala que aletea, placas de mitrilo
+  con un fragmento de hielo que crece, un halo con una luz que lo recorre, una media luna de oro con
+  icor, el caparazón y el cuerno de un escarabajo con veneno, cristal lunar con motas que caen hacia
+  él, y los cuatro fragmentos que despiertan por turnos entre llamas de sombra. Un primer borrador en
+  diagonal (como las garras de vanilla) parecía 13 botellas: no se veía ningún dedo. Los puñetazos
+  (`_Punch`) no se tocaron (proyectiles, después). Tabla: 191 armas animadas. Compila; 202/202.
+  Revisor (primer fotograma, contra Bladed Glove, Fetid Baghnakhs y Power Glove): sin avisos de
+  tamaño, color ni contraste; solo partículas sueltas (esporas, motas), estilo conocido.
+- **Siguiente familia:** Guardian (13) y lo que queda de promoción (ArcaneFocus, ImpactMace,
+  InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los impactos (también los puñetazos
+  del Fighter), después.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?
