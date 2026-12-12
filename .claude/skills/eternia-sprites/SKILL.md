@@ -22,12 +22,17 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
   tabla de `Content/Systems/WeaponAnimationSystem.cs`. Ojo: en PowerShell `'R'` y `'r'` son la
   misma clave de una tabla, y `$W` y `$w` la misma variable; `-contains` y `-eq` tampoco
   distinguen mayúsculas (usa `-ccontains`, `-ceq`, `-cne`).
-- **Armas de perfil** (pistolas, rifles, cañones; luego arcos y bastones): `gen_guns.ps1` las
+- **Armas de perfil** (pistolas, rifles, cañones, arcos; luego bastones): `gen_guns.ps1` las
   dibuja por MATERIALES con cajas, líneas y discos (`WB`, `WL`, `WC`); `WShade` aclara la fila de
   arriba de cada pieza y oscurece la de abajo; `'!clave'` es un tono fijo (brillo, remache).
   `WTones` crea los tonos claro y oscuro de cada material; `WMerge` une los colores casi gemelos
   (10 o menos por canal) en los 4 frames a la vez: sin él, un arma de 8 materiales daba ~35
   colores contra los 9-17 de vanilla.
+- **Arcos** (`gen_bows.ps1`): la cuerda es una columna recta a la izquierda y las palas una D
+  hacia la derecha (`DCurve`: media elipse; `-hook` curva las puntas de un recurvo). `BowCurve`
+  ensancha cada fila según la pendiente (`BowSpan`): con 2 píxeles fijos por fila, lo inclinado
+  salía en escalera. `BowTone` pone el lado de la cuerda claro y el de fuera oscuro. La cuerda va
+  del color del material, nunca blanca (todas iguales confundían los arcos entre sí).
 - Un generador de armas con kit (`. weapon-kit.ps1` y entradas `@{ n='Nombre' ...}`) se adueña
   de esos nombres: `gen_items.ps1` se los salta y `WeaponAnimationSourceSmokeTest` exige su
   línea en la tabla, con los mismos ticks (`t=`).
@@ -38,7 +43,8 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 |---|---|
 | Iconos de ítems (armas sin generador propio, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
 | Espadas del Espadachín y sables (21, animadas; D-060) | `gen_swords.ps1` + `weapon-kit.ps1` |
-| Armas de fuego: Pistolero, prototipos del Ranger, Energy Gunner, Training Pistol (46, animadas) | `gen_guns.ps1` + `weapon-kit.ps1` |
+| Armas de fuego: Pistolero, prototipos del Ranger, Energy Gunner, Training Pistol, Energy Sidearm (47, animadas) | `gen_guns.ps1` + `weapon-kit.ps1` |
+| Arcos y ballestas: Archer, Ranger, Longbow y Resonant Crossbow de promoción (21, animados) | `gen_bows.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

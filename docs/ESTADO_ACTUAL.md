@@ -1,10 +1,14 @@
 # Estado actual
 
-Última actualización: **2026-12-11**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-12**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
-- **Publicada en el Workshop:** **0.9**, subida por el dueño el 2026-12-05 a las 13:53 con
+- **Publicada en el Workshop: 0.10** (2026-12-10; comprobada en el Workshop, SHA `FBE8626B…`;
+  anunciada, con las guías y el póster en #mod-news). Lo que sigue de la 0.9 y la 0.10 es historia.
+- **Siguiente: 0.11**, aprobada por el dueño el 2026-12-11 pero aún sin abrir (`build.txt` dice
+  0.10): llevará los Prototipos nuevos y las armas redibujadas (D-060).
+- **0.9:** subida por el dueño el 2026-12-05 a las 13:53 con
   tModLoader 2026.10.3.1 (`2026.10\ETERNIA.tmod`: 801 archivos, SHA-256 `BF0488DF…041483`, igual
   al build local). Anunciada en el Discord el mismo día. Las 0.8 (`2026.8`) y 0.7 (`2026.7`)
   siguen en el Workshop para los tModLoader viejos.
@@ -97,12 +101,20 @@ todas las armas").
   `WeaponAnimationSourceSmokeTest` exige que generador y tabla nombren las mismas armas con los
   mismos ticks. Arreglado de paso: `WRender` confundía `pL` con `pl` (las mayúsculas). Revisor:
   sin avisos de color; el contraste entra en el rango de vanilla (0,42-0,86). Compila; 202/202.
-- **Siguiente familia:** los arcos (19, con `WB/WL/WC`); luego bastones y libros (Magic,
-  40), látigos e invocaciones (Summoner, 49), guanteletes (Fighter, 26), Guardian (13) y
-  promoción (13). Los proyectiles y los impactos, después.
-- **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun` y
-  `$GunslingerGunSizes`. ¿Se borran? `Shp-Gun` aún dibuja la Nullsteel Repeater (con la plantilla
-  de rifle) hasta que se hagan los arcos; después quedará sin uso también.
+- **Hecho y guardado, sin jugar (2026-12-12):** los **21 arcos y ballestas** (`tools/gen_bows.ps1`,
+  nuevo): los 16 del Archer, el Training Bow, el Revenite Longbow, la Nullsteel Repeater, el
+  Longbow y la Resonant Crossbow. Antes eran un mismo dibujo pequeño recoloreado con cuerda blanca.
+  Ahora: cuerda del color del material a la izquierda, palas en D (como vanilla) y algo que se
+  mueve en cada uno (el corazón del Crimson Hunter late, la luna cruza el sol del Eclipse Recurve,
+  un carámbano crece y se rompe en el Frostpiercer...). También la **Energy Sidearm** pasó a
+  `gen_guns` (47 armas de fuego). Tabla: 89 armas animadas. Compila; 202/202. Revisor: sin
+  avisos de color; tamaños entre 104 % y 133 % de su par de vanilla.
+- **Siguiente familia:** bastones y libros (Magic, 40); luego látigos e invocaciones (Summoner,
+  49), guanteletes (Fighter, 26), Guardian (13) y lo que queda de promoción (ArcaneFocus,
+  ImpactMace, InfinityTome, PracticeYoyo, RageCleaver). Los proyectiles y los impactos, después.
+- **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
+  `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
+  NUEVA sin generador propio). ¿Se borran?
 - Instalada la skill pública **codixel** (`%USERPROFILE%\.claude\skills\codixel`, MIT): solo se
   usan sus principios de estilo; su flujo de "pedir una imagen de referencia" choca con D-028
   y manda la `eternia-sprites` (D-049).

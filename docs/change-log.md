@@ -17,6 +17,49 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - Cada arco con su propio diseño y su animación (D-060)
+
+- Objetivo: la tercera familia de D-060, después de las espadas y las armas de fuego.
+- Archivos principales:
+  - `tools/gen_bows.ps1` (nuevo): 21 arcos y ballestas: los 16 del Archer, el Training Bow, el
+    Revenite Longbow y la Nullsteel Repeater del Ranger, y el Longbow y la Resonant Crossbow de
+    promoción. Dibuja con `weapon-kit.ps1` y añade `DCurve`, `BowSpan`, `BowTone` y `BowCurve`.
+  - `tools/gen_guns.ps1`: + la Energy Sidearm (la pistola de promoción del Energy Gunner, que se
+    había quedado en la plantilla de `gen_items`). Ya son 47.
+  - `Content/Systems/WeaponAnimationSystem.cs`: 22 líneas nuevas (89 armas animadas).
+  - `tests/WeaponAnimationSourceSmokeTest.ps1`: exige `gen_bows.ps1` y al menos 89 armas.
+  - `tools/gen_items.ps1`: comentario (los arcos ya no son suyos; los salta solo).
+- Cambios:
+  - Antes los 18 arcos eran un mismo dibujo de 7x16 recoloreado, más pequeño que los de vanilla, con
+    una cuerda blanca gruesa. Ahora cada uno se dibuja desde su nombre y lo que hace, a la manera de
+    vanilla: la cuerda recta a la izquierda, del color del material, y las palas en D hacia la
+    derecha. Lo que se mueve: el lazo del Training Bow, las hojas del Hunter's Branch, una luciérnaga
+    en el Woodland Longbow, tres puntos que cuentan hasta el tercer tiro en el Falcon Bow, el viento
+    en el Wind Whisper, un avispón en el Jungle Stinger, un gusano que se asoma en el Corrupt Hunter,
+    el corazón que late en el Crimson Hunter, la lava que baja por el Molten Longbow, las gemas del
+    Revenite que despiertan, las poleas que giran en el Mythril Precision Bow, un carámbano que crece
+    y se rompe en el Frostpiercer, un zarcillo en el Chlorophyte Sniper Bow, la luna que cruza el sol
+    en el Eclipse Recurve, los glifos del Temple Judgement, el ojo y la niebla del Dragonbone Bow,
+    los cuatro fragmentos del Celestial Horizon, el amanecer que sube por el Eternal Horizon, un
+    virote que entra en la Nullsteel Repeater, la cuerda que vibra en el Longbow y el diapasón que
+    suena en la Resonant Crossbow.
+  - Fallos nombrados y corregidos en la revisión (D-030): con 2 píxeles por fila las palas
+    inclinadas salían en escalera (ahora `BowSpan` ensancha la fila según la pendiente); la curva en
+    seno dejaba una V (ahora media elipse); cuerdas blancas iguales en todos; plumas del Falcon en
+    damero; el vacío del Eternal Horizon era una bola negra pegada por fuera (ahora engastado en oro).
+- Verificación:
+  - compila y pasan las 202 pruebas; `gen_bows` dos veces da los mismos PNG; `gen_items` no cambia
+    ningún otro PNG;
+  - `sprite_check` sobre el frame 0 contra su par de vanilla (Wooden, Demon, Molten Fury, Hellwing,
+    Ice, Pulse, Tsunami, Phantasm, Hallowed Repeater): sin avisos de color; el Longbow se acortó
+    (144 % → 133 % del Molten Fury); el Molten Longbow subió de contraste. Queda "contorno claro"
+    en el Molten Longbow: es la lava, que brilla (estilo conocido);
+  - no se probó dentro del juego.
+- Pendientes/riesgos:
+  - `Shp-Bow` y `Shp-Gun` de `gen_items.ps1` quedan sin uso (como `Shp-GunslingerGun`): preguntar
+    al dueño antes de borrarlos;
+  - faltan la magia, el Invocador, el Fighter, el Guardian y el resto de la promoción.
+
 ## 2026-12-12 - Cada arma con su propio diseño y su animación: espadas y armas de fuego (D-060)
 
 - Objetivo: el dueño pidió que todas las armas "se sientan diferente al terraria normal y al

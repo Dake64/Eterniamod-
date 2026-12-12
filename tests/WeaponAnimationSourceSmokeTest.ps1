@@ -10,9 +10,9 @@ $ErrorActionPreference = "Stop"
 #   - every listed weapon has exactly one class and one PNG, the PNG splits into that many frames
 #     of even height (2x2 art), and the frames really differ (it animates);
 #   - every weapon PNG at least three times as tall as it is wide (a strip) is listed -- the
-#     tallest still pictures, the bows and the totems, are exactly twice;
+#     tallest still pictures (the totems) are exactly twice;
 #   - the ticks per frame stay in a sane range (4-16: faster flickers, slower reads as stuck);
-#   - the weapon-kit generators (gen_swords.ps1, gen_guns.ps1...) and the table list the same
+#   - the weapon-kit generators (gen_swords.ps1, gen_guns.ps1, gen_bows.ps1...) and the table list the same
 #     weapons, and gen_items.ps1 leaves those to them. A gun strip is wider than it is tall, so
 #     only this keeps a gun from being drawn as frames but never registered.
 
@@ -25,7 +25,7 @@ foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void 
 }
 
 $entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
-if ($entries.Count -lt 67) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords and the 46 firearms alone are animated." }
+if ($entries.Count -lt 89) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords, the 47 firearms and the 21 bows alone are animated." }
 
 Add-Type -AssemblyName System.Drawing
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
@@ -64,7 +64,7 @@ foreach ($png in Get-ChildItem $weapons -Recurse -Filter *.png) {
 }
 
 if (-not (Test-Path (Join-Path $repoRoot "tools\weapon-kit.ps1"))) { throw "tools\weapon-kit.ps1 is missing; the weapons could not be regenerated." }
-foreach ($g in 'gen_swords.ps1', 'gen_guns.ps1') {
+foreach ($g in 'gen_swords.ps1', 'gen_guns.ps1', 'gen_bows.ps1') {
     $gp = Join-Path $repoRoot "tools\$g"
     if (-not (Test-Path $gp)) { throw "tools\$g is missing; its weapons could not be regenerated." }
     if ((Get-Content -Raw $gp) -notmatch '(?m)^\s*\.\s+.*weapon-kit\.ps1') { throw "$g no longer draws with weapon-kit.ps1." }

@@ -95,6 +95,30 @@ namespace Eternia.Content.Systems
             ("CelestialBeam", 4, 7),         // a star falls into the halo
             ("AntimatterCannon", 4, 7),      // the drop turns itself inside out
             ("EterniaReactorCannon", 4, 7),  // the twin cores pulse, light runs the barrels
+            ("EnergySidearm", 4, 8),         // the heat gauge fills, then pings
+
+            // tools/gen_bows.ps1 -- the Ranger's bows and the Archer's
+            ("TrainingBow", 4, 10),          // the ribbon at the nocking point flutters
+            ("HuntersBranch", 4, 9),         // the twig's leaves flutter
+            ("WoodlandLongbow", 4, 10),      // a firefly circles it
+            ("FalconBow", 4, 8),             // three pips count to the third shot, then flash
+            ("WindWhisper", 4, 7),           // the wind streams past
+            ("JungleStinger", 4, 8),         // a hornet buzzes round it
+            ("CorruptHunter", 4, 9),         // the worm peeks out of the grip
+            ("CrimsonHunter", 4, 8),         // the heart beats
+            ("MoltenLongbow", 4, 7),         // lava runs down the limbs, sparks rise
+            ("ReveniteLongbow", 4, 9),       // the soul-stones wake from the grip out
+            ("MythrilPrecisionBow", 4, 8),   // the cams turn, the sight pin brightens
+            ("Frostpiercer", 4, 8),          // an icicle grows under the tip and breaks
+            ("ChlorophyteSniperBow", 4, 9),  // a tendril uncurls from the seed pod
+            ("EclipseRecurve", 4, 9),        // the moon crosses the sun
+            ("TempleJudgement", 4, 8),       // the glyphs light one after another
+            ("DragonboneBow", 4, 8),         // the skull's eye glows, mist curls from its jaws
+            ("CelestialHorizon", 4, 8),      // the four fragments flare in turn
+            ("EternalHorizon", 4, 9),        // a dawn climbs the limbs toward the void
+            ("NullsteelRepeater", 4, 8),     // a bolt slides into the groove, the void burns
+            ("Longbow", 4, 10),              // the string hums
+            ("ResonantCrossbow", 4, 8),      // the tuning fork rings, a note rises
         };
 
         public override void PostSetupContent()

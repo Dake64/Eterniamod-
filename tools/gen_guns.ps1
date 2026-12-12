@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 # tools/gen_guns.ps1 -- every firearm, one by one (D-060): the Gunslinger's 15 and his Training
-# Pistol, the Ranger's 9 lab prototypes, the Energy Gunner's 21.
+# Pistol, the Ranger's 9 lab prototypes, the Energy Gunner's 21 and his Energy Sidearm.
 #
 # Until 2026-12-11 gen_items.ps1 drew them: the Gunslinger's guns one by one but flat, and the 30
 # energy and prototype guns from four templates (pistol, rifle, cannon, rail) recoloured -- the
@@ -351,6 +351,17 @@ $guns += @{ n='UnstablePlasmaCannon'; W=31; H=14; t=9; dark='100E12'; glow=@('pl
 
 # ======================================= THE ENERGY GUNNER =======================================
 
+# The Energy Gunner's first gun, given at the promotion: a plain gunmetal sidearm with a heat
+# gauge on its side. The gauge fills, then flashes -- the ping that says the Discharge is ready.
+$guns += @{ n='EnergySidearm'; dir=$promo; W=18; H=11; t=8; dark='14100E'; glow=@('hOn','hPing','emit')
+  pal=@{ f='5A5E68'; s='7A808C'; m='6A6E78'; q='4A4E58'; gz='241E1C'; hOn='FF9A3A'; hOff='4A2E22'; hPing='FFE6A0'; emit='FFB050'; g='4A3E3A'; trig='18161A'; k='4A4C56' }
+  fr=@{ emit=@('A06A30','FFB050','FFE6A0','FFB050') }
+  d={ param($g,$f)
+    WB $g 3 1 11 2 's'; WB $g 2 3 11 5 'f'; WB $g 12 2 15 4 'm'; WB $g 16 2 16 4 'q'; WP $g 17 3 '!emit'
+    WB $g 5 3 9 3 '!gz'; $lit = @(1,2,3,3)[$f]
+    for ($i=0;$i -lt 3;$i++){ WP $g (5 + 2 * $i) 3 $(if ($f -eq 3) { '!hPing' } elseif ($i -lt $lit) { '!hOn' } else { '!hOff' }) }
+    WB $g 3 6 5 7 'g'; WB $g 2 8 4 10 'g'; WP $g 3 9 '!hOff'; WP $g 6 6 '!trig'; WP $g 7 6 'k'; WB $g 6 7 7 7 'k' } }
+
 # SPEARHEAD: a pistol whose emitter is a spear point; the beam's channel runs down to its tip.
 $guns += @{ n='BeamPistol'; W=20; H=11; t=6; dark='10141E'; glow=@('ch','chHot')
   pal=@{ f='C8D0DC'; fin='5A6478'; sp='8A9AB8'; ch='4AA0FF'; chHot='E0F4FF'; g='3A4250'; trig='1A1E26'; k='4A5262' }
@@ -358,7 +369,7 @@ $guns += @{ n='BeamPistol'; W=20; H=11; t=6; dark='10141E'; glow=@('ch','chHot')
     WB $g 3 2 10 5 'f'; foreach ($x in 5,7,9) { WP $g $x 1 '!fin' }
     WB $g 11 2 15 2 'sp'; WB $g 11 3 18 4 'sp'; WB $g 11 5 15 5 'sp'
     for ($x=12;$x -le 17;$x++){ WP $g $x 3 $(if ((WMod ($x - 2 * $f) 8) -lt 2) { '!chHot' } else { '!ch' }) }
-    WB $g 3 6 5 7 'g'; WB $g 2 8 4 9 'g'; WB $g 2 10 4 10 'f'; WP $g 6 6 '!trig'; WP $g 7 6 'k'; WB $g 6 7 7 7 'k' } }
+    WB $g 3 6 5 7 'g'; WB $g 2 8 4 10 'g'; WP $g 3 9 '!hOff'; WP $g 6 6 '!trig'; WP $g 7 6 'k'; WB $g 6 7 7 7 'k' } }
 
 # PHOTON PUSH: a gold blaster with a bell mouth; light flows down its neck and the bell's lip
 # blazes -- the push.

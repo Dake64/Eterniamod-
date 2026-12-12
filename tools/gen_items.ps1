@@ -755,6 +755,7 @@ function ShapeFor($name,$base,$folder){
           default   { if ($n -match 'Minigun|Barrage') { return @{ s='gun'; k='minigun'; w=22; h=12 } } else { return @{ s='gun'; k='smg'; w=16; h=10 } } }
         }
       }
+      # Since 2026-12-12 every bow is gen_bows.ps1's (D-060) and skipped above; this only draws a NEW one.
       if ($base -eq 'ArcherBow' -or $n -match 'Bow$|Longbow|Recurve|Horizon|Hunter$|Stinger|Frostpiercer|Whisper|Branch|Judgement') { return @{ s='bow'; w=10; h=18 } }
       if ($base -eq 'EnergyWeapon' -or $n -match 'Beam|Laser|Photon|Plasma|Pulse|Ion|Fusion|Quantum|Tesla|Arc|Nova|Antimatter|Neutron|Singularity|Coil|Spark|Electromagnetic|Reactor|Railgun|Stellar|Celestial') {
         if ($n -match 'Railgun|Rail') { return @{ s='gun'; k='railgun'; w=24; h=9 } }
