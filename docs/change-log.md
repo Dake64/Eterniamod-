@@ -17,6 +17,64 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-12 - La interfaz es un relicario de almas (D-062)
+
+- Objetivo: el dueño: "que se vea que la UI es del mod, que se vea característica". De tres
+  bocetos (vacío, relicario, cristal) eligió el B: "usa la B".
+- Archivos principales: `Content/UI/EterniaUI.cs`, `Content/UI/EterniaHubUI.cs`,
+  `tests/UIPixelArtChromeSourceSmokeTest.ps1`, `tests/TooltipZOrderSourceSmokeTest.ps1`.
+- Cambios:
+  - Paleta de piedra nocturna (fondo, superficie y borde más violetas), más `Gold`, `GoldLight`,
+    `GoldDark` y `TitleText`.
+  - `DrawPanel` ahora pinta un marco de piedra con vetas, una moldura dorada, una regla dorada
+    bajo la banda y rombos de oro en las esquinas. Las ventanas grandes llevan además el cristal
+    de alma del icono como joya y uno chico en cada esquina.
+  - Los paneles que dicen la altura de su banda (tooltip, medidor de jefe, primeros pasos) son
+    compactos y escriben a 6-10 píxeles del borde. Llevan un marco delgado, sin joya y sin
+    cristales en las esquinas (`grand` en `DrawPanel`). Se quitó el parámetro `crest` para que la prueba del tooltip siga fijando su
+    llamada.
+  - Título en crema. `DrawButton` es una tecla de piedra teñida, con borde dorado bajo el
+    ratón. `DrawPill` y `DrawProgressBar` llevan borde dorado.
+  - Ayudante nuevo `DrawTab`: las pestañas del menú P y los filtros del Códice dejan de ser
+    rectángulos planos.
+  - El Códice (`BossLogUI`) deja su marco propio (degradado, escuadras, brillo) y usa
+    `DrawPanel`. La barra de progreso baja de +62 a +68 y los filtros de +90 a +94, para no
+    pisar la regla dorada. La etiqueta ETERNIA pasa a Right-150, porque el botón X la tapaba.
+- Verificación: compila. Se miró una vista previa que copia el dibujo píxel a píxel; el script
+  está en el scratchpad y no entra al repo.
+- Pendientes y riesgos: no se ha visto dentro del juego. Falta revisar cada panel, las tiras
+  del HUD, los tooltips y otras escalas de interfaz. No se toca el CHANGELOG para jugadores
+  hasta abrir la 0.11.
+
+## 2026-12-12 - Las 6 subclases sin terminar, fuera de los textos y cerradas en el juego (D-061)
+
+- Objetivo: el dueño: "quiero que quites las subclases que no están en el juego… esas subclases
+  son pa futuro" y "bloquéalas en el juego".
+- Textos (commit `21de9a5`): las dos descripciones y `changelog.txt` dicen "twelve subclasses" y
+  solo nombran las 12 terminadas; IN PROGRESS dice que vienen más, sin nombres. Se quitaron sus
+  menciones de las notas de cambios viejas. `ReleaseStateSourceSmokeTest` falla si un texto para
+  jugadores nombra una sin terminar.
+- Juego:
+  - `ClassPromotionRules`: `PromotionAffinity` (cada subclase y su rama), `IsPromotionOpen`,
+    `IsAffinityOpen` y `OpenOnly` (leen `ReleaseState`). El ascenso, la subclase guardada
+    (`SanitizeLockedPromotion`) y la afinidad dominante solo cuentan subclases terminadas.
+  - `PassiveRegistry`: un nodo de rama cerrada no se puede comprar; `DropClosed` lo quita de una
+    partida vieja y devuelve su coste. `EterniaStatsPlayer` lo hace al cargar y pone a 0 las
+    afinidades cerradas.
+  - `PassiveUI`: una rama se dibuja solo si además está abierta; Shadow (Necromancer) sale de la
+    lista visible. Las otras cinco ya estaban ocultas desde la v1, pero una partida vieja podía
+    tenerlas.
+  - `SubclassPlayer`: un personaje guardado en una subclase cerrada recibe un aviso al entrar al
+    mundo y vuelve a elegir entre las terminadas.
+  - Los textos dicen ahora que sus caminos "stay closed until they are ready" (ya no que el
+    Eterno avisa).
+- Pruebas: `PromotionRulesSmokeTest` compila también `ReleaseState` y comprueba, para cada
+  subclase, que se abre o se cierra con la lista; `PassiveTreeV1VisibilitySourceSmokeTest` pone
+  Shadow entre las ocultas y exige que la visibilidad pregunte por `IsAffinityOpen`.
+- Pendientes/riesgos: sin probar en el juego (sobre todo una partida vieja con puntos en Shadow o
+  guardada como Necromancer). Las guías en inglés del Discord (Elementalist, Infinity Mage) aún
+  nombran al Virtuoso y al Necromancer.
+
 ## 2026-12-12 - Cada escudo del Guardian, al tamaño de vanilla y con su animación (D-060)
 
 - Objetivo: la séptima familia de D-060 (el dueño: "sigue con el guardian").

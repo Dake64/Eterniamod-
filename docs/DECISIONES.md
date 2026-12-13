@@ -395,9 +395,26 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   (las de `ReleaseState.FinishedSubclasses`, D-039). Las demás (hoy Berserker, Stunner, Yoyo
   Master, Necromancer, Arcane Bard y Virtuoso) son para versiones futuras: ni la descripción del
   mod, ni la del Workshop, ni `changelog.txt` las nombran ni las cuentan ("Twelve subclasses");
-  IN PROGRESS solo dice que vienen más. Cuando una se termina, entra en la lista y en los textos.
-  `ReleaseStateSourceSmokeTest` lo vigila. *Por qué:* el dueño: "quiero que quites las subclases
-  que no están en el juego… no quiero que las muestres porque esas subclases son pa futuro".
+  IN PROGRESS solo dice que vienen más. **Y dentro del juego están cerradas:** nadie asciende a
+  ellas, un alma guardada en una vuelve a elegir entre las terminadas, sus ramas del árbol de
+  pasivas no se ven ni se compran, y los puntos que una partida vieja tenía en ellas se devuelven
+  (`ClassPromotionRules.IsPromotionOpen` / `IsAffinityOpen`, que leen `ReleaseState`). Cuando
+  una se termina, entra en la lista y se abre sola: ascenso, rama y textos.
+  `ReleaseStateSourceSmokeTest` y `PromotionRulesSmokeTest` lo vigilan. *Por qué:* el dueño:
+  "quiero que quites las subclases que no están en el juego… no quiero que las muestres porque
+  esas subclases son pa futuro"; y después: "bloquéalas en el juego".
+- **D-062** · 2026-12-12 · **La interfaz es un relicario de almas.** Toda ventana tiene un marco de
+  piedra nocturna (violeta, con luz arriba a la izquierda y vetas) y una moldura dorada por dentro.
+  Las ventanas grandes (Soul, Stats, Passives, Stable) llevan arriba **el cristal de alma del
+  icono del mod** (los cuatro colores de clase y el centro blanco) engastado en oro, que sobresale
+  7 píxeles como mucho (las pestañas del menú quedan 8 más arriba), y un cristal chico en cada
+  esquina; los paneles compactos (tooltips, medidor del jefe, tiras del HUD) llevan un marco más
+  delgado y sin cristales. También: una regla dorada bajo el título, con una piedra del color del panel; el título
+  en crema; barras y etiquetas con borde dorado; botones que se iluminan en oro bajo el ratón;
+  pestañas de piedra, con la abierta en oro. Todo sale de los ayudantes de `EterniaUI` (D-035),
+  así que se cambió en un solo sitio. Los colores con significado (rareza, almas, ramas) no se
+  tocan. `UIPixelArtChromeSourceSmokeTest` lo vigila. *Por qué:* el dueño: "que se vea que la UI
+  es del mod, que se vea característica"; de tres bocetos eligió este: "usa la B".
 
 ## Técnica
 

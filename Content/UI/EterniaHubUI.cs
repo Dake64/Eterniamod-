@@ -131,7 +131,6 @@ namespace Eternia.Content.UI
             }
 
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
 
             Rectangle bar = TabStrip();
             Point mouse = new Point(Main.mouseX, Main.mouseY);
@@ -165,34 +164,10 @@ namespace Eternia.Content.UI
 
                 bool active = tabs[i].open;
                 bool hover = rect.Contains(mouse);
-                Color brand = EterniaUI.Brand;
 
-                Color fill =
-                    active ? Color.Lerp(EterniaUI.PanelSurface, brand, 0.30f) :
-                    hover ? Color.Lerp(EterniaUI.PanelSurfaceAlt, brand, 0.18f)
-                          : EterniaUI.PanelSurface * 0.9f;
-
-                spriteBatch.Draw(pixel, rect, fill);
-
-                // The active tab is underlined into the page below it; the rest get a faint
-                // baseline so the strip still reads as one connected row.
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(rect.X, rect.Bottom - 2, rect.Width, 2),
-                    active ? brand : brand * 0.30f);
-
-                if (active)
-                {
-                    spriteBatch.Draw(
-                        pixel, new Rectangle(rect.X, rect.Y, rect.Width, 2), brand);
-                }
-
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    tabs[i].label,
-                    rect,
-                    active || hover ? Color.White : EterniaUI.MutedText,
-                    0.6f);
+                // A night-stone plate; the open page's is lit in the brand and rimmed in gold
+                // (the reliquary chrome, 2026-12-12).
+                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, EterniaUI.Brand, active, hover);
 
                 if (hover)
                 {

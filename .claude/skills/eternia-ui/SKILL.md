@@ -25,11 +25,13 @@ description: Cómo se hace la interfaz de Eternia (paneles, barras de recurso, H
 | Paneles grandes, uno a la vez | `CloseMajorPanelsExcept`, `CloseAllMajorPanels`, `AnyMajorPanelOpen` |
 | Cuándo dibujar | `ShouldDrawPlayerUI`, `ShouldDrawHudStrip`, `ShouldDrawWorldOverlay` |
 | Que un error no tumbe la capa | `GuardedDraw("<nombre>", ...)` dentro de la capa de interfaz |
-| Dibujar | `DrawPanel`, `DrawHeader`, `DrawButton`, `DrawCloseButton`, `DrawPill`, `DrawProgressBar`, `DrawFloatingResourceBar`, `DrawConnector`, `DrawDivider` |
+| Dibujar | `DrawPanel`, `DrawHeader`, `DrawButton`, `DrawCloseButton`, `DrawPill`, `DrawProgressBar`, `DrawTab`, `DrawFloatingResourceBar`, `DrawConnector`, `DrawDivider` |
 | Texto | `DrawText`, `DrawCenteredText`, `DrawWrappedText`, `DrawTrimmedText`, `FitText`, `WrapText` |
 | Tooltips | `QueueTooltip` + `DrawQueuedTooltip` (o `DrawTooltip`) |
 
 Ver la firma exacta en `EterniaUI.cs` antes de llamarlos.
+
+**El estilo es un relicario de almas** (D-062): piedra nocturna, moldura dorada y el cristal de alma del icono. Lo ponen estos ayudantes; un panel nuevo que los use ya sale con él. No pintar marcos a mano. Detalle: `docs/ui-rework.md`.
 
 ## 3. Cómo se organiza
 

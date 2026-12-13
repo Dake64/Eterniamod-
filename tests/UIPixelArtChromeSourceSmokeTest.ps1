@@ -91,6 +91,41 @@ foreach ($signature in $required.Keys) {
     }
 }
 
+# --- The soul reliquary (2026-12-12, the owner's pick: "usa la B") -------------
+# Night-stone frame, a gold trim, the soul crystal of the mod's icon as a crest on every window
+# and in its corners, a gold rule under the title. It is what makes the UI Eternia's own; one
+# careless edit of DrawPanel would quietly turn it back into a generic violet box.
+$panelBody = Get-MethodBody $src "public static void DrawPanel("
+foreach ($piece in @("StoneGrain", "Gold", "Crest(", "crystals: true")) {
+    if ($panelBody -notmatch [regex]::Escape($piece)) {
+        throw "DrawPanel no longer draws the reliquary's '$piece'; the window is a plain box again."
+    }
+}
+if ($panelBody -notmatch 'headerHeight < 0 && rect\.Width >= 240') {
+    throw "Only a full window (sized by guess, wide enough) wears the crest; tooltips and strips must not."
+}
+$crestBody = Get-MethodBody $src "private static void Crest("
+if ($crestBody -notmatch 'SoulCrystal\(' -or $crestBody -notmatch 'rect\.Y \+ 10' -or $crestBody -notmatch 'Diamond\(spriteBatch, cx, cy, 17,') {
+    throw "The crest is the soul crystal set in gold, rising at most 7px over the frame (the hub's tabs sit 8px above)."
+}
+foreach ($soul in @("SoulRed", "SoulBlue", "SoulGreen", "SoulAmber")) {
+    if ((Get-MethodBody $src "private static void SoulCrystal(") -notmatch $soul) {
+        throw "The soul crystal has lost '$soul': it must keep the icon's four class colours."
+    }
+}
+foreach ($colour in @("Gold", "GoldLight", "GoldDark", "TitleText")) {
+    if ($src -notmatch "public static readonly Color $colour\b") { throw "EterniaUI is missing the reliquary colour '$colour'." }
+}
+if ((Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaHubUI.cs")) -notmatch 'EterniaUI\.DrawTab\(') {
+    throw "The hub's tabs must be drawn by EterniaUI.DrawTab (stone plates, the open one rimmed in gold)."
+}
+# The Codex is a hub page too: it once drew a frame of its own (gradient, brackets, glow) and was
+# the one tab that did not look like the rest.
+$codexUi = Get-Content -Raw (Join-Path $repoRoot "Content\UI\BossLogUI.cs")
+if ($codexUi -notmatch 'EterniaUI\.DrawPanel\(spriteBatch, panel, Accent\)' -or $codexUi -notmatch 'EterniaUI\.DrawTab\(') {
+    throw "The Boss Codex must wear the shared reliquary frame (EterniaUI.DrawPanel) and tabs (EterniaUI.DrawTab)."
+}
+
 # --- The bevel and outline colours are still defined -------------------------
 
 foreach ($colour in @("PanelHighlight", "PanelShadow", "PanelOutline")) {

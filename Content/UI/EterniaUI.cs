@@ -30,22 +30,40 @@ namespace Eternia.Content.UI
         // player reads at a glance for decoration -- the same mistake as a passive node whose
         // colour said nothing. Identity belongs to the chrome; the content keeps its meaning.
         //
-        // The luminance ladder matches the old palette step for step, so contrast is preserved
-        // and nothing that was readable before becomes unreadable now.
+        // THE SOUL RELIQUARY (2026-12-12, the owner chose it from three mock-ups: "usa la B").
+        // A window is a reliquary built to hold a soul: a frame of carved NIGHT-STONE (these
+        // violets are the stone), a GOLD trim inside it, and the soul crystal of the mod's
+        // icon set as a crest on top (SoulCrystal / Crest below). The ladder still climbs
+        // step by step, so panels read as layered and white text stays readable.
         public static readonly Color PanelBackground =
-            new Color(12, 8, 20);
+            new Color(26, 22, 40);
 
         public static readonly Color PanelSurface =
-            new Color(24, 18, 38);
+            new Color(38, 32, 64);
 
         public static readonly Color PanelSurfaceAlt =
-            new Color(36, 28, 54);
+            new Color(58, 48, 80);
 
         public static readonly Color Border =
-            new Color(104, 84, 148);
+            new Color(110, 96, 144);
 
         public static readonly Color MutedText =
-            new Color(186, 176, 208);
+            new Color(190, 178, 214);
+
+        // The reliquary's gold: the trim inside every frame, the rule under a title, the rim
+        // of a bar, the setting of the crest. Chrome, so it never stands for a rarity.
+        public static readonly Color Gold =
+            new Color(200, 160, 80);
+
+        public static readonly Color GoldLight =
+            new Color(240, 216, 144);
+
+        public static readonly Color GoldDark =
+            new Color(146, 97, 28);
+
+        // A title on the reliquary is written in cream, not paper white.
+        public static readonly Color TitleText =
+            new Color(248, 236, 200);
 
         // The mod's signature violet, for chrome that needs an accent of its own rather than
         // borrowing one from whatever content it happens to be framing.
@@ -482,14 +500,29 @@ namespace Eternia.Content.UI
 
         private const int Px = 2;
 
+        // The night-stone's three tones: lit edge, face, shaded edge.
         public static readonly Color PanelHighlight =
-            new Color(70, 56, 104);
+            new Color(110, 96, 144);
+
+        private static readonly Color Stone =
+            new Color(74, 62, 104);
+
+        private static readonly Color StoneDark =
+            new Color(46, 38, 72);
 
         public static readonly Color PanelShadow =
-            new Color(6, 4, 12);
+            new Color(12, 10, 22);
 
         public static readonly Color PanelOutline =
-            new Color(3, 2, 7);
+            new Color(6, 5, 12);
+
+        // The four souls of the mod's icon (Warrior, Mage, Ranger, Summoner) round a white core.
+        private static readonly Color SoulRed = new Color(176, 30, 45);
+        private static readonly Color SoulBlue = new Color(74, 80, 200);
+        private static readonly Color SoulGreen = new Color(62, 154, 58);
+        private static readonly Color SoulAmber = new Color(208, 138, 40);
+        private static readonly Color SoulSeamLit = new Color(200, 192, 232);
+        private static readonly Color SoulSeamShade = new Color(140, 128, 176);
 
         private static void Fill(
             SpriteBatch spriteBatch,
@@ -628,25 +661,127 @@ namespace Eternia.Content.UI
             }
         }
 
+        // A gold fitting on each corner of the frame. A window's carries a small soul crystal
+        // in its setting; a HUD strip, too small for one, gets the bare gold stone.
         private static void CornerStuds(
             SpriteBatch spriteBatch,
             Rectangle rect,
             Color face,
             Color shade,
-            int inset = 3)
+            int inset = 3,
+            bool crystals = false,
+            float opacity = 1f)
         {
-            int r = 3;
+            int r = crystals ? 6 : 3;
             int c = inset + r;
 
-            Diamond(spriteBatch, rect.X + c, rect.Y + c, r, face, shade);
-            Diamond(spriteBatch, rect.Right - c - 1, rect.Y + c, r, face, shade);
-            Diamond(spriteBatch, rect.X + c, rect.Bottom - c - 1, r, face, shade);
-            Diamond(spriteBatch, rect.Right - c - 1, rect.Bottom - c - 1, r, face, shade);
+            CornerDiamond(spriteBatch, rect.X + c, rect.Y + c, r, face, shade, crystals, opacity);
+            CornerDiamond(spriteBatch, rect.Right - c - 1, rect.Y + c, r, face, shade, crystals, opacity);
+            CornerDiamond(spriteBatch, rect.X + c, rect.Bottom - c - 1, r, face, shade, crystals, opacity);
+            CornerDiamond(spriteBatch, rect.Right - c - 1, rect.Bottom - c - 1, r, face, shade, crystals, opacity);
         }
 
-        // A rule that tapers at both ends and carries a stone in the middle. A plain 2px bar
-        // under a title is chrome; this is a piece of furniture, which is what the difference
-        // between "a game UI" and "an RPG UI" mostly comes down to.
+        // One corner's fitting: a gold diamond, outlined and holding a crystal on a window.
+        private static void CornerDiamond(
+            SpriteBatch spriteBatch,
+            int x,
+            int y,
+            int r,
+            Color face,
+            Color shade,
+            bool crystal,
+            float opacity)
+        {
+            if (crystal)
+            {
+                Diamond(spriteBatch, x, y, r + 1, PanelOutline * opacity, PanelOutline * opacity);
+            }
+
+            Diamond(spriteBatch, x, y, r, face, shade);
+
+            if (crystal)
+            {
+                SoulCrystal(spriteBatch, x, y, 1, 1, 1, opacity);
+            }
+        }
+
+        // The soul crystal of the mod's icon: a kite of the four class colours round a white
+        // core, outlined. Measured in ART pixels (Px x Px blocks): w is its half-width, up and
+        // down how far its points reach. The mark that says "this is Eternia" on every window.
+        private static void SoulCrystal(
+            SpriteBatch spriteBatch,
+            int cx,
+            int cy,
+            int w,
+            int up,
+            int down,
+            float opacity = 1f)
+        {
+            for (int dy = -up - 1; dy <= down + 1; dy++)
+            {
+                for (int dx = -w - 1; dx <= w + 1; dx++)
+                {
+                    float reach = dy < 0 ? -dy / (up + 0.5f) : dy / (down + 0.5f);
+                    float inside = Math.Abs(dx) / (w + 0.5f) + reach;
+                    float rim = Math.Abs(dx) / (w + 1.5f) + (dy < 0 ? -dy / (up + 1.5f) : dy / (down + 1.5f));
+
+                    Color c;
+
+                    if (inside <= 1f)
+                    {
+                        float core =
+                            Math.Abs(dx) / (w * 0.38f + 0.5f) +
+                            Math.Abs(dy) / (Math.Max(up, down) * 0.32f + 0.5f);
+
+                        if (core <= 1f)
+                        {
+                            c = Color.White;
+                        }
+                        else if (dx == 0 || dy == 0)
+                        {
+                            // The seams between the four souls catch the light on the upper left.
+                            c = (dy < 0 || (dy == 0 && dx < 0)) ? SoulSeamLit : SoulSeamShade;
+                        }
+                        else
+                        {
+                            c = dy < 0
+                                ? (dx < 0 ? SoulRed : SoulBlue)
+                                : (dx < 0 ? SoulGreen : SoulAmber);
+                        }
+                    }
+                    else if (rim <= 1f)
+                    {
+                        c = PanelOutline;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+
+                    Fill(spriteBatch, cx + dx * Px - Px / 2, cy + dy * Px - Px / 2, Px, Px, c * opacity);
+                }
+            }
+        }
+
+        // The crest: the soul crystal set in gold on top of a window, breaking its frame -- the
+        // reliquary's jewel. Only windows wear it (not tooltips, not strips). It rises 7px over
+        // the top edge and no more: the hub's tabs sit 8px above the tallest page.
+        private static void Crest(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            float opacity)
+        {
+            int cx = rect.X + rect.Width / 2;
+            int cy = rect.Y + 10;
+
+            Diamond(spriteBatch, cx, cy, 17, PanelOutline * opacity, PanelOutline * opacity);
+            Diamond(spriteBatch, cx, cy, 15, GoldLight * opacity, GoldDark * opacity);
+            Diamond(spriteBatch, cx, cy, 12, Gold * opacity, GoldDark * opacity);
+            SoulCrystal(spriteBatch, cx, cy, 4, 4, 5, opacity);
+        }
+
+        // A gold rule that tapers at both ends and carries a stone in the middle, in the
+        // panel's accent: the one place a window says whose it is.
         private static void Filigree(
             SpriteBatch spriteBatch,
             int x,
@@ -657,16 +792,18 @@ namespace Eternia.Content.UI
         {
             if (width < 48)
             {
-                Fill(spriteBatch, x, y, width, Px, accent * 0.85f);
+                Fill(spriteBatch, x, y, width, Px, Gold * 0.85f);
                 return;
             }
 
-            Fill(spriteBatch, x + 10, y, width - 20, 1, accent * 0.85f);
-            Fill(spriteBatch, x + 22, y + 1, width - 44, 1, accent * 0.40f);
+            Fill(spriteBatch, x + 10, y, width - 20, 1, GoldLight * 0.9f);
+            Fill(spriteBatch, x + 10, y + 1, width - 20, 1, Gold * 0.9f);
+            Fill(spriteBatch, x + 22, y + 2, width - 44, 1, GoldDark * 0.6f);
 
-            Diamond(spriteBatch, x + width / 2, y, 3, accent, shade);
-            Diamond(spriteBatch, x + 14, y, 2, accent * 0.75f, shade);
-            Diamond(spriteBatch, x + width - 15, y, 2, accent * 0.75f, shade);
+            Diamond(spriteBatch, x + width / 2, y + 1, 4, GoldLight, GoldDark);
+            Diamond(spriteBatch, x + width / 2, y + 1, 2, accent, shade);
+            Diamond(spriteBatch, x + 14, y + 1, 2, Gold, GoldDark);
+            Diamond(spriteBatch, x + width - 15, y + 1, 2, Gold, GoldDark);
         }
 
         // Two-pixel banding. Not decoration: it gives a large flat fill a visible pixel
@@ -687,6 +824,9 @@ namespace Eternia.Content.UI
         // none); 0 forces no band; anything else is the band's height in pixels. A caller that
         // lays out its own text knows where its content starts and must say so -- the size
         // guess put the tooltip's underline straight through its first line.
+        // The reliquary's jewel (Crest) crowns only a full WINDOW -- one sized by guess (Soul,
+        // Stats, Passives, Stable). A panel that names its own band height (a tooltip, the boss
+        // meter, the first-steps card) keeps the frame and goes without.
         public static void DrawPanel(
             SpriteBatch spriteBatch,
             Rectangle rect,
@@ -709,7 +849,37 @@ namespace Eternia.Content.UI
             Rectangle inner =
                 new Rectangle(rect.X + Px, rect.Y + Px, rect.Width - Px * 2, rect.Height - Px * 2);
 
-            FillChamfered(spriteBatch, inner, PanelBackground * opacity, Chamfer - 1);
+            bool window = headerHeight > 0 || (headerHeight < 0 && rect.Height >= 140);
+
+            // A GRAND window is one sized by guess (Soul, Stats, Passives, Stable): it alone wears
+            // the deep stone, the crystal corners and the crest. A panel that names its own band
+            // (a tooltip, the boss meter, the first-steps card) is compact and writes its text
+            // 6-10px from the edge, so it keeps a thin frame and plain gold studs.
+            bool grand = window && headerHeight < 0;
+
+            // THE FRAME: night-stone, lit on the top and left, with a gold trim inside it. A
+            // grand window's stone is three art pixels deep; anything else's one, so content that
+            // sits close to the edge keeps its room.
+            int stoneDepth = grand ? Px * 3 : Px;
+
+            FillChamfered(spriteBatch, inner, Stone * opacity, Chamfer - 1);
+            Bevel(spriteBatch, inner, PanelHighlight * opacity, StoneDark * opacity, Px);
+            StoneGrain(spriteBatch, inner, stoneDepth, opacity);
+
+            Rectangle trim =
+                new Rectangle(
+                    inner.X + stoneDepth,
+                    inner.Y + stoneDepth,
+                    inner.Width - stoneDepth * 2,
+                    inner.Height - stoneDepth * 2);
+
+            FillChamfered(spriteBatch, trim, Gold * opacity, Chamfer - 2);
+            Bevel(spriteBatch, trim, GoldLight * opacity, GoldDark * opacity, 1);
+
+            Rectangle body =
+                new Rectangle(trim.X + Px, trim.Y + Px, trim.Width - Px * 2, trim.Height - Px * 2);
+
+            FillChamfered(spriteBatch, body, PanelBackground * opacity, Chamfer - 3);
 
             // A TITLE BAND ONLY BELONGS ON A PANEL BIG ENOUGH TO HAVE A TITLE.
             //
@@ -718,7 +888,7 @@ namespace Eternia.Content.UI
             // its text at y+48 and the class panel puts its chips at y+38. A fixed underline
             // at y+54 drew straight through both -- it struck the text out and ruled a line
             // across the chips. Anything shorter than a window gets frame and fill only.
-            bool hasHeader = headerHeight > 0 || (headerHeight < 0 && rect.Height >= 140);
+            bool hasHeader = window;
 
             // 56, not 52. DrawHeader puts its subtitle at panel.Y+36 and small text runs to
             // about +52, so a rule at +54 sat right on the descenders. Four more pixels is
@@ -728,15 +898,15 @@ namespace Eternia.Content.UI
                     ? (headerHeight > 0 ? headerHeight : 56)
                     : Math.Max(0, rect.Height / 3);
 
-            if (bandHeight > Chamfer)
+            int bandBottom = inner.Y + bandHeight;
+
+            if (bandBottom > body.Y + 3)
             {
-                Fill(
+                FillChamfered(
                     spriteBatch,
-                    inner.X,
-                    inner.Y + Chamfer - 1,
-                    inner.Width,
-                    bandHeight - (Chamfer - 1),
-                    PanelSurface * opacity);
+                    new Rectangle(body.X, body.Y, body.Width, bandBottom - body.Y + 3),
+                    PanelSurface * opacity,
+                    3);
             }
 
             // A large flat dark rectangle is the single most "not a game" thing a panel can
@@ -744,11 +914,11 @@ namespace Eternia.Content.UI
             Scanlines(
                 spriteBatch,
                 new Rectangle(
-                    inner.X + 2,
-                    inner.Y + bandHeight + 4,
-                    inner.Width - 4,
-                    inner.Height - bandHeight - 6),
-                PanelSurface * (opacity * 0.55f),
+                    body.X + 2,
+                    bandBottom + 4,
+                    body.Width - 4,
+                    body.Bottom - bandBottom - 6),
+                PanelSurface * (opacity * 0.45f),
                 3);
 
             if (hasHeader)
@@ -756,52 +926,81 @@ namespace Eternia.Content.UI
                 Filigree(
                     spriteBatch,
                     inner.X,
-                    inner.Y + bandHeight,
+                    bandBottom,
                     inner.Width,
                     accent * opacity,
                     PanelShadow * opacity);
 
-                Fill(spriteBatch, inner.X, inner.Y + bandHeight + Px, inner.Width, 1, PanelShadow * opacity);
-            }
+                Fill(spriteBatch, body.X, bandBottom + 3, body.Width, 1, PanelShadow * opacity);
 
-            Bevel(spriteBatch, inner, PanelHighlight * (opacity * 0.85f), PanelShadow * opacity, Px);
-
-            // The second frame. One line is a border; two lines with a gap between them is a
-            // window someone built -- it is the cheapest RPG tell there is, and it reads at
-            // any panel size, so the HUD strips get it too.
-            Rectangle keyline =
-                new Rectangle(rect.X + 5, rect.Y + 5, rect.Width - 10, rect.Height - 10);
-
-            if (keyline.Width > 24 && keyline.Height > 20)
-            {
-                DrawChamferedBorder(spriteBatch, keyline, accent * (opacity * 0.32f), Chamfer - 2, 1);
-            }
-
-            // A keyline around the content well, so the body is a recessed area inside the
-            // frame rather than the frame's own surface. Only where there is a header to
-            // separate it from -- on a HUD strip it would just box in the strip's own text.
-            if (hasHeader)
-            {
+                // A keyline round the content well, so the body is a recess inside the frame.
                 Rectangle well =
                     new Rectangle(
-                        inner.X + 4,
-                        inner.Y + bandHeight + 4,
-                        inner.Width - 8,
-                        inner.Height - bandHeight - 8);
+                        body.X + 2,
+                        bandBottom + 5,
+                        body.Width - 4,
+                        body.Bottom - bandBottom - 7);
 
                 if (well.Width > 16 && well.Height > 16)
                 {
                     DrawChamferedBorder(spriteBatch, well, PanelShadow * opacity, 3, 1);
-                    Fill(spriteBatch, well.X + 3, well.Y + 1, well.Width - 6, 1, PanelHighlight * (opacity * 0.35f));
+                    Fill(spriteBatch, well.X + 3, well.Y + 1, well.Width - 6, 1, PanelHighlight * (opacity * 0.25f));
                 }
             }
-
-            // The identity stripe down the left edge, kept from the old chrome.
-            Fill(spriteBatch, rect.X + Px, rect.Y + Chamfer, 3, rect.Height - Chamfer * 2, accent * 0.92f);
+            else
+            {
+                // A HUD strip has no title to carry its accent, so it keeps the identity stripe.
+                Fill(spriteBatch, body.X, body.Y + 3, 2, body.Height - 6, accent * (0.92f * opacity));
+            }
 
             DrawChamferedBorder(spriteBatch, rect, PanelOutline * opacity, Chamfer, Px);
 
-            CornerStuds(spriteBatch, rect, accent * 0.9f, PanelShadow * opacity, 3);
+            if (grand)
+            {
+                CornerStuds(spriteBatch, rect, Gold * opacity, GoldDark * opacity, 1, crystals: true, opacity: opacity);
+
+                if (headerHeight < 0 && rect.Width >= 240)
+                {
+                    Crest(spriteBatch, rect, opacity);
+                }
+            }
+            else
+            {
+                CornerStuds(spriteBatch, rect, Gold * (0.95f * opacity), GoldDark * opacity, 2);
+            }
+        }
+
+        // Specks in the night-stone, so the frame reads as carved stone rather than a painted
+        // band. Fixed positions along each edge, so the grain never crawls as a panel moves.
+        private static void StoneGrain(
+            SpriteBatch spriteBatch,
+            Rectangle stone,
+            int depth,
+            float opacity)
+        {
+            // One art pixel of stone is all bevel: no face left to speck.
+            if (depth < Px * 2)
+            {
+                return;
+            }
+
+            int top = stone.Y + Px;
+            int bottom = stone.Bottom - Px * 2;
+
+            for (int x = stone.X + 10, i = 0; x < stone.Right - 12; x += 14, i++)
+            {
+                Fill(spriteBatch, x, top, Px, Px, (i % 3 == 0 ? PanelHighlight : StoneDark) * (opacity * 0.8f));
+                Fill(spriteBatch, x + 7, bottom, Px, Px, StoneDark * opacity);
+            }
+
+            int left = stone.X + Px;
+            int right = stone.Right - Px * 2;
+
+            for (int y = stone.Y + 10, i = 0; y < stone.Bottom - 12; y += 14, i++)
+            {
+                Fill(spriteBatch, left, y, Px, Px, (i % 3 == 1 ? PanelHighlight : StoneDark) * (opacity * 0.8f));
+                Fill(spriteBatch, right, y + 7, Px, Px, StoneDark * opacity);
+            }
         }
 
         // A row in a list, drawn as a plate set INTO the panel rather than painted on it:
@@ -895,7 +1094,7 @@ namespace Eternia.Content.UI
                 title,
                 new Vector2(panel.X + 22, panel.Y + 14),
                 textMaxWidth,
-                Color.White,
+                TitleText,
                 0.92f);
 
             if (!string.IsNullOrEmpty(subtitle))
@@ -937,9 +1136,11 @@ namespace Eternia.Content.UI
                 Main.LocalPlayer.mouseInterface = true;
             }
 
+            // A key of night-stone tinted by its accent (the accent still says what it does:
+            // red to close, green to spend), lighter under the mouse.
             Color fill =
                 enabled
-                    ? (hover ? accent : accent * 0.78f)
+                    ? Color.Lerp(PanelSurfaceAlt, accent, hover ? 0.78f : 0.6f)
                     : new Color(58, 63, 72);
 
             // A key, not a coloured rectangle: cut corners, a lit top-left and a shaded
@@ -971,6 +1172,12 @@ namespace Eternia.Content.UI
 
             DrawChamferedBorder(spriteBatch, rect, PanelOutline, Chamfer, Px);
 
+            // Under the mouse the key is rimmed in the reliquary's gold.
+            if (enabled && hover)
+            {
+                DrawChamferedBorder(spriteBatch, face, Gold, Chamfer - 1, 1);
+            }
+
             Rectangle labelRect =
                 pressed
                     ? new Rectangle(rect.X, rect.Y + 1, rect.Width, rect.Height)
@@ -995,6 +1202,52 @@ namespace Eternia.Content.UI
             }
 
             return clicked;
+        }
+
+        // A tab of the hub's strip: a small night-stone plate. The open page's tab is lit with
+        // the accent, rimmed in gold and set with a gold stone where it meets the page, so the
+        // strip reads as part of the reliquary rather than a row of flat boxes.
+        public static void DrawTab(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            string label,
+            Color accent,
+            bool active,
+            bool hover)
+        {
+            const int Chamfer = 3;
+
+            FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
+
+            Rectangle face =
+                new Rectangle(rect.X + Px, rect.Y + Px, rect.Width - Px * 2, rect.Height - Px * 2);
+
+            Color fill =
+                active ? Color.Lerp(PanelSurfaceAlt, accent, 0.45f) :
+                hover ? Color.Lerp(PanelSurfaceAlt, accent, 0.2f)
+                      : PanelSurface;
+
+            FillChamfered(spriteBatch, face, fill, Chamfer - 1);
+            Bevel(spriteBatch, face, PanelHighlight * (active ? 0.9f : 0.5f), PanelShadow, Px);
+
+            DrawChamferedBorder(
+                spriteBatch,
+                rect,
+                active ? Gold : (hover ? Gold * 0.55f : PanelOutline),
+                Chamfer,
+                active ? Px : 1);
+
+            if (active)
+            {
+                Diamond(spriteBatch, rect.X + rect.Width / 2, rect.Bottom - 1, 3, GoldLight, GoldDark);
+            }
+
+            DrawCenteredText(
+                spriteBatch,
+                label,
+                rect,
+                active ? TitleText : (hover ? Color.White : MutedText),
+                0.6f);
         }
 
         public static bool DrawCloseButton(
@@ -1054,7 +1307,7 @@ namespace Eternia.Content.UI
                 face.Height - Chamfer * 2,
                 accent);
 
-            DrawChamferedBorder(spriteBatch, rect, accent * 0.5f, Chamfer, 1);
+            DrawChamferedBorder(spriteBatch, rect, Gold * 0.7f, Chamfer, 1);
 
             DrawTrimmedText(
                 spriteBatch,
@@ -1368,7 +1621,8 @@ namespace Eternia.Content.UI
                 Fill(spriteBatch, x, well.Y + 2, 1, well.Height - 4, PanelShadow * 0.85f);
             }
 
-            DrawChamferedBorder(spriteBatch, rect, PanelOutline, 2, 1);
+            // The trough is rimmed in gold, like everything the reliquary holds.
+            DrawChamferedBorder(spriteBatch, rect, Gold * 0.85f, 2, 1);
             DrawCenteredText(spriteBatch, label, rect, Color.White, 0.56f);
         }
 
@@ -1489,7 +1743,7 @@ namespace Eternia.Content.UI
             const int TooltipContentStart = 48;
 
             DrawPanel(spriteBatch, panel, accent, 0.96f, headerHeight: TooltipHeaderHeight);
-            DrawText(spriteBatch, title, new Vector2(panel.X + 18, panel.Y + 15), Color.White, 0.84f);
+            DrawText(spriteBatch, title, new Vector2(panel.X + 18, panel.Y + 15), TitleText, 0.84f);
 
             int y = panel.Y + TooltipContentStart;
             foreach (string line in wrapped)

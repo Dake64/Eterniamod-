@@ -47,6 +47,6 @@ $content = [int]$Matches[1]
 if ($ui -notmatch 'DrawPanel\(spriteBatch, panel, accent, 0\.96f, headerHeight: TooltipHeaderHeight\)') { throw "DrawTooltip must pass its band height to DrawPanel." }
 if ($ui -notmatch 'int y = panel\.Y \+ TooltipContentStart;') { throw "DrawTooltip must start its lines at TooltipContentStart." }
 if ($header + 4 -gt $content) { throw "Tooltip band ($header) plus its rule reaches past the first line at +$content; the rule would strike the text again." }
-if ($ui -notmatch 'panel\.Y \+ 15\), Color\.White, 0\.84f\)') { throw "The tooltip title moved; re-check it still sits inside the band." }
+if ($ui -notmatch 'panel\.Y \+ 15\), (Color\.White|TitleText), 0\.84f\)') { throw "The tooltip title moved; re-check it still sits inside the band." }
 
 Write-Host "Tooltip z-order source smoke test passed (band $header, content at +$content)."

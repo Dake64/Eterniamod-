@@ -37,8 +37,40 @@ Funciones principales:
 - `DrawTrimmedText`
 - `WrapText`
 - `DrawConnector`
+- `DrawTab` (las pestañas del menú P)
 
 Al crear UI nueva, usar estos helpers antes de dibujar a mano.
+
+## El estilo: relicario de almas (D-062, 2026-12-12)
+
+La interfaz tiene que verse de Eternia y no un panel violeta cualquiera. El dueño eligió el
+boceto B de tres. Todo vive en los ayudantes de `EterniaUI`:
+
+- **Marco** (`DrawPanel`): piedra nocturna con bisel y vetas (`StoneGrain`), una moldura dorada
+  (`Gold`, `GoldLight`, `GoldDark`) y, dentro, el fondo con líneas de escaneo.
+  - En una ventana grande, la piedra mide 3 píxeles de arte. En los paneles compactos (tooltip,
+    medidor del jefe, primeros pasos, tiras del HUD) mide 1, porque su texto va a 6-10 píxeles
+    del borde.
+- **Joya** (`Crest`): el cristal de alma del icono (`SoulCrystal`: rojo, azul, verde, ámbar y el
+  centro blanco) engastado en oro. Va arriba en el centro.
+  - Solo la llevan las ventanas grandes, que no pasan `headerHeight` y miden 240 o más de ancho.
+  - Sobresale 7 píxeles como mucho, porque las pestañas del menú quedan 8 píxeles por encima de
+    la página más alta.
+- **Esquinas** (`CornerStuds` → `CornerDiamond`): un rombo de oro. En las ventanas grandes
+  lleva un cristal chico.
+- **Bajo el título** (`Filigree`): una regla dorada con una piedra del color del panel.
+- **Textos**:
+  - título en crema (`TitleText`);
+  - botones de piedra teñidos por su color, con borde dorado bajo el ratón;
+  - etiquetas y barras con borde dorado.
+- **Pestañas** (`DrawTab`): placas de piedra; la abierta, en oro y con un rombo donde toca la
+  página. Las usan el menú P y los filtros del Códice.
+- **El Códice** (`BossLogUI`) tenía un marco propio (degradado, escuadras, brillo); ahora usa
+  `DrawPanel` como las demás páginas del menú. Su barra de progreso baja a +68 y sus filtros a
+  +94, para no pisar la regla dorada.
+
+Los colores que significan algo (rareza, almas, ramas, subclase) no cambian. La prueba
+`UIPixelArtChromeSourceSmokeTest` falla si `DrawPanel` deja de dibujar alguna de estas piezas.
 
 ## Paneles grandes
 

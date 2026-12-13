@@ -143,7 +143,8 @@ namespace Eternia.Content.UI
                 Main.LocalPlayer.mouseInterface = true;
             }
 
-            DrawCodexBackground(spriteBatch, panel);
+            // The reliquary frame every hub page wears (D-062): stone, gold trim, the soul crest.
+            EterniaUI.DrawPanel(spriteBatch, panel, Accent);
 
             BossLogPlayer log = Main.LocalPlayer.GetModPlayer<BossLogPlayer>();
 
@@ -152,9 +153,10 @@ namespace Eternia.Content.UI
 
             DrawTitleBand(spriteBatch, panel);
 
-            // Overall progress bar, with a soft glow behind it.
+            // Overall progress bar, with a soft glow behind it. At +68, clear of the frame's gold
+            // rule under the title band (+55 to +63).
             Rectangle progress =
-                new Rectangle(panel.X + 20, panel.Y + 62, panel.Width - 40, 18);
+                new Rectangle(panel.X + 20, panel.Y + 68, panel.Width - 40, 18);
 
             spriteBatch.Draw(
                 TextureAssets.MagicPixel.Value,
@@ -168,7 +170,7 @@ namespace Eternia.Content.UI
                 $"{beaten} / {total} bosses defeated");
 
             // Filter tabs.
-            DrawTabs(spriteBatch, new Rectangle(panel.X + 20, panel.Y + 90, panel.Width - 40, 27), mouse);
+            DrawTabs(spriteBatch, new Rectangle(panel.X + 20, panel.Y + 94, panel.Width - 40, 27), mouse);
 
             int contentTop = panel.Y + 128;
             int contentBottom = panel.Bottom - 18;
@@ -189,19 +191,6 @@ namespace Eternia.Content.UI
             DrawList(spriteBatch, listRect, filtered, log, mouse);
             DrawDetail(spriteBatch, detailRect, log, mouse);
 
-            // Frame flourishes drawn over everything: corner brackets + a soft glowing border.
-            DrawCornerBrackets(spriteBatch, panel, Accent, 20, 3);
-
-            for (int i = 3; i >= 1; i--)
-            {
-                EterniaUI.DrawBorder(
-                    spriteBatch,
-                    new Rectangle(panel.X - i, panel.Y - i, panel.Width + i * 2, panel.Height + i * 2),
-                    Accent * (0.05f * i));
-            }
-
-            EterniaUI.DrawBorder(spriteBatch, panel, Accent * 0.6f, 1);
-
             if (EterniaUI.DrawCloseButton(spriteBatch, panel, Accent))
             {
                 Visible = false;
@@ -212,33 +201,14 @@ namespace Eternia.Content.UI
 
         // --- Decorative frame ---------------------------------------------------------------
 
-        private static void DrawCodexBackground(SpriteBatch spriteBatch, Rectangle panel)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            // Drop shadow.
-            spriteBatch.Draw(pixel, new Rectangle(panel.X + 8, panel.Y + 11, panel.Width, panel.Height), EterniaUI.PanelBackground * 0.55f);
-
-            // Vertical gradient body.
-            DrawVGradient(spriteBatch, panel, new Color(20, 24, 32), new Color(8, 10, 14));
-        }
-
+        // The band itself (its fill and the gold rule under it) is DrawPanel's; this writes on it.
         private static void DrawTitleBand(SpriteBatch spriteBatch, Rectangle panel)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            EterniaUI.DrawText(spriteBatch, "BOSS CODEX", new Vector2(panel.X + 24, panel.Y + 12), EterniaUI.TitleText, 1.1f);
 
-            Rectangle band = new Rectangle(panel.X + 1, panel.Y + 1, panel.Width - 2, 50);
-
-            // A gold-tinted gradient band sets the header apart from the body.
-            DrawVGradient(spriteBatch, band, new Color(58, 46, 24), new Color(22, 25, 32));
-
-            spriteBatch.Draw(pixel, new Rectangle(band.X, band.Bottom - 2, band.Width, 2), Accent);
-            spriteBatch.Draw(pixel, new Rectangle(band.X, band.Bottom, band.Width, 6), Accent * 0.14f);
-
-            EterniaUI.DrawText(spriteBatch, "BOSS CODEX", new Vector2(panel.X + 24, panel.Y + 12), Color.White, 1.1f);
-
+            // Ends at Right-56, clear of the close button (Right-46); at Right-120 it ran under it.
             EterniaUI.DrawPill(
-                spriteBatch, new Rectangle(panel.Right - 120, panel.Y + 14, 94, 24), "ETERNIA", Accent, 0.56f);
+                spriteBatch, new Rectangle(panel.Right - 150, panel.Y + 14, 94, 24), "ETERNIA", Accent, 0.56f);
         }
 
         private static void DrawCornerBrackets(SpriteBatch spriteBatch, Rectangle r, Color color, int len, int th)
@@ -256,23 +226,6 @@ namespace Eternia.Content.UI
 
             spriteBatch.Draw(pixel, new Rectangle(r.Right - len, r.Bottom - th, len, th), color);
             spriteBatch.Draw(pixel, new Rectangle(r.Right - th, r.Bottom - len, th, len), color);
-        }
-
-        private static void DrawVGradient(SpriteBatch spriteBatch, Rectangle rect, Color top, Color bottom)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            const int steps = 22;
-            int h = System.Math.Max(1, rect.Height / steps);
-
-            for (int i = 0; i < steps; i++)
-            {
-                int y = rect.Y + i * h;
-                int hh = i == steps - 1 ? rect.Bottom - y : h;
-
-                spriteBatch.Draw(pixel, new Rectangle(rect.X, y, rect.Width, hh),
-                    Color.Lerp(top, bottom, i / (float)(steps - 1)));
-            }
         }
 
         private static void DrawHGradient(SpriteBatch spriteBatch, Rectangle rect, Color left, Color right)
@@ -325,30 +278,8 @@ namespace Eternia.Content.UI
                 bool active = filter == tabs[i].f;
                 bool hover = rect.Contains(mouse);
 
-                Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-                // Active tab: dark gold-tinted fill with bright text and accent bars top+bottom, so
-                // the selected filter reads clearly (black-on-gold was unreadable).
-                Color fill =
-                    active ? Color.Lerp(EterniaUI.PanelSurface, Accent, 0.22f) :
-                    hover ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface * 0.85f;
-
-                spriteBatch.Draw(pixel, rect, fill);
-
-                if (active)
-                {
-                    spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Y, rect.Width, 2), Accent);
-                    spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Bottom - 2, rect.Width, 2), Accent);
-                }
-                else
-                {
-                    spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Bottom - 2, rect.Width, 2), Accent * 0.3f);
-                }
-
-                Color textColor =
-                    active ? Color.White : (hover ? Color.White : EterniaUI.MutedText);
-
-                EterniaUI.DrawCenteredText(spriteBatch, tabs[i].label, rect, textColor, 0.64f);
+                // The same stone plates as the hub's tabs; the chosen filter is rimmed in gold.
+                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, Accent, active, hover);
 
                 if (hover)
                 {

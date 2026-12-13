@@ -34,8 +34,12 @@
   accesorios y arsenal balanceado contra vanilla.
 - **Las otras 6 (Berserker, Stunner, Yoyo Master, Necromancer, Arcane Bard, Virtuoso) son para
   versiones futuras** (D-061, 2026-12-12): las dos descripciones y `changelog.txt`
-  ya no las nombran ni las cuentan (dicen "Twelve subclasses" y que vienen más). OJO: dentro del
-  juego siguen existiendo; un alma que alimente su rama aún asciende a una de ellas en el Muro.
+  ya no las nombran ni las cuentan (dicen "Twelve subclasses" y que vienen más; guardado en
+  `21de9a5`). Y en el juego están CERRADAS (`c2764f7`, sin jugar): nadie asciende a ellas; un
+  alma guardada en una vuelve a elegir entre las 12 (con un aviso al entrar); sus ramas no se ven
+  ni se compran (la de Shadow, del Necromancer, era la única que aún se veía); los puntos que una
+  partida vieja tenía en ellas se devuelven. Se abren solas cuando entran en `ReleaseState`.
+  Va al CHANGELOG de la 0.11.
 - Sistemas base: Almas y castigos, niveles y stats, árbol de pasivas, el Despertar, el Eterno
   (NPC con tienda), Prototipos 01 y 02, Códice de Jefes, rarezas de enemigos, Ascensión del Alma,
   pociones y tónicos, multijugador básico (sangrado, EXP repartida por daño, Códice).
@@ -59,12 +63,11 @@
   humo que acaba en una cola y flota; un zarcillo de sombra sostiene el farol. Solo sus 14
   colores de siempre.
 
-## A medias (6 subclases)
+## A medias (6 subclases, para versiones futuras)
 
-- **Se ven en el árbol, pero aún cambian:** Necromancer.
-- **Ocultas en el árbol** (su rama no se muestra): Berserker, Stunner, Yoyo Master, Arcane Bard,
-  Virtuoso.
-- El juego avisa en cada una que "todavía se está construyendo".
+- Berserker, Stunner, Yoyo Master, Necromancer, Arcane Bard y Virtuoso están **cerradas** (D-061,
+  2026-12-12): nadie asciende a ellas, sus ramas no se ven ni se compran, y los textos para
+  jugadores no las nombran. Su código sigue ahí; se abren solas al entrar en `ReleaseState`.
 
 ## Roto o con dudas
 
@@ -174,9 +177,25 @@ todas las armas").
   del Aegis pasa por los cuatro fragmentos. Tabla: 204 armas animadas. Compila; 202/202. Revisor
   (primer fotograma, contra Cobalt, Paladin's y Ankh Shield): sin avisos de tamaño, color ni
   contraste; queda "contorno claro" en el Ember (sus llamas brillan: estilo conocido).
-- **Siguiente familia:** lo que queda de promoción (ArcaneFocus, ImpactMace, InfinityTome,
-  PracticeYoyo, RageCleaver). Los proyectiles y los impactos (también los puñetazos del Fighter),
-  después.
+- **Siguiente familia:** lo que queda de promoción. Cuatro de los cinco (ArcaneFocus, ImpactMace,
+  PracticeYoyo, RageCleaver) son de subclases cerradas (D-061): falta que el dueño diga si se
+  saltan; queda el InfinityTome. Los proyectiles y los impactos (también los puñetazos del
+  Fighter), después.
+- **Hecho y guardado, sin jugar (2026-12-12): la interfaz es un relicario de almas (D-062).**
+  De tres bocetos el dueño eligió el B. Cambió en los ayudantes de `EterniaUI`, así que cambia
+  toda la interfaz:
+  - marco de piedra nocturna con vetas y una moldura dorada;
+  - el cristal de alma del icono, engastado en oro, arriba de cada ventana grande, y uno chico en
+    cada esquina;
+  - regla dorada bajo el título, con una piedra del color del panel; título en crema;
+  - barras y etiquetas con borde dorado; botones con borde dorado bajo el ratón;
+  - pestañas del menú (`DrawTab`) de piedra, con la abierta en oro;
+  - el Códice deja su marco propio y usa el mismo que las demás páginas.
+
+  Los tooltips, el medidor de daño del jefe, la tarjeta de primeros pasos y las barras del HUD
+  llevan un marco más delgado, con rombos de oro y sin cristales. Compila y pasan las pruebas. Una vista previa fiel
+  (copia del dibujo en `scratchpad\ui_preview.ps1`, fuera del repo) se vio bien, pero NO se ha
+  visto dentro del juego.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?
