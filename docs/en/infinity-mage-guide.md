@@ -27,7 +27,7 @@ cast for free, stronger and TWICE.**
 - **Your well is your weapons'** (your **arsenal**): the **Infinity** ones (§9: the eight and
   the Infinity Tome), **vanilla's**, and any magic weapon that isn't another subclass's. Only
   they fill it and carry its power and the Overload's. **Other subclasses'** weapons (the
-  Elementalist's staves, curse weapons, the Necromancer's books) you can use, but they don't fill
+  Elementalist's staves, curse weapons) you can use, but they don't fill
   the well, and while you use them it slowly drains. Your tooltip tells you on every magic weapon.
 - **The well (OVERFLOW)** goes from 0 to 100: every cast of your arsenal fills it (§4). **The
   fuller it is, the harder your arsenal hits**: up to **+15%** with the well at the top.
@@ -226,7 +226,7 @@ each of them.
 Overload and the drops fire with them (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
 Razorblade Typhoon, Nebula Blaze... and even the Last Prism while you hold it). They fill a
 little less per cast than the Infinity weapons, which weigh more. **Other subclasses' don't**
-(Elementalist staves, curse weapons, the Necromancer's books): for you they're just spells --
+(Elementalist staves, curse weapons): for you they're just spells --
 **they don't fill the well**, don't get its bonus, pay mana in the Overload and the drops don't fire --
 and while you use them the well drains.
 
@@ -306,7 +306,7 @@ lose its +15% while you refill it.
 
 - ❌ **The Q does nothing** → the key isn't bound (§3).
 - ❌ **The well doesn't rise** → it only rises with **your arsenal** (and when you **paid** the
-  mana). An Elementalist staff, a curse weapon or a Necromancer's book doesn't fill it (nor does a
+  mana). An Elementalist staff or a curse weapon doesn't fill it (nor does a
   spell that failed for lack of mana); every weapon's tooltip tells you.
 - ❌ **The well drops by itself** → you went more than 1.5 s without casting. Keep casting, or
   Deep Reservoir / Manaweave / the family slow it down.

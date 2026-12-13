@@ -71,8 +71,7 @@ tModLoader **does not bind the keys automatically**. Go to `Esc → Controls` an
 
 - **"Class Skill"** — the infusion. If it's blank, bind a key (Q, for example). Without it, the
   infusion never comes and looks broken. *(It's everyone's #1 mistake.)*
-- **"Change Note / Element"** switched element until 0.7: the Elementalist doesn't use it any more
-  (it's the Virtuoso's note key).
+- **"Change Note / Element"** switched element until 0.7: the Elementalist doesn't use it any more.
 
 The Ultimate had its own key (**Z**, "Elemental Ultimate") until 2026-09-24, and the infusion took
 its place on 2026-10-01: **it's your Class Skill**, the same key every subclass uses.

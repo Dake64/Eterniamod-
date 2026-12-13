@@ -1,58 +1,33 @@
-0.10 -- four subclasses finished: the Energy Gunner, the Advanced Summoner, the Beast Tamer and the Tech Summoner
+0.11 -- the Prototypes reborn, and every weapon moves
 
-- TWELVE SUBCLASSES ARE READY: the Ranger and the Summoner are complete. All four new ones were
-  rebuilt and balanced in simulated boss fights, but nobody has played them yet -- tell us how they
-  feel. Their old branch nodes give their points back.
-- THE ENERGY GUNNER: THE HEAT IS SPENT. Every shot of an energy weapon stores its damage in the
-  heat, and the skill key's DISCHARGE lets it all out as a ray that pierces every foe in its line --
-  no cooldown, the heat is the cost; hold it to 100% and you overheat. After Plantera, THE RED
-  LINE: a Discharge from 90% is an OVERLOAD (x1.5, its line burns); after the Moon Lord the ray
-  lasts longer and follows your cursor. The Energy branch and MELTDOWN; three armours (COILWRIGHT,
-  the REACTOR SUIT, FUSION EXO); the reactor accessories fuse up to the COVENANT OF THE REACTOR;
-  21 energy weapons, each with a signature, at 0.92x-1x the vanilla gun of their stage.
-- THE ADVANCED SUMMONER: the most summon slots of anyone. Your summons -- vanilla's too -- fill a
-  COMMAND bar, twice as fast on the foe you mark; full, the skill key's ASCENSION makes them shine
-  and hit 20% harder for 6 s, and every hit throws an ECHO at another foe. After Plantera the echo
-  leaps to two; after the Moon Lord, THE LAST LIGHT: as it ends, every summon bursts upon a foe.
-  The Fusion branch and ETERNAL HOST; three armours (HERALD, LEGION REGALIA, ASCENDANT); the Host
-  accessories fuse up to the COVENANT OF THE HOST (the Overclock Governor is the HERALD'S HORN);
-  seven legion staves, each creature half a slot and lunging with a signature, at 0.90x-0.95x the
-  vanilla summon of their stage (they hit 2.3x-4x), with the new PHANTOM RELIQUARY.
-- THE BEAST TAMER, rebuilt on TAMING: what you tame is what you get. Carry the food a creature
-  eats, bring it under 20% of its life and lash it: it lies SUBDUED. Feed it and it joins your
-  STABLE, a page of the menu (P) with its name, quality and level, your pack and its leader; the
-  TAMER'S WHISTLE calls them. Fifteen kinds before the Wall of Flesh; for the Beast Tamer alone the
-  Unicorn, the Pigron, the Basilisk and five new mythic beasts -- the GRIFFIN, the MANTICORE, the
-  PHOENIX, the HYDRA and the STAR DRAGON -- each eating its own DELICACY. Creatures have life and
-  FAINT; only the tamer whips (the new WILDMEND LASH among them) and a meal heal them. Their bites
-  open a wound, the blood fills FEROCITY, and the skill key's PRIMAL FORM turns your leader (x2.5;
-  two after Plantera, the whole pack after the Moon Lord) with its family's attack. The Beast
-  branch and WILD HUNT; three armours (WILDSTALKER, ALPHAHIDE, PRIMEVAL); the pack accessories
-  fuse up to the COVENANT OF THE WILD; every creature at 0.85x-1x the vanilla summon of its stage.
-  The six old beasts went back to the wild: their totems are keepsakes.
-- THE TECH SUMMONER, rebuilt on ASSEMBLE (the Power Core and the Overdrive are gone). Your drones
-  knock SCRAP off foes; walk over it to fill the bar -- it is yours alone. Full, the skill key
-  ASSEMBLES your drones: they stick to your body as a suit for 10 s, its PLATES take the blows (10%
-  of your max life for each drone) and your click fires the suit's weapon, which carries the whole
-  fleet's fire. Each kind builds its own suit, with its own weapon and armour: the Scout's arm
-  blaster, the Repeater's minigun, the Tesla's arcs, the Plasma's cannon, the Rail's railgun, the
-  new MISSILE DRONE's shoulder launcher, the Omega's matrix. From Plantera your second kind of
-  drone rides along as a SHOULDER TURRET; from the Moon Lord, every kind. If the plates break, the
-  drones fall and reboot for 5 s. The Tech branch and ENDLESS ASSEMBLY; three armours (SALVAGER,
-  EXOFRAME, DREADNOUGHT); the Tech accessories fuse up to the new COVENANT OF THE MACHINE; drones
-  at 0.90x-0.96x the vanilla summon of their stage, and the Tech whips weighed too. The Tech
-  affinity gives your summons armor penetration now, not crit (summons never land a crit).
-- FIX: drone kits and legion staves counted your summon damage bonuses twice (+50% summon damage
-  made a drone or a legionnaire hit 2.25x).
-- TWELVE EFFECTS THAT DID NOTHING TO FOES NOW WORK (the icon showed and nothing happened): the
-  Glacial Shield's aura slows; the Frostpiercer chills and its Perfect
-  Shot freezes; the Beast Tamer's combat whips (the Alpha's Lash too) open a real wound; the Tesla
-  and Omega drones and the Omega whip electrify; the Construct slows and the Sentinel electrifies.
-  A vanilla whip's tag now counts on the drones' bolts.
-- EIGHT PROMOTION WEAPONS SHOWED ANOTHER ITEM'S PICTURE (the Training Pistol, the Longbow, the
-  Resonant Crossbow, the Energy Sidearm, the Impact Mace, the Rage Cleaver, the Practice Yoyo and
-  the Arcane Focus): each shows its own now, and the Training Pistol is redrawn as a service
-  revolver.
+- THE PROTOTYPES ARE REBORN. PROTOTYPE-01 is THE FAILED VESSEL: a body made to hold the Eternal's
+  soul that could not bear it -- a chained prisoner of bone and black armour, its violet core
+  burning. It claws, throws soul fires and lashes with its chains (watch the warning line).
+  PROTOTYPE-02 is THE VESSEL REPAIRED: the same body mended with gold, crowned and haloed, with
+  wings of blades, a crimson cape, an orb and a sword; it cuts with a golden slash and throws the
+  blades of its wings. Nobody has fought the new ones yet -- tell us how they play.
+  - Phase 3 breaks each its own way: 01 tears its chains loose; 02's gold cracks open in light,
+    its halo breaks and its cape tears.
+  - Each dies its own way: 01 burns away from the feet up and its core bursts; 02 fills with light
+    and shatters.
+  - Your shots hit them anywhere on the body, head to feet. Only the torso hurts to touch.
+  - They drop what a vanilla boss drops: a TROPHY (1 in 10), a MASK (1 in 7), a TREASURE BAG for
+    each player in Expert and Master, and a RELIC in Master.
+- EVERY WEAPON REDRAWN AND ANIMATED: all 204 -- swords, guns, bows, magic, summoner weapons, fists
+  and shields. Each has its own design, drawn from its name and what it does, and each moves: a
+  drop of blood falls, a glint climbs the blade, a rune smoulders, lava runs down a bow -- in your
+  hand, in the slot and on the ground. The Mage's tomes are held like the Water Bolt, no longer
+  turned like a staff; the Summoner's grimoires are held up, open; every shield is a vanilla
+  shield's size.
+- THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
+  falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
+  stones. The other classes' accessories and every armour come next.
+- THE MENU IS A SOUL RELIQUARY: every window of night stone framed in gold, the big ones crowned
+  with the Soul crystal of the mod's icon; tabs, bars and buttons in gold.
+- A NEW ICON: the E of Eternia -- black iron cracked by the Soul burning through it, the Soul crystal
+  set at its heart.
+- SUBCLASSES IN PROGRESS ARE CLOSED until they are ready. A character saved in one is told so when
+  it enters a world and chooses again among the twelve; points spent in a closed branch come back.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

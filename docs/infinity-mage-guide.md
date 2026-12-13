@@ -26,7 +26,7 @@ Sobrecarga Arcana → lanzar gratis, más fuerte y DOS VECES.**
 - **Tu pozo es de tus armas** (tu **arsenal**): las **del Infinito** (§9: las ocho y el Infinity
   Tome), **las vanilla** y cualquier arma mágica que no sea de otra subclase. Solo ellas lo
   llenan y reciben su fuerza y la de la Sobrecarga. Las armas de **otras subclases** (los bastones
-  del Elementalista, las armas malditas, los libros del Nigromante) las puedes usar, pero no
+  del Elementalista, las armas malditas) las puedes usar, pero no
   llenan el pozo y mientras las usas se va vaciando. Tu tooltip te lo dice en cada arma mágica.
 - **El pozo (OVERFLOW)** va de 0 a 100: cada lanzamiento de tu arsenal lo llena (§4). **Cuanto
   más lleno, más pega tu arsenal**: hasta **+15 %** con el pozo al tope.
@@ -223,7 +223,7 @@ orbitan disparan** con cada uno.
 gratis y las gotas disparan con ellas (Water Bolt, Demon Scythe, Crystal Storm, Golden Shower,
 Razorblade Typhoon, Nebula Blaze... y hasta el Last Prism mientras lo sostienes). Llenan un
 poco menos por lanzamiento que las del Infinito, que pesan más. **Las de otras subclases no**
-(bastones del Elementalista, armas malditas, libros del Nigromante): para ti son solo hechizos
+(bastones del Elementalista, armas malditas): para ti son solo hechizos
 —**no llenan el pozo**, no reciben su bono, en la Sobrecarga pagan maná y las gotas no disparan— y
 mientras las uses el pozo baja.
 
@@ -303,7 +303,7 @@ no la gastes esperando). Y recuerda: **abrirla gasta el pozo** (entero al princi
 
 - ❌ **La Q no hace nada** → la tecla está sin asignar (§3).
 - ❌ **El pozo no sube** → solo sube con **tu arsenal** (y cuando **pagaste** el maná). Un bastón
-  del Elementalista, un arma maldita o un libro del Nigromante no llenan (ni un hechizo fallido
+  del Elementalista o un arma maldita no llenan (ni un hechizo fallido
   por falta de maná); el tooltip de cada arma te lo dice.
 - ❌ **El pozo baja solo** → llevas más de 1,5 s sin lanzar. Sigue lanzando, o Deep Reservoir /
   Manaweave / la familia lo frenan.

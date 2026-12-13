@@ -431,6 +431,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   también la carpeta de accesorios. *Por qué:* el dueño: "tambien mejora los sprites de armaduras
   y de los accesorios"; eligió "diseño propio por set", seguir "así" con los 73 accesorios tras
   ver la muestra de cuatro, y saltarse las subclases cerradas.
+- **D-064** · 2026-12-13 · **El logo del mod es la E de Eternia, de hierro agrietado.** Una E gruesa
+  de hierro negro (remates en punta, el brazo del medio acaba en filo), con el Alma ardiendo por
+  sus grietas, un aura violeta alrededor y humo de alma arriba; el cristal de alma de cuatro
+  colores (el mismo del relicario de la interfaz, D-062) va engastado donde el brazo del medio sale
+  del lomo. Lo dibuja `tools/gen_icon.ps1` (80x80 y 30x30; esta versión de tModLoader no tiene
+  imagen aparte para el Workshop, así que `icon.png` es también la miniatura). Reemplaza al
+  cristal plano de cuatro colores (2026-09-17). *Por qué:* el dueño: "haz que el logo se vea
+  interesante al verlo y lleve una E de eternia"; de tres bocetos (E de oro, E de las cuatro
+  clases, E de hierro) eligió la de hierro agrietado.
 
 ## Técnica
 

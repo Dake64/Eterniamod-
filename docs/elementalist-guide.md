@@ -69,8 +69,7 @@ tModLoader **no asigna las teclas automáticamente**. Ve a `Esc → Controles` y
 
 - **"Class Skill"** — la infusión. Si está en blanco, asígnale una tecla (la Q, por ejemplo). Sin
   esto, la infusión no sale nunca y parece rota. *(Es el error #1 de todo el mundo.)*
-- **"Change Note / Element"** cambiaba de elemento hasta la 0.7: el Elementalista ya no la usa (es
-  la tecla de nota del Virtuoso).
+- **"Change Note / Element"** cambiaba de elemento hasta la 0.7: el Elementalista ya no la usa.
 
 El Ultimate tenía una tecla propia (**Z**, "Elemental Ultimate") hasta el 24-09-2026, y la infusión
 ocupó su lugar el 01-10-2026: **es tu Class Skill**, la misma tecla que usa toda subclase.

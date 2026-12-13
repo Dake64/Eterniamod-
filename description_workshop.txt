@@ -15,8 +15,8 @@ Twelve subclasses, each with its own mechanic and arsenal:
 More than progression:
 - The Awakening: a real ceremony when the Wall of Flesh grants your subclass, and your mechanic
   deepens again at Plantera and the Moon Lord.
-- Prototype-01 and Prototype-02: Eternia's own bosses, three-phase weapon-module machines with a
-  Soul core that ruptures as they break.
+- Prototype-01 and Prototype-02: Eternia's own bosses, the Failed Vessel and the Vessel Repaired,
+  made to hold the Eternal's soul -- three phases, and the loot of a vanilla boss.
 - The Boss Codex: a bestiary that tracks your kills, fastest clears, highest rarity faced, and
   every boss's real drops and drop rates.
 - Class potions, mechanic tonics and Soul Ascension, a permanent, respec-proof way to
@@ -43,7 +43,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.10) -- what works, honestly
+STATE OF THE MOD (0.11) -- what works, honestly
 - READY: TWELVE subclasses: three Warrior, three Mage, three Ranger and three Summoner.
   The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
   Moon Lord. The FIGHTER (Combo, the gates):
@@ -75,28 +75,25 @@ STATE OF THE MOD (0.10) -- what works, honestly
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.
 - The core loop (Souls, EXP, stats, passives, the promotion at the Wall of Flesh), the Eternal
-  and its shop, the Boss Codex and both Prototype bosses are playtested and work.
-- Every sprite is the mod's own. Saves migrate across updates. With Boss
+  and its shop and the Boss Codex are playtested and work; so were both Prototypes, before 0.11
+  redrew them -- tell us how their new attacks fight.
+- Every sprite is the mod's own, and every weapon moves. Saves migrate across updates. With Boss
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.11 (2026-12-13)
+- THE PROTOTYPES REBORN: 01 is THE FAILED VESSEL, a chained prisoner of bone and black armour
+  burning violet; 02 is THE VESSEL REPAIRED, mended with gold, crowned, winged with blades. New
+  attacks, a broken look in phase 3, a death each; hit anywhere on the body; a trophy, a mask, a
+  bag in Expert and a relic in Master.
+- EVERY WEAPON REDRAWN AND ANIMATED: all 204, each its own design, moving in hand, slot and on the
+  ground. The Warrior's 17 accessories too; the other accessories and the armours come next.
+- THE MENU IS A SOUL RELIQUARY: night stone, gold, the Soul crystal on top. A NEW ICON: the E of
+  Eternia, iron cracked by the Soul.
+- Subclasses in progress are closed until they are ready: a character saved in one picks again,
+  and its points come back.
 0.10 (2026-12-10)
-- The TECH SUMMONER finished (twelve subclasses ready): drones knock off SCRAP; ASSEMBLE wears
-  them as a suit, a weapon and armour per kind; turrets from Plantera; a MISSILE DRONE; nineteen
-  nodes, ENDLESS ASSEMBLY; three armours; the Machine accessories fuse; drones at 0.90x-0.96x.
-- The BEAST TAMER finished: lash a weakened creature with its food in
-  your bag and it lies SUBDUED; feed it and it joins your STABLE (names, levels, life). 23 kinds,
-  five of them new mythic beasts (GRIFFIN, MANTICORE, PHOENIX, HYDRA, STAR DRAGON). Tamer whips
-  heal, food revives. Blood fills FEROCITY; the PRIMAL FORM turns your leader (x2.5), then two,
-  then all. Nineteen nodes, WILD HUNT; three armours; the pack accessories fuse.
-- The ADVANCED SUMMONER finished: the most slots of anyone; your summons fill a COMMAND bar and
-  the skill key's ASCENSION makes them hit harder and ECHO every blow;
-  nineteen nodes and ETERNAL HOST; three armours; the Host accessories fuse; seven legion staves at
-  0.90x-0.95x vanilla's.
-- The ENERGY GUNNER finished: the heat is SPENT -- every shot stores its damage and the skill
-  key's DISCHARGE fires it as a ray; the red line from Plantera; nineteen nodes and MELTDOWN;
-  three armours; the reactor accessories fuse; 21 energy weapons at 0.92x-1x.
-- Eight promotion weapons show their own picture; 12 dead effects on foes now work.
+- The ENERGY GUNNER, ADVANCED SUMMONER, BEAST TAMER and TECH SUMMONER finished; 12 dead effects fixed.
 0.9 (2026-12-05)
 - The GUNSLINGER finished (weak points, Dead Eye), LEVEL CAPS (LIMIT BROKEN), the Awakening at
   level 20, the Eternal redrawn formless.

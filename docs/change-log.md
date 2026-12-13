@@ -17,7 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
-## 2026-12-13 - Los accesorios del Guerrero, uno por uno y animados (D-063)
+## 2026-12-13 - La 0.11 preparada para subir, y el logo nuevo (D-064)
+
+- Objetivo: el dueño: "ahora quiero que prepares todo eso para la siguiente version pa subirla" y
+  "tambien cambia el logo del mod".
+- Archivos principales: `build.txt` (0.11), `description.txt`, `description_workshop.txt`,
+  `changelog.txt`, `tools/gen_icon.ps1`, `icon.png`, `icon_small.png`,
+  `tools/gen_poster_release.ps1` (nuevo), `docs/discord-posts/2026-12-13-0.11-*`, y las guías del
+  Elementalist y del Infinity Mage en los dos idiomas.
+- Cambios:
+  - La 0.11 lleva los Prototipos nuevos (D-056 a D-059), las 204 armas redibujadas y animadas
+    (D-060), las subclases a medias cerradas (D-061), la interfaz de relicario (D-062), los 17
+    accesorios del Guerrero (D-063) y el logo nuevo (D-064).
+  - CHANGELOG 0.11 completo en `description.txt`. En el Workshop, la 0.11 resumida y la 0.10 en
+    una línea (7248 de 7900 caracteres). STATE OF THE MOD dice ahora que los Prototipos se jugaron
+    antes de redibujarlos y que sus ataques nuevos están sin jugar. La línea de los Prototipos de
+    "More than progression" ya no habla de máquinas con módulos de armas.
+  - `changelog.txt` (las notas de la subida) reescrito para la 0.11.
+  - Las guías ya no nombran al Virtuoso ni al Necromancer (D-061): la del Elementalist y la del
+    Infinity Mage, en español y en inglés. El Necromancer de la mazmorra (un enemigo) se queda en
+    la del Cursed Mage.
+  - El logo: la E de hierro agrietado (D-064). De tres bocetos, el dueño eligió la E3.
+  - `gen_poster_release.ps1`: el póster de una versión que no es de una subclase. Muestra los dos
+    Prototipos (fases 1-2 y 3), las 204 armas y los accesorios redibujados, con el estilo de
+    `gen_poster.ps1`.
+  - Discord, solo en simulación: el anuncio (`announce -File ...0.11-announcement.md`), el post de
+    #mod-news con el póster y las guías editadas en su sitio (`guides`).
+- Verificación: ver `ESTADO_ACTUAL.md` (compilación, pruebas, `.tmod`).
+- Pendientes/riesgos: nada de la 0.11 se ha jugado. La fecha 2026-12-13 se cambia si se sube otro
+  día.
+
 
 - Objetivo: el dueño: "tambien mejora los sprites de armaduras y de los accesorios". Antes,
   `gen_items.ps1` dibujaba cada accesorio por una palabra de su nombre: todos los "Sigil", "Charm"

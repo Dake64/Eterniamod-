@@ -1,13 +1,28 @@
 # Estado actual
 
-Última actualización: **2026-12-12**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-13**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
 - **Publicada en el Workshop: 0.10** (2026-12-10; comprobada en el Workshop, SHA `FBE8626B…`;
   anunciada, con las guías y el póster en #mod-news). Lo que sigue de la 0.9 y la 0.10 es historia.
-- **Siguiente: 0.11**, aprobada por el dueño el 2026-12-11 pero aún sin abrir (`build.txt` dice
-  0.10): llevará los Prototipos nuevos y las armas redibujadas (D-060).
+- **Siguiente: 0.11, PREPARADA el 2026-12-13 y SIN SUBIR.** El dueño: "ahora quiero que prepares todo
+  eso para la siguiente version pa subirla".
+  - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en
+    `changelog.txt`; el logo nuevo (D-064); las guías sin subclases cerradas; el póster
+    (`docs/discord-posts/2026-12-13-0.11-poster.png`, de `tools/gen_poster_release.ps1`).
+  - Lleva: los Prototipos nuevos (D-056 a D-059), las 204 armas redibujadas (D-060), las subclases a
+    medias cerradas (D-061), la interfaz de relicario (D-062), los accesorios del Guerrero (D-063) y
+    el logo (D-064).
+  - El `.tmod` de la carpeta Mods ya es la 0.11 final: 910 archivos, con el logo nuevo; se armó desde
+    el juego a la 01:38 (con el juego abierto, `dotnet build` no puede: TML003).
+  - **Falta:** que el dueño la suba desde el juego (Workshop > Publish; tModLoader la vuelve a armar).
+    Después, con su sí: `announce -File docs\discord-posts\2026-12-13-0.11-announcement.md -Yes`,
+    `post -To mod-news -File docs\discord-posts\2026-12-13-0.11-mod-news.md -Attach
+    docs\discord-posts\2026-12-13-0.11-poster.png -Yes` y `guides -Yes` (las tres ya salieron bien en
+    simulación). Luego comprobar la copia del Workshop (SHA) y cambiar la fecha si se sube otro día.
+  - **Nada de la 0.11 se ha jugado.** Lo más arriesgado: los Prototipos (ataques, fase 3, muerte, zona
+    de golpe, botín) y una partida vieja guardada en una subclase cerrada.
 - **0.9:** subida por el dueño el 2026-12-05 a las 13:53 con
   tModLoader 2026.10.3.1 (`2026.10\ETERNIA.tmod`: 801 archivos, SHA-256 `BF0488DF…041483`, igual
   al build local). Anunciada en el Discord el mismo día. Las 0.8 (`2026.8`) y 0.7 (`2026.7`)
@@ -201,7 +216,7 @@ todas las armas").
   dijo que siguiera así con los 73, por familias y un commit cada una; las armaduras, con casco,
   peto y grebas propios por set, un commit por clase; las piezas de las subclases cerradas se
   saltan.
-  - **Hecho, sin guardar ni jugar: la familia Guerrero (17).** `tools/gen_accessories.ps1` (nuevo,
+  - **Hecho y guardado (`a0cfe01`), sin jugar: la familia Guerrero (17).** `tools/gen_accessories.ps1` (nuevo,
     con `weapon-kit.ps1`) dibuja cada una con su forma y 4 fotogramas: el Hemophage Sigil (fauces
     con colmillos y una gota que cae), el Bloodletter Band (brazalete con lanceta y sangre que
     baja), el Crimson Chalice (cáliz donde cae una gota), el Crimson Reliquary (custodia con el
