@@ -70,7 +70,7 @@ STATE OF THE MOD (0.10) -- what works, honestly
   Elemental branch), a Ranger Soul (the Bow, Gun or Energy branch) or a Summoner Soul (the
   Fusion, Beast or Tech branch).
 - IN PROGRESS: more subclasses, for future versions. They are unfinished and not balance-tested,
-  and the Eternal tells you when your soul leans toward one.
+  so their paths stay closed until they are ready.
 - EXPERIMENTAL: multiplayer. The netcode is in (server-authoritative bleed, EXP split by damage
   share, a boss damage meter, Codex kill credit, promotions and stances synced) but not yet
   through a full two-client test.

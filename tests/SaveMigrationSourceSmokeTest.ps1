@@ -40,8 +40,8 @@ if ($rules -notmatch 'LegacyPromotions' -or $rules -match '\{ "Infinity Mage", "
 }
 if ($rules -notmatch 'public static string SanitizeLockedPromotion\(' -or
     $rules -notmatch 'LegacyPromotions\.TryGetValue\(saved, out string successor\)' -or
-    $rules -notmatch 'return IsPromotionForSoul\(soul, saved\) \? saved : None;') {
-    throw "SanitizeLockedPromotion must map legacy names to their successor and drop anything that is not a promotion of that Soul."
+    $rules -notmatch 'return IsPromotionForSoul\(soul, saved\) && IsPromotionOpen\(saved\) \? saved : None;') {
+    throw "SanitizeLockedPromotion must map legacy names to their successor and drop anything that is not a promotion of that Soul, or a subclass still being built (D-061)."
 }
 
 # --- SubclassPlayer: versioned, sanitised on load --------------------------------------------

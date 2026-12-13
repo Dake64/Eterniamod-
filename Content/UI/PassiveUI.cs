@@ -775,8 +775,8 @@ namespace Eternia.Content.UI
         // code -- re-enabling one later is just adding its affinity back to this set.
         //   Warrior : Bleed (Swordsman), Combo (Fighter), Defense (Guardian/Escudero)
         //   Mage    : Elemental (5 element chains Fire/Ice/Lightning/Wind/Earth),
-        //             Curse, Infinity (Infinity Mage), Shadow (Necromancer)
-        //             (Arcane / Arcane Bard hidden)
+        //             Curse, Infinity (Infinity Mage)
+        //             (Shadow / Necromancer and Arcane / Arcane Bard hidden: D-061)
         //   Ranger  : Energy, Bow, Gun             (Music / Virtuoso hidden)
         //   Summoner: Beast, Fusion, Tech          (Shadow left with the Necromancer,
         //             a Mage subclass since 2026-07-10, its own route since 2026-09-19)
@@ -784,16 +784,19 @@ namespace Eternia.Content.UI
             new HashSet<string>
             {
                 "Bleed", "Combo", "Defense",
-                // Mage: Elemental (the five elements are nodes INSIDE it, not spokes), Curse,
-                // Infinity (the Infinity Mage's mana path) and Shadow (the Necromancer's own
-                // route since 2026-09-19: "el nigromante aparte").
-                "Elemental", "Curse", "Infinity", "Shadow",
+                // Mage: Elemental (the five elements are nodes INSIDE it, not spokes), Curse and
+                // Infinity (the Infinity Mage's mana path). Shadow, the Necromancer's route, is
+                // closed until the Necromancer is finished (D-061, 2026-12-12).
+                "Elemental", "Curse", "Infinity",
                 "Energy", "Bow", "Gun",
                 "Beast", "Fusion", "Tech"
             };
 
+        // Shown only if it is in the allowlist AND its subclass is finished (D-061): a branch
+        // the rules have closed must never be drawn as if it could be bought.
         private static bool IsAffinityVisible(string affinity) =>
-            V1VisibleAffinities.Contains(affinity);
+            V1VisibleAffinities.Contains(affinity) &&
+            ClassPromotionRules.IsAffinityOpen(affinity);
 
         private static List<AffinityGroup> GroupPassivesByAffinity(
             List<PassiveNode> passives)

@@ -3,6 +3,8 @@ $ErrorActionPreference = "Stop"
 # v1 scope: the passive tree shows only 3 subclass branches per base class. The rest
 # are HIDDEN (not deleted) via a single allowlist in PassiveUI, so re-enabling a
 # subclass later is just editing that set. This pins the v1 allowlist to source.
+# 2026-12-12 (D-061): a branch also needs its subclass FINISHED (ClassPromotionRules.IsAffinityOpen,
+# from ReleaseState); Shadow, the Necromancer's route, left the allowlist.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $ui = Get-Content -Raw (Join-Path $repoRoot "Content\UI\PassiveUI.cs")
@@ -13,6 +15,9 @@ if ($ui -notmatch "V1VisibleAffinities") {
 }
 if ($ui -notmatch "IsAffinityVisible") {
     throw "PassiveUI should expose an IsAffinityVisible helper."
+}
+if ($ui -notmatch 'private static bool IsAffinityVisible\(string affinity\) =>\s*V1VisibleAffinities\.Contains\(affinity\) &&\s*ClassPromotionRules\.IsAffinityOpen\(affinity\);') {
+    throw "IsAffinityVisible must also ask ClassPromotionRules.IsAffinityOpen: a closed branch is never drawn (D-061)."
 }
 
 # GroupPassivesByAffinity (the radial branches) must filter by visibility.
@@ -42,13 +47,13 @@ $set = [regex]::Match(
 $visible = @(
     "Bleed", "Combo", "Defense",       # Warrior: Swordsman / Fighter / Guardian
     "Elemental",                       # Mage: Elementalist (the five elements live inside it)
-    "Curse", "Infinity", "Shadow",     # Mage: Cursed Mage / Infinity Mage / Necromancer (Shadow, its own route)
+    "Curse", "Infinity",               # Mage: Cursed Mage / Infinity Mage
     "Energy", "Bow", "Gun",            # Ranger
     "Beast", "Fusion", "Tech"          # Summoner: Beast Tamer / Advanced / Tech
 )
 $hidden = @(
     "Precision", "Rage", "Control",    # Warrior: Yoyo / Berserker / Stunner
-    "Arcane",                          # Mage: Arcane Bard
+    "Arcane", "Shadow",                # Mage: Arcane Bard / Necromancer (closed until finished, D-061)
     "Fire", "Ice", "Lightning", "Wind", "Earth",  # no longer spokes: nodes of Elemental (2026-09-19)
     "Music"                            # Ranger: Virtuoso
 )

@@ -3,6 +3,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $servicePath = Join-Path $repoRoot "Content\Progression\ClassPromotionRules.cs"
 $soulIdPath = Join-Path $repoRoot "Content\Souls\SoulId.cs"
+$releasePath = Join-Path $repoRoot "Content\Progression\ReleaseState.cs"
 
 if (!(Test-Path $servicePath)) {
     throw "Missing required source file: $servicePath"
@@ -26,6 +27,7 @@ try {
   <ItemGroup>
     <Compile Include="$soulIdPath" Link="SoulId.cs" />
     <Compile Include="$servicePath" Link="ClassPromotionRules.cs" />
+    <Compile Include="$releasePath" Link="ReleaseState.cs" />
   </ItemGroup>
 </Project>
 "@ | Set-Content -Path $projectPath -Encoding UTF8
@@ -91,20 +93,81 @@ AssertEqual(
         none with { InfinityAffinity = 5 }),
     "mage infinity promotion (Infinity Mage)");
 
+// 2026-12-12 (D-061): a subclass still being built is closed -- no promotion into it, no lock
+// on it, its affinity counts for nothing -- until ReleaseState lists it. The Necromancer is the
+// example: Shadow leads to it only once it is finished.
+bool necroOpen = ReleaseState.IsFinished("Necromancer");
+
 AssertEqual(
-    "Necromancer",
+    necroOpen ? "Necromancer" : "Mage",
     ClassPromotionRules.ResolveSubclass(
         SoulId.Mage,
         hardMode: true,
         none with { ShadowAffinity = 5 }),
-    "mage shadow promotion (Necromancer)");
+    "mage shadow promotion (Necromancer only once finished)");
 
 AssertEqual(
-    "Shadow",
+    necroOpen ? "Shadow" : "Curse",
     ClassPromotionRules.GetDominantAffinityName(
         SoulId.Mage,
         none with { CurseAffinity = 5, ShadowAffinity = 6 }),
-    "mage dominant affinity name (Shadow)");
+    "mage dominant affinity name (a closed Shadow does not count)");
+
+// Every promotion of every Soul: reachable through its own affinity exactly when finished.
+foreach (var pair in ClassPromotionRules.PromotionAffinity)
+{
+    bool open = ReleaseState.IsFinished(pair.Key);
+
+    if (ClassPromotionRules.IsPromotionOpen(pair.Key) != open || ClassPromotionRules.IsAffinityOpen(pair.Value) != open)
+    {
+        throw new Exception($"{pair.Key} / {pair.Value}: open should follow ReleaseState ({open})");
+    }
+}
+
+foreach (SoulId soul in new[] { SoulId.Warrior, SoulId.Mage, SoulId.Ranger, SoulId.Summoner })
+{
+    foreach (string promotion in ClassPromotionRules.PromotionsFor(soul))
+    {
+        if (!ClassPromotionRules.PromotionAffinity.ContainsKey(promotion))
+        {
+            throw new Exception($"{promotion} has no affinity in PromotionAffinity");
+        }
+
+        bool open = ReleaseState.IsFinished(promotion);
+
+        AssertEqual(
+            open ? promotion : "None",
+            ClassPromotionRules.SanitizeLockedPromotion(soul, promotion),
+            $"a saved lock on {promotion} (finished: {open})");
+
+        if (!open)
+        {
+            AssertEqual(
+                ClassPromotionRules.GetBaseClassName(soul),
+                ClassPromotionRules.ResolveSubclass(soul, hardMode: true, none, lockedPromotion: promotion),
+                $"a lock on the closed {promotion} is ignored");
+        }
+    }
+}
+
+if (ReleaseState.IsFinished("Berserker") == false)
+{
+    AssertEqual(
+        "Warrior",
+        ClassPromotionRules.ResolveSubclass(
+            SoulId.Warrior,
+            hardMode: true,
+            none with { RageAffinity = 9 }),
+        "a closed Rage alone promotes no one");
+
+    AssertEqual(
+        "Guardian",
+        ClassPromotionRules.ResolveSubclass(
+            SoulId.Warrior,
+            hardMode: true,
+            none with { RageAffinity = 9, DefenseAffinity = 1 }),
+        "a closed Rage loses to any finished branch");
+}
 
 AssertEqual(
     "Beast Tamer",

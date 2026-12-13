@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -1475,13 +1475,52 @@ namespace Eternia.Content.Players
                 {
                     Mod.Logger.Info($"[save] {Player.name}: retired passive '{name}' dropped, its cost refunded");
                 }
+
+                // Nodes of a branch whose subclass is still being built (D-061) leave too, at
+                // their cost: that path is closed until it ships.
+                var closed = new List<string>();
+                pendingPassiveRefund += PassiveRegistry.DropClosed(UnlockedPassives, closed);
+
+                foreach (string name in closed)
+                {
+                    Mod.Logger.Info($"[save] {Player.name}: passive '{name}' is on a closed path, its cost refunded");
+                }
             }
+
+            ClearClosedAffinities();
 
             StatPoints = tag.GetInt("StatPoints");
         }
 
         // Points owed back for retired nodes found in the save (see LoadData).
         private int pendingPassiveRefund;
+
+        // A closed branch (D-061) holds no affinity: its nodes were refunded above, and the
+        // affinity is what promotion reads.
+        private void ClearClosedAffinities()
+        {
+            static int Keep(string affinity, int value) =>
+                ClassPromotionRules.IsAffinityOpen(affinity) ? value : 0;
+
+            BleedAffinity = Keep("Bleed", BleedAffinity);
+            ComboAffinity = Keep("Combo", ComboAffinity);
+            DefenseAffinity = Keep("Defense", DefenseAffinity);
+            PrecisionAffinity = Keep("Precision", PrecisionAffinity);
+            RageAffinity = Keep("Rage", RageAffinity);
+            ControlAffinity = Keep("Control", ControlAffinity);
+            EnergyAffinity = Keep("Energy", EnergyAffinity);
+            BowAffinity = Keep("Bow", BowAffinity);
+            GunAffinity = Keep("Gun", GunAffinity);
+            MusicAffinity = Keep("Music", MusicAffinity);
+            ElementalAffinity = Keep("Elemental", ElementalAffinity);
+            CurseAffinity = Keep("Curse", CurseAffinity);
+            InfinityAffinity = Keep("Infinity", InfinityAffinity);
+            ArcaneAffinity = Keep("Arcane", ArcaneAffinity);
+            BeastAffinity = Keep("Beast", BeastAffinity);
+            FusionAffinity = Keep("Fusion", FusionAffinity);
+            TechAffinity = Keep("Tech", TechAffinity);
+            ShadowAffinity = Keep("Shadow", ShadowAffinity);
+        }
 
         public override void OnEnterWorld()
         {
@@ -1493,7 +1532,7 @@ namespace Eternia.Content.Players
             Player.GetModPlayer<EterniaLevelPlayer>().passivePoints += pendingPassiveRefund;
 
             Main.NewText(
-                $"Eternia: {pendingPassiveRefund} passive point(s) returned -- a node you had was retired from the tree.",
+                $"Eternia: {pendingPassiveRefund} passive point(s) returned -- nodes you had were retired from the tree, or belong to a path still being built.",
                 new Color(255, 215, 80));
 
             pendingPassiveRefund = 0;

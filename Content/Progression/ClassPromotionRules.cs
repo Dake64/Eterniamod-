@@ -48,6 +48,10 @@ namespace Eternia.Content.Progression
                 return baseClass;
             }
 
+            // Only a FINISHED subclass can be reached (D-061): the branches of the ones still
+            // being built count for nothing here.
+            affinities = OpenOnly(affinities);
+
             return activeSoul switch
             {
                 SoulId.Warrior => ResolveWarriorPromotion(
@@ -80,7 +84,8 @@ namespace Eternia.Content.Progression
                 return baseClass;
             }
 
-            if (IsPromotionForSoul(activeSoul, lockedPromotion))
+            if (IsPromotionForSoul(activeSoul, lockedPromotion) &&
+                IsPromotionOpen(lockedPromotion))
             {
                 return lockedPromotion;
             }
@@ -122,6 +127,85 @@ namespace Eternia.Content.Progression
                 { "Gunner", "Gunslinger" }
             };
 
+        // Each promotion and the passive branch (affinity) that leads to it.
+        public static readonly Dictionary<string, string> PromotionAffinity =
+            new Dictionary<string, string>
+            {
+                { "Swordsman", "Bleed" },
+                { "Fighter", "Combo" },
+                { "Guardian", "Defense" },
+                { "Yoyo Master", "Precision" },
+                { "Berserker", "Rage" },
+                { "Stunner", "Control" },
+                { "Elementalist", "Elemental" },
+                { "Cursed Mage", "Curse" },
+                { "Infinity Mage", "Infinity" },
+                { "Necromancer", "Shadow" },
+                { "Arcane Bard", "Arcane" },
+                { "Energy Gunner", "Energy" },
+                { "Archer", "Bow" },
+                { "Gunslinger", "Gun" },
+                { "Virtuoso", "Music" },
+                { "Beast Tamer", "Beast" },
+                { "Advanced Summoner", "Fusion" },
+                { "Tech Summoner", "Tech" }
+            };
+
+        // THE LOCK (D-061, owner 2026-12-12: "bloquealas en el juego"): a subclass still being
+        // built is for a future version. It cannot be reached -- no promotion into it, no lock
+        // on it, its passive branch hidden and closed -- until ReleaseState lists it as
+        // finished; then all of it opens by itself.
+        public static bool IsPromotionOpen(string promotion)
+        {
+            return ReleaseState.IsFinished(promotion);
+        }
+
+        // An affinity whose promotion is still being built is closed; one tied to no
+        // promotion stays open.
+        public static bool IsAffinityOpen(string affinity)
+        {
+            foreach (KeyValuePair<string, string> pair in PromotionAffinity)
+            {
+                if (pair.Value == affinity)
+                {
+                    return IsPromotionOpen(pair.Key);
+                }
+            }
+
+            return true;
+        }
+
+        // The snapshot with every closed branch's affinity at 0.
+        public static ClassAffinitySnapshot OpenOnly(ClassAffinitySnapshot a)
+        {
+            return a with
+            {
+                BleedAffinity = Open("Bleed", a.BleedAffinity),
+                ComboAffinity = Open("Combo", a.ComboAffinity),
+                DefenseAffinity = Open("Defense", a.DefenseAffinity),
+                PrecisionAffinity = Open("Precision", a.PrecisionAffinity),
+                RageAffinity = Open("Rage", a.RageAffinity),
+                ControlAffinity = Open("Control", a.ControlAffinity),
+                EnergyAffinity = Open("Energy", a.EnergyAffinity),
+                BowAffinity = Open("Bow", a.BowAffinity),
+                GunAffinity = Open("Gun", a.GunAffinity),
+                MusicAffinity = Open("Music", a.MusicAffinity),
+                ElementalAffinity = Open("Elemental", a.ElementalAffinity),
+                CurseAffinity = Open("Curse", a.CurseAffinity),
+                InfinityAffinity = Open("Infinity", a.InfinityAffinity),
+                ArcaneAffinity = Open("Arcane", a.ArcaneAffinity),
+                BeastAffinity = Open("Beast", a.BeastAffinity),
+                FusionAffinity = Open("Fusion", a.FusionAffinity),
+                TechAffinity = Open("Tech", a.TechAffinity),
+                ShadowAffinity = Open("Shadow", a.ShadowAffinity)
+            };
+        }
+
+        private static int Open(string affinity, int value)
+        {
+            return IsAffinityOpen(affinity) ? value : 0;
+        }
+
         public static string[] PromotionsFor(SoulId activeSoul)
         {
             return activeSoul switch
@@ -144,6 +228,8 @@ namespace Eternia.Content.Progression
         // What a saved locked promotion should become on load: legacy names are carried to
         // their successor, anything that is not a promotion of that Soul (a typo, a removed
         // subclass, a hand-edited save) drops to None, so the affinity rule decides again.
+        // Since 2026-12-12 (D-061) so does a subclass still being built: a save locked as a
+        // Necromancer, say, wakes free to take one of the finished paths.
         public static string SanitizeLockedPromotion(
             SoulId soul,
             string saved)
@@ -158,7 +244,7 @@ namespace Eternia.Content.Progression
                 saved = successor;
             }
 
-            return IsPromotionForSoul(soul, saved) ? saved : None;
+            return IsPromotionForSoul(soul, saved) && IsPromotionOpen(saved) ? saved : None;
         }
 
         public static string GetBaseClassName(SoulId activeSoul)
@@ -177,6 +263,8 @@ namespace Eternia.Content.Progression
             SoulId activeSoul,
             ClassAffinitySnapshot affinities)
         {
+            affinities = OpenOnly(affinities);
+
             return activeSoul switch
             {
                 SoulId.Warrior => GetHighestName(
@@ -209,6 +297,8 @@ namespace Eternia.Content.Progression
             SoulId activeSoul,
             ClassAffinitySnapshot affinities)
         {
+            affinities = OpenOnly(affinities);
+
             return activeSoul switch
             {
                 SoulId.Warrior => Highest(

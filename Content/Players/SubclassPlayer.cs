@@ -1,5 +1,6 @@
 using ETERNIA;
 using Eternia.Content.Progression;
+using Microsoft.Xna.Framework;
 using Eternia.Content.Souls;
 using Terraria;
 using Terraria.ModLoader;
@@ -266,7 +267,32 @@ namespace Eternia.Content.Players
                     $"[save] {Player.name}: {key} '{saved}' (save v{savedVersion}) -> '{sanitized}'");
             }
 
+            // A subclass still being built (D-061): the player hears why on entering the world.
+            if (ClassPromotionRules.IsPromotionForSoul(soul, saved) &&
+                !ClassPromotionRules.IsPromotionOpen(saved))
+            {
+                closedPromotion = saved;
+            }
+
             return sanitized;
+        }
+
+        // The promotion this save was locked into that is closed in this version, if any.
+        private string closedPromotion;
+
+        public override void OnEnterWorld()
+        {
+            if (string.IsNullOrEmpty(closedPromotion))
+            {
+                return;
+            }
+
+            Main.NewText(
+                $"Eternia: the {closedPromotion} is still being built and is closed in this version. " +
+                "Your soul is free to take one of the finished paths -- the points in its branch are returned.",
+                new Color(255, 215, 80));
+
+            closedPromotion = null;
         }
     }
 }

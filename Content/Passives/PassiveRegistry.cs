@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
+using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 
 namespace Eternia.Content.Passives
@@ -44,8 +45,10 @@ namespace Eternia.Content.Passives
                 return false;
             }
 
+            // A node of a branch whose subclass is still being built is closed (D-061).
             return passives.Exists(
-                node => node.Name == passiveName);
+                node => node.Name == passiveName &&
+                    ClassPromotionRules.IsAffinityOpen(node.AffinityType));
         }
 
         // =====================================================
@@ -3463,6 +3466,8 @@ new List<PassiveNode>()
 
         // Removes every retired name from `unlocked` and returns the points owed back for them.
         //
+        // (Nodes of a closed branch leave through DropClosed, below.)
+        //
         // A GENERATED PATH NODE that no longer exists counts as retired too, at its cost of 1.
         // Writing a branch to the end (Bleed and Combo 2026-09-17, Defense 09-18, Infinity
         // 09-23) deletes the padding it used to end with -- "Infinity Adept", "Bleed Veteran"
@@ -3502,6 +3507,46 @@ new List<PassiveNode>()
             }
 
             return refund;
+        }
+
+        // Removes every node of a CLOSED branch -- one whose subclass is still being built
+        // (D-061) -- and returns the points owed back for them. The branch reopens by itself
+        // when ReleaseState lists its subclass, and the nodes can be bought again.
+        public static int DropClosed(List<string> unlocked, List<string> dropped)
+        {
+            int refund = 0;
+
+            for (int i = unlocked.Count - 1; i >= 0; i--)
+            {
+                PassiveNode node = FindAnyNode(unlocked[i]);
+
+                if (node == null || ClassPromotionRules.IsAffinityOpen(node.AffinityType))
+                {
+                    continue;
+                }
+
+                refund += node.Cost;
+                dropped?.Add(unlocked[i]);
+                unlocked.RemoveAt(i);
+            }
+
+            return refund;
+        }
+
+        private static PassiveNode FindAnyNode(string name)
+        {
+            foreach (List<PassiveNode> list in
+                new[] { WarriorPassives, RangerPassives, MagePassives, SummonerPassives })
+            {
+                PassiveNode node = list.Find(n => n.Name == name);
+
+                if (node != null)
+                {
+                    return node;
+                }
+            }
+
+            return null;
         }
 
         // A name PadBranchesTo could have generated ("<affinity> <title>", with a numeral past
