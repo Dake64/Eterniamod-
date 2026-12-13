@@ -6,17 +6,29 @@
 
 - **Publicada en el Workshop: 0.10** (2026-12-10; comprobada en el Workshop, SHA `FBE8626B…`;
   anunciada, con las guías y el póster en #mod-news). Lo que sigue de la 0.9 y la 0.10 es historia.
-- **Siguiente: 0.11, PREPARADA el 2026-12-13 y SIN SUBIR.** El dueño: "ahora quiero que prepares todo
-  eso para la siguiente version pa subirla".
+- **Siguiente: 0.11, EN ESPERA: no se sube hasta que cada arma tenga su propio proyectil (D-065).**
+  El dueño la pidió lista para subir ("ahora quiero que prepares todo eso para la siguiente version pa
+  subirla"), y después, al pedir los proyectiles nuevos, eligió "esperar y meterlo en la 0.11".
+  - **Proyectiles propios (D-065), por familias, de lo más aburrido a lo menos:**
+    - **Hecho, sin guardar ni jugar: el arsenal de energía.** 21 armas + la Energy Sidearm + la
+      estrella del Celestial Beam: 23 clases en `Content/Projectiles/Ranger/Energy`, dibujos de
+      `tools/gen_energy_shots.ps1`, el kit `ShotFx` (+ `FlareParticle`, `ArcParticle`),
+      `EnergyShotsSourceSmokeTest`. La fuerza no cambió (los DPS de energía siguen en 0,92x-0,96x).
+    - **Siguen:** armas de fuego (pistolas, rifles, escopetas del Gunslinger y del Ranger: hoy balas de
+      vanilla; toda munición se convierte en el proyectil del arma), arcos (flechas de vanilla), la
+      magia (los rayos del Elementalist, Infinity y Cursed ya cambian de dibujo, pero no de vuelo,
+      estela ni impacto), y al final tajos, puñetazos, látigos e invocaciones.
+    - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los
+      proyectiles.
   - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en
     `changelog.txt`; el logo nuevo (D-064); las guías sin subclases cerradas; el póster
     (`docs/discord-posts/2026-12-13-0.11-poster.png`, de `tools/gen_poster_release.ps1`).
   - Lleva: los Prototipos nuevos (D-056 a D-059), las 204 armas redibujadas (D-060), las subclases a
     medias cerradas (D-061), la interfaz de relicario (D-062), los accesorios del Guerrero (D-063) y
     el logo (D-064).
-  - El `.tmod` de la carpeta Mods ya es la 0.11 final: 910 archivos, con el logo nuevo; se armó desde
+  - El `.tmod` de la carpeta Mods es una 0.11 SIN los proyectiles nuevos: 910 archivos, con el logo nuevo; se armó desde
     el juego a la 01:38 (con el juego abierto, `dotnet build` no puede: TML003).
-  - **Falta:** que el dueño la suba desde el juego (Workshop > Publish; tModLoader la vuelve a armar).
+  - **Falta (cuando estén los proyectiles):** armar de nuevo el `.tmod` y que el dueño la suba desde el juego (Workshop > Publish; tModLoader la vuelve a armar).
     Después, con su sí: `announce -File docs\discord-posts\2026-12-13-0.11-announcement.md -Yes`,
     `post -To mod-news -File docs\discord-posts\2026-12-13-0.11-mod-news.md -Attach
     docs\discord-posts\2026-12-13-0.11-poster.png -Yes` y `guides -Yes` (las tres ya salieron bien en

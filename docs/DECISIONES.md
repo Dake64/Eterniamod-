@@ -440,6 +440,27 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   cristal plano de cuatro colores (2026-09-17). *Por qué:* el dueño: "haz que el logo se vea
   interesante al verlo y lleve una E de eternia"; de tres bocetos (E de oro, E de las cuatro
   clases, E de hierro) eligió la de hierro agrietado.
+- **D-065** · 2026-12-13 · **Cada arma dispara su propio proyectil.** Una clase propia por arma, en
+  la carpeta de su familia, con su propio dibujo animado (4 fotogramas), sus motas en vuelo, su
+  estela, su halo y su impacto; dos armas nunca comparten proyectil. Es el estilo de Calamity, pero
+  en la rejilla de 2x2: una estela es una cinta de píxeles de arte, no una mancha suave (el kit es
+  `Content/Projectiles/ShotFx.cs`, más `FlareParticle` y `ArcParticle`).
+  - **La fuerza no cambia:** el proyectil propio hereda la mecánica del que disparaba el arma
+    (vuelo, perforación, firma, salto, explosión) y solo cambia el aspecto. Si algún día uno gana
+    algo nuevo (rebota, se divide), se paga con los números y el arma sigue en su margen.
+  - **Armas de fuego y arcos:** toda munición se convierte en el proyectil del arma; la munición
+    solo suma su daño, como en muchas armas de Calamity. Así ninguna dispara la bala o la flecha de
+    vanilla.
+  - Se hace por familias, de lo más aburrido a lo menos, un commit cada una: primero el arsenal de
+    energía (21 armas, la Energy Sidearm y la estrella del Celestial Beam: `gen_energy_shots.ps1`,
+    `EnergyShotsSourceSmokeTest`); después armas de fuego, arcos, magia, y al final tajos, látigos e
+    invocaciones.
+  - **Todo entra en la 0.11:** no se sube hasta que estén.
+
+  *Por qué:* el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en
+  todos los ambitos que cada arma se sienta diferente y que no tengan el mismo proyectil"; "quiero
+  q cada proyectil se sienta unico como en calamity, que se sienta fantaseoso y asi"; eligió "misma
+  fuerza", "esperar y meterlo en la 0.11" y "lo más aburrido primero".
 
 ## Técnica
 

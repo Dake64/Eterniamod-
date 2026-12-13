@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -33,8 +34,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected override int Pierce => 2;
 
+        // Its own shot (D-065).
         protected override int EnergyProjectile =>
-            ModContent.ProjectileType<EnergyHomingBolt>();
+            ModContent.ProjectileType<QuantumPhase>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(49, 12, ItemRarityID.Yellow, shootSpeed: 13f);

@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Promotion
 {
@@ -40,7 +41,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
             Item.rare = ItemRarityID.LightRed;
             Item.UseSound = SoundID.Item91; // energy zap
             Item.useAmmo = AmmoID.None;     // reactor-powered, no ammo
-            Item.shoot = ModContent.ProjectileType<EnergyBolt>();
+            Item.shoot = ModContent.ProjectileType<SidearmBolt>(); // its own shot (D-065)
             Item.shootSpeed = 12f;
             Item.autoReuse = true;
         }

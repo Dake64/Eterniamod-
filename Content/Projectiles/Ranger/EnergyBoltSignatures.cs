@@ -185,7 +185,7 @@ namespace Eternia.Content.Projectiles.Ranger
 
             Projectile.NewProjectile(
                 bolt.GetSource_FromThis(), from, velocity,
-                ModContent.ProjectileType<EnergyBolt>(),
+                ModContent.ProjectileType<Energy.CelestialStar>(), // its own star (D-065)
                 System.Math.Max(1, (int)(bolt.damage * S.StarDamage)),
                 bolt.knockBack, bolt.owner, 0f, S.Star, HeatOf(bolt));
         }

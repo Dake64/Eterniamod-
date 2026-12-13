@@ -88,6 +88,8 @@ CHANGELOG
   bag in Expert and a relic in Master.
 - EVERY WEAPON REDRAWN AND ANIMATED: all 204, each its own design, moving in hand, slot and on the
   ground. The Warrior's 17 accessories too; the other accessories and the armours come next.
+- EVERY WEAPON ITS OWN SHOT: the 21 energy guns fire 21 different shots, each with its own flight,
+  trail and burst (a red lance, a ball of lightning, a small sun...). Same damage.
 - THE MENU IS A SOUL RELIQUARY: night stone, gold, the Soul crystal on top. A NEW ICON: the E of
   Eternia, iron cracked by the Soul.
 - Subclasses in progress are closed until they are ready: a character saved in one picks again,

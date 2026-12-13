@@ -144,9 +144,9 @@ foreach ($pin in @('float HeatThisShot\(Player player\) => HeatPerShot;', 'float
     if ($iface -notmatch $pin) { throw "IEnergyWeapon must default '$pin'." }
 }
 
-# The Energy Sidearm: a real energy gun -- no ammo, an energy bolt, little heat, the ping.
+# The Energy Sidearm: a real energy gun -- no ammo, an energy bolt (its own SidearmBolt since D-065), little heat, the ping.
 $sidearm = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Promotion\EnergySidearm.cs")
-foreach ($pin in @('SubclassLockedItem, IEnergyWeapon', 'public float HeatPerShot => 6\.7f;', 'public bool PingsWhenReady => true;', 'Item\.useAmmo = AmmoID\.None;', 'Item\.shoot = ModContent\.ProjectileType<EnergyBolt>\(\);')) {
+foreach ($pin in @('SubclassLockedItem, IEnergyWeapon', 'public float HeatPerShot => 6\.7f;', 'public bool PingsWhenReady => true;', 'Item\.useAmmo = AmmoID\.None;', 'Item\.shoot = ModContent\.ProjectileType<SidearmBolt>\(\);')) {
     if ($sidearm -notmatch $pin) { throw "The Energy Sidearm must carry '$pin'." }
 }
 if ($sidearm -match 'ProjectileID\.Bullet') { throw "The Energy Sidearm no longer fires bullets." }

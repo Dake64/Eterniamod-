@@ -42,6 +42,22 @@ namespace Eternia.Content.Projectiles.Ranger
                     Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             }
 
+            FlightFx();
+
+            EnergyBoltSignatures.AI(Projectile);
+
+            // Two updates a tick (extraUpdates): a new frame every three ticks.
+            ProjectileFx.Animate(Projectile, TicksPerFrame);
+        }
+
+        // D-065: every energy weapon fires its own subclass of one of the four energy bolts. The bolt
+        // keeps the mechanics (its flight, its signature, its leap, its blast) and the subclass is the
+        // look: FlightFx (the light and the motes it leaves), PreDraw, GetAlpha and OnKill. These are
+        // the plain bolt's.
+        protected virtual int TicksPerFrame => 6;
+
+        protected virtual void FlightFx()
+        {
             if (Main.rand.NextBool(2))
             {
                 int d = Dust.NewDust(
@@ -54,12 +70,7 @@ namespace Eternia.Content.Projectiles.Ranger
                 Main.dust[d].noGravity = true;
             }
 
-            EnergyBoltSignatures.AI(Projectile);
-
             Lighting.AddLight(Projectile.Center, 0.2f, 0.5f, 0.6f);
-
-            // Two updates a tick (extraUpdates): a new frame every three ticks.
-            ProjectileFx.Animate(Projectile, 6);
         }
 
         public override Color? GetAlpha(Color lightColor)

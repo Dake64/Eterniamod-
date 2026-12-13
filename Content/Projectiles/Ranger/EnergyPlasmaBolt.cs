@@ -12,11 +12,11 @@ namespace Eternia.Content.Projectiles.Ranger
     // weapons. Ranged so the temperature bonuses and Plasma Conductors global apply.
     public class EnergyPlasmaBolt : ModProjectile
     {
-        private const float BlastRadius = 96f;
+        protected const float BlastRadius = 96f;
 
         // The Antimatter Cannon's annihilation: its blast grows with the heat it was fired at, to
         // twice as wide at full heat (EnergySignatureRules). Every other plasma bolt: six tiles.
-        private float Radius => EnergyBoltSignatures.Of(Projectile) == Progression.EnergySignatureRules.Annihilation
+        protected float Radius => EnergyBoltSignatures.Of(Projectile) == Progression.EnergySignatureRules.Annihilation
             ? Progression.EnergySignatureRules.GrowWithHeat(BlastRadius, EnergyBoltSignatures.HeatOf(Projectile))
             : BlastRadius;
 
@@ -48,11 +48,22 @@ namespace Eternia.Content.Projectiles.Ranger
                     Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             }
 
+            FlightFx();
+
             EnergyBoltSignatures.AI(Projectile);
 
-            Lighting.AddLight(Projectile.Center, 0.4f, 0.5f, 0.2f);
+            ProjectileFx.Animate(Projectile, TicksPerFrame);
+        }
 
-            ProjectileFx.Animate(Projectile, 4);
+        // D-065: every energy weapon fires its own subclass of one of the four energy bolts. The bolt
+        // keeps the mechanics (its flight, its signature, its leap, its blast) and the subclass is the
+        // look: FlightFx (the light and the motes it leaves), PreDraw, GetAlpha and OnKill. These are
+        // the plain bolt's.
+        protected virtual int TicksPerFrame => 4;
+
+        protected virtual void FlightFx()
+        {
+            Lighting.AddLight(Projectile.Center, 0.4f, 0.5f, 0.2f);
         }
 
         public override Color? GetAlpha(Color lightColor)

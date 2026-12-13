@@ -3,6 +3,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -14,6 +15,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override float HeatPerShot => 3.3f;
 
         public override float DischargeLengthMult => EnergySignatureRules.LaserRifleRayLength;
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<LaserLance>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(43, 10, ItemRarityID.LightRed, shootSpeed: 13f);

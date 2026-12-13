@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -17,6 +18,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override float HeatThisShot(Player player) =>
             EnergySignatureRules.PulseHeat(HeatPerShot, player.GetModPlayer<EnergyShooterPlayer>().FiringTicks);
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<PulseRing>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(26, 6, ItemRarityID.LightRed, shootSpeed: 14f, knockBack: 1.5f);

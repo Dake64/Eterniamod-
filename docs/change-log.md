@@ -17,6 +17,47 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Cada arma de energía dispara su propio proyectil (D-065)
+
+- Objetivo: el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en
+  todos los ambitos que cada arma se sienta diferente y que no tengan el mismo proyectil"; "quiero q
+  cada proyectil se sienta unico como en calamity, que se sienta fantaseoso". Eligió la misma
+  fuerza, esperar y meterlo en la 0.11, y empezar por lo más aburrido.
+- Archivos principales: `Content/Projectiles/ShotFx.cs` (nuevo), `Content/Particles/FlareParticle.cs`
+  y `ArcParticle.cs` (nuevos), los cuatro rayos de `Content/Projectiles/Ranger/Energy*Bolt.cs`, 23
+  clases nuevas en `Content/Projectiles/Ranger/Energy/` con su PNG, `tools/gen_energy_shots.ps1`
+  (nuevo), las 21 armas de energía y la Energy Sidearm, `EnergyBoltSignatures.cs` (la estrella),
+  `en-US.hjson` (23 nombres), `tests/EnergyShotsSourceSmokeTest.ps1` (nuevo).
+- Cambios:
+  - Antes, las 21 armas de energía disparaban cuatro rayos pálidos entre todas, distintos solo por un
+    tinte. Ahora cada una dispara el suyo: Laser Lance (lanza roja), Pulse Ring (anillo frío que deja
+    ecos), Plasma Glob (gota verde que gotea; naranja si es bala caliente), Beam Spearhead, Rail Slug
+    (bala de acero entre dos raíles que sueltan chispas), Plasma Pellet, Tesla Orb (bola de rayos con
+    estela de relámpago), Arc Spark, Ion Seeker (ion con electrones y estela en doble hélice), Photon
+    Flare, Hyper Ray, Accelerator Chevron (dos galones con estela en V), Quantum Phase (rombo que
+    falla y lleva dos fantasmas), Fusion Slug (rojo pasada la línea roja), Neutron Star (estrella con
+    anillo oscuro; implota al morir), Nova Core (sol pequeño; explota en una nova del tamaño de la
+    explosión), Celestial Ray y su Celestial Star, Antimatter Orb (bola negra de borde rosa; su
+    anillo marca el radio de la aniquilación), Reactor Core (el cristal del Alma del logo), Singularity
+    Round, Stellar Comet (cometa con la estela más larga) y Sidearm Bolt.
+  - Cada uno: dibujo animado de 4 fotogramas, fogonazo al salir del arma, motas en vuelo, estela en
+    cinta de píxeles (recta, ondulada, en hélice o de relámpago), halo e impacto propio. Los pesados
+    (Railgun, Nova, Antimatter, Stellar) hacen sonido y mueven un poco la cámara.
+  - La mecánica no cambia: cada proyectil hereda de su rayo de siempre (recto, plasma, cadena o
+    teledirigido) y solo cambia el aspecto. Los rayos base ganaron dos ganchos (`FlightFx`,
+    `TicksPerFrame`); el plasma deja ver su radio a sus hijos.
+  - `ShotFx`: estelas en cinta de píxeles de arte (cada píxel se enciende una vez, así una estela
+    ancha no se quema en blanco), halo, destello en cruz, rayo quebrado, fogonazo, conos de chispas,
+    esquirlas que caen y golpe de cámara. Partículas nuevas: `FlareParticle` y `ArcParticle`.
+  - `EnergySignaturesSourceSmokeTest`: la Energy Sidearm dispara ahora su `SidearmBolt` (la regla
+    cambió con D-065).
+- Verificacion: compila; `EnergyShotsSourceSmokeTest` (23 proyectiles: cada arma el suyo, ninguno
+  toca la mecánica, dibujos 2x2), `EnergyDpsSourceSmokeTest` igual que antes (0,92x-0,96x). Una
+  simulación fuera del juego de los 23 en vuelo (estela, halo y sprite leídos de cada clase) se vio
+  bien. **Sin jugar.**
+- Pendientes/riesgos: verlos en el juego (que la estela no tape, que el fogonazo salga en la boca
+  del arma, rendimiento con la Pulse SMG y el Hyper Beam disparando seguido); seguir con las demás
+  familias.
 ## 2026-12-13 - La 0.11 preparada para subir, y el logo nuevo (D-064)
 
 - Objetivo: el dueño: "ahora quiero que prepares todo eso para la siguiente version pa subirla" y

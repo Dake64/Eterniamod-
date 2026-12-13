@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -16,8 +17,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected override int SignatureFor(Player player, float heatPercent) => EnergySignatureRules.IonCharge;
 
+        // Its own shot (D-065).
         protected override int EnergyProjectile =>
-            ModContent.ProjectileType<EnergyHomingBolt>();
+            ModContent.ProjectileType<IonSeeker>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(55, 12, ItemRarityID.LightPurple, shootSpeed: 12f);

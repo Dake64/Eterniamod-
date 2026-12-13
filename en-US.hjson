@@ -3386,6 +3386,29 @@ Mods: {
 			ManaSingularity.DisplayName: Mana Singularity
 			CurseBolt.DisplayName: Curse Bolt
 			EnergyBolt.DisplayName: Energy Bolt
+			LaserLance.DisplayName: Laser Lance
+			PulseRing.DisplayName: Pulse Ring
+			PlasmaGlob.DisplayName: Plasma Glob
+			BeamSpearhead.DisplayName: Beam Spearhead
+			RailSlug.DisplayName: Rail Slug
+			PlasmaPellet.DisplayName: Plasma Pellet
+			TeslaOrb.DisplayName: Tesla Orb
+			ArcSpark.DisplayName: Arc Spark
+			IonSeeker.DisplayName: Ion Seeker
+			PhotonFlare.DisplayName: Photon Flare
+			HyperRay.DisplayName: Hyper Ray
+			AcceleratorChevron.DisplayName: Accelerator Chevron
+			QuantumPhase.DisplayName: Quantum Phase
+			FusionSlug.DisplayName: Fusion Slug
+			NeutronStar.DisplayName: Neutron Star
+			NovaCore.DisplayName: Nova Core
+			CelestialRay.DisplayName: Celestial Ray
+			CelestialStar.DisplayName: Celestial Star
+			AntimatterOrb.DisplayName: Antimatter Orb
+			ReactorCore.DisplayName: Reactor Core
+			SingularityRound.DisplayName: Singularity Round
+			StellarComet.DisplayName: Stellar Comet
+			SidearmBolt.DisplayName: Sidearm Bolt
 			SpectralDragon.DisplayName: Spectral Dragon
 			StarShard.DisplayName: Star Shard
 			ConstellationArrow.DisplayName: Constellation Arrow

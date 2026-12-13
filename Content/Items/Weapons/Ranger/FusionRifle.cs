@@ -5,6 +5,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -25,6 +26,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
         }
 
         protected override int Pierce => 3;
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<FusionSlug>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(60, 11, ItemRarityID.Yellow, shootSpeed: 16f);

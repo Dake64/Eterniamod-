@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -20,6 +21,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected override int Pierce => 10;
         protected override float ProjScale => 1.4f;
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<CelestialRay>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(94, 6, ItemRarityID.Red, shootSpeed: 22f, knockBack: 1.5f);

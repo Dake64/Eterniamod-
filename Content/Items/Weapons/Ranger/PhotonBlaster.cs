@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -15,6 +16,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected override void ModifyBolt(Projectile bolt, float heatPercent) =>
             bolt.knockBack = EnergySignatureRules.GrowWithHeat(bolt.knockBack, heatPercent);
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<PhotonFlare>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(54, 11, ItemRarityID.Lime, shootSpeed: 15f, knockBack: 4f);

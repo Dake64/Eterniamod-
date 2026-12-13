@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -15,6 +16,10 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         protected override int SignatureFor(Player player, float heatPercent) =>
             heatPercent >= EnergySignatureRules.HotRoundFrom ? EnergySignatureRules.HotRound : EnergySignatureRules.None;
+
+        // Its own shot (D-065).
+        protected override int EnergyProjectile =>
+            ModContent.ProjectileType<PlasmaGlob>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(30, 7, ItemRarityID.LightRed, shootSpeed: 13f, knockBack: 1.5f);

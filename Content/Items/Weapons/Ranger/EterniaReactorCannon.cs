@@ -4,6 +4,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Energy;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -20,8 +21,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override float SpreadDegrees => 5f;
         protected override float ProjScale => 1.3f;
 
+        // Its own shot (D-065).
         protected override int EnergyProjectile =>
-            ModContent.ProjectileType<EnergyPlasmaBolt>();
+            ModContent.ProjectileType<ReactorCore>();
 
         public override void SetDefaults() =>
             SetEnergyDefaults(117, 12, ItemRarityID.Purple, shootSpeed: 17f, knockBack: 5f);

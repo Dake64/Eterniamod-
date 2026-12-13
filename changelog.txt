@@ -19,6 +19,10 @@
   hand, in the slot and on the ground. The Mage's tomes are held like the Water Bolt, no longer
   turned like a staff; the Summoner's grimoires are held up, open; every shield is a vanilla
   shield's size.
+- EVERY WEAPON ITS OWN SHOT. The 21 energy guns no longer share four pale bolts: each fires its own,
+  with its own look, flight, trail and burst -- the Laser Rifle a red lance, the Tesla Cannon a ball
+  of lightning on a trail of lightning, the Nova Cannon a small sun that bursts into a nova, the
+  Antimatter Cannon a ball of nothing with a burning rim. Same damage as before.
 - THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
   falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
   stones. The other classes' accessories and every armour come next.
