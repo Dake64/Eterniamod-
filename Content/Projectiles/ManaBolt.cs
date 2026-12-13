@@ -87,6 +87,9 @@ namespace Eternia.Content.Projectiles
 
         private int Signature => (int)Projectile.ai[0];
 
+        // A KINDLED spark or an OVERFILLED drop: drawn bigger, in flight and when it ends.
+        private bool Big => (Signature == Spark || Signature == Well) && Projectile.ai[1] >= 1f;
+
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 8;
@@ -186,32 +189,10 @@ namespace Eternia.Content.Projectiles
                     break;
             }
 
-            TrailDust();
+            // What it sheds as it flies (ManaBoltLook, D-065).
+            ManaBoltLook.Fly(Projectile, Signature, Big);
 
             Lighting.AddLight(Projectile.Center, TintFor(Signature).ToVector3() * 0.35f);
-        }
-
-        // What each look sheds as it flies: sparks crackle, stars glitter, the droplet drips.
-        private void TrailDust()
-        {
-            if (!Main.rand.NextBool(Signature == Spark ? 1 : 2))
-            {
-                return;
-            }
-
-            int dust = Signature switch
-            {
-                Spark => DustID.Electric,
-                Star => DustID.GoldFlame,
-                Siphon => DustID.PurpleTorch,
-                _ => DustID.BlueTorch,
-            };
-
-            Color tint = dust == DustID.BlueTorch ? TintFor(Signature) : default;
-            float scale = Signature == Spark ? 0.55f : 0.9f;
-
-            Dust d = Dust.NewDustPerfect(Projectile.Center, dust, -Projectile.velocity * 0.15f + Main.rand.NextVector2Circular(0.6f, 0.6f), 0, tint, scale);
-            d.noGravity = true;
         }
 
         // LOOP: out for a moment, then home on the owner through whatever is in the way; caught
@@ -442,11 +423,14 @@ namespace Eternia.Content.Projectiles
             return Signature >= 0 && looks != null && Signature < looks.Length ? looks[Signature]?.Value : null;
         }
 
-        // Which looks leave a trail of fading copies behind them.
-        private bool HasTrail => Signature is Star or Loop or Infinite or Orb or Siphon or Shard;
+        // The spinning looks also leave fading copies of themselves (over their ribbon).
+        private bool HasTrail => Signature is Star or Loop or Orb;
 
         public override bool PreDraw(ref Color lightColor)
         {
+            // Each signature's own ribbon, under its sprite (ManaBoltLook, D-065).
+            ManaBoltLook.Paint(Projectile, Signature, Big);
+
             Texture2D texture = LookTexture();
 
             if (texture == null)
@@ -535,54 +519,11 @@ namespace Eternia.Content.Projectiles
             return false;
         }
 
-        // Every look ends its own way (on every client: a bolt's death travels with it).
+        // Every look ends its own way (on every client: a bolt's death travels with it):
+        // ManaBoltLook, D-065.
         public override void OnKill(int timeLeft)
         {
-            switch (Signature)
-            {
-                case Spark:
-                    Burst(DustID.Electric, 8, 2.5f, 0.6f, default);
-                    break;
-
-                case Star:
-                    Burst(DustID.GoldFlame, 8, 2.5f, 1.1f, default);
-                    break;
-
-                case Well:
-                    Burst(DustID.Water, 8, 3f, 1.2f, default);
-                    break;
-
-                case Siphon:
-                    Burst(DustID.PurpleTorch, 7, 2.2f, 1.1f, default);
-                    break;
-
-                case Recursion:
-                case Shard:
-                    Burst(DustID.GemDiamond, Signature == Shard ? 4 : 7, 2.4f, 0.9f, default);
-                    break;
-
-                case Loop:
-                    ParticleBursts.Ring(Projectile.Center, TintFor(Loop), 2f, 18f, 12, 1);
-                    break;
-
-                case Orb:
-                    ParticleBursts.Ring(Projectile.Center, TintFor(Orb), 2f, 22f, 14, 1);
-                    Burst(DustID.BlueTorch, 6, 2f, 1f, TintFor(Orb));
-                    break;
-
-                default:
-                    Burst(DustID.BlueTorch, 6, 2f, 1f, TintFor(Signature));
-                    break;
-            }
-        }
-
-        private void Burst(int dust, int count, float speed, float scale, Color tint)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                Dust d = Dust.NewDustPerfect(Projectile.Center, dust, Main.rand.NextVector2Circular(speed, speed), 0, tint, scale);
-                d.noGravity = dust != DustID.Water;
-            }
+            ManaBoltLook.Burst(Projectile, Signature, Big);
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -27,7 +27,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.UseSound = SoundID.Item20;
             Item.autoReuse = true;
             Item.crit = 8;
-            Item.shoot = ModContent.ProjectileType<LightningBoltProjectile>();
+            Item.shoot = ModContent.ProjectileType<NullsteelSurge>(); // its own void surge (D-065)
             Item.shootSpeed = 11f;
         }
 

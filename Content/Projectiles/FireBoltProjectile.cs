@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.ID;
@@ -12,8 +12,12 @@ namespace Eternia.Content.Projectiles
 {
     public class FireBoltProjectile : ModProjectile
     {
-        // Four frames of a flickering flame (tools/gen_bolts.ps1) and a trail of fading copies
-        // (ProjectileFx, 2026-12-05).
+        // The Apprentice Wand's own bolt: four frames of a flickering flame (tools/gen_bolts.ps1),
+        // fading copies (ProjectileFx, 2026-12-05), and since 2026-12-13 (D-065) a licking ribbon of
+        // fire, embers rising off it and a puff of fire where it ends.
+        private static readonly Color Fire = new(255, 130, 40);
+        private static readonly Color Ember = new(255, 200, 90);
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -45,24 +49,27 @@ namespace Eternia.Content.Projectiles
             ProjectileFx.Animate(Projectile, 4);
             Lighting.AddLight(Projectile.Center, 0.6f, 0.3f, 0.08f);
 
-            Dust.NewDust(
-                Projectile.position,
-                Projectile.width,
-                Projectile.height,
-                DustID.Torch);
+            if (!Main.dedServ && Projectile.timeLeft % 4 == 0)
+            {
+                ParticleSystem.Spawn(new PixelParticle(Projectile.Center + Main.rand.NextVector2Circular(3f, 3f),
+                    new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(0.5f, 1.1f)), Ember, 22));
+            }
         }
 
         // Fire shines by itself, even in a cave.
         public override bool PreDraw(ref Color lightColor)
         {
-            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.4f, headFirst: true);
+            ShotFx.Ribbon(Projectile, Ember, Fire * 0.2f, 2, 0.6f, 60f, wave: 1.5f, waveLength: 12f);
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.2f, headFirst: true);
             return false;
         }
 
         // A puff of sparks where it ends (every client; nothing on a server).
         public override void OnKill(int timeLeft)
         {
-            ParticleBursts.Sparks(Projectile.Center, new Color(255, 150, 50), 6, 3f, 18);
+            ParticleBursts.Flash(Projectile.Center, Fire, 1, 2, 8);
+            ShotFx.Shards(Projectile.Center, Ember, 4, 2f, -0.04f, 24);
+            ParticleBursts.Sparks(Projectile.Center, Fire, 4, 3f, 14);
         }
 
         public override void OnHitNPC(

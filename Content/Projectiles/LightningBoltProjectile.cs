@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.ID;
@@ -10,10 +10,17 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.Projectiles
 {
+    // The Revenite Scepter's own bolt: yellow lightning. Four frames, a different crackle in each
+    // (tools/gen_bolts.ps1), a jagged ribbon of lightning behind it and little arcs thrown off as it
+    // flies (D-065). The Nullsteel Scepter shared it until 2026-12-13; it fires its own surge now
+    // (NullsteelSurge, which inherits the strike and the Elementalist's arc and changes only the look).
     public class LightningBoltProjectile : ModProjectile
     {
-        // Four frames, a different crackle in each (tools/gen_bolts.ps1), and a trail of fading
-        // copies (ProjectileFx, 2026-12-05).
+        // The look: the bolt's colour, its sparks' and its light (a surge of its own overrides them).
+        protected virtual Color Bolt => new(255, 225, 80);
+        protected virtual Color Spark => new(255, 240, 150);
+        protected virtual Vector3 Glow => new(0.6f, 0.55f, 0.2f);
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -46,27 +53,34 @@ namespace Eternia.Content.Projectiles
 
             // Two updates a tick (extraUpdates): a new crackle every three ticks.
             ProjectileFx.Animate(Projectile, 6);
-            Lighting.AddLight(Projectile.Center, 0.6f, 0.55f, 0.2f);
+            Lighting.AddLight(Projectile.Center, Glow);
 
-            Dust.NewDust(
-                Projectile.position,
-                Projectile.width,
-                Projectile.height,
-                DustID.YellowTorch);
+            // Now and then a little arc jumps off it (age in localAI[0]: two updates a tick).
+            if (ShotFx.Tick(Projectile) % 10 == 5)
+            {
+                ShotFx.Crackle(Projectile.Center, Spark, 1, 16f, 6, 4f);
+            }
         }
 
-        // Lightning shines by itself, even in a cave.
+        // Lightning shines by itself, even in a cave: a jagged ribbon behind the crackling bolt.
         public override bool PreDraw(ref Color lightColor)
         {
-            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.35f, headFirst: true);
+            Trail();
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.15f, headFirst: true);
             return false;
         }
 
-        // A snap of light and sparks where it ends (every client; nothing on a server).
+        protected virtual void Trail()
+        {
+            ShotFx.Ribbon(Projectile, Bolt, Bolt * 0.2f, 2, 0.7f, 90f, jag: 5f);
+        }
+
+        // A snap of light and arcs where it ends (every client; nothing on a server).
         public override void OnKill(int timeLeft)
         {
-            ParticleBursts.Sparks(Projectile.Center, new Color(255, 240, 120), 7, 4f, 14);
-            ParticleBursts.Flash(Projectile.Center, new Color(255, 240, 150), 1, 2, 8);
+            ParticleBursts.Flash(Projectile.Center, Spark, 1, 2, 8);
+            ShotFx.Crackle(Projectile.Center, Bolt, 3, 22f, 8);
+            ParticleBursts.Sparks(Projectile.Center, Spark, 4, 3f, 12);
         }
 
         public override void OnHitNPC(

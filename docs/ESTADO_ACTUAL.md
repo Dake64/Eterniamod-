@@ -20,7 +20,7 @@
       los 9 prototipos); 8 la conservan y la visten (`GunRoundLook`): Scrap Pistol, Twin Derringer,
       Chatterbox, Autoloader, Mythril Ripper, Suppressor, Chlorophyte Autogun y Training Pistol. Los
       DPS de armas de fuego no cambian.
-    - **Hecho, sin guardar ni jugar: los arcos.** 20 flechas propias en
+    - **Hecho, sin jugar: los arcos** (commit `e8aa8fe`). 20 flechas propias en
       `Content/Projectiles/Ranger/Bows` (base `BowArrow`: los números y el vuelo de la flecha de madera,
       con su caída, y la marca `arrow` para que las mecánicas del Archer la lean), dibujos de
       `tools/gen_bow_arrows.ps1`, `BowArrowsSourceSmokeTest`. 10 convierten (Molten, Frostpiercer, Jungle
@@ -28,9 +28,16 @@
       Horizon); 10 conservan (Hunter's Branch, Woodland, Falcon, Mythril, Wind Whisper, Chlorophyte
       Sniper, Longbow, Nullsteel, Revenite, Training Bow). El Disparo Perfecto se dibuja más grande. La
       Resonant Crossbow (Virtuoso, cerrada) no se tocó. Los DPS de arcos no cambian.
-    - **Siguen:** la
-      magia (los rayos del Elementalist, Infinity y Cursed ya cambian de dibujo, pero no de vuelo,
-      estela ni impacto), y al final tajos, puñetazos, látigos e invocaciones.
+    - **Hecho, sin guardar ni jugar: la magia.** El Nullsteel Scepter ya no dispara el rayo amarillo del
+      Revenite: tiene su propio rayo violeta (`NullsteelSurge`, hereda el golpe y el arco del
+      Elementalist). Los tres arsenales (Infinity, Cursed, Elementalist) siguen con un proyectil cada
+      uno, porque la firma, lo que deja atrás y su economía viven juntos; pero cada arma ya tenía su
+      firma y su dibujo, y ahora cada firma tiene sus motas en vuelo, su estela y su muerte, en una hoja
+      de aspecto por arsenal (`ManaBoltLook`, `CurseBoltLook`, `ElementalBoltLook`), en vez de la
+      misma estela de copias y el polvo de vanilla. El proyectil del Elementalist no tenía muerte; ya
+      la tiene. Los proyectiles de inicio (Apprentice Wand, Arcane Focus, Cursed Apprentice Tome) y el
+      Doom Orb, con estela propia. `MagicLooksSourceSmokeTest`. Los DPS de magia no cambian.
+    - **Siguen:** al final tajos, puñetazos, látigos e invocaciones.
     - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los
       proyectiles.
   - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en

@@ -17,6 +17,31 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - La magia: cada arma, su estela y su muerte (D-065)
+
+- Objetivo: la cuarta familia de D-065.
+- Archivos principales: `Content/Projectiles/NullsteelSurge.cs` y `.png` (nuevos),
+  `LightningBoltProjectile.cs`, `NullsteelScepter.cs`, `ManaBoltLook.cs`, `CurseBoltLook.cs` y
+  `ElementalBoltLook.cs` (nuevos), `ManaBolt.cs`, `CurseBolt.cs`, `ElementalArsenalBolt.cs`,
+  `FireBoltProjectile.cs`, `IceBoltProjectile.cs`, `CursedBoltProjectile.cs`, `CurseOrb.cs`,
+  `tools/gen_bolts.ps1`, `en-US.hjson` (1 nombre), `tests/MagicLooksSourceSmokeTest.ps1` (nuevo).
+- Cambios:
+  - El Nullsteel Scepter disparaba el rayo amarillo del Revenite Scepter. Ahora dispara el suyo,
+    `NullsteelSurge`: un rayo violeta más grueso con una costura negra en su estela y un anillo de
+    vacío al morir. Hereda de `LightningBoltProjectile` el vuelo, el golpe y el arco del Elementalist.
+    El rayo amarillo gana una estela quebrada y arcos pequeños.
+  - Los tres arsenales siguen con un proyectil cada uno (la firma, lo que deja atrás y la economía
+    viven juntos; ver el matiz en D-065). Cada firma tiene ahora sus motas en vuelo, su estela y su
+    muerte, en una hoja por arsenal (`Fly`, `Paint`, `Burst`), en vez de la misma estela de copias y el
+    polvo de vanilla. Las copias se quedan solo en los que giran. El proyectil del Elementalist no tenía
+    muerte: ya la tiene.
+  - Los proyectiles de inicio y el Doom Orb: estela propia, motas propias y una muerte mejor (el Doom
+    Orb implota).
+- Verificacion: compila; `MagicLooksSourceSmokeTest` (los dos cetros, un rayo cada uno; 35 armas de
+  arsenal con firma distinta; cada firma con estela y muerte en su hoja; las hojas no tocan números;
+  comprobado que falla si a una firma le falta su muerte). **Sin jugar.**
+- Pendientes/riesgos: en el juego, que no haya demasiadas partículas con muchas armas a la vez (el
+  sistema tiene tope de 2500) y que se lean bien los ecos del Infinity (usan la opacidad del rayo).
 ## 2026-12-13 - Cada arco dispara su propia flecha (D-065)
 
 - Objetivo: la tercera familia de D-065, con la misma regla de munición que las armas de fuego.

@@ -35,6 +35,11 @@
     dripping poison, the Eternal Horizon's arrow headed with the Soul's crystal; the plainer bows
     keep what your arrows do, in their own look. They are still arrows -- every Archer mechanic reads
     them -- and a Perfect Shot's arrow is drawn bigger.
+  - And the magic: the Nullsteel Scepter casts its own violet surge instead of the Revenite's yellow
+    bolt, and every staff, tome and wand of the Infinity, Cursed and Elemental arsenals leaves its own
+    trail and ends its own way -- the Starlit Wand's star leaves stars winking behind it, the Void
+    Rod's bolt pulls motes into its black wake, the Phoenix Staff's firebird beats two wings of
+    flame, the Granite Core's boulder sheds rubble. The starter wands and the Doom Orb too.
 - THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
   falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
   stones. The other classes' accessories and every armour come next.

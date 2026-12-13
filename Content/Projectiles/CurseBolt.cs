@@ -175,39 +175,14 @@ namespace Eternia.Content.Projectiles
                     break;
             }
 
-            ShedDust();
+            // What it sheds as it flies (CurseBoltLook, D-065).
+            CurseBoltLook.Fly(Projectile, Signature, IsBlackSun);
 
             Lighting.AddLight(Projectile.Center, CurseSignatures.TintOf(Signature).ToVector3() * (IsBlackSun ? 0.6f : 0.35f));
         }
 
         // How far along its 25 tiles the Abyss skull has flown (0 to 1).
         private float AbyssReached => System.Math.Min(1f, Projectile.localAI[1] / CurseSignatures.AbyssReach);
-
-        private void ShedDust()
-        {
-            if (!Main.rand.NextBool(Signature == CurseSignatures.Pool ? 4 : 2))
-            {
-                return;
-            }
-
-            int dust = Signature switch
-            {
-                CurseSignatures.Blaze or CurseSignatures.Flame => DustID.CursedTorch,
-                CurseSignatures.Forbidden or CurseSignatures.Pool => DustID.CursedTorch,
-                CurseSignatures.Necro or CurseSignatures.Wraith => DustID.GreenTorch,
-                CurseSignatures.Sin or CurseSignatures.Sentence => DustID.RedTorch,
-                CurseSignatures.Void or CurseSignatures.Collapse => DustID.Shadowflame,
-                _ => DustID.PurpleTorch,
-            };
-
-            Vector2 at = Signature == CurseSignatures.Pool
-                ? new Vector2(Projectile.position.X + Main.rand.NextFloat(Projectile.width), Projectile.Bottom.Y - 4f)
-                : Projectile.Center;
-            Vector2 drift = Signature == CurseSignatures.Pool ? -Vector2.UnitY * 1.2f : -Projectile.velocity * 0.15f;
-
-            Dust d = Dust.NewDustPerfect(at, dust, drift + Main.rand.NextVector2Circular(0.6f, 0.6f), 0, default, IsBlackSun ? 1.4f : 0.9f);
-            d.noGravity = true;
-        }
 
         // A shard or a wraith steers for the nearest foe in reach.
         private void Seek(float speed)
@@ -446,13 +421,17 @@ namespace Eternia.Content.Projectiles
             return Signature >= 0 && looks != null && Signature < looks.Length ? looks[Signature]?.Value : null;
         }
 
-        // What spins instead of pointing its way, and what leaves a trail of fading copies.
+        // What spins instead of pointing its way; the spinning looks also leave fading copies of
+        // themselves over their ribbon.
         private bool Spins => Signature is CurseSignatures.Void or CurseSignatures.Collapse or CurseSignatures.Rift or CurseSignatures.Shard || IsBlackSun;
         private bool Upright => Signature is CurseSignatures.Hex or CurseSignatures.Pool or CurseSignatures.Flame or CurseSignatures.Wraith or CurseSignatures.Abyss;
-        private bool HasTrail => Signature is not (CurseSignatures.Pool or CurseSignatures.Flame);
+        private bool HasTrail => Spins;
 
         public override bool PreDraw(ref Color lightColor)
         {
+            // Each curse's own ribbon, under its sprite (CurseBoltLook, D-065).
+            CurseBoltLook.Paint(Projectile, Signature, IsBlackSun);
+
             Texture2D texture = LookTexture();
 
             if (texture == null)
@@ -522,25 +501,11 @@ namespace Eternia.Content.Projectiles
             return false;
         }
 
-        // Every look ends its own way (on every client: a bolt's death travels with it).
+        // Every look ends its own way (on every client: a bolt's death travels with it):
+        // CurseBoltLook, D-065.
         public override void OnKill(int timeLeft)
         {
-            int dust = Signature switch
-            {
-                CurseSignatures.Blaze or CurseSignatures.Flame or CurseSignatures.Forbidden or CurseSignatures.Pool => DustID.CursedTorch,
-                CurseSignatures.Necro or CurseSignatures.Wraith => DustID.GreenTorch,
-                CurseSignatures.Sin or CurseSignatures.Sentence => DustID.RedTorch,
-                CurseSignatures.Void or CurseSignatures.Collapse => DustID.Shadowflame,
-                _ => DustID.PurpleTorch,
-            };
-
-            int count = Signature == CurseSignatures.Flame ? 3 : IsBlackSun ? 16 : 8;
-
-            for (int i = 0; i < count; i++)
-            {
-                Dust d = Dust.NewDustPerfect(Projectile.Center, dust, Main.rand.NextVector2Circular(2.5f, 2.5f), 0, default, IsBlackSun ? 1.5f : 1.1f);
-                d.noGravity = true;
-            }
+            CurseBoltLook.Burst(Projectile, Signature, IsBlackSun);
         }
     }
 }

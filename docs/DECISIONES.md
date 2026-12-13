@@ -464,7 +464,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     `gen_gun_rounds.ps1`, `GunRoundsSourceSmokeTest`), los arcos (20: 10 convierten, 10 conservan; siguen
     siendo flechas para las mecánicas del Archer, y el Disparo Perfecto se dibuja más grande;
     `gen_bow_arrows.ps1`, `BowArrowsSourceSmokeTest`; la Resonant Crossbow del Virtuoso espera a su
-    subclase, D-061), magia, y al final tajos, látigos e invocaciones.
+    subclase, D-061), la magia (`MagicLooksSourceSmokeTest`), y al final tajos, látigos e
+    invocaciones.
+  - **La magia, con un matiz:** el Nullsteel Scepter compartía el rayo del Revenite y ahora tiene el
+    suyo (`NullsteelSurge`). Los tres arsenales (Infinity, Cursed, Elementalist) **siguen con un
+    proyectil por arsenal**: allí la firma de cada arma, lo que deja atrás (charcos, llamas,
+    esquirlas, brasas) y su economía (maná, Energía Maldita) viven juntos, y partirlos en 35 clases
+    arriesgaba esa economía sin que el jugador viera nada distinto. Cada arma ya tenía su firma y su
+    dibujo; ahora cada firma tiene además sus motas, su estela y su muerte propias (`ManaBoltLook`,
+    `CurseBoltLook`, `ElementalBoltLook`), así que en pantalla ninguna se parece a otra.
   - **Todo entra en la 0.11:** no se sube hasta que estén.
 
   *Por qué:* el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en

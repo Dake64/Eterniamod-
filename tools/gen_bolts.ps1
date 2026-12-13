@@ -72,6 +72,22 @@ $sprites = @(
       if ($f -eq 1) { Seg $g 4.6 10.2 6.6 13 1.8 'bolt' } elseif ($f -eq 3) { Seg $g 2.4 4 0.8 6.6 1.8 'bolt' }
       for ($i=0;$i -lt $pts.Count-1;$i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 0.8 'core' } }
     pal=@{ bolt=(Tone 'F0D040' 0.3 0.3); core='FFFFFF' } },
+ # The Nullsteel Scepter's own surge (D-065, 2026-12-13): a heavy fork of void lightning, thicker
+ # than the Revenite's yellow bolt, violet round a white-lilac core; a second fork splits off its foot
+ # and swaps sides every frame. (The black seam is in its ribbon, drawn in the game.)
+ @{ n='NullsteelSurge'; dir=$proj; w=10; h=18; frames=4; outline='6A30B0'; noRim=@('core')
+    draw={ param($g,$s,$f)
+      $paths = @(
+        @(@(5.6,0.6),@(3,6),@(6.6,9.4),@(3.8,17.4)),
+        @(@(4.4,0.6),@(7,5.6),@(3.4,9.6),@(6,17.4)),
+        @(@(5.8,0.6),@(3.2,5),@(6.4,10.2),@(4,17.4)),
+        @(@(4.2,0.6),@(6.8,6.4),@(3,10.6),@(5.6,17.4)))
+      $pts = $paths[$f]; $fork = @(2.8,-2.8,2.6,-2.6)[$f]
+      for ($i=0;$i -lt $pts.Count-1;$i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 4 'bolt' }
+      Seg $g $pts[2][0] $pts[2][1] ($pts[2][0] + $fork) 15.6 2.2 'bolt'
+      for ($i=0;$i -lt $pts.Count-1;$i++) { Seg $g $pts[$i][0] $pts[$i][1] $pts[$i+1][0] $pts[$i+1][1] 1 'core' }
+      Px $g $pts[0][0] 1.4 'spark' }
+    pal=@{ bolt=(Tone 'B868FF' 0.25 0.25); core='F0DCFF'; spark='FFFFFF' } },
  @{ n='CursedBoltProjectile'; dir=$proj; w=9; h=14; frames=4; outline='2A0A3A'; noRim=@('core')
     draw={ param($g,$s,$f)
       $sway = @(0,1,0,-1)[$f]; $len = @(13.6,12.6,13.2,12.2)[$f]; $lick = @(4.6,5.6,4.6,3.6)[$f]

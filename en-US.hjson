@@ -3463,6 +3463,7 @@ Mods: {
 			FireBoltProjectile.DisplayName: Fire Bolt Projectile
 			IceBoltProjectile.DisplayName: Ice Bolt Projectile
 			LightningBoltProjectile.DisplayName: Lightning Bolt Projectile
+			NullsteelSurge.DisplayName: Nullsteel Surge
 			SkeletonMinion.DisplayName: Skeleton Minion
 			ZombieMinion.DisplayName: Zombie Minion
 			DemonEyeMinion.DisplayName: Demon Eye Minion

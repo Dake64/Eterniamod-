@@ -109,11 +109,11 @@ namespace Eternia.Content.Projectiles
             _ => 0.06f,
         };
 
-        // The quick ones leave a trail of fading copies.
+        // The spinning ones also leave fading copies of themselves over their ribbon (the ribbon, the
+        // motes and the death are ElementalBoltLook's, D-065).
         private static bool HasTrail(int signature) =>
-            signature is ElementalSignature.Cinders or ElementalSignature.Flashpoint or ElementalSignature.Phoenix
-                or ElementalSignature.Ricochet or ElementalSignature.Carom or ElementalSignature.Apprentice
-                or ElementalSignature.Attuned or ElementalSignature.Icicle;
+            signature is ElementalSignature.Flashpoint or ElementalSignature.Hellfire or ElementalSignature.Ricochet
+                or ElementalSignature.Squall or ElementalSignature.Lore or ElementalSignature.Worldheart;
 
         public override void SetStaticDefaults()
         {
@@ -212,26 +212,8 @@ namespace Eternia.Content.Projectiles
 
             bool child = Signature == ElementalSignature.Cinder || Signature == ElementalSignature.Icicle;
 
-            if (!child || Main.rand.NextBool(3))
-            {
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, ElementDust(Element));
-            }
-
-            if (behaves == ElementalSignature.Glacier && Main.rand.NextBool(2))
-            {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch);
-                d.noGravity = true;
-                d.scale = 1.2f;
-            }
-
-            // Awakened, the bolt burns brighter and sheds its element.
-            if (Awakened && Main.rand.NextBool(2))
-            {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, ElementDust(Element));
-                d.noGravity = true;
-                d.velocity *= 0.3f;
-                d.scale = 1.5f;
-            }
+            // What it sheds as it flies -- awakened, its element too (ElementalBoltLook, D-065).
+            ElementalBoltLook.Fly(Projectile, Signature, Element, Awakened);
 
             Lighting.AddLight(
                 Projectile.Center,
@@ -703,6 +685,9 @@ namespace Eternia.Content.Projectiles
         // it. A bolt with no signature is the old tinted dot.
         public override bool PreDraw(ref Color lightColor)
         {
+            // Each missile's own ribbon, under its sprite (ElementalBoltLook, D-065).
+            ElementalBoltLook.Paint(Projectile, Signature, Element, Awakened);
+
             int look = Signature >= 0 && Signature < ElementalSignature.Count ? LookIndex(Signature, Element) : -1;
             Texture2D texture = looks != null && look >= 0 ? looks[look]?.Value : null;
 
@@ -748,16 +733,11 @@ namespace Eternia.Content.Projectiles
             return false;
         }
 
-        private static int ElementDust(int element)
+        // Every missile ends its own way (on every client: a bolt's death travels with it). It had
+        // no death of its own until 2026-12-13: ElementalBoltLook, D-065.
+        public override void OnKill(int timeLeft)
         {
-            return element switch
-            {
-                ElementalAttunement.Fire => DustID.Torch,
-                ElementalAttunement.Water => DustID.Ice,
-                ElementalAttunement.Wind => DustID.Cloud,
-                ElementalAttunement.Earth => DustID.Dirt,
-                _ => DustID.Torch
-            };
+            ElementalBoltLook.Burst(Projectile, Signature, Element, Awakened);
         }
     }
 }

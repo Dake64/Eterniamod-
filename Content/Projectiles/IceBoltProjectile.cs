@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.ID;
@@ -13,8 +13,12 @@ namespace Eternia.Content.Projectiles
 {
     public class IceBoltProjectile : ModProjectile
     {
-        // Four frames of a glint running down the crystal (tools/gen_bolts.ps1) and a trail of
-        // fading copies (ProjectileFx, 2026-12-05).
+        // The Arcane Focus's own bolt: four frames of a glint running down the crystal
+        // (tools/gen_bolts.ps1), fading copies (ProjectileFx, 2026-12-05), and since 2026-12-13
+        // (D-065) a straight thread of frost in a cold mist and ice that falls where it breaks.
+        private static readonly Color Ice = new(150, 215, 255);
+        private static readonly Color Mist = new(215, 245, 255);
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -46,24 +50,25 @@ namespace Eternia.Content.Projectiles
             ProjectileFx.Animate(Projectile, 4);
             Lighting.AddLight(Projectile.Center, 0.2f, 0.4f, 0.6f);
 
-            Dust.NewDust(
-                Projectile.position,
-                Projectile.width,
-                Projectile.height,
-                DustID.Ice);
+            if (!Main.dedServ && Projectile.timeLeft % 5 == 0)
+            {
+                ParticleSystem.Spawn(new PixelParticle(Projectile.Center + Main.rand.NextVector2Circular(4f, 4f), Main.rand.NextVector2Circular(0.3f, 0.3f), Mist, 24));
+            }
         }
 
         // Magic ice glows by itself, even in a cave.
         public override bool PreDraw(ref Color lightColor)
         {
-            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.35f, headFirst: true);
+            ShotFx.Ribbon(Projectile, Mist, Ice * 0.2f, 2, 0.6f, 70f);
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(Color.White), 0.2f, headFirst: true);
             return false;
         }
 
         // Shards of frost where it ends (every client; nothing on a server).
         public override void OnKill(int timeLeft)
         {
-            ParticleBursts.Sparks(Projectile.Center, new Color(170, 220, 255), 6, 2.5f, 18);
+            ShotFx.Shards(Projectile.Center, Ice, 6, 2.2f, 0.2f, 26);
+            ShotFx.Twinkle(Projectile.Center, Mist, 3, 14);
         }
 
         public override void OnHitNPC(

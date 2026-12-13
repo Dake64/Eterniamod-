@@ -16,8 +16,9 @@ namespace Eternia.Content.Projectiles
     // MagicDps counted one -- more than twice a Magical Harp's damage a second, at the stage the
     // Chlorophyte opens. It strikes three times now (CurseSignatures.DoomStrikes), then fades.
     //
-    // Four frames of a heartbeat (tools/gen_bolts.ps1) and a trail of fading copies as it spins
-    // and hunts (ProjectileFx, 2026-12-05).
+    // Four frames of a heartbeat (tools/gen_bolts.ps1), a trail of fading copies as it spins and
+    // hunts (ProjectileFx, 2026-12-05), and since 2026-12-13 (D-065) a black wake in a violet
+    // ribbon, shadow motes pulled round it, and a death that implodes.
     public class CurseOrb : ModProjectile
     {
         public override void SetStaticDefaults()
@@ -52,11 +53,12 @@ namespace Eternia.Content.Projectiles
 
             Projectile.rotation += 0.2f;
 
-            Dust.NewDust(
-                Projectile.position,
-                Projectile.width,
-                Projectile.height,
-                DustID.Shadowflame);
+            // Shadow motes circle in toward it.
+            if (!Main.dedServ && Projectile.timeLeft % 3 == 0)
+            {
+                Vector2 from = Main.rand.NextVector2Unit() * 22f;
+                ParticleSystem.Spawn(new PixelParticle(Projectile.Center + from, -from * 0.07f + Projectile.velocity, Doom, 14));
+            }
 
             Lighting.AddLight(Projectile.Center, new Vector3(0.4f, 0.1f, 0.5f));
 
@@ -68,16 +70,23 @@ namespace Eternia.Content.Projectiles
             return new Color(180, 90, 220);
         }
 
+        private static readonly Color Doom = new(180, 90, 220);
+
         public override bool PreDraw(ref Color lightColor)
         {
-            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.4f);
+            ShotFx.Halo(Projectile.Center, Doom, 2, 0.3f * Projectile.Opacity);
+            ShotFx.Ribbon(Projectile, Doom, Doom * 0.1f, 4, 0.5f, 100f, wave: 2f, waveLength: 30f);
+            ShotFx.Ribbon(Projectile, new Color(20, 8, 30), Color.Transparent, 2, 0.9f, 80f, wave: 2f, waveLength: 30f, light: false);
+            ProjectileFx.Draw(Projectile, Projectile.GetAlpha(lightColor), 0.3f);
             return false;
         }
 
-        // It breaks apart in shadowflame (every client; nothing on a server).
+        // It collapses into itself and breaks apart in shadowflame (every client; nothing on a server).
         public override void OnKill(int timeLeft)
         {
-            ParticleBursts.Sparks(Projectile.Center, new Color(180, 90, 220), 8, 3.5f, 18);
+            ParticleBursts.Ring(Projectile.Center, Doom, 30f, 2f, 14, 2);
+            ParticleBursts.Flash(Projectile.Center, Doom, 1, 3, 10);
+            ParticleBursts.Sparks(Projectile.Center, Doom, 8, 3.5f, 18);
         }
 
         public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
