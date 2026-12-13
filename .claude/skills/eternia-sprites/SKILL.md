@@ -65,7 +65,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 
 | Arte | Script |
 |---|---|
-| Iconos de ítems (armas sin generador propio, accesorios, consumibles, materiales, almas) | `gen_items.ps1` |
+| Iconos de ítems (armas sin generador propio, accesorios aún no redibujados, consumibles, materiales, almas) | `gen_items.ps1` |
 | Espadas del Espadachín y sables (21, animadas; D-060) | `gen_swords.ps1` + `weapon-kit.ps1` |
 | Armas de fuego: Pistolero, prototipos del Ranger, Energy Gunner, Training Pistol, Energy Sidearm (47, animadas) | `gen_guns.ps1` + `weapon-kit.ps1` |
 | Arcos y ballestas: Archer, Ranger, Longbow y Resonant Crossbow de promoción (21, animados) | `gen_bows.ps1` + `weapon-kit.ps1` |
@@ -73,6 +73,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Invocador: látigos, grimorios, kits de dron, estandartes, recuerdos de la manada y el silbato (49, animadas) | `gen_summon_items.ps1` + `weapon-kit.ps1` |
 | Puños del Fighter (13, animados; sus puñetazos son de `gen_punches.ps1`) | `gen_fists.ps1` + `weapon-kit.ps1` |
 | Escudos del Guardian (13, animados) | `gen_shields.ps1` + `weapon-kit.ps1` |
+| Accesorios, uno por uno y animados (D-063; por familias: hoy el Guerrero, 17; los demás siguen en `gen_items.ps1`). Para medirlos, recorta el fotograma 0: el revisor mide la tira entera. Contraste de vanilla en accesorios: 0,35-0,84, casi todos 0,55-0,65 (el Shark Tooth Necklace, 0,89, es de los extremos) | `gen_accessories.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

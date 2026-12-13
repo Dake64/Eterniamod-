@@ -243,6 +243,26 @@ namespace Eternia.Content.Systems
             ("PlaguebringerWall", 4, 8),       // venom bubbles up the spine
             ("LuminiteBarrier", 4, 10),        // the moon crystal breathes
             ("EternalAegis", 4, 8),            // the heart turns through the four fragments
+
+            // tools/gen_accessories.ps1 (D-063) -- the accessories, each its own object, moving
+            // The Warrior
+            ("HemophageSigil", 4, 8),          // the trail turns in the maw, a drop falls off a fang
+            ("BloodletterBand", 4, 9),         // blood runs down the fleam to the band
+            ("CrimsonChalice", 4, 8),          // a drop falls into the goblet and splashes
+            ("CrimsonReliquary", 4, 8),        // the Sigil's trail turns behind the glass
+            ("SanguineCovenant", 4, 8),        // the ruby beats like a heart
+            ("BrawlersWraps", 4, 7),           // the loose end of the wrap ripples
+            ("ChainBreaker", 4, 6),            // sparks fly off the snapped link
+            ("EndlessRhythm", 4, 8),           // the metronome swings
+            ("UnbrokenWraps", 4, 8),           // the knuckles glow on the beat
+            ("IronCovenant", 4, 7),            // the fingertips light one by one, counting
+            ("BulwarkCharm", 4, 8),            // the aura breaks off the tower's walls
+            ("AegisCore", 4, 7),               // the armillary band turns round the core
+            ("ResonatingWard", 4, 5),          // the fork rings, the note goes out
+            ("Wardstone", 4, 8),               // the light runs out ring by ring
+            ("AdamantCovenant", 4, 8),         // the aura spreads from under the seal
+            ("EternalBulwark", 4, 9),          // the three stones light in turn, then all
+            ("SoulOfSteel", 4, 7),             // the soul flickers through the crack
         };
 
         public override void PostSetupContent()

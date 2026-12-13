@@ -415,6 +415,22 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   así que se cambió en un solo sitio. Los colores con significado (rareza, almas, ramas) no se
   tocan. `UIPixelArtChromeSourceSmokeTest` lo vigila. *Por qué:* el dueño: "que se vea que la UI
   es del mod, que se vea característica"; de tres bocetos eligió este: "usa la B".
+- **D-063** · 2026-12-13 · **Cada accesorio y cada set de armadura tiene su propio diseño; los
+  accesorios se mueven.** Antes, `gen_items.ps1` dibujaba los accesorios por una palabra del nombre
+  (todo "Charm", "Sigil" o "Seal" era el mismo colgante; todo "Plating" o "Ward", la misma placa),
+  recoloreados. Ahora `tools/gen_accessories.ps1` dibuja cada uno a partir de su nombre y de lo que
+  hace (el Crimson Chalice es un cáliz donde cae una gota; el Endless Rhythm, un metrónomo que
+  oscila), al tamaño de vanilla (Shark Tooth Necklace, 14x15 de arte), con 4 fotogramas
+  registrados en `WeaponAnimationSystem` como las armas (D-060). Un combinado muestra sus partes
+  (el Crimson Reliquary lleva el Hemophage Sigil sobre el pie del Chalice). Se hace por familias
+  (Guerrero, Tirador, Mago, Invocador), un commit cada una. Las piezas de las seis subclases
+  cerradas (D-061; hoy BonePhylactery, LichsSigil, SoulConduit y la armadura LichRegalia) y los
+  cuatro objetos de promoción cerrados se quedan como están hasta que se abran. Las armaduras
+  siguen después: casco, peto y grebas propios por set, un commit por clase, empezando por los
+  gemelos (Aegis Bulwark y Animite) y los cascos sin cara. `WeaponAnimationSourceSmokeTest` vigila
+  también la carpeta de accesorios. *Por qué:* el dueño: "tambien mejora los sprites de armaduras
+  y de los accesorios"; eligió "diseño propio por set", seguir "así" con los 73 accesorios tras
+  ver la muestra de cuatro, y saltarse las subclases cerradas.
 
 ## Técnica
 

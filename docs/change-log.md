@@ -17,6 +17,35 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Los accesorios del Guerrero, uno por uno y animados (D-063)
+
+- Objetivo: el dueño: "tambien mejora los sprites de armaduras y de los accesorios". Antes,
+  `gen_items.ps1` dibujaba cada accesorio por una palabra de su nombre: todos los "Sigil", "Charm"
+  o "Seal" eran el mismo colgante recoloreado. Tras ver una muestra de cuatro, el dueño dijo que
+  siguiera así con los 73, por familias.
+- Archivos principales: `tools/gen_accessories.ps1` (nuevo), los 17 PNG de la familia Guerrero en
+  `Content/Items/Accessories`, `Content/Systems/WeaponAnimationSystem.cs`,
+  `tests/WeaponAnimationSourceSmokeTest.ps1`, `tools/gen_items.ps1` (solo un comentario).
+- Cambios:
+  - `gen_accessories.ps1` usa `weapon-kit.ps1` como los escudos y las armas: cada accesorio tiene
+    su forma, al tamaño de vanilla (14x15 de arte), y 4 fotogramas. Ayudantes propios: `AFill`
+    (rellena una figura y sombrea por distancia al borde), `ASide`, `ARim`, `AStamp` y `AEllRing`.
+  - Los 17 del Guerrero: Hemophage Sigil, Bloodletter Band, Crimson Chalice, Crimson Reliquary,
+    Sanguine Covenant, Brawler's Wraps, Chain Breaker, Endless Rhythm, Unbroken Wraps, Iron
+    Covenant, Bulwark Charm, Aegis Core, Resonating Ward, Wardstone, Adamant Covenant, Eternal
+    Bulwark y Soul of Steel. Un combinado muestra sus partes.
+  - La luz de los accesorios es más fuerte que la de las armas (`$lightK` 0,62 contra 0,50):
+    son pequeños y vanilla los hace brillantes.
+  - `WeaponAnimationSystem` registra los 17 (221 en total). La prueba de animación busca también
+    en `Content\Items\Accessories`, exige `gen_accessories.ps1` y pide al menos 221.
+  - `gen_items.ps1` salta solos los nombres que dibuja `gen_accessories.ps1` (como con las armas).
+- Verificación: compila; la suite completa pasa (ver abajo). Revisor, fotograma 0 contra Shark Tooth
+  Necklace y Band of Regeneration: tamaño bien en los 17; contraste 0,59-0,66 (los accesorios de
+  vanilla van de 0,35 a 0,84 y casi todos caen entre 0,55 y 0,65); el píxel "suelto" del Crimson
+  Chalice es la gota que cae.
+- Pendientes/riesgos: no se ha visto dentro del juego (en el hueco del inventario, en la barra de
+  accesorios y tirado en el suelo). Quedan las familias Tirador, Mago e Invocador y las armaduras.
+  El CHANGELOG para jugadores espera a que se abra la 0.11.
 ## 2026-12-12 - La interfaz es un relicario de almas (D-062)
 
 - Objetivo: el dueño: "que se vea que la UI es del mod, que se vea característica". De tres

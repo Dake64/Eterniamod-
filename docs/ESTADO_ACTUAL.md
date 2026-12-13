@@ -178,8 +178,8 @@ todas las armas").
   (primer fotograma, contra Cobalt, Paladin's y Ankh Shield): sin avisos de tamaño, color ni
   contraste; queda "contorno claro" en el Ember (sus llamas brillan: estilo conocido).
 - **Siguiente familia:** lo que queda de promoción. Cuatro de los cinco (ArcaneFocus, ImpactMace,
-  PracticeYoyo, RageCleaver) son de subclases cerradas (D-061): falta que el dueño diga si se
-  saltan; queda el InfinityTome. Los proyectiles y los impactos (también los puñetazos del
+  PracticeYoyo, RageCleaver) son de subclases cerradas (D-061) y se saltan (el dueño, 2026-12-13:
+  "Sí, sáltalos"); queda el InfinityTome. Los proyectiles y los impactos (también los puñetazos del
   Fighter), después.
 - **Hecho y guardado, sin jugar (2026-12-12): la interfaz es un relicario de almas (D-062).**
   De tres bocetos el dueño eligió el B. Cambió en los ayudantes de `EterniaUI`, así que cambia
@@ -196,6 +196,27 @@ todas las armas").
   llevan un marco más delgado, con rombos de oro y sin cristales. Compila y pasan las pruebas. Una vista previa fiel
   (copia del dibujo en `scratchpad\ui_preview.ps1`, fuera del repo) se vio bien, pero NO se ha
   visto dentro del juego.
+- **A medias (2026-12-13): accesorios y armaduras con diseño propio (D-063).** El dueño: "tambien
+  mejora los sprites de armaduras y de los accesorios". Tras ver una muestra de cuatro accesorios
+  dijo que siguiera así con los 73, por familias y un commit cada una; las armaduras, con casco,
+  peto y grebas propios por set, un commit por clase; las piezas de las subclases cerradas se
+  saltan.
+  - **Hecho, sin guardar ni jugar: la familia Guerrero (17).** `tools/gen_accessories.ps1` (nuevo,
+    con `weapon-kit.ps1`) dibuja cada una con su forma y 4 fotogramas: el Hemophage Sigil (fauces
+    con colmillos y una gota que cae), el Bloodletter Band (brazalete con lanceta y sangre que
+    baja), el Crimson Chalice (cáliz donde cae una gota), el Crimson Reliquary (custodia con el
+    Sigil tras el cristal), el Sanguine Covenant (anillo con un rubí que late), el Brawler's Wraps
+    (rollo de venda que ondea), el Chain Breaker (eslabón roto con chispas), el Endless Rhythm
+    (metrónomo), el Unbroken Wraps (puño vendado con cadena), el Iron Covenant (guantelete de
+    hierro, los dedos se encienden en orden), el Bulwark Charm (torre con aura), el Aegis Core
+    (núcleo en una armila que gira), el Resonating Ward (diapasón que vibra), el Wardstone (menhir
+    con anillos que se encienden), el Adamant Covenant (sello que estampa aura), el Eternal Bulwark
+    (escudo con tres gemas) y el Soul of Steel (corazón de acero con el alma en la grieta).
+    Registrados en `WeaponAnimationSystem` (221 en la tabla); la prueba de animación mira también
+    `Content\Items\Accessories`. Revisor (fotograma 0 contra Shark Tooth Necklace): tamaño bien
+    en los 17; contraste 0,59-0,66, en el medio de los accesorios de vanilla (0,35-0,84).
+  - **Siguiente:** Tirador (17), Mago (19, sin los tres del Necromancer) e Invocador (17), y luego
+    las armaduras (47 sets, sin LichRegalia), empezando por los gemelos y los cascos sin cara.
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?

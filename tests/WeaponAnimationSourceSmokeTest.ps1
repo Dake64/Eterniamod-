@@ -16,6 +16,8 @@ $ErrorActionPreference = "Stop"
 #     gen_summon_items.ps1, gen_fists.ps1, gen_shields.ps1...) and the table list the same
 #     weapons, and gen_items.ps1 leaves those to them. A gun strip is wider than it is tall, so
 #     only this keeps a gun from being drawn as frames but never registered.
+# D-063 (2026-12-13): the accessories joined them (tools/gen_accessories.ps1, the same table), so
+# everything above holds for Content\Items\Accessories too.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $sysPath = Join-Path $repoRoot "Content\Systems\WeaponAnimationSystem.cs"
@@ -26,10 +28,12 @@ foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void 
 }
 
 $entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
-if ($entries.Count -lt 204) { throw "WeaponAnimationSystem lists $($entries.Count) weapons; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists and the 13 shields alone are animated." }
+if ($entries.Count -lt 221) { throw "WeaponAnimationSystem lists $($entries.Count) items; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists, the 13 shields and the 17 Warrior accessories alone are animated." }
 
 Add-Type -AssemblyName System.Drawing
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
+$accessories = Join-Path $repoRoot "Content\Items\Accessories"
+$artDirs = @($weapons, $accessories)
 $listed = @{}
 foreach ($m in $entries) {
     $name = $m.Groups[1].Value; $frames = [int]$m.Groups[2].Value; $ticks = [int]$m.Groups[3].Value
@@ -37,10 +41,10 @@ foreach ($m in $entries) {
     $listed[$name] = $true
     if ($frames -lt 2) { throw "$name lists $frames frame(s); an animation needs at least 2." }
     if ($ticks -lt 4 -or $ticks -gt 16) { throw "$name shows each frame for $ticks ticks; keep it within 4-16." }
-    $pngs = @(Get-ChildItem $weapons -Recurse -Filter "$name.png")
-    $classes = @(Get-ChildItem $weapons -Recurse -Filter "$name.cs")
-    if ($pngs.Count -ne 1) { throw "$name should have exactly one PNG under Content\Items\Weapons (found $($pngs.Count))." }
-    if ($classes.Count -ne 1) { throw "$name should have exactly one class under Content\Items\Weapons (found $($classes.Count))." }
+    $pngs = @(Get-ChildItem $artDirs -Recurse -Filter "$name.png")
+    $classes = @(Get-ChildItem $artDirs -Recurse -Filter "$name.cs")
+    if ($pngs.Count -ne 1) { throw "$name should have exactly one PNG under Content\Items\Weapons or Accessories (found $($pngs.Count))." }
+    if ($classes.Count -ne 1) { throw "$name should have exactly one class under Content\Items\Weapons or Accessories (found $($classes.Count))." }
     $img = [System.Drawing.Image]::FromFile($pngs[0].FullName); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()
     try {
         if ($bmp.Height % $frames -ne 0) { throw "$name.png is $($bmp.Width)x$($bmp.Height): does not split into $frames frames." }
@@ -58,14 +62,14 @@ foreach ($m in $entries) {
 }
 
 # Every strip is listed.
-foreach ($png in Get-ChildItem $weapons -Recurse -Filter *.png) {
+foreach ($png in Get-ChildItem $artDirs -Recurse -Filter *.png) {
     $img = [System.Drawing.Image]::FromFile($png.FullName)
     try { $tall = $img.Height -ge 3 * $img.Width } finally { $img.Dispose() }
     if ($tall -and -not $listed.ContainsKey($png.BaseName)) { throw "$($png.BaseName).png is a strip of frames but WeaponAnimationSystem does not list it: the game would draw the whole strip as one picture." }
 }
 
 if (-not (Test-Path (Join-Path $repoRoot "tools\weapon-kit.ps1"))) { throw "tools\weapon-kit.ps1 is missing; the weapons could not be regenerated." }
-foreach ($g in 'gen_swords.ps1', 'gen_guns.ps1', 'gen_bows.ps1', 'gen_magic.ps1', 'gen_summon_items.ps1', 'gen_fists.ps1', 'gen_shields.ps1') {
+foreach ($g in 'gen_swords.ps1', 'gen_guns.ps1', 'gen_bows.ps1', 'gen_magic.ps1', 'gen_summon_items.ps1', 'gen_fists.ps1', 'gen_shields.ps1', 'gen_accessories.ps1') {
     $gp = Join-Path $repoRoot "tools\$g"
     if (-not (Test-Path $gp)) { throw "tools\$g is missing; its weapons could not be regenerated." }
     if ((Get-Content -Raw $gp) -notmatch '(?m)^\s*\.\s+.*weapon-kit\.ps1') { throw "$g no longer draws with weapon-kit.ps1." }
@@ -95,4 +99,4 @@ foreach ($name in $listed.Keys) { if (-not $drawn.ContainsKey($name)) { throw "W
 $itemsGen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_items.ps1")
 if (-not $itemsGen.Contains("weapon-kit\.ps1") -or -not $itemsGen.Contains("`$skip += `$m.Groups[1].Value")) { throw "gen_items.ps1 no longer skips the weapons the weapon-kit generators draw: it would overwrite them." }
 
-Write-Host "Weapon animation source smoke test passed ($($entries.Count) animated weapons, table and strips in step)."
+Write-Host "Weapon animation source smoke test passed ($($entries.Count) animated weapons and accessories, table and strips in step)."

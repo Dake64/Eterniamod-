@@ -815,6 +815,9 @@ function ShapeFor($name,$base,$folder){
       return @{ s='gauntlet'; w=13; h=13 }
     }
     'Accessories' {
+      # Since 2026-12-13 the accessories move to gen_accessories.ps1 family by family (D-063: each
+      # its own object, animated) and are skipped above; this still draws the families not yet
+      # redrawn, the closed subclasses' pieces (D-061) and any NEW one.
       $k = 'medal'
       if ($n -match 'Charm|Talisman|Sigil|Seal|Pact|Conduit|Attunement') { $k='pendant' }
       elseif ($n -match 'Band|Ring|Rhythm') { $k='ring' }
