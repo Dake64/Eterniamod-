@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SHOTGUN, early hardmode (adamantite and Souls of Light). An auto-loading shotgun: five pellets,
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps).
     public class Autoloader : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<AutoloaderSlug>();
+
         public const int ExtraEvery = 3;
         public const int ExtraPellets = 2;
 

@@ -10,12 +10,18 @@
   El dueño la pidió lista para subir ("ahora quiero que prepares todo eso para la siguiente version pa
   subirla"), y después, al pedir los proyectiles nuevos, eligió "esperar y meterlo en la 0.11".
   - **Proyectiles propios (D-065), por familias, de lo más aburrido a lo menos:**
-    - **Hecho, sin guardar ni jugar: el arsenal de energía.** 21 armas + la Energy Sidearm + la
-      estrella del Celestial Beam: 23 clases en `Content/Projectiles/Ranger/Energy`, dibujos de
+    - **Hecho, sin jugar: el arsenal de energía** (commit `8b66c54`). 21 armas + la Energy Sidearm
+      + la estrella del Celestial Beam: 23 clases en `Content/Projectiles/Ranger/Energy`, dibujos de
       `tools/gen_energy_shots.ps1`, el kit `ShotFx` (+ `FlareParticle`, `ArcParticle`),
       `EnergyShotsSourceSmokeTest`. La fuerza no cambió (los DPS de energía siguen en 0,92x-0,96x).
-    - **Siguen:** armas de fuego (pistolas, rifles, escopetas del Gunslinger y del Ranger: hoy balas de
-      vanilla; toda munición se convierte en el proyectil del arma), arcos (flechas de vanilla), la
+    - **Hecho, sin guardar ni jugar: las armas de fuego.** 25 balas propias en
+      `Content/Projectiles/Ranger/Guns` (base `GunRound`), dibujos de `tools/gen_gun_rounds.ps1`,
+      `GunRoundsSourceSmokeTest`. 17 convierten la munición (8 del Gunslinger cuya firma es su bala y
+      los 9 prototipos); 8 la conservan y la visten (`GunRoundLook`): Scrap Pistol, Twin Derringer,
+      Chatterbox, Autoloader, Mythril Ripper, Suppressor, Chlorophyte Autogun y Training Pistol. Los
+      DPS de armas de fuego no cambian.
+    - **Siguen:** arcos (flechas de vanilla: la misma regla, unos convierten y otros conservan; el
+      `GunRoundLook` ya mira las flechas, aiStyle 1), la
       magia (los rayos del Elementalist, Infinity y Cursed ya cambian de dibujo, pero no de vuelo,
       estela ni impacto), y al final tajos, puñetazos, látigos e invocaciones.
     - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los

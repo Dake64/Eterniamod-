@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // PISTOL, early hardmode (mythril and Souls of Light). A heavy mythril revolver with a keen sight:
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Gunslinger's, not damage).
     public class MythrilRipper : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<MythrilNeedle>();
+
         public const float SightBonus = 0.30f;
 
         public override GunFamily Family => GunFamily.Pistol;

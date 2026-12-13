@@ -23,6 +23,13 @@
   with its own look, flight, trail and burst -- the Laser Rifle a red lance, the Tesla Cannon a ball
   of lightning on a trail of lightning, the Nova Cannon a small sun that bursts into a nova, the
   Antimatter Cannon a ball of nothing with a burning rim. Same damage as before.
+  - The 25 bullet guns too, each with a round of its own. A gun whose gift is its round turns any
+    bullet into it, and the ammo adds its damage: the Hellfire Repeater a slug wrapped in flame,
+    the Frost Sweeper slivers of ice, the Storm Minigun a lightning bolt (its thunder round a ball
+    of lightning), the Spectral Shredder a little ghost, and the tech prototypes their own charges.
+  - The others keep what your ammo does -- Chlorophyte still seeks, Explosive still bursts -- in
+    the gun's own look, with the ammo's colour on it: the Scrap Pistol's rusty bolt, the
+    Suppressor's matte black round with no flash, the Chlorophyte Autogun's spore pod...
 - THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
   falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
   stones. The other classes' accessories and every armour come next.

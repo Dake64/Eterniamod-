@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // RIFLE, the Celestial Pillars (vortex fragments). A vortex rifle whose bullets fly half again as
@@ -14,6 +15,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // pillars' gun now.
     public class VortexRipper : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<VortexLance>();
+
+        public override bool ConvertsAmmo => true;
+
         public const float FastBullet = 1.5f;
 
         public override GunFamily Family => GunFamily.Rifle;

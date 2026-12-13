@@ -448,12 +448,20 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   - **La fuerza no cambia:** el proyectil propio hereda la mecánica del que disparaba el arma
     (vuelo, perforación, firma, salto, explosión) y solo cambia el aspecto. Si algún día uno gana
     algo nuevo (rebota, se divide), se paga con los números y el arma sigue en su margen.
-  - **Armas de fuego y arcos:** toda munición se convierte en el proyectil del arma; la munición
-    solo suma su daño, como en muchas armas de Calamity. Así ninguna dispara la bala o la flecha de
-    vanilla.
+  - **Armas de fuego y arcos: unas convierten la munición y otras conservan su efecto** (el dueño:
+    "deja algunas q se conviertan y otras q conserven su efecto"). La regla:
+    - **Convierte** el arma cuya firma ES su bala (fuego, hielo, veneno, trueno, el colapso, un
+      fantasma, un vórtice) y los prototipos tecnológicos: toda munición se vuelve su proyectil y
+      solo suma su daño, su empuje y su velocidad (como en Calamity).
+    - **Conserva** el arma cuya firma es cómo dispara (su ritmo, sus perdigones, su mira, los
+      puntos débiles): la bala de la munición vuela como en vanilla (la Chlorophyte persigue, la
+      Explosive explota) pero vestida con el aspecto del arma y un acento del color de la munición
+      (`GunRoundLook`, sincronizado para que todos lo vean).
+    - Las pruebas de DPS cuentan la munición normal, que suma lo mismo en los dos casos.
   - Se hace por familias, de lo más aburrido a lo menos, un commit cada una: primero el arsenal de
     energía (21 armas, la Energy Sidearm y la estrella del Celestial Beam: `gen_energy_shots.ps1`,
-    `EnergyShotsSourceSmokeTest`); después armas de fuego, arcos, magia, y al final tajos, látigos e
+    `EnergyShotsSourceSmokeTest`); después las armas de fuego (25: 17 convierten, 8 conservan;
+    `gen_gun_rounds.ps1`, `GunRoundsSourceSmokeTest`), arcos, magia, y al final tajos, látigos e
     invocaciones.
   - **Todo entra en la 0.11:** no se sube hasta que estén.
 

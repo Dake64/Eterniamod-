@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // PISTOL, after the mechanical bosses (hallowed bars and Souls of Night). A silenced pistol for the
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the Megashark (GunDps).
     public class Suppressor : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<SuppressorRound>();
+
         public const int DeadEyeRefund = 60;
 
         public override GunFamily Family => GunFamily.Pistol;

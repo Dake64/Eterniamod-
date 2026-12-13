@@ -3409,6 +3409,31 @@ Mods: {
 			SingularityRound.DisplayName: Singularity Round
 			StellarComet.DisplayName: Stellar Comet
 			SidearmBolt.DisplayName: Sidearm Bolt
+			ScrapShot.DisplayName: Scrap Shot
+			DerringerBall.DisplayName: Derringer Ball
+			ChatterPellet.DisplayName: Chatter Pellet
+			AutoloaderSlug.DisplayName: Autoloader Slug
+			MythrilNeedle.DisplayName: Mythril Needle
+			SuppressorRound.DisplayName: Suppressor Round
+			SporeRound.DisplayName: Spore Round
+			TrainingRound.DisplayName: Training Round
+			HellfireRound.DisplayName: Hellfire Round
+			FrostShard.DisplayName: Frost Shard
+			RattlerFang.DisplayName: Rattler Fang
+			StormRound.DisplayName: Storm Round
+			CollapseRound.DisplayName: Collapse Round
+			PhantomRound.DisplayName: Phantom Round
+			VortexTwin.DisplayName: Vortex Twin
+			VortexLance.DisplayName: Vortex Lance
+			CoilSlug.DisplayName: Coil Slug
+			FieldDart.DisplayName: Field Dart
+			PhotonBead.DisplayName: Photon Bead
+			PlasmaSpatter.DisplayName: Plasma Spatter
+			PulseCharge.DisplayName: Pulse Charge
+			ProtoSlug.DisplayName: Prototype Slug
+			CarbineSpark.DisplayName: Carbine Spark
+			TeslaBead.DisplayName: Tesla Bead
+			UnstableOrb.DisplayName: Unstable Orb
 			SpectralDragon.DisplayName: Spectral Dragon
 			StarShard.DisplayName: Star Shard
 			ConstellationArrow.DisplayName: Constellation Arrow

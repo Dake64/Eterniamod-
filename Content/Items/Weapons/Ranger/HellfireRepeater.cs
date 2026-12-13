@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // RIFLE, the Underworld (hellstone). A lever-action rifle forged in the fire: slow, heavy shots,
@@ -13,6 +14,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Phoenix Blaster (GunDps; the burn is a status, not counted).
     public class HellfireRepeater : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<HellfireRound>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int BurnTicks = 180;
 
         public override GunFamily Family => GunFamily.Rifle;

@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // RIFLE, before Plantera (chlorophyte). A semi-automatic chlorophyte rifle: when its bullet does a
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Megashark (GunDps; the spores are a status, not counted).
     public class ChlorophyteAutogun : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<SporeRound>();
+
         public const float SporeRadius = 96f;
         public const int SporeTicks = 240;
 

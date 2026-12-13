@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SUPPRESSION, after the Moon Lord (luminite and vortex fragments). The endgame minigun: every
@@ -13,6 +14,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // three times the bullet. 0.96x the S.D.M.G., the collapse on one foe counted (GunDps).
     public class SingularityBarrage : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<CollapseRound>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int CollapseEvery = 20;
         public const float CollapseShare = 3f;
         public const float CollapseRadius = 80f;

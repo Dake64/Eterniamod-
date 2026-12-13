@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SHOTGUN, the evil biomes (gold and Illegal Gun Parts). A sawn-off scattergun that barks: four
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // counted in full -- a scattergun is fired up close (GunDps).
     public class Chatterbox : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<ChatterPellet>();
+
         public const float CloseRange = 96f;
         public const float CloseBonus = 0.20f;
 

@@ -6,12 +6,16 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // PISTOL, the first ores (silver). Both barrels at once: two bullets a shot, slowly. 0.93x the
     // Flintlock Pistol, both bullets counted (GunDps).
     public class TwinDerringer : GunnerGun
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public override int Round => ModContent.ProjectileType<DerringerBall>();
+
         protected override int BulletsPerShot => 2;
         protected override float SpreadDegrees => 6f;
 

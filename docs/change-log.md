@@ -17,6 +17,41 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Cada arma de fuego dispara su propia bala (D-065)
+
+- Objetivo: la segunda familia de D-065. El dueño, sobre la munición: "deja algunas q se conviertan
+  y otras q conserven su efecto".
+- Archivos principales: `Content/Projectiles/Ranger/Guns/` (nuevo: `IOwnRound`, `GunRound` y 25
+  balas con su PNG), `Content/Globals/GunRoundLook.cs` (nuevo), `GunnerGun.cs`, las 15 armas del
+  Gunslinger, los 9 prototipos del Ranger y la Training Pistol, `tools/gen_gun_rounds.ps1` (nuevo),
+  `en-US.hjson` (25 nombres), `tests/GunRoundsSourceSmokeTest.ps1` (nuevo).
+- Cambios:
+  - `GunRound`: una bala con los números de la Bullet de vanilla (4x4, un golpe, dos pasos por
+    tick, diez segundos) y un aspecto (Fly, Paint, Burst) que se puede poner sobre cualquier
+    proyectil.
+  - **Convierten la munición (17):** Hellfire Repeater (bala envuelta en fuego, brasas que suben),
+    Frost Sweeper (astilla de hielo), Rattler SMG (colmillo que gotea veneno), Storm Minigun (rayo
+    amarillo; la bala de trueno es una bola de relámpagos que mueve la cámara), Singularity Barrage
+    (cuenta violeta; el colapso es una bola negra que atrae motas y termina en un anillo del tamaño
+    de su explosión), Spectral Shredder (fantasma con ojos y dos ecos), Twin Vortex SMG (dardo en
+    doble hélice), Vortex Ripper (lanza con la estela más larga) y los 9 prototipos: Coil Slug,
+    Field Dart, Photon Bead, Plasma Spatter, Pulse Charge, Prototype Slug, Carbine Spark, Tesla Bead
+    y Unstable Orb. La munición suma su daño, su empuje y su velocidad.
+  - **Conservan la munición (8):** Scrap Pistol (perno oxidado; su bala pesada, más grande), Twin
+    Derringer (bola de latón con humo), Chatterbox (perdigón al rojo), Autoloader (posta con banda
+    de latón), Mythril Ripper (aguja de mitrilo), Suppressor (bala negra mate, sin fogonazo),
+    Chlorophyte Autogun (vaina que suelta esporas) y Training Pistol. La bala de la munición hace lo
+    suyo y lleva puesto el aspecto del arma, con un acento del color de la munición.
+  - `GunRoundLook` (GlobalProjectile, solo balas y flechas): guarda qué aspecto lleva una bala, le
+    lleva la estela (vanilla no la guarda), la dibuja y lo sincroniza (SendExtraAI). Una copia de la
+    bala (el rebote del Gunslinger) hereda el aspecto.
+  - `GunnerGun`: cada arma dice su `Round` y si `ConvertsAmmo`; la bala pesada (la especial, o la que
+    pega más) se marca para dibujarse más grande.
+- Verificacion: compila; `GunRoundsSourceSmokeTest` (25 armas, cada una la suya; las que convierten
+  y las que conservan; ninguna bala toca la mecánica; dibujos 2x2), `GunDpsSourceSmokeTest` y
+  `GunnerArsenalSourceSmokeTest` igual que antes. **Sin jugar.**
+- Pendientes/riesgos: en el juego, que la bala de munición vestida se vea bien con cada munición
+  (Chlorophyte, Crystal, Explosive, Party) y que en multijugador el otro jugador la vea vestida.
 ## 2026-12-13 - Cada arma de energía dispara su propio proyectil (D-065)
 
 - Objetivo: el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en

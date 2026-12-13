@@ -30,7 +30,7 @@ los lanza y los mueve.
 | Temblor de pantalla | `Main.instance.CameraModifiers.Add(new PunchCameraModifier(...))` | `PrototypeBoss.cs`, `SwordsmanSkillPlayer.cs`, `FighterPunchProjectile.cs` |
 | Número o palabra flotante | `CombatText.NewText` | 40 usos |
 | Estela y frames de un proyectil | `ProjectileFx.KeepTrail` (en `SetStaticDefaults`), `ProjectileFx.Animate` (en `AI`), `ProjectileFx.Draw` (en `PreDraw`, que devuelve `false`) | `FireBoltProjectile.cs`; las familias por arma tienen su propio `PreDraw` (`ManaBolt.cs`) |
-| El disparo propio de cada arma (D-065): estela en cinta de píxeles, halo, destello, rayo quebrado, fogonazo, esquirlas, golpe de cámara | `ShotFx` (`Content/Projectiles/ShotFx.cs`), `FlareParticle`, `ArcParticle`; la clase hereda la mecánica de su base y solo pone `FlightFx`, `PreDraw` y `OnKill` | los 23 de `Content/Projectiles/Ranger/Energy` (`TeslaOrb.cs`, `NovaCore.cs`) |
+| El disparo propio de cada arma (D-065): estela en cinta de píxeles, halo, destello, rayo quebrado, fogonazo, esquirlas, golpe de cámara | `ShotFx` (`Content/Projectiles/ShotFx.cs`), `FlareParticle`, `ArcParticle`; la clase hereda la mecánica de su base y solo pone `FlightFx`, `PreDraw` y `OnKill` | los 23 de `Content/Projectiles/Ranger/Energy` (`TeslaOrb.cs`, `NovaCore.cs`); las balas de `Content/Projectiles/Ranger/Guns` (`GunRound`: el aspecto se puede poner sobre la bala de vanilla con `GunRoundLook`) |
 
 Copiar los argumentos de un ejemplo que ya funciona en vez de adivinarlos.
 

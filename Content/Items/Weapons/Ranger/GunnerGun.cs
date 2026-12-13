@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +7,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Globals;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -15,8 +16,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // them -- instead of being classified by their speed like vanilla's. Guns differ by fire rate,
     // bullets-per-shot and spread; a few carry an on-hit signature via OnBulletHit (dispatched by
     // GunnerGunGlobalProjectile).
-    public abstract class GunnerGun : ModItem
+    public abstract class GunnerGun : ModItem, IOwnRound
     {
+        // D-065: every gun fires its own round (Content/Projectiles/Ranger/Guns). A gun whose
+        // signature IS its round (fire, frost, venom, thunder, a phantom, a vortex) converts its ammo
+        // into it: the ammo adds its damage, knockback and speed. A gun whose signature is how it
+        // shoots (its rhythm, its pellets, its sight, the weak points) keeps the ammo's effect, and
+        // the ammo's bullet wears the round's look (GunRoundLook).
+        public abstract int Round { get; }
+
+        public virtual bool ConvertsAmmo => false;
+
         protected virtual int BulletsPerShot => 1;
         protected virtual float SpreadDegrees => 0f;
 
@@ -87,6 +97,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
             int shotDamage = (int)System.Math.Round(damage * DamageFor(shotCount));
             bool special = SpecialFor(shotCount);
 
+            // Its own round (D-065); the heavy round (the special one, or one that hits harder) is
+            // drawn bigger -- on the round itself (ai[2]) or on the ammo's bullet wearing it.
+            if (ConvertsAmmo)
+            {
+                type = Round;
+            }
+
+            bool heavy = special || DamageFor(shotCount) > 1f;
+
             for (int i = 0; i < pellets; i++)
             {
                 Vector2 v = SpreadDegrees > 0f || pellets > 1
@@ -94,7 +113,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
                     : velocity;
 
                 int p = Projectile.NewProjectile(
-                    source, position, v, type, shotDamage, knockback, player.whoAmI);
+                    source, position, v, type, shotDamage, knockback, player.whoAmI,
+                    0f, 0f, heavy && ConvertsAmmo ? 1f : 0f);
 
                 if (p < 0 || p >= Main.maxProjectiles)
                 {
@@ -104,6 +124,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
                 var tag = Main.projectile[p].GetGlobalProjectile<GunnerGunGlobalProjectile>();
                 tag.gunType = Type;
                 tag.Special = special;
+
+                if (heavy && !ConvertsAmmo)
+                {
+                    GunRoundLook.MarkHeavy(Main.projectile[p]);
+                }
 
                 ModifyBullet(Main.projectile[p]);
             }

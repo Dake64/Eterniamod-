@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SUPPRESSION, after the mechanical bosses (hallowed bars and Souls of Sight). Dual SMGs: two
@@ -13,6 +14,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps; the pierce reaches other foes, not this one).
     public class TwinVortexSMG : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<VortexTwin>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int ExtraPierce = 1;
 
         protected override int BulletsPerShot => 2;

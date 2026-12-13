@@ -1,15 +1,27 @@
-﻿using Terraria;
+using Microsoft.Xna.Framework;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Late pre-Hardmode prototype. A heavy plasma cannon: slow, hard-hitting, big knockback.
     // Plain gun -- no Temperature.
-    public class UnstablePlasmaCannon : ModItem
+    public class UnstablePlasmaCannon : ModItem, IOwnRound
     {
+        // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
+        // damage, knockback and speed.
+        public int Round => ModContent.ProjectileType<UnstableOrb>();
+
+        public bool ConvertsAmmo => true;
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
+            ref int type, ref int damage, ref float knockback) => type = Round;
+
         public override void SetDefaults()
         {
             Item.width = 52;

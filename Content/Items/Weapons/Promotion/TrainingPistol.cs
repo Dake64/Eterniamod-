@@ -1,11 +1,17 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Promotion
 {
-    public class TrainingPistol : SubclassLockedItem
+    public class TrainingPistol : SubclassLockedItem, IOwnRound
     {
+        // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
+        public int Round => ModContent.ProjectileType<TrainingRound>();
+
+        public bool ConvertsAmmo => false;
+
         protected override string RequiredSubclass => "Gunslinger";
 
         // Its own revolver (tools/gen_items.ps1, drawn with the Gunslinger's guns). Until 2026-12-05

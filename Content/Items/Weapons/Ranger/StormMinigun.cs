@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SUPPRESSION, dropped by the Martian Saucer. A true minigun: relentless volume, and every eighth
@@ -13,6 +14,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps).
     public class StormMinigun : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<StormRound>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int ThunderEvery = 8;
         public const float ThunderRound = 2f;
 

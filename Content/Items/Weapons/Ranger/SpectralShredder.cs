@@ -6,12 +6,18 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // RIFLE, after Plantera (spectre bars). A spectral rifle whose bullets pass through walls: what
     // hides behind cover is still in its line. 0.92x the Venus Magnum (GunDps).
     public class SpectralShredder : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<PhantomRound>();
+
+        public override bool ConvertsAmmo => true;
+
         public override GunFamily Family => GunFamily.Rifle;
 
         public override void SetDefaults() =>

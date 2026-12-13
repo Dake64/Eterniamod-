@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -6,13 +6,23 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Pre-Hardmode prototype. Fires a spread of bullets in one blast. Plain gun -- no
     // Temperature. The strongest, latest prototype before the Wall of Flesh.
-    public class ExperimentalPlasmaShotgun : ModItem
+    public class ExperimentalPlasmaShotgun : ModItem, IOwnRound
     {
+        // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
+        // damage, knockback and speed.
+        public int Round => ModContent.ProjectileType<PlasmaSpatter>();
+
+        public bool ConvertsAmmo => true;
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
+            ref int type, ref int damage, ref float knockback) => type = Round;
+
         private const int Pellets = 5;
 
         public override void SetDefaults()

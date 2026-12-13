@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {    // SHOTGUN, after the mechanical bosses (hallowed bars, Souls of Might, ice). A frost scattergun:
@@ -14,6 +15,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // debuff that did nothing to a foe.)
     public class FrostSweeper : GunnerGun
     {
+        // Its own round (D-065); it converts its ammo: its signature is its round.
+        public override int Round => ModContent.ProjectileType<FrostShard>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int FrostburnTicks = 180;
 
         protected override int BulletsPerShot => 6;

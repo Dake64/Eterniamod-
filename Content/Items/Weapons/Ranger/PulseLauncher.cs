@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -6,13 +6,23 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Mid pre-Hardmode prototype. Lobs two energized rounds per shot in a slight spread.
     // Plain gun -- no Temperature.
-    public class PulseLauncher : ModItem
+    public class PulseLauncher : ModItem, IOwnRound
     {
+        // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
+        // damage, knockback and speed.
+        public int Round => ModContent.ProjectileType<PulseCharge>();
+
+        public bool ConvertsAmmo => true;
+
+        public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
+            ref int type, ref int damage, ref float knockback) => type = Round;
+
         public override void SetDefaults()
         {
             Item.width = 48;
