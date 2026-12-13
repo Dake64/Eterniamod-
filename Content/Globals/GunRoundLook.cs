@@ -48,10 +48,11 @@ namespace Eternia.Content.Globals
             }
         }
 
-        // The gun's heavy round (the Scrap Pistol's fifth), on the owner's client: drawn bigger.
+        // The heavy round (the Scrap Pistol's fifth, an Archer's Perfect Shot), on the owner's client:
+        // drawn bigger -- on a dressed bullet, or on a bow's own arrow (which flies vanilla's arrow AI).
         public static void MarkHeavy(Projectile projectile)
         {
-            if (projectile.TryGetGlobalProjectile(out GunRoundLook look) && look.Round >= 0)
+            if (projectile.TryGetGlobalProjectile(out GunRoundLook look))
             {
                 look.Heavy = true;
                 projectile.netUpdate = true;
@@ -103,26 +104,27 @@ namespace Eternia.Content.Globals
 
         public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
         {
+            bitWriter.WriteBit(Heavy);
             bitWriter.WriteBit(Round >= 0);
 
             if (Round >= 0)
             {
-                bitWriter.WriteBit(Heavy);
                 binaryWriter.Write(Round);
             }
         }
 
         public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
         {
+            Heavy = bitReader.ReadBit();
+
             if (bitReader.ReadBit())
             {
-                Heavy = bitReader.ReadBit();
                 Round = binaryReader.ReadInt32();
             }
         }
 
-        // The ammo's colour, the accent a dressed bullet carries. The musket ball and any ammo not
-        // named here carry none: the round's own colours alone.
+        // The ammo's colour, the accent a dressed bullet or arrow carries. The musket ball, the wooden
+        // arrow and any ammo not named here carry none: the round's own colours alone.
         public static Color AmmoColor(int type) => type switch
         {
             ProjectileID.MeteorShot => new Color(170, 90, 255),
@@ -138,6 +140,19 @@ namespace Eternia.Content.Globals
             ProjectileID.ExplosiveBullet => new Color(255, 120, 40),
             ProjectileID.GoldenBullet => new Color(255, 200, 70),
             ProjectileID.MoonlordBullet => new Color(110, 255, 210),
+            ProjectileID.FireArrow => new Color(255, 140, 40),
+            ProjectileID.FrostburnArrow => new Color(120, 210, 255),
+            ProjectileID.UnholyArrow => new Color(150, 80, 200),
+            ProjectileID.JestersArrow => new Color(255, 230, 120),
+            ProjectileID.HellfireArrow => new Color(255, 90, 30),
+            ProjectileID.HolyArrow => new Color(255, 200, 240),
+            ProjectileID.CursedArrow => new Color(170, 255, 60),
+            ProjectileID.IchorArrow => new Color(255, 210, 60),
+            ProjectileID.ChlorophyteArrow => new Color(90, 230, 90),
+            ProjectileID.VenomArrow => new Color(190, 90, 255),
+            ProjectileID.MoonlordArrow => new Color(110, 255, 210),
+            ProjectileID.ShimmerArrow => new Color(230, 170, 255),
+            ProjectileID.BoneArrowFromMerchant => new Color(225, 215, 190),
             _ => Color.Transparent,
         };
     }

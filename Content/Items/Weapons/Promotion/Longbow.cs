@@ -1,11 +1,18 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Promotion
 {
-    public class Longbow : SubclassLockedItem
+    public class Longbow : SubclassLockedItem, IOwnRound
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public int Round => ModContent.ProjectileType<LongbowArrow>();
+
+        public bool ConvertsAmmo => false;
+
         protected override string RequiredSubclass => "Archer";
 
         protected override string TexturePath =>

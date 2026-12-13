@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Cada arco dispara su propia flecha (D-065)
+
+- Objetivo: la tercera familia de D-065, con la misma regla de munición que las armas de fuego.
+- Archivos principales: `Content/Projectiles/Ranger/Bows/` (nuevo: `BowArrow` y 20 flechas con su
+  PNG), `ArcherBow.cs`, los 16 arcos del Archer, `Longbow`, `NullsteelRepeater`, `ReveniteLongbow`,
+  `TrainingBow`, `GunRound.cs`, `GunRoundLook.cs`, `tools/gen_bow_arrows.ps1` (nuevo), `en-US.hjson`
+  (20 nombres), `tests/BowArrowsSourceSmokeTest.ps1` (nuevo).
+- Cambios:
+  - `BowArrow`: una `GunRound` con los números de la flecha de madera y su vuelo de vanilla (aiStyle 1
+    + AIType: cae igual, le da el viento igual) y la marca `arrow`, así la Concentración, el Disparo
+    Perfecto y la firma de cada arco la leen como antes. Sin fogonazo; suena como una flecha.
+  - **Convierten (10):** Molten Longbow (flecha de piedra infernal con la punta al rojo y brasas),
+    Frostpiercer (flecha de hielo), Jungle Stinger (aguijón con astil a rayas que gotea veneno),
+    Corrupt Hunter (flecha de ébano que suelta gotas de icor), Crimson Hunter (flecha de carmesí con una
+    vena que late), Dragonbone (flecha de hueso con el espíritu del dragón), Eclipse Recurve (flecha
+    negra con una corona de fuego), Temple Judgement (punta de sol lihzahrd), Celestial Horizon (flecha
+    de cielo nocturno con estrella) y Eternal Horizon (blanca y dorada, la punta es el cristal del Alma).
+  - **Conservan la flecha (10):** Hunter's Branch, Woodland Longbow, Falcon Bow, Mythril Precision Bow,
+    Wind Whisper, Chlorophyte Sniper Bow, Longbow, Nullsteel Repeater, Revenite Longbow y Training Bow:
+    la flecha de la munición hace lo suyo, vestida con el aspecto del arco.
+  - El Disparo Perfecto se dibuja más grande (`GunRoundLook.MarkHeavy`, que ahora sirve a cualquier bala
+    o flecha y sincroniza ese dato siempre). `GunRound` guarda su edad en un campo propio (la IA de la
+    flecha de vanilla podría usar `localAI`), tiene `Flash` y `KillSound`, y su bala pesada la lee
+    también de `GunRoundLook`. `AmmoColor` conoce las flechas de vanilla.
+  - La Resonant Crossbow del Virtuoso (subclase cerrada, D-061) se queda como está.
+- Verificacion: compila; `BowArrowsSourceSmokeTest` (20 arcos, cada uno la suya; convierten o
+  conservan; flecha de madera en números y vuelo; dibujos 2x2), `BowDpsSourceSmokeTest` igual que antes
+  (0,85x-1x). **Sin jugar.**
+- Pendientes/riesgos: en el juego, que la flecha caiga como antes, que el Disparo Perfecto se vea más
+  grande, y que las firmas de los arcos (el dragón, la lluvia de estrellas, la onda) sigan saliendo.
 ## 2026-12-13 - Cada arma de fuego dispara su propia bala (D-065)
 
 - Objetivo: la segunda familia de D-065. El dueño, sobre la munición: "deja algunas q se conviertan

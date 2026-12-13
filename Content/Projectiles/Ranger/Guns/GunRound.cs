@@ -9,6 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Globals;
 using Eternia.Content.Particles;
 
 namespace Eternia.Content.Projectiles.Ranger.Guns
@@ -44,6 +45,10 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
         // The light it gives (Lighting.AddLight).
         protected virtual float Glow => 0.35f;
 
+        // A flash at the barrel as it leaves (a gun's; a bow has none), and the tick where it ends.
+        protected virtual bool Flash => true;
+        protected virtual SoundStyle KillSound => SoundID.Item10;
+
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -61,7 +66,14 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
             Projectile.extraUpdates = 1;
         }
 
-        protected bool Heavy => Projectile.ai[2] > 0f;
+        // The heavy round: ai[2] on a bullet round (GunnerGun.Shoot), or marked on an arrow, which flies
+        // vanilla's arrow AI and keeps its ai free (GunRoundLook.MarkHeavy: a Perfect Shot).
+        protected bool Heavy => Projectile.ai[2] > 0f ||
+            (Projectile.TryGetGlobalProjectile(out GunRoundLook look) && look.Heavy);
+
+        // Updates since it was fired, for the look only (its own field: an arrow's vanilla AI may use
+        // localAI, and nothing here needs syncing).
+        private int age;
 
         public override void AI()
         {
@@ -70,12 +82,12 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
             }
 
-            Fly(Projectile, (int)Projectile.localAI[0]++, Heavy, Color.Transparent);
+            Fly(Projectile, age++, Heavy, Color.Transparent);
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Paint(Projectile, (int)Projectile.localAI[0], Heavy, Color.Transparent);
+            Paint(Projectile, age, Heavy, Color.Transparent);
             return false;
         }
 
@@ -85,7 +97,7 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
 
             // A bullet's end, as vanilla's: dust off what it struck, and its tick.
             Collision.HitTiles(Projectile.position, Projectile.velocity, Projectile.width, Projectile.height);
-            SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
+            SoundEngine.PlaySound(KillSound, Projectile.position);
         }
 
         // --- The look, on any projectile: this round, or an ammo's bullet wearing it -----------------
@@ -93,7 +105,7 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
 
         public virtual void Fly(Projectile p, int age, bool heavy, Color ammo)
         {
-            if (age == 0)
+            if (age == 0 && Flash)
             {
                 ShotFx.Muzzle(p, Hue, heavy ? 6 : 3, 22f);
             }

@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -12,6 +13,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // on anything wide.)
     public class DragonboneBow : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<DragonboneArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public const float DragonShare = 0.6f;
 
         public override void SetDefaults() =>

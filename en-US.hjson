@@ -3434,6 +3434,26 @@ Mods: {
 			CarbineSpark.DisplayName: Carbine Spark
 			TeslaBead.DisplayName: Tesla Bead
 			UnstableOrb.DisplayName: Unstable Orb
+			MoltenArrow.DisplayName: Molten Arrow
+			RimeArrow.DisplayName: Rime Arrow
+			StingerArrow.DisplayName: Stinger Arrow
+			BlightArrow.DisplayName: Blight Arrow
+			BloodArrow.DisplayName: Blood Arrow
+			DragonboneArrow.DisplayName: Dragonbone Arrow
+			EclipseArrow.DisplayName: Eclipse Arrow
+			JudgementArrow.DisplayName: Judgement Arrow
+			HorizonArrow.DisplayName: Horizon Arrow
+			EternityArrow.DisplayName: Eternity Arrow
+			BranchArrow.DisplayName: Branch Arrow
+			WoodlandArrow.DisplayName: Woodland Arrow
+			FalconArrow.DisplayName: Falcon Arrow
+			MythrilArrow.DisplayName: Mythril Arrow
+			WhisperArrow.DisplayName: Whisper Arrow
+			SniperArrow.DisplayName: Sniper Arrow
+			LongbowArrow.DisplayName: Longbow Arrow
+			NullsteelBolt.DisplayName: Nullsteel Bolt
+			ReveniteArrow.DisplayName: Revenite Arrow
+			TrainingArrow.DisplayName: Training Arrow
 			SpectralDragon.DisplayName: Spectral Dragon
 			StarShard.DisplayName: Star Shard
 			ConstellationArrow.DisplayName: Constellation Arrow

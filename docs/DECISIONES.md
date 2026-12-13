@@ -461,8 +461,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   - Se hace por familias, de lo más aburrido a lo menos, un commit cada una: primero el arsenal de
     energía (21 armas, la Energy Sidearm y la estrella del Celestial Beam: `gen_energy_shots.ps1`,
     `EnergyShotsSourceSmokeTest`); después las armas de fuego (25: 17 convierten, 8 conservan;
-    `gen_gun_rounds.ps1`, `GunRoundsSourceSmokeTest`), arcos, magia, y al final tajos, látigos e
-    invocaciones.
+    `gen_gun_rounds.ps1`, `GunRoundsSourceSmokeTest`), los arcos (20: 10 convierten, 10 conservan; siguen
+    siendo flechas para las mecánicas del Archer, y el Disparo Perfecto se dibuja más grande;
+    `gen_bow_arrows.ps1`, `BowArrowsSourceSmokeTest`; la Resonant Crossbow del Virtuoso espera a su
+    subclase, D-061), magia, y al final tajos, látigos e invocaciones.
   - **Todo entra en la 0.11:** no se sube hasta que estén.
 
   *Por qué:* el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en

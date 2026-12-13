@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -18,6 +19,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the call (ArcherBowGlobalProjectile.signatureShot), and an arrow that pierces calls it once.
     public class CelestialHorizon : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<HorizonArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int StarRainEvery = 8;
         public const int Stars = 5;
         public const float StarShare = 0.4f;

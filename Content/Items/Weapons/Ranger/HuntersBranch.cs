@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -9,6 +10,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // of 2026-10-02 (tests/BowDpsSourceSmokeTest.ps1).
     public class HuntersBranch : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<BranchArrow>();
+
         public override void SetDefaults() =>
             SetBowDefaults(5, 23, ItemRarityID.White, shootSpeed: 12.5f, knockBack: 1.5f);
 

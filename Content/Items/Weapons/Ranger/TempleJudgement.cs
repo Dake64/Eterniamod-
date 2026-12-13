@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -10,6 +11,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // release an energy shockwave on impact -- built for crowds.
     public class TempleJudgement : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<JudgementArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public override void SetDefaults() =>
             SetBowDefaults(174, 15, ItemRarityID.Lime, shootSpeed: 14f);
 

@@ -1,11 +1,18 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
-    public class TrainingBow : ModItem
+    public class TrainingBow : ModItem, IOwnRound
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public int Round => ModContent.ProjectileType<TrainingArrow>();
+
+        public bool ConvertsAmmo => false;
+
         public override void SetDefaults()
         {
             Item.width = 32;

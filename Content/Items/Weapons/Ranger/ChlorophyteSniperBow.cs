@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -10,6 +11,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // long range without becoming an auto-tracking weapon.
     public class ChlorophyteSniperBow : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<SniperArrow>();
+
         public override void SetDefaults() =>
             SetBowDefaults(58, 13, ItemRarityID.Lime, shootSpeed: 14f);
 

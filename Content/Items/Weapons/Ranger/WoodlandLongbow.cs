@@ -2,6 +2,8 @@ using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.ID;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -10,6 +12,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // harder, up to 20% at 40.
     public class WoodlandLongbow : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<WoodlandArrow>();
+
         public const float FarBonus = 0.20f;
 
         public override void SetDefaults() =>

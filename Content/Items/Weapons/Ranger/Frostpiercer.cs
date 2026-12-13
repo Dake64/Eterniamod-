@@ -2,6 +2,8 @@ using Terraria;
 using Terraria.ID;
 
 using Eternia.Content.Globals;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -9,6 +11,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // enemies solid -- superb battlefield control.
     public class Frostpiercer : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<RimeArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public override void SetDefaults() =>
             SetBowDefaults(32, 16, ItemRarityID.Pink, shootSpeed: 13f);
 

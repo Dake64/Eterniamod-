@@ -1,12 +1,16 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // First Hardmode Archer bow. On a Perfect Shot the arrow punches straight through armor.
     public class MythrilPrecisionBow : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<MythrilArrow>();
+
         public override void SetDefaults() =>
             SetBowDefaults(25, 16, ItemRarityID.LightPurple, shootSpeed: 13f);
 

@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -11,6 +12,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the hit -- the best bow to take into the Wall of Flesh.
     public class MoltenLongbow : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<MoltenArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public override void SetDefaults() =>
             SetBowDefaults(24, 20, ItemRarityID.Orange, shootSpeed: 12f, knockBack: 3.5f);
 

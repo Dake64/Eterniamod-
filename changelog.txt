@@ -30,6 +30,11 @@
   - The others keep what your ammo does -- Chlorophyte still seeks, Explosive still bursts -- in
     the gun's own look, with the ammo's colour on it: the Scrap Pistol's rusty bolt, the
     Suppressor's matte black round with no flash, the Chlorophyte Autogun's spore pod...
+  - And the 20 bows, each with an arrow of its own, by the same rule: the Molten Longbow's hellstone
+    arrows with white-hot heads, the Frostpiercer's arrows of ice, the Jungle Stinger's stinger
+    dripping poison, the Eternal Horizon's arrow headed with the Soul's crystal; the plainer bows
+    keep what your arrows do, in their own look. They are still arrows -- every Archer mechanic reads
+    them -- and a Perfect Shot's arrow is drawn bigger.
 - THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
   falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
   stones. The other classes' accessories and every armour come next.

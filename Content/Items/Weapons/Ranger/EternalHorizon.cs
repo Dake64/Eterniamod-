@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Projectiles.Ranger;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -16,6 +17,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // inside the Hawk's Eye is a Perfect Shot: one in three, and one strike a foe.
     public class EternalHorizon : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<EternityArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public const int ConstellationEvery = 3;
 
         private int perfectShots;

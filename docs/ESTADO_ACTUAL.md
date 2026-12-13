@@ -14,14 +14,21 @@
       + la estrella del Celestial Beam: 23 clases en `Content/Projectiles/Ranger/Energy`, dibujos de
       `tools/gen_energy_shots.ps1`, el kit `ShotFx` (+ `FlareParticle`, `ArcParticle`),
       `EnergyShotsSourceSmokeTest`. La fuerza no cambió (los DPS de energía siguen en 0,92x-0,96x).
-    - **Hecho, sin guardar ni jugar: las armas de fuego.** 25 balas propias en
+    - **Hecho, sin jugar: las armas de fuego** (commit `7eefc89`). 25 balas propias en
       `Content/Projectiles/Ranger/Guns` (base `GunRound`), dibujos de `tools/gen_gun_rounds.ps1`,
       `GunRoundsSourceSmokeTest`. 17 convierten la munición (8 del Gunslinger cuya firma es su bala y
       los 9 prototipos); 8 la conservan y la visten (`GunRoundLook`): Scrap Pistol, Twin Derringer,
       Chatterbox, Autoloader, Mythril Ripper, Suppressor, Chlorophyte Autogun y Training Pistol. Los
       DPS de armas de fuego no cambian.
-    - **Siguen:** arcos (flechas de vanilla: la misma regla, unos convierten y otros conservan; el
-      `GunRoundLook` ya mira las flechas, aiStyle 1), la
+    - **Hecho, sin guardar ni jugar: los arcos.** 20 flechas propias en
+      `Content/Projectiles/Ranger/Bows` (base `BowArrow`: los números y el vuelo de la flecha de madera,
+      con su caída, y la marca `arrow` para que las mecánicas del Archer la lean), dibujos de
+      `tools/gen_bow_arrows.ps1`, `BowArrowsSourceSmokeTest`. 10 convierten (Molten, Frostpiercer, Jungle
+      Stinger, Corrupt y Crimson Hunter, Dragonbone, Eclipse, Temple Judgement, Celestial y Eternal
+      Horizon); 10 conservan (Hunter's Branch, Woodland, Falcon, Mythril, Wind Whisper, Chlorophyte
+      Sniper, Longbow, Nullsteel, Revenite, Training Bow). El Disparo Perfecto se dibuja más grande. La
+      Resonant Crossbow (Virtuoso, cerrada) no se tocó. Los DPS de arcos no cambian.
+    - **Siguen:** la
       magia (los rayos del Elementalist, Infinity y Cursed ya cambian de dibujo, pero no de vuelo,
       estela ni impacto), y al final tajos, puñetazos, látigos e invocaciones.
     - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los

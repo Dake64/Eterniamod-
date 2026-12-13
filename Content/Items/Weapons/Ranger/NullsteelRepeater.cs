@@ -1,14 +1,21 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // The Nullsteel rung of the Ranger ladder: a fast soul-metal repeater.
-    public class NullsteelRepeater : ModItem
+    public class NullsteelRepeater : ModItem, IOwnRound
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public int Round => ModContent.ProjectileType<NullsteelBolt>();
+
+        public bool ConvertsAmmo => false;
+
         public override void SetDefaults()
         {
             Item.width = 24;

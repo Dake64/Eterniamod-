@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -12,6 +13,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the rhythm drifted while you hovered the bow, and the third arrow was rarely the third.
     public class FalconBow : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<FalconArrow>();
+
         public const int Every = 3;
         public const float Bonus = 0.30f;
         public const int BonusCrit = 15;

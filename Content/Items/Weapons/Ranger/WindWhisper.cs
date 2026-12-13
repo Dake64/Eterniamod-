@@ -1,5 +1,7 @@
 using Terraria;
 using Terraria.ID;
+using Eternia.Content.Projectiles.Ranger.Bows;
+using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -7,6 +9,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // keep accelerating as they fly -- deadly against lined-up foes.
     public class WindWhisper : ArcherBow
     {
+        // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
+        public override int Round => ModContent.ProjectileType<WhisperArrow>();
+
         public override void SetDefaults() =>
             SetBowDefaults(9, 20, ItemRarityID.Green, shootSpeed: 12f);
 

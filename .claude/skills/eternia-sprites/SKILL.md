@@ -79,6 +79,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |
 | Disparos del arsenal de energía, uno por arma (D-065) | `gen_energy_shots.ps1` |
 | Balas de las armas de fuego, una por arma (D-065) | `gen_gun_rounds.ps1` |
+| Flechas de los arcos, una por arco (D-065) | `gen_bow_arrows.ps1` |
 | Puñetazos del Fighter | `gen_punches.ps1` |
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |

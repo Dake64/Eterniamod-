@@ -1,4 +1,4 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +7,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Players;
 using Eternia.Content.Globals;
+using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -26,8 +27,18 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // second -- its damage plus the arrow's, what its signature adds on one foe -- sits between
     // 0.85x and 1x the vanilla bow of its stage, the Tsunami's five arrows and the Phantasm's four
     // counted. They ran from 0.5x (Temple Judgement) to 2.4x (the Falcon Bow).
-    public abstract class ArcherBow : ModItem
+    public abstract class ArcherBow : ModItem, IOwnRound
     {
+        // D-065: every bow fires its own arrow (Content/Projectiles/Ranger/Bows). A bow whose
+        // signature IS its arrow (fire, frost, a stinger, ichor, blood, the dragon, the eclipse, the
+        // sun, the stars) converts any arrow into it: the ammo adds its damage, knockback and speed.
+        // A bow whose signature is how it shoots (speed, distance, rhythm, the aim, armour, the wind)
+        // keeps the arrow's effect, and the arrow wears the bow's look (GunRoundLook). Either way it is
+        // still an arrow, so the Archer's mechanics read it; a Perfect Shot's arrow is drawn bigger.
+        public abstract int Round { get; }
+
+        public virtual bool ConvertsAmmo => false;
+
         protected void SetBowDefaults(
             int damage, int useTime, int rare, float shootSpeed = 11f, float knockBack = 2f)
         {
@@ -67,12 +78,22 @@ namespace Eternia.Content.Items.Weapons.Ranger
         {
             bool perfect = IsPerfect(player);
 
+            if (ConvertsAmmo)
+            {
+                type = Round;
+            }
+
             int p = Projectile.NewProjectile(
                 source, position, velocity, type, damage, knockback, player.whoAmI);
 
             // The arrow already knows its bow and its Perfect Shot (ArcherBowGlobalProjectile.OnSpawn,
             // from this source); the bow shapes it here, where it was loosed.
             OnArrowSpawn(Main.projectile[p], player, perfect);
+
+            if (perfect)
+            {
+                GunRoundLook.MarkHeavy(Main.projectile[p]);
+            }
 
             return false;
         }

@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Eternia.Content.Projectiles.Ranger.Bows;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -8,6 +9,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the aggressor's choice.
     public class CorruptHunter : ArcherBow
     {
+        // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
+        public override int Round => ModContent.ProjectileType<BlightArrow>();
+
+        public override bool ConvertsAmmo => true;
+
         public override void SetDefaults() =>
             SetBowDefaults(15, 18, ItemRarityID.LightRed, shootSpeed: 12f);
 
