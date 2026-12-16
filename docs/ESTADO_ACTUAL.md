@@ -73,13 +73,15 @@
   - Lleva: los Prototipos nuevos (D-056 a D-059), las 204 armas redibujadas (D-060), las subclases a
     medias cerradas (D-061), la interfaz de relicario (D-062), los accesorios del Guerrero (D-063) y
     el logo (D-064).
-  - El `.tmod` de la carpeta Mods es una 0.11 SIN los proyectiles nuevos: 910 archivos, con el logo nuevo; se armó desde
-    el juego a la 01:38 (con el juego abierto, `dotnet build` no puede: TML003).
-  - **Falta (cuando estén los proyectiles):** armar de nuevo el `.tmod` y que el dueño la suba desde el juego (Workshop > Publish; tModLoader la vuelve a armar).
+  - **El `.tmod` está armado (2026-12-16, 17:03, `dotnet build` con el juego cerrado):** 0.11, 985
+    archivos, con los proyectiles nuevos (comprobado con `tmod-inspect`: `SoulGreatSlash`,
+    `ReveniteLashProjectile`, `TeslaOrb`, `HellfireRound`, `MoltenArrow`, `NullsteelSurge`). La fecha
+    de la 0.11 pasó a **2026-12-16** en las dos descripciones (si se sube otro día, cambiarla).
+  - **Falta:** que el dueño la suba desde el juego (Workshop > Publish; tModLoader la vuelve a armar).
     Después, con su sí: `announce -File docs\discord-posts\2026-12-13-0.11-announcement.md -Yes`,
     `post -To mod-news -File docs\discord-posts\2026-12-13-0.11-mod-news.md -Attach
     docs\discord-posts\2026-12-13-0.11-poster.png -Yes` y `guides -Yes` (las tres ya salieron bien en
-    simulación; `guides` ya con el formato nuevo de D-066). Luego comprobar la copia del Workshop (SHA) y cambiar la fecha si se sube otro día.
+    simulación; `guides` ya con el formato nuevo de D-066). Luego comprobar la copia del Workshop (versión y archivos con `tmod-inspect`).
   - **Nada de la 0.11 se ha jugado.** Lo más arriesgado: los Prototipos (ataques, fase 3, muerte, zona
     de golpe, botín) y una partida vieja guardada en una subclase cerrada.
 - **0.9:** subida por el dueño el 2026-12-05 a las 13:53 con
@@ -156,8 +158,7 @@ imágenes (D-066) guardadas y simuladas. El dueño: las guías salen **con la 0.
 
 1. ~~rehacer el CHANGELOG de la 0.11, el póster y los posts del Discord con los proyectiles
    nuevos~~ (hecho el 2026-12-16);
-2. armar el `.tmod` con el juego cerrado y que el dueño lo suba (si sale otro día que no sea el
-   2026-12-13, cambiar la fecha en las dos descripciones y en los nombres de los posts);
+2. ~~armar el `.tmod`~~ (hecho el 2026-12-16, la fecha ya dice 2026-12-16) y que el dueño lo suba;
 3. con su sí: el anuncio, el post de #mod-news y `guides -Yes` (ver Versiones, arriba).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques

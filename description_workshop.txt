@@ -81,7 +81,7 @@ STATE OF THE MOD (0.11) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
-0.11 (2026-12-13)
+0.11 (2026-12-16)
 - THE PROTOTYPES REBORN: 01 is THE FAILED VESSEL, a chained prisoner of bone and black armour
   burning violet; 02 is THE VESSEL REPAIRED, mended with gold, crowned, winged with blades. New
   attacks, a broken look in phase 3, a death each; hit anywhere on the body; a trophy, a mask, a
