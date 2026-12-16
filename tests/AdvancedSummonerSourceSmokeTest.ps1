@@ -231,7 +231,8 @@ if ($summoner -notmatch "CallAscend" -or $summoner -notmatch '"ASCEND"' -or $sum
 
 # --- Hardmode Fusion whips ---------------------------------------------------
 
-$whips = @{ "FusionLash" = "FusionWhipProjectile"; "LegionLash" = "LegionWhipProjectile" }
+# Since 2026-12-13 (D-065) the Fusion Lash swings a whip of its own, not the Fusion Whip's.
+$whips = @{ "FusionLash" = "FusionLashProjectile"; "LegionLash" = "LegionWhipProjectile" }
 
 foreach ($whip in $whips.Keys) {
     $item = Read-File "Content\Items\Weapons\Summoner\$whip.cs"

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Eternia.Content.Items.Weapons.Promotion;
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Souls;
 using Eternia.Content.Taming;
@@ -57,6 +58,55 @@ namespace Eternia.Content.Projectiles.Summoner
             if (tamerHeal > 0f && Projectile.owner == Main.myPlayer && OwnerCanUseProjectile())
             {
                 HealCreatures();
+            }
+
+            if (!Main.dedServ)
+            {
+                TipFx();
+            }
+        }
+
+        // EVERY WHIP CRACKS ITS OWN WAY (D-065, 2026-12-13; the owner: "quiero q cada proyectil se
+        // sienta unico como en calamity"). As the lash flies its tip leaves what the whip is made of
+        // (TipTrail: embers, blood, leaves, petals, motes of energy); where it snaps -- halfway
+        // through the swing, when vanilla plays the crack -- it bursts (Crack). Each whip overrides
+        // them; visual only, on every client, never on a server.
+        private Vector2 lastTip;
+
+        protected virtual void TipTrail(Vector2 tip, Vector2 motion)
+        {
+            ParticleSystem.Spawn(new PixelParticle(tip, motion * 0.05f, WhipColor, 14));
+        }
+
+        protected virtual void Crack(Vector2 tip)
+        {
+            ParticleBursts.Flash(tip, WhipColor, 1, 2, 6);
+            ParticleBursts.Sparks(tip, WhipColor, 4, 2.5f, 12);
+        }
+
+        private void TipFx()
+        {
+            LashPoints.Clear();
+            Projectile.FillWhipControlPoints(Projectile, LashPoints);
+
+            if (LashPoints.Count < 2)
+            {
+                return;
+            }
+
+            Vector2 tip = LashPoints[LashPoints.Count - 1];
+            Vector2 motion = lastTip == Vector2.Zero ? Vector2.Zero : tip - lastTip;
+            lastTip = tip;
+
+            Projectile.GetWhipSettings(Projectile, out float timeToFlyOut, out _, out _);
+
+            if ((int)Projectile.ai[0] == (int)(timeToFlyOut / 2f))
+            {
+                Crack(tip);
+            }
+            else if (motion.LengthSquared() > 16f && Projectile.ai[0] % 2f == 0f)
+            {
+                TipTrail(tip, motion);
             }
         }
 

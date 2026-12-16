@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,8 +8,8 @@ using Eternia.Content.Projectiles.Summoner;
 namespace Eternia.Content.Items.Weapons.Summoner
 {
     // The Revenite rung of the Summoner ladder. Open to any Summoner (no subclass gate) -- it has
-    // to work before the Wall of Flesh decides who you become, so it reuses the ungated base whip
-    // projectile rather than a subclass-locked one.
+    // to work before the Wall of Flesh decides who you become, so its whip is ungated. It swung the
+    // Training Whip's lash until 2026-12-13; it has its own now, with the same numbers (D-065).
     public class ReveniteLash : ModItem
     {
         public override void SetDefaults()
@@ -28,7 +28,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             Item.rare = ItemRarityID.Green;
             Item.UseSound = SoundID.Item152;
             Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<TrainingWhipProjectile>();
+            Item.shoot = ModContent.ProjectileType<ReveniteLashProjectile>();
             Item.shootSpeed = 5.5f;
         }
 

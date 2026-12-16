@@ -1,10 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Eternia.Content.Items;
+using Eternia.Content.Particles;
 using Eternia.Content.Players;
 
 namespace Eternia.Content.Projectiles
@@ -39,6 +40,10 @@ namespace Eternia.Content.Projectiles
         private Asset<Texture2D> fistTexture;
         private int fistDust = DustID.Smoke;
         private bool lookedAtFist;
+
+        // ...and the fist itself, for its look: the colour of its swoosh and how it lands
+        // (PunchLook, D-065). Null for a punch thrown without a fist in hand.
+        private IFistWeapon lookFist;
 
         // The gate this punch was thrown from (0 = none), read once with the fist: it grows the
         // punch, speeds it, colours its trail and, from the third gate, rocks the camera on a
@@ -113,6 +118,7 @@ namespace Eternia.Content.Projectiles
             if (owner.HeldItem?.ModItem is IFistWeapon fist)
             {
                 fistDust = fist.PunchDust;
+                lookFist = fist;
 
                 string path = fist.PunchTexture;
 
@@ -148,6 +154,11 @@ namespace Eternia.Content.Projectiles
         // its own sprite (a future weapon, a modded one) keeps the default draw.
         public override bool PreDraw(ref Color lightColor)
         {
+            // The swoosh behind the fist, its knuckles' colour (PunchLook, D-065); a shadow
+            // punch's is dusk. (Ribbon draws nothing on a server.)
+            Color swoosh = Kind == KindShadow ? new Color(90, 70, 140) : PunchLook.Swoosh(lookFist);
+            ShotFx.Ribbon(Projectile, swoosh, swoosh * 0.15f, 2, 0.55f, 70f);
+
             if (fistTexture == null || Main.dedServ)
             {
                 return true;
@@ -377,14 +388,14 @@ namespace Eternia.Content.Projectiles
             // HIT EFFECTS
             // =============================================
 
-            for (int i = 0; i < 8 + 4 * gate; i++)
+            // Each fist lands its own way (PunchLook, D-065): until 2026-12-13 every one of them
+            // threw the same spray of torch dust. Inside the gates the gate's colour bursts on
+            // top, more per gate.
+            PunchLook.Impact(lookFist, Projectile.Center, Projectile.velocity);
+
+            if (gate > 0)
             {
-                Dust.NewDust(
-                    target.position,
-                    target.width,
-                    target.height,
-                    DustID.Torch
-                );
+                ParticleBursts.Sparks(Projectile.Center, Progression.FighterGates.ColorOf(gate), 4 * gate, 3f, 16);
             }
 
             // From the third gate every hit lands heavy: a thud and the camera rocks -- on the

@@ -134,7 +134,7 @@ foreach ($whip in $preHardmodeWhips.Keys) {
 
 # Hardmode whips are Beast Tamer gear.
 $hardmodeWhips = @{
-    "BeastcallerWhip" = "BeastWhipProjectile"; "FeralLash" = "FeralWhipProjectile";
+    "BeastcallerWhip" = "BeastcallerWhipProjectile"; "FeralLash" = "FeralWhipProjectile";   # its own since 2026-12-13 (D-065)
     "SavageLash" = "SavageWhipProjectile"; "AlphasLash" = "AlphaWhipProjectile";
     "WildmendLash" = "WildmendWhipProjectile"
 }

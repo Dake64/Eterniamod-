@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -8,7 +8,8 @@ using Eternia.Content.Projectiles.Summoner;
 namespace Eternia.Content.Items.Weapons.Summoner
 {
     // The Nullsteel rung of the Summoner ladder: a soul-metal cord with real reach. Ungated so any
-    // Summoner subclass can use it; reuses the base whip projectile.
+    // Summoner subclass can use it. It swung the Training Whip's lash until 2026-12-13; it has its
+    // own now, with the same numbers (D-065).
     public class NullsteelLash : ModItem
     {
         public override void SetDefaults()
@@ -27,7 +28,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
             Item.rare = ItemRarityID.Lime;
             Item.UseSound = SoundID.Item152;
             Item.autoReuse = true;
-            Item.shoot = ModContent.ProjectileType<TrainingWhipProjectile>();
+            Item.shoot = ModContent.ProjectileType<NullsteelLashProjectile>();
             Item.shootSpeed = 6.5f;
         }
 

@@ -252,7 +252,8 @@ if ($kitBase -notmatch "AddBuff\(ModContent\.BuffType<DroneMinionBuff>" -or
 
 # --- Hardmode Tech whips -----------------------------------------------------
 
-$whips = @{ "CircuitLash" = "TechWhipProjectile"; "OmegaLash" = "OmegaWhipProjectile" }
+# Since 2026-12-13 (D-065) the Circuit Lash swings a whip of its own, not the Tech Whip's.
+$whips = @{ "CircuitLash" = "CircuitLashProjectile"; "OmegaLash" = "OmegaWhipProjectile" }
 
 foreach ($whip in $whips.Keys) {
     $item = Read-File "Content\Items\Weapons\Summoner\$whip.cs"

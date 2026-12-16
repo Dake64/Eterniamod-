@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 
+using Eternia.Content.Particles;
+
 using Terraria;
 
 using Eternia.Content.NPCs;
@@ -31,6 +33,19 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 BleedGlobalNPC.OpenBeastWound(Mod, target, Projectile.owner, PrimalFormRules.WoundMaxTicks);
             }
+        }
+
+        // Its own crack (D-065, 2026-12-13): the alpha's lash: golden sparks off the claw, and the
+        // crack is a roar -- a wide ring.
+        protected override void TipTrail(Vector2 tip, Vector2 motion)
+        {
+            ParticleSystem.Spawn(new SparkParticle(tip, motion * 0.1f, new Color(255, 208, 96), 10));
+        }
+
+        protected override void Crack(Vector2 tip)
+        {
+            ParticleBursts.Ring(tip, new Color(255, 208, 96), 4f, 30f, 14, 2);
+            ParticleBursts.Sparks(tip, new Color(255, 160, 60), 6, 3f, 14);
         }
     }
 }

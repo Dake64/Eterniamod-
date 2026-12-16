@@ -28,7 +28,7 @@
       Horizon); 10 conservan (Hunter's Branch, Woodland, Falcon, Mythril, Wind Whisper, Chlorophyte
       Sniper, Longbow, Nullsteel, Revenite, Training Bow). El Disparo Perfecto se dibuja más grande. La
       Resonant Crossbow (Virtuoso, cerrada) no se tocó. Los DPS de arcos no cambian.
-    - **Hecho, sin guardar ni jugar: la magia.** El Nullsteel Scepter ya no dispara el rayo amarillo del
+    - **Hecho, sin jugar: la magia** (commit `68e88be`). El Nullsteel Scepter ya no dispara el rayo amarillo del
       Revenite: tiene su propio rayo violeta (`NullsteelSurge`, hereda el golpe y el arco del
       Elementalist). Los tres arsenales (Infinity, Cursed, Elementalist) siguen con un proyectil cada
       uno, porque la firma, lo que deja atrás y su economía viven juntos; pero cada arma ya tenía su
@@ -37,7 +37,17 @@
       misma estela de copias y el polvo de vanilla. El proyectil del Elementalist no tenía muerte; ya
       la tiene. Los proyectiles de inicio (Apprentice Wand, Arcane Focus, Cursed Apprentice Tome) y el
       Doom Orb, con estela propia. `MagicLooksSourceSmokeTest`. Los DPS de magia no cambian.
-    - **Siguen:** al final tajos, puñetazos, látigos e invocaciones.
+    - **Hecho, sin guardar ni jugar: la última familia (látigos, puños, tajos, invocaciones).** Cinco
+      látigos que usaban el de otro tienen el suyo (Revenite Lash, Nullsteel Lash, Beastcaller Whip,
+      Fusion Lash, Circuit Lash: dibujos en `gen_whips.ps1`, los MISMOS números del que usaban). Los 19
+      látigos dejan su estela en la punta y chasquean a su manera (`TipTrail`/`Crack` en
+      `BaseEterniaWhipProjectile`, a mitad del golpe, como vanilla). El Soulforged Greatsaber lanza su
+      propio arco dorado y doble (`SoulGreatSlash`); el del Sabre pasa de hielo a violeta. Los 13 puños
+      dejan la estela del color de su nudillo y golpean cada uno a su manera (`PunchLook`) en vez del
+      mismo polvo de antorcha. Las espadas del Espadachín (19 estilos) y las invocaciones ya eran únicas:
+      no se tocaron. Cuatro pruebas de subclase fijaban el látigo compartido y se actualizaron (la regla
+      cambió con D-065). `WhipPunchLooksSourceSmokeTest`. Ningún número cambia.
+    - **Con esto, todas las familias de D-065 están hechas.**
     - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los
       proyectiles.
   - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en

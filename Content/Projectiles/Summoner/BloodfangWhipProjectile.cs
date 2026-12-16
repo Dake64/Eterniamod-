@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 
+using Eternia.Content.Particles;
+
 using Terraria;
 using Terraria.ID;
 
@@ -28,6 +30,19 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 BleedGlobalNPC.OpenBeastWound(Mod, target, Projectile.owner, 300);
             }
+        }
+
+        // Its own crack (D-065, 2026-12-13): a sinew with a fang: it drips blood, and the crack
+        // splashes it.
+        protected override void TipTrail(Vector2 tip, Vector2 motion)
+        {
+            ShotFx.Shards(tip, new Color(200, 30, 50), 1, 0.3f, 0.18f, 22, glowing: false);
+        }
+
+        protected override void Crack(Vector2 tip)
+        {
+            ShotFx.Shards(tip, new Color(200, 30, 50), 6, 2.5f, 0.2f, 24, glowing: false);
+            ParticleBursts.Flash(tip, new Color(255, 96, 112), 1, 2, 6);
         }
     }
 }

@@ -3500,6 +3500,11 @@ Mods: {
 			TechWhipProjectile.DisplayName: Tech Whip Projectile
 			TrainingWhipProjectile.DisplayName: Training Whip Projectile
 			WildmendWhipProjectile.DisplayName: Wildmend Whip Projectile
+			ReveniteLashProjectile.DisplayName: Revenite Lash
+			NullsteelLashProjectile.DisplayName: Nullsteel Lash
+			BeastcallerWhipProjectile.DisplayName: Beastcaller Whip
+			FusionLashProjectile.DisplayName: Fusion Lash
+			CircuitLashProjectile.DisplayName: Circuit Lash
 			TamedCreatureMinion.DisplayName: Tamed Creature
 			PrimalPounceWave.DisplayName: Primal Pounce Wave
 			ManticoreSpike.DisplayName: Manticore Spike
@@ -3517,6 +3522,7 @@ Mods: {
 			PrototypePlasmaBolt.DisplayName: Prototype Plasma Bolt
 			PrototypeShockwave.DisplayName: Prototype Shockwave
 			SoulSlash.DisplayName: Soul Slash
+			SoulGreatSlash.DisplayName: Soul Great Slash
 			BoneSpike.DisplayName: Bone Spike
 			TitanShockwave.DisplayName: Titan Shockwave
 			OverloadDrop.DisplayName: Mana Drop

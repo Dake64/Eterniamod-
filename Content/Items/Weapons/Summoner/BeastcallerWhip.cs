@@ -13,7 +13,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
     public class BeastcallerWhip : SummonerWhip
     {
         protected override int WhipProjectile =>
-            ModContent.ProjectileType<BeastWhipProjectile>();
+            ModContent.ProjectileType<BeastcallerWhipProjectile>();
 
         // "{0}%" in the tooltip is the heal, read from TamingRules (D-040: one place for a number).
         public override LocalizedText Tooltip =>

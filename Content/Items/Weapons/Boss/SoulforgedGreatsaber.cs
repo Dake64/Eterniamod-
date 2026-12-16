@@ -1,4 +1,4 @@
-﻿using Terraria;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -28,7 +28,7 @@ namespace Eternia.Content.Items.Weapons.Boss
             Item.autoReuse = true;
             Item.crit = 8;
 
-            Item.shoot = ModContent.ProjectileType<SoulSlash>();
+            Item.shoot = ModContent.ProjectileType<SoulGreatSlash>(); // its own gold crescent (D-065)
             Item.shootSpeed = 13f;
         }
 

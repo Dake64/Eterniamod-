@@ -15,8 +15,9 @@ $ErrorActionPreference = "Stop"
 #      beams): hard alpha, a dark outline and a hot core, 5+ tones, no feathering;
 #   4. that NO TWO ARE THE SAME -- the literal complaint;
 #   5. that each style's colour is its weapon's SlashColor, so the art and the code agree;
-#   6. that the three arcs outside the enum (Guillotine, SoulSlash, the boss's) are pointed the
-#      way their rotation code expects.
+#   6. that the arcs outside the enum (Guillotine, the two Soulforged blades', the bosses') are
+#      pointed the way their rotation code expects. Since 2026-12-13 (D-065) the Greatsaber
+#      throws its own arc (SoulGreatSlash, gold) instead of the Sabre's.
 
 Add-Type -AssemblyName System.Drawing
 
@@ -107,7 +108,7 @@ if ($slashCs -notmatch 'float drawScale = Projectile\.scale \* pop') {
 # --- 3 + 4. Pixel art, and no two alike ---------------------------------------------
 
 $signatures = @{}
-$others = @("Guillotine", "SoulSlash", "PrototypeEnergySlash", "PrototypeClawSlash")
+$others = @("Guillotine", "SoulSlash", "SoulGreatSlash", "PrototypeEnergySlash", "PrototypeClawSlash")
 $allNames = @($styles) + $others
 
 $hueOf = @{}
@@ -178,7 +179,7 @@ foreach ($name in $allNames) {
         # -y for the two Soul arcs (rotation = velocity.ToRotation() + PiOver2).
         $hotX = ($hotXs | Measure-Object -Average).Average
         $hotY = ($hotYs | Measure-Object -Average).Average
-        $up = ($name -eq "SoulSlash" -or $name -eq "PrototypeEnergySlash" -or $name -eq "PrototypeClawSlash")
+        $up = ($name -eq "SoulSlash" -or $name -eq "SoulGreatSlash" -or $name -eq "PrototypeEnergySlash" -or $name -eq "PrototypeClawSlash")
         if ($up) {
             if (($hotY - $minY) / [Math]::Max(1, $maxY - $minY) -gt 0.5) {
                 throw "$name.png is not pointed UP (hot pixels sit low), but its code adds PiOver2 to the rotation."
@@ -263,6 +264,19 @@ foreach ($pair in @(
     if ($src -match 'new Color\(150, 230, 255') {
         throw "$($pair.File) still tints its arc ice-blue; the sprite carries the colour now."
     }
+}
+
+# The Greatsaber's arc inherits the Sabre's flight (and so its PiOver2) and only swaps the sprite.
+$great = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\Bosses\SoulGreatSlash.cs")
+if ($great -notmatch 'class SoulGreatSlash : SoulSlash' -or $great -notmatch '"ETERNIA/Content/Projectiles/Warrior/Slashes/SoulGreatSlash"') {
+    throw "SoulGreatSlash should be a SoulSlash with its own Slashes/SoulGreatSlash sprite."
+}
+if ($great -match 'SetDefaults|AI\(\)|damage|penetrate') {
+    throw "SoulGreatSlash should only change the look; its strike is the Sabre's arc's."
+}
+$greatsaber = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Weapons\Boss\SoulforgedGreatsaber.cs")
+if ($greatsaber -notmatch 'ProjectileType<SoulGreatSlash>') {
+    throw "The Soulforged Greatsaber should throw its own arc, SoulGreatSlash, not the Sabre's."
 }
 
 # --- Nothing points at the old shared crescents any more -------------------------------

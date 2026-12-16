@@ -17,6 +17,46 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Látigos, puños y tajos: la última familia (D-065)
+
+- Objetivo: la quinta y última familia de D-065.
+- Archivos principales: `Content/Projectiles/Summoner/BaseEterniaWhipProjectile.cs`, cinco látigos
+  nuevos (`ReveniteLashProjectile`, `NullsteelLashProjectile`, `BeastcallerWhipProjectile`,
+  `FusionLashProjectile`, `CircuitLashProjectile`, con su `.png`), los 14 látigos que ya existían, las
+  cinco armas que los usan, `tools/gen_whips.ps1`; `Content/Projectiles/Bosses/SoulSlash.cs`,
+  `SoulGreatSlash.cs` (nuevo), `SoulforgedGreatsaber.cs`, `tools/gen_slashes.ps1`
+  (`SoulSlash.png` violeta, `SoulGreatSlash.png` nuevo); `Content/Projectiles/PunchLook.cs` (nuevo),
+  `FighterPunchProjectile.cs`; `en-US.hjson` (6 nombres); `tests/WhipPunchLooksSourceSmokeTest.ps1`
+  (nuevo) y cuatro pruebas de subclase.
+- Cambios:
+  - Látigos: cinco armas usaban el látigo de otra (Revenite y Nullsteel Lash el de entrenamiento;
+    Beastcaller Whip, Fusion Lash y Circuit Lash el de su promoción). Cada una tiene el suyo, con los
+    mismos segmentos, alcance, marca de daño y subclase. La base calcula la punta del látigo cada
+    tick (`FillWhipControlPoints`) y llama a `TipTrail` mientras vuela y a `Crack` a mitad del golpe,
+    cuando vanilla suena el chasquido (`GetWhipSettings`); cada uno de los 19 los cambia (brasas,
+    sangre, hojas, pétalos, un zarpazo, un anillo de arcos...). Solo en los clientes, nunca en el
+    servidor.
+  - Las pruebas `AdvancedSummoner`, `BeastTamer`, `TechSummoner` y `TechDps` fijaban el látigo
+    compartido; ahora fijan el propio (la regla cambió con D-065; la marca de daño que lee `TechDps`
+    es la misma).
+  - Sables del jefe: el Soulforged Greatsaber lanzaba el arco del Sabre. Ahora lanza el suyo
+    (`SoulGreatSlash`: dorado, como el Prototipo-02, con un arco pequeño dentro del grande); hereda
+    el vuelo y el golpe. El arco del Sabre pasa de azul hielo a violeta (el núcleo del Prototipo-01) y
+    los dos sueltan chispas por las puntas en vez del polvo de hielo.
+  - Puños: los 13 ya lanzaban su propia mano, pero al golpear todos soltaban el mismo polvo de
+    antorcha. `PunchLook` da a cada uno el color de su nudillo (una cinta detrás del puño) y su
+    propio impacto (monedas, espinas, sangre, brasas, hielo, un anillo que se cierra...). Dentro de
+    las Puertas, el color de la Puerta sigue saliendo encima.
+  - Las espadas del Espadachín (19 estilos con su dibujo, su vuelo y su polvo) y las invocaciones
+    (cada una con su proyectil) ya eran únicas: no se tocaron.
+- Verificacion: compila; `WhipPunchLooksSourceSmokeTest` (los cinco látigos con los números del que
+  compartían, ningún látigo en dos armas, 19 chasquidos distintos, los 13 puños con color e impacto
+  propios; comprobado que falla si cambia una marca de daño o falta un impacto);
+  `SwordSlashSpriteSourceSmokeTest` vigila el arco nuevo. **Sin jugar.**
+- Pendientes/riesgos: en el juego, que el chasquido caiga en la punta y en el momento justo con todos
+  los látigos (la velocidad de ataque acorta el golpe), y que no haya demasiadas partículas con
+  muchos látigos o puños a la vez.
+
 ## 2026-12-13 - La magia: cada arma, su estela y su muerte (D-065)
 
 - Objetivo: la cuarta familia de D-065.

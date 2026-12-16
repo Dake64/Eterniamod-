@@ -390,9 +390,16 @@ $made += Render @{ Name='Guillotine'; W=72; H=72; Seed=$seedOf.Wide; Streak='lin
   In={ param($x,$y)
     (PolyIn $x $y @(@(8,14),@(54,4),@(66,36),@(54,68),@(8,58),@(16,36))) -and -not (SegIn $x $y 17 22 17 50 1.2 1.2) } }
 
-# SOULSLASH -- the Soulforged blades' ice arc. Points UP: the code rotates by +90 deg.
-$made += Render @{ Name='SoulSlash'; W=52; H=52; Seed=[System.Drawing.Color]::FromArgb(255,150,230,255); Up=$true; Cx=26; Cy=34; StreakK=9; Core=3
+# SOULSLASH -- the Soulforged Sabre's arc. Points UP: the code rotates by +90 deg. Violet since
+# 2026-12-13 (D-065): the Sabre is Prototype-01's and its core is violet (D-056); it was ice-blue,
+# the old machine's, and the Greatsaber threw the same arc -- it has its own now, SoulGreatSlash.
+$made += Render @{ Name='SoulSlash'; W=52; H=52; Seed=[System.Drawing.Color]::FromArgb(255,200,120,255); Up=$true; Cx=26; Cy=34; StreakK=9; Core=3
   In={ param($x,$y) CrescUpIn $x $y 26 30 24 8 20 } }
+
+# SOULGREATSLASH -- the Soulforged Greatsaber's own arc (D-065): Prototype-02's gold (D-057), and
+# heavier -- a great crescent with a second, smaller one riding inside it. Points UP.
+$made += Render @{ Name='SoulGreatSlash'; W=64; H=64; Seed=[System.Drawing.Color]::FromArgb(255,255,214,106); Up=$true; Cx=32; Cy=44; StreakK=11; Core=3
+  In={ param($x,$y) ($y -lt 54) -and ((CrescUpIn $x $y 32 36 30 9 25) -or (CrescUpIn $x $y 32 48 18 6 15)) } }   # cut at 54: no stray tips
 
 # PROTOTYPEENERGYSLASH -- Prototype-02's sword arc (D-057): the Vessel Repaired's great sword
 # swings gold, like its core. Big, the rim darker. (Ice-blue until 2026-12-11, the old machine's.)

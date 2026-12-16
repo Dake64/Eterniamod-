@@ -126,7 +126,7 @@ $whips = @(
     # The promotion's reward: the Wall of Flesh.
     @{ Name = 'TechWhip';    Path = 'Content\Items\Weapons\Promotion\TechWhip.cs';  Proj = 'TechWhipProjectile';  Vs = 'Cool Whip' }
     # Mythril at a Mythril Anvil: early hardmode.
-    @{ Name = 'CircuitLash'; Path = 'Content\Items\Weapons\Summoner\CircuitLash.cs'; Proj = 'TechWhipProjectile';  Vs = 'Cool Whip' }
+    @{ Name = 'CircuitLash'; Path = 'Content\Items\Weapons\Summoner\CircuitLash.cs'; Proj = 'CircuitLashProjectile'; Vs = 'Cool Whip' }   # its own whip since 2026-12-13 (D-065), the Tech Whip's tag
     # Luminite: after the Moon Lord.
     @{ Name = 'OmegaLash';   Path = 'Content\Items\Weapons\Summoner\OmegaLash.cs';   Proj = 'OmegaWhipProjectile'; Vs = 'Kaleidoscope' }
 )

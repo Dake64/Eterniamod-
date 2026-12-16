@@ -22,5 +22,18 @@ namespace Eternia.Content.Projectiles.Summoner
 
             target.AddBuff(BuffID.Poisoned, 300);
         }
+
+        // Its own crack (D-065, 2026-12-13): a thorny vine: it sheds leaves, and the crack throws
+        // thorns.
+        protected override void TipTrail(Vector2 tip, Vector2 motion)
+        {
+            ShotFx.Shards(tip, new Color(150, 200, 70), 1, 0.4f, 0.08f, 30, glowing: false);
+        }
+
+        protected override void Crack(Vector2 tip)
+        {
+            ShotFx.Shards(tip, new Color(120, 160, 50), 5, 2.5f, 0.15f, 24, glowing: false);
+            ShotFx.Twinkle(tip, new Color(190, 230, 110), 2, 10);
+        }
     }
 }

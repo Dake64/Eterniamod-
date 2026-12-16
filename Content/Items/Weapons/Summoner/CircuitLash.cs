@@ -10,7 +10,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
     public class CircuitLash : SummonerWhip
     {
         protected override int WhipProjectile =>
-            ModContent.ProjectileType<TechWhipProjectile>();
+            ModContent.ProjectileType<CircuitLashProjectile>();
 
         public override void SetDefaults() =>
             SetWhipDefaults(37, 26, ItemRarityID.LightPurple);

@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
 
+using Eternia.Content.Particles;
+
 using Terraria;
 using Terraria.ID;
 
@@ -30,6 +32,21 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 BleedGlobalNPC.OpenBeastWound(Mod, target, Projectile.owner, 360);
             }
+        }
+
+        // Its own crack (D-065, 2026-12-13): a feral hide lash with a tooth: the crack snaps
+        // orange, like a bite.
+        private Vector2 lastMotion;
+
+        protected override void TipTrail(Vector2 tip, Vector2 motion)
+        {
+            lastMotion = motion;
+        }
+
+        protected override void Crack(Vector2 tip)
+        {
+            ShotFx.Cone(tip, lastMotion, new Color(255, 160, 60), 4, 5f, 0.35f, 10);
+            ParticleBursts.Flash(tip, new Color(255, 200, 120), 1, 2, 6);
         }
     }
 }

@@ -1,7 +1,10 @@
 $ErrorActionPreference="Stop"
 . (Join-Path $PSScriptRoot "sprite-kit.ps1")
 
-# tools/gen_whips.ps1 -- the 14 whip projectile sheets and the three promotion whips' icons.
+# tools/gen_whips.ps1 -- the 19 whip projectile sheets and the three promotion whips' icons.
+# (2026-12-13, D-065: the Revenite and Nullsteel Lashes swung the Training Whip's lash, and the
+# Beastcaller Whip, the Fusion Lash and the Circuit Lash their promotion whip's; each has its own
+# sheet now, the last five rows of the table.)
 #
 # The whips were drawn as a plain coloured line (MagicPixel) between the control points.
 # Measured off the vanilla whip projectiles (Projectile_847/848/912-914 decoded from XNB):
@@ -38,7 +41,13 @@ $whips = @(
  @{ n='TechWhipProjectile';     lash='cable';   tip='node';    grip='tech';    lc='5A6470'; hc='3A424C'; ac='40E0FF'; outline='121820' },
  @{ n='OmegaWhipProjectile';    lash='cable';   tip='emitter'; grip='tech';    lc='2E2E38'; hc='E0B040'; ac='78E6FF'; outline='0E0E14' },
  # the Wildmend Lash (2026-12-07, D-053 step 3): the tamer whip that heals -- a living vine, a pink bloom at the end
- @{ n='WildmendWhipProjectile'; lash='vine';    tip='bloom';   grip='wood';    lc='3E9E4E'; hc='6A4A2A'; ac='F4A6C0'; outline='102A14' }
+ @{ n='WildmendWhipProjectile'; lash='vine';    tip='bloom';   grip='wood';    lc='3E9E4E'; hc='6A4A2A'; ac='F4A6C0'; outline='102A14' },
+ # D-065: whips of their own for the five that shared one
+ @{ n='ReveniteLashProjectile';    lash='chain';   tip='spike';   grip='metal';   lc='2E6A44'; hc='3A4A40'; ac='E65050'; outline='0C1410' },
+ @{ n='NullsteelLashProjectile';   lash='plates';  tip='blade';   grip='metal';   lc='4A3670'; hc='2A1E40'; ac='B060FF'; outline='0C0814' },
+ @{ n='BeastcallerWhipProjectile'; lash='leather'; tip='claw';    grip='bone';    lc='8A6A3A'; hc='E8E0C8'; ac='7CD060'; outline='22180A' },
+ @{ n='FusionLashProjectile';      lash='energy';  tip='spike';   grip='rune';    lc='60C8C0'; hc='2A4A5A'; ac='E0FFF8'; outline='0E2026' },
+ @{ n='CircuitLashProjectile';     lash='cable';   tip='spike';   grip='tech';    lc='3A5A44'; hc='2E3A34'; ac='60FF90'; outline='0E1810' }
 )
 
 function WhipPal($d){

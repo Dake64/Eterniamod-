@@ -91,7 +91,8 @@ CHANGELOG
 - EVERY WEAPON ITS OWN SHOT: the 21 energy guns fire 21 different shots, each with its own flight,
   trail and burst (a red lance, a ball of lightning, a small sun...). The 25 bullet guns and the 20
   bows too: some turn any bullet or arrow into their own, others keep your ammo's effect in their
-  own look. Every magic weapon leaves its own trail and ends its own way. Same damage.
+  own look. Every magic weapon leaves its own trail and ends its own way; every whip cracks, and
+  every fist lands, its own way. Same damage.
 - THE MENU IS A SOUL RELIQUARY: night stone, gold, the Soul crystal on top. A NEW ICON: the E of
   Eternia, iron cracked by the Soul.
 - Subclasses in progress are closed until they are ready: a character saved in one picks again,

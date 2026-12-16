@@ -9,7 +9,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
     public class FusionLash : SummonerWhip
     {
         protected override int WhipProjectile =>
-            ModContent.ProjectileType<FusionWhipProjectile>();
+            ModContent.ProjectileType<FusionLashProjectile>();
 
         public override void SetDefaults() =>
             SetWhipDefaults(52, 26, ItemRarityID.LightPurple);

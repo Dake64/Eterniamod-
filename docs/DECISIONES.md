@@ -464,8 +464,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     `gen_gun_rounds.ps1`, `GunRoundsSourceSmokeTest`), los arcos (20: 10 convierten, 10 conservan; siguen
     siendo flechas para las mecánicas del Archer, y el Disparo Perfecto se dibuja más grande;
     `gen_bow_arrows.ps1`, `BowArrowsSourceSmokeTest`; la Resonant Crossbow del Virtuoso espera a su
-    subclase, D-061), la magia (`MagicLooksSourceSmokeTest`), y al final tajos, látigos e
-    invocaciones.
+    subclase, D-061), la magia (`MagicLooksSourceSmokeTest`), y al final látigos, puños, tajos e
+    invocaciones (`WhipPunchLooksSourceSmokeTest`).
   - **La magia, con un matiz:** el Nullsteel Scepter compartía el rayo del Revenite y ahora tiene el
     suyo (`NullsteelSurge`). Los tres arsenales (Infinity, Cursed, Elementalist) **siguen con un
     proyectil por arsenal**: allí la firma de cada arma, lo que deja atrás (charcos, llamas,
@@ -473,6 +473,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     arriesgaba esa economía sin que el jugador viera nada distinto. Cada arma ya tenía su firma y su
     dibujo; ahora cada firma tiene además sus motas, su estela y su muerte propias (`ManaBoltLook`,
     `CurseBoltLook`, `ElementalBoltLook`), así que en pantalla ninguna se parece a otra.
+  - **La última familia:** cinco látigos usaban el de otro (Revenite y Nullsteel Lash el de
+    entrenamiento; Beastcaller Whip, Fusion Lash y Circuit Lash el de su promoción) y ahora tienen
+    el suyo, dibujado en `gen_whips.ps1`, con **exactamente los mismos números** (segmentos, alcance,
+    marca de daño, subclase). Los 19 látigos dejan su propia estela en la punta y chasquean a su
+    manera donde vanilla suena el chasquido (`TipTrail`/`Crack` en la base). El Soulforged
+    Greatsaber lanza su propio arco dorado (`SoulGreatSlash`, hereda el golpe del arco del Sabre, que
+    pasa a violeta). Los 13 puños ya tenían su mano; ahora cada uno deja su estela y golpea a su manera
+    (`PunchLook`), en vez del mismo polvo de antorcha. Las espadas del Espadachín ya eran únicas (19
+    estilos con su dibujo, su vuelo y su polvo) y las invocaciones ya tenían cada una el suyo: no se
+    tocaron.
   - **Todo entra en la 0.11:** no se sube hasta que estén.
 
   *Por qué:* el dueño: "estaba viendo q los proyectiles estan muy aburridos puedes mejorarlos en
