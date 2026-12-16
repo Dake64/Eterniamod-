@@ -232,7 +232,7 @@ a uno un peto propio de su concepto en vez de barajar los existentes: de ahí sa
 
 | Set | Piezas (casco · peto · piernas) | Principal | Material 2 | Acento | Idea |
 |---|---|---|---|---|---|
-| **Soulstone** | greathelm · pauldronplate · tassets | `9AA0AA` | `4A3A2A` | `B8A24A` | Piedra y hierro basto sobre correas de cuero. El punto de partida: nada brilla todavía |
+| **Soulstone** | propio (D-067, `tools/armor-sets/soulstone.js`) | acero oscuro frío | tela azul, oro | luz de alma cian | "El metal responde a tu Alma": casco cerrado con visera en T que brilla, el cristal de cuatro colores en la frente y una cresta de hoja hacia atrás; una V de luz en el pecho, cinturón de oro con un cristal blanco, tabardo; una hombrera con borde de oro; brazal con banda de luz; rodilleras que brillan. Rediseñado el 2026-12-16 (antes: piedra y hierro basto, nada brillaba) |
 | **Animite** | wingedhelm · pauldronplate · spurred | `C0902E` | `4A3524` | `E8E0C0` | Latón con cresta y cuero curtido. Primer adorno del mod |
 | **Revenite** | greathelm · chitin · tassets | `2E6A44` | `A89878` | `C43838` | Mineral que se cierra sobre el cuerpo como caparazón, con fijaciones de hueso |
 | **Wraithite** | deephood · cape · wraps | `7A2030` | `B8AC90` | `F0A0AC` | Capucha y capa: el metal ya no protege, envuelve. Herrajes de hueso pálido |

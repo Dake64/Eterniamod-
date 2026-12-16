@@ -180,8 +180,26 @@ sesión): cresta de hoja, visera en T con luz del alma, el cristal del logo en l
 hombrera, tabardo, una V de luz en el pecho, rodilleras que brillan. Al dueño le gustó ("si me
 gusto") pero vio el cuerpo "muy ancho y no queda proporcional": la segunda versión mete cada pieza
 dentro del cuerpo de vanilla (casco sobre la cabeza, pecho en el torso, hombrera más chica), medida
-junto a la armadura de cobre de vanilla. **Espera el sí del dueño** a esa versión; después: generador nuevo en `tools/` con Codixel (decisión D-067), set por set, cada uno
-enseñado antes de entrar al juego; al final, los accesorios de Mago, Ranger e Invocador. Codixel
+junto a la armadura de cobre de vanilla. El dueño la aprobó ("si haz el commit y sigue con la
+animación"). **Hecho, sin guardar ni meter al juego:** Codixel copiado en `tools/codixel/` (MIT,
+con su licencia), `tools/armor-kit.js` (poses, luz, hojas, iconos), `tools/armor-sets/soulstone.js`
+(el diseño) y `tools/gen_armor_sets.js` (`--set`, `--out`, `--preview` dibuja la hoja de poses y un
+GIF caminando). El Soulstone ya sale en las 20 poses de piernas, las 28 de brazos y el torso; el
+icono de las grebas es un par de grebas de pie (no una tira); los tres iconos pasan
+`sprite_check` contra el cobre. **Metido al juego** (el dueño: "si mételo al juego y sigue"): sus 6
+PNG sobrescritos, fuera de la tabla de `gen_armor.ps1` (que ahora solo borra en
+`docs/armor-reference` los iconos de sus propios sets), `ArmorEquipTextureSourceSmokeTest` vigila
+que un set viva en un solo script, D-067 apuntada y su fila de `armor-design.md` al día. **Sin
+guardar y sin jugar.** Compila y pasan las 208 pruebas; `gen_armor.ps1` se volvió a correr (47 sets,
+no cambió ningún otro archivo). El kit ya trae lo que comparten los sets (`stampTorso`, `limb`,
+`legBase`) y `--file <x.js> --out <dir>` dibuja un concepto de fuera del repo sin tocar el juego.
+El CHANGELOG para jugadores queda para cuando se abra la siguiente versión (se anuncia antes).
+**Siguiente set, en concepto (fuera del repo, en el scratchpad): el Animite**, un legionario de
+latón: gálea abierta con penacho de marfil a rayas que cae por la espalda como una coleta,
+banda de marfil con una runa en la frente, coraza con runa de marfil, cinturón y pteruges de
+cuero, hombrera de láminas, brazales de latón con banda de marfil, grebas de latón con rodilla
+pulida y botas de cuero. Sus iconos pasan `sprite_check` contra el oro. Espera el sí del dueño.
+Después: set por set, cada uno enseñado antes de entrar al juego; al final, los accesorios de Mago, Ranger e Invocador. Codixel
 necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques

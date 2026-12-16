@@ -155,8 +155,25 @@ if ($capes -lt 4) { throw "Expected at least 4 cape sheets (_Back.png); found $c
 
 # --- 4. The generator that made them is in the repo ---------------------------------------
 
-foreach ($tool in @("tools\gen_armor.ps1", "tools\vanilla-masks.ps1", "tools\xnbdump\Program.cs")) {
+foreach ($tool in @("tools\gen_armor.ps1", "tools\vanilla-masks.ps1", "tools\xnbdump\Program.cs", "tools\gen_armor_sets.js", "tools\armor-kit.js", "tools\codixel\pixel.js", "tools\codixel\LICENSE")) {
     if (-not (Test-Path (Join-Path $repoRoot $tool))) { throw "$tool is missing; the armour sheets could not be regenerated." }
+}
+
+# Since 2026-12-16 a set is drawn by ONE of two scripts (D-067): gen_armor.ps1 (the families) or
+# tools/gen_armor_sets.js with its own drawing in tools/armor-sets/<set>.js (codixel). A set in
+# both would be overwritten by whichever ran last, so its pieces must be in exactly one of them.
+$genArmor = Get-Content -Raw (Join-Path $repoRoot "tools\gen_armor.ps1")
+$codixelSets = Get-ChildItem -Path (Join-Path $repoRoot "tools\armor-sets") -Filter "*.js"
+if ($codixelSets.Count -lt 1) { throw "tools\armor-sets holds no set; Soulstone moved there on 2026-12-16." }
+foreach ($setFile in $codixelSets) {
+    $src = Get-Content -Raw $setFile.FullName
+    foreach ($key in @("helmItem", "bodyItem", "legsItem")) {
+        $m = [regex]::Match($src, "$key\s*:\s*""(\w+)""")
+        if (-not $m.Success) { throw "$($setFile.Name) does not name its $key." }
+        $item = $m.Groups[1].Value
+        if ($genArmor -match "(hc|cc|lc)='$item'") { throw "$item is drawn by both tools\gen_armor.ps1 and tools\armor-sets\$($setFile.Name); take its row out of gen_armor.ps1." }
+        if (-not (Test-Path (Join-Path $armorDir "$item.png"))) { throw "$item has no icon; run node tools\gen_armor_sets.js." }
+    }
 }
 
 Write-Host "Armor equip texture source smoke test passed ($sheetsChecked sheets + $capes capes, all at 2x2, no vanilla slots)."

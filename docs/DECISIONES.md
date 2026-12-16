@@ -489,6 +489,24 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   todos los ambitos que cada arma se sienta diferente y que no tengan el mismo proyectil"; "quiero
   q cada proyectil se sienta unico como en calamity, que se sienta fantaseoso y asi"; eligió "misma
   fuerza", "esperar y meterlo en la 0.11" y "lo más aburrido primero".
+- **D-067** · 2026-12-16 · **Cada armadura es su propio dibujo, hecho con Codixel desde `tools/`.**
+  Se acaban los moldes (un casco, una pechera y unas grebas de familia recoloreados): cada set
+  tiene su silueta, su motivo y su acento (lo que brilla), al estilo de Calamity, con lenguaje de
+  anime y manhwa (visera que brilla, hombreras, tabardos, líneas de luz). Va dentro del cuerpo de
+  vanilla (comparado con el cobre), a 2x2 y con la luz arriba a la izquierda.
+  - **Cómo:** `node tools/gen_armor_sets.js` (necesita Node.js). Codixel está copiado en
+    `tools/codixel/` (MIT, con su licencia) para que salga igual en cualquier PC. `tools/armor-kit.js`
+    pone las poses del juego (las 20 de piernas, las 28 de brazos, el torso), las hojas y los
+    iconos; cada set se dibuja en `tools/armor-sets/<set>.js`. El icono de las grebas es un par de
+    grebas de pie, no una tira. `--preview` dibuja una hoja de poses y un GIF caminando.
+  - **Un set vive en un solo script:** el que pasa al nuevo sale de la tabla de `gen_armor.ps1`
+    (lo vigila `ArmorEquipTextureSourceSmokeTest`). Se hace set por set y cada uno se enseña al
+    dueño antes de entrar al juego. El primero, el Soulstone (2026-12-16); al final, los
+    accesorios de Mago, Ranger e Invocador. Amplía el punto de las armaduras de D-063.
+
+  *Por qué:* el dueño: "quiero que se sientan que los sprites son de fantasia porque el mod es rpg
+  asi como las armaduras que se sientan unicas y no solo un molde que cambia pocas cosas",
+  "tambien inspirate con cosas de anime y manwhas"; eligió Codixel "dentro de tools/".
 
 ## Técnica
 
