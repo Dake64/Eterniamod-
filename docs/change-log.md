@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-16 - Los textos de la 0.11, con los proyectiles nuevos (D-065)
+
+- Objetivo: el dueño: "si sigue con el changelog de la 0.11". Terminado D-065, lo que se publica
+  con la 0.11 tenía que nombrar los disparos nuevos.
+- Archivos principales: `tools/gen_poster_release.ps1`, `docs/discord-posts/2026-12-13-0.11-poster.png`,
+  `docs/discord-posts/2026-12-13-0.11-announcement.md`, `docs/discord-posts/2026-12-13-0.11-mod-news.md`.
+- Cambios:
+  - Los tres CHANGELOG (`changelog.txt`, `description.txt`, `description_workshop.txt`) ya nombraban
+    cada familia: se escribieron con ella. No se tocaron (Workshop: 7688 de 7900).
+  - El póster ganó "EVERY WEAPON ITS OWN SHOT": los 68 disparos de energía, balas y flechas (los PNG
+    de `Content/Projectiles/Ranger/Energy`, `Guns` y `Bows`), cada uno girado para volar a la
+    derecha, al doble de tamaño, con una estela de su propio color (sus píxeles más claros).
+  - El anuncio y el post de #mod-news nombran los disparos; el anuncio, también las guías nuevas.
+- Verificacion: las simulaciones de `announce` y de `post -To mod-news` salen bien; el póster se
+  revisó a ojo. Nada publicado.
+- Pendientes/riesgos: si la 0.11 se sube otro día, cambiar la fecha (2026-12-13) en las dos
+  descripciones y en los nombres de los posts.
+
 ## 2026-12-13 - Las guías de #guides, con imágenes y poco texto (D-066)
 
 - Objetivo: el dueño: "que no sea tanto texto porque abruma leer tanto"; eligió texto corto +

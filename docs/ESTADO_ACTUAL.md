@@ -62,9 +62,12 @@
     subclases (no dieciocho), los Prototipos nuevos y un "Still to come" sin subclases cerradas.
     Prueba nueva: `DiscordGuideCardsSourceSmokeTest`. **Sin decidir (del dueño):** si el bot puede
     borrar sus propios mensajes sobrantes de #guides; mientras tanto se vacían y se quedan.
-    - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los
-      proyectiles.
-  - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en
+    - **Hecho (2026-12-16): los textos de la 0.11 con los proyectiles.** Los tres CHANGELOG ya los
+      nombraban (se añadieron con cada familia). El póster ganó la sección "EVERY WEAPON ITS OWN
+      SHOT" (los 68 disparos de energía, balas y flechas, girados para volar a la derecha, con una
+      estela de su color; `tools/gen_poster_release.ps1`). El anuncio y el post de #mod-news los
+      nombran; el anuncio, también las guías nuevas de #guides. Las dos simulaciones, bien.
+  - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7688 de 7900 el 2026-12-16) y en
     `changelog.txt`; el logo nuevo (D-064); las guías sin subclases cerradas; el póster
     (`docs/discord-posts/2026-12-13-0.11-poster.png`, de `tools/gen_poster_release.ps1`).
   - Lleva: los Prototipos nuevos (D-056 a D-059), las 204 armas redibujadas (D-060), las subclases a
@@ -151,8 +154,10 @@
 **Ahora (2026-12-16):** D-065 terminado y guardado (la última familia, `ef35269`); las guías con
 imágenes (D-066) guardadas y simuladas. El dueño: las guías salen **con la 0.11**. Lo siguiente:
 
-1. rehacer el CHANGELOG de la 0.11, el póster y los posts del Discord con los proyectiles nuevos;
-2. armar el `.tmod` con el juego cerrado y que el dueño lo suba;
+1. ~~rehacer el CHANGELOG de la 0.11, el póster y los posts del Discord con los proyectiles
+   nuevos~~ (hecho el 2026-12-16);
+2. armar el `.tmod` con el juego cerrado y que el dueño lo suba (si sale otro día que no sea el
+   2026-12-13, cambiar la fecha en las dos descripciones y en los nombres de los posts);
 3. con su sí: el anuncio, el post de #mod-news y `guides -Yes` (ver Versiones, arriba).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
