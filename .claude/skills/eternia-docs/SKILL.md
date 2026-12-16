@@ -20,7 +20,7 @@ el detalle va aquí, en `docs/`).
 | Se añadió o quitó un objeto | `docs/CONTENIDO.md` | **no se edita a mano:** `powershell -NoProfile -ExecutionPolicy Bypass -File tools\gen_content_table.ps1` (conserva la columna Estado, que marca el dueño) |
 | Un cambio grande | `docs/change-log.md` | entrada con fecha (es muy largo: añadir, no releer entero) |
 | Algo que nota el jugador | CHANGELOG de `description.txt` **y** `description_workshop.txt` (máx. 7900 caracteres) **y** `changelog.txt` | bajo la versión en curso (hoy la 0.9) |
-| Cambió una subclase | `docs/<subclase>-guide.md` **y** `docs/en/<subclase>-guide.md` | las dos a la vez |
+| Cambió una subclase | `docs/<subclase>-guide.md` **y** `docs/en/<subclase>-guide.md`, y su tarjeta de #guides | las dos a la vez; la tarjeta: sus datos en `tools/gen_guide_cards.ps1` y su texto corto en `docs/discord-guides/` (D-066) |
 
 ## 2. Reglas
 
@@ -41,6 +41,9 @@ el detalle va aquí, en `docs/`).
 - La descripción del Workshop a veces hay que pegarla a mano en la página.
 - Las guías en inglés se publican en #guides del Discord con `tools/discord.ps1`: **todo es
   simulación hasta el sí del dueño** (D-045), y el token nunca se pide ni se muestra.
+- Cada post de #guides son **dos mensajes** (D-066): el texto corto `docs/discord-guides/<carta>.md`
+  con la imagen CÓMO SE JUEGA, y la imagen TU EQUIPO con la guía completa como archivo. Las imágenes
+  se regeneran con `tools\gen_guide_cards.ps1 -Name <carta>` (o `all`), nunca se retocan.
 
 ## 4. Al cerrar la sesión (CLAUDE.md, regla 11)
 

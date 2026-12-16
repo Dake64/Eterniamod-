@@ -520,6 +520,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-066** · 2026-12-13 · **Una guía en #guides son dos mensajes con imágenes**, no un muro de
+  texto: (1) un texto corto (`docs/discord-guides/<carta>.md`, máximo 1500 caracteres) con la
+  imagen CÓMO SE JUEGA (cómo se consigue, sus tres pasos, cómo crece); (2) la imagen TU EQUIPO
+  (arma por etapa, los tres sets puestos, la familia de accesorios) con la guía completa
+  (`docs/en/*-guide.md`) adjunta como archivo. Las imágenes salen de
+  `tools/gen_guide_cards.ps1` (una por subclase y "Start here", con el mapa de las doce), se
+  regeneran y no se retocan. El bot edita los posts en su sitio; los mensajes viejos que sobran se
+  vacían, no se borran. Vigila `DiscordGuideCardsSourceSmokeTest`. *Por qué:* el dueño: "que no
+  sea tanto texto porque abruma leer tanto"; antes cada guía eran 10-25 mensajes.
 
 ## Forma de trabajar
 

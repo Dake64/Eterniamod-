@@ -26,12 +26,14 @@ COMMANDS
                                    forum with tags and a pinned READ FIRST post), #guides (a read-only
                                    forum, one post per guide), #dev-log (read-only, with a webhook for
                                    GitHub pushes, copied to the clipboard)
-  guides [-Yes]                    the player guides, in English (docs\progression-guide.md and
-                                   docs\en\*-guide.md), posted to #guides, one post each: tables
-                                   become lists, every "## " section its own message; a guide posted
-                                   before is EDITED in place (never deleted), and the forum's text and
-                                   READ FIRST's guides line are kept in step. The dry run writes each
-                                   post to %USERPROFILE%\.eternia\guides-preview\
+  guides [-Yes]                    the player guides, in English, posted to #guides, one post each of
+                                   TWO messages (D-066): the short text (docs\discord-guides\<card>.md)
+                                   with the HOW IT PLAYS picture, then the YOUR GEAR picture with the
+                                   full guide (docs\progression-guide.md, docs\en\*-guide.md) as a
+                                   file. The pictures come from tools\gen_guide_cards.ps1. A guide
+                                   posted before is EDITED in place; its old messages past the second
+                                   are emptied (the tool never deletes). The forum's text and READ FIRST's guides line are kept in step. The dry
+                                   run writes each post to %USERPROFILE%\.eternia\guides-preview\
   community [-Yes]                 the COMMUNITY category: #general (with a pinned welcome), #showcase,
                                    #builds and #suggestions (forums), #multiplayer, a hidden
                                    #patron-lounge; the roles -- the four classes, two opt-in pings, the
@@ -186,6 +188,26 @@ function Set-ConfigValue($cfg, [string] $name, $value) {
     $cfg | Add-Member -NotePropertyName $name -NotePropertyValue $value -Force
 }
 
+# A message that sends files names them in "attachments", one entry per files[n], by its index. On
+# an edit the list is every file the message keeps: the old ones not named are removed.
+function Get-AttachmentList([string[]] $files) {
+    $list = @()
+    for ($k = 0; $k -lt $files.Count; $k++) { $list += @{ id = $k; filename = [IO.Path]::GetFileName($files[$k]) } }
+    return ,$list
+}
+
+# Does a posted message already carry exactly these files (the same names and sizes)?
+function Test-SameFiles($message, [string[]] $files) {
+    $have = @($message.attachments)
+    if ($have.Count -ne $files.Count) { return $false }
+    foreach ($f in $files) {
+        $name = [IO.Path]::GetFileName($f)
+        $size = (Get-Item $f).Length
+        if (-not @($have | Where-Object { $_.filename -eq $name -and [long]$_.size -eq $size }).Count) { return $false }
+    }
+    return $true
+}
+
 function Save-Config($cfg) {
     New-Item -ItemType Directory -Force $StateDir | Out-Null
     ConvertTo-Json -InputObject $cfg -Depth 6 | Set-Content -Encoding UTF8 $ConfigFile
@@ -232,19 +254,19 @@ $Dash = [string][char]0x2014
 # ingles"): the subclass guides are translated in docs/en/, the Spanish originals stay in docs/.
 # A post is known by its file's bare name, so a guide that moved to docs/en/ edits its old post.
 $Guides = @(
-    @{ File = 'docs/progression-guide.md';      Title = 'Start here: first steps and progression'; Tags = @('Getting started');   Pin = $true },
-    @{ File = 'docs/en/swordsman-guide.md';     Title = 'Swordsman guide';                         Tags = @('Warrior') },
-    @{ File = 'docs/en/fighter-guide.md';       Title = 'Fighter guide';                           Tags = @('Warrior') },
-    @{ File = 'docs/en/guardian-guide.md';      Title = 'Guardian guide';                          Tags = @('Warrior') },
-    @{ File = 'docs/en/infinity-mage-guide.md'; Title = 'Infinity Mage guide';                     Tags = @('Mage') },
-    @{ File = 'docs/en/cursed-mage-guide.md';   Title = 'Cursed Mage guide';                       Tags = @('Mage') },
-    @{ File = 'docs/en/elementalist-guide.md';  Title = 'Elementalist guide';                      Tags = @('Mage') },
-    @{ File = 'docs/en/archer-guide.md';        Title = 'Archer guide';                            Tags = @('Ranger') },
-    @{ File = 'docs/en/gunslinger-guide.md';    Title = 'Gunslinger guide';                        Tags = @('Ranger') },
-    @{ File = 'docs/en/energy-gunner-guide.md'; Title = 'Energy Gunner guide';                     Tags = @('Ranger') },
-    @{ File = 'docs/en/advanced-summoner-guide.md'; Title = 'Advanced Summoner guide';             Tags = @('Summoner') },
-    @{ File = 'docs/en/beast-tamer-guide.md';   Title = 'Beast Tamer guide';                       Tags = @('Summoner') },
-    @{ File = 'docs/en/tech-summoner-guide.md'; Title = 'Tech Summoner guide';                     Tags = @('Summoner') }
+    @{ Card = 'start'; File = 'docs/progression-guide.md';      Title = 'Start here: first steps and progression'; Tags = @('Getting started');   Pin = $true },
+    @{ Card = 'swordsman'; File = 'docs/en/swordsman-guide.md';     Title = 'Swordsman guide';                         Tags = @('Warrior') },
+    @{ Card = 'fighter'; File = 'docs/en/fighter-guide.md';       Title = 'Fighter guide';                           Tags = @('Warrior') },
+    @{ Card = 'guardian'; File = 'docs/en/guardian-guide.md';      Title = 'Guardian guide';                          Tags = @('Warrior') },
+    @{ Card = 'infinity'; File = 'docs/en/infinity-mage-guide.md'; Title = 'Infinity Mage guide';                     Tags = @('Mage') },
+    @{ Card = 'cursed'; File = 'docs/en/cursed-mage-guide.md';   Title = 'Cursed Mage guide';                       Tags = @('Mage') },
+    @{ Card = 'elementalist'; File = 'docs/en/elementalist-guide.md';  Title = 'Elementalist guide';                      Tags = @('Mage') },
+    @{ Card = 'archer'; File = 'docs/en/archer-guide.md';        Title = 'Archer guide';                            Tags = @('Ranger') },
+    @{ Card = 'gunslinger'; File = 'docs/en/gunslinger-guide.md';    Title = 'Gunslinger guide';                        Tags = @('Ranger') },
+    @{ Card = 'energy'; File = 'docs/en/energy-gunner-guide.md'; Title = 'Energy Gunner guide';                     Tags = @('Ranger') },
+    @{ Card = 'advanced'; File = 'docs/en/advanced-summoner-guide.md'; Title = 'Advanced Summoner guide';             Tags = @('Summoner') },
+    @{ Card = 'beast'; File = 'docs/en/beast-tamer-guide.md';   Title = 'Beast Tamer guide';                       Tags = @('Summoner') },
+    @{ Card = 'tech'; File = 'docs/en/tech-summoner-guide.md'; Title = 'Tech Summoner guide';                     Tags = @('Summoner') }
 )
 
 # A text as Discord keeps it: one kind of line break, nothing around it (to compare, not to send).
@@ -951,23 +973,54 @@ switch ($Command) {
             if ($other -and $other.threadId) { $links[[IO.Path]::GetFileNameWithoutExtension($g.File)] = "https://discord.com/channels/$guildId/$($other.threadId)" }
         }
 
-        # The plan: every guide converted, with what happens to it. Signed with its date only:
-        # no link to GitHub (2026-10-06, the players' door is the Discord).
+        # The plan (D-066; owner, 2026-12-13: "que no sea tanto texto porque abruma leer tanto"): a
+        # guide is TWO messages -- its short text with the HOW IT PLAYS picture, then the YOUR GEAR
+        # picture with the full guide as a file to open. docs/discord-guides/<card>.md is the short
+        # text; tools/gen_guide_cards.ps1 draws the pictures. Signed with its date only: no link to
+        # GitHub (2026-10-06, the players' door is the Discord).
+        $cardsDir = Join-Path $RepoRoot "docs\discord-guides"
+        $signed = "-# Updated $((Get-Date).ToString('yyyy-MM-dd'))"
         $plan = @()
         foreach ($guide in $Guides) {
             $key = [IO.Path]::GetFileNameWithoutExtension($guide.File)
-            $units = ConvertTo-DiscordUnits (Get-Content -Raw -Encoding UTF8 (Join-Path $RepoRoot $guide.File)) $links
-            $units.Add('')
-            $units.Add("-# Updated $((Get-Date).ToString('yyyy-MM-dd'))")
-            $chunks = Join-DiscordChunks $units
+            $shortFile = Join-Path $cardsDir "$($guide.Card).md"
+            $playPng = Join-Path $cardsDir "$($guide.Card)-play.png"
+            $gearPng = Join-Path $cardsDir "$($guide.Card)-gear.png"
+            $fullGuide = Join-Path $RepoRoot $guide.File
+            foreach ($f in @($shortFile, $playPng, $gearPng, $fullGuide)) {
+                if (-not (Test-Path $f)) { throw "$f is missing (the pictures: tools\gen_guide_cards.ps1 -Name all)." }
+            }
+            $first = Get-Plain (Get-Content -Raw -Encoding UTF8 $shortFile)
+            if ($guide.Card -eq 'start') {
+                # "Start here" points at every subclass guide's post, class by class.
+                $second = "**The twelve subclasses** are in the picture, and **the full guide** is the file below: open it to read it all."
+                $byClass = [ordered]@{}
+                foreach ($g in $Guides) {
+                    $other = [IO.Path]::GetFileNameWithoutExtension($g.File)
+                    if ($g.Card -eq 'start' -or -not $links[$other]) { continue }
+                    $cls = @($g.Tags)[0]
+                    if (-not $byClass.Contains($cls)) { $byClass[$cls] = @() }
+                    $byClass[$cls] += "[$($g.Title -replace ' guide$', '')]($($links[$other]))"
+                }
+                foreach ($cls in $byClass.Keys) { $second += "`n**$cls**: " + ($byClass[$cls] -join ' | ') }
+            } else {
+                $second = "**Your gear, stage by stage**, is in the picture. **The full guide** (every number, every boss) is the file below: open it to read it all."
+            }
+            $second += "`n$signed"
+            $messages = @(
+                [pscustomobject]@{ Content = $first; Files = @($playPng) }
+                [pscustomobject]@{ Content = $second; Files = @($gearPng, $fullGuide) }
+            )
+            foreach ($m in $messages) { if ($m.Content.Length -gt 2000) { throw "$($guide.Title): a message is $($m.Content.Length) characters; Discord takes 2000." } }
             $previewFile = Join-Path $previewDir "$key.txt"
-            (@($chunks) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
+            (@($messages | ForEach-Object { $_.Content + "`n[files: " + ((@($_.Files) | ForEach-Object { [IO.Path]::GetFileName($_) }) -join ', ') + "]" }) -join "`n`n=============== [next message] ===============`n`n") | Set-Content -Encoding UTF8 $previewFile
             $tagList = @(@($guide.Tags) | ForEach-Object { $tagIds[$_] } | Where-Object { $_ })
             $entry = $posted.$key
-            "$($guide.Title): $($chunks.Count) messages, tags $(@($guide.Tags) -join ', ') -- " + $(if ($entry) { "EDITED in place (post $($entry.threadId))" } else { "a new post" }) + " (preview: $previewFile)"
-            $plan += [pscustomobject]@{ Guide = $guide; Key = $key; Chunks = $chunks; TagIds = $tagList }
+            $leftover = if ($entry) { [Math]::Max(0, @($entry.messageIds).Count - $messages.Count) } else { 0 }
+            $what = if (-not $entry) { "a new post" } elseif ($leftover) { "EDITED in place (post $($entry.threadId)); its other $leftover messages are emptied" } else { "EDITED in place (post $($entry.threadId))" }
+            "$($guide.Title): text + HOW IT PLAYS, then YOUR GEAR + the full guide as a file; tags $(@($guide.Tags) -join ', ') -- $what (preview: $previewFile)"
+            $plan += [pscustomobject]@{ Guide = $guide; Key = $key; Messages = $messages; TagIds = $tagList }
         }
-
         # What else speaks of the guides: the forum's own text and READ FIRST's guides line (both
         # called the subclass guides Spanish). Compared as Discord keeps them; only a change is written.
         $topicStale = (Get-Plain $forum.topic) -ne (Get-Plain $GuidesGuidelines)
@@ -994,56 +1047,64 @@ switch ($Command) {
 
         foreach ($item in $plan) {
             $guide = $item.Guide
-            $chunks = $item.Chunks
+            $messages = $item.Messages
             $entry = $posted.($item.Key)
             $ids = New-Object System.Collections.Generic.List[string]
 
             if (-not $entry) {
                 # (Not $thread: PowerShell names are case-blind, and -Thread is a [string] parameter --
                 # the new post would be turned into text and lose its id.)
+                $m0 = $messages[0]
                 $newPost = Invoke-Discord POST "/channels/$($cfg.guidesForumId)/threads" @{
                     name = $guide.Title; applied_tags = $item.TagIds
-                    message = @{ content = $chunks[0]; allowed_mentions = @{ parse = @() } }
-                }
+                    message = @{ content = $m0.Content; allowed_mentions = @{ parse = @() }; attachments = (Get-AttachmentList $m0.Files) }
+                } $m0.Files
                 $threadId = "$($newPost.id)"
                 if (-not $threadId) { throw "Discord created the post for $($guide.Title) but sent no id back." }
                 $ids.Add($threadId)       # a forum post's first message carries the post's own id
-                for ($k = 1; $k -lt $chunks.Count; $k++) {
-                    $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $chunks[$k]; allowed_mentions = @{ parse = @() } }
+                for ($k = 1; $k -lt $messages.Count; $k++) {
+                    $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $messages[$k].Content; allowed_mentions = @{ parse = @() }; attachments = (Get-AttachmentList $messages[$k].Files) } $messages[$k].Files
                     $ids.Add("$($m.id)")
                 }
                 if ($guide.Pin) { Invoke-Discord PATCH "/channels/$threadId" @{ flags = $ThreadPinned } | Out-Null }
-                "Posted: $($guide.Title) ($($chunks.Count) messages)"
+                "Posted: $($guide.Title) ($($messages.Count) messages)"
             } else {
                 $threadId = "$($entry.threadId)"
                 $edit = @{ name = $guide.Title; applied_tags = $item.TagIds; archived = $false }
                 if ($guide.Pin) { $edit.flags = $ThreadPinned }
                 Invoke-Discord PATCH "/channels/$threadId" $edit | Out-Null
                 foreach ($id in @($entry.messageIds)) { $ids.Add("$id") }
-                # What each message says now (the whole post in one read): only a message whose text
-                # changed is edited. Discord rate-limits edits, and re-editing a guide's ninety
-                # messages to change a few numbers ran into it (2026-09-24).
+                # What each message holds now (the whole post in one read): only what changed is sent.
+                # Discord rate-limits edits (2026-09-24), and a picture is only uploaded again when its
+                # file changed (same name and size = the same picture).
                 $current = @{}
-                foreach ($m in @(Invoke-Discord GET "/channels/$threadId/messages?limit=100")) { $current["$($m.id)"] = "$($m.content)" }
+                foreach ($m in @(Invoke-Discord GET "/channels/$threadId/messages?limit=100")) { $current["$($m.id)"] = $m }
                 $edited = 0
-                $count = [Math]::Max($chunks.Count, $ids.Count)
+                $count = [Math]::Max($messages.Count, $ids.Count)
                 for ($k = 0; $k -lt $count; $k++) {
-                    if ($k -lt $chunks.Count -and $k -lt $ids.Count) {
-                        if ((Get-Plain $current[$ids[$k]]) -ne (Get-Plain $chunks[$k])) {
-                            Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $chunks[$k] } | Out-Null
+                    if ($k -lt $messages.Count -and $k -lt $ids.Count) {
+                        $want = $messages[$k]
+                        $have = $current[$ids[$k]]
+                        if (-not $have) { throw "$($guide.Title): its message $($ids[$k]) is gone from the post (discord.json's guides entry is out of date)." }
+                        if (-not (Test-SameFiles $have $want.Files)) {
+                            # attachments lists every file the message keeps: only the new ones, so the old go.
+                            Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $want.Content; attachments = (Get-AttachmentList $want.Files) } $want.Files | Out-Null
+                            $edited++
+                        } elseif ((Get-Plain $have.content) -ne (Get-Plain $want.Content)) {
+                            Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = $want.Content } | Out-Null
                             $edited++
                         }
-                    } elseif ($k -lt $chunks.Count) {
-                        $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $chunks[$k]; allowed_mentions = @{ parse = @() } }
+                    } elseif ($k -lt $messages.Count) {
+                        $m = Invoke-Discord POST "/channels/$threadId/messages" @{ content = $messages[$k].Content; allowed_mentions = @{ parse = @() }; attachments = (Get-AttachmentList $messages[$k].Files) } $messages[$k].Files
                         $ids.Add("$($m.id)")
                         $edited++
-                    } elseif ((Get-Plain $current[$ids[$k]]) -ne "-# (end of the guide)") {
+                    } elseif ($current[$ids[$k]] -and (Get-Plain $current[$ids[$k]].content) -ne "-# (end of the guide)") {
                         # A guide that got shorter: its leftover message is emptied, never deleted.
                         Invoke-Discord PATCH "/channels/$threadId/messages/$($ids[$k])" @{ content = "-# (end of the guide)" } | Out-Null
                         $edited++
                     }
                 }
-                "Updated: $($guide.Title) ($edited of $($chunks.Count) messages changed)"
+                "Updated: $($guide.Title) ($edited of $count messages changed)"
             }
 
             # Saved after every guide: a failure halfway keeps what was already posted.
@@ -1052,7 +1113,6 @@ switch ($Command) {
             Save-Config $cfg
         }
     }
-
     'community' {
         $guildId = Resolve-Guild $cfg
         $info = Invoke-Discord GET "/guilds/$guildId"

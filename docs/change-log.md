@@ -17,6 +17,38 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-13 - Las guías de #guides, con imágenes y poco texto (D-066)
+
+- Objetivo: el dueño: "que no sea tanto texto porque abruma leer tanto"; eligió texto corto +
+  imágenes + la guía completa como archivo, y una tarjeta por subclase. Aprobó la muestra del
+  Swordsman ("si me gusta asi") y pidió las demás igual, con el bot listo.
+- Archivos principales: `tools/gen_guide_cards.ps1` (nuevo), `docs/discord-guides/` (13 textos
+  cortos y 26 imágenes), `tools/discord.ps1` (comando `guides`), `docs/progression-guide.md`,
+  `tests/DiscordGuideCardsSourceSmokeTest.ps1` (nueva).
+- Cambios:
+  - Cada subclase tiene dos imágenes de 1280 px: CÓMO SE JUEGA (cómo se consigue en cuatro
+    pasos, sus tres pasos de juego con icono o barra, los tres escalones por jefe y un consejo) y
+    TU EQUIPO (seis armas en una línea de etapas, los tres sets de hardmode puestos sobre el cuerpo
+    de vanilla, la familia de accesorios). Colores por subclase; paneles neutros con borde del color.
+  - "Start here" tiene las suyas: los primeros pasos (el Eterno, el alma, ponérsela, la P), las dos
+    reglas del Alma en rojo, cómo se crece, y el mapa de las doce subclases (sale de los datos de
+    las demás tarjetas: su color, su regalo de ascenso, su rama y su Q).
+  - El generador busca cada dibujo por su nombre en `Content\`, toma el primer fotograma de las
+    hojas animadas (armas de D-060, criaturas míticas, el Eterno) y lee los números de fotogramas
+    del código, no los copia.
+  - El bot publica cada guía en dos mensajes (texto + imagen; imagen + guía completa), solo sube
+    una imagen si cambió (mismo nombre y tamaño = la misma) y vacía los mensajes viejos que sobran.
+    "Start here" enlaza el post de cada subclase, clase por clase.
+  - `progression-guide.md`: las teclas viejas (L/J/K, N), "dieciocho subclases", el Prototipo-01
+    de antes y un "Still to come" que nombraba subclases y jefes que no están.
+- Verificacion: 208/208 pruebas; compila; la simulación de `guides` lista las 13 guías editadas en
+  su sitio. La prueba nueva se comprobó con un error a propósito (un nombre cerrado, una imagen que
+  falta). Las imágenes se revisaron a ojo una por una.
+- Pendientes/riesgos: no se ha publicado (falta el sí del dueño). La edición con archivos
+  (`attachments` en PATCH, API v10) no se ha probado contra Discord: si falla, el error sale en la
+  primera guía y el resto queda como estaba. Los mensajes viejos vaciados siguen en cada post
+  (borrar está prohibido por la prueba del bot; cambiarlo es decisión del dueño).
+
 ## 2026-12-13 - Látigos, puños y tajos: la última familia (D-065)
 
 - Objetivo: la quinta y última familia de D-065.

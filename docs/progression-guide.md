@@ -47,7 +47,8 @@ Equip the class Soul in an accessory slot to activate the class.
   new boss falls a **golden padlock breaks over you** -- the new cap counts up out of it, the EXP bar
   lights up -- and you rise at once with what you kept (**LIMIT BROKEN**; the bigger the step, the
   bigger the break). The Boss Codex remembers your level at each first win.
-- Open the panels: **Stats (L)**, **Passives (J)**, **Soul (K)**. The Soul page is your character
+- Press **P** to open the Eternia menu. Its tabs are **Soul**, **Stats**, **Passives** and the
+  **Codex** (a Summoner also gets the **Stable**). The Soul page is your character
   sheet: who you are (Soul, subclass and its tier, level, the mechanic as a gauge, the skill, your
   affinities and where they point, your points) and what you are (offense, defense and mobility
   totals). Hover any row to see where the number comes from: stat points, affinity mastery, the
@@ -73,8 +74,10 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Buy the **Corrupted Soul Core** from the Eternal (or craft it from salvaged tech), then use it to
   summon **Prototype-01**.
-- It is a fast, three-phase weapon-module machine. Watch its **Soul core**: it grows brighter and
-  the machine breaks apart as its health drops, and phase 3 is the most aggressive.
+- It is **the Failed Vessel**: a body made to hold the Eternal's soul that could not bear it, a
+  chained prisoner of bone and black armour. It claws, throws soul fires and lashes with its chains
+  (watch the warning line). In phase 3 it tears its chains loose. Fight it between Skeletron and
+  the Wall of Flesh.
 - Drops: **Prototype Core** (advanced gear material), **Soul Alloy** (Soul Ascension), and the
   **Soulforged Sabre**.
 
@@ -89,7 +92,7 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Defeat the **Wall of Flesh** and reach **level 20** -- the cap before the Wall, whose 19 passive
   points are the eight nodes at the head of any branch. Whichever affinity you fed the most seals
-  your **promotion** into one of eighteen subclasses, and the **Awakening ceremony** plays -- naming
+  your **promotion** into one of twelve subclasses (three per class), and the **Awakening ceremony** plays -- naming
   your subclass and the new mechanic you now carry.
 - The Wall fell before you were 20? You stay your base class, and the Awakening comes the moment you
   reach it (the Eternal tells you how far you are).
@@ -100,16 +103,16 @@ Equip the class Soul in an accessory slot to activate the class.
 
 - Your subclass arsenal continues into Hardmode, shaped by the subclass's signature mechanic.
 - Craft the **Awakened Soul Core** (or buy it from the Eternal in Hardmode) to summon **Prototype-02**
-  -- sturdier, faster, and its core already ruptures in phase 2. Drops the **Refined Prototype Core**
+  -- **the Vessel Repaired**: the same body mended with gold, crowned and haloed, with wings of
+  blades. It cuts with a golden slash and throws the blades of its wings. Drops the **Refined Prototype Core**
   and the **Soulforged Greatsaber**.
 
-## 8. The Boss Codex (N)
+## 8. The Boss Codex
 
-- Press **N** for the **Boss Codex**: every boss on the road, filtered by tier or defeated status.
+- The **Codex** tab of the P menu: every boss on the road, filtered by tier or defeated status.
 - For bosses you have beaten it records your **kill count**, **fastest clear**, and the **highest
   rarity** you ever faced them at, plus each boss's **real drops and drop rates**.
 
 ## Still to come
 
-Art, more of the Prototype line (Omega, post-Moon Lord), the Eternia final boss ("The Eternal"), a
-dedicated Sniper subclass, deeper multiplayer support, and a full balance pass.
+More subclasses, more bosses, deeper multiplayer support, and a full balance pass.

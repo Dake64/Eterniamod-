@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-13**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-16**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -37,7 +37,7 @@
       misma estela de copias y el polvo de vanilla. El proyectil del Elementalist no tenía muerte; ya
       la tiene. Los proyectiles de inicio (Apprentice Wand, Arcane Focus, Cursed Apprentice Tome) y el
       Doom Orb, con estela propia. `MagicLooksSourceSmokeTest`. Los DPS de magia no cambian.
-    - **Hecho, sin guardar ni jugar: la última familia (látigos, puños, tajos, invocaciones).** Cinco
+    - **Hecho, sin jugar: la última familia (látigos, puños, tajos, invocaciones)** (commit `ef35269`). Cinco
       látigos que usaban el de otro tienen el suyo (Revenite Lash, Nullsteel Lash, Beastcaller Whip,
       Fusion Lash, Circuit Lash: dibujos en `gen_whips.ps1`, los MISMOS números del que usaban). Los 19
       látigos dejan su estela en la punta y chasquean a su manera (`TipTrail`/`Crack` en
@@ -48,6 +48,20 @@
       no se tocaron. Cuatro pruebas de subclase fijaban el látigo compartido y se actualizaron (la regla
       cambió con D-065). `WhipPunchLooksSourceSmokeTest`. Ningún número cambia.
     - **Con esto, todas las familias de D-065 están hechas.**
+  - **Las guías de #guides, con imágenes (D-066; hecho y guardado, sin publicar).** El dueño decidió
+    el 2026-12-16 publicarlas **junto con la 0.11** (`guides -Yes` va con el anuncio, abajo). El dueño: "que
+    no sea tanto texto porque abruma leer tanto"; aprobó la muestra del Swordsman ("si me gusta
+    asi"). Cada guía pasa de 10-25 mensajes a DOS: un texto corto (`docs/discord-guides/<carta>.md`,
+    unos 1000 caracteres) con la imagen CÓMO SE JUEGA, y la imagen TU EQUIPO con la guía completa
+    adjunta como archivo. Las 26 imágenes (12 subclases + "Start here", que trae el mapa de las 12)
+    salen de `tools/gen_guide_cards.ps1 -Name all`. `tools/discord.ps1 guides` ya publica así: edita
+    cada post en su sitio, sube una imagen solo si cambió y vacía los mensajes viejos que sobran (no
+    borra: lo prohíbe `DiscordToolSourceSmokeTest`). Simulación hecha el 2026-12-13: las 13 guías se
+    editan, con 9 a 25 mensajes viejos vaciados cada una. `docs/progression-guide.md` ("Start
+    here") corregida: el menú P con pestañas (no L/J/K), el Códice en el menú (no N), doce
+    subclases (no dieciocho), los Prototipos nuevos y un "Still to come" sin subclases cerradas.
+    Prueba nueva: `DiscordGuideCardsSourceSmokeTest`. **Sin decidir (del dueño):** si el bot puede
+    borrar sus propios mensajes sobrantes de #guides; mientras tanto se vacían y se quedan.
     - Al terminar: el CHANGELOG de la 0.11, el póster y los posts del Discord se rehacen con los
       proyectiles.
   - Hecho: `build.txt` 0.11; el CHANGELOG en las dos descripciones (Workshop: 7248 de 7900) y en
@@ -62,7 +76,7 @@
     Después, con su sí: `announce -File docs\discord-posts\2026-12-13-0.11-announcement.md -Yes`,
     `post -To mod-news -File docs\discord-posts\2026-12-13-0.11-mod-news.md -Attach
     docs\discord-posts\2026-12-13-0.11-poster.png -Yes` y `guides -Yes` (las tres ya salieron bien en
-    simulación). Luego comprobar la copia del Workshop (SHA) y cambiar la fecha si se sube otro día.
+    simulación; `guides` ya con el formato nuevo de D-066). Luego comprobar la copia del Workshop (SHA) y cambiar la fecha si se sube otro día.
   - **Nada de la 0.11 se ha jugado.** Lo más arriesgado: los Prototipos (ataques, fase 3, muerte, zona
     de golpe, botín) y una partida vieja guardada en una subclase cerrada.
 - **0.9:** subida por el dueño el 2026-12-05 a las 13:53 con
@@ -134,7 +148,14 @@
 
 ## Siguiente paso concreto
 
-**Ahora (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
+**Ahora (2026-12-16):** D-065 terminado y guardado (la última familia, `ef35269`); las guías con
+imágenes (D-066) guardadas y simuladas. El dueño: las guías salen **con la 0.11**. Lo siguiente:
+
+1. rehacer el CHANGELOG de la 0.11, el póster y los posts del Discord con los proyectiles nuevos;
+2. armar el `.tmod` con el juego cerrado y que el dueño lo suba;
+3. con su sí: el anuncio, el post de #mod-news y `guides -Yes` (ver Versiones, arriba).
+
+**Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,
 el botín de jefe (D-059), está hecho y guardado (`0e9ea6c`). Ninguno de los dos jefes nuevos se ha jugado.
 Lo siguiente es, por este orden:
