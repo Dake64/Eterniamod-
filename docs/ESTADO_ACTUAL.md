@@ -4,9 +4,17 @@
 
 ## Versiones
 
-- **Publicada en el Workshop: 0.10** (2026-12-10; comprobada en el Workshop, SHA `FBE8626B…`;
-  anunciada, con las guías y el póster en #mod-news). Lo que sigue de la 0.9 y la 0.10 es historia.
-- **Siguiente: 0.11, EN ESPERA: no se sube hasta que cada arma tenga su propio proyectil (D-065).**
+- **Publicada en el Workshop: 0.11** (subida por el dueño el 2026-12-16 a las 17:13; la copia del
+  Workshop es 0.11, 985 archivos). Steam la dejó **esperando la aprobación de los moderadores**:
+  la página pública seguía ofreciendo el archivo de la 0.10 (2,882 MB; la 0.11 pesa 3,197 MB). El
+  dueño pidió anunciar igual: el anuncio (17:15, pinga a @Release Pings), el post de #mod-news con el
+  póster y las 13 guías con el formato de D-066 salieron el 2026-12-16 (las guías terminaron a las
+  17:38; comprobado en Discord: imágenes y guía completa adjuntas, mensajes viejos vaciados; la
+  edición con archivos funciona). **Falta:** comprobar que Steam la aprobó (la página pública debe
+  ofrecer 3,197 MB) y que la descripción de la página sea la nueva (si no, pegar
+  `description_workshop.txt` a mano).
+- **Anterior: 0.10** (2026-12-10; SHA `FBE8626B…`). Lo que sigue de la 0.9 y la 0.10 es historia.
+- **0.11 (historia de cómo se preparó):**
   El dueño la pidió lista para subir ("ahora quiero que prepares todo eso para la siguiente version pa
   subirla"), y después, al pedir los proyectiles nuevos, eligió "esperar y meterlo en la 0.11".
   - **Proyectiles propios (D-065), por familias, de lo más aburrido a lo menos:**
@@ -158,8 +166,23 @@ imágenes (D-066) guardadas y simuladas. El dueño: las guías salen **con la 0.
 
 1. ~~rehacer el CHANGELOG de la 0.11, el póster y los posts del Discord con los proyectiles
    nuevos~~ (hecho el 2026-12-16);
-2. ~~armar el `.tmod`~~ (hecho el 2026-12-16, la fecha ya dice 2026-12-16) y que el dueño lo suba;
-3. con su sí: el anuncio, el post de #mod-news y `guides -Yes` (ver Versiones, arriba).
+2. ~~armar el `.tmod` y que el dueño lo suba~~ (subido el 2026-12-16, 17:13);
+3. ~~el anuncio, el post de #mod-news y `guides -Yes`~~ (publicados el 2026-12-16; ver Versiones).
+
+**Lo nuevo (2026-12-16): rediseñar las armaduras con Codixel.** El dueño: "pueden mejorar todos los
+sprites"; eligió empezar por **armaduras y accesorios**, con Codixel **dentro de `tools/`** (cada PNG
+sigue saliendo de un script, a 2x2), y pidió "aprender del calamity sus diseños... que se sientan de
+fantasía porque el mod es rpg... las armaduras que se sientan únicas y no solo un molde que cambia
+pocas cosas", y también inspirarse en anime y manhwas. Diagnóstico: las 48 armaduras salen de ~28
+cascos, 13 pecheras y 5 grebas recoloreados (11 sets con la misma capucha, 14 con la misma falda).
+Hecha una **muestra del Soulstone** (solo la primera pose, fuera del juego, en el scratchpad de la
+sesión): cresta de hoja, visera en T con luz del alma, el cristal del logo en la frente, una
+hombrera, tabardo, una V de luz en el pecho, rodilleras que brillan. Al dueño le gustó ("si me
+gusto") pero vio el cuerpo "muy ancho y no queda proporcional": la segunda versión mete cada pieza
+dentro del cuerpo de vanilla (casco sobre la cabeza, pecho en el torso, hombrera más chica), medida
+junto a la armadura de cobre de vanilla. **Espera el sí del dueño** a esa versión; después: generador nuevo en `tools/` con Codixel (decisión D-067), set por set, cada uno
+enseñado antes de entrar al juego; al final, los accesorios de Mago, Ranger e Invocador. Codixel
+necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,
