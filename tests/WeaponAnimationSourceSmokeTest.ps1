@@ -28,7 +28,7 @@ foreach ($needle in @('class WeaponAnimationSystem : ModSystem', 'override void 
 }
 
 $entries = [regex]::Matches($src, '\("(\w+)",\s*(\d+),\s*(\d+)\)')
-if ($entries.Count -lt 221) { throw "WeaponAnimationSystem lists $($entries.Count) items; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists, the 13 shields and the 17 Warrior accessories alone are animated." }
+if ($entries.Count -lt 274) { throw "WeaponAnimationSystem lists $($entries.Count) items; the 21 swords, the 47 firearms, the 21 bows, the 40 magic weapons, the 49 summoner weapons, the 13 fists, the 13 shields and the 70 accessories (17 Warrior, 17 Ranger, 19 Mage, 17 Summoner) alone are animated." }
 
 Add-Type -AssemblyName System.Drawing
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"

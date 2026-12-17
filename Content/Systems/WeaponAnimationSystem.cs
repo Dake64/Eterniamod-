@@ -263,6 +263,62 @@ namespace Eternia.Content.Systems
             ("AdamantCovenant", 4, 8),         // the aura spreads from under the seal
             ("EternalBulwark", 4, 9),          // the three stones light in turn, then all
             ("SoulOfSteel", 4, 7),             // the soul flickers through the crack
+            // The Ranger
+            ("HuntersLens", 4, 8),             // a glint sweeps the lens
+            ("FalconEye", 4, 8),               // the falcon's eye narrows on its mark
+            ("SteadyNerve", 4, 9),             // the Lens glints, the strap's end swings
+            ("HuntmastersScope", 4, 8),        // the reticle's coordinates light along the tube
+            ("HuntCovenant", 4, 8),            // the hawk's wings lift, the gem glints
+            ("RecoilDamper", 4, 6),            // the spring takes the kick and comes back
+            ("HotStreakRig", 4, 8),            // the rounds heat one by one, then all burn
+            ("DeadEyeRegulator", 4, 7),        // the hand sweeps to the red mark
+            ("QuickdrawHolster", 4, 8),        // the revolver's hammer glints, the dial turns
+            ("DuelCovenant", 4, 8),            // a glint runs round the star's points
+            ("CoolantRig", 4, 7),              // bubbles rise in the coolant
+            ("HeatSinkArray", 4, 7),           // the heat climbs the fins and drains
+            ("RefractoryPlating", 4, 8),       // the crack cools from white to red
+            ("ArcCondenser", 4, 5),            // the arc jumps between the terminals
+            ("ReactorCovenant", 4, 7),         // the vents light round the core
+            ("EternalSight", 4, 9),            // the three stones light in turn, then all
+            ("SoulOfTheHunt", 4, 7),           // the soul flickers off the arrowhead
+            // The Mage (the Necromancer's pieces stay still until it opens, D-061)
+            ("StarwellCharm", 4, 8),           // the star twinkles in the well
+            ("SiphonRing", 4, 7),              // motes of mana are drawn into the stone
+            ("OverloadCore", 4, 7),            // the drops orbit the cracking core
+            ("InfinityLoop", 4, 6),            // a light runs round the loop without end
+            ("BoundlessCovenant", 4, 8),       // stars drift in the flask, the mana runs over
+            ("CursedTalisman", 4, 8),          // the curse burns, a wisp rises
+            ("PactSeal", 4, 8),                // the sigil pulses in the wax
+            ("BlightedHeart", 4, 7),           // the heart beats, the blight's veins flare
+            ("Ruinstone", 4, 8),               // the split opens on the curse and closes
+            ("RuinCovenant", 4, 8),            // the void's eye narrows
+            ("BloodCurse", 4, 8),              // blood drips off the nail
+            ("WeakCurse", 4, 10),              // the curse glows faintly in the crack
+            ("AttunementCharm", 4, 8),         // the four element stones light in turn
+            ("ElementalPrism", 4, 6),          // the four rays shimmer out of the prism
+            ("PrimalConvergence", 4, 8),       // each petal brightens in turn
+            ("ElementalNexus", 4, 7),          // the elements orbit the crystals
+            ("PrimordialCovenant", 4, 8),      // the stones light in turn, then all with the spirit
+            ("EternalGrimoire", 4, 9),         // the cover stone turns through the Mage's lights
+            ("SoulOfEmber", 4, 7),             // the soul flickers off the ember
+            // The Summoner (the Necromancer's pieces stay still until it opens, D-061)
+            ("AlphasFang", 4, 8),              // a gleam runs down the fang
+            ("BeastlordsCollar", 4, 8),        // the Fang swings from the ring
+            ("PrimalTotem", 4, 8),             // the totem's eyes flare
+            ("WildheartMantle", 4, 8),         // the hem sways, the clasp's eyes glow
+            ("WildCovenant", 4, 8),            // amber light kindles in the skull's sockets
+            ("CommandersSigil", 4, 8),         // the chevrons light from the bottom up, then all
+            ("LegionStandard", 4, 8),          // the banner waves
+            ("OverclockGovernor", 4, 7),       // the Herald's Horn: its call goes out in rings
+            ("WarlordsBanner", 4, 8),          // the war banner waves
+            ("HostCovenant", 4, 8),            // the halo's echoes rise off it
+            ("CapacitorBank", 4, 6),           // the three cells charge in turn
+            ("FusionCapacitor", 4, 6),         // the fusion core pulses
+            ("ReactivePlating", 4, 7),         // a ripple runs out across the plate
+            ("AssemblyCore", 4, 6),            // the gear turns round the core
+            ("MachineCovenant", 4, 7),         // the drones orbit the core
+            ("EternalCrown", 4, 8),            // the three stones light in turn, then all
+            ("SoulOfThePack", 4, 7),           // the soul flickers up between the toes
         };
 
         public override void PostSetupContent()

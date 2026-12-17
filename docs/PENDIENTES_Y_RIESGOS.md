@@ -14,6 +14,10 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   solo brille lo que es luz; que el efecto de set salga con las tres piezas (y en vanidad) y no
   con dos; que el anillo de aura de los 14 sets de cima no tape la señal de poder de la subclase;
   y en multijugador, que el otro jugador vea los efectos sin tirones.
+- **P2 · Los 70 accesorios con diseño propio (D-063), sin jugar** (Guerrero 2026-12-13; Ranger,
+  Mago e Invocador 2026-12-16). Mirar: que cada uno se mueva (4 fotogramas) en la ranura del
+  inventario y tirado en el suelo, sin verse los cuatro apilados; que se lea a 1x en la ranura; que
+  el tooltip siga siendo el suyo. Las piezas del Necromancer siguen quietas (D-061).
 
 - ~~**P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.**~~ **RESUELTO (2026-12-05):** cargó sin
   errores al publicarla (`client.log`).

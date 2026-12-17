@@ -228,8 +228,7 @@ está en el juego. **Sin guardar y sin jugar.** Lo que cambió con ellas:
   de escarabajo: cúpula, cuerno grueso hacia atrás, ojo compuesto rojo, mandíbula en gancho y nuca
   en punta. Pasa `sprite_check` contra el casco de platino; ya está en el juego.
 Guardado en `1c11f3e` (las 46 restantes + el casco nuevo del Revenite; el dueño: "ya se ve mejor").
-**Después, los efectos de set (D-068; el dueño: "si haz el commit y haz los efectos"), sin guardar
-y sin jugar:**
+**Después, los efectos de set (D-068; el dueño: "si haz el commit y haz los efectos"), sin jugar:**
 - **El brillo:** 35 sets marcan en su `.js` qué colores son luz (`glow`); el generador saca 90
   hojas `_Glow` y `EterniaArmor` las dibuja encima a plena luz (gancho `ModifyEquipTextureDraw`,
   el mismo del set de desarrollador). La galería tiene un panel NIGHT para verlo. Las llamas
@@ -242,9 +241,36 @@ y sin jugar:**
   vanilla, porque esa estela es la señal de poder de las subclases (explicado al dueño).
 - Prueba nueva `ArmorSetLooksSourceSmokeTest`; `ArmorSpriteQualitySourceSmokeTest` ya no cuenta las
   `_Glow` como iconos (la regla cambió).
-Lo siguiente: que el dueño pruebe los efectos en el juego y diga cuáles cambiar; el commit
-(cuando diga que sí); después, los accesorios de Mago, Ranger e Invocador. El CHANGELOG de las armaduras, cuando se abra la siguiente versión. Codixel
-necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
+Guardado en `6271ccb` (el dueño: "si haz el commit y sigue con los accesorios"). Falta que el dueño
+pruebe los efectos en el juego y diga cuáles cambiar. El CHANGELOG de las armaduras, cuando se abra
+la siguiente versión. Codixel necesita Node.js: instalado el 2026-12-16 (v26.15.0,
+`C:\Program Files\nodejs`).
+**Después, los accesorios de las otras tres clases (D-063), sin guardar y sin jugar:** 53 más en
+`tools/gen_accessories.ps1`, cada uno por su nombre y su efecto, con 4 fotogramas, registrados en
+`WeaponAnimationSystem` (274 en la tabla). Ranger (17): monóculo de latón, ojo de halcón,
+brazal de arquero con la Lente, catalejo, halcón dorado, muelle que absorbe el retroceso,
+canana con balas que se calientan una a una, reloj de bolsillo, cartuchera con revólver, estrella
+de duelo, bote de refrigerante, disipador de aletas, placa de cerámica con grieta al rojo,
+condensador con arco, hexágono del reactor, ojo con tres piedras y punta de flecha con el alma.
+Mago (19): pozo con estrella, anillo que absorbe motas, emblema con núcleo y gotas, el infinito
+con una luz que corre, frasco de maná con halo; grillete maldito, pacto con sello de cera, corazón
+con venas de plaga, piedra partida que se abre, ojo del vacío con corona de espinas, corazón
+clavado, ficha de hueso; amuleto de cuatro piedras, prisma, flor de cuatro pétalos, cristales con
+motas, medallón de los elementos; grimorio y carbón con el alma azul. Invocador (17): colmillo,
+collar con el colmillo, tótem, capa con cuello de piel, cráneo con astas; escudo de galones,
+estandarte, cuerno del heraldo (OverclockGovernor), estandarte de guerra, halo con alas; tres
+celdas que se cargan, condensador de fusión, placa hexagonal con onda, engranaje con núcleo,
+rueda dentada con drones; corona de tres piedras y huella de pata con el alma ámbar. Los 17 del
+Guerrero salen idénticos al volver a correr el script. Revisor (fotograma 0 contra Shark Tooth
+Necklace): tamaño bien en los 53; contraste 0,59-0,83 (los del Guerrero, ya aprobados, dan
+0,59-0,89); los únicos otros avisos son motas sueltas (partículas del Siphon Ring), "almohada" en
+dos anillos y el borde de los pétalos que brillan. Compila y pasan las pruebas de arte (16).
+Arreglos tras mirarlos (D-030): el brazal (parecía un tronco), las balas (llamas en un cuenco), la
+empuñadura (un palito), la placa (una pared de ladrillo), la punta de flecha (un pino), el muelle
+comprimido, la cristalería del Nexus, el halo del frasco, el manto (un montón de arena) y el
+cuerno (sus ondas no cabían).
+Lo siguiente: que el dueño vea las galerías (una por clase) y diga cuál rehacer; luego, un commit
+por familia (D-063) cuando diga que sí. Las tres piezas del Necromancer siguen en `gen_items.ps1`.
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,
@@ -386,6 +412,8 @@ todas las armas").
     en los 17; contraste 0,59-0,66, en el medio de los accesorios de vanilla (0,35-0,84).
   - **Siguiente:** Tirador (17), Mago (19, sin los tres del Necromancer) e Invocador (17), y luego
     las armaduras (47 sets, sin LichRegalia), empezando por los gemelos y los cascos sin cara.
+    (2026-12-16: las armaduras se hicieron antes, con Codixel, D-067; los 53 accesorios que
+    faltaban, dibujados el mismo día: ver "Siguiente paso concreto".)
 - **Pendiente de preguntar:** en `gen_items.ps1` quedan sin uso `Shp-GunslingerGun`,
   `$GunslingerGunSizes`, `Shp-Gun` y `Shp-Bow` (ningún objeto los usa ya: solo dibujarían un arma
   NUEVA sin generador propio). ¿Se borran?
