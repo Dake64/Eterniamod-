@@ -205,7 +205,30 @@ partido por una grieta roja que brilla, tachas y placa de cinturón de hueso, do
 caparazón; hombrera con una púa de hueso; muñeca con costura roja y nudillos de hueso; grebas
 con costura roja en la rodilla y punteras de hueso. Sus iconos pasan `sprite_check` contra el
 platino. Espera el sí del dueño.
-Después: set por set, cada uno enseñado antes de entrar al juego; al final, los accesorios de Mago, Ranger e Invocador. Codixel
+Guardado en `13a3b41` (Animite). **Después, las 46 restantes de una vez** (el dueño: "hazlo con
+todas las armaduras no me preguntes, ya cuando la subas todas me muestras, si hay una que no me
+parecio te digo"): cada set tiene su `tools/armor-sets/<set>.js` (la idea, en su cabecera) y ya
+está en el juego. **Sin guardar y sin jugar.** Lo que cambió con ellas:
+- `gen_armor.ps1` quedó con la tabla vacía (el script se queda como registro de las familias; si
+  se corre, avisa y no toca nada). Antes de borrarlo, preguntar al dueño.
+- El kit aprendió: túnicas (`robe: true`, con su falda en el icono), capas (`_Back`, 11 sets), el
+  pelo del jugador en la galería (`hair`; el juego ya lo dibuja en los 13 sets que lo piden) y la
+  espuela pegada al talón (un píxel fuera de la bota se leía como un punto suelto).
+- `SubclassArmorSourceSmokeTest` ya lee los colores y la forma de cada set en su `.js`.
+- Arreglos tras mirarlas: el tricornio del Duelist (se leía como cuernos), contraste de las grebas
+  de 6 sets (medido contra vanilla: 0,37-0,82), la banda del Herald, la cadena del monóculo del
+  Hawkeye y la espuela del Ironchain (quitada).
+- Compila y pasan las 208 pruebas (las 17 de arte, otra vez con los PNG finales).
+- Las galerías (cinco imágenes por familia) se le enseñaron al dueño; si alguna no le gusta, se
+  rehace esa. Notas que se le dieron: la cresta del Sunhawk se lee un poco como pelo crema;
+  Packmaster y Alphahide comparten tonos marrón y hueso, con forma distinta.
+- El dueño las vio y solo rechazó **el casco del Revenite** ("el casco de revenite no me gusto,
+  nomas ese"). Fallos: silueta de cubo, un cuerno como palito en la esquina, "mandíbulas" que eran
+  una tira, un bulto suelto en la nuca y la luz solo arriba. Rehecho el mismo día como un casco
+  de escarabajo: cúpula, cuerno grueso hacia atrás, ojo compuesto rojo, mandíbula en gancho y nuca
+  en punta. Pasa `sprite_check` contra el casco de platino; ya está en el juego.
+Lo siguiente: las que el dueño marque, el commit (cuando diga que sí), y después los accesorios de
+Mago, Ranger e Invocador. El CHANGELOG de las armaduras, cuando se abra la siguiente versión. Codixel
 necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques

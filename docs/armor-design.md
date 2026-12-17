@@ -218,6 +218,11 @@ El nivel se lee por **cantidad de piezas en la silueta**, no por saturación:
 
 ## 4. Los 29 sets
 
+> **Desde el 2026-12-16 (D-067) los 48 sets son su propio dibujo** (`node tools/gen_armor_sets.js`).
+> En las tablas de abajo, salvo Soulstone y Animite, la columna "Piezas" y las semillas de color
+> describen las familias VIEJAS de `gen_armor.ps1` (hoy sin sets). La idea de cada set redibujado
+> está en la cabecera de `tools/armor-sets/<set>.js`.
+
 Cada set parte de **tres semillas** y de ahí se generan sus 15 tonos: principal (6 pasos),
 material secundario (4), acento (3), más contorno y hueco (2). El **material 2** es lo que
 cambió en esta versión: antes era el principal oscurecido — mismo matiz, así que no aportaba

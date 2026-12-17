@@ -15,7 +15,7 @@
 //   - THE LAYOUT: _Head and _Legs are 40x1120 (20 frames of 40x56); _Body is the 360x224
 //     composite sheet (9 columns x 4 rows of 40x56 cells): torso (0,0) (1,0) (0,2) (1,2),
 //     front shoulder (0,1) (0,3), arms in columns 2-8. Icons are the pieces as worn, but
-//     the greaves stand as a pair.
+//     the greaves stand as a pair (a set with robe: true shows its skirt instead).
 //   - THE LIGHT comes from the top left.
 "use strict";
 const fs = require("fs");
@@ -104,6 +104,53 @@ function rows(spec) {
   }
   return c;
 }
+// The same, written from a column: { 5: [3, "o3455o"] } or several pieces { 5: [[1, "oo"], [9, "oAo"]] }
+function art(spec) {
+  const c = canvas();
+  for (const [k, v] of Object.entries(spec)) {
+    const y = Number(k), segs = typeof v[0] === "number" ? [v] : v;
+    for (const [x0, s] of segs) for (let i = 0; i < s.length; i++) {
+      if (s[i] === ".") continue;
+      if (x0 + i < 0 || x0 + i >= W) throw new Error(`row ${y}: "${s}" from column ${x0} leaves the frame`);
+      c[y * W + x0 + i] = s[i];
+    }
+  }
+  return c;
+}
+
+// ---- palettes: a material's ramp from one colour ---------------------------------------------
+// Shadows lean cool (towards blue), lights warm (towards yellow), the way vanilla shades metal;
+// `keys` run dark to light and the given colour sits at `mid` (default: the middle key).
+const hexRgb = (h) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+function rgbHsl([r, g, b]) {
+  r /= 255; g /= 255; b /= 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx === mn) return [0, 0, l];
+  const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h *= 60; if (h < 0) h += 360;
+  return [h, s, l];
+}
+function hslRgb(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return [r, g, b].map((v) => Math.round(Math.min(1, Math.max(0, v + m)) * 255));
+}
+const toward = (h, goal, amt) => { const d = ((goal - h + 540) % 360) - 180; return (h + Math.sign(d) * Math.min(Math.abs(d), amt) + 360) % 360; };
+function ramp(hex, keys, o = {}) {
+  const [h, s, l] = rgbHsl(hexRgb(hex)), n = keys.length, mid = o.mid ?? Math.floor((n - 1) / 2), out = {};
+  const down = mid ? Math.min(o.step ?? 0.11, (l - 0.07) / mid) : 0, up = n - 1 - mid ? Math.min(o.step ?? 0.12, (0.93 - l) / (n - 1 - mid)) : 0;
+  for (let i = 0; i < n; i++) {
+    const k = i - mid;
+    const hh = s < 0.06 ? h : k < 0 ? toward(h, 240, -k * 7) : toward(h, 55, k * 6);
+    const ss = s < 0.06 ? s : Math.min(1, k < 0 ? s + 0.04 * -k : s * (1 - 0.1 * k));
+    out[keys[i]] = hslRgb(hh, ss, k < 0 ? l + k * down : l + k * up);
+  }
+  return out;
+}
+// the outline of a set: its main colour taken almost to black, a little cooler
+function ink(hex, l = 0.08) { const [h, s] = rgbHsl(hexRgb(hex)); return hslRgb(toward(h, 240, 15), Math.min(0.6, s * 0.7 + 0.1), l); }
+
 function shift(c, dx, dy) {
   const o = canvas();
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (c[y * W + x] && at(x + dx, y + dy) >= 0) o[at(x + dx, y + dy)] = c[y * W + x];
@@ -198,6 +245,107 @@ function legBase(m, copperLum) {
   return { c, inner, box: box(m), legs };
 }
 
+// A key or [lit, body, shade] tones, resolved for one pixel of a region.
+const tone = (t, c, region, x, y) => (typeof t === "string" ? t : light(c, region, x, y, t));
+const frontOf = (pts) => (pts.length ? pts.reduce((a, p) => (p[0] > a[0] ? p : a)) : null);
+const backOf = (pts) => (pts.length ? pts.reduce((a, p) => (p[0] < a[0] ? p : a)) : null);
+
+// Greaves as a list of choices instead of a painter (the sets after Soulstone and Animite):
+//   shin, boot, thigh      tones (a key or [lit, body, shade]); boot covers the last `bootRows`
+//                          rows (default 2), thigh the first `thighRows` (default 1)
+//   knee, toe, heel        a key on each leg's front pixel of its knee row / front and back of
+//                          its last row; kneeRow "top" (row 1 of the leg, default) or "mid"
+//   shinLine               a key down the front of each shin, from under the knee to the boot
+//   stripes                { every, at, key }: wrapped bands across the shin
+//   spur                   a key on the heel corner of the back foot (on the boot's edge: one pixel
+//                          outside it read as a stray dot, 2026-12-16)
+//   extra(c, info)         anything else, on the finished frame
+function greaves(m, copperLum, o) {
+  const { c, inner, box: b, legs: each } = legBase(m, copperLum);
+  const bootRows = o.bootRows ?? 2, thighRows = o.thighRows ?? 1, bootFrom = b.y1 - bootRows + 1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = at(x, y);
+    if (!inner[i]) continue;
+    let t = o.shin;
+    if (o.boot && y >= bootFrom) t = o.boot;
+    else if (o.thigh && y < b.y0 + thighRows) t = o.thigh;
+    else if (o.stripes && (y - b.y0) % o.stripes.every === (o.stripes.at ?? 1)) t = o.stripes.key;
+    c[i] = tone(t, c, inner, x, y);
+  }
+  for (const leg of each) {
+    const top = Math.min(...leg.map((p) => p[1])), bottom = Math.max(...leg.map((p) => p[1]));
+    const row = (yy) => leg.filter((p) => p[1] === yy);
+    if (o.toe) { const p = frontOf(row(bottom)); if (p) c[at(p[0], p[1])] = o.toe; }
+    if (o.heel) { const p = backOf(row(bottom)); if (p) c[at(p[0], p[1])] = o.heel; }
+    if (bottom - top < 2) continue;
+    const kneeY = o.kneeRow === "mid" ? top + Math.floor((bottom - top) / 2) : top + 1;
+    if (o.knee) { const p = frontOf(row(kneeY)); if (p) c[at(p[0], p[1])] = o.knee; }
+    if (o.shinLine) for (let yy = kneeY + 1; yy < Math.min(bottom, bootFrom); yy++) { const p = frontOf(row(yy)); if (p) c[at(p[0], p[1])] = o.shinLine; }
+  }
+  if (o.spur) { let lx = W; for (let x = 0; x < W; x++) if (has(m, x, b.y1)) { lx = x; break; } if (lx < W) c[at(lx, b.y1)] = o.spur; }
+  if (o.extra) o.extra(c, { inner, box: b, legs: each, bootFrom });
+  return c;
+}
+
+// A robe's skirt: every row of the legs filled from its leftmost to its rightmost pixel, so it
+// covers both legs; the last row stays the feet.
+//   cloth, hem, waist, feet   tones; hem covers `hemRows` rows above the feet (default 1)
+//   centre                    a key down the front opening (column `centreX`, default 10)
+//   extra(c, info)            anything else
+function robeLegs(m, copperLum, o) {
+  const b = box(m), sk = new Uint8Array(W * H), c = canvas(), inner = new Uint8Array(W * H);
+  for (let y = b.y0; y < b.y1; y++) {
+    let lo = W, hi = -1;
+    for (let x = 0; x < W; x++) if (has(m, x, y)) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+    for (let x = lo; x <= hi; x++) sk[at(x, y)] = 1;
+  }
+  for (let x = 0; x < W; x++) if (has(m, x, b.y1)) sk[at(x, b.y1)] = 1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (!has(sk, x, y)) continue; if (edge(sk, x, y)) c[at(x, y)] = "o"; else inner[at(x, y)] = 1; }
+  const hemRows = o.hemRows ?? 1;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!inner[at(x, y)]) continue;
+    let t = o.cloth;
+    if (y === b.y1 && o.feet) t = o.feet;
+    else if (o.hem && y >= b.y1 - hemRows) t = o.hem;
+    else if (o.waist && y === b.y0 + 1) t = o.waist;
+    c[at(x, y)] = tone(t, c, inner, x, y);
+  }
+  if (o.centre) { const cx = o.centreX ?? 10; for (let y = b.y0 + 2; y < b.y1 - hemRows; y++) if (inner[at(cx, y)]) c[at(cx, y)] = o.centre; }
+  if (o.extra) o.extra(c, { inner, skirt: sk, box: b });
+  return c;
+}
+
+// A cape (the body's _Back sheet): it hangs off the back of the torso, widens to the hem and
+// sways with the walk (gen_armor.ps1's DrawCape: the same rows, lean and sway table).
+//   top, bottom, x0, x1, flare   its shape (defaults 13, 24, 2, 7, 2)
+//   cloth, collar, hem, fold     tones / keys; fold is a key down column 4 (the fold of the cloth)
+//   cut(x, y, t)                 true removes a pixel (a ragged hem); t = 0 at the collar .. 1
+//   extra(c, info)               anything else
+const SWAY = [0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1, 0, 0, 1];
+function cape(f, o) {
+  const top = o.top ?? 13, bottom = o.bottom ?? 24, x0 = o.x0 ?? 2, x1 = o.x1 ?? 7, flare = o.flare ?? 2, dy = bob(f);
+  const sway = f === 5 ? -2 : f >= 6 ? SWAY[(f - 6) % 14] : 0;
+  const m = new Uint8Array(W * H), lean = new Int8Array(H);
+  for (let y = top; y <= bottom; y++) {
+    const t = (y - top) / (bottom - top), l = Math.round(sway * t);
+    lean[Math.min(H - 1, Math.max(0, y + dy))] = l;
+    for (let x = x0 - Math.floor(t * flare) + l; x <= x1 + l; x++) if (at(x, y + dy) >= 0 && !(o.cut && o.cut(x - l, y, t))) m[at(x, y + dy)] = 1;
+  }
+  const c = canvas(), inner = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (!has(m, x, y)) continue; if (edge(m, x, y)) c[at(x, y)] = "o"; else inner[at(x, y)] = 1; }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (!inner[at(x, y)]) continue;
+    const yy = y - dy;
+    let t = o.cloth;
+    if (o.collar && yy <= top + 1) t = o.collar;
+    else if (o.hem && yy >= bottom - (o.hemRows ?? 1)) t = o.hem;
+    c[at(x, y)] = tone(t, c, inner, x, y);
+    if (o.fold && x - lean[y] === 4 && yy > top + 1 && yy < bottom - 1) c[at(x, y)] = o.fold;
+  }
+  if (o.extra) o.extra(c, { inner, dy, lean, top, bottom });
+  return c;
+}
+
 // Frame bob follows the player's own head: frames 7-9 and 14-16 sit one art pixel higher.
 const bob = (f) => ((f >= 7 && f <= 9) || (f >= 14 && f <= 16) ? -1 : 0);
 
@@ -234,6 +382,14 @@ const PAIR = (() => {
   for (let y = 0; y < span.length; y++) for (const x0 of [0, 7]) for (let x = x0 + span[y][0]; x <= x0 + span[y][1]; x++) m[y * W + x] = 1;
   return m;
 })();
+// A robe's leggings icon: the skirt flaring to the hem, the feet under it (a set with robe: true).
+const ROBE = (() => {
+  const m = new Uint8Array(W * H);
+  const span = [[2, 9], [2, 9], [1, 10], [1, 10], [1, 10], [0, 11], [0, 11], [0, 11], [0, 11]];
+  for (let y = 0; y < span.length; y++) for (let x = span[y][0]; x <= span[y][1]; x++) m[y * W + x] = 1;
+  for (const x of [1, 2, 3, 8, 9, 10]) m[span.length * W + x] = 1;
+  return m;
+})();
 const NO_LUM = new Float32Array(W * H).fill(-1);
 
 // Builds the three sheets and three icons of one set. The set draws; this places.
@@ -267,12 +423,23 @@ function build(set) {
     frames.legs.push(c);
     blit(legs, c, 0, f * 56, set.palette);
   }
+  // a cape, when the set wears one: the body's _Back sheet, 20 frames like the legs
+  let back = null;
+  if (set.cape) {
+    back = new P.Buf(40, 1120);
+    frames.cape = [];
+    for (let f = 0; f < 20; f++) {
+      const c = set.cape(f);
+      frames.cape.push(c);
+      blit(back, c, 0, f * 56, set.palette);
+    }
+  }
   // icons: the pieces as worn in frame 0 (the chest with its back arm, front arm and shoulder)
   const chestWorn = over(frames.cells["8,0"], frames.cells["0,0"], frames.cells["2,0"], frames.cells["0,1"]);
   return {
-    head, body, legs, frames,
-    icons: { head: icon(frames.head[0], set.palette), body: icon(chestWorn, set.palette), legs: icon(set.legs(PAIR, NO_LUM, -1), set.palette) },
+    head, body, legs, back, frames,
+    icons: { head: icon(frames.head[0], set.palette), body: icon(chestWorn, set.palette), legs: icon(set.legs(set.robe ? ROBE : PAIR, NO_LUM, -1), set.palette) },
   };
 }
 
-module.exports = { P, W, H, VANILLA, ensureVanilla, sheet, mask, lum, pixels, at, has, union, count, box, edge, canvas, rows, shift, over, light, stampTorso, limb, legBase, bob, rgb, blit, icon, build, TORSO_CELLS, SHOULDER_CELLS, ARM_CELLS };
+module.exports = { P, W, H, VANILLA, ensureVanilla, sheet, mask, lum, pixels, at, has, union, count, box, edge, canvas, rows, art, ramp, ink, hexRgb, shift, over, light, tone, stampTorso, limb, legBase, greaves, robeLegs, cape, bob, rgb, blit, icon, build, TORSO_CELLS, SHOULDER_CELLS, ARM_CELLS };

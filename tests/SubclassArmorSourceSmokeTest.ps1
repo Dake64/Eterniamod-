@@ -72,8 +72,31 @@ foreach ($gate in @("IsActiveInfinityMage", "IsActiveCursedMage", "IsActiveEleme
 # piece families AND are painted apart: a different hue (when both have one), a different
 # saturation or lightness, or accents of a different hue. Three greys with different shapes
 # read as one set; one shape in three colours reads as one set.
+# Since 2026-12-16 (D-067) every set is drawn as ITSELF in tools/armor-sets/<set>.js: its helm,
+# chest and legs are its own drawing, so it shares no family with any other set (own:<Set>), and
+# its paint is the main and accent it exports. What a set wears is written in its file's header,
+# and the checks below read that header (Wears). A set still in gen_armor.ps1 keeps its families.
 $gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_armor.ps1")
+$ownSets = @{}
+foreach ($f in Get-ChildItem -Path (Join-Path $repoRoot "tools\armor-sets") -Filter "*.js") {
+    $src = Get-Content -Raw $f.FullName
+    $n = [regex]::Match($src, 'name:\s*"([A-Za-z]+)"')
+    if ($n.Success) { $ownSets[$n.Groups[1].Value] = $src }
+}
+function OwnDrawing($name) { if ($ownSets.ContainsKey($name)) { $ownSets[$name] } else { $null } }
+function Wears($name, $words, $msg) {
+    $own = OwnDrawing $name
+    if (-not $own) { throw "$name is not drawn as its own set in tools/armor-sets (D-067). $msg" }
+    $head = ($own -split "`n" | Where-Object { $_ -match '^\s*//' }) -join "`n"
+    if ($head -notmatch $words) { throw $msg }
+}
 function SetRow($name) {
+    $own = OwnDrawing $name
+    if ($own) {
+        $mm = [regex]::Match($own, 'main:\s*"([0-9A-Fa-f]{6})",\s*accent:\s*"([0-9A-Fa-f]{6})"')
+        if (-not $mm.Success) { throw "tools/armor-sets: $name must export its main and accent colours." }
+        return @{ Name = $name; Helm = "own:$name"; Chest = "own:$name"; Legs = "own:$name"; Main = $mm.Groups[1].Value; Accent = $mm.Groups[2].Value }
+    }
     $m = [regex]::Match($gen, "@\{n='$name';[^\n]*helm='([^']*)';\s*hopt='([^']*)';\s*chest='([^']*)';(?:\s*ctorso='[^']*';)?\s*legs='([^']*)';\s*m='([0-9A-Fa-f]{6})';[^\n]*a='([0-9A-Fa-f]{6})'")
     if (-not $m.Success) { throw "tools/gen_armor.ps1 has no set row for $name." }
     @{ Name = $name; Helm = $m.Groups[1].Value + "/" + $m.Groups[2].Value; Chest = $m.Groups[3].Value; Legs = $m.Groups[4].Value; Main = $m.Groups[5].Value; Accent = $m.Groups[6].Value }
@@ -179,12 +202,11 @@ foreach ($name in $warriorSets) {
 $rampart = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\RampartSet.cs")
 foreach ($piece in @("RampartHelm", "RampartChest", "RampartGreaves")) {
     if ($rampart -notmatch "class $piece\s*:\s*WarriorArmor") { throw "The Rampart set is missing $piece." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run node tools\gen_armor_sets.js." }
 }
 if ($rampart -notmatch 'guardian\.AccBastionDurationMult \*= 1\.25f;' -or $rampart -notmatch 'guardian\.AccRetaliationRadiusMult \*= 1\.25f;' -or $rampart -notmatch 'guardian\.AccGuardGainMult \*= 1\.2f;') { throw "Rampart's set bonus: the Bastion holds 25% longer, the Retaliation reaches 25% further, Guard builds 20% faster." }
 if ($rampart -notmatch 'AddIngredient\(ItemID\.BeetleHusk, 6\)' -or $rampart -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Rampart is forged after Golem, from Beetle Husks and Nullsteel, like Titanfist and Carnifex." }
-if ($gen -notmatch "@\{n='Rampart';[^\n]*helm='greathelm';\s*hopt='cross';") { throw "Rampart wears the bucket helm (greathelm/cross) in the generator's table." }
-if ($gen -notmatch [regex]::Escape("'cross'  { Fill `$g 6 (4+`$dy) 14 (4+`$dy) 'B';")) { throw "The greathelm's cross option draws the wider rim that gives Rampart its own silhouette." }
+Wears "Rampart" "bucket helm crowned with battlements" "Rampart wears the bucket helm crowned with battlements, a rim wider than its crown: its own silhouette."
 
 # The Mage's wardrobe, like the Warrior's: no two sets share a helm (family + option).
 $mageSets = @("Emberweave", "Everflow", "Prismatic", "Blightweave", "LichRegalia", "Manaweave", "Boundless", "Ritualist", "Hexbinder", "Ruinsworn", "Attuner", "Quintessence")
@@ -204,7 +226,7 @@ $boundless = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\Boundles
 foreach ($piece in @(@{ Src = $manaweave; Name = "ManaweaveHat" }, @{ Src = $manaweave; Name = "ManaweaveRobe" }, @{ Src = $manaweave; Name = "ManaweaveLeggings" },
                      @{ Src = $boundless; Name = "BoundlessCrown" }, @{ Src = $boundless; Name = "BoundlessRobe" }, @{ Src = $boundless; Name = "BoundlessLeggings" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Infinity Mage's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Manaweave"; Src = $manaweave }, @{ Name = "Boundless"; Src = $boundless })) {
     if ($set.Src -notmatch 'if \(!mage\.IsActiveInfinityMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Infinity Mage before it touches the loop." }
@@ -213,8 +235,8 @@ if ($manaweave -notmatch 'mage\.AccOverflowGainMult \*= 1\.20f;' -or $manaweave 
 if ($boundless -notmatch 'mage\.AccOverloadDurationMult \*= 1\.25f;' -or $boundless -notmatch 'mage\.AccOverloadPower \+= 0\.10f;' -or $boundless -notmatch 'mage\.AccOverloadKeep \+= 0\.25f;') { throw "Boundless is the Overload: 25% longer, 10% harder, a quarter more of the well kept." }
 if ($manaweave -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Manaweave's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }
 if ($boundless -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $boundless -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Boundless is forged after Golem, from Spectre and Nullsteel, the rung of Rampart and Carnifex." }
-if ($gen -notmatch "@\{n='Manaweave';[^\n]*helm='wizardhat';" -or $gen -notmatch "    'wizardhat' \{") { throw "Manaweave wears the wizard hat (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Boundless';[^\n]*helm='diadem';\s*hopt='halo';" -or $gen -notmatch 'if \(\$opt -eq ''halo''\)') { throw "Boundless wears the diadem under a halo (diadem/halo in the generator)." }
+Wears "Manaweave" "wizard" "Manaweave wears the wizard's hat."
+Wears "Boundless" "ring of light" "Boundless wears a circlet under a floating ring of light (its halo)."
 
 # The Cursed Mage's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
 # the mechanic's own hooks, gated on being the subclass. Hexbinder is the CLIMB (the Corruption
@@ -227,7 +249,7 @@ $ruinsworn = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\Ruinswor
 foreach ($piece in @(@{ Src = $hexbinder; Name = "HexbinderHat" }, @{ Src = $hexbinder; Name = "HexbinderRobe" }, @{ Src = $hexbinder; Name = "HexbinderLeggings" },
                      @{ Src = $ruinsworn; Name = "RuinswornHood" }, @{ Src = $ruinsworn; Name = "RuinswornRobe" }, @{ Src = $ruinsworn; Name = "RuinswornLeggings" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Cursed Mage's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Hexbinder"; Src = $hexbinder }, @{ Name = "Blightweave"; Src = $blightweave }, @{ Name = "Ruinsworn"; Src = $ruinsworn })) {
     if ($set.Src -notmatch 'if \(!cursed\.IsActiveCursedMage\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Cursed Mage before it touches the loop." }
@@ -239,21 +261,21 @@ if ($hexbinder -notmatch 'cursed\.AccRegrowSpeed \+= 0\.20f;' -or $hexbinder -no
 $ritualist = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\RitualistSet.cs")
 foreach ($piece in @("RitualistHood", "RitualistRobe", "RitualistLeggings")) {
     if ($ritualist -notmatch "class $piece\s*:\s*MageArmor") { throw "The Ritualist set is missing $piece." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$piece.png"))) { throw "$piece has no icon; run node tools\gen_armor_sets.js." }
 }
 if ($ritualist -notmatch 'if \(!cursed\.EnergyUnlocked\)\s*\{\s*return;\s*\}\s*cursed\.AccEnergyRegen \+= 2;\s*cursed\.RitualShadowflame = true;') { throw "Ritualist: with the Cursed Energy, +2 of it a second and Shadowflame on every curse spell." }
 foreach ($forge in @('AddRecipeGroup\("EterniaEvilBar", \d+\)', 'AddRecipeGroup\("EterniaEvilScale", \d+\)', 'AddTile\(TileID\.Anvils\)')) {
     if ([regex]::Matches($ritualist, $forge).Count -ne 3) { throw "Each Ritualist piece is forged before the Wall from either evil's bars and scales at an anvil, like the curse weapons of the same stretch." }
 }
 if ($ritualist -match 'CurseSpeed|CurseHealing|CurseLife|CurseDefense|statLifeMax2 -=') { throw "Ritualist has no price: the curses are the accessories' (the owner's choice)." }
-if ($gen -notmatch "@\{n='Ritualist';[^\n]*helm='deephood';\s*hopt='veil';" -or $gen -notmatch "'veil'\s+\{ Rows \`$m") { throw "Ritualist wears the veiled hood (deephood/veil), an option that changes the silhouette." }
+Wears "Ritualist" "veil" "Ritualist wears the hood whose veil hangs past the chin, a silhouette of its own."
 if ($blightweave -notmatch 'cursed\.BaseCorruption \+= 40;' -or $blightweave -notmatch 'cursed\.AccCollapseHeadroom \+= 10;') { throw "Blightweave is the edge: +40 worn Corruption, and the Collapse line 10 higher." }
 if ($ruinsworn -notmatch 'cursed\.AccBurstPower \+= 0\.15f;' -or $ruinsworn -notmatch 'cursed\.AccBurstDuration \+= 0\.15f;' -or $ruinsworn -notmatch 'cursed\.AccBurstRefund \+= 20;') { throw "Ruinsworn is the Burst: its power 15% stronger and 15% longer, 20 more energy back." }
 if ($hexbinder -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = true;') { throw "Hexbinder's head is a HAT: vanilla draws the hair under a hat's brim (DrawHatHair)." }
 if ($hexbinder -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Hexbinder is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's rung." }
 if ($ruinsworn -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $ruinsworn -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Ruinsworn is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Rampart." }
-if ($gen -notmatch "@\{n='Hexbinder';[^\n]*helm='witchhat';" -or $gen -notmatch "    'witchhat' \{") { throw "Hexbinder wears the witch's hat (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Ruinsworn';[^\n]*helm='deephood';\s*hopt='horns';" -or $gen -notmatch "        'horns'     \{") { throw "Ruinsworn wears the horned cowl (deephood/horns in the generator)." }
+Wears "Hexbinder" "witch" "Hexbinder wears the witch's hat."
+Wears "Ruinsworn" "horns" "Ruinsworn wears the cowl the horns have grown through."
 
 # The Elementalist's ladder (2026-09-24): each rung reaches a DIFFERENT part of the loop through
 # the mechanic's own hooks, gated on being the subclass. Attuner is the ELEMENTAL LINK (every cast
@@ -267,7 +289,7 @@ $quintessence = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\Quint
 foreach ($piece in @(@{ Src = $attuner; Name = "AttunerWrap" }, @{ Src = $attuner; Name = "AttunerMantle" }, @{ Src = $attuner; Name = "AttunerLeggings" },
                      @{ Src = $quintessence; Name = "QuintessenceCrown" }, @{ Src = $quintessence; Name = "QuintessenceRobe" }, @{ Src = $quintessence; Name = "QuintessenceLeggings" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*MageArmor") { throw "The Elementalist's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Attuner"; Src = $attuner }, @{ Name = "Prismatic"; Src = $prismatic }, @{ Name = "Quintessence"; Src = $quintessence })) {
     if ($set.Src -notmatch 'if \(!elem\.IsActiveElementalist\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Elementalist before it touches the loop." }
@@ -279,22 +301,19 @@ if ($attuner -notmatch 'ArmorIDs\.Head\.Sets\.DrawHatHair\[Item\.headSlot\] = tr
 if ($quintessence -notmatch 'ArmorIDs\.Head\.Sets\.DrawFullHair\[Item\.headSlot\] = true;') { throw "Quintessence's head is a CROWN: the whole hair shows under it (DrawFullHair)." }
 if ($attuner -notmatch 'AddRecipeGroup\("EterniaAdamantite", 10\)') { throw "Attuner is forged from the first bars the Wall opens (Adamantite/Titanium), Manaweave's and Hexbinder's rung." }
 if ($quintessence -notmatch 'AddIngredient\(ItemID\.SpectreBar, 8\)' -or $quintessence -notmatch 'AddIngredient<NullsteelBar>\(8\)') { throw "Quintessence is forged after Golem, from Spectre and Nullsteel, the rung of Boundless and Ruinsworn." }
-if ($gen -notmatch "@\{n='Attuner';[^\n]*helm='turban';" -or $gen -notmatch "    'turban' \{") { throw "Attuner wears the wrapped headcloth (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Quintessence';[^\n]*helm='elementcrown';" -or $gen -notmatch "    'elementcrown' \{") { throw "Quintessence wears the crown of the four (a family of its own in the generator)." }
-$crown = [regex]::Match($gen, "    'elementcrown' \{[\s\S]+?\n    \}").Value
-foreach ($tone in @("E0", "E1", "E2", "E3")) {
-    if ($crown -notmatch "'$tone'") { throw "The crown of the four must carry every element's crystal (tone $tone)." }
-}
-if ($crown -match "'E4'") { throw "The crown carries four elements since 2026-10-01: no fifth crystal." }
-# The crystals are the elements' own colours: the palette's tones and ElementalAttunement.ColorOf agree.
+Wears "Attuner" "headcloth" "Attuner wears the wrapped headcloth."
+Wears "Quintessence" "crystals" "Quintessence wears the circlet set with the four elements' crystals."
+# The crown carries the four elements (no fifth since 2026-10-01), each crystal in the element's own
+# colour: quintessence.js's palette and ElementalAttunement.ColorOf agree, and its HELM uses all four.
+$quint = OwnDrawing "Quintessence"
+$crown = [regex]::Match($quint, 'const HELM = K\.art\(\{[\s\S]+?\n\}\);').Value
 $numbers = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\ElementalAttunement.cs")
-$tones = [regex]::Match($gen, "E0=\(C '([0-9A-F]{6})'\); E1=\(C '([0-9A-F]{6})'\); E2=\(C '([0-9A-F]{6})'\); E3=\(C '([0-9A-F]{6})'\)")
-if (-not $tones.Success) { throw "gen_armor's palette must carry the four element tones E0-E3." }
-$elements = @("Fire", "Water", "Wind", "Earth")
-for ($i = 0; $i -lt 4; $i++) {
-    $hex = $tones.Groups[$i + 1].Value
-    $rgb = "{0}, {1}, {2}" -f [Convert]::ToInt32($hex.Substring(0, 2), 16), [Convert]::ToInt32($hex.Substring(2, 2), 16), [Convert]::ToInt32($hex.Substring(4, 2), 16)
-    if ($numbers -notmatch ([regex]::Escape($elements[$i]) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The crown's $($elements[$i]) crystal ($hex) is not the colour ElementalAttunement.ColorOf gives $($elements[$i])." }
+foreach ($el in @(@{ Name = "Fire"; Key = "f" }, @{ Name = "Water"; Key = "w" }, @{ Name = "Wind"; Key = "g" }, @{ Name = "Earth"; Key = "e" })) {
+    $tone = [regex]::Match($quint, "\b$($el.Key): \[(\d+), (\d+), (\d+)\]")
+    if (-not $tone.Success) { throw "quintessence.js's palette must carry the $($el.Name) crystal (key $($el.Key))." }
+    $rgb = "{0}, {1}, {2}" -f $tone.Groups[1].Value, $tone.Groups[2].Value, $tone.Groups[3].Value
+    if ($numbers -notmatch ([regex]::Escape($el.Name) + " => new Color\(" + [regex]::Escape($rgb) + "\)")) { throw "The crown's $($el.Name) crystal ($rgb) is not the colour ElementalAttunement.ColorOf gives $($el.Name)." }
+    if ($crown -notmatch ('"[^"]*' + $el.Key + '[^"]*"')) { throw "The crown of the four must carry the $($el.Name) crystal (key $($el.Key)) in its HELM." }
 }
 
 # The Ranger's wardrobe, like the Warrior's and the Mage's: no two sets share a helm (family + option).
@@ -318,7 +337,7 @@ $sunhawk = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Armor\SunhawkSet
 foreach ($piece in @(@{ Src = $stalker; Name = "StalkerCap" }, @{ Src = $stalker; Name = "StalkerJerkin" }, @{ Src = $stalker; Name = "StalkerLeggings" },
                      @{ Src = $sunhawk; Name = "SunhawkHelm" }, @{ Src = $sunhawk; Name = "SunhawkCuirass" }, @{ Src = $sunhawk; Name = "SunhawkGreaves" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*RangerArmor") { throw "The Archer's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Stalker"; Src = $stalker }, @{ Name = "Hawkeye Garb"; Src = $hawkeye }, @{ Name = "Sunhawk"; Src = $sunhawk })) {
     if ($set.Src -notmatch 'if \(!archer\.IsActiveArcher\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being an Archer before it touches the hunt." }
@@ -340,10 +359,10 @@ if ([regex]::Matches($stalker, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Cou
 if ([regex]::Matches($sunhawk, 'AddIngredient\(ItemID\.ShroomiteBar, \d+\)').Count -ne 3 -or [regex]::Matches($sunhawk, 'AddIngredient<NullsteelBar>\(\d+\)').Count -ne 3) {
     throw "Sunhawk is forged after Golem, from Shroomite (the Ranger's bar) and Nullsteel, the rung of Quintessence and Ruinsworn."
 }
-if ($gen -notmatch "@\{n='Stalker';[^\n]*helm='huntercap';" -or $gen -notmatch "    'huntercap' \{") { throw "Stalker wears the hunter's cap (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Sunhawk';[^\n]*helm='hawkhelm';" -or $gen -notmatch "    'hawkhelm' \{") { throw "Sunhawk wears the raptor's helm (a family of its own in the generator)." }
+Wears "Stalker" "hunter's cap" "Stalker wears the hunter's cap with the long red feather."
+Wears "Sunhawk" "beak" "Sunhawk wears the raptor's helm with its golden beak."
 foreach ($cape in @("HawkeyeGarbChest", "SunhawkCuirass")) {
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($cape)_Back.png"))) { throw "$cape wears a cloak: its _Back sheet is missing; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($cape)_Back.png"))) { throw "$cape wears a cloak: its _Back sheet is missing; run node tools\gen_armor_sets.js." }
 }
 
 # The Beast Tamer's ladder (2026-12-08, step 7 of D-053): each rung reaches a DIFFERENT part of
@@ -358,7 +377,7 @@ foreach ($piece in @(@{ Src = $wild; Name = "WildstalkerHood" }, @{ Src = $wild;
                      @{ Src = $alpha; Name = "AlphahideHood" }, @{ Src = $alpha; Name = "AlphahideChest" }, @{ Src = $alpha; Name = "AlphahideGreaves" },
                      @{ Src = $prime; Name = "PrimevalSkull" }, @{ Src = $prime; Name = "PrimevalPlate" }, @{ Src = $prime; Name = "PrimevalGreaves" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*SummonerArmor") { throw "The Beast Tamer's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Wildstalker"; Src = $wild }, @{ Name = "Alphahide"; Src = $alpha }, @{ Name = "Primeval"; Src = $prime })) {
     if ($set.Src -notmatch 'if \(!tamer\.IsActiveBeastTamer\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Beast Tamer before it touches the hunt." }
@@ -378,8 +397,8 @@ if ($prime -notmatch 'player\.maxMinions \+= 2;' -or $prime -notmatch 'tamer\.Ac
 if ([regex]::Matches($wild, 'AddIngredient<GriffinFeather>\(\d+\)').Count -ne 3 -or [regex]::Matches($wild, 'AddIngredient\(ItemID\.SoulofNight, \d+\)').Count -ne 3) { throw "The Wildstalker is sewn early in hardmode: leather, Souls of Night and griffin feathers." }
 if ([regex]::Matches($alpha, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Count -ne 3 -or [regex]::Matches($alpha, 'AddIngredient<ManticoreSpine>\(\d+\)').Count -ne 3) { throw "The Alphahide comes after the mechanical bosses: chlorophyte and manticore spines (no more Spooky Wood)." }
 if ([regex]::Matches($prime, 'AddIngredient\(ItemID\.BeetleHusk, \d+\)').Count -ne 3 -or [regex]::Matches($prime, 'AddIngredient<HydraScale>\(\d+\)').Count -ne 3) { throw "The Primeval comes after Golem: Beetle Husks and hydra scales." }
-if ($gen -notmatch "@\{n='Wildstalker';[^\n]*helm='deephood';\s*hopt='ears';" -or $gen -notmatch "'ears'\s+\{ Rows \`$m") { throw "The Wildstalker wears a hood with the wolf's ears still on (a deephood option that changes the silhouette)." }
-if ($gen -notmatch "@\{n='Primeval';[^\n]*helm='beastskull';\s*hopt='antlers';" -or $gen -notmatch "opt -eq 'antlers'") { throw "The Primeval wears the beast skull crowned with antlers." }
+Wears "Wildstalker" "ears" "The Wildstalker wears a wolf pelt as a hood, the wolf's ears still on."
+Wears "Primeval" "antlers" "The Primeval wears the beast skull crowned with antlers."
 
 # The Tech Summoner's ladder (2026-12-10, step 6 of D-054): each rung reaches a DIFFERENT part of
 # ASSEMBLE, gated on being the subclass. The Salvager is the SCRAP (the bar fills faster, the
@@ -393,7 +412,7 @@ foreach ($piece in @(@{ Src = $salv; Name = "SalvagerMask" }, @{ Src = $salv; Na
                      @{ Src = $exo; Name = "ExoframeHelm" }, @{ Src = $exo; Name = "ExoframeChest" }, @{ Src = $exo; Name = "ExoframeGreaves" },
                      @{ Src = $dread; Name = "DreadnoughtHelm" }, @{ Src = $dread; Name = "DreadnoughtChassis" }, @{ Src = $dread; Name = "DreadnoughtGreaves" })) {
     if ($piece.Src -notmatch "class $($piece.Name)\s*:\s*SummonerArmor") { throw "The Tech Summoner's ladder is missing $($piece.Name)." }
-    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run tools\gen_armor.ps1." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Armor\$($piece.Name).png"))) { throw "$($piece.Name) has no icon; run node tools\gen_armor_sets.js." }
 }
 foreach ($set in @(@{ Name = "Salvager"; Src = $salv }, @{ Name = "Exoframe"; Src = $exo }, @{ Name = "Dreadnought"; Src = $dread })) {
     if ($set.Src -notmatch 'if \(!tech\.IsActiveTechSummoner\(\)\)\s*\{\s*return;') { throw "The $($set.Name) set bonus must gate on being a Tech Summoner before it touches ASSEMBLE." }
@@ -417,8 +436,8 @@ if ($dread -notmatch 'player\.maxMinions \+= 2;' -or $dread -notmatch 'tech\.Acc
 if ([regex]::Matches($salv, 'AddRecipeGroup\("EterniaAdamantite", \d+\)').Count -ne 3 -or [regex]::Matches($salv, 'AddIngredient<DamagedCircuit>\(\d+\)').Count -ne 3) { throw "The Salvager is forged early in hardmode: the first bars the Wall opens and damaged circuits." }
 if ([regex]::Matches($exo, 'AddIngredient\(ItemID\.ChlorophyteBar, \d+\)').Count -ne 3) { throw "The Exoframe comes after the mechanical bosses: chlorophyte." }
 if ([regex]::Matches($dread, 'AddIngredient\(ItemID\.BeetleHusk, \d+\)').Count -ne 3 -or [regex]::Matches($dread, 'AddIngredient<NullsteelBar>\(\d+\)').Count -ne 3) { throw "The Dreadnought comes after Golem: Beetle Husks and Nullsteel." }
-if ($gen -notmatch "@\{n='Salvager';[^\n]*helm='weldmask';" -or $gen -notmatch "    'weldmask' \{") { throw "The Salvager wears the welder's mask (a family of its own in the generator)." }
-if ($gen -notmatch "@\{n='Dreadnought';[^\n]*helm='mechhead';" -or $gen -notmatch "    'mechhead' \{") { throw "The Dreadnought wears the machine's head (a family of its own in the generator)." }
+Wears "Salvager" "welder's mask" "The Salvager wears the welder's mask flipped down."
+Wears "Dreadnought" "box" "The Dreadnought wears the war machine's box head with one red eye."
 
 Write-Host "Subclass armor source smoke test passed."
 

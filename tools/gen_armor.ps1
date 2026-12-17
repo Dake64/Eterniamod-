@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 Add-Type -AssemblyName System.Drawing
 
-# tools/gen_armor.ps1 -- the 48 armour sets ON THE PLAYER, at Terraria's pixel scale.
+# tools/gen_armor.ps1 -- the armour sets ON THE PLAYER as FAMILIES, at Terraria's pixel scale (retired).
 #
 # What this replaces (2026-09-11):
 #   - helmets: the 40x40 INVENTORY ICON blitted into every frame of the head sheet, at 1x --
@@ -15,9 +15,11 @@ Add-Type -AssemblyName System.Drawing
 # game's own pose masks (tools/vanilla-masks.ps1). Four sets also get a _Back cape. The
 # inventory icons are the pieces AS WORN, cropped from frame 0, the way vanilla's are.
 #
-# Since 2026-12-16 the sets are moving, one by one, to tools/gen_armor_sets.js, where each set
-# is its own codixel drawing instead of a family recoloured (D-067). A set lives in ONE of the
-# two scripts: Soulstone and Animite have left this table.
+# Since 2026-12-16 every set is drawn by tools/gen_armor_sets.js, each its own codixel drawing in
+# tools/armor-sets/<set>.js instead of a family recoloured (D-067). A set lives in ONE of the two
+# scripts, and all 48 have left this table: it is empty, and running this script draws nothing.
+# The families below stay as the record of how the sets were drawn from 2026-09-11 to 2026-12-16
+# (tests/SpriteLightSourceSmokeTest.ps1 still reads their palette).
 #
 # The sets keep their identities from docs/armor-design.md: the same seven palette seeds
 # per set and the same family per piece (greathelm, deephood, chitin, robeflow, tassets...),
@@ -40,56 +42,7 @@ Initialize-VanillaMasks $repoRoot
 #                 tatters cape rig duster coilrig
 # legs families:  tassets spurred wraps techgreaves robehem
 $sets = @(
- @{n='Revenite';     hc='ReveniteHelm';     cc='ReveniteChest';     lc='ReveniteGreaves';     helm='greathelm';  hopt='fin';     chest='chitin';        legs='tassets';     m='2E6A44';k='1A4028';b='A89878';s='0C1C12';h='6ABE84';a='C43838';o='061008'},
- @{n='Wraithite';    hc='WraithiteHelm';    cc='WraithiteChest';    lc='WraithiteGreaves';    helm='deephood';   hopt='tail';    chest='cape';   ctorso='plate';  legs='wraps';       m='7A2030';k='4A0E1A';b='B8AC90';s='240408';h='C4505E';a='F0A0AC';o='16040A'},
- @{n='Nullsteel';    hc='NullsteelHelm';    cc='NullsteelChest';    lc='NullsteelGreaves';    helm='wingedhelm'; hopt='';        chest='corearmor';     legs='techgreaves'; m='3A2A58';k='241A3A';b='9A7A3A';s='0E0818';h='7A5EB0';a='B060FF';o='0A0614'},
- @{n='Aetherium';    hc='AetheriumHelm';    cc='AetheriumChest';    lc='AetheriumGreaves';    helm='crownhelm';  hopt='';        chest='corearmor';     legs='techgreaves'; m='4A8AC8';k='2A5A94';b='C8B268';s='12283F';h='9AD0F8';a='F0F4FF';o='081420'},
-
- @{n='Steelbound';   hc='SteelboundHelm';   cc='SteelboundChest';   lc='SteelboundGreaves';   helm='greathelm';  hopt='rivets';  chest='bracedplate';   legs='tassets';     m='8A5030';k='5A3018';b='4A3524';s='2A1408';h='C08050';a='D8A030';o='180A04'},
- @{n='Ironknuckle';  hc='IronknuckleHelm';  cc='IronknuckleChest';  lc='IronknuckleGreaves';  helm='diadem';     hopt='band';    chest='chitin';        legs='wraps';       m='4E5A70';k='323A4A';b='9A6A3C';s='1C2030';h='8A98B4';a='FF9A30';o='10141C'},
- @{n='Wardplate';    hc='WardplateHelm';    cc='WardplateChest';    lc='WardplateGreaves';    helm='greathelm';  hopt='tall';    chest='corearmor';     legs='spurred';     m='4A6E9A';k='2E4668';b='8A6A2E';s='141F30';h='8AB0D8';a='E8D070';o='0A1018'},
- @{n='Ironchain';    hc='IronchainHelm';    cc='IronchainChest';    lc='IronchainGreaves';    helm='coif';       hopt='';        chest='chainmail';     legs='spurred';     m='5A4E48';k='36302C';b='8A3A2A';s='1C1814';h='9A8E86';a='E03848';o='0E0C0A'},
- @{n='Titanfist';    hc='TitanfistHelm';    cc='TitanfistChest';    lc='TitanfistGreaves';    helm='flamecrest'; hopt='';        chest='pauldronplate'; legs='techgreaves'; m='4A4060';k='2C2640';b='D0A848';s='16121E';h='8C82AC';a='FFD060';o='0A0812'},
- @{n='Hemocarnage';  hc='HemocarnageHelm';  cc='HemocarnageChest';  lc='HemocarnageGreaves';  helm='demonhorn';  hopt='';        chest='chitin';        legs='spurred';     m='8A1420';k='5A0810';b='B0A488';s='260406';h='D0303E';a='FF6070';o='140204'},
- @{n='Gorewrought';  hc='GorewroughtHelm';  cc='GorewroughtChest';  lc='GorewroughtGreaves';  helm='greathelm';  hopt='plume';   chest='bracedplate';   legs='tassets';     m='6E1A34';k='42101E';b='D8C4A0';s='1E0610';h='A8405E';a='F0C050';o='10020A'},
- @{n='Carnifex';     hc='CarnifexHood';     cc='CarnifexPlate';     lc='CarnifexGreaves';     helm='deephood';   hopt='ironmask';chest='cape';   ctorso='plate';  legs='tassets';     m='463C48';k='2C2434';b='7A0C18';s='161018';h='847896';a='FF2038';o='060406'},   # 2026-12-05: lifted off the outline (m was 2E262E): the set read as a black smear, contrast 0.32
- @{n='AegisBulwark'; hc='AegisBulwarkHelm'; cc='AegisBulwarkChest'; lc='AegisBulwarkGreaves'; helm='wingedhelm'; hopt='';        chest='aegis';         legs='tassets';     m='C8A24A';k='8A6A20';b='24406A';s='40300A';h='F8E0A0';a='6ED0F0';o='241A04'},
- @{n='Rampart';      hc='RampartHelm';      cc='RampartChest';      lc='RampartGreaves';      helm='greathelm';  hopt='cross';   chest='pauldronplate'; legs='spurred';     m='3A3F4A';k='22262E';b='8A9AB0';s='101216';h='6C7484';a='96C8FF';o='08090C'},
-
- @{n='Emberweave';   hc='EmberweaveHood';   cc='EmberweaveRobe';    lc='EmberweaveLeggings';  helm='deephood';   hopt='peak';        chest='robeflow';      legs='robehem';     m='A03412';k='6A1E08';b='3A3038';s='280A04';h='E87A20';a='FFD060';o='180602'},
- @{n='Manaweave';    hc='ManaweaveHat';     cc='ManaweaveRobe';     lc='ManaweaveLeggings';   helm='wizardhat';  hopt='';        chest='robeflow';      legs='robehem';     m='4A3A8A';k='2E2260';b='C8C0E0';s='140E30';h='7A68C0';a='FFD070';o='0A0818'},
- @{n='Everflow';     hc='EverflowCrown';    cc='EverflowRobe';      lc='EverflowLeggings';    helm='diadem';     hopt='';        chest='mantle';        legs='robehem';     m='2E7A8A';k='185060';b='B8C0B0';s='0A2028';h='6EC0D0';a='A8F0FF';o='061418'},
- @{n='Boundless';    hc='BoundlessCrown';   cc='BoundlessRobe';     lc='BoundlessLeggings';   helm='diadem';     hopt='halo';    chest='cape';   ctorso='robe';   legs='robehem';     m='6A80E0';k='3E50B0';b='F0ECFF';s='1A2258';h='A8B8FF';a='C8D4FF';o='0A0E22'},
- @{n='Attuner';      hc='AttunerWrap';      cc='AttunerMantle';     lc='AttunerLeggings';     helm='turban';     hopt='';        chest='mantle';        legs='robehem';     m='B8864A';k='7A5428';b='E8DCC0';s='2E1E0C';h='E0B878';a='3AC0E8';o='160E04'},
- @{n='Prismatic';    hc='PrismaticHood';    cc='PrismaticRobe';     lc='PrismaticLeggings';   helm='deephood';   hopt='wide';        chest='robeflow';      legs='robehem';     m='C8C0E8';k='8A80B0';b='6A4A9A';s='3E3860';h='FFFFFF';a='E060C0';o='1A1830'},
- @{n='Quintessence'; hc='QuintessenceCrown'; cc='QuintessenceRobe'; lc='QuintessenceLeggings'; helm='elementcrown'; hopt='';  chest='cape';   ctorso='robe';   legs='robehem';     m='1C2A5E';k='101838';b='D09A30';s='080C1E';h='4A5CA0';a='F4F0FF';o='04061A'},
- @{n='Ritualist';    hc='RitualistHood';    cc='RitualistRobe';     lc='RitualistLeggings';   helm='deephood';   hopt='veil';    chest='mantle';        legs='robehem';     m='3A3440';k='24202A';b='C8B898';s='100C14';h='6A6078';a='B070F0';o='08060A'},
- @{n='Hexbinder';    hc='HexbinderHat';     cc='HexbinderRobe';     lc='HexbinderLeggings';   helm='witchhat';   hopt='';        chest='robeflow';      legs='robehem';     m='3E2458';k='26143A';b='8A7040';s='120A1C';h='6A4A90';a='D060F0';o='0A0612'},
- @{n='Blightweave';  hc='BlightweaveHood';  cc='BlightweaveRobe';   lc='BlightweaveLeggings'; helm='deephood';   hopt='tatty';        chest='tatters';       legs='robehem';     m='4A6A28';k='2E4416';b='8A8460';s='121C08';h='8AB050';a='C8FF60';o='0A1204'},
- @{n='Ruinsworn';    hc='RuinswornHood';    cc='RuinswornRobe';     lc='RuinswornLeggings';   helm='deephood';   hopt='horns';   chest='cape';   ctorso='robe';   legs='robehem';     m='3A1020';k='220810';b='D8C8B0';s='14040A';h='7A2A40';a='B060FF';o='0A0206'},
- @{n='LichRegalia';  hc='LichRegaliaHood';  cc='LichRegaliaRobe';   lc='LichRegaliaLeggings'; helm='deephood';   hopt='crownpeak';        chest='cape';   ctorso='robe';   legs='robehem';     m='2A2440';k='181428';b='BCB49C';s='0A0814';h='5A5080';a='60E8D0';o='060410'},
-
- @{n='HuntersGarb';  hc='HuntersGarbHood';  cc='HuntersGarbChest';  lc='HuntersGarbLeggings'; helm='deephood';   hopt='feather'; chest='rig';           legs='wraps';       m='6A5432';k='46351C';b='6A6A3A';s='20180C';h='A0885C';a='8A9A48';o='120C06'},
- @{n='Stalker';      hc='StalkerCap';       cc='StalkerJerkin';     lc='StalkerLeggings';     helm='huntercap';  hopt='';        chest='chitin';        legs='spurred';     m='4A4A52';k='2E2E36';b='6A4A30';s='16161C';h='7E7E8A';a='D83A3A';o='0A0A0E'},
- @{n='HawkeyeGarb';  hc='HawkeyeGarbHood';  cc='HawkeyeGarbChest';  lc='HawkeyeGarbLeggings'; helm='deephood';   hopt='lens';    chest='cape';   ctorso='rig';    legs='wraps';       m='3A6A4A';k='24462E';b='8A6A44';s='0E1E14';h='72B088';a='E8C040';o='061008'},
- @{n='Sunhawk';      hc='SunhawkHelm';      cc='SunhawkCuirass';    lc='SunhawkGreaves';      helm='hawkhelm';   hopt='';        chest='cape';   ctorso='plate';  legs='tassets';     m='A86A2E';k='6E4418';b='E8DCC0';s='2A1A08';h='E0A860';a='FFB040';o='140A02'},
- @{n='Duelist';      hc='DuelistTricorne';  cc='DuelistCoat';       lc='DuelistBoots';        helm='tricorne';   hopt='';        chest='tatters';       legs='wraps';       m='7A1A2A';k='4E0E1A';b='C8C8D0';s='1A0408';h='A83A4A';a='F0F0F8';o='0E0206'},
- @{n='GunslingerRig';hc='GunslingerRigHelm';cc='GunslingerRigChest';lc='GunslingerRigGreaves';helm='brimhat';    hopt='';        chest='duster';        legs='spurred';     m='4A4038';k='302820';b='A07A30';s='161210';h='847264';a='FF9030';o='0C0A08'},
- @{n='Marshal';      hc='MarshalHat';       cc='MarshalDuster';     lc='MarshalSpurs';        helm='marshalhat'; hopt='';        chest='cape';   ctorso='rig';    legs='spurred';     m='D8CDB0';k='A89A78';b='C89A30';s='3A3020';h='F4ECD8';a='FFD050';o='1A140A'},
- @{n='ReactorSuit';  hc='ReactorSuitHelm';  cc='ReactorSuitChest';  lc='ReactorSuitGreaves';  helm='optic';      hopt='antenna'; chest='corearmor';     legs='techgreaves'; m='2A4A5A';k='183038';b='7A8A94';s='0A1618';h='5A98B0';a='50FFC8';o='040C10'},
- @{n='Coilwright';   hc='CoilwrightGoggles';cc='CoilwrightHarness'; lc='CoilwrightBoots';     helm='goggles';    hopt='';        chest='coilrig';       legs='wraps';       m='6A4A30';k='44301C';b='C87038';s='1E140A';h='9A7450';a='48D8F0';o='100A04'},
- @{n='FusionExo';    hc='FusionExoHelm';    cc='FusionExoPlate';    lc='FusionExoGreaves';    helm='fusionhelm'; hopt='';        chest='pauldronplate'; legs='tassets';     m='C8CCD6';k='8E94A2';b='4A505C';s='2A2E36';h='F0F2F8';a='FF7030';o='16181E'},
-
- @{n='Packmaster';   hc='PackmasterHood';   cc='PackmasterChest';   lc='PackmasterLeggings';  helm='beastskull'; hopt='horn';    chest='cape';   ctorso='rig';    legs='wraps';       m='7A6A4A';k='50442E';b='C0B492';s='262014';h='B0A078';a='C05030';o='140F08'},
- @{n='Wildstalker';  hc='WildstalkerHood';  cc='WildstalkerCoat';   lc='WildstalkerBoots';    helm='deephood';   hopt='ears';    chest='tatters';       legs='spurred';     m='4E5A3A';k='323A24';b='8A8A84';s='141A0E';h='7E8A5C';a='D04A2A';o='0A0E06'},   # the Beast Tamer's first rung (2026-12-08): a wolf pelt worn as a hood, its ears still on, red eyes in the shadow
- @{n='Alphahide';    hc='AlphahideHood';    cc='AlphahideChest';    lc='AlphahideGreaves';    helm='beastskull'; hopt='tusks';   chest='chitin';        legs='wraps';       m='6A4030';k='44281C';b='BCAC88';s='1E120C';h='A0704E';a='E8B040';o='100A06'},
- @{n='Primeval';     hc='PrimevalSkull';    cc='PrimevalPlate';     lc='PrimevalGreaves';     helm='beastskull'; hopt='antlers'; chest='pauldronplate'; legs='tassets';     m='2E6A5A';k='1A4238';b='D8C890';s='0A1E18';h='5AA890';a='60F0B0';o='06120E'},   # the Beast Tamer's last rung (2026-12-08): the skull crowned with antlers, its socket lit green, jade plate
- @{n='Herald';       hc='HeraldCap';        cc='HeraldMantle';      lc='HeraldBoots';         helm='heraldcap';  hopt='';        chest='mantle';        legs='wraps';       m='2E4A86';k='1C2E5A';b='D8C8A0';s='0C1630';h='5A7AC0';a='F0D060';o='080E1E'},
- @{n='LegionRegalia';hc='LegionRegaliaHood';cc='LegionRegaliaChest';lc='LegionRegaliaLeggings';helm='ritualmask';hopt='';        chest='cape';   ctorso='robe';   legs='robehem';     m='4A2A6A';k='2E1844';b='A88C40';s='140A1E';h='8A5EB0';a='F0C040';o='0A0612'},
- @{n='Ascendant';    hc='AscendantCrown';   cc='AscendantRobe';     lc='AscendantLeggings';   helm='sunburst';   hopt='';        chest='robeflow';      legs='robehem';     m='E8E0D0';k='B0A48A';b='D0A040';s='4A4030';h='FFFFFF';a='FFE890';o='1E1A12'},
- @{n='Salvager';     hc='SalvagerMask';     cc='SalvagerRig';       lc='SalvagerBoots';       helm='weldmask';   hopt='';        chest='rig';           legs='wraps';       m='C89A28';k='8A6414';b='5A4636';s='2A1E06';h='F0CC60';a='58D0FF';o='140E04'},   # the Tech Summoner's first rung (2026-12-10): a welder's mask flipped down, hazard yellow and scorched, the arc's blue in its lens, a soot-leather rig
- @{n='Exoframe';     hc='ExoframeHelm';     cc='ExoframeChest';     lc='ExoframeGreaves';     helm='optic';      hopt='visor';   chest='chitin';        legs='techgreaves'; m='2A5A54';k='183A36';b='A8B49C';s='0A1A18';h='60A89E';a='A0FF60';o='041210'},
- @{n='Dreadnought';  hc='DreadnoughtHelm';  cc='DreadnoughtChassis';lc='DreadnoughtGreaves';  helm='mechhead';   hopt='';        chest='pauldronplate'; legs='tassets';     m='3C4458';k='262C3C';b='A8B0BC';s='0E1018';h='7480A0';a='FF4A3A';o='080A10'}    # the Tech Summoner's last rung (2026-12-10): a war machine's box head, one red eye in a dark slot, gunmetal plate
+  # empty since 2026-12-16: all 48 sets are drawn as themselves by tools/gen_armor_sets.js (D-067)
 )
 
 # ---- palette: the set's seven seeds become the tones the families paint with ----------------
@@ -561,6 +514,7 @@ function CropIcon($src,$sx,$sy,$sw,$sh,$path){
   $icon.Save($path,[System.Drawing.Imaging.ImageFormat]::Png); $icon.Dispose()
 }
 
+if ($sets.Count -eq 0) { Write-Host "No sets left in this table: they are drawn by tools/gen_armor_sets.js (D-067)."; return }
 $previews = @()
 foreach ($sd in $sets) {
   $pal = BuildPalette $sd

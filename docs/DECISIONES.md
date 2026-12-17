@@ -501,8 +501,12 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     grebas de pie, no una tira. `--preview` dibuja una hoja de poses y un GIF caminando.
   - **Un set vive en un solo script:** el que pasa al nuevo sale de la tabla de `gen_armor.ps1`
     (lo vigila `ArmorEquipTextureSourceSmokeTest`). Se hace set por set y cada uno se enseña al
-    dueño antes de entrar al juego. Los primeros, el Soulstone y el Animite (2026-12-16); al final, los
-    accesorios de Mago, Ranger e Invocador. Amplía el punto de las armaduras de D-063.
+    dueño antes de entrar al juego. Los primeros, el Soulstone y el Animite (2026-12-16); los 46
+    restantes, el mismo día y de una vez, porque el dueño lo pidió así ("hazlo con todas las
+    armaduras no me preguntes, ya cuando la subas todas me muestras"). La tabla de `gen_armor.ps1`
+    quedó vacía; el script se queda como registro de las familias viejas. La idea de cada set está
+    en la cabecera de su `tools/armor-sets/<set>.js`. Falta: los accesorios de Mago, Ranger e
+    Invocador. Amplía el punto de las armaduras de D-063.
 
   *Por qué:* el dueño: "quiero que se sientan que los sprites son de fantasia porque el mod es rpg
   asi como las armaduras que se sientan unicas y no solo un molde que cambia pocas cosas",
