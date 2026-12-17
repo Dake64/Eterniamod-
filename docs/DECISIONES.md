@@ -501,7 +501,7 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     grebas de pie, no una tira. `--preview` dibuja una hoja de poses y un GIF caminando.
   - **Un set vive en un solo script:** el que pasa al nuevo sale de la tabla de `gen_armor.ps1`
     (lo vigila `ArmorEquipTextureSourceSmokeTest`). Se hace set por set y cada uno se enseña al
-    dueño antes de entrar al juego. El primero, el Soulstone (2026-12-16); al final, los
+    dueño antes de entrar al juego. Los primeros, el Soulstone y el Animite (2026-12-16); al final, los
     accesorios de Mago, Ranger e Invocador. Amplía el punto de las armaduras de D-063.
 
   *Por qué:* el dueño: "quiero que se sientan que los sprites son de fantasia porque el mod es rpg

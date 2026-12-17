@@ -194,11 +194,17 @@ guardar y sin jugar.** Compila y pasan las 208 pruebas; `gen_armor.ps1` se volvi
 no cambió ningún otro archivo). El kit ya trae lo que comparten los sets (`stampTorso`, `limb`,
 `legBase`) y `--file <x.js> --out <dir>` dibuja un concepto de fuera del repo sin tocar el juego.
 El CHANGELOG para jugadores queda para cuando se abra la siguiente versión (se anuncia antes).
-**Siguiente set, en concepto (fuera del repo, en el scratchpad): el Animite**, un legionario de
-latón: gálea abierta con penacho de marfil a rayas que cae por la espalda como una coleta,
-banda de marfil con una runa en la frente, coraza con runa de marfil, cinturón y pteruges de
-cuero, hombrera de láminas, brazales de latón con banda de marfil, grebas de latón con rodilla
-pulida y botas de cuero. Sus iconos pasan `sprite_check` contra el oro. Espera el sí del dueño.
+Guardado en `7dc1545` (Soulstone + generador + Codixel). **El Animite, metido al juego** (el
+dueño: "si haz el commit y mete el animite al juego"; sin guardar y sin jugar): un legionario de
+latón (gálea abierta con penacho de marfil a rayas que cae como coleta, banda con runa, coraza
+con runa de marfil, pteruges de cuero, hombrera de láminas, brazales con banda de marfil, grebas
+con rodilla pulida), `tools/armor-sets/animite.js`, fuera de `gen_armor.ps1`; compila y pasan las
+208 pruebas. **Siguiente set, en concepto (scratchpad): el Revenite**, un caparazón verde: casco
+cerrado con un cuerno de hueso hacia delante, rendija roja, mandíbulas de hueso y gola; pecho
+partido por una grieta roja que brilla, tachas y placa de cinturón de hueso, dos faldones de
+caparazón; hombrera con una púa de hueso; muñeca con costura roja y nudillos de hueso; grebas
+con costura roja en la rodilla y punteras de hueso. Sus iconos pasan `sprite_check` contra el
+platino. Espera el sí del dueño.
 Después: set por set, cada uno enseñado antes de entrar al juego; al final, los accesorios de Mago, Ranger e Invocador. Codixel
 necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
 

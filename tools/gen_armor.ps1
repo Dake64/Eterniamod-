@@ -17,7 +17,7 @@ Add-Type -AssemblyName System.Drawing
 #
 # Since 2026-12-16 the sets are moving, one by one, to tools/gen_armor_sets.js, where each set
 # is its own codixel drawing instead of a family recoloured (D-067). A set lives in ONE of the
-# two scripts: Soulstone has left this table.
+# two scripts: Soulstone and Animite have left this table.
 #
 # The sets keep their identities from docs/armor-design.md: the same seven palette seeds
 # per set and the same family per piece (greathelm, deephood, chitin, robeflow, tassets...),
@@ -40,7 +40,6 @@ Initialize-VanillaMasks $repoRoot
 #                 tatters cape rig duster coilrig
 # legs families:  tassets spurred wraps techgreaves robehem
 $sets = @(
- @{n='Animite';      hc='AnimiteHelm';      cc='AnimiteChest';      lc='AnimiteGreaves';      helm='wingedhelm'; hopt='';        chest='pauldronplate'; legs='spurred';     m='C0902E';k='8A6418';b='4A3524';s='4A3408';h='F0C86A';a='E8E0C0';o='241A06'},
  @{n='Revenite';     hc='ReveniteHelm';     cc='ReveniteChest';     lc='ReveniteGreaves';     helm='greathelm';  hopt='fin';     chest='chitin';        legs='tassets';     m='2E6A44';k='1A4028';b='A89878';s='0C1C12';h='6ABE84';a='C43838';o='061008'},
  @{n='Wraithite';    hc='WraithiteHelm';    cc='WraithiteChest';    lc='WraithiteGreaves';    helm='deephood';   hopt='tail';    chest='cape';   ctorso='plate';  legs='wraps';       m='7A2030';k='4A0E1A';b='B8AC90';s='240408';h='C4505E';a='F0A0AC';o='16040A'},
  @{n='Nullsteel';    hc='NullsteelHelm';    cc='NullsteelChest';    lc='NullsteelGreaves';    helm='wingedhelm'; hopt='';        chest='corearmor';     legs='techgreaves'; m='3A2A58';k='241A3A';b='9A7A3A';s='0E0818';h='7A5EB0';a='B060FF';o='0A0614'},
