@@ -511,6 +511,24 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* el dueño: "quiero que se sientan que los sprites son de fantasia porque el mod es rpg
   asi como las armaduras que se sientan unicas y no solo un molde que cambia pocas cosas",
   "tambien inspirate con cosas de anime y manwhas"; eligió Codixel "dentro de tools/".
+- **D-068** · 2026-12-16 · **Las armaduras brillan y cada set completo tiene su toque visual.**
+  - **El brillo:** lo que el dibujo de un set llama luz (visores, ojos, grietas, runas, cristales;
+    nunca el oro ni el metal pulido) se marca en su `.js` (`glow: "RQ"`) y sale sola en hojas
+    `_Glow`; `EterniaArmor` las dibuja encima a plena luz, así que siguen viéndose en una cueva.
+    35 sets brillan; 13 no tienen nada de luz en su dibujo (Duelist, Marshal, Steelbound...).
+  - **El set completo:** cada set tiene un efecto propio y pequeño (motas, brasas, gotas, humo,
+    destellos, hojas, esporas, chispas, un arco eléctrico, nieve, burbujas, un halo, rayos...) en
+    sus colores, y algo de luz si brilla. Una sola tabla: `Content/Systems/ArmorSetLooks.cs`.
+    Sigue el ASPECTO, como vanilla: cuenta lo que se ve, ranuras de vanidad incluidas.
+  - **La cima de cada escalera** (14 sets) lanza además un anillo de aura cada 2,5 s, en vez de la
+    estela o el contorno de vanilla que se había propuesto: esos ya son la señal de poder de las
+    subclases (Puertas, Burst, Overload, Bastión) y con la mejor armadura dejarían de notarse. Si
+    el dueño prefiere la estela, se cambia en la tabla. Lo vigila `ArmorSetLooksSourceSmokeTest`.
+
+  *Por qué:* el dueño preguntó "las armaduras tiene efectos visuales cuando tiene el set
+  completo?" (no tenían ninguno) y dijo "si ... haz los efectos" a: partes que brillan, un toque
+  por set y algo más para los sets de final. Un power-up se nota en los números, el cuerpo y el
+  golpe (`PROYECTO.md`); las armaduras solo cumplían lo de los números.
 
 ## Técnica
 

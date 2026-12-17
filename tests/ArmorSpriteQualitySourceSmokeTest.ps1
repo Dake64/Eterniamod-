@@ -27,7 +27,8 @@ $MIN_MEDIAN_TONES = 6
 $MIN_MEDIAN_FAMILIES = 2
 $MAX_SATURATION = 90
 
-$icons = Get-ChildItem -Path $armorDir -Filter "*.png" | Where-Object { $_.Name -notmatch '_(Head|Body|Legs|Back)\.png$' }
+# The _Glow sheets (2026-12-16) are lit overlays drawn over a worn piece, not icons.
+$icons = Get-ChildItem -Path $armorDir -Filter "*.png" | Where-Object { $_.Name -notmatch '_(Head|Body|Legs|Back)(_Glow)?\.png$' }
 if ($icons.Count -ne 144) { throw "Expected 144 armour icons (48 sets x 3 pieces; the Salvager and the Dreadnought joined on 2026-12-10); found $($icons.Count)." }
 
 $allTones = New-Object System.Collections.ArrayList

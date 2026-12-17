@@ -61,6 +61,7 @@ module.exports = {
   helmItem: "DreadnoughtHelm", bodyItem: "DreadnoughtChassis", legsItem: "DreadnoughtGreaves",
   main: "3C4458", accent: "FF4A3A",
   palette,
+  glow: "R", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

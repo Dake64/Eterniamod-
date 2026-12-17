@@ -8,6 +8,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P2 · Las 48 armaduras redibujadas (D-067) y sus efectos (D-068), sin jugar (2026-12-16).** Mirar:
+  que cada pieza siga al cuerpo en todas las poses; que el brillo (`_Glow`) quede justo encima en
+  cabeza, torso, brazos, hombros, piernas y capa, también con un tinte; que en una cueva oscura
+  solo brille lo que es luz; que el efecto de set salga con las tres piezas (y en vanidad) y no
+  con dos; que el anillo de aura de los 14 sets de cima no tape la señal de poder de la subclase;
+  y en multijugador, que el otro jugador vea los efectos sin tirones.
+
 - ~~**P1 · Cargar la 0.9 con tModLoader 2026.10.3.1.**~~ **RESUELTO (2026-12-05):** cargó sin
   errores al publicarla (`client.log`).
 - **P1 · Lo nuevo de la 0.9, ya publicado y sin jugar:** topes de nivel, el Despertar a nivel 20,

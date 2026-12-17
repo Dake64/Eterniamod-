@@ -1,6 +1,12 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+
+using Eternia.Content.Systems;
 
 namespace Eternia.Content.Items.Armor
 {
@@ -63,6 +69,28 @@ namespace Eternia.Content.Items.Armor
             {
                 ArmorIDs.Legs.Sets.HidesBottomSkin[Item.legSlot] = true;
             }
+        }
+
+        // THE GLOW (2026-12-16): a piece whose drawing has light (ArmorGlow) gets its _Glow sheet
+        // drawn right after it, same frame and place, white so the world's light does not dim it.
+        // The game calls this for every layer the piece is drawn in (the head; the torso, both arms
+        // and both shoulders; the legs; the cape), so the light follows every pose. Afterimages
+        // (drawInfo.shadow) skip it, as vanilla glow masks do; a dye still tints it.
+        public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
+        {
+            Texture2D glow = ArmorGlow.For(equipTexture);
+
+            if (glow == null || drawInfo.shadow != 0f)
+            {
+                return true;
+            }
+
+            DrawData lit = drawData;
+            lit.texture = glow;
+            lit.color = Color.White * (drawData.color.A / 255f);
+            drawInfo.DrawDataCache.Add(drawData);
+            drawInfo.DrawDataCache.Add(lit);
+            return false;
         }
 
         protected void SetArmorDefaults(int defense, int rare, int valueSilver)

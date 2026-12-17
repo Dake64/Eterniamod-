@@ -61,6 +61,7 @@ module.exports = {
   helmItem: "AegisBulwarkHelm", bodyItem: "AegisBulwarkChest", legsItem: "AegisBulwarkGreaves",
   main: "C8A24A", accent: "6ED0F0",
   palette,
+  glow: "cCW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

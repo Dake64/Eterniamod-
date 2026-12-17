@@ -434,10 +434,29 @@ function build(set) {
       blit(back, c, 0, f * 56, set.palette);
     }
   }
+  // THE GLOW (2026-12-16): the keys a set calls light (`glow: "RQ"`: visors, eyes, seams, runes,
+  // crystals; never gold or polished metal) written alone on sheets laid out like the piece's
+  // own. EterniaArmor draws each over its piece at full brightness, in every layer the game draws
+  // the piece in, so the light keeps shining in the dark. A sheet with nothing lit is left out.
+  const glow = {};
+  if (set.glow) {
+    const shines = (k) => k && set.glow.includes(k);
+    const lit = (c) => c.map((k) => (shines(k) ? k : ""));
+    const any = (cs) => cs.some((c) => c.some(shines));
+    const sheetOf = (cs, w) => { const b = new P.Buf(w, 1120); cs.forEach((c, f) => blit(b, lit(c), 0, f * 56, set.palette)); return b; };
+    if (any(frames.head)) glow.head = sheetOf(frames.head, 40);
+    if (any(frames.legs)) glow.legs = sheetOf(frames.legs, 40);
+    if (frames.cape && any(frames.cape)) glow.back = sheetOf(frames.cape, 40);
+    const cells = Object.entries(frames.cells);
+    if (any(cells.map(([, c]) => c))) {
+      glow.body = new P.Buf(360, 224);
+      for (const [key, c] of cells) { const [cx, cy] = key.split(",").map(Number); blit(glow.body, lit(c), cx * 40, cy * 56, set.palette); }
+    }
+  }
   // icons: the pieces as worn in frame 0 (the chest with its back arm, front arm and shoulder)
   const chestWorn = over(frames.cells["8,0"], frames.cells["0,0"], frames.cells["2,0"], frames.cells["0,1"]);
   return {
-    head, body, legs, back, frames,
+    head, body, legs, back, frames, glow,
     icons: { head: icon(frames.head[0], set.palette), body: icon(chestWorn, set.palette), legs: icon(set.legs(set.robe ? ROBE : PAIR, NO_LUM, -1), set.palette) },
   };
 }

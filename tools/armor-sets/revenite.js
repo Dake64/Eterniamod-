@@ -70,6 +70,7 @@ module.exports = {
   helmItem: "ReveniteHelm", bodyItem: "ReveniteChest", legsItem: "ReveniteGreaves",
   main: "2E6A44", accent: "C43838",
   palette,
+  glow: "RQ", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso,
   shoulder: () => PAULDRON,

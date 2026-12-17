@@ -54,6 +54,7 @@ module.exports = {
   helmItem: "AlphahideHood", bodyItem: "AlphahideChest", legsItem: "AlphahideGreaves",
   main: "6A4030", accent: "E8B040",
   palette,
+  glow: "aAY", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,

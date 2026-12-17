@@ -63,6 +63,7 @@ module.exports = {
   helmItem: "AetheriumHelm", bodyItem: "AetheriumChest", legsItem: "AetheriumGreaves",
   main: "4A8AC8", accent: "F0F4FF",
   palette,
+  glow: "wW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

@@ -53,6 +53,7 @@ module.exports = {
   helmItem: "SalvagerMask", bodyItem: "SalvagerRig", legsItem: "SalvagerBoots",
   main: "C89A28", accent: "58D0FF",
   palette,
+  glow: "cCW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,

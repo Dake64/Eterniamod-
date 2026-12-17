@@ -227,8 +227,23 @@ está en el juego. **Sin guardar y sin jugar.** Lo que cambió con ellas:
   una tira, un bulto suelto en la nuca y la luz solo arriba. Rehecho el mismo día como un casco
   de escarabajo: cúpula, cuerno grueso hacia atrás, ojo compuesto rojo, mandíbula en gancho y nuca
   en punta. Pasa `sprite_check` contra el casco de platino; ya está en el juego.
-Lo siguiente: las que el dueño marque, el commit (cuando diga que sí), y después los accesorios de
-Mago, Ranger e Invocador. El CHANGELOG de las armaduras, cuando se abra la siguiente versión. Codixel
+Guardado en `1c11f3e` (las 46 restantes + el casco nuevo del Revenite; el dueño: "ya se ve mejor").
+**Después, los efectos de set (D-068; el dueño: "si haz el commit y haz los efectos"), sin guardar
+y sin jugar:**
+- **El brillo:** 35 sets marcan en su `.js` qué colores son luz (`glow`); el generador saca 90
+  hojas `_Glow` y `EterniaArmor` las dibuja encima a plena luz (gancho `ModifyEquipTextureDraw`,
+  el mismo del set de desarrollador). La galería tiene un panel NIGHT para verlo. Las llamas
+  del Titanfist pasaron a claves propias (mismo color) para que brillen solo ellas.
+- **El set completo:** `Content/Systems/ArmorSetLooks.cs` (la tabla de los 48), `ArmorSetLook.cs`,
+  `ArmorSetFx.cs` (los efectos con las partículas del mod) y
+  `Content/Globals/ArmorSetLooksGlobalItem.cs` (`IsVanitySet`/`UpdateVanitySet`: sigue el
+  aspecto, vanidad incluida, y no hace nada en un servidor).
+- **La cima de cada escalera** (14 sets): un anillo de aura cada 2,5 s en vez de la estela de
+  vanilla, porque esa estela es la señal de poder de las subclases (explicado al dueño).
+- Prueba nueva `ArmorSetLooksSourceSmokeTest`; `ArmorSpriteQualitySourceSmokeTest` ya no cuenta las
+  `_Glow` como iconos (la regla cambió).
+Lo siguiente: que el dueño pruebe los efectos en el juego y diga cuáles cambiar; el commit
+(cuando diga que sí); después, los accesorios de Mago, Ranger e Invocador. El CHANGELOG de las armaduras, cuando se abra la siguiente versión. Codixel
 necesita Node.js: instalado el 2026-12-16 (v26.15.0, `C:\Program Files\nodejs`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques

@@ -8,18 +8,22 @@
 "use strict";
 const K = require("../armor-kit.js");
 
+const gold = K.ramp("D0A848", "aAY");
 const palette = {
   o: K.ink("4A4060"),
   ...K.ramp("4A4060", "12345"),
-  ...K.ramp("D0A848", "aAY"),
+  ...gold,
   W: [255, 240, 170],
+  // the three flames wear the gold's own colours on keys of their own, so only they shine (glow)
+  f: gold.A, F: gold.Y,
+  w: [255, 240, 170],                                    // the belt's bright stud: the same colour, but metal
 };
 
 const HELM = K.art({
   0: [8, "oo"],
-  1: [[5, "oo"], [7, "oYo"], [12, "o"]],
-  2: [[4, "oYo"], [7, "oWAo"], [11, "oYo"]],
-  3: [4, "oYAoWAAoYAo"],
+  1: [[5, "oo"], [7, "oFo"], [12, "o"]],
+  2: [[4, "oFo"], [7, "oWfo"], [11, "oFo"]],
+  3: [4, "oFfoWffoFfo"],
   4: [5, "oaAaAAaAao"],
   5: [4, "o34555554o"],
   6: [3, "o2345555443o"],
@@ -39,7 +43,7 @@ const TORSO = K.art({
   15: [6, "o2344343o"],
   16: [6, "o2332332o"],
   17: [6, "oaaAAaao"],
-  18: [6, "oaAYWAao"],
+  18: [6, "oaAYwAao"],
   19: [6, "oaaAAaao"],
   20: [6, "o122221o"],
 });
@@ -64,6 +68,7 @@ module.exports = {
   helmItem: "TitanfistHelm", bodyItem: "TitanfistChest", legsItem: "TitanfistGreaves",
   main: "4A4060", accent: "FFD060",
   palette,
+  glow: "fFW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

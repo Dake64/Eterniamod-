@@ -82,6 +82,7 @@ module.exports = {
   name: "Animite",
   helmItem: "AnimiteHelm", bodyItem: "AnimiteChest", legsItem: "AnimiteGreaves",
   palette,
+  glow: "W", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso,
   shoulder: () => PAULDRON,

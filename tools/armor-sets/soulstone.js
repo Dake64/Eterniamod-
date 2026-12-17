@@ -96,6 +96,7 @@ module.exports = {
   name: "Soulstone",
   helmItem: "SoulstoneHelm", bodyItem: "SoulstoneChest", legsItem: "SoulstoneGreaves",
   palette,
+  glow: "gGWrbnyw", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso,
   shoulder: () => PAULDRON,

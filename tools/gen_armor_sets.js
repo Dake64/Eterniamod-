@@ -13,6 +13,9 @@
 // keeps an empty table as a record (a set lives in one script, never both). In the gallery and the
 // preview a set with hair: "hat" or "full" shows the player's hair under the helm, the way the
 // game draws it (DrawHatHair / DrawFullHair); the hair is never part of the PNGs.
+// A set with glow: "keys" also writes <Piece>_Head/_Body/_Legs/_Back_Glow.png, its lit pixels
+// alone, which EterniaArmor draws over the piece at full brightness; the gallery's NIGHT panel
+// shows the set as it reads in the dark.
 // Needs Node.js and the game on disk (see tools/armor-kit.js).
 "use strict";
 const fs = require("fs");
@@ -52,25 +55,31 @@ for (const n of ["Player_Hair_1", "Player_HairAlt_1"]) {
 function paint(buf, cells, ox, oy) { for (let i = 0; i < cells.length; i++) if (cells[i]) buf.pset(ox + (i % K.W), oy + Math.floor(i / K.W), K.rgb(cells[i])); }
 function paintSet(buf, c, pal, dy) { for (let i = 0; i < c.length; i++) if (c[i]) buf.pset(i % K.W, Math.floor(i / K.W) + dy, K.rgb(pal[c[i]])); }
 // One frame as the game stacks it: back arm, legs, torso, head, front arm, front shoulder.
-// `arm` is the front arm's cell [col,row]. With no `built`, the body alone.
-function frame(built, pal, f, arm) {
+// `arm` is the front arm's cell [col,row]. With no `built`, the body alone. `night`: the world's
+// light almost gone, so only what the set's glow keys name still shines (the _Glow sheets).
+const NIGHT = 0.22;
+function frame(built, pal, f, arm, night) {
   const b = new P.Buf(K.W, K.H), dy = K.bob(f), cell = (n, cx, cy, t) => K.pixels(n, cx * 40, cy * 56, t);
+  const keys = (built && built.glowKeys) || "";
+  if (night) pal = Object.fromEntries(Object.entries(pal).map(([k, c]) => [k, keys.includes(k) ? c : c.map((v) => v * NIGHT)]));
+  const skin = (cells, ox, oy) => paint(b, night ? cells.map((c) => c && c.map((v) => v * NIGHT)) : cells, ox, oy);
   if (built && built.frames.cape) paintSet(b, built.frames.cape[f], pal, 0);
-  paint(b, cell("Player_0_7", 8, 0, SKIN), 0, dy); paint(b, cell("Player_0_9", 8, 0, SKIN), 0, dy);
+  skin(cell("Player_0_7", 8, 0, SKIN), 0, dy); skin(cell("Player_0_9", 8, 0, SKIN), 0, dy);
   if (built) paintSet(b, built.frames.cells["8,0"], pal, dy);
-  paint(b, K.pixels("Player_0_10", 0, f * 56, PANTS), 0, 0);
+  skin(K.pixels("Player_0_10", 0, f * 56, PANTS), 0, 0);
   if (built) paintSet(b, built.frames.legs[f], pal, 0);
-  paint(b, cell("Player_0_3", 0, 0, SHIRT), 0, dy);
+  skin(cell("Player_0_3", 0, 0, SHIRT), 0, dy);
   if (built) paintSet(b, built.frames.cells["0,0"], pal, dy);
-  paint(b, K.pixels("Player_0_0", 0, f * 56, SKIN), 0, 0); paint(b, K.pixels("Player_0_1", 0, f * 56), 0, 0); paint(b, K.pixels("Player_0_2", 0, f * 56, EYES), 0, 0);
+  skin(K.pixels("Player_0_0", 0, f * 56, SKIN), 0, 0); skin(K.pixels("Player_0_1", 0, f * 56), 0, 0); skin(K.pixels("Player_0_2", 0, f * 56, EYES), 0, 0);
   // a hat or a circlet lets the game draw the hair (DrawHatHair / DrawFullHair): show some
-  if (built && built.hair) paint(b, K.pixels(built.hair === "full" ? "Player_Hair_1" : "Player_HairAlt_1", 0, f * 56, HAIR), 0, 0);
+  if (built && built.hair) skin(K.pixels(built.hair === "full" ? "Player_Hair_1" : "Player_HairAlt_1", 0, f * 56, HAIR), 0, 0);
   if (built) paintSet(b, built.frames.head[f], pal, 0);
-  paint(b, cell("Player_0_7", arm[0], arm[1], SKIN), 0, dy); paint(b, cell("Player_0_9", arm[0], arm[1], SKIN), 0, dy);
+  skin(cell("Player_0_7", arm[0], arm[1], SKIN), 0, dy); skin(cell("Player_0_9", arm[0], arm[1], SKIN), 0, dy);
   if (built) { paintSet(b, built.frames.cells[`${arm[0]},${arm[1]}`], pal, dy); paintSet(b, built.frames.cells["0,1"], pal, dy); }
   return b;
 }
 function onSky(b) { const o = new P.Buf(b.w + 8, b.h + 4); o.clear([96, 150, 214]); o.sprite(b, 4, 2); return o; }
+function onNight(b) { const o = new P.Buf(b.w + 8, b.h + 4); o.clear([14, 18, 32]); o.sprite(b, 4, 2); return o; }
 // today's set, read back from the shipped PNGs, for the side by side
 function shipped(name, f) {
   const p = path.join(repo, "Content", "Items", "Armor", name);
@@ -94,11 +103,15 @@ for (const n of names) {
   const set = require(path.join(setDir, n + ".js"));
   const built = K.build(set);
   built.hair = set.hair;
+  built.glowKeys = set.glow || "";
   const files = {
     [set.helmItem + "_Head.png"]: built.head, [set.bodyItem + "_Body.png"]: built.body, [set.legsItem + "_Legs.png"]: built.legs,
     [set.helmItem + ".png"]: built.icons.head, [set.bodyItem + ".png"]: built.icons.body, [set.legsItem + ".png"]: built.icons.legs,
   };
   if (built.back) files[set.bodyItem + "_Back.png"] = built.back;
+  // the glow sheets (see armor-kit.js, build): one per piece that has something lit
+  const glowFiles = [["head", set.helmItem + "_Head_Glow.png"], ["body", set.bodyItem + "_Body_Glow.png"], ["legs", set.legsItem + "_Legs_Glow.png"], ["back", set.bodyItem + "_Back_Glow.png"]];
+  for (const [part, file] of glowFiles) if (built.glow[part]) files[file] = built.glow[part];
   if (galleryFile) {
     const pal = set.palette, today = todayFrame(set), row = [];
     if (today) row.push({ buf: onSky(today), label: "TODAY", scale: 4 });
@@ -106,6 +119,7 @@ for (const n of names) {
     row.push({ buf: onSky(frame(built, pal, 5, [2, 1])), label: "JUMP", scale: 4 });
     row.push({ buf: onSky(frame(built, pal, 0, [4, 0])), label: "SWING", scale: 4 });
     row.push({ buf: onSky(frame(built, pal, 10, [5, 1])), label: "WALK", scale: 4 });
+    row.push({ buf: onNight(frame(built, pal, 0, [2, 0], true)), label: "NIGHT", scale: 4 });
     for (const k of ["head", "body", "legs"]) row.push({ buf: built.icons[k], label: "", scale: 4 });
     for (const k of ["head", "body", "legs"]) row.push({ buf: built.icons[k], label: "1X", scale: 2 });
     gallery.push(P.sheet(row, { cols: row.length, gap: 10 }));
@@ -136,6 +150,8 @@ for (const n of names) {
   }
   if (galleryFile && !opt("--out")) continue;                       // a gallery alone writes nothing else
   for (const [file, buf] of Object.entries(files)) P.save(buf, path.join(outDir, file));
+  // a glow sheet the set no longer lights is not deleted here (the owner decides): say so
+  for (const [part, file] of glowFiles) if (!built.glow[part] && fs.existsSync(path.join(outDir, file))) console.warn(`  ${file} is left over: ${set.name} lights nothing there any more`);
   // docs/armor-reference mirrors the shipped icons (as gen_armor.ps1 does for its own sets)
   if (outDir === path.join(repo, "Content", "Items", "Armor")) {
     const ref = path.join(repo, "docs", "armor-reference");

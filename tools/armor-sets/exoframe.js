@@ -54,6 +54,7 @@ module.exports = {
   helmItem: "ExoframeHelm", bodyItem: "ExoframeChest", legsItem: "ExoframeGreaves",
   main: "2A5A54", accent: "A0FF60",
   palette,
+  glow: "gG", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,

@@ -62,6 +62,7 @@ module.exports = {
   helmItem: "WraithiteHelm", bodyItem: "WraithiteChest", legsItem: "WraithiteGreaves",
   main: "7A2030", accent: "F0A0AC",
   palette,
+  glow: "pP", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, ROBE),
   shoulder: () => PAULDRON,

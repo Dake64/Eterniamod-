@@ -57,6 +57,7 @@ module.exports = {
   helmItem: "WildstalkerHood", bodyItem: "WildstalkerCoat", legsItem: "WildstalkerBoots",
   main: "4E5A3A", accent: "D04A2A",
   palette,
+  glow: "R", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,

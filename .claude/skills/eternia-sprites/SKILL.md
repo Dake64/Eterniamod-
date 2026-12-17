@@ -75,7 +75,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Escudos del Guardian (13, animados) | `gen_shields.ps1` + `weapon-kit.ps1` |
 | Accesorios, uno por uno y animados (D-063; por familias: hoy el Guerrero, 17; los demás siguen en `gen_items.ps1`). Para medirlos, recorta el fotograma 0: el revisor mide la tira entera. Contraste de vanilla en accesorios: 0,35-0,84, casi todos 0,55-0,65 (el Shark Tooth Necklace, 0,89, es de los extremos) | `gen_accessories.ps1` + `weapon-kit.ps1` |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
-| Armaduras puestas e iconos de piezas | `gen_armor.ps1` (set de desarrollador: `gen_devset.ps1`) |
+| Armaduras puestas, iconos de piezas y sus hojas `_Glow` | `node tools/gen_armor_sets.js` (un `.js` por set en `tools/armor-sets`, D-067/D-068; `gen_armor.ps1` quedó vacío); set de desarrollador: `gen_devset.ps1` |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |
 | Disparos del arsenal de energía, uno por arma (D-065) | `gen_energy_shots.ps1` |
 | Balas de las armas de fuego, una por arma (D-065) | `gen_gun_rounds.ps1` |

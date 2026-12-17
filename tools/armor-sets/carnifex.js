@@ -63,6 +63,7 @@ module.exports = {
   helmItem: "CarnifexHood", bodyItem: "CarnifexPlate", legsItem: "CarnifexGreaves",
   main: "463C48", accent: "FF2038",
   palette,
+  glow: "RW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TABARD),
   shoulder: () => PAULDRON,

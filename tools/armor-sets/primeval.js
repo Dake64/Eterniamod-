@@ -61,6 +61,7 @@ module.exports = {
   helmItem: "PrimevalSkull", bodyItem: "PrimevalPlate", legsItem: "PrimevalGreaves",
   main: "2E6A5A", accent: "60F0B0",
   palette,
+  glow: "gG", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

@@ -69,6 +69,7 @@ module.exports = {
   main: "4A6A28", accent: "C8FF60",
   robe: true,
   palette,
+  glow: "sS", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,

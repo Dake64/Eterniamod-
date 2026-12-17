@@ -61,6 +61,7 @@ module.exports = {
   helmItem: "SunhawkHelm", bodyItem: "SunhawkCuirass", legsItem: "SunhawkGreaves",
   main: "A86A2E", accent: "FFB040",
   palette,
+  glow: "E", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

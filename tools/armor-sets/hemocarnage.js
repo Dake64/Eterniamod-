@@ -61,6 +61,7 @@ module.exports = {
   helmItem: "HemocarnageHelm", bodyItem: "HemocarnageChest", legsItem: "HemocarnageGreaves",
   main: "8A1420", accent: "FF6070",
   palette,
+  glow: "RW", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

@@ -58,6 +58,7 @@ module.exports = {
   helmItem: "FusionExoHelm", bodyItem: "FusionExoPlate", legsItem: "FusionExoGreaves",
   main: "C8CCD6", accent: "FF7030",
   palette,
+  glow: "qQ", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO, TASSETS),
   shoulder: () => PAULDRON,

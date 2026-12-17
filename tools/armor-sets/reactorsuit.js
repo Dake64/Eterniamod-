@@ -57,6 +57,7 @@ module.exports = {
   helmItem: "ReactorSuitHelm", bodyItem: "ReactorSuitChest", legsItem: "ReactorSuitGreaves",
   main: "2A4A5A", accent: "50FFC8",
   palette,
+  glow: "eE", // what shines in the dark (the _Glow sheets)
   helm: () => HELM,
   torso: (m) => K.stampTorso(m, TORSO),
   shoulder: () => PAULDRON,
