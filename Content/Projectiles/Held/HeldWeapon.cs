@@ -1,0 +1,272 @@
+using System;
+
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+using ReLogic.Content;
+
+using Terraria;
+using Terraria.GameContent;
+using Terraria.ModLoader;
+
+using Eternia.Content.Items;
+using Eternia.Content.Systems;
+
+namespace Eternia.Content.Projectiles.Held
+{
+    // A GUN OR A STAFF HELD BY ITS OWN LOOK (D-069, 2026-12-16). While an IHeldWeapon is used, its
+    // owner's client keeps one of these out (HeldWeaponGlobalItem, or the weapon's Shoot through
+    // Ensure) and it draws the weapon in the hand on every client, instead of vanilla's still sprite:
+    //   * a gun KICKS on every shot -- the barrel up, the gun back into the hand, easing home -- and
+    //     a flash blooms at its muzzle (this projectile's own sheet, three frames);
+    //   * a staff THRUSTS toward the target as it casts, and a rune circle opens at its head, seen
+    //     edge-on, facing where the spell goes (RuneCircle.png), in the colour the staff gives it;
+    //   * the arm (both arms for a long gun) follows the weapon; its glow sheet is drawn over it.
+    //
+    // ai[0] the weapon's item type; ai[1] how many BIG uses (right-click attacks) its owner has made
+    // with it (MarkBig): every client sees the count rise and plays the big use once
+    // (IHeldWeapon.HeldBigUse), so nothing rests on the right click reaching other clients. The rest
+    // is what every client knows: the owner's held item, use time and aim. It deals no damage.
+    public class HeldWeapon : ModProjectile
+    {
+        private const int FlashFrames = 3;
+        private const float HandReach = 6f;
+
+        private static Asset<Texture2D> runeCircle;
+
+        private int lastAnimation;
+        private int idle;
+        private int flash;
+        private int bigSeen;
+        private bool big;
+        private float kick;
+        private float open;
+        private Color circle;
+
+        public override void SetStaticDefaults()
+        {
+            Main.projFrames[Type] = FlashFrames;
+        }
+
+        public override void SetDefaults()
+        {
+            Projectile.width = 8;
+            Projectile.height = 8;
+            Projectile.friendly = false;
+            Projectile.hostile = false;
+            Projectile.penetrate = -1;
+            Projectile.tileCollide = false;
+            Projectile.ignoreWater = true;
+            Projectile.timeLeft = 2;
+        }
+
+        public override bool? CanDamage() => false;
+
+        public override void Unload() => runeCircle = null;
+
+        // The owner's held look of this weapon, spawned if it is not out yet (its owner's client).
+        public static Projectile Ensure(Player player, Item item)
+        {
+            int type = ModContent.ProjectileType<HeldWeapon>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile p = Main.projectile[i];
+
+                if (p.active && p.owner == player.whoAmI && p.type == type)
+                {
+                    return p;
+                }
+            }
+
+            int made = Projectile.NewProjectile(player.GetSource_ItemUse(item), player.MountedCenter, Vector2.Zero, type, 0, 0f, player.whoAmI, item.type);
+            return made >= 0 && made < Main.maxProjectiles ? Main.projectile[made] : null;
+        }
+
+        // Its owner made a BIG use (a right-click attack): every client will see it once.
+        public static void MarkBig(Player player, Item item)
+        {
+            Projectile held = Ensure(player, item);
+
+            if (held != null)
+            {
+                held.ai[1]++;
+                held.netUpdate = true;
+            }
+        }
+
+        // Where the owner aims: vanilla's itemRotation is turned to face the player's way.
+        private static float AimOf(Player owner) => owner.itemRotation + (owner.direction < 0 ? MathHelper.Pi : 0f);
+
+        public override void AI()
+        {
+            Player owner = Main.player[Projectile.owner];
+            Item item = owner.HeldItem;
+
+            if (!owner.active || owner.dead || item.type != (int)Projectile.ai[0] || item.ModItem is not IHeldWeapon held)
+            {
+                Projectile.Kill();
+                return;
+            }
+
+            // out while the weapon is used; a weapon that fires again at once keeps it out between uses
+            if (owner.itemAnimation > 0)
+            {
+                idle = 0;
+            }
+            else if (++idle > 2)
+            {
+                Projectile.Kill();
+                return;
+            }
+
+            Projectile.timeLeft = 2;
+
+            // a use began: the shot or the cast
+            if (owner.itemAnimation > lastAnimation)
+            {
+                kick = 1f;
+                big = false;
+                flash = held.HeldDiagonal ? 0 : FlashFrames * 2;
+            }
+
+            lastAnimation = owner.itemAnimation;
+
+            float aim = AimOf(owner);
+            Vector2 forward = aim.ToRotationVector2();
+
+            // a big use was made: this use is the big one
+            if ((int)Projectile.ai[1] > bigSeen)
+            {
+                bigSeen = (int)Projectile.ai[1];
+                big = true;
+                kick = 1.4f;
+                flash = held.HeldDiagonal ? 0 : FlashFrames * 2;
+
+                if (!Main.dedServ)
+                {
+                    held.HeldBigUse(owner, Muzzle(owner, held), forward);
+                }
+            }
+
+            kick *= held.HeldDiagonal ? 0.86f : 0.8f;
+            flash = Math.Max(0, flash - 1);
+            open = owner.itemAnimation > 0 ? Math.Min(1f, open + 0.2f) : Math.Max(0f, open - 0.15f);
+
+            Projectile.Center = owner.RotatedRelativePoint(owner.MountedCenter) + forward * (HandReach - kick * held.HeldKickback);
+            Projectile.rotation = Rotation(owner, held, aim);
+
+            owner.heldProj = Projectile.whoAmI;
+            float arm = aim - owner.direction * kick * held.HeldRecoil - MathHelper.PiOver2;
+            owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, arm);
+
+            if (held.HeldTwoHanded)
+            {
+                owner.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters, arm);
+            }
+
+            if (!Main.dedServ)
+            {
+                circle = held.HeldCircle(owner);
+
+                if (circle.A > 0 && open > 0f)
+                {
+                    Lighting.AddLight(Muzzle(owner, held), circle.ToVector3() * (big ? 0.8f : 0.5f) * open);
+                }
+            }
+        }
+
+        // A staff points its head at the cursor (its sprite lies on the diagonal); a gun its barrel,
+        // kicked up by the shot.
+        private static float Rotation(Player owner, IHeldWeapon held, float aim)
+        {
+            if (held.HeldDiagonal)
+            {
+                return aim + (owner.direction > 0 ? MathHelper.PiOver4 : MathHelper.PiOver4 * 3f);
+            }
+
+            return aim;
+        }
+
+        private static SpriteEffects Effects(Player owner, IHeldWeapon held) =>
+            owner.direction > 0 ? SpriteEffects.None
+            : held.HeldDiagonal ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipVertically;
+
+        private float Recoil(Player owner, IHeldWeapon held) => held.HeldDiagonal ? 0f : -owner.direction * kick * held.HeldRecoil;
+
+        // A point of the sprite (texture pixels) in the world, as drawn now.
+        private Vector2 World(Player owner, IHeldWeapon held, Vector2 texturePoint)
+        {
+            Vector2 offset = texturePoint - held.HeldGrip;
+            SpriteEffects effects = Effects(owner, held);
+
+            if (effects == SpriteEffects.FlipHorizontally)
+            {
+                offset.X = -offset.X;
+            }
+            else if (effects == SpriteEffects.FlipVertically)
+            {
+                offset.Y = -offset.Y;
+            }
+
+            return Projectile.Center + offset.RotatedBy(Projectile.rotation + Recoil(owner, held)) * Projectile.scale;
+        }
+
+        private Vector2 Muzzle(Player owner, IHeldWeapon held) => World(owner, held, held.HeldMuzzle);
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Player owner = Main.player[Projectile.owner];
+            Item item = owner.HeldItem;
+
+            if (item.ModItem is not IHeldWeapon held)
+            {
+                return false;
+            }
+
+            WeaponGlow.Sprite(item, out Rectangle frame);
+            SpriteEffects effects = Effects(owner, held);
+            Vector2 origin = held.HeldGrip;
+
+            if (effects == SpriteEffects.FlipHorizontally)
+            {
+                origin.X = frame.Width - origin.X;
+            }
+            else if (effects == SpriteEffects.FlipVertically)
+            {
+                origin.Y = frame.Height - origin.Y;
+            }
+
+            float recoil = Recoil(owner, held);
+            Color light = Lighting.GetColor(owner.Center.ToTileCoordinates());
+            WeaponGlow.Draw(item, Projectile.Center - Main.screenPosition, light, Projectile.rotation + recoil, origin, Projectile.scale, effects);
+
+            Vector2 muzzle = Muzzle(owner, held) - Main.screenPosition;
+            float aim = AimOf(owner);
+
+            // the muzzle flash: three frames, brightest first, pointing down the barrel
+            if (flash > 0)
+            {
+                Texture2D texture = TextureAssets.Projectile[Type].Value;
+                int f = Math.Clamp(FlashFrames - 1 - (flash - 1) / 2, 0, FlashFrames - 1);
+                Rectangle source = texture.Frame(1, FlashFrames, 0, f);
+                Main.EntitySpriteDraw(texture, muzzle, source, ShotFx.Light(Color.White), aim + recoil,
+                    new Vector2(2f, source.Height / 2f), big ? 1.6f : 1f, SpriteEffects.None, 0);
+            }
+
+            // the rune circle, seen edge-on, facing where the spell goes
+            if (circle.A > 0 && open > 0f)
+            {
+                runeCircle ??= ModContent.Request<Texture2D>("ETERNIA/Content/Projectiles/Held/RuneCircle");
+                Texture2D ring = runeCircle.Value;
+                float pulse = 1f + 0.06f * (float)Math.Sin(Main.GlobalTimeWrappedHourly * 9f);
+                float size = open * pulse * (big ? 1.4f : 1f);
+                Vector2 ahead = muzzle + aim.ToRotationVector2() * 6f;
+                Main.EntitySpriteDraw(ring, ahead, null, ShotFx.Light(circle) * (0.85f * open), aim,
+                    ring.Size() / 2f, new Vector2(0.28f, 0.7f) * size, SpriteEffects.None, 0);
+            }
+
+            return false;
+        }
+    }
+}

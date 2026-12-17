@@ -607,8 +607,12 @@ if ($env:ETERNIA_GUN_MERGE) { $mergeT = [int]$env:ETERNIA_GUN_MERGE }
 if ($env:ETERNIA_GUN_LIGHT) { $lightK = [double]$env:ETERNIA_GUN_LIGHT }
 if ($env:ETERNIA_GUN_RIM) { $rimK = @($env:ETERNIA_GUN_RIM -split ',' | % { [double]$_ }) }
 $made = @()
+# Redrawn one by one with codixel (D-069): a sprite that a design in tools/weapons writes belongs to
+# gen_weapons.js and is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($s in $guns) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
+  if ($byJs -contains $s.n) { continue }
   $dir = $(if ($s.dir) { $s.dir } else { $ranger })
   $tones = WTones $s.pal $lightK
   $frames = @()

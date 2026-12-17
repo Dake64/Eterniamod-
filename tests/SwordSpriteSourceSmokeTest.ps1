@@ -72,8 +72,11 @@ if (-not (Test-Path (Join-Path $proj "Slashes"))) {
 # D-060 (2026-12-11): each sword is now a vertical strip of square frames (its animation,
 # Content/Systems/WeaponAnimationSystem.cs). The size and the scanline are measured on frame 0;
 # the 2x2 rule on the whole strip.
+#
+# D-069 (2026-12-16): a sword redrawn with codixel ships a _Glow sheet beside it -- its light alone,
+# drawn over the blade -- which is an overlay, not a sword: it is not measured here.
 Add-Type -AssemblyName System.Drawing
-$swordFiles = @(Get-ChildItem $warrior -Filter *.png) + @(Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Boss") -Filter "Soulforged*.png") + @(Get-ChildItem $promo -Filter "BloodletterBlade.png")
+$swordFiles = @(Get-ChildItem $warrior -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) + @(Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Boss") -Filter "Soulforged*.png" | Where-Object { $_.Name -notmatch '_Glow\.png$' }) + @(Get-ChildItem $promo -Filter "BloodletterBlade.png")
 if ($swordFiles.Count -lt 21) { throw "Expected 21 sword sprites; found $($swordFiles.Count)." }
 foreach ($f in $swordFiles) {
     $img = [System.Drawing.Image]::FromFile($f.FullName); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()

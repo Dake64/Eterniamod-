@@ -62,7 +62,11 @@ namespace Eternia.Content.Players
                 return false;
             }
 
-            if (item.holdStyle != 0 || item.consumable || item.noUseGraphic)
+            // A weapon held by its own look (D-069) hides vanilla's use graphic only because it
+            // draws itself in the hand; at rest it is sheathed like any other.
+            bool drawsItself = item.ModItem is Items.IHeldSwing || item.ModItem is Items.IHeldWeapon;
+
+            if (item.holdStyle != 0 || item.consumable || (item.noUseGraphic && !drawsItself))
             {
                 return false;
             }

@@ -104,7 +104,11 @@ function DrawTip($g,$d){
 }
 
 $made=@()
+# Redrawn one by one with codixel (D-069): a sprite that a design in tools/weapons writes belongs to
+# gen_weapons.js and is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($d in $whips) {
+  if ($byJs -contains $d.n) { continue }
   $pal = WhipPal $d
   $frames=@()
   for ($k=0;$k -lt 5;$k++){

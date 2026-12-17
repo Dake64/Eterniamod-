@@ -51,14 +51,41 @@ $line = @(
     @{ File = 'Boss\SoulforgedGreatsaber';    Ref = 216; Vs = 'Excalibur';                Share = 1.0; Pattern = 1.0 }
 )
 
+# SWORDS SWUNG BY HAND (D-069, 2026-12-16; the rule grew, it did not loosen). A sword that is
+# IHeldSwing swings a COMBO (ComboLength, 3 unless it says otherwise): plain swings, then a FINISHER
+# that hits FinisherDamage times as hard, lasts FinisherTime times as long and adds FinisherExtra of
+# the blade's damage with its own strike (the Molten Gutripper's fissure: two eruptions of 25%).
+# Its blade DPS is damage x (swings - 1 + FinisherDamage + FinisherExtra) over (swings - 1 +
+# FinisherTime) use times; its slash still waits for the cadence (EterniaGlobalItem.Shoot asks
+# TryFire) and is counted as before, at the swings per second the combo gives.
+if ($global -notmatch '(?s)item\.ModItem is IHeldSwing held\).*?HeldSwing\.Spawn\(.*?GetModPlayer<SlashCadencePlayer>\(\)\.TryFire\(\)') { throw "A held sword swings on every use and its slash waits for SlashCadencePlayer (EterniaGlobalItem.Shoot)." }
+function HeldNumber($src, $name, $file) {
+    $m = [regex]::Match($src, "$name\s*(=>|=)\s*([0-9.]+)f?;")
+    if (-not $m.Success) { throw "$file is IHeldSwing but names no $name." }
+    return [double]$m.Groups[2].Value
+}
+
 foreach ($w in $line) {
     $c = Get-Content -Raw (Join-Path $weapons "$($w.File).cs")
     $damage = [int][regex]::Match($c, 'Item\.damage = (\d+);').Groups[1].Value
     $useTime = [int][regex]::Match($c, 'Item\.useTime = (\d+);').Groups[1].Value
     if ($damage -le 0 -or $useTime -le 0) { throw "$($w.File): no damage or use time found." }
-    $swings = 60.0 / $useTime
-    $slashes = [Math]::Min($swings, 60.0 / $cadenceTicks)
-    $dps = $damage * ($swings + $slashes * $w.Share * $w.Pattern)
+    if ($c -match 'class \w+\s*:[^{]*\bIHeldSwing\b') {
+        $combo = 3
+        if ($c -match 'int ComboLength => (\d+);') { $combo = [int]$Matches[1] }
+        $fd = HeldNumber $c 'FinisherDamage' $w.File
+        $ft = HeldNumber $c 'FinisherTime' $w.File
+        $fx = HeldNumber $c 'FinisherExtra' $w.File
+        $comboTicks = $useTime * ($combo - 1 + $ft)
+        $swings = 60.0 * $combo / $comboTicks
+        $slashes = [Math]::Min($swings, 60.0 / $cadenceTicks)
+        $dps = $damage * ($combo - 1 + $fd + $fx) * 60.0 / $comboTicks + $damage * $slashes * $w.Share * $w.Pattern
+    }
+    else {
+        $swings = 60.0 / $useTime
+        $slashes = [Math]::Min($swings, 60.0 / $cadenceTicks)
+        $dps = $damage * ($swings + $slashes * $w.Share * $w.Pattern)
+    }
     $ratio = $dps / $w.Ref
     if ($ratio -gt $limit) {
         throw ("{0}: {1:0} damage per second (blade {2}/{3} + slash) is {4:0.00}x {5} (~{6}); the cap is {7}x." -f $w.File, $dps, $damage, $useTime, $ratio, $w.Vs, $w.Ref, $limit)

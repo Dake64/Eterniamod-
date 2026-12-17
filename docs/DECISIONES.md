@@ -529,6 +529,23 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   completo?" (no tenían ninguno) y dijo "si ... haz los efectos" a: partes que brillan, un toque
   por set y algo más para los sets de final. Un power-up se nota en los números, el cuerpo y el
   golpe (`PROYECTO.md`); las armaduras solo cumplían lo de los números.
+- **D-069** · 2026-12-16 · **Las armas se mejoran en todo, con un ataque propio cada una.** Cada
+  arma, al terminar, cumple la barra de calidad de `docs/estudio-armas.md`:
+  - un dibujo nuevo con Codixel desde `tools/` (como las armaduras, D-067), con más detalle y
+    hasta 1,3 veces el tamaño de su par de vanilla, y su hoja de brillo;
+  - su propio movimiento en la mano (tajos con ritmo y combo, retroceso, cuerda que se tensa,
+    báculo que se alza), en vez del de vanilla;
+  - un **ataque propio**: clic derecho, carga o remate, con su forma (no solo otra cifra). Se paga
+    con los números: el arma sigue bajo 1,7x vanilla (D-025) y su prueba de DPS lo cuenta;
+  - su sonido (tono y capas de los de vanilla; archivos propios solo si el dueño lo decide);
+  - su golpe por niveles (normal, crítico, remate), con destello y temblor solo en lo grande.
+
+  Se empieza por **una muestra de cuatro** (una arma por clase), terminada del todo; si al dueño le
+  gusta en el juego, sigue el resto por familias sin preguntar, un commit cada una. Reemplaza el
+  "solo cambia el aspecto" de D-065 para las armas que se rehagan. *Por qué:* el dueño: "mejora las
+  armas, ponte a estudiar las armas del calamity y sus proyectiles y tambien date una idea con
+  armas de anime y quiero q las mejores en todos los aspectos"; eligió "todo + ataque propio",
+  "redibujar con Codixel" y "muestra de 4".
 
 ## Técnica
 

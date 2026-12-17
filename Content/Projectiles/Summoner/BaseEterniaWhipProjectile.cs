@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
@@ -241,6 +242,9 @@ namespace Eternia.Content.Projectiles.Summoner
             Texture2D texture =
                 TextureAssets.Projectile[Type].Value;
 
+            Texture2D glow =
+                Glow();
+
             Rectangle frame =
                 texture.Frame(1, SheetFrames, 0, 0);
 
@@ -302,10 +306,43 @@ namespace Eternia.Content.Projectiles.Summoner
                     Projectile.scale,
                     effects,
                     0);
+
+                if (glow != null)
+                {
+                    Main.EntitySpriteDraw(
+                        glow,
+                        point - Main.screenPosition,
+                        source,
+                        Color.White,
+                        rotation,
+                        FrameOrigin,
+                        Projectile.scale,
+                        effects,
+                        0);
+                }
             }
 
             return false;
         }
+
+        // A whip redrawn with its own light (D-069: tools/gen_weapons.js writes <Name>_Glow.png
+        // beside its sheet, laid out the same) shines at full strength over its frames, in a cave
+        // too -- the Thorn Lash's bead of venom.
+        private static readonly Dictionary<int, Asset<Texture2D>> GlowOf = new Dictionary<int, Asset<Texture2D>>();
+
+        private Texture2D Glow()
+        {
+            if (!GlowOf.TryGetValue(Type, out Asset<Texture2D> glow))
+            {
+                string path = Texture + "_Glow";
+                glow = ModContent.HasAsset(path) ? ModContent.Request<Texture2D>(path) : null;
+                GlowOf[Type] = glow;
+            }
+
+            return glow?.Value;
+        }
+
+        public override void Unload() => GlowOf.Clear();
 
         private void DrawCord(List<Vector2> controlPoints)
         {
@@ -367,7 +404,8 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        private bool OwnerCanUseProjectile()
+        // Only a Summoner (of the whip's subclass, if it has one) can use the lash or what it throws.
+        protected bool OwnerCanUseProjectile()
         {
             if (Projectile.owner < 0 ||
                 Projectile.owner >= Main.maxPlayers)

@@ -61,8 +61,9 @@ foreach ($m in $entries) {
     } finally { $bmp.Dispose() }
 }
 
-# Every strip is listed.
-foreach ($png in Get-ChildItem $artDirs -Recurse -Filter *.png) {
+# Every strip is listed. (A _Glow sheet, D-069, is a weapon's light alone, drawn over the frame the
+# weapon's animation shows: it is laid out like the weapon and never listed itself.)
+foreach ($png in Get-ChildItem $artDirs -Recurse -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
     $img = [System.Drawing.Image]::FromFile($png.FullName)
     try { $tall = $img.Height -ge 3 * $img.Width } finally { $img.Dispose() }
     if ($tall -and -not $listed.ContainsKey($png.BaseName)) { throw "$($png.BaseName).png is a strip of frames but WeaponAnimationSystem does not list it: the game would draw the whole strip as one picture." }
@@ -94,6 +95,25 @@ foreach ($gp in Get-ChildItem (Join-Path $repoRoot "tools") -Filter 'gen_*.ps1')
             if ($row.Groups[1].Value -ne $t.Groups[1].Value) { throw "$name shows each frame for $($row.Groups[1].Value) ticks in WeaponAnimationSystem but t=$($t.Groups[1].Value) in $($gp.Name)." }
         }
     }
+}
+# D-069 (2026-12-16): the weapons redrawn one by one with codixel are drawn by tools/gen_weapons.js,
+# each from its design in tools/weapons/<Name>.js. The table's frames and ticks agree with the
+# design's, and an old generator that still lists the name skips it ($byJs), so the two never fight
+# over one PNG.
+$byJs = @{}
+foreach ($js in Get-ChildItem (Join-Path $repoRoot "tools\weapons") -Filter *.js) {
+    $jsrc = Get-Content -Raw $js.FullName
+    foreach ($m in [regex]::Matches($jsrc, 'path:\s*"Content/Items/[^"]*/(\w+)",[^\r\n]*?frames:\s*(\d+),\s*ticks:\s*(\d+)')) {
+        $name = $m.Groups[1].Value
+        $row = [regex]::Match($src, '\("' + $name + '",\s*(\d+),\s*(\d+)\)')
+        if (-not $row.Success) { throw "tools\weapons\$($js.Name) draws $name as a strip of frames, but WeaponAnimationSystem does not list it." }
+        if ($row.Groups[1].Value -ne $m.Groups[2].Value -or $row.Groups[2].Value -ne $m.Groups[3].Value) { throw "$name is ($($row.Groups[1].Value) frames, $($row.Groups[2].Value) ticks) in WeaponAnimationSystem but ($($m.Groups[2].Value), $($m.Groups[3].Value)) in tools\weapons\$($js.Name)." }
+        $byJs[$name] = $js.Name
+    }
+}
+foreach ($name in $byJs.Keys) {
+    if ($drawn.ContainsKey($name) -and (Get-Content -Raw (Join-Path $repoRoot "tools\$($drawn[$name])")) -notmatch '\$byJs -contains') { throw "$($drawn[$name]) still draws $name over what tools\weapons\$($byJs[$name]) draws: it must skip the names gen_weapons.js draws." }
+    $drawn[$name] = 'gen_weapons.js'
 }
 foreach ($name in $listed.Keys) { if (-not $drawn.ContainsKey($name)) { throw "WeaponAnimationSystem lists $name, but no weapon-kit generator draws it." } }
 $itemsGen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_items.ps1")

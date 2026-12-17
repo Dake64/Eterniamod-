@@ -934,6 +934,9 @@ foreach ($kitGen in (Get-ChildItem $PSScriptRoot -Filter 'gen_*.ps1')) {
   $kitSrc = Get-Content -Raw $kitGen.FullName
   if ($kitSrc -match '(?m)^\s*\.\s+.*weapon-kit\.ps1') { foreach ($m in [regex]::Matches($kitSrc, "@\{\s*n='(\w+)'")) { $skip += $m.Groups[1].Value } }
 }
+# The weapons redrawn one by one with codixel (D-069) are gen_weapons.js's: every sprite a design in
+# tools/weapons writes.
+foreach ($js in (Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js)) { foreach ($m in [regex]::Matches((Get-Content -Raw $js.FullName), 'path:\s*"[^"]*/(\w+)"')) { $skip += $m.Groups[1].Value } }
 $folders = @('Weapons\Ranger','Weapons\Summoner','Weapons\Magic','Weapons\Fighter','Weapons\Guardian','Weapons\Promotion','Accessories','Accessories\Curses','Consumables','Materials','Souls','Bosses')
 
 $made=@(); $signatures=@{}; $count=0

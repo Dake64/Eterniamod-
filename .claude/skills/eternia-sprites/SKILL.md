@@ -74,6 +74,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Puños del Fighter (13, animados; sus puñetazos son de `gen_punches.ps1`) | `gen_fists.ps1` + `weapon-kit.ps1` |
 | Escudos del Guardian (13, animados) | `gen_shields.ps1` + `weapon-kit.ps1` |
 | Accesorios, uno por uno y animados (D-063; por familias: hoy el Guerrero, 17; los demás siguen en `gen_items.ps1`). Para medirlos, recorta el fotograma 0: el revisor mide la tira entera. Contraste de vanilla en accesorios: 0,35-0,84, casi todos 0,55-0,65 (el Shark Tooth Necklace, 0,89, es de los extremos) | `gen_accessories.ps1` + `weapon-kit.ps1` |
+| Armas mejoradas en todo (D-069), una por una con Codixel: el ítem, su hoja `_Glow` y lo que lanza o dibuja en uso (la grieta de la Molten Gutripper, las púas del Thorn Lash, el látigo); el fogonazo y el círculo rúnico compartidos (`HeldFx.js`). El generador viejo que aún la lista se la salta (`$byJs`). Hoy: Molten Gutripper, Chatterbox, Elemental Sage Scepter, Thorn Lash | `node tools/gen_weapons.js` (un `.js` por arma en `tools/weapons`; `--file <x.js> --out <dir> --preview <dir>` para un concepto fuera del juego) |
 | Tajos de espada (`Projectiles/Warrior/Slashes`) | `gen_slashes.ps1` |
 | Armaduras puestas, iconos de piezas y sus hojas `_Glow` | `node tools/gen_armor_sets.js` (un `.js` por set en `tools/armor-sets`, D-067/D-068; `gen_armor.ps1` quedó vacío); set de desarrollador: `gen_devset.ps1` |
 | Proyectiles propios (bolas, rayos, maldiciones) | `gen_bolts.ps1` |

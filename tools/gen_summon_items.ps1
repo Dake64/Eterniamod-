@@ -642,8 +642,12 @@ $Only = $env:ETERNIA_ONLY
 # colours folded into one.
 $lightK = 0.50; $rimK = @(0.76, 0.76); $mergeT = 10
 $made = @()
+# Redrawn one by one with codixel (D-069): a sprite that a design in tools/weapons writes belongs to
+# gen_weapons.js and is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($s in $items) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
+  if ($byJs -contains $s.n) { continue }
   $tones = WTones $s.pal $lightK
   $frames = @()
   for ($f=0;$f -lt 4;$f++){

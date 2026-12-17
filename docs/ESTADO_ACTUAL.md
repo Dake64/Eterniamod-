@@ -269,8 +269,47 @@ Arreglos tras mirarlos (D-030): el brazal (parecía un tronco), las balas (llama
 empuñadura (un palito), la placa (una pared de ladrillo), la punta de flecha (un pino), el muelle
 comprimido, la cristalería del Nexus, el halo del frasco, el manto (un montón de arena) y el
 cuerno (sus ondas no cabían).
-Lo siguiente: que el dueño vea las galerías (una por clase) y diga cuál rehacer; luego, un commit
-por familia (D-063) cuando diga que sí. Las tres piezas del Necromancer siguen en `gen_items.ps1`.
+Guardado en `80b08ff`, los tres grupos en un solo commit (comparten script y tabla; el dueño: "SI
+HAZLO"). Lo siguiente: que el dueño los pruebe en el juego (P2 en pendientes) y diga cuál
+rehacer. Las tres piezas del Necromancer siguen en `gen_items.ps1`. **El dueño los probó el
+2026-12-16: "ya los probé, se ven bien".**
+
+**Las armas mejoradas en todo (D-069, 2026-12-16/17; sin guardar y sin jugar).** El dueño: "mejora
+las armas ... quiero q las mejores en todos los aspectos"; eligió "todo + ataque propio",
+"redibujar con Codixel" y "muestra de 4". El estudio (Calamity, anime, la auditoría) está en
+`docs/estudio-armas.md`. **La muestra de cuatro está hecha:**
+- **Dibujo nuevo** con `node tools/gen_weapons.js` (nuevo; su kit `tools/weapon-kit.js`), un
+  diseño por arma en `tools/weapons/<Arma>.js`, con su hoja `_Glow` (lo que brilla). Los
+  generadores viejos (`gen_swords`, `gen_guns`, `gen_magic`, `gen_summon_items`, `gen_whips`,
+  `gen_items`) se saltan lo que dibuja un diseño (`$byJs`). Los efectos compartidos (fogonazo,
+  círculo rúnico) están en `tools/weapons/HeldFx.js`.
+- **Molten Gutripper** (espada): se blande sola (`Content/Projectiles/Held/HeldSwing.cs`):
+  arco propio con preparación, brazo que sigue la empuñadura, estela de luz y siluetas; combo
+  abajo-arriba-REMATE (1,4x de daño y 1,4x de tiempo) que abre una grieta de magma en el suelo
+  (`MoltenFissure`, dos erupciones de 25 %, Fuego Infernal). Golpe por niveles: chispas siempre;
+  destello en crítico o remate (uno por tajo); temblor solo en el remate. El tajo de sangre sigue
+  con su ritmo de siempre. DPS 1,62x la Fiery Greatsword (antes 1,48x; tope 1,7x): la prueba de
+  DPS de espadas ahora cuenta el combo (la regla creció, no se aflojó).
+- **Chatterbox** (escopeta): se sostiene con las dos manos y retrocede; fogonazo en la boca.
+  **Clic derecho, Both Barrels:** 8 perdigones más juntos a la mitad de ritmo (el mismo daño por
+  segundo), más empuje, la explosión te echa hacia atrás, humo, anillo y temblor.
+- **Elemental Sage Scepter** (bastón): empuja hacia delante al lanzar y abre un círculo rúnico
+  del color del elemento. **Clic derecho, Convergence:** los cuatro elementos a la vez, cada uno
+  desde su punto del círculo, cruzándose donde apuntas (0,91x el daño por segundo, 3x el maná).
+- **Thorn Lash** (látigo): **clic derecho, Barb Volley:** un latigazo más lento cuyo chasquido
+  lanza cinco púas venenosas en abanico (`ThornLashBarb`; el mismo daño por segundo); la gota de
+  veneno del látigo brilla de noche.
+- Lo compartido: `IHeldSwing`, `IHeldWeapon`, `HeldSwingPlayer` (el combo), `HeldWeapon` (el
+  arma en la mano; el ataque grande llega a todos los clientes por su `ai[1]`, no por el clic
+  derecho), `WeaponGlow` (la hoja de brillo en la mano, al blandir y tirada en el suelo). La funda
+  en la espalda sigue viéndolas.
+- Prueba nueva: `tests/HeldWeaponsSourceSmokeTest.ps1`. Cambiadas: `SwordDps` (el combo),
+  `SwordSprite` y `WeaponAnimation` (una hoja `_Glow` no es un arma; la tabla y el diseño de
+  `gen_weapons.js` dicen los mismos fotogramas).
+- **Lo siguiente:** que el dueño pruebe la muestra en el juego (pasos en `PENDIENTES_Y_RIESGOS.md`,
+  P1). Si le gusta, el resto por familias sin preguntar, un commit cada una (preguntando antes de
+  cada commit). Pendiente de su ojo: la Molten da "poco contraste" en el revisor (0,55 contra 0,77
+  de la Fiery Greatsword; la piedra negra es a propósito y su brillo va encima).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

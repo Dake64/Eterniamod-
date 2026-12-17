@@ -732,8 +732,12 @@ $swords = @(
 )
 $Only = $env:ETERNIA_ONLY   # optional: a comma list of names, to draw just those
 $made = @()
+# Redrawn one by one with codixel (D-069): a sprite that a design in tools/weapons writes belongs to
+# gen_weapons.js and is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($s in $swords) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
+  if ($byJs -contains $s.n) { continue }
   $frames = @()
   for ($f=0;$f -lt 4;$f++){
     $pal = $s.p.Clone(); if ($s.fr) { foreach ($k in $s.fr.Keys) { $pal[$k] = $s.fr[$k][$f] } }

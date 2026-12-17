@@ -486,8 +486,12 @@ $Only = $env:ETERNIA_ONLY
 $lightK = 0.50; $rimK = @(0.76, 0.76); $mergeT = 10
 $paper = @{ pg='E6DCC4'; pgS='9A8E7A' }
 $made = @()
+# Redrawn one by one with codixel (D-069): a sprite that a design in tools/weapons writes belongs to
+# gen_weapons.js and is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($s in $mages) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
+  if ($byJs -contains $s.n) { continue }
   foreach ($k in $paper.Keys) { if (-not $s.pal.ContainsKey($k)) { $s.pal[$k] = $paper[$k] } }
   $tones = WTones $s.pal $lightK
   $frames = @()

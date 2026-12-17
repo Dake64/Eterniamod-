@@ -8,13 +8,33 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
+  antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
+  - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el
+    brazo siguiéndola, hacia los dos lados y en el aire; el combo abajo-arriba-remate (el remate
+    más lento, desde detrás de la cabeza); la grieta de magma en el suelo bajo la punta (también al
+    borde de un hueco: sin suelo, sale en el aire); que el tajo de sangre siga saliendo; que el
+    sangrado, el Rastro Carmesí (Espadachín) y el +20 % de la Warblade sigan funcionando con el
+    golpe; que el temblor solo llegue en el remate; que la espada siga en la espalda al no usarla.
+  - **Chatterbox** (Alma de Ranger): que se vea con las dos manos y retroceda, con el fogonazo en
+    la boca de la bestia, hacia los dos lados; clic derecho (Both Barrels): 8 perdigones, el humo y
+    el anillo, el empujón hacia atrás (que no sirva para volar), y que dejando pulsado repita.
+  - **Elemental Sage Scepter** (Alma de Mago): el empuje al lanzar y el círculo rúnico del color
+    de cada elemento; clic derecho (Convergence): los cuatro elementos saliendo del círculo y
+    cruzándose en el cursor, el triple de maná; de cerca de una pared, que no salgan dentro de ella.
+  - **Thorn Lash** (Alma de Invocador): clic derecho (Barb Volley), un latigazo más lento y cinco
+    púas en abanico desde la punta que envenenan y marcan al enemigo para las invocaciones; que un
+    no-Invocador no pueda lanzar las púas; que la gota de veneno brille en una cueva.
+  - En todas: el dibujo nuevo a 1x en la ranura, en la mano y tirado en el suelo (con su brillo);
+    en multijugador, que el otro jugador vea el tajo, el arma en la mano y el disparo grande.
 - **P2 · Las 48 armaduras redibujadas (D-067) y sus efectos (D-068), sin jugar (2026-12-16).** Mirar:
   que cada pieza siga al cuerpo en todas las poses; que el brillo (`_Glow`) quede justo encima en
   cabeza, torso, brazos, hombros, piernas y capa, también con un tinte; que en una cueva oscura
   solo brille lo que es luz; que el efecto de set salga con las tres piezas (y en vanidad) y no
   con dos; que el anillo de aura de los 14 sets de cima no tape la señal de poder de la subclase;
   y en multijugador, que el otro jugador vea los efectos sin tirones.
-- **P2 · Los 70 accesorios con diseño propio (D-063), sin jugar** (Guerrero 2026-12-13; Ranger,
+- ~~**P2 · Los 70 accesorios con diseño propio (D-063), sin jugar**~~ **RESUELTO (2026-12-16):** el
+  dueño los probó: "ya los probé, se ven bien". (Guerrero 2026-12-13; Ranger,
   Mago e Invocador 2026-12-16). Mirar: que cada uno se mueva (4 fotogramas) en la ranura del
   inventario y tirado en el suelo, sin verse los cuatro apilados; que se lea a 1x en la ranura; que
   el tooltip siga siendo el suyo. Las piezas del Necromancer siguen quietas (D-061).
