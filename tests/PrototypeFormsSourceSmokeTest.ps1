@@ -299,4 +299,27 @@ if ($wake -notmatch 'AnswerTicks = 180;' -or $wake -notmatch 'ManaCostScale = 0\
 if ($wake -notmatch '(?s)PostUpdateEquips\(\).*?Player\.manaCost \*= ManaCostScale') { throw "The shard halves the mana cost after every accessory has had its say (PostUpdateEquips)." }
 if ($hjson -notmatch '(?s)CrownShard:\s*\{.*?\+6% magic damage, \+4% magic crit.*?3 seconds your spells cost half the mana') { throw "The shard's tooltip must say what it does (+6% magic damage, +4% magic crit, 3 seconds, half the mana)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's and the Ranger's pools, warnings, shots, damage and names, the Warrior's and the Mage's pieces)."
+# The Ranger's piece (the owner chose the Chainstring, 2026-12-18): the same drop, on its own form.
+if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<Chainstring>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormRanger, "PrototypeRangerForm"\)\)') {
+    throw "The Ranger form must drop the Chainstring to every player (DropPerPlayerOnThePlayer, always), on the Ranger-form condition."
+}
+if ($hjson -notmatch 'DropConditions\.PrototypeRangerForm:') { throw "en-US.hjson must describe the Ranger-form drop condition (DropConditions.PrototypeRangerForm)." }
+$string = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\Chainstring.cs")
+if ($string -notmatch 'class Chainstring : RangerAccessory') { throw "The Chainstring is a Ranger accessory." }
+if ($string -match 'AddRecipes') { throw "The Chainstring only drops from the Ranger form; it has no recipe." }
+$taut = Get-Content -Raw (Join-Path $repoRoot "Content\Players\ChainstringPlayer.cs")
+if ($taut -notmatch 'Player\.whoAmI != Main\.myPlayer') { throw "ChainstringPlayer: only the player's own client charges the answer." }
+if ($taut -notmatch 'AnswerTicks = 180;' -or $taut -notmatch 'AnswerBonus = 0\.5f;') { throw "The Chainstring's answer is 3 seconds and +50% (its tooltip says so)." }
+# One shot: everything one use looses in that tick, and the answer is spent the tick after.
+if ($taut -notmatch '(?s)public override void PreUpdate\(\)\s*\{\s*if \(loosedAt != 0 && loosedAt != Main\.GameUpdateCount\)\s*\{\s*answer = 0;') { throw "The Chainstring's answer must be spent once the tick of the answered shot is over." }
+$mark = Get-Content -Raw (Join-Path $repoRoot "Content\Globals\ChainstringGlobalProjectile.cs")
+if ($mark -notmatch 'source is not EntitySource_ItemUse use \|\| projectile\.owner != Main\.myPlayer') { throw "Only a shot a weapon looses, on its shooter's own client, can be answered." }
+# Arrows and bullets pierce, each foe once; a rocket or an energy shot keeps how it ends (it explodes where it hits).
+if ($mark -notmatch 'use\.Item\.useAmmo == AmmoID\.Arrow \|\| use\.Item\.useAmmo == AmmoID\.Bullet' -or $mark -notmatch 'projectile\.penetrate = -1;' -or $mark -notmatch 'projectile\.localNPCHitCooldown = -1;') {
+    throw "The answered shot pierces every foe, each once -- arrows and bullets only."
+}
+if ($mark -notmatch 'modifiers\.SourceDamage \*= 1f \+ ChainstringPlayer\.AnswerBonus;') { throw "The answered shot deals the Chainstring's 50% more." }
+if ($mark -notmatch 'bitWriter\.WriteBit\(answered\);' -or $mark -notmatch 'answered = bitReader\.ReadBit\(\);') { throw "The answered shot's mark must travel to every client (its violet trail)." }
+if ($hjson -notmatch '(?s)Chainstring:\s*\{.*?\+6% ranged damage, \+4% ranged crit.*?next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy') { throw "The Chainstring's tooltip must say what it does (+6% ranged damage, +4% ranged crit, 3 seconds, 50%, arrows and bullets pierce)." }
+
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's and the Ranger's pools, warnings, shots, damage and names, the Warrior's, the Mage's and the Ranger's pieces)."

@@ -682,6 +682,34 @@ $items += @{ n='SoulOfTheHunt'; W=13; H=17; t=7; dark='0A0C08'; glow=@('sl', 'sl
     foreach ($q in $fl) { WP $g $q[0] $q[1] '!sl' }; WP $g 6 3 '!slH'
   } }
 
+# CHAINSTRING (Prototype-01's Ranger form drops it, D-070; for any Ranger: when you are hit, your next
+# shot within 3 seconds deals 50% more and an arrow or bullet pierces every foe): a length of the
+# Vessel of the Bow's string -- its chain of light (PrototypeRangerForm draws it between the bow's
+# tips) -- coiled in a loop of twelve links, bright faces and dark sides in turn, its two ends
+# hanging out of the bottom of the coil to either side (like a coiled cord's two tails; tips on one
+# line through the loop read as a ring on a skewer, 2026-12-18), each still knotted to one of the
+# bow's horned bone tips, curling outward. A pulse of white light runs round the coil and the tips
+# glint in turn.
+$items += @{ n='Chainstring'; W=15; H=15; t=8; dark='0C0814'; glow=@('gl', 'glH')
+  pal=@{ bn='B0A2C0'; hn='D4C8E0'; gl='9B43EF'; glH='F0D8FF'; lk='4E1F86' }
+  fr=@{ gl=@('9B43EF', 'B866FF', '8236D0', 'C27AFF') }
+  d={ param($g, $f)
+    # the coil: twelve links round, the faces lit, the sides dark; the light runs round the faces
+    $lit = @(0, 1, 3, 4)[$f]
+    AEllRing $g 7.5 5.8 5.4 4.6 3.3 2.5 { param($dx, $dy)
+      $seg = [int][Math]::Floor(((([Math]::Atan2($dy, $dx) + [Math]::PI) / (2 * [Math]::PI)) * 12) + 0.5) % 12
+      if ($seg % 2) { return '!lk' }; if ($seg / 2 -eq $lit) { return '!glH' }; return '!gl' }
+    # the two tails, uneven as a coil hangs (two even ones read as legs): a long one down to the
+    # left, a short one out to the right
+    WP $g 3 10 '!gl'; WP $g 2 11 '!lk'; WP $g 2 12 '!gl'; WP $g 11 10 '!gl'
+    # the bow's horned tips knotted to them: the long tail's pointing down, the short one's hooking up
+    foreach ($q in @(@(1, 13, 'bn'), @(2, 13, 'bnD'), @(0, 14, 'hn'), @(1, 14, 'bnD'),
+                     @(12, 11, 'bn'), @(13, 11, 'bnD'), @(13, 10, 'hn'), @(14, 9, 'hn'))) {
+      WP $g $q[0] $q[1] ('!' + $q[2]) }
+    # the tips glint in turn
+    if ($f -eq 1) { WP $g 14 9 '!glH' }; if ($f -eq 3) { WP $g 0 14 '!glH' }
+  } }
+
 # =================================================================================================
 # THE MAGE (the Necromancer's three pieces wait for their subclass, D-061)
 # -------------------------------------------------------------------------------------------------

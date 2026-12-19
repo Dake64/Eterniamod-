@@ -193,7 +193,7 @@ peleó como Mago.
 
 ## 5. La forma TIRADOR: el Recipiente del Arco
 
-**[hecho] 2026-12-18, sin jugar (falta su botín).** El dueño: "si haz el commit, el crown shard y
+**[hecho] 2026-12-18, sin jugar.** El dueño: "si haz el commit, el crown shard y
 sigue con el tirador"; la propuesta que aceptó: "guarda distancia, dispara ráfagas y tiros marcados
 con una línea". Alma de Tirador → `ai[0] = 3`. Nombre: "Prototype-01, Vessel of the Bow".
 Código: `PrototypeRangerForm.cs` (ataques, la postura de los dos brazos, la cuerda y la flecha
@@ -256,9 +256,26 @@ barrido, y lo manda con el jefe; todas las flechas, las líneas y las franjas la
 servidor; el salto lo calcula cada máquina igual y el servidor lo corrige al mandar el jefe. La postura de los brazos,
 la cuerda y la flecha montada las calcula cada cliente.
 
-### Botín propio [propuesta]
+### Botín propio [hecho]
 
-Se elige con el dueño cuando vea el Tirador.
+El dueño eligió el tramo de cuerda ("si el chainstring", 2026-12-18) entre tres opciones (el tramo
+de cuerda, el carcaj, el manto de plumas). Es el **Chainstring**: accesorio para cualquier Tirador
+(Archer, Pistolero y Energy Gunner), +6 % de daño a distancia y +4 % de crítico a distancia; al
+recibir un golpe, tu siguiente disparo en 3 segundos es su tiro marcado: hace +50 % y, si es una
+flecha o una bala, atraviesa a todos los enemigos (a cada uno una vez). Los cohetes, las llamas y
+los disparos de energía solo se llevan el +50 %, para que sigan estallando donde chocan. Un
+"disparo" es todo lo que suelta un uso en ese mismo momento (toda la ráfaga de una escopeta). Cae
+como la hombrera y la esquirla: a cada jugador, en todos los modos, solo si peleó como Tirador.
+
+- Archivos: `Content/Items/Accessories/Chainstring.cs` (los números),
+  `Content/Players/ChainstringPlayer.cs` (la respuesta: la decide el cliente del propio jugador),
+  `Content/Globals/ChainstringGlobalProjectile.cs` (marca el disparo al salir, le da el +50 % y la
+  perforación, y manda la marca a los demás para que vean su estela violeta) y su icono en
+  `tools/gen_accessories.ps1` (4 cuadros: una luz corre por la espiral, las puntas brillan). El
+  icono se redibujó dos veces: un aro atravesado por un palo, luego un bichito con dos patas; ahora
+  es una espiral de cadena con una cola larga.
+- Prueba: `PrototypeFormsSourceSmokeTest` (sección 5) y `AccessorySourceSmokeTest` (pieza de jefe,
+  sin receta).
 
 ## 6. La última forma [propuesta]
 

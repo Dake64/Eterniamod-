@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-18**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-19**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -352,7 +352,7 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   de la forma Mago, sin receta. `CrownShard.cs`, `CrownShardPlayer.cs`, su icono en
   `gen_accessories.ps1` (el primero parecía un huevo y el segundo un fantasma; el tercero es una
   esquirla inclinada con una veta y una chispa).
-- **Hecho y guardado en un commit propio (compila y pasan las 211 pruebas; sin jugar): la forma TIRADOR**, "Prototype-01, Vessel of the
+- **Hecho y guardado en `a1cd44a` (compila y pasan las 211 pruebas; sin jugar): la forma TIRADOR**, "Prototype-01, Vessel of the
   Bow" (Alma de Tirador → `ai[0] = 3`). Un cazador de hueso con capucha violeta, capa larga, manto
   de plumas de hueso, carcaj de cuero a la espalda, bandolera de cadena y piernas en zancada. Los
   dos brazos, el arco de vértebras, la cuerda de luz y la flecha montada se dibujan en el código:
@@ -364,11 +364,17 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   parecía un tercer brazo y la capucha se salía del lienzo; arreglados. Pruebas ampliadas
   (`PrototypeForms` 3c —la regla de `OnSpawn` creció otra vez—, `BossSprite` con las puntas del
   arco, `ProjectileSprite`). Pasos de prueba: P1 en pendientes.
-- **Lo siguiente:** el botín del Tirador, que el dueño eligió entre tres ("si el chainstring"): el
-  **Chainstring**, un tramo de la cuerda de luz del arco (+6 % de daño a distancia, +4 % de
-  crítico; al recibir un golpe, tu siguiente disparo en 3 s atraviesa a todos y hace +50 %). Luego
-  la forma **Invocador**. El 02 con cuatro pares de brazos queda para después (idea del dueño en
-  `docs/prototype02-design.md`).
+- **Hecho y guardado en un commit propio (compila y pasan las 211 pruebas; sin jugar): el botín del Tirador, el Chainstring** (el dueño:
+  "si el chainstring, haz los commits y sigue con el invocador"). Accesorio de Tirador: +6 % de
+  daño y +4 % de crítico a distancia; al recibir un golpe, el siguiente disparo en 3 s hace +50 % y,
+  si es flecha o bala, atraviesa a todos (cohetes, llamas y energía solo el +50 %, para que sigan
+  estallando). `Chainstring.cs`, `ChainstringPlayer.cs`, `ChainstringGlobalProjectile.cs`, su icono
+  en `gen_accessories.ps1` (una espiral de cadena violeta con una cola larga y puntas de hueso).
+- **Aviso de los commits:** el primer commit del Crown Shard puso dos líneas del botín fuera de su
+  sitio (el script aplicaba trozos sin contexto) y no compilaba; se corrigió en el mismo commit antes
+  de seguir (`1b643a5`). El script de commits ahora aplica los trozos con contexto.
+- **Lo siguiente:** la forma **Invocador** (la última del 01). El 02 con cuatro pares de brazos queda
+  para después (idea del dueño en `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

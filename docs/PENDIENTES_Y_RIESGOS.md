@@ -88,7 +88,14 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - **Multijugador:** el mismo tiro marcado hacia el mismo sitio en los dos clientes, el barrido
     del mismo lado, las mismas franjas y el salto hacia el mismo lado.
   - Dificultad: si se siente justo (sobre todo el tiro marcado y la doble franja de la fase 3).
-  - Su **botín**: aún no tiene (lo elige el dueño).
+  - Su **botín**: además del de siempre, el **Chainstring** cae a cada jugador (solo en esta
+    forma; en el bestiario sale con su condición). Puesto por un Tirador: +6 % de daño a distancia
+    y +4 % de crítico; al recibir un golpe, un anillo violeta y motas en la mano durante 3
+    segundos. El siguiente disparo destella y deja una estela violeta: hace +50 % y, con arco o
+    arma de balas, atraviesa a todos los enemigos (a cada uno una vez). Una escopeta: toda la
+    ráfaga cuenta como un disparo. Un cohete debe seguir estallando al chocar. Con dos jugadores,
+    el otro también ve la estela. El icono: una espiral de cadena violeta con una cola larga y
+    puntas de hueso.
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
   - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el

@@ -282,6 +282,7 @@ namespace Eternia.Content.Systems
             ("ReactorCovenant", 4, 7),         // the vents light round the core
             ("EternalSight", 4, 9),            // the three stones light in turn, then all
             ("SoulOfTheHunt", 4, 7),           // the soul flickers off the arrowhead
+            ("Chainstring", 4, 8),             // a pulse of light runs round the coil, the tips glint
             // The Mage (the Necromancer's pieces stay still until it opens, D-061)
             ("StarwellCharm", 4, 8),           // the star twinkles in the well
             ("SiphonRing", 4, 7),              // motes of mana are drawn into the stone

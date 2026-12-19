@@ -17,6 +17,21 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-18 - El botín del Tirador: el Chainstring (D-070)
+
+- Objetivo: el dueño, "si el chainstring, haz los commits y sigue con el invocador".
+- Archivos principales: `Content/Items/Accessories/Chainstring.cs`,
+  `Content/Players/ChainstringPlayer.cs` y `Content/Globals/ChainstringGlobalProjectile.cs` (nuevos),
+  su icono en `tools/gen_accessories.ps1` (registrado en `WeaponAnimationSystem`), `Prototype01.cs`
+  (la caída con `PrototypeFormDropCondition(FormRanger, ...)`), `en-US.hjson` (nombre, tooltip y la
+  condición).
+- Cambios: accesorio de Tirador, +6 % de daño y +4 % de crítico a distancia; al recibir un golpe,
+  el siguiente disparo en 3 s hace +50 % y, si es flecha o bala, atraviesa a todos (a cada uno una
+  vez). Lo deciden el cliente del jugador y el disparo al salir; la marca viaja a los demás.
+- Verificacion: compila; pruebas ampliadas (`PrototypeFormsSourceSmokeTest` sección 5,
+  `AccessorySourceSmokeTest`). El icono se redibujó dos veces (un aro con un palo, un bichito).
+- Pendientes/riesgos: sin jugar (dentro del P1 del Tirador). Ver que un cohete siga estallando.
+
 ## 2026-12-18 - Prototype-01: la forma Tirador, el Recipiente del Arco (D-070)
 
 - Objetivo: el dueño, "si haz el commit, el crown shard y sigue con el tirador". La tercera de

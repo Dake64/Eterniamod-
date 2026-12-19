@@ -560,7 +560,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     todos los modos (fuera de la bolsa, que no sabe la forma). El del Guerrero, elegido por el
     dueño el 2026-12-18: el **Chainbound Pauldron**, una hombrera para cualquier Guerrero. El del
     Mago, elegido el mismo día ("el crown shard"): el **Crown Shard**, una esquirla de su corona
-    para cualquier Mago.
+    para cualquier Mago. El del Tirador ("si el chainstring"): el **Chainstring**, un tramo de la
+    cuerda de luz de su arco para cualquier Tirador.
   - Se hace una forma a la vez, empezando por el **Guerrero**, y se le enseña al dueño antes de
     seguir. El diseño vive en `docs/prototype01-forms.md`.
   - El **Prototype 02** (después): tendrá las cuatro clases a la vez, con un par de brazos por
