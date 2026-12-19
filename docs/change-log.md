@@ -17,6 +17,32 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-19 - Prototype-01: la forma Invocador, el Recipiente del Látigo (D-070)
+
+- Objetivo: el dueño, "si el chainstring, haz los commits y sigue con el invocador". La cuarta y
+  última de las formas del 01.
+- Archivos principales: `Content/NPCs/Bosses/PrototypeSummonerForm.cs` (nuevo), `Prototype01.cs`
+  (`FormSummoner = 4`, OnSpawn, la forma, el nombre), `en-US.hjson` (`Prototype01.FormSummoner`),
+  tres proyectiles nuevos en `Content/Projectiles/Bosses` (`PrototypeBoneHound`, `PrototypeBoneWing`,
+  `PrototypeBoneTotem`, con sus dibujos y `_Glow` al lado), `tools/gen_bosses.ps1`
+  (`Draw01Summoner`, `SummonerArm`, `SummonerHook`, `BoneHound`, `BoneWing`, `BoneTotem`; la lista
+  de piezas aprendió a guardar una pieza en otra carpeta, `dir`, y a responder a ETERNIA_ONLY por
+  el nombre de su forma, `tag`).
+- Cambios: con Alma de Invocador el 01 es un domador de hueso con una jaula de costillas por pecho
+  y un látigo de su cadena con un garfio; el brazo, la cadena (eslabón a eslabón, con retraso) y el
+  garfio se dibujan en el código. Pelea con criaturas que no se matan, se esquivan: sabuesos que
+  salen del suelo y corren, alas que te rodean y se lanzan, tótems que disparan (topes: 6 sabuesos,
+  3 tótems). Seis ataques (jauría, enjambre, latigazo que azuza a los sabuesos desde la fase 2,
+  tótem, descarga del núcleo, la Legión), todos con aviso; fase 3 propia (la jaula revienta). El
+  servidor crea todas las criaturas y manda la orden de azuzar en cada sabueso.
+- Verificacion: compila; pruebas ampliadas (`PrototypeFormsSourceSmokeTest` —sección 3d nueva y
+  la línea de OnSpawn creció con el Invocador—, `BossSpriteSourceSmokeTest` —el cuerpo, el brazo y
+  el garfio, y las hojas de las criaturas—). Vistas previas fuera del juego; la revisión (D-030)
+  encontró alas que parecían aletas, un tótem que parecía una copa y un garfio comido por el
+  contorno: arreglados. El chasquido perdió su destello blanco para no pasar de 3 por segundo.
+- Pendientes/riesgos: sin jugar (P1 en pendientes). Su botín: el dueño eligió el garfio del
+  látigo entre tres opciones; va en su propio paso.
+
 ## 2026-12-18 - El botín del Tirador: el Chainstring (D-070)
 
 - Objetivo: el dueño, "si el chainstring, haz los commits y sigue con el invocador".

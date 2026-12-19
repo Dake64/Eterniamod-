@@ -562,6 +562,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     Mago, elegido el mismo día ("el crown shard"): el **Crown Shard**, una esquirla de su corona
     para cualquier Mago. El del Tirador ("si el chainstring"): el **Chainstring**, un tramo de la
     cuerda de luz de su arco para cualquier Tirador.
+  - Las **criaturas del Invocador** (sabuesos, alas, tótems; 2026-12-19) son disparos del jefe:
+    se esquivan, no se matan. Un enemigo matable daría EXP y botín como cualquier otro (el mod da
+    EXP por cada NPC que muere) y se podría usar para subir de nivel. Si el dueño las quiere
+    matables, es otro paso, con su propia regla de EXP.
   - Se hace una forma a la vez, empezando por el **Guerrero**, y se le enseña al dueño antes de
     seguir. El diseño vive en `docs/prototype01-forms.md`.
   - El **Prototype 02** (después): tendrá las cuatro clases a la vez, con un par de brazos por

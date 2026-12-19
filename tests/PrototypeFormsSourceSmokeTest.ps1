@@ -15,6 +15,9 @@ $ErrorActionPreference = "Stop"
 #   3b. THE MAGE (2026-12-18), the same way: its pool by phase, every spell warned (a line, the
 #      circle of runes, the orb's flicker), its shots coloured and spawned by the server, its
 #      damage, the ray that burns only while it sweeps, the blink that cannot be struck.
+#   3c. THE RANGER (2026-12-18), the same way.
+#   3d. THE SUMMONER (2026-12-18): its creatures (hounds, wings, totems) under their caps, all
+#      spawned by the server; every crack glinted first; its whip live only while it cracks.
 #   4. Their names in the game text.
 #   5. ITS PIECE (the owner chose it, 2026-12-18): the Warrior form drops the Chainbound Pauldron
 #      to every player, in every mode, beside the usual spoils -- and only when it fought as a
@@ -33,13 +36,14 @@ $warrior = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 if ($p01 -notmatch 'public override void OnSpawn\(Terraria\.DataStructures\.IEntitySource source\)') { throw "Prototype01 must read its form as it spawns (OnSpawn)." }
 if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
 if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
-# (2026-12-18: the Mage joined the Warrior, then the Ranger; the line grew with each.)
-if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : soul == Souls\.SoulId\.Ranger \? FormRanger : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; a Ranger Soul -> the Ranger; no Soul or the Empty Soul -> the chained vessel)." }
-if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: NPC\.ai\[0\] == FormRanger \? new PrototypeRangerForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
-if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;' -or $p01 -notmatch 'public const float FormRanger = 3f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2, Ranger 3): a saved or synced boss reads them." }
+# (2026-12-18: the Mage joined the Warrior, then the Ranger, then the Summoner; the line grew with each.)
+if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : soul == Souls\.SoulId\.Ranger \? FormRanger : soul == Souls\.SoulId\.Summoner \? FormSummoner : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; a Ranger Soul -> the Ranger; a Summoner Soul -> the Summoner; no Soul or the Empty Soul -> the chained vessel)." }
+if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: NPC\.ai\[0\] == FormRanger \? new PrototypeRangerForm\(this\)\s*: NPC\.ai\[0\] == FormSummoner \? new PrototypeSummonerForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
+if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;' -or $p01 -notmatch 'public const float FormRanger = 3f;' -or $p01 -notmatch 'public const float FormSummoner = 4f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2, Ranger 3, Summoner 4): a saved or synced boss reads them." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormWarrior"\)') { throw "Prototype01 must name its Warrior form from the localization file." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormMage"\)') { throw "Prototype01 must name its Mage form from the localization file." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormRanger"\)') { throw "Prototype01 must name its Ranger form from the localization file." }
+if ($p01 -notmatch 'this\.GetLocalization\("FormSummoner"\)') { throw "Prototype01 must name its Summoner form from the localization file." }
 
 # ai[0] is the form's and no one else's.
 if ($base -match 'NPC\.ai\[0\]\s*=' ) { throw "PrototypeBoss writes ai[0], which holds Prototype-01's form." }
@@ -254,6 +258,75 @@ foreach ($p in @('PrototypeBoneArrow', 'PrototypePiercingShot')) {
     if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
 }
 
+# --- 3d. The Summoner (2026-12-18) ---------------------------------------------------------
+# It fights through what it calls: hounds out of the ground, wings out of its cage, totems that
+# spit bolts -- and its own whip. Its creatures are hostile projectiles: dodged, never killed (a
+# killable one would give EXP and drops like any enemy; that choice is the owner's, later).
+$summoner = Get-Content -Raw (Join-Path $bossDir "PrototypeSummonerForm.cs")
+if ($summoner -notmatch 'public override string Sheet => "Prototype01_Summoner";') { throw "The Summoner draws from its own sheets (Prototype01_Summoner)." }
+
+# Its pool by phase: the pack only while it has room for more, the swarm only when no wings are
+# out, the lash always; the totem from phase 2 (and only below its cap); the core vent and the
+# Legion in phase 3 -- the Legion never before three other attacks (sinceLegion).
+if ($summoner -notmatch '(?s)if \(Count\(ModContent\.ProjectileType<PrototypeBoneHound>\(\)\) < MaxHounds - 1\)\s*\{\s*pool\.Add\(FormAction\(Pack\)\);') { throw "The pack is called only while there is room for more hounds." }
+if ($summoner -notmatch '(?s)if \(Count\(ModContent\.ProjectileType<PrototypeBoneWing>\(\)\) == 0\)\s*\{\s*pool\.Add\(FormAction\(Swarm\)\);') { throw "The swarm is called only when no wings are out." }
+if ($summoner -notmatch 'pool\.Add\(FormAction\(Lash\)\);') { throw "The Summoner's pool lost its lash." }
+if ($summoner -notmatch '(?s)if \(phase >= 2\)\s*\{\s*if \(Count\(ModContent\.ProjectileType<PrototypeBoneTotem>\(\)\) < MaxTotems\)\s*\{\s*pool\.Add\(FormAction\(Totem\)\);') { throw "The totem belongs to phase 2 and on, below its cap." }
+if ($summoner -notmatch '(?s)if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);\s*if \(sinceLegion > 3\)\s*\{\s*pool\.Add\(FormAction\(Legion\)\);') { throw "The core vent and the Legion belong to phase 3, the Legion never before three other attacks." }
+
+# Its caps: never more than six hounds or three totems at once (checked again as each is called).
+if ($summoner -notmatch 'public const int MaxHounds = 6;' -or $summoner -notmatch 'public const int MaxTotems = 3;') { throw "The Summoner's caps moved (6 hounds, 3 totems)." }
+if ($summoner -notmatch '(?s)private void CallHound\(.*?Count\(ModContent\.ProjectileType<PrototypeBoneHound>\(\)\) >= MaxHounds') { throw "A hound must not be called over the cap." }
+if ($summoner -notmatch '(?s)private void CallTotem\(.*?Count\(ModContent\.ProjectileType<PrototypeBoneTotem>\(\)\) >= MaxTotems') { throw "A totem must not be called over the cap." }
+
+# Every blow is warned: the whip goes back and the hook glints before every crack and before the
+# totems; a hound climbs out of its circle harmless; a wing swells white before it dives.
+foreach ($attack in @('DoLash', 'DoTotem', 'DoLegion')) {
+    if ($summoner -notmatch "(?s)private void $attack\(Player player\).*?Glint\(\);") { throw "The Summoner's $attack must glint before it cracks." }
+}
+if ($summoner -notmatch '(?s)if \(t == wind - 8\)\s*\{\s*Glint\(\);\s*\}\s*if \(t >= wind\)\s*\{\s*StartCrack\(\);') { throw "Every lash glints before it starts (wind - 8, then StartCrack)." }
+
+# Every creature and the whip are spawned for everyone by the server, in the Prototype's colour.
+$calls = [regex]::Matches($summoner, 'Projectile\.NewProjectile\(').Count
+$colour = [regex]::Matches($summoner, 'Main\.myPlayer, [^;]*Boss\.Colour\);').Count
+if ($calls -eq 0 -or $calls -ne $colour) { throw "Every Summoner spawn must pass Main.myPlayer and the Prototype's colour (Boss.Colour) in ai[2] ($colour of $calls do)." }
+foreach ($m in [regex]::Matches($summoner, 'Projectile\.NewProjectile\(')) {
+    $before = MethodBefore $summoner $m.Index
+    if ($before -notmatch 'Server') { throw "A Summoner spawn has no Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+foreach ($call in @('CallHound', 'CallWing', 'CallTotem')) {
+    if ($summoner -notmatch "(?s)private void $call\([^)]*\)\s*\{\s*if \(!Server") { throw "$call must be the server's alone." }
+}
+if ($summoner -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Summoner's Server check must be the multiplayer client test." }
+# The spur (a crack in phase 2 and on: every hound leaps) is the server's, and travels with each hound.
+if ($summoner -notmatch '(?s)if \(!spur \|\| !Server\)\s*\{\s*return;\s*\}.*?p\.ai\[1\] = 1f;\s*p\.netUpdate = true;') { throw "The spur must be the server's, sent with each hound (ai[1], netUpdate)." }
+
+# Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md),
+# scaled like every Prototype shot.
+foreach ($d in @('WhipDamage = 26;', 'HoundDamage = 18;', 'WingDamage = 18;', 'TotemDamage = 16;')) {
+    if ($summoner -notmatch [regex]::Escape($d)) { throw "The Summoner's damage moved: $d (change the design and this test together)." }
+}
+if ($summoner -notmatch 'PrototypeBoss\.Damage\(\(int\)\(damage \* Boss\.DamageScale\)\)' -or $summoner -notmatch 'PrototypeBoss\.Damage\(\(int\)\(WhipDamage \* Boss\.DamageScale\)\)') { throw "The Summoner's spawns must scale their damage like every Prototype shot." }
+# The whip hurts only while a crack flies, never while it dies.
+if ($summoner -notmatch 'live = action == FormAction\(Lash\) && k >= 3 && k <= CrackAt \+ 10;') { throw "The whip must be live only in the crack's window." }
+if ($summoner -notmatch '(?s)public override bool Blade\(out Vector2 from, out Vector2 to, out float width\).*?return live && !Boss\.Dying;') { throw "The whip must hurt only while live, and never as it dies." }
+
+# Its creatures: hostile; a hound harmless while it climbs out and while it crumbles, a wing until
+# it dives, a totem never (only its bolts hurt, fired by the server's copy alone).
+foreach ($p in @('PrototypeBoneHound', 'PrototypeBoneWing', 'PrototypeBoneTotem')) {
+    $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
+    if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be hostile." }
+    if ($src -notmatch 'Main\.projFrames\[Type\] = 8;') { throw "$p draws 8 frames (4, and 4 burning)." }
+}
+$hound = Get-Content -Raw (Join-Path $projDir "PrototypeBoneHound.cs")
+$wing = Get-Content -Raw (Join-Path $projDir "PrototypeBoneWing.cs")
+$totem = Get-Content -Raw (Join-Path $projDir "PrototypeBoneTotem.cs")
+if ($hound -notmatch 'public override bool CanHitPlayer\(Player target\) => Risen && Projectile\.timeLeft > Crumble;') { throw "A hound must not bite while it climbs out or crumbles." }
+if ($wing -notmatch 'public override bool CanHitPlayer\(Player target\) => Diving;') { throw "A wing must not hurt until it dives." }
+if ($wing -notmatch 'private bool Warning => !Diving && Age >= DiveAt - WarnTicks;') { throw "A wing must warn before it dives." }
+if ($totem -notmatch 'public override bool CanHitPlayer\(Player target\) => false;') { throw "A totem must never hurt by touch (only its bolts)." }
+if ($totem -notmatch '(?s)if \(Projectile\.owner == Main\.myPlayer[^)]*\)\s*\{[^}]*Projectile\.NewProjectile\(') { throw "A totem's bolts must be fired by its owner's copy alone (the server's)." }
+
 # --- 4. Its name ------------------------------------------------------------------------------
 $hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
 if ($hjson -notmatch 'Prototype01\.FormWarrior:\s*Prototype-01, Vessel of the Blade' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormWarrior:\s*Prototype-01, Vessel of the Blade') {
@@ -264,6 +337,9 @@ if ($hjson -notmatch 'Prototype01\.FormMage:\s*Prototype-01, Vessel of the Tome'
 }
 if ($hjson -notmatch 'Prototype01\.FormRanger:\s*Prototype-01, Vessel of the Bow' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormRanger:\s*Prototype-01, Vessel of the Bow') {
     throw "en-US.hjson must name the Ranger form (NPCs.Prototype01.FormRanger)."
+}
+if ($hjson -notmatch 'Prototype01\.FormSummoner:\s*Prototype-01, Vessel of the Whip' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormSummoner:\s*Prototype-01, Vessel of the Whip') {
+    throw "en-US.hjson must name the Summoner form (NPCs.Prototype01.FormSummoner)."
 }
 
 # --- 5. Its piece -----------------------------------------------------------------------------
@@ -322,4 +398,4 @@ if ($mark -notmatch 'modifiers\.SourceDamage \*= 1f \+ ChainstringPlayer\.Answer
 if ($mark -notmatch 'bitWriter\.WriteBit\(answered\);' -or $mark -notmatch 'answered = bitReader\.ReadBit\(\);') { throw "The answered shot's mark must travel to every client (its violet trail)." }
 if ($hjson -notmatch '(?s)Chainstring:\s*\{.*?\+6% ranged damage, \+4% ranged crit.*?next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy') { throw "The Chainstring's tooltip must say what it does (+6% ranged damage, +4% ranged crit, 3 seconds, 50%, arrows and bullets pierce)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's and the Ranger's pools, warnings, shots, damage and names, the Warrior's, the Mage's and the Ranger's pieces)."
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's, the Ranger's and the Summoner's pools, warnings, shots, damage and names, the Summoner's creatures and caps, the Warrior's, the Mage's and the Ranger's pieces)."

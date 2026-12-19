@@ -364,7 +364,7 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   parecía un tercer brazo y la capucha se salía del lienzo; arreglados. Pruebas ampliadas
   (`PrototypeForms` 3c —la regla de `OnSpawn` creció otra vez—, `BossSprite` con las puntas del
   arco, `ProjectileSprite`). Pasos de prueba: P1 en pendientes.
-- **Hecho y guardado en un commit propio (compila y pasan las 211 pruebas; sin jugar): el botín del Tirador, el Chainstring** (el dueño:
+- **Hecho y guardado en `6514661` (compila y pasan las 211 pruebas; sin jugar): el botín del Tirador, el Chainstring** (el dueño:
   "si el chainstring, haz los commits y sigue con el invocador"). Accesorio de Tirador: +6 % de
   daño y +4 % de crítico a distancia; al recibir un golpe, el siguiente disparo en 3 s hace +50 % y,
   si es flecha o bala, atraviesa a todos (cohetes, llamas y energía solo el +50 %, para que sigan
@@ -373,8 +373,24 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
 - **Aviso de los commits:** el primer commit del Crown Shard puso dos líneas del botín fuera de su
   sitio (el script aplicaba trozos sin contexto) y no compilaba; se corrigió en el mismo commit antes
   de seguir (`1b643a5`). El script de commits ahora aplica los trozos con contexto.
-- **Lo siguiente:** la forma **Invocador** (la última del 01). El 02 con cuatro pares de brazos queda
-  para después (idea del dueño en `docs/prototype02-design.md`).
+- **Hecho y guardado en un commit propio (2026-12-19; compila y pasan las 211 pruebas; sin jugar): la forma INVOCADOR**, "Prototype-01,
+  Vessel of the Whip" (Alma de Invocador → `ai[0] = 4`), la cuarta y última del 01. Un domador de
+  hueso: abrigo largo, cuello de púas, una jaula de costillas por pecho con almas dentro, la otra
+  mano alzada con una runa. El brazo, el látigo de cadena (eslabón a eslabón, con retraso) y el
+  garfio de hueso se dibujan en el código. Pelea con criaturas que se esquivan, no se matan:
+  sabuesos que trepan del suelo y corren (tope 6), alas que te rodean y se lanzan, tótems que
+  disparan (tope 3). Seis ataques con aviso: jauría, enjambre, latigazo (desde la fase 2 azuza a
+  los sabuesos), tótem, descarga del núcleo y la Legión. Código: `PrototypeSummonerForm.cs` + 3
+  proyectiles (`PrototypeBoneHound`, `PrototypeBoneWing`, `PrototypeBoneTotem`). Arte:
+  `gen_bosses.ps1` (`Draw01Summoner`, `SummonerArm`, `SummonerHook`, `BoneHound`, `BoneWing`,
+  `BoneTotem`; la lista de piezas guarda las criaturas junto a sus clases). Revisión (D-030): alas
+  que parecían aletas, un tótem que parecía copa, un garfio comido por el contorno; arreglados.
+  Pruebas ampliadas (`PrototypeForms` 3d —la regla de `OnSpawn` creció otra vez—, `BossSprite`
+  con el brazo, el garfio y las criaturas). Pasos de prueba: P1 en pendientes. **Su botín:** el
+  dueño eligió el garfio del látigo ("el garfio del látigo", 2026-12-19) entre tres opciones.
+- **Lo siguiente:** el botín del Invocador, el **garfio del látigo** (+6 % de daño de invocación;
+  al recibir un golpe, tus invocaciones hacen +50 % durante 3 s). El 02 con cuatro pares de brazos
+  queda para después (idea del dueño en `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

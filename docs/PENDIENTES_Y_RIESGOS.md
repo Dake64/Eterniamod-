@@ -96,6 +96,33 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     ráfaga cuenta como un disparo. Un cohete debe seguir estallando al chocar. Con dos jugadores,
     el otro también ve la estela. El icono: una espiral de cadena violeta con una cola larga y
     puntas de hueso.
+- **P1 · Prototype-01 en forma INVOCADOR (D-070), sin jugar (2026-12-19).** El mismo mundo, con
+  **Alma de Invocador** puesta. Mirar (detalle en `docs/prototype01-forms.md`, sección 6):
+  - Que salga el domador de abrigo largo, con la jaula de costillas en el pecho (almas brillando
+    dentro), el cuello de púas, la mano alzada con la runa en la palma y el látigo en la mano del
+    lado que mira hacia ti; que la barra diga "Prototype-01, Vessel of the Whip".
+  - El **látigo**: la cadena sale del final del mango (no flotando), cuelga en reposo, sigue al
+    brazo con retraso al echarse atrás y restalla por delante con el garfio de hueso en la punta.
+    Antes de cada chasquido brilla el garfio. Solo hace daño mientras restalla (la mitad de fuera).
+  - La **jauría**: alza la mano, salen círculos de runas a tus lados y de ellos trepan sabuesos
+    (mientras trepan no muerden). Corren por el suelo, saltan paredes, se lanzan al acercarse y se
+    deshacen en huesos a los 5 segundos. Nunca más de 6. Que no se queden atascados ni caigan por
+    el suelo; que bajen por plataformas si estás debajo.
+  - El **enjambre**: salen alas de la jaula, te rodean sin hacer daño, se ponen blancas poco a poco
+    y se lanzan a través de ti, una tras otra.
+  - Desde la fase 2: cada chasquido **azuza** a los sabuesos vivos (saltan hacia ti a la vez), y el
+    **tótem**: azota el suelo, una grieta de luz y sale la columna con el cráneo; antes de cada
+    disparo crece la llama de su boca y el disparo sale de la boca. Nunca más de 3.
+  - La **Legión** (fase 3): se eleva, tres oleadas de sabuesos (uno por lado) y alas, y acaba con
+    un chasquido que lanza a toda la jauría.
+  - La **fase 3**: la jaula revienta (barrotes rotos hacia fuera, encendidos), el abrigo corto,
+    las púas del cuello ardiendo, las criaturas con llamas (los sabuesos en el lomo, las alas en
+    los bordes, el tótem con la columna agrietada de luz).
+  - Su muerte: la jaula estalla, el látigo y el brazo se apagan con él.
+  - **Multijugador:** las mismas criaturas en el mismo sitio en los dos clientes, el mismo látigo
+    a la vez, los sabuesos saltando juntos al azuzar.
+  - Dificultad: si la pantalla se llena demasiado (sobre todo la Legión con alas y tótems a la vez).
+  - Su **botín**: el garfio del látigo, elegido por el dueño (en obra).
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
   - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el

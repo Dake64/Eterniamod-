@@ -277,7 +277,101 @@ como la hombrera y la esquirla: a cada jugador, en todos los modos, solo si pele
 - Prueba: `PrototypeFormsSourceSmokeTest` (sección 5) y `AccessorySourceSmokeTest` (pieza de jefe,
   sin receta).
 
-## 6. La última forma [propuesta]
+## 6. La forma INVOCADOR: el Recipiente del Látigo
 
-- **Invocador:** llena la pantalla de criaturas y azota con látigos de cadena. Se diseña después
-  del Tirador.
+**[hecho] 2026-12-18/19, sin jugar.** El dueño: "si el chainstring, haz los commits y sigue con el invocador";
+la propuesta que aceptó: "llena la pantalla de criaturas y azota con látigos de cadena". Alma de
+Invocador → `ai[0] = 4`. Nombre: "Prototype-01, Vessel of the Whip".
+Código: `PrototypeSummonerForm.cs` (ataques, el brazo, la cadena del látigo eslabón a eslabón y el
+garfio, que se dibujan en el código, y quién crea las criaturas) y tres proyectiles nuevos en
+`Content/Projectiles/Bosses`: `PrototypeBoneHound` (el sabueso), `PrototypeBoneWing` (el ala) y
+`PrototypeBoneTotem` (el tótem; dispara el `PrototypePlasmaBolt` de siempre). El chasquido usa el
+`PrototypeBladeStrike` del Guerrero: hace daño a lo largo de la mitad exterior del látigo solo
+mientras restalla. Arte: `tools/gen_bosses.ps1` (`Draw01Summoner`, `SummonerArm`, `SummonerHook`,
+`BoneHound`, `BoneWing`, `BoneTotem`) → `Prototype01_Summoner.png` (+ `_Glow`, `_Phase3`,
+`_Phase3_Glow`), `Prototype01_SummonerArm.png` (el brazo con el mango; la cadena se ata a 92 px del
+hombro), `Prototype01_SummonerHook.png` (el garfio), cada uno con dos cuadros (normal y fase 3) y
+su `_Glow`; las criaturas, con 8 cuadros (4 y los mismos 4 ardiendo) y su `_Glow`, se guardan junto
+a sus clases. Para dibujar solo esta forma: `$env:ETERNIA_ONLY='Prototype01_Summoner'`. Pruebas:
+`PrototypeFormsSourceSmokeTest.ps1` (sección 3d) y `BossSpriteSourceSmokeTest.ps1`.
+
+Revisión del arte (D-030), 2026-12-19: las alas del ala de hueso eran de tela oscura y se leían
+como aletas de pez; ahora la membrana cercana es de luz violeta y la lejana oscura. La llama del
+tótem tapaba la cara del cráneo y parecía una copa; ahora el cráneo tiene cuencas, nariz y boca, y
+la llama sale de la boca (20 px bajo la punta: de ahí salen sus disparos). El mango del garfio era
+tan fino que el contorno se lo comía (una barra negra); se engrosó. El chasquido no lleva destello
+blanco (solo chispas): tres latigazos seguidos en la fase 3 daban 4 destellos en un segundo, y la
+regla es 3 como mucho; el destello lo da el aviso del garfio.
+
+### Cómo se ve
+
+Un domador de hueso, el que manda sobre la jauría:
+
+- **El pecho es una jaula.** Las costillas son barrotes de hueso alrededor del núcleo, y entre
+  ellos brillan las almas de las criaturas que aún no ha soltado. De ahí salen sus invocaciones.
+- **El látigo:** un mango de hueso y un látigo de su propia cadena (D-056: nunca pierde las
+  cadenas) que acaba en un garfio de hueso con una grieta violeta. El brazo y el látigo se dibujan
+  en el código: el brazo gira desde el hombro y la cadena lo sigue con retraso, eslabón a eslabón,
+  así que el látigo se echa atrás, restalla y cuelga de verdad.
+- **El cuerpo:** un abrigo largo y pesado abierto por delante, con un cuello alto de púas de hueso
+  detrás del cráneo; un cinto de cadena del que cuelgan tres amuletos de hueso; piernas abiertas,
+  plantado; la otra mano alzada junto a la cabeza, abierta, con una runa encendida en la palma:
+  el gesto de llamar.
+- **Fase 3:** la jaula revienta (los barrotes rotos hacia fuera, encendidos), el abrigo queda
+  corto y quemado, las púas del cuello arden y el fuego crece.
+
+### Sus criaturas
+
+Son de hueso, con un alma violeta dentro. No se matan: se esquivan, como los disparos de las otras
+formas (si el dueño las quiere matables, es otro paso).
+
+- **Sabueso de hueso:** sale del suelo en un círculo de runas (mientras sale no hace daño: es el
+  aviso), corre por el suelo hacia ti, salta paredes y escalones, y cuando estás cerca se lanza
+  contra ti. Dura 5 segundos y se deshace en huesos.
+- **Ala de hueso:** un cráneo con alas. Sale de la jaula, te rodea girando (sin hacer daño), se
+  pone blanca poco a poco (el aviso: un brillo que crece, no un parpadeo) y se lanza a través de ti.
+- **Tótem:** una columna de vértebras con un cráneo en lo alto. Sale del suelo en una grieta de
+  luz y te dispara durante 5 segundos (antes de cada disparo, la llama del cráneo crece). Luego se
+  derrumba.
+
+### Cómo pelea
+
+Espera a media distancia y deja que pelee su jauría; se acerca solo para azotar.
+
+| Ataque | Fases | Qué hace |
+|---|---|---|
+| **Jauría** | 1-3 | Alza la mano y la jaula brilla; 2 / 3 / 4 círculos marcan el suelo a tus lados y de cada uno sale un sabueso. Nunca más de 6 a la vez. |
+| **Enjambre** | 1-3 | Abre la jaula y salen 4 / 6 / 8 alas que te rodean; una a una parpadean y se lanzan a través de ti. |
+| **Latigazo** | 1-3 | Se acerca, echa el látigo atrás por encima de la cabeza (brilla el garfio) y lo restalla por delante. 1 / 2 / 3 latigazos. Desde la fase 2, cada chasquido **azuza a sus sabuesos**: los que estén vivos saltan hacia ti (el espejo de los látigos de Terraria, que mandan a tus invocaciones). |
+| **Tótem** | 2-3 | Azota el suelo y un tótem (dos en la fase 3) sale del suelo cerca de ti. Nunca más de 3 a la vez. |
+| **Descarga del núcleo** | 3 | La de siempre (la ventana del Pistolero), el látigo colgando. |
+| **La Legión** | 3 | Se eleva y la jaula se abre del todo: tres oleadas, cada una con un sabueso por cada lado de la pantalla y dos alas. Acaba con un chasquido. |
+
+Daño (antes del 0,75 del 01 y del extra de Experto): látigo 26, sabueso 18, ala 18, disparo del
+tótem 16.
+
+Tiempos (60 tics = 1 segundo), por fase 1 / 2 / 3: echar el látigo atrás 28 / 22 / 16 (el garfio
+brilla 8 tics antes), y 14 para los latigazos siguientes; el garfio restalla 15 tics después. Los
+sabuesos salen del suelo en 36 tics y viven 300; las alas salen una cada 4 tics y la primera se
+lanza a los 80, las demás cada 14 / 12 / 10, cada una avisando 18 tics antes. El tótem tarda 40 en
+salir y dispara 6 veces, una cada 54 tics (44 si arde). La Legión: tres oleadas cada 40 tics. Entre
+ataques espera a 330 px a un lado y 130 arriba.
+
+**Multijugador:** el servidor crea todas las criaturas y elige a quién persiguen; el látigo se
+calcula en cada máquina con la acción, el paso y el reloj del jefe; la orden de azuzar viaja en
+el propio sabueso; los disparos del tótem los crea solo la copia del servidor.
+
+### Botín propio [elegido, en obra]
+
+El dueño eligió el garfio ("el garfio del látigo", 2026-12-19) entre tres opciones (las otras
+tres formas dan una pieza de su propio cuerpo, para cualquier subclase de su clase, con una
+respuesta al recibir un golpe):
+
+1. **El garfio del látigo (el elegido):** +6 % de daño de invocación; al recibir un golpe, tus invocaciones
+   hacen +50 % durante 3 segundos (el jefe azuza a su jauría con el látigo; tú, con tu dolor).
+2. **El relicario-jaula** (una jaula de costillas pequeña con un alma dentro): +6 % de daño de
+   invocación; al recibir un golpe, sale de ti un ala de hueso que se lanza contra el enemigo más
+   cercano (una por golpe, como mucho una cada 3 segundos).
+3. **El collar de púas:** +4 % de daño de invocación y +1 de defensa por cada invocación activa
+   (hasta +5); al recibir un golpe, tus invocaciones vuelven a ti y se lanzan juntas contra quien
+   te golpeó.

@@ -848,6 +848,188 @@ function Draw01Ranger($layers,$f){
   [void]$layers.Add($fire)
 }
 
+# ============================== PROTOTYPE-01 AS A SUMMONER ==============================
+# THE VESSEL OF THE WHIP (D-070, 2026-12-18; docs/prototype01-forms.md section 6). Woken by a
+# Summoner, the vessel copies it: the same broken skull, star eye and violet core (D-056), as a TAMER
+# of bone -- a long heavy coat open down the front, a high COLLAR of bone spikes fanning behind the
+# skull, its far hand RAISED beside its head with a rune burning in the open palm (the summoner's
+# call), its chain worn as a belt with three bone charms hanging, legs planted wide -- and its CHEST A
+# CAGE: ribs of bone like bars round the core, the souls of its creatures glinting in the dark
+# between them. Its pack comes out of there.
+# THE WHIP ARM is drawn by the game (Prototype01_SummonerArm and _SummonerHook, below the sheet loop;
+# the chain between them, a link at a time; PrototypeSummonerForm): it turns from the near shoulder
+# (-17,-4), and the sheet keeps only the shoulder under its cap.
+# PHASE 3: the cage BURSTS -- its bars snapped and bent outward, their ends burning, the dark inside
+# ablaze -- the coat is torn short and burns at its hem, the collar's spikes break and burn, the
+# charms light up, the flames grow.
+function Draw01Summoner($layers,$f){
+  $sw = @(0,1,0,-1)[$f]                 # the coat's tails and the charms sway
+  $pulse = if ($f % 2 -eq 0) { 'glow' } else { 'glowdim' }
+  $other = if ($f % 2 -eq 0) { 'glowdim' } else { 'glow' }
+
+  # 1. behind everything: the collar of bone spikes fanning behind the skull, and the coat's back
+  $back = NewPart
+  if ($script:P3) {
+    rPoly $back @(-16,-10, 16,-10, 21,12, 25,30, 27,(46+$sw), 22,(41+$sw), 17,(49+$sw), 11,42, 5,48, -1,41, -7,(47-$sw), -13,(40-$sw), -19,(46-$sw), -22,(36-$sw), -21,12) 'cloth'
+  } else {
+    rPoly $back @(-16,-10, 16,-10, 22,12, 27,40, 30,(70+$sw), 25,(66+$sw), 21,(78+$sw), 15,(70+$sw), 9,76, 3,70, -3,(77-$sw), -9,(69-$sw), -15,(76-$sw), -21,(66-$sw), -25,(70-$sw), -24,40, -21,12) 'cloth'
+    rSeg $back @(-9,12,-14,70) 1 'fold'; rSeg $back @(10,12,17,70) 1 'fold'; rSeg $back @(0,30,1,72) 1 'fold'
+  }
+  [void]$layers.Add($back)
+  $collar = NewPart
+  $spikes = @(@(-12,-12,-25,-27,4), @(-9,-14,-19,-38,4.4), @(-4,-15,-8,-46,4.6), @(4,-15,8,-46,4.6), @(9,-14,19,-38,4.4), @(12,-12,25,-27,4))
+  foreach ($q in $spikes) {
+    $x1 = $q[2]; $y1 = $q[3]
+    if ($script:P3) { $x1 = $q[0] + ($q[2]-$q[0])*0.62; $y1 = $q[1] + ($q[3]-$q[1])*0.62 }
+    $dx=$x1-$q[0]; $dy=$y1-$q[1]; $d=[Math]::Sqrt($dx*$dx+$dy*$dy); $nx=-$dy/$d*$q[4]/2; $ny=$dx/$d*$q[4]/2
+    rPoly $collar @(($q[0]+$nx),($q[1]+$ny), $x1,$y1, ($q[0]-$nx),($q[1]-$ny)) 'bone'
+    rSeg $collar @($q[0],$q[1],($q[0]+$dx*0.7),($q[1]+$dy*0.7)) 1 'etch'
+    if ($script:P3) { rPx $collar @($x1,$y1) 'hot'; rPx $collar @(($x1-$dx/$d),($y1-$dy/$d)) 'glow' }
+  }
+  # the band the spikes stand in, round the back of the neck
+  rPoly $collar @(-14,-9, -12,-15, 0,-17, 12,-15, 14,-9, 0,-12) 'armor'
+  [void]$layers.Add($collar)
+
+  # 2. the far arm, raised beside the head: the sleeve up to a bone cuff, the open hand of bone, a
+  #    rune burning in the palm (its centre at (29,-31): PrototypeSummonerForm.Palm)
+  $fa = NewPart
+  rSeg $fa @(16,-6,26,-12) 7 'cloth'; rSeg $fa @(26,-12,29,-24) 6 'cloth'
+  rSeg $fa @(21,-9,27,-14) 1 'fold'
+  [void]$layers.Add($fa)
+  $fh = NewPart
+  rPoly $fh @(25.5,-22, 32.5,-22, 32.5,-26, 25.5,-26) 'bone'
+  rEll $fh @(29,-31,3.8,3.6) 'bone'
+  foreach ($q in @(@(26,-33,23.5,-39,22.5,-43), @(28,-34,27.5,-41,27,-46), @(30.5,-34,32,-41,33,-45), @(32,-32,35,-37,37,-40))) {
+    rSeg $fh @($q[0],$q[1],$q[2],$q[3]) 2.2 'bone'; rSeg $fh @($q[2],$q[3],$q[4],$q[5]) 1 'talon'
+  }
+  rSeg $fh @(25.5,-29,22.5,-30) 2 'bone'; rPx $fh @(21.5,-30.5) 'talon'
+  # the rune in the palm: a ring with a dot, burning
+  foreach ($d in @(@(-1.5,0),@(1.5,0),@(0,-1.5),@(0,1.5))) { rPx $fh @((29+$d[0]),(-31+$d[1])) 'rune' }
+  rPx $fh @(29,-31) $(if ($script:P3) { 'hot' } else { $pulse })
+  [void]$layers.Add($fh)
+
+  # 3. the legs planted wide, bone greaves over dark armour, feet pointing out
+  $legs = NewPart
+  rSeg $legs @(-5,32,-14,58) 10 'armor'; rSeg $legs @(-14,58,-19,92) 8 'armor'
+  rPoly $legs @(-24,89, -14,89, -13,96, -17,101, -31,104, -28,97) 'armor'
+  rSeg $legs @(5,32,14,58) 10 'armor'; rSeg $legs @(14,58,19,92) 8 'armor'
+  rPoly $legs @(14,89, 24,89, 28,97, 31,104, 17,101, 13,96) 'armor'
+  [void]$layers.Add($legs)
+  $lp = NewPart
+  foreach ($m in -1,1) {
+    rPoly $lp @((-9*$m),53, (-17*$m),52, (-22*$m),56, (-15*$m),58, (-17*$m),64, (-11*$m),61) 'bone'
+    rPoly $lp @((-14*$m),64, (-20*$m),64, (-23*$m),80, (-21*$m),90, (-16*$m),90, (-15*$m),79) 'bone'
+    rPoly $lp @((-22*$m),95, (-27*$m),95, (-31*$m),104, (-24*$m),101) 'bone'
+    rSeg $lp @((-18*$m),67,(-20*$m),86) 1 'etch'
+  }
+  if ($script:P3) { rSeg $lp @(-17,68,-19,82) 1 'glowdim'; rSeg $lp @(18,70,20,84) 1 $pulse }
+  [void]$layers.Add($lp)
+
+  # 4. the body: dark armour from the collar to the hips
+  $torso = NewPart
+  rBox $torso @(-3,-12,3,-8) 'armor'
+  rPoly $torso @(-14,-9, 14,-9, 15,4, 12,16, 10,24, 12,30, -12,30, -10,24, -12,16, -15,4) 'armor'
+  [void]$layers.Add($torso)
+
+  # 5. THE CAGE: its dark inside (ablaze in phase 3), the souls glinting in it, the core high in it,
+  #    and the bars -- four pairs of ribs from the breastbone round to the sides
+  $cage = NewPart
+  rEll $cage @(0,5,11,13.5) $(if ($script:P3) { 'glowdim' } else { 'shadow' })
+  $souls = @(@(-6,9),@(5,12),@(-3,15),@(7,4),@(-7,2),@(2,17))
+  $k = 0
+  foreach ($s in $souls) {
+    $key = if ((($k + $f) % 3) -eq 0) { 'hot' } elseif ((($k + $f) % 3) -eq 1) { 'glow' } else { 'glowdim' }
+    if ($script:P3) { $key = if ($key -eq 'glowdim') { 'glow' } else { 'hot' } }
+    rPx $cage @($s[0],$s[1]) $key; $k++
+  }
+  rSeg $cage @(0,-4,0,4) 1 'core'; rSeg $cage @(-4,0,4,0) 1 'core'
+  rPoly $cage @(0,-2.6, 2.6,0, 0,2.6, -2.6,0) 'hot'
+  foreach ($d in @(@(-2,-2),@(2,-2),@(-2,2),@(2,2))) { rPx $cage @($d[0],$d[1]) 'glow' }
+  [void]$layers.Add($cage)
+  $bars = NewPart
+  # the breastbone: a plate at the collar and a bar from under the core down
+  rPoly $bars @(-4,-10, 4,-10, 3,-5.5, 0,-4, -3,-5.5) 'bone'
+  rSeg $bars @(0,5,0,19) 2.4 'bone'
+  foreach ($y in -5,2,9,16) {
+    foreach ($m in -1,1) {
+      if ($script:P3 -and $y -ne -5) {
+        # snapped and bent outward, the broken end burning
+        rSeg $bars @((1.5*$m),$y,(7*$m),($y-1)) 2 'bone'
+        rSeg $bars @((7*$m),($y-1),(13*$m),($y-4)) 1.6 'bone'
+        rPx $bars @((13.5*$m),($y-4.5)) 'hot'; rPx $bars @((12*$m),($y-3.5)) 'glow'
+      } else {
+        rSeg $bars @((1.5*$m),$y,(8*$m),($y-1.6)) 2 'bone'
+        rSeg $bars @((8*$m),($y-1.6),(11.5*$m),($y+1.8)) 2 'bone'
+        rSeg $bars @((11.5*$m),($y+1.8),(10.5*$m),($y+5)) 1.6 'bone'
+      }
+    }
+  }
+  [void]$layers.Add($bars)
+
+  # 6. the belt of chain round the hips, three lengths hanging from it, each with a bone charm
+  $belt = NewPart
+  ChainCurve $belt @(-13,25) @(0,29) @(13,25) 4.5 5 4 'chain'
+  foreach ($q in @(@(-8,27,0),@(2,29,1),@(10,27,2))) {
+    $x = $q[0]; $y0 = $q[1]; $len = 9 + $q[2]*2; $s = @(0,1,0,-1)[($f + $q[2]) % 4]
+    $ex = $x + $s; $ey = $y0 + $len
+    rSeg $belt @($x,$y0,$ex,$ey) 1 'chain'
+    rPoly $belt @(($ex-2.4),($ey+0.5), $ex,($ey-1.5), ($ex+2.4),($ey+0.5), $ex,($ey+5)) 'bone'
+    rPx $belt @($ex,($ey+1.5)) $(if ($script:P3) { 'hot' } elseif ($q[2] -eq 1) { $pulse } else { $other })
+  }
+  [void]$layers.Add($belt)
+
+  # 7. the coat's front: two long flaps falling from the shoulders on either side of the open front,
+  #    over the thighs, a trim of bone down their inner edges; torn short and burning in phase 3
+  $coat = NewPart
+  if ($script:P3) {
+    rPoly $coat @(-15,-10, -9,-8, -12,12, -14,30, -15,(42-$sw), -19,(37-$sw), -23,(43-$sw), -25,30, -22,10) 'cloth'
+    rPoly $coat @(15,-10, 9,-8, 12,12, 14,30, 16,(44+$sw), 20,(38+$sw), 24,(45+$sw), 26,30, 23,10) 'cloth'
+    foreach ($q in @(@(-19,(37-$sw)),@(-15,(42-$sw)),@(20,(38+$sw)),@(24,(45+$sw)))) { rPx $coat @($q[0],$q[1]) $pulse }
+  } else {
+    rPoly $coat @(-15,-10, -9,-8, -12,12, -15,34, -16,(64-$sw), -20,(58-$sw), -24,(66-$sw), -27,(56-$sw), -26,30, -22,10) 'cloth'
+    rPoly $coat @(15,-10, 9,-8, 12,12, 15,34, 17,(66+$sw), 21,(60+$sw), 25,(68+$sw), 28,(57+$sw), 27,30, 23,10) 'cloth'
+    rSeg $coat @(-20,14,-22,56) 1 'fold'; rSeg $coat @(21,14,23,58) 1 'fold'
+  }
+  $hem = if ($script:P3) { 40 } else { 62 }
+  rSeg $coat @(-10,-8,-13,12) 1.5 'bone'; rSeg $coat @(-13,12,-15.5,$hem) 1.5 'bone'
+  rSeg $coat @(10,-8,13,12) 1.5 'bone'; rSeg $coat @(13,12,15.5,$hem) 1.5 'bone'
+  [void]$layers.Add($coat)
+
+  # 8. the shoulders: a bone cap on the far one (the near one is the arm's own, drawn by the game)
+  $sh = NewPart
+  rPoly $sh @(11,-12, 19,-14, 23,-8, 20,-2, 13,-5) 'bone'; rSeg $sh @(14,-10,20,-9) 1 'etch'
+  if ($script:P3) { rSeg $sh @(15,-7,19,-4) 1 'glow' } else { rPx $sh @(18,-11) $other }
+  [void]$layers.Add($sh)
+
+  # 9. the head: 01's horns, broken bone crown and black face round the star of its eye
+  $head = NewPart
+  rPoly $head @(-5,-25, -9,-31, -13,-35, -16.5,-41, -13.5,-31, -9.5,-22) 'bone'
+  rPoly $head @(5,-26, 9,-32, 12.5,-36, 15.5,-42, 13.5,-31.5, 9.5,-22) 'bone'
+  rPoly $head @(-9,-29, -7,-35, -4.5,-39.5, -2.5,-33, 2.5,-33, 4.5,-39, 7,-34.5, 9,-29, 9,-22, 6,-15, 2,-10.5, 0,-9.5, -2,-10.5, -6,-15, -9,-22) 'bone'
+  rPoly $head @(-5.5,-27, 5.5,-27, 5.5,-21, 3.5,-15.5, 0,-12.5, -3.5,-15.5, -5.5,-21) 'shadow'
+  rPoly $head @(-2,-32.5, 2,-32.5, 0.8,-28.5, -0.8,-28.5) 'shadow'
+  StarEye $head 0 (-21) ((@(4,5,4,3)[$f]) + $(if ($script:P3) { 1 } else { 0 }))
+  if ($script:P3) { rSeg $head @(-6,-35,-4,-29) 1 'glow'; rSeg $head @(5,-34,7,-28) 1 'glowdim' }
+  rSeg $head @(-7,-28,-5.5,-24) 1 'etch'; rSeg $head @(7.5,-27,8,-23) 1 'etch'
+  rSeg $head @(-0.5,-30,-3,-27.5) 1 $pulse
+  [void]$layers.Add($head)
+
+  # 10. in front: the flames licking off it (the collar burns in phase 3) and flecks drifting up
+  $fire = NewPart
+  $spots = @(@(0,-32,8),@(-4.5,-37,5),@(5,-36.5,5),@(-11,-26,5),@(11,-29,5),@(29,-40,5),@(-26,2,5),@(26,0,5),@(-16,30,4),@(16,30,4),@(-24,94,5),@(26,94,5))
+  if ($script:P3) { $spots += @(@(-15,-34,7),@(-8,-40,8),@(8,-40,8),@(15,-34,7),@(-22,40,6),@(22,42,6),@(0,20,6)) }
+  else { $spots += @(@(-23,60,5),@(24,62,5)) }
+  $grow = if ($script:P3) { 1.3 } else { 1 }
+  $i=0; foreach ($s in $spots) { Lick $fire $s[0] $s[1] ($s[2]*$grow) $f $i; $i++ }
+  $flecks = @(@(-8,-46),@(14,-47),@(-20,-38),@(36,-44),@(-31,-12),@(34,-16),@(-34,8),@(38,10),@(-34,32),@(38,36),@(-32,52),@(36,50),@(-32,74),@(35,72),@(-12,108),@(14,108))
+  $k=0
+  foreach ($p in $flecks) {
+    $y = $p[1] - (($f + $k) % 4); $key = if ($k % 3 -eq 0) { 'glow' } else { 'glowdim' }
+    rPx $fire @($p[0],$y) $key; rPx $fire @($p[0],($y-1)) $key; $k++
+  }
+  [void]$layers.Add($fire)
+}
+
 # ============================== PROTOTYPE-02 ==============================
 # THE VESSEL REPAIRED (2026-12-11, D-057). The owner: "si rediseña el 02 reparado y que se vea mas
 # majestuoso". The same body as Prototype-01, rebuilt and crowned: every crack of 01 mended with
@@ -1134,6 +1316,7 @@ foreach ($b in @(@{n='Prototype01'; art=172; s=1.0; lift=32; outline='120E1A'; d
                  @{n='Prototype01_Warrior'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Warrior}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
                  @{n='Prototype01_Mage'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Mage}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
                  @{n='Prototype01_Ranger'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Ranger}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
+                 @{n='Prototype01_Summoner'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Summoner}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
                  @{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
   # ETERNIA_ONLY=<name>: only the sheets and pieces whose name starts with it, and no icons (to try
   # one form's art quickly). Unset, everything is drawn as always.
@@ -1511,15 +1694,230 @@ function RangerHand($p3,$f){
   [void]$L.Add($cap)
   return ,$L
 }
+# ---- Prototype-01 as a Summoner: its WHIP ARM and the HOOK at the whip's end (D-070), drawn apart
+# from the body because the game moves them (PrototypeSummonerForm); the chain between them is the
+# game's, a link at a time (PrototypeChainLash's links). Like the others, each lies along +x from its
+# pivot on the MIDDLE row of its frame.
+#   ARM (56x20 art per frame; pivot art (7,10) = PrototypeSummonerForm.ArmPivot (14,20)): a bone cap
+#   over the shoulder, the coat's sleeve to a bone cuff with a rune, a bone fist round the whip's
+#   handle -- a haft of bone with chain wound round it, and a ring at its end, art (53,10), 92 px
+#   from the shoulder (HandleEnd), where the whip's chain is tied.
+#   HOOK (16x12 art per frame; pivot art (2,6) = HookPivot (4,12), the ring the last link holds): a
+#   shank of bone curving up into a barbed point, a back barb under it, a violet crack along it.
+#   Phase 3: the crack burns and a flame licks off its back.
+# And its CREATURES (PrototypeBoneHound, PrototypeBoneWing, PrototypeBoneTotem), drawn the same way
+# -- their own outline and light, a _Glow sheet of their lights -- and saved beside their classes in
+# Content/Projectiles/Bosses: 4 frames each, and 4 more burning (phase 3).
+#   HOUND (34x22 art, running RIGHT, paws on the bottom row): a low hound of bone -- a horned wolf's
+#   skull, a cage of ribs with a soul glinting in it, a tail of bone with a glowing tip -- 4 frames of
+#   a gallop (the far legs darker, behind). Burning: flames along its back.
+#   WING (24x18 art, flying RIGHT): a horned skull on two wings of bone and violet membrane (the far
+#   one darker, behind), a short tail -- 4 frames of a wingbeat. Burning: the wings' edges burn.
+#   TOTEM (16x40 art, standing): a column of vertebrae on a mound of broken ground, chain wound up
+#   it, a rune in it, and on top a horned skull, its jaws open on a flame (art row 10 = the shots'
+#   start, 20 px under its top: PrototypeBoneTotem.Jaws) -- 4 frames of the flame. Burning: the
+#   column cracks with light.
+function SummonerArm($p3,$f){
+  $W=56; $H=20; $L = New-Object System.Collections.ArrayList
+  $s = NewGrid $W $H
+  Seg $s 9 10 24 10 6.5 'cloth'
+  Poly $s @(20,6, 34,5.4, 35.5,7, 35.5,13, 34,14.6, 20,14) 'cloth'
+  Seg $s 24 8 33 7.4 1 'fold'
+  [void]$L.Add($s)
+  $cf = NewGrid $W $H
+  Poly $cf @(34.5,5, 38,4.6, 38.5,15.4, 34.5,15) 'bone'
+  Px $cf 36.5 10 $(if ($p3) { 'core' } else { 'rune' })
+  if ($p3) { Seg $cf 36.5 6 36.5 8 1 'glow' }
+  [void]$L.Add($cf)
+  $hd = NewGrid $W $H
+  Poly $hd @(44,8, 51,8.6, 51,11.4, 44,12) 'bone'
+  Ellipse $hd 53 10 2 2.4 'metal'
+  [void]$L.Add($hd)
+  $wr = NewGrid $W $H
+  Seg $wr 46.5 7.8 47.5 12.2 1.4 'chain'; Seg $wr 49 8.2 50 11.8 1.4 'chain'
+  Px $wr 53 10 $(if ($p3) { 'glow' } else { 'glowdim' })
+  [void]$L.Add($wr)
+  $fist = NewGrid $W $H
+  Poly $fist @(38.5,6, 43,5.5, 45.5,8, 45.5,12.5, 43,14.5, 38.5,14) 'bone'
+  Seg $fist 40.5 8.5 44 8.5 1 'etch'; Seg $fist 40.5 11.5 44 11.5 1 'etch'
+  [void]$L.Add($fist)
+  $cap = NewGrid $W $H
+  Poly $cap @(2,6, 8,3.5, 13,6, 12,12, 4,12.5) 'bone'
+  Seg $cap 4 8 10 6 1 'etch'
+  if ($p3) { Seg $cap 6 11 10 8 1 'glow' }
+  [void]$L.Add($cap)
+  return ,$L
+}
+function SummonerHook($p3,$f){
+  $W=16; $H=12; $L = New-Object System.Collections.ArrayList
+  $r = NewGrid $W $H
+  Ellipse $r 2.2 6 1.8 2.2 'metal'
+  [void]$L.Add($r)
+  $hk = NewGrid $W $H
+  Poly $hk @(3.5,3.6, 10,3.4, 12,2, 13.4,0, 15.8,1, 15.2,5.2, 12.8,8.4, 3.5,8.4) 'bone'
+  Poly $hk @(8.5,8, 12,11.6, 13,8) 'bone'
+  [void]$L.Add($hk)
+  $c = NewGrid $W $H
+  Seg $c 5 6 12 5.6 1 $(if ($p3) { 'core' } else { 'glowdim' })
+  Px $c 14.6 1.2 'talon'; Px $c 12 10 'talon'
+  if ($p3) { Px $c 8 6 'hot'; Poly $c @(6.5,4.6, 8,1.6, 9.5,4.4) 'glowdim'; Px $c 8 3.4 'glow' }
+  [void]$L.Add($c)
+  return ,$L
+}
+function BoneHound($p3,$f){
+  $W=34; $H=22; $L = New-Object System.Collections.ArrayList
+  $by = @(0,-1,0,0)[$f]
+  # the legs, by frame: (knee, paw) for the front and the back pair; the far pair half a stride on
+  $legs = @(
+    @(@(25,16),@(29,20.5),@(5,16),@(2,20.5)),
+    @(@(24,15),@(21,19),@(7,15),@(12,19)),
+    @(@(19,16),@(17,20.5),@(12,16),@(14,20.5)),
+    @(@(23,16),@(24,20.5),@(7,16),@(6,20.5)))
+  $far = $legs[($f + 2) % 4]; $near = $legs[$f]
+  $fl = NewGrid $W $H
+  foreach ($q in @(@(21,(12+$by),$far[0],$far[1]),@(9,(12+$by),$far[2],$far[3]))) {
+    Seg $fl $q[0] $q[1] $q[2][0] $q[2][1] 2.2 'metal'; Seg $fl $q[2][0] $q[2][1] $q[3][0] $q[3][1] 1.8 'metal'
+  }
+  [void]$L.Add($fl)
+  # the tail, the pelvis, the cage of ribs and the neck
+  $b = NewGrid $W $H
+  Seg $b 6 (8.5+$by) 3.5 (6+$by) 1.8 'bone'; Seg $b 3.5 (6+$by) 1.5 (3+$by) 1.4 'bone'
+  Ellipse $b 8 (9.5+$by) 3 2.4 'bone'
+  Seg $b 8 (9+$by) 22 (8+$by) 2.4 'bone'
+  Ellipse $b 15 (10.5+$by) 6.5 4.2 'bone'
+  Seg $b 21 (8+$by) 26 (7+$by) 3 'bone'
+  [void]$L.Add($b)
+  $in = NewGrid $W $H
+  Ellipse $in 15 (11+$by) 4.6 2.6 $(if ($p3) { 'glowdim' } else { 'shadow' })
+  foreach ($x in 12,15,18) { Seg $in $x (8.5+$by) $x (13.5+$by) 1 'bone' }
+  Px $in 13.5 (11+$by) $(if ($p3) { 'hot' } else { @('glow','glowdim','glow','core')[$f] })
+  Px $in 1 (2+$by) $(if ($p3) { 'hot' } else { @('glow','glowdim','glowdim','glow')[$f] })
+  [void]$L.Add($in)
+  # the near legs, in front
+  $nl = NewGrid $W $H
+  foreach ($q in @(@(21,(12+$by),$near[0],$near[1]),@(9,(12+$by),$near[2],$near[3]))) {
+    Seg $nl $q[0] $q[1] $q[2][0] $q[2][1] 2.4 'bone'; Seg $nl $q[2][0] $q[2][1] $q[3][0] $q[3][1] 2 'bone'
+    Px $nl ($q[3][0]+1) $q[3][1] 'talon'
+  }
+  [void]$L.Add($nl)
+  # the skull: a wolf's, snout to the right, a horn swept back, its jaw and teeth, its eye
+  $sk = NewGrid $W $H
+  Poly $sk @(24,(4.5+$by), 29,(4+$by), 33,(6.5+$by), 33.5,(8.5+$by), 30,(9.5+$by), 27,(11+$by), 24,(9.5+$by)) 'bone'
+  Poly $sk @(26,(10+$by), 32,(9.6+$by), 31,(11.8+$by), 27,(12.2+$by)) 'bone'
+  Poly $sk @(25,(5+$by), 22,(1+$by), 20.5,(0.5+$by), 23,(3.8+$by)) 'bone'
+  Seg $sk 28 (8.2+$by) 32.5 (8.4+$by) 1 'etch'
+  [void]$L.Add($sk)
+  $ey = NewGrid $W $H
+  Px $ey 27 (6.5+$by) $(if ($p3) { 'hot' } else { 'glow' }); Px $ey 30 (10+$by) 'talon'; Px $ey 32 (9.8+$by) 'talon'
+  [void]$L.Add($ey)
+  if ($p3) {
+    $fire = NewGrid $W $H
+    $i = 0
+    foreach ($x in 10,15,20) {
+      $tall = 3.5 + @(0,1,0,-1)[($f + $i) % 4]
+      Poly $fire @(($x-1.6),(7+$by), $x,(7-$tall+$by), ($x+1.6),(7+$by)) 'glowdim'; Px $fire $x (6+$by) 'glow'; $i++
+    }
+    [void]$L.Add($fire)
+  }
+  return ,$L
+}
+function BoneWing($p3,$f){
+  $W=24; $H=18; $L = New-Object System.Collections.ArrayList
+  # each frame: elbow, tip, and the trailing edge back to the body
+  $wf = @(
+    @(@(8,1.5),@(1,0.5),@(2,8),@(9,10)),
+    @(@(6,4),@(0.5,5),@(1.5,11),@(9,11.5)),
+    @(@(7,13),@(1.5,17),@(7,17.5),@(11,12.5)),
+    @(@(6,7),@(0.5,9),@(3,14),@(9,12)))[$f]
+  # (the near membrane is soul-light, in the glow sheet: dark cloth there read as a fish's fin,
+  # 2026-12-18; the far one is dark, behind)
+  foreach ($side in 'far','near') {
+    $o = if ($side -eq 'far') { @(2,-1) } else { @(0,0) }
+    $mem = if ($side -eq 'far') { 'cloth' } else { 'glowdim' }; $bn = if ($side -eq 'far') { 'metal' } else { 'bone' }
+    $S = @((12+$o[0]),(8+$o[1])); $E = @(($wf[0][0]+$o[0]),($wf[0][1]+$o[1])); $T = @(($wf[1][0]+$o[0]),($wf[1][1]+$o[1]))
+    $A = @(($wf[2][0]+$o[0]),($wf[2][1]+$o[1])); $B = @(($wf[3][0]+$o[0]),($wf[3][1]+$o[1]))
+    $m = NewGrid $W $H
+    Poly $m @($S[0],$S[1], $E[0],$E[1], $T[0],$T[1], $A[0],$A[1], $B[0],$B[1]) $mem
+    [void]$L.Add($m)
+    $g = NewGrid $W $H
+    Seg $g $S[0] $S[1] $E[0] $E[1] 1.8 $bn; Seg $g $E[0] $E[1] $T[0] $T[1] 1.2 $bn; Seg $g $E[0] $E[1] $A[0] $A[1] 1 $bn
+    if ($p3 -and $side -eq 'near') { Seg $g $T[0] $T[1] $A[0] $A[1] 1 'glowdim'; Px $g $T[0] $T[1] 'glow' }
+    [void]$L.Add($g)
+  }
+  # the tail and the skull, horned, facing right
+  $sk = NewGrid $W $H
+  Seg $sk 12 9.5 6 11 1.6 'bone'; Seg $sk 6 11 2.5 13 1 'bone'
+  Poly $sk @(12,5.5, 17,4.5, 21,6.5, 23,9.5, 20.5,11.5, 16,12.5, 12.5,11) 'bone'
+  Poly $sk @(14.5,5.5, 11.5,1.5, 10,0.5, 11,3, 12.8,6) 'bone'
+  Seg $sk 17 10.6 22 10.2 1 'etch'
+  [void]$L.Add($sk)
+  $ey = NewGrid $W $H
+  Box $ey 16.5 7 18.5 9 'shadow'
+  Px $ey 17.5 8 $(if ($p3) { 'hot' } else { 'glow' }); Px $ey 21 11 'talon'; Px $ey 19 11.4 'talon'
+  Px $ey 2 13.5 $(if ($p3) { 'glow' } else { @('glowdim','glow','glowdim','glow')[$f] })
+  [void]$L.Add($ey)
+  return ,$L
+}
+function BoneTotem($p3,$f){
+  $W=16; $H=40; $L = New-Object System.Collections.ArrayList
+  # the mound of broken ground it stands in, shards of bone in it
+  $md = NewGrid $W $H
+  Poly $md @(0.5,39.5, 2,35.5, 5,33.8, 11,33.8, 14,35.5, 15.5,39.5) 'armor'
+  [void]$L.Add($md)
+  $sh = NewGrid $W $H
+  Poly $sh @(2,39.5, 3,35, 4.5,39.5) 'bone'; Poly $sh @(11.5,39.5, 13,36, 14.2,39.5) 'bone'
+  [void]$L.Add($sh)
+  # the column: a dark core, vertebrae up it with a spike either side, chain wound round it, a rune
+  $cl = NewGrid $W $H
+  Seg $cl 8 13 8 34 3.2 'armor'
+  [void]$L.Add($cl)
+  $vt = NewGrid $W $H
+  foreach ($y in 31,26.5,22,17.5) {
+    Ellipse $vt 8 $y 4.2 2.2 'bone'; Seg $vt 5 $y 11 $y 1 'etch'
+    Poly $vt @(4,$y, 1.5,($y-2.2), 4.6,($y-1.2)) 'bone'; Poly $vt @(12,$y, 14.5,($y-2.2), 11.4,($y-1.2)) 'bone'
+  }
+  [void]$L.Add($vt)
+  $ch = NewGrid $W $H
+  Seg $ch 3.5 31 12.5 24 1.4 'chain'; Seg $ch 12.5 24 3.5 18.5 1.4 'chain'
+  Px $ch 8 22 $(if ($p3) { 'hot' } else { @('rune','glow','rune','glowdim')[$f] })
+  if ($p3) { Seg $ch 8 14 8 33 1 'glowdim'; Px $ch 8 26.5 'glow'; Px $ch 8 17.5 'glow' }
+  [void]$L.Add($ch)
+  # the skull on top: horned, facing out, its eyes lit, its jaws open on a flame
+  $sk = NewGrid $W $H
+  Poly $sk @(3.5,5, 5,2.5, 8,1.5, 11,2.5, 12.5,5, 12.5,9, 10.5,11.5, 8,12.5, 5.5,11.5, 3.5,9) 'bone'
+  Poly $sk @(3.8,5, 0.6,1.6, 0.6,0.6, 2.8,2, 4.8,3.4) 'bone'; Poly $sk @(12.2,5, 15.4,1.6, 15.4,0.6, 13.2,2, 11.2,3.4) 'bone'
+  # its face: two dark sockets, a nose, a wide mouth low in the jaw (a flame over the face read as a
+  # goblet, 2026-12-18)
+  Box $sk 4 4 6 6 'shadow'; Box $sk 10 4 12 6 'shadow'; Px $sk 8 7 'shadow'
+  Box $sk 5 9 11 11 'shadow'; Px $sk 6 9 'talon'; Px $sk 10 9 'talon'; Px $sk 8 9 'talon'
+  [void]$L.Add($sk)
+  $fl = NewGrid $W $H
+  Px $fl 5 5 $(if ($p3) { 'hot' } else { 'glow' }); Px $fl 11 5 $(if ($p3) { 'hot' } else { 'glow' })
+  # the flame out of its mouth (art row 10 = the shots' start, 20 px under its top)
+  $lean = @(0,0.5,0,-0.5)[$f]; $tall = @(0,1,0.5,1)[$f] + $(if ($p3) { 1.5 } else { 0 })
+  Poly $fl @(6,11, (7.5+$lean),(8.5-$tall), 8,9.6, (8.6+$lean),(8-$tall), 10,11) 'glow'
+  Px $fl 8 10 'hot'
+  if ($p3) { Px $fl 5 3 'glowdim'; Px $fl 11 3 'glowdim' }
+  [void]$L.Add($fl)
+  return ,$L
+}
 $Outline = '120E1A'
 $wNoRim = @('hot','core','glow','glowdim','rune','talon','seal','sealhot'); $wGlow = @('hot','core','glow','glowdim','rune')
+$projDir = Join-Path $repoRoot "Content\Projectiles\Bosses"
 # Each piece holds 'per' frames as it starts and as many more for phase 3, stacked.
 foreach ($piece in @(@{n='Prototype01_WarriorArm'; W=50; H=20; draw=${function:WarriorArm}}, @{n='Prototype01_WarriorBlade'; W=98; H=24; draw=${function:WarriorBlade}},
                      @{n='Prototype01_MageArm'; W=46; H=20; draw=${function:MageArm}}, @{n='Prototype01_MageStaff'; W=112; H=24; draw=${function:MageStaff}},
                      @{n='Prototype01_MageTome'; W=30; H=24; per=4; draw=${function:MageTome}},
                      @{n='Prototype01_RangerArm'; W=46; H=20; draw=${function:RangerArm}}, @{n='Prototype01_RangerBow'; W=28; H=104; draw=${function:RangerBow}},
-                     @{n='Prototype01_RangerHand'; W=40; H=16; draw=${function:RangerHand}})) {
-  if ($env:ETERNIA_ONLY -and $piece.n -notlike "$($env:ETERNIA_ONLY)*") { continue }
+                     @{n='Prototype01_RangerHand'; W=40; H=16; draw=${function:RangerHand}},
+                     @{n='Prototype01_SummonerArm'; W=56; H=20; draw=${function:SummonerArm}}, @{n='Prototype01_SummonerHook'; W=16; H=12; draw=${function:SummonerHook}},
+                     @{n='PrototypeBoneHound'; tag='Prototype01_Summoner'; W=34; H=22; per=4; draw=${function:BoneHound}; dir=$projDir},
+                     @{n='PrototypeBoneWing'; tag='Prototype01_Summoner'; W=24; H=18; per=4; draw=${function:BoneWing}; dir=$projDir},
+                     @{n='PrototypeBoneTotem'; tag='Prototype01_Summoner'; W=16; H=40; per=4; draw=${function:BoneTotem}; dir=$projDir})) {
+  # A creature goes by its form's name for ETERNIA_ONLY (tag), and is saved beside its class (dir).
+  $only = if ($piece.tag) { $piece.tag } else { $piece.n }
+  if ($env:ETERNIA_ONLY -and $only -notlike "$($env:ETERNIA_ONLY)*") { continue }
+  $into = if ($piece.dir) { $piece.dir } else { $dir }
   $per = if ($piece.per) { $piece.per } else { 1 }; $total = $per * 2
   $sheet = New-Object System.Drawing.Bitmap ($piece.W*2),($piece.H*2*$total)
   $glowSheet = New-Object System.Drawing.Bitmap ($piece.W*2),($piece.H*2*$total)
@@ -1530,8 +1928,8 @@ foreach ($piece in @(@{n='Prototype01_WarriorArm'; W=50; H=20; draw=${function:W
     $out[0].Dispose(); $out[1].Dispose()
   }
   $gr.Dispose(); $gg.Dispose()
-  SavePng $sheet (Join-Path $dir ($piece.n + ".png")); $made += @{N=$piece.n;B=$sheet;F=$total}
-  SavePng $glowSheet (Join-Path $dir ($piece.n + "_Glow.png")); $made += @{N=($piece.n + "_Glow");B=$glowSheet;F=$total}
+  SavePng $sheet (Join-Path $into ($piece.n + ".png")); $made += @{N=$piece.n;B=$sheet;F=$total}
+  SavePng $glowSheet (Join-Path $into ($piece.n + "_Glow.png")); $made += @{N=($piece.n + "_Glow");B=$glowSheet;F=$total}
   Write-Host ("  {0,-24} {1}x{2}  ({3} frames, and its glow mask)" -f $piece.n,$sheet.Width,$sheet.Height,$total)
 }
 

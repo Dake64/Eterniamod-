@@ -31,11 +31,12 @@ $required = @("PrototypeCore.png")
 # Prototype-01 takes a form from whoever wakes it (D-070, 2026-12-18): each form brings its own body
 # sheets ("<name>.png", "_Glow", "_Phase3", "_Phase3_Glow"), drawn by PreDraw from its SheetName,
 # with the hitbox of the boss it belongs to. Every body sheet below is held to the same rules.
-$bodies = @("Prototype01", "Prototype02", "Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger")
-$hitboxOf = @{ Prototype01 = "Prototype01"; Prototype02 = "Prototype02"; Prototype01_Warrior = "Prototype01"; Prototype01_Mage = "Prototype01"; Prototype01_Ranger = "Prototype01" }
+$bodies = @("Prototype01", "Prototype02", "Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger", "Prototype01_Summoner")
+$hitboxOf = @{ Prototype01 = "Prototype01"; Prototype02 = "Prototype02"; Prototype01_Warrior = "Prototype01"; Prototype01_Mage = "Prototype01"; Prototype01_Ranger = "Prototype01"; Prototype01_Summoner = "Prototype01" }
 $required += "Prototype01_Warrior.png"
 $required += "Prototype01_Mage.png"
 $required += "Prototype01_Ranger.png"
+$required += "Prototype01_Summoner.png"
 
 foreach ($boss in $bosses) {
     $required += "$boss.png"
@@ -144,7 +145,7 @@ foreach ($boss in $bodies) {
 if ($masks[$bosses[0]] -eq $masks[$bosses[1]]) {
     throw "Prototype01 and Prototype02 have the same silhouette; a pre-Hardmode and a Hardmode boss must not be one sprite."
 }
-foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger")) {
+foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger", "Prototype01_Summoner")) {
     if ($masks[$form] -eq $masks["Prototype01"]) {
         throw "$form has 01's own silhouette; a form must look like another boss (D-070)."
     }
@@ -154,6 +155,9 @@ if ($masks["Prototype01_Mage"] -eq $masks["Prototype01_Warrior"]) {
 }
 foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage")) {
     if ($masks["Prototype01_Ranger"] -eq $masks[$form]) { throw "The Ranger shares a silhouette with $form; each form must look like another boss (D-070)." }
+}
+foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger")) {
+    if ($masks["Prototype01_Summoner"] -eq $masks[$form]) { throw "The Summoner shares a silhouette with $form; each form must look like another boss (D-070)." }
 }
 
 foreach ($boss in $bosses) {
@@ -190,7 +194,9 @@ if ($baseSrc -notmatch 'new Rectangle\(0, NPC\.frame\.Y, body\.Width, frameHeigh
 foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png",
                     "Prototype01_Warrior.png", "Prototype01_Warrior_Phase3.png", "Prototype01_WarriorArm.png", "Prototype01_WarriorBlade.png",
                     "Prototype01_Mage.png", "Prototype01_Mage_Phase3.png", "Prototype01_MageArm.png", "Prototype01_MageStaff.png", "Prototype01_MageTome.png",
-                    "Prototype01_Ranger.png", "Prototype01_Ranger_Phase3.png", "Prototype01_RangerArm.png", "Prototype01_RangerBow.png", "Prototype01_RangerHand.png")) {
+                    "Prototype01_Ranger.png", "Prototype01_Ranger_Phase3.png", "Prototype01_RangerArm.png", "Prototype01_RangerBow.png", "Prototype01_RangerHand.png",
+                    "Prototype01_Summoner.png", "Prototype01_Summoner_Phase3.png", "Prototype01_SummonerArm.png", "Prototype01_SummonerHook.png",
+                    "..\..\Projectiles\Bosses\PrototypeBoneHound.png", "..\..\Projectiles\Bosses\PrototypeBoneWing.png", "..\..\Projectiles\Bosses\PrototypeBoneTotem.png")) {
     $bmp = Read-Bitmap (Join-Path $bossDir $file)
     try {
         if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$file is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
@@ -284,13 +290,15 @@ foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"E
 }
 
 # The forms' pieces (D-070): the Warrior's sword arm and greatsword, the Mage's staff arm, staff and
-# tome, the Ranger's bow arm, bow and drawing arm -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
+# tome, the Ranger's bow arm, bow and drawing arm, the Summoner's whip arm (its chain tied at the
+# handle's end, HandleEnd) and the hook at the whip's end -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
 # when it faces left must keep the pivot in place), a glow sheet the same size, and long enough to
 # hold the lengths the code turns them by. The arms and weapons have two frames (as it starts /
 # phase 3); the tome has eight (four of its pages turning, then the same burnt in phase 3).
 $warriorSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 $mageSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeMageForm.cs")
 $rangerSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeRangerForm.cs")
+$summonerSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeSummonerForm.cs")
 foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
                      @{ n = "Prototype01_WarriorBlade"; src = $warriorSrc; frames = 2; pivot = 'BladePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'GripToTip = (\d+)f' },
                      @{ n = "Prototype01_MageArm"; src = $mageSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
@@ -298,7 +306,9 @@ foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames 
                      @{ n = "Prototype01_MageTome"; src = $mageSrc; frames = 8; pivot = 'TomePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
                      @{ n = "Prototype01_RangerArm"; src = $rangerSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
                      @{ n = "Prototype01_RangerBow"; src = $rangerSrc; frames = 2; pivot = 'BowPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
-                     @{ n = "Prototype01_RangerHand"; src = $rangerSrc; frames = 2; pivot = 'HandPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'DrawArmLength = (\d+)f' })) {
+                     @{ n = "Prototype01_RangerHand"; src = $rangerSrc; frames = 2; pivot = 'HandPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'DrawArmLength = (\d+)f' },
+                     @{ n = "Prototype01_SummonerArm"; src = $summonerSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'HandleEnd = (\d+)f' },
+                     @{ n = "Prototype01_SummonerHook"; src = $summonerSrc; frames = 2; pivot = 'HookPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null })) {
     $path = Join-Path $bossDir "$($piece.n).png"; $glowPath = Join-Path $bossDir "$($piece.n)_Glow.png"
     if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $($piece.n).png or its _Glow; its form draws them (run tools/gen_bosses.ps1)." }
     if ($piece.src -notmatch $piece.pivot) { throw "Its form lost the pivot of $($piece.n)." }; $px = [int]$Matches[1]; $py = [int]$Matches[2]
@@ -318,6 +328,26 @@ foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames 
         if (-not $solid) { throw "$($piece.n) is empty where the code puts its end ($tipCol px); what you see would not be what hits." }
     } finally { $bmp.Dispose(); $glow.Dispose() }
 }
+# The Summoner's creatures (PrototypeBoneHound, PrototypeBoneWing, PrototypeBoneTotem) live beside
+# their classes in Projectiles/Bosses, drawn by tools/gen_bosses.ps1 like the pieces: 8 frames (4,
+# and the same 4 burning in phase 3), a glow sheet the same size, every frame drawn.
+$projBossDir = Join-Path $repoRoot "Content\Projectiles\Bosses"
+foreach ($creature in @("PrototypeBoneHound", "PrototypeBoneWing", "PrototypeBoneTotem")) {
+    $path = Join-Path $projBossDir "$creature.png"; $glowPath = Join-Path $projBossDir "${creature}_Glow.png"
+    if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $creature.png or its _Glow; the Summoner's creature draws them (run tools/gen_bosses.ps1)." }
+    $bmp = Read-Bitmap $path; $glow = Read-Bitmap $glowPath
+    try {
+        if ($glow.Width -ne $bmp.Width -or $glow.Height -ne $bmp.Height) { throw "${creature}_Glow.png is not the size of $creature.png." }
+        if ($bmp.Height % 8 -ne 0) { throw "$creature.png is $($bmp.Height) px tall: that does not split into 8 frames." }
+        $fh = $bmp.Height / 8
+        for ($f = 0; $f -lt 8; $f++) {
+            $drawn = $false
+            for ($y = $f * $fh; $y -lt ($f + 1) * $fh -and -not $drawn; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) { if ($bmp.GetPixel($x, $y).A -gt 0) { $drawn = $true; break } } }
+            if (-not $drawn) { throw "$creature.png: frame $f is empty." }
+        }
+    } finally { $bmp.Dispose(); $glow.Dispose() }
+}
+
 # The Ranger's bow lies ACROSS its arm and the game ties its string at the two tips, TipBack px
 # behind the grip and TipOut px out to either side (PrototypeRangerForm.Bowstring): both tips must
 # be inside the frame and drawn (within 3 art px), or the string would hang from thin air.
@@ -336,4 +366,4 @@ try {
     }
 } finally { $bmp.Dispose() }
 
-Write-Host "Boss sprite source smoke test passed (5 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, the Mage's arm, staff and tome, the Ranger's arms and bow (its string's ends on its tips), 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
+Write-Host "Boss sprite source smoke test passed (6 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, the Mage's arm, staff and tome, the Ranger's arms and bow (its string's ends on its tips), the Summoner's whip arm, hook and 3 creatures, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."

@@ -3386,6 +3386,7 @@ Mods: {
 			Prototype01.FormWarrior: Prototype-01, Vessel of the Blade
 			Prototype01.FormMage: Prototype-01, Vessel of the Tome
 			Prototype01.FormRanger: Prototype-01, Vessel of the Bow
+			Prototype01.FormSummoner: Prototype-01, Vessel of the Whip
 			Prototype02.DisplayName: Prototype-02
 			Griffin.DisplayName: Griffin
 			Manticore.DisplayName: Manticore
