@@ -191,9 +191,76 @@ peleó como Mago.
 - Prueba: `PrototypeFormsSourceSmokeTest` (sección 5) y `AccessorySourceSmokeTest` (pieza de jefe,
   sin receta).
 
-## 5. Las otras dos formas [propuesta]
+## 5. La forma TIRADOR: el Recipiente del Arco
 
-- **Tirador:** guarda distancia, dispara ráfagas y tiros marcados con una línea.
-- **Invocador:** llena la pantalla de criaturas y azota con látigos de cadena.
+**[hecho] 2026-12-18, sin jugar (falta su botín).** El dueño: "si haz el commit, el crown shard y
+sigue con el tirador"; la propuesta que aceptó: "guarda distancia, dispara ráfagas y tiros marcados
+con una línea". Alma de Tirador → `ai[0] = 3`. Nombre: "Prototype-01, Vessel of the Bow".
+Código: `PrototypeRangerForm.cs` (ataques, la postura de los dos brazos, la cuerda y la flecha
+montada, que se dibujan en el código, y la sincronización) y dos proyectiles nuevos en
+`Content/Projectiles/Bosses`: `PrototypeBoneArrow` (la flecha de la ráfaga, del salto, del barrido
+y de la lluvia) y `PrototypePiercingShot` (el tiro marcado: mucho más rápido que una flecha, y deja estela).
+Sus dibujos salen de `tools/gen_bolts.ps1` (pálidos, se tiñen del color del Prototipo). Arte del
+jefe: `tools/gen_bosses.ps1` (`Draw01Ranger`, `Feather`, `RangerArm`, `RangerBow`, `RangerHand`) →
+`Prototype01_Ranger.png` (+ `_Glow`, `_Phase3`, `_Phase3_Glow`), `Prototype01_RangerArm.png` (el
+brazo del arco), `Prototype01_RangerBow.png` (el arco, cruzado al brazo; la cuerda se ata a sus
+puntas, 25 px atrás y 100 px a cada lado de la empuñadura) y `Prototype01_RangerHand.png` (el brazo
+que tensa), cada uno con dos cuadros (normal y fase 3) y su `_Glow`. Pruebas:
+`PrototypeFormsSourceSmokeTest.ps1` (sección 3c), `BossSpriteSourceSmokeTest.ps1` (también que las
+puntas del arco estén donde se ata la cuerda) y `ProjectileSpriteSourceSmokeTest.ps1`.
 
-Se diseñan después del Mago.
+Revisión del arte (D-030), 2026-12-18: el carcaj de hueso blanco se leía como un tercer brazo
+colgando del hombro; ahora es un tubo de cuero oscuro con bordes de hueso, más fino y cruzado a la
+espalda. La punta de la capucha y tres llamas de la fase 3 se salían del lienzo por arriba (la
+prueba lo vio): se bajaron. El arco era muy fino: palas más gruesas y vértebras más marcadas.
+
+### Cómo se ve
+
+Un cazador de hueso, delgado, en guardia de tiro:
+
+- **El arco:** un arco largo de hueso hecho de vértebras, con puntas de cuerno, una grieta violeta
+  por las palas y la empuñadura envuelta en cadena. La **cuerda es un tramo de su cadena, de luz**
+  (D-056: nunca pierde las cadenas). Lo sostiene el brazo del lado que mira hacia ti.
+- **Los dos brazos se dibujan en el código:** el del arco gira desde el hombro y apunta; el otro
+  tensa la cuerda de verdad hasta la cara, con una flecha de hueso montada, y la suelta.
+- **El cuerpo:** capucha violeta detrás del cráneo (los cuernos la atraviesan; la cara se ve),
+  capa larga y rasgada, un manto de plumas de hueso en los hombros, un carcaj de cuero con bordes de hueso a la espalda
+  con flechas de plumas violetas, una cadena cruzada al pecho como bandolera y piernas en zancada.
+- **Fase 3:** la capucha arde, la capa queda corta, la bandolera se rompe, las flechas del carcaj
+  se encienden, la grieta del arco arde y el fuego crece.
+
+### Cómo pelea
+
+Guarda distancia (te espera lejos y a tu altura) y se aleja si te acercas. Todo tiro avisa: el arco
+se tensa y brilla la punta de la flecha, o una línea marca por dónde pasará.
+
+| Ataque | Fases | Qué hace |
+|---|---|---|
+| **Ráfaga** | 1-3 | Tensa (brilla la punta) y suelta 3 / 4 / 5 flechas seguidas, cada una apuntada a ti. En la fase 3, dos ráfagas. |
+| **Tiro marcado** | 1-3 | Tensa del todo; una línea tenue te sigue. Al fijarse, la línea brilla y deja de seguirte: apártate. Luego un tiro que atraviesa la pantalla. 1 / 2 / 3 tiros. |
+| **Lluvia de flechas** | 1-3 | Dispara al cielo; dos líneas marcan una franja ancha bajo ti y en ella llueven flechas: sal de la franja. En la fase 3 marca una segunda franja donde estés cuando empieza la primera. |
+| **Salto atrás** | 2-3 | Se agacha (brilla la punta), salta hacia atrás lejos de ti y en el aire suelta un abanico de 5 flechas (7 en la fase 3). |
+| **Descarga del núcleo** | 3 | La de siempre (la ventana del Pistolero), con el arco bajado. |
+| **Barrido del cazador** | 3 | Cruza el cielo en arco por encima de ti disparando sin parar, siempre a donde estabas hace un momento: si no te mueves, te da. |
+
+Daño (antes del 0,75 del 01 y del extra de Experto): flecha 20, tiro marcado 32, flecha de la
+lluvia 18.
+
+Tiempos (60 tics = 1 segundo), por fase 1 / 2 / 3: tensar la ráfaga 30 / 24 / 18; la línea que te
+sigue 40 / 34 / 28 y fija 22 / 18 / 15; la franja de la lluvia avisa 54 / 48 / 42 antes de la
+primera flecha y llueve 42 tics; el barrido dura 110 tics, una flecha cada 6. Entre ataques espera
+a 460 px a un lado y 60 arriba.
+
+**Multijugador:** el servidor fija hacia dónde apunta el tiro marcado y de qué lado empieza el
+barrido, y lo manda con el jefe; todas las flechas, las líneas y las franjas las crea solo el
+servidor; el salto lo calcula cada máquina igual y el servidor lo corrige al mandar el jefe. La postura de los brazos,
+la cuerda y la flecha montada las calcula cada cliente.
+
+### Botín propio [propuesta]
+
+Se elige con el dueño cuando vea el Tirador.
+
+## 6. La última forma [propuesta]
+
+- **Invocador:** llena la pantalla de criaturas y azota con látigos de cadena. Se diseña después
+  del Tirador.

@@ -289,6 +289,26 @@ $sprites = @(
       Ellipse $g 8 7.5 2.0 2.0 'core'
       if ($f -eq 0 -or $f -eq 2) { Px $g 8 (8-$r) 'core' } }
     pal=@{ tail='9A9AAA'; streak='E8E8F0'; glow='DCDCE8'; core='FFFFFF' } },
+ # ---------------- Prototype-01 as a Ranger (D-070, 2026-12-18) ----------------
+ # Its ARROW: a head of light, a shaft of bone and three vanes; a glint runs down the head and the
+ # vanes flutter. Points UP (it flies head first).
+ @{ n='PrototypeBoneArrow'; dir=(Join-Path $proj 'Bosses'); w=8; h=22; frames=4; outline='9C9CA6'; noRim=@('head','core')
+    draw={ param($g,$s,$f)
+      $vy = @(0,0.6,0,-0.6)[$f]
+      Poly $g @(1,(14+$vy), 3,13, 3,19, 0.5,(21.5+$vy)) 'vane'; Poly $g @(7,(14-$vy), 5,13, 5,19, 7.5,(21.5-$vy)) 'vane'
+      Box $g 3 6 4 20 'shaft'
+      Poly $g @(4,0, 7.5,6, 5,5.2, 5,7, 3,7, 3,5.2, 0.5,6) 'head'
+      Px $g 4 (1 + $f) 'core' }
+    pal=@{ head='E0E0EA'; shaft='A0A0B0'; vane='C4C4D2'; core='FFFFFF' } },
+ # Its MARKED SHOT: a heavy arrowhead of light with a white heart, a bright shaft, and a spiral of
+ # light wound round the shaft that turns a quarter each frame. Points UP.
+ @{ n='PrototypePiercingShot'; dir=(Join-Path $proj 'Bosses'); w=12; h=24; frames=4; outline='9C9CA6'; noRim=@('glow','core','streak','tail')
+    draw={ param($g,$s,$f)
+      for ($y=10;$y -lt 24;$y++){ $x = 5.5 + 3.4*[Math]::Sin($f*[Math]::PI/2 + $y*0.9); Px $g $x $y 'tail' }
+      Box $g 5 9 6 23 'streak'
+      Poly $g @(6,0, 11.5,9, 8,8, 8,10.5, 4,10.5, 4,8, 0.5,9) 'glow'
+      Poly $g @(6,1.8, 8.6,7.4, 6,8.8, 3.4,7.4) 'core' }
+    pal=@{ glow='DCDCE8'; core='FFFFFF'; streak='E8E8F0'; tail='9A9AAA' } },
 
  # ---------------- curse, elements, the yoyo ----------------
  @{ n='CurseBolt'; dir=$proj; w=8; h=8; outline='C0A0D8'; noRim=@('core')

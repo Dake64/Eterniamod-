@@ -31,10 +31,11 @@ $required = @("PrototypeCore.png")
 # Prototype-01 takes a form from whoever wakes it (D-070, 2026-12-18): each form brings its own body
 # sheets ("<name>.png", "_Glow", "_Phase3", "_Phase3_Glow"), drawn by PreDraw from its SheetName,
 # with the hitbox of the boss it belongs to. Every body sheet below is held to the same rules.
-$bodies = @("Prototype01", "Prototype02", "Prototype01_Warrior", "Prototype01_Mage")
-$hitboxOf = @{ Prototype01 = "Prototype01"; Prototype02 = "Prototype02"; Prototype01_Warrior = "Prototype01"; Prototype01_Mage = "Prototype01" }
+$bodies = @("Prototype01", "Prototype02", "Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger")
+$hitboxOf = @{ Prototype01 = "Prototype01"; Prototype02 = "Prototype02"; Prototype01_Warrior = "Prototype01"; Prototype01_Mage = "Prototype01"; Prototype01_Ranger = "Prototype01" }
 $required += "Prototype01_Warrior.png"
 $required += "Prototype01_Mage.png"
+$required += "Prototype01_Ranger.png"
 
 foreach ($boss in $bosses) {
     $required += "$boss.png"
@@ -143,13 +144,16 @@ foreach ($boss in $bodies) {
 if ($masks[$bosses[0]] -eq $masks[$bosses[1]]) {
     throw "Prototype01 and Prototype02 have the same silhouette; a pre-Hardmode and a Hardmode boss must not be one sprite."
 }
-foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage")) {
+foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger")) {
     if ($masks[$form] -eq $masks["Prototype01"]) {
         throw "$form has 01's own silhouette; a form must look like another boss (D-070)."
     }
 }
 if ($masks["Prototype01_Mage"] -eq $masks["Prototype01_Warrior"]) {
     throw "The Mage and the Warrior share a silhouette; each form must look like another boss (D-070)."
+}
+foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage")) {
+    if ($masks["Prototype01_Ranger"] -eq $masks[$form]) { throw "The Ranger shares a silhouette with $form; each form must look like another boss (D-070)." }
 }
 
 foreach ($boss in $bosses) {
@@ -185,7 +189,8 @@ if ($baseSrc -notmatch 'new Rectangle\(0, NPC\.frame\.Y, body\.Width, frameHeigh
 # core glow (whose alpha steps in rings) are all 2x2 blocks now (tools/gen_bosses.ps1).
 foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png",
                     "Prototype01_Warrior.png", "Prototype01_Warrior_Phase3.png", "Prototype01_WarriorArm.png", "Prototype01_WarriorBlade.png",
-                    "Prototype01_Mage.png", "Prototype01_Mage_Phase3.png", "Prototype01_MageArm.png", "Prototype01_MageStaff.png", "Prototype01_MageTome.png")) {
+                    "Prototype01_Mage.png", "Prototype01_Mage_Phase3.png", "Prototype01_MageArm.png", "Prototype01_MageStaff.png", "Prototype01_MageTome.png",
+                    "Prototype01_Ranger.png", "Prototype01_Ranger_Phase3.png", "Prototype01_RangerArm.png", "Prototype01_RangerBow.png", "Prototype01_RangerHand.png")) {
     $bmp = Read-Bitmap (Join-Path $bossDir $file)
     try {
         if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$file is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
@@ -279,17 +284,21 @@ foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"E
 }
 
 # The forms' pieces (D-070): the Warrior's sword arm and greatsword, the Mage's staff arm, staff and
-# tome -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
+# tome, the Ranger's bow arm, bow and drawing arm -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
 # when it faces left must keep the pivot in place), a glow sheet the same size, and long enough to
 # hold the lengths the code turns them by. The arms and weapons have two frames (as it starts /
 # phase 3); the tome has eight (four of its pages turning, then the same burnt in phase 3).
 $warriorSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 $mageSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeMageForm.cs")
+$rangerSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeRangerForm.cs")
 foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
                      @{ n = "Prototype01_WarriorBlade"; src = $warriorSrc; frames = 2; pivot = 'BladePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'GripToTip = (\d+)f' },
                      @{ n = "Prototype01_MageArm"; src = $mageSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
                      @{ n = "Prototype01_MageStaff"; src = $mageSrc; frames = 2; pivot = 'StaffPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'OrbAt = (\d+)f' },
-                     @{ n = "Prototype01_MageTome"; src = $mageSrc; frames = 8; pivot = 'TomePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null })) {
+                     @{ n = "Prototype01_MageTome"; src = $mageSrc; frames = 8; pivot = 'TomePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
+                     @{ n = "Prototype01_RangerArm"; src = $rangerSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
+                     @{ n = "Prototype01_RangerBow"; src = $rangerSrc; frames = 2; pivot = 'BowPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
+                     @{ n = "Prototype01_RangerHand"; src = $rangerSrc; frames = 2; pivot = 'HandPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'DrawArmLength = (\d+)f' })) {
     $path = Join-Path $bossDir "$($piece.n).png"; $glowPath = Join-Path $bossDir "$($piece.n)_Glow.png"
     if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $($piece.n).png or its _Glow; its form draws them (run tools/gen_bosses.ps1)." }
     if ($piece.src -notmatch $piece.pivot) { throw "Its form lost the pivot of $($piece.n)." }; $px = [int]$Matches[1]; $py = [int]$Matches[2]
@@ -309,5 +318,22 @@ foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames 
         if (-not $solid) { throw "$($piece.n) is empty where the code puts its end ($tipCol px); what you see would not be what hits." }
     } finally { $bmp.Dispose(); $glow.Dispose() }
 }
+# The Ranger's bow lies ACROSS its arm and the game ties its string at the two tips, TipBack px
+# behind the grip and TipOut px out to either side (PrototypeRangerForm.Bowstring): both tips must
+# be inside the frame and drawn (within 3 art px), or the string would hang from thin air.
+if ($rangerSrc -notmatch 'BowPivot = new Vector2\((\d+)f, (\d+)f\)') { throw "The Ranger lost its bow's pivot." }; $gx = [int]$Matches[1]; $gy = [int]$Matches[2]
+if ($rangerSrc -notmatch 'TipBack = (\d+)f;') { throw "The Ranger lost TipBack." }; $back = [int]$Matches[1]
+if ($rangerSrc -notmatch 'TipOut = (\d+)f;') { throw "The Ranger lost TipOut." }; $out = [int]$Matches[1]
+$bmp = Read-Bitmap (Join-Path $bossDir "Prototype01_RangerBow.png")
+try {
+    $fh = $bmp.Height / 2
+    foreach ($ty in @(($gy - $out), ($gy + $out))) {
+        $tx = $gx - $back
+        if ($tx -lt 0 -or $ty -lt 0 -or $ty -ge $fh) { throw "The Ranger's bow tip ($tx,$ty) is off its $($bmp.Width)x$fh frame." }
+        $hit = $false
+        for ($y = [Math]::Max(0, $ty - 6); $y -le [Math]::Min($fh - 1, $ty + 6); $y++) { for ($x = [Math]::Max(0, $tx - 6); $x -le [Math]::Min($bmp.Width - 1, $tx + 6); $x++) { if ($bmp.GetPixel($x, $y).A -gt 0) { $hit = $true } } }
+        if (-not $hit) { throw "The Ranger's bow has no tip where its string is tied ($tx,$ty)." }
+    }
+} finally { $bmp.Dispose() }
 
-Write-Host "Boss sprite source smoke test passed (4 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, the Mage's arm, staff and tome, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
+Write-Host "Boss sprite source smoke test passed (5 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, the Mage's arm, staff and tome, the Ranger's arms and bow (its string's ends on its tips), 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."

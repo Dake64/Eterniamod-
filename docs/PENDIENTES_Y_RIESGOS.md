@@ -63,6 +63,32 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - **Multijugador:** el mismo rayo hacia el mismo lado en los dos clientes, el mismo sitio al
     reaparecer, los mismos círculos y columnas de estrellas.
   - Dificultad: si se siente justo para esa etapa (daño, tiempos de aviso, cuánto se pega).
+- **P1 · Prototype-01 en forma TIRADOR (D-070), sin jugar (2026-12-18).** El mismo mundo, con
+  **Alma de Tirador** puesta. Mirar (detalle en `docs/prototype01-forms.md`, sección 5):
+  - Que salga el cazador de capucha violeta y capa larga, en zancada, con el carcaj oscuro a la
+    espalda y el arco de vértebras en la mano del lado que mira hacia ti; que la barra diga
+    "Prototype-01, Vessel of the Bow".
+  - La **cuerda**: de luz violeta, atada a las dos puntas del arco (no flotando). Al tensar, la
+    otra mano la lleva hacia atrás con una flecha montada cuya punta asoma por delante del arco;
+    al soltar, la cuerda vuelve recta.
+  - La **ráfaga**: tensa, brilla la punta, y salen 3 / 4 / 5 flechas seguidas hacia ti (dos
+    ráfagas en la fase 3). Las flechas vuelan de punta.
+  - El **tiro marcado**: una línea tenue te sigue, luego se fija y brilla; apartarse de la línea
+    lo esquiva. El tiro va muy rápido, deja estela y atraviesa la pantalla. 1 / 2 / 3 tiros.
+  - La **lluvia**: dispara al cielo, dos líneas verticales marcan una franja bajo ti, y la lluvia
+    no empieza antes de que acabe el aviso; salir de la franja la esquiva. Fase 3: una segunda
+    franja donde estés cuando empieza la primera.
+  - El **salto atrás** (fase 2+): se agacha, brilla, salta lejos de ti y en el aire suelta un
+    abanico de 5 flechas (7 en la fase 3).
+  - El **barrido** (fase 3): ruge, cruza el cielo en arco sobre ti disparando a donde estabas un
+    momento antes; moviéndote no te da. No sale dos veces seguidas.
+  - La **fase 3**: la capucha arde y queda como corona de llamas, la capa más corta, la bandolera
+    rota con los dos cabos brillando, las flechas del carcaj encendidas, el arco agrietado.
+  - Su muerte: el arco y los brazos se apagan con él.
+  - **Multijugador:** el mismo tiro marcado hacia el mismo sitio en los dos clientes, el barrido
+    del mismo lado, las mismas franjas y el salto hacia el mismo lado.
+  - Dificultad: si se siente justo (sobre todo el tiro marcado y la doble franja de la fase 3).
+  - Su **botín**: aún no tiene (lo elige el dueño).
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
   - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el

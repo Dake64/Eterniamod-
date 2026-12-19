@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-18 - Prototype-01: la forma Tirador, el Recipiente del Arco (D-070)
+
+- Objetivo: el dueño, "si haz el commit, el crown shard y sigue con el tirador". La tercera de
+  las cuatro formas.
+- Archivos principales: `Content/NPCs/Bosses/PrototypeRangerForm.cs` (nuevo), `Prototype01.cs`
+  (`FormRanger = 3`, OnSpawn, la forma, el nombre), `en-US.hjson` (`Prototype01.FormRanger`), dos
+  proyectiles nuevos en `Content/Projectiles/Bosses` (`PrototypeBoneArrow`,
+  `PrototypePiercingShot`), `tools/gen_bosses.ps1` (`Draw01Ranger`, `Feather`, `RangerArm`,
+  `RangerBow`, `RangerHand`), `tools/gen_bolts.ps1` (los dos dibujos).
+- Cambios: con Alma de Tirador el 01 es un cazador de capucha con un arco de vértebras; los dos
+  brazos, la cuerda de luz y la flecha montada se dibujan en el código (la mano tensa la cuerda de
+  verdad). Seis ataques (ráfaga, tiro marcado, lluvia de flechas en franjas, salto atrás con
+  abanico, descarga del núcleo, barrido del cazador), todos con aviso; fase 3 propia (la capucha
+  arde, la bandolera se rompe). El servidor fija el tiro marcado y el lado del barrido y crea
+  todos los disparos, líneas y franjas.
+- Verificacion: compila; pruebas ampliadas (`PrototypeFormsSourceSmokeTest` —la línea de OnSpawn
+  creció otra vez, ahora con el Tirador—, `BossSpriteSourceSmokeTest` —también que las puntas del
+  arco estén donde se ata la cuerda— y `ProjectileSpriteSourceSmokeTest`). Vistas previas fuera
+  del juego; la prueba encontró la capucha saliéndose del lienzo y la revisión (D-030) un carcaj
+  que se leía como un tercer brazo: arreglados.
+- Pendientes/riesgos: sin jugar (P1 en pendientes). Su botín: lo elige el dueño.
+
 ## 2026-12-18 - El botín del Mago: el Crown Shard (D-070)
 
 - Objetivo: el dueño eligió "el crown shard" entre tres opciones para la forma Mago.

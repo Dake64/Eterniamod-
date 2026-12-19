@@ -328,7 +328,7 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   pelea como Guerrero, en todos los modos.
 - **Guardado** en `230d644` (el dueño: "si haz el commit y sigue con el mago"), sin las
   armas D-069, que siguen sin guardar, y sin las líneas que tModLoader añade a `en-US.hjson`.
-- **Hecho y guardado en un commit propio (2026-12-18; compila y pasan las 211 pruebas; sin
+- **Hecho y guardado en un commit propio, `01c8366` (2026-12-18; compila y pasan las 211 pruebas; sin
   jugar; el dueño: "si haz el commit, el crown shard y sigue con el tirador"): la forma MAGO**,
   "Prototype-01, Vessel of the Tome" (Alma de Mago → `ai[0] = 2`). Un hechicero de hueso que
   flota, con túnica, cuello de abanico de hueso, estola con runas, corona rota flotante, un bastón
@@ -346,10 +346,29 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   orbe un cuadrito y la estrella se perdía en su línea. Pruebas ampliadas: `PrototypeForms`
   (su regla de `OnSpawn` creció con el Mago), `BossSprite` y `ProjectileSprite`. Pasos de prueba:
   P1 en pendientes.
-- **Lo siguiente:** el objeto del Mago, que el dueño eligió entre tres: el **Crown Shard** (+6 %
-  de daño mágico, +4 % de crítico mágico; al recibir un golpe, 3 s de hechizos a mitad de maná);
-  luego la forma **Tirador** y después el Invocador. El 02 con cuatro pares de brazos queda para
-  después (idea del dueño en `docs/prototype02-design.md`).
+- **Hecho y guardado en `1b643a5` (compila y pasan las 211 pruebas; sin jugar): el botín del Mago, el
+  Crown Shard** (el dueño lo eligió entre tres). Accesorio de Mago: +6 % de daño mágico, +4 % de
+  crítico mágico; al recibir un golpe, 3 s de hechizos a mitad de maná. Cae a cada jugador, solo
+  de la forma Mago, sin receta. `CrownShard.cs`, `CrownShardPlayer.cs`, su icono en
+  `gen_accessories.ps1` (el primero parecía un huevo y el segundo un fantasma; el tercero es una
+  esquirla inclinada con una veta y una chispa).
+- **Hecho y guardado en un commit propio (compila y pasan las 211 pruebas; sin jugar): la forma TIRADOR**, "Prototype-01, Vessel of the
+  Bow" (Alma de Tirador → `ai[0] = 3`). Un cazador de hueso con capucha violeta, capa larga, manto
+  de plumas de hueso, carcaj de cuero a la espalda, bandolera de cadena y piernas en zancada. Los
+  dos brazos, el arco de vértebras, la cuerda de luz y la flecha montada se dibujan en el código:
+  la mano tensa la cuerda de verdad. Seis ataques con aviso: ráfaga, tiro marcado (una línea te
+  sigue y se fija), lluvia de flechas en franjas marcadas, salto atrás con abanico, la descarga
+  del núcleo y el barrido del cazador (fase 3). Código: `PrototypeRangerForm.cs` + 2 proyectiles
+  (`PrototypeBoneArrow`, `PrototypePiercingShot`). Arte: `gen_bosses.ps1` (`Draw01Ranger`,
+  `RangerArm`, `RangerBow`, `RangerHand`) y `gen_bolts.ps1`. Revisión (D-030): el carcaj
+  parecía un tercer brazo y la capucha se salía del lienzo; arreglados. Pruebas ampliadas
+  (`PrototypeForms` 3c —la regla de `OnSpawn` creció otra vez—, `BossSprite` con las puntas del
+  arco, `ProjectileSprite`). Pasos de prueba: P1 en pendientes.
+- **Lo siguiente:** el botín del Tirador, que el dueño eligió entre tres ("si el chainstring"): el
+  **Chainstring**, un tramo de la cuerda de luz del arco (+6 % de daño a distancia, +4 % de
+  crítico; al recibir un golpe, tu siguiente disparo en 3 s atraviesa a todos y hace +50 %). Luego
+  la forma **Invocador**. El 02 con cuatro pares de brazos queda para después (idea del dueño en
+  `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

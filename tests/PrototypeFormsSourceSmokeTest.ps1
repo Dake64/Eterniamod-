@@ -33,12 +33,13 @@ $warrior = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 if ($p01 -notmatch 'public override void OnSpawn\(Terraria\.DataStructures\.IEntitySource source\)') { throw "Prototype01 must read its form as it spawns (OnSpawn)." }
 if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
 if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
-# (2026-12-18: the Mage joined the Warrior; the line grew with it.)
-if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; no Soul or the Empty Soul -> the chained vessel)." }
-if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
-if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2): a saved or synced boss reads them." }
+# (2026-12-18: the Mage joined the Warrior, then the Ranger; the line grew with each.)
+if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : soul == Souls\.SoulId\.Ranger \? FormRanger : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; a Ranger Soul -> the Ranger; no Soul or the Empty Soul -> the chained vessel)." }
+if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: NPC\.ai\[0\] == FormRanger \? new PrototypeRangerForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
+if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;' -or $p01 -notmatch 'public const float FormRanger = 3f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2, Ranger 3): a saved or synced boss reads them." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormWarrior"\)') { throw "Prototype01 must name its Warrior form from the localization file." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormMage"\)') { throw "Prototype01 must name its Mage form from the localization file." }
+if ($p01 -notmatch 'this\.GetLocalization\("FormRanger"\)') { throw "Prototype01 must name its Ranger form from the localization file." }
 
 # ai[0] is the form's and no one else's.
 if ($base -match 'NPC\.ai\[0\]\s*=' ) { throw "PrototypeBoss writes ai[0], which holds Prototype-01's form." }
@@ -193,6 +194,66 @@ foreach ($p in @('PrototypeRunePillar', 'PrototypeArcaneOrb', 'PrototypeArcaneBe
     if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
 }
 
+# --- 3c. The Ranger (2026-12-18) -----------------------------------------------------------
+$ranger = Get-Content -Raw (Join-Path $bossDir "PrototypeRangerForm.cs")
+if ($ranger -notmatch 'public override string Sheet => "Prototype01_Ranger";') { throw "The Ranger draws from its own sheets (Prototype01_Ranger)." }
+
+# Its pool by phase: the volley, the marked shot and the rain always; the leap from phase 2; the
+# core vent and the sweep in phase 3 -- the sweep never twice running (sinceSweep), and the count
+# kept by the server alone (only the server fills the pool).
+foreach ($a in @('pool\.Add\(FormAction\(Volley\)\);', 'pool\.Add\(FormAction\(Marked\)\);', 'pool\.Add\(FormAction\(Rain\)\);')) {
+    if ($ranger -notmatch $a) { throw "The Ranger's pool lost $a" }
+}
+if ($ranger -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Leap\)\);') { throw "The leap belongs to phase 2 and on." }
+if ($ranger -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Ranger's phase 3 like the shared fight's." }
+if ($ranger -notmatch '(?s)if \(sinceSweep > 3\)\s*\{\s*pool\.Add\(FormAction\(Sweep\)\);') { throw "The sweep belongs to phase 3, and never comes back before three other attacks." }
+
+# Every arrow is warned: the marked shot's line locks before it flies, the rain's strips are marked
+# before they fall; the volley, the leap and the sweep glint as the bow is drawn.
+if ($ranger -notmatch '(?s)private void DoMarked\(Player player\).*?Warn\(') { throw "The Ranger's marked shot must mark its line first (Warn)." }
+if ($ranger -notmatch '(?s)private void DoRain\(Player player\).*?MarkStrip\(' -or $ranger -notmatch '(?s)private void MarkStrip\(.*?Warn\(') { throw "The Ranger's rain must mark the strips it falls on (MarkStrip -> Warn)." }
+foreach ($attack in @('DoVolley', 'DoLeap', 'DoSweep')) {
+    if ($ranger -notmatch "(?s)private void $attack\(Player player\).*?Glint\(\);") { throw "The Ranger's $attack must glint before it looses." }
+}
+# The rain falls on a strip only after its warning has run out (stripAt + StripWarning).
+if ($ranger -notmatch 'int first = StripWarning - fall;') { throw "The rain must not reach a strip before its warning ends (first = StripWarning - fall)." }
+
+# Every shot carries the Prototype's colour and is spawned for everyone by the server.
+$calls = [regex]::Matches($ranger, 'Projectile\.NewProjectile\(').Count
+$colour = [regex]::Matches($ranger, 'Main\.myPlayer, [^;]*Boss\.Colour\);').Count
+if ($calls -eq 0 -or $calls -ne $colour) { throw "Every Ranger shot must pass Main.myPlayer and the Prototype's colour (Boss.Colour) in ai[2] ($colour of $calls do)." }
+foreach ($m in [regex]::Matches($ranger, 'Projectile\.NewProjectile\(')) {
+    $before = MethodBefore $ranger $m.Index
+    if ($before -notmatch 'Server') { throw "A Ranger shot is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+foreach ($m in [regex]::Matches($ranger, '(?<!void )Warn\(')) {
+    $before = MethodBefore $ranger $m.Index
+    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
+    if ($near -notmatch 'Server\)') { throw "A Ranger warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+if ($ranger -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Ranger's Server check must be the multiplayer client test." }
+
+# Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md):
+# every arrow goes through Shoot, which scales it like every Prototype shot, and names its damage.
+foreach ($d in @('ArrowDamage = 20;', 'PiercingDamage = 32;', 'RainDamage = 18;')) {
+    if ($ranger -notmatch [regex]::Escape($d)) { throw "The Ranger's damage moved: $d (change the design and this test together)." }
+}
+if ($ranger -notmatch '(?s)private void Shoot\(Vector2 from, Vector2 velocity, int type, int damage, float mode\)\s*\{\s*if \(!Server\).*?PrototypeBoss\.Damage\(\(int\)\(damage \* Boss\.DamageScale\)\)') { throw "The Ranger's Shoot must be the server's and scale its damage like every Prototype shot." }
+$shots = [regex]::Matches($ranger, '(?<!void )Shoot\(').Count
+$named = [regex]::Matches($ranger, '(?<!void )Shoot\([^;]*, (ArrowDamage|PiercingDamage|RainDamage), [01]f\);').Count
+if ($shots -eq 0 -or $shots -ne $named) { throw "Every Ranger arrow must name its damage (ArrowDamage, PiercingDamage or RainDamage): $named of $shots do." }
+
+# What the server locks in travels with the boss: the marked shot's aim and the sweep's side.
+foreach ($f in @('aim', 'sweepSide')) {
+    if ($ranger -notmatch "writer\.Write\($f\);" -or $ranger -notmatch "$f = reader\.ReadSingle\(\);") { throw "The Ranger's $f must travel in its sync (Send / Receive)." }
+}
+
+# Its shots are hostile.
+foreach ($p in @('PrototypeBoneArrow', 'PrototypePiercingShot')) {
+    $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
+    if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
+}
+
 # --- 4. Its name ------------------------------------------------------------------------------
 $hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
 if ($hjson -notmatch 'Prototype01\.FormWarrior:\s*Prototype-01, Vessel of the Blade' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormWarrior:\s*Prototype-01, Vessel of the Blade') {
@@ -200,6 +261,9 @@ if ($hjson -notmatch 'Prototype01\.FormWarrior:\s*Prototype-01, Vessel of the Bl
 }
 if ($hjson -notmatch 'Prototype01\.FormMage:\s*Prototype-01, Vessel of the Tome' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormMage:\s*Prototype-01, Vessel of the Tome') {
     throw "en-US.hjson must name the Mage form (NPCs.Prototype01.FormMage)."
+}
+if ($hjson -notmatch 'Prototype01\.FormRanger:\s*Prototype-01, Vessel of the Bow' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormRanger:\s*Prototype-01, Vessel of the Bow') {
+    throw "en-US.hjson must name the Ranger form (NPCs.Prototype01.FormRanger)."
 }
 
 # --- 5. Its piece -----------------------------------------------------------------------------
@@ -235,4 +299,4 @@ if ($wake -notmatch 'AnswerTicks = 180;' -or $wake -notmatch 'ManaCostScale = 0\
 if ($wake -notmatch '(?s)PostUpdateEquips\(\).*?Player\.manaCost \*= ManaCostScale') { throw "The shard halves the mana cost after every accessory has had its say (PostUpdateEquips)." }
 if ($hjson -notmatch '(?s)CrownShard:\s*\{.*?\+6% magic damage, \+4% magic crit.*?3 seconds your spells cost half the mana') { throw "The shard's tooltip must say what it does (+6% magic damage, +4% magic crit, 3 seconds, half the mana)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's and the Mage's pools, warnings, shots, damage and names, the Warrior's and the Mage's pieces)."
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's and the Ranger's pools, warnings, shots, damage and names, the Warrior's and the Mage's pieces)."
