@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-18 - Prototype-01: la forma Mago, el Recipiente del Tomo (D-070)
+
+- Objetivo: el dueño, "si haz el commit y sigue con el mago". La segunda de las cuatro formas.
+- Archivos principales: `Content/NPCs/Bosses/PrototypeMageForm.cs` (nuevo), `PrototypeForm.cs`
+  (`Beam`, y `Warn`/`FindGround` traídos del Guerrero), `PrototypeWarriorForm.cs` (sin esos dos),
+  `Prototype01.cs` (`FormMage = 2`, OnSpawn, la forma, el nombre), `en-US.hjson`
+  (`Prototype01.FormMage`), cinco proyectiles nuevos en `Content/Projectiles/Bosses`
+  (`PrototypeRuneTrap`, `PrototypeRunePillar`, `PrototypeArcaneOrb`, `PrototypeArcaneBeam`,
+  `PrototypeFallingStar`), `tools/gen_bosses.ps1` (`Draw01Mage`, `MageArm`, `MageStaff`,
+  `MageTome`, piezas con N cuadros por fase, `ETERNIA_ONLY`), `tools/gen_bolts.ps1` (los cinco
+  dibujos).
+- Cambios: con Alma de Mago el 01 es un hechicero flotante con bastón y tomo encadenado; seis
+  ataques (runas, orbes, rayo, parpadeo, descarga del núcleo, lluvia de estrellas), todos con
+  aviso; fase 3 propia (la cadena del tomo se rompe). El servidor fija el rayo, mueve el
+  parpadeo y crea todos los disparos; la transparencia del parpadeo se calcula en cada cliente.
+- Verificacion: compila; pasan las 211 pruebas (se ampliaron `PrototypeFormsSourceSmokeTest`
+  —la línea de OnSpawn creció con el Mago—, `BossSpriteSourceSmokeTest` y
+  `ProjectileSpriteSourceSmokeTest`). Vistas previas fuera del juego.
+- Pendientes/riesgos: sin jugar (P1 en pendientes). Su objeto de botín: el dueño eligió el
+  Crown Shard (se hace después del commit del Mago).
+
 ## 2026-12-18 - Prototype-01, cuatro jefes en uno: la forma Guerrero (D-070)
 
 - Pedido del dueño: "ahora mejoremos los bosses"; el 01 cambia según la clase de quien lo invoca,

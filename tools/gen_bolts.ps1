@@ -223,6 +223,72 @@ $sprites = @(
       Poly $g @(2.5,23.5, (4+$ln*0.6),(24-$h1*0.55), 5.5,(24-$h2*0.4), (7+$ln*0.6),(24-$h2*0.75), 8.5,(24-$h2*0.4), (10+$ln*0.6),(24-$h3*0.55), 11.5,23.5) 'hot'
       Box $g 1 22 12.9 23.9 'core' }
     pal=@{ flame='9E9EAE'; hot='DCDCE8'; core='FFFFFF' } },
+ # Prototype-01 as a Mage (D-070, 2026-12-18): pale like the Warrior's, tinted by the code.
+ # Its RUNE TRAP: a circle of runes seen from above -- two rings, eight glyphs between them that
+ # turn a step each frame, a six-pointed star in the middle. PrototypeRuneTrap lays it flat on the
+ # ground (squashed) and fills it with light until it bursts.
+ @{ n='PrototypeRuneTrap'; dir=(Join-Path $proj 'Bosses'); w=24; h=24; frames=4; outline='9C9CA6'; noRim=@('ring','mark','dim','core')
+    draw={ param($g,$s,$f)
+      for ($y=0;$y -lt 24;$y++){ for ($x=0;$x -lt 24;$x++){
+        $d=[Math]::Sqrt(($x+0.5-12)*($x+0.5-12)+($y+0.5-12)*($y+0.5-12))
+        if ($d -ge 10.6 -and $d -le 11.8) { Px $g $x $y 'ring' } elseif ($d -ge 7.2 -and $d -le 8.1) { Px $g $x $y 'dim' } } }
+      for ($i=0;$i -lt 8;$i++){
+        $a = ($i/8)*2*[Math]::PI + $f*[Math]::PI/16
+        $cx = 12 + 9.4*[Math]::Cos($a); $cy = 12 + 9.4*[Math]::Sin($a)
+        if ($i % 2 -eq 0) { Seg $g ($cx-0.8*[Math]::Sin($a)) ($cy+0.8*[Math]::Cos($a)) ($cx+0.8*[Math]::Sin($a)) ($cy-0.8*[Math]::Cos($a)) 1 'mark' }
+        else { Px $g $cx $cy 'mark' }
+      }
+      for ($i=0;$i -lt 6;$i++){
+        $a1 = ($i/6)*2*[Math]::PI - $f*[Math]::PI/24; $a2 = $a1 + 2*[Math]::PI/3
+        Seg $g (12+6.6*[Math]::Cos($a1)) (12+6.6*[Math]::Sin($a1)) (12+6.6*[Math]::Cos($a2)) (12+6.6*[Math]::Sin($a2)) 1 'dim'
+      }
+      Ellipse $g 12 12 1.6 1.6 'core' }
+    pal=@{ ring='E4E4EC'; mark='FFFFFF'; dim='9A9AAA'; core='FFFFFF' } },
+ # Its RUNE PILLAR: a stretch of a column of fire, its edges licking in waves that repeat every 24
+ # rows (so PrototypeRunePillar stacks it up the column without a seam), its heart white.
+ @{ n='PrototypeRunePillar'; dir=(Join-Path $proj 'Bosses'); w=16; h=24; frames=4; outline='9C9CA6'; noRim=@('flame','hot','core')
+    draw={ param($g,$s,$f)
+      for ($y=0;$y -lt 24;$y++){
+        $ph = 2*[Math]::PI*($y/24) + $f*[Math]::PI/2
+        $l = 2.2 + 1.4*[Math]::Sin($ph); $r = 13.8 + 1.4*[Math]::Sin($ph + 2.1)
+        $hl = 5 + 1*[Math]::Sin($ph + 1); $hr = 11 + 1*[Math]::Sin($ph + 3)
+        for ($x=0;$x -lt 16;$x++){
+          $c = $x + 0.5
+          if ($c -ge 7.2 -and $c -le 8.8) { Px $g $x $y 'core' } elseif ($c -ge $hl -and $c -le $hr) { Px $g $x $y 'hot' } elseif ($c -ge $l -and $c -le $r) { Px $g $x $y 'flame' }
+        } } }
+    pal=@{ flame='9E9EAE'; hot='DCDCE8'; core='FFFFFF' } },
+ # Its ORB: a ball of light -- a dim halo, its body, a white heart lit from the top left -- and four
+ # sparks circling it a step each frame. (2026-12-18: first drawn 14 wide with no halo, it read as
+ # a little square; now 18 with three rings.)
+ @{ n='PrototypeArcaneOrb'; dir=(Join-Path $proj 'Bosses'); w=18; h=18; frames=4; outline='9C9CA6'; noRim=@('haze','glow','core','spark')
+    draw={ param($g,$s,$f)
+      Ellipse $g 9 9 7.0 7.0 'haze'; Ellipse $g 9 9 5.2 5.2 'glow'; Ellipse $g 8.6 8.6 3.0 3.0 'core'; Px $g 7.4 6.8 'spark'
+      for ($i=0;$i -lt 4;$i++){ $a = $i*[Math]::PI/2 + $f*[Math]::PI/8; Px $g (9+8.2*[Math]::Cos($a)) (9+8.2*[Math]::Sin($a)) 'spark' } }
+    pal=@{ haze='8E8E9E'; glow='C8C8D4'; core='FFFFFF'; spark='FFFFFF' } },
+ # Its BEAM: a stretch of the arcane ray lying along +x, its haze waving in a wave that repeats
+ # every 8 columns (PrototypeArcaneBeam lays it end to end without a seam), a white core.
+ @{ n='PrototypeArcaneBeam'; dir=(Join-Path $proj 'Bosses'); w=8; h=16; frames=4; outline='9C9CA6'; noRim=@('haze','body','core')
+    draw={ param($g,$s,$f)
+      for ($x=0;$x -lt 8;$x++){
+        $ph = 2*[Math]::PI*($x/8) + $f*[Math]::PI/2
+        $ht = 1.4 + 1.1*[Math]::Sin($ph); $hb = 14.6 - 1.1*[Math]::Sin($ph + 1.6)
+        for ($y=0;$y -lt 16;$y++){
+          $c = $y + 0.5
+          if ($c -ge 6.6 -and $c -le 9.4) { Px $g $x $y 'core' } elseif ($c -ge 4.2 -and $c -le 11.8) { Px $g $x $y 'body' } elseif ($c -ge $ht -and $c -le $hb) { Px $g $x $y 'haze' }
+        } } }
+    pal=@{ haze='8A8A9A'; body='D8D8E4'; core='FFFFFF' } },
+ # Its FALLING STAR: a four-pointed star at its head and a tail of light behind it, a bright streak
+ # down the tail's middle; it twinkles. Points UP (it falls head first). (2026-12-18: first drawn
+ # 12 wide with a thread of a tail, it vanished on its own warning line; now 16 wide.)
+ @{ n='PrototypeFallingStar'; dir=(Join-Path $proj 'Bosses'); w=16; h=24; frames=4; outline='9C9CA6'; noRim=@('tail','streak','glow','core')
+    draw={ param($g,$s,$f)
+      $tl = @(23.5,22,23,21.5)[$f]; $r = @(7.2,6.2,6.8,6.0)[$f]
+      Poly $g @(4.4,9, 8,7, 11.6,9, 9.6,16, 8,$tl, 6.4,16) 'tail'
+      Poly $g @(6.8,9, 8,8, 9.2,9, 8.6,15, 8,($tl-3), 7.4,15) 'streak'
+      Poly $g @(8,(7.5-$r), 9.4,6.1, (8+$r),7.5, 9.4,8.9, 8,(7.5+$r), 6.6,8.9, (8-$r),7.5, 6.6,6.1) 'glow'
+      Ellipse $g 8 7.5 2.0 2.0 'core'
+      if ($f -eq 0 -or $f -eq 2) { Px $g 8 (8-$r) 'core' } }
+    pal=@{ tail='9A9AAA'; streak='E8E8F0'; glow='DCDCE8'; core='FFFFFF' } },
 
  # ---------------- curse, elements, the yoyo ----------------
  @{ n='CurseBolt'; dir=$proj; w=8; h=8; outline='C0A0D8'; noRim=@('core')

@@ -34,6 +34,28 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     los mismos avisos, y que la forma sea la de quien lo invocó. Esto también vale para el 01 de
     siempre y el 02: desde hoy solo el servidor elige el ataque y lo manda (antes cada cliente
     elegía el suyo).
+- **P1 · Prototype-01 en forma MAGO (D-070), sin jugar (2026-12-18).** El mismo mundo, con **Alma
+  de Mago** puesta. Mirar (detalle en `docs/prototype01-forms.md`, sección 4):
+  - Que salga el hechicero flotante de túnica, con el bastón en la mano del lado que mira hacia ti
+    y el tomo flotando junto a la otra mano, atado a la muñeca con una cadena que cuelga; que la
+    barra diga "Prototype-01, Vessel of the Tome".
+  - Las **runas**: el bastón golpea el aire, los círculos aparecen planos en el suelo (no
+    enterrados ni flotando), se llenan, parpadean al final y estallan en columnas; el círculo no
+    hiere, la columna sí. Fase 3: cinco seguidos que te persiguen.
+  - Los **orbes**: el tomo sube sobre la cabeza, los orbes giran alrededor del tomo, cada uno
+    parpadea en blanco antes de salir hacia ti.
+  - El **rayo** (fase 2+): dos líneas marcan el abanico; el rayo sale del orbe del bastón y lo
+    sigue al barrer (lo que se ve es lo que pega); se esquiva pegándose a él bajo el bastón o
+    por detrás; fase 3 de ida y vuelta. Que no hiera fuera del barrido.
+  - El **parpadeo** (fase 2+): se deshace en motas, queda solo el núcleo, no se le puede golpear,
+    reaparece al otro lado y suelta el anillo de chispas (dos en fase 3).
+  - La **lluvia de estrellas** (fase 3): el tomo abierto sobre la cabeza, cinco columnas con
+    huecos y luego seis en los huecos; que las estrellas se vean bien sobre sus líneas.
+  - La **fase 3**: la cadena del tomo se rompe (chispas en la muñeca y el tomo), quedan tres
+    eslabones colgando, la túnica más corta y rasgada, el tomo quemado.
+  - Su muerte: el bastón y el tomo se apagan con él.
+  - **Multijugador:** el mismo rayo hacia el mismo lado en los dos clientes, el mismo sitio al
+    reaparecer, los mismos círculos y columnas de estrellas.
   - Dificultad: si se siente justo para esa etapa (daño, tiempos de aviso, cuánto se pega).
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:

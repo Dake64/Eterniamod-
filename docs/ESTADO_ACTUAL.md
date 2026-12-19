@@ -311,7 +311,7 @@ las armas ... quiero q las mejores en todos los aspectos"; eligió "todo + ataqu
   cada commit). Pendiente de su ojo: la Molten da "poco contraste" en el revisor (0,55 contra 0,77
   de la Fiery Greatsword; la piedra negra es a propósito y su brillo va encima).
 
-**Los jefes: el Prototype-01, cuatro jefes en uno (D-070, 2026-12-18; el Guerrero guardado, sin jugar).**
+**Los jefes: el Prototype-01, cuatro jefes en uno (D-070, 2026-12-18; el Guerrero y el Mago guardados, sin jugar).**
 El dueño: "ahora mejoremos los bosses" y, para el 01, que cambie de forma, ataques y aspecto según
 la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las siete propuestas
 ("sí a todo, empieza con el guerrero"). Diseño: `docs/prototype01-forms.md`.
@@ -326,10 +326,30 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   cualquier Guerrero: +6 % de daño cuerpo a cuerpo, +5 de defensa, y tras recibir un golpe tu
   siguiente golpe cuerpo a cuerpo o de escudo en 3 s hace +50 %. Cae a cada jugador cuando el 01
   pelea como Guerrero, en todos los modos.
-- **Guardado** en un commit propio (el dueño: "si haz el commit y sigue con el mago"), sin las
+- **Guardado** en `230d644` (el dueño: "si haz el commit y sigue con el mago"), sin las
   armas D-069, que siguen sin guardar, y sin las líneas que tModLoader añade a `en-US.hjson`.
-- **Lo siguiente:** la forma **Mago** (y su objeto); luego el Tirador y el Invocador. El 02 con cuatro
-  pares de brazos queda para después (idea del dueño en `docs/prototype02-design.md`).
+- **Hecho y guardado en un commit propio (2026-12-18; compila y pasan las 211 pruebas; sin
+  jugar; el dueño: "si haz el commit, el crown shard y sigue con el tirador"): la forma MAGO**,
+  "Prototype-01, Vessel of the Tome" (Alma de Mago → `ai[0] = 2`). Un hechicero de hueso que
+  flota, con túnica, cuello de abanico de hueso, estola con runas, corona rota flotante, un bastón
+  de hueso con tres garras y un orbe (brazo y bastón dibujados aparte, giran desde el hombro) y
+  un tomo de hueso que flota atado a la muñeca con una cadena (pasa páginas, sube al lanzar; en
+  fase 3 la cadena se rompe y el tomo arde). Seis ataques con aviso: runas en el suelo que
+  estallan en columnas, orbes que giran alrededor del tomo, rayo que barre un abanico marcado
+  por dos líneas, parpadeo al otro lado con anillo de chispas, la descarga del núcleo y una lluvia
+  de estrellas por columnas con huecos. Código: `PrototypeMageForm.cs` + 5 proyectiles
+  (`PrototypeRuneTrap`, `PrototypeRunePillar`, `PrototypeArcaneOrb`, `PrototypeArcaneBeam`,
+  `PrototypeFallingStar`). `Warn` y `FindGround` pasaron del Guerrero a la base `PrototypeForm`.
+  Arte: `gen_bosses.ps1` (`Draw01Mage`, `MageArm`, `MageStaff`, `MageTome`; nuevo
+  `ETERNIA_ONLY` para dibujar solo unas hojas) y `gen_bolts.ps1`. Arreglos tras mirarlos (D-030):
+  el tomo parecía un letrero, la manga un trabuco, la estola una escalera, el cuello agujas, el
+  orbe un cuadrito y la estrella se perdía en su línea. Pruebas ampliadas: `PrototypeForms`
+  (su regla de `OnSpawn` creció con el Mago), `BossSprite` y `ProjectileSprite`. Pasos de prueba:
+  P1 en pendientes.
+- **Lo siguiente:** el objeto del Mago, que el dueño eligió entre tres: el **Crown Shard** (+6 %
+  de daño mágico, +4 % de crítico mágico; al recibir un golpe, 3 s de hechizos a mitad de maná);
+  luego la forma **Tirador** y después el Invocador. El 02 con cuatro pares de brazos queda para
+  después (idea del dueño en `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

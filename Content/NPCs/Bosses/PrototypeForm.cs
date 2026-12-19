@@ -5,6 +5,9 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
+using Terraria.ModLoader;
+
+using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
 {
@@ -69,7 +72,8 @@ namespace Eternia.Content.NPCs.Bosses
         // The moment phase 3 begins, on every client (true when the form played its own breaking).
         public virtual bool BreakApart(Vector2 soul) => false;
 
-        // Drawn over the body, after its lights and its core (the Warrior's sword arm). dying is how
+        // Drawn over the body, after its lights and its core (the Warrior's sword arm, the Mage's
+        // staff and tome). dying is how
         // far into its death it is (-1 while it lives).
         public virtual void Draw(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, int dying)
         {
@@ -83,6 +87,16 @@ namespace Eternia.Content.NPCs.Bosses
             return false;
         }
 
+        // Its beam, for a beam in progress (PrototypeArcaneBeam: the Mage's): where it starts, which
+        // way it points (world radians) and how far it reaches; false while it does not burn.
+        public virtual bool Beam(out Vector2 from, out float angle, out float length)
+        {
+            from = Vector2.Zero;
+            angle = 0f;
+            length = 0f;
+            return false;
+        }
+
         public virtual void Send(BinaryWriter writer)
         {
         }
@@ -92,5 +106,34 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         public static int FormAction(int attack) => PrototypeBoss.FormActionBase + attack;
+
+        // A line that warns where a blow will pass (harmless). Call it on the server only: the server
+        // spawns it for everyone.
+        protected void Warn(Vector2 from, float angle, float length, int ticks)
+        {
+            Projectile.NewProjectile(
+                NPC.GetSource_FromAI(), from, Vector2.Zero,
+                ModContent.ProjectileType<PrototypeWarningLine>(),
+                0, ticks, Main.myPlayer, angle, length, Boss.Colour);
+        }
+
+        // The first solid ground under x, searched down from fromY (or a little under it if none).
+        protected static float FindGround(float x, float fromY)
+        {
+            int i = (int)(x / 16f);
+            int start = System.Math.Max(10, (int)(fromY / 16f));
+
+            for (int j = start; j < start + 50 && j < Main.maxTilesY - 10; j++)
+            {
+                Tile tile = Framing.GetTileSafely(i, j);
+
+                if (WorldGen.SolidTile(i, j) || (tile.HasTile && Main.tileSolidTop[tile.TileType]))
+                {
+                    return j * 16f;
+                }
+            }
+
+            return fromY + 200f;
+        }
     }
 }

@@ -665,15 +665,6 @@ namespace Eternia.Content.NPCs.Bosses
                 PrototypeBoss.Damage((int)(WaveDamage * Boss.DamageScale)), 2f, Main.myPlayer, 0f, 0f, Boss.Colour);
         }
 
-        // A line that warns where a blow will pass (harmless); the server spawns it for everyone.
-        private void Warn(Vector2 from, float angle, float length, int ticks)
-        {
-            Projectile.NewProjectile(
-                NPC.GetSource_FromAI(), from, Vector2.Zero,
-                ModContent.ProjectileType<PrototypeWarningLine>(),
-                0, ticks, Main.myPlayer, angle, length, Boss.Colour);
-        }
-
         // The point of the sword flashes: the cue that a blow is coming (every client).
         private void Glint()
         {
@@ -686,24 +677,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
-        // The first solid ground under x, searched down from fromY (or a little under it if none).
-        private static float FindGround(float x, float fromY)
-        {
-            int i = (int)(x / 16f);
-            int start = System.Math.Max(10, (int)(fromY / 16f));
-
-            for (int j = start; j < start + 50 && j < Main.maxTilesY - 10; j++)
-            {
-                Tile tile = Framing.GetTileSafely(i, j);
-
-                if (WorldGen.SolidTile(i, j) || (tile.HasTile && Main.tileSolidTop[tile.TileType]))
-                {
-                    return j * 16f;
-                }
-            }
-
-            return fromY + 200f;
-        }
+        // (Warn and FindGround, shared by every form, are in PrototypeForm.)
 
         // ==========================================================================================
         // The pose: worked out every tick on every machine from the synced action, step and timer

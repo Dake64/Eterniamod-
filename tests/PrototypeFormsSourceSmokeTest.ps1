@@ -12,7 +12,10 @@ $ErrorActionPreference = "Stop"
 #   3. THE WARRIOR: its pool grows by phase, every blow is warned first, every shot carries the
 #      Prototype's colour and is spawned for everyone by the server, and its damage stays where
 #      the design puts it.
-#   4. Its name in the game text.
+#   3b. THE MAGE (2026-12-18), the same way: its pool by phase, every spell warned (a line, the
+#      circle of runes, the orb's flicker), its shots coloured and spawned by the server, its
+#      damage, the ray that burns only while it sweeps, the blink that cannot be struck.
+#   4. Their names in the game text.
 #   5. ITS PIECE (the owner chose it, 2026-12-18): the Warrior form drops the Chainbound Pauldron
 #      to every player, in every mode, beside the usual spoils -- and only when it fought as a
 #      Warrior. Its answer (the next strike after a hit, +50%) is decided by the player's own client.
@@ -30,9 +33,12 @@ $warrior = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 if ($p01 -notmatch 'public override void OnSpawn\(Terraria\.DataStructures\.IEntitySource source\)') { throw "Prototype01 must read its form as it spawns (OnSpawn)." }
 if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
 if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
-if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; no Soul or the Empty Soul -> the chained vessel)." }
-if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\) : null') { throw "Prototype01's Form must follow ai[0]." }
+# (2026-12-18: the Mage joined the Warrior; the line grew with it.)
+if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; no Soul or the Empty Soul -> the chained vessel)." }
+if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
+if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2): a saved or synced boss reads them." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormWarrior"\)') { throw "Prototype01 must name its Warrior form from the localization file." }
+if ($p01 -notmatch 'this\.GetLocalization\("FormMage"\)') { throw "Prototype01 must name its Mage form from the localization file." }
 
 # ai[0] is the form's and no one else's.
 if ($base -match 'NPC\.ai\[0\]\s*=' ) { throw "PrototypeBoss writes ai[0], which holds Prototype-01's form." }
@@ -116,10 +122,84 @@ foreach ($hook in @('public abstract string Sheet', 'public abstract void FillPo
 }
 if ($base -notmatch 'Form\?\.Draw\(spriteBatch, screenPos, tint, opacity, -1\);') { throw "PrototypeBoss must draw its form's pieces over the body (the Warrior's sword arm)." }
 
+# --- 3b. The Mage (2026-12-18) -------------------------------------------------------------
+$mage = Get-Content -Raw (Join-Path $bossDir "PrototypeMageForm.cs")
+if ($mage -notmatch 'public override string Sheet => "Prototype01_Mage";') { throw "The Mage draws from its own sheets (Prototype01_Mage)." }
+
+# Its pool by phase: the runes and the orbs always; the ray and the blink from phase 2; the core
+# vent and the Starfall in phase 3.
+foreach ($a in @('pool\.Add\(FormAction\(Runes\)\);', 'pool\.Add\(FormAction\(Orbs\)\);')) {
+    if ($mage -notmatch $a) { throw "The Mage's pool lost $a" }
+}
+if ($mage -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Ray\)\);\s*pool\.Add\(FormAction\(Blink\)\);') { throw "The ray and the blink belong to phase 2 and on." }
+if ($mage -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Mage's phase 3 like the shared fight's." }
+if ($mage -notmatch 'pool\.Add\(FormAction\(Starfall\)\);') { throw "The Starfall belongs to phase 3." }
+
+# Every spell is warned: a line for the ray and the star columns; the circle of runes is its own
+# warning (it never hurts; the pillar it bursts into does); the orb flickers before it flies.
+foreach ($attack in @('DoRay', 'DoStarfall')) {
+    if ($mage -notmatch "(?s)private void $attack\(Player player\).*?Warn\(") { throw "The Mage's $attack must mark its path first (Warn)." }
+}
+$trap = Get-Content -Raw (Join-Path $projDir "PrototypeRuneTrap.cs")
+if ($trap -notmatch 'public override bool\? CanDamage\(\) => false;' -or $trap -notmatch 'Projectile\.hostile = false;') { throw "PrototypeRuneTrap is the warning: the circle never hurts, only the pillar it bursts into." }
+if ($trap -notmatch 'if \(Projectile\.owner == Main\.myPlayer\)\s*\{\s*Projectile\.NewProjectile\(') { throw "Only the trap's owner (the server) raises its pillar; every client would raise its own." }
+$orb = Get-Content -Raw (Join-Path $projDir "PrototypeArcaneOrb.cs")
+if ($orb -notmatch 'private const int Warn = 18;' -or $orb -notmatch 'Timer >= Launch - Warn') { throw "Each orb flickers for 18 ticks before it is thrown." }
+if ($orb -notmatch 'if \(Projectile\.owner == Main\.myPlayer\)\s*\{\s*Projectile\.netUpdate = true;') { throw "The orb's owner (the server) sends the throw, so every client flies it the same way." }
+
+# Every shot carries the Prototype's colour and is spawned for everyone by the server.
+$calls = [regex]::Matches($mage, 'Projectile\.NewProjectile\(').Count
+$colour = [regex]::Matches($mage, 'Main\.myPlayer, [^;]*Boss\.Colour\);').Count
+if ($calls -eq 0 -or $calls -ne $colour) { throw "Every Mage shot must pass Main.myPlayer and the Prototype's colour (Boss.Colour) in ai[2] ($colour of $calls do)." }
+foreach ($m in [regex]::Matches($mage, 'Projectile\.NewProjectile\(')) {
+    $before = MethodBefore $mage $m.Index
+    if ($before -notmatch 'Server') { throw "A Mage shot is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+foreach ($m in [regex]::Matches($mage, '(?<!void )Warn\(')) {
+    $before = MethodBefore $mage $m.Index
+    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
+    if ($near -notmatch 'Server\)') { throw "A Mage warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+if ($mage -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Mage's Server check must be the multiplayer client test." }
+# The shared Warn is spawned for everyone by the server, in the Prototype's colour.
+if ($formBase -notmatch '(?s)protected void Warn\(.*?ModContent\.ProjectileType<PrototypeWarningLine>\(\),\s*0, ticks, Main\.myPlayer, angle, length, Boss\.Colour\);') { throw "PrototypeForm.Warn must spawn a harmless warning line in the Prototype's colour." }
+
+# Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md).
+foreach ($d in @('OrbDamage = 20;', 'PillarDamage = 26;', 'BeamDamage = 30;', 'SparkDamage = 16;', 'StarDamage = 26;')) {
+    if ($mage -notmatch [regex]::Escape($d)) { throw "The Mage's damage moved: $d (change the design and this test together)." }
+}
+foreach ($d in @('OrbDamage', 'PillarDamage', 'BeamDamage', 'SparkDamage', 'StarDamage')) {
+    if ($mage -notmatch "PrototypeBoss\.Damage\(\(int\)\($d \* Boss\.DamageScale\)\)") { throw "The Mage's $d must scale like every Prototype shot (ScaledDamage x the boss's scale)." }
+}
+
+# The ray hurts only while it burns, and goes when the boss starts to die.
+$beam = Get-Content -Raw (Join-Path $projDir "PrototypeArcaneBeam.cs")
+if ($beam -notmatch 'if \(!Live\)\s*\{\s*return false;\s*\}') { throw "PrototypeArcaneBeam must hurt only while the ray burns." }
+if ($beam -notmatch 'prototype\.Dying') { throw "PrototypeArcaneBeam must go when the boss starts to die." }
+if ($beam -notmatch 'CurrentForm\.Beam\(out from, out angle, out length\)') { throw "PrototypeArcaneBeam must follow the form's staff (Beam)." }
+if ($mage -notmatch 'return burning && !Boss\.Dying;') { throw "The Mage's Beam burns only during the sweep, never while it dies." }
+
+# While it has blinked away it can be neither struck nor touched; only the server moves it.
+if ($mage -notmatch '(?s)if \(step == 1 \|\|[^\n]*\)\s*\{\s*NPC\.dontTakeDamage = true;\s*NPC\.damage = 0;') { throw "While the Mage is gone (Blink) it must take no damage and deal none." }
+if ($mage -notmatch '(?s)if \(Server\)\s*\{\s*float side[^}]*NPC\.Center \+= to - Boss\.Core;[^}]*NPC\.netUpdate = true;') { throw "Only the server moves the Mage on a blink, and sends it." }
+if ($mage -notmatch 'NPC\.alpha = alpha;') { throw "The blink's fade is worked out on every machine (NPC.alpha is not synced)." }
+
+# The ray's aim is locked by the server and travels with the boss.
+if ($mage -notmatch 'writer\.Write\(aim\);' -or $mage -notmatch 'aim = reader\.ReadSingle\(\);') { throw "The Mage's ray aim must travel in its sync (Send / Receive)." }
+
+# Its shots are hostile.
+foreach ($p in @('PrototypeRunePillar', 'PrototypeArcaneOrb', 'PrototypeArcaneBeam', 'PrototypeFallingStar')) {
+    $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
+    if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
+}
+
 # --- 4. Its name ------------------------------------------------------------------------------
 $hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
 if ($hjson -notmatch 'Prototype01\.FormWarrior:\s*Prototype-01, Vessel of the Blade' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormWarrior:\s*Prototype-01, Vessel of the Blade') {
     throw "en-US.hjson must name the Warrior form (NPCs.Prototype01.FormWarrior)."
+}
+if ($hjson -notmatch 'Prototype01\.FormMage:\s*Prototype-01, Vessel of the Tome' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormMage:\s*Prototype-01, Vessel of the Tome') {
+    throw "en-US.hjson must name the Mage form (NPCs.Prototype01.FormMage)."
 }
 
 # --- 5. Its piece -----------------------------------------------------------------------------
@@ -141,4 +221,4 @@ if ($answer -notmatch 'AnswerTicks = 180;' -or $answer -notmatch 'AnswerBonus = 
 if ($answer -notmatch 'CountsAsClass\(DamageClass\.Melee\)' -or $answer -notmatch 'CountsAsClass<ShieldDamage>\(\)') { throw "The pauldron answers the Warriors' blows: melee and the Guardian's shields." }
 if ($hjson -notmatch '(?s)ChainboundPauldron:\s*\{.*?\+6% melee damage, \+5 defense.*?3 seconds deals 50% more damage') { throw "The pauldron's tooltip must say what it does (+6% melee damage, +5 defense, 3 seconds, 50%)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's pool, warnings, shots, damage, name and piece)."
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's and the Mage's pools, warnings, shots, damage and names, the Warrior's piece)."

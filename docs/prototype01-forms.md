@@ -16,9 +16,11 @@ Marcas: **[hecho]** ya está en el código o el sprite; **[propuesta]** falta el
   (`PrototypeForm`): sus hojas de dibujo, sus ataques y lo que dibuja encima del cuerpo.
 - Historia: **te copia**. El núcleo se alimenta del Alma que lo despierta y pelea como ella.
 - **[hecho] 2026-12-18:** `Content/NPCs/Bosses/PrototypeForm.cs` (la base de una forma) y
-  `Prototype01.OnSpawn` (Alma de Guerrero → `ai[0] = 1`; el resto, el 01 de siempre hasta que
-  existan sus formas). El nombre del jefe cambia con la forma (`Prototype01.FormWarrior` en
-  `en-US.hjson`).
+  `Prototype01.OnSpawn` (Alma de Guerrero → `ai[0] = 1`; Alma de Mago → `ai[0] = 2`; el resto, el
+  01 de siempre hasta que existan sus formas). El nombre del jefe cambia con la forma
+  (`Prototype01.FormWarrior` y `Prototype01.FormMage` en `en-US.hjson`). La base también guarda lo
+  que comparten las formas: la línea de aviso (`Warn`), buscar el suelo (`FindGround`), el filo
+  (`Blade`, del Guerrero) y el rayo (`Beam`, del Mago).
 - **[hecho] Multijugador:** solo el servidor elige el ataque, y la acción, su paso y su reloj
   viajan en `SendExtraAI` a todos los clientes. Antes cada cliente tiraba su propio dado y veía
   otro combate (sonidos y poses de otro ataque); esto arregla también el 01 de siempre y el 02.
@@ -105,10 +107,86 @@ para el Guardián). Es el **Chainbound Pauldron** (`Content/Items/Accessories/Ch
   hombro (sus polígonos de `gen_bosses.ps1`, girados 25° y a escala 0,44), con la grieta violeta
   que late y el cabo de la cadena que se mece (4 cuadros).
 
-## 4. Las otras tres formas [propuesta]
+## 4. La forma MAGO: el Recipiente del Tomo
 
-- **Mago:** flota, pone trampas de runas y lanza hechizos.
+**[hecho] 2026-12-18, sin jugar (falta su botín).** El dueño: "si haz el commit y sigue con el
+mago". Sigue la propuesta aceptada ("flota, pone trampas de runas y lanza hechizos"). Código:
+`PrototypeMageForm.cs` (ataques, postura del brazo, el bastón, el tomo y su cadena, la
+sincronización) y cinco proyectiles nuevos en `Content/Projectiles/Bosses`: `PrototypeRuneTrap`
+(el círculo de runas en el suelo: es el aviso y no hiere), `PrototypeRunePillar` (la columna de
+fuego en que estalla), `PrototypeArcaneOrb` (los orbes que giran alrededor del tomo, y las chispas
+del parpadeo), `PrototypeArcaneBeam` (el rayo: sigue al bastón y solo hiere mientras barre) y
+`PrototypeFallingStar` (las estrellas de la lluvia). Sus dibujos salen de `tools/gen_bolts.ps1`
+(pálidos, se tiñen del color del Prototipo; la columna y el rayo se repiten sin costura). La
+cadena del tomo reutiliza los eslabones de `PrototypeChainLash`. Arte del jefe:
+`tools/gen_bosses.ps1` (`Draw01Mage`, `MageArm`, `MageStaff`, `MageTome`) →
+`Prototype01_Mage.png` (+ `_Glow`, `_Phase3`, `_Phase3_Glow`), `Prototype01_MageArm.png`,
+`Prototype01_MageStaff.png` (dos cuadros: normal y fase 3) y `Prototype01_MageTome.png` (ocho
+cuadros: cuatro de páginas pasando, y los mismos quemados en la fase 3), cada uno con su `_Glow`.
+`gen_bosses.ps1` acepta `ETERNIA_ONLY` (por ejemplo `Prototype01_Mage`) para dibujar solo esas hojas
+(unos 30 s en vez de 2 min). Pruebas: `PrototypeFormsSourceSmokeTest.ps1`,
+`BossSpriteSourceSmokeTest.ps1` y `ProjectileSpriteSourceSmokeTest.ps1` (ahora revisan también al
+Mago).
+
+### Cómo se ve
+
+El mismo prisionero, vestido de hechicero:
+
+- **Flota.** No tiene pies: una túnica larga de tela violeta cae hasta deshacerse en jirones donde
+  estarían las piernas. Sube y baja despacio, como si no pesara.
+- **El bastón:** largo, de hueso, rematado por tres garras de hueso que sujetan una esfera de
+  luz violeta. Se dibuja aparte y gira desde el hombro, como la espada del Guerrero: se alza para
+  lanzar, apunta para el rayo, golpea el aire para las runas.
+- **El tomo:** un libro de hueso abierto que flota junto a la otra mano, **atado a la muñeca con
+  una cadena** (sus cadenas, D-056). Sus páginas pasan solas y se ilumina cuando lanza.
+- **El cuerpo:** el cráneo con cuernos y el ojo de estrella; un cuello alto de hueso; una estola
+  de hueso con runas sobre el pecho, con el núcleo en medio; mangas anchas; la cadena como cinto,
+  con dos tramos colgando; y una corona rota que flota: tres esquirlas de hueso con runas sobre
+  la cabeza.
+- **Fase 3:** la cadena del tomo se rompe y el libro flota suelto, ardiendo; la túnica se rasga
+  más corta; las runas de la túnica y de la estola se encienden; el fuego crece.
+
+### Cómo pelea
+
+Guarda distancia: espera más lejos y más arriba que el Guerrero, y se mueve despacio. Todos sus
+hechizos avisan antes (el círculo de runas se llena, una línea marca el rayo, el orbe parpadea).
+
+| Ataque | Fases | Qué hace |
+|---|---|---|
+| **Trampas de runas** | 1-3 | Golpea el aire con el bastón y aparecen círculos de runas en el suelo, uno bajo ti y los demás a los lados (3 / 4). Cada uno se llena de luz y estalla en una columna de fuego violeta (320 px de alto). En la fase 3 golpea cinco veces y cada círculo aparece donde estás (un poco por delante si corres), siguiéndote. |
+| **Orbes** | 1-3 | El tomo sube sobre su cabeza y se abre; aparecen orbes que giran a su alrededor (3 / 4 / 5). Uno a uno parpadean en blanco y salen disparados hacia ti. |
+| **Rayo arcano** | 2-3 | Apunta con el bastón y **dos líneas marcan el abanico** (dónde empieza y dónde acaba); luego un rayo grueso sale del orbe y barre el abanico de arriba abajo. En la fase 3 barre de ida y vuelta. No se salta: se esquiva saliendo del abanico, por detrás de él o pegándose a él, bajo el bastón (el rayo empieza en el orbe). |
+| **Parpadeo** | 2-3 | Se deshace en motas y reaparece al otro lado de ti; al aparecer suelta un anillo de chispas lentas (en la fase 3, dos anillos). |
+| **Descarga del núcleo** | 3 | La de siempre (la ventana del Pistolero). Alza el bastón y el tomo se cierra mientras el núcleo se abre. |
+| **Lluvia de estrellas** | 3 | Se eleva con el tomo abierto sobre la cabeza. Cinco columnas marcadas, una sobre ti, cubren tu zona dejando huecos, y por cada una caen tres estrellas; luego otra oleada de seis columnas justo en los huecos de antes. |
+
+Daño (antes del 0,75 del 01 y del extra de Experto): orbe 20, columna de runas 26, rayo 30,
+chispa del parpadeo 16, estrella 26.
+
+Tiempos de aviso (60 tics = 1 segundo), por fase 1 / 2 / 3: las runas tardan en estallar
+60 / 50 / 42 tics; cada orbe parpadea 18 tics antes de salir; las líneas del rayo duran
+36 / 30 / 24 y el barrido 50 tics (44 en la fase 3, cada sentido); el parpadeo se deshace en 24
+tics, no se le puede golpear mientras no está, y reaparece a 320 px al otro lado de ti; las
+columnas de la lluvia avisan 48 tics. Entre ataques espera 56 / 40 / 28 tics, más lejos (380 px a
+un lado y 200 arriba). Para el rayo se acerca más (360 px a un lado y 60 arriba), para que se
+pueda llegar bajo el bastón a tiempo.
+
+**Multijugador:** el servidor fija hacia dónde apunta el rayo y lo manda con el jefe; los
+círculos, los orbes, las estrellas y las columnas los crea solo el servidor; el parpadeo lo mueve
+solo el servidor; la transparencia del parpadeo la calcula cada cliente (no viaja por la red).
+
+### Botín propio [elegido, por hacer]
+
+El dueño eligió la esquirla de la corona ("el crown shard", 2026-12-18) entre tres opciones (un
+tomo que deja runas, la esquirla, un orbe que gira a tu alrededor). Es el **Crown Shard**:
+accesorio para cualquier Mago, +6 % de daño mágico y +4 % de crítico mágico; al recibir un golpe,
+durante 3 segundos tus hechizos cuestan la mitad de maná (la lección del jefe: responder al golpe,
+como la hombrera del Guerrero). Cae como la hombrera: a cada jugador, en todos los modos, solo si
+peleó como Mago.
+
+## 5. Las otras dos formas [propuesta]
+
 - **Tirador:** guarda distancia, dispara ráfagas y tiros marcados con una línea.
 - **Invocador:** llena la pantalla de criaturas y azota con látigos de cadena.
 
-Se diseñan después del Guerrero, cuando el dueño lo haya visto.
+Se diseñan después del Mago.

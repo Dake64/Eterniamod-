@@ -3365,6 +3365,7 @@ Mods: {
 		NPCs: {
 			Prototype01.DisplayName: Prototype-01
 			Prototype01.FormWarrior: Prototype-01, Vessel of the Blade
+			Prototype01.FormMage: Prototype-01, Vessel of the Tome
 			Prototype02.DisplayName: Prototype-02
 			Griffin.DisplayName: Griffin
 			Manticore.DisplayName: Manticore

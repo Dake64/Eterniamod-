@@ -30,12 +30,13 @@ $sprites = @(
     @{ N='ConstellationArrow'; D='Ranger' }, @{ N='StarShard'; D='Ranger' }, @{ N='SpectralDragon'; D='Ranger' },
     @{ N='PrototypeDrone'; D='Bosses' }, @{ N='PrototypeSoulWisp'; D='Bosses' }, @{ N='PrototypeChainLash'; D='Bosses' }, @{ N='PrototypePlasmaBolt'; D='Bosses' }, @{ N='PrototypeShockwave'; D='Bosses' },
     @{ N='PrototypeWarningLine'; D='Bosses' }, @{ N='PrototypeExecutionRift'; D='Bosses' }, @{ N='PrototypeBladeStrike'; D='Bosses' }, @{ N='PrototypeGroundRupture'; D='Bosses' },
+    @{ N='PrototypeRuneTrap'; D='Bosses' }, @{ N='PrototypeRunePillar'; D='Bosses' }, @{ N='PrototypeArcaneOrb'; D='Bosses' }, @{ N='PrototypeArcaneBeam'; D='Bosses' }, @{ N='PrototypeFallingStar'; D='Bosses' },
     @{ N='CurseBolt'; D='' }, @{ N='CurseOrb'; D='' }, @{ N='ElementalArsenalBolt'; D='' }, @{ N='PracticeYoyoProjectile'; D='Promotion' },
     @{ N='BoneSpike'; D='Warrior' }, @{ N='ThornSeed'; D='Warrior' }, @{ N='EmberPatch'; D='Warrior' },
     @{ N='OverloadDrop'; D='' }, @{ N='OverloadDropBolt'; D='' }, @{ N='ManaSingularity'; D='' }, @{ N='DroneLaser'; D='Summoner' },
     @{ N='SuitBolt'; D='Summoner' }, @{ N='TeslaArc'; D='Summoner' }, @{ N='PlasmaOrb'; D='Summoner' }, @{ N='RailBeam'; D='Summoner' }, @{ N='DroneMissile'; D='Summoner' }
 )
-$darts = @('FireBoltProjectile','IceBoltProjectile','LightningBoltProjectile','CursedBoltProjectile','EnergyBolt','EnergyChainBolt','EnergyHomingBolt','ConstellationArrow','SpectralDragon','PrototypePlasmaBolt','OverloadDropBolt','DroneLaser','SuitBolt','RailBeam','DroneMissile')
+$darts = @('FireBoltProjectile','IceBoltProjectile','LightningBoltProjectile','CursedBoltProjectile','EnergyBolt','EnergyChainBolt','EnergyHomingBolt','ConstellationArrow','SpectralDragon','PrototypePlasmaBolt','OverloadDropBolt','DroneLaser','SuitBolt','RailBeam','DroneMissile','PrototypeFallingStar')
 $planted = @('BoneSpike','ThornSeed','EmberPatch')
 
 foreach ($s in $sprites) {

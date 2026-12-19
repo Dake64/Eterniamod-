@@ -75,11 +75,12 @@ namespace Eternia.Content.NPCs.Bosses
         // ITS FORMS (D-070, 2026-12-18): it copies whoever wakes it. The class Soul of the player
         // who used the Corrupted Soul Core decides its form for the whole fight; in multiplayer,
         // the summoner's. ai[0] holds it (0 = the chained vessel, for no Soul or the Empty Soul;
-        // 1 = the Warrior). The server writes it as the boss spawns and Terraria sends ai[0] with
-        // the boss, so every client draws and fights the same form. The other three forms come
-        // next; until then a Mage, Ranger or Summoner wakes the chained vessel.
+        // 1 = the Warrior; 2 = the Mage). The server writes it as the boss spawns and Terraria sends
+        // ai[0] with the boss, so every client draws and fights the same form. The Ranger and the
+        // Summoner come next; until then they wake the chained vessel.
         public const float FormNone = 0f;
         public const float FormWarrior = 1f;
+        public const float FormMage = 2f;
 
         public override void OnSpawn(Terraria.DataStructures.IEntitySource source)
         {
@@ -93,7 +94,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             Souls.SoulId soul = summoner?.GetModPlayer<Players.EterniaPlayer>().EffectiveSoul ?? Souls.SoulId.None;
-            NPC.ai[0] = soul == Souls.SoulId.Warrior ? FormWarrior : FormNone;
+            NPC.ai[0] = soul == Souls.SoulId.Warrior ? FormWarrior : soul == Souls.SoulId.Mage ? FormMage : FormNone;
             NPC.netUpdate = true;
         }
 
@@ -107,7 +108,9 @@ namespace Eternia.Content.NPCs.Bosses
                 if (formFor != NPC.ai[0])
                 {
                     formFor = NPC.ai[0];
-                    form = NPC.ai[0] == FormWarrior ? new PrototypeWarriorForm(this) : null;
+                    form = NPC.ai[0] == FormWarrior ? new PrototypeWarriorForm(this)
+                        : NPC.ai[0] == FormMage ? new PrototypeMageForm(this)
+                        : null;
                 }
 
                 return form;
@@ -120,6 +123,10 @@ namespace Eternia.Content.NPCs.Bosses
             if (NPC.ai[0] == FormWarrior)
             {
                 typeName = this.GetLocalization("FormWarrior").Value;
+            }
+            else if (NPC.ai[0] == FormMage)
+            {
+                typeName = this.GetLocalization("FormMage").Value;
             }
         }
 
