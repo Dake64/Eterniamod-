@@ -450,6 +450,8 @@ namespace Eternia.Content.NPCs.Bosses
 
             npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<ChainboundPauldron>(), 1, 1, 1,
                 new PrototypeFormDropCondition(FormWarrior, "PrototypeWarriorForm")));
+            npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<CrownShard>(), 1, 1, 1,
+                new PrototypeFormDropCondition(FormMage, "PrototypeMageForm")));
         }
     }
 }

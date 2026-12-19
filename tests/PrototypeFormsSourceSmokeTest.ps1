@@ -221,4 +221,18 @@ if ($answer -notmatch 'AnswerTicks = 180;' -or $answer -notmatch 'AnswerBonus = 
 if ($answer -notmatch 'CountsAsClass\(DamageClass\.Melee\)' -or $answer -notmatch 'CountsAsClass<ShieldDamage>\(\)') { throw "The pauldron answers the Warriors' blows: melee and the Guardian's shields." }
 if ($hjson -notmatch '(?s)ChainboundPauldron:\s*\{.*?\+6% melee damage, \+5 defense.*?3 seconds deals 50% more damage') { throw "The pauldron's tooltip must say what it does (+6% melee damage, +5 defense, 3 seconds, 50%)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's and the Mage's pools, warnings, shots, damage and names, the Warrior's piece)."
+# The Mage's piece (the owner chose the Crown Shard, 2026-12-18): the same drop, on its own form.
+if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<CrownShard>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormMage, "PrototypeMageForm"\)\)') {
+    throw "The Mage form must drop the Crown Shard to every player (DropPerPlayerOnThePlayer, always), on the Mage-form condition."
+}
+if ($hjson -notmatch 'DropConditions\.PrototypeMageForm:') { throw "en-US.hjson must describe the Mage-form drop condition (DropConditions.PrototypeMageForm)." }
+$shard = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\CrownShard.cs")
+if ($shard -notmatch 'class CrownShard : MageAccessory') { throw "The Crown Shard is a Mage accessory." }
+if ($shard -match 'AddRecipes') { throw "The Crown Shard only drops from the Mage form; it has no recipe." }
+$wake = Get-Content -Raw (Join-Path $repoRoot "Content\Players\CrownShardPlayer.cs")
+if ($wake -notmatch 'Player\.whoAmI != Main\.myPlayer') { throw "CrownShardPlayer: only the player's own client starts the answer." }
+if ($wake -notmatch 'AnswerTicks = 180;' -or $wake -notmatch 'ManaCostScale = 0\.5f;') { throw "The shard's answer is 3 seconds at half the mana (its tooltip says so)." }
+if ($wake -notmatch '(?s)PostUpdateEquips\(\).*?Player\.manaCost \*= ManaCostScale') { throw "The shard halves the mana cost after every accessory has had its say (PostUpdateEquips)." }
+if ($hjson -notmatch '(?s)CrownShard:\s*\{.*?\+6% magic damage, \+4% magic crit.*?3 seconds your spells cost half the mana') { throw "The shard's tooltip must say what it does (+6% magic damage, +4% magic crit, 3 seconds, half the mana)." }
+
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's and the Mage's pools, warnings, shots, damage and names, the Warrior's and the Mage's pieces)."

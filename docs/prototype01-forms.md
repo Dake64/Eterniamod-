@@ -109,7 +109,7 @@ para el Guardián). Es el **Chainbound Pauldron** (`Content/Items/Accessories/Ch
 
 ## 4. La forma MAGO: el Recipiente del Tomo
 
-**[hecho] 2026-12-18, sin jugar (falta su botín).** El dueño: "si haz el commit y sigue con el
+**[hecho] 2026-12-18, sin jugar.** El dueño: "si haz el commit y sigue con el
 mago". Sigue la propuesta aceptada ("flota, pone trampas de runas y lanza hechizos"). Código:
 `PrototypeMageForm.cs` (ataques, postura del brazo, el bastón, el tomo y su cadena, la
 sincronización) y cinco proyectiles nuevos en `Content/Projectiles/Bosses`: `PrototypeRuneTrap`
@@ -175,7 +175,7 @@ pueda llegar bajo el bastón a tiempo.
 círculos, los orbes, las estrellas y las columnas los crea solo el servidor; el parpadeo lo mueve
 solo el servidor; la transparencia del parpadeo la calcula cada cliente (no viaja por la red).
 
-### Botín propio [elegido, por hacer]
+### Botín propio [hecho]
 
 El dueño eligió la esquirla de la corona ("el crown shard", 2026-12-18) entre tres opciones (un
 tomo que deja runas, la esquirla, un orbe que gira a tu alrededor). Es el **Crown Shard**:
@@ -183,6 +183,13 @@ accesorio para cualquier Mago, +6 % de daño mágico y +4 % de crítico mágico;
 durante 3 segundos tus hechizos cuestan la mitad de maná (la lección del jefe: responder al golpe,
 como la hombrera del Guerrero). Cae como la hombrera: a cada jugador, en todos los modos, solo si
 peleó como Mago.
+
+- Archivos: `Content/Items/Accessories/CrownShard.cs` (los números),
+  `Content/Players/CrownShardPlayer.cs` (la respuesta: la decide el cliente del propio jugador;
+  divide el coste de maná en `PostUpdateEquips`, después de los demás accesorios) y su icono en
+  `tools/gen_accessories.ps1` (4 cuadros: la chispa late, un brillo sube a la punta, caen motas).
+- Prueba: `PrototypeFormsSourceSmokeTest` (sección 5) y `AccessorySourceSmokeTest` (pieza de jefe,
+  sin receta).
 
 ## 5. Las otras dos formas [propuesta]
 

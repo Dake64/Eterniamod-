@@ -302,6 +302,7 @@ namespace Eternia.Content.Systems
             ("PrimordialCovenant", 4, 8),      // the stones light in turn, then all with the spirit
             ("EternalGrimoire", 4, 9),         // the cover stone turns through the Mage's lights
             ("SoulOfEmber", 4, 7),             // the soul flickers off the ember
+            ("CrownShard", 4, 8),              // the rune pulses, motes fall off the broken foot
             // The Summoner (the Necromancer's pieces stay still until it opens, D-061)
             ("AlphasFang", 4, 8),              // a gleam runs down the fang
             ("BeastlordsCollar", 4, 8),        // the Fang swings from the ring

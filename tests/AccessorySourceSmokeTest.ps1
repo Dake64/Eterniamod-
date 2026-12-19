@@ -28,7 +28,10 @@ foreach ($classBase in @("WarriorAccessory", "MageAccessory", "RangerAccessory",
 # ...except a boss's own piece (D-070, 2026-12-18): Prototype-01's forms each drop one, and that is
 # the only way to get it. It must then really drop from that boss.
 
-$bossDrops = @{ "ChainboundPauldron" = "Content\NPCs\Bosses\Prototype01.cs" }
+$bossDrops = @{
+    "ChainboundPauldron" = "Content\NPCs\Bosses\Prototype01.cs"
+    "CrownShard"         = "Content\NPCs\Bosses\Prototype01.cs"
+}
 
 $accessories = Get-ChildItem -Path $accDir -Filter *.cs |
     Where-Object { $_.Name -ne "EterniaAccessory.cs" }

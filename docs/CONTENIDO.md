@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**502 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**503 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -424,7 +424,7 @@ abre ese archivo para saber cuál de las dos.
 | `DakesSovereignGreaves` | Dake's Sovereign Greaves | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 | `DakesSovereignMantle` | Dake's Sovereign Mantle | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 
-## Accesorios (72)
+## Accesorios (73)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -448,6 +448,7 @@ abre ese archivo para saber cuál de las dos.
 | `CoolantRig` | Coolant Rig | RangerAccessory |  |  |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 1 Shackle @ Anvils | Receta; vía ReactorFamily | hecho |
 | `CrimsonChalice` | Crimson Chalice | WarriorAccessory |  |  |  | Yellow | 1 BloodletterBand, 1 CrossNecklace, 8 SoulofFright @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
 | `CrimsonReliquary` | Crimson Reliquary | WarriorAccessory |  |  |  | Yellow | 1 HemophageSigil, 1 CrimsonChalice, 8 SoulofSight @ MythrilAnvil | Receta; vía CrimsonTrailFamily | hecho |
+| `CrownShard` | Crown Shard | MageAccessory |  |  |  | LightRed |  | vía Prototype01 | hecho |
 | `CursedTalisman` | Cursed Talisman | MageAccessory |  |  |  | Green | 1 Shackle, 8 EterniaEvilBar (grupo), 6 RottenChunk @ Anvils (+1 receta(s) más) | Receta; vía HexFamily | hecho |
 | `DeadEyeRegulator` | Dead Eye Regulator | RangerAccessory |  |  |  | Pink | 1 RecoilDamper, 8 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta; vía DuelFamily | hecho |
 | `DuelCovenant` | Covenant of the Duel | RangerAccessory |  |  |  | Purple | 1 QuickdrawHolster, 1 EternalSight, 8 LunarBar @ LunarCraftingStation | Receta; vía DuelFamily; vía ReactorFamily | hecho |

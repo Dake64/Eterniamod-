@@ -2014,6 +2014,16 @@ Mods: {
 					'''
 			}
 
+			CrownShard: {
+				DisplayName: Crown Shard
+				Tooltip:
+					'''
+					For any Mage. +6% magic damage, +4% magic crit.
+					When you are hit, its rune wakes: for 3 seconds your spells cost half the mana.
+					'It learned its spells by watching you.'
+					'''
+			}
+
 			SoulOfEmber: {
 				DisplayName: Soul of Ember
 				Tooltip: For any Mage. +6% magic damage, +40 mana, faster mana regen.
@@ -3551,6 +3561,7 @@ Mods: {
 			}
 		}
 		DropConditions.PrototypeWarriorForm: Summoned by a Warrior (its Warrior form)
+		DropConditions.PrototypeMageForm: Summoned by a Mage (its Mage form)
 
 		BossChecklist: {
 			Prototype01.SpawnInfo: Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.

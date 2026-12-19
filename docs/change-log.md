@@ -17,6 +17,20 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-18 - El botín del Mago: el Crown Shard (D-070)
+
+- Objetivo: el dueño eligió "el crown shard" entre tres opciones para la forma Mago.
+- Archivos principales: `Content/Items/Accessories/CrownShard.cs` y
+  `Content/Players/CrownShardPlayer.cs` (nuevos), su icono en `tools/gen_accessories.ps1` (4
+  cuadros, registrado en `WeaponAnimationSystem`), `Prototype01.cs` (la caída con
+  `PrototypeFormDropCondition(FormMage, ...)`), `en-US.hjson` (nombre, tooltip y la condición).
+- Cambios: accesorio de Mago, +6 % de daño mágico y +4 % de crítico mágico; al recibir un golpe,
+  3 segundos de hechizos a mitad de maná. Cae a cada jugador, solo de la forma Mago, sin receta.
+- Verificacion: compila; pasan las 211 pruebas (`AccessorySourceSmokeTest` y
+  `PrototypeFormsSourceSmokeTest`, sección 5). El icono se redibujó dos veces (se leía como un
+  huevo y luego como un fantasma).
+- Pendientes/riesgos: sin jugar (dentro del P1 del Mago).
+
 ## 2026-12-18 - Prototype-01: la forma Mago, el Recipiente del Tomo (D-070)
 
 - Objetivo: el dueño, "si haz el commit y sigue con el mago". La segunda de las cuatro formas.

@@ -54,6 +54,12 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - La **fase 3**: la cadena del tomo se rompe (chispas en la muñeca y el tomo), quedan tres
     eslabones colgando, la túnica más corta y rasgada, el tomo quemado.
   - Su muerte: el bastón y el tomo se apagan con él.
+  - Su **botín**: además del de siempre, el **Crown Shard** cae a cada jugador (solo en esta
+    forma; en el bestiario sale con su condición). Puesto por un Mago: +6 % de daño mágico y +4 %
+    de crítico mágico; al recibir un golpe, un anillo violeta sobre la cabeza y, durante 3
+    segundos, motas violetas y los hechizos a mitad de maná (mirar el coste en el tooltip del
+    arma o en cuánto baja la barra). Otro golpe solo reinicia los 3 segundos. El icono: una
+    esquirla de hueso inclinada con una veta violeta, una chispa que late y motas que caen.
   - **Multijugador:** el mismo rayo hacia el mismo lado en los dos clientes, el mismo sitio al
     reaparecer, los mismos círculos y columnas de estrellas.
   - Dificultad: si se siente justo para esa etapa (daño, tiempos de aviso, cuánto se pega).

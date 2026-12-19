@@ -958,6 +958,39 @@ $items += @{ n='SoulOfEmber'; W=13; H=17; t=7; dark='0A0A12'; glow=@('sl', 'slH'
     foreach ($q in $fl) { WP $g $q[0] $q[1] '!sl' }; WP $g 6 5 '!slH'
   } }
 
+# CROWN SHARD (Prototype-01's Mage form drops it, D-070; for any Mage: when you are hit, your spells
+# cost half the mana for 3 seconds): one of the three shards of the Vessel of the Tome's broken crown
+# (gen_bosses.ps1, Draw01Mage, part 10), larger, leaning like vanilla's icons -- a long point of the
+# boss's bone from the snapped foot (bottom left, broken across in rough steps) to its tip (top
+# right), in two facets split by a ridge (the upper-left one lit, the lower-right one in the bone's
+# tone, darker toward the break), the boss's rune on it as a spark of light with a white heart, and
+# a crack of the same light running up from the break into it; motes fall off the break as it
+# floats.
+$items += @{ n='CrownShard'; W=15; H=17; t=8; dark='0C0814'; glow=@('gl', 'glH')
+  pal=@{ bn='B0A2C0'; hn='D4C8E0'; gl='9B43EF'; glH='F0D8FF' }
+  fr=@{ gl=@('9B43EF', 'B866FF', '8236D0', 'C27AFF') }
+  d={ param($g, $f)
+    # (px, py) -> (t along the shard from the break, s across it: < 0 the upper-left side)
+    function CsTS($px, $py) { $dx = $px - 2.0; $dy = $py - 14.2; @(($dx * 0.614 - $dy * 0.789), ($dx * 0.789 + $dy * 0.614)) }
+    function CsIn($px, $py) { $q = CsTS $px $py; $t = $q[0]; $s = $q[1]
+      $w = $(if ($t -lt 6) { 2.5 + $t * 0.12 } else { 3.2 * (17.0 - $t) / 11.0 })
+      $foot = $(if ($s -lt -1.0) { 1.4 } elseif ($s -gt 1.0) { 0.7 } else { 0.0 })   # the break, in steps
+      $t -ge $foot -and $t -le 17.0 -and [Math]::Abs($s) -le $w }
+    AFill $g 0 0 15 16 { param($px, $py) CsIn $px $py } { param($x, $y, $d, $sd)
+      if ($d -eq 1) { return ASide $sd 'bn' }; $q = CsTS ($x + 0.5) ($y + 0.5)
+      if ($q[1] -lt -0.3) { return '!hn' }; if ($q[0] -lt 5) { return '!bnD' }; return '!bn' }
+    # the rune: a spark of light with a white heart, two thirds of the way up the ridge
+    foreach ($q in @(@(8, 5), @(7, 6), @(9, 6), @(8, 7))) { WP $g $q[0] $q[1] '!gl' }
+    WP $g 8 6 '!glH'
+    # the crack from the break up into it, zigzagging along the ridge
+    foreach ($q in @(@(2, 13), @(3, 12), @(3, 11), @(4, 10), @(5, 9), @(6, 8), @(7, 7))) { WP $g $q[0] $q[1] '!gl' }
+    # a glint running up the ridge to the point (gone on the last frame)
+    if ($f -lt 3) { $gt = @(@(9, 4), @(10, 3), @(11, 2))[$f]; WP $g $gt[0] $gt[1] '!glH' }
+    # motes falling off the break as it floats
+    $mt = @(@(@(2, 15), @(4, 16)), @(@(3, 16), @(1, 15)), @(@(2, 16), @(5, 15)), @(@(1, 16), @(4, 15)))[$f]
+    foreach ($q in $mt) { WP $g $q[0] $q[1] '!gl' }
+  } }
+
 # =================================================================================================
 # THE SUMMONER (the Necromancer's three pieces wait for their subclass, D-061)
 # -------------------------------------------------------------------------------------------------
