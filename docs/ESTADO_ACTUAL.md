@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-16**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-18**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -310,6 +310,26 @@ las armas ... quiero q las mejores en todos los aspectos"; eligió "todo + ataqu
   P1). Si le gusta, el resto por familias sin preguntar, un commit cada una (preguntando antes de
   cada commit). Pendiente de su ojo: la Molten da "poco contraste" en el revisor (0,55 contra 0,77
   de la Fiery Greatsword; la piedra negra es a propósito y su brillo va encima).
+
+**Los jefes: el Prototype-01, cuatro jefes en uno (D-070, 2026-12-18; el Guerrero guardado, sin jugar).**
+El dueño: "ahora mejoremos los bosses" y, para el 01, que cambie de forma, ataques y aspecto según
+la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las siete propuestas
+("sí a todo, empieza con el guerrero"). Diseño: `docs/prototype01-forms.md`.
+- **Hecho (compila; sin jugar): la forma GUERRERO.** Con Alma de Guerrero, el 01 sale como un
+  caballero de hueso con un mandoble de hueso que gira desde el hombro (brazo y espada dibujados
+  aparte), seis ataques con aviso y su propia fase 3. Sin Alma, con la vacía o con otra Alma: el 01
+  de siempre. Base para las demás formas: `PrototypeForm.cs`.
+- **Arreglado de paso (multijugador):** solo el servidor elige el ataque y lo manda a todos
+  (`SendExtraAI`); antes cada cliente elegía el suyo. Vale para el 01 y el 02.
+- **El dueño vio el Guerrero (imágenes) y le gustó** ("me gusta así el guerrero"). Eligió su
+  objeto: la **hombrera**, el **Chainbound Pauldron** (hecho, compila; sin jugar). Accesorio para
+  cualquier Guerrero: +6 % de daño cuerpo a cuerpo, +5 de defensa, y tras recibir un golpe tu
+  siguiente golpe cuerpo a cuerpo o de escudo en 3 s hace +50 %. Cae a cada jugador cuando el 01
+  pelea como Guerrero, en todos los modos.
+- **Guardado** en un commit propio (el dueño: "si haz el commit y sigue con el mago"), sin las
+  armas D-069, que siguen sin guardar, y sin las líneas que tModLoader añade a `en-US.hjson`.
+- **Lo siguiente:** la forma **Mago** (y su objeto); luego el Tirador y el Invocador. El 02 con cuatro
+  pares de brazos queda para después (idea del dueño en `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

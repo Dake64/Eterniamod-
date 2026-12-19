@@ -17,6 +17,36 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-18 - Prototype-01, cuatro jefes en uno: la forma Guerrero (D-070)
+
+- Pedido del dueño: "ahora mejoremos los bosses"; el 01 cambia según la clase de quien lo invoca,
+  "que se sienta que son 4 bosses en 1". Siete propuestas aceptadas ("sí a todo, empieza con el
+  guerrero"). Diseño en `docs/prototype01-forms.md`; el 02 con cuatro pares de brazos, para después.
+- Código: `PrototypeForm` (base de una forma), `PrototypeWarriorForm` (seis ataques con aviso, la
+  postura del brazo y la espada, su fase 3), `Prototype01.OnSpawn` (el Alma del que lo invoca → `ai[0]`)
+  y `ModifyTypeName` ("Prototype-01, Vessel of the Blade"). Proyectiles nuevos: `PrototypeBladeStrike`,
+  `PrototypeCleaveWave`, `PrototypeGroundRupture`, `PrototypeWarningLine`, `PrototypeExecutionRift`.
+- `PrototypeBoss`: los ganchos de las formas, las hojas por `SheetName`, y el arreglo de
+  multijugador (solo el servidor elige el ataque; acción, paso, reloj y repeticiones viajan en
+  `SendExtraAI`). Vale para el 01 y el 02.
+- Arte: `tools/gen_bosses.ps1` (`Draw01Warrior`, `WarriorArm`, `WarriorBlade`), la media luna en
+  `tools/gen_slashes.ps1` y los otros cuatro proyectiles en `tools/gen_bolts.ps1` (la regla de
+  `ResourceTexturePathsSourceSmokeTest`: ningún proyectil de jefe toma prestado otro dibujo).
+  Pruebas: `PrototypeFormsSourceSmokeTest.ps1` (nueva), `BossSpriteSourceSmokeTest.ps1` (ahora
+  con las hojas del Guerrero, el brazo y la espada) y `ProjectileSpriteSourceSmokeTest.ps1` (los
+  cuatro proyectiles nuevos).
+- Compila y pasan las 211 pruebas; sin jugar. Guardado en un commit propio, sin las armas D-069.
+- **El botín de la forma** (el dueño eligió la hombrera): `ChainboundPauldron` (accesorio de
+  Guerrero: +6 % cuerpo a cuerpo, +5 defensa; tras recibir un golpe, el siguiente golpe cuerpo a
+  cuerpo o de escudo en 3 s hace +50 %, `ChainboundPauldronPlayer`). Cae a cada jugador en todos
+  los modos (`DropPerPlayerOnThePlayer`, en `Prototype01.ModifyNPCLoot` sobre el botín de siempre),
+  solo si peleó como Guerrero (`PrototypeFormDropCondition`, lee `ai[0]`). Dibujo en
+  `tools/gen_accessories.ps1` (ahora crea el PNG de una pieza nueva junto a su clase) con los
+  polígonos de la hombrera del jefe; animación en `WeaponAnimationSystem`. La prueba de las formas
+  revisa el botín, la condición, la respuesta y el tooltip. La regla de `AccessorySourceSmokeTest`
+  creció: un accesorio que suelta un jefe (lista `$bossDrops`) no necesita receta, pero ese jefe
+  tiene que soltarlo de verdad.
+
 ## 2026-12-16 - Los textos de la 0.11, con los proyectiles nuevos (D-065)
 
 - Objetivo: el dueño: "si sigue con el changelog de la 0.11". Terminado D-065, lo que se publica

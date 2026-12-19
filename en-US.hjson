@@ -2004,6 +2004,16 @@ Mods: {
 				Tooltip: For any Warrior. +6% melee damage, +3% crit, +4 defense.
 			}
 
+			ChainboundPauldron: {
+				DisplayName: Chainbound Pauldron
+				Tooltip:
+					'''
+					For any Warrior. +6% melee damage, +5 defense.
+					When you are hit, its chains answer: your next melee or shield strike within 3 seconds deals 50% more damage.
+					'It learned to fight by watching you.'
+					'''
+			}
+
 			SoulOfEmber: {
 				DisplayName: Soul of Ember
 				Tooltip: For any Mage. +6% magic damage, +40 mana, faster mana regen.
@@ -3354,6 +3364,7 @@ Mods: {
 
 		NPCs: {
 			Prototype01.DisplayName: Prototype-01
+			Prototype01.FormWarrior: Prototype-01, Vessel of the Blade
 			Prototype02.DisplayName: Prototype-02
 			Griffin.DisplayName: Griffin
 			Manticore.DisplayName: Manticore
@@ -3538,6 +3549,7 @@ Mods: {
 				DisplayName: shield damage
 			}
 		}
+		DropConditions.PrototypeWarriorForm: Summoned by a Warrior (its Warrior form)
 
 		BossChecklist: {
 			Prototype01.SpawnInfo: Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.

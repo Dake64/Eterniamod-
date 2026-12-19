@@ -1,0 +1,144 @@
+$ErrorActionPreference = "Stop"
+
+# PROTOTYPE-01'S FORMS (D-070, 2026-12-18; docs/prototype01-forms.md). The owner: "que dependa de
+# la persona que lo activa cambien su forma de patron y sus ataques tambien y que tambien cambie
+# visualmente... que se sienta que son 4 bosses en 1". The 01 copies the class Soul of whoever
+# wakes it and fights as that class. What this pins:
+#
+#   1. WHO decides the form: the summoner's Soul, read once on the server as the boss spawns and
+#      kept in ai[0] (Terraria sends it with the boss), so every client fights the same form.
+#   2. MULTIPLAYER: only the server picks attacks, and the action, its step and its timer travel in
+#      SendExtraAI -- a client never rolls its own fight (before 2026-12-18 each one did).
+#   3. THE WARRIOR: its pool grows by phase, every blow is warned first, every shot carries the
+#      Prototype's colour and is spawned for everyone by the server, and its damage stays where
+#      the design puts it.
+#   4. Its name in the game text.
+#   5. ITS PIECE (the owner chose it, 2026-12-18): the Warrior form drops the Chainbound Pauldron
+#      to every player, in every mode, beside the usual spoils -- and only when it fought as a
+#      Warrior. Its answer (the next strike after a hit, +50%) is decided by the player's own client.
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$bossDir = Join-Path $repoRoot "Content\NPCs\Bosses"
+$projDir = Join-Path $repoRoot "Content\Projectiles\Bosses"
+
+$base = Get-Content -Raw (Join-Path $bossDir "PrototypeBoss.cs")
+$p01 = Get-Content -Raw (Join-Path $bossDir "Prototype01.cs")
+$formBase = Get-Content -Raw (Join-Path $bossDir "PrototypeForm.cs")
+$warrior = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
+
+# --- 1. The form comes from the summoner's Soul --------------------------------------------
+if ($p01 -notmatch 'public override void OnSpawn\(Terraria\.DataStructures\.IEntitySource source\)') { throw "Prototype01 must read its form as it spawns (OnSpawn)." }
+if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw "Prototype01 must take its form from the player who summoned it (EntitySource_BossSpawn.Target)." }
+if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
+if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; no Soul or the Empty Soul -> the chained vessel)." }
+if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\) : null') { throw "Prototype01's Form must follow ai[0]." }
+if ($p01 -notmatch 'this\.GetLocalization\("FormWarrior"\)') { throw "Prototype01 must name its Warrior form from the localization file." }
+
+# ai[0] is the form's and no one else's.
+if ($base -match 'NPC\.ai\[0\]\s*=' ) { throw "PrototypeBoss writes ai[0], which holds Prototype-01's form." }
+
+# --- 2. The server picks; the fight travels to every client ---------------------------------
+if ($base -notmatch 'private void ChooseAttack\(\)\s*\{\s*//[^\n]*\n\s*//[^\n]*\n\s*if \(Main\.netMode == NetmodeID\.MultiplayerClient\)\s*\{\s*return;\s*\}') { throw "ChooseAttack must return at once on a multiplayer client: only the server picks attacks." }
+if ($base -notmatch 'public override void SendExtraAI\(System\.IO\.BinaryWriter writer\)' -or $base -notmatch 'public override void ReceiveExtraAI\(System\.IO\.BinaryReader reader\)') { throw "PrototypeBoss must send its fight state to the clients (SendExtraAI / ReceiveExtraAI)." }
+foreach ($field in @('writer\.Write\(\(int\)action\);', 'writer\.Write\(actionTimer\);', 'writer\.Write\(\(byte\)step\);', 'writer\.Write\(\(byte\)reps\);')) {
+    if ($base -notmatch $field) { throw "SendExtraAI must send $field" }
+}
+foreach ($field in @('action = \(Action\)reader\.ReadInt32\(\);', 'actionTimer = reader\.ReadInt32\(\);', 'step = reader\.ReadByte\(\);', 'reps = reader\.ReadByte\(\);')) {
+    if ($base -notmatch $field) { throw "ReceiveExtraAI must read $field" }
+}
+if ($base -notmatch 'private void StepTo\(int next\)\s*\{\s*step = next;\s*actionTimer = 0;\s*NPC\.netUpdate = true;') { throw "A step change must be sent (StepTo sets netUpdate)." }
+if ($base -notmatch 'private void BeginReposition\(\)\s*\{[^}]*NPC\.netUpdate = true;') { throw "The end of an attack must be sent (BeginReposition sets netUpdate)." }
+# What a form's attacks lock in travels behind its length, so a client can always skip it.
+if ($base -notmatch 'writer\.Write\(\(ushort\)buffer\.Length\);' -or $base -notmatch 'Form\.Receive\(formReader\);') { throw "A form's own state must travel inside the boss's sync, behind its length." }
+
+# --- 3. The Warrior --------------------------------------------------------------------------
+if ($warrior -notmatch 'public override string Sheet => "Prototype01_Warrior";') { throw "The Warrior draws from its own sheets (Prototype01_Warrior)." }
+
+# Its pool by phase: Cleave, Thrust and Slam always; the Whirlwind from phase 2; the core vent and
+# the Execution in phase 3.
+foreach ($a in @('pool\.Add\(FormAction\(Cleave\)\);', 'pool\.Add\(FormAction\(Thrust\)\);', 'pool\.Add\(FormAction\(Slam\)\);')) {
+    if ($warrior -notmatch $a) { throw "The Warrior's pool lost $a" }
+}
+if ($warrior -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Whirlwind\)\);') { throw "The Whirlwind belongs to phase 2 and on." }
+if ($warrior -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Warrior's phase 3 like the shared fight's." }
+if ($warrior -notmatch 'pool\.Add\(FormAction\(Execution\)\);') { throw "The Execution belongs to phase 3." }
+
+# Every blow is warned: the point glints or a line marks the path.
+foreach ($attack in @('DoThrust', 'DoSlam', 'DoExecution')) {
+    if ($warrior -notmatch "(?s)private void $attack\(Player player\).*?Warn\(") { throw "The Warrior's $attack must mark its path first (Warn)." }
+}
+if ($warrior -notmatch '(?s)private void DoCleave\(Player player\).*?Glint\(\);') { throw "The Warrior's cleave must glint before it falls." }
+
+# Every shot carries the Prototype's colour and is spawned for everyone by the server.
+$calls = [regex]::Matches($warrior, 'Projectile\.NewProjectile\(').Count
+$colour = [regex]::Matches($warrior, 'Main\.myPlayer, [^;]*Boss\.Colour\);').Count
+if ($calls -eq 0 -or $calls -ne $colour) { throw "Every Warrior shot must pass Main.myPlayer and the Prototype's colour (Boss.Colour) in ai[2] ($colour of $calls do)." }
+# Each spawn sits behind a Server check in its own method -- except inside Warn, whose every call
+# is behind one.
+function MethodBefore($src, $index) {
+    $start = [Math]::Max($src.LastIndexOf('private void ', $index), $src.LastIndexOf('public override void ', $index))
+    return $src.Substring($start, $index - $start)
+}
+foreach ($m in [regex]::Matches($warrior, 'Projectile\.NewProjectile\(')) {
+    $before = MethodBefore $warrior $m.Index
+    if ($before -match '^private void Warn\(') { continue }
+    if ($before -notmatch 'Server') { throw "A Warrior shot is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+foreach ($m in [regex]::Matches($warrior, '(?<!void )Warn\(')) {
+    $before = MethodBefore $warrior $m.Index
+    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
+    if ($near -notmatch 'if \(Server\)') { throw "A Warrior warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+}
+if ($warrior -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Warrior's Server check must be the multiplayer client test." }
+
+# Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md).
+foreach ($d in @('BladeDamage = 28;', 'WaveDamage = 18;', 'RuptureDamage = 24;', 'RiftDamage = 36;')) {
+    if ($warrior -notmatch [regex]::Escape($d)) { throw "The Warrior's damage moved: $d (change the design and this test together)." }
+}
+if ($warrior -notmatch 'PrototypeBoss\.Damage\(\(int\)\(BladeDamage \* Boss\.DamageScale\)\)') { throw "The Warrior's blade must scale like every Prototype shot (ScaledDamage x the boss's scale)." }
+
+# The blade hurts only while a cut is live, never on the wind-up.
+$blade = Get-Content -Raw (Join-Path $projDir "PrototypeBladeStrike.cs")
+if ($blade -notmatch 'if \(!Live\)\s*\{\s*return false;\s*\}') { throw "PrototypeBladeStrike must hurt only while the cut is live." }
+if ($blade -notmatch 'prototype\.Dying') { throw "PrototypeBladeStrike must go when the boss starts to die." }
+
+# Its shots are hostile; the warning never hurts.
+foreach ($p in @('PrototypeBladeStrike', 'PrototypeCleaveWave', 'PrototypeGroundRupture', 'PrototypeExecutionRift')) {
+    $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
+    if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
+}
+$warn = Get-Content -Raw (Join-Path $projDir "PrototypeWarningLine.cs")
+if ($warn -notmatch 'public override bool\? CanDamage\(\) => false;' -or $warn -notmatch 'Projectile\.hostile = false;') { throw "PrototypeWarningLine is a warning: it must never hurt." }
+
+# A form is drawn and synced through the base's hooks.
+foreach ($hook in @('public abstract string Sheet', 'public abstract void FillPool', 'public abstract void Act', 'public virtual void Send', 'public virtual void Receive')) {
+    if ($formBase -notmatch [regex]::Escape($hook)) { throw "PrototypeForm lost $hook" }
+}
+if ($base -notmatch 'Form\?\.Draw\(spriteBatch, screenPos, tint, opacity, -1\);') { throw "PrototypeBoss must draw its form's pieces over the body (the Warrior's sword arm)." }
+
+# --- 4. Its name ------------------------------------------------------------------------------
+$hjson = Get-Content -Raw (Join-Path $repoRoot "en-US.hjson")
+if ($hjson -notmatch 'Prototype01\.FormWarrior:\s*Prototype-01, Vessel of the Blade' -and $hjson -notmatch '(?s)Prototype01:\s*\{[^}]*FormWarrior:\s*Prototype-01, Vessel of the Blade') {
+    throw "en-US.hjson must name the Warrior form (NPCs.Prototype01.FormWarrior)."
+}
+
+# --- 5. Its piece -----------------------------------------------------------------------------
+if ($p01 -notmatch 'base\.ModifyNPCLoot\(npcLoot\);') { throw "Prototype01's loot must keep the usual spoils (base.ModifyNPCLoot) and add the form's piece." }
+if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<ChainboundPauldron>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormWarrior, "PrototypeWarriorForm"\)\)') {
+    throw "The Warrior form must drop the Chainbound Pauldron to every player (DropPerPlayerOnThePlayer, always), on the Warrior-form condition."
+}
+$cond = Get-Content -Raw (Join-Path $bossDir "PrototypeFormDropCondition.cs")
+if ($cond -notmatch 'info\.npc\.ModNPC is Prototype01 && info\.npc\.ai\[0\] == form') { throw "PrototypeFormDropCondition must read the form from the boss's ai[0]." }
+if ($cond -notmatch 'CanShowItemDropInUI\(\) => true') { throw "The bestiary must list the form's piece." }
+if ($hjson -notmatch 'DropConditions\.PrototypeWarriorForm:') { throw "en-US.hjson must describe the Warrior-form drop condition (DropConditions.PrototypeWarriorForm)." }
+
+$pauldron = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\ChainboundPauldron.cs")
+if ($pauldron -notmatch 'class ChainboundPauldron : WarriorAccessory') { throw "The Chainbound Pauldron is a Warrior accessory." }
+if ($pauldron -match 'AddRecipes') { throw "The Chainbound Pauldron only drops from the Warrior form; it has no recipe." }
+$answer = Get-Content -Raw (Join-Path $repoRoot "Content\Players\ChainboundPauldronPlayer.cs")
+if ($answer -notmatch 'Player\.whoAmI != Main\.myPlayer') { throw "ChainboundPauldronPlayer: only the player's own client charges the answer." }
+if ($answer -notmatch 'AnswerTicks = 180;' -or $answer -notmatch 'AnswerBonus = 0\.5f;') { throw "The pauldron's answer is 3 seconds and +50% (its tooltip says so)." }
+if ($answer -notmatch 'CountsAsClass\(DamageClass\.Melee\)' -or $answer -notmatch 'CountsAsClass<ShieldDamage>\(\)') { throw "The pauldron answers the Warriors' blows: melee and the Guardian's shields." }
+if ($hjson -notmatch '(?s)ChainboundPauldron:\s*\{.*?\+6% melee damage, \+5 defense.*?3 seconds deals 50% more damage') { throw "The pauldron's tooltip must say what it does (+6% melee damage, +5 defense, 3 seconds, 50%)." }
+
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's pool, warnings, shots, damage, name and piece)."

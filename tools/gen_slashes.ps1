@@ -411,6 +411,12 @@ $made += Render @{ Name='PrototypeEnergySlash'; W=60; H=60; Seed=[System.Drawing
 $made += Render @{ Name='PrototypeClawSlash'; W=64; H=68; Seed=[System.Drawing.Color]::FromArgb(255,178,96,255); Up=$true; Cx=32; Cy=60; StreakK=7; Core=2
   In={ param($x,$y) foreach ($c in @(@(12,38),@(31,32),@(50,38))) { $cx=$c[0]+40; $cy=$c[1]; if ((ArcIn $x $y $cx $cy 40 146 186 1.0 5.4) -or (ArcIn $x $y $cx $cy 40 186 216 5.4 1.2)) { return $true } }; return $false } }
 
+# PROTOTYPECLEAVEWAVE -- the crescent Prototype-01 throws off its greatsword as a Warrior (D-070,
+# 2026-12-18): the 01's violet, wide and heavy like a greatsword's cut, its back edge bitten into
+# three teeth like the bone blade it came from. Points UP.
+$made += Render @{ Name='PrototypeCleaveWave'; W=72; H=64; Seed=[System.Drawing.Color]::FromArgb(255,190,104,255); Up=$true; Cx=36; Cy=44; StreakK=12; Core=3
+  In={ param($x,$y) ($y -lt 56) -and (CrescUpIn $x $y 36 40 34 10 28) -and -not ((CircIn $x $y 20 38 4) -or (CircIn $x $y 36 34 4) -or (CircIn $x $y 52 38 4)) } }
+
 # =============================== preview =========================================
 $cell=100; $cols=6; $rows=[int][Math]::Ceiling($made.Count/$cols)
 $mont=New-Object System.Drawing.Bitmap ($cell*$cols),($cell*$rows)

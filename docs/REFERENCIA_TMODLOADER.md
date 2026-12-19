@@ -105,6 +105,13 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
 - **Subclase activa:** cada `ModPlayer` de subclase expone `IsActive...()`, que cruza el Alma
   activa con `SubclassPlayer.CurrentSubclass`. Los efectos lo comprueban antes de aplicarse.
 - **Boss Checklist:** soporte suave, sin dependencia (los Prototipos aparecen si está instalado).
+- **Jefe que depende de quién lo invoca (2026-12-18, D-070; compila, sin jugar):**
+  `ModNPC.OnSpawn(IEntitySource)` corre solo en el servidor o en un jugador; con
+  `NPC.SpawnOnPlayer` la fuente es `EntitySource_BossSpawn`, cuyo `Target` es el jugador que lo
+  invocó. Lo elegido se guarda en `NPC.ai[0]`, que Terraria manda con el NPC. El nombre se cambia
+  con `ModNPC.ModifyTypeName(ref string)`. El resto del estado de la IA viaja en
+  `SendExtraAI`/`ReceiveExtraAI` cuando el servidor pone `NPC.netUpdate = true`; `ai[]` se lee
+  antes que `ReceiveExtraAI`. En los Prototipos, el primer tic de un ataque cuenta 1, no 0.
 - **Capas de dibujo del jugador (`PlayerDrawLayer`):** `drawInfo.itemColor` vale **(0,0,0,0)**
   mientras el ítem no se está usando (comprobado 2026-12-04 en los `client.log` viejos: 3714 de
   3719 dibujos de la funda con alfa 0). Para dibujar el ítem en reposo, el color es

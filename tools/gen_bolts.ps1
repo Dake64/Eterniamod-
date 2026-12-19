@@ -194,6 +194,35 @@ $sprites = @(
     pal=@{ body=(Tone 'ECECF0' 0.2 0.2); core='FFFFFF'; spark='FFFFFF' } }, @{ n='PrototypeShockwave'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='9C9CA6'; noRim=@()
     draw={ param($g) Ellipse $g 2 2 1.9 1.9 'ring' }
     pal=@{ ring=(Tone 'E2E2E8' 0.2 0.2) } },
+ # Prototype-01 as a Warrior (D-070, 2026-12-18). Drawn pale, like every Prototype shot: the code
+ # tints them with the Prototype's colour (PrototypeShotColors). All light, so nothing has a rim.
+ # Its WARNING: one chevron pointing along the line; PrototypeWarningLine repeats it every 16 px
+ # down the path of the blow to come, so the warning also says which way the blow goes.
+ @{ n='PrototypeWarningLine'; dir=(Join-Path $proj 'Bosses'); w=8; h=6; outline='9C9CA6'; noRim=@('dim','lit')
+    draw={ param($g) Box $g 0 2.5 7.9 3.4 'dim'; Seg $g 2 0.6 5.4 3 1 'lit'; Seg $g 5.4 3 2 5.4 1 'lit' }
+    pal=@{ dim='B8B8C4'; lit='FFFFFF' } },
+ # Its EXECUTION: a stretch of a tear in the air, white-hot down its middle, ragged at its edges;
+ # PrototypeExecutionRift repeats it all along the cut.
+ @{ n='PrototypeExecutionRift'; dir=(Join-Path $proj 'Bosses'); w=8; h=12; outline='9C9CA6'; noRim=@('haze','body','core')
+    draw={ param($g)
+      Poly $g @(0,3, 2,2.2, 3.5,3.2, 5,1.6, 6.5,2.8, 8,2.2, 8,9.8, 6.5,9.2, 5,10.6, 3.5,8.8, 2,9.8, 0,9) 'haze'
+      Poly $g @(0,4.4, 2.5,4, 4.5,4.6, 6,3.8, 8,4.4, 8,7.6, 6,8.2, 4.5,7.4, 2.5,8, 0,7.6) 'body'
+      Box $g 0 5.2 7.9 6.4 'core' }
+    pal=@{ haze='8A8A9A'; body='D8D8E4'; core='FFFFFF' } },
+ # Its BLADE'S SMEAR: the band of light a great sword leaves behind it, bright at its leading edge
+ # and fading behind; PrototypeBladeStrike stretches it along the blade.
+ @{ n='PrototypeBladeStrike'; dir=(Join-Path $proj 'Bosses'); w=4; h=4; outline='9C9CA6'; noRim=@('edge','mid','fade')
+    draw={ param($g) Box $g 0 0 3.9 0.9 'edge'; Box $g 0 1 3.9 1.9 'mid'; Box $g 0 2 3.9 3.9 'fade' }
+    pal=@{ edge='FFFFFF'; mid='C8C8D4'; fade='7E7E8E' } },
+ # Its FISSURE: a low wall of fire standing in a crack in the ground, its tongues licking up out of
+ # step (4 frames). PrototypeGroundRupture draws it standing on its feet.
+ @{ n='PrototypeGroundRupture'; dir=(Join-Path $proj 'Bosses'); w=14; h=24; frames=4; outline='9C9CA6'; noRim=@('flame','hot','core')
+    draw={ param($g,$s,$f)
+      $h1=@(14,17,12,16)[$f]; $h2=@(20,16,22,18)[$f]; $h3=@(13,15,17,12)[$f]; $ln=@(0,0.8,0,-0.8)[$f]
+      Poly $g @(0.5,23.5, 1.5,(24-$h1*0.6), (3+$ln),(24-$h1), 4.5,(24-$h1*0.5), (7+$ln),(24-$h2), 9.5,(24-$h3*0.55), (11+$ln),(24-$h3), 12.5,(24-$h3*0.5), 13.5,23.5) 'flame'
+      Poly $g @(2.5,23.5, (4+$ln*0.6),(24-$h1*0.55), 5.5,(24-$h2*0.4), (7+$ln*0.6),(24-$h2*0.75), 8.5,(24-$h2*0.4), (10+$ln*0.6),(24-$h3*0.55), 11.5,23.5) 'hot'
+      Box $g 1 22 12.9 23.9 'core' }
+    pal=@{ flame='9E9EAE'; hot='DCDCE8'; core='FFFFFF' } },
 
  # ---------------- curse, elements, the yoyo ----------------
  @{ n='CurseBolt'; dir=$proj; w=8; h=8; outline='C0A0D8'; noRim=@('core')

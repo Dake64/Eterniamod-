@@ -339,6 +339,49 @@ $items += @{ n='SoulOfSteel'; W=13; H=17; t=7; dark='0C0A10'; glow=@('sl', 'slH'
     foreach ($q in $fl) { WP $g $q[0] $q[1] '!sl' }; WP $g 6 4 '!slH'
   } }
 
+# CHAINBOUND PAULDRON (Prototype-01's Warrior form drops it, D-070; for any Warrior: when you are hit,
+# your next strike hits harder): the pauldron of the Vessel of the Blade, in the boss's own bone and
+# chain -- the very pauldron gen_bosses.ps1 draws on the Warrior form's off shoulder (its polygons,
+# turned 25 degrees and scaled to 0.44): three plates of bone layered down the arm under a horn,
+# etched, the phase-3 crack of violet light pulsing down the top plate, a dark chain bound across it
+# and its loose end swinging off the left.
+$items += @{ n='ChainboundPauldron'; W=16; H=16; t=8; dark='0C0814'; glow=@('gl', 'glH')
+  pal=@{ bn='B0A2C0'; hn='D4C8E0'; ch='554870'; gl='9B43EF'; glH='F0D8FF' }
+  fr=@{ gl=@('9B43EF', 'B866FF', '8236D0', 'C27AFF') }
+  d={ param($g, $f)
+    # the boss's layout (x, y) -> the icon's art pixels (the horn's base is widened: at this size
+    # the boss's own reads as a stick)
+    function PdAt($lx, $ly) { $r = 25 * [Math]::PI / 180; $dx = $lx - 21; $dy = $ly + 3
+      @((($dx * [Math]::Cos($r) + $dy * [Math]::Sin($r)) * 0.44 + 6.4), ((-$dx * [Math]::Sin($r) + $dy * [Math]::Cos($r)) * 0.44 + 8.8)) }
+    function PdPoly($lp) { $o = @(); for ($i = 0; $i -lt $lp.Count; $i += 2) { $q = PdAt $lp[$i] $lp[$i + 1]; $o += $q[0]; $o += $q[1] }; ,$o }
+    function PdIn($pts, $px, $py) { $in = $false; $n = $pts.Count / 2; $j = $n - 1
+      for ($i = 0; $i -lt $n; $i++) { $xi = $pts[2 * $i]; $yi = $pts[2 * $i + 1]; $xj = $pts[2 * $j]; $yj = $pts[2 * $j + 1]
+        if ((($yi -gt $py) -ne ($yj -gt $py)) -and ($px -lt ($xj - $xi) * ($py - $yi) / ($yj - $yi) + $xi)) { $in = -not $in }; $j = $i }
+      $in }
+    function PdLine($lx0, $ly0, $lx1, $ly1, $k) { $a = PdAt $lx0 $ly0; $b = PdAt $lx1 $ly1
+      WL $g ([int][Math]::Floor($a[0])) ([int][Math]::Floor($a[1])) ([int][Math]::Floor($b[0])) ([int][Math]::Floor($b[1])) $k }
+    # the plates, the lowest first so each one above laps over it; the horn last
+    foreach ($pl in @(@('bn', @(19,6, 27,9, 33,13, 31,18, 24,15)), @('bn', @(17,-1, 25,1, 32,5, 33,11, 26,10, 19,5)), @('bn', @(9,-9, 18,-14, 27,-12, 33,-4, 31,4, 24,2, 16,-2)), @('hn', @(18,-12, 22.5,-24, 27,-13)))) {
+      $key = $pl[0]; $pts = PdPoly $pl[1]
+      AFill $g 0 0 16 16 { param($px, $py) PdIn $pts $px $py } { param($x, $y, $d, $s)
+        if ($d -eq 1) { return ASide $s $key }; if ($d -eq 2 -and $s -lt 0) { return '!' + $key + 'L' }; return '!' + $key }
+    }
+    # the middle plate's etched line; the crack of light down the top plate's right half (the boss's
+    # phase-3 crack), its spark flaring
+    PdLine 21 3 30 7 '!bnD'
+    WL $g 6 5 9 7 '!gl'
+    if ($f -eq 1 -or $f -eq 3) { WP $g 7 6 '!glH' }
+    # the chain bound along the top plate's lower edge: ring, bar, ring (a ring an oval 4 wide, the
+    # bone showing through it), its far end tucked under the plate
+    AStamp $g 2 8 @('.KK.', 'K..N', '.NN.') @{ K='!chL'; N='!chD' }
+    WP $g 6 9 '!ch'; WP $g 7 9 '!ch'
+    AStamp $g 8 8 @('.KK.', 'K..N', '.NN.') @{ K='!chL'; N='!chD' }
+    WP $g 12 9 '!chD'
+    # its loose end, hanging free off the left and swinging
+    $sw = @(0, -1, 0, 1)[$f]
+    WP $g 2 11 '!ch'; WP $g 2 12 '!chL'; WP $g (2 + [Math]::Max(0, $sw)) 13 '!chD'; WP $g (2 + $sw) 14 '!chL'; WP $g (2 + $sw) 15 '!chD'
+  } }
+
 # =================================================================================================
 # THE RANGER
 # -------------------------------------------------------------------------------------------------
@@ -1179,6 +1222,8 @@ $made = @()
 foreach ($s in $items) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
   $target = @(Get-ChildItem $accDir -Recurse -Filter ($s.n + '.png'))
+  # A new piece (its class just written next to it) gets its first PNG here, beside its class.
+  if ($target.Count -eq 0 -and (Test-Path (Join-Path $accDir ($s.n + '.cs')))) { $target = @(New-Object System.IO.FileInfo (Join-Path $accDir ($s.n + '.png'))) }
   if ($target.Count -ne 1) { throw "$($s.n): expected one PNG under Content\Items\Accessories, found $($target.Count)." }
   $tones = WTones $s.pal $lightK
   $frames = @()

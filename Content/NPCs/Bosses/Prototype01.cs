@@ -8,6 +8,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Accessories;
 using Eternia.Content.Items.Bosses.Loot;
 using Eternia.Content.Items.Consumables;
 using Eternia.Content.Items.Materials;
@@ -69,6 +70,58 @@ namespace Eternia.Content.NPCs.Bosses
 
         // It is still chained, and it lashes its chains at you.
         protected override bool HasChains => true;
+
+        // ------------------------------------------------------------------------------
+        // ITS FORMS (D-070, 2026-12-18): it copies whoever wakes it. The class Soul of the player
+        // who used the Corrupted Soul Core decides its form for the whole fight; in multiplayer,
+        // the summoner's. ai[0] holds it (0 = the chained vessel, for no Soul or the Empty Soul;
+        // 1 = the Warrior). The server writes it as the boss spawns and Terraria sends ai[0] with
+        // the boss, so every client draws and fights the same form. The other three forms come
+        // next; until then a Mage, Ranger or Summoner wakes the chained vessel.
+        public const float FormNone = 0f;
+        public const float FormWarrior = 1f;
+
+        public override void OnSpawn(Terraria.DataStructures.IEntitySource source)
+        {
+            Player summoner = source is Terraria.DataStructures.EntitySource_BossSpawn { Target: Player player }
+                ? player
+                : null;
+
+            if (summoner == null && NPC.target >= 0 && NPC.target < Main.maxPlayers && Main.player[NPC.target].active)
+            {
+                summoner = Main.player[NPC.target];
+            }
+
+            Souls.SoulId soul = summoner?.GetModPlayer<Players.EterniaPlayer>().EffectiveSoul ?? Souls.SoulId.None;
+            NPC.ai[0] = soul == Souls.SoulId.Warrior ? FormWarrior : FormNone;
+            NPC.netUpdate = true;
+        }
+
+        private PrototypeForm form;
+        private float formFor = -1f;
+
+        protected override PrototypeForm Form
+        {
+            get
+            {
+                if (formFor != NPC.ai[0])
+                {
+                    formFor = NPC.ai[0];
+                    form = NPC.ai[0] == FormWarrior ? new PrototypeWarriorForm(this) : null;
+                }
+
+                return form;
+            }
+        }
+
+        // Its name says which form it took ("Prototype-01, Vessel of the Blade").
+        public override void ModifyTypeName(ref string typeName)
+        {
+            if (NPC.ai[0] == FormWarrior)
+            {
+                typeName = this.GetLocalization("FormWarrior").Value;
+            }
+        }
 
         // Phase 3: its chains SNAP. Links burst from both shackles and from where the four anchors
         // held it, with a ring of violet from each wrist and the clank of breaking iron.
@@ -380,5 +433,16 @@ namespace Eternia.Content.NPCs.Bosses
             // copies are for other players, or coin.
             ItemDropRule.Common(ModContent.ItemType<PrototypeLearningModule>()),
         };
+
+        // Each form's own piece (D-070), on top of the usual spoils: one for every player who fought
+        // it, in every mode, dropped on the player (the Treasure Bag cannot know which form it was,
+        // so the piece comes beside it). The Warrior's is the Chainbound Pauldron.
+        public override void ModifyNPCLoot(NPCLoot npcLoot)
+        {
+            base.ModifyNPCLoot(npcLoot);
+
+            npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<ChainboundPauldron>(), 1, 1, 1,
+                new PrototypeFormDropCondition(FormWarrior, "PrototypeWarriorForm")));
+        }
     }
 }

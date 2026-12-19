@@ -263,6 +263,7 @@ namespace Eternia.Content.Systems
             ("AdamantCovenant", 4, 8),         // the aura spreads from under the seal
             ("EternalBulwark", 4, 9),          // the three stones light in turn, then all
             ("SoulOfSteel", 4, 7),             // the soul flickers through the crack
+            ("ChainboundPauldron", 4, 8),      // the crack pulses, the chain's loose end swings
             // The Ranger
             ("HuntersLens", 4, 8),             // a glint sweeps the lens
             ("FalconEye", 4, 8),               // the falcon's eye narrows on its mark

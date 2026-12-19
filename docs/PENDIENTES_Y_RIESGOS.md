@@ -8,6 +8,33 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Prototype-01 en forma GUERRERO (D-070), sin jugar (2026-12-18).** Un mundo entre
+  Esqueletrón y el Muro, con un Corrupted Soul Core. Mirar:
+  - Con **Alma de Guerrero** puesta, usar el núcleo: que salga el caballero de hueso con capa y
+    manto de cadenas, que la barra diga "Prototype-01, Vessel of the Blade", y que la espada esté
+    en la mano del lado que mira hacia ti (también al cambiar de lado entre ataques).
+  - Cada ataque y su aviso: el **Tajo** (la punta brilla, la espada se alza y cae; fase 2 encadena
+    un tajo hacia arriba y suelta medias lunas; fase 3 remata con una estocada); la **Estocada** (una
+    línea marca el camino); el **Golpe de meteoro** (columna con una barra donde cae; dos grietas de
+    fuego por el suelo, que suban y bajen escalones y se apaguen en una pared o un hueco; tres
+    seguidos en la fase 3); el **Torbellino** (fase 2+; mareado al final); la **Descarga del
+    núcleo** (fase 3; la espada clavada; el Pistolero sigue viendo su ventana); la **Ejecución**
+    (fase 3; la espada crece y arde, dos líneas en X, luego los cortes).
+  - Que la espada hiera **solo** mientras corta (no al alzarse ni en reposo), y que lo que se ve
+    cortar sea lo que pega, hacia los dos lados.
+  - **Su botín:** al vencerlo como Guerrero, el **Chainbound Pauldron** cae sobre ti, también en
+    Experto (fuera de la bolsa); vencido sin Alma u otra Alma, no cae. En el bestiario sale con su
+    condición. Puesto: +6 % de daño cuerpo a cuerpo y +5 de defensa; al recibir un golpe, un anillo
+    violeta y motas en el hombro, y el siguiente golpe (espada, puño o escudo) en 3 s hace +50 %
+    con chispas violetas. Probar con el Espadachín, el Luchador y el Guardián.
+  - La fase 3: el manto de cadenas se rompe (chispas en los hombros) y la hoja nueva se ve rota.
+  - Su muerte: la espada se apaga con él mientras arde de los pies a la cabeza.
+  - **Sin Alma, con el Alma vacía o con otra Alma:** que salga el 01 encadenado de siempre.
+  - **Multijugador (dos clientes):** que los dos vean el mismo ataque a la vez, las mismas poses y
+    los mismos avisos, y que la forma sea la de quien lo invocó. Esto también vale para el 01 de
+    siempre y el 02: desde hoy solo el servidor elige el ataque y lo manda (antes cada cliente
+    elegía el suyo).
+  - Dificultad: si se siente justo para esa etapa (daño, tiempos de aviso, cuánto se pega).
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
   - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el

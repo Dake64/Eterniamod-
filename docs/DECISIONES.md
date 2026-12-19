@@ -546,6 +546,27 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   armas, ponte a estudiar las armas del calamity y sus proyectiles y tambien date una idea con
   armas de anime y quiero q las mejores en todos los aspectos"; eligió "todo + ataque propio",
   "redibujar con Codixel" y "muestra de 4".
+- **D-070** · 2026-12-18 · **El Prototype 01 son cuatro jefes en uno: toma la forma de la clase de
+  quien lo invoca.** El Alma de quien usa el Corrupted Soul Core decide la forma (Guerrero, Mago,
+  Tirador o Invocador), que queda fija toda la pelea; en multijugador manda quien lo invocó. Sin
+  Alma (o con el Alma vacía) sale el 01 de siempre, el prisionero encadenado (D-056).
+  - Historia: **te copia**. El núcleo se alimenta del Alma que lo despierta y pelea como ella, un
+    espejo oscuro.
+  - **Igual en las cuatro:** la vida, la defensa y la dificultad, las fases (70 % y 35 %), el núcleo
+    como punto débil (con la ventana del Pistolero), el cráneo roto con su ojo de estrella, las
+    cadenas (D-056), la muerte y el botín.
+  - **Distinto en cada una:** el cuerpo y su fase 3, sus ataques, su patrón y su manera de moverse.
+  - **Botín:** el de siempre más un objeto de la clase de esa forma, que cae a cada jugador en
+    todos los modos (fuera de la bolsa, que no sabe la forma). El del Guerrero, elegido por el
+    dueño el 2026-12-18: el **Chainbound Pauldron**, una hombrera para cualquier Guerrero.
+  - Se hace una forma a la vez, empezando por el **Guerrero**, y se le enseña al dueño antes de
+    seguir. El diseño vive en `docs/prototype01-forms.md`.
+  - El **Prototype 02** (después): tendrá las cuatro clases a la vez, con un par de brazos por
+    clase (`docs/prototype02-design.md`). Hasta entonces no se toca.
+
+  *Por qué:* el dueño: "que dependa de la persona que lo activa cambien su forma de patron y sus
+  ataques tambien y que tambien cambie visualmente como sus animaciones que se sienta que son 4
+  bosses en 1"; aceptó las siete propuestas con "sí a todo, empieza con el guerrero".
 
 ## Técnica
 

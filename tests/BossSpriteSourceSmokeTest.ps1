@@ -28,6 +28,13 @@ function Read-Bitmap($path) {
 $bosses = @("Prototype01", "Prototype02")
 $required = @("PrototypeCore.png")
 
+# Prototype-01 takes a form from whoever wakes it (D-070, 2026-12-18): each form brings its own body
+# sheets ("<name>.png", "_Glow", "_Phase3", "_Phase3_Glow"), drawn by PreDraw from its SheetName,
+# with the hitbox of the boss it belongs to. Every body sheet below is held to the same rules.
+$bodies = @("Prototype01", "Prototype02", "Prototype01_Warrior")
+$hitboxOf = @{ Prototype01 = "Prototype01"; Prototype02 = "Prototype02"; Prototype01_Warrior = "Prototype01" }
+$required += "Prototype01_Warrior.png"
+
 foreach ($boss in $bosses) {
     $required += "$boss.png"
     $required += "${boss}_Head_Boss.png"
@@ -60,7 +67,7 @@ if ($baseSrc -notmatch 'PrototypeCore') {
 
 $masks = @{}
 
-foreach ($boss in $bosses) {
+foreach ($boss in $bodies) {
     $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
     try {
         # Bigger than the old 92x112 hitbox but inside its canvas: art that touches the edge has
@@ -135,6 +142,9 @@ foreach ($boss in $bosses) {
 if ($masks[$bosses[0]] -eq $masks[$bosses[1]]) {
     throw "Prototype01 and Prototype02 have the same silhouette; a pre-Hardmode and a Hardmode boss must not be one sprite."
 }
+if ($masks["Prototype01_Warrior"] -eq $masks["Prototype01"]) {
+    throw "Prototype01_Warrior has 01's own silhouette; a form must look like another boss (D-070)."
+}
 
 foreach ($boss in $bosses) {
     $a = (Get-FileHash (Join-Path $bossDir "${boss}_Head_Boss.png") -Algorithm MD5).Hash
@@ -146,7 +156,7 @@ foreach ($boss in $bosses) {
 
 # The bodies are four-frame idle sheets (tools/gen_bosses.ps1): 160 wide, 4 x 160 tall, the
 # frames not identical (it animates), and the boss declares, cycles and draws them.
-foreach ($boss in $bosses) {
+foreach ($boss in $bodies) {
     $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
     try {
         if ($bmp.Height -ne $bmp.Width * 4) { throw "$boss.png is $($bmp.Width)x$($bmp.Height); the body is a sheet of 4 frames of $($bmp.Width)x$($bmp.Width)." }
@@ -167,7 +177,8 @@ if ($baseSrc -notmatch 'new Rectangle\(0, NPC\.frame\.Y, body\.Width, frameHeigh
 # Terraria's pixel scale is 2x2 (decision-log, 2026-09-11); the bosses were the last big art
 # drawn at 1x, a high-resolution render pasted on a low-resolution game. Bodies, icons and the
 # core glow (whose alpha steps in rings) are all 2x2 blocks now (tools/gen_bosses.ps1).
-foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png")) {
+foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png",
+                    "Prototype01_Warrior.png", "Prototype01_Warrior_Phase3.png", "Prototype01_WarriorArm.png", "Prototype01_WarriorBlade.png")) {
     $bmp = Read-Bitmap (Join-Path $bossDir $file)
     try {
         if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$file is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
@@ -189,7 +200,7 @@ if ($icon01 -eq $icon02) {
 # glow mask beside it (tools/gen_bosses.ps1 writes "<name>_Glow": its lights alone, frame for
 # frame), and PreDraw adds it over the body with a bloom and along the afterimages. A glow sheet
 # of another size would draw the wrong frame's lights on the body; a missing one is a load failure.
-foreach ($boss in $bosses) {
+foreach ($boss in $bodies) {
     $glowPath = Join-Path $bossDir "${boss}_Glow.png"
     if (-not (Test-Path $glowPath)) { throw "$boss has no ${boss}_Glow.png; PreDraw requests it (run tools/gen_bosses.ps1)." }
     $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $glow = Read-Bitmap $glowPath
@@ -208,7 +219,7 @@ foreach ($boss in $bosses) {
 # swaps in under 35% life -- 01 with its chains snapped, 02 with its gold cracked open. Same size
 # and frames as the first (or the frame rectangle lands wrong), visibly different from it, still a
 # dark mass with lights, and its glow mask kept to the lights.
-foreach ($boss in $bosses) {
+foreach ($boss in $bodies) {
     $p3Path = Join-Path $bossDir "${boss}_Phase3.png"; $p3GlowPath = Join-Path $bossDir "${boss}_Phase3_Glow.png"
     if (-not (Test-Path $p3Path) -or -not (Test-Path $p3GlowPath)) { throw "$boss has no ${boss}_Phase3.png and _Phase3_Glow.png; PreDraw requests them in phase 3 (run tools/gen_bosses.ps1)." }
     $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $p3 = Read-Bitmap $p3Path; $p3Glow = Read-Bitmap $p3GlowPath
@@ -229,8 +240,8 @@ foreach ($boss in $bosses) {
 # The hitbox fits the body (2026-12-11): each boss's HitboxWidth x HitboxHeight, centred on the
 # frame's centre (the point drawn on NPC.Center), must hold most of what is drawn -- the chains,
 # hands, wing blades and the orb may stick out -- and be mostly body, not air.
-foreach ($boss in $bosses) {
-    $src = Get-Content -Raw (Join-Path $bossDir "$boss.cs")
+foreach ($boss in $bodies) {
+    $src = Get-Content -Raw (Join-Path $bossDir "$($hitboxOf[$boss]).cs")
     if ($src -notmatch 'HitboxWidth => (\d+);') { throw "$boss has no HitboxWidth." }; $bw = [int]$Matches[1]
     if ($src -notmatch 'HitboxHeight => (\d+);') { throw "$boss has no HitboxHeight." }; $bh = [int]$Matches[1]
     foreach ($sheet in @("$boss.png", "${boss}_Phase3.png")) {
@@ -247,13 +258,41 @@ foreach ($boss in $bosses) {
     }
 }
 
-if ($baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3"' -or $baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Phase3_Glow"' -or $baseSrc -notmatch 'BreakApart\(soul\);') {
+# The sheets go by SheetName: the boss's own name, or its form's sheet (D-070).
+if ($baseSrc -notmatch 'protected string SheetName => Form\?\.Sheet \?\? Name;') {
+    throw "PrototypeBoss must name its sheets after its form (SheetName => Form?.Sheet ?? Name)."
+}
+if ($baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ SheetName \+ "_Phase3"' -or $baseSrc -notmatch '"ETERNIA/Content/NPCs/Bosses/" \+ SheetName \+ "_Phase3_Glow"' -or $baseSrc -notmatch 'BreakApart\(soul\);') {
     throw "PrototypeBoss should draw each boss's phase 3 sheet and break it apart as phase 3 begins."
 }
 
 if ($baseSrc -notmatch 'NPCID\.Sets\.TrailingMode\[Type\] = 3;' -or $baseSrc -notmatch 'NPCID\.Sets\.TrailCacheLength\[Type\] = TrailLength;') { throw "PrototypeBoss must keep its trail (TrailingMode 3) for the afterimages." }
-foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"ETERNIA/Content/NPCs/Bosses/" \+ Name \+ "_Glow"', 'SoulFx\(\);')) {
+foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"ETERNIA/Content/NPCs/Bosses/" \+ SheetName \+ "_Glow"', 'SoulFx\(\);')) {
     if ($baseSrc -notmatch $call) { throw "PrototypeBoss lost a boss effect: $call" }
 }
 
-Write-Host "Boss sprite source smoke test passed (2 bodies, 2 phase 3 bodies, their glow masks, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
+# The Warrior's sword arm and greatsword (D-070): drawn by the game, turned from a pivot on the
+# MIDDLE row of each frame (a vertical flip when it faces left must keep the pivot in place), two
+# frames each (as it starts / phase 3), a glow sheet the same size, and long enough to hold the
+# lengths the code turns them by.
+$formSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
+foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
+                     @{ n = "Prototype01_WarriorBlade"; pivot = 'BladePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'GripToTip = (\d+)f' })) {
+    $path = Join-Path $bossDir "$($piece.n).png"; $glowPath = Join-Path $bossDir "$($piece.n)_Glow.png"
+    if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $($piece.n).png or its _Glow; PrototypeWarriorForm draws them (run tools/gen_bosses.ps1)." }
+    if ($formSrc -notmatch $piece.pivot) { throw "PrototypeWarriorForm lost the pivot of $($piece.n)." }; $px = [int]$Matches[1]; $py = [int]$Matches[2]
+    if ($formSrc -notmatch $piece.reach) { throw "PrototypeWarriorForm lost the length of $($piece.n)." }; $len = [int]$Matches[1]
+    $bmp = Read-Bitmap $path; $glow = Read-Bitmap $glowPath
+    try {
+        if ($glow.Width -ne $bmp.Width -or $glow.Height -ne $bmp.Height) { throw "$($piece.n)_Glow.png is not the size of $($piece.n).png." }
+        $fh = $bmp.Height / 2
+        if ($py * 2 -ne $fh) { throw "$($piece.n): its pivot row $py is not the middle of its $fh px frame; flipped, it would jump." }
+        if ($px + $len -gt $bmp.Width) { throw "$($piece.n) is $($bmp.Width) px long but the code reaches $($px + $len) px along it." }
+        # Within 3 art px of its end: a point tapers to nothing.
+        $tipCol = [Math]::Min($bmp.Width - 1, $px + $len - 6)
+        $solid = $false; for ($y = 0; $y -lt $fh; $y++) { if ($bmp.GetPixel($tipCol, $y).A -gt 0) { $solid = $true } }
+        if (-not $solid) { throw "$($piece.n) is empty where the code puts its end ($tipCol px); what you see would not be what hits." }
+    } finally { $bmp.Dispose(); $glow.Dispose() }
+}
+
+Write-Host "Boss sprite source smoke test passed (3 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."

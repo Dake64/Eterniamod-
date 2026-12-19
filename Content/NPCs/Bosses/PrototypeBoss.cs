@@ -189,7 +189,10 @@ namespace Eternia.Content.NPCs.Bosses
         public abstract int TrophyType { get; }
         public abstract int RelicType { get; }
 
-        // --- AI state (server-authoritative; clients derive visuals from life) ---------------
+        // --- AI state (server-authoritative) ------------------------------------------------
+        // The server picks every attack; the action, its step and its timer travel to every client
+        // in SendExtraAI (2026-12-18, D-070). Until then each client rolled its own attack with its
+        // own Main.rand, so its sounds, its pose and its predicted moves were another fight's.
         private enum Action
         {
             Intro,
@@ -201,6 +204,17 @@ namespace Eternia.Content.NPCs.Bosses
             CoreVent,
             ChainLash
         }
+
+        // A form's own attacks (PrototypeForm) are numbered from here; the shared core vent keeps its own.
+        public const int FormActionBase = 100;
+        public const int CoreVentAction = (int)Action.CoreVent;
+
+        // The form's last pick (server only).
+        private int lastFormPick = -1;
+
+        // Which form it fights in (D-070): null for the shared fight (Prototype-02, and 01 woken by
+        // someone without a class Soul).
+        protected virtual PrototypeForm Form => null;
 
         private Action action = Action.Intro;
         private int actionTimer;
@@ -353,7 +367,31 @@ namespace Eternia.Content.NPCs.Bosses
         // AI
         // ==============================================================================
 
+        // What a form reads and drives of the fight (PrototypeForm). Only forms use these.
+        internal PrototypeForm CurrentForm => Form;
+        internal int Phase => phase;
+        internal int ActionTimer => actionTimer;
+        internal int CurrentAction => (int)action;
+        internal int Step => step;
+        internal int Reps { get => reps; set => reps = value; }
+        internal float DamageScale => ProjectileDamageScale;
+        internal float Speed => SpeedScale;
+        internal float Colour => ShotColour;
+        internal Color Light => CoreColor;
+        internal float Glow => coreGlow;
+        internal float Health => LifeFraction;
+        internal void Next(int nextStep) => StepTo(nextStep);
+        internal void Done() => BeginReposition();
+        internal void Move(Vector2 target, float maxSpeed, float accel) => MoveToward(target, maxSpeed, accel);
+        internal static int Damage(int baseDamage) => ScaledDamage(baseDamage);
+
         public override void AI()
+        {
+            Think();
+            Form?.Update();
+        }
+
+        private void Think()
         {
             if (Dying)
             {
@@ -370,7 +408,10 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
-            NPC.spriteDirection = player.Center.X > Core.X ? 1 : -1;
+            if (Form == null || !Form.HoldsFacing)
+            {
+                NPC.spriteDirection = player.Center.X > Core.X ? 1 : -1;
+            }
             NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.02f, -0.25f, 0.25f);
 
             coreGlow = 0.3f + (1f - LifeFraction) * 0.7f;
@@ -419,6 +460,18 @@ namespace Eternia.Content.NPCs.Bosses
                 case Action.DroneSpawn: DoDroneSpawn(player); break;
                 case Action.CoreVent: DoCoreVent(player); break;
                 case Action.ChainLash: DoChainLash(player); break;
+
+                default:
+                    if ((int)action >= FormActionBase && Form != null)
+                    {
+                        Form.Act((int)action - FormActionBase, player);
+                    }
+                    else
+                    {
+                        BeginReposition();
+                    }
+
+                    break;
             }
 
             actionTimer++;
@@ -468,7 +521,7 @@ namespace Eternia.Content.NPCs.Bosses
             ParticleBursts.Sparks(soul, CoreColor, 40, 12f, 30);
             ParticleBursts.Motes(soul, Color.White, 20, 50f, 50);
 
-            if (phase == 3 && !Main.dedServ)
+            if (phase == 3 && !Main.dedServ && (Form == null || !Form.BreakApart(soul)))
             {
                 BreakApart(soul);
             }
@@ -499,6 +552,19 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void DoReposition(Player player)
         {
+            // A form waits where and as long as its class would (the Warrior stays close and short).
+            if (Form != null && Form.Reposition(player, phase, out Vector2 spot, out float pace, out int wait))
+            {
+                MoveToward(spot, pace, 0.3f);
+
+                if (actionTimer > wait)
+                {
+                    ChooseAttack();
+                }
+
+                return;
+            }
+
             float side = Core.X < player.Center.X ? 1f : -1f;
 
             // Phase 1 keeps more distance and holds it longer between attacks, so the player gets
@@ -517,6 +583,40 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void ChooseAttack()
         {
+            // Only the server (or a single player) picks; a client waits for the pick to arrive in
+            // SendExtraAI.
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                return;
+            }
+
+            if (Form != null)
+            {
+                System.Collections.Generic.List<int> own = new System.Collections.Generic.List<int>();
+                Form.FillPool(own, phase);
+
+                if (own.Count > 0)
+                {
+                    int pick;
+
+                    // Never the same attack twice running (it is picked from Reposition, so the
+                    // last attack is kept apart).
+                    do
+                    {
+                        pick = own[Main.rand.Next(own.Count)];
+                    }
+                    while (pick == lastFormPick && own.Count > 1 && own.Exists(p => p != lastFormPick));
+
+                    lastFormPick = pick;
+                    action = (Action)pick;
+                    actionTimer = 0;
+                    step = 0;
+                    reps = 0;
+                    NPC.netUpdate = true;
+                    return;
+                }
+            }
+
             System.Collections.Generic.List<Action> pool =
                 new System.Collections.Generic.List<Action>
                 {
@@ -565,6 +665,7 @@ namespace Eternia.Content.NPCs.Bosses
             actionTimer = 0;
             step = 0;
             reps = 0;
+            NPC.netUpdate = true;
         }
 
         private void DoSwordDash(Player player)
@@ -846,12 +947,63 @@ namespace Eternia.Content.NPCs.Bosses
             actionTimer = 0;
             step = 0;
             reps = 0;
+            NPC.netUpdate = true;
         }
 
         private void StepTo(int next)
         {
             step = next;
             actionTimer = 0;
+            NPC.netUpdate = true;
+        }
+
+        // The fight's state, from the server to every client (2026-12-18): the action, its step,
+        // its timer and its repeats, then what the form's attacks need (a locked aim, a landing
+        // spot) behind its length, so a client that has not met the form yet skips it cleanly.
+        public override void SendExtraAI(System.IO.BinaryWriter writer)
+        {
+            writer.Write((int)action);
+            writer.Write(actionTimer);
+            writer.Write((byte)step);
+            writer.Write((byte)reps);
+
+            if (Form == null)
+            {
+                writer.Write((ushort)0);
+                return;
+            }
+
+            using System.IO.MemoryStream buffer = new System.IO.MemoryStream();
+            using (System.IO.BinaryWriter formWriter = new System.IO.BinaryWriter(buffer, System.Text.Encoding.UTF8, true))
+            {
+                Form.Send(formWriter);
+            }
+
+            writer.Write((ushort)buffer.Length);
+            writer.Write(buffer.GetBuffer(), 0, (int)buffer.Length);
+        }
+
+        public override void ReceiveExtraAI(System.IO.BinaryReader reader)
+        {
+            action = (Action)reader.ReadInt32();
+            actionTimer = reader.ReadInt32();
+            step = reader.ReadByte();
+            reps = reader.ReadByte();
+
+            int length = reader.ReadUInt16();
+
+            if (length == 0)
+            {
+                return;
+            }
+
+            byte[] bytes = reader.ReadBytes(length);
+
+            if (Form != null)
+            {
+                using System.IO.BinaryReader formReader = new System.IO.BinaryReader(new System.IO.MemoryStream(bytes));
+                Form.Receive(formReader);
+            }
         }
 
         private void MoveToward(Vector2 target, float maxSpeed, float accel)
@@ -1007,17 +1159,27 @@ namespace Eternia.Content.NPCs.Bosses
             // drawn from its PHASE 3 sheet (tools/gen_bosses.ps1): 01 unchained, 02's gold cracked.
             bool broken = phase == 3;
 
+            // A form draws from its own sheets (D-070: "Prototype01_Warrior"); the shared fight from
+            // the boss's. The form arrives with ai[0], so the sheets are fetched again if it changes.
+            if (loadedSheet != SheetName)
+            {
+                loadedSheet = SheetName;
+                bodyAsset = SheetName == Name ? null : ModContent.Request<Texture2D>(
+                    "ETERNIA/Content/NPCs/Bosses/" + SheetName, AssetRequestMode.ImmediateLoad);
+                glowAsset = brokenAsset = brokenGlowAsset = null;
+            }
+
             if (broken)
             {
                 brokenAsset ??= ModContent.Request<Texture2D>(
-                    "ETERNIA/Content/NPCs/Bosses/" + Name + "_Phase3",
+                    "ETERNIA/Content/NPCs/Bosses/" + SheetName + "_Phase3",
                     AssetRequestMode.ImmediateLoad);
                 brokenGlowAsset ??= ModContent.Request<Texture2D>(
-                    "ETERNIA/Content/NPCs/Bosses/" + Name + "_Phase3_Glow",
+                    "ETERNIA/Content/NPCs/Bosses/" + SheetName + "_Phase3_Glow",
                     AssetRequestMode.ImmediateLoad);
             }
 
-            Texture2D body = broken ? brokenAsset.Value : TextureAssets.Npc[Type].Value;
+            Texture2D body = broken ? brokenAsset.Value : bodyAsset != null ? bodyAsset.Value : TextureAssets.Npc[Type].Value;
 
             int frames = System.Math.Max(1, Main.npcFrameCount[Type]);
             int frameHeight = body.Height / frames;
@@ -1039,14 +1201,16 @@ namespace Eternia.Content.NPCs.Bosses
             float opacity = NPC.Opacity <= 0 ? 1f : NPC.Opacity;
 
             glowAsset ??= ModContent.Request<Texture2D>(
-                "ETERNIA/Content/NPCs/Bosses/" + Name + "_Glow",
+                "ETERNIA/Content/NPCs/Bosses/" + SheetName + "_Glow",
                 AssetRequestMode.ImmediateLoad);
 
             Texture2D glow = broken ? brokenGlowAsset.Value : glowAsset.Value;
 
             if (Dying)
             {
-                DrawDeath(spriteBatch, body, glow, src, origin, pos, tint, fx, System.Math.Max(0, (int)NPC.ai[1] - 1));
+                int t = System.Math.Max(0, (int)NPC.ai[1] - 1);
+                DrawDeath(spriteBatch, body, glow, src, origin, pos, tint, fx, t);
+                Form?.Draw(spriteBatch, screenPos, tint, opacity, t);
                 return false;
             }
 
@@ -1058,8 +1222,16 @@ namespace Eternia.Content.NPCs.Bosses
 
             DrawCore(spriteBatch, pos);
 
+            Form?.Draw(spriteBatch, screenPos, tint, opacity, -1);
+
             return false;
         }
+
+        // The name its sheets go by: its own ("Prototype01"), or its form's ("Prototype01_Warrior").
+        protected string SheetName => Form?.Sheet ?? Name;
+
+        private string loadedSheet;
+        private Asset<Texture2D> bodyAsset;
 
         // The sheet of its lights alone (tools/gen_bosses.ps1 writes "<name>_Glow" beside the body:
         // the Soul, the eyes and their tears, the halo, the runes, the flame), frame for frame.

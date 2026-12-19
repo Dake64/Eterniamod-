@@ -126,3 +126,8 @@ La silueta se crea en el momento a partir de su propio dibujo y se libera al est
   un cordón de oro), máscara (su cráneo bajo la corona), trofeo (su cabeza con el halo en una
   placa de madera) y reliquia (su cabeza y su halo en oro). Dibujos de `tools/gen_bossloot.ps1`.
 - Idea que sigue abierta para los dos: cadenas o alas que reaccionen a los ataques.
+- **Idea del dueño para después (2026-12-18), sin empezar:** el 02 tendrá **las cuatro clases a
+  la vez**, con **un par de brazos por clase**: un par con espadas, otro con un tomo y un bastón,
+  otro con un arco y otro con el látigo. Palabras del dueño: "que tuviera las 4 y tenga un par de
+  brazos para cada clase ... pero eso ya después". Va DESPUÉS del 01 de cuatro formas (el 01 se
+  vuelve la clase de quien lo invoca; el 02 las tiene todas). Hasta entonces, el 02 no se toca.

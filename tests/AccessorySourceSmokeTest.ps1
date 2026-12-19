@@ -25,6 +25,10 @@ foreach ($classBase in @("WarriorAccessory", "MageAccessory", "RangerAccessory",
 }
 
 # --- Every accessory is a real accessory and is CRAFTED ----------------------
+# ...except a boss's own piece (D-070, 2026-12-18): Prototype-01's forms each drop one, and that is
+# the only way to get it. It must then really drop from that boss.
+
+$bossDrops = @{ "ChainboundPauldron" = "Content\NPCs\Bosses\Prototype01.cs" }
 
 $accessories = Get-ChildItem -Path $accDir -Filter *.cs |
     Where-Object { $_.Name -ne "EterniaAccessory.cs" }
@@ -43,6 +47,12 @@ foreach ($acc in $accessories) {
 
     if ($src -notmatch "UpdateAccessory") {
         throw "$name should do something when equipped (UpdateAccessory)."
+    }
+
+    if ($bossDrops.ContainsKey($name)) {
+        $boss = Read-File (Join-Path $repoRoot $bossDrops[$name])
+        if ($boss -notmatch "ItemType<$name>") { throw "$name is a boss's piece, but $($bossDrops[$name]) never drops it." }
+        continue
     }
 
     if ($src -notmatch "AddRecipes") {
