@@ -1276,6 +1276,40 @@ $items += @{ n='SoulOfThePack'; W=14; H=16; t=7; dark='0C0A08'; glow=@('sl', 'sl
     foreach ($q in $fl) { WP $g $q[0] $q[1] '!sl' }
   } }
 
+# WHIPCLAW (Prototype-01's Summoner form drops it, D-070; for any Summoner: when you are hit, your
+# summons deal 50% more for 3 seconds): the hook at the end of the Vessel of the Whip's chain -- a
+# claw of bone rising out of a metal ring, curling over the top and hooking back down to its point,
+# a spur on its back and a barb inside the point, a violet crack along it. A light runs up the
+# crack and the point glints. (First drawing, 2026-12-19: the claw's foot hid the ring, which read
+# as a dark foot, and a hanging link read as a smudge; the claw now starts higher and the ring
+# shows its hole.)
+$items += @{ n='Whipclaw'; W=14; H=16; t=8; dark='0C0814'; glow=@('gl', 'glH')
+  pal=@{ bn='B0A2C0'; mt='7A7490'; gl='9B43EF'; glH='F0D8FF' }
+  fr=@{ gl=@('9B43EF', 'B866FF', '8236D0', 'C27AFF') }
+  d={ param($g, $f)
+    # the ring the chain is tied to, its hole clear
+    WC $g 4.4 13.0 1.1 2.3 { param($dx, $dy, $r) if ($dx + $dy -lt -0.6) { '!mtL' } elseif ($dx + $dy -gt 0.6) { '!mtD' } else { '!mt' } }
+    # the claw: an arc round (7.2, 8.6) from the lower left (150 deg) over the top to the right
+    # (335 deg), thick at the ring and thinning to the point, which hooks down; the spur and the barb
+    $hk = { param($px, $py)
+      $dx = $px - 7.2; $dy = $py - 8.6; $r = [Math]::Sqrt($dx * $dx + $dy * $dy)
+      $t = ([Math]::Atan2($dy, $dx) * 180 / [Math]::PI + 360) % 360; if ($t -lt 150) { $t += 360 }
+      if ($t -gt 335) { return @{ in = $false } }
+      $s = ($t - 150) / 185.0; $w = 3.0 * [Math]::Pow(1 - $s, 0.8) + 0.6
+      $in = [Math]::Abs($r - 4.6) -le $w / 2
+      if (-not $in -and [Math]::Abs($t - 220) -le 11) { $in = $r -le 4.6 + $w / 2 + 2.2 * (1 - [Math]::Abs($t - 220) / 11) }   # the spur
+      if (-not $in -and [Math]::Abs($t - 305) -le 10) { $in = $r -ge 4.6 - $w / 2 - 1.8 * (1 - [Math]::Abs($t - 305) / 10) -and $r -le 4.6 }   # the barb
+      return @{ in = $in; r = $r; s = $s } }
+    $run = @(0.18, 0.34, 0.5, 0.66)[$f]
+    AFill $g 0 0 14 16 { param($px, $py) (& $hk $px $py).in } { param($x, $y, $d, $sd)
+      $q = & $hk ($x + 0.5) ($y + 0.5)
+      if ($d -eq 1) { return ASide $sd 'bn' }
+      if ([Math]::Abs($q.r - 4.6) -lt 0.6 -and $q.s -ge 0.04 -and $q.s -le 0.74) { if ([Math]::Abs($q.s - $run) -lt 0.07) { return '!glH' }; return '!gl' }   # the crack
+      if ($q.r -gt 4.6) { return '!bnL' }; return '!bn' }
+    # the point glints
+    if ($f -eq 3) { WP $g 11 7 '!glH' }
+  } }
+
 # =================================================================================================
 $Only = $env:ETERNIA_ONLY
 $lightK = 0.62; $rimK = @(0.76, 0.76); $mergeT = 10   # stronger than the weapons' 0.50: vanilla's accessories are small and bright (Shark Tooth Necklace contrast 0.89)

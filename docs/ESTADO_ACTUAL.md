@@ -373,7 +373,7 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
 - **Aviso de los commits:** el primer commit del Crown Shard puso dos líneas del botín fuera de su
   sitio (el script aplicaba trozos sin contexto) y no compilaba; se corrigió en el mismo commit antes
   de seguir (`1b643a5`). El script de commits ahora aplica los trozos con contexto.
-- **Hecho y guardado en un commit propio (2026-12-19; compila y pasan las 211 pruebas; sin jugar): la forma INVOCADOR**, "Prototype-01,
+- **Hecho y guardado en `5b1e8fd` (2026-12-19; compila y pasan las 211 pruebas; sin jugar): la forma INVOCADOR**, "Prototype-01,
   Vessel of the Whip" (Alma de Invocador → `ai[0] = 4`), la cuarta y última del 01. Un domador de
   hueso: abrigo largo, cuello de púas, una jaula de costillas por pecho con almas dentro, la otra
   mano alzada con una runa. El brazo, el látigo de cadena (eslabón a eslabón, con retraso) y el
@@ -388,9 +388,17 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   Pruebas ampliadas (`PrototypeForms` 3d —la regla de `OnSpawn` creció otra vez—, `BossSprite`
   con el brazo, el garfio y las criaturas). Pasos de prueba: P1 en pendientes. **Su botín:** el
   dueño eligió el garfio del látigo ("el garfio del látigo", 2026-12-19) entre tres opciones.
-- **Lo siguiente:** el botín del Invocador, el **garfio del látigo** (+6 % de daño de invocación;
-  al recibir un golpe, tus invocaciones hacen +50 % durante 3 s). El 02 con cuatro pares de brazos
-  queda para después (idea del dueño en `docs/prototype02-design.md`).
+- **Hecho y guardado en un commit propio (2026-12-19; compila y pasan las pruebas; sin jugar): el botín del Invocador,
+  el Whipclaw** (el garfio del látigo; el dueño: "si haz los commits, el garfio del látigo").
+  Accesorio de Invocador: +6 % de daño de invocación; al recibir un golpe, durante 3 s todo lo que
+  hace daño de invocación (esbirros, centinelas, látigos) hace +50 %; no se gasta en el primer
+  golpe. `Whipclaw.cs`, `WhipclawPlayer.cs`, su icono en `gen_accessories.ps1` (una garra curva
+  de hueso con grieta violeta, saliendo de un aro de metal). Con él, las cuatro formas del 01
+  tienen su pieza.
+- **Lo siguiente:** que el dueño juegue las cuatro formas, sus entradas y sus piezas (pasos P1 en
+  pendientes).
+  El 02 con cuatro pares de brazos queda para después (idea del dueño en
+  `docs/prototype02-design.md`).
 
 **Antes (2026-12-11):** el punto 1 de los Prototipos está terminado y guardado (ataques
 `a40a922`, fase 3 `70a7925`, muertes `0d3e236`, zona de golpe `c31e2c6`; sin push). El punto 2,

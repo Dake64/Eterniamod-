@@ -561,7 +561,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
     dueño el 2026-12-18: el **Chainbound Pauldron**, una hombrera para cualquier Guerrero. El del
     Mago, elegido el mismo día ("el crown shard"): el **Crown Shard**, una esquirla de su corona
     para cualquier Mago. El del Tirador ("si el chainstring"): el **Chainstring**, un tramo de la
-    cuerda de luz de su arco para cualquier Tirador.
+    cuerda de luz de su arco para cualquier Tirador. El del Invocador ("el garfio del látigo",
+    2026-12-19): el **Whipclaw**, el garfio de hueso de su látigo para cualquier Invocador; su
+    respuesta dura los 3 segundos enteros (no se gasta en el primer golpe, porque las invocaciones
+    pegan muchas veces y poco).
   - Las **criaturas del Invocador** (sabuesos, alas, tótems; 2026-12-19) son disparos del jefe:
     se esquivan, no se matan. Un enemigo matable daría EXP y botín como cualquier otro (el mod da
     EXP por cada NPC que muere) y se podría usar para subir de nivel. Si el dueño las quiere

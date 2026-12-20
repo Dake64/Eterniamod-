@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-19 - El botín del Invocador: el Whipclaw (D-070)
+
+- Objetivo: el dueño, "si haz los commits, el garfio del látigo". La última de las cuatro piezas
+  del 01.
+- Archivos principales: `Content/Items/Accessories/Whipclaw.cs` y `Content/Players/WhipclawPlayer.cs`
+  (nuevos), su icono en `tools/gen_accessories.ps1` (registrado en `WeaponAnimationSystem`),
+  `Prototype01.cs` (la caída con `PrototypeFormDropCondition(FormSummoner, ...)`), `en-US.hjson`
+  (nombre, tooltip y la condición).
+- Cambios: accesorio de Invocador, +6 % de daño de invocación; al recibir un golpe, durante 3 s
+  todo lo que hace daño de invocación (esbirros, centinelas, látigos) hace +50 %. No se gasta en el
+  primer golpe (las invocaciones pegan muchas veces); otro golpe solo lo alarga. Lo decide el
+  cliente del jugador, que calcula los golpes de sus invocaciones.
+- Verificacion: compila; pruebas ampliadas (`PrototypeFormsSourceSmokeTest` sección 5,
+  `AccessorySourceSmokeTest`). El icono se redibujó una vez (el aro tapado parecía un pie oscuro).
+- Pendientes/riesgos: sin jugar (dentro del P1 del Invocador).
+
 ## 2026-12-19 - Prototype-01: la forma Invocador, el Recipiente del Látigo (D-070)
 
 - Objetivo: el dueño, "si el chainstring, haz los commits y sigue con el invocador". La cuarta y

@@ -456,7 +456,7 @@ namespace Eternia.Content.NPCs.Bosses
         // Each form's own piece (D-070), on top of the usual spoils: one for every player who fought
         // it, in every mode, dropped on the player (the Treasure Bag cannot know which form it was,
         // so the piece comes beside it). The Warrior's is the Chainbound Pauldron, the Mage's the Crown
-        // Shard, the Ranger's the Chainstring.
+        // Shard, the Ranger's the Chainstring, the Summoner's the Whipclaw.
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {
             base.ModifyNPCLoot(npcLoot);
@@ -467,6 +467,8 @@ namespace Eternia.Content.NPCs.Bosses
                 new PrototypeFormDropCondition(FormMage, "PrototypeMageForm")));
             npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<Chainstring>(), 1, 1, 1,
                 new PrototypeFormDropCondition(FormRanger, "PrototypeRangerForm")));
+            npcLoot.Add(new DropPerPlayerOnThePlayer(ModContent.ItemType<Whipclaw>(), 1, 1, 1,
+                new PrototypeFormDropCondition(FormSummoner, "PrototypeSummonerForm")));
         }
     }
 }

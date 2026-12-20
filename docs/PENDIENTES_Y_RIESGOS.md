@@ -122,7 +122,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - **Multijugador:** las mismas criaturas en el mismo sitio en los dos clientes, el mismo látigo
     a la vez, los sabuesos saltando juntos al azuzar.
   - Dificultad: si la pantalla se llena demasiado (sobre todo la Legión con alas y tótems a la vez).
-  - Su **botín**: el garfio del látigo, elegido por el dueño (en obra).
+  - Su **botín**: además del de siempre, el **Whipclaw** (el garfio del látigo) cae a cada jugador
+    (solo en esta forma; en el bestiario sale con su condición). Puesto por un Invocador: +6 % de
+    daño de invocación; al recibir un golpe, un anillo violeta y, durante 3 segundos, motas
+    violetas suben de cada invocación tuya y sus golpes sueltan chispas violetas: hacen +50 %
+    (esbirros, centinelas y látigos; mirar el número que sale). Otro golpe dentro de esos 3
+    segundos no lo suma, solo lo alarga. Quitarse el garfio lo corta. El icono: una garra curva de
+    hueso con una grieta violeta, saliendo de un aro de metal.
+    **Riesgo de balance:** no tiene espera; contra un jefe que te pega cada 2 o 3 segundos, el
+    +50 % queda casi siempre puesto. Si se siente roto, la salida es una espera (por ejemplo, que
+    no pueda volver a encenderse hasta 5 s después de apagarse); lo decide el dueño al jugarlo.
 - **P1 · La muestra de 4 armas mejoradas (D-069), sin jugar (2026-12-17).** Un mundo al final de
   antes del Muro (infierno, bioma maligno, Esqueletrón, Jungla). Mirar, arma por arma:
   - **Molten Gutripper** (Alma de Guerrero): que la espada se vea en la mano al blandir, con el

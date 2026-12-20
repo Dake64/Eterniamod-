@@ -322,6 +322,7 @@ namespace Eternia.Content.Systems
             ("MachineCovenant", 4, 7),         // the drones orbit the core
             ("EternalCrown", 4, 8),            // the three stones light in turn, then all
             ("SoulOfThePack", 4, 7),           // the soul flickers up between the toes
+            ("Whipclaw", 4, 8),                // a light runs up the crack, the point glints
         };
 
         public override void PostSetupContent()

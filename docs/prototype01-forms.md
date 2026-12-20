@@ -361,11 +361,30 @@ ataques espera a 330 px a un lado y 130 arriba.
 calcula en cada máquina con la acción, el paso y el reloj del jefe; la orden de azuzar viaja en
 el propio sabueso; los disparos del tótem los crea solo la copia del servidor.
 
-### Botín propio [elegido, en obra]
+### Botín propio [hecho 2026-12-19, sin jugar]
 
 El dueño eligió el garfio ("el garfio del látigo", 2026-12-19) entre tres opciones (las otras
 tres formas dan una pieza de su propio cuerpo, para cualquier subclase de su clase, con una
-respuesta al recibir un golpe):
+respuesta al recibir un golpe). Es el **Whipclaw** (en inglés "garra de látigo"; "hook" en
+Terraria se confunde con los ganchos de escalar): accesorio para cualquier Invocador (Necromancer,
+Advanced Summoner, Beast Tamer y Tech Summoner), +6 % de daño de invocación (las invocaciones no
+tienen crítico que sumar); al recibir un golpe, durante 3 segundos todo lo que hace daño de
+invocación (esbirros, centinelas y látigos) hace +50 %. A diferencia de la hombrera y el
+Chainstring, no se gasta en el primer golpe: dura los 3 segundos enteros (las invocaciones pegan
+muchas veces y poco cada vez). Otro golpe mientras dura solo vuelve a poner los 3 segundos; no se
+suma. Mientras dura, de cada invocación tuya suben motas violetas. Cae como las otras piezas: a
+cada jugador, en todos los modos, solo si peleó como Invocador.
+
+- Archivos: `Content/Items/Accessories/Whipclaw.cs` (los números),
+  `Content/Players/WhipclawPlayer.cs` (la respuesta: la decide el cliente del propio jugador, que
+  es quien calcula los golpes de sus invocaciones) y su icono en `tools/gen_accessories.ps1`
+  (4 cuadros: una luz sube por la grieta, la punta brilla). El primer dibujo tapaba el aro con el
+  pie de la garra (se leía como un pie oscuro) y un eslabón colgando se veía como una mancha; ahora
+  la garra empieza más arriba y el aro enseña su hueco.
+- Prueba: `PrototypeFormsSourceSmokeTest` (sección 5) y `AccessorySourceSmokeTest` (pieza de jefe,
+  sin receta).
+
+Las tres opciones que se propusieron:
 
 1. **El garfio del látigo (el elegido):** +6 % de daño de invocación; al recibir un golpe, tus invocaciones
    hacen +50 % durante 3 segundos (el jefe azuza a su jauría con el látigo; tú, con tu dolor).

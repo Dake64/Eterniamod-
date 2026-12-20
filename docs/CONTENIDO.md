@@ -6,7 +6,7 @@
 > generador la conserva fila por fila. Un objeto nuevo entra como `hecho`; márcalo `probado`
 > cuando lo hayas jugado.
 
-**504 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
+**505 objetos y 8 NPCs/jefes.** Uso = ticks por uso (60 = 1 segundo). Daño, uso y defensa son
 los de base: sin las bonificaciones de clase, árbol, stats ni munición. Una casilla vacía significa
 que el código no fija ese número de forma directa (por ejemplo un accesorio no tiene daño).
 
@@ -424,7 +424,7 @@ abre ese archivo para saber cuál de las dos.
 | `DakesSovereignGreaves` | Dake's Sovereign Greaves | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 | `DakesSovereignMantle` | Dake's Sovereign Mantle | ModItem |  |  |  | Expert |  | vía DeveloperSetDropGlobalItem | hecho |
 
-## Accesorios (74)
+## Accesorios (75)
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -500,6 +500,7 @@ abre ese archivo para saber cuál de las dos.
 | `UnbrokenWraps` | Unbroken Wraps | WarriorAccessory |  |  |  | Yellow | 1 ChainBreaker, 1 EndlessRhythm, 8 SoulofSight @ MythrilAnvil | Receta; vía ComboFamily | hecho |
 | `Wardstone` | Wardstone | WarriorAccessory |  |  |  | Lime | 1 AegisCore, 1 ResonatingWard, 10 ChlorophyteBar @ MythrilAnvil | Receta; vía ShieldFamily | hecho |
 | `WarlordsBanner` | Warlord's Banner | SummonerAccessory |  |  |  | Lime | 1 LegionStandard, 1 OverclockGovernor, 10 Ectoplasm @ MythrilAnvil | Receta; vía HostFamily | hecho |
+| `Whipclaw` | Whipclaw | SummonerAccessory |  |  |  | LightRed |  | vía Prototype01 | hecho |
 | `WildCovenant` | Covenant of the Wild | SummonerAccessory |  |  |  | Purple | 1 WildheartMantle, 1 EternalCrown, 2 StarDragonScale, 8 LunarBar @ LunarCraftingStation | Receta; vía PackFamily; vía TechFamily | hecho |
 | `WildheartMantle` | Wildheart Mantle | SummonerAccessory |  |  |  | Lime | 1 BeastlordsCollar, 1 PrimalTotem, 10 Ectoplasm @ MythrilAnvil | Receta; vía PackFamily | hecho |
 

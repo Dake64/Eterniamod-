@@ -350,7 +350,13 @@ if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<Chainboun
 $cond = Get-Content -Raw (Join-Path $bossDir "PrototypeFormDropCondition.cs")
 if ($cond -notmatch 'info\.npc\.ModNPC is Prototype01 && info\.npc\.ai\[0\] == form') { throw "PrototypeFormDropCondition must read the form from the boss's ai[0]." }
 if ($cond -notmatch 'CanShowItemDropInUI\(\) => true') { throw "The bestiary must list the form's piece." }
-if ($hjson -notmatch 'DropConditions\.PrototypeWarriorForm:') { throw "en-US.hjson must describe the Warrior-form drop condition (DropConditions.PrototypeWarriorForm)." }
+# A drop condition's text, in either form: tModLoader rewrites en-US.hjson on load and turns the
+# flat lines (DropConditions.X: ...) into a block (DropConditions: { X: ... }) -- both are the same
+# text (2026-12-19: the flat-only check failed after the owner's Build + Reload).
+function Has-DropCondition($name) {
+    ($hjson -match "DropConditions\.${name}:") -or ($hjson -match "(?s)DropConditions:\s*\{[^}]*\b${name}:")
+}
+if (-not (Has-DropCondition 'PrototypeWarriorForm')) { throw "en-US.hjson must describe the Warrior-form drop condition (DropConditions.PrototypeWarriorForm)." }
 
 $pauldron = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\ChainboundPauldron.cs")
 if ($pauldron -notmatch 'class ChainboundPauldron : WarriorAccessory') { throw "The Chainbound Pauldron is a Warrior accessory." }
@@ -365,7 +371,7 @@ if ($hjson -notmatch '(?s)ChainboundPauldron:\s*\{.*?\+6% melee damage, \+5 defe
 if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<CrownShard>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormMage, "PrototypeMageForm"\)\)') {
     throw "The Mage form must drop the Crown Shard to every player (DropPerPlayerOnThePlayer, always), on the Mage-form condition."
 }
-if ($hjson -notmatch 'DropConditions\.PrototypeMageForm:') { throw "en-US.hjson must describe the Mage-form drop condition (DropConditions.PrototypeMageForm)." }
+if (-not (Has-DropCondition 'PrototypeMageForm')) { throw "en-US.hjson must describe the Mage-form drop condition (DropConditions.PrototypeMageForm)." }
 $shard = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\CrownShard.cs")
 if ($shard -notmatch 'class CrownShard : MageAccessory') { throw "The Crown Shard is a Mage accessory." }
 if ($shard -match 'AddRecipes') { throw "The Crown Shard only drops from the Mage form; it has no recipe." }
@@ -379,7 +385,7 @@ if ($hjson -notmatch '(?s)CrownShard:\s*\{.*?\+6% magic damage, \+4% magic crit.
 if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<Chainstring>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormRanger, "PrototypeRangerForm"\)\)') {
     throw "The Ranger form must drop the Chainstring to every player (DropPerPlayerOnThePlayer, always), on the Ranger-form condition."
 }
-if ($hjson -notmatch 'DropConditions\.PrototypeRangerForm:') { throw "en-US.hjson must describe the Ranger-form drop condition (DropConditions.PrototypeRangerForm)." }
+if (-not (Has-DropCondition 'PrototypeRangerForm')) { throw "en-US.hjson must describe the Ranger-form drop condition (DropConditions.PrototypeRangerForm)." }
 $string = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\Chainstring.cs")
 if ($string -notmatch 'class Chainstring : RangerAccessory') { throw "The Chainstring is a Ranger accessory." }
 if ($string -match 'AddRecipes') { throw "The Chainstring only drops from the Ranger form; it has no recipe." }
@@ -398,4 +404,22 @@ if ($mark -notmatch 'modifiers\.SourceDamage \*= 1f \+ ChainstringPlayer\.Answer
 if ($mark -notmatch 'bitWriter\.WriteBit\(answered\);' -or $mark -notmatch 'answered = bitReader\.ReadBit\(\);') { throw "The answered shot's mark must travel to every client (its violet trail)." }
 if ($hjson -notmatch '(?s)Chainstring:\s*\{.*?\+6% ranged damage, \+4% ranged crit.*?next shot within 3 seconds deals 50% more damage, and an arrow or bullet pierces every enemy') { throw "The Chainstring's tooltip must say what it does (+6% ranged damage, +4% ranged crit, 3 seconds, 50%, arrows and bullets pierce)." }
 
-Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's, the Ranger's and the Summoner's pools, warnings, shots, damage and names, the Summoner's creatures and caps, the Warrior's, the Mage's and the Ranger's pieces)."
+# The Summoner's piece (the owner chose "el garfio del latigo", the Whipclaw, 2026-12-19): the same
+# drop, on its own form. Its answer lasts the whole 3 seconds (summons hit many times; it is not
+# spent on the first hit) and spurs anything that deals summon damage: minions, sentries and whips.
+if ($p01 -notmatch 'new DropPerPlayerOnThePlayer\(ModContent\.ItemType<Whipclaw>\(\), 1, 1, 1,\s*new PrototypeFormDropCondition\(FormSummoner, "PrototypeSummonerForm"\)\)') {
+    throw "The Summoner form must drop the Whipclaw to every player (DropPerPlayerOnThePlayer, always), on the Summoner-form condition."
+}
+if (-not (Has-DropCondition 'PrototypeSummonerForm')) { throw "en-US.hjson must describe the Summoner-form drop condition (DropConditions.PrototypeSummonerForm)." }
+$claw = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Accessories\Whipclaw.cs")
+if ($claw -notmatch 'class Whipclaw : SummonerAccessory') { throw "The Whipclaw is a Summoner accessory." }
+if ($claw -match 'AddRecipes') { throw "The Whipclaw only drops from the Summoner form; it has no recipe." }
+if ($claw -notmatch 'GetDamage\(DamageClass\.Summon\) \+= SummonDamage' -or $claw -notmatch 'SummonDamage = 0\.06f;') { throw "The Whipclaw gives +6% summon damage (its tooltip says so)." }
+$spur = Get-Content -Raw (Join-Path $repoRoot "Content\Players\WhipclawPlayer.cs")
+if ($spur -notmatch 'Player\.whoAmI != Main\.myPlayer') { throw "WhipclawPlayer: only the player's own client charges the answer." }
+if ($spur -notmatch 'AnswerTicks = 180;' -or $spur -notmatch 'AnswerBonus = 0\.5f;') { throw "The Whipclaw's answer is 3 seconds and +50% (its tooltip says so)." }
+if ($spur -notmatch 'proj\.DamageType\.CountsAsClass\(DamageClass\.Summon\)' -or $spur -notmatch 'modifiers\.SourceDamage \*= 1f \+ AnswerBonus;') { throw "The Whipclaw's answer spurs every summon hit: minions, sentries and whips deal 50% more." }
+if ($spur -match '(?s)ModifyHitNPCWithProj.*?answer = 0') { throw "The Whipclaw's answer lasts its whole 3 seconds; a summon's hit does not spend it." }
+if ($hjson -notmatch '(?s)Whipclaw:\s*\{.*?\+6% summon damage.*?for 3 seconds your minions, sentries and whips deal 50% more damage') { throw "The Whipclaw's tooltip must say what it does (+6% summon damage, 3 seconds, minions, sentries and whips, 50%)." }
+
+Write-Host "Prototype forms source smoke test passed (the summoner's Soul decides, the server picks and syncs, the Warrior's, the Mage's, the Ranger's and the Summoner's pools, warnings, shots, damage and names, the Summoner's creatures and caps, the four forms' pieces)."

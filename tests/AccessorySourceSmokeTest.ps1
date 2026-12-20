@@ -32,6 +32,7 @@ $bossDrops = @{
     "ChainboundPauldron" = "Content\NPCs\Bosses\Prototype01.cs"
     "CrownShard"         = "Content\NPCs\Bosses\Prototype01.cs"
     "Chainstring"        = "Content\NPCs\Bosses\Prototype01.cs"
+    "Whipclaw"           = "Content\NPCs\Bosses\Prototype01.cs"
 }
 
 $accessories = Get-ChildItem -Path $accDir -Filter *.cs |

@@ -2033,6 +2033,16 @@ Mods: {
 					'It learned to aim by watching you.'
 					'''
 			}
+
+			Whipclaw: {
+				DisplayName: Whipclaw
+				Tooltip:
+					'''
+					For any Summoner. +6% summon damage.
+					When you are hit, it spurs your pack: for 3 seconds your minions, sentries and whips deal 50% more damage.
+					'It learned to command by watching you.'
+					'''
+			}
 			SoulOfEmber: {
 				DisplayName: Soul of Ember
 				Tooltip: For any Mage. +6% magic damage, +40 mana, faster mana regen.
@@ -3574,6 +3584,7 @@ Mods: {
 		DropConditions.PrototypeWarriorForm: Summoned by a Warrior (its Warrior form)
 		DropConditions.PrototypeMageForm: Summoned by a Mage (its Mage form)
 		DropConditions.PrototypeRangerForm: Summoned by a Ranger (its Ranger form)
+		DropConditions.PrototypeSummonerForm: Summoned by a Summoner (its Summoner form)
 
 		BossChecklist: {
 			Prototype01.SpawnInfo: Use a [i:ETERNIA/CorruptedSoulCore] Corrupted Soul Core anywhere, day or night (one at a time). Built at an anvil from salvaged tech, or sold by the Eternal once you carry a class Soul. Fought between Skeletron and the Wall of Flesh.
