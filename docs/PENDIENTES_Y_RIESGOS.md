@@ -8,6 +8,33 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P2 · La gota del Crimson Trail (2026-12-19), sin jugar.** Un Espadachín (Alma de Guerrero +
+  subclase Swordsman). Mirar:
+  - Al lado izquierdo del personaje, a la altura de la cabeza, una gota vacía con un "0" debajo.
+  - Hacer sangrar y golpear: la sangre sube suave (no a saltos), se oscurece y salen coágulos; en
+    20, 40, 60, 80 y 100 cae una gota nueva a su lado (cada una de otro tamaño, sin tocarse).
+  - Desde 35 escurre por delante; en 70 la muesca de la derecha se vuelve dorada, la gota late y
+    gotea; en 100 dice "MAX" y se derrama por arriba.
+  - Usar la Q: la sangre revienta en gotitas y las gotas de alrededor desaparecen.
+  - Que el Combo encima de la cabeza y la gota no se tapen; que cerca del borde de la pantalla
+    la gota no se salga; que con un panel grande abierto (Códice, árbol) no se dibuje.
+  - Con la pasiva Merciless la muesca baja a 60; con la keystone Hemorrhagic Frenzy sube a 95.
+  - Riesgo: `EterniaUI.DrawFloatingResourceBar` conserva su tema de sangre (`bloodTheme`), que ya
+    no usa nadie. P3: preguntar al dueño antes de quitarlo.
+  - Primera prueba del dueño (2026-12-19, captura): la gota salía ENCIMA del personaje. Arreglado
+    el mismo día: se coloca donde está de verdad el personaje (`EterniaUI.WorldToUI`, que pasa por
+    el zoom y la escala de interfaz) y, si a la izquierda no cabe, se va a la derecha. Volver a
+    mirarlo con la escala de interfaz y el zoom que usa el dueño.
+
+- **P2 · Los indicadores que siguen al personaje se desplazan con la escala de interfaz o el zoom
+  (2026-12-19).** En la captura del dueño, el número del Combo salía bastante a la derecha del
+  personaje. 15 archivos de `Content/UI` (16 sitios) colocan su dibujo con
+  `player.X - Main.screenPosition`, que solo acierta con zoom e interfaz al 100 %:
+  AdvancedSummoner, ArcherFocus, Berserker, CursedCorruption (2), ElementalAttunement (2),
+  `EterniaUI.DrawFloatingResourceBar`, FighterCombo, GateOpening, GuardianBastion (2), Gunslinger,
+  InfinityOverflow (2), LimitBreak. Arreglo: usar `EterniaUI.WorldToUI` (ya existe; hoy solo lo usa
+  la gota del Crimson Trail). Falta el sí del dueño.
+
 - **P1 · La entrada de cada forma del Prototype-01 (D-071), sin jugar (2026-12-19).** Primera
   prueba del dueño (2026-12-19, Guerrero): "no me aparece". El juego tenía el código (compilado
   18:16-18:28) y el registro no muestra errores; leyendo el código no salió el fallo. Sospecha: que

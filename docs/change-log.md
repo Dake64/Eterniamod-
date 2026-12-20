@@ -17,6 +17,28 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-19 - El Crimson Trail es una gota de sangre
+
+- Objetivo: el dueño: "que el crimsom trail no solo sea una barra que tal si lo hacemos algo mas
+  visual como si fueran varias gotas de sangre o que sea una gota y cada vez se vea mas
+  sangrienta"; con dos muestras delante, "la B pero agregarle gotas de diferentes tamaños
+  alrededor".
+- Archivos principales: `Content/UI/CrimsonTrailUI.cs` (reescrito: la gota de 15x21 píxeles de
+  arte a 2x2, cinco gotas de alrededor en 20/40/60/80/100, coágulos, superficie que ondula, nivel
+  que sube suave, escurrido desde 35, latido y goteo con el costo pagable, derrame en 100,
+  estallido al gastar; `GuardedDraw`, `ClampWorldAnchored`). `tests/CrimsonTrailSourceSmokeTest.ps1`
+  (exigía la barra; ahora la gota), guías del Espadachín en español e inglés.
+- Decisión de sitio: al lado izquierdo del personaje y no encima, porque el Combo del Guerrero
+  (`FighterComboUI`) ocupa el espacio de encima de la cabeza al pelear.
+- Pendiente: el tema `bloodTheme` de `EterniaUI.DrawFloatingResourceBar` queda sin uso (preguntar
+  antes de quitarlo). Sin jugar (pasos P2 en `PENDIENTES_Y_RIESGOS.md`).
+- Primera prueba del dueño (captura): la gota salía ENCIMA del personaje. Causa: se colocaba con
+  `mundo - Main.screenPosition`, que solo acierta con el zoom y la escala de interfaz al 100 %.
+  Nuevo `EterniaUI.WorldToUI` (pasa por `Main.GameViewMatrix.TransformationMatrix` y divide entre
+  `Main.UIScale`); la gota se pone a 16 px del borde izquierdo real del personaje y, si no cabe,
+  a la derecha. La prueba lo exige. Otros 15 indicadores tienen el mismo problema (P2 en
+  pendientes, falta el sí del dueño).
+
 ## 2026-12-19 - La entrada de cada forma del Prototype-01 (D-071)
 
 - Objetivo: el dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion especial

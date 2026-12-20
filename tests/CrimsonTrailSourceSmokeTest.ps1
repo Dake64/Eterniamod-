@@ -310,12 +310,30 @@ if ($skill -notmatch "SoulAscensionPlayer" -or
     throw "The annihilation threshold should scale with Soul Ascension."
 }
 
-# --- Dedicated on-screen bar ------------------------------------------------
+# --- Dedicated on-screen gauge ----------------------------------------------
+# Since 2026-12-19 it is A DROP OF BLOOD, not a bar (the owner: "que sea una gota y cada vez se vea
+# mas sangrienta", then "la B pero agregarle gotas de diferentes tamanos alrededor"): the drop
+# fills, and every 20 Trail another drop of its own size lands beside it. It sits beside the
+# player, clear of the Warrior's Combo over the head, and is kept on screen.
 if ($ui -notmatch "class CrimsonTrailUI\s*:\s*ModSystem" -or
     $ui -notmatch "IsActiveSwordsman\(\)" -or
-    $ui -notmatch "DrawFloatingResourceBar") {
-    throw "CrimsonTrailUI should draw a Swordsman-only resource bar."
+    $ui -notmatch "EterniaUI\.ShouldDrawWorldOverlay\(player\)") {
+    throw "CrimsonTrailUI should draw a Swordsman-only gauge, hidden behind open panels."
 }
+if ($ui -match "DrawFloatingResourceBar") { throw "The Crimson Trail is a drop of blood now (2026-12-19), not the bar." }
+if ($ui -notmatch "private static void DrawDrop\(" -or $ui -notmatch "DrawDrop\(spriteBatch, pixel, x, y, DropWidth, DropHeight, shown,") { throw "The Trail fills a drop of blood (DrawDrop)." }
+if ($ui -notmatch "\(20, 5, 7," -or $ui -notmatch "\(40, 7, 11," -or $ui -notmatch "\(60, 5, 7," -or $ui -notmatch "\(80, 9, 13," -or $ui -notmatch "\(100, 7, 9,") { throw "Every 20 Trail another drop, each its own size, lands beside it (20, 40, 60, 80, 100)." }
+if ($ui -notmatch "EterniaUI\.ClampWorldAnchored\(") { throw "The drop and the drops round it are kept on screen (ClampWorldAnchored)." }
+# The owner's playtest (2026-12-19): the drop sat ON the player -- `world - Main.screenPosition` is
+# only right at 100% zoom and interface scale. It places itself where the player really is
+# (EterniaUI.WorldToUI), and where its left has no room it moves to the right, never onto the player.
+if ($ui -notmatch "EterniaUI\.WorldToUI\(player\.Left\)" -or $ui -notmatch "EterniaUI\.WorldToUI\(player\.Right\)") { throw "The drop must sit beside where the player really is on the screen (EterniaUI.WorldToUI)." }
+if ($ui -match "Main\.screenPosition") { throw "The drop must not place itself with world - Main.screenPosition (wrong at any zoom or interface scale but 100%)." }
+if ($ui -notmatch "anchorX = rightEdge\.X \+ ClusterGap \+ ClusterLeft;") { throw "With no room on the left, the drop moves to the player's right, not onto the player." }
+$toolkit = Get-Content -Raw (Join-Path $contentRoot "UI\EterniaUI.cs")
+if ($toolkit -notmatch "Vector2\.Transform\(world - Main\.screenPosition, Main\.GameViewMatrix\.TransformationMatrix\) / Main\.UIScale") { throw "EterniaUI.WorldToUI must go through the game's zoom and the interface scale." }
+if ($ui -notmatch "EterniaUI\.GuardedDraw\(") { throw "A fault in the drop must not take the interface layer down (GuardedDraw)." }
+if ($ui -notmatch '"SET KEY"' -or $ui -match '"Press |\$"Press ') { throw "The gauge never prints the skill key; it says SET KEY only when the key is unbound." }
 
 # --- The keystone must not be applied twice (audit finding) ---------------------
 # KeystonePlayer is the single central place that applies the Hemorrhagic Frenzy melee bonus.

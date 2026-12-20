@@ -34,7 +34,11 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex tabs). (It was M 
 
 ## 4. The gauge — how the Crimson Trail fills
 
-A gauge from **0 to 100**. The golden rule:
+It goes from **0 to 100** and shows as a **drop of blood** beside your character, at head height
+(since 2026-12-19; it used to be a bar). It fills from the bottom and turns darker and thicker,
+clotting, the more you have; **every 20, another drop lands beside it**, each its own size (alone
+at 0, ringed with blood at 100). From 35 it runs down its front; under it, the number. The golden
+rule:
 
 > **You only collect from blood that is ALREADY flowing.** The hit that *opens* the wound gives nothing.
 
@@ -51,7 +55,8 @@ Enemies you kill in one hit **give nothing** (they never got to bleed). It's a r
 ## 5. The Q — Crimson Execution
 
 - **Costs 70.** (It was 50; raised in the 2026-09-12 playtest: the gauge filled too fast.) The
-  gauge has a **line engraved at 70%**: when the blood passes it and pulses, you're ready.
+  drop has a **notch on its right at the 70% mark**: when the blood passes it, the notch turns gold
+  and the drop **beats and drips**: you're ready. Full (100), it spills over.
 - **Cooldown: 1 second.** (It was 1.5; lowered in the 2026-09-12 playtest.)
 - It strikes **EVERY bleeding enemy** near you, all at once.
 - **Damage per enemy = 50 + (your Bleed Affinity × 5).** With 80 affinity that's **450 per
@@ -165,8 +170,8 @@ bosses. **Before the Wall the slash deals 70% of the sword's damage; in hardmode
 
 ## 11. 🔁 The combat loop
 
-**Against groups:** hit to make several enemies bleed → the gauge rises → once it passes the 70%
-line, **Q** → you burst everything that bleeds.
+**Against groups:** hit to make several enemies bleed → the drop fills → once its notch turns
+gold (70), **Q** → you burst everything that bleeds.
 
 **Against a boss:** hit it (it bleeds from the first hit, you collect +1/s) → use the ranged slash
 when it pulls away → save the Q for when you have 70 and it's still bleeding nearby.

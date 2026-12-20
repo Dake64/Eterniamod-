@@ -404,6 +404,18 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   `docs/prototype01-forms.md`, sección 7. Código: `PrototypeForm.cs`, `PrototypeBoss.cs`, las
   cuatro formas, `Content/UI/PrototypeTitleUI.cs` (nuevo), `CorruptedSoulCore.cs`. Prueba nueva:
   `PrototypeEntranceSourceSmokeTest`. Pasos de prueba: P1 en pendientes.
+- **Hecho y guardado en un commit propio (2026-12-19/20; compila y pasan las pruebas; sin jugar): el Crimson Trail es una gota de sangre.**
+  El dueño: "que el crimsom trail no solo sea una barra... que sea una gota y cada vez se vea mas
+  sangrienta"; eligió "la B pero agregarle gotas de diferentes tamaños alrededor" (muestras en el
+  chat). La gota se llena desde abajo y se oscurece con coágulos; cada 20 cae a su lado una gota de
+  otro tamaño; desde 35 escurre; con el costo pagable (muesca a la derecha, dorada) late y gotea;
+  llena se derrama; al gastar revientan las gotas. Va **al lado izquierdo del personaje**, no
+  encima: el Combo del Guerrero ocupa encima de la cabeza al pelear (la barra vieja quedaba debajo
+  de él). Código: `Content/UI/CrimsonTrailUI.cs` (reescrito). Prueba: `CrimsonTrailSourceSmokeTest`
+  (exigía la barra; ahora exige la gota). Guías del Espadachín (es y en) al día. Va al CHANGELOG
+  de jugadores cuando se abra la siguiente versión. Primera prueba del dueño: salía ENCIMA del
+  personaje (no tenía en cuenta el zoom ni la escala de interfaz); arreglado con
+  `EterniaUI.WorldToUI`, falta volver a mirarlo. Otros 15 indicadores tienen el mismo fallo (P2).
 - **La entrada del Prototype-01 (2026-12-19).** Primero el dueño dijo que no le salía (sin error
   en el registro); por si acaso, sin invocador (HEROsMod, un comando) el jugador más cercano hace
   de invocador, y dos líneas en `client.log` dicen qué forma eligió y si empezó la entrada. Luego

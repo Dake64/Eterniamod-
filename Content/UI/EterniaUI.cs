@@ -253,6 +253,15 @@ namespace Eternia.Content.UI
             return new Rectangle(x, y, width, height);
         }
 
+        // A point of the world where an InterfaceScaleType.UI layer has to draw to sit on it. The
+        // world is drawn through the game's zoom (GameViewMatrix) and such a layer through the
+        // interface scale, so `world - Main.screenPosition` is only right when both are at 100%
+        // (2026-12-19: the Crimson Trail drop sat on the player instead of beside it).
+        public static Vector2 WorldToUI(Vector2 world)
+        {
+            return Vector2.Transform(world - Main.screenPosition, Main.GameViewMatrix.TransformationMatrix) / Main.UIScale;
+        }
+
         // Shifts a player-anchored overlay so its full bounding box stays on
         // screen. `anchor` is the overlay draw position (player.Top - screen +
         // offset); offsetLeft/offsetTop/width/height describe the overlay content

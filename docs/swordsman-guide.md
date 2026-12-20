@@ -8,7 +8,7 @@ Todos los números salen del código a fecha de esta guía; si el balance se aju
 ## 1. Qué eres
 
 El Espadachín es el **maestro del sangrado**. Tu identidad no es un golpe fuerte — es:
-**hacer sangrar → acumular esa sangre en una barra (el Rastro Carmesí) → gastarla en una
+**hacer sangrar → acumular esa sangre en una gota (el Rastro Carmesí) → gastarla en una
 Ejecución** que revienta a todo lo que sangra a tu alrededor.
 
 ## 2. Cómo te conviertes en Espadachín
@@ -31,9 +31,13 @@ habilidad no hace nada y parece rota. *(Es el error #1 de todo el mundo.)*
 La tecla **P** abre tu menú (Soul / Stats / Passives / Codex en pestañas). (Era la M hasta el
 19-09-2026: la M es el mapa completo del juego, y una sola pulsación abría los dos.)
 
-## 4. La barra — cómo se carga el Rastro Carmesí
+## 4. La gota — cómo se carga el Rastro Carmesí
 
-Barra de **0 a 100**. Regla de oro:
+Va de **0 a 100** y se ve como una **gota de sangre** al lado de tu personaje, a la altura de la
+cabeza (desde el 2026-12-19; antes era una barra). Se llena desde abajo y se pone más oscura y
+espesa, con coágulos, cuanto más tienes; **cada 20 cae una gota más a su lado**, cada una de otro
+tamaño (sola en 0, rodeada de sangre en 100). Desde 35 escurre por delante; debajo, el número.
+Regla de oro:
 
 > **Solo cobras de sangre que YA está corriendo.** El golpe que *abre* la herida no da nada.
 
@@ -50,8 +54,8 @@ Enemigos que matas de un golpe **no dan nada** (nunca llegaron a sangrar). Es un
 ## 5. La Q — Ejecución Carmesí
 
 - **Cuesta 70.** (Era 50; subido en el playtest del 12-09-2026: la barra se llenaba demasiado
-  rápido.) La barra tiene una **línea grabada al 70 %**: cuando la sangre la pasa y pulsa, ya
-  puedes.
+  rápido.) La gota tiene una **muesca a la derecha, a la altura del 70 %**: cuando la sangre la
+  pasa, la muesca se vuelve dorada y la gota **late y gotea**: ya puedes. Llena (100), se derrama.
 - **Cooldown: 1 segundo.** (Era 1,5; bajado en el playtest del 12-09-2026.)
 - Golpea a **TODOS los enemigos sangrando** cerca de ti, a la vez.
 - **Daño por enemigo = 50 + (tu Afinidad de Sangrado × 5).** Con 80 de afinidad son **450 por
@@ -162,8 +166,8 @@ voladores. **Antes del Muro el tajo hace el 70 % del daño de la espada; en hard
 
 ## 11. 🔁 El bucle de combate
 
-**Contra grupos:** pega para hacer sangrar a varios → la barra sube → al pasar la línea de la
-mitad, **Q** → revientas a todos los que sangran.
+**Contra grupos:** pega para hacer sangrar a varios → la gota se llena → cuando su muesca se
+vuelve dorada (70), **Q** → revientas a todos los que sangran.
 
 **Contra un jefe:** pégale (ya sangra desde el primer golpe, cobras +1/s) → usa el tajo a
 distancia cuando se aleje → guarda la Q para cuando tengas 70 y él siga sangrando cerca.
@@ -177,7 +181,7 @@ con la siguiente.
 ## 12. Errores comunes
 
 - ❌ **La Q no hace nada** → la tecla está sin asignar (§3).
-- ❌ **La barra no sube** → golpeas enemigos que aún no sangran, o los matas de un golpe.
+- ❌ **La gota no se llena** → golpeas enemigos que aún no sangran, o los matas de un golpe.
 - ❌ **Sale `NOTHING BLEEDING`** → el sangrado se acabó; pega y ejecuta más seguido.
 - ❌ **Subes stats que no sean Afinidad de Sangrado** → dejas daño en la mesa.
 
