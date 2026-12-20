@@ -218,6 +218,15 @@ namespace Eternia.Content.NPCs.Bosses
 
         private Action action = Action.Intro;
         private int actionTimer;
+
+        // A form's entrance (D-071, PrototypeForm.Arrive): the spot the summoner stood on when it
+        // began and the side they faced, written as it begins and sent with the fight's state.
+        private Vector2 introSpot;
+        private int introSide = 1;
+
+        // While a form makes its entrance (it neither strikes nor can be struck, and keeps the
+        // summoner as its target).
+        internal bool Arriving => action == Action.Intro && Form != null && !Dying;
         private int step;
         private int reps;
         private int phase = 1;
@@ -399,7 +408,12 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
-            NPC.TargetClosest();
+            // A form's entrance is the summoner's: it keeps them as its target until it ends.
+            if (!Arriving)
+            {
+                NPC.TargetClosest();
+            }
+
             Player player = Main.player[NPC.target];
 
             if (!player.active || player.dead)
@@ -415,8 +429,13 @@ namespace Eternia.Content.NPCs.Bosses
             NPC.rotation = MathHelper.Clamp(NPC.velocity.X * 0.02f, -0.25f, 0.25f);
 
             coreGlow = 0.3f + (1f - LifeFraction) * 0.7f;
-            Lighting.AddLight(Core, CoreColor.ToVector3() * (0.9f * coreGlow));
-            SoulFx();
+
+            // Hidden while the ritual runs, it gives off no light and sheds nothing.
+            if (!Arriving || Form.ArrivalOpacity > 0f)
+            {
+                Lighting.AddLight(Core, CoreColor.ToVector3() * (0.9f * coreGlow));
+                SoulFx();
+            }
 
             // The Core Vent's window, counted down on every machine; the core flares while it is open.
             if (NPC.ai[2] > 0f)
@@ -537,6 +556,13 @@ namespace Eternia.Content.NPCs.Bosses
 
         private void DoIntro(Player player)
         {
+            // A form makes its own entrance (D-071); the shared fight keeps the old one.
+            if (Form != null)
+            {
+                DoArrival(player);
+                return;
+            }
+
             MoveToward(player.Center + new Vector2(0f, -240f), 8f, 0.25f);
 
             if (actionTimer == 6)
@@ -545,6 +571,39 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             if (actionTimer > 70)
+            {
+                BeginReposition();
+            }
+        }
+
+        // The form's entrance (PrototypeForm.Arrive), on every machine: four seconds in which it
+        // neither strikes nor can be struck, then the fight.
+        private void DoArrival(Player summoner)
+        {
+            // Where the summoner stood as it began (the server's spot arrives with the fight's state
+            // and replaces a client's own guess).
+            if (actionTimer == 0 || introSpot == Vector2.Zero)
+            {
+                introSpot = summoner.Center;
+                introSide = summoner.direction >= 0 ? 1 : -1;
+
+                if (actionTimer == 0)
+                {
+                    Mod.Logger.Info($"{Name}: its entrance begins (form {NPC.ai[0]})");
+                }
+
+                if (Main.netMode != NetmodeID.MultiplayerClient)
+                {
+                    NPC.netUpdate = true;
+                }
+            }
+
+            NPC.dontTakeDamage = true;
+            NPC.damage = 0;
+
+            Form.Arrive(summoner, actionTimer, introSpot, introSide);
+
+            if (actionTimer >= PrototypeForm.ArrivalTicks)
             {
                 BeginReposition();
             }
@@ -966,6 +1025,9 @@ namespace Eternia.Content.NPCs.Bosses
             writer.Write(actionTimer);
             writer.Write((byte)step);
             writer.Write((byte)reps);
+            writer.Write(introSpot.X);
+            writer.Write(introSpot.Y);
+            writer.Write((sbyte)introSide);
 
             if (Form == null)
             {
@@ -989,6 +1051,8 @@ namespace Eternia.Content.NPCs.Bosses
             actionTimer = reader.ReadInt32();
             step = reader.ReadByte();
             reps = reader.ReadByte();
+            introSpot = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+            introSide = reader.ReadSByte() >= 0 ? 1 : -1;
 
             int length = reader.ReadUInt16();
 
@@ -1214,13 +1278,29 @@ namespace Eternia.Content.NPCs.Bosses
                 return false;
             }
 
+            // A form's entrance (D-071): the ritual or the arrival behind it, and the body only as
+            // much as it has arrived (its Soul lights once it is mostly there).
+            if (Arriving)
+            {
+                Form.DrawEntrance(spriteBatch, screenPos, Main.player[NPC.target], actionTimer, introSpot, introSide);
+                opacity *= Form.ArrivalOpacity;
+
+                if (opacity <= 0f)
+                {
+                    return false;
+                }
+            }
+
             DrawAfterimages(spriteBatch, body, glow, src, origin, screenPos, tint, fx, opacity);
 
             spriteBatch.Draw(body, pos, src, tint * opacity, NPC.rotation, origin, scale, fx, 0f);
 
             DrawGlow(spriteBatch, glow, src, origin, pos, fx, opacity);
 
-            DrawCore(spriteBatch, pos);
+            if (opacity >= 0.6f)
+            {
+                DrawCore(spriteBatch, pos);
+            }
 
             Form?.Draw(spriteBatch, screenPos, tint, opacity, -1);
 

@@ -395,6 +395,23 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   golpe. `Whipclaw.cs`, `WhipclawPlayer.cs`, su icono en `gen_accessories.ps1` (una garra curva
   de hueso con grieta violeta, saliendo de un aro de metal). Con él, las cuatro formas del 01
   tienen su pieza.
+- **Hecho y guardado en un commit propio (2026-12-19/20; compila y pasan las pruebas; sin jugar): la entrada de cada
+  forma (D-071).** El dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion
+  especial dependiendo la soul que tengas". 4 segundos en los que te mueves y el jefe ni pega ni
+  recibe daño: el ritual (el núcleo sube de tu mano en el color de tu Alma y sale al cielo), la
+  llegada de cada forma (la espada propia que cae del cielo al doble, rehecha el 2026-12-19, el círculo con las páginas, la flecha a tus pies
+  y el salto, los sabuesos que aúllan y el círculo grande) y su nombre en grande. Detalle en
+  `docs/prototype01-forms.md`, sección 7. Código: `PrototypeForm.cs`, `PrototypeBoss.cs`, las
+  cuatro formas, `Content/UI/PrototypeTitleUI.cs` (nuevo), `CorruptedSoulCore.cs`. Prueba nueva:
+  `PrototypeEntranceSourceSmokeTest`. Pasos de prueba: P1 en pendientes.
+- **La entrada del Prototype-01 (2026-12-19).** Primero el dueño dijo que no le salía (sin error
+  en el registro); por si acaso, sin invocador (HEROsMod, un comando) el jugador más cercano hace
+  de invocador, y dos líneas en `client.log` dicen qué forma eligió y si empezó la entrada. Luego
+  la vio y pidió que la espada que cae sea **la de la mano** y que asuste más y sea más exagerada:
+  **la del Guerrero, rehecha** (en el mismo commit que la entrada; compila, sin jugar): oscuridad y latidos, su espada al
+  doble baja del cielo, cuelga, se entierra; el 01 cae sobre la empuñadura, la arranca, la alza
+  sobre ti y ruge; la hoja se encoge ardiendo. `PrototypeWarriorForm.cs` (sección de la entrada) y
+  la sección 4 nueva de `PrototypeEntranceSourceSmokeTest`.
 - **Lo siguiente:** que el dueño juegue las cuatro formas, sus entradas y sus piezas (pasos P1 en
   pendientes).
   El 02 con cuatro pares de brazos queda para después (idea del dueño en

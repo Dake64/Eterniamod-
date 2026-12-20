@@ -8,6 +8,7 @@ using ReLogic.Content;
 
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -780,6 +781,151 @@ namespace Eternia.Content.NPCs.Bosses
             {
                 Vector2 at = TomeWorld() + Main.rand.NextVector2Circular(20f, 8f);
                 ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.5f, 1.4f)), Boss.Light, Main.rand.Next(20, 36)) { Drag = 0.97f });
+            }
+        }
+
+        // ==========================================================================================
+        // The entrance (D-071): a circle of runes opens in the air before the summoner, the pages of
+        // its tome spiral into it one after another, the vessel takes shape in the middle, and its
+        // crown lights; then the circle closes into it.
+        // ==========================================================================================
+
+        public override Color SoulColour => Color.DeepSkyBlue;
+
+        private const int CircleOpen = 30;
+        private const int BodyForms = 50;
+        private const int CrownLights = 100;
+        private const int CircleCloses = 130;
+        private const int Pages = 12;
+        private const float CircleSize = 100f;
+
+        private static Vector2 CircleCentre(Vector2 spot, int side) => spot + new Vector2(side * 260f, -190f);
+
+        // Its soul in the middle of the circle, breathing.
+        protected override Vector2 ArrivalCenter(int t, Vector2 spot, int side) =>
+            CircleCentre(spot, side) - (Boss.Core - NPC.Center) + new Vector2(0f, 3f * (float)System.Math.Sin(t * 0.08f));
+
+        protected override float ArrivalAlpha(int t) => (t - BodyForms) / 50f;
+
+        private static float CircleRadius(int t)
+        {
+            if (t < CircleOpen)
+            {
+                return CircleSize * EaseOutQuad(t / (float)CircleOpen);
+            }
+
+            return CircleSize * (1f - MathHelper.Clamp((t - CrownLights) / (float)(CircleCloses - CrownLights), 0f, 1f));
+        }
+
+        // Page i spirals in from far round the circle, one after another: 0 far, 1 in.
+        private static float PageProgress(int t, int i) => MathHelper.Clamp((t - 14 - i * 4) / 46f, 0f, 1f);
+
+        private static Vector2 PageAt(Vector2 centre, int t, int i)
+        {
+            float p = PageProgress(t, i);
+            float r = (300f + 50f * (i % 3)) * (1f - p * p);
+            float a = MathHelper.TwoPi * i / Pages + 3f * p;
+            return centre + a.ToRotationVector2() * r * new Vector2(1f, 0.75f);
+        }
+
+        protected override void ArrivalEffects(int t, Vector2 spot, int side)
+        {
+            Vector2 centre = CircleCentre(spot, side);
+
+            if (t == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item8 with { Pitch = -0.4f, Volume = 0.8f }, centre);
+            }
+            else if (t == CrownLights)
+            {
+                SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.2f, Volume = 0.9f }, centre);
+
+                if (!Main.dedServ)
+                {
+                    Vector2 crown = NPC.Top + new Vector2(0f, 24f);
+                    ParticleBursts.Flash(crown, SoulColour, 1, 4, 14);
+                    ParticleBursts.Sparks(crown, SoulColour, 16, 6f, 24);
+                    ParticleBursts.Ring(centre, SoulColour, 10f, 170f, 20, 2);
+                }
+            }
+            else if (t == 120)
+            {
+                SoundEngine.PlaySound(SoundID.Roar, Boss.Core);
+            }
+
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            // A page reaching the middle glints.
+            int arrived = t - 60;
+
+            if (arrived >= 0 && arrived % 4 == 0 && arrived / 4 < Pages)
+            {
+                Projectiles.ShotFx.Twinkle(centre, Color.White, 2, 12);
+            }
+
+            // Motes rise off the rim while the circle is open.
+            float r = CircleRadius(t);
+
+            if (r > 10f && t % 3 == 0)
+            {
+                Vector2 at = centre + Main.rand.NextFloat(MathHelper.TwoPi).ToRotationVector2() * r;
+                ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.4f, 1.1f)), SoulColour, 26) { Drag = 0.98f });
+            }
+        }
+
+        protected override void DrawArrival(SpriteBatch spriteBatch, Vector2 screenPos, int t, Vector2 spot, int side)
+        {
+            Vector2 centre = CircleCentre(spot, side);
+            float r = CircleRadius(t);
+            float spin = t * 0.02f;
+
+            if (r > 2f)
+            {
+                float o = MathHelper.Clamp(r / 40f, 0f, 1f);
+                Color rune = Projectiles.ShotFx.Light(Color.Lerp(SoulColour, Color.White, 0.4f));
+
+                LightRing(spriteBatch, screenPos, centre, r, r, SoulColour, 0.9f * o, 2, 32, spin);
+                LightRing(spriteBatch, screenPos, centre, r * 0.72f, r * 0.72f, SoulColour, 0.6f * o, 1, 24, -spin);
+
+                // the six-pointed star inside
+                for (int k = 0; k < 6; k++)
+                {
+                    Vector2 a = centre + (spin * 1.5f + MathHelper.TwoPi * k / 6f).ToRotationVector2() * r * 0.72f;
+                    Vector2 b = centre + (spin * 1.5f + MathHelper.TwoPi * (k + 2) / 6f).ToRotationVector2() * r * 0.72f;
+                    Projectiles.ShotFx.Arc(spriteBatch, a, b, screenPos, Projectiles.ShotFx.Light(SoulColour), 0f, 0, 0.45f * o, 1);
+                }
+
+                // eight runes round the rim
+                for (int k = 0; k < 8; k++)
+                {
+                    Vector2 at = centre + (-spin + MathHelper.TwoPi * k / 8f).ToRotationVector2() * r * 0.86f;
+                    Projectiles.ShotFx.Flare(spriteBatch, at, screenPos, rune, 2, o, k % 2 == 0);
+                }
+            }
+
+            // The pages, fluttering as they spiral in, a line of glowing writing on each.
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle one = new Rectangle(0, 0, 1, 1);
+
+            for (int i = 0; i < Pages; i++)
+            {
+                float p = PageProgress(t, i);
+
+                if (p <= 0f || p >= 1f)
+                {
+                    continue;
+                }
+
+                Vector2 at = (PageAt(centre, t, i) - screenPos).Floor();
+                float turn = t * 0.1f + i;
+                float width = 2f + 10f * System.Math.Abs((float)System.Math.Cos(t * 0.25f + i));
+                float fade = p < 0.1f ? p / 0.1f : 1f;
+
+                spriteBatch.Draw(pixel, at, one, new Color(236, 230, 214) * fade, turn, new Vector2(0.5f, 0.5f), new Vector2(width, 12f), SpriteEffects.None, 0f);
+                spriteBatch.Draw(pixel, at, one, Projectiles.ShotFx.Light(SoulColour) * fade, turn, new Vector2(0.5f, 0.5f), new Vector2(width * 0.6f, 2f), SpriteEffects.None, 0f);
             }
         }
 

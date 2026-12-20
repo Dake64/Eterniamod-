@@ -712,6 +712,23 @@ namespace Eternia.Content.NPCs.Bosses
                 tArm = D(-40f);
                 tDroop = 0.5f;
                 tCage = 0.6f;
+
+                // Its entrance (D-071) ends with a crack: its lash's own wind and crack, harmless.
+                int arriving = Boss.Arriving ? t - RitualTicks : int.MaxValue;
+
+                if (arriving >= ArrivalWind && arriving < ArrivalCrack)
+                {
+                    tArm = D(MathHelper.Lerp(-40f, WoundBack, EaseOut((arriving - ArrivalWind) / (float)(ArrivalCrack - ArrivalWind))));
+                    tDroop = 0f;
+                    snap = true;
+                }
+                else if (arriving >= ArrivalCrack && arriving < ArrivalCrack + CrackAt + 14)
+                {
+                    int k = arriving - ArrivalCrack;
+                    tArm = D(MathHelper.Lerp(WoundBack, Forward, EaseIn(MathHelper.Clamp(k / (float)CrackTicks, 0f, 1f))));
+                    tDroop = k > CrackAt + 6 ? 0.5f : 0f;
+                    snap = true;
+                }
             }
             else if (action == PrototypeBoss.CoreVentAction)
             {
@@ -870,6 +887,197 @@ namespace Eternia.Content.NPCs.Bosses
             to = whip[Links];
             width = EdgeWidth;
             return live && !Boss.Dying;
+        }
+
+        // ==========================================================================================
+        // The entrance (D-071): it calls its pack first. Circles of runes open on the ground round the
+        // summoner, bone hounds climb out of them, raise their heads and howl, and crumble into
+        // smoke; a great circle opens beyond them, the vessel rises out of it, and its whip cracks.
+        // The hounds are only drawn: nothing in the entrance can hurt or be hurt.
+        // ==========================================================================================
+
+        public override Color SoulColour => Color.MediumPurple;
+
+        private const int HoundsRise = 14;     // hound i climbs out from HoundsRise + 8 i, for HoundClimb
+        private const int HoundClimb = 34;
+        private const int Howl = 70;
+        private const int HoundsCrumble = 84;  // to HoundsGone
+        private const int HoundsGone = 102;
+        private const int GreatCircle = 40;
+        private const int BodyRises = 60;      // to BodyRisen
+        private const int BodyRisen = 108;
+        private const int ArrivalWind = 106;   // its whip winds back, then cracks
+        private const int ArrivalCrack = 122;
+
+        private static readonly float[] HoundX = { -190f, 150f, 440f };
+
+        private static Asset<Texture2D> houndAsset;
+        private static Asset<Texture2D> houndGlowAsset;
+        private static Asset<Texture2D> runeAsset;
+
+        private static Vector2 Ground(Vector2 spot, float x) => new Vector2(x, FindGround(x, spot.Y - 40f));
+
+        private static Vector2 HoundFoot(Vector2 spot, int side, int i) => Ground(spot, spot.X + side * HoundX[i]);
+
+        private static Vector2 GreatFoot(Vector2 spot, int side) => Ground(spot, spot.X + side * 290f);
+
+        protected override Vector2 ArrivalCenter(int t, Vector2 spot, int side)
+        {
+            Vector2 foot = GreatFoot(spot, side);
+            float half = NPC.height / 2f;
+            Vector2 sunk = foot + new Vector2(0f, -half + 80f);
+            Vector2 risen = foot + new Vector2(0f, -half - 70f);
+
+            if (t < BodyRises)
+            {
+                return sunk;
+            }
+
+            float k = EaseOutQuad(MathHelper.Clamp((t - BodyRises) / (float)(BodyRisen - BodyRises), 0f, 1f));
+            return Vector2.Lerp(sunk, risen, k) + new Vector2(0f, 3f * (float)System.Math.Sin(t * 0.07f));
+        }
+
+        protected override float ArrivalAlpha(int t) => (t - BodyRises) / 36f;
+
+        protected override void ArrivalEffects(int t, Vector2 spot, int side)
+        {
+            if (t == 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item44 with { Pitch = -0.4f, Volume = 0.8f }, spot);
+            }
+
+            for (int i = 0; i < HoundX.Length; i++)
+            {
+                Vector2 foot = HoundFoot(spot, side, i);
+
+                if (t == HoundsRise + 8 * i)
+                {
+                    SoundEngine.PlaySound(SoundID.DD2_SkeletonSummoned with { Volume = 0.5f, Pitch = 0.2f - 0.1f * i }, foot);
+                }
+                else if (t == HoundsCrumble + 3 * i)
+                {
+                    SoundEngine.PlaySound(SoundID.DD2_SkeletonDeath with { Volume = 0.35f }, foot);
+
+                    if (!Main.dedServ)
+                    {
+                        ParticleBursts.Puff(foot + new Vector2(0f, -14f), new Color(70, 60, 90), 8, 44);
+
+                        for (int d = 0; d < 8; d++)
+                        {
+                            Dust.NewDustDirect(foot + new Vector2(-20f, -26f), 40, 24, DustID.Bone, Main.rand.NextFloat(-1.5f, 1.5f), -Main.rand.NextFloat(1f, 2.5f));
+                        }
+                    }
+                }
+
+                // Bone grit as it climbs out.
+                if (!Main.dedServ && t >= HoundsRise + 8 * i && t < HoundsRise + 8 * i + HoundClimb && t % 4 == 0)
+                {
+                    Dust.NewDustDirect(foot + new Vector2(-22f, -4f), 44, 6, DustID.Bone, 0f, -Main.rand.NextFloat(1f, 2.5f));
+                }
+            }
+
+            if (t == Howl)
+            {
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.6f, Volume = 0.45f }, spot);
+            }
+            else if (t == GreatCircle)
+            {
+                SoundEngine.PlaySound(SoundID.Item8 with { Pitch = -0.6f, Volume = 0.8f }, GreatFoot(spot, side));
+            }
+            else if (t == ArrivalCrack)
+            {
+                SoundEngine.PlaySound(SoundID.Item152 with { Pitch = 0.1f }, Boss.Core);
+            }
+            else if (t == ArrivalCrack + CrackAt)
+            {
+                SoundEngine.PlaySound(SoundID.Item153 with { Pitch = -0.2f }, whip[Links]);
+
+                if (!Main.dedServ)
+                {
+                    ParticleBursts.Sparks(whip[Links], SoulColour, 12, 6f, 18);
+                }
+            }
+            else if (t == ArrivalCrack + CrackAt + 12)
+            {
+                SoundEngine.PlaySound(SoundID.Roar, Boss.Core);
+            }
+
+            // The great circle sheds motes while the body rises out of it.
+            if (!Main.dedServ && t >= GreatCircle && t < BodyRisen && t % 3 == 0)
+            {
+                Vector2 at = GreatFoot(spot, side) + new Vector2(Main.rand.NextFloat(-110f, 110f), -2f);
+                ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.8f, 2f)), SoulColour, 30) { Drag = 0.98f });
+            }
+        }
+
+        protected override void DrawArrival(SpriteBatch spriteBatch, Vector2 screenPos, int t, Vector2 spot, int side)
+        {
+            runeAsset ??= ModContent.Request<Texture2D>("ETERNIA/Content/Projectiles/Bosses/PrototypeRuneTrap", AssetRequestMode.ImmediateLoad);
+            houndAsset ??= ModContent.Request<Texture2D>("ETERNIA/Content/Projectiles/Bosses/PrototypeBoneHound", AssetRequestMode.ImmediateLoad);
+            houndGlowAsset ??= ModContent.Request<Texture2D>("ETERNIA/Content/Projectiles/Bosses/PrototypeBoneHound_Glow", AssetRequestMode.ImmediateLoad);
+
+            Texture2D rune = runeAsset.Value;
+            Rectangle runeSrc = new Rectangle(0, rune.Height / 4 * (t / 6 % 4), rune.Width, rune.Height / 4);
+            Color runeLight = Projectiles.ShotFx.Light(SoulColour);
+
+            // The great circle, the boss's own way out.
+            if (t >= GreatCircle)
+            {
+                Vector2 foot = GreatFoot(spot, side);
+                float open = EaseOutQuad(MathHelper.Clamp((t - GreatCircle) / 24f, 0f, 1f));
+                float close = 1f - MathHelper.Clamp((t - 140) / 30f, 0f, 1f);
+
+                if (close > 0f)
+                {
+                    spriteBatch.Draw(rune, (foot - screenPos).Floor(), runeSrc, runeLight * (0.85f * close), 0f, runeSrc.Size() / 2f, new Vector2(2.6f, 1f) * open, SpriteEffects.None, 0f);
+                    LightRing(spriteBatch, screenPos, foot, 130f * open, 22f * open, SoulColour, 0.7f * close, 2, 32, t * 0.03f);
+                }
+            }
+
+            Texture2D body = houndAsset.Value;
+            Texture2D glow = houndGlowAsset.Value;
+            int frameHeight = body.Height / 8;
+
+            for (int i = 0; i < HoundX.Length; i++)
+            {
+                int from = HoundsRise + 8 * i;
+
+                if (t < from - 10 || t >= HoundsGone + 3 * i)
+                {
+                    continue;
+                }
+
+                Vector2 foot = HoundFoot(spot, side, i);
+                Vector2 at = (foot - screenPos).Floor();
+
+                // Its circle opens just before it, and goes when it does.
+                float open = EaseOutQuad(MathHelper.Clamp((t - from + 10) / 14f, 0f, 1f));
+                float fade = t < HoundsCrumble + 3 * i ? 1f : 1f - (t - HoundsCrumble - 3 * i) / (float)(HoundsGone - HoundsCrumble);
+                spriteBatch.Draw(rune, at, runeSrc, runeLight * (0.7f * fade), 0f, runeSrc.Size() / 2f, new Vector2(1.1f, 0.44f) * open, SpriteEffects.None, 0f);
+
+                // Only what has climbed above the ground shows.
+                float climbed = MathHelper.Clamp((t - from) / (float)HoundClimb, 0f, 1f);
+                int shown = (int)(frameHeight * climbed) / 2 * 2;
+
+                if (shown <= 0)
+                {
+                    continue;
+                }
+
+                int facing = foot.X < spot.X ? 1 : -1;
+                SpriteEffects fx = facing < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+                bool howling = t >= Howl - 4 && t < HoundsCrumble + 3 * i;
+                int frame = howling ? 0 : t / 7 % 4;
+                Rectangle src = new Rectangle(0, frame * frameHeight, body.Width, shown);
+                Vector2 origin = new Vector2(body.Width / 2f, shown);
+
+                // Howling, it raises its head (the whole hound tips back on its hind feet).
+                float tip = howling ? -0.35f * facing * MathHelper.Clamp((t - Howl + 4) / 6f, 0f, 1f) : 0f;
+                Color lit = Lighting.GetColor((int)(foot.X / 16f), (int)(foot.Y / 16f) - 1);
+
+                spriteBatch.Draw(body, at, src, lit * fade, tip, origin, 1f, fx, 0f);
+                spriteBatch.Draw(glow, at, src, Projectiles.ShotFx.Light(Color.White) * (0.85f * fade), tip, origin, 1f, fx, 0f);
+            }
         }
 
         // ==========================================================================================

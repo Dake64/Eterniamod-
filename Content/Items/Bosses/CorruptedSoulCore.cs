@@ -30,6 +30,16 @@ namespace Eternia.Content.Items.Bosses
 
         public override bool CanUseItem(Player player)
         {
+            // With a class Soul, Prototype-01's entrance draws this core rising from the raised hand
+            // (D-071, PrototypeForm's ritual), so the hand is raised empty; without one it is held
+            // up as before.
+            // The ritual has its own sounds and the boss roars as it ends, so the core is silent then.
+            Eternia.Content.Souls.SoulId soul = player.GetModPlayer<Eternia.Content.Players.EterniaPlayer>().EffectiveSoul;
+            bool entrance = soul == Eternia.Content.Souls.SoulId.Warrior || soul == Eternia.Content.Souls.SoulId.Mage
+                || soul == Eternia.Content.Souls.SoulId.Ranger || soul == Eternia.Content.Souls.SoulId.Summoner;
+            Item.noUseGraphic = entrance;
+            Item.UseSound = entrance ? null : SoundID.Roar;
+
             return !NPC.AnyNPCs(ModContent.NPCType<Prototype01>());
         }
 

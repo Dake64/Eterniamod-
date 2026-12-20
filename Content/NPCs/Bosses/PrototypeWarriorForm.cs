@@ -8,6 +8,7 @@ using ReLogic.Content;
 
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -88,6 +89,11 @@ namespace Eternia.Content.NPCs.Bosses
         private float reach;                            // the shoulder pushed along the arm
         private float bladeScale = 1f;
         private bool live;
+
+        // Its entrance's sword (D-071): while it stands buried, the ground it is buried in (what is
+        // under it is not drawn), from the ground where it fell (kept by ArrivalEffects).
+        private float bladeGround = float.NaN;
+        private float plantGround;
 
         private static float D(float degrees) => MathHelper.ToRadians(degrees);
 
@@ -693,7 +699,9 @@ namespace Eternia.Content.NPCs.Bosses
             float tReach = 0f;
             float tScale = 1f;
             bool snap = false;
+            bool exact = false;
             live = false;
+            bladeGround = float.NaN;
 
             int t = Boss.ActionTimer;
             int step = Boss.Step;
@@ -713,6 +721,43 @@ namespace Eternia.Content.NPCs.Bosses
                 // The intro: it points the sword at whoever woke it.
                 tArm = D(-15f);
                 tWrist = D(0f);
+
+                // Its entrance (D-071): its own sword, giant, stands buried in the ground. It falls
+                // onto it with the arm reaching down, grips it (the hand now holds the very sword that
+                // fell: same sheet, same size, same place), rips it out, swings it over its head,
+                // and the blade shrinks back to its own size. Exact poses: the hand must stay on
+                // the hilt.
+                int arriving = Boss.Arriving ? t - RitualTicks : int.MaxValue;
+
+                if (arriving < PulledOut)
+                {
+                    tArm = D(90f);
+                    tWrist = 0f;
+                    tScale = arriving < BodyLands ? 0.02f : GiantScale;
+                    snap = exact = true;
+
+                    if (arriving >= BodyLands)
+                    {
+                        bladeGround = plantGround;
+                    }
+                }
+                else if (arriving < SwingEnds)
+                {
+                    float k = (arriving - PulledOut) / (float)(SwingEnds - PulledOut);
+                    tArm = MathHelper.Lerp(D(90f), D(-100f), EaseInOut(k));
+                    tWrist = MathHelper.Lerp(0f, D(-10f), k);
+                    tScale = GiantScale;
+                    snap = exact = true;
+                }
+                else if (arriving < BladeShrunk)
+                {
+                    // Held over its head, trembling, while the giant blade burns down to its size.
+                    float k = (arriving - SwingEnds) / (float)(BladeShrunk - SwingEnds);
+                    tArm = D(-100f) + D(1.5f) * (float)System.Math.Sin(arriving * 1.9f);
+                    tWrist = D(-10f);
+                    tScale = MathHelper.Lerp(GiantScale, 1f, EaseOut(k));
+                    snap = exact = true;
+                }
             }
             else if (action == PrototypeBoss.CoreVentAction)
             {
@@ -838,14 +883,413 @@ namespace Eternia.Content.NPCs.Bosses
                 reach = MathHelper.Lerp(reach, tReach, 0.3f);
             }
 
-            bladeScale = MathHelper.Lerp(bladeScale, tScale, 0.25f);
+            bladeScale = exact ? tScale : MathHelper.Lerp(bladeScale, tScale, 0.25f);
 
-            // The burning blade of the Execution sheds fire while it grows.
-            if (!Main.dedServ && bladeScale > 1.15f && Main.rand.NextBool(2) && TipWorld(out Vector2 at))
+            // The burning blade of the Execution sheds fire while it grows (not from a blade still
+            // buried in the entrance).
+            if (!Main.dedServ && bladeScale > 1.15f && float.IsNaN(bladeGround) && Main.rand.NextBool(2) && TipWorld(out Vector2 at))
             {
                 Vector2 along = Vector2.Lerp(HandWorld(), at, Main.rand.NextFloat(0.2f, 1f));
                 ParticleSystem.Spawn(new PixelParticle(along, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.6f)), Boss.Light, Main.rand.Next(20, 40)) { Drag = 0.97f });
             }
+        }
+
+        // ==========================================================================================
+        // The entrance (D-071): the owner, 2026-12-19: "la espada que cae del cielo has que sea la
+        // misma que tiene la mano y has que su animacion sea mas amenazante algo que infunda temor y
+        // haz su animacion mas exagerada". The dark falls and a heart beats, ever faster. Its OWN
+        // sword, twice its size, comes down out of the sky, hangs trembling and crackling over a mark
+        // on the ground, draws back and dives; the earth breaks where it buries itself. The vessel
+        // falls onto the hilt, grips it (from then on its hand holds that very sword), rips it out,
+        // swings it over the summoner's head and roars with its name; the blade burns down to its own
+        // size and the dark lifts. Harmless: it strikes and takes nothing until the fight begins.
+        // ==========================================================================================
+
+        public override Color SoulColour => Color.OrangeRed;
+
+        private const int DarkFalls = 24;     // the dark has fallen
+        private const int SwordSeen = 8;      // the sword comes out of the sky
+        private const int SwordHangs = 36;    // it hangs over the mark
+        private const int SwordDives = 50;    // it dives
+        private const int SwordLands = 54;    // and buries itself
+        private const int BodyDrops = 66;
+        private const int BodyLands = 80;     // the hand closes on the hilt
+        private const int BladeTaken = 92;    // it rips the sword out
+        private const int PulledOut = 102;    // the point is out of the ground; the swing begins
+        private const int SwingEnds = 110;    // over its head: the roar comes with the name (TitleTick)
+        private const int BladeShrunk = 146;  // the blade is its own size again
+        private const int DarkLifts = 150;
+
+        // The heart that beats while it comes, ever faster.
+        private static readonly int[] Heartbeats = { 14, 26, 36, 43, 48 };
+
+        private const float GiantScale = 2f;     // twice its size: a whole scale, crisp 4x4 art pixels
+        private const float Buried = 150f;      // how deep its point goes
+        private const float HangHeight = 120f;  // its point over the ground while it hangs
+        private const float DrawBack = 40f;       // how far it draws back before it dives
+        private const float SkyHeight = 900f;   // where its point comes from
+        private const float RipRise = 170f;     // how far the vessel rises pulling it out (more than Buried)
+
+        // Where the sword falls: on the ground before the summoner, on the side they face.
+        private static Vector2 PlantPoint(Vector2 spot, int side)
+        {
+            float x = spot.X + side * 230f;
+            return new Vector2(x, FindGround(x, spot.Y - 40f));
+        }
+
+        // Where the buried sword's grip stands.
+        private static Vector2 BuriedGrip(Vector2 plant) => new Vector2(plant.X, plant.Y + Buried - GripToTip * GiantScale);
+
+        // The hand from the body with the arm straight down (ShoulderWorld plus the arm, at rest).
+        private Vector2 HandDown => Boss.Core - NPC.Center + new Vector2(Facing * Shoulder.X, Shoulder.Y - 6f + ArmLength);
+
+        protected override Vector2 ArrivalCenter(int t, Vector2 spot, int side)
+        {
+            // Placed by its hand: wherever puts the hand on the hilt.
+            Vector2 landed = BuriedGrip(PlantPoint(spot, side)) - HandDown;
+            Vector2 high = landed - new Vector2(0f, 520f);
+
+            if (t < BodyDrops)
+            {
+                return high;
+            }
+
+            // It lands a tick early: the AI runs a tick ahead of the drawing, so the hand is on the
+            // hilt the frame the sword stops being drawn on its own.
+            if (t < BodyLands - 1)
+            {
+                float k = (t - BodyDrops) / (float)(BodyLands - 1 - BodyDrops);
+                return Vector2.Lerp(high, landed, k * k);
+            }
+
+            if (t < BladeTaken)
+            {
+                return landed;
+            }
+
+            float u = MathHelper.Clamp((t - BladeTaken) / (float)(PulledOut - BladeTaken), 0f, 1f);
+            return landed - new Vector2(0f, RipRise * EaseOut(u));
+        }
+
+        protected override float ArrivalAlpha(int t) => (t - BodyDrops) / 8f;
+
+        protected override void ArrivalEffects(int t, Vector2 spot, int side)
+        {
+            Vector2 plant = PlantPoint(spot, side);
+            plantGround = plant.Y;
+
+            if (t == 0)
+            {
+                // The dark falls, and something far above answers.
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -1f, Volume = 0.45f }, plant);
+            }
+            else if (t == SwordSeen)
+            {
+                SoundEngine.PlaySound(SoundID.Item9 with { Pitch = -0.8f, Volume = 0.8f }, plant);
+            }
+            else if (t == SwordDives)
+            {
+                SoundEngine.PlaySound(SoundID.Item71 with { Pitch = -0.9f }, plant);
+            }
+            else if (t == SwordLands)
+            {
+                Buries(plant);
+            }
+            else if (t == BodyLands)
+            {
+                SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.4f }, plant);
+                SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.6f, Volume = 0.6f }, plant);
+
+                if (!Main.dedServ)
+                {
+                    Main.instance.CameraModifiers.Add(new PunchCameraModifier(plant, Vector2.UnitY, 7f, 6f, 16, 1600f, "PrototypeArrivalGrip"));
+                    ParticleBursts.Sparks(BuriedGrip(plant), Boss.Light, 18, 7f, 22);
+                }
+            }
+            else if (t == BladeTaken)
+            {
+                SoundEngine.PlaySound(SoundID.Item70 with { Pitch = -0.9f }, plant);
+                SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.5f, Volume = 0.7f }, plant);
+
+                if (!Main.dedServ)
+                {
+                    Main.instance.CameraModifiers.Add(new PunchCameraModifier(plant, -Vector2.UnitY, 11f, 6f, 22, 2000f, "PrototypeArrivalRip"));
+                    ParticleBursts.Sparks(plant, SoulColour, 26, 10f, 30);
+                    ParticleBursts.Puff(plant, new Color(34, 24, 44), 12, 60);
+                }
+            }
+            else if (t == PulledOut)
+            {
+                SoundEngine.PlaySound(SoundID.Item71 with { Pitch = -0.7f }, Boss.Core);
+            }
+            else if (t == SwingEnds)
+            {
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.2f }, Boss.Core);
+
+                if (!Main.dedServ)
+                {
+                    Main.instance.CameraModifiers.Add(new PunchCameraModifier(Boss.Core, Vector2.UnitX, 14f, 5f, 40, 2400f, "PrototypeArrivalRoar"));
+                    ParticleBursts.Ring(HandWorld(), SoulColour, 12f, 260f, 26, 2);
+                }
+            }
+
+            // The heart beats under it all, ever faster.
+            if (System.Array.IndexOf(Heartbeats, t) >= 0)
+            {
+                SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -1f, Volume = 0.3f }, plant);
+
+                if (!Main.dedServ)
+                {
+                    Main.instance.CameraModifiers.Add(new PunchCameraModifier(plant, Vector2.UnitY, 2.5f, 4f, 10, 2400f, "PrototypeArrivalBeat"));
+                }
+            }
+
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            if (t >= SwordSeen && t < BodyLands)
+            {
+                // It lights what is round it while it falls and stands, and embers drip from it while it
+                // comes; once it stands, they rise from the wound.
+                Vector2 grip = FallingGrip(t, plant, out _);
+                Vector2 tip = grip + new Vector2(0f, GripToTip * GiantScale);
+                Lighting.AddLight(Vector2.Lerp(grip, tip, 0.3f), Boss.Light.ToVector3() * 0.7f);
+                Lighting.AddLight(Vector2.Lerp(grip, tip, 0.7f), Boss.Light.ToVector3() * 0.7f);
+
+                if (t < SwordLands && t % 2 == 0)
+                {
+                    Vector2 at = grip + new Vector2(Main.rand.NextFloat(-10f, 10f), Main.rand.NextFloat(GripToTip * GiantScale));
+                    ParticleSystem.Spawn(new PixelParticle(at, new Vector2(Main.rand.NextFloat(-0.6f, 0.6f), Main.rand.NextFloat(0.6f, 2f)), SoulColour, Main.rand.Next(30, 50)) { Drag = 0.98f });
+                }
+            }
+
+            if (t >= SwordLands && t < BladeTaken && t % 3 == 0)
+            {
+                Vector2 at = plant + new Vector2(Main.rand.NextFloat(-40f, 40f), -2f);
+                ParticleSystem.Spawn(new PixelParticle(at, new Vector2(0f, -Main.rand.NextFloat(0.6f, 1.8f)), SoulColour, Main.rand.Next(24, 40)) { Drag = 0.97f });
+            }
+
+            // Gripped, the sword holds fast: the ground keeps breaking round it.
+            if (t > BodyLands && t < BladeTaken && t % 4 == 0)
+            {
+                Projectiles.ShotFx.Punch(plant, 2.5f, 6);
+                GroundBreaks(plant, 6, 3f);
+            }
+
+            // And bursts while it comes out.
+            if (t >= BladeTaken && t < PulledOut)
+            {
+                GroundBreaks(plant, 5, 6f);
+            }
+        }
+
+        // The sword buries itself: the one flash of the entrance, the ground breaking far round it.
+        private void Buries(Vector2 plant)
+        {
+            SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.8f }, plant);
+            SoundEngine.PlaySound(SoundID.Item70 with { Pitch = -0.7f }, plant);
+            SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.6f, Volume = 0.8f }, plant);
+
+            if (Main.dedServ)
+            {
+                return;
+            }
+
+            Main.instance.CameraModifiers.Add(new PunchCameraModifier(plant, Vector2.UnitY, 20f, 7f, 36, 2400f, "PrototypeArrival"));
+            ParticleBursts.Flash(plant, SoulColour, 3, 8, 18);
+            ParticleBursts.Ring(plant, SoulColour, 16f, 340f, 28, 3);
+            ParticleBursts.Ring(plant, Boss.Light, 9f, 170f, 22, 2);
+            ParticleBursts.Sparks(plant, SoulColour, 44, 13f, 36);
+            ParticleBursts.Puff(plant, new Color(34, 24, 44), 18, 70);
+            GroundBreaks(plant, 48, 8f);
+        }
+
+        // Earth and rock thrown up where the sword stands (clients).
+        private static void GroundBreaks(Vector2 plant, int count, float force)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                Dust.NewDustDirect(plant - new Vector2(40f, 8f), 80, 12, i % 3 == 0 ? DustID.Dirt : DustID.Stone,
+                    Main.rand.NextFloat(-force, force), -Main.rand.NextFloat(force * 0.6f, force * 1.6f), 0, default, 1.2f);
+            }
+        }
+
+        // How hard the heart is beating at tick t (1 on a beat, fading in a few ticks).
+        private static float Heartbeat(int t)
+        {
+            float beat = 0f;
+
+            foreach (int b in Heartbeats)
+            {
+                if (t >= b)
+                {
+                    beat = System.Math.Max(beat, (float)System.Math.Exp(-(t - b) / 4f));
+                }
+            }
+
+            return beat;
+        }
+
+        // Where the giant sword's grip is at tick t, before the hand takes it, and its angle: it
+        // points straight down; it comes out of the sky slowing, hangs trembling ever harder, draws
+        // back, dives; buried, it quivers round its point and settles.
+        private static Vector2 FallingGrip(int t, Vector2 plant, out float angle)
+        {
+            float length = GripToTip * GiantScale;
+            angle = MathHelper.PiOver2;
+
+            if (t < SwordHangs)
+            {
+                float k = MathHelper.Clamp((t - SwordSeen) / (float)(SwordHangs - SwordSeen), 0f, 1f);
+                return new Vector2(plant.X, MathHelper.Lerp(plant.Y - SkyHeight, plant.Y - HangHeight, EaseOut(k)) - length);
+            }
+
+            if (t < SwordDives)
+            {
+                float k = (t - SwordHangs) / (float)(SwordDives - SwordHangs);
+                float shake = ((t / 2) % 2 == 0 ? 1f : -1f) * (1f + 3f * k);
+                return new Vector2(plant.X + shake, plant.Y - HangHeight - DrawBack * EaseOut(k) - length);
+            }
+
+            if (t < SwordLands)
+            {
+                float k = (t - SwordDives) / (float)(SwordLands - SwordDives);
+                return new Vector2(plant.X, MathHelper.Lerp(plant.Y - HangHeight - DrawBack, plant.Y + Buried, k * k) - length);
+            }
+
+            float lean = 7f * (float)System.Math.Sin((t - SwordLands) * 1.7f) * (float)System.Math.Exp(-(t - SwordLands) / 9f);
+            angle = (float)System.Math.Atan2(length, -lean);
+            return new Vector2(plant.X + lean, plant.Y + Buried - length);
+        }
+
+        protected override void DrawArrival(SpriteBatch spriteBatch, Vector2 screenPos, int t, Vector2 spot, int side)
+        {
+            Vector2 plant = PlantPoint(spot, side);
+            Color soul = Projectiles.ShotFx.Light(SoulColour);
+            float beat = Heartbeat(t);
+
+            // The dark falls over everything drawn before it -- the sky, the ground, other creatures --
+            // while the summoner (drawn after) stands lit in it. It throbs with the heart and lifts
+            // with the roar.
+            float dark = t < SwingEnds
+                ? MathHelper.Clamp(t / (float)DarkFalls, 0f, 1f)
+                : 1f - MathHelper.Clamp((t - SwingEnds) / (float)(DarkLifts - SwingEnds), 0f, 1f);
+
+            if (dark > 0f)
+            {
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(-200, -200, Main.screenWidth + 400, Main.screenHeight + 400),
+                    Color.Black * (dark * (0.55f + 0.12f * beat)));
+            }
+
+            if (t >= SwordSeen && t < SwordLands)
+            {
+                // The sky marks the spot: a thread of light down to it, and rings closing on it ever faster.
+                float near = MathHelper.Clamp((t - SwordSeen) / (float)(SwordDives - SwordSeen), 0f, 1f);
+                Projectiles.ShotFx.Arc(spriteBatch, plant, plant - new Vector2(0f, 1100f), screenPos, soul, 0f, 0, (0.1f + 0.2f * near) * (1f + beat), 1);
+
+                for (int i = 0; i < 3; i++)
+                {
+                    float c = (i / 3f + t * t * 0.0009f) % 1f;
+                    float r = MathHelper.Lerp(150f, 14f, c);
+                    LightRing(spriteBatch, screenPos, plant, r, r * 0.22f, SoulColour, (0.25f + 0.6f * near) * 4f * c * (1f - c), 1, 24);
+                }
+
+                // Hanging, it crackles down to the ground.
+                if (t >= SwordHangs)
+                {
+                    Vector2 hung = FallingGrip(t, plant, out _);
+
+                    for (int i = 0; i < 2; i++)
+                    {
+                        Vector2 from = hung + new Vector2(0f, GripToTip * GiantScale * (0.55f + 0.3f * i));
+                        Vector2 to = plant + new Vector2((i == 0 ? -1f : 1f) * (30f + 25f * ((t / 3 + i) % 3)), 0f);
+                        Projectiles.ShotFx.Arc(spriteBatch, from, to, screenPos, soul, 9f, (t / 3) * 7 + i * 13, 0.6f, 1);
+                    }
+                }
+            }
+
+            // The wound in the ground: cracks running out from it, glowing until it is torn open.
+            if (t >= SwordLands)
+            {
+                float grow = MathHelper.Clamp((t - SwordLands) / 6f, 0f, 1f);
+                float glow = 1f - MathHelper.Clamp((t - BladeTaken) / 50f, 0f, 1f);
+
+                for (int i = 0; glow > 0f && i < 6; i++)
+                {
+                    float dir = i % 2 == 0 ? 1f : -1f;
+                    Vector2 end = plant + new Vector2(dir * (60f + 28f * (i / 2)) * grow, 2f + 5f * (i / 2));
+                    Projectiles.ShotFx.Arc(spriteBatch, plant + new Vector2(dir * 6f, 1f), end, screenPos, soul, 4f, 31 + i, 0.75f * glow * (0.85f + 0.15f * beat), 1);
+                }
+
+                Projectiles.ShotFx.Halo(plant, SoulColour, 3, 0.4f * glow);
+            }
+
+            // The giant sword itself, until the hand takes it; the dive leaves after-images.
+            if (t >= SwordSeen && t < BodyLands)
+            {
+                float power = 1.15f + 0.35f * beat;
+
+                if (t >= SwordDives && t <= SwordLands)
+                {
+                    for (int i = 3; i >= 1; i--)
+                    {
+                        Vector2 ghost = FallingGrip(t - i, plant, out float ghostAngle);
+                        DrawGiantSword(spriteBatch, screenPos, ghost, ghostAngle, 0.35f / i, power, plant.Y);
+                    }
+                }
+
+                Vector2 grip = FallingGrip(t, plant, out float angle);
+                Projectiles.ShotFx.Halo(grip + new Vector2(0f, GripToTip), SoulColour, 4, 0.22f * (1f + beat));
+                DrawGiantSword(spriteBatch, screenPos, grip, angle, 1f, power, plant.Y);
+            }
+
+            // The swing: the point's path burns in the air behind it.
+            if (t > PulledOut && t < SwingEnds + 8)
+            {
+                Vector2 hand = HandWorld();
+                float length = GripToTip * GiantScale * 0.95f;
+                float fade = t < SwingEnds ? 1f : 1f - (t - SwingEnds) / 8f;
+                float to = arm + wrist;
+                Vector2 last = hand + World(D(90f)).ToRotationVector2() * length;
+
+                for (int i = 1; i <= 12; i++)
+                {
+                    Vector2 next = hand + World(MathHelper.Lerp(D(90f), to, i / 12f)).ToRotationVector2() * length;
+                    Projectiles.ShotFx.Arc(spriteBatch, last, next, screenPos, soul, 0f, 0, fade * (0.15f + 0.6f * i / 12f), 3);
+                    last = next;
+                }
+            }
+        }
+
+        // The sword as its hand holds it -- its sheet and its glow, drawn as Draw draws them -- at twice
+        // its size, pointing down; what is under the ground is cut away.
+        private void DrawGiantSword(SpriteBatch spriteBatch, Vector2 screenPos, Vector2 grip, float angle, float opacity, float power, float ground)
+        {
+            Texture2D bladeTex = Load(ref bladeAsset, "Prototype01_WarriorBlade");
+            Texture2D bladeGlow = Load(ref bladeGlowAsset, "Prototype01_WarriorBlade_Glow");
+
+            Rectangle src = new Rectangle(0, 0, bladeTex.Width, bladeTex.Height / 2);
+            src.Width = (int)MathHelper.Clamp(BladePivot.X + (ground - grip.Y) / GiantScale, 0f, bladeTex.Width);
+
+            if (src.Width <= 0)
+            {
+                return;
+            }
+
+            SpriteEffects fx = Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            Vector2 at = grip - screenPos;
+
+            spriteBatch.Draw(bladeTex, at, src, Color.White * opacity, angle, BladePivot, GiantScale, fx, 0f);
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 step = i == 0 ? new Vector2(2f, 0f) : i == 1 ? new Vector2(-2f, 0f) : i == 2 ? new Vector2(0f, 2f) : new Vector2(0f, -2f);
+                spriteBatch.Draw(bladeGlow, at + step, src, Glow(0.25f * power * opacity), angle, BladePivot, GiantScale, fx, 0f);
+            }
+
+            spriteBatch.Draw(bladeGlow, at, src, Glow(0.7f * power * opacity), angle, BladePivot, GiantScale, fx, 0f);
         }
 
         // ==========================================================================================
@@ -948,6 +1392,14 @@ namespace Eternia.Content.NPCs.Bosses
             int frame = Boss.Phase >= 3 ? 1 : 0;
             Rectangle armSrc = new Rectangle(0, frame * armTex.Height / 2, armTex.Width, armTex.Height / 2);
             Rectangle bladeSrc = new Rectangle(0, frame * bladeTex.Height / 2, bladeTex.Width, bladeTex.Height / 2);
+
+            // In its entrance the blade stands buried, pointing straight down: what is under the
+            // ground is cut from the sheet (the sheet runs from the grip to the point).
+            if (!float.IsNaN(bladeGround))
+            {
+                float shown = (bladeGround - HandWorld().Y) / bladeScale;
+                bladeSrc.Width = (int)MathHelper.Clamp(BladePivot.X + shown, 0f, bladeTex.Width);
+            }
 
             // Facing left the pieces are turned past the vertical: flipped top to bottom, their
             // top stays on top (both pivots sit on the middle row, so the flip keeps them).

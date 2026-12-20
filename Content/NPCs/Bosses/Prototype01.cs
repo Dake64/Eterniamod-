@@ -95,9 +95,31 @@ namespace Eternia.Content.NPCs.Bosses
                 summoner = Main.player[NPC.target];
             }
 
+            // Brought in some other way (a cheat mod's spawner, a debug command): the closest player
+            // stands in for the summoner, so every way in gets its form and its entrance (2026-12-19).
+            if (summoner == null)
+            {
+                NPC.TargetClosest(false);
+
+                if (NPC.target >= 0 && NPC.target < Main.maxPlayers && Main.player[NPC.target].active)
+                {
+                    summoner = Main.player[NPC.target];
+                }
+            }
+
+            // Its entrance (D-071) is the summoner's: they are its first target.
+            if (summoner != null)
+            {
+                NPC.target = summoner.whoAmI;
+            }
+
             Souls.SoulId soul = summoner?.GetModPlayer<Players.EterniaPlayer>().EffectiveSoul ?? Souls.SoulId.None;
             NPC.ai[0] = soul == Souls.SoulId.Warrior ? FormWarrior : soul == Souls.SoulId.Mage ? FormMage : soul == Souls.SoulId.Ranger ? FormRanger : soul == Souls.SoulId.Summoner ? FormSummoner : FormNone;
             NPC.netUpdate = true;
+
+            // One line in the log per summoning: which form it took, from what Soul, and how it came.
+            Mod.Logger.Info($"Prototype-01 spawned: form {NPC.ai[0]} (Soul {soul}), "
+                + (source is Terraria.DataStructures.EntitySource_BossSpawn ? "from a summon item" : "from " + (source?.GetType().Name ?? "no source")));
         }
 
         private PrototypeForm form;

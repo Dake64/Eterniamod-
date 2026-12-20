@@ -394,3 +394,63 @@ Las tres opciones que se propusieron:
 3. **El collar de púas:** +4 % de daño de invocación y +1 de defensa por cada invocación activa
    (hasta +5); al recibir un golpe, tus invocaciones vuelven a ti y se lanzan juntas contra quien
    te golpeó.
+
+## 7. La entrada de cada forma (D-071) [hecho 2026-12-19, sin jugar]
+
+Idea del dueño (2026-12-19): "cuando ocupes el invocador del prototipo 1 tenga una animacion
+especial dependiendo la soul que tengas para que se sienta unico". Eligió "las dos partes", el
+nombre "en grande" y "unos 4 s, te mueves".
+
+Dura **4 segundos** (240 ticks). Te puedes mover; el jefe no pega (sin daño por contacto) y no
+recibe daño. Su objetivo es quien lo invocó hasta que termina. Sin Alma de clase, la entrada de
+siempre (sube sobre ti y ruge).
+
+**1. El ritual (1 s, igual en las cuatro, en el color de tu Alma).** Levantas la mano vacía; el
+Corrupted Soul Core sube de ella y se queda flotando sobre tu cabeza; tu Alma sale de ti en
+partículas y entra en él; se llena, brilla (un destello y un anillo) y sale disparado al cielo
+dejando una estela. El objeto ya no ruge al usarlo: el ritual tiene sus sonidos y el jefe ruge al
+final. Mientras dura, el jefe está escondido (no se dibuja, no da luz).
+
+**2. La llegada (cada forma la suya; "delante" = hacia donde mirabas).**
+
+- **Guerrero** (rehecha el 2026-12-19; el dueño, tras verla: "la espada que cae del cielo has que
+  sea la misma que tiene la mano y has que su animacion sea mas amenazante algo que infunda temor y
+  haz su animacion mas exagerada"): el mundo se oscurece (tú sigues iluminado) y late un corazón,
+  cada vez más rápido. **Su propia espada** (la misma textura de la mano, al doble de tamaño) baja
+  del cielo hacia una marca en el suelo (un hilo de luz y anillos que se cierran), se queda colgada
+  temblando con rayos hacia el suelo, retrocede y se lanza: se entierra con el único destello de la
+  entrada, un golpe de cámara fuerte, rocas y grietas brillantes. El 01 cae sobre la empuñadura, la
+  agarra (desde ahí la mano sostiene esa misma espada), la arranca del suelo, la pasa por encima de
+  tu cabeza y ruge con su nombre; la hoja arde hasta volver a su tamaño y la oscuridad se levanta.
+  Lo que queda bajo tierra no se dibuja.
+- **Mago:** se abre un círculo de runas azul en el aire delante de ti (dos anillos que giran, una
+  estrella de seis puntas y ocho runas). Doce páginas entran girando en remolino; el 01 se forma
+  dentro; su corona se enciende (un destello) y el círculo se cierra.
+- **Tirador:** una flecha de luz verde baja en diagonal y se clava a tus pies (es un aviso: no
+  hace daño). Lejos y en lo alto se ve al 01 con el arco levantado; llega de un salto en arco y
+  aterriza con un anillo.
+- **Invocador:** se abren tres círculos de runas morados en el suelo, a tu alrededor; de cada uno
+  sale un sabueso de hueso (solo se ve la parte que ya salió del suelo). Levantan la cabeza y
+  aúllan, y se deshacen en humo y huesos. Más allá se abre un círculo grande; el 01 sube de él y
+  da un chasquido de látigo (el movimiento de su latigazo, sin daño). Los sabuesos solo se
+  dibujan: no son criaturas, no pegan ni se pueden golpear.
+
+**3. Su nombre en grande (2,5 s).** "PROTOTYPE-01" en letras grandes en el centro de la pantalla,
+una línea del color de tu Alma y debajo lo que es: "VESSEL OF THE BLADE / TOME / BOW / WHIP".
+Lo ve cada jugador que esté cerca de la entrada.
+
+**Multijugador.** Todo sale del reloj del jefe y del sitio donde estaba quien lo invocó al
+empezar; los dos viajan con el estado de la pelea (`SendExtraAI`), así que todos ven la misma
+entrada. Lo visual (partículas, el nombre) solo en los clientes. Riesgo conocido: los otros
+jugadores pueden ver el núcleo en la mano de quien lo invoca y oír su rugido (el objeto se
+esconde y calla solo en el cliente de quien lo usa).
+
+**Reglas:** solo sonidos de vanilla; como mucho un destello propio por forma, más el del ritual
+(máximo 3 por segundo).
+
+- Archivos: `PrototypeForm.cs` (el ritual, `Arrive`, `DrawEntrance` y los ganchos de cada forma:
+  `ArrivalCenter`, `ArrivalAlpha`, `ArrivalEffects`, `DrawArrival`, `SoulColour`),
+  `PrototypeBoss.cs` (`DoArrival`, `Arriving`, el sitio sincronizado y el dibujo), la sección
+  "The entrance (D-071)" de cada forma, `Content/UI/PrototypeTitleUI.cs` (el nombre) y
+  `CorruptedSoulCore.cs` (mano vacía y sin rugido con un Alma de clase).
+- Prueba: `tests/PrototypeEntranceSourceSmokeTest.ps1`.

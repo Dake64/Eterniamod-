@@ -250,7 +250,8 @@ foreach ($pin in @(
     'NPC\.ai\[1\] = 1f;',
     'NPC\.life = 1;',
     'public bool Dying => NPC\.ai\[1\] > 0f;',
-    'if \(Dying\)\s*\{\s*DoDeath\(\);\s*return;\s*\}\s*NPC\.TargetClosest\(\);',
+    # (2026-12-19, D-071: the death still comes first; a form's entrance then keeps the summoner as its target)
+    'if \(Dying\)\s*\{\s*DoDeath\(\);\s*return;\s*\}\s*(?:(?://[^\n]*\n\s*)*if \(!Arriving\)\s*\{\s*)?NPC\.TargetClosest\(\);',
     'InstantKill = true',
     'if \(t >= DeathTicks && Main\.netMode != NetmodeID\.MultiplayerClient\)',
     'NetMessage\.SendStrikeNPC\(NPC, hit\)',

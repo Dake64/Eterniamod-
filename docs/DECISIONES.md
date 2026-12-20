@@ -577,6 +577,20 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* el dueño: "que dependa de la persona que lo activa cambien su forma de patron y sus
   ataques tambien y que tambien cambie visualmente como sus animaciones que se sienta que son 4
   bosses en 1"; aceptó las siete propuestas con "sí a todo, empieza con el guerrero".
+- **D-071** · 2026-12-19 · **Cada forma del Prototype 01 tiene su propia entrada.** Al usar el
+  Corrupted Soul Core con un Alma de clase: (1) el **ritual**, igual para las cuatro, en el color
+  de tu Alma: el núcleo sube de tu mano, tu Alma entra en él, brilla y sale disparado al cielo; (2)
+  la **llegada** de la forma: el Guerrero oscurece el mundo y deja caer del cielo SU espada (la de la
+  mano, al doble) delante de ti, cae sobre ella, la arranca del suelo y la alza (el dueño, tras
+  verla el 2026-12-19: "la misma que tiene la mano... que infunda temor... mas exagerada"); el Mago se forma dentro de un círculo de runas con las páginas de su tomo; el Tirador clava
+  una flecha de luz a tus pies (aviso, sin daño) y llega de un salto desde lo alto; el Invocador
+  saca a sus sabuesos de círculos en el suelo, aúllan y se deshacen, y él sube del círculo grande
+  con un chasquido; (3) su **nombre en grande** en el centro de la pantalla, con una línea del color
+  de tu Alma (2,5 s). Dura unos **4 segundos**; te puedes mover, y el jefe ni pega ni recibe daño.
+  Sin Alma de clase, la entrada de siempre.
+  *Por qué:* el dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion especial
+  dependiendo la soul que tengas para que se sienta unico"; eligió "las dos partes", el nombre
+  "en grande" y "unos 4 s, te mueves".
 
 ## Técnica
 

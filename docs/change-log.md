@@ -17,6 +17,42 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-19 - La entrada de cada forma del Prototype-01 (D-071)
+
+- Objetivo: el dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion especial
+  dependiendo la soul que tengas para que se sienta unico". Eligió las dos partes (ritual +
+  llegada de cada forma), el nombre en grande y unos 4 s en los que te mueves.
+- Archivos principales: `Content/NPCs/Bosses/PrototypeForm.cs` (el ritual, `Arrive`,
+  `DrawEntrance`, los ganchos `ArrivalCenter`/`ArrivalAlpha`/`ArrivalEffects`/`DrawArrival`/
+  `SoulColour` y `LightRing`), `PrototypeBoss.cs` (`DoArrival`, `Arriving`, `introSpot`/`introSide`
+  en `SendExtraAI`, el dibujo con `ArrivalOpacity`), la sección "The entrance (D-071)" de las
+  cuatro formas, `Content/UI/PrototypeTitleUI.cs` (nuevo: el nombre grande con
+  `Utils.DrawBorderStringBig`), `Prototype01.OnSpawn` (el primer objetivo es quien lo invoca) y
+  `CorruptedSoulCore.cs` (mano vacía y sin rugido con un Alma de clase).
+- Cómo: el jefe se coloca cada tick donde dice su entrada (`velocity = meta - centro`); todo sale
+  de su reloj y del sitio de quien lo invocó, que viajan con la pelea. No pega ni recibe daño.
+  Los sabuesos del Invocador solo se dibujan (con la textura de `PrototypeBoneHound`).
+- Pruebas: `tests/PrototypeEntranceSourceSmokeTest.ps1` (nueva). `BossPrototypeSourceSmokeTest`
+  exigía `NPC.TargetClosest();` justo después de la muerte; ahora acepta que vaya dentro de
+  `if (!Arriving)` (la muerte sigue primero; durante la entrada el objetivo es quien lo invocó).
+  Compila; 212/212 pruebas; sin jugar (pasos P1 en `PENDIENTES_Y_RIESGOS.md`).
+- El mismo día, el dueño: la entrada del Prototype-01 "no me aparece". Sin error en `client.log`
+  ni fallo visible en el código. `Prototype01.OnSpawn`: sin invocador (HEROsMod, un comando), el
+  jugador más cercano hace de invocador; y dos líneas en el registro (forma elegida y comienzo de
+  la entrada) para la siguiente prueba.
+- Luego el dueño SÍ vio la entrada del Guerrero y pidió: "la espada que cae del cielo has que sea la
+  misma que tiene la mano y has que su animacion sea mas amenazante algo que infunda temor y haz su
+  animacion mas exagerada". Rehecha en `PrototypeWarriorForm.cs`: la espada que cae es la textura
+  de la mano (`Prototype01_WarriorBlade` y su `_Glow`) a escala 2 (entera: píxeles nítidos); el
+  mundo se oscurece (un rectángulo negro dibujado antes del cuerpo; el jugador, que se dibuja
+  después, queda iluminado) y late un corazón (5 latidos cada vez más seguidos, con sonido y un
+  temblor pequeño); la espada baja del cielo sobre una marca, cuelga temblando con rayos, retrocede,
+  se entierra 150 px (lo enterrado se recorta de la hoja) con el único destello. El cuerpo se coloca
+  por la mano (`HandDown`) para que la mano caiga en la empuñadura; desde ese momento la mano
+  dibuja esa misma espada a escala 2 (`bladeGround` recorta lo enterrado), la arranca subiendo
+  170 px, la pasa por encima del invocador (sin daño) y ruge con el nombre (t=110 = TitleTick); la
+  hoja vuelve a escala 1 en 36 ticks. Nueva sección 4 en `PrototypeEntranceSourceSmokeTest`.
+
 ## 2026-12-19 - El botín del Invocador: el Whipclaw (D-070)
 
 - Objetivo: el dueño, "si haz los commits, el garfio del látigo". La última de las cuatro piezas

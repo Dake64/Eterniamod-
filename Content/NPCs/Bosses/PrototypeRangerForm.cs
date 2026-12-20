@@ -809,6 +809,150 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // ==========================================================================================
+        // The entrance (D-071): the first thing it does is shoot. An arrow of light streaks down and
+        // stands at the summoner's feet -- a warning, it hurts no one -- and far off, high up, the
+        // vessel is seen with its bow still raised; then it comes in one leap.
+        // ==========================================================================================
+
+        public override Color SoulColour => Color.LimeGreen;
+
+        private const int Loosed = 6;
+        private const int ArrowLands = 22;
+        private const int ArrowGone = 100;
+        private const int Leaps = 80;
+        private const int Lands = 118;
+        private const float ArrowLength = 44f;
+
+        private static Vector2 Perch(Vector2 spot, int side) => spot + new Vector2(side * 640f, -360f);
+
+        private static Vector2 Landing(Vector2 spot, int side) => spot + new Vector2(side * 320f, -170f);
+
+        private static Vector2 ArrowMark(Vector2 spot, int side)
+        {
+            float x = spot.X + side * 24f;
+            return new Vector2(x, FindGround(x, spot.Y - 40f));
+        }
+
+        // It leaves the bow, a little in front of the perched vessel's soul.
+        private static Vector2 ArrowFrom(Vector2 spot, int side) => Perch(spot, side) + new Vector2(-side * 50f, -10f);
+
+        protected override Vector2 ArrivalCenter(int t, Vector2 spot, int side)
+        {
+            Vector2 lift = Boss.Core - NPC.Center;
+            Vector2 perch = Perch(spot, side) - lift;
+
+            if (t < Leaps)
+            {
+                return perch;
+            }
+
+            float u = MathHelper.Clamp((t - Leaps) / (float)(Lands - Leaps), 0f, 1f);
+            float k = u * u * (3f - 2f * u);
+            return Vector2.Lerp(perch, Landing(spot, side) - lift, k) + new Vector2(0f, -150f * 4f * u * (1f - u));
+        }
+
+        protected override float ArrivalAlpha(int t) => t / 14f;
+
+        protected override void ArrivalEffects(int t, Vector2 spot, int side)
+        {
+            Vector2 mark = ArrowMark(spot, side);
+
+            if (t == Loosed)
+            {
+                SoundEngine.PlaySound(SoundID.Item5 with { Pitch = -0.3f }, ArrowFrom(spot, side));
+
+                if (!Main.dedServ)
+                {
+                    Projectiles.ShotFx.Twinkle(ArrowFrom(spot, side), SoulColour, 3, 16);
+                }
+            }
+            else if (t == ArrowLands)
+            {
+                SoundEngine.PlaySound(SoundID.Item10 with { Pitch = -0.2f, Volume = 0.8f }, mark);
+
+                if (!Main.dedServ)
+                {
+                    ParticleBursts.Sparks(mark, SoulColour, 12, 5f, 20);
+                    ParticleBursts.Ring(mark, SoulColour, 4f, 50f, 16, 1);
+                }
+            }
+            else if (t == Leaps)
+            {
+                SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.7f, Volume = 0.8f }, Boss.Core);
+
+                if (!Main.dedServ)
+                {
+                    ParticleBursts.Puff(Boss.Core + new Vector2(0f, 60f), new Color(70, 80, 70), 6, 40);
+                }
+            }
+            else if (t == Lands)
+            {
+                SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.2f, Volume = 0.5f }, Boss.Core);
+
+                if (!Main.dedServ)
+                {
+                    ParticleBursts.Ring(Boss.Core, Boss.Light, 8f, 110f, 20, 2);
+                }
+            }
+            else if (t == 125)
+            {
+                SoundEngine.PlaySound(SoundID.Roar, Boss.Core);
+            }
+
+            // The arrow's wake.
+            if (!Main.dedServ && t >= Loosed && t < ArrowLands)
+            {
+                ArrowAt(spot, side, t, out Vector2 head, out _);
+                ParticleSystem.Spawn(new PixelParticle(head, Vector2.Zero, SoulColour, 16) { Drag = 0.9f });
+            }
+        }
+
+        // Where the arrow's head is and which way it points.
+        private static void ArrowAt(Vector2 spot, int side, int t, out Vector2 head, out Vector2 direction)
+        {
+            Vector2 from = ArrowFrom(spot, side);
+            Vector2 mark = ArrowMark(spot, side);
+            direction = (mark - from).SafeNormalize(Vector2.UnitY);
+            float u = MathHelper.Clamp((t - Loosed) / (float)(ArrowLands - Loosed), 0f, 1f);
+            head = t >= ArrowLands ? mark + direction * 8f : Vector2.Lerp(from, mark, u);
+        }
+
+        protected override void DrawArrival(SpriteBatch spriteBatch, Vector2 screenPos, int t, Vector2 spot, int side)
+        {
+            if (t < Loosed || t >= ArrowGone)
+            {
+                return;
+            }
+
+            ArrowAt(spot, side, t, out Vector2 head, out Vector2 direction);
+            Vector2 tail = head - direction * ArrowLength;
+            bool flying = t < ArrowLands;
+            float fade = flying ? 1f : 1f - (t - ArrowLands) / (float)(ArrowGone - ArrowLands);
+            float pulse = 0.8f + 0.2f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 7f);
+
+            Color soul = Projectiles.ShotFx.Light(SoulColour);
+            Color white = Projectiles.ShotFx.Light(Color.White);
+            Vector2 across = new Vector2(-direction.Y, direction.X);
+
+            if (flying)
+            {
+                Projectiles.ShotFx.Arc(spriteBatch, tail, tail - direction * 120f, screenPos, soul, 0f, 0, 0.3f, 1);
+            }
+            else
+            {
+                Projectiles.ShotFx.Halo(head - direction * 6f, SoulColour, 1, 0.35f * fade * pulse);
+            }
+
+            // the shaft, its bright heart, the barbs of the head and the fletching
+            Projectiles.ShotFx.Arc(spriteBatch, tail, head, screenPos, soul, 0f, 0, fade, 2);
+            Projectiles.ShotFx.Arc(spriteBatch, tail, head, screenPos, white, 0f, 0, fade * pulse, 1);
+            Projectiles.ShotFx.Arc(spriteBatch, head, head - direction * 10f + across * 6f, screenPos, soul, 0f, 0, fade, 1);
+            Projectiles.ShotFx.Arc(spriteBatch, head, head - direction * 10f - across * 6f, screenPos, soul, 0f, 0, fade, 1);
+            Projectiles.ShotFx.Arc(spriteBatch, tail, tail - direction * 8f + across * 5f, screenPos, soul, 0f, 0, 0.7f * fade, 1);
+            Projectiles.ShotFx.Arc(spriteBatch, tail, tail - direction * 8f - across * 5f, screenPos, soul, 0f, 0, 0.7f * fade, 1);
+        }
+
+        // ==========================================================================================
         // Geometry
         // ==========================================================================================
 

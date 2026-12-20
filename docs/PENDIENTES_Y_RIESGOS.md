@@ -8,6 +8,41 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · La entrada de cada forma del Prototype-01 (D-071), sin jugar (2026-12-19).** Primera
+  prueba del dueño (2026-12-19, Guerrero): "no me aparece". El juego tenía el código (compilado
+  18:16-18:28) y el registro no muestra errores; leyendo el código no salió el fallo. Sospecha: que
+  el jefe saliera sin invocador (HEROsMod o un comando), y entonces sale sin forma y sin entrada.
+  Hecho el mismo día: sin invocador, el jugador más cercano hace de invocador; y dos líneas en
+  `client.log` ("Prototype-01 spawned: form N (Soul X), from ..." y "...its entrance begins") dicen
+  qué pasó. Después el dueño SÍ vio la espada del Guerrero caer (la entrada sale) y la pidió más
+  amenazante: rehecha el mismo día (abajo). Un mundo
+  entre Esqueletrón y el Muro, un Corrupted Soul Core por forma (el Eterno lo vende) y un
+  personaje con cada Alma de clase (o cambiar de Alma entre intentos). Mirar en cada una:
+  - **El ritual (1 s):** al usar el núcleo la mano sube VACÍA y no suena el rugido; el núcleo sube
+    sobre tu cabeza, partículas del color de tu Alma (Guerrero naranja, Mago azul, Tirador verde,
+    Invocador morado) van de ti a él, brilla una vez y sale disparado hacia arriba.
+  - **Guerrero (rehecha el 2026-12-19):** todo se oscurece salvo tú y late un corazón cada vez
+    más rápido; SU espada (la de su mano, al doble) baja del cielo sobre una marca con anillos,
+    cuelga temblando con rayos, retrocede y se entierra delante de ti (destello, temblor fuerte,
+    rocas, grietas). El jefe cae sobre la empuñadura: mirar que la MANO quede justo en ella y que
+    no "salte" la espada al tomarla. La arranca (rocas), la pasa por encima de ti (no debe hacer
+    daño), ruge con su nombre y la hoja se encoge ardiendo; la oscuridad se va. Mirar también que
+    no se vea la parte enterrada y cómo se ve con el zoom que usas (la espada mide unos 360 px).
+  - **Mago:** un círculo de runas en el aire delante de ti, páginas girando hacia él, el jefe
+    aparece dentro, su corona brilla y el círculo se cierra.
+  - **Tirador:** una flecha verde se clava a tus pies (NO debe hacer daño); el jefe se ve lejos y
+    arriba con el arco; salta y aterriza delante de ti.
+  - **Invocador:** tres círculos en el suelo, de cada uno sube un sabueso (solo la parte fuera del
+    suelo), aúllan y se deshacen en humo; el jefe sube del círculo grande y chasquea el látigo.
+  - **El nombre:** "PROTOTYPE-01" grande en el centro, una línea del color de tu Alma y debajo
+    "VESSEL OF THE BLADE/TOME/BOW/WHIP"; que no se corte con otra escala de interfaz.
+  - **Las reglas:** durante los ~4 s puedes moverte y golpearlo sin que reciba daño, tocarlo no
+    duele, y después la pelea empieza normal. Sin Alma de clase, la entrada de siempre (y el
+    núcleo vuelve a verse en la mano y a rugir).
+  - Probar también en una cueva o bajo techo (la espada, la flecha y los sabuesos buscan el
+    suelo) y, si se puede, con un segundo jugador: los dos deben ver la misma entrada en el mismo
+    sitio. Riesgo conocido: el otro jugador puede ver el núcleo en la mano de quien lo invoca y oír su rugido.
+
 - **P1 · Prototype-01 en forma GUERRERO (D-070), sin jugar (2026-12-18).** Un mundo entre
   Esqueletrón y el Muro, con un Corrupted Soul Core. Mirar:
   - Con **Alma de Guerrero** puesta, usar el núcleo: que salga el caballero de hueso con capa y
