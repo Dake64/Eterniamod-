@@ -165,7 +165,7 @@ namespace Eternia.Content.UI
             // Over the head, clamped like every over-the-player readout -- and never up under the
             // LIMIT BROKEN banner (LevelUpBannerUI, a fifth of the way down the screen), which
             // shows at the same moment and would hide the cap counting up on a short screen.
-            Vector2 anchor = player.MountedCenter - Main.screenPosition;
+            Vector2 anchor = EterniaUI.OverPlayer(player);
             anchor = EterniaUI.ClampWorldAnchored(anchor, -160, -200, 320, 150);
             Vector2 lockAt = anchor + new Vector2(0f, -112f);
             lockAt.Y = System.Math.Max(lockAt.Y, LevelUpBannerUI.BottomY + 64f);

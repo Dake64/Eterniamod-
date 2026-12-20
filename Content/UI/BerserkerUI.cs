@@ -61,7 +61,7 @@ namespace Eternia.Content.UI
             // =================================================
 
             Vector2 drawPos =
-                player.Top - Main.screenPosition;
+                EterniaUI.WorldToUI(player.Top);
 
             drawPos =
                 EterniaUI.ClampWorldAnchored(drawPos, -70, -72, 184, 45);

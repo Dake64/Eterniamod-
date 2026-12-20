@@ -97,7 +97,7 @@ namespace Eternia.Content.UI
             // POSITION (over the player, kept on screen)
             // =================================================
 
-            Vector2 drawPosition = player.MountedCenter - Main.screenPosition;
+            Vector2 drawPosition = EterniaUI.OverPlayer(player);
             drawPosition.Y -= 74f;
             // (The box is the whole readout, gate block and its numbers included.)
             drawPosition = EterniaUI.ClampWorldAnchored(drawPosition, -110, -30, 220, 110);

@@ -322,7 +322,10 @@ if ($ui -notmatch "class CrimsonTrailUI\s*:\s*ModSystem" -or
 }
 if ($ui -match "DrawFloatingResourceBar") { throw "The Crimson Trail is a drop of blood now (2026-12-19), not the bar." }
 if ($ui -notmatch "private static void DrawDrop\(" -or $ui -notmatch "DrawDrop\(spriteBatch, pixel, x, y, DropWidth, DropHeight, shown,") { throw "The Trail fills a drop of blood (DrawDrop)." }
-if ($ui -notmatch "\(20, 5, 7," -or $ui -notmatch "\(40, 7, 11," -or $ui -notmatch "\(60, 5, 7," -or $ui -notmatch "\(80, 9, 13," -or $ui -notmatch "\(100, 7, 9,") { throw "Every 20 Trail another drop, each its own size, lands beside it (20, 40, 60, 80, 100)." }
+# Small since 2026-12-20 (the owner, on seeing it full: "hazla mas pequena"): a 9x13 drop, the drops
+# round it 3x4 to 5x8 -- it was 15x21 with drops up to 9x13, nearly a player tall.
+if ($ui -notmatch "private const int DropWidth = 9;" -or $ui -notmatch "private const int DropHeight = 13;") { throw "The drop is small: 9x13 art pixels (2026-12-20)." }
+if ($ui -notmatch "\(20, 3, 5," -or $ui -notmatch "\(40, 5, 7," -or $ui -notmatch "\(60, 3, 4," -or $ui -notmatch "\(80, 5, 6," -or $ui -notmatch "\(100, 5, 8,") { throw "Every 20 Trail another small drop, each its own size, lands beside it (20, 40, 60, 80, 100)." }
 if ($ui -notmatch "EterniaUI\.ClampWorldAnchored\(") { throw "The drop and the drops round it are kept on screen (ClampWorldAnchored)." }
 # The owner's playtest (2026-12-19): the drop sat ON the player -- `world - Main.screenPosition` is
 # only right at 100% zoom and interface scale. It places itself where the player really is

@@ -54,7 +54,7 @@ namespace Eternia.Content.UI
             SpriteBatch spriteBatch = Main.spriteBatch;
             Texture2D texture = TextureAssets.MagicPixel.Value;
 
-            Vector2 drawPos = player.Top - Main.screenPosition + new Vector2(-45, -40);
+            Vector2 drawPos = EterniaUI.WorldToUI(player.Top) + new Vector2(-45, -40);
             drawPos = EterniaUI.ClampWorldAnchored(drawPos, -22, -64, 114, 78);
 
             // The diamonds: Concentration -- or, while the Hawk's Eye runs, its seconds left.

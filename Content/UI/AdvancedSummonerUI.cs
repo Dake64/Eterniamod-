@@ -55,7 +55,7 @@ namespace Eternia.Content.UI
             Texture2D texture = TextureAssets.MagicPixel.Value;
 
             Vector2 drawPos =
-                player.Top - Main.screenPosition + new Vector2(-60, -40);
+                EterniaUI.WorldToUI(player.Top) + new Vector2(-60, -40);
 
             drawPos = EterniaUI.ClampWorldAnchored(drawPos, -2, -44, 124, 68);
 

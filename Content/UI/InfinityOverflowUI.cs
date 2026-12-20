@@ -122,7 +122,7 @@ namespace Eternia.Content.UI
             Color overflowColor = InfinityOverflow.OverflowColor;
             Color overloadColor = InfinityOverflow.OverloadColor;
 
-            Vector2 drawPosition = player.MountedCenter - Main.screenPosition;
+            Vector2 drawPosition = EterniaUI.OverPlayer(player);
             // High enough that the drop and the line under it clear the head.
             drawPosition.Y -= 108f;
             // (The box is the whole readout, the Overload block and its numbers included.)
@@ -346,7 +346,7 @@ namespace Eternia.Content.UI
 
             // The word over the player: it rises as it fades. Clamped like every over-the-player
             // readout, so a player at the top edge still reads it.
-            Vector2 anchor = player.MountedCenter - Main.screenPosition;
+            Vector2 anchor = EterniaUI.OverPlayer(player);
             anchor = EterniaUI.ClampWorldAnchored(anchor, -200, -184, 400, 116);
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;

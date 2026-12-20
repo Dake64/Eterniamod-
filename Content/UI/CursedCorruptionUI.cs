@@ -159,7 +159,7 @@ namespace Eternia.Content.UI
             // The stack, top to bottom: the tag, the word, the corked flask, the cost line. Its
             // bottom sits clear of the head; the whole box is clamped like every over-the-player
             // readout, so a player at the top edge still reads it.
-            Vector2 anchor = player.MountedCenter - Main.screenPosition;
+            Vector2 anchor = EterniaUI.OverPlayer(player);
             anchor.Y -= 148f;
             anchor = EterniaUI.ClampWorldAnchored(anchor, -110, 0, 220, 100);
 
@@ -448,7 +448,7 @@ namespace Eternia.Content.UI
                 color * (wash * life));
 
             // The word over the player: it rises as it fades.
-            Vector2 anchor = player.MountedCenter - Main.screenPosition;
+            Vector2 anchor = EterniaUI.OverPlayer(player);
             anchor = EterniaUI.ClampWorldAnchored(anchor, -200, -184, 400, 116);
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;

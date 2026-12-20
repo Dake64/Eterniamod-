@@ -68,8 +68,7 @@ namespace Eternia.Content.UI
             // =============================================
 
             Vector2 drawPos =
-                player.Top
-                - Main.screenPosition
+                EterniaUI.WorldToUI(player.Top)
                 + new Vector2(-55, -40);
 
             drawPos =

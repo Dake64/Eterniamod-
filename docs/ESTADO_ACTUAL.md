@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-19**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-20**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -388,14 +388,14 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   Pruebas ampliadas (`PrototypeForms` 3d —la regla de `OnSpawn` creció otra vez—, `BossSprite`
   con el brazo, el garfio y las criaturas). Pasos de prueba: P1 en pendientes. **Su botín:** el
   dueño eligió el garfio del látigo ("el garfio del látigo", 2026-12-19) entre tres opciones.
-- **Hecho y guardado en un commit propio (2026-12-19; compila y pasan las pruebas; sin jugar): el botín del Invocador,
+- **Hecho y guardado en `8bdfa4b` (2026-12-19; compila y pasan las pruebas; sin jugar): el botín del Invocador,
   el Whipclaw** (el garfio del látigo; el dueño: "si haz los commits, el garfio del látigo").
   Accesorio de Invocador: +6 % de daño de invocación; al recibir un golpe, durante 3 s todo lo que
   hace daño de invocación (esbirros, centinelas, látigos) hace +50 %; no se gasta en el primer
   golpe. `Whipclaw.cs`, `WhipclawPlayer.cs`, su icono en `gen_accessories.ps1` (una garra curva
   de hueso con grieta violeta, saliendo de un aro de metal). Con él, las cuatro formas del 01
   tienen su pieza.
-- **Hecho y guardado en un commit propio (2026-12-19/20; compila y pasan las pruebas; sin jugar): la entrada de cada
+- **Hecho y guardado en `9caec96` (2026-12-19/20; compila y pasan las pruebas; sin jugar): la entrada de cada
   forma (D-071).** El dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion
   especial dependiendo la soul que tengas". 4 segundos en los que te mueves y el jefe ni pega ni
   recibe daño: el ritual (el núcleo sube de tu mano en el color de tu Alma y sale al cielo), la
@@ -404,7 +404,7 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   `docs/prototype01-forms.md`, sección 7. Código: `PrototypeForm.cs`, `PrototypeBoss.cs`, las
   cuatro formas, `Content/UI/PrototypeTitleUI.cs` (nuevo), `CorruptedSoulCore.cs`. Prueba nueva:
   `PrototypeEntranceSourceSmokeTest`. Pasos de prueba: P1 en pendientes.
-- **Hecho y guardado en un commit propio (2026-12-19/20; compila y pasan las pruebas; sin jugar): el Crimson Trail es una gota de sangre.**
+- **Hecho y guardado en `67f4ca5` (2026-12-19/20; compila y pasan las pruebas; sin jugar): el Crimson Trail es una gota de sangre.**
   El dueño: "que el crimsom trail no solo sea una barra... que sea una gota y cada vez se vea mas
   sangrienta"; eligió "la B pero agregarle gotas de diferentes tamaños alrededor" (muestras en el
   chat). La gota se llena desde abajo y se oscurece con coágulos; cada 20 cae a su lado una gota de
@@ -415,7 +415,29 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   (exigía la barra; ahora exige la gota). Guías del Espadachín (es y en) al día. Va al CHANGELOG
   de jugadores cuando se abra la siguiente versión. Primera prueba del dueño: salía ENCIMA del
   personaje (no tenía en cuenta el zoom ni la escala de interfaz); arreglado con
-  `EterniaUI.WorldToUI`, falta volver a mirarlo. Otros 15 indicadores tienen el mismo fallo (P2).
+  `EterniaUI.WorldToUI`, falta volver a mirarlo. Otros 15 indicadores tenían el mismo fallo.
+- **Hecho y guardado en un commit propio (2026-12-20; compila y pasan las pruebas; sin mirar en el juego): los otros
+  15 indicadores** que siguen al personaje (el dueño: "si hazlos"). 19 sitios en 15 archivos de
+  `Content/UI` (Combo del Guerrero, Bastión, Overflow, Corrupción, Sintonía, Gates, Limit Break,
+  Foco, Pistolero, Berserker, Calor, Stunner, Virtuoso, Invocador Avanzado y la barra flotante de
+  `EterniaUI`) se colocaban con `mundo - Main.screenPosition`. Ahora van por `WorldToUI` o por
+  el ayudante nuevo `EterniaUI.OverPlayer` (el centro del personaje, con los mismos píxeles bajo
+  la cabeza a cualquier zoom). `OverlayClampSourceSmokeTest` vigila que nadie vuelva a lo viejo.
+- **2026-12-20, segunda mirada del dueño.** (1) La gota del Crimson Trail en MAX: "quítala o hazla
+  más pequeña". **Achicada y guardada** (en el mismo commit que los indicadores; compila): gota de 9x13 (era
+  15x21), gotas de alrededor de 3x4 a 5x8 con más aire; muestra antes/ahora enseñada. El dueño,
+  con el mod rearmado (14:32): "ya se ve mejor", pero el número se veía pequeño: pasa a escala 0,7.
+  Luego: "bien ya quedó": el aspecto de la gota, aprobado.
+- **2026-12-20, el Eterno.** (1) No salía en el minimapa: le faltaba `[AutoloadHead]` (arreglado y
+  guardado con los indicadores; compila; la prueba lo exige). (2) El dueño pidió rediseñar su sprite "ya que tienes
+  mejores skills": dentro de D-050 (sin cuerpo, el vacío con dos luces, humo, flota, sus 14 colores).
+  Fallos nombrados (D-030) y tres conceptos quietos enseñados (A el velo, B el manto vacío, C el
+  espectro; script en el scratchpad). **El dueño eligió B, el manto vacío** (el manto abierto sobre
+  la nada, el vacío de la cara al borde). En obra: los 25 cuadros y el icono, en un generador con
+  codixel; se enseñan antes de meterlos al juego. (2) La entrada del Prototype "no se ve diferente, no se siente amenazadora": el juego
+  corría el `.tmod` de ayer a las 18:41, sin la entrada rehecha del Guerrero. Falta que el dueño
+  vuelva a armar el mod (Build + Reload) y la mire. **Lección:** cuando el dueño dice que algo no
+  cambió, comparar la hora de `Mods\ETERNIA.tmod` con la del código antes de tocar nada.
 - **La entrada del Prototype-01 (2026-12-19).** Primero el dueño dijo que no le salía (sin error
   en el registro); por si acaso, sin invocador (HEROsMod, un comando) el jugador más cercano hace
   de invocador, y dos líneas en `client.log` dicen qué forma eligió y si empezó la entrada. Luego

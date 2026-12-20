@@ -33,37 +33,38 @@ namespace Eternia.Content.UI
     // is opaque, clots, runs and drips, and the drops round it make it its own.
     public class CrimsonTrailUI : ModSystem
     {
+        // Small, on purpose (2026-12-20, the owner on seeing it full: "hazla mas pequeña, siento q no
+        // queda bien"): it was 15x21 with drops up to 9x13 round it, nearly a player tall.
         private const int ArtPixel = 2;
-        private const int DropWidth = 15;
-        private const int DropHeight = 21;
+        private const int DropWidth = 9;
+        private const int DropHeight = 13;
         private const int DropPixelsWide = DropWidth * ArtPixel;
         private const int DropPixelsTall = DropHeight * ArtPixel;
 
         // How far the cluster (the drop and the drops round it, their stroke included) reaches left
         // and right of the drop's centre, in screen pixels, and the gap it keeps from the player.
-        private const int ClusterLeft = 60;
-        private const int ClusterRight = 38;
-        private const int ClusterGap = 16;
+        private const int ClusterLeft = 38;
+        private const int ClusterRight = 28;
+        private const int ClusterGap = 12;
 
         // The drops round it: (the Trail that brings it, width, height, left and top from the big
-        // drop's box), in art pixels. Each a different size, placed so that none touches another.
+        // drop's box), in art pixels. Each a different size, placed so that none touches another
+        // (three art pixels apart at least, so their strokes do not merge either) nor the notch.
         private static readonly (int At, int Width, int Height, int Left, int Top)[] Splashes =
         {
-            (20, 5, 7, -9, 13),
-            (40, 7, 11, 17, 8),
-            (60, 5, 7, -7, 1),
-            (80, 9, 13, -21, 5),
-            (100, 7, 9, 18, -3),
+            (20, 3, 5, -5, 8),
+            (40, 5, 7, 11, 6),
+            (60, 3, 4, -4, 0),
+            (80, 5, 6, 12, -3),
+            (100, 5, 8, -13, 3),
         };
 
         // Clots in the blood, 2x2 art pixels: (column from the centre, row, the fill they show from).
         private static readonly (int Column, int Row, float From)[] Clots =
         {
-            (-2, 17, 0.3f),
-            (2, 15, 0.5f),
-            (-3, 13, 0.7f),
-            (1, 11, 0.7f),
-            (-1, 8, 0.95f),
+            (-2, 9, 0.35f),
+            (1, 7, 0.6f),
+            (-1, 5, 0.9f),
         };
 
         private static readonly Color Bright = new Color(236, 64, 64);
@@ -161,7 +162,7 @@ namespace Eternia.Content.UI
             // The execution spends it all at once: the blood bursts out of the drop.
             if (trail <= lastTrail - 20)
             {
-                Burst(new Vector2(DropPixelsWide / 2f, DropPixelsTall * 0.62f), 10, 2.2f);
+                Burst(new Vector2(DropPixelsWide / 2f, DropPixelsTall * 0.62f), 7, 1.8f);
             }
 
             for (int i = 0; i < Splashes.Length; i++)
@@ -189,17 +190,17 @@ namespace Eternia.Content.UI
             // its bottom; full, it spills over the tip.
             if (trail >= 35 && clock % 90 == 0)
             {
-                Drip(new Vector2(2.5f * ArtPixel, (15 + RunLength(shown)) * ArtPixel), new Vector2(0f, 0.6f));
+                Drip(new Vector2((RunColumn + 0.5f) * ArtPixel, (RunTop + RunLength(shown)) * ArtPixel), new Vector2(0f, 0.6f));
             }
 
             if (trail >= cost && clock % 40 == 0)
             {
-                Drip(new Vector2((7f + Main.rand.Next(-2, 3)) * ArtPixel, (DropHeight + 1) * ArtPixel), new Vector2(0f, 0.8f));
+                Drip(new Vector2((Centre + Main.rand.Next(-1, 2)) * ArtPixel, (DropHeight + 1) * ArtPixel), new Vector2(0f, 0.8f));
             }
 
             if (trail >= CrimsonTrailPlayer.MaxCrimsonTrail && clock % 24 == 0)
             {
-                Drip(new Vector2(7.5f * ArtPixel, -ArtPixel), new Vector2(Main.rand.NextBool() ? -1.2f : 1.2f, -1.4f));
+                Drip(new Vector2((Centre + 0.5f) * ArtPixel, -ArtPixel), new Vector2(Main.rand.NextBool() ? -1f : 1f, -1.2f));
             }
 
             for (int i = droplets.Count - 1; i >= 0; i--)
@@ -243,8 +244,15 @@ namespace Eternia.Content.UI
             }
         }
 
+        // The drop's centre column, and where the runs down its front start (art pixels).
+        private const int Centre = (DropWidth - 1) / 2;
+        private const int RunColumn = 1;
+        private const int RunTop = 9;
+        private const int ReadyRunColumn = DropWidth - 2;
+        private const int ReadyRunTop = 8;
+
         // How far down its front the blood runs, in art pixels: further the fuller it is.
-        private static int RunLength(float fill) => 3 + (int)(5f * fill);
+        private static int RunLength(float fill) => 2 + (int)(3f * fill);
 
         // A heartbeat: two swells a second (lub-dub) -- a swell of light, never a flash.
         private static float Heartbeat(float time)
@@ -304,7 +312,7 @@ namespace Eternia.Content.UI
             }
 
             Vector2 anchor = new Vector2(anchorX, head.Y - DropPixelsTall / 2f);
-            anchor = EterniaUI.ClampWorldAnchored(anchor, -ClusterLeft, -10, ClusterLeft + ClusterRight, 100);
+            anchor = EterniaUI.ClampWorldAnchored(anchor, -ClusterLeft, -10, ClusterLeft + ClusterRight, 92);
 
             int x = (int)anchor.X - DropPixelsWide / 2;
             int y = (int)anchor.Y;
@@ -318,7 +326,8 @@ namespace Eternia.Content.UI
             Color lit = Color.Lerp(blood, Bright, 0.3f * beat);
             Color rim = ready ? Color.Lerp(Rim, Bright, 0.3f + 0.35f * beat) : Rim;
 
-            // The drops round it.
+            // The drops round it. So small, they are mostly rim: a rim halfway to the blood keeps them
+            // reading as blood, not as dark specks.
             for (int i = 0; i < Splashes.Length; i++)
             {
                 if (splashAge[i] < 0)
@@ -328,7 +337,7 @@ namespace Eternia.Content.UI
 
                 var s = Splashes[i];
                 Color landed = splashAge[i] < 10 ? Color.Lerp(Glint, lit, splashAge[i] / 10f) : lit;
-                DrawDrop(spriteBatch, pixel, x + s.Left * ArtPixel, y + s.Top * ArtPixel, s.Width, s.Height, 1f, landed, rim, false, time);
+                DrawDrop(spriteBatch, pixel, x + s.Left * ArtPixel, y + s.Top * ArtPixel, s.Width, s.Height, 1f, landed, Color.Lerp(landed, rim, 0.5f), false, time);
             }
 
             // The drop.
@@ -337,25 +346,25 @@ namespace Eternia.Content.UI
             // The notch at the cost, on its right.
             int innerRows = DropHeight - 2;
             int notchRow = 1 + (int)(innerRows * (1f - cost / (float)CrimsonTrailPlayer.MaxCrimsonTrail));
-            int notchX = x + ((DropWidth - 1) / 2 + Half(notchRow, DropWidth, DropHeight) + 2) * ArtPixel;
+            int notchX = x + (Centre + Half(notchRow, DropWidth, DropHeight) + 2) * ArtPixel;
             Color notch = ready ? Color.Lerp(ReadyNotch, Color.White, 0.3f * beat) : Notch * 0.8f;
-            spriteBatch.Draw(pixel, new Rectangle(notchX, y + notchRow * ArtPixel, 3 * ArtPixel, ArtPixel), notch);
+            spriteBatch.Draw(pixel, new Rectangle(notchX, y + notchRow * ArtPixel, 2 * ArtPixel, ArtPixel), notch);
 
             // From 35 it runs down its front; payable, a second run.
             if (trail >= 35)
             {
-                Run(spriteBatch, pixel, x + 2 * ArtPixel, y + 15 * ArtPixel, RunLength(shown), Color.Lerp(lit, Deep, 0.3f));
+                Run(spriteBatch, pixel, x + RunColumn * ArtPixel, y + RunTop * ArtPixel, RunLength(shown), Color.Lerp(lit, Deep, 0.3f));
             }
 
             if (ready)
             {
-                Run(spriteBatch, pixel, x + 11 * ArtPixel, y + 14 * ArtPixel, 6, lit);
+                Run(spriteBatch, pixel, x + ReadyRunColumn * ArtPixel, y + ReadyRunTop * ArtPixel, 4, lit);
             }
 
             // Full: it spills over the tip.
             if (full)
             {
-                foreach ((int cx, int cy) in new[] { (6, -1), (8, -1), (5, 0), (9, 0) })
+                foreach ((int cx, int cy) in new[] { (Centre - 1, -1), (Centre + 1, -1), (Centre - 2, 0), (Centre + 2, 0) })
                 {
                     spriteBatch.Draw(pixel, new Rectangle(x + cx * ArtPixel, y + cy * ArtPixel, ArtPixel, ArtPixel), lit);
                 }
@@ -370,22 +379,22 @@ namespace Eternia.Content.UI
                 spriteBatch.Draw(pixel, new Rectangle(px, py, ArtPixel, ArtPixel), lit * fade);
             }
 
-            // Under it: the number, and the tag only when the key is unbound.
-            int underY = y + DropPixelsTall + 6;
+            // Under it: the number (big enough to read at a glance: 0.42 was too small, the owner on
+            int underY = y + DropPixelsTall + 4;
             Color numberColor = ready ? Color.Lerp(Bright, Color.White, 0.25f + 0.25f * beat) : EterniaUI.MutedText;
 
             EterniaUI.DrawCenteredText(
                 spriteBatch,
                 full ? "MAX" : trail.ToString(),
-                new Rectangle(x - 20, underY, DropPixelsWide + 40, 14),
+                new Rectangle(x - 30, underY, DropPixelsWide + 60, 18),
                 numberColor,
-                0.5f);
+                0.7f);
 
             if (unbound)
             {
                 EterniaUI.DrawPill(
                     spriteBatch,
-                    new Rectangle(x + DropPixelsWide / 2 - 34, underY + 16, 68, 18),
+                    new Rectangle(x + DropPixelsWide / 2 - 34, underY + 22, 68, 18),
                     "SET KEY",
                     Bright,
                     0.42f);

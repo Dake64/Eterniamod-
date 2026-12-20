@@ -130,7 +130,7 @@ namespace Eternia.Content.UI
 
             // The name over the player: it rises as it fades, and grows with the gate. Clamped
             // like every over-the-player readout, so a player at the top edge still reads it.
-            Vector2 anchor = player.MountedCenter - Main.screenPosition;
+            Vector2 anchor = EterniaUI.OverPlayer(player);
             anchor = EterniaUI.ClampWorldAnchored(anchor, -200, -184, 400, 116);
             float rise = 24f * elapsed;
             float alpha = life < 0.3f ? life / 0.3f : 1f;

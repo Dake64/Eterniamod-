@@ -30,6 +30,10 @@ namespace Eternia.Content.NPCs
     //   3. reads where your soul is LEANING. Promotion is decided by whichever affinity you fed
     //      most, and nothing else in the game tells you which subclass you are heading toward.
     //      He does. Without him that is hidden information you only discover at the Wall of Flesh.
+    //
+    // [AutoloadHead] loads EternalNPC_Head.png as its head: the icon on the map, the minimap and
+    // the housing menu. Without it the Eternal never showed on the map (the owner, 2026-12-20).
+    [AutoloadHead]
     public class EternalNPC : ModNPC
     {
         private const string ShopName = "Shop";

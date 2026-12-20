@@ -8,6 +8,11 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P2 · El Eterno no salía en el minimapa (2026-12-20, captura del dueño).** **RESUELTO en el
+  código el mismo día (guardado con los indicadores; compila; sin mirar en el juego).** `EternalNPC_Head.png` existía,
+  pero a la clase le faltaba `[AutoloadHead]` (nunca lo tuvo), así que tModLoader no cargaba su
+  cabeza: ni mapa, ni minimapa, ni menú de casas. Añadido; `EternalNPCSourceSmokeTest` lo exige.
+  Mirar: su cabeza en el minimapa y en el mapa grande, y en el menú de casas.
 - **P2 · La gota del Crimson Trail (2026-12-19), sin jugar.** Un Espadachín (Alma de Guerrero +
   subclase Swordsman). Mirar:
   - Al lado izquierdo del personaje, a la altura de la cabeza, una gota vacía con un "0" debajo.
@@ -25,6 +30,17 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     el mismo día: se coloca donde está de verdad el personaje (`EterniaUI.WorldToUI`, que pasa por
     el zoom y la escala de interfaz) y, si a la izquierda no cabe, se va a la derecha. Volver a
     mirarlo con la escala de interfaz y el zoom que usa el dueño.
+  - Segunda prueba del dueño (2026-12-20, captura en MAX): ya salía al lado, pero "quítala o hazla
+    más pequeña, siento que no queda bien": casi tan alta como el personaje y con cinco gotas grandes
+    alrededor. **Achicada el mismo día (guardada con los indicadores; compila):** la gota pasa
+    de 15x21 a 9x13 píxeles de arte (de 30x42 a 18x26 en pantalla), las de alrededor de 5x7-9x13 a
+    3x4-5x8, con 3 píxeles de aire entre ellas y un borde más claro para que no parezcan motitas
+    negras; el número más chico. Muestra antes/ahora enseñada al dueño. Si aun así no le gusta, la
+    otra salida que dio él es quitarla.
+  - Tercera mirada (2026-12-20, 14:32, con el mod rearmado): "ya se ve mejor solo que siento que el
+    porcentaje se ve pequeño". El número (y MAX) pasa de escala 0,42 a 0,7 (guardado; compila).
+    El dueño, al verlo: "bien ya quedó" (2026-12-20): **el aspecto de la gota queda aprobado.** Falta
+    lo demás de esta lista (llenarla, la Q, Merciless y Hemorrhagic Frenzy, el borde de la pantalla).
 
 - **P2 · Los indicadores que siguen al personaje se desplazan con la escala de interfaz o el zoom
   (2026-12-19).** En la captura del dueño, el número del Combo salía bastante a la derecha del
@@ -34,8 +50,23 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   `EterniaUI.DrawFloatingResourceBar`, FighterCombo, GateOpening, GuardianBastion (2), Gunslinger,
   InfinityOverflow (2), LimitBreak. Arreglo: usar `EterniaUI.WorldToUI` (ya existe; hoy solo lo usa
   la gota del Crimson Trail). Falta el sí del dueño.
+  **RESUELTO en el código (2026-12-20; compila; sin mirar en el juego).** El dueño: "si hazlos".
+  Eran 19 sitios en 15 archivos (también EnergyHeat, StunnerCharge y Virtuoso). Los que se anclan
+  arriba del personaje usan `EterniaUI.WorldToUI(player.Top)`; los que se anclan al centro, el
+  ayudante nuevo `EterniaUI.OverPlayer(player)`, que convierte lo alto de la cabeza y conserva los
+  mismos píxeles bajo ella, así el indicador no se mete en la cabeza con el zoom. Al 100 % todo queda
+  donde estaba. `OverlayClampSourceSmokeTest` ahora prohíbe `- Main.screenPosition` en
+  `Content/UI` (salvo dentro de `WorldToUI`). Falta que el dueño lo mire: con el Combo del
+  Guerrero (u otra subclase con indicador encima), en Ajustes la escala de interfaz a 150 % y luego el zoom al
+  máximo; el indicador debe quedar justo encima de la cabeza (ni lejos ni encima de ella), también
+  caminando hacia un borde de la pantalla; y al 100 %/100 % donde estaba antes.
 
-- **P1 · La entrada de cada forma del Prototype-01 (D-071), sin jugar (2026-12-19).** Primera
+- **P1 · La entrada de cada forma del Prototype-01 (D-071), sin jugar (2026-12-19).** Segunda
+  mirada del dueño (2026-12-20, 14:14, Guerrero): "no se ve diferente, no se siente amenazadora". El
+  juego cargó el `Mods\ETERNIA.tmod` armado el 2026-12-19 a las 18:41, ANTES de la entrada rehecha
+  (su ETERNIA.dll no tiene `bladeGround`, `BuriedGrip` ni `DrawGiantSword`): vio la vieja. Hay que
+  volver a armar el mod (Build + Reload, o `dotnet build` con el juego cerrado) y mirarla otra vez.
+  Primera
   prueba del dueño (2026-12-19, Guerrero): "no me aparece". El juego tenía el código (compilado
   18:16-18:28) y el registro no muestra errores; leyendo el código no salió el fallo. Sospecha: que
   el jefe saliera sin invocador (HEROsMod o un comando), y entonces sale sin forma y sin entrada.

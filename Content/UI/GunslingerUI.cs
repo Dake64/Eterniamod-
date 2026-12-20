@@ -54,7 +54,7 @@ namespace Eternia.Content.UI
             var skill = player.GetModPlayer<SkillPlayer>();
             int tier = MechanicTier.Current();
 
-            Vector2 drawPos = player.Top - Main.screenPosition + new Vector2(-45, -40);
+            Vector2 drawPos = EterniaUI.WorldToUI(player.Top) + new Vector2(-45, -40);
             drawPos = EterniaUI.ClampWorldAnchored(drawPos, -22, -64, 114, 78);
 
             // Six bullets: Dead Eye's key, filling back as it rests (all six lit when it is ready).

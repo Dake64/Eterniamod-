@@ -262,8 +262,21 @@ namespace Eternia.Content.UI
             return Vector2.Transform(world - Main.screenPosition, Main.GameViewMatrix.TransformationMatrix) / Main.UIScale;
         }
 
+        // Where a readout over a player anchors, in UI pixels: what `player.MountedCenter -
+        // Main.screenPosition` gave at 100% zoom and interface scale. It is worked out from the top
+        // of the head (MountedCenter is 21 px under it), so a readout set to clear the head still
+        // clears it by the same pixels when the game is zoomed in and the body is bigger on screen:
+        // the readouts keep their own size (2026-12-20, the other 15 overlays).
+        public static Vector2 OverPlayer(Player player)
+        {
+            Vector2 head = new Vector2(0f, HeadAboveCentre);
+            return WorldToUI(player.MountedCenter - head) + head;
+        }
+
+        private const float HeadAboveCentre = 21f;
+
         // Shifts a player-anchored overlay so its full bounding box stays on
-        // screen. `anchor` is the overlay draw position (player.Top - screen +
+        // screen. `anchor` is the overlay draw position (WorldToUI(player.Top) +
         // offset); offsetLeft/offsetTop/width/height describe the overlay content
         // bounds relative to that anchor (pills above the bar use a negative top).
         public static Vector2 ClampWorldAnchored(
@@ -1395,7 +1408,7 @@ namespace Eternia.Content.UI
 
             int rowW = (int)lw + 6 + trueW + 6 + (int)sw;
 
-            Vector2 anchor = player.Top - Main.screenPosition + new Vector2(0f, -52f);
+            Vector2 anchor = WorldToUI(player.Top) + new Vector2(0f, -52f);
             anchor = ClampWorldAnchored(anchor, -rowW / 2, -8, rowW, 20);
 
             int startX = (int)anchor.X - rowW / 2;

@@ -17,6 +17,17 @@ if ($npc -notmatch "GiveEmptySoul") {
     throw "The Eternal must still hand out the Empty Soul -- it is the entry point to everything."
 }
 
+# --- Its head on the map ------------------------------------------------------
+# A town NPC's map, minimap and housing icon is only loaded with [AutoloadHead]; without it the
+# Eternal never showed on the minimap (the owner, 2026-12-20), though EternalNPC_Head.png existed.
+
+if ($npc -notmatch "\[AutoloadHead\]\s*(//[^\n]*\s*)*public class EternalNPC : ModNPC") {
+    throw "EternalNPC must carry [AutoloadHead] so its head shows on the map and in the housing menu."
+}
+if (-not (Test-Path (Join-Path $repoRoot "Content\NPCs\EternalNPC_Head.png"))) {
+    throw "The Eternal's head icon (Content\NPCs\EternalNPC_Head.png) is missing."
+}
+
 # --- A SHOP, stocked for the soul you actually carry -------------------------
 
 if ($npc -notmatch "public override void AddShops\(\)" -or $npc -notmatch "NPCShop") {

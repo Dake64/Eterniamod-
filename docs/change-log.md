@@ -17,6 +17,37 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-20 - La gota del Crimson Trail, más pequeña; el Eterno, en el minimapa
+
+- Objetivo: el dueño, con capturas: la gota en MAX "quítala o hazla más pequeña, siento que no queda
+  bien"; luego "el porcentaje se ve pequeño"; luego "bien ya quedó". Y "el eternal no sale su cabeza
+  en el mini mapa".
+- Archivos: `Content/UI/CrimsonTrailUI.cs`, `tests/CrimsonTrailSourceSmokeTest.ps1`,
+  `Content/NPCs/EternalNPC.cs`, `tests/EternalNPCSourceSmokeTest.ps1`.
+- Cambios: la gota pasa de 15x21 a 9x13 píxeles de arte; las cinco de alrededor, de 5x7-9x13 a
+  3x4-5x8, con 3 píxeles de aire y un borde a medio camino de la sangre; chorros, goteo y derrame
+  medidos desde el centro de la gota (`Centre`, `RunColumn`...); el número a escala 0,7 (era 0,5;
+  0,42 un rato). El Eterno lleva `[AutoloadHead]`: su `_Head.png` existía pero nunca se cargaba
+  (sin icono en el mapa, el minimapa ni el menú de casas desde siempre).
+- Verificación: compila; las dos pruebas lo exigen (con el código viejo fallan). El dueño vio la gota
+  y la aprobó; el minimapa, sin mirar.
+- Lección: el dueño dijo que la entrada del Prototype "no se ve diferente": su juego corría el
+  `.tmod` del día anterior. Mirar la hora de `Mods\ETERNIA.tmod` antes de rediseñar nada.
+## 2026-12-20 - Los indicadores sobre el personaje, en su sitio con zoom y escala de interfaz
+
+- Objetivo: el dueño, "si hazlos" (a: "¿arreglo los otros 15 indicadores que se descolocan con el
+  zoom?"). La gota del Crimson Trail ya se había arreglado con `EterniaUI.WorldToUI`.
+- Archivos: `Content/UI/EterniaUI.cs` (nuevo `OverPlayer`; la barra flotante), AdvancedSummoner,
+  ArcherFocus, Berserker, CursedCorruption, ElementalAttunement, EnergyHeat, FighterCombo,
+  GateOpening, GuardianBastion, Gunslinger, InfinityOverflow, LimitBreak, StunnerCharge y Virtuoso
+  (`Content/UI/*UI.cs`), `tests/OverlayClampSourceSmokeTest.ps1`.
+- Cambios: 19 sitios dejaban de usar `mundo - Main.screenPosition` (acierta solo con zoom e
+  interfaz al 100 %; con otra escala el indicador se iba lejos del personaje). Los anclados arriba
+  usan `WorldToUI(player.Top)`; los anclados al centro, `OverPlayer(player)`: convierte lo alto de
+  la cabeza (`MountedCenter` - 21, comprobado en `tModLoader.dll`) y suma 21 en píxeles de
+  interfaz, para que con zoom el indicador no se meta en la cabeza. Al 100 % no se mueve nada.
+- Verificación: compila; la prueba prohíbe `- Main.screenPosition` en `Content/UI` salvo en
+  `WorldToUI` (con el código viejo fallaba). Sin mirar en el juego.
 ## 2026-12-19 - El Crimson Trail es una gota de sangre
 
 - Objetivo: el dueño: "que el crimsom trail no solo sea una barra que tal si lo hacemos algo mas
