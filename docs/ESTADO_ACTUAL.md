@@ -185,9 +185,12 @@
 | Vortex Ripper | clic derecho: las balas se paran (9) y salen juntas al cursor | `Ranger/Guns/VortexLance.cs` |
 | Molten Lash | mantener: anillo de fuego; soltar: latigazo largo que incendia el suelo | `Projectiles/Summoner/MoltenRing.cs` |
 
-Lo siguiente: las demás por familias (el dueño, 2026-12-24: "si, guarda el commit y sigue con las demas
-armas"), preguntando antes de cada commit; luego las 48 armaduras. Falta que el dueño las juegue (pasos en
-`PENDIENTES_Y_RIESGOS.md`).
+**Y las 18 espadas que faltaban (2026-12-24), SIN JUGAR:** ninguna de las 21 comparte ya el combo; qué hace
+cada una, en `identidad-armas.md`, sección 5. Compila y pasan las 218 pruebas.
+
+Lo siguiente: **los puños (12)** y después escudos, bastones, magia, arcos, armas de fuego, prototipos, energía,
+látigos y criaturas (el dueño, 2026-12-24: "sigue con las demas armas"), preguntando antes de cada commit;
+luego las 48 armaduras. Falta que el dueño las juegue (pasos en `PENDIENTES_Y_RIESGOS.md`).
 Se miraron en un banco de pruebas fuera del juego (compila los `.cs` reales y los reproduce tick a tick):
 vive en la carpeta temporal; falta decidir si pasa a `tools/`.
 

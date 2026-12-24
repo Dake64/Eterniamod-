@@ -1,34 +1,62 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Corruption / Crimson (Eater of Worlds / Brain of Cthulhu) tier -- FAST
-    // identity. A jagged evil blade: modest damage, quick swings and a high Bleed
-    // chance. Crafts from either world-evil's bar + scale so both worlds get it.
-    public class CorruptorsRipper : ModItem, IBleedWeapon, IHeldSwing
+    // Corruption / Crimson (Eater of Worlds / Brain of Cthulhu) tier -- HELD BACKWARD (D-077, 2026-12-24;
+    // Projectiles.Warrior.Moves.BackhandCut): low, close and fast, a rising cut and a stab that spits
+    // cursed fire. The right click leaves its maw in the ground (CorruptMaw), a trap; MostMaws at once.
+    // Crafts from either world-evil's bar + scale so both worlds get it.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the two strokes and setting maws under a foe.
+    public class CorruptorsRipper : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // CURSED MAW, three jets of cursed fire in a fan.
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1.3f;
+        // The two strokes and the stab's fire, as shares of the damage and the use time.
+        public const float CutDamage = 0.9f;
+        public const float CutTime = 0.85f;
+        public const float StabDamage = 1.0f;
+        public const float StabTime = 1.05f;
+        public const float FireShare = 0.3f;
 
-        public float FinisherTime => 1.4f;
+        // Setting a maw takes this long; it bites this hard, and waits this many ticks.
+        public const float MawDamage = 2.2f;
+        public const float MawTime = 1.5f;
+        public const int MostMaws = 2;
+        public const int MawTicks = 900;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.35f;
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MostMaws);
 
         public Color SwingColor => new Color(175, 255, 90);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<CursedMaw>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+        private MoveCombo round;
+        private float pace = 1f;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+
+        // The pace is taken as the use begins.
+        public override float UseSpeedMultiplier(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && player.itemAnimation <= 0)
+            {
+                pace = player.altFunctionUse == 2 ? MawTime : round.Peek(2) == 0 ? CutTime : StabTime;
+            }
+
+            return 1f / pace;
+        }
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            int kind = right ? BackhandCut.Plant : round.Take(2, player.itemAnimationMax);
+            HeldMove.Spawn<BackhandCut>(player, item, aim, (int)(damage * (kind == 0 ? CutDamage : kind == 1 ? StabDamage : 1f) + 0.5f), knockback, kind);
+        }
 
         public int BleedChance => 22;
 
@@ -40,7 +68,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 64;
             Item.height = 64;
             Item.damage = 16;

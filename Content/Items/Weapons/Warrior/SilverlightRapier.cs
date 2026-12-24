@@ -5,30 +5,70 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Silver tier -- FAST identity. A light rapier: little damage per hit, but the
-    // quickest swing of its tier and a very high Bleed chance, so it keeps the wound
-    // open (and feeds the Swordsman's Crimson Trail) faster than anything here.
-    public class SilverlightRapier : ModItem, IBleedWeapon, IHeldSwing
+    // Silver tier -- IT NEVER CUTS (D-077, 2026-12-24; Projectiles.Warrior.Moves.SilverStitch): three
+    // straight thrusts and a lunge that shoots a needle of light on. The right click passes through the
+    // foe to stand behind it, untouchable for as long as it takes, once every PassTicks. A very high
+    // Bleed chance: it opens the wound faster than anything here.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the round of four and the pass.
+    public class SilverlightRapier : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // FLECHE, a needle of light shot on from the point.
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1.2f;
+        public const int Stitches = 4;
 
-        public float FinisherTime => 1.4f;
+        // A thrust, the lunge (and its needle) and the pass, as shares of the damage and the use time.
+        public const float ThrustDamage = 0.8f;
+        public const float ThrustTime = 0.8f;
+        public const float LungeDamage = 1.3f;
+        public const float LungeTime = 1.4f;
+        public const float NeedleShare = 0.3f;
+        public const float PassDamage = 1.5f;
+        public const float PassTime = 1.5f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        // Ticks from one pass to the next, and how many of them nothing can touch the swordsman.
+        public const int PassTicks = 90;
+        public const int PassSafe = 14;
 
         public Color SwingColor => new Color(250, 215, 230);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<Fleche>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+        private MoveCombo round;
+        private float pace = 1f;
+        private uint passAt;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanUseItem(Player player) =>
+            player.altFunctionUse != 2 || player.whoAmI != Main.myPlayer || Main.GameUpdateCount >= passAt;
+
+        // The pass throws no slash.
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+
+        // The pace is taken as the use begins.
+        public override float UseSpeedMultiplier(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && player.itemAnimation <= 0)
+            {
+                pace = player.altFunctionUse == 2 ? PassTime : round.Peek(Stitches) == SilverStitch.Lunge ? LungeTime : ThrustTime;
+            }
+
+            return 1f / pace;
+        }
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            if (right)
+            {
+                passAt = Main.GameUpdateCount + PassTicks;
+                player.SetImmuneTimeForAllTypes(System.Math.Max(player.immuneTime, PassSafe));
+                HeldMove.Spawn<SilverStitch>(player, item, aim, (int)(damage * PassDamage + 0.5f), knockback, SilverStitch.Pass);
+                return;
+            }
+
+            int step = round.Take(Stitches, player.itemAnimationMax);
+            HeldMove.Spawn<SilverStitch>(player, item, aim, (int)(damage * (step == SilverStitch.Lunge ? LungeDamage : ThrustDamage) + 0.5f), knockback, step);
+        }
 
         public int BleedChance => 24;
 
@@ -44,7 +84,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 52;
             Item.height = 52;
             Item.damage = 10;

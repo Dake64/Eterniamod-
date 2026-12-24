@@ -12,6 +12,27 @@ $ErrorActionPreference = "Stop"
 #   Vortex Ripper          stasis: rounds hang in the air and leave together
 #   Molten Lash            held, a ring of fire; let go, one long lash
 #
+# Then family by family. The swords (2026-12-24; docs/identidad-armas.md says what each does):
+#
+#   Training Blade         the third stroke lifts, shoves or pins by the aim
+#   Serrated Iron Blade    held, it saws, and tears what it sawed when it lets go
+#   Silverlight Rapier     stitches; the right click passes through the foe, untouchable
+#   Hunter's Warblade      folds and unfolds, short sword and long, a hook on the way
+#   Dread Reaver           reaps what is nearly dead
+#   Corruptor's Ripper     backhand; the right click sets a maw in the ground
+#   Thornrender            each cut plants a thorn, the right click makes them all bloom
+#   Revenite Cleaver       a heart in the blade: cut on its beat
+#   Molten Gutripper       held, it heats: red, orange, white, and past it, cold
+#   Soulforged Sabre       a guard that turns shots back
+#   Bloodletter Blade      pays blood for a longer blade
+#   Sanguine Cleaver       three steps on the shoulder, the last a guillotine
+#   Hallowed Bloodletter   three souls, three ways to fight
+#   Nullsteel Reaver       cuts where the cursor is, through a tear
+#   Soulforged Greatsaber  a trigger pulled as the blade bites
+#   Chlorophyte Hemoblade  thrown, it saws where the cursor is
+#   Titan's Gutcleaver     leaps and falls: the higher, the harder
+#   Crimson Requiem        comes apart into petals that follow the cursor
+#
 # The swords' damage is SwordDpsSourceSmokeTest's job and the rifle's GunDpsSourceSmokeTest's. Here: that
 # no gesture is shared, that the coins and the ring are paid for in time (the new move is never the
 # better damage by more than a tenth), and what makes each one work in multiplayer.
@@ -43,6 +64,35 @@ foreach ($f in $items) {
 }
 foreach ($f in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles\Warrior\Moves") -Filter *.cs) {
     if (-not $moveOf.ContainsKey($f.BaseName)) { throw "The move $($f.BaseName) belongs to no weapon." }
+}
+
+# --- what each sword's move promises (the swords, 2026-12-24) -------------------------------------------
+# A cursor is only ever its owner's: a move that reads it asks whose move it is, or stands on Follow.
+foreach ($f in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles\Warrior\Moves") -Filter *.cs) {
+    $c = Get-Content -Raw $f.FullName
+    if ($c -match 'Main\.MouseWorld' -and $c -notmatch 'Main\.myPlayer') { throw "$($f.BaseName) reads the cursor without asking whose move it is (D-038)." }
+}
+$W = 'Content\Items\Weapons'; $M = 'Content\Projectiles\Warrior\Moves'
+Pins (Src "$M\TitanDrop.cs") 'TitanDrop' @{
+    'GetModPlayer<TitanDropPlayer>()' = 'the fall is faster than the game lets anyone fall.'
+    'Owner.fallStart = ' = 'the fall never hurts the swordsman.'
+    'private float Fallen => Projectile.velocity.X;' = 'the server knows how far it fell: it throws the foes.'
+}
+$fall = Num (Src "Content\Players\TitanDropPlayer.cs") 'FallSpeed' 'TitanDropPlayer'
+if ($fall -gt 16) { throw "Falling $fall pixels a tick could go through a floor: one tile a tick at most." }
+if ((Src "$W\Warrior\NullsteelReaver.cs") -notmatch 'Collision\.CanHitLine\(player\.MountedCenter') { throw "The Nullsteel Reaver's tear opens only where its swordsman can see." }
+$ripper = Src "$W\Warrior\CorruptorsRipper.cs"
+if ((Num $ripper 'MostMaws' 'CorruptorsRipper') -gt 3) { throw "The Corruptor's Ripper sets a couple of maws, not a floor of them." }
+if ((Num (Src "$W\Warrior\Thornrender.cs") 'MostThorns' 'Thornrender') -gt 10) { throw "Thornrender's thorns have a limit." }
+Pins (Src "$M\TriggerCut.cs") 'TriggerCut' @{
+    'down && !wasDown' = 'the trigger must be pulled anew each time: holding it is not timing.'
+    'saber.Cells > 0' = 'a cell a shot.'
+}
+$bloody = Src "$W\Promotion\BloodletterBlade.cs"
+if ($bloody -match 'player\.Hurt\(') { throw "The Bloodletter's price is not a hit: Player.Hurt would make its swordsman untouchable (D-042)." }
+if ((Src "$W\Warrior\SilverlightRapier.cs") -notmatch 'SetImmuneTimeForAllTypes') { throw "The Silverlight Rapier's pass goes through a foe untouched." }
+foreach ($n in 'ReturnedShot', 'PlantedThorn', 'RevenantHeart', 'CorruptMaw') {
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Projectiles\Warrior\$n.cs"))) { throw "Missing $n, one of the swords' own things." }
 }
 
 # --- a move is started by its owner's client, once a use -----------------------------------------------

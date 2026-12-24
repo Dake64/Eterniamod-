@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Las 18 espadas que faltaban, cada una a su manera (D-077)
+
+El dueño: "si, guarda el commit y sigue con las demas armas". La muestra se guardó en `0f96e66`.
+
+- 18 movimientos nuevos en `Projectiles/Warrior/Moves` y cuatro cosas propias (`CorruptMaw`, `PlantedThorn`,
+  `RevenantHeart`, `ReturnedShot`), `MoveCombo` (rondas de golpes) y `TitanDropPlayer` (la caída).
+- La base (`HeldMove`) gana: el filo golpea también lo que barrió desde el tick anterior (una hoja rápida
+  se saltaba enemigos), `Reaches` (el efecto de un golpe ya no se pierde cuando la hoja recupera el tiempo),
+  botones mantenidos, lanzar enemigos (lo decide el servidor) y seguir el cursor por red.
+- Daño: la mejor forma de usar cada una queda entre 1,33 y 1,68 veces su vanilla (tope 1,7). Chlorophyte
+  Hemoblade, Titan's Gutcleaver y Crimson Requiem se miden por primera vez; la Hemoblade estaba en 1,78.
+- Pruebas que cambian porque cambió la regla: `HeldWeapons` (ninguna espada con el combo común), `SwordDps`
+  (cada forma de usarla, y que cargar rinda), `SwordChargeRequiem` (la guillotina sale de `ShoulderCleave`),
+  `WeaponMoves` (lo que promete cada una). `LocalizationContent` acepta el tooltip en bloque.
+- Verificación: compila y pasan las 218 pruebas; reproducidas tick a tick en el banco. **No probado dentro
+  del juego ni en multijugador.**
+
 ## 2026-12-24 - Siete armas con identidad propia (D-077)
 
 El dueño: "si, guarda el commit y empieza con las 7". Las de D-069 se guardaron en `95a276f`; la muestra

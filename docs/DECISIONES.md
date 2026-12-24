@@ -653,7 +653,9 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   puede detenerse (D-065 decía que una bala es solo dibujo), y lo que cambia de forma al moverse se
   dibuja por celdas (`ArtCells`), sin sprite. *Por qué:* el dueño: "quiero que cada arma no se sienta
   otra arma de la subclase si no que se sienta una identidad por arma"; sí a la muestra: "si, guarda el
-  commit y empieza con las 7".
+  commit y empieza con las 7". 2026-12-24: "sigue con las demas armas"; las 21 espadas ya no comparten
+  combo. La prueba de DPS cuenta la mejor forma de usar cada una (repetir el clic, cargar, gastar), y lo
+  que se carga o se siembra debe rendir más que solo pulsar (D-018).
 
 ## Técnica
 

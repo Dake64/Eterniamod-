@@ -5,29 +5,62 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Mechanical bosses tier -- BALANCED. Forged from Hallowed Bars and the three
-    // souls; good damage and a dependable bleed. The do-anything sword of hardmode.
-    public class HallowedBloodletter : ModItem, IBleedWeapon, IHeldSwing
+    // Mechanical bosses tier -- THREE SOULS (D-077, 2026-12-24; Projectiles.Warrior.Moves.SoulStance), those
+    // of the machines it is forged from: Might, wide heavy cuts; Sight, long thrusts; Fright, two
+    // blades spinning. The right click passes to the next with a Prism Star. It keeps the soul it was
+    // left with. Forged from Hallowed Bars and the three souls; a dependable bleed.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts each soul and the pass.
+    public class HallowedBloodletter : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // PRISM STAR, six pastel rays from where it lands.
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1.3f;
+        // Each soul's stroke, as shares of the damage and the use time; Fright's strikes twice.
+        public const float MightDamage = 1.35f;
+        public const float MightTime = 1.3f;
+        public const float SightDamage = 1.1f;
+        public const float SightTime = 0.85f;
+        public const float FrightDamage = 0.9f;
+        public const float FrightTime = 1.2f;
+        public const int FrightTurns = 2;
 
-        public float FinisherTime => 1.4f;
+        // Passing to the next soul: its cut, and the star it bursts in.
+        public const float PassDamage = 0.8f;
+        public const float PassTime = 1.2f;
+        public const float StarShare = 0.4f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        // How much further than the steel the light of Might and the beam of Sight reach.
+        public const float MightReach = 18f;
+        public const float SightReach = 44f;
 
         public Color SwingColor => new Color(255, 190, 225);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<PrismStar>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+        // The soul it fights with (the owner's client).
+        private int soul;
+        private bool other;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        // Only Might throws its slash: Sight reaches by itself, and Fright is all around.
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2 && soul == SoulStance.Might;
+
+        public override float UseSpeedMultiplier(Player player) => 1f / (player.altFunctionUse == 2 ? PassTime
+            : soul == SoulStance.Might ? MightTime : soul == SoulStance.Sight ? SightTime : FrightTime);
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            if (right)
+            {
+                soul = (soul + 1) % 3;
+                HeldMove.Spawn<SoulStance>(player, item, aim, (int)(damage * PassDamage + 0.5f), knockback, 20f + soul);
+                return;
+            }
+
+            float share = soul == SoulStance.Might ? MightDamage : soul == SoulStance.Sight ? SightDamage : FrightDamage;
+            HeldMove.Spawn<SoulStance>(player, item, aim, (int)(damage * share + 0.5f), knockback, soul + (other ? 10f : 0f));
+            other = !other;
+        }
 
         public int BleedChance => 16;
 
@@ -39,7 +72,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 60;
             Item.height = 60;
             Item.damage = 62;

@@ -1,41 +1,74 @@
 ﻿using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Bosses;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 using Microsoft.Xna.Framework;
 
 namespace Eternia.Content.Items.Weapons.Boss
 {
-    // Prototype-01's signature drop: a blade forged from its own Soul-tech. Each swing throws an
-    // energy crescent, echoing the sword module the machine fought you with.
-    public class SoulforgedSabre : ModItem, IHeldSwing
+    // Prototype-01's signature drop -- IT PLAYS THE SHOT BACK (D-077, 2026-12-24;
+    // Projectiles.Warrior.Moves.ParryCut): a foe's shot that meets the blade is turned at the cursor
+    // (ReturnedShot) and leaves a charge; the next cut spends it with 01's broken chain. The right
+    // click holds it in guard. Each cut still throws an energy crescent, echoing the sword module the
+    // machine fought you with.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the cuts; charges need a foe that shoots.
+    public class SoulforgedSabre : ModItem, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // SOUL CHAIN, 01's broken chain lashing out and back.
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1f;
+        // What the chain adds to a cut that spends a charge, and a shot sent back, of the damage.
+        public const float ChainShare = 0.5f;
+        public const float ReturnShare = 1.2f;
 
-        public float FinisherTime => 1.4f;
+        public const int MostCharges = 3;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        // The largest shot it can turn (pixels a side), and how long a guard lasts.
+        public const int TurnSize = 40;
+        public const int GuardTicks = 90;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(MostCharges);
 
         public Color SwingColor => new Color(180, 115, 255);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<SoulChain>(player, swing, player.MountedCenter, (int)(damage * FinisherExtra + 0.5f));
+        // The soul in the blade (its owner's client).
+        public int Charges { get; private set; }
+
+        private bool up;
+
+        public void Charge() => Charges = System.Math.Min(MostCharges, Charges + 1);
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            if (right)
+            {
+                HeldMove.Spawn<ParryCut>(player, item, aim, damage, knockback, ParryCut.Guard);
+                return;
+            }
+
+            float own = up ? 1f : 0f;
+            up = !up;
+
+            if (Charges > 0)
+            {
+                Charges--;
+                own += 10f;
+            }
+
+            HeldMove.Spawn<ParryCut>(player, item, aim, damage, knockback, own);
+        }
 
         public override void SetDefaults()
         {
             Item.damage = 30;
             Item.DamageType = DamageClass.Melee;
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 68;
             Item.height = 68;
             Item.useTime = 20;
@@ -59,6 +92,10 @@ namespace Eternia.Content.Items.Weapons.Boss
         {
             return player.GetModPlayer<SlashCadencePlayer>().TryFire();
         }
+
+        // The guard throws nothing.
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) =>
+            player.altFunctionUse != 2;
 
         public override void AddRecipes()
         {

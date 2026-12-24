@@ -5,29 +5,38 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Early pre-hardmode bleed sword: fast and jagged. Low per-hit but the fastest
-    // swing here, so it keeps bleed up better than anything at its tier.
-    public class SerratedIronBlade : ModItem, IBleedWeapon, IHeldSwing
+    // Iron tier -- THE SAW (D-077, 2026-12-24; Projectiles.Warrior.Moves.SawBite). A click cuts; held, the
+    // blade stays in the foe and saws, and letting go tears it out: the longer it sawed, the harder.
+    // Its teeth do not mind a little armour. The wound that does not close is the cut's and the tear's
+    // (SwordIdentityGlobalItem). tests/SwordDpsSourceSmokeTest.ps1 counts the clicks and every length of
+    // sawing.
+    public class SerratedIronBlade : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // SAW GRIND, a ring of teeth grinding four times (a tenth each).
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1f;
+        // A tooth every so many ticks, its share of the damage and the armour it goes through.
+        public const int SawTicks = 10;
+        public const float SawDamage = 0.5f;
+        public const int SawPierce = 6;
 
-        public float FinisherTime => 1.4f;
+        // The tear: nothing until it has sawed for a moment, then more every tick, up to a most.
+        public const int TearFrom = 15;
+        public const float TearPerTick = 0.045f;
+        public const float MostTear = 1.35f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        public static float Tear(int sawn) => MathHelper.Clamp((sawn - TearFrom) * TearPerTick, 0f, MostTear);
 
         public Color SwingColor => new Color(235, 95, 75);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<SawGrind>(player, swing, point, (int)(damage * FinisherExtra / SawGrind.Grinds + 0.5f));
+        private bool up;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            HeldMove.Spawn<SawBite>(player, item, aim, damage, knockback, up ? 1f : 0f);
+            up = !up;
+        }
 
         // Signature bleed chance (percent); tuned further by Bleed affinity.
         public int BleedChance => 16;
@@ -44,7 +53,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 52;
             Item.height = 52;
             Item.damage = 9;

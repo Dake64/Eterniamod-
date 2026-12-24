@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -52,6 +53,13 @@ namespace Eternia.Content.Projectiles.Held
         private bool started;
         private int stopped;
         private int behind;
+        private bool[] thrown;
+
+        // Where the blade was a tick ago: a fast one is felt all the way it came (Colliding).
+        private Vector2 wasHand;
+        private float wasAngle;
+        private float wasReach;
+        private int wasAge = -1;
 
         // ---- what a move says ----------------------------------------------------------------------
 
@@ -78,6 +86,18 @@ namespace Eternia.Content.Projectiles.Held
         // neither does the use, until the button is let go.
         protected virtual bool Waits => false;
 
+        // The button this move listens to while it goes on (None: it plays through): left or right. Its
+        // owner's client reads it, and every client knows whether it is still down (Pressed).
+        protected enum Button { None, Left, Right }
+
+        protected virtual Button Listens => Button.None;
+
+        protected bool Pressed { get; private set; }
+
+        // Where the blade throws a foe it reaches, or null for the blow's own knockback. Asked once a foe,
+        // by the side that moves NPCs (the server); never of a boss or of one that shrugs off knockback.
+        protected virtual Vector2? Throws(NPC target) => null;
+
         // Does this hit carry the sword's own bite (its on-hit identity)?
         protected virtual bool Bites(NPC target) => true;
 
@@ -91,9 +111,10 @@ namespace Eternia.Content.Projectiles.Held
 
         // ---- the base ------------------------------------------------------------------------------
 
-        public static int Spawn<T>(Player player, Item item, Vector2 aim, int damage, float knockback, float own = 0f) where T : HeldMove
+        // carry: a place, from the swordsman, for a move that strikes away from the hand (Projectile.velocity).
+        public static int Spawn<T>(Player player, Item item, Vector2 aim, int damage, float knockback, float own = 0f, Vector2 carry = default) where T : HeldMove
         {
-            return Projectile.NewProjectile(player.GetSource_ItemUse(item), player.MountedCenter, Vector2.Zero,
+            return Projectile.NewProjectile(player.GetSource_ItemUse(item), player.MountedCenter, carry,
                 ModContent.ProjectileType<T>(), Math.Max(1, damage), knockback, player.whoAmI,
                 own, Math.Max(1, player.itemAnimationMax), aim.ToRotation());
         }
@@ -139,6 +160,7 @@ namespace Eternia.Content.Projectiles.Held
                 Tint = owner.HeldItem.ModItem is IHeldSwing swing ? swing.SwingColor : Color.White;
                 Move();
                 Projectile.Center = Point;
+                Remember();
 
                 for (int i = 0; i < Projectile.oldPos.Length; i++)
                 {
@@ -148,7 +170,20 @@ namespace Eternia.Content.Projectiles.Held
                 Start();
             }
 
+            if (Listens != Button.None && Projectile.owner == Main.myPlayer)
+            {
+                bool down = (Listens == Button.Left ? owner.controlUseItem : owner.controlUseTile) && !owner.noItems && !owner.CCed;
+
+                if (down != Pressed)
+                {
+                    Pressed = down;
+                    Projectile.netUpdate = true;
+                }
+            }
+
+            Remember();
             Move();
+            ThrowFoes();
             Projectile.Center = Point;
             Projectile.rotation = Angle;
             Projectile.spriteDirection = Facing;
@@ -170,8 +205,11 @@ namespace Eternia.Content.Projectiles.Held
                 owner.itemAnimation = Math.Max(owner.itemAnimation, Math.Max(2, Duration - Age + 1));
                 owner.itemTime = owner.itemAnimation;
                 stopped = behind = 0;
+                wasAge = Age;
                 return;
             }
+
+            wasAge = Age;
 
             // stopped by a hit, then making the time up
             if (stopped > 0)
@@ -191,6 +229,51 @@ namespace Eternia.Content.Projectiles.Held
             }
         }
 
+        // The side that moves NPCs throws the foes the blade reaches (Throws), each once a move.
+        private void ThrowFoes()
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient || !Cuts)
+            {
+                return;
+            }
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.active || npc.friendly || npc.boss || npc.dontTakeDamage || npc.knockBackResist <= 0f ||
+                    (thrown != null && thrown[i]) || (Projectile.ownerHitCheck && !Owner.CanHit(npc)) || Colliding(Projectile.Hitbox, npc.Hitbox) == false)
+                {
+                    continue;
+                }
+
+                if (Throws(npc) is not Vector2 way)
+                {
+                    continue;
+                }
+
+                thrown ??= new bool[Main.maxNPCs];
+                thrown[i] = true;
+                npc.velocity = way * MathHelper.Clamp(npc.knockBackResist, 0.25f, 1f);
+                npc.netUpdate = true;
+            }
+        }
+
+        // Every foe can be struck again: a saw's next tooth, a spin's next turn.
+        protected void Again()
+        {
+            Array.Clear(Projectile.localNPCImmunity, 0, Projectile.localNPCImmunity.Length);
+
+            if (thrown != null)
+            {
+                Array.Clear(thrown, 0, thrown.Length);
+            }
+        }
+
+        public override void SendExtraAI(BinaryWriter writer) => writer.Write(Pressed);
+
+        public override void ReceiveExtraAI(BinaryReader reader) => Pressed = reader.ReadBoolean();
+
         // One blade at a time: the move before this one ends where this one begins.
         private void Last()
         {
@@ -207,8 +290,43 @@ namespace Eternia.Content.Projectiles.Held
 
         public override bool? CanDamage() => Cuts ? null : false;
 
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) =>
-            LineHits(targetHitbox, Hand, Point, Width * Projectile.scale);
+        private void Remember()
+        {
+            wasHand = Hand;
+            wasAngle = Angle;
+            wasReach = Reach;
+        }
+
+        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) => BladeHits(targetHitbox);
+
+        // The blade now, and where it passed since the last tick: a swing can turn half a circle in three
+        // ticks, and what stands between two of them is cut too.
+        protected bool BladeHits(Rectangle target)
+        {
+            float width = Width * Projectile.scale;
+
+            if (LineHits(target, Hand, Point, width))
+            {
+                return true;
+            }
+
+            float turned = MathHelper.WrapAngle(Angle - wasAngle);
+            int steps = (int)(Math.Abs(turned) / 0.22f);
+
+            for (int i = 1; i <= steps; i++)
+            {
+                float back = i / (steps + 1f);
+                Vector2 hand = Vector2.Lerp(Hand, wasHand, back);
+                Vector2 way = (Angle - turned * back).ToRotationVector2();
+
+                if (LineHits(target, hand, hand + way * MathHelper.Lerp(Reach, wasReach, back), width))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
 
         protected static bool LineHits(Rectangle target, Vector2 from, Vector2 to, float width)
         {
@@ -262,9 +380,77 @@ namespace Eternia.Content.Projectiles.Held
             return false;
         }
 
+        // A move that follows the cursor away from the hand: its owner's client says where it is wanted
+        // (Projectile.velocity, from the swordsman, no further than range), a few times a second.
+        protected Vector2 Wanted => Shoulder + Projectile.velocity;
+
+        protected void Follow(float range)
+        {
+            if (Projectile.owner != Main.myPlayer)
+            {
+                return;
+            }
+
+            Vector2 to = Main.MouseWorld - Shoulder;
+            float far = to.Length();
+            to = far > range ? to * (range / far) : to;
+
+            if (Vector2.DistanceSquared(to, sent) > 36f && Main.GameUpdateCount % 5 == 0)
+            {
+                sent = to;
+                Projectile.netUpdate = true;
+            }
+
+            Projectile.velocity = to;
+        }
+
+        private Vector2 sent;
+
+        protected static bool CircleHits(Rectangle target, Vector2 centre, float radius)
+        {
+            Vector2 nearest = Vector2.Clamp(centre, target.TopLeft(), target.BottomRight());
+            return Vector2.DistanceSquared(nearest, centre) <= radius * radius;
+        }
+
         // ---- drawing ---------------------------------------------------------------------------------
 
         protected static float EaseOut(float t) => 1f - (float)Math.Pow(1f - MathHelper.Clamp(t, 0f, 1f), 3);
+
+        // ---- poses, for a move to build on ---------------------------------------------------------
+
+        // How far the sword's own sprite reaches from the hand.
+        protected float SwordReach => Owner.HeldItem.width * 1.05f * Projectile.scale;
+
+        // A cut across the aim: a breath of wind-up, then from one angle to the other (radians from the
+        // aim, + clockwise as the player faces), over by `end`. hand: how far out the hand is.
+        protected void Cut(float from, float to, float windup = 0.16f, float end = 1f, float hand = 8f)
+        {
+            float swept = T < windup ? -0.07f * (float)Math.Sin(T / Math.Max(0.01f, windup) * MathHelper.Pi) : EaseOut(Span(windup, end));
+            Angle = Aim + Facing * MathHelper.Lerp(from, to, swept);
+            Hand = Shoulder + Angle.ToRotationVector2() * hand;
+            Reach = SwordReach;
+        }
+
+        // A thrust: drawn back until `windup`, in by `full`, kept there until `until`, let go. Returns how far
+        // out it is (-0.4 to 1). push: how far the hand goes; off: radians off the aim.
+        protected float Thrust(float windup, float full, float until, float push, float off = 0f)
+        {
+            float deep = T < windup ? -0.4f * (float)Math.Sin(Span(0f, windup) * MathHelper.PiOver2)
+                : T < full ? MathHelper.Lerp(-0.4f, 1f, EaseOut(Span(windup, full)))
+                : T < until ? 1f
+                : 1f - Span(until, 1f);
+
+            Angle = Aim + Facing * off;
+            Hand = Shoulder + Angle.ToRotationVector2() * (8f + deep * push);
+            Reach = SwordReach;
+            return deep;
+        }
+
+        // Is this the tick the move gets to that share of it (or that tick)? Once, even when the blade makes
+        // time up after a hit and jumps over it.
+        protected bool Reaches(float share) => ReachesTick((int)Math.Ceiling(Duration * share));
+
+        protected bool ReachesTick(int tick) => wasAge < tick && Age >= tick;
 
         // How far t is from one moment of the move to another, 0 to 1.
         protected float Span(float from, float to) => MathHelper.Clamp((T - from) / Math.Max(0.001f, to - from), 0f, 1f);
@@ -272,7 +458,8 @@ namespace Eternia.Content.Projectiles.Held
         // The sword's sprite, its hand on Hand, pointing along Angle. frame: which of its frames (-1: the
         // one its animation shows). hilt: only the bottom-left square of that many texture pixels -- the
         // grip and the guard -- for a sword whose blade is drawn some other way.
-        protected void DrawSword(Color light, int frame = -1, int hilt = 0, float opacity = 1f)
+        // slid: that many pixels further along the blade's way.
+        protected void DrawSword(Color light, int frame = -1, int hilt = 0, float opacity = 1f, float slid = 0f, float turned = 0f)
         {
             Item item = Owner.HeldItem;
             Texture2D texture = WeaponGlow.Sprite(item, out Rectangle source);
@@ -300,15 +487,26 @@ namespace Eternia.Content.Projectiles.Held
 
             float turn = Facing > 0 ? MathHelper.PiOver4 : MathHelper.PiOver4 * 3f;
             SpriteEffects effects = Facing > 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            Vector2 at = Hand - Main.screenPosition;
+            float angle = Angle + turned;
+            Vector2 at = Hand + angle.ToRotationVector2() * slid - Main.screenPosition;
 
-            Main.EntitySpriteDraw(texture, at, source, light * opacity, Angle + turn, grip, Projectile.scale, effects, 0);
+            Main.EntitySpriteDraw(texture, at, source, light * opacity, angle + turn, grip, Projectile.scale, effects, 0);
 
             Texture2D glow = WeaponGlow.For(item);
 
             if (glow != null)
             {
-                Main.EntitySpriteDraw(glow, at, source, Color.White * opacity, Angle + turn, grip, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(glow, at, source, Color.White * opacity, angle + turn, grip, Projectile.scale, effects, 0);
+            }
+        }
+
+        // The sword again in light: afterimages behind a cut (step radians apart), or a blade lit from within
+        // (one, on the blade itself).
+        protected void DrawGhosts(Color color, int count, float step, float opacity)
+        {
+            for (int i = count; i >= 1; i--)
+            {
+                DrawSword(new Color(color.R, color.G, color.B, 0), opacity: opacity * (1f - (i - 1f) / count), turned: -Facing * step * i);
             }
         }
     }

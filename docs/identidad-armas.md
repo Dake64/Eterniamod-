@@ -4,10 +4,11 @@ El dueño: "quiero que este mod se sienta diferente pero con la esencia del terr
 cada arma no se sienta otra arma de la subclase si no que se sienta una identidad por arma ... una
 idea con animes que hay o manwhas o otros videojuegos explota tu creatividad".
 
-**Estado (2026-12-24): aprobada la muestra de siete (D-077) y programada, sin jugar.** Quicksilver Fang,
-Bonewarden Sabre, Exsanguinator, Prospector's Gauntlets, Book of Collapse, Vortex Ripper y Molten Lash
-compilan y pasan las pruebas; lo que quedó en cada una lo dice el comentario de su clase. **Las otras 182
-armas y las 48 armaduras siguen siendo propuesta:** esperan a que el dueño juegue la muestra. La propuesta se ve animada, con los dibujos reales y un
+**Estado (2026-12-24): hechas la muestra de siete y las 21 espadas (D-077), sin jugar.** De la muestra:
+Quicksilver Fang, Bonewarden Sabre, Exsanguinator, Prospector's Gauntlets, Book of Collapse, Vortex Ripper y
+Molten Lash. Después, "sigue con las demas armas": las 18 espadas que faltaban. Lo que quedó en cada una lo
+dice el comentario de su clase. **Las otras 164 armas y las 48 armaduras siguen siendo propuesta**; siguen
+los puños. La propuesta se ve animada, con los dibujos reales y un
 buscador, en `docs/identidad-armas.html`. Sigue a `docs/estudio-armas.md` (D-069).
 
 ## 1. El fallo, medido en el código
@@ -66,7 +67,10 @@ siguen el cursor (hay que enviarlo por red).
 
 ## 5. Las 189 armas
 
-### Espadas (Guerrero)
+### Espadas (Guerrero) — HECHAS (2026-12-24), sin jugar
+
+Cambios al programarlas: el Titans Gutcleaver también salta desde el suelo; la Dread Reaver arrastra con
+cada tajo; el Silverlight Rapier vuelve a atravesar cada segundo y medio.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

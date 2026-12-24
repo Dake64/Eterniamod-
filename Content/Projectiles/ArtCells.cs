@@ -122,6 +122,52 @@ namespace Eternia.Content.Projectiles
             }
         }
 
+        // A band round a point, from one angle to another (either way round), asked cell by cell: shade
+        // gets how far along the band (0 to 1) and how far across (0 inner edge, 1 outer edge).
+        public static void Band(Vector2 centre, float inner, float outer, float from, float to, Func<float, float, Color> shade)
+        {
+            float turn = to - from;
+
+            if (outer <= inner || Math.Abs(turn) < 0.001f)
+            {
+                return;
+            }
+
+            int cx = Column(centre.X), cy = Row(centre.Y);
+            int around = (int)Math.Ceiling(outer / ArtPixel) + 1;
+            float whole = Math.Min(Math.Abs(turn), MathHelper.TwoPi);
+
+            for (int y = cy - around; y <= cy + around; y++)
+            {
+                for (int x = cx - around; x <= cx + around; x++)
+                {
+                    float dx = (x + 0.5f) * ArtPixel + Main.screenPosition.X - centre.X;
+                    float dy = (y + 0.5f) * ArtPixel + Main.screenPosition.Y - centre.Y;
+                    float square = dx * dx + dy * dy;
+
+                    if (square < inner * inner || square > outer * outer)
+                    {
+                        continue;
+                    }
+
+                    float past = ((float)Math.Atan2(dy, dx) - from) * Math.Sign(turn);
+                    past -= (float)Math.Floor(past / MathHelper.TwoPi) * MathHelper.TwoPi;
+
+                    if (past > whole)
+                    {
+                        continue;
+                    }
+
+                    Color color = shade(past / whole, ((float)Math.Sqrt(square) - inner) / (outer - inner));
+
+                    if (color != Color.Transparent)
+                    {
+                        cells[Key(x, y)] = color;
+                    }
+                }
+            }
+        }
+
         // Draws what was gathered: the outline (rim; none if it is transparent), the solid cells lit
         // by light, the glowing ones over them. opacity fades the whole.
         public static void End(Color light, Color rim, float opacity = 1f)

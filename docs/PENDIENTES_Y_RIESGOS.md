@@ -30,6 +30,31 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - En los tooltips salen las cifras (15 casillas, 3 monedas y +65 %, 9 balas) y no `{0}`.
   - **En multijugador (P1, nunca hecho):** que el otro jugador vea las formas, las balas quietas, las
     páginas y el anillo, y que el daño no salga doble.
+- **P1 · Las 18 espadas que faltaban (2026-12-24, D-077), sin jugar** (vistas en el banco). Con un Swordsman,
+  contra un muñeco y contra enemigos normales:
+  - **Training Blade**: tercer golpe apuntando arriba (levanta), al frente (empuja) y abajo (clava).
+  - **Serrated Iron Blade**: mantener = sierra; soltar = tirón. **Silverlight Rapier**: solo puntadas; clic
+    derecho = atravesar al enemigo sin recibir su golpe, y no más de una vez cada segundo y medio.
+  - **Hunter's Warblade**: clic derecho la pliega y la despliega. **Dread Reaver**: cada tajo acerca a los
+    enemigos (nunca a un jefe). **Corruptor's Ripper**: clic derecho deja unas fauces en el suelo (dos como
+    mucho); al pisarlas, muerden.
+  - **Thornrender**: seis tajos, seis espinas; clic derecho, florecen todas. **Revenite Cleaver**: un corazón
+    late sobre el jugador; un clic en cada latido = golpe fuerte y pulso más rápido. ¿Se entiende el ritmo?
+  - **Molten Gutripper**: mantener hasta que esté blanca y soltar: parte el suelo. **Soulforged Sabre**: contra
+    algo que dispare; cortar el disparo o mantener el clic derecho lo devuelve hacia el cursor.
+  - **Bloodletter Blade**: clic derecho quita un 5 % de vida y la hoja crece 8 segundos. **Sanguine Cleaver**:
+    mantener el clic derecho hasta el tercer aro y soltar: guillotina.
+  - **Hallowed Bloodletter**: clic derecho pasa de Fuerza a Vista y a Pavor. **Nullsteel Reaver**: con el cursor
+    lejos, la hoja sale por una grieta allí; no a través de una pared.
+  - **Soulforged Greatsaber**: clic derecho justo al impactar = estallido; las celdas se ven en la guarda.
+    **Que ese clic no abra cofres ni puertas.** **Chlorophyte Hemoblade**: mantener y mover el cursor; soltar.
+  - **Titan's Gutcleaver**: clic derecho desde el suelo y desde muy alto: cráter mayor y **sin daño de
+    caída**; probar sobre plataformas, en agua y con montura. **Crimson Requiem**: mantener el clic derecho,
+    pasear los pétalos y soltar. Su tajo normal pega algo menos que antes, porque ahora se cuentan sus marcas.
+  - **En multijugador:** devolver un disparo (que no quede el original en la otra pantalla), las fauces, las
+    espinas, la caída y las que siguen el cursor (Hemoblade, pétalos).
+- **P3 · Sin uso desde las 18 espadas:** `SawGrind` (remate), `SanguineCharge` y el combo común
+  (`HeldSwing`): ninguna espada lo usa ya. Preguntar antes de borrarlos.
 - **P3 · El chasquido de los látigos cae antes de tiempo (visto 2026-12-24).** El destello y las espinas de
   la Thorn Lash salen a mitad del golpe (cuando suena, como vanilla), pero el látigo no está estirado del
   todo hasta los dos tercios (`Projectile.FillWhipControlPoints`, comprobado en el dll): el

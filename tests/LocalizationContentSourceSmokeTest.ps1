@@ -25,8 +25,9 @@ foreach ($path in $localizationPaths) {
         "TrainingWhip" = "Bond"
     }
 
+    # On any line of the tooltip: it may be one line or a block.
     foreach ($entry in $starterExpectations.GetEnumerator()) {
-        if ($content -notmatch "(?ms)\b$([regex]::Escape($entry.Key)):\s*\{[^}]*Tooltip:\s*[^`r`n]*$([regex]::Escape($entry.Value))") {
+        if ($content -notmatch "(?ms)\b$([regex]::Escape($entry.Key)):\s*\{[^}]*Tooltip:[^}]*$([regex]::Escape($entry.Value))") {
             throw "$path should explain that $($entry.Key) builds $($entry.Value)."
         }
     }

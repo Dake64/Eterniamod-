@@ -5,34 +5,33 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Chlorophyte tier -- FAST identity. A living, whirring blade: quick swings and
-    // a very high bleed chance that keeps the wound flowing between technique bursts.
-    public class ChlorophyteHemoblade : ModItem, IBleedWeapon, IHeldSwing
+    // Chlorophyte tier -- IT IS THROWN (D-077, 2026-12-24; Projectiles.Warrior.Moves.SpinningHemoblade): it
+    // spins out to the cursor and saws there for as long as the button is held, following it, and flies
+    // home when it is let go. Every BitesToBloom bites it sheds five petals that hunt. It never cuts
+    // from the hand, and throws no slash. A very high bleed chance.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts it held on a foe, petals included.
+    public class ChlorophyteHemoblade : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // BLOOM, five blood-veined petals that hunt (a fifth each).
-        // Not in the sword DPS test (no vanilla DPS pair at its tier): its combo adds nothing to one
-        // foe's damage a second -- FinisherDamage + FinisherExtra = FinisherTime -- only its shape.
-        public float FinisherDamage => 1f;
+        // A bite of the spinning blade every so many ticks, and each petal it sheds, of the damage.
+        public const float BiteDamage = 0.68f;
+        public const int BiteTicks = 10;
+        public const float PetalShare = 0.12f;
+        public const int BitesToBloom = 5;
 
-        public float FinisherTime => 1.4f;
-
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        // How far it goes (pixels), and the ticks a mere click keeps it out.
+        public const float Range = 384f;
+        public const int LeastFlight = 16;
 
         public Color SwingColor => new Color(125, 235, 105);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage)
-        {
-            for (int i = 0; i < LeafPetal.Petals; i++)
-            {
-                HeldFinisher.Spawn<LeafPetal>(player, swing, point, (int)(damage * FinisherExtra / LeafPetal.Petals + 0.5f), i);
-            }
-        }
+        public override bool CanShoot(Player player) => false;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right) =>
+            HeldMove.Spawn<SpinningHemoblade>(player, item, aim, (int)(damage * BiteDamage + 0.5f), knockback);
 
         public int BleedChance => 22;
 
@@ -44,7 +43,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 68;
             Item.height = 68;
             Item.damage = 64;

@@ -5,30 +5,65 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Solar Eclipse tier -- BALANCED. Reforged from a Broken Hero Sword into a
-    // bleed-hungry blade; strong all-round damage and a solid bleed. The Swordsman's
-    // answer to the Terra Blade.
-    public class CrimsonRequiem : ModItem, IBleedWeapon, IHeldSwing
+    // Solar Eclipse tier -- IT COMES APART (D-077, 2026-12-24; Projectiles.Warrior.Moves.PetalStorm): two
+    // cuts and a third that tolls; held, the right click dissolves the blade into a storm of petals of
+    // blood that follows the cursor, and letting go tolls the bell where it is and calls it back. Its
+    // marks (SwordIdentityGlobalItem: the fifth detonates) are laid by the cuts and by the storm alike.
+    // Reforged from a Broken Hero Sword: the Swordsman's answer to the Terra Blade.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the round and the storm, marks included.
+    public class CrimsonRequiem : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // REQUIEM TOLL, a crimson ring closing in and bursting.
-        // Not in the sword DPS test (no vanilla DPS pair at its tier): its combo adds nothing to one
-        // foe's damage a second -- FinisherDamage + FinisherExtra = FinisherTime -- only its shape.
-        public float FinisherDamage => 0.9f;
+        public const int Strokes = 3;
 
-        public float FinisherTime => 1.4f;
+        // The two cuts, the third and its bell, as shares of the damage and the use time.
+        public const float CutDamage = 0.8f;
+        public const float TollCutDamage = 0.8f;
+        public const float TollTime = 1.4f;
+        public const float TollShare = 0.4f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.5f;
+        // The storm: a strike every so many ticks, of the damage; how wide it is and how far it goes
+        // (pixels); the ticks a mere click keeps it out.
+        public const float StormDamage = 0.5f;
+        public const int StormTicks = 12;
+        public const float StormWide = 46f;
+        public const float StormRange = 400f;
+        public const int LeastStorm = 34;
 
         public Color SwingColor => new Color(240, 55, 85);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<RequiemToll>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+        private MoveCombo round;
+        private float pace = 1f;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+
+        // The pace is taken as the use begins.
+        public override float UseSpeedMultiplier(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && player.itemAnimation <= 0)
+            {
+                pace = player.altFunctionUse != 2 && round.Peek(Strokes) == PetalStorm.Toll ? TollTime : 1f;
+            }
+
+            return 1f / pace;
+        }
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            if (right)
+            {
+                HeldMove.Spawn<PetalStorm>(player, item, aim, (int)(damage * StormDamage + 0.5f), knockback, PetalStorm.Storm);
+                return;
+            }
+
+            int step = round.Take(Strokes, player.itemAnimationMax);
+            HeldMove.Spawn<PetalStorm>(player, item, aim, (int)(damage * (step == PetalStorm.Toll ? TollCutDamage : CutDamage) + 0.5f), knockback, step);
+        }
 
         public int BleedChance => 18;
 
@@ -40,7 +75,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 72;
             Item.height = 72;
             Item.damage = 92;

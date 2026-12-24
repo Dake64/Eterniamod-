@@ -272,7 +272,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
         {
             int crack = (int)Math.Ceiling(Taut * Duration);
 
-            if (Age == crack && gnaw == 0 && last > 1 && Projectile.localAI[1] == 0f)
+            if (ReachesTick(crack) && gnaw == 0 && last > 1 && Projectile.localAI[1] == 0f)
             {
                 Projectile.localAI[1] = 1f;
                 SoundEngine.PlaySound(SoundID.NPCHit2 with { Pitch = -0.25f, Volume = 0.8f }, Point);

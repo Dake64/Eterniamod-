@@ -5,30 +5,52 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Golem tier -- HEAVY identity. A titanic cleaver forged with Beetle Husks:
-    // crushing, slow hits and a low bleed chance. Peak Crimson Trail banking for the
-    // Swordsman's biggest executions.
-    public class TitansGutcleaver : ModItem, IBleedWeapon, IHeldSwing
+    // Golem tier -- THE TITAN'S FALL (D-077, 2026-12-24; Projectiles.Warrior.Moves.TitanDrop): on the ground
+    // it chops, breaking the ground ahead, and heaves back up, throwing what it lifts. The right click
+    // leaps and comes straight down behind the blade: the higher the fall, the harder and the wider it
+    // lands, and it does not hurt the swordsman (TitanDropPlayer). A titanic cleaver forged with Beetle
+    // Husks: slow, with a low bleed chance; its shockwave is still its on-hit (SwordIdentityGlobalItem).
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the chop and heave, and leaping and falling over and over.
+    public class TitansGutcleaver : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // RUNE QUAKE, four runes stamped ahead that break open at once.
-        // Not in the sword DPS test (no vanilla DPS pair at its tier): its combo adds nothing to one
-        // foe's damage a second -- FinisherDamage + FinisherExtra = FinisherTime -- only its shape.
-        public float FinisherDamage => 0.9f;
+        // The chop and the heave, and the quake of runes, as shares of the damage.
+        public const float StrokeDamage = 0.9f;
+        public const float QuakeShare = 0.35f;
 
-        public float FinisherTime => 1.4f;
+        // The leap (pixels a tick) and the fall: from this much, more for each tile fallen, to a most.
+        public const float LeapSpeed = 12f;
+        public const float FallFrom = 1.2f;
+        public const float FallPerTile = 0.12f;
+        public const float MostFall = 3.6f;
+        public const float MostCrater = 150f;
+        public const int LongestFall = 180;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.5f;
+        public static float FallDamage(float tiles) => System.Math.Min(MostFall, FallFrom + FallPerTile * tiles);
 
         public Color SwingColor => new Color(255, 190, 90);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<RuneQuake>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+        private bool heave;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            if (right)
+            {
+                heave = false;
+                HeldMove.Spawn<TitanDrop>(player, item, aim, damage, knockback, TitanDrop.Leap);
+                return;
+            }
+
+            HeldMove.Spawn<TitanDrop>(player, item, aim, (int)(damage * StrokeDamage + 0.5f), knockback, heave ? 1f : 0f);
+            heave = !heave;
+        }
 
         public int BleedChance => 12;
 
@@ -40,7 +62,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 80;
             Item.height = 80;
             Item.damage = 84;

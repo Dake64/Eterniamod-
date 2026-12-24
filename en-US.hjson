@@ -288,7 +288,11 @@ Mods: {
 
 			SoulforgedGreatsaber: {
 				DisplayName: Soulforged Greatsaber
-				Tooltip: The Hardmode evolution of the Sabre. Heavier swings, heavier crescents.
+				Tooltip:
+					'''
+					It has a trigger: right click just as the blade bites to set a soul cell off in the wound
+					{0} cells; every {1} cuts that land fill one again. A shot at nothing is wasted
+					'''
 			}
 
 			SoulstoneOre: {
@@ -398,12 +402,20 @@ Mods: {
 
 			ReveniteCleaver: {
 				DisplayName: Revenite Cleaver
-				Tooltip: The deepest wound you can open before Hardmode.
+				Tooltip:
+					'''
+					A heart beats in the blade. Cut on the beat and the blow is far heavier, and the heart beats faster
+					Miss it, or stop, and the heart calms down
+					'''
 			}
 
 			NullsteelReaver: {
 				DisplayName: Nullsteel Reaver
-				Tooltip: The densest wound Eternia's metal can open. The top of the ore ladder.
+				Tooltip:
+					'''
+					Close to your cursor, a sword
+					Far from it, the blade goes into a rift and cuts where you are pointing, wherever you can see
+					'''
 			}
 
 			NullsteelRepeater: {
@@ -498,7 +510,12 @@ Mods: {
 
 			SoulforgedSabre: {
 				DisplayName: Soulforged Sabre
-				Tooltip: Each swing throws an energy crescent. Forged from Prototype-01's own Soul-tech.
+				Tooltip:
+					'''
+					Cut an enemy shot and it flies back at your cursor; right click to hold a guard that turns them all
+					Each shot turned charges the blade: the next cuts throw a chain of soul ({0} at most)
+					Forged from Prototype-01's own Soul-tech
+					'''
 			}
 
 			BloodCurse: {
@@ -779,7 +796,11 @@ Mods: {
 
 			BloodletterBlade: {
 				DisplayName: Bloodletter Blade
-				Tooltip: ""
+				Tooltip:
+					'''
+					Two cuts, then a drawing cut that dashes through the foe
+					Right click to give it {0}% of your life: for {1} seconds the blade grows with your blood
+					'''
 			}
 
 			EnergySidearm: {
@@ -933,37 +954,66 @@ Mods: {
 
 			TrainingBlade: {
 				DisplayName: Training Blade
-				Tooltip: Starter Warrior weapon. Builds Momentum on melee hits.
+				Tooltip:
+					'''
+					Two cuts, then a third that goes by your aim
+					Aim up to lift the foe, ahead to shove it, down to pin it to the ground
+					Builds Momentum on melee hits
+					'''
 			}
 
 			SerratedIronBlade: {
 				DisplayName: Serrated Iron Blade
-				Tooltip: A fast, jagged blade. High chance to make foes bleed.
+				Tooltip:
+					'''
+					Hold the attack to keep the blade in the foe, sawing
+					Let go to tear it out: the longer it sawed, the worse the wound
+					'''
 			}
 
 			SilverlightRapier: {
 				DisplayName: Silverlight Rapier
-				Tooltip: A light, lightning-quick rapier. Bleeds fast, hits soft.
+				Tooltip:
+					'''
+					It never slashes: quick straight stitches, and a lunge after every three
+					Right click to pass through the foe untouched and come out behind it
+					'''
 			}
 
 			HuntersWarblade: {
 				DisplayName: Hunter's Warblade
-				Tooltip: A balanced sword that reliably draws blood.
+				Tooltip:
+					'''
+					A blade that folds: short and quick, or long, heavy and the one that throws its slash
+					Right click to change it, and the change strikes too, hooking the foe closer
+					'''
 			}
 
 			DreadReaver: {
 				DisplayName: Dread Reaver
-				Tooltip: A slow, brutal reaver. Big hits, little bleed - bank it for a technique.
+				Tooltip:
+					'''
+					It reaps toward you: each cut drags foes in
+					The third stroke is the harvest, twice as hard on a foe with little life left
+					'''
 			}
 
 			CorruptorsRipper: {
 				DisplayName: Corruptor's Ripper
-				Tooltip: A jagged evil blade. Quick swings and a deep, corrupting wound.
+				Tooltip:
+					'''
+					Held backhand: low, close cuts, and a stab that spits cursed flame
+					Right click to leave its jaws in the ground, open for whoever steps there ({0} at most)
+					'''
 			}
 
 			Thornrender: {
 				DisplayName: Thornrender
-				Tooltip: Bee-waxed and cruelly barbed. The deepest bleed of its tier.
+				Tooltip:
+					'''
+					Each cut plants a thorn in the foe, up to {0}
+					Right click to make them all bloom at once
+					'''
 			}
 
 			BonewardenSabre: {
@@ -977,7 +1027,11 @@ Mods: {
 
 			MoltenGutripper: {
 				DisplayName: Molten Gutripper
-				Tooltip: A heavy hellforged sword. Big hits and lasting wounds.
+				Tooltip:
+					'''
+					Hold the attack to heat the blade: red, orange, white
+					Let go white-hot to split the ground. Wait too long and it cools
+					'''
 			}
 
 			PaddedFists: {
@@ -1167,27 +1221,50 @@ Mods: {
 
 			SanguineCleaver: {
 				DisplayName: Sanguine Cleaver
-				Tooltip: A massive adamantite cleaver. Huge, slow blows - bank the Crimson Trail.
+				Tooltip:
+					'''
+					Wide, heavy cuts
+					Hold right click to carry it on your shoulder, through three steps, and let go to bring it down
+					The third step throws the guillotine
+					'''
 			}
 
 			HallowedBloodletter: {
 				DisplayName: Hallowed Bloodletter
-				Tooltip: Forged from Hallowed bars and the three souls. The do-anything bleed sword.
+				Tooltip:
+					'''
+					Three souls, three ways to fight. Right click to pass to the next one with a burst of light
+					Might: wide cuts with a great blade of light. Sight: long thrusts. Fright: two blades spinning around you
+					'''
 			}
 
 			ChlorophyteHemoblade: {
 				DisplayName: Chlorophyte Hemoblade
-				Tooltip: A living, whirring blade. Fast swings keep the wound wide open.
+				Tooltip:
+					'''
+					Thrown spinning, it saws where your cursor is for as long as you hold the attack, and flies home when you let go
+					Every few bites it sheds petals that hunt on their own
+					'''
 			}
 
 			TitansGutcleaver: {
 				DisplayName: Titan's Gutcleaver
-				Tooltip: A titanic beetle-forged cleaver. Crushing hits, peak Crimson Trail banking.
+				Tooltip:
+					'''
+					A chop that breaks the ground, and a heave that throws foes up
+					Right click to leap and fall with the blade first: the higher you fall from, the harder and wider it lands
+					That fall never hurts you
+					'''
 			}
 
 			CrimsonRequiem: {
 				DisplayName: Crimson Requiem
-				Tooltip: A Broken Hero Sword reforged to thirst for blood. The Swordsman's Terra Blade.
+				Tooltip:
+					'''
+					Two cuts, and a third that tolls. Every hit marks the foe; the fifth mark goes off
+					Hold right click and the blade comes apart into petals of blood that follow your cursor
+					Let go, and the bell calls them back
+					'''
 			}
 
 			Exsanguinator: {

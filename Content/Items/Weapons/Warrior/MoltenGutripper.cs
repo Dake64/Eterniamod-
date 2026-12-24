@@ -4,19 +4,18 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items;
+using Eternia.Content.Projectiles.Held;
 using Eternia.Content.Projectiles.Warrior;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Hell-tier bleed sword closing out pre-hardmode: the heavy hitter. Slow, big
-    // per-hit damage plus a strong bleed -- the finisher of the Warrior sword line.
-    //
-    // SWUNG BY HAND (D-069, 2026-12-16, the first of the redrawn arsenal): down, up, and an
-    // overhead FINISHER that splits the ground where it lands (MoltenFissure: two eruptions of
-    // a quarter of the blade's damage each, Hellfire). The finisher is 40% harder and 40% slower;
-    // what the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-    // FinisherTime, FinisherExtra).
-    public class MoltenGutripper : ModItem, IBleedWeapon, IHeldSwing
+    // Hell-tier bleed sword closing out pre-hardmode -- FORGED IN THE HAND (D-077, 2026-12-24;
+    // Projectiles.Warrior.Moves.HeatedCut): a click cuts; held, it is raised and heats, red, orange and
+    // white; let go white and it splits the ground (MoltenFissure: two eruptions, Hellfire). Past
+    // that it cools: the timing hits, not the wait. The heavy hitter of the Warrior sword line.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the clicks and letting go at the first tick of each heat.
+    public class MoltenGutripper : ModItem, IBleedWeapon, IHeldMoves
     {
         // Signature bleed chance (percent); tuned further by Bleed affinity.
         public int BleedChance => 16;
@@ -27,22 +26,47 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public SlashStyle Style => SlashStyle.Ember;
 
-        public float FinisherDamage => 1.4f;
+        public enum Glow { Red, Orange, White, Cooled }
 
-        public float FinisherTime => 1.4f;
+        // Ticks held to each heat (under HeatFrom it was only a click), and what the blow is worth then.
+        public const int HeatFrom = 8;
+        public const int OrangeAt = 20;
+        public const int WhiteAt = 45;
+        public const int ColdAt = 75;
+        public const float RedDamage = 1.1f;
+        public const float OrangeDamage = 1.8f;
+        public const float WhiteDamage = 3.6f;
+        public const float CooledDamage = 1.6f;
 
-        // What the fissure adds to the finisher, as a share of the blade's damage: two eruptions.
-        public const float FinisherExtra = 0.5f;
+        // What the fissure adds to a white blow, of the blade's damage: two eruptions.
+        public const float FissureShare = 0.25f;
 
-        public const float FissureShare = FinisherExtra / 2f;
+        public static Glow GlowAt(int heat) => heat >= ColdAt ? Glow.Cooled : heat >= WhiteAt ? Glow.White : heat >= OrangeAt ? Glow.Orange : Glow.Red;
+
+        public static float HeatDamage(int heat) => GlowAt(heat) switch
+        {
+            Glow.Red => RedDamage,
+            Glow.Orange => OrangeDamage,
+            Glow.White => WhiteDamage,
+            _ => CooledDamage,
+        };
 
         public Color SwingColor => new Color(255, 120, 40);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage)
+        private bool up;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            HeldMove.Spawn<HeatedCut>(player, item, aim, damage, knockback, up ? 1f : 0f);
+            up = !up;
+        }
+
+        // A white blow splits the ground under its point (the owner's client).
+        public static void Split(Player player, Projectile move, Vector2 point)
         {
             Vector2 ground = MoltenFissureGround(point);
-            int fissureDamage = System.Math.Max(1, (int)(damage * FissureShare));
-            Projectile.NewProjectile(swing.GetSource_FromThis(), ground - new Vector2(0f, 20f), Vector2.Zero,
+            int fissureDamage = System.Math.Max(1, (int)(move.damage * FissureShare));
+            Projectile.NewProjectile(move.GetSource_FromThis(), ground - new Vector2(0f, 20f), Vector2.Zero,
                 ModContent.ProjectileType<MoltenFissure>(), fissureDamage, 2f, player.whoAmI);
         }
 

@@ -5,30 +5,49 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Gold / Eye of Cthulhu tier -- HEAVY identity. A slow, brutal reaver: big hits
-    // but a LOW Bleed chance. It is built to bank Crimson Trail with heavy blows and
-    // cash it in on techniques, rather than to keep a fast bleed going.
-    public class DreadReaver : ModItem, IBleedWeapon, IHeldSwing
+    // Eye of Cthulhu tier -- THE REAPER (D-077, 2026-12-24; Projectiles.Warrior.Moves.HarvestCut): its
+    // strokes go from far to near and drag what they catch toward you; the third is the harvest, all
+    // around, and a foe with little life left takes RipeDamage times as much from it (never a boss).
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the round of three.
+    public class DreadReaver : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // REAP, a crimson circle swept all around the reaper.
-        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
-        // FinisherTime, FinisherExtra).
-        public float FinisherDamage => 1.3f;
+        public const int Strokes = 3;
 
-        public float FinisherTime => 1.4f;
+        // The harvest and the circle it sweeps (Finishers.Reap), as shares of the damage and the use time.
+        public const float HarvestDamage = 1.1f;
+        public const float HarvestTime = 1.4f;
+        public const float ReapShare = 0.4f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.4f;
+        // Below this share of its life a foe is ripe, and the harvest hits it this much harder.
+        public const float RipeLife = 0.2f;
+        public const float RipeDamage = 2f;
 
         public Color SwingColor => new Color(225, 40, 55);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
-            HeldFinisher.Spawn<Reap>(player, swing, player.MountedCenter, (int)(damage * FinisherExtra + 0.5f));
+        // This use's step, and its pace (the owner's client).
+        private MoveCombo round;
+        private float pace = 1f;
+
+        // The pace is taken as the use begins.
+        public override float UseSpeedMultiplier(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && player.itemAnimation <= 0)
+            {
+                pace = round.Peek(Strokes) == Strokes - 1 ? HarvestTime : 1f;
+            }
+
+            return 1f / pace;
+        }
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right)
+        {
+            int step = round.Take(Strokes, player.itemAnimationMax);
+            HeldMove.Spawn<HarvestCut>(player, item, aim, (int)(damage * (step == Strokes - 1 ? HarvestDamage : 1f) + 0.5f), knockback, step);
+        }
 
         public int BleedChance => 8;
 
@@ -40,7 +59,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 64;
             Item.height = 64;
             Item.damage = 19;

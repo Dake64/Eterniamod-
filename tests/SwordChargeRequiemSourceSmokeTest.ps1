@@ -3,11 +3,14 @@ $ErrorActionPreference = "Stop"
 # The last two Swordsman blades get mechanics that go beyond a slash: the Sanguine Cleaver's
 # hold-to-charge guillotine (alt-fire) and the Crimson Requiem's mark-and-detonate. This test
 # pins those exist, are wired, keep the normal left-click swing, and stay multiplayer-safe.
+#
+# Since D-077 (2026-12-24) the charge is the cleaver's own move, ShoulderCleave: held on the shoulder
+# through three steps, not SanguineCharge's channel; the third step throws the guillotine.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $projRoot = Join-Path $repoRoot "Content\Projectiles\Warrior"
 
-$charge   = Get-Content -Raw (Join-Path $projRoot "SanguineCharge.cs")
+$charge   = Get-Content -Raw (Join-Path $projRoot "Moves\ShoulderCleave.cs")
 $guillo   = Get-Content -Raw (Join-Path $projRoot "SanguineGuillotine.cs")
 $deton    = Get-Content -Raw (Join-Path $projRoot "RequiemDetonation.cs")
 $cleaver  = Get-Content -Raw (Join-Path $repoRoot "Content\Items\Weapons\Warrior\SanguineCleaver.cs")
@@ -18,30 +21,24 @@ $ident    = Get-Content -Raw (Join-Path $repoRoot "Content\Globals\SwordIdentity
 if ($cleaver -notmatch "AltFunctionUse") {
     throw "SanguineCleaver should enable AltFunctionUse (right click charges)."
 }
-if ($cleaver -notmatch "Item\.channel = true") {
-    throw "SanguineCleaver alt-fire must channel so player.channel stays true while held."
+if ($cleaver -notmatch "HeldMove\.Spawn<ShoulderCleave>") {
+    throw "SanguineCleaver's right click lifts it to the shoulder (ShoulderCleave)."
 }
-if ($cleaver -notmatch "SanguineCharge") {
-    throw "SanguineCleaver should spawn the SanguineCharge held projectile on alt-fire."
-}
-# The left click must be untouched: Shoot returns true so the normal CrimsonSlash still fires.
-if ($cleaver -notmatch "return true;") {
-    throw "SanguineCleaver left click must still fire the normal slash (Shoot returns true)."
+# The left click still throws its slash; the shoulder does not.
+if ($cleaver -notmatch "CanShoot\(Player player\) => player\.altFunctionUse != 2;") {
+    throw "SanguineCleaver's left click must still fire the normal slash, and only it."
 }
 
-if ($charge -notmatch "class SanguineCharge\s*:\s*ModProjectile") {
-    throw "SanguineCharge should be a ModProjectile."
+# Held while the right button is down, released into the guillotine.
+if ($charge -notmatch "Button\.Right" -or $charge -notmatch "override bool Waits") {
+    throw "ShoulderCleave must wait on the shoulder while the right button is held."
 }
-# Charges while channelled, releases into the guillotine.
-if ($charge -notmatch "owner\.channel") {
-    throw "SanguineCharge must build/release off the owner's channel state."
+if ($charge -notmatch "ProjectileType<SanguineGuillotine>") {
+    throw "ShoulderCleave must release a SanguineGuillotine payload."
 }
-if ($charge -notmatch "SanguineGuillotine") {
-    throw "SanguineCharge must release a SanguineGuillotine payload."
-}
-# Owner-authoritative + a self-clean safety so a remote copy can't stick.
-if ($charge -notmatch "Projectile\.owner != Main\.myPlayer") {
-    throw "SanguineCharge must be owner-authoritative (only the owner drives release)."
+# Only its owner's client throws it.
+if ($charge -notmatch "Projectile\.owner [!=]= Main\.myPlayer") {
+    throw "ShoulderCleave must be owner-authoritative (only the owner throws the guillotine)."
 }
 if ($guillo -notmatch "class SanguineGuillotine\s*:\s*ModProjectile" -or $guillo -notmatch "DamageClass\.Melee") {
     throw "SanguineGuillotine should be a melee ModProjectile (inherits bleed/Trail)."
@@ -78,9 +75,9 @@ if (($ident | Select-String -Pattern "Main\.myPlayer [!=]= player\.whoAmI" -AllM
 #
 # Same 2026-09-12 playtest: at 5-7 px/tick under a 5 %/tick drag for 46 ticks the guillotine
 # travelled ~8 tiles at FULL charge. Distance = v0 x (1 - drag^life) / (1 - drag).
-$launch = [regex]::Match($charge, "aim \* \(([\d.]+)f \+ ([\d.]+)f \* frac\)")
-if (-not $launch.Success) { throw "SanguineCharge should launch the guillotine at 'aim * (base + gain * frac)'." }
-$v0Full = [double]$launch.Groups[1].Value + [double]$launch.Groups[2].Value
+$launch = [regex]::Match($charge, "way \* ([\d.]+)f, ModContent\.ProjectileType<SanguineGuillotine>")
+if (-not $launch.Success) { throw "ShoulderCleave should launch the guillotine at 'way * speed'." }
+$v0Full = [double]$launch.Groups[1].Value
 $drag = [double][regex]::Match($guillo, "Projectile\.velocity \*= ([\d.]+)f").Groups[1].Value
 $life = [int][regex]::Match($guillo, "Projectile\.timeLeft = (\d+);").Groups[1].Value
 $reachFull = $v0Full * (1 - [Math]::Pow($drag, $life)) / (1 - $drag)
