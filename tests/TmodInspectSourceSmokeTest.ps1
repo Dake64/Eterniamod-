@@ -19,9 +19,9 @@ if ($src -notmatch [regex]::Escape('steamapps\workshop\content\1281930\380174875
 $built = Join-Path (Split-Path -Parent (Split-Path -Parent $repoRoot)) "Mods\ETERNIA.tmod"
 if (Test-Path $built) {
     $head = & powershell -NoProfile -ExecutionPolicy Bypass -File $tool $built 2>&1 | Select-Object -First 1
-    if ($head -notmatch '^Eternia \d+\.\d+ \(tModLoader [\d.]+\), \d+ files, \d+ bytes$') { throw "tmod-inspect.ps1 should read the built mod's name, version and file count; it said: $head" }
+    if ($head -notmatch '^Eternia \d+\.\d+(?:\.\d+)? \(tModLoader [\d.]+\), \d+ files, \d+ bytes$') { throw "tmod-inspect.ps1 should read the built mod's name, version and file count; it said: $head" }
     $desc = (& powershell -NoProfile -ExecutionPolicy Bypass -File $tool $built -Extract description.txt 2>&1) -join "`n"
-    if ($desc -notmatch 'STATE OF THE MOD \(\d+\.\d+\)') { throw "tmod-inspect.ps1 -Extract description.txt should inflate the packed description (it carries the STATE OF THE MOD line)." }
+    if ($desc -notmatch 'STATE OF THE MOD \(\d+\.\d+(?:\.\d+)?\)') { throw "tmod-inspect.ps1 -Extract description.txt should inflate the packed description (it carries the STATE OF THE MOD line)." }
     $list = & powershell -NoProfile -ExecutionPolicy Bypass -File $tool $built -List 2>&1
     if (-not ($list -contains 'description.txt') -or -not ($list -contains 'Info')) { throw "tmod-inspect.ps1 -List should name every packed file (description.txt and Info at least)." }
     Write-Host "tmod-inspect ran against $built ($head)."

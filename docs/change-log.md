@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-23 - El reporte de los estandartes vacíos (gros oeuf, #bug-reports)
+
+El dueño: "checa en el discord el bug que hay y arreglalo". El reporte (0.11): el Eterno no sale en la
+pestaña de casas, su estandarte está vacío y los de otros NPC se vuelven invisibles.
+
+- Causa: la clase no llevaba `[AutoloadHead]`. El juego pide la cabeza -1 y el bucle que dibuja los
+  estandartes se corta en el Eterno. Explica las tres cosas del reporte.
+- Ya estaba arreglado desde el 2026-12-20 (commit `0220ee0`, por el minimapa), sin saber que también
+  borraba los estandartes ajenos. La 0.11 publicada es del 2026-12-16: no lo lleva.
+- Cambios de hoy: el comentario de `EternalNPC.cs` y `EternalNPCSourceSmokeTest` (ahora vigila a
+  cualquier NPC de pueblo del mod).
+- **0.11.1 preparada (D-076):** la 0.11 publicada más ese atributo, en
+  `%USERPROFILE%\.eternia\release-0.11.1`, con `Publicar-0.11.1.bat`. Aquí suben también `build.txt`, las
+  dos descripciones y `changelog.txt`. `TmodInspectSourceSmokeTest` solo admitía versiones de dos
+  números: la regla cambia para aceptar tres.
+- Verificación: el atributo, leído dentro de los dos `.tmod` (publicado: no; instalado: sí). Sin mirar
+  en el juego.
+
 ## 2026-12-23 - El Códice, un camino de jefes y cada jefe en su sitio (D-074)
 
 El dueño, tras ver el árbol: "se ve espectacular la vdd, ahora puedes mejorar el codex". Fallos

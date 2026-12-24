@@ -43,7 +43,7 @@ DISCORD
 Join the community -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y
 
-STATE OF THE MOD (0.11) -- what works, honestly
+STATE OF THE MOD (0.11.1) -- what works, honestly
 - READY: TWELVE subclasses: three Warrior, three Mage, three Ranger and three Summoner.
   The SWORDSMAN (Crimson Trail, the bleed subclass): playtested from a fresh character to the
   Moon Lord. The FIGHTER (Combo, the gates):
@@ -81,6 +81,9 @@ STATE OF THE MOD (0.11) -- what works, honestly
   Checklist loaded, both Prototypes appear in its log (no dependency).
 
 CHANGELOG
+0.11.1 (2026-12-23)
+- FIXED: the Eternal had no map icon, so it was missing from the housing menu and the house banners
+  of your other NPCs could vanish.
 0.11 (2026-12-16)
 - THE PROTOTYPES REBORN: 01 is THE FAILED VESSEL, a chained prisoner of bone and black armour
   burning violet; 02 is THE VESSEL REPAIRED, mended with gold, crowned, winged with blades. New

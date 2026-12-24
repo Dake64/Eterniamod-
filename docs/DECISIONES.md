@@ -631,6 +631,10 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Cerebro cuentan como UN jefe (el dueño: "cuentalos como uno"): son 19, no 20.
   *Por qué:* el dueño: "se ve espectacular la vdd, ahora puedes mejorar el codex". La página era una
   lista larga con la carita del mapa ampliada, y no decía cómo invocar a nadie ni cuánto vale.
+- **D-076** · 2026-12-23 · **Un arreglo urgente sale como versión pequeña (0.11.1), hecha desde la versión
+  publicada y no desde el código en curso.** Lleva solo el arreglo; se arma en una carpeta aparte y el
+  código en curso sube al mismo número. *Por qué:* los jugadores reciben el arreglo sin lo que aún no se
+  ha probado (el dueño: "si a todo").
 
 ## Técnica
 

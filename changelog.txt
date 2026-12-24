@@ -1,59 +1,10 @@
-0.11 -- the Prototypes reborn, and every weapon moves
+0.11.1 -- the house banners are back
 
-- THE PROTOTYPES ARE REBORN. PROTOTYPE-01 is THE FAILED VESSEL: a body made to hold the Eternal's
-  soul that could not bear it -- a chained prisoner of bone and black armour, its violet core
-  burning. It claws, throws soul fires and lashes with its chains (watch the warning line).
-  PROTOTYPE-02 is THE VESSEL REPAIRED: the same body mended with gold, crowned and haloed, with
-  wings of blades, a crimson cape, an orb and a sword; it cuts with a golden slash and throws the
-  blades of its wings. Nobody has fought the new ones yet -- tell us how they play.
-  - Phase 3 breaks each its own way: 01 tears its chains loose; 02's gold cracks open in light,
-    its halo breaks and its cape tears.
-  - Each dies its own way: 01 burns away from the feet up and its core bursts; 02 fills with light
-    and shatters.
-  - Your shots hit them anywhere on the body, head to feet. Only the torso hurts to touch.
-  - They drop what a vanilla boss drops: a TROPHY (1 in 10), a MASK (1 in 7), a TREASURE BAG for
-    each player in Expert and Master, and a RELIC in Master.
-- EVERY WEAPON REDRAWN AND ANIMATED: all 204 -- swords, guns, bows, magic, summoner weapons, fists
-  and shields. Each has its own design, drawn from its name and what it does, and each moves: a
-  drop of blood falls, a glint climbs the blade, a rune smoulders, lava runs down a bow -- in your
-  hand, in the slot and on the ground. The Mage's tomes are held like the Water Bolt, no longer
-  turned like a staff; the Summoner's grimoires are held up, open; every shield is a vanilla
-  shield's size.
-- EVERY WEAPON ITS OWN SHOT. The 21 energy guns no longer share four pale bolts: each fires its own,
-  with its own look, flight, trail and burst -- the Laser Rifle a red lance, the Tesla Cannon a ball
-  of lightning on a trail of lightning, the Nova Cannon a small sun that bursts into a nova, the
-  Antimatter Cannon a ball of nothing with a burning rim. Same damage as before.
-  - The 25 bullet guns too, each with a round of its own. A gun whose gift is its round turns any
-    bullet into it, and the ammo adds its damage: the Hellfire Repeater a slug wrapped in flame,
-    the Frost Sweeper slivers of ice, the Storm Minigun a lightning bolt (its thunder round a ball
-    of lightning), the Spectral Shredder a little ghost, and the tech prototypes their own charges.
-  - The others keep what your ammo does -- Chlorophyte still seeks, Explosive still bursts -- in
-    the gun's own look, with the ammo's colour on it: the Scrap Pistol's rusty bolt, the
-    Suppressor's matte black round with no flash, the Chlorophyte Autogun's spore pod...
-  - And the 20 bows, each with an arrow of its own, by the same rule: the Molten Longbow's hellstone
-    arrows with white-hot heads, the Frostpiercer's arrows of ice, the Jungle Stinger's stinger
-    dripping poison, the Eternal Horizon's arrow headed with the Soul's crystal; the plainer bows
-    keep what your arrows do, in their own look. They are still arrows -- every Archer mechanic reads
-    them -- and a Perfect Shot's arrow is drawn bigger.
-  - And the magic: the Nullsteel Scepter casts its own violet surge instead of the Revenite's yellow
-    bolt, and every staff, tome and wand of the Infinity, Cursed and Elemental arsenals leaves its own
-    trail and ends its own way -- the Starlit Wand's star leaves stars winking behind it, the Void
-    Rod's bolt pulls motes into its black wake, the Phoenix Staff's firebird beats two wings of
-    flame, the Granite Core's boulder sheds rubble. The starter wands and the Doom Orb too.
-  - And the rest: the five whips that swung another whip's lash have their own now (Revenite Lash,
-    Nullsteel Lash, Beastcaller Whip, Fusion Lash, Circuit Lash), with the same numbers, and all 19
-    whips leave their own trail off the tip and CRACK their own way. The Soulforged Greatsaber
-    throws its own golden double crescent; the Sabre's turns violet. Every fist trails its knuckles'
-    colour and lands its own way instead of the same spray of sparks.
-- THE WARRIOR'S ACCESSORIES TOO: seventeen redrawn and animated -- the Crimson Chalice catches a
-  falling drop, the Endless Rhythm is a swinging metronome, the Eternal Bulwark lights its three
-  stones. The other classes' accessories and every armour come next.
-- THE MENU IS A SOUL RELIQUARY: every window of night stone framed in gold, the big ones crowned
-  with the Soul crystal of the mod's icon; tabs, bars and buttons in gold.
-- A NEW ICON: the E of Eternia -- black iron cracked by the Soul burning through it, the Soul crystal
-  set at its heart.
-- SUBCLASSES IN PROGRESS ARE CLOSED until they are ready. A character saved in one is told so when
-  it enters a world and chooses again among the twelve; points spent in a closed branch come back.
+- FIXED (a player's report): the Eternal had no map icon. It was missing from the housing menu, the
+  map and the minimap, its house banner was empty, and the banners of your other NPCs could
+  vanish. All of them show again. Your NPCs and their houses were never touched.
+
+Nothing else changes from 0.11.
 
 Join the Discord -- bug reports, builds, balance talk and what's coming next:
 https://discord.gg/FSdekkxq6Y

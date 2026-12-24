@@ -4,6 +4,17 @@
 
 ## Versiones
 
+- **PREPARADA, SIN SUBIR: 0.11.1** (2026-12-23, el dueño: "si a todo"). Es la 0.11 publicada (commit `a6df13d`)
+  más el icono de mapa del Eterno, y nada más (D-076). Vive fuera del repo, en
+  `%USERPROFILE%\.eternia\release-0.11.1`; `.tmod` de 1 440 933 bytes, SHA-256 `c53d495b…`. Comparada con la del
+  Workshop: 985 archivos en las dos; cambian solo la versión, las notas y el atributo de
+  `EternalNPC`. Carga en un servidor aislado; **no abierta en el cliente**.
+  **Para subirla (el dueño):** cerrar Terraria y abrir `Publicar-0.11.1.bat` de esa carpeta: abre el juego
+  con una carpeta propia (no toca Mods, mundos ni personajes); Taller → Fuentes de Mods → ETERNIA →
+  Publicar. **Después (con el sí del dueño):** anuncio, etiqueta Fixed en el reporte
+  1584631037504262248, y comprobar la copia del Workshop con `tmod-inspect`.
+  El código en curso también lleva ya la 0.11.1: con un número menor, tModLoader cargaría la del
+  Workshop en vez de la local. La próxima versión es la 0.12 (se anuncia antes).
 - **Publicada en el Workshop: 0.11** (subida por el dueño el 2026-12-16 a las 17:13; la copia del
   Workshop es 0.11, 985 archivos). Steam la dejó **esperando la aprobación de los moderadores**:
   la página pública seguía ofreciendo el archivo de la 0.10 (2,882 MB; la 0.11 pesa 3,197 MB). El
@@ -428,6 +439,11 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   15x21), gotas de alrededor de 3x4 a 5x8 con más aire; muestra antes/ahora enseñada. El dueño,
   con el mod rearmado (14:32): "ya se ve mejor", pero el número se veía pequeño: pasa a escala 0,7.
   Luego: "bien ya quedó": el aspecto de la gota, aprobado.
+- **2026-12-23, el reporte del Discord (gros oeuf): estandartes de casa vacíos o que desaparecen.** Causa:
+  al Eterno le faltaba `[AutoloadHead]` y eso cortaba el dibujo de los estandartes de todos. Ya estaba
+  arreglado en `0220ee0` (por el minimapa), pero **los jugadores siguen con la 0.11, que no lo lleva**.
+  Hoy: la causa completa en el código y la prueba vigila a cualquier NPC de pueblo.
+  Contestado en el reporte el 2026-12-23 (mensaje 1585478821489156117). Sale en la 0.11.1 (ver Versiones).
 - **2026-12-20, el Eterno.** (1) No salía en el minimapa: le faltaba `[AutoloadHead]` (arreglado y
   guardado con los indicadores; compila; la prueba lo exige). (2) El dueño pidió rediseñar su sprite "ya que tienes
   mejores skills": dentro de D-050 (sin cuerpo, el vacío con dos luces, humo, flota, sus 14 colores).

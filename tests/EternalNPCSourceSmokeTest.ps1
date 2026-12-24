@@ -28,6 +28,21 @@ if (-not (Test-Path (Join-Path $repoRoot "Content\NPCs\EternalNPC_Head.png"))) {
     throw "The Eternal's head icon (Content\NPCs\EternalNPC_Head.png) is missing."
 }
 
+# The same for ANY town NPC of the mod. A headless one does not only lose its own icon: the game
+# reads head -1, Main.DrawNPCHousesInWorld throws on it, and the house banners of the other town
+# NPCs vanish (a player's report on the 0.11, 2026-12-21).
+foreach ($file in Get-ChildItem (Join-Path $repoRoot "Content") -Recurse -Filter *.cs) {
+    $code = Get-Content -Raw $file.FullName
+    if ($code -notmatch "\btownNPC\s*=\s*true") { continue }
+
+    if ($code -notmatch "(?m)^\s*\[AutoloadHead\]") {
+        throw "$($file.Name) is a town NPC without [AutoloadHead]: its banner stays empty and the other NPCs' banners vanish."
+    }
+    if (-not (Test-Path ($file.FullName -replace "\.cs$", "_Head.png"))) {
+        throw "$($file.Name) is a town NPC without its $($file.BaseName)_Head.png."
+    }
+}
+
 # --- A SHOP, stocked for the soul you actually carry -------------------------
 
 if ($npc -notmatch "public override void AddShops\(\)" -or $npc -notmatch "NPCShop") {

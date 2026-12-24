@@ -64,6 +64,19 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   pero a la clase le faltaba `[AutoloadHead]` (nunca lo tuvo), así que tModLoader no cargaba su
   cabeza: ni mapa, ni minimapa, ni menú de casas. Añadido; `EternalNPCSourceSmokeTest` lo exige.
   Mirar: su cabeza en el minimapa y en el mapa grande, y en el menú de casas.
+- **P1 · Estandartes de casa vacíos o que desaparecen (gros oeuf en #bug-reports, 2026-12-21, sobre la
+  0.11).** El Eterno no sale en la pestaña de casas, su estandarte está vacío y los de otros NPC se
+  borran. **RESUELTO en el código (commit `0220ee0`, 2026-12-20); los jugadores NO lo tienen hasta
+  que se suba la 0.11.1** (preparada el 2026-12-23, ver `ESTADO_ACTUAL.md`)**.** Es el mismo fallo del punto de arriba, pero peor de lo que se creía: sin
+  `[AutoloadHead]` el juego pide la cabeza -1, `Main.DrawNPCHousesInWorld` da un error justo después
+  de colgar el estandarte del Eterno, y los que faltaban por dibujar se pierden. La capa de
+  interfaz se traga el error, así que no queda nada en `client.log`. Comprobado en los archivos: el
+  `.tmod` del Workshop (0.11) no lleva el atributo; el instalado del 2026-12-23 a las 19:37, sí.
+  `EternalNPCSourceSmokeTest` lo exige ahora a cualquier NPC de pueblo del mod.
+  - **Mirar en el juego:** un mundo con el Eterno y otros vecinos con casa; inventario abierto y botón
+    de casas: el Eterno sale en la lista, su estandarte lleva su cabeza y no falta ninguno.
+  - En los tres CHANGELOG, bajo la 0.11.1. Al publicarla, etiqueta Fixed en el reporte (hilo
+    1584631037504262248; contestado el 2026-12-23).
 - **P2 · La gota del Crimson Trail (2026-12-19), sin jugar.** Un Espadachín (Alma de Guerrero +
   subclase Swordsman). Mirar:
   - Al lado izquierdo del personaje, a la altura de la cabeza, una gota vacía con un "0" debajo.

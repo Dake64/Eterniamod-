@@ -32,7 +32,10 @@ namespace Eternia.Content.NPCs
     //      He does. Without him that is hidden information you only discover at the Wall of Flesh.
     //
     // [AutoloadHead] loads EternalNPC_Head.png as its head: the icon on the map, the minimap and
-    // the housing menu. Without it the Eternal never showed on the map (the owner, 2026-12-20).
+    // the housing menu. Without it the Eternal never showed on the map (the owner, 2026-12-20),
+    // and it broke the OTHER townsfolk too (gros oeuf's report, 0.11): the game asks for head -1,
+    // Main.DrawNPCHousesInWorld throws right after hanging his empty banner, and every banner
+    // still to be drawn that frame is lost.
     [AutoloadHead]
     public class EternalNPC : ModNPC
     {

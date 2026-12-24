@@ -118,8 +118,26 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   `item.GetAlpha(Lighting.GetColor(player.Center.ToTileCoordinates()))`. Las capas de vanilla
   siempre son visibles y se saltan el dibujo por dentro: ser hija de `BackAcc` no oculta nada.
 
+- **NPC de pueblo sin `[AutoloadHead]` (2026-12-23, leído en `tModLoader.dll`):**
+  `NPCHeadLoader.GetNPCHeadSlot` devuelve -1. El menú de casas y el mapa se lo saltan, pero
+  `Main.DrawNPCHousesInWorld` usa ese -1 como índice y da un error: se pierden los estandartes que
+  faltaban por dibujar, también los de vanilla. `GameInterfaceLayer.Draw` se traga el error (no sale en
+  `client.log`). Además el NPC no llega solo a una casa libre (`NPCLoader.CanTownNPCSpawn` pide una
+  cabeza) y su casa no viaja por la red (`NetMessage.SendNPCHousesAndTravelShop`).
+
 ## Workshop
 
+- **Qué sube el botón Publicar (2026-12-23, leído en `tModLoader.dll`):** el `.tmod` ya armado, sin
+  compilar otra vez. `changelog.txt` y el icono salen de la carpeta del código; las descripciones, de
+  dentro del `.tmod`. Si al cargar el mod cambió su `.hjson`, el botón pide recompilar antes. Un
+  `.tmod` compilado en Debug se rechaza (`dotnet build` sin `-c Release`).
+- **Qué copia se carga:** la de **versión más alta**, sea local o del Workshop; con el mismo número,
+  la local. El código en curso nunca debe tener un número menor que el publicado.
+- **Al cargar, tModLoader reescribe el `.hjson` de la carpeta con la que se armó el `.tmod`** con los
+  textos de ese `.tmod`: armar una versión vieja desde la carpeta en curso puede pisar textos nuevos.
+- **Armar y publicar otra versión sin tocar la de trabajo:** `-tmlsavedirectory <carpeta>` cambia Mods,
+  ModSources, mundos y personajes a esa carpeta. Armar como el juego (Release), desde la carpeta de
+  tModLoader: `dotnet\dotnet.exe tModLoader.dll -server -build <código> -tmlsavedirectory <carpeta>`.
 - `description_workshop.txt`: máximo 7900 caracteres. `changelog.txt` (raíz) son las notas de
   la subida; tML lo lee al publicar. A veces la descripción de la página hay que pegarla a mano.
 - Una versión se cierra con el `.tmod` subido: después de publicar, comprobar con
