@@ -97,13 +97,14 @@ namespace Eternia.Content.UI
                 Main.spriteBatch;
 
             // Roomier since 2026-09-17 (owner: "se ve muy amontonado... toda la letra un poquito
-            // mas grande"): 560 wide, five cards of ~69 px, text a size up everywhere. The
+            // mas grande"): five cards of ~69 px, text a size up everywhere; 560 wide until
+            // 2026-12-20, the hub page width (EterniaUI.HubPageWidth) since. The
             // height is the hub page height (628, the tallest page): the hub anchors its tab
             // strip just above that, and a taller page would slide up under the tabs -- it did,
             // at 660 ("ahora tapa con lo de arriba"). On a small screen the cards shrink and go
             // compact as before.
             Rectangle panel =
-                EterniaUI.GetCenteredPanel(560, EterniaUI.HubPageHeight, 32);
+                EterniaUI.GetCenteredPanel(EterniaUI.HubPageWidth, EterniaUI.HubPageHeight, 32);
 
             if (panel.Contains(Main.MouseScreen.ToPoint()))
             {
@@ -114,11 +115,16 @@ namespace Eternia.Content.UI
                 Color.Gold;
 
             EterniaUI.DrawPanel(spriteBatch, panel, accent);
-            EterniaUI.DrawHeader(
+
+            // The page's title (D-072): what waits to be spent, said plainly.
+            EterniaUI.DrawPageTitle(
                 spriteBatch,
                 panel,
+                EterniaIcons.Icon.Stats,
                 "Character Stats",
-                "Spend class stat points on permanent growth.",
+                stats.StatPoints > 0
+                    ? (stats.StatPoints == 1 ? "1 point to spend: every point is for keeps." : $"{stats.StatPoints} points to spend: every point is for keeps.")
+                    : "No points to spend: every level brings more.",
                 accent);
 
             if (EterniaUI.DrawCloseButton(spriteBatch, panel, accent))
@@ -282,7 +288,15 @@ namespace Eternia.Content.UI
             {
                 $"Level {level.level}",
                 stats.StatPoints == 1 ? "1 point to spend" : $"{stats.StatPoints} points to spend",
-                $"Passives {level.passivePoints}"
+                level.passivePoints == 1 ? "1 passive point" : $"{level.passivePoints} passive points"
+            };
+
+            // Each chip read by its picture first (2026-12-20).
+            EterniaIcons.Icon[] icons =
+            {
+                EterniaIcons.OfSoul(Main.LocalPlayer.GetModPlayer<EterniaPlayer>().ActiveSoul),
+                EterniaIcons.Icon.Stats,
+                EterniaIcons.Icon.Passives
             };
 
             Color[] colors =
@@ -325,9 +339,9 @@ namespace Eternia.Content.UI
                 Rectangle pill =
                     new Rectangle(
                         x,
-                        pointBar.Y + 8,
+                        pointBar.Y + 7,
                         System.Math.Max(48, pillRight - x),
-                        26);
+                        28);
 
                 if (unspent[i])
                 {
@@ -340,9 +354,10 @@ namespace Eternia.Content.UI
                         colors[i] * (0.16f + 0.22f * pulse));
                 }
 
-                EterniaUI.DrawPill(
+                EterniaUI.DrawIconPill(
                     spriteBatch,
                     pill,
+                    icons[i],
                     labels[i],
                     colors[i],
                     0.6f);
@@ -420,6 +435,19 @@ namespace Eternia.Content.UI
                     System.Math.Max(34, actionWidth - button.Width - 8),
                     buttonSize);
 
+            // The stat's icon (2026-12-20), twice the size on a full card; the words move over.
+            int iconScale = compact ? 1 : 2;
+            int iconSize = EterniaIcons.Cell * iconScale;
+
+            EterniaIcons.Draw(
+                spriteBatch,
+                IconOf(stat.Id),
+                new Vector2(rect.X + 10, rect.Y + (rect.Height - iconSize) / 2),
+                iconScale,
+                matters ? 1f : 0.45f);
+
+            int textX = rect.X + 10 + iconSize + 8;
+
             float titleScale =
                 compact ? 0.58f : 0.78f;
 
@@ -427,9 +455,9 @@ namespace Eternia.Content.UI
                 spriteBatch,
                 stat.Name,
                 new Vector2(
-                    rect.X + 14,
+                    textX,
                     rect.Y + (compact ? 6 : 9)),
-                rect.Width - actionWidth - 24,
+                rect.Right - actionWidth - 10 - textX,
                 matters ? Color.White : EterniaUI.MutedText,
                 titleScale);
 
@@ -441,7 +469,7 @@ namespace Eternia.Content.UI
 
                 EterniaUI.DrawPill(
                     spriteBatch,
-                    new Rectangle(rect.X + 14 + nameWidth + 10, rect.Y + 10, 122, 18),
+                    new Rectangle(textX + nameWidth + 10, rect.Y + 10, 122, 18),
                     "NO EFFECT FOR YOU",
                     EterniaUI.MutedText,
                     0.42f);
@@ -456,8 +484,8 @@ namespace Eternia.Content.UI
             EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 effectText,
-                new Vector2(rect.X + 14, rect.Y + (compact ? 26 : 33)),
-                rect.Width - actionWidth - 26,
+                new Vector2(textX, rect.Y + (compact ? 26 : 33)),
+                rect.Right - actionWidth - 12 - textX,
                 value > 0
                     ? Color.Lerp(accent, Color.White, 0.55f)
                     : EterniaUI.MutedText,
@@ -468,11 +496,15 @@ namespace Eternia.Content.UI
             {
                 EterniaUI.DrawTrimmedText(
                     spriteBatch,
-                    matters
-                        ? $"{stat.PerPoint} per point"
-                        : $"Does nothing for you: {idle}. ({stat.PerPoint} per point)",
-                    new Vector2(rect.X + 14, rect.Y + 55),
-                    rect.Width - actionWidth - 26,
+                    // With points waiting, the card says what the NEXT one gives -- before you
+                    // click, not only in the tooltip (2026-12-20).
+                    !matters
+                        ? $"Does nothing for you: {idle}. ({stat.PerPoint} per point)"
+                        : canSpend
+                            ? $"{stat.PerPoint} per point   ·   with the next one: {stat.Describe(value + 1)}"
+                            : $"{stat.PerPoint} per point",
+                    new Vector2(textX, rect.Y + 55),
+                    rect.Right - actionWidth - 12 - textX,
                     matters ? EterniaUI.MutedText * 0.9f : Color.Lerp(stat.Color, Color.White, 0.3f) * 0.9f,
                     0.52f);
             }
@@ -583,6 +615,15 @@ namespace Eternia.Content.UI
                     accent);
             }
         }
+
+        private static EterniaIcons.Icon IconOf(StatId id) => id switch
+        {
+            StatId.Vitality => EterniaIcons.Icon.Heart,
+            StatId.Power => EterniaIcons.Icon.Star,
+            StatId.Precision => EterniaIcons.Icon.Crosshair,
+            StatId.Agility => EterniaIcons.Icon.Dash,
+            _ => EterniaIcons.Icon.ManaStar,
+        };
 
         private readonly struct StatRow
         {

@@ -29,7 +29,7 @@ namespace Eternia.Content.Players
             return records.TryGetValue(bossId, out record);
         }
 
-        public int DefeatedCount => records.Count;
+        
 
         // Logs one completed boss fight. kills accumulate, best time keeps the fastest, rarity
         // keeps the highest ever seen. durationTicks <= 0 means "not timed" and is ignored.

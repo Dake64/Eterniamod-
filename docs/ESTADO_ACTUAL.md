@@ -1,6 +1,6 @@
 # Estado actual
 
-Última actualización: **2026-12-20**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-23**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
@@ -438,6 +438,78 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   corría el `.tmod` de ayer a las 18:41, sin la entrada rehecha del Guerrero. Falta que el dueño
   vuelva a armar el mod (Build + Reload) y la mire. **Lección:** cuando el dueño dice que algo no
   cambió, comparar la hora de `Mods\ETERNIA.tmod` con la del código antes de tocar nada.
+- **2026-12-20, las interfaces del menú (P)** (el dueño, con captura de la pestaña Soul: "quiero que
+  nos enfoquemos en todas estas interfaces si puedes mejorarlas dimelas te puedes apoyar con pixel
+  art tambien para la ui"). Le enseñé un boceto de Soul y la lista de mejoras; dijo "si hazlo" a
+  empezar por Soul + las pestañas. **Hecho (compila; sin mirar en el juego), D-072:**
+  (1) **42 iconos en pixel art** en una hoja, `Content/UI/EterniaIcons.png`, de
+  `tools/gen_ui_icons.js` (codixel) y leída por `Content/UI/EterniaIcons.cs`; prueba nueva
+  `UIIconSheetSourceSmokeTest` (mismo orden en el .js y en el C#). (2) **Todas las páginas del
+  menú miden 960 x 628** (`EterniaUI.HubPageWidth`; antes Soul 760, Stats 560, Passives 1120,
+  Codex 896, Establo 840): Stats se ensancha, Passives se estrecha un poco. (3) **Las pestañas se
+  apoyan en el marco** con el icono de su página, la abierta más alta, y un **globito** con los
+  puntos sin gastar en STATS y PASSIVES; las páginas del menú ya no llevan el cristal de arriba
+  (ahí van las pestañas). (4) **La pestaña Soul, rehecha:** el emblema del Alma y una línea clara
+  ("Level 2 · not promoted yet") en vez del subtítulo de programador; **el camino** con tres
+  engastes (tu clase → Muro de Carne + nivel 20 → la subclase a la que vas; tras la promoción, tu
+  subclase → Plantera → Moon Lord), en vez de "AWAKENS: WALL + LV 20"; Mechanic en una línea antes
+  de la promoción y sin colores al azar; **cada afinidad con su icono y la subclase a la que lleva**,
+  las cerradas con candado y "sealed" (D-061) y al final; las estadísticas con icono, **las que
+  están en cero, apagadas y sin barra**; **los puntos sin gastar en un botón dorado** que abre
+  Stats (o Passives); sin puntos, dos líneas legibles ("Vitality 0 · Power 0…", "1 node · 0
+  milestones"). Pruebas cambiadas porque la regla cambió (anchos y textos): CharacterSheet,
+  EterniaHub, StatsPanelClarity, BeastTaming, LevelCaps (el "AWAKENS" pasa a la etiqueta del Muro)
+  y UIRework (EterniaIcons.cs en la lista de ayudantes). **Segundo paso (2026-12-20/21; el dueño
+  eligió "Seguir con las otras", sin esperar capturas, sin commit): Stats, Passives, Codex y
+  Establo, rehechos igual.** Un título común, `EterniaUI.DrawPageTitle` (icono a 2x, nombre en el
+  color de la página, una línea de dónde estás: "3 points to spend…"), en las cinco páginas;
+  `EterniaUI.DrawIconPill` (chip con icono). **Stats:** cada estadística con su icono (Vitality
+  corazón, Power estrella, Precision mira, Agility velocidad, Focus estrella de maná), apagado si no
+  te sirve, y con puntos para gastar la tarjeta dice "with the next one: …". **Passives:** cada nodo
+  con el icono de su rama (el mismo que en Soul), apagado si está cerrado y solo con zoom ≥ 0,75;
+  placas con esquinas cortadas; la barra lateral con iconos. **Codex:** sin "BOSS CODEX"/"ETERNIA";
+  filtros con icono (libro, hoja, Muro, calavera), DROPS (bolsa) / BY RARITY (estrella), casillas de
+  botín con esquinas cortadas, KILLS / BEST TIME / TOP RARITY con icono. **Establo:** chips con
+  icono (pata, esbirro, corona) y la corona sobre el retrato del líder. 4 iconos nuevos (Bag, Leaf,
+  Hourglass, Crown): 46. Prueba cambiada: CharacterSheet (el título 1.0 vive ahora en
+  `DrawPageTitle`). **2026-12-21/23, el dueño (captura del título de Passives): "hay varios iconos
+  q salen del margen" y el árbol "lo siento muy basico".** Los iconos, arreglados: el del título
+  (48 px en una franja de 48) va ahora a 24 px dentro de una casilla dorada; los chips con icono
+  miden 28-30 px (a 26 pisaba el borde); las filas de afinidad de Soul, 24 como mínimo. **El árbol,
+  rehecho el 2026-12-23 (vio el boceto: "si hazlo asi"), D-073, sin mirar en el juego:**
+  ramas en espiral sobre un cielo de estrellas; los nodos son engastes con el icono de lo que dan
+  (círculo = coste 1-2, octágono = 3-5, octágono de oro = 6-7, rombo = keystone) en vez de tarjetas de
+  198x40; caminos encendidos; el emblema del Alma en vez de "CORE"; tarjetas de rama en la barra
+  lateral (clic = ir allí); zoom en pasos (0,5 / 1 / 1,5 / 2), con el árbol entero a la vista en el
+  primero; un destello al aprender. Nada se dibuja fuera del marco. Nodos, costes y efectos, iguales.
+  Un cambio al jugar: un nodo se compra **al soltar** el clic, para que arrastrar no compre.
+  Archivos: `Content/Passives/PassiveTreeLayout.cs` (dónde va cada nodo), `Content/UI/PassiveTreeArt.cs`
+  (cómo se ve), `PassiveUI.cs` (la página), `tools/gen_passive_tree.js` → `PassiveTree.png`, 2 iconos
+  nuevos (Stone, Reach: 48). Pruebas nuevas: `PassiveTreeLayoutSmokeTest` (ejecuta la geometría con los
+  nodos reales) y `PassiveTreeArtSourceSmokeTest`; cambiadas porque la regla cambió:
+  `PassiveNodeTypes` (tarjetas → formas) y `ResponsiveUILayout` (botones de las tarjetas → teclas de la
+  vista). 215/215. El título de las cinco páginas baja 3 píxeles (pisaba el borde de arriba).
+  **Vista previa sin el juego:** un banco en el scratchpad (`uiharness`, `render.sh`) compila este mismo
+  código con imitaciones de Terraria y lo pinta con su letra real; así se vio la página.
+  El `.tmod` se armó el 2026-12-23 a las 18:27 con todo esto (juego cerrado); el juego lo cargó a las
+  19:12 sin errores de Eternia en `client.log`. El dueño, al ver las imágenes del árbol: "se ve
+  espectacular la vdd, ahora puedes mejorar el codex".
+  **El Códice, rehecho el 2026-12-23, D-074, sin mirar en el juego:** a la izquierda, un
+  camino con los 21 jefes a la vista (sin rueda ni filtros), encendidos en el color de su mejor
+  rareza, el siguiente en oro y el Muro como puerta entre las dos épocas; una llave dorada con el
+  tope de nivel y quién lo sube ahora. A la derecha, el jefe elegido vivo en su paisaje (sombra si no
+  lo has vencido), cómo se invoca, qué abre, y KILLS / BEST TIME / TOP RARITY / LEVEL CAP. DROPS con
+  rueda, solo lo que cae en la dificultad del mundo, y lo que trae la bolsa; BY RARITY como estaba.
+  Archivos: `BossLogUI.cs` (la página), `BossRoad.cs` (el camino), `BossScene.cs` (el jefe en su
+  sitio) en `Content/UI`; `BossGuide.cs` (cómo se invoca, qué abre) y `BossLoot.cs` (el botín) en
+  `Content/Progression`. Prueba nueva: `BossCodexPageSourceSmokeTest`; cambiada porque la regla
+  cambió: `BossLogSourceSmokeTest` (lista y filtros → camino). 216/216. Vista fuera del juego en
+  1366x768, 960x540 y 800x600, con botín y cifras de ejemplo. El Devorador y el Cerebro cuentan como
+  uno (el dueño: "cuentalos como uno"): 19 jefes.
+  **Guardado en git el 2026-12-23** (el dueño: "si haz el commit"): las páginas del menú, los iconos, el
+  árbol y el Códice en un commit. Siguen SIN COMMIT: las armas (D-069), el Eterno y el aura.
+  **Este Códice NO está en el `.tmod` de las 18:27** (el juego estaba abierto): falta armarlo.
+  **Falta:** que el dueño lo vea en el juego.
 - **La entrada del Prototype-01 (2026-12-19).** Primero el dueño dijo que no le salía (sin error
   en el registro); por si acaso, sin invocador (HEROsMod, un comando) el jugador más cercano hace
   de invocador, y dos líneas en `client.log` dicen qué forma eligió y si empezó la entrada. Luego

@@ -9,6 +9,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameInput;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -18,38 +19,48 @@ namespace Eternia.Content.UI
     public class PassiveUI : ModSystem
     {
         private const int SidebarPreferredWidth = 238;
-        private const int CompactSidebarHeight = 206;
+        private const int CompactSidebarHeight = 120;
         private const int HeaderHeight = 76;
-        private const int NodeMinHeight = 58;
-        private const int NodeMaxHeight = 72;
         private const int PanelInset = 18;
+
+        // A node's name under it, at zoom 1.
+        private const float NameScale = 0.62f;
+        private const int NameLineHeight = 14;
 
         public static bool Visible;
 
-        // Path-of-Exile-style pannable canvas: the tree is a web of nodes on a big
-        // canvas the player drags around. These track the pan offset and the drag
-        // gesture (so a drag is not mistaken for a node click).
-        private static int panX;
-        private static int panY;
+        // THE VIEW (D-073). The tree is a canvas the player drags; the view glides to where it is
+        // sent (a zoom step, a branch's card) instead of jumping there. panX and panY are how far
+        // the core sits from the middle of the canvas.
+        private static float panX;
+        private static float panY;
+        private static float zoom = 1f;
+        private static float targetPanX;
+        private static float targetPanY;
+        private static float targetZoom = 1f;
+
+        // Steps, not a slope: the art's pixels are square at these sizes and blurred between them.
+        // The first one shows the whole tree.
+        private static readonly float[] ZoomSteps = { 0.5f, 1f, 1.5f, 2f };
+
+        private static readonly char[] ViewSigns = { '-', 'o', '+' };
+
+        // The gesture, so a drag is not mistaken for a click on a node.
         private static bool dragging;
         private static bool dragMoved;
         private static Point dragStart;
         private static Point dragLast;
         private static bool prevLeft;
+        private static bool overTree;
+        private static int wheelTurn;
 
-        // Default zoom sits near the top of the range so node labels are readable
-        // the moment the tree opens; players wheel-zoom OUT to 0.4 for the overview.
-        private static float zoom = 1f;
-        private const float MinZoom = 0.3f;
-        private const float MaxZoom = 1.4f;
+        // The tree laid out, and what it was laid out for.
+        private static TreeView tree;
 
-        private enum PassiveState
-        {
-            Locked,
-            NoPoints,
-            Available,
-            Unlocked
-        }
+        // The node learned last, for its flash.
+        private static PassiveLayout learned;
+        private static float learnedAt;
+        private const float LearnedSeconds = 0.8f;
 
         // Opening the tree is not just a flag: the view has to be recentred, or you reopen it
         // still panned and zoomed wherever you left off, sometimes looking at empty canvas.
@@ -58,10 +69,14 @@ namespace Eternia.Content.UI
         {
             Visible = true;
 
-            panX = 0;
-            panY = 0;
-            zoom = 1f;
+            targetPanX = panX = 0f;
+            targetPanY = panY = 0f;
+            targetZoom = zoom = 1f;
             dragging = false;
+            prevLeft = true;
+            wheelTurn = 0;
+            learned = null;
+            tree = null;
 
             EterniaUI.CloseMajorPanelsExcept(
                 EterniaUI.MajorPanel.Passive);
@@ -70,6 +85,24 @@ namespace Eternia.Content.UI
         public override void Unload()
         {
             Visible = false;
+            tree = null;
+            learned = null;
+        }
+
+        // The wheel is the tree's while the mouse is over it, not the hotbar's.
+        public override void UpdateUI(GameTime gameTime)
+        {
+            if (!Visible)
+            {
+                overTree = false;
+                return;
+            }
+
+            if (overTree)
+            {
+                PlayerInput.LockVanillaMouseScroll("ETERNIA/Passives");
+                wheelTurn += PlayerInput.ScrollWheelDeltaForUI;
+            }
         }
 
         public override void ModifyInterfaceLayers(
@@ -123,7 +156,7 @@ namespace Eternia.Content.UI
                 GetSoulColor(soulPlayer.ActiveSoul);
 
             Rectangle panel =
-                EterniaUI.GetCenteredPanel(1120, 628, 32);
+                EterniaUI.GetCenteredPanel(EterniaUI.HubPageWidth, EterniaUI.HubPageHeight, 32);
 
             if (panel.Contains(Main.MouseScreen.ToPoint()))
             {
@@ -131,11 +164,16 @@ namespace Eternia.Content.UI
             }
 
             EterniaUI.DrawPanel(spriteBatch, panel, accent);
-            EterniaUI.DrawHeader(
+
+            // The page's title (D-072).
+            EterniaUI.DrawPageTitle(
                 spriteBatch,
                 panel,
+                EterniaIcons.Icon.Passives,
                 "Passive Tree",
-                "Choose one direction per class and commit to its promotion path.",
+                level.passivePoints > 0
+                    ? (level.passivePoints == 1 ? "1 point to spend: pick a branch and follow it to its subclass." : $"{level.passivePoints} points to spend: pick a branch and follow it to its subclass.")
+                    : "Choose one direction per class and commit to its promotion path.",
                 accent);
 
             if (EterniaUI.DrawCloseButton(spriteBatch, panel, accent))
@@ -160,6 +198,13 @@ namespace Eternia.Content.UI
                 PassiveRegistry.GetPassivesForSoul(
                     soulPlayer.ActiveSoul);
 
+            PrepareTree(
+                currentTree,
+                soulPlayer.ActiveSoul,
+                treeArea,
+                stats,
+                level);
+
             DrawSidebar(
                 spriteBatch,
                 sidebar,
@@ -179,10 +224,9 @@ namespace Eternia.Content.UI
             DrawTree(
                 spriteBatch,
                 treeArea,
-                currentTree,
-                stats,
-                level,
-                accent);
+                soulPlayer.ActiveSoul,
+                accent,
+                compactLayout);
 
             EterniaUI.DrawQueuedTooltip(spriteBatch);
 
@@ -249,7 +293,7 @@ namespace Eternia.Content.UI
                 int sidebarHeight =
                     System.Math.Min(
                         CompactSidebarHeight,
-                        System.Math.Max(148, content.Height / 2));
+                        content.Height / 2);
 
                 sidebar =
                     new Rectangle(
@@ -302,17 +346,8 @@ namespace Eternia.Content.UI
             Color accent,
             bool compactLayout)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            spriteBatch.Draw(
-                pixel,
-                sidebar,
-                EterniaUI.PanelSurface * 0.72f);
-
-            EterniaUI.DrawBorder(
-                spriteBatch,
-                sidebar,
-                EterniaUI.Border * 0.5f);
+            // A plate set into the page, like the Soul page's (2026-12-20); it was a flat box.
+            EterniaUI.DrawInsetPlate(spriteBatch, sidebar, accent, EterniaUI.PanelSurface * 0.8f, false);
 
             if (compactLayout)
             {
@@ -321,244 +356,905 @@ namespace Eternia.Content.UI
                     sidebar,
                     soul,
                     stats,
-                    level,
-                    accent);
+                    level);
 
                 return;
             }
 
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Class",
-                new Vector2(sidebar.X + 14, sidebar.Y + 14),
-                EterniaUI.MutedText,
-                0.58f);
+            int left = sidebar.X + 10;
+            int width = sidebar.Width - 20;
 
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(sidebar.X + 14, sidebar.Y + 36, sidebar.Width - 28, 30),
-                SoulRules.GetDisplayName(soul),
-                accent,
-                0.66f);
+            DrawPointsPlate(spriteBatch, new Rectangle(left, sidebar.Y + 10, width, 40), level.passivePoints);
 
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Passive points",
-                new Vector2(sidebar.X + 14, sidebar.Y + 82),
-                EterniaUI.MutedText,
-                0.58f);
+            DrawSidebarTitle(spriteBatch, left, sidebar.Y + 58, width, "BRANCHES", "click to go there", accent, EterniaUI.MutedText * 0.8f);
 
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(sidebar.X + 14, sidebar.Y + 104, sidebar.Width - 28, 30),
-                level.passivePoints.ToString(),
-                Color.MediumPurple,
-                0.72f);
-
-            EterniaUI.DrawDivider(
-                spriteBatch,
-                sidebar.X + 14,
-                sidebar.Y + 154,
-                sidebar.Width - 28,
-                accent);
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Affinities",
-                new Vector2(sidebar.X + 14, sidebar.Y + 170),
-                Color.White,
-                0.62f);
-
-            int y = sidebar.Y + 198;
+            int y = sidebar.Y + 80;
 
             foreach (AffinityInfo affinity in GetAffinities(soul, stats))
             {
-                Rectangle bar =
-                    new Rectangle(
-                        sidebar.X + 14,
-                        y,
-                        sidebar.Width - 28,
-                        24);
-
-                EterniaUI.DrawProgressBar(
-                    spriteBatch,
-                    bar,
-                    affinity.Value / 15f,
-                    affinity.Color,
-                    $"{affinity.Name}: {affinity.Value}");
-
-                y += 31;
+                DrawBranchCard(spriteBatch, new Rectangle(left, y, width, 60), affinity);
+                y += 66;
             }
 
-            // ---- Milestones: every 5 nodes grants a special class bonus ----
-            var milestonePlayer =
-                Main.LocalPlayer.GetModPlayer<MilestonePlayer>();
+            y = DrawMilestones(spriteBatch, left, y + 4, width, stats, accent);
 
-            int milestones = milestonePlayer.Milestones;
-            int intoNext =
-                stats.UnlockedPassives.Count % MilestonePlayer.NodesPerMilestone;
+            DrawLegend(spriteBatch, left, y + 8, width, sidebar.Bottom - 6, accent);
+        }
 
-            y += 10;
+        private static void DrawSidebarTitle(
+            SpriteBatch spriteBatch, int x, int y, int width, string title, string note, Color accent, Color noteColor)
+        {
+            EterniaUI.DrawText(spriteBatch, title, new Vector2(x + 2, y), Color.Lerp(accent, Color.White, 0.35f), 0.62f);
 
-            EterniaUI.DrawDivider(
-                spriteBatch, sidebar.X + 14, y, sidebar.Width - 28, accent);
+            float noteWidth = FontAssets.MouseText.Value.MeasureString(note).X * 0.54f;
+            EterniaUI.DrawText(spriteBatch, note, new Vector2((int)(x + width - 2 - noteWidth), y + 2), noteColor, 0.54f);
+        }
 
-            y += 14;
+        // The page's reason to exist, on gold while there is something to spend.
+        private static void DrawPointsPlate(SpriteBatch spriteBatch, Rectangle rect, int points)
+        {
+            bool any = points > 0;
+
+            EterniaUI.FillChamfered(spriteBatch, rect, EterniaUI.PanelOutline, 3);
+            rect.Inflate(-1, -1);
+            EterniaUI.FillChamfered(spriteBatch, rect, any ? EterniaUI.GoldLight : EterniaUI.GoldDark, 3);
+            rect.Inflate(-2, -2);
+            EterniaUI.FillChamfered(spriteBatch, rect, any ? new Color(128, 92, 40) : EterniaUI.PanelSurface, 2);
+
+            EterniaIcons.DrawCentered(spriteBatch, EterniaIcons.Icon.Passives, new Vector2(rect.X + 20, rect.Center.Y));
 
             EterniaUI.DrawText(
                 spriteBatch,
-                "Milestones",
-                new Vector2(sidebar.X + 14, y),
-                Color.White,
-                0.62f);
+                points == 1 ? "1 point to spend" : any ? $"{points} points to spend" : "No points to spend",
+                new Vector2(rect.X + 40, rect.Center.Y - 9),
+                any ? EterniaUI.TitleText : EterniaUI.MutedText,
+                0.76f);
+        }
 
-            y += 26;
+        // One branch: its icon, the subclass it leads to, its affinity, how much of it is yours.
+        // A click takes the view to the first node of it that you do not own.
+        private static void DrawBranchCard(SpriteBatch spriteBatch, Rectangle card, AffinityInfo affinity)
+        {
+            AffinityGroup branch = tree?.Groups.Find(group => group.Name == affinity.Name);
+            string subclass = SubclassOf(affinity.Name);
+            bool yours = Main.LocalPlayer.GetModPlayer<SubclassPlayer>().CurrentSubclass == subclass;
+            bool hover = card.Contains(Main.MouseScreen.ToPoint());
 
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(sidebar.X + 14, y, sidebar.Width - 28, 28),
-                $"{milestones} reached   ({intoNext}/{MilestonePlayer.NodesPerMilestone})",
-                Color.Gold,
-                0.6f);
+            EterniaUI.FillChamfered(spriteBatch, card, EterniaUI.PanelOutline, 3);
+            Rectangle body = card;
+            body.Inflate(-1, -1);
+            EterniaUI.FillChamfered(
+                spriteBatch, body, yours ? EterniaUI.Gold : hover ? Color.Lerp(EterniaUI.Border, Color.White, 0.25f) : EterniaUI.Border * 0.8f, 3);
+            body.Inflate(-1, -1);
+            EterniaUI.FillChamfered(spriteBatch, body, hover ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface, 2);
 
-            if (milestones > 0)
+            EterniaIcons.DrawCentered(spriteBatch, EterniaIcons.OfAffinity(affinity.Name), new Vector2(card.X + 22, card.Y + 22));
+
+            string count = branch == null ? "" : $"{branch.Owned}/{branch.Nodes.Count}";
+            float countWidth = FontAssets.MouseText.Value.MeasureString(count).X * 0.66f;
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch, subclass, new Vector2(card.X + 42, card.Y + 5), card.Width - 54 - (int)countWidth, EterniaUI.TitleText, 0.7f);
+            EterniaUI.DrawText(
+                spriteBatch, count, new Vector2((int)(card.Right - 9 - countWidth), card.Y + 6), EterniaUI.GoldLight, 0.66f);
+            EterniaUI.DrawTrimmedText(
+                spriteBatch, $"{affinity.Name} affinity {affinity.Value}", new Vector2(card.X + 42, card.Y + 23), card.Width - 50, EterniaUI.MutedText, 0.56f);
+
+            if (card.Height >= 58)
             {
-                y += 34;
-
-                string subclassNow =
-                    Main.LocalPlayer.GetModPlayer<SubclassPlayer>().CurrentSubclass;
-
-                EterniaUI.DrawTrimmedText(
+                EterniaUI.DrawProgressBar(
                     spriteBatch,
-                    $"+{milestones}x {MilestonePlayer.PerkLabel(subclassNow)}",
-                    new Vector2(sidebar.X + 14, y),
-                    sidebar.Width - 28,
-                    new Color(210, 200, 170),
-                    0.62f);
+                    new Rectangle(card.X + 9, card.Bottom - 18, card.Width - 18, 11),
+                    branch == null ? 0f : branch.Owned / (float)branch.Nodes.Count,
+                    affinity.Color,
+                    "");
+            }
+
+            if (hover)
+            {
+                Main.LocalPlayer.mouseInterface = true;
+            }
+
+            if (branch != null && TryConsumeClick(card))
+            {
+                SoundEngine.PlaySound(SoundID.MenuTick);
+                GlideTo(branch.Name);
             }
         }
 
+        // ---- Milestones: every 5 nodes grants a special class bonus ----
+        private static int DrawMilestones(
+            SpriteBatch spriteBatch, int x, int y, int width, EterniaStatsPlayer stats, Color accent)
+        {
+            int milestones = Main.LocalPlayer.GetModPlayer<MilestonePlayer>().Milestones;
+            int intoNext = stats.UnlockedPassives.Count % MilestonePlayer.NodesPerMilestone;
+            int left = MilestonePlayer.NodesPerMilestone - intoNext;
+
+            DrawSidebarTitle(spriteBatch, x, y, width, "MILESTONES", $"{milestones} reached", accent, EterniaUI.GoldLight);
+
+            int step = width / MilestonePlayer.NodesPerMilestone;
+            int pipY = y + 36;
+
+            spriteBatch.Draw(
+                TextureAssets.MagicPixel.Value,
+                new Rectangle(x + step / 2, pipY - 1, step * (MilestonePlayer.NodesPerMilestone - 1), 2),
+                EterniaUI.GoldDark);
+
+            for (int i = 0; i < MilestonePlayer.NodesPerMilestone; i++)
+            {
+                EterniaUI.DrawSocket(
+                    spriteBatch, new Point(x + step / 2 + i * step, pipY), 9, EterniaUI.GoldLight, i < intoNext);
+            }
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                left == 1 ? "1 more node: +1x your milestone bonus" : $"{left} more nodes: +1x your milestone bonus",
+                new Vector2(x + 2, y + 52),
+                width - 4,
+                EterniaUI.MutedText,
+                0.56f);
+
+            if (milestones <= 0)
+            {
+                return y + 68;
+            }
+
+            string subclassNow = Main.LocalPlayer.GetModPlayer<SubclassPlayer>().CurrentSubclass;
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                $"Now: +{milestones}x {MilestonePlayer.PerkLabel(subclassNow)}",
+                new Vector2(x + 2, y + 68),
+                width - 4,
+                EterniaUI.GoldLight,
+                0.56f);
+
+            return y + 84;
+        }
+
+        // What the shapes and the paths say. It gives way first when the page is short.
+        private static void DrawLegend(
+            SpriteBatch spriteBatch, int x, int y, int width, int bottom, Color accent)
+        {
+            if (y + 78 > bottom)
+            {
+                return;
+            }
+
+            DrawSidebarTitle(spriteBatch, x, y, width, "WHAT THE SHAPES SAY", "", accent, EterniaUI.MutedText);
+
+            float time = Main.GlobalTimeWrappedHourly;
+            int step = width / 4;
+            Rectangle clip = new Rectangle(x - 4, y, width + 8, bottom - y);
+
+            for (int i = 0; i < 4; i++)
+            {
+                var shape = (PassiveTreeLayout.Shape)i;
+                Point at = new Point(x + step / 2 + i * step, y + 42);
+
+                // The keystone is a boulder beside the others: here it is drawn at half its size.
+                PassiveTreeArt.DrawSetting(
+                    spriteBatch, shape, at, accent, PassiveTreeArt.NodeState.Locked, false,
+                    shape == PassiveTreeLayout.Shape.Keystone ? 0.5f : 1f, time, clip);
+
+                string name = shape switch
+                {
+                    PassiveTreeLayout.Shape.Small => "small",
+                    PassiveTreeLayout.Shape.Strong => "strong",
+                    PassiveTreeLayout.Shape.Master => "master",
+                    _ => "keystone"
+                };
+
+                EterniaUI.DrawCenteredText(
+                    spriteBatch, name, new Rectangle(at.X - step / 2 - 4, y + 64, step + 8, 16), EterniaUI.MutedText, 0.54f);
+            }
+
+            if (y + 118 > bottom)
+            {
+                return;
+            }
+
+            int third = width / 3;
+
+            for (int i = 0; i < 3; i++)
+            {
+                int middle = x + third / 2 + i * third;
+                PassiveTreeArt.NodeState state = i switch
+                {
+                    0 => PassiveTreeArt.NodeState.Unlocked,
+                    1 => PassiveTreeArt.NodeState.Available,
+                    _ => PassiveTreeArt.NodeState.Locked
+                };
+
+                PassiveTreeArt.DrawLink(
+                    spriteBatch, new Point(middle - 26, y + 94), new Point(middle + 26, y + 94), accent, state, 1f, time, clip);
+
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    i == 0 ? "yours" : i == 1 ? "within reach" : "locked",
+                    new Rectangle(middle - third / 2 - 2, y + 102, third + 4, 16),
+                    EterniaUI.MutedText,
+                    0.54f);
+            }
+        }
+
+        // A short, wide page: the points and the milestones on one line, the branches' cards under
+        // them side by side (2026-12-23; it was a tall box, half of it empty, whose "Affinities"
+        // lay under its own bars).
         private static void DrawCompactSidebar(
             SpriteBatch spriteBatch,
             Rectangle sidebar,
             SoulId soul,
             EterniaStatsPlayer stats,
-            EterniaLevelPlayer level,
-            Color accent)
+            EterniaLevelPlayer level)
         {
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Class",
-                new Vector2(sidebar.X + 14, sidebar.Y + 12),
-                EterniaUI.MutedText,
-                0.58f);
+            const int Gap = 6;
+            int left = sidebar.X + 10;
+            int width = sidebar.Width - 20;
+            int plateWidth = System.Math.Min(210, width * 3 / 5);
 
-            int pointWidth =
-                System.Math.Min(126, System.Math.Max(82, sidebar.Width / 4));
+            DrawPointsPlate(spriteBatch, new Rectangle(left, sidebar.Y + 8, plateWidth, 36), level.passivePoints);
 
-            EterniaUI.DrawPill(
-                spriteBatch,
-                new Rectangle(
-                    sidebar.X + 14,
-                    sidebar.Y + 34,
-                    sidebar.Width - pointWidth - 36,
-                    30),
-                SoulRules.GetDisplayName(soul),
-                accent,
-                0.66f);
+            int milestones = Main.LocalPlayer.GetModPlayer<MilestonePlayer>().Milestones;
+            int intoNext = stats.UnlockedPassives.Count % MilestonePlayer.NodesPerMilestone;
 
-            EterniaUI.DrawPill(
+            EterniaUI.DrawTrimmedText(
                 spriteBatch,
-                new Rectangle(
-                    sidebar.Right - pointWidth - 14,
-                    sidebar.Y + 34,
-                    pointWidth,
-                    30),
-                $"Pts {level.passivePoints}",
-                Color.MediumPurple,
-                0.58f);
-
-            EterniaUI.DrawDivider(
-                spriteBatch,
-                sidebar.X + 14,
-                sidebar.Y + 78,
-                sidebar.Width - 28,
-                accent);
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Affinities",
-                new Vector2(sidebar.X + 14, sidebar.Y + 92),
-                Color.White,
-                0.58f);
+                $"Milestones: {milestones} reached ({intoNext}/{MilestonePlayer.NodesPerMilestone})",
+                new Vector2(left + plateWidth + 12, sidebar.Y + 18),
+                width - plateWidth - 12,
+                EterniaUI.GoldLight,
+                0.6f);
 
             AffinityInfo[] affinities =
                 GetAffinities(soul, stats).ToArray();
 
-            int columns =
-                affinities.Length > 4 && sidebar.Width >= 360
-                    ? 3
-                    : sidebar.Width >= 520 ? 3 : 2;
+            int columns = System.Math.Clamp(width / 124, 1, System.Math.Max(1, affinities.Length));
 
             int affinityRows =
                 (affinities.Length + columns - 1) / columns;
 
-            int gap = 8;
-            int barWidth =
-                (sidebar.Width - 28 - gap * (columns - 1)) / columns;
+            int affinityTop = sidebar.Y + 50;
 
-            int affinityTop =
-                sidebar.Y + 100;
+            int cardWidth = (width - Gap * (columns - 1)) / columns;
 
-            int affinityRowStep =
-                affinityRows > 1
-                    ? System.Math.Max(
-                        22,
-                        System.Math.Min(
-                            26,
-                            (sidebar.Bottom - affinityTop - 22) / (affinityRows - 1)))
-                    : 26;
+            int cardHeight = affinityRows == 0
+                ? 0
+                : System.Math.Min(60, (sidebar.Bottom - 8 - affinityTop - Gap * (affinityRows - 1)) / affinityRows);
 
-            for (int i = 0; i < affinities.Length; i++)
-            {
-                int column = i % columns;
-                int row = i / columns;
-
-                Rectangle bar =
-                    new Rectangle(
-                        sidebar.X + 14 + column * (barWidth + gap),
-                        affinityTop + row * affinityRowStep,
-                        barWidth,
-                        20);
-
-                EterniaUI.DrawProgressBar(
-                    spriteBatch,
-                    bar,
-                    affinities[i].Value / 15f,
-                    affinities[i].Color,
-                    $"{affinities[i].Name}: {affinities[i].Value}");
-            }
-        }
-
-        private static void DrawTree(
-            SpriteBatch spriteBatch,
-            Rectangle treeArea,
-            List<PassiveNode> currentTree,
-            EterniaStatsPlayer stats,
-            EterniaLevelPlayer level,
-            Color accent)
-        {
-            if (treeArea.Width <= 0 || treeArea.Height <= 0)
+            // Room for the icon, the name and the affinity is the least a card can be.
+            if (cardHeight < 42)
             {
                 return;
             }
 
-            List<AffinityGroup> groups =
-                GroupPassivesByAffinity(currentTree);
+            for (int i = 0; i < affinities.Length; i++)
+            {
+                DrawBranchCard(
+                    spriteBatch,
+                    new Rectangle(
+                        left + i % columns * (cardWidth + Gap),
+                        affinityTop + i / columns * (cardHeight + Gap),
+                        cardWidth,
+                        cardHeight),
+                    affinities[i]);
+            }
+        }
 
+        // =====================================================
+        // THE TREE (D-073)
+        // =====================================================
+
+        private static void DrawTree(
+            SpriteBatch spriteBatch,
+            Rectangle treeArea,
+            SoulId soul,
+            Color accent,
+            bool compactLayout)
+        {
+            if (tree == null || treeArea.Width <= 0 || treeArea.Height <= 0)
+            {
+                return;
+            }
+
+            float time = Main.GlobalTimeWrappedHourly;
+            bool clicked = HandleView(treeArea, compactLayout, out bool onCanvas);
+            PassiveLayout hovered = onCanvas && !dragMoved ? NodeUnder(treeArea, Main.MouseScreen.ToPoint()) : null;
+
+            if (clicked && hovered != null)
+            {
+                Learn(hovered);
+            }
+
+            PassiveTreeArt.DrawSky(spriteBatch, treeArea, panX, panY, time);
+
+            // Every other node breathes its branch's colour onto the sky: together, a cloud.
+            for (int i = 0; i < tree.Layouts.Count; i += 2)
+            {
+                PassiveLayout layout = tree.Layouts[i];
+                PassiveTreeArt.DrawMist(
+                    spriteBatch, ToScreen(treeArea, layout.Spot), layout.Color, layout.State == PassiveTreeArt.NodeState.Unlocked, zoom, treeArea);
+            }
+
+            Point core = ToScreen(treeArea, 0f, 0f);
+            PassiveTreeArt.DrawRings(spriteBatch, core, accent, zoom, time, treeArea);
+
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                DrawPaths(spriteBatch, treeArea, layout, core, time);
+            }
+
+            PassiveTreeArt.DrawCore(spriteBatch, core, soul, accent, zoom, time, treeArea);
+
+            // Layer by layer, not node by node: a name is never under its neighbour's setting, and
+            // the sheet is not swapped for the font a hundred times a frame.
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                DrawPassiveNode(spriteBatch, treeArea, layout, layout == hovered, time);
+            }
+
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                PassiveTreeArt.DrawNodeIcon(
+                    spriteBatch, PassiveTreeArt.IconOf(layout.Node), layout.Spot.Shape, ToScreen(treeArea, layout.Spot), layout.State, zoom, treeArea);
+            }
+
+            // Names and costs belong to the near view; the far one is shapes and light.
+            float near = MathHelper.Clamp((zoom - 0.7f) / 0.25f, 0f, 1f);
+
+            if (near > 0f)
+            {
+                foreach (PassiveLayout layout in tree.Layouts)
+                {
+                    DrawWords(spriteBatch, treeArea, layout, near);
+                }
+            }
+
+            DrawBanners(spriteBatch, treeArea, near);
+            DrawLearnedFlash(spriteBatch, treeArea, time);
+
+            const string Hint = "Drag to move  -  wheel to zoom";
+            int hintWidth = (int)(FontAssets.MouseText.Value.MeasureString(Hint).X * 0.54f);
+            PassiveTreeArt.DrawNight(
+                spriteBatch, new Rectangle(treeArea.X + 2, treeArea.Bottom - 22, hintWidth + 14, 20), 0.85f, treeArea);
+            EterniaUI.DrawText(
+                spriteBatch,
+                Hint,
+                new Vector2(treeArea.X + 9, treeArea.Bottom - 19),
+                EterniaUI.MutedText * 0.8f,
+                0.54f);
+
+            DrawViewKeys(spriteBatch, treeArea, compactLayout);
+
+            if (hovered != null)
+            {
+                EterniaUI.QueueTooltip(
+                    hovered.Node.Name,
+                    GetTooltipLines(hovered.Node, hovered.State),
+                    hovered.Color);
+            }
+        }
+
+        // ---- The view -----------------------------------------------------------------------
+
+        private static Point ToScreen(Rectangle treeArea, PassiveTreeLayout.Spot spot) =>
+            ToScreen(treeArea, spot.X, spot.Y);
+
+        private static Point ToScreen(Rectangle treeArea, float x, float y) =>
+            new Point(
+                treeArea.Center.X + (int)System.Math.Round(panX) + (int)System.Math.Round(x * zoom),
+                treeArea.Center.Y + (int)System.Math.Round(panY) + (int)System.Math.Round(y * zoom));
+
+        // The three keys at the canvas's foot, the nearest to the corner last.
+        private static Rectangle ViewKey(Rectangle treeArea, int index, bool compactLayout)
+        {
+            int width = compactLayout ? 24 : 28;
+            int height = compactLayout ? 22 : 26;
+
+            return new Rectangle(
+                treeArea.Right - 8 - (ViewSigns.Length - index) * (width + 4) + 4,
+                treeArea.Bottom - 8 - height,
+                width,
+                height);
+        }
+
+        // Drag, wheel, keys, and the glide toward where the view was sent. True on the frame a
+        // click ends (pressed and let go without dragging): with nodes this close together, a node
+        // bought on the press would be bought by every drag that starts on one.
+        private static bool HandleView(Rectangle treeArea, bool compactLayout, out bool onCanvas)
+        {
+            Point mouse = Main.MouseScreen.ToPoint();
+            bool inArea = treeArea.Contains(mouse);
+            int key = -1;
+
+            for (int i = 0; i < ViewSigns.Length; i++)
+            {
+                if (ViewKey(treeArea, i, compactLayout).Contains(mouse))
+                {
+                    key = i;
+                }
+            }
+
+            overTree = inArea;
+            onCanvas = inArea && key < 0;
+
+            if (inArea)
+            {
+                Main.LocalPlayer.mouseInterface = true;
+            }
+
+            bool left = Main.mouseLeft;
+            bool clicked = false;
+
+            if (left && !prevLeft && inArea)
+            {
+                if (key >= 0)
+                {
+                    PressViewKey(ViewSigns[key]);
+                }
+                else
+                {
+                    dragging = true;
+                    dragMoved = false;
+                    dragStart = mouse;
+                    dragLast = mouse;
+                }
+            }
+            else if (left && dragging)
+            {
+                panX += mouse.X - dragLast.X;
+                panY += mouse.Y - dragLast.Y;
+                targetPanX += mouse.X - dragLast.X;
+                targetPanY += mouse.Y - dragLast.Y;
+
+                if (System.Math.Abs(mouse.X - dragStart.X)
+                    + System.Math.Abs(mouse.Y - dragStart.Y) > 6)
+                {
+                    dragMoved = true;
+                }
+
+                dragLast = mouse;
+            }
+            else if (!left)
+            {
+                clicked = dragging && !dragMoved && onCanvas;
+                dragging = false;
+                dragMoved = false;
+            }
+
+            prevLeft = left;
+
+            if (wheelTurn != 0)
+            {
+                if (inArea)
+                {
+                    StepZoom(System.Math.Sign(wheelTurn), mouse.X - treeArea.Center.X, mouse.Y - treeArea.Center.Y);
+                }
+
+                wheelTurn = 0;
+            }
+
+            Glide();
+            return clicked;
+        }
+
+        private static void PressViewKey(char sign)
+        {
+            SoundEngine.PlaySound(SoundID.MenuTick);
+
+            if (sign == 'o')
+            {
+                targetPanX = 0f;
+                targetPanY = 0f;
+                targetZoom = 1f;
+                return;
+            }
+
+            StepZoom(sign == '+' ? 1 : -1, 0f, 0f);
+        }
+
+        // One step closer or farther. What lies under (atX, atY), measured from the middle of the
+        // canvas, stays under it; the last step out shows the whole tree instead.
+        private static void StepZoom(int direction, float atX, float atY)
+        {
+            int step = System.Math.Clamp(ZoomStep() + direction, 0, ZoomSteps.Length - 1);
+            float next = ZoomSteps[step];
+
+            if (next == targetZoom)
+            {
+                return;
+            }
+
+            if (step == 0)
+            {
+                targetPanX = -(tree.Bounds.Left + tree.Bounds.Right) / 2f * next;
+                targetPanY = -(tree.Bounds.Top + tree.Bounds.Bottom) / 2f * next;
+            }
+            else
+            {
+                targetPanX = atX - (atX - targetPanX) / targetZoom * next;
+                targetPanY = atY - (atY - targetPanY) / targetZoom * next;
+            }
+
+            targetZoom = next;
+        }
+
+        private static int ZoomStep()
+        {
+            int step = 0;
+
+            for (int i = 0; i < ZoomSteps.Length; i++)
+            {
+                if (ZoomSteps[i] <= targetZoom)
+                {
+                    step = i;
+                }
+            }
+
+            return step;
+        }
+
+        // Sends the view to a branch: the first node of it that is not yours yet.
+        private static void GlideTo(string affinity)
+        {
+            PassiveLayout goal = null;
+
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                if (layout.Node.AffinityType != affinity)
+                {
+                    continue;
+                }
+
+                goal = layout;
+
+                if (layout.State != PassiveTreeArt.NodeState.Unlocked)
+                {
+                    break;
+                }
+            }
+
+            if (goal != null)
+            {
+                targetZoom = 1f;
+                targetPanX = -goal.Spot.X;
+                targetPanY = -goal.Spot.Y;
+            }
+        }
+
+        private static void Glide()
+        {
+            // The middle of the canvas never leaves the tree: there is no empty night to get lost in.
+            targetPanX = System.Math.Clamp(targetPanX, -tree.Bounds.Right * targetZoom, -tree.Bounds.Left * targetZoom);
+            targetPanY = System.Math.Clamp(targetPanY, -tree.Bounds.Bottom * targetZoom, -tree.Bounds.Top * targetZoom);
+
+            const float Share = 0.24f;
+            panX += (targetPanX - panX) * Share;
+            panY += (targetPanY - panY) * Share;
+            zoom += (targetZoom - zoom) * Share;
+
+            if (System.Math.Abs(targetZoom - zoom) < 0.004f &&
+                System.Math.Abs(targetPanX - panX) < 0.6f &&
+                System.Math.Abs(targetPanY - panY) < 0.6f)
+            {
+                panX = targetPanX;
+                panY = targetPanY;
+                zoom = targetZoom;
+            }
+        }
+
+        private static void DrawViewKeys(SpriteBatch spriteBatch, Rectangle treeArea, bool compactLayout)
+        {
+            Point mouse = Main.MouseScreen.ToPoint();
+            int step = ZoomStep();
+
+            for (int i = 0; i < ViewSigns.Length; i++)
+            {
+                Rectangle key = ViewKey(treeArea, i, compactLayout);
+                bool enabled = ViewSigns[i] == 'o' || (ViewSigns[i] == '-' ? step > 0 : step < ZoomSteps.Length - 1);
+                PassiveTreeArt.DrawViewKey(spriteBatch, key, ViewSigns[i], key.Contains(mouse), enabled);
+            }
+        }
+
+        // ---- The nodes ----------------------------------------------------------------------
+
+        // The node under the mouse, by its shape: the corners of a diamond's box are sky.
+        private static PassiveLayout NodeUnder(Rectangle treeArea, Point mouse)
+        {
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                Point at = ToScreen(treeArea, layout.Spot);
+                int dx = System.Math.Abs(mouse.X - at.X), dy = System.Math.Abs(mouse.Y - at.Y);
+                float reach = layout.Spot.Radius * zoom + 4f;
+
+                bool under = layout.Spot.Shape == PassiveTreeLayout.Shape.Keystone
+                    ? dx + dy <= reach
+                    : dx * dx + dy * dy <= reach * reach;
+
+                if (under)
+                {
+                    return layout;
+                }
+            }
+
+            return null;
+        }
+
+        private static void Learn(PassiveLayout layout)
+        {
+            if (layout.State != PassiveTreeArt.NodeState.Available)
+            {
+                return;
+            }
+
+            if (ProgressionService.TryUnlockPassive(Main.LocalPlayer, layout.Node))
+            {
+                SoundEngine.PlaySound(SoundID.ResearchComplete);
+                learned = layout;
+                learnedAt = Main.GlobalTimeWrappedHourly;
+            }
+            else
+            {
+                SoundEngine.PlaySound(SoundID.MenuClose);
+            }
+
+            tree.Known = false;
+        }
+
+        // One path per prerequisite, or from the core for a branch's first node.
+        private static void DrawPaths(
+            SpriteBatch spriteBatch, Rectangle treeArea, PassiveLayout layout, Point core, float time)
+        {
+            Point to = ToScreen(treeArea, layout.Spot);
+
+            if (layout.Parents.Count == 0)
+            {
+                PassiveTreeArt.DrawLink(spriteBatch, core, to, layout.Color, layout.State, zoom, time, treeArea);
+                return;
+            }
+
+            foreach (PassiveLayout parent in layout.Parents)
+            {
+                // After a fan one owned parent is enough: only the path you came by is lit.
+                PassiveTreeArt.NodeState state =
+                    parent.State == PassiveTreeArt.NodeState.Unlocked && (layout.Ready || layout.State == PassiveTreeArt.NodeState.Unlocked)
+                        ? layout.State
+                        : PassiveTreeArt.NodeState.Locked;
+
+                PassiveTreeArt.DrawLink(
+                    spriteBatch, ToScreen(treeArea, parent.Spot), to, layout.Color, state, zoom, time, treeArea);
+            }
+        }
+
+        private static void DrawPassiveNode(
+            SpriteBatch spriteBatch, Rectangle treeArea, PassiveLayout layout, bool hovered, float time)
+        {
+            PassiveTreeArt.DrawSetting(
+                spriteBatch,
+                layout.Spot.Shape,
+                ToScreen(treeArea, layout.Spot),
+                layout.Color,
+                layout.State,
+                hovered,
+                zoom,
+                time,
+                treeArea);
+        }
+
+        private static void DrawWords(
+            SpriteBatch spriteBatch, Rectangle treeArea, PassiveLayout layout, float fade)
+        {
+            Point at = ToScreen(treeArea, layout.Spot);
+
+            PassiveTreeArt.DrawName(
+                spriteBatch,
+                layout.NameLines,
+                (int)(layout.Spot.LabelWidth * zoom),
+                (int)(NameLineHeight * zoom),
+                at,
+                (int)(layout.Spot.Radius * zoom),
+                layout.State,
+                NameScale * zoom,
+                fade,
+                treeArea);
+
+            if (layout.State != PassiveTreeArt.NodeState.Unlocked)
+            {
+                PassiveTreeArt.DrawCost(
+                    spriteBatch, layout.Node.Cost, layout.Spot.Shape, at, layout.State, zoom, fade, treeArea);
+            }
+        }
+
+        // Each branch's ribbon: its subclass and count beside its first node; from afar, its icon
+        // and count beside its arm.
+        private static void DrawBanners(SpriteBatch spriteBatch, Rectangle treeArea, float near)
+        {
+            foreach (AffinityGroup group in tree.Groups)
+            {
+                bool close = near > 0.5f;
+                Rectangle banner = close ? group.NearBanner : group.FarBanner;
+
+                if (banner.Width <= 0)
+                {
+                    continue;
+                }
+
+                Point corner = ToScreen(treeArea, banner.X, banner.Y);
+
+                PassiveTreeArt.DrawBanner(
+                    spriteBatch,
+                    new Rectangle(corner.X, corner.Y, (int)(banner.Width * zoom), (int)(banner.Height * zoom)),
+                    group.Color,
+                    EterniaIcons.OfAffinity(group.Name),
+                    close ? SubclassOf(group.Name) : null,
+                    $"{group.Owned}/{group.Nodes.Count}",
+                    close ? BannerScale * zoom : BannerScale * zoom * 2f,
+                    System.Math.Abs(near * 2f - 1f),
+                    treeArea);
+            }
+        }
+
+        private static void DrawLearnedFlash(SpriteBatch spriteBatch, Rectangle treeArea, float time)
+        {
+            if (learned == null)
+            {
+                return;
+            }
+
+            float progress = (time - learnedAt) / LearnedSeconds;
+
+            // Below 0 the game's clock has started its hour again.
+            if (progress < 0f || progress >= 1f)
+            {
+                learned = null;
+                return;
+            }
+
+            PassiveTreeArt.DrawLearned(
+                spriteBatch, learned.Spot.Shape, ToScreen(treeArea, learned.Spot), learned.Color, progress, zoom, treeArea);
+        }
+
+        // ---- Laying it out ------------------------------------------------------------------
+
+        // Lays the Soul's tree out once and keeps it until the Soul or the page's size changes (it
+        // was laid out again on every frame), then asks what is owned only when that can have moved.
+        private static void PrepareTree(
+            List<PassiveNode> currentTree,
+            SoulId activeSoul,
+            Rectangle treeArea,
+            EterniaStatsPlayer stats,
+            EterniaLevelPlayer level)
+        {
+            if (currentTree == null || currentTree.Count == 0)
+            {
+                tree = null;
+                return;
+            }
+
+            if (tree == null || tree.Soul != activeSoul || tree.Width != treeArea.Width || tree.Height != treeArea.Height)
+            {
+                List<AffinityGroup> groups = GroupPassivesByAffinity(currentTree);
+                List<PassiveLayout> layouts = BuildLayouts(groups, treeArea);
+
+                if (layouts.Count == 0)
+                {
+                    tree = null;
+                    return;
+                }
+
+                LinkParents(activeSoul, layouts);
+                tree = new TreeView(activeSoul, treeArea.Width, treeArea.Height, groups, layouts);
+                PlaceBanners(treeArea);
+                learned = null;
+            }
+
+            if (tree.Known &&
+                tree.KnownOwned == stats.UnlockedPassives.Count &&
+                tree.KnownPoints == level.passivePoints)
+            {
+                return;
+            }
+
+            foreach (AffinityGroup group in tree.Groups)
+            {
+                group.Owned = 0;
+            }
+
+            foreach (PassiveLayout layout in tree.Layouts)
+            {
+                layout.State = GetPassiveState(layout.Node, stats, level);
+                layout.Ready = PassiveRegistry.PrerequisitesMet(activeSoul, layout.Node, stats.UnlockedPassives);
+
+                if (layout.State == PassiveTreeArt.NodeState.Unlocked)
+                {
+                    layout.Group.Owned++;
+                }
+            }
+
+            tree.Known = true;
+            tree.KnownOwned = stats.UnlockedPassives.Count;
+            tree.KnownPoints = level.passivePoints;
+        }
+
+        // The least a ring steps out: a keystone needs more sky than the rest. The layout pushes a
+        // ring farther still when its nodes or their names would touch the ones before it.
+        private static float TierStep(PassiveKind kind) => kind switch
+        {
+            PassiveKind.Keystone => 66f,
+            _ => 50f
+        };
+
+        private static List<PassiveLayout> BuildLayouts(
+            List<AffinityGroup> groups,
+            Rectangle treeArea)
+        {
             List<PassiveLayout> layouts =
-                BuildLayouts(groups, treeArea);
+                new List<PassiveLayout>();
 
+            if (groups.Count == 0 ||
+                treeArea.Width <= 0 ||
+                treeArea.Height <= 0)
+            {
+                return layouts;
+            }
+
+            // A spiral: each branch is an arm that leaves the core and bends round it, so three
+            // branches of thirteen rings fit the page (PassiveTreeLayout, D-073).
+            const float hubRadius = PassiveTreeLayout.HubRadius;
+            const float laneSpacing = PassiveTreeLayout.LaneSpacing;
+
+            for (int b = 0; b < groups.Count; b++)
+            {
+                var rings = new List<List<PassiveTreeLayout.Spot>>();
+                var steps = new List<float>();
+
+                foreach (List<PassiveNode> tier in PassiveRegistry.BuildTiers(groups[b].Nodes))
+                {
+                    var ring = new List<PassiveTreeLayout.Spot>();
+
+                    foreach (PassiveNode node in tier)
+                    {
+                        string[] lines = SplitName(node);
+                        float width = 0f;
+
+                        foreach (string line in lines)
+                        {
+                            width = System.Math.Max(width, FontAssets.MouseText.Value.MeasureString(line).X * NameScale);
+                        }
+
+                        var spot = new PassiveTreeLayout.Spot(
+                            PassiveTreeLayout.ShapeOf(node.Cost, node.Kind == PassiveKind.Minor, node.Kind == PassiveKind.Keystone),
+                            (int)System.Math.Ceiling(width),
+                            lines.Length * NameLineHeight);
+
+                        ring.Add(spot);
+                        layouts.Add(new PassiveLayout(node, spot, lines, groups[b]));
+                    }
+
+                    rings.Add(ring);
+                    steps.Add(TierStep(tier[0].Kind));
+                }
+
+                PassiveTreeLayout.PlaceBranch(
+                    rings, steps, PassiveTreeLayout.AngleOf(b, groups.Count), hubRadius, laneSpacing);
+            }
+
+            return layouts;
+        }
+
+        // The name under a node, in two even lines when it is long. The affinity prefix is dropped
+        // (it's obvious from the branch) so "Bleed Adept" reads as just "Adept".
+        private static string[] SplitName(PassiveNode node)
+        {
+            string name = node.Name.StartsWith(node.AffinityType + " ")
+                ? node.Name.Substring(node.AffinityType.Length + 1)
+                : node.Name;
+
+            return EterniaUI.SplitInTwo(name);
+        }
+
+        private static void LinkParents(SoulId activeSoul, List<PassiveLayout> layouts)
+        {
             // Built by hand, not ToDictionary: a duplicate name (a data fault -- the Mage's
             // generated path nodes wrapped and collided until 2026-09-19) used to throw here,
             // and an exception in a layer aborts the rest of the interface, cursor included.
@@ -569,203 +1265,88 @@ namespace Eternia.Content.UI
                 byName.TryAdd(layout.Node.Name, layout);
             }
 
-            SoulId activeSoul =
-                Main.LocalPlayer.GetModPlayer<EterniaPlayer>().ActiveSoul;
-
-            // How far the farthest node sits from the hub (canvas space).
-            int reach = 200;
-
             foreach (PassiveLayout layout in layouts)
             {
-                reach = System.Math.Max(reach, System.Math.Abs(layout.Rect.Center.X));
-                reach = System.Math.Max(reach, System.Math.Abs(layout.Rect.Center.Y));
-            }
-
-            // ---- Input: drag to pan, mouse wheel to zoom ----
-            Point mouse = Main.MouseScreen.ToPoint();
-            bool inArea = treeArea.Contains(mouse);
-
-            if (inArea)
-            {
-                Main.LocalPlayer.mouseInterface = true;
-
-                int wheel = Terraria.GameInput.PlayerInput.ScrollWheelDeltaForUI;
-                if (wheel != 0)
+                foreach (string prerequisite in PassiveRegistry.GetPrerequisites(activeSoul, layout.Node))
                 {
-                    zoom = System.Math.Clamp(
-                        zoom + wheel * 0.0008f, MinZoom, MaxZoom);
-                }
-            }
-
-            bool left = Main.mouseLeft;
-            bool pressStart = left && !prevLeft;
-
-            if (pressStart && inArea)
-            {
-                dragging = true;
-                dragMoved = false;
-                dragStart = mouse;
-                dragLast = mouse;
-            }
-            else if (left && dragging)
-            {
-                panX += mouse.X - dragLast.X;
-                panY += mouse.Y - dragLast.Y;
-
-                if (System.Math.Abs(mouse.X - dragStart.X)
-                    + System.Math.Abs(mouse.Y - dragStart.Y) > 6)
-                {
-                    dragMoved = true;
-                }
-
-                dragLast = mouse;
-            }
-
-            if (!left)
-            {
-                dragging = false;
-            }
-
-            prevLeft = left;
-
-            int scaledReach = (int)(reach * zoom) + 40;
-            panX = System.Math.Clamp(panX, -scaledReach, scaledReach);
-            panY = System.Math.Clamp(panY, -scaledReach, scaledReach);
-
-            int ox = treeArea.Center.X + panX;
-            int oy = treeArea.Center.Y + panY;
-            float z = zoom;
-
-            // Maps a canvas-space rect to its on-screen rect at the current pan+zoom.
-            Rectangle ToScreen(Rectangle canvasRect)
-            {
-                int cx = ox + (int)(canvasRect.Center.X * z);
-                int cy = oy + (int)(canvasRect.Center.Y * z);
-                int w = System.Math.Max(1, (int)(canvasRect.Width * z));
-                int h = System.Math.Max(1, (int)(canvasRect.Height * z));
-                return new Rectangle(cx - w / 2, cy - h / 2, w, h);
-            }
-
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            // ---- Connectors: one line per prerequisite (or to the hub). ----
-            foreach (PassiveLayout layout in layouts)
-            {
-                Rectangle childRect = ToScreen(layout.Rect);
-
-                List<string> prereqs =
-                    PassiveRegistry.GetPrerequisites(activeSoul, layout.Node);
-
-                bool childOwned =
-                    stats.UnlockedPassives.Contains(layout.Node.Name);
-
-                bool ready =
-                    PassiveRegistry.PrerequisitesMet(activeSoul, layout.Node, stats.UnlockedPassives);
-
-                List<Point> parents = new List<Point>();
-
-                if (prereqs.Count == 0)
-                {
-                    parents.Add(new Point(ox, oy));
-                }
-                else
-                {
-                    foreach (string prereq in prereqs)
+                    if (byName.TryGetValue(prerequisite, out PassiveLayout parent))
                     {
-                        if (byName.TryGetValue(prereq, out PassiveLayout parent))
-                        {
-                            parents.Add(ToScreen(parent.Rect).Center);
-                        }
-                    }
-                }
-
-                foreach (Point parentCenter in parents)
-                {
-                    if (!treeArea.Contains(childRect.Center) ||
-                        !treeArea.Contains(parentCenter))
-                    {
-                        continue;
-                    }
-
-                    Vector2 pA = parentCenter.ToVector2();
-                    Vector2 pC = childRect.Center.ToVector2();
-
-                    if (childOwned)
-                    {
-                        EterniaUI.DrawLine(
-                            spriteBatch, pA, pC, layout.Color * 0.30f, 7f * z);
-                        EterniaUI.DrawLine(
-                            spriteBatch, pA, pC,
-                            Color.Lerp(layout.Color, Color.White, 0.35f) * 0.95f, 3f * z);
-                    }
-                    else if (ready)
-                    {
-                        float p =
-                            0.5f + 0.5f * (float)System.Math.Sin(
-                                Main.GlobalTimeWrappedHourly * 3f);
-
-                        EterniaUI.DrawLine(
-                            spriteBatch, pA, pC,
-                            layout.Color * (0.35f + 0.4f * p), 3f * z);
-                    }
-                    else
-                    {
-                        EterniaUI.DrawLine(
-                            spriteBatch, pA, pC, layout.Color * 0.28f, 2f * z);
+                        layout.Parents.Add(parent);
                     }
                 }
             }
+        }
 
-            // ---- Central hub marker with an arcane glow ----
-            if (treeArea.Contains(new Point(ox, oy)))
+        private const float BannerScale = 0.62f;
+
+        // Finds each ribbon a place on the open sky, once: never over a node or a name.
+        private static void PlaceBanners(Rectangle treeArea)
+        {
+            var nearTaken = new List<PassiveTreeLayout.Box>();
+            var farTaken = new List<PassiveTreeLayout.Box>();
+            const int Core = PassiveTreeLayout.CoreKeepOut;
+            var core = new PassiveTreeLayout.Box(-Core, -Core, Core, Core);
+            nearTaken.Add(core);
+            farTaken.Add(core);
+
+            foreach (PassiveLayout layout in tree.Layouts)
             {
-                float hubPulse =
-                    0.5f + 0.5f * (float)System.Math.Sin(
-                        Main.GlobalTimeWrappedHourly * 2f);
-
-                int hw = (int)(46 * z);
-                int hh = (int)(22 * z);
-
-                Rectangle glow =
-                    new Rectangle(ox - (int)(hw * 1.35f), oy - (int)(hh * 1.55f),
-                        (int)(hw * 2.7f), (int)(hh * 3.1f));
-                spriteBatch.Draw(pixel, glow, accent * (0.12f + 0.08f * hubPulse));
-
-                Rectangle hub =
-                    new Rectangle(ox - hw, oy - hh, hw * 2, hh * 2);
-
-                spriteBatch.Draw(pixel, hub, EterniaUI.PanelSurface * 0.96f);
-                EterniaUI.DrawBorder(
-                    spriteBatch, hub, accent * (0.6f + 0.35f * hubPulse), 2);
-                EterniaUI.DrawCenteredText(
-                    spriteBatch, "CORE", hub, accent * 0.92f, 0.62f * z);
+                nearTaken.Add(layout.Spot.Body);
+                nearTaken.Add(layout.Spot.Label);
+                farTaken.Add(layout.Spot.Body);
             }
 
-            // ---- Nodes: reuse the card (click/tooltip); drags suppress clicks ----
-            foreach (PassiveLayout layout in layouts)
-            {
-                Rectangle rect = ToScreen(layout.Rect);
+            // The far view shows this much of the canvas; its foot holds the keys and the hint.
+            float far = ZoomSteps[0];
+            float middleX = (tree.Bounds.Left + tree.Bounds.Right) / 2f;
+            float middleY = (tree.Bounds.Top + tree.Bounds.Bottom) / 2f;
+            float halfX = (treeArea.Width / 2f - 6f) / far;
+            float halfY = (treeArea.Height / 2f - 6f) / far;
+            var farLimits = new PassiveTreeLayout.Box(
+                middleX - halfX, middleY - halfY, middleX + halfX, middleY + halfY - 36f / far);
+            var nearLimits = new PassiveTreeLayout.Box(
+                tree.Bounds.Left - 200f, tree.Bounds.Top - 60f, tree.Bounds.Right + 200f, tree.Bounds.Bottom + 60f);
 
-                if (treeArea.Contains(rect))
+            foreach (AffinityGroup group in tree.Groups)
+            {
+                List<PassiveLayout> own = tree.Layouts.FindAll(layout => layout.Group == group);
+
+                if (own.Count == 0)
                 {
-                    DrawPassiveNode(
-                        spriteBatch,
-                        layout.Node,
-                        rect,
-                        layout.Color,
-                        stats,
-                        level,
-                        !dragMoved,
-                        z);
+                    continue;
+                }
+
+                float words = FontAssets.MouseText.Value.MeasureString(SubclassOf(group.Name) + "  20/20").X * BannerScale;
+
+                group.NearBanner = FindBanner(nearTaken, 46 + (int)words, 28, own[0].Spot, nearLimits);
+                group.FarBanner = FindBanner(farTaken, 184, 52, own[own.Count * 4 / 5].Spot, farLimits);
+            }
+        }
+
+        private static Rectangle FindBanner(
+            List<PassiveTreeLayout.Box> taken, int width, int height, PassiveTreeLayout.Spot near, PassiveTreeLayout.Box limits)
+        {
+            if (!PassiveTreeLayout.FindFree(taken, width, height, near.X, near.Y, limits, out int x, out int y))
+            {
+                return Rectangle.Empty;
+            }
+
+            taken.Add(new PassiveTreeLayout.Box(x, y, x + width, y + height));
+            return new Rectangle(x, y, width, height);
+        }
+
+        // The subclass a branch leads to.
+        private static string SubclassOf(string affinity)
+        {
+            foreach (KeyValuePair<string, string> pair in ClassPromotionRules.PromotionAffinity)
+            {
+                if (pair.Value == affinity)
+                {
+                    return pair.Key;
                 }
             }
 
-            EterniaUI.DrawText(
-                spriteBatch,
-                "Drag to pan  -  wheel to zoom",
-                new Vector2(treeArea.X + 6, treeArea.Bottom - 20),
-                EterniaUI.MutedText * 0.8f,
-                0.5f);
+            return affinity;
         }
 
         // === v1 subclass gating =====================================================
@@ -811,608 +1392,14 @@ namespace Eternia.Content.UI
                 .ToList();
         }
 
-        // Minor and Notable share one card size so the tree reads uniform; only the
-        // Keystone is larger (it's the gold capstone). Styling still distinguishes
-        // them, not size.
-        private static int CardWidth(PassiveKind kind) => kind switch
-        {
-            PassiveKind.Keystone => 238,
-            _ => 198
-        };
-
-        private static int CardHeight(PassiveKind kind) => kind switch
-        {
-            PassiveKind.Keystone => 58,
-            _ => 40
-        };
-
-        // TierStep is a tier's full footprint (card diagonal + gap). Spacing two
-        // adjacent tiers by half of each of their TierSteps guarantees the cards
-        // can't overlap no matter which way the spoke points, because a card's
-        // diagonal is the largest distance from its center to a corner.
-        private static float TierStep(PassiveKind kind) => kind switch
-        {
-            PassiveKind.Keystone => 263f, // sqrt(238^2+58^2) + gap
-            _ => 220f                     // sqrt(198^2+40^2) + gap
-        };
-
-        private static float LaneSpacing(PassiveKind kind) => kind switch
-        {
-            PassiveKind.Keystone => 259f,
-            _ => 216f
-        };
-
-        // Grow node text WITHOUT widening the card: wrap the name across up to two
-        // lines (the cards have spare vertical room) and center the block. A short
-        // name stays one big centered line; a long two-word name splits instead of
-        // shrinking or truncating.
-        private static void DrawNodeLabel(
-            SpriteBatch spriteBatch,
-            string text,
-            Rectangle rect,
-            Color color,
-            float baseScale,
-            float uiScale)
-        {
-            float scale = baseScale * uiScale;
-            int maxWidth = rect.Width - (int)(12 * uiScale);
-
-            if (maxWidth <= 4 || string.IsNullOrEmpty(text))
-            {
-                return;
-            }
-
-            List<string> lines = EterniaUI.WrapText(text, maxWidth, scale);
-
-            if (lines.Count == 0)
-            {
-                return;
-            }
-
-            if (lines.Count > 2)
-            {
-                lines = lines.GetRange(0, 2);
-            }
-
-            int lineStep = (int)(19 * scale);
-            int blockHeight = lines.Count * lineStep;
-            int startY = rect.Y + (rect.Height - blockHeight) / 2;
-
-            for (int i = 0; i < lines.Count; i++)
-            {
-                float lineWidth =
-                    FontAssets.MouseText.Value.MeasureString(lines[i]).X * scale;
-
-                int x = rect.X + (int)((rect.Width - lineWidth) / 2f);
-
-                EterniaUI.DrawText(
-                    spriteBatch,
-                    lines[i],
-                    new Vector2(x, startY + i * lineStep),
-                    color,
-                    scale);
-            }
-        }
-
-        private static List<PassiveLayout> BuildLayouts(
-            List<AffinityGroup> groups,
-            Rectangle treeArea)
-        {
-            List<PassiveLayout> layouts =
-                new List<PassiveLayout>();
-
-            if (groups.Count == 0 ||
-                treeArea.Width <= 0 ||
-                treeArea.Height <= 0)
-            {
-                return layouts;
-            }
-
-            int branchCount = groups.Count;
-
-            // Radial web. Each affinity branch is a spoke; nodes march outward by
-            // tier, and each tier's spacing/size follows its node KIND -- Minor
-            // "path" nodes are small dots packed tightly, Notables are cards, and the
-            // Keystone at the end is large. Positions are canvas-space (hub at 0,0).
-            float hubRadius = 150f;
-
-            for (int b = 0; b < branchCount; b++)
-            {
-                double angle =
-                    -System.Math.PI / 2.0
-                    + 2.0 * System.Math.PI * b / branchCount;
-
-                float dirX = (float)System.Math.Cos(angle);
-                float dirY = (float)System.Math.Sin(angle);
-
-                float perpX = -dirY;
-                float perpY = dirX;
-
-                List<List<PassiveNode>> tiers =
-                    PassiveRegistry.BuildTiers(groups[b].Nodes);
-
-                // Each tier's dominant kind drives both its own lane spacing and how
-                // far the spoke must step to reach it, so a wide Keystone gets extra
-                // clearance from the Minor tier before it (single-kind stepping used
-                // to let the keystone overlap the last path node).
-                PassiveKind[] tierKinds = new PassiveKind[tiers.Count];
-                for (int t = 0; t < tiers.Count; t++)
-                {
-                    PassiveKind k = PassiveKind.Minor;
-                    foreach (PassiveNode n in tiers[t])
-                    {
-                        if (n.Kind > k)
-                        {
-                            k = n.Kind;
-                        }
-                    }
-                    tierKinds[t] = k;
-                }
-
-                float radius =
-                    hubRadius + TierStep(tierKinds[0]) * 0.5f;
-
-                for (int t = 0; t < tiers.Count; t++)
-                {
-                    List<PassiveNode> tierNodes = tiers[t];
-                    int count = tierNodes.Count;
-
-                    float laneSpacing = LaneSpacing(tierKinds[t]);
-
-                    for (int j = 0; j < count; j++)
-                    {
-                        float laneOffset =
-                            (j - (count - 1) / 2f) * laneSpacing;
-
-                        int cx = (int)System.Math.Round(
-                            dirX * radius + perpX * laneOffset);
-                        int cy = (int)System.Math.Round(
-                            dirY * radius + perpY * laneOffset);
-
-                        int w = CardWidth(tierNodes[j].Kind);
-                        int h = CardHeight(tierNodes[j].Kind);
-
-                        Rectangle rect =
-                            new Rectangle(cx - w / 2, cy - h / 2, w, h);
-
-                        layouts.Add(
-                            new PassiveLayout(
-                                tierNodes[j], rect, groups[b].Color));
-                    }
-
-                    // Half of this tier's footprint + half of the next tier's:
-                    // neither card can reach the other regardless of spoke angle.
-                    if (t < tiers.Count - 1)
-                    {
-                        radius += 0.5f *
-                            (TierStep(tierKinds[t]) + TierStep(tierKinds[t + 1]));
-                    }
-                }
-            }
-
-            return layouts;
-        }
-
-        private static void DrawPassiveNode(
-            SpriteBatch spriteBatch,
-            PassiveNode passive,
-            Rectangle rect,
-            Color accent,
-            EterniaStatsPlayer stats,
-            EterniaLevelPlayer level,
-            bool allowClicks,
-            float uiScale)
-        {
-            if (passive.Kind == PassiveKind.Minor)
-            {
-                DrawMinorNode(
-                    spriteBatch, passive, rect, accent, stats, level,
-                    allowClicks, uiScale);
-                return;
-            }
-
-            if (passive.Kind == PassiveKind.Keystone)
-            {
-                DrawKeystoneNode(
-                    spriteBatch, passive, rect, accent, stats, level,
-                    allowClicks, uiScale);
-                return;
-            }
-
-            PassiveState state =
-                GetPassiveState(passive, stats, level);
-
-            Texture2D pixel =
-                TextureAssets.MagicPixel.Value;
-
-            // Brightness has to MEAN something: owned is brightest, then affordable, then
-            // priced-out, then locked. It used to darken owned nodes while washing available
-            // ones toward the panel, so the ladder was not monotonic and you could not read
-            // your own progress off the tree at a glance.
-            Color fill =
-                state switch
-                {
-                    PassiveState.Unlocked => Color.Lerp(accent, Color.White, 0.10f),
-                    PassiveState.Available => Color.Lerp(accent, EterniaUI.PanelSurface, 0.55f),
-
-                    // Amber, deliberately a different HUE. "You qualify, you just cannot
-                    // afford it" is a different kind of no from "not yet", and the old tint
-                    // (44,38,54) sat so close to the locked (35,39,47) that the difference
-                    // read as a rendering glitch instead of information.
-                    PassiveState.NoPoints => new Color(74, 58, 30),
-
-                    _ => new Color(28, 31, 38)
-                };
-
-            // RPG flourish: soft halo behind owned/available nodes, a gentle pulse
-            // on nodes you can take right now, and a crafted double frame.
-            float pulse =
-                0.5f + 0.5f * (float)System.Math.Sin(
-                    Main.GlobalTimeWrappedHourly * 3f + rect.X * 0.05f);
-
-            int haloPad = System.Math.Max(2, (int)(5 * uiScale));
-
-            if (state == PassiveState.Unlocked)
-            {
-                Rectangle halo = rect;
-                halo.Inflate(haloPad, haloPad);
-                spriteBatch.Draw(pixel, halo, accent * 0.30f);
-            }
-            else if (state == PassiveState.Available)
-            {
-                Rectangle halo = rect;
-                halo.Inflate(haloPad, haloPad);
-                spriteBatch.Draw(pixel, halo, accent * (0.14f + 0.18f * pulse));
-            }
-
-            spriteBatch.Draw(pixel, rect, fill * 0.96f);
-
-            Rectangle innerBevel = rect;
-            innerBevel.Inflate(-2, -2);
-            EterniaUI.DrawBorder(spriteBatch, innerBevel, Color.White * 0.10f);
-
-            Color frame =
-                state switch
-                {
-                    // The pulse is what draws the eye to what you can take right now; it does
-                    // the attention-grabbing so owned nodes don't have to compete for it.
-                    PassiveState.Available => accent * (0.5f + 0.4f * pulse),
-                    PassiveState.Unlocked => Color.Lerp(accent, Color.White, 0.25f),
-                    PassiveState.NoPoints => new Color(214, 162, 74) * 0.75f,
-                    _ => accent * 0.35f
-                };
-
-            EterniaUI.DrawBorder(spriteBatch, rect, frame);
-
-            float unscaledHeight = rect.Height / System.Math.Max(0.01f, uiScale);
-            float unscaledWidth = rect.Width / System.Math.Max(0.01f, uiScale);
-
-            bool compactNode =
-                unscaledHeight < 50f ||
-                unscaledWidth < 128f;
-
-            string label =
-                state switch
-                {
-                    PassiveState.Unlocked => compactNode ? "Owned" : "Owned",
-                    PassiveState.Available => compactNode ? "Open" : "Unlock",
-                    PassiveState.NoPoints => compactNode ? "0 pt" : "No pts",
-                    _ => compactNode ? "Lock" : "Locked"
-                };
-
-            if (compactNode)
-            {
-                bool textOnlyNode =
-                    unscaledHeight < 42f;
-
-                int compactButtonHeight =
-                    textOnlyNode
-                        ? 0
-                        : System.Math.Clamp(rect.Height - 34, 18, 22);
-
-                DrawNodeLabel(
-                    spriteBatch,
-                    passive.Name,
-                    rect,
-                    Color.White,
-                    0.95f,
-                    uiScale);
-
-                bool compactClicked =
-                    textOnlyNode
-                        ? TryConsumeNodeClick(
-                            rect,
-                            state == PassiveState.Available)
-                        : EterniaUI.DrawButton(
-                            spriteBatch,
-                            new Rectangle(
-                                rect.X + 8,
-                                rect.Bottom - compactButtonHeight - 6,
-                                rect.Width - 16,
-                                compactButtonHeight),
-                            label,
-                            accent,
-                            state == PassiveState.Available);
-
-                if (compactClicked && allowClicks)
-                {
-                    if (ProgressionService.TryUnlockPassive(
-                        Main.LocalPlayer,
-                        passive))
-                    {
-                        SoundEngine.PlaySound(SoundID.ResearchComplete);
-                    }
-                    else
-                    {
-                        SoundEngine.PlaySound(SoundID.MenuClose);
-                    }
-                }
-
-                if (rect.Contains(Main.MouseScreen.ToPoint()))
-                {
-                    Main.LocalPlayer.mouseInterface = true;
-                    EterniaUI.QueueTooltip(
-                        passive.Name,
-                        GetTooltipLines(passive, state),
-                        accent);
-                }
-
-                return;
-            }
-
-            EterniaUI.DrawTrimmedText(
-                spriteBatch,
-                passive.Name,
-                new Vector2(rect.X + 10, rect.Y + 8),
-                rect.Width - 20,
-                Color.White,
-                0.58f);
-
-            string effect =
-                $"+{passive.AffinityAmount} {passive.AffinityType}";
-
-            EterniaUI.DrawTrimmedText(
-                spriteBatch,
-                effect,
-                new Vector2(rect.X + 10, rect.Y + 28),
-                System.Math.Max(58, rect.Width - 94),
-                EterniaUI.MutedText,
-                0.5f);
-
-            Rectangle cost =
-                new Rectangle(
-                    rect.Right - 52,
-                    rect.Y + 27,
-                    42,
-                    18);
-
-            EterniaUI.DrawPill(
-                spriteBatch,
-                cost,
-                $"{passive.Cost} pt",
-                Color.MediumPurple,
-                0.46f);
-
-            Rectangle button =
-                new Rectangle(
-                    rect.Right - 74,
-                    rect.Bottom - 25,
-                    64,
-                    19);
-
-            bool clicked =
-                EterniaUI.DrawButton(
-                    spriteBatch,
-                    button,
-                    label,
-                    accent,
-                    state == PassiveState.Available);
-
-            if (clicked && allowClicks)
-            {
-                if (ProgressionService.TryUnlockPassive(
-                    Main.LocalPlayer,
-                    passive))
-                {
-                    SoundEngine.PlaySound(SoundID.ResearchComplete);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(SoundID.MenuClose);
-                }
-            }
-
-            if (rect.Contains(Main.MouseScreen.ToPoint()))
-            {
-                Main.LocalPlayer.mouseInterface = true;
-                EterniaUI.QueueTooltip(
-                    passive.Name,
-                    GetTooltipLines(passive, state),
-                    accent);
-            }
-        }
-
-        private static void DrawMinorNode(
-            SpriteBatch spriteBatch,
-            PassiveNode passive,
-            Rectangle rect,
-            Color accent,
-            EterniaStatsPlayer stats,
-            EterniaLevelPlayer level,
-            bool allowClicks,
-            float uiScale)
-        {
-            PassiveState state = GetPassiveState(passive, stats, level);
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            float pulse =
-                0.5f + 0.5f * (float)System.Math.Sin(
-                    Main.GlobalTimeWrappedHourly * 3f + rect.X * 0.05f);
-
-            Color fill =
-                state switch
-                {
-                    PassiveState.Unlocked => accent,
-                    PassiveState.Available => Color.Lerp(accent, EterniaUI.PanelSurface, 0.4f),
-                    PassiveState.NoPoints => new Color(52, 46, 64),
-                    _ => new Color(40, 42, 52)
-                };
-
-            int glowPad = System.Math.Max(2, (int)(4 * uiScale));
-
-            if (state == PassiveState.Unlocked)
-            {
-                Rectangle glow = rect;
-                glow.Inflate(glowPad, glowPad);
-                spriteBatch.Draw(pixel, glow, accent * 0.35f);
-            }
-            else if (state == PassiveState.Available)
-            {
-                Rectangle glow = rect;
-                glow.Inflate(glowPad, glowPad);
-                spriteBatch.Draw(pixel, glow, accent * (0.12f + 0.22f * pulse));
-            }
-
-            spriteBatch.Draw(pixel, rect, fill * 0.95f);
-
-            Color frame =
-                state == PassiveState.Available
-                    ? accent * (0.5f + 0.4f * pulse)
-                    : state == PassiveState.Unlocked
-                        ? accent * 0.9f
-                        : accent * 0.4f;
-
-            EterniaUI.DrawBorder(spriteBatch, rect, frame);
-
-            // Show the node name. The affinity prefix is dropped (it's obvious from
-            // the branch) so "Bleed Adept" reads as just "Adept".
-            string label =
-                passive.Name.StartsWith(passive.AffinityType + " ")
-                    ? passive.Name.Substring(passive.AffinityType.Length + 1)
-                    : passive.Name;
-
-            DrawNodeLabel(
-                spriteBatch,
-                label,
-                rect,
-                Color.White * 0.95f,
-                0.95f,
-                uiScale);
-
-            if (TryConsumeNodeClick(rect, state == PassiveState.Available) && allowClicks)
-            {
-                if (ProgressionService.TryUnlockPassive(Main.LocalPlayer, passive))
-                {
-                    SoundEngine.PlaySound(SoundID.ResearchComplete);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(SoundID.MenuClose);
-                }
-            }
-
-            if (rect.Contains(Main.MouseScreen.ToPoint()))
-            {
-                Main.LocalPlayer.mouseInterface = true;
-                EterniaUI.QueueTooltip(passive.Name, GetTooltipLines(passive, state), accent);
-            }
-        }
-
-        private static void DrawKeystoneNode(
-            SpriteBatch spriteBatch,
-            PassiveNode passive,
-            Rectangle rect,
-            Color accent,
-            EterniaStatsPlayer stats,
-            EterniaLevelPlayer level,
-            bool allowClicks,
-            float uiScale)
-        {
-            PassiveState state = GetPassiveState(passive, stats, level);
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-            Color gold = Color.Gold;
-
-            float pulse =
-                0.5f + 0.5f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 3f);
-
-            Color fill =
-                state switch
-                {
-                    PassiveState.Unlocked => Color.Lerp(accent, Color.Black, 0.30f),
-                    PassiveState.Available => Color.Lerp(accent, EterniaUI.PanelSurface, 0.45f),
-                    PassiveState.NoPoints => new Color(50, 42, 60),
-                    _ => new Color(38, 40, 50)
-                };
-
-            int glowPad = System.Math.Max(4, (int)(8 * uiScale));
-            Rectangle glow = rect;
-            glow.Inflate(glowPad, glowPad);
-            float glowStrength = state == PassiveState.Locked ? 0.08f : 0.18f;
-            spriteBatch.Draw(pixel, glow, gold * (glowStrength * (0.7f + 0.3f * pulse)));
-
-            spriteBatch.Draw(pixel, rect, fill * 0.97f);
-
-            Rectangle inner = rect;
-            inner.Inflate(-3, -3);
-            EterniaUI.DrawBorder(spriteBatch, inner, Color.White * 0.14f);
-            EterniaUI.DrawBorder(spriteBatch, rect, gold * (0.6f + 0.4f * pulse), 2);
-
-            Rectangle keystoneNameRect =
-                new Rectangle(
-                    rect.X,
-                    rect.Y,
-                    rect.Width,
-                    rect.Height - (int)(20 * uiScale));
-
-            DrawNodeLabel(
-                spriteBatch,
-                passive.Name,
-                keystoneNameRect,
-                Color.White,
-                0.95f,
-                uiScale);
-
-            string keystoneTag = "KEYSTONE";
-            float keystoneTagScale = 0.5f * uiScale;
-            float keystoneTagWidth =
-                FontAssets.MouseText.Value.MeasureString(keystoneTag).X * keystoneTagScale;
-
-            EterniaUI.DrawText(
-                spriteBatch,
-                keystoneTag,
-                new Vector2(
-                    rect.X + (rect.Width - keystoneTagWidth) / 2f,
-                    rect.Bottom - (int)(14 * uiScale)),
-                gold * 0.85f,
-                keystoneTagScale);
-
-            if (TryConsumeNodeClick(rect, state == PassiveState.Available) && allowClicks)
-            {
-                if (ProgressionService.TryUnlockPassive(Main.LocalPlayer, passive))
-                {
-                    SoundEngine.PlaySound(SoundID.ResearchComplete);
-                }
-                else
-                {
-                    SoundEngine.PlaySound(SoundID.MenuClose);
-                }
-            }
-
-            if (rect.Contains(Main.MouseScreen.ToPoint()))
-            {
-                Main.LocalPlayer.mouseInterface = true;
-                EterniaUI.QueueTooltip(passive.Name, GetTooltipLines(passive, state), accent);
-            }
-        }
-
-        private static PassiveState GetPassiveState(
+        private static PassiveTreeArt.NodeState GetPassiveState(
             PassiveNode passive,
             EterniaStatsPlayer stats,
             EterniaLevelPlayer level)
         {
             if (stats.UnlockedPassives.Contains(passive.Name))
             {
-                return PassiveState.Unlocked;
+                return PassiveTreeArt.NodeState.Unlocked;
             }
 
             SoulId soul =
@@ -1420,23 +1407,20 @@ namespace Eternia.Content.UI
 
             if (!PassiveRegistry.PrerequisitesMet(soul, passive, stats.UnlockedPassives))
             {
-                return PassiveState.Locked;
+                return PassiveTreeArt.NodeState.Locked;
             }
 
             if (level.passivePoints < passive.Cost)
             {
-                return PassiveState.NoPoints;
+                return PassiveTreeArt.NodeState.NoPoints;
             }
 
-            return PassiveState.Available;
+            return PassiveTreeArt.NodeState.Available;
         }
 
-        private static bool TryConsumeNodeClick(
-            Rectangle rect,
-            bool enabled)
+        private static bool TryConsumeClick(Rectangle rect)
         {
-            if (!enabled ||
-                !rect.Contains(Main.MouseScreen.ToPoint()) ||
+            if (!rect.Contains(Main.MouseScreen.ToPoint()) ||
                 !Main.mouseLeft ||
                 !Main.mouseLeftRelease)
             {
@@ -1449,11 +1433,11 @@ namespace Eternia.Content.UI
 
         private static IEnumerable<string> GetTooltipLines(
             PassiveNode passive,
-            PassiveState state)
+            PassiveTreeArt.NodeState state)
         {
             yield return passive.Description;
-            yield return $"Cost: {passive.Cost} passive point(s)";
-            yield return $"Affinity reward: +{passive.AffinityAmount} {passive.AffinityType}";
+            yield return passive.Cost == 1 ? "Cost: 1 point" : $"Cost: {passive.Cost} points";
+            yield return $"+{passive.AffinityAmount} {passive.AffinityType} affinity: closer to {SubclassOf(passive.AffinityType)}";
 
             SoulId soul =
                 Main.LocalPlayer.GetModPlayer<EterniaPlayer>().ActiveSoul;
@@ -1483,10 +1467,10 @@ namespace Eternia.Content.UI
 
             yield return state switch
             {
-                PassiveState.Unlocked => "Status: already unlocked",
-                PassiveState.Available => "Status: ready to unlock",
-                PassiveState.NoPoints => "Status: not enough passive points",
-                _ => "Status: prerequisite locked"
+                PassiveTreeArt.NodeState.Unlocked => "Learned",
+                PassiveTreeArt.NodeState.Available => "Click to learn it",
+                PassiveTreeArt.NodeState.NoPoints => "You need more points for this one",
+                _ => "Locked: learn what it requires first"
             };
         }
 
@@ -1594,26 +1578,82 @@ namespace Eternia.Content.UI
 
             public Color Color { get; }
 
-            public Rectangle Bounds { get; set; }
+            // How many of its nodes are yours, and where its ribbon hangs (near view, far view).
+            public int Owned { get; set; }
+
+            public Rectangle NearBanner { get; set; }
+
+            public Rectangle FarBanner { get; set; }
         }
 
-        private readonly struct PassiveLayout
+        // A node laid out: its place, its name cut into lines, what leads to it, and how it stands
+        // with the player (asked again only when something changed).
+        private sealed class PassiveLayout
         {
             public PassiveLayout(
                 PassiveNode node,
-                Rectangle rect,
-                Color color)
+                PassiveTreeLayout.Spot spot,
+                string[] nameLines,
+                AffinityGroup group)
             {
                 Node = node;
-                Rect = rect;
-                Color = color;
+                Spot = spot;
+                NameLines = nameLines;
+                Group = group;
             }
 
             public PassiveNode Node { get; }
 
-            public Rectangle Rect { get; }
+            public PassiveTreeLayout.Spot Spot { get; }
 
-            public Color Color { get; }
+            public string[] NameLines { get; }
+
+            public AffinityGroup Group { get; }
+
+            public Color Color => Group.Color;
+
+            public List<PassiveLayout> Parents { get; } = new List<PassiveLayout>();
+
+            public PassiveTreeArt.NodeState State { get; set; }
+
+            public bool Ready { get; set; }
+        }
+
+        // A Soul's whole tree, laid out for one size of the page.
+        private sealed class TreeView
+        {
+            public TreeView(
+                SoulId soul,
+                int width,
+                int height,
+                List<AffinityGroup> groups,
+                List<PassiveLayout> layouts)
+            {
+                Soul = soul;
+                Width = width;
+                Height = height;
+                Groups = groups;
+                Layouts = layouts;
+                Bounds = PassiveTreeLayout.BoundsOf(layouts.ConvertAll(layout => layout.Spot));
+            }
+
+            public SoulId Soul { get; }
+
+            public int Width { get; }
+
+            public int Height { get; }
+
+            public List<AffinityGroup> Groups { get; }
+
+            public List<PassiveLayout> Layouts { get; }
+
+            public PassiveTreeLayout.Box Bounds { get; }
+
+            public bool Known { get; set; }
+
+            public int KnownOwned { get; set; }
+
+            public int KnownPoints { get; set; }
         }
 
         private readonly struct AffinityInfo

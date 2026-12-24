@@ -79,10 +79,10 @@ if ($stats -notmatch 'string idle = stat\.IdleFor\(soul\);' -or $stats -notmatch
 # the panel is 560 wide, the cards may grow to 84 px, and every text is a size up. Its HEIGHT is
 # the hub's page height: at 660 it slid up under the hub's tab strip ("ahora tapa con lo de
 # arriba"), which is anchored just above the tallest page.
-if ($stats -notmatch 'EterniaUI\.GetCenteredPanel\(560, EterniaUI\.HubPageHeight, 32\)' -or $stats -notmatch 'System\.Math\.Clamp\(fittedRowHeight, 28, 84\)' -or $stats -notmatch 'compact \? 0\.58f : 0\.78f' -or $stats -notmatch 'compact \? 0\.5f : 0\.64f' -or $stats -notmatch 'const int HintHeight = 40;') { throw "The panel is the roomy 560 x PageHeight layout with the larger text (title 0.78, effect 0.64, cards up to 84 px, a 40 px foot)." }
+if ($stats -notmatch 'EterniaUI\.GetCenteredPanel\(EterniaUI\.HubPageWidth, EterniaUI\.HubPageHeight, 32\)' -or $stats -notmatch 'System\.Math\.Clamp\(fittedRowHeight, 28, 84\)' -or $stats -notmatch 'compact \? 0\.58f : 0\.78f' -or $stats -notmatch 'compact \? 0\.5f : 0\.64f' -or $stats -notmatch 'const int HintHeight = 40;') { throw "The panel is the roomy hub-page layout (HubPageWidth x HubPageHeight; 560 wide until 2026-12-20) with the larger text (title 0.78, effect 0.64, cards up to 84 px, a 40 px foot)." }
 $hub = Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaHubUI.cs")
 $ui = Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaUI.cs")
-if ($ui -notmatch 'public const int HubPageHeight = 628;' -or $hub -notmatch 'EterniaUI\.GetCenteredPanel\(1120, EterniaUI\.HubPageHeight, 32\)') { throw "EterniaUI.HubPageHeight (628) is the height every hub page shares (it lives in EterniaUI: pages must not know the hub), and the tab strip is anchored above it." }
+if ($ui -notmatch 'public const int HubPageHeight = 628;' -or $ui -notmatch 'public const int HubPageWidth = 960;' -or $hub -notmatch 'EterniaUI\.GetCenteredPanel\(EterniaUI\.HubPageWidth, EterniaUI\.HubPageHeight, 32\)') { throw "EterniaUI.HubPageHeight (628) is the height every hub page shares (it lives in EterniaUI: pages must not know the hub), and the tab strip is anchored above it." }
 foreach ($page in @('PassiveUI.cs', 'BossLogUI.cs')) {
     $src = Get-Content -Raw (Join-Path (Join-Path $repoRoot "Content\UI") $page)
     foreach ($m in [regex]::Matches($src, 'GetCenteredPanel\(\d+, (\d+)')) { if ([int]$m.Groups[1].Value -gt 628) { throw "$page is taller than the hub's page height (628): it would slide up under the tab strip." } }

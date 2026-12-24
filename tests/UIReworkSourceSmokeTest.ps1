@@ -68,7 +68,10 @@ $allowedWithoutToolkit = @(
     "SoulUISystem.cs",
     # Draws nothing of its own: it swaps the textures of vanilla's mana display for the Cursed
     # Energy's drops (2026-09-30), where the game places them.
-    "CursedEnergyOverlay.cs"
+    "CursedEnergyOverlay.cs",
+    # Part of the toolkit, not a page: the sheet of the menu's icons that EterniaUI and the pages
+    # draw from (2026-12-20).
+    "EterniaIcons.cs"
 )
 
 Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {

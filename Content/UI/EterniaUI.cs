@@ -76,6 +76,12 @@ namespace Eternia.Content.UI
         // It lives here, not in the hub: the pages must not know the hub exists.
         public const int HubPageHeight = 628;
 
+        // ...and the width every hub page shares (2026-12-20). The pages were 760, 560, 1120, 896
+        // and 840 wide, so the window jumped on every tab and the strip of tabs floated over
+        // nothing; one width lets the tabs sit ON the frame. 960: the Passives tree gives up a
+        // little room, the Stats page gains it.
+        public const int HubPageWidth = 960;
+
         public static Rectangle GetCenteredPanel(
             int preferredWidth,
             int preferredHeight,
@@ -565,6 +571,73 @@ namespace Eternia.Content.UI
                 color);
         }
 
+        // The part of a sprite that falls inside `clip`, and nothing outside it: a canvas you can
+        // drag cuts its pictures at its frame (the owner, 2026-12-21, on the Passive Tree: "hay
+        // varios iconos q salen del margen"). No scissor rectangle: that would need the interface's
+        // sprite batch ended and begun again in the middle of a page.
+        public static void DrawClipped(
+            SpriteBatch spriteBatch,
+            Texture2D texture,
+            Rectangle destination,
+            Rectangle source,
+            Color color,
+            Rectangle clip,
+            bool mirrored = false)
+        {
+            Rectangle seen = Rectangle.Intersect(destination, clip);
+
+            if (seen.Width <= 0 || seen.Height <= 0)
+            {
+                return;
+            }
+
+            if (seen != destination)
+            {
+                float across = source.Width / (float)destination.Width;
+                float down = source.Height / (float)destination.Height;
+                int cutLeft = mirrored ? destination.Right - seen.Right : seen.X - destination.X;
+
+                source = new Rectangle(
+                    source.X + (int)Math.Round(cutLeft * across),
+                    source.Y + (int)Math.Round((seen.Y - destination.Y) * down),
+                    Math.Max(1, (int)Math.Round(seen.Width * across)),
+                    Math.Max(1, (int)Math.Round(seen.Height * down)));
+            }
+
+            if (mirrored)
+            {
+                spriteBatch.Draw(texture, seen, source, color, 0f, Vector2.Zero, SpriteEffects.FlipHorizontally, 0f);
+                return;
+            }
+
+            spriteBatch.Draw(texture, seen, source, color);
+        }
+
+        // A name in two even lines when it is longer than `oneLine` letters: the names that sit
+        // under a stone of the Passive Tree or of the Codex's road.
+        public static string[] SplitInTwo(string name, int oneLine = 9)
+        {
+            if (name.Length <= oneLine)
+            {
+                return new[] { name };
+            }
+
+            int cut = -1;
+
+            for (int i = 0; i < name.Length; i++)
+            {
+                if (name[i] == ' ' &&
+                    (cut < 0 || Math.Max(i, name.Length - i) < Math.Max(cut, name.Length - cut)))
+                {
+                    cut = i;
+                }
+            }
+
+            return cut < 0
+                ? new[] { name }
+                : new[] { name.Substring(0, cut), name.Substring(cut + 1) };
+        }
+
         // A filled rectangle with its corners cut away on the diagonal.
         public static void FillChamfered(
             SpriteBatch spriteBatch,
@@ -981,7 +1054,12 @@ namespace Eternia.Content.UI
             {
                 CornerStuds(spriteBatch, rect, Gold * opacity, GoldDark * opacity, 1, crystals: true, opacity: opacity);
 
-                if (headerHeight < 0 && rect.Width >= 240)
+                // A page of the hub wears no crest: its tabs sit on the top of the frame, right
+                // where the crest would stand, and the SOUL tab carries the crystal instead.
+                bool hubPage =
+                    rect == GetCenteredPanel(HubPageWidth, HubPageHeight, 32);
+
+                if (headerHeight < 0 && rect.Width >= 240 && !hubPage)
                 {
                     Crest(spriteBatch, rect, opacity);
                 }
@@ -1143,6 +1221,75 @@ namespace Eternia.Content.UI
             }
         }
 
+        // THE TITLE OF A PAGE OF THE MENU (2026-12-20, D-072): the page's icon in a gold slot,
+        // its name at 1.0 and one plain line of where you stand ("Level 2 · not promoted
+        // yet", "3 points to spend"). On the hub's pages it takes the place of DrawHeader: the
+        // icon says whose page it is, so the "ETERNIA" pill gave way to it. The name wears the page's
+        // colour (the Soul's on the Soul page), as the Soul page's own title did.
+        public static void DrawPageTitle(
+            SpriteBatch spriteBatch,
+            Rectangle panel,
+            EterniaIcons.Icon icon,
+            string title,
+            string line,
+            Color accent)
+        {
+            // The icon in a gold-rimmed slot, wholly inside the title band (Y+8 to Y+56). At twice
+            // the size it filled the band edge to edge and its foot ran onto the gold rule under
+            // it (the owner, 2026-12-21: "hay varios iconos q salen del margen").
+            Rectangle slot = new Rectangle(panel.X + 20, panel.Y + 14, 36, 36);
+            FillChamfered(spriteBatch, slot, PanelOutline, 4);
+            FillChamfered(
+                spriteBatch,
+                new Rectangle(slot.X + 2, slot.Y + 2, slot.Width - 4, slot.Height - 4),
+                Color.Lerp(PanelBackground, accent, 0.18f),
+                3);
+            DrawChamferedBorder(spriteBatch, slot, Gold * 0.85f, 4, 2);
+            EterniaIcons.DrawCentered(spriteBatch, icon, slot.Center.ToVector2());
+
+            DrawTrimmedText(
+                spriteBatch,
+                title,
+                new Vector2(panel.X + 68, panel.Y + 11),
+                panel.Width - 150,
+                accent,
+                1.0f);
+
+            if (!string.IsNullOrEmpty(line))
+            {
+                DrawTrimmedText(
+                    spriteBatch,
+                    line,
+                    new Vector2(panel.X + 70, panel.Y + 37),
+                    panel.Width - 150,
+                    Color.Lerp(MutedText, accent, 0.25f),
+                    0.6f);
+            }
+        }
+
+        // A pill with an icon at its left (2026-12-20): a summary chip that is read by its picture.
+        // Give it 28 px of height or more: the icon is 24, and on a 26 px pill it sat on the rim.
+        public static void DrawIconPill(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            EterniaIcons.Icon icon,
+            string label,
+            Color accent,
+            float textScale = 0.56f)
+        {
+            DrawPill(spriteBatch, rect, "", accent, textScale);
+
+            int iconX = rect.X + 6;
+            EterniaIcons.Draw(spriteBatch, icon, new Vector2(iconX, rect.Y + (rect.Height - EterniaIcons.Cell) / 2));
+
+            DrawCenteredText(
+                spriteBatch,
+                label,
+                new Rectangle(iconX + EterniaIcons.Cell, rect.Y, rect.Right - iconX - EterniaIcons.Cell - 4, rect.Height),
+                Color.White,
+                textScale);
+        }
+
         public static bool DrawButton(
             SpriteBatch spriteBatch,
             Rectangle rect,
@@ -1237,6 +1384,73 @@ namespace Eternia.Content.UI
             bool active,
             bool hover)
         {
+            DrawTabPlate(spriteBatch, rect, accent, active, hover);
+
+            DrawCenteredText(
+                spriteBatch,
+                label,
+                rect,
+                active ? TitleText : (hover ? Color.White : MutedText),
+                0.6f);
+        }
+
+        // A tab of the hub with its icon (2026-12-20): the icon and the name as one group in the
+        // middle of the plate, the icon dimmed on a closed tab. A badge (a number over the top
+        // right corner) says how many points wait on that page, so they are seen from any page.
+        public static void DrawTab(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            string label,
+            Color accent,
+            bool active,
+            bool hover,
+            EterniaIcons.Icon icon,
+            int badge)
+        {
+            DrawTabPlate(spriteBatch, rect, accent, active, hover);
+
+            const float TextScale = 0.6f;
+            const int IconGap = 4;
+
+            Vector2 textSize =
+                FontAssets.MouseText.Value.MeasureString(label) * TextScale;
+
+            float groupWidth = EterniaIcons.Cell + IconGap + textSize.X;
+            int x = rect.X + (int)((rect.Width - groupWidth) / 2f);
+
+            EterniaIcons.Draw(
+                spriteBatch,
+                icon,
+                new Vector2(x, rect.Y + (rect.Height - EterniaIcons.Cell) / 2),
+                1,
+                active ? 1f : (hover ? 0.85f : 0.55f));
+
+            DrawText(
+                spriteBatch,
+                label,
+                new Vector2(x + EterniaIcons.Cell + IconGap, rect.Y + (rect.Height - textSize.Y) / 2f + 1f),
+                active ? TitleText : (hover ? Color.White : MutedText),
+                TextScale);
+
+            if (badge > 0)
+            {
+                string count = badge > 99 ? "99" : badge.ToString();
+                int cx = rect.Right - 8;
+                int cy = rect.Y + 2;
+
+                Diamond(spriteBatch, cx, cy, 10, GoldLight, GoldDark);
+                Diamond(spriteBatch, cx, cy, 8, new Color(206, 64, 24), new Color(120, 30, 14));
+                DrawCenteredText(spriteBatch, count, new Rectangle(cx - 10, cy - 9, 20, 20), Color.White, 0.5f);
+            }
+        }
+
+        private static void DrawTabPlate(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            Color accent,
+            bool active,
+            bool hover)
+        {
             const int Chamfer = 3;
 
             FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
@@ -1263,13 +1477,80 @@ namespace Eternia.Content.UI
             {
                 Diamond(spriteBatch, rect.X + rect.Width / 2, rect.Bottom - 1, 3, GoldLight, GoldDark);
             }
+        }
 
-            DrawCenteredText(
+        // A socket for an icon (2026-12-20): a stone set in gold, its heart lit in the accent
+        // where you are or have been, dark where you have not got to yet.
+        public static void DrawSocket(
+            SpriteBatch spriteBatch,
+            Point center,
+            int radius,
+            Color accent,
+            bool lit)
+        {
+            Diamond(spriteBatch, center.X, center.Y, radius + 2, PanelOutline, PanelOutline);
+            Diamond(spriteBatch, center.X, center.Y, radius, lit ? GoldLight : Gold * 0.75f, GoldDark);
+            Diamond(
                 spriteBatch,
-                label,
-                rect,
-                active ? TitleText : (hover ? Color.White : MutedText),
-                0.6f);
+                center.X,
+                center.Y,
+                radius - 3,
+                lit ? Color.Lerp(PanelSurfaceAlt, accent, 0.4f) : PanelSurface,
+                lit ? Color.Lerp(PanelShadow, accent, 0.25f) : PanelShadow);
+        }
+
+        // THE CALL TO ACTION (2026-12-20): a gold key the width of its column, for the one thing a
+        // page wants you to do next (spend your points). The owner had missed it as small grey
+        // text. An icon, what waits, and on the right where the key takes you. True on a click.
+        public static bool DrawGoldButton(
+            SpriteBatch spriteBatch,
+            Rectangle rect,
+            EterniaIcons.Icon icon,
+            string label,
+            string hint)
+        {
+            bool hover =
+                rect.Contains(Main.MouseScreen.ToPoint());
+
+            if (hover)
+            {
+                Main.LocalPlayer.mouseInterface = true;
+            }
+
+            const int Chamfer = 3;
+            bool pressed = hover && Main.mouseLeft;
+
+            FillChamfered(spriteBatch, new Rectangle(rect.X + 2, rect.Y + 3, rect.Width, rect.Height), Color.Black * 0.35f, Chamfer);
+            FillChamfered(spriteBatch, rect, PanelOutline, Chamfer);
+
+            Rectangle face =
+                new Rectangle(rect.X + Px, rect.Y + Px, rect.Width - Px * 2, rect.Height - Px * 2);
+
+            FillChamfered(spriteBatch, face, Color.Lerp(GoldDark, Gold, hover ? 0.55f : 0.3f), Chamfer - 1);
+            Bevel(spriteBatch, face, GoldLight, Color.Lerp(GoldDark, Color.Black, 0.35f), Px, !pressed);
+            DrawChamferedBorder(spriteBatch, rect, hover ? GoldLight : PanelOutline, Chamfer, hover ? Px : 1);
+
+            int shift = pressed ? 1 : 0;
+
+            EterniaIcons.Draw(
+                spriteBatch,
+                icon,
+                new Vector2(face.X + 10, face.Y + (face.Height - EterniaIcons.Cell) / 2 + shift));
+
+            Vector2 labelSize = FontAssets.MouseText.Value.MeasureString(label) * 0.72f;
+            DrawText(spriteBatch, label, new Vector2(face.X + 42, face.Y + (face.Height - labelSize.Y) / 2f + 2 + shift), TitleText, 0.72f);
+
+            Vector2 hintSize = FontAssets.MouseText.Value.MeasureString(hint) * 0.6f;
+            DrawText(spriteBatch, hint, new Vector2(face.Right - 12 - hintSize.X, face.Y + (face.Height - hintSize.Y) / 2f + 2 + shift), hover ? Color.White : GoldLight, 0.6f);
+
+            bool clicked = hover && Main.mouseLeft && Main.mouseLeftRelease;
+
+            if (clicked)
+            {
+                Main.mouseLeftRelease = false;
+            }
+
+            return clicked;
         }
 
         public static bool DrawCloseButton(

@@ -8,6 +8,57 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P2 · Las páginas del menú P, del mismo tamaño y con iconos (2026-12-20, D-072), sin mirar.**
+  Un personaje con Alma de clase, mejor con puntos sin gastar. Abrir el menú (P) y mirar:
+  - Las cinco páginas (Soul, Stats, Passives, Codex y, si se tiene, Establo) tienen el mismo
+    tamaño: al cambiar de pestaña el marco no salta. Las pestañas se apoyan en el borde de arriba
+    del marco, sin hueco, cada una con su icono; la abierta, más alta y en oro.
+  - Con puntos de estadística sin gastar, un globito rojo con el número en la esquina de STATS (y
+    en PASSIVES si hay puntos de pasivas).
+  - Soul: el emblema del Alma a la izquierda del título; "Level N · not promoted yet"; el camino
+    con tres engastes (tu clase, el Muro de Carne con "+ level 20", la subclase a la que vas con
+    "?"); cada afinidad con su icono y "-> subclase", las cerradas al final con candado y "sealed";
+    las estadísticas en cero, apagadas y sin barra; el botón dorado "N stat points to spend" lleva
+    a Stats. Pasar el ratón por el camino, una afinidad y una fila: sale su explicación.
+  - Cada página empieza igual: su icono grande, su nombre y una línea (Stats "N points to spend…",
+    Codex "Each boss raises your level cap…").
+  - Stats: cada tarjeta con su icono (corazón, estrella, mira, flechas, estrella de maná); con
+    puntos, la línea de abajo dice "with the next one: …" y coincide con el tooltip.
+  - Passives: ver el punto siguiente (D-073).
+  - Codex: ver el punto D-074.
+  - Establo: los tres chips con icono y la corona en el retrato del líder.
+  - Cambiar la escala de la interfaz y la resolución: nada se sale ni se tapa.
+- **P2 · El Códice nuevo (2026-12-23, D-074), sin mirar en el juego** (visto en el banco de pruebas,
+  con botín de ejemplo: el botín real solo se ve en el juego). Menú (P) → CODEX:
+  - Se abre en el siguiente jefe del mundo. La llave dorada dice el tope y quién lo sube; un clic
+    vuelve a ese jefe desde cualquier otro.
+  - Clic en cada piedra: el jefe entra por la derecha y se mueve en su paisaje. Vencido, a color; sin
+    vencer, una sombra. Mirar sobre todo a la Reina Slime (es el cuerpo del Rey teñido de rosa), la
+    Emperatriz (alas y brazos en su sitio) y las coronas de los slimes (que sigan al cuerpo).
+  - Prototype-01 sale con la forma de tu Alma; con otra Alma, otra forma.
+  - DROPS en Normal: el botín suelto. En Experto o Maestro: la bolsa y, debajo, lo que trae. La rueda
+    lo recorre si no cabe y **la barra rápida no debe cambiar de objeto.** El borde violeta es de Eternia.
+  - Los porcentajes y las condiciones coinciden con los del bestiario.
+  - BY RARITY: las mismas cifras que antes; las notas de abajo no se salen.
+  - Con la ventana pequeña u otra escala de interfaz: los nombres del camino se quitan y salen al
+    pasar el ratón. Que no baje los FPS (unas 6300 piezas por fotograma).
+- **P3 · "20 jefes" cuenta al Devorador y al Cerebro. RESUELTO (2026-12-23):** el dueño: "cuentalos
+  como uno". Son 19; vencer a cualquiera de los dos suma uno, y la ficha del otro dice "Counts as one
+  with the…". De paso, la ficha del que tu mundo no tiene ya no dice que cayó en él.
+- **P2 · El árbol de pasivas nuevo (2026-12-23, D-073), sin mirar en el juego** (la página se vio en
+  un banco de pruebas fuera del juego, no en el juego). Menú (P) → PASSIVES, con puntos:
+  - Un cielo con estrellas, el emblema del Alma en el centro y tres ramas en espiral. Los nodos con
+    formas distintas, su icono y su nombre debajo; nada se sale del marco, tampoco al arrastrar.
+  - Rueda del ratón: el zoom va por pasos hacia donde está el ratón; en el más lejano se ve el
+    árbol entero. **La barra rápida no debe cambiar de objeto al girar la rueda.** Teclas − o +
+    abajo a la derecha: alejar, volver al centro, acercar.
+  - Pasar el ratón por un nodo: su tarjeta con coste y "+N … affinity: closer to …". Un clic en uno
+    dorado lo aprende (destello, sonido, el camino se enciende). **Apretar sobre un nodo dorado y
+    arrastrar NO lo compra.**
+  - Clic en la tarjeta de una rama (izquierda): la vista se desliza a su primer nodo sin aprender.
+  - Lo que ya estaba comprado sigue comprado, con los mismos puntos.
+  - Que no baje los FPS con la página abierta (dibuja unas 7000 piezas por fotograma).
+  - Con otra escala de interfaz o la ventana pequeña: la barra pasa arriba, con las tres tarjetas.
 - **P2 · El Eterno no salía en el minimapa (2026-12-20, captura del dueño).** **RESUELTO en el
   código el mismo día (guardado con los indicadores; compila; sin mirar en el juego).** `EternalNPC_Head.png` existía,
   pero a la clase le faltaba `[AutoloadHead]` (nunca lo tuvo), así que tModLoader no cargaba su

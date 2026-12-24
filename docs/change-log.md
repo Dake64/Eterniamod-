@@ -17,6 +17,82 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-23 - El Códice, un camino de jefes y cada jefe en su sitio (D-074)
+
+El dueño, tras ver el árbol: "se ve espectacular la vdd, ahora puedes mejorar el codex". Fallos
+nombrados: una lista de 21 filas que pedía rueda y filtros; el jefe era su carita del mapa (30 px)
+ampliada; no decía cómo se invoca a nadie, ni cuánto sube el tope, ni cuál es el siguiente; en Experto
+prometía el botín suelto de Normal y no abría la bolsa; el botín que no cabía salía como "+N more".
+
+- `Content/UI/BossRoad.cs` (nuevo): el camino, con el cielo, las piedras y las luces del árbol
+  (`PassiveTreeArt`). Ida y vuelta por filas de 4; el Muro, en medio, es la puerta a Hardmode.
+- `Content/UI/BossScene.cs` (nuevo): el jefe animado delante del paisaje de su zona. Fondos de mapa,
+  retratos del bestiario y hojas de NPC del juego abierto; fotogramas y sitio de coronas, alas y brazos,
+  como en `Main.DrawNPCDirect` 1.4.4.9. La hoja de la Reina Slime necesita un sombreador: se usa el
+  cuerpo del Rey con luz roja sumada.
+- `Content/Progression/BossGuide.cs` (nuevo): invocación, qué abre y cuánto sube el tope (de
+  `LevelCapRules`, por nombre). `Content/Progression/BossLoot.cs` (nuevo): botín posible en este mundo
+  (`CanShowItemDropInUI`) y contenido de la bolsa.
+- `Content/UI/BossLogUI.cs`: la página, reescrita sobre lo anterior. La tabla BY RARITY y el tiempo
+  para matarlo no cambian de cifras. `EterniaUI`: `DrawClipped` sabe reflejar y `SplitInTwo` sale de
+  `PassiveUI`. `PassiveTreeArt`: `DrawChosen` y `DrawGem`.
+- Verificación: compila; 216/216 pruebas (nueva `BossCodexPage`, que falla con cinco errores metidos a
+  propósito; `BossLog` cambiada porque su regla cambió). La página, pintada fuera del juego en tres
+  tamaños, los 21 jefes vencidos y sin vencer, y los clics en las piedras y en la llave.
+- El Devorador y el Cerebro cuentan como un jefe (`BossGuide.TwinOf`): 19 en total.
+- Pendientes/riesgos: sin ver en el juego y sin armar el `.tmod` (el juego estaba abierto). El botín de
+  la vista previa era de ejemplo.
+
+## 2026-12-23 - El árbol de pasivas, una espiral sobre un cielo (D-073)
+
+El dueño, con una captura del título de Passive Tree: "podemos mejorar el arbol de habilidades ? lo
+seinto muy basico y hay varios iconos q salen del margen". Fallos nombrados: tres rectas de tarjetas
+de texto todas iguales (198x40), tan anchas que ningún zoom enseñaba un árbol entero; el mismo
+icono en los 20 nodos de una rama; "CORE" en una caja; los nodos aparecían y desaparecían de golpe en
+el borde. Boceto enseñado; el dueño: "si hazlo asi".
+
+- `Content/Passives/PassiveTreeLayout.cs` (nuevo): solo geometría, en C# 5 y sin Terraria, para que la
+  prueba la compile y ejecute. Cada rama sale del centro y se curva; cada anillo avanza lo justo para
+  que ni los nodos ni sus nombres se toquen. También busca sitio libre para los rótulos.
+- `tools/gen_passive_tree.js` (nuevo, codixel) → `Content/UI/PassiveTree.png`: engastes en gris (halo,
+  cara, aro) que el juego tiñe. `Content/UI/PassiveTreeArt.cs` (nuevo): cielo, caminos, engastes,
+  coste, nombres, rótulos, destello y las teclas de la vista; y `IconOf`, qué icono lleva cada nodo.
+- `PassiveUI.cs`: vista con deslizamiento y zoom por pasos, árbol calculado una vez (antes, en cada
+  fotograma), barra lateral con los puntos en oro, tarjeta por rama, 5 hitos y la leyenda; en pantallas
+  pequeñas, la barra es más baja (120 en vez de 206) con las mismas tarjetas. Se compra al soltar.
+- `EterniaUI.DrawClipped` y `EterniaIcons.DrawClipped` (nuevos): recortan en el marco sin tocar el
+  SpriteBatch. `DrawPageTitle`: título 3 px más abajo. Iconos nuevos: Stone y Reach (48).
+- Verificación: compila; 215/215 pruebas (2 nuevas; `PassiveNodeTypes` y `ResponsiveUILayout`
+  cambiadas porque su regla cambió); la página, ejecutada y pintada fuera del juego con las cuatro
+  Almas y tres tamaños de pantalla: 0 nodos encimados con la letra real, un clic aprende, un
+  arrastre no compra. **No probado dentro del juego.**
+
+## 2026-12-20 - Las páginas del menú: un solo tamaño, pestañas con icono y la pestaña Soul rehecha (D-072)
+
+El dueño, con una captura de la pestaña Soul: "quiero que nos enfoquemos en todas estas interfaces si
+puedes mejorarlas dimelas te puedes apoyar con pixel art tambien para la ui". Fallos nombrados: la
+ventana cambiaba de ancho en cada pestaña y las pestañas flotaban encima; ningún dibujo dentro de las
+páginas; textos en clave o cortados ("AWAKENS: WALL + LV 20", "V 0 · P 0 · Pr 0", "1 nodes", la frase del
+Muro cortada); barras vacías en cada fila a +0 %; los puntos sin gastar en letra gris; tres afinidades
+del Guerrero que llevan a subclases cerradas sin decirlo. Boceto enseñado; el dueño: "si hazlo".
+
+- `tools/gen_ui_icons.js` (nuevo, codixel): 42 iconos de 12x12 píxeles de arte en
+  `Content/UI/EterniaIcons.png`; `Content/UI/EterniaIcons.cs` (nuevo) los dibuja.
+- `EterniaUI.HubPageWidth = 960`: Soul, Stats, Passives, Codex y Establo, del mismo tamaño. Las páginas
+  del menú ya no llevan el cristal de arriba. `DrawTab` con icono y globito, `DrawSocket` y
+  `DrawGoldButton` (nuevos). Las pestañas se apoyan en el marco (`EterniaHubUI.TabStrip`).
+- `SoulUI`: título con el emblema, el camino de tres engastes, Mechanic en una línea antes de la
+  promoción, afinidades con icono y subclase (las cerradas al final, "sealed"), filas en cero apagadas,
+  botón dorado para los puntos.
+- Pruebas: `UIIconSheetSourceSmokeTest` (nueva); cambiadas por la regla nueva CharacterSheet,
+  EterniaHub, StatsPanelClarity, BeastTaming, LevelCaps y UIRework.
+- **Después (el dueño: "Seguir con las otras"), Stats, Passives, Codex y Establo:** `EterniaUI.DrawPageTitle`
+  (el título de las cinco páginas; CharacterSheet fija ahí el 1.0) y `DrawIconPill`; Stats con icono por
+  estadística y "with the next one"; Passives con el icono de la rama en cada nodo (`DrawNodeIcon`, zoom
+  ≥ 0,75) y placas de esquinas cortadas; Codex con filtros, pestañas, casillas y fichas con icono (fuera
+  `DrawTitleBand`); Establo con chips de icono y la corona del líder. 4 iconos más (46).
+- Compila; sin mirar en el juego.
+
 ## 2026-12-20 - La gota del Crimson Trail, más pequeña; el Eterno, en el minimapa
 
 - Objetivo: el dueño, con capturas: la gota en MAX "quítala o hazla más pequeña, siento que no queda

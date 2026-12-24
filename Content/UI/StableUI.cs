@@ -74,9 +74,10 @@ namespace Eternia.Content.UI
                 EterniaUI.MajorPanel.Stable);
         }
 
-        // 840 wide since step 3 (the LIFE column and FEED); the Soul page is 760, the hub 1120.
+        // 840 wide from step 3 (the LIFE column and FEED); since 2026-12-20 the hub page width
+        // every page shares (EterniaUI.HubPageWidth).
         public static Rectangle GetPanelRect() =>
-            EterniaUI.GetCenteredPanel(840, EterniaUI.HubPageHeight, 32);
+            EterniaUI.GetCenteredPanel(EterniaUI.HubPageWidth, EterniaUI.HubPageHeight, 32);
 
         public override void Unload()
         {
@@ -239,9 +240,11 @@ namespace Eternia.Content.UI
             UpdateTyping(taming, mouse);
 
             EterniaUI.DrawPanel(spriteBatch, panel, Accent);
-            EterniaUI.DrawHeader(
+            // The page's title (D-072).
+            EterniaUI.DrawPageTitle(
                 spriteBatch,
                 panel,
+                EterniaIcons.Icon.Stable,
                 "The Stable",
                 "Every creature you tamed. Choose your pack and who leads it.",
                 Accent);
@@ -265,14 +268,15 @@ namespace Eternia.Content.UI
             int pillW = (width - PillGap * 2) / 3;
             TamedCreature leader = taming.Leader;
 
-            EterniaUI.DrawPill(spriteBatch, new Rectangle(x, y, pillW, 26),
+            // Each chip read by its picture (2026-12-20): the paw, the minion, the crown.
+            EterniaUI.DrawIconPill(spriteBatch, new Rectangle(x, y, pillW, 30), EterniaIcons.Icon.Stable,
                 $"CREATURES {taming.StableCount}/{TamingRules.MaxStable}", Accent);
-            EterniaUI.DrawPill(spriteBatch, new Rectangle(x + pillW + PillGap, y, pillW, 26),
+            EterniaUI.DrawIconPill(spriteBatch, new Rectangle(x + pillW + PillGap, y, pillW, 30), EterniaIcons.Icon.Minion,
                 $"PACK {SlotsText(pack)} OF {slots} SLOTS", over ? Color.IndianRed : PackGreen);
-            EterniaUI.DrawPill(spriteBatch, new Rectangle(x + (pillW + PillGap) * 2, y, pillW, 26),
+            EterniaUI.DrawIconPill(spriteBatch, new Rectangle(x + (pillW + PillGap) * 2, y, pillW, 30), EterniaIcons.Icon.Crown,
                 "LEADER " + (leader != null ? leader.Name : "none"), Color.Gold);
 
-            y += 34;
+            y += 38;
 
             int fainted = 0;
 
@@ -381,6 +385,12 @@ namespace Eternia.Content.UI
                 creature.InPack ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface, bullet: false);
 
             DrawPortrait(spriteBatch, creature, new Rectangle(row.X + 10, row.Y + 6, 48, 48));
+
+            // The leader wears the crown on its portrait (2026-12-20), found at a glance down the list.
+            if (leader)
+            {
+                EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Crown, new Vector2(row.X + 4, row.Y + 2));
+            }
 
             int nameX = row.X + 66;
             int nameW = (int)(row.Width * 0.19f);

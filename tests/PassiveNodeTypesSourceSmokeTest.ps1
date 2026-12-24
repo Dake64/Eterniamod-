@@ -42,11 +42,11 @@ if ($keystone -notmatch "PassiveRegistry\.KeystoneName\(" -or
 }
 
 # --- The UI renders each kind differently ------------------------------------
-if ($passive -notmatch "DrawMinorNode" -or
-    $passive -notmatch "DrawKeystoneNode" -or
-    $passive -notmatch "CardWidth\(" -or
-    $passive -notmatch "PassiveKind\.Keystone") {
-    throw "PassiveUI should size and draw Minor/Notable/Keystone nodes distinctly."
+# Since D-073 (2026-12-23) a node is no longer a card of its kind's size (CardWidth, DrawMinorNode,
+# DrawKeystoneNode): it is a setting whose SHAPE says how strong it is, by its kind and its cost.
+if ($passive -notmatch 'PassiveTreeLayout\.ShapeOf\(node\.Cost, node\.Kind == PassiveKind\.Minor, node\.Kind == PassiveKind\.Keystone\)' -or
+    $passive -notmatch 'PassiveTreeArt\.DrawSetting\(') {
+    throw "PassiveUI should give Minor/Notable/Keystone nodes distinct shapes (PassiveTreeLayout.ShapeOf + PassiveTreeArt.DrawSetting)."
 }
 
 Write-Host "Passive node types source smoke test passed."

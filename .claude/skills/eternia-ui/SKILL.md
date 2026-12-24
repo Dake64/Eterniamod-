@@ -26,6 +26,9 @@ description: Cómo se hace la interfaz de Eternia (paneles, barras de recurso, H
 | Cuándo dibujar | `ShouldDrawPlayerUI`, `ShouldDrawHudStrip`, `ShouldDrawWorldOverlay` |
 | Que un error no tumbe la capa | `GuardedDraw("<nombre>", ...)` dentro de la capa de interfaz |
 | Dibujar | `DrawPanel`, `DrawHeader`, `DrawButton`, `DrawCloseButton`, `DrawPill`, `DrawProgressBar`, `DrawTab`, `DrawFloatingResourceBar`, `DrawConnector`, `DrawDivider` |
+| Un lienzo que se arrastra (el árbol de pasivas) | `DrawClipped` y `EterniaIcons.DrawClipped`: recortan en el marco, nada se sale |
+| Cielo, piedras con luz y caminos (árbol, Códice) | `PassiveTreeArt`: `DrawSky`, `DrawSetting`, `DrawLink`, `DrawChosen`, `DrawGem` |
+| Un jefe vivo en su paisaje; cómo se invoca | `BossScene.Draw`; `BossGuide` (un jefe nuevo necesita los dos, D-074) |
 | Texto | `DrawText`, `DrawCenteredText`, `DrawWrappedText`, `DrawTrimmedText`, `FitText`, `WrapText` |
 | Tooltips | `QueueTooltip` + `DrawQueuedTooltip` (o `DrawTooltip`) |
 

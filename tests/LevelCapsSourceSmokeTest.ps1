@@ -219,7 +219,9 @@ if ($eternal -notmatch 'This world lets your soul grow to level \{cap\}' -or $et
 }
 
 $soulUi = Read-Src "UI\SoulUI.cs"
-if ($soulUi -notmatch 'AWAKENS: WALL \+ LV \{LevelCapRules\.PromotionLevel\}' -or $soulUi -notmatch 'LEVEL CAP \{sheet\.Level\}' -or $soulUi -notmatch 'The Wall of Flesh and level \{LevelCapRules\.PromotionLevel\} grant your subclass') {
+# Since 2026-12-20 the Awakening's level is the caption under the Wall of Flesh on the sheet's path
+# (it was the pill "AWAKENS: WALL + LV 20", which read as a code).
+if ($soulUi -notmatch 'notes\[1\] = \$"\+ level \{LevelCapRules\.PromotionLevel\}"' -or $soulUi -notmatch 'LEVEL CAP \{sheet\.Level\}' -or $soulUi -notmatch 'The Wall of Flesh and level \{LevelCapRules\.PromotionLevel\} grant your subclass') {
     throw "The character sheet shows the cap and the Awakening's level."
 }
 

@@ -407,7 +407,8 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   piedra nocturna (violeta, con luz arriba a la izquierda y vetas) y una moldura dorada por dentro.
   Las ventanas grandes (Soul, Stats, Passives, Stable) llevan arriba **el cristal de alma del
   icono del mod** (los cuatro colores de clase y el centro blanco) engastado en oro, que sobresale
-  7 píxeles como mucho (las pestañas del menú quedan 8 más arriba), y un cristal chico en cada
+  7 píxeles como mucho (las pestañas del menú quedan 8 más arriba; desde D-072 las páginas del
+  menú no lo llevan: sus pestañas se apoyan ahí), y un cristal chico en cada
   esquina; los paneles compactos (tooltips, medidor del jefe, tiras del HUD) llevan un marco más
   delgado y sin cristales. También: una regla dorada bajo el título, con una piedra del color del panel; el título
   en crema; barras y etiquetas con borde dorado; botones que se iluminan en oro bajo el ratón;
@@ -591,6 +592,45 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* el dueño: "cuando ocupes el invocador del prototipo 1 tenga una animacion especial
   dependiendo la soul que tengas para que se sienta unico"; eligió "las dos partes", el nombre
   "en grande" y "unos 4 s, te mueves".
+- **D-072** · 2026-12-20 · **Las páginas del menú (P) miden lo mismo y llevan iconos.** Todas son
+  de 960 x 628 (`EterniaUI.HubPageWidth` y `HubPageHeight`; antes 760, 560, 1120, 896 y 840) y
+  las pestañas se apoyan en el marco, cada una con el icono de su página; la abierta, más alta. Un
+  globito en STATS y PASSIVES cuenta los puntos sin gastar. Las páginas del menú no llevan el
+  cristal de arriba (D-062): ahí van las pestañas, y la de SOUL lleva el cristal. Los iconos salen
+  de una hoja, `Content/UI/EterniaIcons.png`, que dibuja `tools/gen_ui_icons.js` (celdas de 12x12
+  píxeles de arte, a 2x), en el mismo orden que `EterniaIcons.Icon` (lo vigila
+  `UIIconSheetSourceSmokeTest`). Lo que se espera dentro de una página: una fila en cero se apaga,
+  una rama cerrada lo dice ("sealed"), y lo que la página quiere que hagas (gastar puntos) es un
+  botón dorado (`EterniaUI.DrawGoldButton`), no texto gris. Cada página empieza con el mismo título
+  (`EterniaUI.DrawPageTitle`: su icono, su nombre, una línea de dónde estás). La pestaña Soul fue la
+  primera rehecha; Stats, Passives, Codex y Establo, el mismo día (iconos por estadística, por rama
+  y por filtro).
+  *Por qué:* el dueño, con captura de Soul: "quiero que nos enfoquemos en todas estas interfaces si
+  puedes mejorarlas dimelas te puedes apoyar con pixel art tambien para la ui"; vio el boceto y
+  dijo "si hazlo".
+- **D-073** · 2026-12-23 · **El árbol de pasivas es una espiral de engastes sobre un cielo.** La
+  forma de un nodo dice su fuerza (círculo: coste 1-2 y los de camino; octágono: 3-5; octágono de oro:
+  6-7; rombo: keystone), su icono dice lo que da (`PassiveTreeArt.IconOf`: primero lo propio de la
+  subclase, luego la estadística) y su luz dice de quién es (tuyo, a tu alcance en oro, sin puntos en
+  ámbar, cerrado). Los caminos igual: encendido con una chispa, rayas de oro, puntos. El zoom va por
+  pasos y el más lejano enseña el árbol entero del Alma. Nada se dibuja fuera del marco
+  (`EterniaUI.DrawClipped`). Un nodo se compra al soltar el clic sin haber arrastrado. Dónde va cada
+  nodo lo calcula `PassiveTreeLayout` (sin Terraria), y una prueba lo ejecuta con los nodos reales:
+  un nodo nuevo o un nombre más largo que se encime o no quepa hace fallar la prueba. Solo cambió el
+  dibujo: nodos, costes y efectos son los de antes.
+  *Por qué:* el dueño: "podemos mejorar el arbol de habilidades ? lo seinto muy basico y hay varios
+  iconos q salen del margen"; vio el boceto y dijo "si hazlo asi".
+- **D-074** · 2026-12-23 · **El Códice es un camino con todos los jefes a la vista y, al lado, el jefe
+  vivo en su sitio.** Responde a lo que un jugador busca: cuál es el siguiente, cómo se invoca y cuánto
+  sube el tope. Se abre en el siguiente jefe de TU mundo (Devorador o Cerebro, el que tenga). Un jefe
+  sin vencer es una sombra. Los paisajes, los jefes y los retratos son los del propio Terraria, tomados
+  del juego abierto: nunca se copian al mod. Los topes salen de `LevelCapRules` y las invocaciones, del
+  código de la 1.4.4.9. El botín es solo el que puede caer en ese mundo, con la bolsa abierta. Un jefe
+  nuevo en el Códice necesita su invocación (`BossGuide`), su escena (`BossScene`) y su tope: una
+  prueba lo exige. Ya no hay lista ni filtros (All / Pre-HM / Hardmode / Defeated). El Devorador y el
+  Cerebro cuentan como UN jefe (el dueño: "cuentalos como uno"): son 19, no 20.
+  *Por qué:* el dueño: "se ve espectacular la vdd, ahora puedes mejorar el codex". La página era una
+  lista larga con la carita del mapa ampliada, y no decía cómo invocar a nadie ni cuánto vale.
 
 ## Técnica
 

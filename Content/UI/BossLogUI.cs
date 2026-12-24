@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -7,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameInput;
@@ -19,22 +19,15 @@ using Eternia.Content.Progression;
 
 namespace Eternia.Content.UI
 {
-    // THE BOSS CODEX. A master/detail bestiary: a scrollable, filterable list of every boss with
-    // its portrait on the left, and a full detail card on the right -- portrait, progress, your
-    // best clear, highest rarity faced, and drops. Toggle with the Boss Codex key (default N).
+    // THE BOSS CODEX (the page redrawn 2026-12-23, D-074). On the left the road of every boss, from
+    // the King Slime to the one that has not risen (BossRoad); on the right the one you chose: itself
+    // in its own land (BossScene), how it is called and what it opens (BossGuide), your record, what
+    // it leaves in this world (BossLoot) and what it is at each rarity.
     //
-    // Everything is drawn immediate-mode with the shared EterniaUI helpers. Rows and tabs are
-    // clickable; the list scrolls by whole rows so nothing ever spills past the panel.
+    // It was a list of plates to scroll and filter, with the map icon of the boss on its card. What
+    // a player opens it for -- "which is next, how do I call it, what is it worth" -- was not there.
     public class BossLogUI : ModSystem
     {
-        private enum Filter
-        {
-            All,
-            PreHardmode,
-            Hardmode,
-            Defeated
-        }
-
         public static bool Visible;
 
         // The Codex's frame wears the mod's violet like every other panel. Its own gold was
@@ -43,21 +36,20 @@ namespace Eternia.Content.UI
         // it is the highest rarity you have beaten. Chrome unifies; meaning does not.
         private static readonly Color Accent = EterniaUI.Brand;
 
-        private const int RowHeight = 46;
-
-        private static Filter filter = Filter.All;
         private static int selectedEntry = -1;
-        private static int scrollRow;
+        private static float chosenAt;
 
-        // Real drop data for the selected boss, pulled from the game's drop database and cached so
-        // it is only computed when the selection changes.
-        private static int cachedDropEntry = -2;
-        private static List<DropRateInfo> cachedDrops = new List<DropRateInfo>();
+        private static BossRoad.Stone[] stones = new BossRoad.Stone[0];
 
         // The lower half of a boss's card: its drops, or what it is at each rarity.
         private enum DetailTab { Drops, Rarities }
 
         private static DetailTab detailTab = DetailTab.Drops;
+
+        // What the selected boss leaves, read again when the selection or the world changes.
+        private static string cachedLootKey = "";
+        private static BossLoot cachedLoot = new BossLoot();
+        private static int scrollRow;
 
         // The rarity table for the selected boss, computed from the live game (difficulty and
         // world progression) and cached until the selection or the world's state changes.
@@ -71,6 +63,18 @@ namespace Eternia.Content.UI
             (soulIcon ??= ModContent.Request<Texture2D>(
                 "ETERNIA/Content/Items/Souls/EmptySoul",
                 AssetRequestMode.ImmediateLoad)).Value;
+
+        public override void Unload()
+        {
+            soulIcon = null;
+            BossScene.Forget();
+        }
+
+        // Another world, another next boss.
+        public override void OnWorldUnload()
+        {
+            selectedEntry = -1;
+        }
 
         // Each panel owns how it opens; the hub tab only decides WHICH one.
         internal static void OpenPanel()
@@ -88,16 +92,13 @@ namespace Eternia.Content.UI
                 return;
             }
 
-            Rectangle panel = GetPanelRect();
-
-            if (panel.Contains(Main.MouseScreen.ToPoint()))
+            // The wheel turns the drops, the one thing here that can be longer than its place --
+            // and not the hotbar behind the page.
+            if (GetPanelRect().Contains(Main.MouseScreen.ToPoint()))
             {
-                float delta = PlayerInput.ScrollWheelDeltaForUI;
+                PlayerInput.LockVanillaMouseScroll("ETERNIA/Codex");
 
-                if (delta != 0f)
-                {
-                    scrollRow -= (int)System.Math.Round(delta / 120f);
-                }
+                scrollRow -= System.Math.Sign(PlayerInput.ScrollWheelDeltaForUI);
             }
         }
 
@@ -126,11 +127,11 @@ namespace Eternia.Content.UI
 
         private static Rectangle GetPanelRect()
         {
-            return EterniaUI.GetCenteredPanel(896, 628);
+            return EterniaUI.GetCenteredPanel(EterniaUI.HubPageWidth, EterniaUI.HubPageHeight, 32);
         }
 
         // ==============================================================================
-        // Draw
+        // THE PAGE
         // ==============================================================================
 
         private static void Draw(SpriteBatch spriteBatch)
@@ -147,49 +148,32 @@ namespace Eternia.Content.UI
             EterniaUI.DrawPanel(spriteBatch, panel, Accent);
 
             BossLogPlayer log = Main.LocalPlayer.GetModPlayer<BossLogPlayer>();
+            int fallen = LevelCaps.DefeatedMask();
+            int next = BossGuide.NextEntry(fallen, WorldGen.crimson);
 
-            int total = BossCodex.Entries.Length - 1; // exclude the mystery teaser from the count
-            int beaten = log.DefeatedCount;
+            // It opens on the boss you would look for: the next one.
+            if (selectedEntry < 0 || selectedEntry >= BossCodex.Entries.Length)
+            {
+                Select(next >= 0 ? next : BossCodex.Entries.Length - 1);
+            }
 
-            DrawTitleBand(spriteBatch, panel);
+            // The page's title (D-072).
+            EterniaUI.DrawPageTitle(
+                spriteBatch,
+                panel,
+                EterniaIcons.Icon.Codex,
+                "Boss Codex",
+                "Each boss raises your level cap the first time it falls in your world.",
+                Accent);
 
-            // Overall progress bar, with a soft glow behind it. At +68, clear of the frame's gold
-            // rule under the title band (+55 to +63).
-            Rectangle progress =
-                new Rectangle(panel.X + 20, panel.Y + 68, panel.Width - 40, 18);
+            Rectangle content = new Rectangle(panel.X + 18, panel.Y + 68, panel.Width - 36, panel.Height - 68 - 18);
+            int leftWidth = System.Math.Clamp((int)(content.Width * 0.377f), 240, 348);
 
-            spriteBatch.Draw(
-                TextureAssets.MagicPixel.Value,
-                new Rectangle(progress.X - 3, progress.Y - 3, progress.Width + 6, progress.Height + 6),
-                Accent * 0.12f);
+            Rectangle left = new Rectangle(content.X, content.Y, leftWidth, content.Height);
+            Rectangle card = new Rectangle(left.Right + 20, content.Y, content.Right - left.Right - 20, content.Height);
 
-            EterniaUI.DrawProgressBar(
-                spriteBatch, progress,
-                total <= 0 ? 0f : beaten / (float)total,
-                Accent,
-                $"{beaten} / {total} bosses defeated");
-
-            // Filter tabs.
-            DrawTabs(spriteBatch, new Rectangle(panel.X + 20, panel.Y + 94, panel.Width - 40, 27), mouse);
-
-            int contentTop = panel.Y + 128;
-            int contentBottom = panel.Bottom - 18;
-            int leftW = System.Math.Clamp((int)(panel.Width * 0.40f), 250, 360);
-
-            Rectangle listRect =
-                new Rectangle(panel.X + 18, contentTop, leftW, contentBottom - contentTop);
-
-            Rectangle detailRect =
-                new Rectangle(
-                    listRect.Right + 22, contentTop,
-                    panel.Right - 18 - (listRect.Right + 22), contentBottom - contentTop);
-
-            List<int> filtered = Filtered(log);
-
-            EnsureSelection(filtered);
-
-            DrawList(spriteBatch, listRect, filtered, log, mouse);
-            DrawDetail(spriteBatch, detailRect, log, mouse);
+            DrawJourney(spriteBatch, left, log, fallen, next, mouse);
+            DrawDetail(spriteBatch, card, log, fallen, next, mouse);
 
             if (EterniaUI.DrawCloseButton(spriteBatch, panel, Accent))
             {
@@ -199,419 +183,577 @@ namespace Eternia.Content.UI
             EterniaUI.DrawQueuedTooltip(spriteBatch);
         }
 
-        // --- Decorative frame ---------------------------------------------------------------
-
-        // The band itself (its fill and the gold rule under it) is DrawPanel's; this writes on it.
-        private static void DrawTitleBand(SpriteBatch spriteBatch, Rectangle panel)
+        private static void Select(int entry)
         {
-            EterniaUI.DrawText(spriteBatch, "BOSS CODEX", new Vector2(panel.X + 24, panel.Y + 12), EterniaUI.TitleText, 1.1f);
-
-            // Ends at Right-56, clear of the close button (Right-46); at Right-120 it ran under it.
-            EterniaUI.DrawPill(
-                spriteBatch, new Rectangle(panel.Right - 150, panel.Y + 14, 94, 24), "ETERNIA", Accent, 0.56f);
+            selectedEntry = entry;
+            chosenAt = Main.GlobalTimeWrappedHourly;
+            scrollRow = 0;
         }
 
-        private static void DrawCornerBrackets(SpriteBatch spriteBatch, Rectangle r, Color color, int len, int th)
+        // --- The left half: how far you have got --------------------------------------------
+
+        private static void DrawJourney(SpriteBatch spriteBatch, Rectangle left, BossLogPlayer log, int fallen, int next, Point mouse)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            ReadStones(log, next, out int before, out int beforeAll, out int after, out int afterAll);
+            int total = beforeAll + afterAll;
+            int beaten = before + after;
 
-            spriteBatch.Draw(pixel, new Rectangle(r.X, r.Y, len, th), color);
-            spriteBatch.Draw(pixel, new Rectangle(r.X, r.Y, th, len), color);
+            EterniaUI.DrawProgressBar(
+                spriteBatch, new Rectangle(left.X, left.Y, left.Width, 18),
+                total <= 0 ? 0f : beaten / (float)total,
+                Accent,
+                $"{beaten} / {total} bosses defeated");
 
-            spriteBatch.Draw(pixel, new Rectangle(r.Right - len, r.Y, len, th), color);
-            spriteBatch.Draw(pixel, new Rectangle(r.Right - th, r.Y, th, len), color);
+            // The key fact of the page: the cap, and who raises it next. It takes you to them.
+            string cap = $"Level cap {LevelCaps.Current()}";
+            string hint = next < 0
+                ? "every boss has fallen"
+                : $"{BossRoad.ShortName(BossCodex.Entries[next])} +{BossGuide.CapStep(next)}  >";
 
-            spriteBatch.Draw(pixel, new Rectangle(r.X, r.Bottom - th, len, th), color);
-            spriteBatch.Draw(pixel, new Rectangle(r.X, r.Bottom - len, th, len), color);
-
-            spriteBatch.Draw(pixel, new Rectangle(r.Right - len, r.Bottom - th, len, th), color);
-            spriteBatch.Draw(pixel, new Rectangle(r.Right - th, r.Bottom - len, th, len), color);
-        }
-
-        private static void DrawHGradient(SpriteBatch spriteBatch, Rectangle rect, Color left, Color right)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            const int steps = 20;
-            int w = System.Math.Max(1, rect.Width / steps);
-
-            for (int i = 0; i < steps; i++)
+            if (EterniaUI.DrawGoldButton(
+                    spriteBatch,
+                    new Rectangle(left.X, left.Y + 24, left.Width, 32),
+                    EterniaIcons.Icon.Lock,
+                    cap,
+                    EterniaUI.FitText(hint, left.Width - 160, 0.6f)) &&
+                next >= 0)
             {
-                int x = rect.X + i * w;
-                int ww = i == steps - 1 ? rect.Right - x : w;
-
-                spriteBatch.Draw(pixel, new Rectangle(x, rect.Y, ww, rect.Height),
-                    Color.Lerp(left, right, i / (float)(steps - 1)));
+                Pick(next);
             }
-        }
 
-        // A framed inset region (used for the list and the detail card) with a top accent line and
-        // corner ticks -- reads as a designed sub-panel, not a plain rectangle.
-        private static void DrawInsetPanel(SpriteBatch spriteBatch, Rectangle rect, Color accent)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            Rectangle road = new Rectangle(left.X + 2, left.Y + 66, left.Width - 4, left.Height - 68);
+            Rectangle frame = road;
+            frame.Inflate(2, 2);
+            EterniaUI.DrawBorder(spriteBatch, frame, EterniaUI.GoldDark, 2);
 
-            spriteBatch.Draw(pixel, rect, new Color(6, 8, 11) * 0.85f);
-            spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Y, rect.Width, 2), accent * 0.6f);
-            EterniaUI.DrawBorder(spriteBatch, rect, EterniaUI.Border * 0.55f);
-            DrawCornerBrackets(spriteBatch, rect, accent * 0.8f, 10, 2);
-        }
+            BossRoad.Place(road);
+            int hovered = BossRoad.Under(mouse);
 
-        // --- Filter tabs --------------------------------------------------------------------
+            BossRoad.Draw(
+                spriteBatch, road, stones, hovered,
+                $"PRE-HARDMODE  {before} / {beforeAll}",
+                $"HARDMODE  {after} / {afterAll}",
+                Main.GlobalTimeWrappedHourly);
 
-        private static void DrawTabs(SpriteBatch spriteBatch, Rectangle bar, Point mouse)
-        {
-            (Filter f, string label)[] tabs =
+            if (hovered >= 0)
             {
-                (Filter.All, "All"),
-                (Filter.PreHardmode, "Pre-HM"),
-                (Filter.Hardmode, "Hardmode"),
-                (Filter.Defeated, "Defeated")
-            };
-
-            int gap = 8;
-            int tabW = (bar.Width - gap * (tabs.Length - 1)) / tabs.Length;
-
-            for (int i = 0; i < tabs.Length; i++)
-            {
-                Rectangle rect = new Rectangle(bar.X + i * (tabW + gap), bar.Y, tabW, bar.Height);
-                bool active = filter == tabs[i].f;
-                bool hover = rect.Contains(mouse);
-
-                // The same stone plates as the hub's tabs; the chosen filter is rimmed in gold.
-                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, Accent, active, hover);
-
-                if (hover)
+                if (!BossRoad.NamesFit)
                 {
-                    Main.LocalPlayer.mouseInterface = true;
+                    EterniaUI.QueueTooltip(
+                        BossRoad.ShortName(BossCodex.Entries[hovered]),
+                        new[] { StatusOf(hovered, log, fallen, next) },
+                        stones[hovered].Color);
                 }
-
-                if (hover && Main.mouseLeft && Main.mouseLeftRelease)
-                {
-                    Main.mouseLeftRelease = false;
-                    filter = tabs[i].f;
-                    scrollRow = 0;
-                }
-            }
-        }
-
-        // --- List ---------------------------------------------------------------------------
-
-        private static void DrawList(
-            SpriteBatch spriteBatch, Rectangle listRect, List<int> filtered, BossLogPlayer log, Point mouse)
-        {
-            DrawInsetPanel(spriteBatch, listRect, Accent);
-
-            int visibleRows = System.Math.Max(1, (listRect.Height - 6) / RowHeight);
-            int maxScroll = System.Math.Max(0, filtered.Count - visibleRows);
-            scrollRow = System.Math.Clamp(scrollRow, 0, maxScroll);
-
-            if (filtered.Count == 0)
-            {
-                EterniaUI.DrawCenteredText(
-                    spriteBatch, "No bosses match this filter", listRect, EterniaUI.MutedText, 0.6f);
-                return;
-            }
-
-            for (int r = 0; r < visibleRows; r++)
-            {
-                int fi = scrollRow + r;
-
-                if (fi >= filtered.Count)
-                {
-                    break;
-                }
-
-                int entryIndex = filtered[fi];
-                BossCodexEntry entry = BossCodex.Entries[entryIndex];
-
-                Rectangle row =
-                    new Rectangle(listRect.X + 4, listRect.Y + r * RowHeight + 3, listRect.Width - 8, RowHeight - 6);
-
-                DrawListRow(spriteBatch, entry, entryIndex, log, row, mouse);
-            }
-
-            DrawScrollbar(spriteBatch, listRect, filtered.Count, visibleRows);
-        }
-
-        private static void DrawListRow(
-            SpriteBatch spriteBatch, BossCodexEntry entry, int entryIndex,
-            BossLogPlayer log, Rectangle row, Point mouse)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            bool selected = entryIndex == selectedEntry;
-            bool hover = row.Contains(mouse);
-
-            BossLogPlayer.BossRecord record = default;
-            bool defeated = !entry.IsMystery && log.TryGet(entry.Id, out record);
-
-            Color accent =
-                entry.IsMystery ? Accent * 0.6f :
-                defeated ? RarityColor(record.HighestRarity) :
-                (entry.Hardmode ? new Color(210, 90, 90) : new Color(110, 170, 120));
-
-            if (selected)
-            {
-                // Selected: a colour wash fading to the right + a pulsing accent edge.
-                DrawHGradient(spriteBatch, row, accent * 0.34f, accent * 0.05f);
-
-                float pulse = 0.55f + 0.45f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-                spriteBatch.Draw(pixel, new Rectangle(row.X, row.Y, 4, row.Height), accent * pulse);
-                EterniaUI.DrawBorder(spriteBatch, row, accent * 0.5f);
-            }
-            else
-            {
-                spriteBatch.Draw(pixel, row, hover ? EterniaUI.PanelSurfaceAlt * 0.85f : EterniaUI.PanelSurface * 0.4f);
-                spriteBatch.Draw(pixel, new Rectangle(row.X, row.Y, 3, row.Height), accent * (hover ? 0.95f : 0.7f));
-            }
-
-            // Portrait.
-            DrawPortrait(spriteBatch, entry, new Rectangle(row.X + 8, row.Y + 4, 30, row.Height - 8));
-
-            // Name + tier.
-            Color nameColor =
-                entry.IsMystery ? EterniaUI.MutedText * 0.7f :
-                defeated ? Color.White : new Color(210, 214, 222);
-
-            EterniaUI.DrawTrimmedText(
-                spriteBatch, entry.Name, new Vector2(row.X + 46, row.Y + 4),
-                row.Width - 74, nameColor, 0.78f);
-
-            EterniaUI.DrawText(
-                spriteBatch, entry.Hardmode ? "Hardmode" : "Pre-Hardmode",
-                new Vector2(row.X + 46, row.Y + 24),
-                (entry.Hardmode ? new Color(230, 120, 120) : new Color(130, 195, 140)), 0.6f);
-
-            // Defeated marker on the right: a filled gem in the rarity colour (font-glyph-safe).
-            if (defeated)
-            {
-                Rectangle gem = new Rectangle(row.Right - 24, row.Y + row.Height / 2 - 6, 12, 12);
-                spriteBatch.Draw(pixel, gem, RarityColor(record.HighestRarity));
-                EterniaUI.DrawBorder(spriteBatch, gem, Color.White * 0.3f);
-            }
-            else if (entry.IsMystery)
-            {
-                EterniaUI.DrawText(spriteBatch, "?", new Vector2(row.Right - 20, row.Y + 8), EterniaUI.MutedText * 0.8f, 0.62f);
-            }
-
-            if (hover)
-            {
-                Main.LocalPlayer.mouseInterface = true;
 
                 if (Main.mouseLeft && Main.mouseLeftRelease)
                 {
                     Main.mouseLeftRelease = false;
-                    selectedEntry = entryIndex;
+                    Pick(hovered);
                 }
             }
         }
 
-        // --- Detail card --------------------------------------------------------------------
-
-        private static void DrawDetail(SpriteBatch spriteBatch, Rectangle pane, BossLogPlayer log, Point mouse)
+        private static void Pick(int entry)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            DrawInsetPanel(spriteBatch, pane, Accent);
-
-            if (selectedEntry < 0 || selectedEntry >= BossCodex.Entries.Length)
+            if (entry != selectedEntry)
             {
-                EterniaUI.DrawCenteredText(spriteBatch, "Select a boss", pane, EterniaUI.MutedText, 0.66f);
-                return;
+                SoundEngine.PlaySound(SoundID.MenuTick);
+                Select(entry);
+            }
+        }
+
+        // What the road shows of each boss, and how many are beaten on each side of the Wall.
+        private static void ReadStones(BossLogPlayer log, int next, out int before, out int beforeAll, out int after, out int afterAll)
+        {
+            BossCodexEntry[] entries = BossCodex.Entries;
+            before = beforeAll = after = afterAll = 0;
+
+            if (stones.Length != entries.Length)
+            {
+                stones = new BossRoad.Stone[entries.Length];
             }
 
+            for (int i = 0; i < entries.Length; i++)
+            {
+                BossLogPlayer.BossRecord record = default;
+                bool beaten = !entries[i].IsMystery && log.TryGet(entries[i].Id, out record);
+
+                stones[i].Beaten = beaten;
+                stones[i].Next = i == next;
+                stones[i].Chosen = i == selectedEntry;
+                stones[i].Head = HeadTexture(entries[i]) ?? SoulIcon;
+                stones[i].Color =
+                    beaten ? RarityColor(record.HighestRarity) :
+                    i == next ? EterniaUI.Gold :
+                    entries[i].Hardmode ? BossRoad.Hardmode : BossRoad.PreHardmode;
+
+                // The one that has not risen is no boss yet, and the Eater and the Brain are one: the
+                // second of the two counts only if you beat it and not the first.
+                int twin = BossGuide.TwinOf(i);
+                bool second = twin >= 0 && twin < i;
+
+                if (second && beaten && !stones[twin].Beaten)
+                {
+                    before++;
+                }
+
+                if (entries[i].IsMystery || second)
+                {
+                    continue;
+                }
+
+                if (entries[i].Hardmode)
+                {
+                    afterAll++;
+                    after += beaten ? 1 : 0;
+                }
+                else
+                {
+                    beforeAll++;
+                    before += beaten ? 1 : 0;
+                }
+            }
+        }
+
+        private static string StatusOf(int index, BossLogPlayer log, int fallen, int next)
+        {
+            BossCodexEntry entry = BossCodex.Entries[index];
+
+            if (entry.IsMystery)
+            {
+                return "Not yet risen";
+            }
+
+            if (log.TryGet(entry.Id, out BossLogPlayer.BossRecord record))
+            {
+                // The level of your first win, when the Codex kept it (since 2026-10-06: the level
+                // caps are tuned from it).
+                return record.FirstKillLevel > 0
+                    ? $"DEFEATED  -  first at Lv.{record.FirstKillLevel}"
+                    : "DEFEATED";
+            }
+
+            int twin = BossGuide.TwinOf(index);
+
+            return
+                twin >= 0 && log.TryGet(BossCodex.Entries[twin].Id, out _) ? $"Counts as one with the {BossRoad.ShortName(BossCodex.Entries[twin])}" :
+                BossGuide.RaisedHere(index, fallen) && BossGuide.LivesHere(index, WorldGen.crimson) ? "Fallen in this world, not in your record" :
+                index == next ? "Not defeated  -  your next boss" :
+                "Not defeated";
+        }
+
+        // --- The right half: the boss you chose ---------------------------------------------
+
+        private static void DrawDetail(SpriteBatch spriteBatch, Rectangle card, BossLogPlayer log, int fallen, int next, Point mouse)
+        {
             BossCodexEntry entry = BossCodex.Entries[selectedEntry];
 
             BossLogPlayer.BossRecord record = default;
             bool defeated = !entry.IsMystery && log.TryGet(entry.Id, out record);
+            Color accent = stones[selectedEntry].Color;
 
-            Color accent =
-                entry.IsMystery ? Accent * 0.7f :
-                defeated ? RarityColor(record.HighestRarity) : Accent;
+            bool roomy = card.Height >= 480;
+            int sceneHeight = roomy ? 196 : System.Math.Max(122, card.Height * 33 / 100);
+            int tileHeight = roomy ? 50 : 40;
 
-            // A faint rarity wash across the top of the card.
-            DrawHGradient(
-                spriteBatch, new Rectangle(pane.X + 2, pane.Y + 2, pane.Width - 4, 108),
-                accent * 0.12f, Color.Transparent);
+            Rectangle scene = new Rectangle(card.X + 2, card.Y + 2, card.Width - 4, sceneHeight - 4);
+            float time = Main.GlobalTimeWrappedHourly;
+            float arrival = MathHelper.Clamp((time - chosenAt) * 3.5f, 0f, 1f);
 
-            // Portrait, framed with a rarity glow + corner brackets.
-            Rectangle portrait = new Rectangle(pane.X + 16, pane.Y + 16, 88, 88);
+            // The hour the clock wraps to zero must not hide it.
+            BossScene.Draw(spriteBatch, scene, entry, defeated, time < chosenAt ? 1f : arrival, time);
+            DrawIntroduction(spriteBatch, scene, entry, StatusOf(selectedEntry, log, fallen, next), defeated, accent, roomy);
 
-            for (int g = 4; g >= 1; g--)
+            int y = card.Y + sceneHeight + (roomy ? 8 : 6);
+            DrawRecord(spriteBatch, new Rectangle(card.X, y, card.Width, tileHeight), entry, record, defeated, fallen);
+
+            y += tileHeight + (roomy ? 10 : 6);
+            DrawDetailTabs(spriteBatch, new Rectangle(card.X, y, card.Width, 26), accent, mouse);
+
+            y += 32;
+            Rectangle rest = new Rectangle(card.X, y, card.Width, card.Bottom - y);
+
+            if (detailTab == DetailTab.Rarities)
             {
-                spriteBatch.Draw(pixel,
-                    new Rectangle(portrait.X - g * 2, portrait.Y - g * 2, portrait.Width + g * 4, portrait.Height + g * 4),
-                    accent * (0.05f * g));
+                DrawRarityTable(spriteBatch, rest, entry, defeated ? record.HighestRarity : (byte)0, defeated);
+            }
+            else
+            {
+                DrawDrops(spriteBatch, rest, entry, mouse);
+            }
+        }
+
+        // Over the scene, on its dark side: who it is, how you stand with it, how to call it and
+        // what its fall opens.
+        private static void DrawIntroduction(
+            SpriteBatch spriteBatch, Rectangle scene, BossCodexEntry entry, string status, bool defeated, Color accent, bool roomy)
+        {
+            int x = scene.X + 14;
+            int width = scene.Width * 48 / 100;
+            int y = scene.Y + (roomy ? 10 : 5);
+
+            if (roomy)
+            {
+                string road =
+                    entry.IsMystery ? "THE END OF THE ROAD" :
+                    (entry.Hardmode ? "HARDMODE" : "PRE-HARDMODE") +
+                    (BossGuide.OnMainRoad(selectedEntry) ? "  -  MAIN ROAD" : "  -  OPTIONAL");
+
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch, road, new Vector2(x, y), width,
+                    entry.Hardmode ? BossRoad.Hardmode : BossRoad.PreHardmode, 0.54f);
+                y += 14;
             }
 
-            spriteBatch.Draw(pixel, portrait, EterniaUI.PanelSurface * 0.95f);
-            EterniaUI.DrawBorder(spriteBatch, portrait, accent * 0.7f);
-            DrawCornerBrackets(spriteBatch, portrait, accent, 12, 2);
-            DrawPortrait(spriteBatch, entry, new Rectangle(portrait.X + 10, portrait.Y + 10, portrait.Width - 20, portrait.Height - 20));
-
-            int textX = portrait.Right + 18;
+            EterniaUI.DrawTrimmedText(
+                spriteBatch, BossRoad.ShortName(entry), new Vector2(x, y), width, Color.White, roomy ? 1.14f : 0.94f);
+            y += roomy ? 31 : 24;
 
             EterniaUI.DrawTrimmedText(
-                spriteBatch, entry.Name, new Vector2(textX, pane.Y + 20),
-                pane.Right - textX - 12, Color.White, 1.12f);
+                spriteBatch, status, new Vector2(x, y), width,
+                defeated ? accent : new Color(196, 186, 220), 0.6f);
+            y += roomy ? 24 : 19;
 
-            // Tier pill.
-            EterniaUI.DrawPill(
-                spriteBatch, new Rectangle(textX, pane.Y + 50, 138, 26),
-                entry.Hardmode ? "HARDMODE" : "PRE-HARDMODE",
-                entry.Hardmode ? new Color(210, 90, 90) : new Color(110, 170, 120), 0.56f);
+            // The call: the item in a slot, its name, when and where.
+            BossGuide.Call call = BossGuide.CallOf(entry);
+            Rectangle slot = new Rectangle(x, y, 38, 38);
+            EterniaUI.FillChamfered(spriteBatch, slot, EterniaUI.PanelOutline, 3);
+            EterniaUI.FillChamfered(
+                spriteBatch, new Rectangle(slot.X + 2, slot.Y + 2, slot.Width - 4, slot.Height - 4), EterniaUI.PanelSurfaceAlt, 2);
+            EterniaUI.DrawChamferedBorder(spriteBatch, slot, EterniaUI.Gold * 0.85f, 3, 2);
 
-            // Status, with the level of your first win when the Codex kept it (since 2026-10-06:
-            // the level caps are tuned from it).
-            string status =
-                entry.IsMystery ? "Not yet risen" :
-                defeated && record.FirstKillLevel > 0 ? $"DEFEATED  (first at Lv.{record.FirstKillLevel})" :
-                defeated ? "DEFEATED" : "Not defeated";
+            if (call.Item > 0)
+            {
+                DrawItemIcon(spriteBatch, call.Item, new Rectangle(slot.X + 4, slot.Y + 4, slot.Width - 8, slot.Height - 8));
+            }
+            else
+            {
+                EterniaIcons.DrawCentered(spriteBatch, IconOfCall(entry), slot.Center.ToVector2());
+            }
+
+            int textX = slot.Right + 10;
+            int textWidth = x + width - textX;
 
             EterniaUI.DrawTrimmedText(
-                spriteBatch, status, new Vector2(textX + 150, pane.Y + 54),
-                pane.Right - textX - 162,
-                defeated ? RarityColor(record.HighestRarity) : EterniaUI.MutedText, 0.64f);
+                spriteBatch, call.Title ?? Lang.GetItemNameValue(call.Item), new Vector2(textX, y - 2), textWidth, EterniaUI.GoldLight, 0.68f);
+            EterniaUI.DrawWrappedText(
+                spriteBatch, call.How, new Rectangle(textX, y + 17, textWidth, scene.Bottom - y - 17), new Color(214, 206, 232), 0.56f, 15);
 
-            EterniaUI.DrawDivider(spriteBatch, pane.X + 16, pane.Y + 112, pane.Width - 32, accent);
+            string opens = BossGuide.OpensOf(entry);
 
-            // Stat tiles.
-            int tileY = pane.Y + 124;
-            int tileW = (pane.Width - 32 - 16) / 3;
-            int tileH = 62;
+            if (roomy && opens != null)
+            {
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch, opens, new Vector2(x, scene.Bottom - 22), scene.Width - 28, EterniaUI.Gold, 0.6f);
+            }
+        }
 
-            DrawStatTile(spriteBatch, new Rectangle(pane.X + 16, tileY, tileW, tileH),
-                "KILLS", defeated ? record.Kills.ToString() : "0", Color.White);
+        private static EterniaIcons.Icon IconOfCall(BossCodexEntry entry) => entry.Id switch
+        {
+            NPCID.Plantera => EterniaIcons.Icon.Plantera,
+            NPCID.SkeletronHead => EterniaIcons.Icon.Bone,
+            NPCID.CultistBoss => EterniaIcons.Icon.Rune,
+            _ => EterniaIcons.Icon.Lock
+        };
 
-            DrawStatTile(spriteBatch, new Rectangle(pane.X + 16 + tileW + 8, tileY, tileW, tileH),
+        // Four plates: your record with it, and what it is worth.
+        private static void DrawRecord(
+            SpriteBatch spriteBatch, Rectangle row, BossCodexEntry entry, BossLogPlayer.BossRecord record, bool defeated, int fallen)
+        {
+            const int Gap = 8;
+            int width = (row.Width - Gap * 3) / 4;
+            int step = BossGuide.CapStep(selectedEntry);
+            bool raised = BossGuide.RaisedHere(selectedEntry, fallen);
+
+            DrawStatTile(spriteBatch, new Rectangle(row.X, row.Y, width, row.Height), EterniaIcons.Icon.Bone,
+                "KILLS", defeated ? record.Kills.ToString() : "0", defeated ? Color.White : EterniaUI.MutedText);
+
+            DrawStatTile(spriteBatch, new Rectangle(row.X + width + Gap, row.Y, width, row.Height), EterniaIcons.Icon.Hourglass,
                 "BEST TIME",
                 defeated && record.BestKillTicks > 0 ? FormatTime(record.BestKillTicks) : "--",
-                Color.White);
+                defeated ? Color.White : EterniaUI.MutedText);
 
-            DrawStatTile(spriteBatch, new Rectangle(pane.X + 16 + (tileW + 8) * 2, tileY, tileW, tileH),
+            DrawStatTile(spriteBatch, new Rectangle(row.X + (width + Gap) * 2, row.Y, width, row.Height), EterniaIcons.Icon.Star,
                 "TOP RARITY",
                 defeated ? RarityName(record.HighestRarity) : "--",
                 defeated ? RarityColor(record.HighestRarity) : EterniaUI.MutedText);
 
-            // The lower half of the card: the DROPS grid or the RARITIES table, on two tabs
-            // (owner, 2026-09-18: "en el codex muestres mas informacion de los bosses, dividido
-            // en rarezas, donde muestre su vida, su defensa, su dano").
-            int dropsY = tileY + tileH + 16;
+            DrawStatTile(spriteBatch, new Rectangle(row.X + (width + Gap) * 3, row.Y, row.Width - (width + Gap) * 3, row.Height), EterniaIcons.Icon.Lock,
+                raised ? "CAP RAISED" : "LEVEL CAP",
+                entry.IsMystery ? "??" : $"+{step}",
+                entry.IsMystery ? EterniaUI.MutedText : EterniaUI.GoldLight);
+        }
 
-            DrawDetailTabs(spriteBatch, new Rectangle(pane.X + 16, dropsY - 4, pane.Width - 32, 22), accent, mouse);
+        // A tile with its icon at the left, its name and its number, on the shared inset plate.
+        private static void DrawStatTile(SpriteBatch spriteBatch, Rectangle rect, EterniaIcons.Icon icon, string label, string value, Color valueColor)
+        {
+            EterniaUI.DrawInsetPlate(spriteBatch, rect, Accent, EterniaUI.PanelSurfaceAlt * 0.85f, false);
+            EterniaIcons.Draw(spriteBatch, icon, new Vector2(rect.X + 8, rect.Y + (rect.Height - EterniaIcons.Cell) / 2), 1, 0.9f);
 
-            if (detailTab == DetailTab.Rarities)
-            {
-                DrawRarityTable(spriteBatch, pane, dropsY + 26, entry, defeated ? record.HighestRarity : (byte)0, defeated);
-                return;
-            }
-
-            EnsureDrops(entry);
-
-            if (entry.IsMystery || cachedDrops.Count == 0)
-            {
-                EterniaUI.DrawWrappedText(
-                    spriteBatch, entry.Drops,
-                    new Rectangle(pane.X + 16, dropsY + 24, pane.Width - 32, pane.Bottom - (dropsY + 24) - 10),
-                    EterniaUI.MutedText, 0.62f, 22);
-
-                return;
-            }
-
-            // A grid of item slots -- reads like loot, not a spreadsheet. Each slot shows the item
-            // icon with its drop rate underneath; hover for the name + quantity.
-            const int slot = 54;
-            const int gap = 10;
-            int cellH = slot + 20;
-
-            int gridTop = dropsY + 26;
-            int gridLeft = pane.X + 16;
-            int gridWidth = pane.Width - 30;
-
-            int cols = System.Math.Max(1, (gridWidth + gap) / (slot + gap));
-            int availH = pane.Bottom - 6 - gridTop;
-            int maxRows = System.Math.Max(1, (availH - 18) / cellH);
-            int capacity = cols * maxRows;
-            int shown = System.Math.Min(cachedDrops.Count, capacity);
-
-            for (int i = 0; i < shown; i++)
-            {
-                int c = i % cols;
-                int r = i / cols;
-
-                Rectangle slotRect =
-                    new Rectangle(gridLeft + c * (slot + gap), gridTop + r * cellH, slot, slot);
-
-                DrawDropSlot(spriteBatch, cachedDrops[i], slotRect, mouse);
-            }
-
-            if (cachedDrops.Count > shown)
-            {
-                EterniaUI.DrawText(
-                    spriteBatch, $"+{cachedDrops.Count - shown} more",
-                    new Vector2(gridLeft, gridTop + maxRows * cellH), EterniaUI.MutedText, 0.55f);
-            }
+            int x = rect.X + 38;
+            int half = rect.Height / 2;
+            EterniaUI.DrawTrimmedText(spriteBatch, label, new Vector2(x, rect.Y + half - 16), rect.Right - x - 4, EterniaUI.MutedText, 0.5f);
+            EterniaUI.DrawTrimmedText(spriteBatch, value, new Vector2(x, rect.Y + half - 2), rect.Right - x - 4, valueColor, 0.76f);
         }
 
         // The two tabs of the card's lower half. A click swaps them; the choice sticks across
         // bosses, so a player reading rarities reads them for every boss they select.
         private static void DrawDetailTabs(SpriteBatch spriteBatch, Rectangle bar, Color accent, Point mouse)
         {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
             (DetailTab tab, string label)[] tabs =
             {
                 (DetailTab.Drops, "DROPS"),
                 (DetailTab.Rarities, "BY RARITY")
             };
 
-            int tabW = 108;
+            const int TabWidth = 126;
 
             for (int i = 0; i < tabs.Length; i++)
             {
-                Rectangle rect = new Rectangle(bar.X + i * (tabW + 6), bar.Y, tabW, bar.Height);
+                Rectangle rect = new Rectangle(bar.X + i * (TabWidth + 6), bar.Y, TabWidth, bar.Height);
                 bool active = detailTab == tabs[i].tab;
                 bool hover = rect.Contains(mouse);
 
-                spriteBatch.Draw(pixel, rect,
-                    active ? Color.Lerp(EterniaUI.PanelSurface, accent, 0.25f) :
-                    hover ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface * 0.85f);
+                // The same stone plates as the hub's tabs.
+                EterniaIcons.Icon icon = tabs[i].tab == DetailTab.Drops ? EterniaIcons.Icon.Bag : EterniaIcons.Icon.Star;
+                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, Accent, active, hover, icon, 0);
 
-                spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Bottom - 2, rect.Width, 2), active ? accent : accent * 0.3f);
-
-                EterniaUI.DrawCenteredText(spriteBatch, tabs[i].label, rect,
-                    active || hover ? Color.White : EterniaUI.MutedText, 0.56f);
-
-                if (hover)
+                if (hover && Main.mouseLeft && Main.mouseLeftRelease)
                 {
-                    Main.LocalPlayer.mouseInterface = true;
-
-                    if (Main.mouseLeft && Main.mouseLeftRelease)
-                    {
-                        Main.mouseLeftRelease = false;
-                        detailTab = tabs[i].tab;
-                    }
+                    Main.mouseLeftRelease = false;
+                    detailTab = tabs[i].tab;
                 }
             }
 
-            EterniaUI.DrawDivider(spriteBatch, bar.X + tabs.Length * (tabW + 6) + 4, bar.Y + bar.Height / 2, bar.Right - (bar.X + tabs.Length * (tabW + 6) + 4), accent);
+            int rule = bar.X + tabs.Length * (TabWidth + 6) + 4;
+            EterniaUI.DrawDivider(spriteBatch, rule, bar.Y + bar.Height / 2, bar.Right - rule, accent);
         }
 
-        // WHAT THE BOSS IS AT EACH RARITY: one row per rarity, Common to Nightmare, with the odds
-        // of that roll, the level band, and the life, defense and damage it spawns with -- the
-        // same numbers EterniaGlobalNPC applies when the boss appears, under this world's
-        // difficulty and progression (so the table grows with the world). The rarities you
-        // have already beaten wear a gem, the ones above your best are the ones still waiting.
-        private static void DrawRarityTable(SpriteBatch spriteBatch, Rectangle pane, int top, BossCodexEntry entry, byte highest, bool defeated)
+        // --- What it leaves -----------------------------------------------------------------
+
+        private const int SlotSize = 48;
+        private const int SlotGap = 8;
+        private const int SlotRow = SlotSize + 18;
+        private const int HeadRow = 18;
+
+        // The loose spoils, then what the treasure bag holds, by whole rows; the wheel turns them.
+        private static void DrawDrops(SpriteBatch spriteBatch, Rectangle pane, BossCodexEntry entry, Point mouse)
+        {
+            EnsureLoot(entry);
+
+            if (cachedLoot.Count == 0)
+            {
+                EterniaUI.DrawWrappedText(spriteBatch, entry.Drops, pane, EterniaUI.MutedText, 0.62f, 22);
+                return;
+            }
+
+            int columns = System.Math.Max(1, (pane.Width - 10 + SlotGap) / (SlotSize + SlotGap));
+            int direct = RowsOf(cachedLoot.Direct.Count, columns);
+            int total = direct + RowsOf(cachedLoot.InBag.Count, columns);
+
+            // The last turn of the wheel is the one that leaves the end of the list in sight.
+            int last = total;
+
+            for (int room = pane.Height; last > 0; last--)
+            {
+                room -= HeightOfRow(last - 1, direct);
+
+                if (room < 0)
+                {
+                    break;
+                }
+            }
+
+            scrollRow = System.Math.Clamp(scrollRow, 0, last);
+
+            int y = pane.Y;
+            int row = scrollRow;
+
+            for (; row < total && y + HeightOfRow(row, direct) <= pane.Bottom; row++)
+            {
+                bool bag = row >= direct;
+                int inside = bag ? row - direct : row;
+
+                if (inside == 0)
+                {
+                    EterniaUI.DrawTrimmedText(
+                        spriteBatch,
+                        bag ? "INSIDE THE TREASURE BAG" : "ON THE GROUND",
+                        new Vector2(pane.X, y),
+                        pane.Width - 14,
+                        bag ? EterniaUI.Gold : EterniaUI.MutedText,
+                        0.52f);
+                    y += HeadRow;
+                }
+
+                List<BossLoot.Drop> drops = bag ? cachedLoot.InBag : cachedLoot.Direct;
+
+                for (int c = 0; c < columns && inside * columns + c < drops.Count; c++)
+                {
+                    DrawDropSlot(
+                        spriteBatch,
+                        drops[inside * columns + c],
+                        new Rectangle(pane.X + c * (SlotSize + SlotGap), y, SlotSize, SlotSize),
+                        mouse);
+                }
+
+                y += SlotRow;
+            }
+
+            if (last > 0)
+            {
+                Rectangle track = new Rectangle(pane.Right - 6, pane.Y, 4, pane.Height);
+                int thumb = System.Math.Max(24, track.Height * (row - scrollRow) / total);
+
+                spriteBatch.Draw(TextureAssets.MagicPixel.Value, track, EterniaUI.PanelOutline);
+                spriteBatch.Draw(
+                    TextureAssets.MagicPixel.Value,
+                    new Rectangle(track.X, track.Y + (track.Height - thumb) * scrollRow / last, track.Width, thumb),
+                    EterniaUI.Gold);
+            }
+        }
+
+        private static int RowsOf(int count, int columns) => (count + columns - 1) / columns;
+
+        // The first row of each part carries its heading.
+        private static int HeightOfRow(int row, int direct) => SlotRow + (row == 0 || row == direct ? HeadRow : 0);
+
+        private static void EnsureLoot(BossCodexEntry entry)
+        {
+            string key = $"{selectedEntry}|{Main.GameMode}|{WorldGen.crimson}";
+
+            if (cachedLootKey != key)
+            {
+                cachedLootKey = key;
+                cachedLoot = BossLoot.Of(entry);
+            }
+        }
+
+        private static void DrawDropSlot(SpriteBatch spriteBatch, BossLoot.Drop drop, Rectangle slotRect, Point mouse)
+        {
+            DropRateInfo info = drop.Info;
+            bool hover = slotRect.Contains(mouse);
+            Color rateColor = RateColor(info.dropRate);
+
+            // Eternia's own loot is rimmed in its violet; the rest in the colour of its rate.
+            Color rim = drop.IsEternia ? Accent : rateColor;
+
+            // A slot cut into the page (2026-12-20): cut corners, darker inside.
+            EterniaUI.FillChamfered(spriteBatch, slotRect, EterniaUI.PanelOutline, 3);
+            EterniaUI.FillChamfered(
+                spriteBatch,
+                new Rectangle(slotRect.X + 1, slotRect.Y + 1, slotRect.Width - 2, slotRect.Height - 2),
+                drop.IsEternia ? Color.Lerp(EterniaUI.PanelSurfaceAlt, Accent, 0.16f) : EterniaUI.PanelSurfaceAlt * (hover ? 1f : 0.8f),
+                2);
+            EterniaUI.DrawChamferedBorder(
+                spriteBatch, slotRect, hover ? rim : rim * (drop.IsEternia ? 0.9f : 0.5f), 3, hover || drop.IsEternia ? 2 : 1);
+
+            DrawItemIcon(spriteBatch, info.itemId,
+                new Rectangle(slotRect.X + 7, slotRect.Y + 7, slotRect.Width - 14, slotRect.Height - 14));
+
+            // How many, in the corner, when it falls in a stack.
+            if (info.stackMax > 1)
+            {
+                string quantity = info.stackMax == info.stackMin ? info.stackMax.ToString() : $"{info.stackMin}-{info.stackMax}";
+                EterniaUI.DrawText(spriteBatch, quantity, new Vector2(slotRect.X + 4, slotRect.Bottom - 16), Color.White, 0.5f);
+            }
+
+            string rate = RateText(info.dropRate);
+            EterniaUI.DrawCenteredText(
+                spriteBatch, rate,
+                new Rectangle(slotRect.X - 4, slotRect.Bottom + 1, slotRect.Width + 8, 16),
+                rateColor, 0.56f);
+
+            if (hover)
+            {
+                List<string> lines = new List<string> { $"Drop rate: {rate}" };
+
+                if (info.stackMax > 1)
+                {
+                    lines.Add($"Quantity: {info.stackMin}-{info.stackMax}");
+                }
+
+                if (drop.Conditions != null)
+                {
+                    lines.Add(drop.Conditions);
+                }
+
+                if (drop.IsEternia)
+                {
+                    lines.Add("An item of Eternia");
+                }
+
+                EterniaUI.QueueTooltip(Lang.GetItemNameValue(info.itemId), lines, rim);
+            }
+        }
+
+        private static void DrawItemIcon(SpriteBatch spriteBatch, int itemId, Rectangle box)
+        {
+            Main.instance.LoadItem(itemId);
+
+            Texture2D tex = TextureAssets.Item[itemId].Value;
+
+            Rectangle frame =
+                Main.itemAnimations[itemId] != null
+                    ? Main.itemAnimations[itemId].GetFrame(tex)
+                    : tex.Bounds;
+
+            float scale = System.Math.Min(box.Width / (float)frame.Width, box.Height / (float)frame.Height);
+
+            if (scale > 1f)
+            {
+                scale = 1f;
+            }
+
+            spriteBatch.Draw(
+                tex, box.Center.ToVector2(), frame, Color.White, 0f,
+                new Vector2(frame.Width / 2f, frame.Height / 2f), scale, SpriteEffects.None, 0f);
+        }
+
+        private static string RateText(float rate)
+        {
+            if (rate >= 0.999f)
+            {
+                return "100%";
+            }
+
+            if (rate >= 0.1f)
+            {
+                return $"{rate * 100f:0}%";
+            }
+
+            if (rate <= 0f)
+            {
+                return "--";
+            }
+
+            return $"1/{(int)System.Math.Round(1f / rate)}";
+        }
+
+        private static Color RateColor(float rate)
+        {
+            return
+                rate >= 0.999f ? new Color(120, 220, 140) :
+                rate >= 0.34f ? Color.White :
+                rate >= 0.1f ? new Color(150, 200, 255) :
+                Color.Gold;
+        }
+
+        // --- What it is at each rarity ------------------------------------------------------
+
+        // One row per rarity, Common to Nightmare, with the odds of that roll, the level band, and
+        // the life, defense and damage it spawns with -- the same numbers EterniaGlobalNPC applies
+        // when the boss appears, under this world's difficulty and progression (so the table grows
+        // with the world). The rarities you have already beaten wear a gem, the ones above your
+        // best are the ones still waiting.
+        private static void DrawRarityTable(SpriteBatch spriteBatch, Rectangle pane, BossCodexEntry entry, byte highest, bool defeated)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
 
             if (entry.IsMystery)
             {
                 EterniaUI.DrawWrappedText(
-                    spriteBatch, "Its rarities are unknown until it rises.",
-                    new Rectangle(pane.X + 16, top, pane.Width - 32, 60), EterniaUI.MutedText, 0.62f, 22);
+                    spriteBatch, "Its rarities are unknown until it rises.", pane, EterniaUI.MutedText, 0.62f, 22);
                 return;
             }
 
@@ -620,58 +762,54 @@ namespace Eternia.Content.UI
             if (cachedRarityRows.Count == 0)
             {
                 EterniaUI.DrawWrappedText(
-                    spriteBatch, "No rarity data for this boss.",
-                    new Rectangle(pane.X + 16, top, pane.Width - 32, 60), EterniaUI.MutedText, 0.62f, 22);
+                    spriteBatch, "No rarity data for this boss.", pane, EterniaUI.MutedText, 0.62f, 22);
                 return;
             }
 
             // Columns, left to right: rarity, odds, level, life, defense, damage, and TIME -- the
             // seconds the weapon in your hand would take to kill it (the balance lens: owner,
             // 2026-09-18, "solo necesito verificar bien el balanceado del escudero").
-            int x = pane.X + 16;
-            int width = pane.Width - 32;
-            int[] cols = { 96, 48, 54, 0, 54, 54, 62 };
-            cols[3] = System.Math.Max(70, width - (cols[0] + cols[1] + cols[2] + cols[4] + cols[5] + cols[6]));
+            int[] cols = { 104, 48, 58, 0, 56, 60, 62 };
+            cols[3] = System.Math.Max(64, pane.Width - (cols[0] + cols[1] + cols[2] + cols[4] + cols[5] + cols[6]));
             string[] heads = { "RARITY", "ODDS", "LEVEL", "LIFE", "DEF", "DMG", "TIME" };
 
             Item held = Main.LocalPlayer.HeldItem;
             bool canEstimate = held != null && !held.IsAir && held.damage > 0;
 
-            int headY = top;
-            int cx = x;
+            // The rows take what the page leaves them, and the notes go under them when they fit.
+            const int HeadHeight = 16;
+            const int NotesHeight = 32;
+            int count = cachedRarityRows.Count;
+            int rowHeight = System.Math.Clamp((pane.Height - HeadHeight - NotesHeight) / count, 18, 27);
+            bool notes = pane.Height >= HeadHeight + rowHeight * count + NotesHeight;
+
+            int cx = pane.X;
 
             for (int c = 0; c < cols.Length; c++)
             {
-                EterniaUI.DrawCenteredText(spriteBatch, heads[c], new Rectangle(cx, headY, cols[c], 14), EterniaUI.MutedText, 0.5f);
+                EterniaUI.DrawCenteredText(spriteBatch, heads[c], new Rectangle(cx, pane.Y, cols[c], 14), EterniaUI.MutedText, 0.5f);
                 cx += cols[c];
             }
 
-            int rowH = 28;
-            int rowY = headY + 18;
-
-            for (int i = 0; i < cachedRarityRows.Count; i++)
+            for (int i = 0; i < count; i++)
             {
                 var row = cachedRarityRows[i];
                 byte rarityIndex = (byte)row.Rarity;
                 Color color = RarityColor(rarityIndex);
                 bool beaten = defeated && rarityIndex <= highest;
 
-                Rectangle rect = new Rectangle(x, rowY + i * rowH, width, rowH - 2);
+                Rectangle rect = new Rectangle(pane.X, pane.Y + HeadHeight + i * rowHeight, pane.Width, rowHeight - 2);
 
                 spriteBatch.Draw(pixel, rect, (i % 2 == 0 ? EterniaUI.PanelSurfaceAlt : EterniaUI.PanelSurface) * 0.8f);
                 spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Y, 3, rect.Height), color * (beaten ? 1f : 0.55f));
 
-                cx = x;
+                // The rarity, in its colour; a gem before it once you have beaten it.
+                PassiveTreeArt.DrawGem(
+                    spriteBatch, new Point(rect.X + 14, rect.Center.Y), beaten ? color : Color.Lerp(EterniaUI.PanelOutline, color, 0.3f), rect);
+                EterniaUI.DrawText(
+                    spriteBatch, RarityName(rarityIndex), new Vector2(rect.X + 24, rect.Center.Y - 7), beaten ? color : color * 0.75f, 0.58f);
 
-                // The rarity, in its colour; a gem after it once you have beaten one.
-                EterniaUI.DrawText(spriteBatch, RarityName(rarityIndex), new Vector2(cx + 10, rect.Y + 7), beaten ? color : color * 0.75f, 0.58f);
-
-                if (beaten)
-                {
-                    spriteBatch.Draw(pixel, new Rectangle(cx + cols[0] - 14, rect.Y + 10, 6, 6), color);
-                }
-
-                cx += cols[0];
+                cx = pane.X + cols[0];
 
                 string[] cells =
                 {
@@ -687,10 +825,15 @@ namespace Eternia.Content.UI
 
                 for (int c = 1; c < cols.Length; c++)
                 {
-                    EterniaUI.DrawCenteredText(spriteBatch, cells[c - 1], new Rectangle(cx, rect.Y + 6, cols[c], 16),
+                    EterniaUI.DrawCenteredText(spriteBatch, cells[c - 1], new Rectangle(cx, rect.Center.Y - 7, cols[c], 16),
                         beaten ? Color.White : EterniaUI.MutedText * 1.1f, 0.56f);
                     cx += cols[c];
                 }
+            }
+
+            if (!notes)
+            {
+                return;
             }
 
             // Where the numbers come from, so the table never reads as arbitrary.
@@ -699,16 +842,18 @@ namespace Eternia.Content.UI
                 NPC.downedMoonlord ? "levels at full strength" :
                 Main.hardMode ? "hardmode levels (x0.6)" : "pre-hardmode levels (x0.2)";
 
-            EterniaUI.DrawText(
-                spriteBatch, $"{difficulty} - {progression} - stats as the boss spawns",
-                new Vector2(x, rowY + cachedRarityRows.Count * rowH + 6), EterniaUI.MutedText, 0.5f);
+            int noteY = pane.Y + HeadHeight + count * rowHeight + 2;
 
-            EterniaUI.DrawText(
+            EterniaUI.DrawTrimmedText(
+                spriteBatch, $"{difficulty} - {progression} - stats as the boss spawns",
+                new Vector2(pane.X, noteY), pane.Width, EterniaUI.MutedText, 0.5f);
+
+            EterniaUI.DrawTrimmedText(
                 spriteBatch,
                 canEstimate
                     ? $"TIME: to kill it with {held.Name} (an estimate: every hit lands, nothing else hits it)"
                     : "TIME: hold a weapon to see how long it would take to kill",
-                new Vector2(x, rowY + cachedRarityRows.Count * rowH + 22), EterniaUI.MutedText, 0.5f);
+                new Vector2(pane.X, noteY + 14), pane.Width, EterniaUI.MutedText, 0.5f);
         }
 
         private static string Range(int min, int max) => min == max ? min.ToString() : $"{min}-{max}";
@@ -782,187 +927,25 @@ namespace Eternia.Content.UI
             cachedRarityRows = Globals.EterniaGlobalNPC.RarityStatsFor(entry.Id);
         }
 
-        private static void EnsureDrops(BossCodexEntry entry)
-        {
-            if (cachedDropEntry == selectedEntry)
-            {
-                return;
-            }
-
-            cachedDropEntry = selectedEntry;
-            cachedDrops = new List<DropRateInfo>();
-
-            if (entry.IsMystery || entry.Id < 0)
-            {
-                return;
-            }
-
-            List<DropRateInfo> raw = new List<DropRateInfo>();
-            DropRateInfoChainFeed feed = new DropRateInfoChainFeed(1f);
-
-            foreach (IItemDropRule rule in Main.ItemDropsDB.GetRulesForNPCID(entry.Id, false))
-            {
-                rule.ReportDroprates(raw, feed);
-            }
-
-            // The DB can list the same item several times (normal vs expert, per-condition). Keep
-            // one row per item at its best rate, most likely first.
-            Dictionary<int, DropRateInfo> best = new Dictionary<int, DropRateInfo>();
-
-            foreach (DropRateInfo d in raw)
-            {
-                if (!best.TryGetValue(d.itemId, out DropRateInfo cur) || d.dropRate > cur.dropRate)
-                {
-                    best[d.itemId] = d;
-                }
-            }
-
-            cachedDrops = best.Values.OrderByDescending(d => d.dropRate).ToList();
-        }
-
-        private static void DrawDropSlot(SpriteBatch spriteBatch, DropRateInfo info, Rectangle slotRect, Point mouse)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            bool hover = slotRect.Contains(mouse);
-            Color rateColor = RateColor(info.dropRate);
-
-            // Slot background + rate-tinted border (bright on hover).
-            spriteBatch.Draw(pixel, slotRect, EterniaUI.PanelSurfaceAlt * (hover ? 1f : 0.85f));
-            EterniaUI.DrawBorder(spriteBatch, slotRect, hover ? rateColor : rateColor * 0.55f, hover ? 2 : 1);
-
-            // Item icon, centered with a little padding.
-            DrawItemIcon(spriteBatch, info.itemId,
-                new Rectangle(slotRect.X + 8, slotRect.Y + 6, slotRect.Width - 16, slotRect.Height - 16));
-
-            // Quantity badge (e.g. "8-15") in the corner when it drops in a stack.
-            if (info.stackMax > 1)
-            {
-                string qty = info.stackMax == info.stackMin ? info.stackMax.ToString() : $"{info.stackMin}-{info.stackMax}";
-                spriteBatch.Draw(pixel, new Rectangle(slotRect.X + 1, slotRect.Bottom - 15, slotRect.Width - 2, 14), EterniaUI.PanelBackground * 0.8f);
-                EterniaUI.DrawText(spriteBatch, qty, new Vector2(slotRect.X + 4, slotRect.Bottom - 15), Color.White, 0.48f);
-            }
-
-            // Drop rate under the slot.
-            string rate = RateText(info.dropRate);
-            EterniaUI.DrawCenteredText(
-                spriteBatch, rate,
-                new Rectangle(slotRect.X - 4, slotRect.Bottom + 2, slotRect.Width + 8, 16),
-                rateColor, 0.58f);
-
-            if (hover)
-            {
-                Main.LocalPlayer.mouseInterface = true;
-
-                string name = Lang.GetItemNameValue(info.itemId);
-                List<string> lines = new List<string> { $"Drop rate: {rate}" };
-
-                if (info.stackMax > 1)
-                {
-                    lines.Add($"Quantity: {info.stackMin}-{info.stackMax}");
-                }
-
-                EterniaUI.QueueTooltip(name, lines, rateColor);
-            }
-        }
-
-        private static void DrawItemIcon(SpriteBatch spriteBatch, int itemId, Rectangle box)
-        {
-            Main.instance.LoadItem(itemId);
-
-            Texture2D tex = TextureAssets.Item[itemId].Value;
-
-            Rectangle frame =
-                Main.itemAnimations[itemId] != null
-                    ? Main.itemAnimations[itemId].GetFrame(tex)
-                    : tex.Bounds;
-
-            float scale = System.Math.Min(box.Width / (float)frame.Width, box.Height / (float)frame.Height);
-
-            if (scale > 1f)
-            {
-                scale = 1f;
-            }
-
-            spriteBatch.Draw(
-                tex, box.Center.ToVector2(), frame, Color.White, 0f,
-                new Vector2(frame.Width / 2f, frame.Height / 2f), scale, SpriteEffects.None, 0f);
-        }
-
-        private static string RateText(float rate)
-        {
-            if (rate >= 0.999f)
-            {
-                return "100%";
-            }
-
-            if (rate >= 0.1f)
-            {
-                return $"{rate * 100f:0}%";
-            }
-
-            if (rate <= 0f)
-            {
-                return "--";
-            }
-
-            return $"1/{(int)System.Math.Round(1f / rate)}";
-        }
-
-        private static Color RateColor(float rate)
-        {
-            return
-                rate >= 0.999f ? new Color(120, 220, 140) :
-                rate >= 0.34f ? Color.White :
-                rate >= 0.1f ? new Color(150, 200, 255) :
-                Color.Gold;
-        }
-
-        private static void DrawStatTile(SpriteBatch spriteBatch, Rectangle rect, string label, string value, Color valueColor)
-        {
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            spriteBatch.Draw(pixel, rect, EterniaUI.PanelSurfaceAlt * 0.85f);
-            spriteBatch.Draw(pixel, new Rectangle(rect.X, rect.Y, rect.Width, 2), Accent * 0.5f);
-            EterniaUI.DrawBorder(spriteBatch, rect, EterniaUI.Border * 0.6f);
-
-            EterniaUI.DrawCenteredText(spriteBatch, label,
-                new Rectangle(rect.X, rect.Y + 9, rect.Width, 14), EterniaUI.MutedText, 0.54f);
-
-            EterniaUI.DrawCenteredText(spriteBatch, value,
-                new Rectangle(rect.X, rect.Y + 28, rect.Width, 24), valueColor, 0.84f);
-        }
-
         // --- Shared bits --------------------------------------------------------------------
 
-        private static void DrawPortrait(SpriteBatch spriteBatch, BossCodexEntry entry, Rectangle box)
-        {
-            Texture2D head = HeadTexture(entry);
-
-            if (head == null)
-            {
-                // Placeholder soul icon for the mystery entry or a boss with no head slot.
-                head = SoulIcon;
-            }
-
-            float scale = System.Math.Min(box.Width / (float)head.Width, box.Height / (float)head.Height);
-            Vector2 center = box.Center.ToVector2();
-
-            Color tint = entry.IsMystery ? EterniaUI.MutedText * 0.5f : Color.White;
-
-            spriteBatch.Draw(
-                head, center, null, tint, 0f,
-                new Vector2(head.Width / 2f, head.Height / 2f), scale, SpriteEffects.None, 0f);
-        }
-
+        // The face it has on the map. The two whose fight begins without one lend it from the part
+        // that has it: the Moon Lord's head, the Golem's.
         private static Texture2D HeadTexture(BossCodexEntry entry)
         {
-            if (entry.IsMystery || entry.Id < 0 || entry.Id >= NPCID.Sets.BossHeadTextures.Length)
+            int id = entry.Id switch
+            {
+                NPCID.MoonLordCore => NPCID.MoonLordHead,
+                NPCID.Golem => NPCID.GolemHead,
+                _ => entry.Id
+            };
+
+            if (entry.IsMystery || id >= NPCID.Sets.BossHeadTextures.Length)
             {
                 return null;
             }
 
-            int slot = NPCID.Sets.BossHeadTextures[entry.Id];
+            int slot = NPCID.Sets.BossHeadTextures[id];
 
             if (slot < 0 || slot >= TextureAssets.NpcHeadBoss.Length)
             {
@@ -972,62 +955,6 @@ namespace Eternia.Content.UI
             Asset<Texture2D> asset = TextureAssets.NpcHeadBoss[slot];
 
             return asset != null && asset.IsLoaded ? asset.Value : null;
-        }
-
-        private static void DrawScrollbar(SpriteBatch spriteBatch, Rectangle listRect, int total, int visible)
-        {
-            if (total <= visible)
-            {
-                return;
-            }
-
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            Rectangle track = new Rectangle(listRect.Right - 5, listRect.Y + 2, 3, listRect.Height - 4);
-            spriteBatch.Draw(pixel, track, EterniaUI.Border * 0.4f);
-
-            float frac = visible / (float)total;
-            int handleH = System.Math.Max(24, (int)(track.Height * frac));
-            int maxScroll = System.Math.Max(1, total - visible);
-            float t = scrollRow / (float)maxScroll;
-            int handleY = track.Y + (int)((track.Height - handleH) * t);
-
-            spriteBatch.Draw(pixel, new Rectangle(track.X, handleY, 3, handleH), Accent * 0.85f);
-        }
-
-        private static List<int> Filtered(BossLogPlayer log)
-        {
-            List<int> result = new List<int>();
-
-            for (int i = 0; i < BossCodex.Entries.Length; i++)
-            {
-                BossCodexEntry e = BossCodex.Entries[i];
-
-                bool match = filter switch
-                {
-                    Filter.PreHardmode => !e.Hardmode,
-                    Filter.Hardmode => e.Hardmode,
-                    Filter.Defeated => !e.IsMystery && log.TryGet(e.Id, out _),
-                    _ => true
-                };
-
-                if (match)
-                {
-                    result.Add(i);
-                }
-            }
-
-            return result;
-        }
-
-        private static void EnsureSelection(List<int> filtered)
-        {
-            if (filtered.Contains(selectedEntry))
-            {
-                return;
-            }
-
-            selectedEntry = filtered.Count > 0 ? filtered[0] : -1;
         }
 
         private static string FormatTime(int ticks)

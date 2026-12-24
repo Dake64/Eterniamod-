@@ -73,8 +73,10 @@ if ($passive -match "rect\.Width - 76") {
     throw "PassiveUI compact nodes should not reserve a fixed button column that can erase passive names."
 }
 
-if ($passive -notmatch "compactButtonHeight") {
-    throw "PassiveUI compact nodes should derive button height from the node rectangle."
+# The cards and their buttons are gone since D-073 (2026-12-23; it asked for compactButtonHeight):
+# what has to follow the page's size now is the canvas's three view keys.
+if ($passive -notmatch "ViewKey\(Rectangle treeArea, int index, bool compactLayout\)") {
+    throw "PassiveUI should place the view keys from the tree area, smaller on a compact page."
 }
 
 if ($passive -notmatch "affinityRows" -or

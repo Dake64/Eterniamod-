@@ -17,10 +17,11 @@ $soul = Get-Content -Raw (Join-Path $repoRoot "Content\UI\SoulUI.cs")
 $stats = Get-Content -Raw (Join-Path $repoRoot "Content\Players\EterniaStatsPlayer.cs")
 $effects = Get-Content -Raw (Join-Path $repoRoot "Content\Players\SubclassEffectsPlayer.cs")
 $milestones = Get-Content -Raw (Join-Path $repoRoot "Content\Players\MilestonePlayer.cs")
+$toolkit = Get-Content -Raw (Join-Path $repoRoot "Content\UI\EterniaUI.cs")
 
 # --- The shape --------------------------------------------------------------------------------
-if ($soul -notmatch 'EterniaUI\.GetCenteredPanel\(760, EterniaUI\.HubPageHeight, 32\)') { throw "The sheet is a wide page (760) of the hub's page height." }
-if ($soul -notmatch 'private const int LeftWidth = 268;' -or $soul -notmatch 'DrawIdentity\(spriteBatch, left, sheet, accent\);' -or $soul -notmatch 'DrawStatSheet\(spriteBatch, right, sheet, accent\);') { throw "Two columns: who you are on the left, what you are on the right." }
+if ($soul -notmatch 'EterniaUI\.GetCenteredPanel\(EterniaUI\.HubPageWidth, EterniaUI\.HubPageHeight, 32\)') { throw "The sheet is a page of the size every hub page shares (EterniaUI.HubPageWidth x HubPageHeight; it was 760 wide until 2026-12-20)." }
+if ($soul -notmatch 'private const int LeftWidth = 400;' -or $soul -notmatch 'DrawIdentity\(spriteBatch, left, sheet, accent\)' -or $soul -notmatch 'DrawStatSheet\(spriteBatch, right, sheet, accent\);') { throw "Two columns: who you are on the left, what you are on the right." }
 foreach ($group in @('"OFFENSE"', '"DEFENSE"', '"MOBILITY"')) {
     if ($soul -notmatch [regex]::Escape($group)) { throw "The sheet groups its rows under $group." }
 }
@@ -68,9 +69,23 @@ foreach ($identity in @('MechanicTier\.Name\(tier\)', 'Next: Plantera deepens yo
 if ($soul -notmatch 'FighterGates\.NameOf\(gates\.GateTier\)\} open, \{gates\.GateTicksLeft / 60f:0\.0\} s') { throw "A Fighter's sheet shows the open gate and its time under the skill." }
 
 # The EXP bar is tall enough for its label (owner: "lo del EXP se ve encimado de la barra").
-if ($soul -notmatch 'new Rectangle\(identity\.X \+ 12, identity\.Y \+ 90, identity\.Width - 24, 22\),') { throw "The identity plate's EXP bar is 22 px tall so its label sits inside it, not on top of the notches." }
+if ($soul -notmatch 'new Rectangle\(identity\.X \+ 12, identity\.Y \+ \d+, identity\.Width - 24, 22\),') { throw "The identity plate's EXP bar is 22 px tall so its label sits inside it, not on top of the notches." }
 # Owner, on the first sheet: "podrias hacer la fuente un poco mas grande" -- rows of 26 px, labels
-# at 0.64, values at 0.68, the class name at 1.0, the section labels at 0.56.
-if ($soul -notmatch 'private const int RowHeight = 26;' -or $soul -notmatch 'accent,\s*1\.0f\);' -or $soul -notmatch 'MeasureString\(row\.Value\)\.X \* 0\.68f;' -or $soul -notmatch 'Color\.Lerp\(EterniaUI\.MutedText, Color\.White, 0\.45f\),\s*0\.64f\);' -or $soul -notmatch 'accent \* 0\.95f, 0\.56f\);') { throw "The sheet keeps its larger text: 26 px rows, labels 0.64, values 0.68, the class name 1.0, section labels 0.56." }
+# at 0.64, values at 0.68, the class name at 1.0, the section labels at 0.56. Since 2026-12-20
+# (D-072) the class name is drawn by EterniaUI.DrawPageTitle, the title every menu page shares.
+if ($soul -notmatch 'EterniaUI\.DrawPageTitle\(' -or $toolkit -notmatch 'accent,\s*1\.0f\);') { throw "The Soul page's title is EterniaUI.DrawPageTitle, the class name in the Soul's colour at 1.0." }
+if ($soul -notmatch 'private const int RowHeight = 26;' -or $soul -notmatch 'MeasureString\(row\.Value\)\.X \* 0\.68f;' -or $soul -notmatch 'Color\.Lerp\(EterniaUI\.MutedText, Color\.White, 0\.45f\),\s*0\.64f\);' -or $soul -notmatch 'accent \* 0\.95f, 0\.56f\);') { throw "The sheet keeps its larger text: 26 px rows, labels 0.64, values 0.68, the class name 1.0, section labels 0.56." }
+
+# --- The page with icons (2026-12-20) ---------------------------------------------------------------
+# Owner: "quiero que nos enfoquemos en todas estas interfaces... te puedes apoyar con pixel art". Every
+# row wears its icon and a row at zero goes quiet; the affinities name the subclass each one leads to
+# and the sealed ones say so (D-061); the path replaces the cryptic "AWAKENS: WALL + LV 20"; and
+# points waiting to be spent are a gold key that opens their page, not grey text at the bottom.
+foreach ($look in @('EterniaIcons\.Draw\(spriteBatch, RowIcon\(row\.Label, sheet\.Soul\)', 'bool quiet = IsZero\(row\.Value\);', 'if \(!quiet && row\.BarFraction > 0f\)',
+                    'bool open = ClassPromotionRules\.IsAffinityOpen\(name\);', '"sealed"', 'private static void DrawPath\(', 'EterniaIcons\.Icon\.WallOfFlesh', 'EterniaIcons\.Icon\.Plantera', 'EterniaIcons\.Icon\.MoonLord',
+                    'EterniaUI\.DrawGoldButton\(', 'StatsUI\.OpenPanel\(\);', 'PassiveUI\.OpenPanel\(\);')) {
+    if ($soul -notmatch $look) { throw "The Soul page with icons is missing '$look'." }
+}
+if ($soul -match '"Character sheet: what you are') { throw "The developer's subtitle is gone: the title band says your level and where you stand." }
 
 Write-Host "Character sheet source smoke test passed."

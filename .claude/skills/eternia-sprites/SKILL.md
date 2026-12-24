@@ -87,6 +87,8 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Prototipos 01 y 02 | `gen_bosses.ps1` |
 | Su botín: bolsa, máscara (icono y puesta), trofeo y reliquia (iconos y bloques) | `gen_bossloot.ps1` |
 | El Eterno (sin forma y con su paleta de siempre: D-050) | `gen_eternal.ps1` |
+| Iconos de la interfaz (hoja `EterniaIcons.png`) | `node tools/gen_ui_icons.js` (un icono nuevo, al FINAL de las dos listas) |
+| Engastes del árbol de pasivas (`PassiveTree.png`, en gris: el juego los tiñe) | `node tools/gen_passive_tree.js` |
 | Iconos de buffs | `gen_buffs.ps1` |
 | Menas, lingotes y sus bloques | `gen_ores.ps1` |
 | Partículas | `gen_particles.ps1` |

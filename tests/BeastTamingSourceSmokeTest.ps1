@@ -322,7 +322,7 @@ if (([regex]::Matches($hjson, 'heals your creatures it passes over, \{0\}% of th
 
 # The Stable: the life bar or FAINTED, and FEED under it.
 foreach ($req in 'private static void DrawLife\(', '"FAINTED"', 'taming\.Feed\(creature\)', 'taming\.FindMeal\(species\.Diet\)',
-                 'GetCenteredPanel\(840') {
+                 'GetCenteredPanel\(EterniaUI\.HubPageWidth') {
     if ($stableUi -notmatch $req) { throw "StableUI is missing '$req' (step 3: the creature's life and FEED)." }
 }
 

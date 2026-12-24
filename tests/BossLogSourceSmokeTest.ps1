@@ -12,6 +12,7 @@ $codex = Read-File "Content\Progression\BossCodex.cs"
 $player = Read-File "Content\Players\BossLogPlayer.cs"
 $global = Read-File "Content\Globals\BossLogGlobalNPC.cs"
 $ui = Read-File "Content\UI\BossLogUI.cs"
+$loot = Read-File "Content\Progression\BossLoot.cs"
 $keybinds = Read-File "Content\Systems\EterniaKeybinds.cs"
 
 # --- The codex: a curated, ordered boss list, with completion detection ------
@@ -84,7 +85,7 @@ if ($global -notmatch "NetmodeID\.Server" -or $global -notmatch "EterniaMessageT
     throw "On a server BossLogGlobalNPC should send a BossLogRecord to every player who fought the boss."
 }
 
-# --- The UI: a scrollable panel, reached from the hub ------------------------
+# --- The UI: a page reached from the hub -------------------------------------
 # The Codex no longer owns a keybind; it is a page of the Eternia menu, opened by its tab.
 
 if ($keybinds -notmatch "ToggleEterniaMenu") {
@@ -98,7 +99,7 @@ if ($hub -notmatch "MajorPanel\.Bosses" -or $hub -notmatch "BossLogUI\.Visible")
 }
 
 if ($ui -notmatch "ScrollWheel") {
-    throw "BossLogUI should scroll (the list is longer than the panel)."
+    throw "BossLogUI should scroll the drops (a treasure bag can hold more than fits)."
 }
 
 foreach ($shown in @("Kills", "best", "Not defeated", "RarityName")) {
@@ -109,19 +110,20 @@ foreach ($shown in @("Kills", "best", "Not defeated", "RarityName")) {
 
 # --- Interactive + visual master/detail codex --------------------------------
 
-# Filter tabs (interactive).
-if ($ui -notmatch "enum Filter" -or $ui -notmatch "DrawTabs") {
-    throw "BossLogUI should offer filter tabs (All / Pre-HM / Hardmode / Defeated)."
+# The road (D-074, 2026-12-23): every boss in sight at once, so there is nothing to filter. It
+# replaced the scrolling list and its All / Pre-HM / Hardmode / Defeated tabs.
+if ($ui -notmatch "BossRoad\.Draw\(" -or $ui -match "enum Filter") {
+    throw "BossLogUI should show every boss on one road, without filters."
 }
 
-# Clickable rows that drive a selection.
-if ($ui -notmatch "selectedEntry" -or $ui -notmatch "mouseLeftRelease") {
-    throw "BossLogUI rows should be clickable and select a boss."
+# Clickable stones that drive a selection.
+if ($ui -notmatch "BossRoad\.Under\(mouse\)" -or $ui -notmatch "selectedEntry" -or $ui -notmatch "mouseLeftRelease") {
+    throw "The road's stones should be clickable and select a boss."
 }
 
-# Boss portraits from the vanilla boss-head textures.
-if ($ui -notmatch "BossHeadTextures" -or $ui -notmatch "DrawPortrait") {
-    throw "BossLogUI should show boss portraits."
+# The boss's map face on its stone, and the boss itself in its land on the card.
+if ($ui -notmatch "BossHeadTextures" -or $ui -notmatch "BossScene\.Draw\(") {
+    throw "BossLogUI should show each boss's face on the road and the boss itself on its card."
 }
 
 # A detail card and an overall progress bar.
@@ -134,8 +136,8 @@ if ($ui -notmatch "DrawProgressBar") {
 }
 
 # Real drops + drop rates, pulled from the game's drop database (works for modded bosses too).
-if ($ui -notmatch "ItemDropsDB" -or $ui -notmatch "ReportDroprates") {
-    throw "BossLogUI should read real drops from the drop database."
+if ($ui -notmatch "BossLoot\.Of\(entry\)" -or $loot -notmatch "ItemDropsDB" -or $loot -notmatch "ReportDroprates") {
+    throw "BossLogUI should read real drops from the drop database (BossLoot)."
 }
 
 if ($ui -notmatch "RateText" -or $ui -notmatch "DrawItemIcon") {

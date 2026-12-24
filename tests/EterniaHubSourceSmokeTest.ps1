@@ -85,8 +85,14 @@ $strip = [regex]::Match(
     'public static Rectangle TabStrip\(\)[\s\S]+?\n\s{8}\}',
     [System.Text.RegularExpressions.RegexOptions]::Singleline).Value
 
-if ($strip -notmatch "GetCenteredPanel\(1120, EterniaUI\.HubPageHeight") {
-    throw "The tab strip should anchor to the tallest page so it stays put across tabs."
+if ($strip -notmatch "GetCenteredPanel\(EterniaUI\.HubPageWidth, EterniaUI\.HubPageHeight") {
+    throw "The tab strip should anchor to the page size every page shares, so it stays put across tabs."
+}
+
+# Since 2026-12-20 the tabs rest on the frame with the page's icon, and a badge counts the points
+# waiting on Stats and Passives (owner: the unspent points were small grey text).
+foreach ($tabLook in @('EterniaIcons\.Icon\.Soul', 'EterniaIcons\.Icon\.Stats', 'EterniaIcons\.Icon\.Passives', 'EterniaIcons\.Icon\.Codex', 'EterniaIcons\.Icon\.Stable', '\.StatPoints;', '\.passivePoints;', 'tabs\[i\]\.icon, tabs\[i\]\.badge\);', 'page\.Y - height')) {
+    if ($hub -notmatch $tabLook) { throw "The hub's tabs are missing '$tabLook'." }
 }
 
 # --- It is a layer, not a rewrite ---------------------------------------------

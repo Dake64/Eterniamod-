@@ -70,21 +70,25 @@ namespace Eternia.Content.UI
             }
         }
 
-        // Anchored to the TALLEST page (EterniaUI.HubPageHeight), so the strip does not jump as
-        // you change tabs -- a navigation bar that moves is worse than no navigation bar.
+        // Anchored to THE page (EterniaUI.HubPageWidth x HubPageHeight, the size every page
+        // shares), so the strip does not jump as you change tabs -- a navigation bar that moves
+        // is worse than no navigation bar. Since 2026-12-20 the tabs sit ON the frame (no gap),
+        // like the tabs of a book; the open one stands taller (OpenLift).
+        public const int OpenLift = 6;
+
         public static Rectangle TabStrip()
         {
-            Rectangle tallest =
-                EterniaUI.GetCenteredPanel(1120, EterniaUI.HubPageHeight, 32);
+            Rectangle page =
+                EterniaUI.GetCenteredPanel(EterniaUI.HubPageWidth, EterniaUI.HubPageHeight, 32);
 
             int width =
-                System.Math.Min(680, Main.screenWidth - 40);
+                System.Math.Min(700, page.Width - 80);
 
-            const int height = 32;
+            const int height = 30;
 
             return new Rectangle(
-                (Main.screenWidth - width) / 2,
-                System.Math.Max(4, tallest.Y - height - 8),
+                page.X + (page.Width - width) / 2,
+                System.Math.Max(4 + OpenLift, page.Y - height),
                 width,
                 height);
         }
@@ -142,13 +146,18 @@ namespace Eternia.Content.UI
             // The STABLE (D-053, step 2) is a fifth tab for a Summoner or anyone who keeps creatures.
             bool stable = StableUI.Available(Main.LocalPlayer);
 
-            (EterniaUI.MajorPanel page, string label, bool open)[] tabs =
+            // A badge on a tab counts the points waiting on that page, so they are seen from
+            // whichever page is open (owner, 2026-12-20: the unspent points were small grey text).
+            int statPoints = Main.LocalPlayer.GetModPlayer<Players.EterniaStatsPlayer>().StatPoints;
+            int passivePoints = Main.LocalPlayer.GetModPlayer<Players.EterniaLevelPlayer>().passivePoints;
+
+            (EterniaUI.MajorPanel page, string label, bool open, EterniaIcons.Icon icon, int badge)[] tabs =
             {
-                (EterniaUI.MajorPanel.Soul, "SOUL", SoulUISystem.Visible),
-                (EterniaUI.MajorPanel.Stats, "STATS", StatsUI.Visible),
-                (EterniaUI.MajorPanel.Passive, "PASSIVES", PassiveUI.Visible),
-                (EterniaUI.MajorPanel.Bosses, "CODEX", BossLogUI.Visible),
-                (EterniaUI.MajorPanel.Stable, "STABLE", StableUI.Visible)
+                (EterniaUI.MajorPanel.Soul, "SOUL", SoulUISystem.Visible, EterniaIcons.Icon.Soul, 0),
+                (EterniaUI.MajorPanel.Stats, "STATS", StatsUI.Visible, EterniaIcons.Icon.Stats, statPoints),
+                (EterniaUI.MajorPanel.Passive, "PASSIVES", PassiveUI.Visible, EterniaIcons.Icon.Passives, passivePoints),
+                (EterniaUI.MajorPanel.Bosses, "CODEX", BossLogUI.Visible, EterniaIcons.Icon.Codex, 0),
+                (EterniaUI.MajorPanel.Stable, "STABLE", StableUI.Visible, EterniaIcons.Icon.Stable, 0)
             };
 
             int tabCount = stable ? tabs.Length : tabs.Length - 1;
@@ -159,15 +168,20 @@ namespace Eternia.Content.UI
 
             for (int i = 0; i < tabCount; i++)
             {
-                var rect = new Rectangle(
-                    bar.X + i * (tabW + gap), bar.Y, tabW, bar.Height);
-
                 bool active = tabs[i].open;
+
+                // The open tab stands taller; all of them rest on the frame's top edge.
+                var rect = new Rectangle(
+                    bar.X + i * (tabW + gap),
+                    active ? bar.Y - OpenLift : bar.Y,
+                    tabW,
+                    active ? bar.Height + OpenLift : bar.Height);
+
                 bool hover = rect.Contains(mouse);
 
                 // A night-stone plate; the open page's is lit in the brand and rimmed in gold
-                // (the reliquary chrome, 2026-12-12).
-                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, EterniaUI.Brand, active, hover);
+                // (the reliquary chrome, 2026-12-12), with the page's icon (2026-12-20).
+                EterniaUI.DrawTab(spriteBatch, rect, tabs[i].label, EterniaUI.Brand, active, hover, tabs[i].icon, tabs[i].badge);
 
                 if (hover)
                 {
