@@ -22,6 +22,8 @@ namespace Eternia.Content.Projectiles.Held
     //   * a staff THRUSTS toward the target as it casts, and a rune circle opens at its head, seen
     //     edge-on, facing where the spell goes (RuneCircle.png), in the colour the staff gives it;
     //   * the arm (both arms for a long gun) follows the weapon; its glow sheet is drawn over it.
+    //   * a SHIELD is held up, showing the frame of what it holds (IHeldWeapon.HeldFrame, in ai[2] so
+    //     every client sees it); while a gesture of its own goes on (ShieldMove) that draws it.
     //   * a pair of FISTS stands on guard, one hand before the other, and they punch in turn; while a
     //     move of the body goes on (FistMove) that move draws them, and this stays out of sight.
     //
@@ -190,8 +192,16 @@ namespace Eternia.Content.Projectiles.Held
             Projectile.Center = owner.RotatedRelativePoint(owner.MountedCenter) + forward * (HandReach - kick * held.HeldKickback);
             Projectile.rotation = Rotation(owner, held, aim);
 
-            // a fist's move of the body is going on: it poses and draws both hands
-            hidden = held is IFistWeapon && FistMove.Poses(owner);
+            // the frame its owner's client says it shows (one more than it is: 0 is its animation's)
+            if (Projectile.owner == Main.myPlayer && (int)Projectile.ai[2] != held.HeldFrame(owner) + 1)
+            {
+                Projectile.ai[2] = held.HeldFrame(owner) + 1;
+                Projectile.netUpdate = true;
+            }
+
+            // a fist's move of the body is going on: it poses and draws both hands; a shield's gesture
+            // draws the shield, or it is not on the arm at all
+            hidden = held is IFistWeapon && FistMove.Poses(owner) || held.HeldShield && (ShieldMove.Takes(owner) || ShieldMove.Away(owner));
 
             if (hidden)
             {
@@ -327,7 +337,7 @@ namespace Eternia.Content.Projectiles.Held
             }
             else
             {
-                WeaponGlow.Draw(item, Projectile.Center - Main.screenPosition, light, Projectile.rotation + recoil, origin, Projectile.scale, effects);
+                WeaponGlow.Draw(item, Projectile.Center - Main.screenPosition, light, Projectile.rotation + recoil, origin, Projectile.scale, effects, (int)Projectile.ai[2] - 1);
             }
 
             if (held is IFistWeapon && otherKick > kick)

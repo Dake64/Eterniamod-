@@ -7,6 +7,8 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.DamageClasses;
+using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
@@ -43,6 +45,57 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public virtual void OnAuraHit(Player owner, NPC target) { }
         public virtual void OnAuraPulse(Player owner) { }
         public virtual void OnAuraPulseResolved(Player owner, int landed) { }
+
+        // ---- ITS GESTURE (D-077, the shields, 2026-12-24) -----------------------------------------
+        //
+        // What the bearer DOES with this shield and with no other: a shove, a parry, a throw, a slide on
+        // its back. Most are the RIGHT button's, made while the left keeps the aura up (ShieldMovePlayer
+        // reads it, StartMove answers with a Projectiles.Held.ShieldMove); the Corrupt Shield's and the
+        // Hallowed Bulwark's answer a blow or a shot by themselves, and the Luminite Barrier's is letting
+        // go. All of it is asked on its bearer's own client.
+
+        public abstract string GestureName { get; }
+        public abstract string GestureText { get; }
+        public virtual string GestureKey => "RIGHT CLICK";
+
+        // Does it listen to the right button, and how long between one gesture and the next.
+        public virtual bool RightClicks => true;
+        public virtual int GestureRest => 0;
+
+        // It takes the shield or the feet from where they are: not while planted (the Bastion).
+        public virtual bool NeedsFeet => false;
+
+        // Something of its own is out (a dome, a wall of light) and the button is for that: true if so.
+        public virtual bool Recall(Player player) => false;
+
+        // The right button: start the move. false: there is nothing to make it with.
+        public virtual bool StartMove(Player player, ShieldMovePlayer state, Vector2 aim) => false;
+
+        // The raised shield took a blow; a blow was parried.
+        public virtual void OnBlowTaken(Player player, ShieldMovePlayer state, Player.HurtInfo info) { }
+        public virtual void OnParry(Player player, Player.HurtInfo info) { }
+
+        // The aura: it began, it is up, it ended (raisedFor ticks after).
+        public virtual void OnRaised(Player player, ShieldMovePlayer state) { }
+        public virtual void WhileRaised(Player player, ShieldMovePlayer state) { }
+        public virtual void OnLowered(Player player, ShieldMovePlayer state, int raisedFor) { }
+
+        // Which frame it shows while held: what it holds (-1: its animation).
+        public virtual int HeldFrame(Player player) => -1;
+
+        // Its ornament on the aura's edge: a small figure, a row a string, '#' bright and '+' soft.
+        public abstract string[] AuraMark { get; }
+
+        public override void HoldItem(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer)
+            {
+                player.GetModPlayer<ShieldMovePlayer>().Tend(this);
+            }
+        }
+
+        // (thrown or planted, there is no shield on the arm to raise)
+        public override bool CanUseItem(Player player) => !ShieldMove.Away(player);
 
         protected void SetShieldDefaults(int size, float knockback, int value, int rarity)
         {
@@ -96,6 +149,10 @@ namespace Eternia.Content.Items.Weapons.Guardian
             tooltips.Add(new TooltipLine(Mod, "EterniaShieldSignature", $"SIGNATURE - {SignatureName}: {SignatureText}")
             {
                 OverrideColor = new Color(150, 200, 255)
+            });
+            tooltips.Add(new TooltipLine(Mod, "EterniaShieldGesture", $"{GestureKey} - {GestureName}: {GestureText}")
+            {
+                OverrideColor = new Color(255, 214, 140)
             });
         }
 

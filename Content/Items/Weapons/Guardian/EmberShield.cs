@@ -3,6 +3,8 @@ using Terraria;
 using Terraria.ID;
 
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Guardian.Moves;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
@@ -10,6 +12,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
     //
     // Signature -- ERUPTION: every fourth pulse that lands hurls five embers up and out of the
     // shield, which fall burning around you -- the aura reaching past its own edge.
+    //
+    // Gesture -- SLAM (D-077): a furnace door. Every blow it takes stokes it, and driven into the ground
+    // it lets the fire out: a ring as wide as what it has been through.
     public class EmberShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
@@ -25,7 +30,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 20;
-            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(gold: 1, silver: 50), rarity: ItemRarityID.Orange);
+            SetShieldDefaults(size: 40, knockback: 3f, value: Item.buyPrice(gold: 1, silver: 50), rarity: ItemRarityID.Orange);
         }
 
         public override void OnAuraHit(Player owner, NPC target)
@@ -51,6 +56,45 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 Throw(owner, ProjectileID.BallofFire, owner.Center + velocity, velocity.Length(), damage, 3f);
             }
         }
+
+        // ---- its gesture ------------------------------------------------------------------------
+
+        public override string GestureName => "SLAM";
+        public override string GestureText => $"drive it into the ground: a ring of fire for {SlamDamage:0.#}x damage; each blow the raised shield took ({MostBlows} at most) widens it and adds {PerBlow:0.#}x";
+
+        public const float SlamDamage = 1.6f;
+        public const float PerBlow = 1f;
+        public const int MostBlows = 3;
+        public const float SlamRadius = 104f;
+        public const float RadiusPerBlow = 44f;
+        public const int SlamTicks = 30;
+
+        public override int GestureRest => 120;
+
+        public override void OnBlowTaken(Player player, ShieldMovePlayer state, Player.HurtInfo info) => state.Store(this, MostBlows);
+
+        public override bool StartMove(Player player, ShieldMovePlayer state, Vector2 aim)
+        {
+            int blows = state.Spend(this);
+            ShieldMove.Spawn<ShieldSlam>(player, Item, aim, SlamDamage + PerBlow * blows, SlamTicks, blows);
+            return true;
+        }
+
+        // The grate glows with what it holds.
+        public override int HeldFrame(Player player) => player.GetModPlayer<ShieldMovePlayer>().Stored(this);
+
+        // (a flame)
+        public override string[] AuraMark => mark;
+
+        private static readonly string[] mark =
+        {
+            "..#..",
+            "..##.",
+            ".###.",
+            "##+##",
+            "#+++#",
+            ".###.",
+        };
 
         public override void AddRecipes()
         {

@@ -1,29 +1,31 @@
-// Plaguebringer Wall -- a wall made of a beetle's shell (D-069): two husk wings meeting down a spine of
-// glass, chlorophyte at the rim, and venom bubbling up the spine (PLAGUE). The venom glows.
-// Face on, light from the top-left.
+// Plaguebringer Wall -- the ROOTS (D-078): a slab torn off a living trunk. Its roots still hang from it,
+// feeling for the ground; a bramble holds it together; in the split of its bark the PLAGUE bubbles.
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 19, CX = 9.5;
+const F = require("../weapon-forge.js");
+const { ramp, clamp, mod } = F;
+const N = 22;
 const palette = {
-  b: "7A3A64", b1: "34142C", b2: "5A2848", b3: "7A3A64", b4: "A85E8C",   // beetle husk
-  c: "5ABA3A", c1: "1E5A16", c2: "3A8A28", c3: "5ABA3A", c4: "8AE260",   // chlorophyte
-  g: "2A4A2A",                                                            // the spine's glass
-  V: "8CFF4A", B: "E0FFB0",                                               // venom, a bubble (glow)
+  ...ramp("b", ["2A1420", "4C2630", "743E3C", "A06450", "CC946C", "F0C898"]), ...ramp("g", ["143418", "2A6424", "4E9A30", "8CCC48", "D4F48C"]),
+  D: "3C7A10", V: "7CE028", B: "E8FF90",
 };
-const inside = (x, y) => Math.pow((x - CX) / 8.4, 2) + Math.pow((y - 9.8) / 9.2, 2) <= 1 && y >= 0.8;
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, inside, (x, y, d, s) => {
-    if (d === 1) return K.rim(1, s, "c", "b");
-    if (d === 2) return "b" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    if (x === 9) return y < 3 || y > 16 ? "c2" : y === 16 - K.mod(f * 4, 13) || y === 15 - K.mod(f * 4 + 6, 13) ? "B" : "V";   // the spine
-    if (x === 8 || x === 10) return "g";
-    const curve = Math.abs(x + 0.5 - CX) - 0.25 * Math.abs(y - 9);
-    if (curve > 4.5 && curve < 5.5) return "b2";                                             // the wing's ridge
-    for (const [sx, sy] of [[5, 6], [6, 11], [4, 13]]) if (Math.hypot(Math.abs(x + 0.5 - CX) - (CX - sx), y - sy) < 1.1) return "b1";   // the husk's spots
-    return x < CX && y < 9 ? "b4" : "b3";
+  const s = F.flat(N, N, palette), sway = [0, 0.5, 0, -0.5][f];
+  for (const [a, b, c] of [[[7, 15], [5.4, 18], [2.4 + sway, 20.4]], [[9.6, 16], [9.4, 19], [8 - sway, 21.4]], [[12.6, 16], [13.4, 19], [13 + sway, 21.2]], [[15, 15], [17, 17.6], [19.6 - sway, 19.4]]])
+    s.tube([a, b, c], [[0, 1.8], [7, 0.55]], "b", { ink: 2 });
+  s.plate([[5.6, 5], [6.2, 2], [8.2, 3.4], [10, 1], [12, 3], [14.4, 1.2], [15.8, 3.6], [17, 6.4], [16, 10], [17.2, 13.4], [15, 16.6], [11, 17.8], [7, 16.8], [4.6, 13.8], [5.8, 10], [4.4, 7.4]], "b", {
+    bevel: 1, tones: [5, 4, 2, 1],
+    face: ({ u, v }) => {
+      const w = mod(u + Math.sin(v * 0.55) * 0.9 + (v > 9 ? 0.5 : 0), 2.9), side = u < 8 ? 1 : u > 14 ? -1 : 0;      // its bark
+      return "b" + clamp((w < 0.9 ? 2 : w < 2 ? 4 : 3) + side, 1, 5);
+    },
   });
-  return g;
+  const wide = (v) => 2.5 * Math.sqrt(Math.max(0, 1 - ((v - 7.8) / 5) ** 2)), mid = (v) => 10.9 + Math.sin(v * 0.9) * 0.7;
+  s.lay((u, v) => { const d = Math.abs(u - mid(v)), w = wide(v); return w > 0.4 && d < w ? (d > w - 0.7 ? "D" : "V") : ""; }, { ink: 2 });
+  for (let i = 0; i < 2; i++) { const y = 11.4 - ((f + i * 2) % 4) * 2; s.dot(mid(y) + (i ? -0.6 : 0.5), y, "B"); }                        // the bubbles
+  const vine = [[2.6, 11], [6, 13.6], [11, 14.4], [15.6, 12.8], [18.8, 9]];
+  s.tube(vine, 0.85, "g", { ink: 2 });
+  for (const [u, v] of [[2.5, 9.5], [5.5, 11.5], [8.5, 15.8], [13.5, 11.9], [16.5, 14.2], [19.2, 7.5]]) s.dot(u, v, "g5", { free: true });
+  return s.g;
 }
-module.exports = { name: "PlaguebringerWall", sprites: [{ path: "Content/Items/Weapons/Guardian/PlaguebringerWall", W: N, H: N, frames: 4, ticks: 8, palette, dark: "120610", glow: "VB", draw }] };
+module.exports = { name: "PlaguebringerWall", sprites: [{ path: "Content/Items/Weapons/Guardian/PlaguebringerWall", W: N, H: N, frames: 4, ticks: 8, palette, dark: "120610", glow: "DVB", draw }] };

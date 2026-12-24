@@ -8,6 +8,27 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 13 escudos (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Clic izquierdo mantenido
+  = el aura, como siempre; **clic derecho = el gesto** (cada tooltip dice el suyo). Mirar que el escudo quede
+  bien en la mano a los dos lados y que el aura vuelva sola cuando el escudo regresa al brazo.
+  - **Wooden**: empuja a los de enfrente y no te saca de una plataforma sin querer.
+  - **Training**: clic derecho justo antes del golpe: no te da, sale una media luna y se llena la Guardia. Decir
+    si la ventana (12 fotogramas) es corta o larga. También vale levantar el escudo en ese instante.
+  - **Iron**: rebota entre tres enemigos y vuelve; mientras vuela no hay aura. Probarlo junto a una pared.
+  - **Corrupt**: solo muerde a quien te golpea con el escudo levantado; a un jefe no lo sujeta.
+  - **Glacial**: mantener clic derecho: te deslizas; baja escalones, sube uno y se para en una pared. Saltar.
+  - **Ember**: recibir 0, 1, 2 y 3 golpes y estamparlo: el horno sube de fuego y el anillo crece.
+  - **Holy**: clavarlo, sacar otra arma y pelear dentro; los disparos pequeños mueren en la cúpula. Otro clic
+    derecho con el escudo en la mano lo recoge.
+  - **Mythril**: tras uno a tres golpes, la onda sale hacia el cursor y empuja más cuantos más guardó.
+  - **Hallowed**: que un enemigo te dispare de frente: el disparo sale como rayo hacia el cursor.
+  - **Nightfall**: sales detrás del enemigo más cercano al cursor, nunca dentro de una pared.
+  - **Plaguebringer**: el muro crece en el suelo bajo el cursor; un enemigo normal no lo cruza, un jefe sí.
+  - **Luminite**: soltar el clic izquierdo con el agua en lo más alto: la luna. Con el agua baja, nada.
+  - **Eternal Aegis**: cuatro golpes encienden cuatro pétalos; clic derecho: la muralla, y a los 3 s estalla (o antes,
+    con otro clic).
+  - **En multijugador:** la cúpula y la muralla deben parar los disparos en las dos pantallas; el salto del
+    Nightfall, verse igual en las dos; y el enemigo mordido por el Corrupt, quieto en las dos.
 - **P1 · Los 13 puños (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Fighter; los de
   hardmode, en hardmode. Mirar también que la mano puesta quede sobre la mano del personaje, corriendo,
   saltando y mirando a los dos lados, y que el Combo suba como antes.

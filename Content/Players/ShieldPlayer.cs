@@ -27,9 +27,7 @@ namespace Eternia.Content.Players
         public int Temper;
         public int Resonance;
 
-        public bool AuraUp =>
-            Player.ownedProjectileCounts[
-                ModContent.ProjectileType<Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
+        public bool AuraUp => Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile.Stands(Player);
 
         public override void PostUpdateEquips()
         {

@@ -1,27 +1,25 @@
-// Holy Shield -- a round shield of white and gold (D-069) bearing a sun: its rays turn about it as
-// you watch (SANCTUARY). The sun and its rays glow.
-// Face on, light from the top-left.
+// Holy Shield -- the PLANT (D-078): a tower shield, taller than the rest and flat-sided, with a spike under
+// it to drive into the ground. A sun on its white face, whose rays turn (SANCTUARY).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 18, CX = 9, CY = 9, R = 8.4;
-const palette = {
-  y: "D8A840", y1: "7A5418", y2: "A87C28", y3: "D8A840", y4: "FFE080",   // gold
-  w: "E8E2D0", w1: "A89E86", w2: "CCC4AC", w3: "E8E2D0", w4: "FFFCF0",   // the white face
-  S: "FFD050", R: "F0A830", W: "FFFFF0",                                               // the sun, its rays (glow)
-};
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 22;
+const palette = { ...ramp("g", METAL.gold), ...ramp("w", ["8E8478", "BEB09A", "E2D8C0", "F8F2E0", "FFFFFA"]), S: "FFD452", R: "F6B238", W: "FFFFF0" };
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => Math.hypot(x - CX, y - CY) <= R, (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "y", "y") : "y" + (s < 0 ? "3" : "2");
-    if (d === 3) return "w" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    return x + y < 14 ? "w4" : "w3";
+  const s = F.flat(N, N, palette), tone = F.bulge(11, 9, 8, 11, 0.8);
+  s.plate([[9.2, 15], [12.8, 15], [11.6, 21.4], [10.4, 21.4]], "g", { bevel: 1, tones: [5, 4, 2, 1], face: 4 });      // the spike
+  s.plate([[3.2, 4], [7.4, 3.2], [11, 1], [14.6, 3.2], [18.8, 4], [18.8, 14.4], [15, 17.6], [11, 18.6], [7, 17.6], [3.2, 14.4]], "g", {
+    bevel: 1.5, tones: [5, 4, 3, 2],
+    face: ({ u, v, deep }) => (deep < 2.2 && u + v > 15 && v < 15 ? "w1" : deep < 2.2 ? "w2" : "w" + clamp(tone(u, v), 2, 5)),
   });
-  for (let k = 0; k < 8; k++) {                                                            // eight rays, turning
-    const a = k * Math.PI / 4 + f * Math.PI / 16;
-    K.line(g, Math.round(CX - 0.5 + Math.cos(a) * 3), Math.round(CY - 0.5 + Math.sin(a) * 3), Math.round(CX - 0.5 + Math.cos(a) * (k % 2 ? 4.6 : 5.6)), Math.round(CY - 0.5 + Math.sin(a) * (k % 2 ? 4.6 : 5.6)), "R");
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4 + (f * Math.PI) / 16, r = k % 2 ? 3.8 : 4.8;
+    s.stroke([[11 + Math.cos(a) * 3, 8.6 + Math.sin(a) * 3], [11 + Math.cos(a) * r, 8.6 + Math.sin(a) * r]], "R", { });
   }
-  K.disc(g, CX, CY, 0, 2.5, (dx, dy) => (Math.hypot(dx, dy) < 1.2 ? "W" : "S"));
-  return g;
+  s.ball(11, 8.6, 2.5, ({ m, tone: t }) => (m < 0.5 ? "W" : t > 2 ? "S" : "R"), { ink: 0 });
+  s.dot(10.5, 19.5, "g6");
+  for (const [u, v] of [[3.7, 4.7], [18, 4.7], [3.7, 14], [18, 14]]) s.dot(u, v, "g6");
+  return s.g;
 }
 module.exports = { name: "HolyShield", sprites: [{ path: "Content/Items/Weapons/Guardian/HolyShield", W: N, H: N, frames: 4, ticks: 8, palette, dark: "1A1408", glow: "SRW", draw }] };

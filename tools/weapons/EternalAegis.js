@@ -1,31 +1,33 @@
-// Eternal Aegis -- the Guardian's capstone (D-069): a great gold-rimmed aegis quartered in the four
-// celestial fragments -- solar, vortex, nebula, stardust -- by a gold cross, and at its heart a gem
-// that turns through all four, the quarter it takes lighting with it (AEGIS).
-// Face on, light from the top-left.
+// Eternal Aegis -- the FOUR PETALS (D-078): a flower of four shields, each of its own colour, closed round
+// one heart. A blow it takes lights one of them; with all four lit it opens (AEGIS). Five frames: none lit,
+// one, two, three, four.
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 22, CX = 11, CY = 10;
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 24;
 const palette = {
-  y: "E0B040", y1: "7E5816", y2: "B48A2A", y3: "E0B040", y4: "FFE68A",   // gold
-  a: "C8602A", a1: "6A2A10",                                              // solar
-  b: "2A9A8A", b1: "10483E",                                              // vortex
-  c: "B04490", c1: "561840",                                              // nebula
-  e: "3A70C8", e1: "16306A",                                              // stardust
-  A: "FFA050", B: "60FFE0", C: "FF70D8", D: "8AC0FF",                     // each fragment lit (glow)
+  ...ramp("g", METAL.gold), W: "FFFFFF", H: "FFF4C0",
+  ...ramp("a", ["4A1E14", "7A3218", "A85424"]), A: "FF9838", Aa: "FFD490", ...ramp("b", ["0C3C34", "14604C", "248C68"]), B: "3CF0A8", Bb: "C0FFE0",
+  ...ramp("c", ["431444", "702070", "A03898"]), C: "F868E0", Cc: "FFC8F8", ...ramp("d", ["142458", "20428C", "3468BC"]), D: "58A8FF", Dd: "C8E8FF",
 };
-const half = (y) => (y < 11 ? 9.6 : 9.6 * Math.pow(Math.max(0, 1 - (y - 11) / 10.6), 0.8));
-const QUARTER = ["a", "b", "c", "e"], LIT = ["A", "B", "C", "D"];
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => y >= 1 + Math.pow((x - CX) / 9.6, 2) * 1.6 && Math.abs(x - CX) <= half(y), (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "y", "y") : "y" + (s < 0 ? "3" : "2");
-    if (x === 10 || x === 11 || y === 9 || y === 10) return x === 10 || y === 9 ? "y4" : "y2";   // the gold cross
-    const q = (x < CX ? 0 : 1) + (y < CY ? 0 : 2);
-    if (q === f && d > 3 && K.mod(x + y, 3) === 0) return LIT[q];                         // the quarter lit by the heart
-    return QUARTER[q] + (d === 3 && s < 0 ? "1" : (x + y) % 5 === 0 ? "1" : "");
+  const s = F.flat(N, N, palette), c = 12;
+  for (const [x, y] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) s.tube([[c + x * 3, c + y * 3], [c + x * 9.4, c + y * 9.4]], [[0, 1.7], [6.4, 0.5]], "g");      // four gold thorns between them
+  s.lay((u, v) => {
+    const x = u - c, y = v - c, q = (x < 0 ? 0 : 1) + (y < 0 ? 0 : 2);                                   // upper left, upper right, lower left, lower right
+    const a = (Math.abs(x) + Math.abs(y)) / Math.SQRT2, b = Math.abs(Math.abs(x) - Math.abs(y)) / Math.SQRT2;      // along the petal, across it
+    const deep = 4.7 * Math.pow(Math.sin(Math.PI * Math.pow(Math.min(1, a / 14.6), 1.05)), 0.8) - b;
+    if (deep < 0 || Math.min(Math.abs(x), Math.abs(y)) < 0.6) return "";
+    const tone = F.roundTone((x / 11) * 0.85, (y / 11) * 0.85, 5, s.light), L = "abcd"[q], lit = [0, 1, 3, 2].indexOf(q) < f;       // lit round the clock
+    if (deep < 1.1) return "g" + clamp(tone + 1, 2, 6);
+    if (deep < 1.6) return L + 1;
+    const vein = b < 0.5 || F.mod(a - b, 3.6) < 0.7;
+    if (lit) return vein ? L.toUpperCase() + L : L.toUpperCase();
+    return L + (vein ? 3 : 2);
   });
-  K.fill(g, (x, y) => Math.abs(x - CX) + Math.abs(y - CY) <= 2.6, (x, y, d) => (d === 1 ? "y4" : LIT[f]));   // the heart
-  return g;
+  s.ball(c, c, 3.1, "g");
+  s.ball(c, c, 1.8, ({ tone }) => (f === 4 ? (tone > 3 ? "W" : "H") : tone > 4 ? "W" : tone > 2 ? "g5" : "g3"), { ink: 0 });
+  return s.g;
 }
-module.exports = { name: "EternalAegis", sprites: [{ path: "Content/Items/Weapons/Guardian/EternalAegis", W: N, H: N, frames: 4, ticks: 8, palette, dark: "140E06", glow: "ABCD", draw }] };
+module.exports = { name: "EternalAegis", sprites: [{ path: "Content/Items/Weapons/Guardian/EternalAegis", W: N, H: N, frames: 5, ticks: 8, palette, dark: "140E06", glow: ["A", "Aa", "B", "Bb", "C", "Cc", "D", "Dd", "W", "H"], draw }] };

@@ -56,9 +56,26 @@ namespace Eternia.Content.Players
         public bool GuardFull => Guard >= GuardianBastion.GuardMax;
 
         // The shield is up: the aura projectile only exists while its owner channels a shield.
-        public bool AuraUp =>
-            Player.ownedProjectileCounts[
-                ModContent.ProjectileType<Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile>()] > 0;
+        public bool AuraUp => Eternia.Content.Projectiles.Guardian.DefensiveAuraProjectile.Stands(Player);
+
+        // A blow the shield turned instead of taking (the Training Shield's parry, ShieldMovePlayer):
+        // it builds the Guard the blow would have built, and planted it is counted for the Retaliation.
+        public void TurnBlow(int sourceDamage)
+        {
+            if (!IsActiveGuardian())
+            {
+                return;
+            }
+
+            AddGuard(GuardianBastion.GuardPerHit);
+
+            var bastion = Player.GetModPlayer<GuardianSkillPlayer>();
+
+            if (bastion.Planted)
+            {
+                bastion.Absorb(sourceDamage);
+            }
+        }
 
         public override void ResetEffects()
         {

@@ -152,7 +152,7 @@ if ($auraDmg -notmatch "if \(!IsActiveWarrior\(\)\)[\s\S]{0,80}return 0f;" -or $
 # --- Guard bonus: any class takes less damage while the aura is up (survive the hug) -
 $shieldPlayer = Get-Content -Raw (Join-Path $c "Players\ShieldPlayer.cs")
 if ($shieldPlayer -notmatch "class ShieldPlayer\s*:\s*ModPlayer" -or
-    $shieldPlayer -notmatch "ownedProjectileCounts" -or
+    $shieldPlayer -notmatch "bool AuraUp => [\w.]*DefensiveAuraProjectile\.Stands\(Player\);" -or      # out AND on the arm: a shield thrown or planted guards nobody (D-077)
     $shieldPlayer -notmatch "Player\.endurance\s*\+=") {
     throw "ShieldPlayer should grant a guard damage-reduction while the shield aura is up."
 }

@@ -1,27 +1,27 @@
-// Iron Shield -- a heater shield of dark iron with bright iron bands (D-069); the stud where the bands
-// cross runs through the temper colours, straw to bronze to purple to blue (TEMPER) -- the glow.
-// Face on, light from the top-left.
+// Iron Shield -- the THROW (D-078): a discus. Turned on a lathe, so light lies on it in two fans, and its
+// rim is ground to an edge all round. The stud shows how far it is TEMPERED -- straw, bronze, purple, blue
+// -- and the heat's colour spreads over the plate round it.
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 16, CX = 8;
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 18;
 const palette = {
-  r: "B8BCC4", r1: "5A606A", r2: "8C929C", r3: "B8BCC4", r4: "E8ECF2",   // bright iron
-  f: "4E5462", f1: "2A2E38", f2: "3E4452", f3: "4E5462", f4: "66707E",   // the dark face
-  T: "F0D080", U: "D08A40", V: "9A58B8", X: "5A7AD8",                     // the temper colours (glow)
+  ...ramp("s", ["2C3146", "4E566E", "77819A", "A6B0C4", "D6DEE8", "FFFFFF"]),
+  a: "8A7A4A", a1: "8A7A4A", a2: "B8A462", b: "83543A", b1: "83543A", b2: "B4784E", c: "64427C", c1: "64427C", c2: "9068A8", d: "34588E", d1: "34588E", d2: "5C8CC8",
+  T: "FFE088", U: "FF9C58", V: "D088F0", X: "78C0FF", W: "FFFFFF",
 };
-const TEMPER = ["T", "U", "V", "X"];
-const half = (y) => (y < 8 ? 6.6 : 6.6 * Math.pow(Math.max(0, 1 - (y - 8) / 7.9), 0.75));
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => y >= 0.8 && Math.abs(x - CX) <= half(y), (x, y, d, s) => {
-    if (d === 1) return K.rim(1, s, "r", "f");
-    if (x === 7 || x === 8 || y === 5 || y === 6) return x === 7 || y === 5 ? "r4" : "r2";  // the bands
-    if (d === 2) return "f" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    return x + y < 10 ? "f4" : "f3";
+  const s = F.flat(N, N, palette), heat = "abcd"[f], wide = [0.42, 0.5, 0.58, 0.64][f];
+  s.ball(9, 9, 8, ({ du, dv, m, tone }) => {
+    if (m > 0.9) return "s" + (dv + du < 0.25 ? 6 : 4);                                   // the edge
+    if (m > 0.78) return "s" + clamp(tone - 1, 1, 3);
+    const fan = Math.cos(2 * (Math.atan2(dv, du) - Math.PI * 1.25));                       // two fans of light
+    if (m < wide && m > 0.3) return heat + (fan > 0 ? 2 : 1);
+    if (Math.abs(m - 0.68) < 0.05 && fan < 0.4) return "s2";                                            // a groove
+    return "s" + (fan > 0.72 ? 5 : fan > 0.1 ? 4 : fan > -0.6 ? 3 : 2);
   });
-  for (const [x, y] of [[3, 5], [12, 6], [7, 2], [8, 11]]) K.put(g, x, y, "r4");          // rivets on the bands
-  for (const [x, y] of [[7, 5], [8, 5], [7, 6], [8, 6]]) K.put(g, x, y, TEMPER[f]);       // the stud
-  return g;
+  s.ball(9, 9, 2.4, ({ tone }) => (tone >= 5 ? "W" : tone >= 3 ? "TUVX"[f] : heat + 2));
+  return s.g;
 }
-module.exports = { name: "IronShield", sprites: [{ path: "Content/Items/Weapons/Guardian/IronShield", W: N, H: N, frames: 4, ticks: 10, palette, dark: "14161C", glow: "TUVX", draw }] };
+module.exports = { name: "IronShield", sprites: [{ path: "Content/Items/Weapons/Guardian/IronShield", W: N, H: N, frames: 4, ticks: 10, palette, dark: "14161C", glow: "TUVXW", draw }] };

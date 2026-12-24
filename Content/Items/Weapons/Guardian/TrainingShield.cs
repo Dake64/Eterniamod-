@@ -6,6 +6,9 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Promotion;
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Guardian.Moves;
+using Eternia.Content.Projectiles.Guardian;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
@@ -16,6 +19,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
     //
     // Signature -- DISCIPLINE: Guard builds a quarter faster while it is held. The shield
     // that teaches the Bastion.
+    //
+    // Gesture -- PARRY (D-077): the shield a Guardian learns on teaches the one thing that cannot be
+    // bought: WHEN. Raised, or snapped forward, just before a blow lands, the blow is turned.
     public class TrainingShield : ShieldWeapon
     {
         // --- Aura identity (hardmode-entry tier) ---
@@ -29,16 +35,17 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 30;
-            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.LightRed);
+            SetShieldDefaults(size: 40, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.LightRed);
         }
 
         public override bool CanUseItem(Player player)
         {
-            return SubclassLockHelper.PlayerHasSubclass(player, "Guardian");
+            return SubclassLockHelper.PlayerHasSubclass(player, "Guardian") && base.CanUseItem(player);
         }
 
         public override void HoldItem(Player player)
         {
+            base.HoldItem(player);
             player.GetModPlayer<GuardianPlayer>().AccGuardGainMult *= 1.25f;
         }
 
@@ -51,5 +58,62 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 tooltips,
                 "Guardian");
         }
+
+        // ---- its gesture ------------------------------------------------------------------------
+
+        public override string GestureName => "PARRY";
+        public override string GestureKey => "RIGHT CLICK, OR RAISE IT";
+        public override string GestureText => $"just before a blow lands ({ParryTicks} ticks): it does not touch you, builds its Guard, and goes back for {ParryDamage:0.#}x damage";
+
+        public const int ParryTicks = 12;
+        public const float ParryDamage = 4f;
+        public const int SnapTicks = 18;
+        public const int Stagger = 75;          // how long who struck is dazed
+
+        // The parry is learnt, not mashed: one snap, and a breath before the next.
+        public override int GestureRest => 60;
+
+        public override bool StartMove(Player player, ShieldMovePlayer state, Vector2 aim)
+        {
+            state.OpenParry(ParryTicks);
+            ShieldMove.Spawn<ShieldParry>(player, Item, aim, 1f, SnapTicks, ShieldParry.Snap);
+            return true;
+        }
+
+        public override void OnRaised(Player player, ShieldMovePlayer state)
+        {
+            if (state.Ready)
+            {
+                state.OpenParry(ParryTicks);
+                state.Rest(GestureRest);
+            }
+        }
+
+        public override void OnParry(Player player, Player.HurtInfo info)
+        {
+            NPC striker = ShieldMovePlayer.Striker(info);
+            Vector2 aim = striker != null ? striker.Center - player.MountedCenter : new Vector2(-info.HitDirection, 0f);
+
+            if (striker != null && !striker.boss)
+            {
+                striker.AddBuff(BuffID.Confused, Stagger);
+            }
+
+            ShieldMove.Spawn<ShieldParry>(player, Item, aim, 1f, SnapTicks, ShieldParry.Turned);
+            Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.MountedCenter, aim.SafeNormalize(Vector2.UnitX) * ParryCrescent.Speed,
+                Terraria.ModLoader.ModContent.ProjectileType<ParryCrescent>(), ShieldMove.Share(player, Item, ParryDamage), 7f, player.whoAmI);
+        }
+
+        // (the chevrons)
+        public override string[] AuraMark => mark;
+
+        private static readonly string[] mark =
+        {
+            "...#...",
+            "..#.#..",
+            ".#.#.#.",
+            "#.#.#.#",
+            ".#...#.",
+        };
     }
 }

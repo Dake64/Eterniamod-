@@ -2,6 +2,11 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
+using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Guardian.Moves;
+using Eternia.Content.Projectiles.Guardian;
+using Eternia.Content.Projectiles.Held;
+
 namespace Eternia.Content.Items.Weapons.Guardian
 {
     // Final pre-Hardmode tier: a blessed aura. Not subclass-locked.
@@ -9,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // Signature -- SANCTUARY: once per pulse the wielder and every ally inside the aura are
     // lightly healed and IRONSKINNED (+8 defense) -- the shield that makes a wall for the
     // whole party to stand behind.
+    //
+    // Gesture -- PLANT (D-077): a tower shield with a foot. It stands on its own and the light it holds
+    // stands with it, over whoever is inside -- and its bearer has both hands free.
     public class HolyShield : ShieldWeapon
     {
         public override int AuraPulseInterval => 16;
@@ -21,7 +29,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 24;
-            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.Orange);
+            SetShieldDefaults(size: 44, knockback: 3f, value: Item.buyPrice(gold: 2), rarity: ItemRarityID.Orange);
         }
 
         public override void OnAuraPulse(Player owner)
@@ -58,6 +66,42 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 }
             }
         }
+
+        // ---- its gesture ------------------------------------------------------------------------
+
+        public override string GestureName => "PLANT";
+        public override string GestureText => $"it stands in the ground {DomeTicks / 60} seconds under a dome of light that breaks small shots, guards you and your team and burns foes, while you fight with something else; again to take it back";
+
+        public const int DomeTicks = 480;
+        public const float DomeDamage = 0.6f;
+        public const int DomeEvery = 30;
+        public const float DomeRadius = 150f;
+        public const int PlantTicks = 24;
+
+        public override int GestureRest => 900;
+        public override bool NeedsFeet => true;
+
+        public override bool Recall(Player player) => HolyDome.Of(player) is Projectile dome && HolyDome.Close(dome);
+
+        public override bool StartMove(Player player, ShieldMovePlayer state, Vector2 aim)
+        {
+            ShieldMove.Spawn<ShieldPlant>(player, Item, aim, DomeDamage, PlantTicks);
+            return true;
+        }
+
+        // (a sun)
+        public override string[] AuraMark => mark;
+
+        private static readonly string[] mark =
+        {
+            "...#...",
+            ".#...#.",
+            "..###..",
+            "#.###.#",
+            "..###..",
+            ".#...#.",
+            "...#...",
+        };
 
         public override void AddRecipes()
         {

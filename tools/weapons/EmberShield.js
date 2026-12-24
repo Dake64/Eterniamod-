@@ -1,29 +1,34 @@
-// Ember Shield -- hellstone round a face of obsidian split by molten cracks (D-069); horned corners,
-// a flame crest licking off the top and an ember rising from it (ERUPTION). The magma glows.
-// Face on, light from the top-left.
+// Ember Shield -- the SLAM (D-078): the door of a furnace, black iron on its hinges, riveted, with a grate
+// in it. The fire behind the grate is what it holds: embers, a flame for each blow it took, and with three
+// it licks out over the top (ERUPTION).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 18, CX = 9;
+const F = require("../weapon-forge.js");
+const { ramp, clamp } = F;
+const N = 20;
 const palette = {
-  h: "8A4038", h1: "3E1A18", h2: "642C26", h3: "8A4038", h4: "B8645A",   // hellstone
-  o: "3A2A46", o1: "1A1222", o2: "2A1E34", o3: "3A2A46", o4: "54406A",   // obsidian
-  L: "FF7A20", M: "FFD060",                                               // magma, its hot heart (glow)
+  ...ramp("k", ["1C1418", "3A2C32", "5C484C", "866C68", "B89C8C", "E8D4BC"]), ...ramp("h", ["5A1810", "9A2C14", "D85420"]),
+  e: "2A0A0A", D: "8C1E10", L: "F06A1C", M: "FFC040", W: "FFF6C8",
 };
-const half = (y) => (y < 10 ? 7.2 + (y < 6 ? (6 - y) * 0.25 : 0) : 7.2 * Math.pow(Math.max(0, 1 - (y - 10) / 7.6), 0.8));
-const CRACKS = [[[9, 6], [8, 8], [9, 10], [8, 12], [9, 14]], [[9, 9], [6, 10], [4, 9]], [[9, 9], [12, 11], [14, 10]]];
-const FLAME = [[[9, 2], [8, 3], [10, 3], [9, 1]], [[9, 2], [8, 3], [10, 3], [10, 1], [9, 0]], [[9, 2], [8, 3], [10, 3], [8, 1]], [[9, 2], [8, 3], [10, 3], [9, 1], [9, 0]]];
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => y >= 3.5 && Math.abs(x - CX) <= half(y) && !(y < 6 && Math.abs(x - CX) < 2.2 && y < 4.5), (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "h", "h") : "h" + (s < 0 ? "3" : "2");
-    if (d === 3) return "o" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    return x + y < 13 ? "o4" : "o3";
+  const s = F.flat(N, N, palette), tone = F.bulge(10, 11, 8.5, 9, 0.8);
+  if (f > 1) for (const [x, h] of f === 3 ? [[6.4, 3], [9.4, 4.6], [12.6, 3.6]] : [[8.8, 2.6], [12, 3]])       // out over the top
+    s.tube([[x, 5.4], [x + (x % 2 ? 0.6 : -0.4), 5.4 - h]], [[0, 1.7], [h, 0.45]], ({ t }) => (t < 1.5 ? "M" : "L"), { ink: 0 });
+  s.tube([[2.6, 8], [2.6, 10]], 1.5, "k"); s.tube([[2.6, 14], [2.6, 16]], 1.5, "k"); s.tube([[17.2, 10.6], [17.2, 13.2]], 1.2, "k");      // hinges, latch
+  s.plate([[3.2, 7.6], [5.6, 5], [10, 4], [14.4, 5], [16.8, 7.6], [16.8, 17], [15, 19], [5, 19], [3.2, 17]], "k", {
+    bevel: 1.2, tones: [5, 4, 2, 1], face: ({ u, v }) => "k" + clamp(tone(u, v) - 1, 2, 3),
   });
-  for (const c of CRACKS) for (let i = 1; i < c.length; i++) K.line(g, c[i - 1][0], c[i - 1][1], c[i][0], c[i][1], (j, n) => (i === 1 && j === 0 ? "M" : "L"));
-  K.disc(g, 9, 9.4, 0, 1.3, "M");
-  for (const [x, y] of FLAME[f]) K.put(g, x, y, y <= 1 ? "M" : "L");                       // the crest's flame
-  K.put(g, 12 - f, 3 - f, f === 3 ? "" : "M");                                             // an ember rises
-  return g;
+  const hot = f === 3 ? "h3" : f === 2 ? "h2" : f === 1 ? "h1" : "k1";
+  const mouth = (u, v, o) => u > 6 - o && u < 14 + o && v < 16.6 + o && v > 8.6 - o + Math.abs(u - 10) ** 2 * 0.09;
+  s.lay((u, v) => (mouth(u, v, 1) ? hot : ""), { ink: 0 });                                  // its lip takes the heat
+  s.lay((u, v) => {
+    if (!mouth(u, v, 0)) return "";
+    const lick = [1, 3, 0, 2.4, 0.4, 2, 3.4, 1][(Math.floor(u - 6) + f * 3) % 8] * (f ? 1 : 0.5), high = 16.6 - [0.6, 2.2, 4.4, 7][f] - lick, w = (v - high) / (16.6 - high);
+    return v < high - 1 ? "e" : w < 0.14 ? "D" : w < 0.55 ? "L" : w < 0.86 || f < 2 ? "M" : "W";
+  }, { ink: 0 });
+  for (const x of [8.5, 11.5]) s.lay((u, v) => (Math.abs(u - x) < 0.4 && mouth(u, v, 0) ? "k" + (f > 1 ? 1 : 3) : ""), { ink: 0 });
+  s.lay((u, v) => (Math.abs(v - 12.5) < 0.5 && mouth(u, v, 0) ? "k" + (f > 1 ? 2 : 4) : ""), { ink: 0 });
+  for (const [u, v] of [[4.5, 8.5], [15.5, 8.5], [4.5, 17.5], [15.5, 17.5], [10, 5.6]]) s.dot(u, v, "k6");
+  return s.g;
 }
-module.exports = { name: "EmberShield", sprites: [{ path: "Content/Items/Weapons/Guardian/EmberShield", W: N, H: N, frames: 4, ticks: 6, palette, dark: "140808", glow: "LM", draw }] };
+module.exports = { name: "EmberShield", sprites: [{ path: "Content/Items/Weapons/Guardian/EmberShield", W: N, H: N, frames: 4, ticks: 6, palette, dark: "140808", glow: "DLMW", draw }] };

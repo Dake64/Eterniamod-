@@ -1,27 +1,29 @@
-// Luminite Barrier -- a pointed barrier of luminite (D-069) washed with tide lines, a crescent of moon
-// crystal at its heart with a halo that breathes in and out (LUNAR TIDE).
-// Face on, light from the top-left.
+// Luminite Barrier -- the HIGH TIDE (D-078): a window on a night sea, a full moon in it. The water stands
+// where the tide does: low, half, high, and at the crest it spills over the rim (LUNAR TIDE).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 20, CX = 10, CY = 9.5;
+const F = require("../weapon-forge.js");
+const { ramp, clamp } = F;
+const N = 22;
 const palette = {
-  l: "4AB8AC", l1: "1A5A56", l2: "2E8A82", l3: "4AB8AC", l4: "84E6DA",   // luminite
-  d: "2A4A5A", d1: "0E1E28", d2: "1C3442", d3: "2A4A5A", d4: "46708A",   // the dark rim
-  M: "E8FFF8", H: "7AF0E0",                                               // the moon crystal, its halo (glow)
+  ...ramp("t", ["0A2C38", "165064", "2C8088", "58B8AC", "A4ECD4", "F0FFF4"]), n: "0C1230", n2: "1C2650",
+  ...ramp("w", ["0E4A74", "1C78A0", "3CB0C4"]), ...ramp("k", ["6CA8AC", "A8DCD0", "DCFAEC"]), M: "F4FFF0", H: "C8FFF4", W: "FFFFFF",
 };
-const inside = (x, y) => { const dy = y < CY ? (CY - y) / 9.2 : (y - CY) / 10; return Math.abs(x - CX) <= 8.6 * Math.min(1, (1 - dy) * 1.9); };
-const BREATH = [2.6, 3.2, 3.7, 3.2];
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, inside, (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "d", "d") : "d" + (s < 0 ? "3" : "2");
-    if (d === 3) return "l" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    if (K.mod(y + Math.round(Math.sin(x * 0.9) * 1.2), 4) === 0 && Math.abs(y + 0.5 - CY) > 3) return "l4";   // tide lines
-    return x + y < 15 ? "l3" : "l2";
-  });
-  K.disc(g, CX, CY, BREATH[f] + 0.6, BREATH[f] + 1.3, "H");
-  K.disc(g, CX, CY, 0, 2.6, (dx, dy) => (Math.hypot(dx - 1, dy - 0.6) < 2 ? "" : "M"));   // the crescent
-  return g;
+  const s = F.flat(N, N, palette), sea = [15.6, 12.4, 9, 5.4][f];
+  for (const k of [-1, 1]) s.tube([[11 + k * 7.6, 7], [11 + k * 9.2, 4], [11 + k * 7.4, 1]], [[0, 1.6], [7, 0.5]], "t");      // the horns of a new moon
+  for (const k of [-1, 1]) s.tube([[11 + k * 3, 18], [11 + k * 1, 21]], [[0, 1.4], [4, 0.6]], "t");
+  s.ball(11, 11, 8.9, ({ u, v, m, tone }) => {
+    if (m > 0.82) return "t" + clamp(tone, 1, 5);
+    const wave = sea + Math.sin(u * 1.1 + f * 1.6) * 0.8, d = Math.hypot(u - 11.4, v - 8.8), moon = d < 4.3;
+    const crater = Math.hypot(u - 10, v - 7.6) < 1.1 || Math.hypot(u - 13, v - 9.6) < 1.3 || Math.hypot(u - 10.6, v - 11.4) < 0.8;
+    if (v > wave) {
+      if (v < wave + 1) return "H";
+      return moon && d < 3.6 ? "k" + (crater ? 1 : 2) : "w" + (v < wave + 3.4 ? 3 : v < 15 ? 2 : 1);
+    }
+    return moon ? (crater ? "k2" : u + v < 19 ? "M" : "k3") : (Math.floor(u) * 7 + Math.floor(v) * 11) % 23 === 0 ? "k3" : d < 5.6 ? "n2" : "n";
+  }, { bulge: 0.95 });
+  if (f === 3) for (const [u, v, k] of [[6, 3.4, "H"], [7.4, 2.4, "W"], [9, 2, "H"], [10.6, 1.4, "W"], [12.4, 1.8, "H"], [14, 2.6, "W"], [15.6, 3.2, "H"], [4.4, 5.4, "H"], [3.4, 8, "W"], [18.4, 6, "H"], [19, 9, "H"]]) s.dot(u, v, k, { free: true });
+  return s.g;
 }
-module.exports = { name: "LuminiteBarrier", sprites: [{ path: "Content/Items/Weapons/Guardian/LuminiteBarrier", W: N, H: N, frames: 4, ticks: 10, palette, dark: "06141A", glow: "MH", draw }] };
+module.exports = { name: "LuminiteBarrier", sprites: [{ path: "Content/Items/Weapons/Guardian/LuminiteBarrier", W: N, H: N, frames: 4, ticks: 10, palette, dark: "06141A", glow: "MHW", draw }] };

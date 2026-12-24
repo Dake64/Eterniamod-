@@ -39,6 +39,10 @@ namespace Eternia.Content.Items
         // Held in both hands (a long gun): the back arm reaches for it too.
         bool HeldTwoHanded => false;
 
+        // Which frame of its sprite it shows (-1: the one its animation is at): a shield whose frames are
+        // what it holds -- blows, the tide. Asked on its owner's client, which tells the rest.
+        int HeldFrame(Player player) => -1;
+
         // A staff's rune circle at its head while it casts, in this colour (none: transparent).
         // Asked on every client, so it reads only what every client knows (the player, their shots).
         Color HeldCircle(Player player) => Color.Transparent;

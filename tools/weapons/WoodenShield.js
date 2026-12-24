@@ -1,30 +1,27 @@
-// Wooden Shield -- the starter's buckler (D-069): planks in an iron band, a steel boss with a glint
-// running round it, and a splinter that lifts off the edge and flies (SPLINTERS).
-// Face on, light from the top-left.
+// Wooden Shield -- the SHOVE (D-078): a round of three rough planks bound in iron, and out of its middle
+// an iron boss as big as a fist, which is what strikes. A splinter flies off its edge (SPLINTERS).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 16, CX = 8, CY = 8.2, R = 7.4;
-const palette = {
-  w: "A07040", w1: "5E3A1C", w2: "805428", w3: "A07040", w4: "C8945C",   // planks
-  i: "8A8A92", i1: "4A4A54", i2: "6E6E78", i3: "8A8A92", i4: "B8B8C2",   // the iron band
-  t: "C8CCD2", t1: "6E747E", t2: "9AA0AA", t3: "C8CCD2", t4: "F0F4F8",   // the steel boss
-  W: "FFFFFF",                                                            // its glint (glow)
-};
-const GLINT = [[6, 6], [9, 6], [10, 9], [7, 10]];
-const SPLINTER = [[], [[12, 2]], [[13, 1]], [[14, 0]]];
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 18;
+const palette = { ...ramp("w", METAL.wood), ...ramp("i", METAL.iron), W: "FFFBE6" };
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => Math.hypot(x - CX, y - CY) <= R, (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "i", "i") : "i" + (s < 0 ? "3" : "2");   // the band
-    if (d === 3) return "w" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    if (K.mod(x, 3) === 0) return "w2";                                                  // plank seams
-    return K.mod(x, 3) === 1 && y < CY ? "w4" : "w3";
-  });
-  for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2; K.put(g, CX + Math.cos(a) * 6.3, CY + Math.sin(a) * 6.3, "i4"); }   // rivets
-  K.disc(g, CX, CY, 0, 2.3, (dx, dy) => (dx + dy < -1 ? "t4" : dx + dy > 1 ? "t1" : "t3"));
-  K.put(g, ...GLINT[f], "W");
-  for (const [x, y] of SPLINTER[f]) { K.put(g, x, y, "w4"); K.put(g, x + 1, y, "w2"); }
-  return g;
+  const s = F.flat(N, N, palette);
+  const lift = [0, -1, 1];                                   // each plank its own tone
+  s.ball(9, 9, 8, ({ u, v, m, tone }) => {
+    if (m > 0.86) return "i" + clamp(tone, 1, 5);
+    const plank = u < 6.6 ? 0 : u < 11.4 ? 1 : 2, seam = Math.abs(u - 6.5) < 0.6 || Math.abs(u - 11.5) < 0.6;
+    if (seam) return "w1";
+    const grain = (Math.floor(u) * 5 + Math.floor(v / 3) * 3) % 7 === 0 ? -1 : 0;
+    return "w" + clamp((m > 0.74 ? tone - 1 : tone) + lift[plank] + grain, 2, 5);
+  }, { bulge: 0.75 });
+  for (const [u, v] of [[9, 1.5], [9, 16.5], [1.5, 9], [16.5, 9]]) s.dot(u, v, "i6");       // the rivets
+  s.ball(9, 9, 3.1, ({ m, tone }) => "i" + (m > 0.74 ? clamp(tone - 1, 2, 4) : clamp(tone, 2, 5)));
+  s.ball(8.7, 8.6, 1.9, "i", { ink: 1 });                                                  // the boss juts out
+  s.dot(...[[7.5, 7.5], [8.5, 7.5], [8.5, 8.5], [7.5, 8.5]][f], "W");
+  if (f) s.dot(...[[15.5, 3.5], [16.5, 2.5], [17.4, 1.5]][f - 1], "w5", { free: true });
+  if (f === 1) s.dot(14.5, 3.5, "w2");
+  return s.g;
 }
 module.exports = { name: "WoodenShield", sprites: [{ path: "Content/Items/Weapons/Guardian/WoodenShield", W: N, H: N, frames: 4, ticks: 9, palette, dark: "1A1008", glow: "W", draw }] };

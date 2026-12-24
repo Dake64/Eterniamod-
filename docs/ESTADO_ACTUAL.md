@@ -213,9 +213,18 @@ puñetazo, los tres del mismo diseño (`tools/weapons/Fists.js`). Código: `Proj
 `NPCs/GrippedNPC.cs` (el enemigo agarrado). Compila y pasan las 219 pruebas; vistos en el banco de pruebas,
 no en el juego ni en multijugador.
 
-Lo siguiente: **los escudos (13)** y después bastones, magia, arcos, armas de fuego, prototipos, energía,
-látigos y criaturas (el dueño, 2026-12-24: "sigue con las demas armas"), preguntando antes de cada commit;
-luego las 48 armaduras. Falta que el dueño las juegue (pasos en `PENDIENTES_Y_RIESGOS.md`).
+**Los 13 escudos (2026-12-24, D-077 y D-078), SIN JUGAR:** el aura es la de siempre y cada uno tiene su gesto con
+el clic derecho (lanzarlo, deslizarse, clavarlo, parar el golpe…) y su dibujo nuevo; siete enseñan en el
+dibujo cómo están (golpes guardados, temple, marea, hambre). Código: `Projectiles/Held/ShieldMove.cs`,
+`Projectiles/Guardian/Moves/` (11 movimientos), `Projectiles/Guardian/ShieldEcho.cs` y lo que sueltan,
+`Players/ShieldMovePlayer.cs`. Compila y pasan las 220 pruebas; vistos en el banco de pruebas, no en el juego
+ni en multijugador.
+
+Lo siguiente, **en el orden del dueño (2026-12-24)**: "si haz comit a todo y termina todas las armas, no me
+preguntes" → bastones, magia, arcos, armas de fuego, prototipos, energía, látigos y criaturas, con un commit
+por familia **sin preguntar** (nunca push). Después: "mejores los sprites de las armaduras, y también sprites
+de los minerales y después mete crafteos, que no todo sea puro item nuevo sino que dependan de otro" → 48
+armaduras, menas y lingotes, recetas que parten de un objeto anterior, y mejorar el Prototype-01. Falta que el dueño las juegue (pasos en `PENDIENTES_Y_RIESGOS.md`).
 Se miraron en un banco de pruebas fuera del juego (compila los `.cs` reales y los reproduce tick a tick):
 vive en la carpeta temporal; falta decidir si pasa a `tools/`.
 

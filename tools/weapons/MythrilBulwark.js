@@ -1,27 +1,31 @@
-// Mythril Bulwark -- the first hardmode bulwark (D-069): a tall tower shield of mythril, a boss at its
-// heart, and rings of resonance spreading out from it across the face (RESONANCE).
-// Face on, light from the top-left.
+// Mythril Bulwark -- the CHORD (D-078): a tuning fork you can stand behind. Two tines rise out of a round
+// body ribbed like a bell. The blows it holds ring in it: a rib lights for each and a wave hangs between
+// the tines (none, one, two, three; RESONANCE).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 18, CX = 9, CY = 8.5;
-const palette = {
-  m: "5AB88A", m1: "1E5A40", m2: "3A8A64", m3: "5AB88A", m4: "8AE2B4",   // mythril
-  t: "3A6A62", t1: "16302C", t2: "284E48", t3: "3A6A62", t4: "5A928A",   // the rim
-  B: "E0FFF4", Q: "C4FFEA",                                               // the boss, a resonance ring (glow)
-};
-const inside = (x, y) => { const dx = Math.max(0, Math.abs(x - CX) - 4.6), dy = Math.max(0, Math.abs(y - 9) - 5.8); return y <= 17.6 && Math.hypot(dx, dy) <= 2.6 && !(y > 11 && Math.abs(x - CX) > 7.6 - (y - 11) * 1.05); };
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 20;
+const palette = { ...ramp("m", ["0E3A34", "1C6450", "34946C", "64C490", "A8ECBC", "ECFFF0"]), ...ramp("g", METAL.gold), e: "184C44", B: "8CFFD0", Q: "F0FFF4" };
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, inside, (x, y, d, s) => {
-    if (d === 1) return K.rim(1, s, "t", "m");
-    if (d === 2) return "m" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    const r = Math.hypot(x + 0.5 - CX, y + 0.5 - CY), ring = 3 + f * 1.4;
-    if (Math.abs(r - ring) < 0.55) return "Q";                                             // the spreading ring
-    return x + y < 12 ? "m4" : "m3";
-  });
-  for (const [x, y] of [[3, 2], [14, 2], [3, 10], [14, 10]]) K.put(g, x, y, "t4");                // rivets
-  K.disc(g, CX, CY, 0, 2.2, (dx, dy, r) => (r > 1.5 ? (dx + dy < 0 ? "m4" : "t2") : "B"));   // the boss, a mythril gem
-  return g;
+  const s = F.flat(N, N, palette);
+  for (const k of [-1, 1]) {
+    s.tube([[10 + k * 5.2, 11], [10 + k * 6.6, 6], [10 + k * 6.2, 1.8]], [[0, 2], [6, 1.6], [9.4, 1.7]], "m");
+    s.tube([[10 + k * 6.3, 2.4], [10 + k * 6.2, 1.8]], 1.7, "g", { ink: 1 });                    // gold at their ends
+  }
+  s.oval(10, 12.6, 7.6, 6.4, ({ m, tone }) => {
+    if (m > 0.84) return "m" + clamp(tone + 1, 2, 6);
+    const rib = Math.floor((0.84 - m) / 0.16);
+    if (m > 0.36 && 2 - rib < f) return tone > 2 ? "B" : "m5";                                  // a rib rings for each note, from the heart out
+    return m > 0.36 ? "m" + clamp(tone - (rib % 2 ? 1 : 0), 1, 5) : "g3";
+  }, { bulge: 0.9 });
+  s.ball(10, 12.6, 2.2, "g");
+  s.dot(9.5, 11.5, f ? "Q" : "g5");
+  for (let i = 0; i < f; i++) {                                                                  // its notes, one wave over another
+    const y = 5 - i * 2, half = i ? 3 : 2;
+    for (let x = 10 - half; x < 10 + half; x++) s.at(x, y, Math.abs(x + 0.5 - 10) < half - 1 ? "Q" : "B");
+  }
+  if (f) for (const [u, v] of [[1.5, 6.5], [18.5, 6.5], [0.5, 4.5], [19.5, 4.5]].slice(0, f > 1 ? 4 : 2)) s.dot(u, v, "B", { free: true });
+  return s.g;
 }
 module.exports = { name: "MythrilBulwark", sprites: [{ path: "Content/Items/Weapons/Guardian/MythrilBulwark", W: N, H: N, frames: 4, ticks: 7, palette, dark: "0A1E16", glow: "BQ", draw }] };

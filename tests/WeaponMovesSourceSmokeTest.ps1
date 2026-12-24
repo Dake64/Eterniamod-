@@ -33,8 +33,8 @@ $ErrorActionPreference = "Stop"
 #   Titan's Gutcleaver     leaps and falls: the higher, the harder
 #   Crimson Requiem        comes apart into petals that follow the cursor
 #
-# The fists' moves (2026-12-24) have a test of their own, FistMovesSourceSmokeTest; here only that no
-# weapon of any family shares its move with another.
+# The fists' and the shields' moves (2026-12-24) have tests of their own, FistMovesSourceSmokeTest and
+# ShieldMovesSourceSmokeTest; here only that no weapon of any family shares its move with another.
 #
 # The swords' damage is SwordDpsSourceSmokeTest's job and the rifle's GunDpsSourceSmokeTest's. Here: that
 # no gesture is shared, that the coins and the ring are paid for in time (the new move is never the
@@ -54,7 +54,7 @@ $items = Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons") -Recurse -F
 $moveOf = @{}
 foreach ($f in $items) {
     $c = Get-Content -Raw $f.FullName
-    foreach ($m in [regex]::Matches($c, '(?:HeldMove|FistMove)\.Spawn<(\w+)>')) {
+    foreach ($m in [regex]::Matches($c, '(?:HeldMove|FistMove|ShieldMove)\.Spawn<(\w+)>')) {
         $move = $m.Groups[1].Value
         if ($moveOf.ContainsKey($move) -and $moveOf[$move] -ne $f.BaseName) { throw "$($f.BaseName) and $($moveOf[$move]) share the move ${move}: every weapon has its own." }
         $moveOf[$move] = $f.BaseName

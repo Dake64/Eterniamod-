@@ -17,6 +17,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Los 13 escudos: cada uno pelea a su manera y lo enseña (D-077 y D-078)
+
+El dueño: "si, guarda el commit y sigue con los escudos", y luego "si haz comit a todo y termina todas las
+armas, no me preguntes".
+
+- **El gesto** (`Projectiles/Held/ShieldMove.cs`, base; `Projectiles/Guardian/Moves/`, once): con el clic derecho,
+  con el aura levantada o sin ella. Si el escudo deja el brazo (lanzado, bajo los pies, clavado) no hay aura
+  (`DefensiveAuraProjectile.Stands`), y se rearma al volver.
+- **Lo que sueltan** (`Projectiles/Guardian/ShieldEcho.cs`, base): ParryCrescent, JawTrap, FrostPath, EmberRing,
+  HolyDome, ResonanceWave, MirrorRay, RootWall, MoonWave y AegisWall. `ShotWard` para disparos pequeños.
+- **Estado** (`Players/ShieldMovePlayer.cs`): golpes guardados, parada, cobertura, desaparición y descanso.
+- **Dibujo** (`tools/weapons/<Nombre>.js`, los 13 rehechos con la forja; la forja gana `oval` y `bulge`): en la mano,
+  los cuadros son estado (`HeldFrame`). El Eternal Aegis pasa de 4 a 5 cuadros. Tamaños de 36 a 48 píxeles.
+- **Balance** (sobre un enemigo, contra el aura sola): los gestos libres, de 1,00 a 1,33 veces; los que viven de
+  los golpes que recibes, de 1,33 a 2,00 en el mejor caso. El daño base no cambia.
+- **Pruebas:** nueva `ShieldMovesSourceSmokeTest` (gestos sin compartir, balance, red, dibujo y silueta únicos);
+  `WeaponMoves` conoce `ShieldMove`, y `ShieldAura` acepta la regla nueva (la protección pide el escudo en el brazo).
+- Verificación: compila y pasan las 220 pruebas; vistos en el banco. **No vistos dentro del juego ni en
+  multijugador.** Las guías del Guardian esperan a la 0.12.
+
 ## 2026-12-24 - Los 13 puños: cada uno pelea a su manera y lo enseña (D-077 y D-078)
 
 El dueño: "si, guarda el commit y sigue con los puños". Las espadas redibujadas, en `a6fd52e`.

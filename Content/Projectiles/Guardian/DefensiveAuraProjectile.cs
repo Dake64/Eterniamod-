@@ -9,6 +9,7 @@ using Terraria.ModLoader;
 
 using Eternia.Content.DamageClasses;
 using Eternia.Content.Items;
+using Eternia.Content.Items.Weapons.Guardian;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
@@ -107,6 +108,13 @@ namespace Eternia.Content.Projectiles.Guardian
         // The aura never collides on its own; all damage is manual per pulse.
         public override bool? CanDamage() => false;
 
+        // Back on the arm after a gesture that took it away (thrown, underfoot), it arms from here.
+        private const int RearmFrom = WarmupTicks - 12;
+
+        // Is this player's shield up? Its aura is out, and the shield is on the arm (ShieldMove.Away).
+        public static bool Stands(Player player) =>
+            player.ownedProjectileCounts[ModContent.ProjectileType<DefensiveAuraProjectile>()] > 0 && !Held.ShieldMove.Away(player);
+
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
@@ -132,6 +140,28 @@ namespace Eternia.Content.Projectiles.Guardian
             owner.itemAnimation = 2;
 
             var guardian = owner.GetModPlayer<GuardianPlayer>();
+
+            // The shield is off the arm for a moment (a gesture, D-077): nothing stands, and it waits.
+            if (Held.ShieldMove.Away(owner))
+            {
+                Projectile.Center = owner.Center;
+                Projectile.timeLeft = 6;
+                Projectile.ai[0] = Math.Min(Projectile.ai[0], RearmFrom);
+                Projectile.localAI[0] = 0f;
+                return;
+            }
+
+            if (Projectile.owner == Main.myPlayer && owner.HeldItem.ModItem is ShieldWeapon held)
+            {
+                var moves = owner.GetModPlayer<ShieldMovePlayer>();
+
+                if (Projectile.ai[0] == 0f)
+                {
+                    held.OnRaised(owner, moves);
+                }
+
+                held.WhileRaised(owner, moves);
+            }
 
             // The owner's share of the reach (tree, accessories, the Bastion) is synced; the
             // shield's own signature (the tide, the night) reads the world clock, the same on
@@ -199,6 +229,17 @@ namespace Eternia.Content.Projectiles.Guardian
             newestWave = UnlandedWave;
 
             Pulse(owner, shield, guardian, radius, tint);
+        }
+
+        // Lowered: its bearer's client tells the shield how long it was up (the tide's wave, D-077).
+        public override void OnKill(int timeLeft)
+        {
+            Player owner = Main.player[Projectile.owner];
+
+            if (Projectile.owner == Main.myPlayer && owner.active && !owner.dead && owner.HeldItem.ModItem is ShieldWeapon held)
+            {
+                held.OnLowered(owner, owner.GetModPlayer<ShieldMovePlayer>(), (int)Projectile.ai[0]);
+            }
         }
 
         private void Pulse(
@@ -353,7 +394,7 @@ namespace Eternia.Content.Projectiles.Guardian
         {
             Player owner = Main.player[Projectile.owner];
 
-            if (owner == null || !owner.active || owner.HeldItem?.ModItem is not IShieldWeapon shield)
+            if (owner == null || !owner.active || owner.HeldItem?.ModItem is not IShieldWeapon shield || Held.ShieldMove.Away(owner))
             {
                 return false;
             }
@@ -401,6 +442,11 @@ namespace Eternia.Content.Projectiles.Guardian
                 Ring(origin, r / 2 - 1, ShotFx.Light(color, 0.25f * alpha), reach);
             }
 
+            if (shield is ShieldWeapon own)
+            {
+                DrawMarks(origin, r, own.AuraMark, core, color, alpha * (0.85f + 0.4f * ringing), reach);
+            }
+
             if (warmedUp)
             {
                 DrawWave(origin, r, age, newestWave, color);
@@ -408,6 +454,43 @@ namespace Eternia.Content.Projectiles.Guardian
             }
 
             return false;
+        }
+
+        // The shield's own ornament (ShieldWeapon.AuraMark, D-077), set round the edge like the figures on
+        // a clock and turning slowly with it: whose aura this is can be told at a glance. Always upright.
+        private const int MarkEvery = 34;       // art pixels of edge from one to the next, about
+
+        private static void DrawMarks(Vector2 origin, int r, string[] mark, Color bright, Color soft, float alpha, float reach)
+        {
+            int marks = Math.Clamp((int)(MathHelper.TwoPi * r / MarkEvery), 6, 24);
+            float turned = Main.GlobalTimeWrappedHourly * 0.12f;
+            Color lit = ShotFx.Light(Color.Lerp(bright, Color.White, 0.25f), alpha);
+            Color dim = ShotFx.Light(soft, 0.6f * alpha);
+
+            for (int i = 0; i < marks; i++)
+            {
+                float angle = turned + MathHelper.TwoPi * i / marks;
+                int cx = (int)Math.Round(Math.Cos(angle) * r);
+                int cy = (int)Math.Round(Math.Sin(angle) * r);
+
+                if (!InReach(cx, cy, reach))
+                {
+                    continue;
+                }
+
+                for (int y = 0; y < mark.Length; y++)
+                {
+                    for (int x = 0; x < mark[y].Length; x++)
+                    {
+                        char cell = mark[y][x];
+
+                        if (cell == '#' || cell == '+')
+                        {
+                            Cell(origin, cx + x - mark[y].Length / 2, cy + y - mark.Length / 2, cell == '#' ? lit : dim);
+                        }
+                    }
+                }
+            }
         }
 
         // How hard the edge rings for a wave this old: from the moment it arrives, fading. A wave

@@ -75,9 +75,17 @@ namespace Eternia.Content.Systems
         }
 
         // The item drawn as a held thing is drawn: lit by the world, then its glow at full strength.
-        public static void Draw(Item item, Vector2 screen, Color light, float rotation, Vector2 origin, float scale, SpriteEffects effects)
+        // shown: which of its frames (-1: the one its animation is at).
+        public static void Draw(Item item, Vector2 screen, Color light, float rotation, Vector2 origin, float scale, SpriteEffects effects, int shown = -1)
         {
             Texture2D texture = Sprite(item, out Rectangle frame);
+
+            if (shown >= 0)
+            {
+                frame.Y = shown * item.height;
+                frame.Height = item.height;
+            }
+
             Main.EntitySpriteDraw(texture, screen, frame, light, rotation, origin, scale, effects, 0);
 
             Texture2D glow = For(item);

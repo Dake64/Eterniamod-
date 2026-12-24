@@ -119,7 +119,13 @@ estallan a los dos segundos y medio; los brazos de la Eternal Fury son tres pare
 | Luminite Knuckles | Atraer y repeler | Izquierdo atrae, derecho repele. Usar los dos seguidos sobre el mismo enemigo los hace chocar. | Gojo (Jujutsu Kaisen), Pain (Naruto) |
 | Eternal Fury | Brazos de titán | Cada nivel de Furia te da otro par de brazos de energía, hasta seis, y todos golpean contigo. | Asura's Wrath, Netero (Hunter x Hunter) |
 
-### Escudos (Guardián)
+### Escudos (Guardián) — HECHOS (2026-12-24), sin jugar
+
+El aura sigue siendo de todos (clic izquierdo mantenido); el gesto va encima, con el clic derecho, y no la
+apaga salvo que el escudo deje el brazo. Cambios al programarlos: las fauces del Corrupt descansan seis
+segundos entre presa y presa; la cúpula del Holy dura ocho segundos y rompe disparos pequeños; el Nightfall
+sale detrás del enemigo más cercano al cursor; la Marea lanza una luna llena; los cuatro cuartos del Aegis
+son cuatro pétalos.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

@@ -151,11 +151,13 @@ function forge(n, pal = null, o = {}) {
     }, opt);
   };
 
-  s.ball = (u0, v0, r, mat, opt = {}) => s.lay((u, v) => {
-    const du = (u - u0) / r, dv = (v - v0) / r, m = Math.hypot(du, dv);
+  // (a ball, or an egg: s.oval has its two half measures; bulge: how round it stands, 1 a ball, 0 a coin)
+  s.ball = (u0, v0, r, mat, opt = {}) => s.oval(u0, v0, r, r, mat, opt);
+  s.oval = (u0, v0, ru, rv, mat, opt = {}) => s.lay((u, v) => {
+    const du = (u - u0) / ru, dv = (v - v0) / rv, m = Math.hypot(du, dv), k = opt.bulge === undefined ? 1 : opt.bulge;
     if (m > 1.001) return "";
-    const tone = roundTone(du, dv, opt.top || 5, light);
-    return typeof mat === "function" ? mat({ du, dv, m, tone }) : mat + tone;
+    const tone = roundTone(du * k, dv * k, opt.top || 5, light);
+    return typeof mat === "function" ? mat({ du, dv, m, tone, u, v }) : mat + tone;
   }, opt);
 
   // a flat plate cut to a polygon, its rim bevelled: the side a rim faces gives its tone.
@@ -217,4 +219,6 @@ const wrap = (m, turn = 3, hi = 4, lo = 2) => ({ t, d, tone }) => {
   const k = K.mod(t + d * 0.9, turn);
   return m + clamp(k < turn * 0.36 ? lo - 1 : tone >= 4 ? hi : tone <= 2 ? lo : 3, 1, 6);
 };
-module.exports = { K, forge, flat, ramp, step, curve, near, along, roundTone, metal, wrap, METAL, clamp, mod: K.mod };
+// How light a point of a bulging face is, for a plate's face: (u, v) from its middle, over its half measures.
+const bulge = (u0, v0, ru, rv, k = 0.8, top = 5) => (u, v) => roundTone(((u - u0) / ru) * k, ((v - v0) / rv) * k, top, [-0.51, -0.86]);
+module.exports = { K, bulge, forge, flat, ramp, step, curve, near, along, roundTone, metal, wrap, METAL, clamp, mod: K.mod };

@@ -67,7 +67,7 @@ namespace Eternia.Content.Projectiles.Warrior
         {
             if (Projectile.localAI[0]++ == 0f)
             {
-                TakeAway();
+                TakeAway((int)Projectile.ai[0], (int)Projectile.ai[1], (int)Projectile.ai[2]);
 
                 if (!Main.dedServ)
                 {
@@ -83,13 +83,13 @@ namespace Eternia.Content.Projectiles.Warrior
         }
 
         // The old shot leaves the game of whoever keeps it.
-        private void TakeAway()
+        public static void TakeAway(int type, int identity, int owner)
         {
             for (int i = 0; i < Main.maxProjectiles; i++)
             {
                 Projectile old = Main.projectile[i];
 
-                if (old.active && old.hostile && old.identity == (int)Projectile.ai[1] && old.owner == (int)Projectile.ai[2] && old.type == (int)Projectile.ai[0])
+                if (old.active && old.hostile && old.identity == identity && old.owner == owner && old.type == type)
                 {
                     if (old.owner == Main.myPlayer)
                     {

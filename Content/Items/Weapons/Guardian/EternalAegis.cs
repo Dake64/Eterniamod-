@@ -3,6 +3,9 @@ using Terraria;
 using Terraria.ID;
 
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Guardian;
+using Eternia.Content.Projectiles.Guardian.Moves;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Items.Weapons.Guardian
 {
@@ -13,6 +16,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // Signature -- AEGIS: the Retaliation returns everything absorbed one time MORE (doubled
     // becomes tripled; with the keystone, four times) and reaches twice as far. The shield
     // the Bastion was made for.
+    //
+    // Gesture -- FOUR PETALS (D-077): each of its quarters is one of the Pillars, asleep. A blow wakes one;
+    // with the four awake they leave the shield and stand before its bearer, a wall that ends as a dawn.
     public class EternalAegis : ShieldWeapon
     {
         public override int AuraPulseInterval => 14;
@@ -28,11 +34,12 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 86;
-            SetShieldDefaults(size: 44, knockback: 4f, value: Item.sellPrice(gold: 30), rarity: ItemRarityID.Purple);
+            SetShieldDefaults(size: 48, knockback: 4f, value: Item.sellPrice(gold: 30), rarity: ItemRarityID.Purple);
         }
 
         public override void HoldItem(Player player)
         {
+            base.HoldItem(player);
             var guardian = player.GetModPlayer<GuardianPlayer>();
             guardian.AccReturnMultBonus += ReturnMultBonus;
             guardian.AccRetaliationRadiusMult *= RetaliationRadiusMult;
@@ -76,6 +83,58 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 ally.HealEffect(4);
             }
         }
+
+        // ---- its gesture ------------------------------------------------------------------------
+
+        public override string GestureName => "FOUR PETALS";
+        public override string GestureText => $"each blow the raised shield takes lights a quarter; with the four, they stand before you {WallTicks / 60f:0.#} seconds, no shot or foe passes them, and burst for {BurstDamage:0.#}x damage (again to burst them early)";
+
+        public const int Quarters = 4;
+        public const float BurstDamage = 8f;
+        public const float BurstRadius = 250f;
+        public const int WallTicks = 180;
+        public const int RiseTicks = 26;
+
+        public override int GestureRest => 60;
+
+        public override bool Recall(Player player) => AegisWall.Of(player) is Projectile wall && AegisWall.Burst(wall);
+
+        public override void OnBlowTaken(Player player, ShieldMovePlayer state, Player.HurtInfo info)
+        {
+            if (AegisWall.Of(player) == null)
+            {
+                state.Store(this, Quarters);
+            }
+        }
+
+        public override bool StartMove(Player player, ShieldMovePlayer state, Vector2 aim)
+        {
+            if (state.Stored(this) < Quarters)
+            {
+                return false;
+            }
+
+            state.Spend(this);
+            ShieldMove.Spawn<AegisRise>(player, Item, aim, BurstDamage, RiseTicks);
+            return true;
+        }
+
+        // Its quarters: the ones that are awake.
+        public override int HeldFrame(Player player) => player.GetModPlayer<ShieldMovePlayer>().Stored(this);
+
+        // (a petal)
+        public override string[] AuraMark => mark;
+
+        private static readonly string[] mark =
+        {
+            "...#...",
+            "..###..",
+            ".##+##.",
+            ".#+++#.",
+            ".##+##.",
+            "..###..",
+            "...#...",
+        };
 
         public override void AddRecipes()
         {

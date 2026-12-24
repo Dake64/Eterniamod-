@@ -3,6 +3,10 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
+using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Guardian.Moves;
+using Eternia.Content.Projectiles.Held;
+
 namespace Eternia.Content.Items.Weapons.Guardian
 {
     // Luminite tier (post-Moon Lord). Aura inflicts Ichor and lightly regens the wielder and
@@ -11,6 +15,9 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // Signature -- LUNAR TIDE: the aura breathes, from 85% to 135% of its reach and back over
     // four seconds; at the crest (120% and up) every pulse hits a fifth harder. The ring you
     // see IS the tide -- time the hug to it.
+    //
+    // Gesture -- HIGH TIDE (D-077): the wave its aura is, let go of when it stands highest: a full moon,
+    // rolling. The shield fills and empties with the tide, and full it is time.
     public class LuminiteBarrier : ShieldWeapon
     {
         public override int AuraPulseInterval => 14;
@@ -29,7 +36,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 70;
-            SetShieldDefaults(size: 40, knockback: 4f, value: Item.sellPrice(gold: 20), rarity: ItemRarityID.Red);
+            SetShieldDefaults(size: 44, knockback: 4f, value: Item.sellPrice(gold: 20), rarity: ItemRarityID.Red);
         }
 
         // Where the tide is right now, from the world clock so every client sees the same ring.
@@ -82,6 +89,50 @@ namespace Eternia.Content.Items.Weapons.Guardian
                 ally.HealEffect(3);
             }
         }
+
+        // ---- its gesture ------------------------------------------------------------------------
+
+        public override string GestureName => "HIGH TIDE";
+        public override string GestureKey => "LET IT GO AT THE CREST";
+        public override string GestureText => $"lowered while the tide stands at its highest, the shield throws a full moon toward the cursor for {MoonDamage:0.#}x damage; once a tide";
+
+        public const float MoonDamage = 5f;
+        public const int MoonTicks = 24;
+        public const int RaisedAtLeast = 60;
+
+        public override int GestureRest => 200;
+        public override bool RightClicks => false;
+
+        public override void OnLowered(Player player, ShieldMovePlayer state, int raisedFor)
+        {
+            if (raisedFor < RaisedAtLeast || !state.Ready || Tide() < CrestFrom)
+            {
+                return;
+            }
+
+            state.Rest(GestureRest);
+            ShieldMove.Spawn<TideBreak>(player, Item, Main.MouseWorld - player.MountedCenter, MoonDamage, MoonTicks);
+        }
+
+        // The water in it stands where the tide does; the last one, brimming, is the crest.
+        public override int HeldFrame(Player player)
+        {
+            float tide = Tide();
+            return tide >= CrestFrom ? 3 : tide >= 1.08f ? 2 : tide >= 0.95f ? 1 : 0;
+        }
+
+        // (a moon on the water)
+        public override string[] AuraMark => mark;
+
+        private static readonly string[] mark =
+        {
+            "..##..",
+            ".####.",
+            ".####.",
+            "..##..",
+            "+.++.+",
+            ".+..+.",
+        };
 
         public override void AddRecipes()
         {

@@ -1,28 +1,24 @@
-// Training Shield -- the Guardian's own (D-069): a steel-rimmed heater of dark blue enamel with three
-// gold chevrons down its middle that light one by one, all three on the last beat (DISCIPLINE).
-// Face on, light from the top-left.
+// Training Shield -- the PARRY (D-078): a fencer's shield, waisted, its two upper corners drawn out into
+// hooks that catch a blade and turn it. Its three chevrons light one by one (the last frame, all three, is
+// the parry that worked; DISCIPLINE).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 18, CX = 9;
-const palette = {
-  r: "B0B6C0", r1: "545A66", r2: "868C98", r3: "B0B6C0", r4: "E4E8F0",   // the steel rim
-  f: "34466A", f1: "1A2440", f2: "2A3858", f3: "34466A", f4: "4A5E88",   // blue enamel
-  y: "B08A38", y1: "6A5018",                                              // an unlit chevron
-  C: "FFD860",                                                            // a lit one (glow)
-};
-const half = (y) => (y < 9 ? 7.4 : 7.4 * Math.pow(Math.max(0, 1 - (y - 9) / 8.6), 0.8));
+const F = require("../weapon-forge.js");
+const { METAL, ramp, clamp } = F;
+const N = 20;
+const palette = { ...ramp("s", METAL.steel), ...ramp("n", ["141B38", "22305C", "35508C", "5478B8", "88A8DC"]), ...ramp("g", METAL.gold), C: "FFE27A", H: "FFFBE0" };
 
 function draw(f) {
-  const g = K.grid(N, N);
-  K.fill(g, (x, y) => y >= 1 && Math.abs(x - CX) <= half(y), (x, y, d, s) => {
-    if (d <= 2) return d === 1 ? K.rim(1, s, "r", "r") : "r" + (s < 0 ? "3" : "2");
-    if (d === 3) return "f" + (s < 0 ? "1" : s > 0 ? "4" : "2");
-    return x + y < 12 ? "f4" : "f3";
+  const s = F.flat(N, N, palette), tone = F.bulge(10, 9, 7.5, 9, 0.85);
+  s.plate([[1.2, 1.2], [4.8, 3.6], [10, 2.4], [15.2, 3.6], [18.8, 1.2], [17.8, 6], [15.6, 9], [16, 12.4], [10, 19], [4, 12.4], [4.4, 9], [2.2, 6]], "s", {
+    bevel: 1.1, tones: [6, 5, 3, 2],
+    face: ({ u, v, deep }) => (deep < 1.9 ? "n1" : "n" + clamp(tone(u, v), 1, 5)),
   });
-  for (let c = 0; c < 3; c++) {                                                            // the chevrons
-    const top = 3 + c * 4, lit = f === 3 || f === c, arm = 4 - c;
-    for (let i = 0; i <= arm; i++) { const y = top + Math.round(i * 0.75); if (K.get(g, 8 - i, y)) K.put(g, 8 - i, y, lit ? "C" : "y"); if (K.get(g, 9 + i, y)) K.put(g, 9 + i, y, lit ? "C" : "y1"); }
+  s.stroke([[1.8, 1.8], [3.2, 5.2]], "s6"); s.stroke([[18.2, 1.8], [16.8, 5.2]], "s3");       // the hooks' inner edge
+  for (let i = 0; i < 3; i++) {                                                            // from the foot up
+    const y = 11.4 - i * 3.2, on = i < f, half = 3 + i * 0.3;
+    s.stroke([[10 - half, y + 3], [9.6, y]], on ? "C" : "g2"); s.stroke([[10 + half, y + 3], [10.4, y]], on ? "C" : "g2");
+    if (on) { s.dot(9.5, y, "H"); s.dot(10.5, y, "H"); }
   }
-  return g;
+  return s.g;
 }
-module.exports = { name: "TrainingShield", sprites: [{ path: "Content/Items/Weapons/Guardian/TrainingShield", W: N, H: N, frames: 4, ticks: 9, palette, dark: "0E1220", glow: "C", draw }] };
+module.exports = { name: "TrainingShield", sprites: [{ path: "Content/Items/Weapons/Guardian/TrainingShield", W: N, H: N, frames: 4, ticks: 9, palette, dark: "0E1220", glow: "CH", draw }] };
