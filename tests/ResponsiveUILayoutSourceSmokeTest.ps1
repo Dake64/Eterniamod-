@@ -84,10 +84,14 @@ if ($passive -notmatch "affinityRows" -or
     throw "PassiveUI compact affinity bars should calculate rows/top from available sidebar space."
 }
 
+# The three summary pills are gone since D-075 (2026-12-23): the points wait in the heart of the star,
+# the passive points on a gold key. What has to follow the page's width now is the star: it takes its
+# share of it and, with no room for both, leaves the page to the cards (they are what spends).
 if ($stats -match "pointBar\.X \+ 150" -or
     $stats -match "pointBar\.X \+ 286" -or
-    $stats -notmatch "DrawSummaryPills\(") {
-    throw "StatsUI summary pills should be laid out dynamically, not with fixed X offsets that overflow narrow panels."
+    $stats -notmatch "bool starFits = content\.Width >= 600;" -or
+    $stats -notmatch "System\.Math\.Clamp\(\(int\)\(content\.Width \* \(content\.Width >= 860 \? 0\.46f : 0\.41f\)\), 250, 428\)") {
+    throw "StatsUI should size its star from the page's width, and drop it when only the cards fit."
 }
 
 if ($stats -match "int rowHeight = 66" -or

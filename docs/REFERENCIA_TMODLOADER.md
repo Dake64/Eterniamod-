@@ -118,6 +118,14 @@ entra: va a `PENDIENTES_Y_RIESGOS.md` como duda.
   `item.GetAlpha(Lighting.GetColor(player.Center.ToTileCoordinates()))`. Las capas de vanilla
   siempre son visibles y se saltan el dibujo por dentro: ser hija de `BackAcc` no oculta nada.
 
+- **Dibujar al personaje dentro de una ventana (2026-12-23, D-075; leído en `tModLoader.dll`, compila, sin
+  jugar):** `Main.PlayerRenderer.DrawPlayer` escribe directo en la pantalla, no en el `SpriteBatch`: sin
+  cerrar antes el lote de la interfaz, el personaje queda DEBAJO de la página. Vanilla
+  (`Main.DrawClothesWindow`) hace `End`, `Begin(Immediate, ..., Main.UIScaleMatrix)`, dibuja y sigue. La capa
+  de interfaz (`GameInterfaceLayer.Draw`) abre el suyo con `Begin(Deferred, null x5, matriz)`: así hay
+  que dejarlo. Posición = la de la página + `Main.screenPosition`; la escala crece desde los pies.
+  `Player.socialIgnoreLight = true` lo pinta a plena luz (`isFullbright` es solo para maniquíes). Ya
+  hecho en `Content/UI/PlayerPortrait.cs`: usar ese.
 - **NPC de pueblo sin `[AutoloadHead]` (2026-12-23, leído en `tModLoader.dll`):**
   `NPCHeadLoader.GetNPCHeadSlot` devuelve -1. El menú de casas y el mapa se lo saltan, pero
   `Main.DrawNPCHousesInWorld` usa ese -1 como índice y da un error: se pierden los estandartes que

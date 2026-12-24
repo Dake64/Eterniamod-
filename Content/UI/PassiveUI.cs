@@ -1529,7 +1529,7 @@ namespace Eternia.Content.UI
             };
         }
 
-        private static Color GetAffinityColor(string affinity)
+        internal static Color GetAffinityColor(string affinity)
         {
             return affinity switch
             {

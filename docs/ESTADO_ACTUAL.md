@@ -523,9 +523,21 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   1366x768, 960x540 y 800x600, con botín y cifras de ejemplo. El Devorador y el Cerebro cuentan como
   uno (el dueño: "cuentalos como uno"): 19 jefes.
   **Guardado en git el 2026-12-23** (el dueño: "si haz el commit"): las páginas del menú, los iconos, el
-  árbol y el Códice en un commit. Siguen SIN COMMIT: las armas (D-069), el Eterno y el aura.
-  **Este Códice NO está en el `.tmod` de las 18:27** (el juego estaba abierto): falta armarlo.
-  **Falta:** que el dueño lo vea en el juego.
+  árbol y el Códice en un commit, `e215dad`.
+  **Soul y Stats, rehechas el 2026-12-23, D-075, sin mirar en el juego; guardadas el mismo día** (el dueño: "tambien
+  mejora el indice de soul y stats para que se vean igual"): el mismo cielo, piedras y caminos. Soul: tu
+  personaje vivo en el centro, las afinidades alrededor, el camino a la subclase abajo. Stats: una
+  estrella con la figura de tu reparto; sus piedras también gastan. Archivos nuevos en `Content/UI`:
+  `SoulConstellation.cs`, `PlayerPortrait.cs` (dibuja al personaje con el motor del juego),
+  `StatStar.cs`; `PassiveTreeArt` gana `DrawVein`, `DrawHeart` y `DrawGlow`; `HeldItemOnBackLayer`
+  pinta el arma a plena luz en el retrato. Prueba nueva: `SoulConstellationSourceSmokeTest`; cambiadas
+  porque la regla cambió: `CharacterSheet` (ancho 400 → 508, filas de 21 a 36 px, sin la palabra
+  MECHANIC), `ResponsiveUILayout` (chips de Stats → tamaño de la estrella) y `UIRework` (PlayerPortrait
+  en la lista de ayudantes). 217/217. Vistas fuera del juego en tres tamaños, con ejemplos.
+  Siguen SIN COMMIT también: las armas (D-069), el Eterno y el aura.
+  El dueño armó el mod dentro del juego (Build + Reload) el 2026-12-23 a las 19:37 (árbol y Códice) y otra vez a
+  las 20:03: ese `.tmod` ya trae Soul y Stats, y cargó sin errores de Eternia en `client.log`. **Falta:** que
+  el dueño las mire (lo primero, el personaje de la página Soul) y diga qué tal el Códice.
 - **La entrada del Prototype-01 (2026-12-19).** Primero el dueño dijo que no le salía (sin error
   en el registro); por si acaso, sin invocador (HEROsMod, un comando) el jugador más cercano hace
   de invocador, y dos líneas en `client.log` dicen qué forma eligió y si empezó la entrada. Luego

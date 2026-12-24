@@ -15,19 +15,34 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     del marco, sin hueco, cada una con su icono; la abierta, más alta y en oro.
   - Con puntos de estadística sin gastar, un globito rojo con el número en la esquina de STATS (y
     en PASSIVES si hay puntos de pasivas).
-  - Soul: el emblema del Alma a la izquierda del título; "Level N · not promoted yet"; el camino
-    con tres engastes (tu clase, el Muro de Carne con "+ level 20", la subclase a la que vas con
-    "?"); cada afinidad con su icono y "-> subclase", las cerradas al final con candado y "sealed";
-    las estadísticas en cero, apagadas y sin barra; el botón dorado "N stat points to spend" lleva
-    a Stats. Pasar el ratón por el camino, una afinidad y una fila: sale su explicación.
+  - Soul y Stats: ver el punto siguiente (D-075).
   - Cada página empieza igual: su icono grande, su nombre y una línea (Stats "N points to spend…",
     Codex "Each boss raises your level cap…").
-  - Stats: cada tarjeta con su icono (corazón, estrella, mira, flechas, estrella de maná); con
-    puntos, la línea de abajo dice "with the next one: …" y coincide con el tooltip.
-  - Passives: ver el punto siguiente (D-073).
+  - Passives: ver el punto D-073.
   - Codex: ver el punto D-074.
   - Establo: los tres chips con icono y la corona en el retrato del líder.
   - Cambiar la escala de la interfaz y la resolución: nada se sale ni se tapa.
+- **P2 · Soul y Stats sobre el cielo (2026-12-23, D-075), sin mirar en el juego** (vistas en el banco de
+  pruebas, con un personaje y cifras de ejemplo). Menú (P):
+  - **SOUL: lo primero que hay que mirar es tu personaje.** Sale en el centro, al doble de tamaño, con tu
+    armadura, tintes, alas y arma a la espalda, y se mueve como en el mundo. Debe verse ENCIMA del cielo
+    (no detrás), a plena luz también en una cueva o de noche, y el resto de la página, igual de nítido
+    que antes. Probar: caminar, saltar, atacar, montar (sale a tamaño normal), con la gravedad al
+    revés, y con otra escala de interfaz. Si no se pudiera dibujar, sale el emblema del Alma y una
+    línea en `client.log` ("the character could not be drawn on the Soul page").
+  - Las afinidades a los lados: el camino a cada una se enciende más cuanto más tienes; la que decide tu
+    subclase (o la tuya) con el anillo de oro; las cerradas, con candado y "sealed". Pasar el ratón
+    por ellas, por las tres piedras de abajo y por el personaje: sale su explicación.
+  - La llave dorada: con puntos lleva a Stats o a Passives; sin puntos dice el siguiente jefe y lleva
+    al Códice. La placa de abajo: el recurso, la habilidad (el anillo de oro = lista).
+  - Las filas de la derecha: al pasar el ratón, de dónde sale el número, como antes.
+  - Con el Alma vacía: las cuatro clases alrededor de una piedra apagada.
+  - **STATS:** la estrella; la figura se abre al abrir la página y crece al gastar (destello). Clic en una
+    piedra = +1, clic derecho = +10, Mayús + clic = todo, igual que el "+" de su tarjeta. **Una
+    piedra apagada (no sirve a tu clase) no gasta;** su tecla "+" sí, como antes. Los números de la
+    piedra, la tarjeta y el tooltip coinciden.
+  - Que no baje los FPS (unas 5500 piezas por fotograma en Soul y 6400 en Stats).
+- **P3 · El Establo no se tocó con D-075:** sigue con las placas de D-072. Preguntar si lo quiere igual.
 - **P2 · El Códice nuevo (2026-12-23, D-074), sin mirar en el juego** (visto en el banco de pruebas,
   con botín de ejemplo: el botín real solo se ve en el juego). Menú (P) → CODEX:
   - Se abre en el siguiente jefe del mundo. La llave dorada dice el tope y quién lo sube; un clic

@@ -156,7 +156,7 @@ namespace Eternia.Content.UI
         // THE PIECES
         // =====================================================
 
-        private static void Fill(SpriteBatch spriteBatch, int x, int y, int w, int h, Color color, Rectangle clip)
+        internal static void Fill(SpriteBatch spriteBatch, int x, int y, int w, int h, Color color, Rectangle clip)
         {
             Rectangle seen = Rectangle.Intersect(new Rectangle(x, y, w, h), clip);
 
@@ -283,8 +283,9 @@ namespace Eternia.Content.UI
             DrawRing(spriteBatch, center, 80f * zoom, 48, -time * 0.04f, Color.Lerp(accent, Ink, 0.65f), clip);
         }
 
-        private static void DrawRing(
-            SpriteBatch spriteBatch, Point center, float radius, int dots, float turn, Color color, Rectangle clip)
+        // `squash` lays it down: at 0.2 it is a ring seen on the ground.
+        internal static void DrawRing(
+            SpriteBatch spriteBatch, Point center, float radius, int dots, float turn, Color color, Rectangle clip, float squash = 1f)
         {
             for (int i = 0; i < dots; i++)
             {
@@ -293,7 +294,7 @@ namespace Eternia.Content.UI
                 Fill(
                     spriteBatch,
                     center.X + 2 * (int)Math.Round(Math.Cos(angle) * radius / 2.0) - 1,
-                    center.Y + 2 * (int)Math.Round(Math.Sin(angle) * radius / 2.0) - 1,
+                    center.Y + 2 * (int)Math.Round(Math.Sin(angle) * radius * squash / 2.0) - 1,
                     2,
                     2,
                     color,
@@ -315,9 +316,54 @@ namespace Eternia.Content.UI
             EterniaIcons.DrawClipped(spriteBatch, EterniaIcons.OfSoul(soul), center.ToVector2(), zoom * 2f, 1f, clip);
         }
 
+        // A stone with a number in it instead of an icon: the points that wait to be spent (the heart
+        // of the star of stats).
+        public static void DrawHeart(
+            SpriteBatch spriteBatch, PassiveTreeLayout.Shape shape, Point center, string count, Color accent, float time, Rectangle clip)
+        {
+            int column = (int)shape;
+            float pulse = 0.5f + 0.5f * (float)Math.Sin(time * 3f);
+
+            Piece(spriteBatch, column, OuterHalo, center, 1f, EterniaUI.GoldLight * (0.08f + 0.14f * pulse), clip);
+            Piece(spriteBatch, column, InnerHalo, center, 1f, EterniaUI.GoldLight * (0.12f + 0.16f * pulse), clip);
+            Piece(spriteBatch, column, Face, center, 1f, Color.Lerp(accent, Ink, 0.72f), clip);
+            Piece(spriteBatch, column, Rim, center, 1f, EterniaUI.GoldLight, clip);
+            CenterText(spriteBatch, count, center.X, center.Y - (count.Length > 2 ? 9 : 12), EterniaUI.GoldLight, count.Length > 2 ? 0.7f : 0.95f);
+        }
+
+        // A cloud of light with nothing in it: what stands in front of it seems to give it off.
+        public static void DrawGlow(SpriteBatch spriteBatch, Point center, Color light, float zoom, Rectangle clip)
+        {
+            Piece(spriteBatch, WideMist, Pieces, center, zoom, light, clip);
+            Piece(spriteBatch, MiddleMist, Pieces, center, zoom, light, clip);
+        }
+
         // =====================================================
         // THE PATHS
         // =====================================================
+
+        // How much of something you have, as a path lying down: the part you have glows with a
+        // spark at its head, the rest is dim dots.
+        public static void DrawVein(SpriteBatch spriteBatch, Rectangle rect, float fraction, Color color)
+        {
+            int y = rect.Center.Y / 2 * 2;
+            int lit = 2 * (int)Math.Round(rect.Width * MathHelper.Clamp(fraction, 0f, 1f) / 2f);
+
+            for (int x = rect.X + lit + 6; x < rect.Right - 1; x += 8)
+            {
+                Fill(spriteBatch, x, y, 2, 2, new Color(84, 76, 116), rect);
+            }
+
+            if (lit <= 0)
+            {
+                return;
+            }
+
+            Fill(spriteBatch, rect.X, y - 2, lit, 6, Color.Lerp(color, Ink, 0.5f), rect);
+            Fill(spriteBatch, rect.X, y, lit, 2, Color.Lerp(color, Color.White, 0.35f), rect);
+            Fill(spriteBatch, rect.X + lit - 6, y - 4, 8, 10, color * 0.35f, rect);
+            Fill(spriteBatch, rect.X + lit - 2, y - 2, 2, 6, Color.White, rect);
+        }
 
         // A path says how far you have got: one you own glows in its branch's colour with a spark
         // running up it, one you could take next is gold dashes walking toward the node, a locked

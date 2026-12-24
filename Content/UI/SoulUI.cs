@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Eternia.Content.Players;
+using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Souls;
 using Microsoft.Xna.Framework;
@@ -16,10 +17,10 @@ namespace Eternia.Content.UI
     // se supone que ahi te dice tus stats como si fuera un personaje de MMORPG". So the page
     // is a sheet now, in two columns:
     //
-    //   LEFT, who you are: the Soul and the subclass with the mechanic's tier and what deepens
-    //   it next, the level and its EXP; the mechanic -- its resource as a gauge, its specialty,
-    //   the skill's cooldown (and the Fighter's gates); the affinities of your Soul as bars,
-    //   the dominant one pointing at the promotion it buys; and the points you have spent.
+    //   LEFT, who you are: the level and its EXP; the one thing to do next, on a gold key; your
+    //   character on a night sky with the affinities of its Soul round it and the road to its
+    //   subclass under it (SoulConstellation); and the mechanic -- its resource as a gauge, its
+    //   specialty, the skill's cooldown (and the Fighter's gates).
     //
     //   RIGHT, what you are: OFFENSE / DEFENSE / MOBILITY (and MANA or COMMAND for the classes
     //   that have them), every row a real total the game uses -- and, on hover, WHERE IT COMES
@@ -32,12 +33,19 @@ namespace Eternia.Content.UI
         // mejorarlas dimelas te puedes apoyar con pixel art"): the page is the hub's width now,
         // every row wears an icon (EterniaIcons), the left column tells a PATH instead of a code
         // ("AWAKENS: WALL + LV 20"), the affinities say which subclass each one leads to and which
-        // are still sealed (D-061), the zeros on the right go quiet, and points waiting to be
-        // spent are a gold key you cannot miss instead of a grey line at the bottom.
-        private const int LeftWidth = 400;
-        private const int Gap = 12;
-        private const int RowHeight = 26;
+        // are still sealed (D-061), and the zeros on the right go quiet.
+        // 2026-12-23 (owner, on the Passive Tree and the Codex: "mejora el indice de soul y stats para
+        // que se vean igual"): the same sky, stones and lit paths as those two pages.
+        private const int LeftWidth = 508;
+        private const int Gap = 16;
+        private const int ExpHeight = 22;      // tall enough for its words
+        private const int KeyHeight = 32;
+        private const int SmallRow = 21;       // a row of the sheet on a small window; 27 or more on the full page
+        private const int TallRow = 36;
 
+        private static readonly Color Offense = new Color(232, 118, 92);
+        private static readonly Color Defense = new Color(112, 168, 232);
+        private static readonly Color Mobility = new Color(124, 204, 120);
         private static readonly Color Quiet = new Color(120, 110, 150);
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
@@ -82,21 +90,14 @@ namespace Eternia.Content.UI
             Rectangle content =
                 new Rectangle(
                     panel.X + 18,
-                    panel.Y + 74,
+                    panel.Y + 68,
                     panel.Width - 36,
-                    panel.Height - 92);
+                    panel.Height - 68 - 18);
 
             if (!soulPlayer.HasClassSoulNow)
             {
                 EterniaUI.DrawPageTitle(spriteBatch, panel, EterniaIcons.Icon.Soul, SoulRules.GetDisplayName(soulPlayer.ActiveSoul), "Choose a base class", accent);
-
-                EterniaUI.DrawWrappedText(
-                    spriteBatch,
-                    "Empty Soul is equipped. Choose a base class to enable EXP, passives and weapon rules -- the sheet fills in once a class Soul is active.",
-                    new Rectangle(content.X, content.Y + 8, content.Width, content.Height - 8),
-                    EterniaUI.MutedText,
-                    0.72f,
-                    22);
+                DrawEmptySoul(spriteBatch, content);
                 return;
             }
 
@@ -112,17 +113,19 @@ namespace Eternia.Content.UI
                     : $"Level {sheet.Level}  ·  not promoted yet",
                 accent);
 
+            int leftWidth = System.Math.Min(LeftWidth, (int)(content.Width * 0.55f));
+
             Rectangle left =
-                new Rectangle(content.X, content.Y, LeftWidth, content.Height);
+                new Rectangle(content.X, content.Y, leftWidth, content.Height);
 
             Rectangle right =
                 new Rectangle(
-                    content.X + LeftWidth + Gap,
+                    content.X + leftWidth + Gap,
                     content.Y,
-                    content.Width - LeftWidth - Gap,
+                    content.Width - leftWidth - Gap,
                     content.Height);
 
-            if (DrawIdentity(spriteBatch, left, sheet, accent))
+            if (DrawIdentity(spriteBatch, left, player, sheet, accent))
             {
                 // The gold key opened another page: this one is closed, stop drawing it.
                 return;
@@ -137,186 +140,102 @@ namespace Eternia.Content.UI
         // LEFT: WHO YOU ARE
         // =====================================================================================
 
+        private static readonly SoulId[] baseSouls = { SoulId.Warrior, SoulId.Ranger, SoulId.Mage, SoulId.Summoner };
+
+        // An Empty Soul has no class yet: the sky is there, and the stone in it is dark.
+        private static void DrawEmptySoul(SpriteBatch spriteBatch, Rectangle content)
+        {
+            Rectangle sky = content;
+            sky.Inflate(-2, -2);
+            float time = Main.GlobalTimeWrappedHourly;
+            Point heart = new Point(sky.Center.X / 2 * 2, (sky.Center.Y - 50) / 2 * 2);
+
+            PassiveTreeArt.DrawSky(spriteBatch, sky, time * 3f, 0f, time);
+            PassiveTreeArt.DrawRing(spriteBatch, heart, 66, 84, time * 0.06f, Quiet, sky);
+            PassiveTreeArt.DrawRing(spriteBatch, heart, 72, 40, -time * 0.04f, Quiet * 0.6f, sky);
+
+            // The four classes that wait, two on each side, with the way to each still dark.
+            int step = System.Math.Min(130, (sky.Width / 2 - 76 - 50) / 2);
+
+            for (int i = 0; i < baseSouls.Length; i++)
+            {
+                SoulId soul = baseSouls[i];
+                int side = i < 2 ? -1 : 1;
+                int far = i == 0 || i == 3 ? 2 : 1;
+                Point place = new Point((heart.X + side * (76 + step * far)) / 2 * 2, heart.Y);
+                int radius = PassiveTreeLayout.RadiusOf(PassiveTreeLayout.Shape.Master);
+                int from = far == 1 ? 76 : 76 + step + radius;
+
+                PassiveTreeArt.DrawMist(spriteBatch, place, GetSoulColor(soul), true, 0.8f, sky);
+                PassiveTreeArt.DrawLink(
+                    spriteBatch,
+                    new Point(heart.X + side * from, heart.Y),
+                    new Point(place.X - side * radius, heart.Y),
+                    Quiet,
+                    PassiveTreeArt.NodeState.Locked,
+                    1f,
+                    time,
+                    sky);
+                PassiveTreeArt.DrawSetting(
+                    spriteBatch, PassiveTreeLayout.Shape.Master, place, GetSoulColor(soul), PassiveTreeArt.NodeState.NoPoints, false, 1f, time, sky);
+                EterniaIcons.DrawClipped(spriteBatch, EterniaIcons.OfSoul(soul), place.ToVector2(), 1f, 0.9f, sky);
+                EterniaUI.DrawCenteredText(
+                    spriteBatch,
+                    ClassPromotionRules.GetBaseClassName(soul),
+                    new Rectangle(place.X - 60, place.Y + radius + 8, 120, 14),
+                    Color.Lerp(GetSoulColor(soul), Color.White, 0.45f),
+                    0.62f);
+            }
+            PassiveTreeArt.DrawSetting(spriteBatch, PassiveTreeLayout.Shape.Core, heart, Quiet, PassiveTreeArt.NodeState.Locked, false, 1f, time, sky);
+            EterniaIcons.DrawClipped(spriteBatch, EterniaIcons.Icon.Soul, heart.ToVector2(), 2f, 0.6f, sky);
+
+            int width = System.Math.Min(560, sky.Width - 40);
+
+            EterniaUI.DrawWrappedText(
+                spriteBatch,
+                "Empty Soul is equipped. Choose a base class to enable EXP, passives and weapon rules -- the sheet fills in once a class Soul is active.",
+                new Rectangle(sky.Center.X - width / 2, heart.Y + 92, width, sky.Bottom - heart.Y - 96),
+                EterniaUI.MutedText,
+                0.72f,
+                22);
+        }
+
         // True when the gold key was clicked and opened another page.
-        private static bool DrawIdentity(SpriteBatch spriteBatch, Rectangle column, Sheet sheet, Color accent)
+        private static bool DrawIdentity(SpriteBatch spriteBatch, Rectangle column, Player player, Sheet sheet, Color accent)
         {
             Point mouse = Main.MouseScreen.ToPoint();
-            int y = column.Y;
-
-            // --- The path: where you are, the boss that opens the next step, where it leads ----
-            Rectangle identity = new Rectangle(column.X, y, column.Width, 150);
-
-            EterniaUI.DrawInsetPlate(spriteBatch, identity, accent, EterniaUI.PanelSurface * 0.8f, false);
-
-            DrawSectionLabel(spriteBatch, new Rectangle(identity.X + 12, identity.Y + 6, identity.Width - 24, 16), sheet.Promoted ? "YOUR SUBCLASS" : "YOUR PATH", accent);
-
-            DrawPath(spriteBatch, identity, sheet, accent);
 
             // At the world's level cap (LevelCaps) the bar holds full and counts the EXP kept for
             // the boss that raises it.
             EterniaUI.DrawProgressBar(
                 spriteBatch,
-                new Rectangle(identity.X + 12, identity.Y + 118, identity.Width - 24, 22),
+                new Rectangle(column.X, column.Y, column.Width, ExpHeight),
                 sheet.ExpFraction,
                 Color.DeepSkyBlue,
                 sheet.AtCap
                     ? $"LEVEL CAP {sheet.Level}   {sheet.StoredExp} EXP kept"
-                    : $"EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
+                    : $"Level {sheet.Level}   ·   EXP {sheet.CurrentExp} / {sheet.ExpToNext}");
 
-            if (identity.Contains(mouse))
+            if (DrawNextKey(spriteBatch, new Rectangle(column.X, column.Y + ExpHeight + 6, column.Width, KeyHeight), sheet))
             {
-                EterniaUI.QueueTooltip(sheet.Promoted ? sheet.Subclass : "Your path", new[] { sheet.NextDeepening }, accent);
+                return true;
             }
 
-            y = identity.Bottom + 8;
+            // A short window gives the sky what the skill's description took: it is on the hover.
+            int mechanicHeight = !sheet.Promoted ? 38 : column.Height >= 430 ? 104 : 62;
+            Rectangle mechanic = new Rectangle(column.X, column.Bottom - mechanicHeight, column.Width, mechanicHeight);
+            int top = column.Y + ExpHeight + KeyHeight + 18;
+            Rectangle sky = new Rectangle(column.X + 2, top, column.Width - 4, mechanic.Y - 10 - top);
 
-            // --- The mechanic --------------------------------------------------------------------
-            Rectangle mechanic = new Rectangle(column.X, y, column.Width, sheet.Promoted ? 122 : 62);
+            DrawConstellation(spriteBatch, sky, player, sheet, accent, mouse);
+            DrawMechanic(spriteBatch, mechanic, sheet, accent);
+            return false;
+        }
 
-            EterniaUI.DrawInsetPlate(spriteBatch, mechanic, accent, EterniaUI.PanelSurface * 0.8f, false);
-
-            DrawSectionLabel(spriteBatch, new Rectangle(mechanic.X + 12, mechanic.Y + 6, mechanic.Width - 24, 16), "MECHANIC", accent);
-
-            if (!sheet.Promoted)
-            {
-                // Before the promotion there is nothing to show but what is coming: one line, not
-                // four lines of "yours at the promotion" in four colours.
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    "Your subclass brings it, with its class skill.",
-                    new Vector2(mechanic.X + 12, mechanic.Y + 32),
-                    mechanic.Width - 24,
-                    Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
-                    0.62f);
-            }
-            else
-            {
-                if (sheet.ResourceFraction >= 0f)
-                {
-                    EterniaUI.DrawProgressBar(
-                        spriteBatch,
-                        new Rectangle(mechanic.X + 12, mechanic.Y + 30, mechanic.Width - 24, 16),
-                        sheet.ResourceFraction,
-                        accent,
-                        sheet.ResourceText);
-                }
-                else
-                {
-                    EterniaUI.DrawTrimmedText(
-                        spriteBatch,
-                        sheet.ResourceText,
-                        new Vector2(mechanic.X + 12, mechanic.Y + 30),
-                        mechanic.Width - 24,
-                        Color.White,
-                        0.66f);
-                }
-
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    sheet.Specialty,
-                    new Vector2(mechanic.X + 12, mechanic.Y + 52),
-                    mechanic.Width - 24,
-                    Color.Lerp(EterniaUI.MutedText, Color.White, 0.35f),
-                    0.56f);
-
-                // Green means one thing on this page: the skill is ready.
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    sheet.SkillText,
-                    new Vector2(mechanic.X + 12, mechanic.Y + 70),
-                    mechanic.Width - 24,
-                    sheet.SkillReady ? Color.LightGreen : EterniaUI.MutedText,
-                    0.6f);
-
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    sheet.SkillDetail,
-                    new Vector2(mechanic.X + 12, mechanic.Y + 92),
-                    mechanic.Width - 24,
-                    EterniaUI.MutedText,
-                    0.54f);
-            }
-
-            y = mechanic.Bottom + 8;
-
-            // --- The affinities: each one and the subclass it leads to; the sealed ones say so ---
-            const int pointsHeight = 44;
-            Rectangle affinity = new Rectangle(column.X, y, column.Width, column.Bottom - y - pointsHeight - 8);
-
-            EterniaUI.DrawInsetPlate(spriteBatch, affinity, accent, EterniaUI.PanelSurface * 0.8f, false);
-
-            DrawSectionLabel(spriteBatch, new Rectangle(affinity.X + 12, affinity.Y + 6, affinity.Width - 24, 16), sheet.Promoted ? "AFFINITY" : "AFFINITY  ·  the highest decides your subclass", accent);
-
-            int rowY = affinity.Y + 30;
-            int rowStep = System.Math.Max(24, System.Math.Min(30, (affinity.Height - 34) / System.Math.Max(1, sheet.Affinities.Count)));
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            foreach ((string name, int value, bool dominant) in sheet.Affinities)
-            {
-                if (rowY + rowStep > affinity.Bottom - 2)
-                {
-                    break;
-                }
-
-                bool open = ClassPromotionRules.IsAffinityOpen(name);
-                string leadsTo = LeadsTo(name);
-                Rectangle row = new Rectangle(affinity.X + 6, rowY, affinity.Width - 12, rowStep);
-
-                if (dominant)
-                {
-                    spriteBatch.Draw(pixel, row, accent * 0.16f);
-                    spriteBatch.Draw(pixel, new Rectangle(row.X, row.Y, 2, row.Height), accent);
-                }
-
-                EterniaIcons.Draw(spriteBatch, EterniaIcons.OfAffinity(name), new Vector2(row.X + 6, row.Y + (row.Height - EterniaIcons.Cell) / 2), 1, open ? 1f : 0.4f);
-
-                EterniaUI.DrawText(
-                    spriteBatch,
-                    name,
-                    new Vector2(row.X + 36, row.Y + row.Height / 2 - 9),
-                    dominant ? Color.White : open ? Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f) : Quiet,
-                    0.6f);
-
-                Rectangle bar = new Rectangle(row.X + 132, row.Y + row.Height / 2 - 4, 90, 8);
-
-                spriteBatch.Draw(pixel, bar, EterniaUI.PanelShadow * 0.8f);
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(bar.X, bar.Y, (int)(bar.Width * MathHelper.Clamp(value / 100f, 0f, 1f)), bar.Height),
-                    open ? (dominant ? accent : accent * 0.55f) : Quiet * 0.6f);
-
-                if (open)
-                {
-                    EterniaUI.DrawTrimmedText(
-                        spriteBatch,
-                        leadsTo == null ? "" : $"-> {leadsTo}",
-                        new Vector2(row.X + 232, row.Y + row.Height / 2 - 8),
-                        row.Width - 236,
-                        dominant ? Color.Lerp(accent, Color.White, 0.45f) : EterniaUI.MutedText,
-                        0.56f);
-                }
-                else
-                {
-                    EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Lock, new Vector2(row.X + 230, row.Y + (row.Height - EterniaIcons.Cell) / 2), 1, 0.45f);
-                    EterniaUI.DrawText(spriteBatch, "sealed", new Vector2(row.X + 258, row.Y + row.Height / 2 - 8), Quiet, 0.56f);
-                }
-
-                if (row.Contains(mouse) && leadsTo != null)
-                {
-                    EterniaUI.QueueTooltip(
-                        name,
-                        open
-                            ? new[] { $"Leads to the {leadsTo}.", "At the promotion, your highest open affinity picks your subclass." }
-                            : new[] { $"Leads to the {leadsTo}, still being built.", "Sealed: it counts for nothing until a future version opens it." },
-                        open ? accent : Quiet);
-                }
-
-                rowY += rowStep;
-            }
-
-            // --- The points: a gold key when some wait to be spent, a quiet summary when not ----
-            Rectangle points = new Rectangle(column.X, column.Bottom - pointsHeight, column.Width, pointsHeight);
-
+        // The one thing to do next, in the Codex's place for it: spend your points; and with none
+        // left, the boss that raises your level cap.
+        private static bool DrawNextKey(SpriteBatch spriteBatch, Rectangle rect, Sheet sheet)
+        {
             if (sheet.UnspentStatPoints > 0 || sheet.UnspentPassivePoints > 0)
             {
                 bool stats = sheet.UnspentStatPoints > 0;
@@ -327,7 +246,7 @@ namespace Eternia.Content.UI
 
                 if (EterniaUI.DrawGoldButton(
                     spriteBatch,
-                    points,
+                    rect,
                     stats ? EterniaIcons.Icon.Stats : EterniaIcons.Icon.Passives,
                     $"{count} {what} to spend",
                     stats ? "Open Stats  >" : "Open Passives  >"))
@@ -343,37 +262,99 @@ namespace Eternia.Content.UI
 
                     return true;
                 }
-            }
-            else
-            {
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    sheet.StatPointsLine,
-                    new Vector2(points.X + 4, points.Y + 4),
-                    points.Width - 8,
-                    EterniaUI.MutedText,
-                    0.56f);
 
-                EterniaUI.DrawTrimmedText(
-                    spriteBatch,
-                    sheet.PassivePointsLine,
-                    new Vector2(points.X + 4, points.Y + 24),
-                    points.Width - 8,
-                    EterniaUI.MutedText,
-                    0.56f);
+                return false;
+            }
+
+            int next = BossGuide.NextEntry(LevelCaps.DefeatedMask(), WorldGen.crimson);
+
+            if (EterniaUI.DrawGoldButton(
+                spriteBatch,
+                rect,
+                EterniaIcons.Icon.Codex,
+                next < 0 ? "Every boss has fallen" : $"Next: {BossRoad.ShortName(BossCodex.Entries[next])}",
+                next < 0 ? "Open Codex  >" : $"level cap +{BossGuide.CapStep(next)}  >"))
+            {
+                BossLogUI.OpenPanel();
+                return true;
             }
 
             return false;
         }
 
-        // Three sockets joined by a line. Before the promotion: your Soul -> the Wall of Flesh and
-        // the level -> the subclass your affinity points at. After it: your subclass -> Plantera ->
-        // the Moon Lord, the bosses that deepen and perfect its mechanic (MechanicTier).
-        private static void DrawPath(SpriteBatch spriteBatch, Rectangle plate, Sheet sheet, Color accent)
-        {
-            int cy = plate.Y + 52;
-            int[] xs = { plate.X + plate.Width / 6, plate.X + plate.Width / 2, plate.X + plate.Width * 5 / 6 };
+        private static readonly List<SoulConstellation.Star> stars = new List<SoulConstellation.Star>();
 
+        private static void DrawConstellation(SpriteBatch spriteBatch, Rectangle sky, Player player, Sheet sheet, Color accent, Point mouse)
+        {
+            stars.Clear();
+
+            foreach ((string name, int value, bool dominant) in sheet.Affinities)
+            {
+                string leadsTo = LeadsTo(name);
+
+                stars.Add(new SoulConstellation.Star
+                {
+                    Name = name,
+                    LeadsTo = leadsTo,
+                    Value = value,
+                    Open = ClassPromotionRules.IsAffinityOpen(name),
+                    // Once you have a subclass it is yours: a higher affinity does not change it.
+                    Chosen = sheet.Promoted ? leadsTo == sheet.Subclass : dominant,
+                    Color = PassiveUI.GetAffinityColor(name),
+                });
+            }
+
+            SoulConstellation.Draw(
+                spriteBatch,
+                sky,
+                player,
+                sheet.Soul,
+                accent,
+                sheet.Promoted ? "AFFINITY" : "AFFINITY  ·  the highest decides your subclass",
+                stars,
+                PathOf(sheet),
+                mouse,
+                Main.GlobalTimeWrappedHourly,
+                out int star,
+                out int step,
+                out bool hero);
+
+            if (star >= 0 && stars[star].LeadsTo != null)
+            {
+                SoulConstellation.Star at = stars[star];
+
+                EterniaUI.QueueTooltip(
+                    at.Open ? $"{at.Name}  {at.Value}" : at.Name,
+                    at.Open
+                        ? new[]
+                        {
+                            $"Leads to the {at.LeadsTo}.",
+                            sheet.Promoted
+                                ? (at.Chosen ? "Your subclass: it is yours for good." : "Your subclass is already chosen.")
+                                : "At the promotion, your highest open affinity picks your subclass.",
+                            "It grows with the nodes of its branch in the passive tree."
+                        }
+                        : new[] { $"Leads to the {at.LeadsTo}, still being built.", "Sealed: it counts for nothing until a future version opens it." },
+                    at.Open ? at.Color : Quiet);
+            }
+            else if (step >= 0)
+            {
+                EterniaUI.QueueTooltip(sheet.Promoted ? sheet.Subclass : "Your path", new[] { sheet.NextDeepening }, accent);
+            }
+            else if (hero)
+            {
+                EterniaUI.QueueTooltip(
+                    player.name,
+                    new[] { $"Level {sheet.Level} {(sheet.Promoted ? sheet.Subclass : sheet.ClassName)}", sheet.StatPointsLine, sheet.PassivePointsLine },
+                    accent);
+            }
+        }
+
+        // Three stones of the road. Before the promotion: your Soul -> the Wall of Flesh and the
+        // level -> the subclass your affinity points at. After it: your subclass -> Plantera -> the
+        // Moon Lord, the bosses that deepen and perfect its mechanic (MechanicTier).
+        private static SoulConstellation.Step[] PathOf(Sheet sheet)
+        {
             EterniaIcons.Icon[] icons = new EterniaIcons.Icon[3];
             string[] names = new string[3];
             string[] notes = new string[3];
@@ -399,31 +380,118 @@ namespace Eternia.Content.UI
                 icons[2] = EterniaIcons.Icon.MoonLord; names[2] = "Moon Lord"; notes[2] = "Perfected"; lit[2] = sheet.Tier >= MechanicTier.Perfected;
             }
 
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-            const int Radius = 19;
+            var steps = new SoulConstellation.Step[3];
 
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < steps.Length; i++)
             {
-                Rectangle link = new Rectangle(xs[i] + Radius, cy - 2, xs[i + 1] - xs[i] - Radius * 2, 4);
-                spriteBatch.Draw(pixel, link, EterniaUI.PanelShadow);
+                steps[i] = new SoulConstellation.Step { Icon = icons[i], Name = names[i], Note = notes[i], Lit = lit[i] };
+            }
 
-                if (lit[i + 1])
+            return steps;
+        }
+
+        // --- The mechanic: its stone (gold turns round it while the skill is ready), the gauge and its words ---
+        private static void DrawMechanic(SpriteBatch spriteBatch, Rectangle mechanic, Sheet sheet, Color accent)
+        {
+            EterniaUI.DrawInsetPlate(spriteBatch, mechanic, accent, EterniaUI.PanelSurface * 0.8f, false);
+
+            if (!sheet.Promoted)
+            {
+                // Before the promotion there is nothing to show but what is coming: one line, not
+                // four lines of "yours at the promotion" in four colours.
+                EterniaIcons.Draw(spriteBatch, EterniaIcons.Icon.Lock, new Vector2(mechanic.X + 10, mechanic.Y + 7), 1, 0.7f);
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch,
+                    "Your subclass brings its own mechanic, with its class skill.",
+                    new Vector2(mechanic.X + 42, mechanic.Y + 11),
+                    mechanic.Width - 54,
+                    Color.Lerp(EterniaUI.MutedText, Color.White, 0.3f),
+                    0.62f);
+                return;
+            }
+
+            Point stone = new Point((mechanic.X + 44) / 2 * 2, mechanic.Center.Y / 2 * 2);
+            string affinity = LeadsFrom(sheet.Subclass);
+            PassiveTreeLayout.Shape shape = mechanic.Height < 100 ? PassiveTreeLayout.Shape.Small : PassiveTreeLayout.Shape.Master;
+            float time = Main.GlobalTimeWrappedHourly;
+
+            if (sheet.SkillReady)
+            {
+                PassiveTreeArt.DrawChosen(spriteBatch, stone, PassiveTreeLayout.RadiusOf(shape), EterniaUI.Gold, time, mechanic);
+            }
+
+            PassiveTreeArt.DrawSetting(
+                spriteBatch,
+                shape,
+                stone,
+                accent,
+                sheet.SkillReady ? PassiveTreeArt.NodeState.Unlocked : PassiveTreeArt.NodeState.Locked,
+                false,
+                1f,
+                time,
+                mechanic);
+            EterniaIcons.DrawClipped(
+                spriteBatch,
+                affinity != null ? EterniaIcons.OfAffinity(affinity) : EterniaIcons.OfSoul(sheet.Soul),
+                stone.ToVector2(),
+                1f,
+                sheet.SkillReady ? 1f : 0.6f,
+                mechanic);
+
+            int x = mechanic.X + 88;
+            int width = mechanic.Right - 12 - x;
+
+            if (sheet.ResourceFraction >= 0f)
+            {
+                EterniaUI.DrawProgressBar(
+                    spriteBatch,
+                    new Rectangle(x, mechanic.Y + 9, width, 18),
+                    sheet.ResourceFraction,
+                    accent,
+                    sheet.ResourceText);
+            }
+            else
+            {
+                EterniaUI.DrawTrimmedText(spriteBatch, sheet.ResourceText, new Vector2(x, mechanic.Y + 9), width, Color.White, 0.66f);
+            }
+
+            if (mechanic.Height < 100)
+            {
+                EterniaUI.DrawTrimmedText(
+                    spriteBatch, sheet.SkillText, new Vector2(x, mechanic.Y + 35), width, sheet.SkillReady ? Color.LightGreen : EterniaUI.MutedText, 0.62f);
+
+                if (mechanic.Contains(Main.MouseScreen.ToPoint()))
                 {
-                    spriteBatch.Draw(pixel, link, accent * 0.85f);
+                    EterniaUI.QueueTooltip(sheet.Subclass, new[] { sheet.Specialty, sheet.SkillDetail }, accent);
                 }
+
+                return;
             }
 
-            for (int i = 0; i < 3; i++)
-            {
-                EterniaUI.DrawSocket(spriteBatch, new Point(xs[i], cy), Radius, accent, lit[i]);
-                EterniaIcons.DrawCentered(spriteBatch, icons[i], new Vector2(xs[i], cy), 1, lit[i] ? 1f : 0.65f);
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.Specialty,
+                new Vector2(x, mechanic.Y + 33),
+                width,
+                Color.Lerp(EterniaUI.MutedText, Color.White, 0.45f),
+                0.58f);
 
-                Rectangle caption = new Rectangle(xs[i] - plate.Width / 6 + 4, cy + Radius + 6, plate.Width / 3 - 8, 18);
-                // A long subclass name ("Advanced Summoner?") steps down a size to fit its third.
-                float nameScale = names[i].Length > 15 ? 0.48f : names[i].Length > 12 ? 0.54f : 0.6f;
-                EterniaUI.DrawCenteredText(spriteBatch, names[i], caption, lit[i] ? Color.White : Color.Lerp(EterniaUI.MutedText, Color.White, 0.2f), nameScale);
-                EterniaUI.DrawCenteredText(spriteBatch, notes[i], new Rectangle(caption.X, caption.Y + 17, caption.Width, 14), Quiet, 0.5f);
-            }
+            // Green means one thing on this page: the skill is ready.
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.SkillText,
+                new Vector2(x, mechanic.Y + 54),
+                width,
+                sheet.SkillReady ? Color.LightGreen : EterniaUI.MutedText,
+                0.62f);
+
+            EterniaUI.DrawTrimmedText(
+                spriteBatch,
+                sheet.SkillDetail,
+                new Vector2(x, mechanic.Y + 76),
+                width,
+                EterniaUI.MutedText,
+                0.56f);
         }
 
         // The subclass an affinity leads to, and back (ClassPromotionRules.PromotionAffinity).
@@ -453,8 +521,21 @@ namespace Eternia.Content.UI
         {
             EterniaUI.DrawInsetPlate(spriteBatch, column, accent, EterniaUI.PanelSurface * 0.8f, false);
 
-            int y = column.Y + 6;
             Point mouse = Main.MouseScreen.ToPoint();
+
+            // The rows share the height there is: a Warrior's eleven stand wide, a Summoner's fifteen
+            // still fit a small window.
+            int count = 0;
+
+            foreach (SheetGroup group in sheet.Groups)
+            {
+                count += group.Rows.Count;
+            }
+
+            const int HeadHeight = 24, GroupGap = 8, FootHeight = 24;
+            int room = column.Height - 10 - FootHeight - sheet.Groups.Count * (HeadHeight + GroupGap);
+            int rowHeight = System.Math.Clamp(room / System.Math.Max(1, count), SmallRow, TallRow);
+            int y = column.Y + 8;
 
             foreach (SheetGroup group in sheet.Groups)
             {
@@ -463,17 +544,18 @@ namespace Eternia.Content.UI
                     break;
                 }
 
-                DrawSectionLabel(spriteBatch, new Rectangle(column.X + 12, y, column.Width - 24, 16), group.Title, accent);
-                y += 24;
+                DrawSectionLabel(spriteBatch, new Rectangle(column.X + 14, y, column.Width - 26, 16), group.Title, group.Color);
+                y += HeadHeight;
 
                 foreach (SheetRow row in group.Rows)
                 {
-                    if (y + RowHeight > column.Bottom - 4)
+                    if (y + rowHeight > column.Bottom - 4)
                     {
                         break;
                     }
 
-                    Rectangle rect = new Rectangle(column.X + 8, y, column.Width - 16, RowHeight);
+                    Rectangle rect = new Rectangle(column.X + 8, y, column.Width - 16, rowHeight);
+                    int middle = rect.Y + rowHeight / 2;
                     bool hover = rect.Contains(mouse);
 
                     // A row at zero goes quiet -- dim icon, dim words, no bar -- so the rows that
@@ -482,30 +564,27 @@ namespace Eternia.Content.UI
 
                     if (hover)
                     {
-                        spriteBatch.Draw(TextureAssets.MagicPixel.Value, rect, accent * 0.12f);
+                        spriteBatch.Draw(TextureAssets.MagicPixel.Value, rect, group.Color * 0.14f);
                     }
 
-                    EterniaIcons.Draw(spriteBatch, RowIcon(row.Label, sheet.Soul), new Vector2(rect.X + 4, rect.Y + 1), 1, quiet ? 0.4f : 1f);
+                    EterniaIcons.Draw(spriteBatch, RowIcon(row.Label, sheet.Soul), new Vector2(rect.X + 4, middle - EterniaIcons.Cell / 2), 1, quiet ? 0.4f : 1f);
 
                     EterniaUI.DrawText(
                         spriteBatch,
                         row.Label,
-                        new Vector2(rect.X + 34, rect.Y + 4),
+                        new Vector2(rect.X + 34, middle - 9),
                         hover ? Color.White : quiet ? Quiet : Color.Lerp(EterniaUI.MutedText, Color.White, 0.45f),
                         0.64f);
 
-                    // The bar beside the number: a percentage row fills toward 100%, so a glance
-                    // tells "a little" from "a lot" before the digits do.
-                    if (!quiet && row.BarFraction > 0f)
+                    // Beside the number, a path like the Tree's: a percentage lights it toward 100%, so
+                    // a glance tells "a little" from "a lot" before the digits do.
+                    if (!quiet && row.BarFraction > 0f && rect.Width >= 330)
                     {
-                        Rectangle bar = new Rectangle(rect.X + 214, rect.Y + 10, rect.Width - 214 - 104, 6);
-                        Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-                        spriteBatch.Draw(pixel, bar, EterniaUI.PanelShadow * 0.7f);
-                        spriteBatch.Draw(
-                            pixel,
-                            new Rectangle(bar.X, bar.Y, System.Math.Max(2, (int)(bar.Width * MathHelper.Clamp(row.BarFraction, 0f, 1f))), bar.Height),
-                            row.Color * 0.8f);
+                        PassiveTreeArt.DrawVein(
+                            spriteBatch,
+                            new Rectangle(rect.X + 178, middle - 5, rect.Width - 178 - 84, 10),
+                            row.BarFraction,
+                            row.Color);
                     }
 
                     float valueWidth =
@@ -514,7 +593,7 @@ namespace Eternia.Content.UI
                     EterniaUI.DrawText(
                         spriteBatch,
                         row.Value,
-                        new Vector2(rect.Right - 8 - valueWidth, rect.Y + 3),
+                        new Vector2(rect.Right - 8 - valueWidth, middle - 10),
                         quiet ? Quiet : row.Color,
                         0.68f);
 
@@ -523,10 +602,10 @@ namespace Eternia.Content.UI
                         EterniaUI.QueueTooltip(row.Label, row.Sources, row.Color);
                     }
 
-                    y += RowHeight;
+                    y += rowHeight;
                 }
 
-                y += 6;
+                y += GroupGap;
             }
 
             if (y + 16 <= column.Bottom)
@@ -534,7 +613,7 @@ namespace Eternia.Content.UI
                 EterniaUI.DrawTrimmedText(
                     spriteBatch,
                     "Hover a row to see where the number comes from.",
-                    new Vector2(column.X + 14, column.Bottom - 20),
+                    new Vector2(column.X + 14, column.Bottom - 22),
                     column.Width - 28,
                     EterniaUI.MutedText * 0.8f,
                     0.52f);
@@ -630,13 +709,15 @@ namespace Eternia.Content.UI
 
         private readonly struct SheetGroup
         {
-            public SheetGroup(string title, List<SheetRow> rows)
+            public SheetGroup(string title, Color color, List<SheetRow> rows)
             {
                 Title = title;
+                Color = color;
                 Rows = rows;
             }
 
             public string Title { get; }
+            public Color Color { get; }
             public List<SheetRow> Rows { get; }
         }
 
@@ -879,7 +960,7 @@ namespace Eternia.Content.UI
                     offense.Add(new SheetRow("Mana cost", $"{(cost >= 0 ? "+" : "")}{cost:0}%", Color.Cyan, -1f, parts.Lines("gear, buffs & passives")));
                 }
 
-                Groups.Add(new SheetGroup("OFFENSE", offense));
+                Groups.Add(new SheetGroup("OFFENSE", Offense, offense));
 
                 // --- DEFENSE -------------------------------------------------------------------
                 var defense = new List<SheetRow>();
@@ -933,7 +1014,7 @@ namespace Eternia.Content.UI
                     defense.Add(new SheetRow("Mana regen", $"{player.manaRegen}", Color.Cyan, -1f, new[] { $"Total: {player.manaRegen}", $"Focus stat: +{stats.Focus / StatCatalog.FocusPointsPerManaRegen}", "The rest: regeneration, gear & buffs" }));
                 }
 
-                Groups.Add(new SheetGroup("DEFENSE", defense));
+                Groups.Add(new SheetGroup("DEFENSE", Defense, defense));
 
                 // --- MOBILITY ------------------------------------------------------------------
                 var mobility = new List<SheetRow>();
@@ -966,7 +1047,7 @@ namespace Eternia.Content.UI
                     mobility.Add(new SheetRow("Run speed", $"{(run >= 0 ? "+" : "")}{run:0}%", Color.LimeGreen, run / 100f, parts.Lines("boots, mounts & buffs")));
                 }
 
-                Groups.Add(new SheetGroup("MOBILITY", mobility));
+                Groups.Add(new SheetGroup("MOBILITY", Mobility, mobility));
             }
 
             // Sums the known sources of a total and words the remainder honestly.

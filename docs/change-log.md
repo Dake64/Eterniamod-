@@ -35,6 +35,28 @@ pestaña de casas, su estandarte está vacío y los de otros NPC se vuelven invi
 - Verificación: el atributo, leído dentro de los dos `.tmod` (publicado: no; instalado: sí). Sin mirar
   en el juego.
 
+## 2026-12-23 - Soul y Stats sobre el cielo del árbol (D-075)
+
+El dueño: "ahora con esas mejoras tambien mejora el indice de soul y stats para que se vean igual que lo
+que mejoraste de passive y codex". Fallos nombrados: tres placas de texto a la izquierda de Soul, ni rastro
+de tu personaje; Stats eran cinco filas iguales donde no se veía el reparto; el "+" de la letra del juego
+es un punto a ese tamaño.
+
+- `Content/UI/SoulConstellation.cs` (nuevo): personaje, afinidades y camino. Con poco sitio, las
+  piedras se achican, los nombres pasan debajo o el texto queda en el tooltip.
+- `Content/UI/PlayerPortrait.cs` (nuevo): el personaje, como la ventana del tocador de vanilla
+  (`Main.DrawClothesWindow`): cerrar el lote, `Immediate`, dibujar, y volver a abrirlo como lo tenía
+  la capa. Luz plena con `socialIgnoreLight`. Si falla, no se vuelve a intentar y sale el emblema.
+- `Content/UI/StatStar.cs` (nuevo): la estrella. `StatsUI`: tarjetas al lado; un solo `Spend` para la
+  piedra y la tecla; el "+" dibujado en píxeles; en ventanas bajas, dos líneas en vez de tres.
+- `Content/UI/SoulUI.cs`: la mitad izquierda nueva, filas que se reparten el alto, el Alma vacía con las
+  cuatro clases. Los datos de la hoja (`Sheet`) no se tocaron.
+- Verificación: compila; 217/217 (nueva `SoulConstellation`; tres cambiadas porque su regla cambió). Pintadas
+  fuera del juego con las cuatro clases y en tres tamaños; los clics comprobados: +1, +10, todo, mantener
+  pulsado gasta una vez, la piedra apagada no gasta.
+- Pendientes/riesgos: el retrato NO se pudo probar fuera del juego (ahí va una figura de ejemplo). No está en
+  el `.tmod` de las 19:37 (el que armó el dueño desde el juego).
+
 ## 2026-12-23 - El Códice, un camino de jefes y cada jefe en su sitio (D-074)
 
 El dueño, tras ver el árbol: "se ve espectacular la vdd, ahora puedes mejorar el codex". Fallos

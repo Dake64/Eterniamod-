@@ -631,6 +631,16 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   Cerebro cuentan como UN jefe (el dueño: "cuentalos como uno"): son 19, no 20.
   *Por qué:* el dueño: "se ve espectacular la vdd, ahora puedes mejorar el codex". La página era una
   lista larga con la carita del mapa ampliada, y no decía cómo invocar a nadie ni cuánto vale.
+- **D-075** · 2026-12-23 · **Soul y Stats van sobre el mismo cielo que el árbol y el Códice.** Soul: tu
+  personaje vivo en el centro (con su armadura, sus tintes y el arma a la espalda), sus afinidades
+  alrededor con el camino encendido según cuánta tienes, y abajo el camino a la subclase o a su forma
+  final. Stats: una estrella de cinco puntas cuya figura es tu reparto de puntos, medida contra tu
+  estadística más alta (los puntos no tienen tope); las piedras de la estrella gastan igual que la tecla
+  "+" de su tarjeta, menos en una estadística que no sirve a tu clase, porque los puntos son para
+  siempre. Las barras de las dos páginas son los caminos del árbol (`PassiveTreeArt.DrawVein`). Ningún
+  número cambia.
+  *Por qué:* el dueño: "ahora con esas mejoras tambien mejora el indice de soul y stats para que se vean
+  igual que lo que mejoraste de passive y codex".
 - **D-076** · 2026-12-23 · **Un arreglo urgente sale como versión pequeña (0.11.1), hecha desde la versión
   publicada y no desde el código en curso.** Lleva solo el arreglo; se arma en una carpeta aparte y el
   código en curso sube al mismo número. *Por qué:* los jugadores reciben el arreglo sin lo que aún no se

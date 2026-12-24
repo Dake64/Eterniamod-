@@ -71,7 +71,9 @@ $allowedWithoutToolkit = @(
     "CursedEnergyOverlay.cs",
     # Part of the toolkit, not a page: the sheet of the menu's icons that EterniaUI and the pages
     # draw from (2026-12-20).
-    "EterniaIcons.cs"
+    "EterniaIcons.cs",
+    # Draws no interface: your character, with the game's own renderer (2026-12-23, D-075).
+    "PlayerPortrait.cs"
 )
 
 Get-ChildItem -File $uiRoot -Filter "*.cs" | ForEach-Object {

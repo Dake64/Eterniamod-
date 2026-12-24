@@ -124,6 +124,12 @@ namespace Eternia.Content.Players
             // passed through the item's own GetAlpha so glowing items still glow.
             Color color = item.GetAlpha(Lighting.GetColor(player.Center.ToTileCoordinates()));
 
+            // On the Soul page's portrait (PlayerPortrait) the character is drawn in full light.
+            if (player.socialIgnoreLight)
+            {
+                color = item.GetAlpha(Color.White);
+            }
+
             drawInfo.DrawDataCache.Add(new DrawData(
                 texture,
                 position.Floor(),
