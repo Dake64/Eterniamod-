@@ -18,7 +18,7 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             Item.width = 28;
-            Item.height = 24;
+            Item.height = 28;
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useTime = 30;
             Item.useAnimation = 30;

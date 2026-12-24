@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the rhythm drifted while you hovered the bow, and the third arrow was rarely the third.
     public class FalconBow : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(20f, 22f);
+        public override Vector2 HeldMuzzle => new Vector2(26f, 22f);
+
         // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
         public override int Round => ModContent.ProjectileType<FalconArrow>();
 
@@ -22,8 +26,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         private int shotCounter;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(10, 24, ItemRarityID.Green, shootSpeed: 12f);
+            Item.width = 30;
+            Item.height = 44;
+        }
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

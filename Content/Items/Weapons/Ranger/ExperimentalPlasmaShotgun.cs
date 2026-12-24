@@ -12,8 +12,19 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Pre-Hardmode prototype. Fires a spread of bullets in one blast. Plain gun -- no
     // Temperature. The strongest, latest prototype before the Wall of Flesh.
-    public class ExperimentalPlasmaShotgun : ModItem, IOwnRound
+    public class ExperimentalPlasmaShotgun : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(17f, 19f);
+
+        public Vector2 HeldMuzzle => new Vector2(58f, 13f);
+
+        public float HeldRecoil => 0.35f;
+
+        public float HeldKickback => 7.0f;
+
+        public bool HeldTwoHanded => true;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<PlasmaSpatter>();
@@ -27,8 +38,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 52;
-            Item.height = 24;
+            Item.width = 58;
+            Item.height = 28;
             Item.damage = 10;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 34;

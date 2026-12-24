@@ -25,7 +25,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     // Lightning went on 2026-10-01). Use -1 for the staves of many elements, which fire the
     // Elementalist's ONE element -- or, when the caster is not a promoted Elementalist, each of the
     // four in turn -- and whose missile takes that element's form.
-    public abstract class ElementalStaff : ModItem
+    public abstract class ElementalStaff : ModItem, IHeldWeapon
     {
         public abstract int Element { get; }
 
@@ -56,6 +56,23 @@ namespace Eternia.Content.Items.Weapons.Magic
         // diagonal points at the cursor. A tome is not one (2026-12-12, D-060): its sprite is
         // vanilla's diamond and is held as drawn, like the Water Bolt.
         protected virtual bool HeldAsStaff => true;
+
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): every weapon of the arsenal is drawn in the hand by
+        // Projectiles.Held.HeldWeapon -- a staff on the diagonal, head at the cursor; a tome level, like the
+        // Water Bolt -- thrusts forward as it casts and opens a rune circle at its head. Its own attack
+        // is its SIGNATURE. Grip and head: HeldStaff's fractions of the item's frame (its sprite's size).
+        // The circle is its element's colour; a staff of many elements takes the colour of the spell just cast.
+        public virtual Vector2 HeldGrip => HeldStaff.Grip(Item, HeldAsStaff);
+        public virtual Vector2 HeldMuzzle => HeldStaff.Head(Item, HeldAsStaff);
+        public virtual bool HeldDiagonal => HeldAsStaff;
+        public virtual float HeldKickback => -5f;
+        public virtual bool HeldFlash => false;
+
+        public virtual Color HeldCircle(Player player) => Element >= 0
+            ? ElementalAttunement.ColorOf(Element)
+            : HeldStaff.NearestBolt(player, ModContent.ProjectileType<Eternia.Content.Projectiles.ElementalArsenalBolt>(), p => ElementalAttunement.ColorOf((int)p.ai[0]), new Color(255, 230, 160));
+
+        public virtual void HeldBigUse(Player player, Vector2 muzzle, Vector2 aim) { }
 
         public override void SetStaticDefaults()
         {

@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,8 +14,17 @@ namespace Eternia.Content.Items.Weapons.Promotion
     // shot), and its signature: it pings the moment the heat reaches the Discharge, so the first
     // gun teaches the key.
     // IEnergyWeapon's other knobs keep their defaults.
-    public class EnergySidearm : SubclassLockedItem, IEnergyWeapon
+    public class EnergySidearm : SubclassLockedItem, IEnergyWeapon, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public Vector2 HeldGrip => new Vector2(11f, 17f);
+
+        public Vector2 HeldMuzzle => new Vector2(40f, 9f);
+
+        public float HeldRecoil => 0.2f;
+
+        public float HeldKickback => 3.0f;
+
         protected override string RequiredSubclass => "Energy Gunner";
 
         protected override string TexturePath =>
@@ -28,8 +38,8 @@ namespace Eternia.Content.Items.Weapons.Promotion
 
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 32;
+            Item.width = 40;
+            Item.height = 26;
             Item.damage = 32;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 20;

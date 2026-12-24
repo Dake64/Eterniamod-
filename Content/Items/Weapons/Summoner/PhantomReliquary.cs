@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -10,10 +11,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // whose charge runs through a whole line of foes. Both staves are consumed.
     public class PhantomReliquary : LegionStaff
     {
+        protected override Color HeldCircleColor => new Color(176, 255, 255);
+
         protected override int MinionType => ModContent.ProjectileType<PhantomLancerMinion>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetStaffDefaults(60, 30, ItemRarityID.Yellow, mana: 14);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

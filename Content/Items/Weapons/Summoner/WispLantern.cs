@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,10 +10,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // stronger is FUSED from staves you already own, so keep making these: every fusion eats them.
     public class WispLantern : LegionStaff
     {
+        protected override Color HeldCircleColor => new Color(96, 224, 192);
+
         protected override int MinionType => ModContent.ProjectileType<WispMinion>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetStaffDefaults(5, 30, ItemRarityID.White);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

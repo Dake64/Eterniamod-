@@ -11,8 +11,19 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Late pre-Hardmode prototype. A heavy plasma cannon: slow, hard-hitting, big knockback.
     // Plain gun -- no Temperature.
-    public class UnstablePlasmaCannon : ModItem, IOwnRound
+    public class UnstablePlasmaCannon : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(19f, 23f);
+
+        public Vector2 HeldMuzzle => new Vector2(66f, 15f);
+
+        public float HeldRecoil => 0.35f;
+
+        public float HeldKickback => 8.0f;
+
+        public bool HeldTwoHanded => true;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<UnstableOrb>();
@@ -24,8 +35,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 52;
-            Item.height = 24;
+            Item.width = 66;
+            Item.height = 32;
             Item.damage = 34;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 32;

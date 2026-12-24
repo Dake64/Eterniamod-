@@ -21,7 +21,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 41;
-            SetShieldDefaults(size: 40, knockback: 3f, value: Item.sellPrice(gold: 6), rarity: ItemRarityID.Lime);
+            SetShieldDefaults(size: 36, knockback: 3f, value: Item.sellPrice(gold: 6), rarity: ItemRarityID.Lime);
         }
 
         public override void OnAuraHit(Player owner, NPC target)

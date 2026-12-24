@@ -20,8 +20,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override float CorruptionDamageMultiplier(int corruption) =>
             1f + corruption * 0.004f; // +80% at 200
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetCurseDefaults(130, 20, ItemRarityID.Purple, 12f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 34;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {

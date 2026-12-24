@@ -22,7 +22,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 12;
-            SetShieldDefaults(size: 36, knockback: 3f, value: Item.buyPrice(silver: 45), rarity: ItemRarityID.White);
+            SetShieldDefaults(size: 32, knockback: 3f, value: Item.buyPrice(silver: 45), rarity: ItemRarityID.White);
         }
 
         public override void OnAuraPulseResolved(Player owner, int landed)

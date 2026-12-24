@@ -19,6 +19,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the call (ArcherBowGlobalProjectile.signatureShot), and an arrow that pierces calls it once.
     public class CelestialHorizon : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(20f, 32f);
+        public override Vector2 HeldMuzzle => new Vector2(26f, 32f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<HorizonArrow>();
 
@@ -30,8 +33,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         private int perfectShots;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(144, 14, ItemRarityID.Cyan, shootSpeed: 15f);
+            Item.width = 34;
+            Item.height = 64;
+        }
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

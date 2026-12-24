@@ -27,6 +27,15 @@ namespace Eternia.Content.Items
 
         float HeldKickback => 0f;
 
+        // A shield is held UP, face on, on the side its bearer faces: it leans a little toward the cursor
+        // but never turns with it, flashes nothing, and pushes out on each pulse of its aura
+        // (Projectiles.Held.HeldWeapon.Brace). Its grip and muzzle are its middle.
+        bool HeldShield => false;
+
+        // Whether a use flashes at its muzzle: a gun does; a staff opens its circle instead, and a shield
+        // or a fist flashes nothing.
+        bool HeldFlash => !HeldDiagonal && !HeldShield;
+
         // Held in both hands (a long gun): the back arm reaches for it too.
         bool HeldTwoHanded => false;
 

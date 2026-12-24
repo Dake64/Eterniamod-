@@ -10,7 +10,6 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Players;
-using Eternia.Content.Projectiles.Held;
 using Eternia.Content.Projectiles.Warrior;
 
 namespace Eternia.Content.Globals
@@ -159,17 +158,8 @@ namespace Eternia.Content.Globals
                 return true;
             }
 
-            // A sword swung by hand (IHeldSwing, D-069) is swung by its shot, so every use shoots;
-            // its slash asks the cadence in Shoot instead.
-            if (item.ModItem is IHeldSwing)
-            {
-                return true;
-            }
-
             return player.GetModPlayer<SlashCadencePlayer>().TryFire();
         }
-
-        private static float BeamFactor => Main.hardMode ? BeamDamageFactor : PreHardmodeBeamDamageFactor;
 
         // Half of CrimsonSlash's 30x30 hitbox, so the spawn point centres the slash on the
         // player instead of hanging it down-right of the intended origin.
@@ -189,12 +179,7 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            // A sword swung by hand keeps the blade's full damage for its swing; Shoot gives its
-            // slash the beam's share.
-            if (item.ModItem is not IHeldSwing)
-            {
-                damage = (int)(damage * BeamFactor);
-            }
+            damage = (int)(damage * (Main.hardMode ? BeamDamageFactor : PreHardmodeBeamDamageFactor));
 
             // The slash used to spawn from Terraria's default melee position, which sits low on
             // the body -- it read as coming out near the feet. Launch it from the player's
@@ -292,31 +277,6 @@ namespace Eternia.Content.Globals
                 return true;
             }
 
-            // A sword swung by hand (IHeldSwing, D-069): every use swings it at the blade's full
-            // damage (HeldSwing); its slash still waits for the cadence and carries the beam's share.
-            if (item.ModItem is IHeldSwing held)
-            {
-                HeldSwing.Spawn(player, source, item, held, velocity, damage, knockback);
-
-                if (player.GetModPlayer<SlashCadencePlayer>().TryFire())
-                {
-                    int beam = Math.Max(1, (int)(damage * BeamFactor));
-
-                    if (!ThrowPattern(bleed, player, source, position, velocity, beam, knockback))
-                    {
-                        Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<CrimsonSlash>(), beam, knockback, player.whoAmI);
-                    }
-                }
-
-                return false;
-            }
-
-            return !ThrowPattern(bleed, player, source, position, velocity, damage, knockback);
-        }
-
-        // Throws a sword's slash PATTERN and says so; false for a sword whose slash is one plain one.
-        private static bool ThrowPattern(IBleedWeapon bleed, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int damage, float knockback)
-        {
             int slash = ModContent.ProjectileType<CrimsonSlash>();
 
             switch (bleed.Style)
@@ -336,7 +296,7 @@ namespace Eternia.Content.Globals
                             slash, shardDamage, knockback, player.whoAmI);
                     }
 
-                    return true;
+                    return false;
 
                 // Quicksilver Fang: two fangs crossing in an X, 60% each -- two full slashes a
                 // swing made its reach alone worth two swords (2026-09-24 balance pass).
@@ -349,7 +309,7 @@ namespace Eternia.Content.Globals
                             slash, Math.Max(1, (int)(damage * 0.6f)), knockback, player.whoAmI);
                     }
 
-                    return true;
+                    return false;
 
                 // Bloodletter Blade: the real cut, and a ghost of it following behind. ai1 = 2
                 // marks the echo so it draws translucent and never echoes again.
@@ -363,10 +323,10 @@ namespace Eternia.Content.Globals
                         slash, Math.Max(1, damage / 2), knockback * 0.5f, player.whoAmI,
                         ai1: 2f);
 
-                    return true;
+                    return false;
             }
 
-            return false;
+            return true;
         }
     }
 }

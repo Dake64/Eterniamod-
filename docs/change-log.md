@@ -222,6 +222,20 @@ del Guerrero que llevan a subclases cerradas sin decirlo. Boceto enseñado; el d
   170 px, la pasa por encima del invocador (sin daño) y ruge con el nombre (t=110 = TitleTick); la
   hoja vuelve a escala 1 en 36 ticks. Nueva sección 4 en `PrototypeEntranceSourceSmokeTest`.
 
+## 2026-12-19 - El remate de las espadas salía en el suelo (D-069)
+
+- Objetivo: el dueño, con una captura: "la revenite aparte de lanzar el proyectil hace como un
+  circulo y explota pero este siempre sale abajo y asi hay barias armas".
+- Archivos principales: `Content/Projectiles/Held/HeldSwing.cs` (`StrikePoint`),
+  `tests/HeldWeaponsSourceSmokeTest.ps1`.
+- Cambios: el remate salía en la punta de la hoja al 62 % del tajo, cuando la hoja ya iba 60° por
+  debajo de la puntería (el tajo de remate baja de detrás de la cabeza al suelo). Ahora sale en el
+  instante en que la hoja cruza la puntería y en ese punto, delante del espadachín. Afecta a los
+  20 remates y a la grieta de la Molten.
+- Verificacion: compila; la prueba fija la regla. Sin jugar.
+- Pendientes/riesgos: los remates que buscan el suelo lo buscan hasta 10-12 bloques bajo el punto;
+  apuntando muy arriba pueden no encontrarlo y salen en el aire (como antes sobre un hoyo).
+
 ## 2026-12-19 - El botín del Invocador: el Whipclaw (D-070)
 
 - Objetivo: el dueño, "si haz los commits, el garfio del látigo". La última de las cuatro piezas
@@ -365,6 +379,31 @@ del Guerrero que llevan a subclases cerradas sin decirlo. Boceto enseñado; el d
   revisa el botín, la condición, la respuesta y el tooltip. La regla de `AccessorySourceSmokeTest`
   creció: un accesorio que suelta un jefe (lista `$bossDrops`) no necesita receta, pero ese jefe
   tiene que soltarlo de verdad.
+
+## 2026-12-17/18 - Todas las armas mejoradas, familia por familia (D-069)
+
+- Objetivo: el dueño, tras la muestra (`963ae52`): "si haz el commit y sigue con todas" y "continua
+  con todas las armas ya cuando regrese y acabes me muestras todas".
+- Archivos principales: los diseños de `tools/weapons/` (uno por espada; `Fists.js`; los escudos;
+  `ElementalArsenal.js`, `CurseArsenal.js`, `InfinityArsenal.js`, `MageScepters.js`, `Promotion.js`,
+  `RangerBows.js`, `GunslingerGuns.js`, `EnergyGuns.js`, `LabGuns.js`, `SummonerWhips.js`,
+  `NecroGrimoires.js`, `LegionStandards.js`, `DroneKits.js`, `TamerWhistle.js`), las piezas
+  comunes `tools/weapon-magic.js` y `tools/weapon-ranged.js`, la opción `bare` de
+  `tools/weapon-kit.js` (líneas de 1 px sin contorno que no brillan: cuerdas, cables),
+  `Content/Items/HeldStaff.cs`, las bases `ElementalStaff`, `CurseWeapon`, `InfinityWeapon`,
+  `ArcherBow`, `GunnerGun`, `EnergyWeapon`, `SpecializedGrimoire`, `LegionStaff`, `DroneKit`
+  (ahora `IHeldWeapon`), `WeaponAnimationSystem.cs` (Promotion.js y los 3 látigos de promoción).
+- Cambios: cada arma con dibujo propio, hoja `_Glow` donde algo brilla y la animación de siempre;
+  sostenida por su propio aspecto (agarre, boca, retroceso, dos manos, círculo rúnico); su marco =
+  el tamaño de su dibujo. Los generadores viejos (`gen_bows`, `gen_guns`, `gen_magic`,
+  `gen_summon_items`, `gen_whips`) se saltan lo que dibuja un diseño. Los diseños ponen `frames` y
+  `ticks` junto a su `path`, así `WeaponAnimationSourceSmokeTest` los compara con la tabla.
+- Verificacion: compila; `HeldWeaponsSourceSmokeTest` (una sección por familia),
+  `WeaponAnimationSourceSmokeTest` y la suite completa; revisor de sprites contra vanilla
+  (Flintlock, Megashark; paletas aclaradas donde faltaba contraste). Nada probado en el juego.
+- Pendientes/riesgos: P1 "todas las familias" y P2 "dudas de alcance" en `PENDIENTES_Y_RIESGOS.md`.
+  Reglas cambiadas: `SummonSpriteSourceSmokeTest` (los látigos de promoción ahora tienen 4 cuadros).
+  Sin guardar: el dueño decide los commits.
 
 ## 2026-12-16 - Los textos de la 0.11, con los proyectiles nuevos (D-065)
 

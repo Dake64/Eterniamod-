@@ -217,8 +217,12 @@ $items += @{ n='EternalAegis'; W=17; H=17; t=8; dark='14100A'; glow=@('gm','gmH'
 $Only = $env:ETERNIA_ONLY
 $lightK = 0.50; $rimK = @(0.76, 0.76); $mergeT = 10
 $made = @()
+# A shield with a design of its own in tools/weapons (D-069) is drawn by node tools/gen_weapons.js and
+# is skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($s in $items) {
   if ($Only -and -not (($Only -split ',') -contains $s.n)) { continue }
+  if ($byJs -contains $s.n) { continue }
   $tones = WTones $s.pal $lightK
   $frames = @()
   for ($f=0;$f -lt 4;$f++){

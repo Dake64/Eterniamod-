@@ -24,7 +24,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 48;
-            SetShieldDefaults(size: 42, knockback: 3.5f, value: Item.sellPrice(gold: 8), rarity: ItemRarityID.Yellow);
+            SetShieldDefaults(size: 38, knockback: 3.5f, value: Item.sellPrice(gold: 8), rarity: ItemRarityID.Yellow);
         }
 
         public override float AuraRadiusMult(Player owner) => Main.dayTime ? 1f : NightRadiusMult;

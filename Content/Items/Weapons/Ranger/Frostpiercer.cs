@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
@@ -11,13 +12,20 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // enemies solid -- superb battlefield control.
     public class Frostpiercer : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(18f, 26f);
+        public override Vector2 HeldMuzzle => new Vector2(22f, 26f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<RimeArrow>();
 
         public override bool ConvertsAmmo => true;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(32, 16, ItemRarityID.Pink, shootSpeed: 13f);
+            Item.width = 28;
+            Item.height = 52;
+        }
 
         public override void OnArrowHit(
             Projectile arrow, NPC target, Player player,

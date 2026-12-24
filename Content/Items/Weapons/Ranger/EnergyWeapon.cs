@@ -25,8 +25,21 @@ namespace Eternia.Content.Items.Weapons.Ranger
     //   JumpsFor        -- a chain bolt's leaps (ai[0]; 0 lets the bolt pick its own)
     //   ModifyBolt      -- touch each bolt as it leaves, knowing the heat it was fired at
     // Every bolt carries the heat it was fired at, in percent, in ai[2].
-    public abstract class EnergyWeapon : ModItem, IEnergyWeapon
+    public abstract class EnergyWeapon : ModItem, IEnergyWeapon, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn level in the hand, kicking on each shot and
+        // flashing at its muzzle. Each gun names its own grip and muzzle (texture pixels on frame 0, from
+        // its design in tools/weapons) and its own kick; these are only the fallback.
+        public virtual Vector2 HeldGrip => new Vector2(Item.width * 0.3f, Item.height * 0.7f);
+
+        public virtual Vector2 HeldMuzzle => new Vector2(Item.width, Item.height * 0.35f);
+
+        public virtual float HeldRecoil => 0.15f;
+
+        public virtual float HeldKickback => 4f;
+
+        public virtual bool HeldTwoHanded => false;
+
         public virtual float HeatPerShot => 6f;
 
         public int BoltsPerShot => ShotCount;

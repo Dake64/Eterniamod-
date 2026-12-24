@@ -16,8 +16,13 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Worldheart;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(156, 18, 16, ItemRarityID.Purple);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 60;
+            Item.height = 60;
+        }
 
         public override void AddRecipes()
         {

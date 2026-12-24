@@ -23,11 +23,30 @@ namespace Eternia.Content.Globals
             {
                 item.noUseGraphic = true;
             }
+
+            // A held sword strikes, draws and sounds through its HeldSwing, never by vanilla's hand.
+            if (item.ModItem is IHeldSwing)
+            {
+                item.noMelee = true;
+                item.noUseGraphic = true;
+                item.UseSound = null;
+            }
+        }
+
+        // A held sword's swing starts with its use, not its shot: queued here, spawned once the game
+        // has set this use's length (HeldSwingPlayer.PostItemCheck). A right click is the sword's own
+        // other use (the Sanguine Cleaver's charge), never a swing of the combo.
+        public override void UseAnimation(Item item, Player player)
+        {
+            if (item.ModItem is IHeldSwing && player.whoAmI == Main.myPlayer && player.altFunctionUse != 2)
+            {
+                player.GetModPlayer<HeldSwingPlayer>().Queue();
+            }
         }
 
         public override float UseSpeedMultiplier(Item item, Player player)
         {
-            if (item.ModItem is IHeldSwing swing && player.GetModPlayer<HeldSwingPlayer>().NextIsFinisher(item, swing))
+            if (item.ModItem is IHeldSwing swing && player.altFunctionUse != 2 && player.GetModPlayer<HeldSwingPlayer>().NextIsFinisher(item, swing))
             {
                 return 1f / System.Math.Max(0.1f, swing.FinisherTime);
             }

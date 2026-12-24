@@ -18,8 +18,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override int EnergyCost => 2;
         public override int Signature => CurseSignatures.Eclipse;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetCurseDefaults(7, 9, ItemRarityID.Green, 14f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 48;
+            Item.height = 48;
+        }
 
         // The sixth bolt of the stream is the black sun (the count lives on the caster).
         protected override void SpawnCurse(

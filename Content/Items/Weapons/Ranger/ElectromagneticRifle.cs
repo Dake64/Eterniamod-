@@ -11,8 +11,19 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Pre-Hardmode prototype. A hard-hitting railgun-style rifle with very high shot speed.
     // Plain gun -- no Temperature.
-    public class ElectromagneticRifle : ModItem, IOwnRound
+    public class ElectromagneticRifle : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(19f, 17f);
+
+        public Vector2 HeldMuzzle => new Vector2(62f, 11f);
+
+        public float HeldRecoil => 0.18f;
+
+        public float HeldKickback => 5.0f;
+
+        public bool HeldTwoHanded => true;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<FieldDart>();
@@ -24,8 +35,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 50;
-            Item.height = 20;
+            Item.width = 62;
+            Item.height = 26;
             Item.damage = 24;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 26;

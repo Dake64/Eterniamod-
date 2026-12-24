@@ -20,6 +20,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         public override void SetDefaults()
         {
             SetCurseDefaults(32, 30, ItemRarityID.Yellow, 9f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 56;
+            Item.height = 56;
         }
 
         protected override void SpawnCurse(

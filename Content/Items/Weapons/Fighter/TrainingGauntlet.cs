@@ -19,8 +19,8 @@ namespace Eternia.Content.Items.Weapons.Fighter
             Item.damage = 34;
             Item.DamageType = DamageClass.Melee;
 
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 36;
+            Item.height = 30;
 
             Item.useTime = 18;
             Item.useAnimation = 18;

@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -14,6 +15,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Discharge before the red.
     public class PulseSMG : EnergyWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public override Vector2 HeldGrip => new Vector2(13f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(50f, 11f);
+
+        public override float HeldRecoil => 0.1f;
+
+        public override float HeldKickback => 2.0f;
+
         public override float HeatPerShot => 2f;
 
         public override float HeatThisShot(Player player) =>
@@ -23,8 +33,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<PulseRing>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetEnergyDefaults(26, 6, ItemRarityID.LightRed, shootSpeed: 14f, knockBack: 1.5f);
+            Item.width = 50;
+            Item.height = 28;
+        }
 
         public override void AddRecipes()
         {

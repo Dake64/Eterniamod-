@@ -323,6 +323,28 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     no-Invocador no pueda lanzar las púas; que la gota de veneno brille en una cueva.
   - En todas: el dibujo nuevo a 1x en la ranura, en la mano y tirado en el suelo (con su brillo);
     en multijugador, que el otro jugador vea el tajo, el arma en la mano y el disparo grande.
+- **P1 · Todas las familias de armas de D-069, sin jugar (2026-12-17/18).** Espadas (20), escudos
+  (13), puños (13), magia (40), promoción (5), arcos (21), armas de fuego (46), látigos (18),
+  grimorios (12), estandartes (7), drones (7) y el silbato. Mirar en cada familia, con dos o tres
+  armas: el dibujo a 1x en la ranura y su animación; en la mano al usarla, hacia los dos lados y
+  apuntando arriba y abajo (que la mano agarre el mango y el disparo salga de la boca, del arco o de
+  la cabeza del bastón: si no, el número que hay que corregir es `HeldGrip`/`HeldMuzzle` de esa
+  arma); que los arcos no den fogonazo y las armas de fuego sí; que los estandartes (ahora en
+  diagonal) se vean bien en la mano; que los grimorios se vean abiertos al sostenerlos; que los
+  látigos sigan latigueando igual; tirada en el suelo con su brillo.
+  - **Bug del dueño (2026-12-19), arreglado sin jugar:** el remate de las espadas (el círculo que
+    explota de la Revenite y los de otras) "siempre sale abajo". Ahora sale delante, donde la hoja
+    cruza tu puntería (`HeldSwing.StrikePoint`). Probar: con la Revenite Cleaver, tres golpes
+    seguidos apuntando a un enemigo a tu altura; el tercero (el remate, que baja por encima de la
+    cabeza) debe dejar el círculo sobre el enemigo, no en el suelo. Igual apuntando hacia arriba y
+    hacia los dos lados. Con la Molten Gutripper, la grieta debe abrirse en el suelo delante de ti.
+- **P2 · Dudas de alcance de D-069 (para el dueño, 2026-12-18).** (1) En las familias que ya tenían
+  una FIRMA propia por arma (escudos, puños, magia, arcos, armas de fuego, látigos), su "ataque
+  propio" se dejó como esa firma; solo la muestra tiene clic derecho nuevo. ¿Quiere un clic derecho
+  nuevo en más armas? (2) Las armas de promoción de subclases sin terminar (Arcane Bard, Stunner,
+  Yoyo Master, Berserker, Virtuoso) solo se redibujaron y se animaron. (3) Los 6 bastones de bestia
+  (recuerdos desde D-053) no se redibujaron. (4) Los grimorios del Nigromante se dibujaron ABIERTOS
+  y los estandartes de la Legión pasaron de verticales a diagonales: ¿le gusta así?
 - **P2 · Las 48 armaduras redibujadas (D-067) y sus efectos (D-068), sin jugar (2026-12-16).** Mirar:
   que cada pieza siga al cuerpo en todas las poses; que el brillo (`_Glow`) quede justo encima en
   cabeza, torso, brazos, hombros, piernas y capa, también con un tinte; que en una cueva oscura

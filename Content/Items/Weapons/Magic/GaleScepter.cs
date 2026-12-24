@@ -14,8 +14,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         // Awakened (the Elementalist's infusion): twin air blades.
         public override int AwakenedShots => ElementalSignature.AwakenedGaleShots;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(19, 22, 7, ItemRarityID.Green, 14f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 48;
+            Item.height = 48;
+        }
 
         public override void AddRecipes()
         {

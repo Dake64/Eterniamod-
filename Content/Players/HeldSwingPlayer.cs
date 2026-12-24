@@ -2,13 +2,18 @@ using Terraria;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Players
 {
-    // Where a player is in a held sword's COMBO (IHeldSwing, D-069). Kept on the swinging player's
-    // own client, the only one that starts swings (Shoot); every other client learns the swing from
-    // the projectile it spawns. The combo starts over when the player stops swinging for a moment or
-    // changes sword.
+    // Where a player is in a held sword's COMBO (IHeldSwing, D-069), and the swing that starts it.
+    // Kept on the swinging player's own client, the only one that starts swings; every other client
+    // learns the swing from the projectile it spawns. The combo starts over when the player stops
+    // swinging for a moment or changes sword.
+    //
+    // A swing starts with the sword's USE, not its shot: HeldWeaponGlobalItem.UseAnimation queues it
+    // and PostItemCheck spawns it, once the game has set how long this use lasts. So a sword's thrown
+    // slash keeps its own rhythm (SlashCadencePlayer) and its own code, swing or no swing.
     public class HeldSwingPlayer : ModPlayer
     {
         // Ticks after a swing ends before the combo starts over.
@@ -17,6 +22,7 @@ namespace Eternia.Content.Players
         private int next;
         private int itemType;
         private uint resetAt;
+        private bool queued;
 
         // The swing the next use of this sword will be (0 = the first).
         public int Peek(Item item, IHeldSwing swing)
@@ -40,6 +46,29 @@ namespace Eternia.Content.Players
             itemType = item.type;
             resetAt = Main.GameUpdateCount + (uint)System.Math.Max(1, swingTicks) + ResetTicks;
             return step;
+        }
+
+        // The use animation of a held sword began (its owner's client).
+        public void Queue() => queued = true;
+
+        public override void PostItemCheck()
+        {
+            if (!queued)
+            {
+                return;
+            }
+
+            queued = false;
+            Item item = Player.HeldItem;
+
+            if (Player.whoAmI != Main.myPlayer || Player.itemAnimation <= 0 || item.ModItem is not IHeldSwing swing)
+            {
+                return;
+            }
+
+            Microsoft.Xna.Framework.Vector2 aim = Main.MouseWorld - Player.RotatedRelativePoint(Player.MountedCenter);
+            HeldSwing.Spawn(Player, Player.GetSource_ItemUse(item), item, swing, aim,
+                Player.GetWeaponDamage(item), Player.GetWeaponKnockback(item));
         }
     }
 }

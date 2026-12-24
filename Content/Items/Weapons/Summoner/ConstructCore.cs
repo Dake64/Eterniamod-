@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,10 +10,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // legionnaire. Both staves are consumed.
     public class ConstructCore : LegionStaff
     {
+        protected override Color HeldCircleColor => new Color(96, 224, 255);
+
         protected override int MinionType => ModContent.ProjectileType<ArcaneConstructMinion>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetStaffDefaults(14, 32, ItemRarityID.LightRed, mana: 12);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

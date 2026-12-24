@@ -14,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps).
     public class Autoloader : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(15f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(56f, 9f);
+
+        public override float HeldRecoil => 0.35f;
+
+        public override float HeldKickback => 7.0f;
+
+        public override bool HeldTwoHanded => true;
+
         // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
         public override int Round => ModContent.ProjectileType<AutoloaderSlug>();
 
@@ -25,8 +36,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Shotgun;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(12, 40, ItemRarityID.LightPurple, shootSpeed: 11f, knockBack: 3f);
+            Item.width = 56;
+            Item.height = 28;
+        }
 
         protected override int PelletsFor(int shot) => BulletsPerShot + (shot % ExtraEvery == 0 ? ExtraPellets : 0);
 

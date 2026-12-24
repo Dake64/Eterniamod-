@@ -11,12 +11,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int WhipProjectile =>
             ModContent.ProjectileType<SavageWhipProjectile>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             // Step 8 (tests/BeastDpsSourceSmokeTest.ps1): a combat whip hits at 0.85x-1x the vanilla
             // whip of its stage -- here the Dark Harvest (100 every 27 ticks, the Pumpkin Moon). Until
             // 2026-12-08 it was chlorophyte alone, which comes after the mechanical bosses, so at 84 it
             // ran 1.94x the Durendal it stood beside: the Ectoplasm makes it what it says, post-Plantera.
             SetWhipDefaults(80, 22, ItemRarityID.Lime, knockBack: 4.5f);
+            Item.width = 40;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {

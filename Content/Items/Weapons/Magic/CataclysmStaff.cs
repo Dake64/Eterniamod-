@@ -13,8 +13,13 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Attuned;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(190, 20, 14, ItemRarityID.Red);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 60;
+            Item.height = 60;
+        }
 
         // No recipe: dropped by the Nebula Pillar.
     }

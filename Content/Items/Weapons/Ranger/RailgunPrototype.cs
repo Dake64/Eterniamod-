@@ -11,8 +11,19 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Late pre-Hardmode prototype. Slow, brutal precision shots at very high velocity -- the
     // strongest prototype, right before the Wall of Flesh. Plain gun -- no Temperature.
-    public class RailgunPrototype : ModItem, IOwnRound
+    public class RailgunPrototype : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(19f, 17f);
+
+        public Vector2 HeldMuzzle => new Vector2(70f, 11f);
+
+        public float HeldRecoil => 0.3f;
+
+        public float HeldKickback => 8.0f;
+
+        public bool HeldTwoHanded => true;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<ProtoSlug>();
@@ -24,8 +35,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 54;
-            Item.height = 20;
+            Item.width = 70;
+            Item.height = 26;
             Item.damage = 55;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 42;

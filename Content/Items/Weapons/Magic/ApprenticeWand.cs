@@ -1,12 +1,22 @@
-﻿using Eternia.Content.Projectiles;
+﻿using Microsoft.Xna.Framework;
+using Eternia.Content.Projectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    public class ApprenticeWand : ModItem
+    public class ApprenticeWand : ModItem, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn in the hand by Projectiles.Held.HeldWeapon, it
+        // thrusts as it casts and opens a rune circle at its head (tools/weapons/MageScepters.js draws it).
+        public Vector2 HeldGrip => HeldStaff.Grip(Item, true);
+        public Vector2 HeldMuzzle => HeldStaff.Head(Item, true);
+        public bool HeldDiagonal => true;
+        public float HeldKickback => -5f;
+        public bool HeldFlash => false;
+        public Color HeldCircle(Player player) => new Color(106, 184, 255);
+
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;

@@ -12,8 +12,13 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Aftershock;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(136, 28, 12, ItemRarityID.Yellow, 11f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 56;
+            Item.height = 56;
+        }
 
         // No recipe: dropped by Golem.
     }

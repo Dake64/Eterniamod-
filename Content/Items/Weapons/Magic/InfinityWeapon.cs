@@ -25,7 +25,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     //
     // Item.damage is set by each weapon before SetInfinityDefaults, in plain sight: the arsenal
     // and balance tests read it from the file.
-    public abstract class InfinityWeapon : ModItem
+    public abstract class InfinityWeapon : ModItem, IHeldWeapon
     {
         // The signature, for the tooltip: its name and what it does.
         public abstract string SignatureName { get; }
@@ -37,6 +37,19 @@ namespace Eternia.Content.Items.Weapons.Magic
         // What the Arcane Overload's echo carries for this weapon's spells, given the
         // mechanic's share (InfinityMagePlayer.FireDrops asks, for the Overload's drops). Only the Codex changes it.
         public virtual float EchoFractionFor(Player player, float fraction) => fraction;
+
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): every weapon of the arsenal is drawn in the hand by
+        // Projectiles.Held.HeldWeapon -- a staff on the diagonal, head at the cursor; a tome level, like the
+        // Water Bolt -- thrusts forward as it casts and opens a rune circle at its head. Its own attack
+        // is its SIGNATURE. Grip and head: HeldStaff's fractions of the item's frame (its sprite's size).
+        // A staff is one SetInfinityDefaults was told is (Item.staff); the circle is mana's blue unless it says.
+        public virtual Vector2 HeldGrip => HeldStaff.Grip(Item, Item.staff[Type]);
+        public virtual Vector2 HeldMuzzle => HeldStaff.Head(Item, Item.staff[Type]);
+        public virtual bool HeldDiagonal => Item.staff[Type];
+        public virtual float HeldKickback => -5f;
+        public virtual bool HeldFlash => false;
+        protected virtual Color HeldCircleColor => new Color(90, 168, 255);
+        public Color HeldCircle(Player player) => HeldCircleColor;
 
         protected void SetInfinityDefaults(int useTime, int mana, int rare, float shootSpeed, bool staff)
         {

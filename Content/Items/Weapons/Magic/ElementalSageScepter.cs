@@ -41,10 +41,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         private const float HeadReach = 44f;
 
         // the hand on the bone shaft, the spell from the ring's core (texture pixels)
-        public Vector2 HeldGrip => new Vector2(9f, 45f);
-        public Vector2 HeldMuzzle => new Vector2(40f, 16f);
-        public bool HeldDiagonal => true;
-        public float HeldKickback => -5f;
+        // (its circle takes the colour of the spell just cast: ElementalStaff.HeldCircle)
+        public override Vector2 HeldGrip => new Vector2(9f, 45f);
+        public override Vector2 HeldMuzzle => new Vector2(40f, 16f);
 
         public override void SetStaticDefaults()
         {
@@ -120,38 +119,9 @@ namespace Eternia.Content.Items.Weapons.Magic
             return false;
         }
 
-        // The circle takes the colour of the spell just cast: the owner's bolt nearest them (every
-        // client sees the same bolts). Before the first, the staff's gold.
-        public Color HeldCircle(Player player)
-        {
-            int type = ModContent.ProjectileType<ElementalArsenalBolt>();
-            Color color = new Color(255, 230, 160);
-            float best = float.MaxValue;
-
-            for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile p = Main.projectile[i];
-
-                if (!p.active || p.owner != player.whoAmI || p.type != type)
-                {
-                    continue;
-                }
-
-                float d = Vector2.DistanceSquared(p.Center, player.Center);
-
-                if (d < best)
-                {
-                    best = d;
-                    color = ElementalAttunement.ColorOf((int)p.ai[0]);
-                }
-            }
-
-            return color;
-        }
-
         // Convergence, seen on every client: each element lights its point of the circle, a ring of
         // gold opens and the staff rings low.
-        public void HeldBigUse(Player player, Vector2 muzzle, Vector2 aim)
+        public override void HeldBigUse(Player player, Vector2 muzzle, Vector2 aim)
         {
             Vector2 side = aim.RotatedBy(MathHelper.PiOver2);
 

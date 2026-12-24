@@ -11,8 +11,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Pre-Hardmode prototype. A plain gun -- no Temperature (it is not an IEnergyWeapon).
     // A cheap first tech weapon that teaches the Energy Gunner's firing rhythm.
-    public class CoilPistol : ModItem, IOwnRound
+    public class CoilPistol : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(11f, 17f);
+
+        public Vector2 HeldMuzzle => new Vector2(42f, 9f);
+
+        public float HeldRecoil => 0.2f;
+
+        public float HeldKickback => 3.0f;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<CoilSlug>();
@@ -24,8 +33,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 20;
+            Item.width = 42;
+            Item.height = 26;
             Item.damage = 13;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 18;

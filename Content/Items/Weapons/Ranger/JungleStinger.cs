@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,6 +10,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // anything already poisoned -- superb against tanky foes.
     public class JungleStinger : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(16f, 22f);
+        public override Vector2 HeldMuzzle => new Vector2(22f, 22f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<StingerArrow>();
 
@@ -16,8 +20,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public const float PoisonBite = 0.15f;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(8, 22, ItemRarityID.Orange, shootSpeed: 12f);
+            Item.width = 26;
+            Item.height = 44;
+        }
 
         public override void ModifyArrowHit(
             Projectile arrow, NPC target, Player player, ref NPC.HitModifiers modifiers)

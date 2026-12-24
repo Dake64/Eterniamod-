@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // each half the Discharge: on one foe the whole of it, on a crowd twice the ground.
     public class EterniaReactorCannon : EnergyWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public override Vector2 HeldGrip => new Vector2(19f, 25f);
+
+        public override Vector2 HeldMuzzle => new Vector2(74f, 17f);
+
+        public override float HeldRecoil => 0.3f;
+
+        public override float HeldKickback => 8.0f;
+
+        public override bool HeldTwoHanded => true;
+
         public override float HeatPerShot => 4f;
 
         public override int DischargeRays => EnergySignatureRules.ReactorRays;
@@ -25,8 +37,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<ReactorCore>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetEnergyDefaults(117, 12, ItemRarityID.Purple, shootSpeed: 17f, knockBack: 5f);
+            Item.width = 74;
+            Item.height = 34;
+        }
 
         public override void AddRecipes()
         {

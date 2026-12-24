@@ -41,7 +41,7 @@ foreach ($n in $sample.Keys) {
     if (-not (Test-Path (Join-Path $repoRoot "tools\weapons\$n.js"))) { throw "$n has no design in tools\weapons (D-069)." }
     if (-not (Test-Path (Join-Path $repoRoot "$($sample[$n])_Glow.png"))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js." }
 }
-foreach ($g in 'gen_swords', 'gen_guns', 'gen_magic', 'gen_summon_items', 'gen_whips') {
+foreach ($g in 'gen_swords', 'gen_guns', 'gen_magic', 'gen_summon_items', 'gen_whips', 'gen_shields', 'gen_fists') {
     if ((Src "tools\$g.ps1") -notmatch '\$byJs -contains \$\w+\.n\) \{ continue \}') { throw "tools\$g.ps1 must skip the sprites a design in tools\weapons draws." }
 }
 if ((Src "tools\gen_items.ps1") -notmatch "Join-Path \`$PSScriptRoot 'weapons'") { throw "tools\gen_items.ps1 must skip the sprites a design in tools\weapons draws." }
@@ -71,6 +71,11 @@ foreach ($pin in @('ownerHitCheck = true', 'usesLocalNPCImmunity = true', 'SetCo
     if (-not $swing.Contains($pin)) { throw "HeldSwing lost '$pin'." }
 }
 if ($swing -notmatch 'if \(Projectile\.localAI\[0\] == 0f\)[\s\S]{0,700}SoundEngine\.PlaySound') { throw "The swing's sound plays once, on its first tick." }
+# The finisher's strike lands in front, where the blade crosses the aim -- not where the blade ends,
+# which is the ground (2026-12-19, the owner: the Revenite's heartbeat "siempre sale abajo").
+if ($swing -notmatch 'MathHelper\.Lerp\(from, to, Ease\(t, windup\)\) >= 0f' -or $swing -notmatch 'swing\.Finisher\(owner, Projectile, StrikePoint\(owner, reach\), baseDamage\)' -or $swing -notmatch 'StrikePoint\(Player owner, float reach\) => Hand\(owner, Aim\) \+ Aim\.ToRotationVector2\(\) \* reach') {
+    throw "The finisher's strike must land where the blade crosses the aim (StrikePoint), the moment it does."
+}
 
 foreach ($n in 'Chatterbox', 'ElementalSageScepter') {
     if ((Src "$($sample[$n]).cs") -notmatch "class $n\s*:[^{]*\bIHeldWeapon\b") { throw "$n is held by its own look (IHeldWeapon)." }
@@ -107,4 +112,176 @@ $volley = (1 + (Num $lash 'Barbs' 'ThornWhipProjectile') * (Num $lash 'BarbShare
 if ($volley -gt 1.001) { throw ("The Barb Volley deals {0:0.00} of a lash a use time; it must not outdo the left click." -f $volley) }
 if ($lash -notmatch 'Projectile\.owner != Main\.myPlayer \|\| !OwnerCanUseProjectile\(\)') { throw "Only the lash's owner throws the barbs, and only a Summoner's lash." }
 
-Write-Host ("Held weapons source smoke test passed (the D-069 sample: Both Barrels {0:0.00}x, Convergence {1:0.00}x, Barb Volley {2:0.00}x the left click)." -f ($both / $pellets), $conv, $volley)
+# --- the sword family (D-069, 2026-12-17; the owner: "si haz el commit y sigue con todas") ---------
+# Every bleed sword and both Soulforged blades went the Molten Gutripper's way: a design of its own
+# with a glow sheet, swung by hand (IHeldSwing), a frame as big as its sprite (HeldSwing reaches
+# item.width * 1.05, so a frame smaller than the drawing would cut the blade short) and a FINISHER of
+# its own -- a HeldFinisher drawn with light, no texture of its own. What the finisher adds to one foe
+# is FinisherExtra; the swords SwordDpsSourceSmokeTest measures count it there, and the four it does
+# not keep the combo's last swing no stronger a second than a plain one: FinisherDamage +
+# FinisherExtra <= FinisherTime.
+$swordFamily = [ordered]@{
+    TrainingBlade = 'Warrior\TrainingBlade|CrossCut'; SerratedIronBlade = 'Warrior\SerratedIronBlade|SawGrind'
+    SilverlightRapier = 'Warrior\SilverlightRapier|Fleche'; HuntersWarblade = 'Warrior\HuntersWarblade|GutHook'
+    CorruptorsRipper = 'Warrior\CorruptorsRipper|CursedMaw'; DreadReaver = 'Warrior\DreadReaver|Reap'
+    Thornrender = 'Warrior\Thornrender|BriarLine'; BonewardenSabre = 'Warrior\BonewardenSabre|BoneJaws'
+    ReveniteCleaver = 'Warrior\ReveniteCleaver|Heartbeat'; QuicksilverFang = 'Warrior\QuicksilverFang|MirrorCut'
+    SanguineCleaver = 'Warrior\SanguineCleaver|BloodWave'; HallowedBloodletter = 'Warrior\HallowedBloodletter|PrismStar'
+    NullsteelReaver = 'Warrior\NullsteelReaver|VoidRift'; ChlorophyteHemoblade = 'Warrior\ChlorophyteHemoblade|LeafPetal'
+    TitansGutcleaver = 'Warrior\TitansGutcleaver|RuneQuake'; CrimsonRequiem = 'Warrior\CrimsonRequiem|RequiemToll'
+    Exsanguinator = 'Warrior\Exsanguinator|SpectralNeedle'; BloodletterBlade = 'Promotion\BloodletterBlade|IaidoDash'
+    SoulforgedSabre = 'Boss\SoulforgedSabre|SoulChain'; SoulforgedGreatsaber = 'Boss\SoulforgedGreatsaber|GildedCrescent'
+}
+$unmeasured = 'ChlorophyteHemoblade', 'TitansGutcleaver', 'CrimsonRequiem', 'Exsanguinator'
+$finisherBase = Src "Content\Projectiles\Held\HeldFinisher.cs"
+foreach ($pin in @('public abstract class HeldFinisher : ModProjectile', 'Projectile.usesLocalNPCImmunity = true;', 'public sealed override void AI()', 'if (!Main.dedServ)')) {
+    if (-not $finisherBase.Contains($pin)) { throw "HeldFinisher lost '$pin': a finisher hits once per cooldown and draws its look on clients only." }
+}
+foreach ($n in $swordFamily.Keys) {
+    $rel, $fin = $swordFamily[$n] -split '\|'
+    $path = "Content\Items\Weapons\$rel"
+    if (-not (Test-Path (Join-Path $repoRoot "tools\weapons\$n.js"))) { throw "$n has no design in tools\weapons (D-069)." }
+    if (-not (Test-Path (Join-Path $repoRoot "$path`_Glow.png"))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js." }
+    $c = Src "$path.cs"
+    if ($c -notmatch "class $n\s*:[^{]*\bIHeldSwing\b") { throw "$n is swung by hand (IHeldSwing)." }
+    if ($c -notmatch "HeldFinisher\.Spawn<$fin>\(") { throw "$n's finisher is its own: $fin." }
+    $f = Src "Content\Projectiles\Warrior\Finishers\$fin.cs"
+    if ($f -notmatch "class $fin\s*:\s*HeldFinisher\b") { throw "$fin is a HeldFinisher." }
+    $img = [System.Drawing.Image]::FromFile((Join-Path $repoRoot "$path.png")); $w = $img.Width; $img.Dispose()
+    if ($c -notmatch "Item\.width = $w;") { throw "$n's frame must be its sprite's width ($w): HeldSwing reaches item.width * 1.05." }
+    $fx = Num $c 'FinisherExtra' $n
+    if ($unmeasured -contains $n) {
+        $fd = [double][regex]::Match($c, 'FinisherDamage => ([0-9.]+)f;').Groups[1].Value
+        $ft = [double][regex]::Match($c, 'FinisherTime => ([0-9.]+)f;').Groups[1].Value
+        if ($fd + $fx -gt $ft + 0.001) { throw "$n's finisher swing ($fd + $fx) outdoes the time it takes ($ft): the combo must stay DPS-neutral where SwordDpsSourceSmokeTest does not measure it." }
+    }
+}
+# --- the shields (D-069, 2026-12-17) ----------------------------------------------------------------
+# Every Guardian shield has a design of its own with a glow sheet and is HELD UP by its own look:
+# ShieldWeapon is an IHeldWeapon with HeldShield, so HeldWeapon draws it raised, face on, leaning toward
+# the cursor (never turning with it), flashing nothing, its frame square and its sprite's own (it is
+# held by its middle), and it pushes out each time a pulse lands -- HeldWeapon.Brace, called where the
+# aura's pulse flash starts, on every client. The aura gives up the held-projectile slot to it. Each
+# shield's own attack is its SIGNATURE, already its own (Temper, Splinters, Eruption...).
+$shieldBase = Src "Content\Items\Weapons\Guardian\ShieldWeapon.cs"
+if ($shieldBase -notmatch 'class ShieldWeapon\s*:[^{]*\bIHeldWeapon\b') { throw "Every shield is held up by its own look (ShieldWeapon : IHeldWeapon)." }
+foreach ($pin in @('public bool HeldShield => true;', 'public Vector2 HeldGrip => new Vector2(Item.width / 2f, Item.height / 2f);')) {
+    if (-not $shieldBase.Contains($pin)) { throw "ShieldWeapon lost '$pin'." }
+}
+if ((Src "Content\Items\IHeldWeapon.cs") -notmatch 'bool HeldFlash => !HeldDiagonal && !HeldShield;') { throw "A shield (and a staff) flashes nothing at its muzzle (IHeldWeapon.HeldFlash)." }
+foreach ($pin in @('private static bool Flashes(IHeldWeapon held) => held.HeldFlash;', 'public static void Brace(Player player)', 'held.HeldShield ? Lean(owner) : AimOf(owner)')) {
+    if (-not $held.Contains($pin)) { throw "HeldWeapon lost '$pin': a shield is raised, leans, flashes nothing and braces on a pulse." }
+}
+$aura = Src "Content\Projectiles\Guardian\DefensiveAuraProjectile.cs"
+if ($aura -notmatch 'if \(owner\.HeldItem\?\.ModItem is not IHeldWeapon\)\s*\{\s*owner\.heldProj = Projectile\.whoAmI;') { throw "The aura gives the held-projectile slot to a shield that draws itself." }
+if (([regex]::Matches($aura, 'Projectile\.localAI\[1\] = FlashTicks;\s*(Projectile\.ai\[2\]\+\+;\s*Projectile\.netUpdate = true;\s*)?Projectiles\.Held\.HeldWeapon\.Brace\(owner\);')).Count -lt 2) { throw "The shield braces wherever the aura's pulse flash starts: the owner's pulse and another player's." }
+foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Guardian") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
+    $n = $png.BaseName
+    if (-not (Test-Path (Join-Path $repoRoot "tools\weapons\$n.js"))) { throw "$n has no design in tools\weapons (D-069)." }
+    if (-not (Test-Path ($png.FullName -replace '\.png$', '_Glow.png'))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js." }
+    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $h = $img.Height; $img.Dispose()
+    if ($h % $w -ne 0) { throw "$n's frames must be square (it is held by its middle): $w x $h." }
+    if ((Src "Content\Items\Weapons\Guardian\$n.cs") -notmatch "SetShieldDefaults\(size: $w,") { throw "$n's frame must be its sprite's width ($w): it is held by its middle." }
+}
+# --- the fists (D-069, 2026-12-17) ------------------------------------------------------------------
+# Every Fighter fist is drawn by tools/weapons/Fists.js (one build, each gauntlet its own material,
+# details and life) with a glow sheet, and WORN by its own look: IFistWeapon is an IHeldWeapon, so
+# HeldWeapon draws the gauntlet on the hand and drives it forward on every punch (a negative
+# kickback), flashing nothing. Its frame is the item's size: the grip sits at the cuff's end, the
+# muzzle at the knuckles. Each fist's own attack is its SIGNATURE (Through, Flurry, Heat...).
+$fist = Src "Content\Items\IFistWeapon.cs"
+if ($fist -notmatch 'interface IFistWeapon\s*:\s*IHeldWeapon\b') { throw "Every fist is worn by its own look (IFistWeapon : IHeldWeapon)." }
+foreach ($pin in @('bool IHeldWeapon.HeldFlash => false;', 'float IHeldWeapon.HeldKickback => -7f;')) {
+    if (-not $fist.Contains($pin)) { throw "IFistWeapon lost '$pin': a fist thrusts and flashes nothing." }
+}
+$fistDesign = Src "tools\weapons\Fists.js"
+foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Fighter") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$|_Punch\.png$' }) {
+    $n = $png.BaseName
+    if ($fistDesign -notmatch "path: `"Content/Items/Weapons/Fighter/$n`"") { throw "$n has no design in tools\weapons\Fists.js (D-069)." }
+    if (-not (Test-Path ($png.FullName -replace '\.png$', '_Glow.png'))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js --only Fists." }
+    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+    $c = Src "Content\Items\Weapons\Fighter\$n.cs"
+    if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh): HeldWeapon holds it at the cuff's end." }
+}
+# --- the magic weapons (D-069, 2026-12-17) ----------------------------------------------------------
+# Every Mage weapon is drawn by a design in tools/weapons (the three arsenals and the Mage's own three)
+# with a glow sheet, and HELD by its own look: the three arsenal bases are IHeldWeapons, a staff on the
+# diagonal, a tome level, grip and head at HeldStaff's fractions of the item's frame -- which is why each
+# weapon's Item.width/height is its sprite's frame -- thrusting as it casts, flashing nothing, a rune
+# circle at its head in its own colour. Each one's own attack is its SIGNATURE.
+foreach ($b in 'ElementalStaff', 'CurseWeapon', 'InfinityWeapon') {
+    $c = Src "Content\Items\Weapons\Magic\$b.cs"
+    if ($c -notmatch "class $b\s*:[^{]*\bIHeldWeapon\b") { throw "Every $b is held by its own look (IHeldWeapon)." }
+    foreach ($pin in @('HeldStaff.Grip(Item, ', 'HeldStaff.Head(Item, ', 'public virtual bool HeldFlash => false;', 'public virtual float HeldKickback => -5f;')) {
+        if (-not $c.Contains($pin)) { throw "$b lost '$pin': a magic weapon is held at HeldStaff's fractions, thrusts and flashes nothing." }
+    }
+}
+$magicDesigns = (Get-ChildItem (Join-Path $repoRoot "tools\weapons") -Filter *.js | ForEach-Object { Get-Content -Raw $_.FullName }) -join "`n"
+foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Magic") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
+    $n = $png.BaseName
+    if ($magicDesigns -notmatch "path: `"Content/Items/Weapons/Magic/$n`"") { throw "$n has no design in tools\weapons (D-069)." }
+    if (-not (Test-Path ($png.FullName -replace '\.png$', '_Glow.png'))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js." }
+    $c = Src "Content\Items\Weapons\Magic\$n.cs"
+    if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
+    if ($n -eq 'ElementalSageScepter') { continue }   # its grip and head are its own numbers
+    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+    if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh): HeldStaff places the grip and the head by it." }
+}
+# --- the Ranger's bows and guns (D-069, 2026-12-17) -------------------------------------------------
+# Every bow, crossbow and gun -- the Archer's, the Gunslinger's, the Energy Gunner's and the lab's, and
+# the Ranger promotions -- is drawn by a design in tools/weapons (RangerBows, GunslingerGuns,
+# EnergyGuns, LabGuns, Chatterbox) and HELD by its own look: the three bases are IHeldWeapons whose
+# virtual grip and muzzle each weapon overrides with its design's numbers (texture pixels on frame 0),
+# so each weapon's Item.width/height is its sprite's frame. A bow draws back and flashes nothing; a gun
+# kicks and flashes at its muzzle. Each one's own attack is its SIGNATURE (Hunt, weak points, heat).
+foreach ($b in 'ArcherBow', 'GunnerGun', 'EnergyWeapon') {
+    $c = Src "Content\Items\Weapons\Ranger\$b.cs"
+    if ($c -notmatch "class $b\s*:[^{]*\bIHeldWeapon\b") { throw "Every $b is held by its own look (IHeldWeapon)." }
+    foreach ($pin in @('public virtual Vector2 HeldGrip =>', 'public virtual Vector2 HeldMuzzle =>', 'public virtual float HeldKickback =>')) {
+        if (-not $c.Contains($pin)) { throw "$b lost '$pin': each weapon overrides its own grip, muzzle and kick." }
+    }
+}
+if ((Src "Content\Items\Weapons\Ranger\ArcherBow.cs") -notmatch 'public virtual bool HeldFlash => false;') { throw "A bow flashes nothing at its muzzle." }
+foreach ($dir in 'Ranger', 'Promotion') {
+    foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\$dir") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
+        $n = $png.BaseName
+        $designed = $magicDesigns -match "path: `"Content/Items/Weapons/$dir/$n`""
+        if ($dir -eq 'Promotion' -and -not $designed) { continue }   # the other classes' promotions have their own sections
+        if (-not $designed) { throw "$n has no design in tools\weapons (D-069)." }
+        $c = Src "Content\Items\Weapons\$dir\$n.cs"
+        if ($dir -eq 'Promotion' -and $c -notmatch '\bIHeldWeapon\b') { continue }   # a promotion of another family (a mace, a yoyo) keeps vanilla's use
+        if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|IHeldSwing|ArcherBow|GunnerGun|EnergyWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
+        if ($c -notmatch 'HeldGrip' -and $c -notmatch 'class \w+\s*:\s*\w*(Staff|Weapon)\b') { throw "$n names its own grip and muzzle (from its design)." }
+        $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+        if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh): its grip and muzzle are placed on it." }
+    }
+}
+# --- the Summoner's whips, grimoires, standards and drones (D-069, 2026-12-17) -----------------------
+# Every whip (and the three promotion whips), every Grimoire, legion standard and drone kit and the
+# Tamer's Whistle is drawn by a design in tools/weapons with its frame as the item's size. A whip is
+# swung by vanilla's whip (its lash keeps its own sheet, gen_whips.ps1); the books, the standards and
+# the drones are HELD by their own look: a Grimoire open and level, a standard on the diagonal like a
+# staff (drawn that way now), a drone level, nose to the cursor; none flashes. The six beast staves are
+# keepsakes since D-053 (they summon nothing) and keep their old drawing.
+foreach ($b in 'SpecializedGrimoire', 'LegionStaff', 'DroneKit') {
+    $c = Src "Content\Items\Weapons\Summoner\$b.cs"
+    if ($c -notmatch "class $b\s*:[^{]*\bIHeldWeapon\b") { throw "Every $b is held by its own look (IHeldWeapon)." }
+    if (-not $c.Contains('public virtual bool HeldFlash => false;')) { throw "A $b flashes nothing at its muzzle." }
+}
+foreach ($pin in @('HeldStaff.Grip(Item, true)', 'HeldStaff.Head(Item, true)', 'public bool HeldDiagonal => true;')) {
+    if (-not (Src "Content\Items\Weapons\Summoner\LegionStaff.cs").Contains($pin)) { throw "A legion standard is held as a staff on the diagonal: LegionStaff lost '$pin'." }
+}
+foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Summoner") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
+    $n = $png.BaseName
+    $c = Src "Content\Items\Weapons\Summoner\$n.cs"
+    if ($c -match "class $n\s*:\s*BeastStaff\b") { continue }
+    if ($magicDesigns -notmatch "path: `"Content/Items/Weapons/Summoner/$n`"") { throw "$n has no design in tools\weapons (D-069)." }
+    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+    if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh)." }
+    if ($c -match "class $n\s*:[^{]*\b(SpecializedGrimoire|LegionStaff|DroneKit)\b" -or $n -eq 'BeginnerNecromancyBook') {
+        if ($c -notmatch '\bIHeldWeapon\b' -and $c -notmatch ':\s*(SpecializedGrimoire|LegionStaff|DroneKit)\b') { throw "$n is held by its own look (IHeldWeapon)." }
+    }
+}
+if ((Src "Content\Items\Weapons\Summoner\BeginnerNecromancyBook.cs") -notmatch 'class BeginnerNecromancyBook\s*:[^{]*\bIHeldWeapon\b') { throw "The Beginner's book is held open like the Grimoires (IHeldWeapon)." }
+if ((Src "tools\gen_whips.ps1") -notmatch '\$byJs -contains \$ic\.n\) \{ continue \}') { throw "tools\gen_whips.ps1 must skip the promotion whip icons tools\weapons\SummonerWhips.js draws." }
+Write-Host ("Held weapons source smoke test passed (the D-069 sample, the $($swordFamily.Count) swords, the shields, the fists, the magic weapons, the Ranger's bows and guns and the Summoner's whips, books, standards and drones: Both Barrels {0:0.00}x, Convergence {1:0.00}x, Barb Volley {2:0.00}x the left click)." -f ($both / $pellets), $conv, $volley)

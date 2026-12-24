@@ -10,8 +10,19 @@ using Eternia.Content.Projectiles.Ranger.Guns;
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // Late pre-Hardmode prototype. Fast, accurate photon shots. Plain gun -- no Temperature.
-    public class ExperimentalPhotonRifle : ModItem, IOwnRound
+    public class ExperimentalPhotonRifle : ModItem, IOwnRound, IHeldWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/LabGuns.js.
+        public Vector2 HeldGrip => new Vector2(19f, 17f);
+
+        public Vector2 HeldMuzzle => new Vector2(64f, 11f);
+
+        public float HeldRecoil => 0.15f;
+
+        public float HeldKickback => 4.0f;
+
+        public bool HeldTwoHanded => true;
+
         // Its own round (D-065): a tech prototype, it converts its ammo -- the ammo adds only its
         // damage, knockback and speed.
         public int Round => ModContent.ProjectileType<PhotonBead>();
@@ -23,8 +34,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 48;
-            Item.height = 18;
+            Item.width = 64;
+            Item.height = 26;
             Item.damage = 26;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 15;

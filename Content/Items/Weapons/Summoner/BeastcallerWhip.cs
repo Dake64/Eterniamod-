@@ -19,11 +19,15 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override LocalizedText Tooltip =>
             base.Tooltip.WithFormatArgs(TamingRules.WhipHealPercent(Type));
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             // Step 8 (tests/BeastDpsSourceSmokeTest.ps1): a tamer whip hits at 0.70x-0.85x the vanilla
             // whip of its stage -- here the Cool Whip (45 every 30 ticks), Mythril's rung. It was 52,
             // 1.33x the Cool Whip and past the Durendal of the next stage, for a whip that heals.
             SetWhipDefaults(32, 26, ItemRarityID.LightPurple);
+            Item.width = 40;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {

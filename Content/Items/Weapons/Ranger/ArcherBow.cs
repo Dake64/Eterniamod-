@@ -27,8 +27,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // second -- its damage plus the arrow's, what its signature adds on one foe -- sits between
     // 0.85x and 1x the vanilla bow of its stage, the Tsunami's five arrows and the Phantasm's four
     // counted. They ran from 0.5x (Temple Judgement) to 2.4x (the Falcon Bow).
-    public abstract class ArcherBow : ModItem, IOwnRound
+    public abstract class ArcherBow : ModItem, IOwnRound, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn in the hand by Projectiles.Held.HeldWeapon, upright,
+        // turned toward the cursor, rocking back a little as it looses; no flash (a bow is no gun). Its own
+        // attack is its SIGNATURE. Each bow says where its grip and its arrow rest are, in texture pixels of
+        // its frame (tools/weapons/RangerBows.js draws it; Item.width/height are the frame's).
+        public virtual Vector2 HeldGrip => new Vector2(Item.width / 2f, Item.height / 2f);
+        public virtual Vector2 HeldMuzzle => new Vector2(Item.width * 0.75f, Item.height / 2f);
+        public virtual float HeldKickback => 3f;
+        public virtual bool HeldFlash => false;
+
         // D-065: every bow fires its own arrow (Content/Projectiles/Ranger/Bows). A bow whose
         // signature IS its arrow (fire, frost, a stinger, ichor, blood, the dragon, the eclipse, the
         // sun, the stars) converts any arrow into it: the ammo adds its damage, knockback and speed.

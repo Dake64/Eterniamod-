@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the red line its shots hit 25% harder.
     public class FusionRifle : EnergyWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public override Vector2 HeldGrip => new Vector2(19f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(68f, 11f);
+
+        public override float HeldRecoil => 0.18f;
+
+        public override float HeldKickback => 5.0f;
+
+        public override bool HeldTwoHanded => true;
+
         public override float HeatPerShot => 3.7f * EnergySignatureRules.FusionHeat;
 
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
@@ -31,8 +43,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<FusionSlug>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetEnergyDefaults(60, 11, ItemRarityID.Yellow, shootSpeed: 16f);
+            Item.width = 68;
+            Item.height = 28;
+        }
 
         public override void AddRecipes()
         {

@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -6,12 +7,18 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // War: harder-hitting undead, at the cost of the Necromancer's own defense.
     public class WarGrimoire : SpecializedGrimoire
     {
+        protected override Color HeldCircleColor => new Color(240, 240, 255);
+
         public override float SummonDamageMult => 1.25f;
         public override int DefenseDelta => -8;
         protected override string StyleLine => "War: +25% undead damage, -8 defense";
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGrimoireDefaults(26, ItemRarityID.Green);
+            Item.width = 34;
+            Item.height = 36;
+        }
 
         public override void AddRecipes()
         {

@@ -31,6 +31,7 @@ namespace Eternia.Content.Projectiles.Held
     {
         private const int FlashFrames = 3;
         private const float HandReach = 6f;
+        private const float ShieldLean = 0.35f;
 
         private static Asset<Texture2D> runeCircle;
 
@@ -83,6 +84,24 @@ namespace Eternia.Content.Projectiles.Held
             return made >= 0 && made < Main.maxProjectiles ? Main.projectile[made] : null;
         }
 
+        // A shield's aura pulsed and landed: the shield pushes out. Called on every client where the
+        // aura's pulse flash starts (DefensiveAuraProjectile), so it needs nothing sent.
+        public static void Brace(Player player)
+        {
+            int type = ModContent.ProjectileType<HeldWeapon>();
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile p = Main.projectile[i];
+
+                if (p.active && p.owner == player.whoAmI && p.type == type && p.ModProjectile is HeldWeapon held)
+                {
+                    held.kick = 1f;
+                    return;
+                }
+            }
+        }
+
         // Its owner made a BIG use (a right-click attack): every client will see it once.
         public static void MarkBig(Player player, Item item)
         {
@@ -127,12 +146,12 @@ namespace Eternia.Content.Projectiles.Held
             {
                 kick = 1f;
                 big = false;
-                flash = held.HeldDiagonal ? 0 : FlashFrames * 2;
+                flash = Flashes(held) ? FlashFrames * 2 : 0;
             }
 
             lastAnimation = owner.itemAnimation;
 
-            float aim = AimOf(owner);
+            float aim = held.HeldShield ? Lean(owner) : AimOf(owner);
             Vector2 forward = aim.ToRotationVector2();
 
             // a big use was made: this use is the big one
@@ -141,7 +160,7 @@ namespace Eternia.Content.Projectiles.Held
                 bigSeen = (int)Projectile.ai[1];
                 big = true;
                 kick = 1.4f;
-                flash = held.HeldDiagonal ? 0 : FlashFrames * 2;
+                flash = Flashes(held) ? FlashFrames * 2 : 0;
 
                 if (!Main.dedServ)
                 {
@@ -176,8 +195,18 @@ namespace Eternia.Content.Projectiles.Held
             }
         }
 
+        // A gun flashes at its muzzle on each shot (IHeldWeapon.HeldFlash).
+        private static bool Flashes(IHeldWeapon held) => held.HeldFlash;
+
+        // A shield faces the way its bearer does, leaning toward the cursor by ShieldLean at most.
+        private static float Lean(Player owner)
+        {
+            float facing = owner.direction > 0 ? 0f : MathHelper.Pi;
+            return facing + MathHelper.Clamp(MathHelper.WrapAngle(AimOf(owner) - facing), -ShieldLean, ShieldLean);
+        }
+
         // A staff points its head at the cursor (its sprite lies on the diagonal); a gun its barrel,
-        // kicked up by the shot.
+        // kicked up by the shot; a shield stands upright and only leans.
         private static float Rotation(Player owner, IHeldWeapon held, float aim)
         {
             if (held.HeldDiagonal)
@@ -185,12 +214,17 @@ namespace Eternia.Content.Projectiles.Held
                 return aim + (owner.direction > 0 ? MathHelper.PiOver4 : MathHelper.PiOver4 * 3f);
             }
 
+            if (held.HeldShield)
+            {
+                return MathHelper.WrapAngle(aim - (owner.direction > 0 ? 0f : MathHelper.Pi));
+            }
+
             return aim;
         }
 
         private static SpriteEffects Effects(Player owner, IHeldWeapon held) =>
             owner.direction > 0 ? SpriteEffects.None
-            : held.HeldDiagonal ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipVertically;
+            : held.HeldDiagonal || held.HeldShield ? SpriteEffects.FlipHorizontally : SpriteEffects.FlipVertically;
 
         private float Recoil(Player owner, IHeldWeapon held) => held.HeldDiagonal ? 0f : -owner.direction * kick * held.HeldRecoil;
 

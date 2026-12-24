@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
@@ -11,13 +12,20 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the shot hit harder -- devastating in dense events.
     public class EclipseRecurve : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(20f, 28f);
+        public override Vector2 HeldMuzzle => new Vector2(26f, 28f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<EclipseArrow>();
 
         public override bool ConvertsAmmo => true;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(145, 13, ItemRarityID.Yellow, shootSpeed: 14f);
+            Item.width = 36;
+            Item.height = 56;
+        }
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

@@ -15,8 +15,25 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // OBTENTION: the Advanced Summoner neither tames (Beast Tamer) nor assembles parts (Tech
     // Summoner) -- it FUSES its own summons. Only the Wisp Lantern is crafted from raw materials;
     // every stronger legionnaire is fused FROM the staves you already own, which are consumed.
-    public abstract class LegionStaff : ModItem
+    public abstract class LegionStaff : ModItem, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): a standard is a staff -- held on the diagonal (it is drawn
+        // that way, tools/weapons/LegionStandards.js), grip and head at HeldStaff's fractions of its frame,
+        // thrust as it calls, flashing nothing, a rune circle at its head in its legionnaire's colour.
+        public virtual Vector2 HeldGrip => HeldStaff.Grip(Item, true);
+
+        public virtual Vector2 HeldMuzzle => HeldStaff.Head(Item, true);
+
+        public bool HeldDiagonal => true;
+
+        public virtual bool HeldFlash => false;
+
+        public virtual float HeldKickback => -4f;
+
+        protected virtual Color HeldCircleColor => new Color(150, 220, 255);
+
+        public Color HeldCircle(Player player) => HeldCircleColor;
+
         protected abstract int MinionType { get; }
 
         protected void SetStaffDefaults(int damage, int useTime, int rare, int mana = 10)

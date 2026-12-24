@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // knocks back twice as hard and pierces twice as many.
     public class RailgunMkII : EnergyWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public override Vector2 HeldGrip => new Vector2(19f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(76f, 13f);
+
+        public override float HeldRecoil => 0.3f;
+
+        public override float HeldKickback => 8.0f;
+
+        public override bool HeldTwoHanded => true;
+
         public override float HeatPerShot => 13f;
 
         protected override void ModifyBolt(Projectile bolt, float heatPercent)
@@ -31,8 +43,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<RailSlug>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetEnergyDefaults(130, 30, ItemRarityID.LightPurple, shootSpeed: 19f, knockBack: 6f);
+            Item.width = 76;
+            Item.height = 28;
+        }
 
         public override void AddRecipes()
         {

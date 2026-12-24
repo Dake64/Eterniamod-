@@ -15,8 +15,16 @@ namespace Eternia.Content.Items.Weapons.Promotion
     // its own look -- since 2026-09-25: until then it fired the Elementalist's fire bolt, which only
     // burns for an Elementalist, so in the Infinity Mage's hands it was a fireball that did nothing
     // a fireball does.
-    public class InfinityTome : SubclassLockedItem
+    public class InfinityTome : SubclassLockedItem, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): a tome, held level like the Water Bolt, thrusting as it
+        // casts, a rune circle in mana's blue at its fore-edge (tools/weapons/Promotion.js draws it).
+        public Vector2 HeldGrip => HeldStaff.Grip(Item, false);
+        public Vector2 HeldMuzzle => HeldStaff.Head(Item, false);
+        public float HeldKickback => -5f;
+        public bool HeldFlash => false;
+        public Color HeldCircle(Player player) => new Color(90, 168, 255);
+
         protected override string RequiredSubclass => "Infinity Mage";
 
         // Its own book (the lemniscate on blue, tools/gen_items.ps1); it borrowed the Cursed
@@ -27,7 +35,7 @@ namespace Eternia.Content.Items.Weapons.Promotion
         public override void SetDefaults()
         {
             Item.width = 32;
-            Item.height = 32;
+            Item.height = 34;
             Item.damage = 26;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 8;

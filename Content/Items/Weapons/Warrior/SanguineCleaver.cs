@@ -6,6 +6,8 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Warrior;
+using Eternia.Content.Projectiles.Held;
+using Eternia.Content.Projectiles.Warrior.Finishers;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
@@ -13,8 +15,24 @@ namespace Eternia.Content.Items.Weapons.Warrior
     // per-hit damage but a low bleed chance. Left click is the normal wide crescent; RIGHT click
     // CHANNELS a blood charge (SanguineCharge) that releases one brutal, scaled guillotine cut --
     // the "guillotine of blood" its name promises. Big blows and Crimson Trail banking.
-    public class SanguineCleaver : ModItem, IBleedWeapon
+    public class SanguineCleaver : ModItem, IBleedWeapon, IHeldSwing
     {
+        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
+        // BLOOD WAVE, a wave of blood rolling on along the floor.
+        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
+        // FinisherTime, FinisherExtra).
+        public float FinisherDamage => 1.3f;
+
+        public float FinisherTime => 1.4f;
+
+        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
+        public const float FinisherExtra = 0.45f;
+
+        public Color SwingColor => new Color(235, 40, 55);
+
+        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
+            HeldFinisher.Spawn<BloodWave>(player, swing, point, (int)(damage * FinisherExtra + 0.5f));
+
         public int BleedChance => 10;
 
         public Color SlashColor => new Color(115, 18, 24);
@@ -25,8 +43,9 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            Item.width = 50;
-            Item.height = 50;
+            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            Item.width = 80;
+            Item.height = 80;
             Item.damage = 48;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 30;
@@ -52,12 +71,14 @@ namespace Eternia.Content.Items.Weapons.Warrior
                 Item.channel = true;
                 Item.useStyle = ItemUseStyleID.Shoot;
                 Item.UseSound = null; // the charge/release has its own feel; no swing sound
+                Item.noUseGraphic = false; // held out while it charges (no HeldSwing on the right click)
             }
             else
             {
                 Item.channel = false;
                 Item.useStyle = ItemUseStyleID.Swing;
-                Item.UseSound = SoundID.Item1;
+                Item.UseSound = null;      // the left click is a held swing (D-069): HeldSwing sounds and draws it
+                Item.noUseGraphic = true;
             }
 
             return true;

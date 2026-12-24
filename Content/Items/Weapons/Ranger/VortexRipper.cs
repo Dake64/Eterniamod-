@@ -15,6 +15,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // pillars' gun now.
     public class VortexRipper : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(21f, 21f);
+
+        public override Vector2 HeldMuzzle => new Vector2(70f, 13f);
+
+        public override float HeldRecoil => 0.15f;
+
+        public override float HeldKickback => 4.0f;
+
+        public override bool HeldTwoHanded => true;
+
         // Its own round (D-065); it converts its ammo: its signature is its round.
         public override int Round => ModContent.ProjectileType<VortexLance>();
 
@@ -24,8 +35,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Rifle;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(180, 18, ItemRarityID.Cyan, shootSpeed: 15f, knockBack: 4f);
+            Item.width = 70;
+            Item.height = 30;
+        }
 
         protected override void ModifyBullet(Projectile bullet)
         {

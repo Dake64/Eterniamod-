@@ -85,7 +85,12 @@ namespace Eternia.Content.Projectiles.Guardian
 
             // Keep the shield "in use" so the channel does not drop between use cycles,
             // and stick the aura to the wielder.
-            owner.heldProj = Projectile.whoAmI;
+            // (A shield that draws itself in the hand -- IHeldWeapon, D-069 -- keeps that slot for its
+            // held look; the aura is drawn with the other projectiles then.)
+            if (owner.HeldItem?.ModItem is not IHeldWeapon)
+            {
+                owner.heldProj = Projectile.whoAmI;
+            }
             owner.itemTime = 2;
             owner.itemAnimation = 2;
 
@@ -121,6 +126,7 @@ namespace Eternia.Content.Projectiles.Guardian
             {
                 Projectile.localAI[2] = Projectile.ai[2];
                 Projectile.localAI[1] = FlashTicks;
+                Projectiles.Held.HeldWeapon.Brace(owner);
 
                 SoundEngine.PlaySound(
                     SoundID.DD2_WitherBeastAuraPulse with { Volume = 0.3f, Pitch = guardian.IsActiveGuardian() ? 0.2f : 0f },
@@ -228,6 +234,7 @@ namespace Eternia.Content.Projectiles.Guardian
             Projectile.localAI[1] = FlashTicks;
             Projectile.ai[2]++;
             Projectile.netUpdate = true;
+            Projectiles.Held.HeldWeapon.Brace(owner);
 
             SoundEngine.PlaySound(
                 SoundID.DD2_WitherBeastAuraPulse with { Volume = 0.3f, Pitch = guardian.IsActiveGuardian() ? 0.2f : 0f },

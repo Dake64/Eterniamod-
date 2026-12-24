@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,10 +10,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // strikes electrify. Both staves are consumed.
     public class SentinelBeacon : LegionStaff
     {
+        protected override Color HeldCircleColor => new Color(160, 224, 255);
+
         protected override int MinionType => ModContent.ProjectileType<ArcSentinelMinion>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetStaffDefaults(28, 30, ItemRarityID.Pink, mana: 14);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

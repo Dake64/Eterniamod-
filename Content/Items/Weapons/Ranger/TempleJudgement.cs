@@ -11,13 +11,20 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // release an energy shockwave on impact -- built for crowds.
     public class TempleJudgement : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(16f, 28f);
+        public override Vector2 HeldMuzzle => new Vector2(22f, 28f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<JudgementArrow>();
 
         public override bool ConvertsAmmo => true;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(174, 15, ItemRarityID.Lime, shootSpeed: 14f);
+            Item.width = 30;
+            Item.height = 56;
+        }
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

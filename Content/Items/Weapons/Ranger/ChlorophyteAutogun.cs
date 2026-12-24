@@ -14,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Megashark (GunDps; the spores are a status, not counted).
     public class ChlorophyteAutogun : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(21f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(66f, 11f);
+
+        public override float HeldRecoil => 0.12f;
+
+        public override float HeldKickback => 3.0f;
+
+        public override bool HeldTwoHanded => true;
+
         // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
         public override int Round => ModContent.ProjectileType<SporeRound>();
 
@@ -22,8 +33,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Rifle;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(86, 20, ItemRarityID.Lime, shootSpeed: 16f, knockBack: 4f);
+            Item.width = 66;
+            Item.height = 28;
+        }
 
         public override void OnWeakPoint(Player player, NPC target, WeakVerb verb)
         {

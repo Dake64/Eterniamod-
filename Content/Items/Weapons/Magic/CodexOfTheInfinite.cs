@@ -27,6 +27,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.damage = 71;
             SetInfinityDefaults(useTime: 22, mana: 32, rare: ItemRarityID.Red, shootSpeed: 14f, staff: false);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 34;
+            Item.height = 36;
         }
 
         // PERPETUAL: the echo is the whole spell.

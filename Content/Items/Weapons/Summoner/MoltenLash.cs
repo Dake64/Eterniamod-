@@ -11,8 +11,12 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int WhipProjectile =>
             ModContent.ProjectileType<MoltenWhipProjectile>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetWhipDefaults(40, 24, ItemRarityID.LightRed, knockBack: 4f);
+            Item.width = 40;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {

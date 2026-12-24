@@ -43,11 +43,11 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override GunFamily Family => GunFamily.Shotgun;
 
         // the hand on the wrist of the stock, the shots from the beast's jaws (texture pixels)
-        public Vector2 HeldGrip => new Vector2(11f, 17f);
-        public Vector2 HeldMuzzle => new Vector2(48f, 11f);
-        public float HeldRecoil => 0.35f;
-        public float HeldKickback => 6f;
-        public bool HeldTwoHanded => true;
+        public override Vector2 HeldGrip => new Vector2(11f, 17f);
+        public override Vector2 HeldMuzzle => new Vector2(48f, 11f);
+        public override float HeldRecoil => 0.35f;
+        public override float HeldKickback => 6f;
+        public override bool HeldTwoHanded => true;
 
         public override void SetStaticDefaults()
         {
@@ -57,6 +57,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void SetDefaults()
         {
             SetGunDefaults(9, 45, ItemRarityID.Green, shootSpeed: 10f, knockBack: 3.5f);
+            Item.width = 52;
+            Item.height = 28;
             Item.UseSound = SoundID.Item36 with { Volume = 0.8f, PitchVariance = 0.12f };
         }
 

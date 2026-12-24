@@ -14,6 +14,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // the Megashark (GunDps).
     public class Suppressor : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(11f, 19f);
+
+        public override Vector2 HeldMuzzle => new Vector2(56f, 9f);
+
+        public override float HeldRecoil => 0.2f;
+
+        public override float HeldKickback => 3.0f;
+
         // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
         public override int Round => ModContent.ProjectileType<SuppressorRound>();
 
@@ -21,8 +30,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Pistol;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(56, 14, ItemRarityID.Pink, shootSpeed: 15f, knockBack: 2.5f);
+            Item.width = 56;
+            Item.height = 26;
+        }
 
         public override void OnWeakPoint(Player player, NPC target, WeakVerb verb)
         {

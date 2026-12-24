@@ -1,3 +1,5 @@
+using Microsoft.Xna.Framework;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -22,8 +24,22 @@ namespace Eternia.Content.Items
     // The punch also LOOKS like the fist that threw it: each weapon ships a <Name>_Punch.png
     // beside its icon, a different HAND per fist (tools/gen_punches.ps1), and names the dust
     // the punch trails. Neither touches the numbers.
-    public interface IFistWeapon
+    //
+    // And it is WORN by its own look (D-069, 2026-12-17): every fist is an IHeldWeapon, so
+    // Projectiles.Held.HeldWeapon draws the gauntlet on the hand, knuckles toward the cursor, and
+    // drives it forward on every punch (a negative kickback: a thrust, like a staff's), flashing
+    // nothing; its glow sheet is drawn over it. Its sprite (tools/weapons/Fists.js) is a gauntlet in
+    // profile, cuff left, knuckles right, its frame the item's size: the hand sits at the cuff's end.
+    public interface IFistWeapon : IHeldWeapon
     {
+        Vector2 IHeldWeapon.HeldGrip => this is ModItem m ? new Vector2(m.Item.width * 0.36f, m.Item.height / 2f) : Vector2.Zero;
+
+        Vector2 IHeldWeapon.HeldMuzzle => this is ModItem m ? new Vector2(m.Item.width - 2f, m.Item.height / 2f) : Vector2.Zero;
+
+        float IHeldWeapon.HeldKickback => -7f;
+
+        bool IHeldWeapon.HeldFlash => false;
+
         // The punch just left the hand (owner side). Default: nothing.
         void ConfigurePunch(Projectile punch) { }
 

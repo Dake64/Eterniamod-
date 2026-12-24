@@ -16,8 +16,18 @@ namespace Eternia.Content.Items.Weapons.Magic
     // strikes fills your Elemental Link by 1, never while the infusion runs. It fired the fire bolt
     // or the ice bolt (the Eternal's wand's) until 2026-10-01, at 28 damage: 0.38x the Cursed
     // Flames, the vanilla weapon of its stage. 66 now, 0.9x.
-    public class ElementalApprenticeStaff : ModItem
+    public class ElementalApprenticeStaff : ModItem, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn in the hand by Projectiles.Held.HeldWeapon, it
+        // thrusts as it casts and opens a rune circle at its head (tools/weapons/ElementalArsenal.js draws it).
+        // (its circle takes the colour of the element just cast)
+        public Vector2 HeldGrip => HeldStaff.Grip(Item, true);
+        public Vector2 HeldMuzzle => HeldStaff.Head(Item, true);
+        public bool HeldDiagonal => true;
+        public float HeldKickback => -5f;
+        public bool HeldFlash => false;
+        public Color HeldCircle(Player player) => HeldStaff.NearestBolt(player, ModContent.ProjectileType<ElementalArsenalBolt>(), p => ElementalAttunement.ColorOf((int)p.ai[0]), new Color(255, 230, 160));
+
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;
@@ -25,8 +35,8 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 48;
+            Item.height = 48;
             Item.damage = 66;
             Item.DamageType = DamageClass.Magic;
             Item.mana = 8;

@@ -117,6 +117,23 @@ namespace Eternia.Content.Players
                 *= 1f - (chargePercent * 0.5f);
         }
 
+        // A held sword (IHeldSwing, D-069) strikes through its HeldSwing projectile: that blow is
+        // still the sword's, so it charges and staggers exactly as a swing by hand did.
+        public override void ModifyHitNPCWithProj(Projectile proj, NPC target, ref NPC.HitModifiers modifiers)
+        {
+            if (proj.ModProjectile is Projectiles.Held.HeldSwing)
+            {
+                ModifyHitNPCWithItem(Player.HeldItem, target, ref modifiers);
+            }
+        }
+
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (proj.ModProjectile is Projectiles.Held.HeldSwing)
+            {
+                OnHitNPCWithItem(Player.HeldItem, target, hit, damageDone);
+            }
+        }
         // =================================================
         // ON HIT
         // =================================================

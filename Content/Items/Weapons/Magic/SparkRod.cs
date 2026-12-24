@@ -14,8 +14,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         // Awakened (the Elementalist's infusion): the spark also leaps to one more foe.
         public override int Signature => ElementalSignature.Flashpoint;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(13, 18, 7, ItemRarityID.Blue, 15f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         // No recipe: dropped by King Slime.
     }

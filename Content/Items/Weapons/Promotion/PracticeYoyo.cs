@@ -14,8 +14,8 @@ namespace Eternia.Content.Items.Weapons.Promotion
 
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 32;
+            Item.width = 24;
+            Item.height = 24;
             Item.damage = 34;
             Item.DamageType = DamageClass.MeleeNoSpeed;
             Item.useTime = 24;

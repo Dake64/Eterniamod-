@@ -10,12 +10,23 @@ using Terraria.ModLoader;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
-    public class BeginnerNecromancyBook : ModItem
+    public class BeginnerNecromancyBook : ModItem, IHeldWeapon
     {
+        // Held by its own look (D-069): the open book held out level, as the Grimoires are.
+        public Vector2 HeldGrip => new Vector2(Item.width * 0.25f, Item.height * 0.85f);
+
+        public Vector2 HeldMuzzle => new Vector2(Item.width * 0.5f, Item.height * 0.4f);
+
+        public bool HeldFlash => false;
+
+        public float HeldKickback => -3f;
+
+        public Color HeldCircle(Player player) => new Color(160, 255, 128);
+
         public override void SetDefaults()
         {
-            Item.width = 32;
-            Item.height = 32;
+            Item.width = 34;
+            Item.height = 36;
             Item.damage = 26;
             Item.DamageType = DamageClass.Magic; // the Necromancer is a Mage subclass
             Item.useTime = 30;

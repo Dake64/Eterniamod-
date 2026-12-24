@@ -13,8 +13,17 @@ namespace Eternia.Content.Items.Weapons.Magic
     // A curse weapon of its own (not a CurseWeapon: it is subclass-locked, the promotion's reward),
     // so it says so -- ICurseWeapon keeps the flask up while it is held and counts it among the curse
     // spells that may draw on Cursed Energy (CurseArsenal).
-    public class CursedApprenticeTome : ModItem, ICurseWeapon
+    public class CursedApprenticeTome : ModItem, ICurseWeapon, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn in the hand by Projectiles.Held.HeldWeapon, it
+        // thrusts as it casts and opens a rune circle at its head (tools/weapons/CurseArsenal.js draws it).
+        // (a tome: held level, like the Water Bolt)
+        public Vector2 HeldGrip => HeldStaff.Grip(Item, false);
+        public Vector2 HeldMuzzle => HeldStaff.Head(Item, false);
+        public float HeldKickback => -4f;
+        public bool HeldFlash => false;
+        public Color HeldCircle(Player player) => new Color(192, 96, 255);
+
         public int EnergyCost => CursedMagePlayer.MinimumCastEnergy;
 
         public override void SetDefaults()
@@ -22,7 +31,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             Item.damage = 28;
             Item.DamageType = DamageClass.Magic;
             Item.width = 32;
-            Item.height = 32;
+            Item.height = 34;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Shoot;

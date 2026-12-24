@@ -80,6 +80,7 @@ const material = (k, pal) => { const base = k.replace(/(L|D|M|W|Hot|Lit|[0-9])$/
 //   opt.dark   the hex every rim sinks toward          opt.glow  keys that cast no rim
 //   opt.rim    [lit side, shadow side] sink (0..1)     opt.ol    key -> the key whose colour its rim takes
 //   opt.outline false: no rim (a projectile that is all light)
+//   opt.bare   keys that cast no rim but are not light (a bowstring, a cable: a 1-pixel line has no outline)
 function colours(g, pal, opt = {}) {
   const dark = hex(opt.dark || "0C0A10"), glow = opt.glow || "", rim = opt.rim || [0.66, 0.8], ol = opt.ol || {};
   const col = (k) => { if (!pal[k]) throw new Error(`the palette has no colour '${k}'`); return typeof pal[k] === "string" ? hex(pal[k]) : pal[k]; };
@@ -90,7 +91,7 @@ function colours(g, pal, opt = {}) {
     let hit = "", shadow = false;
     for (const [dx, dy, sh] of [[1, 0, false], [0, 1, false], [-1, 0, true], [0, -1, true]]) {
       const k = get(g, x + dx, y + dy);
-      if (k && !glows(glow, k)) { if (!hit) hit = k; if (sh) shadow = true; }
+      if (k && !glows(glow, k) && !glows(opt.bare || "", k)) { if (!hit) hit = k; if (sh) shadow = true; }
     }
     if (!hit) continue;
     const src = ol[hit] || material(hit, pal);
@@ -137,4 +138,29 @@ function build(s) {
   return { grids, cols, png: sheet(cols, s.W, s.H), glow: lit ? sheet(lit, s.W, s.H) : null };
 }
 
-module.exports = { P, glows, grid, get, put, clone, over, shift, pic, stamp, lat, xyOf, pxd, disc, line, mod, hex, mix, colours, merge, sheet, glowFrames, build };
+// ---- a face-on shape (D-069, the shields): inside(x, y) says whether the art pixel whose centre is
+// (x, y) is in it; skin(x, y, d, s) gives that pixel's key, d how many pixels in from the edge (1 the
+// edge), s the nearer edge: -1 the top or the left (lit), +1 the bottom or the right (shaded), 0 as
+// near one as the other.
+function fill(g, inside, skin) {
+  const m = (x, y) => x >= 0 && y >= 0 && x < g.w && y < g.h && inside(x + 0.5, y + 0.5);
+  for (let y = 0; y < g.h; y++) for (let x = 0; x < g.w; x++) {
+    if (!m(x, y)) continue;
+    let u = 1; while (m(x, y - u)) u++;
+    let l = 1; while (m(x - l, y)) l++;
+    let d = 1; while (m(x, y + d)) d++;
+    let r = 1; while (m(x + r, y)) r++;
+    const lit = Math.min(u, l), dk = Math.min(d, r);
+    const k = skin(x, y, Math.min(lit, dk), lit < dk ? -1 : dk < lit ? 1 : 0);
+    if (k) put(g, x, y, k);
+  }
+  return g;
+}
+// The plain shield skin: a rim rw pixels wide (tone 4 lit top-left, 1 shaded bottom-right), a
+// one-pixel bevel inside it (shaded under the lit rim, lit above the shaded one: the rim stands
+// proud), then the face in tone `face`.
+const rim = (d, s, rimMat, faceMat, rw = 1, face = "2") =>
+  d <= rw ? rimMat + (s < 0 ? "4" : s > 0 ? "1" : "3")
+  : d === rw + 1 ? faceMat + (s < 0 ? "1" : s > 0 ? "3" : face)
+  : faceMat + face;
+module.exports = { P, glows, grid, get, put, clone, over, shift, pic, stamp, lat, xyOf, pxd, disc, line, fill, rim, mod, hex, mix, colours, merge, sheet, glowFrames, build };

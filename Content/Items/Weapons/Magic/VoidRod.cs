@@ -14,8 +14,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override int RefundOnHit => 2;
         public override int Signature => CurseSignatures.Void;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetCurseDefaults(20, 24, ItemRarityID.Blue, 12f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

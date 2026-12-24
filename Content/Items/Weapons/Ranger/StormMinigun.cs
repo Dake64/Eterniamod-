@@ -14,6 +14,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps).
     public class StormMinigun : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(19f, 25f);
+
+        public override Vector2 HeldMuzzle => new Vector2(72f, 13f);
+
+        public override float HeldRecoil => 0.06f;
+
+        public override float HeldKickback => 2.0f;
+
+        public override bool HeldTwoHanded => true;
+
         // Its own round (D-065); it converts its ammo: its signature is its round.
         public override int Round => ModContent.ProjectileType<StormRound>();
 
@@ -26,8 +37,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Suppression;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(24, 4, ItemRarityID.Yellow, shootSpeed: 13f, knockBack: 1f);
+            Item.width = 72;
+            Item.height = 34;
+        }
 
         protected override bool SpecialFor(int shot) => shot % ThunderEvery == 0;
 

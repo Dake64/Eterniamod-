@@ -24,7 +24,8 @@ namespace Eternia.Content.Projectiles.Held
     //
     //   * its own eased ARC: a breath of wind-up, a fast cut, a slow follow-through; the arm follows
     //     the hilt. Down, then up, then the FINISHER: from behind the head to the ground, slower,
-    //     harder, bigger, and the sword's own strike where it lands (IHeldSwing.Finisher).
+    //     harder, bigger, and the sword's own strike where the blade crosses the aim, in front of
+    //     the swordsman (IHeldSwing.Finisher).
     //   * its LIGHT: a ribbon of the sword's colour along the point, the blade's afterimages, motes.
     //   * its HIT in tiers: every hit sparks; a crit or the finisher also flashes (once a swing at
     //     most: no more than ~3 flashes a second) and the finisher kicks the camera.
@@ -132,6 +133,9 @@ namespace Eternia.Content.Projectiles.Held
 
         private Vector2 Hand(Player owner, float a) => Shoulder(owner) + a.ToRotationVector2() * 8f;
 
+        // Where the blade's point crosses the aim: the finisher's strike lands there.
+        private Vector2 StrikePoint(Player owner, float reach) => Hand(owner, Aim) + Aim.ToRotationVector2() * reach;
+
         public override void AI()
         {
             Player owner = Main.player[Projectile.owner];
@@ -182,12 +186,15 @@ namespace Eternia.Content.Projectiles.Held
                     : SoundID.Item1 with { Pitch = -0.3f + 0.12f * Step, PitchVariance = 0.08f }, owner.Center);
             }
 
-            // the finisher's strike, where the blade comes down (its owner decides it, once)
-            if (finisher && !struck && t >= 0.62f && Projectile.owner == Main.myPlayer)
+            // The finisher's strike, the moment the blade crosses the aim, at the point on the aim line
+            // (its owner decides it, once): in front of the swordsman, where they point. The blade
+            // goes on to the ground, but striking where it ends put every strike in the floor
+            // (2026-12-19, the owner: the Revenite's heartbeat "siempre sale abajo").
+            if (finisher && !struck && MathHelper.Lerp(from, to, Ease(t, windup)) >= 0f && Projectile.owner == Main.myPlayer)
             {
                 struck = true;
                 int baseDamage = (int)Math.Round(Projectile.damage / Math.Max(0.01f, swing.FinisherDamage));
-                swing.Finisher(owner, Projectile, Projectile.Center, baseDamage);
+                swing.Finisher(owner, Projectile, StrikePoint(owner, reach), baseDamage);
             }
 
             if (!Main.dedServ && t > windup && t < 0.85f)

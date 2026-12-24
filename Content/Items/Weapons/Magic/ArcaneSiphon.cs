@@ -22,6 +22,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.damage = 49;
             SetInfinityDefaults(useTime: 20, mana: 16, rare: ItemRarityID.LightRed, shootSpeed: 12f, staff: true);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 52;
+            Item.height = 52;
         }
 
         public override void AddRecipes()

@@ -16,6 +16,17 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // fires twice -- a twin bolt beside the first.
     public class QuantumRifle : EnergyWeapon
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
+        public override Vector2 HeldGrip => new Vector2(19f, 21f);
+
+        public override Vector2 HeldMuzzle => new Vector2(66f, 17f);
+
+        public override float HeldRecoil => 0.15f;
+
+        public override float HeldKickback => 4.0f;
+
+        public override bool HeldTwoHanded => true;
+
         public override float HeatPerShot => 4f;
 
         private int shots;
@@ -38,8 +49,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<QuantumPhase>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetEnergyDefaults(49, 12, ItemRarityID.Yellow, shootSpeed: 13f);
+            Item.width = 66;
+            Item.height = 30;
+        }
 
         public override void AddRecipes()
         {

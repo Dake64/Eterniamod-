@@ -129,6 +129,7 @@ $icons = @(
  @{ n='TechWhip';   src='TechWhipProjectile' }
 )
 foreach ($ic in $icons) {
+  if ($byJs -contains $ic.n) { continue }   # redrawn in tools/weapons/SummonerWhips.js (D-069)
   $d = $whips | Where-Object { $_.n -eq $ic.src }
   $pal = WhipPal $d
   $g = NewGrid 20 20

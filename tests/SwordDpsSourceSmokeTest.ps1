@@ -56,9 +56,14 @@ $line = @(
 # that hits FinisherDamage times as hard, lasts FinisherTime times as long and adds FinisherExtra of
 # the blade's damage with its own strike (the Molten Gutripper's fissure: two eruptions of 25%).
 # Its blade DPS is damage x (swings - 1 + FinisherDamage + FinisherExtra) over (swings - 1 +
-# FinisherTime) use times; its slash still waits for the cadence (EterniaGlobalItem.Shoot asks
-# TryFire) and is counted as before, at the swings per second the combo gives.
-if ($global -notmatch '(?s)item\.ModItem is IHeldSwing held\).*?HeldSwing\.Spawn\(.*?GetModPlayer<SlashCadencePlayer>\(\)\.TryFire\(\)') { throw "A held sword swings on every use and its slash waits for SlashCadencePlayer (EterniaGlobalItem.Shoot)." }
+# FinisherTime) use times; its slash still waits for the cadence (the CanShoot pin above: the swing
+# starts with the USE, HeldWeaponGlobalItem.UseAnimation -> HeldSwingPlayer.PostItemCheck, never
+# with the shot) and is counted as before, at the swings per second the combo gives.
+$heldGlobal = Get-Content -Raw (Join-Path $repoRoot "Content\Globals\HeldWeaponGlobalItem.cs")
+$heldPlayer = Get-Content -Raw (Join-Path $repoRoot "Content\Players\HeldSwingPlayer.cs")
+if ($heldGlobal -notmatch '(?s)override void UseAnimation\(Item item, Player player\).*?IHeldSwing.*?\.Queue\(\)' -or
+    $heldPlayer -notmatch '(?s)override void PostItemCheck\(\).*?HeldSwing\.Spawn\(') { throw "A held sword swings on every use (UseAnimation queues, PostItemCheck spawns), whatever its slash does." }
+if ($global -match 'IHeldSwing') { throw "The thrown slash must not know about the held swing (EterniaGlobalItem stays as it was)." }
 function HeldNumber($src, $name, $file) {
     $m = [regex]::Match($src, "$name\s*(=>|=)\s*([0-9.]+)f?;")
     if (-not $m.Success) { throw "$file is IHeldSwing but names no $name." }

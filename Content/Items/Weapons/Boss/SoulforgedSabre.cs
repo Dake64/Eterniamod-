@@ -5,19 +5,39 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Players;
 using Eternia.Content.Projectiles.Bosses;
+using Eternia.Content.Projectiles.Held;
+using Eternia.Content.Projectiles.Warrior.Finishers;
+using Microsoft.Xna.Framework;
 
 namespace Eternia.Content.Items.Weapons.Boss
 {
     // Prototype-01's signature drop: a blade forged from its own Soul-tech. Each swing throws an
     // energy crescent, echoing the sword module the machine fought you with.
-    public class SoulforgedSabre : ModItem
+    public class SoulforgedSabre : ModItem, IHeldSwing
     {
+        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
+        // SOUL CHAIN, 01's broken chain lashing out and back.
+        // What the combo adds is counted in tests/SwordDpsSourceSmokeTest.ps1 (FinisherDamage,
+        // FinisherTime, FinisherExtra).
+        public float FinisherDamage => 1f;
+
+        public float FinisherTime => 1.4f;
+
+        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
+        public const float FinisherExtra = 0.4f;
+
+        public Color SwingColor => new Color(180, 115, 255);
+
+        public void Finisher(Player player, Projectile swing, Vector2 point, int damage) =>
+            HeldFinisher.Spawn<SoulChain>(player, swing, player.MountedCenter, (int)(damage * FinisherExtra + 0.5f));
+
         public override void SetDefaults()
         {
             Item.damage = 30;
             Item.DamageType = DamageClass.Melee;
-            Item.width = 48;
-            Item.height = 48;
+            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            Item.width = 68;
+            Item.height = 68;
             Item.useTime = 20;
             Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Swing;

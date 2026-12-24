@@ -13,8 +13,23 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // Base for every Grimoire. Handles raising the selected dominated creature (left
     // click) and cycling the selection (right click). Concrete grimoires override the
     // ISpecializedGrimoire modifiers to reshape how the whole army behaves.
-    public abstract class SpecializedGrimoire : ModItem, ISpecializedGrimoire
+    public abstract class SpecializedGrimoire : ModItem, ISpecializedGrimoire, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): the open book held out level in the hand (it is drawn
+        // open, tools/weapons/NecroGrimoires.js), pushed out a little as it raises, flashing nothing, a rune
+        // circle over its pages in the book's own colour. Grip and pages are fractions of its frame.
+        public virtual Vector2 HeldGrip => new Vector2(Item.width * 0.25f, Item.height * 0.85f);
+
+        public virtual Vector2 HeldMuzzle => new Vector2(Item.width * 0.5f, Item.height * 0.4f);
+
+        public virtual bool HeldFlash => false;
+
+        public virtual float HeldKickback => -3f;
+
+        protected virtual Color HeldCircleColor => new Color(120, 255, 170);
+
+        public Color HeldCircle(Player player) => HeldCircleColor;
+
         // --- Army modifiers (neutral by default) ---
         public virtual float SummonDamageMult => 1f;
         public virtual float ReserveMult => 1f;

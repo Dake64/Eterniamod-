@@ -12,8 +12,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         // Awakened (the Elementalist's infusion): a boulder twice as big that rolls through six.
         public override int Signature => ElementalSignature.Boulder;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(26, 30, 8, ItemRarityID.Orange, 11f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 48;
+            Item.height = 48;
+        }
 
         // No recipe: dropped by Granite Elementals / Granite Golems.
     }

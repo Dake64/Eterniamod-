@@ -15,8 +15,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected override bool HeldAsStaff => false; // a tome, held as drawn (D-060)
         protected override float SignatureParam => CurseSignatures.SinLeaps;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetCurseDefaults(51, 20, ItemRarityID.LightRed, 12f);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 34;
+            Item.height = 34;
+        }
 
         public override void AddRecipes()
         {

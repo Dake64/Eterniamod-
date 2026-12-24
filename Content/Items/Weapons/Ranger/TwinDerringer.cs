@@ -13,6 +13,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // Flintlock Pistol, both bullets counted (GunDps).
     public class TwinDerringer : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(11f, 17f);
+
+        public override Vector2 HeldMuzzle => new Vector2(38f, 9f);
+
+        public override float HeldRecoil => 0.35f;
+
+        public override float HeldKickback => 3.0f;
+
         // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
         public override int Round => ModContent.ProjectileType<DerringerBall>();
 
@@ -21,8 +30,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Pistol;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(7, 24, ItemRarityID.Blue, shootSpeed: 12f, knockBack: 2f);
+            Item.width = 38;
+            Item.height = 26;
+        }
 
         public override void AddRecipes()
         {

@@ -12,8 +12,13 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override int Signature => ElementalSignature.Phoenix;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(75, 22, 10, ItemRarityID.LightRed);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 52;
+            Item.height = 52;
+        }
 
         public override void AddRecipes()
         {

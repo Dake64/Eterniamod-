@@ -14,6 +14,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // (GunDps; the pierce reaches other foes, not this one).
     public class TwinVortexSMG : GunnerGun
     {
+        // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
+        public override Vector2 HeldGrip => new Vector2(15f, 21f);
+
+        public override Vector2 HeldMuzzle => new Vector2(58f, 9f);
+
+        public override float HeldRecoil => 0.12f;
+
+        public override float HeldKickback => 3.0f;
+
         // Its own round (D-065); it converts its ammo: its signature is its round.
         public override int Round => ModContent.ProjectileType<VortexTwin>();
 
@@ -26,8 +35,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override GunFamily Family => GunFamily.Suppression;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetGunDefaults(13, 10, ItemRarityID.Pink, shootSpeed: 13f, knockBack: 1.5f);
+            Item.width = 58;
+            Item.height = 30;
+        }
 
         // A piercing bullet hits each foe once on its own clock -- the player's shared immunity would
         // stop the next bullets.

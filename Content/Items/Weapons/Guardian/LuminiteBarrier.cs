@@ -29,7 +29,7 @@ namespace Eternia.Content.Items.Weapons.Guardian
         public override void SetDefaults()
         {
             Item.damage = 70;
-            SetShieldDefaults(size: 44, knockback: 4f, value: Item.sellPrice(gold: 20), rarity: ItemRarityID.Red);
+            SetShieldDefaults(size: 40, knockback: 4f, value: Item.sellPrice(gold: 20), rarity: ItemRarityID.Red);
         }
 
         // Where the tide is right now, from the world clock so every client sees the same ring.

@@ -16,8 +16,20 @@ namespace Eternia.Content.Items.Weapons.Guardian
     // and its SIGNATURE -- named, described on the tooltip, and reached through the
     // IShieldWeapon hooks. The helpers at the bottom are what the signatures that throw
     // things (Splinters, Eruption, Radiance) share.
-    public abstract class ShieldWeapon : ModItem, IShieldWeapon
+    public abstract class ShieldWeapon : ModItem, IShieldWeapon, IHeldWeapon
     {
+        // ---- held up by its own look (D-069, 2026-12-17): HeldWeapon draws it raised, face on, leaning
+        // toward the cursor, its glow sheet over it, and pushes it out each time a pulse lands
+        // (HeldWeapon.Brace). Its frame is square, its sprite's own (SetShieldDefaults' size), so it
+        // is held by its middle.
+        public Vector2 HeldGrip => new Vector2(Item.width / 2f, Item.height / 2f);
+
+        public Vector2 HeldMuzzle => HeldGrip;
+
+        public bool HeldShield => true;
+
+        public float HeldKickback => -5f;
+
         public abstract int AuraPulseInterval { get; }
         public abstract float AuraRadius { get; }
         public abstract Color AuraColor { get; }

@@ -317,10 +317,70 @@ las armas ... quiero q las mejores en todos los aspectos"; eligió "todo + ataqu
 - Prueba nueva: `tests/HeldWeaponsSourceSmokeTest.ps1`. Cambiadas: `SwordDps` (el combo),
   `SwordSprite` y `WeaponAnimation` (una hoja `_Glow` no es un arma; la tabla y el diseño de
   `gen_weapons.js` dicen los mismos fotogramas).
-- **Lo siguiente:** que el dueño pruebe la muestra en el juego (pasos en `PENDIENTES_Y_RIESGOS.md`,
-  P1). Si le gusta, el resto por familias sin preguntar, un commit cada una (preguntando antes de
-  cada commit). Pendiente de su ojo: la Molten da "poco contraste" en el revisor (0,55 contra 0,77
-  de la Fiery Greatsword; la piedra negra es a propósito y su brillo va encima).
+- La muestra se guardó en `963ae52`. El dueño: "si haz el commit y sigue con todas" y, el
+  2026-12-17, "continua con todas las armas ... ya cuando regrese y acabes me muestras todas".
+- **Familias hechas el 2026-12-17 (sin jugar; compila y pasan las pruebas):**
+  - **Espadas (20):** las 17 de sangre del Warrior, la Bloodletter y las dos Soulforged, cada una
+    con diseño propio (`tools/weapons/<Espada>.js`), hoja `_Glow`, `IHeldSwing` (se blanden solas)
+    y su REMATE propio, una clase en `Content/Projectiles/Warrior/Finishers/` sobre la base
+    `Content/Projectiles/Held/HeldFinisher.cs` (dibujados con luz, sin textura). Lo que suma el
+    remate cuenta en `SwordDps` (las cuatro que no mide quedan neutras: daño + extra <= tiempo).
+    El tajo de sangre arrojado sigue igual (el blandido empieza con el USO:
+    `HeldWeaponGlobalItem.UseAnimation` -> `HeldSwingPlayer.PostItemCheck`). El Stunner cuenta el
+    golpe del blandido. Su marco es el tamaño del dibujo (mínimo 52 px: regla del dueño en
+    `SwordSprite`).
+    **Arreglado el 2026-12-19 (compila y pasan las pruebas; sin jugar):** el dueño vio que el
+    remate (el círculo que explota de la Revenite, y el de otras espadas) "siempre sale abajo".
+    Salía donde estaba la punta en ese instante, y en el remate la hoja ya iba 60° por debajo de
+    la puntería: en el suelo. Ahora sale cuando la hoja cruza tu línea de puntería, en ese punto
+    (`HeldSwing.StrikePoint`), delante de ti. Los que buscan el suelo (la Molten, la ola de
+    sangre, las espinas, las runas) lo buscan bajo ese punto: delante, no a tus pies.
+  - **Escudos (13):** diseño propio con brillo (cada uno con su vida de siempre: astilla, temple,
+    ojo, llama, rayos, galones...), y se SOSTIENEN ALZADOS (`IHeldWeapon.HeldShield`): de frente,
+    inclinados hacia el cursor, y empujan cuando un pulso del aura acierta
+    (`HeldWeapon.Brace`, llamado donde el aura destella). Su ataque propio es su FIRMA de siempre.
+  - **Puños (13):** un solo archivo `tools/weapons/Fists.js` (una base de guantelete y lo propio
+    de cada uno: garras, espinas, esquirlas, guante de boxeo, halo, media luna, cuerno, fragmentos).
+    `IFistWeapon` es ahora `IHeldWeapon`: el guantelete se ve en la mano y avanza en cada puñetazo,
+    sin fogonazo. Su ataque propio es su FIRMA.
+  - **Magia (40):** los tres arsenales y los tres cetros del Mage en `tools/weapons/`
+    (`ElementalArsenal.js`, `CurseArsenal.js`, `InfinityArsenal.js`, `MageScepters.js`; piezas
+    comunes en `tools/weapon-magic.js`). Las tres bases (`ElementalStaff`, `CurseWeapon`,
+    `InfinityWeapon`) son `IHeldWeapon`: bastón en diagonal o tomo recto, agarre y cabeza en las
+    fracciones de `Content/Items/HeldStaff.cs`, empuja al lanzar, sin fogonazo, círculo rúnico de su
+    color. Su ataque propio es su FIRMA.
+  - **Promoción (5 que no son de tirador ni látigo):** `tools/weapons/Promotion.js` (Arcane Focus,
+    Infinity Tome, Impact Mace, Rage Cleaver, Practice Yoyo). El foco y el tomo se sostienen; la maza,
+    el cuchillo y el yoyo (subclases sin terminar) solo se redibujaron y se animaron.
+  - **Arcos y ballestas (21):** `tools/weapons/RangerBows.js` (piezas en `tools/weapon-ranged.js`:
+    arco con perfil y curva propios, cuerda sin contorno). `ArcherBow` es `IHeldWeapon`: cada arco
+    dice dónde se agarra y por dónde sale la flecha; tensa y no da fogonazo.
+  - **Armas de fuego (46 + la Chatterbox de la muestra):** `GunslingerGuns.js` (15),
+    `EnergyGuns.js` (22) y `LabGuns.js` (9 prototipos). Cada una su silueta y su pieza propia
+    (la serpiente del Rattler, el tambor del Autoloader, la grieta de lava del Hellfire, el agujero
+    negro del Singularity, la jaula del Fusion, la estrella del Nova, los imanes del Electromagnético,
+    el tubo de cristal del Photon...). `GunnerGun` y `EnergyWeapon` son `IHeldWeapon` con miembros
+    virtuales; cada arma da su agarre, su boca, su retroceso y si va a dos manos (la Chatterbox pasó
+    a `override`). Los 9 prototipos y las dos de promoción los dan ellas mismas.
+  - **Invocador (46):** `SummonerWhips.js` (15 látigos + los 3 de promoción, que ahora se animan:
+    su icono pasó de 40x40 a cuatro cuadros, regla cambiada en `SummonSpriteSourceSmokeTest`),
+    `NecroGrimoires.js` (12 libros, dibujados ABIERTOS con lo que invocan saliendo de las páginas),
+    `LegionStandards.js` (7 estandartes, ahora en diagonal como los bastones de vanilla),
+    `DroneKits.js` (7) y `TamerWhistle.js`. Los grimorios (y el libro del principiante), los
+    estandartes y los drones son `IHeldWeapon`. Los látigos los sigue blandiendo el látigo de vanilla
+    y cada uno conserva su propia hoja de latigazo (`gen_whips.ps1`, D-065). **No se tocaron:** los 6
+    bastones de bestia (recuerdos desde D-053: no invocan nada).
+  - En todas: hoja `_Glow` donde algo brilla, la misma animación de antes (mismos ticks, la prueba
+    lo comprueba ahora contra el diseño), el marco del objeto = el tamaño de su dibujo.
+    `HeldWeaponsSourceSmokeTest` tiene una sección por familia. Revisor: los avisos que quedan son
+    de estilo (motas sueltas animadas, bordes que brillan, poco contraste en Railgun Mk II y Stellar
+    Railgun, 0,49-0,51 contra la Megashark, dentro del rango de vanilla).
+- **Enseñado al dueño el 2026-12-18** (12 hojas, una por familia). Compila y pasan las 210 pruebas.
+  Guardadas en un solo commit el 2026-12-23, con su sí.
+- **Lo siguiente:** probarlas en el juego
+  (P1 en pendientes) y que responda las dudas de alcance (P2). Pendiente de su ojo:
+  la Molten da "poco contraste" en el revisor (0,55 contra 0,77 de la Fiery Greatsword; la piedra
+  negra es a propósito y su brillo va encima).
 
 **Los jefes: el Prototype-01, cuatro jefes en uno (D-070, 2026-12-18; el Guerrero y el Mago guardados, sin jugar).**
 El dueño: "ahora mejoremos los bosses" y, para el 01, que cambie de forma, ataques y aspecto según

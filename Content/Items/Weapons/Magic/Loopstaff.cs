@@ -24,6 +24,9 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             Item.damage = 64;
             SetInfinityDefaults(useTime: 24, mana: 24, rare: ItemRarityID.Lime, shootSpeed: 13f, staff: true);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 56;
+            Item.height = 56;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

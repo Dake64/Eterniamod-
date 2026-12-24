@@ -244,6 +244,18 @@ namespace Eternia.Content.Systems
             ("LuminiteBarrier", 4, 10),        // the moon crystal breathes
             ("EternalAegis", 4, 8),            // the heart turns through the four fragments
 
+            // tools/weapons/Promotion.js (D-069) -- the promotion weapons that are not guns, bows or whips
+            ("ArcaneFocus", 4, 8),             // a string of the lyre sings, a note rises
+            ("InfinityTome", 4, 8),            // the well's spiral fills from its heart out
+            ("ImpactMace", 4, 7),              // the stun leaps from flange to flange
+            ("RageCleaver", 4, 8),             // the rage runes wake one by one, then all burn
+            ("PracticeYoyo", 4, 6),            // it spins: a mark runs round the band
+
+            // tools/weapons/SummonerWhips.js (D-069) -- the three promotion whips, animated with the rest
+            ("BeastWhip", 4, 9),               // the fur along the hide stirs, the claw glints
+            ("FusionWhip", 4, 7),              // the crystal at the end of the twisted strands pulses
+            ("TechWhip", 4, 6),                // the node's light pulses
+
             // tools/gen_accessories.ps1 (D-063) -- the accessories, each its own object, moving
             // The Warrior
             ("HemophageSigil", 4, 8),          // the trail turns in the maw, a drop falls off a fang

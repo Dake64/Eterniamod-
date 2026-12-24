@@ -12,13 +12,20 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // harder, up to 20% at 40.
     public class WoodlandLongbow : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(14f, 24f);
+        public override Vector2 HeldMuzzle => new Vector2(18f, 24f);
+
         // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
         public override int Round => ModContent.ProjectileType<WoodlandArrow>();
 
         public const float FarBonus = 0.20f;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(9, 24, ItemRarityID.Blue, shootSpeed: 12f, knockBack: 3f);
+            Item.width = 24;
+            Item.height = 48;
+        }
 
         // Extra damage against distant enemies (available to any wielder, not just a Perfect Shot).
         public override void ModifyArrowHit(

@@ -11,8 +11,18 @@ namespace Eternia.Content.Items.Weapons.Summoner
 {
     // Base for every drone kit. You do not find these -- you ASSEMBLE them from parts you forged
     // (Chassis + Servo Core + Command Chip). Deploying the kit launches its drone.
-    public abstract class DroneKit : ModItem
+    public abstract class DroneKit : ModItem, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): the drone held out level, nose to the cursor (it is drawn
+        // that way, tools/weapons/DroneKits.js), pushed forward as it is launched, flashing nothing.
+        public virtual Vector2 HeldGrip => new Vector2(Item.width * 0.35f, Item.height * 0.75f);
+
+        public virtual Vector2 HeldMuzzle => new Vector2(Item.width, Item.height * 0.5f);
+
+        public virtual bool HeldFlash => false;
+
+        public virtual float HeldKickback => -3f;
+
         protected abstract int DroneType { get; }
 
         protected void SetKitDefaults(int damage, int useTime, int rare, int mana = 10)

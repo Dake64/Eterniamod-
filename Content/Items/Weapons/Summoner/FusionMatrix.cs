@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,10 +10,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // heavy, and it shatters armor. Both staves are consumed.
     public class FusionMatrix : LegionStaff
     {
+        protected override Color HeldCircleColor => new Color(255, 144, 64);
+
         protected override int MinionType => ModContent.ProjectileType<FusionGolemMinion>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetStaffDefaults(26, 32, ItemRarityID.LightPurple, mana: 12);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override void AddRecipes()
         {

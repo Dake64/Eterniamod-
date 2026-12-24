@@ -20,8 +20,12 @@ namespace Eternia.Content.Items.Weapons.Summoner
             ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetWhipDefaults(23, 26, ItemRarityID.Orange);
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         public override bool AltFunctionUse(Player player) => true;
 

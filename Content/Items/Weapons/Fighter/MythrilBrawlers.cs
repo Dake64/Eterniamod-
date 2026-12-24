@@ -14,7 +14,7 @@ namespace Eternia.Content.Items.Weapons.Fighter
         public override void SetDefaults()
         {
             Item.width = 38;
-            Item.height = 38;
+            Item.height = 28;
             Item.damage = 42;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 13;

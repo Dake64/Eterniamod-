@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,8 +10,17 @@ using Eternia.Content.Projectiles.Ranger.Guns;
 namespace Eternia.Content.Items.Weapons.Ranger
 {
     // The Nullsteel rung of the Ranger ladder: a fast soul-metal repeater.
-    public class NullsteelRepeater : ModItem, IOwnRound
+    public class NullsteelRepeater : ModItem, IOwnRound, IHeldWeapon
     {
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): drawn in the hand by Projectiles.Held.HeldWeapon, in both hands, rocking
+        // back as it looses, no flash (tools/weapons/RangerBows.js draws it; its numbers are its frame's pixels).
+        public Vector2 HeldGrip => new Vector2(20f, 22f);
+        public Vector2 HeldMuzzle => new Vector2(56f, 14f);
+        public float HeldKickback => 4f;
+        public bool HeldFlash => false;
+        public float HeldRecoil => 0.12f;
+        public bool HeldTwoHanded => true;
+
         // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
         public int Round => ModContent.ProjectileType<NullsteelBolt>();
 
@@ -18,8 +28,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public override void SetDefaults()
         {
-            Item.width = 24;
-            Item.height = 48;
+            Item.width = 60;
+            Item.height = 30;
             Item.damage = 46;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 18;

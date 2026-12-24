@@ -22,7 +22,7 @@ namespace Eternia.Content.Items.Weapons.Magic
     //
     // Every one curses its own way (2026-09-30, the owner: "hiciste que cada arma sea unica?"): a
     // SIGNATURE (CurseSignatures), named on the tooltip, with a bolt of its own look.
-    public abstract class CurseWeapon : ModItem, ICurseWeapon
+    public abstract class CurseWeapon : ModItem, ICurseWeapon, IHeldWeapon
     {
         public abstract int EnergyCost { get; }
         protected virtual int RefundOnHit => 0;
@@ -36,6 +36,19 @@ namespace Eternia.Content.Items.Weapons.Magic
         // diagonal points at the cursor. A tome is not one (2026-12-12, D-060): its sprite is
         // vanilla's diamond and is held as drawn, like the Water Bolt.
         protected virtual bool HeldAsStaff => true;
+
+        // HELD BY ITS OWN LOOK (D-069, 2026-12-17): every weapon of the arsenal is drawn in the hand by
+        // Projectiles.Held.HeldWeapon -- a staff on the diagonal, head at the cursor; a tome level, like the
+        // Water Bolt -- thrusts forward as it casts and opens a rune circle at its head. Its own attack
+        // is its SIGNATURE. Grip and head: HeldStaff's fractions of the item's frame (its sprite's size).
+        // The circle burns in the weapon's own light (HeldCircleColor; the curse's violet unless it says).
+        public virtual Vector2 HeldGrip => HeldStaff.Grip(Item, HeldAsStaff);
+        public virtual Vector2 HeldMuzzle => HeldStaff.Head(Item, HeldAsStaff);
+        public virtual bool HeldDiagonal => HeldAsStaff;
+        public virtual float HeldKickback => -5f;
+        public virtual bool HeldFlash => false;
+        protected virtual Color HeldCircleColor => CurseCostColor;
+        public Color HeldCircle(Player player) => HeldCircleColor;
 
         public override void SetStaticDefaults()
         {

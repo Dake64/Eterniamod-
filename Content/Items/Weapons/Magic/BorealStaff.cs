@@ -12,8 +12,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         // Awakened (the Elementalist's infusion): the crystal breaks into four icicles.
         public override int Signature => ElementalSignature.Shards;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(21, 26, 6, ItemRarityID.Blue);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 44;
+            Item.height = 44;
+        }
 
         // No recipe: found in Ice-biome chests.
     }

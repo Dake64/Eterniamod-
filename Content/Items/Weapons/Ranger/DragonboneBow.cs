@@ -1,3 +1,4 @@
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -13,6 +14,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // on anything wide.)
     public class DragonboneBow : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(18f, 30f);
+        public override Vector2 HeldMuzzle => new Vector2(22f, 30f);
+
         // Its own arrow (D-065); it converts its ammo: its signature is its arrow.
         public override int Round => ModContent.ProjectileType<DragonboneArrow>();
 
@@ -20,8 +24,12 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         public const float DragonShare = 0.6f;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(107, 15, ItemRarityID.Yellow, shootSpeed: 14f, knockBack: 3.5f);
+            Item.width = 34;
+            Item.height = 60;
+        }
 
         public override void OnArrowSpawn(Projectile arrow, Player player, bool perfect)
         {

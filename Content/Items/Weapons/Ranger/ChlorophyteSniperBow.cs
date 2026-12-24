@@ -11,11 +11,18 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // long range without becoming an auto-tracking weapon.
     public class ChlorophyteSniperBow : ArcherBow
     {
+        public override Vector2 HeldGrip => new Vector2(18f, 28f);
+        public override Vector2 HeldMuzzle => new Vector2(22f, 28f);
+
         // Its own arrow (D-065); it keeps the arrow's effect: the ammo's arrow wears it.
         public override int Round => ModContent.ProjectileType<SniperArrow>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetBowDefaults(58, 13, ItemRarityID.Lime, shootSpeed: 14f);
+            Item.width = 30;
+            Item.height = 56;
+        }
 
         public override void UpdateArrow(Projectile arrow, Player player)
         {

@@ -11,8 +11,12 @@ namespace Eternia.Content.Items.Weapons.Summoner
         protected override int WhipProjectile =>
             ModContent.ProjectileType<FusionLashProjectile>();
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetWhipDefaults(52, 26, ItemRarityID.LightPurple);
+            Item.width = 40;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {

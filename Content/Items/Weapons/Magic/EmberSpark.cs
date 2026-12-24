@@ -14,8 +14,13 @@ namespace Eternia.Content.Items.Weapons.Magic
         // Awakened (the Elementalist's infusion): three embers a cast.
         public override int AwakenedShots => ElementalSignature.AwakenedEmberShots;
 
-        public override void SetDefaults() =>
+        public override void SetDefaults()
+        {
             SetElementalDefaults(12, 24, 6, ItemRarityID.White);
+            // the sprite's own frame: HeldStaff places the grip and the head by it
+            Item.width = 40;
+            Item.height = 40;
+        }
 
         public override void AddRecipes()
         {
