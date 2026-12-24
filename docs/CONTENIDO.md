@@ -573,8 +573,8 @@ abre ese archivo para saber cuál de las dos.
 
 | Clase (código) | Nombre visible | Base | Daño | Uso | Defensa | Rareza | Receta | Cómo se obtiene | Estado |
 |---|---|---|---|---|---|---|---|---|---|
-| `AwakenedSoulCore` | Awakened Soul Core | ModItem |  | 30 |  | LightRed | 6 PrototypeCore, 3 SoulofMight, 3 SoulofSight, 3 SoulofFright @ MythrilAnvil | Receta; vía EternalNPC; vía BossChecklistSupport | hecho |
-| `CorruptedSoulCore` | Corrupted Soul Core | ModItem |  | 30 |  | Orange | 2 AncientBattery, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta; vía EternalNPC; vía BossChecklistSupport | hecho |
+| `AwakenedSoulCore` | Awakened Soul Core | ModItem |  | 30 |  | LightRed | 6 PrototypeCore, 3 SoulofMight, 3 SoulofSight, 3 SoulofFright @ MythrilAnvil | Receta; vía EternalNPC; vía BossGuide; vía BossChecklistSupport | hecho |
+| `CorruptedSoulCore` | Corrupted Soul Core | ModItem |  | 30 |  | Orange | 2 AncientBattery, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta; vía EternalNPC; vía BossGuide; vía BossChecklistSupport | hecho |
 
 ## Colocables (6)
 
@@ -624,6 +624,6 @@ abre ese archivo para saber cuál de las dos.
 | `Hydra` | Hydra | NPC | 7000 | 95 | 40 | vía TameSpeciesRegistry | hecho |
 | `Manticore` | Manticore | NPC | 1800 | 75 | 32 | vía TameSpeciesRegistry | hecho |
 | `Phoenix` | Phoenix | NPC | 1500 | 70 | 26 | vía TameSpeciesRegistry | hecho |
-| `Prototype01` | Prototype-01 | Jefe | 6000 | 34 | 20 | vía CorruptedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |
-| `Prototype02` | Prototype-02 | Jefe | 24000 | 70 | 34 | vía AwakenedSoulCore; vía BossCodex; vía BossChecklistSupport; +1 más | hecho |
+| `Prototype01` | Prototype-01 | Jefe | 6000 | 34 | 20 | vía CorruptedSoulCore; vía BossCodex; vía BossGuide; +2 más | hecho |
+| `Prototype02` | Prototype-02 | Jefe | 24000 | 70 | 34 | vía AwakenedSoulCore; vía BossCodex; vía BossGuide; +2 más | hecho |
 | `StarDragon` | Star Dragon | NPC | 14000 | 150 | 60 | vía TameSpeciesRegistry | hecho |

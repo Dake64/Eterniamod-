@@ -1,10 +1,22 @@
 # Estado actual
 
-Última actualización: **2026-12-23**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-24**. Se reescribe al final de cada sesión.
 
 ## Versiones
 
-- **PREPARADA, SIN SUBIR: 0.11.1** (2026-12-23, el dueño: "si a todo"). Es la 0.11 publicada (commit `a6df13d`)
+- **EN EL WORKSHOP AHORA: 0.11.1 EQUIVOCADA** (2026-12-23, 20:17). El dueño publicó desde el juego normal, y
+  subió el código en curso: `.tmod` de 1 993 986 bytes, 1340 archivos, SHA-256 `0bf58004…`, con las armas,
+  armaduras, formas del Prototype-01 y menús sin probar. **No se anunció.**
+- **PREPARADA, SIN SUBIR: 0.11.2** (2026-12-23), la corrección: la 0.11 más el icono del Eterno. En
+  `%USERPROFILE%\.eternia\release-0.11.2` (la carpeta de la 0.11.1, renombrada); 985 archivos, 1 441 188
+  bytes, SHA-256 `bcc3a0a4…`; 208/208 pruebas y carga en un servidor aislado; no abierta en el cliente. El
+  dueño: cerrar Terraria, `Publicar-0.11.2.bat`, Publicar. Ya dio su sí al anuncio y a la etiqueta Fixed
+  (reporte 1584631037504262248), que salen al comprobar que Steam tiene ese archivo. Dijo haberla
+  subido, pero a las 20:34 Steam seguía con la de las 20:17, y el **2026-12-24 a las 9:43 también**: no se
+  puede anunciar todavía.
+  **Cuando esté subida:** pasar el código en curso a 0.11.2 (con número menor, tModLoader cargaría la
+  del Workshop en vez de la local) y avisar al dueño.
+- **Cómo se preparó la 0.11.1 pequeña (historia; sustituida por la 0.11.2).** Es la 0.11 publicada (commit `a6df13d`)
   más el icono de mapa del Eterno, y nada más (D-076). Vive fuera del repo, en
   `%USERPROFILE%\.eternia\release-0.11.1`; `.tmod` de 1 440 933 bytes, SHA-256 `c53d495b…`. Comparada con la del
   Workshop: 985 archivos en las dos; cambian solo la versión, las notas y el atributo de
@@ -533,22 +545,43 @@ la clase de quien lo invoca, "que se sienta que son 4 bosses en 1". Aceptó las 
   más pequeña". **Achicada y guardada** (en el mismo commit que los indicadores; compila): gota de 9x13 (era
   15x21), gotas de alrededor de 3x4 a 5x8 con más aire; muestra antes/ahora enseñada. El dueño,
   con el mod rearmado (14:32): "ya se ve mejor", pero el número se veía pequeño: pasa a escala 0,7.
-  Luego: "bien ya quedó": el aspecto de la gota, aprobado.
+  Luego: "bien ya quedó": el aspecto de la gota, aprobado. (2) La entrada del Prototype "no se ve
+  diferente, no se siente amenazadora": el juego corría el `.tmod` de ayer a las 18:41, sin la
+  entrada rehecha del Guerrero. Falta que el dueño vuelva a armar el mod (Build + Reload) y la mire.
+  **Lección:** cuando el dueño dice que algo no cambió, comparar la hora de `Mods\ETERNIA.tmod`
+  con la del código antes de tocar nada.
 - **2026-12-23, el reporte del Discord (gros oeuf): estandartes de casa vacíos o que desaparecen.** Causa:
   al Eterno le faltaba `[AutoloadHead]` y eso cortaba el dibujo de los estandartes de todos. Ya estaba
   arreglado en `0220ee0` (por el minimapa), pero **los jugadores siguen con la 0.11, que no lo lleva**.
   Hoy: la causa completa en el código y la prueba vigila a cualquier NPC de pueblo.
   Contestado en el reporte el 2026-12-23 (mensaje 1585478821489156117). Sale en la 0.11.1 (ver Versiones).
 - **2026-12-20, el Eterno.** (1) No salía en el minimapa: le faltaba `[AutoloadHead]` (arreglado y
-  guardado con los indicadores; compila; la prueba lo exige). (2) El dueño pidió rediseñar su sprite "ya que tienes
-  mejores skills": dentro de D-050 (sin cuerpo, el vacío con dos luces, humo, flota, sus 14 colores).
-  Fallos nombrados (D-030) y tres conceptos quietos enseñados (A el velo, B el manto vacío, C el
-  espectro; script en el scratchpad). **El dueño eligió B, el manto vacío** (el manto abierto sobre
-  la nada, el vacío de la cara al borde). En obra: los 25 cuadros y el icono, en un generador con
-  codixel; se enseñan antes de meterlos al juego. (2) La entrada del Prototype "no se ve diferente, no se siente amenazadora": el juego
-  corría el `.tmod` de ayer a las 18:41, sin la entrada rehecha del Guerrero. Falta que el dueño
-  vuelva a armar el mod (Build + Reload) y la mire. **Lección:** cuando el dueño dice que algo no
-  cambió, comparar la hora de `Mods\ETERNIA.tmod` con la del código antes de tocar nada.
+  guardado con los indicadores; compila; la prueba lo exige). (2) El dueño pidió rediseñar su sprite
+  "ya que tienes mejores skills": dentro de D-050 (sin cuerpo, el vacío con dos luces, humo, flota,
+  sus 14 colores). Fallos nombrados (D-030) y tres conceptos quietos enseñados (A el velo, B el
+  manto vacío, C el espectro). **El dueño eligió B, el manto vacío** (el manto abierto sobre la
+  nada, el vacío de la cara al borde). **Hecho el generador `tools/gen_eternal.js`** (codixel; los
+  25 cuadros y el icono; pasa `EternalNPCSpriteSourceSmokeTest` contra una copia). Corregidos de
+  paso dos fallos que también tenía el viejo: los puntitos bajo el humo (parecían tierra) y el icono
+  en forma de caja. **Enseñado al dueño (antes/ahora).** **2026-12-21, EN EL JUEGO** (el dueño: "no he
+  visto que cambie el sprite del eternal"): `node tools/gen_eternal.js` escribió los PNG de
+  `Content/NPCs` (el icono pasa de 28x28 a 32x28); pasan sus pruebas; SIN COMMIT, sin mirar en el
+  juego (hace falta "Build + Reload": el `.tmod` de las 03:48 es anterior). `tools/gen_eternal.ps1`
+  (el viejo) se queda hasta que el dueño diga que se puede borrar; correrlo pondría el viejo.
+- **2026-12-20, el aura del Guardián** (el dueño, con captura: "mejora la animación del aura que
+  genera para hacer daño"). **Hecho, SIN COMMIT (compila; sin mirar en el juego).** Fallos
+  nombrados: el anillo era una línea de 2 px fuera de la rejilla que se perdía contra el cielo con
+  un escudo oscuro (el de madera), el polvo blanco de diamante parecía estática, y el pulso que
+  HACE el daño era un brillo de 8 ticks: nada decía "esto pegó". Ahora, en la rejilla 2x2: una
+  **barrera de hexágonos** (más clara junto al borde, como una burbuja) con un borde nítido; al
+  armarse se cierra desde arriba por los dos lados; **cada pulso es una onda** que sale del escudo
+  hasta el borde e ilumina los hexágonos a su paso; si pegó, va a pleno brillo, el borde "suena" al
+  llegar (suave, y menos en escudos rápidos: regla de 3 destellos por segundo) y saltan chispas de
+  cada enemigo golpeado; plantado (Bastión), dorado con almenas y el anillo de dentro; motas del
+  color del escudo en vez del polvo. Maqueta antes/ahora enseñada. `ShieldAuraSourceSmokeTest`
+  fijaba el dibujo viejo (el círculo de segmentos): **cambiada** para fijar el nuevo (la regla de
+  fondo no cambió). `DefensiveAuraProjectile.cs` lleva además 3 cambios de D-069 sin guardar (el
+  escudo en la mano): al hacer commit, separarlos.
 - **2026-12-20, las interfaces del menú (P)** (el dueño, con captura de la pestaña Soul: "quiero que
   nos enfoquemos en todas estas interfaces si puedes mejorarlas dimelas te puedes apoyar con pixel
   art tambien para la ui"). Le enseñé un boceto de Soul y la lista de mejoras; dijo "si hazlo" a

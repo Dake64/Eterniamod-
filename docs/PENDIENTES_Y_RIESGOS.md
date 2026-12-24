@@ -162,6 +162,22 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
   - Lo que ya estaba comprado sigue comprado, con los mismos puntos.
   - Que no baje los FPS con la página abierta (dibuja unas 7000 piezas por fotograma).
   - Con otra escala de interfaz o la ventana pequeña: la barra pasa arriba, con las tres tarjetas.
+- **P2 · El Eterno nuevo, el manto vacío (2026-12-21), sin mirar.** Tras "Build + Reload", en un
+  mundo donde viva el Eterno: quieto, caminando, sentado en una silla y lanzando (cuando hay
+  enemigos cerca) se ve el manto abierto con dos luces y el farol delante, sin cortes entre
+  cuadros; el humo de abajo no toca el suelo. Su cabeza en el minimapa, el mapa grande y el menú
+  de casas es la capucha con las dos luces.
+- **P2 · El aura del Guardián, rehecha como barrera (2026-12-20), sin jugar.** Cualquier personaje
+  con un escudo (mejor un Guardián, para ver el Bastión). Mirar:
+  - Al levantar el escudo (clic izquierdo mantenido), el borde y los hexágonos se cierran desde
+    arriba por los dos lados en medio segundo; suena la campanita y sale la primera onda.
+  - De día, contra el cielo, con el escudo de madera (el más oscuro): se tiene que ver el borde.
+  - Con enemigos dentro: en cada pulso una onda sale del escudo al borde, chispas en cada enemigo
+    golpeado y el borde brilla al llegar la onda. Sin enemigos, la onda es más tenue.
+  - Que no canse la vista con un escudo rápido (el Eternal Aegis pulsa cada 14 ticks).
+  - Plantado (Bastión, la Q del Guardián): dorado, con almenas alrededor y el anillo de dentro.
+  - En multijugador: el otro jugador ve las ondas y las chispas. Y que no baje el FPS con el
+    radio grande del final (40 bloques).
 - **P2 · El Eterno no salía en el minimapa (2026-12-20, captura del dueño).** **RESUELTO en el
   código el mismo día (guardado con los indicadores; compila; sin mirar en el juego).** `EternalNPC_Head.png` existía,
   pero a la clase le faltaba `[AutoloadHead]` (nunca lo tuvo), así que tModLoader no cargaba su

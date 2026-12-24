@@ -208,6 +208,37 @@ del Guerrero que llevan a subclases cerradas sin decirlo. Boceto enseñado; el d
   `DrawTitleBand`); Establo con chips de icono y la corona del líder. 4 iconos más (46).
 - Compila; sin mirar en el juego.
 
+## 2026-12-21 - El Eterno nuevo, en el juego
+
+El dueño: "no he visto que cambie el sprite del eternal". El dibujo del manto vacío (concepto B, que el
+dueño eligió el 2026-12-20) estaba solo en `tools/gen_eternal.js`; `node tools/gen_eternal.js` lo
+escribe ya en `Content/NPCs/EternalNPC.png` (40x1400, 25 frames) y `EternalNPC_Head.png` (32x28; antes
+28x28). Sus 14 colores de siempre (usa 13), sin cuerpo (D-050). Pasan EternalNPCSprite, PixelScale y las
+demás de arte. `tools/gen_eternal.ps1` (el dibujo viejo) sigue ahí hasta que el dueño diga; correrlo
+volvería a poner el viejo. Sin mirar en el juego.
+
+## 2026-12-20 - El aura del Guardián, una barrera; el Eterno, redibujado (sin meter al juego)
+
+- **El aura de los escudos** (`Content/Projectiles/Guardian/DefensiveAuraProjectile.cs`; el dueño:
+  "mejora la animación del aura que genera para hacer daño"). Antes: una línea de 2 px fuera de la
+  rejilla, polvo blanco de diamante y un brillo de 8 ticks en el pulso. Ahora, celda a celda en la
+  rejilla 2x2 con `MagicPixel` en luz sumada: una barrera de hexágonos (`OnHexEdge`, dos rejillas
+  desplazadas) más clara junto al borde; el borde con el círculo del punto medio (sin celdas
+  dobles, que la luz sumada pintaría como nudos); el armado se cierra desde arriba; cada pulso
+  lanza una onda (`DrawWave`: 7 ticks del escudo al borde, con los hexágonos de su estela
+  encendidos) en todas las pantallas (el temporizador corre en todas; la onda del dueño pega), a
+  pleno brillo si pegó; el borde "suena" al llegar, atenuado con `pulseInterval / 15`; chispas y
+  un brillo pequeño en cada enemigo golpeado (`StrikeFx`; en las otras pantallas, en los enemigos
+  dentro, `StrikeFxInside`); plantado, dorado con almenas (`DrawBattlements`) y el anillo de
+  dentro; motas del color del escudo en vez de `DustID.GemDiamond`. `ShieldAuraSourceSmokeTest`
+  fija el dibujo nuevo y prohíbe el polvo de diamante.
+- **El Eterno, concepto B "el manto vacío"**: `tools/gen_eternal.js` (codixel) dibuja los 25 cuadros
+  y el icono: la capucha con la punta caída hacia atrás, el manto abierto de la cara al borde sobre
+  el vacío, las dos luces, la solapa con luz, el borde roto en lenguas de humo, el farol colgado de
+  un zarcillo de sombra, una mota de alma que sube del farol. Solo sus 14 colores (el script se
+  niega a escribir otro). Con `--out` escribe en otra carpeta para enseñarlo: aún no está en
+  `Content/NPCs`.
+
 ## 2026-12-20 - La gota del Crimson Trail, más pequeña; el Eterno, en el minimapa
 
 - Objetivo: el dueño, con capturas: la gota en MAX "quítala o hazla más pequeña, siento que no queda
