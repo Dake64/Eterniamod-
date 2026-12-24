@@ -1,75 +1,56 @@
-// Molten Gutripper -- the Warrior's hell-tier greatsword, the heavy hitter that closes pre-Hardmode
-// (D-069 sample). An obsidian cleaver forged in the Underworld: a saw-toothed spine that hooks back
-// toward the hilt (it RIPS), a cutting edge still glowing from the forge, a crack of magma down the
-// fuller whose heat runs from the guard to the point, a hellstone guard shaped like a jaw with an
-// ember for an eye, a charred leather grip and an ember pommel in a claw.
-// Light from the top-left: on the lattice that is the spine side (low b).
+// Molten Gutripper -- the Warrior's hell-tier greatsword (D-069, reforged in D-078). A slab of
+// obsidian struck into facets, three great hooks torn out of its back that rake toward the hand (it
+// RIPS), a cutting edge that never cooled since the forge, and a crack of magma down its middle whose
+// heat runs from the guard to the point. The guard is a hellstone jaw that bites the blade; an ember
+// sits in the pommel's claw.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 40;
+const F = require("../weapon-forge.js");
+const K = F.K, N = 40;
 
 const palette = {
-  k: "2A1F36", k1: "1A1322", k2: "2A1F36", k3: "3D3050", k4: "5B4A73", k5: "8C7CAA",   // obsidian
-  h: "8A2A16", h1: "4E1410", h2: "8A2A16", h3: "C24A22", h4: "EC7A34",                 // hellstone
-  w: "43281C", w1: "24160F", w2: "43281C", w3: "6A4330",                               // leather
-  E: "FF8A2A", M: "FF6418", L: "FFC845", W: "FFF4C8",                                   // the heat (glow)
+  ...F.ramp("k", ["18101F", "2C2038", "453556", "68547E", "9C88B0", "D8CCE0"]),    // obsidian
+  ...F.ramp("h", ["3A0C14", "7A2016", "BE4420", "F07A34", "FFB468"]),              // hellstone
+  ...F.ramp("w", ["1E1212", "3C221C", "68402E", "966244"]),                        // charred leather
+  R: "D83A14", M: "FF6A18", E: "FF9A2C", L: "FFD04C", W: "FFF6D0",                  // the heat (glow)
 };
-
-// the blade's spine and edge (b limits) at a point along it, and the crack's line
-const TIP = 76;
-function spine(a) {
-  if (a >= 64) return Math.round(-6 + (a - 64) * 0.5);                  // the clip point
-  // saw teeth hooking back toward the hilt: rise slowly toward the point, drop sharply
-  if (a >= 29 && a <= 61) { const t = (a - 29) % 8; return -6 - (t < 6 ? Math.floor(t / 2) : 0); }
-  return -6;
-}
-function edge(a) {
-  if (a >= 66) return Math.round(4 - Math.pow((a - 66) / (TIP - 66), 1.6) * 4);
-  return a < 30 ? 3 : 4;                                                // a little belly past the ricasso
-}
-const CRACK = [0, 0, 1, 1, 1, 0, -1, -1, -2, -1, 0, 0, 1, 0, -1, -1];   // irregular, as a crack is
-const crackB = (a) => -1 + CRACK[K.mod(a, 16)];
+const CRACK = [[23, 0.4], [27, -0.8], [30, 0.9], [34, -0.5], [37.4, 1.1], [41, -0.6], [44.6, 0.7], [49, 0]];
+const SIDE = [[[27, -0.8], [29, -2.8]], [[34, -0.5], [36.2, -2.8]], [[37.4, 1.1], [39.4, 3]]];
 
 function draw(f) {
-  const hot = 27 + f * 9;                                               // where the heat is this frame
-  return K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    // ---- the pommel: an ember in a hellstone claw
-    if (d(4, 0) <= 0.8) return f % 2 ? "L" : "M";
-    if (d(4, 0) <= 2.2) return b < -1 ? "h3" : b < 2 ? "h2" : "h1";
-    if (a >= 6 && a <= 8 && Math.abs(b) <= 1) return b < 0 ? "h2" : "h1";
-    // ---- the grip: charred leather, wrapped
-    if (a >= 9 && a <= 19 && Math.abs(b) <= 1) {
-      if (a === 9 || a === 19) return b < 0 ? "h3" : "h2";              // hellstone collars
-      const wrap = K.mod(a - 10, 3) === 0;
-      return wrap ? (b < 0 ? "w3" : "w2") : b > 0 ? "w1" : "w2";
-    }
-    // ---- the guard: a hellstone jaw whose ends hook up the blade like fangs, an ember for an eye
-    if (a >= 20 && a <= 23 && Math.abs(b) <= 7) {
-      if (a >= 21 && a <= 22 && Math.abs(b) <= 1) return b === 0 || a === 22 ? "L" : "M";
-      const t = b < -3 ? 4 : b < 1 ? 3 : b < 4 ? 2 : 1;
-      return "h" + Math.max(1, a === 20 ? t - 1 : t);
-    }
-    if (a >= 24 && a <= 27 && Math.abs(b) >= 5 && Math.abs(b) <= 7 - (a - 24) * 0.6) return b < 0 ? (a === 27 ? "h4" : "h3") : "h1";
-    // ---- the blade
-    if (a >= 25 && a <= TIP) {
-      const sp = spine(a), ed = edge(a);
-      if (b < sp || b > ed) return "";
-      if (b === ed) return a > 27 ? "E" : "h3";                         // the edge still glows from the forge
-      if (b === ed - 1) return "h2";                                    // the heated bevel
-      if (b < -6) return b === sp ? "k5" : "k4";                        // the teeth, lit on top
-      if (b === sp) return "k4";
-      if (b === sp + 1) return "k3";
-      // the magma crack down the fuller, its heat running guard to point frame by frame
-      if (a >= 28 && a <= 62) {
-        const cb = crackB(a);
-        if (b === cb || b === cb + 1) return a >= hot && a < hot + 7 ? (a === hot + 3 ? "W" : "L") : "M";
-        if ((b === cb - 2 || b === cb + 3) && (K.mod(a, 16) === 4 || K.mod(a, 16) === 11)) return "h3";     // the crack's branches
-      }
-      return b <= 0 ? "k2" : "k1";
-    }
-    return "";
+  const s = F.forge(N, palette);
+  const hot = 24 + f * 8.4;                                                                // where the heat is this frame
+  s.tube([[6, 0], [18, 0]], 1.45, F.wrap("w", 3.1, 4, 2));
+  // the blade
+  s.blade({
+    path: [[19, 0], [53.6, 0]], wide: [[[0, 3.6], [6, 4.4], [25, 4.6], [30, 2.6], [34.6, 0]], [[0, 3.8], [8, 4.6], [22, 5], [29, 3], [34.6, 0]]],
+    skin: ({ t, d, a, b, u }) => {
+      if (d > b - 0.78 && t > 1) return u > hot && u < hot + 8 ? "L" : "E";                 // the edge that never cooled
+      if (d > b - 1.5 && t > 1) return "R";
+      if (d < -a + 0.75) return "k6";
+      const p = F.mod(t - d * 1.4, 11);                                                    // the facets it was struck into
+      if (t < 2.4) return "k1";
+      return d < 0 ? (p < 2.6 ? "k4" : "k3") : p < 2.6 ? "k3" : p < 7 ? "k2" : "k1";
+    },
   });
+  // the hooks, torn back toward the hand: they grow out of the back, so nothing parts them from it
+  for (const [u, l] of [[27.6, 4.6], [35.6, 5], [43.2, 4]]) s.blade({ path: [[u + 3.4, -2.9], [u + 0.6, -4 - l * 0.32], [u - 2.8, -4 - l * 0.6]], wide: [[[0, 1.9], [3, 1.5], [7.6, 0.1]], [[0, 1.9], [3, 1.5], [7.6, 0.1]]], skin: ({ t, d, a, b }) => (t < 1.6 ? "k4" : d > b - 0.75 ? "k6" : t > 5.4 ? "k5" : "k3"), ink: 0 });
+  // the crack and its branches
+  for (const q of SIDE) s.stroke(q, "R");
+  for (let i = 1; i < CRACK.length; i++) for (let j = 0; j <= 10; j++) {
+    const u = CRACK[i - 1][0] + ((CRACK[i][0] - CRACK[i - 1][0]) * j) / 10, v = CRACK[i - 1][1] + ((CRACK[i][1] - CRACK[i - 1][1]) * j) / 10;
+    s.dot(u, v, u > hot && u < hot + 7 ? (u > hot + 2.4 && u < hot + 5 ? "W" : "L") : "M");
+    if (u > hot + 1 && u < hot + 6) s.dot(u, v + 0.75, "L");
+  }
+  // the jaw: upper and lower mandible, fangs closing on the blade
+  for (const k of [-1, 1]) {
+    s.tube([[18.4, 0.8 * k], [18, 5 * k], [21.4, 7.4 * k], [26, 6 * k]], [[0, 2.4], [5, 2.1], [9, 1.5], [14, 0.3]], "h");
+    s.tube([[21.4, 5.4 * k], [22.6, 3 * k]], [[0, 1], [2.7, 0.4]], () => "h5", { ink: 9 });
+  }
+  s.ball(18.4, 0, 2.7, "h"); s.ball(18.4, 0, 1.3, ({ dv }) => (dv < 0.1 ? "W" : "L"), { ink: 9 });
+  // the ember in its claw
+  s.ball(4.2, 0, 2.4, "h"); s.ball(4.2, 0, 1.2, ({ dv }) => (f % 2 ? (dv < 0 ? "W" : "L") : dv < 0 ? "L" : "M"), { ink: 1 });
+  return s.g;
 }
 
 // ---- the finisher's FISSURE (MoltenFissure): the ground split open where the blow lands ---------
@@ -130,7 +111,7 @@ function fissure(f) {
 module.exports = {
   name: "MoltenGutripper",
   sprites: [
-    { path: "Content/Items/Weapons/Warrior/MoltenGutripper", W: N, H: N, frames: 4, ticks: 7, palette, dark: "0E0812", glow: "EMLW", draw },
+    { path: "Content/Items/Weapons/Warrior/MoltenGutripper", W: N, H: N, frames: 4, ticks: 7, palette, dark: "0C0612", rim: [0.6, 0.78], glow: "RMELW", draw },
     { path: "Content/Projectiles/Warrior/MoltenFissure", W: FW, H: FH, frames: 4, palette: fissurePalette, outline: false, draw: fissure },
   ],
 };

@@ -173,7 +173,7 @@
 ## Siguiente paso concreto
 
 **Una identidad por arma (D-077): la muestra de siete está programada y guardada en su commit, SIN JUGAR
-(2026-12-24).** Las armas de D-069 se guardaron antes (`95a276f`). Compila y pasan las 218 pruebas.
+(2026-12-24).** Las armas de D-069 se guardaron antes (`95a276f`); las otras 18 espadas, en `3a70eb8`. Compila y pasan las 218 pruebas.
 
 | Arma | Lo que hace ahora | Archivo |
 |---|---|---|
@@ -187,6 +187,12 @@
 
 **Y las 18 espadas que faltaban (2026-12-24), SIN JUGAR:** ninguna de las 21 comparte ya el combo; qué hace
 cada una, en `identidad-armas.md`, sección 5. Compila y pasan las 218 pruebas.
+
+**Las 21 espadas redibujadas (2026-12-24, D-078), SIN JUGAR:** cada una enseña lo que hace; los
+diseños siguen en `tools/weapons` y usan la forja nueva (`tools/weapon-forge.js`). Cinco tienen la empuñadura
+aparte (`_Hilt.png`), y en la Sanguine Cleaver y la Soulforged Greatsaber los fotogramas son la carga y los
+disparos que quedan. Compila y pasan las 218 pruebas; vistas en el banco de pruebas, no en el juego.
+Desde ahora cada familia recibe a la vez su forma de pelear y su redibujado.
 
 Lo siguiente: **los puños (12)** y después escudos, bastones, magia, arcos, armas de fuego, prototipos, energía,
 látigos y criaturas (el dueño, 2026-12-24: "sigue con las demas armas"), preguntando antes de cada commit;

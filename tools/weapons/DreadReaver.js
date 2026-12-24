@@ -1,48 +1,44 @@
-// Dread Reaver -- a falx (D-069): a war scythe's blade on a sword's long grip. The blade hooks
-// forward, its cutting edge on the inside of the curve, and that edge holds a crimson glow that
-// breathes; the long grip is bound in chain, with a ring for a guard and a spiked iron pommel.
-// Light from the top-left: the spine side (low b).
+// Dread Reaver -- a reaper's sickle on a sword's grip (D-069, reforged in D-078). The blade leaves the
+// haft, swells and hooks right round, cutting on the INSIDE of the curve: that edge burns crimson and
+// breathes. A barb behind the socket, a long haft bound in chain, a spike under the hand.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 32, TIP = 58;
+const F = require("../weapon-forge.js");
+const N = 32;
 
 const palette = {
-  i: "4A464E", i1: "242228", i2: "3A3640", i3: "5E5A66", i4: "8A8692",   // dark iron
-  c: "5E5A66", c1: "2E2C34", c2: "5E5A66", c3: "94909C",                  // chain
-  g: "2A2228", g1: "16121A", g2: "2A2228",                                // grip leather
-  d: "6E1A26", d1: "46101C", d2: "6E1A26",                                // the bevel, dried red
-  R: "A01828", S: "D83040", T: "FF6A70",                                  // the breathing edge (glow)
+  ...F.ramp("k", ["17131F", "2C2636", "4A4256", "746A80", "AAA0AE", "DAD2D6"]),   // black iron
+  ...F.ramp("h", ["1E1016", "3A1C22", "5E2E2C", "8A4A3A", "B87856"]),              // the haft
+  R: "D01830", S: "FF4040", T: "FFB090",                                          // the edge (glow)
 };
-const BREATH = ["R", "S", "T", "S"];
-const bend = (a) => (a < 23 ? 0 : Math.round(Math.pow((a - 23) / (TIP - 23), 2) * 7));   // it hooks forward
-const sp = (a) => bend(a) - 3 - (a > 35 && a < 50 ? 1 : 0);
-const ed = (a) => (a > TIP - 5 ? bend(a) + 2 - Math.round((a - (TIP - 5)) * 1.2) : bend(a) + 2);
 
 function draw(f) {
-  return K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    if (a <= 3 && Math.abs(b) <= 1) return a === 1 ? "i4" : "i2";                      // the spiked pommel
-    if (d(5, 0) <= 1.8) return b < 0 ? "i4" : "i1";
-    if (a >= 7 && a <= 19 && Math.abs(b) <= 1) {                                        // the long chained grip
-      if (K.mod(a, 3) === 0) return b < 0 ? "c3" : "c1";
-      return b === 0 ? "g2" : b < 0 ? "c2" : "g1";
-    }
-    if (d(21, 0) <= 2.6 && d(21, 0) >= 1.4) return b < 0 ? "i4" : "i2";               // the ring guard
-    if (a >= 21 && a <= 22 && Math.abs(b) <= 1) return "i3";
-    if (a >= 23 && a <= TIP) {
-      const s = sp(a), e = ed(a);
-      if (b < s || b > e) return "";
-      if (b === e) return BREATH[f];                                                      // the inner edge breathes
-      if (b === e - 1) return "d2";
-      if (b === s) return "i4";
-      if (b === s + 1) return "i3";
-      return b < bend(a) ? "i2" : "i1";
-    }
-    return "";
+  const s = F.forge(N, palette);
+  const breath = [0, 1, 2, 1][f];
+  // the haft, chain wound round it
+  s.tube([[4, 0], [18, 0]], 1.3, ({ t, d, tone }) => (F.mod(t + d, 3.1) < 1 ? "k" + (d < 0 ? 5 : 3) : "h" + tone));
+  s.plate([[1.4, 0], [4, -1.9], [5.6, 0], [4, 1.9]], "k", { bevel: 1.1, face: 4 });
+  // the blade
+  s.blade({
+    path: [[16, -1], [20.5, -3.6], [26.5, -5.6], [32.6, -4.6], [36.6, -0.6], [37.6, 4.6]],
+    wide: [[[0, 1.4], [5, 2], [12, 2.4], [19, 1.7], [25, 0.8], [28, 0.2]], [[0, 1.6], [4, 2], [9, 3.2], [15, 3.4], [21, 2], [28, 0.2]]],
+    skin: ({ t, d, a, b, long }) => {
+      if (t > 3.5 && d > b - 0.8) return breath === 2 ? (t > 9 && t < 20 ? "T" : "S") : breath === 1 ? (t > 12 && t < 17 ? "T" : "S") : t > 8 && t < 21 ? "S" : "R";
+      if (t > 3.5 && d > b - 1.55) return breath ? "R" : "k1";
+      if (d < -a + 0.75) return t < 3 ? "k4" : t > 8 && t < 16 ? "k6" : "k5";
+      if (long - t < 5) return "k4";
+      const p = t + d * 0.8;
+      return p > 9 && p < 11.4 ? "k4" : d < 0.1 ? "k3" : "k2";
+    },
   });
+  // the socket and its barb
+  s.tube([[17.4, 1], [18, 3.6], [15.6, 5.8], [12.4, 6]], [[0, 1.8], [3, 1.4], [6, 1], [9.4, 0.3]], "k");
+  s.ball(17.2, -0.2, 2.5, "k");
+  s.dot(17.3, -0.2, breath === 2 ? "T" : breath ? "S" : "R");
+  return s.g;
 }
 
 module.exports = {
   name: "DreadReaver",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/DreadReaver", W: N, H: N, frames: 4, ticks: 9, palette, dark: "100A0E", glow: "RST", draw }],
+  sprites: [{ path: "Content/Items/Weapons/Warrior/DreadReaver", W: N, H: N, frames: 4, ticks: 9, palette, dark: "0C0810", rim: [0.6, 0.78], glow: "RST", draw }],
 };

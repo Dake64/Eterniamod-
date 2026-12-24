@@ -110,36 +110,14 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
                 DrawGhosts(Gold, fired ? 5 : 2, 0.17f, fired ? 0.6f : 0.25f);
             }
 
-            DrawSword(light);
+            // the cells in its cylinder are its frames: as many lit as it has left. Only the wielder counts them.
+            bool counts = Projectile.owner == Main.myPlayer && Owner.HeldItem.ModItem is SoulforgedGreatsaber;
+            DrawSword(light, frame: counts ? ((SoulforgedGreatsaber)Owner.HeldItem.ModItem).Cells : -1);
 
             if (kick > 0.05f)
             {
                 DrawSword(new Color(Spark.R, Spark.G, Spark.B, 0), opacity: kick);
             }
-
-            // the cells in the guard: lit, or a dark socket
-            if (Projectile.owner != Main.myPlayer || Owner.HeldItem.ModItem is not SoulforgedGreatsaber saber)
-            {
-                return;
-            }
-
-            Vector2 way = Angle.ToRotationVector2();
-            Vector2 side = way.RotatedBy(-Facing * MathHelper.PiOver2);
-            ArtCells.Begin();
-
-            for (int i = 0; i < SoulforgedGreatsaber.MostCells; i++)
-            {
-                Vector2 at = Hand + way * (20f + 9f * i) + side * 11f;
-                bool lit = i < saber.Cells;
-                ArtCells.Line(at, at + way * 4f, lit ? Gold : new Color(70, 56, 40), 2);
-
-                if (lit)
-                {
-                    ArtCells.Dot(at + way * 2f, Spark);
-                }
-            }
-
-            ArtCells.End(Color.White, new Color(44, 30, 16));
         }
     }
 }

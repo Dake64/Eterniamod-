@@ -132,7 +132,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
             Angle = Aim;
             Hand = Shoulder + Aim.ToRotationVector2() * 14f;
             DrawTear(Hand + Aim.ToRotationVector2() * 18f, Aim + MathHelper.PiOver2, open, 18f);
-            DrawSword(light, hilt: 22);
+            DrawSword(light, hilt: true);
             Hand = there;
             Angle = a;
         }

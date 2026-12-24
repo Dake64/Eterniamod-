@@ -1,51 +1,54 @@
-// Titan's Gutcleaver -- a titan's slab (D-069). Bronze plates riveted edge to edge with a steel edge
-// welded on along its length; a stepped flat end; a massive guard and pommel. A rune on each plate
-// wakes in turn, and on the last beat all of them -- the quake.
-// Light from the top-left: the spine side (low b).
+// Titan's Gutcleaver -- a slab made to fall (D-069, reforged in D-078). It swells toward its end, where
+// all the weight is: a face of dark stone in a riveted bronze frame, a steel edge welded along it, a
+// blunt squared end. Three runes are cut deep in the stone and wake in turn; on the last beat all of
+// them burn: the quake. A block of a guard, a cube for a pommel, a grip for two hands.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 40, TIP = 76;
+const F = require("../weapon-forge.js");
+const N = 40;
 
 const palette = {
-  z: "A8783C", z1: "4E3418", z2: "7A5428", z3: "A8783C", z4: "D8AA64",   // bronze
-  s: "A0A8B4", s1: "5A6270", s2: "A0A8B4", s3: "D4DAE2",                  // the welded steel edge
-  k: "3A2A1E", k1: "1E140C", k2: "3A2A1E", k3: "5A4430",                  // the grip
-  r: "5A3C1C",                                                            // a sleeping rune
-  O: "FF9A30", Q: "FFE08A",                                               // a woken rune (glow)
+  ...F.ramp("z", F.METAL.bronze),
+  ...F.ramp("k", ["1C1824", "342E3C", "524A56", "766C72", "A29890"]),              // the stone
+  ...F.ramp("s", F.METAL.steel),
+  ...F.ramp("l", ["1C1016", "3A2024", "643A2E", "92603E"]),                        // the grip
+  o: "14101A",                                                                    // a sleeping rune
+  O: "FF8420", Q: "FFD870",                                                       // a woken one (glow)
 };
-const PLATES = [[30, 40], [41, 51], [52, 62], [63, TIP]];
-const SP = -6, ED = 5;
+// the runes, cut square to the screen so they read at the angle the slab is carried: eye, bond, fall
+const RUNES = [
+  [".###.", "#...#", "#.#.#", "#...#", ".###."],
+  ["#...#", ".#.#.", "..#..", ".#.#.", "#...#"],
+  ["..###", "...##", "..#.#", ".#...", "#...."],
+];
+const AT = [27.2, 35, 43];
 
 function draw(f) {
-  return K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    if (d(4, 0) <= 2.6) return d(4, 0) <= 1 ? (f === 3 ? "O" : "r") : b < 0 ? "z4" : "z2";   // pommel with a rune
-    if (a >= 7 && a <= 22 && Math.abs(b) <= 1) return K.mod(a, 3) === 0 ? (b < 0 ? "z4" : "z2") : b > 0 ? "k1" : "k3";
-    if (a >= 23 && a <= 29 && Math.abs(b) <= 8) {                                       // the massive guard
-      if (Math.abs(b) >= 7) return b < 0 ? "z4" : "z1";
-      if (a === 26 && Math.abs(b) === 4) return "s3";                                    // rivets
-      return a === 23 ? "z1" : b < 0 ? "z4" : b < 3 ? "z3" : "z2";
-    }
-    if (a >= 30 && a <= TIP) {
-      const step = a > TIP - 6 ? (a > TIP - 3 ? 4 : 2) : 0;                              // the stepped end
-      if (b < SP + step || b > ED) return "";
-      if (b >= ED - 1) return b === ED ? "s3" : "s1";                                    // the steel edge
-      for (let i = 0; i < PLATES.length; i++) {
-        const [lo, hi] = PLATES[i];
-        if (a < lo || a > hi) continue;
-        if (a === hi && i < 3) return "z1";                                              // the seam
-        if (a === lo + 1 && (b === SP + 1 + step || b === ED - 3)) return "s3";         // rivets
-        const mid = Math.round((lo + hi) / 2);
-        if (d(mid, -1) <= 1.6 && (a === mid || b === -1)) return f === 3 || f === i ? (a === mid && b === -1 ? "Q" : "O") : "r";
-      }
-      if (b === SP + step) return "z4";
-      return b < 0 ? "z3" : "z2";
-    }
-    return "";
+  const s = F.forge(N, palette);
+  s.tube([[6, 0], [19, 0]], 1.5, F.wrap("l", 3.54, 4, 2));
+  s.plate([[3.4, -2.2], [7.4, -2.2], [7.4, 2.2], [3.4, 2.2]], "z", { bevel: 1.1, face: 3 });
+  // the slab: the bronze frame, the stone sunk in it
+  s.plate([[19, -3.8], [38, -5.4], [47.6, -6.8], [50.6, -3.8], [49, 5.4], [38, 5.2], [19, 4]], "z", { bevel: 1, tones: [5, 5, 3, 2], face: ({ deep }) => (deep < 1.9 ? "z3" : "z2") });
+  s.plate([[21, -2], [38, -3.4], [46.6, -4.6], [48.2, -3], [47.2, 3], [38, 2.8], [21, 2]], "k", {
+    bevel: 0.9, tones: [1, 1, 3, 4],                                                        // sunk: shaded at the top, lit below
+    face: ({ u, v }) => { return "k" + (v < 0.2 + (u - 30) * -0.01 ? 3 : 2); }, ink: 0,
   });
+  // the welded edge
+  s.plate([[22, 3.7], [38, 4.9], [49.4, 5.1], [48.4, 6.4], [38, 6.6], [22, 5.6]], "s", { bevel: 0.75, tones: [5, 5, 6, 6], face: 4, ink: 2 });
+  // rivets
+  for (const [u, v] of [[24, -3.5], [31.4, -4.1], [39, -4.9]]) s.dot(u, v, "z6");
+  // the runes
+  RUNES.forEach((r, i) => {
+    const on = f === i || f === 3, [x, y] = s.xy(AT[i], -0.2 - i * 0.2).map(Math.round);
+    r.forEach((l, j) => { for (let c = 0; c < 5; c++) if (l[c] === "#") s.at(x - 2 + c, y - 2 + j, on ? (c === 2 && j === 2 ? "Q" : f === 3 ? "Q" : "O") : "o"); });
+  });
+  // the guard
+  s.plate([[16.6, -5.6], [21, -5.6], [21, 5.8], [16.6, 5.8]], "z", { bevel: 1.1, face: 3 });
+  s.dot(18.8, -3.6, "z6"); s.dot(18.8, 3.6, "z5"); s.stroke([[18.8, -1.4], [18.8, 1.4]], f === 3 ? "Q" : "z1");
+  return s.g;
 }
 
 module.exports = {
   name: "TitansGutcleaver",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/TitansGutcleaver", W: N, H: N, frames: 4, ticks: 10, palette, dark: "180E06", glow: "OQ", draw }],
+  sprites: [{ path: "Content/Items/Weapons/Warrior/TitansGutcleaver", W: N, H: N, frames: 4, ticks: 10, palette, dark: "120A0E", rim: [0.6, 0.78], glow: "OQ", draw }],
 };

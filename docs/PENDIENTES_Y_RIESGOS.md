@@ -53,6 +53,13 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
     pasear los pétalos y soltar. Su tajo normal pega algo menos que antes, porque ahora se cuentan sus marcas.
   - **En multijugador:** devolver un disparo (que no quede el original en la otra pantalla), las fauces, las
     espinas, la caída y las que siguen el cursor (Hemoblade, pétalos).
+- **P1 · Las 21 espadas redibujadas (2026-12-24, D-078), sin ver en el juego** (sí en el banco de pruebas):
+  - En la barra rápida, en la mano, a la espalda y tiradas en el suelo: que se reconozcan a tamaño normal.
+  - **Bloodletter, Bonewarden, Nullsteel, Quicksilver y Requiem**: cuando la hoja se va (sangre, espina, grieta,
+    mercurio, pétalos), en la mano queda la empuñadura entera, sin cortes y del mismo color.
+  - **Sanguine Cleaver**: al cargar, sus tres pozos se llenan uno por uno. **Soulforged Greatsaber**: el tambor
+    enseña las celdas que quedan y se apagan al disparar.
+  - **Serrated Iron Blade**: al serrar, un brillo corre por la punta de los dientes del dibujo.
 - **P3 · Sin uso desde las 18 espadas:** `SawGrind` (remate), `SanguineCharge` y el combo común
   (`HeldSwing`): ninguna espada lo usa ya. Preguntar antes de borrarlos.
 - **P3 · El chasquido de los látigos cae antes de tiempo (visto 2026-12-24).** El destello y las espinas de

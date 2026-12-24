@@ -10,6 +10,7 @@ $ErrorActionPreference = "Stop"
 #   * its design draws it; the old generator that still lists it skips it ($byJs);
 #   * every _Glow sheet sits beside the sprite it lights, the same size (drawn over it, frame for
 #     frame, at full strength: WeaponGlow, WeaponGlowGlobalItem, the whip and the barb);
+#   * a sword whose blade leaves the hilt has its hilt drawn alone beside it (_Hilt, D-078);
 #   * the sword is IHeldMoves since D-077 (its own moves, HeldMove: noMelee, noUseGraphic, their own
 #     sound), counted by SwordDpsSourceSmokeTest; the gun and the staff are IHeldWeapon (HeldWeapon draws
 #     them and never deals damage);
@@ -54,7 +55,25 @@ foreach ($glow in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons"), (
     $a = [System.Drawing.Image]::FromFile($glow.FullName); $b = [System.Drawing.Image]::FromFile($base)
     try { if ($a.Width -ne $b.Width -or $a.Height -ne $b.Height) { throw "$($glow.Name) is $($a.Width)x$($a.Height) but its sprite is $($b.Width)x$($b.Height)." } } finally { $a.Dispose(); $b.Dispose() }
 }
-foreach ($pin in @('_Glow', 'ModContent.HasAsset')) {
+# --- a hilt drawn alone (D-078) ----------------------------------------------------------------------
+# A sword whose blade leaves the hilt (a whip of vertebrae, a stream of mercury, petals, the void, a
+# blade of blood) has <Item>_Hilt.png: one picture the size of ONE frame of the item, so its grip falls
+# on the hand like the sword's. A move that asks for the hilt alone needs its sword to have one.
+foreach ($hilt in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons") -Recurse -Filter *_Hilt.png) {
+    $base = $hilt.FullName -replace '_Hilt\.png$', '.png'
+    if (-not (Test-Path $base)) { throw "$($hilt.Name) is the hilt of nothing: no $([IO.Path]::GetFileName($base))." }
+    $a = [System.Drawing.Image]::FromFile($hilt.FullName); $b = [System.Drawing.Image]::FromFile($base)
+    try { if ($a.Width -ne $b.Width -or $a.Height -ne $b.Width) { throw "$($hilt.Name) is $($a.Width)x$($a.Height), not one $($b.Width)x$($b.Width) frame of its sword." } } finally { $a.Dispose(); $b.Dispose() }
+}
+$hiltOf = @{ VertebraLash = 'Warrior\BonewardenSabre'; MercuryBlade = 'Warrior\QuicksilverFang'; RiftCut = 'Warrior\NullsteelReaver'; PetalStorm = 'Warrior\CrimsonRequiem'; BloodCut = 'Promotion\BloodletterBlade' }
+foreach ($move in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles\Warrior\Moves") -Filter *.cs) {
+    if ((Get-Content -Raw $move.FullName) -notmatch 'hilt: true') { continue }
+    if (-not $hiltOf.ContainsKey($move.BaseName)) { throw "$($move.BaseName) draws a hilt alone: name its sword in this test's $('$')hiltOf and give it a _Hilt picture." }
+    if (-not (Test-Path (Join-Path $repoRoot "Content\Items\Weapons\$($hiltOf[$move.BaseName])_Hilt.png"))) { throw "$($move.BaseName) draws $($hiltOf[$move.BaseName])'s hilt alone, but it has no _Hilt picture." }
+}
+if ((Src "Content\Projectiles\Held\HeldMove.cs") -notmatch 'WeaponGlow\.Hilt\(item') { throw "HeldMove draws a lone hilt from its own picture (WeaponGlow.Hilt), never by cutting a square off the sword." }
+
+foreach ($pin in @('_Glow', '_Hilt', 'ModContent.HasAsset')) {
     if ((Src "Content\Systems\WeaponGlow.cs") -notmatch [regex]::Escape($pin)) { throw "WeaponGlow must find a weapon's sheet by '$pin'." }
 }
 if ((Src "Content\Globals\WeaponGlowGlobalItem.cs") -notmatch 'PostDrawInWorld[\s\S]*WeaponGlow\.For') { throw "A dropped weapon keeps its glow (WeaponGlowGlobalItem.PostDrawInWorld)." }
@@ -237,7 +256,7 @@ foreach ($b in 'ArcherBow', 'GunnerGun', 'EnergyWeapon') {
 }
 if ((Src "Content\Items\Weapons\Ranger\ArcherBow.cs") -notmatch 'public virtual bool HeldFlash => false;') { throw "A bow flashes nothing at its muzzle." }
 foreach ($dir in 'Ranger', 'Promotion') {
-    foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\$dir") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
+    foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\$dir") -Filter *.png | Where-Object { $_.Name -notmatch '_(Glow|Hilt)\.png$' }) {
         $n = $png.BaseName
         $designed = $magicDesigns -match "path: `"Content/Items/Weapons/$dir/$n`""
         if ($dir -eq 'Promotion' -and -not $designed) { continue }   # the other classes' promotions have their own sections

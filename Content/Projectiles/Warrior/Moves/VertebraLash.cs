@@ -343,7 +343,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
             }
 
             Bit(texture, 2, height, path[last], (path[last] - path[last - 1]).ToRotation(), flip);
-            DrawSword(light, hilt: 30);
+            DrawSword(light, hilt: true);
         }
 
         private void Bit(Texture2D texture, int frame, int height, Vector2 at, float turn, SpriteEffects flip)

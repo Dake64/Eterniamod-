@@ -23,7 +23,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
     public class MercuryBlade : HeldMove
     {
         private const float Step = 1000f, Up = 1000000f;
-        private const float Root = 14f;                 // where the metal leaves the ring guard
+        private const float Root = 10f;                 // where the metal leaves the ring guard
 
         private static readonly Color Bright = new Color(242, 246, 252);
         private static readonly Color Silver = new Color(200, 210, 224);
@@ -221,7 +221,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
             ArtCells.Strip(Hand + way * Root, way, length - Root, thick + 10f, shade);
             ArtCells.End(shine, Rim);
 
-            DrawSword(light, hilt: 26);
+            DrawSword(light, hilt: true);
         }
     }
 }

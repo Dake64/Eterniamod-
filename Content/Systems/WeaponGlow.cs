@@ -19,6 +19,7 @@ namespace Eternia.Content.Systems
     public class WeaponGlow : ModSystem
     {
         private static readonly Dictionary<int, Asset<Texture2D>> glowOf = new Dictionary<int, Asset<Texture2D>>();
+        private static readonly Dictionary<int, (Asset<Texture2D> Art, Asset<Texture2D> Glow)> hiltOf = new Dictionary<int, (Asset<Texture2D> Art, Asset<Texture2D> Glow)>();
 
         // The glow sheet drawn over this item, or null (and always null on a server).
         public static Texture2D For(Item item)
@@ -36,6 +37,30 @@ namespace Eternia.Content.Systems
             }
 
             return glow?.Value;
+        }
+
+        // The hilt alone (<Item>_Hilt.png and its own glow sheet, D-078): one picture laid out like a frame
+        // of the item, for the moves where the blade has left it -- a whip, a stream of mercury, petals.
+        // Null when the item has none (and always on a server).
+        public static Texture2D Hilt(Item item, out Texture2D glow)
+        {
+            glow = null;
+
+            if (Main.dedServ || item?.ModItem == null)
+            {
+                return null;
+            }
+
+            if (!hiltOf.TryGetValue(item.type, out var hilt))
+            {
+                string path = item.ModItem.Texture + "_Hilt";
+                hilt = (ModContent.HasAsset(path) ? ModContent.Request<Texture2D>(path) : null,
+                    ModContent.HasAsset(path + "_Glow") ? ModContent.Request<Texture2D>(path + "_Glow") : null);
+                hiltOf[item.type] = hilt;
+            }
+
+            glow = hilt.Glow?.Value;
+            return hilt.Art?.Value;
         }
 
         // The item's sprite (loaded) and the frame of its animation showing now.
@@ -63,6 +88,10 @@ namespace Eternia.Content.Systems
             }
         }
 
-        public override void Unload() => glowOf.Clear();
+        public override void Unload()
+        {
+            glowOf.Clear();
+            hiltOf.Clear();
+        }
     }
 }

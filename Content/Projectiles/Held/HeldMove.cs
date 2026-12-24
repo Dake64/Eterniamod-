@@ -456,13 +456,14 @@ namespace Eternia.Content.Projectiles.Held
         protected float Span(float from, float to) => MathHelper.Clamp((T - from) / Math.Max(0.001f, to - from), 0f, 1f);
 
         // The sword's sprite, its hand on Hand, pointing along Angle. frame: which of its frames (-1: the
-        // one its animation shows). hilt: only the bottom-left square of that many texture pixels -- the
-        // grip and the guard -- for a sword whose blade is drawn some other way.
+        // one its animation shows). hilt: the grip and the guard alone (its _Hilt picture, D-078), for a sword
+        // whose blade is drawn some other way.
         // slid: that many pixels further along the blade's way.
-        protected void DrawSword(Color light, int frame = -1, int hilt = 0, float opacity = 1f, float slid = 0f, float turned = 0f)
+        protected void DrawSword(Color light, int frame = -1, bool hilt = false, float opacity = 1f, float slid = 0f, float turned = 0f)
         {
             Item item = Owner.HeldItem;
             Texture2D texture = WeaponGlow.Sprite(item, out Rectangle source);
+            Texture2D glow = WeaponGlow.For(item);
 
             if (frame >= 0)
             {
@@ -470,15 +471,14 @@ namespace Eternia.Content.Projectiles.Held
                 source.Height = item.height;
             }
 
-            Vector2 grip = new Vector2(item.width * GripX, item.height * GripY);
-
-            if (hilt > 0)
+            if (hilt && WeaponGlow.Hilt(item, out Texture2D hiltGlow) is Texture2D alone)
             {
-                source.Y += item.height - hilt;
-                source.Height = hilt;
-                source.Width = hilt;
-                grip.Y -= item.height - hilt;
+                texture = alone;
+                glow = hiltGlow;
+                source = alone.Frame();
             }
+
+            Vector2 grip = new Vector2(item.width * GripX, item.height * GripY);
 
             if (Facing < 0)
             {
@@ -491,8 +491,6 @@ namespace Eternia.Content.Projectiles.Held
             Vector2 at = Hand + angle.ToRotationVector2() * slid - Main.screenPosition;
 
             Main.EntitySpriteDraw(texture, at, source, light * opacity, angle + turn, grip, Projectile.scale, effects, 0);
-
-            Texture2D glow = WeaponGlow.For(item);
 
             if (glow != null)
             {

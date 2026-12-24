@@ -152,7 +152,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
             if (grown > 0f)
             {
                 DrawBlood();
-                DrawSword(light, hilt: 26);
+                DrawSword(light, hilt: true);
             }
         }
     }

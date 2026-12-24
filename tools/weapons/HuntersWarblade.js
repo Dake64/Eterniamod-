@@ -1,58 +1,47 @@
-// Hunter's Warblade -- a hunter's machete (D-069). It widens toward the point; a gut hook bitten
-// into the spine near the end; a blood groove down the flat; a brass bolster; an antler grip bound
-// with cord, its tines left on; a bear's claw charm on a thong that swings from the pommel. The
-// groove's blood glints.
-// Light from the top-left: the spine side (low b).
+// Hunter's Warblade -- a trick weapon (D-069, reforged in D-078): a hunting blade that folds on a big
+// brass hinge at its root, so you can see how it opens into the pole form. A broad skinning blade that
+// swells toward the point, a gut hook bitten into its back; a staghorn handle bound
+// in leather; a groove down the flat where the blood still runs.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 26, TIP = 46;
+const F = require("../weapon-forge.js");
+const N = 26;
 
 const palette = {
-  s: "9098A0", s1: "4E5660", s2: "747C88", s3: "A8B0BA", s4: "D2D8DE",   // steel
-  h: "D8C8A6", h1: "8A7656", h2: "B4A27E", h3: "D8C8A6", h4: "F2E8CE",   // antler
-  y: "B08A3A", y1: "6E5020", y2: "B08A3A", y3: "E0C068",                  // brass
-  q: "6A4A2E", q1: "3E2A18", q2: "6A4A2E",                                // cord
-  B: "C02A30", W: "FF8A8A",                                               // the groove's blood (glow W)
+  ...F.ramp("s", ["26323A", "48605E", "7C9890", "B2C8B8", "E2EEDC", "FFFFFA"]),    // green-grey steel
+  ...F.ramp("z", F.METAL.gold.slice(0, 5)),
+  ...F.ramp("o", F.METAL.bone.slice(0, 5)),
+  ...F.ramp("l", ["241418", "4C2822", "7E4630", "B0764C"]),                        // cord
+  r: "A01C28",                                                                    // blood in the groove
+  W: "FF6A5A",                                                                    // its glint (glow)
 };
-const sp = () => -3;                                                      // a straight back...
-const ed = (a) => {                                                       // ...an edge that widens, then sweeps up to the point
-  const w = 2 + Math.min(3, Math.round(Math.max(0, a - 20) / 6));
-  return a > TIP - 8 ? Math.round(w - Math.pow((a - (TIP - 8)) / 8, 1.3) * (w + 3)) : w;
-};const CHARM = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
 function draw(f) {
-  const g = K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    if (d(4, 0) <= 1.6) return b < 0 ? "h4" : "h2";                                     // antler butt
-    if (a >= 5 && a <= 15 && Math.abs(b) <= 2) {                                        // antler grip
-      if ((a === 7 || a === 12) && b === -2) return "h3";                               // tines
-      if (Math.abs(b) === 2) return "";
-      if (a === 10 || a === 11) return b < 0 ? "q2" : "q1";                             // the cord
-      return b < 0 ? "h4" : b === 0 ? "h3" : "h1";
-    }
-    if (a >= 16 && a <= 18 && b >= -4 && b <= 3) return b < -1 ? "y3" : b < 2 ? "y2" : "y1";   // bolster
-    if (a >= 19 && a <= TIP) {
-      const s = sp(a), e = ed(a);
-      if (b < s || b > e) return "";
-      if (a >= 33 && a <= 37 && b <= s + 2 && !(a === 33 && b >= s + 1)) return "";       // the gut hook, bitten in
-      if (a === 33 && b === s) return "s4";                                               // the hook's barb
-      if (a >= 21 && a <= 37 && b === -1) return K.mod(a - f * 5, 18) < 3 ? "W" : "B";     // blood groove
-      if (b === s) return "s4";
-      if (b === e) return "s4";
-      if (b === e - 1) return "s1";
-      return b < 0 ? "s3" : "s2";
-    }
-    return "";
+  const s = F.forge(N, palette);
+  // the staghorn handle, a tine left on it
+  s.tube([[4.6, 0.6], [7, 0], [12, 0]], [[0, 1.8], [2, 1.5], [9, 1.5]], ({ t, d, tone }) => { const m = Math.round((t + d) * 1.4142); return m >= 3 && m < 8 ? "l" + (F.mod(m, 2) ? (d < 0 ? 3 : 2) : d < 0 ? 4 : 3) : "o" + tone; });
+  // the blade: a clip point, a belly, the gut hook in its back
+  s.blade({
+    path: [[12, 0], [24, -0.4], [34.8, 0.4]],
+    wide: [[[0, 1.8], [12, 2.4], [14.4, 3.4], [15.2, 3.6], [15.3, 1.5], [17.4, 1.7], [18.2, 2.8], [20, 1.8], [22.8, 0.1]], [[0, 1.8], [9, 2.4], [15, 3.4], [19.6, 2.8], [22.8, 0.1]]],
+    skin: ({ t, d, a, b, long }) => {
+      if (d > b - 0.78) return t < 3 ? "s4" : "s6";
+      if (d > b - 1.5) return "s4";
+      if (d < -a + 0.75) return t > 15.2 && t < 17 ? "s2" : "s5";
+      if (Math.abs(d + 0.5) < 0.4 && t > 4 && t < 13) return "r";
+      const p = t - d * 0.9;
+      return t < 3 ? "s2" : (p > 14 && p < 16.4) || long - t < 3 ? "s5" : d < -0.5 ? "s4" : "s3";
+    },
   });
-  // the claw charm on its thong
-  const [px, py] = K.xyOf(N, 2, 0);
-  const [cx, cy] = CHARM[f];
-  K.put(g, px - 1, py + 1, "q2"); K.put(g, px - 1 + cx, py + 2, "q2");
-  K.put(g, px - 1 + cx, py + 3 + cy, "h4"); K.put(g, px - 2 + cx, py + 3 + cy, "h3"); K.put(g, px - 2 + cx, py + 4 + cy, "h1");
-  return g;
+  if (f < 3) s.dot(17.4 + f * 3, -0.7, "W");
+  // the hinge: a brass disc with its pin, the fold's slot across it
+  s.ball(12.8, 0, 2.6, "z");
+  s.ball(12.8, 0, 1.45, () => "z1", { ink: 0 }); s.dot(12.8, 0, "z5"); s.dot(13.5, 0.7, "z4");
+  // the claw on its thong
+  return s.g;
 }
 
 module.exports = {
   name: "HuntersWarblade",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/HuntersWarblade", W: N, H: N, frames: 4, ticks: 10, palette, dark: "121612", glow: "W", draw }],
+  sprites: [{ path: "Content/Items/Weapons/Warrior/HuntersWarblade", W: N, H: N, frames: 4, ticks: 10, palette, dark: "101418", rim: [0.6, 0.78], glow: "W", draw }],
 };

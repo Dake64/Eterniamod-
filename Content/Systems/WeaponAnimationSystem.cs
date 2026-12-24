@@ -22,27 +22,27 @@ namespace Eternia.Content.Systems
         public static readonly (string Name, int Frames, int Ticks)[] Animated =
         {
             // tools/gen_swords.ps1
-            ("TrainingBlade", 4, 10),        // the tassel swings
+            ("TrainingBlade", 4, 10),        // the ribbon on the guard flutters
             ("SerratedIronBlade", 4, 8),     // a drop of blood falls off the last tooth
             ("SilverlightRapier", 4, 6),     // a glint climbs to a star at the point
-            ("HuntersWarblade", 4, 10),      // the claw charm swings
+            ("HuntersWarblade", 4, 10),      // the blood runs down the groove
             ("CorruptorsRipper", 4, 8),      // cursed vein pulses, the eye blinks, the tip burns
             ("DreadReaver", 4, 9),           // the inner edge breathes crimson
             ("Thornrender", 4, 8),           // sap gathers on a thorn and falls
-            ("BonewardenSabre", 4, 9),       // the blood rune smoulders, the skull's eyes kindle
-            ("ReveniteCleaver", 4, 10),      // the ore nuggets wake in turn
-            ("MoltenGutripper", 4, 7),       // lava runs the cracks, a drop falls
+            ("BonewardenSabre", 4, 9),       // the cord of blood smoulders, the skull's eyes kindle
+            ("ReveniteCleaver", 4, 10),      // the heart in the blade beats, its veins fill
+            ("MoltenGutripper", 4, 7),       // the heat runs up the crack
             ("BloodletterBlade", 4, 6),      // blood runs the temper line
             ("QuicksilverFang", 4, 7),       // a ripple runs the liquid edge, a bead drips
-            ("SanguineCleaver", 4, 9),       // the vial at the guard fills (the charge)
+            ("SanguineCleaver", 4, 9),       // the three wells fill, one a frame (the charge)
             ("HallowedBloodletter", 4, 8),   // the facets' colours climb the blade
             ("NullsteelReaver", 4, 9),       // the broken pieces float, the void burns between them
             ("ChlorophyteHemoblade", 4, 9),  // the red veins beat
-            ("TitansGutcleaver", 4, 10),     // a rune on each plate wakes, then all: the quake
-            ("CrimsonRequiem", 4, 7),        // crimson light flows, the ring's runes turn
+            ("TitansGutcleaver", 4, 10),     // a rune wakes at a time, then all: the quake
+            ("CrimsonRequiem", 4, 7),        // light flows up the rib, a loose petal drifts
             ("Exsanguinator", 4, 9),         // the barrel fills with blood
-            ("SoulforgedSabre", 4, 8),       // the caged Soul pulses, the chain swings
-            ("SoulforgedGreatsaber", 4, 8),  // a glint runs the gold seams
+            ("SoulforgedSabre", 4, 8),       // the caged Soul pulses, its light runs to the point
+            ("SoulforgedGreatsaber", 4, 8),  // the cells fill, one a frame (its shots)
 
             // tools/gen_guns.ps1 -- the Gunslinger
             ("ScrapPistol", 4, 10),          // the loose wire sways

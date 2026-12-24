@@ -1,56 +1,51 @@
-// Thornrender -- a briar grown into a blade (D-069). Two strands of living wood braided together,
-// long thorns off both sides raked toward the point, a wild rose blooming at the guard, a grip of
-// green vine. A bead of amber sap gathers on a thorn and falls; the rose's heart glows.
-// Light from the top-left: the spine side (low b).
+// Thornrender -- a briar grown into a blade (D-069, reforged in D-078). Two living stems wound round
+// each other to a point, a long thorn at every turn, raked forward; a wild rose open at the guard with
+// two leaves for quillons; a green vine for a grip. A bead of amber sap gathers on a thorn and falls.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 34, TIP = 62;
+const F = require("../weapon-forge.js");
+const N = 34;
 
 const palette = {
-  w: "7A5E3A", w1: "3A2C1E", w2: "5E4A2E", w3: "8C7246", w4: "B8985E",   // briar wood
-  v: "4E8A34", v1: "2C4420", v2: "4E6E2E", v3: "6EA040",                  // vine
-  t: "CCBC92", t1: "6E5E3C", t2: "A89870",                                // thorns
-  r: "C0303C", r1: "6E1420", r2: "A02434", r3: "E05868",                  // the rose
-  Y: "FFD060", A: "FFB030",                                               // the rose's heart, the sap (glow)
+  ...F.ramp("b", ["2A1A1E", "523426", "84583A", "B4885A", "DEBE8C"]),              // the bark
+  ...F.ramp("t", ["6E4632", "B08A5E", "E8D4A4", "FFF8DC"]),                        // thorns
+  ...F.ramp("g", ["12302A", "245A30", "46902E", "86C440", "CCEC7C"]),              // green
+  ...F.ramp("r", ["4C0C26", "8E1636", "CE2C48", "F4646A", "FFB0A0"]),              // the rose
+  Y: "FFE070", A: "FFB030",                                                       // its heart, the sap (glow)
 };
-const strand = (a, k) => Math.round(Math.sin(a / 2.4 + k * Math.PI) * 1.4);
-const SAP = [null, [0, 1], [0, 2], [1, 5]];
+const FROM = 16, LONG = 29.4, TURN = 11.4;
+const amp = (t) => 2.1 * Math.min(1, (LONG - t) / 11);
+const strand = (k) => { const p = []; for (let i = 0; i <= 26; i++) { const t = (LONG * i) / 26; p.push([FROM + t, k * amp(t) * Math.sin((t / TURN) * Math.PI)]); } return p; };
 
 function draw(f) {
-  const g = K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    if (d(4, 0) <= 1.6) return b < 0 ? "w4" : "w1";                                     // the knot
-    if (a >= 6 && a <= 18 && Math.abs(b) <= 1) return K.mod(a - b, 3) === 0 ? "v3" : b > 0 ? "v1" : "v2";   // vine grip
-    if (d(21, 0) <= 1.2) return "Y";                                                    // the rose's heart
-    if (d(21, 0) <= 4.2) {                                                              // its petals
-      const ring = d(21, 0);
-      if (ring >= 3.4) return b < 0 ? "r3" : "r1";
-      return K.mod(a + b, 4) === 0 ? "r1" : b < 0 ? "r3" : "r2";
-    }
-    if (a >= 25 && a <= TIP) {
-      const taper = a > TIP - 6 ? Math.round((TIP - a) / 2) : 3;
-      if (Math.abs(b) > taper) return "";
-      const s1 = strand(a, 0), s2 = strand(a, 1);
-      if (b === s1 || b === s1 - 1) return b < 0 ? "w4" : "w3";                          // one strand, lit
-      if (b === s2 || b === s2 + 1) return b < 0 ? "w3" : "w2";                          // the other, in shade
-      return Math.abs(b) === taper ? "w1" : "w2";
-    }
-    return "";
-  });
-  // thorns off both sides, raked toward the point
-  for (let a = 28; a <= TIP - 5; a += 5) {
-    for (const side of [-1, 1]) {
-      const [x, y] = K.xyOf(N, a, side * 4);
-      const dx = side < 0 ? 0 : 1, dy = side < 0 ? -1 : 0;
-      K.put(g, x, y, "t2"); K.put(g, x + dx, y + dy, "t");
-      if (K.mod(a, 10) === 8) K.put(g, x + 2 * dx, y + 2 * dy, "t");
-    }
+  const s = F.forge(N, palette);
+  // the grip: a vine, its root the pommel
+  s.tube([[2.6, 0], [15, 0]], 1.3, ({ t, d, tone }) => (F.mod(t + d * 1.2, 3.4) < 0.9 ? "g1" : "g" + tone));
+  s.ball(4, 0, 1.9, "b");
+  // the thorns, one at each turn and one between, on alternate sides
+  for (let i = 0; i < 6; i++) {
+    const t = 4.6 + i * 4, k = i % 2 ? -1 : 1, base = k * (0.9 + amp(t) * 0.7), l = 4.4 - i * 0.35;
+    s.tube([[FROM + t - 1, base * 0.6], [FROM + t + 0.6, base + k * l * 0.5], [FROM + t + 3, base + k * l * 0.85]], [[0, 1.6], [l * 0.6, 0.9], [l * 1.25, 0.25]], "t", { ink: 0 });
   }
-  if (SAP[f]) { const [x, y] = K.xyOf(N, 43, 5); K.put(g, x + SAP[f][0], y + SAP[f][1], "A"); }
-  return g;
+  // the stems: over and under
+  const A = strand(1), B = strand(-1), r = [[0, 1.75], [18, 1.5], [26, 1.1], [31, 0.4]];
+  s.tube(B, r, "b", { ink: 9 });
+  s.tube(A, r, "b", { ink: 9 });
+  const back = F.curve(B);                                                               // where B crosses over A
+  s.lay((u, v) => { const q = F.near(back, u, v), t = u - FROM, w = F.mod(t / TURN, 2); if (w < 0.62 || w > 1.38 || q.past > 0.3 || Math.abs(q.d) > F.along(r, q.t)) return ""; const e = F.clamp(q.d / F.along(r, q.t), -1, 1); return "b" + F.roundTone(q.n[0] * e, q.n[1] * e); });
+  // the leaves
+  for (const k of [-1, 1]) s.blade({ path: [[15, 2.6 * k], [15.6, 6 * k], [18.6, 8.4 * k]], wide: [[[0, 0.6], [2.6, 1.5], [7, 0.1]], [[0, 0.6], [2.6, 1.5], [7, 0.1]]], skin: ({ d }) => (Math.abs(d) < 0.4 ? "g2" : d * -k * -1 < 0 === (k < 0) ? "g4" : "g3") });
+  // the rose: five petals round a folded heart
+  for (let i = 0; i < 5; i++) { const q = 0.5 + (i * Math.PI * 2) / 5; s.ball(15.4 + Math.cos(q) * 2.5, Math.sin(q) * 2.5, 2.05, "r", { ink: 2 }); }
+  s.ball(15.4, 0, 2.1, ({ tone }) => "r" + Math.max(1, tone - 1), { ink: 1 });
+  s.ball(15.4, 0, 1.05, ({ dv }) => (dv < 0.1 ? "Y" : "A"), { ink: 1 });
+  // the sap
+  const [x, y] = s.xy(27.6, 5).map(Math.round);
+  if (f === 0) s.at(x, y, "A"); if (f === 1) { s.at(x, y, "Y"); s.at(x, y + 1, "A"); } if (f === 2) s.at(x, y + 3, "A"); if (f === 3) s.at(x, y + 6, "A");
+  return s.g;
 }
 
 module.exports = {
   name: "Thornrender",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/Thornrender", W: N, H: N, frames: 4, ticks: 8, palette, dark: "12100A", glow: "YA", draw }],
+  sprites: [{ path: "Content/Items/Weapons/Warrior/Thornrender", W: N, H: N, frames: 4, ticks: 8, palette, dark: "120A12", rim: [0.6, 0.78], glow: "YA", draw }],
 };

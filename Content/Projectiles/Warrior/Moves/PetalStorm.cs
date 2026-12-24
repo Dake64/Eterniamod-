@@ -223,7 +223,7 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
                 DrawSword(light, opacity: whole);
             }
 
-            DrawSword(light, hilt: 26);
+            DrawSword(light, hilt: true);
 
             if (petals == null)
             {

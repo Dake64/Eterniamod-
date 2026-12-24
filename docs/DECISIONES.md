@@ -656,6 +656,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   commit y empieza con las 7". 2026-12-24: "sigue con las demas armas"; las 21 espadas ya no comparten
   combo. La prueba de DPS cuenta la mejor forma de usar cada una (repetir el clic, cargar, gastar), y lo
   que se carga o se siembra debe rendir más que solo pulsar (D-018).
+- **D-078** · 2026-12-24 · **El dibujo de un arma cuenta cómo pelea.** Al darle su identidad (D-077), cada
+  familia se redibuja también: silueta propia (nada de un molde común), piezas con volumen y luz desde el
+  lomo, y a la vista lo que hace (la bisagra de la que se pliega, el corazón de la que late). Si el arma
+  guarda algo (carga, sangre, celdas), sus 4 fotogramas son esos pasos y el código elige cuál se ve;
+  nada se pinta encima del sprite. Si la hoja se separa, la empuñadura es su propia imagen
+  (`<Arma>_Hilt.png`). Se dibujan con `tools/weapon-forge.js`; el tamaño no cambia. *Por qué:* el dueño:
+  "osea si esta bien pero te falta mejorar los sprites tmb".
 
 ## Técnica
 

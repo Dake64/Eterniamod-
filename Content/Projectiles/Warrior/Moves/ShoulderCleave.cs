@@ -170,13 +170,14 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
                 DrawGhosts(Heavy ? Blood : Tint, Heavy ? 4 : 2, Heavy ? 0.22f : 0.16f, Heavy ? 0.45f : 0.2f);
             }
 
-            DrawSword(light);
+            // the wells of the blade (its frames) are its charge: one more full at each step
+            DrawSword(light, frame: Heavy ? Step : 0);
 
             if (Heavy && Step > 0 && T < 0.62f)
             {
                 // the edge fills with blood, a third at a time
                 Vector2 way = Angle.ToRotationVector2();
-                DrawSword(new Color(Blood.R, Blood.G, Blood.B, 0), opacity: 0.18f * Step + (Step >= 3 ? 0.1f * (float)Math.Sin(Wound * 0.35f) : 0f));
+                DrawSword(new Color(Blood.R, Blood.G, Blood.B, 0), frame: Step, opacity: 0.18f * Step + (Step >= 3 ? 0.1f * (float)Math.Sin(Wound * 0.35f) : 0f));
 
                 for (int i = 0; i < Step; i++)
                 {

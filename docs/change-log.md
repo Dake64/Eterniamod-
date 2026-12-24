@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Las 21 espadas redibujadas: el dibujo cuenta cómo pelean (D-078)
+
+El dueño: "osea si esta bien pero te falta mejorar los sprites tmb". Las 18 se guardaron en `3a70eb8`.
+
+- Fallos del arte anterior: el mismo molde para todas, hojas planas, dientes borrosos de 1 píxel, puntos
+  sueltos, y un dibujo que no decía qué hace el arma.
+- `tools/weapon-forge.js` (nuevo): hojas, tubos, bolas y placas con volumen, luz desde el lomo y rampas por
+  material. Los 21 diseños de `tools/weapons` rehechos sobre él; mismos tamaños, fotogramas y ritmos.
+- `<Arma>_Hilt.png` en cinco espadas: `WeaponGlow.Hilt` la busca y `HeldMove.DrawSword(hilt: true)` la dibuja;
+  antes se recortaba un cuadrado del sprite, que con las guardas nuevas cortaba por la mitad.
+- Los fotogramas son estado: `ShoulderCleave` dibuja el de su carga y `TriggerCut` el de sus celdas (fuera los
+  cartuchos pintados encima). `SawBite` ya no pinta dientes sobre los del sprite: solo un brillo al serrar.
+- Pruebas: `HeldWeapons` vigila las empuñaduras sueltas; `SwordSprite` no las mide como espadas.
+- Verificación: compila y pasan las 218 pruebas; medidas con `sprite_check` y vistas en el banco. **No vistas
+  dentro del juego.**
+
 ## 2026-12-24 - Las 18 espadas que faltaban, cada una a su manera (D-077)
 
 El dueño: "si, guarda el commit y sigue con las demas armas". La muestra se guardó en `0f96e66`.

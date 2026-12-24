@@ -23,7 +23,11 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
     {
         private const float Stuck = 0.42f;          // where along the cut the saw stays
 
-        private static readonly Color Iron = new Color(150, 152, 160);
+        // where the sprite's teeth are (tools/weapons/SerratedIronBlade.js), in pixels from the hand
+        private const float TeethFrom = 12f;
+        private const float TeethOut = 7.5f;
+        private const float ToothPitch = 8.2f;
+
         private static readonly Color Tooth = new Color(232, 234, 240);
         private static readonly Color Gore = new Color(206, 36, 44);
 
@@ -156,19 +160,23 @@ namespace Eternia.Content.Projectiles.Warrior.Moves
         {
             DrawSword(light);
 
-            // the teeth: a row along the edge, running while it saws
-            Vector2 along = Angle.ToRotationVector2();
-            Vector2 edge = along.RotatedBy(Facing * MathHelper.PiOver2) * 9f * Projectile.scale;
-            float run = sawn * 2.2f % 8f;
-            ArtCells.Begin();
-
-            for (float d = 22f + run; d < Reach - 6f; d += 8f)
+            if (sawn == 0 || torn)
             {
-                ArtCells.Dot(Hand + along * d + edge, Iron, 2);
-                ArtCells.Dot(Hand + along * (d + 2f) + edge * 1.25f, sawn > 0 && ((int)d & 1) == 0 ? Gore : Tooth);
+                return;
             }
 
-            ArtCells.End(light, new Color(40, 40, 48));
+            // the teeth are the sprite's own; while it saws, a glint and a drop run along their points
+            Vector2 along = Angle.ToRotationVector2();
+            Vector2 edge = along.RotatedBy(Facing * MathHelper.PiOver2) * TeethOut * Projectile.scale;
+            float run = sawn * 2.2f % ToothPitch;
+            ArtCells.Begin();
+
+            for (int i = 0; i < 5; i++)
+            {
+                ArtCells.Dot(Hand + along * (TeethFrom + run + i * ToothPitch) + edge, (i + sawn / 4) % 2 == 0 ? Gore : Tooth);
+            }
+
+            ArtCells.End(light, Color.Transparent);
         }
     }
 }

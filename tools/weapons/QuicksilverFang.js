@@ -1,46 +1,56 @@
-// Quicksilver Fang -- a fang of living mercury (D-069). Short, thick at the root, hooking back like
-// a canine; a mirror's dark band down its middle; a ripple running along its edge; a ring guard of
-// steel; a grip of black cord. A bead of mercury gathers at the point and drips.
-// Light from the top-left: the spine side (low b).
+// Quicksilver Fang -- a canine of living mercury (D-069, reforged in D-078). It wells up out of a steel
+// ring as a liquid does and hooks to a point; its skin is a mirror: sky above, a dark horizon that
+// ripples along it, ground below. A bead stretches off the tip; another hangs from the ring.
+// Light from the top-left: the spine side (low v).
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 28, TIP = 50;
+const F = require("../weapon-forge.js");
+const N = 28;
 
 const palette = {
-  m: "B8C2D0", m1: "5A6474", m2: "8A94A4", m3: "C8D2E0", m4: "F2F6FC",   // mercury
-  n: "3A4250",                                                            // the mirror's dark band
-  r: "7A8494", r1: "3A4250", r2: "7A8494", r3: "B0BAC8",                  // the ring
-  q: "2A2A30", q1: "16161A", q2: "2A2A30", q3: "4A4A54",                  // the cord grip
-  W: "FFFFFF",                                                            // the ripple (glow)
+  ...F.ramp("q", ["1E2A44", "40557A", "7C93B0", "B4C6D6", "E0ECF2", "FFFFFF"]),    // mercury
+  ...F.ramp("s", ["22242E", "444854", "747A86", "AAB0B6", "E2E4E0"]),              // the steel ring
+  ...F.ramp("k", ["14141E", "2A2C3C", "4C5064", "7C8296"]),                        // black cord
+  W: "FFFFFF",                                                                    // the ripple's glint (glow)
 };
-const hook = (a) => (a < 24 ? 0 : -Math.round(Math.pow((a - 24) / (TIP - 24), 2) * 5));
-const half = (a) => (a < 30 ? 4 : Math.max(0, Math.round(4 - (a - 30) / 5)));     // thick at the root, to a point
-const DRIP = [null, [0, 1], [0, 2], [0, 4]];
+const RIPPLE = [0, 1.57, 3.14, 4.71];
 
-function draw(f) {
-  const ripple = 24 + f * 6;
-  const g = K.lat(N, (a, b) => {
-    const d = (a0, b0) => K.pxd(a - a0, b - b0);
-    if (d(4, 0) <= 1.5) return b < 0 ? "m4" : "m2";                                     // a mercury bead pommel
-    if (a >= 6 && a <= 16 && Math.abs(b) <= 1) return K.mod(a + b, 2) ? "q3" : b > 0 ? "q1" : "q2";
-    if (d(19, 0) <= 3.6 && d(19, 0) >= 2.2) return b < 0 ? "r3" : "r1";                 // the ring guard
-    if (a >= 17 && a <= 21 && Math.abs(b) <= 1) return "r2";
-    if (a >= 22 && a <= TIP) {
-      const c = hook(a), h = half(a);
-      if (b < c - h || b > c + h) return "";
-      if (b === c + h && a >= ripple && a < ripple + 3) return "W";                       // the ripple on the edge
-      if (b === c && h >= 2) return "n";                                                   // the mirror band
-      if (b === c - h) return "m4";
-      if (b === c + h) return "m3";
-      return b < c ? "m3" : "m2";
-    }
-    return "";
+function draw(f, hilt) {
+  const s = F.forge(N, palette);
+  s.tube([[4, 0], [11, 0]], 1.25, F.wrap("k", 2.83, 4, 2));
+  s.ball(3.8, 0, 1.8, "q", { top: 6 });
+  if (!hilt) s.blade({
+    path: [[12, 0], [20, -1.2], [28.6, -1.4], [36, 1.9]],
+    wide: [[[0, 2.6], [3, 3.1], [9, 3], [16, 2.2], [22, 1], [25, 0.2]], [[0, 2.6], [3, 3.2], [8, 3.1], [15, 2], [21, 1], [25, 0.2]]],
+    skin: ({ t, d, a, b, long }) => {
+      const w = a + b, y = (d + a) / Math.max(1, w);                                       // 0 the back, 1 the edge
+      const h = 0.5 + Math.sin(t * 0.55 - RIPPLE[f]) * 0.11;                               // the horizon
+      if (long - t < 4) return d < -0.2 ? "q6" : d < 0.6 ? "q4" : "q5";
+      if (d < -a + 0.75) return "q5";
+      if (d > b - 0.8) return "q6";
+      if (y < h - 0.2) return "q6";
+      if (y < h - 0.02) return "q4";
+      if (y < h + 0.16) return "q1";
+      if (y < h + 0.32) return "q3";
+      return "q4";
+    },
   });
-  if (DRIP[f]) { const [x, y] = K.xyOf(N, TIP, hook(TIP)); K.put(g, x, y + DRIP[f][1], "m4"); if (f === 3) K.put(g, x, y + 3, "m2"); }
-  return g;
+  // the ring it wells out of
+  s.tube([[12, -4.6], [11.2, 0], [12, 4.6]], [[0, 1.2], [4.6, 1.35], [9.2, 1.2]], "s");
+  s.ball(12, -4.8, 1.3, "s", { ink: 1 }); s.ball(12, 4.8, 1.3, "s", { ink: 1 });
+  if (hilt) return s.g;
+  // a drip from the ring, the bead off the point
+  const [x, y] = s.xy(12, 5.4).map(Math.round);
+  s.at(x, y + 1, "q4"); if (f > 0) s.at(x, y + 2, "q5"); if (f === 2) s.at(x, y + 3, "q6"); if (f === 3) s.at(x, y + 4, "q5");
+  const [px, py] = s.xy(36, 2).map(Math.round);
+  if (f === 1) s.at(px, py + 1, "q5"); if (f === 2) { s.at(px, py + 1, "q4"); s.at(px, py + 2, "q6"); } if (f === 3) s.at(px, py + 4, "q6");
+  s.dot(15 + f * 5, -1.5 - (f > 0 ? 0.8 : 0) + (f === 3 ? 0.8 : 0), "W");
+  return s.g;
 }
 
 module.exports = {
   name: "QuicksilverFang",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/QuicksilverFang", W: N, H: N, frames: 4, ticks: 7, palette, dark: "141822", glow: "W", draw }],
+  sprites: [
+    { path: "Content/Items/Weapons/Warrior/QuicksilverFang", W: N, H: N, frames: 4, ticks: 7, palette, dark: "0C1020", rim: [0.6, 0.78], glow: "W", draw },
+    { path: "Content/Items/Weapons/Warrior/QuicksilverFang_Hilt", W: N, H: N, palette, dark: "0C1020", rim: [0.6, 0.78], glow: "W", draw: () => draw(0, true) },   // for the moves where the blade is somewhere else
+  ],
 };
