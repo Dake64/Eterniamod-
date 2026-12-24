@@ -30,18 +30,24 @@ if ($aura -notmatch "owner\.channel" -or $aura -notmatch "Projectile\.Kill\(\)")
     throw "The aura should end the moment the owner stops channelling the shield."
 }
 
-# THE RING (2026-09-17): the aura is DRAWN -- a circle of MagicPixel segments at its edge
-# (crisp at every radius, no texture), that flashes and throws a second ring on a pulse that
-# lands, and turns gold with an inner ring while the Bastion is planted. PreDraw draws the ring
+# THE RING (2026-09-17): the aura is DRAWN, not left to a few motes of dust; PreDraw draws it
 # and returns false: the reused placeholder texture (a slash) must never be painted.
+# THE BARRIER (2026-12-20, the owner: "mejora la animacion del aura que genera para hacer dano"):
+# the 2-px hairline vanished against the sky and the white GemDiamond dust read as static. Now it
+# is drawn cell by cell on the 2x2 art grid in MagicPixel (a midpoint circle: no doubled cells):
+# a barrier of hexagons brightest by the edge, the edge over it, a WAVE thrown out to the edge on
+# every pulse (on every screen: the timer runs everywhere) that is full bright when the pulse
+# lands, the edge ringing when it arrives -- less on fast shields, for the 3-flashes-a-second
+# rule -- sparks off the foes struck, and planted, gold with battlements and an inner ring.
 $preDraw = [regex]::Match($aura, "public override bool PreDraw\(ref Color lightColor\)\s*\{([\s\S]+?)\n        \}").Groups[1].Value
 if ([string]::IsNullOrEmpty($preDraw)) { throw "DefensiveAuraProjectile must override PreDraw to draw the ring itself." }
 if ($preDraw -match "TextureAssets\.Projectile" -or $preDraw -match "Request<Texture2D>" -or $preDraw -notmatch "return false;") {
     throw "DefensiveAuraProjectile.PreDraw must draw the ring from segments and return false: the placeholder slash texture is never painted."
 }
-foreach ($pin in @("private static void DrawCircle\(Vector2 center, float radius, float thickness, Color color\)", "TextureAssets\.MagicPixel\.Value", "DrawCircle\(center, radius, thickness, color \* alpha\);", "float thrown = radius \* \(1f \+ 0\.25f \* \(1f - flash\)\);", "DrawCircle\(center, radius \* 0\.5f, 2f,", "GuardianBastion\.BastionColor")) {
+foreach ($pin in @("private static void Ring\(Vector2 origin, int r, Color light, float reach\)", "err \+= 2 \* \(y - x\) \+ 1;", "private static void Cell\(Vector2 origin, int x, int y, Color light\)", "TextureAssets\.MagicPixel\.Value", "Particle\.Snap\(Projectile\.Center - Main\.screenPosition\)", "private static bool OnHexEdge\(int x, int y\)", "DrawHexBand\(origin, r - BarrierDepth, r - 1,", "DrawWave\(origin, r, age, newestWave, color\);", "DrawWave\(origin, r, age \+ pulseInterval, previousWave, color\);", "previousWave = newestWave;\s*newestWave = UnlandedWave;", "float calm = Math\.Min\(1f, pulseInterval / 15f\);", "StrikeFx\(npc\.Center, tint\);", "StrikeFxInside\(owner\.Center, radius, tint\);", "DrawBattlements\(origin, r,", "Ring\(origin, r / 2,", "GuardianBastion\.BastionColor")) {
     if ($aura -notmatch $pin) { throw "The aura ring lost part of its drawing: $pin" }
 }
+if ($aura -match "DustID\.GemDiamond") { throw "The white diamond dust on the aura's edge read as static (2026-12-20): motes of the barrier's own colour rise off it instead." }
 # A pulse that lands: the ring flashes (localAI[1]), a tick is heard, and the Guardian builds Guard.
 if ($aura -notmatch "Projectile\.localAI\[1\] = FlashTicks;" -or $aura -notmatch "DD2_WitherBeastAuraPulse" -or $aura -notmatch "guardian\.OnAuraPulseLanded\(landed\);") {
     throw "A pulse that lands must flash the ring, play the pulse tick and report the foes hit to GuardianPlayer.OnAuraPulseLanded."
