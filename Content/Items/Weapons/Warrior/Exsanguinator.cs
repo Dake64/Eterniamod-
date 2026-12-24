@@ -5,47 +5,69 @@ using Terraria.ModLoader;
 
 using Eternia.Content.Items;
 using Eternia.Content.Projectiles.Held;
-using Eternia.Content.Projectiles.Warrior.Finishers;
+using Eternia.Content.Projectiles.Warrior.Moves;
 
 namespace Eternia.Content.Items.Weapons.Warrior
 {
-    // Endgame (Moon Lord / Luminite) tier -- FAST identity, the capstone bleeder.
-    // Luminite-forged: lightning-fast swings and the highest bleed chance in the
-    // line, so the wound never closes and Crimson Trail floods in.
-    public class Exsanguinator : ModItem, IBleedWeapon, IHeldSwing
+    // Endgame (Moon Lord / Luminite) tier -- DRAW AND INJECT (D-077, 2026-12-23): it is a syringe
+    // (Projectiles.Warrior.Moves.SyringeThrust). Each thrust that lands draws a third of a barrel of
+    // blood, three at most; the right click puts it all back at once, and the foe bursts from inside a
+    // moment later. The blood is in THIS syringe and is spilt when another weapon is taken up. Until
+    // 2026-12-23 it had the combo of every sword, with the Spectral Needle for a finisher.
+    // tests/SwordDpsSourceSmokeTest.ps1 counts the whole round: three thrusts and a full injection, which
+    // is a tenth better than thrusting alone (D-018: spending gives more than holding); a barrel a third
+    // full is worse, so it pays to wait.
+    public class Exsanguinator : ModItem, IBleedWeapon, IHeldMoves
     {
-        // ---- the held swing (D-069): it swings by hand (HeldSwing), down, up, then the FINISHER,
-        // SPECTRAL NEEDLE, left in the nearest foe, bursting a moment later.
-        // Not in the sword DPS test (no vanilla DPS pair at its tier): its combo adds nothing to one
-        // foe's damage a second -- FinisherDamage + FinisherExtra = FinisherTime -- only its shape.
-        public float FinisherDamage => 0.8f;
+        public const int BarrelThirds = 3;
 
-        public float FinisherTime => 1.4f;
+        // A thrust, and the injection's own stab, as shares of the item's damage and use time.
+        public const float ThrustDamage = 1.0f;
+        public const float ThrustTime = 1.0f;
+        public const float InjectDamage = 0.6f;
+        public const float InjectTime = 1.6f;
 
-        // What the finisher's own strike adds to ONE foe, as a share of the blade's damage.
-        public const float FinisherExtra = 0.6f;
+        // What bursts inside the foe for each third of the barrel.
+        public const float BurstPerThird = 0.5f;
 
         public Color SwingColor => new Color(115, 250, 225);
 
-        public void Finisher(Player player, Projectile swing, Vector2 point, int damage)
+        // The thirds of blood drawn (the owner's client).
+        public int Blood { get; private set; }
+
+        private uint lastHeld;
+
+        public void Draw() => Blood = System.Math.Min(BarrelThirds, Blood + 1);
+
+        public void Empty() => Blood = 0;
+
+        public override void SetStaticDefaults()
         {
-            int target = 0;
-            float best = 96f * 96f;
+            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+        }
 
-            for (int i = 0; i < Main.maxNPCs; i++)
+        public override void HoldItem(Player player)
+        {
+            if (Main.GameUpdateCount - lastHeld > 60)
             {
-                NPC npc = Main.npc[i];
-                float d = Vector2.DistanceSquared(npc.Center, point);
-
-                if (npc.CanBeChasedBy() && d < best)
-                {
-                    best = d;
-                    target = i + 1;
-                }
+                Blood = 0;
             }
 
-            HeldFinisher.Spawn<SpectralNeedle>(player, swing, point, (int)(damage * FinisherExtra + 0.5f), target);
+            lastHeld = Main.GameUpdateCount;
         }
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool CanUseItem(Player player) => player.altFunctionUse != 2 || player.whoAmI != Main.myPlayer || Blood > 0;
+
+        public override float UseSpeedMultiplier(Player player) => 1f / (player.altFunctionUse == 2 ? InjectTime : ThrustTime);
+
+        // The injection throws no slash.
+        public override bool CanShoot(Player player) => player.altFunctionUse != 2;
+
+        public void StartMove(Player player, Item item, Vector2 aim, int damage, float knockback, bool right) =>
+            HeldMove.Spawn<SyringeThrust>(player, item, aim, (int)(damage * (right ? InjectDamage : ThrustDamage) + 0.5f), knockback,
+                Blood + (right ? 10 : 0));
 
         public int BleedChance => 24;
 
@@ -57,7 +79,7 @@ namespace Eternia.Content.Items.Weapons.Warrior
 
         public override void SetDefaults()
         {
-            // the sprite's own frame: a held swing (HeldSwing) reaches as far as the blade is drawn
+            // the sprite's own frame: the hand (HeldMove) is placed on it
             Item.width = 68;
             Item.height = 68;
             Item.damage = 112;

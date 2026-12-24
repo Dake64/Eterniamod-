@@ -42,6 +42,10 @@ namespace Eternia.Content.Globals
             {
                 player.GetModPlayer<HeldSwingPlayer>().Queue();
             }
+            else if (item.ModItem is IHeldMoves && player.whoAmI == Main.myPlayer)
+            {
+                player.GetModPlayer<HeldSwingPlayer>().Queue(right: true);    // its right click is a move too (D-077)
+            }
         }
 
         public override float UseSpeedMultiplier(Item item, Player player)

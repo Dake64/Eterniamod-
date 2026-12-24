@@ -172,6 +172,25 @@
 
 ## Siguiente paso concreto
 
+**Una identidad por arma (D-077): la muestra de siete está programada y guardada en su commit, SIN JUGAR
+(2026-12-24).** Las armas de D-069 se guardaron antes (`95a276f`). Compila y pasan las 218 pruebas.
+
+| Arma | Lo que hace ahora | Archivo |
+|---|---|---|
+| Quicksilver Fang | daga, espada o lanza según lo lejos que esté el cursor | `Projectiles/Warrior/Moves/MercuryBlade.cs` |
+| Bonewarden Sabre | la espina sale 15 casillas y rodea muros; mantenido, se queda estirada | `Moves/VertebraLash.cs` |
+| Exsanguinator | cada estocada llena un tercio; clic derecho inyecta todo | `Moves/SyringeThrust.cs` |
+| Prospector's Gauntlets | clic derecho lanza monedas; el puñetazo rebota en ellas | `Projectiles/Fighter/` |
+| Book of Collapse | dos páginas se cierran sobre el enemigo; nada vuela | `Projectiles/CollapsePages.cs` |
+| Vortex Ripper | clic derecho: las balas se paran (9) y salen juntas al cursor | `Ranger/Guns/VortexLance.cs` |
+| Molten Lash | mantener: anillo de fuego; soltar: latigazo largo que incendia el suelo | `Projectiles/Summoner/MoltenRing.cs` |
+
+Lo siguiente: las demás por familias (el dueño, 2026-12-24: "si, guarda el commit y sigue con las demas
+armas"), preguntando antes de cada commit; luego las 48 armaduras. Falta que el dueño las juegue (pasos en
+`PENDIENTES_Y_RIESGOS.md`).
+Se miraron en un banco de pruebas fuera del juego (compila los `.cs` reales y los reproduce tick a tick):
+vive en la carpeta temporal; falta decidir si pasa a `tools/`.
+
 **Ahora (2026-12-16):** D-065 terminado y guardado (la última familia, `ef35269`); las guías con
 imágenes (D-066) guardadas y simuladas. El dueño: las guías salen **con la 0.11**. Lo siguiente:
 

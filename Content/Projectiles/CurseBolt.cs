@@ -125,6 +125,19 @@ namespace Eternia.Content.Projectiles
                     Projectile.timeLeft = 120;
                     break;
 
+                case CurseSignatures.Collapse:
+                    // Two pages that close on a foe (CollapsePages): it stays, strikes once, and the
+                    // pages are seen a moment longer than the blow.
+                    Projectile.Resize(44, 84);
+                    Projectile.velocity = Vector2.Zero;
+                    Projectile.penetrate = -1;
+                    Projectile.usesLocalNPCImmunity = true;
+                    Projectile.localNPCHitCooldown = -1;
+                    Projectile.timeLeft = CollapsePages.Life;
+                    Projectile.tileCollide = false;
+                    Projectile.ownerHitCheck = Projectile.ai[2] == 0f;      // at the cursor: not through a wall
+                    break;
+
                 case CurseSignatures.Wraith:
                     Projectile.timeLeft = 180;
                     Projectile.tileCollide = false;
@@ -143,6 +156,12 @@ namespace Eternia.Content.Projectiles
             if (Projectile.velocity != Vector2.Zero)
             {
                 Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+            }
+
+            if (Signature == CurseSignatures.Collapse)
+            {
+                CollapsePages.Tick(Projectile, CurseSignatures.TintOf(Signature));
+                return;
             }
 
             switch (Signature)
@@ -215,9 +234,20 @@ namespace Eternia.Content.Projectiles
             }
         }
 
-        // Sin's leap never strikes back the foe it leapt from (localAI[1] = that foe + 1).
+        // The Book's pages strike when they meet, and only then.
+        public override bool? CanDamage() =>
+            Signature == CurseSignatures.Collapse && !CollapsePages.Strikes(Projectile) ? false : null;
+
+        // Sin's leap never strikes back the foe it leapt from (localAI[1] = that foe + 1). The Book's
+        // pages close on ONE foe -- the one they rose for while it lives (localAI[2]: they have struck).
         public override bool? CanHitNPC(NPC target)
         {
+            if (Signature == CurseSignatures.Collapse &&
+                (Projectile.localAI[2] != 0f || (CollapsePages.Foe(Projectile) is NPC foe && foe.whoAmI != target.whoAmI)))
+            {
+                return false;
+            }
+
             if (Signature == CurseSignatures.Sin && Projectile.localAI[1] == target.whoAmI + 1)
             {
                 return false;
@@ -255,6 +285,11 @@ namespace Eternia.Content.Projectiles
             if (refund > 0 && cursed.IsActiveMage())
             {
                 cursed.GainEnergy(refund);
+            }
+
+            if (Signature == CurseSignatures.Collapse)
+            {
+                Projectile.localAI[2] = 1f;
             }
 
             bool killed = target.life <= 0 && !target.friendly && !target.SpawnedFromStatue;
@@ -429,6 +464,22 @@ namespace Eternia.Content.Projectiles
 
         public override bool PreDraw(ref Color lightColor)
         {
+            // The Book's pages, with the seal of the collapse turning between them until they meet.
+            if (Signature == CurseSignatures.Collapse)
+            {
+                float near = MathHelper.Clamp(CollapsePages.Age(Projectile) / (float)CollapsePages.Clap, 0f, 1f);
+                Texture2D seal = LookTexture();
+
+                if (seal != null && near < 1f)
+                {
+                    Main.EntitySpriteDraw(seal, Projectile.Center - Main.screenPosition, null, Color.White * (0.85f * near),
+                        Main.GlobalTimeWrappedHourly * -9f, seal.Size() / 2f, 0.6f + 0.9f * near, SpriteEffects.None);
+                }
+
+                CollapsePages.Draw(Projectile);
+                return false;
+            }
+
             // Each curse's own ribbon, under its sprite (CurseBoltLook, D-065).
             CurseBoltLook.Paint(Projectile, Signature, IsBlackSun);
 
@@ -505,7 +556,10 @@ namespace Eternia.Content.Projectiles
         // CurseBoltLook, D-065.
         public override void OnKill(int timeLeft)
         {
-            CurseBoltLook.Burst(Projectile, Signature, IsBlackSun);
+            if (Signature != CurseSignatures.Collapse)      // the pages end at their clap
+            {
+                CurseBoltLook.Burst(Projectile, Signature, IsBlackSun);
+            }
         }
     }
 }

@@ -8,6 +8,37 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las siete armas con identidad propia (2026-12-24, D-077), sin jugar** (vistas en un banco de
+  pruebas, con figuras en vez de personaje; ahí no hay sonidos, red ni luz del mundo). Contra un muñeco:
+  - **Quicksilver Fang** (Swordsman): cursor pegado = daga rápida; a media distancia = espada que lanza dos
+    colmillos; lejos = lanza que llega al cursor. La hoja cambia de forma sin saltos.
+  - **Bonewarden Sabre**: un clic, un latigazo. Mantener: la espina se queda estirada y su punta sigue al
+    cursor. Con un muro de 4 bloques delante, pasa por encima y golpea detrás.
+  - **Exsanguinator**: tres estocadas que acierten llenan el tubo; clic derecho, y el enemigo revienta un
+    momento después. Sin sangre, el clic derecho no hace nada. Al cambiar de arma, se vacía.
+  - **Prospector's Gauntlets** (Fighter): clic derecho tres veces; golpear cerca de una moneda: el golpe
+    salta por las tres hasta el enemigo más cercano.
+  - **Book of Collapse** (Cursed Mage): apuntar cerca de un enemigo; las páginas suben a sus lados, lo
+    siguen y se cierran. Al aire, se cierran en el cursor y no golpean tras una pared. Con un jefe
+    grande, que las páginas queden a sus lados.
+  - **Vortex Ripper** (Gunslinger): clic derecho (se enciende el círculo de la boca) y disparar: las balas se
+    quedan en el aire, giran hacia el cursor y a la novena salen todas. Clic derecho antes: salen ya. **Que
+    el clic derecho no se active al abrir un cofre o una puerta ni al hablar con un NPC.** Con Dead
+    Eye, la bala marcada no se detiene. Los puntos débiles funcionan con las balas soltadas.
+  - **Molten Lash** (Summoner): clics sueltos = látigo normal. Mantener: anillo que crece. Soltar tras un
+    segundo: latigazo largo y fuego en el suelo. Las criaturas atacan a lo que toca el anillo.
+  - En los tooltips salen las cifras (15 casillas, 3 monedas y +65 %, 9 balas) y no `{0}`.
+  - **En multijugador (P1, nunca hecho):** que el otro jugador vea las formas, las balas quietas, las
+    páginas y el anillo, y que el daño no salga doble.
+- **P3 · El chasquido de los látigos cae antes de tiempo (visto 2026-12-24).** El destello y las espinas de
+  la Thorn Lash salen a mitad del golpe (cuando suena, como vanilla), pero el látigo no está estirado del
+  todo hasta los dos tercios (`Projectile.FillWhipControlPoints`, comprobado en el dll): el
+  destello queda cerca del jugador y no en la punta. La Molten Lash ya prende el fuego a los dos tercios.
+  Arreglarlo para todos toca una regla de `WhipPunchLooksSourceSmokeTest`; va con la familia de los látigos.
+- **P3 · Dos remates sin uso desde D-077:** `MirrorCut` (Quicksilver Fang) y `BoneJaws` (Bonewarden Sabre).
+  Preguntar antes de borrarlos.
+- **P3 · Las guías** (`docs/*-guide.md` y `docs/en/`) y el CHANGELOG para jugadores no dicen nada de D-077:
+  van con la próxima versión (0.12).
 - **P2 · Las páginas del menú P, del mismo tamaño y con iconos (2026-12-20, D-072), sin mirar.**
   Un personaje con Alma de clase, mejor con puntos sin gastar. Abrir el menú (P) y mirar:
   - Las cinco páginas (Soul, Stats, Passives, Codex y, si se tiene, Establo) tienen el mismo

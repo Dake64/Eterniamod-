@@ -48,7 +48,8 @@ $line = @(
     @{ File = 'Warrior\SanguineCleaver';      Ref = 125; Vs = 'Adamantite/Titanium Sword'; Share = 1.0; Pattern = 1.0 },
     @{ File = 'Warrior\HallowedBloodletter';  Ref = 216; Vs = 'Excalibur';                Share = 1.0; Pattern = 1.0 },
     @{ File = 'Warrior\NullsteelReaver';      Ref = 216; Vs = 'Excalibur';                Share = 1.0; Pattern = 1.0 },
-    @{ File = 'Boss\SoulforgedGreatsaber';    Ref = 216; Vs = 'Excalibur';                Share = 1.0; Pattern = 1.0 }
+    @{ File = 'Boss\SoulforgedGreatsaber';    Ref = 216; Vs = 'Excalibur';                Share = 1.0; Pattern = 1.0 },
+    @{ File = 'Warrior\Exsanguinator';        Ref = 857; Vs = 'Meowmere (200 / 14, from tModLoader.dll)'; Share = 1.0; Pattern = 1.0 }
 )
 
 # SWORDS SWUNG BY HAND (D-069, 2026-12-16; the rule grew, it did not loosen). A sword that is
@@ -70,12 +71,56 @@ function HeldNumber($src, $name, $file) {
     return [double]$m.Groups[2].Value
 }
 
+# SWORDS WITH MOVES OF THEIR OWN (D-077, 2026-12-23): IHeldMoves swords have no combo, so each of their
+# moves is counted with ITS numbers -- a share of the damage over a share of the use time, in the whole
+# ticks the game rounds a use down to -- and the BEST way to use the sword must stay under the cap. The
+# thrown slash is added only where that move throws it.
+function Ticks($useTime, $share) { return [Math]::Max(1, [Math]::Floor($useTime * $share + 0.0001)) }
+function Slash($damage, $swings, $w) { return $damage * [Math]::Min($swings, 60.0 / $cadenceTicks) * $w.Share * $w.Pattern }
+$moves = @{
+    # Three blades: the dagger and the spear throw nothing, the sword throws the two fangs.
+    'Warrior\QuicksilverFang' = {
+        param($c, $damage, $useTime, $w)
+        if ($c -notmatch 'CanShoot\(Player player\) => shape == Sword;') { throw "Only the Quicksilver Fang's sword shape throws its fangs." }
+        foreach ($s in 'Dagger', 'Sword', 'Spear') {
+            $t = Ticks $useTime (HeldNumber $c "$($s)Time" $w.File)
+            $d = $damage * (HeldNumber $c "$($s)Damage" $w.File) * 60.0 / $t
+            if ($s -eq 'Sword') { $d += Slash $damage (60.0 / $t) $w }
+            $d
+        }
+    }
+    # The crack, or the spine held stretched; neither throws a slash.
+    'Warrior\BonewardenSabre' = {
+        param($c, $damage, $useTime, $w)
+        if ($c -notmatch 'CanShoot\(Player player\) => false;') { throw "The Bonewarden Sabre throws no slash: its reach is its own." }
+        $damage * (HeldNumber $c 'LashDamage' $w.File) * 60.0 / (Ticks $useTime (HeldNumber $c 'LashTime' $w.File))
+        $damage * (HeldNumber $c 'HoldDamage' $w.File) * 60.0 / (HeldNumber $c 'HoldTicks' $w.File)
+    }
+    # Thrusting alone, or the whole round: a barrel drawn and put back. Spending must beat holding (D-018),
+    # by a little: the right click is the point of the weapon, not a second weapon.
+    'Warrior\Exsanguinator' = {
+        param($c, $damage, $useTime, $w)
+        if ($c -notmatch 'CanShoot\(Player player\) => player\.altFunctionUse != 2;') { throw "The Exsanguinator's injection throws no slash." }
+        $thirds = HeldNumber $c 'BarrelThirds' $w.File
+        $td = HeldNumber $c 'ThrustDamage' $w.File; $tt = Ticks $useTime (HeldNumber $c 'ThrustTime' $w.File)
+        $id = (HeldNumber $c 'InjectDamage' $w.File) + $thirds * (HeldNumber $c 'BurstPerThird' $w.File); $it = Ticks $useTime (HeldNumber $c 'InjectTime' $w.File)
+        $plain = $td / $tt; $round = ($thirds * $td + $id) / ($thirds * $tt + $it)
+        if ($round -le $plain * 1.02 -or $round -gt $plain * 1.25) { throw ("The Exsanguinator's full round deals {0:0.00}x its thrusts alone: injecting must pay (D-018), and by no more than a quarter." -f ($round / $plain)) }
+        $damage * $plain * 60.0 + (Slash $damage (60.0 / $tt) $w)
+        $damage * $round * 60.0 + (Slash $damage (60.0 / $tt) $w)
+    }
+}
+
 foreach ($w in $line) {
     $c = Get-Content -Raw (Join-Path $weapons "$($w.File).cs")
     $damage = [int][regex]::Match($c, 'Item\.damage = (\d+);').Groups[1].Value
     $useTime = [int][regex]::Match($c, 'Item\.useTime = (\d+);').Groups[1].Value
     if ($damage -le 0 -or $useTime -le 0) { throw "$($w.File): no damage or use time found." }
-    if ($c -match 'class \w+\s*:[^{]*\bIHeldSwing\b') {
+    if ($c -match 'class \w+\s*:[^{]*\bIHeldMoves\b') {
+        if (-not $moves.ContainsKey($w.File)) { throw "$($w.File) has moves of its own (IHeldMoves): say here how each one is counted." }
+        $dps = (& $moves[$w.File] $c $damage $useTime $w | Measure-Object -Maximum).Maximum
+    }
+    elseif ($c -match 'class \w+\s*:[^{]*\bIHeldSwing\b') {
         $combo = 3
         if ($c -match 'int ComboLength => (\d+);') { $combo = [int]$Matches[1] }
         $fd = HeldNumber $c 'FinisherDamage' $w.File
@@ -93,7 +138,7 @@ foreach ($w in $line) {
     }
     $ratio = $dps / $w.Ref
     if ($ratio -gt $limit) {
-        throw ("{0}: {1:0} damage per second (blade {2}/{3} + slash) is {4:0.00}x {5} (~{6}); the cap is {7}x." -f $w.File, $dps, $damage, $useTime, $ratio, $w.Vs, $w.Ref, $limit)
+        throw ("{0}: {1:0} damage per second (blade {2}/{3}, with what it throws) is {4:0.00}x {5} (~{6}); the cap is {7}x." -f $w.File, $dps, $damage, $useTime, $ratio, $w.Vs, $w.Ref, $limit)
     }
 }
 

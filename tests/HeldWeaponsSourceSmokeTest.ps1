@@ -124,15 +124,15 @@ $swordFamily = [ordered]@{
     TrainingBlade = 'Warrior\TrainingBlade|CrossCut'; SerratedIronBlade = 'Warrior\SerratedIronBlade|SawGrind'
     SilverlightRapier = 'Warrior\SilverlightRapier|Fleche'; HuntersWarblade = 'Warrior\HuntersWarblade|GutHook'
     CorruptorsRipper = 'Warrior\CorruptorsRipper|CursedMaw'; DreadReaver = 'Warrior\DreadReaver|Reap'
-    Thornrender = 'Warrior\Thornrender|BriarLine'; BonewardenSabre = 'Warrior\BonewardenSabre|BoneJaws'
-    ReveniteCleaver = 'Warrior\ReveniteCleaver|Heartbeat'; QuicksilverFang = 'Warrior\QuicksilverFang|MirrorCut'
+    Thornrender = 'Warrior\Thornrender|BriarLine'
+    ReveniteCleaver = 'Warrior\ReveniteCleaver|Heartbeat'
     SanguineCleaver = 'Warrior\SanguineCleaver|BloodWave'; HallowedBloodletter = 'Warrior\HallowedBloodletter|PrismStar'
     NullsteelReaver = 'Warrior\NullsteelReaver|VoidRift'; ChlorophyteHemoblade = 'Warrior\ChlorophyteHemoblade|LeafPetal'
     TitansGutcleaver = 'Warrior\TitansGutcleaver|RuneQuake'; CrimsonRequiem = 'Warrior\CrimsonRequiem|RequiemToll'
-    Exsanguinator = 'Warrior\Exsanguinator|SpectralNeedle'; BloodletterBlade = 'Promotion\BloodletterBlade|IaidoDash'
+    BloodletterBlade = 'Promotion\BloodletterBlade|IaidoDash'
     SoulforgedSabre = 'Boss\SoulforgedSabre|SoulChain'; SoulforgedGreatsaber = 'Boss\SoulforgedGreatsaber|GildedCrescent'
 }
-$unmeasured = 'ChlorophyteHemoblade', 'TitansGutcleaver', 'CrimsonRequiem', 'Exsanguinator'
+$unmeasured = 'ChlorophyteHemoblade', 'TitansGutcleaver', 'CrimsonRequiem'
 $finisherBase = Src "Content\Projectiles\Held\HeldFinisher.cs"
 foreach ($pin in @('public abstract class HeldFinisher : ModProjectile', 'Projectile.usesLocalNPCImmunity = true;', 'public sealed override void AI()', 'if (!Main.dedServ)')) {
     if (-not $finisherBase.Contains($pin)) { throw "HeldFinisher lost '$pin': a finisher hits once per cooldown and draws its look on clients only." }
@@ -155,6 +155,24 @@ foreach ($n in $swordFamily.Keys) {
         $ft = [double][regex]::Match($c, 'FinisherTime => ([0-9.]+)f;').Groups[1].Value
         if ($fd + $fx -gt $ft + 0.001) { throw "$n's finisher swing ($fd + $fx) outdoes the time it takes ($ft): the combo must stay DPS-neutral where SwordDpsSourceSmokeTest does not measure it." }
     }
+}
+# --- the swords with moves of their own (D-077, 2026-12-23; the owner: "quiero que cada arma no se sienta
+# otra arma de la subclase si no que se sienta una identidad por arma") ------------------------------
+# They left the shared combo: no combo length, no finisher numbers. Each use starts one of ITS moves
+# (IHeldMoves.StartMove), a HeldMove no other sword uses. What they deal a second is counted by
+# SwordDpsSourceSmokeTest; the rest of what they promise, by WeaponMovesSourceSmokeTest.
+$moveFamily = [ordered]@{ QuicksilverFang = 'MercuryBlade'; BonewardenSabre = 'VertebraLash'; Exsanguinator = 'SyringeThrust' }
+foreach ($n in $moveFamily.Keys) {
+    $path = "Content\Items\Weapons\Warrior\$n"; $move = $moveFamily[$n]
+    if (-not (Test-Path (Join-Path $repoRoot "tools\weapons\$n.js"))) { throw "$n has no design in tools\weapons (D-069)." }
+    if (-not (Test-Path (Join-Path $repoRoot "$path`_Glow.png"))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js." }
+    $c = Src "$path.cs"
+    if ($c -notmatch "class $n\s*:[^{]*\bIHeldMoves\b") { throw "$n has moves of its own (IHeldMoves)." }
+    if ($c -notmatch "HeldMove\.Spawn<$move>\(") { throw "$n's move is its own: $move." }
+    if ($c -match 'ComboLength|Finisher(Damage|Time|Extra)') { throw "$n left the shared combo: it has no finisher numbers." }
+    if ((Src "Content\Projectiles\Warrior\Moves\$move.cs") -notmatch "class $move\s*:\s*HeldMove\b") { throw "$move is a HeldMove." }
+    $img = [System.Drawing.Image]::FromFile((Join-Path $repoRoot "$path.png")); $w = $img.Width; $img.Dispose()
+    if ($c -notmatch "Item\.width = $w;") { throw "$n's frame must be its sprite's width ($w): HeldMove places the hand on it." }
 }
 # --- the shields (D-069, 2026-12-17) ----------------------------------------------------------------
 # Every Guardian shield has a design of its own with a glow sheet and is HELD UP by its own look:
@@ -284,4 +302,4 @@ foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Summo
 }
 if ((Src "Content\Items\Weapons\Summoner\BeginnerNecromancyBook.cs") -notmatch 'class BeginnerNecromancyBook\s*:[^{]*\bIHeldWeapon\b') { throw "The Beginner's book is held open like the Grimoires (IHeldWeapon)." }
 if ((Src "tools\gen_whips.ps1") -notmatch '\$byJs -contains \$ic\.n\) \{ continue \}') { throw "tools\gen_whips.ps1 must skip the promotion whip icons tools\weapons\SummonerWhips.js draws." }
-Write-Host ("Held weapons source smoke test passed (the D-069 sample, the $($swordFamily.Count) swords, the shields, the fists, the magic weapons, the Ranger's bows and guns and the Summoner's whips, books, standards and drones: Both Barrels {0:0.00}x, Convergence {1:0.00}x, Barb Volley {2:0.00}x the left click)." -f ($both / $pellets), $conv, $volley)
+Write-Host ("Held weapons source smoke test passed (the D-069 sample, the $($swordFamily.Count) swords and the $($moveFamily.Count) with moves of their own, the shields, the fists, the magic weapons, the Ranger's bows and guns and the Summoner's whips, books, standards and drones: Both Barrels {0:0.00}x, Convergence {1:0.00}x, Barb Volley {2:0.00}x the left click)." -f ($both / $pellets), $conv, $volley)

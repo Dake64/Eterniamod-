@@ -65,6 +65,8 @@ $scrap = 1 + ((Const $src.ScrapPistol "HeavyRound" "ScrapPistol") - 1) / (Const 
 $close = 1 + (Const $src.Chatterbox "CloseBonus" "Chatterbox")
 $extra = (Const $src.Autoloader "ExtraPellets" "Autoloader") / (Const $src.Autoloader "ExtraEvery" "Autoloader")
 $thunder = 1 + ((Const $src.StormMinigun "ThunderRound" "StormMinigun") - 1) / (Const $src.StormMinigun "ThunderEvery" "StormMinigun")
+# A round the Vortex Ripper let go from its stasis hits a little harder (D-077): counted as if all did.
+$letGo = Const $src.VortexRipper "LetGoBonus" "VortexRipper"
 $collapse = 1 + (Const $src.SingularityBarrage "CollapseShare" "SingularityBarrage") / (Const $src.SingularityBarrage "CollapseEvery" "SingularityBarrage")
 
 $line = @(
@@ -87,7 +89,7 @@ $line = @(
     # before the Moon Lord: the Vortex Beater fires from its held projectile on its own clock).
     @{ Gun = 'SpectralShredder';   Vs = 'Venus Magnum';     Bullet = 15; Mult = 1 },
     @{ Gun = 'StormMinigun';       Vs = 'Chain Gun';        Bullet = 15; Mult = $thunder },
-    @{ Gun = 'VortexRipper';       Vs = 'Chain Gun';        Bullet = 15; Mult = 1 },
+    @{ Gun = 'VortexRipper';       Vs = 'Chain Gun';        Bullet = 15; Mult = $letGo },
     # After the Moon Lord.
     @{ Gun = 'SingularityBarrage'; Vs = 'S.D.M.G.';         Bullet = 20; Mult = $collapse }
 )

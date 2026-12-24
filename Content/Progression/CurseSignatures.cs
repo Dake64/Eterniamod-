@@ -24,7 +24,8 @@ namespace Eternia.Content.Progression
     //                                  walks into them
     //   RIFT      Tome of the Abyss    bursts on the hit, and the blast breaks into three shards that
     //                                  seek foes
-    //   COLLAPSE  Book of Collapse     implodes: the foes around it are struck and pulled in
+    //   COLLAPSE  Book of Collapse     two giant pages clap shut on the foe nearest the cursor (it does not
+    //                                  fly: CollapsePages, D-077); the foes around are struck and pulled in
     //   NECRO     Necronomicon         what it kills rises as a wraith that hunts the nearest foe
     //   SENTENCE  Scepter of the End   sentences the foe: 3 s later, 30% of what the Scepter dealt it
     //                                  in the meantime strikes it again
@@ -139,7 +140,7 @@ namespace Eternia.Content.Progression
             Sin => "leaps to two more foes, each leap at 60%",
             Blaze => "sets Cursed Inferno and leaves a trail of cursed flames that burn whatever walks into them",
             Rift => "bursts on impact, and the blast breaks into three shards that seek foes",
-            Collapse => "implodes: the foes around it are struck and pulled in",
+            Collapse => "two giant pages clap shut on the foe nearest the cursor; those around it are struck and pulled in",
             Necro => "a foe it kills rises as a wraith that hunts the nearest enemy",
             Sentence => "sentences the foe: 3 s later, 30% of what the Scepter dealt it strikes it again",
             Doom => "a homing orb that lingers and strikes up to three times",

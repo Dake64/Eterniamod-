@@ -645,6 +645,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   publicada y no desde el código en curso.** Lleva solo el arreglo; se arma en una carpeta aparte y el
   código en curso sube al mismo número. *Por qué:* los jugadores reciben el arreglo sin lo que aún no se
   ha probado (el dueño: "si a todo").
+- **D-077** · 2026-12-23 · **Cada arma pelea a su manera: un gesto, una decisión y una imagen que ninguna
+  otra tiene.** Ya no basta con un dibujo y un efecto al acertar. La forma sale de su propio sprite, el
+  daño sigue dentro de los topes (D-025) y un ataque nuevo se paga con tiempo. Se hace por muestra y
+  familias; la muestra son siete (`docs/identidad-armas.md`). Las espadas con movimientos propios son
+  `IHeldMoves` + `HeldMove` y dejan el combo común. Cambia dos reglas viejas: la bala del Vortex Ripper
+  puede detenerse (D-065 decía que una bala es solo dibujo), y lo que cambia de forma al moverse se
+  dibuja por celdas (`ArtCells`), sin sprite. *Por qué:* el dueño: "quiero que cada arma no se sienta
+  otra arma de la subclase si no que se sienta una identidad por arma"; sí a la muestra: "si, guarda el
+  commit y empieza con las 7".
 
 ## Técnica
 

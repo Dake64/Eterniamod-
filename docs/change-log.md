@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Siete armas con identidad propia (D-077)
+
+El dueño: "si, guarda el commit y empieza con las 7". Las de D-069 se guardaron en `95a276f`; la muestra
+va en su propio commit.
+
+- Base nueva: `IHeldMoves` (la espada elige SU movimiento en cada uso), `HeldMove` (mano, filo, golpe, peso)
+  y `ArtCells` (formas dibujadas por celdas de 2x2). `HeldSwingPlayer` y `HeldWeaponGlobalItem` los conocen.
+- Daño frente a la referencia de cada una: Quicksilver Fang 1,59 / 1,67 / 1,41 (daga, espada, lanza);
+  Bonewarden Sabre 1,45 y 1,28 sostenido; Exsanguinator 0,89 de la Meowmere (primera vez que se mide);
+  Vortex Ripper 0,99 de la Chain Gun; monedas 1,09 de los puños; ronda del Molten Lash 0,97 del latigazo.
+  El Book of Collapse no cambia: un golpe por lanzamiento, el mismo coste.
+- Fallos encontrados antes de llegar al juego: el círculo del Vortex Ripper no se habría dibujado (en C#, una
+  clase cuya base implementa la interfaz debe volver a nombrarla), las páginas al aire golpeaban a través
+  de paredes, el fuego del látigo nacía pegado al jugador, y el anillo leía el Alma con el valor que se
+  borra a mitad de tick (lo cazó `SoulInputTimingSourceSmokeTest`).
+- Pruebas: nueva `WeaponMovesSourceSmokeTest`. Cambian porque cambió la regla: `HeldWeapons` y `SwordDps`
+  (espadas sin combo común; se cuenta el mejor movimiento de cada una), `GunDps` (suma el 5 % de la
+  estasis), `GunRounds` (solo `VortexLance` puede detenerse) y `ResourceTexturePaths` (lo dibujado por celdas).
+- Verificación: compila y pasan las 218 pruebas; reproducidas tick a tick en un banco fuera del juego.
+  **No probado dentro del juego ni en multijugador.**
+
 ## 2026-12-23 - El reporte de los estandartes vacíos (gros oeuf, #bug-reports)
 
 El dueño: "checa en el discord el bug que hay y arreglalo". El reporte (0.11): el Eterno no sale en la

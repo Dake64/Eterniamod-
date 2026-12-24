@@ -23,6 +23,7 @@ namespace Eternia.Content.Players
         private int itemType;
         private uint resetAt;
         private bool queued;
+        private bool queuedRight;
 
         // The swing the next use of this sword will be (0 = the first).
         public int Peek(Item item, IHeldSwing swing)
@@ -49,7 +50,11 @@ namespace Eternia.Content.Players
         }
 
         // The use animation of a held sword began (its owner's client).
-        public void Queue() => queued = true;
+        public void Queue(bool right = false)
+        {
+            queued = true;
+            queuedRight = right;
+        }
 
         public override void PostItemCheck()
         {
@@ -67,6 +72,14 @@ namespace Eternia.Content.Players
             }
 
             Microsoft.Xna.Framework.Vector2 aim = Main.MouseWorld - Player.RotatedRelativePoint(Player.MountedCenter);
+
+            // A sword with moves of its own (IHeldMoves, D-077) says which one this use is.
+            if (swing is IHeldMoves moves)
+            {
+                moves.StartMove(Player, item, aim, Player.GetWeaponDamage(item), Player.GetWeaponKnockback(item), queuedRight);
+                return;
+            }
+
             HeldSwing.Spawn(Player, Player.GetSource_ItemUse(item), item, swing, aim,
                 Player.GetWeaponDamage(item), Player.GetWeaponKnockback(item));
         }

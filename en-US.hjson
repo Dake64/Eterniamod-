@@ -968,7 +968,11 @@ Mods: {
 
 			BonewardenSabre: {
 				DisplayName: Bonewarden Sabre
-				Tooltip: A wicked bone sabre from the Dungeon depths. Fast and bloody.
+				Tooltip:
+					'''
+					A sabre from the Dungeon depths that comes apart: its spine lashes out {0} tiles and bends around walls
+					Hold the attack to keep it stretched, its point following your cursor
+					'''
 			}
 
 			MoltenGutripper: {
@@ -988,7 +992,11 @@ Mods: {
 
 			ProspectorsGauntlets: {
 				DisplayName: Prospector's Gauntlets
-				Tooltip: Heavy plated fists. Hits leave foes Midas-touched, so they drop more coins.
+				Tooltip:
+					'''
+					Heavy plated fists. Hits leave foes Midas-touched, so they drop more coins
+					Right click to toss a coin, up to {0} in the air. Punch near one and the blow leaps from coin to coin into the nearest foe, +{1}% damage for each
+					'''
 			}
 
 			ThornfistGauntlets: {
@@ -1150,7 +1158,11 @@ Mods: {
 
 			QuicksilverFang: {
 				DisplayName: Quicksilver Fang
-				Tooltip: Blinding mythril swings. Soft hits, but it never stops bleeding a foe.
+				Tooltip:
+					'''
+					Liquid metal: the blade takes the shape the distance to your cursor asks for
+					Close, a dagger with the quickest stabs; a few tiles off, a sword that throws two fangs; beyond, a spear through everything in line
+					'''
 			}
 
 			SanguineCleaver: {
@@ -1180,7 +1192,11 @@ Mods: {
 
 			Exsanguinator: {
 				DisplayName: Exsanguinator
-				Tooltip: The capstone bleeder. Luminite-fast - the wound never closes.
+				Tooltip:
+					'''
+					A syringe: each thrust that lands draws a third of a barrel of blood
+					Right click to inject it all: the foe bursts from inside, harder the fuller the barrel
+					'''
 			}
 
 			EnergeticFragment: {
@@ -1645,6 +1661,7 @@ Mods: {
 				Tooltip:
 					'''
 					A vortex rifle: its bullets fly half again as fast
+					Right click for stasis: your rounds stop in the air, up to {0}. Right click again and they all fly at your cursor
 					Rifle: a weak point's verb lasts half again as long, and from Plantera its bullet does every point it lines up
 					'''
 			}
@@ -1750,7 +1767,11 @@ Mods: {
 
 			MoltenLash: {
 				DisplayName: Molten Lash
-				Tooltip: The best pre-Hardmode whip. Sets tagged foes ablaze.
+				Tooltip:
+					'''
+					The best pre-Hardmode whip. Sets tagged foes ablaze
+					Hold the attack to spin it overhead, a ring of fire that grows; let go and it ends in one long lash that sets the ground alight
+					'''
 			}
 
 			BeastcallerWhip: {

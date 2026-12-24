@@ -56,7 +56,55 @@ function draw(f) {
   }  return g;
 }
 
+// What it comes apart into (Projectiles/Warrior/Moves/VertebraLash, D-077): a vertebra, a small one
+// for the end of the spine, and the fang at its point. They point right, the crest up.
+const map = { 1: "o1", 2: "o2", 3: "o3", 4: "o4", t: "t", u: "t1", R: "R" };
+const spine = [
+  K.pic([
+    "............",
+    ".....44.....",
+    "....443.....",
+    "...4332.....",
+    "..4433321...",
+    ".143R33221..",
+    ".143R33221..",
+    "..3322211...",
+    "...u.u.u....",
+    "...t.t.t....",
+    "............",
+    "............"], map),
+  K.pic([
+    "............",
+    "............",
+    ".....43.....",
+    "....432.....",
+    "...44321....",
+    "..143R221...",
+    "..1332211...",
+    "...u..u.....",
+    "...t..t.....",
+    "............",
+    "............",
+    "............"], map),
+  K.pic([
+    "............",
+    "............",
+    "..44........",
+    "..4443......",
+    ".144334444..",
+    ".1R333333t44",
+    ".1R22222uut.",
+    "..1222u.....",
+    "...11.......",
+    "............",
+    "............",
+    "............"], map),
+];
+
 module.exports = {
   name: "BonewardenSabre",
-  sprites: [{ path: "Content/Items/Weapons/Warrior/BonewardenSabre", W: N, H: N, frames: 4, ticks: 9, palette, dark: "221812", glow: "RQEF", draw }],
+  sprites: [
+    { path: "Content/Items/Weapons/Warrior/BonewardenSabre", W: N, H: N, frames: 4, ticks: 9, palette, dark: "221812", glow: "RQEF", draw },
+    { path: "Content/Projectiles/Warrior/Moves/VertebraLash", W: 12, H: 12, frames: 3, ticks: 0, palette, dark: "221812", draw: (f) => spine[f] },
+  ],
 };

@@ -66,7 +66,12 @@ Get-ChildItem -Path (Join-Path $contentRoot "Items\Weapons\Promotion") -File -Fi
 foreach ($folder in @("Projectiles\Summoner", "Projectiles\Necromancer", "Projectiles\Ranger", "Projectiles\Bosses", "Projectiles\Promotion")) {
     Get-ChildItem -Path (Join-Path $contentRoot $folder) -File -Filter *.cs | ForEach-Object {
         $content = Get-Content -Raw $_.FullName
-        if ($content -match 'override\s+string\s+Texture\s*=>\s*"ETERNIA/Content/[^"]*/([A-Za-z0-9_]+)"' -and $Matches[1] -ne $_.BaseName) {
+        # What changes shape as it moves -- a ring of fire, flames on the ground -- is no sprite: it is
+        # drawn cell by cell (ArtCells, D-077, 2026-12-23) and only NAMES a texture, because tModLoader
+        # asks for one. It must never draw it.
+        $preDraw = [regex]::Match($content, 'override bool PreDraw\([\s\S]*?\n        \}').Value
+        $byCells = $preDraw -match 'ArtCells\.Begin\(\);' -and $preDraw -notmatch 'return true;|base\.PreDraw' -and $content -notmatch 'TextureAssets\.Projectile|ProjectileFx\.Draw'
+        if ($content -match 'override\s+string\s+Texture\s*=>\s*"ETERNIA/Content/[^"]*/([A-Za-z0-9_]+)"' -and $Matches[1] -ne $_.BaseName -and -not ($byCells -and $Matches[1] -eq 'RuneCircle')) {
             throw "$($_.Name) borrows another texture ($($Matches[1])); every projectile here draws its own sprite (the boss slashes keep theirs under Warrior/Slashes, named after the class)."
         }
     }
