@@ -89,7 +89,7 @@ $items += @{ n='PaddedFists'; W=15; H=10; t=9; dark='0A0806'; glow=@()
 
 # Iron: a leather glove with an iron knuckle-duster over the fingers, its bar standing past them
 # top and bottom, a ring boss on each finger; a glint runs down the bar (THROUGH).
-$items += @{ n='IronKnuckles'; W=13; H=11; t=7; dark='1A120C'; glow=@('gl')
+$items += @{ n='IronKnuckles'; W=13; H=11; t=14; dark='1A120C'; glow=@('gl')
   pal=@{ lg='5A3A22'; lt='A06A3A'; ir='C8CCD2'; gl='FFFFFF' }
   d={ param($g,$f)
     FFist $g 0 0 $std { param($z, $i, $a, $b, $n) FDef $z $a $b $n @{ cuff='lg'; back='lt'; fing='lt'; thumb='lt' } }
@@ -99,7 +99,7 @@ $items += @{ n='IronKnuckles'; W=13; H=11; t=7; dark='1A120C'; glow=@('gl')
 
 # The prospector's: a work glove with a wide flared cuff, a seam stitched down it, a strap
 # across the back of the hand fastened with a gold buckle -- and a coin flipping over the knuckles (GOLD FEVER).
-$items += @{ n='ProspectorsGauntlets'; W=15; H=14; t=8; dark='100A04'; glow=@()
+$items += @{ n='ProspectorsGauntlets'; W=15; H=14; t=7; dark='100A04'; glow=@()
   pal=@{ cf='6A4A2A'; cfL='B08C5C'; lb='8A6A3A'; lbL='E0C8A0'; au='FFD040' }
   d={ param($g,$f)
     $o = @{ cw=4; flare=2; ww=1; bw=3; fing=@(4,5,5,4); tl=4 }
@@ -127,7 +127,7 @@ $items += @{ n='ThornfistGauntlets'; W=16; H=15; t=8; dark='0E1808'; glow=@('sp'
 
 # Hellstone: a bulky fist of dark rock, lava glowing where the fingers meet at the knuckles and
 # in a crack down the back, pulsing; flame licks off the knuckles (HEAT).
-$items += @{ n='MoltenKnuckles'; W=14; H=15; t=6; dark='1E0A06'; glow=@('lv','fl','flH')
+$items += @{ n='MoltenKnuckles'; W=14; H=15; t=11; dark='1E0A06'; glow=@('lv','fl','flH')
   pal=@{ rk='5A2E22'; rkL='A06A50'; lv='FF7A20'; fl='FF9A30'; flH='FFE07A' }
   fr=@{ lv=@('FFB050','FFD878','FFB050','FF7A20') }
   d={ param($g,$f)
@@ -159,7 +159,7 @@ $items += @{ n='BloodfeastGauntlets'; W=15; H=13; t=8; dark='2A0608'; glow=@('vn
 
 # The Peleador's promotion glove: a boxing glove, silver-white, the thumb lying along its top, a
 # red band round the cuff and its laces -- and a little wing on the cuff beating (FOOTWORK).
-$items += @{ n='TrainingGauntlet'; W=16; H=13; t=8; dark='1A1A22'; glow=@()
+$items += @{ n='TrainingGauntlet'; W=16; H=13; t=9; dark='1A1A22'; glow=@()
   pal=@{ cf='E0E0E8'; rb='C83A3A'; gv='B8B8C4'; lc='5A5A68'; wg='FFFFFF' }
   d={ param($g,$f)
     WB $g 1 4 2 11 'cf'; WB $g 3 4 4 11 'rb'; for ($y = 5; $y -le 10; $y += 2) { WP $g 1 $y '!lc' }
@@ -170,7 +170,7 @@ $items += @{ n='TrainingGauntlet'; W=16; H=13; t=8; dark='1A1A22'; glow=@()
 
 # Mythril: a plated back seamed down its middle, a ridged cuff -- and ice growing off the
 # knuckles in three shards, the middle one growing, a glint at its tip (ICICLES).
-$items += @{ n='MythrilBrawlers'; W=16; H=14; t=8; dark='0E1E1A'; glow=@('icH')
+$items += @{ n='MythrilBrawlers'; W=16; H=14; t=9; dark='0E1E1A'; glow=@('icH')
   pal=@{ my='4AA890'; ic='A0E8FF'; icH='F4FFFF' }
   d={ param($g,$f)
     FFist $g 0 3 $std { param($z, $i, $a, $b, $n)
@@ -183,7 +183,7 @@ $items += @{ n='MythrilBrawlers'; W=16; H=14; t=8; dark='0E1E1A'; glow=@('icH')
 
 # Hallowed: cream plates on a flared gold cuff, every knuckle capped in gold, and a halo over the fist,
 # a light running round it (RADIANCE).
-$items += @{ n='HallowedKnuckles'; W=13; H=14; t=7; dark='1E1A0A'; glow=@('hl','sp')
+$items += @{ n='HallowedKnuckles'; W=13; H=14; t=12; dark='1E1A0A'; glow=@('hl','sp')
   pal=@{ hw='F0E4B0'; au='E0B040'; hl='FFE070'; sp='FFFFFF' }
   d={ param($g,$f)
     $o = @{ cw=3; flare=2; ww=1; bw=3; fing=@(5,6,5,4); tl=4 }
@@ -196,7 +196,7 @@ $items += @{ n='HallowedKnuckles'; W=13; H=14; t=7; dark='1E1A0A'; glow=@('hl','
 # The eclipse's: a gauntlet dark as the sun gone out, its cuff edged in gold, a gold crescent
 # curving round the front of the fist; a glint runs along the crescent, ichor drips off its foot
 # (ECLIPSE).
-$items += @{ n='NightfallGauntlets'; W=15; H=15; t=8; dark='0A0812'; glow=@('ic','gl')
+$items += @{ n='NightfallGauntlets'; W=15; H=15; t=9; dark='0A0812'; glow=@('ic','gl')
   pal=@{ nf='4A3A70'; au='FFD040'; ic='FFD040'; gl='FFFFFF' }
   d={ param($g,$f)
     FFist $g 0 1 $std { param($z, $i, $a, $b, $n)
@@ -208,7 +208,7 @@ $items += @{ n='NightfallGauntlets'; W=15; H=15; t=8; dark='0A0812'; glow=@('ic'
 
 # The Plaguebringer's: a beetle's carapace domed over the back of the fist, seamed down its
 # middle, a pale horn curving up off its front, thick at the root -- venom dripping from the horn (CONTAGION).
-$items += @{ n='PlaguebringerFists'; W=15; H=15; t=8; dark='080C04'; glow=@('vm')
+$items += @{ n='PlaguebringerFists'; W=15; H=15; t=9; dark='080C04'; glow=@('vm')
   pal=@{ bt='6A8A3A'; btL='C0D890'; sh='3A4A2A'; shL='7A9A5A'; hn='D8D8A8'; vm='C8FF60' }
   d={ param($g,$f)
     $o = @{ cw=3; flare=1; ww=1; bw=4; fing=@(4,5,5,4); tl=3 }
@@ -219,7 +219,7 @@ $items += @{ n='PlaguebringerFists'; W=15; H=15; t=8; dark='080C04'; glow=@('vm'
 
 # Luminite: a gauntlet cut from the moon's crystal, crystals rising off its back, crystal points
 # on its knuckles -- and motes of light falling into it from all round (GRAVITY).
-$items += @{ n='LuminiteKnuckles'; W=16; H=16; t=6; dark='08181A'; glow=@('mt')
+$items += @{ n='LuminiteKnuckles'; W=16; H=16; t=8; dark='08181A'; glow=@('mt')
   pal=@{ lm='78E0D8'; mt='FFFFFF' }
   d={ param($g,$f)
     FFist $g 0 4 $std { param($z, $i, $a, $b, $n)
@@ -232,7 +232,7 @@ $items += @{ n='LuminiteKnuckles'; W=16; H=16; t=6; dark='08181A'; glow=@('mt')
 
 # The capstone: a great gauntlet of gold, its cuff flared to points, the four fragments set in a
 # cross on the back of the hand and waking one by one, shadowflame flickering round the knuckles (FURY).
-$items += @{ n='EternalFury'; W=17; H=15; t=6; dark='1A1208'; glow=@('sf','sfH')
+$items += @{ n='EternalFury'; W=17; H=15; t=12; dark='1A1208'; glow=@('sf','sfH')
   pal=@{ gd='D0B060'; so='F08030'; vo='30D0B0'; ne='F060D0'; st='60A0FF'; sf='A060FF'; sfH='E0C0FF' }
   d={ param($g,$f)
     $o = @{ cw=4; flare=2; ww=1; bw=4; fing=@(5,6,6,5); tl=4 }

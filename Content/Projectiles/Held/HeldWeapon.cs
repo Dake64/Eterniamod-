@@ -22,6 +22,8 @@ namespace Eternia.Content.Projectiles.Held
     //   * a staff THRUSTS toward the target as it casts, and a rune circle opens at its head, seen
     //     edge-on, facing where the spell goes (RuneCircle.png), in the colour the staff gives it;
     //   * the arm (both arms for a long gun) follows the weapon; its glow sheet is drawn over it.
+    //   * a pair of FISTS stands on guard, one hand before the other, and they punch in turn; while a
+    //     move of the body goes on (FistMove) that move draws them, and this stays out of sight.
     //
     // ai[0] the weapon's item type; ai[1] how many BIG uses (right-click attacks) its owner has made
     // with it (MarkBig): every client sees the count rise and plays the big use once
@@ -41,6 +43,11 @@ namespace Eternia.Content.Projectiles.Held
         private int bigSeen;
         private bool big;
         private float kick;
+        private float otherKick;
+        private bool otherHand;
+        private bool hidden;
+        private Vector2 frontAt;
+        private Vector2 otherAt;
         private float open;
         private Color circle;
 
@@ -146,6 +153,13 @@ namespace Eternia.Content.Projectiles.Held
             {
                 kick = 1f;
                 big = false;
+
+                if (held is IFistWeapon && (otherHand = !otherHand))
+                {
+                    otherKick = 1f;
+                    kick = 0f;
+                }
+
                 flash = Flashes(held) ? FlashFrames * 2 : 0;
             }
 
@@ -169,11 +183,20 @@ namespace Eternia.Content.Projectiles.Held
             }
 
             kick *= held.HeldDiagonal ? 0.86f : 0.8f;
+            otherKick *= 0.8f;
             flash = Math.Max(0, flash - 1);
             open = owner.itemAnimation > 0 ? Math.Min(1f, open + 0.2f) : Math.Max(0f, open - 0.15f);
 
             Projectile.Center = owner.RotatedRelativePoint(owner.MountedCenter) + forward * (HandReach - kick * held.HeldKickback);
             Projectile.rotation = Rotation(owner, held, aim);
+
+            // a fist's move of the body is going on: it poses and draws both hands
+            hidden = held is IFistWeapon && FistMove.Poses(owner);
+
+            if (hidden)
+            {
+                return;
+            }
 
             owner.heldProj = Projectile.whoAmI;
             float arm = aim - owner.direction * kick * held.HeldRecoil - MathHelper.PiOver2;
@@ -182,6 +205,17 @@ namespace Eternia.Content.Projectiles.Held
             if (held.HeldTwoHanded)
             {
                 owner.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters, arm);
+            }
+
+            // the other fist: a little higher and further back, until its turn to punch
+            if (held is IFistWeapon)
+            {
+                // (each at the end of its arm: a hand is worn, it does not float)
+                Vector2 shoulder = owner.RotatedRelativePoint(owner.MountedCenter);
+                // (a boxer's guard: one hand forward, the other high and close, until its turn)
+                frontAt = shoulder + forward * (9f - kick * held.HeldKickback) + new Vector2(0f, 1f * owner.gravDir);
+                otherAt = shoulder + forward * (1f - otherKick * held.HeldKickback * 2f) + new Vector2(0f, -7f * owner.gravDir * (1f - otherKick));
+                owner.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, arm - owner.direction * 0.35f * (1f - otherKick));
             }
 
             if (!Main.dedServ)
@@ -248,12 +282,19 @@ namespace Eternia.Content.Projectiles.Held
 
         private Vector2 Muzzle(Player owner, IHeldWeapon held) => World(owner, held, held.HeldMuzzle);
 
+        // The other fist, in the shade of the body.
+        private void DrawOtherFist(Player owner, Color light)
+        {
+            Color shade = new Color((int)(light.R * 0.75f), (int)(light.G * 0.75f), (int)(light.B * 0.8f), light.A);
+            WornFist.Draw(owner, otherAt, Projectile.rotation, shade, Math.Cos(Projectile.rotation) < 0.0, Projectile.scale);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
             Player owner = Main.player[Projectile.owner];
             Item item = owner.HeldItem;
 
-            if (item.ModItem is not IHeldWeapon held)
+            if (item.ModItem is not IHeldWeapon held || hidden)
             {
                 return false;
             }
@@ -273,7 +314,26 @@ namespace Eternia.Content.Projectiles.Held
 
             float recoil = Recoil(owner, held);
             Color light = Lighting.GetColor(owner.Center.ToTileCoordinates());
-            WeaponGlow.Draw(item, Projectile.Center - Main.screenPosition, light, Projectile.rotation + recoil, origin, Projectile.scale, effects);
+
+            // (the hand that punches is drawn over the one that waits)
+            if (held is IFistWeapon && otherKick <= kick)
+            {
+                DrawOtherFist(owner, light);
+            }
+
+            if (held is IFistWeapon)
+            {
+                WornFist.Draw(owner, frontAt, Projectile.rotation, light, Math.Cos(Projectile.rotation) < 0.0, Projectile.scale);
+            }
+            else
+            {
+                WeaponGlow.Draw(item, Projectile.Center - Main.screenPosition, light, Projectile.rotation + recoil, origin, Projectile.scale, effects);
+            }
+
+            if (held is IFistWeapon && otherKick > kick)
+            {
+                DrawOtherFist(owner, light);
+            }
 
             Vector2 muzzle = Muzzle(owner, held) - Main.screenPosition;
             float aim = AimOf(owner);

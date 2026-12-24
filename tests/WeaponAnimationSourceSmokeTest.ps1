@@ -62,10 +62,12 @@ foreach ($m in $entries) {
 }
 
 # Every strip is listed. (A _Glow sheet, D-069, is a weapon's light alone, drawn over the frame the
-# weapon's animation shows: it is laid out like the weapon and never listed itself.)
+# weapon's animation shows: it is laid out like the weapon and never listed itself. Nor is a fist's
+# _Worn sheet, D-078: it is no icon, WornFist cuts the frame the listed fist shows.)
 foreach ($png in Get-ChildItem $artDirs -Recurse -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
     $img = [System.Drawing.Image]::FromFile($png.FullName)
     try { $tall = $img.Height -ge 3 * $img.Width } finally { $img.Dispose() }
+    if ($tall -and $png.BaseName -match '^(\w+)_Worn$' -and $listed.ContainsKey($Matches[1])) { continue }
     if ($tall -and -not $listed.ContainsKey($png.BaseName)) { throw "$($png.BaseName).png is a strip of frames but WeaponAnimationSystem does not list it: the game would draw the whole strip as one picture." }
 }
 

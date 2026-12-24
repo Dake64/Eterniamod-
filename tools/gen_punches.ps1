@@ -69,7 +69,11 @@ function Spike($g,$bx,$by,$tx,$ty,$half,$k){
 }
 
 $made = @()
+# Since 2026-12-24 (D-078) a fist drawn by tools/weapons/Fists.js brings its punch with it (node
+# tools/gen_weapons.js --only Fists) and is skipped here; its shapes below stay as they were.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($f in $fists) {
+  if ($byJs -contains $f.n) { continue }
   $s = $f.s; $ox = $f.ox; $oy = $f.oy
   $g = NewGrid $f.c $f.c
   $m = C $f.m

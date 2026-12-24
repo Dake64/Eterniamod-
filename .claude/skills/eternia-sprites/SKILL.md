@@ -82,7 +82,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Disparos del arsenal de energía, uno por arma (D-065) | `gen_energy_shots.ps1` |
 | Balas de las armas de fuego, una por arma (D-065) | `gen_gun_rounds.ps1` |
 | Flechas de los arcos, una por arco (D-065) | `gen_bow_arrows.ps1` |
-| Puñetazos del Fighter | `gen_punches.ps1` |
+| Puños del Fighter: icono, mano puesta (`_Worn`) y puñetazo (`_Punch`), del mismo diseño | `tools/weapons/Fists.js` con `node tools/gen_weapons.js --only Fists` (`gen_punches.ps1` queda solo para el Remate) |
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
 | Prototipos 01 y 02 | `gen_bosses.ps1` |

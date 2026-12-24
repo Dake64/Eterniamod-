@@ -53,6 +53,16 @@ namespace Eternia.Content.Items
         // falls back to the shared punch.
         string PunchTexture => this is ModItem item ? item.Texture + "_Punch" : null;
 
+        // The fist as it is WORN (D-078, 2026-12-24): the hand alone, as big as a hand, one for each arm; the
+        // item's own picture is the pair on the shelf. Four frames, like it.
+        string WornTexture => this is ModItem item ? item.Texture + "_Worn" : null;
+
+        // Which of its frames is worn now (-1: they turn): a fist that stores something shows how much.
+        int WornFrame(Player player) => -1;
+
+        // Something drawn round a flying punch, before it (the sphere of the Luminite's).
+        void PaintPunch(Projectile punch) { }
+
         // What the punch sheds as it flies. Smoke is the bare knuckle; a fist with an effect
         // trails that effect (poison, fire, frost, ichor...).
         int PunchDust => DustID.Smoke;

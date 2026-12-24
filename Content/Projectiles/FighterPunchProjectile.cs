@@ -164,6 +164,8 @@ namespace Eternia.Content.Projectiles
                 return true;
             }
 
+            lookFist?.PaintPunch(Projectile);
+
             Texture2D texture = fistTexture.Value;
             Vector2 origin = texture.Size() * 0.5f;
 

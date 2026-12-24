@@ -215,19 +215,19 @@ namespace Eternia.Content.Systems
             ("TamerWhistle", 4, 8),            // a note rises from the window
 
             // tools/gen_fists.ps1 -- the Fighter's fists, each a fist punching right, knuckles first
-            ("PaddedFists", 4, 9),             // the wrap's loose end flutters behind
-            ("IronKnuckles", 4, 7),            // a glint runs down the knuckle-duster
-            ("ProspectorsGauntlets", 4, 8),    // a coin flips over the knuckles
-            ("ThornfistGauntlets", 4, 8),      // spores drift off the knuckles
-            ("MoltenKnuckles", 4, 6),          // the lava pulses, flame licks off the knuckles
-            ("BloodfeastGauntlets", 4, 8),     // the vein pulses, blood drips off a talon
-            ("TrainingGauntlet", 4, 8),        // the little wing on the cuff beats
-            ("MythrilBrawlers", 4, 8),         // the middle ice shard grows
-            ("HallowedKnuckles", 4, 7),        // a light runs round the halo
-            ("NightfallGauntlets", 4, 8),      // a glint runs along the crescent, ichor drips
-            ("PlaguebringerFists", 4, 8),      // venom drips from the horn
-            ("LuminiteKnuckles", 4, 6),        // motes of light fall into the fist
-            ("EternalFury", 4, 6),             // the four fragments wake in turn, shadowflame flickers
+            ("PaddedFists", 4, 9),             // the wrap's loose end flutters behind (the fists: D-078)
+            ("IronKnuckles", 4, 14),           // the bars of the block fill one by one (worn: the breaths held)
+            ("ProspectorsGauntlets", 4, 7),    // the coin turns over the thumb
+            ("ThornfistGauntlets", 4, 8),      // spores drift off the claws
+            ("MoltenKnuckles", 4, 11),         // the rock heats, dark to white (worn: its heat)
+            ("BloodfeastGauntlets", 4, 8),     // the jaws open and shut
+            ("TrainingGauntlet", 4, 9),        // the shine goes round the glove
+            ("MythrilBrawlers", 4, 9),         // the ice on its back grows
+            ("HallowedKnuckles", 4, 12),       // the feathers light one by one (worn: the row of flashes)
+            ("NightfallGauntlets", 4, 9),      // the forearm comes apart into shadow
+            ("PlaguebringerFists", 4, 9),      // the vial's level moves, a drop falls off a needle
+            ("LuminiteKnuckles", 4, 8),        // the sphere turns, blue and red
+            ("EternalFury", 4, 12),            // the pairs of blades light one by one (worn: the pairs of arms)
 
             // tools/gen_shields.ps1 -- the Guardian's shields, face on, each moving with its signature
             ("WoodenShield", 4, 9),            // a splinter flies off the buckler's edge

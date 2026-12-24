@@ -12,6 +12,9 @@
 //   const s = F.forge(N);
 //   s.blade({ path, wide, skin }); s.tube(points, radius, "g"); s.ball(u, v, r, "g"); s.plate(points, "s");
 //   s.stroke(points, "R"); s.dot(u, v, "R"); return s.g;
+//
+// F.flat(w, h, pal, { up }) is the same forge on a sheet laid straight, for what is not a blade (the
+// fists): u runs to the right, v down; with up, u runs up and v to the right. The light stays top-left.
 "use strict";
 const K = require("./weapon-kit.js");
 const R2 = Math.SQRT2;
@@ -85,28 +88,34 @@ function along(w, t) {
 // ---- light -----------------------------------------------------------------------------------
 const L = [0.4, -0.916];                       // toward the light, in (u, v): the spine side, a little ahead
 // a round surface: nu, nv the way its side faces (0..1 long), z how much of it faces us
-function roundTone(nu, nv, top = 5) {
+function roundTone(nu, nv, top = 5, light = L) {
   const z = Math.sqrt(Math.max(0, 1 - nu * nu - nv * nv));
-  const q = (nu * L[0] + nv * L[1]) * 0.78 + z * 0.5;
+  const q = (nu * light[0] + nv * light[1]) * 0.78 + z * 0.5;
   const s = q > 0.82 ? 5 : q > 0.52 ? 4 : q > 0.18 ? 3 : q > -0.22 ? 2 : 1;
   return Math.max(1, Math.round(1 + ((s - 1) * (top - 1)) / 4));
 }
 
-function forge(n, pal = null) {
-  const s = { n, g: K.grid(n, n) };
-  const uv = (x, y) => [(x + 0.5 - (y + 0.5 - n)) / R2, (x + 0.5 + (y + 0.5 - n)) / R2];
-  const xy = (u, v) => [(u + v) / R2 - 0.5, n + (v - u) / R2 - 0.5];
-  s.uv = uv; s.xy = xy;
-  const inside = (x, y) => x >= 0 && y >= 0 && x < n && y < n;
+const flat = (w, h, pal = null, o = {}) => forge(w, pal, { h, flat: true, up: !!o.up });
+
+function forge(n, pal = null, o = {}) {
+  const h = o.h || n;
+  const s = { n, h, g: K.grid(n, h) };
+  const uv = o.up ? (x, y) => [h - y - 0.5, x + 0.5] : o.flat ? (x, y) => [x + 0.5, y + 0.5]
+    : (x, y) => [(x + 0.5 - (y + 0.5 - n)) / R2, (x + 0.5 + (y + 0.5 - n)) / R2];
+  const xy = o.up ? (u, v) => [v - 0.5, h - u - 0.5] : o.flat ? (u, v) => [u - 0.5, v - 0.5]
+    : (u, v) => [(u + v) / R2 - 0.5, n + (v - u) / R2 - 0.5];
+  const light = o.up ? [0.86, -0.51] : o.flat ? [-0.51, -0.86] : L;
+  s.uv = uv; s.xy = xy; s.light = light;
+  const inside = (x, y) => x >= 0 && y >= 0 && x < n && y < h;
 
   // lays a part (fn(u, v, x, y) -> key or "") over what is there. ink: the pixels of the old parts
   // touching the new one sink to their darkest tone (a number: that many tones).
   s.lay = (fn, opt = {}) => {
-    const o = K.grid(n, n);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const [u, v] = uv(x, y), k = fn(u, v, x, y); if (k) o.k[y * n + x] = k; }
+    const o = K.grid(n, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < n; x++) { const [u, v] = uv(x, y), k = fn(u, v, x, y); if (k) o.k[y * n + x] = k; }
     if (opt.only) for (let i = 0; i < o.k.length; i++) if (!opt.only(s.g.k[i])) o.k[i] = "";
     const ink = opt.ink === undefined ? 9 : opt.ink;
-    if (ink) for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (ink) for (let y = 0; y < h; y++) for (let x = 0; x < n; x++) {
       const i = y * n + x;
       if (o.k[i] || !s.g.k[i]) continue;
       if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => inside(x + dx, y + dy) && o.k[(y + dy) * n + x + dx])) s.g.k[i] = typeof ink === "string" ? ink : step(s.g.k[i], -ink, pal);
@@ -137,7 +146,7 @@ function forge(n, pal = null) {
       const q = near(c, u, v), rr = along(r, q.t);
       const far = Math.hypot(q.d, q.past);
       if (far > rr + 0.02 || rr <= 0) return "";
-      const f = clamp(q.d / Math.max(rr, 0.7), -1, 1), tone = roundTone(q.n[0] * f, q.n[1] * f, opt.top || 5);
+      const f = clamp(q.d / Math.max(rr, 0.7), -1, 1), tone = roundTone(q.n[0] * f, q.n[1] * f, opt.top || 5, light);
       return typeof mat === "function" ? mat({ t: q.t, d: q.d, r: rr, tone, long: c.long }) : mat + tone;
     }, opt);
   };
@@ -145,7 +154,7 @@ function forge(n, pal = null) {
   s.ball = (u0, v0, r, mat, opt = {}) => s.lay((u, v) => {
     const du = (u - u0) / r, dv = (v - v0) / r, m = Math.hypot(du, dv);
     if (m > 1.001) return "";
-    const tone = roundTone(du, dv, opt.top || 5);
+    const tone = roundTone(du, dv, opt.top || 5, light);
     return typeof mat === "function" ? mat({ du, dv, m, tone }) : mat + tone;
   }, opt);
 
@@ -164,7 +173,7 @@ function forge(n, pal = null) {
         if (m < best - 1e-6) { best = m; nm = area > 0 ? [dy / l, -dx / l] : [-dy / l, dx / l]; }
       }
       if (!inP) return "";
-      if (best < wide) { const q = nm[0] * L[0] + nm[1] * L[1]; return mat + (q > 0.55 ? tones[0] : q > 0 ? tones[1] : q > -0.55 ? tones[2] : tones[3]); }
+      if (best < wide) { const q = nm[0] * light[0] + nm[1] * light[1]; return mat + (q > 0.55 ? tones[0] : q > 0 ? tones[1] : q > -0.55 ? tones[2] : tones[3]); }
       return typeof face === "function" ? face({ u, v, x, y, deep: best }) : mat + face;
     }, opt);
   };
@@ -208,4 +217,4 @@ const wrap = (m, turn = 3, hi = 4, lo = 2) => ({ t, d, tone }) => {
   const k = K.mod(t + d * 0.9, turn);
   return m + clamp(k < turn * 0.36 ? lo - 1 : tone >= 4 ? hi : tone <= 2 ? lo : 3, 1, 6);
 };
-module.exports = { K, forge, ramp, step, curve, near, along, roundTone, metal, wrap, METAL, clamp, mod: K.mod };
+module.exports = { K, forge, flat, ramp, step, curve, near, along, roundTone, metal, wrap, METAL, clamp, mod: K.mod };

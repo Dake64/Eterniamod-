@@ -4,11 +4,11 @@ El dueño: "quiero que este mod se sienta diferente pero con la esencia del terr
 cada arma no se sienta otra arma de la subclase si no que se sienta una identidad por arma ... una
 idea con animes que hay o manwhas o otros videojuegos explota tu creatividad".
 
-**Estado (2026-12-24): hechas la muestra de siete y las 21 espadas (D-077), sin jugar.** De la muestra:
+**Estado (2026-12-24): hechas la muestra de siete, las 21 espadas y los 13 puños (D-077 y D-078), sin jugar.** De la muestra:
 Quicksilver Fang, Bonewarden Sabre, Exsanguinator, Prospector's Gauntlets, Book of Collapse, Vortex Ripper y
 Molten Lash. Después, "sigue con las demas armas": las 18 espadas que faltaban. Lo que quedó en cada una lo
-dice el comentario de su clase. **Las otras 164 armas y las 48 armaduras siguen siendo propuesta**; siguen
-los puños. La propuesta se ve animada, con los dibujos reales y un
+dice el comentario de su clase. **Las otras 152 armas y las 48 armaduras siguen siendo propuesta**; siguen
+los escudos. La propuesta se ve animada, con los dibujos reales y un
 buscador, en `docs/identidad-armas.html`. Sigue a `docs/estudio-armas.md` (D-069).
 
 ## 1. El fallo, medido en el código
@@ -96,7 +96,12 @@ cada tajo; el Silverlight Rapier vuelve a atravesar cada segundo y medio.
 | Soulforged Greatsaber | Espada con gatillo | Pulsa clic derecho justo al impactar: gastas una celda de alma y el golpe estalla. Tres celdas; se recargan pegando. | Squall (Final Fantasy VIII) |
 | Bloodletter Blade | Pagar con sangre | Clic derecho: das un poco de tu vida y la hoja crece con tu sangre unos segundos. | Choso (Jujutsu Kaisen) |
 
-### Puños (Peleador)
+### Puños (Peleador) — HECHOS (2026-12-24), sin jugar
+
+Cambios al programarlos: el gesto de los Padded Fists depende de la distancia (codo pegado, rodilla a unos
+pasos), no solo del orden; en los Iron Knuckles la quietud se cuenta en tres respiraciones; la fila de hielo de
+los Mythril sale con clic derecho y cierra con un pico tan alto como apuntas; los puntos de los Plaguebringer
+estallan a los dos segundos y medio; los brazos de la Eternal Fury son tres pares (a 3, 6 y 10 de Furia).
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

@@ -5,7 +5,8 @@ $ErrorActionPreference = "Stop"
 # -- and then "haz que cada uno tenga un sprite diferente": not a recolour, a different HAND.
 # Each fist ships a <Fist>_Punch.png beside its icon (tools/gen_punches.ps1: wraps, a knuckle
 # bar, a gold plate, thorns, flames, a claw, a boxing glove, ice, a halo, a crescent, drips, a
-# crystal, an aura) and names the dust the punch trails; FighterPunchProjectile reads both off
+# crystal, an aura; since 2026-12-24, D-078, tools/weapons/Fists.js draws it with the gauntlet it
+# belongs to) and names the dust the punch trails; FighterPunchProjectile reads both off
 # the held IFistWeapon when it spawns (and once in AI, for the remote clients that never see
 # OnSpawn). None of it touches the numbers.
 
@@ -58,7 +59,7 @@ foreach ($file in $fists) {
     }
 
     $png = Join-Path $fistDir ($name + "_Punch.png")
-    if (-not (Test-Path $png)) { throw "$name has no punch sprite ($png); run tools/gen_punches.ps1." }
+    if (-not (Test-Path $png)) { throw "$name has no punch sprite ($png); run node tools/gen_weapons.js --only Fists." }
 
     $img = [System.Drawing.Image]::FromFile($png); $bmp = New-Object System.Drawing.Bitmap $img; $img.Dispose()
     try {
@@ -108,9 +109,11 @@ if ($preDraw -notmatch 'if \(fistTexture == null \|\| Main\.dedServ\)\s*\{\s*ret
 $ai = [regex]::Match($punch, 'public override void AI\(\)(.*?)\n        \}', 'Singleline').Groups[1].Value
 if ($ai -notmatch 'fistDust\s*\)' -or $ai -match 'DustID\.Smoke') { throw "The punch's trail must be the fist's dust, not a hard-coded DustID.Smoke." }
 
-# --- 4. The generator knows every fist -------------------------------------------------------
+# --- 4. The generators know every fist: Fists.js draws its punch, gen_punches.ps1 leaves it alone ---
 
 $gen = Get-Content -Raw (Join-Path $repoRoot "tools\gen_punches.ps1")
+$design = Get-Content -Raw (Join-Path $repoRoot "tools\weapons\Fists.js")
+if ($design -notmatch '_Punch') { throw "tools/weapons/Fists.js draws every fist's punch (D-078)." }
 foreach ($name in $trail.Keys) {
     if ($gen -notmatch "n='$name'") { throw "tools/gen_punches.ps1 does not draw a punch for $name." }
 }

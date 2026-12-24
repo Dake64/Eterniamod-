@@ -192,9 +192,16 @@ cada una, en `identidad-armas.md`, sección 5. Compila y pasan las 218 pruebas.
 diseños siguen en `tools/weapons` y usan la forja nueva (`tools/weapon-forge.js`). Cinco tienen la empuñadura
 aparte (`_Hilt.png`), y en la Sanguine Cleaver y la Soulforged Greatsaber los fotogramas son la carga y los
 disparos que quedan. Compila y pasan las 218 pruebas; vistas en el banco de pruebas, no en el juego.
-Desde ahora cada familia recibe a la vez su forma de pelear y su redibujado.
+Desde ahora cada familia recibe a la vez su forma de pelear y su redibujado (guardadas en `a6fd52e`).
 
-Lo siguiente: **los puños (12)** y después escudos, bastones, magia, arcos, armas de fuego, prototipos, energía,
+**Los 13 puños (2026-12-24, D-077 y D-078), SIN JUGAR:** cada uno pelea a su manera (`identidad-armas.md`,
+sección 5) y está redibujado: icono, mano puesta (`_Worn`, nueva: antes se veía el icono entero sobre la mano) y
+puñetazo, los tres del mismo diseño (`tools/weapons/Fists.js`). Código: `Projectiles/Held/FistMove.cs`,
+`Projectiles/Fighter/Moves/` (9 movimientos), `Systems/WornFist.cs`, `Players/FistMovePlayer.cs` y
+`NPCs/GrippedNPC.cs` (el enemigo agarrado). Compila y pasan las 219 pruebas; vistos en el banco de pruebas,
+no en el juego ni en multijugador.
+
+Lo siguiente: **los escudos (13)** y después bastones, magia, arcos, armas de fuego, prototipos, energía,
 látigos y criaturas (el dueño, 2026-12-24: "sigue con las demas armas"), preguntando antes de cada commit;
 luego las 48 armaduras. Falta que el dueño las juegue (pasos en `PENDIENTES_Y_RIESGOS.md`).
 Se miraron en un banco de pruebas fuera del juego (compila los `.cs` reales y los reproduce tick a tick):

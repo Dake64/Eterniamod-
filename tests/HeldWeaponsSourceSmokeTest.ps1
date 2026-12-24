@@ -202,13 +202,14 @@ foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Guard
 # HeldWeapon draws the gauntlet on the hand and drives it forward on every punch (a negative
 # kickback), flashing nothing. Its frame is the item's size: the grip sits at the cuff's end, the
 # muzzle at the knuckles. Each fist's own attack is its SIGNATURE (Through, Flurry, Heat...).
+# Since 2026-12-24 (D-078) the hands wear a sheet of their own, <Fist>_Worn (FistMovesSourceSmokeTest).
 $fist = Src "Content\Items\IFistWeapon.cs"
 if ($fist -notmatch 'interface IFistWeapon\s*:\s*IHeldWeapon\b') { throw "Every fist is worn by its own look (IFistWeapon : IHeldWeapon)." }
 foreach ($pin in @('bool IHeldWeapon.HeldFlash => false;', 'float IHeldWeapon.HeldKickback => -7f;')) {
     if (-not $fist.Contains($pin)) { throw "IFistWeapon lost '$pin': a fist thrusts and flashes nothing." }
 }
 $fistDesign = Src "tools\weapons\Fists.js"
-foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Fighter") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$|_Punch\.png$' }) {
+foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Fighter") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$|_Punch\.png$|_Worn\.png$' }) {
     $n = $png.BaseName
     if ($fistDesign -notmatch "path: `"Content/Items/Weapons/Fighter/$n`"") { throw "$n has no design in tools\weapons\Fists.js (D-069)." }
     if (-not (Test-Path ($png.FullName -replace '\.png$', '_Glow.png'))) { throw "$n has no glow sheet beside it: run node tools\gen_weapons.js --only Fists." }

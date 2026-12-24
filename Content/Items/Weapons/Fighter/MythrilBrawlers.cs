@@ -1,7 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
+
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+
+using Eternia.Content.Projectiles.Fighter.Moves;
+using Eternia.Content.Projectiles.Held;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
@@ -9,12 +14,35 @@ namespace Eternia.Content.Items.Weapons.Fighter
     //
     // Signature -- ICICLES: Frostburn (4 s), and a punch on a frostburned foe calls an
     // icicle down on it, one hit in two (60 % damage). The only fist that rains.
+    //
+    // THE GROUND PUNCH (D-077, 2026-12-24): the right click drives the fist into the floor and a row of
+    // ice runs along it to the cursor, RowReach at most; everyone on the way takes RowDamage, in the time
+    // of two punches (Projectiles.Fighter.Moves.GroundPunch, Projectiles.Fighter.IceRow).
     public class MythrilBrawlers : ModItem, IFistWeapon
     {
+        public const float RowReach = 460f;
+        public const float RowDamage = 2.1f;
+        public const int RowTicks = 28;
+
+        public override bool AltFunctionUse(Player player) => true;
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            if (player.altFunctionUse != 2)
+            {
+                return true;
+            }
+
+            Vector2 to = Main.MouseWorld - player.MountedCenter;
+            FistMove.Spawn<GroundPunch>(player, Item, new Vector2(to.X, to.Y * 0.2f), (int)(damage * RowDamage + 0.5f), knockback * 1.6f, ticks: RowTicks, carry: to);
+            player.itemAnimation = player.itemTime = RowTicks;
+            return false;
+        }
+
         public override void SetDefaults()
         {
-            Item.width = 38;
-            Item.height = 28;
+            Item.width = 40;
+            Item.height = 36;
             Item.damage = 42;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 13;

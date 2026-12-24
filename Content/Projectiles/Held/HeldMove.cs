@@ -36,7 +36,7 @@ namespace Eternia.Content.Projectiles.Held
         public override string Texture => "ETERNIA/Content/Projectiles/Held/RuneCircle";
 
         protected Player Owner => Main.player[Projectile.owner];
-        protected int Duration => Math.Max(1, (int)Projectile.ai[1]);
+        protected virtual int Duration => Math.Max(1, (int)Projectile.ai[1]);
         protected float Aim => Projectile.ai[2];
         protected int Facing => Math.Cos(Aim) >= 0.0 ? 1 : -1;
         protected Color Tint { get; private set; } = Color.White;
@@ -104,10 +104,20 @@ namespace Eternia.Content.Projectiles.Held
         // How many ticks a hit stops the blade.
         protected virtual int StopTicks(NPC.HitInfo hit) => hit.Crit ? 4 : 2;
 
+        // How far the front arm stretches to the hand (a bent elbow: a quarter).
+        protected virtual Player.CompositeArmStretchAmount Stretch => Player.CompositeArmStretchAmount.Full;
+
         // The move landed (its owner's client).
         protected virtual void Struck(NPC target, NPC.HitInfo hit) { }
 
         protected abstract void DrawMove(Color light);
+
+        // Its light: a sword's own colour.
+        protected virtual Color TintOf(Item item) => item.ModItem is IHeldSwing swing ? swing.SwingColor : Color.White;
+
+        // Every tick, on every client, once the front arm follows the hand: the rest of the body (a fist's
+        // other hand, its lean).
+        protected virtual void Posed(Player owner) { }
 
         // ---- the base ------------------------------------------------------------------------------
 
@@ -157,7 +167,7 @@ namespace Eternia.Content.Projectiles.Held
             {
                 started = true;
                 Last();
-                Tint = owner.HeldItem.ModItem is IHeldSwing swing ? swing.SwingColor : Color.White;
+                Tint = TintOf(owner.HeldItem);
                 Move();
                 Projectile.Center = Point;
                 Remember();
@@ -190,9 +200,11 @@ namespace Eternia.Content.Projectiles.Held
 
             owner.ChangeDir(Facing);
             owner.heldProj = Projectile.whoAmI;
-            owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, (Hand - Shoulder).LengthSquared() > 4f
+            // (an arm is drawn turned with the body: what the body leans is taken off)
+            owner.SetCompositeArmFront(true, Stretch, ((Hand - Shoulder).LengthSquared() > 4f
                 ? (Hand - Shoulder).ToRotation() - MathHelper.PiOver2
-                : Angle - MathHelper.PiOver2);
+                : Angle - MathHelper.PiOver2) - owner.fullRotation);
+            Posed(owner);
 
             if (!Main.dedServ)
             {

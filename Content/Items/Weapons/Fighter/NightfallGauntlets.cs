@@ -1,7 +1,10 @@
-﻿using Eternia.Content.Projectiles;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+
+using Eternia.Content.Projectiles;
+using Eternia.Content.Projectiles.Fighter;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
@@ -9,12 +12,20 @@ namespace Eternia.Content.Items.Weapons.Fighter
     //
     // Signature -- ECLIPSE: Ichor (5 s, lowers defense), and the punch's shadow jumps on to
     // the next enemy within 240 px (60 % damage). The only fist that hits two at once.
+    //
+    // YOUR SHADOW FIGHTS (D-077, 2026-12-24): it stands on the far side of the foe and throws every punch
+    // that landed again, ShadowDelay ticks later, for ShadowShare of it (Projectiles.Fighter.NightDouble).
     public class NightfallGauntlets : ModItem, IFistWeapon
     {
+        public const uint ShadowDelay = 12;
+        public const float ShadowShare = 0.2f;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs((int)(ShadowShare * 100f + 0.5f));
+
         public override void SetDefaults()
         {
-            Item.width = 38;
-            Item.height = 30;
+            Item.width = 40;
+            Item.height = 36;
             Item.damage = 64;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 13;
@@ -44,6 +55,11 @@ namespace Eternia.Content.Items.Weapons.Fighter
             if (punch.ai[1] != FighterPunchProjectile.KindHand)
             {
                 return;
+            }
+
+            if (target.life > 0)
+            {
+                NightDouble.Repeat(owner, target, (int)(punch.damage * ShadowShare + 0.5f));
             }
 
             NPC next = FistEffects.NearestOtherEnemy(target, target.Center, 240f);

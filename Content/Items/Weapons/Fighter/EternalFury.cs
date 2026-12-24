@@ -1,6 +1,12 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+
+using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+
+using Eternia.Content.Projectiles.Fighter;
 
 namespace Eternia.Content.Items.Weapons.Fighter
 {
@@ -10,12 +16,35 @@ namespace Eternia.Content.Items.Weapons.Fighter
     //
     // Signature -- FURY: Shadowflame (4 s), and every punch that lands stacks Fury (up to
     // 10): +3 % attack speed a stack. It fades 1.5 s after the last hit.
+    //
+    // THE TITAN'S ARMS (D-077, 2026-12-24): at 3, 6 and 10 of Fury a pair of arms of light grows from the
+    // shoulders, six at most, and all of them punch when the fighter does: ArmsShare of a punch for each
+    // pair, one blow, to whoever is within ArmsReach (Projectiles.Fighter.TitanArms).
     public class EternalFury : ModItem, IFistWeapon
     {
+        public const int FuryTicks = 90;
+        public const float ArmsShare = 0.06f;
+        public const float ArmsReach = 138f;
+
+        // How many pairs of arms a Fury has.
+        public static int PairsAt(int fury) => fury >= 10 ? 3 : fury >= 6 ? 2 : fury >= 3 ? 1 : 0;
+
+        public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs((int)(ArmsShare * TitanArms.Pairs * 100f + 0.5f));
+
+        // The frame of the worn fist (tools/weapons/Fists.js): how many pairs are out.
+        public int WornFrame(Player player) => PairsAt(fury);
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            int pairs = PairsAt(fury);
+            TitanArms.Volley(player, Item, velocity, pairs, (int)(damage * ArmsShare * pairs + 0.5f), knockback);
+            return true;
+        }
+
         public override void SetDefaults()
         {
-            Item.width = 42;
-            Item.height = 32;
+            Item.width = 40;
+            Item.height = 36;
             Item.damage = 116;
             Item.DamageType = DamageClass.Melee;
             Item.useTime = 12;

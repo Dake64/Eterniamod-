@@ -575,7 +575,11 @@ Mods: {
 
 			TrainingGauntlet: {
 				DisplayName: Training Gauntlet
-				Tooltip: A trainer's glove. Every punch that lands puts a spring in your step (Swiftness).
+				Tooltip:
+					'''
+					A trainer's glove. Every punch that lands puts a spring in your step (Swiftness)
+					Right click to slip back, untouchable for a moment. Your next punch is a counter, and if the slip dodged a blow it lands for {0}% damage
+					'''
 			}
 
 			TrainingShield: {
@@ -1036,12 +1040,20 @@ Mods: {
 
 			PaddedFists: {
 				DisplayName: Padded Fists
-				Tooltip: Wrapped knuckles. Every third punch that lands throws a free jab.
+				Tooltip:
+					'''
+					Wrapped knuckles. Every third punch that lands throws a free jab
+					Up close you fight with your whole body: fist, elbow, then a flying knee that lifts the foe
+					'''
 			}
 
 			IronKnuckles: {
 				DisplayName: Iron Knuckles
-				Tooltip: Cold iron over the knuckles. The punch pierces through one enemy into the next.
+				Tooltip:
+					'''
+					Cold iron over the knuckles. The punch pierces through one enemy into the next
+					Stand still and hold to draw a breath, up to three. Let go for one punch through everyone in its way, up to {0}% damage
+					'''
 			}
 
 			ProspectorsGauntlets: {
@@ -1055,49 +1067,82 @@ Mods: {
 
 			ThornfistGauntlets: {
 				DisplayName: Thornfist Gauntlets
-				Tooltip: Barbed jungle fists. Poison on hit; every fourth punch on a poisoned foe bursts spores.
+				Tooltip:
+					'''
+					Barbed jungle fists. Poison on hit; every fourth punch on a poisoned foe bursts spores
+					Right click to leap onto a foe and climb it, tearing as you hang on. Jump to kick off
+					'''
 			}
 
 			MoltenKnuckles: {
 				DisplayName: Molten Knuckles
-				Tooltip: Hellforged fists. Set foes On Fire!; punches on a burning foe heat the knuckles, up to +25% damage.
+				Tooltip:
+					'''
+					Hellforged fists. Set foes On Fire!; punches on a burning foe heat the knuckles, up to +25% damage
+					Hold near a foe to rain blows on it. Let go and the heat leaves in one uppercut, up to {0}% damage
+					'''
 			}
 
 			BloodfeastGauntlets: {
 				DisplayName: Bloodfeast Gauntlets
-				Tooltip: The last fists before Hardmode. Some hits sip life, every hit does below half health, and a kill feeds you.
+				Tooltip:
+					'''
+					The last fists before Hardmode. Some hits sip life, every hit does below half health, and a kill feeds you
+					Right click to grab a foe, chew on it and throw it at the rest. One too big to lift gets bitten instead
+					'''
 			}
 
 			MythrilBrawlers: {
 				DisplayName: Mythril Brawlers
-				Tooltip: Hardmode-forged fists. Frostburn on hit; a punch on a frostburned foe may call an icicle down on it.
+				Tooltip:
+					'''
+					Hardmode-forged fists. Frostburn on hit; a punch on a frostburned foe may call an icicle down on it
+					Right click to punch the ground: a row of ice runs toward the cursor, its last spike as tall as you point
+					'''
 			}
 
 			HallowedKnuckles: {
 				DisplayName: Hallowed Knuckles
-				Tooltip: Blessed brawling fists. +12% crit; a critical punch bursts into light that hits everything nearby.
+				Tooltip:
+					'''
+					Blessed brawling fists. +12% crit; a critical punch bursts into light that hits everything nearby
+					After a hit the fist glints. Click in that instant for an exact flash, stronger with each one in a row, up to {0}% damage
+					'''
 			}
 
 			NightfallGauntlets: {
 				DisplayName: Nightfall Gauntlets
-				Tooltip: Reforged from a Broken Hero Sword. Ichor on hit; the punch's shadow jumps to the next enemy in reach.
+				Tooltip:
+					'''
+					Reforged from a Broken Hero Sword. Ichor on hit; the punch's shadow jumps to the next enemy in reach
+					Your own shadow stands behind the foe and throws every punch again for {0}% damage
+					'''
 			}
 
 			PlaguebringerFists: {
 				DisplayName: Plaguebringer Fists
-				Tooltip: Chlorophyte-and-husk fists. Venom on hit; a venomed foe that dies spreads the plague to everything around it.
+				Tooltip:
+					'''
+					Chlorophyte-and-husk fists. Venom on hit; a venomed foe that dies spreads the plague to everything around it
+					Up close, two fingers touch five points. The fifth one closes the figure, and moments later it bursts for {0}% damage
+					'''
 			}
 
 			LuminiteKnuckles: {
 				DisplayName: Luminite Knuckles
-				Tooltip: Radiant fists. Punches pull foes toward you; at point-blank they barely move.
+				Tooltip:
+					'''
+					Radiant fists. Punches pull foes toward you; at point-blank they barely move
+					Right click to punch with the hand that pushes. Pull and push the same foe and the two collide for {0}% damage
+					'''
 			}
 
 			EternalFury: {
 				DisplayName: Eternal Fury
 				Tooltip:
 					'''
-					The Peleador's ultimate fists. Shadowflame on hit; every landed punch stacks Fury, +3% attack speed each, up to ten.
+					The Fighter's ultimate fists. Shadowflame on hit; every landed punch stacks Fury, +3% attack speed each, up to ten.
+					Fury grows arms: a pair at three, at six and at ten. With all six out, each punch lands {0}% more damage around it
 					The Combo's true power still comes only from the subclass.
 					'''
 			}

@@ -131,6 +131,39 @@ namespace Eternia.Content.Items.Weapons.Fighter
                 kind);
         }
 
+        // The nearest foe a blow of the BODY reaches (D-077): its nearest side within range of the
+        // shoulder, no further than spread radians off the aim, and in sight; or null.
+        public static NPC Within(Player owner, Vector2 aim, float range, float spread = 1.1f)
+        {
+            NPC best = null;
+            float bestSquare = range * range;
+            float way = aim.ToRotation();
+            Vector2 from = owner.MountedCenter;
+
+            for (int i = 0; i < Main.maxNPCs; i++)
+            {
+                NPC npc = Main.npc[i];
+
+                if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.CountsAsACritter)
+                {
+                    continue;
+                }
+
+                Vector2 to = Vector2.Clamp(from, npc.TopLeft, npc.BottomRight) - from;
+                float square = to.LengthSquared();
+
+                if (square > bestSquare || (square > 256f && System.Math.Abs(MathHelper.WrapAngle(to.ToRotation() - way)) > spread) || !owner.CanHit(npc))
+                {
+                    continue;
+                }
+
+                bestSquare = square;
+                best = npc;
+            }
+
+            return best;
+        }
+
         // The nearest other enemy within range of a point (something a punch could jump to), or
         // null. Skips the one just hit, friendlies, critters and anything that cannot be chased.
         public static NPC NearestOtherEnemy(NPC except, Vector2 center, float range)

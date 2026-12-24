@@ -33,6 +33,9 @@ $ErrorActionPreference = "Stop"
 #   Titan's Gutcleaver     leaps and falls: the higher, the harder
 #   Crimson Requiem        comes apart into petals that follow the cursor
 #
+# The fists' moves (2026-12-24) have a test of their own, FistMovesSourceSmokeTest; here only that no
+# weapon of any family shares its move with another.
+#
 # The swords' damage is SwordDpsSourceSmokeTest's job and the rifle's GunDpsSourceSmokeTest's. Here: that
 # no gesture is shared, that the coins and the ring are paid for in time (the new move is never the
 # better damage by more than a tenth), and what makes each one work in multiplayer.
@@ -51,7 +54,7 @@ $items = Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons") -Recurse -F
 $moveOf = @{}
 foreach ($f in $items) {
     $c = Get-Content -Raw $f.FullName
-    foreach ($m in [regex]::Matches($c, 'HeldMove\.Spawn<(\w+)>')) {
+    foreach ($m in [regex]::Matches($c, '(?:HeldMove|FistMove)\.Spawn<(\w+)>')) {
         $move = $m.Groups[1].Value
         if ($moveOf.ContainsKey($move) -and $moveOf[$move] -ne $f.BaseName) { throw "$($f.BaseName) and $($moveOf[$move]) share the move ${move}: every weapon has its own." }
         $moveOf[$move] = $f.BaseName
@@ -62,7 +65,7 @@ foreach ($f in $items) {
         throw "$($f.BaseName) writes a $($Matches[1]) but does not name IHeldWeapon in its class line: nothing would ever call it."
     }
 }
-foreach ($f in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles\Warrior\Moves") -Filter *.cs) {
+foreach ($f in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles") -Recurse -Filter *.cs | Where-Object { $_.Directory.Name -eq 'Moves' }) {
     if (-not $moveOf.ContainsKey($f.BaseName)) { throw "The move $($f.BaseName) belongs to no weapon." }
 }
 
@@ -159,4 +162,4 @@ Pins $fire 'MoltenLashFire' @{ 'Projectile.usesIDStaticNPCImmunity = true;' = 't
 if ($ring -notmatch 'Projectile\.owner == Main\.myPlayer && \(!Owner\.channel') { throw "Letting go is the owner's client's to see." }
 if ($lash -notmatch 'Projectile\.owner != Main\.myPlayer \|\| !OwnerCanUseProjectile\(\)') { throw "Only the lash's owner sets the ground alight, and only a Summoner's lash." }
 
-Write-Host ("Weapon moves source smoke test passed ({0} sword moves, none shared; coins {1:0.00}x a punch, the Molten round {2:0.00}x a lash)." -f $moveOf.Count, $ricochet, $round)
+Write-Host ("Weapon moves source smoke test passed ({0} moves, none shared; coins {1:0.00}x a punch, the Molten round {2:0.00}x a lash)." -f $moveOf.Count, $ricochet, $round)

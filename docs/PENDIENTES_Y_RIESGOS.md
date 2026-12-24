@@ -8,6 +8,31 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 13 puños (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Fighter; los de
+  hardmode, en hardmode. Mirar también que la mano puesta quede sobre la mano del personaje, corriendo,
+  saltando y mirando a los dos lados, y que el Combo suba como antes.
+  - **Padded Fists**: pegado a un enemigo salen puño, codo y rodillazo; de lejos, puñetazos normales.
+  - **Training Gauntlet**: clic derecho justo cuando te van a golpear: no te da, y el siguiente puñetazo pega
+    mucho más. Esquivar sin que nadie te ataque no compensa.
+  - **Iron Knuckles**: quieto y manteniendo, tres respiraciones (se encienden las tres barras); al soltar, un
+    golpe cruza a toda la fila. Si te mueves, no respira. Un clic corto es un puñetazo normal.
+  - **Thornfist**: clic derecho hacia un enemigo: te subes, lo desgarras y él no te hace daño al tocarte (los
+    demás sí). Saltar te suelta con una patada. Probarlo con un enemigo volador y junto a una pared.
+  - **Molten Knuckles**: mantener cerca de un enemigo = lluvia de golpes; al soltar, el gancho.
+  - **Bloodfeast**: clic derecho a un enemigo pequeño: lo levantas, lo muerdes y al soltar lo lanzas al cursor;
+    daña a los que toca. A un jefe, tres mordiscos que curan. Que nadie quede dentro de una pared.
+  - **Mythril**: clic derecho en el suelo: la fila de hielo sigue el terreno y baja escalones.
+  - **Hallowed**: tras acertar, el puño brilla; un clic en ese brillo es el destello negro. Decir si la ventana
+    (10 fotogramas) es muy corta o muy larga. Mantener pulsado no cuenta.
+  - **Nightfall**: la sombra aparece al otro lado del enemigo y repite cada puñetazo.
+  - **Plaguebringer**: de cerca, cinco toques; tras el quinto, el estallido a los dos segundos y medio.
+  - **Luminite**: izquierdo atrae, derecho empuja; los dos seguidos sobre el mismo enemigo, el choque violeta.
+  - **Eternal Fury**: brazos a 3, 6 y 10 de Furia; que no tapen demasiado la pantalla.
+  - **En multijugador:** agarrar y lanzar (que el enemigo esté en el mismo sitio en las dos pantallas), trepar,
+    la esquiva y el choque.
+- **P3 · `gen_punches.ps1` ya no reproduce igual el Remate** (visto 2026-12-24): al volver a correrlo cambian
+  unos 50 píxeles de arte de `FighterRemateProjectile.png` respecto al guardado (cambió el sombreado común).
+  El guardado se dejó como estaba. Los puñetazos ya no salen de ahí, sino de `Fists.js`.
 - **P1 · Las siete armas con identidad propia (2026-12-24, D-077), sin jugar** (vistas en un banco de
   pruebas, con figuras en vez de personaje; ahí no hay sonidos, red ni luz del mundo). Contra un muñeco:
   - **Quicksilver Fang** (Swordsman): cursor pegado = daga rápida; a media distancia = espada que lanza dos

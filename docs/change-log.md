@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Los 13 puños: cada uno pelea a su manera y lo enseña (D-077 y D-078)
+
+El dueño: "si, guarda el commit y sigue con los puños". Las espadas redibujadas, en `a6fd52e`.
+
+- **Movimientos** (`Projectiles/Held/FistMove.cs`, base; `Projectiles/Fighter/Moves/`, nueve): el arma es el
+  cuerpo (dos manos, inclinación, piernas) y el golpe cae como un puñetazo: Combo, compuertas y la firma de
+  cada puño. LimbStrike, BoxerStep, OnePunch, ThornClimb, EmberRush, BeastGrip, GroundPunch, ExactFlash y NerveTouch.
+- **Fuera de la mano** (`Projectiles/Fighter/`): ThrownBody, IceRow, NightDouble, PressurePoints, HollowCrash y
+  TitanArms. `NPCs/GrippedNPC.cs`: el enemigo agarrado no actúa ni hace daño. `Players/FistMovePlayer.cs`: la
+  pose, la esquiva y a quién te subes.
+- **Dibujo** (`tools/weapons/Fists.js`, rehecho): un solo diseño por puño visto en tres imágenes: icono (40×36), mano
+  puesta (`_Worn`, 34×32, nueva; la dibuja `Systems/WornFist.cs`) y puñetazo (`_Punch`, 36×36). Los cuadros
+  de la mano son estado: respiraciones, calor, racha, pares de brazos.
+- **Balance:** cada gesto rinde de 0,98 a 1,28 veces los puñetazos normales del mismo tiempo; lo que pide
+  acertar el momento, 1,51 (contragolpe) y 1,57 (destello exacto encadenado). El daño base no cambia.
+- **Textos:** los 13 dicen su gesto en `en-US.hjson`; los porcentajes salen del código (D-040).
+- **Pruebas:** nueva `FistMovesSourceSmokeTest`; ajustadas `WeaponMoves`, `HeldWeapons`, `FistPunchIdentity` y
+  `WeaponAnimation` (conocen la hoja `_Worn` y los movimientos de los puños).
+- Verificación: compila y pasan las 219 pruebas; vistos en el banco. **No vistos dentro del juego ni en
+  multijugador.**
+
 ## 2026-12-24 - Las 21 espadas redibujadas: el dibujo cuenta cómo pelean (D-078)
 
 El dueño: "osea si esta bien pero te falta mejorar los sprites tmb". Las 18 se guardaron en `3a70eb8`.
