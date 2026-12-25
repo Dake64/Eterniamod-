@@ -1,6 +1,12 @@
+using System.Collections.Generic;
+
 using Microsoft.Xna.Framework;
 
+using Terraria;
+
+using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -17,6 +23,29 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Color WhipColor => new Color(70, 160, 100);
 
         protected override int TagDamage => 1;
+
+        // THE SOUL CORD (D-077, 2026-12-25; Kurapika's chain): the first foe it strikes is joined to the nearest of
+        // your creatures by a chain of soul light, and the creature flies along it (WhipMoves.CreatureLeap).
+        private static readonly List<Projectile> Pack = new List<Projectile>();
+        private bool joined;
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            base.OnHitNPC(target, hit, damageDone);
+
+            if (joined || !Mine)
+            {
+                return;
+            }
+
+            joined = true;
+            WhipPack.Near(Projectile.owner, target.Center, ReveniteLash.CordReach, 1, Pack);
+
+            foreach (Projectile creature in Pack)
+            {
+                Send<CreatureLeap>(creature.Center, Vector2.Zero, ReveniteLash.CordShare, target.whoAmI + 1, creature.identity, CreatureLeap.Cord);
+            }
+        }
 
         protected override void TipTrail(Vector2 tip, Vector2 motion)
         {

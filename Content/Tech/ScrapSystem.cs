@@ -68,6 +68,23 @@ namespace Eternia.Content.Tech
             }
         }
 
+        // The Tech Whip's claw (D-077, 2026-12-25) takes up to so many of those within its reach; how many it got.
+        public static int Take(Vector2 at, float reach, int most)
+        {
+            int taken = 0;
+
+            for (int i = pieces.Count - 1; i >= 0 && taken < most; i--)
+            {
+                if (Vector2.DistanceSquared(pieces[i].Center, at) < reach * reach)
+                {
+                    pieces.RemoveAt(i);
+                    taken++;
+                }
+            }
+
+            return taken;
+        }
+
         // Every tick on the client: gravity, the ground, the pull toward you and the pick-up.
         public override void PostUpdateDusts()
         {

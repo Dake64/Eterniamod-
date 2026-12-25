@@ -318,7 +318,10 @@ varillas, marcha, puertas, tanques).
 | Singularity Rifle | Traga y devuelve | El agujero se come los disparos enemigos y los escupe hacia el cursor. | Barbanegra (One Piece) |
 | Stellar Railgun | Silencio y corte | Todo calla, una línea finísima cruza la pantalla y el golpe llega después. | Cañón de Evangelion (Operación Yashima) |
 
-### Látigos (Invocador)
+### Látigos (Invocador) — HECHOS (2026-12-25), sin jugar
+
+Los 19, con lo que quedó de verdad en el código (los números, en `Content/Progression/WhipGestures.cs`). La tabla de
+debajo es la propuesta de la que salieron. En el Legion Lash son jinetes en vez de lanceros a pie.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

@@ -196,14 +196,14 @@ abre ese archivo para saber cuál de las dos.
 | `ArcaneGrimoire` | Arcane Grimoire | SpecializedGrimoire | 24 |  |  | Green | 1 Book, 15 Bone, 8 FallenStar @ WorkBenches | Receta | hecho |
 | `BeastcallerWhip` | Beastcaller Whip | SummonerWhip | 32 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 Leather @ MythrilAnvil | Receta; vía TamingRules | hecho |
 | `BeginnerNecromancyBook` | Beginner Necromancy Book | ModItem | 26 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 31 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
+| `BloodfangWhip` | Bloodfang Whip | SummonerWhip | 25 | 25 |  | LightRed | 10 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
 | `BoarhideTotem` | Boarhide Totem | BeastStaff | 12 | 34 |  | Blue |  |  | hecho |
 | `CircuitLash` | Circuit Lash | SummonerWhip | 37 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 10 DamagedCircuit @ MythrilAnvil | Receta | hecho |
 | `CommanderGrimoire` | Commander's Grimoire | SpecializedGrimoire | 26 |  |  | Green | 1 Book, 15 Bone, 5 Feather @ WorkBenches | Receta | hecho |
 | `ConstructCore` | Construct Core | LegionStaff | 14 | 32 |  | LightRed | 1 SpiritBanner, 1 WispLantern, 10 HellstoneBar @ Anvils | Receta | hecho |
 | `DeadKingGrimoire` | Dead King's Grimoire | SpecializedGrimoire | 60 |  |  | Yellow | 1 Book, 10 HallowedBar, 8 SoulofFright, 8 SoulofMight, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
 | `FeralLash` | Feral Lash | SummonerWhip | 45 | 24 |  | Pink | 12 HallowedBar, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
-| `FusionLash` | Fusion Lash | SummonerWhip | 52 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `FusionLash` | Fusion Lash | SummonerWhip | 38 | 26 |  | LightPurple | 8 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `FusionMatrix` | Fusion Matrix | LegionStaff | 26 | 32 |  | LightPurple | 1 ConstructCore, 1 SpiritBanner, 10 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `GrimoireOfDeath` | Grimoire of Death | SpecializedGrimoire | 26 |  |  | LightRed | 1 Book, 15 Bone @ WorkBenches | Receta | hecho |
 | `LeatherLash` | Leather Lash | SummonerWhip | 15 | 28 |  | Blue | 8 Leather, 6 IronBar (grupo) @ Anvils | Receta | hecho |

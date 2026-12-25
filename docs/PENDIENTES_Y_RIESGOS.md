@@ -8,6 +8,23 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 19 látigos (2026-12-25, D-077 y D-078), sin jugar** (vistos en el banco). Con un Invocador.
+  - **Antes del Muro (cualquier Invocador):** Training Whip (dar justo con la punta), Leather Lash (clic derecho a un
+    enemigo pequeño y a uno grande; y que siga sirviendo para domar), Thorn Lash (clic derecho y ver las púas en el
+    suelo), Bloodfang Whip (pegar a varios en fila), Molten Lash (mantener y soltar), Revenite Lash (con una invocación
+    fuera: vuela por el cordón y vuelve a lo suyo).
+  - **Beast Tamer:** Beast Whip (restallar por encima de tus criaturas), Beastcaller Whip (arriba, al frente y abajo;
+    **ojo:** decir si es fácil dar la orden que quieres), Feral Lash, Savage Lash (mantener sobre un enemigo; que lo
+    suelte si te alejas), Wildmend Lash (criaturas heridas sobre una flor; pegar a la flor), Alpha's Lash (tercer golpe).
+  - **Advanced Summoner:** Fusion Whip (dos invocaciones distintas sobre el marcado), Fusion Lash (cinco golpes y clic
+    derecho), Legion Lash (cuarto golpe). Que nada de eso llene la barra de Command: eso lo hacen las invocaciones.
+  - **Tech Summoner:** Tech Whip (con chatarra en el suelo), Circuit Lash (con drones y sin ellos), Omega Lash (mantener
+    el clic derecho y dibujar; **ojo:** decir si la ruta es larga o corta).
+  - **Cualquiera:** Nullsteel Lash a través de una pared.
+  - **En multijugador:** que el lazo, la enredadera del Savage y los saltos de las criaturas se vean igual en las dos
+    pantallas, que la ruta del Omega llegue completa, y las flores y los abrojos de otro jugador.
+- **P2 · Dos látigos pegan menos que en la 0.11 (2026-12-25):** Bloodfang Whip 31 → 25 y Fusion Lash 52 → 38. Con su gesto
+  llegaban a 1,72 veces (los dos) la vanilla de su etapa; el tope es 1,7 (D-025). Con el gesto quedan en 1,39 y 1,25.
 - **P1 · Las 22 armas de energía (2026-12-25, D-077 y D-078), sin jugar** (vistas en el banco). Con un Ranger que sea
   Energy Gunner.
   - **Inicio de hardmode:** Energy Sidearm (al oír el PING, soltar y disparar cuando el cargador cae en la mano; **ojo:**

@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Los 19 látigos: cada uno pelea a su manera y se ve de verdad (D-077 y D-078)
+
+Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar).
+
+- **Gestos:** 14 en `Projectiles/Summoner/WhipMoves`, sobre dos bases (`WhipSpell` y `HeldWhip`), más el salto de una
+  criatura (`CreatureLeap`, cinco órdenes) y lo que se recuerda entre golpes (`WhipMovePlayer`). El látigo ya puede
+  doblarse a su manera (`BaseEterniaWhipProjectile.Bend`). Lo que hace cada uno lo dice `WhipGestures`, con los números
+  del código.
+- **El chasquido, en la punta:** el efecto y el gesto salían a mitad del golpe, cuando el látigo aún está enrollado sobre la
+  mano. Ahora salen con el látigo estirado (`CracksAt`). El sonido sigue siendo el de vanilla y suena antes.
+- **Arreglo:** las púas del Thorn Lash salían hacia atrás desde el 2026-12-17 (sin publicar en la 0.11; van en la
+  0.11.1 equivocada).
+- **Lo que manda un látigo no es una invocación:** marca al enemigo como el látigo y no llena la barra de Command.
+- **Dibujo** (`SummonerWhips.js`, `ThornLash.js` y el kit `weapon-whip.js`): los 19 redibujados, de 40x40 a 52x52, cada uno
+  con su silueta, y los 19 látigos en uso.
+- **Balance:** Bloodfang Whip 31 → 25 y Fusion Lash 52 → 38: con el gesto pasaban de 1,7. Los demás no cambian de daño. El gesto
+  bien hecho sobre un enemigo va de 0,93 (Leather Lash) a 1,56 (Tech Whip) veces la vanilla de su etapa.
+- **Pruebas:** nueva `WhipMoves`. Cambió la regla de dos: `SummonSprite` (iconos de promoción de 52x208, antes 40x160) y
+  `WhipPunchLooks` (el chasquido va con el látigo estirado, no a la mitad).
+- Verificación: compila y pasan las 229 pruebas; vistos en el banco. **No vistos dentro del juego ni en multijugador.**
+
 ## 2026-12-25 - Las 22 armas de energía: cada una pelea a su manera y se ve de verdad (D-077 y D-078)
 
 Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar).

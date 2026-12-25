@@ -9,14 +9,18 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Projectiles.Guardian;
+using Eternia.Content.Projectiles.Mage;
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
     // A BARB of the Thorn Lash's right-click volley (D-069, 2026-12-16): where the slower lash
     // cracks, five thorns tear off its tip in a fan. Each hits for a share of the lash
     // (ThornWhipProjectile.BarbShare), poisons and tags what it hits for the pack, like the lash.
-    // They arc down as they fly and break on walls. ai[0] is its place in the fan: the first one
+    // They arc down as they fly; the ones that meet no foe take root on the floor under them. ai[0] is its place in the fan: the first one
     // carries the volley's sound, so it plays once, on every client.
     public class ThornLashBarb : ModProjectile
     {
@@ -69,6 +73,23 @@ namespace Eternia.Content.Projectiles.Summoner
         {
             target.AddBuff(BuffID.Poisoned, 180);
             Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;
+        }
+
+        // It hit no foe: it takes root where it fell (D-077, 2026-12-25; WhipMoves.ThornCaltrop).
+        public override bool OnTileCollide(Vector2 oldVelocity)
+        {
+            if (Projectile.owner == Main.myPlayer && StaffSpell.Count<ThornCaltrop>(Main.player[Projectile.owner]) < ThornLash.Caltrops)
+            {
+                Vector2 at = Projectile.Center;
+
+                if (ShieldGround.Floor(at.X, at.Y, 2, 14) is float floor)
+                {
+                    Projectile.NewProjectile(Projectile.GetSource_FromThis(), new Vector2(at.X, floor - 8f), Vector2.Zero, ModContent.ProjectileType<ThornCaltrop>(),
+                        Projectile.damage, 1f, Projectile.owner, 0f, MathHelper.Clamp(oldVelocity.X * 0.2f, -1f, 1f));
+                }
+            }
+
+            return true;
         }
 
         public override void OnKill(int timeLeft)

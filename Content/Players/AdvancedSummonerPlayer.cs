@@ -1,3 +1,4 @@
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 using System;
 
 using Microsoft.Xna.Framework;
@@ -292,7 +293,8 @@ namespace Eternia.Content.Players
         // and never an echo's (it strikes by itself and does not come back here).
         public static bool IsSummonHit(Projectile proj)
         {
-            if (ProjectileID.Sets.IsAWhip[proj.type])
+            // what a whip sends besides its lash marks too, and is no summon either (D-077)
+            if (ProjectileID.Sets.IsAWhip[proj.type] || proj.ModProjectile is WhipSpell or HeldWhip)
             {
                 return false;
             }

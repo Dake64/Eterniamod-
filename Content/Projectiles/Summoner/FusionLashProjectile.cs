@@ -1,6 +1,16 @@
+using System.Collections.Generic;
+
 using Microsoft.Xna.Framework;
 
+using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
+
+using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Particles;
+using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -19,6 +29,49 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override int TagDamage => 12;
 
         protected override string RequiredSubclass => "Advanced Summoner";
+
+        // THE BALL OF SOULS (D-077, 2026-12-25; flails): ai[1], the souls it carries at its tip. A lash that strikes gathers
+        // one more; the right click brings them all down (WhipMoves.SoulFlail).
+        private bool gathered;
+
+        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            base.OnHitNPC(target, hit, damageDone);
+
+            if (gathered || !Mine)
+            {
+                return;
+            }
+
+            gathered = true;
+            var memory = Owner.GetModPlayer<WhipMovePlayer>();
+
+            if (memory.Souls >= FusionLash.MostSouls)
+            {
+                return;
+            }
+
+            memory.Souls++;
+            ParticleBursts.Motes(target.Center, SoulFlail.Pale, 3 + memory.Souls, 12f, 30);
+
+            if (memory.Souls == FusionLash.MostSouls)
+            {
+                SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.2f, Volume = 0.6f }, target.Center);
+            }
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            base.PreDraw(ref lightColor);
+
+            if (Projectile.ai[1] >= 1f)
+            {
+                List<Vector2> lash = Lash();
+                SoulFlail.Ball(lash[lash.Count - 1], SoulFlail.RadiusOf((int)Projectile.ai[1]), Projectile.ai[0], (int)Projectile.ai[1]);
+            }
+
+            return false;
+        }
 
         protected override void TipTrail(Vector2 tip, Vector2 motion)
         {

@@ -903,7 +903,10 @@ Mods: {
 
 			TechWhip: {
 				DisplayName: Tech Whip
-				Tooltip: ""
+				Tooltip:
+					'''
+					The Tech Summoner's first whip. Paints a target for your drones
+					'''
 			}
 
 			TrainingPistol: {
@@ -1997,7 +2000,6 @@ Mods: {
 				Tooltip:
 					'''
 					The best pre-Hardmode whip. Sets tagged foes ablaze
-					Hold the attack to spin it overhead, a ring of fire that grows; let go and it ends in one long lash that sets the ground alight
 					'''
 			}
 

@@ -1,6 +1,10 @@
-﻿using Terraria;
+﻿using System.Collections.Generic;
+
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
@@ -12,11 +16,15 @@ namespace Eternia.Content.Items.Weapons.Summoner
     {
         protected abstract int WhipProjectile { get; }
 
+        // What it does besides (D-077, 2026-12-25), with the numbers the code uses (WhipGestures).
+        public override void ModifyTooltips(List<TooltipLine> tooltips) =>
+            GunSignatures.AddLines(Mod, tooltips, WhipGestures.LeftOf(Name), WhipGestures.RightOf(Name));
+
         protected void SetWhipDefaults(
             int damage, int useTime, int rare, float knockBack = 3f, float shootSpeed = 4.5f)
         {
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 52;
+            Item.height = 52;
             Item.damage = damage;
             Item.DamageType = DamageClass.SummonMeleeSpeed;
             Item.useTime = useTime;

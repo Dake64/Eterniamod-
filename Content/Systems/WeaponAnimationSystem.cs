@@ -162,24 +162,25 @@ namespace Eternia.Content.Systems
             ("ReveniteScepter", 5, 8),       // in hand, a STATE: the nails that are out
             ("NullsteelScepter", 2, 16),     // in hand, a STATE: its sphere in, and out
 
-            // tools/gen_summon_items.ps1 -- the Summoner's: whips, grimoires, drone kits, legion standards,
+            // The Summoner's: the whips from tools/weapons (SummonerWhips.js, ThornLash.js; drawn again for D-078), the rest
+            // from tools/gen_summon_items.ps1: grimoires, drone kits, legion standards,
             // the old pack's keepsakes and the Tamer's Whistle
-            ("TrainingWhip", 4, 9),            // the rope sways, its knot swinging
-            ("LeatherLash", 4, 8),             // the coil sways, the popper flicks
-            ("ThornLash", 4, 8),               // a wave runs down the vine, its leaves stir
-            ("BloodfangWhip", 4, 8),           // the sinew sways, a drop falls off the fang
-            ("MoltenLash", 4, 7),              // heat runs down the looped chain
-            ("ReveniteLash", 4, 8),            // its red stones wake one by one
-            ("NullsteelLash", 4, 7),           // a light runs down the void beads
-            ("BeastcallerWhip", 4, 9),         // the hide sways, its fur stirs
-            ("FeralLash", 4, 8),               // the striped lash sways in its curl
-            ("SavageLash", 4, 7),              // the jaw snaps shut and opens, poison drips
-            ("AlphasLash", 4, 6),              // sunfire flares round the claw
-            ("FusionLash", 4, 6),              // beads of light pulse down the lash
-            ("LegionLash", 4, 7),              // a glint runs up the blade
-            ("CircuitLash", 4, 6),             // cyan light runs down the cable to the node
-            ("OmegaLash", 4, 5),               // light races down the cable, the prongs arc
-            ("WildmendLash", 4, 9),            // the bloom opens and closes
+            ("TrainingWhip", 4, 9),            // the hank of rope sways and its knot swings
+            ("LeatherLash", 4, 8),             // the noose opens and closes
+            ("ThornLash", 4, 8),               // a wave climbs the bramble, venom drips off the sting
+            ("BloodfangWhip", 4, 8),           // the spine flexes, a drop runs down the fang
+            ("MoltenLash", 4, 7),              // heat runs round the ring of chain
+            ("ReveniteLash", 4, 8),            // its red stones wake one by one, the soul turns in the hook
+            ("NullsteelLash", 4, 7),           // the rift opens and closes round the blade
+            ("BeastcallerWhip", 4, 9),         // the lash swings under the horn
+            ("FeralLash", 4, 8),               // the two whips cross and part
+            ("SavageLash", 4, 7),              // the coils tighten, the jaws open
+            ("AlphasLash", 4, 6),              // the wolf snarls, its mane of fire licks back
+            ("FusionLash", 4, 6),              // the souls run down the thread into the ball
+            ("LegionLash", 4, 7),              // a light runs round the laurel, the pennant flies
+            ("CircuitLash", 4, 6),             // light runs round the reel to the plug
+            ("OmegaLash", 4, 5),               // light runs along the route, the drone flies it
+            ("WildmendLash", 4, 9),            // the fern uncurls, its flowers open in turn
             ("GrimoireOfDeath", 4, 8),         // a soul rises off the skull
             ("BeginnerNecromancyBook", 4, 10), // a little skull bobs up out of the gutter
             ("ArcaneGrimoire", 4, 8),          // a mote runs round the floating runes
@@ -252,9 +253,9 @@ namespace Eternia.Content.Systems
             ("PracticeYoyo", 4, 6),            // it spins: a mark runs round the band
 
             // tools/weapons/SummonerWhips.js (D-069) -- the three promotion whips, animated with the rest
-            ("BeastWhip", 4, 9),               // the fur along the hide stirs, the claw glints
-            ("FusionWhip", 4, 7),              // the crystal at the end of the twisted strands pulses
-            ("TechWhip", 4, 6),                // the node's light pulses
+            ("BeastWhip", 4, 9),               // the tail wags, the claw glints
+            ("FusionWhip", 4, 7),              // the two strands turn round each other
+            ("TechWhip", 4, 6),                // the claw opens and closes on its nut
 
             // tools/gen_accessories.ps1 (D-063) -- the accessories, each its own object, moving
             // The Warrior

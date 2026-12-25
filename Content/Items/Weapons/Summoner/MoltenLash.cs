@@ -24,8 +24,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             SetWhipDefaults(40, 24, ItemRarityID.LightRed, knockBack: 4f);
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 52;
+            Item.height = 52;
             Item.channel = true;        // held, it goes round
         }
 

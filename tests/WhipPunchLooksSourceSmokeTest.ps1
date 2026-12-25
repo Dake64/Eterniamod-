@@ -7,8 +7,8 @@ $ErrorActionPreference = "Stop"
 # the Beastcaller Whip the Beast Whip's, the Fusion Lash the Fusion Whip's, the Circuit Lash the
 # Tech Whip's. Each has its own now -- its own sheet from tools/gen_whips.ps1 -- and keeps the
 # numbers of the lash it swung EXACTLY (segments, reach, tag, subclass): the look changed, the
-# strength did not. And every whip's tip leaves its own trail and CRACKS its own way where vanilla
-# plays the crack (BaseEterniaWhipProjectile.TipTrail / Crack), visual only.
+# strength did not. And every whip's tip leaves its own trail and CRACKS its own way where it
+# reaches farthest (BaseEterniaWhipProjectile.TipTrail / Crack), visual only.
 #
 # Fists. The thirteen fists threw their own hand already, but every one LANDED the same spray of
 # torch dust. PunchLook gives each its swoosh colour and its own impact, visual only.
@@ -142,8 +142,10 @@ if ($base -notmatch 'protected virtual void TipTrail\(Vector2 tip, Vector2 motio
 if ($base -notmatch 'if \(!Main\.dedServ\)\s*\{\s*TipFx\(\);') {
     throw "The whip's tip effects should run only off a server (if (!Main.dedServ) TipFx())."
 }
-if ($base -notmatch 'GetWhipSettings' -or $base -notmatch 'timeToFlyOut / 2f') {
-    throw "The crack should land when vanilla's does: halfway through the swing (GetWhipSettings)."
+# (until 2026-12-25 it came halfway, with vanilla's sound: the lash is still curled over the hand there, and it burst
+# at the player's ear; it lies straight at two thirds of the swing)
+if ($base -notmatch 'GetWhipSettings' -or $base -notmatch 'const float CracksAt = 0\.64f;' -or $base -notmatch '!snapped && Swing >= CracksAt') {
+    throw "The crack should land where the lash reaches farthest, just before two thirds of the swing (CracksAt)."
 }
 
 $cracks = @{}

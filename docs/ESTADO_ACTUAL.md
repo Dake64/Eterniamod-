@@ -2,23 +2,23 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: las 22 armas de energía (2026-12-25, D-077 y D-078)
+## Lo último: los 19 látigos (2026-12-25, D-077 y D-078)
 
-Cada una pelea a su manera y está redibujada; 228/228 pruebas; **sin probar en el juego ni en multijugador**. Gestos en
-`Projectiles/Ranger/EnergyMoves` (33 archivos), textos en `Progression/EnergyGestures.cs`, dibujos en
-`tools/weapons/EnergyGuns.js`. El daño con el gatillo no cambió; el gesto bien hecho llega como mucho a 1,60 veces la
-vanilla de su etapa. Qué probar de cada una: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
+Cada uno pelea a su manera y está redibujado; 229/229 pruebas; **sin probar en el juego ni en multijugador**. Gestos en
+`Projectiles/Summoner/WhipMoves`, textos en `Progression/WhipGestures.cs`, dibujos en `tools/weapons/SummonerWhips.js` y
+`ThornLash.js`. Qué probar de cada uno: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
 
-- **Inicio de hardmode:** Sidearm (tiro a ritmo del ping), Laser Rifle (línea de fuego), Beam Pistol (sable de cerca),
-  Pulse SMG (vapor), Plasma Carbine (gotas que estallan), Railgun Mk II (varillas e imán).
-- **Tras los mecánicos:** Plasma Shotgun (se come disparos), Tesla (bola de trueno), Ion (rayo del cielo), Photon (carga en
-  tres pasos), Hyper Beam (ola), Pulse Accelerator (marchas), Quantum (puertas), Arc Cannon (chorro).
-- **Tras Plantera:** Fusion (siete celdas), Neutron (estrella pesada), Nova (pequeño sol).
-- **Tras el Señor de la Luna:** Antimatter (esfera hueca), Celestial (prisma), Reactor (dos cañones más), Singularity
-  (agujero que devuelve disparos), Stellar (silencio y un golpe).
+- **Antes del Muro:** Training (solo la punta), Leather (lazo), Thorn (púas que quedan en el suelo), Bloodfang (muerde al
+  ir y desgarra al volver), Molten (anillo de fuego), Revenite (cordón de almas).
+- **Beast Tamer:** Beast (tus criaturas saltan), Beastcaller (tres órdenes), Feral (dos látigos), Savage (se enrosca),
+  Wildmend (flores que curan), Alpha (lobo fantasma y manada).
+- **Advanced Summoner:** Fusion Whip (dos invocaciones se funden), Fusion Lash (bola de almas), Legion (jinetes).
+- **Tech Summoner:** Tech Whip (garra y chatarra), Circuit (cable enchufado), Omega (ruta dibujada).
+- **Con Nullsteel:** la punta sale por un portal detrás del enemigo.
+- **Daño:** bajan dos, Bloodfang Whip (31 → 25) y Fusion Lash (52 → 38), para no pasar de 1,7 con su gesto.
 
 **Armas terminadas de esta ronda:** espadas, puños, escudos, bastones, magia infinita, maldiciones, arcos, armas de
-fuego, prototipos del laboratorio y energía. **Siguiente:** látigos (18), invocaciones y drones (15); luego armaduras,
+fuego, prototipos del laboratorio, energía y látigos. **Siguiente:** invocaciones, drones y silbato (15); luego armaduras,
 minerales, recetas encadenadas y Prototype-01.
 
 ## Versiones

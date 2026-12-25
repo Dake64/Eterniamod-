@@ -54,9 +54,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            Projectile.GetWhipSettings(Projectile, out float timeToFlyOut, out _, out _);
-
-            if (Projectile.ai[0] < (int)(timeToFlyOut / 2f))
+            if (Swing < ThrowsAt)
             {
                 return;
             }
@@ -70,9 +68,9 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            // the fan opens along the lash, from its tip
+            // the fan opens from its tip, where you aimed (along the lash they went backwards: at that moment it is curled)
             Vector2 tip = Points[Points.Count - 1];
-            Vector2 along = (tip - Points[Points.Count - 3 < 0 ? 0 : Points.Count - 3]).SafeNormalize(Vector2.UnitX * Main.player[Projectile.owner].direction);
+            Vector2 along = Projectile.velocity.SafeNormalize(Vector2.UnitX * Main.player[Projectile.owner].direction);
             int damage = System.Math.Max(1, (int)(lashDamage * BarbShare));
 
             for (int i = 0; i < Barbs; i++)

@@ -1,11 +1,12 @@
 using Microsoft.Xna.Framework;
 
-using Eternia.Content.Particles;
-
 using Terraria;
 using Terraria.ID;
 
 using Eternia.Content.NPCs;
+using Eternia.Content.Particles;
+using Eternia.Content.Projectiles.Mage;
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 
 namespace Eternia.Content.Projectiles.Summoner
 {
@@ -33,6 +34,14 @@ namespace Eternia.Content.Projectiles.Summoner
                 BleedGlobalNPC.OpenBeastWound(Mod, target, Projectile.owner, 420);
             }
             target.AddBuff(BuffID.Poisoned, 300);
+
+            // THE COIL (D-077, 2026-12-25; Kurama's rose whip): the button still down, the lash stays wound round the first
+            // foe it struck, and tightens (WhipMoves.SavageCoil).
+            if (Mine && Owner.controlUseItem && target.active && target.life > 0 && !target.friendly && StaffSpell.Find<SavageCoil>(Owner) == null)
+            {
+                Send<SavageCoil>(target.Center, Vector2.Zero, 1f, target.whoAmI + 1);
+                Projectile.Kill();
+            }
         }
 
         // Its own crack (D-065, 2026-12-13): plates of bone and a jaw: the crack scatters bone

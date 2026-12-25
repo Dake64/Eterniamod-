@@ -120,15 +120,15 @@ foreach ($w in $whips) {
 }
 
 # --- the promotion whips carry their own icons -------------------------------------------
-# Since D-069 (2026-12-17) they move like the other whips: four 40x40 frames stacked (40x160),
-# drawn by tools/weapons/SummonerWhips.js and listed in WeaponAnimationSystem.
+# Since D-069 (2026-12-17) they move like the other whips: four frames stacked, of 52x52 since they were
+# drawn again (D-078, 2026-12-25; they were 40x40), from tools/weapons/SummonerWhips.js and listed in WeaponAnimationSystem.
 foreach ($n in @('BeastWhip','FusionWhip','TechWhip')) {
     $src = Get-Content -Raw (Join-Path $promo ($n + ".cs"))
     if ($src -notmatch "`"ETERNIA/Content/Items/Weapons/Promotion/$n`"") { throw "$n should point TexturePath at its own icon." }
     $png = Join-Path $promo ($n + ".png")
     if (-not (Test-Path $png)) { throw "$n icon is missing." }
     $bmp = Load-Bitmap $png
-    try { if ($bmp.Width -ne 40 -or $bmp.Height -ne 160) { throw "$n icon is $($bmp.Width)x$($bmp.Height), expected four 40x40 frames (40x160)." }; [void](Assert-TwoByTwo $bmp $n) } finally { $bmp.Dispose() }
+    try { if ($bmp.Width -ne 52 -or $bmp.Height -ne 208) { throw "$n icon is $($bmp.Width)x$($bmp.Height), expected four 52x52 frames (52x208)." }; [void](Assert-TwoByTwo $bmp $n) } finally { $bmp.Dispose() }
 }
 
 # --- the drone bolt ------------------------------------------------------------------------

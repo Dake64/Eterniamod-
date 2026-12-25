@@ -1,16 +1,27 @@
-﻿using Eternia.Content.Projectiles.Summoner;
+﻿using System.Collections.Generic;
+
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Summoner;
+
 namespace Eternia.Content.Items.Weapons.Summoner
 {
+    // THE SNAP (D-077, 2026-12-25; Indiana Jones): only the tip cracks. A foe caught by the very end of the cord takes
+    // SnapShare of the lash (TrainingWhipProjectile): the first whip teaches how far a whip likes them.
     public class TrainingWhip : ModItem
     {
+        public const float SnapShare = 1.6f;
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) =>
+            GunSignatures.AddLines(Mod, tooltips, WhipGestures.LeftOf(Name), WhipGestures.RightOf(Name));
+
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 40;
+            Item.width = 52;
+            Item.height = 52;
             Item.damage = 8;
             Item.DamageType = DamageClass.SummonMeleeSpeed;
             Item.useTime = 28;
