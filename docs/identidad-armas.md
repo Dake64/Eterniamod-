@@ -192,7 +192,11 @@ las nueve puertas del Codex asoman las nueve armas del arsenal.
 | Boundless Orb | Agujero en la mano | El orbe se queda en tu cursor atrayendo enemigos; suelta y colapsa. | Gojo (Jujutsu Kaisen) |
 | Codex Of The Infinite | Puertas doradas | Mantén: se abren portales a tu espalda, hasta nueve. Suelta: llueve de todos. | Gilgamesh (Fate) |
 
-### Maldiciones (Cursed Mage)
+### Maldiciones (Cursed Mage) — HECHAS (2026-12-24), sin jugar
+
+Cambios al programarlas: el Cursed Staff no pinta un círculo, lo cierra con llamas que se quedan de pie; la Doom Orb
+suelta una bestia encadenada; el Scepter cuenta golpes con un reloj de arena y termina en guillotina; el Necronomicon
+cierra un dominio (100 de Corrupción y 40 de Energía). El Book of Collapse conserva su gesto; cambió su dibujo.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

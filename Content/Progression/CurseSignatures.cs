@@ -1,41 +1,37 @@
+using System;
+
 using Microsoft.Xna.Framework;
+
+using Eternia.Content.Items.Weapons.Magic;
 
 namespace Eternia.Content.Progression
 {
     // THE CURSE ARSENAL'S SIGNATURES (2026-09-30). The owner: "hiciste que cada arma sea unica?" --
-    // eleven of the twelve curse weapons fired the same purple bolt, told apart only by their
-    // numbers (the Doom Orb had its orb). Each one curses its own way now, with a look of its own
-    // (CurseBolt_<Look>.png, tools/gen_bolts.ps1), tagged by signature in CurseBolt's ai[0]. And then
-    // "checa todo en cuestion de numero y que no este muy roto comparado a las demas armas": what a
-    // signature adds on ONE foe counts as hits in MagicDps (at most the vanilla weapon of its
-    // stage); what it adds on the others -- a leap, a blast, a pull -- is what a group is worth.
+    // eleven of the twelve curse weapons fired the same purple bolt, told apart only by their numbers. Each
+    // got a signature then; and on 2026-12-24 a WAY TO FIGHT (D-077): eleven of the twelve no longer fire a bolt
+    // at all (the spells are in Projectiles/Curses), and the right button spends what they leave in the world.
     //
-    //   HEX       Initiate's Grimoire  every hit hexes the foe (five at most, 5 s): your curse spells
-    //                                  strike it 3% harder a hex -- the vanilla ones too
-    //   VOID      Void Rod             pierces three, and the void drags them along its way
-    //   ECLIPSE   Eclipse Staff        every sixth bolt is a BLACK SUN: twice the size and the blow,
-    //                                  and it pierces two
-    //   FORBIDDEN Forbidden Tome       bursts on the hit (half to the foes around it) and leaves a
-    //                                  cursed pool that burns for a second and a half
-    //   ABYSS     Abyssal Codex        a slow skull that grows as it flies: up to 40% harder at 25
-    //                                  tiles
-    //   SIN       Grimoire of Sin      leaps to two more foes, each leap at 60%
-    //   BLAZE     Cursed Staff         Cursed Inferno, and a trail of cursed flames that burn what
-    //                                  walks into them
-    //   RIFT      Tome of the Abyss    bursts on the hit, and the blast breaks into three shards that
-    //                                  seek foes
-    //   COLLAPSE  Book of Collapse     two giant pages clap shut on the foe nearest the cursor (it does not
-    //                                  fly: CollapsePages, D-077); the foes around are struck and pulled in
-    //   NECRO     Necronomicon         what it kills rises as a wraith that hunts the nearest foe
-    //   SENTENCE  Scepter of the End   sentences the foe: 3 s later, 30% of what the Scepter dealt it
-    //                                  in the meantime strikes it again
-    //   DOOM      Doom Orb             its own orb (CurseOrb): it hunts, lingers, and strikes three
-    //                                  times at most (it struck every half second for five seconds)
+    //   HEX       Initiate's Grimoire  black nails that stay in the foe, each a hex (five at most: your curse
+    //                                  spells strike it 3% harder a hex); a hammer sinks them all
+    //   VOID      Void Rod             pierces three and drags them; two mouths: in by one, out by the other
+    //   ECLIPSE   Eclipse Staff        a black sun over your head throws the rays, grows, and is let fall
+    //   FORBIDDEN Forbidden Tome       a maw in the ground, held open and shut on what stands there
+    //   ABYSS     Abyssal Codex        a skull that grows as it flies, and bites when you say
+    //   SIN       Grimoire of Sin      the bolt that leaps to two more (still CurseBolt), and a wheel of seven sins
+    //   BLAZE     Cursed Staff         flames that stand where you point; the circle they draw shuts
+    //   RIFT      Tome of the Abyss    three tentacles that hold and squeeze
+    //   COLLAPSE  Book of Collapse     two giant pages clap shut on the foe nearest the cursor (CollapsePages);
+    //                                  the foes around are struck and pulled in
+    //   NECRO     Necronomicon         what it kills rises as a wraith; and a domain nothing in it can dodge
+    //   SENTENCE  Scepter of the End   an hourglass over the foe, a grain a blow, and a blade at the last
+    //   DOOM      Doom Orb             a chained beast: three bites a cast, and hauled home with its prey
     //
-    // Pool, Flame, Shard and Wraith are what the signatures leave behind: CurseBolts too, children
-    // of the bolt (a Parent source), so they are curse spells -- the Corruption, the tree and the
-    // Ritualist's Shadowflame reach them. The bolt no longer sets Shadowflame of its own: every
-    // weapon has its own curse now, and Shadowflame is the Ritualist's.
+    // What each is worth on ONE foe is measured by tests/MagicDpsSourceSmokeTest.ps1, held and played.
+    //
+    // Pool, Flame, Shard and Wraith are what CurseBolt's signatures leave behind: children of the bolt (a
+    // Parent source), so they are curse spells -- the Corruption, the tree and the Ritualist's Shadowflame
+    // reach them, as they reach every spell of Projectiles/Curses. Of CurseBolt's looks only Sin, Collapse
+    // (its burst) and Wraith are fired today. None sets Shadowflame of its own: it is the Ritualist's.
     public static class CurseSignatures
     {
         public const int Hex = 0;
@@ -66,7 +62,7 @@ namespace Eternia.Content.Progression
 
         public const float VoidKnockback = 6f;
 
-        public const int EclipseEvery = 6;
+        public const int EclipseEvery = 6;          // (CurseBolt's black sun: nothing fires it since D-077)
         public const float EclipseMult = 2f;
 
         public const float BlastRange = 96f;       // Forbidden and Rift: half the blow to the foes around
@@ -130,20 +126,38 @@ namespace Eternia.Content.Progression
             _ => "",
         };
 
+        private static int Pct(float share) => (int)Math.Round(share * 100f);
+
+        // What the left button does, in the player's words; the numbers are the weapons' own (D-040).
         public static string TextOf(int signature) => signature switch
         {
-            Hex => "every hit hexes the foe (up to 5): your curse spells strike it 3% harder per hex",
-            Void => "pierces three foes and drags them along its path",
-            Eclipse => "every sixth bolt is a black sun: twice the size and damage, and it pierces two",
-            Forbidden => "bursts on impact (half damage around it) and leaves a cursed pool that burns for 1.5 s",
-            Abyss => "a slow skull that grows as it flies: up to 40% more damage at 25 tiles",
-            Sin => "leaps to two more foes, each leap at 60%",
-            Blaze => "sets Cursed Inferno and leaves a trail of cursed flames that burn whatever walks into them",
-            Rift => "bursts on impact, and the blast breaks into three shards that seek foes",
+            Hex => $"each nail stays in the foe and hexes it (up to {InitiatesGrimoire.MostNails}): your curse spells strike it {Pct(HexShare)}% harder per hex",
+            Void => $"pierces {PierceOf(Void, false)} foes and drags them along its path",
+            Eclipse => "a black sun over your head throws the rays, and grows with each one",
+            Forbidden => "a maw opens in the ground under the cursor; hold to widen it and draw foes in, let go to shut it",
+            Abyss => $"a slow skull that grows as it flies: up to {Pct(AbyssalCodex.GrowBonus)}% more damage at {(int)(AbyssalCodex.GrowReach / 16f)} tiles",
+            Sin => $"leaps to {SinLeaps} more foes, each leap at {Pct(SinShare)}%; every hit turns the wheel to the next of seven sins",
+            Blaze => "the flames stand where you point and burn, each joined to the last; draw a circle and it shuts on what is inside",
+            Rift => $"three tentacles hold the foes by the cursor; keep holding and they squeeze harder, up to {Pct(TomeOfTheAbyss.Squeeze(99f) - 1f)}%",
             Collapse => "two giant pages clap shut on the foe nearest the cursor; those around it are struck and pulled in",
             Necro => "a foe it kills rises as a wraith that hunts the nearest enemy",
-            Sentence => "sentences the foe: 3 s later, 30% of what the Scepter dealt it strikes it again",
-            Doom => "a homing orb that lingers and strikes up to three times",
+            Sentence => $"every foe it strikes gets an hourglass: at the blow number {ScepterOfTheEnd.FullGlass} a blade falls on it",
+            Doom => $"looses a chained beast on the foe you point at: {DoomOrb.Bites} bites a cast",
+            _ => "",
+        };
+
+        // And the right one ("" for a weapon that has nothing on it).
+        public static string SecondOf(int signature) => signature switch
+        {
+            Hex => "a hammer falls on every foe with nails in it and sinks them all, harder the more there are",
+            Void => "opens a mouth of the void, two at most: a bolt that goes into one comes out of the other, hunting",
+            Eclipse => "the sun falls where you point, harder the bigger it has grown",
+            Abyss => $"the skull bites right where it is, {Pct(AbyssalCodex.ToldBonus)}% harder",
+            Sin => "commits the sin on top of the wheel, each with an effect of its own",
+            Blaze => $"shuts the circle now ({CursedStaff.FewestToClose} flames or more, apart from each other); the more flames, the harder",
+            Necro => $"with {NecronomiconOfEternia.DomainCorruption} Corruption, spends {NecronomiconOfEternia.DomainEnergy} Energy and shuts a domain round you for {NecronomiconOfEternia.DomainTicks / 60} s: inside it nothing you cast can miss",
+            Sentence => "every sentence falls at once, for the sand that has run",
+            Doom => "hauls the beast home with whatever it has in its teeth",
             _ => "",
         };
 

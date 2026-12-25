@@ -307,6 +307,12 @@ namespace Eternia.Content.Projectiles
 
                 case CurseSignatures.Sin when Projectile.ai[2] > 0f:
                     Leap(target);
+
+                    // (the bolt itself turns the wheel; its leaps do not)
+                    if (Projectile.ai[2] >= CurseSignatures.SinLeaps)
+                    {
+                        Curses.SinWheel.Struck(Main.player[Projectile.owner]);
+                    }
                     break;
 
                 case CurseSignatures.Blaze:

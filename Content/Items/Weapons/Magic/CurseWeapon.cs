@@ -50,9 +50,31 @@ namespace Eternia.Content.Items.Weapons.Magic
         protected virtual Color HeldCircleColor => CurseCostColor;
         public Color HeldCircle(Player player) => HeldCircleColor;
 
+        // The frame it shows in the hand, when its frames are a state (D-078); -1: they just run.
+        public virtual int HeldFrame(Player player) => -1;
+
+        // ITS OWN WAY TO FIGHT (D-077, 2026-12-24): true when the weapon has cast this its own way -- a nail, a
+        // maw in the ground, a beast let off its chain -- in place of the arsenal's bolt (the spells are in
+        // Projectiles/Curses). On the caster's client; the Energy is already paid.
+        protected virtual bool Gesture(in StaffCast cast) => false;
+
+        // THE RIGHT BUTTON spends what the casts before it left in the world, so it costs no Energy (what does,
+        // says so and pays for itself). Can it be pressed now, and how much of a use does it take?
+        protected virtual bool SecondUse(Player player) => false;
+        protected virtual float SecondUsePace => 1f;
+
+        public sealed override bool AltFunctionUse(Player player) => SecondUse(player);
+
+        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 ? 1f / SecondUsePace : 1f;
+
+        // One of its curses, with the Energy a hit hands back (Projectiles.Curses.CurseSpell: ai[0]).
+        protected Projectile Curse<T>(in StaffCast cast, Vector2 at, Vector2 velocity, float share = 1f, float state = 0f, float third = 0f) where T : ModProjectile =>
+            cast.Cast<T>(at, velocity, share, RefundOnHit, state, third);
+
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = HeldAsStaff;
+            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
         }
 
         // THE PRICE, where vanilla prints a spell's mana. Curse spells spend Cursed Energy
@@ -74,6 +96,13 @@ namespace Eternia.Content.Items.Weapons.Magic
                 new TooltipLine(Mod, "CurseCost", text) { OverrideColor = CurseCostColor },
                 new TooltipLine(Mod, "CurseSignature", $"SIGNATURE - {CurseSignatures.NameOf(Signature)}: {CurseSignatures.TextOf(Signature)}") { OverrideColor = CurseCostColor },
             };
+
+            string second = CurseSignatures.SecondOf(Signature);
+
+            if (second.Length > 0)
+            {
+                lines.Add(new TooltipLine(Mod, "CurseSecond", $"RIGHT CLICK - {second}") { OverrideColor = CurseCostColor });
+            }
 
             AddLockLine(Mod, lines, cursed);
 
@@ -122,6 +151,11 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
+            if (player.altFunctionUse == 2)
+            {
+                return cursed.EnergyUnlocked;
+            }
+
             return cursed.EnergyUnlocked && cursed.CursedEnergy >= cursed.EnergyCostOf(EnergyCost);
         }
 
@@ -146,7 +180,12 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             var cursed = player.GetModPlayer<CursedMagePlayer>();
 
-            if (!cursed.ConsumeEnergy(cursed.EnergyCostOf(EnergyCost)))
+            if (player.altFunctionUse != 2 && !cursed.ConsumeEnergy(cursed.EnergyCostOf(EnergyCost)))
+            {
+                return false;
+            }
+
+            if (Gesture(new StaffCast(player, source, position, velocity, damage, knockback)))
             {
                 return false;
             }

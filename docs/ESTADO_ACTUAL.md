@@ -230,8 +230,14 @@ pruebas, no en el juego ni en multijugador.
 cáliz que se llena, talismanes, hilos que beben, cristales que se parten, un anillo que atrapar, un agujero negro y
 nueve puertas; las nueve redibujadas y con cuadros que enseñan cómo están. Código: `Projectiles/Infinity/` (11
 hechizos) e `InfinityWeapon.Gesture/SecondUse`. Infinity Tome hace 38 (antes 26); el clic derecho gratis no llena el
-pozo. Compila y pasan las 222 pruebas; vistas en el banco, no en el juego ni en multijugador. **Siguiente familia:
-maldiciones (12)**, luego arcos.
+pozo. Compila y pasan las 222 pruebas; vistas en el banco, no en el juego ni en multijugador. 
+
+**Las 13 armas malditas (2026-12-24, D-077 y D-078), SIN JUGAR:** clavos y martillo, palabras que ocurren, bocas del
+vacío, un sol negro, una boca en el suelo, un cráneo que muerde cuando dices, un círculo de fuego, la rueda de los
+siete pecados, tentáculos, una bestia encadenada, dos páginas que aplastan, un reloj con guillotina y un dominio; las
+trece redibujadas. Código: `Projectiles/Curses/` (19 hechizos) y `CurseWeapon.Gesture/SecondUse`. Suben el Cursed
+Apprentice Tome (28 a 40) y el Eclipse Staff (7 a 8). Compila y pasan las 223 pruebas; vistas en el banco, no en el
+juego ni en multijugador. **Con esto el Mago está entero. Siguiente familia: arcos (19)**, luego armas de fuego.
 
 Lo siguiente, **en el orden del dueño (2026-12-24)**: "si haz comit a todo y termina todas las armas, no me
 preguntes" → bastones, magia, arcos, armas de fuego, prototipos, energía, látigos y criaturas, con un commit

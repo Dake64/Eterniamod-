@@ -121,19 +121,19 @@ namespace Eternia.Content.Systems
             ("ResonantCrossbow", 4, 8),      // the tuning fork rings, a note rises
 
             // tools/gen_magic.ps1 -- the Cursed Mage's, the Infinity Mage's, the Elementalist's, the Mage's
-            ("InitiatesGrimoire", 4, 10),    // a spider lowers itself from the cover
-            ("CursedApprenticeTome", 4, 7),  // the shadowflame on the cover flickers
-            ("VoidRod", 4, 8),               // motes spiral into the hole at its tip
-            ("EclipseStaff", 4, 7),          // the black sun's corona turns
-            ("ForbiddenTome", 4, 8),         // ooze seeps past the lock and drips
-            ("AbyssalCodex", 4, 8),          // the skull's sockets burn brighter
-            ("CursedStaff", 4, 6),           // the cursed flame flickers in its brazier
-            ("GrimoireOfSin", 4, 9),         // the chain swings
-            ("TomeOfTheAbyss", 4, 8),        // the rift opens, throws its shards, closes
-            ("DoomOrb", 4, 9),               // the eye in the orb looks round
-            ("BookOfCollapse", 4, 7),        // rings close in and flash at the centre
-            ("ScepterOfTheEnd", 4, 9),       // the sand runs through the hourglass
-            ("NecronomiconOfEternia", 4, 8), // a specter rises off the pages, the eyes kindle
+            ("InitiatesGrimoire", 6, 10),    // STATE: the nails in the straw doll
+            ("CursedApprenticeTome", 3, 7),  // STATE: the word on its lips
+            ("VoidRod", 6, 8),               // the mouth breathes; STATE: a mouth out, both out
+            ("EclipseStaff", 5, 7),          // STATE: how grown the black sun is
+            ("ForbiddenTome", 5, 8),         // it drools and rolls its eye; STATE: its jaws open
+            ("AbyssalCodex", 5, 8),          // the skull's sockets burn; STATE: the skull gone
+            ("CursedStaff", 5, 6),           // the fire flickers; STATE: how much of it is out in the world
+            ("GrimoireOfSin", 7, 9),         // STATE: the sin on the wheel
+            ("TomeOfTheAbyss", 5, 8),        // the arms sway; STATE: gone out, an eye in the pool
+            ("DoomOrb", 5, 9),               // the eye in the orb looks round; STATE: the beast let out
+            ("BookOfCollapse", 4, 7),        // its boards close on a seed of light
+            ("ScepterOfTheEnd", 5, 9),       // STATE: the sand run through the glass
+            ("NecronomiconOfEternia", 5, 8), // its dead go up; STATE: awake, in the domain
             ("ApprenticeWand", 4, 9),        // the light gathers at the brush, and drops
             ("ManaSpark", 5, 8),             // STATE: how many of its four lights burn
             ("StarlitWand", 5, 8),           // STATE: how many of its stars hang in the sky

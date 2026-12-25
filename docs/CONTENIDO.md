@@ -86,10 +86,10 @@ abre ese archivo para saber cuál de las dos.
 | `BoundlessOrb` | Boundless Orb | InfinityWeapon | 81 | 26 |  | Yellow | 12 SpectreBar @ MythrilAnvil | Receta; vía GateArm | hecho |
 | `CataclysmStaff` | Cataclysm Staff | ElementalStaff | 190 | 20 |  | Red |  | drop LunarTowerNebula (ElementalDropsGlobalNPC) 1/2 | hecho |
 | `CodexOfTheInfinite` | Codex of the Infinite | InfinityWeapon | 71 | 22 |  | Red | 12 LunarBar, 10 FragmentNebula @ LunarCraftingStation | Receta; vía GateArm | hecho |
-| `CursedApprenticeTome` | Cursed Apprentice Tome | ModItem | 28 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `CursedApprenticeTome` | Cursed Apprentice Tome | ModItem | 40 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `CursedStaff` | Cursed Staff | CurseWeapon | 57 | 22 |  | LightRed | 12 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `DoomOrb` | Doom Orb | CurseWeapon | 32 | 30 |  | Yellow | 12 ChlorophyteBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
-| `EclipseStaff` | Eclipse Staff | CurseWeapon | 7 | 9 |  | Green | 10 EterniaEvilBar (grupo) @ Anvils | Receta | hecho |
+| `EclipseStaff` | Eclipse Staff | CurseWeapon | 8 | 9 |  | Green | 10 EterniaEvilBar (grupo) @ Anvils | Receta | hecho |
 | `ElementalApprenticeStaff` | Elemental Apprentice Staff | ModItem | 66 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `ElementalSageScepter` | Elemental Sage Scepter | ElementalStaff | 31 | 24 |  | LightRed |  | drop SkeletronHead (ElementalDropsGlobalNPC) 1/2 | hecho |
 | `EmberSpark` | Ember Spark | ElementalStaff | 12 | 24 |  | White | 15 Torch, 10 Wood @ WorkBenches | Receta | hecho |

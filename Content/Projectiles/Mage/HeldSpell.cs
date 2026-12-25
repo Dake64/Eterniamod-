@@ -113,8 +113,11 @@ namespace Eternia.Content.Projectiles.Mage
             }
 
             paid = (int)Uses;
-            return !Costs || owner.CheckMana(owner.HeldItem, pay: true);
+            return !Costs || Pay(owner);
         }
+
+        // What a use costs, paid as it comes: its mana (a curse pays in Cursed Energy: Curses.HeldCurse).
+        protected virtual bool Pay(Player owner) => owner.CheckMana(owner.HeldItem, pay: true);
 
         // Does holding it on cost more?
         protected virtual bool Costs => true;

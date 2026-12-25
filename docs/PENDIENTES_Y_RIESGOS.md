@@ -8,6 +8,26 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las 13 armas malditas (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Mago que tenga
+  Dark Ritual; las dos últimas, con Corrupción encima. El clic derecho de estas armas no gasta Energía.
+  - **Initiate's Grimoire**: cinco clavos en un enemigo (el muñeco los enseña) y clic derecho: cae un martillo.
+  - **Cursed Apprentice Tome**: STOP detiene (a un jefe no), FALL tira al suelo a los que vuelan, BREAK revienta. Clic
+    derecho: cambia la palabra. Ahora hace 40 de daño (antes 28).
+  - **Void Rod**: clic derecho en dos sitios y disparar a uno de ellos: el disparo sale por el otro.
+  - **Eclipse Staff**: mantener hasta que el sol esté grande y soltarlo con el clic derecho. Que no tape la pantalla.
+  - **Forbidden Tome**: un clic = mordisco pequeño; mantener ~1 s = uno grande que arrastra.
+  - **Abyssal Codex**: clic derecho justo cuando el cráneo pasa sobre el enemigo.
+  - **Cursed Staff**: ocho llamas alrededor de un grupo. **Ojo:** decir si cuesta cerrar el círculo.
+  - **Grimoire of Sin**: probar los siete pecados (la rueda gira con cada golpe). Decir si se entiende cuál es cuál.
+  - **Tome of the Abyss**: mantener sobre tres enemigos y sobre uno solo.
+  - **Doom Orb**: soltar la bestia y tirar de la cadena con el clic derecho cuando tenga algo entre los dientes.
+  - **Scepter of the End**: diez golpes al mismo enemigo: cae la guillotina. Con el clic derecho, antes y más flojo.
+  - **Necronomicon**: con 100 de Corrupción y 40 de Energía, clic derecho: el dominio (7 s, y 20 de descanso).
+    **Ojo:** que se vea lo que pasa dentro y no moleste a la vista.
+  - **En multijugador:** clavos, bocas, llamas, rueda, brazos, bestia, relojes y dominio en las dos pantallas.
+- **P3 · Restos de las maldiciones de antes** (desde D-077 ningún arma los usa): `CurseOrb`, `CursedBoltProjectile`,
+  `CursedMagePlayer.EclipseCasts`, `CurseMarkGlobalNPC.AddSentence` y de `CurseBolt` las firmas Hex, Void, Eclipse,
+  Forbidden y su charco, Abyss, Blaze y su llama, Rift y su esquirla, Sentence. Preguntar antes de quitarlos.
 - **P1 · Las 9 armas de la magia infinita (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Mago;
   luego con un Infinity Mage, mirando que el pozo se llene igual que antes. El clic derecho de estas armas no gasta
   maná y por eso **no llena el pozo** (regla nueva).

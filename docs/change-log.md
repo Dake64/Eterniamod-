@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Las 13 armas malditas: cada una maldice a su manera y lo enseña (D-077 y D-078)
+
+Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). La magia infinita, en `67a93e1`.
+
+- **El gesto** (`CurseWeapon.Gesture`, y `SecondUse` para el clic derecho, que gasta lo que ya está en el mundo, sin
+  Energía): 19 maldiciones nuevas en `Projectiles/Curses` sobre `CurseSpell` y `HeldCurse`; `CurseArt` guarda sus colores.
+- **Textos:** cada arma dice qué hace cada botón (`CurseSignatures.TextOf` y `SecondOf`), con los números del código.
+- **Dibujo** (`tools/weapons/CurseArsenal.js`, rehecho): muñeco con clavos, libro con boca, ganchos con una boca, sol
+  hueco, libro cocodrilo, esqueleto abrazado al códice, hueso con brasero, libro de siete lados, pozo con tentáculos,
+  cabeza de sabueso, prensa, reloj con guadaña y cara cosida. En doce, los cuadros enseñan el estado.
+- **Balance** (`MagicDpsSourceSmokeTest`, leído del código): sin jugarla, de 0,65 a 0,99 veces la vanilla de su etapa;
+  jugada como pide, de 1,04 a 1,55 (tope 1,7). Cursed Apprentice Tome 28 → 40, Eclipse Staff 7 → 8.
+- **Pruebas:** nueva `CurseMovesSourceSmokeTest` (gestos sin compartir, límites, red, dibujo y silueta únicos). Cambió la
+  regla y por eso la prueba en `CurseSignatures`, `CurseArsenal` y `MagicDps`.
+- Verificación: compila y pasan las 223 pruebas; vistas en el banco. **No vistas dentro del juego ni en
+  multijugador.** Las guías del Cursed Mage esperan a la 0.12.
+
 ## 2026-12-24 - Las 9 armas de la magia infinita: cada una lanza a su manera y lo enseña (D-077 y D-078)
 
 Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Los bastones, en `cfa6313`.

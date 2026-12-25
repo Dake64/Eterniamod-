@@ -607,7 +607,10 @@ Mods: {
 
 			CursedApprenticeTome: {
 				DisplayName: Cursed Apprentice Tome
-				Tooltip: Bolts of shadowflame, for the newly promoted Cursed Mage
+				Tooltip:
+					'''
+					Words that happen, for the newly promoted Cursed Mage
+					'''
 			}
 
 			InitiatesGrimoire: {
@@ -622,12 +625,18 @@ Mods: {
 
 			ForbiddenTome: {
 				DisplayName: Forbidden Tome
-				Tooltip: Area blast. Returns Cursed Energy for every foe it catches.
+				Tooltip:
+					'''
+					It bites whatever stands over it. Returns Cursed Energy for every foe it catches.
+					'''
 			}
 
 			EclipseStaff: {
 				DisplayName: Eclipse Staff
-				Tooltip: A rapid stream of small curse bolts; every bolt pays its own Energy, so held down it drains you fast.
+				Tooltip:
+					'''
+					A rapid stream of small rays; every one pays its own Energy, so held down it drains you fast.
+					'''
 			}
 
 			AbyssalCodex: {
@@ -637,7 +646,12 @@ Mods: {
 
 			GrimoireOfSin: {
 				DisplayName: Grimoire of Sin
-				Tooltip: Early Hardmode. Cheap, and refunds Energy on hit.
+				Tooltip:
+					'''
+					Early Hardmode. Cheap, and refunds Energy on hit.
+					Gluttony heals you, Wrath strikes a heavy blow, Sloth weighs foes down, Greed gives you Energy,
+					Envy strikes three foes, Lust draws them together, Pride makes your next bolt far stronger.
+					'''
 			}
 
 			CursedStaff: {
@@ -647,12 +661,18 @@ Mods: {
 
 			TomeOfTheAbyss: {
 				DisplayName: Tome of the Abyss
-				Tooltip: Area attacks. Great against groups.
+				Tooltip:
+					'''
+					An arm for each foe near the cursor, or all of them round the same one.
+					'''
 			}
 
 			DoomOrb: {
 				DisplayName: Doom Orb
-				Tooltip: Summons a homing orb that hits harder the more Corruption you carry.
+				Tooltip:
+					'''
+					Something lives in it, and it bites harder the more Corruption you carry.
+					'''
 			}
 
 			BookOfCollapse: {
@@ -662,7 +682,10 @@ Mods: {
 
 			ScepterOfTheEnd: {
 				DisplayName: Scepter of the End
-				Tooltip: Its bolts strengthen the more Corruption you carry.
+				Tooltip:
+					'''
+					Its scythes strengthen the more Corruption you carry.
+					'''
 			}
 
 			NecronomiconOfEternia: {

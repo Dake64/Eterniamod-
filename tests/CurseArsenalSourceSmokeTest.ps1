@@ -16,12 +16,12 @@ $line = @(
     @{ Name = "InitiatesGrimoire";     Dmg = 10  },
     @{ Name = "VoidRod";               Dmg = 20  },
     @{ Name = "ForbiddenTome";         Dmg = 16  },
-    @{ Name = "EclipseStaff";          Dmg = 7   },  # rapid; low per-hit
+    @{ Name = "EclipseStaff";          Dmg = 8   },  # rapid; low per-hit (7 until its rays took in the black sun, D-077)
     @{ Name = "AbyssalCodex";          Dmg = 41  },
     @{ Name = "GrimoireOfSin";         Dmg = 51  },
     @{ Name = "CursedStaff";           Dmg = 57  },
     @{ Name = "TomeOfTheAbyss";        Dmg = 64  },
-    @{ Name = "DoomOrb";               Dmg = 32  },  # three strikes an orb
+    @{ Name = "DoomOrb";               Dmg = 32  },  # three bites a cast
     @{ Name = "BookOfCollapse";        Dmg = 80  },
     @{ Name = "ScepterOfTheEnd";       Dmg = 105 },
     @{ Name = "NecronomiconOfEternia"; Dmg = 130 }

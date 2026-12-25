@@ -66,8 +66,8 @@ namespace Eternia.Content.Items.Weapons.Magic
         {
             SetCurseDefaults(80, 24, ItemRarityID.Yellow);
             // the sprite's own frame: HeldStaff places the grip and the head by it
-            Item.width = 32;
-            Item.height = 34;
+            Item.width = 52;
+            Item.height = 44;
         }
 
         public override void AddRecipes()

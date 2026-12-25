@@ -16,16 +16,12 @@ $ErrorActionPreference = "Stop"
 # grimoires raise an army (their
 # damage is the creatures'), so they are not measured here.
 #
-# THE CURSE SIGNATURES (2026-09-30, the owner: "checa todo en cuestion de numero y que no este muy
-# roto comparado a las demas armas"). What a signature adds on ONE foe counts: the Initiate's hexes
-# (five, 3% each: +15%), the Eclipse's black sun (twice the blow every sixth bolt: +1/6), the
-# Forbidden pool (three burns at 20%: +60%), the Abyss skull's growth (+40% at full reach), the
-# Cursed Blaze's flames (the two nearest the foe, 15% each: +30%), the Rift's shards (three at 15%:
-# +45%), the Sentence (30% again: +30%) and the Doom Orb's orb (three strikes). What they add on the
-# others -- Sin's leaps, the blasts, the Collapse's pull, the Necromancy's wraiths -- is a group's.
-# The Doom Orb struck every half second for five seconds and this rule counted ONE hit: ten on a
-# boss, over twice a Magical Harp. And the Doom Orb and the Book of Collapse are Chlorophyte, which
-# the mechanical bosses open -- the Harp's stage, not the Shadowbeam Staff's.
+# THE CURSE ARSENAL (2026-09-30, the owner: "checa todo en cuestion de numero y que no este muy roto
+# comparado a las demas armas"). What a signature adds on ONE foe counts: the hexes, the growth of the
+# skull, the squeeze of the arms, the guillotine. What it adds on the others -- Sin's leaps, the Collapse's
+# pull, the Necromancy's wraiths -- is a group's. The Doom Orb struck every half second for five seconds and
+# this rule counted ONE hit: ten on a boss, over twice a Magical Harp. And the Doom Orb and the Book of
+# Collapse are Chlorophyte, which the mechanical bosses open -- the Harp's stage, not the Shadowbeam Staff's.
 #
 # THE ELEMENTAL ARSENAL (2026-10-01, the owner: "balancealas teniendo en cuenta el daño del
 # vanilla"): every staff sits between 0.85x and 1x its stage -- they ran from 0.38x (the promotion
@@ -42,6 +38,12 @@ $ErrorActionPreference = "Stop"
 # figure closed round the foe, the cup left to fill at full mana, the six pages burned, two crystals split three
 # times, three rings caught in a row, the hole fed to the end, the nine gates loosed together. The right
 # button's own time counts as uses.
+#
+# THE CURSES, THE SAME (2026-12-24, D-077): held, and played -- the nails sunk by the hammer, the circle of flames
+# shut (every flame thrown through the foe: the best a hand can do), the bolt sent through both mouths, the sun
+# let fall when it is full, the maw held as wide as it goes, the skull told to bite, the beast hauled home after
+# each three bites, the domain. The words and the sins are played for what they do, not for damage; the arms and
+# the hourglass are at their best held. What the Corruption adds is its own price's (the domain asks for 100).
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
@@ -109,11 +111,28 @@ $fed = N 'BoundlessOrb' 'FullUses'; $grindsAt = N 'BoundlessOrb' 'HoldShare'
 $hole = @(($grindsAt + 0.9), ($grindsAt + 0.8 + 0.1 * $fed))                                # tapped; and held to the end
 $gates = (N 'CodexOfTheInfinite' 'GateShare') * (N 'CodexOfTheInfinite' 'AllShare') / (N 'CodexOfTheInfinite' 'GateUses')
 
+# The Cursed Mage's.
+$hexed = 1 + 3 * 0.01 * 5                                                               # five hexes, 3% each
+$nails5 = N 'InitiatesGrimoire' 'MostNails'
+$hammer = $hexed * $nails5 * (1 + (N 'InitiatesGrimoire' 'SinkShare')) / ($nails5 + 0.7)
+$words = ((N 'CursedApprenticeTome' 'StopShare') + (N 'CursedApprenticeTome' 'FallShare') + (N 'CursedApprenticeTome' 'ShatterShare')) / 3
+$flames = N 'CursedStaff' 'MostFlames'
+$circle = $flames * (1 + (N 'CursedStaff' 'CloseShare')) / ($flames + 0.6) + (N 'CursedStaff' 'BurnShare') * 22 / (N 'CursedStaff' 'BurnEvery')
+$rays = N 'EclipseStaff' 'FullSun'
+$sun = ($rays + $rays * (N 'EclipseStaff' 'SunShare')) / ($rays + 2.5)
+$chew = 2 * (N 'ForbiddenTome' 'ChewShare'); $wide = N 'ForbiddenTome' 'FullUses'
+$maw = @((0.65 * [Math]::Pow(1 + 9 / 28, 2) + $chew), ((0.65 * $wide * $wide + $chew) / ($wide - 1 + 0.8)))    # tapped (nine ticks at least); and held to the end
+$skull = @((1 + (N 'AbyssalCodex' 'GrowBonus')), ((1 + (N 'AbyssalCodex' 'GrowBonus') + (N 'AbyssalCodex' 'ToldBonus')) / 1.3))
+$arms = 3 * (N 'TomeOfTheAbyss' 'ArmShare') * 1.6                                        # all three round one foe, squeezing their hardest
+$bites = 3
+$hauled = ($bites + (N 'DoomOrb' 'HaulShare')) / 1.4
+$glass = 1 + (N 'ScepterOfTheEnd' 'FullShare')                                          # a glass that runs out falls for all its blows
+
 $line = @(
     # The start: wood, torches, fallen stars, cobwebs.
     @{ File = 'Magic\ApprenticeWand';           Vs = 'Wand of Sparking'; Hits = 1 },
     @{ File = 'Magic\EmberSpark';               Vs = 'Wand of Sparking'; Hits = $ember[0]; Fed = $ember[1] },
-    @{ File = 'Magic\InitiatesGrimoire';        Vs = 'Wand of Sparking'; Hits = 1.15 },
+    @{ File = 'Magic\InitiatesGrimoire';        Vs = 'Wand of Sparking'; Hits = $hexed; Fed = $hammer },
     @{ File = 'Magic\ManaSpark';                Vs = 'Wand of Sparking'; Hits = 1; Fed = $kindle },
     # Gems at an anvil; the first boss, the ice chests, the clouds, the granite.
     @{ File = 'Magic\StarlitWand';              Vs = 'Ruby Staff';       Hits = 1; Fed = $sky },
@@ -122,32 +141,32 @@ $line = @(
     @{ File = 'Magic\GaleScepter';              Vs = 'Diamond Staff';    Hits = 1; Fed = (1 + (N 'GaleScepter' 'AirBonus')) },
     @{ File = 'Magic\GraniteCore';              Vs = 'Diamond Staff';    Hits = $rocks; Fed = ($rocks + $grind) },
     # The evil bars.
-    @{ File = 'Magic\VoidRod';                  Vs = 'Space Gun';        Hits = 1 },
-    @{ File = 'Magic\ForbiddenTome';            Vs = 'Space Gun';        Hits = 1.6 },
-    @{ File = 'Magic\EclipseStaff';             Vs = 'Space Gun';        Hits = (7.0 / 6.0) },
+    @{ File = 'Magic\VoidRod';                  Vs = 'Space Gun';        Hits = 1; Fed = (1 + (N 'VoidRod' 'ThroughShare')) },
+    @{ File = 'Magic\ForbiddenTome';            Vs = 'Space Gun';        Hits = $maw[0]; Fed = $maw[1] },
+    @{ File = 'Magic\EclipseStaff';             Vs = 'Space Gun';        Hits = 1; Fed = $sun },
     # Skeletron and the dungeon; the deep ore and the underworld.
     @{ File = 'Magic\ElementalSageScepter';     Vs = 'Magic Missile';    Hits = $sage[0]; Fed = $sage[1] },
     @{ File = 'Magic\ReveniteScepter';          Vs = 'Demon Scythe';     Hits = $nails },
     @{ File = 'Magic\MagmaTome';                Vs = 'Demon Scythe';     Hits = $pour },
     @{ File = 'Magic\WellspringTome';           Vs = 'Demon Scythe';     Hits = 1; Fed = $cup },
-    @{ File = 'Magic\AbyssalCodex';             Vs = 'Demon Scythe';     Hits = 1.4 },
+    @{ File = 'Magic\AbyssalCodex';             Vs = 'Demon Scythe';     Hits = $skull[0]; Fed = $skull[1] },
     # Hardmode before the mechanical bosses: the promotion, the first bars and souls, the pirates.
     @{ File = 'Magic\ElementalApprenticeStaff'; Vs = 'Cursed Flames';    Hits = 1; Fed = $bat },
-    @{ File = 'Magic\CursedApprenticeTome';     Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\CursedApprenticeTome';     Vs = 'Cursed Flames';    Hits = $words },
     @{ File = 'Promotion\InfinityTome';         Vs = 'Cursed Flames';    Hits = 1; Fed = $seal },
     @{ File = 'Promotion\ArcaneFocus';          Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Magic\PhoenixStaff';             Vs = 'Cursed Flames';    Hits = 1; Fed = $born },
-    @{ File = 'Magic\CursedStaff';              Vs = 'Cursed Flames';    Hits = 1.3 },
+    @{ File = 'Magic\CursedStaff';              Vs = 'Cursed Flames';    Hits = 1; Fed = $circle },
     @{ File = 'Magic\GrimoireOfSin';            Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Magic\ArcaneSiphon';             Vs = 'Cursed Flames';    Hits = $drink },
     @{ File = 'Magic\GlacialScepter';           Vs = 'Cursed Flames';    Hits = 1; Fed = $wall },
     @{ File = 'Magic\StormOrb';                 Vs = 'Cursed Flames';    Hits = 1; Fed = $storm },
-    @{ File = 'Magic\TomeOfTheAbyss';           Vs = 'Cursed Flames';    Hits = 1.45 },
+    @{ File = 'Magic\TomeOfTheAbyss';           Vs = 'Cursed Flames';    Hits = $arms },
     @{ File = 'Magic\HurricaneStaff';           Vs = 'Cursed Flames';    Hits = 1; Fed = $gale },
     # After the mechanical bosses.
     @{ File = 'Magic\RecursionScepter';         Vs = 'Magical Harp';     Hits = 1; Fed = $split },
     @{ File = 'Magic\NullsteelScepter';         Vs = 'Magical Harp';     Hits = (N 'NullsteelScepter' 'FastShare') },
-    @{ File = 'Magic\DoomOrb';                  Vs = 'Magical Harp';     Hits = 3 },
+    @{ File = 'Magic\DoomOrb';                  Vs = 'Magical Harp';     Hits = $bites; Fed = $hauled },
     @{ File = 'Magic\BookOfCollapse';           Vs = 'Magical Harp';     Hits = 1 },
     # After Plantera.
     @{ File = 'Magic\Loopstaff';                Vs = 'Shadowbeam Staff'; Hits = 2; Fed = $ring },
@@ -157,10 +176,10 @@ $line = @(
     @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = $seals[0]; Fed = $seals[1] },
     # The Nebula Pillar; the Moon Lord.
     @{ File = 'Magic\CataclysmStaff';           Vs = 'Nebula Blaze';     Hits = 1; Fed = $comet },
-    @{ File = 'Magic\ScepterOfTheEnd';          Vs = 'Lunar Flare';      Hits = 1.3 },
+    @{ File = 'Magic\ScepterOfTheEnd';          Vs = 'Lunar Flare';      Hits = $glass },
     @{ File = 'Magic\CodexOfTheInfinite';       Vs = 'Lunar Flare';      Hits = (N 'CodexOfTheInfinite' 'HeldThrows'); Fed = $gates },
     @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1; Fed = $tree },
-    @{ File = 'Magic\NecronomiconOfEternia';    Vs = 'Lunar Flare';      Hits = 1 }
+    @{ File = 'Magic\NecronomiconOfEternia';    Vs = 'Lunar Flare';      Hits = 1; Fed = (N 'NecronomiconOfEternia' 'SureShare') }
 )
 
 # The hits a cast throws, where the code says so.
@@ -176,23 +195,24 @@ foreach ($pin in @(
     @('ArcaneSiphon', 'DrinkShare\(int drinks\) => 1f \+ DrinkGrowth \* drinks;', "the thread's drink"),
     @('BoundlessOrb', 'FallShare\(float uses\) => uses \* \(0\.8f \+ 0\.1f \* uses\);', "the hole's fall"),
     @('CodexOfTheInfinite', 'RainShare\(int gates\) => GateShare \* \(gates >= MostGates \? AllShare : 1f\);', "the gates' rain"),
-    @('HeartOfGaia', 'LeavesAt = \{ 0, 1, 2, 3 \};', "the tree's leaves"))) {
+    @('HeartOfGaia', 'LeavesAt = \{ 0, 1, 2, 3 \};', "the tree's leaves"),
+    @('ForbiddenTome', 'BiteShare\(float uses\) => 0\.65f \* uses \* uses;', "the maw's bite"),
+    @('TomeOfTheAbyss', 'Squeeze\(float uses\) => 1f \+ 0\.12f \* System\.Math\.Min\(5f, ', "the arms' squeeze"),
+    @('DoomOrb', 'const int Bites = CurseSignatures\.DoomStrikes;', "the beast's three bites"),
+    @('InitiatesGrimoire', 'override float SecondUsePace => 0\.7f;', "the hammer's time"),
+    @('CursedStaff', 'override float SecondUsePace => 0\.6f;', "the circle's time"),
+    @('EclipseStaff', 'override float SecondUsePace => 2\.5f;', "the sun's fall"),
+    @('AbyssalCodex', 'override float SecondUsePace => 0\.3f;', "the skull's word"),
+    @('DoomOrb', 'override float SecondUsePace => 0\.4f;', "the beast's haul"))) {
     if ((Get-Content -Raw (Join-Path $weapons "Magic\$($pin[0]).cs")) -notmatch $pin[1]) { throw "MagicDps counts $($pin[2]); $($pin[0]) changed it." }
 }
 $curse = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CurseSignatures.cs")
 foreach ($pin in @(
     @('public const float HexShare = 0\.03f;', 'public const int HexMax = 5;', "the Initiate's five hexes at 3% (+15%)"),
-    @('public const int EclipseEvery = 6;', 'public const float EclipseMult = 2f;', "the Eclipse's black sun, twice the blow every sixth bolt"),
-    @('public const int PoolTicks = 90;', 'public const float PoolShare = 0\.2f;', "the Forbidden pool, three burns at 20% (one every PoolCooldown)"),
-    @('public const int PoolCooldown = 30;', 'public const int PoolTicks = 90;', "the Forbidden pool's three burns (90 ticks, one every 30)"),
-    @('public const float AbyssBonus = 0\.40f;', 'public const float AbyssReach = 400f;', "the Abyss skull's +40% at full reach"),
-    @('public const float FlameShare = 0\.15f;', 'public const int BlazeFlameEvery = 10;', "the Cursed Blaze's flames at 15%"),
-    @('public const int RiftShards = 3;', 'public const float ShardShare = 0\.15f;', "the Rift's three shards at 15%"),
-    @('public const float SentenceShare = 0\.30f;', 'public const int SentenceTicks = 180;', "the Sentence's 30% again"),
-    @('public const int DoomStrikes = 3;', 'public const int DoomStrikes = 3;', "the Doom Orb's three strikes"))) {
+    @('public const int DoomStrikes = 3;', 'public const int DoomStrikes = 3;', "the Doom Orb's three bites"))) {
     if ($curse -notmatch $pin[0] -or $curse -notmatch $pin[1]) { throw "MagicDps counts $($pin[2]); CurseSignatures changed it." }
 }
-if ((Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\CurseOrb.cs")) -notmatch 'Projectile\.penetrate = CurseSignatures\.DoomStrikes;') { throw "The Doom Orb's orb strikes DoomStrikes times, the hits this rule counts." }
+if ((Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\Curses\GluttonMaw.cs")) -notmatch 'override int AtLeast => 9;') { throw "The maw, tapped, is open nine ticks: the bite this rule counts." }
 
 # Every mage weapon is measured: a new one joins the list with its stage.
 $listed = @($line | ForEach-Object { Split-Path -Leaf $_.File })

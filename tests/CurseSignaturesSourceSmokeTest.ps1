@@ -12,6 +12,10 @@ $ErrorActionPreference = "Stop"
 #   4. the bolt no longer sets Shadowflame (every weapon has its own curse; Shadowflame is the
 #      Ritualist's), and the Doom Orb's orb strikes three times at most (it struck ten).
 # The numbers are MagicDps's: what a signature adds on one foe counts as hits there.
+#
+# 2026-12-24 (D-077): eleven of the twelve no longer fire the bolt: each fights in its own way, with spells of its
+# own (Projectiles/Curses), and the tooltip has a line for each button. What they do is pinned by
+# CurseMovesSourceSmokeTest; here, the words, CurseBolt (Sin's, and what the others left in it) and the marks.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 
@@ -44,7 +48,7 @@ foreach ($name in $weapons.Keys) {
     $seen[$s] = $name
     if ($sig -notmatch "public const int $s = \d+;") { throw "CurseSignatures has no $s." }
     if ($sig -notmatch "$s => `"[^`"]+`",") { throw "CurseSignatures.NameOf has no name for $s." }
-    if ($sig -notmatch "$s => `"[^`"]{20,}`",") { throw "CurseSignatures.TextOf does not say what $s does." }
+    if ($sig -notmatch "$s => \`$?`"[^`"]{20,}`",") { throw "CurseSignatures.TextOf does not say what $s does." }
     if ($src -match "AoEOnHit|override int Pierce") { throw "$name still sets its blast or its pierce by hand: the signature decides both." }
 }
 if ($base -notmatch 'public abstract int Signature \{ get; \}' -or
@@ -52,6 +56,15 @@ if ($base -notmatch 'public abstract int Signature \{ get; \}' -or
     throw "CurseWeapon names its signature on the tooltip, the arsenals' way."
 }
 if ($base -notmatch 'player\.whoAmI,\s*Signature,\s*RefundOnHit,\s*param\);') { throw "A curse weapon's bolt carries its signature (ai[0]), its refund (ai[1]) and the signature's number (ai[2])." }
+
+# (the right button says what it does, on a line of its own)
+if ($base -notmatch 'string second = CurseSignatures\.SecondOf\(Signature\);' -or $base -notmatch 'new TooltipLine\(Mod, "CurseSecond", \$"RIGHT CLICK - \{second\}"\)') { throw "CurseWeapon says what its right click does (CurseSignatures.SecondOf)." }
+$seconds = [regex]::Match($sig, 'string SecondOf\(int signature\) => signature switch\s*\{([\s\S]*?)\n        \};').Groups[1].Value
+foreach ($name in $weapons.Keys) {
+    $has = (Read-File "Content\Items\Weapons\Magic\$name.cs") -match 'override bool SecondUse\('
+    $says = $seconds -match "$($weapons[$name]) => \`$?`"[^`"]{20,}`","
+    if ($has -ne $says) { throw "$($name): what the right click does and what the tooltip says of it (SecondOf) go together." }
+}
 
 # --- 2. A look of its own, shaped on every client -----------------------------------------------------
 foreach ($look in @("Hex", "Void", "Eclipse", "Forbidden", "Abyss", "Sin", "Blaze", "Rift", "Collapse", "Necro", "Sentence", "Pool", "Flame", "Shard", "Wraith", "BlackSun")) {
@@ -84,10 +97,6 @@ foreach ($d in $does) { if ($bolt -notmatch $d[0]) { throw "$($d[1]) (CurseBolt)
 if ($bolt -notmatch 'Projectile\.GetSource_FromThis\(\),') { throw "What a signature leaves behind is the bolt's child (a Parent source), so it is a curse spell too." }
 if ($bolt -notmatch 'System\.Math\.Max\(1, \(int\)\(Projectile\.damage \* share\)\),[\s\S]*?signature,\s*0f,\s*param\);') { throw "A child strikes for a share of the bolt and hands back no Energy." }
 
-$eclipse = Read-File "Content\Items\Weapons\Magic\EclipseStaff.cs"
-if ($eclipse -notmatch 'bool sun = \+\+cursed\.EclipseCasts % CurseSignatures\.EclipseEvery == 0;' -or $eclipse -notmatch 'sun \? \(int\)\(damage \* CurseSignatures\.EclipseMult\) : damage') {
-    throw "ECLIPSE: every sixth bolt is the black sun, twice the blow."
-}
 $sin = Read-File "Content\Items\Weapons\Magic\GrimoireOfSin.cs"
 if ($sin -notmatch 'protected override float SignatureParam => CurseSignatures\.SinLeaps;') { throw "SIN: the Grimoire's bolt starts with its leaps." }
 
@@ -111,8 +120,9 @@ if ($bolt -notmatch 'DamageClass\.Magic\);\s*cursed\.TitheFor\(npc\);' -or $mark
     throw "Grave Tithe counts the foes a signature's own blow kills -- a blast, a collapse, a sentence."
 }
 
-# --- 4. No Shadowflame of its own; the Doom Orb strikes three times -----------------------------------
+# --- 4. No Shadowflame of its own; the Doom Orb's beast bites three times a cast ---------------------------
 if ($bolt -match 'BuffID\.ShadowFlame' -or $orb -match 'AddBuff\(BuffID\.ShadowFlame') { throw "The curse bolt and the orb set no Shadowflame of their own: it is the Ritualist's." }
-if ($orb -notmatch 'Projectile\.penetrate = CurseSignatures\.DoomStrikes;' -or $sig -notmatch 'public const int DoomStrikes = 3;') { throw "The Doom Orb's orb strikes three times, then fades (it struck ten)." }
+foreach ($f in Get-ChildItem (Join-Path $repoRoot "Content\Projectiles\Curses") -Filter *.cs) { if ($f.BaseName -ne 'SpokenWord' -and (Get-Content -Raw $f.FullName) -match 'BuffID\.ShadowFlame') { throw "$($f.BaseName) sets Shadowflame: it is the Ritualist's." } }      # (the promotion's tome always did)
+if ((Read-File "Content\Items\Weapons\Magic\DoomOrb.cs") -notmatch 'const int Bites = CurseSignatures\.DoomStrikes;' -or $sig -notmatch 'public const int DoomStrikes = 3;') { throw "What lives in the Doom Orb bites three times a cast (its orb once struck ten)." }
 
 Write-Host "Curse signatures source smoke test passed ($($weapons.Count) weapons, $($seen.Count) signatures)."

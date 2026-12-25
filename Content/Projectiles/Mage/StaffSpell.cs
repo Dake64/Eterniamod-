@@ -175,6 +175,9 @@ namespace Eternia.Content.Projectiles.Mage
             return best;
         }
 
+        // The same, for a weapon that looks for one before it casts.
+        public static NPC NearestTo(Vector2 at, float reach, Predicate<NPC> also = null) => Nearest(at, reach, also);
+
         protected static bool CircleHits(Rectangle target, Vector2 centre, float radius)
         {
             Vector2 nearest = Vector2.Clamp(centre, target.TopLeft(), target.BottomRight());
