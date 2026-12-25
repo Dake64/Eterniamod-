@@ -1486,7 +1486,7 @@ Mods: {
 				DisplayName: Plasma Carbine
 				Tooltip:
 					'''
-					Start of Hardmode. A light, quick spray.
+					Start of Hardmode. A light, quick spray, and it is sticky.
 					Hot rounds: fired at 40% heat or more, its bolts set foes on fire
 					'''
 			}
@@ -1495,7 +1495,7 @@ Mods: {
 				DisplayName: Beam Pistol
 				Tooltip:
 					'''
-					Start of Hardmode. A heavy piercing beam.
+					Start of Hardmode. Half a pistol, half a hilt.
 					Spearhead: every foe a bolt pierces feeds your heat a point, and its damage
 					'''
 			}
@@ -1504,7 +1504,7 @@ Mods: {
 				DisplayName: Pulse SMG
 				Tooltip:
 					'''
-					Start of Hardmode. The fastest-firing early energy weapon.
+					Start of Hardmode. A small gun with a big boiler.
 					Cold burst: after a second of fire without a pause, every shot heats half
 					'''
 			}
@@ -1513,7 +1513,7 @@ Mods: {
 				DisplayName: Railgun Mk II
 				Tooltip:
 					'''
-					Start of Hardmode. Slow, brutal piercing slugs that run hot.
+					Start of Hardmode. Slow, brutal steel rods that run hot.
 					Dead weight: fired at 60% heat or more, a slug knocks back twice as hard and pierces twice as many
 					'''
 			}
@@ -1531,7 +1531,7 @@ Mods: {
 				DisplayName: Ion Rifle
 				Tooltip:
 					'''
-					Post-mechs. Guided ion bolts that curve into enemies.
+					Post-mechs. Ion bolts that curve into enemies, and a friend up there.
 					Ion charge: every hit charges the foe, and your energy bolts strike it 3% harder a charge (5 at most, for 4 seconds)
 					'''
 			}
@@ -1549,7 +1549,7 @@ Mods: {
 				DisplayName: Photon Blaster
 				Tooltip:
 					'''
-					Post-mechs. Heavy photon bolts.
+					Post-mechs. An arm cannon that likes to be kept waiting.
 					Photon push: its knockback grows with your heat, twice as hard at full
 					'''
 			}
@@ -1558,7 +1558,7 @@ Mods: {
 				DisplayName: Pulse Accelerator
 				Tooltip:
 					'''
-					Post-mechs. A pulse gun that speeds up as it fires.
+					Post-mechs. A racing engine with a trigger.
 					Accelerates: +2% fire rate for every shot in a row, +20% at most; a pause or a Discharge resets it
 					'''
 			}
@@ -1567,7 +1567,7 @@ Mods: {
 				DisplayName: Arc Cannon
 				Tooltip:
 					'''
-					Post-mechs. Powerful bolts that chain lightning between foes.
+					Post-mechs. Never cross two of them.
 					Electrified: its arcs take 8 defense off every foe they strike, for 4 seconds
 					'''
 			}
@@ -1585,7 +1585,7 @@ Mods: {
 				DisplayName: Nova Cannon
 				Tooltip:
 					'''
-					Post-Plantera. A plasma nova that detonates on impact, striking everything near it.
+					Post-Plantera. Every shot is a star that dies on impact, on everything near it.
 					Nova: the blast strikes the target too, for a third
 					'''
 			}
@@ -1603,7 +1603,7 @@ Mods: {
 				DisplayName: Neutron Launcher
 				Tooltip:
 					'''
-					Post-Plantera. A large guided neutron orb.
+					Post-Plantera. Guided neutron stars, heavy as mountains.
 					Gravity: as it flies, it pulls nearby foes in a little (never a boss)
 					'''
 			}
@@ -1621,7 +1621,7 @@ Mods: {
 				DisplayName: Antimatter Cannon
 				Tooltip:
 					'''
-					Post-Moon Lord. Huge antimatter detonations.
+					Post-Moon Lord. Two tanks that must never meet.
 					Annihilation: the blast grows with your heat, twice as wide at full
 					'''
 			}
@@ -1648,7 +1648,7 @@ Mods: {
 				DisplayName: Celestial Beam
 				Tooltip:
 					'''
-					Post-Moon Lord. A relentless, deeply piercing beam.
+					Post-Moon Lord. A relentless, deeply piercing beam of white light.
 					Starfall: every eighth shot calls a star down on the foe it strikes, for twice the damage
 					'''
 			}
@@ -1657,7 +1657,7 @@ Mods: {
 				DisplayName: Eternia Reactor Cannon
 				Tooltip:
 					'''
-					Post-Moon Lord. Twin plasma detonations.
+					Post-Moon Lord. Twin plasma detonations from twin reactors.
 					Twin reactor: a Discharge fired while holding it fires two rays, each half as strong - on one foe the same, on a crowd twice the ground
 					'''
 			}

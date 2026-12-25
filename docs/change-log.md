@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Las 22 armas de energía: cada una pelea a su manera y se ve de verdad (D-077 y D-078)
+
+Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar).
+
+- **Gestos:** 33 archivos en `Projectiles/Ranger/EnergyMoves` sobre dos bases (`EnergyMove`, un `GunSpell` que sabe dónde
+  está el cañón, y `HeldEnergy`, un `HeldSpell` que paga calor mientras se mantiene). Lo que hace cada una lo dice
+  `EnergyGestures`, con los números del código; el calor y su firma siguen siendo los de siempre.
+- **Calor:** un clic derecho que vale por varios tiros paga el calor de todos, y uno que no dispara no paga nada
+  (`EnergyShooterPlayer`: `HeatShots`, `PayUse`, `Vent`). El vapor de la Pulse SMG baja el calor y funciona con el arma
+  bloqueada.
+- **Dibujo** (`EnergyGuns.js`): las 22 redibujadas, más grandes, cada una con su silueta; sus cuadros son su estado.
+- **Balance** (`EnergyDpsSourceSmokeTest`, ampliada): con el gatillo no cambió nada (0,92 a 1,00 veces la vanilla de su
+  etapa). La prueba ahora mide también el gesto bien hecho sobre un enemigo: de 1,02 (Celestial Beam) a 1,60 (Singularity
+  Rifle), tope 1,7.
+- **Multijugador:** solo el servidor borra disparos enemigos, y nunca los de rayo o los grandes (`EnergyMove.Loose`).
+- **Pruebas:** nueva `EnergyMoves`. No cambió ninguna regla vieja.
+- Verificación: compila y pasan las 228 pruebas; vistas en el banco. **No vistas dentro del juego ni en multijugador.**
+
 ## 2026-12-24 - Los 9 prototipos del laboratorio: cada uno pelea a su manera y se ve de verdad (D-077 y D-078)
 
 Con el mismo permiso. Las armas de fuego, en `76b8d58`; los prototipos, en `ed02b40` y el commit siguiente.

@@ -1,11 +1,17 @@
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items.Weapons.Ranger;
+using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Mage;
 using Eternia.Content.Projectiles.Ranger;
 using Eternia.Content.Projectiles.Ranger.Energy;
+using Eternia.Content.Projectiles.Ranger.EnergyMoves;
 
 namespace Eternia.Content.Items.Weapons.Promotion
 {
@@ -17,9 +23,9 @@ namespace Eternia.Content.Items.Weapons.Promotion
     public class EnergySidearm : SubclassLockedItem, IEnergyWeapon, IHeldWeapon
     {
         // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
-        public Vector2 HeldGrip => new Vector2(11f, 17f);
+        public Vector2 HeldGrip => new Vector2(13f, 23f);
 
-        public Vector2 HeldMuzzle => new Vector2(40f, 9f);
+        public Vector2 HeldMuzzle => new Vector2(48f, 15f);
 
         public float HeldRecoil => 0.2f;
 
@@ -36,10 +42,65 @@ namespace Eternia.Content.Items.Weapons.Promotion
 
         public bool PingsWhenReady => true;
 
+        // THE PING (D-077): the eighth shot sends the clip up. Let go, and shoot again when it comes back down to the
+        // hand: on the beat, that shot hits twice as hard.
+        public const int Clip = 8;
+        public const int BeatTicks = 30;
+        public const int BeatSlack = 6;
+        public const float BeatShare = 2f;
+        public const int BeatPierce = 3;
+
+        private int fired;
+        private uint pinged;
+        private bool letGo;
+
+        // Its frames are its clip (D-078): full, three quarters, half, the last two.
+        public int HeldFrame(Player player) => fired * 4 / Clip;
+
+        public override void HoldItem(Player player)
+        {
+            if (player.whoAmI == Main.myPlayer && !player.controlUseItem)
+            {
+                letGo = true;
+            }
+        }
+
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            int since = pinged == 0 ? 0 : (int)(Main.GameUpdateCount - pinged);
+            bool beat = letGo && since >= BeatTicks - BeatSlack && since <= BeatTicks + BeatSlack;
+            int p = Projectile.NewProjectile(source, position, velocity * (beat ? 1.4f : 1f), type, (int)(damage * (beat ? BeatShare : 1f)), knockback, player.whoAmI);
+
+            if (beat && p >= 0 && p < Main.maxProjectiles)
+            {
+                Main.projectile[p].penetrate = BeatPierce;
+                Main.projectile[p].scale *= 1.5f;
+                pinged = 0;
+                (StaffSpell.Find<SpentClip>(player)?.ModProjectile as SpentClip)?.Catch();
+                SoundEngine.PlaySound(SoundID.Item36 with { Volume = 0.5f, Pitch = 0.5f }, position);
+            }
+
+            if (++fired >= Clip)
+            {
+                fired = 0;
+                pinged = Main.GameUpdateCount;
+                letGo = false;
+                Projectile.NewProjectile(source, position, Vector2.Zero, ModContent.ProjectileType<SpentClip>(), 0, 0f, player.whoAmI);
+            }
+
+            return false;
+        }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips)
+        {
+            base.ModifyTooltips(tooltips);
+            GunSignatures.AddLines(Mod, tooltips, EnergyGestures.LeftOf(Name), "");
+        }
+
         public override void SetDefaults()
         {
-            Item.width = 40;
-            Item.height = 26;
+            Item.width = 48;
+            Item.height = 32;
             Item.damage = 32;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 20;

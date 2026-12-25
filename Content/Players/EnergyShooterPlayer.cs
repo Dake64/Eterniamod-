@@ -336,6 +336,15 @@ namespace Eternia.Content.Players
                 return true;
             }
 
+            // A right click that fires nothing costs no heat, and a locked weapon does it all the same.
+            var energy = (IEnergyWeapon)item.ModItem;
+            int shots = energy.HeatShots(Player);
+
+            if (shots <= 0 || !energy.Ready(Player))
+            {
+                return true;
+            }
+
             // Locked out while the weapon vents.
             if (Overheated)
             {
@@ -343,17 +352,20 @@ namespace Eternia.Content.Players
             }
 
             ticksSinceFire = 0;
-            StreakShots++;
-
-            // Each energy weapon runs its own amount of heat, bent by its signature (the Pulse SMG's
-            // cold burst; Thermal Feedback: 15% more).
-            var energy = (IEnergyWeapon)item.ModItem;
             bool wasReady = EnergyDischargeRules.Ready(HeatPercent, ReadyPercent);
 
-            Heat += energy.HeatThisShot(Player) * heatMult * AccHeatPerShotMult;
+            // (a heavy right click pays for several shots at once)
+            for (int i = 0; i < shots; i++)
+            {
+                StreakShots++;
 
-            // ...and the heat keeps the shot's damage, every bolt of it.
-            StoredDamage += Player.GetWeaponDamage(item) * System.Math.Max(1, energy.BoltsPerShot);
+                // Each energy weapon runs its own amount of heat, bent by its signature (the Pulse SMG's
+                // cold burst; Thermal Feedback: 15% more).
+                Heat += energy.HeatThisShot(Player) * heatMult * AccHeatPerShotMult;
+
+                // ...and the heat keeps the shot's damage, every bolt of it.
+                StoredDamage += Player.GetWeaponDamage(item) * System.Math.Max(1, energy.BoltsPerShot);
+            }
 
             // The Energy Sidearm pings the moment the Discharge is ready: it teaches the key.
             if (energy.PingsWhenReady && !wasReady && Heat < MaxHeat && EnergyDischargeRules.Ready(HeatPercent, ReadyPercent))
@@ -615,6 +627,24 @@ namespace Eternia.Content.Players
             Heat = System.Math.Min(MaxHeat * 0.99f, Heat + heat);
             StoredDamage += System.Math.Max(0f, damage);
             ticksSinceFire = 0;
+        }
+
+        // A weapon held with the button down pays as it goes: each beat of its use time is one more use
+        // (Projectiles.Ranger.EnergyMoves.HeldEnergy). False: it is locked, and lets go. On the owner's client.
+        public bool PayUse(Item item) => CanUseItem(item);
+
+        // The Pulse SMG lets steam out: this much heat goes, and what it stored goes with it. A locked
+        // weapon that falls to its release is free at once.
+        public void Vent(float points)
+        {
+            if (!IsActiveEnergyGunner() || Heat <= 0f)
+            {
+                return;
+            }
+
+            float was = Heat;
+            Heat = System.Math.Max(0f, Heat - points);
+            StoredDamage = EnergyDischargeRules.StoredAfterCooling(StoredDamage, was, Heat, AccStoreKeep);
         }
 
         // Chain Reaction: a foe the Discharge kills gives back a tenth of the heat (never the

@@ -26,6 +26,9 @@ namespace Eternia.Content.Projectiles.Mage
         // Can it be let go yet? (A tap is held at least this long.)
         protected virtual int AtLeast => 4;
 
+        // Is its button still down? (On the caster's client.) The left one, unless it says otherwise.
+        protected virtual bool Down(Player owner) => owner.channel;
+
         // Held this long, it goes by itself (0: never).
         protected virtual int AtMost => 0;
 
@@ -82,7 +85,7 @@ namespace Eternia.Content.Projectiles.Mage
                     Projectile.netUpdate = true;
                 }
 
-                bool off = !owner.channel || owner.noItems || owner.CCed;
+                bool off = !Down(owner) || owner.noItems || owner.CCed;
 
                 if (off && HeldTicks >= AtLeast || AtMost > 0 && HeldTicks >= AtMost || !Pays(owner))
                 {

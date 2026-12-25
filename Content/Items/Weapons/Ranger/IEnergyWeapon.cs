@@ -22,6 +22,13 @@ namespace Eternia.Content.Items.Weapons.Ranger
         // SMG's cold burst).
         float HeatThisShot(Player player) => HeatPerShot;
 
+        // How many shots' worth of heat this use costs, and of damage for the heat to keep (D-077): one; a
+        // right click says its own, and one that fires nothing costs none -- it works on a locked gun too.
+        int HeatShots(Player player) => 1;
+
+        // Is it loaded? One that is not refuses by itself, and heats nothing.
+        bool Ready(Player player) => true;
+
         // The Discharge fired while holding it: how much longer the ray lasts (the Laser Rifle)...
         float DischargeLengthMult => 1f;
 

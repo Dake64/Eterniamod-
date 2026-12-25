@@ -8,6 +8,23 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las 22 armas de energía (2026-12-25, D-077 y D-078), sin jugar** (vistas en el banco). Con un Ranger que sea
+  Energy Gunner.
+  - **Inicio de hardmode:** Energy Sidearm (al oír el PING, soltar y disparar cuando el cargador cae en la mano; **ojo:**
+    decir si el ritmo es difícil), Laser Rifle (el tercer tiro, con el cursor en el suelo), Beam Pistol (pegado a un
+    enemigo: sable), Pulse SMG (llenar la caldera y clic derecho; también con el arma bloqueada por calor), Plasma
+    Carbine (diez gotas en el mismo enemigo), Railgun Mk II (clavar varillas y clic derecho con enemigos en medio).
+  - **Tras los mecánicos:** Plasma Shotgun (disparar a los proyectiles enemigos), Tesla Cannon, Ion Rifle (ocho aciertos y
+    clic derecho), Photon Blaster (mantener; soltar en cada luz), Hyper Beam (mantener el clic derecho), Pulse Accelerator
+    (clic derecho con la aguja en el verde; **ojo:** decir si se ve bien el reloj), Quantum Rifle (disparar y clic derecho;
+    nunca debe dejarte dentro de un muro), Arc Cannon (mantener sobre un grupo).
+  - **Tras Plantera:** Fusion Rifle (mantener), Neutron Launcher (clic derecho y seguir disparando a la estrella), Nova
+    Cannon (dejar crecer el sol y dispararle).
+  - **Tras el Señor de la Luna:** Antimatter Cannon (los dos clics, que se junten), Celestial Beam (prisma y disparar a
+    través), Eternia Reactor Cannon (cinco tiros seguidos), Singularity Rifle (con un jefe que dispare), Stellar Railgun.
+  - **Con la Descarga (Q):** que el calor suba igual con el clic derecho y que la Descarga siga funcionando.
+  - **En multijugador:** que los disparos enemigos borrados desaparezcan en las dos pantallas, que los enemigos girando
+    en la estrella se vean igual, y las puertas, el prisma, el sol y el agujero de otro jugador.
 - **P1 · Los 9 prototipos del laboratorio (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con cualquier
   Ranger y balas, antes del Muro.
   - **Coil Pistol**: clic derecho hacia arriba y disparar a la moneda; luego con dos y tres. **Ojo:** decir si es

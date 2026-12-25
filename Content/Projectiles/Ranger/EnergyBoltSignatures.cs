@@ -120,6 +120,9 @@ namespace Eternia.Content.Projectiles.Ranger
 
             Player owner = Main.player[bolt.owner];
 
+            // what the weapon itself makes of it (D-077): a drop that sticks, a mark, a charge
+            Items.Weapons.Ranger.EnergyWeapon.Of(bolt)?.OnBoltHit(bolt, target, owner, damageDone);
+
             switch (Of(bolt))
             {
                 case S.HotRound:

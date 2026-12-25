@@ -2,29 +2,24 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: los 9 prototipos del laboratorio (2026-12-24, D-077 y D-078)
+## Lo último: las 22 armas de energía (2026-12-25, D-077 y D-078)
 
-Cada uno pelea a su manera y está redibujado; 227/227 pruebas; **sin probar en el juego ni en multijugador**.
-Base nueva `PrototypeGun` (es un `GunnerGun`), textos en `LabSignatures`, gestos en `Projectiles/Ranger/LabMoves`.
+Cada una pelea a su manera y está redibujada; 228/228 pruebas; **sin probar en el juego ni en multijugador**. Gestos en
+`Projectiles/Ranger/EnergyMoves` (33 archivos), textos en `Progression/EnergyGestures.cs`, dibujos en
+`tools/weapons/EnergyGuns.js`. El daño con el gatillo no cambió; el gesto bien hecho llega como mucho a 1,60 veces la
+vanilla de su etapa. Qué probar de cada una: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
 
-- **Coil Pistol:** clic derecho lanza monedas; dispararles suelta un rayo que salta de una a otra.
-- **Spark Carbine:** moverse la carga; clic derecho, trueno de enemigo en enemigo.
-- **Electromagnetic Rifle:** dardos norte o sur (clic derecho cambia); polos contrarios se arrastran y chocan.
-- **Tesla Repeater:** clic derecho deja bobinas en el aire que lanzan los tiros por las esquinas.
-- **Pulse Launcher:** cargas que se quedan pegadas; clic derecho las detona todas.
-- **Experimental Plasma Shotgun:** clic derecho bombea, hasta 3 veces.
-- **Experimental Photon Rifle:** la luz rebota y deja su camino dibujado; clic derecho lo enciende.
-- **Railgun Prototype:** clic derecho la planta en sus patas; quieto, dos líneas se cierran.
-- **Unstable Plasma Cannon:** mantener carga; soltar en el rojo pega más; pasarse estalla en las manos (20 % de vida).
+- **Inicio de hardmode:** Sidearm (tiro a ritmo del ping), Laser Rifle (línea de fuego), Beam Pistol (sable de cerca),
+  Pulse SMG (vapor), Plasma Carbine (gotas que estallan), Railgun Mk II (varillas e imán).
+- **Tras los mecánicos:** Plasma Shotgun (se come disparos), Tesla (bola de trueno), Ion (rayo del cielo), Photon (carga en
+  tres pasos), Hyper Beam (ola), Pulse Accelerator (marchas), Quantum (puertas), Arc Cannon (chorro).
+- **Tras Plantera:** Fusion (siete celdas), Neutron (estrella pesada), Nova (pequeño sol).
+- **Tras el Señor de la Luna:** Antimatter (esfera hueca), Celestial (prisma), Reactor (dos cañones más), Singularity
+  (agujero que devuelve disparos), Stellar (silencio y un golpe).
 
-Daños nuevos (daño/uso; antes): Coil 20/18 (13), Spark 11/12 (10), Electromagnetic 38/26 (24/26), Tesla 15/10 (14),
-Pulse 12/25 (19), Plasma 9/34 (10), Photon 28/15 (26), Railgun 78/36 (55/42), Cannon 68/32 (34). Lo mide
-`tests/LabDpsSourceSmokeTest.ps1` (nueva): normal 0,86x-0,96x del arma vanilla de su etapa; bien jugado, hasta 1,66x.
-Pruebas cuya regla cambió: `GunRounds`, `GunMoves`, `HeldWeapons` (los prototipos ya son `PrototypeGun`).
-
-La prueba `LabMoves` (nueva) cuida que ningún gesto se comparta, la red y los dibujos.
-**Siguiente:** armas de energía (22), látigos (18), invocaciones y drones (15); luego armaduras, minerales, recetas
-encadenadas y Prototype-01.
+**Armas terminadas de esta ronda:** espadas, puños, escudos, bastones, magia infinita, maldiciones, arcos, armas de
+fuego, prototipos del laboratorio y energía. **Siguiente:** látigos (18), invocaciones y drones (15); luego armaduras,
+minerales, recetas encadenadas y Prototype-01.
 
 ## Versiones
 

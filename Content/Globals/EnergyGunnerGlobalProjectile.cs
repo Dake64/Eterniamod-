@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Players;
 
 namespace Eternia.Content.Globals
@@ -25,6 +26,15 @@ namespace Eternia.Content.Globals
             if (Main.player[projectile.owner].GetModPlayer<EnergyShooterPlayer>().ChargedShots)
             {
                 projectile.scale *= 1.25f;
+            }
+        }
+
+        // Where a weapon's own bolt ended (D-077): a rod stays stuck there, a mark is left. On the shooter's client.
+        public override void OnKill(Projectile projectile, int timeLeft)
+        {
+            if (projectile.owner == Main.myPlayer && projectile.friendly && projectile.ModProjectile != null)
+            {
+                EnergyWeapon.Of(projectile)?.OnBoltEnd(projectile, Main.player[projectile.owner]);
             }
         }
     }

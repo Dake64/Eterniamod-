@@ -6,6 +6,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Materials;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger.Energy;
+using Eternia.Content.Projectiles.Ranger.EnergyMoves;
 
 namespace Eternia.Content.Items.Weapons.Ranger
 {
@@ -14,9 +15,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class PlasmaCarbine : EnergyWeapon
     {
         // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/EnergyGuns.js.
-        public override Vector2 HeldGrip => new Vector2(17f, 17f);
+        public override Vector2 HeldGrip => new Vector2(19f, 27f);
 
-        public override Vector2 HeldMuzzle => new Vector2(58f, 11f);
+        public override Vector2 HeldMuzzle => new Vector2(64f, 19f);
 
         public override float HeldRecoil => 0.15f;
 
@@ -33,11 +34,44 @@ namespace Eternia.Content.Items.Weapons.Ranger
         protected override int EnergyProjectile =>
             ModContent.ProjectileType<PlasmaGlob>();
 
+        // THE DROPS (D-077): they stay on the foe, and the tenth makes them all go.
+        public const int Drops = 10;
+        public const int DropTicks = 300;
+        public const float PopShare = 2.5f;
+        public const float PopReach = 96f;
+
+        public override void OnBoltHit(Projectile bolt, NPC target, Player player, int damageDone)
+        {
+            if (target.active)
+            {
+                PlasmaDrops.Splash(bolt, target);
+            }
+        }
+
+        // Its frames are the drops on the foe that has the most (D-078).
+        public override int HeldFrame(Player player)
+        {
+            int type = ModContent.ProjectileType<PlasmaDrops>();
+            float most = 0f;
+
+            for (int i = 0; i < Main.maxProjectiles; i++)
+            {
+                Projectile p = Main.projectile[i];
+
+                if (p.active && p.owner == player.whoAmI && p.type == type)
+                {
+                    most = System.Math.Max(most, p.ai[1]);
+                }
+            }
+
+            return System.Math.Min(3, (int)most * 4 / Drops);
+        }
+
         public override void SetDefaults()
         {
             SetEnergyDefaults(30, 7, ItemRarityID.LightRed, shootSpeed: 13f, knockBack: 1.5f);
-            Item.width = 58;
-            Item.height = 26;
+            Item.width = 64;
+            Item.height = 36;
         }
 
         public override void AddRecipes()

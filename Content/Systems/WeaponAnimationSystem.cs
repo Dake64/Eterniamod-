@@ -73,29 +73,29 @@ namespace Eternia.Content.Systems
             ("TeslaRepeater", 4, 6),         // a coil less on its rail for each one out
             ("UnstablePlasmaCannon", 4, 9),  // the window dim, half, full, and white
 
-            // tools/gen_guns.ps1 -- the Energy Gunner
-            ("BeamPistol", 4, 6),            // the beam runs down the spearhead
-            ("PhotonBlaster", 4, 7),         // light flows down the neck, the bell blazes
-            ("PulseSMG", 4, 5),              // the cooling fan spins
-            ("PlasmaCarbine", 4, 6),         // the heat-sink fins glow one by one
-            ("LaserRifle", 4, 6),            // light runs the ruby rod
-            ("IonRifle", 4, 8),              // the charge lamps fill, an ion circles
-            ("TeslaCannon", 4, 6),           // lightning leaps between the trident's prongs
-            ("ArcCannon", 4, 6),             // an arc climbs the Jacob's ladder
-            ("PlasmaShotgun", 4, 7),         // the five cells light down the row
-            ("FusionRifle", 4, 6),           // the caged core blazes, the barrel end glows
-            ("PulseAccelerator", 4, 5),      // light jumps ring to ring, ever closer
-            ("RailgunMkII", 4, 8),           // heat pulses between the rails
-            ("NovaCannon", 4, 7),            // the sun in the star flares
-            ("HyperBeam", 4, 5),             // the beam crackles down the lance
-            ("NeutronLauncher", 4, 7),       // the orb's light turns, a mote circles it
-            ("QuantumRifle", 4, 8),          // the ghost barrel is, flickers, is not
-            ("SingularityRifle", 4, 6),      // the light round the black hole turns
-            ("StellarRailgun", 4, 9),        // the constellation twinkles star by star
-            ("CelestialBeam", 4, 7),         // a star falls into the halo
-            ("AntimatterCannon", 4, 7),      // the drop turns itself inside out
-            ("EterniaReactorCannon", 4, 7),  // the twin cores pulse, light runs the barrels
-            ("EnergySidearm", 4, 8),         // the heat gauge fills, then pings
+            // tools/weapons/EnergyGuns.js -- the Energy Gunner; their frames are what they hold (D-078)
+            ("BeamPistol", 4, 6),            // the beam cools after a shot; the quillons out, a sabre
+            ("PhotonBlaster", 4, 7),         // three lamps, a step of the charge each
+            ("PulseSMG", 4, 5),              // the needle of the boiler, and steam when it is full
+            ("PlasmaCarbine", 4, 6),         // the glass fills with the drops on the foe
+            ("LaserRifle", 4, 6),            // the ruby lit a third a shot, white for the line
+            ("IonRifle", 4, 8),              // a lamp for every three hits, then the dish calls
+            ("TeslaCannon", 4, 6),           // lightning climbs the coil; bare while the ball is out
+            ("ArcCannon", 4, 6),             // an arc climbs the ladder while the stream is out
+            ("PlasmaShotgun", 4, 7),         // a window for every shot it has eaten
+            ("FusionRifle", 4, 6),           // light walks between the arms as the cells fill
+            ("PulseAccelerator", 4, 5),      // a ring lit for a gear
+            ("RailgunMkII", 4, 8),           // the rack empties as its rods go out
+            ("NovaCannon", 4, 7),            // the rays lit as the little sun grows
+            ("HyperBeam", 4, 5),             // the two hands open round what they gather
+            ("NeutronLauncher", 4, 7),       // the star in its claws; empty while the heavy one is out
+            ("QuantumRifle", 4, 8),          // a key spent for every door
+            ("SingularityRifle", 4, 6),      // the hole in its ring; what the other one ate
+            ("StellarRailgun", 4, 9),        // the constellation joins up, star by star
+            ("CelestialBeam", 4, 7),         // the crystal in its halo, and the rainbow
+            ("AntimatterCannon", 4, 7),      // two tanks, each empty while its half is out
+            ("EterniaReactorCannon", 4, 7),  // the hull opens over its cores
+            ("EnergySidearm", 4, 8),         // the four cells of the clip go out
 
             // tools/gen_bows.ps1 -- the Ranger's bows and the Archer's
             ("TrainingBow", 5, 11),          // drawn: its clicker snaps up

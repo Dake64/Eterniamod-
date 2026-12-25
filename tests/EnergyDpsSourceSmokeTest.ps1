@@ -32,6 +32,10 @@ $ErrorActionPreference = "Stop"
 #   Spectre Bars (after Plantera) -> the Venus Magnum.
 #   Luminite and fragments -> the S.D.M.G.
 #
+# PLAYED (D-077, 2026-12-25): the window above is the trigger held and nothing else. Since then each weapon has a gesture
+# of its own, and done well over and over on one foe it is worth more than plain (D-018) and never past 1.7x the
+# vanilla gun (D-025). The last part of this test does that sum for each.
+#
 # On one foe: the plasma splash and the chain lightning strike OTHER foes (they skip the target),
 # pierce goes through to others, and homing changes the aim, not the damage -- none of them count.
 # Several bolts a shot (the Plasma Shotgun's five, the Reactor Cannon's two) count in full, as the
@@ -101,7 +105,7 @@ foreach ($name in $line.Keys) {
     if ($found -notcontains $name) { throw "EnergyDps lists $name, but no EnergyWeapon has that name any more." }
 }
 
-$report = @()
+$report = @(); $plain = @{}; $raw = @{}; $ticks = @{}; $code = @{}
 foreach ($name in $line.Keys) {
     $src = Get-Content -Raw (Join-Path $dir "$name.cs")
     $m = [regex]::Match($src, 'SetEnergyDefaults\((\d+), (\d+),')
@@ -122,6 +126,7 @@ foreach ($name in $line.Keys) {
     $theirs = ($v[0] + $v[2]) * 60 / $v[1]
     $ratio = $ours / $theirs
     $report += "{0} {1:0.00}x" -f $name, $ratio
+    $plain[$name] = $ratio; $raw[$name] = $ratio / $factor / $shots; $ticks[$name] = $useTime; $code[$name] = $src
 
     if ($ratio -gt $ceiling + 0.0001) {
         throw ("{0}: {1:0} DPS is {2:0.00}x the {3}'s {4:0} -- an energy weapon sits at most at 1x the vanilla gun of its stage; the Discharge is the payoff (D-051)." -f $name, $ours, $ratio, $line[$name], $theirs)
@@ -142,5 +147,58 @@ foreach ($name in $line.Keys) {
         throw ("{0}: {1} heat a shot, but the 5-second rule says {2:0.0} (its use time {3} x 100 / 300{4})." -f $name, $heat, $rule, $useTime, $(if ($name -eq 'RailgunMkII') { ', x1.3: it runs hot' } else { '' }))
     }
 }
+
+# --- played well: on one foe, shots' worth (one bolt without its signature is 1) over the uses it takes ------------------
+function C($gun, $name) {
+    $m = [regex]::Match($code[$gun], "public const (?:float|int) $name = ([0-9.]+)f?;")
+    if (-not $m.Success) { throw "$gun has no constant $name (EnergyDps reads it)." }
+    [double]$m.Groups[1].Value
+}
+function S($gun) { $signature[$gun][0] }
+function Played($gun, $worth, $uses, $how) {
+    $r = $raw[$gun] * $worth / $uses
+    $script:report += "{0}, {1}, {2:0.00}x" -f $gun, $how, $r
+    if ($r -gt 1.7001) { throw ("{0}: {1}, it is {2:0.00}x the {3} -- 1.7x is the most (D-025)." -f $gun, $how, $r, $line[$gun]) }
+    if ($r -lt $plain[$gun] - 0.0001) { throw ("{0}: {1}, it is {2:0.00}x and with the trigger held {3:0.00}x -- its own way must pay (D-018)." -f $gun, $how, $r, $plain[$gun]) }
+}
+# (the third shot is the line, in place of a bolt)
+$n = C LaserRifle LineEvery; Played LaserRifle ($n - 1 + (C LaserRifle LineShare)) $n 'the foe on its line'
+Played BeamPistol (C BeamPistol SabreShare) 1 'as a sabre'
+$n = C PulseSMG SteamFull; Played PulseSMG ($n + (C PulseSMG SteamShare)) ($n + (C PulseSMG SteamPace)) 'vented full'
+$n = C PlasmaCarbine Drops; Played PlasmaCarbine ($n + (C PlasmaCarbine PopShare)) $n 'every drop on it'
+$n = C RailgunMkII Rods; Played RailgunMkII ($n + $n * (C RailgunMkII RecallShare)) ($n + 1) 'six rods home through it'
+# the ball beside it all its life, and shots meanwhile
+$life = (C TeslaCannon BallTicks) / $ticks.TeslaCannon; $n = C TeslaCannon BallShots
+Played TeslaCannon ([Math]::Floor((C TeslaCannon BallTicks) / (C TeslaCannon ZapEvery)) * (C TeslaCannon ZapShare) + (C TeslaCannon LastShare) + $life - $n) $life 'the ball beside it'
+$n = C IonRifle RayHits; Played IonRifle ($n * (S IonRifle) + [Math]::Floor((C IonRifle RayTicks) / (C IonRifle RayEvery)) * (C IonRifle RayShare)) ($n + 1) 'under its ray'
+Played PlasmaShotgun ((5 + (C PlasmaShotgun EatMost)) * (S PlasmaShotgun)) 1 'three shots eaten every time'
+# (the first bolt leaves at once, and the charge starts with it)
+foreach ($step in 'First', 'Second', 'Third') { Played PhotonBlaster (1 + (C PhotonBlaster "${step}Share")) ((C PhotonBlaster "${step}Uses") + 0.5) "let go at its $($step.ToLower()) step" }
+$n = C HyperBeam KiUses; Played HyperBeam ($n * (C HyperBeam KiPerUse)) ($n + (C HyperBeam WaveTicks) / $ticks.HyperBeam) 'gathered whole'
+Played PulseAccelerator ((S PulseAccelerator) * (1 + (C PulseAccelerator GearPace) * ((C PulseAccelerator Gears) - 1))) 1 'in its last gear'
+$rest = (C QuantumRifle FlashRest) / $ticks.QuantumRifle; Played QuantumRifle (($rest - (C QuantumRifle FlashPace)) * (S QuantumRifle) + (C QuantumRifle FlashShare)) $rest 'through a door beside it every time'
+Played ArcCannon (1 + (C ArcCannon BiteBonus)) 1 'its stream at its hardest'
+$n = C FusionRifle Slugs; Played FusionRifle ($n * (C FusionRifle SlugShare) * (S FusionRifle)) (C FusionRifle ChargeUses) 'whole'
+# the stars that fit in the heavy one's life
+$life = (C NeutronLauncher StarTicks) / $ticks.NeutronLauncher; $n = [Math]::Min((C NeutronLauncher MostStars), [Math]::Floor($life - (C NeutronLauncher StarShots)))
+Played NeutronLauncher ((C NeutronLauncher BlastShare) + $n * (C NeutronLauncher SharePerStar)) ((C NeutronLauncher StarShots) + $n) "with $n stars in it"
+# the sun grown whole beside it (four fifths of its life), shots meanwhile, and one to set it off
+$life = (12 + 0.8 * (C NovaCannon SunTicks)) / $ticks.NovaCannon; $n = $life - (C NovaCannon SunShots)
+Played NovaCannon ($n * (S NovaCannon) + [Math]::Floor($life * $ticks.NovaCannon / (C NovaCannon BurnEvery)) * (C NovaCannon BurnShare) + (C NovaCannon MostShare)) ($life + 1) 'its sun full'
+# seven colours on the one there is; the ray goes no further
+$life = (C CelestialBeam PrismTicks) / $ticks.CelestialBeam; Played CelestialBeam (($life - (C CelestialBeam PrismPace)) * 7 * (C CelestialBeam ColourShare)) $life 'through its prism'
+Played AntimatterCannon (C AntimatterCannon HollowShare) 2 'the two halves together'
+Played EterniaReactorCannon (2 + 2 * (C EterniaReactorCannon WingShare)) 1 'with its wings out'
+# (a hole with nothing to eat is a shield nobody needed: what is measured is the one that ate its fill)
+$life = (C SingularityRifle HoleTicks) / $ticks.SingularityRifle
+Played SingularityRifle (($life - (C SingularityRifle HoleShots)) * (S SingularityRifle) + ((C SingularityRifle HoleLeast) + (C SingularityRifle HoleMost)) * (C SingularityRifle SpitShare)) $life 'its hole full'
+Played StellarRailgun (C StellarRailgun BlowShare) (C StellarRailgun QuietShots) 'in silence'
+
+# The Energy Sidearm is the subclass's gift, under any stage's gun: what is measured is that its beat pays, even caught late.
+$side = Get-Content -Raw (Join-Path $repoRoot 'Content\Items\Weapons\Promotion\EnergySidearm.cs'); $code.EnergySidearm = $side
+$use = [double][regex]::Match($side, 'Item\.useTime = (\d+);').Groups[1].Value; $n = C EnergySidearm Clip
+$beat = ($n - 1 + (C EnergySidearm BeatShare)) / (($n - 1) * $use + (C EnergySidearm BeatTicks) + (C EnergySidearm BeatSlack)) * $use
+$report += "EnergySidearm, on its beat, {0:0.00}x itself" -f $beat
+if ($beat -lt 1.0 -or $beat -gt 1.7) { throw ("The Energy Sidearm on its beat is {0:0.00}x with the trigger held: the beat must pay (D-018)." -f $beat) }
 
 Write-Host ("Energy DPS source smoke test passed: " + ($report -join "; "))

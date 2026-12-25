@@ -287,7 +287,11 @@ redibujados: sus cuadros son lo que llevan dentro (monedas, carga, polo, bobinas
 | Railgun Prototype | Quieto y apunta | Plantas el bípode: línea de mira, silencio y un tiro que te echa atrás. | Francotiradores de anime |
 | Unstable Plasma Cannon | Al borde de explotar | Cuanto más mantienes, más fuerte... y si te pasas, te estalla a ti. | Lanzadores inestables de Halo |
 
-### Armas de energía (Energy Gunner)
+### Armas de energía (Energy Gunner) — HECHAS (2026-12-25), sin jugar
+
+Las 22, con lo que quedó de verdad en el código (los números, en `Content/Progression/EnergyGestures.cs`). La tabla de
+debajo es la propuesta de la que salieron. Los cuadros de cada dibujo son lo que el arma lleva dentro (carga, gotas,
+varillas, marcha, puertas, tanques).
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|
