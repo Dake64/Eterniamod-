@@ -98,9 +98,13 @@ foreach ($g in $all.Keys) {
     if ($src -notmatch "public class $r : GunRound\b") { throw "$r must be a GunRound." }
     if ($src -notmatch 'protected override Color Hue') { throw "$r must have its own colour." }
     if ($src -notmatch "// The [^\n]*'s own round \(D-065\)") { throw "$r's comment must say whose round it is." }
-    # One exception, D-077 (2026-12-23): the Vortex Ripper's STASIS stops its round in the air and lets it
+    # Two exceptions, D-077: the Rattler's fangs slither to the foe its viper is on (ai[0]); and the Vortex Ripper's STASIS stops its round in the air and lets it
     # go again, which is the whole weapon. It may steer itself; its numbers stay a bullet's all the same.
     $mechanics = @('override void SetDefaults', 'override void AI\(', 'override void ModifyHitNPC', 'override void OnHitNPC', '\.damage\s*=', '\.penetrate\s*=', '\.velocity\s*=')
+    if ($r -eq 'RattlerFang') {
+        $mechanics = $mechanics | Where-Object { $_ -notin @('override void AI\(', '\.velocity\s*=') }
+        if ($src -notmatch 'base\.AI\(\);' -or $src -notmatch 'int i = \(int\)Projectile\.ai\[0\] - 1;') { throw "With no viper out the RattlerFang flies as every round does (ai[0], base.AI)." }
+    }
     if ($r -eq 'VortexLance') {
         $mechanics = $mechanics | Where-Object { $_ -notin @('override void AI\(', '\.velocity\s*=') }
         if ($src -notmatch 'base\.AI\(\);') { throw "Out of its stasis the VortexLance flies as every round does (base.AI)." }

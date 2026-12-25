@@ -39,6 +39,12 @@ namespace Eternia.Content.Items
         // Held in both hands (a long gun): the back arm reaches for it too.
         bool HeldTwoHanded => false;
 
+        // One in each hand (a pair of guns): the other is drawn behind the body, and they fire in turn.
+        bool HeldPair => false;
+
+        // This use fires nothing (a right click that calls, twirls, plants): no kick and no flash.
+        bool HeldQuiet(Player player) => false;
+
         // Which frame of its sprite it shows (-1: the one its animation is at): a shield whose frames are
         // what it holds -- blows, the tide. Asked on its owner's client, which tells the rest.
         int HeldFrame(Player player) => -1;

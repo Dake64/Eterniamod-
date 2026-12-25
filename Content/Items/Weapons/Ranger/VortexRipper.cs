@@ -26,9 +26,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     public class VortexRipper : GunnerGun, IHeldWeapon
     {
         // Held (D-069): its grip and muzzle on frame 0, from tools/weapons/GunslingerGuns.js.
-        public override Vector2 HeldGrip => new Vector2(21f, 21f);
+        public override Vector2 HeldGrip => new Vector2(21f, 27f);
 
-        public override Vector2 HeldMuzzle => new Vector2(70f, 13f);
+        public override Vector2 HeldMuzzle => new Vector2(78f, 19f);
 
         public override float HeldRecoil => 0.15f;
 
@@ -40,6 +40,15 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override int Round => ModContent.ProjectileType<VortexLance>();
 
         public override bool ConvertsAmmo => true;
+
+        // Its frames are its rings (D-078): turning a step a shot; stood wide in stasis; and full of light once
+        // half the volley hangs. (A round in the air is seen by everybody, so the others see it wake too.)
+        public override int HeldFrame(Player player)
+        {
+            int hanging = player.ownedProjectileCounts[Round] > 0 ? Hanging(player) : 0;
+
+            return hanging > MostHanging / 2 ? 3 : stasis || hanging > 0 ? 2 : player.itemAnimation > player.itemAnimationMax / 2 ? 1 : 0;
+        }
 
         public const float FastBullet = 1.5f;
 
@@ -58,8 +67,8 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override void SetDefaults()
         {
             SetGunDefaults(180, 18, ItemRarityID.Cyan, shootSpeed: 15f, knockBack: 4f);
-            Item.width = 70;
-            Item.height = 30;
+            Item.width = 78;
+            Item.height = 42;
         }
 
         protected override void ModifyBullet(Projectile bullet)

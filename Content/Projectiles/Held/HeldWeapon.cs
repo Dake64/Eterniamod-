@@ -10,6 +10,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 
 using Eternia.Content.Items;
+using Eternia.Content.Players;
 using Eternia.Content.Systems;
 
 namespace Eternia.Content.Projectiles.Held
@@ -26,6 +27,8 @@ namespace Eternia.Content.Projectiles.Held
     //     every client sees it); while a gesture of its own goes on (ShieldMove) that draws it.
     //   * a pair of FISTS stands on guard, one hand before the other, and they punch in turn; while a
     //     move of the body goes on (FistMove) that move draws them, and this stays out of sight.
+    //   * a PAIR of guns is held one in each hand, and each kicks and flashes on its own shot; a gun its
+    //     own move has taken (GunMovePlayer.TakeGun: thrown, twirled) is not drawn here either.
     //
     // ai[0] the weapon's item type; ai[1] how many BIG uses (right-click attacks) its owner has made
     // with it (MarkBig): every client sees the count rise and plays the big use once
@@ -153,16 +156,23 @@ namespace Eternia.Content.Projectiles.Held
             // a use began: the shot or the cast
             if (owner.itemAnimation > lastAnimation)
             {
-                kick = 1f;
+                bool quiet = held.HeldQuiet(owner);
+                kick = quiet ? 0f : 1f;
                 big = false;
 
-                if (held is IFistWeapon && (otherHand = !otherHand))
+                // (the owner's own client knows which button it was; the others see them take turns)
+                if (held.HeldPair && Projectile.owner == Main.myPlayer)
                 {
-                    otherKick = 1f;
+                    otherHand = owner.altFunctionUse != 2;
+                }
+
+                if ((held is IFistWeapon || held.HeldPair) && (otherHand = !otherHand))
+                {
+                    otherKick = kick;
                     kick = 0f;
                 }
 
-                flash = Flashes(held) ? FlashFrames * 2 : 0;
+                flash = Flashes(held) && !quiet ? FlashFrames * 2 : 0;
             }
 
             lastAnimation = owner.itemAnimation;
@@ -201,7 +211,7 @@ namespace Eternia.Content.Projectiles.Held
 
             // a fist's move of the body is going on: it poses and draws both hands; a shield's gesture
             // draws the shield, or it is not on the arm at all
-            hidden = held is IFistWeapon && FistMove.Poses(owner) || held.HeldShield && (ShieldMove.Takes(owner) || ShieldMove.Away(owner));
+            hidden = held is IFistWeapon && FistMove.Poses(owner) || held.HeldShield && (ShieldMove.Takes(owner) || ShieldMove.Away(owner)) || owner.GetModPlayer<GunMovePlayer>().GunTaken;
 
             if (hidden)
             {
@@ -215,6 +225,13 @@ namespace Eternia.Content.Projectiles.Held
             if (held.HeldTwoHanded)
             {
                 owner.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.ThreeQuarters, arm);
+            }
+
+            if (held.HeldPair)
+            {
+                float looks = owner.GetModPlayer<GunMovePlayer>().OtherAim ?? aim;
+                otherAt = owner.RotatedRelativePoint(owner.MountedCenter) + looks.ToRotationVector2() * (HandReach - otherKick * held.HeldKickback) + new Vector2(-4f * owner.direction, -5f * owner.gravDir);
+                owner.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, looks - owner.direction * otherKick * held.HeldRecoil - MathHelper.PiOver2);
             }
 
             // the other fist: a little higher and further back, until its turn to punch
@@ -325,6 +342,16 @@ namespace Eternia.Content.Projectiles.Held
             float recoil = Recoil(owner, held);
             Color light = Lighting.GetColor(owner.Center.ToTileCoordinates());
 
+            // the other gun of a pair, in the shade of the body
+            if (held.HeldPair)
+            {
+                Color shade = new Color((int)(light.R * 0.72f), (int)(light.G * 0.72f), (int)(light.B * 0.78f), light.A);
+                float turn = owner.GetModPlayer<GunMovePlayer>().OtherAim ?? Projectile.rotation;
+                bool flip = Math.Cos(turn) < 0.0;
+                Vector2 grip = flip ? new Vector2(held.HeldGrip.X, frame.Height - held.HeldGrip.Y) : held.HeldGrip;
+                WeaponGlow.Draw(item, otherAt - Main.screenPosition, shade, turn - (flip ? -1 : 1) * otherKick * held.HeldRecoil, grip, Projectile.scale, flip ? SpriteEffects.FlipVertically : SpriteEffects.None, (int)Projectile.ai[2] - 1);
+            }
+
             // (the hand that punches is drawn over the one that waits)
             if (held is IFistWeapon && otherKick <= kick)
             {
@@ -347,6 +374,11 @@ namespace Eternia.Content.Projectiles.Held
 
             Vector2 muzzle = Muzzle(owner, held) - Main.screenPosition;
             float aim = AimOf(owner);
+
+            if (held.HeldPair && otherKick > kick)
+            {
+                muzzle += otherAt - Projectile.Center;
+            }
 
             // the muzzle flash: three frames, brightest first, pointing down the barrel
             if (flash > 0)

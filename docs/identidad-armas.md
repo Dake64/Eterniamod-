@@ -241,7 +241,12 @@ derecho y las flechas llueven dentro; el Eternal Horizon se carga manteniendo. L
 | Celestial Horizon | Lluvia de flechas | Mantén apuntando al cielo: marcas una zona y cae una lluvia que sigue la marca. | Archer (Fate) |
 | Eternal Horizon | La línea del horizonte | El arco se agranda hasta ser de luz y un solo tiro parte la pantalla de lado a lado. | Quincy (Bleach) |
 
-### Armas de fuego (Gunslinger)
+### Armas de fuego (Gunslinger) — HECHAS (2026-12-24), sin jugar
+
+Cambios al programarlas: el Training Pistol reta a un duelo con reloj; la víbora del Rattler salta de su cesta y los
+colmillos van hacia ella; el Frost Sweeper levanta un muro de hielo que se puede romper de un tiro; el fantasma del
+Spectral Shredder permite cambiar de sitio con él; los cañones del Singularity se llaman y se hunden en uno. Las 17
+redibujadas: sus cuadros son lo que llevan dentro (balas, calor, tambor, tormenta, alma).
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

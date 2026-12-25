@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Globals;
+using Eternia.Content.Items;
 using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
@@ -226,7 +227,8 @@ namespace Eternia.Content.Players
 
         public override bool CanUseItem(Item item)
         {
-            if (IsActiveGunslinger() && item.useAmmo == AmmoID.Bullet)
+            // (a gun with nothing in it, and a right click that fires nothing, leave the silence as it was)
+            if (IsActiveGunslinger() && item.useAmmo == AmmoID.Bullet && (item.ModItem is not GunnerGun gun || gun.Ready(Player)) && !(item.ModItem is IHeldWeapon held && held.HeldQuiet(Player)))
             {
                 ShotCalm = ticksSinceFire >= CalmTicksNeeded;
                 ShotId++;

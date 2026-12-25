@@ -8,6 +8,27 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las 17 armas de fuego (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Gunslinger y balas.
+  - **Training Pistol**: clic derecho sobre un enemigo y disparar justo cuando el reloj se cierra. **Ojo:** decir si la
+    ventana es corta.
+  - **Scrap Pistol**: ocho balas; se lanza sola y vuelve. Clic derecho con balas dentro: la lanza antes.
+  - **Twin Derringer**: alternar izquierdo y derecho; los cañones se ponen al rojo.
+  - **Chatterbox**: pegado a un enemigo; luego Both Barrels (clic derecho), que sale el doble de rápido.
+  - **Rattler SMG**: clic derecho hacia un enemigo a menos de 12 bloques y seguir disparando a otro lado.
+  - **Hellfire Repeater**: clic derecho (la palanca) y disparar.
+  - **Mythril Ripper**: vaciarla; mientras gira el tambor, clic derecho en la parte brillante. Clic derecho cargada: todas.
+  - **Autoloader**: clic derecho apuntando al suelo, dos veces. **Ojo:** que no moleste en cuevas bajas.
+  - **Frost Sweeper**: clic derecho entre tú y el enemigo; luego disparar a través.
+  - **Chlorophyte Autogun**: clic derecho en el suelo; disparar desde lejos.
+  - **Spectral Shredder**: clic derecho, alejarse, y otra vez clic derecho. Que no meta al jugador en un muro.
+  - **Suppressor**: esperar casi un segundo sin disparar (el personaje se desvanece) y disparar.
+  - **Twin Vortex SMG**: clic derecho entre varios enemigos; dejarse pegar justo al empezar.
+  - **Storm Minigun**: disparar hasta ver el ojo y soltar. Que los rayos no molesten a la vista.
+  - **Vortex Ripper**: solo cambió su dibujo (los anillos se abren en estasis).
+  - **Singularity Barrage**: cinco segundos disparando y clic derecho.
+  - **Nullsteel Repeater** (cualquier Ranger): clic derecho a una pared, a un enemigo pequeño y a uno grande.
+  - **En multijugador:** duelo, víbora, muro, flor, fantasma (y el cambio de sitio), kata, tormenta, cañones y cable en
+    las dos pantallas; que el muro frene a los enemigos y a sus disparos en los dos.
 - **P1 · Los 19 arcos (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Archer y flechas.
   - **Training Bow**: mantener y soltar justo en el clic (la chapita salta). **Ojo:** decir si la ventana es corta.
   - **Hunter's Branch**: disparar corriendo y quieto; clic derecho en el suelo: salto hacia atrás con dos flechas.

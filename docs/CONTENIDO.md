@@ -154,7 +154,7 @@ abre ese archivo para saber cuál de las dos.
 | `LaserRifle` | Laser Rifle | EnergyWeapon | 43 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `MoltenLongbow` | Molten Longbow | ArcherBow | 24 | 20 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `MythrilPrecisionBow` | Mythril Precision Bow | ArcherBow | 25 | 16 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
-| `MythrilRipper` | Mythril Ripper | GunnerGun | 40 | 12 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
+| `MythrilRipper` | Mythril Ripper | GunnerGun | 66 | 12 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `NeutronLauncher` | Neutron Launcher | EnergyWeapon | 121 | 18 |  | Cyan | 12 SpectreBar, 8 AncientBattery, 10 PlasmaCore @ MythrilAnvil | Receta | hecho |
 | `NovaCannon` | Nova Cannon | EnergyWeapon | 81 | 16 |  | Yellow | 12 SpectreBar, 12 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `NullsteelRepeater` | Nullsteel Repeater | ModItem | 46 | 18 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
@@ -169,13 +169,13 @@ abre ese archivo para saber cuál de las dos.
 | `RailgunPrototype` | Railgun Prototype | ModItem | 55 | 42 |  | LightRed | 8 PlasmaCore, 12 EnergyCrystal, 12 DamagedCircuit @ Anvils | Receta | hecho |
 | `RattlerSMG` | Rattler SMG | GunnerGun | 5 | 8 |  | Blue | 14 IronBar (grupo), 10 Gel @ Anvils | Receta | hecho |
 | `ReveniteLongbow` | Revenite Longbow | ModItem | 19 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
-| `ScrapPistol` | Scrap Pistol | GunnerGun | 7 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta | hecho |
-| `SingularityBarrage` | Singularity Barrage | GunnerGun | 50 | 4 |  | Red | 18 LunarBar, 14 FragmentVortex @ LunarCraftingStation | Receta | hecho |
+| `ScrapPistol` | Scrap Pistol | GunnerGun | 9 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta; vía ThrownScrap | hecho |
+| `SingularityBarrage` | Singularity Barrage | GunnerGun | 43 | 4 |  | Red | 18 LunarBar, 14 FragmentVortex @ LunarCraftingStation | Receta | hecho |
 | `SingularityRifle` | Singularity Rifle | EnergyWeapon | 362 | 20 |  | Red | 14 LunarBar, 18 FragmentVortex, 10 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `SparkCarbine` | Spark Carbine | ModItem | 10 | 12 |  | Blue | 8 EnergeticFragment, 6 DamagedCircuit, 8 IronBar (grupo) @ Anvils | Receta | hecho |
-| `SpectralShredder` | Spectral Shredder | GunnerGun | 145 | 24 |  | Yellow | 14 SpectreBar @ MythrilAnvil | Receta | hecho |
+| `SpectralShredder` | Spectral Shredder | GunnerGun | 145 | 24 |  | Yellow | 14 SpectreBar @ MythrilAnvil | Receta; vía GhostGunner | hecho |
 | `StellarRailgun` | Stellar Railgun | EnergyWeapon | 443 | 34 |  | Purple | 18 LunarBar, 20 FragmentSolar, 12 AncientBattery @ LunarCraftingStation | Receta | hecho |
-| `StormMinigun` | Storm Minigun | GunnerGun | 24 | 4 |  | Yellow |  | vía GunnerObtentionGlobalNPC | hecho |
+| `StormMinigun` | Storm Minigun | GunnerGun | 25 | 4 |  | Yellow |  | vía GunnerObtentionGlobalNPC | hecho |
 | `Suppressor` | Suppressor | GunnerGun | 56 | 14 |  | Pink | 10 HallowedBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `TempleJudgement` | Temple Judgement | ArcherBow | 174 | 15 |  | Lime |  | drop Golem (ArcherObtentionGlobalNPC) 1/3 | hecho |
 | `TeslaCannon` | Tesla Cannon | EnergyWeapon | 44 | 9 |  | LightPurple | 12 HallowedBar, 14 EnergyCrystal, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
@@ -258,7 +258,7 @@ abre ese archivo para saber cuál de las dos.
 | `RageCleaver` | Rage Cleaver | SubclassLockedItem | 58 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `ResonantCrossbow` | Resonant Crossbow | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `TechWhip` | Tech Whip | SubclassLockedItem | 32 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `TrainingPistol` | Training Pistol | SubclassLockedItem | 30 | 18 |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
+| `TrainingPistol` | Training Pistol | SubclassLockedItem | 38 | 18 |  | LightRed |  | vía EternalNPC; vía PromotionRewardPlayer | hecho |
 
 ## Armas de jefe (2)
 

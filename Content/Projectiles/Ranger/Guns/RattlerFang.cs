@@ -1,3 +1,4 @@
+using System;
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -8,6 +9,8 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
 {
     // The Rattler SMG's own round (D-065): a snake's fang, dripping venom as it flies. It ends in a
     // splash of venom. Converts its ammo.
+    //
+    // ai[0] the foe the viper is on (index plus one; 0: none): it slithers there (D-077).
     public class RattlerFang : GunRound
     {
         private static readonly Color Venom = new(150, 230, 60);
@@ -17,6 +20,21 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
         protected override int Width => 1;
         protected override float Length => 46f;
         protected override float HaloOpacity => 0.15f;
+
+        public override void AI()
+        {
+            int i = (int)Projectile.ai[0] - 1;
+
+            if (i >= 0 && i < Main.maxNPCs && Main.npc[i].active)
+            {
+                float speed = Projectile.velocity.Length();
+                Vector2 to = (Main.npc[i].Center - Projectile.Center).SafeNormalize(Vector2.UnitX);
+                float sway = 0.5f * (float)Math.Sin(Projectile.timeLeft * 0.42f + Projectile.identity);
+                Projectile.velocity = Vector2.Lerp(Projectile.velocity.SafeNormalize(Vector2.UnitX), to.RotatedBy(sway), 0.16f).SafeNormalize(to) * speed;
+            }
+
+            base.AI();
+        }
 
         public override void Fly(Projectile p, int age, bool heavy, Color ammo)
         {

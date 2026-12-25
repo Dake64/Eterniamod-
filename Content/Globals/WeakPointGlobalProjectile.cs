@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Globals
 {
@@ -69,7 +70,9 @@ namespace Eternia.Content.Globals
 
             // A Gunslinger's gun shot.
             if (source is not EntitySource_ItemUse_WithAmmo use || use.Item == null || use.Item.useAmmo != AmmoID.Bullet ||
-                projectile.owner < 0 || projectile.owner >= Main.maxPlayers || !projectile.friendly)
+                projectile.owner < 0 || projectile.owner >= Main.maxPlayers || !projectile.friendly ||
+                // (what a gun does besides its bullets -- a viper, a ghost, a wall of ice -- is no shot, and takes no call)
+                projectile.ModProjectile is StaffSpell)
             {
                 return;
             }

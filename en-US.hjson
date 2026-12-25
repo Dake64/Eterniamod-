@@ -1743,7 +1743,7 @@ Mods: {
 				DisplayName: Scrap Pistol
 				Tooltip:
 					'''
-					Every fifth shot is a heavy round that hits 60% harder
+					A tin can, a pipe and a plank
 					Pistol: does a weak point's verb in full, and a calm shot (after half a second of silence) sees the point half again as big
 					'''
 			}
@@ -1861,7 +1861,7 @@ Mods: {
 				DisplayName: Storm Minigun
 				Tooltip:
 					'''
-					A true minigun: every eighth bullet is a thunder round that hits twice as hard
+					A true minigun: slow to turn, and then it does not stop
 					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
 					'''
 			}
@@ -1870,7 +1870,7 @@ Mods: {
 				DisplayName: Singularity Barrage
 				Tooltip:
 					'''
-					The endgame minigun: every twentieth bullet collapses, bursting on its target and everything within 5 tiles for three times its damage
+					The endgame minigun: there is a black hole in it
 					Suppression: does half of a weak point's verb; Dead Eye's called shot does it in full
 					'''
 			}

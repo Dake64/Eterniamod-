@@ -107,7 +107,13 @@ if ((Src "Content\Players\HeldItemOnBackLayer.cs") -notmatch 'item\.noUseGraphic
 $alts = @{ Chatterbox = $sample.Chatterbox; ElementalSageScepter = $sample.ElementalSageScepter; ThornLash = $sample.ThornLash }
 foreach ($n in $alts.Keys) {
     $c = Src "$($alts[$n]).cs"
-    foreach ($pin in @('public override bool AltFunctionUse(Player player) => true;', 'ItemsThatAllowRepeatedRightClick[Type] = true;', 'public override float UseSpeedMultiplier(Player player)')) {
+    $pins = @('public override bool AltFunctionUse(Player player) => true;', 'ItemsThatAllowRepeatedRightClick[Type] = true;', 'public override float UseSpeedMultiplier(Player player)')
+    # a gun of the Gunslinger's asks through GunnerGun (SecondUse), as its bows and its spells do (D-077)
+    if ($n -eq 'Chatterbox') {
+        if ((Src "Content\Items\Weapons\Ranger\GunnerGun.cs") -notmatch 'sealed override bool AltFunctionUse\(Player player\) => SecondUse\(player\);[\s\S]*ItemsThatAllowRepeatedRightClick\[Type\] = true;') { throw "GunnerGun gives every gun its right button (SecondUse)." }
+        $pins = @('protected override bool SecondUse(Player player) => true;', 'public override bool SecondShoots => true;', $pins[2])
+    }
+    foreach ($pin in $pins) {
         if (-not $c.Contains($pin)) { throw "$n's right-click attack lost '$pin'." }
     }
 }

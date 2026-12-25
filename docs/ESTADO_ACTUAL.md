@@ -244,8 +244,16 @@ estaca, los halcones, el viento, la colmena, el devorador, los hilos de sangre, 
 respiros, el mismo punto, el bloque de hielo, las raíces, soles y lunas, los pilares, los dos dragones, la carta de
 estrellas y el corte del horizonte; los diecinueve redibujados tensándose. Código: `Projectiles/Ranger/BowMoves/` y
 `ArcherBow.Gesture/SecondUse/OnArrowGround`. Bajan el Jungle Stinger (8 a 7) y el Frostpiercer (32 a 26). Compila y
-pasan las 224 pruebas; vistos en el banco, no en el juego ni en multijugador. **Siguiente familia: armas de fuego
-(16)**, luego prototipos tecnológicos, armas de energía, látigos e invocaciones.
+pasan las 224 pruebas; vistos en el banco, no en el juego ni en multijugador.
+
+**Las 17 armas de fuego (2026-12-24, D-077 y D-078), SIN JUGAR:** el duelo, la pistola que se lanza, una derringer por
+mano, la víbora, la bestia que muerde, la palanca, seis balas contadas, el salto de escopeta, el muro de hielo, la
+flor, el fantasma, la sombra, la kata, la tormenta con ojo, los cañones en el aire y el cable; las diecisiete
+redibujadas y sus cuadros son lo que llevan dentro. Código: `Projectiles/Ranger/GunMoves/`, `GunMovePlayer` y
+`GunnerGun.Gesture/SecondUse/Ready`. Cambian de daño la Scrap (7 a 9), el Mythril (40 a 66, seis balas), la Training
+Pistol (30 a 38), la Storm (24 a 25) y la Singularity (50 a 43). Compila y pasan las 225 pruebas; vistas en el banco,
+no en el juego ni en multijugador. **Siguiente familia: prototipos tecnológicos (9)**, luego armas de energía, látigos
+e invocaciones.
 
 Lo siguiente, **en el orden del dueño (2026-12-24)**: "si haz comit a todo y termina todas las armas, no me
 preguntes" → bastones, magia, arcos, armas de fuego, prototipos, energía, látigos y criaturas, con un commit

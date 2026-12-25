@@ -45,22 +45,22 @@ namespace Eternia.Content.Systems
             ("SoulforgedGreatsaber", 4, 8),  // the cells fill, one a frame (its shots)
 
             // tools/gen_guns.ps1 -- the Gunslinger
-            ("ScrapPistol", 4, 10),          // the loose wire sways
-            ("TwinDerringer", 4, 7),         // a glint runs each barrel in turn
-            ("RattlerSMG", 4, 8),            // the rattle shakes, venom drips from the fang
-            ("Chatterbox", 4, 6),            // the jaw chatters
-            ("Autoloader", 4, 7),            // the drum turns a shell to the chamber
-            ("MythrilRipper", 4, 8),         // the sight's lens breathes
-            ("Suppressor", 4, 8),            // the laser diode pulses and throws its beam
-            ("HellfireRepeater", 4, 7),      // lava runs the crack, flames lick the barrel
-            ("FrostSweeper", 4, 8),          // the muzzle's cold light glows, frost sparkles
-            ("ChlorophyteAutogun", 4, 9),    // the spore bulb breathes and lets a spore go
-            ("SpectralShredder", 4, 8),      // the soul flickers in its lantern, the cloth waves
-            ("VortexRipper", 4, 6),          // light turns round the four rings
-            ("TwinVortexSMG", 4, 7),         // the two cells light and fire in turn
-            ("StormMinigun", 4, 6),          // lightning crackles round the barrels
-            ("SingularityBarrage", 4, 6),    // the black hole's disc turns
-            ("TrainingPistol", 4, 10),       // the cylinder turns
+            ("ScrapPistol", 5, 10),          // in hand, a STATE: its rounds two by two, and then it falls apart
+            ("TwinDerringer", 4, 7),         // in hand, a STATE: how hot the two of them are in turn
+            ("RattlerSMG", 4, 8),            // the rattle shakes; the last is the basket with nobody in it
+            ("Chatterbox", 4, 6),            // in hand, a STATE: shut, hungry, firing, fed
+            ("Autoloader", 4, 7),            // the drum turns a shell a shot; the last is off the ground
+            ("MythrilRipper", 4, 8),         // in hand, a STATE: the cylinder turned, swung out, shining
+            ("Suppressor", 4, 8),            // the slide back, a case out; the last two are the shadow shot
+            ("HellfireRepeater", 4, 7),      // two frames cold, two with the coal in the chamber
+            ("FrostSweeper", 4, 8),          // in hand, a STATE: the ice it has grown since its last blast
+            ("ChlorophyteAutogun", 4, 9),    // the bud breathes; the last is its calyx, planted
+            ("SpectralShredder", 4, 8),      // the soul flickers in its lantern; the last is dark (it is out)
+            ("VortexRipper", 4, 6),          // the rings turn; then stand wide (stasis); then full
+            ("TwinVortexSMG", 4, 7),         // the helix turns a quarter a shot
+            ("StormMinigun", 4, 6),          // the six barrels go round, a step a shot
+            ("SingularityBarrage", 4, 6),    // the black hole's disc turns, a step a shot
+            ("TrainingPistol", 4, 10),       // the cylinder turns a chamber a shot; the last is the duel
 
             // tools/gen_guns.ps1 -- the Ranger's lab prototypes
             ("CoilPistol", 4, 7),            // current runs coil to coil
@@ -116,7 +116,7 @@ namespace Eternia.Content.Systems
             ("DragonboneBow", 5, 9),         // drawn: the skull opens its jaws
             ("CelestialHorizon", 5, 9),      // drawn: the four stars come out
             ("EternalHorizon", 5, 10),       // drawn: the sun comes up over the line
-            ("NullsteelRepeater", 4, 8),     // a bolt slides into the groove, the void burns
+            ("NullsteelRepeater", 4, 8),     // in hand, a STATE: its string, and its cable out
             ("Longbow", 5, 12),              // drawn: a silk band goes white with every breath
             ("ResonantCrossbow", 4, 8),      // the tuning fork rings, a note rises
 

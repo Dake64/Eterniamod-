@@ -17,6 +17,26 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Las 17 armas de fuego: cada una pelea a su manera y se ve de verdad (D-077 y D-078)
+
+Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Los arcos, en `1c4a1ae`.
+
+- **El gesto** (`GunnerGun.Gesture`, `SecondUse` para el clic derecho, `Ready` para el arma vacía o fuera de la mano):
+  19 archivos nuevos en `Projectiles/Ranger/GunMoves` sobre `GunSpell`, y `GunMovePlayer` (la sombra, el ritmo, los
+  saltos y el esquive de la kata). Nada de eso cuenta como disparo: los puntos débiles y Dead Eye no lo leen.
+- **Dos en las manos:** `IHeldWeapon.HeldPair` dibuja la segunda arma (Twin Derringer, Twin Vortex).
+- **Textos:** `GunSignatures` dice qué hace cada botón con los números del código.
+- **Dibujo** (`GunslingerGuns.js`, `Chatterbox.js` y la Nullsteel en `RangerBows.js`): los cuadros son lo que el arma
+  lleva dentro. La Scrap se deshace con cada par de balas, la bestia del Chatterbox tiene hambre o los carrillos
+  llenos, el tambor del Mythril se abre y brilla, el farol del Spectral se queda a oscuras cuando sale el fantasma.
+- **Balance** (`GunDpsSourceSmokeTest`, leído del código): con el gatillo, de 0,86 a 0,99 veces la vanilla de su etapa;
+  jugada como pide, de 1,09 a 1,53 (tope 1,7). Daño: Scrap 7 → 9, Mythril 40 → 66 (ahora tiene seis balas y recarga),
+  Training Pistol 30 → 38, Storm 24 → 25, Singularity 50 → 43 (los cañones ponen el resto).
+- **Pruebas:** nueva `GunMovesSourceSmokeTest`. Cambió la regla y por eso la prueba en `GunDps` (mide también jugada),
+  `GunRounds` (el colmillo del Rattler sigue a la víbora) y `HeldWeapons` (el clic derecho va por `GunnerGun`).
+- Verificación: compila y pasan las 225 pruebas; vistas en el banco. **No vistas dentro del juego ni en
+  multijugador.** Las guías del Gunslinger esperan a la 0.12.
+
 ## 2026-12-24 - Los 19 arcos: cada uno dispara a su manera y se tensa de verdad (D-077 y D-078)
 
 Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Las malditas, en `de1874d`.

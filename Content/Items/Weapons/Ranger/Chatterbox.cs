@@ -6,15 +6,19 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+using Eternia.Content.Items.Weapons.Magic;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 using Eternia.Content.Projectiles.Held;
+using Eternia.Content.Projectiles.Mage;
+using Eternia.Content.Projectiles.Ranger.GunMoves;
 using Eternia.Content.Projectiles.Ranger.Guns;
 
 namespace Eternia.Content.Items.Weapons.Ranger
-{    // SHOTGUN, the evil biomes (gold and Illegal Gun Parts). A sawn-off scattergun that barks: four
+{
+    // SHOTGUN, the evil biomes (gold and Illegal Gun Parts). A sawn-off scattergun that barks: four
     // pellets, and within six tiles every pellet hits 20% harder. 0.95x the Boomstick, the bonus
     // counted in full -- a scattergun is fired up close (GunDps).
     //
@@ -22,6 +26,9 @@ namespace Eternia.Content.Items.Weapons.Ranger
     // both hands on every shot and its jaws flash. RIGHT CLICK, BOTH BARRELS: eight pellets in a
     // tighter cone, half as often -- the same damage a second as the left click (8 pellets each 2
     // use times = 4 each 1), heavier knockback, and the blast throws its owner back.
+    //
+    // IT BITES (D-077, 2026-12-24): a foe at its very mouth is bitten as it fires (GunMoves.JawBite), and what it
+    // chewed is a shell: the next Both Barrels takes half the time. 1.3x the Boomstick for who dares.
     public class Chatterbox : GunnerGun, IHeldWeapon
     {
         // Its own round (D-065); it keeps the ammo's effect: the ammo's bullet wears it.
@@ -34,7 +41,20 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public const int BothBarrelsPellets = 8;
         public const float BothBarrelsSpeed = 0.5f;
 
+        // The bite: how near, its share of a pellet, and the ticks before it is hungry again.
+        public const float BiteReach = 58f;
+        public const float BiteShare = 2f;
+        public const int BiteRest = 150;
+
         private bool bothBarrels;
+        private bool fed;
+        private uint hungry;
+
+        // It bit something: there is a shell in the chamber. On the shooter's client.
+        public void Fed() => fed = true;
+
+        // Its frames are its mouth (D-078): shut, baring its teeth, open when it is hungry and somebody is near, chewing.
+        public override int HeldFrame(Player player) => fed ? 3 : player.itemAnimation > player.itemAnimationMax * 2 / 3 ? 2 : Main.GameUpdateCount >= hungry ? 1 : 0;
 
         protected override int BulletsPerShot => 4;
         protected override float SpreadDegrees => bothBarrels ? 8f : 12f;
@@ -43,28 +63,39 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override GunFamily Family => GunFamily.Shotgun;
 
         // the hand on the wrist of the stock, the shots from the beast's jaws (texture pixels)
-        public override Vector2 HeldGrip => new Vector2(11f, 17f);
-        public override Vector2 HeldMuzzle => new Vector2(48f, 11f);
+        public override Vector2 HeldGrip => new Vector2(11f, 23f);
+        public override Vector2 HeldMuzzle => new Vector2(58f, 15f);
         public override float HeldRecoil => 0.35f;
         public override float HeldKickback => 6f;
         public override bool HeldTwoHanded => true;
 
-        public override void SetStaticDefaults()
-        {
-            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
-        }
-
         public override void SetDefaults()
         {
             SetGunDefaults(9, 45, ItemRarityID.Green, shootSpeed: 10f, knockBack: 3.5f);
-            Item.width = 52;
-            Item.height = 28;
-            Item.UseSound = SoundID.Item36 with { Volume = 0.8f, PitchVariance = 0.12f };
+            Item.width = 60;
+            Item.height = 38;
         }
 
-        public override bool AltFunctionUse(Player player) => true;
+        protected override SoundStyle FireSound => SoundID.Item36 with { Volume = 0.8f, PitchVariance = 0.12f };
 
-        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 ? BothBarrelsSpeed : 1f;
+        protected override bool SecondUse(Player player) => true;
+
+        public override bool SecondShoots => true;
+
+        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 && !fed ? BothBarrelsSpeed : 1f;
+
+        protected override bool Gesture(in StaffCast cast, int type)
+        {
+            Vector2 mouth = cast.Player.MountedCenter + cast.Aim * 40f;
+
+            if (Main.GameUpdateCount >= hungry && StaffSpell.NearestTo(mouth, BiteReach - 24f) != null)
+            {
+                hungry = Main.GameUpdateCount + BiteRest;
+                cast.Cast<JawBite>(mouth, cast.Aim, BiteShare);
+            }
+
+            return false;
+        }
 
         // The shots leave the jaws, not the chest (unless the barrel is in a wall).
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
@@ -80,6 +111,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
         {
             bothBarrels = player.altFunctionUse == 2;
+            fed &= !bothBarrels;
 
             if (bothBarrels)
             {

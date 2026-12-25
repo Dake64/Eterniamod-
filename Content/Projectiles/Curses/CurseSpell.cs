@@ -53,12 +53,5 @@ namespace Eternia.Content.Projectiles.Curses
 
             return made >= 0 && made < Main.maxProjectiles ? Main.projectile[made] : null;
         }
-
-        // A foe by its place in the list plus one, as a curse carries it (0: none); null when it is gone.
-        protected static NPC FoeOf(float index)
-        {
-            int i = (int)index - 1;
-            return i >= 0 && i < Main.maxNPCs && Main.npc[i].active && !Main.npc[i].dontTakeDamage ? Main.npc[i] : null;
-        }
     }
 }

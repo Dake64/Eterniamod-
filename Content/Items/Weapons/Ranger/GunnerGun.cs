@@ -1,11 +1,14 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Globals;
+using Eternia.Content.Items.Weapons.Magic;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Ranger.Guns;
 
@@ -62,7 +65,7 @@ namespace Eternia.Content.Items.Weapons.Ranger
             Item.knockBack = knockBack;
             Item.rare = rare;
             Item.value = Item.sellPrice(silver: damage);
-            Item.UseSound = SoundID.Item11;
+            Item.UseSound = FireSound;
             Item.autoReuse = true;
             Item.useAmmo = AmmoID.Bullet;
             Item.shoot = ProjectileID.PurificationPowder; // replaced by the ammo's projectile
@@ -76,17 +79,16 @@ namespace Eternia.Content.Items.Weapons.Ranger
         // The pellets of this shot (the Autoloader's every third blast carries two more).
         protected virtual int PelletsFor(int shot) => BulletsPerShot;
 
-        // This shot's damage multiplier (the Scrap Pistol's heavy round).
+        // This shot's damage multiplier.
         protected virtual float DamageFor(int shot) => 1f;
 
-        // Does this shot carry the gun's special round (the Storm Minigun's thunder, the
-        // Singularity's collapse)? Its bullets are tagged, and the hit hooks read the tag.
+        // Does this shot carry the gun's special round? Its bullets are tagged, and the hit hooks read the tag.
         protected virtual bool SpecialFor(int shot) => false;
 
         // A bullet as it leaves the barrel (the Twin Vortex's pierce, the Spectral Shredder's phase).
         protected virtual void ModifyBullet(Projectile bullet) { }
 
-        // Before a bullet's hit lands (the Chatterbox's point blank, the thunder round).
+        // Before a bullet's hit lands (the Chatterbox's point blank).
         public virtual void ModifyBulletHit(Projectile bullet, NPC target, Player player, ref NPC.HitModifiers modifiers) { }
 
         // A Gunslinger's bullet of this gun did a weak point's verb (the owner's client).
@@ -94,6 +96,53 @@ namespace Eternia.Content.Items.Weapons.Ranger
 
         // The weak points look this much bigger to this gun's bullets (the Mythril Ripper's sight).
         public virtual float SpotRadiusBonus => 0f;
+
+        // --- ITS OWN WAY TO FIGHT (D-077, 2026-12-24) -------------------------------------------------
+        // True when the gun has done this its own way in place of firing (what it sends is in
+        // Projectiles/Ranger/GunMoves). On the shooter's client; the bullet is already paid.
+        protected virtual bool Gesture(in StaffCast cast, int type) => false;
+
+        // THE RIGHT BUTTON: can it be pressed now, how much of a use it takes, and does it fire (and spend
+        // a bullet)? One that does not is quiet: no shot is heard, and no flash is seen.
+        protected virtual bool SecondUse(Player player) => false;
+
+        protected virtual float SecondUsePace => 1f;
+
+        public virtual bool SecondShoots => false;
+
+        // Is it in the hand, and loaded? (A cylinder being filled is not, nor a gun just thrown.)
+        public virtual bool Ready(Player player) => true;
+
+        protected virtual SoundStyle FireSound => SoundID.Item11;
+
+        private bool Quiet(Player player) => player.altFunctionUse == 2 && !SecondShoots;
+
+        public sealed override bool AltFunctionUse(Player player) => SecondUse(player);
+
+        public sealed override bool CanUseItem(Player player)
+        {
+            if (!Ready(player))
+            {
+                return false;
+            }
+
+            Item.UseSound = Quiet(player) ? null : FireSound;
+            return true;
+        }
+
+        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 ? 1f / SecondUsePace : 1f;
+
+        public override bool CanConsumeAmmo(Item ammo, Player player) => !Quiet(player);
+
+        public override void SetStaticDefaults() => ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+
+        public virtual bool HeldQuiet(Player player) => Quiet(player);
+
+        // The frame it shows in the hand (D-078): what it holds -- rounds, a coal, a cloud. -1: its animation's.
+        public virtual int HeldFrame(Player player) => -1;
+
+        // What it does, with the numbers the code uses (GunSignatures).
+        public override void ModifyTooltips(List<TooltipLine> tooltips) => GunSignatures.AddLines(Mod, tooltips, Name);
 
         public override bool Shoot(
             Player player,
@@ -104,49 +153,70 @@ namespace Eternia.Content.Items.Weapons.Ranger
             int damage,
             float knockback)
         {
-            shotCount++;
-
-            int pellets = PelletsFor(shotCount);
-            int shotDamage = (int)System.Math.Round(damage * DamageFor(shotCount));
-            bool special = SpecialFor(shotCount);
-
-            // Its own round (D-065); the heavy round (the special one, or one that hits harder) is
-            // drawn bigger -- on the round itself (ai[2]) or on the ammo's bullet wearing it.
+            // Its own round (D-065), or the ammo's bullet wearing it.
             if (ConvertsAmmo)
             {
                 type = Round;
             }
 
-            bool heavy = special || DamageFor(shotCount) > 1f;
+            var cast = new StaffCast(player, source, position, velocity, damage, knockback);
+
+            if (!Gesture(cast, type) && !Quiet(player))
+            {
+                Volley(cast, type);
+            }
+
+            return false;
+        }
+
+        // One shot, with all its pellets.
+        protected void Volley(in StaffCast cast, int type)
+        {
+            shotCount++;
+
+            int pellets = PelletsFor(shotCount);
 
             for (int i = 0; i < pellets; i++)
             {
                 Vector2 v = SpreadDegrees > 0f || pellets > 1
-                    ? velocity.RotatedByRandom(MathHelper.ToRadians(SpreadDegrees))
-                    : velocity;
+                    ? cast.Velocity.RotatedByRandom(MathHelper.ToRadians(SpreadDegrees))
+                    : cast.Velocity;
 
-                int p = Projectile.NewProjectile(
-                    source, position, v, type, shotDamage, knockback, player.whoAmI,
-                    0f, 0f, heavy && ConvertsAmmo ? 1f : 0f);
+                Fire(cast, type, v, DamageFor(shotCount), SpecialFor(shotCount));
+            }
+        }
 
-                if (p < 0 || p >= Main.maxProjectiles)
-                {
-                    continue;
-                }
+        // One bullet, a share of the blow. The heavy round (the special one, or one that hits harder) is
+        // drawn bigger -- on the round itself (ai[2]) or on the ammo's bullet wearing it. On the shooter's client.
+        protected Projectile Fire(in StaffCast cast, int type, Vector2 velocity, float share = 1f, bool special = false, Vector2? from = null)
+        {
+            bool heavy = special || share > 1f;
+            int p = Projectile.NewProjectile(
+                cast.Source, from ?? cast.From, velocity, type, System.Math.Max(1, (int)System.Math.Round(cast.Damage * share)), cast.Knockback, cast.Player.whoAmI,
+                0f, 0f, heavy && ConvertsAmmo ? 1f : 0f);
 
-                var tag = Main.projectile[p].GetGlobalProjectile<GunnerGunGlobalProjectile>();
-                tag.gunType = Type;
-                tag.Special = special;
-
-                if (heavy && !ConvertsAmmo)
-                {
-                    GunRoundLook.MarkHeavy(Main.projectile[p]);
-                }
-
-                ModifyBullet(Main.projectile[p]);
+            if (p < 0 || p >= Main.maxProjectiles)
+            {
+                return null;
             }
 
-            return false;
+            var tag = Main.projectile[p].GetGlobalProjectile<GunnerGunGlobalProjectile>();
+            tag.gunType = Type;
+            tag.Special = special;
+
+            // (Dead Eye's called shot is a blow of its own: what the gun adds does not go on top)
+            if (share > 1f && Main.projectile[p].GetGlobalProjectile<WeakPointGlobalProjectile>().Called)
+            {
+                Main.projectile[p].damage = cast.Damage;
+            }
+
+            if (heavy && !ConvertsAmmo)
+            {
+                GunRoundLook.MarkHeavy(Main.projectile[p]);
+            }
+
+            ModifyBullet(Main.projectile[p]);
+            return Main.projectile[p];
         }
 
         public virtual void OnBulletHit(
