@@ -8,6 +8,20 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 9 prototipos del laboratorio (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con cualquier
+  Ranger y balas, antes del Muro.
+  - **Coil Pistol**: clic derecho hacia arriba y disparar a la moneda; luego con dos y tres. **Ojo:** decir si es
+    difícil darle.
+  - **Spark Carbine**: correr hasta llenarla y disparar a dos enemigos juntos; llena, clic derecho.
+  - **Electromagnetic Rifle**: disparar a un enemigo, clic derecho, disparar a otro. Que se arrastren y choquen.
+  - **Tesla Repeater**: dejar una bobina en una esquina y disparar cerca de ella, con el enemigo detrás del muro.
+  - **Pulse Launcher**: llenar un paso de cargas y clic derecho cuando pase alguien.
+  - **Experimental Plasma Shotgun**: tres clics derechos y disparar pegado; que el empujón no moleste.
+  - **Experimental Photon Rifle**: en una cueva cerrada, disparar a las paredes y clic derecho.
+  - **Railgun Prototype**: clic derecho en el suelo, esperar a que las líneas se junten y disparar a varios en fila.
+  - **Unstable Plasma Cannon**: mantener y soltar en el rojo; y pasarse una vez (quita 20 % de vida).
+  - **En multijugador:** monedas, polos, bobinas, cargas e hilos en las dos pantallas; que los polos arrastren igual en
+    los dos y que el estallido solo le quite vida a quien llevaba el cañón.
 - **P1 · Las 17 armas de fuego (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Gunslinger y balas.
   - **Training Pistol**: clic derecho sobre un enemigo y disparar justo cuando el reloj se cierra. **Ojo:** decir si la
     ventana es corta.

@@ -1393,47 +1393,83 @@ Mods: {
 
 			CoilPistol: {
 				DisplayName: Coil Pistol
-				Tooltip: Early prototype. Uses bullets, no Temperature.
+				Tooltip:
+					'''
+					Fires a slug down three coils
+					Early prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			SparkCarbine: {
 				DisplayName: Spark Carbine
-				Tooltip: Early prototype. Light and fast. No Temperature.
+				Tooltip:
+					'''
+					Light and fast, and it likes to be on the move
+					Early prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			ElectromagneticRifle: {
 				DisplayName: Electromagnetic Rifle
-				Tooltip: Early prototype. Hard-hitting, very fast shots. No Temperature.
+				Tooltip:
+					'''
+					Fires very fast darts, all of one pole
+					Early prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			ExperimentalPlasmaShotgun: {
 				DisplayName: Experimental Plasma Shotgun
-				Tooltip: Mid prototype. Fires a spread of bullets. No Temperature.
+				Tooltip:
+					'''
+					Fires five blobs of plasma
+					Mid prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			TeslaRepeater: {
 				DisplayName: Tesla Repeater
-				Tooltip: Mid prototype. Rapid-fire. No Temperature.
+				Tooltip:
+					'''
+					A quick stream of charged beads
+					Mid prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			PulseLauncher: {
 				DisplayName: Pulse Launcher
-				Tooltip: Mid prototype. Lobs two energized rounds per shot. No Temperature.
+				Tooltip:
+					'''
+					Lobs charges that wait for your signal
+					Mid prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			UnstablePlasmaCannon: {
 				DisplayName: Unstable Plasma Cannon
-				Tooltip: Late prototype. Slow, heavy, big knockback. No Temperature.
+				Tooltip:
+					'''
+					Slow and heavy, and not finished
+					Late prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			ExperimentalPhotonRifle: {
 				DisplayName: Experimental Photon Rifle
-				Tooltip: Late prototype. Fast, accurate photon shots. No Temperature.
+				Tooltip:
+					'''
+					Quick, straight beads of light
+					Late prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			RailgunPrototype: {
 				DisplayName: Railgun Prototype
-				Tooltip: Late prototype. Slow, brutal precision shots. No Temperature.
+				Tooltip:
+					'''
+					Slow, brutal and exact
+					Late prototype: bullets go in, and no heat gathers in it
+					'''
 			}
 
 			LaserRifle: {

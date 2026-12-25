@@ -17,6 +17,22 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Los 9 prototipos del laboratorio: cada uno pelea a su manera y se ve de verdad (D-077 y D-078)
+
+Con el mismo permiso. Las armas de fuego, en `76b8d58`; los prototipos, en `ed02b40` y el commit siguiente.
+
+- **Base nueva:** `PrototypeGun` (un `GunnerGun` que siempre convierte su munición). Lo que cada uno deja en el mundo
+  está en `Projectiles/Ranger/LabMoves` (13 archivos sobre `GunSpell`, `LabRay` y `HeldSpell`); lo que hace lo dice
+  `LabSignatures` con los números del código.
+- **Dibujo** (`LabGuns.js`): los 9 redibujados; sus cuadros son su estado.
+- **Balance** (`LabDpsSourceSmokeTest`, nueva; nunca se habían medido e iban de 0,65 a 1,1 veces): con el gatillo, de 0,86
+  a 0,96 veces la Minishark (los 3 primeros) o la Phoenix Blaster (los demás); jugados como piden, hasta 1,66 (tope 1,7).
+  Daño: Coil 13 → 20, Spark 10 → 11, Electromagnetic 24 → 38, Tesla 14 → 15, Pulse 19 → 12 (más su explosión), Plasma
+  Shotgun 10 → 9, Photon 26 → 28, Railgun 55 cada 42 → 78 cada 36, Cannon 34 → 68.
+- **Pruebas:** nuevas `LabDps` y `LabMoves`. Cambió la regla y por eso la prueba en `GunRounds` (los prototipos son
+  `PrototypeGun`; la luz del Photon rebota), `GunMoves` y `HeldWeapons` (conocen la base nueva).
+- Verificación: compila y pasan las 227 pruebas; vistos en el banco. **No vistos dentro del juego ni en multijugador.**
+
 ## 2026-12-24 - Las 17 armas de fuego: cada una pelea a su manera y se ve de verdad (D-077 y D-078)
 
 Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Los arcos, en `1c4a1ae`.

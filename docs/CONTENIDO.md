@@ -132,16 +132,16 @@ abre ese archivo para saber cuál de las dos.
 | `Chatterbox` | Chatterbox | GunnerGun | 9 | 45 |  | Green | 12 EterniaGold (grupo), 1 IllegalGunParts @ Anvils | Receta | hecho |
 | `ChlorophyteAutogun` | Chlorophyte Autogun | GunnerGun | 86 | 20 |  | Lime | 16 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
 | `ChlorophyteSniperBow` | Chlorophyte Sniper Bow | ArcherBow | 58 | 13 |  | Lime | 14 ChlorophyteBar @ MythrilAnvil | Receta | hecho |
-| `CoilPistol` | Coil Pistol | ModItem | 13 | 18 |  | Blue | 8 EnergeticFragment, 5 DamagedCircuit, 10 IronBar (grupo) @ Anvils | Receta | hecho |
+| `CoilPistol` | Coil Pistol | PrototypeGun | 20 | 18 |  | Blue | 8 EnergeticFragment, 5 DamagedCircuit, 10 IronBar (grupo) @ Anvils | Receta | hecho |
 | `CorruptHunter` | Corrupt Hunter | ArcherBow | 15 | 18 |  | LightRed | 12 DemoniteBar, 8 ShadowScale @ Anvils | Receta | hecho |
 | `CrimsonHunter` | Crimson Hunter | ArcherBow | 15 | 18 |  | LightRed | 12 CrimtaneBar, 8 TissueSample @ Anvils | Receta | hecho |
 | `DragonboneBow` | Dragonbone Bow | ArcherBow | 107 | 15 |  | Yellow |  | drop DukeFishron (ArcherObtentionGlobalNPC) 1/4 | hecho |
 | `EclipseRecurve` | Eclipse Recurve | ArcherBow | 145 | 13 |  | Yellow |  | drop Mothron (ArcherObtentionGlobalNPC) 1/5 | hecho |
-| `ElectromagneticRifle` | Electromagnetic Rifle | ModItem | 24 | 26 |  | Green | 12 EnergeticFragment, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
+| `ElectromagneticRifle` | Electromagnetic Rifle | PrototypeGun | 38 | 26 |  | Green | 12 EnergeticFragment, 6 EnergyCrystal, 10 DamagedCircuit @ Anvils | Receta | hecho |
 | `EternalHorizon` | Eternal Horizon | ArcherBow | 147 | 14 |  | Red | 16 LunarBar, 10 FragmentSolar, 10 FragmentStardust @ LunarCraftingStation | Receta | hecho |
 | `EterniaReactorCannon` | Eternia Reactor Cannon | EnergyWeapon | 117 | 12 |  | Purple | 18 LunarBar, 20 FragmentStardust, 15 AncientBattery @ LunarCraftingStation | Receta; drop MoonLordCore (EnergyDropsGlobalNPC) 1/9 | hecho |
-| `ExperimentalPhotonRifle` | Experimental Photon Rifle | ModItem | 26 | 15 |  | LightRed | 14 EnergyCrystal, 5 PlasmaCore @ Anvils | Receta | hecho |
-| `ExperimentalPlasmaShotgun` | Experimental Plasma Shotgun | ModItem | 10 | 34 |  | Orange | 15 EnergeticFragment, 6 PlasmaCore, 10 EnergyCrystal @ Anvils | Receta | hecho |
+| `ExperimentalPhotonRifle` | Experimental Photon Rifle | PrototypeGun | 28 | 15 |  | LightRed | 14 EnergyCrystal, 5 PlasmaCore @ Anvils | Receta | hecho |
+| `ExperimentalPlasmaShotgun` | Experimental Plasma Shotgun | PrototypeGun | 9 | 34 |  | Orange | 15 EnergeticFragment, 6 PlasmaCore, 10 EnergyCrystal @ Anvils | Receta | hecho |
 | `FalconBow` | Falcon Bow | ArcherBow | 10 | 24 |  | Green | 8 EterniaEvilBar (grupo), 10 Wood @ Anvils | Receta | hecho |
 | `Frostpiercer` | Frostpiercer | ArcherBow | 26 | 16 |  | Pink |  | drop IceMimic (ArcherObtentionGlobalNPC) 1/3 | hecho |
 | `FrostSweeper` | Frost Sweeper | GunnerGun | 18 | 36 |  | Lime | 10 HallowedBar, 8 SoulofMight, 30 IceBlock @ MythrilAnvil | Receta | hecho |
@@ -162,28 +162,28 @@ abre ese archivo para saber cuál de las dos.
 | `PlasmaCarbine` | Plasma Carbine | EnergyWeapon | 30 | 7 |  | LightRed | 8 EterniaMythril (grupo), 12 EnergyCrystal @ MythrilAnvil | Receta | hecho |
 | `PlasmaShotgun` | Plasma Shotgun | EnergyWeapon | 21 | 26 |  | LightPurple | 12 EterniaAdamantite (grupo), 8 PlasmaCore, 8 SoulofMight @ MythrilAnvil | Receta | hecho |
 | `PulseAccelerator` | Pulse Accelerator | EnergyWeapon | 25 | 6 |  | Lime | 12 ChlorophyteBar, 16 EnergyCrystal, 6 SoulofFright @ MythrilAnvil | Receta | hecho |
-| `PulseLauncher` | Pulse Launcher | ModItem | 19 | 25 |  | Orange | 12 EnergeticFragment, 8 EnergyCrystal, 3 PlasmaCore @ Anvils | Receta | hecho |
+| `PulseLauncher` | Pulse Launcher | PrototypeGun | 12 | 25 |  | Orange | 12 EnergeticFragment, 8 EnergyCrystal, 3 PlasmaCore @ Anvils | Receta | hecho |
 | `PulseSMG` | Pulse SMG | EnergyWeapon | 26 | 6 |  | LightRed | 8 EterniaMythril (grupo), 14 EnergyCrystal @ MythrilAnvil | Receta | hecho |
 | `QuantumRifle` | Quantum Rifle | EnergyWeapon | 49 | 12 |  | Yellow | 16 ChlorophyteBar, 10 PlasmaCore, 4 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `RailgunMkII` | Railgun Mk II | EnergyWeapon | 130 | 30 |  | LightPurple | 14 EterniaAdamantite (grupo), 8 PlasmaCore, 3 AncientBattery @ MythrilAnvil | Receta | hecho |
-| `RailgunPrototype` | Railgun Prototype | ModItem | 55 | 42 |  | LightRed | 8 PlasmaCore, 12 EnergyCrystal, 12 DamagedCircuit @ Anvils | Receta | hecho |
+| `RailgunPrototype` | Railgun Prototype | PrototypeGun | 78 | 36 |  | LightRed | 8 PlasmaCore, 12 EnergyCrystal, 12 DamagedCircuit @ Anvils | Receta | hecho |
 | `RattlerSMG` | Rattler SMG | GunnerGun | 5 | 8 |  | Blue | 14 IronBar (grupo), 10 Gel @ Anvils | Receta | hecho |
 | `ReveniteLongbow` | Revenite Longbow | ModItem | 19 | 22 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `ScrapPistol` | Scrap Pistol | GunnerGun | 9 | 13 |  | White | 8 IronBar (grupo), 5 Wood @ Anvils | Receta; vía ThrownScrap | hecho |
 | `SingularityBarrage` | Singularity Barrage | GunnerGun | 43 | 4 |  | Red | 18 LunarBar, 14 FragmentVortex @ LunarCraftingStation | Receta | hecho |
 | `SingularityRifle` | Singularity Rifle | EnergyWeapon | 362 | 20 |  | Red | 14 LunarBar, 18 FragmentVortex, 10 AncientBattery @ LunarCraftingStation | Receta | hecho |
-| `SparkCarbine` | Spark Carbine | ModItem | 10 | 12 |  | Blue | 8 EnergeticFragment, 6 DamagedCircuit, 8 IronBar (grupo) @ Anvils | Receta | hecho |
+| `SparkCarbine` | Spark Carbine | PrototypeGun | 11 | 12 |  | Blue | 8 EnergeticFragment, 6 DamagedCircuit, 8 IronBar (grupo) @ Anvils | Receta | hecho |
 | `SpectralShredder` | Spectral Shredder | GunnerGun | 145 | 24 |  | Yellow | 14 SpectreBar @ MythrilAnvil | Receta; vía GhostGunner | hecho |
 | `StellarRailgun` | Stellar Railgun | EnergyWeapon | 443 | 34 |  | Purple | 18 LunarBar, 20 FragmentSolar, 12 AncientBattery @ LunarCraftingStation | Receta | hecho |
 | `StormMinigun` | Storm Minigun | GunnerGun | 25 | 4 |  | Yellow |  | vía GunnerObtentionGlobalNPC | hecho |
 | `Suppressor` | Suppressor | GunnerGun | 56 | 14 |  | Pink | 10 HallowedBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `TempleJudgement` | Temple Judgement | ArcherBow | 174 | 15 |  | Lime |  | drop Golem (ArcherObtentionGlobalNPC) 1/3 | hecho |
 | `TeslaCannon` | Tesla Cannon | EnergyWeapon | 44 | 9 |  | LightPurple | 12 HallowedBar, 14 EnergyCrystal, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
-| `TeslaRepeater` | Tesla Repeater | ModItem | 14 | 10 |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 4 EnergyCrystal @ Anvils | Receta | hecho |
+| `TeslaRepeater` | Tesla Repeater | PrototypeGun | 15 | 10 |  | Green | 12 EnergeticFragment, 8 DamagedCircuit, 4 EnergyCrystal @ Anvils | Receta | hecho |
 | `TrainingBow` | Training Bow | ModItem | 9 | 27 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
 | `TwinDerringer` | Twin Derringer | GunnerGun | 7 | 24 |  | Blue | 10 EterniaSilver (grupo) @ Anvils | Receta | hecho |
 | `TwinVortexSMG` | Twin Vortex SMG | GunnerGun | 13 | 10 |  | Pink | 10 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
-| `UnstablePlasmaCannon` | Unstable Plasma Cannon | ModItem | 34 | 32 |  | LightRed | 12 EnergyCrystal, 6 PlasmaCore, 10 DamagedCircuit @ Anvils | Receta | hecho |
+| `UnstablePlasmaCannon` | Unstable Plasma Cannon | PrototypeGun | 68 | 32 |  | LightRed | 12 EnergyCrystal, 6 PlasmaCore, 10 DamagedCircuit @ Anvils | Receta | hecho |
 | `VortexRipper` | Vortex Ripper | GunnerGun | 180 | 18 |  | Cyan | 18 FragmentVortex @ LunarCraftingStation | Receta | hecho |
 | `WindWhisper` | Wind Whisper | ArcherBow | 9 | 20 |  | Green |  | vía ArcherChestLoot | hecho |
 | `WoodlandLongbow` | Woodland Longbow | ArcherBow | 9 | 24 |  | Blue |  | vía ArcherObtentionGlobalNPC | hecho |

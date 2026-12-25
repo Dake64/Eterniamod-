@@ -268,7 +268,12 @@ redibujadas: sus cuadros son lo que llevan dentro (balas, calor, tambor, torment
 | Singularity Barrage | Muro de cañones | Cada segundo disparando abre otro cañón fantasma detrás de ti, hasta cinco. | Mami (Madoka Magica) |
 | Nullsteel Repeater | Virote con cable | Clic derecho: un virote con cable que te lleva hasta la pared o el enemigo. | Equipo de maniobras (Shingeki no Kyojin) |
 
-### Prototipos tecnológicos (cualquier Ranger)
+### Prototipos tecnológicos (cualquier Ranger) — HECHOS (2026-12-24), sin jugar
+
+Cambios al programarlos: la Coil Pistol lanza monedas y su tiro salta de una a otra (como en ULTRAKILL) en vez de
+marcar con metal; las bobinas del Tesla Repeater quedan en el aire, no en la pared; las cargas del Pulse Launcher se
+quedan pegadas en vez de rebotar; la luz del Photon Rifle deja su camino dibujado y clic derecho lo enciende. Los 9
+redibujados: sus cuadros son lo que llevan dentro (monedas, carga, polo, bobinas, plasma, hilos, foco).
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

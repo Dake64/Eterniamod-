@@ -1,10 +1,10 @@
 # Estado actual
 
-Última actualización: **2026-12-24**. Se reescribe al final de cada sesión.
+Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
 ## Lo último: los 9 prototipos del laboratorio (2026-12-24, D-077 y D-078)
 
-Cada uno pelea a su manera y está redibujado; 226/226 pruebas; **sin probar en el juego ni en multijugador**.
+Cada uno pelea a su manera y está redibujado; 227/227 pruebas; **sin probar en el juego ni en multijugador**.
 Base nueva `PrototypeGun` (es un `GunnerGun`), textos en `LabSignatures`, gestos en `Projectiles/Ranger/LabMoves`.
 
 - **Coil Pistol:** clic derecho lanza monedas; dispararles suelta un rayo que salta de una a otra.
@@ -22,8 +22,7 @@ Pulse 12/25 (19), Plasma 9/34 (10), Photon 28/15 (26), Railgun 78/36 (55/42), Ca
 `tests/LabDpsSourceSmokeTest.ps1` (nueva): normal 0,86x-0,96x del arma vanilla de su etapa; bien jugado, hasta 1,66x.
 Pruebas cuya regla cambió: `GunRounds`, `GunMoves`, `HeldWeapons` (los prototipos ya son `PrototypeGun`).
 
-**Falta de esta familia:** la prueba `LabMoves` (gestos no compartidos, red, dibujos), `identidad-armas.md`,
-`change-log.md`, `CONTENIDO.md` y la página de antes y después.
+La prueba `LabMoves` (nueva) cuida que ningún gesto se comparta, la red y los dibujos.
 **Siguiente:** armas de energía (22), látigos (18), invocaciones y drones (15); luego armaduras, minerales, recetas
 encadenadas y Prototype-01.
 
