@@ -62,16 +62,16 @@ namespace Eternia.Content.Systems
             ("SingularityBarrage", 4, 6),    // the black hole's disc turns, a step a shot
             ("TrainingPistol", 4, 10),       // the cylinder turns a chamber a shot; the last is the duel
 
-            // tools/gen_guns.ps1 -- the Ranger's lab prototypes
-            ("CoilPistol", 4, 7),            // current runs coil to coil
-            ("SparkCarbine", 4, 6),          // a spark jumps between the prongs
-            ("ElectromagneticRifle", 4, 7),  // the field wakes magnet by magnet, then all
-            ("ExperimentalPhotonRifle", 4, 6), // photons run the glass tube, the prism's colours turn
-            ("ExperimentalPlasmaShotgun", 4, 7), // the plasma canister bubbles
-            ("PulseLauncher", 4, 8),         // the racked rounds glow in turn
-            ("RailgunPrototype", 4, 8),      // the charge creeps between the open rails
-            ("TeslaRepeater", 4, 6),         // the sphere throws arcs
-            ("UnstablePlasmaCannon", 4, 9),  // the cracked window flickers, plasma drips
+            // tools/weapons/LabGuns.js -- the nine guns of the lab; their frames are what they hold
+            ("CoilPistol", 4, 7),            // a coil wakes for every coin in the air
+            ("SparkCarbine", 4, 6),          // the battery fills, and jumps from tine to tine
+            ("ElectromagneticRifle", 4, 7),  // the magnets up and red, or down and blue; the field as it fires
+            ("ExperimentalPhotonRifle", 4, 6), // two colours in the glass, four, the rainbow
+            ("ExperimentalPlasmaShotgun", 4, 7), // the jar fills, a pump at a time
+            ("PulseLauncher", 4, 8),         // the lamps of its trigger box, the aerial up
+            ("RailgunPrototype", 4, 8),      // the charge creeps along the open rails
+            ("TeslaRepeater", 4, 6),         // a coil less on its rail for each one out
+            ("UnstablePlasmaCannon", 4, 9),  // the window dim, half, full, and white
 
             // tools/gen_guns.ps1 -- the Energy Gunner
             ("BeamPistol", 4, 6),            // the beam runs down the spearhead

@@ -40,7 +40,7 @@ function Rel($n) { if ($n -eq 'TrainingPistol') { return "Content\Items\Weapons\
 $spell = @{}; foreach ($f in Get-ChildItem (Join-Path $repoRoot $spells) -Filter *.cs) { $spell[$f.BaseName] = Get-Content -Raw $f.FullName }
 $weapon = @{}; foreach ($n in $arsenal.Keys) { $weapon[$n] = Src "$(Rel $n).cs" }
 foreach ($f in Get-ChildItem (Join-Path $repoRoot $items) -Filter *.cs) {
-    if ((Get-Content -Raw $f.FullName) -match 'class \w+ : GunnerGun\b' -and -not $arsenal.Contains($f.BaseName)) { throw "$($f.BaseName) is a gun with no way of its own (D-077): add it here with its gesture." }
+    if ((Get-Content -Raw $f.FullName) -match '(?<!abstract )class \w+ : GunnerGun\b' -and -not $arsenal.Contains($f.BaseName)) { throw "$($f.BaseName) is a gun with no way of its own (D-077): add it here with its gesture." }
 }
 $ownerOf = @{}
 foreach ($n in $arsenal.Keys) {

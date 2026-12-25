@@ -271,7 +271,7 @@ foreach ($dir in 'Ranger', 'Promotion') {
         if (-not $designed) { throw "$n has no design in tools\weapons (D-069)." }
         $c = Src "Content\Items\Weapons\$dir\$n.cs"
         if ($dir -eq 'Promotion' -and $c -notmatch '\bIHeldWeapon\b') { continue }   # a promotion of another family (a mace, a yoyo) keeps vanilla's use
-        if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|IHeldSwing|ArcherBow|GunnerGun|EnergyWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
+        if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|IHeldSwing|ArcherBow|GunnerGun|PrototypeGun|EnergyWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
         if ($c -notmatch 'HeldGrip' -and $c -notmatch 'class \w+\s*:\s*\w*(Staff|Weapon)\b') { throw "$n names its own grip and muzzle (from its design)." }
         $many = [int][regex]::Match((Src "Content\Systems\WeaponAnimationSystem.cs"), '\("' + $n + '", (\d+), \d+\)').Groups[1].Value; if ($many -lt 1) { $many = 4 }   # (a bow has five: its string, D-078)
         $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / $many; $img.Dispose()

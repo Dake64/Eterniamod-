@@ -56,8 +56,9 @@ foreach ($g in $convert.Keys + $keep.Keys) {
 }
 foreach ($g in $prototypes.Keys) {
     $src = Read-File (Join-Path $weaponDir "$g.cs")
-    if ($src -notmatch "class $g : ModItem, IOwnRound" -or $src -notmatch "public int Round => ModContent\.ProjectileType<$($prototypes[$g])>\(\);" -or
-        $src -notmatch 'public bool ConvertsAmmo => true;' -or $src -notmatch 'ref int type, ref int damage, ref float knockback\) => type = Round;') {
+    # (a PrototypeGun since D-077, 2026-12-24: a GunnerGun that always converts)
+    if ($src -notmatch "class $g : PrototypeGun\b" -or $src -notmatch "public override int Round => ModContent\.ProjectileType<$($prototypes[$g])>\(\);" -or
+        (Read-File (Join-Path $weaponDir "PrototypeGun.cs")) -notmatch 'abstract class PrototypeGun : GunnerGun[\s\S]*sealed override bool ConvertsAmmo => true;') {
         throw "$g (a tech prototype) converts its ammo into its own $($prototypes[$g])."
     }
 }
@@ -108,6 +109,11 @@ foreach ($g in $all.Keys) {
     if ($r -eq 'VortexLance') {
         $mechanics = $mechanics | Where-Object { $_ -notin @('override void AI\(', '\.velocity\s*=') }
         if ($src -notmatch 'base\.AI\(\);') { throw "Out of its stasis the VortexLance flies as every round does (base.AI)." }
+    }
+    if ($r -eq 'PhotonBead') {
+        # (the Experimental Photon Rifle's light bounces, which is the whole weapon: in as it goes out, no faster)
+        $mechanics = $mechanics | Where-Object { $_ -ne '\.velocity\s*=' }
+        if ($src -notmatch 'Bounced >= ExperimentalPhotonRifle\.Bounces') { throw "The PhotonBead bounces so many times and no more." }
     }
     foreach ($forbidden in $mechanics) {
         if ($src -match $forbidden) { throw "$r changes a bullet's mechanics ('$forbidden'); a round is only a look (D-065)." }

@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 
+using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Particles;
 
 namespace Eternia.Content.Projectiles.Ranger.Guns
@@ -11,6 +12,8 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
     // The Unstable Plasma Cannon's own round (D-065): a big ball of green plasma with violet veins,
     // swelling and shrinking, spitting drops, on a thick wavering ribbon. It ends in a heavy splat,
     // a dull boom and a kick of the camera. Converts its ammo.
+    //
+    // ai[1] how charged it was (D-077), 0 to 1: it is that much bigger, and it bursts where it ends.
     public class UnstableOrb : GunRound
     {
         private static readonly Color Plasma = new(120, 255, 110);
@@ -24,6 +27,19 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
         protected override float HaloOpacity => 0.35f;
         protected override float Glow => 0.5f;
 
+        // The foe it struck (index plus one): its burst is for the others.
+        public int Struck { get; set; }
+
+        public override void OnKill(int timeLeft)
+        {
+            base.OnKill(timeLeft);
+
+            if (Projectile.owner == Main.myPlayer)
+            {
+                UnstablePlasmaCannon.Bursts(Projectile, Struck);
+            }
+        }
+
         public override void Fly(Projectile p, int age, bool heavy, Color ammo)
         {
             base.Fly(p, age, heavy, ammo);
@@ -36,9 +52,10 @@ namespace Eternia.Content.Projectiles.Ranger.Guns
 
         public override void Paint(Projectile p, int age, bool heavy, Color ammo)
         {
-            ShotFx.Ribbon(p, Plasma, Vein * 0.3f, 4, 0.7f, Length, wave: 2f, waveLength: 22f);
-            ShotFx.Halo(p.Center, Plasma, 2, 0.3f);
-            Body(p, age, Color.White);
+            float charge = p.ai[1];
+            ShotFx.Ribbon(p, Plasma, Vein * 0.3f, 4 + (int)(5f * charge), 0.7f, Length * (1f + charge), wave: 2f + 2f * charge, waveLength: 22f);
+            ShotFx.Halo(p.Center, Plasma, 2 + (int)(2f * charge), 0.3f);
+            Body(p, age, Color.White, 1f + 1.2f * charge);
         }
 
         public override void Burst(Projectile p, bool heavy, Color ammo)

@@ -53,10 +53,11 @@ namespace Eternia.Content.Progression
         };
 
         // After the item's own numbers, before its words.
-        public static void AddLines(Mod mod, List<TooltipLine> tooltips, string gun)
+        public static void AddLines(Mod mod, List<TooltipLine> tooltips, string gun) => AddLines(mod, tooltips, LeftOf(gun), RightOf(gun));
+
+        public static void AddLines(Mod mod, List<TooltipLine> tooltips, string left, string right)
         {
             var lines = new List<TooltipLine>();
-            string left = LeftOf(gun), right = RightOf(gun);
 
             if (left.Length > 0)
             {
