@@ -91,7 +91,7 @@ abre ese archivo para saber cuál de las dos.
 | `DoomOrb` | Doom Orb | CurseWeapon | 32 | 30 |  | Yellow | 12 ChlorophyteBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `EclipseStaff` | Eclipse Staff | CurseWeapon | 7 | 9 |  | Green | 10 EterniaEvilBar (grupo) @ Anvils | Receta | hecho |
 | `ElementalApprenticeStaff` | Elemental Apprentice Staff | ModItem | 66 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `ElementalSageScepter` | Elemental Sage Scepter | ElementalStaff | 38 | 24 |  | LightRed |  | drop SkeletronHead (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `ElementalSageScepter` | Elemental Sage Scepter | ElementalStaff | 31 | 24 |  | LightRed |  | drop SkeletronHead (ElementalDropsGlobalNPC) 1/2 | hecho |
 | `EmberSpark` | Ember Spark | ElementalStaff | 12 | 24 |  | White | 15 Torch, 10 Wood @ WorkBenches | Receta | hecho |
 | `ForbiddenTome` | Forbidden Tome | CurseWeapon | 16 | 28 |  | Green | 8 EterniaEvilBar (grupo), 6 EterniaEvilScale (grupo) @ Anvils | Receta | hecho |
 | `GaleScepter` | Gale Scepter | ElementalStaff | 19 | 22 |  | Green | 25 Cloud, 10 Wood @ Anvils | Receta | hecho |
@@ -112,7 +112,7 @@ abre ese archivo para saber cuál de las dos.
 | `ReveniteScepter` | Revenite Scepter | ModItem | 17 | 21 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `ScepterOfTheEnd` | Scepter of the End | CurseWeapon | 105 | 22 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `SeismicScepter` | Seismic Scepter | ElementalStaff | 136 | 28 |  | Yellow |  | drop Golem (ElementalDropsGlobalNPC) 1/2 | hecho |
-| `SparkRod` | Spark Rod | ElementalStaff | 13 | 18 |  | Blue |  | drop KingSlime (ElementalDropsGlobalNPC) 1/2 | hecho |
+| `SparkRod` | Spark Rod | ElementalStaff | 14 | 18 |  | Blue |  | drop KingSlime (ElementalDropsGlobalNPC) 1/2 | hecho |
 | `StarlitWand` | Starlit Wand | InfinityWeapon | 16 | 22 |  | Blue | 8 FallenStar, 6 Sapphire @ Anvils | Receta | hecho |
 | `StormOrb` | Storm Orb | ElementalStaff | 58 | 16 |  | Lime | 12 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `TomeOfTheAbyss` | Tome of the Abyss | CurseWeapon | 64 | 26 |  | Lime | 12 EterniaAdamantite (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |

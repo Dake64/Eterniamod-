@@ -17,6 +17,27 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Los 19 bastones: cada uno lanza a su manera y lo enseña (D-077 y D-078)
+
+Con el permiso de "si haz comit a todo y termina todas las armas, no me preguntes". Los escudos, en `56c8ae6`.
+
+- **El gesto** (`ElementalStaff.Gesture` y `StaffCast`): un bastón recibe el uso ya resuelto (elemento, infusión, daño) y
+  hace lo suyo; el que no tiene gesto dispara el rayo de siempre. 33 hechizos en `Projectiles/Mage`, sobre tres
+  bases: `StaffSpell` (golpe mágico con su elemento), `HeldSpell` (lo que dura mientras mantienes) y `WaitingBlast`
+  (lo que espera a que lo enciendan). `Globals/ElementalReactionNPC.cs`: la marca de elemento y las seis reacciones.
+- **Dibujo** (`tools/weapons/ElementalArsenal.js`, `ElementalSageScepter.js`, `MageScepters.js`): los 19 rehechos con la
+  forja; en ocho de ellos los cuadros son estado (piedras o clavos que faltan, página, carga, estación). El Árbol
+  del Mundo sale de `tools/gen_world_tree.js` (cuatro edades por cuatro estaciones).
+- **Balance** (`MagicDpsSourceSmokeTest`, ahora con dos medidas leídas del código): mantenido sin pensar, de 0,87 a 1,00
+  veces la vanilla de su etapa; jugado como pide, de 0,94 a 1,64 (tope 1,7). Cambian dos daños: Spark Rod 13 → 14 y
+  Elemental Sage Scepter 38 → 31 (la reacción suma aparte).
+- **Textos:** `ElementalSignature` dice cómo se juega cada uno, con los números sacados del código; tooltips nuevos para
+  la varita, Revenite y Nullsteel en `en-US.hjson`.
+- **Pruebas:** nueva `StaffMovesSourceSmokeTest` (gestos sin compartir, límites, red, dibujo y silueta únicos). Cambió la
+  regla y por eso la prueba en `MagicDps`, `ElementalArsenal`, `ElementalAttunement`, `MagicLooks` y `HeldWeapons`.
+- Verificación: compila y pasan las 221 pruebas; vistos en el banco. **No vistos dentro del juego ni en
+  multijugador.** Las guías del Elementalist esperan a la 0.12.
+
 ## 2026-12-24 - Los 13 escudos: cada uno pelea a su manera y lo enseña (D-077 y D-078)
 
 El dueño: "si, guarda el commit y sigue con los escudos", y luego "si haz comit a todo y termina todas las

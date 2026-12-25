@@ -31,16 +31,20 @@ $ErrorActionPreference = "Stop"
 # the mechanical bosses open -- the Harp's stage, not the Shadowbeam Staff's.
 #
 # THE ELEMENTAL ARSENAL (2026-10-01, the owner: "balancealas teniendo en cuenta el daño del
-# vanilla"): every staff has a signature of its own now, and every one sits between 0.85x and 1x
-# its stage -- they ran from 0.38x (the promotion staff) to 1x. What a signature adds on ONE foe
-# counts: the Spark Rod's Flashpoint (every third spark that strikes flares for 60% more: +20%)
-# and Fourfold's fourth cast (+15%). The rest strike other foes (cinders, shards, the Phoenix's
-# and the Aftershock's bursts, the leaps, the pierce, the rolling boulder), freeze, or fill the
-# Link -- a group's or the class's.
+# vanilla"): every staff sits between 0.85x and 1x its stage -- they ran from 0.38x (the promotion
+# staff) to 1x.
+#
+# EVERY STAFF ITS OWN WAY OF CASTING (2026-12-24, D-077): a staff is measured twice, on ONE foe, and its
+# rates are read from the code. Hits: the button held and nothing else done -- 0.85x to 1x, as before. Fed:
+# played the way it asks for (the dust hung and snapped, the lances loosed together, the storm's charge
+# spent, the seals in their best order) -- more than held, or the gesture would be for show, and never past
+# the 1.7x of D-025. The Nullsteel Scepter's ball is the exception that shows the rule: held still it does
+# half, so what is measured at the cap is the ball swung as fast as it pays.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
 $limit = 1.0
+$fedLimit = 1.7
 $elementalFloor = 0.85
 $elemental = @('EmberSpark', 'SparkRod', 'BorealStaff', 'GaleScepter', 'GraniteCore', 'ElementalSageScepter', 'MagmaTome',
                'ElementalApprenticeStaff', 'PhoenixStaff', 'GlacialScepter', 'StormOrb', 'HurricaneStaff', 'SeismicScepter',
@@ -54,57 +58,90 @@ $vanilla = @{
     'Staff of Earth'   = @(125, 24); 'Nebula Blaze' = @(130, 12); 'Lunar Flare'      = @(100, 10)
 }
 
+# What a staff's own class says of its gesture.
+function N($staff, $name) {
+    $c = Get-Content -Raw (Join-Path $weapons "Magic\$staff.cs")
+    $m = [regex]::Match($c, "const (?:float|int) $name = ([0-9.]+)f?;")
+    if (-not $m.Success) { throw "$staff names no constant $name." }
+    return [double]$m.Groups[1].Value
+}
+function UseOf($staff) { return [double][regex]::Match((Get-Content -Raw (Join-Path $weapons "Magic\$staff.cs")), 'SetElementalDefaults\(\d+, (\d+)').Groups[1].Value }
+
+# In casts' worth of the staff's own hit, a cast:
+$dust = N 'EmberSpark' 'MostDust'                                                       # hung, then one cast to snap
+$ember = @(((N 'EmberSpark' 'FirstShare') / 2), (((N 'EmberSpark' 'FirstShare') + ($dust - 1) * (N 'EmberSpark' 'NextShare')) / ($dust + 1)))
+$cracker = 1 + (N 'SparkRod' 'LinkBonus') * (N 'SparkRod' 'MostLinks')                   # every one of them late in a chain
+$lances = 1 + (N 'BorealStaff' 'LanceBonus') * ((N 'BorealStaff' 'MostLances') - 1)
+$rocks = N 'GraniteCore' 'ThrowShare'                                                   # five about you: a cast throws one...
+$grind = (N 'GraniteCore' 'MostRocks') * (N 'GraniteCore' 'GrindShare') * (UseOf 'GraniteCore') / (N 'GraniteCore' 'GrindEvery') / 2   # ...and half of them grind who hugs you
+$react = N 'ElementalSageScepter' 'ReactionShare'                                       # your own element every second cast, as anyone's four in turn
+$sage = @((1 + $react / 2), ((4 * (N 'ElementalSageScepter' 'ConvergenceShare') + 3 * $react) / (N 'ElementalSageScepter' 'ConvergenceTime')))
+$pour = (N 'MagmaTome' 'GoutShare') + (N 'MagmaTome' 'FlowShare') * (UseOf 'MagmaTome') / (N 'MagmaTome' 'FlowEvery')
+$bat = 1 + (N 'ElementalApprenticeStaff' 'BatBonus') * (1 + 2 + 3) / 4                   # one throw and its three returns
+$born = 1 + (N 'PhoenixStaff' 'RebirthBonus') * (N 'PhoenixStaff' 'MostRebirths')
+$wall = (1 + (N 'GlacialScepter' 'WallShards') * (N 'GlacialScepter' 'ShardShare')) / 2     # one cast stands it, the next breaks it
+$most = N 'StormOrb' 'MostCharge'
+$storm = ($most + 1 + (N 'StormOrb' 'ChargeShare') * $most) / ($most + 1)
+$grown = N 'HurricaneStaff' 'GrownAt'
+$gale = ($grown + 1.5) / ($grown + 1)                                                   # grown, let go, and a cast to raise the next
+$heave = 1 + 0.05 * ((N 'SeismicScepter' 'MostCharge') - 1)
+$seals = @(((4 + (N 'GrimoireOfFiveElements' 'ColossusShare')) / 5), ((4 + (N 'GrimoireOfFiveElements' 'HelixShare')) / 5))
+$full = N 'CataclysmStaff' 'FullUses'
+$comet = $full * 1.4 / ($full * (1 + (N 'CataclysmStaff' 'RestShare')))
+$tree = 1 + 3 * (N 'HeartOfGaia' 'LeafShare') * (UseOf 'HeartOfGaia') / (N 'HeartOfGaia' 'LeafEvery')
+$nails = 1 + 3 * (N 'ReveniteScepter' 'ArcShare')                                       # four in one foe: three arcs through it, a cast
+
 $line = @(
     # The start: wood, torches, fallen stars, cobwebs.
     @{ File = 'Magic\ApprenticeWand';           Vs = 'Wand of Sparking'; Hits = 1 },
-    @{ File = 'Magic\EmberSpark';               Vs = 'Wand of Sparking'; Hits = 1 },
+    @{ File = 'Magic\EmberSpark';               Vs = 'Wand of Sparking'; Hits = $ember[0]; Fed = $ember[1] },
     @{ File = 'Magic\InitiatesGrimoire';        Vs = 'Wand of Sparking'; Hits = 1.15 },
     @{ File = 'Magic\ManaSpark';                Vs = 'Wand of Sparking'; Hits = 1 },
     # Gems at an anvil; the first boss, the ice chests, the clouds, the granite.
     @{ File = 'Magic\StarlitWand';              Vs = 'Ruby Staff';       Hits = 1 },
-    @{ File = 'Magic\SparkRod';                 Vs = 'Diamond Staff';    Hits = 1.2 },
-    @{ File = 'Magic\BorealStaff';              Vs = 'Diamond Staff';    Hits = 1 },
-    @{ File = 'Magic\GaleScepter';              Vs = 'Diamond Staff';    Hits = 1 },
-    @{ File = 'Magic\GraniteCore';              Vs = 'Diamond Staff';    Hits = 1 },
+    @{ File = 'Magic\SparkRod';                 Vs = 'Diamond Staff';    Hits = 1; Fed = $cracker },
+    @{ File = 'Magic\BorealStaff';              Vs = 'Diamond Staff';    Hits = 1; Fed = $lances },
+    @{ File = 'Magic\GaleScepter';              Vs = 'Diamond Staff';    Hits = 1; Fed = (1 + (N 'GaleScepter' 'AirBonus')) },
+    @{ File = 'Magic\GraniteCore';              Vs = 'Diamond Staff';    Hits = $rocks; Fed = ($rocks + $grind) },
     # The evil bars.
     @{ File = 'Magic\VoidRod';                  Vs = 'Space Gun';        Hits = 1 },
     @{ File = 'Magic\ForbiddenTome';            Vs = 'Space Gun';        Hits = 1.6 },
     @{ File = 'Magic\EclipseStaff';             Vs = 'Space Gun';        Hits = (7.0 / 6.0) },
     # Skeletron and the dungeon; the deep ore and the underworld.
-    @{ File = 'Magic\ElementalSageScepter';     Vs = 'Magic Missile';    Hits = 1 },
-    @{ File = 'Magic\ReveniteScepter';          Vs = 'Demon Scythe';     Hits = 1 },
-    @{ File = 'Magic\MagmaTome';                Vs = 'Demon Scythe';     Hits = 1 },
+    @{ File = 'Magic\ElementalSageScepter';     Vs = 'Magic Missile';    Hits = $sage[0]; Fed = $sage[1] },
+    @{ File = 'Magic\ReveniteScepter';          Vs = 'Demon Scythe';     Hits = $nails },
+    @{ File = 'Magic\MagmaTome';                Vs = 'Demon Scythe';     Hits = $pour },
     @{ File = 'Magic\WellspringTome';           Vs = 'Demon Scythe';     Hits = 1 },
     @{ File = 'Magic\AbyssalCodex';             Vs = 'Demon Scythe';     Hits = 1.4 },
     # Hardmode before the mechanical bosses: the promotion, the first bars and souls, the pirates.
-    @{ File = 'Magic\ElementalApprenticeStaff'; Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\ElementalApprenticeStaff'; Vs = 'Cursed Flames';    Hits = 1; Fed = $bat },
     @{ File = 'Magic\CursedApprenticeTome';     Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Promotion\InfinityTome';         Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Promotion\ArcaneFocus';          Vs = 'Cursed Flames';    Hits = 1 },
-    @{ File = 'Magic\PhoenixStaff';             Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\PhoenixStaff';             Vs = 'Cursed Flames';    Hits = 1; Fed = $born },
     @{ File = 'Magic\CursedStaff';              Vs = 'Cursed Flames';    Hits = 1.3 },
     @{ File = 'Magic\GrimoireOfSin';            Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Magic\ArcaneSiphon';             Vs = 'Cursed Flames';    Hits = 1 },
-    @{ File = 'Magic\GlacialScepter';           Vs = 'Cursed Flames';    Hits = 1 },
-    @{ File = 'Magic\StormOrb';                 Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\GlacialScepter';           Vs = 'Cursed Flames';    Hits = 1; Fed = $wall },
+    @{ File = 'Magic\StormOrb';                 Vs = 'Cursed Flames';    Hits = 1; Fed = $storm },
     @{ File = 'Magic\TomeOfTheAbyss';           Vs = 'Cursed Flames';    Hits = 1.45 },
-    @{ File = 'Magic\HurricaneStaff';           Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\HurricaneStaff';           Vs = 'Cursed Flames';    Hits = 1; Fed = $gale },
     # After the mechanical bosses.
     @{ File = 'Magic\RecursionScepter';         Vs = 'Magical Harp';     Hits = 1 },
-    @{ File = 'Magic\NullsteelScepter';         Vs = 'Magical Harp';     Hits = 1 },
+    @{ File = 'Magic\NullsteelScepter';         Vs = 'Magical Harp';     Hits = (N 'NullsteelScepter' 'FastShare') },
     @{ File = 'Magic\DoomOrb';                  Vs = 'Magical Harp';     Hits = 3 },
     @{ File = 'Magic\BookOfCollapse';           Vs = 'Magical Harp';     Hits = 1 },
     # After Plantera.
     @{ File = 'Magic\Loopstaff';                Vs = 'Shadowbeam Staff'; Hits = 2 },
     @{ File = 'Magic\BoundlessOrb';             Vs = 'Shadowbeam Staff'; Hits = 1.5 },
     # Golem.
-    @{ File = 'Magic\SeismicScepter';           Vs = 'Staff of Earth';   Hits = 1 },
-    @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = 1.15 },
+    @{ File = 'Magic\SeismicScepter';           Vs = 'Staff of Earth';   Hits = 1; Fed = $heave },
+    @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = $seals[0]; Fed = $seals[1] },
     # The Nebula Pillar; the Moon Lord.
-    @{ File = 'Magic\CataclysmStaff';           Vs = 'Nebula Blaze';     Hits = 1 },
+    @{ File = 'Magic\CataclysmStaff';           Vs = 'Nebula Blaze';     Hits = 1; Fed = $comet },
     @{ File = 'Magic\ScepterOfTheEnd';          Vs = 'Lunar Flare';      Hits = 1.3 },
     @{ File = 'Magic\CodexOfTheInfinite';       Vs = 'Lunar Flare';      Hits = 3 },
-    @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1.15 },
+    @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1; Fed = $tree },
     @{ File = 'Magic\NecronomiconOfEternia';    Vs = 'Lunar Flare';      Hits = 1 }
 )
 
@@ -114,9 +151,15 @@ if ($codex -notmatch 'public const int Bolts = 3;') { throw "The Codex throws th
 $orb = Get-Content -Raw (Join-Path $weapons "Magic\BoundlessOrb.cs")
 $singularity = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ManaSingularity.cs")
 if ($orb -notmatch 'public const int SingularityEvery = 6;' -or $singularity -notmatch 'public const float BurstMult = 3f;') { throw "The Boundless Orb's singularity (three times the spell, every sixth cast) is the +50% this rule counts." }
-$signature = Get-Content -Raw (Join-Path $weapons "Magic\ElementalSignature.cs")
-if ($signature -notmatch 'public const int FourfoldEvery = 4;' -or $signature -notmatch 'public const float FourfoldShare = 0\.4f;') { throw "A Fourfold staff's fourth cast (all four at 40%) is the +15% this rule counts." }
-if ($signature -notmatch 'public const int FlashpointEvery = 3;' -or $signature -notmatch 'public const float FlashpointBonus = 0\.6f;') { throw "The Spark Rod's Flashpoint (every third strike +60%) is the +20% this rule counts." }
+# (the shares above that are a formula, not a number)
+foreach ($pin in @(
+    @('BorealStaff', 'VolleyShare\(int lances\) => 1f \+ LanceBonus \* \(Math\.Clamp\(lances, 1, MostLances\) - 1\);', "the lances' volley"),
+    @('SeismicScepter', 'ChargeBonus\(float charge\) => 1f \+ 0\.05f \* \(charge - 1f\);', "the upheaval's charge"),
+    @('HurricaneStaff', 'BurstShare\(float grown\) => 0\.5f \+ grown;', "the tornado's burst"),
+    @('CataclysmStaff', 'ShareOf\(float uses\) => System\.Math\.Max\(1f, uses \* \(1\.3f \+ 0\.1f \* uses / FullUses\)\);', "the comet's worth"),
+    @('HeartOfGaia', 'LeavesAt = \{ 0, 1, 2, 3 \};', "the tree's leaves"))) {
+    if ((Get-Content -Raw (Join-Path $weapons "Magic\$($pin[0]).cs")) -notmatch $pin[1]) { throw "MagicDps counts $($pin[2]); $($pin[0]) changed it." }
+}
 $curse = Get-Content -Raw (Join-Path $repoRoot "Content\Progression\CurseSignatures.cs")
 foreach ($pin in @(
     @('public const float HexShare = 0\.03f;', 'public const int HexMax = 5;', "the Initiate's five hexes at 3% (+15%)"),
@@ -134,7 +177,7 @@ if ((Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\CurseOrb.cs")) -
 
 # Every mage weapon is measured: a new one joins the list with its stage.
 $listed = @($line | ForEach-Object { Split-Path -Leaf $_.File })
-$bases = @('ElementalStaff', 'CurseWeapon', 'InfinityWeapon', 'ElementalSignature')
+$bases = @('ElementalStaff', 'CurseWeapon', 'InfinityWeapon', 'ElementalSignature', 'StaffCast')
 foreach ($file in Get-ChildItem -Path (Join-Path $weapons "Magic"), (Join-Path $weapons "Promotion") -Filter *.cs) {
     $name = $file.BaseName
     if ($bases -contains $name) { continue }
@@ -143,6 +186,7 @@ foreach ($file in Get-ChildItem -Path (Join-Path $weapons "Magic"), (Join-Path $
     if ($isMagic -and $listed -notcontains $name) { throw "$name is a mage weapon with no stage here: add it to MagicDps with the vanilla weapon it stands beside." }
 }
 
+$played = @()
 foreach ($w in $line) {
     $c = Get-Content -Raw (Join-Path $weapons "$($w.File).cs")
     $m = [regex]::Match($c, 'Set(?:Elemental|Curse)Defaults\((\d+),\s*(\d+)')
@@ -166,8 +210,16 @@ foreach ($w in $line) {
     if ($elemental -contains (Split-Path -Leaf $w.File) -and $ratio -lt $elementalFloor - 1e-9) {
         throw ("{0}: {1:0} damage per second is {2:0.00}x the {3}; an elemental staff sits at {4}x to {5}x its stage." -f $w.File, $dps, $ratio, $w.Vs, $elementalFloor, $limit)
     }
+    # Played as it asks: worth the trouble, and never past D-025.
+    if ($w.Fed) {
+        $fed = $ratio * $w.Fed / $w.Hits
+        if ($fed -gt $fedLimit + 1e-9 -or $w.Fed -lt $w.Hits * 1.05) {
+            throw ("{0}: played the way it asks it does {1:0.00}x the {2} (held, {3:0.00}x): more than held, and at most {4}x (D-025)." -f $w.File, $fed, $w.Vs, $ratio, $fedLimit)
+        }
+        $played += "{0} {1:0.00}-{2:0.00}" -f (Split-Path -Leaf $w.File), $ratio, $fed
+    }
 }
 
 foreach ($name in $elemental) { if (@($line | Where-Object { (Split-Path -Leaf $_.File) -eq $name }).Count -ne 1) { throw "$name is an elemental staff: it must be measured here." } }
 
-Write-Host "Magic DPS source smoke test passed ($($line.Count) mage weapons within ${limit}x the vanilla weapon of their stage; the elemental arsenal at ${elementalFloor}x or more)."
+Write-Host "Magic DPS source smoke test passed ($($line.Count) mage weapons within ${limit}x the vanilla weapon of their stage; the elemental arsenal at ${elementalFloor}x or more; held and played: $($played -join ', '))."

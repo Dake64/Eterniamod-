@@ -425,7 +425,12 @@ Mods: {
 
 			NullsteelScepter: {
 				DisplayName: Nullsteel Scepter
-				Tooltip: Dense soul-metal that conducts a heavy bolt.
+				Tooltip:
+					'''
+					Hold, and a ball of soul-metal hangs from your cursor by a spring
+					It strikes as hard as it moves: swing it
+					Let go, and it falls in on itself
+					'''
 			}
 
 			NullsteelLash: {
@@ -440,7 +445,11 @@ Mods: {
 
 			ReveniteScepter: {
 				DisplayName: Revenite Scepter
-				Tooltip: Soul-metal conducts. The charge leaves before you finish the gesture.
+				Tooltip:
+					'''
+					It drives nails into foes and walls, {0} at most, and lightning runs from nail to nail through whoever stands between
+					Right click tears them all out
+					'''
 			}
 
 			ReveniteLash: {
@@ -589,7 +598,11 @@ Mods: {
 
 			ApprenticeWand: {
 				DisplayName: Apprentice Wand
-				Tooltip: Starter Mage weapon. Builds Charge on magic hits.
+				Tooltip:
+					'''
+					Hold and draw a line in the air; let go, and the spell runs along it
+					Builds Charge on magic hits. A stroke is worth up to {0} casts
+					'''
 			}
 
 			CursedApprenticeTome: {

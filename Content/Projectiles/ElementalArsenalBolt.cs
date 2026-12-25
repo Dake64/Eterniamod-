@@ -426,29 +426,19 @@ namespace Eternia.Content.Projectiles
                     }
                     else
                     {
-                        target.AddBuff(BuffID.OnFire, 240);
+                        Touch(target, damageDone, Element, owner);
                     }
                     break;
 
-                case ElementalAttunement.Water: // the soak, frostburn and the chill (a real slow)
-                    target.AddBuff(BuffID.Wet, ElementalAttunement.SoakTicks);
-                    target.AddBuff(BuffID.Frostburn, 120);
-                    ElementalStatusGlobalNPC.Chill(target, deep: false, ElementalAttunement.ChillTicks);
-                    break;
-
-                case ElementalAttunement.Wind: // pure pierce, no debuff
-                    break;
-
-                case ElementalAttunement.Earth: // a rock burst -- AFTERSHOCK: twice as wide, for half the hit
-                    for (int i = 0; i < 14; i++)
-                    {
-                        Dust.NewDust(target.position, target.width, target.height, DustID.Dirt);
-                    }
-
+                case ElementalAttunement.Earth when behaves == ElementalSignature.Aftershock: // twice as wide, for half the hit
                     if (owner)
                     {
                         RockBurst(target, damageDone, behaves == ElementalSignature.Aftershock, Awakened);
                     }
+                    break;
+
+                default:
+                    Touch(target, damageDone, Element, owner);
                     break;
             }
 
@@ -488,7 +478,7 @@ namespace Eternia.Content.Projectiles
                     break;
 
                 case ElementalSignature.Shards:
-                    Shatter(target, damageDone, Awakened);
+                    Shatter(Projectile, target, damageDone, Awakened);
                     break;
 
                 // APPRENTICE: the promotion staff's strikes fill the Link (never while infused).
@@ -498,6 +488,39 @@ namespace Eternia.Content.Projectiles
                     if (!ele.Infused)
                     {
                         ele.GainLink(ElementalSignature.ApprenticeLink);
+                    }
+                    break;
+            }
+        }
+
+        // What an element does to whoever it strikes, for anyone: the bolt's, and every other spell of the
+        // arsenal's (Mage.StaffSpell).
+        public static void Touch(NPC target, int damageDone, int element, bool owner)
+        {
+            switch (element)
+            {
+                case ElementalAttunement.Fire:
+                    target.AddBuff(BuffID.OnFire, 240);
+                    break;
+
+                case ElementalAttunement.Water: // the soak, frostburn and the chill (a real slow)
+                    target.AddBuff(BuffID.Wet, ElementalAttunement.SoakTicks);
+                    target.AddBuff(BuffID.Frostburn, 120);
+                    ElementalStatusGlobalNPC.Chill(target, deep: false, ElementalAttunement.ChillTicks);
+                    break;
+
+                case ElementalAttunement.Wind: // pure pierce, no debuff
+                    break;
+
+                case ElementalAttunement.Earth: // a rock burst
+                    for (int i = 0; i < 14; i++)
+                    {
+                        Dust.NewDust(target.position, target.width, target.height, DustID.Dirt);
+                    }
+
+                    if (owner)
+                    {
+                        RockBurst(target, damageDone, aftershock: false, awakened: false);
                     }
                     break;
             }
@@ -614,12 +637,12 @@ namespace Eternia.Content.Projectiles
 
         // SHARDS: the crystal breaks into two shards that fly on either side of its way (awakened,
         // four icicles all around) -- never at the foe it broke on.
-        private void Shatter(NPC from, int damageDone, bool awakened)
+        public static void Shatter(Projectile crystal, NPC from, int damageDone, bool awakened)
         {
             int count = awakened ? ElementalSignature.IcicleCount : ElementalSignature.ShardCount;
             int share = System.Math.Max(1, (int)(damageDone * (awakened ? ElementalSignature.IcicleShare : ElementalSignature.ShardShare)));
-            float speed = System.Math.Max(Projectile.velocity.Length(), 8f) * 0.9f;
-            float heading = Projectile.velocity.ToRotation();
+            float speed = System.Math.Max(crystal.velocity.Length(), 8f) * 0.9f;
+            float heading = crystal.velocity.ToRotation();
             float start = Main.rand.NextFloat(MathHelper.TwoPi);
 
             for (int i = 0; i < count; i++)
@@ -628,7 +651,7 @@ namespace Eternia.Content.Projectiles
                 Vector2 direction = angle.ToRotationVector2();
                 Vector2 at = from.Center + direction * (System.Math.Max(from.width, from.height) / 2f + 10f);
 
-                int shard = Projectile.NewProjectile(Projectile.GetSource_FromThis(), at, direction * speed, Type, share, 0f, Projectile.owner,
+                int shard = Projectile.NewProjectile(crystal.GetSource_FromThis(), at, direction * speed, ModContent.ProjectileType<ElementalArsenalBolt>(), share, 0f, crystal.owner,
                     ElementalAttunement.Water, ElementalSignature.Icicle, 0f);
 
                 if (shard >= 0 && shard < Main.maxProjectiles)

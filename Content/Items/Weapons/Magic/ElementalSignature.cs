@@ -1,48 +1,40 @@
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // THE ELEMENTAL ARSENAL'S SIGNATURES. Every elemental staff fires the one ElementalArsenalBolt,
-    // and what makes it ITS bolt is the signature it carries in ai[1]: its look (each staff's own
-    // missile, ElementalArsenalBolt.PreDraw) and what it does.
+    // THE ELEMENTAL ARSENAL'S SIGNATURES: what makes each staff ITS staff, in words the player reads.
     //
-    // 2026-09-24 (the Elementalist pass): fifteen staves fired one bolt and five tooltips promised
-    // what it never did; the six that promised got a signature. 2026-10-01 (the owner: "las armas
-    // hazlas unicas tambien para cada elemento ... y balancealas teniendo en cuenta el daño del
-    // vanilla", choosing "Cada bastón único"): sixteen staves still fired one round dot in four
-    // colours, and seven had no signature at all. EVERY staff has its own now, and its own missile:
+    // 2026-12-24 (D-077, the owner: "quiero que cada arma no se sienta otra arma de la subclase si no que
+    // se sienta una identidad por arma"): until then every staff fired the one ElementalArsenalBolt and its
+    // signature was what that bolt carried. Now each has a way of casting of its own (ElementalStaff.Gesture,
+    // Projectiles.Mage), and its signature says what to DO with it:
     //
-    //   Ember Spark       CINDERS     sheds burning cinders as it flies
-    //   Spark Rod         FLASHPOINT  every third spark that strikes flares for 60% more
-    //   Magma Tome        HELLFIRE    its fire is Hellfire
-    //   Phoenix Staff     PHOENIX     bursts into flame where it lands
-    //   Boreal Staff      SHARDS      the crystal breaks into two shards that fly on
-    //   Glacial Scepter   GLACIER     a great crystal; one hit in five freezes a lesser foe
-    //   Gale Scepter      CAROM       the blade bounces off walls and floors
-    //   Storm Orb         RICOCHET    leaps to the next foe, twice
-    //   Hurricane Staff   SQUALL      pierces five foes and hurls them back
-    //   Granite Core      BOULDER     a stone thrown in an arc that rolls along the ground
-    //   Seismic Scepter   AFTERSHOCK  the ground bursts under the foes nearest
-    // and the staves of many elements, whose missile takes the form of YOUR element (four looks
-    // each) -- the Elementalist's element, or each of the four in turn for anyone else:
-    //   Elemental Apprentice Staff   APPRENTICE  every bolt that strikes fills the Elemental Link
-    //   Elemental Sage Scepter       LORE        your element's FIRST staff's signature
-    //   Grimoire of the Four Elements FOURFOLD   every fourth cast looses all four elements
-    //   Cataclysm Staff              ATTUNED     your element's HARDMODE staff's signature
-    //   Heart of Gaia                WORLDHEART  attuned, and fourfold
-    // What a signature leaves behind -- a cinder, a shard, an icicle -- is a bolt too, with a
-    // signature of its own.
+    //   Ember Spark       SNAP        hang the dust in the air, then snap your fingers
+    //   Spark Rod         CRACKERS    sow the floor, and one sets off the next
+    //   Magma Tome        MAGMA       lava that runs along the ground
+    //   Phoenix Staff     PHOENIX     one bird led by the cursor; it dies, and is born of its egg
+    //   Boreal Staff      LANCES      they wait behind you while you hold, and fly when you let go
+    //   Glacial Scepter   GLACIER     stand a wall, and break it onto them
+    //   Gale Scepter      TAILWIND    the blade bounces off the walls, and throws you the other way
+    //   Storm Orb         THUNDERHEAD a cloud over the cursor, charged by its own lightning
+    //   Hurricane Staff   TORNADO     it walks, drags them in, and bursts
+    //   Granite Core      ORBIT       stones that guard you, until you throw them
+    //   Seismic Scepter   UPHEAVAL    what burrows under them comes up
+    //   Elemental Apprentice Staff    RALLY      a ball to be batted back
+    //   Elemental Sage Scepter        REACTION   two elements on one foe
+    //   Grimoire of the Four Elements FOUR SEALS the order of its pages
+    //   Cataclysm Staff               COMET      the longer the circle, the greater
+    //   Heart of Gaia                 WORLD TREE it grows with every cast
     //
-    // A burst never strikes every foe around: the nearest few. Phoenix and Aftershock struck every
-    // foe within reach, like Earth's burst before 2026-10-01 -- in a pack, or on a worm's segments,
-    // several times the staff.
+    // The ids are the bolt's as well (ai[1]). Three of them still fly: the Gale's blade (Carom), the
+    // Glacial's crystal (Glacier) and what a lance breaks into (Icicle). The rest are the bolt's of old.
+    //
+    // A burst never strikes every foe around: the nearest few (2026-10-01).
     //
     // AWAKENED (2026-10-01, the owner: "esta habilidad afecta de diferente maneras a todas las armas
-    // elementales"): while an Elementalist's INFUSION runs, every staff fires its own way -- the
-    // bolt's ai[2] is 1 -- on top of what the infusion does to every missile (AwakenedTextOf).
+    // elementales"): while an Elementalist's INFUSION runs, every staff casts its own way (AwakenedTextOf).
     //
-    // THE NUMBERS (tests/MagicDpsSourceSmokeTest.ps1): every staff sits between 0.85x and 1x the
-    // damage per second of the vanilla magic weapon of its stage, counting what its signature adds
-    // on ONE foe -- Flashpoint's flare (+20%) and Fourfold's fourth cast (+15%); the rest strike
-    // other foes, or shape the flight.
+    // THE NUMBERS (tests/MagicDpsSourceSmokeTest.ps1): held without a thought, every staff sits between 0.85x
+    // and 1x the damage per second of the vanilla magic weapon of its stage; played the way it asks, it does
+    // better, never past 1.7x (D-025).
     public static class ElementalSignature
     {
         public const int None = 0;
@@ -179,66 +171,72 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public static string NameOf(int signature) => signature switch
         {
-            Hellfire => "Hellfire",
+            Hellfire => "Magma",
             Phoenix => "Phoenix",
             Glacier => "Glacier",
-            Ricochet => "Ricochet",
-            Squall => "Squall",
-            Aftershock => "Aftershock",
-            Cinders => "Cinders",
-            Flashpoint => "Flashpoint",
-            Shards => "Shards",
-            Carom => "Carom",
-            Boulder => "Boulder",
-            Lore => "Lore",
-            Apprentice => "Apprentice",
-            Fourfold => "Fourfold",
-            Attuned => "Attuned",
-            Worldheart => "Worldheart",
+            Ricochet => "Thunderhead",
+            Squall => "Tornado",
+            Aftershock => "Upheaval",
+            Cinders => "Snap",
+            Flashpoint => "Crackers",
+            Shards => "Lances",
+            Carom => "Tailwind",
+            Boulder => "Orbit",
+            Lore => "Reaction",
+            Apprentice => "Rally",
+            Fourfold => "Four Seals",
+            Attuned => "Comet",
+            Worldheart => "World Tree",
             _ => "",
         };
 
+        private static string Of(float share) => $"{(int)(share * 100f + 0.5f)}%";
+
+        // How it is played, the controls first.
         public static string TextOf(int signature) => signature switch
         {
-            Hellfire => "its fire is Hellfire",
-            Phoenix => "bursts into flame where it lands, a third of the hit to the five foes nearest",
-            Glacier => "a great crystal; one hit in five freezes a lesser foe",
-            Ricochet => "leaps to the next foe, twice",
-            Squall => "pierces five foes and hurls them back",
-            Aftershock => "the ground bursts under the five foes nearest, twice as wide, for half the hit",
-            Cinders => "sheds burning cinders as it flies, a fifth of the hit each",
-            Flashpoint => "every third spark that strikes flares for 60% more",
-            Shards => "the crystal breaks into two shards that fly on, a quarter of the hit each",
-            Carom => "the blade bounces off walls and floors, twice",
-            Boulder => "a stone thrown in an arc that rolls along the ground through three foes",
-            Lore => "carries your element's first signature: the Ember Spark's cinders, the Boreal Staff's shards, the Gale Scepter's carom or the Granite Core's boulder",
-            Apprentice => "every bolt that strikes fills your Elemental Link by 1",
-            Fourfold => $"every fourth cast looses all four elements at once, at {(int)(FourfoldShare * 100)}% each",
-            Attuned => "carries your element's hardmode signature: Phoenix, Glacier, Squall or Aftershock",
-            Worldheart => $"attuned, and every fourth cast looses all four elements at {(int)(FourfoldShare * 100)}%, each with its own signature",
+            Hellfire => $"lava tipped in an arc at your cursor; where it lands it runs along the ground and burns whoever stands in it, {Of(MagmaTome.FlowShare)} of the hit twice a second",
+            Phoenix => $"HOLD, and one firebird flies where your cursor leads; let go, and it dies in a burst of flame and leaves an egg. Fly the next over the egg and it is born again, {Of(PhoenixStaff.RebirthBonus)} stronger, twice at most",
+            Glacier => $"RIGHT CLICK stands a wall of ice that slows whoever wades through it; break it with the scepter's own crystal and it flies on at them in {GlacialScepter.WallShards} shards. One hit in five freezes a lesser foe",
+            Ricochet => $"a cloud follows your cursor and throws lightning on the foe beneath it; every bolt that strikes charges it, {StormOrb.MostCharge} at most. RIGHT CLICK spends the charge in one great bolt that leaps to {StormOrb.GreatLeaps} more",
+            Squall => "HOLD, and a tornado walks the ground after your cursor, grows, and drags the lesser foes in; let go, and it bursts and throws them out",
+            Aftershock => $"HOLD, and something burrows along the ground to your cursor, swelling for {(int)SeismicScepter.MostCharge} casts; let go, and it comes up as a crown of rock worth them all",
+            Cinders => $"ember dust hangs in the air, and burns no one until your fingers snap. RIGHT CLICK hangs up to {EmberSpark.MostDust} puffs; click, and they go off one after another",
+            Flashpoint => $"they bounce and roll with the fuse lit; one that goes off sets off those beside it, each link of the chain {Of(SparkRod.LinkBonus)} harder, {SparkRod.MostLinks} times at most",
+            Shards => $"HOLD, and each cast hangs a lance of ice behind you, {BorealStaff.MostLances} at most; let go, and they fly one after another, all of them {Of(BorealStaff.LanceBonus)} harder for each one more. A lance breaks into two shards",
+            Carom => $"the blade bounces twice off walls and floors, and throws YOU the other way: aim down to rise, back to dash. Cast in the air, it cuts {Of(GaleScepter.AirBonus)} deeper",
+            Boulder => $"each cast calls a stone to circle you, {GraniteCore.MostRocks} at most; they grind what comes near and stop small shots. RIGHT CLICK throws them all",
+            Lore => $"an element stays on the foe it strikes; strike it with another, and the two react for {Of(ElementalSageScepter.ReactionShare)} of the hit on all around: steam, firestorm, magma, blizzard, mud or sandstorm. RIGHT CLICK casts the four at once",
+            Apprentice => $"the ball comes back from whatever it strikes; cast as it reaches you and you bat it, {Of(ElementalApprenticeStaff.BatBonus)} harder each time, and the third time it bursts. Every strike fills your Elemental Link by 1",
+            Fourfold => "each cast hangs its seal over your head, and the fifth spends the four: their ORDER decides what comes. RIGHT CLICK turns the page",
+            Attuned => "HOLD, and a circle opens in the sky over your cursor; let go, and a comet comes through it, worth all the casts it took and more. Then you rest, for as long as it was great",
+            Worldheart => $"RIGHT CLICK plants the World Tree. Every cast makes it grow, through four ages, and it sheds its leaves on the foes about it, {Of(HeartOfGaia.LeafShare)} of the hit each",
             _ => "",
         };
 
-        // What a signature becomes while the infusion runs (the staves of many bolts say it
-        // themselves: ElementalStaff.AwakenedText).
+        // What it becomes while the infusion runs.
         public static string AwakenedTextOf(int signature) => signature switch
         {
-            Hellfire => "its Hellfire spreads to every foe within 5 tiles",
-            Phoenix => "the flame burst twice as wide, two thirds of the hit, the eight foes nearest",
-            Glacier => "a crystal twice as great, and every hit freezes a lesser foe",
-            Ricochet => "leaps to the next foe five times",
-            Squall => "pierces ten foes and hurls them twice as far",
-            Aftershock => "the ground bursts nine tiles wide under the eight foes nearest, for three quarters of the hit",
-            Flashpoint => "the spark also leaps to one more foe",
-            Shards => "the crystal breaks into four icicles, 30% each",
-            Boulder => "a boulder twice as big that rolls through six foes",
-            Fourfold => "every second cast looses all four elements",
-            Attuned => "every bolt carries your element's awakened signature",
-            Worldheart => "attuned to your awakened signature, and every second cast looses all four elements",
+            Hellfire => "the lava runs twice as far, and burns half as long again",
+            Phoenix => "a greater bird, and its burst half as wide again",
+            Glacier => $"a crystal twice as great, every hit freezes a lesser foe, and the wall breaks into {GlacialScepter.AwakenedShards} more shards",
+            Ricochet => "every bolt leaps to two more foes",
+            Squall => "a taller, wider tornado",
+            Aftershock => $"two lesser crowns come up beside the first, {Of(SeismicScepter.AwakenedShare)} each",
+            Cinders => $"three puffs a cast, {Of(AwakenedShotShare)} each",
+            Flashpoint => "every blast half as wide again",
+            Shards => $"each lance breaks into four icicles, {Of(IcicleShare)} each",
+            Carom => $"twin blades, {Of(AwakenedShotShare)} each",
+            Boulder => "greater stones, that go through five foes when thrown",
+            Lore => $"two elements a cast, {Of(AwakenedDualShare)} each: they react where they strike",
+            Apprentice => $"two balls at once, {Of(AwakenedDualShare)} each",
+            Fourfold => $"what the fifth cast brings is greater, and {Of(GrimoireOfFiveElements.AwakenedShare - 1f)} stronger",
+            Attuned => $"the circle opens {Of(CataclysmStaff.AwakenedHaste - 1f)} sooner, and two lesser comets fall beside the first, {Of(CataclysmStaff.AwakenedShare)} each",
+            Worldheart => "the tree grows twice as fast, and sheds a leaf more",
             _ => "",
         };
 
-        // What every bolt of an element does, for anyone (ElementalArsenalBolt.OnHitNPC).
+        // What every strike of an element does, for anyone (ElementalArsenalBolt.Touch).
         public static string BaseTextOf(int element) => element switch
         {
             0 => "sets foes ablaze",

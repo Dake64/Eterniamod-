@@ -8,6 +8,35 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 19 bastones (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Mago; los de cuatro
+  elementos, también con un Elementalist. El tooltip de cada uno dice cómo se juega. Mirar que el dibujo quede bien
+  en la mano a los dos lados y que se entienda qué hacer sin leer.
+  - **Apprentice Wand**: mantener, dibujar una curva y soltar. Decir si el trazo se siente útil o estorba.
+  - **Ember Spark**: clic derecho cuatro veces, luego clic: los cuatro polvos estallan en cadena.
+  - **Spark Rod**: tirar varios petardos juntos; el primero enciende a los demás. Hace 14 de daño (antes 13).
+  - **Boreal**: mantener hasta seis lanzas y soltar. Con el clic corto sale una sola.
+  - **Granite Core**: cinco piedras alrededor; que paren disparos pequeños; clic derecho las lanza. **Ojo:** las cinco
+    primeras no vuelan solas: si se siente lento al empezar, decirlo.
+  - **Gale**: apuntar abajo sube, apuntar atrás avanza; cada salto sin tocar suelo es más corto. Que no sustituya a las alas.
+  - **Magma Tome**: verter en una escalera: la lava baja y quema a quien la pisa.
+  - **Elemental Sage Scepter**: dos elementos seguidos sobre un enemigo = una de seis reacciones con su nombre. Hace 31
+    (antes 38), porque la reacción suma.
+  - **Revenite**: clavar dos o más; el rayo sale con cada uso entre los ya clavados. Clic derecho los arranca.
+  - **Elemental Apprentice**: usarlo justo cuando la bola vuelve la devuelve; a la tercera estalla. Decir si cuesta mucho.
+  - **Phoenix**: mantener y guiar; soltar deja un huevo; pasar el siguiente fénix por encima: renace más grande.
+  - **Glacial**: clic derecho levanta el muro; romperlo con el clic izquierdo.
+  - **Storm Orb**: la nube se oscurece al acertar; clic derecho suelta el rayo grande.
+  - **Hurricane**: arrastra a los enemigos normales, nunca a un jefe; al soltar, los lanza.
+  - **Nullsteel**: la bola pega fuerte solo si se mueve rápido; quieta hace la mitad.
+  - **Seismic**: mantener hasta tres cargas y soltar.
+  - **Grimorio**: probar los seis órdenes (AAAA, AABB, ABBA, ABAB, los cuatro distintos y cualquier otro).
+  - **Cataclysm**: mantener unos dos segundos y medio; al soltar cae el cometa y hay un descanso.
+  - **Heart of Gaia**: clic derecho planta el árbol; crece con cada uso y ataca solo. Que no tape la pantalla.
+  - **En multijugador:** tornado, nube, árbol, muro y bola de metal, en el mismo sitio en las dos pantallas; los
+    enemigos arrastrados, sin saltos.
+- **P3 · Firmas viejas del rayo elemental sin bastón que las dispare** (desde D-077): `ElementalArsenalBolt` conserva
+  las 18 formas, pero solo vuelan tres (la cuchilla del Gale, el cristal del Glacial y las esquirlas). También
+  quedan sin uso `NullsteelSurge` y `FourfoldEvery/Share`. Preguntar antes de quitarlos.
 - **P1 · Los 13 escudos (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Clic izquierdo mantenido
   = el aura, como siempre; **clic derecho = el gesto** (cada tooltip dice el suyo). Mirar que el escudo quede
   bien en la mano a los dos lados y que el aura vuelva sola cuando el escudo regresa al brazo.

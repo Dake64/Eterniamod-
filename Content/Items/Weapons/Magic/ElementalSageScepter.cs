@@ -1,3 +1,5 @@
+using System;
+
 using Microsoft.Xna.Framework;
 
 using Terraria;
@@ -11,27 +13,34 @@ using Eternia.Content.Players;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles;
 using Eternia.Content.Projectiles.Held;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // The strongest pre-Hardmode magic weapon. Obtention: Skeletron drop -- not
-    // craftable. Cycles through the four elements, one per cast (Element = -1;
-    // it drew one at random until 2026-09-24), or fires your element once you are a promoted
-    // Elementalist. LORE: its orb carries the signature of its element's FIRST staff -- the Ember
-    // Spark's cinders, the Boreal Staff's shards, the Gale Scepter's carom, the Granite Core's
-    // boulder.
+    // The strongest pre-Hardmode magic weapon. Obtention: Skeletron drop -- not craftable.
     //
-    // HELD BY ITS OWN LOOK (D-069, 2026-12-16): a bone staff crowned with a ring of the four gems;
-    // it thrusts as it casts and opens a rune circle at its head in the colour of the spell. RIGHT
-    // CLICK, CONVERGENCE: the four elements at once, each from its own point of the circle, crossing
-    // where you aim -- each at half a bolt, 2.2 times as slow and three times the mana (0.91x the
-    // left click's damage a second, all four landing).
+    // REACTIONS (D-077, 2026-12-24): each cast throws a ball of an element, and it stays on the foe it strikes; the
+    // next element to strike that foe meets it, and the two react -- six pairs, six reactions (Mage.SageOrb,
+    // Mage.ReactionBurst). It casts the four in turn; a promoted Elementalist, their own and then each of the
+    // others, so theirs is always one of the two.
+    //
+    // HELD BY ITS OWN LOOK (D-069, 2026-12-16): a bone staff crowned with a ring of the four gems; it thrusts as
+    // it casts and opens a rune circle at its head in the colour of the spell. RIGHT CLICK, CONVERGENCE:
+    // the four elements at once, each from its own point of the circle, crossing where you aim -- two
+    // reactions on whoever stands there -- each at half a ball, 2.2 times as slow and three times the mana.
+    //
+    // 31 damage since D-077 (38 before): a reaction every second strike is worth the rest.
     public class ElementalSageScepter : ElementalStaff, IHeldWeapon
     {
         public override int Element => -1;
 
         // Awakened (the Elementalist's infusion): two elements a cast, yours and the next.
         public override int Signature => ElementalSignature.Lore;
+
+        // A reaction: this much of the hit, to five foes, this far; and how long an element waits for another.
+        public const float ReactionShare = 0.45f;
+        public const float ReactionRadius = 84f;
+        public const int MarkTicks = 300;
 
         public const float ConvergenceShare = 0.5f;
         public const float ConvergenceTime = 2.2f;
@@ -42,8 +51,8 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         // the hand on the bone shaft, the spell from the ring's core (texture pixels)
         // (its circle takes the colour of the spell just cast: ElementalStaff.HeldCircle)
-        public override Vector2 HeldGrip => new Vector2(9f, 45f);
-        public override Vector2 HeldMuzzle => new Vector2(40f, 16f);
+        public override Vector2 HeldGrip => new Vector2(10f, 49f);
+        public override Vector2 HeldMuzzle => new Vector2(43f, 17f);
 
         public override void SetStaticDefaults()
         {
@@ -53,11 +62,51 @@ namespace Eternia.Content.Items.Weapons.Magic
 
         public override void SetDefaults()
         {
-            SetElementalDefaults(38, 24, 10, ItemRarityID.LightRed);
+            SetElementalDefaults(31, 24, 10, ItemRarityID.LightRed);
+            Item.width = 60;
+            Item.height = 60;
             Item.UseSound = SoundID.Item43 with { PitchVariance = 0.15f };
         }
 
         // No recipe: dropped by Skeletron.
+
+        protected override string ElementLine => "FOUR ELEMENTS - each in turn; for an Elementalist, their own every second cast";
+
+        protected override int CastType => ModContent.ProjectileType<SageOrb>();
+
+        // The Elementalist's casts: their own element, another, their own, the next...
+        private int turn = -1;
+
+        protected override int ResolveElement(Player player)
+        {
+            var elementalist = player.GetModPlayer<ElementalistPlayer>();
+
+            if (!elementalist.IsActiveElementalist())
+            {
+                return base.ResolveElement(player);
+            }
+
+            turn = (turn + 1) % (2 * (ElementalAttunement.Count - 1));
+            return turn % 2 == 0 ? elementalist.Element : (elementalist.Element + 1 + turn / 2) % ElementalAttunement.Count;
+        }
+
+        // Awakened: the next element too, in the same cast.
+        protected override bool Gesture(in StaffCast cast)
+        {
+            if (!cast.Awakened)
+            {
+                cast.Send<SageOrb>(cast.From, cast.Velocity);
+                return true;
+            }
+
+            foreach (int side in new[] { -1, 1 })
+            {
+                var one = new StaffCast(cast.Player, cast.Source, cast.From, cast.Velocity, cast.Damage, cast.Knockback, side < 0 ? cast.Element : (cast.Element + 1) % ElementalAttunement.Count, true);
+                one.Send<SageOrb>(cast.From, cast.Velocity.RotatedBy(MathHelper.ToRadians(4f * side)), ElementalSignature.AwakenedDualShare);
+            }
+
+            return true;
+        }
 
         public override bool AltFunctionUse(Player player) => true;
 
@@ -93,10 +142,8 @@ namespace Eternia.Content.Items.Weapons.Magic
             // the same point (its owner's client: Shoot runs only there).
             HeldWeapon.MarkBig(player, Item);
 
-            int bolt = ModContent.ProjectileType<ElementalArsenalBolt>();
             var ele = player.GetModPlayer<ElementalistPlayer>();
-            float wake = ele.IsActiveElementalist() && ele.Infused ? 1f : 0f;
-            int share = System.Math.Max(1, (int)(damage * ConvergenceShare));
+            bool awakened = ele.IsActiveElementalist() && ele.Infused;
 
             Vector2 dir = velocity.SafeNormalize(Vector2.UnitX);
             Vector2 side = dir.RotatedBy(MathHelper.PiOver2);
@@ -113,7 +160,7 @@ namespace Eternia.Content.Items.Weapons.Magic
                 }
 
                 Vector2 v = (target - from).SafeNormalize(dir) * velocity.Length();
-                Projectile.NewProjectile(source, from, v, bolt, share, knockback, player.whoAmI, e, Signature, wake);
+                new StaffCast(player, source, from, v, damage, knockback, e, awakened).Send<SageOrb>(from, v, ConvergenceShare);
             }
 
             return false;

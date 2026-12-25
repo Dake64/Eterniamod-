@@ -220,6 +220,12 @@ dibujo cómo están (golpes guardados, temple, marea, hambre). Código: `Project
 `Players/ShieldMovePlayer.cs`. Compila y pasan las 220 pruebas; vistos en el banco de pruebas, no en el juego
 ni en multijugador.
 
+**Los 19 bastones (2026-12-24, D-077 y D-078), SIN JUGAR:** cada uno lanza a su manera (dibujar, chasquear, petardos,
+tornado, árbol del mundo…) y está redibujado; ocho enseñan en el dibujo cómo están. Código: `Projectiles/Mage/` (33
+hechizos), `Items/Weapons/Magic/StaffCast.cs`, `ElementalStaff.Gesture` y `Globals/ElementalReactionNPC.cs`. Spark Rod
+hace 14 (antes 13) y Elemental Sage Scepter 31 (antes 38). Compila y pasan las 221 pruebas; vistos en el banco de
+pruebas, no en el juego ni en multijugador. **Siguiente familia: magia infinita (9)**, luego maldiciones.
+
 Lo siguiente, **en el orden del dueño (2026-12-24)**: "si haz comit a todo y termina todas las armas, no me
 preguntes" → bastones, magia, arcos, armas de fuego, prototipos, energía, látigos y criaturas, con un commit
 por familia **sin preguntar** (nunca push). Después: "mejores los sprites de las armaduras, y también sprites

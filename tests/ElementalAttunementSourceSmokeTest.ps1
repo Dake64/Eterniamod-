@@ -244,10 +244,10 @@ if ($affinity -notmatch 'ElementalStatusGlobalNPC\.Chill\(target, deep: ele\.Has
 
 # --- 7. The promotion staff fires your element --------------------------------------------------------
 $staff = Read-File "Content\Items\Weapons\Magic\ElementalApprenticeStaff.cs"
-if ($staff -notmatch "int element = elementalist\.Element;" -or
-    $staff -notmatch "ModContent\.ProjectileType<ElementalArsenalBolt>\(\),[\s\S]*?element,\s*ElementalSignature\.Apprentice," -or
+if ($staff -notmatch "new StaffCast\(player, source, position, velocity, damage, knockback, elementalist\.Element, awakened\);" -or
+    $staff -notmatch "cast\.Send<RallyOrb>\(" -or
     $staff -match "IceBoltProjectile|FireBoltProjectile>\(\);") {
-    throw "The Elemental Apprentice Staff fires your element: the arsenal's bolt in your element's form, with its APPRENTICE signature (it fired the Eternal's fire and ice bolts until 2026-10-01)."
+    throw "The Elemental Apprentice Staff fires your element: its ball, in your element's form (RallyOrb, D-077; it fired the Eternal's fire and ice bolts until 2026-10-01)."
 }
 
 # --- 8. The readout over the player: your element's gem, the Link, no printed key -------------------------

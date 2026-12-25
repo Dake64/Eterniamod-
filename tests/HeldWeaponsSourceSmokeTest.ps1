@@ -230,6 +230,7 @@ foreach ($b in 'ElementalStaff', 'CurseWeapon', 'InfinityWeapon') {
         if (-not $c.Contains($pin)) { throw "$b lost '$pin': a magic weapon is held at HeldStaff's fractions, thrusts and flashes nothing." }
     }
 }
+$frameTable = Src "Content\Systems\WeaponAnimationSystem.cs"      # (four frames, or as many as a weapon has states, D-078)
 $magicDesigns = (Get-ChildItem (Join-Path $repoRoot "tools\weapons") -Filter *.js | ForEach-Object { Get-Content -Raw $_.FullName }) -join "`n"
 foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Magic") -Filter *.png | Where-Object { $_.Name -notmatch '_Glow\.png$' }) {
     $n = $png.BaseName
@@ -238,7 +239,7 @@ foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Magic
     $c = Src "Content\Items\Weapons\Magic\$n.cs"
     if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
     if ($n -eq 'ElementalSageScepter') { continue }   # its grip and head are its own numbers
-    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+    $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / [int][regex]::Match($frameTable, '\("' + $n + '", (\d+), \d+\)').Groups[1].Value; $img.Dispose()
     if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh): HeldStaff places the grip and the head by it." }
 }
 # --- the Ranger's bows and guns (D-069, 2026-12-17) -------------------------------------------------

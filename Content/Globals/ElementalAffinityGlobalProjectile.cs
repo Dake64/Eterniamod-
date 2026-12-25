@@ -10,6 +10,7 @@ using Terraria.ModLoader.IO;
 using Eternia.Content.Particles;
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Globals
 {
@@ -185,7 +186,7 @@ namespace Eternia.Content.Globals
         private static void Seek(Projectile projectile)
         {
             if (!projectile.friendly || projectile.damage <= 0 || projectile.aiStyle == ProjAIStyleID.MagicMissile || projectile.aiStyle == ProjAIStyleID.HeldProjectile
-                || projectile.velocity.LengthSquared() < 1f)
+                || projectile.velocity.LengthSquared() < 1f || projectile.ModProjectile is StaffSpell { Steered: true })
             {
                 return;
             }

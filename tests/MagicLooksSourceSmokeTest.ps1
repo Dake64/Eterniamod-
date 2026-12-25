@@ -3,8 +3,10 @@ $ErrorActionPreference = "Stop"
 # EVERY MAGIC WEAPON'S SHOT LOOKS ITS OWN (D-065, 2026-12-13; the owner: "quiero q cada proyectil se
 # sienta unico como en calamity, que se sienta fantaseoso y asi, y que las armas no ocupen el mismo
 # proyectil"). The family of magic:
-#   - the Nullsteel Scepter fired the Revenite Scepter's yellow bolt: it fires its own void surge
-#     now (NullsteelSurge, a LightningBoltProjectile that only changes the look);
+#   - the Nullsteel Scepter fired the Revenite Scepter's yellow bolt: since 2026-12-24 (D-077) neither
+#     fires a bolt at all -- one hammers nails that lightning runs between (ReveniteNail, NailArc), the
+#     other swings a ball of soul metal (NullSphere). Its void surge (NullsteelSurge, a
+#     LightningBoltProjectile that only changes the look) waits for whoever wants one;
 #   - the three arsenals (Infinity, Curse, Elemental) keep one projectile each, because a
 #     signature, what it leaves behind and its economy live together -- but every weapon already
 #     tags its bolt with a signature of its own and a sprite of its own, and now each signature
@@ -20,11 +22,11 @@ function Read-File($path) {
 }
 $proj = Join-Path $repoRoot "Content\Projectiles"
 
-# --- 1. The two scepters fire a bolt each ----------------------------------------------------------
+# --- 1. The two scepters share nothing ----------------------------------------------------------
 $revenite = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Magic\ReveniteScepter.cs")
 $nullsteel = Read-File (Join-Path $repoRoot "Content\Items\Weapons\Magic\NullsteelScepter.cs")
-if ($revenite -notmatch 'Item\.shoot = ModContent\.ProjectileType<LightningBoltProjectile>\(\);') { throw "The Revenite Scepter keeps its yellow lightning." }
-if ($nullsteel -notmatch 'Item\.shoot = ModContent\.ProjectileType<NullsteelSurge>\(\);') { throw "The Nullsteel Scepter fires its own surge, not the Revenite's bolt (D-065)." }
+if ($revenite -notmatch 'Item\.shoot = ModContent\.ProjectileType<ReveniteNail>\(\);') { throw "The Revenite Scepter hammers its nails (D-077)." }
+if ($nullsteel -notmatch 'Item\.shoot = ModContent\.ProjectileType<NullSphere>\(\);') { throw "The Nullsteel Scepter swings its own ball of soul metal (D-077)." }
 $surge = Read-File (Join-Path $proj "NullsteelSurge.cs")
 if ($surge -notmatch 'public class NullsteelSurge : LightningBoltProjectile') { throw "NullsteelSurge inherits the lightning bolt's flight and strike." }
 foreach ($forbidden in @('override void SetDefaults', 'override void AI\(', 'override void OnHitNPC', 'ModifyHitNPC', '\.damage\s*=', '\.penetrate\s*=')) {
@@ -103,4 +105,4 @@ foreach ($n in @('FireBoltProjectile', 'IceBoltProjectile', 'CursedBoltProjectil
     if ($src -match 'public override void AI\(\)[\s\S]*?Dust\.NewDust\(\s*Projectile\.position') { throw "$n still sheds vanilla dust as it flies; its motes are its own (D-065)." }
 }
 
-Write-Host "Magic looks source smoke test passed ($($sigs.Count) arsenal weapons, each its own signature and look; the two scepters, a bolt each)."
+Write-Host "Magic looks source smoke test passed ($($sigs.Count) arsenal weapons, each its own signature and look; the two scepters, a way each)."

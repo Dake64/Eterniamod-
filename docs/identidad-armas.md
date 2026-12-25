@@ -143,7 +143,13 @@ son cuatro pétalos.
 | Luminite Barrier | Marea | El aura sube y baja como la marea. Soltar en la cresta lanza una ola lunar completa. | Barbablanca (One Piece) |
 | Eternal Aegis | Cuatro cuartos | Cada golpe parado enciende un cuarto del escudo. Con los cuatro, se levanta una muralla de luz que estalla. | Rho Aias (Fate) |
 
-### Bastones de los elementos (Elementalista y Mago)
+### Bastones de los elementos (Elementalista y Mago) — HECHOS (2026-12-24), sin jugar
+
+Cambios al programarlos: el Ember Spark cuelga hasta cuatro polvos con el clic derecho y chasquea con el
+izquierdo; la nube del Storm Orb sigue al cursor, se carga con cada rayo que acierta y el clic derecho gasta la
+carga; al fénix lo revive el siguiente que pasa por encima del huevo; el Seismic cava hacia el cursor y sale como
+una corona de roca al soltar (no una fila de pilares); el Granite Core lanza la piedra más vieja si ya tiene cinco;
+en el Grimorio, el clic derecho pasa la página; el tornado no recoge objetos del suelo.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

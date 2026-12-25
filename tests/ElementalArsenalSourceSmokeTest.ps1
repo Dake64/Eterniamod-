@@ -1,8 +1,7 @@
 $ErrorActionPreference = "Stop"
 
-# The Elemental Mage arsenal: 7 pre-hardmode + 8 hardmode staves, each an ElementalStaff that
-# fires the shared ElementalArsenalBolt tagged with its element and its SIGNATURE, plus the
-# promotion's Elemental Apprentice Staff. Damage rises stage to stage; the staves of many
+# The Elemental Mage arsenal: 7 pre-hardmode + 8 hardmode staves, each an ElementalStaff with its
+# element and its SIGNATURE, plus the promotion's Elemental Apprentice Staff. Damage rises stage to stage; the staves of many
 # elements use Element = -1. Some staves are drop/chest rewards instead of craftable.
 #
 # 2026-10-01 (the owner: "las armas hazlas unicas tambien para cada elemento ... y balancealas
@@ -10,6 +9,12 @@ $ErrorActionPreference = "Stop"
 # round dot in four colours and seven had no signature. EVERY staff has its own signature and its
 # own missile now (the staves of many elements, one per element), and every one sits near the
 # vanilla weapon of its stage (MagicDps: 0.85x to 1x).
+#
+# 2026-12-24 (D-077, the owner: "quiero que cada arma no se sienta otra arma de la subclase si no que se
+# sienta una identidad por arma"): a missile of its own was still a missile. Each staff has its own way of
+# CASTING now (ElementalStaff.Gesture; StaffMovesSourceSmokeTest measures them), and the shared bolt is
+# left for what still flies as one: the Gale's blade, the Glacial's crystal and a lance's shards. Every
+# look of the bolt stays, and its rules with it.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
@@ -24,11 +29,11 @@ $m = Join-Path $repoRoot "Content\Items\Weapons\Magic"
 $line = @(
     @{ Name = "EmberSpark";             Dmg = 12;  Stage = 0; Element = 0;  Sig = "Cinders";    DropOnly = $false },
     @{ Name = "BorealStaff";            Dmg = 21;  Stage = 1; Element = 1;  Sig = "Shards";     DropOnly = $true  },  # ice chests
-    @{ Name = "SparkRod";               Dmg = 13;  Stage = 1; Element = 0;  Sig = "Flashpoint"; DropOnly = $true  },  # King Slime
+    @{ Name = "SparkRod";               Dmg = 14;  Stage = 1; Element = 0;  Sig = "Flashpoint"; DropOnly = $true  },  # King Slime
     @{ Name = "GaleScepter";            Dmg = 19;  Stage = 1; Element = 2;  Sig = "Carom";      DropOnly = $false },
     @{ Name = "GraniteCore";            Dmg = 26;  Stage = 1; Element = 3;  Sig = "Boulder";    DropOnly = $true  },  # granite
     @{ Name = "MagmaTome";              Dmg = 46;  Stage = 2; Element = 0;  Sig = "Hellfire";   DropOnly = $false },
-    @{ Name = "ElementalSageScepter";   Dmg = 38;  Stage = 2; Element = -1; Sig = "Lore";       DropOnly = $true  },  # Skeletron
+    @{ Name = "ElementalSageScepter";   Dmg = 31;  Stage = 2; Element = -1; Sig = "Lore";       DropOnly = $true  },  # Skeletron
     @{ Name = "PhoenixStaff";           Dmg = 75;  Stage = 3; Element = 0;  Sig = "Phoenix";    DropOnly = $false },
     @{ Name = "GlacialScepter";         Dmg = 82;  Stage = 3; Element = 1;  Sig = "Glacier";    DropOnly = $false },
     @{ Name = "StormOrb";               Dmg = 58;  Stage = 3; Element = 2;  Sig = "Ricochet";   DropOnly = $false },
@@ -92,16 +97,16 @@ for ($k = 1; $k -lt $stages.Count; $k++) {
     }
 }
 
-# The promotion staff: its own signature, your element's bolt, 66 damage (0.9x the Cursed Flames).
+# The promotion staff: its own signature, your element's ball, 66 damage (0.9x the Cursed Flames).
 $apprentice = Get-Content -Raw (Join-Path $m "ElementalApprenticeStaff.cs")
 if ($apprentice -notmatch "Item\.damage = 66;" -or $apprentice -notmatch "Item\.useTime = 20;" -or
-    $apprentice -notmatch "ModContent\.ProjectileType<ElementalArsenalBolt>\(\),[\s\S]*?element,\s*ElementalSignature\.Apprentice," -or
+    $apprentice -notmatch "new StaffCast\(player, source, position, velocity, damage, knockback, elementalist\.Element, awakened\);" -or
     $apprentice -notmatch "ElementalStaff\.AddArsenalLines\(Mod, tooltips, -1, ElementalSignature\.Apprentice,") {
-    throw "The Elemental Apprentice Staff fires your element's bolt with its APPRENTICE signature, at 66 every 20 ticks, and prints the arsenal's lines."
+    throw "The Elemental Apprentice Staff throws your element's ball (RALLY), at 66 every 20 ticks, and prints the arsenal's lines."
 }
-if ($apprentice -notmatch "bool awakened = elementalist\.Infused;" -or $apprentice -notmatch "int shots = awakened \? 2 : 1;") { throw "The Elemental Apprentice Staff, awakened, fires two bolts." }
+if ($apprentice -notmatch "bool awakened = elementalist\.Infused;" -or $apprentice -notmatch "i < \(awakened \? 2 : 1\)") { throw "The Elemental Apprentice Staff, awakened, throws two balls." }
 
-# --- Shared mechanic: one bolt parameterized by element, signature and awakening ------------------
+# --- Shared mechanic: a cast is the staff's own (Gesture), else the bolt, by element, signature and awakening ---
 $staff = Get-Content -Raw (Join-Path $m "ElementalStaff.cs")
 if ($staff -notmatch "ElementalArsenalBolt" -or $staff -notmatch "ResolveElement" -or $staff -notmatch "public abstract int Signature \{ get; \}") {
     throw "ElementalStaff fires the ElementalArsenalBolt with the resolved element, and every staff must name its own signature."
@@ -109,29 +114,23 @@ if ($staff -notmatch "ElementalArsenalBolt" -or $staff -notmatch "ResolveElement
 if ($staff -notmatch "IsActiveElementalist\(\)" -or $staff -notmatch "return ele\.Element;") {
     throw "The staves of many elements should fire the Elementalist's element when promoted."
 }
-if ($staff -notmatch "player\.whoAmI, element, Signature, wake\);" -or $staff -notmatch "player\.whoAmI, e, Signature, wake\);") {
-    throw "ElementalStaff fires the bolt with its element, its own signature and whether it is awakened."
-}
-if ($staff -notmatch "public bool Fourfold => Signature == ElementalSignature\.Fourfold \|\| Signature == ElementalSignature\.Worldheart;" -or
-    $staff -notmatch "int every = awakened \? ElementalSignature\.AwakenedFourfoldEvery : ElementalSignature\.FourfoldEvery;" -or
-    $staff -notmatch "if \(Fourfold && \+\+casts % every == 0\)" -or
-    $staff -notmatch "damage \* ElementalSignature\.FourfoldShare" -or $staff -notmatch "for \(int e = 0; e < ElementalAttunement\.Count; e\+\+\)") {
-    throw "FOURFOLD (the Grimoire, the Heart): every fourth cast (every second, awakened) looses all four elements, each at the fourfold share."
+if ($staff -notmatch "if \(Gesture\(new StaffCast\(player, source, position, velocity, damage, knockback, element, awakened\)\)\)\s*\{\s*return false;" -or
+    $staff -notmatch "player\.whoAmI, element, Signature, wake\);") {
+    throw "ElementalStaff hands the cast to the staff's own Gesture, with its element and whether it is awakened; one that has none fires the bolt."
 }
 if ($staff -notmatch "bool awakened = ele\.IsActiveElementalist\(\) && ele\.Infused;" -or
-    $staff -notmatch "if \(awakened && Signature == ElementalSignature\.Lore\)" -or
     $staff -notmatch "int shots = awakened \? System\.Math\.Max\(1, AwakenedShots\) : 1;" -or
     $staff -notmatch '"EterniaElementalAwakened"') {
-    throw "ElementalStaff: awakened, the Sage looses two elements, a staff of many bolts its fan, and every staff says what it does awakened."
+    throw "ElementalStaff: awakened, every staff casts its own way and says so."
 }
 foreach ($pair in @(@{ N = "EmberSpark"; P = "public override int AwakenedShots => ElementalSignature\.AwakenedEmberShots;" },
                     @{ N = "GaleScepter"; P = "public override int AwakenedShots => ElementalSignature\.AwakenedGaleShots;" })) {
     $c = Get-Content -Raw (Join-Path $m "$($pair.N).cs")
-    if ($c -notmatch $pair.P) { throw "$($pair.N) awakens as a fan of bolts." }
+    if ($c -notmatch $pair.P) { throw "$($pair.N) awakens as a fan." }
 }
 $resolve = [regex]::Match($staff, "protected virtual int ResolveElement\(Player player\)[\s\S]+?\n        \}").Value
 if ($resolve -match "Main\.rand" -or $resolve -notmatch "cycle = \(cycle \+ 1\) % ElementalAttunement\.Count;") { throw "The staves of many elements cycle through the four for anyone who is not an Elementalist." }
-if ($staff -notmatch '"EterniaElement"' -or $staff -notmatch '"EterniaElementalSignature"' -or $staff -notmatch "ElementalSignature\.BaseTextOf\(element\)" -or
+if ($staff -notmatch '"EterniaElement"' -or $staff -notmatch '"EterniaElementalSignature"' -or $staff -notmatch "elementLine \?\? ElementalSignature\.BaseTextOf\(element\)" -or
     $staff -notmatch 'SIGNATURE - \{ElementalSignature\.NameOf\(signature\)\}: \{ElementalSignature\.TextOf\(signature\)\}') {
     throw "Every staff prints its element's effect and its signature on its tooltip."
 }
@@ -180,7 +179,7 @@ foreach ($pin in @(
     @{ P = "case ElementalSignature\.Phoenix:\s*FlameBurst\(target, damageDone, Awakened\);"; N = "PHOENIX bursts into flame" },
     @{ P = "damageDone \* \(awakened \? ElementalSignature\.AwakenedPhoenixShare : ElementalSignature\.PhoenixShare\)"; N = "PHOENIX's burst is its share of the hit (two thirds, awakened)" },
     @{ P = "int count = awakened \? ElementalSignature\.AwakenedPhoenixTargets : ElementalSignature\.PhoenixTargets;\s*foreach \(NPC npc in Nearest\(source, radius, count\)\)"; N = "PHOENIX's burst reaches the nearest five (eight, awakened), never every foe around" },
-    @{ P = "case ElementalSignature\.Shards:\s*Shatter\(target, damageDone, Awakened\);"; N = "SHARDS: the crystal breaks" },
+    @{ P = "case ElementalSignature\.Shards:\s*Shatter\(Projectile, target, damageDone, Awakened\);"; N = "SHARDS: the crystal breaks" },
     @{ P = "int count = awakened \? ElementalSignature\.IcicleCount : ElementalSignature\.ShardCount;"; N = "SHARDS: two shards (four icicles, awakened)" },
     @{ P = "ElementalAttunement\.Water, ElementalSignature\.Icicle, 0f\);"; N = "a shard is a Water bolt of its own" },
     @{ P = "Main\.projectile\[shard\]\.localNPCImmunity\[from\.whoAmI\] = -1;"; N = "a shard never strikes the foe it broke on" },
@@ -254,6 +253,8 @@ if ($chest -notmatch "PostWorldGen" -or $chest -notmatch "BorealStaff" -or
 }
 
 # --- The signatures say what the numbers are ------------------------------------------------------
+# Every number a staff's words carry is read from the staff itself (Of(share), or the constant): a digit
+# written by hand would go stale. The few written as words are pinned here.
 function SigConst($name) {
     $c = [regex]::Match($sig, "public const (?:float|int) $name = ([0-9.]+)f?(?: / ([0-9.]+)f?)?;")
     if (-not $c.Success) { throw "ElementalSignature.$name is missing." }
@@ -261,20 +262,25 @@ function SigConst($name) {
     if ($c.Groups[2].Success) { $v = $v / [double]$c.Groups[2].Value }
     return $v
 }
+function StaffConst($staffName, $name) { return [double][regex]::Match((Get-Content -Raw (Join-Path $m "$staffName.cs")), "const (?:float|int) $name = ([0-9.]+)f?;").Groups[1].Value }
+$textOf = [regex]::Match($sig, "public static string TextOf\(int signature\)[\s\S]+?\n        \};").Value
+$wakeOf = [regex]::Match($sig, "public static string AwakenedTextOf\(int signature\)[\s\S]+?\n        \};").Value
+foreach ($entry in $line + @(@{ Name = "ElementalApprenticeStaff"; Sig = "Apprentice" })) {
+    foreach ($words in @($textOf, $wakeOf)) {
+        $said = [regex]::Match($words, "\n            $($entry.Sig) => \`$?`"([^\r\n]+)`",").Groups[1].Value
+        if ($said.Length -lt 15) { throw "$($entry.Name) does not say how it is played, or what it becomes awakened." }
+        if (($said -replace '\{[^}]*\}', '') -match '\d' -and $entry.Sig -ne "Apprentice") { throw "$($entry.Name)'s words carry a number written by hand: '$said'." }
+    }
+}
 foreach ($t in @(
-    @{ Ok = ((SigConst "CinderShare") -eq 0.2); Text = '"sheds burning cinders as it flies, a fifth of the hit each"'; N = "CINDERS: a fifth of the hit" },
-    @{ Ok = ((SigConst "FlashpointEvery") -eq 3 -and (SigConst "FlashpointBonus") -eq 0.6); Text = '"every third spark that strikes flares for 60% more"'; N = "FLASHPOINT: every third, 60% more" },
-    @{ Ok = ((SigConst "PhoenixShare") -eq (1 / 3) -and (SigConst "PhoenixTargets") -eq 5); Text = '"bursts into flame where it lands, a third of the hit to the five foes nearest"'; N = "PHOENIX: a third, five foes" },
-    @{ Ok = ((SigConst "ShardCount") -eq 2 -and (SigConst "ShardShare") -eq 0.25); Text = '"the crystal breaks into two shards that fly on, a quarter of the hit each"'; N = "SHARDS: two at a quarter" },
-    @{ Ok = ((SigConst "IcicleCount") -eq 4 -and (SigConst "IcicleShare") -eq 0.3); Text = '"the crystal breaks into four icicles, 30% each"'; N = "SHARDS, awakened: four icicles at 30%" },
-    @{ Ok = ((SigConst "GlacierFreezeOneIn") -eq 5); Text = '"a great crystal; one hit in five freezes a lesser foe"'; N = "GLACIER: one hit in five" },
-    @{ Ok = ((SigConst "CaromBounces") -eq 2); Text = '"the blade bounces off walls and floors, twice"'; N = "CAROM: twice" },
-    @{ Ok = ((SigConst "RicochetLeaps") -eq 2); Text = '"leaps to the next foe, twice"'; N = "RICOCHET: two leaps" },
-    @{ Ok = ((SigConst "SquallPierce") -eq 5); Text = '"pierces five foes and hurls them back"'; N = "SQUALL: five foes" },
-    @{ Ok = ((SigConst "BoulderFoes") -eq 3 -and (SigConst "AwakenedBoulderFoes") -eq 6); Text = '"a stone thrown in an arc that rolls along the ground through three foes"'; N = "BOULDER: three foes (six awakened)" },
-    @{ Ok = ((SigConst "AftershockRadius") -eq 2 * (SigConst "RockRadius") -and (SigConst "AftershockShare") -eq 2 * (SigConst "RockShare") -and (SigConst "AftershockTargets") -eq 5); Text = '"the ground bursts under the five foes nearest, twice as wide, for half the hit"'; N = "AFTERSHOCK: the Earth burst twice as wide and twice the share (half the hit), five foes" },
-    @{ Ok = ((SigConst "ApprenticeLink") -eq 1); Text = '"every bolt that strikes fills your Elemental Link by 1"'; N = "APPRENTICE: one Link a strike" },
-    @{ Ok = ((SigConst "FourfoldEvery") -eq 4); Text = '\$"every fourth cast looses all four elements at once'; N = "FOURFOLD: every fourth cast" })) {
+    @{ Ok = ((StaffConst "MagmaTome" "FlowEvery") -eq 30); Text = 'of the hit twice a second'; N = "MAGMA burns twice a second" },
+    @{ Ok = ((StaffConst "PhoenixStaff" "MostRebirths") -eq 2); Text = 'stronger, twice at most'; N = "PHOENIX is reborn twice" },
+    @{ Ok = ((SigConst "GlacierFreezeOneIn") -eq 5); Text = 'One hit in five freezes a lesser foe'; N = "GLACIER: one hit in five" },
+    @{ Ok = ((SigConst "ShardCount") -eq 2); Text = 'A lance breaks into two shards'; N = "LANCES: two shards" },
+    @{ Ok = ((SigConst "IcicleCount") -eq 4); Text = 'each lance breaks into four icicles'; N = "LANCES, awakened: four icicles" },
+    @{ Ok = ((SigConst "CaromBounces") -eq 2); Text = 'the blade bounces twice off walls and floors'; N = "TAILWIND: two bounces" },
+    @{ Ok = ((StaffConst "ElementalApprenticeStaff" "MostBats") -eq 3); Text = 'the third time it bursts'; N = "RALLY: the third time" },
+    @{ Ok = ((SigConst "ApprenticeLink") -eq 1); Text = 'Every strike fills your Elemental Link by 1'; N = "RALLY: one Link a strike" })) {
     if (-not $t.Ok -or $sig -notmatch $t.Text) { throw "$($t.N), and the signature says so." }
 }
 if ($sig -notmatch '"a quarter of the hit bursts onto the three foes nearest"' -or (SigConst "RockTargets") -ne 3) { throw "The Earth burst: a quarter of the hit onto the three foes nearest, and it says so." }

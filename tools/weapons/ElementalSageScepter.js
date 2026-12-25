@@ -1,70 +1,38 @@
-// Elemental Sage Scepter -- the strongest pre-Hardmode magic weapon, Skeletron's drop (D-069
-// sample). A sage's orrery on a staff of bone: a gold ring held by four spokes round a white core,
-// one gem of each element set in it -- fire at the point (fire rises), water on the low side, earth
-// at the base where the ring meets the staff, wind on the high side -- and the light passes from
-// gem to gem as it casts each element in turn. The staff is pale bone (it comes from the Dungeon's
-// guardian) bound with gold, a gold spike crowns it and a gold ferrule shoes it.
-// Element colours are ElementalAttunement.ColorOf's. Light from the top-left (the spine side, low b).
+// ELEMENTAL SAGE SCEPTER, drawn a second time (D-078, 2026-12-24) -- Skeletron's own: a staff of knuckle
+// bones, one on another, and over it a small heaven. A pale moon hangs between two hoops of gold set
+// across each other, and the four elements ride the hoops like planets: a quarter of the way on in each
+// frame, so that they meet, as its spells do.
 "use strict";
-const K = require("../weapon-kit.js");
-const N = 28;
-
+const F = require("../weapon-forge.js");
+const { ramp, mod, clamp, METAL } = F;
+const N = 30;
 const palette = {
-  i: "BDB094", i1: "8A7E66", i2: "BDB094", i3: "E6DCC0", i4: "FFF8E6",                 // bone
-  g: "B0862E", g1: "6A4A14", g2: "B0862E", g3: "E2BC52", g4: "FFF0A0",                 // gold
-  F: "D85A28", F1: "8A2A10", F2: "D85A28", F3: "FF6E32", F4: "FFC890",                 // fire
-  A: "3A78D0", A1: "1E3C8A", A2: "3A78D0", A3: "4696FF", A4: "B4DCFF",                 // water
-  V: "5AB890", V1: "2A7A5A", V2: "5AB890", V3: "96F0AA", V4: "E0FFE8",                 // wind
-  T: "9C6428", T1: "52300F", T2: "9C6428", T3: "D2A064", T4: "F4DCA8",                 // earth
-  C: "FFF8E0", c: "FFE08A",                                                            // the core (glow)
+  ...ramp("b", METAL.bone), ...ramp("g", METAL.gold), ...ramp("q", ["4A4A86", "8484C4", "C4C4F0", "F0F0FF", "FFFFFF"]),
+  ...ramp("F", ["B0301A", "FF7A26", "FFC060", "FFF4C0"]), ...ramp("A", ["2450B0", "4A9AF0", "98D6FF", "F0FCFF"]), ...ramp("V", ["2A8464", "5CD494", "B4F6CC", "F6FFF8"]), ...ramp("T", ["6E4420", "C48A48", "F0C880", "FFF2D0"]),
 };
-// The head is drawn in screen space round a point on the staff's axis: the ring, the core, and the
-// four gems in a cross on the ring, lit one per frame clockwise from the top (the order the staff
-// casts them: fire, water, earth, wind).
-const CX = 20, CY = 8, R = 4.5;
-const GEMS = [
-  { key: "F", at: [CX, CY - R], frame: 0 },
-  { key: "A", at: [CX + R, CY], frame: 1 },
-  { key: "T", at: [CX, CY + R], frame: 2 },
-  { key: "V", at: [CX - R, CY], frame: 3 },
-];
-
-function head(g, f) {
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const px = x + 0.5, py = y + 0.5, dx = px - CX, dy = py - CY, r = Math.hypot(dx, dy);
-    let k = "";
-    // the crowning spike, out along the staff's axis between the fire and water gems
-    const along = (dx - dy) / Math.SQRT2, across = (dx + dy) / Math.SQRT2;
-    if (along > 4.4 && along < 6.9 && Math.abs(across) < (along < 5.5 ? 1.1 : 0.6)) k = across < 0 ? "g4" : "g3";
-    if (r >= 3.9 && r <= 4.9) k = dx + dy < -2.5 ? "g4" : dx + dy < 1 ? "g3" : dx + dy < 3.5 ? "g2" : "g1";
-    else if (r < 3.9 && (Math.abs(dx) < 0.6 || Math.abs(dy) < 0.6)) k = dx + dy < 0 ? "g3" : "g2";
-    if (r <= 0.8) k = "C"; else if (r <= 1.6) k = "c";
-    for (const gem of GEMS) {
-      const ex = px - gem.at[0], ey = py - gem.at[1], m = Math.abs(ex) + Math.abs(ey);
-      if (m > 2.1) continue;
-      const on = gem.frame === f, lit = ex + ey < 0;
-      k = gem.key + (on ? (m < 1.1 || lit ? "4" : "3") : lit || m < 1.1 ? "2" : "1");
-    }
-    if (k) K.put(g, x, y, k);
-  }
-  return g;
-}
+const U = 27, R = 7.6;
+// a point of a hoop: at an angle round it, and whether it is on the near side
+const hoop = (which, a) => {
+  const x = Math.cos(a) * R, y = Math.sin(a) * R * 0.36, t = which ? 0.78 : -0.78;
+  return [U + x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t), Math.sin(a) * (which ? 1 : -1) > 0];
+};
 
 function draw(f) {
-  const staff = K.lat(N, (a, b) => {
-    // ---- the collar where staff and ring meet
-    if (a >= 28 && a <= 31 && Math.abs(b) <= (a === 28 ? 1 : 2)) return b < 0 ? "g3" : b < 2 ? "g2" : "g1";
-    // ---- the bone staff, bound with gold, shod in a gold ferrule
-    if (a >= 2 && a <= 27 && Math.abs(b) <= (a <= 3 ? 0 : 1)) {
-      if (a <= 5) return b < 0 ? "g3" : "g2";
-      if (a === 12 || a === 13 || a === 20 || a === 21) return b < 0 ? "g3" : b === 0 ? "g2" : "g1";
-      return b < 0 ? "i3" : b === 0 ? "i2" : "i1";
-    }
-    return "";
-  });
-  return head(staff, f);
+  const s = F.forge(N, palette);
+  s.tube([[2, 0], [18.4, 0]], ({}) => 0.9, "b");
+  for (let i = 0; i < 6; i++) s.oval(3 + i * 2.9, 0, 1.35, 1.55 + (i === 5 ? 0.5 : 0), "b", { ink: 2 });             // the knuckles
+  s.lay((u, v) => (u > 9.4 && u < 10.8 && Math.abs(v) < 1.7 ? "g" + (v < -0.4 ? 5 : v < 0.6 ? 4 : 2) : ""), { ink: 1 });
+  for (const e of [-1, 1]) s.tube([[17.6, 0], [19.4, e * 2.6], [21.8, e * 3]], [[0, 1.2], [5, 0.5]], "b", { ink: 1 });    // two fingers of bone, open under it
+  const bead = (which, a, k) => { const [u, v] = hoop(which, a); s.ball(u, v, 1.75, ({ m, tone }) => k + (m < 0.45 && tone > 2 ? 4 : clamp(tone, 1, 3)), { ink: 1 }); };
+  const beads = [[0, f * Math.PI / 8 + 0.5, "F"], [0, f * Math.PI / 8 + 0.5 + Math.PI, "A"], [1, -f * Math.PI / 8 + 1.1, "V"], [1, -f * Math.PI / 8 + 1.1 + Math.PI, "T"]];
+  const ringOf = (which, front) => {
+    for (let i = 0; i < 90; i++) { const [u, v, near] = hoop(which, (i / 90) * Math.PI * 2); if (near === front) s.dot(u, v, "g" + (front ? (v - u + U < 0 ? 5 : 4) : 2), { free: true }); }
+  };
+  for (const w of [0, 1]) ringOf(w, false);
+  for (const [w, a, k] of beads) if (!hoop(w, a)[2]) bead(w, a, k);
+  s.ball(U, 0, 2.9, ({ m, tone, u, v }) => (m < 0.99 && mod(Math.floor(u * 1.3) * 3 + Math.floor(v * 1.3) * 5, 9) === 0 && tone < 5 ? "q" + clamp(tone - 1, 1, 5) : "q" + clamp(tone, 1, 5)), { ink: 2 });      // the moon
+  for (const w of [0, 1]) ringOf(w, true);
+  for (const [w, a, k] of beads) if (hoop(w, a)[2]) bead(w, a, k);
+  return s.g;
 }
-module.exports = {
-  name: "ElementalSageScepter",
-  sprites: [{ path: "Content/Items/Weapons/Magic/ElementalSageScepter", W: N, H: N, frames: 4, ticks: 9, palette, dark: "120E14", glow: ["F3", "F4", "A3", "A4", "V3", "V4", "T3", "T4", "C", "c"], draw }],
-};
+module.exports = { name: "ElementalSageScepter", sprites: [{ path: "Content/Items/Weapons/Magic/ElementalSageScepter", W: N, H: N, frames: 4, ticks: 9, palette, dark: "1A1220", glow: ["F2", "F3", "F4", "A2", "A3", "A4", "V2", "V3", "V4", "T2", "T3", "T4"], draw }] };

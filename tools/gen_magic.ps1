@@ -282,7 +282,7 @@ $mages += @{ n='CodexOfTheInfinite'; W=13; H=16; t=6; dark='120A1A'; glow=@('in'
 # ================================ THE ELEMENTALIST ================================
 
 # The first fire: a charred stick with an ember at its end, cinders rising off it.
-$mages += @{ n='EmberSpark'; W=12; H=12; t=8; dark='140A06'; glow=@('em','emH','cn')
+$mages += @{ n='EmberSpark'; W=12; H=12; t=7; dark='140A06'; glow=@('em','emH','cn')
   pal=@{ cw='4A3428'; bd='2A1E18'; em='FF6A2A'; emH='FFE07A'; cn='FFA040' }
   fr=@{ emH=@('FFC860','FFE89A','FFFFD0','FFE89A') }
   d={ param($g,$f)
@@ -299,7 +299,7 @@ $mages += @{ n='SparkRod'; W=13; H=13; t=6; dark='140E06'; glow=@('sk','skH')
     switch ($f) { 0 { WP $g 8 1 '!sk' } 1 { WP $g 8 1 '!sk'; WP $g 11 4 '!sk' } 2 { WP $g 8 1 '!skH'; WP $g 9 2 '!sk'; WP $g 9 3 '!skH'; WP $g 10 3 '!sk'; WP $g 11 4 '!skH' } 3 { WP $g 9 2 '!sk'; WP $g 10 3 '!sk' } } } }
 
 # Boreal wood from the ice chests and a long icicle for a head; a glint runs up it.
-$mages += @{ n='BorealStaff'; W=18; H=18; t=8; dark='0C141C'; glow=@('gl')
+$mages += @{ n='BorealStaff'; W=18; H=18; t=7; dark='0C141C'; glow=@('gl')
   pal=@{ bw='7A6450'; bd='A8E0F8'; ic='9AD8F0'; gl='FFFFFF' }
   d={ param($g,$f)
     MStaff $g 0 17 10 'bw' 'bd' @(3,7)
@@ -349,7 +349,7 @@ $mages += @{ n='ElementalSageScepter'; W=16; H=16; t=9; dark='16120C'; glow=@('e
     for ($i=0;$i -lt 4;$i++){ $k = $(if ($i -eq $f) { "!e${i}H" } else { "!e$i" }); WB $g $at[$i][0] $at[$i][1] ($at[$i][0] + 1) ($at[$i][1] + 1) $k } } }
 
 # Given at the promotion: a plain staff with a prism that takes the colour of each element in turn.
-$mages += @{ n='ElementalApprenticeStaff'; W=18; H=18; t=8; dark='14100C'; glow=@()
+$mages += @{ n='ElementalApprenticeStaff'; W=18; H=18; t=10; dark='14100C'; glow=@()
   pal=@{ wd='8A6A48'; sv='C0C8D0'; pr='C83A2A' }
   fr=@{ pr=@('C83A2A','2A6AD0','4AB85A','B8882A'); prL=@('FF9A6A','8AD8FF','B8FFB0','FFE08A'); prD=@('6A1A1A','1A2A6A','1A5A2A','5A3A10') }
   d={ param($g,$f)
@@ -381,7 +381,7 @@ $mages += @{ n='GlacialScepter'; W=17; H=17; t=8; dark='0C1420'; glow=@('gl')
     MDia $g 12 5 7 3 { param($u, $v) if (($u -eq $gu -or $u -eq $gu + 1) -and [Math]::Abs($u) / 7 + [Math]::Abs($v) / 3 -le 1 -and $v -le 0) { '!gl' } else { '' } } } }
 
 # A storm held in glass: dark cloud inside, lightning forking through it, gripped by a claw.
-$mages += @{ n='StormOrb'; W=15; H=15; t=6; dark='0A0E18'; glow=@('lt','ltH')
+$mages += @{ n='StormOrb'; W=15; H=15; t=8; dark='0A0E18'; glow=@('lt','ltH')
   pal=@{ hd='8A90A8'; au='E8C860'; gs='4A6A9A'; cl='2A3448'; lt='FFF07A'; ltH='FFFFFF'; hi='E8F4FF' }
   fr=@{ gs=@('4A6A9A','4A6A9A','6A8AC0','4A6A9A') }
   d={ param($g,$f)
@@ -393,7 +393,7 @@ $mages += @{ n='StormOrb'; W=15; H=15; t=6; dark='0A0E18'; glow=@('lt','ltH')
     WP $g 7 2 '!hi'; WP $g 8 1 '!hi' } }
 
 # A squall in a funnel, spinning on a ship's staff (the pirates'): the stripes turn round it.
-$mages += @{ n='HurricaneStaff'; W=19; H=19; t=5; dark='10141C'; glow=@()
+$mages += @{ n='HurricaneStaff'; W=19; H=19; t=6; dark='10141C'; glow=@()
   pal=@{ dk='6A4A2A'; bs='C8A040'; tn='A8C0D4'; tnS='5A7A98'; db='8A7A5A' }
   d={ param($g,$f)
     MStaff $g 0 18 11 'dk' 'bs' @(3,7)
@@ -405,7 +405,7 @@ $mages += @{ n='HurricaneStaff'; W=19; H=19; t=5; dark='10141C'; glow=@()
 
 # Golem's stone: a lihzahrd sceptre with a spearhead of rock, its sun-crack glowing, two shards
 # of stone hovering beside it.
-$mages += @{ n='SeismicScepter'; W=17; H=17; t=8; dark='140A06'; glow=@('cr')
+$mages += @{ n='SeismicScepter'; W=17; H=17; t=9; dark='140A06'; glow=@('cr')
   pal=@{ lz='A0502A'; bd='E0A040'; rk='8A7A68'; cr='FFB040'; pb='6A5C4E' }
   fr=@{ cr=@('C87A20','FFB040','FFE08A','FFB040') }
   d={ param($g,$f)
@@ -417,7 +417,7 @@ $mages += @{ n='SeismicScepter'; W=17; H=17; t=8; dark='140A06'; glow=@('cr')
 
 # The four elements quarter its cover -- fire, water, earth and wind -- and each lights in turn
 # round the glyph in the middle.
-$mages += @{ n='GrimoireOfFiveElements'; W=13; H=16; t=8; dark='120E0C'; glow=@('gy')
+$mages += @{ n='GrimoireOfFiveElements'; W=13; H=16; t=12; dark='120E0C'; glow=@('gy')
   pal=@{ cv='3A3030'; tr='D8B040'; qf='A83A2A'; qw='2A5AA8'; qe='7A5A2A'; qn='3A8A4A'; qfB='FF7A4A'; qwB='6AB0FF'; qeB='D8A050'; qnB='7AE08A'; gy='FFFFFF' }
   d={ param($g,$f)
     MBook $g 6 6 6 6 'cv' 'tr'
@@ -429,7 +429,7 @@ $mages += @{ n='GrimoireOfFiveElements'; W=13; H=16; t=8; dark='120E0C'; glow=@(
 
 # Fragments of the Nebula Pillar: a dark nebula heart with four comets, one per element, wheeling
 # round it.
-$mages += @{ n='CataclysmStaff'; W=21; H=21; t=6; dark='10081A'; glow=@('c0','c1','c2','c3','tl')
+$mages += @{ n='CataclysmStaff'; W=21; H=21; t=8; dark='10081A'; glow=@('c0','c1','c2','c3','tl')
   pal=@{ nb='6A2A8A'; nf='FF6AD8'; nc='3A1A5A'; c0='FF7A3A'; c1='6AB8FF'; c2='8AE88A'; c3='E8C060'; tl='C890E8' }
   d={ param($g,$f)
     MStaff $g 0 20 11 'nb' 'nf' @(3,7,10)
@@ -439,7 +439,7 @@ $mages += @{ n='CataclysmStaff'; W=21; H=21; t=6; dark='10081A'; glow=@('c0','c1
 
 # The world-heart: a small world turning inside a cage of luminite leaves, on a staff of the
 # Moon Lord's metal.
-$mages += @{ n='HeartOfGaia'; W=21; H=21; t=8; dark='081410'; glow=@()
+$mages += @{ n='HeartOfGaia'; W=21; H=21; t=14; dark='081410'; glow=@()
   pal=@{ lm='3AA898'; lf='6AD86A'; lfL='C8FFB0'; oc='2A5AB8'; ld='4AA83A'; hi='F4FFFC'; cl='E8F0F4' }
   d={ param($g,$f)
     MStaff $g 0 20 11 'lm' 'lf' @(3,7,10)
@@ -469,7 +469,7 @@ $mages += @{ n='ReveniteScepter'; W=20; H=8; t=8; dark='0A140E'; glow=@('rc','rc
     WB $g 16 2 18 5 '!rc'; WP $g 19 3 '!rc'; WP $g 19 4 '!rc'; WP $g 17 3 '!rcH'; WP $g 16 2 '!rcH'; WB $g 16 5 18 5 '!rcD'; WP $g 17 2 '!gl'; WB $g 6 3 11 3 '!rvL' } }
 
 # Nullsteel: dense and heavy, a block of a head with the void inside it, swelling and drawing in.
-$mages += @{ n='NullsteelScepter'; W=21; H=9; t=8; dark='0C0814'; glow=@('vd','vdH','mt')
+$mages += @{ n='NullsteelScepter'; W=21; H=9; t=16; dark='0C0814'; glow=@('vd','vdH','mt')
   pal=@{ ns='3A2A58'; gp='241838'; bd='6A5A98'; vd='B060FF'; vdH='F0D8FF'; mt='D8A8FF'; hl='C8B8F0' }
   d={ param($g,$f)
     WB $g 0 3 3 5 'gp'; WB $g 4 3 9 5 'ns'; WB $g 6 3 6 5 'bd'

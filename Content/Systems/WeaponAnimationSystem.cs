@@ -134,7 +134,7 @@ namespace Eternia.Content.Systems
             ("BookOfCollapse", 4, 7),        // rings close in and flash at the centre
             ("ScepterOfTheEnd", 4, 9),       // the sand runs through the hourglass
             ("NecronomiconOfEternia", 4, 8), // a specter rises off the pages, the eyes kindle
-            ("ApprenticeWand", 4, 9),        // the crystal fills with charge and flashes
+            ("ApprenticeWand", 4, 9),        // the light gathers at the brush, and drops
             ("ManaSpark", 4, 8),             // a mote of mana circles the star
             ("StarlitWand", 4, 8),           // a star falls into the sapphire, it glints
             ("WellspringTome", 4, 9),        // the cup fills, brims and spills
@@ -143,24 +143,24 @@ namespace Eternia.Content.Systems
             ("Loopstaff", 4, 6),             // a spark runs round the loop
             ("BoundlessOrb", 4, 8),          // the ring of light turns round the hole
             ("CodexOfTheInfinite", 4, 6),    // a light runs round the infinity
-            ("EmberSpark", 4, 8),            // the ember glows, cinders rise
-            ("SparkRod", 4, 6),              // a spark leaps the striker's gap
-            ("BorealStaff", 4, 8),           // a glint runs up the icicle
-            ("GraniteCore", 4, 9),           // the core bobs, its veins pulse
-            ("GaleScepter", 4, 7),           // a gust curls round the cloud
-            ("MagmaTome", 4, 7),             // the cracks breathe, the flame glyph burns
-            ("ElementalSageScepter", 4, 9),  // the light passes from gem to gem
-            ("ElementalApprenticeStaff", 4, 8), // the prism takes each element's colour
+            ("EmberSpark", 4, 7),            // the ember under the fingers breathes
+            ("SparkRod", 4, 6),              // the fuse at the end of the string spits
+            ("BorealStaff", 5, 7),           // a glint goes from lance to lance
+            ("GraniteCore", 6, 9),           // in hand, a STATE: the stones gone from round the core
+            ("GaleScepter", 4, 7),           // the wings beat, the ribbons fly
+            ("MagmaTome", 4, 7),             // the lava brims and runs over
+            ("ElementalSageScepter", 4, 9),  // the four elements ride their hoops
+            ("ElementalApprenticeStaff", 4, 10),// in hand, a STATE: your element
             ("PhoenixStaff", 4, 6),          // the phoenix beats its wings
             ("GlacialScepter", 4, 8),        // a glint sweeps the ice
-            ("StormOrb", 4, 6),              // lightning forks through the cloud
-            ("HurricaneStaff", 4, 5),        // the funnel's bands roll, debris circles
-            ("SeismicScepter", 4, 8),        // the crack glows, the stones hover
-            ("GrimoireOfFiveElements", 4, 8), // each element's quarter lights in turn
-            ("CataclysmStaff", 4, 6),        // four comets wheel round the nebula
-            ("HeartOfGaia", 4, 8),           // the world turns, clouds drift over it
-            ("ReveniteScepter", 4, 8),       // the red crystal pulses
-            ("NullsteelScepter", 4, 8),      // the void swells and draws in
+            ("StormOrb", 4, 8),              // in hand, a STATE: its charge
+            ("HurricaneStaff", 4, 6),        // a wave rolls across the fan
+            ("SeismicScepter", 4, 9),        // in hand, a STATE: the hand closing
+            ("GrimoireOfFiveElements", 4, 12),// in hand, a STATE: the page it is open at
+            ("CataclysmStaff", 4, 8),        // in hand, a STATE: how far the circle is open
+            ("HeartOfGaia", 4, 14),          // in hand, a STATE: the season of its last cast
+            ("ReveniteScepter", 5, 8),       // in hand, a STATE: the nails that are out
+            ("NullsteelScepter", 2, 16),     // in hand, a STATE: its sphere in, and out
 
             // tools/gen_summon_items.ps1 -- the Summoner's: whips, grimoires, drone kits, legion standards,
             // the old pack's keepsakes and the Tamer's Whistle
