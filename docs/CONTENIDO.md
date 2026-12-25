@@ -143,14 +143,14 @@ abre ese archivo para saber cuál de las dos.
 | `ExperimentalPhotonRifle` | Experimental Photon Rifle | ModItem | 26 | 15 |  | LightRed | 14 EnergyCrystal, 5 PlasmaCore @ Anvils | Receta | hecho |
 | `ExperimentalPlasmaShotgun` | Experimental Plasma Shotgun | ModItem | 10 | 34 |  | Orange | 15 EnergeticFragment, 6 PlasmaCore, 10 EnergyCrystal @ Anvils | Receta | hecho |
 | `FalconBow` | Falcon Bow | ArcherBow | 10 | 24 |  | Green | 8 EterniaEvilBar (grupo), 10 Wood @ Anvils | Receta | hecho |
-| `Frostpiercer` | Frostpiercer | ArcherBow | 32 | 16 |  | Pink |  | drop IceMimic (ArcherObtentionGlobalNPC) 1/3 | hecho |
+| `Frostpiercer` | Frostpiercer | ArcherBow | 26 | 16 |  | Pink |  | drop IceMimic (ArcherObtentionGlobalNPC) 1/3 | hecho |
 | `FrostSweeper` | Frost Sweeper | GunnerGun | 18 | 36 |  | Lime | 10 HallowedBar, 8 SoulofMight, 30 IceBlock @ MythrilAnvil | Receta | hecho |
 | `FusionRifle` | Fusion Rifle | EnergyWeapon | 60 | 11 |  | Yellow | 14 SpectreBar, 10 PlasmaCore, 5 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `HellfireRepeater` | Hellfire Repeater | GunnerGun | 58 | 26 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `HuntersBranch` | Hunter's Branch | ArcherBow | 5 | 23 |  | White | 12 Wood, 4 Gel @ WorkBenches | Receta | hecho |
 | `HyperBeam` | Hyper Beam | EnergyWeapon | 34 | 7 |  | Yellow | 16 ChlorophyteBar, 14 PlasmaCore, 6 AncientBattery @ MythrilAnvil | Receta | hecho |
 | `IonRifle` | Ion Rifle | EnergyWeapon | 55 | 12 |  | LightPurple | 12 HallowedBar, 6 PlasmaCore, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
-| `JungleStinger` | Jungle Stinger | ArcherBow | 8 | 22 |  | Orange | 8 Stinger, 6 JungleSpores, 3 Vine @ Anvils | Receta | hecho |
+| `JungleStinger` | Jungle Stinger | ArcherBow | 7 | 22 |  | Orange | 8 Stinger, 6 JungleSpores, 3 Vine @ Anvils | Receta | hecho |
 | `LaserRifle` | Laser Rifle | EnergyWeapon | 43 | 10 |  | LightRed | 8 EterniaMythril (grupo), 10 EnergyCrystal, 6 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `MoltenLongbow` | Molten Longbow | ArcherBow | 24 | 20 |  | Orange | 14 HellstoneBar @ Anvils | Receta | hecho |
 | `MythrilPrecisionBow` | Mythril Precision Bow | ArcherBow | 25 | 16 |  | LightPurple | 12 EterniaMythril (grupo), 6 SoulofLight @ MythrilAnvil | Receta | hecho |

@@ -69,12 +69,12 @@ foreach ($bow in $bows) {
 
 # --- Signature effects wired -------------------------------------------------
 
-if ($bowSrc["FalconBow"] -notmatch "\+\+shotCounter % Every == 0" -or $bowSrc["FalconBow"] -notmatch "public const int Every = 3;") {
-    throw "FalconBow should empower every third shot."
+if ($bowSrc["FalconBow"] -notmatch "\+\+shotCounter % Every != 0" -or $bowSrc["FalconBow"] -notmatch "public const int Every = 3;") {
+    throw "Every third arrow of the FalconBow is a falcon."
 }
 
 if ($bowSrc["JungleStinger"] -notmatch "BuffID\.Poisoned") {
-    throw "JungleStinger should poison and reward poisoned targets."
+    throw "JungleStinger should poison its targets."
 }
 
 if ($bowSrc["CrimsonHunter"] -notmatch "hit\.Crit" -or $bowSrc["CrimsonHunter"] -notmatch "HealEffect") {
@@ -111,7 +111,7 @@ if ($bowSrc["EclipseRecurve"] -notmatch "pierceHits") {
     throw "EclipseRecurve should ramp damage per pierced enemy."
 }
 
-if ($bowSrc["DragonboneBow"] -notmatch "SpectralDragon") {
+if ($bowSrc["DragonboneBow"] -notmatch "BowDraw\.Begin<DragonDraw>" -or (Read-File (Join-Path $projDir "BowMoves\DragonDraw.cs")) -notmatch "Send<SpectralDragon>") {
     throw "DragonboneBow should loose a spectral dragon."
 }
 

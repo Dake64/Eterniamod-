@@ -9,6 +9,7 @@ using Terraria.ModLoader.IO;
 
 using Eternia.Content.Players;
 using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Globals
 {
@@ -145,7 +146,8 @@ namespace Eternia.Content.Globals
             Lighting.AddLight(projectile.Center, ArcherHunt.EyeColor.ToVector3() * (legendary ? 0.6f : 0.35f));
 
             // The Hawk's Eye: the arrow bends toward the prey -- the owner's, synced.
-            if (projectile.owner == Main.myPlayer)
+            // (what goes its own way -- a falcon, a dragon, BowSpell -- is not bent)
+            if (projectile.owner == Main.myPlayer && projectile.ModProjectile is not StaffSpell)
             {
                 Seek(projectile);
             }

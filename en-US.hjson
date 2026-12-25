@@ -1633,32 +1633,50 @@ Mods: {
 
 			WoodlandLongbow: {
 				DisplayName: Woodland Longbow
-				Tooltip: Deals up to 20% more damage the farther the target: from 15 tiles away, in full at 40.
+				Tooltip:
+					'''
+					For whoever would rather not be seen
+					'''
 			}
 
 			FalconBow: {
 				DisplayName: Falcon Bow
-				Tooltip: Every third arrow strikes 30% harder, with 15% more critical strike chance.
+				Tooltip:
+					'''
+					It hunts beside you
+					'''
 			}
 
 			WindWhisper: {
 				DisplayName: Wind Whisper
-				Tooltip: Arrows pierce one enemy and accelerate as they fly.
+				Tooltip:
+					'''
+					Its arrows gather speed for as long as they fly
+					'''
 			}
 
 			JungleStinger: {
 				DisplayName: Jungle Stinger
-				Tooltip: Poisons its targets; your arrows bite 15% harder into a poisoned foe.
+				Tooltip:
+					'''
+					Poisons its targets
+					'''
 			}
 
 			CrimsonHunter: {
 				DisplayName: Crimson Hunter
-				Tooltip: Critical hits heal you 3 life.
+				Tooltip:
+					'''
+					Every arrow it looses, it keeps
+					'''
 			}
 
 			CorruptHunter: {
 				DisplayName: Corrupt Hunter
-				Tooltip: Arrows sap enemy defense (Ichor).
+				Tooltip:
+					'''
+					Saps its foes' defense (Ichor)
+					'''
 			}
 
 			MoltenLongbow: {
@@ -1683,7 +1701,10 @@ Mods: {
 
 			ChlorophyteSniperBow: {
 				DisplayName: Chlorophyte Sniper Bow
-				Tooltip: Arrows gently correct their aim toward nearby enemies.
+				Tooltip:
+					'''
+					Its arrows go through one foe, and lean toward those with no root of yours
+					'''
 			}
 
 			TempleJudgement: {
@@ -1693,7 +1714,10 @@ Mods: {
 
 			EclipseRecurve: {
 				DisplayName: Eclipse Recurve
-				Tooltip: Arrows pierce four more foes, and hit 15% harder for every foe they have already passed through.
+				Tooltip:
+					'''
+					The sun on one limb, the moon on the other
+					'''
 			}
 
 			DragonboneBow: {

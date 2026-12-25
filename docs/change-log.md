@@ -17,6 +17,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Los 19 arcos: cada uno dispara a su manera y se tensa de verdad (D-077 y D-078)
+
+Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Las malditas, en `de1874d`.
+
+- **El gesto** (`ArcherBow.Gesture`, `SecondUse` para el clic derecho y `OnArrowGround` para la flecha que toca el
+  suelo): 23 piezas nuevas en `Projectiles/Ranger/BowMoves` sobre `BowSpell`, `StuckSpell` (lo que se queda en el
+  enemigo), `SkyShot` (lo que cae del cielo) y `BowDraw` (la cuerda que se mantiene). Todo sigue siendo flecha: la presa,
+  la distancia y la Concentración lo leen.
+- **Textos:** `BowSignatures` dice qué hace cada botón con los números del código; el `.hjson` guarda una línea corta.
+- **Dibujo** (`tools/weapons/ArcherBows.js`, nuevo): cinco cuadros que son la cuerda (reposo, flecha puesta y tres de
+  tensión); las palas se doblan, la cuerda hace su V y cada arco despierta lo suyo: el halcón pliega las alas, la lava
+  sube, el corazón se hincha, el cráneo abre las fauces, sale el sol. `RangerBows.js` se queda con las dos ballestas.
+- **Balance** (`BowDpsSourceSmokeTest`, leído del código): cuerda normal, de 0,86 a 0,98 veces la vanilla de su etapa;
+  jugado como pide, de 1,08 a 1,49 (tope 1,7). Jungle Stinger 8 → 7 y Frostpiercer 32 → 26: su firma ya paga el resto.
+- **Pruebas:** nueva `BowMovesSourceSmokeTest`. Cambió la regla y por eso la prueba en `BowDps`, `ArcherArsenal`,
+  `ArcherConcentration` y `HeldWeapons`.
+- Verificación: compila y pasan las 224 pruebas; vistos en el banco. **No vistos dentro del juego ni en
+  multijugador.** Las guías del Archer esperan a la 0.12.
+
 ## 2026-12-24 - Las 13 armas malditas: cada una maldice a su manera y lo enseña (D-077 y D-078)
 
 Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). La magia infinita, en `67a93e1`.

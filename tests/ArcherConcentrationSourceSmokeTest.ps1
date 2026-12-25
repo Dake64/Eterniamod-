@@ -134,8 +134,8 @@ if ($global -notmatch "binaryWriter\.Write\(\(byte\)\(legendary \? 2 : perfect \
     throw "The Perfect Shot travels with the arrow (Send/ReceiveExtraAI): every screen sees the gold."
 }
 $postAI = Get-Block $global "public override void PostAI(Projectile projectile)"
-if ($postAI -notmatch "if \(!shaped\)" -or $postAI -notmatch "DustID\.GoldFlame" -or $postAI -notmatch "if \(projectile\.owner == Main\.myPlayer\)\s*\{\s*Seek\(projectile\);") {
-    throw "A Perfect Shot trails gold on every client, and the owner bends it toward the prey."
+if ($postAI -notmatch "if \(!shaped\)" -or $postAI -notmatch "DustID\.GoldFlame" -or $postAI -notmatch "if \(projectile\.owner == Main\.myPlayer && projectile\.ModProjectile is not StaffSpell\)\s*\{\s*Seek\(projectile\);") {
+    throw "A Perfect Shot trails gold on every client, and the owner bends it toward the prey (not what a bow sends that goes its own way: D-077)."
 }
 $seek = Get-Block $global "private static void Seek(Projectile projectile)"
 if ($seek -notmatch "archer\?\.PreyNpc" -or $seek -notmatch "ArcherHunt\.EyeSeekRange" -or $seek -notmatch "ArcherHunt\.EyeSeekTurn" -or $seek -notmatch "projectile\.netUpdate = true;") {

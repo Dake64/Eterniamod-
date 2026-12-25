@@ -244,7 +244,7 @@ foreach ($png in Get-ChildItem (Join-Path $repoRoot "Content\Items\Weapons\Magic
 }
 # --- the Ranger's bows and guns (D-069, 2026-12-17) -------------------------------------------------
 # Every bow, crossbow and gun -- the Archer's, the Gunslinger's, the Energy Gunner's and the lab's, and
-# the Ranger promotions -- is drawn by a design in tools/weapons (RangerBows, GunslingerGuns,
+# the Ranger promotions -- is drawn by a design in tools/weapons (ArcherBows, RangerBows, GunslingerGuns,
 # EnergyGuns, LabGuns, Chatterbox) and HELD by its own look: the three bases are IHeldWeapons whose
 # virtual grip and muzzle each weapon overrides with its design's numbers (texture pixels on frame 0),
 # so each weapon's Item.width/height is its sprite's frame. A bow draws back and flashes nothing; a gun
@@ -267,7 +267,8 @@ foreach ($dir in 'Ranger', 'Promotion') {
         if ($dir -eq 'Promotion' -and $c -notmatch '\bIHeldWeapon\b') { continue }   # a promotion of another family (a mace, a yoyo) keeps vanilla's use
         if ($c -notmatch "class $n\s*:[^{]*\b(IHeldWeapon|IHeldSwing|ArcherBow|GunnerGun|EnergyWeapon|ElementalStaff|CurseWeapon|InfinityWeapon)\b") { throw "$n is held by its own look (IHeldWeapon)." }
         if ($c -notmatch 'HeldGrip' -and $c -notmatch 'class \w+\s*:\s*\w*(Staff|Weapon)\b') { throw "$n names its own grip and muzzle (from its design)." }
-        $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / 4; $img.Dispose()
+        $many = [int][regex]::Match((Src "Content\Systems\WeaponAnimationSystem.cs"), '\("' + $n + '", (\d+), \d+\)').Groups[1].Value; if ($many -lt 1) { $many = 4 }   # (a bow has five: its string, D-078)
+        $img = [System.Drawing.Image]::FromFile($png.FullName); $w = $img.Width; $fh = $img.Height / $many; $img.Dispose()
         if ($c -notmatch "Item\.width = $w;" -or $c -notmatch "Item\.height = $fh;") { throw "$n's frame must be its sprite's ($w x $fh): its grip and muzzle are placed on it." }
     }
 }

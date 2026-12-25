@@ -8,6 +8,29 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 19 arcos (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Archer y flechas.
+  - **Training Bow**: mantener y soltar justo en el clic (la chapita salta). **Ojo:** decir si la ventana es corta.
+  - **Hunter's Branch**: disparar corriendo y quieto; clic derecho en el suelo: salto hacia atrás con dos flechas.
+  - **Woodland Longbow**: clic derecho con un muro en medio: la flecha cae del cielo en el cursor.
+  - **Revenite Longbow** (cualquier Ranger): mantener hasta el final frente a un enemigo pequeño con una pared detrás.
+  - **Falcon Bow**: cada tercera flecha es un halcón; con dos o tres volando, clic derecho.
+  - **Wind Whisper**: mantener y mover el cursor: las flechas giran detrás de él.
+  - **Jungle Stinger**: varias flechas al mismo enemigo (colmena y avispas) y matarlo: la colmena cae y sigue.
+  - **Corrupt Hunter**: disparar al suelo cerca de un enemigo.
+  - **Crimson Hunter**: cinco flechas y clic derecho; mirar que cura 12 de vida como mucho.
+  - **Molten Longbow**: una flecha al suelo y disparar a través del fuego.
+  - **Longbow** (promoción): quieto, tres respiros, y soltar. Moverse a mitad pierde el aire.
+  - **Mythril Precision Bow**: cinco flechas en el mismo punto (el anillo).
+  - **Frostpiercer**: cinco flechas a un enemigo con otros cerca.
+  - **Chlorophyte Sniper Bow**: poner raíces en tres enemigos, pegar a uno, y clic derecho.
+  - **Eclipse Recurve**: cuatro soles y luego una luna (clic derecho). Que el eclipse no moleste a la vista.
+  - **Temple Judgement**: tres pilares (flecha al suelo o clic derecho): los rayos van entre ellos.
+  - **Dragonbone Bow**: mantener hasta que brille y soltar.
+  - **Celestial Horizon**: clic derecho sobre un enemigo y disparar; clic derecho sobre uno mismo la cierra.
+  - **Eternal Horizon**: mantener hasta ver la línea y soltar.
+  - **Los clics derechos** que solo recogen (halcones, hilos, raíces, carta) no gastan flecha. **Duda abierta:** sí
+    cuentan como un uso del arco para la Concentración (podrían gastar un disparo Perfecto o Legendario).
+  - **En multijugador:** halcones, hilos, colmenas, hielo, raíces, pilares, dragones y corte en las dos pantallas.
 - **P1 · Las 13 armas malditas (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Mago que tenga
   Dark Ritual; las dos últimas, con Corrupción encima. El clic derecho de estas armas no gasta Energía.
   - **Initiate's Grimoire**: cinco clavos en un enemigo (el muñeco los enseña) y clic derecho: cae un martillo.

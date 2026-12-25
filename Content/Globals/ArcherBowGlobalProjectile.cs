@@ -1,4 +1,5 @@
 using System.IO;
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -7,6 +8,7 @@ using Terraria.ModLoader.IO;
 
 using Eternia.Content.Items.Weapons.Ranger;
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Globals
 {
@@ -29,12 +31,16 @@ namespace Eternia.Content.Globals
         public int bowType = -1;
         public bool perfectArrow;
 
-        // A bow's signature shot (the Celestial Horizon's star rain): marked at spawn by the bow
-        // that counts them, read on the owner's hit.
+        // A bow's own mark on an arrow -- the Celestial Horizon's star rain, the Eclipse Recurve's moon, the
+        // Molten Longbow's arrow alight, the Hunter's Branch's still shot: set by the bow, read where it
+        // acts, and sent with the arrow.
         public bool signatureShot;
 
         // How many enemies this arrow has already pierced (Eclipse Recurve ramps on it).
         public int pierceHits;
+
+        // Updates since it was loosed, for a bow that counts them (the Hunter's Branch's straight stretch).
+        public int age;
 
         private ArcherBow Bow =>
             bowType >= 0 ? ModContent.GetModItem(bowType) as ArcherBow : null;
@@ -60,6 +66,12 @@ namespace Eternia.Content.Globals
                 return;
             }
 
+            // (what a bow does besides its arrow is no arrow of it: BowSpell)
+            if (projectile.ModProjectile is StaffSpell)
+            {
+                return;
+            }
+
             var archer = player.GetModPlayer<ArcherPlayer>();
 
             bowType = use.Item.type;
@@ -70,12 +82,14 @@ namespace Eternia.Content.Globals
         {
             binaryWriter.Write(bowType);
             bitWriter.WriteBit(perfectArrow);
+            bitWriter.WriteBit(signatureShot);
         }
 
         public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
         {
             bowType = binaryReader.ReadInt32();
             perfectArrow = bitReader.ReadBit();
+            signatureShot = bitReader.ReadBit();
         }
 
         public override void AI(Projectile projectile)
@@ -93,6 +107,20 @@ namespace Eternia.Content.Globals
             {
                 bow.UpdateArrow(projectile, player);
             }
+        }
+
+        // The arrow met the ground: its bow may have something to do there (the owner's; it dies as always).
+        public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
+        {
+            ArcherBow bow = Bow;
+            Player player = Owner(projectile);
+
+            if (bow != null && player != null && projectile.owner == Main.myPlayer)
+            {
+                bow.OnArrowGround(projectile, player, oldVelocity);
+            }
+
+            return true;
         }
 
         public override void ModifyHitNPC(

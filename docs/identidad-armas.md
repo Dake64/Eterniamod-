@@ -214,7 +214,10 @@ cierra un dominio (100 de Corrupción y 40 de Energía). El Book of Collapse con
 | Scepter Of The End | Cuenta atrás | Su reloj de arena se pone sobre el enemigo y baja con cada golpe. Al vaciarse, cae la sentencia. | Death Note |
 | Necronomicon Of Eternia | Dominio | Clic derecho con mucha Corrupción: una cúpula se cierra unos segundos y dentro tus maldiciones no fallan. | Expansión de Dominio (Jujutsu Kaisen) |
 
-### Arcos (Archer)
+### Arcos (Archer) — HECHOS (2026-12-24), sin jugar
+
+Cambios al programarlos: el Training Bow mantiene y suelta en el clic; el Celestial Horizon abre su carta con el clic
+derecho y las flechas llueven dentro; el Eternal Horizon se carga manteniendo. Los 19 arcos se tensan cuadro a cuadro.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

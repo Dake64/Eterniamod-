@@ -1,5 +1,5 @@
 // Shared drawing helpers for the Ranger's weapons redrawn with codixel (D-069, 2026-12-17): the bows
-// (tools/weapons/RangerBows.js) and the guns (GunslingerGuns.js, EnergyGuns.js, LabGuns.js). Not a
+// (the crossbows of tools/weapons/RangerBows.js; the bows moved to the forge, ArcherBows.js) and the guns (GunslingerGuns.js, EnergyGuns.js, LabGuns.js). Not a
 // design itself: gen_weapons.js reads only tools/weapons. Helpers, not moulds -- every weapon picks its
 // own shape with them and adds what makes it itself (D-060).
 //

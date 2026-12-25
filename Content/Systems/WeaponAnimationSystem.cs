@@ -98,26 +98,26 @@ namespace Eternia.Content.Systems
             ("EnergySidearm", 4, 8),         // the heat gauge fills, then pings
 
             // tools/gen_bows.ps1 -- the Ranger's bows and the Archer's
-            ("TrainingBow", 4, 10),          // the ribbon at the nocking point flutters
-            ("HuntersBranch", 4, 9),         // the twig's leaves flutter
-            ("WoodlandLongbow", 4, 10),      // a firefly circles it
-            ("FalconBow", 4, 8),             // three pips count to the third shot, then flash
-            ("WindWhisper", 4, 7),           // the wind streams past
-            ("JungleStinger", 4, 8),         // a hornet buzzes round it
-            ("CorruptHunter", 4, 9),         // the worm peeks out of the grip
-            ("CrimsonHunter", 4, 8),         // the heart beats
-            ("MoltenLongbow", 4, 7),         // lava runs down the limbs, sparks rise
-            ("ReveniteLongbow", 4, 9),       // the soul-stones wake from the grip out
-            ("MythrilPrecisionBow", 4, 8),   // the cams turn, the sight pin brightens
-            ("Frostpiercer", 4, 8),          // an icicle grows under the tip and breaks
-            ("ChlorophyteSniperBow", 4, 9),  // a tendril uncurls from the seed pod
-            ("EclipseRecurve", 4, 9),        // the moon crosses the sun
-            ("TempleJudgement", 4, 8),       // the glyphs light one after another
-            ("DragonboneBow", 4, 8),         // the skull's eye glows, mist curls from its jaws
-            ("CelestialHorizon", 4, 8),      // the four fragments flare in turn
-            ("EternalHorizon", 4, 9),        // a dawn climbs the limbs toward the void
+            ("TrainingBow", 5, 11),          // drawn: its clicker snaps up
+            ("HuntersBranch", 5, 10),        // drawn: its leaves shake
+            ("WoodlandLongbow", 5, 11),      // drawn: the flower opens
+            ("FalconBow", 5, 10),            // drawn: it folds its wings
+            ("WindWhisper", 5, 8),           // drawn: the air streams off it
+            ("JungleStinger", 5, 9),         // drawn: its wings go up, venom on the stings
+            ("CorruptHunter", 5, 10),        // drawn: the orb fills, its eyes open
+            ("CrimsonHunter", 5, 8),         // drawn: the heart fills, the ribs open
+            ("MoltenLongbow", 5, 9),         // drawn: the fire climbs to the tips
+            ("ReveniteLongbow", 5, 11),      // drawn: the soul-stones light one by one
+            ("MythrilPrecisionBow", 5, 9),   // drawn: its wheels turn, its sight comes on
+            ("Frostpiercer", 5, 9),          // drawn: crystals break out of its back
+            ("ChlorophyteSniperBow", 5, 10), // drawn: the bulb opens on its eye
+            ("EclipseRecurve", 5, 10),       // drawn: the dark goes over the sun
+            ("TempleJudgement", 5, 10),      // drawn: the glyphs light, then the face
+            ("DragonboneBow", 5, 9),         // drawn: the skull opens its jaws
+            ("CelestialHorizon", 5, 9),      // drawn: the four stars come out
+            ("EternalHorizon", 5, 10),       // drawn: the sun comes up over the line
             ("NullsteelRepeater", 4, 8),     // a bolt slides into the groove, the void burns
-            ("Longbow", 4, 10),              // the string hums
+            ("Longbow", 5, 12),              // drawn: a silk band goes white with every breath
             ("ResonantCrossbow", 4, 8),      // the tuning fork rings, a note rises
 
             // tools/gen_magic.ps1 -- the Cursed Mage's, the Infinity Mage's, the Elementalist's, the Mage's

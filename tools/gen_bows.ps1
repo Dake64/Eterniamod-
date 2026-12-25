@@ -73,7 +73,7 @@ function BowString($g, $x, $y0, $y1, $hl, $key) {
 
 # The Ranger's first bow: pale practice wood, a red-and-white grip, and a red ribbon tied at the
 # string's nocking point that flutters.
-$bows += @{ n='TrainingBow'; W=10; H=18; t=10; dark='1A120C'; glow=@('str')
+$bows += @{ n='TrainingBow'; W=10; H=18; t=11; dark='1A120C'; glow=@('str')
   pal=@{ w='B08860'; tp='5A3A24'; str='C8C0B0'; cl='C83A3A'; cw='E8E4DC'; rb='D83A3A' }
   d={ param($g,$f)
     $xf = DCurve 2 5
@@ -84,7 +84,7 @@ $bows += @{ n='TrainingBow'; W=10; H=18; t=10; dark='1A120C'; glow=@('str')
 
 # A bent branch with its bark on, a knot or two, a twig that kept its leaves, vine round the grip
 # and a string of gel. The leaves flutter.
-$bows += @{ n='HuntersBranch'; W=11; H=18; t=9; dark='1A120A'; glow=@('str')
+$bows += @{ n='HuntersBranch'; W=11; H=18; t=10; dark='1A120A'; glow=@('str')
   pal=@{ bk='7A5434'; knot='3E2A1A'; vn='4A8A2A'; lf='6AB03A'; str='7AB4E0' }
   d={ param($g,$f)
     $xf = DCurve 1 5 -wob 0.6
@@ -97,7 +97,7 @@ $bows += @{ n='HuntersBranch'; W=11; H=18; t=9; dark='1A120A'; glow=@('str')
 
 # A tall slender longbow of pale ash with carved rings and horn nocks: built to shoot far. A
 # firefly circles it.
-$bows += @{ n='WoodlandLongbow'; W=10; H=22; t=10; dark='1C140C'; glow=@('str','ff')
+$bows += @{ n='WoodlandLongbow'; W=10; H=22; t=11; dark='1C140C'; glow=@('str','ff')
   pal=@{ w='C8A878'; rg='7A5A38'; lt='6A3E22'; hn='EDE2C8'; str='B0A488'; ff='E8FF6A' }
   d={ param($g,$f)
     $xf = DCurve 1 4.5
@@ -108,7 +108,7 @@ $bows += @{ n='WoodlandLongbow'; W=10; H=22; t=10; dark='1C140C'; glow=@('str','
 
 # Its limbs are a falcon's wings, a cream feather tip on every other row; a falcon's head looks out from the
 # grip. Three pips on the grip count the shots to the third, which strikes harder -- then flash.
-$bows += @{ n='FalconBow'; W=12; H=20; t=8; dark='1A120C'; glow=@('str','eye','pOn','pFl')
+$bows += @{ n='FalconBow'; W=12; H=20; t=10; dark='1A120C'; glow=@('str','eye','pOn','pFl')
   pal=@{ fb='8A5A34'; fc='E8D8B0'; fd='3A2A1E'; gw='3A2A1E'; fh='6A4A30'; bk='F0C040'; eye='FFE060'; ch='E8D8B0'; pOn='FFD860'; pOff='5A4426'; pFl='FFFFFF'; str='C8BCA0' }
   d={ param($g,$f)
     $xf = DCurve 1 5
@@ -120,7 +120,7 @@ $bows += @{ n='FalconBow'; W=12; H=20; t=8; dark='1A120C'; glow=@('str','eye','p
 
 # A bow of sky: cloud-blue limbs whose tips curl like wind, a feather at the grip -- and the wind
 # streaming past it.
-$bows += @{ n='WindWhisper'; W=11; H=20; t=7; dark='101A2C'; glow=@('str','wd')
+$bows += @{ n='WindWhisper'; W=11; H=20; t=8; dark='101A2C'; glow=@('str','wd')
   pal=@{ sk='7AAEDC'; sw='F4FAFF'; gr='5A88C0'; fe='FFFFFF'; str='C0DCF8'; wd='DDF2FF' }
   d={ param($g,$f)
     foreach ($row in 5,14) { $s = WMod (3 * $f + $(if ($row -eq 5) { 0 } else { 6 })) 12; for ($i=0;$i -lt 3;$i++){ WP $g ($s - 1 + $i) $row '!wd' } }
@@ -131,7 +131,7 @@ $bows += @{ n='WindWhisper'; W=11; H=20; t=7; dark='101A2C'; glow=@('str','wd')
     $h = (BowSpan $xf 11 0 19 2)[1]; WP $g ($h + 1) 11 '!fe'; WP $g ($h + 1) 12 '!fe'; WP $g ($h + 2) 13 '!fe' } }
 
 # Jungle wood wound with vine, a hornet's stinger at each tip -- and a hornet buzzing round it.
-$bows += @{ n='JungleStinger'; W=11; H=20; t=8; dark='14180A'; glow=@('str','hw')
+$bows += @{ n='JungleStinger'; W=11; H=20; t=9; dark='14180A'; glow=@('str','hw')
   pal=@{ jw='6A7A2A'; vn='2E8A2A'; sy='F0D040'; sk='2A2420'; stp='1A1414'; gr='4A3A1E'; str='A8B888'; hy='F0D040'; hk='2A2420'; hw='E8F4FF' }
   d={ param($g,$f)
     $xf = DCurve 1 5
@@ -141,7 +141,7 @@ $bows += @{ n='JungleStinger'; W=11; H=20; t=8; dark='14180A'; glow=@('str','hw'
     $p = @(@(7,1),@(9,3),@(9,6),@(8,2))[$f]; WP $g $p[0] $p[1] '!hy'; WP $g ($p[0] + 1) $p[1] '!hk'; WP $g $p[0] ($p[1] - 1) '!hw' } }
 
 # Demonite limbs with ebon thorns; a vile worm coils round the grip and peeks out to bite.
-$bows += @{ n='CorruptHunter'; W=11; H=20; t=9; dark='120C18'; glow=@('str')
+$bows += @{ n='CorruptHunter'; W=11; H=20; t=10; dark='120C18'; glow=@('str')
   pal=@{ dm='6A4A9A'; spk='A890C8'; str='9A88B8'; wm='B07A98'; wseg='6A4462'; wmth='E05A6A' }
   d={ param($g,$f)
     $xf = DCurve 1 5
@@ -166,7 +166,7 @@ $bows += @{ n='CrimsonHunter'; W=12; H=20; t=8; dark='1A0808'; glow=@('str')
     else { WP $g ($hx + 1) 9 '!ht'; WP $g ($hx + 3) 9 '!ht'; WB $g ($hx + 1) 10 ($hx + 3) 10 '!ht'; WP $g ($hx + 2) 11 '!ht'; WP $g ($hx + 1) 9 '!htL' } } }
 
 # Hellstone limbs split by lava that runs down them, a dark ember string, sparks rising off the top.
-$bows += @{ n='MoltenLongbow'; W=10; H=22; t=7; dark='140806'; glow=@('str','lv','lvHot','em')
+$bows += @{ n='MoltenLongbow'; W=10; H=22; t=9; dark='140806'; glow=@('str','lv','lvHot','em')
   pal=@{ hs='5A2A24'; hsL='8A4A3A'; lv='FF8C28'; lvHot='FFE07A'; str='A04428'; em='FFB040'; gr='2A1A18' }
   d={ param($g,$f)
     $xf = DCurve 1 4.5
@@ -178,7 +178,7 @@ $bows += @{ n='MoltenLongbow'; W=10; H=22; t=7; dark='140806'; glow=@('str','lv'
 
 # The Archer's longbow, given when the Wall falls: plain yew, a leather grip, horn nocks -- and a
 # string that hums.
-$bows += @{ n='Longbow'; dir=$promo; W=9; H=22; t=10; dark='1A100A'; glow=@('str')
+$bows += @{ n='Longbow'; dir=$promo; W=9; H=22; t=12; dark='1A100A'; glow=@('str')
   pal=@{ yw='C88A4A'; lt='5A3422'; hn='EDE2C8'; str='B8AE98' }
   d={ param($g,$f)
     $xf = DCurve 1 4
@@ -190,7 +190,7 @@ $bows += @{ n='Longbow'; dir=$promo; W=9; H=22; t=10; dark='1A100A'; glow=@('str
 
 # Soul-metal limbs, dark green, set with three red soul-stones each that wake from the grip out --
 # it drives an arrow harder than anything at its tier.
-$bows += @{ n='ReveniteLongbow'; W=10; H=22; t=9; dark='0C1410'; glow=@('str','gmOn')
+$bows += @{ n='ReveniteLongbow'; W=10; H=22; t=11; dark='0C1410'; glow=@('str','gmOn')
   pal=@{ rvL='5AAA78'; rv='2E6A44'; rvD='1A4028'; gm='6A1818'; gmOn='FF5050'; str='A8B8A8'; gr='1E2A22'; acc='C43838' }
   d={ param($g,$f)
     $xf = DCurve 1 4.5
@@ -202,7 +202,7 @@ $bows += @{ n='ReveniteLongbow'; W=10; H=22; t=9; dark='0C1410'; glow=@('str','g
 
 # A compound bow: a straight mythril riser, short stiff limbs, cams at the tips, a sight pin and
 # a stabilizer. The cams turn; the sight pin brightens -- the Perfect Shot.
-$bows += @{ n='MythrilPrecisionBow'; W=13; H=24; t=8; dark='0E1818'; glow=@('str','pin')
+$bows += @{ n='MythrilPrecisionBow'; W=13; H=24; t=9; dark='0E1818'; glow=@('str','pin')
   pal=@{ my='5AA8A0'; cm='C8D0D8'; nt='2A3438'; hub='3A4448'; gr='2A3A3A'; sr='8A9AA0'; pin='7AFFE8'; stab='3A4448'; wt='6A7A80'; str='A8B8B8' }
   fr=@{ pin=@('3AB8A0','7AFFE8','FFFFFF','7AFFE8') }
   d={ param($g,$f)
@@ -215,7 +215,7 @@ $bows += @{ n='MythrilPrecisionBow'; W=13; H=24; t=8; dark='0E1818'; glow=@('str
 
 # Limbs of ice with crystals growing out of them and a frozen core at the grip; an icicle grows
 # under the lower tip, longer and longer, and breaks.
-$bows += @{ n='Frostpiercer'; W=12; H=24; t=8; dark='0E1626'; glow=@('str','core')
+$bows += @{ n='Frostpiercer'; W=12; H=24; t=9; dark='0E1626'; glow=@('str','core')
   pal=@{ icL='F0FCFF'; ic='9AD4F0'; icD='5A9AC8'; cr='C8F0FF'; cg='3A78B0'; core='E8FFFF'; str='B0D8F0'; drip='E8F8FF' }
   fr=@{ core=@('A8E8FF','E8FFFF','FFFFFF','E8FFFF') }
   d={ param($g,$f)
@@ -229,7 +229,7 @@ $bows += @{ n='Frostpiercer'; W=12; H=24; t=8; dark='0E1626'; glow=@('str','core
 
 # Chlorophyte grown into a bow: leaves at the tips, glowing crystals in the limbs, a seed pod for a
 # grip -- and a tendril that uncurls from it, feeling for the target its arrows home on.
-$bows += @{ n='ChlorophyteSniperBow'; W=13; H=26; t=9; dark='0C1A0C'; glow=@('str','cx')
+$bows += @{ n='ChlorophyteSniperBow'; W=13; H=26; t=10; dark='0C1A0C'; glow=@('str','cx')
   pal=@{ cp='4AA040'; lf='8AE05A'; lfD='3A8A2A'; sd='2E6A2A'; cx='B8FF8A'; td='7AD04A'; str='A8C890' }
   d={ param($g,$f)
     $xf = DCurve 1 6
@@ -241,7 +241,7 @@ $bows += @{ n='ChlorophyteSniperBow'; W=13; H=26; t=9; dark='0C1A0C'; glow=@('st
 
 # A black recurve rimmed in orange corona, with a sun at the grip that the moon crosses: partial,
 # deeper, total (the corona blazes), past.
-$bows += @{ n='EclipseRecurve'; W=13; H=26; t=9; dark='0C0A10'; glow=@('str','sun','cor')
+$bows += @{ n='EclipseRecurve'; W=13; H=26; t=10; dark='0C0A10'; glow=@('str','sun','cor')
   pal=@{ ec='2A2434'; ecL='4A4060'; co='FF8A2A'; str='A898B8'; gr='1A1622'; sun='FFB040'; moon='140E1A'; cor='FFE08A' }
   d={ param($g,$f)
     $mo = @(-2,-1,0,1)[$f]
@@ -254,7 +254,7 @@ $bows += @{ n='EclipseRecurve'; W=13; H=26; t=9; dark='0C0A10'; glow=@('str','su
 
 # Lihzahrd brick, mortar between the courses; glyphs in the limbs light one after another like the
 # temple's traps, and a golem's face at the grip looks out with burning eyes.
-$bows += @{ n='TempleJudgement'; W=13; H=26; t=8; dark='1A0C06'; glow=@('str','gOn','eye')
+$bows += @{ n='TempleJudgement'; W=13; H=26; t=10; dark='1A0C06'; glow=@('str','gOn','eye')
   pal=@{ lz='B8642A'; lzL='E0A060'; lzD='7A3A1A'; lzM='5A2A12'; gOn='FFD84A'; gOff='7A4A1A'; gf='9A5A2A'; eye='FFE060'; str='C8B880' }
   fr=@{ eye=@('C89A2A','FFE060','FFFFA0','FFE060') }
   d={ param($g,$f)
@@ -266,7 +266,7 @@ $bows += @{ n='TempleJudgement'; W=13; H=26; t=8; dark='1A0C06'; glow=@('str','g
 
 # A dragon's spine bent into a bow, ribs jutting from it, and the dragon's skull at the grip with a
 # sea-green eye; a mist of the deep curls up from its jaws.
-$bows += @{ n='DragonboneBow'; W=14; H=28; t=8; dark='14120C'; glow=@('str','eye','ms')
+$bows += @{ n='DragonboneBow'; W=14; H=28; t=9; dark='14120C'; glow=@('str','eye','ms')
   pal=@{ bn='E0D8C0'; bnL='FFF8E8'; bnD='A89A80'; vt='8A7C64'; rib='D8D0B8'; sk='E8E0C8'; eye='6AF0E0'; jw='C8C0A8'; tooth='FFFFFF'; ms='A0F0E8'; str='90C8C0' }
   fr=@{ eye=@('3AB8A8','6AF0E0','C8FFF8','6AF0E0') }
   d={ param($g,$f)
@@ -282,7 +282,7 @@ $bows += @{ n='DragonboneBow'; W=14; H=28; t=8; dark='14120C'; glow=@('str','eye
 
 # Built from the four pillars' fragments, a band of each along both limbs -- stardust at the tips,
 # then nebula, vortex, solar at the grip -- and they flare in turn.
-$bows += @{ n='CelestialHorizon'; W=14; H=30; t=8; dark='0A0A18'; glow=@('str','soHot','voHot','neHot','sdHot','st')
+$bows += @{ n='CelestialHorizon'; W=14; H=30; t=9; dark='0A0A18'; glow=@('str','soHot','voHot','neHot','sdHot','st')
   pal=@{ so='E8642A'; vo='2AB898'; ne='C83AB0'; sd='4A88E8'; soHot='FFD8A0'; voHot='B0FFE8'; neHot='FFB8F0'; sdHot='C8E0FF'; lm='6AE0C8'; st='FFFFFF'; str='A8D0E8' }
   d={ param($g,$f)
     $segs = @('sd','ne','vo','so'); $hot = @('so','vo','ne','sd')[$f]
@@ -294,7 +294,7 @@ $bows += @{ n='CelestialHorizon'; W=14; H=30; t=8; dark='0A0A18'; glow=@('str','
 
 # Luminite limbs rimmed in gold, the top bow of all. Set in the grip, ringed in gold, a void with
 # two lights; along the limbs a dawn climbs from the tips toward it.
-$bows += @{ n='EternalHorizon'; W=15; H=30; t=9; dark='060A10'; glow=@('str','li','dw','dwT')
+$bows += @{ n='EternalHorizon'; W=15; H=30; t=10; dark='060A10'; glow=@('str','li','dw','dwT')
   pal=@{ lu='4AB8A8'; luL='C8FFF4'; luD='2A6A70'; au='E8C060'; vd='0A0610'; li='E8FFF8'; liD='3A5A5A'; dw='FFF4C0'; dwT='FFC870'; str='B8E8E0' }
   d={ param($g,$f)
     $yd = [int][Math]::Round(@(0.1,0.2,0.3,0.4)[$f] * 29)
