@@ -719,7 +719,10 @@ Mods: {
 
 			RecursionScepter: {
 				DisplayName: Recursion Scepter
-				Tooltip: Its spells do not end where they kill.
+				Tooltip:
+					'''
+					Its spells do not end. They divide.
+					'''
 			}
 
 			Loopstaff: {
@@ -734,7 +737,10 @@ Mods: {
 
 			CodexOfTheInfinite: {
 				DisplayName: Codex of the Infinite
-				Tooltip: The last page of the Infinity arsenal. Three bolts a cast.
+				Tooltip:
+					'''
+					The last page of the Infinity arsenal, and in it all the others.
+					'''
 			}
 
 			GaleScepter: {
@@ -846,7 +852,10 @@ Mods: {
 
 			InfinityTome: {
 				DisplayName: Infinity Tome
-				Tooltip: The Infinity Mage's first tome: cheap, quick pages of pure mana that keep the well filling.
+				Tooltip:
+					'''
+					The Infinity Mage's first tome: cheap, quick charms of pure mana that keep the well filling.
+					'''
 			}
 
 			Longbow: {

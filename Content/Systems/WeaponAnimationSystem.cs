@@ -135,14 +135,14 @@ namespace Eternia.Content.Systems
             ("ScepterOfTheEnd", 4, 9),       // the sand runs through the hourglass
             ("NecronomiconOfEternia", 4, 8), // a specter rises off the pages, the eyes kindle
             ("ApprenticeWand", 4, 9),        // the light gathers at the brush, and drops
-            ("ManaSpark", 4, 8),             // a mote of mana circles the star
-            ("StarlitWand", 4, 8),           // a star falls into the sapphire, it glints
-            ("WellspringTome", 4, 9),        // the cup fills, brims and spills
-            ("ArcaneSiphon", 4, 7),          // a light mote and a dark one are drunk in
-            ("RecursionScepter", 4, 8),      // the light falls inward, diamond by diamond
-            ("Loopstaff", 4, 6),             // a spark runs round the loop
-            ("BoundlessOrb", 4, 8),          // the ring of light turns round the hole
-            ("CodexOfTheInfinite", 4, 6),    // a light runs round the infinity
+            ("ManaSpark", 5, 8),             // STATE: how many of its four lights burn
+            ("StarlitWand", 5, 8),           // STATE: how many of its stars hang in the sky
+            ("WellspringTome", 5, 9),        // STATE: how full the cup stands
+            ("ArcaneSiphon", 4, 9),          // STATE: how many of its throats drink
+            ("RecursionScepter", 4, 8),      // STATE: how deep the crystals have been split
+            ("Loopstaff", 4, 7),             // STATE: how hot it runs, a third a ring
+            ("BoundlessOrb", 5, 8),          // the disc turns; STATE 4: the hole is out
+            ("CodexOfTheInfinite", 4, 9),    // STATE: how far it stands open, by its gates
             ("EmberSpark", 4, 7),            // the ember under the fingers breathes
             ("SparkRod", 4, 6),              // the fuse at the end of the string spits
             ("BorealStaff", 5, 7),           // a glint goes from lance to lance
@@ -244,9 +244,9 @@ namespace Eternia.Content.Systems
             ("LuminiteBarrier", 4, 10),        // the tide rises (in hand: where it stands)
             ("EternalAegis", 5, 8),            // the petals light one by one (in hand: the blows it took)
 
-            // tools/weapons/Promotion.js (D-069) -- the promotion weapons that are not guns, bows or whips
+            // tools/weapons/Promotion.js (D-069) -- the promotion weapons that are not guns, bows or whips (the tome: InfinityArsenal.js)
             ("ArcaneFocus", 4, 8),             // a string of the lyre sings, a note rises
-            ("InfinityTome", 4, 8),            // the well's spiral fills from its heart out
+            ("InfinityTome", 4, 9),          // STATE: how much of its paper is paid out
             ("ImpactMace", 4, 7),              // the stun leaps from flange to flange
             ("RageCleaver", 4, 8),             // the rage runes wake one by one, then all burn
             ("PracticeYoyo", 4, 6),            // it spins: a mark runs round the band

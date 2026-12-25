@@ -1,60 +1,55 @@
 using Microsoft.Xna.Framework;
+
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 using Eternia.Content.Projectiles;
+using Eternia.Content.Projectiles.Infinity;
+using Eternia.Content.Projectiles.Mage;
 
 namespace Eternia.Content.Items.Weapons.Magic
 {
-    // THE INFINITY ARSENAL, 7/8 -- after Golem. An orb with no bottom. SINGULARITY: every sixth
-    // cast also looses a slow knot of mana that drags foes in and bursts for three times the
-    // damage -- every third cast while an Infinity Mage's Arcane Overload runs.
+    // THE INFINITY ARSENAL, 7/8 -- after Golem. An orb with no bottom. SINGULARITY (D-077, 2026-12-24): held, the hole
+    // leaves the staff and opens where you point; it drags foes in, swallows small shots and grows; let go,
+    // it falls in on itself and bursts (Projectiles.Infinity.OpenHollow). In an Infinity Mage's Arcane Overload it
+    // grows twice as fast.
     public class BoundlessOrb : InfinityWeapon
     {
         public override string Texture => "ETERNIA/Content/Items/Weapons/Magic/BoundlessOrb";
 
         public override string SignatureName => "Singularity";
-        public override string SignatureText => "every sixth cast also looses a singularity that drags foes in and bursts for triple damage (in the Overload: every third)";
+        public override string SignatureText => $"hold to open a hole where you point: it drags lesser foes in, swallows small shots and grows for {(int)FullUses} casts; let go and it bursts for all it held (in the Overload: grows twice as fast)";
 
-        // Its own bolt, a heavy swirling orb (it fired the Codex's until 2026-09-25).
         protected override int Signature => ManaBolt.Orb;
 
-        public const int SingularityEvery = 6;
-        public const int SingularityEveryOverloaded = 3;
+        // Shares of the hit: its grinding at each beat, its fall by how long it was fed, each shot swallowed.
+        public const float FullUses = 6f;
+        public const float HoldShare = 0.6f;
+        public const float EatenShare = 0.4f;
+        public const float MostEaten = 5f;
+        public const float Reach = 460f;
+        public const float Drift = 2.4f;
+        public const float Pull = 260f;
 
-        // Casts made with this orb; the singularity rides on the count.
-        private int casts;
+        public static float FallShare(float uses) => uses * (0.8f + 0.1f * uses);
+
+        // (its crescent is empty while the hole is out)
+        public override int HeldFrame(Player player) => StaffSpell.Find<OpenHollow>(player) != null ? 4 : (int)(Main.GameUpdateCount / 8 % 4);
+
+        protected override bool Gesture(in StaffCast cast)
+        {
+            cast.Cast<OpenHollow>(cast.Cursor(Reach), Vector2.Zero);
+            return true;
+        }
 
         public override void SetDefaults()
         {
             Item.damage = 81;
             SetInfinityDefaults(useTime: 26, mana: 28, rare: ItemRarityID.Yellow, shootSpeed: 13f, staff: false);
+            Item.channel = true;
             // the sprite's own frame: HeldStaff places the grip and the head by it
             Item.width = 56;
             Item.height = 56;
-        }
-
-        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            casts++;
-
-            int every = Overloaded(player) ? SingularityEveryOverloaded : SingularityEvery;
-
-            if (casts % every == 0)
-            {
-                Projectile.NewProjectile(
-                    source,
-                    position,
-                    velocity.SafeNormalize(Vector2.UnitX) * 4f,
-                    ModContent.ProjectileType<ManaSingularity>(),
-                    damage,
-                    knockback,
-                    player.whoAmI);
-            }
-
-            return base.Shoot(player, source, position, velocity, type, damage, knockback);
         }
 
         public override void AddRecipes()

@@ -1,17 +1,16 @@
 // THE PROMOTION WEAPONS redrawn (D-069, 2026-12-17): the first weapon of five subclasses, given at the
 // Wall of Flesh -- each its own object with the life WeaponAnimationSystem names. (The promotion guns,
 // bows and whips are drawn with their families: RangerGuns, RangerBows, SummonerWhips.) The mace and the
-// cleaver lie on the diagonal like vanilla's swung weapons, head top-right; the tome is vanilla's turned
-// book (tools/weapon-magic.js); the focus is a lyre held up; the yoyo is round.
+// cleaver lie on the diagonal like vanilla's swung weapons, head top-right; the focus is a lyre
+// held up; the yoyo is round. (The Infinity Tome is drawn with its arsenal: InfinityArsenal.js.)
 "use strict";
 const K = require("../weapon-kit.js");
-const { P4, headOf, shaft, around, ball, ring, seg, tome } = require("../weapon-magic.js");
+const { P4, headOf, shaft, around, ball, ring, seg } = require("../weapon-magic.js");
 
 const S2 = Math.SQRT2;
 const SILVER = P4("s", "3A4458", "7A869C", "B8C4D4", "F0F4FF");
 const GOLD = P4("y", "6A4A14", "B0862E", "E2BC52", "FFF0A0");
 const LEATHER = P4("l", "2A160C", "4E2C18", "74462A", "9A6A44");
-const PAGES = P4("p", "4A4434", "A49C84", "D4CCB0", "F4EEDA");
 const sprites = [];
 
 // ---- ARCANE FOCUS (the Arcane Bard) -- a silver lyre, its horns curling out, a gold yoke, four strings
@@ -29,18 +28,6 @@ const sprites = [];
     for (const [x, y, k] of [[7, 12, "v"], [8, 12, "V"], [7, 13, "V"], [8, 13, "V"], [7, 14, "V"], [8, 14, "V"]]) K.put(g, x, y, k);   // its crystal
     const ny = 9 - f * 2;
     if (ny >= 0) { K.put(g, 14, ny, "N"); K.put(g, 15, ny, "N"); K.put(g, 15, ny - 1, "N"); if (ny >= 2) K.put(g, 15, ny - 2, "N"); }   // a note rising
-    return g; } });
-}
-
-// ---- INFINITY TOME (the Infinity Mage) -- deep blue boards under silver corners, a gold spiral -- the
-// well -- on the cover: it fills with mana from its heart outward, and empties.
-{ const W = 16, H = 17, cx = 7, cy = 7;
-  const pal = { ...P4("c", "0E1838", "1A2C5A", "2A4682", "466CAC"), ...PAGES, ...SILVER, ...GOLD, M: "5AA8FF", N: "FFFFFF" };
-  const FILL = [0.25, 0.55, 0.85, 1.0];
-  sprites.push({ path: "Content/Items/Weapons/Promotion/InfinityTome", W, H, frames: 4, ticks: 8, palette: pal, dark: "040A18", glow: ["M", "N"], draw: (f) => {
-    const T = tome(W, H, cx, cy, 7, 6, { corner: "s" }), g = T.g;
-    const n = 70;
-    for (let i = 0; i <= n; i++) { const t = i / n, a = t * Math.PI * 4.2, r = 0.6 + t * 4.2; const x = cx + 0.5 + Math.cos(a) * r, y = cy + 0.5 + Math.sin(a) * r; const c = T.cover(Math.floor(x), Math.floor(y)); if (!c || c.e < 2) continue; K.put(g, x, y, t <= FILL[f] ? (t > FILL[f] - 0.08 ? "N" : "M") : Math.sin(a) < 0 ? "y4" : "y2"); }
     return g; } });
 }
 

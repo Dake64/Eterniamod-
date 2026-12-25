@@ -221,7 +221,7 @@ $mages += @{ n='WellspringTome'; W=13; H=16; t=9; dark='0A1222'; glow=@('wa','wa
 
 # Crystal and the souls of light and night: the head is a fanged crystal mouth, and a light mote
 # and a dark one spiral into it -- it drinks what it strikes.
-$mages += @{ n='ArcaneSiphon'; W=19; H=19; t=7; dark='140A18'; glow=@('ml','md','in')
+$mages += @{ n='ArcaneSiphon'; W=19; H=19; t=9; dark='140A18'; glow=@('ml','md','in')
   pal=@{ pw='C8A88A'; bd='E07AE0'; cr='C860E0'; in='3A1048'; ml='FFE0F8'; md='8A40C8' }
   d={ param($g,$f)
     MStaff $g 0 18 10 'pw' 'bd' @(3,7)
@@ -243,7 +243,7 @@ $mages += @{ n='RecursionScepter'; W=16; H=16; t=8; dark='1A1410'; glow=@('r1H',
 
 # Chlorophyte and ectoplasm: the head is a loop of living metal, a spectral spark running round
 # it -- the bolt goes out and comes back.
-$mages += @{ n='Loopstaff'; W=19; H=19; t=6; dark='0C1A0C'; glow=@('sp','spD')
+$mages += @{ n='Loopstaff'; W=19; H=19; t=7; dark='0C1A0C'; glow=@('sp','spD')
   pal=@{ ch='5AB83A'; ec='A8F0E8'; sp='E0FFF8'; spD='6AC8C0' }
   d={ param($g,$f)
     MStaff $g 0 18 10 'ch' 'ec' @(3,7)
@@ -272,7 +272,7 @@ $mages += @{ n='BoundlessOrb'; W=14; H=16; t=8; dark='0A0814'; glow=@('ac','acH'
 
 # Luminite and the nebula: an infinity on its cover, and a light running round and round it --
 # three bolts at once, for as long as you like.
-$mages += @{ n='CodexOfTheInfinite'; W=13; H=16; t=6; dark='120A1A'; glow=@('in','inH','inM')
+$mages += @{ n='CodexOfTheInfinite'; W=13; H=16; t=9; dark='120A1A'; glow=@('in','inH','inM')
   pal=@{ cv='4A2468'; tr='5AD8C0'; in='C878E8'; inM='E8B0FF'; inH='FFFFFF' }
   d={ param($g,$f)
     MBook $g 6 6 6 6 'cv' 'tr'

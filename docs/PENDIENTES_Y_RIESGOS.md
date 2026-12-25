@@ -8,6 +8,26 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las 9 armas de la magia infinita (2026-12-24, D-077 y D-078), sin jugar** (vistas en el banco). Con un Mago;
+  luego con un Infinity Mage, mirando que el pozo se llene igual que antes. El clic derecho de estas armas no gasta
+  maná y por eso **no llena el pozo** (regla nueva).
+  - **Mana Spark**: cuatro disparos (se encienden cuatro luces) y clic derecho: una estrella grande. Con menos luces,
+    salen sueltas.
+  - **Starlit Wand**: cinco clics alrededor de un enemigo: la figura se cierra y lo de dentro arde. Decir si cuesta
+    entenderlo.
+  - **Wellspring Tome**: disparo seguido = gotas; esperar a que el cáliz se llene = una ola que corre por el suelo.
+  - **Infinity Tome**: seis talismanes en un enemigo y clic derecho. Ahora hace 38 de daño (antes 26), porque estaba
+    a menos de la mitad de lo que toca en su etapa.
+  - **Arcane Siphon**: mantener cerca de tres enemigos; devuelve maná; los normales no se alejan, un jefe sí.
+  - **Recursion Scepter**: disparar y clic derecho hasta tres veces en vuelo. El cristal va lento a propósito.
+  - **Loopstaff**: mirar la marca del suelo y ponerse en ella. **Ojo:** decir si moverse tanto cansa.
+  - **Boundless Orb**: mantener unos tres segundos y soltar; que arrastre a los normales, nunca a un jefe, y se trague
+    los disparos pequeños. Que el agujero no tape demasiado.
+  - **Codex of the Infinite**: mantener hasta nueve puertas y soltar; si se sigue manteniendo, disparan de una en una.
+  - **En multijugador:** las estrellas y sus líneas, los hilos, la marca del anillo, el agujero y las puertas, en el
+    mismo sitio en las dos pantallas.
+- **P3 · Firmas viejas del rayo de maná sin arma que las dispare** (desde D-077): de `ManaBolt` solo vuelan la chispa del
+  Mana Spark y la gota del Wellspring; sobran las otras ocho y `ManaSingularity`. Preguntar antes de quitarlas.
 - **P1 · Los 19 bastones (2026-12-24, D-077 y D-078), sin jugar** (vistos en el banco). Con un Mago; los de cuatro
   elementos, también con un Elementalist. El tooltip de cada uno dice cómo se juega. Mirar que el dibujo quede bien
   en la mano a los dos lados y que se entienda qué hacer sin leer.

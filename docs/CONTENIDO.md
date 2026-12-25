@@ -80,12 +80,12 @@ abre ese archivo para saber cuál de las dos.
 |---|---|---|---|---|---|---|---|---|---|
 | `AbyssalCodex` | Abyssal Codex | CurseWeapon | 41 | 34 |  | Orange | 12 HellstoneBar, 8 Obsidian @ Anvils | Receta | hecho |
 | `ApprenticeWand` | Apprentice Wand | ModItem | 8 | 24 |  | White | 10 Wood @ WorkBenches | Receta; vía EternalNPC | hecho |
-| `ArcaneSiphon` | Arcane Siphon | InfinityWeapon | 49 | 20 |  | LightRed | 8 SoulofLight, 8 SoulofNight, 12 CrystalShard @ MythrilAnvil | Receta | hecho |
+| `ArcaneSiphon` | Arcane Siphon | InfinityWeapon | 49 | 20 |  | LightRed | 8 SoulofLight, 8 SoulofNight, 12 CrystalShard @ MythrilAnvil | Receta; vía GateArm | hecho |
 | `BookOfCollapse` | Book of Collapse | CurseWeapon | 80 | 24 |  | Yellow | 14 ChlorophyteBar, 8 SoulofFright @ MythrilAnvil | Receta | hecho |
 | `BorealStaff` | Boreal Staff | ElementalStaff | 21 | 26 |  | Blue |  | vía ElementalChestLoot | hecho |
-| `BoundlessOrb` | Boundless Orb | InfinityWeapon | 81 | 26 |  | Yellow | 12 SpectreBar @ MythrilAnvil | Receta | hecho |
+| `BoundlessOrb` | Boundless Orb | InfinityWeapon | 81 | 26 |  | Yellow | 12 SpectreBar @ MythrilAnvil | Receta; vía GateArm | hecho |
 | `CataclysmStaff` | Cataclysm Staff | ElementalStaff | 190 | 20 |  | Red |  | drop LunarTowerNebula (ElementalDropsGlobalNPC) 1/2 | hecho |
-| `CodexOfTheInfinite` | Codex of the Infinite | InfinityWeapon | 71 | 22 |  | Red | 12 LunarBar, 10 FragmentNebula @ LunarCraftingStation | Receta | hecho |
+| `CodexOfTheInfinite` | Codex of the Infinite | InfinityWeapon | 71 | 22 |  | Red | 12 LunarBar, 10 FragmentNebula @ LunarCraftingStation | Receta; vía GateArm | hecho |
 | `CursedApprenticeTome` | Cursed Apprentice Tome | ModItem | 28 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `CursedStaff` | Cursed Staff | CurseWeapon | 57 | 22 |  | LightRed | 12 EterniaMythril (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `DoomOrb` | Doom Orb | CurseWeapon | 32 | 30 |  | Yellow | 12 ChlorophyteBar, 8 SoulofNight @ MythrilAnvil | Receta | hecho |
@@ -102,22 +102,22 @@ abre ese archivo para saber cuál de las dos.
 | `HeartOfGaia` | Heart of Gaia | ElementalStaff | 156 | 18 |  | Purple | 1 GrimoireOfFiveElements, 15 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `HurricaneStaff` | Hurricane Staff | ElementalStaff | 73 | 20 |  | Yellow |  | drop PirateShip (ElementalDropsGlobalNPC) 1/3 | hecho |
 | `InitiatesGrimoire` | Initiate's Grimoire | CurseWeapon | 10 | 22 |  | White | 15 Wood, 10 Cobweb @ WorkBenches | Receta | hecho |
-| `Loopstaff` | Loopstaff | InfinityWeapon | 64 | 24 |  | Lime | 14 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta | hecho |
+| `Loopstaff` | Loopstaff | InfinityWeapon | 64 | 24 |  | Lime | 14 ChlorophyteBar, 6 Ectoplasm @ MythrilAnvil | Receta; vía GateArm | hecho |
 | `MagmaTome` | Magma Tome | ElementalStaff | 46 | 28 |  | Orange | 15 HellstoneBar, 10 Obsidian @ Anvils | Receta | hecho |
-| `ManaSpark` | Mana Spark | InfinityWeapon | 10 | 20 |  | White | 10 Wood (grupo), 3 FallenStar @ WorkBenches | Receta | hecho |
+| `ManaSpark` | Mana Spark | InfinityWeapon | 10 | 20 |  | White | 10 Wood (grupo), 3 FallenStar @ WorkBenches | Receta; vía GateArm | hecho |
 | `NecronomiconOfEternia` | Necronomicon of Eternia | CurseWeapon | 130 | 20 |  | Purple | 1 ScepterOfTheEnd, 15 LunarBar, 8 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `NullsteelScepter` | Nullsteel Scepter | ModItem | 44 | 20 |  | Lime | 13 NullsteelBar @ MythrilAnvil | Receta | hecho |
 | `PhoenixStaff` | Phoenix Staff | ElementalStaff | 75 | 22 |  | LightRed | 12 EterniaMythril (grupo), 10 HellstoneBar @ MythrilAnvil | Receta | hecho |
-| `RecursionScepter` | Recursion Scepter | InfinityWeapon | 56 | 22 |  | Pink | 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta | hecho |
+| `RecursionScepter` | Recursion Scepter | InfinityWeapon | 56 | 22 |  | Pink | 12 HallowedBar, 8 SoulofSight @ MythrilAnvil | Receta; vía GateArm | hecho |
 | `ReveniteScepter` | Revenite Scepter | ModItem | 17 | 21 |  | Green | 13 ReveniteBar @ Anvils | Receta | hecho |
 | `ScepterOfTheEnd` | Scepter of the End | CurseWeapon | 105 | 22 |  | Red | 12 LunarBar, 6 FragmentNebula @ LunarCraftingStation | Receta | hecho |
 | `SeismicScepter` | Seismic Scepter | ElementalStaff | 136 | 28 |  | Yellow |  | drop Golem (ElementalDropsGlobalNPC) 1/2 | hecho |
 | `SparkRod` | Spark Rod | ElementalStaff | 14 | 18 |  | Blue |  | drop KingSlime (ElementalDropsGlobalNPC) 1/2 | hecho |
-| `StarlitWand` | Starlit Wand | InfinityWeapon | 16 | 22 |  | Blue | 8 FallenStar, 6 Sapphire @ Anvils | Receta | hecho |
+| `StarlitWand` | Starlit Wand | InfinityWeapon | 16 | 22 |  | Blue | 8 FallenStar, 6 Sapphire @ Anvils | Receta; vía GateArm | hecho |
 | `StormOrb` | Storm Orb | ElementalStaff | 58 | 16 |  | Lime | 12 EterniaAdamantite (grupo), 8 SoulofLight @ MythrilAnvil | Receta | hecho |
 | `TomeOfTheAbyss` | Tome of the Abyss | CurseWeapon | 64 | 26 |  | Lime | 12 EterniaAdamantite (grupo), 10 SoulofNight @ MythrilAnvil | Receta | hecho |
 | `VoidRod` | Void Rod | CurseWeapon | 20 | 24 |  | Blue | 8 EterniaEvilBar (grupo), 15 Cobweb @ Anvils | Receta | hecho |
-| `WellspringTome` | Wellspring Tome | InfinityWeapon | 35 | 24 |  | Orange | 12 HellstoneBar, 8 Obsidian, 10 FallenStar @ Anvils | Receta | hecho |
+| `WellspringTome` | Wellspring Tome | InfinityWeapon | 35 | 24 |  | Orange | 12 HellstoneBar, 8 Obsidian, 10 FallenStar @ Anvils | Receta; vía GateArm | hecho |
 
 ## Armas -- Ranger (64)
 
@@ -252,7 +252,7 @@ abre ese archivo para saber cuál de las dos.
 | `EnergySidearm` | Energy Sidearm | SubclassLockedItem | 32 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `FusionWhip` | Fusion Whip | SubclassLockedItem | 26 | 20 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `ImpactMace` | Impact Mace | SubclassLockedItem | 50 | 28 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
-| `InfinityTome` | Infinity Tome | SubclassLockedItem | 26 | 18 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
+| `InfinityTome` | Infinity Tome | SubclassLockedItem | 38 | 18 |  | LightRed |  | vía PromotionRewardPlayer; vía GateArm | hecho |
 | `Longbow` | Longbow | SubclassLockedItem | 36 | 26 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `PracticeYoyo` | Practice Yoyo | SubclassLockedItem | 34 | 24 |  | LightRed |  | vía PromotionRewardPlayer | hecho |
 | `RageCleaver` | Rage Cleaver | SubclassLockedItem | 58 | 30 |  | LightRed |  | vía PromotionRewardPlayer | hecho |

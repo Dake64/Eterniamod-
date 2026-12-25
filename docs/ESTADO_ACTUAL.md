@@ -224,7 +224,14 @@ ni en multijugador.
 tornado, árbol del mundo…) y está redibujado; ocho enseñan en el dibujo cómo están. Código: `Projectiles/Mage/` (33
 hechizos), `Items/Weapons/Magic/StaffCast.cs`, `ElementalStaff.Gesture` y `Globals/ElementalReactionNPC.cs`. Spark Rod
 hace 14 (antes 13) y Elemental Sage Scepter 31 (antes 38). Compila y pasan las 221 pruebas; vistos en el banco de
-pruebas, no en el juego ni en multijugador. **Siguiente familia: magia infinita (9)**, luego maldiciones.
+pruebas, no en el juego ni en multijugador.
+
+**Las 9 armas de la magia infinita (2026-12-24, D-077 y D-078), SIN JUGAR:** luces que se guardan, constelaciones, un
+cáliz que se llena, talismanes, hilos que beben, cristales que se parten, un anillo que atrapar, un agujero negro y
+nueve puertas; las nueve redibujadas y con cuadros que enseñan cómo están. Código: `Projectiles/Infinity/` (11
+hechizos) e `InfinityWeapon.Gesture/SecondUse`. Infinity Tome hace 38 (antes 26); el clic derecho gratis no llena el
+pozo. Compila y pasan las 222 pruebas; vistas en el banco, no en el juego ni en multijugador. **Siguiente familia:
+maldiciones (12)**, luego arcos.
 
 Lo siguiente, **en el orden del dueño (2026-12-24)**: "si haz comit a todo y termina todas las armas, no me
 preguntes" → bastones, magia, arcos, armas de fuego, prototipos, energía, látigos y criaturas, con un commit

@@ -63,6 +63,16 @@ namespace Eternia.Content.Items.Weapons.Magic
             return made >= 0 && made < Main.maxProjectiles ? Main.projectile[made] : null;
         }
 
+        // The same for a spell of pure mana (Projectiles.Infinity.InfinitySpell): what each of the three numbers
+        // that travel with it means is the spell's own business.
+        public Projectile Cast<T>(Vector2 at, Vector2 velocity, float share = 1f, float first = 0f, float state = 0f, float third = 0f) where T : ModProjectile
+        {
+            int made = Projectile.NewProjectile(Source, at, velocity, ModContent.ProjectileType<T>(), Math.Max(1, (int)(Damage * share + 0.5f)),
+                Knockback, Player.whoAmI, first, state, third);
+
+            return made >= 0 && made < Main.maxProjectiles ? Main.projectile[made] : null;
+        }
+
         // The speed that takes a thrown thing from here to there in this many ticks, falling by gravity a tick.
         public static Vector2 Lob(Vector2 from, Vector2 to, float ticks, float gravity) =>
             new Vector2((to.X - from.X) / ticks, (to.Y - from.Y) / ticks - gravity * (ticks + 1f) / 2f);

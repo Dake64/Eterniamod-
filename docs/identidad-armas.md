@@ -173,7 +173,12 @@ en el Grimorio, el clic derecho pasa la página; el tornado no recoge objetos de
 | Revenite Scepter | Clavos conductores | El primer disparo deja un clavo; los siguientes hacen saltar el rayo entre todos los clavos. | Killua (Hunter x Hunter) |
 | Nullsteel Scepter | Masa con inercia | Una esfera pesadísima sigue tu cursor con retraso: la balanceas como una bola de demolición. | Magia de gravedad de Fujitora (One Piece) |
 
-### Magia infinita (Infinity Mage)
+### Magia infinita (Infinity Mage) — HECHAS (2026-12-24), sin jugar
+
+Cambios al programarlas: el Mana Spark guarda cuatro luces (no cinco) y el clic derecho las lanza gratis; la
+constelación tiene cinco estrellas y la última cierra la figura; el anillo del Loopstaff no vuelve a la mano, cae en
+una marca del suelo donde hay que estar; el agujero del Boundless Orb se come también los disparos pequeños; por
+las nueve puertas del Codex asoman las nueve armas del arsenal.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

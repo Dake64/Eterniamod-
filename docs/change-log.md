@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-24 - Las 9 armas de la magia infinita: cada una lanza a su manera y lo enseña (D-077 y D-078)
+
+Con el mismo permiso ("si haz comit a todo y termina todas las armas, no me preguntes"). Los bastones, en `cfa6313`.
+
+- **El gesto** (`InfinityWeapon.Gesture`, y `SecondUse` para el clic derecho, que gasta lo que ya está en el mundo, sin
+  maná): 11 hechizos nuevos en `Projectiles/Infinity` sobre `InfinitySpell` y `HeldSpell`; `PureMana` guarda sus colores
+  y el maná que devuelven.
+- **Regla nueva:** un clic derecho gratis no llena el pozo (`InfinityMagePlayer.OnConsumeMana`).
+- **Dibujo** (`tools/weapons/InfinityArsenal.js`, rehecho): candelabro, luna, cáliz sobre un libro, tres cuernos, cuadrado
+  fractal, anillo trenzado, garra con agujero negro, códice y libro de talismanes. En las nueve, los cuadros son estado.
+- **Balance** (`MagicDpsSourceSmokeTest`, leído del código): mantenida, de 0,58 a 1,00 veces la vanilla de su etapa;
+  jugada como pide, de 0,90 a 1,67 (tope 1,7). Infinity Tome 26 → 38. El cristal del Recursion va más lento (12 → 8,5).
+- **Pruebas:** nueva `InfinityMovesSourceSmokeTest` (gestos sin compartir, límites, red, dibujo y silueta únicos). Cambió la
+  regla y por eso la prueba en `InfinityArsenal` y `MagicDps`.
+- Verificación: compila y pasan las 222 pruebas; vistas en el banco. **No vistas dentro del juego ni en
+  multijugador.** Las guías del Infinity Mage esperan a la 0.12.
+
 ## 2026-12-24 - Los 19 bastones: cada uno lanza a su manera y lo enseña (D-077 y D-078)
 
 Con el permiso de "si haz comit a todo y termina todas las armas, no me preguntes". Los escudos, en `56c8ae6`.

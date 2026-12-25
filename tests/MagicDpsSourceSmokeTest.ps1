@@ -12,10 +12,7 @@ $ErrorActionPreference = "Stop"
 # the weapon alone must not carry it. (That pass also took at least 15% off every one of them.)
 # Reference DPS = the vanilla weapon's damage x 60 / its use time, read from Terraria 1.4.4.9's own
 # Item.SetDefaults -- the game tModLoader runs (the wiki shows 1.4.5's numbers).
-# Hits: the Codex throws three bolts; the Loopstaff's bolt comes back (two hits); the Boundless
-# Orb's singularity bursts for three times the spell every sixth cast (+50%); a Fourfold staff
-# looses all four elements at 40% every fourth cast (+15%; it was Fivefold, all five every fifth
-# cast, +20%, until the Elementalist kept four elements on 2026-10-01). The Necromancer's
+# Hits: the Loopstaff's ring comes back (two hits). The Necromancer's
 # grimoires raise an army (their
 # damage is the creatures'), so they are not measured here.
 #
@@ -40,6 +37,11 @@ $ErrorActionPreference = "Stop"
 # spent, the seals in their best order) -- more than held, or the gesture would be for show, and never past
 # the 1.7x of D-025. The Nullsteel Scepter's ball is the exception that shows the rule: held still it does
 # half, so what is measured at the cap is the ball swung as fast as it pays.
+#
+# THE INFINITY ARSENAL, THE SAME (2026-12-24, D-077): held, and played -- the four lights thrown as a star, the
+# figure closed round the foe, the cup left to fill at full mana, the six pages burned, two crystals split three
+# times, three rings caught in a row, the hole fed to the end, the nine gates loosed together. The right
+# button's own time counts as uses.
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $weapons = Join-Path $repoRoot "Content\Items\Weapons"
@@ -60,7 +62,7 @@ $vanilla = @{
 
 # What a staff's own class says of its gesture.
 function N($staff, $name) {
-    $c = Get-Content -Raw (Join-Path $weapons "Magic\$staff.cs")
+    $c = Get-Content -Raw (Join-Path $weapons $(if ($staff -like '*\*') { "$staff.cs" } else { "Magic\$staff.cs" }))
     $m = [regex]::Match($c, "const (?:float|int) $name = ([0-9.]+)f?;")
     if (-not $m.Success) { throw "$staff names no constant $name." }
     return [double]$m.Groups[1].Value
@@ -91,14 +93,30 @@ $comet = $full * 1.4 / ($full * (1 + (N 'CataclysmStaff' 'RestShare')))
 $tree = 1 + 3 * (N 'HeartOfGaia' 'LeafShare') * (UseOf 'HeartOfGaia') / (N 'HeartOfGaia' 'LeafEvery')
 $nails = 1 + 3 * (N 'ReveniteScepter' 'ArcShare')                                       # four in one foe: three arcs through it, a cast
 
+# The Infinity arsenal's.
+$lights = N 'ManaSpark' 'MostLights'
+$kindle = ($lights + (N 'ManaSpark' 'StarShare')) / ($lights + 1)                          # four casts, and one to throw their lights
+$stars = N 'StarlitWand' 'MostStars'
+$sky = ($stars + (N 'StarlitWand' 'FlareShare')) / $stars                                 # every star through the foe, and it inside the figure
+$cup = (N 'WellspringTome' 'Brimful') / ((N 'WellspringTome' 'FullUses') / 2 + 1)            # at full mana it fills twice as fast; and a use to pour it
+$pages = N 'Promotion\InfinityTome' 'MostPages'
+$seal = ($pages * (1 + (N 'Promotion\InfinityTome' 'BurnShare')) + (N 'Promotion\InfinityTome' 'SealShare')) / ($pages + 1)
+$drink = 1 + (N 'ArcaneSiphon' 'DrinkGrowth') * (N 'ArcaneSiphon' 'DeepAt')                   # one thread, as deep as it goes
+$deep = N 'RecursionScepter' 'MostDepth'
+$split = 2 * [Math]::Pow(2 * (N 'RecursionScepter' 'ChildShare'), $deep) / (2 + 0.35 * $deep)   # two crystals, every piece home, and three quick splits
+$ring = 2 * (1 + (N 'Loopstaff' 'HeatShare') * (N 'Loopstaff' 'MostHeat'))
+$fed = N 'BoundlessOrb' 'FullUses'; $grindsAt = N 'BoundlessOrb' 'HoldShare'
+$hole = @(($grindsAt + 0.9), ($grindsAt + 0.8 + 0.1 * $fed))                                # tapped; and held to the end
+$gates = (N 'CodexOfTheInfinite' 'GateShare') * (N 'CodexOfTheInfinite' 'AllShare') / (N 'CodexOfTheInfinite' 'GateUses')
+
 $line = @(
     # The start: wood, torches, fallen stars, cobwebs.
     @{ File = 'Magic\ApprenticeWand';           Vs = 'Wand of Sparking'; Hits = 1 },
     @{ File = 'Magic\EmberSpark';               Vs = 'Wand of Sparking'; Hits = $ember[0]; Fed = $ember[1] },
     @{ File = 'Magic\InitiatesGrimoire';        Vs = 'Wand of Sparking'; Hits = 1.15 },
-    @{ File = 'Magic\ManaSpark';                Vs = 'Wand of Sparking'; Hits = 1 },
+    @{ File = 'Magic\ManaSpark';                Vs = 'Wand of Sparking'; Hits = 1; Fed = $kindle },
     # Gems at an anvil; the first boss, the ice chests, the clouds, the granite.
-    @{ File = 'Magic\StarlitWand';              Vs = 'Ruby Staff';       Hits = 1 },
+    @{ File = 'Magic\StarlitWand';              Vs = 'Ruby Staff';       Hits = 1; Fed = $sky },
     @{ File = 'Magic\SparkRod';                 Vs = 'Diamond Staff';    Hits = 1; Fed = $cracker },
     @{ File = 'Magic\BorealStaff';              Vs = 'Diamond Staff';    Hits = 1; Fed = $lances },
     @{ File = 'Magic\GaleScepter';              Vs = 'Diamond Staff';    Hits = 1; Fed = (1 + (N 'GaleScepter' 'AirBonus')) },
@@ -111,52 +129,53 @@ $line = @(
     @{ File = 'Magic\ElementalSageScepter';     Vs = 'Magic Missile';    Hits = $sage[0]; Fed = $sage[1] },
     @{ File = 'Magic\ReveniteScepter';          Vs = 'Demon Scythe';     Hits = $nails },
     @{ File = 'Magic\MagmaTome';                Vs = 'Demon Scythe';     Hits = $pour },
-    @{ File = 'Magic\WellspringTome';           Vs = 'Demon Scythe';     Hits = 1 },
+    @{ File = 'Magic\WellspringTome';           Vs = 'Demon Scythe';     Hits = 1; Fed = $cup },
     @{ File = 'Magic\AbyssalCodex';             Vs = 'Demon Scythe';     Hits = 1.4 },
     # Hardmode before the mechanical bosses: the promotion, the first bars and souls, the pirates.
     @{ File = 'Magic\ElementalApprenticeStaff'; Vs = 'Cursed Flames';    Hits = 1; Fed = $bat },
     @{ File = 'Magic\CursedApprenticeTome';     Vs = 'Cursed Flames';    Hits = 1 },
-    @{ File = 'Promotion\InfinityTome';         Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Promotion\InfinityTome';         Vs = 'Cursed Flames';    Hits = 1; Fed = $seal },
     @{ File = 'Promotion\ArcaneFocus';          Vs = 'Cursed Flames';    Hits = 1 },
     @{ File = 'Magic\PhoenixStaff';             Vs = 'Cursed Flames';    Hits = 1; Fed = $born },
     @{ File = 'Magic\CursedStaff';              Vs = 'Cursed Flames';    Hits = 1.3 },
     @{ File = 'Magic\GrimoireOfSin';            Vs = 'Cursed Flames';    Hits = 1 },
-    @{ File = 'Magic\ArcaneSiphon';             Vs = 'Cursed Flames';    Hits = 1 },
+    @{ File = 'Magic\ArcaneSiphon';             Vs = 'Cursed Flames';    Hits = $drink },
     @{ File = 'Magic\GlacialScepter';           Vs = 'Cursed Flames';    Hits = 1; Fed = $wall },
     @{ File = 'Magic\StormOrb';                 Vs = 'Cursed Flames';    Hits = 1; Fed = $storm },
     @{ File = 'Magic\TomeOfTheAbyss';           Vs = 'Cursed Flames';    Hits = 1.45 },
     @{ File = 'Magic\HurricaneStaff';           Vs = 'Cursed Flames';    Hits = 1; Fed = $gale },
     # After the mechanical bosses.
-    @{ File = 'Magic\RecursionScepter';         Vs = 'Magical Harp';     Hits = 1 },
+    @{ File = 'Magic\RecursionScepter';         Vs = 'Magical Harp';     Hits = 1; Fed = $split },
     @{ File = 'Magic\NullsteelScepter';         Vs = 'Magical Harp';     Hits = (N 'NullsteelScepter' 'FastShare') },
     @{ File = 'Magic\DoomOrb';                  Vs = 'Magical Harp';     Hits = 3 },
     @{ File = 'Magic\BookOfCollapse';           Vs = 'Magical Harp';     Hits = 1 },
     # After Plantera.
-    @{ File = 'Magic\Loopstaff';                Vs = 'Shadowbeam Staff'; Hits = 2 },
-    @{ File = 'Magic\BoundlessOrb';             Vs = 'Shadowbeam Staff'; Hits = 1.5 },
+    @{ File = 'Magic\Loopstaff';                Vs = 'Shadowbeam Staff'; Hits = 2; Fed = $ring },
+    @{ File = 'Magic\BoundlessOrb';             Vs = 'Shadowbeam Staff'; Hits = $hole[0]; Fed = $hole[1] },
     # Golem.
     @{ File = 'Magic\SeismicScepter';           Vs = 'Staff of Earth';   Hits = 1; Fed = $heave },
     @{ File = 'Magic\GrimoireOfFiveElements';   Vs = 'Staff of Earth';   Hits = $seals[0]; Fed = $seals[1] },
     # The Nebula Pillar; the Moon Lord.
     @{ File = 'Magic\CataclysmStaff';           Vs = 'Nebula Blaze';     Hits = 1; Fed = $comet },
     @{ File = 'Magic\ScepterOfTheEnd';          Vs = 'Lunar Flare';      Hits = 1.3 },
-    @{ File = 'Magic\CodexOfTheInfinite';       Vs = 'Lunar Flare';      Hits = 3 },
+    @{ File = 'Magic\CodexOfTheInfinite';       Vs = 'Lunar Flare';      Hits = (N 'CodexOfTheInfinite' 'HeldThrows'); Fed = $gates },
     @{ File = 'Magic\HeartOfGaia';              Vs = 'Lunar Flare';      Hits = 1; Fed = $tree },
     @{ File = 'Magic\NecronomiconOfEternia';    Vs = 'Lunar Flare';      Hits = 1 }
 )
 
 # The hits a cast throws, where the code says so.
-$codex = Get-Content -Raw (Join-Path $weapons "Magic\CodexOfTheInfinite.cs")
-if ($codex -notmatch 'public const int Bolts = 3;') { throw "The Codex throws the three bolts this rule counts." }
-$orb = Get-Content -Raw (Join-Path $weapons "Magic\BoundlessOrb.cs")
-$singularity = Get-Content -Raw (Join-Path $repoRoot "Content\Projectiles\ManaSingularity.cs")
-if ($orb -notmatch 'public const int SingularityEvery = 6;' -or $singularity -notmatch 'public const float BurstMult = 3f;') { throw "The Boundless Orb's singularity (three times the spell, every sixth cast) is the +50% this rule counts." }
+$scepter = Get-Content -Raw (Join-Path $weapons "Magic\RecursionScepter.cs")
+if ($scepter -notmatch 'override float SecondUsePace => 0\.35f;') { throw "The Recursion Scepter's right click takes the third of a use this rule counts." }
 # (the shares above that are a formula, not a number)
 foreach ($pin in @(
     @('BorealStaff', 'VolleyShare\(int lances\) => 1f \+ LanceBonus \* \(Math\.Clamp\(lances, 1, MostLances\) - 1\);', "the lances' volley"),
     @('SeismicScepter', 'ChargeBonus\(float charge\) => 1f \+ 0\.05f \* \(charge - 1f\);', "the upheaval's charge"),
     @('HurricaneStaff', 'BurstShare\(float grown\) => 0\.5f \+ grown;', "the tornado's burst"),
     @('CataclysmStaff', 'ShareOf\(float uses\) => System\.Math\.Max\(1f, uses \* \(1\.3f \+ 0\.1f \* uses / FullUses\)\);', "the comet's worth"),
+    @('WellspringTome', 'Pour\(float cup\) => cup < 0\.25f \? 1f : 1f \+ \(Brimful - 1\) \* cup;', "the cup's worth"),
+    @('ArcaneSiphon', 'DrinkShare\(int drinks\) => 1f \+ DrinkGrowth \* drinks;', "the thread's drink"),
+    @('BoundlessOrb', 'FallShare\(float uses\) => uses \* \(0\.8f \+ 0\.1f \* uses\);', "the hole's fall"),
+    @('CodexOfTheInfinite', 'RainShare\(int gates\) => GateShare \* \(gates >= MostGates \? AllShare : 1f\);', "the gates' rain"),
     @('HeartOfGaia', 'LeavesAt = \{ 0, 1, 2, 3 \};', "the tree's leaves"))) {
     if ((Get-Content -Raw (Join-Path $weapons "Magic\$($pin[0]).cs")) -notmatch $pin[1]) { throw "MagicDps counts $($pin[2]); $($pin[0]) changed it." }
 }

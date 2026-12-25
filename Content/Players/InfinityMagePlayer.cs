@@ -107,6 +107,12 @@ namespace Eternia.Content.Players
                 return;
             }
 
+            // A right click that costs nothing is no cast: it spends what the casts before it left (InfinityWeapon).
+            if (manaConsumed <= 0 && Player.altFunctionUse == 2)
+            {
+                return;
+            }
+
             ticksSinceCast = 0;
 
             if (Overloaded)

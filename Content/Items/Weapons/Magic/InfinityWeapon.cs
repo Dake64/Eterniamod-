@@ -21,7 +21,8 @@ namespace Eternia.Content.Items.Weapons.Magic
     // its tooltip -- the shields' pattern -- and every signature reads better in the well: the
     // tithe feeds it, the siphon drinks into it, the overfill counts it as full, the recursion
     // splits wider in it, the singularity comes faster under the Overload, and the Codex's echo
-    // carries the whole spell. All fire ManaBolt (tagged by signature) or its singularity.
+    // carries the whole spell. They all fired ManaBolt until D-077 (2026-12-24); now each has a gesture of
+    // its own (Gesture), and only the Mana Spark and a near empty Wellspring Tome still throw a bolt.
     //
     // Item.damage is set by each weapon before SetInfinityDefaults, in plain sight: the arsenal
     // and balance tests read it from the file.
@@ -31,8 +32,39 @@ namespace Eternia.Content.Items.Weapons.Magic
         public abstract string SignatureName { get; }
         public abstract string SignatureText { get; }
 
-        // The bolt's signature (ManaBolt's ai[0]).
+        // The signature of its mana: the look of its bolt, if it throws one (ManaBolt's ai[0]), and its colour.
         protected abstract int Signature { get; }
+
+        // ITS OWN WAY TO FIGHT (D-077, 2026-12-24): true when the weapon has cast this its own way -- a star hung
+        // in the sky, threads that drink, a hole in the air -- in place of the arsenal's bolt (the spells are in
+        // Projectiles/Infinity). On the caster's client.
+        protected virtual bool Gesture(in StaffCast cast) => false;
+
+        // THE RIGHT BUTTON spends what the casts before it left in the world -- the lights lit, the crystals in
+        // the air -- so it costs no mana, and it is no cast: it fills no well (InfinityMagePlayer). Can it
+        // be pressed now, and how much of a use does it take?
+        protected virtual bool SecondUse(Player player) => false;
+        protected virtual float SecondUsePace => 1f;
+
+        public sealed override bool AltFunctionUse(Player player) => SecondUse(player);
+
+        public override float UseSpeedMultiplier(Player player) => player.altFunctionUse == 2 ? 1f / SecondUsePace : 1f;
+
+        public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
+        {
+            if (player.altFunctionUse == 2)
+            {
+                mult = 0f;
+            }
+        }
+
+        public override void SetStaticDefaults()
+        {
+            ItemID.Sets.ItemsThatAllowRepeatedRightClick[Type] = true;
+        }
+
+        // The frame it shows in the hand, when its frames are a state (D-078); -1: they just run.
+        public virtual int HeldFrame(Player player) => -1;
 
         // What the Arcane Overload's echo carries for this weapon's spells, given the
         // mechanic's share (InfinityMagePlayer.FireDrops asks, for the Overload's drops). Only the Codex changes it.
@@ -75,7 +107,7 @@ namespace Eternia.Content.Items.Weapons.Magic
             }
         }
 
-        // Every weapon tags its bolts with its signature; the ones with more to say override Shoot.
+        // Its own gesture, or the arsenal's bolt in its signature.
         public override bool Shoot(
             Player player,
             Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source,
@@ -85,6 +117,11 @@ namespace Eternia.Content.Items.Weapons.Magic
             int damage,
             float knockback)
         {
+            if (Gesture(new StaffCast(player, source, position, velocity, damage, knockback)))
+            {
+                return false;
+            }
+
             Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI, Signature);
             return false;
         }
