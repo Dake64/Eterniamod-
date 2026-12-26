@@ -37,7 +37,7 @@ if ($src -match 'Set-Content[^\n]*\$TokenFile|Out-File[^\n]*\$TokenFile|Add-Cont
 function Get-CommandBlock([string] $name) {
     return [regex]::Match($src, "(?s)\n    '$name' \{\n(.*?)\n    \}\n").Groups[1].Value
 }
-foreach ($command in @('setup', 'announce', 'reply', 'tag', 'guides', 'community', 'post')) {
+foreach ($command in @('setup', 'announce', 'reply', 'tag', 'archive', 'guides', 'community', 'post')) {
     $block = Get-CommandBlock $command
     if (-not $block) { throw "tools\discord.ps1 has no '$command' command." }
     $gate = $block.IndexOf('if (-not $Yes)')

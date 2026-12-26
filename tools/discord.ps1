@@ -50,6 +50,8 @@ COMMANDS
   reply -Thread <id> -Text "" [-Yes]  answer a report
   tag -Thread <id> -Tag Fixed [-Yes]  add a tag to a post, with its own forum's tags (#bug-reports:
                                    Bug, Crash, Balance, Fixed; #suggestions: Planned, Added...)
+  archive -Thread <id> [-Yes]      closes a post: it leaves the active list and loses nothing; a new
+                                   reply opens it again
 
 Every command that changes the server is a DRY RUN unless -Yes is given: it prints exactly what
 it would do. Claude runs the dry run, shows it to the owner, and passes -Yes only after the owner
@@ -58,7 +60,7 @@ reports) lives in %USERPROFILE%\.eternia\discord.json, outside the repo.
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'guides', 'community', 'post')]
+    [ValidateSet('status', 'invite', 'setup', 'reports', 'read', 'announce', 'reply', 'tag', 'archive', 'guides', 'community', 'post')]
     [string] $Command = 'status',
     [string] $Guild,
     [string] $Thread,
@@ -955,6 +957,17 @@ switch ($Command) {
         if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
         Invoke-Discord PATCH "/channels/$Thread" @{ applied_tags = $tags } | Out-Null
         "Tagged."
+    }
+
+    'archive' {
+        if (-not $Thread) { throw "archive needs -Thread <id>." }
+        $channel = Invoke-Discord GET "/channels/$Thread"
+        if (-not $channel.thread_metadata) { throw "$Thread is not a post." }
+        if ($channel.thread_metadata.archived) { "`"$($channel.name)`" is archived already."; break }
+        "`"$($channel.name)`" gets archived (nothing is deleted)."
+        if (-not $Yes) { "DRY RUN -- nothing was changed. Run again with -Yes to do it."; break }
+        Invoke-Discord PATCH "/channels/$Thread" @{ archived = $true } | Out-Null
+        "Archived."
     }
 
     'guides' {

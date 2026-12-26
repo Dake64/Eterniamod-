@@ -2,7 +2,7 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: la versión 0.12 y las guías en imágenes (2026-12-26, D-085), con commit y sin publicar
+## Lo último: la versión 0.12, SUBIDA y anunciada, y las guías en imágenes (2026-12-26, D-085, commit `2713fa9`)
 
 El dueño: "metelo como 0.12 y prepara todo de discord con las nuevas cosas y tambien mejora las guias". Todo el código en curso es la
 **0.12**; la 0.11.2 ya no hace falta (la 0.12 lleva el icono del Eterno y las invocaciones). Compila, 234/234 pruebas y el `.tmod`
@@ -13,8 +13,12 @@ carga en un servidor aislado; **sin probar en el juego**.
 - **Al cambiar un objeto:** `tools\engine-bench.ps1 -Dump tools\guides\items.json`, `node tools/gen_guides.js`, `node tools/gen_guide_tables.js`.
 - **Anuncio, noticia y póster:** `docs/discord-posts/2026-12-26-0.12-*`.
 
-**Siguiente:** 1) el dueño juega un rato con la 0.12 (lo primero, las invocaciones y el Prototype-01); 2) la sube al
-Workshop desde el juego; 3) cuando Steam tenga ese archivo y con su sí, publicar:
+**Subida por el dueño el 2026-12-26 a las 11:40** (`.tmod` de 3 099 341 bytes, 1491 archivos, SHA-256 `dcdd68d9…`; Steam la tiene: 4 856 131
+bytes en total). Publicado en Discord ese mismo rato, a petición del dueño: las 13 guías, el anuncio y la noticia con su póster; el reporte
+del icono del Eterno lleva la etiqueta Fixed y está archivado (`tools\discord.ps1 archive`, comando nuevo; no se borró nada). **Falta:** que Steam la apruebe. La página pública aún ofrecía el archivo anterior
+(3,751 MB) al anunciarla; los jugadores tienen la 0.12 cuando diga unos 4,856 MB. Mirar también que la descripción de la página sea la nueva.
+
+**Siguiente:** jugar la 0.12 (lo primero, las invocaciones y el Prototype-01). Lo que se publicó, por si hay que repetirlo:
 
     tools\discord.ps1 announce -File docs\discord-posts\2026-12-26-0.12-announcement.md -Yes
     tools\discord.ps1 guides -Yes
@@ -83,10 +87,10 @@ tótems viejos (preguntar al dueño).
 
 ## Versiones
 
-- **EN EL WORKSHOP AHORA: 0.11.1 EQUIVOCADA** (2026-12-23, 20:17). El dueño publicó desde el juego normal, y
+- **Antes, en el Workshop: 0.11.1 EQUIVOCADA** (2026-12-23, 20:17; la 0.12 la sustituye). El dueño publicó desde el juego normal, y
   subió el código en curso: `.tmod` de 1 993 986 bytes, 1340 archivos, SHA-256 `0bf58004…`, con las armas,
   armaduras, formas del Prototype-01 y menús sin probar. **No se anunció.**
-- **LISTA PARA SUBIR: 0.12** (2026-12-26): ver "Lo último".
+- **EN EL WORKSHOP: 0.12** (2026-12-26, esperando la aprobación de Steam): ver "Lo último".
 - **SUSTITUIDA POR LA 0.12, NO SUBIR: 0.11.2** (2026-12-23), la corrección: la 0.11 más el icono del Eterno. En
   `%USERPROFILE%\.eternia\release-0.11.2` (la carpeta de la 0.11.1, renombrada); 985 archivos, 1 441 188
   bytes, SHA-256 `bcc3a0a4…`; 208/208 pruebas y carga en un servidor aislado; no abierta en el cliente. El
