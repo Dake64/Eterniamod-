@@ -2,7 +2,22 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: TODAS las armas terminadas (2026-12-25, D-077 y D-078)
+## Lo último: el Prototype-01 rehecho (2026-12-25, D-079)
+
+Orden nueva del dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de ataques y diseño y todo".
+Compila, 231/231 pruebas; **sin probar en el juego ni en multijugador**. Todo en `prototype01-forms.md`, sección 8.
+
+- **Cuerpo:** cinco dibujos nuevos hechos de piezas con articulaciones (`PrototypeRig`), cada forma con su silueta, su color
+  y su cabeza en el mapa. Se dibujan con `node tools/gen_prototype.js`.
+- **Pelea:** series fijas por fase y, al final de cada una, un descanso con el núcleo al aire y defensa 0.
+- **Ataques nuevos:** Péndulo y Caída libre (sin Alma), espada lanzada y la corte (Guerrero), el espejo y la esfera (Mago), la
+  voltereta y la larga noche (Tirador), el garfio y la jaula (Invocador).
+
+**Siguiente, en el orden del dueño (2026-12-25):** 1) seguir con los sprites de las 48 armaduras (en pausa: `tools/armor-forge.js` y
+5 conjuntos de muestra); 2) la animación de rarezas y la de pantalla cuando sale un jefe de cierta rareza; 3) sprites de los
+minerales; 4) recetas que partan de objetos anteriores.
+
+## Antes: TODAS las armas terminadas (2026-12-25, D-077 y D-078)
 
 La última familia (7 estandartes de la legión, 7 drones y el silbato) pelea a su manera y está redibujada; 230/230 pruebas;
 **sin probar en el juego ni en multijugador**. Código en `Projectiles/Summoner` y su carpeta `SummonMoves`, textos en
@@ -17,8 +32,7 @@ probar: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
 
 **Hechas en esta ronda, un commit por familia:** espadas, puños, escudos, bastones, magia infinita, maldiciones, arcos, armas de
 fuego, prototipos del laboratorio, energía, látigos e invocaciones. Fuera quedan los 12 grimorios del Necromancer y los 6
-tótems viejos (preguntar al dueño). **Siguiente, en el orden del dueño:** sprites de las 48 armaduras, sprites de los
-minerales, recetas que partan de objetos anteriores, y mejorar el Prototype-01.
+tótems viejos (preguntar al dueño).
 
 ## Versiones
 

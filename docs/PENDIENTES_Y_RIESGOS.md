@@ -8,6 +8,18 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Prototype-01, segunda vuelta (D-079), sin jugar (2026-12-25).** Un mundo con el Corrupted Soul Core; se usa una vez por
+  cada Alma (Guerrero, Mago, Tirador, Invocador) y otra sin Alma. Mirar en cada una:
+  - **El cuerpo:** se inclina y coge impulso con cada golpe, mira hacia ti al cambiar de lado, y ninguna pieza se separa. Su
+    cabeza en el mapa y en la barra es la suya.
+  - **El ritmo:** ataca en series y después sus cadenas bajan y lo cuelgan con el núcleo al aire: ahí se le pega más (defensa 0).
+    ¿El descanso es largo, corto o justo? ¿Se aprende el orden?
+  - **Fase 2** (70 % de vida): Péndulo (sin Alma), espada lanzada, espejo, voltereta con flechas plantadas, garfio.
+  - **Fase 3** (35 %): Caída libre (sin Alma), la corte de espadas, la esfera, la larga noche, la jaula. Que cada aviso dé tiempo.
+  - **La jaula:** las dos costillas blancas son la salida, y se cabe por ellas. **La larga noche:** se ven las líneas en la oscuridad.
+  - **El espejo:** solo uno recibe daño. **La muerte:** el fuego sube por el cuerpo nuevo entero.
+  - **Códice:** el jefe sale con el cuerpo de tu Alma, sin cortarse la cabeza.
+  - **Con dos jugadores:** los dos ven la misma postura y el mismo ataque a la vez.
 - **P1 · Los 7 estandartes, los 7 drones y el silbato (2026-12-25, D-077 y D-078), sin jugar** (vistos en el banco).
   - **Advanced Summoner:** Wisp Lantern (8 fuegos; mantener el clic derecho y soltar), Spirit Banner (que los escudos
     paren disparos y que no estorben en cuestas), Construct Core (que caiga bien en terreno desigual y sobre enemigos que

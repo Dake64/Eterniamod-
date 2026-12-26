@@ -21,7 +21,7 @@ namespace Eternia.Content.NPCs.Bosses
     // PROTOTYPE-01, THE FAILED VESSEL. The first Eternia boss (Pre-Hardmode): an artificial
     // vessel built to hold the Eternal's soul, which could not bear it -- its body cracked, its
     // core went unstable, and it had to be chained (the owner's design document, D-056; the art is
-    // in tools/gen_bosses.ps1). The whole fight lives in PrototypeBoss; this version keeps the
+    // in tools/gen_prototype.js). The whole fight lives in PrototypeBoss; this version keeps the
     // base life and damage, slows the whole machine down, and drops the pre-Hardmode salvage.
     // [AutoloadBossHead] is what makes tModLoader load "<Texture>_Head_Boss" and hand its index to
     // the game. Without it the head is never registered, and the vanilla boss bar refuses to draw
@@ -136,10 +136,33 @@ namespace Eternia.Content.NPCs.Bosses
                         : NPC.ai[0] == FormMage ? new PrototypeMageForm(this)
                         : NPC.ai[0] == FormRanger ? new PrototypeRangerForm(this)
                         : NPC.ai[0] == FormSummoner ? new PrototypeSummonerForm(this)
-                        : null;
+                        : new PrototypeChainedForm(this);
                 }
 
                 return form;
+            }
+        }
+
+        // Its head on the map and the boss bar is its form's too (tools/prototype/icons.js; the chained
+        // vessel's is the one [AutoloadBossHead] loads).
+        private static readonly int[] headSlots = new int[5];
+
+        public override void Load()
+        {
+            foreach (float kind in new[] { FormWarrior, FormMage, FormRanger, FormSummoner })
+            {
+                string name = kind == FormWarrior ? "Warrior" : kind == FormMage ? "Mage" : kind == FormRanger ? "Ranger" : "Summoner";
+                headSlots[(int)kind] = Mod.AddBossHeadTexture($"{Texture}_{name}_Head_Boss");
+            }
+        }
+
+        public override void BossHeadSlot(ref int index)
+        {
+            int kind = (int)NPC.ai[0];
+
+            if (kind > 0 && kind < headSlots.Length)
+            {
+                index = headSlots[kind];
             }
         }
 
@@ -172,7 +195,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             foreach (float side in new[] { -1f, 1f })
             {
-                Vector2 shackle = Core + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                Vector2 shackle = side < 0f ? Rig.FreeWrist : Rig.Wrist;
                 ParticleBursts.Sparks(shackle, iron, 18, 9f, 34);
                 ParticleBursts.Sparks(shackle, CoreColor, 12, 7f, 26);
                 ParticleBursts.Ring(shackle, CoreColor, 8f, 90f, 20, 2);
@@ -194,7 +217,7 @@ namespace Eternia.Content.NPCs.Bosses
         // ragged burning edge climbing the body, until only its core hangs in the air, flickering
         // faster and faster -- and bursts, its soul rising free.
         protected override int DeathTicks => 150;
-        private const int BurnStart = 40;
+        private const int BurnStart = RigHolds;
         private const int BurnEnd = 128;
         private const int ChainsDrop = 28;
 
@@ -290,7 +313,7 @@ namespace Eternia.Content.NPCs.Bosses
 
                 foreach (float side in new[] { -1f, 1f })
                 {
-                    Vector2 shackle = Core + new Vector2(side * PrototypeChainLash.Shackle.X, PrototypeChainLash.Shackle.Y);
+                    Vector2 shackle = side < 0f ? Rig.FreeWrist : Rig.Wrist;
                     ParticleBursts.Sparks(shackle, new Color(122, 108, 148), 10, 5f, 24);
 
                     for (int i = 0; i < 12; i++)
@@ -360,8 +383,15 @@ namespace Eternia.Content.NPCs.Bosses
 
             if (t < BurnStart)
             {
-                spriteBatch.Draw(body, pos, src, charred, 0f, origin, 1f, fx, 0f);
-                DrawLights(spriteBatch, glow, src, origin, pos, fx, power);
+                // The pieces, easing into the stance of the sheet, which comes up over them in the last ticks.
+                DrawDyingPieces(spriteBatch, charred, power);
+                float over = MathHelper.Clamp((t - (BurnStart - 10)) / 10f, 0f, 1f);
+
+                if (over > 0f)
+                {
+                    spriteBatch.Draw(body, pos, src, charred * over, 0f, origin, 1f, fx, 0f);
+                    DrawLights(spriteBatch, glow, src, origin, pos, fx, power * over);
+                }
             }
             else
             {
@@ -434,27 +464,10 @@ namespace Eternia.Content.NPCs.Bosses
         protected override int ChipDust() => Main.rand.NextBool() ? DustID.Bone : DustID.Iron;
         protected override Color DeathSmoke => new Color(48, 36, 66);
 
-        // The violet flames the sprite shows licking off its body (the same spots as the "spots"
-        // list in tools/gen_bosses.ps1, in art pixels from the core): embers rise off them.
-        private static readonly Vector2[] FlameSpots =
-        {
-            new Vector2(0f, -40f), new Vector2(-11f, -30f), new Vector2(11f, -33f),
-            new Vector2(-20f, -22f), new Vector2(21f, -23f), new Vector2(-27f, -6f), new Vector2(28f, -4f),
-            new Vector2(-37f, 17f), new Vector2(37f, 17f), new Vector2(-17f, 26f), new Vector2(17f, 25f),
-            new Vector2(-19f, 55f), new Vector2(21f, 65f), new Vector2(-23f, 79f), new Vector2(25f, 83f),
-            new Vector2(-11f, 94f), new Vector2(14f, 98f),
-        };
-
+        // Its embers rise off the body wherever it is: the skeleton's crown, shoulders, claws and knees.
         protected override void EmberSpot(out Vector2 offset, out Vector2 velocity)
         {
-            offset = FlameSpots[Main.rand.Next(FlameSpots.Length)] + Main.rand.NextVector2Circular(2f, 2f);
-
-            // The sprite turns to face the player; the flames turn with it.
-            if (NPC.spriteDirection == 1)
-            {
-                offset.X = -offset.X;
-            }
-
+            offset = (Rig.RandomSpot() - (Core + new Vector2(0f, -6f))) / (ArtScale * 2f);
             velocity = new Vector2(Main.rand.NextFloat(-0.3f, 0.3f), -Main.rand.NextFloat(0.5f, 1.3f));
         }
 

@@ -6,6 +6,11 @@ bosses en 1". Aceptó las siete propuestas con "sí a todo, empieza con el guerr
 
 Marcas: **[hecho]** ya está en el código o el sprite; **[propuesta]** falta el sí del dueño.
 
+> **Desde el 2026-12-25 manda la sección 8 (D-079):** otro dibujo, otro cuerpo, ataques nuevos y series
+> fijas. Donde las secciones 3 a 6 hablen de arte (`gen_bosses.ps1`, brazos en hojas sueltas), de cómo se
+> elige el ataque o de cuánto espera entre ataques, son historia. Los ataques, el daño, el botín y las
+> entradas que describen siguen en el juego.
+
 ## 1. Cómo elige la forma
 
 - La decide **el Alma de quien usa el Corrupted Soul Core**, en ese momento. Queda fija toda la
@@ -454,3 +459,75 @@ esconde y calla solo en el cliente de quien lo usa).
   "The entrance (D-071)" de cada forma, `Content/UI/PrototypeTitleUI.cs` (el nombre) y
   `CorruptedSoulCore.cs` (mano vacía y sin rugido con un Alma de clase).
 - Prueba: `tests/PrototypeEntranceSourceSmokeTest.ps1`.
+
+## 8. La segunda vuelta: cuerpo, series y ataques nuevos (D-079) [hecho 2026-12-25, sin jugar]
+
+El dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de ataques y diseño y todo".
+
+**Lo que fallaba (D-030):** era un muñeco de papel (un dibujo de frente que se deslizaba); las cuatro formas
+eran el mismo cuerpo morado con otra ropa; el ataque salía al azar, sin ritmo ni momento para pegar; y la
+fase 3 era lo mismo más rápido.
+
+### El cuerpo
+
+- **Un esqueleto de piezas** (`PrototypeRig.cs`): cabeza, pecho, cadera, brazos, antebrazos, muslos,
+  espinillas y tela. Cada golpe tiene su postura (se encoge, se lanza, se arrodilla, da la vuelta), el
+  peso se nota al frenar y la tela y las cadenas llegan tarde. Se calcula igual en todas las pantallas.
+- **Mira hacia ti**, girado tres cuartos, y mide 344x384 por fotograma. La zona de golpe no cambia (D-058).
+- **Dibujos:** `node tools/gen_prototype.js [forma]`; una forma por archivo en `tools/prototype/`
+  (`warrior`, `mage`, `ranger`, `summoner`, `chained`), las piezas comunes en `kit.js` y las cabezas en
+  `icons.js`. `--out <carpeta>` lo escribe fuera del mod, para verlo antes. Salen: el cuerpo armado
+  (`Prototype01_<Forma>.png`, para el Códice, la muerte y la estela), sus piezas (`…Parts.png`), el
+  arma, los disparos con dibujo propio y la cabeza de cada una. `gen_bosses.ps1` ya no toca al 01.
+
+| Forma | Silueta | Tela | Cabeza |
+|---|---|---|---|
+| Encadenado (sin Alma) | flaco, manos con garras, cadenas al cielo | morada, hecha jirones | corona rota |
+| La Espada | ancho, hombrera enorme, mandoble | roja | casco con cuernos |
+| El Tomo | sin piernas, túnica que se deshace en letras | azul con oro | mitra alta y cuello de plumas |
+| El Arco | delgado, carcaj, piernas largas | verde con cuero | capucha |
+| El Látigo | encorvado, costillas como jaula, hombro de calavera | pieles y morado | cráneo con astas |
+
+### El ritmo: series y descansos
+
+Cada fase es una **partitura**: tres series de ataques que se tocan siempre en el mismo orden. Al acabar cada
+serie viene **el descanso**, el momento de pegar: defensa 0 y el núcleo al aire. En las fases 1 y 2 sus
+cadenas bajan del cielo y lo cuelgan (112 y 92 tics); en la 3 ya no tiene cadenas y se dobla, agotado
+(88 tics). En **negrita**, los ataques nuevos.
+
+| Forma | Fase 1 | Fase 2 | Fase 3 |
+|---|---|---|---|
+| Encadenado | Latigazo, Ráfaga · Embestida, Latigazo · **Péndulo**, Ráfaga | **Péndulo**, Fuego del alma · Latigazo, Embestida, Ráfaga · Lanza, **Péndulo**, Latigazo | **Caída libre**, Latigazo · Embestida, Ráfaga, **Caída libre** · Fuego del alma, Lanza, Descarga |
+| La Espada | Tajo, Estocada · Meteoro, Tajo · Estocada, Meteoro | Tajo, **Espada lanzada**, Estocada · Meteoro, Torbellino · Estocada, Tajo, **Espada lanzada** | **La corte**, Estocada, Tajo · Meteoro, Torbellino, **Espada lanzada** · Ejecución, Descarga |
+| El Tomo | Runas, Orbes · Parpadeo, Runas · Orbes, Parpadeo | Rayo, Parpadeo, Runas · **El espejo**, Orbes · Runas, Orbes, Rayo | **La esfera**, Orbes · Rayo, **El espejo**, Runas · Parpadeo, Lluvia de estrellas, Descarga |
+| El Arco | Ráfaga, Tiro marcado · Lluvia, Ráfaga · Salto atrás, Tiro marcado | **La voltereta**, Ráfaga · Tiro marcado, Salto atrás, Lluvia · Ráfaga, **La voltereta**, Tiro marcado | **La larga noche**, Ráfaga · **La voltereta**, Salto atrás, Tiro marcado · Lluvia, Barrido, Descarga |
+| El Látigo | Jauría, Latigazo · Enjambre, Latigazo · Jauría, Enjambre | Tótem, **El garfio** · Jauría, Latigazo, Enjambre · **El garfio**, Tótem, Latigazo | **La jaula**, Latigazo · Jauría, **El garfio**, Enjambre · Legión, **El garfio**, Descarga |
+
+### Los ataques nuevos
+
+| Ataque | Qué hace | Cómo se esquiva |
+|---|---|---|
+| **Péndulo** | Las cadenas lo suben a un lado, el arco se marca en el aire y se columpia a través de ti. | En las puntas está alto: pasa por debajo. |
+| **Caída libre** | Salta, marca la línea y cae con una onda; tres veces. | Sal de la línea y salta la onda. |
+| **Espada lanzada** | Lanza el mandoble girando por una línea, atado a su cadena; se queda cortando y vuelve. | Apártate de la línea, también a la vuelta. |
+| **La corte** | Seis espadas más en círculo a tu alrededor (`PrototypeCourtSword`) cruzan una por una mientras él sigue peleando. | Cada una marca su línea y brilla antes de salir. |
+| **El espejo** | Vuelve siendo tres; cada uno marca una línea y lanza tres orbes. | Solo el de verdad recibe daño. |
+| **La esfera** | Un reloj de magia en el cielo; con cada latido suben columnas, y al siguiente, en los huecos. | Paso, espera, paso. |
+| **La voltereta** | Salta por encima de ti plantando flechas (`PrototypePlantedArrow`); luego saltan hacia ti en ese orden. | Aléjate de la fila y muévete a su ritmo. |
+| **La larga noche** | Oscurece y desaparece; sus tiros salen de la oscuridad por líneas, y al final cae del cielo. | Cada línea se fija antes del tiro. |
+| **El garfio** | El látigo vuela recto, se clava detrás de ti y él se jala por su cadena; al caer, sus sabuesos saltan. | Sal de la línea marcada. |
+| **La jaula** | Un anillo de costillas (`PrototypeCageRib`) se cierra; tres veces, con la salida al otro lado. | Sal por las dos costillas blancas. |
+
+Daño de lo nuevo (antes del 0,75 y del extra de Experto): espada de la corte 22, costilla 24; el resto usa
+el del arma o disparo de su forma. La vida, las fases (70 % y 35 %), el botín y las entradas no cambian.
+
+**Multijugador:** el servidor lleva la partitura y crea los disparos; la acción, su paso, el reloj y el
+lugar de la serie viajan con el jefe. **Sin comprobar con dos jugadores.**
+
+**Pruebas:** `PrototypeRigSourceSmokeTest` (nueva: el esqueleto del código y el del dibujo son el mismo,
+las cinco formas con todas sus piezas, partitura y descanso), `PrototypeFormsSourceSmokeTest` (partituras,
+servidor, daños) y `BossSpriteSourceSmokeTest` (tamaños, piezas, cinco cabezas distintas).
+
+**Detalles que quedan:** el paño de delante del Tomo se va hacia delante al frenar; en los Orbes su mano libre
+le tapa un poco la cara; la espada lanzada atraviesa el suelo; la entrada del Arco queda algo quieta tras
+el salto.

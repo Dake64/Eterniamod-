@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 
 using Microsoft.Xna.Framework;
@@ -13,6 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Particles;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
@@ -34,19 +34,24 @@ namespace Eternia.Content.NPCs.Bosses
     //     first one begins.
     //   * LEAP (phase 2+): it crouches (the point glints), leaps back away from you and looses a fan
     //     of 5 (7) arrows at you in mid-air.
+    //   * VAULT (phase 2+, D-079): it somersaults over you to your other side, planting arrows in the ground
+    //     as it goes; once it has landed they leap out of the ground at you, in the order it planted them.
+    //   * THE LONG NIGHT (phase 3, D-079): the dark falls and it is gone. Its shots come out of the dark
+    //     one at a time, each down a line drawn through where you are; then it drops back out of the sky.
     //   * the shared CORE VENT (phase 3), the bow lowered.
     //   * HUNTER'S SWEEP (phase 3): it crosses the sky over you in an arc, shooting all the way --
     //     always at where you were a moment ago: stand still and it hits.
     //
-    // BOTH ARMS are drawn here, not in the body sheet (tools/gen_bosses.ps1: "Prototype01_RangerArm",
-    // "_RangerBow", "_RangerHand"): the bow arm turns from its shoulder and aims, and the other arm
-    // really draws the string back to a nocked arrow and lets it go. The string and the nocked arrow
-    // are drawn here too, a 2x2 pixel at a time. The pose is worked out on every machine from the
-    // synced action, step and timer (and the locked aim), so every client sees the same draw.
+    // Its body is a skeleton of pieces (PrototypeRig): the bow arm turns from its shoulder and aims, and the
+    // other arm really draws the string back to a nocked arrow and lets it go. The bow is its own sheet
+    // (tools/prototype/ranger.js: "Prototype01_RangerBow"); the string and the nocked arrow are drawn here, a
+    // 2x2 pixel at a time. The pose is worked out on every machine from the synced action, step and timer
+    // (and the locked aim), so every client sees the same draw.
     public class PrototypeRangerForm : PrototypeForm
     {
         public PrototypeRangerForm(PrototypeBoss boss) : base(boss)
         {
+            Rig = new PrototypeRig(boss, Sheet, new PrototypeRig.Pose(9f, 0f, -44f, 30f, 6f, 40f, 34f, -30f, -4f, -46f), scarf: true);
         }
 
         public override string Sheet => "Prototype01_Ranger";
@@ -56,6 +61,8 @@ namespace Eternia.Content.NPCs.Bosses
         public const int Rain = 2;
         public const int Leap = 3;
         public const int Sweep = 4;
+        public const int Vault = 5;
+        public const int LongNight = 6;
 
         // Damage before the boss's own scale (01: 0.75) and the Expert / Master step. The shared
         // fight's shots sit between 22 and 30; the Warrior's between 18 and 36; the Mage's 16 to 30.
@@ -63,31 +70,27 @@ namespace Eternia.Content.NPCs.Bosses
         private const int PiercingDamage = 32;
         private const int RainDamage = 18;
 
-        // --- The arms' and the bow's geometry (texture px; tools/gen_bosses.ps1 draws to these) ---
-        // The shoulders they turn from, from the soul (Core + (0,-6)): the bow arm's on the side it
-        // faces, the drawing arm's on the other (layout (-17,-4) and (17,-4)).
-        private static readonly Vector2 Shoulder = new Vector2(34f, -8f);
-        private static readonly Vector2 BackShoulder = new Vector2(-34f, -8f);
+        // --- The bow's geometry (texture px; tools/prototype/ranger.js draws to it) -----------------------
         public const float ArmLength = 68f;       // shoulder to the bow's grip
-        public const float DrawArmLength = 64f;   // the other shoulder to the fingers on the string
 
-        // The pivots in the textures (each on its frame's middle row, so a flip keeps it).
-        public static readonly Vector2 ArmPivot = new Vector2(14f, 20f);
-        public static readonly Vector2 BowPivot = new Vector2(32f, 104f);
-        public static readonly Vector2 HandPivot = new Vector2(10f, 16f);
+        // The grip in the texture (on its frame's middle row, so a flip keeps it).
+        public static readonly Vector2 BowPivot = new Vector2(56f, 116f);
 
         // The bow's tips, where the string is tied, from its grip: back toward the archer and out
-        // along the limbs (the bow lies across the arm).
-        private const float TipBack = 25f;
+        // along the limbs (the bow lies across the arm); and how far back of the grip a full draw is.
+        private const float TipBack = 24f;
         private const float TipOut = 100f;
+        private const float FullDraw = 104f;
 
         // --- Synced: what an attack locked in (SendExtraAI) -------------------------------------
         private float aim;        // the marked shot's angle, in facing space (0 forward, negative up)
-        private float sweepSide;  // the Hunter's Sweep: the side it starts from (-1 or 1)
+        private float sweepSide;  // the Hunter's Sweep: the side it starts from (-1 or 1); the Vault's too
+        private Vector2 mark;     // the Vault's middle: where you were when it jumped
 
-        // Server only: attacks since the last Sweep, and the rain's strips (only the server spawns
+        // Server only: the rain's strips, and the shots on their way in the Long Night (only the server spawns
         // the warnings and the arrows).
-        private int sinceSweep = 3;
+        private readonly Vector2[] nightFrom = new Vector2[2];
+        private readonly float[] nightWay = new float[2];
         private readonly float[] stripX = new float[2];
         private readonly float[] stripTop = new float[2];
         private readonly int[] stripAt = new int[2];
@@ -106,7 +109,7 @@ namespace Eternia.Content.NPCs.Bosses
         private int Facing => NPC.spriteDirection == 1 ? 1 : -1;
 
         // An angle in facing space (0 straight ahead, negative up) as a world angle.
-        private float World(float facing) => (Facing == 1 ? facing : MathHelper.Pi - facing) + NPC.rotation;
+        private float World(float facing) => Facing == 1 ? facing : MathHelper.Pi - facing;
 
         // The facing-space angle from the shoulder toward a point, kept in front of it.
         private float Toward(Vector2 at)
@@ -127,33 +130,30 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
-        public override void FillPool(List<int> pool, int phase)
+        // Its phrases (D-079). Phase 1: aim, sky, and the leap that opens the ground between you. Phase 2 adds
+        // the Vault. Phase 3 opens with the Long Night and closes with the Sweep and its core bare.
+        private static readonly int[][] First =
         {
-            sinceSweep++;
+            new[] { FormAction(Volley), FormAction(Marked) },
+            new[] { FormAction(Rain), FormAction(Volley) },
+            new[] { FormAction(Leap), FormAction(Marked) },
+        };
 
-            pool.Add(FormAction(Volley));
-            pool.Add(FormAction(Volley));
-            pool.Add(FormAction(Marked));
-            pool.Add(FormAction(Marked));
-            pool.Add(FormAction(Rain));
+        private static readonly int[][] Second =
+        {
+            new[] { FormAction(Vault), FormAction(Volley) },
+            new[] { FormAction(Marked), FormAction(Leap), FormAction(Rain) },
+            new[] { FormAction(Volley), FormAction(Vault), FormAction(Marked) },
+        };
 
-            if (phase >= 2)
-            {
-                pool.Add(FormAction(Leap));
-                pool.Add(FormAction(Rain));
-            }
+        private static readonly int[][] Third =
+        {
+            new[] { FormAction(LongNight), FormAction(Volley) },
+            new[] { FormAction(Vault), FormAction(Leap), FormAction(Marked) },
+            new[] { FormAction(Rain), FormAction(Sweep), PrototypeBoss.CoreVentAction },
+        };
 
-            if (phase >= 3)
-            {
-                pool.Add(PrototypeBoss.CoreVentAction);
-
-                if (sinceSweep > 3)
-                {
-                    pool.Add(FormAction(Sweep));
-                    pool.Add(FormAction(Sweep));
-                }
-            }
-        }
+        protected override int[][] Score(int phase) => phase == 1 ? First : phase == 2 ? Second : Third;
 
         // It waits far away and at your height, and it is quick: a Ranger keeps its distance.
         public override bool Reposition(Player player, int phase, out Vector2 anchor, out float speed, out int hover)
@@ -167,6 +167,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         // A draw, a leap and the rain's first shot keep the side they began on.
         public override bool HoldsFacing =>
+            Resting || (Boss.CurrentAction == FormAction(Vault) && Boss.Step < 2) ||
             Boss.CurrentAction == FormAction(Leap) ||
             ((Boss.CurrentAction == FormAction(Volley) || Boss.CurrentAction == FormAction(Marked)) && Boss.Step > 0) ||
             (Boss.CurrentAction == FormAction(Rain) && Boss.Step == 0);
@@ -180,6 +181,8 @@ namespace Eternia.Content.NPCs.Bosses
                 case Rain: DoRain(player); break;
                 case Leap: DoLeap(player); break;
                 case Sweep: DoSweep(player); break;
+                case Vault: DoVault(player); break;
+                case LongNight: DoLongNight(player); break;
                 default: Boss.Done(); break;
             }
         }
@@ -235,7 +238,7 @@ namespace Eternia.Content.NPCs.Bosses
                 case 2:
                     NPC.velocity *= 0.85f;
 
-                    if (t % ShotEvery == 0 && t / ShotEvery < VolleyCount)
+                    if (t % ShotEvery == 0 && t / ShotEvery <= VolleyCount)
                     {
                         LooseSound();
 
@@ -537,18 +540,7 @@ namespace Eternia.Content.NPCs.Bosses
                     {
                         LooseSound();
 
-                        if (Server)
-                        {
-                            int n = Boss.Phase >= 3 ? 7 : 5;
-                            Vector2 from = Grip(Toward(player.Center));
-                            float middle = (player.Center - from).ToRotation();
-
-                            for (int i = 0; i < n; i++)
-                            {
-                                float angle = middle + MathHelper.Lerp(-0.44f, 0.44f, i / (float)(n - 1));
-                                Shoot(from, angle.ToRotationVector2() * 12f, ModContent.ProjectileType<PrototypeBoneArrow>(), ArrowDamage, 0f);
-                            }
-                        }
+                        Fan(player, Boss.Phase >= 3 ? 7 : 5);
                     }
 
                     if (t >= 30)
@@ -584,7 +576,6 @@ namespace Eternia.Content.NPCs.Bosses
                 case 0:
                     if (t == 1)
                     {
-                        sinceSweep = 0;
                         SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.1f }, Boss.Core);
                     }
 
@@ -653,6 +644,282 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
+        // ---- the Vault --------------------------------------------------------------------------------
+
+        private const int VaultCrouch = 20;
+        private const int VaultTicks = 46;
+        private const float VaultWidth = 400f;
+        private const float VaultHeight = 300f;
+        private const int PlantEvery = 6;
+        private const int PlantFirst = 6;
+        private const int Planted = 6;
+        private const int AnswerAfter = 24;       // from the landing to the first arrow's leap
+        private const int AnswerEvery = 9;
+
+        private void DoVault(Player player)
+        {
+            int t = Boss.ActionTimer;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    NPC.velocity *= 0.8f;
+
+                    if (t == 4)
+                    {
+                        Glint();
+                    }
+
+                    if (t >= VaultCrouch)
+                    {
+                        if (Server)
+                        {
+                            sweepSide = Boss.Core.X < player.Center.X ? -1f : 1f;
+                            mark = player.Center;
+                            NPC.netUpdate = true;
+                        }
+
+                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.5f }, Boss.Core);
+
+                        if (!Main.dedServ)
+                        {
+                            ParticleBursts.Puff(Boss.Core + new Vector2(0f, 190f), new Color(90, 86, 104), 8, 40);
+                        }
+
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                {
+                    float k = MathHelper.Clamp(t / (float)VaultTicks, 0f, 1f);
+                    float s = sweepSide == 0f ? -1f : sweepSide;
+                    Vector2 goal = mark + new Vector2(s * VaultWidth * (1f - 2f * k), -110f - VaultHeight * 4f * k * (1f - k));
+                    NPC.velocity = Vector2.Clamp(goal - Boss.Core, new Vector2(-30f), new Vector2(30f));
+
+                    int n = (t - PlantFirst) / PlantEvery;
+
+                    if (t >= PlantFirst && (t - PlantFirst) % PlantEvery == 0 && n < Planted)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item5 with { Pitch = 0.3f, Volume = 0.6f }, Boss.Core);
+
+                        if (Server)
+                        {
+                            int answers = VaultTicks - t + AnswerAfter + n * AnswerEvery;
+                            Vector2 from = Boss.Core + new Vector2(0f, 40f);
+                            Projectile.NewProjectile(
+                                NPC.GetSource_FromAI(), from, new Vector2(0f, 17f),
+                                ModContent.ProjectileType<PrototypePlantedArrow>(),
+                                PrototypeBoss.Damage((int)(ArrowDamage * Boss.DamageScale)), 0f, Main.myPlayer, answers, FindGround(from.X, mark.Y - 60f), Boss.Colour);
+                        }
+                    }
+
+                    if (t >= VaultTicks)
+                    {
+                        NPC.velocity = new Vector2(-s * 5f, 6f);
+                        SoundEngine.PlaySound(SoundID.Item14 with { Pitch = 0.1f, Volume = 0.5f }, Boss.Core);
+                        Boss.Next(2);
+                    }
+
+                    break;
+                }
+
+                default:
+                    NPC.velocity *= 0.86f;
+
+                    if (t >= AnswerAfter + Planted * AnswerEvery - 6)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // ---- the Long Night -----------------------------------------------------------------------------
+
+        private const int NightFalls = 34;
+        private const int NightBeat = 32;
+        private const int NightAim = 28;          // from the line to the shot
+        private const int NightShots = 7;
+        private const int NightEnds = NightShots * NightBeat + 10;
+        private const int DropsIn = 20;
+
+        private void DoLongNight(Player player)
+        {
+            int t = Boss.ActionTimer;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    NPC.velocity *= 0.8f;
+
+                    if (t == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.2f }, Boss.Core);
+                    }
+
+                    if (t == 14)
+                    {
+                        NPC.velocity = new Vector2(0f, -26f);
+                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.6f }, Boss.Core);
+                    }
+
+                    if (t > 14)
+                    {
+                        NPC.velocity = new Vector2(0f, -22f);
+                    }
+
+                    if (t >= NightFalls)
+                    {
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                {
+                    // Gone, it stays near you (hidden, and nothing can touch it), so its shots are always seen.
+                    NPC.velocity = (player.Center + new Vector2(0f, -240f) - Boss.Core) * 0.2f;
+                    int shot = t / NightBeat;
+                    int local = t % NightBeat;
+
+                    if (local == 1 && shot < NightShots)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item7 with { Pitch = -0.6f, Volume = 0.8f }, player.Center);
+
+                        if (Server)
+                        {
+                            // From one side and then the other, never out of the ground; every second one is
+                            // aimed ahead of you.
+                            float side = shot % 2 == 0 ? 1f : -1f;
+                            float down = D(Main.rand.NextFloat(4f, 62f));
+                            Vector2 way = new Vector2(side * (float)System.Math.Cos(down), (float)System.Math.Sin(down));
+                            Vector2 at = player.Center + (shot % 2 == 1 ? player.velocity * 14f : Vector2.Zero);
+                            nightFrom[shot % 2] = at - way * 640f;
+                            nightWay[shot % 2] = way.ToRotation();
+                            Warn(nightFrom[shot % 2], nightWay[shot % 2], 1500f, NightAim);
+                        }
+                    }
+
+                    // The shot of this beat.
+                    if (local == 1 + NightAim && shot < NightShots)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item5 with { Pitch = -0.6f }, player.Center);
+                        SoundEngine.PlaySound(SoundID.Item40 with { Pitch = -0.4f, Volume = 0.6f }, player.Center);
+
+                        if (Server)
+                        {
+                            Shoot(nightFrom[shot % 2], nightWay[shot % 2].ToRotationVector2() * PiercingSpeed, ModContent.ProjectileType<PrototypePiercingShot>(), PiercingDamage, 0f);
+                        }
+                    }
+
+                    if (t >= NightEnds)
+                    {
+                        // It comes back out of the sky, to one side of you.
+                        if (Server)
+                        {
+                            float side = Main.rand.NextBool() ? 1f : -1f;
+                            NPC.Center += player.Center + new Vector2(side * 380f, -460f) - Boss.Core;
+                            NPC.velocity = new Vector2(0f, 12f);
+                            NPC.netUpdate = true;
+                        }
+
+                        Boss.Next(2);
+                    }
+
+                    break;
+                }
+
+                case 2:
+                    NPC.velocity = new Vector2(0f, MathHelper.Lerp(13f, 9f, t / (float)DropsIn));
+
+                    if (t == DropsIn - 8)
+                    {
+                        Glint();
+                    }
+
+                    if (t >= DropsIn)
+                    {
+                        LooseSound();
+                        Fan(player, 7);
+                        Boss.Next(3);
+                    }
+
+                    break;
+
+                default:
+                    NPC.velocity = t < 14 ? new Vector2(0f, 9f) : NPC.velocity * 0.8f;
+
+                    if (t >= 34)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // How dark it is (0 to 1).
+        private float Darkness()
+        {
+            if (Boss.CurrentAction != FormAction(LongNight) || Boss.Dying)
+            {
+                return 0f;
+            }
+
+            int t = Boss.ActionTimer;
+            return Boss.Step == 0 ? MathHelper.Clamp(t / (float)NightFalls, 0f, 1f) : Boss.Step == 1 ? 1f : Boss.Step == 2 ? 1f - 0.6f * t / DropsIn : 0.4f * (1f - MathHelper.Clamp(t / 20f, 0f, 1f));
+        }
+
+        public override void DrawBehind(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity)
+        {
+            float dark = Darkness();
+
+            if (dark <= 0f)
+            {
+                return;
+            }
+
+            // Over the sky, the ground and the creatures; you, drawn after, stand lit in it.
+            Darken(spriteBatch, 0.62f * dark);
+
+            // Its eyes, in the dark on the side the next shot comes from.
+            if (Boss.Step == 1)
+            {
+                int shot = Boss.ActionTimer / NightBeat;
+                float local = (Boss.ActionTimer % NightBeat) / (float)NightBeat;
+                float side = shot % 2 == 0 ? -1f : 1f;
+                float blink = shot < NightShots ? MathHelper.Clamp(local * 5f, 0f, 1f) * MathHelper.Clamp((1f - local) * 5f, 0f, 1f) : 0f;
+                Vector2 eyes = TargetCenter + new Vector2(side * (330f + 24f * (shot % 3)), -170f - 34f * (shot % 4));
+
+                foreach (float dx in new[] { -9f, 9f })
+                {
+                    ShotFx.Halo(eyes + new Vector2(dx, 0f), Boss.Light, 1, 0.7f * blink);
+                    ShotFx.Flare(spriteBatch, eyes + new Vector2(dx, 0f), screenPos, ShotFx.Light(Color.White), 3, blink, false);
+                }
+            }
+        }
+
+        // A fan of arrows at you.
+        private void Fan(Player player, int n)
+        {
+            if (!Server)
+            {
+                return;
+            }
+
+            Vector2 from = Grip(Toward(player.Center));
+            float middle = (player.Center - from).ToRotation();
+
+            for (int i = 0; i < n; i++)
+            {
+                float angle = middle + MathHelper.Lerp(-0.44f, 0.44f, i / (float)(n - 1));
+                Shoot(from, angle.ToRotationVector2() * 12f, ModContent.ProjectileType<PrototypeBoneArrow>(), ArrowDamage, 0f);
+            }
+        }
+
         // Every arrow and shot, spawned for everyone by the server in the Prototype's colour.
         private void Shoot(Vector2 from, Vector2 velocity, int type, int damage, float mode)
         {
@@ -703,8 +970,17 @@ namespace Eternia.Content.NPCs.Bosses
 
         private const float RestArm = 55f;
 
+        // How it stands (D-079): side on to draw, one knee down for the shot it takes its time over, thrown
+        // back to shoot at the sky, balled up in a somersault.
+        private static readonly PrototypeRig.Pose Draws = new PrototypeRig.Pose(-6f, 2f, -32f, 8f, 26f, 34f, 60f, 20f);
+        private static readonly PrototypeRig.Pose Sights = new PrototypeRig.Pose(6f, 4f, -84f, 4f, 10f, 88f, 60f, 20f);
+        private static readonly PrototypeRig.Pose Skyward = new PrototypeRig.Pose(-24f, -26f, -30f, 20f, 16f, 44f, 60f, 20f);
+        private static readonly PrototypeRig.Pose Balled = new PrototypeRig.Pose(38f, 26f, -104f, 60f, -84f, 74f, 60f, 10f);
+        private static readonly PrototypeRig.Pose Flies = new PrototypeRig.Pose(-14f, 4f, -58f, 62f, -14f, 78f, 60f, 20f);
+
         public override void Update()
         {
+            bool shared = SharedPose();
             float tArm = D(RestArm + 3f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 1.5f));
             float tPull = 0f;
             bool snap = false;
@@ -715,12 +991,15 @@ namespace Eternia.Content.NPCs.Bosses
             int action = Boss.CurrentAction;
             float atYou = Toward(TargetCenter);
 
-            if (Boss.Dying)
+            int alpha = 0;
+
+            if (shared)
             {
-                tArm = D(95f);
+                tArm = Boss.Dying ? D(95f) : D(70f);
             }
             else if (action == 0)
             {
+                Rig.Take(Draws, 0.08f);
                 // The intro: it raises the bow at whoever woke it and half draws.
                 tArm = atYou;
                 tPull = 0.5f;
@@ -728,10 +1007,12 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == PrototypeBoss.CoreVentAction)
             {
                 // The bow lowered while the core opens.
+                Rig.Take(PrototypeRig.Open);
                 tArm = D(80f);
             }
             else if (action == FormAction(Volley) || action == FormAction(Sweep))
             {
+                Rig.Take(action == FormAction(Sweep) ? Flies : step == 1 || step == 2 ? Draws : Rig.Rest);
                 tArm = atYou;
                 snap = step >= 1;
 
@@ -753,6 +1034,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Marked))
             {
+                Rig.Take(step == 0 ? Rig.Rest : Sights, 0.2f);
                 switch (step)
                 {
                     case 0: tArm = atYou; tPull = 0.3f; break;
@@ -768,6 +1050,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Rain))
             {
+                Rig.Take(step == 0 ? Skyward : Rig.Rest, step == 0 ? 0.24f : 0.1f);
                 if (step == 0)
                 {
                     tArm = D(-75f);
@@ -781,10 +1064,54 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Leap))
             {
+                Rig.Take(step == 0 ? PrototypeRig.Coil : step == 1 ? Flies : PrototypeRig.Kneel, step == 1 ? 0.4f : 0.22f);
                 tArm = atYou;
                 snap = true;
                 tPull = step == 0 ? EaseOut(MathHelper.Clamp(t / (float)Crouch, 0f, 1f)) : step == 1 && t < LooseInAir ? 1f : 0.05f;
             }
+            else if (action == FormAction(Vault))
+            {
+                if (step == 0)
+                {
+                    Rig.Take(PrototypeRig.Coil, 0.24f);
+                    tArm = D(40f);
+                }
+                else if (step == 1)
+                {
+                    // Head over heels, the way it is going, shooting straight down.
+                    float k = MathHelper.Clamp((t - 6) / (float)(VaultTicks - 14), 0f, 1f);
+                    Rig.Take(k <= 0f || k >= 1f ? Flies : Balled, 0.3f);
+                    Rig.Roll = Facing * MathHelper.TwoPi * k * k * (3f - 2f * k);
+                    tArm = D(84f);
+                    tPull = t % PlantEvery < 3 ? 0.1f : 0.6f;
+                    snap = true;
+                }
+                else
+                {
+                    Rig.Take(t < 18 ? PrototypeRig.Kneel : Rig.Rest, 0.3f);
+                    tArm = t < 18 ? D(30f) : atYou;
+                }
+            }
+            else if (action == FormAction(LongNight))
+            {
+                Rig.Take(step == 0 && t < 14 ? PrototypeRig.Coil : step == 2 ? Flies : step == 3 ? PrototypeRig.Kneel : Rig.Rest, 0.3f);
+                tArm = step == 2 ? atYou : D(40f);
+                tPull = step == 2 ? EaseOut(MathHelper.Clamp(t / (float)DropsIn, 0f, 1f)) : 0f;
+                snap = step == 2;
+                alpha = step == 0 ? (int)(255f * MathHelper.Clamp((t - 16) / (float)(NightFalls - 16), 0f, 1f)) : step == 1 ? 255 : step == 2 ? (int)(255f * (1f - MathHelper.Clamp(t / 8f, 0f, 1f))) : 0;
+
+                if (step == 1 || (step == 0 && t > 20))
+                {
+                    NPC.dontTakeDamage = true;
+                    NPC.damage = 0;
+                }
+            }
+            else
+            {
+                Rig.Take(Rig.Rest, 0.12f);
+            }
+
+            NPC.alpha = alpha;
 
             if (snap)
             {
@@ -798,6 +1125,22 @@ namespace Eternia.Content.NPCs.Bosses
 
             // The string is let go at once and drawn back slowly.
             pull = tPull < pull ? tPull : MathHelper.Lerp(pull, tPull, 0.35f);
+
+            // The bow in one hand; the other takes the string and draws it (the shared pose may have both).
+            if (!shared || (Resting && !Bound))
+            {
+                Rig.HandAngle = World(arm);
+                Rig.HandOut = ArmLength;
+
+                if (pull > 0.12f)
+                {
+                    Vector2 grip = Rig.Front + World(arm).ToRotationVector2() * ArmLength;
+                    Vector2 nock = grip - World(arm).ToRotationVector2() * MathHelper.Lerp(TipBack, FullDraw, pull) - Rig.RearShoulder;
+                    Rig.FreeAngle = nock.ToRotation();
+                    Rig.FreeOut = nock.Length();
+                    Rig.RearOver = true;
+                }
+            }
             trackAlpha = tracking ? MathHelper.Lerp(trackAlpha, 1f, 0.1f) : 0f;
 
             // The quiver's arrows burn in phase 3: embers drift off its back.
@@ -956,45 +1299,28 @@ namespace Eternia.Content.NPCs.Bosses
         // Geometry
         // ==========================================================================================
 
-        // A point of its body in facing space, from the soul, bobbing with its idle frame and tilting
-        // with its body.
-        private Vector2 Body(Vector2 at)
-        {
-            int frame = NPC.frame.Height > 0 ? NPC.frame.Y / NPC.frame.Height : 0;
-            float bob = frame == 1 ? 2f : frame == 3 ? -2f : 0f;
-            Vector2 local = Boss.Core - NPC.Center + new Vector2(0f, -6f) + new Vector2(Facing * at.X, at.Y + bob);
-            return NPC.Center + local.RotatedBy(NPC.rotation);
-        }
+        // A point in facing space, from the soul.
+        private Vector2 Body(Vector2 at) => Rig.Soul + new Vector2(Facing * at.X, at.Y);
 
-        private Vector2 ShoulderWorld() => Body(Shoulder);
+        // Where the shoulder and the fist are: the skeleton's.
+        private Vector2 ShoulderWorld() => Rig.Front;
 
-        private Vector2 BackShoulderWorld() => Body(BackShoulder);
+        private Vector2 HandWorld() => Rig.Hand;
 
-        private Vector2 HandWorld() => ShoulderWorld() + World(arm).ToRotationVector2() * ArmLength;
+        // The way the bow points: along its arm (hung by its chains, straight down).
+        private float BowAngle() => Bound || Boss.Turning ? World(D(84f)) : World(arm);
 
         // Where a shot leaves the bow when the arm points along a facing-space angle (worked out from
         // the angle alone, so the server and every client agree).
         private Vector2 Grip(float facingAngle) => ShoulderWorld() + World(facingAngle).ToRotationVector2() * (ArmLength + 12f);
 
-        // The string: its two tips, and where the fingers hold it (the nock). Drawn, the nock lies on
-        // the line of the arm behind the grip, as far back as the drawing arm reaches.
-        private void Bowstring(out Vector2 top, out Vector2 bottom, out Vector2 nock, out Vector2 hook)
+        // The string's two tips.
+        private void Bowstring(Vector2 grip, float angle, out Vector2 top, out Vector2 bottom)
         {
-            Vector2 grip = HandWorld();
-            Vector2 u = World(arm).ToRotationVector2();
+            Vector2 u = angle.ToRotationVector2();
             Vector2 across = new Vector2(-u.Y, u.X);
             top = grip - u * TipBack - across * TipOut;
             bottom = grip - u * TipBack + across * TipOut;
-
-            Vector2 back = BackShoulderWorld();
-            Vector2 w = grip - back;
-            float wu = Vector2.Dot(w, u);
-            float disc = wu * wu - w.LengthSquared() + DrawArmLength * DrawArmLength;
-            float full = disc >= 0f ? wu - (float)System.Math.Sqrt(disc) : wu;
-            full = MathHelper.Clamp(full, TipBack, 110f);
-
-            nock = grip - u * MathHelper.Lerp(TipBack, full, pull);
-            hook = back + (nock - back).SafeNormalize(Vector2.UnitY) * DrawArmLength;
         }
 
         // ==========================================================================================
@@ -1026,13 +1352,8 @@ namespace Eternia.Content.NPCs.Bosses
             return true;
         }
 
-        private static Asset<Texture2D> armAsset;
-        private static Asset<Texture2D> armGlowAsset;
         private static Asset<Texture2D> bowAsset;
         private static Asset<Texture2D> bowGlowAsset;
-        private static Asset<Texture2D> handAsset;
-        private static Asset<Texture2D> handGlowAsset;
-
         private static Texture2D Load(ref Asset<Texture2D> asset, string path)
         {
             asset ??= ModContent.Request<Texture2D>(path, AssetRequestMode.ImmediateLoad);
@@ -1045,65 +1366,58 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, int dying)
         {
-            // While it dies its bow and its arms burn away with it.
-            if (dying >= 0)
-            {
-                opacity *= 1f - MathHelper.Clamp((dying - 30) / 50f, 0f, 1f);
+            // While it dies its bow slips from its hand, falls and burns away.
+            float dropped = dying > 12 ? 0.22f * (dying - 12) * (dying - 12) : 0f;
+            float held = dying < 0 ? opacity : opacity * (1f - MathHelper.Clamp((dying - 24) / 30f, 0f, 1f));
+            bool holding = dying < PrototypeBoss.RigHolds;
 
-                if (opacity <= 0f)
-                {
-                    return;
-                }
+            if (dying >= 0 && held <= 0f && !holding)
+            {
+                return;
             }
 
-            bool broken = Boss.Phase >= 3;
             float beat = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-            float power = (0.55f + 0.45f * Boss.Glow) * beat * opacity;
+            float power = (0.55f + 0.45f * Boss.Glow) * beat * held;
 
-            Texture2D armTex = Load(ref armAsset, Here + "Prototype01_RangerArm");
-            Texture2D armGlow = Load(ref armGlowAsset, Here + "Prototype01_RangerArm_Glow");
             Texture2D bowTex = Load(ref bowAsset, Here + "Prototype01_RangerBow");
             Texture2D bowGlow = Load(ref bowGlowAsset, Here + "Prototype01_RangerBow_Glow");
-            Texture2D handTex = Load(ref handAsset, Here + "Prototype01_RangerHand");
-            Texture2D handGlow = Load(ref handGlowAsset, Here + "Prototype01_RangerHand_Glow");
+            Rectangle bowSrc = new Rectangle(0, (Boss.Phase >= 3 ? 1 : 0) * bowTex.Height / 2, bowTex.Width, bowTex.Height / 2);
 
-            int frame = broken ? 1 : 0;
-            Rectangle armSrc = new Rectangle(0, frame * armTex.Height / 2, armTex.Width, armTex.Height / 2);
-            Rectangle bowSrc = new Rectangle(0, frame * bowTex.Height / 2, bowTex.Width, bowTex.Height / 2);
-            Rectangle handSrc = new Rectangle(0, frame * handTex.Height / 2, handTex.Width, handTex.Height / 2);
-
-            // Facing left the pieces are turned past the vertical: flipped top to bottom, their top
-            // stays on top (each pivot sits on the middle row, so the flip keeps it).
+            // Facing left the bow is turned past the vertical: flipped top to bottom, its top stays on top (the
+            // grip sits on the middle row, so the flip keeps it).
             SpriteEffects fx = Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-
-            Bowstring(out Vector2 top, out Vector2 bottom, out Vector2 nock, out Vector2 hook);
-            bool drawn = pull > 0.12f;
-            Vector2 shoulder = ShoulderWorld() - screenPos;
-            Vector2 back = BackShoulderWorld() - screenPos;
-            Vector2 grip = HandWorld() - screenPos;
-            float armAngle = World(arm);
-            float handAngle = drawn ? (hook - BackShoulderWorld()).ToRotation() : World(D(100f));
+            float angle = BowAngle() + Facing * dropped * 0.004f;
+            Vector2 fall = new Vector2(0f, dropped);
+            Vector2 grip = HandWorld() + fall;
+            bool drawn = pull > 0.12f && Rig.RearOver && dying < 0;
+            Bowstring(grip, angle, out Vector2 top, out Vector2 bottom);
 
             // The marked shot's line, following you, faint and broken.
             if (tracking && !Boss.Dying)
             {
-                Vector2 from = HandWorld() + World(arm).ToRotationVector2() * 16f;
-                PixelLine(spriteBatch, from - screenPos, from + World(arm).ToRotationVector2() * 900f - screenPos, Glow(0.35f * trackAlpha * opacity, Boss.Light), 4);
+                Vector2 from = grip + angle.ToRotationVector2() * 16f;
+                PixelLine(spriteBatch, from - screenPos, from + angle.ToRotationVector2() * 900f - screenPos, Glow(0.35f * trackAlpha * held, Boss.Light), 4);
             }
 
-            // The bow, then its string of light, the nocked arrow, the bow arm (its fist over the
-            // grip) and last the drawing arm (its fingers over the string).
-            spriteBatch.Draw(bowTex, grip, bowSrc, tint * opacity, armAngle, BowPivot, 1f, fx, 0f);
-            Glows(spriteBatch, bowGlow, grip, bowSrc, armAngle, BowPivot, fx, power * (0.8f + 0.6f * pull));
+            // The arm, the bow, its string of light and the nocked arrow, the fist over the grip, and last the
+            // drawing arm, its fingers on the string.
+            if (holding)
+            {
+                Rig.DrawFrontArm();
+            }
 
-            Color cord = Glow((0.55f + 0.45f * pull) * opacity * beat, Boss.Light);
-            Color heart = Glow(0.35f * opacity, Color.White);
+            spriteBatch.Draw(bowTex, grip - screenPos, bowSrc, tint * held, angle, BowPivot, 1f, fx, 0f);
+            Glows(spriteBatch, bowGlow, grip - screenPos, bowSrc, angle, BowPivot, fx, power * (0.8f + 0.6f * pull));
+
+            Color cord = Glow((0.55f + 0.45f * pull) * held * beat, Boss.Light);
+            Color heart = Glow(0.35f * held, Color.White);
 
             if (drawn)
             {
+                Vector2 nock = Rig.FreeHand;
                 PixelLine(spriteBatch, top - screenPos, nock - screenPos, cord, 0);
                 PixelLine(spriteBatch, nock - screenPos, bottom - screenPos, cord, 0);
-                DrawArrow(spriteBatch, nock - screenPos, grip, armAngle, tint, opacity, power);
+                DrawArrow(spriteBatch, nock - screenPos, grip - screenPos, (grip - nock).ToRotation(), tint, held, power);
             }
             else
             {
@@ -1113,13 +1427,17 @@ namespace Eternia.Content.NPCs.Bosses
             PixelLine(spriteBatch, top - screenPos, top - screenPos, heart, 0);
             PixelLine(spriteBatch, bottom - screenPos, bottom - screenPos, heart, 0);
 
-            spriteBatch.Draw(armTex, shoulder, armSrc, tint * opacity, armAngle, ArmPivot, 1f, fx, 0f);
-            Glows(spriteBatch, armGlow, shoulder, armSrc, armAngle, ArmPivot, fx, power);
+            if (holding)
+            {
+                Rig.DrawGrip();
 
-            spriteBatch.Draw(handTex, back, handSrc, tint * opacity, handAngle, HandPivot, 1f, fx, 0f);
-            Glows(spriteBatch, handGlow, back, handSrc, handAngle, HandPivot, fx, power);
+                if (Rig.RearOver)
+                {
+                    Rig.DrawRearArm(0.86f);
+                }
+            }
 
-            Lighting.AddLight(HandWorld(), Boss.Light.ToVector3() * (0.35f + 0.5f * pull) * opacity);
+            Lighting.AddLight(HandWorld(), Boss.Light.ToVector3() * (0.35f + 0.5f * pull) * held);
         }
 
         // The arrow on the string: a shaft of bone from the nock to past the fist (so its head shows
@@ -1194,12 +1512,15 @@ namespace Eternia.Content.NPCs.Bosses
         {
             writer.Write(aim);
             writer.Write(sweepSide);
+            writer.Write(mark.X);
+            writer.Write(mark.Y);
         }
 
         public override void Receive(BinaryReader reader)
         {
             aim = reader.ReadSingle();
             sweepSide = reader.ReadSingle();
+            mark = new Vector2(reader.ReadSingle(), reader.ReadSingle());
         }
     }
 }

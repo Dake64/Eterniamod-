@@ -1,6 +1,8 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+using ReLogic.Content;
+
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -30,9 +32,7 @@ namespace Eternia.Content.Projectiles.Bosses
         private const float MaxLength = 620f;
         private const float HitWidth = 22f;
 
-        // The shackles in the boss's sprite, from its centre (tools/gen_bosses.ps1: the cuffs sit
-        // 31 layout units out and 25 below the core, which is 6 px above the centre).
-        public static readonly Vector2 Shackle = new Vector2(62f, 44f);
+        private static Asset<Texture2D> linkAsset;
 
         private float Angle => Projectile.ai[0];
         private int Timer => (int)Projectile.localAI[0];
@@ -50,12 +50,16 @@ namespace Eternia.Content.Projectiles.Bosses
             Projectile.aiStyle = -1;
         }
 
-        // The shackle it leaves from: the one on the side it lashes toward (measured from the core).
+        // The shackle it leaves from: the one on the side it lashes toward (its wrist, where its skeleton has it).
         public static Vector2 AnchorOf(NPC boss, float angle)
         {
-            float side = System.Math.Cos(angle) >= 0 ? 1f : -1f;
-            Vector2 core = boss.ModNPC is NPCs.Bosses.PrototypeBoss prototype ? prototype.Core : boss.Center;
-            return core + new Vector2(side * Shackle.X, Shackle.Y);
+            if (boss.ModNPC is not NPCs.Bosses.PrototypeBoss { Rig: not null } prototype)
+            {
+                return boss.Center;
+            }
+
+            bool right = System.Math.Cos(angle) >= 0;
+            return right == (boss.spriteDirection == 1) ? prototype.Rig.Wrist : prototype.Rig.FreeWrist;
         }
 
         // How far out the chain is this tick: nothing while it warns, then out fast, held, back.
@@ -174,23 +178,20 @@ namespace Eternia.Content.Projectiles.Bosses
                 return false;
             }
 
-            // The chain: its links one after another from the shackle, every other one turned
-            // edge-on (squashed), lit by the world but never quite lost in the dark.
-            Texture2D link = TextureAssets.Projectile[Type].Value;
-            float step = link.Height * 0.72f;
+            // The chain, drawn with the links of its other chains, from the shackle out; lit by the world but
+            // never quite lost in the dark.
+            linkAsset ??= ModContent.Request<Texture2D>("ETERNIA/Content/NPCs/Bosses/Prototype01_Link", AssetRequestMode.ImmediateLoad);
+            Texture2D link = linkAsset.Value;
+            const float step = 14f;
             float length = Length;
             int i = 0;
 
             for (float d = step * 0.5f; d < length; d += step, i++)
             {
                 Vector2 at = Projectile.Center + dir * d;
-                Color lit = Lighting.GetColor((int)(at.X / 16f), (int)(at.Y / 16f));
-                Color color = Color.Lerp(lit, Color.White, 0.35f);
-                Vector2 scale = i % 2 == 0 ? Vector2.One : new Vector2(0.45f, 1f);
-
-                Main.EntitySpriteDraw(
-                    link, at - Main.screenPosition, null, color,
-                    Angle + MathHelper.PiOver2, link.Size() / 2f, scale, SpriteEffects.None);
+                Color color = Color.Lerp(Lighting.GetColor((int)(at.X / 16f), (int)(at.Y / 16f)), Color.White, 0.35f);
+                Rectangle src = new Rectangle(0, i % 2 * link.Height / 2, link.Width, link.Height / 2);
+                Main.EntitySpriteDraw(link, at - Main.screenPosition, src, color, Angle, src.Size() / 2f, 1f, SpriteEffects.None);
             }
 
             // Its head glows where it strikes.

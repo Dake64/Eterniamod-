@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 
 using Microsoft.Xna.Framework;
@@ -34,21 +33,27 @@ namespace Eternia.Content.NPCs.Bosses
     //     at you.
     //   * TOTEM (phase 2+): it whips the ground and a totem of bone (two in phase 3) bursts out of it
     //     near you and shoots at you (PrototypeBoneTotem). Never more than 3.
+    //   * THE HOOK (phase 2+, D-079): a line marks its way, then the whip flies out along it as straight as a
+    //     spear and bites the ground behind you; the vessel hauls itself in along its own chain, right through
+    //     where you stood, and its pack leaps as it lands.
+    //   * THE CAGE (phase 3, D-079): it whirls the whip over its head and a ring of ribs opens round you, still
+    //     at first, with one way out (its two ribs burn white); the ring closes. Three, the way out on the
+    //     other side each time.
     //   * the shared CORE VENT (phase 3), the whip hanging.
     //   * LEGION (phase 3): it rises and the cage opens wide -- three waves, each a hound from either
     //     side of the screen and two wings -- and it ends with a crack.
     //
-    // THE WHIP ARM is drawn here, not in the body sheet (tools/gen_bosses.ps1: "Prototype01_SummonerArm",
-    // its fist round the whip's bone handle, and "_SummonerHook", the hook at its end). The chain is
-    // drawn here too, a link at a time: each link points the way the arm pointed a little earlier
-    // (the further out, the longer ago), so the whip trails the arm, then snaps -- and at rest it
-    // hangs. The arm's angles are remembered every tick on every machine from the synced action, step
-    // and timer, so every client sees the same whip; PrototypeBladeStrike hurts along its outer half
-    // while a crack is live.
+    // Its body is a skeleton of pieces (PrototypeRig). The whip is drawn here, a link at a time, from its
+    // handle to its hook (tools/prototype/summoner.js: "Prototype01_SummonerHandle", "_SummonerHook"): each
+    // link points the way the arm pointed a little earlier (the further out, the longer ago), so the whip
+    // trails the arm, then snaps -- and at rest it hangs. The arm's angles are remembered every tick on every
+    // machine from the synced action, step and timer, so every client sees the same whip;
+    // PrototypeBladeStrike hurts along its outer half while a crack is live, and along all of it thrown.
     public class PrototypeSummonerForm : PrototypeForm
     {
         public PrototypeSummonerForm(PrototypeBoss boss) : base(boss)
         {
+            Rig = new PrototypeRig(boss, Sheet, new PrototypeRig.Pose(14f, -4f, -58f, 40f, -18f, 52f, 40f, -22f, -2f, -40f));
         }
 
         public override string Sheet => "Prototype01_Summoner";
@@ -58,6 +63,8 @@ namespace Eternia.Content.NPCs.Bosses
         public const int Lash = 2;
         public const int Totem = 3;
         public const int Legion = 4;
+        public const int Hook = 5;
+        public const int Cage = 6;
 
         // Damage before the boss's own scale (01: 0.75) and the Expert / Master step. The shared
         // fight's shots sit between 22 and 30; the other forms' between 16 and 36.
@@ -65,38 +72,29 @@ namespace Eternia.Content.NPCs.Bosses
         private const int HoundDamage = 18;
         private const int WingDamage = 18;
         private const int TotemDamage = 16;
+        private const int RibDamage = 24;
 
         // How many of its creatures may be out at once (server: it counts before it calls more).
         public const int MaxHounds = 6;
         public const int MaxTotems = 3;
 
-        // --- The arm's and the whip's geometry (texture px; tools/gen_bosses.ps1 draws to these) ---
-        // The shoulder it turns from, from the soul (Core + (0,-6)): the near one (layout (-17,-4)).
-        private static readonly Vector2 Shoulder = new Vector2(34f, -8f);
+        // --- The whip's geometry (texture px; tools/prototype/summoner.js draws to it) ---------------------
         public const float ArmLength = 68f;       // shoulder to the fist
-        public const float HandleEnd = 92f;       // shoulder to the handle's end, where the chain is tied
+        public const float HandleOut = 32f;       // the fist to the handle's end, where the chain is tied
 
         // The pivots in the textures (each on its frame's middle row, so a flip keeps it).
-        public static readonly Vector2 ArmPivot = new Vector2(14f, 20f);
-        public static readonly Vector2 HookPivot = new Vector2(4f, 12f);
+        public static readonly Vector2 HandlePivot = new Vector2(24f, 16f);
+        public static readonly Vector2 HookPivot = new Vector2(8f, 26f);
 
         // The whip: so many links, each so long; the further out a link, the longer ago the arm
         // pointed its way (Lag ticks a link).
-        public const int Links = 18;
-        public const float LinkLength = 12f;
-        private const float Lag = 0.5f;
+        public const int Links = 16;
+        public const float LinkLength = 14f;
+        private const float Lag = 0.55f;
         private const float EdgeWidth = 16f;
 
-        // The cage in its chest, where its wings come out, and the palm of its raised hand (facing
-        // space, from the soul).
-        private static readonly Vector2 Cage = new Vector2(0f, 12f);
-        private static readonly Vector2 Palm = new Vector2(-58f, -62f);
-
-        // --- Synced ----------------------------------------------------------------------------
-        // Nothing an attack locks in needs sending: every creature carries its own orders.
-
-        // Server only: attacks since the last Legion.
-        private int sinceLegion = 3;
+        // --- Synced: what an attack locked in (SendExtraAI) -------------------------------------
+        private Vector2 bite;     // the Hook: where it bites
 
         // --- The pose, on every machine (visual) ------------------------------------------------
         private float arm = MathHelper.ToRadians(60f);   // the whip arm's angle in facing space
@@ -115,51 +113,52 @@ namespace Eternia.Content.NPCs.Bosses
         private int Facing => NPC.spriteDirection == 1 ? 1 : -1;
 
         // An angle in facing space (0 straight ahead, negative up) as a world angle.
-        private float World(float facing) => (Facing == 1 ? facing : MathHelper.Pi - facing) + NPC.rotation;
+        private float World(float facing) => Facing == 1 ? facing : MathHelper.Pi - facing;
 
         private bool Server => Main.netMode != NetmodeID.MultiplayerClient;
 
         // Whom its creatures hunt (the boss's target), and whether they burn (phase 3).
         private float Prey => NPC.target + (Boss.Phase >= 3 ? 256f : 0f);
 
-        public override void FillPool(List<int> pool, int phase)
+        // Its phrases (D-079): in every one the pack comes first and the whip finishes. Phase 2 adds the totem and
+        // the Hook; phase 3 opens with the Cage and closes with the Legion and its core bare.
+        private static readonly int[][] First =
         {
-            sinceLegion++;
+            new[] { FormAction(Pack), FormAction(Lash) },
+            new[] { FormAction(Swarm), FormAction(Lash) },
+            new[] { FormAction(Pack), FormAction(Swarm) },
+        };
 
-            if (Count(ModContent.ProjectileType<PrototypeBoneHound>()) < MaxHounds - 1)
+        private static readonly int[][] Second =
+        {
+            new[] { FormAction(Totem), FormAction(Hook) },
+            new[] { FormAction(Pack), FormAction(Lash), FormAction(Swarm) },
+            new[] { FormAction(Hook), FormAction(Totem), FormAction(Lash) },
+        };
+
+        private static readonly int[][] Third =
+        {
+            new[] { FormAction(Cage), FormAction(Lash) },
+            new[] { FormAction(Pack), FormAction(Hook), FormAction(Swarm) },
+            new[] { FormAction(Legion), FormAction(Hook), PrototypeBoss.CoreVentAction },
+        };
+
+        protected override int[][] Score(int phase) => phase == 1 ? First : phase == 2 ? Second : Third;
+
+        // With no room for more of its creatures it uses the whip.
+        protected override int Instead(int attack)
+        {
+            if (attack == FormAction(Pack) && Count(ModContent.ProjectileType<PrototypeBoneHound>()) >= MaxHounds - 1)
             {
-                pool.Add(FormAction(Pack));
-                pool.Add(FormAction(Pack));
+                return FormAction(Lash);
             }
 
-            if (Count(ModContent.ProjectileType<PrototypeBoneWing>()) == 0)
+            if (attack == FormAction(Totem) && Count(ModContent.ProjectileType<PrototypeBoneTotem>()) >= MaxTotems)
             {
-                pool.Add(FormAction(Swarm));
+                return FormAction(Hook);
             }
 
-            pool.Add(FormAction(Lash));
-            pool.Add(FormAction(Lash));
-
-            if (phase >= 2)
-            {
-                if (Count(ModContent.ProjectileType<PrototypeBoneTotem>()) < MaxTotems)
-                {
-                    pool.Add(FormAction(Totem));
-                }
-
-                pool.Add(FormAction(Lash));
-            }
-
-            if (phase >= 3)
-            {
-                pool.Add(PrototypeBoss.CoreVentAction);
-
-                if (sinceLegion > 3)
-                {
-                    pool.Add(FormAction(Legion));
-                    pool.Add(FormAction(Legion));
-                }
-            }
+            return attack;
         }
 
         // How many of a creature are out now.
@@ -192,6 +191,7 @@ namespace Eternia.Content.NPCs.Bosses
 
         // A lash and a crack of the ground keep the side they began on.
         public override bool HoldsFacing =>
+            Resting || (Boss.CurrentAction == FormAction(Hook) && Boss.Step >= 2) ||
             (Boss.CurrentAction == FormAction(Lash) && Boss.Step >= 1) ||
             Boss.CurrentAction == FormAction(Totem) ||
             (Boss.CurrentAction == FormAction(Legion) && Boss.Step == 2);
@@ -205,6 +205,8 @@ namespace Eternia.Content.NPCs.Bosses
                 case Lash: DoLash(player); break;
                 case Totem: DoTotem(player); break;
                 case Legion: DoLegion(player); break;
+                case Hook: DoHook(player); break;
+                case Cage: DoCage(player); break;
                 default: Boss.Done(); break;
             }
         }
@@ -478,7 +480,6 @@ namespace Eternia.Content.NPCs.Bosses
                     // It rises over you.
                     if (t == 1)
                     {
-                        sinceLegion = 0;
                         SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.2f }, Boss.Core);
                     }
 
@@ -547,6 +548,244 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
+        // ---- the Hook -----------------------------------------------------------------------------------
+
+        private int HookAim => Boss.Phase == 3 ? 14 : 20;
+        private int HookLock => Boss.Phase == 3 ? 20 : 25;
+        private const int HookFly = 8;            // from its hand to the bite
+        private const int HookTaut = 14;          // the chain pulls tight
+        private const float HookPast = 170f;      // how far past you it flies, if the ground does not stop it
+        private const float HaulSpeed = 27f;
+        private const int HaulTicks = 32;
+
+        private void DoHook(Player player)
+        {
+            int t = Boss.ActionTimer;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                {
+                    float side = Boss.Core.X < player.Center.X ? -1f : 1f;
+                    Boss.Move(player.Center + new Vector2(side * 390f, -70f), 11f * Boss.Speed, 0.4f);
+
+                    if (t >= 24)
+                    {
+                        Boss.Next(1);
+                    }
+
+                    break;
+                }
+
+                case 1:
+                    // The whip goes back; then the line locks: that is the way it will go.
+                    NPC.velocity *= 0.82f;
+
+                    if (t == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item152 with { Pitch = -0.7f, Volume = 0.7f }, Boss.Core);
+                    }
+
+                    if (t == HookAim)
+                    {
+                        if (Server)
+                        {
+                            bite = Bite(player);
+                            Vector2 way = bite - Boss.Core;
+                            Warn(Boss.Core, way.ToRotation(), way.Length(), HookLock);
+                            NPC.netUpdate = true;
+                        }
+
+                        Glint();
+                    }
+
+                    if (t >= HookAim + HookLock)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item153 with { Pitch = 0.2f }, Boss.Core);
+                        Strike(HookFly + 8);
+                        Boss.Next(2);
+                    }
+
+                    break;
+
+                case 2:
+                    NPC.velocity *= 0.8f;
+
+                    if (t == HookFly)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item89 with { Pitch = 0.2f, Volume = 0.6f }, bite);
+                        SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.4f }, bite);
+
+                        if (!Main.dedServ)
+                        {
+                            ParticleBursts.Sparks(bite, Boss.Light, 14, 7f, 22);
+                            ParticleBursts.Puff(bite, new Color(90, 80, 104), 5, 34);
+                        }
+                    }
+
+                    if (t >= HookFly + HookTaut)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -0.8f }, Boss.Core);
+                        SoundEngine.PlaySound(SoundID.Roar with { Pitch = 0.5f, Volume = 0.6f }, Boss.Core);
+                        Boss.Next(3);
+                    }
+
+                    break;
+
+                case 3:
+                {
+                    // Along its own chain, through where you stood.
+                    Vector2 left = bite - Boss.Core;
+                    NPC.velocity = left.SafeNormalize(Vector2.UnitY) * System.Math.Min(HaulSpeed, 8f + 5f * t);
+
+                    if (!Main.dedServ && t % 3 == 0)
+                    {
+                        ParticleBursts.Sparks(Rig.Hand, new Color(142, 128, 168), 3, 5f, 16);
+                    }
+
+                    if (t >= HaulTicks || left.Length() < 40f || (Rig.Grounded && System.Math.Abs(left.X) < 40f))
+                    {
+                        NPC.velocity = new Vector2(System.Math.Sign(NPC.velocity.X) * 6f, 0f);
+                        SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.1f, Volume = 0.6f }, Boss.Core);
+                        Crack(true);
+                        Boss.Next(4);
+                    }
+
+                    break;
+                }
+
+                default:
+                    NPC.velocity *= 0.86f;
+
+                    if (t >= 26)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // From its heart through you, and on until the ground stops it.
+        private Vector2 Bite(Player player)
+        {
+            Vector2 way = (player.Center - Boss.Core).SafeNormalize(Vector2.UnitX * Facing);
+            Vector2 at = player.Center;
+
+            for (float gone = 0f; gone < HookPast; gone += 10f)
+            {
+                Vector2 next = at + way * 10f;
+
+                if (way.Y > 0.05f && gone > 20f && Collision.SolidCollision(next - new Vector2(4f), 8, 8))
+                {
+                    break;
+                }
+
+                at = next;
+            }
+
+            return at;
+        }
+
+        // Where the hook is while it is thrown (its hand to the bite).
+        private bool Thrown => Boss.CurrentAction == FormAction(Hook) && !Boss.Dying && (Boss.Step == 2 || Boss.Step == 3);
+
+        private Vector2 HookAt => Boss.Step == 3 ? bite : Vector2.Lerp(Rig.Hand, bite, MathHelper.Clamp(Boss.ActionTimer / (float)HookFly, 0f, 1f));
+
+        public override float Stance => Boss.CurrentAction == FormAction(Hook) && Boss.Step == 3 ? 96f : base.Stance;
+
+        // ---- the Cage -----------------------------------------------------------------------------------
+
+        private const int Rings = 3;
+        private const int RingEvery = 92;
+        private const int RingWaits = 46;
+        private const int RibsRound = 20;
+        private const float WayOut = 14f;         // degrees over level: the ground is under you
+
+        private void DoCage(Player player)
+        {
+            int t = Boss.ActionTimer;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    if (t == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.2f }, Boss.Core);
+                    }
+
+                    Boss.Move(player.Center + new Vector2(0f, -400f), 12f * Boss.Speed, 0.4f);
+
+                    if (t >= 34)
+                    {
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                {
+                    // Over you, out of the ring, whirling the whip; each ring comes with a crack of it.
+                    Boss.Move(player.Center + new Vector2(0f, -400f), 6f * Boss.Speed, 0.2f);
+                    int ring = t / RingEvery;
+
+                    if (t % RingEvery == 2 && ring < Rings)
+                    {
+                        CallSound();
+                        SoundEngine.PlaySound(SoundID.Item153 with { Pitch = -0.4f }, Boss.Core);
+
+                        if (Server)
+                        {
+                            Ring(player.Center, ring % 2 == 0 ? 1f : -1f);
+                        }
+                    }
+
+                    if (t % RingEvery == 2 + RingWaits && ring < Rings)
+                    {
+                        SoundEngine.PlaySound(SoundID.NPCDeath2 with { Pitch = -0.5f, Volume = 0.6f }, player.Center);
+                    }
+
+                    if (t >= Rings * RingEvery + 34)
+                    {
+                        Boss.Next(2);
+                    }
+
+                    break;
+                }
+
+                default:
+                    NPC.velocity *= 0.9f;
+
+                    if (t >= 24)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // A ring of ribs round a point, open on one side (1 = right).
+        private void Ring(Vector2 middle, float side)
+        {
+            float way = side > 0f ? D(-WayOut) : D(180f + WayOut);
+            float slot = MathHelper.TwoPi / RibsRound;
+
+            for (int i = 0; i < RibsRound; i++)
+            {
+                float angle = i * slot;
+                float off = System.Math.Abs(MathHelper.WrapAngle(angle - way));
+
+                if (off < slot * 2f)
+                {
+                    continue;
+                }
+
+                Vector2 out1 = angle.ToRotationVector2();
+                Spawn(middle + out1 * PrototypeCageRib.Radius, -out1 * PrototypeCageRib.Speed, ModContent.ProjectileType<PrototypeCageRib>(), RibDamage, RingWaits, off < slot * 3f ? 1f : 0f);
+            }
+        }
+
         // ==========================================================================================
         // Its creatures (server only)
         // ==========================================================================================
@@ -611,17 +850,21 @@ namespace Eternia.Content.NPCs.Bosses
         private void StartCrack()
         {
             NPC.velocity = new Vector2(Facing * 5f * Boss.Speed, NPC.velocity.Y * 0.3f);
+            Strike(CrackAt + 14);
+            SoundEngine.PlaySound(SoundID.Item152 with { Pitch = 0.1f }, Boss.Core);
+        }
 
+        // The whip hurts for so many ticks, wherever Blade says it is.
+        private void Strike(int ticks)
+        {
             if (Server)
             {
                 Projectile.NewProjectile(
                     NPC.GetSource_FromAI(), Boss.Core, Vector2.Zero,
                     ModContent.ProjectileType<PrototypeBladeStrike>(),
-                    PrototypeBoss.Damage((int)(WhipDamage * Boss.DamageScale)), 4f, Main.myPlayer, NPC.whoAmI, CrackAt + 14, Boss.Colour);
+                    PrototypeBoss.Damage((int)(WhipDamage * Boss.DamageScale)), 4f, Main.myPlayer, NPC.whoAmI, ticks, Boss.Colour);
                 NPC.netUpdate = true;
             }
-
-            SoundEngine.PlaySound(SoundID.Item152 with { Pitch = 0.1f }, Boss.Core);
         }
 
         // The hook snaps through: the crack, a burst at the tip -- and, spurring, every living hound
@@ -677,7 +920,7 @@ namespace Eternia.Content.NPCs.Bosses
             if (!Main.dedServ)
             {
                 ParticleBursts.Ring(CageWorld(), Boss.Light, 6f, 70f, 16, 2);
-                ParticleBursts.Sparks(Body(Palm), Boss.Light, 8, 4f, 18);
+                ParticleBursts.Sparks(Rig.FreeHand, Boss.Light, 8, 4f, 18);
             }
         }
 
@@ -690,8 +933,17 @@ namespace Eternia.Content.NPCs.Bosses
         private const float Forward = 35f;
         private const float LegionArm = -50f;
 
+        // How it stands (D-079): one long hand up to call, thrown back behind the whip, dragged flat along its
+        // own chain, and tall over the cage it closes.
+        private static readonly PrototypeRig.Pose Calls = new PrototypeRig.Pose(-8f, -18f, -40f, 30f, 6f, 48f, 60f, 20f);
+        private static readonly PrototypeRig.Pose Winds = new PrototypeRig.Pose(-22f, 6f, -46f, 40f, -4f, 46f, 70f, 40f);
+        private static readonly PrototypeRig.Pose Hauled = new PrototypeRig.Pose(64f, -52f, 34f, 52f, 62f, 70f, -40f, -20f);
+        private static readonly PrototypeRig.Pose Whirls = new PrototypeRig.Pose(-4f, -10f, -36f, 44f, 8f, 58f, 60f, 20f);
+
         public override void Update()
         {
+            bool shared = SharedPose();
+            bool calls = false;
             float tArm = D(RestArm + 4f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 1.4f));
             float tDroop = 1f;
             float tCage = 0f;
@@ -702,12 +954,13 @@ namespace Eternia.Content.NPCs.Bosses
             int step = Boss.Step;
             int action = Boss.CurrentAction;
 
-            if (Boss.Dying)
+            if (shared)
             {
-                tArm = D(95f);
+                tArm = D(90f);
             }
             else if (action == 0)
             {
+                Rig.Take(Calls, 0.1f);
                 // The intro: it raises the whip and the cage burns.
                 tArm = D(-40f);
                 tDroop = 0.5f;
@@ -721,6 +974,7 @@ namespace Eternia.Content.NPCs.Bosses
                     tArm = D(MathHelper.Lerp(-40f, WoundBack, EaseOut((arriving - ArrivalWind) / (float)(ArrivalCrack - ArrivalWind))));
                     tDroop = 0f;
                     snap = true;
+                    Rig.Take(Winds, 0.2f);
                 }
                 else if (arriving >= ArrivalCrack && arriving < ArrivalCrack + CrackAt + 14)
                 {
@@ -728,21 +982,26 @@ namespace Eternia.Content.NPCs.Bosses
                     tArm = D(MathHelper.Lerp(WoundBack, Forward, EaseIn(MathHelper.Clamp(k / (float)CrackTicks, 0f, 1f))));
                     tDroop = k > CrackAt + 6 ? 0.5f : 0f;
                     snap = true;
+                    Rig.Take(PrototypeRig.Lunge, 0.3f);
                 }
             }
             else if (action == PrototypeBoss.CoreVentAction)
             {
                 // The whip hanging while the core opens.
+                Rig.Take(PrototypeRig.Open);
                 tArm = D(85f);
             }
             else if (action == FormAction(Pack))
             {
+                Rig.Take(Calls, 0.2f);
+                calls = true;
                 tArm = D(-25f);
                 tDroop = 0.6f;
                 tCage = step == 0 ? MathHelper.Clamp(t / (float)CallAt, 0f, 1f) : 0.4f;
             }
             else if (action == FormAction(Swarm))
             {
+                Rig.Take(step == 1 ? PrototypeRig.Open : Rig.Rest, 0.2f);
                 tCage = step == 1 ? 1f : step == 0 ? 0.3f : 0.2f;
             }
             else if (action == FormAction(Lash) || (action == FormAction(Legion) && step == 2))
@@ -756,6 +1015,8 @@ namespace Eternia.Content.NPCs.Bosses
                     s = t < 18 ? 1 : 2;
                     k = t < 18 ? t : t - 18;
                 }
+
+                Rig.Take(s == 1 || s == 3 ? Winds : s == 2 ? PrototypeRig.Lunge : Rig.Rest, s == 2 ? 0.36f : 0.2f);
 
                 switch (s)
                 {
@@ -787,6 +1048,7 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Totem))
             {
+                Rig.Take(step == 0 ? Winds : PrototypeRig.Kneel, step == 0 ? 0.2f : 0.34f);
                 if (step == 0)
                 {
                     tArm = D(MathHelper.Lerp(RestArm, -120f, EaseOut(MathHelper.Clamp(t / (float)TotemWind, 0f, 1f))));
@@ -803,9 +1065,54 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Legion))
             {
+                Rig.Take(step == 1 ? PrototypeRig.Open : Calls, 0.16f);
+                calls = step == 0;
                 tArm = D(LegionArm);
                 tDroop = 0.4f;
                 tCage = step == 1 ? 1f : 0.5f;
+            }
+            else if (action == FormAction(Hook))
+            {
+                Vector2 to = (step == 0 || (step == 1 && t < HookAim) ? TargetCenter : bite) - Rig.Front;
+                float at = (float)System.Math.Atan2(to.Y, to.X * Facing);
+                Rig.Take(step == 1 ? Winds : step == 2 ? (t < HookFly + 4 ? PrototypeRig.Lunge : PrototypeRig.Coil) : step == 3 ? Hauled : step == 4 ? PrototypeRig.Kneel : Rig.Rest, step >= 2 ? 0.34f : 0.2f);
+
+                if (step == 1)
+                {
+                    tArm = D(MathHelper.Lerp(RestArm, WoundBack, EaseOut(MathHelper.Clamp(t / (float)HookAim, 0f, 1f))));
+                    tDroop = 0.15f;
+                    snap = true;
+                }
+                else if (step == 2 || step == 3)
+                {
+                    tArm = at;
+                    tDroop = 0f;
+                    snap = true;
+                    live = step == 2 && t <= HookFly + 6;
+                }
+            }
+            else if (action == FormAction(Cage))
+            {
+                Rig.Take(step == 2 ? Rig.Rest : Whirls, 0.16f);
+                calls = step <= 1;
+                tCage = step == 1 ? 0.9f : 0.4f;
+
+                if (step == 1 && t < Rings * RingEvery)
+                {
+                    // Round and round over its head.
+                    tArm = D(-90f) + t * 0.2f;
+                    tDroop = 0.12f;
+                    snap = true;
+                }
+                else
+                {
+                    tArm = D(-70f);
+                    tDroop = 0.4f;
+                }
+            }
+            else
+            {
+                Rig.Take(Rig.Rest, 0.12f);
             }
 
             if (snap)
@@ -821,6 +1128,19 @@ namespace Eternia.Content.NPCs.Bosses
             // The whip flies at once and only slowly comes to hang again.
             droop = tDroop < droop ? MathHelper.Lerp(droop, tDroop, 0.5f) : MathHelper.Lerp(droop, tDroop, 0.06f);
             cageOpen = MathHelper.Lerp(cageOpen, Boss.Phase >= 3 ? System.Math.Max(tCage, 0.35f) : tCage, 0.15f);
+
+            // The whip in one fist; the other hand calls (the shared pose may have both).
+            if (!shared)
+            {
+                Rig.HandAngle = World(arm);
+                Rig.HandOut = ArmLength;
+
+                if (calls)
+                {
+                    Rig.FreeAngle = FaceAngle(-112f + 6f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 5f));
+                    Rig.FreeOut = 84f;
+                }
+            }
 
             // Remember the arm, newest first.
             for (int i = past.Length - 1; i > 0; i--)
@@ -853,21 +1173,54 @@ namespace Eternia.Content.NPCs.Bosses
 
         private bool seeded;
 
+        // The way the handle points: along its arm (in the shared poses, along its forearm).
+        private float HandleAngle => Resting || Boss.Dying || Boss.Turning ? Rig.Forearm : World(arm);
+
+        private Vector2 TargetCenter
+        {
+            get
+            {
+                Player player = NPC.target >= 0 && NPC.target < Main.maxPlayers ? Main.player[NPC.target] : null;
+                return player != null && player.active ? player.Center : Boss.Core + new Vector2(Facing * 300f, 0f);
+            }
+        }
+
         // The arm's angle `ago` ticks back (between two remembered ticks).
         private float Past(float ago)
         {
             int a = System.Math.Min((int)ago, past.Length - 2);
             float k = MathHelper.Clamp(ago - a, 0f, 1f);
-            return MathHelper.Lerp(past[a], past[a + 1], k);
+            return past[a] + MathHelper.WrapAngle(past[a + 1] - past[a]) * k;
         }
 
         // The whip from the handle's end out to the hook: each link the way the arm pointed a little
         // earlier, bent down toward hanging as far as it droops, swaying as it hangs.
         private void LayWhip()
         {
-            Vector2 p = ShoulderWorld() + World(arm).ToRotationVector2() * HandleEnd;
+            Vector2 p = Rig.Hand + HandleAngle.ToRotationVector2() * HandleOut;
             whip[0] = p;
+
+            // Thrown, it is a straight chain from its hand to the bite.
+            if (Thrown)
+            {
+                Vector2 hook = HookAt;
+
+                for (int i = 1; i <= Links; i++)
+                {
+                    whip[i] = Vector2.Lerp(p, hook, i / (float)Links);
+                }
+
+                return;
+            }
+
             float time = Main.GlobalTimeWrappedHourly;
+            float floor = droop > 0.5f ? FindGround(p.X, p.Y) - 6f : 0f;
+
+            // Too high for the chain to reach it (or no ground at all).
+            if (floor - p.Y > 190f)
+            {
+                floor = 0f;
+            }
 
             for (int i = 1; i <= Links; i++)
             {
@@ -875,15 +1228,22 @@ namespace Eternia.Content.NPCs.Bosses
                 float a = Past(i * Lag);
                 float hang = D(90f) + 0.3f * s * (float)System.Math.Sin(time * 1.6f + i * 0.35f);
                 float bend = droop * MathHelper.SmoothStep(0f, 1f, MathHelper.Clamp(s * 2.2f, 0f, 1f));
-                a = MathHelper.Lerp(a, hang, bend);
+                a += MathHelper.WrapAngle(hang - a) * bend;
                 p += World(a).ToRotationVector2() * LinkLength;
+
+                // Hanging, what is too long for its height lies along the ground.
+                if (floor > 0f && p.Y > floor)
+                {
+                    p = new Vector2(whip[i - 1].X + Facing * LinkLength * MathHelper.Clamp(1f - (floor - whip[i - 1].Y) / LinkLength, 0.3f, 1f), floor);
+                }
+
                 whip[i] = p;
             }
         }
 
         public override bool Blade(out Vector2 from, out Vector2 to, out float width)
         {
-            from = whip[Links / 2];
+            from = Thrown ? whip[0] : whip[Links / 2];
             to = whip[Links];
             width = EdgeWidth;
             return live && !Boss.Dying;
@@ -1084,19 +1444,8 @@ namespace Eternia.Content.NPCs.Bosses
         // Geometry
         // ==========================================================================================
 
-        // A point of its body in facing space, from the soul, bobbing with its idle frame and tilting
-        // with its body.
-        private Vector2 Body(Vector2 at)
-        {
-            int frame = NPC.frame.Height > 0 ? NPC.frame.Y / NPC.frame.Height : 0;
-            float bob = frame == 1 ? 2f : frame == 3 ? -2f : 0f;
-            Vector2 local = Boss.Core - NPC.Center + new Vector2(0f, -6f) + new Vector2(Facing * at.X, at.Y + bob);
-            return NPC.Center + local.RotatedBy(NPC.rotation);
-        }
-
-        private Vector2 ShoulderWorld() => Body(Shoulder);
-
-        private Vector2 CageWorld() => Body(Cage);
+        // The cage in its chest, where its wings come out.
+        private Vector2 CageWorld() => Rig.Soul;
 
         // ==========================================================================================
         // Phase 3 and drawing
@@ -1125,11 +1474,10 @@ namespace Eternia.Content.NPCs.Bosses
             return true;
         }
 
-        private static Asset<Texture2D> armAsset;
-        private static Asset<Texture2D> armGlowAsset;
+        private static Asset<Texture2D> handleAsset;
+        private static Asset<Texture2D> handleGlowAsset;
         private static Asset<Texture2D> hookAsset;
         private static Asset<Texture2D> hookGlowAsset;
-        private static Asset<Texture2D> linkAsset;
         private static Asset<Texture2D> coreAsset;
 
         private static Texture2D Load(ref Asset<Texture2D> asset, string path)
@@ -1142,23 +1490,27 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, int dying)
         {
-            // While it dies its whip and its arm burn away with it.
-            if (dying >= 0)
-            {
-                opacity *= 1f - MathHelper.Clamp((dying - 30) / 50f, 0f, 1f);
+            // While it dies its whip slips from its hand, falls and burns away.
+            float dropped = dying > 12 ? 0.22f * (dying - 12) * (dying - 12) : 0f;
+            float held = dying < 0 ? opacity : opacity * (1f - MathHelper.Clamp((dying - 24) / 30f, 0f, 1f));
+            bool holding = dying < PrototypeBoss.RigHolds;
 
-                if (opacity <= 0f)
-                {
-                    return;
-                }
+            if (dying >= 0 && held <= 0f && !holding)
+            {
+                return;
+            }
+
+            if (dying < 0)
+            {
+                LayWhip();
             }
 
             bool broken = Boss.Phase >= 3;
             float beat = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-            float power = (0.55f + 0.45f * Boss.Glow) * beat * opacity;
+            float power = (0.55f + 0.45f * Boss.Glow) * beat * held;
 
             // The cage's blaze, over the body (its souls are about to come out).
-            if (cageOpen > 0.02f)
+            if (cageOpen > 0.02f && dying < 0)
             {
                 Texture2D core = Load(ref coreAsset, Here + "PrototypeCore");
                 Vector2 at = CageWorld() - screenPos;
@@ -1167,38 +1519,45 @@ namespace Eternia.Content.NPCs.Bosses
                 Lighting.AddLight(CageWorld(), Boss.Light.ToVector3() * 0.6f * cageOpen * opacity);
             }
 
-            Texture2D armTex = Load(ref armAsset, Here + "Prototype01_SummonerArm");
-            Texture2D armGlow = Load(ref armGlowAsset, Here + "Prototype01_SummonerArm_Glow");
+            Texture2D handleTex = Load(ref handleAsset, Here + "Prototype01_SummonerHandle");
+            Texture2D handleGlow = Load(ref handleGlowAsset, Here + "Prototype01_SummonerHandle_Glow");
             Texture2D hookTex = Load(ref hookAsset, Here + "Prototype01_SummonerHook");
             Texture2D hookGlow = Load(ref hookGlowAsset, Here + "Prototype01_SummonerHook_Glow");
-            Texture2D link = Load(ref linkAsset, "ETERNIA/Content/Projectiles/Bosses/PrototypeChainLash");
-
             int frame = broken ? 1 : 0;
-            Rectangle armSrc = new Rectangle(0, frame * armTex.Height / 2, armTex.Width, armTex.Height / 2);
+            Rectangle handleSrc = new Rectangle(0, frame * handleTex.Height / 2, handleTex.Width, handleTex.Height / 2);
             Rectangle hookSrc = new Rectangle(0, frame * hookTex.Height / 2, hookTex.Width, hookTex.Height / 2);
 
             // Facing left the pieces are turned past the vertical: flipped top to bottom, their top
             // stays on top (each pivot sits on the middle row, so the flip keeps it).
             SpriteEffects fx = Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            Vector2 fall = new Vector2(0f, dropped);
 
-            // The whip, link by link from the handle out, every other one edge-on; a thread of light
-            // runs along it while it flies (and always in phase 3).
-            Vector2 linkOrigin = link.Size() / 2f;
-            float thread = (1f - droop) * 0.5f + (broken ? 0.3f : 0f);
-
-            for (int i = 1; i < Links; i++)
+            if (holding)
             {
-                Vector2 along = whip[i + 1] - whip[i - 1];
-                float angle = along.ToRotation() - MathHelper.PiOver2;
-                Vector2 at = whip[i] - screenPos;
-                spriteBatch.Draw(link, at, null, tint * opacity, angle, linkOrigin, new Vector2(i % 2 == 1 ? 0.3f : 0.65f, 0.65f), SpriteEffects.None, 0f);
+                Rig.DrawFrontArm();
             }
 
-            if (thread > 0.05f)
+            // The whip, link by link from the handle out; a thread of light runs along it while it flies (and
+            // always in phase 3).
+            float thread = (1f - droop) * 0.5f + (broken ? 0.3f : 0f);
+
+            if (dying < 0)
             {
-                for (int i = 0; i < Links; i++)
+                if (Thrown)
                 {
-                    PixelLine(spriteBatch, whip[i] - screenPos, whip[i + 1] - screenPos, Glow(thread * opacity * (0.4f + 0.6f * i / Links), Boss.Light));
+                    Rig.DrawChain(whip[0], whip[Links], 0f, Boss.Step == 2 ? 9f * (float)System.Math.Exp(-Boss.ActionTimer / 9f) : 2f);
+                }
+                else
+                {
+                    for (int i = 1; i <= Links; i++)
+                    {
+                        Rig.DrawLink((whip[i - 1] + whip[i]) * 0.5f, (whip[i] - whip[i - 1]).ToRotation(), i, 1f);
+                    }
+                }
+
+                for (int i = 0; i < Links && thread > 0.05f; i++)
+                {
+                    PixelLine(spriteBatch, whip[i] - screenPos, whip[i + 1] - screenPos, Glow(thread * held * (0.4f + 0.6f * i / Links), Boss.Light));
                 }
             }
 
@@ -1206,16 +1565,20 @@ namespace Eternia.Content.NPCs.Bosses
             Vector2 last = whip[Links] - whip[Links - 1];
             float hookAngle = last.ToRotation();
             SpriteEffects hookFx = System.Math.Cos(hookAngle) < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
-            spriteBatch.Draw(hookTex, whip[Links] - screenPos, hookSrc, tint * opacity, hookAngle, HookPivot, 1f, hookFx, 0f);
-            Glows(spriteBatch, hookGlow, whip[Links] - screenPos, hookSrc, hookAngle, HookPivot, hookFx, power * (1f + (1f - droop)));
+            spriteBatch.Draw(hookTex, whip[Links] + fall - screenPos, hookSrc, tint * held, hookAngle, HookPivot, 1f, hookFx, 0f);
+            Glows(spriteBatch, hookGlow, whip[Links] + fall - screenPos, hookSrc, hookAngle, HookPivot, hookFx, power * (1f + (1f - droop)));
 
-            // The arm last, its fist round the handle over the chain's start.
-            Vector2 shoulder = ShoulderWorld() - screenPos;
-            float armAngle = World(arm);
-            spriteBatch.Draw(armTex, shoulder, armSrc, tint * opacity, armAngle, ArmPivot, 1f, fx, 0f);
-            Glows(spriteBatch, armGlow, shoulder, armSrc, armAngle, ArmPivot, fx, power);
+            // The handle, and the fist closed round it.
+            Vector2 grip = Rig.Hand + fall - screenPos;
+            spriteBatch.Draw(handleTex, grip, handleSrc, tint * held, HandleAngle, HandlePivot, 1f, fx, 0f);
+            Glows(spriteBatch, handleGlow, grip, handleSrc, HandleAngle, HandlePivot, fx, power);
 
-            Lighting.AddLight(whip[Links], Boss.Light.ToVector3() * (0.25f + 0.5f * (1f - droop)) * opacity);
+            if (holding)
+            {
+                Rig.DrawGrip();
+            }
+
+            Lighting.AddLight(whip[Links], Boss.Light.ToVector3() * (0.25f + 0.5f * (1f - droop)) * held);
         }
 
         // A piece's lights over it, with a soft copy a step out each way.
@@ -1255,16 +1618,19 @@ namespace Eternia.Content.NPCs.Bosses
         }
 
         // ==========================================================================================
-        // Sync: nothing of its own (its creatures carry their orders; the whip is worked out from
+        // Sync: only where the Hook bites (its creatures carry their orders; the whip is worked out from
         // the boss's synced action, step and timer).
         // ==========================================================================================
 
         public override void Send(BinaryWriter writer)
         {
+            writer.Write(bite.X);
+            writer.Write(bite.Y);
         }
 
         public override void Receive(BinaryReader reader)
         {
+            bite = new Vector2(reader.ReadSingle(), reader.ReadSingle());
         }
     }
 }

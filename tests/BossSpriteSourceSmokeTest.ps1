@@ -23,6 +23,59 @@ function Read-Bitmap($path) {
     try { return New-Object System.Drawing.Bitmap $src } finally { $src.Dispose() }
 }
 
+# What walks every pixel is compiled (2026-12-25: 01's sheets grew and the PowerShell loops took half a
+# minute). It only counts; every rule and every message stays below.
+Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
+using System; using System.Drawing; using System.Drawing.Imaging; using System.Runtime.InteropServices;
+public static class BossPx {
+    public static int[] Read(Bitmap b) {
+        var d = b.LockBits(new Rectangle(0, 0, b.Width, b.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+        var q = new int[b.Width * b.Height]; Marshal.Copy(d.Scan0, q, 0, q.Length); b.UnlockBits(d); return q;
+    }
+    static int A(int c) { return (c >> 24) & 255; }
+    static double Lum(int c) { return 0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255); }
+    // minX, maxX, minY, maxY, mean luminance, peak
+    public static double[] Measure(Bitmap b) {
+        var q = Read(b); int w = b.Width, x0 = int.MaxValue, x1 = -1, y0 = int.MaxValue, y1 = -1, n = 0; double sum = 0, peak = 0;
+        for (int i = 0; i < q.Length; i++) { if (A(q[i]) < 8) continue; int x = i % w, y = i / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; double l = Lum(q[i]); sum += l; n++; if (l > peak) peak = l; }
+        return new double[] { x0, x1, y0, y1, sum / Math.Max(1, n), peak };
+    }
+    public static string Mask(Bitmap b) { var q = Read(b); var c = new char[q.Length]; for (int i = 0; i < q.Length; i++) c[i] = A(q[i]) >= 8 ? '#' : '.'; return new string(c); }
+    // the first block that is not one colour, or null
+    public static string NotDoubled(Bitmap b) {
+        var q = Read(b); int w = b.Width;
+        for (int y = 0; y + 1 < b.Height; y += 2) for (int x = 0; x + 1 < w; x += 2) {
+            int a = q[y * w + x], r = q[y * w + x + 1], d = q[y * w + w + x], e = q[y * w + w + x + 1];
+            if (A(a) == 0 && A(r) == 0 && A(d) == 0 && A(e) == 0) continue;
+            if (a != r || a != d || a != e) return x + "," + y;
+        }
+        return null;
+    }
+    // over the art pixels: lit in the glow, drawn in the body, lit where the body is empty (its place, or -1),
+    // pixels that differ from `other`, the body's luminance summed
+    public static double[] Compare(Bitmap body, Bitmap glow, Bitmap other) {
+        int[] b = Read(body), g = Read(glow), o = other == null ? null : Read(other); int w = body.Width; double lit = 0, drawn = 0, stray = -1, changed = 0, lum = 0;
+        for (int y = 0; y < body.Height; y += 2) for (int x = 0; x < w; x += 2) {
+            int i = y * w + x; if (A(b[i]) > 0) { drawn++; lum += Lum(b[i]); }
+            if (A(g[i]) > 0) { lit++; if (A(b[i]) == 0 && stray < 0) stray = i; }
+            if (o != null && o[i] != b[i]) changed++;
+        }
+        return new double[] { lit, drawn, stray, changed, lum };
+    }
+    // drawn in the first frame, and how much of it inside the box
+    public static int[] Inside(Bitmap b, int fh, double x0, double y0, double bw, double bh) {
+        var q = Read(b); int w = b.Width, drawn = 0, inside = 0;
+        for (int y = 0; y < fh; y += 2) for (int x = 0; x < w; x += 2) if (A(q[y * w + x]) > 0) { drawn++; if (x >= x0 && x < x0 + bw && y >= y0 && y < y0 + bh) inside++; }
+        return new int[] { drawn, inside };
+    }
+    public static int FramesApart(Bitmap b, int frames) {
+        var q = Read(b); int w = b.Width, fh = b.Height / frames; var seen = new System.Collections.Generic.HashSet<string>();
+        for (int f = 0; f < frames; f++) { var s = new System.Text.StringBuilder(); for (int y = f * fh; y < (f + 1) * fh; y += 2) for (int x = 0; x < w; x += 2) s.Append((char)(q[y * w + x] & 0xFFFF)).Append((char)((q[y * w + x] >> 16) & 0xFFFF)); seen.Add(s.ToString()); }
+        return seen.Count;
+    }
+}
+"@
+
 # --- 1. Every file a Prototype needs exists ----------------------------------
 
 $bosses = @("Prototype01", "Prototype02")
@@ -42,6 +95,14 @@ foreach ($boss in $bosses) {
     $required += "$boss.png"
     $required += "${boss}_Head_Boss.png"
 }
+
+# Since D-079 (2026-12-25) Prototype-01 is a SKELETON: each form's pieces lie on one sheet
+# ("<name>Parts.png" and its _Glow) that PrototypeRig poses, and each form has its own head for the
+# map and the boss bar. The body sheets are the same pieces put together at rest: the Codex shows them
+# and they burn away as it dies. tools/gen_prototype.js draws all of it (02 is still gen_bosses.ps1's).
+# PrototypeRigSourceSmokeTest holds the pieces to the skeleton.
+$forms01 = @("Prototype01", "Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Ranger", "Prototype01_Summoner")
+foreach ($form in $forms01) { $required += "${form}Parts.png"; $required += "${form}Parts_Glow.png"; if ($form -ne "Prototype01") { $required += "${form}_Head_Boss.png" } }
 
 foreach ($file in $required) {
     if (-not (Test-Path (Join-Path $bossDir $file))) {
@@ -75,20 +136,8 @@ foreach ($boss in $bodies) {
     try {
         # Bigger than the old 92x112 hitbox but inside its canvas: art that touches the edge has
         # been cropped, and on a boss that shows as a limb sliced off mid-swing.
-        $minX = [int]::MaxValue; $maxX = -1; $minY = [int]::MaxValue; $maxY = -1
-        $sb = New-Object System.Text.StringBuilder
-
-        for ($y = 0; $y -lt $bmp.Height; $y++) {
-            for ($x = 0; $x -lt $bmp.Width; $x++) {
-                $solid = $bmp.GetPixel($x, $y).A -ge 8
-                [void]$sb.Append($(if ($solid) { '#' } else { '.' }))
-                if (-not $solid) { continue }
-                if ($x -lt $minX) { $minX = $x }
-                if ($x -gt $maxX) { $maxX = $x }
-                if ($y -lt $minY) { $minY = $y }
-                if ($y -gt $maxY) { $maxY = $y }
-            }
-        }
+        $m = [BossPx]::Measure($bmp)
+        $minX = [int]$m[0]; $maxX = [int]$m[1]; $minY = [int]$m[2]; $maxY = [int]$m[3]
 
         if ($minX -eq 0 -or $minY -eq 0 -or $maxX -eq $bmp.Width - 1 -or $maxY -eq $bmp.Height - 1) {
             throw "$boss.png touches its canvas edge; part of the boss has been cropped."
@@ -111,19 +160,7 @@ foreach ($boss in $bodies) {
         # This is asserted because it has already regressed silently once: darkening the
         # seed hexes did nothing (the ramp takes only hue and saturation from a seed), and
         # the render came back byte-identical while looking like the fix had landed.
-        $sum = 0.0; $count = 0; $peak = 0.0
-
-        for ($y = 0; $y -lt $bmp.Height; $y++) {
-            for ($x = 0; $x -lt $bmp.Width; $x++) {
-                $c = $bmp.GetPixel($x, $y)
-                if ($c.A -lt 8) { continue }
-                $lum = 0.299 * $c.R + 0.587 * $c.G + 0.114 * $c.B
-                $sum += $lum; $count++
-                if ($lum -gt $peak) { $peak = $lum }
-            }
-        }
-
-        $mean = $sum / $count
+        $mean = $m[4]; $peak = $m[5]
 
         # Terraria's daytime sky sits around 120-150. Above 90 the boss stops reading as a
         # silhouette against it.
@@ -136,7 +173,7 @@ foreach ($boss in $bodies) {
             throw "$boss.png peaks at $([int]$peak); the core is not glowing brighter than its own plating."
         }
 
-        $masks[$boss] = $sb.ToString()
+        $masks[$boss] = [BossPx]::Mask($bmp)
     } finally {
         $bmp.Dispose()
     }
@@ -160,6 +197,14 @@ foreach ($form in @("Prototype01_Warrior", "Prototype01_Mage", "Prototype01_Rang
     if ($masks["Prototype01_Summoner"] -eq $masks[$form]) { throw "The Summoner shares a silhouette with $form; each form must look like another boss (D-070)." }
 }
 
+# Five vessels, five heads: whoever wakes it sees at a glance, on the map, which one it is.
+$headHashes = @{}
+foreach ($form in $forms01) {
+    $h = (Get-FileHash (Join-Path $bossDir "${form}_Head_Boss.png") -Algorithm MD5).Hash
+    if ($headHashes.ContainsKey($h)) { throw "$form and $($headHashes[$h]) share a map head; each form has its own (tools/prototype/icons.js)." }
+    $headHashes[$h] = $form
+}
+
 foreach ($boss in $bosses) {
     $a = (Get-FileHash (Join-Path $bossDir "${boss}_Head_Boss.png") -Algorithm MD5).Hash
     $b = (Get-FileHash (Join-Path $bossDir "$boss.png") -Algorithm MD5).Hash
@@ -168,20 +213,14 @@ foreach ($boss in $bosses) {
     }
 }
 
-# The bodies are four-frame idle sheets (tools/gen_bosses.ps1): 160 wide, 4 x 160 tall, the
-# frames not identical (it animates), and the boss declares, cycles and draws them.
+# The bodies are four-frame idle sheets: four equal frames, one under another, at least as tall as
+# they are wide (01's are 344x384 since it stands on its own legs, D-079), the frames not identical
+# (it animates), and the boss declares, cycles and draws them.
 foreach ($boss in $bodies) {
     $bmp = Read-Bitmap (Join-Path $bossDir "$boss.png")
     try {
-        if ($bmp.Height -ne $bmp.Width * 4) { throw "$boss.png is $($bmp.Width)x$($bmp.Height); the body is a sheet of 4 frames of $($bmp.Width)x$($bmp.Width)." }
-        $fh = $bmp.Height / 4
-        $sigs = @{}
-        for ($f = 0; $f -lt 4; $f++) {
-            $sb = New-Object System.Text.StringBuilder
-            for ($y = $f * $fh; $y -lt ($f + 1) * $fh; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) { [void]$sb.Append($bmp.GetPixel($x, $y).ToArgb()) } }
-            $sigs[$sb.ToString()] = $true
-        }
-        if ($sigs.Count -lt 3) { throw "$boss.png: its frames are (nearly) identical; the idle does not animate." }
+        if ($bmp.Height % 4 -ne 0 -or $bmp.Height / 4 -lt $bmp.Width) { throw "$boss.png is $($bmp.Width)x$($bmp.Height); the body is a sheet of 4 frames stacked, each at least as tall as it is wide." }
+        if ([BossPx]::FramesApart($bmp, 4) -lt 3) { throw "$boss.png: its frames are (nearly) identical; the idle does not animate." }
     } finally { $bmp.Dispose() }
 }
 if ($baseSrc -notmatch 'public const int Frames = 4;' -or $baseSrc -notmatch 'Main\.npcFrameCount\[Type\] = Frames;') { throw "PrototypeBoss must declare the 4-frame sheet (Main.npcFrameCount[Type] = Frames)." }
@@ -192,19 +231,18 @@ if ($baseSrc -notmatch 'new Rectangle\(0, NPC\.frame\.Y, body\.Width, frameHeigh
 # drawn at 1x, a high-resolution render pasted on a low-resolution game. Bodies, icons and the
 # core glow (whose alpha steps in rings) are all 2x2 blocks now (tools/gen_bosses.ps1).
 foreach ($file in @("Prototype01.png", "Prototype02.png", "Prototype01_Head_Boss.png", "Prototype02_Head_Boss.png", "PrototypeCore.png",
-                    "Prototype01_Warrior.png", "Prototype01_Warrior_Phase3.png", "Prototype01_WarriorArm.png", "Prototype01_WarriorBlade.png",
-                    "Prototype01_Mage.png", "Prototype01_Mage_Phase3.png", "Prototype01_MageArm.png", "Prototype01_MageStaff.png", "Prototype01_MageTome.png",
-                    "Prototype01_Ranger.png", "Prototype01_Ranger_Phase3.png", "Prototype01_RangerArm.png", "Prototype01_RangerBow.png", "Prototype01_RangerHand.png",
-                    "Prototype01_Summoner.png", "Prototype01_Summoner_Phase3.png", "Prototype01_SummonerArm.png", "Prototype01_SummonerHook.png",
+                    "Prototype01Parts.png", "Prototype01_Phase3.png", "Prototype01_Link.png",
+                    "Prototype01_Warrior.png", "Prototype01_Warrior_Phase3.png", "Prototype01_WarriorParts.png", "Prototype01_WarriorBlade.png", "Prototype01_Warrior_Head_Boss.png",
+                    "Prototype01_Mage.png", "Prototype01_Mage_Phase3.png", "Prototype01_MageParts.png", "Prototype01_MageStaff.png", "Prototype01_MageTome.png", "Prototype01_Mage_Head_Boss.png",
+                    "Prototype01_Ranger.png", "Prototype01_Ranger_Phase3.png", "Prototype01_RangerParts.png", "Prototype01_RangerBow.png", "Prototype01_Ranger_Head_Boss.png",
+                    "Prototype01_Summoner.png", "Prototype01_Summoner_Phase3.png", "Prototype01_SummonerParts.png", "Prototype01_SummonerHandle.png", "Prototype01_SummonerHook.png", "Prototype01_Summoner_Head_Boss.png",
+                    "..\..\Projectiles\Bosses\PrototypeCourtSword.png", "..\..\Projectiles\Bosses\PrototypePlantedArrow.png", "..\..\Projectiles\Bosses\PrototypeCageRib.png",
                     "..\..\Projectiles\Bosses\PrototypeBoneHound.png", "..\..\Projectiles\Bosses\PrototypeBoneWing.png", "..\..\Projectiles\Bosses\PrototypeBoneTotem.png")) {
     $bmp = Read-Bitmap (Join-Path $bossDir $file)
     try {
         if ($bmp.Width % 2 -ne 0 -or $bmp.Height % 2 -ne 0) { throw "$file is $($bmp.Width)x$($bmp.Height): not an even size, cannot be 2x2 blocks." }
-        for ($y = 0; $y -lt $bmp.Height; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
-            $a = $bmp.GetPixel($x, $y); $b2 = $bmp.GetPixel($x + 1, $y); $c2 = $bmp.GetPixel($x, $y + 1); $d2 = $bmp.GetPixel($x + 1, $y + 1)
-            if ($a.A -eq 0 -and $b2.A -eq 0 -and $c2.A -eq 0 -and $d2.A -eq 0) { continue }
-            if ($a.ToArgb() -ne $b2.ToArgb() -or $a.ToArgb() -ne $c2.ToArgb() -or $a.ToArgb() -ne $d2.ToArgb()) { throw "$file is not 2x2-pure at ($x,$y); boss art is drawn at Terraria's 2x2 scale." }
-        } }
+        $odd = [BossPx]::NotDoubled($bmp)
+        if ($odd) { throw "$file is not 2x2-pure at ($odd); boss art is drawn at Terraria's 2x2 scale." }
     } finally { $bmp.Dispose() }
 }
 
@@ -224,11 +262,8 @@ foreach ($boss in $bodies) {
     $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $glow = Read-Bitmap $glowPath
     try {
         if ($glow.Width -ne $body.Width -or $glow.Height -ne $body.Height) { throw "${boss}_Glow.png is $($glow.Width)x$($glow.Height) but the body is $($body.Width)x$($body.Height); the lights would land on the wrong frame." }
-        $lit = 0; $total = 0
-        for ($y = 0; $y -lt $glow.Height; $y += 2) { for ($x = 0; $x -lt $glow.Width; $x += 2) {
-            if ($glow.GetPixel($x, $y).A -gt 0) { $lit++; if ($body.GetPixel($x, $y).A -eq 0) { throw "${boss}_Glow.png lights a pixel at ($x,$y) where the body is empty." } }
-            if ($body.GetPixel($x, $y).A -gt 0) { $total++ }
-        } }
+        $q = [BossPx]::Compare($body, $glow, $null); $lit = $q[0]; $total = $q[1]
+        if ($q[2] -ge 0) { throw "${boss}_Glow.png lights a pixel at ($($q[2] % $body.Width),$([Math]::Floor($q[2] / $body.Width))) where the body is empty." }
         if ($lit -eq 0) { throw "${boss}_Glow.png is empty; the vessel has nothing to glow." }
         if ($lit -gt $total * 0.35) { throw "${boss}_Glow.png lights $lit of $total pixels; a glow mask is the lights, not the body." }
     } finally { $body.Dispose(); $glow.Dispose() }
@@ -243,13 +278,8 @@ foreach ($boss in $bodies) {
     $body = Read-Bitmap (Join-Path $bossDir "$boss.png"); $p3 = Read-Bitmap $p3Path; $p3Glow = Read-Bitmap $p3GlowPath
     try {
         if ($p3.Width -ne $body.Width -or $p3.Height -ne $body.Height -or $p3Glow.Width -ne $body.Width -or $p3Glow.Height -ne $body.Height) { throw "${boss}'s phase 3 sheets are not the size of its body sheet ($($body.Width)x$($body.Height))." }
-        $changed = 0; $drawn = 0; $lum = 0.0; $lit = 0
-        for ($y = 0; $y -lt $p3.Height; $y += 2) { for ($x = 0; $x -lt $p3.Width; $x += 2) {
-            $a = $body.GetPixel($x, $y); $b = $p3.GetPixel($x, $y)
-            if ($a.ToArgb() -ne $b.ToArgb()) { $changed++ }
-            if ($b.A -gt 0) { $drawn++; $lum += 0.299 * $b.R + 0.587 * $b.G + 0.114 * $b.B }
-            if ($p3Glow.GetPixel($x, $y).A -gt 0) { $lit++; if ($b.A -eq 0) { throw "${boss}_Phase3_Glow.png lights a pixel at ($x,$y) where the phase 3 body is empty." } }
-        } }
+        $q = [BossPx]::Compare($p3, $p3Glow, $body); $lit = $q[0]; $drawn = $q[1]; $changed = $q[3]; $lum = $q[4]
+        if ($q[2] -ge 0) { throw "${boss}_Phase3_Glow.png lights a pixel at ($($q[2] % $p3.Width),$([Math]::Floor($q[2] / $p3.Width))) where the phase 3 body is empty." }
         if ($changed -lt $drawn * 0.03) { throw "${boss}_Phase3.png barely differs from $boss.png ($changed of $drawn pixels); phase 3 should read as broken at a glance." }
         if ($lum / [Math]::Max(1, $drawn) -gt 90) { throw "${boss}_Phase3.png is too bright on average ($([int]($lum / $drawn))); a boss is a dark mass with lights." }
         if ($lit -eq 0 -or $lit -gt $drawn * 0.35) { throw "${boss}_Phase3_Glow.png lights $lit of $drawn pixels; a glow mask is the lights, not the body." }
@@ -266,10 +296,7 @@ foreach ($boss in $bodies) {
         $bmp = Read-Bitmap (Join-Path $bossDir $sheet)
         try {
             $fh = $bmp.Height / 4; $x0 = $bmp.Width / 2 - $bw / 2; $y0 = $fh / 2 - $bh / 2
-            $inside = 0; $drawn = 0
-            for ($y = 0; $y -lt $fh; $y += 2) { for ($x = 0; $x -lt $bmp.Width; $x += 2) {
-                if ($bmp.GetPixel($x, $y).A -gt 0) { $drawn++; if ($x -ge $x0 -and $x -lt $x0 + $bw -and $y -ge $y0 -and $y -lt $y0 + $bh) { $inside++ } }
-            } }
+            $q = [BossPx]::Inside($bmp, $fh, $x0, $y0, $bw, $bh); $drawn = $q[0]; $inside = $q[1]
             if ($inside -lt $drawn * 0.75) { throw "$sheet keeps only $inside of $drawn drawn pixels inside its ${bw}x${bh} hitbox; whole parts of the body cannot be struck." }
             if ($inside -lt ($bw / 2) * ($bh / 2) * 0.40) { throw "$sheet fills less than 40% of its ${bw}x${bh} hitbox; shots that miss the body would hit." }
         } finally { $bmp.Dispose() }
@@ -289,28 +316,24 @@ foreach ($call in @('DrawAfterimages\(spriteBatch', 'DrawGlow\(spriteBatch', '"E
     if ($baseSrc -notmatch $call) { throw "PrototypeBoss lost a boss effect: $call" }
 }
 
-# The forms' pieces (D-070): the Warrior's sword arm and greatsword, the Mage's staff arm, staff and
-# tome, the Ranger's bow arm, bow and drawing arm, the Summoner's whip arm (its chain tied at the
-# handle's end, HandleEnd) and the hook at the whip's end -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
+# What the forms hold (D-070; the arms are pieces of the skeleton since D-079): the Warrior's
+# greatsword, the Mage's staff and tome, the Ranger's bow, the Summoner's whip handle (its chain tied
+# at the handle's end, HandleOut) and the hook at the whip's end -- drawn by the game, turned from a pivot on the MIDDLE row of each frame (a vertical flip
 # when it faces left must keep the pivot in place), a glow sheet the same size, and long enough to
-# hold the lengths the code turns them by. The arms and weapons have two frames (as it starts /
-# phase 3); the tome has eight (four of its pages turning, then the same burnt in phase 3).
+# hold the lengths the code turns them by. The weapons have two frames (as it starts /
+# phase 3); the tome has six (open, a page lifting, a page turning; then the same burnt in phase 3).
 $warriorSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeWarriorForm.cs")
 $mageSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeMageForm.cs")
 $rangerSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeRangerForm.cs")
 $summonerSrc = Get-Content -Raw (Join-Path $bossDir "PrototypeSummonerForm.cs")
-foreach ($piece in @(@{ n = "Prototype01_WarriorArm"; src = $warriorSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
-                     @{ n = "Prototype01_WarriorBlade"; src = $warriorSrc; frames = 2; pivot = 'BladePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'GripToTip = (\d+)f' },
-                     @{ n = "Prototype01_MageArm"; src = $mageSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
+foreach ($piece in @(@{ n = "Prototype01_WarriorBlade"; src = $warriorSrc; frames = 2; pivot = 'BladePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'GripToTip = (\d+)f' },
                      @{ n = "Prototype01_MageStaff"; src = $mageSrc; frames = 2; pivot = 'StaffPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'OrbAt = (\d+)f' },
-                     @{ n = "Prototype01_MageTome"; src = $mageSrc; frames = 8; pivot = 'TomePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
-                     @{ n = "Prototype01_RangerArm"; src = $rangerSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'ArmLength = (\d+)f' },
+                     @{ n = "Prototype01_MageTome"; src = $mageSrc; frames = 6; pivot = 'TomePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
                      @{ n = "Prototype01_RangerBow"; src = $rangerSrc; frames = 2; pivot = 'BowPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null },
-                     @{ n = "Prototype01_RangerHand"; src = $rangerSrc; frames = 2; pivot = 'HandPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'DrawArmLength = (\d+)f' },
-                     @{ n = "Prototype01_SummonerArm"; src = $summonerSrc; frames = 2; pivot = 'ArmPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'HandleEnd = (\d+)f' },
+                     @{ n = "Prototype01_SummonerHandle"; src = $summonerSrc; frames = 2; pivot = 'HandlePivot = new Vector2\((\d+)f, (\d+)f\)'; reach = 'HandleOut = (\d+)f' },
                      @{ n = "Prototype01_SummonerHook"; src = $summonerSrc; frames = 2; pivot = 'HookPivot = new Vector2\((\d+)f, (\d+)f\)'; reach = $null })) {
     $path = Join-Path $bossDir "$($piece.n).png"; $glowPath = Join-Path $bossDir "$($piece.n)_Glow.png"
-    if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $($piece.n).png or its _Glow; its form draws them (run tools/gen_bosses.ps1)." }
+    if (-not (Test-Path $path) -or -not (Test-Path $glowPath)) { throw "Missing $($piece.n).png or its _Glow; its form draws them (run node tools/gen_prototype.js)." }
     if ($piece.src -notmatch $piece.pivot) { throw "Its form lost the pivot of $($piece.n)." }; $px = [int]$Matches[1]; $py = [int]$Matches[2]
     $bmp = Read-Bitmap $path; $glow = Read-Bitmap $glowPath
     try {
@@ -366,4 +389,4 @@ try {
     }
 } finally { $bmp.Dispose() }
 
-Write-Host "Boss sprite source smoke test passed (6 bodies with their phase 3 sheets and glow masks, the Warrior's arm and blade, the Mage's arm, staff and tome, the Ranger's arms and bow (its string's ends on its tips), the Summoner's whip arm, hook and 3 creatures, 2 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."
+Write-Host "Boss sprite source smoke test passed (6 bodies with their phase 3 sheets and glow masks, 5 sheets of pieces, the Warrior's blade, the Mage's staff and tome, the Ranger's bow (its string's ends on its tips), the Summoner's handle, hook and 3 creatures, 6 icons, 1 core; no vanilla borrowing, distinct silhouettes, afterimages and glow)."

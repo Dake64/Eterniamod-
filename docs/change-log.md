@@ -17,6 +17,24 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Prototype-01, segunda vuelta: cuerpo con articulaciones, series y ataques nuevos (D-079)
+
+- **Objetivo:** el dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de ataques y diseño y todo".
+- **Archivos principales:** `Content/NPCs/Bosses/PrototypeRig.cs` (nuevo: el esqueleto), `PrototypeChainedForm.cs` (nuevo: el 01
+  sin Alma ya es una forma más), `PrototypeForm.cs` (partitura, descanso, oscuridad), `PrototypeBoss.cs`, `Prototype01.cs`
+  (cinco cabezas), las cuatro formas; en `Content/Projectiles/Bosses`, `PrototypeCourtSword`, `PrototypePlantedArrow` y
+  `PrototypeCageRib` (nuevos), `PrototypeChainLash`, `PrototypeBladeStrike`; `tools/gen_prototype.js` y `tools/prototype/` (nuevos).
+- **Cambios:** cinco cuerpos redibujados con silueta y color propios; posturas por golpe; series fijas por fase con un
+  descanso de defensa 0 al final de cada una; once ataques nuevos contando el descanso; cabeza propia en el mapa. La vida,
+  los daños de antes, el botín y las entradas no cambian. En el Códice sale con el cuerpo nuevo.
+- **Pruebas cuya regla cambió:** `BossPrototype` (el latigazo sale de la muñeca del esqueleto), `PrototypeEntrance` (las cadenas del
+  encadenado son `DrawBonds`), `PrototypeForms` (partituras en vez de listas al azar) y `BossSprite` (344x384, piezas, cinco
+  cabezas; además tarda 1 s en vez de 28). Nueva: `PrototypeRigSourceSmokeTest`.
+- **Verificación:** compila; 231/231 pruebas; visto en un banco de pruebas que mueve el código real del jefe (entradas, ataques,
+  descansos y muertes de las cinco formas) y en la vista previa del Códice. **No probado en el juego ni en multijugador.**
+- **Pendientes:** `PENDIENTES_Y_RIESGOS.md` ("Prototype-01, segunda vuelta") y lo que ya nadie usa (preguntar antes de borrar): las
+  hojas `Prototype01_<Forma>Arm.png` y `Prototype01_RangerHand.png`, y las funciones `Draw01*` de `gen_bosses.ps1`.
+
 ## 2026-12-25 - Estandartes, drones y silbato: la última familia de armas (D-077 y D-078)
 
 Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar). Con esta, todas las armas de

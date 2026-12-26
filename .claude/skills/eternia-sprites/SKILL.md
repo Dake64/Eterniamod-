@@ -85,7 +85,8 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Puños del Fighter: icono, mano puesta (`_Worn`) y puñetazo (`_Punch`), del mismo diseño | `tools/weapons/Fists.js` con `node tools/gen_weapons.js --only Fists` (`gen_punches.ps1` queda solo para el Remate) |
 | Invocaciones | `gen_summons.ps1` |
 | Látigos (proyectil e iconos de promoción) | `gen_whips.ps1` |
-| Prototipos 01 y 02 | `gen_bosses.ps1` |
+| Prototype-01 (cuerpos, piezas, armas, cabezas) | `node tools/gen_prototype.js` (una forma por archivo en `tools/prototype/`) |
+| Prototype-02 y las criaturas de hueso | `gen_bosses.ps1` |
 | Su botín: bolsa, máscara (icono y puesta), trofeo y reliquia (iconos y bloques) | `gen_bossloot.ps1` |
 | El Eterno (sin forma y con su paleta de siempre: D-050) | `node tools/gen_eternal.js` (el manto vacío, en el juego desde 2026-12-21; el `.ps1` es el dibujo viejo: no correrlo, lo sobrescribe) |
 | Iconos de la interfaz (hoja `EterniaIcons.png`) | `node tools/gen_ui_icons.js` (un icono nuevo, al FINAL de las dos listas) |

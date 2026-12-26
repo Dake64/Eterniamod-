@@ -4,8 +4,12 @@ Diseño definitivo del primer jefe de Eternia. Se hizo a partir del documento de
 dueño y de su **imagen de referencia** (los dos del 2026-12-11). El dueño, al ver una primera
 versión: "pero quiero que se parezca a la de la foto". Manda la foto. Decisión: D-056.
 
-- Arte: `tools/gen_bosses.ps1`, función `Draw01`.
-- Código: `Content/NPCs/Bosses/Prototype01.cs` y `PrototypeBoss.cs`.
+- **Desde el 2026-12-25 manda D-079:** el cuerpo es un esqueleto de piezas y la pelea tiene series y
+  descansos. Lo actual está en `prototype01-forms.md`, sección 8. De este documento siguen vigentes el
+  concepto, los materiales, el núcleo, el daño y la muerte; las medidas, las cuatro cadenas en X, los
+  sellos y los ataques de la sección 9 son historia.
+- Arte: `node tools/gen_prototype.js` (antes `tools/gen_bosses.ps1`, función `Draw01`).
+- Código: `Content/NPCs/Bosses/Prototype01.cs`, `PrototypeBoss.cs`, `PrototypeRig.cs` y `PrototypeChainedForm.cs`.
 
 **Lo que nunca se quita:** las cadenas, el cráneo roto y el núcleo violeta.
 
@@ -190,7 +194,7 @@ encajan con el dibujo:
 
 ## 11. Recomendaciones para sprites de Terraria
 
-- **Escala 2x2** (D-028). No se retoca el PNG: se cambia `tools/gen_bosses.ps1` y se regenera.
+- **Escala 2x2** (D-028). No se retoca el PNG: se cambia `tools/prototype/<forma>.js` y se regenera.
 - **Sin suavizado:** colores planos, contorno de 1 píxel y la luz de arriba a la izquierda.
 - **Grosor mínimo:** una pieza de 1 o 2 píxeles queda toda del color del contorno.
   - Las garras, las llamas y la energía van sin contorno.

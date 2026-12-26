@@ -9,10 +9,11 @@ $ErrorActionPreference = "Stop"
 #      kept in ai[0] (Terraria sends it with the boss), so every client fights the same form.
 #   2. MULTIPLAYER: only the server picks attacks, and the action, its step and its timer travel in
 #      SendExtraAI -- a client never rolls its own fight (before 2026-12-18 each one did).
-#   3. THE WARRIOR: its pool grows by phase, every blow is warned first, every shot carries the
+#   3. THE WARRIOR: its score (D-079, 2026-12-25: phrases in a fixed order, no more picks at random)
+#      grows by phase, every blow is warned first, every shot carries the
 #      Prototype's colour and is spawned for everyone by the server, and its damage stays where
 #      the design puts it.
-#   3b. THE MAGE (2026-12-18), the same way: its pool by phase, every spell warned (a line, the
+#   3b. THE MAGE (2026-12-18), the same way: its score by phase, every spell warned (a line, the
 #      circle of runes, the orb's flicker), its shots coloured and spawned by the server, its
 #      damage, the ray that burns only while it sweeps, the blink that cannot be struck.
 #   3c. THE RANGER (2026-12-18), the same way.
@@ -38,7 +39,7 @@ if ($p01 -notmatch 'EntitySource_BossSpawn \{ Target: Player player \}') { throw
 if ($p01 -notmatch 'EffectiveSoul') { throw "Prototype01 must read the summoner's EffectiveSoul (the phase-safe Soul)." }
 # (2026-12-18: the Mage joined the Warrior, then the Ranger, then the Summoner; the line grew with each.)
 if ($p01 -notmatch 'NPC\.ai\[0\] = soul == Souls\.SoulId\.Warrior \? FormWarrior : soul == Souls\.SoulId\.Mage \? FormMage : soul == Souls\.SoulId\.Ranger \? FormRanger : soul == Souls\.SoulId\.Summoner \? FormSummoner : FormNone;') { throw "Prototype01 must keep its form in ai[0] (a Warrior Soul -> the Warrior; a Mage Soul -> the Mage; a Ranger Soul -> the Ranger; a Summoner Soul -> the Summoner; no Soul or the Empty Soul -> the chained vessel)." }
-if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: NPC\.ai\[0\] == FormRanger \? new PrototypeRangerForm\(this\)\s*: NPC\.ai\[0\] == FormSummoner \? new PrototypeSummonerForm\(this\)\s*: null') { throw "Prototype01's Form must follow ai[0]." }
+if ($p01 -notmatch 'NPC\.ai\[0\] == FormWarrior \? new PrototypeWarriorForm\(this\)\s*: NPC\.ai\[0\] == FormMage \? new PrototypeMageForm\(this\)\s*: NPC\.ai\[0\] == FormRanger \? new PrototypeRangerForm\(this\)\s*: NPC\.ai\[0\] == FormSummoner \? new PrototypeSummonerForm\(this\)\s*: new PrototypeChainedForm\(this\)') { throw "Prototype01's Form must follow ai[0] (no Soul: the chained vessel, a form like the others since D-079)." }
 if ($p01 -notmatch 'public const float FormWarrior = 1f;' -or $p01 -notmatch 'public const float FormMage = 2f;' -or $p01 -notmatch 'public const float FormRanger = 3f;' -or $p01 -notmatch 'public const float FormSummoner = 4f;') { throw "The forms' numbers in ai[0] are fixed (Warrior 1, Mage 2, Ranger 3, Summoner 4): a saved or synced boss reads them." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormWarrior"\)') { throw "Prototype01 must name its Warrior form from the localization file." }
 if ($p01 -notmatch 'this\.GetLocalization\("FormMage"\)') { throw "Prototype01 must name its Mage form from the localization file." }
@@ -62,17 +63,37 @@ if ($base -notmatch 'private void BeginReposition\(\)\s*\{[^}]*NPC\.netUpdate = 
 # What a form's attacks lock in travels behind its length, so a client can always skip it.
 if ($base -notmatch 'writer\.Write\(\(ushort\)buffer\.Length\);' -or $base -notmatch 'Form\.Receive\(formReader\);') { throw "A form's own state must travel inside the boss's sync, behind its length." }
 
+# THE SCORE (D-079, 2026-12-25; the owner: "mejora el boss prototipo 1, en cuestion de patron de
+# ataques"). A form used to fill a pool and pick at random; now it plays phrases of two to four attacks
+# in order, each phrase closed by a breather, by phase. What a phase holds is read from its three tables.
+function Score($src, $name) {
+    $out = @{}
+    foreach ($p in @('First', 'Second', 'Third')) {
+        $m = [regex]::Match($src, "(?s)private static readonly int\[\]\[\] $p =\s*\{(.*?)\};")
+        if (-not $m.Success) { throw "$name has no $p score." }
+        $out[$p] = $m.Groups[1].Value
+        foreach ($phrase in [regex]::Matches($m.Groups[1].Value, 'new\[\] \{ (.*?) \}')) {
+            $n = ([regex]::Matches($phrase.Groups[1].Value, 'FormAction\(\w+\)|PrototypeBoss\.\w+Action')).Count
+            if ($n -lt 2 -or $n -gt 4) { throw "$name, $p score: a phrase is two to four attacks before its breather ($n here)." }
+        }
+        if ([regex]::Matches($m.Groups[1].Value, 'new\[\] \{').Count -lt 3) { throw "$name's $p score should have at least three phrases." }
+    }
+    if ($src -notmatch 'protected override int\[\]\[\] Score\(int phase\) => phase == 1 \? First : phase == 2 \? Second : Third;') { throw "$name must play First, Second and Third by phase." }
+    return $out
+}
+function Plays($score, $phases, $attack) { foreach ($p in $phases) { if ($score[$p] -notmatch "FormAction\($attack\)") { return $false } }; return $true }
+function Never($score, $phases, $attack) { foreach ($p in $phases) { if ($score[$p] -match "FormAction\($attack\)") { return $false } }; return $true }
+
 # --- 3. The Warrior --------------------------------------------------------------------------
 if ($warrior -notmatch 'public override string Sheet => "Prototype01_Warrior";') { throw "The Warrior draws from its own sheets (Prototype01_Warrior)." }
 
-# Its pool by phase: Cleave, Thrust and Slam always; the Whirlwind from phase 2; the core vent and
-# the Execution in phase 3.
-foreach ($a in @('pool\.Add\(FormAction\(Cleave\)\);', 'pool\.Add\(FormAction\(Thrust\)\);', 'pool\.Add\(FormAction\(Slam\)\);')) {
-    if ($warrior -notmatch $a) { throw "The Warrior's pool lost $a" }
-}
-if ($warrior -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Whirlwind\)\);') { throw "The Whirlwind belongs to phase 2 and on." }
-if ($warrior -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Warrior's phase 3 like the shared fight's." }
-if ($warrior -notmatch 'pool\.Add\(FormAction\(Execution\)\);') { throw "The Execution belongs to phase 3." }
+# Its score: Cleave, Thrust and Slam from the first; the Whirlwind and the hurled sword from phase 2; its
+# Court, the Execution and the core vent (the Gunslinger's window) only in phase 3.
+$score = Score $warrior "The Warrior"
+foreach ($a in 'Cleave', 'Thrust', 'Slam') { if (-not (Plays $score @('First', 'Second', 'Third') $a)) { throw "The Warrior plays $a in every phase." } }
+foreach ($a in 'Whirlwind', 'Hurl') { if (-not (Never $score @('First') $a) -or -not (Plays $score @('Second', 'Third') $a)) { throw "The Warrior's $a belongs to phase 2 and on." } }
+foreach ($a in 'Court', 'Execution') { if (-not (Never $score @('First', 'Second') $a) -or -not (Plays $score @('Third') $a)) { throw "The Warrior's $a belongs to phase 3." } }
+if ($score.Third -notmatch 'PrototypeBoss\.CoreVentAction' -or ($score.First + $score.Second) -match 'CoreVentAction') { throw "The core vent (the Gunslinger's window) belongs to the Warrior's phase 3 like the shared fight's." }
 
 # Every blow is warned: the point glints or a line marks the path.
 foreach ($attack in @('DoThrust', 'DoSlam', 'DoExecution')) {
@@ -90,6 +111,21 @@ function MethodBefore($src, $index) {
     $start = [Math]::Max($src.LastIndexOf('private void ', $index), $src.LastIndexOf('public override void ', $index))
     return $src.Substring($start, $index - $start)
 }
+# Is the end of $before inside an "if (... Server ...)" block, or after an "if (!Server ...) { return; }"?
+# (2026-12-25: it used to look for the word in the last 400 characters; the Long Night's shot is further in.)
+function UnderServer($before) {
+    if ($before -match 'if \(!Server[^)]*\)\s*\{\s*(return|break);') { return $true }
+    $depth = 0
+    for ($i = $before.Length - 1; $i -ge 0; $i--) {
+        if ($before[$i] -eq '}') { $depth++ }
+        elseif ($before[$i] -eq '{') {
+            if ($depth -gt 0) { $depth--; continue }
+            $from = [Math]::Max(0, $i - 160)
+            if ($before.Substring($from, $i - $from) -match 'if \([^;{}]*(?<!!)\bServer\b[^;{}]*\)\s*$') { return $true }
+        }
+    }
+    return $false
+}
 foreach ($m in [regex]::Matches($warrior, 'Projectile\.NewProjectile\(')) {
     $before = MethodBefore $warrior $m.Index
     if ($before -match '^private void Warn\(') { continue }
@@ -97,13 +133,12 @@ foreach ($m in [regex]::Matches($warrior, 'Projectile\.NewProjectile\(')) {
 }
 foreach ($m in [regex]::Matches($warrior, '(?<!void )Warn\(')) {
     $before = MethodBefore $warrior $m.Index
-    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
-    if ($near -notmatch 'if \(Server\)') { throw "A Warrior warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+    if (-not (UnderServer $before)) { throw "A Warrior warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
 }
 if ($warrior -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Warrior's Server check must be the multiplayer client test." }
 
 # Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md).
-foreach ($d in @('BladeDamage = 28;', 'WaveDamage = 18;', 'RuptureDamage = 24;', 'RiftDamage = 36;')) {
+foreach ($d in @('BladeDamage = 28;', 'WaveDamage = 18;', 'RuptureDamage = 24;', 'RiftDamage = 36;', 'CourtDamage = 22;')) {
     if ($warrior -notmatch [regex]::Escape($d)) { throw "The Warrior's damage moved: $d (change the design and this test together)." }
 }
 if ($warrior -notmatch 'PrototypeBoss\.Damage\(\(int\)\(BladeDamage \* Boss\.DamageScale\)\)') { throw "The Warrior's blade must scale like every Prototype shot (ScaledDamage x the boss's scale)." }
@@ -114,15 +149,17 @@ if ($blade -notmatch 'if \(!Live\)\s*\{\s*return false;\s*\}') { throw "Prototyp
 if ($blade -notmatch 'prototype\.Dying') { throw "PrototypeBladeStrike must go when the boss starts to die." }
 
 # Its shots are hostile; the warning never hurts.
-foreach ($p in @('PrototypeBladeStrike', 'PrototypeCleaveWave', 'PrototypeGroundRupture', 'PrototypeExecutionRift')) {
+foreach ($p in @('PrototypeBladeStrike', 'PrototypeCleaveWave', 'PrototypeGroundRupture', 'PrototypeExecutionRift', 'PrototypeCourtSword')) {
     $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
     if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
 }
+$court = Get-Content -Raw (Join-Path $projDir "PrototypeCourtSword.cs")
+if ($court -notmatch 'public override bool CanHitPlayer\(Player target\) => Flying;' -or $court -notmatch 'private const int Mark = 26;') { throw "A sword of the Court hurts only once it flies, and marks its line for 26 ticks first." }
 $warn = Get-Content -Raw (Join-Path $projDir "PrototypeWarningLine.cs")
 if ($warn -notmatch 'public override bool\? CanDamage\(\) => false;' -or $warn -notmatch 'Projectile\.hostile = false;') { throw "PrototypeWarningLine is a warning: it must never hurt." }
 
 # A form is drawn and synced through the base's hooks.
-foreach ($hook in @('public abstract string Sheet', 'public abstract void FillPool', 'public abstract void Act', 'public virtual void Send', 'public virtual void Receive')) {
+foreach ($hook in @('public abstract string Sheet', 'protected abstract int[][] Score(int phase);', 'public abstract void Act', 'public virtual void Send', 'public virtual void Receive')) {
     if ($formBase -notmatch [regex]::Escape($hook)) { throw "PrototypeForm lost $hook" }
 }
 if ($base -notmatch 'Form\?\.Draw\(spriteBatch, screenPos, tint, opacity, -1\);') { throw "PrototypeBoss must draw its form's pieces over the body (the Warrior's sword arm)." }
@@ -131,14 +168,13 @@ if ($base -notmatch 'Form\?\.Draw\(spriteBatch, screenPos, tint, opacity, -1\);'
 $mage = Get-Content -Raw (Join-Path $bossDir "PrototypeMageForm.cs")
 if ($mage -notmatch 'public override string Sheet => "Prototype01_Mage";') { throw "The Mage draws from its own sheets (Prototype01_Mage)." }
 
-# Its pool by phase: the runes and the orbs always; the ray and the blink from phase 2; the core
-# vent and the Starfall in phase 3.
-foreach ($a in @('pool\.Add\(FormAction\(Runes\)\);', 'pool\.Add\(FormAction\(Orbs\)\);')) {
-    if ($mage -notmatch $a) { throw "The Mage's pool lost $a" }
-}
-if ($mage -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Ray\)\);\s*pool\.Add\(FormAction\(Blink\)\);') { throw "The ray and the blink belong to phase 2 and on." }
-if ($mage -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Mage's phase 3 like the shared fight's." }
-if ($mage -notmatch 'pool\.Add\(FormAction\(Starfall\)\);') { throw "The Starfall belongs to phase 3." }
+# Its score: the runes, the orbs and the blink from the first; the ray and the Mirror from phase 2; the
+# Dial, the Starfall and the core vent only in phase 3.
+$score = Score $mage "The Mage"
+foreach ($a in 'Runes', 'Orbs', 'Blink') { if (-not (Plays $score @('First', 'Third') $a)) { throw "The Mage plays $a from the first." } }
+foreach ($a in 'Ray', 'Mirror') { if (-not (Never $score @('First') $a) -or -not (Plays $score @('Second', 'Third') $a)) { throw "The Mage's $a belongs to phase 2 and on." } }
+foreach ($a in 'Dial', 'Starfall') { if (-not (Never $score @('First', 'Second') $a) -or -not (Plays $score @('Third') $a)) { throw "The Mage's $a belongs to phase 3." } }
+if ($score.Third -notmatch 'PrototypeBoss\.CoreVentAction' -or ($score.First + $score.Second) -match 'CoreVentAction') { throw "The core vent (the Gunslinger's window) belongs to the Mage's phase 3 like the shared fight's." }
 
 # Every spell is warned: a line for the ray and the star columns; the circle of runes is its own
 # warning (it never hurts; the pillar it bursts into does); the orb flickers before it flies.
@@ -162,8 +198,7 @@ foreach ($m in [regex]::Matches($mage, 'Projectile\.NewProjectile\(')) {
 }
 foreach ($m in [regex]::Matches($mage, '(?<!void )Warn\(')) {
     $before = MethodBefore $mage $m.Index
-    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
-    if ($near -notmatch 'Server\)') { throw "A Mage warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+    if (-not (UnderServer $before)) { throw "A Mage warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
 }
 if ($mage -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Mage's Server check must be the multiplayer client test." }
 # The shared Warn is spawned for everyone by the server, in the Prototype's colour.
@@ -202,15 +237,14 @@ foreach ($p in @('PrototypeRunePillar', 'PrototypeArcaneOrb', 'PrototypeArcaneBe
 $ranger = Get-Content -Raw (Join-Path $bossDir "PrototypeRangerForm.cs")
 if ($ranger -notmatch 'public override string Sheet => "Prototype01_Ranger";') { throw "The Ranger draws from its own sheets (Prototype01_Ranger)." }
 
-# Its pool by phase: the volley, the marked shot and the rain always; the leap from phase 2; the
-# core vent and the sweep in phase 3 -- the sweep never twice running (sinceSweep), and the count
-# kept by the server alone (only the server fills the pool).
-foreach ($a in @('pool\.Add\(FormAction\(Volley\)\);', 'pool\.Add\(FormAction\(Marked\)\);', 'pool\.Add\(FormAction\(Rain\)\);')) {
-    if ($ranger -notmatch $a) { throw "The Ranger's pool lost $a" }
-}
-if ($ranger -notmatch 'if \(phase >= 2\)\s*\{\s*pool\.Add\(FormAction\(Leap\)\);') { throw "The leap belongs to phase 2 and on." }
-if ($ranger -notmatch 'if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);') { throw "The core vent (the Gunslinger's window) belongs to the Ranger's phase 3 like the shared fight's." }
-if ($ranger -notmatch '(?s)if \(sinceSweep > 3\)\s*\{\s*pool\.Add\(FormAction\(Sweep\)\);') { throw "The sweep belongs to phase 3, and never comes back before three other attacks." }
+# Its score: the volley, the marked shot, the rain and the leap from the first; the Vault from phase 2;
+# the Long Night, the sweep and the core vent only in phase 3 (once each round of the score, so never twice
+# running).
+$score = Score $ranger "The Ranger"
+foreach ($a in 'Volley', 'Marked', 'Rain', 'Leap') { if (-not (Plays $score @('First', 'Second', 'Third') $a)) { throw "The Ranger plays $a in every phase." } }
+if (-not (Never $score @('First') 'Vault') -or -not (Plays $score @('Second', 'Third') 'Vault')) { throw "The Ranger's Vault belongs to phase 2 and on." }
+foreach ($a in 'LongNight', 'Sweep') { if (-not (Never $score @('First', 'Second') $a) -or -not (Plays $score @('Third') $a) -or [regex]::Matches($score.Third, "FormAction\($a\)").Count -ne 1) { throw "The Ranger's $a belongs to phase 3, once a round." } }
+if ($score.Third -notmatch 'PrototypeBoss\.CoreVentAction' -or ($score.First + $score.Second) -match 'CoreVentAction') { throw "The core vent (the Gunslinger's window) belongs to the Ranger's phase 3 like the shared fight's." }
 
 # Every arrow is warned: the marked shot's line locks before it flies, the rain's strips are marked
 # before they fall; the volley, the leap and the sweep glint as the bow is drawn.
@@ -232,8 +266,7 @@ foreach ($m in [regex]::Matches($ranger, 'Projectile\.NewProjectile\(')) {
 }
 foreach ($m in [regex]::Matches($ranger, '(?<!void )Warn\(')) {
     $before = MethodBefore $ranger $m.Index
-    $near = $before.Substring([Math]::Max(0, $before.Length - 400))
-    if ($near -notmatch 'Server\)') { throw "A Ranger warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
+    if (-not (UnderServer $before)) { throw "A Ranger warning is spawned without a Server check: $($before.Substring(0, [Math]::Min(60, $before.Length)))..." }
 }
 if ($ranger -notmatch 'private bool Server => Main\.netMode != NetmodeID\.MultiplayerClient;') { throw "The Ranger's Server check must be the multiplayer client test." }
 
@@ -253,10 +286,13 @@ foreach ($f in @('aim', 'sweepSide')) {
 }
 
 # Its shots are hostile.
-foreach ($p in @('PrototypeBoneArrow', 'PrototypePiercingShot')) {
+foreach ($p in @('PrototypeBoneArrow', 'PrototypePiercingShot', 'PrototypePlantedArrow')) {
     $src = Get-Content -Raw (Join-Path $projDir "$p.cs")
     if ($src -notmatch 'Projectile\.hostile = true;' -or $src -notmatch 'Projectile\.friendly = false;') { throw "$p must be a hostile shot." }
 }
+
+$planted = Get-Content -Raw (Join-Path $projDir "PrototypePlantedArrow.cs")
+if ($planted -notmatch 'public override bool\? CanDamage\(\) => Stuck \? false : null;' -or $planted -notmatch 'private const int Warn = 20;') { throw "A planted arrow is harmless while it is stuck in the ground, and lights up for 20 ticks before it leaps." }
 
 # --- 3d. The Summoner (2026-12-18) ---------------------------------------------------------
 # It fights through what it calls: hounds out of the ground, wings out of its cage, totems that
@@ -265,14 +301,17 @@ foreach ($p in @('PrototypeBoneArrow', 'PrototypePiercingShot')) {
 $summoner = Get-Content -Raw (Join-Path $bossDir "PrototypeSummonerForm.cs")
 if ($summoner -notmatch 'public override string Sheet => "Prototype01_Summoner";') { throw "The Summoner draws from its own sheets (Prototype01_Summoner)." }
 
-# Its pool by phase: the pack only while it has room for more, the swarm only when no wings are
-# out, the lash always; the totem from phase 2 (and only below its cap); the core vent and the
-# Legion in phase 3 -- the Legion never before three other attacks (sinceLegion).
-if ($summoner -notmatch '(?s)if \(Count\(ModContent\.ProjectileType<PrototypeBoneHound>\(\)\) < MaxHounds - 1\)\s*\{\s*pool\.Add\(FormAction\(Pack\)\);') { throw "The pack is called only while there is room for more hounds." }
-if ($summoner -notmatch '(?s)if \(Count\(ModContent\.ProjectileType<PrototypeBoneWing>\(\)\) == 0\)\s*\{\s*pool\.Add\(FormAction\(Swarm\)\);') { throw "The swarm is called only when no wings are out." }
-if ($summoner -notmatch 'pool\.Add\(FormAction\(Lash\)\);') { throw "The Summoner's pool lost its lash." }
-if ($summoner -notmatch '(?s)if \(phase >= 2\)\s*\{\s*if \(Count\(ModContent\.ProjectileType<PrototypeBoneTotem>\(\)\) < MaxTotems\)\s*\{\s*pool\.Add\(FormAction\(Totem\)\);') { throw "The totem belongs to phase 2 and on, below its cap." }
-if ($summoner -notmatch '(?s)if \(phase >= 3\)\s*\{\s*pool\.Add\(PrototypeBoss\.CoreVentAction\);\s*if \(sinceLegion > 3\)\s*\{\s*pool\.Add\(FormAction\(Legion\)\);') { throw "The core vent and the Legion belong to phase 3, the Legion never before three other attacks." }
+# Its score: the pack, the swarm and the lash from the first; the totem and the hook from phase 2; the Cage,
+# the Legion and the core vent only in phase 3. With no room for more hounds it lashes instead; with no
+# room for a totem it throws the hook.
+$score = Score $summoner "The Summoner"
+foreach ($a in 'Pack', 'Swarm', 'Lash') { if (-not (Plays $score @('First', 'Second', 'Third') $a)) { throw "The Summoner plays $a in every phase." } }
+if (-not (Never $score @('First') 'Hook') -or -not (Plays $score @('Second', 'Third') 'Hook')) { throw "The Summoner's hook belongs to phase 2 and on." }
+if (-not (Never $score @('First') 'Totem') -or -not (Plays $score @('Second') 'Totem')) { throw "The totem belongs to phase 2 and on." }
+foreach ($a in 'Cage', 'Legion') { if (-not (Never $score @('First', 'Second') $a) -or -not (Plays $score @('Third') $a) -or [regex]::Matches($score.Third, "FormAction\($a\)").Count -ne 1) { throw "The Summoner's $a belongs to phase 3, once a round." } }
+if ($score.Third -notmatch 'PrototypeBoss\.CoreVentAction' -or ($score.First + $score.Second) -match 'CoreVentAction') { throw "The core vent (the Gunslinger's window) belongs to the Summoner's phase 3 like the shared fight's." }
+if ($summoner -notmatch '(?s)if \(attack == FormAction\(Pack\) && Count\(ModContent\.ProjectileType<PrototypeBoneHound>\(\)\) >= MaxHounds - 1\)\s*\{\s*return FormAction\(Lash\);' -or
+    $summoner -notmatch '(?s)if \(attack == FormAction\(Totem\) && Count\(ModContent\.ProjectileType<PrototypeBoneTotem>\(\)\) >= MaxTotems\)\s*\{\s*return FormAction\(Hook\);') { throw "With its pack full the Summoner lashes, with its totems up it throws the hook (Instead)." }
 
 # Its caps: never more than six hounds or three totems at once (checked again as each is called).
 if ($summoner -notmatch 'public const int MaxHounds = 6;' -or $summoner -notmatch 'public const int MaxTotems = 3;') { throw "The Summoner's caps moved (6 hounds, 3 totems)." }
@@ -303,12 +342,15 @@ if ($summoner -notmatch '(?s)if \(!spur \|\| !Server\)\s*\{\s*return;\s*\}.*?p\.
 
 # Its damage, before the 01's 0.75 and the Expert step (the design table in prototype01-forms.md),
 # scaled like every Prototype shot.
-foreach ($d in @('WhipDamage = 26;', 'HoundDamage = 18;', 'WingDamage = 18;', 'TotemDamage = 16;')) {
+foreach ($d in @('WhipDamage = 26;', 'HoundDamage = 18;', 'WingDamage = 18;', 'TotemDamage = 16;', 'RibDamage = 24;')) {
     if ($summoner -notmatch [regex]::Escape($d)) { throw "The Summoner's damage moved: $d (change the design and this test together)." }
 }
 if ($summoner -notmatch 'PrototypeBoss\.Damage\(\(int\)\(damage \* Boss\.DamageScale\)\)' -or $summoner -notmatch 'PrototypeBoss\.Damage\(\(int\)\(WhipDamage \* Boss\.DamageScale\)\)') { throw "The Summoner's spawns must scale their damage like every Prototype shot." }
 # The whip hurts only while a crack flies, never while it dies.
 if ($summoner -notmatch 'live = action == FormAction\(Lash\) && k >= 3 && k <= CrackAt \+ 10;') { throw "The whip must be live only in the crack's window." }
+if ($summoner -notmatch 'live = step == 2 && t <= HookFly \+ 6;') { throw "The thrown hook hurts only while it flies out." }
+$rib = Get-Content -Raw (Join-Path $projDir "PrototypeCageRib.cs")
+if ($rib -notmatch 'Projectile\.hostile = true;' -or $rib -notmatch 'Age > Hold') { throw "A rib of the cage is hostile, and only once the ring closes." }
 if ($summoner -notmatch '(?s)public override bool Blade\(out Vector2 from, out Vector2 to, out float width\).*?return live && !Boss\.Dying;') { throw "The whip must hurt only while live, and never as it dies." }
 
 # Its creatures: hostile; a hound harmless while it climbs out and while it crumbles, a wing until

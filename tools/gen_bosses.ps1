@@ -11,8 +11,8 @@ $ErrorActionPreference="Stop"
 # "rediseña el 02 reparado y que se vea más majestuoso".
 #   Prototype-01, THE FAILED VESSEL (D-056, docs/prototype01-design.md): a tall chained prisoner
 #     of dark armour under jagged bone, a broken crown, one violet star of an eye, the violet core
-#     high in the chest, four chains in an X to anchors of light, violet flames all over it. Its
-#     header is at Draw01.
+#     high in the chest, four chains in an X to anchors of light, violet flames all over it. SINCE
+#     D-079 (2026-12-25) IT IS DRAWN BY tools/gen_prototype.js, in pieces.
 #   Prototype-02, THE VESSEL REPAIRED (D-057, docs/prototype02-design.md): the same body rebuilt
 #     and crowned -- 01's cracks mended with gold, a gold crown under a whole halo, the core sealed
 #     in gold, 01's chains reforged into wings of blades, a crimson cape, an orb of light and a
@@ -1312,12 +1312,10 @@ $pal02 = @{
 # and Soul rays turn and its runes, seals and eyes pulse.
 $Frames = 4
 $made=@()
-foreach ($b in @(@{n='Prototype01'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
-                 @{n='Prototype01_Warrior'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Warrior}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
-                 @{n='Prototype01_Mage'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Mage}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
-                 @{n='Prototype01_Ranger'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Ranger}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
-                 @{n='Prototype01_Summoner'; art=172; s=1.0; lift=32; outline='120E1A'; draw=${function:Draw01Summoner}; pal=$pal01; noRim=@('hot','core','glow','glowdim','rune','talon','seal','sealhot'); glow=@('hot','core','glow','glowdim','rune')},
-                 @{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
+# Prototype-01's body is no longer drawn here: since D-079 (2026-12-25) it is a skeleton, and its pieces, its
+# gear, its still sheets and its map heads come from tools/gen_prototype.js. Draw01 and its forms' functions stay
+# above and below as the record of the old drawing; nothing calls them. Its creatures are still drawn here.
+foreach ($b in @(@{n='Prototype02'; art=200; s=1.15; lift=32; outline='120E14'; draw=${function:Draw02}; pal=$pal02; noRim=@('hot','core','glow','glowdim','halo','ray','talon'); glow=@('hot','core','glow','glowdim','halo','ray')})) {
   # ETERNIA_ONLY=<name>: only the sheets and pieces whose name starts with it, and no icons (to try
   # one form's art quickly). Unset, everything is drawn as always.
   if ($env:ETERNIA_ONLY -and $b.n -notlike "$($env:ETERNIA_ONLY)*") { continue }
@@ -1905,13 +1903,7 @@ $Outline = '120E1A'
 $wNoRim = @('hot','core','glow','glowdim','rune','talon','seal','sealhot'); $wGlow = @('hot','core','glow','glowdim','rune')
 $projDir = Join-Path $repoRoot "Content\Projectiles\Bosses"
 # Each piece holds 'per' frames as it starts and as many more for phase 3, stacked.
-foreach ($piece in @(@{n='Prototype01_WarriorArm'; W=50; H=20; draw=${function:WarriorArm}}, @{n='Prototype01_WarriorBlade'; W=98; H=24; draw=${function:WarriorBlade}},
-                     @{n='Prototype01_MageArm'; W=46; H=20; draw=${function:MageArm}}, @{n='Prototype01_MageStaff'; W=112; H=24; draw=${function:MageStaff}},
-                     @{n='Prototype01_MageTome'; W=30; H=24; per=4; draw=${function:MageTome}},
-                     @{n='Prototype01_RangerArm'; W=46; H=20; draw=${function:RangerArm}}, @{n='Prototype01_RangerBow'; W=28; H=104; draw=${function:RangerBow}},
-                     @{n='Prototype01_RangerHand'; W=40; H=16; draw=${function:RangerHand}},
-                     @{n='Prototype01_SummonerArm'; W=56; H=20; draw=${function:SummonerArm}}, @{n='Prototype01_SummonerHook'; W=16; H=12; draw=${function:SummonerHook}},
-                     @{n='PrototypeBoneHound'; tag='Prototype01_Summoner'; W=34; H=22; per=4; draw=${function:BoneHound}; dir=$projDir},
+foreach ($piece in @(@{n='PrototypeBoneHound'; tag='Prototype01_Summoner'; W=34; H=22; per=4; draw=${function:BoneHound}; dir=$projDir},
                      @{n='PrototypeBoneWing'; tag='Prototype01_Summoner'; W=24; H=18; per=4; draw=${function:BoneWing}; dir=$projDir},
                      @{n='PrototypeBoneTotem'; tag='Prototype01_Summoner'; W=16; H=40; per=4; draw=${function:BoneTotem}; dir=$projDir})) {
   # A creature goes by its form's name for ETERNIA_ONLY (tag), and is saved beside its class (dir).
@@ -1935,15 +1927,7 @@ foreach ($piece in @(@{n='Prototype01_WarriorArm'; W=50; H=20; draw=${function:W
 
 if (-not $env:ETERNIA_ONLY) {
 # ---- boss-bar icons: the masks alone at 18x18 art
-# 01: the bone cowl, its horns and broken crown, the black face and its one star of an eye
-$g = NewGrid 18 18
-Poly $g @(5.5,7, 3.5,4, 1.5,1.5, 4.5,3.5, 7,5.5) 'bone'
-Poly $g @(12.5,7, 14.5,4, 16.5,1.5, 13.5,3.5, 11,5.5) 'bone'
-Poly $g @(4,7, 6,3.5, 7.5,1.5, 8.5,4, 9.5,4, 10.5,1.5, 12,3.5, 14,7, 14,11, 12,14, 9,16.5, 6,14, 4,11) 'bone'
-Poly $g @(6,7, 12,7, 12,10.5, 10.5,13, 9,14.5, 7.5,13, 6,10.5) 'shadow'
-Box $g 8 4 9 5 'shadow'; Px $g 8 3 'glow'; Px $g 9 2 'glowdim'
-Px $g 9 7 'glowdim'; Px $g 9 8 'glow'; Px $g 9 9 'hot'; Px $g 9 10 'glow'; Px $g 9 11 'glowdim'; Px $g 8 9 'glow'; Px $g 10 9 'glow'; Px $g 7 9 'glowdim'; Px $g 11 9 'glowdim'
-$bmp = Finish $g $pal01 '120E1A' @('hot','core','glow','glowdim'); SavePng $bmp (Join-Path $dir "Prototype01_Head_Boss.png"); $made += @{N='Prototype01_Head_Boss';B=$bmp;F=1}
+# (01's five heads: tools/prototype/icons.js)
 # 02: the same cowl made whole under a gold crown and its halo, the star of its eye gold
 $g = NewGrid 18 18
 for ($y=0;$y -lt 18;$y++){ for ($x=0;$x -lt 18;$x++){ $d=[Math]::Sqrt(($x+0.5-9)*($x+0.5-9)+($y+0.5-9)*($y+0.5-9)); if ($d -ge 7.3 -and $d -le 8.4) { Px $g $x $y 'halo' } } }

@@ -48,7 +48,8 @@ if ($title -notmatch 'class PrototypeTitleUI : ModSystem') { throw "PrototypeTit
 if ($title -notmatch 'if \(Main\.dedServ \|\|') { throw "The name is never shown on a server." }
 if ($title -notmatch 'DisplayTicks = 150;') { throw "The name stays about 2.5 seconds (150 ticks), as the owner chose." }
 if ($title -notmatch 'Utils\.DrawBorderStringBig\(') { throw "The name is drawn big (DrawBorderStringBig)." }
-if ($core -notmatch 'Item\.noUseGraphic = entrance;' -or $core -notmatch 'Item\.UseSound = entrance \? null : SoundID\.Roar;') { throw "With a class Soul the core is not drawn in the raised hand (the ritual draws it) and does not roar over the ritual." }
+# (2026-12-25, D-079: the chained vessel has its own entrance too, so this holds for every Soul and for none.)
+if ($core -notmatch 'Item\.noUseGraphic = true;' -or $core -match 'UseSound') { throw "The core is not drawn in the raised hand (the ritual draws it) and does not roar over the ritual." }
 
 # --- 3. Each form ----------------------------------------------------------------------------
 $forms = @{
@@ -56,15 +57,17 @@ $forms = @{
     "PrototypeMageForm"     = "DeepSkyBlue"
     "PrototypeRangerForm"   = "LimeGreen"
     "PrototypeSummonerForm" = "MediumPurple"
+    "PrototypeChainedForm"  = ""
 }
 foreach ($name in $forms.Keys) {
     $src = Get-Content -Raw (Join-Path $bossDir "$name.cs")
-    if ($src -notmatch "public override Color SoulColour => Color\.$($forms[$name]);") { throw "$name : its Soul colour is $($forms[$name]) (SoulUI's)." }
-    foreach ($hook in 'ArrivalCenter', 'ArrivalAlpha', 'ArrivalEffects', 'DrawArrival') {
-        if ($src -notmatch "protected override \w+ $hook\(") { throw "$name must make its own arrival ($hook)." }
+    if ($forms[$name] -and $src -notmatch "public override Color SoulColour => Color\.$($forms[$name]);") { throw "$name : its Soul colour is $($forms[$name]) (SoulUI's)." }
+    # (The chained vessel's drawing in it are its own chains, let down from the sky: DrawBonds, over and behind the body.)
+    foreach ($hook in 'ArrivalCenter', 'ArrivalAlpha', 'ArrivalEffects', $(if ($name -eq 'PrototypeChainedForm') { 'DrawBonds' } else { 'DrawArrival' })) {
+        if ($src -notmatch "(protected|public) override \w+ $hook\(") { throw "$name must make its own arrival ($hook)." }
     }
 
-    $m = [regex]::Match($src, '(?s)// The entrance \(D-071\).*?// Geometry')
+    $m = [regex]::Match($src, '(?s)// The entrance \(D-071.*?// (Geometry|Drawing)')
     if (-not $m.Success) { throw "$name : its arrival must sit in its own section ('The entrance (D-071)')." }
     $arrival = $m.Value
     # (the form's own Spawn(...) and Call...(...) make hurting shots and creatures; ParticleSystem.Spawn only draws)
@@ -84,6 +87,7 @@ if ($wm -notmatch 'Load\(ref bladeAsset, "Prototype01_WarriorBlade"\)' -or $wm -
 if ($wm -notmatch 'private const float GiantScale = 2f;') { throw "The falling sword is twice its size, a whole scale (crisp pixels)." }
 if ($warrior -notmatch 'tScale = arriving < BodyLands \? 0\.02f : GiantScale;') { throw "The hand takes the giant sword as it is (same size) the moment it lands on the hilt." }
 if ($wm -notmatch 'BuriedGrip\(PlantPoint\(spot, side\)\) - HandDown') { throw "The vessel lands with its hand on the buried sword's hilt." }
-if ($wm -notmatch 'TextureAssets\.MagicPixel' -or $wm -notmatch 'Heartbeats') { throw "The Warrior's entrance darkens the world and beats like a heart." }
+# (2026-12-25: darkening the world is every form's helper now, PrototypeForm.Darken.)
+if ($wm -notmatch 'Darken\(spriteBatch' -or $wm -notmatch 'Heartbeats' -or $formBase -notmatch '(?s)void Darken\(.*?TextureAssets\.MagicPixel') { throw "The Warrior's entrance darkens the world and beats like a heart." }
 
 Write-Host "Prototype entrance source smoke test passed (the form's entrance cannot strike or be struck, keeps the summoner, lasts 4 s and is synced; the ritual and the name on clients; each form its own arrival and Soul colour, harmless, vanilla sounds, one flash at most)."

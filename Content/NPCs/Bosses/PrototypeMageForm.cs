@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 
 using Microsoft.Xna.Framework;
@@ -13,6 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Particles;
+using Eternia.Content.Projectiles;
 using Eternia.Content.Projectiles.Bosses;
 
 namespace Eternia.Content.NPCs.Bosses
@@ -32,18 +32,25 @@ namespace Eternia.Content.NPCs.Bosses
     //     ray sweeps down an arc through you; phase 3 sweeps back up.
     //   * BLINK (phase 2+): it fades to motes, its core left hanging, and comes back on your other
     //     side throwing a ring of slow sparks (two in phase 3).
+    //   * THE MIRROR (phase 2+, D-079): it goes out and three of it come back round you, two of them only
+    //     light. One after another they mark a line and throw three orbs down it. Only one can be hurt:
+    //     the one with a body.
+    //   * THE DIAL (phase 3, D-079): the great circle of its order opens in the sky and beats like a
+    //     clock. On every beat columns burst from the ground, and on the next beat they burst in the gaps
+    //     they left: step, wait, step.
     //   * the shared CORE VENT (phase 3), the staff held up and the tome lowered.
     //   * STARFALL (phase 3): it rises with the tome held open over its head; columns over your
     //     ground are marked, leaving gaps, and stars fall down them -- twice, the gaps moved.
     //
-    // THE STAFF ARM and THE TOME are drawn here, not in the body sheet (tools/gen_bosses.ps1:
-    // "Prototype01_MageArm", "_MageStaff", "_MageTome"), so the staff really strikes and points and the
-    // tome really rises, opens and turns its pages. The pose is worked out on every machine from the
+    // Its body is a skeleton with no legs under a robe (PrototypeRig); THE STAFF in its hand and THE TOME that
+    // floats by it are drawn here (tools/gen_prototype.js: "Prototype01_MageStaff", "_MageTome"), so the staff
+    // really strikes and points and the tome really rises, opens and turns its pages. The pose is worked out on every machine from the
     // synced action, step and timer; PrototypeArcaneBeam burns along Beam() while a ray is live.
     public class PrototypeMageForm : PrototypeForm
     {
         public PrototypeMageForm(PrototypeBoss boss) : base(boss)
         {
+            Rig = new PrototypeRig(boss, Sheet, new PrototypeRig.Pose(2f, 0f, 0f, 0f, 0f, 0f, 30f, -28f, 4f, -30f), legs: false, tabardOver: true);
         }
 
         public override string Sheet => "Prototype01_Mage";
@@ -53,6 +60,8 @@ namespace Eternia.Content.NPCs.Bosses
         public const int Ray = 2;
         public const int Blink = 3;
         public const int Starfall = 4;
+        public const int Mirror = 5;
+        public const int Dial = 6;
 
         // Damage before the boss's own scale (01: 0.75) and the Expert / Master step. The shared
         // fight's shots sit between 22 and 30; the Warrior's between 18 and 36.
@@ -62,32 +71,30 @@ namespace Eternia.Content.NPCs.Bosses
         private const int SparkDamage = 16;
         private const int StarDamage = 26;
 
-        // --- The staff arm's and the tome's geometry (texture px; tools/gen_bosses.ps1 draws to these)
-        // The shoulder it turns from, from the soul (Core + (0,-6)), on the side it faces.
-        private static readonly Vector2 Shoulder = new Vector2(34f, -8f);
+        // --- The staff's and the tome's geometry (texture px; tools/prototype/mage.js draws to these)
         public const float ArmLength = 68f;      // shoulder to fist
-        public const float OrbAt = 160f;         // the staff, from the grip to the orb's heart
+        public const float OrbAt = 160f;         // the staff, from the grip to the star's heart
 
         // The pivots in the textures (each on its frame's middle row, so a flip keeps it).
-        public static readonly Vector2 ArmPivot = new Vector2(14f, 20f);
-        public static readonly Vector2 StaffPivot = new Vector2(40f, 24f);
-        public static readonly Vector2 TomePivot = new Vector2(30f, 24f);
-        private const float ClaspBelow = 20f;    // the tome's clasp, under its pivot
+        public static readonly Vector2 StaffPivot = new Vector2(64f, 44f);
+        public static readonly Vector2 TomePivot = new Vector2(44f, 36f);
+        private const int TomePages = 3;         // frames of its pages turning, before and after it breaks
+        private const float ClaspBelow = 26f;    // the tome's clasp, under its pivot
 
-        // In facing space (x forward, y down) from the soul: where the tome rests, above the open off
-        // hand (layout (36,-14)), and the shackle on that wrist its chain hangs from (layout (31,4)).
-        private static readonly Vector2 TomeRest = new Vector2(-72f, -28f);
-        private static readonly Vector2 Wrist = new Vector2(-62f, 8f);
+        // In facing space (x forward, y down) from the soul: where the tome rests, over the open off hand.
+        private static readonly Vector2 TomeRest = new Vector2(-84f, -20f);
 
         public const float BeamLength = 1100f;
         private static readonly float Sweep = MathHelper.ToRadians(35f);
 
         // --- Synced: what an attack locked in (SendExtraAI) -------------------------------------
         private float aim;        // the ray's middle angle, in facing space (0 forward, negative up)
+        private Vector2 mark;     // the Mirror's middle; the Dial's: its lanes' middle and the ground
+        private int seat;         // which of the three in the Mirror has a body
 
-        // Server only: attacks picked since the last Starfall, and where this wave's columns begin
-        // (only the server spawns the warnings and the stars).
-        private int sinceStarfall = 3;
+        // Server only: where this wave's columns begin (only the server spawns the warnings and the stars),
+        // and the line each of the three in the Mirror throws down.
+        private readonly float[] throwLine = new float[3];
         private float columnsX;
         private int columns;
 
@@ -107,7 +114,7 @@ namespace Eternia.Content.NPCs.Bosses
         private int Facing => NPC.spriteDirection == 1 ? 1 : -1;
 
         // An angle in facing space (0 straight ahead, negative up) as a world angle.
-        private float World(float facing) => (Facing == 1 ? facing : MathHelper.Pi - facing) + NPC.rotation;
+        private float World(float facing) => Facing == 1 ? facing : MathHelper.Pi - facing;
 
         // The facing-space angle from the shoulder toward a point.
         private float Toward(Vector2 at)
@@ -118,32 +125,30 @@ namespace Eternia.Content.NPCs.Bosses
 
         private bool Server => Main.netMode != NetmodeID.MultiplayerClient;
 
-        public override void FillPool(List<int> pool, int phase)
+        // Its phrases (D-079). Phase 1: the ground, the air and the place it stands. Phase 2 adds the ray and
+        // the Mirror. Phase 3 opens with the Dial and closes with the Starfall and its core bare.
+        private static readonly int[][] First =
         {
-            sinceStarfall++;
+            new[] { FormAction(Runes), FormAction(Orbs) },
+            new[] { FormAction(Blink), FormAction(Runes) },
+            new[] { FormAction(Orbs), FormAction(Blink) },
+        };
 
-            pool.Add(FormAction(Runes));
-            pool.Add(FormAction(Runes));
-            pool.Add(FormAction(Orbs));
-            pool.Add(FormAction(Orbs));
+        private static readonly int[][] Second =
+        {
+            new[] { FormAction(Ray), FormAction(Blink), FormAction(Runes) },
+            new[] { FormAction(Mirror), FormAction(Orbs) },
+            new[] { FormAction(Runes), FormAction(Orbs), FormAction(Ray) },
+        };
 
-            if (phase >= 2)
-            {
-                pool.Add(FormAction(Ray));
-                pool.Add(FormAction(Blink));
-            }
+        private static readonly int[][] Third =
+        {
+            new[] { FormAction(Dial), FormAction(Orbs) },
+            new[] { FormAction(Ray), FormAction(Mirror), FormAction(Runes) },
+            new[] { FormAction(Blink), FormAction(Starfall), PrototypeBoss.CoreVentAction },
+        };
 
-            if (phase >= 3)
-            {
-                pool.Add(PrototypeBoss.CoreVentAction);
-
-                if (sinceStarfall > 3)
-                {
-                    pool.Add(FormAction(Starfall));
-                    pool.Add(FormAction(Starfall));
-                }
-            }
-        }
+        protected override int[][] Score(int phase) => phase == 1 ? First : phase == 2 ? Second : Third;
 
         // It waits far and high, slowly: a Mage keeps its distance.
         public override bool Reposition(Player player, int phase, out Vector2 anchor, out float speed, out int hover)
@@ -157,7 +162,8 @@ namespace Eternia.Content.NPCs.Bosses
 
         // A ray, a strike of runes and the Starfall keep the side they began on.
         public override bool HoldsFacing =>
-            Boss.CurrentAction == FormAction(Starfall) ||
+            Resting || Boss.CurrentAction == FormAction(Starfall) || Boss.CurrentAction == FormAction(Dial) ||
+            (Boss.CurrentAction == FormAction(Mirror) && Boss.Step >= 2) ||
             ((Boss.CurrentAction == FormAction(Ray) || Boss.CurrentAction == FormAction(Runes)) && Boss.Step > 0);
 
         public override void Act(int attack, Player player)
@@ -169,6 +175,8 @@ namespace Eternia.Content.NPCs.Bosses
                 case Ray: DoRay(player); break;
                 case Blink: DoBlink(player); break;
                 case Starfall: DoStarfall(player); break;
+                case Mirror: DoMirror(player); break;
+                case Dial: DoDial(player); break;
                 default: Boss.Done(); break;
             }
         }
@@ -544,7 +552,6 @@ namespace Eternia.Content.NPCs.Bosses
                 case 0:
                     if (t == 1)
                     {
-                        sinceStarfall = 0;
                         SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.2f }, Boss.Core);
                     }
 
@@ -608,11 +615,336 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
+        // ---- the Mirror ------------------------------------------------------------------------------
+
+        private const int MirrorIn = 18;
+        private const int MirrorFirst = 20;       // the first one marks its line
+        private int MirrorEvery => Boss.Phase >= 3 ? 20 : 26;
+        private const int MirrorAim = 22;         // from the line to the throw
+        private static readonly Vector2[] Seats = { new Vector2(-370f, -96f), new Vector2(0f, -330f), new Vector2(370f, -96f) };
+
+        private void DoMirror(Player player)
+        {
+            int t = Boss.ActionTimer;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    NPC.velocity *= 0.85f;
+
+                    if (t == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item8 with { Pitch = -0.6f }, Boss.Core);
+                    }
+
+                    if (!Main.dedServ && t % 3 == 0)
+                    {
+                        ParticleBursts.Motes(Boss.Core + new Vector2(0f, 40f), Boss.Light, 4, 70f, 30);
+                    }
+
+                    if (t >= FadeOut)
+                    {
+                        if (Server)
+                        {
+                            mark = player.Center;
+                            seat = Main.rand.Next(3);
+                            NPC.Center += mark + Seats[seat] - Boss.Core;
+                            NPC.velocity = Vector2.Zero;
+                            NPC.netUpdate = true;
+                        }
+
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                    NPC.velocity = Vector2.Zero;
+
+                    if (!Main.dedServ && t % 2 == 0)
+                    {
+                        foreach (Vector2 at in Seats)
+                        {
+                            Vector2 from = mark + at + Main.rand.NextVector2CircularEdge(80f, 80f);
+                            ParticleSystem.Spawn(new PixelParticle(from, (mark + at - from) * 0.08f, Boss.Light, 14) { Drag = 1f });
+                        }
+                    }
+
+                    if (t >= Gone + 4)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item8 with { Pitch = -0.1f }, Boss.Core);
+                        Boss.Next(2);
+                    }
+
+                    break;
+
+                case 2:
+                    NPC.velocity = Vector2.Zero;
+
+                    for (int i = 0; i < 3; i++)
+                    {
+                        int marked = MirrorFirst + i * MirrorEvery;
+
+                        if (t == marked)
+                        {
+                            SoundEngine.PlaySound(SoundID.Item9 with { Pitch = 0.3f, Volume = 0.6f }, mark + Seats[i]);
+
+                            if (Server)
+                            {
+                                throwLine[i] = (player.Center - (mark + Seats[i])).ToRotation();
+                                Warn(mark + Seats[i], throwLine[i], 900f, MirrorAim);
+                            }
+                        }
+
+                        if (t == marked + MirrorAim)
+                        {
+                            Vector2 from = mark + Seats[i];
+                            SoundEngine.PlaySound(SoundID.Item43 with { Pitch = -0.3f }, from);
+
+                            if (!Main.dedServ)
+                            {
+                                ParticleBursts.Ring(from, Boss.Light, 6f, 60f, 14, 1);
+                            }
+
+                            if (Server)
+                            {
+                                foreach (float turn in new[] { -0.26f, 0f, 0.26f })
+                                {
+                                    Vector2 way = (throwLine[i] + turn).ToRotationVector2();
+                                    Projectile.NewProjectile(
+                                        NPC.GetSource_FromAI(), from + way * 40f, way * 8f,
+                                        ModContent.ProjectileType<PrototypeArcaneOrb>(),
+                                        PrototypeBoss.Damage((int)(OrbDamage * Boss.DamageScale)), 0f, Main.myPlayer, -1f, 0f, Boss.Colour);
+                                }
+                            }
+                        }
+                    }
+
+                    if (t >= MirrorFirst + 2 * MirrorEvery + MirrorAim + 14)
+                    {
+                        Boss.Next(3);
+                    }
+
+                    break;
+
+                default:
+                    NPC.velocity *= 0.9f;
+
+                    if (t >= 22)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // The seat this copy takes now stands on: how much of it shows (0 none), for the two that are light.
+        private float Reflection()
+        {
+            if (Boss.CurrentAction != FormAction(Mirror) || Boss.Dying)
+            {
+                return 0f;
+            }
+
+            int t = Boss.ActionTimer;
+            return Boss.Step == 2 ? MathHelper.Clamp(t / (float)MirrorIn, 0f, 1f) : Boss.Step == 3 ? 1f - MathHelper.Clamp(t / 12f, 0f, 1f) : 0f;
+        }
+
+        // ---- the Dial --------------------------------------------------------------------------------
+
+        private const int DialOpens = 46;
+        private const int DialBeat = 54;          // a step every nine tenths of a second
+        private const int DialBeats = 6;
+        private const int DialFuse = 50;
+        private const float DialLane = 128f;
+        private const int DialSide = 5;           // lanes each side of the middle one
+        private const float DialSize = 300f;
+        private const float DialHigh = 330f;      // its middle over the ground
+
+        private void DoDial(Player player)
+        {
+            int t = Boss.ActionTimer;
+            Vector2 middle = new Vector2(mark.X, mark.Y - DialHigh);
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    if (t == 1)
+                    {
+                        SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.3f }, Boss.Core);
+
+                        if (Server)
+                        {
+                            mark = new Vector2(player.Center.X, FindGround(player.Center.X, player.Center.Y - 32f));
+                            NPC.netUpdate = true;
+                        }
+                    }
+
+                    if (t > 1)
+                    {
+                        Boss.Move(middle, 14f * Boss.Speed, 0.6f);
+                    }
+
+                    if (t >= DialOpens)
+                    {
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                    // It hangs in the middle of its own clock, a little under the axle.
+                    NPC.velocity = (middle - Boss.Core) * 0.08f;
+                    int beat = t / DialBeat;
+
+                    if (t % DialBeat == 1 && beat < DialBeats)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item35 with { Pitch = beat % 2 == 0 ? -0.6f : -0.35f, Volume = 0.9f }, middle);
+
+                        if (Server)
+                        {
+                            // Every beat bursts in the gaps of the one before.
+                            float shift = beat % 2 == 0 ? 0f : DialLane / 2f;
+
+                            for (int i = -DialSide; i <= DialSide; i++)
+                            {
+                                float x = mark.X + i * DialLane + shift;
+                                float ground = FindGround(x, mark.Y - 220f);
+                                Projectile.NewProjectile(
+                                    NPC.GetSource_FromAI(), new Vector2(x, ground - 2f), Vector2.Zero,
+                                    ModContent.ProjectileType<PrototypeRuneTrap>(),
+                                    PrototypeBoss.Damage((int)(PillarDamage * Boss.DamageScale)), 0f, Main.myPlayer, DialFuse, 0f, Boss.Colour);
+                            }
+                        }
+                    }
+
+                    if (t >= DialBeat * DialBeats + DialFuse - 10)
+                    {
+                        Nova(0f);
+                        Boss.Next(2);
+                    }
+
+                    break;
+
+                default:
+                    NPC.velocity *= 0.9f;
+
+                    if (t >= 34)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        // How open the Dial is (0 to 1), and which way its hand points.
+        private float DialOpen(out float hand)
+        {
+            hand = -MathHelper.PiOver2;
+
+            if (Boss.CurrentAction != FormAction(Dial) || Boss.Dying)
+            {
+                return 0f;
+            }
+
+            int t = Boss.ActionTimer;
+
+            if (Boss.Step == 0)
+            {
+                return EaseOutQuad(MathHelper.Clamp((t - 4) / (float)(DialOpens - 6), 0f, 1f));
+            }
+
+            if (Boss.Step == 1)
+            {
+                // A sixth of a turn on each beat, in a jump that settles, like a clock's.
+                int beat = System.Math.Min(t / DialBeat, DialBeats);
+                float jump = MathHelper.Clamp((t % DialBeat) / 7f, 0f, 1f);
+                hand += (beat - 1 + EaseOut(jump)) * MathHelper.TwoPi / DialBeats;
+                return 1f;
+            }
+
+            return 1f - MathHelper.Clamp(t / 20f, 0f, 1f);
+        }
+
+        public override void DrawBehind(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity)
+        {
+            float open = DialOpen(out float hand);
+
+            if (open > 0.02f)
+            {
+                DrawDial(spriteBatch, screenPos, new Vector2(mark.X, mark.Y - DialHigh), DialSize * open, hand, open);
+            }
+
+            float shown = Reflection();
+
+            if (shown > 0f)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    if (i == seat)
+                    {
+                        continue;
+                    }
+
+                    // Light, not a body: it wavers.
+                    float waver = 0.42f + 0.1f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 9f + i * 2f);
+                    Vector2 offset = mark + Seats[i] - Boss.Core;
+                    bool turned = i == 1 ? false : (Seats[i].X < 0f) != (Facing == 1);
+                    Color ghost = Boss.Light * (waver * shown);
+                    ghost.A = 0;
+                    Rig.DrawEcho(offset, ghost, turned);
+                    DrawStaff(spriteBatch, screenPos, offset, turned, ghost, ghost);
+                    ShotFx.Halo(mark + Seats[i], Boss.Light, 1, 0.5f * shown);
+                }
+            }
+        }
+
+        private void DrawDial(SpriteBatch spriteBatch, Vector2 screenPos, Vector2 middle, float r, float hand, float open)
+        {
+            float spin = Main.GlobalTimeWrappedHourly * 0.25f;
+            Color pale = Color.Lerp(Boss.Light, Color.White, 0.45f);
+            Color rune = ShotFx.Light(pale);
+
+            LightRing(spriteBatch, screenPos, middle, r, r, Boss.Light, 0.75f * open, 2, 56);
+            LightRing(spriteBatch, screenPos, middle, r * 0.93f, r * 0.93f, Boss.Light, 0.4f * open, 1, 56);
+            LightRing(spriteBatch, screenPos, middle, r * 0.62f, r * 0.62f, Boss.Light, 0.5f * open, 1, 40);
+
+            // the hours
+            for (int k = 0; k < 24; k++)
+            {
+                Vector2 way = (MathHelper.TwoPi * k / 24f - MathHelper.PiOver2).ToRotationVector2();
+                bool hour = k % 4 == 0;
+                ShotFx.Arc(spriteBatch, middle + way * r * (hour ? 0.8f : 0.87f), middle + way * r * 0.93f, screenPos, rune, 0f, 0, (hour ? 0.9f : 0.45f) * open, hour ? 2 : 1);
+
+                if (hour)
+                {
+                    ShotFx.Flare(spriteBatch, middle + way * r * 0.74f, screenPos, rune, 3, open, true);
+                }
+            }
+
+            // two squares turning against each other inside
+            for (int q = 0; q < 2; q++)
+            {
+                for (int k = 0; k < 4; k++)
+                {
+                    float a = spin * (q == 0 ? 1f : -1f) + k * MathHelper.PiOver2 + q * MathHelper.PiOver4;
+                    ShotFx.Arc(spriteBatch, middle + a.ToRotationVector2() * r * 0.62f, middle + (a + MathHelper.PiOver2).ToRotationVector2() * r * 0.62f, screenPos, ShotFx.Light(Boss.Light), 0f, 0, 0.32f * open, 1);
+                }
+            }
+
+            // the hand
+            Vector2 point = hand.ToRotationVector2();
+            ShotFx.Arc(spriteBatch, middle, middle + point * r * 0.9f, screenPos, rune, 0f, 0, 0.85f * open, 3);
+            ShotFx.Flare(spriteBatch, middle + point * r * 0.9f, screenPos, rune, 5, open, true);
+        }
+
         // ==========================================================================================
         // Helpers
         // ==========================================================================================
 
-        // The orb on the staff flares: the cue that a spell is coming (every client).
+        // The star on the staff flares: the cue that a spell is coming (every client).
         private void Glint()
         {
             SoundEngine.PlaySound(SoundID.Item9 with { Pitch = 0.3f, Volume = 0.7f }, Boss.Core);
@@ -643,8 +975,17 @@ namespace Eternia.Content.NPCs.Bosses
         private const float RestArm = 70f;
         private const float RestWrist = -150f;
 
+        // How it holds itself (D-079). It has no legs: only its back, its head and its free hand, which follows
+        // the tome.
+        private static readonly PrototypeRig.Pose Raise = new PrototypeRig.Pose(-14f, -10f, 0f, 0f, 0f, 0f, 60f, 60f);
+        private static readonly PrototypeRig.Pose Strikes = new PrototypeRig.Pose(24f, 10f, 0f, 0f, 0f, 0f, 60f, 60f);
+        private static readonly PrototypeRig.Pose Aims = new PrototypeRig.Pose(10f, -6f, 0f, 0f, 0f, 0f, 60f, 60f);
+        private static readonly PrototypeRig.Pose Folds = new PrototypeRig.Pose(26f, 30f, 0f, 0f, 0f, 0f, 60f, 60f);
+        private static readonly PrototypeRig.Pose Heaven = new PrototypeRig.Pose(-18f, -26f, 0f, 0f, 0f, 0f, 60f, 60f);
+
         public override void Update()
         {
+            bool shared = SharedPose();
             float tArm = D(RestArm + 3f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 1.6f));
             float tWrist = D(RestWrist);
             Vector2 tTome = TomeRest;
@@ -658,15 +999,18 @@ namespace Eternia.Content.NPCs.Bosses
             int step = Boss.Step;
             int action = Boss.CurrentAction;
 
-            if (Boss.Dying)
+            if (shared)
             {
-                tArm = D(100f);
-                tWrist = D(-170f);
-                tTome = TomeRest + new Vector2(0f, 30f);
-                tGlow = 0f;
+                // Dying, changing phase or in its breather: the tome shut and low, the staff hanging.
+                tArm = D(Bound ? -62f : 60f);
+                tWrist = D(Bound ? 152f + 6f * (float)System.Math.Sin(t * 0.09f) : -120f);
+                tTome = TomeRest + new Vector2(8f, Boss.Turning ? -40f : 66f);
+                tScale = Boss.Turning ? 1.2f : 0.85f;
+                tGlow = Boss.Turning ? 1f : 0f;
             }
             else if (action == 0)
             {
+                Rig.Take(Heaven, 0.08f);
                 // The intro: it raises the staff at whoever woke it, the tome opening.
                 tArm = D(-20f);
                 tWrist = D(-60f);
@@ -675,6 +1019,7 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == PrototypeBoss.CoreVentAction)
             {
                 // The staff held up while the core opens, the tome lowered and closing.
+                Rig.Take(PrototypeRig.Open);
                 tArm = D(-40f);
                 tWrist = D(-50f);
                 tTome = TomeRest + new Vector2(6f, 26f);
@@ -684,6 +1029,7 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == FormAction(Runes))
             {
                 tGlow = 0.9f;
+                Rig.Take(step == 0 ? Raise : step == 1 ? Strikes : Aims, step == 1 ? 0.35f : 0.14f);
 
                 if (step == 0)
                 {
@@ -704,6 +1050,7 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == FormAction(Orbs))
             {
                 // The tome rises over its head and opens; the staff is raised to it.
+                Rig.Take(Heaven);
                 tArm = D(-55f);
                 tWrist = D(-35f);
                 tTome = new Vector2(-30f, -130f);
@@ -713,6 +1060,8 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == FormAction(Ray))
             {
                 tGlow = 0.6f;
+                Rig.Take(step <= 3 ? Aims : Rig.Rest);
+                Rig.Shake = step == 1 ? 0.8f : step is 2 or 3 ? 1.6f : 0f;
 
                 switch (step)
                 {
@@ -729,8 +1078,9 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Blink))
             {
-                tArm = D(-30f);
-                tWrist = D(-60f);
+                Rig.Take(step <= 1 ? Folds : step == 2 ? PrototypeRig.Open : Rig.Rest, step == 2 ? 0.3f : 0.14f);
+                tArm = step <= 1 ? D(20f) : D(-30f);
+                tWrist = step <= 1 ? D(-110f) : D(-60f);
                 tGlow = 0.8f;
 
                 switch (step)
@@ -750,11 +1100,44 @@ namespace Eternia.Content.NPCs.Bosses
             else if (action == FormAction(Starfall))
             {
                 // It rises with the tome held open over its head, the staff raised high.
+                Rig.Take(Heaven);
                 tArm = D(-75f);
                 tWrist = D(-15f);
-                tTome = new Vector2(0f, -160f);
+                tTome = new Vector2(-34f, -150f);
                 tScale = step == 0 ? 1.4f : 1f;
                 tGlow = 1f;
+            }
+            else if (action == FormAction(Mirror))
+            {
+                Rig.Take(step <= 1 ? Folds : step == 2 ? Aims : Rig.Rest, step == 2 ? 0.3f : 0.14f);
+                tArm = step <= 1 ? D(20f) : D(-12f);
+                tWrist = step <= 1 ? D(-110f) : D(-8f);
+                tGlow = 0.8f;
+                alpha = step == 0 ? (int)MathHelper.Lerp(0f, 245f, MathHelper.Clamp(t / (float)FadeOut, 0f, 1f))
+                    : step == 1 ? 245 : step == 2 ? (int)MathHelper.Lerp(245f, 0f, MathHelper.Clamp(t / (float)MirrorIn, 0f, 1f)) : 0;
+
+                if (step == 1 || (step == 0 && t > FadeOut - 6) || (step == 2 && t < 6))
+                {
+                    NPC.dontTakeDamage = true;
+                    NPC.damage = 0;
+                }
+            }
+            else if (action == FormAction(Dial))
+            {
+                // Its staff keeps the time: down on every beat.
+                Rig.Take(step == 2 ? Rig.Rest : Heaven);
+                float since = step == 1 ? t % DialBeat : 30f;
+                float knock = MathHelper.Clamp(1f - since / 12f, 0f, 1f);
+                tArm = D(-70f + 62f * knock);
+                tWrist = D(-20f + 14f * knock);
+                tTome = new Vector2(-40f, -140f);
+                tScale = 1.35f;
+                tGlow = 1f;
+                snap = step == 1 && since < 12f;
+            }
+            else
+            {
+                Rig.Take(Rig.Rest, 0.1f);
             }
 
             NPC.alpha = alpha;
@@ -775,6 +1158,16 @@ namespace Eternia.Content.NPCs.Bosses
             tomeScale = MathHelper.Lerp(tomeScale, tScale, 0.15f);
             tomeGlow = MathHelper.Lerp(tomeGlow, tGlow, 0.1f);
             pages += tomeGlow > 0.5f ? 1f : 0.2f;
+
+            // The staff in its hand (its chains or the shared pose may have the hand), the other under the tome.
+            if (!shared || (Resting && !Bound))
+            {
+                Rig.HandAngle = World(arm);
+                Rig.HandOut = ArmLength;
+                Vector2 under = TomeWorld() + new Vector2(0f, 34f * tomeScale) - Rig.RearShoulder;
+                Rig.FreeAngle = under.ToRotation();
+                Rig.FreeOut = MathHelper.Clamp(under.Length() - 34f, 40f, 78f);
+            }
 
             // Its open tome sheds motes while it casts.
             if (!Main.dedServ && tomeGlow > 0.7f && Main.rand.NextBool(4))
@@ -933,19 +1326,13 @@ namespace Eternia.Content.NPCs.Bosses
         // Geometry
         // ==========================================================================================
 
-        // A point of its body in facing space, from the soul, bobbing with its idle frame and tilting
-        // with its body.
-        private Vector2 Body(Vector2 at)
-        {
-            int frame = NPC.frame.Height > 0 ? NPC.frame.Y / NPC.frame.Height : 0;
-            float bob = frame == 1 ? 2f : frame == 3 ? -2f : 0f;
-            Vector2 local = Boss.Core - NPC.Center + new Vector2(0f, -6f) + new Vector2(Facing * at.X, at.Y + bob);
-            return NPC.Center + local.RotatedBy(NPC.rotation);
-        }
+        // A point in facing space, from the soul.
+        private Vector2 Body(Vector2 at) => Rig.Soul + new Vector2(Facing * at.X, at.Y);
 
-        private Vector2 ShoulderWorld() => Body(Shoulder);
+        // Where the shoulder and the fist are: the skeleton's.
+        private Vector2 ShoulderWorld() => Rig.Front;
 
-        private Vector2 HandWorld() => ShoulderWorld() + World(arm).ToRotationVector2() * ArmLength;
+        private Vector2 HandWorld() => Rig.Hand;
 
         private Vector2 OrbWorld() => HandWorld() + World(arm + wrist).ToRotationVector2() * OrbAt;
 
@@ -971,7 +1358,7 @@ namespace Eternia.Content.NPCs.Bosses
         public override bool BreakApart(Vector2 soul)
         {
             Color iron = new Color(122, 108, 148);
-            Vector2 wristAt = Body(Wrist);
+            Vector2 wristAt = Rig.FreeWrist;
             Vector2 tomeAt = TomeWorld();
 
             for (int i = 0; i <= 6; i++)
@@ -992,8 +1379,6 @@ namespace Eternia.Content.NPCs.Bosses
             return true;
         }
 
-        private static Asset<Texture2D> armAsset;
-        private static Asset<Texture2D> armGlowAsset;
         private static Asset<Texture2D> staffAsset;
         private static Asset<Texture2D> staffGlowAsset;
         private static Asset<Texture2D> tomeAsset;
@@ -1010,57 +1395,71 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, int dying)
         {
-            // While it dies its staff and tome burn away with it.
-            if (dying >= 0)
-            {
-                opacity *= 1f - MathHelper.Clamp((dying - 30) / 50f, 0f, 1f);
+            // While it dies its staff and its tome fall from it and burn away.
+            float dropped = dying > 12 ? 0.22f * (dying - 12) * (dying - 12) : 0f;
+            float held = dying < 0 ? opacity : opacity * (1f - MathHelper.Clamp((dying - 24) / 30f, 0f, 1f));
+            bool holding = dying < PrototypeBoss.RigHolds;
 
-                if (opacity <= 0f)
-                {
-                    return;
-                }
+            if (dying >= 0 && held <= 0f && !holding)
+            {
+                return;
             }
 
             bool broken = Boss.Phase >= 3;
             float pulse = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-            float power = (0.55f + 0.45f * Boss.Glow) * pulse * opacity;
+            float power = (0.55f + 0.45f * Boss.Glow) * pulse * held;
 
-            DrawChain(spriteBatch, screenPos, tint, opacity, broken);
-            DrawTome(spriteBatch, screenPos, tint, opacity, power, broken);
+            if (dying < 0)
+            {
+                DrawChain(spriteBatch, screenPos, tint, held, broken);
+            }
 
-            Texture2D armTex = Load(ref armAsset, Here + "Prototype01_MageArm");
-            Texture2D armGlow = Load(ref armGlowAsset, Here + "Prototype01_MageArm_Glow");
+            DrawTome(spriteBatch, screenPos - new Vector2(0f, dropped), tint, held, power, broken);
+
+            if (holding)
+            {
+                Rig.DrawFrontArm();
+            }
+
+            float staffPower = power * (0.7f + 0.5f * tomeGlow + (burning ? 0.6f : 0f));
+            DrawStaff(spriteBatch, screenPos, new Vector2(0f, dropped), false, tint * held, Glow(0.75f * staffPower));
+
+            if (holding)
+            {
+                Rig.DrawGrip();
+            }
+
+            Lighting.AddLight(OrbWorld(), Boss.Light.ToVector3() * (0.5f + 0.4f * tomeGlow) * held);
+        }
+
+        // Its staff, 'offset' away from its hand; turned: seen in a mirror (one of the copies).
+        private void DrawStaff(SpriteBatch spriteBatch, Vector2 screenPos, Vector2 offset, bool turned, Color colour, Color light)
+        {
             Texture2D staffTex = Load(ref staffAsset, Here + "Prototype01_MageStaff");
             Texture2D staffGlow = Load(ref staffGlowAsset, Here + "Prototype01_MageStaff_Glow");
+            Rectangle src = new Rectangle(0, (Boss.Phase >= 3 ? 1 : 0) * staffTex.Height / 2, staffTex.Width, staffTex.Height / 2);
+            Vector2 hand = HandWorld();
+            float angle = World(arm + wrist);
 
-            int frame = broken ? 1 : 0;
-            Rectangle armSrc = new Rectangle(0, frame * armTex.Height / 2, armTex.Width, armTex.Height / 2);
-            Rectangle staffSrc = new Rectangle(0, frame * staffTex.Height / 2, staffTex.Width, staffTex.Height / 2);
+            if (turned)
+            {
+                hand.X = 2f * Boss.Core.X - hand.X;
+                angle = MathHelper.Pi - angle;
+            }
 
-            // Facing left the pieces are turned past the vertical: flipped top to bottom, their top
-            // stays on top (each pivot sits on the middle row, so the flip keeps it).
-            SpriteEffects fx = Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
-
-            Vector2 shoulder = ShoulderWorld() - screenPos;
-            Vector2 hand = HandWorld() - screenPos;
-            float armAngle = World(arm);
-            float staffAngle = World(arm + wrist);
-            float staffPower = power * (0.7f + 0.5f * tomeGlow + (burning ? 0.6f : 0f));
-
-            spriteBatch.Draw(staffTex, hand, staffSrc, tint * opacity, staffAngle, StaffPivot, 1f, fx, 0f);
-            spriteBatch.Draw(armTex, shoulder, armSrc, tint * opacity, armAngle, ArmPivot, 1f, fx, 0f);
+            // Pointing left it is turned past the vertical: flipped top to bottom, its top stays on top (the
+            // pivot sits on the middle row, so the flip keeps it).
+            SpriteEffects fx = (Facing == 1) != turned ? SpriteEffects.None : SpriteEffects.FlipVertically;
+            hand += offset - screenPos;
+            spriteBatch.Draw(staffTex, hand, src, colour, angle, StaffPivot, 1f, fx, 0f);
 
             for (int i = 0; i < 4; i++)
             {
                 Vector2 step = i == 0 ? new Vector2(2f, 0f) : i == 1 ? new Vector2(-2f, 0f) : i == 2 ? new Vector2(0f, 2f) : new Vector2(0f, -2f);
-                spriteBatch.Draw(staffGlow, hand + step, staffSrc, Glow(0.25f * staffPower), staffAngle, StaffPivot, 1f, fx, 0f);
-                spriteBatch.Draw(armGlow, shoulder + step, armSrc, Glow(0.25f * power), armAngle, ArmPivot, 1f, fx, 0f);
+                spriteBatch.Draw(staffGlow, hand + step, src, light * 0.33f, angle, StaffPivot, 1f, fx, 0f);
             }
 
-            spriteBatch.Draw(staffGlow, hand, staffSrc, Glow(0.7f * staffPower), staffAngle, StaffPivot, 1f, fx, 0f);
-            spriteBatch.Draw(armGlow, shoulder, armSrc, Glow(0.7f * power), armAngle, ArmPivot, 1f, fx, 0f);
-
-            Lighting.AddLight(OrbWorld(), Boss.Light.ToVector3() * (0.5f + 0.4f * tomeGlow) * opacity);
+            spriteBatch.Draw(staffGlow, hand, src, light, angle, StaffPivot, 1f, fx, 0f);
         }
 
         private void DrawTome(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, float power, bool broken)
@@ -1068,8 +1467,8 @@ namespace Eternia.Content.NPCs.Bosses
             Texture2D tex = Load(ref tomeAsset, Here + "Prototype01_MageTome");
             Texture2D glow = Load(ref tomeGlowAsset, Here + "Prototype01_MageTome_Glow");
 
-            int frameHeight = tex.Height / 8;
-            int page = ((int)(pages / 6f) % 4) + (broken ? 4 : 0);
+            int frameHeight = tex.Height / (2 * TomePages);
+            int page = ((int)(pages / 6f) % TomePages) + (broken ? TomePages : 0);
             Rectangle src = new Rectangle(0, page * frameHeight, tex.Width, frameHeight);
             Vector2 at = TomeWorld() - screenPos;
             float lit = power * (0.5f + 0.9f * tomeGlow);
@@ -1093,16 +1492,11 @@ namespace Eternia.Content.NPCs.Bosses
         {
             Texture2D link = Load(ref linkAsset, "ETERNIA/Content/Projectiles/Bosses/PrototypeChainLash");
             Vector2 origin = link.Size() / 2f;
-            Vector2 from = Body(Wrist);
+            Vector2 from = Rig.FreeWrist;
 
+            // Broken, what is left of it hangs from the wrist: the skeleton draws that.
             if (broken)
             {
-                for (int i = 0; i < 3; i++)
-                {
-                    Vector2 at = from + new Vector2(0f, 6f + i * 11f) - screenPos;
-                    spriteBatch.Draw(link, at, null, tint * opacity, 0f, origin, new Vector2(i % 2 == 1 ? 0.4f : 1f, 0.8f), SpriteEffects.None, 0f);
-                }
-
                 return;
             }
 
@@ -1139,11 +1533,16 @@ namespace Eternia.Content.NPCs.Bosses
         public override void Send(BinaryWriter writer)
         {
             writer.Write(aim);
+            writer.Write(mark.X);
+            writer.Write(mark.Y);
+            writer.Write((byte)seat);
         }
 
         public override void Receive(BinaryReader reader)
         {
             aim = reader.ReadSingle();
+            mark = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+            seat = reader.ReadByte() % 3;
         }
     }
 }

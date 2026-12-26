@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 
 using Microsoft.Xna.Framework;
@@ -35,16 +34,21 @@ namespace Eternia.Content.NPCs.Bosses
     //   * the shared CORE VENT (phase 3), the sword planted in the ground while the core opens.
     //   * EXECUTION (phase 3): it rises, its sword grows and burns, two lines mark an X across the
     //     screen, and it cuts the X.
+    //   * HURL (phase 2+, D-079): it throws the sword at the end of the chain on its fist, spinning, down
+    //     a marked line, and pulls it back through you.
+    //   * THE COURT OF SWORDS (phase 3, D-079): it holds the sword up and six more hang in the air in a
+    //     ring round you, points in. One after another they cross the ring while it goes on fighting.
     //
-    // THE SWORD ARM is drawn here, not in the body sheet: its own arm (pauldron to fist) and its own
-    // blade (tools/gen_bosses.ps1, "Prototype01_WarriorArm" and "_WarriorBlade"), turned from the
-    // shoulder and the wrist by the pose below, so a cut is a real cut and not a still drawing with a
-    // shot on top. The pose is worked out on every machine from the synced action, step and timer;
-    // PrototypeBladeStrike hurts along the blade while a cut is live.
+    // ITS BODY is a skeleton of pieces (PrototypeRig, D-079) that leans, coils, lunges, kneels and turns
+    // over with every blow. This class says where the sword is (arm, wrist, reach); the arm reaches for it.
+    // Its blade is its own sheet (tools/gen_prototype.js, "Prototype01_WarriorBlade"), so a cut is a real
+    // cut and not a still drawing with a shot on top. The pose is worked out on every machine from the
+    // synced action, step and timer; PrototypeBladeStrike hurts along the blade while a cut is live.
     public class PrototypeWarriorForm : PrototypeForm
     {
         public PrototypeWarriorForm(PrototypeBoss boss) : base(boss)
         {
+            Rig = new PrototypeRig(boss, Sheet, new PrototypeRig.Pose(4f, 0f, -26f, 14f, -4f, 34f, 24f, -6f, 6f, -34f));
         }
 
         public override string Sheet => "Prototype01_Warrior";
@@ -54,6 +58,8 @@ namespace Eternia.Content.NPCs.Bosses
         public const int Slam = 2;
         public const int Whirlwind = 3;
         public const int Execution = 4;
+        public const int Hurl = 5;
+        public const int Court = 6;
 
         // Damage before the boss's own scale (01: 0.75) and the Expert / Master step. The shared
         // fight's shots sit between 22 and 30.
@@ -61,27 +67,25 @@ namespace Eternia.Content.NPCs.Bosses
         private const int WaveDamage = 18;
         private const int RuptureDamage = 24;
         private const int RiftDamage = 36;
+        private const int CourtDamage = 22;
 
-        // --- The sword arm's geometry (texture px; tools/gen_bosses.ps1 draws to these) --------
+        // --- The sword arm's geometry (texture px; tools/prototype/warrior.js draws to these) --------
         // The shoulder it turns from, from the soul (Core + (0,-6)), on the side it faces.
-        private static readonly Vector2 Shoulder = new Vector2(34f, -8f);
-        public const float ArmLength = 68f;      // shoulder to fist
+        private static readonly Vector2 Shoulder = PrototypeRig.FrontAt;
+        public const float ArmLength = 68f;      // shoulder to fist, the elbow a little bent
         public const float GripToTip = 180f;     // the blade, from the fist to its point
         private const float GuardAt = 24f;       // where the edge begins, past the crossguard
         private const float EdgeWidth = 30f;     // how wide a cut hurts
 
-        // The pivots in the arm and blade textures (both vertically centred, so a flip keeps them).
-        public static readonly Vector2 ArmPivot = new Vector2(14f, 20f);
-        public static readonly Vector2 BladePivot = new Vector2(10f, 24f);
+        // The grip in the blade's sheet (vertically centred, so a flip keeps it).
+        public static readonly Vector2 BladePivot = new Vector2(38f, 44f);
 
         // --- Synced: what an attack locked in (SendExtraAI) -------------------------------------
         private float aim;        // the thrust's angle, in facing space (0 forward, negative up)
         private float slamX;      // where the slam lands
         private float groundY;    // and the ground there
         private Vector2 mark;     // the Execution's X
-
-        // Server only: attacks picked since the last Execution.
-        private int sinceExecution = 3;
+        private int spinSide = 1; // the way it faced as it began to spin
 
         // --- The pose, on every machine (visual) -------------------------------------------------
         private float arm = MathHelper.ToRadians(75f);   // the arm's angle in facing space
@@ -89,6 +93,12 @@ namespace Eternia.Content.NPCs.Bosses
         private float reach;                            // the shoulder pushed along the arm
         private float bladeScale = 1f;
         private bool live;
+        private float roll;                             // the body turned over (the slam's somersault)
+
+        // The sword out of its hand (Hurl): its middle, the way it points, and whether it is out.
+        private bool hurled;
+        private Vector2 swordAt;
+        private float swordTurn;
 
         // Its entrance's sword (D-071): while it stands buried, the ground it is buried in (what is
         // under it is not drawn), from the ground where it fell (kept by ArrivalEffects).
@@ -104,7 +114,7 @@ namespace Eternia.Content.NPCs.Bosses
         private int Facing => NPC.spriteDirection == 1 ? 1 : -1;
 
         // An angle in facing space (0 straight ahead, negative up) as a world angle.
-        private float World(float facing) => (Facing == 1 ? facing : MathHelper.Pi - facing) + NPC.rotation;
+        private float World(float facing) => (Facing == 1 ? facing : MathHelper.Pi - facing) + roll;
 
         // The facing-space angle from the shoulder toward a point.
         private float Toward(Vector2 at)
@@ -113,31 +123,30 @@ namespace Eternia.Content.NPCs.Bosses
             return (float)System.Math.Atan2(d.Y, d.X * Facing);
         }
 
-        public override void FillPool(List<int> pool, int phase)
+        // Its phrases. Phase 1 teaches the three blows, two at a time; phase 2 strings them and throws the
+        // sword; phase 3 opens with the Court and closes with the Execution.
+        private static readonly int[][] First =
         {
-            sinceExecution++;
+            new[] { FormAction(Cleave), FormAction(Thrust) },
+            new[] { FormAction(Slam), FormAction(Cleave) },
+            new[] { FormAction(Thrust), FormAction(Slam) },
+        };
 
-            pool.Add(FormAction(Cleave));
-            pool.Add(FormAction(Cleave));
-            pool.Add(FormAction(Thrust));
-            pool.Add(FormAction(Slam));
+        private static readonly int[][] Second =
+        {
+            new[] { FormAction(Cleave), FormAction(Hurl), FormAction(Thrust) },
+            new[] { FormAction(Slam), FormAction(Whirlwind) },
+            new[] { FormAction(Thrust), FormAction(Cleave), FormAction(Hurl) },
+        };
 
-            if (phase >= 2)
-            {
-                pool.Add(FormAction(Whirlwind));
-            }
+        private static readonly int[][] Third =
+        {
+            new[] { FormAction(Court), FormAction(Thrust), FormAction(Cleave) },
+            new[] { FormAction(Slam), FormAction(Whirlwind), FormAction(Hurl) },
+            new[] { FormAction(Execution), PrototypeBoss.CoreVentAction },
+        };
 
-            if (phase >= 3)
-            {
-                pool.Add(PrototypeBoss.CoreVentAction);
-
-                if (sinceExecution > 3)
-                {
-                    pool.Add(FormAction(Execution));
-                    pool.Add(FormAction(Execution));
-                }
-            }
-        }
+        protected override int[][] Score(int phase) => phase == 1 ? First : phase == 2 ? Second : Third;
 
         // It waits close and briefly: a Warrior does not keep its distance.
         public override bool Reposition(Player player, int phase, out Vector2 anchor, out float speed, out int hover)
@@ -149,10 +158,15 @@ namespace Eternia.Content.NPCs.Bosses
             return true;
         }
 
+        // The thrust flies flat, its legs behind it; the slam lands by its own rule.
+        public override float Stance =>
+            Boss.CurrentAction == FormAction(Thrust) && Boss.Step == 2 ? 104f :
+            Boss.CurrentAction == FormAction(Slam) && Boss.Step is 2 or 3 ? FeetBelowCore - 4f : base.Stance;
+
         // A cut keeps the hand it started with: only the approach of each attack may turn round.
         public override bool HoldsFacing =>
             Boss.CurrentAction >= PrototypeBoss.FormActionBase &&
-            (Boss.Step > 0 || Boss.CurrentAction == FormAction(Execution));
+            (Boss.Step > 0 || Boss.CurrentAction == FormAction(Execution) || Resting);
 
         private bool Server => Main.netMode != NetmodeID.MultiplayerClient;
 
@@ -165,6 +179,8 @@ namespace Eternia.Content.NPCs.Bosses
                 case Slam: DoSlam(player); break;
                 case Whirlwind: DoWhirlwind(player); break;
                 case Execution: DoExecution(player); break;
+                case Hurl: DoHurl(player); break;
+                case Court: DoCourt(player); break;
                 default: Boss.Done(); break;
             }
         }
@@ -297,7 +313,7 @@ namespace Eternia.Content.NPCs.Bosses
 
                     if (t > (Boss.Phase == 3 ? 22 : 30) || (System.Math.Abs(Boss.Core.Y - player.Center.Y) < 30f && t > 14))
                     {
-                        aim = MathHelper.Clamp(Toward(player.Center), D(-25f), D(25f));
+                        aim = MathHelper.Clamp(Toward(player.Center), D(-32f), D(32f));
                         NPC.velocity *= 0.3f;
 
                         if (Server)
@@ -364,8 +380,11 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
-        // How far its feet hang below the core (the body sheet: feet 113 layout units under the soul).
-        private const float FeetBelowCore = 220f;
+        // How far below the core its front foot is as it lands, on one knee (PrototypeRig.Kneel).
+        private const float FeetBelowCore = 166f;
+
+        // The somersault of the fall takes this long.
+        private const int Tumble = 15;
 
         private void DoSlam(Player player)
         {
@@ -500,6 +519,11 @@ namespace Eternia.Content.NPCs.Bosses
                 case 1:
                     Boss.Move(player.Center, 5f * Boss.Speed, 0.2f);
 
+                    if (t == 1)
+                    {
+                        spinSide = Facing;
+                    }
+
                     if (t % 21 == 0)   // once a turn
                     {
                         SoundEngine.PlaySound(SoundID.Item71 with { Pitch = -0.2f, Volume = 0.6f }, Boss.Core);
@@ -551,7 +575,6 @@ namespace Eternia.Content.NPCs.Bosses
                     // The first tick of an action reads 1 (the boss counts it up the tick it is picked).
                     if (t == 1)
                     {
-                        sinceExecution = 0;
                         SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.3f }, Boss.Core);
                     }
 
@@ -631,6 +654,135 @@ namespace Eternia.Content.NPCs.Bosses
             }
         }
 
+        // The sword's flight in the Hurl: how far it goes, out, turning on the spot, and back.
+        private const float HurlReach = 560f;
+        private const int HurlOut = 30;
+        private const int HurlTurns = 12;
+        private const int HurlBack = 24;
+
+        private void DoHurl(Player player)
+        {
+            int t = Boss.ActionTimer;
+            int windUp = Boss.Phase == 3 ? 24 : 30;
+
+            switch (Boss.Step)
+            {
+                case 0:
+                    float side = Boss.Core.X < player.Center.X ? -1f : 1f;
+                    Boss.Move(player.Center + new Vector2(side * 380f, -70f), 10f * Boss.Speed, 0.4f);
+
+                    if (t == 10)
+                    {
+                        // The throw is aimed now: the line stays where it is.
+                        aim = MathHelper.Clamp(Toward(player.Center), D(-70f), D(70f));
+
+                        if (Server)
+                        {
+                            Warn(Rig.Front, World(aim), HurlReach + 120f, windUp - 10);
+                            NPC.netUpdate = true;
+                        }
+
+                        Glint();
+                    }
+
+                    if (t > 10)
+                    {
+                        NPC.velocity *= 0.86f;
+                    }
+
+                    if (t >= windUp)
+                    {
+                        mark = Rig.Front + World(aim).ToRotationVector2() * HurlReach;
+                        NPC.velocity = -World(aim).ToRotationVector2() * 3f;
+                        StartCut(HurlOut + HurlTurns + HurlBack, 0f);
+                        Boss.Next(1);
+                    }
+
+                    break;
+
+                case 1:
+                    NPC.velocity *= 0.9f;
+
+                    if (t % 9 == 0)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item71 with { Pitch = -0.1f, Volume = 0.55f }, swordAt);
+                    }
+
+                    if (t == HurlOut + HurlTurns)
+                    {
+                        // The chain goes taut: it pulls.
+                        SoundEngine.PlaySound(SoundID.Unlock with { Pitch = -0.3f }, Boss.Core);
+                        NPC.velocity = World(aim).ToRotationVector2() * -5f;
+                    }
+
+                    if (t >= HurlOut + HurlTurns + HurlBack)
+                    {
+                        SoundEngine.PlaySound(SoundID.Item37 with { Pitch = -0.3f, Volume = 0.8f }, Boss.Core);
+
+                        if (!Main.dedServ)
+                        {
+                            ParticleBursts.Sparks(HandWorld(), Boss.Light, 14, 6f, 20);
+                        }
+
+                        Boss.Next(2);
+                    }
+
+                    break;
+
+                default:
+                    NPC.velocity *= 0.9f;
+
+                    if (t >= 16)
+                    {
+                        Boss.Done();
+                    }
+
+                    break;
+            }
+        }
+
+        public const int CourtSwords = 6;
+        public const int CourtBeat = 34;          // between one sword of the ring and the next
+
+        private void DoCourt(Player player)
+        {
+            int t = Boss.ActionTimer;
+            Boss.Move(player.Center + new Vector2(0f, -330f), 10f * Boss.Speed, 0.4f);
+
+            if (t == 1)
+            {
+                SoundEngine.PlaySound(SoundID.Roar with { Pitch = -0.4f }, Boss.Core);
+            }
+
+            if (t == 26)
+            {
+                if (Server)
+                {
+                    for (int i = 0; i < CourtSwords; i++)
+                    {
+                        Projectile.NewProjectile(
+                            NPC.GetSource_FromAI(), player.Center, Vector2.Zero,
+                            ModContent.ProjectileType<PrototypeCourtSword>(),
+                            PrototypeBoss.Damage((int)(CourtDamage * Boss.DamageScale)), 4f, Main.myPlayer, i, NPC.whoAmI, Boss.Colour);
+                    }
+                }
+
+                SoundEngine.PlaySound(SoundID.Item113 with { Pitch = -0.5f }, Boss.Core);
+
+                if (!Main.dedServ && TipWorld(out Vector2 tip))
+                {
+                    ParticleBursts.Ring(tip, SoulColour, 10f, 240f, 26, 2);
+                    ParticleBursts.Sparks(tip, SoulColour, 24, 9f, 28);
+                    Main.instance.CameraModifiers.Add(new PunchCameraModifier(Boss.Core, Vector2.UnitY, 8f, 6f, 20, 1800f, "PrototypeCourt"));
+                }
+            }
+
+            if (t >= 62)
+            {
+                Boss.Done();
+            }
+        }
+
         // ==========================================================================================
         // Helpers
         // ==========================================================================================
@@ -701,7 +853,10 @@ namespace Eternia.Content.NPCs.Bosses
             bool snap = false;
             bool exact = false;
             live = false;
+            hurled = false;
+            roll = 0f;
             bladeGround = float.NaN;
+            bool shared = SharedPose();
 
             int t = Boss.ActionTimer;
             int step = Boss.Step;
@@ -711,10 +866,11 @@ namespace Eternia.Content.NPCs.Bosses
             tArm = D(RestArm + sway);
             tWrist = D(RestWrist);
 
-            if (Boss.Dying)
+            if (shared)
             {
-                tArm = D(105f);
-                tWrist = D(20f);
+                // Dying, changing phase, hung by its chains or doubled over: the sword hangs from its hand.
+                tArm = Boss.Turning ? D(-60f) : D(70f);
+                tWrist = Boss.Turning ? D(-20f) : Bound ? D(18f) : D(14f);
             }
             else if (action == 0)
             {
@@ -728,6 +884,9 @@ namespace Eternia.Content.NPCs.Bosses
                 // and the blade shrinks back to its own size. Exact poses: the hand must stay on
                 // the hilt.
                 int arriving = Boss.Arriving ? t - RitualTicks : int.MaxValue;
+
+                Rig.Take(arriving < BodyLands ? Falling : arriving < PulledOut ? Standing : PrototypeRig.Rear, arriving < BodyLands ? 1f : 0.2f);
+                Rig.Rigid = arriving < PulledOut;
 
                 if (arriving < PulledOut)
                 {
@@ -761,12 +920,16 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == PrototypeBoss.CoreVentAction)
             {
-                // The sword planted in the ground while the core opens.
-                tArm = D(82f);
-                tWrist = D(8f);
+                // On one knee, the sword planted in the ground while the core opens.
+                Rig.Take(PrototypeRig.Kneel);
+                tArm = D(28f);
+                tWrist = D(58f);
             }
             else if (action == FormAction(Cleave))
             {
+                Rig.Take(step == 1 || step == 4 ? PrototypeRig.Rear : step == 2 || (step == 5 && t >= 8) ? PrototypeRig.Lunge
+                    : step == 3 || step == 5 ? PrototypeRig.Coil : Rig.Rest, step == 2 || step == 4 || step == 5 ? 0.45f : 0.16f);
+
                 switch (step)
                 {
                     case 0: tArm = D(55f); tWrist = D(-30f); break;
@@ -774,6 +937,7 @@ namespace Eternia.Content.NPCs.Bosses
                         float k = MathHelper.Clamp(t / (float)WindUp, 0f, 1f);
                         tArm = MathHelper.Lerp(D(55f), D(-150f), EaseOut(k));
                         tWrist = MathHelper.Lerp(D(-30f), D(-40f), k);
+                        tReach = -14f * k;
                         break;
                     case 2:
                         k = MathHelper.Clamp(t / (float)Swing, 0f, 1f);
@@ -791,18 +955,21 @@ namespace Eternia.Content.NPCs.Bosses
                     case 5:
                         tArm = aim;
                         tWrist = 0f;
-                        tReach = t < 8 ? -10f : 14f;
+                        tReach = t < 8 ? -42f : 15f;
                         live = t >= 8 && t < 24;
                         break;
                 }
             }
             else if (action == FormAction(Thrust))
             {
+                Rig.Take(step == 1 ? PrototypeRig.Coil : step == 2 ? PrototypeRig.Lunge : step == 3 ? PrototypeRig.Rear : Rig.Rest,
+                    step == 2 || step == 3 ? 0.45f : 0.16f);
+
                 switch (step)
                 {
-                    case 0: tArm = D(0f); tWrist = 0f; tReach = -8f; break;
-                    case 1: tArm = aim; tWrist = 0f; tReach = -14f; break;
-                    case 2: tArm = aim; tWrist = 0f; tReach = 14f; snap = true; live = t < 24; break;
+                    case 0: tArm = D(0f); tWrist = 0f; tReach = -20f; break;
+                    case 1: tArm = aim; tWrist = 0f; tReach = -46f; Rig.Shake = 1.2f; break;
+                    case 2: tArm = aim; tWrist = 0f; tReach = 15f; snap = true; live = t < 24; break;
                     case 3:
                         float k = MathHelper.Clamp(t / (float)Swing, 0f, 1f);
                         tArm = MathHelper.Lerp(aim, D(-120f), EaseInOut(k));
@@ -813,18 +980,24 @@ namespace Eternia.Content.NPCs.Bosses
             }
             else if (action == FormAction(Slam))
             {
+                Rig.Take(step == 0 ? PrototypeRig.Open : step == 1 ? PrototypeRig.Rear : step == 2 ? PrototypeRig.Drop : PrototypeRig.Kneel,
+                    step >= 2 ? 0.4f : 0.16f);
+
                 switch (step)
                 {
                     case 0: tArm = D(-95f); tWrist = D(-10f); break;
-                    case 1: tArm = D(-100f) + D(2f) * (float)System.Math.Sin(t * 1.3f); tWrist = D(-15f); break;
+                    case 1: tArm = D(-110f) + D(2f) * (float)System.Math.Sin(t * 1.3f); tWrist = D(-25f); Rig.Shake = 1.2f; break;
                     case 2:
-                        float k = MathHelper.Clamp(t / 10f, 0f, 1f);
-                        tArm = MathHelper.Lerp(D(-100f), D(95f), k * k);
-                        tWrist = MathHelper.Lerp(D(-15f), 0f, k);
+                        // It falls head over heels, the sword leading the turn, and lands on one knee with
+                        // the blade driven into the ground before it.
+                        float k = MathHelper.Clamp(t / (float)Tumble, 0f, 1f);
+                        roll = Facing * MathHelper.TwoPi * EaseInOut(k);
+                        tArm = MathHelper.Lerp(D(-110f), D(38f), k);
+                        tWrist = MathHelper.Lerp(D(-25f), D(16f), k);
                         snap = true;
                         live = true;
                         break;
-                    case 3: tArm = D(92f); tWrist = D(5f); break;
+                    case 3: tArm = D(38f); tWrist = D(16f); break;
                 }
             }
             else if (action == FormAction(Whirlwind))
@@ -832,32 +1005,86 @@ namespace Eternia.Content.NPCs.Bosses
                 switch (step)
                 {
                     case 0:
+                        Rig.Take(PrototypeRig.Coil);
                         tArm = MathHelper.Lerp(D(RestArm), 0f, MathHelper.Clamp(t / 20f, 0f, 1f));
                         tWrist = 0f;
                         break;
                     case 1:
-                        tArm = -0.3f * t;   // about three turns a second: fast, but the blade still reads
+                        // About three turns a second: fast, but the blade still reads. The body turns round
+                        // with it: it always faces where the sword is, and its shoulders pass each other as
+                        // the blade goes over and under.
+                        Rig.Take(Whirl, 0.3f);
+                        float turned = (spinSide == 1 ? 0f : MathHelper.Pi) - spinSide * 0.3f * t;
+                        float ahead = (float)System.Math.Cos(turned);
+                        NPC.spriteDirection = ahead >= 0f ? 1 : -1;
+                        Rig.Turn = MathHelper.Lerp(0.3f, 1f, System.Math.Abs(ahead));
+                        tArm = MathHelper.WrapAngle(Facing == 1 ? turned : MathHelper.Pi - turned);
                         tWrist = 0f;
-                        tReach = 6f;
+                        tReach = 10f;
                         snap = true;
                         live = true;
                         break;
-                    default: tArm = D(100f); tWrist = D(12f); break;
+                    default:
+                        Rig.Take(PrototypeRig.Slump);
+                        tArm = D(66f);
+                        tWrist = D(18f);
+                        break;
                 }
+            }
+            else if (action == FormAction(Hurl))
+            {
+                Rig.Take(step == 0 ? PrototypeRig.Rear : step == 1 && t < HurlOut ? PrototypeRig.Lunge : PrototypeRig.Coil, step == 0 ? 0.16f : 0.4f);
+
+                if (step == 0)
+                {
+                    float k = MathHelper.Clamp(t / 20f, 0f, 1f);
+                    tArm = MathHelper.Lerp(D(40f), D(-165f), EaseOut(k));
+                    tWrist = D(-15f);
+                }
+                else if (step == 1)
+                {
+                    // The sword is out: down the line, turning on the spot, and back along the chain.
+                    int back = t - HurlOut - HurlTurns;
+                    float k = back >= 0 ? 1f - (float)System.Math.Pow(MathHelper.Clamp(back / (float)HurlBack, 0f, 1f), 1.7) : EaseOutQuad(MathHelper.Clamp(t / (float)HurlOut, 0f, 1f));
+                    hurled = live = t < HurlOut + HurlTurns + HurlBack;
+                    swordAt = Vector2.Lerp(Rig.Front + World(aim).ToRotationVector2() * 60f, mark, k);
+                    swordTurn = World(aim) + Facing * 0.52f * t;
+                    tArm = aim;
+                    tWrist = 0f;
+                    tReach = back >= 0 ? -40f : 15f;
+                }
+                else
+                {
+                    tArm = D(-20f);
+                    tWrist = D(-50f);
+                }
+            }
+            else if (action == FormAction(Court))
+            {
+                // The sword straight up: the others answer it.
+                Rig.Take(PrototypeRig.Open);
+                Rig.Shake = t < 26 ? 1f : 0f;
+                tArm = D(-86f);
+                tWrist = D(-4f);
+                tReach = 12f;
+                tScale = 1.25f;
             }
             else if (action == FormAction(Execution))
             {
+                Rig.Take(step == 0 ? PrototypeRig.Rear : step == 1 ? PrototypeRig.Lunge : PrototypeRig.Coil, step == 1 ? 0.5f : 0.14f);
+
                 switch (step)
                 {
                     case 0:
+                        Rig.Shake = 1.4f * MathHelper.Clamp(t / 40f, 0f, 1f);
                         tArm = D(-100f);
                         tWrist = D(-10f);
                         tScale = MathHelper.Lerp(1f, 1.7f, EaseOut(MathHelper.Clamp(t / 40f, 0f, 1f)));
                         break;
                     case 1:
                         float k = MathHelper.Clamp(t / 10f, 0f, 1f);
-                        tArm = MathHelper.Lerp(D(-100f), D(115f), EaseInOut(k));
-                        tWrist = 0f;
+                        tArm = MathHelper.Lerp(D(-100f), D(80f), EaseInOut(k));
+                        tWrist = D(12f) * k;
                         tScale = 1.7f;
                         snap = true;
                         live = t < 10;
@@ -884,6 +1111,19 @@ namespace Eternia.Content.NPCs.Bosses
             }
 
             bladeScale = exact ? tScale : MathHelper.Lerp(bladeScale, tScale, 0.25f);
+
+            // Its hand holds the sword where this pose says. Hung by its chains or changing phase, the shared
+            // pose has the hand; dying, nothing holds it.
+            if (!shared || (Resting && !Bound))
+            {
+                Rig.HandAngle = World(arm);
+                Rig.HandOut = ArmLength + reach;
+            }
+            else if (Bound)
+            {
+                // Dead weight: the blade hangs straight from the bound hand.
+                wrist = MathHelper.Lerp(wrist, MathHelper.PiOver2 - arm + D(6f) * (float)System.Math.Sin(t * 0.09f), 0.2f);
+            }
 
             // The burning blade of the Execution sheds fire while it grows (not from a blade still
             // buried in the entrance).
@@ -939,6 +1179,13 @@ namespace Eternia.Content.NPCs.Bosses
 
         // Where the buried sword's grip stands.
         private static Vector2 BuriedGrip(Vector2 plant) => new Vector2(plant.X, plant.Y + Buried - GripToTip * GiantScale);
+
+        // Falling onto the hilt, and standing at it: straight, so the hand is on it to the pixel.
+        private static readonly PrototypeRig.Pose Falling = new PrototypeRig.Pose(0f, 14f, -58f, 60f, -20f, 74f, 128f, 110f);
+        private static readonly PrototypeRig.Pose Standing = new PrototypeRig.Pose(0f, 6f, -40f, 30f, 14f, 40f, 40f, -30f);
+
+        // Turning like a top, the free arm thrown out.
+        private static readonly PrototypeRig.Pose Whirl = new PrototypeRig.Pose(6f, 0f, -34f, 58f, 16f, 66f, 92f, 78f);
 
         // The hand from the body with the arm straight down (ShoulderWorld plus the arm, at rest).
         private Vector2 HandDown => Boss.Core - NPC.Center + new Vector2(Facing * Shoulder.X, Shoulder.Y - 6f + ArmLength);
@@ -1179,8 +1426,7 @@ namespace Eternia.Content.NPCs.Bosses
 
             if (dark > 0f)
             {
-                spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle(-200, -200, Main.screenWidth + 400, Main.screenHeight + 400),
-                    Color.Black * (dark * (0.55f + 0.12f * beat)));
+                Darken(spriteBatch, dark * (0.55f + 0.12f * beat));
             }
 
             if (t >= SwordSeen && t < SwordLands)
@@ -1296,17 +1542,10 @@ namespace Eternia.Content.NPCs.Bosses
         // Geometry
         // ==========================================================================================
 
-        // Where the shoulder is: beside the soul on the side it faces, bobbing with its idle frame
-        // and tilting with its body.
-        private Vector2 ShoulderWorld()
-        {
-            int frame = NPC.frame.Height > 0 ? NPC.frame.Y / NPC.frame.Height : 0;
-            float bob = frame == 1 ? 2f : frame == 3 ? -2f : 0f;
-            Vector2 local = Boss.Core - NPC.Center + new Vector2(0f, -6f) + new Vector2(Facing * Shoulder.X, Shoulder.Y + bob);
-            return NPC.Center + local.RotatedBy(NPC.rotation) + World(arm).ToRotationVector2() * reach;
-        }
+        // Where the shoulder and the fist are: the skeleton's.
+        private Vector2 ShoulderWorld() => Rig.Front;
 
-        private Vector2 HandWorld() => ShoulderWorld() + World(arm).ToRotationVector2() * ArmLength;
+        private Vector2 HandWorld() => Rig.Hand;
 
         private bool TipWorld(out Vector2 tip)
         {
@@ -1316,6 +1555,16 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override bool Blade(out Vector2 from, out Vector2 to, out float width)
         {
+            // Out of its hand, the sword turns about its own middle.
+            if (hurled)
+            {
+                Vector2 way = swordTurn.ToRotationVector2();
+                from = swordAt - way * (GripToTip / 2f - GuardAt);
+                to = swordAt + way * (GripToTip / 2f);
+                width = EdgeWidth + 10f;
+                return live && !Boss.Dying;
+            }
+
             Vector2 hand = HandWorld();
             Vector2 dir = World(arm + wrist).ToRotationVector2();
             from = hand + dir * GuardAt * bladeScale;
@@ -1360,8 +1609,6 @@ namespace Eternia.Content.NPCs.Bosses
             return true;
         }
 
-        private static Asset<Texture2D> armAsset;
-        private static Asset<Texture2D> armGlowAsset;
         private static Asset<Texture2D> bladeAsset;
         private static Asset<Texture2D> bladeGlowAsset;
 
@@ -1373,24 +1620,25 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override void Draw(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity, int dying)
         {
-            // While it dies the sword hangs from its hand and burns away with it.
-            if (dying >= 0)
-            {
-                opacity *= 1f - MathHelper.Clamp((dying - 30) / 50f, 0f, 1f);
+            // While it dies the sword slips from its hand, falls and burns away.
+            float dropped = dying > 12 ? 0.22f * (dying - 12) * (dying - 12) : 0f;
+            float bladeOpacity = dying < 0 ? opacity : opacity * (1f - MathHelper.Clamp((dying - 24) / 30f, 0f, 1f));
+            bool holding = dying < PrototypeBoss.RigHolds;
 
-                if (opacity <= 0f)
-                {
-                    return;
-                }
+            if (dying >= 0 && bladeOpacity <= 0f && !holding)
+            {
+                return;
             }
 
-            Texture2D armTex = Load(ref armAsset, "Prototype01_WarriorArm");
-            Texture2D armGlow = Load(ref armGlowAsset, "Prototype01_WarriorArm_Glow");
+            if (holding)
+            {
+                Rig.DrawFrontArm();
+            }
+
             Texture2D bladeTex = Load(ref bladeAsset, "Prototype01_WarriorBlade");
             Texture2D bladeGlow = Load(ref bladeGlowAsset, "Prototype01_WarriorBlade_Glow");
 
             int frame = Boss.Phase >= 3 ? 1 : 0;
-            Rectangle armSrc = new Rectangle(0, frame * armTex.Height / 2, armTex.Width, armTex.Height / 2);
             Rectangle bladeSrc = new Rectangle(0, frame * bladeTex.Height / 2, bladeTex.Width, bladeTex.Height / 2);
 
             // In its entrance the blade stands buried, pointing straight down: what is under the
@@ -1405,26 +1653,35 @@ namespace Eternia.Content.NPCs.Bosses
             // top stays on top (both pivots sit on the middle row, so the flip keeps them).
             SpriteEffects fx = Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipVertically;
 
-            Vector2 shoulder = ShoulderWorld() - screenPos;
-            Vector2 hand = HandWorld() - screenPos;
-            float armAngle = World(arm);
-            float bladeAngle = World(arm + wrist);
+            Vector2 hand = HandWorld() - screenPos + new Vector2(0f, dropped);
+            float bladeAngle = World(arm + wrist) + Facing * dropped * 0.004f;
+
+            if (hurled)
+            {
+                // At the end of its chain, spinning about its middle.
+                Vector2 way = swordTurn.ToRotationVector2();
+                bladeAngle = swordTurn;
+                hand = swordAt - way * (GripToTip / 2f) - screenPos;
+                Rig.DrawChain(HandWorld(), swordAt - way * (GripToTip / 2f), 10f, 3f);
+            }
 
             float pulse = 0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f);
-            float power = (0.55f + 0.45f * Boss.Glow) * pulse * opacity * (0.6f + 0.4f * bladeScale);
+            float power = (0.55f + 0.45f * Boss.Glow) * pulse * bladeOpacity * (0.6f + 0.4f * bladeScale);
 
-            spriteBatch.Draw(bladeTex, hand, bladeSrc, tint * opacity, bladeAngle, BladePivot, bladeScale, fx, 0f);
-            spriteBatch.Draw(armTex, shoulder, armSrc, tint * opacity, armAngle, ArmPivot, 1f, fx, 0f);
+            spriteBatch.Draw(bladeTex, hand, bladeSrc, tint * bladeOpacity, bladeAngle, BladePivot, bladeScale, fx, 0f);
 
             for (int i = 0; i < 4; i++)
             {
                 Vector2 step = i == 0 ? new Vector2(2f, 0f) : i == 1 ? new Vector2(-2f, 0f) : i == 2 ? new Vector2(0f, 2f) : new Vector2(0f, -2f);
                 spriteBatch.Draw(bladeGlow, hand + step, bladeSrc, Glow(0.25f * power), bladeAngle, BladePivot, bladeScale, fx, 0f);
-                spriteBatch.Draw(armGlow, shoulder + step, armSrc, Glow(0.25f * power), armAngle, ArmPivot, 1f, fx, 0f);
             }
 
             spriteBatch.Draw(bladeGlow, hand, bladeSrc, Glow(0.7f * power), bladeAngle, BladePivot, bladeScale, fx, 0f);
-            spriteBatch.Draw(armGlow, shoulder, armSrc, Glow(0.7f * power), armAngle, ArmPivot, 1f, fx, 0f);
+
+            if (holding)
+            {
+                Rig.DrawGrip();
+            }
 
             Lighting.AddLight(HandWorld(), Boss.Light.ToVector3() * 0.4f * bladeScale);
         }
@@ -1448,6 +1705,7 @@ namespace Eternia.Content.NPCs.Bosses
             writer.Write(groundY);
             writer.Write(mark.X);
             writer.Write(mark.Y);
+            writer.Write((sbyte)spinSide);
         }
 
         public override void Receive(BinaryReader reader)
@@ -1456,6 +1714,7 @@ namespace Eternia.Content.NPCs.Bosses
             slamX = reader.ReadSingle();
             groundY = reader.ReadSingle();
             mark = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+            spinSide = reader.ReadSByte() >= 0 ? 1 : -1;
         }
     }
 }

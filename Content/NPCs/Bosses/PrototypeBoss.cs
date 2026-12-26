@@ -102,14 +102,14 @@ namespace Eternia.Content.NPCs.Bosses
         protected virtual int ExtraDrones => 0;
         protected virtual bool VentsInPhase2 => false;
 
-        // The body's colour is in its pixels (tools/gen_bosses.ps1). These tints were for the grey
+        // The body's colour is in its pixels (tools/gen_prototype.js for 01, gen_bosses.ps1 for 02). These tints were for the grey
         // placeholder; multiplying the painted body by a blue-grey turned it olive. Healthy draws
         // it as painted; as it breaks it darkens toward each Prototype's own broken colour.
         protected virtual Color TintHealthy => Color.White;
         protected virtual Color TintBroken => new Color(205, 120, 105);
         protected virtual Color CoreColor => new Color(120, 220, 255);
 
-        // How big the body is drawn: tools/gen_bosses.ps1 lays each one out in units around its
+        // How big the body is drawn: its generator lays each one out in units around its
         // soul and scales them (01 at 1, 02 by 1.15); one unit is ArtScale * 2 pixels. The embers
         // are placed in those units, so they leave the parts of the body the sprite shows.
         protected virtual float ArtScale => 1f;
@@ -126,7 +126,7 @@ namespace Eternia.Content.NPCs.Bosses
         public Vector2 Core => NPC.Center + new Vector2(0f, -CoreLift);
 
         // Its hitbox, what can be struck: the body from head to feet, not its chains or wing tips
-        // (measured on tools/gen_bosses.ps1's sheets; each boss sets its own).
+        // (measured on its sheets; each boss sets its own).
         protected virtual int HitboxWidth => 120;
         protected virtual int HitboxHeight => 300;
 
@@ -209,8 +209,12 @@ namespace Eternia.Content.NPCs.Bosses
         public const int FormActionBase = 100;
         public const int CoreVentAction = (int)Action.CoreVent;
 
-        // The form's last pick (server only).
-        private int lastFormPick = -1;
+        // The shared attacks a form's score may use (the chained vessel's: PrototypeChainedForm).
+        public const int RushAction = (int)Action.SwordDash;
+        public const int VolleyAction = (int)Action.PlasmaVolley;
+        public const int LanceAction = (int)Action.LanceCharge;
+        public const int SeekersAction = (int)Action.DroneSpawn;
+        public const int LashAction = (int)Action.ChainLash;
 
         // Which form it fights in (D-070): null for the shared fight (Prototype-02, and 01 woken by
         // someone without a class Soul).
@@ -239,7 +243,7 @@ namespace Eternia.Content.NPCs.Bosses
         private int deathFxTick = -1;
         private bool deathBurstPlayed;
 
-        // Each body sheet is four frames of an idle (tools/gen_bosses.ps1): the vessel hovers, its
+        // Each body sheet is four frames of an idle (what 02 is drawn from, and 01 burns in): the vessel hovers, its
         // soul-flame, cloak and chains sway, its floating shards and hands drift out of step, its
         // lights pulse. FindFrame cycles them; phase 3 runs faster.
         public const int Frames = 4;
@@ -394,10 +398,78 @@ namespace Eternia.Content.NPCs.Bosses
         internal void Move(Vector2 target, float maxSpeed, float accel) => MoveToward(target, maxSpeed, accel);
         internal static int Damage(int baseDamage) => ScaledDamage(baseDamage);
 
+        // Its body in pieces (D-079): its form's. Null for a boss still drawn from one sheet (02).
+        internal PrototypeRig Rig => Form?.Rig;
+
+        // How many ticks of its death the pieces last: then the sheet of the whole body takes over, burning.
+        internal const int RigHolds = 40;
+
+        // The second it stands changing phase, on every machine.
+        internal bool Turning => invulnTimer > 0;
+
         public override void AI()
         {
             Think();
+
+            PrototypeRig rig = Rig;
+            rig?.Relax();
+
+            if (rig != null)
+            {
+                Stand(rig);
+            }
+
+            // A body in pieces leans at the waist, not as a board.
+            if (rig != null)
+            {
+                NPC.rotation = 0f;
+            }
+
             Form?.Update();
+            rig?.Tick();
+        }
+
+        // It stands on the ground (D-079). It flies and passes through everything, but where its feet would
+        // sink into the floor under it, it is lifted until it is on them -- at the height its pose needs, so
+        // it crouches, lunges and kneels ON the ground. Every machine works it out from the same tiles. A
+        // body whose core is itself inside the rock (it is crossing a hill) is left alone.
+        private void Stand(PrototypeRig rig)
+        {
+            if (Dying || Arriving)
+            {
+                return;
+            }
+
+            int i = (int)(Core.X / 16f);
+            int top = (int)(Core.Y / 16f);
+
+            if (!WorldGen.InWorld(i, top, 30) || WorldGen.SolidTile(i, top))
+            {
+                return;
+            }
+
+            float stance = Form.Stance;
+
+            for (int j = top; j < top + 16; j++)
+            {
+                Tile tile = Framing.GetTileSafely(i, j);
+
+                if (!WorldGen.SolidTile(i, j) && !(tile.HasTile && Main.tileSolidTop[tile.TileType]))
+                {
+                    continue;
+                }
+
+                // How far it may still drop before its feet touch (negative: they are under the floor).
+                float room = j * 16f - stance - Core.Y;
+
+                if (NPC.velocity.Y > room)
+                {
+                    NPC.velocity.Y = System.Math.Max(room, -9f);
+                }
+
+                rig.Grounded = room < 14f;
+                return;
+            }
         }
 
         private void Think()
@@ -481,7 +553,11 @@ namespace Eternia.Content.NPCs.Bosses
                 case Action.ChainLash: DoChainLash(player); break;
 
                 default:
-                    if ((int)action >= FormActionBase && Form != null)
+                    if ((int)action == PrototypeForm.BreatherAction && Form != null)
+                    {
+                        Form.Breathe();
+                    }
+                    else if ((int)action >= FormActionBase && Form != null)
                     {
                         Form.Act((int)action - FormActionBase, player);
                     }
@@ -616,7 +692,8 @@ namespace Eternia.Content.NPCs.Bosses
             {
                 MoveToward(spot, pace, 0.3f);
 
-                if (actionTimer > wait)
+                // Inside a phrase the next attack comes at once; after a breather it takes its time (D-079).
+                if (actionTimer > (Form.MidPhrase ? wait * 2 / 5 : wait))
                 {
                     ChooseAttack();
                 }
@@ -649,31 +726,16 @@ namespace Eternia.Content.NPCs.Bosses
                 return;
             }
 
+            // A form plays its score (PrototypeForm.NextAttack): the next attack of the phrase, or the breather
+            // that closes it.
             if (Form != null)
             {
-                System.Collections.Generic.List<int> own = new System.Collections.Generic.List<int>();
-                Form.FillPool(own, phase);
-
-                if (own.Count > 0)
-                {
-                    int pick;
-
-                    // Never the same attack twice running (it is picked from Reposition, so the
-                    // last attack is kept apart).
-                    do
-                    {
-                        pick = own[Main.rand.Next(own.Count)];
-                    }
-                    while (pick == lastFormPick && own.Count > 1 && own.Exists(p => p != lastFormPick));
-
-                    lastFormPick = pick;
-                    action = (Action)pick;
-                    actionTimer = 0;
-                    step = 0;
-                    reps = 0;
-                    NPC.netUpdate = true;
-                    return;
-                }
+                action = (Action)Form.NextAttack(phase);
+                actionTimer = 0;
+                step = 0;
+                reps = 0;
+                NPC.netUpdate = true;
+                return;
             }
 
             System.Collections.Generic.List<Action> pool =
@@ -1218,9 +1280,10 @@ namespace Eternia.Content.NPCs.Bosses
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            // Its own body, drawn 1:1. This used to borrow the GOLEM'S sprite and scale it up,
+            // Its own body, drawn 1:1: 01's in pieces, posed by its skeleton (PrototypeRig, D-079), 02's from a
+            // sheet. This used to borrow the GOLEM'S sprite and scale it up,
             // so both Prototypes were a tinted Golem with a gem on the chest. In phase 3 it is
-            // drawn from its PHASE 3 sheet (tools/gen_bosses.ps1): 01 unchained, 02's gold cracked.
+            // drawn from its PHASE 3 art: 01 unchained, 02's gold cracked.
             bool broken = phase == 3;
 
             // A form draws from its own sheets (D-070: "Prototype01_Warrior"); the shared fight from
@@ -1262,13 +1325,15 @@ namespace Eternia.Content.NPCs.Bosses
                 NPC.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             Color tint = Color.Lerp(TintHealthy, TintBroken, 1f - LifeFraction);
-            float opacity = NPC.Opacity <= 0 ? 1f : NPC.Opacity;
+            float opacity = MathHelper.Clamp(NPC.Opacity, 0f, 1f);
 
             glowAsset ??= ModContent.Request<Texture2D>(
                 "ETERNIA/Content/NPCs/Bosses/" + SheetName + "_Glow",
                 AssetRequestMode.ImmediateLoad);
 
             Texture2D glow = broken ? brokenGlowAsset.Value : glowAsset.Value;
+
+            drawnFrom = screenPos;
 
             if (Dying)
             {
@@ -1291,6 +1356,12 @@ namespace Eternia.Content.NPCs.Bosses
                 }
             }
 
+            if (Rig != null)
+            {
+                DrawInPieces(spriteBatch, screenPos, tint, opacity);
+                return false;
+            }
+
             DrawAfterimages(spriteBatch, body, glow, src, origin, screenPos, tint, fx, opacity);
 
             spriteBatch.Draw(body, pos, src, tint * opacity, NPC.rotation, origin, scale, fx, 0f);
@@ -1307,13 +1378,64 @@ namespace Eternia.Content.NPCs.Bosses
             return false;
         }
 
+        // Where this frame is seen from (a death drawn from the pieces needs it).
+        protected Vector2 drawnFrom;
+
+        // How bright its lights burn now.
+        private float LightPower => (0.55f + 0.45f * coreGlow) * (0.75f + 0.25f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * 4f));
+
+        // The body in pieces (D-079): the copies its speed leaves behind it, the body, the soul in its
+        // chest, then the weapon and the arm that holds it.
+        private void DrawInPieces(SpriteBatch spriteBatch, Vector2 screenPos, Color tint, float opacity)
+        {
+            PrototypeRig rig = Rig;
+            rig.Begin(spriteBatch, screenPos, tint, opacity, LightPower);
+
+            float rush = MathHelper.Clamp((NPC.velocity.Length() - 7f) / 9f, 0f, 1f) * opacity;
+
+            for (int i = NPC.oldPos.Length - 1; rush > 0f && i >= 2; i -= 2)
+            {
+                if (NPC.oldPos[i] != Vector2.Zero)
+                {
+                    rig.DrawEcho(NPC.oldPos[i] - NPC.position, Additive(CoreColor, 0.3f * rush * (1f - i / (float)NPC.oldPos.Length)));
+                }
+            }
+
+            Form?.DrawBonds(false, opacity);
+            Form?.DrawBehind(spriteBatch, screenPos, tint, opacity);
+
+            // Gone (a blink, the Long Night): only what it left behind is seen.
+            if (opacity <= 0f)
+            {
+                return;
+            }
+
+            rig.DrawBody();
+
+            if (opacity >= 0.6f)
+            {
+                DrawCore(spriteBatch, rig.Soul - screenPos + new Vector2(0f, CoreLift + 6f));
+            }
+
+            Form?.Draw(spriteBatch, screenPos, tint, opacity, -1);
+
+            Form?.DrawBonds(true, opacity);
+        }
+
+        // The first ticks of its death: the pieces, charring, easing into the stance the burning sheet has.
+        protected void DrawDyingPieces(SpriteBatch spriteBatch, Color tint, float power)
+        {
+            Rig.Begin(spriteBatch, drawnFrom, tint, 1f, power);
+            Rig.DrawBody();
+        }
+
         // The name its sheets go by: its own ("Prototype01"), or its form's ("Prototype01_Warrior").
         protected string SheetName => Form?.Sheet ?? Name;
 
         private string loadedSheet;
         private Asset<Texture2D> bodyAsset;
 
-        // The sheet of its lights alone (tools/gen_bosses.ps1 writes "<name>_Glow" beside the body:
+        // The sheet of its lights alone (its generator writes "<name>_Glow" beside the body:
         // the Soul, the eyes and their tears, the halo, the runes, the flame), frame for frame.
         private Asset<Texture2D> glowAsset;
 

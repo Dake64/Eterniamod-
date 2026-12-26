@@ -116,14 +116,22 @@ namespace Eternia.Content.Projectiles.Bosses
                     continue;
                 }
 
-                for (int s = 0; s < 4; s++)
+                // Filled in as closely as the point travels and TURNED from one tick's blade to the next, so
+                // a fast cut is one round crescent and not a polygon of stripes (2026-12-25).
+                Vector2 bladeA = tips[i] - hilts[i];
+                Vector2 bladeB = tips[i + 1] - hilts[i + 1];
+                float angleA = bladeA.ToRotation();
+                float turn = MathHelper.WrapAngle(bladeB.ToRotation() - angleA);
+                int fill = (int)MathHelper.Clamp(Vector2.Distance(tips[i], tips[i + 1]) / 6f, 3f, 48f);
+
+                for (int s = 0; s < fill; s++)
                 {
-                    float k = s / 4f;
+                    float k = s / (float)fill;
                     float age = (i + k) / (Trail - 1);
                     Vector2 a = Vector2.Lerp(hilts[i], hilts[i + 1], k);
-                    Vector2 b = Vector2.Lerp(tips[i], tips[i + 1], k);
-                    Vector2 along = b - a;
-                    float length = along.Length();
+                    float length = MathHelper.Lerp(bladeA.Length(), bladeB.Length(), k);
+                    Vector2 along = (angleA + turn * k).ToRotationVector2() * length;
+                    Vector2 b = a + along;
 
                     if (length < 2f)
                     {
@@ -131,11 +139,23 @@ namespace Eternia.Content.Projectiles.Bosses
                     }
 
                     // The outer half of the blade smears the most: that is where a sword moves fastest.
-                    Vector2 start = Vector2.Lerp(a, b, 0.35f);
-                    Color outer = PrototypeShotColors.Glow(Projectile, 0) * (0.55f * (1f - age));
+                    // It narrows to the point as it fades: a crescent.
+                    float from = 0.3f + 0.6f * age;
+                    Vector2 start = Vector2.Lerp(a, b, from);
+                    Color outer = PrototypeShotColors.Glow(Projectile, 0) * (0.34f * (1f - age));
                     Main.EntitySpriteDraw(
                         band, start - Main.screenPosition, null, outer,
-                        along.ToRotation(), bandOrigin, new Vector2(length * 0.65f / band.Width, 1f), SpriteEffects.None);
+                        along.ToRotation(), bandOrigin, new Vector2(length * (1f - from) / band.Width, 1f), SpriteEffects.None);
+
+                    // White-hot just behind the edge.
+                    if (age < 0.22f)
+                    {
+                        Color hot0 = Color.White * (0.3f * (1f - age / 0.22f));
+                        hot0.A = 0;
+                        Main.EntitySpriteDraw(
+                            band, start - Main.screenPosition, null, hot0,
+                            along.ToRotation(), bandOrigin, new Vector2(length * (1f - from) / band.Width, 0.7f), SpriteEffects.None);
+                    }
                 }
             }
 

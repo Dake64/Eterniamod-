@@ -663,6 +663,15 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   nada se pinta encima del sprite. Si la hoja se separa, la empuñadura es su propia imagen
   (`<Arma>_Hilt.png`). Se dibujan con `tools/weapon-forge.js`; el tamaño no cambia. *Por qué:* el dueño:
   "osea si esta bien pero te falta mejorar los sprites tmb".
+- **D-079** · 2026-12-25 · **El Prototype-01 es un cuerpo que se mueve y una pelea que se aprende.** (1) Su
+  cuerpo son piezas con articulaciones (`PrototypeRig`): se inclina, coge impulso, se arrodilla y corre la
+  tela; ya no es un dibujo quieto que se desliza. (2) Cada forma tiene su silueta y su color de tela (rojo,
+  azul, verde, morado de animal, y el encadenado) y su cabeza en el mapa; el cráneo roto, las cadenas y el
+  núcleo violeta siguen en todas (D-056). (3) Los ataques ya no salen al azar: cada fase es una **partitura**
+  de series fijas, y cada serie acaba en un **descanso** con el núcleo al aire y defensa 0. (4) Cada fase
+  estrena ataques; la 3 no es "lo mismo más rápido". Cambia la regla de D-070 de elegir ataque al azar sin
+  repetir. *Por qué:* el dueño: "primero que todo mejora el boss prototipo 1, en cuestion de patron de
+  ataques y diseño y todo".
 
 ## Técnica
 

@@ -295,6 +295,7 @@ foreach ($src in @(@{N='PrototypeBoss';S=$base}, @{N='Prototype01';S=$p01}, @{N=
 foreach ($boss in @(@{N='Prototype01';S=$p01}, @{N='Prototype02';S=$p02})) {
     if ($boss.S -notmatch 'protected override int HitboxWidth => \d+;' -or $boss.S -notmatch 'protected override int HitboxHeight => \d+;') { throw "$($boss.N) should size its own hitbox to its body." }
 }
-if ($lash -notmatch 'prototype\.Core') { throw "A chain lash should leave from the shackles round the core, not the middle of the body." }
+# (2026-12-25, D-079: the body is a skeleton now, so the shackle is where its wrist is.)
+if ($lash -notmatch 'right == \(boss\.spriteDirection == 1\) \? prototype\.Rig\.Wrist : prototype\.Rig\.FreeWrist') { throw "A chain lash should leave from the shackle on the side it lashes toward (the skeleton's wrist), not the middle of the body." }
 
 Write-Host "Boss Prototype source smoke test passed."
