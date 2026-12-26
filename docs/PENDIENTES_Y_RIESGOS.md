@@ -8,6 +8,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · El campamento de las invocaciones, sin mirar en el juego (2026-12-26).** Ya no se ponen encima: esperan a los dos lados, a 48 píxeles
+  de aire o más. Medido en el motor (`engine-bench`, modos `rest`, `restturn` y `resthill`), no visto. Mirar: 3 y 10 invocaciones quietas, andar,
+  girarse, un túnel estrecho (ahí atraviesan la pared, como antes) y las bestias domadas. Las de la Necromancer (sin terminar) siguen igual.
 - **P1 · La cortina bajo los látigos, arreglada y sin mirar (2026-12-26).** El dueño la vio jugando la 0.12: una franja marrón enorme colgaba
   del látigo. La tenían los 19 látigos y la onda de choque de los Prototipos. **La 0.12 subida la lleva**: el arreglo va en la siguiente.
   Mirar: agitar dos o tres látigos; se ve el látigo con un cordón fino y nada debajo.

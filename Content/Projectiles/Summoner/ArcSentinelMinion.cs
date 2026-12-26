@@ -34,6 +34,7 @@ namespace Eternia.Content.Projectiles.Summoner
         private bool posted;
 
         public override int AttackInterval => AttackTicks;
+        protected override Vector2 Bulk => new Vector2(44f, 52f);
         public override float MoveSpeed => 13f;
         public override float Inertia => 8f;
 

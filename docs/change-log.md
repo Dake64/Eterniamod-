@@ -17,6 +17,17 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Las invocaciones esperan a tus lados, no encima (después de subir la 0.12)
+
+- **Objetivo:** el dueño, con una captura: "me gustaria que las invocaciones no se pongan tan cerca del personaje, se ve feo asi".
+- **Causa:** la legión esperaba en un anillo de 60 píxeles con 8 sitios (uno bajo el suelo; el noveno, encima del primero), los drones en otro
+  de 70 con 6, la falange a 58 con las filas de atrás sobre ti, y las bestias a 30.
+- **Ahora:** `SummonCampPlayer`, un solo campamento a los dos lados: aire alrededor de ti, a cada una el sitio que mide su dibujo, filas hacia
+  arriba, nunca bajo el suelo. Al girarte no se cruzan; la falange y las bestias esperan medio segundo antes de cambiar de lado. El slime domado
+  ya no salta por encima de ti sin parar. Omega vuela en V más abierta y más alta.
+- **Verificación:** medido en el motor real con las 14 invocaciones y 8 bestias (nadie encima, nadie en el suelo); daño igual que antes (±4 %);
+  prueba nueva `SummonCampSourceSmokeTest`. **No visto en el juego.**
+
 ## 2026-12-26 - La cortina bajo los látigos (después de subir la 0.12)
 
 - **Objetivo:** captura del dueño: "asi se ve los latigos, varios tienen ese efecto checalo".

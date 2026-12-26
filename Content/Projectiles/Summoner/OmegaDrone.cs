@@ -19,6 +19,7 @@ namespace Eternia.Content.Projectiles.Summoner
     {
         public override SuitKind Suit => SuitKind.Omega;
         public override int ShotCooldown => 24;
+        protected override Vector2 Bulk => new Vector2(64f, 40f);
         public override float ShotSpeed => 16f;
         public override float Range => 780f;
 
@@ -32,7 +33,7 @@ namespace Eternia.Content.Projectiles.Summoner
         protected override Vector2 Station(Player player)
         {
             int wing = (Rank + 1) / 2, side = Rank % 2 == 0 ? 1 : -1;
-            return player.Center + new Vector2(player.direction * (46f - 34f * wing), -92f + side * 22f * wing + 4f * (float)Math.Sin(Main.GameUpdateCount * 0.05f + Rank));
+            return player.Center + new Vector2(player.direction * (52f - 50f * wing), -150f + side * 34f * wing + 4f * (float)Math.Sin(Main.GameUpdateCount * 0.05f + Rank));
         }
 
         // To its place in the ship, and there it stays.

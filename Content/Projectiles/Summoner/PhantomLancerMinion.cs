@@ -34,6 +34,7 @@ namespace Eternia.Content.Projectiles.Summoner
         private float lance = -0.6f;
 
         public override int AttackInterval => AttackTicks;
+        protected override Vector2 Bulk => new Vector2(72f, 56f);
         public override float HoverDistance => 190f;
         public override float LungeSpeed => 24f;
         public override int LungeTicks => 18;

@@ -38,6 +38,7 @@ namespace Eternia.Content.Projectiles.Summoner
         private Vector2 crater;
 
         public override int AttackInterval => AttackTicks;
+        protected override Vector2 Bulk => new Vector2(48f, 50f);
         public override float MoveSpeed => 8.5f;
         public override float Inertia => 13f;
 

@@ -11,6 +11,9 @@
 //   tapL  pressed again and again              R      the right button, 60 ticks of every 90
 //   call  the left button once, then wait fleet  six slots filled, then wait  fleetR the same, then the right button
 //   LthenR  left, then right              pack   the whistle once             packlong  and then the long whistle
+//   rest  six slots filled and no foe near: where each creature stands by you, how much air there is between its drawing and
+//         your body, and how many lie over each other (several kinds: Item+Item+Item)     restturn  the same while you look one way and the other
+//         resthill  the same with a step of three blocks at your right and a wall at your left (put it last: the step stays)
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -308,6 +311,7 @@ namespace Eternia.Bench
                 "call" or "pack" => t < 4,
                 "packlong" => t < 4 || t is >= 200 and < 260,
                 "fleet" or "fleetR" => t < 260,
+                "rest" or "restturn" or "resthill" => player.HeldItem.ModItem is Content.Items.Weapons.Summoner.TamerWhistle ? t < 4 : t < 260,
                 "LthenR" => t < 300,
                 _ => false
             };
@@ -320,19 +324,80 @@ namespace Eternia.Bench
             };
         }
 
+        // How large it is drawn: its sheet (four frames, one under another), or its own box when it wears another's.
+        private static Vector2 Drawn(Projectile p)
+        {
+            string sheet = p.ModProjectile?.Texture[(p.ModProjectile.Texture.IndexOf('/') + 1)..] + ".rawimg";
+            Mod mod = ModContent.GetInstance<ETERNIA.ETERNIA>();
+
+            if (p.ModProjectile is Content.Projectiles.Summoner.TamedCreatureMinion || !mod.FileExists(sheet))
+            {
+                return p.Size;
+            }
+
+            byte[] image = mod.GetFileBytes(sheet);
+            return new Vector2(BitConverter.ToInt32(image, 4), BitConverter.ToInt32(image, 8) / Main.projFrames[p.type]);
+        }
+
+        // Where they all stand now: the air between the nearest one and your body (less than 0: over it), the pairs that lie over
+        // each other by more than a few pixels, those with their feet in the floor.
+        private static (float air, int over, int sunk, string where) Resting()
+        {
+            Projectile[] all = Main.projectile.Where(p => p.active && p.minion).ToArray();
+            Rectangle[] seen = all.Select(p => Utils.CenteredRectangle(p.Center, Drawn(p))).ToArray();
+            float air = 9999f;
+            int over = 0, sunk = 0;
+
+            for (int i = 0; i < all.Length; i++)
+            {
+                Rectangle body = player.Hitbox;
+                float x = Math.Max(seen[i].Left - body.Right, body.Left - seen[i].Right), y = Math.Max(seen[i].Top - body.Bottom, body.Top - seen[i].Bottom);
+                air = Math.Min(air, Math.Max(x, y));
+                sunk += WorldGen.SolidTile((int)(seen[i].Center.X / 16f), (int)((seen[i].Bottom - 7f) / 16f)) ? 1 : 0;
+
+                for (int j = 0; j < i; j++)
+                {
+                    Rectangle both = Rectangle.Intersect(seen[i], seen[j]);
+                    over += both.Width > 8 && both.Height > 8 ? 1 : 0;
+                }
+            }
+
+            return (air, over, sunk, string.Join(" ", all.Select((p, i) => $"{BenchHits.Name(p)}@{p.Center.X - player.Center.X:0},{p.Center.Y - player.Center.Y:0}:{p.spriteDirection}")));
+        }
+
         private static string List(Dictionary<string, int> of) => string.Join(" ", of.OrderByDescending(k => k.Value).Select(k => k.Key + "=" + k.Value));
 
         private static void Case(string line)
         {
             string[] a = line.Split('|');
             string mode = a.Length > 4 ? a[4] : "L";
+
             float tiles = float.Parse(a[2]);
             int ticks = int.Parse(a[3]);
 
             errors.Clear();
             died = false;
-            Set(a[0], a[1], tiles);
-            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") ? 6 : 0;
+            string[] kinds = a[0].Split('+');
+            Set(kinds[0], a[1], tiles);
+            BenchPlayer.Slots = mode.StartsWith("fleet") || mode.StartsWith("pack") || mode.StartsWith("rest") ? 6 : 0;
+            float nearest = 9999f;
+            int crossed = 0;
+
+            if (mode.StartsWith("rest"))
+            {
+                mouse = player.Center + new Vector2(120f, -60f);
+                foe.Bottom = floor + new Vector2(1900f, 0f);
+
+                for (int y = 1; y <= 30 && mode == "resthill"; y++)
+                {
+                    foreach (int x in y <= 3 ? new[] { 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, -12 } : new[] { -12 })
+                    {
+                        Tile tile = Main.tile[Main.spawnTileX + x, Main.spawnTileY - y];
+                        tile.HasTile = true;
+                        tile.TileType = TileID.Stone;
+                    }
+                }
+            }
 
             if (a.Length > 5)
             {
@@ -359,7 +424,26 @@ namespace Eternia.Bench
             for (int t = 0; t < ticks; t++)
             {
                 Press(mode, t);
+
+                if (kinds.Length > 1 && t < 260 && t % 40 == 0)
+                {
+                    player.inventory[0] = new Item(ModContent.Find<ModItem>("ETERNIA", kinds[t / 40 % kinds.Length]).Type);
+                }
+
+                if (mode == "restturn" && t >= ticks - 360)
+                {
+                    player.direction = (ticks - 1 - t) / 90 % 2 == 0 ? 1 : -1;
+                }
+
                 Tick();
+
+                if (mode.StartsWith("rest") && t >= ticks - 360)
+                {
+                    float air = Resting().air;
+                    nearest = Math.Min(nearest, air);
+                    crossed += air < 0f ? 1 : 0;
+                }
+
                 uses += player.itemAnimation > last ? 1 : 0;
                 last = player.itemAnimation;
                 first = first < 0 && foe.life < life ? t : first;
@@ -390,6 +474,14 @@ namespace Eternia.Bench
             Say($"{a[0]} [{a[1]}] {mode} at {tiles}{(a.Length > 5 ? " species " + a[5] : "")}: uses {uses}, dealt {dealt}, dps {dealt * 60f / ticks:0}, first hit {first}" +
                 (reach > 0f ? $", reach {reach / 16f:0.0}" : "") + $" | hits {List(BenchHits.Hits)} | spawned {List(BenchHits.Spawned)}" +
                 (alive.Any(x => !x.EndsWith(":")) ? " | out " + string.Join("  ", alive) : "") + (leaps.Count > 0 ? " | LEAPS " + List(leaps) : "") + (died ? " | IT KILLS THE PLAYER" : ""));
+
+            if (mode.StartsWith("rest"))
+            {
+                (float air, int over, int sunk, string where) = Resting();
+                Say($"   REST {all(where)} of them, air {air:0}, over each other {over}, in the floor {sunk}, last 6 s: nearest {nearest:0}, over you {crossed / 3.6f:0}% | {where}");
+
+                static int all(string where) => where.Split(' ').Length;
+            }
 
             foreach (string e in errors)
             {

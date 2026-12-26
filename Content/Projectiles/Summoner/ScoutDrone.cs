@@ -19,6 +19,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public override SuitKind Suit => SuitKind.Scout;
         public override int ShotCooldown => 48;
+        protected override Vector2 Bulk => new Vector2(42f, 38f);
         public override float Range => 560f;
 
         protected override void Flies(Player player, NPC target)

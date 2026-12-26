@@ -24,6 +24,8 @@ namespace Eternia.Content.Projectiles.Summoner
         public static readonly Color Deep = new Color(30, 120, 116);
 
         public override int AttackInterval => AttackTicks;
+        protected override Vector2 Bulk => new Vector2(30f, 36f);
+        protected override float Floats => 34f;
         public override float LungeSpeed => 18f;
         public override float MoveSpeed => 11.5f;
         public override float Inertia => 9f;

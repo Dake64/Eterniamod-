@@ -2,7 +2,12 @@
 
 Última actualización: **2026-12-26**. Se reescribe al final de cada sesión.
 
-## Lo último: la cortina bajo los látigos (2026-12-26)
+## Lo último: las invocaciones esperan a tus lados (2026-12-26)
+
+Campamento único (`SummonCampPlayer`) para la legión, los drones, la falange y las bestias domadas. Medido en el motor, **sin ver en el juego**.
+Detalle en `change-log.md`.
+
+## Antes: la cortina bajo los látigos (2026-12-26)
 
 El dueño la vio jugando la 0.12: una franja enorme colgaba de cada látigo. Arreglada (también en la onda de choque de los Prototipos);
 compila, 235/235 pruebas, **sin ver en el juego**. **La 0.12 subida la lleva:** el arreglo va en la próxima versión (falta que el dueño diga

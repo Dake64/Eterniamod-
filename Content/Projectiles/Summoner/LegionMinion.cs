@@ -233,6 +233,10 @@ namespace Eternia.Content.Projectiles.Summoner
         // With no foe near.
         protected virtual void Rest(Player player) => Idle(player);
 
+        // The room it takes in the camp: its drawing (one frame of its sheet), and how high it floats.
+        protected abstract Vector2 Bulk { get; }
+        protected virtual float Floats => 0f;
+
         // Each minion's own per-tick touch (dust, light), after the movement.
         protected virtual void LegionAI(NPC target)
         {
@@ -342,29 +346,19 @@ namespace Eternia.Content.Projectiles.Summoner
 
         private void Idle(Player player)
         {
-            // Spread the legion out around the summoner so a big swarm reads clearly.
-            int index = Projectile.identity % 8;
-            float angle = MathHelper.TwoPi * (index / 8f);
+            Vector2 place = player.GetModPlayer<SummonCampPlayer>().Place(Bulk, Floats);
 
-            Vector2 idle = player.Center + angle.ToRotationVector2() * 60f
-                + new Vector2(0f, -30f);
-
-            float dist = Vector2.Distance(Projectile.Center, idle);
-
-            if (dist > 1600f)
+            if (Strayed(player, place))
             {
-                Projectile.Center = idle;
-                Projectile.velocity = Vector2.Zero;
                 return;
             }
 
-            if (dist > 30f)
+            Glide(place, System.Math.Max(MoveSpeed, player.velocity.Length() + 4f));
+
+            // in its place, it looks where you look
+            if (Vector2.DistanceSquared(Projectile.Center, place) < 12f * 12f)
             {
-                Chase(idle, MoveSpeed);
-            }
-            else
-            {
-                Projectile.velocity *= 0.9f;
+                Face = player.direction;
             }
         }
 

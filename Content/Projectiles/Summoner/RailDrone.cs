@@ -26,6 +26,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
         public override SuitKind Suit => SuitKind.Rail;
         public override int ShotCooldown => 62;
+        protected override Vector2 Bulk => new Vector2(64f, 34f);
         public override float ShotSpeed => 18f;
         public override float Range => 820f;
 

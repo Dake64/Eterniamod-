@@ -672,6 +672,9 @@ namespace Eternia.Content.Projectiles.Summoner
         // A hop at prey: up at 7.5 and down again at 0.4 a tick.
         private const float HopTicks = 36f;
 
+        // The small one with no prey, up at 5.5: it comes down in its place, not on the other side of you.
+        private const float StrollTicks = 27f;
+
         private void WalkerAI(Player player, TameSpecies species, NPC target, bool landed, bool blocked)
         {
             float toPlayer = Vector2.Distance(Projectile.Center, player.Center);
@@ -713,7 +716,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             float goalX = target != null
                 ? target.Center.X
-                : player.Center.X + (-30f - 26f * (Projectile.minionPos % 6)) * player.direction;
+                : player.Center.X + player.GetModPlayer<SummonCampPlayer>().Follow(Projectile.width);
             float dx = goalX - Projectile.Center.X;
 
             // Through a platform when what it wants is below it.
@@ -724,7 +727,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
             // It strikes by touch: near enough is well inside its prey, not beside it. (A fixed 20 pixels left a fast one
             // standing a step short of a small foe, and it never struck again, until 2026-12-26.)
-            float near = target != null ? Math.Max(4f, (target.width + Projectile.width) * 0.5f - 8f) : 20f;
+            float near = target != null ? Math.Max(4f, (target.width + Projectile.width) * 0.5f - 8f) : 8f;
 
             // POUNCE (a walker in its PRIMAL FORM): it lands from its leap in a shockwave...
             if (landed && pouncing)
@@ -763,7 +766,7 @@ namespace Eternia.Content.Projectiles.Summoner
                     {
                         hopTimer = 0;
                         Projectile.velocity.Y = target != null ? -7.5f : -5.5f;
-                        Projectile.velocity.X = target != null ? MathHelper.Clamp(dx / HopTicks, -speed, speed) : Math.Sign(dx) * speed;
+                        Projectile.velocity.X = target != null ? MathHelper.Clamp(dx / HopTicks, -speed, speed) : MathHelper.Clamp(dx / StrollTicks, -speed, speed);
                     }
                 }
             }
@@ -771,7 +774,8 @@ namespace Eternia.Content.Projectiles.Summoner
             {
                 if (Math.Abs(dx) > near)
                 {
-                    float want = Math.Sign(dx) * speed;
+                    // with no prey it slows as it comes to its place
+                    float want = Math.Sign(dx) * (target != null ? speed : Math.Min(speed, 1f + Math.Abs(dx) * 0.1f));
                     Projectile.velocity.X += Math.Clamp(want - Projectile.velocity.X, -0.35f, 0.35f);
                 }
                 else
@@ -792,7 +796,8 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             // Not getting anywhere on its own: counts towards flying home.
-            stuckTimer = target == null && Math.Abs(dx) > 100f && Math.Abs(Projectile.velocity.X) < 0.5f && landed
+            // (A wall between it and its place, close by you, is no reason to fly.)
+            stuckTimer = target == null && toPlayer > 200f && Math.Abs(dx) > 100f && Math.Abs(Projectile.velocity.X) < 0.5f && landed
                 ? stuckTimer + 1
                 : 0;
         }
@@ -824,8 +829,7 @@ namespace Eternia.Content.Projectiles.Summoner
 
         private void IdleInAir(Player player, float speed, float inertia)
         {
-            int slot = Projectile.minionPos;
-            Vector2 idle = player.Center + new Vector2((-40f - 28f * (slot % 5)) * player.direction, -50f - 14f * (slot / 5));
+            Vector2 idle = player.Center + new Vector2(player.GetModPlayer<SummonCampPlayer>().Follow(Projectile.width), -50f);
             float distance = Vector2.Distance(Projectile.Center, idle);
 
             if (distance > 1600f)
@@ -835,7 +839,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
-            if (distance > 40f)
+            if (distance > 24f)
             {
                 Steer(idle, speed, inertia);
             }
@@ -1002,6 +1006,11 @@ namespace Eternia.Content.Projectiles.Summoner
             else if (Math.Abs(Projectile.velocity.X) > 0.2f)
             {
                 Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
+            }
+            else if (target == null)
+            {
+                // waiting by you, it looks where you look
+                Projectile.spriteDirection = Main.player[Projectile.owner].GetModPlayer<SummonCampPlayer>().Facing;
             }
 
             float angle = (float)Math.Atan2(Projectile.velocity.Y, Projectile.velocity.X);

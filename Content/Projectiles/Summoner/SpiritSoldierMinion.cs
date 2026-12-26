@@ -38,6 +38,7 @@ namespace Eternia.Content.Projectiles.Summoner
         public static readonly Color Deep = new Color(40, 82, 140);
 
         public override int AttackInterval => AttackTicks;
+        protected override Vector2 Bulk => new Vector2(44f, 52f);
         public override float MoveSpeed => 9.5f;
         public override float Inertia => 12f;
 
@@ -132,8 +133,12 @@ namespace Eternia.Content.Projectiles.Summoner
             if (Rank == 0)
             {
                 legion.PhalanxFoe = -1;
-                legion.PhalanxFace = player.direction;
-                Vector2 to = Standing(player.MountedCenter + new Vector2(player.direction * 58f, 0f));
+                SummonCampPlayer camp = player.GetModPlayer<SummonCampPlayer>();
+                legion.PhalanxFace = camp.Facing;
+                // the last row leaves you the same air as everyone else's camp, and the camp leaves them their ground
+                float front = SummonCampPlayer.Clear + Bulk.X / 2f + 5f + (Ranks - 1) / Files * RankGap;
+                camp.Hold(front + Bulk.X / 2f);
+                Vector2 to = Standing(player.MountedCenter + new Vector2(camp.Facing * front, 0f));
                 legion.PhalanxAt = Vector2.DistanceSquared(legion.PhalanxAt, to) > 900f * 900f ? to : Vector2.Lerp(legion.PhalanxAt, to, 0.2f);
             }
 

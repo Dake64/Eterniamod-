@@ -33,7 +33,6 @@ namespace Eternia.Content.Projectiles.Summoner
         public virtual float ShotSpeed => 11f;
         public virtual float Range => 600f;
         public virtual float MoveSpeed => 11f;
-        public virtual float Inertia => 14f;
 
         protected virtual int ShotType => ModContent.ProjectileType<DroneLaser>();
 
@@ -241,6 +240,10 @@ namespace Eternia.Content.Projectiles.Summoner
                 {
                     Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
                 }
+                else
+                {
+                    Projectile.spriteDirection = player.direction;
+                }
             }
 
             if (Face != 0)
@@ -382,37 +385,27 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
-        // Hold a slot in the formation ring around the engineer.
+        // Hold its post by the engineer.
         private void Hover(Player player)
         {
             Vector2 station = Station(player);
 
-            float dist = Vector2.Distance(Projectile.Center, station);
-
-            if (dist > 1600f)
+            if (Vector2.DistanceSquared(Projectile.Center, station) > 1600f * 1600f)
             {
                 Projectile.Center = station;
                 Projectile.velocity = Vector2.Zero;
                 return;
             }
 
-            if (dist > 20f)
-            {
-                Vector2 desired =
-                    (station - Projectile.Center).SafeNormalize(Vector2.Zero) * MoveSpeed;
-
-                Projectile.velocity =
-                    (Projectile.velocity * (Inertia - 1f) + desired) / Inertia;
-            }
-            else
-            {
-                Projectile.velocity *= 0.9f;
-            }
+            Glide(station, Math.Max(MoveSpeed, player.velocity.Length() + 4f));
         }
 
-        // Its post by the engineer with nothing to do: a place in the ring.
+        // The room it takes in the camp: its drawing (one frame of its sheet).
+        protected abstract Vector2 Bulk { get; }
+
+        // Its post by the engineer: a place on a flank, at the height of your head.
         protected virtual Vector2 Station(Player player) =>
-            player.Center + (MathHelper.TwoPi * (Projectile.identity % 6 / 6f)).ToRotationVector2() * 70f + new Vector2(0f, -40f);
+            player.GetModPlayer<SummonCampPlayer>().Place(Bulk, 26f);
 
         private void Fire(Player player, NPC target)
         {
