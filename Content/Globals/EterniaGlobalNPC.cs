@@ -2,9 +2,11 @@ using System.Collections.Generic;
 using System.IO;
 using ETERNIA;
 using Eternia.Content.Players;
+using Eternia.Content.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -181,16 +183,97 @@ namespace Eternia.Content.Globals
 
             announced = true;
 
-            // 0..1 up the ladder, so the banner's drama tracks the roll.
-            float rarityPower =
-                (float)(int)rarity / (float)(int)EnemyRarity.Nightmare;
+            // A Prototype has an entrance of its own (D-071), with its name at a fixed tick: its rarity
+            // lands at that very tick, and writes the name itself.
+            int nameAt = npc.ModNPC is NPCs.Bosses.PrototypeBoss prototype ? prototype.TicksToTitle : 0;
 
             Content.UI.BossRarityBannerUI.Show(
-                GetRarityText(rarity).ToUpperInvariant(),
-                npc.FullName,
-                GetRarityColor(rarity),
-                rarityPower);
+                npc,
+                (int)rarity,
+                GetRarityText(rarity),
+                enemyLevel,
+                OneBossIn(rarity),
+                nameAt);
         }
+
+        // One boss in how many is this rare: what the screen says under its name, read from the table
+        // that rolls it.
+        public static int OneBossIn(EnemyRarity enemyRarity)
+        {
+            float below = 0f;
+
+            foreach (EnemyRarityProfile profile in BossProfiles)
+            {
+                if (profile.Rarity == enemyRarity)
+                {
+                    return System.Math.Max(1, (int)System.Math.Round(1f / (profile.MaxRoll - below)));
+                }
+
+                below = profile.MaxRoll;
+            }
+
+            return 1;
+        }
+
+        // --- How it looks ---------------------------------------------------------------------
+        // Each rarity has its own way of moving (Rarities.RarityAura, D-081): this only says WHERE
+        // the body is on the screen and which frame of its sprite is showing.
+
+        private bool seen;
+
+        // Where vanilla draws it: Main.DrawNPCDirect stands the frame on the foot of the hitbox, four
+        // pixels down, plus Main.NPCAddHeight. The old aura was centred on the hitbox instead, so on
+        // anything whose sprite is taller than its box it glowed a few pixels off the body.
+        private bool TryBody(NPC npc, Vector2 screenPos, out RarityAura.RareBody body)
+        {
+            body = default;
+
+            if (rarity == EnemyRarity.Common || npc.IsABestiaryIconDummy)
+            {
+                return false;
+            }
+
+            float opacity = npc.Opacity;
+            Silhouette shape = null;
+
+            // The Prototypes draw themselves in pieces: their own sheet is not what is on screen.
+            if (npc.ModNPC is NPCs.Bosses.PrototypeBoss prototype)
+            {
+                opacity *= prototype.BodyOpacity;
+            }
+            else
+            {
+                shape = Silhouette.Of(TextureAssets.Npc[npc.type].Value, npc.frame, out bool later);
+
+                if (later)
+                {
+                    return false;
+                }
+            }
+
+            Vector2 origin = npc.frame.Size() / 2f;
+            Vector2 foot = new Vector2(npc.Center.X, npc.position.Y + npc.height + 4f + npc.gfxOffY + Main.NPCAddHeight(npc));
+
+            body = new RarityAura.RareBody
+            {
+                Pivot = (shape == null ? npc.Center : foot - new Vector2(0f, origin.Y * npc.scale)) - screenPos,
+                Origin = origin,
+                Rotation = npc.rotation,
+                Scale = npc.scale,
+                Effects = npc.spriteDirection == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None,
+                Shape = shape,
+                Half = npc.Size / 2f,
+                Opacity = opacity,
+                Seed = npc.whoAmI * 13 + npc.type,
+                Drift = npc.velocity,
+                Quiet = IsSegment(npc),
+            };
+
+            return true;
+        }
+
+        // A piece of a worm: its life is the head's, and so is the plate.
+        private static bool IsSegment(NPC npc) => npc.realLife >= 0 && npc.realLife != npc.whoAmI;
 
         public override bool PreDraw(
             NPC npc,
@@ -198,119 +281,34 @@ namespace Eternia.Content.Globals
             Vector2 screenPos,
             Color drawColor)
         {
-            if (rarity == EnemyRarity.Common)
+            if (TryBody(npc, screenPos, out RarityAura.RareBody body))
             {
-                return true;
-            }
-
-            float intensity = GetRarityIntensity(rarity);
-
-            float pulse =
-                0.5f + 0.5f * (float)System.Math.Sin(
-                    Main.GlobalTimeWrappedHourly * (2f + intensity * 3f));
-
-            Texture2D texture =
-                TextureAssets.Npc[npc.type].Value;
-
-            Rectangle frame = npc.frame;
-
-            Vector2 origin =
-                new Vector2(frame.Width / 2f, frame.Height / 2f);
-
-            Vector2 drawPos =
-                npc.Center - screenPos + new Vector2(0f, npc.gfxOffY);
-
-            SpriteEffects effects =
-                npc.spriteDirection == 1
-                    ? SpriteEffects.FlipHorizontally
-                    : SpriteEffects.None;
-
-            // A pulsing ring of tinted echoes behind the sprite = glowing aura.
-            //
-            // The echo alpha was tuned on 30-40 px enemies, where ten copies a few pixels out
-            // make a thin halo. On a boss-sized sprite the same copies pile up into a solid
-            // shell of colour around (and, wherever the sprite has gaps, through) the body.
-            // Thin it by the sprite's bulk so the halo stays a rim on anything big.
-            float bulk =
-                MathHelper.Clamp(
-                    System.Math.Max(frame.Width, frame.Height) * npc.scale / 48f, 1f, 5f);
-
-            float bulkFade = 1f / (float)System.Math.Sqrt(bulk);
-
-            Color glow =
-                GetRarityColor(rarity) *
-                (0.14f + intensity * 0.24f) *
-                (0.65f + 0.35f * pulse) *
-                bulkFade;
-
-            int copies = System.Math.Min(18, 4 + (int)(intensity * 6f));
-
-            float radius =
-                (2.5f + intensity * 6f) * (0.7f + 0.3f * pulse);
-
-            // Nightmare aura shakes for an unstable, dreadful feel.
-            if (rarity == EnemyRarity.Nightmare)
-            {
-                float shake = Main.GlobalTimeWrappedHourly * 40f;
-                drawPos +=
-                    new Vector2(
-                        (float)System.Math.Sin(shake * 1.3f),
-                        (float)System.Math.Cos(shake)) * 1.8f;
-            }
-
-            for (int i = 0; i < copies; i++)
-            {
-                float angle =
-                    MathHelper.TwoPi * i / copies +
-                    Main.GlobalTimeWrappedHourly * intensity;
-
-                Vector2 offset = angle.ToRotationVector2() * radius;
-
-                spriteBatch.Draw(
-                    texture,
-                    drawPos + offset,
-                    frame,
-                    glow,
-                    npc.rotation,
-                    origin,
-                    npc.scale,
-                    effects,
-                    0f);
-            }
-
-            // Top tiers get a second, slower, counter-rotating outer ring.
-            if (rarity >= EnemyRarity.Mythic)
-            {
-                Color outerGlow =
-                    GetRarityColor(rarity) *
-                    (0.09f + intensity * 0.08f) *
-                    (0.5f + 0.5f * pulse) *
-                    bulkFade;
-
-                float outerRadius = radius * 1.8f;
-
-                for (int i = 0; i < 6; i++)
-                {
-                    float angle =
-                        MathHelper.TwoPi * i / 6f -
-                        Main.GlobalTimeWrappedHourly * intensity * 0.6f;
-
-                    Vector2 offset = angle.ToRotationVector2() * outerRadius;
-
-                    spriteBatch.Draw(
-                        texture,
-                        drawPos + offset,
-                        frame,
-                        outerGlow,
-                        npc.rotation,
-                        origin,
-                        npc.scale,
-                        effects,
-                        0f);
-                }
+                GreetFirstSight(npc, screenPos);
+                RarityAura.DrawBehind(spriteBatch, body, (int)rarity, Main.GlobalTimeWrappedHourly);
             }
 
             return true;
+        }
+
+        // One in thirty is Legendary or better: the first time it is well inside the screen, it says
+        // so. A boss has its own screen (BossRarityBannerUI).
+        private void GreetFirstSight(NPC npc, Vector2 screenPos)
+        {
+            if (seen || npc.boss || rarity < EnemyRarity.Legendary || IsSegment(npc) || Main.gamePaused)
+            {
+                return;
+            }
+
+            Vector2 at = npc.Center - screenPos;
+
+            if (at.X < 60f || at.Y < 60f || at.X > Main.screenWidth - 60f || at.Y > Main.screenHeight - 60f)
+            {
+                return;
+            }
+
+            seen = true;
+            RarityAura.Burst(npc.Center, (int)rarity, System.Math.Max(npc.width, npc.height) / 2f);
+            SoundEngine.PlaySound(SoundID.Item29 with { Pitch = 0.4f - 0.25f * ((int)rarity - (int)EnemyRarity.Legendary), Volume = 0.55f }, npc.Center);
         }
 
         public override void DrawEffects(
@@ -347,27 +345,6 @@ namespace Eternia.Content.Globals
                 lightColor.R / 255f * lightScale,
                 lightColor.G / 255f * lightScale,
                 lightColor.B / 255f * lightScale);
-
-            if (Main.rand.NextFloat() < 0.10f + intensity * 0.32f)
-            {
-                Vector2 spawn =
-                    npc.position +
-                    new Vector2(
-                        Main.rand.NextFloat(npc.width),
-                        Main.rand.NextFloat(npc.height));
-
-                Dust dust =
-                    Dust.NewDustPerfect(spawn, RarityDust(rarity));
-
-                dust.noGravity = true;
-                dust.scale = 0.85f + intensity * 0.85f;
-                dust.velocity =
-                    new Vector2(
-                        Main.rand.NextFloat(-1f, 1f),
-                        -1.1f - intensity);
-                dust.color = color;
-                dust.fadeIn = 1f + intensity;
-            }
         }
 
         public override void PostDraw(
@@ -383,10 +360,18 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            DrawEnemyBadge(
-                npc,
-                spriteBatch,
-                screenPos);
+            if (TryBody(npc, screenPos, out RarityAura.RareBody body))
+            {
+                RarityAura.DrawInFront(spriteBatch, body, (int)rarity, Main.GlobalTimeWrappedHourly);
+            }
+
+            if (!npc.IsABestiaryIconDummy && !IsSegment(npc))
+            {
+                DrawEnemyBadge(
+                    npc,
+                    spriteBatch,
+                    screenPos);
+            }
         }
 
         // --- Who did the damage ---------------------------------------------------------------
@@ -419,6 +404,12 @@ namespace Eternia.Content.Globals
 
         public override void HitEffect(NPC npc, NPC.HitInfo hit)
         {
+            // A rare one falls as what it was, on every screen that sees it.
+            if (npc.life <= 0 && rarity != EnemyRarity.Common && !Main.dedServ && !IsSegment(npc))
+            {
+                RarityAura.Burst(npc.Center, (int)rarity, System.Math.Max(npc.width, npc.height) / 2f);
+            }
+
             if (Main.netMode == NetmodeID.MultiplayerClient || ShouldIgnore(npc))
             {
                 return;
@@ -659,7 +650,7 @@ namespace Eternia.Content.Globals
             // Common non-boss enemies get only a tiny level tag to avoid clutter.
             if (rarity == EnemyRarity.Common && !npc.boss)
             {
-                string levelText = $"Lv.{enemyLevel}";
+                string levelText = RarityBadge.LevelText(enemyLevel);
                 float levelScale = 0.5f;
 
                 Vector2 size =
@@ -680,75 +671,21 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            float intensity = GetRarityIntensity(rarity);
-            Color color = GetRarityColor(rarity);
+            float opacity = npc.ModNPC is NPCs.Bosses.PrototypeBoss prototype ? prototype.BodyOpacity : 1f;
 
-            string text =
-                $"{GetRarityText(rarity)}  Lv.{enemyLevel}";
-
-            float pulse =
-                0.85f + 0.15f * (float)System.Math.Sin(
-                    Main.GlobalTimeWrappedHourly * (3f + intensity * 4f));
-
-            float scale =
-                (0.6f + intensity * 0.32f) *
-                (rarity >= EnemyRarity.SuperRare ? pulse : 1f);
-
-            Vector2 textSize =
-                FontAssets.MouseText.Value.MeasureString(text) * scale;
-
-            Vector2 drawPosition =
-                new Vector2(
-                    npc.Center.X - screenPos.X,
-                    npc.position.Y - screenPos.Y - 34f - intensity * 10f);
-
-            drawPosition.X -= textSize.X / 2f;
-
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
-
-            Rectangle plate =
-                new Rectangle(
-                    (int)drawPosition.X - 8,
-                    (int)drawPosition.Y - 3,
-                    (int)textSize.X + 16,
-                    (int)textSize.Y + 6);
-
-            spriteBatch.Draw(pixel, plate, Color.Black * (0.34f + intensity * 0.3f));
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(plate.X, plate.Bottom - 2, plate.Width, 2),
-                color * 0.9f);
-
-            // Glow halo behind the text for high rarities.
-            int glowSteps =
-                rarity >= EnemyRarity.Rare
-                    ? 3 + (int)(intensity * 3f)
-                    : 0;
-
-            for (int i = 0; i < glowSteps; i++)
+            if (opacity <= 0f)
             {
-                float angle =
-                    MathHelper.TwoPi * i / System.Math.Max(1, glowSteps);
-
-                Vector2 offset =
-                    angle.ToRotationVector2() *
-                    (1.4f + intensity * 1.6f) * pulse;
-
-                Utils.DrawBorderString(
-                    spriteBatch,
-                    text,
-                    drawPosition + offset,
-                    color * 0.45f,
-                    scale);
+                return;
             }
 
-            Utils.DrawBorderString(
+            RarityBadge.Draw(
                 spriteBatch,
-                text,
-                drawPosition,
-                color,
-                scale);
+                new Vector2(npc.Center.X - screenPos.X, npc.position.Y - screenPos.Y - 14f + npc.gfxOffY),
+                GetRarityText(rarity),
+                (int)rarity,
+                enemyLevel,
+                Main.GlobalTimeWrappedHourly,
+                opacity);
         }
 
         public static string GetRarityText(EnemyRarity enemyRarity)
@@ -879,19 +816,6 @@ namespace Eternia.Content.Globals
                 EnemyRarity.Ancient => 1.8f,
                 EnemyRarity.Nightmare => 2.2f,
                 _ => 0f
-            };
-        }
-
-        private static int RarityDust(EnemyRarity enemyRarity)
-        {
-            return enemyRarity switch
-            {
-                EnemyRarity.Nightmare => DustID.Shadowflame,
-                EnemyRarity.Ancient => DustID.IceTorch,
-                EnemyRarity.Mythic => DustID.PurpleTorch,
-                EnemyRarity.Legendary => DustID.RedTorch,
-                EnemyRarity.SuperRare => DustID.GoldFlame,
-                _ => DustID.Enchanted_Gold
             };
         }
 

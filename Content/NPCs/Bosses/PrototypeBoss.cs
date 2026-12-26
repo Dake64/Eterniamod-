@@ -231,6 +231,12 @@ namespace Eternia.Content.NPCs.Bosses
         // While a form makes its entrance (it neither strikes nor can be struck, and keeps the
         // summoner as its target).
         internal bool Arriving => action == Action.Intro && Form != null && !Dying;
+
+        // How much of the body is on the screen: its rarity (EterniaGlobalNPC) shows no more than that.
+        internal float BodyOpacity => Arriving ? Form.ArrivalOpacity : 1f;
+
+        // Ticks until its entrance writes its name; 0 when it has none.
+        internal int TicksToTitle => Arriving ? System.Math.Max(0, PrototypeForm.TitleTick - actionTimer) : 0;
         private int step;
         private int reps;
         private int phase = 1;

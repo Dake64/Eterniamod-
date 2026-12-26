@@ -3,222 +3,199 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
+using ReLogic.Graphics;
+
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
-using Terraria.Audio;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
+using Eternia.Content.Rarities;
+
 namespace Eternia.Content.UI
 {
-    // A boss rolling a rarity is the single most interesting thing that can happen when one
-    // spawns -- and it used to be announced by a small tag over its head, which is easy to miss
-    // entirely at the moment the fight starts. This is the moment given weight:
+    // A RARE BOSS ARRIVES (D-081). A boss rolling a rarity is the most interesting thing that can
+    // happen when one spawns, and the plate over its head is easy to miss at that very moment:
     //
-    //   1. SLAM   the rarity name crashes in oversized and settles, two bars sweep out from the
-    //             centre, the screen washes in the rarity's colour and the camera kicks.
-    //   2. HOLD   the name pulses while the boss name sits beneath it.
-    //   3. FADE   everything drains away.
+    //   1. OMEN   the scene of that rarity gathers (BossRarityScenes: each has its own);
+    //   2. NAME   the rarity's name lands, large, moving its own way (RarityText), and under it who
+    //             came, its level and how seldom that happens;
+    //   3. FADE   it goes, and the fight has the screen again.
     //
-    // The drama scales with the rarity, so a Rare spawn is a flicker and a Nightmare is an event.
+    // It used to be one title card in six colours, over a screen that stayed dark for four seconds
+    // while the boss was already hitting. This class keeps the time, the words and the sounds; what
+    // is painted is the scene's. Local to each client: the rarity travels with the boss, not this.
     public class BossRarityBannerUI : ModSystem
     {
-        private static int elapsed;
-        private static string rarityText = string.Empty;
+        // Farther than this, it is someone else's boss.
+        private const float Reach = 5000f;
+
+        private static bool playing;
+        private static int tick;
+        private static int tier;
+        private static int boss = -1;
+        private static string word = string.Empty;
         private static string bossName = string.Empty;
-        private static Color accent = Color.White;
-        private static float power;
+        private static string epithet = string.Empty;
+        private static string fact = string.Empty;
 
-        // Dread is anticipation, not spectacle: the world darkens and closes in BEFORE the name
-        // lands. A Rare barely gets a beat of it; a Nightmare gets a long, ugly wait.
-        private static int DreadTicks => (int)(6f + power * 46f);
+        // Ticks until the name lands: the rarer, the longer it is felt coming.
+        private static readonly int[] Omens = { 16, 16, 16, 28, 40, 56, 58, 86 };
 
-        private static int SlamAt => DreadTicks;
+        // Ticks from the name to the end.
+        private static readonly int[] Stays = { 100, 100, 110, 126, 150, 160, 168, 178 };
 
-        private static int TotalTicks => DreadTicks + 150 + (int)(power * 70f);
+        public static int OmenTicks(int rarity) => Omens[System.Math.Clamp(rarity, 0, Omens.Length - 1)];
 
-        // power: 0..1, how far up the rarity ladder this roll sits.
-        public static void Show(string rarity, string boss, Color color, float rarityPower)
+        // True while this boss has the screen: whoever else would write its name leaves it to this.
+        public static bool Announces(NPC npc) => playing && npc != null && npc.whoAmI == boss;
+
+        // oneIn: one boss in how many is this rare. nameAt: for a boss with an entrance of its own,
+        // the tick (from now) at which the name must land; 0 for one that is simply there.
+        public static void Show(NPC npc, int rarity, string rarityWord, int level, int oneIn, int nameAt = 0)
         {
-            rarityText = rarity ?? string.Empty;
-            bossName = boss ?? string.Empty;
-            accent = color;
-            power = MathHelper.Clamp(rarityPower, 0f, 1f);
-            elapsed = 1;
-
-            // A low, wrong sound opens the dread; the impact lands later, on the slam.
-            SoundEngine.PlaySound(
-                power >= 0.5f ? SoundID.ForceRoarPitched : SoundID.Item122,
-                Main.LocalPlayer.position);
-        }
-
-        // Deterministic 0..1 noise. The banner must look identical on every client and across
-        // a resume, so nothing here may touch Main.rand.
-        private static float Hash01(int i, float salt)
-        {
-            double v = System.Math.Sin(i * 12.9898 + salt * 78.233) * 43758.5453;
-
-            return (float)(v - System.Math.Floor(v));
-        }
-
-        // Motes of ash drifting upward. They give the empty air depth and motion, which is what
-        // separates "a title card" from "the room is wrong".
-        private static void DrawEmbers(
-            SpriteBatch spriteBatch, Texture2D pixel, float time, float amount)
-        {
-            if (amount <= 0.01f)
+            if (Main.dedServ || Main.LocalPlayer == null || Vector2.Distance(Main.LocalPlayer.Center, npc.Center) > Reach)
             {
                 return;
             }
 
-            int count = 22 + (int)(power * 42f);
-
-            for (int i = 0; i < count; i++)
+            // Two at once (the Twins, the parts of the Moon Lord): the rarer has the screen.
+            if (playing && rarity <= tier)
             {
-                float speed = 0.05f + Hash01(i, 3f) * 0.14f;
-                float phase = Hash01(i, 7f);
-
-                float travel = (time * speed + phase) % 1f;
-
-                float x = Hash01(i, 1f) * Main.screenWidth
-                    + (float)System.Math.Sin(time * 0.8f + i) * 14f;
-
-                float y = Main.screenHeight * (1f - travel);
-
-                // Fade in from the bottom and out at the top so none of them pop.
-                float life = (float)System.Math.Sin(travel * System.Math.PI);
-
-                int size = 1 + (int)(Hash01(i, 11f) * 2f);
-
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle((int)x, (int)y, size, size),
-                    accent * (life * 0.55f * amount));
+                return;
             }
+
+            tier = rarity;
+            boss = npc.whoAmI;
+            word = (rarityWord ?? string.Empty).ToUpperInvariant();
+            tick = nameAt > 0 ? OmenTicks(rarity) - nameAt : 0;
+            playing = true;
+
+            // "Prototype-01, Vessel of the Blade": the name, then what it became.
+            string full = npc.FullName ?? string.Empty;
+            int comma = full.IndexOf(", ", System.StringComparison.Ordinal);
+            bossName = comma > 0 ? full.Substring(0, comma) : full;
+            epithet = comma > 0 ? full.Substring(comma + 2) : string.Empty;
+            fact = Language.GetTextValue("Mods.ETERNIA.BossRarity.Fact", level, oneIn);
         }
 
-        // Thin streaks racing across the frame while the dread builds -- pressure, movement,
-        // something coming.
-        private static void DrawStreaks(
-            SpriteBatch spriteBatch, Texture2D pixel, float time, float dread)
+        private static void Stop()
         {
-            int count = (int)(power * 7f);
-
-            for (int i = 0; i < count; i++)
-            {
-                float phase = Hash01(i, 23f);
-                float t = (time * (0.5f + Hash01(i, 29f)) + phase) % 1f;
-
-                int w = 60 + (int)(Hash01(i, 31f) * 260f);
-                int x = (int)(t * (Main.screenWidth + w)) - w;
-                int y = (int)(Hash01(i, 37f) * Main.screenHeight);
-
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(x, y, w, 1),
-                    accent * (0.22f * dread * (float)System.Math.Sin(t * System.Math.PI)));
-            }
+            playing = false;
+            boss = -1;
         }
 
-        // An expanding hollow frame at the moment of impact.
-        private static void DrawShockwave(
-            SpriteBatch spriteBatch, Texture2D pixel, int sinceSlam, int centerX, int centerY)
-        {
-            for (int ring = 0; ring < 3; ring++)
-            {
-                int t = sinceSlam - ring * 5;
+        public override void Unload() => Stop();
 
-                if (t < 0 || t > 26)
-                {
-                    continue;
-                }
-
-                float p = t / 26f;
-                int halfW = (int)(60 + p * (Main.screenWidth * 0.55f));
-                int halfH = (int)(20 + p * 190f);
-
-                Color c = accent * ((1f - p) * 0.5f);
-
-                var r = new Rectangle(
-                    centerX - halfW, centerY - halfH, halfW * 2, halfH * 2);
-
-                spriteBatch.Draw(pixel, new Rectangle(r.X, r.Y, r.Width, 2), c);
-                spriteBatch.Draw(pixel, new Rectangle(r.X, r.Bottom - 2, r.Width, 2), c);
-                spriteBatch.Draw(pixel, new Rectangle(r.X, r.Y, 2, r.Height), c);
-                spriteBatch.Draw(pixel, new Rectangle(r.Right - 2, r.Y, 2, r.Height), c);
-            }
-        }
-
-        // Corner brackets closing around the name, like something being locked onto.
-        private static void DrawBrackets(
-            SpriteBatch spriteBatch, Texture2D pixel,
-            int centerX, int centerY, float settle, float alpha)
-        {
-            int reach = (int)(190 + power * 150f);
-            int inset = (int)((1f - settle) * 90f);
-
-            int left = centerX - reach + inset;
-            int right = centerX + reach - inset;
-            int top = centerY - 40;
-            int bottom = centerY + 40;
-
-            int len = 26 + (int)(power * 20f);
-            Color c = accent * (0.8f * alpha);
-
-            // Top-left, top-right, bottom-left, bottom-right.
-            spriteBatch.Draw(pixel, new Rectangle(left, top, len, 2), c);
-            spriteBatch.Draw(pixel, new Rectangle(left, top, 2, len / 2), c);
-
-            spriteBatch.Draw(pixel, new Rectangle(right - len, top, len, 2), c);
-            spriteBatch.Draw(pixel, new Rectangle(right - 2, top, 2, len / 2), c);
-
-            spriteBatch.Draw(pixel, new Rectangle(left, bottom, len, 2), c);
-            spriteBatch.Draw(pixel, new Rectangle(left, bottom - len / 2, 2, len / 2), c);
-
-            spriteBatch.Draw(pixel, new Rectangle(right - len, bottom, len, 2), c);
-            spriteBatch.Draw(pixel, new Rectangle(right - 2, bottom - len / 2, 2, len / 2), c);
-        }
-
-        // Fired at the slam, once the dread has had time to sit.
-        private static void Impact()
-        {
-            SoundEngine.PlaySound(
-                power >= 0.75f ? SoundID.Roar : SoundID.Item122,
-                Main.LocalPlayer.position);
-
-            if (power >= 0.35f)
-            {
-                Main.instance.CameraModifiers.Add(
-                    new PunchCameraModifier(
-                        Main.LocalPlayer.Center,
-                        new Vector2(0f, 1f),
-                        4f + power * 8f,
-                        7f,
-                        (int)(16 + power * 20),
-                        1000f,
-                        "EterniaBossRarity"));
-            }
-        }
-
-        public override void Unload() => elapsed = 0;
+        public override void OnWorldUnload() => Stop();
 
         public override void UpdateUI(GameTime gameTime)
         {
-            if (elapsed <= 0 || elapsed > TotalTicks)
+            if (!playing)
             {
-                elapsed = 0;
                 return;
             }
 
-            elapsed++;
-
-            // The hit lands at the end of the dread, not when the banner was requested.
-            if (elapsed == SlamAt)
+            // A boss gone before its entrance ended has nothing to announce.
+            if (tick < 0 && !Main.npc[boss].active)
             {
-                Impact();
+                Stop();
+                return;
             }
+
+            tick++;
+
+            if (tick > OmenTicks(tier) + Stays[tier])
+            {
+                Stop();
+                return;
+            }
+
+            Sounds();
+        }
+
+        // The sound goes with what is seen: the thing coming, then the blow.
+        private static void Sounds()
+        {
+            int after = tick - OmenTicks(tier);
+
+            if (tick == 1)
+            {
+                switch (tier)
+                {
+                    case RarityLook.SuperRare:
+                        Play(SoundID.Item9, -0.3f, 0.8f);
+                        break;
+                    case RarityLook.Legendary:
+                        Play(SoundID.Item34, -0.5f, 0.9f);
+                        break;
+                    case RarityLook.Mythic:
+                        Play(SoundID.Item8, -0.4f, 0.9f);
+                        break;
+                    case RarityLook.Ancient:
+                        Play(SoundID.Item15, -0.8f, 0.8f);
+                        break;
+                }
+            }
+
+            if (tier == RarityLook.Nightmare && System.Array.IndexOf(BossRarityScenes.Heartbeats, tick) >= 0)
+            {
+                Play(SoundID.Item14, -0.95f, 0.5f);
+            }
+
+            if (after != 0)
+            {
+                return;
+            }
+
+            switch (tier)
+            {
+                case RarityLook.SuperRare:
+                    Play(SoundID.Item4, 0.1f, 0.8f);
+                    break;
+                case RarityLook.Legendary:
+                    Play(SoundID.Item74, -0.2f, 0.9f);
+                    Play(SoundID.Roar, 0f, 0.6f);
+                    break;
+                case RarityLook.Mythic:
+                    Play(SoundID.Item29, -0.4f, 0.9f);
+                    Play(SoundID.Item122, 0.2f, 0.6f);
+                    break;
+                case RarityLook.Ancient:
+                    Play(SoundID.Item70, -0.5f, 1f);
+                    Play(SoundID.Item14, -0.6f, 0.7f);
+                    break;
+                case RarityLook.Nightmare:
+                    Play(SoundID.ForceRoarPitched, -0.4f, 1f);
+                    Play(SoundID.NPCDeath10, -0.6f, 0.7f);
+                    break;
+                default:
+                    Play(SoundID.Item29, 0.3f, 0.7f);
+                    break;
+            }
+
+            if (tier >= RarityLook.Legendary)
+            {
+                Main.instance.CameraModifiers.Add(new PunchCameraModifier(
+                    Main.LocalPlayer.Center, new Vector2(0f, 1f), 3f + (tier - RarityLook.Legendary) * 2.5f, 7f, 20, 1000f, "EterniaBossRarity"));
+            }
+
+            // And the boss itself bursts in what it is made of.
+            NPC npc = boss >= 0 && boss < Main.maxNPCs ? Main.npc[boss] : null;
+
+            if (npc != null && npc.active && npc.boss)
+            {
+                RarityAura.Burst(npc.Center, tier, System.Math.Max(npc.width, npc.height) / 2f);
+            }
+        }
+
+        private static void Play(SoundStyle sound, float pitch, float volume)
+        {
+            SoundEngine.PlaySound(sound with { Pitch = pitch, Volume = volume });
         }
 
         public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
@@ -231,206 +208,97 @@ namespace Eternia.Content.UI
                     index,
                     new LegacyGameInterfaceLayer(
                         "Eternia: Boss Rarity Banner",
-                        Draw,
+                        () => EterniaUI.GuardedDraw("rare boss's arrival", Draw),
                         InterfaceScaleType.UI));
             }
         }
 
-        private bool Draw()
+        private static bool Draw()
         {
-            if (elapsed <= 0 || elapsed > TotalTicks)
+            if (!playing || tick < 0 || Main.mapFullscreen)
             {
                 return true;
             }
 
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D pixel = TextureAssets.MagicPixel.Value;
+            DynamicSpriteFont big = FontAssets.DeathText.Value;
 
-            float time = Main.GlobalTimeWrappedHourly;
+            // High on the screen, over the fight; the Nightmare's eye stands over its name.
+            float scale = 1f + tier * 0.035f;
+            float width = RarityText.Width(big, word, scale);
+            float y = System.Math.Max(120f, Main.screenHeight * 0.2f) + (tier == RarityLook.Nightmare ? 92f : tier == RarityLook.Mythic ? 34f : 0f);
 
-            // 0 -> 1 across the dread, then 0 -> 1 across the slam.
-            float dread = MathHelper.Clamp(elapsed / (float)DreadTicks, 0f, 1f);
-            float slam = MathHelper.Clamp((elapsed - SlamAt) / 14f, 0f, 1f);
-            float settle = 1f - (1f - slam) * (1f - slam);
-
-            float fade = elapsed > TotalTicks - 45
-                ? (TotalTicks - elapsed) / 45f
-                : 1f;
-
-            float pulse = 0.5f + 0.5f * (float)System.Math.Sin(time * 4f);
-
-            int centerX = Main.screenWidth / 2;
-            int centerY = (int)(Main.screenHeight * 0.30f);
-
-            // --- DREAD: the world dims and closes in before anything is named ------------
-            // Darkening reads as threat where a bright wash reads as celebration, so the
-            // heavier the roll the darker it gets first.
-            float gloom = (0.20f + 0.45f * power) * dread * fade;
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(0, 0, Main.screenWidth, Main.screenHeight),
-                EterniaUI.PanelBackground * gloom);
-
-            // Letterbox bars sliding in from top and bottom -- the frame itself narrowing.
-            int barMax = (int)(Main.screenHeight * (0.06f + 0.07f * power));
-            int bar = (int)(barMax * dread);
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(0, 0, Main.screenWidth, bar),
-                EterniaUI.PanelBackground * (0.92f * fade));
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(0, Main.screenHeight - bar, Main.screenWidth, bar),
-                EterniaUI.PanelBackground * (0.92f * fade));
-
-            // A breathing rim of the rarity's colour along those edges: the danger is at the
-            // borders of your vision, not politely in the middle.
-            int rim = 2 + (int)(power * 4f);
-            Color rimColor = accent * ((0.35f + 0.45f * power) * (0.55f + 0.45f * pulse) * dread * fade);
-
-            spriteBatch.Draw(pixel, new Rectangle(0, bar, Main.screenWidth, rim), rimColor);
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(0, Main.screenHeight - bar - rim, Main.screenWidth, rim),
-                rimColor);
-
-            // Side vignette, so the whole screen feels squeezed on the worst rolls.
-            int side = (int)(Main.screenWidth * 0.10f * power * dread);
-
-            if (side > 0)
+            var shot = new BossRarityScenes.Shot
             {
-                spriteBatch.Draw(
-                    pixel, new Rectangle(0, 0, side, Main.screenHeight),
-                    accent * (0.14f * power * fade));
-                spriteBatch.Draw(
-                    pixel, new Rectangle(Main.screenWidth - side, 0, side, Main.screenHeight),
-                    accent * (0.14f * power * fade));
-            }
+                Tick = tick,
+                Omen = OmenTicks(tier),
+                Total = OmenTicks(tier) + Stays[tier],
+                Time = Main.GlobalTimeWrappedHourly,
+                Width = Main.screenWidth,
+                Height = Main.screenHeight,
+                Name = new Vector2(Main.screenWidth / 2, (int)y),
+                NameWidth = width,
+            };
 
-            DrawStreaks(spriteBatch, pixel, time, dread * fade);
-            DrawEmbers(spriteBatch, pixel, time, dread * fade);
+            BossRarityScenes.Draw(spriteBatch, shot, tier);
 
-            // Before the name lands, that is all there is: a closing frame, ash and streaks.
-            if (elapsed < SlamAt)
+            if (shot.After >= 0)
             {
-                return true;
+                Words(spriteBatch, shot, big, scale);
             }
-
-            DrawShockwave(spriteBatch, pixel, elapsed - SlamAt, centerX, centerY);
-
-            // --- SLAM + HOLD -------------------------------------------------------------
-            float alpha = slam * fade;
-
-            // A white blowout on the frame of impact.
-            if (elapsed - SlamAt < 4)
-            {
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(0, 0, Main.screenWidth, Main.screenHeight),
-                    Color.White * (0.25f * power * (1f - (elapsed - SlamAt) / 4f)));
-            }
-
-            // Reveal bars sweeping out from the centre.
-            int barW = (int)(Main.screenWidth * 0.5f * settle);
-            int barTh = 2 + (int)(power * 3f);
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(centerX - barW, centerY - 30, barW, barTh),
-                accent * (0.85f * alpha));
-
-            spriteBatch.Draw(
-                pixel,
-                new Rectangle(centerX, centerY + 34, barW, barTh),
-                accent * (0.85f * alpha));
-
-            // The name never fully settles on the worst rolls: it keeps twitching, which reads
-            // as something unstable rather than something being presented to you.
-            float jitter = power * power * 3.2f;
-
-            var nameOffset = new Vector2(
-                (float)System.Math.Sin(time * 43f) * jitter,
-                (float)System.Math.Cos(time * 57f) * jitter);
-
-            float nameScale = (1.35f + 0.55f * power) * (1f + (1f - settle) * 1.4f);
-
-            var nameRect = new Rectangle(
-                (int)nameOffset.X,
-                centerY - 22 + (int)nameOffset.Y,
-                Main.screenWidth,
-                44);
-
-            DrawBrackets(spriteBatch, pixel, centerX, centerY, settle, alpha);
-
-            int glowLayers = 4 + (int)(power * 4f);
-
-            for (int i = 0; i < glowLayers; i++)
-            {
-                float angle = MathHelper.TwoPi * i / glowLayers;
-                Vector2 off = angle.ToRotationVector2() * (2f + 4f * pulse * power);
-
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    rarityText,
-                    new Rectangle(
-                        nameRect.X + (int)off.X,
-                        nameRect.Y + (int)off.Y,
-                        nameRect.Width,
-                        nameRect.Height),
-                    accent * (0.30f * alpha),
-                    nameScale);
-            }
-
-            // Chromatic split: the red and cyan ghosts drift apart with the roll, so the worst
-            // rarities look like a signal breaking up rather than a title being displayed.
-            float split = power * (2.5f + 2f * pulse);
-
-            if (split > 0.5f)
-            {
-                EterniaUI.DrawCenteredText(
-                    spriteBatch, rarityText,
-                    new Rectangle(nameRect.X - (int)split, nameRect.Y, nameRect.Width, nameRect.Height),
-                    new Color(255, 40, 40) * (0.55f * alpha), nameScale);
-
-                EterniaUI.DrawCenteredText(
-                    spriteBatch, rarityText,
-                    new Rectangle(nameRect.X + (int)split, nameRect.Y, nameRect.Width, nameRect.Height),
-                    new Color(40, 230, 255) * (0.55f * alpha), nameScale);
-            }
-
-            EterniaUI.DrawCenteredText(
-                spriteBatch,
-                rarityText,
-                nameRect,
-                Color.Lerp(accent, Color.White, 0.35f) * alpha,
-                nameScale);
-
-            if (bossName.Length > 0)
-            {
-                // A hairline rule under the name, opening outward with the reveal, so the boss
-                // name reads as a caption rather than a second floating title.
-                int ruleW = (int)(150f * settle);
-
-                spriteBatch.Draw(
-                    pixel,
-                    new Rectangle(centerX - ruleW, centerY + 38, ruleW * 2, 1),
-                    accent * (0.5f * alpha));
-
-                EterniaUI.DrawCenteredText(
-                    spriteBatch,
-                    bossName,
-                    new Rectangle(0, centerY + 46, Main.screenWidth, 24),
-                    Color.White * (0.8f * alpha * settle),
-                    0.68f);
-            }
-
-            // Ash keeps drifting through the hold, not just the build-up.
-            DrawEmbers(spriteBatch, pixel, time, 0.7f * fade);
 
             return true;
+        }
+
+        private static void Words(SpriteBatch spriteBatch, in BossRarityScenes.Shot shot, DynamicSpriteFont big, float scale)
+        {
+            RarityLook look = RarityLook.Of(tier);
+            float arrive = shot.Since(0, 26f);
+
+            // Inside the Mythic's circle the three lines stand around its middle, clear of the ring.
+            float middle = shot.Name.Y - (tier == RarityLook.Mythic ? 20f : 0f);
+
+            // It lands a little larger than it stays.
+            float landing = 1f + 0.45f * (1f - shot.Since(0, 9f)) * (1f - shot.Since(0, 9f));
+            float size = scale * landing;
+            var at = new Vector2(shot.Name.X - RarityText.Width(big, word, size) / 2f, middle - 30f * size);
+            RarityText.Draw(spriteBatch, big, word, at, size, tier, shot.Out, shot.Time, arrive, 3f);
+
+            // Who it is; the Ancient's name fills its stone, so the rest is written under it.
+            float under = middle + (tier == RarityLook.Ancient ? BossRarityScenes.TabletHalf + 26f : 58f);
+            float shown = shot.Since(14, 16f) * shot.Out;
+
+            if (shown <= 0f)
+            {
+                return;
+            }
+
+            float rise = (1f - shot.Since(14, 16f)) * 10f;
+            Plain(spriteBatch, big, bossName, new Vector2(shot.Name.X, under + rise), 0.56f, Color.White * shown, look.Deep * shown);
+            under += 27f;
+
+            if (epithet.Length > 0)
+            {
+                Plain(spriteBatch, big, epithet, new Vector2(shot.Name.X, under + rise), 0.36f, Color.Lerp(look.Main, Color.White, 0.55f) * shown, look.Deep * shown);
+                under += 22f;
+            }
+
+            Plain(spriteBatch, FontAssets.MouseText.Value, fact, new Vector2(shot.Name.X, under + rise), 0.86f, Color.Lerp(look.Main, Color.White, 0.35f) * shown, look.Deep * shown);
+        }
+
+        // One centred line with a border, its middle at `at`.
+        private static void Plain(SpriteBatch spriteBatch, DynamicSpriteFont font, string text, Vector2 at, float scale, Color color, Color border)
+        {
+            Vector2 size = font.MeasureString(text) * scale;
+            var corner = new Vector2((int)(at.X - size.X / 2f), (int)(at.Y - size.Y * 0.46f));
+
+            for (int i = 0; i < 4; i++)
+            {
+                Vector2 off = i == 0 ? new Vector2(-2f, 0f) : i == 1 ? new Vector2(2f, 0f) : i == 2 ? new Vector2(0f, -2f) : new Vector2(0f, 2f);
+                spriteBatch.DrawString(font, text, corner + off, border, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
+            }
+
+            spriteBatch.DrawString(font, text, corner, color, 0f, Vector2.Zero, scale, SpriteEffects.None, 0f);
         }
     }
 }

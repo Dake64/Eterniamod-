@@ -178,19 +178,6 @@ namespace Eternia.Content.Affixes
             };
         }
 
-        public static int TierDust(AffixTier tier)
-        {
-            return tier switch
-            {
-                AffixTier.Nightmare => Terraria.ID.DustID.Shadowflame,
-                AffixTier.Ancient => Terraria.ID.DustID.IceTorch,
-                AffixTier.Mythic => Terraria.ID.DustID.PurpleTorch,
-                AffixTier.Legendary => Terraria.ID.DustID.RedTorch,
-                AffixTier.SuperRare => Terraria.ID.DustID.GoldFlame,
-                _ => Terraria.ID.DustID.Enchanted_Gold
-            };
-        }
-
         // Same colours as the enemy rarity badges, so the scale reads identically everywhere.
         public static Color TierColor(AffixTier tier)
         {

@@ -103,7 +103,7 @@ if ($global -notmatch "AffixTier\.Rare" -or $global -notmatch "AffixTier\.Legend
     throw "Rare+ should shine and Legendary+ should announce itself."
 }
 
-if ($global -notmatch "SoundEngine\.PlaySound" -or $global -notmatch "Dust\.NewDustPerfect") {
+if ($global -notmatch "SoundEngine\.PlaySound" -or $global -notmatch "RarityAura\.Burst") {
     throw "A Legendary+ drop should arrive with a burst and a sound."
 }
 
@@ -113,7 +113,8 @@ if ($global -notmatch "arrivalPlayed") {
     throw "The arrival burst should fire once, on the first world tick (after the roll has synced)."
 }
 
-if ($table -notmatch "TierIntensity" -or $table -notmatch "TierDust") {
+# The dust of each tier went away with D-081: the burst is made of what the rarity is made of.
+if ($table -notmatch "TierIntensity" -or $table -notmatch "TierColor") {
     throw "The affix table should drive how loudly each tier shines."
 }
 

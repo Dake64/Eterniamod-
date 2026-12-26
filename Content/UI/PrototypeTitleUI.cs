@@ -36,6 +36,12 @@ namespace Eternia.Content.UI
                 return;
             }
 
+            // A rare one is written by its rarity's own screen, at this same tick (D-081).
+            if (BossRarityBannerUI.Announces(npc))
+            {
+                return;
+            }
+
             // "Prototype-01, Vessel of the Blade": the name, then what it became.
             string name = npc.TypeName ?? "";
             int comma = name.IndexOf(", ");

@@ -17,6 +17,23 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Las rarezas y la llegada de un jefe raro (D-081)
+
+- **Objetivo:** el dueño: "quiero que mejores la animacion de rarezas y la animacion de pantalla cuando sale un boss de cierta rareza".
+- **Archivos principales:** `Content/Rarities/` (nuevo: `RarityAura`, `RarityBadge`, `RarityText`, `BossRarityScenes`,
+  `Silhouette`…), `Content/UI/BossRarityBannerUI.cs` (rehecho), `Content/Globals/EterniaGlobalNPC.cs` y
+  `EterniaAffixGlobalItem.cs`; arte en `tools/gen_rarity.js` (nuevo).
+- **Cambios:** siete auras y seis escenas de jefe, cada una con su motivo; nombre animado letra a letra; bajo el nombre, el nivel y
+  "1 boss in N", calculado de la misma tabla que tira la rareza. El primer enemigo Legendary o mejor que entra en pantalla
+  saluda con un estallido. Si el Prototype-01 sale raro, su rareza cae en el mismo instante de su entrada y escribe el nombre.
+- **Fallos corregidos de paso:** el aura salía descentrada, usaba el cuerpo equivocado en las formas del Prototype-01, aparecía en
+  el bestiario y en cada trozo de los gusanos; los Gemelos y las partes del Señor de la Luna se pisaban el cartel.
+- **Sin cambios:** probabilidades, vida, daño, experiencia y colores de cada rareza.
+- **Pruebas cuya regla cambió:** `RarityVisuals` (el borde es el contorno del sprite, ya no copias que se atenúan) y `WeaponAffixes`
+  (el estallido es `RarityAura.Burst`; se quitó `TierDust`). Nueva: `RarityLooksSourceSmokeTest`.
+- **Verificación:** compila; 232/232 pruebas; visto en un banco que dibuja con el código real, de día y de noche. **No probado en el
+  juego ni en multijugador.**
+
 ## 2026-12-25 - Las 48 armaduras dibujadas otra vez (D-080)
 
 - **Objetivo:** el dueño: "quuiero que mejores los sprites de las armaduras"; "guarda el commit y sigue con las armaduras".

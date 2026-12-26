@@ -679,6 +679,13 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   como las armas) y siguen a un archivo por set (D-067) con sus luces (D-068). El tope de tamaño lo pone la hoja del
   jugador (20x28). *Por qué:* el dueño: "quuiero que mejores los sprites de las armaduras"; las de antes compartían
   bulto y se distinguían sobre todo por el color.
+- **D-081** · 2026-12-25 · **Una rareza se reconoce por su forma, no solo por su color.** Cada una tiene un motivo
+  propio (destello, luces, estrellas, fuego, círculo y cristales, piedra con runas, ojos en la oscuridad) que se repite en
+  el aura del enemigo, en su placa, en las letras de su nombre, en el arma tirada en el suelo y en la pantalla que anuncia
+  a un jefe raro (seis escenas distintas). El aura sale del contorno del sprite, siempre de un píxel de arte, no de copias
+  teñidas. La pantalla deja ver la pelea: la oscuridad se va con el nombre. Si llegan varios jefes, manda el más raro. Los
+  colores no cambian. *Por qué:* el dueño: "quiero que mejores la animacion de rarezas y la animacion de pantalla cuando
+  sale un boss de cierta rareza"; antes eran el mismo anillo y el mismo cartel en siete colores.
 
 ## Técnica
 

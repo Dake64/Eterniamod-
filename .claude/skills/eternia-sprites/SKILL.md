@@ -92,6 +92,7 @@ description: Reglas y flujo para crear, redibujar o revisar cualquier sprite de 
 | Iconos de la interfaz (hoja `EterniaIcons.png`) | `node tools/gen_ui_icons.js` (un icono nuevo, al FINAL de las dos listas) |
 | Engastes del árbol de pasivas (`PassiveTree.png`, en gris: el juego los tiñe) | `node tools/gen_passive_tree.js` |
 | Iconos de buffs | `gen_buffs.ps1` |
+| Rarezas (emblemas, sellos, runas, ojos, la piedra del jefe) | `node tools/gen_rarity.js` (D-081) |
 | Menas, lingotes y sus bloques | `gen_ores.ps1` |
 | Partículas | `gen_particles.ps1` |
 | Energía Maldita en el HUD | `gen_energy_hud.ps1` |

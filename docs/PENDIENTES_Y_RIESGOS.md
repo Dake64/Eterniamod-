@@ -8,6 +8,16 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Las rarezas y la llegada de un jefe raro (D-081), sin jugar (2026-12-25).** La rareza sale al azar: invocar varias veces un
+  jefe fácil (King Slime, Eye of Cthulhu) hasta ver varias. Rare sale 1 de cada 5; Nightmare, 1 de cada 200.
+  - **La escena:** ¿se ve la pelea debajo? ¿Dura mucho, poco o bien? ¿El sonido cae a la vez que el nombre?
+  - **Nightmare:** la oscuridad se retira enseguida tras el nombre. Si molesta para esquivar, decirlo.
+  - **Prototype-01 raro:** un solo nombre en pantalla (el de la rareza), a la vez que su entrada. No dos.
+  - **Gemelos y Señor de la Luna:** un solo cartel, el del más raro.
+  - **Aura:** pegada al cuerpo al andar, girar y saltar; también en el bestiario (ahí NO debe salir) y en los gusanos (solo la cabeza).
+  - **Armas en el suelo** y su nombre en la descripción. **Tirones:** mirar los FPS con muchos enemigos raros o un jefe Legendary.
+  - **Otra escala de interfaz** y una ventana pequeña: el cartel cabe entero.
+  - **Con dos jugadores:** los dos ven la misma rareza; quien está lejos no ve el cartel.
 - **P1 · Las 48 armaduras, segunda vuelta (D-080), sin jugar (2026-12-25).** Con un personaje de prueba y los sets a mano:
   - **De pie, andando, saltando, golpeando y con las dos direcciones:** nada se separa del cuerpo; lo de la espalda se mueve.
   - **Con alas o una capa de accesorio puestas:** ¿lo de la espalda de la armadura estorba o desaparece? (47 sets lo llevan; antes, 11).

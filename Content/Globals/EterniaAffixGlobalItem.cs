@@ -13,6 +13,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 using Eternia.Content.Affixes;
+using Eternia.Content.Rarities;
 
 namespace Eternia.Content.Globals
 {
@@ -149,17 +150,7 @@ namespace Eternia.Content.Globals
                 if (!Main.dedServ && Tier >= AnnounceFrom)
                 {
                     SoundEngine.PlaySound(SoundID.Item29, item.position);
-
-                    for (int i = 0; i < 28 + (int)(intensity * 12f); i++)
-                    {
-                        Dust d = Dust.NewDustPerfect(
-                            item.Center,
-                            AffixTable.TierDust(Tier),
-                            Main.rand.NextVector2Circular(4f, 4f) - Vector2.UnitY * 1.5f,
-                            100, color, 1.2f + intensity * 0.5f);
-
-                        d.noGravity = true;
-                    }
+                    RarityAura.Burst(item.Center, (int)Tier, 18f);
                 }
             }
 
@@ -171,28 +162,18 @@ namespace Eternia.Content.Globals
                 color.R / 255f * intensity * pulse * 0.6f,
                 color.G / 255f * intensity * pulse * 0.6f,
                 color.B / 255f * intensity * pulse * 0.6f);
-
-            if (!Main.dedServ && Main.rand.NextFloat() < 0.05f + intensity * 0.10f)
-            {
-                Dust d = Dust.NewDustPerfect(
-                    item.Center + Main.rand.NextVector2Circular(item.width * 0.5f, item.height * 0.5f),
-                    AffixTable.TierDust(Tier),
-                    new Vector2(0f, -Main.rand.NextFloat(0.4f, 1.2f)),
-                    120, color, 0.8f + intensity * 0.4f);
-
-                d.noGravity = true;
-            }
         }
 
-        // A ring of tinted copies behind the sprite = the item glows. Same trick the enemy rarity
-        // aura uses, so a rare drop and a rare enemy read as the same language.
-        public override bool PreDrawInWorld(
-            Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor,
-            ref float rotation, ref float scale, int whoAmI)
+        // The weapon wears the look of its rarity (Rarities.RarityAura, D-081), the same an enemy of
+        // that rarity wears, so a rare drop and a rare enemy read as the same language. A Legendary
+        // or better also stands under a column of light: it is seen from the other side of the screen.
+        private bool TryBody(Item item, float rotation, float scale, out RarityAura.RareBody body)
         {
+            body = default;
+
             if (Tier < ShineFrom)
             {
-                return true;
+                return false;
             }
 
             Texture2D texture = TextureAssets.Item[item.type].Value;
@@ -202,31 +183,56 @@ namespace Eternia.Content.Globals
                     ? Main.itemAnimations[item.type].GetFrame(texture)
                     : texture.Frame();
 
-            float intensity = AffixTable.TierIntensity(Tier);
+            Silhouette shape = Silhouette.Of(texture, frame, out _);
 
-            float pulse =
-                0.5f + 0.5f * (float)System.Math.Sin(Main.GlobalTimeWrappedHourly * (2f + intensity * 3f));
-
-            Color glow =
-                AffixTable.TierColor(Tier) * (0.16f + intensity * 0.2f) * (0.65f + 0.35f * pulse);
-
-            Vector2 origin = frame.Size() / 2f;
-            Vector2 drawPos = item.Center - Main.screenPosition;
-
-            int copies = System.Math.Min(14, 4 + (int)(intensity * 4f));
-            float radius = (2f + intensity * 4f) * (0.7f + 0.3f * pulse);
-
-            for (int i = 0; i < copies; i++)
+            if (shape == null)
             {
-                float angle =
-                    MathHelper.TwoPi * i / copies + Main.GlobalTimeWrappedHourly * intensity;
+                return false;
+            }
 
-                spriteBatch.Draw(
-                    texture, drawPos + angle.ToRotationVector2() * radius, frame,
-                    glow, rotation, origin, scale, SpriteEffects.None, 0f);
+            // Where vanilla draws it (Main.DrawItem): the frame stands on the foot of the hitbox.
+            body = new RarityAura.RareBody
+            {
+                Pivot = new Vector2(item.position.X + item.width / 2f, item.position.Y + item.height - frame.Height / 2f) - Main.screenPosition,
+                Origin = frame.Size() / 2f,
+                Rotation = rotation,
+                Scale = scale,
+                Shape = shape,
+                Opacity = 1f,
+                Seed = item.type,
+                Drift = item.velocity,
+            };
+
+            return true;
+        }
+
+        public override bool PreDrawInWorld(
+            Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor,
+            ref float rotation, ref float scale, int whoAmI)
+        {
+            if (TryBody(item, rotation, scale, out RarityAura.RareBody body))
+            {
+                if (Tier >= AnnounceFrom)
+                {
+                    RarityAura.DrawPillar(
+                        spriteBatch, new Vector2(item.Center.X, item.position.Y + item.height) - Main.screenPosition,
+                        (int)Tier, Main.GlobalTimeWrappedHourly);
+                }
+
+                RarityAura.DrawBehind(spriteBatch, body, (int)Tier, Main.GlobalTimeWrappedHourly);
             }
 
             return true;
+        }
+
+        public override void PostDrawInWorld(
+            Item item, SpriteBatch spriteBatch, Color lightColor, Color alphaColor,
+            float rotation, float scale, int whoAmI)
+        {
+            if (TryBody(item, rotation, scale, out RarityAura.RareBody body))
+            {
+                RarityAura.DrawInFront(spriteBatch, body, (int)Tier, Main.GlobalTimeWrappedHourly);
+            }
         }
 
         private int Sum(AffixKind kind)
@@ -246,6 +252,8 @@ namespace Eternia.Content.Globals
 
         // --- Tooltip ------------------------------------------------------------------------
 
+        private const string TierLine = "EterniaAffixTier";
+
         public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
         {
             // A plain Common weapon reads exactly as it does in vanilla -- no clutter.
@@ -254,7 +262,7 @@ namespace Eternia.Content.Globals
                 return;
             }
 
-            tooltips.Add(new TooltipLine(Mod, "EterniaAffixTier", AffixTable.TierName(Tier))
+            tooltips.Add(new TooltipLine(Mod, TierLine, AffixTable.TierName(Tier))
             {
                 OverrideColor = AffixTable.TierColor(Tier)
             });
@@ -267,6 +275,25 @@ namespace Eternia.Content.Globals
                         OverrideColor = AffixTable.TierColor(Tier)
                     });
             }
+        }
+
+        // The rarity's own line is written by RarityText -- it moves the way that rarity moves -- with
+        // its emblem after it.
+        public override bool PreDrawTooltipLine(Item item, DrawableTooltipLine line, ref int yOffset)
+        {
+            if (line.Mod != Mod.Name || line.Name != TierLine || Tier < AffixTier.Uncommon)
+            {
+                return true;
+            }
+
+            float scale = line.BaseScale.X;
+            RarityText.Draw(
+                Main.spriteBatch, line.Font, line.Text, new Vector2(line.X, line.Y), scale,
+                (int)Tier, 1f, Main.GlobalTimeWrappedHourly, 1f, 2f);
+            RarityArt.DrawMark(
+                Main.spriteBatch, (int)Tier,
+                new Vector2(line.X + RarityText.Width(line.Font, line.Text, scale) + 8f, line.Y), 1f);
+            return false;
         }
 
         // --- Persistence --------------------------------------------------------------------

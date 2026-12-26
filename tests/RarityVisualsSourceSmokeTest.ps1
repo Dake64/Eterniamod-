@@ -32,9 +32,15 @@ if ($content -notmatch 'lightScale = System\.Math\.Min\(lightScale, 0\.6f\);' -o
     $content -notmatch 'lightColor = Color\.Lerp\(color, Color\.White, 0\.5f\);') {
     throw "A boss's rarity light must be capped at 0.6 and blended halfway to white so the boss is not dyed by its aura."
 }
-if ($content -notmatch 'float bulk =' -or $content -notmatch 'float bulkFade = 1f / \(float\)System\.Math\.Sqrt\(bulk\);' -or
-    ([regex]::Matches($content, '\*\s*bulkFade;')).Count -lt 2) {
-    throw "The aura echoes (inner and outer ring) must fade with the sprite's bulk so a boss keeps a rim, not a shell."
+# 2026-12-25 (D-081): the glow is no longer rings of tinted copies of the sprite, which is what grew
+# into a shell. It is the sprite's own outline, one art pixel wide whatever its size, so there is
+# nothing left to thin out with bulk; what must hold is that nobody brings the copies back.
+$aura = Get-Content -Raw (Join-Path $repoRoot "Content\Rarities\RarityAura.cs")
+if ($content -notmatch 'RarityAura\.DrawBehind' -or $content -notmatch 'RarityAura\.DrawInFront' -or $aura -notmatch 'body\.Shape\.Rings') {
+    throw "The rarity glow must be the outline of the sprite (Silhouette), drawn by RarityAura."
+}
+if ($content -match 'TextureAssets\.Npc\[npc\.type\]\.Value,\s*drawPos') {
+    throw "The aura must not be tinted copies of the sprite: on a boss they became a shell."
 }
 
 Write-Host "Rarity visuals source smoke test passed."

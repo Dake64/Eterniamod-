@@ -2,14 +2,20 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: las 48 armaduras dibujadas otra vez (2026-12-25, D-080)
+## Lo último: las rarezas y la llegada de un jefe raro (2026-12-25, D-081), sin commit
+
+Compila, 232/232 pruebas; **sin probar en el juego ni en multijugador**. Cada rareza tiene su propio motivo en el aura, la placa,
+el nombre, el arma del suelo y la escena de pantalla del jefe. Código en `Content/Rarities` y `Content/UI/BossRarityBannerUI.cs`;
+arte con `node tools/gen_rarity.js`. Qué mirar: `PENDIENTES_Y_RIESGOS.md`. Falta el sí del dueño para el commit (de
+`en-US.hjson` solo va la línea `BossRarity.Fact`).
+
+**Siguiente, en el orden del dueño (2026-12-25):** 1) sprites de los minerales; 2) recetas que partan de objetos anteriores.
+
+## Antes: las 48 armaduras dibujadas otra vez (2026-12-25, D-080, commit `06d9281`)
 
 Compila, 231/231 pruebas; **sin probar en el juego**. Cada set tiene un casco que se reconoce por su contorno y algo propio a la
 espalda que se mueve al andar (carcaj, tanques, estandarte, alas, cañones). Se dibujan con `node tools/gen_armor_sets.js` y las
 piezas de `tools/armor-forge.js`. Qué mirar: `PENDIENTES_Y_RIESGOS.md` (sobre todo con alas puestas).
-
-**Siguiente, en el orden del dueño (2026-12-25):** 1) la animación de rarezas y la de pantalla cuando sale un jefe de cierta
-rareza; 2) sprites de los minerales; 3) recetas que partan de objetos anteriores.
 
 ## Antes: el Prototype-01 rehecho (2026-12-25, D-079, commit `2767297`)
 
