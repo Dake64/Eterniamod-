@@ -61,11 +61,12 @@ La tecla **P** abre tu menú (Soul / Stats / Passives / Codex / **Stable** en pe
 
 **Los cinco pasos:**
 
-1. **Lleva su comida** en la bolsa (la dieta de cada una, en §10). Sin ella, el latigazo es un
-   golpe normal: puede matarla.
+1. **Lleva su comida** en la bolsa (la dieta de cada una, en §10). Con ella, tu látigo y tus
+   invocaciones nunca la matan. Sin ella cae igual, pero puede morir.
 2. **Debilítala** por debajo del **20 %** de su vida (30 % con Gentle Hand).
-3. **Dale con el látigo**: queda **RENDIDA**. Cae, brilla en dorado, no pelea, no puede morir, y le
-   salen una **barra de domado** y una **línea de tiempo** (**30 s**; 45 con Patient Hunter).
+3. **Dale con el látigo**: queda **RENDIDA**. Cae al suelo y se queda quieta, no pelea, y le salen
+   una **barra de domado** y una **línea de tiempo** (**30 s**; 45 con Patient Hunter). Debajo pone lo
+   que come: **feed** si lo llevas, **bring** si te falta.
 4. **Dale de comer**: con su comida en la mano, **clic sobre ella** (a 15 casillas como mucho). Cada
    comida llena una parte de la barra en 1,5 s; las fuertes piden más (de 2 a 6 comidas).
 5. Con la barra llena **es tuya** y entra en tu Establo. La primera vez recibes el **Tamer's
@@ -355,8 +356,8 @@ la barra de golpe. Con la WILD HUNT, la forma se repite una vez seguida.
 - ❌ **La Q no hace nada** → mira `Esc → Controles → Class Skill`. Si la barra no dice **READY**,
   aún no está llena; si dice **rest**, la Q descansa; si sale **"No creature is out"**, toca el
   silbato.
-- ❌ **No consigo rendirla / el latigazo la mató** → no llevas su comida en la bolsa (el latigazo fue
-  un golpe normal), no estaba por debajo del 20 %, es de hardmode y aún no eres Beast Tamer, o es un
+- ❌ **No consigo rendirla / el latigazo la mató** → no llevas su comida en la bolsa (sin ella el golpe
+  puede matarla), no estaba por debajo del 20 %, es de hardmode y aún no eres Beast Tamer, o es un
   jefe.
 - ❌ **La Ferocidad no sube** → nada sangra por tu herida: tus criaturas no están mordiendo, o solo
   llevas un látigo de domador (no abre herida).

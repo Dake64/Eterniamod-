@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
+using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,6 +13,7 @@ using Terraria.ModLoader.IO;
 
 using ETERNIA;
 using Eternia.Content.Players;
+using Eternia.Content.Projectiles.Summoner.WhipMoves;
 using Eternia.Content.Souls;
 using Eternia.Content.Taming;
 using Eternia.Content.UI;
@@ -19,8 +21,10 @@ using Eternia.Content.UI;
 namespace Eternia.Content.Globals
 {
     // A creature being tamed (D-053, docs/beast-tamer-taming.md section 1, rule 3). A whip strike
-    // from a Summoner who carries its food leaves a weakened creature SUBDUED: it falls, stops
-    // fighting and cannot die, and a taming bar appears under it. Its tamer feeds it (with the
+    // from a Summoner leaves a weakened creature SUBDUED: it falls to the ground, lies still, and a
+    // taming bar appears under it with what it eats. ANY of them, whether its food is in the bag or
+    // not (D-089, 2026-12-26: a Demon Eye flew on with no bar, saying only what it wanted); with
+    // its food in the bag it cannot die either. Its tamer feeds it (with the
     // food in hand, click it: BeastTamingPlayer) and each meal is digested into the bar. Every hit
     // it takes costs bar and quality. Full bar: it leaves without loot and joins the tamer's
     // Stable. If the time runs out, or its tamer leaves, it wakes and fights again. No luck.
@@ -53,6 +57,25 @@ namespace Eternia.Content.Globals
 
         public static TamingGlobalNPC Of(NPC npc) =>
             npc.active && npc.TryGetGlobalNPC(out TamingGlobalNPC taming) ? taming : null;
+
+        // On this screen alone: the frame it fell in, and whether it is still in the air.
+        private int fallenFrame = -1;
+        private bool falling;
+
+        // Down, it cannot die: while it is being fed, while its tamer has something to feed it, and in the
+        // first moment (TamingRules.MercyTicks). Without its food it lies there and can still be killed.
+        private bool Kept(NPC npc)
+        {
+            if (Progress > 0f || Pending > 0f || Timer > TamingRules.SubdueTicksFor(Patient) - TamingRules.MercyTicks)
+            {
+                return true;
+            }
+
+            TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
+
+            return species != null && Tamer >= 0 && Tamer < Main.maxPlayers && Main.player[Tamer].active &&
+                TameFood.Carries(Main.player[Tamer], species.Diet);
+        }
 
         // The subdued creature of this player under the cursor, in reach, that eats this item.
         public static NPC FindFeedTarget(Player player, int itemType)
@@ -101,15 +124,14 @@ namespace Eternia.Content.Globals
             return !species.TamerOnly || player.GetModPlayer<BeastTamerPlayer>().IsActiveBeastTamer();
         }
 
-        // Would this strike of the local player's subdue it? A whip, a Summoner, its food in the
-        // bag and room in the Stable. Carrying the food is the intent: a Summoner who only wants
-        // to kill bats keeps killing them.
+        // Would this strike of the local player's subdue it? A Summoner's whip, or what a whip sends. And
+        // your summons', on the foe your whip marked, while the whip is in your hand and its food in your
+        // bag: they used to kill the creature you were taming (D-089).
         private bool StrikeCanSubdue(NPC npc, Projectile projectile, out TameSpecies species)
         {
             species = null;
 
-            if (Subdued || projectile.owner != Main.myPlayer ||
-                !ProjectileID.Sets.IsAWhip[projectile.type])
+            if (Subdued || projectile.owner != Main.myPlayer)
             {
                 return false;
             }
@@ -117,7 +139,21 @@ namespace Eternia.Content.Globals
             Player player = Main.player[projectile.owner];
             species = TameSpeciesRegistry.ByType(npc.type);
 
-            return species != null && CanTame(player, species);
+            if (species == null || !CanTame(player, species))
+            {
+                return false;
+            }
+
+            if (ProjectileID.Sets.IsAWhip[projectile.type] || projectile.ModProjectile is WhipSpell or HeldWhip)
+            {
+                return true;
+            }
+
+            int held = player.HeldItem.shoot;
+
+            return held > ProjectileID.None && ProjectileID.Sets.IsAWhip[held] &&
+                player.HasMinionAttackTargetNPC && player.MinionAttackTargetNPC == npc.whoAmI &&
+                AdvancedSummonerPlayer.IsSummonHit(projectile) && TameFood.Carries(player, species.Diet);
         }
 
         public override void ModifyHitByProjectile(NPC npc, Projectile projectile, ref NPC.HitModifiers modifiers)
@@ -129,8 +165,9 @@ namespace Eternia.Content.Globals
 
             Player player = Main.player[projectile.owner];
 
-            // The subduing strike never kills: it leaves the creature at 1 life at least, so a
-            // tiny bat can be taken with one lash.
+            // With its food in the bag the strike never kills: it leaves the creature at 1 life at
+            // least, so a tiny bat can be taken with one lash. Without it a Summoner who only wants
+            // to kill bats keeps killing them.
             if (TameFood.Carries(player, species.Diet) &&
                 !player.GetModPlayer<BeastTamingPlayer>().StableFull)
             {
@@ -149,23 +186,16 @@ namespace Eternia.Content.Globals
             var taming = player.GetModPlayer<BeastTamingPlayer>();
             var tamer = player.GetModPlayer<BeastTamerPlayer>();
             bool weak = npc.life <= npc.lifeMax * tamer.SubdueLife;
-            bool fed = TameFood.Carries(player, species.Diet);
-
-            if (!fed)
-            {
-                // Only teach the diet when it was weak enough: a Summoner farming bats without
-                // food is not told about taming on every lash.
-                if (weak)
-                {
-                    taming.Hint(npc, $"bring {TameFood.DietName(species.Diet)} to tame it");
-                }
-
-                return;
-            }
 
             if (!weak)
             {
-                taming.Hint(npc, "weaken it to tame!");
+                // Only to whoever carries its food: a Summoner farming bats is not told about taming
+                // on every lash.
+                if (TameFood.Carries(player, species.Diet))
+                {
+                    taming.Hint(npc, "weaken it to tame!");
+                }
+
                 return;
             }
 
@@ -210,6 +240,9 @@ namespace Eternia.Content.Globals
             taming.Pending = 0f;
             taming.Clean = 100;
             taming.PerfectMeal = false;
+
+            // Whatever it was doing, it stops here and drops.
+            npc.velocity = new Vector2(0f, 1f);
             npc.netUpdate = true;
 
             if (!Main.dedServ)
@@ -310,6 +343,8 @@ namespace Eternia.Content.Globals
         {
             if (!Subdued)
             {
+                fallenFrame = -1;
+                falling = false;
                 return true;
             }
 
@@ -317,9 +352,14 @@ namespace Eternia.Content.Globals
             npc.noGravity = false;
             npc.noTileCollide = false;
 
+            if (!Main.dedServ)
+            {
+                Land(npc);
+            }
+
             // No minion goes for it (yours would cost the bar); a whip still reaches it.
             npc.chaseable = false;
-            npc.velocity.X *= 0.9f;
+            npc.velocity.X *= 0.8f;
             npc.rotation *= 0.9f;
 
             if (Timer > 0)
@@ -381,6 +421,43 @@ namespace Eternia.Content.Globals
             return false;
         }
 
+        // It hits the ground: a thud and its dust, once.
+        private void Land(NPC npc)
+        {
+            if (npc.velocity.Y > 3f)
+            {
+                falling = true;
+            }
+            else if (falling && npc.velocity.Y == 0f)
+            {
+                falling = false;
+                SoundEngine.PlaySound(SoundID.Dig with { Volume = 0.7f, Pitch = -0.4f }, npc.Bottom);
+
+                for (int i = 0; i < 10; i++)
+                {
+                    Dust.NewDustDirect(npc.BottomLeft - new Vector2(4f, 4f), npc.width + 8, 4, DustID.Smoke,
+                        Main.rand.NextFloat(-2f, 2f), -0.6f, 120, default, 1.1f);
+                }
+            }
+        }
+
+        // And it lies still for real: no wing beats, no legs run. It keeps the frame it fell in.
+        public override void FindFrame(NPC npc, int frameHeight)
+        {
+            if (!Subdued)
+            {
+                return;
+            }
+
+            if (fallenFrame < 0)
+            {
+                fallenFrame = npc.frame.Y;
+            }
+
+            npc.frame.Y = fallenFrame;
+            npc.frameCounter = 0;
+        }
+
         // Back to how the game made it (the AI it skipped while down set these every tick, and
         // some never do: a bat's gravity is only switched off in its defaults).
         private static void RestoreBody(NPC npc)
@@ -408,10 +485,10 @@ namespace Eternia.Content.Globals
 
         public override bool CanHitNPC(NPC npc, NPC target) => !Subdued;
 
-        // Down, it cannot die: it is yours to tame or to leave.
+        // Down, it cannot die: it is yours to tame or to leave (Kept: if you have what it eats).
         public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
         {
-            if (Subdued)
+            if (Subdued && Kept(npc))
             {
                 modifiers.SetMaxDamage(Math.Max(1, npc.life - 1));
             }
@@ -419,10 +496,22 @@ namespace Eternia.Content.Globals
 
         public override bool CheckDead(NPC npc)
         {
-            if (Subdued)
+            if (!Subdued)
             {
-                npc.life = 1;
+                return true;
+            }
+
+            if (Kept(npc))
+            {
+                npc.life = Math.Max(1, npc.life);
                 return false;
+            }
+
+            // A Phoenix killed on the ground is reborn from its ashes (its own CheckDead has just given it life): on
+            // its feet, and angry.
+            if (npc.life > 0 && Main.netMode != NetmodeID.MultiplayerClient)
+            {
+                Wake(npc);
             }
 
             return true;
@@ -518,16 +607,18 @@ namespace Eternia.Content.Globals
             spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, width, 2), Color.Black * 0.6f);
             spriteBatch.Draw(pixel, new Rectangle(bar.X, bar.Bottom + 2, left, 2), new Color(230, 120, 90));
 
-            // The tamer is told what it eats until the first meal.
+            // The tamer is told what it eats until the first meal: "feed" with it in the bag, "bring" without.
             if (Tamer == Main.myPlayer && Progress <= 0f && Pending <= 0f)
             {
                 TameSpecies species = TameSpeciesRegistry.ByType(npc.type);
 
                 if (species != null)
                 {
-                    string text = $"feed: {TameFood.DietName(species.Diet)}";
-                    Vector2 size = FontAssets.MouseText.Value.MeasureString(text) * 0.62f;
-                    EterniaUI.DrawText(spriteBatch, text, new Vector2(anchor.X - size.X / 2f, bar.Bottom + 6), Color.White, 0.62f);
+                    bool has = TameFood.Carries(Main.LocalPlayer, species.Diet);
+                    string text = $"{(has ? "feed" : "bring")}: {TameFood.DietName(species.Diet)}";
+                    Vector2 size = FontAssets.MouseText.Value.MeasureString(text) * 0.8f;
+                    EterniaUI.DrawText(spriteBatch, text, new Vector2(anchor.X - size.X / 2f, bar.Bottom + 6),
+                        has ? Color.White : new Color(255, 200, 90), 0.8f);
                 }
             }
         }

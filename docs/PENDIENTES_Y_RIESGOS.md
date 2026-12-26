@@ -8,6 +8,9 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Domar: toda bestia cae (D-089), sin mirar en el juego (2026-12-26).** Con un Invocador, de noche, un Demon Eye: látigo hasta dejarlo
+  con poca vida. Debe caer y quedarse quieto, con su barra. Con carne o pescado en la bolsa pone "feed" y no muere aunque le sigas pegando;
+  sin ellos pone "bring" y sí puede morir. Repetir con un murciélago y un slime, y con invocaciones fuera. Falta en dos jugadores.
 - **P1 · Los látigos más finos y largos (D-088), sin mirar en el juego (2026-12-26).** Que se lean bien en movimiento, y que el alcance de los
   de hardmode (Savage, Alpha, Legion, Omega) no se sienta excesivo.
 - **P1 · Los huecos de invocación (D-087), sin mirar en el juego (2026-12-26).** Mirar, con un Invocador:

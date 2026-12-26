@@ -28,7 +28,8 @@ y dibujos del mod, nada copiado de esos juegos.
 2. **Antes del Muro** se doman animales y enemigos normales. **En hardmode**, criaturas
    **mitológicas**: las de vanilla que ya lo parecen y cinco nuevas del mod.
 3. **Cómo se doma:** debilitas a la criatura (menos del 20 % de vida) y le das con el **látigo**:
-   queda **RENDIDA** (cae, deja de pelear y le sale una **barra de domado**). Le das **su comida**
+   queda **RENDIDA** (cae, se queda quieta y le sale una **barra de domado**), lleves o no su comida
+   (D-089); si la llevas, además no puede morir. Le das **su comida**
    (usarla cerca de ella) y la barra sube unos segundos; las fuertes piden más comida. Si alguien
    la golpea mientras (tú o un enemigo), la barra baja y la doma sale peor. Si tardas demasiado,
    se levanta y vuelve a pelear. **Sin suerte:** protegida hasta llenar la barra, es tuya.

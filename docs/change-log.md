@@ -17,6 +17,18 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-26 - Toda bestia rendida cae (D-089, después de subir la 0.12)
+
+- **Objetivo:** el dueño: "cuando quiero tamear un ojo [...] se sigue moviendo y no sale la barra [...] cuando llegue a esa barra todo
+  mounstro ya no se mueva y caiga al piso".
+- **Causa del ojo:** sin su comida en la bolsa el latigazo solo decía "bring meat to tame it" y no la rendía.
+- **Domar (`TamingGlobalNPC`):** cae siempre; quieta de verdad (sin animación) y con golpe y polvo al tocar el suelo; `Kept` dice cuándo no
+  puede morir; las invocaciones rinden a la marcada en vez de matarla; un Fénix rematado en el suelo renace y se levanta.
+- **Prueba cambiada porque cambió la regla:** `BeastTaming` (la comida ya no hace falta para caer).
+- **Banco del motor:** modos nuevos `tame` y `tamefed` (todas las especies, en el aire y débiles, bajo el látigo).
+- **Verificación:** compila; 239/239. En el motor real, las 23 especies caen, tocan el suelo en medio segundo y no se mueven; con su comida
+  ninguna muere. **No visto en el juego ni en multijugador.**
+
 ## 2026-12-26 - Látigos más finos y más largos (D-088, después de subir la 0.12)
 
 - **Objetivo:** el dueño: "que los latigos los hicieras un poco mas delgados como los de terraria vanilla [...] y tmb metele mas rango de

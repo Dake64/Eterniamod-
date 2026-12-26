@@ -1,7 +1,7 @@
 $ErrorActionPreference = "Stop"
 
 # Taming (D-053, docs/beast-tamer-taming.md, step 1, 2026-12-07). The Beast Tamer gets every summon
-# by TAMING: weaken a creature, carry its food, lash it with a whip -> SUBDUED (it falls, stops
+# by TAMING: weaken a creature, lash it with a whip -> SUBDUED (it falls, stops
 # fighting, a taming bar appears); click it with its food -> the bar fills; full bar -> it joins
 # your Stable and the Tamer's Whistle calls it, drawn with the game's own sprite. No luck.
 # Until 2026-12-07 a whip strike had a 30-90% chance to tame one of six beasts drawn by the mod.
@@ -68,16 +68,32 @@ if ($rules -notmatch "RarityQuality\(" -or $rules -notmatch "public static int Q
 
 $npc = Read-File "Content\Globals\TamingGlobalNPC.cs"
 
-if ($npc -notmatch "ProjectileID\.Sets\.IsAWhip") { throw "Only a whip strike subdues." }
+if ($npc -notmatch "ProjectileID\.Sets\.IsAWhip") { throw "A whip strike subdues." }
 if ($npc -notmatch "SoulId\.Summoner" -or $npc -notmatch "species\.TamerOnly" -or $npc -notmatch "IsActiveBeastTamer") {
     throw "Any Summoner subdues; a TamerOnly creature needs the Beast Tamer."
 }
-if ($npc -notmatch "TameFood\.Carries") { throw "Subduing needs the creature's food in the bag (a farmer is left alone)." }
+# EVERY creature falls at the line, its food in the bag or not (D-089, 2026-12-26). The owner: "cuando quiero tamear un ojo
+# [...] se sigue moviendo y no sale la barra [...] cuando llegue a esa barra todo mounstro ya no se mueva y caiga al piso".
+# Until then, without its food nothing happened but a floating "bring meat". What the food decides now is whether it can die.
+$strike = [regex]::Match($npc, "(?s)public override void OnHitByProjectile\(.*?\n        \}").Value
+if ($strike -match "bring \{" -or $strike -notmatch "(?s)if \(!weak\)\s*\{.*?return;\s*\}\s*if \(taming\.StableFull\)") {
+    throw "At the line it is subdued whether its food is carried or not (D-089): only being too strong, or a full Stable, stops it."
+}
+if ($npc -notmatch "(?s)private bool Kept\(NPC npc\).*?TamingRules\.MercyTicks.*?TameFood\.Carries" -or ([regex]::Matches($npc, "Kept\(npc\)")).Count -lt 2) {
+    throw "Down, it cannot die in the first moment, while it is fed, or with its food in the tamer's bag (Kept); a farmer without it can still kill it."
+}
+if ($npc -notmatch "npc\.velocity = new Vector2\(0f, 1f\);" -or $npc -notmatch "(?s)public override void FindFrame\(NPC npc, int frameHeight\).*?npc\.frame\.Y = fallenFrame;") {
+    throw "It stops where it is, drops, and lies still: its animation too."
+}
+if ($npc -notmatch "projectile\.ModProjectile is WhipSpell or HeldWhip" -or $npc -notmatch "(?s)MinionAttackTargetNPC == npc\.whoAmI.*?IsSummonHit\(projectile\) && TameFood\.Carries") {
+    throw "What a whip sends subdues too, and so do your summons on the foe it marked (whip in hand, its food in the bag): they used to kill it."
+}
+if ($npc -notmatch "has \? ""feed"" : ""bring""") { throw "Under the bar: feed what you have, or bring what you do not." }
 if ($npc -notmatch "SetMaxDamage\(Math\.Max\(1, npc\.life - 1\)\)") {
-    throw "The subduing strike (and any hit on a subdued creature) must never kill it."
+    throw "With its food in the bag, the subduing strike (and any hit once it is down) must never kill it."
 }
 if ($npc -notmatch "public override bool CheckDead" -or $npc -notmatch "public override bool CanHitPlayer\(NPC npc, Player target, ref int cooldownSlot\) => !Subdued") {
-    throw "A subdued creature cannot die and does not hurt anyone."
+    throw "A subdued creature is kept from dying (Kept) and does not hurt anyone."
 }
 if ($npc -notmatch "npc\.chaseable = false") { throw "No minion should go for a subdued creature (yours would cost the bar)." }
 if ($npc -notmatch "(?s)public override void HitEffect.*?MultiplayerClient.*?HitBarLoss.*?HitCleanLoss") {

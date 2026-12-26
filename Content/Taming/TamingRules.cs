@@ -13,12 +13,17 @@ namespace Eternia.Content.Taming
     // quality and damage figures are provisional: the simulation (step 9) fixes them.
     public static class TamingRules
     {
-        // A whip strike from a Summoner carrying its food SUBDUES a creature at or below this
-        // fraction of its life (and never kills it: the strike leaves it at 1 life at least).
+        // A Summoner's whip strike SUBDUES a creature at or below this fraction of its life. With its
+        // food in the bag the strike never kills it: it leaves it at 1 life at least.
         public const float SubdueLife = 0.20f;
 
         // How long it stays down before it wakes and fights again.
         public const int SubdueTicks = 30 * 60;
+
+        // Without its food nothing keeps it alive once it is down -- a Summoner who farms bats goes on
+        // farming them -- but for this first moment: the lash that is already coming does not take
+        // it before you see it on the ground (D-089).
+        public const int MercyTicks = 90;
 
         // A meal is digested into the taming bar over this long.
         public const int MealTicks = 90;

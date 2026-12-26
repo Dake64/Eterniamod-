@@ -741,6 +741,11 @@ Formato: **D-número** · fecha · decisión. *Por qué:* una línea.
   *Por qué:* lo publicado no se puede retirar del todo.
 - **D-046** · 2026-10-06 · Nada de enlaces a GitHub para los jugadores; la puerta es el Discord.
   *Por qué:* pedido del dueño, para que los jugadores entren a la comunidad.
+- **D-089** · 2026-12-26 · **Toda criatura domable cae cuando el látigo la deja al 20 % de vida, lleves o no su comida.** Se queda quieta en
+  el suelo, sin animación, con su barra y, debajo, lo que come ("feed" si lo llevas, "bring" si te falta). Lo que decide la comida es si
+  puede morir: con ella en la bolsa, ni tu látigo ni tus invocaciones la matan; sin ella, solo está a salvo el primer segundo y medio, y
+  quien caza murciélagos sigue cazándolos. Con el látigo en la mano y su comida, tus invocaciones también la rinden si es la marcada.
+  Cambia la regla 3 de D-053. *Por qué:* el dueño: "cuando llegue a esa barra todo mounstro ya no se mueva y caiga al piso".
 - **D-088** · 2026-12-26 · **Un látigo es una cuerda fina, y llega como uno de vanilla.** De 5 píxeles de arte junto al mango a 3 en la punta,
   con mango y remate más pequeños; el alcance, entre 0,7 y 1,05 veces el del látigo de vanilla de su etapa (antes, en hardmode, la mitad).
   Los que copian el efecto de otro látigo ya no copian su largo. Lo vigila `WhipReachSourceSmokeTest`. *Por qué:* el dueño: "un poco mas

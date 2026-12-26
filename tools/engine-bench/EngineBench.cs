@@ -14,6 +14,8 @@
 //   rest  six slots filled and no foe near: where each creature stands by you, how much air there is between its drawing and
 //         your body, and how many lie over each other (several kinds: Item+Item+Item)     restturn  the same while you look one way and the other
 //         resthill  the same with a step of three blocks at your right and a wall at your left (put it last: the step stays)
+//   tame  a whip at every creature that can be tamed, in the air and weak: does it fall, does it lie still, does the whip then
+//         kill it (it must without its food in the bag: tame; it must not with it: tamefed)
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -367,10 +369,76 @@ namespace Eternia.Bench
 
         private static string List(Dictionary<string, int> of) => string.Join(" ", of.OrderByDescending(k => k.Value).Select(k => k.Key + "=" + k.Value));
 
+        // Every creature that can be tamed, eight tiles up and at 15% of its life, under the whip (D-089).
+        private static void Tame(string item, bool fed)
+        {
+            foreach (Content.Taming.TameSpecies species in Content.Taming.TameSpeciesRegistry.All)
+            {
+                errors.Clear();
+                Set(item, "Beast Tamer", 6f);
+                foe.active = false;
+                foe = Main.npc[NPC.NewNPC(new EntitySource_Misc("bench"), (int)(floor.X + 80f), (int)floor.Y - 128, species.SourceNPCs[0])];
+                foe.lifeMax = 100000;
+                foe.life = 15000;
+
+                if (fed)
+                {
+                    player.inventory[1] = new Item(Enumerable.Range(1, ItemLoader.ItemCount - 1).First(i => Content.Taming.TameFood.Accepts(species.Diet, i)));
+                }
+
+                Content.Globals.TamingGlobalNPC state = Content.Globals.TamingGlobalNPC.Of(foe);
+                int down = -1, ground = -1;
+
+                for (int t = 0; t < 600 && down < 0; t++)
+                {
+                    mouse = foe.Center;
+                    BenchPlayer.Left = true;
+                    Tick();
+                    down = state.Subdued ? t : -1;
+                }
+
+                BenchPlayer.Left = false;
+                Vector2 was = foe.Center;
+                float moved = 0f;
+
+                for (int t = 0; t < 300 && down >= 0; t++)
+                {
+                    Tick();
+                    ground = ground < 0 && foe.velocity.Y == 0f && t > 1 ? t : ground;
+                    moved = t < 200 ? 0f : moved + Vector2.Distance(foe.Center, was);
+                    was = foe.Center;
+                }
+
+                bool still = foe.active && state.Subdued;
+                foe.life = Math.Min(foe.life, 20);
+
+                for (int t = 0; t < 120 && down >= 0; t++)
+                {
+                    mouse = foe.Center;
+                    BenchPlayer.Left = true;
+                    Tick();
+                }
+
+                Say($"{species.Id}{(fed ? " with its food" : "")}: down at {down}, on the ground after {ground}, {(foe.Bottom.Y - floor.Y) / 16f:0.0} tiles from the floor, moved {moved:0.0} px from then on," +
+                    $" {(still ? "down" : "NOT DOWN")} at 300, lashed again it {(foe.active && foe.life > 0 ? "lives" : "dies")}");
+
+                foreach (string e in errors)
+                {
+                    Say("   ERROR " + e);
+                }
+            }
+        }
+
         private static void Case(string line)
         {
             string[] a = line.Split('|');
             string mode = a.Length > 4 ? a[4] : "L";
+
+            if (mode is "tame" or "tamefed")
+            {
+                Tame(a[0], mode == "tamefed");
+                return;
+            }
 
             float tiles = float.Parse(a[2]);
             int ticks = int.Parse(a[3]);

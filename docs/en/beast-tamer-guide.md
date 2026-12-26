@@ -61,11 +61,12 @@ The **P** key opens your menu (Soul / Stats / Passives / Codex / **Stable** in t
 
 **The five steps:**
 
-1. **Carry its food** in your inventory (each one's diet is in §10). Without it, the lash is a
-   normal hit: it can kill it.
+1. **Carry its food** in your inventory (each one's diet is in §10). With it, your whip and your
+   summons never kill the creature. Without it, it falls all the same, but it can die.
 2. **Weaken it** below **20%** of its life (30% with Gentle Hand).
-3. **Lash it with your whip**: it is **SUBDUED**. It drops, glows gold, doesn't fight, can't die,
-   and shows a **taming bar** and a **time line** (**30 s**; 45 with Patient Hunter).
+3. **Lash it with your whip**: it is **SUBDUED**. It falls to the ground and lies still, doesn't
+   fight, and shows a **taming bar** and a **time line** (**30 s**; 45 with Patient Hunter). Under it,
+   what it eats: **feed** if you have it, **bring** if you don't.
 4. **Feed it**: with its food in your hand, **click on it** (15 tiles away at most). Each meal fills
    part of the bar over 1.5 s; the strong ones need more (2 to 6 meals).
 5. With the bar full **it's yours** and goes into your Stable. The first time you also receive the
@@ -359,8 +360,8 @@ fills the bar at once. With the WILD HUNT, the form repeats once in a row.
 - ❌ **The key does nothing** → check `Esc → Controls → Class Skill`. If the bar doesn't say
   **READY**, it isn't full yet; if it says **rest**, the key is resting; if **"No creature is
   out"** appears, blow the whistle.
-- ❌ **I can't subdue it / the lash killed it** → you don't carry its food (the lash was a normal
-  hit), it wasn't below 20%, it's a hardmode one and you're not a Beast Tamer yet, or it's a boss.
+- ❌ **I can't subdue it / the lash killed it** → you don't carry its food (without it the hit
+  can kill it), it wasn't below 20%, it's a hardmode one and you're not a Beast Tamer yet, or it's a boss.
 - ❌ **Ferocity won't climb** → nothing bleeds from your wound: your creatures aren't biting, or
   you only hold a tamer whip (it opens no wound).
 - ❌ **My creatures don't level up** → they only level at your side while you're a Beast Tamer
