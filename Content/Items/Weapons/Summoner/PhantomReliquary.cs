@@ -11,6 +11,10 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // whose charge runs through a whole line of foes. Both staves are consumed.
     public class PhantomReliquary : LegionStaff
     {
+        // Mark a foe and all of them charge it at once, for this share of a charge; not again for this long.
+        public const int CallRest = 480;
+        public const float CallShare = 2f;
+
         protected override Color HeldCircleColor => new Color(176, 255, 255);
 
         protected override int MinionType => ModContent.ProjectileType<PhantomLancerMinion>();
@@ -18,8 +22,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             SetStaffDefaults(60, 30, ItemRarityID.Yellow, mana: 14);
-            Item.width = 44;
-            Item.height = 44;
+            Item.width = 52;
+            Item.height = 52;
         }
 
         public override void AddRecipes()

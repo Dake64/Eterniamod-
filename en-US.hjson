@@ -2125,34 +2125,49 @@ Mods: {
 				DisplayName: Scout Drone Kit
 				Tooltip:
 					'''
-					Deploys a scout drone. Drones hold formation and SHOOT -- they do not ram.
+					Deploys a scout drone. Drones SHOOT -- they do not ram.
 					Assembled from a Chassis, a Servo Core and a Command Chip.
 					'''
 			}
 
 			RepeaterDroneKit: {
 				DisplayName: Repeater Drone Kit
-				Tooltip: Deploys a rapid-fire drone. Weaker bolts, but it never stops chattering.
+				Tooltip:
+					'''
+					Deploys a rapid-fire drone, with weaker bolts.
+					'''
 			}
 
 			TeslaDroneKit: {
 				DisplayName: Tesla Drone Kit
-				Tooltip: The best pre-Hardmode build. Its bolts electrify what they hit.
+				Tooltip:
+					'''
+					The best pre-Hardmode build. It electrifies what it strikes.
+					'''
 			}
 
 			PlasmaDroneKit: {
 				DisplayName: Plasma Drone Kit
-				Tooltip: First Hardmode build. Heavy plasma bolts that set targets ablaze.
+				Tooltip:
+					'''
+					First Hardmode build. Its plasma sets targets ablaze.
+					'''
 			}
 
 			RailDroneKit: {
 				DisplayName: Rail Drone Kit
-				Tooltip: A long-range sniper platform. Its railshots pierce a whole line.
+				Tooltip:
+					'''
+					A long-range sniper platform.
+					'''
 			}
 
 			MissileDroneKit: {
 				DisplayName: Missile Drone Kit
-				Tooltip: A launcher platform. Its missiles seek the nearest foe and burst, throwing back what they catch.
+				Tooltip:
+					'''
+					A launcher platform. Its missiles seek the nearest foe and burst, throwing back what they catch.
+					'''
 			}
 
 			OmegaDroneKit: {
@@ -2170,7 +2185,7 @@ Mods: {
 					'''
 					The seed of the legion -- the only one crafted from raw materials.
 					Everything stronger is FUSED from staves you own, which are consumed.
-					Legion minions cost half a slot and strike in lunges; each hits 5% harder
+					Legion minions cost half a slot; each hits 5% harder
 					per other one alive, up to 30%. SPARK: the Wisp sets foes on fire.
 					'''
 			}
@@ -2216,7 +2231,7 @@ Mods: {
 				Tooltip:
 					'''
 					FUSION: Sentinel + Golem, bound to a spectre.
-					LANCE: the Phantom Lancer waits farther out and charges through a whole line of foes.
+					LANCE: its charge goes through a whole line of foes.
 					'''
 			}
 

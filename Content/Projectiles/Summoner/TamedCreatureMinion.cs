@@ -228,6 +228,12 @@ namespace Eternia.Content.Projectiles.Summoner
                 return;
             }
 
+            // At your side on the long whistle nothing reaches it (TamerWhistle).
+            if (player.GetModPlayer<BeastTamingPlayer>().Heeling)
+            {
+                return;
+            }
+
             int damage = IncomingBlow();
 
             if (damage <= 0)

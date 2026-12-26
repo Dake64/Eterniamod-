@@ -10,6 +10,9 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // heavy, and it shatters armor. Both staves are consumed.
     public class FusionMatrix : LegionStaff
     {
+        // What a small foe in its arms keeps of its speed, tick after tick.
+        public const float HoldKeeps = 0.6f;
+
         protected override Color HeldCircleColor => new Color(255, 144, 64);
 
         protected override int MinionType => ModContent.ProjectileType<FusionGolemMinion>();
@@ -17,8 +20,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             SetStaffDefaults(26, 32, ItemRarityID.LightPurple, mana: 12);
-            Item.width = 44;
-            Item.height = 44;
+            Item.width = 52;
+            Item.height = 52;
         }
 
         public override void AddRecipes()

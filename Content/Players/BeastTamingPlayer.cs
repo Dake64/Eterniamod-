@@ -10,9 +10,9 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-using ETERNIA;
 using Eternia.Content.Buffs;
 using Eternia.Content.Globals;
+using ETERNIA;
 using Eternia.Content.Items.Weapons.Summoner;
 using Eternia.Content.Projectiles.Summoner;
 using Eternia.Content.Taming;
@@ -35,6 +35,26 @@ namespace Eternia.Content.Players
         private int nextId = 1;
         private int hintCooldown;
         private bool oldBeastsReleased;
+
+        // The long whistle (TamerWhistle): while it lasts nothing hurts the ones at your side, and when it may be blown again.
+        private uint heelUntil;
+        private uint heelRest;
+
+        public bool Heeling => Main.GameUpdateCount <= heelUntil;
+
+        public void Heel() => heelUntil = Main.GameUpdateCount + 2;
+
+        public bool HeelReady()
+        {
+            if (Main.GameUpdateCount < heelRest)
+            {
+                Hint(Player.Hitbox, $"your pack needs {(heelRest - Main.GameUpdateCount + 59) / 60} s more");
+                return false;
+            }
+
+            heelRest = Main.GameUpdateCount + TamerWhistle.HeelRest;
+            return true;
+        }
 
         public bool StableFull => Stable.Count >= TamingRules.MaxStable;
 

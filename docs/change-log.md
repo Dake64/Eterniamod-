@@ -17,6 +17,25 @@ Formato sugerido por entrada:
 - Pendientes/riesgos:
 ```
 
+## 2026-12-25 - Estandartes, drones y silbato: la última familia de armas (D-077 y D-078)
+
+Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar). Con esta, todas las armas de
+`identidad-armas.md` pelean a su manera y están redibujadas.
+
+- **Formación:** las invocaciones de un jugador saben su puesto (`SummonRanks`), igual en todas las pantallas.
+  `LegionMinionPlayer` y `DroneMinionPlayer` guardan lo que comparten (la llama, la carga, el enemigo iluminado, la nave).
+- **Legión:** enjambre, falange que para disparos, piedra que cae, abrazo, anillo con hilos, caballería y sombra.
+- **Drones:** foco, pasadas, cerca eléctrica, bombarderos, francotirador, salva y cuña. Tienen cargador: salen llenos y
+  recargan sin enemigos cerca (guardan como mucho dos tandas).
+- **Clic derecho nuevo:** la gran llama (Wisp Lantern), la carga (Phantom Reliquary) y la nave de guerra (Omega).
+- **Silbato:** mantenido, la manada viene a tu lado y tres segundos nada la daña (una vez cada doce).
+- **Dibujo** (`LegionStandards.js`, `DroneKits.js`, `TamerWhistle.js`): las 15 armas, las 14 criaturas y la nave, nuevas.
+  `gen_summons.ps1` ya no pisa los que se dibujan ahí.
+- **Balance:** ningún daño cambia. Con su clic derecho, sobre un enemigo: la llama 1,67 veces dejarlos solos, la carga 1,13 y
+  la nave 1,5 mientras dura; el tope es 1,7 (D-025).
+- **Pruebas:** nueva `SummonMoves`. Ninguna regla vieja cambió.
+- Verificación: compila y pasan las 230 pruebas; vistos en el banco. **No vistos dentro del juego ni en multijugador.**
+
 ## 2026-12-25 - Los 19 látigos: cada uno pelea a su manera y se ve de verdad (D-077 y D-078)
 
 Con el permiso del 2026-12-24 (terminar y guardar todas las armas sin preguntar).

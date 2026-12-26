@@ -193,27 +193,27 @@ namespace Eternia.Content.Systems
             ("TitanGrimoire", 4, 9),           // the skull's jaw drops and shuts
             ("VoidGrimoire", 4, 7),            // the eye looks about, shadowflame licks
             ("WarGrimoire", 4, 8),             // a glint runs up the blade
-            ("ScoutDroneKit", 4, 5),           // rotors spin, the camera blinks
-            ("RepeaterDroneKit", 4, 4),        // rotors spin, the barrels flash by turns
-            ("TeslaDroneKit", 4, 5),           // rotors spin, a spark jumps the prongs
-            ("PlasmaDroneKit", 4, 6),          // rotors spin, the core heats, the cannon fires
-            ("RailDroneKit", 4, 5),            // rotors spin, a charge slides down the rails
-            ("MissileDroneKit", 4, 6),         // rotors spin, a missile launches
-            ("OmegaDroneKit", 4, 5),           // rotors spin, the cannon's core charges
-            ("WispLantern", 4, 9),             // the lantern sways, the wisp flickers
-            ("SpiritBanner", 4, 8),            // the ghost banner ripples
-            ("ConstructCore", 4, 9),           // the cube floats, its rune pulses
-            ("FusionMatrix", 4, 6),            // two cores circle each other
-            ("SentinelBeacon", 4, 5),          // sparks jump off the lamp
-            ("PhantomReliquary", 4, 7),        // the phantom lance hovers and flickers
-            ("SingularityCore", 4, 6),         // the black sun's rays flicker, a point runs round its rim
+            ("ScoutDroneKit", 4, 5),           // the lamp gleams, its light blinks
+            ("RepeaterDroneKit", 4, 4),        // the drum turns, the barrels flash by turns
+            ("TeslaDroneKit", 4, 5),           // sparks jump off the ball
+            ("PlasmaDroneKit", 4, 6),          // the plasma churns behind its window
+            ("RailDroneKit", 4, 5),            // a charge runs down the rails
+            ("MissileDroneKit", 4, 6),         // the three rockets push out by turns
+            ("OmegaDroneKit", 4, 5),           // the ship of light flickers over the table
+            ("WispLantern", 4, 9),             // the lantern sways, two wisps go round it
+            ("SpiritBanner", 4, 8),            // the ghost cloth waves
+            ("ConstructCore", 4, 9),           // its runes breathe, chips of stone hang around it
+            ("FusionMatrix", 4, 6),            // the coal beats between the fists
+            ("SentinelBeacon", 4, 5),          // sparks jump from horn to horn, the eye looks about
+            ("PhantomReliquary", 4, 7),        // the horse's mane of cold fire streams back
+            ("SingularityCore", 4, 6),         // its thorns stretch by turns, its eyes blink
             ("WolfFangTotem", 4, 12),          // the eyes glow faintly
             ("BoarhideTotem", 4, 12),          // the eyes glow faintly
             ("RaptorTalon", 4, 12),            // the amber stone glows faintly
             ("UrsineTotem", 4, 12),            // the eyes glow faintly
             ("SabertoothFang", 4, 12),         // the eyes glow faintly
             ("Wyrmcaller", 4, 12),             // the eyes glow faintly
-            ("TamerWhistle", 4, 8),            // a note rises from the window
+            ("TamerWhistle", 4, 8),            // the sound comes out of the wolf's mouth, the feather sways
 
             // tools/gen_fists.ps1 -- the Fighter's fists, each a fist punching right, knuckles first
             ("PaddedFists", 4, 9),             // the wrap's loose end flutters behind (the fists: D-078)

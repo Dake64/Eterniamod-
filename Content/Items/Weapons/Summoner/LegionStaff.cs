@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System.Collections.Generic;
+
+using Microsoft.Xna.Framework;
 
 using Terraria;
 using Terraria.DataStructures;
@@ -6,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Buffs;
+using Eternia.Content.Progression;
 
 namespace Eternia.Content.Items.Weapons.Summoner
 {
@@ -35,6 +38,9 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public Color HeldCircle(Player player) => HeldCircleColor;
 
         protected abstract int MinionType { get; }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) =>
+            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name));
 
         protected void SetStaffDefaults(int damage, int useTime, int rare, int mana = 10)
         {

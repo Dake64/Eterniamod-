@@ -345,7 +345,12 @@ debajo es la propuesta de la que salieron. En el Legion Lash son jinetes en vez 
 | Fusion Whip | Danza de fusión | Dos invocaciones que golpean al mismo blanco se juntan un instante en un golpe doble. | Dragon Ball |
 | Tech Whip | Brazo mecánico | La punta es una garra que agarra chatarra y la lanza. | Doctor Octopus |
 
-### Invocaciones, drones y silbato (Invocador)
+### Invocaciones, drones y silbato (Invocador) — HECHOS (2026-12-25), sin jugar
+
+Las 15, con lo que quedó de verdad en el código (los números, en `Content/Progression/SummonGestures.cs`). La tabla de
+debajo es la propuesta de la que salieron. **Con esto quedan hechas todas las armas de esta tabla.** Fuera de ella siguen
+los 12 grimorios del Necromancer y los 6 tótems y colmillos viejos (WolfFangTotem, BoarhideTotem, RaptorTalon,
+UrsineTotem, SabertoothFang, Wyrmcaller), que comparten ataques.
 
 | Arma | Gesto | Cómo se juega | Idea de |
 |---|---|---|---|

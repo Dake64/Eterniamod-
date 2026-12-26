@@ -9,13 +9,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // A rapid-fire platform: twin servos, chattering guns.
     public class RepeaterDroneKit : DroneKit
     {
+        // The rounds it holds back for one run over the foe.
+        public const int Magazine = 5;
+
         protected override int DroneType => ModContent.ProjectileType<RepeaterDrone>();
 
         public override void SetDefaults()
         {
             SetKitDefaults(20, 30, ItemRarityID.Green);
-            Item.width = 40;
-            Item.height = 28;
+            Item.width = 56;
+            Item.height = 36;
         }
 
         public override void AddRecipes()

@@ -257,7 +257,11 @@ $creatures = @(
 )
 
 $made = @()
+# Redrawn one by one with codixel (D-078): the legion and the drones belong to gen_weapons.js
+# (tools/weapons/LegionStandards.js, DroneKits.js) and are skipped here.
+$byJs = @(Get-ChildItem (Join-Path $PSScriptRoot 'weapons') -Filter *.js | % { [regex]::Matches((Get-Content -Raw $_.FullName), 'path:\s*"[^"]*/(\w+)"') | % { $_.Groups[1].Value } })
 foreach ($def in $creatures) {
+  if ($byJs -contains $def.n) { continue }
   # per-frame palettes: an entry that is an array picks its colour by frame (pulsing glows)
   $frames = @()
   for ($f=0;$f -lt 4;$f++){

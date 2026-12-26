@@ -10,13 +10,16 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // Ectoplasm keeps it behind Plantera, between the Rail and the Omega.
     public class MissileDroneKit : DroneKit
     {
+        // The missiles it lets go at once.
+        public const int Salvo = 3;
+
         protected override int DroneType => ModContent.ProjectileType<MissileDrone>();
 
         public override void SetDefaults()
         {
             SetKitDefaults(258, 30, ItemRarityID.Lime, mana: 15);
-            Item.width = 40;
-            Item.height = 30;
+            Item.width = 54;
+            Item.height = 40;
         }
 
         public override void AddRecipes()

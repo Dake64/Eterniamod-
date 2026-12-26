@@ -1,108 +1,238 @@
-// THE LEGION'S STANDARDS redrawn (D-069, 2026-12-17): the Advanced Summoner's seven staves, from the
-// Wisp Lantern to the Singularity Core -- each its own pole and its own head, with the life
-// WeaponAnimationSystem names. Until now they stood upright; vanilla draws a summoning staff on the
-// DIAGONAL (the Slime Staff, the Imp Staff), and HeldWeapon holds a staff on the diagonal, so they lie
-// that way now: the butt at the bottom left, the head at the top right. 22x22 art.
+// THE ADVANCED SUMMONER'S LEGION, drawn a second time (D-078, 2026-12-25): the seven standards and the seven who answer them.
+// Each standard has the shape of what it calls -- a lantern full of wisps, a war banner, a rune stone in its claws, two stone
+// arms round a live coal, an eye on a pylon, a ghost horse's head, a dark star with its thorns -- and each legionnaire is
+// its own body, where they had been seven small lumps. What they fight with is drawn by the code (their spears, arms, threads,
+// lances and claws), so it is not on their sheets.
+//
+// On a flat sheet: u to the right, v down, light from the top left; a standard's butt at the bottom left, the legion facing right.
 "use strict";
-const K = require("../weapon-kit.js");
-const { P4 } = require("../weapon-ranged.js");
-
-const N = 22;
+const F = require("../weapon-forge.js");
+const { ramp, clamp, mod } = F;
+const N = 26, TAU = Math.PI * 2;
 const sprites = [];
-const art = (g, x, y, rows, map = {}) => rows.forEach((r, j) => [...r].forEach((c, i) => { if (c !== ".") K.put(g, x + i, y + j, map[c] || c); }));
-const free = (g, x, y) => x >= 0 && y >= 0 && x < N && y < N && !K.get(g, x, y);
-const disc = (g, cx, cy, r, fn) => { for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) { const dx = x + 0.5 - cx, dy = y + 0.5 - cy, d = Math.hypot(dx, dy); if (d <= r) { const k = fn(dx, dy, d); if (k) K.put(g, x, y, k); } } };
-// A pole on the diagonal, two pixels thick, from the butt (x0, y0) up to (x1, y1): its left pixel lit,
-// its right in shade; at(i, n) may give a key of its own (a band, a crack) for step i of n.
-function pole(g, x0, y0, x1, m, at) {
-  const n = x1 - x0;
-  for (let i = 0; i <= n; i++) {
-    const x = x0 + i, y = y0 - i, own = at ? at(i, n) : "";
-    K.put(g, x, y, own || m + "3"); K.put(g, x + 1, y, own ? own.replace(/\d$/, (d) => String(Math.max(1, d - 1))) : m + "2");
-  }
+
+const icon = (at, palette, o, draw) => sprites.push({ ...at, palette, dark: o.dark, glow: o.glow || "", bare: o.bare || [],
+  draw: (f) => { const s = F.flat(at.W, at.H, palette); draw(s, f); return s.g; } });
+const body = icon;
+const free = (s, list, k) => { for (const [x, y, own] of list) s.dot(x + 0.5, y + 0.5, own || k, { free: true }); };
+const wrapped = (m, turn = 2.6, lo = 1) => ({ t, d, tone }) => m + (mod(t + d * 0.7, turn) < 0.85 ? Math.max(1, lo) : tone);
+const banded = (m, b, at) => ({ t, tone }) => (at.some(([a, w]) => Math.abs(t - a) < w) ? b : m) + tone;
+
+const WOOD = ["3A1F1A", "643824", "935C30", "BE8846", "E8C484"];
+const GOLD = ["5C2C1A", "9A6020", "D8982E", "F8D05A", "FFF4B4"];
+const BRONZE = ["40221C", "7A4822", "B47A32", "E0AE58", "FFE8A8"];
+const STONE = ["2A3040", "4A5468", "747F94", "A4AEBC", "DCE2E4"];
+const ROCK = ["38242E", "5C4046", "8A6A68", "B89A8C", "E8D2B8"];
+const STEEL = ["262C42", "4A5470", "7C88A4", "B4BECE", "F0F4F6"];
+const WISP = ["0E5058", "1E8478", "3CC494", "86F0B4", "E4FFE4"];
+const GHOST = ["1E3E74", "3468A4", "5C9CD0", "9CD0F0", "E6FAFF"];
+const RIDE = ["1C3A6A", "2C6890", "4AA4B4", "8CE0D8", "E8FFF8"];
+const VOID = ["0C0618", "1C0E34", "341A5C", "5A2E94", "8E54D0"];
+
+// a small flame with a face: what the wisps are, in their lantern and out of it
+function wisp(s, x, y, r, f, m = "g") {
+  const k = [0, 1, 0.3, -0.8][f], h = r * [2.3, 2.7, 2.5, 2.1][f];
+  s.tube([[x, y], [x - 0.2 * r, y - r * 0.9], [x - 0.5 * r + k * 0.5, y - h * 0.75], [x - 0.2 * r + k, y - h]], [[0, r * 0.95], [r, r * 0.8], [h * 0.8, r * 0.3], [h, 0.35]], m);
+  s.ball(x, y, r, m, { ink: 0 });
+  s.oval(x + 0.1 * r, y + 0.25 * r, r * 0.6, r * 0.55, () => m + "5", { ink: 0 });
 }
-const staff = (o, palette, dark, glow, draw) => sprites.push({ path: o.path, W: N, H: N, frames: o.frames, ticks: o.ticks, palette, dark, glow, draw });
-const WOOD = P4("w", "3A2414", "5E3C22", "87582E", "B07A48");
-const BRASS = P4("b", "5A3C14", "9A7028", "D0A040", "F8D888");
 
-// WISP LANTERN -- the seed of the legion: a wooden crook with a lantern hanging from it, its glass lit by
-// the wisp inside; the lantern sways.
-staff({ path: "Content/Items/Weapons/Summoner/WispLantern", frames: 4, ticks: 9 }, { ...WOOD, ...BRASS, g: "3A5A60", W: "C0FFF0", V: "60E0C0" }, "140C06", ["W", "V"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 13, "w", (i) => (i % 4 === 3 ? "w1" : ""));
-  art(g, 14, 6, [".ww.", "w..w", "...w"], { w: "w3" }); K.put(g, 15, 6, "w4");               // the crook
-  const sw = [0, 1, 0, -1][f], lx = 16 + sw;
-  K.put(g, 17, 9, "b2"); K.put(g, 17 + (sw > 0 ? 1 : sw < 0 ? -1 : 0), 10, "b2");            // the chain
-  art(g, lx, 11, [".b.", "bbb", "gWg", "gVg", "bbb"], { b: "b3" }); K.put(g, lx, 12, "b4");  // the lantern, the wisp inside
-  if (f === 2) K.put(g, lx + 1, 13, "W");
-  return g; });
+// ---- WISP LANTERN -- a crooked root with a round lantern hanging from it, a wisp looking out through the glass; two more have got
+// out and go round it. The lantern sways.
+{ const pal = { ...ramp("w", WOOD), ...ramp("b", GOLD), ...ramp("g", WISP), q: "123C48", h: "DCFFF4" };
+  icon({ path: "Content/Items/Weapons/Summoner/WispLantern", W: 26, H: 26, frames: 4, ticks: 9 }, pal, { dark: "160A0C", glow: ["g3", "g4", "g5", "h"], bare: ["h"] }, (s, f) => {
+    const sw = [0, 0.7, 0, -0.7][f], x = 19 + sw;
+    s.tube([[2.6, 23.6], [7.4, 18], [9, 12.4], [11, 6.4], [15, 2.8], [19.6, 3], [20.6, 5]], [[0, 1.7], [12, 1.4], [24, 1.1], [29, 0.8]], wrapped("w", 4.2, 1));
+    s.tube([[8.6, 13.4], [6, 10.8], [5.6, 8.6]], [[0, 1.1], [5, 0.5]], "w");                             // a twig left on it
+    s.tube([[4.6, 21.2], [6.2, 19.4]], 1.8, "b");
+    s.stroke([[20, 5.6], [x + 0.4, 7.4]], "b3", { free: true });
+    s.ball(x, 13.4, 4.7, ({ tone, m }) => (m > 0.8 ? "g" + Math.min(2, tone) : "q"));                      // the glass
+    wisp(s, x, 14.6, 2.3, f);
+    s.dot(x - 0.8, 14.4, "q"); s.dot(x + 1.2, 14.4, "q");
+    s.stroke([[x - 3.2, 10.8], [x - 3.8, 13]], "h");
+    s.plate([[x - 3.4, 9.6], [x - 1.2, 7], [x + 1.2, 7], [x + 3.4, 9.6]], "b"); s.plate([[x - 3, 17], [x + 3, 17], [x + 1.6, 19.6], [x - 1.6, 19.6]], "b");
+    s.dot(x, 20.4, "b2", { free: true });
+    const a = (f / 4) * TAU;
+    for (const [q, r] of [[a, 1.2], [a + 2.6, 1]]) { const px = 18.4 + Math.cos(q) * 6.6, py = 14.6 + Math.sin(q) * 7.8; if (px > 1) { s.ball(px, py, r, "g", { ink: 0 }); s.dot(px, py, "g5"); } }
+  });
+  body({ path: "Content/Projectiles/Summoner/WispMinion", W: 15, H: 18, frames: 4 }, pal, { dark: "06262E", bare: ["g5"] }, (s, f) => {
+    wisp(s, 7.4, 12, 4.3, f);
+    const lick = [0, 1, 0, -1][f];
+    s.tube([[4.2, 11], [2.2, 8.4], [2.6 + lick * 0.6, 5.8]], [[0, 1.3], [3, 0.8], [6, 0.35]], "g", { ink: 0 });
+    s.tube([[10.6, 11], [12.4, 9], [12 - lick * 0.6, 7]], [[0, 1.2], [5, 0.4]], "g", { ink: 0 });
+    s.oval(8, 12.6, 3.3, 3, () => "g5", { ink: 0 });
+    for (const x of [6, 9]) for (const y of [11, 12]) s.at(x, y, "q");                                     // its eyes, looking ahead, and its mouth
+    s.at(7, 14, "q"); s.at(8, 14, "q"); if (f % 2) s.at(8, 15, "q");
+    free(s, [[[1, 13, 2, 0][f], [4, 2, 6, 3][f]], [[12, 2, 11, 13][f], [3, 5, 1, 5][f]]], "g4");
+  }); }
 
-// SPIRIT BANNER -- two wisps made a soldier: a bone pole with a skull at its top, and a ghostly banner
-// rippling from it, a ghost's face on it.
-staff({ path: "Content/Items/Weapons/Summoner/SpiritBanner", frames: 4, ticks: 8 }, { ...P4("b", "6A6250", "A89E84", "D4CCB2", "F4F0E0"), ...P4("s", "3A5A6A", "5A8AA0", "8AC0D4", "C8F0FF"), x: "141018", E: "A0FFFF" }, "0E1418", ["E"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 12, "b", (i) => (i % 3 === 2 ? "b4" : ""));
-  art(g, 13, 3, [".bbb.", "bbbbb", "bxbxb", ".bbb.", ".b.b."], { b: "b3" }); K.put(g, 14, 3, "b4"); K.put(g, 14, 5, "E");   // the skull, an eye lit
-  for (let r = 0; r < 8; r++) { const wave = Math.round(Math.sin((r + f * 2) * 0.8)); const x0 = 15 + wave; for (let c = 0; c < 5; c++) if (!(r === 7 && c % 2)) K.put(g, x0 + c, 8 + r, c === 0 ? "s4" : c < 3 ? "s3" : "s2"); }   // the banner, rippling
-  const fx = 16 + Math.round(Math.sin((3 + f * 2) * 0.8));
-  K.put(g, fx + 1, 11, "x"); K.put(g, fx + 3, 11, "x"); K.put(g, fx + 2, 13, "x");            // the ghost's face
-  return g; });
+// ---- SPIRIT BANNER -- the phalanx's standard: a spear with a ghost cloth hanging from it, a round shield sewn on the cloth, and a
+// helmet's crest under the point. The cloth waves.
+{ const pal = { ...ramp("w", ["22304E", "3E5478", "6680A0", "9CB4C6", "E4F0F0"]), ...ramp("b", BRONZE), ...ramp("g", GHOST), ...ramp("s", STEEL), e: "FFFFFF", q: "142A50" };
+  icon({ path: "Content/Items/Weapons/Summoner/SpiritBanner", W: 26, H: 26, frames: 4, ticks: 8 }, pal, { dark: "0A1226", glow: ["g4", "g5", "e"], bare: [] }, (s, f) => {
+    const w = [0, 0.8, 0, -0.8][f], z = [0.6, 0, -0.6, 0][f];
+    s.tube([[2.6, 23.4], [20, 6]], 1.05, "w");
+    s.plate([[17.4, 7.6], [9.6, 15.4], [12.6 + z, 19.8 + w], [15.6 + w, 24.4], [17.4 + z, 20.4 + w], [21.6 + w, 21], [21.6 + z, 15.6 + w], [23.6 + w, 13.4]], "g",
+      { face: ({ u, v }) => "g" + clamp(3 + (mod(u - v * 0.35 + f * 1.4, 5.6) < 1.7 ? 1 : 0) - (mod(u - v * 0.35 + f * 1.4, 5.6) > 4.2 ? 1 : 0), 1, 5) });
+    s.ball(16.8 + z * 0.5, 14.8 + w * 0.6, 3.1, "b", { bulge: 0.7 }); s.ball(16.8 + z * 0.5, 14.8 + w * 0.6, 1.4, () => "e", { ink: 0 });
+    s.stroke([[17.4, 7.6], [9.6, 15.4]], "b4");
+    s.tube([[14.8, 2.2], [17.4, 3.4], [20.6, 6.2], [22.2, 9]], [[0, 0.6], [4, 1.6], [10, 0.7]], ({ t, tone }) => "g" + clamp(mod(t, 1.8) < 0.7 ? tone - 1 : tone, 1, 5));   // the crest, across the shaft
+    s.blade({ path: [[19, 7], [25, 1]], wide: [[[0, 0.9], [3, 1.9], [8.4, 0]], [[0, 0.9], [3, 1.9], [8.4, 0]]], skin: ({ d }) => (d < 0 ? "s5" : "s3") });
+    s.ball(2.8, 23.2, 1.7, "b");
+  });
+  body({ path: "Content/Projectiles/Summoner/SpiritSoldierMinion", W: 22, H: 26, frames: 4 }, pal, { dark: "0A1838", bare: ["e"] }, (s, f) => {
+    const b = [0, 0.5, 1, 0.5][f], z = [0, 1, 0, -1][f];
+    for (const [x, x1, l] of [[7, 4.6 + z, 24.6], [9.6, 8.6 - z, 25.4], [12, 12 + z, 24.2]]) s.tube([[x, 17], [(x + x1) / 2 - 0.6, 20.6], [x1, l]], [[0, 1.7], [5, 1.1], [9, 0.4]], "g", { ink: 3 });   // no legs: it trails off
+    s.tube([[7.4, 10 + b], [5, 14 + b], [2.4 - z * 0.4, 19 + b]], [[0, 1.8], [5, 1.8], [10, 0.6]], "g", { ink: 3 });    // the cloak
+    s.tube([[9.4, 10.6 + b], [9.6, 17.6 + b]], [[0, 3.4], [5, 2.9], [7, 2.6]], "s");                       // the cuirass
+    s.tube([[10.4, 2.6 + b], [6.6, 2 + b], [3.2, 4.6 + b], [1.8, 9 + b + z * 0.5]], [[0, 1.3], [4, 1.9], [9, 1.2], [12, 0.5]], ({ t, d, tone }) => "g" + clamp(mod(t, 2) < 0.8 ? tone - 1 : tone + 1, 1, 5));   // the crest
+    s.oval(10.4, 6.6 + b, 3.6, 3.9, "b"); s.plate([[11, 5.8 + b], [14.6, 5.8 + b], [14.4, 10.6 + b], [12.4, 10.6 + b]], "b", { face: 3 });   // the helmet, its cheek plate
+    s.stroke([[11.4, 7.4 + b], [14.2, 7.4 + b]], "q"); s.dot(13.4, 7.4 + b, "e");
+    s.ball(13, 15.6 + b, 5.6, ({ m, tone }) => (m > 0.8 ? "b" + tone : "g" + clamp(tone, 2, 5)), { bulge: 0.8 });             // the shield
+    s.ball(13, 15.6 + b, 1.7, "b"); for (const a of [0.3, 2.4, 4.5]) s.stroke([[13 + Math.cos(a) * 2.2, 15.6 + b + Math.sin(a) * 2.2], [13 + Math.cos(a) * 4, 15.6 + b + Math.sin(a) * 4]], "g1");
+  }); }
 
-// CONSTRUCT CORE -- soldier and wisp forged into matter: a cube of stone floats over the fork of a
-// hellstone pole, the rune down its edge pulsing.
-staff({ path: "Content/Items/Weapons/Summoner/ConstructCore", frames: 4, ticks: 9 }, { ...P4("h", "2A0E0E", "4A1A16", "6E2A20", "94402C"), ...P4("c", "3A3A40", "5E5E68", "8A8A96", "B8B8C4"), L: "FFB040", M: "D06018", R: "60E0FF", r: "2A6A8A" }, "0C0606", ["L", "M", "R", "r"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 12, "h", (i) => (i % 3 === 1 ? "M" : ""));
-  art(g, 13, 8, ["h..", ".h.", "..h"], { h: "h3" }); art(g, 13, 6, ["h", "h"], { h: "h3" }); art(g, 15, 8, ["hh"], { h: "h2" });   // the fork
-  const by = [0, -1, 0, 1][f];
-  art(g, 14, 1 + by, ["..ccc..", ".ccccc.", "ccccccc", "ccccccc", ".ccccc."], { c: "c3" });     // the cube
-  art(g, 14, 1 + by, ["..ccc..", ".cc...."], { c: "c4" }); art(g, 18, 4 + by, ["cc", "c."], { c: "c2" });
-  for (let y = 0; y < 4; y++) K.put(g, 17, 2 + by + y, y === f ? "R" : "r");                  // the rune down its edge
-  return g; });
+// ---- CONSTRUCT CORE -- a keystone with a face of runes, held over the staff by three bronze claws and heavy enough to need them;
+// chips of it hang around. The runes breathe.
+{ const pal = { ...ramp("w", ["241C2C", "40344C", "62546C", "8C7E90", "C4B8BE"]), ...ramp("b", BRONZE), ...ramp("s", STONE), r: "2A8CB4", R: "68DCF8", e: "E4FCFF", q: "1E2432" };
+  const rune = (f) => ["r", "R", "e", "R"][f];
+  icon({ path: "Content/Items/Weapons/Summoner/ConstructCore", W: 26, H: 26, frames: 4, ticks: 9 }, pal, { dark: "0E0C16", glow: ["r", "R", "e"], bare: [] }, (s, f) => {
+    const b = [0, 0.4, 0.8, 0.4][f];
+    s.tube([[2.6, 23.4], [11.6, 14.4]], 1.5, banded("w", "b", [[4, 0.8], [8, 0.8]])); s.ball(2.8, 23.2, 2, "b");
+    s.tube([[11.6, 14.4], [8.4, 11.6], [8, 8]], [[0, 1.6], [7, 0.9]], "b"); s.tube([[11.6, 14.4], [14.6, 17.6], [18.4, 17.6]], [[0, 1.6], [7, 0.9]], "b");
+    s.plate([[11, 3.6 - b], [18, 1.4 - b], [24.4, 5 - b], [24.6, 12 - b], [18.8, 15.4 - b], [11.4, 13.4 - b], [9.8, 8.6 - b]], "s", { bevel: 1.5, face: ({ u, v }) => "s" + (mod(u * 0.7 + v * 1.3, 7) < 1.1 ? 2 : u + v < 24 ? 4 : 3) });
+    for (const x of [14, 19]) for (const y of [7, 8]) for (const d of [0, 1]) s.at(x + d, Math.round(y - b), rune(f));
+    s.stroke([[14, 11.6 - b], [20.4, 11.6 - b]], rune((f + 1) % 4)); s.stroke([[17.2, 3.4 - b], [17.2, 5.4 - b]], rune((f + 1) % 4));
+    s.stroke([[22, 4.8 - b], [21.4, 6.6 - b], [22.8, 8.6 - b]], "q");
+    s.tube([[11, 15], [12.6, 12.6]], 1.2, "b");
+    for (const [x, y, k] of [[5.6, 6.4, 0], [21.8, 19.4, 2]]) { const q = [0, 0.7, 1.2, 0.6][(f + k) % 4]; s.plate([[x - 1.6, y - q], [x + 0.4, y - 1.8 - q], [x + 1.8, y + 0.4 - q], [x, y + 1.6 - q]], "s", { face: 4 }); }
+  });
+  body({ path: "Content/Projectiles/Summoner/ArcaneConstructMinion", W: 24, H: 25, frames: 4 }, pal, { dark: "10131E", bare: ["R", "e"] }, (s, f) => {
+    const q = [0, 1, 1, 0][f];
+    s.plate([[6, 20.6], [18, 20.6], [19.4, 23.4], [16, 24.6], [8, 24.6], [4.6, 23.4]], "s", { face: 2 });     // the foot it lands on
+    s.plate([[4, 5.4], [20, 5.4], [22.4, 8.4], [22, 18.6], [19.6, 21.2], [4.4, 21.2], [2, 18.6], [1.6, 8.4]], "s", { bevel: 1.7, face: ({ u, v }) => "s" + (mod(v + (u > 12 ? 2.6 : 0), 5.4) < 0.9 && u > 4 && u < 20 ? 2 : v < 12 ? 4 : 3) });
+    s.plate([[5.4, 2.4 - q * 0.6], [9, 0.6 - q * 0.6], [15, 0.6 - q * 0.6], [18.6, 2.4 - q * 0.6], [20, 5.6 - q * 0.6], [4, 5.6 - q * 0.6]], "s", { face: 4 });   // the cap
+    s.plate([[4.6, 8.6], [19.4, 8.6], [18, 11], [13.2, 11.4], [12, 12.8], [10.8, 11.4], [6, 11]], "s", { face: 2, bevel: 0.7 });          // the brow
+    for (const x of [6, 15]) for (let i = 0; i < 3; i++) { s.at(x + i, 12, rune(f)); s.at(x + i, 13, i === 1 ? "e" : rune(f)); }
+    s.stroke([[7, 17.5], [17, 17.5]], rune((f + 2) % 4)); for (const x of [8.5, 11.5, 14.5]) s.dot(x, 18.5, rune((f + 1) % 4));
+    s.dot(12, 3.4 - q * 0.6, rune(f)); s.dot(11, 2.4 - q * 0.6, rune(f)); s.dot(13, 2.4 - q * 0.6, rune(f));
+    s.stroke([[18.4, 14.4], [20, 16], [19.4, 18.4]], "q"); s.stroke([[3.6, 15.4], [5, 17]], "q");
+  }); }
 
-// FUSION MATRIX -- construct and soldier collapse into a golem: a stone diamond at the top, two cores
-// inside it circling each other as they fuse.
-staff({ path: "Content/Items/Weapons/Summoner/FusionMatrix", frames: 4, ticks: 6 }, { ...P4("c", "3A3A40", "5E5E68", "8A8A96", "B8B8C4"), ...P4("h", "2A0E0E", "4A1A16", "6E2A20", "94402C"), x: "100C14", A: "FF9040", B: "60D0FF", Z: "FFFFFF" }, "0C0606", ["A", "B", "Z"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 11, "h");
-  for (let y = 0; y <= 10; y++) for (let x = 11; x <= 21; x++) { const d = Math.abs(x - 16) + Math.abs(y - 5); if (d <= 5) K.put(g, x, y, d >= 4 ? (x + y < 21 ? "c4" : x < 16 ? "c3" : "c2") : "x"); }   // the diamond, hollow
-  const a = (f / 4) * Math.PI * 2, r = f === 2 ? 0.6 : 1.6;
-  K.put(g, Math.round(16 + Math.cos(a) * r), Math.round(5 + Math.sin(a) * r), f === 2 ? "Z" : "A");
-  K.put(g, Math.round(16 - Math.cos(a) * r), Math.round(5 - Math.sin(a) * r), f === 2 ? "Z" : "B");   // the two cores
-  return g; });
+// ---- FUSION MATRIX -- two stone arms grow out of the staff and close on a live coal, fists touching over it. The coal beats, and
+// lights the cracks of the arms.
+{ const pal = { ...ramp("k", ROCK), ...ramp("b", BRONZE), m: "A02C1C", M: "F0642C", y: "FFBC48", e: "FFF4B8", q: "24141C" };
+  const crack = (f, lit) => ({ t, d, tone }) => (mod(t * 1.1 + Math.sin(t * 2.1) * 1.2 + d * 0.5, 4.6) < 0.75 ? (lit ? ["m", "M", "y", "M"][f] : "k1") : "k" + tone);
+  const coal = (s, x, y, r, f) => s.ball(x, y, r, ({ m }) => { const q = m - [0, 0.1, 0.22, 0.1][f]; return q < 0.36 ? "e" : q < 0.62 ? "y" : q < 0.86 ? "M" : "m"; });
+  icon({ path: "Content/Items/Weapons/Summoner/FusionMatrix", W: 26, H: 26, frames: 4, ticks: 6 }, pal, { dark: "160A12", glow: ["m", "M", "y", "e"], bare: ["e", "y"] }, (s, f) => {
+    s.tube([[2.6, 23.4], [10.6, 15.4]], 1.6, banded("k", "b", [[3.6, 0.9], [7.4, 0.9]])); s.ball(2.8, 23.2, 2, "b");
+    coal(s, 16.6, 9.4, 4.6, f);
+    s.tube([[11, 15], [7.4, 10.4], [9.4, 4.6], [14, 2.6]], [[0, 2.2], [7, 2.1], [15, 1.6]], crack(f, true)); s.ball(15.6, 3, 2.5, "k"); s.stroke([[15, 1.8], [15.2, 4.4]], "k1"); s.stroke([[17, 2], [17, 4.4]], "k1");
+    s.tube([[11, 15], [15.6, 18.6], [21.4, 16.6], [23.4, 12]], [[0, 2.2], [7, 2.1], [15, 1.6]], crack(f, true)); s.ball(23, 10.4, 2.5, "k"); s.stroke([[21.8, 10], [24.4, 10]], "k1"); s.stroke([[21.6, 11.8], [24, 11.8]], "k1");
+    s.ball(10.8, 15.2, 2.6, "b");
+    free(s, [[[17, 19, 20, 18][f], [3, 1, 4, 5][f]], [[24, 22, 20, 24][f], [6, 3, 6, 4][f]]], "y");
+  });
+  body({ path: "Content/Projectiles/Summoner/FusionGolemMinion", W: 26, H: 26, frames: 4 }, pal, { dark: "1A0C14", bare: ["e", "y"] }, (s, f) => {
+    const b = [0, 0.4, 0.8, 0.4][f];
+    for (const x of [8.4, 17.4]) { s.tube([[x, 17], [x + (x < 13 ? -0.6 : 0.6), 24]], [[0, 2.8], [6, 2.6]], "k"); s.plate([[x - 3.6, 22.6], [x + 3.4, 22.6], [x + 4, 25.4], [x - 4, 25.4]], "k", { face: 3 }); }
+    s.oval(13, 13.4 + b, 9.4, 8.4, ({ u, v, tone }) => (Math.abs(mod(u * 1.15 + Math.sin(v * 1.1) * 1.4, 6.4) - 1) < 0.5 && v > 9 ? ["m", "M", "M", "m"][f] : "k" + tone));   // a boulder with fire in its cracks
+    s.ball(4.6, 9.4 + b, 3.9, "k"); s.ball(21.4, 9.4 + b, 3.9, "k");                                        // the shoulders its arms grow from
+    s.oval(14, 6.2 + b, 4.4, 3.8, "k"); s.plate([[10, 5.4 + b], [18.6, 5.4 + b], [18, 7 + b], [10.6, 7 + b]], "k", { face: 2, bevel: 0.6 });
+    for (const x of [12, 16]) { s.at(x, Math.round(7 + b), "y"); s.at(x + 1, Math.round(7 + b), "e"); }
+    coal(s, 13.4, 14.8 + b, 4, f);
+    for (const x of [10.8, 13.4, 16]) s.stroke([[x, 11.4 + b], [x + (x - 13.4) * 0.3, 14.8 + b], [x, 18.4 + b]], "k1");               // ribs over the coal
+    s.stroke([[9.8, 14.8 + b], [17.2, 14.8 + b]], "k2");
+    free(s, [[[9, 6, 19, 22][f], [2, 4, 3, 1][f]], [[20, 23, 7, 5][f], [1, 3, 1, 3][f]]], "y");
+  }); }
 
-// SENTINEL BEACON -- refined into arc energy: a hallowed lamp on a pole, a prism burning inside its cage,
-// sparks jumping off its sides.
-staff({ path: "Content/Items/Weapons/Summoner/SentinelBeacon", frames: 4, ticks: 5 }, { ...P4("a", "6A6A7A", "A0A0B4", "D0D0E0", "FFFFFF"), ...BRASS, P: "FFFFFF", Q: "A0E0FF", R: "FFB0F0", Y: "F0FAFF" }, "14141C", ["P", "Q", "R", "Y"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 12, "a", (i) => (i % 4 === 0 ? "b3" : ""));
-  art(g, 13, 1, [".bbbbb.", "b.a.a.b", "b.a.a.b", "b.a.a.b", "b.a.a.b", ".bbbbb."], { b: "b3", a: "a3" });   // the cage
-  K.put(g, 14, 1, "b4");
-  const C = ["P", "Q", "R", "Q"][f]; art(g, 15, 2, ["C", "CPC".slice(0, 1), "C"].map(() => "C"), { C }); K.put(g, 16, 3, C); K.put(g, 16, 2, "P"); K.put(g, 16, 4, C);   // the prism burning
-  const SP = [[[12, 3], [20, 2]], [[12, 2]], [[20, 4], [21, 3]], [[12, 4], [20, 3]]][f]; for (const [x, y] of SP) if (free(g, x, y)) K.put(g, x, y, "Y");   // sparks
-  return g; });
+// ---- SENTINEL BEACON -- a pylon of blue crystal with an eye in it, between two horns of steel; sparks jump from horn to horn, and
+// the eye looks about.
+{ const pal = { ...ramp("s", STEEL), ...ramp("b", GOLD), ...ramp("c", ["1E2C78", "3454B4", "5A90E8", "9CCCFF", "F0FAFF"]), v: "9678F6", V: "D8CCFF", e: "FFFFFF", q: "0E143C" };
+  const eye = (s, x, y, r, f) => { const l = [-0.5, 0.4, 0.8, 0.2][f]; s.oval(x, y, r * 1.5, r, () => "e"); s.ball(x + l, y, r * 0.8, () => "v", { ink: 0 }); s.dot(x + l, y, "q"); s.dot(x + l, y + 1, "q"); };
+  icon({ path: "Content/Items/Weapons/Summoner/SentinelBeacon", W: 26, H: 26, frames: 4, ticks: 5 }, pal, { dark: "0A0E26", glow: ["c4", "c5", "v", "V", "e"], bare: ["V", "e"] }, (s, f) => {
+    s.tube([[2.6, 23.4], [12.6, 13.4]], 1.2, banded("s", "b", [[5, 0.8], [6.8, 0.5], [10, 0.8]])); s.ball(2.8, 23.2, 1.8, "b");
+    s.plate([[12, 14], [13, 7.4], [18.4, 3], [24.4, 1.6], [23, 7.6], [18.6, 13]], "c", { bevel: 1.2, face: ({ u, v }) => (u + v > 24.6 ? "c2" : "c4") });
+    s.stroke([[13, 13], [23, 3]], "c5");
+    eye(s, 17.8, 8.2, 2.3, f);
+    s.tube([[11.8, 14.2], [8, 11.6], [9, 6.6]], [[0, 1.5], [8, 0.6]], "s"); s.tube([[11.8, 14.2], [14.4, 18], [19.4, 17]], [[0, 1.5], [8, 0.6]], "s"); s.ball(9, 5.6, 1.5, "b"); s.ball(20.4, 16.8, 1.5, "b");
+    s.ball(11.8, 14.2, 2, "b");
+    const Z = [[[9.5, 5.5], [11.5, 3], [14, 3.5], [16, 1]], [[21, 16.5], [23.5, 14], [22.5, 11.5], [25, 9.5]], [[9.5, 5.5], [12, 4.5], [13.5, 1.5], [17, 1.5]], [[21, 16.5], [22, 13.5], [24.5, 13], [24, 9.5]]][f];
+    s.stroke(Z, (j) => (j % 3 ? "V" : "e"), { free: true });
+  });
+  body({ path: "Content/Projectiles/Summoner/ArcSentinelMinion", W: 22, H: 26, frames: 4 }, pal, { dark: "0A1034", bare: ["V", "e"] }, (s, f) => {
+    const a = (f / 4) * Math.PI, orb = (o) => [11 + Math.cos(a + o) * 9.4, 13 + Math.sin(a + o) * 3];
+    const back = [0, Math.PI].map(orb);
+    for (const [x, y] of back) if (y < 13) s.ball(x, y, 1.6, "b");
+    s.plate([[11, 0.8], [16.4, 8], [17.4, 13], [11, 25.2], [4.6, 13], [5.6, 8]], "c", { bevel: 1.3, face: ({ u, v }) => "c" + (u < 11 ? (v < 13 ? 4 : 3) : v < 13 ? 3 : 2) });
+    s.stroke([[11, 2], [11, 8]], "c5"); s.stroke([[11, 17], [11, 24]], "c4"); s.stroke([[5.6, 13], [9, 7]], "c5");
+    s.tube([[2.4, 13.6], [6, 15.8], [11, 16.6], [16, 15.8], [19.6, 13.6]], 0.75, "b");                      // the ring, before it
+    eye(s, 11.4, 11.6, 3, f);
+    for (const [x, y] of back) if (y >= 13) { s.ball(x, y + 0.4, 1.8, "b"); s.dot(x, y, "e"); }
+    s.stroke([[[11, 1], [8.5, 0.5]], [[11, 1], [13.5, 2.5]], [[11, 1], [12.5, 0.5]], [[11, 1], [8.5, 3]]][f], "V", { free: true });
+  }); }
 
-// PHANTOM RELIQUARY -- bound to a spectre: a small shrine at the top of a spectre pole, a ghost light in
-// its arched window, and a phantom lance hovering over it, flickering.
-staff({ path: "Content/Items/Weapons/Summoner/PhantomReliquary", frames: 4, ticks: 7 }, { ...P4("s", "3A4A6A", "6A80A8", "9AB4D8", "D4E4FF"), ...P4("r", "2A3050", "4A5280", "6E78A8", "98A2D0"), G: "B0FFFF", g: "50C0D0", L: "E0F8FF", l: "70A0C0" }, "0A1020", ["G", "g", "L", "l"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 12, "s");
-  art(g, 13, 4, ["...r...", "..rrr..", ".rrrrr.", "rrrrrrr", ".s.G.s.", ".s.G.s.", ".sssss."], { r: "r3", s: "s3" });   // the shrine, its window
-  K.put(g, 15, 5, "r4"); K.put(g, 16, 4, "r4");
-  if (f === 1) { K.put(g, 16, 8, "g"); }
-  const L = f === 2 ? "l" : "L";
-  for (let i = 0; i < 6; i++) K.put(g, 14 + i, 3 - Math.floor(i / 2), i === 5 ? L : f === 2 && i % 2 ? null : "l");   // the phantom lance, flickering
-  K.put(g, 20, 0, L);
-  return g; });
+// ---- PHANTOM RELIQUARY -- the ghost of a war horse, head and neck, bridled in gold, on the butt of a broken lance; its mane is a
+// cold fire that streams back.
+{ const pal = { ...ramp("w", ["22304E", "3E5478", "6680A0", "9CB4C6", "E4F0F0"]), ...ramp("b", GOLD), ...ramp("g", RIDE), ...ramp("s", STEEL), e: "FFFFFF", q: "0E2244" };
+  icon({ path: "Content/Items/Weapons/Summoner/PhantomReliquary", W: 26, H: 26, frames: 4, ticks: 7 }, pal, { dark: "081430", glow: ["g4", "g5", "e"], bare: ["g5"] }, (s, f) => {
+    const z = [0, 1, 0, -1][f];
+    s.tube([[2.6, 23.4], [9.6, 16.4]], 1.3, wrapped("w", 3)); s.ball(2.8, 23.2, 1.9, "b");
+    for (const [x, y, x1, y1, k] of [[13, 5, 6.6, 1.6 + z, 1], [11, 7.6, 4, 5.4 - z, 0], [9.6, 10.6, 2.6, 10 + z, 1], [9, 13.4, 3.6, 14.6 - z, 0]]) s.tube([[x, y], [(x + x1) / 2, (y + y1) / 2 - 1], [x1, y1]], [[0, 1.9], [4, 1.3], [8, 0.4]], ({ tone }) => "g" + clamp(tone + k, 2, 5), { ink: 2 });   // the mane
+    s.tube([[10.4, 16.6], [11.6, 11], [14.6, 6.4]], [[0, 3.8], [6, 3.4], [11, 2.8]], "g");
+    s.tube([[14.8, 6.6], [18.6, 9], [22.4, 13]], [[0, 3], [4, 2.5], [9.4, 1.9]], "g");
+    s.plate([[13, 5], [12.8, 0.8], [15.6, 3.6]], "g", { face: 4 }); s.plate([[15.6, 4.6], [17, 0.8], [18, 4.8]], "g", { face: 3 });
+    s.dot(17.6, 7.4, "e"); s.dot(18.6, 7.4, "e"); s.dot(18.6, 8.4, "q"); s.dot(22.8, 12.4, "q"); s.stroke([[20.4, 14.4], [22.6, 14.6]], "q");
+    s.stroke([[20.6, 9.2], [18, 13]], "b4"); s.stroke([[14, 4.6], [17.2, 12.2]], "b4"); s.stroke([[18, 13], [13.6, 14.4], [11, 18]], "b3"); s.ball(18, 12.6, 1.3, "b");
+    s.tube([[7.8, 15.4], [11, 18.8], [14.4, 19.4]], [[0, 1.3], [4, 1.7], [8, 1.2]], "b");
+  });
+  // the horse gallops through four beats: gathered, reaching, stretched, landing
+  const LEGS = [[[[24, 20], [27, 24.6]], [[21, 21], [19.4, 25]], [[10, 21], [13, 25]], [[8, 20.6], [6, 24.6]]], [[[26, 19], [31, 21.6]], [[24, 20.6], [27.4, 25]], [[8, 21], [6.4, 25.4]], [[6.4, 19.6], [2.6, 23]]],
+    [[[26.4, 18], [32, 17.8]], [[25, 19.6], [30, 21.4]], [[6.4, 19.4], [1.6, 21.6]], [[6, 18.4], [1, 18.6]]], [[[25, 20.4], [28, 25.4]], [[22, 21.4], [23.4, 25.4]], [[9.4, 20], [9, 24.6]], [[7.4, 20.4], [4, 23.4]]]];
+  body({ path: "Content/Projectiles/Summoner/PhantomLancerMinion", W: 36, H: 28, frames: 4 }, pal, { dark: "081430", bare: ["g5", "e"] }, (s, f) => {
+    const b = [0.6, 0, -0.4, 0.4][f], z = [0, 1, 0, -1][f], y = 2 + b;
+    const leg = (k, from, m) => s.tube([from, LEGS[f][k][0].map((v, i) => v + (i ? 0.6 : 0)), LEGS[f][k][1].map((v, i) => v + (i ? 0.6 : 0))], [[0, 2.1], [4, 1.2], [9, 0.8]], m, { ink: 3 });
+    const far = ({ tone }) => "g" + clamp(tone - 1, 1, 3);
+    leg(1, [23, 15 + y], far); leg(3, [10, 15 + y], far);
+    s.tube([[8, 12.4 + y], [4, 11 + y + z], [0.8, 14 + y - z]], [[0, 2], [4, 1.7], [8, 0.4]], ({ tone }) => "g" + clamp(tone + 1, 2, 5), { ink: 2 });   // the tail
+    s.tube([[9.6, 13 + y], [16, 13.8 + y], [23.4, 13 + y]], [[0, 3.9], [7, 3.4], [14, 3.9]], "g");              // its barrel
+    leg(0, [24, 15 + y], "g"); leg(2, [9.4, 15 + y], "g");
+    s.tube([[23.6, 12 + y], [26, 7.4 + y], [28, 4.8 + y]], [[0, 3.4], [5, 2.6], [8, 2]], "g");
+    for (const [x, v, k] of [[26, 3.4, 1], [24.2, 5.8, 0], [22.6, 8.4, 1]]) s.tube([[x, v + y], [x - 2.6, v - 0.8 + y + z * 0.4], [x - 5, v + 0.4 + y - z * 0.6]], [[0, 1.5], [5, 0.4]], ({ tone }) => "g" + clamp(tone + k, 2, 5), { ink: 1 });
+    s.tube([[28, 4.8 + y], [31, 6.6 + y], [34, 9.4 + y]], [[0, 2.2], [3, 1.9], [8, 1.3]], "g"); s.plate([[26.6, 3.2 + y], [27, 0.6 + y], [28.8, 2.8 + y]], "g", { face: 4 });
+    s.plate([[28.4, 3 + y], [33, 5.8 + y], [32.4, 7.4 + y], [28.8, 5.6 + y]], "s", { face: 4, bevel: 0.6 }); s.dot(30.4, 5.8 + y, "e");       // its chamfron
+    s.plate([[8.4, 10 + y], [18.6, 10 + y], [19.6, 15.6 + y], [14, 17.6 + y], [7.6, 16 + y]], "b", { bevel: 1, face: () => "g2" });              // the caparison
+    s.tube([[15, 10.6 + y], [17.6, 14.4 + y], [17, 18.4 + y]], [[0, 1.8], [8, 1.2]], "s");                       // the rider: leg, body, helm, arm
+    s.tube([[14.4, 9.6 + y], [15.2, 5 + y]], [[0, 2.5], [5, 2.9]], "s"); s.ball(13.2, 4.8 + y, 1.9, "s");
+    s.tube([[13.8, -0.2 + y], [10.4, -0.6 + y + z * 0.3], [7, 1.6 + y - z * 0.5]], [[0, 1.2], [4, 1.1], [8, 0.4]], ({ tone }) => "g" + clamp(tone + 1, 3, 5), { ink: 0 });
+    s.oval(15.8, 1.4 + y, 2.7, 2.8, "s"); s.stroke([[16.4, 1.6 + y], [18.4, 1.6 + y]], "q"); s.dot(17.4, 1.6 + y, "e");
+    s.tube([[16.6, 5.4 + y], [20.6, 8.4 + y]], [[0, 1.4], [5, 1.1]], "s"); s.ball(20.8, 8.6 + y, 1.4, "b");
+  }); }
 
-// SINGULARITY CORE -- the final fusion: a hole in the world on a luminite pole -- a black sun, its rim
-// burning, its rays flickering, a bright point running round it.
-staff({ path: "Content/Items/Weapons/Summoner/SingularityCore", frames: 4, ticks: 6 }, { ...P4("l", "1E4A4A", "3A7A78", "60B0A8", "A0E8DC"), x: "020104", O: "FF9030", o: "C040FF", Z: "FFFFFF", Y: "FFD080" }, "040808", ["O", "o", "Z", "Y"], (f) => {
-  const g = K.grid(N, N);
-  pole(g, 1, 20, 11, "l", (i) => (i % 3 === 0 ? "l4" : ""));
-  disc(g, 16, 6, 4.2, (dx, dy, d) => (d > 3.2 ? (Math.atan2(dy, dx) + Math.PI < Math.PI ? "O" : "o") : "x"));   // the black sun, its rim
-  for (let i = 0; i < 8; i++) { if ((i + f) % 2) continue; const a = (i / 8) * Math.PI * 2; const x = Math.round(16 + Math.cos(a) * 5.4 - 0.5), y = Math.round(6 + Math.sin(a) * 5.4 - 0.5); if (free(g, x, y)) K.put(g, x, y, "Y"); }   // its rays
-  const a = (f / 4) * Math.PI * 2; K.put(g, Math.round(16 + Math.cos(a) * 3.7 - 0.5), Math.round(6 + Math.sin(a) * 3.7 - 0.5), "Z");   // the bright point
-  return g; });
+// ---- SINGULARITY CORE -- a black sun on a staff: its rays are thorns that stretch and draw back by turns, and it has two eyes.
+{ const pal = { ...ramp("k", VOID), ...ramp("n", ["2A2034", "483A58", "74628A", "AC9CBC", "E8DCEC"]), v: "9A38E8", V: "D890FF", e: "FCECFF", x: "05020C" };
+  icon({ path: "Content/Items/Weapons/Summoner/SingularityCore", W: 26, H: 26, frames: 4, ticks: 6 }, pal, { dark: "06030E", glow: ["v", "V", "e"], bare: ["v", "V", "e"] }, (s, f) => {
+    s.tube([[2.6, 23.4], [12, 14]], [[0, 1.3], [12, 1.6]], banded("k", "n", [[3.4, 0.8], [7, 0.8]])); s.ball(2.8, 23.2, 2, "n");
+    const cx = 16.4, cy = 9.6, long = [[4, 3], [3.4, 3.6], [3, 4], [3.4, 3.6]][f];
+    for (let i = 0; i < 8; i++) {                                                                     // its rays: thorns, long and short by turns
+      const a = (i / 8) * TAU + 0.12, c = Math.cos(a), d = Math.sin(a), l = 4.4 + long[i % 2] + (i % 2 ? 0 : 1.2);
+      s.tube([[cx + c * 3.6, cy + d * 3.6], [cx + c * (l - 1.6) - d * 0.7, cy + d * (l - 1.6) + c * 0.7], [cx + c * l + d * 0.5, cy + d * l - c * 0.5]], [[0, 1.7], [l - 5, 0.9], [l - 3.4, 0.35]], ({ t, tone }) => (t > l - 5.4 ? "n" : "k") + tone, { ink: 2 });
+    }
+    s.ball(cx, cy, 5.4, ({ du, dv, m }) => { if (m < 0.8) return "x"; const q = mod(Math.atan2(dv, du) * 2 - (f * TAU) / 4, TAU); return q < 0.8 ? "e" : q < 2.2 ? "V" : "v"; }, { ink: 0 });
+    for (const x of [14, 18]) { if (f !== 3) s.at(x, 8, "e"); s.at(x, 9, f === 3 ? "V" : "e"); s.at(x + (x < 16 ? 1 : -1), 9, "V"); }
+    s.ball(11, 15, 2, "n");
+  });
+  body({ path: "Content/Projectiles/Summoner/SingularityWraithMinion", W: 28, H: 29, frames: 4 }, pal, { dark: "05020C", bare: ["v", "V", "e"] }, (s, f) => {
+    const z = [0, 1, 0, -1][f], b = [0, 0.4, 0.8, 0.4][f];
+    for (const [x, x1, l, k] of [[8, 3.6 + z, 27.6, 1], [11, 8.6 - z, 28.6, 0], [14.4, 14 + z, 27.4, 1], [17.4, 18.6 - z, 28.4, 0], [9.6, 6.6 + z, 24.8, 1]]) s.tube([[x, 16], [(x + x1) / 2 + 0.6, 21.6], [x1, l]], [[0, 2.6], [6, 1.7], [12, 0.4]], ({ tone }) => "k" + clamp(tone + k, 1, 5), { ink: 2 });
+    const claw = (hx, hy, w, o) => { for (const [dx, dy] of o) s.tube([[hx, hy], [hx + dx * 0.6 * w, hy + dy * 0.5], [hx + dx * w, hy + dy]], [[0, 0.95], [5, 0.4]], "n", { ink: 3 }); };
+    s.tube([[8.6, 12 + b], [4, 10.6 + b], [3.2, 6 + b - z * 0.5]], [[0, 2.7], [5, 1.8], [10, 1.2]], "k"); claw(3.4, 5.4 + b - z * 0.5, 1, [[-2, -3.4], [0.6, -4.4], [2.8, -3]]);        // one arm raised
+    s.tube([[13, 9.6 + b], [12.8, 18.6 + b]], [[0, 5.2], [5, 5], [9, 4.4]], ({ u, v, tone }) => "k" + clamp(mod(u * 1.2 + v * 0.3, 4) < 0.9 ? tone - 1 : tone, 1, 5));
+    s.ball(12.8, 15.4 + b, 3.4, ({ du, dv, m }) => { const a = mod(Math.atan2(dv, du) + m * 3.4 - f * TAU / 4, TAU / 2); return m < 0.34 ? "x" : a < 0.8 ? "V" : a < 1.6 ? "v" : "k1"; }, { ink: 0 });   // the hole in its chest
+    s.tube([[17, 11.4 + b], [21, 13.6 + b], [23.6, 12 + b]], [[0, 2.8], [5, 1.9], [8, 1.3]], "k"); claw(23.8, 11.8 + b, 1, [[2.8, -3.2], [3.8, -0.4], [3, 2.6]]);                     // the other reaching
+    s.tube([[7.8, 13 + b], [8.4, 6.6 + b], [13.4, 2 + b], [19.4, 3.6 + b]], [[0, 1.6], [6, 2.6], [12, 2.4], [18, 0.6]], "k");                                                             // the hood
+    s.oval(14.4, 7 + b, 5, 5, "k"); s.oval(16, 7.8 + b, 3.4, 3.7, () => "x", { ink: 0 });
+    for (const [x, y] of [[15, 7], [18, 7]]) { s.dot(x + 0.5, y + b + 0.5, f === 3 ? "V" : "e"); s.dot(x + 0.5, y + b + 1.5, "V"); }
+    free(s, [[[24, 1, 22, 2][f], [21, 16, 24, 20][f]], [[21, 25, 3, 24][f], [25, 19, 23, 16][f]]], "v");
+  }); }
 
 module.exports = { name: "LegionStandards", sprites };

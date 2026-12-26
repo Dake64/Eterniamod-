@@ -1,8 +1,16 @@
+using System.Collections.Generic;
+
+using Microsoft.Xna.Framework;
+
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 using Eternia.Content.Players;
+using Eternia.Content.Progression;
+using Eternia.Content.Projectiles.Mage;
+using Eternia.Content.Projectiles.Summoner.SummonMoves;
 using Eternia.Content.Souls;
 using Eternia.Content.UI;
 
@@ -13,20 +21,30 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // the rest newest first -- as many as your minion slots hold (small 0.5, normal 1, large 2).
     // Right-click opens the Stable (step 2), where the pack and its leader are chosen. Handed over
     // with your first tame; a spare is carved from wood.
+    // TWO WHISTLES (D-077, 2026-12-25; a shepherd's): a short one calls the pack. A long one -- hold the button -- brings
+    // the ones that are out back to your side at once, wherever they are, and nothing hurts them there for a moment
+    // (SummonMoves.WhistleBreath, WhistleHeel).
     public class TamerWhistle : ModItem
     {
+        // Held this long it is the long one; for HeelTicks they stay by you unharmed, and not again until HeelRest after.
+        public const int LongTicks = 26;
+        public const int HeelTicks = 180;
+        public const int HeelRest = 720;
+
         public override void SetDefaults()
         {
-            Item.width = 28;
-            Item.height = 28;
+            Item.width = 44;
+            Item.height = 40;
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useTime = 30;
             Item.useAnimation = 30;
             Item.noMelee = true;
             Item.rare = ItemRarityID.Blue;
             Item.value = Item.sellPrice(silver: 10);
-            Item.UseSound = SoundID.Item44 with { Pitch = 0.5f };
         }
+
+        public override void ModifyTooltips(List<TooltipLine> tooltips) =>
+            GunSignatures.AddLines(Mod, tooltips, SummonGestures.LeftOf(Name), SummonGestures.RightOf(Name));
 
         public override bool AltFunctionUse(Player player) => true;
 
@@ -62,12 +80,27 @@ namespace Eternia.Content.Items.Weapons.Summoner
 
         public override bool? UseItem(Player player)
         {
-            if (player.whoAmI == Main.myPlayer)
+            if (player.whoAmI == Main.myPlayer && StaffSpell.Find<WhistleBreath>(player) == null)
             {
-                player.GetModPlayer<BeastTamingPlayer>().CallPack(player.GetSource_ItemUse(Item));
+                Projectile.NewProjectile(player.GetSource_ItemUse(Item), player.MountedCenter, Vector2.Zero, ModContent.ProjectileType<WhistleBreath>(), 0, 0f, player.whoAmI);
             }
 
             return true;
+        }
+
+        // What each whistle does, once the breath is out (on its player's client).
+        public static void Blow(Player player, IEntitySource source, bool longOne)
+        {
+            BeastTamingPlayer taming = player.GetModPlayer<BeastTamingPlayer>();
+
+            if (!longOne)
+            {
+                taming.CallPack(source);
+            }
+            else if (taming.HeelReady())
+            {
+                Projectile.NewProjectile(source, player.Center, Vector2.Zero, ModContent.ProjectileType<WhistleHeel>(), 0, 0f, player.whoAmI);
+            }
         }
 
         public override void AddRecipes()

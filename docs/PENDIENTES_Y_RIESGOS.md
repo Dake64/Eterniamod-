@@ -8,6 +8,19 @@ Prioridad: **P1** = antes de publicar · **P2** = pronto · **P3** = cuando haya
 
 ## Pruebas que faltan (dentro del juego)
 
+- **P1 · Los 7 estandartes, los 7 drones y el silbato (2026-12-25, D-077 y D-078), sin jugar** (vistos en el banco).
+  - **Advanced Summoner:** Wisp Lantern (8 fuegos; mantener el clic derecho y soltar), Spirit Banner (que los escudos
+    paren disparos y que no estorben en cuestas), Construct Core (que caiga bien en terreno desigual y sobre enemigos que
+    vuelan), Fusion Matrix (un enemigo pequeño, uno grande y un jefe), Sentinel Beacon (dos y tres: el anillo con gente
+    dentro), Phantom Reliquary (carga con clic derecho; **ojo:** decir si cargan de lado a lado en cuevas), Singularity
+    Core (que salga de la sombra también sin suelo cerca).
+  - **Tech Summoner:** Scout (con otros drones: sus disparos se curvan), Repeater (pasadas), Tesla (uno solo, dos, y con el
+    kit en la mano mover la cerca), Plasma (bombas en fila), Rail (que se quede detrás de ti), Missile (tres a la vez),
+    Omega (con menos de tres y con tres; la nave seis segundos y su descanso).
+  - **Beast Tamer:** Tamer's Whistle: toque corto llama; largo trae la manada y tres segundos nadie la daña; clic derecho
+    abre el Establo como antes.
+  - **En multijugador:** que la formación, la cerca y la nave se vean igual en las dos pantallas y que los escudos paren
+    disparos una sola vez.
 - **P1 · Los 19 látigos (2026-12-25, D-077 y D-078), sin jugar** (vistos en el banco). Con un Invocador.
   - **Antes del Muro (cualquier Invocador):** Training Whip (dar justo con la punta), Leather Lash (clic derecho a un
     enemigo pequeño y a uno grande; y que siga sirviendo para domar), Thorn Lash (clic derecho y ver las púas en el

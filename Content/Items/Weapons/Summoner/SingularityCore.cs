@@ -19,8 +19,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             SetStaffDefaults(72, 32, ItemRarityID.Red, mana: 16);
-            Item.width = 44;
-            Item.height = 44;
+            Item.width = 52;
+            Item.height = 52;
         }
 
         public override void AddRecipes()

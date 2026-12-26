@@ -10,6 +10,9 @@ namespace Eternia.Content.Items.Weapons.Summoner
     // legionnaire. Both staves are consumed.
     public class ConstructCore : LegionStaff
     {
+        // Where it comes down the ground quakes, this far to each side of it.
+        public const float QuakeReach = 72f;
+
         protected override Color HeldCircleColor => new Color(96, 224, 255);
 
         protected override int MinionType => ModContent.ProjectileType<ArcaneConstructMinion>();
@@ -17,8 +20,8 @@ namespace Eternia.Content.Items.Weapons.Summoner
         public override void SetDefaults()
         {
             SetStaffDefaults(14, 32, ItemRarityID.LightRed, mana: 12);
-            Item.width = 44;
-            Item.height = 44;
+            Item.width = 52;
+            Item.height = 52;
         }
 
         public override void AddRecipes()

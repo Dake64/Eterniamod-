@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -22,6 +23,10 @@ namespace Eternia.Content.Projectiles.Summoner
     // the body: DOCKED, they fire at the cursor when the engineer clicks, and when the suit's plates
     // break they fall, sparking, and REBOOT a while. Subclasses tune fire rate, shot speed and what
     // they fire.
+    //
+    // EACH FLIES IN ITS OWN WAY (D-077, 2026-12-25). All seven hung in the ring round the engineer and fired one dart after
+    // another. Now a drone says where it flies when there is a foe (Flies) and what a shot of its clock becomes (Loads:
+    // fired at once, or kept for a run). The clock is the same: a drone fires as many shots as before.
     public abstract class DroneMinion : ModProjectile
     {
         public virtual int ShotCooldown => 45;
@@ -45,6 +50,29 @@ namespace Eternia.Content.Projectiles.Summoner
 
         // On its place on the body (each client finds out for itself).
         private bool attached;
+
+        // Its place among its own kind, from 0, and how many of them fly.
+        protected int Rank { get; private set; }
+        protected int Ranks { get; private set; } = 1;
+
+        // Shots of its clock not fired yet (on its engineer's client), and the ticks to the next of them.
+        protected int Stored;
+        protected int Gap;
+
+        // What it keeps for one run (0: it fires as it loads). It leaves its kit loaded, and loads again with no foe near.
+        protected virtual int Magazine => 0;
+
+        // Which way it looks (0: at its foe).
+        protected int Face;
+
+        protected Player Owner => Main.player[Projectile.owner];
+
+        protected DroneMinionPlayer Fleet => Owner.GetModPlayer<DroneMinionPlayer>();
+
+        protected bool Mine => Projectile.owner == Main.myPlayer;
+
+        // How far its clock is to the next shot, 0 to 1.
+        protected float Charge => MathHelper.Clamp(Projectile.ai[0] / EffectiveCooldown(Owner), 0f, 1f);
 
         // Where each drone sits on the body, facing right (mirrored when the engineer turns): the arm
         // first (the suit's weapon, AssembleRules.ArmOffset), then the shoulders, the hips, the chest,
@@ -140,6 +168,7 @@ namespace Eternia.Content.Projectiles.Summoner
             Projectile.timeLeft = 18000;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
+            Stored = Magazine;
         }
 
         // Drones shoot; they do not ram.
@@ -163,6 +192,9 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             drones.DroneActive = true;
+            Rank = drones.Report(Projectile);
+            Ranks = Math.Max(Rank + 1, drones.CountOf(Type));
+            Face = 0;
 
             Projectile.tileCollide = RebootTicks > 0;
             Projectile.scale = DockTicks > 0 ? 0.7f : 1f;
@@ -181,24 +213,67 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             attached = false;
-            Hover(player);
+
+            if (Called(player))
+            {
+                Animate();
+                return;
+            }
 
             NPC target = FindTarget(player);
 
             if (target != null)
             {
+                Flies(player, target);
                 Fire(player, target);
                 Projectile.spriteDirection = target.Center.X >= Projectile.Center.X ? 1 : -1;
             }
-            else if (Math.Abs(Projectile.velocity.X) > 0.5f)
+            else
             {
-                Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
+                Hover(player);
+
+                if (Mine && Stored < Magazine && ++Projectile.ai[0] >= ShotCooldown)
+                {
+                    Projectile.ai[0] = 0f;
+                    Stored++;
+                }
+
+                if (Math.Abs(Projectile.velocity.X) > 0.5f)
+                {
+                    Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
+                }
+            }
+
+            if (Face != 0)
+            {
+                Projectile.spriteDirection = Face;
             }
 
             // A hovering airframe banks a little into its motion, no more.
-            Projectile.rotation = Projectile.velocity.X * 0.03f;
+            Projectile.rotation = Banks(target);
 
             Animate();
+        }
+
+        // An order it is busy with (the warship): it does nothing else.
+        protected virtual bool Called(Player player) => false;
+
+        // Where it flies while there is a foe: at its post by the engineer, unless it says otherwise.
+        protected virtual void Flies(Player player, NPC target) => Hover(player);
+
+        protected virtual float Banks(NPC target) => MathHelper.Clamp(Projectile.velocity.X * 0.03f, -0.4f, 0.4f);
+
+        // To a place, and still there: quick from far away, slowing as it arrives.
+        protected void Glide(Vector2 to, float topSpeed, float ease = 0.2f)
+        {
+            Vector2 way = (to - Projectile.Center) * 0.25f;
+
+            if (way.LengthSquared() > topSpeed * topSpeed)
+            {
+                way = Vector2.Normalize(way) * topSpeed;
+            }
+
+            Projectile.velocity = Vector2.Lerp(Projectile.velocity, way, ease);
         }
 
         // Rotor blur and running lights: a frame every 5 ticks.
@@ -263,8 +338,29 @@ namespace Eternia.Content.Projectiles.Summoner
                     glow.Size() / 2f, 1.3f, SpriteEffects.None, 0);
             }
 
-            return true;
+            bool free = DockTicks <= 0 && RebootTicks <= 0;
+
+            if (free)
+            {
+                Behind();
+            }
+
+            Texture2D sheet = TextureAssets.Projectile[Type].Value;
+            Rectangle source = sheet.Frame(1, Frames, 0, Projectile.frame);
+            Main.EntitySpriteDraw(sheet, Projectile.Center - Main.screenPosition, source, Color.Lerp(lightColor, Color.White, 0.3f), Projectile.rotation,
+                source.Size() / 2f, Projectile.scale, Projectile.spriteDirection < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+
+            if (free)
+            {
+                Before();
+            }
+
+            return false;
         }
+
+        // What it draws of its own round its sheet while it flies free: a cone of light, a red sight, the wire of a fence.
+        protected virtual void Behind() { }
+        protected virtual void Before() { }
 
         // The plates broke: the drone drops, sparking, and lies dead a while.
         private void Reboot()
@@ -290,12 +386,7 @@ namespace Eternia.Content.Projectiles.Summoner
         // Hold a slot in the formation ring around the engineer.
         private void Hover(Player player)
         {
-            int index = Projectile.identity % 6;
-            float angle = MathHelper.TwoPi * (index / 6f);
-
-            Vector2 station = player.Center
-                + angle.ToRotationVector2() * 70f
-                + new Vector2(0f, -40f);
+            Vector2 station = Station(player);
 
             float dist = Vector2.Distance(Projectile.Center, station);
 
@@ -320,6 +411,10 @@ namespace Eternia.Content.Projectiles.Summoner
             }
         }
 
+        // Its post by the engineer with nothing to do: a place in the ring.
+        protected virtual Vector2 Station(Player player) =>
+            player.Center + (MathHelper.TwoPi * (Projectile.identity % 6 / 6f)).ToRotationVector2() * 70f + new Vector2(0f, -40f);
+
         private void Fire(Player player, NPC target)
         {
             // ai[0] counts down to the next shot.
@@ -333,18 +428,42 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             Projectile.ai[0] = 0f;
+            Projectile.netUpdate = true;
+            Loads(player, target);
+        }
 
-            Vector2 dir =
-                (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * ShotSpeed;
+        // A shot of its clock (on its engineer's client): at the foe, at once. Or into the magazine, for a run.
+        protected virtual void Loads(Player player, NPC target) =>
+            Shoot(Projectile.Center, (target.Center - Projectile.Center).SafeNormalize(Vector2.UnitX) * ShotSpeed);
 
+        // Into the magazine: one more, and no more than it holds.
+        protected void Store(int most) => Stored = Math.Min(most, Stored + 1);
+
+        // One out of it, no sooner than so many ticks after the last.
+        protected bool Unload(int every)
+        {
+            if (!Mine || Stored <= 0 || --Gap > 0)
+            {
+                return false;
+            }
+
+            Stored--;
+            Gap = every;
+            return true;
+        }
+
+        // A shot leaves: its kind goes with it (ai[0]), so every client draws it as its own.
+        protected Projectile Shoot(Vector2 at, Vector2 velocity)
+        {
             Projectile shot = Projectile.NewProjectileDirect(
                 Projectile.GetSource_FromAI(),
-                Projectile.Center,
-                dir,
+                at,
+                velocity,
                 ShotType,
                 Projectile.damage,
                 Projectile.knockBack,
-                Projectile.owner);
+                Projectile.owner,
+                ShotType == ModContent.ProjectileType<DroneMissile>() ? 0f : (int)Suit);
 
             ConfigureShot(shot);
 
@@ -360,7 +479,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 missile.PieceChance = chance;
             }
 
-            Projectile.netUpdate = true;
+            return shot;
         }
 
         // Lets a drone shape the bolt it just fired (pierce, size, ...).
@@ -386,7 +505,7 @@ namespace Eternia.Content.Projectiles.Summoner
                 NPC chosen = Main.npc[player.MinionAttackTargetNPC];
 
                 if (chosen.CanBeChasedBy() &&
-                    Vector2.Distance(Projectile.Center, chosen.Center) < range * 1.5f)
+                    Vector2.Distance(Projectile.Center, chosen.Center) < range * 1.5f && Vector2.Distance(player.Center, chosen.Center) < range * 2f)
                 {
                     return chosen;
                 }
@@ -404,7 +523,8 @@ namespace Eternia.Content.Projectiles.Summoner
 
                 float distance = Vector2.Distance(Projectile.Center, npc.Center);
 
-                if (distance < best)
+                // (it flies to its foes now: never so far that it leaves its engineer)
+                if (distance < best && Vector2.Distance(player.Center, npc.Center) < range + 160f)
                 {
                     best = distance;
                     target = npc;

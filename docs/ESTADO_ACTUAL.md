@@ -2,24 +2,23 @@
 
 Última actualización: **2026-12-25**. Se reescribe al final de cada sesión.
 
-## Lo último: los 19 látigos (2026-12-25, D-077 y D-078)
+## Lo último: TODAS las armas terminadas (2026-12-25, D-077 y D-078)
 
-Cada uno pelea a su manera y está redibujado; 229/229 pruebas; **sin probar en el juego ni en multijugador**. Gestos en
-`Projectiles/Summoner/WhipMoves`, textos en `Progression/WhipGestures.cs`, dibujos en `tools/weapons/SummonerWhips.js` y
-`ThornLash.js`. Qué probar de cada uno: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
+La última familia (7 estandartes de la legión, 7 drones y el silbato) pelea a su manera y está redibujada; 230/230 pruebas;
+**sin probar en el juego ni en multijugador**. Código en `Projectiles/Summoner` y su carpeta `SummonMoves`, textos en
+`Progression/SummonGestures.cs`, dibujos en `tools/weapons/LegionStandards.js`, `DroneKits.js` y `TamerWhistle.js`. Qué
+probar: `PENDIENTES_Y_RIESGOS.md`, "Pruebas que faltan".
 
-- **Antes del Muro:** Training (solo la punta), Leather (lazo), Thorn (púas que quedan en el suelo), Bloodfang (muerde al
-  ir y desgarra al volver), Molten (anillo de fuego), Revenite (cordón de almas).
-- **Beast Tamer:** Beast (tus criaturas saltan), Beastcaller (tres órdenes), Feral (dos látigos), Savage (se enrosca),
-  Wildmend (flores que curan), Alpha (lobo fantasma y manada).
-- **Advanced Summoner:** Fusion Whip (dos invocaciones se funden), Fusion Lash (bola de almas), Legion (jinetes).
-- **Tech Summoner:** Tech Whip (garra y chatarra), Circuit (cable enchufado), Omega (ruta dibujada).
-- **Con Nullsteel:** la punta sale por un portal detrás del enemigo.
-- **Daño:** bajan dos, Bloodfang Whip (31 → 25) y Fusion Lash (52 → 38), para no pasar de 1,7 con su gesto.
+- **Legión:** Wisp (enjambre y gran llama), Spirit (falange que para disparos), Construct (cae), Fusion (abraza), Sentinel
+  (anillo), Phantom (caballería y carga), Singularity (sale de la sombra).
+- **Drones:** Scout (foco), Repeater (pasadas), Tesla (cerca que guías), Plasma (bombas), Rail (francotirador), Missile
+  (salva), Omega (cuña y nave de guerra).
+- **Silbato:** largo, la manada viene a tu lado y nada la daña tres segundos.
 
-**Armas terminadas de esta ronda:** espadas, puños, escudos, bastones, magia infinita, maldiciones, arcos, armas de
-fuego, prototipos del laboratorio, energía y látigos. **Siguiente:** invocaciones, drones y silbato (15); luego armaduras,
-minerales, recetas encadenadas y Prototype-01.
+**Hechas en esta ronda, un commit por familia:** espadas, puños, escudos, bastones, magia infinita, maldiciones, arcos, armas de
+fuego, prototipos del laboratorio, energía, látigos e invocaciones. Fuera quedan los 12 grimorios del Necromancer y los 6
+tótems viejos (preguntar al dueño). **Siguiente, en el orden del dueño:** sprites de las 48 armaduras, sprites de los
+minerales, recetas que partan de objetos anteriores, y mejorar el Prototype-01.
 
 ## Versiones
 
@@ -31,8 +30,8 @@ minerales, recetas encadenadas y Prototype-01.
   bytes, SHA-256 `bcc3a0a4…`; 208/208 pruebas y carga en un servidor aislado; no abierta en el cliente. El
   dueño: cerrar Terraria, `Publicar-0.11.2.bat`, Publicar. Ya dio su sí al anuncio y a la etiqueta Fixed
   (reporte 1584631037504262248), que salen al comprobar que Steam tiene ese archivo. Dijo haberla
-  subido, pero a las 20:34 Steam seguía con la de las 20:17, y el **2026-12-24 a las 9:43 también**: no se
-  puede anunciar todavía.
+  subido, pero a las 20:34 Steam seguía con la de las 20:17, el **2026-12-24 también** y el **2026-12-25 a las 17:56 igual** (3 750 776 bytes; la última
+  nota es la 0.11.1 y la carpeta de la 0.11.2 no se ha abierto): no se puede anunciar todavía.
   **Cuando esté subida:** pasar el código en curso a 0.11.2 (con número menor, tModLoader cargaría la
   del Workshop en vez de la local) y avisar al dueño.
 - **Cómo se preparó la 0.11.1 pequeña (historia; sustituida por la 0.11.2).** Es la 0.11 publicada (commit `a6df13d`)

@@ -1,6 +1,8 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -20,6 +22,11 @@ namespace Eternia.Content.Projectiles.Summoner
     // times with the whole army. Now each strikes about as hard as the vanilla summon of its
     // stage, half as often, so a slot -- two of them, the synergy at its cap -- deals 0.85x to 1x
     // that summon (SummonDpsSourceSmokeTest). The signatures are each minion's own.
+    //
+    // ITS OWN WAY TO FIGHT (D-077, 2026-12-25). All seven circled and lunged, one drawing or another. The lunge is now
+    // only the WINDOW in which a legionnaire harms (Strike: once per AttackInterval, whatever it does with it), and each
+    // fights in its own way: a swarm, a wall of shields, a stone that falls, arms that do not let go, a web of light, a
+    // charge of horse, hands out of the ground. What each does is in Fight; Rest is what it does with no foe.
     public abstract class LegionMinion : ModProjectile
     {
         // Damage bonus per OTHER legion minion alive, and its ceiling (6% and 60% until step 5).
@@ -46,6 +53,44 @@ namespace Eternia.Content.Projectiles.Summoner
         private int lungeLeft;
 
         public bool Lunging => lungeLeft > 0;
+
+        // It may strike again.
+        protected bool Ready => attackTimer >= AttackInterval;
+
+        // Ticks since its last blow began.
+        protected int SinceStrike => attackTimer;
+
+        // Its place among its own kind, from 0, and how many of them there are.
+        protected int Rank { get; private set; }
+        protected int Ranks { get; private set; } = 1;
+
+        // Which way it looks (0: the way it goes).
+        protected int Face;
+
+        protected Player Owner => Main.player[Projectile.owner];
+
+        protected LegionMinionPlayer Legion => Owner.GetModPlayer<LegionMinionPlayer>();
+
+        // The blow begins: for this long it harms what it touches, each foe once.
+        protected void Strike(int ticks)
+        {
+            attackTimer = 0;
+            lungeLeft = ticks;
+
+            if (Projectile.owner == Main.myPlayer)
+            {
+                Projectile.netUpdate = true;
+            }
+        }
+
+        // The blow ends this soon: it has landed.
+        protected void Ends(int ticks) => lungeLeft = System.Math.Min(lungeLeft, ticks);
+
+        // The step they keep: true once every AttackInterval, for each place in the ranks at its own moment (0: all at once).
+        protected bool Beat(int late = 0) => (Main.GameUpdateCount + (uint)late) % (uint)AttackInterval == 0;
+
+        // It may strike the same foe again at once (a blow out of its turn).
+        protected void Anew() => System.Array.Clear(Projectile.localNPCImmunity);
 
         public override void SetStaticDefaults()
         {
@@ -94,7 +139,9 @@ namespace Eternia.Content.Projectiles.Summoner
             }
 
             // Report in: keeps the shared buff alive and feeds the swarm tally.
-            legion.ReportLegionMinion();
+            Rank = legion.ReportLegionMinion(Projectile);
+            Ranks = System.Math.Max(Rank + 1, legion.CountOf(Type));
+            Face = 0;
 
             // A fresh legionnaire starts part-way through its count, so a swarm lunges in turn,
             // not all at once.
@@ -111,51 +158,33 @@ namespace Eternia.Content.Projectiles.Summoner
 
             NPC target = FindTarget(player);
 
-            if (lungeLeft > 0)
+            if (lungeLeft > 0 && --lungeLeft == 0)
             {
-                // The lunge flies straight on, through the foe and past it.
-                if (--lungeLeft == 0)
+                Spent();
+            }
+
+            if (!Called(player))
+            {
+                if (target != null)
                 {
-                    Projectile.velocity *= 0.35f;
+                    Fight(player, target);
+                }
+                else if (lungeLeft == 0)
+                {
+                    Rest(player);
                 }
             }
-            else if (target != null)
+
+            if (Face != 0)
             {
-                // Circle the foe, each at its own place on the ring, so the swarm surrounds it.
-                float angle = Projectile.identity * 2.4f + Main.GameUpdateCount * 0.02f;
-                Vector2 post = target.Center + angle.ToRotationVector2() * HoverDistance;
-                Chase(post, MoveSpeed * 1.2f);
-
-                float distance = Vector2.Distance(Projectile.Center, target.Center);
-
-                if (attackTimer >= AttackInterval && distance < HoverDistance + 160f)
-                {
-                    // Lead a moving foe a little, then fly through where it will be.
-                    Vector2 aim = target.Center + target.velocity * MathHelper.Clamp(distance / LungeSpeed, 0f, 20f);
-
-                    attackTimer = 0;
-                    lungeLeft = LungeTicks;
-                    Projectile.velocity = (aim - Projectile.Center).SafeNormalize(Vector2.UnitX) * LungeSpeed;
-
-                    if (Projectile.owner == Main.myPlayer)
-                    {
-                        Projectile.netUpdate = true;
-                    }
-
-                    OnLunge(target);
-                }
+                Projectile.spriteDirection = Face;
             }
-            else
-            {
-                Idle(player);
-            }
-
-            if (Projectile.velocity.X != 0f)
+            else if (Projectile.velocity.X != 0f)
             {
                 Projectile.spriteDirection = Projectile.velocity.X > 0f ? 1 : -1;
             }
 
-            Projectile.rotation = Projectile.velocity.X * 0.05f;
+            Projectile.rotation = Lean;
 
             // The hover: a frame every 7 ticks, whatever the legion is doing.
             if (++Projectile.frameCounter >= 7)
@@ -167,14 +196,98 @@ namespace Eternia.Content.Projectiles.Summoner
             LegionAI(target);
         }
 
-        // A lunge begins (every client sees it: the AI runs on each).
-        protected virtual void OnLunge(NPC target)
+        // An order of yours it is busy with (the wisps' ball): it does nothing else.
+        protected virtual bool Called(Player player) => false;
+
+        // How it fights: its movement every tick, and its Strike when it is Ready. This one circles its foe and lunges
+        // through it.
+        protected virtual void Fight(Player player, NPC target)
         {
+            if (Lunging)
+            {
+                return;
+            }
+
+            Chase(Post(target), MoveSpeed * 1.2f);
+
+            float distance = Vector2.Distance(Projectile.Center, target.Center);
+
+            if (Ready && distance < HoverDistance + 160f)
+            {
+                // Lead a moving foe a little, then fly through where it will be.
+                Vector2 aim = target.Center + target.velocity * MathHelper.Clamp(distance / LungeSpeed, 0f, 20f);
+                Projectile.velocity = (aim - Projectile.Center).SafeNormalize(Vector2.UnitX) * LungeSpeed;
+                Strike(LungeTicks);
+            }
         }
+
+        // Its place on the ring round the foe, so the swarm surrounds it.
+        protected virtual Vector2 Post(NPC target) =>
+            target.Center + (Projectile.identity * 2.4f + Main.GameUpdateCount * 0.02f).ToRotationVector2() * HoverDistance;
+
+        // The blow is over.
+        protected virtual void Spent() => Projectile.velocity *= 0.35f;
+
+        protected virtual float Lean => Projectile.velocity.X * 0.05f;
+
+        // With no foe near.
+        protected virtual void Rest(Player player) => Idle(player);
 
         // Each minion's own per-tick touch (dust, light), after the movement.
         protected virtual void LegionAI(NPC target)
         {
+        }
+
+        // --- Drawn ---------------------------------------------------------------------------------------------------
+        //
+        // Its sheet, centred on it, between what lies behind it and what it holds: a spear, a chain of stones, a beam.
+
+        // How much of it is seen, where it is drawn from its middle, and the height under which nothing shows.
+        protected virtual float Seen => 1f;
+        protected virtual Vector2 Shift => Vector2.Zero;
+        protected virtual float CutAt => float.MaxValue;
+
+        // The light it is drawn in: a spirit gives a little of its own.
+        protected virtual float OwnLight => 0.45f;
+
+        protected virtual void Behind(Color light)
+        {
+        }
+
+        protected virtual void Before(Color light)
+        {
+        }
+
+        public override bool PreDraw(ref Color lightColor)
+        {
+            Color light = Color.Lerp(lightColor, Color.White, OwnLight);
+            Behind(light);
+            Sheet(Projectile.Center + Shift, light * Seen, Projectile.frame);
+            Before(light);
+            return false;
+        }
+
+        // Its sheet at a point of the world, cut under a height.
+        protected void Sheet(Vector2 at, Color color, int frame, float? turn = null, int? facing = null)
+        {
+            Texture2D sheet = TextureAssets.Projectile[Type].Value;
+            Rectangle source = sheet.Frame(1, Frames, 0, frame);
+            Vector2 middle = source.Size() / 2f;
+            float under = at.Y + middle.Y * Projectile.scale - CutAt;
+
+            if (under > 0f)
+            {
+                // whole art pixels, or its last row would thin out as it sinks
+                source.Height -= System.Math.Min(source.Height, (int)(under / Projectile.scale / 2f) * 2);
+
+                if (source.Height <= 0)
+                {
+                    return;
+                }
+            }
+
+            Main.EntitySpriteDraw(sheet, at - Main.screenPosition, source, color, turn ?? Projectile.rotation, middle, Projectile.scale,
+                (facing ?? Projectile.spriteDirection) < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
 
         // SWARM SYNERGY: the bigger the legion, the harder every member hits.
@@ -192,7 +305,33 @@ namespace Eternia.Content.Projectiles.Summoner
                 1f + MathHelper.Clamp(others * SwarmBonusPer, 0f, SwarmBonusCap);
         }
 
-        private void Chase(Vector2 targetCenter, float speed)
+        // To a place, and still there: quick from far away, slowing as it arrives.
+        protected void Glide(Vector2 to, float topSpeed, float ease = 0.25f)
+        {
+            Vector2 way = (to - Projectile.Center) * 0.3f;
+
+            if (way.LengthSquared() > topSpeed * topSpeed)
+            {
+                way = Vector2.Normalize(way) * topSpeed;
+            }
+
+            Projectile.velocity = Vector2.Lerp(Projectile.velocity, way, ease);
+        }
+
+        // Left behind: it comes back at once.
+        protected bool Strayed(Player player, Vector2 home)
+        {
+            if (Vector2.DistanceSquared(Projectile.Center, player.Center) < 1600f * 1600f)
+            {
+                return false;
+            }
+
+            Projectile.Center = home;
+            Projectile.velocity = Vector2.Zero;
+            return true;
+        }
+
+        protected void Chase(Vector2 targetCenter, float speed)
         {
             Vector2 desired =
                 (targetCenter - Projectile.Center).SafeNormalize(Vector2.Zero) * speed;

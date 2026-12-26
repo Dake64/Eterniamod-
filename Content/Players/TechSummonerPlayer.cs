@@ -12,6 +12,7 @@ using Terraria.ModLoader;
 using Eternia.Content.Passives;
 using Eternia.Content.Progression;
 using Eternia.Content.Projectiles.Summoner;
+using Eternia.Content.Projectiles.Summoner.SummonMoves;
 using Eternia.Content.Souls;
 using Eternia.Content.Tech;
 
@@ -633,7 +634,8 @@ namespace Eternia.Content.Players
                 }
             }
 
-            bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() ||
+            bool scrapShot = proj.type == ModContent.ProjectileType<DroneLaser>() || proj.type == ModContent.ProjectileType<FencePulse>() ||
+                proj.type == ModContent.ProjectileType<PlasmaBomb>() || proj.type == ModContent.ProjectileType<RailRound>() ||
                 (proj.type == ModContent.ProjectileType<DroneMissile>() && proj.ai[0] == 0f) ||
                 (suitShot && Wears(SuitKind.Repeater) && proj.type == ModContent.ProjectileType<SuitBolt>()) ||
                 (suitShot && endlessAssembly);
